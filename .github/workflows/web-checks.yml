@@ -60,6 +60,10 @@ jobs:
           node-version: '24'
       - run: npm install --global npm@11.9.0 --no-audit --no-fund
       - run: npm ci --no-audit --no-fund
+      # OCR assets are generated, not committed. The browser job invokes the
+      # real OCR integration directly, so it must prepare them itself rather
+      # than relying on the unit job's pretest step in another runner.
+      - run: npm run prepare:ocr
       - run: npx playwright install --with-deps chromium
       - run: node verification/typography-probe.mjs
       - run: npm run test:browser
