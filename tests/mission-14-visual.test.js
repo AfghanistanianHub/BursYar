@@ -5,7 +5,14 @@ const theme = readFileSync(new URL('../src/workspace-theme.css', import.meta.url
 const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
 
 test('hero pairs the document reader with the editable example and retains both entry actions', () => {
-  assert.ok(main.includes('${heroDocumentReader(state.language)}</div>${heroDocumentDemo(state.language)}'));
+  // The evidence workflow intentionally places a decorative connector between
+  // the source reader and the editable example. Assert their order rather than
+  // their former immediate adjacency, which the connector replaced.
+  const reader = main.indexOf('${heroDocumentReader(state.language)}');
+  const connector = main.indexOf('<div class="hero-evidence-connector" aria-hidden="true">');
+  const demo = main.indexOf('${heroDocumentDemo(state.language)}');
+  assert.ok(reader >= 0 && reader < connector && connector < demo, 'hero keeps reader, connector, example order');
+  assert.match(main, /<div class="hero-evidence-connector" aria-hidden="true">/);
   assert.ok(main.includes('href="#documents-mount" data-open=".workspace"'));
   assert.ok(main.includes('href="#research-explorer-mount" data-open=".resources"'));
 });

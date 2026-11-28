@@ -42,16 +42,23 @@ try{
     const marker=document.querySelector('.by-discovery-marker');
     const particle=document.querySelector('.by-story-particle');
     const route=document.querySelector('.by-story-route');
+    const scene=document.querySelector('.by-story-scene');
     const read=el=>el?{timeline:getComputedStyle(el).animationTimeline,name:getComputedStyle(el).animationName}:null;
     return {paper:read(paper),marker:read(marker),particle:read(particle),
      onLane:particle?getComputedStyle(particle).offsetPath!=='none':false,
-     routeTransform:route?getComputedStyle(route).transform:null};
+     routeTransform:route?getComputedStyle(route).transform:null,
+     sceneTimeline:scene?getComputedStyle(scene).getPropertyValue('view-timeline-name').trim():null};
    });
-   check(narrative.paper?.timeline==='view()',`${label}: story paper lost its view timeline (${JSON.stringify(narrative.paper)})`);
-   check(narrative.marker?.timeline==='view()',`${label}: discovery marker lost its view timeline (${JSON.stringify(narrative.marker)})`);
+   // The evidence scene uses one named view timeline so the paper, guidance
+   // cards and fragments share progress. Accept either the named timeline or
+   // the anonymous view() form, but never a timer or an auto timeline.
+   const scrollTimeline=timeline=>timeline==='view()'||timeline==='--evidence-scene';
+   check(scrollTimeline(narrative.paper?.timeline),`${label}: story paper lost its view timeline (${JSON.stringify(narrative.paper)})`);
+   check(scrollTimeline(narrative.marker?.timeline),`${label}: discovery marker lost its view timeline (${JSON.stringify(narrative.marker)})`);
+   check(narrative.sceneTimeline==='--evidence-scene',`${label}: evidence scene lost its named view timeline (${narrative.sceneTimeline})`);
    // Document-specific particle transition: the fragments must ride the evidence
    // lanes and be driven by the scroll, not by a fixed position or a timer.
-   check(narrative.particle?.timeline==='view()',`${label}: document particles lost their view timeline (${JSON.stringify(narrative.particle)})`);
+   check(scrollTimeline(narrative.particle?.timeline),`${label}: document particles lost their view timeline (${JSON.stringify(narrative.particle)})`);
    check(narrative.onLane,`${label}: document particles are not placed on an evidence lane`);
    // The connector has to point from the document to the outcome cards. In RTL the
    // paper and cards swap sides while the SVG geometry does not, so it must mirror.

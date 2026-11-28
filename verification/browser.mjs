@@ -182,7 +182,9 @@ try {
   const heroDemo=page.locator('.document-demo');
   await expect(heroDemo).toBeVisible();
   await expect(heroDemo.locator('select')).toBeDisabled();
-  await page.locator('.hero-copy [data-demo-read]').click();
+  // The reader now lives in the evidence workflow, beside the demo, rather
+  // than inside the hero statement column.
+  await page.locator('.hero-evidence-flow [data-demo-read]').click();
   await expect(heroDemo.locator('select')).toHaveValue('bachelor');
   await expect(heroDemo.locator('[data-demo-result]')).toHaveAttribute('data-status','met');
   await heroDemo.locator('select').selectOption('associate');

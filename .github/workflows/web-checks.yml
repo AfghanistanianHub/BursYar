@@ -31,7 +31,9 @@ jobs:
       # instead of being noticed during a promotion.
       - run: npm run release:check
   emulator:
-    runs-on: ubuntu-latest
+    # Pinned for the same reason as the browser job below: Playwright 1.56.1
+    # has no chromium dependencies for ubuntu 26.04 (ubuntu-latest).
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
