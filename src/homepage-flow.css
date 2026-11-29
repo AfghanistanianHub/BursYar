@@ -1856,6 +1856,31 @@ html[dir=rtl] #top>.by-discovery-scene .by-discovery-map{transform:scaleX(-1)}
     box-shadow:none;
     background:#fffdf9;
   }
+  /* The analysis entry is the last chapter: heading and promise hold the left
+     column, the working instrument the right, instead of the old compact kit. */
+  html #top>.assistant{padding:clamp(26px,3vw,40px)}
+  html #top>.assistant>h2{
+    margin:0 0 8px;
+    font-size:clamp(28px,2.6vw,36px);
+    line-height:1.15;
+    letter-spacing:-.02em;
+  }
+  html #top>.assistant>h2::before{display:none}
+  html #top>.assistant .assistant-copy{max-width:62ch;font-size:13.5px;line-height:1.7}
+  html #top>.assistant :is(h3,h4){margin:24px 0 8px;font:500 15px/1.45 var(--font-ui);letter-spacing:-.01em}
+  html #top>.assistant :is(label,legend){
+    font:500 12px/1.5 var(--font-ui);
+    letter-spacing:.02em;
+    color:#1a1a1a;
+  }
+  html #top>.assistant :is(input,select,textarea){
+    border-color:#cfc6b9;
+    border-radius:2px;
+    background:#fffdf7;
+    font-size:14px;
+  }
+  html #top>.assistant :is(input,select){min-height:46px}
+  html #top>.assistant :is(button,[type=submit],.primary-link){border-radius:2px;font-size:13px}
   html .site>footer{
     display:grid;
     grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);
