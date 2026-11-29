@@ -78,8 +78,8 @@ await server.listen();
 const url = `http://127.0.0.1:${server.httpServer.address().port}`;
 
 const api = createInferenceServer({
-  // The real reviewed catalog, so the local assessment runs its real rules.
-  projectId, origin: url, documents, catalog: createScholarshipCatalog(defaultCatalog),
+    // Use the real reviewed rules at a fixed point inside the fixture review window.
+  projectId, origin: url, documents, catalog: createScholarshipCatalog(defaultCatalog, {now: () => Date.parse("2026-11-20T00:00:00Z")}),
   quota: {reserve() { throw Error('Inference forbidden in workspace inspection'); }},
   infer: async () => { throw Error('Inference forbidden in workspace inspection'); },
   verify: token => adminAuth.verifyIdToken(token, true)
