@@ -225,6 +225,70 @@
 .dashboard-action.danger:hover { background: #fbeaea; color: #7a2020; }
 .dashboard-illustration { inline-size: 100%; max-inline-size: 190px; justify-self: center; color: var(--dashboard-navy); }
 
+/* Home summary: readiness, research leads and recent documents. Three plain
+   sections separated by rules, not a grid of equal cards, so the next action
+   stays the one thing that reads as a button. */
+.dashboard-readiness, .dashboard-leads-section, .dashboard-recent {
+  margin-block-start: clamp(20px, 3vw, 32px);
+  padding-block-start: clamp(18px, 3vw, 28px);
+  border-block-start: 1px solid var(--dashboard-line);
+}
+.dashboard-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.dashboard-readiness h2, .dashboard-leads-section h2, .dashboard-recent h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  line-height: 1.4;
+}
+.dashboard-progress-count { margin: 0; color: #52606d; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.dashboard-note { margin: 0 0 12px; max-inline-size: 62ch; color: #52606d; font-size: .85rem; line-height: 1.55; }
+.dashboard-steps {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1px;
+  background: var(--dashboard-line);
+  border: 1px solid var(--dashboard-line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.dashboard-step { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; background: var(--dashboard-paper); }
+.dashboard-step h3 { margin: 0; font-size: .9rem; font-weight: 500; }
+.dashboard-step p { margin: 2px 0 0; font-size: .8rem; color: #52606d; line-height: 1.45; }
+.dashboard-step-state {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--dashboard-sand);
+  color: #3f4c5a;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.dashboard-step[data-state="done"] .dashboard-step-state { background: #dbe6d1; color: #263e29; }
+.dashboard-step[data-state="next"] { box-shadow: inset 3px 0 0 var(--dashboard-navy); }
+.dashboard-step[data-state="next"] .dashboard-step-state { background: var(--dashboard-navy); color: #fff; }
+.dashboard-step[data-state="unknown"] .dashboard-step-state { background: transparent; border: 1px dashed var(--dashboard-line); color: #52606d; }
+html[dir=rtl] .dashboard-step[data-state="next"] { box-shadow: inset -3px 0 0 var(--dashboard-navy); }
+html[dir=rtl] .dashboard-step-state { letter-spacing: normal; }
+.dashboard-leads { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.dashboard-lead { display: grid; gap: 6px; align-content: start; padding: 14px; border: 1px solid var(--dashboard-line); border-radius: 10px; }
+.dashboard-lead h3 { margin: 0; font-size: .95rem; font-weight: 500; line-height: 1.4; text-align: start; overflow-wrap: anywhere; }
+.dashboard-lead-meta { margin: 0; font-size: .8rem; color: #52606d; }
+.dashboard-lead-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.dashboard-tag { padding: 2px 7px; border-radius: 999px; background: var(--dashboard-sand); color: #3f4c5a; font-size: .72rem; line-height: 1.5; }
+.dashboard-tag.warn { background: #f7e6d8; color: #7a4520; }
+.dashboard-lead-source { font-size: .8rem; color: var(--dashboard-navy); text-underline-offset: 2px; }
+.dashboard-text-link { font-size: .85rem; color: var(--dashboard-navy); text-underline-offset: 2px; }
+.dashboard-text-link:hover { text-decoration-thickness: 2px; }
+.dashboard-activity { list-style: none; margin: 0; padding: 0; border: 1px solid var(--dashboard-line); border-radius: 10px; }
+.dashboard-activity li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 10px 14px; font-size: .82rem; }
+.dashboard-activity li + li { border-block-start: 1px solid var(--dashboard-line); }
+.dashboard-activity time { color: #52606d; font-variant-numeric: tabular-nums; }
+
 .dashboard-shortcuts {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
@@ -308,6 +372,9 @@
   .dashboard-next .dashboard-action { inline-size: 100%; }
   .dashboard-illustration { grid-row: 1; max-inline-size: 112px; }
   .dashboard-shortcuts { grid-template-columns: 1fr; gap: 6px; margin-block-start: 10px; }
+  .dashboard-step { grid-template-columns: 1fr; gap: 6px; }
+  .dashboard-step-state { justify-self: start; }
+  .dashboard-leads { grid-template-columns: 1fr; }
 }
 
 /* Credential verification + privacy controls (Mission 41) */

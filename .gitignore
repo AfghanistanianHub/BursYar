@@ -9,6 +9,8 @@ dist/
 *.db-*
 *-debug.log*
 verification/artifacts/
+# Generated screenshot matrix (verification/dashboard-visual.mjs): evidence only.
+verification/reconstruction/dashboard-matrix/
 public/ocr/
 # Local-only working data: preview server helper, scratch workspace, evidence images.
 # Kept on disk and referenced by the audit docs, never committed.

@@ -53,6 +53,11 @@ jobs:
   browser:
     # Pinned: Playwright 1.56.1 has no chromium deps for ubuntu 26.04 (ubuntu-latest).
     runs-on: ubuntu-24.04
+    # Without this the job inherited GitHub's 360-minute default, so one hung
+    # helper script could hold a runner for six hours. The limits nest with the
+    # suite's own budget (verification/browser-budget.mjs):
+    # child 10m < suite 22m < step 25m < job 40m.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -67,9 +72,12 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node verification/typography-probe.mjs
       - name: Run the multilingual browser suite
-        timeout-minutes: 15
+        timeout-minutes: 25
         run: npm run test:browser
       - run: node verification/dashboard-browser.mjs
+      # Every dashboard route at six widths in EN/FA/PS. Screenshots are kept in
+      # the job workspace as evidence and ignored by git.
+      - run: node verification/dashboard-visual.mjs
       - run: node verification/auth-feedback-browser.mjs
       - run: node verification/research-browser.mjs
       - run: node verification/document-review-browser.mjs

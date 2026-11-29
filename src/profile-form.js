@@ -19,7 +19,12 @@ export const profileCopy={
  ps:{title:'ستاسې تحصیلي پروفایل',intro:'یوازې هغه معلومات وساتئ چې تاسې یې منئ. ستاسې وینا او بیاکتل شوي اسناد رسمي تایید نه دي؛ پروفایل او اسناد مېټا ته نه لېږل کېږي.',degree:'لوړ تحصیلي سند',academicHistory:'تحصیلي سابقه (اداره، رشته، نېټې)',languages:'ژبې او مهارت — خپله وینا د ژبې سند نه دی',targetDegree:'د زده کړو غوښتل شوې کچه',deferredOffer:'ایا د لوړو زده کړو ځنډول شوی وړاندیز لرئ؟',continuingSameDegree:'ایا راتلونکی کال په اکسفورډ کې هماغه دوره دواموئ؟',courseStart:'د دورې د پیل نېټه، که معلومه وي',testExpiry:'په سند کې ښودل شوې د پای نېټه',unknown:'نامعلوم / نه دی ورکړل شوی',yes:'هو',no:'نه',secondary:'ثانوي',bachelor:'لېسانس',master:'ماسټري',doctorate:'دوکتورا',moreDetails:'نور جزئیات (اختیاري)',oxfordTitle:'د اکسفورډ کلارنډون شرایط (اختیاري)',oxfordNote:'یوازې که د اکسفورډ کلارنډون پر تاسو پلي کېږي ځواب ورکړئ. که نه، نامعلوم پرېږدئ؛ پر نورو بورسونو اغېز نه کوي.',consent:'دا بدلونونه منم او په سرور کې شخصي ساتنې ته اجازه ورکوم.',save:'منل شوي بدلونونه ساتل',load:'ساتل شوی پروفایل راوړل',remove:'یوازې پروفایل ړنګول',note:'د پروفایل له ړنګولو وروسته اسناد تر جلا ړنګولو پورې پاتې کېږي.',deleted:'پروفایل ړنګ شو. اسناد تر جلا ړنګولو پورې پاتې کېږي.',saved:'پروفایل وساتل شو. ستاسې وینا د صادرونکي تایید نه دی.',error:'پروفایل نه شته. له مجاز حساب سره ننوځئ او شخصي ساتنه وګورئ.',consentRequired:'تر ساتلو مخکې د رضایت چوکاټ وټاکئ.',loading:'کار روان دی…',declared:'د کارن وینا',document:'بیاکتل شوی سند؛ نه دی تایید شوی',verified:'د صادرونکي تایید شوی ډګر؛ بدلون بند دی',expired:'راپور شوې د سند د پای نېټه تېره شوې. له ادارې د نوي سند پوښتنه وکړئ.',unconfirmed:'یوازې نېټه د ادارې منل یا د سند اصالت نه ثابتوي.'}
 };
 let cached={},epoch=0,draft={},notice='';
-document.addEventListener('bursyar:identity',()=>{cached={};draft={};notice='';epoch++;const root=document.querySelector('#profile-mount');if(root)mountProfile(root,document.documentElement.lang);});
+// The dashboard mounts this form as part of its documents route, where the
+// saved profile is the point of the page. Load it once per identity instead of
+// making every reader find a secondary button first. Public mounts keep the
+// explicit action.
+let dashboardLoaded=false;
+document.addEventListener('bursyar:identity',()=>{cached={};draft={};notice='';dashboardLoaded=false;epoch++;const root=document.querySelector('#profile-mount');if(root)mountProfile(root,document.documentElement.lang);});
 document.addEventListener('bursyar:profile',event=>{cached=structuredClone(event.detail??{});draft={};const root=document.querySelector('#profile-mount');if(root)mountProfile(root,document.documentElement.lang);});
 export function mountProfile(root,language='en'){
  if(!root)return;const t=profileCopy[language]??profileCopy.en,startedEpoch=epoch;
@@ -78,4 +83,10 @@ export function mountProfile(root,language='en'){
   requiresSignIn=true;
   section.insertBefore(mountSignInAction(language),form);
  });
+ // One automatic load per identity keeps the dashboard route truthful without
+ // looping through the `bursyar:profile` remount.
+ if(!dashboardLoaded&&document.querySelector('#student-dashboard:not([hidden])')){
+  dashboardLoaded=true;
+  void run(async()=>publish(await api('GET'),'loaded'));
+ }
 }

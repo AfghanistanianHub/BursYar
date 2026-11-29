@@ -1,5 +1,8 @@
 import {dashboardCopy} from './dashboard-copy.js';
-import {openPendingDocument} from './documents.js';
+import {formatLocalizedDate} from './localized-date.js';
+import {documentLibrarySnapshot, openPendingDocument} from './documents.js';
+import {buildReadiness, recommendLeads} from './dashboard-progress.js';
+import {loadProfile, profileSnapshot, subscribeProfile} from './profile-cache.js';
 import {researchScholarships, researchSourceUrl} from './research-catalog.js';
 import {getSavedResearchIds,clearSavedResearch} from './research-explorer.js';
 import {mountVerifications} from './verifications.js';
@@ -41,6 +44,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  const originalLanguage = site.querySelector('#language');
  const number = new Intl.NumberFormat(language);
  const count = (value, forms) => `${number.format(value)} ${forms[value === 1 ? 0 : 1]}`;
+ const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
  const navigation = Object.entries(routes).map(([key,href]) => `
   <a class="dashboard-nav-link" href="${href}">${icon(key)}
    <span class="dashboard-nav-full">${t[key]}</span>
@@ -103,26 +107,91 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  function renderHome() {
   const {documents, assessment} = getStatus();
   const saved = getSavedResearchIds().length;
-  const documentStatus = documents === undefined ? t.loadingDocuments :
-   documents === null ? t.unavailableDocuments :
-   documents.pending ? count(documents.pending,t.documentReview) :
-   documents.total ? count(documents.total,t.documentCount) : t.noDocuments;
-  let next = {title:t.openDocuments, action:t.openDocuments, route:'documents'};
-  if (documents?.pending) next = {title:t.review, action:t.reviewAction, route:'documents', review:true};
-  else if (documents?.total === 0) next = {title:t.add, action:t.add, route:'documents'};
-  else if (assessment) next = {title:t.assessmentLink, action:t.openAssessments, route:'assessments'};
-  else if (documents?.total) next = {title:t.assess, action:t.openAssessments, route:'assessments'};
+  const {profile, state: profileState} = profileSnapshot();
+  const readiness = buildReadiness({profile, documents, assessment: !!assessment, savedCount: saved, profileState});
+  const library = documentLibrarySnapshot();
+  const stepLabels = {profile:t.stepProfile, documents:t.stepDocuments, assessment:t.stepAssessment, shortlist:t.stepShortlist};
+  const stepDetails = {
+   profile: () => readiness.steps[0].state === 'unknown' ? t.stateUnknown :
+    readiness.steps[0].count ? count(readiness.steps[0].count,t.factCount) : t.stateTodo,
+   documents: () => documents === undefined ? t.stateUnknown :
+    documents === null ? t.unavailableDocuments :
+    !documents.total ? t.noDocuments :
+    documents.pending ? count(documents.pending,t.documentReview) : count(documents.total,t.documentCount),
+   assessment: () => assessment ? t.assessmentReady : t.noAssessment,
+   shortlist: () => saved ? count(saved,t.savedCount) : t.noSaved
+  };
+  const stateLabels = {done:t.stateDone, next:t.stateNext, not_started:t.stateTodo, unknown:t.stateUnknown};
+  // One primary action, chosen from the same data as the checklist. It never
+  // claims eligibility, and a loading document list is not shown as "add one".
+  let next;
+  if (!readiness.next) next = {title:t.allDone, action:t.openDocuments, route:'documents'};
+  else if (readiness.next === 'profile') next = {title:t.nextProfileTitle, action:t.nextProfileAction, route:'documents'};
+  else if (readiness.next === 'documents') next = documents?.pending ?
+   {title:t.review, action:t.reviewAction, route:'documents', review:true} :
+   {title:t.add, action:t.add, route:'documents'};
+  else if (readiness.next === 'assessment') next = {title:assessment ? t.assessmentLink : t.assess, action:t.openAssessments, route:'assessments'};
+  else next = {title:t.nextShortlistTitle, action:t.nextShortlistAction, route:'saved'};
+
+  const leads = recommendLeads(researchScholarships, profile);
+  const leadItems = leads.rows.map(row => {
+   const source = researchSourceUrl(row.sourceUrl);
+   const deadline = row.deadline ? `<time datetime="${escapeHtml(row.deadline)}">${escapeHtml(formatLocalizedDate(row.deadline + 'T00:00:00Z', language))}</time> · ${t.leadsRecordedDeadline}` : t.leadsUnknownDeadline;
+   return `<li class="dashboard-lead">
+    <h3 dir="ltr">${escapeHtml(row.title)}</h3>
+    <p class="dashboard-lead-meta">${escapeHtml([row.provider,row.country].filter(Boolean).join(' · '))}</p>
+    <p class="dashboard-lead-tags"><span class="dashboard-tag">${deadline}</span>${row.freshness === 'fresh' ? '' : `<span class="dashboard-tag warn">${t.leadsStale}</span>`}</p>
+    ${source ? `<a class="dashboard-lead-source" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${t.leadsSource}</a>` : `<span class="dashboard-lead-source">${t.noSource}</span>`}
+   </li>`;
+  }).join('');
+  let leadsBody;
+  if (profileState !== 'ready') leadsBody = `<p class="dashboard-note">${profileState === 'idle' || profileState === 'loading' ? t.stateUnknown : t.profileUnavailable}</p>`;
+  else if (!leads.level) leadsBody = `<p class="dashboard-note">${t.leadsNoLevel}</p>`;
+  else if (!leads.rows.length) leadsBody = `<p class="dashboard-note">${t.leadsNoMatch}</p>`;
+  else leadsBody = `<ul class="dashboard-leads">${leadItems}</ul><a class="dashboard-text-link" href="#research-explorer-mount">${t.leadsBrowse}</a>`;
+
+  const recent = [...(library.items ?? [])]
+   .filter(item => item.uploadedAt && Number.isFinite(Date.parse(item.uploadedAt)))
+   .sort((a,b) => Date.parse(b.uploadedAt) - Date.parse(a.uploadedAt))
+   .slice(0,3);
+  const recentBody = recent.length ? `<ul class="dashboard-activity">${recent.map(item =>
+   `<li><time datetime="${escapeHtml(item.uploadedAt)}">${escapeHtml(formatLocalizedDate(item.uploadedAt, language, {time: true}))}</time><span>${item.reviewed ? t.recentReviewed : t.recentUploaded}</span></li>`).join('')}</ul>` :
+   `<p class="dashboard-note">${library.known ? t.recentEmpty : t.stateUnknown}</p>`;
+
   panel.innerHTML = `<section class="dashboard-next" aria-labelledby="dashboard-next-title">
    <div class="dashboard-next-copy">
     <p class="dashboard-next-label">${t.next}</p>
     <h2 id="dashboard-next-title">${next.title}</h2>
     <a class="dashboard-action" href="${routes[next.route]}" ${next.review ? 'data-dashboard-review' : ''}>${next.action}</a>
    </div>${illustration}</section>
-   <div class="dashboard-shortcuts">
-    ${[['documents',documentStatus],['saved',saved ? count(saved,t.savedCount) : t.noSaved],
-      ['assessments',assessment ? t.assessmentReady : t.noAssessment]].map(([key,status]) =>
-     `<a href="${routes[key]}" class="dashboard-shortcut">${icon(key)}<span>${status}</span></a>`).join('')}
-   </div>`;
+   <section class="dashboard-readiness" aria-labelledby="dashboard-readiness-title">
+    <div class="dashboard-section-head">
+     <h2 id="dashboard-readiness-title">${t.readinessTitle}</h2>
+     <p class="dashboard-progress-count">${number.format(readiness.done)} / ${number.format(readiness.steps.length)}</p>
+    </div>
+    <p class="dashboard-note">${t.readinessNote}</p>
+    <ol class="dashboard-steps">
+     ${readiness.steps.map(step => `<li class="dashboard-step" data-state="${step.state}">
+      <div><h3>${stepLabels[step.key]}</h3><p>${stepDetails[step.key]()}</p></div>
+      <span class="dashboard-step-state">${stateLabels[step.state]}</span></li>`).join('')}
+    </ol>
+   </section>
+   <section class="dashboard-leads-section" aria-labelledby="dashboard-leads-title">
+    <h2 id="dashboard-leads-title">${t.leadsTitle}</h2>
+    <p class="dashboard-note">${t.leadsNote}</p>
+    ${leadsBody}
+   </section>
+   <section class="dashboard-recent" aria-labelledby="dashboard-recent-title">
+    <div class="dashboard-section-head"><h2 id="dashboard-recent-title">${t.recentTitle}</h2>
+     <a class="dashboard-text-link" href="${routes.documents}">${t.openDocuments}</a></div>
+    ${recentBody}
+   </section>`;
+  // The profile is private and only fetched once per page; the cache announces
+  // the result so the checklist and leads fill in without a reload.
+  void loadProfile(async () => {
+   const token = await getInferenceToken();
+   return documentRequest('/api/profile', {token});
+  });
  }
  function renderSaved() {
   const saved = new Set(getSavedResearchIds());
@@ -288,6 +357,11 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     target.focus({preventScroll:true});
    }
   }
+ });
+ subscribeProfile(() => {
+  // A detached dashboard (language switch rebuilt the shell) must not paint
+  // into the removed document.
+  if (view === 'home' && root.isConnected) renderHome();
  });
  return {sync, update() {
   if (view === 'home') {

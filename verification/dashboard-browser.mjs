@@ -32,6 +32,9 @@ try {
   });
   assert.equal(upload.status,201);
   const transcript = await upload.json();
+  // A stated degree is a user declaration, not a verified credential. It exists
+  // so the home view can be checked against the real research catalog.
+  documents.updateProfile(student,{consent:true,values:{degree:'master'}});
   browser = await chromium.launch({args:['--no-sandbox'],
     executablePath:process.env.CHROMIUM_PATH || undefined});
   // A context rather than a bare page: the accessibility scanner runs its own
@@ -101,10 +104,21 @@ try {
     throw new Error('Dashboard did not open after mock sign-in: '+JSON.stringify({state,errors})+'; '+error.message);
   }
   await expect(dashboard.locator('#documents-mount')).toBeVisible();
+  // The dashboard route loads the saved profile itself; a returning student
+  // must not have to find a secondary "Load" button to see their own data.
+  await expect(dashboard.locator('#profile-degree')).toHaveValue('master');
 
   await dashboard.getByRole('link',{name:'Dashboard',exact:true}).click();
   await expect(dashboard.getByRole('heading',{name:'My dashboard'})).toBeVisible();
   await expect(dashboard.getByText('1 document to review',{exact:true})).toBeVisible();
+  // The home summary must come from saved data: four readiness steps, and leads
+  // matched by the declared degree once the private profile answers.
+  await expect(dashboard.getByRole('heading',{name:'Application readiness'})).toBeVisible();
+  await expect(dashboard.locator('.dashboard-step')).toHaveCount(4);
+  await expect(dashboard.getByText('not an eligibility decision',{exact:false})).toBeVisible();
+  await expect.poll(()=>dashboard.locator('.dashboard-lead').count()).toBeGreaterThan(0);
+  assert.ok(await dashboard.locator('.dashboard-lead a[href^="https://"]').count() > 0, 'each lead keeps its official source link');
+  await expect(dashboard.getByText('1 saved fact',{exact:true})).toBeVisible();
   await dashboard.getByRole('link',{name:'Review extracted details'}).click();
   await expect(dashboard.locator('.document-source')).toContainText('GPA: 3.4/4');
   await dashboard.getByRole('combobox',{name:'Approve reviewed claims'}).selectOption('accept');
