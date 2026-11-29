@@ -32,6 +32,10 @@ test('readiness stays unknown until the document list answers', () => {
  const empty = buildReadiness({profile: {}, documents: {total: 0, pending: 0}, assessment: false, savedCount: 0});
  assert.equal(empty.next, 'profile');
  assert.equal(empty.done, 0);
+ // Reviewing the pending document is what fills the empty profile, so it wins.
+ const reviewFirst = buildReadiness({profile: {}, documents: {total: 1, pending: 1}, assessment: false, savedCount: 0});
+ assert.equal(reviewFirst.next, 'documents');
+ assert.equal(reviewFirst.steps[0].state, 'not_started');
 });
 
 test('the first unfinished step is the next action and review outranks a ready assessment', () => {

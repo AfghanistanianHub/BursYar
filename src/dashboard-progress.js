@@ -54,7 +54,12 @@ export function buildReadiness({profile, documents, assessment, savedCount, prof
   {key: 'assessment', state: assessment ? 'done' : 'not_started'},
   {key: 'shortlist', state: saved ? 'done' : 'not_started', count: saved}
  ];
- const next = steps.find(step => step.state === 'next' || step.state === 'not_started')?.key ?? null;
+ // A document waiting for review is the one action that can fill the profile,
+  // so it outranks "complete your profile" instead of sending the reader back
+  // to the review queue later. Everything else follows the checklist order.
+  const next = steps[1].state === 'next'
+   ? 'documents'
+   : steps.find(step => step.state === 'next' || step.state === 'not_started')?.key ?? null;
  return {
   steps,
   next,
