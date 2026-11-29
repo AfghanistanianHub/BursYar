@@ -1,7 +1,7 @@
-/* Offline-safe font stack: Georgia fallback until Newsreader can be self-hosted. */
 /* Editorial landing structural parity with user-provided ZIP.
-   This stylesheet changes presentation only. Existing modules still mount. */
-:root{--editorial-serif:Georgia,"Times New Roman",serif}
+   This stylesheet changes presentation only. Existing modules still mount.
+   The authoritative --editorial-serif token lives in editorial-design.css; the
+   duplicate Georgia-only declaration that overrode Newsreader was removed. */
 .site .header{display:flex;align-items:center;gap:clamp(10px,2.5vw,36px);max-width:none}
 .site .header .logo{flex-shrink:0}
 .editorial-nav{display:flex;gap:clamp(13px,2.4vw,37px);margin-inline:auto;align-items:center}

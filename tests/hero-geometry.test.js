@@ -5,6 +5,7 @@ import {referenceHero, referenceHeroGeometry} from '../src/hero-cables-reference
 
 const css = readFileSync(new URL('../src/hero-cables-reference.css', import.meta.url), 'utf8');
 const flow = readFileSync(new URL('../src/homepage-flow.css', import.meta.url), 'utf8');
+const demo = readFileSync(new URL('../src/hero-document-demo.js', import.meta.url), 'utf8');
 const source = readFileSync(new URL('../src/hero-cables-reference.js', import.meta.url), 'utf8');
 const demoCss = readFileSync(new URL('../src/hero-document-demo.css', import.meta.url), 'utf8');
 const {desktop, mobile} = referenceHeroGeometry;
@@ -46,24 +47,23 @@ test('motion control never falls back into the caption row', () => {
   assert.match(css, /\.by-motion\{[^}]*inset-inline-end:0/);
 });
 
-test('desktop hero shares one band between the statement and the demonstration', () => {
-  const splitAt = css.indexOf('@media screen and (min-width:1024px){');
-  assert.ok(splitAt > -1, 'desktop widths need the two-column editorial band');
-  const split = css.slice(splitAt);
-  // Instead of three stacked full-width rows (arc, statement, card pair) the
-  // statement and the demo now start on the same row, so the demo clears the fold.
-  assert.match(split, /\.hero-intro\{[^}]*grid-area:2\/1\/3\/2/);
-  assert.match(split, /\.hero-document-reader\{[^}]*grid-area:3\/1\/4\/2/);
-  assert.match(split, /\.document-demo-visual\{[^}]*grid-area:2\/2\/4\/3/);
-  assert.match(split, /grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\)/, 'equal columns keep the centered arc balanced');
-  assert.match(split, /\.hero-intro\{[^}]*text-align:start/);
-  assert.match(split, /\.hero-actions\{[^}]*justify-content:flex-start/);
+test('desktop hero shares one band between the statement and the reading instrument', () => {
+  // The arc is the canopy across the top of the hero; the statement and the
+  // document instrument then share the second row instead of stacking as three
+  // full-width bands (arc, centred statement, unrelated card pair).
+  assert.match(css, /\.hero-intro\{[^}]*grid-area:2\/1\/3\/2/);
+  assert.match(css, /\.hero-evidence-flow\{[^}]*grid-area:2\/2\/3\/3/);
+  assert.match(css, /grid-template-columns:minmax\(0,1fr\) minmax\(0,1\.02fr\)/, 'the two-column band keeps the instrument substantial without outweighing the statement');
+  assert.match(css, /\.by-arc-band\{[^}]*grid-area:1\/1\/2\/-1/, 'the arc remains the full-width canopy');
+  assert.match(css, /\.hero-intro\{[^}]*text-align:start/);
+  assert.match(css, /\.hero-actions\{[^}]*justify-content:flex-start/);
+  assert.match(css, /\.hero-evidence-flow :is\(\.hero-document-reader,\.document-demo-visual\)\{[^}]*grid-area:auto/, 'reader and assessment are rows of one instrument, not separate hero grid areas');
   // No negative-margin pull-ins: the fold is earned by layout, not by overlap.
   assert.doesNotMatch(css, /document-demo[^{]*\{[^}]*margin-top:-/);
-  assert.match(css, /max-width:980px/, 'arc band width is capped so the hero does not dominate the fold');
-  assert.match(css, /padding:6px 14px 12px/, 'phones keep the tighter stacked rhythm');
-  // The stacked fallback still top-aligns the source card with the demo card.
-  assert.match(css, /\.hero-document-reader\{[^}]*align-self:start/);
+  // The arc is a real instrument now: 1040px wide rather than the 600px cap that
+  // rendered its hub at 58px and its document tiles at ~21px on a 1440 screen.
+  assert.match(css, /max-width:1040px/, 'arc band uses the page width instead of collapsing to a decorative strip');
+  assert.match(css, /padding:4px 16px 36px/, 'phones keep the tighter stacked rhythm');
   // The demo card's padding cap is part of the 1440x900 fit budget.
   assert.match(demoCss, /padding:clamp\(\.85rem,1\.6vw,1\.25rem\)/);
 });
@@ -90,6 +90,33 @@ test('desktop band crops only the dead space around the arc ink', () => {
 
 test('header navigation fits four items on a 320px viewport', () => {
   assert.match(flow, /@media screen and \(max-width:380px\)\{[\s\S]*?\.editorial-nav a\{font-size:\.6875rem/);
+});
+
+test('hero instrument is one bordered surface with a labelled evidence connector', () => {
+  // The reader and assessment share one panel; the connector is a labelled rule
+  // inside it rather than three detached dots between two unrelated cards.
+  assert.match(css, /\.hero-evidence-flow\{[^}]*border:1px solid #cfc6b9/);
+  assert.match(css, /\.hero-evidence-flow\{[^}]*background:#fffdf7/);
+  assert.match(flow, /\.hero-evidence-connector em\{[^}]*text-transform:uppercase/);
+  assert.match(flow, /\.hero-reader-source\{[^}]*grid-template-columns:152px minmax\(0,1fr\)/);
+  assert.match(flow, /\.hero-paper-preview\{[^}]*border:1px solid #c9c0b2/);
+});
+
+test('the hero legend names both sides of the document-to-source arc', () => {
+  for (const language of ['en', 'fa', 'ps']) {
+    const markup = referenceHero(language);
+    assert.match(markup, /class="by-arc-side by-arc-side-start"/, `${language}: document side named`);
+    assert.match(markup, /class="by-arc-side by-arc-side-end"/, `${language}: source side named`);
+  }
+});
+
+test('the transcript illustration carries real document information', () => {
+  const demo = readFileSync(new URL('../src/hero-document-demo.js', import.meta.url), 'utf8');
+  assert.match(demo, /OFFICIAL TRANSCRIPT/);
+  assert.match(demo, /Kabul University/);
+  assert.match(demo, /Degree awarded/);
+  assert.match(demo, /<mark>Bachelor of Science<\/mark>/);
+  assert.doesNotMatch(demo, /hero-paper-preview[^>]*><i><\/i><i><\/i>/, 'the paper is no longer five skeleton bars');
 });
 
 test('reference hero still renders the approved concept in every language', () => {

@@ -81,6 +81,8 @@ const copy = {
   en: {
     ariaLabel: 'Documents and official scholarship sources connecting into BursYar',
     caption: 'Compare your documents with official requirements',
+    documents: 'Student documents',
+    sources: 'Official sources',
     pause: 'Pause animation',
     play: 'Play animation',
     labels: {
@@ -101,6 +103,8 @@ const copy = {
   fa: {
     ariaLabel: 'اتصال مدارک شما و منابع رسمی بورسیه به بورس‌یار',
     caption: 'مدارک‌تان را با شرایط رسمی مقایسه کنید',
+    documents: 'مدارک شما',
+    sources: 'منابع رسمی',
     pause: 'توقف حرکت',
     play: 'پخش حرکت',
     labels: {
@@ -121,6 +125,8 @@ const copy = {
   ps: {
     ariaLabel: 'ستاسو اسناد او رسمي سرچینې بورس‌یار ته نښلي',
     caption: 'خپل اسناد له رسمي شرطونو سره پرتله کړئ',
+    documents: 'ستاسو اسناد',
+    sources: 'رسمي سرچینې',
     pause: 'حرکت ودروئ',
     play: 'حرکت پیل کړئ',
     labels: {
@@ -181,9 +187,11 @@ export function referenceHero(language) {
       <span class="by-hub-fa" lang="fa" dir="rtl" aria-hidden="true">بورس‌یار</span>
       </div>
       <div class="by-arc-meta" dir="${dir}">
+        <span class="by-arc-side by-arc-side-start">${t.documents}</span>
         <p class="by-diagram-caption">${t.caption}</p>
+        <span class="by-arc-side by-arc-side-end">${t.sources}</span>
         <button class="by-motion" type="button" hidden>
-          <svg class="by-motion-icon" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="currentColor">
+          <svg class="by-motion-icon" aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
             <path class="by-pause-icon" d="M5 4h3v12H5zm7 0h3v12h-3z"/>
             <path class="by-play-icon" d="M6 4l10 6-10 6z"/>
           </svg>

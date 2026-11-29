@@ -78,8 +78,8 @@ test('landing narrative does not repeat the navigation or explanatory card grids
 test('PathFinder links to real research destinations and uses a connected editorial layout',()=>{
  assert.match(main,/\['#research-explorer-mount','#documents-mount','#eligibility-mount','#research-explorer-mount','#next-steps'\]/);
  assert.ok(!main.includes("['#research-explorer','#documents-mount'"));
- assert.match(css,/Mission 51 — PathFinder/);
- assert.match(css,/pathfinder-timeline li::before/);
+ assert.match(css,/8\. PathFinder/);
+ assert.match(css,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
  assert.match(css,/pathfinder-live/);
  assert.match(css,/max-width:390px/);
 });
@@ -94,10 +94,12 @@ test('profile and documents deep links mount the workspace inside its disclosure
 });
 
 test('PathFinder uses logical indentation in both text directions',()=>{
- const pathfinderCss=css.slice(css.indexOf('Mission 51 — PathFinder'));
- assert.match(pathfinderCss,/padding-inline:clamp\(20px,2\.3vw,32px\) 0/);
- assert.match(pathfinderCss,/html\[dir=rtl\]/);
- assert.match(pathfinderCss,/padding-inline:20px 0/);
+ const pathfinderCss=css.slice(css.indexOf('8. PathFinder'));
+ // The route is a grid, so it mirrors by layout rather than by physical offsets.
+ assert.match(pathfinderCss,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+ assert.match(pathfinderCss,/inset-inline-start:18px/);
+ assert.doesNotMatch(pathfinderCss,/left:18px/);
+ assert.doesNotMatch(pathfinderCss,/margin-left:/);
 });
 
 
@@ -109,11 +111,11 @@ test('language rerenders restore active lazy deep links',()=>{
 
 
 test('final PathFinder rules reset earlier physical offsets and transforms',()=>{
- const pathfinderCss=css.slice(css.indexOf('Mission 51 — PathFinder'));
- assert.match(pathfinderCss,/margin-inline:0/);
- assert.match(pathfinderCss,/top:auto/);
- assert.match(pathfinderCss,/transform:none/);
- assert.match(pathfinderCss,/inset-block-start:clamp/);
+ const pathfinderCss=css.slice(css.indexOf('8. PathFinder'));
+ assert.match(pathfinderCss,/display:grid/);
+ assert.doesNotMatch(pathfinderCss,/inset-inline-start:-31px/);
+ assert.doesNotMatch(pathfinderCss,/transform:translateX/);
+ assert.match(pathfinderCss,/grid-template-columns:repeat\(5/);
 });
 
 
@@ -121,7 +123,7 @@ test('obsolete PathFinder timeline offsets are removed rather than overwritten',
  assert.ok(!css.includes('margin-inline-start:22px;padding-inline-start:25px'));
  assert.ok(!css.includes('margin-inline-start:14px;padding-inline-start:18px'));
  assert.ok(!css.includes('inset-inline-start:-31px;top:50%'));
- assert.match(css,/Mission 51 — PathFinder/);
+ assert.match(css,/8\. PathFinder/);
 });
 
 
@@ -136,10 +138,10 @@ test('removed landing sections do not retain dead homepage CSS',()=>{
 
 
 test('responsive Hero contains localized copy and keeps CTAs reachable',()=>{
- const heroCss=css.slice(css.indexOf('Mission 52 — responsive Hero'));
+ const heroCss=readFileSync(new URL('../src/hero-cables-reference.css',import.meta.url),'utf8');
  assert.ok(heroCss.length>100,'responsive Hero styles exist');
- assert.match(heroCss,/max-width:1023px/);
- assert.match(heroCss,/max-width:390px/);
+ assert.match(heroCss,/max-width:760px/);
+ assert.match(heroCss,/max-width:460px/);
  assert.match(heroCss,/html\[lang=fa\]/);
  assert.match(heroCss,/html\[lang=ps\]/);
  assert.match(heroCss,/flex-wrap:wrap/);

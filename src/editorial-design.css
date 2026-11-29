@@ -15,7 +15,7 @@
   --shadow-sm:none; --shadow-md:none;
   --topbar-bg:#FEFDFB;
   --font-en:"Inter",system-ui,sans-serif;
-  --editorial-serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --editorial-serif:"Newsreader Variable","Newsreader",Georgia,"Times New Roman",serif;
 }
 html {background:var(--bg);scroll-behavior:smooth}
 body {background:var(--bg);color:var(--ink);font-size:14px;letter-spacing:-.005em}
