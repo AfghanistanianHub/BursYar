@@ -50,8 +50,8 @@ try {
   await page.route('**/src/auth.js',route=>route.fulfill({contentType:'text/javascript',body:'export function keepSignedIn(){return false;} export function setKeepSignedIn(){} export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "'+browserToken+'";} export async function getAccountCapability(){return {authenticated:true,uid:"'+browserToken+'"};}'}));
   let importGate=null;
   await page.route(/\/api\/(documents|profile|source|scholarships|evaluate|family)/,async route=>{const request=route.request();if(new URL(request.url()).pathname.endsWith('/source/import')&&importGate)await importGate;const response=await fetch(apiUrl+new URL(request.url()).pathname,{method:request.method(),headers:{authorization:request.headers().authorization,origin:baseUrl,'content-type':'application/json'},...(['POST','PUT'].includes(request.method())?{body:request.postData()}:{} )});await route.fulfill({status:response.status,contentType:'application/json',body:await response.text()});});
-  let responseEvidence=evidence;let responseStatus=200;let sawRequest=false;let calls=0;
-  await page.route('**/api/analyze',async route=>{const body=route.request().postDataJSON();expect(body.language).toBe(language);expect(body).not.toHaveProperty('transcripts');expect(route.request().headers().authorization).toBe(`Bearer ${browserToken}`);sawRequest=true;calls++;await new Promise(resolve=>setTimeout(resolve,80));await route.fulfill({status:responseStatus,contentType:'application/json',body:JSON.stringify(responseStatus===200?{...normalizeEvidence(JSON.stringify({criteria:responseEvidence.criteria.map(({kind,required,excerpt,en,fa,ps})=>({kind,required,excerpt,en,fa,ps})),deadline:responseEvidence.deadline,funding:responseEvidence.funding}),{text:body.text,sourceUrl:body.sourceUrl}),sourceProvenance:body.receipt??{kind:'user_pasted_text'}}:{error:'test-error'})});});
+  let responseEvidence=evidence;let responseStatus=200;let sawRequest=false;let calls=0;let analyzeGate=null;
+  await page.route('**/api/analyze',async route=>{const body=route.request().postDataJSON();expect(body.language).toBe(language);expect(body).not.toHaveProperty('transcripts');expect(route.request().headers().authorization).toBe(`Bearer ${browserToken}`);sawRequest=true;calls++;if(analyzeGate)await analyzeGate;await new Promise(resolve=>setTimeout(resolve,80));await route.fulfill({status:responseStatus,contentType:'application/json',body:JSON.stringify(responseStatus===200?{...normalizeEvidence(JSON.stringify({criteria:responseEvidence.criteria.map(({kind,required,excerpt,en,fa,ps})=>({kind,required,excerpt,en,fa,ps})),deadline:responseEvidence.deadline,funding:responseEvidence.funding}),{text:body.text,sourceUrl:body.sourceUrl}),sourceProvenance:body.receipt??{kind:'user_pasted_text'}}:{error:'test-error'})});});
   await page.goto(baseUrl);await page.locator('#language').selectOption(language);phase('load+language');
   const hero = page.locator('.hero');
   const arc = hero.locator('#heroArc');
@@ -292,8 +292,16 @@ try {
   await page.locator('#manual-source').click();await page.locator('#requirements').fill('Applicants must provide academic transcripts. Tuition fees are covered.');
   await page.locator('[name=sourceUrl]').fill('https://university.example/award');
   phase('zoom+keyboard+recovery');
-  const submit=page.locator('#analyze-form button[type=submit]');await expect(submit).toBeDisabled();await page.locator('#source-approved').check();await submit.click();
-  await expect(page.locator('#analyze-form')).toHaveAttribute('aria-busy','true');
+  const submit=page.locator('#analyze-form button[type=submit]');await expect(submit).toBeDisabled();await page.locator('#source-approved').check();
+ let releaseAnalyze;
+ analyzeGate=new Promise(resolve=>{releaseAnalyze=resolve;});
+ try {
+   await submit.click();
+   await expect(page.locator('#analyze-form')).toHaveAttribute('aria-busy','true');
+ } finally {
+   releaseAnalyze();
+   analyzeGate=null;
+ }
   await expect(page.locator('.criterion')).toBeVisible();expect(sawRequest).toBe(true);
   await expect(page.locator('.criterion [lang=en]')).toBeVisible();
   if(language!=='en')await expect(page.locator(`.criterion [lang=${language}]`)).toBeVisible();
@@ -475,6 +483,7 @@ try {
   // Per-case timing makes the slow cases visible in CI instead of only the total.
   caseTimings.push({language,width,ms:Date.now()-caseStarted});
  }
+ if(!caseTimings.length)throw new Error("Browser filters matched no cases");
  report.caseTimings=caseTimings;
  console.log(JSON.stringify({mode:report.mode,cases:report.cases.length,passed:true,liveMetaVerified:false,liveGoogleSignInVerified:false,slowest:[...caseTimings].sort((a,b)=>b.ms-a.ms).slice(0,3)}));
 }finally{writeFileSync(reportPath,JSON.stringify(report,null,2));await browser.close();await vite.close();await new Promise(resolve=>api.close(resolve));documents.close();rmSync(documentDir,{recursive:true,force:true});}

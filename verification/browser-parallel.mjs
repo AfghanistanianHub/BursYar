@@ -15,20 +15,24 @@ const partPath=language=>`verification/artifacts/browser-report-${language}.json
 
 if(!parallel){
  const child=spawn(process.execPath,['verification/browser.mjs'],{stdio:'inherit'});
- child.on('exit',code=>process.exit(code??1));
+ child.once('error',error=>{console.error(error);process.exitCode=1;});
+  child.once('exit',code=>{process.exitCode=code??1;});
 }else{
  for(const language of languages)if(existsSync(partPath(language)))rmSync(partPath(language));
 
  // Two at a time: the reference machine has two cores, and three Chromium
  // instances plus their Vite servers pushed it into swap.
  const queue=[...languages];
- const workers=Math.max(1,Math.min(Number(process.env.BROWSER_PARALLEL_N??2),languages.length));
+ const requestedWorkers=Number(process.env.BROWSER_PARALLEL_N??2);
+  if(!Number.isSafeInteger(requestedWorkers)||requestedWorkers<1)throw new Error("BROWSER_PARALLEL_N must be a positive integer");
+  const workers=Math.min(requestedWorkers,languages.length);
  const runLanguage=language=>new Promise(resolve=>{
   const child=spawn(process.execPath,['verification/browser.mjs'],{
    stdio:['ignore','inherit','inherit'],
    env:{...process.env,BROWSER_LANGUAGE:language,BROWSER_REPORT:partPath(language)}
   });
-  child.on('exit',code=>resolve({language,code:code??1}));
+  child.once('error',error=>resolve({language,code:1,error:error.message}));
+    child.once('exit',code=>resolve({language,code:code??1}));
  });
  const results=await Promise.all(Array.from({length:workers},async()=>{
   const finished=[];

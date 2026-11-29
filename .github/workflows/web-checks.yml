@@ -66,7 +66,9 @@ jobs:
       - run: npm run prepare:ocr
       - run: npx playwright install --with-deps chromium
       - run: node verification/typography-probe.mjs
-      - run: npm run test:browser
+      - name: Run the multilingual browser suite
+        timeout-minutes: 15
+        run: npm run test:browser
       - run: node verification/dashboard-browser.mjs
       - run: node verification/auth-feedback-browser.mjs
       - run: node verification/research-browser.mjs

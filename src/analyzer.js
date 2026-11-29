@@ -80,8 +80,21 @@ export function mountAnalyzer(form,language,esc,initial={}){
     // No fabricated model result or automatic retry; the offline workflow uses a separate authenticated deterministic API.
     const fallback=document.createElement('button');fallback.type='button';fallback.textContent=t.offline;
     fallback.id='deterministic-fallback';fallback.addEventListener('click',()=>{
-     const panel=document.querySelector('.local-workflow');
-     if(panel){panel.open=true;panel.scrollIntoView({block:'start'});panel.querySelector('summary')?.focus();}
+     // The workflow is lazy-loaded. Preserve the click when it has not mounted
+     // yet, and re-open the panel if a late mount replaces an already-open one.
+     const reveal=()=>{
+      const panel=document.querySelector('.local-workflow');
+      if(!panel)return false;
+      panel.open=true;panel.scrollIntoView({block:'start'});panel.querySelector('summary')?.focus();
+      return true;
+     };
+     if(reveal())return;
+     document.dispatchEvent(new Event('bursyar:open-offline-workflow'));
+     const mount=document.querySelector('#local-workflow-mount')??document.body;
+     const observer=new MutationObserver(()=>{if(!reveal())return;observer.disconnect();clearTimeout(timeout);});
+     observer.observe(mount,{childList:true,subtree:true});
+     const timeout=setTimeout(()=>observer.disconnect(),8000);
+     if(reveal()){observer.disconnect();clearTimeout(timeout);}
     });result.append(document.createElement('p'),fallback);
    }}
   finally{if(controller===current){submit.disabled=!approved();form.removeAttribute('aria-busy');}}
