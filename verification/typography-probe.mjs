@@ -60,6 +60,9 @@ try {
           motion: getComputedStyle(document.querySelector('.by-motion')).fontFamily,
           excerpt: getComputedStyle(document.querySelector('.hero-reader-source p')).fontFamily,
           inter: document.fonts.check('16px "Inter"', 'Scholarship'),
+          // The editorial reconstruction sets Newsreader as the English display face
+          // (self-hosted, no CDN); it must actually load, not only be requested.
+          newsreader: document.fonts.check('16px "Newsreader Variable"', 'Evidence'),
           vazirmatn: document.fonts.check('16px "Vazirmatn"', 'بورسیه'),
           naskh: document.fonts.check('16px "Noto Naskh Arabic"', '\u06B1'),
           naskhFallback,
@@ -78,7 +81,13 @@ try {
       const external = fontHosts.filter((h) => !h.startsWith('127.0.0.1'));
       report.externalFontRequests.push(...external);
       const expected = {en:'Inter',fa:'Vazirmatn',ps:'Noto Naskh Arabic'}[language];
-      const stackOk = [fonts.body, fonts.h1, fonts.motion].every(stack => stack.split(',')[0].replaceAll('"','') === expected);
+      // Display copy and reading copy deliberately differ in English: Newsreader
+      // carries headlines, Inter carries interface text. RTL languages keep one face.
+      const expectedDisplay = {en:'Newsreader Variable',fa:'Vazirmatn',ps:'Noto Naskh Arabic'}[language];
+      const firstFamily = (stack) => stack.split(',')[0].replaceAll('"','').trim();
+      const stackOk = [fonts.body, fonts.motion].every(stack => firstFamily(stack) === expected)
+        && firstFamily(fonts.h1) === expectedDisplay
+        && (language !== 'en' || fonts.newsreader);
       const face = language === 'ps' ? 'noto-naskh-arabic' : 'vazirmatn';
       const arabicSubset = fontHosts.some((h) => h.includes(face + '-arabic-400'));
       report.cases.push({ language, width, ...fonts, stackOk, arabicSubset: language === 'en' ? true : arabicSubset, externalFontRequests: fontHosts, fontResponses, pashtoCoverage });

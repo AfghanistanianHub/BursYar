@@ -46,6 +46,11 @@ try{
     const read=el=>el?{timeline:getComputedStyle(el).animationTimeline,name:getComputedStyle(el).animationName}:null;
     return {paper:read(paper),marker:read(marker),particle:read(particle),
      onLane:particle?getComputedStyle(particle).offsetPath!=='none':false,
+     // Below 900px the story stacks and removes the desktop diagram, so the
+     // connector and the fragment lane are not rendered: assertions about their
+     // geometry only apply where the diagram exists.
+     particleRendered:particle?(()=>{const r=particle.getBoundingClientRect();return getComputedStyle(particle).display!=='none'&&r.width>0&&r.height>0;})():false,
+     routeDisplay:route?getComputedStyle(route).display:null,
      routeTransform:route?getComputedStyle(route).transform:null,
      sceneTimeline:scene?getComputedStyle(scene).getPropertyValue('view-timeline-name').trim():null};
    });
@@ -63,7 +68,7 @@ try{
    // The connector has to point from the document to the outcome cards. In RTL the
    // paper and cards swap sides while the SVG geometry does not, so it must mirror.
    const mirrored=/^matrix\(-1,\s*0,\s*0,\s*1/.test(narrative.routeTransform??'');
-   check(language==='en'?!mirrored:mirrored,`${label}: story connector is not mirrored for the reading direction (${narrative.routeTransform})`);
+   if(narrative.routeDisplay!=='none')check(language==='en'?!mirrored:mirrored,`${label}: story connector is not mirrored for the reading direction (${narrative.routeTransform})`);
 
    const height=await page.evaluate(()=>document.documentElement.scrollHeight);
    const step=Math.max(200,Math.round(viewport.height*0.75));
@@ -98,7 +103,7 @@ try{
     return {entering,centred};
    });
    check(motion&&motion.entering.paper!==motion.centred.paper,`${label}: the story paper no longer moves with scroll (${JSON.stringify(motion)})`);
-   check(motion&&motion.entering.particle!==motion.centred.particle,`${label}: the document particles do not travel with scroll (${JSON.stringify(motion)})`);
+   if(narrative.particleRendered)check(motion&&motion.entering.particle!==motion.centred.particle,`${label}: the document particles do not travel with scroll (${JSON.stringify(motion)})`);
 
    // Reduced motion must show the same content with no animation at all.
    await page.emulateMedia({reducedMotion:'reduce'});
