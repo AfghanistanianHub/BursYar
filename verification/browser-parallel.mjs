@@ -20,6 +20,15 @@ if(!parallel){
 }else{
  for(const language of languages)if(existsSync(partPath(language)))rmSync(partPath(language));
 
+ // A child that never exits used to hang the whole suite with no log line: the
+ // parent awaited its 'exit' forever. Every child now has a hard deadline, and a
+ // timeout is reported as a normal failure with diagnostics.
+ const childTimeoutMs=Number(process.env.BROWSER_CHILD_TIMEOUT_MS??12*60*1000);
+ if(!Number.isSafeInteger(childTimeoutMs)||childTimeoutMs<1000)throw new Error("BROWSER_CHILD_TIMEOUT_MS must be an integer >= 1000");
+ const children=new Set();
+ const killTree=child=>{try{process.kill(-child.pid,'SIGKILL');}catch{try{child.kill('SIGKILL');}catch{/* already gone */}}};
+ for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>{for(const child of children)killTree(child);process.exit(signal==='SIGINT'?130:143);});
+
  // Two at a time: the reference machine has two cores, and three Chromium
  // instances plus their Vite servers pushed it into swap.
  const queue=[...languages];
@@ -29,10 +38,25 @@ if(!parallel){
  const runLanguage=language=>new Promise(resolve=>{
   const child=spawn(process.execPath,['verification/browser.mjs'],{
    stdio:['ignore','inherit','inherit'],
+   detached:true,
    env:{...process.env,BROWSER_LANGUAGE:language,BROWSER_REPORT:partPath(language)}
   });
-  child.once('error',error=>resolve({language,code:1,error:error.message}));
-    child.once('exit',code=>resolve({language,code:code??1}));
+  children.add(child);
+  let settled=false;
+  const finish=result=>{
+   if(settled)return;
+   settled=true;
+   clearTimeout(watchdog);
+   children.delete(child);
+   resolve(result);
+  };
+  const watchdog=setTimeout(()=>{
+   console.error(JSON.stringify({event:'browser_child_timeout',language,timeoutMs:childTimeoutMs}));
+   killTree(child);
+   finish({language,code:124,error:`child exceeded ${childTimeoutMs}ms`});
+  },childTimeoutMs);
+  child.once('error',error=>finish({language,code:1,error:error.message}));
+  child.once('exit',(code,signal)=>finish({language,code:code??1,signal}));
  });
  const results=await Promise.all(Array.from({length:workers},async()=>{
   const finished=[];

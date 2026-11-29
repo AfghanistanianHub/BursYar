@@ -183,6 +183,11 @@ en:{eyebrow:'START HERE',title:'What would you like to do today?',intro:'Choose 
 fa:{eyebrow:'از اینجا شروع کنید',title:'امروز می‌خواهید چه کاری انجام دهید؟',intro:'فقط یک مسیر را انتخاب کنید. هر زمان آماده بودید، می‌توانید سراغ بخش‌های دیگر بروید.',browse:'یافتن بورسیه‌ها',browseNote:'فرصت‌های پژوهشی و منابع رسمی آن‌ها را ببینید؛ بدون نیاز به حساب کاربری.',understand:'بررسی یک بورسیه',understandNote:'پیوند عمومی بورسیه را وارد کنید و پیش از تحلیل، منبع را بررسی کنید.',prepare:'آماده‌کردن پروفایل',prepareNote:'وقتی آمادهٔ ذخیره یا بررسی اطلاعات شخصی خود بودید، وارد حساب شوید.',reassurance:'کنترل با شماست. بورس‌یار هیچ درخواستی را مستقیماً به دانشگاه ارسال نمی‌کند.',demo:'مشاهدهٔ نمونهٔ راهنما (اطلاعات فرضی)',demoNote:'اختیاری: ببینید چگونه منبع، شواهد و گام‌های بعدی به هم وصل می‌شوند.'},
 ps:{eyebrow:'له دې ځایه پیل کړئ',title:'نن څه کول غواړئ؟',intro:'یوه لاره وټاکئ. هر وخت چې چمتو وئ، نورو برخو ته تلای شئ.',browse:'بورسونه موندل',browseNote:'څېړنیز فرصتونه او رسمي سرچینې یې وګورئ؛ حساب ته اړتیا نشته.',understand:'د بورس پوهېدل',understandNote:'د بورس عامه لینک ورکړئ او تر تحلیل مخکې یې سرچینه وګورئ.',prepare:'خپل پروفایل چمتو کول',prepareNote:'کله چې خپل معلومات ساتل یا کتل غواړئ، حساب ته ننوځئ.',reassurance:'واک ستاسو په لاس کې دی. بورس‌یار پوهنتون ته ستاسو پر ځای غوښتنلیک نه لېږي.',demo:'لارښوود بېلګه وګورئ (فرضی معلومات)',demoNote:'اختیاري: وګورئ چې سرچینه، شواهد او راتلونکي ګامونه څنګه نښلي.'}
 }[state.language]||null;
+// The transcript facsimile is quoted as issued: an English-language registrar's
+// document with English course rows, shown unchanged in every locale. Only the
+// reading around it is translated. Translating the document itself would invent
+// wording no registrar wrote and mix two languages inside one sheet.
+const documentCopy={kicker:'OFFICIAL TRANSCRIPT',school:'Kabul University',award:'Degree awarded',gpa:'Cumulative GPA',registrar:'Registrar · 14 June 2026',registrarName:'Kabul University',seal:'KABUL<br>UNIVERSITY<br>REGISTRAR'};
 const storyCopy={
  en:{outcome:'Sample outcome',degree:'Bachelor’s degree',language:'Language test',met:'Evidence in transcript',unknown:'No language evidence yet',paperKicker:'OFFICIAL TRANSCRIPT',paperSchool:'Kabul University',paperAward:'Degree awarded',lead:'Research lead',leadNote:'An opportunity worth checking',unverified:'Unverified',source:'Official page',sourceNote:'The provider’s own words',sourceTag:'Source',requirement:'Requirement',requirementNote:'Compare with your evidence',requirementTag:'Your evidence',seal:'Source check',states:'Requirement states'},
  fa:{outcome:'نتیجهٔ نمونه',degree:'مدرک کارشناسی',language:'آزمون زبان',met:'شواهد در کارنامه',unknown:'هنوز شاهد زبانی نیست',paperKicker:'ریزنمرات رسمی',paperSchool:'دانشگاه کابل',paperAward:'مدرک اعطاشده',lead:'فرصت پژوهشی',leadNote:'فرصتی که ارزش بررسی دارد',unverified:'تأییدنشده',source:'صفحهٔ رسمی',sourceNote:'متن خود ارائه‌دهنده',sourceTag:'منبع',requirement:'شرط برنامه',requirementNote:'با شواهد خود مقایسه کنید',requirementTag:'شواهد شما',seal:'بررسی منبع',states:'وضعیت شرایط'},
@@ -224,23 +229,23 @@ app.innerHTML=`<div class="site"><a class="skip-link" href="#top">${esc(t.skipTo
   <a class="by-story-link" href="#guided-demo" data-open="#guided-demo">${esc(welcome.demo)} <span aria-hidden="true">↗</span></a>
  </div>
  <div class="by-story-visual" aria-hidden="true">
-  <div class="by-story-paper">
+  <div class="by-story-paper" lang="en">
    <span class="by-story-paper-fold"></span>
    <span class="by-story-paper-chrome"><i></i><i></i><i></i></span>
    <span class="by-story-paper-sheet">
-    <span class="by-story-paper-kicker">${esc(storyCopy.paperKicker)}</span>
-    <strong class="by-story-paper-school">${esc(storyCopy.paperSchool)}</strong>
+    <span class="by-story-paper-kicker">${esc(documentCopy.kicker)}</span>
+    <strong class="by-story-paper-school">${esc(documentCopy.school)}</strong>
     <span class="by-story-paper-rows">
      <span><i>Advanced Mathematics</i><b>A</b></span>
      <span><i>English Literature</i><b>B+</b></span>
      <span><i>Physics</i><b>A−</b></span>
      <span><i>Computer Science</i><b>A−</b></span>
     </span>
-    <span class="by-story-paper-award"><i>${esc(storyCopy.paperAward)}</i><b>B.Sc.</b></span>
-    <span class="by-story-paper-gpa"><i>Cumulative GPA</i><b>3.72 / 4.00</b></span>
-    <span class="by-story-paper-registrar"><i>Registrar · 14 June 2026<span class="by-story-paper-caret"></span></i><b>Kabul University</b></span>
+    <span class="by-story-paper-award"><i>${esc(documentCopy.award)}</i><b>B.Sc.</b></span>
+    <span class="by-story-paper-gpa"><i>${esc(documentCopy.gpa)}</i><b>3.72 / 4.00</b></span>
+    <span class="by-story-paper-registrar"><i>${esc(documentCopy.registrar)}<span class="by-story-paper-caret"></span></i><b>${esc(documentCopy.registrarName)}</b></span>
    </span>
-   <span class="by-story-paper-seal">KABUL<br>UNIVERSITY<br>REGISTRAR</span>
+   <span class="by-story-paper-seal">${documentCopy.seal}</span>
   </div>
   <svg class="by-story-route" viewBox="0 0 520 330" preserveAspectRatio="xMidYMid meet" focusable="false"><path class="by-story-lane by-story-lane-a" d="M196 170 H255 Q280 170 280 145 V120 Q280 96 307 96 H348" /><path class="by-story-lane by-story-lane-b" d="M280 170 V228 Q280 252 306 252 H348" /><circle cx="280" cy="170" r="5"/><circle cx="348" cy="96" r="4"/><circle cx="348" cy="252" r="4"/><g class="by-story-particles"><circle class="by-story-particle by-story-particle-a" r="3.6" style="--d:58%"/><circle class="by-story-particle by-story-particle-a" r="2.6" style="--d:78%"/><circle class="by-story-particle by-story-particle-a" r="3" style="--d:92%"/><circle class="by-story-particle by-story-particle-b" r="3.6" style="--d:54%"/><circle class="by-story-particle by-story-particle-b" r="2.6" style="--d:76%"/><circle class="by-story-particle by-story-particle-b" r="3" style="--d:90%"/></g></svg>
   <div class="by-story-evidence"><span class="by-story-evidence-symbol">✓</span><div class="by-story-outcome"><small>${esc(storyCopy.outcome)}</small><strong>${esc(storyCopy.degree)}</strong><span class="by-story-outcome-status" data-state="met">${esc(storyCopy.met)}</span></div></div>
@@ -278,8 +283,8 @@ app.innerHTML=`<div class="site"><a class="skip-link" href="#top">${esc(t.skipTo
  <div class="by-discovery-art" aria-hidden="true">
   <svg class="by-discovery-map" viewBox="0 0 540 330" preserveAspectRatio="xMidYMid meet" focusable="false">
    <path class="by-discovery-orbit" d="M398 34 C486 34 512 106 512 170 S486 306 398 306"/>
-   <path class="by-discovery-trail" d="M338 60 C392 60 398 118 410 150 M338 158 H412 M338 256 C392 256 398 206 410 182"/>
-   <circle cx="338" cy="60" r="4"/><circle cx="338" cy="158" r="4"/><circle cx="338" cy="256" r="4"/>
+   <path class="by-discovery-trail" d="M338 68 C392 68 398 118 410 140 M338 155 H412 M338 242 C392 242 398 192 410 170"/>
+   <circle cx="338" cy="68" r="4"/><circle cx="338" cy="155" r="4"/><circle cx="338" cy="242" r="4"/>
   </svg>
   <span class="by-discovery-marker by-discovery-marker-one"><span class="by-discovery-marker-icon">01</span><span class="by-discovery-marker-copy"><strong>${esc(storyCopy.lead)}</strong><small>${esc(storyCopy.leadNote)}</small><span class="by-discovery-tag" data-state="unknown">${esc(storyCopy.unverified)}</span></span></span>
   <span class="by-discovery-marker by-discovery-marker-two"><span class="by-discovery-marker-icon">02</span><span class="by-discovery-marker-copy"><strong>${esc(storyCopy.source)}</strong><small>${esc(storyCopy.sourceNote)}</small><span class="by-discovery-tag" data-state="source">${esc(storyCopy.sourceTag)}</span></span></span>

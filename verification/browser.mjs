@@ -19,6 +19,10 @@ const api=createInferenceServer({catalog:createScholarshipCatalog([localProgram]
 await new Promise(resolve=>api.listen(0,'127.0.0.1',resolve));
 const apiUrl=`http://127.0.0.1:${api.address().port}`;
 let browser;
+// Teardown is bounded. An HTTP server close waits for every live connection, so a
+// single keep-alive socket or a frozen Chromium used to leave the child running
+// forever; the parallel runner then waited on a process that would never exit.
+const closeWithin=async(label,fn)=>{let timer;try{await Promise.race([fn(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(`${label} teardown timed out`)),15000);})]);}catch(error){console.error(JSON.stringify({event:'teardown_failed',stage:label,message:error.message}));}finally{clearTimeout(timer);}};
 try{browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});}catch(error){await vite.close();await new Promise(resolve=>api.close(resolve));documents.close();rmSync(documentDir,{recursive:true,force:true});throw error;}
 const evidence=normalizeEvidence(JSON.stringify({criteria:[{kind:'transcripts',required:true,excerpt:'Applicants must provide academic transcripts.',en:'Provide transcripts.',fa:'اسناد تحصیلی ارائه کنید.',ps:'تحصیلي اسناد وړاندې کړئ.'}],funding:['Tuition fees are covered.'],deadline:null}),{text:'Applicants must provide academic transcripts. Tuition fees are covered.',sourceUrl:'https://university.example/award'});
 // The parallel runner starts one process per language; each one keeps the whole
@@ -486,4 +490,11 @@ try {
  if(!caseTimings.length)throw new Error("Browser filters matched no cases");
  report.caseTimings=caseTimings;
  console.log(JSON.stringify({mode:report.mode,cases:report.cases.length,passed:true,liveMetaVerified:false,liveGoogleSignInVerified:false,slowest:[...caseTimings].sort((a,b)=>b.ms-a.ms).slice(0,3)}));
-}finally{writeFileSync(reportPath,JSON.stringify(report,null,2));await browser.close();await vite.close();await new Promise(resolve=>api.close(resolve));documents.close();rmSync(documentDir,{recursive:true,force:true});}
+}finally{
+ writeFileSync(reportPath,JSON.stringify(report,null,2));
+ await closeWithin('browser',()=>browser.close());
+ await closeWithin('vite',()=>vite.close());
+ try{api.closeAllConnections();}catch{/* Not exposed on older runtimes; closeWithin still bounds the wait. */}
+ await closeWithin('api',()=>new Promise(resolve=>api.close(resolve)));
+ try{documents.close();rmSync(documentDir,{recursive:true,force:true});}catch(error){console.error(JSON.stringify({event:'teardown_failed',stage:'documents',message:error.message}));}
+}

@@ -69,6 +69,34 @@ try{
    // paper and cards swap sides while the SVG geometry does not, so it must mirror.
    const mirrored=/^matrix\(-1,\s*0,\s*0,\s*1/.test(narrative.routeTransform??'');
    if(narrative.routeDisplay!=='none')check(language==='en'?!mirrored:mirrored,`${label}: story connector is not mirrored for the reading direction (${narrative.routeTransform})`);
+   // Where the diagram renders, its fragments must render too. Hiding them with
+   // CSS used to pass because the travel assertion was skipped for unrendered nodes.
+   if(narrative.routeDisplay!=='none')check(narrative.particleRendered,`${label}: document particles are not rendered beside the desktop diagram`);
+
+   // PathFinder: the chapter numeral must stand alone (an older workspace icon
+   // chip painted a second glyph beside it), the guidance panel must size to its
+   // own content instead of stretching to the intro, and the five-stop connector
+   // must survive the editorial override of the old timeline.
+   const pathfinder=await page.evaluate(()=>{
+    const note=document.querySelector('.pathfinder-live #next-steps h2');
+    const live=document.querySelector('.pathfinder-live');
+    const empty=document.querySelector('.pathfinder-live .empty-note');
+    const stop=document.querySelector('.pathfinder-timeline');
+    const before=note?getComputedStyle(note,'::before'):null;
+    return {
+     heading:!!document.querySelector('#pathfinder-dashboard-title'),
+     headingGlyph:before?before.display:null,
+     emptyGlyph:empty?getComputedStyle(empty,'::before').display:null,
+     connector:stop?getComputedStyle(stop,'::before').backgroundImage:null,
+     // The guidance block used to reserve 150px even when empty, which is what
+     // pushed the message into the middle of a tall void.
+     reserved:empty?.parentElement?getComputedStyle(empty.parentElement).minHeight:null
+    };
+   });
+   check(pathfinder.heading&&pathfinder.headingGlyph==='none',`${label}: PathFinder heading regained a decorative icon block (${JSON.stringify(pathfinder.headingGlyph)})`);
+   check(pathfinder.emptyGlyph!=='block',`${label}: PathFinder empty state regained a decorative glyph`);
+   check(/linear-gradient/.test(pathfinder.connector??''),`${label}: PathFinder lost its five-stop connector`);
+   check(pathfinder.reserved==='0px',`${label}: PathFinder guidance block reserves empty height (${pathfinder.reserved})`);
 
    const height=await page.evaluate(()=>document.documentElement.scrollHeight);
    const step=Math.max(200,Math.round(viewport.height*0.75));

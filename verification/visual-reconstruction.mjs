@@ -40,6 +40,10 @@ try {
     await page.goto(base, {waitUntil: 'networkidle'});
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(600);
+    // Locator captures of a section would otherwise include the sticky header
+    // painted over its top. The product keeps scroll-padding-top for real anchor
+    // navigation; this only keeps the evidence crops honest.
+    await page.addStyleTag({content: '.site > .header{position:static !important}'});
     await page.screenshot({path: `verification/reconstruction/${prefix}-hero-1440-${language}.png`});
     if (language === 'en') {
       for (const [name, selector] of sections.slice(1)) {
@@ -65,6 +69,7 @@ try {
     await page.goto(base, {waitUntil: 'networkidle'});
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(500);
+    await page.addStyleTag({content: '.site > .header{position:static !important}'});
     const suffix = language === 'en' ? '' : `-${language}`;
     await page.screenshot({path: `verification/reconstruction/${prefix}-hero-390${suffix}.png`});
     if (language === 'en') for (const [name, selector] of sections.slice(1)) {

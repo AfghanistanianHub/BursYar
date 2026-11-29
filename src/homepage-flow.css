@@ -814,6 +814,7 @@ html[dir=rtl] #top>.by-story-scene .by-story-paper{transform:rotate(3.5deg)}
 html #top>.by-story-scene .by-story-paper-fold{
   position:absolute;
   top:0;
+  direction:ltr;
   inset-inline-end:0;
   width:17%;
   height:12%;
@@ -824,6 +825,7 @@ html #top>.by-story-scene .by-story-paper-fold{
 html #top>.by-story-scene .by-story-paper-chrome{
   position:absolute;
   top:1.6%;
+  direction:ltr;
   inset-inline-start:3.4%;
   display:flex;
   gap:3.5px;
@@ -1302,9 +1304,13 @@ html #top>.by-discovery-scene .by-discovery-heading>p:not(.by-story-eyebrow){
 html #top>.by-discovery-scene .by-story-link{color:#1e3a5f}
   html #top>.by-discovery-scene .by-discovery-art{
     position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-evenly;
     width:100%;
     min-width:0;
-    aspect-ratio:540/340;
+    aspect-ratio:540/310;
+    padding-block:14px;
     container-type:inline-size;
     background:#fffdf7;
     border:1px solid #cfc6b9;
@@ -1338,16 +1344,16 @@ html #top>.by-discovery-scene .by-discovery-map circle{
   stroke-width:2;
 }
 html #top>.by-discovery-scene .by-discovery-marker{
-  position:absolute;
+  position:relative;
   z-index:1;
-  inset-inline-start:7%;
+  margin-inline-start:7%;
   display:grid;
   grid-template-columns:30px minmax(0,1fr);
   gap:12px;
   align-items:start;
   width:56%;
   min-width:0;
-  padding:16px 0;
+  padding:14px 0;
   background:transparent;
   border:0;
   border-bottom:1px solid #e6ded2;
@@ -1355,9 +1361,8 @@ html #top>.by-discovery-scene .by-discovery-marker{
   box-shadow:none;
 }
 html #top>.by-discovery-scene .by-discovery-marker:last-of-type{border-bottom:0}
-html #top>.by-discovery-scene .by-discovery-marker-one{top:7%}
-html #top>.by-discovery-scene .by-discovery-marker-two{top:37%}
-html #top>.by-discovery-scene .by-discovery-marker-three{top:67%}
+/* The three ledger entries share the sheet's full height evenly; the lane
+   geometry in the SVG is anchored to these centres (22%, 50%, 78%). */
 html #top>.by-discovery-scene .by-discovery-marker-icon{
   display:grid;
   place-items:center;
@@ -1452,7 +1457,7 @@ html[dir=rtl] #top>.by-discovery-scene .by-discovery-map{transform:scaleX(-1)}
   }
   html #top>.by-discovery-scene .by-discovery-heading h2{font-size:clamp(30px,8vw,40px)}
   html #top>.by-discovery-scene .by-discovery-art{
-    display:grid;
+    display:block;
     width:min(100%,520px);
     margin-inline:auto;
     aspect-ratio:auto;
@@ -1462,6 +1467,7 @@ html[dir=rtl] #top>.by-discovery-scene .by-discovery-map{transform:scaleX(-1)}
   html #top>.by-discovery-scene .by-discovery-marker{
     position:relative;
     inset:auto;
+    margin-inline:0;
     width:100%;
     padding:13px 0;
     gap:11px;
@@ -1473,18 +1479,28 @@ html[dir=rtl] #top>.by-discovery-scene .by-discovery-map{transform:scaleX(-1)}
   html #top>.by-discovery-scene .by-discovery-marker-icon{width:28px;height:28px;font-size:10.5px}
   html #top>.by-discovery-scene .by-discovery-marker-copy strong{font-size:13px}
   html #top>.by-discovery-scene .by-discovery-marker-copy small{font-size:10.5px}
+  /* On a phone the round seal left most of a 96px band empty. The same stamp
+     becomes a full-width footer, so the sheet ends on a deliberate mark. */
   html #top>.by-discovery-scene .by-discovery-core{
     position:relative;
     top:auto;
     inset-inline-end:auto;
     translate:none;
-    justify-self:end;
-    width:96px;
-    height:96px;
-    margin-top:16px;
-    box-shadow:0 0 0 9px rgba(30,58,95,.07);
+    place-content:normal;
+    display:flex;
+    width:auto;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px;
+    height:auto;
+    margin-top:12px;
+    padding:10px 14px;
+    border-radius:2px;
+    text-align:start;
+    box-shadow:none;
   }
-  html #top>.by-discovery-scene .by-discovery-core strong{font-size:16px}
+  html #top>.by-discovery-scene .by-discovery-core-ring{display:none}
+  html #top>.by-discovery-scene .by-discovery-core strong{font-size:13px}
   html #top>.by-discovery-scene .by-discovery-core small{font-size:7px}
   html #top>.by-discovery-scene .by-story-footnote{grid-column:1}
 }
@@ -1599,6 +1615,10 @@ html[dir=rtl] #top>.by-discovery-scene .by-discovery-map{transform:scaleX(-1)}
     height:1px;
     background:linear-gradient(90deg,rgba(182,195,207,0),#b6c3cf 6%,#b6c3cf 94%,rgba(182,195,207,0));
   }
+  /* The connector fades out along the reading direction, not towards the last stop. */
+  html[dir=rtl] #top>.pathfinder-dashboard .pathfinder-timeline::before{
+    background:linear-gradient(270deg,rgba(182,195,207,0),#b6c3cf 6%,#b6c3cf 94%,rgba(182,195,207,0));
+  }
   html #top>.pathfinder-dashboard .pathfinder-timeline li{
     position:relative;
     margin:0;
@@ -1681,7 +1701,7 @@ html[dir=rtl] #top>.by-discovery-scene .by-discovery-map{transform:scaleX(-1)}
     flex-direction:column;
     align-self:stretch;
     min-width:0;
-    padding:clamp(24px,3vw,38px);
+    padding:clamp(22px,2.6vw,32px);
     background:#f5f0e8;
     border:1px solid #cfc6b9;
     border-radius:2px;
@@ -1696,6 +1716,15 @@ html[dir=rtl] #top>.by-discovery-scene .by-discovery-map{transform:scaleX(-1)}
     height:3px;
     background:#1e3a5f;
   }
+  /* The chapter owns its numbering: the older workspace icon chips (a rounded
+     square before the heading and a magnifier before the empty state) read as a
+     second, stray glyph next to the step numeral. */
+  html #top>.pathfinder-dashboard #next-steps h2::before,
+  html #top>.pathfinder-dashboard .empty-note::before{display:none}
+  /* The panel fills its row, and the guidance block grows inside it, so a longer
+     RTL headline never leaves a hole between the card and the route. */
+  html #top>.pathfinder-dashboard .pathfinder-live>#next-steps{flex:1;justify-content:flex-start}
+  html #top>.pathfinder-dashboard #next-actions{flex:1}
   html #top>.pathfinder-dashboard .pathfinder-live>p:first-child{margin-top:0}
   html #top>.pathfinder-dashboard .pathfinder-live #next-steps h2{
     margin:0 0 14px;
@@ -1728,9 +1757,12 @@ html[dir=rtl] #top>.by-discovery-scene .by-discovery-map{transform:scaleX(-1)}
     letter-spacing:-.02em;
     line-height:1.25;
   }
-  html #top>.pathfinder-dashboard #next-actions{border-inline-start:0;margin:0}
+  /* The old dashboard reserved 150px for the guidance block; in this chapter the
+     panel sizes to the message, which is what removed the centred void. */
+  html #top>.pathfinder-dashboard #next-actions{border-inline-start:0;margin:0;min-height:0;padding:0}
   html #top>.pathfinder-dashboard #next-actions>p{margin:0;font-size:13px;line-height:1.7}
   html #top>.pathfinder-dashboard .empty-note{
+    text-align:start;
     background:transparent;
     border:0;
     border-top:1px solid #d8d0c8;
