@@ -293,6 +293,7 @@ export function mountDocuments(root,language='en'){
   const readerHeading=element('h3',readerCopy.title,content);
   readerHeading.id='document-reader-heading';readerHeading.tabIndex=-1;
   const documentNotice=element('p',doc.consistency==='discrepancy_requires_review'?t.conflict:doc.reviewedAt?t.done:t.pending,content);
+  documentNotice.classList.toggle('document-conflict',doc.consistency==='discrepancy_requires_review');
   // An identical copy is legal to keep, but it must not be invisible: the copy is
   // what a reader deletes when the library fills up.
   if(doc.duplicateOf)element('p',t.duplicateNote,content).className='document-duplicate-note';
@@ -379,7 +380,7 @@ export function mountDocuments(root,language='en'){
    publish(profile);
    status.textContent=(mappingCopy[language]??mappingCopy.en).saved;
   });
-  const remove=element('button',t.remove,content);remove.type='button';remove.className='text-button danger';remove.addEventListener('click',()=>busy(async()=>{await api(`/api/documents/${doc.id}`,'DELETE');current=null;content.replaceChildren();publish(await api('/api/profile'));status.textContent=t.deleted;/* An empty reader must not keep claiming the review stage is current. */setDocumentStage('upload');await refreshLibrary();}));
+  const remove=element('button',t.remove,content);remove.type='button';remove.className='text-button danger';remove.dataset.action='delete-document';remove.addEventListener('click',()=>busy(async()=>{await api(`/api/documents/${doc.id}`,'DELETE');current=null;content.replaceChildren();publish(await api('/api/profile'));status.textContent=t.deleted;/* An empty reader must not keep claiming the review stage is current. */setDocumentStage('upload');await refreshLibrary();}));
  }
  async function saveExtractedText(text,method){
   if(!consent.checked)throw Object.assign(Error('Consent required'),{code:'error'});
