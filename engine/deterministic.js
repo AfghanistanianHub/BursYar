@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-import {assessRequirement} from './eligibility.js';
+import {assessRequirement,usableProfileFact} from './eligibility.js';
 const date=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s.replace('Z','.000Z');
 // Only trusted server configuration can create a reviewed catalog. Browser
 // criteria and model interpretations are never accepted by this interface.
@@ -21,7 +21,6 @@ export function createScholarshipCatalog(programs,{now=Date.now}={}){
   const p=entries.get(id);if(!p||Date.parse(p.review.expiresAt)<=now()||Date.parse(p.review.reviewedAt)>now())throw Error('Scholarship unavailable');return structuredClone(p);
  }});
 }
-function fact(profile,key){const f=profile?.[key];return f&&['user_declared','document_extracted','issuer_verified'].includes(f.origin)&&f.reviewStatus!=='pending'&&f.verificationStatus!=='rejected'&&f.contradicted!==true?f:null;}
 const bool=(v,pass)=>typeof v==='boolean'?(v===pass?'met':'not_met'):'unknown';
 function evaluate(r,profile,depth=0){
  if(r.ambiguous===true||r.conflicting===true||depth>2)return 'unknown';
@@ -32,22 +31,22 @@ function evaluate(r,profile,depth=0){
   return statuses.includes('met')?'met':statuses.every(s=>s==='not_met')?'not_met':'unknown';
  }
  if(r.type==='academic_minimum'){
-  const v=fact(profile,'academicScore')?.value;
+  const v=usableProfileFact(profile,'academicScore')?.value;
   if(!v||!Number.isFinite(v.score)||!Number.isFinite(v.scale)||!Number.isFinite(r.minimum)||!Number.isFinite(r.scale)||r.scale<=0||r.minimum<0||r.minimum>r.scale||v.scale!==r.scale||v.score<0||v.score>v.scale)return 'unknown';
   return v.score>=r.minimum?'met':'not_met';
  }
  if(r.type==='document_available'){
-  const v=fact(profile,'documents')?.value;
+  const v=usableProfileFact(profile,'documents')?.value;
   if(!['transcripts','language_certificate','passport','recommendation'].includes(r.document)||!Array.isArray(v)||v.some(x=>typeof x!=='string'))return 'unknown';
   // Absence from an incomplete inventory is missing evidence, not proof of absence.
   return v.includes(r.document)?'met':'unknown';
  }
  if(r.type==='deadline'){
-  const v=fact(profile,'applicationSubmitted')?.value;
+  const v=usableProfileFact(profile,'applicationSubmitted')?.value;
   return date(v)&&date(r.deadline)?Date.parse(v)<=Date.parse(r.deadline)?'met':'not_met':'unknown';
  }
- if(r.type==='funding_condition'&&r.field==='fullTimeEnrollment'&&typeof r.expected==='boolean')return bool(fact(profile,r.field)?.value,r.expected);
- if(r.type==='documented_exemption'&&r.field==='languageExemption'&&r.expected===true)return bool(fact(profile,r.field)?.value,true);
+ if(r.type==='funding_condition'&&r.field==='fullTimeEnrollment'&&typeof r.expected==='boolean')return bool(usableProfileFact(profile,r.field)?.value,r.expected);
+ if(r.type==='documented_exemption'&&r.field==='languageExemption'&&r.expected===true)return bool(usableProfileFact(profile,r.field)?.value,true);
  return 'unknown';
 }
 export function evaluateReviewedScholarship(program,profile){
