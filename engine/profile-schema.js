@@ -1,6 +1,9 @@
-export const PROFILE_FIELDS=['degree','languageTest','academicHistory','languages','targetDegree','deferredOffer','continuingSameDegree','courseStart','testExpiry','academicScore','gpa','documents','applicationSubmitted','fullTimeEnrollment','languageExemption','educationCountry','credentialType','completion','started','ended','transcriptAvailable','graduationCertificateAvailable','qualificationInstitution','qualificationProgramme'];
+import {isLanguageCertificate} from './language-qualification.js';
+
+export const PROFILE_FIELDS=['degree','languageTest','academicHistory','languages','targetDegree','deferredOffer','continuingSameDegree','courseStart','testExpiry','academicScore','gpa','documents','applicationSubmitted','fullTimeEnrollment','languageExemption','educationCountry','credentialType','completion','started','ended','transcriptAvailable','graduationCertificateAvailable','qualificationInstitution','qualificationProgramme','languageCertificate'];
 const date=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
 export function validProfileValue(key,value){
+ if(key==='languageCertificate')return isLanguageCertificate(value);
  if(key==='educationCountry')return value==='AF';
  if(key==='credentialType')return ['grade_12_general','grade_12_vocational','bachelor','medical_doctor','doctor_of_veterinary_medicine','master','class_14_vocational'].includes(value);
  if(key==='completion')return ['awarded','in_progress','interrupted'].includes(value);
