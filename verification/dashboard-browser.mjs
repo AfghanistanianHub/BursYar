@@ -88,7 +88,8 @@ try {
   await page.route('**/src/auth.js', route => route.fulfill({contentType:'text/javascript', body:authMock}));
   const proxy = async route=>{
     const request = route.request();
-    const path = new URL(request.url()).pathname;
+    const target = new URL(request.url());
+    const path = target.pathname + target.search;
     if (path==='/api/analyze') throw Error('Inference forbidden');
     if (unavailable && path==='/api/documents') {
       return route.fulfill({status:503,json:{error:'unavailable'}});
@@ -131,7 +132,9 @@ try {
   await expect(record.getByRole('heading',{name:'Academic record'})).toBeVisible();
   await expect(record.getByText('Equivalency: not established',{exact:true})).toBeVisible();
   // The server classifies; the panel shows the localized label, not the code.
-  await expect(record.getByText('Technical and vocational',{exact:false})).toBeVisible();
+  // The credential options now carry localized parenthetical labels too, so
+  // this assertion is scoped to the fact value rather than the whole panel.
+  await expect(record.locator('.academic-fact').getByText('Technical and vocational',{exact:true})).toBeVisible();
   await expect(record.locator('.academic-fact .academic-badge[data-state=missing]')).toHaveCount(2);
   await expect(record.getByText('78 out of 100',{exact:true})).toBeVisible();
   await expect(record.getByText('1398 · Solar Hijri → 1401 · Solar Hijri',{exact:true})).toBeVisible();

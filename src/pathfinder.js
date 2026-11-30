@@ -78,7 +78,10 @@ export function buildPathfinderPlan({language, languageGuidance, qualificationAc
    dependencies:Array.isArray(guidance.dependencies)?guidance.dependencies.map(item=>text(item,null)).filter(Boolean):[],
    uncertainty:text(language.uncertainty,'unknown'),
    reassessWhen:text(guidance.reassessWhen,'A usable result or written institution decision is available.'),
-   recordStepId:safeId('language',language.policyId,language.reason)
+   // The account plan identifies a language step by its barrier alone
+   // (guidanceSteps in assessment-plan.js), so the same reviewed action keeps
+   // one stable id even when the policy changes institution.
+   recordStepId:safeId('language',language.reason)
   });
  }
  for (const step of Array.isArray(qualificationSteps)?qualificationSteps:[]) {

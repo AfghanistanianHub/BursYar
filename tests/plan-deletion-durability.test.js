@@ -67,6 +67,56 @@ function account({rows = [], put = 'conflict'} = {}) {
  };
 }
 
+test('a reused request id cannot replay a different put payload', () => {
+ const {store, close} = openStore();
+ try {
+  const requestId = randomUUID();
+  const first = recordFor('award-idem');
+  const created = store.putPlan('alice', 'award-idem', {version: 0, requestId, record: first});
+  assert.equal(created.ok, true);
+  const replay = store.putPlan('alice', 'award-idem', {version: 0, requestId, record: first});
+  assert.equal(replay.ok, true);
+  assert.equal(replay.replayed, true, 'the same operation is idempotent');
+
+  // The same key with a different evaluation is a different operation. It must
+  // not be answered with the old record as if the new edit had been saved.
+  const changed = recordFor('award-idem', '2026-02-15T00:00:00.000Z');
+  const mismatched = store.putPlan('alice', 'award-idem', {version: 0, requestId, record: changed});
+  assert.equal(mismatched.ok, false);
+  assert.equal(mismatched.code, 'conflict');
+  assert.equal(store.listPlans('alice').find(row => row.id === 'award-idem').version, 1);
+ } finally {
+  close();
+ }
+});
+
+test('a reused request id cannot report a live plan as deleted', () => {
+ const {store, close} = openStore();
+ try {
+  const requestId = randomUUID();
+  const rec = recordFor('award-delete-replay');
+  assert.equal(store.putPlan('alice', 'award-delete-replay', {version: 0, requestId, record: rec}).ok, true);
+
+  // Reusing the put's key for a delete is a different operation. Reporting
+  // success here would tell the device the plan is gone while it is still live.
+  const falselyDeleted = store.deletePlan('alice', 'award-delete-replay', {version: 1, requestId});
+  assert.equal(falselyDeleted.ok, false);
+  assert.equal(falselyDeleted.code, 'conflict');
+  assert.equal(store.listPlans('alice').find(row => row.id === 'award-delete-replay').deleted, false);
+
+  // A real delete and its own retry remain idempotent.
+  const deleteId = randomUUID();
+  const deleted = store.deletePlan('alice', 'award-delete-replay', {version: 1, requestId: deleteId});
+  assert.equal(deleted.deleted, true);
+  const replayed = store.deletePlan('alice', 'award-delete-replay', {version: 1, requestId: deleteId});
+  assert.equal(replayed.ok, true);
+  assert.equal(replayed.replayed, true);
+  assert.equal(replayed.deleted, true);
+ } finally {
+  close();
+ }
+});
+
 test('a plan deleted after the retention window cannot be recreated by a stale device', () => {
  const {store, close} = openStore();
  try {

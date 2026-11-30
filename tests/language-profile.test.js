@@ -121,6 +121,14 @@ test('the language route reads stored facts and refuses an unauthenticated reque
   assert.equal(body.evaluation.status, 'met');
   assert.equal(body.policy.cycle, '2027/2028 Winter Session');
 
+  // The merged intelligence workstream reviews three policies. The route must
+  // select one by an allowlisted id and refuse anything else.
+  const oxford = await (await request('/api/language?policy=oxford-graduate')).json();
+  assert.equal(oxford.policy.policyId, 'oxford-graduate');
+  assert.equal(oxford.policy.institution, 'University of Oxford');
+  assert.equal(oxford.evaluation.policyId, 'oxford-graduate');
+  assert.equal((await request('/api/language?policy=not-a-policy')).status, 400);
+
   assert.equal((await request('/api/family/child/language')).status, 403);
   assert.equal((await request('/api/language/extra')).status, 404);
  } finally {

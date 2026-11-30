@@ -330,7 +330,15 @@ export class DocumentStore {
    // A lost response is retried with the same request id. Returning the
    // committed row keeps a retry idempotent instead of bumping the version or
    // reporting a conflict the student would have to resolve.
-   if(existing&&existing.request_id===input.requestId){const view=this.planView(existing);this.db.exec('ROLLBACK');return {ok:true,replayed:true,...view};}
+   if(existing&&existing.request_id===input.requestId){
+    const view=this.planView(existing);
+    // A retry repeats the committed operation: same expected version and the
+    // same record. Reusing the key for another payload is not a replay, and
+    // answering it with the old row would hide a lost write.
+    const replay=!existing.deleted&&existing.version===input.version+1&&JSON.stringify(view.record)===JSON.stringify(input.record);
+    this.db.exec('ROLLBACK');
+    return replay?{ok:true,replayed:true,...view}:{ok:false,code:'conflict',current:view};
+   }
    if(!existing&&input.version!==0){this.db.exec('ROLLBACK');return {ok:false,code:'conflict',current:null};}
    if(existing&&existing.version!==input.version){const view=this.planView(existing);this.db.exec('ROLLBACK');return {ok:false,code:'conflict',current:view};}
    const creating=!existing||existing.deleted;
@@ -370,7 +378,14 @@ export class DocumentStore {
    this.assertWritable(uid);
    const existing=this.planRow(owner,id);
    if(!existing){this.db.exec('ROLLBACK');return {ok:true,id,version:0,updatedAt:null,deleted:false,record:null};}
-   if(existing.request_id===input.requestId){const view=this.planView(existing);this.db.exec('ROLLBACK');return {ok:true,replayed:true,...view};}
+   if(existing.request_id===input.requestId){
+    const view=this.planView(existing);
+    // Only the same completed deletion replays. A key reused after a put must
+    // not report that a still-live plan was deleted.
+    const replay=!!existing.deleted&&existing.version===input.version+1;
+    this.db.exec('ROLLBACK');
+    return replay?{ok:true,replayed:true,...view}:{ok:false,code:'conflict',current:view};
+   }
    if(existing.version!==input.version){const view=this.planView(existing);this.db.exec('ROLLBACK');return {ok:false,code:'conflict',current:view};}
    const version=existing.version+1;
    this.db.prepare('UPDATE plans SET version=?,updated_at=?,deleted=1,request_id=?,data=NULL WHERE owner=? AND id=?').run(version,now,input.requestId,owner,id);

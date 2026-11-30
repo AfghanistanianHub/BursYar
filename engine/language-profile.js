@@ -5,17 +5,54 @@
 // another test's scale and never claims an institutional exemption: those are
 // the institution's decisions, and the copy says so.
 import {
- evaluateUbcLanguage, ubcLanguageGuidance, UBC_LANGUAGE_SOURCE, UBC_LANGUAGE_EXCERPT
+ evaluateLanguagePolicy, languageGuidanceFor, LANGUAGE_POLICIES,
+ UBC_LANGUAGE_SOURCE, UBC_LANGUAGE_EXCERPT
 } from './language-qualification.js';
 
+export const DEFAULT_LANGUAGE_POLICY = 'ubc-undergraduate';
+
+// UBC is the default record and the only policy whose review window and cycle
+// are recorded here. The intelligence workstream owns the other reviewed
+// policies; this module must not invent a cycle or a review date for them.
+const POLICY_META = Object.freeze({
+ 'ubc-undergraduate': {cycle: '2027/2028 Winter Session', reviewedOn: '2026-11-29', reviewUntil: '2026-12-13'},
+ 'oxford-graduate': {},
+ 'eth-zurich-master': {}
+});
+
 export const LANGUAGE_POLICY = Object.freeze({
- institution: 'UBC',
+ policyId: DEFAULT_LANGUAGE_POLICY,
+ institution: 'University of British Columbia',
  source: UBC_LANGUAGE_SOURCE,
  excerpt: UBC_LANGUAGE_EXCERPT,
- cycle: '2027/2028 Winter Session',
- reviewedOn: '2026-11-29',
- reviewUntil: '2026-12-13'
+ cycle: POLICY_META[DEFAULT_LANGUAGE_POLICY].cycle,
+ reviewedOn: POLICY_META[DEFAULT_LANGUAGE_POLICY].reviewedOn,
+ reviewUntil: POLICY_META[DEFAULT_LANGUAGE_POLICY].reviewUntil
 });
+
+export const LANGUAGE_POLICY_IDS = Object.freeze(Object.keys(LANGUAGE_POLICIES));
+
+export function isLanguagePolicyId(value) {
+ return typeof value === 'string' && Object.hasOwn(LANGUAGE_POLICIES, value);
+}
+
+export function languagePolicyList() {
+ return LANGUAGE_POLICY_IDS.map(id => ({id, institution: LANGUAGE_POLICIES[id].institution}));
+}
+
+function policyView(policyId) {
+ const policy = LANGUAGE_POLICIES[policyId];
+ const meta = POLICY_META[policyId] ?? {};
+ return {
+  policyId,
+  institution: policy.institution,
+  source: policy.sourceUrl,
+  excerpt: policy.excerpt,
+  cycle: meta.cycle ?? null,
+  reviewedOn: meta.reviewedOn ?? null,
+  reviewUntil: meta.reviewUntil ?? null
+ };
+}
 
 // The original scale of each test, shown beside the score. No conversion table
 // exists here on purpose: a band, a TOEFL total and a Duolingo score are not
@@ -65,8 +102,12 @@ export function languageConflicts(profile) {
  return [...new Set(conflicts)];
 }
 
-export function languageProfile(profile, {asOf} = {}) {
- const evaluation = asOf ? evaluateUbcLanguage(profile, {asOf}) : evaluateUbcLanguage(profile);
+// `policyId` selects one reviewed policy. The caller (the HTTP route) is
+// responsible for validating it, so an unknown id is a programming error here
+// rather than a silent fallback to a different institution's rule.
+export function languageProfile(profile, {asOf, policyId = DEFAULT_LANGUAGE_POLICY} = {}) {
+ if (!isLanguagePolicyId(policyId)) throw Object.assign(new TypeError('Unknown language policy'), {code: 'unknown_language_policy'});
+ const evaluation = asOf ? evaluateLanguagePolicy(policyId, profile, {asOf}) : evaluateLanguagePolicy(policyId, profile);
  const certificate = profile?.languageCertificate ?? null;
  return {
   contractVersion: 1,
@@ -76,14 +117,18 @@ export function languageProfile(profile, {asOf} = {}) {
   certificateFact: factView(certificate),
   tests: LANGUAGE_TESTS,
   evaluation,
-  guidance: ubcLanguageGuidance(evaluation),
+  guidance: languageGuidanceFor(evaluation),
   conflicts: languageConflicts(profile),
   evidence: {
    languageTest: factView(profile?.languageTest),
    languageExemption: factView(profile?.languageExemption),
+   languageWaiver: factView(profile?.languageWaiver),
+   graduateOffer: factView(profile?.graduateOffer),
+   languageOfInstruction: factView(profile?.languageOfInstruction),
    testExpiry: factView(profile?.testExpiry),
    courseStart: factView(profile?.courseStart)
   },
-  policy: LANGUAGE_POLICY
+  policy: policyView(policyId),
+  policies: languagePolicyList()
  };
 }

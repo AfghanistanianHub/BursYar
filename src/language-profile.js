@@ -27,17 +27,21 @@ export const languageProfileCopy = {
    language_evidence_unresolved: 'The recorded certificate could not be used for this rule.',
    language_policy_review_required: 'The reviewed policy is outside its review window. It must be checked against the source before it is used.'
   },
+  reasonFallback: 'The reviewed policy did not settle this record.',
   evidence: 'Evidence and review', noEvidence: 'No linked evidence.',
   origin: {document_extracted: 'From your document', user_declared: 'Your declaration', issuer_verified: 'Issuer verified'},
   reviewStatus: {confirmed_by_user: 'Confirmed by you', corrected_by_user: 'Corrected by you', disputed: 'Disputed', pending: 'Pending review', conflicting: 'Conflicting', mapped_from_document: 'Mapped from a document line'},
   claimCount: ['1 linked claim', '{n} linked claims'],
   extracted: 'Result read from a document', waiver: 'Institutional waiver', expiry: 'Test expiry', courseStart: 'Course start',
   waiverNote: 'Only the institution can grant a waiver. A recorded waiver is your statement until the institution confirms it.',
-  noOffer: 'Conditional admission offer: not recorded. BursYar does not read offer letters; ask the institution whether a condition applies.',
+  waiverDecision: 'Recorded waiver decision', offerRecord: 'Graduate offer', instructionRecord: 'Language of instruction',
+  trustedEvidenceNote: 'Only an issuer-verified waiver, offer or instruction record can change this verdict.',
+  noOffer: 'An offer condition is read only when the offer record is issuer-verified. Ask the institution whether a condition applies.',
   conflicts: 'Conflicting language evidence', conflictsNote: 'These records disagree. Nothing has been chosen for you.',
   guidance: 'What this evidence needs next', guidanceNote: 'From the reviewed policy. Each item names the evidence and when to reassess.',
   requiredEvidence: 'Evidence', reassessWhen: 'Reassess', alternatives: 'Other routes',
-  source: 'Reviewed source', policyNote: 'Policy reviewed {date}. It applies to the {cycle} only.',
+  source: 'Reviewed source', policyLabel: 'Language policy', policyNote: 'Policy reviewed {date}. It applies to the {cycle} only.',
+  policyNoteShort: 'Reviewed source for {institution}. The receiving institution still decides what it accepts.',
   editor: 'Record or update your test result', editorNote: 'These are your own declarations. They do not verify the certificate.',
   kind: 'Test', date: 'Test date', overallField: 'Overall score', sectionField: 'Section score',
   consent: 'I confirm this matches my official result.', consentRequired: 'Confirm that this matches your official result before saving.',
@@ -53,9 +57,10 @@ export const languageProfileCopy = {
    language_evidence_unresolved: 'Resolve the conflicting language evidence before this verdict is used.',
    language_policy_review_required: 'BursYar must recheck the published policy before using it.'
   },
-  guidanceEvidenceText: 'One official result from a single sitting, or written confirmation of another accepted route.',
+  guidanceFallback: 'Ask the institution which English evidence or route applies to this programme.',
+  guidanceEvidenceText: 'The evidence named by the reviewed policy, or a written institutional decision.',
   guidanceReassessText: 'A usable result or a written institutional decision is available.',
-  alternativeLabels: {waiver_request: 'Institutional waiver request', vantage_one: 'UBC Vantage One'},
+  alternativeLabels: {waiver_request: 'Institutional waiver request', vantage_one: 'UBC Vantage One', recognised_test: 'Recognised test certificate', english_instruction_exemption: 'English-language instruction exemption', presessional_course: 'Pre-sessional English course'},
   states: {available: 'Recorded', missing: 'Not recorded', unknown: 'Unknown'}
  },
  fa: {
@@ -75,17 +80,21 @@ export const languageProfileCopy = {
    language_evidence_unresolved: 'سند ثبت‌شده برای این قاعده قابل استفاده نبود.',
    language_policy_review_required: 'سیاست بازبینی‌شده بیرون از بازهٔ بازبینی است و پیش از استفاده باید با منبع بررسی شود.'
   },
+  reasonFallback: 'سیاست بازبینی‌شده دربارهٔ این سند تصمیم نگرفت.',
   evidence: 'شواهد و بازبینی', noEvidence: 'هیچ شاهد مرتبطی ثبت نشده است.',
   origin: {document_extracted: 'از سند شما', user_declared: 'اعلام شما', issuer_verified: 'تأیید صادرکننده'},
   reviewStatus: {confirmed_by_user: 'تأییدشده توسط شما', corrected_by_user: 'اصلاح‌شده توسط شما', disputed: 'مورد اختلاف', pending: 'در انتظار بازبینی', conflicting: 'متعارض', mapped_from_document: 'از یک سطر سند نگاشت شد'},
   claimCount: ['یک شاهد مرتبط', '{n} شاهد مرتبط'],
   extracted: 'نتیجهٔ خوانده‌شده از سند', waiver: 'معافیت مؤسسه', expiry: 'پایان اعتبار آزمون', courseStart: 'آغاز دوره',
   waiverNote: 'معافیت را فقط مؤسسه می‌تواند بدهد. معافیت ثبت‌شده تا تأیید مؤسسه، اظهار خود شماست.',
-  noOffer: 'پیشنهاد پذیرش مشروط: ثبت نشده است. بورس‌یار نامهٔ پذیرش را نمی‌خواند؛ از مؤسسه بپرسید آیا شرطی وجود دارد.',
+  waiverDecision: 'تصمیم ثبت‌شدهٔ معافیت', offerRecord: 'پیشنهاد پذیرش تحصیلات تکمیلی', instructionRecord: 'زبان تحصیل',
+  trustedEvidenceNote: 'تنها معافیت، پیشنهاد پذیرش یا سند زبان تحصیل که صادرکننده تأیید کرده می‌تواند این نتیجه را تغییر دهد.',
+  noOffer: 'شرط انگلیسی پیشنهاد پذیرش تنها وقتی خوانده می‌شود که سند پیشنهاد از سوی صادرکننده تأیید شده باشد. از مؤسسه بپرسید آیا شرطی وجود دارد.',
   conflicts: 'شواهد زبانی متعارض', conflictsNote: 'این سوابق با هم نمی‌خوانند. هیچ‌چیز به‌جای شما انتخاب نشده است.',
   guidance: 'این شواهد اکنون به چه چیزی نیاز دارد', guidanceNote: 'از سیاست بازبینی‌شده. هر مورد سند لازم و زمان بازبینی را نام می‌برد.',
   requiredEvidence: 'سند', reassessWhen: 'بازبینی', alternatives: 'مسیرهای دیگر',
-  source: 'منبع بازبینی‌شده', policyNote: 'سیاست در {date} بازبینی شده و فقط برای {cycle} است.',
+  source: 'منبع بازبینی‌شده', policyLabel: 'سیاست زبان', policyNote: 'سیاست در {date} بازبینی شده و فقط برای {cycle} است.',
+  policyNoteShort: 'منبع بازبینی‌شده برای {institution}. تصمیم نهایی دربارهٔ پذیرش همچنان با مؤسسه است.',
   editor: 'ثبت یا به‌روزرسانی نتیجهٔ آزمون', editorNote: 'این‌ها اظهارات خود شماست؛ سند را تأیید نمی‌کند.',
   kind: 'آزمون', date: 'تاریخ آزمون', overallField: 'نمرهٔ کلی', sectionField: 'نمرهٔ بخش',
   consent: 'تأیید می‌کنم این با نتیجهٔ رسمی من می‌خواند.', consentRequired: 'پیش از ذخیره تأیید کنید که با نتیجهٔ رسمی شما می‌خواند.',
@@ -101,9 +110,10 @@ export const languageProfileCopy = {
    language_evidence_unresolved: 'پیش از استفاده از این نتیجه، شواهد زبانی متعارض را روشن کنید.',
    language_policy_review_required: 'بورس‌یار باید سیاست منتشرشده را پیش از استفاده دوباره بررسی کند.'
   },
-  guidanceEvidenceText: 'یک نتیجهٔ رسمی از یک نوبت آزمون، یا تأیید کتبی یک مسیر پذیرفته‌شدهٔ دیگر.',
+  guidanceFallback: 'از مؤسسه بپرسید کدام سند یا مسیر انگلیسی برای این برنامه پذیرفته می‌شود.',
+  guidanceEvidenceText: 'سندی که سیاست بازبینی‌شده نام می‌برد، یا تصمیم کتبی مؤسسه.',
   guidanceReassessText: 'نتیجهٔ قابل استفاده یا تصمیم کتبی مؤسسه در دسترس است.',
-  alternativeLabels: {waiver_request: 'درخواست معافیت از مؤسسه', vantage_one: 'مسیر Vantage One دانشگاه UBC'},
+  alternativeLabels: {waiver_request: 'درخواست معافیت از مؤسسه', vantage_one: 'مسیر Vantage One دانشگاه UBC', recognised_test: 'سند آزمون به‌رسمیت‌شناخته‌شده', english_instruction_exemption: 'معافیت زبان تحصیل انگلیسی', presessional_course: 'دورهٔ انگلیسی پیش‌آمادگی'},
   states: {available: 'ثبت‌شده', missing: 'ثبت نشده', unknown: 'نامعلوم'}
  },
  ps: {
@@ -123,17 +133,21 @@ export const languageProfileCopy = {
    language_evidence_unresolved: 'ثبت شوی سند دې قاعدې لپاره د کار وړ نه و.',
    language_policy_review_required: 'بیاکتل شوې تګلاره د بیاکتنې له دورې بهر ده او له کارولو مخکې باید له سرچینې سره وکتل شي.'
   },
+  reasonFallback: 'بیاکتل شوې تګلاره دا سند ونه ټاکه.',
   evidence: 'شواهد او بیاکتنه', noEvidence: 'هیڅ تړلی شاهد نه دی ثبت شوی.',
   origin: {document_extracted: 'ستاسو له سنده', user_declared: 'ستاسو اعلان', issuer_verified: 'د صادرونکي تایید'},
   reviewStatus: {confirmed_by_user: 'ستاسو لخوا تایید شوی', corrected_by_user: 'ستاسو لخوا سم شوی', disputed: 'اختلاف لري', pending: 'د بیاکتنې په تمه', conflicting: 'متضاد', mapped_from_document: 'له یوې سند کرښې ونیول شو'},
   claimCount: ['یو تړلی شاهد', '{n} تړلي شواهد'],
   extracted: 'له سنده لوستل شوې پایله', waiver: 'د ادارې معافیت', expiry: 'د ازموینې پای نېټه', courseStart: 'د کورس پیل',
   waiverNote: 'معافیت یوازې اداره ورکولی شي. ثبت شوی معافیت تر ادارې تایید پورې ستاسو اعلان دی.',
-  noOffer: 'مشروط منل: نه دی ثبت شوی. بورس‌یار د منلو لیک نه لولي؛ له ادارې وپوښتئ چې شرط شته که نه.',
+  waiverDecision: 'ثبت شوې د معافیت پرېکړه', offerRecord: 'د لوړو زده‌کړو منلو وړاندیز', instructionRecord: 'د تدریس ژبه',
+  trustedEvidenceNote: 'یوازې هغه معافیت، منلو وړاندیز یا د تدریس ژبې سند چې صادرونکي تایید کړی وي دا پایله بدلولی شي.',
+  noOffer: 'د منلو د انګلیسي شرط یوازې هغه وخت لوستل کیږي چې د منلو سند د صادرونکي لخوا تایید شوی وي. له ادارې وپوښتئ چې شرط شته که نه.',
   conflicts: 'متضادې ژبې شواهد', conflictsNote: 'دا سوابق سره سمون نه لري. هیچا ستاسو پر ځای نه دی ټاکلی.',
   guidance: 'دا شواهد اوس څه ته اړتیا لري', guidanceNote: 'له بیاکتل شوې تګلارې. هر مورد اړین سند او د بیا ارزونې وخت نوموي.',
   requiredEvidence: 'سند', reassessWhen: 'بیا ارزونه', alternatives: 'نورې لارې',
-  source: 'بیاکتل شوې سرچینه', policyNote: 'تګلاره په {date} بیاکتل شوې او یوازې د {cycle} لپاره ده.',
+  source: 'بیاکتل شوې سرچینه', policyLabel: 'د ژبې تګلاره', policyNote: 'تګلاره په {date} بیاکتل شوې او یوازې د {cycle} لپاره ده.',
+  policyNoteShort: 'د {institution} لپاره بیاکتل شوې سرچینه. وروستې پرېکړه بیا هم منونکې اداره کوي.',
   editor: 'د ازموینې پایله ثبت یا نوی کړئ', editorNote: 'دا ستاسو اعلان دی؛ سند نه تاییدوي.',
   kind: 'ازموینه', date: 'د ازموینې نېټه', overallField: 'ټوله نمره', sectionField: 'د برخې نمره',
   consent: 'تاییدوم چې دا زما له رسمي پایلې سره سمون لري.', consentRequired: 'له خوندي کولو مخکې تایید کړئ چې له رسمي پایلې سره سمون لري.',
@@ -149,9 +163,10 @@ export const languageProfileCopy = {
    language_evidence_unresolved: 'تر دې پرېکړې کارولو مخکې متضادې ژبې شواهد روښانه کړئ.',
    language_policy_review_required: 'بورس‌یار باید خپره شوې تګلاره له کارولو مخکې بیا وګوري.'
   },
-  guidanceEvidenceText: 'یوه رسمي پایله له یوې ناستې، یا د بل منل شوي مسیر لیکلی تایید.',
+  guidanceFallback: 'له ادارې وپوښتئ چې دې پروګرام ته کوم انګلیسي سند یا لاره منل کیږي.',
+  guidanceEvidenceText: 'هغه سند چې بیاکتل شوې تګلاره نوموي، یا د ادارې لیکلې پرېکړه.',
   guidanceReassessText: 'د کار وړ پایله یا د ادارې لیکلې پرېکړه شته.',
-  alternativeLabels: {waiver_request: 'د ادارې معافیت غوښتنه', vantage_one: 'د UBC Vantage One لاره'},
+  alternativeLabels: {waiver_request: 'د ادارې معافیت غوښتنه', vantage_one: 'د UBC Vantage One لاره', recognised_test: 'په رسمیت پېژندل شوی ازموینه سند', english_instruction_exemption: 'د انګلیسي تدریس ژبې معافیت', presessional_course: 'د انګلیسي مخکیني چمتووالي کورس'},
   states: {available: 'ثبت شوی', missing: 'نه دی ثبت شوی', unknown: 'نامعلوم'}
  }
 };
@@ -176,7 +191,8 @@ export function languageProfileModel({profile = {}, payload = null} = {}) {
   conflicts: Array.isArray(payload?.conflicts) ? payload.conflicts : [],
   fact: payload?.certificateFact ?? null,
   evidence: payload?.evidence ?? {},
-  policy: payload?.policy ?? null
+  policy: payload?.policy ?? null,
+  policies: Array.isArray(payload?.policies) ? payload.policies : []
  };
 }
 
@@ -188,6 +204,7 @@ export function mountLanguageProfile(root, language = 'en') {
  let epoch = 0;
  let busy = false;
  let notice = '';
+ let selectedPolicy = 'ubc-undergraduate';
 
  const el = (tag, parent, text) => { const node = document.createElement(tag); if (text !== undefined) node.textContent = text; if (parent) parent.append(node); return node; };
  const badge = (parent, text, state) => { const node = el('span', parent, text); node.className = 'academic-badge'; if (state) node.dataset.state = state; return node; };
@@ -207,6 +224,26 @@ export function mountLanguageProfile(root, language = 'en') {
   if (notice) { const status = el('p', section, notice); status.className = 'academic-notice'; status.setAttribute('role', 'status'); }
 
   const model = languageProfileModel({profile, payload});
+  // The reviewed policies differ by institution. The student chooses which
+  // policy to read; the server still computes every verdict.
+  if (model.policies.length > 1) {
+   const picker = el('div', section); picker.className = 'academic-field language-policy-picker';
+   const label = el('label', picker, t.policyLabel); label.htmlFor = 'language-policy';
+   const select = el('select', picker); select.id = 'language-policy'; select.dataset.policy = selectedPolicy;
+   for (const option of model.policies) { const item = el('option', select, option.institution ?? option.id); item.value = option.id; }
+   select.value = selectedPolicy;
+   select.addEventListener('change', () => { selectedPolicy = select.value; notice = ''; void load(); });
+  }
+  // The reviewed source belongs to the policy, not to the certificate, so it is
+  // shown even before a result is recorded.
+  if (model.policy?.source) {
+   const policy = el('p', section);
+   policy.className = 'academic-hint language-policy';
+   policy.textContent = model.policy.reviewedOn && model.policy.cycle
+    ? t.policyNote.replace('{date}', model.policy.reviewedOn).replace('{cycle}', model.policy.cycle)
+    : t.policyNoteShort.replace('{institution}', model.policy.institution ?? '');
+   const link = el('a', policy, t.source); link.href = model.policy.source; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.className = 'academic-source';
+  }
   if (!model.recorded) {
    el('p', section, t.empty).className = 'academic-empty';
    renderEditor(section, profile, payload);
@@ -242,7 +279,7 @@ export function mountLanguageProfile(root, language = 'en') {
   }
 
   if (model.reason) {
-   const reason = el('p', section, t.reason[model.reason] ?? model.reason);
+   const reason = el('p', section, t.reason[model.reason] ?? (language === 'en' ? model.reason : t.reasonFallback));
    reason.className = 'academic-hint';
   }
 
@@ -272,10 +309,14 @@ export function mountLanguageProfile(root, language = 'en') {
   };
   evidenceRow(t.extracted, 'languageTest');
   evidenceRow(t.waiver, 'languageExemption');
+  evidenceRow(t.waiverDecision, 'languageWaiver');
+  evidenceRow(t.offerRecord, 'graduateOffer');
+  evidenceRow(t.instructionRecord, 'languageOfInstruction');
   evidenceRow(t.expiry, 'testExpiry');
   evidenceRow(t.courseStart, 'courseStart');
   if (model.evidence.languageExemption) el('p', block, t.waiverNote).className = 'academic-hint';
-  el('p', block, t.noOffer).className = 'academic-hint';
+  if (model.evidence.languageWaiver || model.evidence.graduateOffer || model.evidence.languageOfInstruction) el('p', block, t.trustedEvidenceNote).className = 'academic-hint';
+  if (!model.evidence.graduateOffer) el('p', block, t.noOffer).className = 'academic-hint';
 
   if (model.conflicts.length) {
    const conflicts = el('section', section); conflicts.className = 'academic-conflicts';
@@ -294,7 +335,7 @@ export function mountLanguageProfile(root, language = 'en') {
    // The engine's sentence is English. A known barrier is rendered from the
    // localized copy; only an unknown barrier falls back to the reviewed text.
    const barrier = model.guidance.barrier;
-   el('p', item, t.guidanceAction[barrier] ?? model.guidance.action ?? '').className = 'academic-guidance-code';
+   el('p', item, t.guidanceAction[barrier] ?? (language === 'en' ? model.guidance.action : t.guidanceFallback) ?? '').className = 'academic-guidance-code';
    if (model.guidance.requiredEvidence) el('p', item, `${t.requiredEvidence}: ${t.guidanceEvidenceText ?? model.guidance.requiredEvidence}`).className = 'academic-guidance-need';
    if (model.guidance.reassessWhen) el('p', item, `${t.reassessWhen}: ${t.guidanceReassessText ?? model.guidance.reassessWhen}`).className = 'academic-guidance-when';
    if (Array.isArray(model.guidance.alternatives) && model.guidance.alternatives.length) {
@@ -303,13 +344,6 @@ export function mountLanguageProfile(root, language = 'en') {
    if (model.guidance.source?.url) {
     const link = el('a', item, t.source); link.href = model.guidance.source.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.className = 'academic-source';
    }
-  }
-
-  if (model.policy?.source) {
-   const policy = el('p', section);
-   policy.className = 'academic-hint language-policy';
-   policy.textContent = t.policyNote.replace('{date}', model.policy.reviewedOn ?? '').replace('{cycle}', model.policy.cycle ?? '');
-   const link = el('a', policy, t.source); link.href = model.policy.source; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.className = 'academic-source';
   }
 
   renderEditor(section, profile, payload);
@@ -400,7 +434,7 @@ export function mountLanguageProfile(root, language = 'en') {
   try {
    const [profile, payload] = await Promise.all([
     documentRequest('/api/profile', {token}),
-    documentRequest('/api/language', {token})
+    documentRequest('/api/language?policy=' + encodeURIComponent(selectedPolicy), {token})
    ]);
    if (own !== epoch || !root.isConnected) return;
    render(profile && typeof profile === 'object' ? profile : {}, payload ?? null);

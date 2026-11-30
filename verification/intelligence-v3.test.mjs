@@ -202,7 +202,10 @@ test('PathFinder actions carry barrier, source, evidence, alternatives, dependen
  }
  assert.equal(plan.awardGuaranteed,false);
  assert.equal(plan.requiresHumanReview,true);
- assert.equal(buildPathfinderPlan({language:ubcLanguage}).actions[0].recordStepId,'language:ubc-undergraduate:language_test_thresholds_not_met');
+ // The account plan identifies a language step by its reviewed barrier, not by
+ // the policy id (assessment-plan.js guidanceSteps). The builder must emit the
+ // same id so a completed step survives a policy change and a reassessment.
+ assert.equal(buildPathfinderPlan({language:ubcLanguage}).actions[0].recordStepId,'language:language_test_thresholds_not_met');
 });
 
 test('Dari and Pashto guidance keys stay complete while native-speaker review remains pending',()=>{

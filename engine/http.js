@@ -1,7 +1,7 @@
 import {resolveFamilyScope} from './family.js';
 import {evaluateReviewedScholarship} from './deterministic.js';
 import {interpretAfghanQualification,qualificationActions} from './afghan-qualification.js';
-import {languageProfile} from './language-profile.js';
+import {languageProfile,DEFAULT_LANGUAGE_POLICY,isLanguagePolicyId} from './language-profile.js';
 import {authorizeAnalysisContext} from './provider-policy.js';
 import {createSourceFetcher,SourceFailure} from './source-fetch.js';
 import {auditScholarshipEvidence} from './source-provenance.js';
@@ -45,6 +45,10 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
   let route=req.url;
   const family=/^\/api\/family\/([a-zA-Z0-9_-]{1,80})(\/.*)$/.exec(route??'');
   if(family)route='/api'+family[2];
+  // A query string selects options (for example the reviewed language policy);
+  // it must never change which route runs.
+  const query=new URL(req.url,'http://localhost').searchParams;
+  route=route.split('?')[0];
   const localRoute=['/api/evaluate','/api/scholarships','/api/export','/api/erase'].includes(route);
   const sourceRoute=!family&&req.method==='POST'&&['/api/source','/api/source/import'].includes(route);
   const importRoute=route==='/api/source/import';
@@ -183,10 +187,14 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
       return send(res,200,{contractVersion:2,qualification,actions:qualificationActions(qualification)});
      }
      // Language evidence is interpreted here, against the reviewed policy, so
-     // the browser renders a verdict instead of comparing scores itself.
+     // the browser renders a verdict instead of comparing scores itself. The
+     // policy is an allowlisted id; a query string is routing, not user input
+     // that may select an unreviewed rule.
      if(req.method==='GET'&&route==='/api/language'){
+      const policyId=query.get('policy')??DEFAULT_LANGUAGE_POLICY;
+      if(!isLanguagePolicyId(policyId))return send(res,400,{error:'Unknown language policy'});
       const profile=await documents.profile(storageOwner);
-      return send(res,200,languageProfile(profile));
+      return send(res,200,languageProfile(profile,{policyId}));
      }
      if(req.method==='POST'&&route==='/api/documents')return send(res,201,await documents.upload(storageOwner,await readInput(req,x=>x)));
      if(req.method==='GET'&&id)return send(res,200,await documents.get(storageOwner,id));

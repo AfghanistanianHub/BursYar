@@ -146,7 +146,8 @@ try {
  await page.route('**/src/auth.js', route => route.fulfill({contentType: 'text/javascript', body: authMock}));
  await page.route('**/api/**', async route => {
   const request = route.request();
-  const path = new URL(request.url()).pathname;
+  const target = new URL(request.url());
+  const path = target.pathname + target.search;
   const response = await fetch(base + path, {
    method: request.method(),
    headers: {authorization: 'Bearer ' + currentUid, origin: url, 'content-type': 'application/json'},
@@ -176,6 +177,17 @@ try {
    throw Error(`[${persona.id}] language panel missing: ${(await mount.innerHTML()).slice(0, 1200)} errors=${JSON.stringify(errors.slice(0, 3))}`);
   }
   await expect(language.getByRole('heading', {name: 'Language evidence', exact: true})).toBeVisible();
+  // The merged intelligence workstream reviews three policies. The panel must
+  // offer each one and recompute the verdict on selection, not just label UBC.
+  const policy = language.locator('#language-policy');
+  await expect(policy).toHaveCount(1);
+  assert.equal(await policy.locator('option').count(), 3, `[${persona.id}] policy options`);
+  if (persona.id === 'grade-12') {
+   await policy.selectOption('oxford-graduate');
+   await expect(language.locator('.language-policy')).toContainText('University of Oxford');
+   await policy.selectOption('ubc-undergraduate');
+   await expect(language.locator('.language-policy')).toContainText('Reviewed source');
+  }
   if (persona.certificate) await expect(language.locator('.academic-statusbar .academic-badge[data-state=' + persona.status + ']')).toBeVisible();
   else await expect(language.locator('.academic-empty')).toBeVisible();
   if (persona.conflicts) await expect(record.locator('.academic-conflicts')).toBeVisible();
