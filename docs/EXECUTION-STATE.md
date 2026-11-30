@@ -49,7 +49,8 @@ below are the earlier baseline; these supersede them for this revision.
 | `npm run build` | exit 0, includes the `language-profile` chunk |
 | `npm run test:personas` | seven personas, full API chain, `{"ok":true}` |
 | `npm run test:personas:browser` | seven browser journeys, 27 screenshots, 0 axe violations, 0 overflow in 18 matrix cells, 0 unexpected console errors |
-| `npm run release:check` | exit 0; the only FAIL rows are the two RELEASE.md commit rows, which record the earlier release and are expected to differ (the gate's own consistency checks pass). The rehearsal serves the built app and reports frontend and backend both at `9c5689e`, `/` and `/health` 200, no SSO redirect |
+| `npm run release:check` | exit 0; the only FAIL rows are the two RELEASE.md commit rows, which record the earlier release and are expected to differ (the gate's own consistency checks pass). The rehearsal serves the built app, `/` and `/health` answer 200 with no SSO redirect, and frontend and backend both report the tested commit |
+| GitHub Actions (BursYar web checks) | **SUCCESS** on `2fbd4e5`: verify (npm test, evaluation, release check, audit), emulator, browser (multilingual suite, dashboard, dashboard-visual 108 shots, document review/library, OCR integration, preview, production gate, animation, responsive probe, audit remediation) and macos-helper all pass; Vercel preview check passes |
 
 Rendered evidence lives in `verification/artifacts/personas/` (git-ignored).
 `docs/PERSONA-JOURNEYS.md` lists the personas, the chain and what remains

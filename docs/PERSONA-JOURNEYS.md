@@ -55,7 +55,9 @@ It also runs:
   page-level horizontal-overflow assertion in every cell;
 - zero unexpected page or console errors across the run.
 
-Run it with `npm run test:personas:browser`. It writes 27 PNGs to
+Run it with `npm run test:personas:browser`. These two persona scripts are run
+manually; the standing CI `browser` job runs the dashboard, visual-matrix,
+document, OCR, preview and accessibility suites. The persona run writes 27 PNGs to
 `verification/artifacts/personas/` (git-ignored, like the other evidence
 directories):
 
