@@ -4,10 +4,11 @@ import {randomUUID,createHash} from 'node:crypto';
 import {isAbsolute,dirname} from 'node:path';
 import {lstatSync,openSync,closeSync,constants} from 'node:fs';
 import {prepareClaims,reviewClaims,mergeProfile} from './profile-staging.js';
+import {isPlanRecord,isPlanId,isRequestId,planRecordBytes,MAX_ACTIVE_PLANS} from './plan-record.js';
 export class DocumentError extends Error {constructor(status){super('Document request unavailable');this.status=status;}}
 // Local-only UTF-8 text document workflow. No external inference or authenticity check.
 // Require a dedicated private directory; never re-use the quota database.
-const DOCUMENT_SCHEMA=`PRAGMA busy_timeout=5000; PRAGMA secure_delete=ON; CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY, owner TEXT NOT NULL, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS profiles(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS profile_history(owner TEXT NOT NULL,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS majority_transfers(source_owner TEXT PRIMARY KEY,target_owner TEXT NOT NULL, transferred_at TEXT NOT NULL);`;
+const DOCUMENT_SCHEMA=`PRAGMA busy_timeout=5000; PRAGMA secure_delete=ON; CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY, owner TEXT NOT NULL, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS profiles(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS profile_history(owner TEXT NOT NULL,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS majority_transfers(source_owner TEXT PRIMARY KEY,target_owner TEXT NOT NULL, transferred_at TEXT NOT NULL); CREATE TABLE IF NOT EXISTS plans(owner TEXT NOT NULL,id TEXT NOT NULL,version INTEGER NOT NULL,updated_at TEXT NOT NULL,deleted INTEGER NOT NULL DEFAULT 0,request_id TEXT,data TEXT,PRIMARY KEY(owner,id));`;
 export class DocumentStore {
  constructor(path){
   if(!isAbsolute(path))throw Error('Absolute document database path required');
@@ -25,7 +26,7 @@ export class DocumentStore {
   if(!state||!Array.isArray(state.documents)||state.documents.length>10||!Array.isArray(state.history)||state.history.length>20||(state.profile!==null&&typeof state.profile!=='string')||(typeof state.profile==='string'&&Buffer.byteLength(state.profile)>131072))throw new DocumentError(503);
   const owner=this.owner(uid);
   // Validate the entire untrusted snapshot before mutating the request-scoped store.
-  let documents,profile,history;
+  let documents,profile,history,plans;
   try{
    documents=state.documents.map(row=>{
     if(!row||typeof row.id!=='string'||!/^[a-f0-9-]{36}$/.test(row.id)||typeof row.data!=='string'||Buffer.byteLength(row.data)>131072)throw Error('Invalid document');
@@ -37,20 +38,30 @@ export class DocumentStore {
    profile=state.profile===null?null:JSON.parse(state.profile);
    if(profile!==null&&(!profile||typeof profile!=='object'||Array.isArray(profile)))throw Error('Invalid profile');
    history=state.history.map(item=>{if(typeof item!=='string'||Buffer.byteLength(item)>131072)throw Error('Invalid history');const entry=JSON.parse(item);if(!entry||typeof entry!=='object'||Array.isArray(entry)||!Array.isArray(entry.fields)||!entry.previous||typeof entry.previous!=='object'||Array.isArray(entry.previous))throw Error('Invalid history');return item;});
+   // Plans arrived after the first deployed snapshot. A snapshot without them
+   // is a valid older revision, never a corrupted one.
+   plans=state.plans===undefined?[]:state.plans.map(row=>{
+    if(!row||typeof row!=='object'||!isPlanId(row.id)||!Number.isSafeInteger(row.version)||row.version<1||typeof row.updatedAt!=='string'||!Number.isFinite(Date.parse(row.updatedAt))||(row.requestId!==null&&row.requestId!==undefined&&!isRequestId(row.requestId))||typeof row.deleted!=='boolean')throw Error('Invalid plan');
+    if(row.deleted){if(row.record!==null)throw Error('Invalid plan');}
+    else if(!isPlanRecord(row.record)||row.record.scholarshipId!==row.id||planRecordBytes(row.record)>32768)throw Error('Invalid plan');
+    return {id:row.id,version:row.version,updated_at:row.updatedAt,deleted:row.deleted?1:0,request_id:row.requestId??null,data:row.deleted?null:JSON.stringify(row.record)};
+   });
+   if(plans.length>60||new Set(plans.map(row=>row.id)).size!==plans.length)throw Error('Invalid plans');
   }catch{throw new DocumentError(503);}
   this.db.exec('BEGIN IMMEDIATE');
   try{
    for(const row of documents)this.db.prepare('INSERT INTO documents VALUES(?,?,?)').run(row.id,owner,row.data);
    if(profile!==null)this.db.prepare('INSERT INTO profiles VALUES(?,?)').run(owner,state.profile);
    for(const item of history)this.db.prepare('INSERT INTO profile_history VALUES(?,?)').run(owner,item);
+   for(const row of plans)this.db.prepare('INSERT INTO plans VALUES(?,?,?,?,?,?,?)').run(owner,row.id,row.version,row.updated_at,row.deleted,row.request_id,row.data);
    this.db.exec('COMMIT');
   }catch{
    this.db.exec('ROLLBACK');
    throw new DocumentError(503);
   }
  }
- snapshot(uid){const owner=this.owner(uid);return {documents:this.db.prepare('SELECT id,data FROM documents WHERE owner=? ORDER BY rowid').all(owner).map(r=>({...r})),profile:this.db.prepare('SELECT data FROM profiles WHERE owner=?').get(owner)?.data??null,history:this.db.prepare('SELECT data FROM profile_history WHERE owner=? ORDER BY rowid').all(owner).map(r=>r.data)};}
- export(uid){return {profile:this.profile(uid),documents:this.list(uid).map(d=>this.get(uid,d.id)),issuerAuthenticated:false};}
+ snapshot(uid){const owner=this.owner(uid);return {documents:this.db.prepare('SELECT id,data FROM documents WHERE owner=? ORDER BY rowid').all(owner).map(r=>({...r})),profile:this.db.prepare('SELECT data FROM profiles WHERE owner=?').get(owner)?.data??null,history:this.db.prepare('SELECT data FROM profile_history WHERE owner=? ORDER BY rowid').all(owner).map(r=>r.data),plans:this.planRows(owner).map(row=>({id:row.id,version:row.version,updatedAt:row.updated_at,deleted:!!row.deleted,requestId:row.request_id??null,record:row.data?JSON.parse(row.data):null}))};}
+ export(uid){return {profile:this.profile(uid),documents:this.list(uid).map(d=>this.get(uid,d.id)),plans:this.exportPlans(uid),issuerAuthenticated:false};}
  isTransferred(uid){return !!this.db.prepare('SELECT 1 FROM majority_transfers WHERE source_owner=?').get(this.owner(uid));}
  owner(uid){if(typeof uid!=='string'||!uid||uid.length>128)throw new DocumentError(400);return createHash('sha256').update(uid).digest('hex');}
  assertWritable(uid){if(this.isTransferred(uid))throw new DocumentError(403);}
@@ -226,10 +237,64 @@ export class DocumentStore {
    this.db.exec('COMMIT');return {deleted:true};
   }catch(e){this.db.exec('ROLLBACK');throw e;}
  }
+ // Application plans. Per-plan rows inside the owner snapshot give each plan
+ // its own version, so two devices editing different plans converge instead of
+ // overwriting each other, and a deletion is a tombstone the other device can
+ // see rather than a silent absence.
+ planRows(owner){return this.db.prepare('SELECT id,version,updated_at,deleted,request_id,data FROM plans WHERE owner=? ORDER BY updated_at DESC,id').all(owner);}
+ planView(row){return {id:row.id,version:row.version,updatedAt:row.updated_at,deleted:!!row.deleted,record:row.data?JSON.parse(row.data):null};}
+ planRow(owner,id){return this.db.prepare('SELECT id,version,updated_at,deleted,request_id,data FROM plans WHERE owner=? AND id=?').get(owner,id)??null;}
+ listPlans(uid){return this.planRows(this.owner(uid)).map(row=>this.planView(row));}
+ exportPlans(uid){return this.db.prepare('SELECT data FROM plans WHERE owner=? AND deleted=0 ORDER BY updated_at DESC,id').all(this.owner(uid)).map(row=>JSON.parse(row.data));}
+ putPlan(uid,id,input){
+  this.assertWritable(uid);
+  if(!isPlanId(id))throw new DocumentError(404);
+  if(!input||typeof input!=='object'||!Number.isSafeInteger(input.version)||input.version<0||!isRequestId(input.requestId)||!isPlanRecord(input.record)||input.record.scholarshipId!==id||planRecordBytes(input.record)>32768)throw new DocumentError(400);
+  const owner=this.owner(uid),now=new Date().toISOString();
+  this.db.exec('BEGIN IMMEDIATE');
+  try{
+   this.assertWritable(uid);
+   const existing=this.planRow(owner,id);
+   // A lost response is retried with the same request id. Returning the
+   // committed row keeps a retry idempotent instead of bumping the version or
+   // reporting a conflict the student would have to resolve.
+   if(existing&&existing.request_id===input.requestId){const view=this.planView(existing);this.db.exec('ROLLBACK');return {ok:true,replayed:true,...view};}
+   if(!existing&&input.version!==0){this.db.exec('ROLLBACK');return {ok:false,code:'conflict',current:null};}
+   if(existing&&existing.version!==input.version){const view=this.planView(existing);this.db.exec('ROLLBACK');return {ok:false,code:'conflict',current:view};}
+   const active=this.db.prepare('SELECT count(*) AS n FROM plans WHERE owner=? AND deleted=0').get(owner).n;
+   if(!existing||existing.deleted){
+    if(active>=MAX_ACTIVE_PLANS){this.db.exec('ROLLBACK');return {ok:false,code:'limit'};}
+    // Bound tombstone growth without dropping a live plan.
+    this.db.prepare('DELETE FROM plans WHERE owner=? AND deleted=1 AND id IN (SELECT id FROM plans WHERE owner=? AND deleted=1 ORDER BY updated_at ASC LIMIT 4)').run(owner,owner);
+   }
+   const version=(existing?.version??0)+1;
+   this.db.prepare('INSERT INTO plans VALUES(?,?,?,?,?,?,?) ON CONFLICT(owner,id) DO UPDATE SET version=excluded.version,updated_at=excluded.updated_at,deleted=excluded.deleted,request_id=excluded.request_id,data=excluded.data').run(owner,id,version,now,0,input.requestId,JSON.stringify(input.record));
+   this.db.exec('COMMIT');
+   return {ok:true,id,version,updatedAt:now,deleted:false,record:input.record};
+  }catch(error){this.db.exec('ROLLBACK');throw error;}
+ }
+ deletePlan(uid,id,input){
+  this.assertWritable(uid);
+  if(!isPlanId(id))throw new DocumentError(404);
+  if(!input||typeof input!=='object'||!Number.isSafeInteger(input.version)||input.version<0||!isRequestId(input.requestId))throw new DocumentError(400);
+  const owner=this.owner(uid),now=new Date().toISOString();
+  this.db.exec('BEGIN IMMEDIATE');
+  try{
+   this.assertWritable(uid);
+   const existing=this.planRow(owner,id);
+   if(!existing){this.db.exec('ROLLBACK');return {ok:true,id,version:0,updatedAt:null,deleted:false,record:null};}
+   if(existing.request_id===input.requestId){const view=this.planView(existing);this.db.exec('ROLLBACK');return {ok:true,replayed:true,...view};}
+   if(existing.version!==input.version){const view=this.planView(existing);this.db.exec('ROLLBACK');return {ok:false,code:'conflict',current:view};}
+   const version=existing.version+1;
+   this.db.prepare('UPDATE plans SET version=?,updated_at=?,deleted=1,request_id=?,data=NULL WHERE owner=? AND id=?').run(version,now,input.requestId,owner,id);
+   this.db.exec('COMMIT');
+   return {ok:true,id,version,updatedAt:now,deleted:true,record:null};
+  }catch(error){this.db.exec('ROLLBACK');throw error;}
+ }
  eraseOwner(uid){
   this.assertWritable(uid);
   const owner=this.owner(uid);this.db.exec('BEGIN IMMEDIATE');
-  try{this.assertWritable(uid);for(const table of ['documents','profiles','profile_history'])this.db.prepare(`DELETE FROM ${table} WHERE owner=?`).run(owner);this.db.exec('COMMIT');}catch(error){this.db.exec('ROLLBACK');throw error;}
+  try{this.assertWritable(uid);for(const table of ['documents','profiles','profile_history','plans'])this.db.prepare(`DELETE FROM ${table} WHERE owner=?`).run(owner);this.db.exec('COMMIT');}catch(error){this.db.exec('ROLLBACK');throw error;}
  }
  close(){this.db.close();}
 }

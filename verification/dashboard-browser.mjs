@@ -63,7 +63,7 @@ try {
     if(unavailable && path==='/api/documents')return;
     unexpectedResponses.push(response.status()+' '+path);
   });
-  await page.route('**/src/auth.js', route => route.fulfill({contentType:'text/javascript',body:`
+  const authMock = `
     let user = null;
     const observers = new Set();
     function update(next){user = next;for(const observer of observers)observer(user);}
@@ -74,8 +74,9 @@ try {
     export async function getAccountCapability(){return {authenticated:!!user,enrolled:!!user,enrollment:user?'pilot':'closed_pilot'};}
     export function keepSignedIn(){return false;}
     export function setKeepSignedIn(){}
-  `}));
-  await page.route('**/api/**',async route=>{
+  `;
+  await page.route('**/src/auth.js', route => route.fulfill({contentType:'text/javascript', body:authMock}));
+  const proxy = async route=>{
     const request = route.request();
     const path = new URL(request.url()).pathname;
     if (path==='/api/analyze') throw Error('Inference forbidden');
@@ -88,7 +89,8 @@ try {
       body:request.postData() ?? undefined
     });
     await route.fulfill({status:response.status,contentType:'application/json',body:await response.text()});
-  });
+  };
+  await page.route('**/api/**', proxy);
   await page.goto(url+'/#dashboard/documents');
   await expect(page.locator('#top')).toBeVisible();
   await expect(page.locator('#documents-mount')).toBeHidden();
@@ -197,6 +199,66 @@ try {
   await page.locator('#account-controls button').first().click();
   await expect(dashboard.locator('.dashboard-plan-card')).toHaveCount(1);
   await expect(dashboard.locator('.dashboard-plan-step input').first()).toBeChecked();
+  // The record is an application tracker, not only an evaluation: a recorded
+  // deadline, a self-reported status and the student's own notes are persisted
+  // with it, and none of them is inferred.
+  await dashboard.locator('.dashboard-plan-deadline input[type=date]').fill('2026-12-05');
+  await dashboard.getByRole('button',{name:'Record deadline'}).click();
+  await expect(dashboard.locator('.dashboard-plan-deadline-value')).toContainText('recorded by you');
+  await dashboard.locator('.dashboard-plan-field select').selectOption('submitted');
+  await expect(dashboard.locator('.dashboard-plan-field select')).toHaveValue('submitted');
+  // The chosen status never claims BursYar submitted anything.
+  await expect(dashboard.getByText('Your own record. BursYar does not submit applications or confirm admission.',{exact:true})).toBeVisible();
+  await dashboard.locator('.dashboard-plan-note-form textarea').fill('Ask admissions about the transcript scale');
+  await dashboard.getByRole('button',{name:'Add note'}).click();
+  await expect(dashboard.locator('.dashboard-plan-note-list')).toContainText('Ask admissions about the transcript scale');
+  await page.reload();
+  await expect(page.locator('#top')).toBeVisible();
+  await page.locator('.site .account summary').click();
+  await page.locator('#account-controls button').first().click();
+  await expect(dashboard.locator('.dashboard-plan-field select')).toHaveValue('submitted');
+  await expect(dashboard.locator('.dashboard-plan-deadline-value')).toContainText('2026');
+  await expect(dashboard.locator('.dashboard-plan-note-list')).toContainText('Ask admissions about the transcript scale');
+  // Push this device's record to the account before opening the other device.
+  await dashboard.getByRole('button',{name:'Sync now'}).click();
+  await expect(dashboard.locator('.dashboard-plan-status')).toHaveText('Account synced.');
+  await expect(dashboard.locator('.dashboard-plan-sync')).toHaveText('Saved to your account');
+
+  // A second device: separate browser context, same account, its own storage.
+  // Everything above must arrive from the account, including the notes.
+  // A desktop-width second device so the full navigation labels are exposed to
+  // assistive technology; the narrow layout is exercised on the first device.
+  const deviceB = await browser.newContext({viewport:{width:1024,height:800}});
+  const pageB = await deviceB.newPage();
+  const errorsB = [];
+  pageB.on('pageerror', error => errorsB.push(error.message));
+  pageB.on('console', message => { if(message.type()==='error')errorsB.push(message.text()); });
+  await pageB.route('**/src/auth.js', route => route.fulfill({contentType:'text/javascript', body:authMock}));
+  await pageB.route('**/api/**', proxy);
+  await pageB.goto(url+'/#dashboard/documents');
+  await expect(pageB.locator('#top')).toBeVisible();
+  await pageB.locator('.site .account summary').click();
+  await pageB.locator('#account-controls button').first().click();
+  const dashboardB = pageB.locator('#student-dashboard');
+  try {
+   await expect(dashboardB.getByRole('heading',{name:'Documents & profile',exact:true})).toBeVisible();
+  } catch (error) {
+   const state = await pageB.evaluate(()=>({hash:location.hash,text:document.body.textContent?.slice(0,400),controls:document.querySelector('#account-controls')?.textContent}));
+   throw new Error('Second device did not open the dashboard: '+JSON.stringify({state,errorsB})+' '+error.message);
+  }
+  await dashboardB.getByRole('link',{name:'Assessments',exact:true}).click();
+  await expect(dashboardB.locator('.dashboard-plan-card')).toHaveCount(1);
+  await expect(dashboardB.locator('.dashboard-plan-field select')).toHaveValue('submitted');
+  await expect(dashboardB.locator('.dashboard-plan-deadline-value')).toContainText('2026');
+  await expect(dashboardB.locator('.dashboard-plan-note-list')).toContainText('Ask admissions about the transcript scale');
+  // The other device records the second step; the account must keep both.
+  await dashboardB.locator('.dashboard-plan-step input').nth(1).check();
+  await dashboardB.getByRole('button',{name:'Sync now'}).click();
+  await expect(dashboardB.locator('.dashboard-plan-status')).toHaveText('Account synced.');
+  await dashboard.getByRole('button',{name:'Sync now'}).click();
+  await expect(dashboard.locator('.dashboard-plan-progress')).toContainText('2 / 2');
+  assert.deepEqual(await dashboard.locator('.dashboard-plan-step input').evaluateAll(nodes => nodes.map(node => node.checked)), [true,true]);
+  await expect(dashboard.locator('.dashboard-plan-note-list')).toContainText('Ask admissions about the transcript scale');
   // The home ledger counts the durable plan, not only this session's analysis.
   await dashboard.getByRole('link',{name:'Dashboard',exact:true}).click();
   await expect(dashboard.getByText('1 saved plan',{exact:true})).toBeVisible();
@@ -214,6 +276,31 @@ try {
   await dashboard.getByRole('button',{name:'Remove plan'}).click();
   await expect(dashboard.locator('.dashboard-plan-status')).toHaveText('Plan removed from this device.');
   await expect(dashboard.locator('.dashboard-plan-card')).toHaveCount(0);
+  // The deletion is committed to the account as a tombstone, and the other
+  // device observes it rather than keeping a plan the student removed.
+  await expect.poll(async () => {
+    const response = await fetch(apiUrl+'/api/plans',{headers:{authorization:'Bearer '+student,origin:url}});
+    const body = await response.json();
+    return body.plans.length===1 && body.plans.every(row => row.deleted===true);
+  },{timeout:10000}).toBe(true);
+  const pulled = pageB.waitForResponse(response => new URL(response.url()).pathname==='/api/plans',{timeout:15000});
+  await pageB.reload();
+  await expect(pageB.locator('#top')).toBeVisible();
+  await pageB.locator('.site .account summary').click();
+  await pageB.locator('#account-controls button').first().click();
+  await pulled;
+  await expect.poll(async () => {
+   if (await dashboardB.locator('.dashboard-plan-card').count() === 0) return 0;
+   return await pageB.evaluate(() => ({
+    outbox: localStorage.getItem('bursyar:plan-outbox:v1:dashboard-test-student'),
+    plans: localStorage.getItem('bursyar:application-plans:v2:dashboard-test-student')?.slice(0, 300),
+    chip: document.querySelector('.dashboard-plan-sync')?.textContent
+   }));
+  },{timeout:10000}).toBe(0);
+  await expect(dashboardB.locator('.dashboard-plan-card')).toHaveCount(0);
+  await expect(dashboardB.getByText('No plan yet. Assess a reviewed scholarship below to start one.',{exact:true})).toBeVisible();
+  assert.deepEqual(errorsB,[]);
+  await deviceB.close();
   await page.setViewportSize({width:1280,height:900});
 
   await dashboard.getByRole('link',{name:'Documents & profile',exact:true}).click();

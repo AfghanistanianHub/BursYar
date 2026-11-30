@@ -52,6 +52,15 @@ for the hosting decisions behind item 4.
 
 ---
 
+## Application records on two devices (2026-11-30)
+
+| Field | Value |
+| --- | --- |
+| What to prove | A plan created on one device appears on another account-signed-in device, and a deletion does not leave a stale copy. |
+| Safe procedure | 1) Sign in on device A, assess a reviewed scholarship, record a deadline, set the status to “Submitted by you” and add a note. 2) Press **Sync now** and confirm “Saved to your account”. 3) Sign in on device B and open **Assessments**: the plan, deadline, status and note must be present. 4) Check the other preparation step on B, press **Sync now**, then sync on A: both steps must be checked. 5) Remove the plan on A and reload B: it must be gone. |
+| Expected result | Each step above matches, no console error appears, and every screen still says BursYar does not submit applications or confirm admission. |
+| Variables | two signed-in sessions of the same account; a device or private window for the second |
+
 ## Not owner tasks
 
 These were checked here and need no owner action: research freshness and structure
@@ -59,4 +68,4 @@ These were checked here and need no owner action: research freshness and structu
 including OCR, conflict, duplicate and deletion (`npm run test:ocr`,
 `npm run test:workspace`, 27 scenes), accessibility and reduced motion in three
 languages (`verification/browser.mjs`, `verification/animation-accessibility.mjs`),
-unit and integration suite (`npm test`, 632/632).
+unit and integration suite (`npm test`, 661/661).

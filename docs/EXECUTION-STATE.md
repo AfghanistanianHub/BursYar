@@ -120,3 +120,25 @@ limits the captures without skipping the flow.
 No paid inference or infrastructure, no Vercel Agent Review, no production
 deployment, no merge into `main`, no destructive Git operations, no restored older
 designs, and no claimed result that was not measured.
+
+## 5. Application records and account synchronisation — 2026-11-30
+
+Application plans moved from a device-only list to account-synchronised records.
+The storage design reuses the private owner snapshot that already holds the
+documents, so it needs no new provisioning, table, RLS policy or secret.
+
+- **Implemented**: per-plan rows with version CAS, request-id idempotency,
+tombstones, an offline outbox, a three-way merge with explicit conflict markers,
+deadline/status/notes/history on the record, deadline ordering, export/erase
+coverage, `capabilities.plans`, and a one-time non-destructive v1 migration.
+- **Verified locally**: 661/661 Node tests; `dashboard-browser` runs two browser
+contexts (separate storage, same account) and observes the record, a step change
+from the other device and the deletion tombstone, with no console errors;
+`dashboard-visual` 108 shots; `test:workspace` 27 scenes under the real Auth
+emulator.
+- **Not verified**: a write to the live Supabase project from the deployed
+backend (needs a deploy and a server credential); real Google OAuth; an issuer
+verification provider.
+- **Contract and limits**: `docs/APPLICATION-PLANS.md`; matrix row 9.
+
+The separate Xingchi/Codespaces dependency remains untouched and unrelated.

@@ -15,7 +15,13 @@ export class RemoteDocumentStore {
    const working=DocumentStore.memory();let result,state;
    try{
     try{working.restore(uid,row.state);}catch{throw unavailable();}
-    result=working[method](uid,...args);if(write)state=working.snapshot(uid);
+    const before=write?JSON.stringify(working.snapshot(uid)):null;
+    result=working[method](uid,...args);
+    // A refused mutation (a stale plan version, a full plan list) changes
+    // nothing. Committing it anyway would burn a revision and could overwrite
+    // a concurrent write from another device, so only a real change is CAS'd.
+    if(write&&JSON.stringify(working.snapshot(uid))===before)return result;
+    if(write)state=working.snapshot(uid);
    }finally{working.close();}
    if(!write)return result;
    if(Buffer.byteLength(JSON.stringify(state))>MAX_STATE)throw new DocumentError(413);
@@ -29,6 +35,10 @@ export class RemoteDocumentStore {
  list(uid){return this.run(uid,'list',[]);}
  get(uid,id){return this.run(uid,'get',[id]);}
  export(uid){return this.run(uid,'export',[]);}
+ listPlans(uid){return this.run(uid,'listPlans',[]);}
+ exportPlans(uid){return this.run(uid,'exportPlans',[]);}
+ putPlan(uid,id,input){return this.run(uid,'putPlan',[id,input],true);}
+ deletePlan(uid,id,input){return this.run(uid,'deletePlan',[id,input],true);}
  upload(uid,input){return this.run(uid,'upload',[input],true);}
  review(uid,id,decisions){return this.run(uid,'review',[id,decisions],true);}
  updateProfile(uid,input){return this.run(uid,'updateProfile',[input],true);}
