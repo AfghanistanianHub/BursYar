@@ -5,8 +5,36 @@ existing registers instead of copying them: confirmed defects live in
 `docs/DEFECT-REGISTER.md`, owner actions in `docs/OWNER-UNBLOCK-PACKET.md`, the
 earlier remediation narrative in `docs/AUDIT-REMEDIATION.md`.
 
-Branch: `work/restore-approved-ai-studio-hero`. Baseline commit when this file was
-created: `211801c` (the first published commit of the recovered history).
+Branch: `work/academic-profile-workspace` (PR #130), based on
+`work/restore-approved-ai-studio-hero`. Candidate source: `6d575fe`, the merge of
+`b90d592` and Copilot `abcc861` (PR #132). `main` remains `2162be3` and is not
+part of this candidate. Baseline commit when this file was created: `211801c`
+(the first published commit of the recovered history).
+
+## 0. Current release-engineering state — 2026-11-30
+
+| Check | Result |
+| --- | --- |
+| `npm test` | **823/823**, 0 failed; research gate 12 rows / 0 overdue |
+| `npm run test:acceptance` | **45/45** focused tests plus seven persona API journeys |
+| `npm run test:intelligence` | **21/21**, including PathFinder dedupe with unchanged ids |
+| `npm run test:evaluation` | **60/60** offline checks |
+| `npm run test:personas:browser` | 27 screenshots, exit 0 |
+| `npm run test:workspace` | 27 authenticated scenes, exit 0 |
+| `npm run test:emulator` | 58 checks, exit 0; `liveFirebaseVerified:false` |
+| `node verification/dashboard-browser.mjs` | passed |
+| OCR integration | PASSED, 15.75 s, peak child RSS 499,192 KiB |
+| `npm run build` | exit 0, 1.62 s |
+| Live backend | `/health` 200 in 26.2 s, build `7dbd75f`; `/api/language` 404; protected routes 401 |
+| Live Supabase | `BursYar` ACTIVE_HEALTHY; 3 tables with RLS, server-only quota policy, 4 invoker functions, empty `search_path` |
+| Vercel | production alias `dpl_7Da...` (`2162be3`); preview `dpl_HCijd...` (`858f27a`) READY/STAGED; `/` and `/health` 302 to Vercel SSO |
+| GitHub `main` | `protected:false`, no rules |
+| CI on delivery head | pending at the time of writing; prior `858f27a` run green |
+
+Current blockers are the same six in `docs/RELEASE-READINESS.md` section 5:
+explicit Render deployment of `6d575fe`, Vercel SSO access, an enrolled live
+account for OAuth/persistence, the server-side `main` ruleset, fluent fa/ps
+review, and the unimplemented issuer-verification/background-reassessment work.
 
 ## 1. Repository continuity
 
@@ -37,7 +65,7 @@ created: `211801c` (the first published commit of the recovered history).
 Recorded with the commands actually run on this branch; a check that was not run is
 not listed as passing.
 
-### 2026-11-30 — integrated release candidate (#130 + #131)
+### Earlier 2026-11-30 baseline — 5e0f984 (superseded)
 
 Branch `work/academic-profile-workspace`, HEAD `5e0f984`. The intelligence
 workstream (#131, `5abba5c`) was merged into the student-workspace branch at
@@ -88,7 +116,10 @@ Rendered evidence lives in `verification/artifacts/personas/` (git-ignored).
 `docs/PERSONA-JOURNEYS.md` lists the personas, the chain and what remains
 unproven.
 
-### Live infrastructure probe (2026-11-30)
+### Earlier live infrastructure probe (superseded)
+
+Superseded by section 0: the API now answers and the Supabase schema was
+verified live-read. The table below records the earlier timeout, not current state.
 
 Read-only probes, no deployment attempted:
 
@@ -174,13 +205,13 @@ limits the captures without skipping the flow.
 - Production publication: the release gate requires the recorded commit on `main`,
   and this mission forbids merging to `main` or deploying.
 
-### Not applicable
+### Historical note — Supabase (superseded)
 
-- **Supabase policies**: this project has no Supabase dependency. Data lives in
-  Firebase Auth + Firestore (public catalog read-only, deny-by-default rules) and in
-  the server-side SQLite document store with owner-scoped authorization. The
-  equivalent audit target is `firestore.rules` plus the document API's ownership
-  checks, which the emulator and document suites cover.
+The earlier baseline said this project had no Supabase dependency. The current
+candidate does use Supabase for durable document and quota state; section 0
+records the live schema and RLS verification. Firebase remains the auth and
+catalog layer, and its emulator rules still cover the browser-facing isolation
+paths.
 
 ## 4. Standing constraints
 

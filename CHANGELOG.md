@@ -25,15 +25,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **Reviewed policy selection.** `GET /api/language?policy=` selects UBC, Oxford or ETH by an allowlisted id; the panel offers the reviewed policies and shows the source before a result is recorded. No cycle or review date is invented for the non-UBC policies.
 - **Qualification V3 in the record.** `bachelor_incomplete`, `foundation`, `bridging` and `transfer_credit` are selectable; the new classifications, evidence fields and guidance codes have English, Dari and Pashto labels.
 - **Acceptance command.** `npm run test:acceptance` runs the merged contract, plan-durability, language, request-security and seven-persona API checks in one command.
+- **Fail-closed push safety.** `scripts/dev/push-guard.mjs`, a tracked `.githooks/pre-push`, nine regression tests and `docs/BRANCH-PROTECTION.md` make an explicit authorized branch mandatory and reject `main`, deletions, force flags and non-fast-forwards.
+- **RTL hero regression.** `tests/hero-geometry.test.js` now asserts the fixed 152 px transcript facsimile, non-shrinking copy column and direction-aware metadata that the Farsi/Pashto fix depends on.
 
 ### Changed
 
 - Integration merge: PR #131 (`5abba5c`) merged into the PR #130 branch at `cf60eba`; shared merge base `1294218`. No duplicate PR.
+- Copilot specialist corrections (`abcc861`, PR #132) merged into the candidate at `6d575fe`; their policy modules were not rewritten and durable `language:*` / `qualification:*` step ids are unchanged.
+- First account and academic-profile requests now use the shared 60 s `FIRST_REQUEST_TIMEOUT_MS`; a live cold `/health` probe took 26.2 s.
 - PathFinder's `recordStepId` is now `language:<barrier>`, matching the durable plan step; the previous policy-qualified id could never reconcile with a saved plan.
 - Plan limits: 200 KiB for all live plans together, tombstones kept 30 days (40 maximum). Contract updated in `docs/APPLICATION-PLANS.md`.
 
 ### Fixed
 
+- **RTL hero transcript clipped.** A longer RTL button label flex-shrank the transcript facsimile to a sliver and cut off `Degree awarded: Bachelor of Science`; the transcript is now fixed at 152 px, the copy column wraps, and the metadata follows the reading direction.
+- **RTL progress fraction reversed.** The plan progress fraction now renders inside `<bdi dir="ltr">`, so Dari and Pashto show `۳ / ۴` rather than a reversed sequence.
+- **Raw scholarship id in the selector.** The academic-record scholarship selector now prints the reviewed title (or the id only when no title exists) instead of `p.id`.
+- **Native file picker inside the editorial card.** The document upload control now styles `::file-selector-button` so the browser default no longer breaks the card's typography.
+- **Unstructured Account privacy card.** The privacy and export controls now share a grouped `.privacy-card` layout with consistent spacing instead of loose inline text.
 - **Plan idempotency replay.** A reused request id could return a different put payload as if it had been saved, or report a live plan as deleted. A put replay now requires the same expected version and record; a delete replay requires a completed delete. `tests/plan-deletion-durability.test.js` covers both.
 - **Policy query rejected client-side.** The request validator refused every path containing a query, so the language policy selector could not reach the server. A bounded same-origin `key=value` query is allowed; URLs, fragments, encoded paths and extra separators are still refused.
 - **New intelligence vocabulary leaked English.** New credential types, classifications, evidence fields, qualification actions and Oxford/ETH barriers now render localized copy in Dari and Pashto instead of raw codes or English sentences.
