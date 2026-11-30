@@ -131,7 +131,8 @@ documents, so it needs no new provisioning, table, RLS policy or secret.
 tombstones, an offline outbox, a three-way merge with explicit conflict markers,
 deadline/status/notes/history on the record, deadline ordering, export/erase
 coverage, `capabilities.plans`, and a one-time non-destructive v1 migration.
-- **Verified locally**: 661/661 Node tests; `dashboard-browser` runs two browser
+- **Verified locally**: 705/705 Node tests on the merge with the intelligence
+branch; `dashboard-browser` runs two browser
 contexts (separate storage, same account) and observes the record, a step change
 from the other device and the deletion tombstone, with no console errors;
 `dashboard-visual` 108 shots; `test:workspace` 27 scenes under the real Auth

@@ -68,4 +68,4 @@ These were checked here and need no owner action: research freshness and structu
 including OCR, conflict, duplicate and deletion (`npm run test:ocr`,
 `npm run test:workspace`, 27 scenes), accessibility and reduced motion in three
 languages (`verification/browser.mjs`, `verification/animation-accessibility.mjs`),
-unit and integration suite (`npm test`, 661/661).
+unit and integration suite (`npm test`, 705/705).

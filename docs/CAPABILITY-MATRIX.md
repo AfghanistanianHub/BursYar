@@ -25,7 +25,7 @@ verified** · **Incomplete** · **Externally blocked** · **Outside approved sco
 ## How this matrix was produced
 
 - Every "verified" claim names a check that ran in this workspace on 2026-11-27.
-  `npm test` is 661/661; `npm run test:workspace` is
+  `npm test` is 705/705; `npm run test:workspace` is
   27 scenes with 0 axe violations, 0 overflow and 0 unexpected errors;
   `verification/document-ocr-integration.mjs`, `verification/research-browser.mjs`,
   `verification/dashboard-browser.mjs` and `verification/dashboard-visual.mjs`

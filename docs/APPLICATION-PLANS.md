@@ -130,7 +130,7 @@ it has committed.
 
 | Check | Result |
 | --- | --- |
-| `node --test` | 661/661, including new `tests/plan-record.test.js`, `tests/plan-store.test.js`, `tests/plan-sync.test.js`, `tests/plans-api.test.js` |
+| `npm test` | 705/705 on the merge with the intelligence branch, including new `tests/plan-record.test.js`, `tests/plan-store.test.js`, `tests/plan-sync.test.js`, `tests/plans-api.test.js` |
 | Server contract | CAS at version 0/1, request-id replay, cross-owner isolation, tombstone versions, 12-plan limit, malformed status/deadline/note rejection, export and erase include plans |
 | Sync | two devices converge; concurrent step edits union; failed request keeps the queue; expired session keeps the queue; deletion propagates; stale deletion keeps the newer edit; legacy v1 uploads exactly once |
 | Browser | `verification/dashboard-browser.mjs` records a deadline, status and note, reloads, opens a **second browser context with separate storage**, reads the record from the account, checks the second step there, syncs both ways and observes the deletion tombstone — with zero console errors on both devices |
