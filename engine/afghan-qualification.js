@@ -28,7 +28,8 @@ export function interpretAfghanQualification(profile) {
  const comparable = validYear(from) && validYear(to) && from.calendar === to.calendar;
  const chronology = comparable ? (from.year > to.year ? 'conflicting' : 'ordered') : 'unknown';
  const interrupted = completion === 'interrupted';
- const assessment = chronology === 'conflicting' ? 'conflicting' : interrupted ? 'interrupted' : completion === 'in_progress' ? 'in_progress' : completion === 'awarded' && credential ? 'reported_award' : 'unknown';
+ const partialAwardConflict = value('credentialType') === 'bachelor_incomplete' && completion === 'awarded';
+ const assessment = chronology === 'conflicting' || partialAwardConflict ? 'conflicting' : interrupted ? 'interrupted' : completion === 'in_progress' ? 'in_progress' : completion === 'awarded' && credential ? 'reported_award' : 'unknown';
  const score = value('academicScore');
  const reportedGrade = Number.isFinite(score?.scale) && score.scale > 0 && Number.isFinite(score.score) && score.score >= 0 && score.score <= score.scale
   ? {score:score.score, scale:score.scale} : null;
@@ -38,6 +39,7 @@ export function interpretAfghanQualification(profile) {
   const fact = profile?.[field];
   return ['disputed','conflicting'].includes(fact?.reviewStatus) || ['disputed','conflicting'].includes(fact?.verificationStatus) || fact?.contradicted === true || fact?.conflicting === true || (Array.isArray(fact?.conflicts) && fact.conflicts.length > 0);
  });
+ if (partialAwardConflict) conflicts.push('credentialType','completion');
  const classification = credential?.[0] ?? 'unknown';
  const sourceUrl = ROOT + (credential?.[1] ?? 'educational-institutions-and-study-programmes');
  const pathwayCodes = classification === 'technical_vocational'

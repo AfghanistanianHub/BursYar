@@ -49,6 +49,15 @@ function evaluateRequirement(requirement,profile) {
     if (!own(rank,requirement.minimum)) return result(id,UNKNOWN,'unsupported_degree');
     const f=usableProfileFact(profile,'degree');
     if (!f || typeof f.value!=='string' || !own(rank,f.value)) return result(id,UNKNOWN,'missing_or_unsupported_degree');
+    const credential = usableProfileFact(profile,'credentialType')?.value;
+    const completion = usableProfileFact(profile,'completion')?.value;
+    // Highest award and most recent study are separate fields, not linked records.
+    // A partial credential at the claimed award level needs clarification; it
+    // does not prove the student lacks an earlier, separate award.
+    if ((credential==='bachelor_incomplete' && f.value==='bachelor') ||
+        (credential===f.value && ['interrupted','in_progress'].includes(completion))) {
+      return result(id,UNKNOWN,'conflicting_or_ambiguous');
+    }
     return result(id,rank[f.value]>=rank[requirement.minimum]?'met':'not_met','degree_comparison',f.claimIds??[]);
   }
   if (requirement.type==='minimum_gpa') {
