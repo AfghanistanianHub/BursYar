@@ -4,16 +4,41 @@ const sections = ['reading','listening','writing','speaking'];
 const minimums = (...scores) => Object.fromEntries(sections.map((name, index) => [name, scores[index]]));
 const scoreRange = (min,max,step=1) => score => typeof score==='number' && score>=min && score<=max && Number.isInteger(score/step);
 const kinds = new Map([
- ['ielts_academic', {overall:6.5, sections:minimums(6,6,6,6), score:scoreRange(0,9,0.5)}],
- ['toefl_ibt_120', {overall:90, sections:minimums(22,22,21,21), score:scoreRange(0,120), component:scoreRange(0,30)}],
- ['toefl_ibt_6', {overall:4.5, sections:minimums(4.5,5,4.5,4), score:scoreRange(1,6,0.5)}],
- ['duolingo', {overall:125, sections:minimums(115,115,120,120), score:scoreRange(10,160,5)}],
- ...['cambridge_b2_first','cambridge_c1_advanced','cambridge_c2_proficiency'].map(kind => [kind,{overall:180,score:scoreRange(80,230)}])
+ ['ielts_academic', {overall:6.5, sections:minimums(6,6,6,6), score:scoreRange(0,9,0.5), scale:'IELTS Academic 0-9, half-band'}],
+ ['toefl_ibt_120', {overall:90, sections:minimums(22,22,21,21), score:scoreRange(0,120), component:scoreRange(0,30), scale:'TOEFL iBT 0-120, integer sections'}],
+ ['toefl_ibt_6', {overall:4.5, sections:minimums(4.5,5,4.5,4), score:scoreRange(1,6,0.5), scale:'revised TOEFL iBT 1-6, half-band'}],
+ ['duolingo', {overall:125, sections:minimums(115,115,120,120), score:scoreRange(10,160,5), scale:'Duolingo English Test 10-160, five-point increments'}],
+ ...['cambridge_b2_first','cambridge_c1_advanced','cambridge_c2_proficiency'].map(kind => [kind,{overall:180,score:scoreRange(80,230),scale:'Cambridge English 80-230'}])
 ]);
 const date = value => typeof value==='string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10)===value;
+const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
+const clone = value => value===undefined ? null : structuredClone(value);
+const validDate = (value, asOf) => date(value) && (!asOf || value<=asOf);
+const addYears = (value, years) => {
+ const d = new Date(`${value}T00:00:00Z`);
+ d.setUTCFullYear(d.getUTCFullYear()+years);
+ return d.toISOString().slice(0,10);
+};
+const hasFlags = value => !!value && (['disputed','conflicting','rejected','pending'].includes(value.reviewStatus)
+ || ['disputed','conflicting','rejected'].includes(value.verificationStatus)
+ || value.contradicted===true || value.conflicting===true
+ || (Array.isArray(value.conflicts) && value.conflicts.length>0));
+
 export const UBC_LANGUAGE_SOURCE = 'https://you.ubc.ca/applying-ubc/requirements/english-language-competency/';
 export const UBC_LANGUAGE_EXCERPT = 'Applicants for the 2027/2028 Winter Session must submit test scores from January 1, 2025 onwards.';
+export const OXFORD_LANGUAGE_SOURCE = 'https://www.lang.ox.ac.uk/summer-presessional-english-course';
+export const OXFORD_LANGUAGE_EXCERPT = 'Graduate offer holders can use the English language Pre-sessional Course to meet their English language condition provided: They have completed an English language test within the past two years';
+export const ETH_LANGUAGE_SOURCE = 'https://ethz.ch/en/studies/master/application/language-requirements.html';
+export const ETH_LANGUAGE_EXCERPT = 'Applicants who complete a Bachelor’s degree programme completely taught in English. The language of instruction must be officially confirmed by the university.';
+export const ETH_VALIDITY_EXCERPT = 'The English language certificates TOEFL, IELTS and C1 Advanced (CAE) must be no more than two years old. The C2 Proficiency (CPE) and C1 Advanced certificate with Grade A (200-210) must be no more than five years old.';
+
 const source = {url:UBC_LANGUAGE_SOURCE,excerpt:UBC_LANGUAGE_EXCERPT,reviewedOn:'2026-11-29',cycle:'2027/2028 Winter Session'};
+
+export const LANGUAGE_POLICIES = Object.freeze({
+ 'ubc-undergraduate': {institution:'University of British Columbia', sourceUrl:UBC_LANGUAGE_SOURCE, excerpt:UBC_LANGUAGE_EXCERPT},
+ 'oxford-graduate': {institution:'University of Oxford', sourceUrl:OXFORD_LANGUAGE_SOURCE, excerpt:OXFORD_LANGUAGE_EXCERPT},
+ 'eth-zurich-master': {institution:'ETH Zurich', sourceUrl:ETH_LANGUAGE_SOURCE, excerpt:ETH_LANGUAGE_EXCERPT}
+});
 
 export function isLanguageCertificate(value) {
  if (!value || typeof value!=='object' || Array.isArray(value) || Object.keys(value).sort().join(',')!=='kind,overall,sections,takenOn') return false;
@@ -28,42 +53,214 @@ export function isLanguageCertificate(value) {
  return true;
 }
 
-// Gives a verdict for one certificate route. An inadequate certificate alone
-// cannot rule out every other UBC language route or an admission decision.
+export function isLanguageWaiver(value) {
+ return !!value && typeof value==='object' && !Array.isArray(value)
+  && Object.keys(value).sort().join(',')==='approvedOn,institution,programme,scope'
+  && typeof value.institution==='string' && value.institution.trim().length>0 && value.institution.length<=160
+  && typeof value.programme==='string' && value.programme.trim().length>0 && value.programme.length<=160
+  && value.scope==='english' && date(value.approvedOn);
+}
+
+export function isGraduateOffer(value) {
+ return !!value && typeof value==='object' && !Array.isArray(value)
+  && Object.keys(value).sort().join(',')==='englishCondition,englishLevel,institution,issuedOn,level,programme,status'
+  && typeof value.institution==='string' && value.institution.trim().length>0 && value.institution.length<=160
+  && typeof value.programme==='string' && value.programme.trim().length>0 && value.programme.length<=160
+  && value.level==='postgraduate' && typeof value.englishCondition==='boolean'
+  && ['standard','higher','not_applicable'].includes(value.englishLevel)
+  && ['conditional','unconditional'].includes(value.status) && date(value.issuedOn);
+}
+
+export function isLanguageOfInstruction(value) {
+ return !!value && typeof value==='object' && !Array.isArray(value)
+  && Object.keys(value).sort().join(',')==='country,entireProgramme,institution,language,level,officiallyConfirmed'
+  && typeof value.institution==='string' && value.institution.trim().length>0 && value.institution.length<=160
+  && typeof value.country==='string' && value.country.trim().length>0 && value.country.length<=80
+  && value.language==='English' && value.level==='bachelor'
+  && typeof value.entireProgramme==='boolean' && typeof value.officiallyConfirmed==='boolean';
+}
+
+const baseResult = (policyId, status, reason, fact, extra={}) => {
+ const policy=LANGUAGE_POLICIES[policyId]??{};
+ return {
+  status,reason,policyId,
+  institution:policy.institution??null,
+  source:{url:policy.sourceUrl??null,excerpt:policy.excerpt??null},
+  claimIds:Array.isArray(fact?.claimIds)?[...fact.claimIds]:[],
+  uncertainty:'unknown',
+  ...extra
+ };
+};
+
+function trustedWaiver(profile, institution, asOf) {
+ const fact=usableProfileFact(profile,'languageWaiver');
+ if (!fact || fact.origin!=='issuer_verified' || !isLanguageWaiver(fact.value)) return null;
+ const value=fact.value;
+ if (value.institution!==institution || value.scope!=='english' || !validDate(value.approvedOn,asOf)) return null;
+ return fact;
+}
+
+function trustedOffer(profile, institution, asOf) {
+ const fact=usableProfileFact(profile,'graduateOffer');
+ if (!fact || fact.origin!=='issuer_verified' || !isGraduateOffer(fact.value)) return null;
+ const value=fact.value;
+ if (value.institution!==institution || value.level!=='postgraduate' || !validDate(value.issuedOn,asOf)) return null;
+ return fact;
+}
+
+function trustedInstruction(profile, institution, asOf) {
+ const fact=usableProfileFact(profile,'languageOfInstruction');
+ if (!fact || fact.origin!=='issuer_verified' || !isLanguageOfInstruction(fact.value)) return null;
+ const value=fact.value;
+ if (value.institution!==institution || value.language!=='English' || value.level!=='bachelor'
+  || value.entireProgramme!==true || value.officiallyConfirmed!==true) return null;
+ return fact;
+}
+
+export function languageCertificateState(profile,{asOf=new Date().toISOString().slice(0,10)}={}) {
+ const raw=profile?.languageCertificate;
+ if (!raw) return {state:'missing',usable:false};
+ if (hasFlags(raw)) return {state:'unresolved',usable:false};
+ const fact=usableProfileFact(profile,'languageCertificate');
+ if (!fact) return {state:'unresolved',usable:false};
+ const certificate=fact.value;
+ if (!isLanguageCertificate(certificate)) return {state:'invalid',usable:false};
+ if (!date(asOf)) return {state:'unknown',usable:false};
+ if (certificate.takenOn>asOf) return {state:'future',usable:false,certificate:clone(certificate)};
+ return {state:'usable',usable:true,certificate:clone(certificate),claimIds:Array.isArray(fact.claimIds)?[...fact.claimIds]:[]};
+}
+
 export function evaluateUbcLanguage(profile, {asOf=new Date().toISOString().slice(0,10)}={}) {
+ if (!date(asOf)||asOf<'2026-11-29'||asOf>'2026-12-13') return baseResult('ubc-undergraduate','unknown','language_policy_review_required');
+ const waiver=trustedWaiver(profile,'University of British Columbia',asOf);
+ if (waiver) return baseResult('ubc-undergraduate','met','institution_language_waiver_approved',waiver,{uncertainty:'institution_decision_recorded'});
  const fact=usableProfileFact(profile,'languageCertificate');
  const certificate=fact?.value;
- const result=(status,reason)=>({status,reason,source:{...source},claimIds:Array.isArray(fact?.claimIds)?[...fact.claimIds]:[]});
- if (!date(asOf)||asOf<'2026-11-29'||asOf>'2026-12-13') return result('unknown','language_policy_review_required');
+ const result=(status,reason,extra={})=>baseResult('ubc-undergraduate',status,reason,fact,extra);
  if (!fact) return result('unknown',profile?.languageCertificate?'language_evidence_unresolved':'language_certificate_missing');
  if (!isLanguageCertificate(certificate)||certificate.takenOn>asOf) return result('unknown','language_certificate_invalid');
- if (certificate.takenOn<'2025-01-01') return result('not_met','language_certificate_outside_cycle');
+ if (certificate.takenOn<'2025-01-01') return result('not_met','language_certificate_outside_cycle',{reported:clone(certificate)});
  const rule=kinds.get(certificate.kind);
  const meets=certificate.overall>=rule.overall&&(!rule.sections||sections.every(name=>certificate.sections[name]>=rule.sections[name]));
- return result(meets?'met':'not_met',meets?'language_test_thresholds_met':'language_test_thresholds_not_met');
+ return result(meets?'met':'not_met',meets?'language_test_thresholds_met':'language_test_thresholds_not_met',{reported:clone(certificate),scoringScale:rule.scale});
+}
+
+export function evaluateEthLanguage(profile, {asOf=new Date().toISOString().slice(0,10)}={}) {
+ if (!date(asOf)) return baseResult('eth-zurich-master','unknown','assessment_date_invalid');
+ const waiver=trustedWaiver(profile,'ETH Zurich',asOf);
+ if (waiver) return baseResult('eth-zurich-master','met','institution_language_waiver_approved',waiver,{uncertainty:'institution_decision_recorded'});
+ const instruction=trustedInstruction(profile,'ETH Zurich',asOf);
+ if (instruction) return baseResult('eth-zurich-master','met','eth_english_instruction_exemption_confirmed',instruction,{uncertainty:'exemption_scope_requires_programme_review',reported:clone(instruction.value)});
+ const fact=usableProfileFact(profile,'languageCertificate');
+ if (!fact) return baseResult('eth-zurich-master','unknown',profile?.languageCertificate?'eth_language_evidence_unresolved':'eth_language_evidence_missing');
+ const certificate=fact.value;
+ if (!isLanguageCertificate(certificate) || certificate.takenOn>asOf) return baseResult('eth-zurich-master','unknown','eth_language_certificate_invalid',fact);
+ const recognised=new Set(['ielts_academic','toefl_ibt_120','cambridge_c1_advanced','cambridge_c2_proficiency']);
+ if (!recognised.has(certificate.kind)) return baseResult('eth-zurich-master','unknown','eth_certificate_not_recognised',fact,{reported:clone(certificate)});
+ const longLived=certificate.kind==='cambridge_c2_proficiency'||(certificate.kind==='cambridge_c1_advanced'&&certificate.overall>=200);
+ const expiresOn=addYears(certificate.takenOn,longLived?5:2);
+ if (asOf>expiresOn) return baseResult('eth-zurich-master','not_met','eth_certificate_outside_validity',fact,{reported:clone(certificate),expiresOn});
+ return baseResult('eth-zurich-master','unknown','eth_score_threshold_requires_programme_review',fact,{reported:clone(certificate),expiresOn,scoringScale:kinds.get(certificate.kind).scale});
+}
+
+export function evaluateOxfordLanguage(profile, {asOf=new Date().toISOString().slice(0,10)}={}) {
+ if (!date(asOf)) return baseResult('oxford-graduate','unknown','assessment_date_invalid');
+ const offer=trustedOffer(profile,'University of Oxford',asOf);
+ if (!offer) return baseResult('oxford-graduate','unknown',profile?.graduateOffer?'graduate_offer_evidence_untrusted':'graduate_offer_evidence_missing');
+ const offerValue=offer.value;
+ if (offerValue.englishCondition===false) return baseResult('oxford-graduate','met','graduate_offer_has_no_english_condition',offer,{uncertainty:'offer_scope_recorded',reported:clone(offerValue)});
+ if (!['standard','higher'].includes(offerValue.englishLevel)) return baseResult('oxford-graduate','unknown','oxford_course_language_level_missing',offer);
+ const waiver=trustedWaiver(profile,'University of Oxford',asOf);
+ if (waiver) return baseResult('oxford-graduate','met','institution_language_waiver_approved',waiver,{uncertainty:'institution_decision_recorded'});
+ const fact=usableProfileFact(profile,'languageCertificate');
+ if (!fact) return baseResult('oxford-graduate','unknown',profile?.languageCertificate?'language_evidence_unresolved':'presessional_test_evidence_missing',offer);
+ const certificate=fact.value;
+ if (!isLanguageCertificate(certificate) || certificate.takenOn>asOf) return baseResult('oxford-graduate','unknown','language_certificate_invalid',fact);
+ if (certificate.kind!=='ielts_academic') return baseResult('oxford-graduate','unknown','presessional_route_requires_ielts_or_equivalent_review',fact,{reported:clone(certificate)});
+ if (certificate.takenOn<addYears(asOf,-2)) return baseResult('oxford-graduate','not_met','oxford_test_outside_two_year_window',fact,{reported:clone(certificate)});
+ const [overall,part]=offerValue.englishLevel==='higher'?[7,6.5]:[6.5,6];
+ const eligible=certificate.overall>=overall&&sections.every(name=>certificate.sections[name]>=part);
+ return baseResult('oxford-graduate','unknown',eligible?'oxford_presessional_route_conditional':'oxford_presessional_route_not_available',fact,{
+  reported:clone(certificate),
+  scoringScale:kinds.get(certificate.kind).scale,
+  offer:clone(offerValue),
+  presessionalEligible:eligible
+ });
+}
+
+export function evaluateLanguagePolicy(policyId, profile, options={}) {
+ if (policyId==='ubc-undergraduate') return evaluateUbcLanguage(profile,options);
+ if (policyId==='eth-zurich-master') return evaluateEthLanguage(profile,options);
+ if (policyId==='oxford-graduate') return evaluateOxfordLanguage(profile,options);
+ return baseResult(policyId??'unsupported','unknown','unsupported_language_policy');
 }
 
 export function ubcLanguageGuidance(result) {
- if (result.status==='met') return null;
+ if (!result || result.status==='met') return null;
  return {
   barrier:result.reason,
   source:result.source,
   action:'Review the published English routes with UBC admissions. If a test is inaccessible, ask which other routes apply before paying for a test.',
   requiredEvidence:'One official result from a single sitting, or UBC confirmation of another route.',
-  alternatives:[{kind:'waiver_request',sourceUrl:UBC_LANGUAGE_SOURCE,dependency:'UBC must approve the waiver.'},{kind:'vantage_one',sourceUrl:'https://you.ubc.ca/applying-ubc/requirements/english-language-competency/',dependency:'Check the separate programme, admission and English requirements.'}],
+  alternatives:[{kind:'waiver_request',sourceUrl:UBC_LANGUAGE_SOURCE,dependency:'UBC must approve the waiver.'},{kind:'vantage_one',sourceUrl:'https://vantagecollege.ubc.ca/',dependency:'Check the separate programme, admission and English requirements.'}],
   uncertainty:'unknown',
   reassessWhen:'A usable result or written UBC decision is available.'
  };
 }
 
-const OXFORD_SOURCE='https://www.lang.ox.ac.uk/summer-presessional-english-course';
+export function ethLanguageGuidance(result) {
+ if (!result || result.status==='met') return null;
+ return {
+  barrier:result.reason,
+  source:result.source,
+  action:'Check the language requirement for the exact ETH master programme. If you believe an exemption applies, obtain the official university confirmation before the application deadline.',
+  requiredEvidence:'A recognised certificate valid on the application date, or an official confirmation that the entire bachelor programme was taught only in English.',
+  alternatives:[{kind:'recognised_test',sourceUrl:ETH_LANGUAGE_SOURCE,dependency:'The certificate must be recognised by ETH and valid on the application date.'},{kind:'english_instruction_exemption',sourceUrl:ETH_LANGUAGE_SOURCE,dependency:'The university must officially confirm English as the only language of instruction for the entire bachelor programme.'}],
+  dependencies:['Programme-specific language level','Certificate validity at the application deadline'],
+  uncertainty:'unknown',
+  reassessWhen:'A recognised valid certificate or an official language-of-instruction confirmation is available.'
+ };
+}
 
-// An enrolment score is only a prerequisite for the pathway. The department
-// determines whether it accepts the route and when the offer condition is due.
+export function oxfordLanguageGuidance(result) {
+ if (!result || result.status==='met') return null;
+ return {
+  barrier:result.reason,
+  source:result.source,
+  action:'Contact the academic department about the English condition and whether the online pre-sessional course can satisfy it.',
+  requiredEvidence:'The graduate offer, its exact English condition, and a test result from the past two years.',
+  alternatives:[{kind:'presessional_course',sourceUrl:OXFORD_LANGUAGE_SOURCE,dependency:'The department must accept the route and may need to extend the condition deadline.'}],
+  dependencies:['Department confirmation','Successful completion of the pre-sessional course at the required level'],
+  uncertainty:'unknown',
+  reassessWhen:'The department confirms the route and the course result is available.'
+ };
+}
+
+export function languageGuidanceFor(result) {
+ if (!result || result.status==='met') return null;
+ if (result.policyId==='ubc-undergraduate') return ubcLanguageGuidance(result);
+ if (result.policyId==='eth-zurich-master') return ethLanguageGuidance(result);
+ if (result.policyId==='oxford-graduate') return oxfordLanguageGuidance(result);
+ return null;
+}
+
 export function oxfordPresessionalGuidance(profile,{level,earliestTestDate,asOf,hasGraduateOffer}={}) {
+ const offer=trustedOffer(profile,'University of Oxford',asOf);
+ const effectiveLevel=level??offer?.value?.englishLevel;
+ const offerConfirmed=hasGraduateOffer===true || (offer && offer.value.englishCondition===true);
+ if (!offerConfirmed || !['standard','higher'].includes(effectiveLevel) || !date(earliestTestDate) || !date(asOf) || earliestTestDate>asOf) return null;
  const certificate=usableProfileFact(profile,'languageCertificate')?.value;
- if (hasGraduateOffer!==true || !['standard','higher'].includes(level) || !date(earliestTestDate) || !date(asOf) || earliestTestDate>asOf || !isLanguageCertificate(certificate) || certificate.kind!=='ielts_academic' || certificate.takenOn<earliestTestDate || certificate.takenOn>asOf) return null;
- const [overall,part]=level==='higher'?[7,6.5]:[6.5,6];
+ if (!isLanguageCertificate(certificate) || certificate.kind!=='ielts_academic' || certificate.takenOn<earliestTestDate || certificate.takenOn>asOf) return null;
+ const [overall,part]=effectiveLevel==='higher'?[7,6.5]:[6.5,6];
  if (certificate.overall<overall || sections.some(name=>certificate.sections[name]<part)) return null;
- return {barrier:'english_offer_condition',source:{url:OXFORD_SOURCE},action:'Ask the academic department whether the online pre-sessional course can satisfy your offer condition and whether the deadline needs extending.',requiredEvidence:'Graduate offer, its English condition and a current IELTS Academic report.',alternatives:[],dependencies:['Department confirmation','Successful completion at the required level'],uncertainty:'unknown',reassessWhen:'The department confirms the route and the course result is available.'};
+ return {
+  barrier:'english_offer_condition',
+  source:{url:OXFORD_LANGUAGE_SOURCE,excerpt:OXFORD_LANGUAGE_EXCERPT},
+  action:'Ask the academic department whether the online pre-sessional course can satisfy your offer condition and whether the deadline needs extending.',
+  requiredEvidence:'Graduate offer, its English condition and a current IELTS Academic report.',
+  alternatives:[],
+  dependencies:['Department confirmation','Successful completion at the required level'],
+  uncertainty:'unknown',
+  reassessWhen:'The department confirms the route and the course result is available.'
+ };
 }

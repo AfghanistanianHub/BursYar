@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-import {evaluateUbcLanguage,ubcLanguageGuidance} from './language-qualification.js';
+import {evaluateLanguagePolicy,languageGuidanceFor,languageCertificateState} from './language-qualification.js';
 import {interpretAfghanQualification,qualificationActions} from './afghan-qualification.js';
 import {assessRequirement,usableProfileFact} from './eligibility.js';
 const date=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s.replace('Z','.000Z');
@@ -66,7 +66,8 @@ export function evaluateReviewedScholarship(program,profile,options){
  // gap needs instead of guessing from a generic reason string.
  return {requirementId:r.id,type:r.type,document:r.document??null,status:detailed?.status??evaluate(rule,profile),source:{url:program.sourceUrl,excerpt:r.sourceExcerpt,digest:program.sourceDigest},reason:ambiguous?'conflicting_or_ambiguous':detailed?.reason??'reviewed_rule_comparison',issuerAuthenticated:false};});
  const summary=results.some(r=>r.status==='not_met')?'not_met':results.length&&results.every(r=>r.status==='met')?'met':'unknown';
- const language=program.id==='ubc-international-scholars-2027'?evaluateUbcLanguage(profile,options):null;
+ const languagePolicyId=program.languagePolicyId??(program.id==='ubc-international-scholars-2027'?'ubc-undergraduate':null);
+ const language=languagePolicyId?evaluateLanguagePolicy(languagePolicyId,profile,options):null;
  const qualification=interpretAfghanQualification(profile);
- return {...(language ? {language,languageGuidance:ubcLanguageGuidance(language)} : {}),...(qualification ? {qualification,qualificationActions:qualificationActions(qualification)} : {}),summary:summary==='met'&&program.coverageComplete!==true?'unknown':summary,enumeratedSummary:summary,results,externalInference:false,awardGuaranteed:false,coverage:'reviewed_enumerated_requirements_only',requiresHumanReview:true,sourceReview:program.review};
+ return {...(language ? {language,languageGuidance:languageGuidanceFor(language)} : {}),...(qualification ? {qualification,qualificationActions:qualificationActions(qualification)} : {}),languageEvidence:languageCertificateState(profile,options),summary:summary==='met'&&program.coverageComplete!==true?'unknown':summary,enumeratedSummary:summary,results,externalInference:false,awardGuaranteed:false,coverage:'reviewed_enumerated_requirements_only',requiresHumanReview:true,sourceReview:program.review};
 }
