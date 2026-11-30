@@ -331,9 +331,11 @@ try {
   await capture('05e-assessments-390-en', {width: 390, height: 844});
   await page.setViewportSize({width: 1280, height: 900});
 
-  // The home summary must now report the assessment it just completed.
+  // The home summary must now report the assessment it just completed: the
+  // durable plan it produced, and the step marked done rather than untouched.
   await go('#dashboard');
-  await expect(dashboard.getByText('Assessment ready to review')).toBeVisible();
+  await expect(dashboard.getByText('1 saved plan', {exact: true})).toBeVisible();
+  await expect(dashboard.locator('.dashboard-step').filter({hasText: 'Assessment'})).toHaveAttribute('data-state', 'done');
   await capture('05c-home-after-assessment-1280-en');
 
   // Journey: discovery → saved scholarship keeps its official source link.
