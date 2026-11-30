@@ -69,5 +69,6 @@ export function evaluateReviewedScholarship(program,profile,options){
  const languagePolicyId=program.languagePolicyId??(program.id==='ubc-international-scholars-2027'?'ubc-undergraduate':null);
  const language=languagePolicyId?evaluateLanguagePolicy(languagePolicyId,profile,options):null;
  const qualification=interpretAfghanQualification(profile);
- return {...(language ? {language,languageGuidance:languageGuidanceFor(language)} : {}),...(qualification ? {qualification,qualificationActions:qualificationActions(qualification)} : {}),languageEvidence:languageCertificateState(profile,options),summary:summary==='met'&&program.coverageComplete!==true?'unknown':summary,enumeratedSummary:summary,results,externalInference:false,awardGuaranteed:false,coverage:'reviewed_enumerated_requirements_only',requiresHumanReview:true,sourceReview:program.review};
+ const catalogueReadiness=program.catalogueStatus??(program.coverageComplete===true?'eligibility_ready':program.rules.length?'partially_reviewed':'discovery_only');
+ return {...(language ? {language,languageGuidance:languageGuidanceFor(language)} : {}),...(qualification ? {qualification,qualificationActions:qualificationActions(qualification)} : {}),languageEvidence:languageCertificateState(profile,options),summary:summary==='met'&&program.coverageComplete!==true?'unknown':summary,enumeratedSummary:summary,results,externalInference:false,awardGuaranteed:false,coverage:'reviewed_enumerated_requirements_only',catalogueReadiness,requiresHumanReview:true,sourceReview:program.review};
 }

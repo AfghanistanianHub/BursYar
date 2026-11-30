@@ -86,7 +86,12 @@ test('every reviewed language policy is readable through the server record', () 
  assert.equal(oxford.policies.length, LANGUAGE_POLICY_IDS.length);
 
  const instruction = {institution: 'ETH Zurich', country: 'Switzerland', language: 'English', level: 'bachelor', entireProgramme: true, officiallyConfirmed: true};
- const eth = languageProfile({languageOfInstruction: verified(instruction)}, {policyId: 'eth-zurich-master'});
+ const eth = languageProfile({
+  languageOfInstruction: verified(instruction),
+  credentialType: verified('bachelor'),
+  completion: verified('awarded'),
+  qualificationInstitution: verified('ETH Zurich')
+ }, {policyId: 'eth-zurich-master'});
  assert.equal(eth.evaluation.policyId, 'eth-zurich-master');
  assert.equal(eth.evaluation.status, 'met');
  assert.equal(eth.evaluation.reason, 'eth_english_instruction_exemption_confirmed');
