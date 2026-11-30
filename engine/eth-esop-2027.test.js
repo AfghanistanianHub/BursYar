@@ -29,3 +29,22 @@ test('the published ETH cutoff supports a late decision but early submission alo
   assert.equal(evaluateReviewedScholarship(ethEsop2027,{applicationSubmitted}).summary,'unknown');
  }
 });
+
+import {buildAssessmentPlan} from '../src/assessment-plan.js';
+import {dashboardCopy} from '../src/dashboard-copy.js';
+import {actionText} from '../src/gap-actions.js';
+
+test('unresolved ETH deadline becomes a source-grounded receipt action in the durable plan',()=>{
+ const assessment=evaluateReviewedScholarship(ethEsop2027,{});
+ const plan=buildAssessmentPlan({scholarshipId:id,...assessment});
+ const [barrier]=plan.barriers;
+ assert.equal(barrier.status,'unknown');
+ assert.equal(barrier.actionCode,'confirm_submission_deadline');
+ assert.equal(barrier.evidenceKind,'submission_receipt');
+ assert.equal(barrier.sourceUrl,ethEsop2027.sourceUrl);
+ assert.equal(barrier.excerpt,ethEsop2027.rules[0].sourceExcerpt);
+ for(const locale of ['en','fa','ps']){
+  assert.ok(actionText[locale][barrier.actionCode]);
+  assert.ok(dashboardCopy[locale].planEvidence[barrier.evidenceKind]);
+ }
+});
