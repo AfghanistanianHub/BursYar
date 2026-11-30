@@ -9,6 +9,8 @@ import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {DocumentStore} from '../engine/documents.js';
 import {createInferenceServer} from '../engine/http.js';
+import {createScholarshipCatalog} from '../engine/deterministic.js';
+import {defaultCatalog} from '../engine/default-catalog.js';
 import {dashboardCopy} from '../src/dashboard-copy.js';
 import {dashboardRoutes} from '../src/dashboard-route.js';
 
@@ -22,6 +24,7 @@ const documents = new DocumentStore(join(directory, 'documents.db'));
 const student = 'dashboard-visual-student';
 const api = createInferenceServer({
  projectId: 'demo-bursyar', origin: url, documents,
+ catalog: createScholarshipCatalog(defaultCatalog),
  quota: {reserve() { throw Error('Inference forbidden in visual verification'); }},
  infer: async () => { throw Error('Inference forbidden in visual verification'); },
  verify: async token => ({uid: token, aud: 'demo-bursyar',
@@ -91,6 +94,16 @@ try {
  await page.locator('.site .account summary').click();
  await page.locator('#account-controls button').first().click();
  await expect(page.locator('#student-dashboard')).toBeVisible();
+
+ // Produce one real plan from the reviewed catalog so the matrix photographs
+ // the populated state, not only the empty one.
+ await page.goto(url + '/#dashboard/assessments');
+ await expect(page.locator('#student-dashboard')).toBeVisible();
+ await page.getByRole('button', {name: 'Load reviewed scholarships'}).click();
+ await page.locator('#local-program').selectOption('oxford-clarendon-exclusions');
+ await page.getByRole('button', {name: 'Assess saved profile'}).click();
+ await expect(page.locator('.dashboard-plan-card')).toHaveCount(1);
+ await page.locator('.dashboard-plan-step input').first().check();
 
  for (const language of languages) {
   await page.setViewportSize({width: 1440, height: 900});

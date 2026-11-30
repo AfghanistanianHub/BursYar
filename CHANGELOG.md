@@ -4,6 +4,17 @@ All notable changes to BursYar are recorded here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Application plan: one reviewed assessment becomes a durable, per-account record on the student dashboard. Each requirement keeps its `met` / `not_met` / `unknown` status, the quoted source line, the action it needs and the evidence that would resolve it, plus a preparation-step note the student records themselves. Rechecking re-evaluates every saved plan against the current reviewed catalog and the current private profile and reports what changed.
+- `src/assessment-plan.js` (pure plan and reassessment model), `src/plan-store.js` (device-scoped, per-account storage) and `src/account-scope.js` (one memoized identity built on `onAuthChange`).
+
+### Fixed
+
+- A doctorate profile no longer loses every research lead to the catalog's `phd` spelling: leads now compare canonical degree levels.
+
 ## [1.0.0] - 2026-11-21
 
 Release closure was verified on 2026-11-18; this entry also records the repository and documentation baseline of 2026-11-21.

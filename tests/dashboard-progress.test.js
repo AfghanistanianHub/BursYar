@@ -72,6 +72,14 @@ test('leads match only the saved level and drop past deadlines', () => {
  assert.equal(past.rows.length, 0);
 });
 
+test('a doctorate profile matches catalog rows written as phd', () => {
+ const now = new Date('2026-11-29T00:00:00Z');
+ const leads = recommendLeads(researchScholarships, {degree: fact('PhD')}, {now, limit: 10});
+ assert.equal(leads.level, 'doctorate');
+ assert.ok(leads.rows.length > 0, 'a doctorate must not lose every lead to a spelling difference');
+ assert.ok(leads.rows.some(row => researchScholarships.find(item => item.id === row.id).degrees.includes('phd')));
+});
+
 test('without a stated level there are no leads, not a guessed list', () => {
  const leads = recommendLeads(researchScholarships, {gpa: fact('3.9')});
  assert.equal(leads.level, null);

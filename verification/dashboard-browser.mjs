@@ -7,6 +7,8 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {DocumentStore} from '../engine/documents.js';
 import {createInferenceServer} from '../engine/http.js';
+import {createScholarshipCatalog} from '../engine/deterministic.js';
+import {defaultCatalog} from '../engine/default-catalog.js';
 
 const server = await createServer({server:{host:'127.0.0.1',port:0}});
 await server.listen();
@@ -16,6 +18,8 @@ const documents = new DocumentStore(join(directory,'documents.db'));
 const student = 'dashboard-test-student';
 const api = createInferenceServer({
   projectId:'demo-bursyar', origin:url, documents,
+  // The reviewed catalog is the only source of rules; no inference is involved.
+  catalog:createScholarshipCatalog(defaultCatalog),
   quota:{reserve(){throw Error('Inference forbidden in dashboard verification');}},
   infer:async()=>{throw Error('Inference forbidden in dashboard verification');},
   verify:async token=>({uid:token,aud:'demo-bursyar',
@@ -161,6 +165,56 @@ try {
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     await accessibility(`${language} at 1280px`);
   }
+
+  // Application plan: one reviewed assessment becomes a durable record of the
+  // requirement-by-requirement position, with the evidence each gap needs.
+  await dashboard.getByRole('link',{name:'Assessments',exact:true}).click();
+  await expect(dashboard.getByRole('heading',{name:'Application plan'})).toBeVisible();
+  await expect(dashboard.getByText('No plan yet. Assess a reviewed scholarship below to start one.',{exact:true})).toBeVisible();
+  await dashboard.getByRole('button',{name:'Load reviewed scholarships'}).click();
+  await dashboard.locator('#local-program').selectOption('oxford-clarendon-exclusions');
+  await dashboard.getByRole('button',{name:'Assess saved profile'}).click();
+  const plan = dashboard.locator('.dashboard-plan-card');
+  await expect(plan).toHaveCount(1);
+  await expect(plan.getByRole('heading',{name:'Clarendon Fund scholarships (Oxford, graduate)'})).toBeVisible();
+  // Both reviewed exclusions are unknown: the profile never stated them, and an
+  // unstated exclusion is missing evidence, never an ineligibility finding.
+  await expect(plan.locator('.dashboard-plan-barriers > li')).toHaveCount(2);
+  await expect(plan.locator('.dashboard-plan-barriers > li').first().locator('blockquote')).toContainText('deferred graduate offer');
+  await expect(plan.getByText('Evidence needed: offer or enrolment document',{exact:false}).first()).toBeVisible();
+  // The card and every barrier behind it point at the same official page.
+  await expect(plan.locator('.dashboard-plan-source[href="https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants"]').first()).toBeVisible();
+  // Recording a preparation step is a device note; it must survive a reload.
+  await plan.locator('.dashboard-plan-step input').first().check();
+  await expect(dashboard.locator('.dashboard-plan-progress')).toContainText('1 / 2');
+  // Only the recorded step may read as done; the other barrier stays open.
+  assert.deepEqual(await plan.locator('.dashboard-plan-barriers > li').evaluateAll(nodes => nodes.map(node => node.dataset.done)), ['true', 'false']);
+  // The visual state follows the control, not the other way round.
+  assert.deepEqual(await plan.locator('.dashboard-plan-action').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).textDecorationLine)), ['line-through', 'none']);
+  await page.reload();
+  await expect(page.locator('#top')).toBeVisible();
+  await page.locator('.site .account summary').click();
+  await page.locator('#account-controls button').first().click();
+  await expect(dashboard.locator('.dashboard-plan-card')).toHaveCount(1);
+  await expect(dashboard.locator('.dashboard-plan-step input').first()).toBeChecked();
+  // The home ledger counts the durable plan, not only this session's analysis.
+  await dashboard.getByRole('link',{name:'Dashboard',exact:true}).click();
+  await expect(dashboard.getByText('1 saved plan',{exact:true})).toBeVisible();
+  await dashboard.getByRole('link',{name:'Assessments',exact:true}).click();
+  // Rechecking reads the current reviewed source and the current private
+  // profile server-side, so new evidence changes the answer without re-entry.
+  await dashboard.getByRole('button',{name:'Recheck saved plans'}).click();
+  await expect(dashboard.locator('.dashboard-plan-status')).toHaveText('Saved plans rechecked against the current reviewed source.');
+  await expect(dashboard.locator('.dashboard-plan-card')).toHaveCount(1);
+  for (const width of [320,1280]) {
+   await page.setViewportSize({width,height:900});
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`plan overflow at ${width}px`);
+   await accessibility(`plan at ${width}px`);
+  }
+  await dashboard.getByRole('button',{name:'Remove plan'}).click();
+  await expect(dashboard.locator('.dashboard-plan-status')).toHaveText('Plan removed from this device.');
+  await expect(dashboard.locator('.dashboard-plan-card')).toHaveCount(0);
+  await page.setViewportSize({width:1280,height:900});
 
   await dashboard.getByRole('link',{name:'Documents & profile',exact:true}).click();
   const deletion = await fetch(apiUrl+'/api/documents/'+transcript.id,{

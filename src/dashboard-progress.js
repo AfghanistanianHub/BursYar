@@ -77,8 +77,11 @@ export function recommendLeads(rows, profile, {limit = 3, now = new Date()} = {}
  const stated = facts.find(fact => fact.key === 'targetDegree')?.value ?? facts.find(fact => fact.key === 'degree')?.value;
  const level = degreeLevel(stated);
  if (!level) return {level: null, rows: [], total: 0};
+ // Catalog degrees are written for display ("phd") while a profile states a
+ // level ("doctorate"). Compare canonical levels, or a doctorate holder never
+ // matches the very rows that accept a doctorate.
  const matching = (Array.isArray(rows) ? rows : []).filter(row =>
-  Array.isArray(row?.degrees) && row.degrees.includes(level) && researchDeadlineState(row, now) !== 'past');
+  Array.isArray(row?.degrees) && row.degrees.some(value => degreeLevel(value) === level) && researchDeadlineState(row, now) !== 'past');
  matching.sort((a, b) => {
   const left = researchDeadlineOn(a);
   const right = researchDeadlineOn(b);

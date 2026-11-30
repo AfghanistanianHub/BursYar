@@ -15,9 +15,10 @@ export function createScholarshipCatalog(programs,{now=Date.now}={}){
    !Array.isArray(p.rules)||!p.rules.length||p.rules.length>100)throw Error('Unreviewed catalog');
   const ids=new Set();
   for(const r of p.rules){if(!/^[a-zA-Z0-9_-]{1,80}$/.test(r.id)||ids.has(r.id)||typeof r.sourceExcerpt!=='string'||!r.sourceExcerpt.trim()||!p.sourceText.includes(r.sourceExcerpt))throw Error('Invalid reviewed rule');ids.add(r.id);}
+  if(p.title!==undefined&&(typeof p.title!=='string'||!p.title.trim()||p.title.length>200))throw Error('Invalid catalog title');
   entries.set(p.id,p);
  }
- return Object.freeze({list:()=>[...entries.values()].filter(p=>Date.parse(p.review.expiresAt)>now()&&Date.parse(p.review.reviewedAt)<=now()).map(p=>({id:p.id,sourceUrl:p.sourceUrl,review:structuredClone(p.review)})),get:id=>{
+ return Object.freeze({list:()=>[...entries.values()].filter(p=>Date.parse(p.review.expiresAt)>now()&&Date.parse(p.review.reviewedAt)<=now()).map(p=>({id:p.id,title:p.title??null,sourceUrl:p.sourceUrl,review:structuredClone(p.review)})),get:id=>{
   const p=entries.get(id);if(!p||Date.parse(p.review.expiresAt)<=now()||Date.parse(p.review.reviewedAt)>now())throw Error('Scholarship unavailable');return structuredClone(p);
  }});
 }
@@ -50,7 +51,9 @@ function evaluate(r,profile,depth=0){
  return 'unknown';
 }
 export function evaluateReviewedScholarship(program,profile){
- const results=program.rules.map(r=>{const rule={...r,sourceUrl:program.sourceUrl};const ambiguous=r.ambiguous||r.conflicting;const detailed=!ambiguous&&['minimum_degree','ielts_academic','boolean_exclusion','minimum_gpa','toefl_ibt'].includes(r.type)?assessRequirement({...rule,ambiguous:false},profile):null;return {requirementId:r.id,status:detailed?.status??evaluate(rule,profile),source:{url:program.sourceUrl,excerpt:r.sourceExcerpt,digest:program.sourceDigest},reason:ambiguous?'conflicting_or_ambiguous':detailed?.reason??'reviewed_rule_comparison',issuerAuthenticated:false};});
+ const results=program.rules.map(r=>{const rule={...r,sourceUrl:program.sourceUrl};const ambiguous=r.ambiguous||r.conflicting;const detailed=!ambiguous&&['minimum_degree','ielts_academic','boolean_exclusion','minimum_gpa','toefl_ibt'].includes(r.type)?assessRequirement({...rule,ambiguous:false},profile):null;// `type` is the reviewed rule's own kind. It lets guidance name the evidence a
+ // gap needs instead of guessing from a generic reason string.
+ return {requirementId:r.id,type:r.type,document:r.document??null,status:detailed?.status??evaluate(rule,profile),source:{url:program.sourceUrl,excerpt:r.sourceExcerpt,digest:program.sourceDigest},reason:ambiguous?'conflicting_or_ambiguous':detailed?.reason??'reviewed_rule_comparison',issuerAuthenticated:false};});
  const summary=results.some(r=>r.status==='not_met')?'not_met':results.length&&results.every(r=>r.status==='met')?'met':'unknown';
  return {summary:summary==='met'&&program.coverageComplete!==true?'unknown':summary,enumeratedSummary:summary,results,externalInference:false,awardGuaranteed:false,coverage:'reviewed_enumerated_requirements_only',requiresHumanReview:true,sourceReview:program.review};
 }

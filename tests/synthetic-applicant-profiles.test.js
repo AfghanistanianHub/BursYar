@@ -56,6 +56,10 @@ test('control: fully evidenced synthetic profile matches', () => {
   const r = assess(complete);
   assert.equal(r.summary, 'met');
   assert.equal(r.results.length, 6);
+  // Each result names the reviewed rule's kind so guidance can say which
+  // evidence a gap needs instead of guessing from a reason string.
+  assert.equal(r.results.find(item => item.requirementId === 'degree').type, 'minimum_degree');
+  assert.equal(r.results.find(item => item.requirementId === 'language').type, 'any_of');
   assertNoPromises(r, 'control');
 });
 

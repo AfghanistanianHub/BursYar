@@ -39,7 +39,7 @@ not listed as passing.
 
 | Check | Result |
 | --- | --- |
-| `npm test` | 584/584 (`node --test` suites plus the research gate) |
+| `npm test` | 632/632 (`node --test` suites plus the research gate) |
 | `npm run test:evaluation` | 60 checks pass (offline fixtures; not model accuracy) |
 | `npm run build` | exit 0 |
 | `npm run test:browser` | 15/15 cases, 0 axe violations, 0 overflow, 374 s wall (549 s before the language-parallel runner) |
