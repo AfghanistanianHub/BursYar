@@ -63,11 +63,12 @@ const lazyMounts={
   mountLocalWorkflow(document.querySelector('#local-workflow-mount'),state.language);
  },
  async workspace(gen){
-  const [{mountProfile},{mountAcademicEvidence},{mountDocuments}]=await Promise.all([import('./profile-form.js'),import('./academic-evidence-form.js'),import('./documents.js')]);
+  const [{mountProfile},{mountAcademicEvidence},{mountDocuments},{mountAcademicProfile}]=await Promise.all([import('./profile-form.js'),import('./academic-evidence-form.js'),import('./documents.js'),import('./academic-profile.js')]);
   if(gen!==mountGeneration)return;
   mountProfile(document.querySelector('#profile-mount'),state.language);
   mountAcademicEvidence(document.querySelector('#academic-evidence-mount'),state.language);
   mountDocuments(document.querySelector('#documents-mount'),state.language);
+  mountAcademicProfile(document.querySelector('#academic-profile-mount'),state.language);
  },
  eligibility(){return mountEligibilityNow();},
  async dashboard(gen){
@@ -293,7 +294,7 @@ app.innerHTML=`<div class="site"><a class="skip-link" href="#top">${esc(t.skipTo
  </div>
  <p class="by-story-footnote">${esc(state.language==='fa'?'تصویر مفهومی است؛ هیچ فرصت یا واجدشرایط‌بودنی در این بخش تأیید نشده است.':state.language==='ps'?'دا انځوریزه بېلګه ده؛ دلته هېڅ فرصت یا وړتوب نه دی تایید شوی.':'Concept illustration — no opening or eligibility status is verified by this artwork.')}</p>
 </section>
-<details class="journey-more"><summary>${esc(state.language==='fa'?'راهنمای مرحله‌به‌مرحلهٔ بیشتر':state.language==='ps'?'نورې ګام په ګام لارښوونې':'More step-by-step guidance')}</summary><div id="journey-nav-mount"></div></details><section id="workspace-overview" aria-label="${esc(t.brand)}"></section><details class="guided-demo" id="guided-demo"><summary>${esc(welcome.demo)}</summary><p class="guided-demo-note">${esc(welcome.demoNote)}</p><section id="analysis-workspace" aria-label="${esc((analysisWorkspaceCopy[state.language]??analysisWorkspaceCopy.en).title)}"></section></details><section class="assistant" id="assistant" aria-labelledby="assistant-heading"><h2 id="assistant-heading">${esc(welcome.understand)}</h2><p class="assistant-copy">${esc(welcome.understandNote)}</p><form id="analyze-form"><div id="source-entry"></div><div id="source-text" hidden><label for="requirements">${esc(t.inputLabel)}</label><textarea id="requirements" minlength="30" maxlength="12000" placeholder="${esc(t.inputPlaceholder)}" required rows="7" dir="auto"></textarea></div><div id="analysis-consent" hidden><button type="submit" class="primary-link">${esc(t.translate)}</button></div><section id="requirements-step" hidden><h2 tabindex="-1">${fmt.format(2)} · ${esc(j.requirements)}</h2><div role="status" id="analysis-result" class="status" hidden></div><a class="next-link" href="#eligibility-mount" data-open="#eligibility-example">${esc(j.eligibility)}</a></section></form></section><div id="local-workflow-mount"></div><div id="eligibility-mount"></div><details class="workspace"><summary>${esc(j.profile)}</summary><div id="profile-mount"></div><div id="academic-evidence-mount"></div><div id="documents-mount"></div></details><section class="pathfinder-dashboard" aria-labelledby="pathfinder-dashboard-title">
+<details class="journey-more"><summary>${esc(state.language==='fa'?'راهنمای مرحله‌به‌مرحلهٔ بیشتر':state.language==='ps'?'نورې ګام په ګام لارښوونې':'More step-by-step guidance')}</summary><div id="journey-nav-mount"></div></details><section id="workspace-overview" aria-label="${esc(t.brand)}"></section><details class="guided-demo" id="guided-demo"><summary>${esc(welcome.demo)}</summary><p class="guided-demo-note">${esc(welcome.demoNote)}</p><section id="analysis-workspace" aria-label="${esc((analysisWorkspaceCopy[state.language]??analysisWorkspaceCopy.en).title)}"></section></details><section class="assistant" id="assistant" aria-labelledby="assistant-heading"><h2 id="assistant-heading">${esc(welcome.understand)}</h2><p class="assistant-copy">${esc(welcome.understandNote)}</p><form id="analyze-form"><div id="source-entry"></div><div id="source-text" hidden><label for="requirements">${esc(t.inputLabel)}</label><textarea id="requirements" minlength="30" maxlength="12000" placeholder="${esc(t.inputPlaceholder)}" required rows="7" dir="auto"></textarea></div><div id="analysis-consent" hidden><button type="submit" class="primary-link">${esc(t.translate)}</button></div><section id="requirements-step" hidden><h2 tabindex="-1">${fmt.format(2)} · ${esc(j.requirements)}</h2><div role="status" id="analysis-result" class="status" hidden></div><a class="next-link" href="#eligibility-mount" data-open="#eligibility-example">${esc(j.eligibility)}</a></section></form></section><div id="local-workflow-mount"></div><div id="eligibility-mount"></div><details class="workspace"><summary>${esc(j.profile)}</summary><div id="profile-mount"></div><div id="academic-evidence-mount"></div><div id="documents-mount"></div><div id="academic-profile-mount"></div></details><section class="pathfinder-dashboard" aria-labelledby="pathfinder-dashboard-title">
  <div class="pathfinder-intro">
   <p class="pathfinder-eyebrow">${esc(pathUI.eyebrow)}</p>
   <h2 id="pathfinder-dashboard-title">${esc(pathUI.title)}</h2>
@@ -440,7 +441,7 @@ function revealHashTarget(){
  if(!target)return;
  // Shortcuts may land on a currently empty lazy-mount node. Populate it
  // before scrolling so a visually hidden placeholder never becomes a dead end.
- const lazyShortcut={ 'local-workflow-mount':'offline', 'research-explorer-mount':'research', 'workspace-overview':'overview', 'profile-mount':'workspace', 'documents-mount':'workspace', 'academic-evidence-mount':'workspace' }[id];
+ const lazyShortcut={ 'local-workflow-mount':'offline', 'research-explorer-mount':'research', 'workspace-overview':'overview', 'profile-mount':'workspace', 'documents-mount':'workspace', 'academic-evidence-mount':'workspace', 'academic-profile-mount':'workspace' }[id];
  if(lazyShortcut){
   // Reveal a closed parent before mounting; otherwise its descendants cannot
   // intersect the viewport and the browser scrolls to an invisible anchor.

@@ -4,7 +4,7 @@ import {randomUUID,createHash} from 'node:crypto';
 import {isAbsolute,dirname} from 'node:path';
 import {lstatSync,openSync,closeSync,constants} from 'node:fs';
 import {prepareClaims,reviewClaims,mergeProfile} from './profile-staging.js';
-import {isPlanRecord,isPlanId,isRequestId,planRecordBytes,MAX_ACTIVE_PLANS} from './plan-record.js';
+import {isPlanRecord,isPlanId,isRequestId,planRecordBytes,MAX_ACTIVE_PLANS,MAX_PLANS_BYTES,TOMBSTONE_RETENTION_MS,MAX_TOMBSTONES} from './plan-record.js';
 export class DocumentError extends Error {constructor(status){super('Document request unavailable');this.status=status;}}
 // Local-only UTF-8 text document workflow. No external inference or authenticity check.
 // Require a dedicated private directory; never re-use the quota database.
@@ -261,12 +261,25 @@ export class DocumentStore {
    if(existing&&existing.request_id===input.requestId){const view=this.planView(existing);this.db.exec('ROLLBACK');return {ok:true,replayed:true,...view};}
    if(!existing&&input.version!==0){this.db.exec('ROLLBACK');return {ok:false,code:'conflict',current:null};}
    if(existing&&existing.version!==input.version){const view=this.planView(existing);this.db.exec('ROLLBACK');return {ok:false,code:'conflict',current:view};}
-   const active=this.db.prepare('SELECT count(*) AS n FROM plans WHERE owner=? AND deleted=0').get(owner).n;
-   if(!existing||existing.deleted){
+   const creating=!existing||existing.deleted;
+   if(creating){
+    const active=this.db.prepare('SELECT count(*) AS n FROM plans WHERE owner=? AND deleted=0').get(owner).n;
     if(active>=MAX_ACTIVE_PLANS){this.db.exec('ROLLBACK');return {ok:false,code:'limit'};}
-    // Bound tombstone growth without dropping a live plan.
-    this.db.prepare('DELETE FROM plans WHERE owner=? AND deleted=1 AND id IN (SELECT id FROM plans WHERE owner=? AND deleted=1 ORDER BY updated_at ASC LIMIT 4)').run(owner,owner);
+    // A tombstone is only pruned once it is old enough that a device which has
+    // not synced for that long is already outside the retention promise. The
+    // count cap is a second guard and never removes a recent deletion.
+    const cutoff=new Date(Date.now()-TOMBSTONE_RETENTION_MS).toISOString();
+    this.db.prepare('DELETE FROM plans WHERE owner=? AND deleted=1 AND updated_at < ?').run(owner,cutoff);
+    const tombstones=this.db.prepare('SELECT count(*) AS n FROM plans WHERE owner=? AND deleted=1').get(owner).n;
+    if(tombstones>MAX_TOMBSTONES)this.db.prepare('DELETE FROM plans WHERE owner=? AND deleted=1 AND id IN (SELECT id FROM plans WHERE owner=? AND deleted=1 ORDER BY updated_at ASC LIMIT ?)').run(owner,owner,tombstones-MAX_TOMBSTONES);
    }
+   // Refuse a write that would push the shared owner snapshot over its budget.
+   // Failing here (before the row changes) is recoverable; failing at the
+   // snapshot layer after the mutation would leave the outbox retrying forever.
+   // Every other live plan counts, on creation as well as on update; the row
+   // being written is excluded so an edit is measured against its new size.
+   const existingBytes=Number(this.db.prepare('SELECT COALESCE(SUM(LENGTH(CAST(data AS BLOB))),0) AS b FROM plans WHERE owner=? AND deleted=0 AND id<>?').get(owner,id).b);
+   if(existingBytes+planRecordBytes(input.record)>MAX_PLANS_BYTES){this.db.exec('ROLLBACK');return {ok:false,code:'limit'};}
    const version=(existing?.version??0)+1;
    this.db.prepare('INSERT INTO plans VALUES(?,?,?,?,?,?,?) ON CONFLICT(owner,id) DO UPDATE SET version=excluded.version,updated_at=excluded.updated_at,deleted=excluded.deleted,request_id=excluded.request_id,data=excluded.data').run(owner,id,version,now,0,input.requestId,JSON.stringify(input.record));
    this.db.exec('COMMIT');

@@ -189,6 +189,14 @@ export async function syncPlans({storage, accountId, request, now = new Date()} 
     settleOp(storage, accountId, op.id);
     continue;
    }
+   if (code === 'limitError' || error?.status === 413) {
+    // The account refused this record permanently (plan count or snapshot
+    // budget). The device copy stays; the operation is settled so it cannot
+    // block every later plan in the outbox, and the reason is reported.
+    settleOp(storage, accountId, op.id);
+    blocked = 'storageFull';
+    continue;
+   }
    blocked = OFFLINE_CODES.has(code) ? 'offline' : 'partial';
    break;
   }
@@ -196,7 +204,7 @@ export async function syncPlans({storage, accountId, request, now = new Date()} 
 
  entries = loadPlans(storage, accountId).entries;
  return {
-  status: blocked ? (blocked === 'offline' ? 'offline' : 'partial') : 'synced',
+  status: blocked ? (blocked === 'offline' ? 'offline' : blocked === 'storageFull' ? 'storageFull' : 'partial') : 'synced',
   entries,
   pushed,
   pulled,

@@ -1,5 +1,6 @@
 import {resolveFamilyScope} from './family.js';
 import {evaluateReviewedScholarship} from './deterministic.js';
+import {interpretAfghanQualification,qualificationActions} from './afghan-qualification.js';
 import {authorizeAnalysisContext} from './provider-policy.js';
 import {createSourceFetcher,SourceFailure} from './source-fetch.js';
 import {auditScholarshipEvidence} from './source-provenance.js';
@@ -46,7 +47,7 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
   const localRoute=['/api/evaluate','/api/scholarships','/api/export','/api/erase'].includes(route);
   const sourceRoute=!family&&req.method==='POST'&&['/api/source','/api/source/import'].includes(route);
   const importRoute=route==='/api/source/import';
-  const documentRoute=/^\/api\/(?:documents(?:\/[a-f0-9-]{36}(?:\/(?:review|map))?)?|profile)$/.test(route??'');
+  const documentRoute=/^\/api\/(?:documents(?:\/[a-f0-9-]{36}(?:\/(?:review|map))?)?|profile|qualification)$/.test(route??'');
   // Credential verification: students may record a request; only a server-side
   // issuer decision (no HTTP route) can change a status to verified.
   const verificationProviderRoute=route==='/api/verifications/providers';
@@ -63,7 +64,7 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
    if(req.method!=='GET')return send(res,405,{error:'Method unavailable'});
    try{
     const identity=await identify(req.headers.authorization,verify,projectId);
-    return send(res,200,{authenticated:true,enrolled:identity.enrolled,enrollment:'closed_pilot',capabilities:{documents:identity.enrolled,profile:identity.enrolled,plans:identity.enrolled&&Boolean(documents),verifications:identity.enrolled&&Boolean(verifications),analysis:identity.enrolled}});
+    return send(res,200,{authenticated:true,enrolled:identity.enrolled,enrollment:'closed_pilot',capabilities:{documents:identity.enrolled,profile:identity.enrolled,plans:identity.enrolled&&Boolean(documents),qualification:identity.enrolled&&Boolean(documents),verifications:identity.enrolled&&Boolean(verifications),analysis:identity.enrolled}});
    }catch{return send(res,401,{error:'Sign in required',code:'unauthorized'});}
   }
   // No CORS headers; proxy same-origin /api to this service. No cookie authentication.
@@ -171,6 +172,13 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
      if(req.method==='DELETE'&&route==='/api/profile')return send(res,200,await documents.deleteProfile(storageOwner));
      if(req.method==='GET'&&route==='/api/documents')return send(res,200,await documents.list(storageOwner));
      if(req.method==='GET'&&route==='/api/profile')return send(res,200,await documents.profile(storageOwner));
+     // The qualification interpretation is computed here, from stored facts,
+     // so the browser never invents a classification or an equivalency.
+     if(req.method==='GET'&&route==='/api/qualification'){
+      const profile=await documents.profile(storageOwner);
+      const qualification=interpretAfghanQualification(profile);
+      return send(res,200,{contractVersion:2,qualification,actions:qualificationActions(qualification)});
+     }
      if(req.method==='POST'&&route==='/api/documents')return send(res,201,await documents.upload(storageOwner,await readInput(req,x=>x)));
      if(req.method==='GET'&&id)return send(res,200,await documents.get(storageOwner,id));
      if(req.method==='DELETE'&&id)return send(res,200,await documents.delete(storageOwner,id));

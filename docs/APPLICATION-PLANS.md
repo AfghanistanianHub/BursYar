@@ -55,7 +55,16 @@ secret or environment variable.
 ```
 
 Limits enforced on both sides: 12 active plans per account, 32 KiB per record,
-20 notes, 40 history entries, 100 step ids, 1 MiB for the whole owner snapshot.
+200 KiB for all live plans together, 20 notes, 40 history entries, 100 step ids,
+1 MiB for the whole owner snapshot. The 200 KiB budget is checked before a plan
+row changes, so an oversized write is refused with `limit` and leaves the
+snapshot untouched; the client keeps the device copy, settles the operation and
+reports it, so one record cannot block the rest of the outbox.
+
+A deletion is kept as a tombstone for **30 days** (and at most 40 tombstones),
+not pruned by count at the next write. A device that has not synced for longer
+than the retention window may re-create a plan the account deleted; that is the
+recoverable direction, and the local record is not silently dropped.
 
 `deadline.source` has exactly two values. There is no `inferred` source, and the
 UI never computes a date.

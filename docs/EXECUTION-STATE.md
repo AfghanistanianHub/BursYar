@@ -143,3 +143,22 @@ verification provider.
 - **Contract and limits**: `docs/APPLICATION-PLANS.md`; matrix row 9.
 
 The separate Xingchi/Codespaces dependency remains untouched and unrelated.
+
+## 6. Academic record workspace — 2026-11-30
+
+- **Delivered**: `GET /api/qualification` and `src/academic-profile.js` render the
+  Qualification V2 contract (classification, institution, programme, attendance
+  calendar, completion, document availability, original marks, conflicts,
+  evidence and guidance) with a consent-gated declaration editor. Mounted on the
+  workspace documents route and carried into the dashboard documents view.
+- **Storage correction in PR #128**: a plan write that would exceed the shared
+  snapshot budget is refused before the row changes, the client keeps the device
+  copy without blocking the outbox, and tombstones are retained by age (30 days,
+  40 maximum) instead of pruned by count.
+- **Verified locally**: `npm test` 725/725 (including 4 storage-limit tests, 5
+  academic-record tests and the qualification endpoint test); `npm run build`;
+  `verification/dashboard-browser.mjs` including the record in English, a saved
+  correction, axe, and Dari at 390px.
+- **Not verified**: the panel was not added to the 108-shot visual matrix; a
+  live Supabase write, real Google OAuth and an issuer verification provider
+  remain unavailable. Qualification guidance is not yet plan steps.

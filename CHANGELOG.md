@@ -14,9 +14,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **Application management.** A record now carries a student-set status (`preparing`, `submitted by you`, `admission confirmed by you`), a deadline copied from the reviewed source or typed by the student (never estimated), notes, an append-only history and the previous-evaluation delta. Deadlines order the application list; passed and soon dates are flagged without claiming an opportunity closed.
 - Plans are included in `GET /api/export` and removed by `DELETE /api/erase`; `/api/me` reports `capabilities.plans`, `/health` reports `planStorage`.
 - `tests/plan-record.test.js`, `tests/plan-sync.test.js`, `tests/plans-api.test.js`; the browser journey now runs a second browser context against the same account and checks deadline, status, notes, step merge and deletion propagation.
+- **Academic record workspace.** The student workspace now renders the server's Qualification V2 interpretation: classification (general, vocational, Class 14, university, medical, veterinary), institution and programme, attendance in its original calendar, completion, transcript and graduation-certificate availability, the mark on its own scale, conflicting fields, per-field evidence with origin and review status, and the guidance codes the record produces. A declaration editor records the qualification with consent; nothing is converted and `equivalency` is always shown as not established (`src/academic-profile.js`, `engine/http.js` `GET /api/qualification`).
+- `tests/academic-profile.test.js`, `tests/qualification-api.test.js`; the dashboard browser journey renders the record in English, corrects the certificate availability through the editor with consent, scans it with axe, and re-renders it in Dari at 390px with RTL and no overflow.
+
+### Changed
+
+- Plan limits: 200 KiB for all live plans together, tombstones kept 30 days (40 maximum). Contract updated in `docs/APPLICATION-PLANS.md`.
 
 ### Fixed
 
+- **Plan storage shared with documents.** A plan write is now refused with `limit` before it can push the owner snapshot past its 1 MiB ceiling (200 KiB for all live plans together), and the client settles that one operation instead of blocking the outbox behind it. Tombstones are retained by age (30 days, 40 maximum) rather than pruned by count on every new plan, so a long-offline device cannot silently resurrect a deletion. Regression tests in `tests/plan-storage-limits.test.js` also interleave a document upload with a plan write on one snapshot and prove a refused write does not burn a revision.
 - A doctorate profile no longer loses every research lead to the catalog's `phd` spelling: leads now compare canonical degree levels.
 - The plan validator rejected preparation step ids containing the `requirement:action` separator; the browser journey caught it and the grammar is now shared end to end.
 - Pulling a deletion tombstone changed the local plans but did not count as a change, leaving a removed plan visible until reload.

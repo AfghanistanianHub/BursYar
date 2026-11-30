@@ -42,7 +42,7 @@ export {isDashboardRoute};
 const lastPlanSync = new Map();
 const autoPlanSync = new Set();
 const toolsByRoute = {
- documents:['#documents-mount','#profile-mount','#academic-evidence-mount'],
+ documents:['#documents-mount','#profile-mount','#academic-evidence-mount','#academic-profile-mount'],
  assessments:['#assistant','#local-workflow-mount','#eligibility-mount','#next-steps']
 };
 export function mountStudentDashboard(root, {language, brand, languageLabel, skipLabel, getStatus, ensure = () => Promise.resolve()}) {
@@ -314,7 +314,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    sync.className = 'dashboard-plan-sync';
    sync.dataset.state = syncState?.status ?? 'idle';
    sync.textContent = syncState
-    ? (syncState.status === 'synced' ? t.planSyncSynced : syncState.status === 'offline' ? t.planSyncOffline : syncState.status === 'unsupported' ? t.planSyncUnsupported : syncState.status === 'partial' ? t.planSyncFailed : t.planSyncLocal)
+    ? (syncState.status === 'synced' ? t.planSyncSynced : syncState.status === 'offline' ? t.planSyncOffline : syncState.status === 'unsupported' ? t.planSyncUnsupported : syncState.status === 'storageFull' ? t.planSyncStorageFull : syncState.status === 'partial' ? t.planSyncFailed : t.planSyncLocal)
     : t.planSyncLocal;
    const now = document.createElement('button');
    now.type = 'button';
@@ -329,7 +329,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
      const result = await syncPlans({storage: storage(), accountId: account, request: (path, init) => documentRequest(path, {token, ...init})});
      lastPlanSync.set(account, result);
      if (await awaitAccount() !== account) return;
-     await renderPlanSection(section, result.status === 'synced' ? (result.conflicts ? t.planSyncConflict : t.planSyncDone) : result.status === 'unsupported' ? t.planSyncUnsupported : t.planSyncFailed);
+     await renderPlanSection(section, result.status === 'synced' ? (result.conflicts ? t.planSyncConflict : t.planSyncDone) : result.status === 'unsupported' ? t.planSyncUnsupported : result.status === 'storageFull' ? t.planSyncStorageFull : t.planSyncFailed);
     } catch {
      status.textContent = t.planSyncFailed;
     } finally {
