@@ -62,3 +62,16 @@ export const reviewedExpansion = [
  }
 ];
 defaultCatalog.push(...reviewedExpansion);
+
+const oxfordAfghanWomenSource = 'https://www.ox.ac.uk/news/2026-10-12-new-scholarship-to-support-afghan-women-to-study-at-oxford';
+const oxfordAfghanWomenExcerpt = 'receive an offer of a place on an eligible master’s course';
+defaultCatalog.push({
+ id:'oxford-basij-rasikh-masters',
+ title:'Oxford Afghan women’s master’s scholarship',
+ sourceUrl:oxfordAfghanWomenSource,
+ sourceText:oxfordAfghanWomenExcerpt,
+ sourceDigest:createHash('sha256').update(oxfordAfghanWomenExcerpt).digest('hex'),
+ coverageComplete:false,
+ review:reviewUntil('2026-12-13T00:00:00Z'),
+ rules:[{id:'eligible-oxford-masters-offer',type:'manual_review',sourceExcerpt:oxfordAfghanWomenExcerpt}]
+});

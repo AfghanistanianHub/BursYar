@@ -33,7 +33,8 @@ test('interrupted education, missing transcripts and mixed calendars stay distin
 test('contradictory chronology and disputed awards cannot establish completion',()=>{
  const result=interpretAfghanQualification({...base,credentialType:f('bachelor'),completion:f('awarded',{reviewStatus:'disputed'}),started:f({calendar:'gregorian',year:2025}),ended:f({calendar:'gregorian',year:2020})});
  assert.equal(result.assessment,'conflicting');
- assert.equal(result.evidence.completion,undefined);
+ assert.equal(result.evidence.completion.used,false);
+ assert.deepEqual(result.conflicts,['completion']);
 });
 
 test('only usable explicit master evidence triggers the ETH exclusion',()=>{
@@ -65,4 +66,36 @@ test('validated secondary credential evidence reaches the reviewed assessment wi
  assert.equal(assessment.qualification.equivalency,'unknown');
  assert.equal(assessment.summary,'unknown');
  assert.throws(()=>manualProfileUpdates({started:{calendar:'unknown',year:1401}}));
+});
+
+test('V2 returns original scale and institution context without awarding equivalency',()=>{
+ const profile=manualProfileUpdates({educationCountry:'AF',credentialType:'class_14_vocational',qualificationInstitution:'Synthetic Institute',qualificationProgramme:'Electrical trades',completion:'in_progress',graduationCertificateAvailable:false,academicScore:{score:18,scale:20}});
+ const result=evaluateReviewedScholarship(ethEsop2027,profile).qualification;
+ assert.equal(result.contractVersion,2);
+ assert.equal(result.classification,'technical_vocational');
+ assert.equal(result.institution,'Synthetic Institute');
+ assert.equal(result.programme,'Electrical trades');
+ assert.equal(result.assessment,'in_progress');
+ assert.equal(result.graduationCertificate,'missing');
+ assert.deepEqual(result.reportedGrade,{score:18,scale:20});
+ assert.equal(result.gradeSourceUrl,null);
+ assert.equal(result.equivalency,'unknown');
+});
+
+test('Oxford programme announcement cannot establish eligibility or an open deadline',()=>{
+ const catalog=createScholarshipCatalog(defaultCatalog,{now:()=>Date.parse('2026-11-29T19:00:00Z')});
+ const award=catalog.get('oxford-basij-rasikh-masters');
+ assert.equal(award.coverageComplete,false);
+ const result=evaluateReviewedScholarship(award,{degree:f('bachelor')});
+ assert.equal(result.summary,'unknown');
+ assert.equal(result.results[0].source.url,award.sourceUrl);
+ assert.equal(award.rules.some(rule=>rule.type==='deadline'),false);
+});
+
+test('qualification guidance returns independently actionable evidence requests',()=>{
+ const profile=manualProfileUpdates({educationCountry:'AF',credentialType:'bachelor',completion:'interrupted',transcriptAvailable:false,graduationCertificateAvailable:false});
+ const {qualificationActions,summary}=evaluateReviewedScholarship(ethEsop2027,profile);
+ assert.equal(summary,'unknown');
+ assert.deepEqual(qualificationActions.map(action=>action.code),['ask_for_accepted_graduation_evidence','ask_for_accepted_transcript_evidence','ask_about_partial_study','request_institution_specific_recognition']);
+ assert.ok(qualificationActions.every(action=>action.status==='unknown'&&action.sourceUrl.startsWith('https://www.nuffic.nl/')&&action.requiredEvidence&&action.reassessWhen));
 });
