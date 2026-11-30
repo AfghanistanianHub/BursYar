@@ -52,7 +52,10 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
   const verificationProviderRoute=route==='/api/verifications/providers';
   const verificationRoute=/^\/api\/verifications(?:\/[a-f0-9-]{36})?$/.test(route??'');
   const accountRoute=route==='/api/me';
-  if(!(req.method==='POST'&&req.url==='/api/analyze')&&!documentRoute&&!sourceRoute&&!localRoute&&!family&&!verificationRoute&&!verificationProviderRoute&&!accountRoute)return send(res,404,{error:'Not found'});
+  // Application plans are personal account state; unlike documents they have no
+  // guardian-scoped route, so a family request can never read or write them.
+  const planRoute=/^\/api\/plans(?:\/([a-zA-Z0-9_-]{1,80}))?$/.exec(route??'');
+  if(!(req.method==='POST'&&req.url==='/api/analyze')&&!documentRoute&&!sourceRoute&&!localRoute&&!family&&!verificationRoute&&!verificationProviderRoute&&!accountRoute&&!planRoute)return send(res,404,{error:'Not found'});
   if(req.headers.origin && req.headers.origin!==origin)return send(res,403,{error:'Origin denied'});
   if(accountRoute){
    // Capability probe. It reports enrolment so the client can explain the
@@ -60,11 +63,11 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
    if(req.method!=='GET')return send(res,405,{error:'Method unavailable'});
    try{
     const identity=await identify(req.headers.authorization,verify,projectId);
-    return send(res,200,{authenticated:true,enrolled:identity.enrolled,enrollment:'closed_pilot',capabilities:{documents:identity.enrolled,profile:identity.enrolled,verifications:identity.enrolled&&Boolean(verifications),analysis:identity.enrolled}});
+    return send(res,200,{authenticated:true,enrolled:identity.enrolled,enrollment:'closed_pilot',capabilities:{documents:identity.enrolled,profile:identity.enrolled,plans:identity.enrolled&&Boolean(documents),verifications:identity.enrolled&&Boolean(verifications),analysis:identity.enrolled}});
    }catch{return send(res,401,{error:'Sign in required',code:'unauthorized'});}
   }
   // No CORS headers; proxy same-origin /api to this service. No cookie authentication.
-  const routeClass=localRoute?'local':documentRoute?'documents':verificationRoute||verificationProviderRoute?'verifications':sourceRoute?'sources':'analysis';
+  const routeClass=localRoute?'local':documentRoute?'documents':planRoute?'plans':verificationRoute||verificationProviderRoute?'verifications':sourceRoute?'sources':'analysis';
   if(!(await acquire(routeClass)))return send(res,429,{error:'Busy; retry later'},{'retry-after':'2'});
   const pending=new AbortController();
   const disconnected=()=>{if(!res.writableEnded)pending.abort();};
@@ -78,6 +81,31 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
     try{storageOwner=(await resolveFamilyScope({uid,subjectId:family[1],loadGrant:loadFamilyGrant})).storageOwner;}catch{return send(res,403,{error:'Family request unavailable'});}
     // A majority handoff durably revokes the old guardian-scoped data route.
     if(await documents?.isTransferred(storageOwner))return send(res,403,{error:'Family request unavailable'});
+   }
+   if(family&&planRoute)return send(res,403,{error:'Family request unavailable'});
+   if(planRoute){
+    if(!documents)return send(res,503,{error:'Application plan storage unavailable'});
+    try{
+     const planId=planRoute[1];
+     if(req.method==='GET'&&!planId)return send(res,200,{plans:await documents.listPlans(storageOwner)});
+     // The expected version is the client's concurrency token. A mismatch is a
+     // conflict that names the committed version, never a silent overwrite.
+     if(req.method==='PUT'&&planId){
+      const result=await documents.putPlan(storageOwner,planId,await readInput(req,x=>x));
+      return send(res,result.ok?200:result.code==='limit'?429:409,result);
+     }
+     if(req.method==='DELETE'&&planId){
+      const result=await documents.deletePlan(storageOwner,planId,await readInput(req,x=>x));
+      return send(res,result.ok?200:409,result);
+     }
+     // A plan id only supports PUT and DELETE. GET of one plan is not part of
+     // the contract, so it must not be mistaken for a write.
+     return send(res,404,{error:'Not found'});
+    }catch(error){
+     const status=error instanceof DocumentError?error.status:[400,413,415].includes(error.status)?error.status:503;
+     try{diagnose({event:'plan_route_failed',requestId:randomUUID(),route,status,code:error?.code??error?.name??'unknown'});}catch{/* logging must not change the response */}
+     return send(res,status,{error:'Application plan storage unavailable'});
+    }
    }
    if(localRoute){
     try{
@@ -96,6 +124,7 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
       const data=await documents.export(storageOwner);
       // A student's export includes their verification requests and the issuer
       // decisions recorded for them, never an inferred authenticity claim.
+      // Plans live in the same owner snapshot, so the export is one read.
       return send(res,200,verifications?{...data,verificationRequests:verifications.list(storageOwner).requests}:data);
      }
      if(route==='/api/erase'&&req.method==='DELETE'){

@@ -10,7 +10,10 @@ import {getInferenceToken} from './auth.js';
 import {documentRequest} from './document-request.js';
 import {accountId, awaitAccount, onAccountChange} from './account-scope.js';
 import {buildAssessmentPlan, planProgress, reassess} from './assessment-plan.js';
-import {clearPlans, loadPlans, removePlan, savePlan, setPlanStep} from './plan-store.js';
+import {clearPlans, loadPlans, removePlan, savePlan, setPlanStep, updatePlan} from './plan-store.js';
+import {renderPlanManagement} from './plan-details.js';
+import {sortByDeadline} from './plan-record.js';
+import {syncPlans} from './plan-sync.js';
 import {actionText} from './gap-actions.js';
 
 const paths = {
@@ -36,6 +39,8 @@ const illustration = `<svg class="dashboard-illustration" aria-hidden="true" vie
 
 import {dashboardRoutes as routes, isDashboardRoute} from './dashboard-route.js';
 export {isDashboardRoute};
+const lastPlanSync = new Map();
+const autoPlanSync = new Set();
 const toolsByRoute = {
  documents:['#documents-mount','#profile-mount','#academic-evidence-mount'],
  assessments:['#assistant','#local-workflow-mount','#eligibility-mount','#next-steps']
@@ -238,6 +243,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   section.hidden = false;
   const actions = actionText[language] ?? actionText.en;
   const {entries, state} = loadPlans(storage(), account);
+  const syncState = lastPlanSync.get(account) ?? null;
   const head = document.createElement('div');
   head.className = 'dashboard-section-head';
   const heading = document.createElement('h2');
@@ -265,9 +271,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
      // student re-entering anything.
      for (const entry of loadPlans(storage(), started).entries) {
       try {
-       const result = await documentRequest('/api/evaluate', {token, method: 'POST', body: {scholarshipId: entry.plan.scholarshipId}});
+       const result = await documentRequest('/api/evaluate', {token, method: 'POST', body: {scholarshipId: entry.record.plan.scholarshipId}});
        const plan = buildAssessmentPlan({
-        scholarshipId: entry.plan.scholarshipId, title: entry.plan.title, sourceUrl: entry.plan.sourceUrl,
+        scholarshipId: entry.record.plan.scholarshipId, title: entry.record.plan.title, sourceUrl: entry.record.plan.sourceUrl,
         sourceDigest: result.results?.[0]?.source?.digest ?? null, results: result.results,
         summary: result.summary, coverage: result.coverage, evaluatedAt: new Date().toISOString()
        });
@@ -284,6 +290,53 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     }
    });
    head.append(total, recheck);
+  }
+  // Cross-device sync is attempted once per account per page load, then only on
+  // request. A backend without plan storage is a supported state: the panel
+  // says the plan stays on this device instead of failing or hiding it.
+  if (!autoPlanSync.has(account)) {
+   autoPlanSync.add(account);
+   void (async () => {
+    try {
+     const token = await getInferenceToken();
+     const result = await syncPlans({storage: storage(), accountId: account, request: (path, init) => documentRequest(path, {token, ...init})});
+     lastPlanSync.set(account, result);
+     if (result.status === 'synced' && result.pushed + result.pulled + result.dropped + result.conflicts + result.removed > 0 && section.isConnected) {
+      await renderPlanSection(section, result.conflicts ? t.planSyncConflict : t.planSyncDone);
+     } else if (section.isConnected && ['offline', 'unsupported'].includes(result.status)) {
+      await renderPlanSection(section, '');
+     }
+    } catch { /* the device copy remains authoritative */ }
+   })();
+  }
+  if (entries.length) {
+   const sync = document.createElement('p');
+   sync.className = 'dashboard-plan-sync';
+   sync.dataset.state = syncState?.status ?? 'idle';
+   sync.textContent = syncState
+    ? (syncState.status === 'synced' ? t.planSyncSynced : syncState.status === 'offline' ? t.planSyncOffline : syncState.status === 'unsupported' ? t.planSyncUnsupported : syncState.status === 'partial' ? t.planSyncFailed : t.planSyncLocal)
+    : t.planSyncLocal;
+   const now = document.createElement('button');
+   now.type = 'button';
+   now.className = 'dashboard-plan-recheck';
+   now.textContent = t.planSyncNow;
+   now.hidden = syncState?.status === 'unsupported';
+   now.addEventListener('click', async () => {
+    now.disabled = true;
+    status.textContent = t.planSyncing;
+    try {
+     const token = await getInferenceToken();
+     const result = await syncPlans({storage: storage(), accountId: account, request: (path, init) => documentRequest(path, {token, ...init})});
+     lastPlanSync.set(account, result);
+     if (await awaitAccount() !== account) return;
+     await renderPlanSection(section, result.status === 'synced' ? (result.conflicts ? t.planSyncConflict : t.planSyncDone) : result.status === 'unsupported' ? t.planSyncUnsupported : t.planSyncFailed);
+    } catch {
+     status.textContent = t.planSyncFailed;
+    } finally {
+     now.disabled = false;
+    }
+   });
+   head.append(sync, now);
   }
   const note = document.createElement('p');
   note.className = 'dashboard-note';
@@ -310,8 +363,19 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    section.replaceChildren(head, note, body, status);
    return;
   }
-  for (const entry of entries) {
-   const {plan} = entry;
+  // The application list is deadline-driven: the nearest recorded date first,
+  // undated applications last, and never a fabricated date in between.
+  for (const entry of sortByDeadline(entries)) {
+   const plan = entry.record.plan;
+   // Every management change is a local write first: it is persisted and
+   // queued before the account is asked, so a refused or failed request never
+   // loses the student's edit.
+   const commit = async (updater, message = t.planSyncLocal) => {
+    if (await awaitAccount() !== account) return;
+    const result = updatePlan(storage(), account, plan.scholarshipId, updater);
+    if (!result.ok) { status.textContent = t.planSaveFailed; return; }
+    await renderPlanSection(section, message);
+   };
    const card = document.createElement('article');
    card.className = 'dashboard-plan-card';
    card.dataset.scholarship = plan.scholarshipId;
@@ -342,7 +406,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     tag.textContent = `${tagFor(value)} ${number.format(plan.counts[key])}`;
     tags.append(tag);
    }
-   const progress = planProgress(plan, entry.done);
+   const progress = planProgress(plan, entry.record.done);
    let progressNode = null;
    if (progress.total) {
     progressNode = document.createElement('span');
@@ -403,15 +467,15 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
       label.className = 'dashboard-plan-step';
       const box = document.createElement('input');
       box.type = 'checkbox';
-      box.checked = entry.done.includes(step.id);
+      box.checked = entry.record.done.includes(step.id);
       item.dataset.done = String(box.checked);
       box.addEventListener('change', async () => {
        if (await awaitAccount() !== account) return;
        setPlanStep(storage(), account, plan.scholarshipId, step.id, box.checked);
        item.dataset.done = String(box.checked);
-       const done = new Set(entry.done);
+       const done = new Set(entry.record.done);
        if (box.checked) done.add(step.id); else done.delete(step.id);
-       entry.done = [...done];
+       entry.record.done = [...done];
        if (progressNode) progressNode.textContent = `${number.format(plan.steps.filter(candidate => done.has(candidate.id)).length)} / ${number.format(plan.steps.length)} ${t.planStepsProgress}`;
       });
       const text = document.createElement('span');
@@ -430,9 +494,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    }
    // A recheck may have replaced the reviewed source itself. That is not the
    // same as "your evidence changed", so it is reported on its own.
-   if (entry.previousStatuses) {
+   if (entry.record.previous?.statuses) {
     const diff = reassess(
-     {statuses: entry.previousStatuses, sourceDigest: entry.previousDigest},
+     {statuses: entry.record.previous.statuses, sourceDigest: entry.record.previous.digest},
      {requirements: plan.requirements, sourceDigest: plan.sourceDigest}
     );
     if (diff.sourceChanged) {
@@ -463,6 +527,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
      card.append(delta);
     }
    }
+   // Deadlines, self-reported status, notes and history belong to the record,
+   // not to the evaluation, so they are rendered from the record alone.
+   renderPlanManagement(card, entry, {t, language, formatDate: formatLocalizedDate, commit});
    const footer = document.createElement('div');
    footer.className = 'dashboard-plan-footer';
    const remove = document.createElement('button');
@@ -474,6 +541,16 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     const removed = removePlan(storage(), account, plan.scholarshipId);
     await renderPlanSection(section, removed.removed ? t.planRemoved : t.planRecheckPartial);
     section.querySelector('h2')?.focus();
+    // Removing the last plan empties the list, and the list owns the sync
+    // button. Push the tombstone now so another device observes the deletion
+    // instead of waiting for a fresh page load.
+    void (async () => {
+     try {
+      const token = await getInferenceToken();
+      const result = await syncPlans({storage: storage(), accountId: account, request: (path, init) => documentRequest(path, {token, ...init})});
+      lastPlanSync.set(account, result);
+     } catch { /* the queued delete is retried on the next sync */ }
+    })();
    });
    footer.append(remove);
    card.append(footer);
@@ -482,6 +559,8 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   const device = document.createElement('p');
   device.className = 'dashboard-note dashboard-plan-device';
   device.textContent = t.planDevice;
+  // The device note is only true when the account copy is absent or offline.
+  device.hidden = syncState?.status === 'synced';
   section.replaceChildren(head, note, body, device, status);
  }
  function renderSaved() {
