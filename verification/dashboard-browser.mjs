@@ -130,13 +130,17 @@ try {
   const record = dashboard.locator('.academic-profile');
   await expect(record.getByRole('heading',{name:'Academic record'})).toBeVisible();
   await expect(record.getByText('Equivalency: not established',{exact:true})).toBeVisible();
-  await expect(record.getByText('technical_vocational',{exact:false})).toBeVisible();
+  // The server classifies; the panel shows the localized label, not the code.
+  await expect(record.getByText('Technical and vocational',{exact:false})).toBeVisible();
   await expect(record.locator('.academic-fact .academic-badge[data-state=missing]')).toHaveCount(2);
   await expect(record.getByText('78 out of 100',{exact:true})).toBeVisible();
   await expect(record.getByText('1398 · Solar Hijri → 1401 · Solar Hijri',{exact:true})).toBeVisible();
   await expect(record.locator('.academic-evidence-item[data-field=academicScore]')).toContainText('Your declaration');
   await expect(record.locator('.academic-evidence-item[data-field=academicScore]')).toContainText('Used in the assessment');
-  await expect(record.locator('.academic-guidance-list li')).toHaveCount(3);
+  // Both the certificate and the transcript are missing, so the guidance now
+  // carries four stable codes (the graduation action arrived with #129).
+  await expect(record.locator('.academic-guidance-list li')).toHaveCount(4);
+  await expect(record.locator('.academic-guidance-list li[data-code=ask_for_accepted_graduation_evidence]')).toBeVisible();
   await expect(record.locator('.academic-guidance-list li[data-code=ask_for_accepted_transcript_evidence]')).toBeVisible();
   await expect(record.locator('.academic-guidance-list li[data-code=request_institution_specific_recognition]')).toBeVisible();
   // The correction path is a declaration with consent, not a verified document.
@@ -230,18 +234,22 @@ try {
   await expect(plan.getByRole('heading',{name:'Clarendon Fund scholarships (Oxford, graduate)'})).toBeVisible();
   // Both reviewed exclusions are unknown: the profile never stated them, and an
   // unstated exclusion is missing evidence, never an ineligibility finding.
-  await expect(plan.locator('.dashboard-plan-barriers > li')).toHaveCount(2);
-  await expect(plan.locator('.dashboard-plan-barriers > li').first().locator('blockquote')).toContainText('deferred graduate offer');
+  // The first list holds the scholarship requirements; the guidance block is a
+  // separate list inside the same card, so requirement assertions scope to it.
+  const requirements = plan.locator('.dashboard-plan-barriers').first().locator('li');
+  await expect(requirements).toHaveCount(2);
+  await expect(requirements.first().locator('blockquote')).toContainText('deferred graduate offer');
   await expect(plan.getByText('Evidence needed: offer or enrolment document',{exact:false}).first()).toBeVisible();
   // The card and every barrier behind it point at the same official page.
   await expect(plan.locator('.dashboard-plan-source[href="https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants"]').first()).toBeVisible();
   // Recording a preparation step is a device note; it must survive a reload.
   await plan.locator('.dashboard-plan-step input').first().check();
-  await expect(dashboard.locator('.dashboard-plan-progress')).toContainText('1 / 2');
+  const stepTotal = await plan.locator('.dashboard-plan-step input').count();
+  await expect(dashboard.locator('.dashboard-plan-progress')).toContainText('1 / ' + stepTotal);
   // Only the recorded step may read as done; the other barrier stays open.
-  assert.deepEqual(await plan.locator('.dashboard-plan-barriers > li').evaluateAll(nodes => nodes.map(node => node.dataset.done)), ['true', 'false']);
+  assert.deepEqual(await requirements.evaluateAll(nodes => nodes.map(node => node.dataset.done)), ['true', 'false']);
   // The visual state follows the control, not the other way round.
-  assert.deepEqual(await plan.locator('.dashboard-plan-action').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).textDecorationLine)), ['line-through', 'none']);
+  assert.deepEqual(await requirements.locator('.dashboard-plan-action').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).textDecorationLine)), ['line-through', 'none']);
   await page.reload();
   await expect(page.locator('#top')).toBeVisible();
   await page.locator('.site .account summary').click();
@@ -305,8 +313,12 @@ try {
   await dashboardB.getByRole('button',{name:'Sync now'}).click();
   await expect(dashboardB.locator('.dashboard-plan-status')).toHaveText('Account synced.');
   await dashboard.getByRole('button',{name:'Sync now'}).click();
-  await expect(dashboard.locator('.dashboard-plan-progress')).toContainText('2 / 2');
-  assert.deepEqual(await dashboard.locator('.dashboard-plan-step input').evaluateAll(nodes => nodes.map(node => node.checked)), [true,true]);
+  const totalSteps = await dashboard.locator('.dashboard-plan-step input').count();
+  await expect(dashboard.locator('.dashboard-plan-progress')).toContainText('2 / ' + totalSteps);
+  // The two requirement steps are done; guidance steps stay theirs to record.
+  const checked = await dashboard.locator('.dashboard-plan-step input').evaluateAll(nodes => nodes.map(node => node.checked));
+  assert.deepEqual(checked.slice(0, 2), [true, true]);
+  assert.ok(checked.slice(2).every(value => value === false), 'guidance steps unchecked');
   await expect(dashboard.locator('.dashboard-plan-note-list')).toContainText('Ask admissions about the transcript scale');
   // The home ledger counts the durable plan, not only this session's analysis.
   await dashboard.getByRole('link',{name:'Dashboard',exact:true}).click();

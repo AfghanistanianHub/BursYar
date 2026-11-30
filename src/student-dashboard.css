@@ -528,7 +528,7 @@ html[dir=rtl] .dashboard-plan-barriers li[data-status="not_met"] { box-shadow: i
 .dashboard-plan-field { display: grid; gap: 6px; margin: 0; font-size: .85rem; }
 .dashboard-plan-field > label,
 .dashboard-plan-field-title { margin: 0; font-weight: 600; font-size: .8rem; color: #3f4c5a; }
-.dashboard-plan-field-note { font-size: .72rem; color: #60707f; line-height: 1.5; }
+.dashboard-plan-field-note { font-size: .72rem; color: #52606d; line-height: 1.5; }
 .dashboard-plan-field-error { margin: 0; font-size: .75rem; color: #7a2020; }
 .dashboard-plan-manage select,
 .dashboard-plan-manage input,
