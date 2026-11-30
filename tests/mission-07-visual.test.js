@@ -5,10 +5,17 @@ const theme = readFileSync(new URL('../src/workspace-theme.css', import.meta.url
 const explorer = readFileSync(new URL('../src/research-explorer.js', import.meta.url), 'utf8');
 const index = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
-test('mission 07 theme keeps the approved slate tokens', () => {
-  assert.match(theme, /--bg:#f5f7fb/);
-  assert.match(theme, /--brand:#385675/);
-  assert.match(theme, /--brand-dark:#243f5b/);
+test('mission 07 theme uses the approved paper and navy identity', () => {
+  // The workspace used to carry a separate cool-slate palette while the landing
+  // page used warm paper and deep academic blue. The approved identity is one
+  // system: #FEFDFB paper, #1A1A1A ink and #1E3A5F navy, shared by every surface.
+  assert.match(theme, /--bg:#fefdfb/);
+  assert.match(theme, /--surface:#fffdf8/);
+  assert.match(theme, /--ink:#1a1a1a/);
+  assert.match(theme, /--brand:#1e3a5f/);
+  assert.match(theme, /--brand-dark:#152a45/);
+  assert.match(theme, /--r-lg:2px/);
+  assert.match(index, /<meta name="theme-color" content="#FEFDFB"\/>/);
 });
 
 test('mission 07 uses no gradients, decorative transitions or rotating accents', () => {

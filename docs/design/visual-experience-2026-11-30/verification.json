@@ -1,0 +1,70 @@
+{
+  "branch": "work/astra-visual-experience",
+  "baseCommit": "8e55236",
+  "baseDescription": "Head of PR #130 work/academic-profile-workspace, including merged PR #132 (6d575fe)",
+  "captured": "2026-11-30",
+  "environment": "Freebuff cloud worktree; project Chromium; local production build served by vite preview",
+  "viewports": [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920],
+  "languages": ["en", "fa", "ps"],
+  "tests": {
+    "npmTest": {"passed": 825, "failed": 0, "total": 825},
+    "build": {"exitCode": 0, "entryKB": 167.43, "entryGzipKB": 50.18, "pdfRuntimeKB": 365.18, "pdfGzipKB": 107.81},
+    "focusedVisualContracts": "pass",
+    "typographyProbe": {"passed": true, "cases": 6, "externalFontRequests": 0}
+  },
+  "accessibility": {
+    "tool": "axe-core via @axe-core/playwright",
+    "rules": "wcag2a, wcag2aa, wcag21a, wcag21aa",
+    "cases": 6,
+    "violations": 0,
+    "matrix": [
+      {"lang": "en", "width": 1440, "violations": 0},
+      {"lang": "en", "width": 390, "violations": 0},
+      {"lang": "fa", "width": 1440, "violations": 0},
+      {"lang": "fa", "width": 390, "violations": 0},
+      {"lang": "ps", "width": 1440, "violations": 0},
+      {"lang": "ps", "width": 390, "violations": 0}
+    ],
+    "firstPassFinding": "one color-contrast violation on the stage index (4.34:1); corrected to #1E3A5F and re-run clean"
+  },
+  "responsiveOverflow": {
+    "cells": 27,
+    "overflowingCells": 0,
+    "offendingElements": 0,
+    "widthsPerLanguage": [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]
+  },
+  "interaction": {
+    "readSample": {
+      "en": {"status": "met", "why": "This qualification meets the sample bachelor’s requirement.", "next": "Check accepted language tests."},
+      "fa": {"status": "met", "why": "این مدرک شرط کارشناسی برنامهٔ نمونه را برآورده می‌کند.", "next": "آزمون‌های زبان پذیرفته‌شده را بررسی کنید."},
+      "ps": {"status": "met", "why": "دا سند د بېلګې پروګرام د لیسانس شرط پوره کوي.", "next": "د ژبې منل شوې ازموینې وګورئ."}
+    },
+    "editedAssociate": {"status": "not_met", "verified": true}
+  },
+  "performanceLocalBuild": {
+    "method": "median of 3 fresh loads per case, same VM, local static server, before 8e55236 vs final build",
+    "caveat": "Indicative build-to-build comparison, not production Lighthouse",
+    "cases": [
+      {"lang": "en", "width": 1440, "before": {"lcpMs": 128, "cls": 0.0092, "transferKB": 277, "loadMs": 99}, "after": {"lcpMs": 124, "cls": 0.0133, "transferKB": 282, "loadMs": 106}},
+      {"lang": "en", "width": 390, "before": {"lcpMs": 104, "cls": 0.0009, "transferKB": 277, "loadMs": 102}, "after": {"lcpMs": 108, "cls": 0.001, "transferKB": 282, "loadMs": 113}},
+      {"lang": "fa", "width": 1440, "before": {"lcpMs": 124, "cls": 0.0019, "transferKB": 390, "loadMs": 137}, "after": {"lcpMs": 136, "cls": 0.0023, "transferKB": 394, "loadMs": 145}},
+      {"lang": "fa", "width": 390, "before": {"lcpMs": 112, "cls": 0.0066, "transferKB": 390, "loadMs": 120}, "after": {"lcpMs": 124, "cls": 0.0019, "transferKB": 394, "loadMs": 134}},
+      {"lang": "ps", "width": 1440, "before": {"lcpMs": 140, "cls": 0.0022, "transferKB": 540, "loadMs": 155}, "after": {"lcpMs": 144, "cls": 0.0021, "transferKB": 545, "loadMs": 150}},
+      {"lang": "ps", "width": 390, "before": {"lcpMs": 112, "cls": 0.0055, "transferKB": 540, "loadMs": 133}, "after": {"lcpMs": 128, "cls": 0.004, "transferKB": 545, "loadMs": 141}}
+    ]
+  },
+  "notRun": [
+    "verification/browser.mjs — requires the API/emulator harness",
+    "authenticated persona/browser matrix",
+    "physical iOS/Android devices",
+    "deployed Vercel preview visual verification (authentication required)"
+  ],
+  "delivery": {
+    "committed": false,
+    "pushed": false,
+    "pullRequest": null,
+    "ci": "not started",
+    "preview": "not created",
+    "blocker": "The terminal tool became unavailable before commit/push; the complete change set and evidence are in the cloud worktree."
+  }
+}
