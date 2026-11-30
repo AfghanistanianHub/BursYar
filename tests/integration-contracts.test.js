@@ -76,13 +76,13 @@ test('every credential type the engine accepts is selectable and labeled in all 
 });
 
 test('every reviewed language policy is readable through the server record', () => {
- const offer = {institution: 'University of Oxford', programme: 'MSc Economics', level: 'postgraduate', status: 'conditional', issuedOn: '2026-05-01', englishCondition: true, englishLevel: 'standard'};
+ const offer = {institution: 'University of Oxford', programme: 'MSc Economics', intake: '2027/28', level: 'postgraduate', status: 'conditional', issuedOn: '2026-05-01', englishCondition: true, englishLevel: 'standard'};
  // Only an issuer-verified offer can carry an institutional condition.
  const oxford = languageProfile({graduateOffer: verified(offer)}, {policyId: 'oxford-graduate'});
  assert.equal(oxford.evaluation.policyId, 'oxford-graduate');
  assert.equal(oxford.policy.institution, 'University of Oxford');
  assert.equal(oxford.evaluation.status, 'unknown');
- assert.equal(oxford.evaluation.reason, 'presessional_test_evidence_missing');
+ assert.equal(oxford.evaluation.reason, 'assessment_context_unresolved');
  assert.equal(oxford.policies.length, LANGUAGE_POLICY_IDS.length);
 
  const instruction = {institution: 'ETH Zurich', country: 'Switzerland', language: 'English', level: 'bachelor', entireProgramme: true, officiallyConfirmed: true};
@@ -100,11 +100,11 @@ test('every reviewed language policy is readable through the server record', () 
 });
 
 test('a self-declared waiver or offer never satisfies a reviewed policy', () => {
- const offer = {institution: 'University of Oxford', programme: 'MSc Economics', level: 'postgraduate', status: 'conditional', issuedOn: '2026-05-01', englishCondition: false, englishLevel: 'not_applicable'};
+ const offer = {institution: 'University of Oxford', programme: 'MSc Economics', intake: '2027/28', level: 'postgraduate', status: 'conditional', issuedOn: '2026-05-01', englishCondition: false, englishLevel: 'not_applicable'};
  const declared = languageProfile({graduateOffer: {value: offer, origin: 'user_declared'}}, {policyId: 'oxford-graduate'});
  assert.notEqual(declared.evaluation.status, 'met');
 
- const waiver = {institution: 'University of British Columbia', programme: 'BA', scope: 'english', approvedOn: '2026-05-01'};
+ const waiver = {institution: 'University of British Columbia', programme: 'BA', intake: '2027/28', scope: 'english', approvedOn: '2026-05-01'};
  const declaredWaiver = languageProfile({languageWaiver: {value: waiver, origin: 'user_declared'}}, {policyId: 'ubc-undergraduate'});
  assert.notEqual(declaredWaiver.evaluation.status, 'met');
 });

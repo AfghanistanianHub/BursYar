@@ -25,11 +25,11 @@ const hasFlags = value => !!value && (['disputed','conflicting','rejected','pend
  || (Array.isArray(value.conflicts) && value.conflicts.length>0));
 
 export const UBC_LANGUAGE_SOURCE = 'https://you.ubc.ca/applying-ubc/requirements/english-language-competency/';
-export const UBC_LANGUAGE_EXCERPT = 'Applicants for the 2027/2028 Winter Session must submit test scores from January 1, 2025 onwards. IELTS Academic 6.5 overall with no component below 6.0. TOEFL iBT 1-120: 90 overall, Reading 22, Listening 22, Writing 21, Speaking 21. TOEFL iBT 1-6: 4.5 overall, Reading 4.5, Listening 5, Writing 4.5, Speaking 4. Duolingo 125 overall, Reading 115, Listening 115, Writing 120, Speaking 120. Cambridge English 180.';
+export const UBC_LANGUAGE_EXCERPT = 'Applicants for the 2027/2028 Winter Session must submit test scores from January 1, 2025 onwards.';
 export const OXFORD_LANGUAGE_SOURCE = 'https://www.ox.ac.uk/admissions/graduate/international-applicants/english-language-requirements';
-export const OXFORD_LANGUAGE_EXCERPT = 'The English language pre-sessional course may satisfy an offer condition when the test result is within two years and is no more than 0.5 IELTS points below the course requirement overall and no more than 1 point below in any component.';
+export const OXFORD_LANGUAGE_EXCERPT = 'If you have obtained an English language test result within the past two years which is no more than 0.5 IELTS points lower than the minimum overall score, and no more than 1 IELTS point lower than the minimum overall score in any of the four components (reading, writing, listening, speaking) as per the Standard or Higher level, the online pre-sessional English course could be used to meet your English language condition.';
 export const ETH_LANGUAGE_SOURCE = 'https://ethz.ch/en/studies/master/application/language-requirements.html';
-export const ETH_LANGUAGE_EXCERPT = 'A Bachelor’s degree programme completely taught in English may qualify for an exemption when the central university administration officially confirms that the entire programme was taught only in English.';
+export const ETH_LANGUAGE_EXCERPT = 'Applicants who complete a Bachelor’s degree programme completely taught in English. The language of instruction must be officially confirmed by the university.';
 export const ETH_VALIDITY_EXCERPT = 'The English language certificates TOEFL, IELTS and C1 Advanced (CAE) must be no more than two years old. The C2 Proficiency (CPE) and C1 Advanced certificate with Grade A (200-210) must be no more than five years old.';
 
 const source = {url:UBC_LANGUAGE_SOURCE,excerpt:UBC_LANGUAGE_EXCERPT,reviewedOn:'2026-11-29',cycle:'2027/2028 Winter Session'};
@@ -55,17 +55,19 @@ export function isLanguageCertificate(value) {
 
 export function isLanguageWaiver(value) {
  return !!value && typeof value==='object' && !Array.isArray(value)
-  && Object.keys(value).sort().join(',')==='approvedOn,institution,programme,scope'
+  && Object.keys(value).sort().join(',')==='approvedOn,institution,intake,programme,scope'
   && typeof value.institution==='string' && value.institution.trim().length>0 && value.institution.length<=160
   && typeof value.programme==='string' && value.programme.trim().length>0 && value.programme.length<=160
+  && typeof value.intake==='string' && value.intake.trim().length>0 && value.intake.length<=80
   && value.scope==='english' && date(value.approvedOn);
 }
 
 export function isGraduateOffer(value) {
  return !!value && typeof value==='object' && !Array.isArray(value)
-  && Object.keys(value).sort().join(',')==='englishCondition,englishLevel,institution,issuedOn,level,programme,status'
+  && Object.keys(value).sort().join(',')==='englishCondition,englishLevel,institution,intake,issuedOn,level,programme,status'
   && typeof value.institution==='string' && value.institution.trim().length>0 && value.institution.length<=160
   && typeof value.programme==='string' && value.programme.trim().length>0 && value.programme.length<=160
+  && typeof value.intake==='string' && value.intake.trim().length>0 && value.intake.length<=80
   && value.level==='postgraduate' && typeof value.englishCondition==='boolean'
   && ['standard','higher','not_applicable'].includes(value.englishLevel)
   && ['conditional','unconditional'].includes(value.status) && date(value.issuedOn);
@@ -92,38 +94,52 @@ const baseResult = (policyId, status, reason, fact, extra={}) => {
  };
 };
 
-function trustedWaiver(profile, institution, asOf) {
+function matchingAssessmentContext(value, institution, context) {
+ return !!context && context.institution===institution && context.programme===value.programme
+  && context.intake===value.intake && typeof context.courseStartDate==='string'
+  && date(context.courseStartDate);
+}
+
+function validAssessmentContext(context, institution) {
+ return !!context && context.institution===institution
+  && typeof context.programme==='string' && !!context.programme.trim()
+  && typeof context.intake==='string' && !!context.intake.trim()
+  && date(context.courseStartDate);
+}
+
+function trustedWaiver(profile, institution, asOf, context) {
  const fact=usableProfileFact(profile,'languageWaiver');
  if (!fact || fact.origin!=='issuer_verified' || !isLanguageWaiver(fact.value)) return null;
  const value=fact.value;
- if (value.institution!==institution || value.scope!=='english' || !validDate(value.approvedOn,asOf)) return null;
- const programme=usableProfileFact(profile,'qualificationProgramme');
- if (programme && programme.origin==='issuer_verified' && programme.value!==value.programme) return null;
+ if (value.institution!==institution || value.scope!=='english' || !validDate(value.approvedOn,asOf)
+  || !matchingAssessmentContext(value,institution,context)) return null;
  return fact;
 }
 
-function trustedOffer(profile, institution, asOf) {
+function trustedOffer(profile, institution, asOf, context) {
  const fact=usableProfileFact(profile,'graduateOffer');
  if (!fact || fact.origin!=='issuer_verified' || !isGraduateOffer(fact.value)) return null;
  const value=fact.value;
- if (value.institution!==institution || value.level!=='postgraduate' || !validDate(value.issuedOn,asOf)) return null;
- const programme=usableProfileFact(profile,'qualificationProgramme');
- if (programme && programme.origin==='issuer_verified' && programme.value!==value.programme) return null;
+ if (value.institution!==institution || value.level!=='postgraduate' || !validDate(value.issuedOn,asOf)
+  || !matchingAssessmentContext(value,institution,context)
+  || (value.englishCondition && value.status!=='conditional')) return null;
  return fact;
 }
 
-function trustedInstruction(profile, institution, asOf) {
+const NO_CONFIRMATION_COUNTRIES = new Set(['Australia','Ireland','New Zealand','United Kingdom','United States']);
+function trustedInstruction(profile) {
  const fact=usableProfileFact(profile,'languageOfInstruction');
  if (!fact || fact.origin!=='issuer_verified' || !isLanguageOfInstruction(fact.value)) return null;
  const value=fact.value;
- if (value.institution!==institution || value.language!=='English' || value.level!=='bachelor'
-  || value.entireProgramme!==true || value.officiallyConfirmed!==true) return null;
+ if (value.language!=='English' || value.level!=='bachelor' || value.entireProgramme!==true) return null;
  const credential=usableProfileFact(profile,'credentialType');
  const completion=usableProfileFact(profile,'completion');
  const qualificationInstitution=usableProfileFact(profile,'qualificationInstitution');
  if (!credential || credential.origin!=='issuer_verified' || credential.value!=='bachelor') return null;
  if (!completion || completion.origin!=='issuer_verified' || completion.value!=='awarded') return null;
  if (!qualificationInstitution || qualificationInstitution.origin!=='issuer_verified' || qualificationInstitution.value!==value.institution) return null;
+ const requiresConfirmation=!NO_CONFIRMATION_COUNTRIES.has(value.country);
+ if (requiresConfirmation && value.officiallyConfirmed!==true) return null;
  return {
   ...fact,
   claimIds:[...new Set([fact,credential,completion,qualificationInstitution].flatMap(item=>Array.isArray(item.claimIds)?item.claimIds:[]))]
@@ -143,9 +159,9 @@ export function languageCertificateState(profile,{asOf=new Date().toISOString().
  return {state:'usable',usable:true,certificate:clone(certificate),claimIds:Array.isArray(fact.claimIds)?[...fact.claimIds]:[]};
 }
 
-export function evaluateUbcLanguage(profile, {asOf=new Date().toISOString().slice(0,10)}={}) {
+export function evaluateUbcLanguage(profile, {asOf=new Date().toISOString().slice(0,10),assessmentContext}={}) {
  if (!date(asOf)||asOf<'2026-11-29'||asOf>'2026-12-13') return baseResult('ubc-undergraduate','unknown','language_policy_review_required');
- const waiver=trustedWaiver(profile,'University of British Columbia',asOf);
+ const waiver=trustedWaiver(profile,'University of British Columbia',asOf,assessmentContext);
  if (waiver) return baseResult('ubc-undergraduate','met','institution_language_waiver_approved',waiver,{uncertainty:'institution_decision_recorded'});
  const fact=usableProfileFact(profile,'languageCertificate');
  const certificate=fact?.value;
@@ -158,11 +174,11 @@ export function evaluateUbcLanguage(profile, {asOf=new Date().toISOString().slic
  return result(meets?'met':'not_met',meets?'language_test_thresholds_met':'language_test_thresholds_not_met',{reported:clone(certificate),scoringScale:rule.scale});
 }
 
-export function evaluateEthLanguage(profile, {asOf=new Date().toISOString().slice(0,10)}={}) {
+export function evaluateEthLanguage(profile, {asOf=new Date().toISOString().slice(0,10),assessmentContext}={}) {
  if (!date(asOf)) return baseResult('eth-zurich-master','unknown','assessment_date_invalid');
- const waiver=trustedWaiver(profile,'ETH Zurich',asOf);
+ const waiver=trustedWaiver(profile,'ETH Zurich',asOf,assessmentContext);
  if (waiver) return baseResult('eth-zurich-master','met','institution_language_waiver_approved',waiver,{uncertainty:'institution_decision_recorded'});
- const instruction=trustedInstruction(profile,'ETH Zurich',asOf);
+ const instruction=trustedInstruction(profile);
  if (instruction) return baseResult('eth-zurich-master','met','eth_english_instruction_exemption_confirmed',instruction,{uncertainty:'exemption_scope_requires_programme_review',reported:clone(instruction.value)});
  const fact=usableProfileFact(profile,'languageCertificate');
  if (!fact) return baseResult('eth-zurich-master','unknown',profile?.languageCertificate?'eth_language_evidence_unresolved':'eth_language_evidence_missing');
@@ -176,22 +192,25 @@ export function evaluateEthLanguage(profile, {asOf=new Date().toISOString().slic
  return baseResult('eth-zurich-master','unknown','eth_score_threshold_requires_programme_review',fact,{reported:clone(certificate),expiresOn,scoringScale:kinds.get(certificate.kind).scale});
 }
 
-export function evaluateOxfordLanguage(profile, {asOf=new Date().toISOString().slice(0,10)}={}) {
+export function evaluateOxfordLanguage(profile, {asOf=new Date().toISOString().slice(0,10),assessmentContext}={}) {
  if (!date(asOf)) return baseResult('oxford-graduate','unknown','assessment_date_invalid');
- const offer=trustedOffer(profile,'University of Oxford',asOf);
+ if (!validAssessmentContext(assessmentContext,'University of Oxford')) return baseResult('oxford-graduate','unknown','assessment_context_unresolved');
+ const offer=trustedOffer(profile,'University of Oxford',asOf,assessmentContext);
  if (!offer) return baseResult('oxford-graduate','unknown',profile?.graduateOffer?'graduate_offer_evidence_untrusted':'graduate_offer_evidence_missing');
  const offerValue=offer.value;
  if (offerValue.englishCondition===false) return baseResult('oxford-graduate','met','graduate_offer_has_no_english_condition',offer,{uncertainty:'offer_scope_recorded',reported:clone(offerValue)});
  if (!['standard','higher'].includes(offerValue.englishLevel)) return baseResult('oxford-graduate','unknown','oxford_course_language_level_missing',offer);
- const waiver=trustedWaiver(profile,'University of Oxford',asOf);
+ const waiver=trustedWaiver(profile,'University of Oxford',asOf,assessmentContext);
  if (waiver) return baseResult('oxford-graduate','met','institution_language_waiver_approved',waiver,{uncertainty:'institution_decision_recorded'});
  const fact=usableProfileFact(profile,'languageCertificate');
  if (!fact) return baseResult('oxford-graduate','unknown',profile?.languageCertificate?'language_evidence_unresolved':'presessional_test_evidence_missing',offer);
  const certificate=fact.value;
  if (!isLanguageCertificate(certificate) || certificate.takenOn>asOf) return baseResult('oxford-graduate','unknown','language_certificate_invalid',fact);
  if (certificate.kind!=='ielts_academic') return baseResult('oxford-graduate','unknown','presessional_route_requires_ielts_or_equivalent_review',fact,{reported:clone(certificate)});
- if (certificate.takenOn<addYears(asOf,-2)) return baseResult('oxford-graduate','not_met','oxford_test_outside_two_year_window',fact,{reported:clone(certificate)});
- const [directOverall,directPart]=offerValue.englishLevel==='higher'?[7,6.5]:[6.5,6];
+ if (!assessmentContext || !date(assessmentContext.courseStartDate)) return baseResult('oxford-graduate','unknown','oxford_course_start_date_unresolved',fact,{reported:clone(certificate)});
+ if (certificate.takenOn>assessmentContext.courseStartDate) return baseResult('oxford-graduate','unknown','language_certificate_future_for_course_start',fact,{reported:clone(certificate)});
+ if (certificate.takenOn<addYears(assessmentContext.courseStartDate,-2)) return baseResult('oxford-graduate','unknown','oxford_test_outside_two_year_window',fact,{reported:clone(certificate)});
+ const [directOverall,directPart]=offerValue.englishLevel==='higher'?[7.5,7]:[7,6.5];
  const direct=certificate.overall>=directOverall&&sections.every(name=>certificate.sections[name]>=directPart);
  if (direct) return baseResult('oxford-graduate','met','oxford_published_language_thresholds_met',fact,{
   uncertainty:'published_test_thresholds_met',
@@ -199,7 +218,7 @@ export function evaluateOxfordLanguage(profile, {asOf=new Date().toISOString().s
   scoringScale:kinds.get(certificate.kind).scale,
   offer:clone(offerValue)
  });
- const [presessionalOverall,presessionalPart]=offerValue.englishLevel==='higher'?[6.5,5.5]:[6,5];
+ const [presessionalOverall,presessionalPart]=offerValue.englishLevel==='higher'?[7,6.5]:[6.5,6];
  const eligible=certificate.overall>=presessionalOverall&&sections.every(name=>certificate.sections[name]>=presessionalPart);
  return baseResult('oxford-graduate','unknown',eligible?'oxford_presessional_route_conditional':'oxford_presessional_route_not_available',fact,{
   reported:clone(certificate),
@@ -265,16 +284,19 @@ export function languageGuidanceFor(result) {
  return null;
 }
 
-export function oxfordPresessionalGuidance(profile,{level,earliestTestDate,asOf,hasGraduateOffer}={}) {
- const offer=trustedOffer(profile,'University of Oxford',asOf);
- const effectiveLevel=offer?.value?.englishLevel ?? level;
+export function oxfordPresessionalGuidance(profile,{asOf,assessmentContext}={}) {
+ if (!validAssessmentContext(assessmentContext,'University of Oxford')) return null;
+ const offer=trustedOffer(profile,'University of Oxford',asOf,assessmentContext);
+ const effectiveLevel=offer?.value?.englishLevel;
  if (!offer || !offer.value.englishCondition || offer.value.status!=='conditional'
-  || !['standard','higher'].includes(effectiveLevel) || !date(earliestTestDate) || !date(asOf) || earliestTestDate>asOf) return null;
+  || !['standard','higher'].includes(effectiveLevel) || !date(asOf) || !date(assessmentContext?.courseStartDate)) return null;
  const certificate=usableProfileFact(profile,'languageCertificate')?.value;
- if (!isLanguageCertificate(certificate) || certificate.kind!=='ielts_academic' || certificate.takenOn<earliestTestDate || certificate.takenOn>asOf) return null;
- const [directOverall,directPart]=effectiveLevel==='higher'?[7,6.5]:[6.5,6];
+ if (!isLanguageCertificate(certificate) || certificate.kind!=='ielts_academic'
+  || certificate.takenOn<addYears(assessmentContext.courseStartDate,-2)
+  || certificate.takenOn>assessmentContext.courseStartDate) return null;
+ const [directOverall,directPart]=effectiveLevel==='higher'?[7.5,7]:[7,6.5];
  if (certificate.overall>=directOverall && sections.every(name=>certificate.sections[name]>=directPart)) return null;
- const [presessionalOverall,presessionalPart]=effectiveLevel==='higher'?[6.5,5.5]:[6,5];
+ const [presessionalOverall,presessionalPart]=effectiveLevel==='higher'?[7,6.5]:[6.5,6];
  if (certificate.overall<presessionalOverall || sections.some(name=>certificate.sections[name]<presessionalPart)) return null;
  return {
   barrier:'english_offer_condition',
