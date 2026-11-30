@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-import {interpretAfghanQualification} from './afghan-qualification.js';
+import {interpretAfghanQualification,qualificationActions} from './afghan-qualification.js';
 import {assessRequirement,usableProfileFact} from './eligibility.js';
 const date=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s.replace('Z','.000Z');
 // Only trusted server configuration can create a reviewed catalog. Browser
@@ -66,5 +66,5 @@ export function evaluateReviewedScholarship(program,profile){
  return {requirementId:r.id,type:r.type,document:r.document??null,status:detailed?.status??evaluate(rule,profile),source:{url:program.sourceUrl,excerpt:r.sourceExcerpt,digest:program.sourceDigest},reason:ambiguous?'conflicting_or_ambiguous':detailed?.reason??'reviewed_rule_comparison',issuerAuthenticated:false};});
  const summary=results.some(r=>r.status==='not_met')?'not_met':results.length&&results.every(r=>r.status==='met')?'met':'unknown';
  const qualification=interpretAfghanQualification(profile);
- return {...(qualification ? {qualification} : {}),summary:summary==='met'&&program.coverageComplete!==true?'unknown':summary,enumeratedSummary:summary,results,externalInference:false,awardGuaranteed:false,coverage:'reviewed_enumerated_requirements_only',requiresHumanReview:true,sourceReview:program.review};
+ return {...(qualification ? {qualification,qualificationActions:qualificationActions(qualification)} : {}),summary:summary==='met'&&program.coverageComplete!==true?'unknown':summary,enumeratedSummary:summary,results,externalInference:false,awardGuaranteed:false,coverage:'reviewed_enumerated_requirements_only',requiresHumanReview:true,sourceReview:program.review};
 }
