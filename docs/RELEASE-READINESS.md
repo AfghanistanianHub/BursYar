@@ -58,7 +58,7 @@ All commands below ran in this cloud workspace on 2026-11-30 against `5e0f984`
 | `node verification/dashboard-browser.mjs` | Pass; academic record, editor, axe, Dari at 390px, plan card, second browser context |
 | `npm run build` | Exit 0; entry 157.24 kB (gzip 47.19), dashboard 59.28 kB (19.26), documents 60.00 kB (20.74), language 26.66 kB (8.58), PDF runtime 365.18 kB (107.81) |
 | `npm run release:check` | Not re-run after the merge. The prior run at `23486fa` exited 0 except the two RELEASE.md rows that record the earlier release |
-| GitHub Actions | **Not yet run for `cf60eba`/`5e0f984`**; the last green run is `23486fa`. Push/CI is the next step |
+| GitHub Actions | **SUCCESS on `ca3d993`** (run `46390899762`): verify, emulator, browser, macos-helper and Vercel Preview Comments all pass; the earlier run on `18252d7` also passed |
 
 Rendered evidence is under `verification/artifacts/personas/` (git-ignored);
 full-size images were inspected at 1440px and 390px in English and Dari for the
@@ -80,7 +80,7 @@ Statuses: **live-verified** · **locally verified** · **emulator-verified** ·
 | Visual and interaction quality | Partial | Full-size persona/dashboard screenshots in en/fa/ps at 320–1920px; axe and overflow checks | This batch inspected the changed panels, not every surface at every width |
 | Performance and reliability | Partial | Build chunk sizes; prior constrained-device measurement (FCP 704 ms, 176 KB, 9.5 MB heap); OCR worker is terminated | No new large-PDF, memory or slow-network benchmark in this batch |
 | Deployed backend | **Blocked** | `https://bursyar-api.onrender.com/health` → no response (curl 000) | No Render credentials or logs in this workspace |
-| Vercel preview and production | **Blocked for public access** | Vercel project `bursyar` reports a ready preview for `23486fa`; `ssoProtection.deploymentType` is `all`; `/` and `/health` → 302 Vercel Authentication | Owner must sign in or change SSO deliberately; production currently serves `2162be3` from `main` |
+| Vercel preview and production | **Blocked for public access** | Preview `dpl_C2GYSTAYmmnW3g232dB64CmUaXp8` for `ca3d993` is READY/STAGED at `bursyar-81a0d3glh-afghan-hub-s-projects.vercel.app`; `ssoProtection.deploymentType` is `all`; `/` and `/health` → 302 Vercel Authentication. Production is back on `dpl_7DaAvqwXK5JaMyhvjnE7gm1FH9b8` (`2162be3`) | Owner must sign in to the preview. Production is not this candidate |
 | Google OAuth / live account sync | **Blocked** | Emulator-backed tests only; no Firebase credentials in the workspace | Needs the owner's Firebase project and an approved test account |
 | Supabase persistence | **Blocked** | Adapter tests pass locally; Render environment variables are not readable here | Needs the deployed service and server-side credentials |
 | Document issuer verification | **Not implemented** | `/api/verifications` answers 503 by design | No issuer integration exists |

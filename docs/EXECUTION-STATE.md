@@ -54,7 +54,7 @@ evidence matrix and the live blockers are in `docs/RELEASE-READINESS.md`.
 | `npm run test:personas:browser` | 27 screenshots, 0 axe violations, 0 overflow in 18 cells, policy switch to Oxford |
 | `node verification/dashboard-browser.mjs` | pass, including Dari at 390px |
 | `npm run build` | exit 0 |
-| GitHub Actions | not yet run for `cf60eba`/`5e0f984`; last green run `23486fa` |
+| GitHub Actions | **SUCCESS on `ca3d993`** (run `46390899762`): verify, emulator, browser, macos-helper and Vercel Preview Comments; the earlier `18252d7` run also passed |
 
 Merged-contract fixes: the language route now dispatches across UBC, Oxford and
 ETH by an allowlisted policy id; the new credential types, classifications,
