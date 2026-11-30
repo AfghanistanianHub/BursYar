@@ -54,17 +54,21 @@
     ]
   },
   "notRun": [
-    "verification/browser.mjs — requires the API/emulator harness",
+    "verification/browser.mjs locally — the CI browser job executes the full suite with the mock API/emulator harness",
     "authenticated persona/browser matrix",
     "physical iOS/Android devices",
-    "deployed Vercel preview visual verification (authentication required)"
+    "deployed Vercel preview pixel verification (Vercel Authentication requires the owner's session)"
   ],
   "delivery": {
-    "committed": false,
-    "pushed": false,
-    "pullRequest": null,
-    "ci": "not started",
-    "preview": "not created",
-    "blocker": "The terminal tool became unavailable before commit/push; the complete change set and evidence are in the cloud worktree."
+    "committed": true,
+    "pushed": true,
+    "visualCommit": "a88cdf5c5e6efedb0fb8de3d963385f6ef6e576f",
+    "integratedBase": "6b520061097a8849f8d5c6106271684387649a40",
+    "pullRequest": "https://github.com/AfghanistanianHub/BursYar/pull/134",
+    "ci": "BursYar web checks run 46525517677; final status attached to PR #134",
+    "preview": "https://bursyar-git-work-astra-visual-experience-afghan-hub-s-projects.vercel.app",
+    "deployment": "dpl_6CHGnjGB4cYikVrQ2iygokhjeXJj",
+    "previewState": "READY/STAGED",
+    "blocker": null
   }
 }

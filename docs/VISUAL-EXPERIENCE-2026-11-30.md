@@ -1,8 +1,8 @@
 # BursYar visual experience pass — 30 November 2026
 
 **Working branch:** `work/astra-visual-experience`
-**Base commit:** `8e55236` — the current head of PR #130 (`work/academic-profile-workspace`), which contains merged PR #132 (`6d575fe`, specialist policy corrections).
-**Status:** implemented and verified in the cloud worktree; **not committed or pushed yet** because the terminal tool became unavailable during the delivery step. The branch and files below are ready to commit.
+**Integrated base:** `6b52006` — current head of PR #130 (`work/academic-profile-workspace`), containing merged PR #132. The visual commit was rebased onto it.
+**Delivery:** pushed and open as PR [#134](https://github.com/AfghanistanianHub/BursYar/pull/134); visual implementation commit `a88cdf5`; Vercel preview [`bursyar-git-work-astra-visual-experience-afghan-hub-s-projects.vercel.app`](https://bursyar-git-work-astra-visual-experience-afghan-hub-s-projects.vercel.app) (Vercel Authentication; owner sign-in required). See section 8.
 
 The supplied Vercel preview (`bursyar-fnudba3qa-…`) redirects to Vercel Authentication, and no homepage screenshot was attached to this conversation. The baseline was therefore rendered locally from the same base commit with the project's own Chromium, over the production build, at every viewport and language listed below. No claim in this document depends on the deployed preview.
 
@@ -156,8 +156,8 @@ The implementation adds about 5 KB and no new runtime dependency; LCP moves with
 
 ## 7. Limitations and not yet delivered
 
-- **Not committed, pushed, or opened as a pull request in this turn.** The terminal tool became unavailable at the delivery step. No PR URL, CI result, or Vercel preview link exists for this branch yet. The working tree contains the complete change set and evidence; the exact feature branch is `work/astra-visual-experience`, based on `8e55236`.
-- **No visual verification of a deployed preview.** The supplied Vercel preview is protected by Vercel Authentication and could not be opened without the owner's session. The built commit was verified locally instead.
+- **Delivered, not merged.** The visual implementation is pushed on `work/astra-visual-experience` and open as PR #134 against `work/academic-profile-workspace`. It is not merged; `main` and production are untouched.
+- **No pixel verification of the deployed preview.** Vercel Authentication protects the preview; deployment integrity was verified from Vercel metadata (branch, exact visual commit `a88cdf5`, READY/STAGED), while rendered verification used local production builds. The owner must sign in to see the deployed page.
 - **Interior:** the palette and corner system are unified, and the public documents/PathFinder/research surfaces were re-captured. The authenticated document reader, academic profile, dashboard and assessment screens were not redesigned screen by screen; that remains the next visual batch.
 - **Scroll narrative:** the approved evidence/discovery scenes and their motion are preserved and now carry a chapter rail. The full seven-scene rebuild suggested in the brief was not attempted.
 - **Dari and Pashto:** layout, mirroring, truncation and font coverage were verified in the browser; the new and existing copy has **not** been reviewed by a fluent human reviewer. No such validation is claimed.
@@ -166,15 +166,16 @@ The implementation adds about 5 KB and no new runtime dependency; LCP moves with
 
 ---
 
-## 8. Delivery steps that remain
+## 8. Delivery record
 
-From `/workspace/chats/5aa2c0afb2a09224ce40575d`, on branch `work/astra-visual-experience`:
+Delivered on 30 November 2026 from the cloud worktree:
 
-1. `git status` and review `git diff` (10 modified source/test files + `src/evidence-instrument.css`, this document, and the curated images).
-2. Stage only `src/hero-cables-reference.{js,css}`, `src/hero-document-demo.js`, `src/evidence-instrument.css`, `src/homepage-flow.css`, `src/main.js`, `src/workspace-theme.css`, `tests/hero-geometry.test.js`, `tests/mission-07-visual.test.js`, `verification/browser.mjs`, `verification/typography-probe.mjs`, `docs/VISUAL-EXPERIENCE-2026-11-30.md`, and `docs/design/visual-experience-2026-11-30/`.
-3. Commit with a message describing the document frieze, the four-stage reading instrument, the unified paper/navy tokens and the RTL repair.
-4. Run `node scripts/dev/push-guard.mjs --branch work/astra-visual-experience`, then use the authenticated `cloud_git push` with the explicit branch (never an implicit destination).
-5. Open the PR against `work/restore-approved-ai-studio-hero` (or the PR #130 head, as the owner directs), with this document as the visual evidence register.
-6. Wait for CI and the Vercel preview, then verify the deployed hero at en/fa/ps × 1440/390 and record the preview URL here.
+- **Feature branch:** `work/astra-visual-experience`, pushed explicitly (no implicit destination, no force push).
+- **Integrated base:** `6b52006` (PR #130 head, including merged PR #132); the visual commit was rebased onto it.
+- **Visual implementation commit:** `a88cdf5` — the commit that contains every source, test, evidence and image change described here.
+- **Pull request:** [#134](https://github.com/AfghanistanianHub/BursYar/pull/134), base `work/academic-profile-workspace`, 34 files, +1,553/−414.
+- **Vercel preview:** `https://bursyar-git-work-astra-visual-experience-afghan-hub-s-projects.vercel.app` — branch alias for deployment `dpl_6CHGnjGB4cYikVrQ2iygokhjeXJj`, built from `a88cdf5` and observed READY/STAGED. SSO protection remains enabled (`deploymentType: all`); the owner must be signed in to the Vercel team. A 302 to the login from an unauthenticated client is the protection response, not a failed deployment.
+- **CI:** `BursYar web checks` run `46525517677` on `a88cdf5`; the final check status is attached to PR #134. Locally, `npm test` (825/825), `npm run build`, the typography probe (6/6), the 30-cell responsive probe and the animation/accessibility gate (6/6) all pass on this tree.
+- **Remaining:** owner visual review and merge. This branch is not merged and `main` is untouched.
 
-Until steps 3–6 run, the repository and the deployed preview do **not** contain these improvements.
+A later docs-only commit adds this delivery record; it does not change runtime code or the visual implementation.
