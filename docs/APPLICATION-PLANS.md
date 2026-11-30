@@ -146,6 +146,31 @@ it has committed.
 | Visual | `verification/dashboard-visual.mjs` 108 shots, 0 failures (6 widths × 3 languages) |
 | Workspace | `npm run test:workspace` 27 scenes with the real Auth emulator and SDK |
 
+## Durable deletion (2026-11-30)
+
+Tombstone retention alone cannot stop resurrection: a device that was offline
+longer than the retention window sees no tombstone and would recreate the plan.
+The archive now keeps two per-owner watermarks in a `plan_meta` table that is
+never pruned with the tombstones:
+
+- `pruned_through` — the newest tombstone version that pruning removed;
+- `erased_at` — when the owner's record was erased.
+
+A create whose `record.plan.evaluatedAt` is older than `prunedThrough` is refused
+with `code: 'stale'`. A create for an id that has a tombstone is refused unless
+the client sends `confirmNew: true`, and the client never sends it on its own.
+`GET /api/plans` returns `prunedThrough` so a device learns the watermark on its
+next pull. The dashboard shows a deleted-copy conflict with an explicit revive
+action; nothing is recreated silently.
+
+Storage is bounded rather than grown: plan history is capped at 64 KiB per plan,
+the restore payload at 256 KiB, and the client outbox at 256 KiB. A capacity
+failure settles that one operation; it does not block the queue.
+
+`tests/plan-deletion-durability.test.js` (9 tests) covers age pruning, the
+40-tombstone cap, the erasure watermark, no auto-recreate (no PUT is attempted),
+the stale 409, remote erase, and the byte budgets.
+
 ### Not proven here
 
 - A write to the **live** Supabase project from the deployed backend: requires

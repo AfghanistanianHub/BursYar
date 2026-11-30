@@ -24,3 +24,32 @@ Keep Freebuff's account plan format and concurrency token. The guidance can be d
 | Conditional alternative | Ask your department whether this course can satisfy the language condition in your offer. | از دیپارتمنت خود بپرسید آیا این دوره می‌تواند شرط زبان در نامهٔ پذیرش شما را برآورده کند. | له خپلې څانګې وپوښتئ چې ایا دا کورس ستاسو د منلو په لیک کې د ژبې شرط پوره کولی شي. |
 
 These reference translations await independent qualified review. The automated benchmark checks the underlying status and evidence, not translation proficiency.
+
+## Student-facing integration (2026-11-30)
+
+`GET /api/language` returns the assembled record: the accepted test (IELTS
+Academic, TOEFL iBT, Duolingo, Cambridge), its original scale, overall and
+section scores, sitting date and cycle position, certificate claim and review
+status, waiver and conditional-offer evidence, conflicting language claims, the
+reviewed policy and the guidance (barrier, action, required evidence,
+alternatives, reassessment trigger). `engine/language-profile.js` owns the
+assembly; the browser never converts a score or applies an exemption.
+
+`src/language-profile.js` renders the panel on the documents route with an editor
+for a manual result (with consent), a localized status badge, conflicts, the
+policy source and the guidance. The action, evidence, reassessment and
+alternative-route text is localized in English, Dari and Pashto; only an unknown
+barrier code falls back to the engine's English sentence. The panel fixes a
+real defect found in the first rendered pass: section score fields were created
+as `<select>` elements and then given `type = 'number'`, which throws in the
+browser and left the panel in its error state. They are number fields now.
+
+`tests/language-profile.test.js` (9 tests) covers policy assembly, conflicts,
+cycle position, missing evidence and trilingual key parity.
+`npm run test:personas` and `npm run test:personas:browser` exercise the record
+for all seven personas; `verification/artifacts/personas/` holds the rendered
+matrix (git-ignored).
+
+Limits: a test result is still a user-declared fact until the review flow
+accepts it; no score conversion or institutional exemption is computed; live
+issuer or admissions verification does not exist.

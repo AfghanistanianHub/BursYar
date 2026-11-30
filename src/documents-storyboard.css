@@ -81,3 +81,11 @@ html[dir=rtl] .document-stage-list li:not(:last-child)::after{transform:translat
  #documents input[type=file],#documents button[type=submit],.document-drop-hint{display:none}
  .document-stage-list{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+.document-missing,.document-uncertain{margin:10px 0 0;font-size:12.5px;line-height:1.65;color:var(--sb-muted,#52606d)}
+.document-missing{padding:8px 12px;border-inline-start:3px solid #b8863c;background:#fbf4e6}
+.document-reader-history{margin:18px 0 0;padding:14px 0 0;border-block-start:1px solid var(--sb-rule)}
+.document-reader-history h3{margin:0 0 6px;font-size:15px;color:var(--sb-navy-deep)}
+.document-history-list{margin:8px 0 0;padding-inline-start:20px;font-size:12.5px;line-height:1.7}
+.document-history-list li[data-decision=correct]{color:#7a5222}
+.document-history-list li[data-decision=reject]{color:#8a3b2e}
+.document-history-list li[data-mapped=true]{color:#3f5f38}

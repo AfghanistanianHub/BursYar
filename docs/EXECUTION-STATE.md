@@ -37,6 +37,25 @@ created: `211801c` (the first published commit of the recovered history).
 Recorded with the commands actually run on this branch; a check that was not run is
 not listed as passing.
 
+### 2026-11-30 — integrated persona batch
+
+Branch `work/academic-profile-workspace` (PR #130), integrated with
+`origin/work/language-policy-intelligence` (`1294218`). The numbers in the table
+below are the earlier baseline; these supersede them for this revision.
+
+| Check | Result |
+| --- | --- |
+| `npm test` | 782/782 (`node --test`, including `plan-deletion-durability` 9, `plan-guidance` 7, `language-profile` 9, `document-reader-history` 2) plus the research gate: 12 rows, 0 overdue as of 2026-11-30 |
+| `npm run build` | exit 0, includes the `language-profile` chunk |
+| `npm run test:personas` | seven personas, full API chain, `{"ok":true}` |
+| `npm run test:personas:browser` | seven browser journeys, 27 screenshots, 0 axe violations, 0 overflow in 18 matrix cells, 0 unexpected console errors |
+| `npm run release:check` | pending on the committed revision |
+
+Rendered evidence lives in `verification/artifacts/personas/` (git-ignored).
+`docs/PERSONA-JOURNEYS.md` lists the personas, the chain and what remains
+unproven. Live infrastructure was probed but not verified: the API host did not
+resolve and the Vercel deployment answers SSO.
+
 | Check | Result |
 | --- | --- |
 | `npm test` | 632/632 (`node --test` suites plus the research gate) |

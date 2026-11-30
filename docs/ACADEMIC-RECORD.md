@@ -57,14 +57,28 @@ guidance codes the assessment payload carries.
   missing documents and three guidance items; correction via the editor with
   consent; axe scan; Dari at 390px with RTL and no horizontal overflow.
 
+## Guidance inside saved plans (2026-11-30)
+
+Qualification guidance is now mapped to durable plan steps with stable ids
+(`qualification:<code>`). Each step carries the code it came from, the evidence
+it needs and the condition that closes it. `withReassessment` reopens a completed
+step whose condition changed or disappeared and drops steps whose condition is
+gone, so reassessment does not duplicate actions. The dashboard plan card renders
+those steps with localized labels beside the scholarship requirements.
+
+The document reader now keeps the review history per field (decision, previous
+fact), lists missing fields and uncertainty, and dispatches
+`bursyar:reassess` from "Recheck my saved plans"; the dashboard listens and
+re-runs the saved-plan recheck.
+
 ## Not done
 
-- The record does not yet create qualification guidance as steps inside a saved
-  application plan; the codes are returned to the client and displayed, and the
-  plan is still built from the reviewed scholarship's requirements.
 - No automatic reassessment runs in the background: the student triggers the
   recheck, and a correction affects the next assessment.
 - Translations are marked unreviewed in `docs/TRANSLATION-REVIEW.json`; they
   need fluent review.
-- The rendered panel was checked at 1280px and 390px in the browser journey; the
-  108-shot visual matrix covers the dashboard, not this workspace panel.
+- The rendered panel is now covered by `npm run test:personas:browser` (seven
+  personas, 3 languages × 6 widths including 320px) and 27 screenshots; the
+  screenshots are git-ignored evidence under `verification/artifacts/personas/`.
+- The live backend stays unverified: `bursyar-api.onrender.com` did not resolve
+  and `bursyar.vercel.app` answers Vercel SSO.

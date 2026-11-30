@@ -93,8 +93,37 @@ export const dashboardCopy = {
   planHistoryLabel: 'History', planHistoryAssessed: 'assessment saved', planHistoryReassessed: 'rechecked against the source',
   planHistoryStep: 'preparation step changed', planHistoryStatus: 'status changed', planHistoryDeadline: 'deadline changed',
   planHistoryNote: 'note added', planHistoryConflict: 'changed on another device', planHistoryImported: 'imported from this device',
-  planConflictUse: 'Use the account version', planConflictKeep: 'Keep mine',
-  planConflictField: ['preparation steps', 'status', 'status date', 'deadline', 'notes', 'assessment', 'deletion'] },
+  planConflictUse: 'Use the account version', planConflictKeep: 'Keep mine', planConflictRevive: 'Re-create this plan on my account',
+  planConflictField: ['preparation steps', 'status', 'status date', 'deadline', 'notes', 'assessment', 'deletion'],
+  planGuidanceTitle: 'Qualification and language actions',
+  planGuidanceNote: 'Saved from the reviewed qualification and language guidance. A tick records that you have the evidence; it is not an institutional decision.',
+  planGuidanceEvidenceLabel: 'Evidence to obtain:',
+  planGuidanceReassessLabel: 'Reassess:',
+  planGuidanceLabels: {
+   resolve_academic_conflict: 'Resolve the contradictory academic records',
+   ask_for_accepted_graduation_evidence: 'Ask what graduation evidence is accepted',
+   ask_for_accepted_transcript_evidence: 'Ask what transcript evidence is accepted',
+   ask_about_partial_study: 'Ask how partial study is treated',
+   ask_about_vocational_progression: 'Ask about vocational progression',
+   check_professional_recognition: 'Check professional recognition',
+   request_institution_specific_recognition: 'Request institution-specific recognition'
+  },
+  planGuidanceEvidence: {
+   original_records_and_issuer_confirmation: 'original records and issuer confirmation',
+   graduation_certificate_or_written_admissions_response: 'graduation certificate or a written admissions response',
+   transcript_or_written_admissions_response: 'transcript or a written admissions response',
+   completed_coursework_and_attendance_records: 'completed coursework and attendance records',
+   class_14_diploma_and_programme_entry_requirements: 'Class 14 diploma and the programme entry requirements',
+   degree_transcript_and_receiving_regulator_requirements: 'degree, transcript and the receiving regulator requirements',
+   written_decision_for_selected_programme: 'a written decision for the programme you selected'
+  },
+  planGuidanceReassess: {
+   conflict_reviewed: 'after the conflict is reviewed',
+   evidence_received: 'after the evidence arrives',
+   institution_reviews_partial_study: 'after the institution reviews partial study',
+   receiving_institution_responds: 'after the receiving institution responds',
+   receiving_regulator_responds: 'after the receiving regulator responds'
+  } },
  fa: {
   title: 'پیشخوان من', home: 'پیشخوان', mobileHome: 'خانه',
   documents: 'مدارک و پروفایل', mobileDocuments: 'مدارک',
@@ -189,8 +218,37 @@ export const dashboardCopy = {
   planHistoryLabel: 'تاریخچه', planHistoryAssessed: 'ارزیابی ذخیره شد', planHistoryReassessed: 'با منبع دوباره بررسی شد',
   planHistoryStep: 'قدم آماده‌سازی تغییر کرد', planHistoryStatus: 'وضعیت تغییر کرد', planHistoryDeadline: 'مهلت تغییر کرد',
   planHistoryNote: 'یادداشت افزوده شد', planHistoryConflict: 'در دستگاه دیگر تغییر کرد', planHistoryImported: 'از این دستگاه وارد شد',
-  planConflictUse: 'نسخهٔ حساب را بپذیر', planConflictKeep: 'نسخهٔ من بماند',
-  planConflictField: ['قدم‌های آماده‌سازی', 'وضعیت', 'تاریخ وضعیت', 'مهلت', 'یادداشت‌ها', 'ارزیابی', 'حذف'] },
+  planConflictUse: 'نسخهٔ حساب را بپذیر', planConflictKeep: 'نسخهٔ من بماند', planConflictRevive: 'این پلان را دوباره در حساب من بساز',
+  planConflictField: ['قدم‌های آماده‌سازی', 'وضعیت', 'تاریخ وضعیت', 'مهلت', 'یادداشت‌ها', 'ارزیابی', 'حذف'],
+  planGuidanceTitle: 'اقدام‌های مدرک و زبان',
+  planGuidanceNote: 'از راهنمای بازبینی‌شدهٔ مدرک و زبان ذخیره شده است. تیک یعنی سند را دارید؛ تصمیم مؤسسه نیست.',
+  planGuidanceEvidenceLabel: 'سندی که باید تهیه شود:',
+  planGuidanceReassessLabel: 'بازبینی:',
+  planGuidanceLabels: {
+   resolve_academic_conflict: 'سوابق تحصیلی متعارض را روشن کنید',
+   ask_for_accepted_graduation_evidence: 'بپرسید چه سندی برای فراغت پذیرفته می‌شود',
+   ask_for_accepted_transcript_evidence: 'بپرسید چه سندی برای ریزنمرات پذیرفته می‌شود',
+   ask_about_partial_study: 'بپرسید تحصیل ناتمام چگونه بررسی می‌شود',
+   ask_about_vocational_progression: 'دربارهٔ ادامهٔ تحصیل حرفه‌ای بپرسید',
+   check_professional_recognition: 'شناخت حرفه‌ای را بررسی کنید',
+   request_institution_specific_recognition: 'شناخت مخصوص همان مؤسسه را درخواست کنید'
+  },
+  planGuidanceEvidence: {
+   original_records_and_issuer_confirmation: 'سوابق اصلی و تأیید صادرکننده',
+   graduation_certificate_or_written_admissions_response: 'سند فراغت یا پاسخ کتبی بخش پذیرش',
+   transcript_or_written_admissions_response: 'ریزنمرات یا پاسخ کتبی بخش پذیرش',
+   completed_coursework_and_attendance_records: 'سوابق دروس تکمیل‌شده و حضور',
+   class_14_diploma_and_programme_entry_requirements: 'دیپلوم صنف ۱۴ و شرایط ورود به برنامه',
+   degree_transcript_and_receiving_regulator_requirements: 'مدرک، ریزنمرات و شرایط نهاد تنظیم‌کنندهٔ پذیرنده',
+   written_decision_for_selected_programme: 'تصمیم کتبی برنامهٔ انتخاب‌شده'
+  },
+  planGuidanceReassess: {
+   conflict_reviewed: 'پس از بازبینی تعارض',
+   evidence_received: 'پس از رسیدن سند',
+   institution_reviews_partial_study: 'پس از بررسی تحصیل ناتمام توسط مؤسسه',
+   receiving_institution_responds: 'پس از پاسخ مؤسسهٔ پذیرنده',
+   receiving_regulator_responds: 'پس از پاسخ نهاد تنظیم‌کنندهٔ پذیرنده'
+  } },
  ps: {
   title: 'زما کاري پاڼه', home: 'کاري پاڼه', mobileHome: 'کور',
   documents: 'اسناد او پروفایل', mobileDocuments: 'اسناد',
@@ -285,6 +343,35 @@ export const dashboardCopy = {
   planHistoryLabel: 'تاریخ', planHistoryAssessed: 'ارزونه خوندي شوه', planHistoryReassessed: 'له سرچینې سره بیا وکتل شو',
   planHistoryStep: 'چمتوالي ګام بدل شو', planHistoryStatus: 'دریځ بدل شو', planHistoryDeadline: 'پای نېټه بدله شوه',
   planHistoryNote: 'یادښت ورزیات شو', planHistoryConflict: 'په بله وسیله بدل شو', planHistoryImported: 'له دې وسیلې راوړل شو',
-  planConflictUse: 'د حساب نسخه ومنئ', planConflictKeep: 'زما نسخه وساتئ',
-  planConflictField: ['چمتوالي ګامونه', 'دریځ', 'د دریځ نېټه', 'پای نېټه', 'یادښتونه', 'ارزونه', 'لرې کول'] }
+  planConflictUse: 'د حساب نسخه ومنئ', planConflictKeep: 'زما نسخه وساتئ', planConflictRevive: 'دا پلان زما په حساب کې بیا جوړ کړه',
+  planConflictField: ['چمتوالي ګامونه', 'دریځ', 'د دریځ نېټه', 'پای نېټه', 'یادښتونه', 'ارزونه', 'لرې کول'],
+  planGuidanceTitle: 'د سند او ژبې ګامونه',
+  planGuidanceNote: 'د سند او ژبې د بیاکتل شوي لارښود څخه ساتل شوی. تیک یې دا مانا لري چې سند مو ترلاسه کړی؛ د ادارې پرېکړه نه ده.',
+  planGuidanceEvidenceLabel: 'هغه سند چې باید ترلاسه شي:',
+  planGuidanceReassessLabel: 'بیا ارزونه:',
+  planGuidanceLabels: {
+   resolve_academic_conflict: 'د تحصیلي سوابقو اختلاف روښانه کړئ',
+   ask_for_accepted_graduation_evidence: 'وپوښتئ چې د فراغت کوم سند منل کیږي',
+   ask_for_accepted_transcript_evidence: 'وپوښتئ چې د نمرو لړلیک کوم سند منل کیږي',
+   ask_about_partial_study: 'وپوښتئ چې نیمګړې زده‌کړې څنګه ارزول کیږي',
+   ask_about_vocational_progression: 'د مسلکي زده‌کړې د دوام په اړه وپوښتئ',
+   check_professional_recognition: 'مسلکي پېژندنه وګورئ',
+   request_institution_specific_recognition: 'د همدې ادارې ځانګړې پېژندنه وغواړئ'
+  },
+  planGuidanceEvidence: {
+   original_records_and_issuer_confirmation: 'اصلي سوابق او د صادرونکي تایید',
+   graduation_certificate_or_written_admissions_response: 'د فراغت سند یا د داخلې لیکلی ځواب',
+   transcript_or_written_admissions_response: 'د نمرو لړلیک یا د داخلې لیکلی ځواب',
+   completed_coursework_and_attendance_records: 'بشپړ شوي کورسونه او د حاضري سوابق',
+   class_14_diploma_and_programme_entry_requirements: 'د ۱۴م ټولګي ډیپلوم او د پروګرام د ننوتلو شرطونه',
+   degree_transcript_and_receiving_regulator_requirements: 'سند، د نمرو لړلیک او د منونکي تنظیموونکي غوښتنې',
+   written_decision_for_selected_programme: 'د ټاکل شوي پروګرام لیکلې پرېکړه'
+  },
+  planGuidanceReassess: {
+   conflict_reviewed: 'تر اختلاف بیاکتنې وروسته',
+   evidence_received: 'تر سند رسېدو وروسته',
+   institution_reviews_partial_study: 'تر هغه چې اداره نیمګړې زده‌کړې وګوري',
+   receiving_institution_responds: 'تر هغه چې منونکې اداره ځواب ووايي',
+   receiving_regulator_responds: 'تر هغه چې منونکی تنظیموونکی ځواب ووايي'
+  } }
 };

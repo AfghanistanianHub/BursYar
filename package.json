@@ -52,7 +52,9 @@
     "prepare:ocr": "node scripts/prepare-ocr-assets.mjs",
     "predev": "node scripts/prepare-ocr-assets.mjs",
     "prebuild": "node scripts/prepare-ocr-assets.mjs",
-    "pretest": "node scripts/prepare-ocr-assets.mjs"
+    "pretest": "node scripts/prepare-ocr-assets.mjs",
+    "test:personas": "node verification/persona-journeys.mjs",
+    "test:personas:browser": "node verification/persona-browser.mjs"
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "^5.3.0",

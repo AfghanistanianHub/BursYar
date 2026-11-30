@@ -19,6 +19,11 @@ export const OUTBOX_PREFIX = 'bursyar:plan-outbox:v1:';
 export const MAX_PLANS = 12;
 export const MAX_OUTBOX = 48;
 export const MAX_STORED_BYTES = 512 * 1024;
+// The outbox is a second key in the same origin store. Bounding it by count
+// alone lets 48 maximum-size records exceed the whole quota, so the pending
+// queue is also bounded by serialized size; the oldest pending write is dropped
+// first because the newest local state is the one the account needs.
+export const MAX_OUTBOX_BYTES = 256 * 1024;
 
 const isStorage = storage => storage && typeof storage.getItem === 'function' && typeof storage.setItem === 'function';
 const keyFor = (prefix, accountId) => (typeof accountId === 'string' && accountId.trim() ? prefix + encodeURIComponent(accountId) : null);
@@ -151,14 +156,19 @@ function upsert(entries, next) {
 
 function enqueue(storage, accountId, op) {
  const key = outboxStorageKey(accountId);
- if (!key || !isStorage(storage)) return;
+ if (!key || !isStorage(storage)) return false;
  let ops = loadOutbox(storage, accountId);
  // One pending operation per plan: the latest local state is what the account
  // should receive. A delete supersedes a put, and keeps the newest request id.
  ops = ops.filter(item => item.id !== op.id);
  ops.push({...op, at: new Date().toISOString()});
  if (ops.length > MAX_OUTBOX) ops = ops.slice(ops.length - MAX_OUTBOX);
- try { storage.setItem(key, JSON.stringify({version: 1, ops})); } catch { /* retried next sync */ }
+ let serialized = JSON.stringify({version: 1, ops});
+ while (serialized.length > MAX_OUTBOX_BYTES && ops.length > 1) {
+  ops = ops.slice(1);
+  serialized = JSON.stringify({version: 1, ops});
+ }
+ try { storage.setItem(key, serialized); return true; } catch { return false; }
 }
 
 export function loadOutbox(storage, accountId) {
@@ -174,6 +184,7 @@ export function loadOutbox(storage, accountId) {
    ['put', 'delete'].includes(op.op) &&
    Number.isSafeInteger(op.version) && op.version >= 0 &&
    typeof op.requestId === 'string' && op.requestId.length <= 64 &&
+   (op.confirmNew === undefined || typeof op.confirmNew === 'boolean') &&
    (op.op === 'delete' || isPlanRecord(op.record)));
  } catch { return []; }
 }
@@ -224,9 +235,14 @@ export function updatePlan(storage, accountId, scholarshipId, updater, { now = n
  if (!existing) return {ok: false, entries};
  const record = updater(existing.record, now);
  if (!isPlanRecord(record) || record === existing.record) return {ok: false, entries};
- const next = upsert(entries, {...existing, record});
+ // Clearing a "the account deleted this" marker is the student choosing to
+ // keep the plan. That is the one explicit path that may re-create it.
+ const deleted = existing.record.conflict?.field === 'deleted' ? existing.record.conflict.accountValue : null;
+ const revived = existing.record.conflict?.field === 'deleted' && !record.conflict;
+ const version = revived ? (Number.isSafeInteger(deleted?.version) ? deleted.version : 0) : existing.version;
+ const next = upsert(entries, {...existing, record, version});
  const ok = write(storage, accountId, next);
- if (ok) enqueue(storage, accountId, {id: scholarshipId, op: 'put', version: existing.version, record, requestId: requestId()});
+ if (ok) enqueue(storage, accountId, {id: scholarshipId, op: 'put', version, record, requestId: requestId(), ...(revived ? {confirmNew: true} : {})});
  return {ok, record, entries: next};
 }
 
@@ -250,6 +266,22 @@ export function removePlan(storage, accountId, scholarshipId) {
  if (ok && existing.version > 0) enqueue(storage, accountId, {id: scholarshipId, op: 'delete', version: existing.version, record: null, requestId: requestId()});
  if (ok && existing.version === 0) settleOp(storage, accountId, scholarshipId);
  return {ok, removed: true, entries: next};
+}
+
+// Explicitly re-create a plan the account deleted. This is the only caller
+// that sets confirmNew, so a silent retry can never reach the account's stale
+// write gate.
+export function revivePlan(storage, accountId, scholarshipId, { now = new Date() } = {}) {
+ const {entries} = read(storage, accountId);
+ const existing = entries.find(entry => entry.record.scholarshipId === scholarshipId);
+ if (!existing || existing.record.conflict?.field !== 'deleted') return {ok: false, entries};
+ const marker = existing.record.conflict.accountValue;
+ const version = Number.isSafeInteger(marker?.version) ? marker.version : 0;
+ const record = {...existing.record, conflict: null, updatedAt: now.toISOString()};
+ const next = upsert(entries, {...existing, record, version});
+ const ok = write(storage, accountId, next);
+ if (ok) enqueue(storage, accountId, {id: scholarshipId, op: 'put', version, record, requestId: requestId(), confirmNew: true});
+ return {ok, record, entries: next};
 }
 
 export function clearPlans(storage, accountId) {
