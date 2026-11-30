@@ -17,8 +17,14 @@
 .hero-reader-heading{display:flex;align-items:center;gap:.45rem;font-size:.85rem}
 .hero-reader-heading svg{color:#916223;flex:none}
 .hero-reader-source{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.3rem .8rem;margin-block-start:.4rem;padding-block-start:.42rem;border-top:1px solid #e8e0d3}
-.hero-reader-source p{margin:0;font-size:.83rem;text-align:left;overflow-wrap:anywhere}
-.hero-reader-source p[lang=en]{font-family:var(--font-en)}
+/* The transcript is a fixed-size facsimile. Allowing it to shrink let the longer
+   RTL button and copy squeeze it to a sliver, so the row now wraps instead. */
+.hero-paper-preview{flex:0 0 152px;max-width:152px;margin:0}
+.hero-reader-copy{flex:1 1 12rem;min-width:0}
+.hero-reader-source button{flex:0 0 auto}
+.hero-reader-source p{margin:0;font-size:.83rem;text-align:start;overflow-wrap:anywhere}
+.hero-reader-source p[lang=en]{font-family:var(--font-en);text-align:left}
+.hero-reader-source .hero-reader-meta{text-align:start}
 .hero-reader-source mark{padding:0 .12rem;background:#f4e5b9;color:#1e3a5f}
 .hero-reader-source button{border-color:#b9c5d2;background:#edf3fa;font-weight:650;cursor:pointer}
 .hero-reader-source button:hover{background:#dce8f5}

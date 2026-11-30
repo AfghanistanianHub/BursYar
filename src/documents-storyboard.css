@@ -33,9 +33,12 @@ html[dir=rtl] .document-stage-list li:not(:last-child)::after{transform:translat
 .document-drop-hint{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;color:var(--sb-navy);line-height:1.6}
 .document-drop-hint::before{content:"";flex:none;width:26px;height:26px;border:1.5px solid var(--sb-navy);border-radius:50%;background:var(--sb-card) radial-gradient(circle at 50% 42%,var(--sb-navy) 2px,transparent 2.6px)}
 #documents>form.drop-active .document-drop-hint{color:var(--sb-navy-deep)}
-#documents input[type=file]{border:1.5px solid var(--sb-navy);border-radius:var(--sb-radius);max-width:100%;min-width:0}
+#documents input[type=file]{border:1.5px solid var(--sb-navy);border-radius:var(--sb-radius);max-width:100%;min-width:0;padding:8px;background:var(--sb-card);font:inherit;color:var(--sb-navy-deep)}
+#documents input[type=file]::file-selector-button{font:inherit;font-weight:600;color:#fff;background:var(--sb-navy);border:0;border-radius:calc(var(--sb-radius) - 3px);padding:9px 14px;margin-inline-end:12px;cursor:pointer}
+#documents input[type=file]::file-selector-button:hover{background:var(--sb-navy-deep)}
 #documents input[type=file]:focus-visible{outline:3px solid var(--sb-navy);outline-offset:2px}
 #documents input[type=file]:disabled{opacity:.55}
+#documents input[type=file]:disabled::file-selector-button{cursor:not-allowed;opacity:.55}
 /* ---- Evidence plates: claims, source, preview, library ---- */
 #documents :where(.document-claim,.document-extraction-preview,.document-public-check){background:var(--sb-card);border:1px solid var(--sb-rule);border-radius:var(--sb-radius);box-shadow:7px 7px 0 -5px var(--sb-rule)}
 .document-claim{border-inline-start:4px solid var(--sb-navy)}

@@ -60,6 +60,15 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  const originalLanguage = site.querySelector('#language');
  const number = new Intl.NumberFormat(language);
  const count = (value, forms) => `${number.format(value)} ${forms[value === 1 ? 0 : 1]}`;
+ // A bare `3 / 4` in an RTL paragraph is reordered by the bidi algorithm and
+ // reads as `4 / 3`. Isolate the fraction in LTR while the localized label
+ // stays in the surrounding direction.
+ const setPlanProgress = (node, completed, total, label) => {
+  const fraction = document.createElement('bdi');
+  fraction.dir = 'ltr';
+  fraction.textContent = `${number.format(completed)} / ${number.format(total)}`;
+  node.replaceChildren(fraction, ` ${label}`);
+ };
  // Device-scoped plan storage. A blocked partition is a supported state, not a
  // crash: the panel says it cannot show plans instead of failing the route.
  const storage = () => { try { return globalThis.localStorage ?? null; } catch { return null; } };
@@ -206,7 +215,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    <section class="dashboard-readiness" aria-labelledby="dashboard-readiness-title">
     <div class="dashboard-section-head">
      <h2 id="dashboard-readiness-title">${t.readinessTitle}</h2>
-     <p class="dashboard-progress-count">${number.format(readiness.done)} / ${number.format(readiness.steps.length)}</p>
+     <p class="dashboard-progress-count"><bdi dir="ltr">${number.format(readiness.done)} / ${number.format(readiness.steps.length)}</bdi></p>
     </div>
     <p class="dashboard-note">${t.readinessNote}</p>
     <ol class="dashboard-steps">
@@ -422,7 +431,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    if (progress.total) {
     progressNode = document.createElement('span');
     progressNode.className = 'dashboard-plan-progress';
-    progressNode.textContent = `${number.format(progress.completed)} / ${number.format(progress.total)} ${t.planStepsProgress}`;
+    setPlanProgress(progressNode, progress.completed, progress.total, t.planStepsProgress);
     tags.append(progressNode);
    }
    meta.append(tags);
@@ -487,7 +496,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
        const done = new Set(entry.record.done);
        if (box.checked) done.add(step.id); else done.delete(step.id);
        entry.record.done = [...done];
-       if (progressNode) progressNode.textContent = `${number.format(plan.steps.filter(candidate => done.has(candidate.id)).length)} / ${number.format(plan.steps.length)} ${t.planStepsProgress}`;
+       if (progressNode) setPlanProgress(progressNode, plan.steps.filter(candidate => done.has(candidate.id)).length, plan.steps.length, t.planStepsProgress);
       });
       const text = document.createElement('span');
       text.textContent = t.planStepRecord;
@@ -687,14 +696,18 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  }
  function renderAccount() {
   panel.innerHTML = `<section class="dashboard-privacy">
-   <h2>${t.privacy}</h2>
-   <p>${t.privacyNote}</p>
-   <div class="privacy-actions">
-    <button type="button" class="dashboard-action" data-privacy="export">${t.exportData}</button>
-    <button type="button" class="dashboard-action danger" data-privacy="delete">${t.deleteData}</button>
+   <div class="privacy-intro">
+    <h2>${t.privacy}</h2>
+    <p>${t.privacyNote}</p>
    </div>
-   <p class="privacy-status" role="status"></p>
-   <p class="privacy-note">${t.deleteLocalNote}</p></section>`;
+   <div class="privacy-card">
+    <div class="privacy-actions">
+     <button type="button" class="dashboard-action" data-privacy="export">${t.exportData}</button>
+     <button type="button" class="dashboard-action danger" data-privacy="delete">${t.deleteData}</button>
+    </div>
+    <p class="privacy-status" role="status"></p>
+    <p class="privacy-note">${t.deleteLocalNote}</p>
+   </div></section>`;
   const status = panel.querySelector('.privacy-status');
   const [exportButton, deleteButton] = panel.querySelectorAll('[data-privacy]');
   let confirming = false, timer;

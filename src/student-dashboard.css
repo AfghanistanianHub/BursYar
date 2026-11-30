@@ -289,6 +289,18 @@ html[dir=rtl] .dashboard-step-state { letter-spacing: normal; }
 .dashboard-activity li + li { border-block-start: 1px solid var(--dashboard-line); }
 .dashboard-activity time { color: #52606d; font-variant-numeric: tabular-nums; }
 
+/* Account privacy: one constrained card instead of a heading and two buttons
+   floating above a mostly empty page. No new controls or claims: the card only
+   groups the existing export/delete actions and their status text. */
+.dashboard-privacy { max-inline-size: 780px; }
+.dashboard-privacy h2 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 600; line-height: 1.4; }
+.dashboard-privacy .privacy-intro p { margin: 0 0 22px; max-inline-size: 62ch; color: #52606d; font-size: .9rem; line-height: 1.6; }
+.privacy-card { padding: 18px; border: 1px solid var(--dashboard-line); border-radius: 12px; background: #fff; }
+.privacy-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.privacy-status { margin: 12px 0 0; color: #52606d; font-size: .85rem; line-height: 1.5; }
+.privacy-status:empty { display: none; }
+.privacy-note { margin: 14px 0 0; padding-block-start: 12px; border-block-start: 1px solid var(--dashboard-line); color: #52606d; font-size: .8rem; line-height: 1.55; }
+
 .dashboard-shortcuts {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
