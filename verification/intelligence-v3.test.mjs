@@ -14,13 +14,15 @@ import {buildPathfinderPlan,barrierText,assessBarriers} from '../src/pathfinder.
 const asOf='2026-11-30';
 const now=Date.parse('2026-11-30T12:00:00Z');
 const parts=(reading,listening,writing,speaking)=>({reading,listening,writing,speaking});
-const certificate=(kind,overall,sections,takenOn='2025-01-01')=>({kind,overall,sections,takenOn});
+const certificate=(kind,overall,sections,takenOn='2026-01-01')=>({kind,overall,sections,takenOn});
 const ielts=certificate('ielts_academic',6.5,parts(7,7,6,6));
 const fact=(value,extra={})=>({origin:'document_extracted',value,claimIds:['synthetic-claim'],...extra});
 const trusted=(value,extra={})=>({origin:'issuer_verified',value,claimIds:['issuer-decision'],...extra});
-const offer=(extra={})=>({institution:'University of Oxford',programme:'Synthetic MSc',level:'postgraduate',englishCondition:true,englishLevel:'standard',status:'conditional',issuedOn:'2026-10-01',...extra});
-const waiver=(extra={})=>({institution:'University of British Columbia',programme:'Synthetic programme',scope:'english',approvedOn:'2026-10-01',...extra});
-const instruction=(extra={})=>({institution:'ETH Zurich',country:'Afghanistan',language:'English',level:'bachelor',entireProgramme:true,officiallyConfirmed:true,...extra});
+const offer=(extra={})=>({institution:'University of Oxford',programme:'Synthetic MSc',intake:'2027/28',level:'postgraduate',englishCondition:true,englishLevel:'standard',status:'conditional',issuedOn:'2026-10-01',...extra});
+const waiver=(extra={})=>({institution:'University of British Columbia',programme:'Synthetic programme',intake:'2027/28',scope:'english',approvedOn:'2026-10-01',...extra});
+const instruction=(extra={})=>({institution:'Kabul University',country:'Afghanistan',language:'English',level:'bachelor',entireProgramme:true,officiallyConfirmed:true,...extra});
+const oxfordContext={institution:'University of Oxford',programme:'Synthetic MSc',intake:'2027/28',courseStartDate:'2027-10-01'};
+const ubcContext={institution:'University of British Columbia',programme:'Synthetic programme',intake:'2027/28',courseStartDate:'2027-09-01'};
 const catalogue=createScholarshipCatalog(defaultCatalog,{now:()=>now});
 
 test('incomplete Afghan records preserve original scores and request only evidenced next steps',()=>{
@@ -101,49 +103,130 @@ test('an unsupported self-declared exemption never establishes language complian
 
 test('institution-approved waivers require issuer evidence and remain scoped to the institution',()=>{
  assert.equal(evaluateUbcLanguage({languageWaiver:fact(waiver())},{asOf}).status,'unknown');
- const approved=evaluateUbcLanguage({languageWaiver:trusted(waiver())},{asOf});
+ const approved=evaluateUbcLanguage({languageWaiver:trusted(waiver())},{asOf,assessmentContext:ubcContext});
  assert.equal(approved.status,'met');
  assert.equal(approved.reason,'institution_language_waiver_approved');
  assert.equal(approved.uncertainty,'institution_decision_recorded');
- assert.equal(evaluateUbcLanguage({languageWaiver:trusted(waiver({institution:'Another University'}))},{asOf}).status,'unknown');
- assert.equal(evaluateUbcLanguage({languageWaiver:trusted(waiver()),qualificationProgramme:trusted('Different programme')},{asOf}).status,'unknown');
+ assert.equal(evaluateUbcLanguage({languageWaiver:trusted(waiver({institution:'Another University'}))},{asOf,assessmentContext:ubcContext}).status,'unknown');
+ assert.equal(evaluateUbcLanguage({languageWaiver:trusted(waiver())},{asOf,assessmentContext:{...ubcContext,programme:'Different programme'}}).status,'unknown');
+ assert.equal(evaluateUbcLanguage({languageWaiver:trusted(waiver())},{asOf,assessmentContext:{...ubcContext,intake:'2028/29'}}).status,'unknown');
+ assert.equal(evaluateUbcLanguage({languageWaiver:trusted(waiver())},{asOf,assessmentContext:{...ubcContext,intake:null}}).status,'unknown');
  assert.equal(evaluateUbcLanguage({languageWaiver:trusted(waiver())},{asOf:'2026-12-14'}).status,'unknown');
 });
 
 test('trusted graduate offers drive Oxford pre-sessional guidance without inventing a waiver',()=>{
  const profile={graduateOffer:trusted(offer()),languageCertificate:fact(ielts)};
- const standard=evaluateOxfordLanguage(profile,{asOf});
- assert.equal(standard.status,'met');
- assert.equal(standard.reason,'oxford_published_language_thresholds_met');
+ const standard=evaluateOxfordLanguage(profile,{asOf,assessmentContext:oxfordContext});
+ assert.equal(standard.status,'unknown');
+ assert.equal(standard.reason,'oxford_presessional_route_conditional');
  assert.equal(standard.source.url,OXFORD_LANGUAGE_SOURCE);
- const higher=evaluateOxfordLanguage({...profile,graduateOffer:trusted(offer({englishLevel:'higher'}))},{asOf});
+ const higher=evaluateOxfordLanguage({...profile,graduateOffer:trusted(offer({englishLevel:'higher'}))},{asOf,assessmentContext:oxfordContext});
  assert.equal(higher.status,'unknown');
- assert.equal(higher.reason,'oxford_presessional_route_conditional');
- const tooLow=evaluateOxfordLanguage({...profile,graduateOffer:trusted(offer({englishLevel:'higher'})),languageCertificate:fact(certificate('ielts_academic',6,parts(5,5.5,6.5,6.5)))},{asOf});
+ assert.equal(higher.reason,'oxford_presessional_route_not_available');
+ const tooLow=evaluateOxfordLanguage({...profile,graduateOffer:trusted(offer({englishLevel:'higher'})),languageCertificate:fact(certificate('ielts_academic',6.5,parts(5.5,5.5,7.5,7.5)))},{asOf,assessmentContext:oxfordContext});
  assert.equal(tooLow.status,'unknown');
  assert.equal(tooLow.reason,'oxford_presessional_route_not_available');
- const noCondition=evaluateOxfordLanguage({graduateOffer:trusted(offer({englishCondition:false,englishLevel:'not_applicable'}))},{asOf});
+ const noCondition=evaluateOxfordLanguage({graduateOffer:trusted(offer({englishCondition:false,englishLevel:'not_applicable',status:'unconditional'}))},{asOf,assessmentContext:oxfordContext});
  assert.equal(noCondition.status,'met');
  assert.equal(noCondition.reason,'graduate_offer_has_no_english_condition');
- assert.equal(evaluateOxfordLanguage({graduateOffer:fact(offer())},{asOf}).status,'unknown');
- assert.equal(evaluateOxfordLanguage({...profile,qualificationProgramme:trusted('Other MSc')},{asOf}).reason,'graduate_offer_evidence_untrusted');
+ assert.equal(evaluateOxfordLanguage({graduateOffer:fact(offer())},{asOf,assessmentContext:oxfordContext}).status,'unknown');
+ assert.equal(evaluateOxfordLanguage(profile,{asOf}).reason,'assessment_context_unresolved');
+ assert.equal(evaluateOxfordLanguage(profile,{asOf,assessmentContext:{...oxfordContext,programme:'Other MSc'}}).reason,'graduate_offer_evidence_untrusted');
+ assert.equal(evaluateOxfordLanguage(profile,{asOf,assessmentContext:{...oxfordContext,intake:'2028/29'}}).reason,'graduate_offer_evidence_untrusted');
+ assert.equal(evaluateOxfordLanguage({...profile,qualificationProgramme:trusted('Different bachelor programme')},{asOf,assessmentContext:oxfordContext}).reason,'oxford_presessional_route_conditional');
+});
+
+test('Oxford direct IELTS overall thresholds are exact and use valid single-sitting reports',()=>{
+ const cases=[
+  ['standard',6.5,'oxford_presessional_route_conditional'],
+  ['standard',7,'oxford_published_language_thresholds_met'],
+  ['standard',7.5,'oxford_published_language_thresholds_met'],
+  ['higher',7,'oxford_presessional_route_conditional'],
+  ['higher',7.5,'oxford_published_language_thresholds_met'],
+  ['higher',8,'oxford_published_language_thresholds_met']
+ ];
+ for(const [level,score,reason] of cases){
+  const sections=parts(score,score,score,score);
+  const result=evaluateOxfordLanguage({
+   graduateOffer:trusted(offer({englishLevel:level})),
+   languageCertificate:fact(certificate('ielts_academic',score,sections))
+  },{asOf,assessmentContext:oxfordContext});
+  assert.equal(result.reason,reason,`${level} ${score}`);
+  assert.equal(result.status,reason==='oxford_published_language_thresholds_met'?'met':'unknown');
+ }
+});
+
+test('Oxford direct component thresholds are exact at an overall score meeting the direct threshold',()=>{
+ const cases=[
+  ['standard',parts(6,6,8,8),'oxford_presessional_route_conditional'],
+  ['standard',parts(6.5,6.5,7.5,7.5),'oxford_published_language_thresholds_met'],
+  ['standard',parts(7,7,7,7),'oxford_published_language_thresholds_met'],
+  ['higher',parts(6.5,6.5,8,8),'oxford_presessional_route_conditional'],
+  ['higher',parts(7,7,8,8),'oxford_published_language_thresholds_met'],
+  ['higher',parts(7.5,7.5,7.5,7.5),'oxford_published_language_thresholds_met']
+ ];
+ for(const [level,scores,reason] of cases){
+  const sum=Object.values(scores).reduce((total,score)=>total+score,0);
+  const overall=Math.round(sum/2)/2;
+  assert.equal(Number.isInteger(overall*2),true);
+  const result=evaluateOxfordLanguage({
+   graduateOffer:trusted(offer({englishLevel:level})),
+   languageCertificate:fact(certificate('ielts_academic',overall,scores))
+  },{asOf,assessmentContext:oxfordContext});
+  assert.equal(result.reason,reason,`${level} ${JSON.stringify(scores)}`);
+  assert.equal(result.status,reason==='oxford_published_language_thresholds_met'?'met':'unknown');
+ }
+});
+
+test('Oxford pre-sessional score thresholds never satisfy the graduate English condition',()=>{
+ const cases=[
+  ['standard',6,parts(6,6,6,6),'oxford_presessional_route_not_available'],
+  ['standard',6.5,parts(6.5,6.5,6.5,6.5),'oxford_presessional_route_conditional'],
+  ['standard',7,parts(7,7,7,7),'oxford_published_language_thresholds_met'],
+  ['higher',6.5,parts(6.5,6.5,6.5,6.5),'oxford_presessional_route_not_available'],
+  ['higher',7,parts(7,7,7,7),'oxford_presessional_route_conditional'],
+  ['higher',7.5,parts(7.5,7.5,7.5,7.5),'oxford_published_language_thresholds_met'],
+  ['standard',6.5,parts(5.5,5.5,7.5,7.5),'oxford_presessional_route_not_available'],
+  ['standard',6.5,parts(6,6,7,7),'oxford_presessional_route_conditional'],
+  ['standard',6.5,parts(6.5,6.5,6.5,6.5),'oxford_presessional_route_conditional'],
+  ['higher',7,parts(6,6,8,8),'oxford_presessional_route_not_available'],
+  ['higher',7,parts(6.5,6.5,7.5,7.5),'oxford_presessional_route_conditional'],
+  ['higher',7,parts(7,7,7,7),'oxford_presessional_route_conditional']
+ ];
+ for(const [level,overall,scores,reason] of cases){
+  const result=evaluateOxfordLanguage({
+   graduateOffer:trusted(offer({englishLevel:level})),
+   languageCertificate:fact(certificate('ielts_academic',overall,scores))
+  },{asOf,assessmentContext:oxfordContext});
+  assert.equal(result.reason,reason,`${level} ${overall} ${JSON.stringify(scores)}`);
+  assert.equal(result.status,reason==='oxford_published_language_thresholds_met'?'met':'unknown');
+  if(reason!=='oxford_published_language_thresholds_met')
+   assert.equal(result.presessionalEligible,reason==='oxford_presessional_route_conditional');
+ }
 });
 
 test('ETH English-instruction exemption needs official confirmation and the full programme scope',()=>{
  const profile={
-  languageOfInstruction:trusted(instruction()),
-  credentialType:trusted('bachelor'),
-  completion:trusted('awarded'),
-  qualificationInstitution:trusted('ETH Zurich')
+  languageOfInstruction:trusted(instruction(),{claimIds:['instruction']}),
+  credentialType:trusted('bachelor',{claimIds:['credential']}),
+  completion:trusted('awarded',{claimIds:['completion']}),
+  qualificationInstitution:trusted('Kabul University',{claimIds:['institution']})
  };
  const result=evaluateEthLanguage(profile,{asOf});
  assert.equal(result.status,'met');
  assert.equal(result.reason,'eth_english_instruction_exemption_confirmed');
  assert.equal(result.source.url,ETH_LANGUAGE_SOURCE);
+ assert.equal(result.claimIds.length,4);
  assert.equal(evaluateEthLanguage({...profile,completion:trusted('interrupted')},{asOf}).status,'unknown');
  assert.equal(evaluateEthLanguage({...profile,languageOfInstruction:trusted(instruction({entireProgramme:false}))},{asOf}).status,'unknown');
  assert.equal(evaluateEthLanguage({...profile,languageOfInstruction:trusted(instruction({officiallyConfirmed:false}))},{asOf}).status,'unknown');
  assert.equal(evaluateEthLanguage({...profile,qualificationInstitution:trusted('Other University')},{asOf}).status,'unknown');
+ assert.equal(evaluateEthLanguage({...profile,credentialType:fact('bachelor')},{asOf}).status,'unknown');
+ assert.equal(evaluateEthLanguage({...profile,languageOfInstruction:fact(instruction())},{asOf}).status,'unknown');
+ const exception={...profile,languageOfInstruction:trusted(instruction({country:'Australia',officiallyConfirmed:false}))};
+ assert.equal(evaluateEthLanguage(exception,{asOf}).status,'met');
+ assert.equal(evaluateEthLanguage({...profile,languageOfInstruction:trusted(instruction({country:'United States',officiallyConfirmed:false}))},{asOf}).status,'met');
+ assert.equal(evaluateEthLanguage({...profile,languageOfInstruction:trusted(instruction({country:'Afghanistan',officiallyConfirmed:false}))},{asOf}).status,'unknown');
 });
 
 test('ETH certificate validity windows are applied without inventing score thresholds',()=>{
@@ -165,8 +248,8 @@ test('language policies attach to Oxford, ETH and UBC scholarship assessments',(
  const oxford=catalogue.get('oxford-clarendon-exclusions');
  const oxfordResult=evaluateReviewedScholarship(oxford,{graduateOffer:trusted(offer()),languageCertificate:fact(ielts)},{asOf});
  assert.equal(oxfordResult.language.policyId,'oxford-graduate');
- assert.equal(oxfordResult.language.status,'met');
- assert.equal(oxfordResult.language.reason,'oxford_published_language_thresholds_met');
+ assert.equal(oxfordResult.language.status,'unknown');
+ assert.equal(oxfordResult.language.reason,'assessment_context_unresolved');
  const ubc=catalogue.get('ubc-international-scholars-2027');
  const ubcResult=evaluateReviewedScholarship(ubc,{languageCertificate:fact(certificate('ielts_academic',6.5,parts(7,7,6,5.5)))},{asOf});
  assert.equal(ubcResult.language.status,'not_met');
@@ -175,7 +258,7 @@ test('language policies attach to Oxford, ETH and UBC scholarship assessments',(
   languageOfInstruction:trusted(instruction()),
   credentialType:trusted('bachelor'),
   completion:trusted('awarded'),
-  qualificationInstitution:trusted('ETH Zurich')
+  qualificationInstitution:trusted('Kabul University')
  },{asOf});
  assert.equal(eth.language.status,'met');
  assert.equal(eth.language.reason,'eth_english_instruction_exemption_confirmed');
@@ -270,4 +353,17 @@ test('PathFinder deduplicates identical durable record steps without changing th
  assert.equal(plan.actions.filter(action=>action.recordStepId==='language:language_test_thresholds_not_met').length,1);
  assert.equal(plan.actions.filter(action=>action.recordStepId==='qualification:ask_about_partial_study').length,1);
  assert.equal(plan.actions[0].recordStepId,'language:language_test_thresholds_not_met');
+});
+
+test('PathFinder rejects conflicting duplicate actions instead of dropping later guidance',()=>{
+ const ubcLanguage=evaluateUbcLanguage({languageCertificate:fact(certificate('ielts_academic',6.5,parts(7,7,6,5.5)))},{asOf});
+ const guidance={barrier:ubcLanguage.reason,source:ubcLanguage.source,action:'Ask UBC.',requiredEvidence:'Official result.',alternatives:[],reassessWhen:'Evidence arrives.'};
+ assert.throws(()=>buildPathfinderPlan({
+  language:ubcLanguage,
+  languageGuidance:guidance,
+  qualificationActions:[
+   {code:'ask_about_partial_study',requiredEvidence:'Transcript.',reassessWhen:'Institution responds.'},
+   {code:'ask_about_partial_study',requiredEvidence:'Course descriptions.',reassessWhen:'Institution responds.'}
+  ]
+ }),/Conflicting PathFinder actions/);
 });

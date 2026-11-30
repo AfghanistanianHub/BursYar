@@ -56,13 +56,14 @@ test('UBC test-route result preserves the scholarship verdict and offers conditi
  assert.ok(outcome.languageGuidance.alternatives.every(a=>a.dependency));
 });
 test('Oxford pre-sessional checks offer, level, test recency and preserves conditional status',()=>{
- const offer={institution:'University of Oxford',programme:'Synthetic MSc',level:'postgraduate',englishCondition:true,englishLevel:'standard',status:'conditional',issuedOn:'2026-10-01'};
- const fallback=certificate('ielts_academic',6,parts(6,6,5.5,5.5));
+ const offer={institution:'University of Oxford',programme:'Synthetic MSc',intake:'2027/28',level:'postgraduate',englishCondition:true,englishLevel:'standard',status:'conditional',issuedOn:'2026-10-01'};
+ const fallback=certificate('ielts_academic',6.5,parts(6,6,7,7),'2026-01-01');
  const profile={graduateOffer:{origin:'issuer_verified',value:offer,claimIds:['offer']},languageCertificate:fact(fallback)};
- const ctx={earliestTestDate:'2025-01-01',asOf};
+ const ctx={assessmentContext:{institution:'University of Oxford',programme:'Synthetic MSc',intake:'2027/28',courseStartDate:'2027-10-01'},asOf};
  assert.equal(oxfordPresessionalGuidance(profile,ctx).uncertainty,'unknown');
- assert.equal(oxfordPresessionalGuidance(profile,{...ctx,earliestTestDate:'2025-01-02'}),null);
- assert.equal(oxfordPresessionalGuidance({...profile,graduateOffer:{origin:'document_extracted',value:offer,claimIds:['report']}},{...ctx,earliestTestDate:'2025-01-01'}),null);
+ assert.equal(oxfordPresessionalGuidance(profile,{...ctx,assessmentContext:{...ctx.assessmentContext,courseStartDate:'2028-10-01'}}),null);
+ assert.equal(oxfordPresessionalGuidance(profile,{...ctx,assessmentContext:{...ctx.assessmentContext,intake:'2028/29'}}),null);
+ assert.equal(oxfordPresessionalGuidance({...profile,graduateOffer:{origin:'document_extracted',value:offer,claimIds:['report']}},ctx),null);
 });
 for(const [kind,action] of [['class_14_vocational','ask_about_vocational_progression'],['medical_doctor','check_professional_recognition'],['doctor_of_veterinary_medicine','check_professional_recognition']]) test(kind+' cannot imply recognition',()=>{
  const profile=manualProfileUpdates({educationCountry:'AF',credentialType:kind,completion:'interrupted',transcriptAvailable:false,graduationCertificateAvailable:false,academicScore:{score:18,scale:20}});
