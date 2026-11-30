@@ -91,17 +91,24 @@ export const reviewedExpansion = [
 defaultCatalog.push(...reviewedExpansion);
 
 const oxfordAfghanWomenSource = 'https://www.ox.ac.uk/news/2026-10-12-new-scholarship-to-support-afghan-women-to-study-at-oxford';
-const oxfordAfghanWomenExcerpt = 'receive an offer of a place on an eligible master’s course';
+const oxfordAfghanWomenEligibility = 'The scholarship will be open to women of first- or second-generation Afghan descent who meet Oxford’s academic admissions requirements and receive an offer of a place on an eligible master’s course.';
+const oxfordAfghanWomenFunding = 'It will cover full course fees, provide a stipend towards living costs and offer a pre-travel grant to help with expenses before arriving in Oxford.';
+const oxfordAfghanWomenText = [oxfordAfghanWomenEligibility,oxfordAfghanWomenFunding].join('\n');
 defaultCatalog.push({
  id:'oxford-basij-rasikh-masters',
  title:'Oxford Afghan women’s master’s scholarship',
  sourceUrl:oxfordAfghanWomenSource,
- sourceText:oxfordAfghanWomenExcerpt,
- sourceDigest:digest(oxfordAfghanWomenExcerpt),
+ sourceText:oxfordAfghanWomenText,
+ sourceDigest:digest(oxfordAfghanWomenText),
  coverageComplete:false,
  languagePolicyId:'oxford-graduate',
  review:reviewUntil('2026-12-13T00:00:00Z'),
- rules:[{id:'eligible-oxford-masters-offer',type:'manual_review',sourceExcerpt:oxfordAfghanWomenExcerpt}]
+ catalogueStatus:'partially_reviewed',
+ rules:[
+  {id:'eligible-afghan-descent',type:'manual_review',sourceExcerpt:oxfordAfghanWomenEligibility},
+  {id:'academic-admission-and-masters-offer',type:'manual_review',sourceExcerpt:oxfordAfghanWomenEligibility},
+  {id:'award-funding-and-expenses',type:'manual_review',sourceExcerpt:oxfordAfghanWomenFunding}
+ ]
 });
 
 const vantagePathway = 'UBC’s Vantage One programs are specially-designed pathways for academically outstanding international students, who do not yet meet the English language admission requirements for direct Faculty entry in UBC.';
@@ -120,6 +127,7 @@ export const intelligenceExpansion = [
   sourceText:vantageText,
   sourceDigest:digest(vantageText),
   coverageComplete:false,
+  catalogueStatus:'partially_reviewed',
   languagePolicyId:'ubc-undergraduate',
   review:reviewUntil('2027-01-16T00:00:00Z','2026-11-30'),
   rules:[
@@ -135,6 +143,7 @@ export const intelligenceExpansion = [
   sourceText:uopeopleText,
   sourceDigest:digest(uopeopleText),
   coverageComplete:false,
+  catalogueStatus:'partially_reviewed',
   review:reviewUntil('2027-06-30T00:00:00Z','2026-11-30'),
   rules:[
    {id:'uopeople-women-in-afghanistan',type:'manual_review',sourceExcerpt:uopeopleAward},

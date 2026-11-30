@@ -120,5 +120,13 @@ export function buildPathfinderPlan({language, languageGuidance, qualificationAc
    recordStepId:safeId('requirement',result.requirementId,result.reason)
   });
  }
- return {version:1,actions,ownership:{frontend:'Freebuff',accountPersistence:'Freebuff',intelligence:'BursYar intelligence workstream'},requiresHumanReview:true,awardGuaranteed:false};
+ const deduplicated=[];
+ const seen=new Set();
+ for(const action of actions){
+  const key=action.recordStepId;
+  if(seen.has(key))continue;
+  seen.add(key);
+  deduplicated.push(action);
+ }
+ return {version:1,actions:deduplicated,ownership:{frontend:'Freebuff',accountPersistence:'Freebuff',intelligence:'BursYar intelligence workstream'},requiresHumanReview:true,awardGuaranteed:false};
 }

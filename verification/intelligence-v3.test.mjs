@@ -106,31 +106,44 @@ test('institution-approved waivers require issuer evidence and remain scoped to 
  assert.equal(approved.reason,'institution_language_waiver_approved');
  assert.equal(approved.uncertainty,'institution_decision_recorded');
  assert.equal(evaluateUbcLanguage({languageWaiver:trusted(waiver({institution:'Another University'}))},{asOf}).status,'unknown');
+ assert.equal(evaluateUbcLanguage({languageWaiver:trusted(waiver()),qualificationProgramme:trusted('Different programme')},{asOf}).status,'unknown');
+ assert.equal(evaluateUbcLanguage({languageWaiver:trusted(waiver())},{asOf:'2026-12-14'}).status,'unknown');
 });
 
 test('trusted graduate offers drive Oxford pre-sessional guidance without inventing a waiver',()=>{
  const profile={graduateOffer:trusted(offer()),languageCertificate:fact(ielts)};
  const standard=evaluateOxfordLanguage(profile,{asOf});
- assert.equal(standard.status,'unknown');
- assert.equal(standard.reason,'oxford_presessional_route_conditional');
+ assert.equal(standard.status,'met');
+ assert.equal(standard.reason,'oxford_published_language_thresholds_met');
  assert.equal(standard.source.url,OXFORD_LANGUAGE_SOURCE);
  const higher=evaluateOxfordLanguage({...profile,graduateOffer:trusted(offer({englishLevel:'higher'}))},{asOf});
  assert.equal(higher.status,'unknown');
- assert.equal(higher.reason,'oxford_presessional_route_not_available');
+ assert.equal(higher.reason,'oxford_presessional_route_conditional');
+ const tooLow=evaluateOxfordLanguage({...profile,graduateOffer:trusted(offer({englishLevel:'higher'})),languageCertificate:fact(certificate('ielts_academic',6,parts(5,5.5,6.5,6.5)))},{asOf});
+ assert.equal(tooLow.status,'unknown');
+ assert.equal(tooLow.reason,'oxford_presessional_route_not_available');
  const noCondition=evaluateOxfordLanguage({graduateOffer:trusted(offer({englishCondition:false,englishLevel:'not_applicable'}))},{asOf});
  assert.equal(noCondition.status,'met');
  assert.equal(noCondition.reason,'graduate_offer_has_no_english_condition');
  assert.equal(evaluateOxfordLanguage({graduateOffer:fact(offer())},{asOf}).status,'unknown');
+ assert.equal(evaluateOxfordLanguage({...profile,qualificationProgramme:trusted('Other MSc')},{asOf}).reason,'graduate_offer_evidence_untrusted');
 });
 
 test('ETH English-instruction exemption needs official confirmation and the full programme scope',()=>{
- const profile={languageOfInstruction:trusted(instruction())};
+ const profile={
+  languageOfInstruction:trusted(instruction()),
+  credentialType:trusted('bachelor'),
+  completion:trusted('awarded'),
+  qualificationInstitution:trusted('ETH Zurich')
+ };
  const result=evaluateEthLanguage(profile,{asOf});
  assert.equal(result.status,'met');
  assert.equal(result.reason,'eth_english_instruction_exemption_confirmed');
  assert.equal(result.source.url,ETH_LANGUAGE_SOURCE);
- assert.equal(evaluateEthLanguage({languageOfInstruction:trusted(instruction({entireProgramme:false}))},{asOf}).status,'unknown');
- assert.equal(evaluateEthLanguage({languageOfInstruction:trusted(instruction({officiallyConfirmed:false}))},{asOf}).status,'unknown');
+ assert.equal(evaluateEthLanguage({...profile,completion:trusted('interrupted')},{asOf}).status,'unknown');
+ assert.equal(evaluateEthLanguage({...profile,languageOfInstruction:trusted(instruction({entireProgramme:false}))},{asOf}).status,'unknown');
+ assert.equal(evaluateEthLanguage({...profile,languageOfInstruction:trusted(instruction({officiallyConfirmed:false}))},{asOf}).status,'unknown');
+ assert.equal(evaluateEthLanguage({...profile,qualificationInstitution:trusted('Other University')},{asOf}).status,'unknown');
 });
 
 test('ETH certificate validity windows are applied without inventing score thresholds',()=>{
@@ -152,12 +165,18 @@ test('language policies attach to Oxford, ETH and UBC scholarship assessments',(
  const oxford=catalogue.get('oxford-clarendon-exclusions');
  const oxfordResult=evaluateReviewedScholarship(oxford,{graduateOffer:trusted(offer()),languageCertificate:fact(ielts)},{asOf});
  assert.equal(oxfordResult.language.policyId,'oxford-graduate');
- assert.equal(oxfordResult.languageGuidance.barrier,'oxford_presessional_route_conditional');
+ assert.equal(oxfordResult.language.status,'met');
+ assert.equal(oxfordResult.language.reason,'oxford_published_language_thresholds_met');
  const ubc=catalogue.get('ubc-international-scholars-2027');
  const ubcResult=evaluateReviewedScholarship(ubc,{languageCertificate:fact(certificate('ielts_academic',6.5,parts(7,7,6,5.5)))},{asOf});
  assert.equal(ubcResult.language.status,'not_met');
  assert.ok(ubcResult.languageGuidance.alternatives.every(item=>item.dependency&&item.sourceUrl.startsWith('https://')));
- const eth=evaluateReviewedScholarship(ethEsop2027,{languageOfInstruction:trusted(instruction())},{asOf});
+ const eth=evaluateReviewedScholarship(ethEsop2027,{
+  languageOfInstruction:trusted(instruction()),
+  credentialType:trusted('bachelor'),
+  completion:trusted('awarded'),
+  qualificationInstitution:trusted('ETH Zurich')
+ },{asOf});
  assert.equal(eth.language.status,'met');
  assert.equal(eth.language.reason,'eth_english_instruction_exemption_confirmed');
 });
@@ -232,4 +251,23 @@ test('trusted evidence validators reject malformed offers, waivers and instructi
  assert.equal(isLanguageWaiver(waiver({scope:'all'})) ,false);
  assert.equal(isLanguageOfInstruction(instruction()),true);
  assert.equal(isLanguageOfInstruction(instruction({level:'master'})),false);
+});
+
+test('Oxford Afghan women record and catalogue readiness preserve manual-review status',()=>{
+ const result=catalogue.get('oxford-basij-rasikh-masters');
+ assert.equal(result.catalogueStatus,'partially_reviewed');
+ assert.equal(result.coverageComplete,false);
+ assert.ok(result.sourceText.includes('first- or second-generation Afghan descent'));
+ assert.ok(result.sourceText.includes('receive an offer of a place'));
+ assert.ok(result.rules.every(rule=>rule.type==='manual_review'));
+ assert.equal(evaluateReviewedScholarship(result,{}, {asOf}).catalogueReadiness,'partially_reviewed');
+});
+
+test('PathFinder deduplicates identical durable record steps without changing their ids',()=>{
+ const ubcLanguage=evaluateUbcLanguage({languageCertificate:fact(certificate('ielts_academic',6.5,parts(7,7,6,5.5)))},{asOf});
+ const guidance={barrier:ubcLanguage.reason,source:ubcLanguage.source,action:'Ask UBC.',requiredEvidence:'Official result.',alternatives:[],reassessWhen:'Evidence arrives.'};
+ const plan=buildPathfinderPlan({language:ubcLanguage,languageGuidance:guidance,qualificationActions:[{code:'ask_about_partial_study',requiredEvidence:'Records.',reassessWhen:'Institution responds.'},{code:'ask_about_partial_study',requiredEvidence:'Records.',reassessWhen:'Institution responds.'}]});
+ assert.equal(plan.actions.filter(action=>action.recordStepId==='language:language_test_thresholds_not_met').length,1);
+ assert.equal(plan.actions.filter(action=>action.recordStepId==='qualification:ask_about_partial_study').length,1);
+ assert.equal(plan.actions[0].recordStepId,'language:language_test_thresholds_not_met');
 });
