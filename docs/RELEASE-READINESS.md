@@ -8,8 +8,9 @@ Evidence for the combined student workspace and specialist policy corrections on
 - Candidate source: **`6d575fe`** — merge of `b90d592` (branch safety, cold-start
   budgets, RTL presentation) and Copilot `abcc861` (`work/specialist-policy-fixes`,
   PR #132). The merge base is `858f27a`; no policy module was rewritten.
-- Delivery head: the commit that adds the RTL hero regression test and this
-  register. See the head of PR #130; the source candidate remains `6d575fe`.
+- Code-bearing candidate: **`8e55236`** — the source candidate `6d575fe` plus
+  the RTL hero regression test and this register. The final head adds only this
+  documentation/test follow-up.
 - Branch / PR: `work/academic-profile-workspace` / PR #130, open and draft,
   base `work/restore-approved-ai-studio-hero`.
 - `main`: **`2162be3`**, untouched. Production is the previously approved
@@ -33,8 +34,8 @@ permission change was performed.
 ## 2. Verification actually run
 
 All commands below ran in this cloud workspace on **2026-11-30** against the
-merged tree (`6d575fe` plus the delivery test/register commit), unless a row says
-otherwise.
+code-bearing head **`8e55236`**; the final docs/test commit changes no runtime
+code. A row says when it covers an earlier run.
 
 | Check | Result | Scope |
 | --- | --- | --- |
@@ -50,8 +51,8 @@ otherwise.
 | `node --test tests/gateway-resilience.test.js tests/document-request.test.js tests/plan-sync.test.js` | **18/18**, 3.78 s | Local reliability |
 | `node --test tests/hero-geometry.test.js` | **12/12**, including the new RTL transcript regression assertion | Local geometry |
 | `npm run build` | Exit 0, **1.62 s**; entry 158.47 kB (gzip 47.74), dashboard 59.41 kB (19.30), documents 59.95 kB (20.72), PDF runtime 365.18 kB (107.81) | Local production build |
-| GitHub Actions on delivery head | **Pending at the time this file was written**; the run is attached to the PR #130 head. The prior code-bearing run on `858f27a` was green (verify, emulator, browser, macos-helper, Vercel preview check) | CI |
-| Vercel preview on delivery head | **Pending at the time this file was written**; Vercel creates a branch deployment on push. The prior `858f27a` preview is `dpl_HCijdX4VxJBKt761D3abM2ez7ECm`, READY/STAGED | Preview |
+| GitHub Actions on delivery head | **SUCCESS on `8e55236`** — run `46480441207` (pull_request) and run `46480420578` (push), both "BursYar web checks"; all 9 check runs green: verify, emulator, browser, macos-helper and Vercel Preview Comments | CI |
+| Vercel preview on delivery head | **READY/STAGED** `dpl_GjC5pXRigeTk6adjw5b67QqgbWht` at `https://bursyar-9bbd6b17d-afghan-hub-s-projects.vercel.app`; branch alias `https://bursyar-git-work-academic-profile-4d1b4d-afghan-hub-s-projects.vercel.app`; `/` returns 302 Vercel Authentication | Preview |
 
 Rendered evidence is under `verification/artifacts/` (git-ignored). The changed
 homepage hero was inspected at 1440 px in Farsi and at 390 px in Farsi and
@@ -90,12 +91,12 @@ suite is the only executed verification of those auth and isolation paths.
 | Area | Status | Evidence | Remaining gap |
 | --- | --- | --- | --- |
 | Branch push safety | **Locally verified** | 9 guard tests, tracked hook, CLI rejection of `main`, runbook | `main` remains unprotected and has no ruleset; owner must apply `docs/BRANCH-PROTECTION.md` |
-| Candidate regression | **Locally verified** | 823/823, acceptance 45/45, evaluation 60/60, intelligence 21/21, build 1.62 s | CI is pending on the delivery head |
+| Candidate regression | **Locally verified + CI** | 823/823, acceptance 45/45, evaluation 60/60, intelligence 21/21, build 1.62 s; GitHub Actions SUCCESS on `8e55236` | None for the tested head |
 | Live backend health | **Live verified** | `/health` 200, build `7dbd75f`, 26.2 s cold | Candidate routes are absent from the live build |
 | Candidate backend contract | **Blocked** | `/api/language?policy=ubc` is 404 on the live service | No Render dashboard credentials in this workspace; the owner must deploy the candidate Sha |
 | Supabase schema and RLS | **Live-read verified** | 3 tables, RLS, server-only quota policy, invoker functions, empty search path | No live write or authenticated session; no server credential here |
 | Auth and account isolation | **Emulator-verified** | 58 emulator checks; 27 workspace scenes | Real Google OAuth, hosted session expiry/recovery and live account sync remain blocked |
-| Preview deployment | **Preview verified for `858f27a`; new head pending** | READY/STAGED deployment and branch preview; `/` returns 302 SSO | Owner must sign in; SSO `deploymentType:"all"` still blocks public access |
+| Preview deployment | **Preview verified for `8e55236`** | READY/STAGED `dpl_GjC5pXRigeTk6adjw5b67QqgbWht`; preview and branch alias; `/` returns 302 SSO | Owner must sign in; SSO `deploymentType:"all"` still blocks public access |
 | Visual and interaction quality | **Locally verified** | 27 persona screenshots, 27 workspace scenes, dashboard matrix, fixed hero at 1440/390 in fa/ps | The Vercel preview could not be inspected because of SSO; fa/ps fluent review remains pending |
 | Performance and reliability | **Locally verified, partial** | OCR 15.75 s / 499,192 KiB peak child RSS; 18/18 resilience; 5 MB and 6-page limits | No large-PDF (100 MB+) benchmark; the constrained-network measurement (FCP 704 ms, 176 KB, 9.5 MB heap) is from a prior batch, not re-run on this head |
 | Production | **Live verified, old build** | `2162be3` alias; `/` and `/health` return 302 | Production is not this candidate and must not be described as released |
@@ -129,9 +130,10 @@ suite is the only executed verification of those auth and isolation paths.
    not represent the 503 verification endpoint or the student-triggered
    reassessment as complete.
 
-The newest preview URL is recorded on PR #130 after the delivery push. The owner
-must be signed in to the Vercel team to open it; a `302` is the expected
-protection response, not a broken deployment.
+The newest preview is `https://bursyar-9bbd6b17d-afghan-hub-s-projects.vercel.app`
+(`dpl_GjC5pXRigeTk6adjw5b67QqgbWht`, READY/STAGED). The owner must be signed in
+to the Vercel team to open it; a `302` is the expected protection response, not a
+broken deployment.
 
 ## 6. Operational incident and correction
 

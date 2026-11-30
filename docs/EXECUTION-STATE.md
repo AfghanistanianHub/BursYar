@@ -7,8 +7,10 @@ earlier remediation narrative in `docs/AUDIT-REMEDIATION.md`.
 
 Branch: `work/academic-profile-workspace` (PR #130), based on
 `work/restore-approved-ai-studio-hero`. Candidate source: `6d575fe`, the merge of
-`b90d592` and Copilot `abcc861` (PR #132). `main` remains `2162be3` and is not
-part of this candidate. Baseline commit when this file was created: `211801c`
+`b90d592` and Copilot `abcc861` (PR #132); code-bearing head `8e55236`. The
+final docs/test follow-up changes no runtime code. `main` remains `2162be3` and
+is not part of this candidate. Baseline commit when this
+file was created: `211801c`
 (the first published commit of the recovered history).
 
 ## 0. Current release-engineering state — 2026-11-30
@@ -27,9 +29,9 @@ part of this candidate. Baseline commit when this file was created: `211801c`
 | `npm run build` | exit 0, 1.62 s |
 | Live backend | `/health` 200 in 26.2 s, build `7dbd75f`; `/api/language` 404; protected routes 401 |
 | Live Supabase | `BursYar` ACTIVE_HEALTHY; 3 tables with RLS, server-only quota policy, 4 invoker functions, empty `search_path` |
-| Vercel | production alias `dpl_7Da...` (`2162be3`); preview `dpl_HCijd...` (`858f27a`) READY/STAGED; `/` and `/health` 302 to Vercel SSO |
+| Vercel | production alias `dpl_7Da...` (`2162be3`); preview `dpl_GjC5...` (`8e55236`) READY/STAGED; `/` and `/health` 302 to Vercel SSO |
 | GitHub `main` | `protected:false`, no rules |
-| CI on delivery head | pending at the time of writing; prior `858f27a` run green |
+| CI on delivery head | SUCCESS on `8e55236`: runs `46480441207` (PR) and `46480420578` (push), both "BursYar web checks", all 9 check runs green |
 
 Current blockers are the same six in `docs/RELEASE-READINESS.md` section 5:
 explicit Render deployment of `6d575fe`, Vercel SSO access, an enrolled live
