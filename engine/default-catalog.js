@@ -15,7 +15,10 @@ export const defaultCatalog=[{id:'oxford-clarendon-exclusions',title:'Clarendon 
 // Course-specific academic and language conditions still require review.
 const esopDeadline = 'The next application window is open Nov, 1 - Nov, 30 2026, 11.59h, MEZ for a start in the Master programme in HS27.';
 const esopExclusions = "If you are already enrolled in a Master's degree programme at ETH Zurich, or hold a Master degree, you are not eligible for ESOP.";
-const esopSourceText = [esopDeadline,esopExclusions].join('\n');
+const esopRank = 'top 10% of Bachelor’s degree programme';
+const esopProposal = 'upload a pre-proposal for your master thesis';
+const esopReferences = 'name two reference persons (professors)';
+const esopSourceText = [esopDeadline,esopExclusions,esopRank,esopProposal,esopReferences].join('\n');
 export const ethEsop2027 = {
  id:'eth-zurich-esop-2027',
  title:'ETH Zurich Excellence Scholarship & Opportunity Programme (Autumn 2027)',
@@ -24,6 +27,38 @@ export const ethEsop2027 = {
  sourceDigest:createHash('sha256').update(esopSourceText).digest('hex'),
  coverageComplete:false,
  review:{status:'approved',sourceVerification:'official_source_reviewed',reviewer:'engineering_source_check_not_admissions',reviewedAt:'2026-11-29',expiresAt:'2026-11-30T10:59:00Z'},
- rules:[{id:'esop-submission-2027',type:'deadline',submissionProgrammeId:'eth-zurich-esop-2027',deadlinePrecision:'minute',deadline:'2026-11-30T10:59:00Z',sourceExcerpt:esopDeadline}],
+ rules:[{id:'esop-submission-2027',type:'deadline',submissionProgrammeId:'eth-zurich-esop-2027',deadlinePrecision:'minute',deadline:'2026-11-30T10:59:00Z',sourceExcerpt:esopDeadline},
+  {id:'esop-existing-master',type:'prior_master_exclusion',sourceExcerpt:esopExclusions},
+  {id:'esop-cohort-rank',type:'manual_review',sourceExcerpt:esopRank},
+  {id:'esop-thesis-proposal',type:'manual_review',sourceExcerpt:esopProposal},
+  {id:'esop-conditional-references',type:'manual_review',sourceExcerpt:esopReferences}],
 };
 defaultCatalog.push(ethEsop2027);
+
+// Limited reviewed records. Unresolved requirements never imply an award decision.
+const ubcId = 'ubc-international-scholars-2027';
+const ubcDeadline = 'Deadline Dec 2 2026 12:00 PM (PST)';
+const ubcNomination = 'requesting a nomination from your institution';
+const ubcText = [ubcDeadline, ubcNomination].join('\n');
+const jameelText = 'The Jameel Education Foundation Cambridge Scholarship is available to PhD applicants from Afghanistan';
+const reviewUntil = expiresAt => ({status:'approved',sourceVerification:'official_source_reviewed',reviewer:'engineering_source_check_not_admissions',reviewedAt:'2026-11-29',expiresAt});
+export const reviewedExpansion = [
+ {
+  id:ubcId,title:'UBC International Scholars Program (2027 undergraduate entry)',
+  sourceUrl:'https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/',
+  sourceText:ubcText,sourceDigest:createHash('sha256').update(ubcText).digest('hex'),coverageComplete:false,
+  review:reviewUntil('2026-12-02T20:00:00Z'),
+  rules:[
+   {id:'ubc-award-receipt',type:'deadline',submissionProgrammeId:ubcId,deadlinePrecision:'minute',deadline:'2026-12-02T20:00:00Z',sourceExcerpt:ubcDeadline},
+   {id:'ubc-nomination',type:'manual_review',sourceExcerpt:ubcNomination}
+  ]
+ },
+ {
+  id:'cambridge-jameel-phd',title:'Jameel Education Foundation Cambridge Scholarship (PhD)',
+  sourceUrl:'https://www.cambridgetrust.org/scholarship/jameel-education-foundation-cambridge-scholarship/',
+  sourceText:jameelText,sourceDigest:createHash('sha256').update(jameelText).digest('hex'),coverageComplete:false,
+  review:reviewUntil('2026-12-13T00:00:00Z'),
+  rules:[{id:'jameel-phd-and-country',type:'manual_review',sourceExcerpt:jameelText}]
+ }
+];
+defaultCatalog.push(...reviewedExpansion);

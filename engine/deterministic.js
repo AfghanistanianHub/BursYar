@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {interpretAfghanQualification} from './afghan-qualification.js';
 import {assessRequirement,usableProfileFact} from './eligibility.js';
 const date=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s.replace('Z','.000Z');
 // Only trusted server configuration can create a reviewed catalog. Browser
@@ -42,6 +43,11 @@ function evaluate(r,profile,depth=0){
   // Absence from an incomplete inventory is missing evidence, not proof of absence.
   return v.includes(r.document)?'met':'unknown';
  }
+ if(r.type==='prior_master_exclusion'){
+  // A recorded master's triggers the stated exclusion. Any other degree may
+  // coexist with a master's and cannot prove the absence of ETH enrollment.
+  return usableProfileFact(profile,'degree')?.value==='master'?'not_met':'unknown';
+ }
  if(r.type==='deadline'){
   const submission=usableProfileFact(profile,'applicationSubmitted');
   if(r.submissionProgrammeId&&submission?.programmeId!==r.submissionProgrammeId)return 'unknown';
@@ -59,5 +65,6 @@ export function evaluateReviewedScholarship(program,profile){
  // gap needs instead of guessing from a generic reason string.
  return {requirementId:r.id,type:r.type,document:r.document??null,status:detailed?.status??evaluate(rule,profile),source:{url:program.sourceUrl,excerpt:r.sourceExcerpt,digest:program.sourceDigest},reason:ambiguous?'conflicting_or_ambiguous':detailed?.reason??'reviewed_rule_comparison',issuerAuthenticated:false};});
  const summary=results.some(r=>r.status==='not_met')?'not_met':results.length&&results.every(r=>r.status==='met')?'met':'unknown';
- return {summary:summary==='met'&&program.coverageComplete!==true?'unknown':summary,enumeratedSummary:summary,results,externalInference:false,awardGuaranteed:false,coverage:'reviewed_enumerated_requirements_only',requiresHumanReview:true,sourceReview:program.review};
+ const qualification=interpretAfghanQualification(profile);
+ return {...(qualification ? {qualification} : {}),summary:summary==='met'&&program.coverageComplete!==true?'unknown':summary,enumeratedSummary:summary,results,externalInference:false,awardGuaranteed:false,coverage:'reviewed_enumerated_requirements_only',requiresHumanReview:true,sourceReview:program.review};
 }

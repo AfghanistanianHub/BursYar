@@ -1,6 +1,11 @@
-export const PROFILE_FIELDS=['degree','languageTest','academicHistory','languages','targetDegree','deferredOffer','continuingSameDegree','courseStart','testExpiry','academicScore','gpa','documents','applicationSubmitted','fullTimeEnrollment','languageExemption'];
+export const PROFILE_FIELDS=['degree','languageTest','academicHistory','languages','targetDegree','deferredOffer','continuingSameDegree','courseStart','testExpiry','academicScore','gpa','documents','applicationSubmitted','fullTimeEnrollment','languageExemption','educationCountry','credentialType','completion','started','ended','transcriptAvailable'];
 const date=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
 export function validProfileValue(key,value){
+ if(key==='educationCountry')return value==='AF';
+ if(key==='credentialType')return ['grade_12_general','grade_12_vocational','bachelor','medical_doctor','doctor_of_veterinary_medicine','master'].includes(value);
+ if(key==='completion')return ['awarded','in_progress','interrupted'].includes(value);
+ if(key==='transcriptAvailable')return typeof value==='boolean';
+ if(key==='started'||key==='ended')return !!value&&typeof value==='object'&&Object.keys(value).sort().join(',')==='calendar,year'&&['gregorian','solar_hijri'].includes(value.calendar)&&Number.isInteger(value.year)&&value.year>=1200&&value.year<=2200;
  if(key==='gpa')return !!value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).sort().join(',')==='gpa,scale'&&[4,5].includes(value.scale)&&typeof value.gpa==='number'&&Number.isFinite(value.gpa)&&value.gpa>=0&&value.gpa<=value.scale;
  if(key==='academicScore')return !!value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).sort().join(',')==='scale,score'&&Number.isFinite(value.score)&&Number.isFinite(value.scale)&&value.scale>0&&value.score>=0&&value.score<=value.scale;
  if(key==='documents')return Array.isArray(value)&&value.length<=4&&new Set(value).size===value.length&&value.every(v=>['transcripts','language_certificate','passport','recommendation'].includes(v));
