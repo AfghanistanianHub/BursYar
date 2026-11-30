@@ -308,8 +308,9 @@ try {
   // Journey: reviewed catalog → local assessment → PathFinder next step.
   const workflow = dashboard.locator('.local-workflow');
   await workflow.getByRole('button', {name: 'Load reviewed scholarships'}).click();
-  await expect(dashboard.locator('#local-program option')).toHaveCount(1);
-  await expect(dashboard.locator('#local-program')).toContainText('oxford-clarendon-exclusions');
+  const programSelect = dashboard.locator('#local-program');
+  await expect(programSelect.locator('option[value="oxford-clarendon-exclusions"]')).toHaveCount(1);
+  await programSelect.selectOption('oxford-clarendon-exclusions');
   await dashboard.locator('#local-degree').selectOption('bachelor');
   await dashboard.locator('#local-consent').check();
   await workflow.getByRole('button', {name: 'Save degree in this scope'}).click();

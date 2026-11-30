@@ -16,6 +16,7 @@ const STATUSES = new Set(['met', 'not_met', 'unknown']);
 // supply outranks ambiguity in the reviewed source, and a measured threshold
 // shortfall is last because it is the least actionable of the six.
 export const ACTION_PRIORITY = Object.freeze({
+ confirm_submission_deadline: 1,
  review_exclusion: 1,
  check_degree_route: 2,
  gather_evidence: 3,
@@ -37,6 +38,7 @@ const GATHER = new Set([
 // requirement type, then fails closed to "clarify with the institution".
 export function actionFor(reason, status, type) {
  if (status === 'met') return null;
+ if (type === 'deadline') return 'confirm_submission_deadline';
  if (status === 'not_met') {
   if (reason === 'explicit_exclusion_applies') return 'review_exclusion';
   if (reason === 'degree_comparison') return 'check_degree_route';
@@ -54,6 +56,7 @@ export function actionFor(reason, status, type) {
 export function evidenceFor(reason, type, document) {
  // A reviewed rule that names the document it needs is more precise than the
  // generic reason string, so it wins.
+ if (type === 'deadline') return 'submission_receipt';
  if (document === 'transcripts') return 'academic_record';
  if (document === 'language_certificate') return 'language_test';
  if (reason === 'explicit_exclusion_applies' || reason === 'missing_exclusion_evidence') return 'status_document';
