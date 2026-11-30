@@ -80,10 +80,19 @@ word "documented" is not enforced.
 Why it is not changed on this branch: PR #132 is the policy owner for language
 exemption and waiver evidence, and its corrections enforce `issuer_verified`
 in the language-policy path. Changing the older `any_of` path here, in
-parallel, risks two diverging trust models. The fixture that encodes the weak
-assumption is `tests/synthetic-applicant-profiles.test.js` (`complete` uses a
-user-declared exemption and asserts `summary === 'met'`), and
-`engine/deterministic.test.js` uses the same shape.
+parallel, risks two diverging trust models.
+
+Three fixtures currently encode the weak assumption, all asserting that the
+alternative is met without any issuer verification:
+
+- `tests/synthetic-applicant-profiles.test.js`: `languageExemption` with
+  `origin: user_declared`, asserting `summary === 'met'` for the control
+  profile.
+- `engine/deterministic.test.js`: the same `any_of` shape.
+- `verification/independent-evidence.test.mjs`: `origin: document_extracted`
+  with no `verificationStatus`, asserting the `exemption` rule is `met`. Its
+  own unresolved-evidence loop covers disputed and conflicting states but
+  never the state that matters here — extracted and simply unverified.
 
 Coordinated acceptance criteria for the owner: a `documented_exemption`
 alternative may be met only by `origin: issuer_verified` (or an explicit,
