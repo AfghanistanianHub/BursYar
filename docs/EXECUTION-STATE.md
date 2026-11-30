@@ -49,12 +49,27 @@ below are the earlier baseline; these supersede them for this revision.
 | `npm run build` | exit 0, includes the `language-profile` chunk |
 | `npm run test:personas` | seven personas, full API chain, `{"ok":true}` |
 | `npm run test:personas:browser` | seven browser journeys, 27 screenshots, 0 axe violations, 0 overflow in 18 matrix cells, 0 unexpected console errors |
-| `npm run release:check` | pending on the committed revision |
+| `npm run release:check` | exit 0; the only FAIL rows are the two RELEASE.md commit rows, which record the earlier release and are expected to differ (the gate's own consistency checks pass). The rehearsal serves the built app and reports frontend and backend both at `9c5689e`, `/` and `/health` 200, no SSO redirect |
 
 Rendered evidence lives in `verification/artifacts/personas/` (git-ignored).
 `docs/PERSONA-JOURNEYS.md` lists the personas, the chain and what remains
-unproven. Live infrastructure was probed but not verified: the API host did not
-resolve and the Vercel deployment answers SSO.
+unproven.
+
+### Live infrastructure probe (2026-11-30)
+
+Read-only probes, no deployment attempted:
+
+| Target | Result |
+| --- | --- |
+| `https://bursyar-api.onrender.com/health` | no response (curl exit 000: the host did not answer within 25 s) |
+| `https://bursyar.vercel.app/` and `/health` | `302` to Vercel Authentication ("Protected by Vercel Authentication") |
+| Environment variables for Supabase, Firebase, Vercel, OpenAI | none set in this cloud workspace (names checked, no values read) |
+| Vercel MCP (owner's MacBook) | offline, so the SSO-protected deployment could not be fetched |
+
+Consequently there is still no live Supabase write, no real Google OAuth round
+trip, no deployed-backend compatibility check and no document-issuer verification.
+Emulator and mocked-auth verification is unchanged and is not a substitute for
+those checks.
 
 | Check | Result |
 | --- | --- |
