@@ -8,6 +8,10 @@ import {getSavedResearchIds,clearSavedResearch} from './research-explorer.js';
 import {mountVerifications} from './verifications.js';
 import {getInferenceToken} from './auth.js';
 import {documentRequest} from './document-request.js';
+import {accountId, awaitAccount, onAccountChange} from './account-scope.js';
+import {buildAssessmentPlan, planProgress, reassess} from './assessment-plan.js';
+import {clearPlans, loadPlans, removePlan, savePlan, setPlanStep} from './plan-store.js';
+import {actionText} from './gap-actions.js';
 
 const paths = {
  home: 'M3 10l9-7 9 7v10h-6v-6H9v6H3z',
@@ -44,6 +48,12 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  const originalLanguage = site.querySelector('#language');
  const number = new Intl.NumberFormat(language);
  const count = (value, forms) => `${number.format(value)} ${forms[value === 1 ? 0 : 1]}`;
+ // Device-scoped plan storage. A blocked partition is a supported state, not a
+ // crash: the panel says it cannot show plans instead of failing the route.
+ const storage = () => { try { return globalThis.localStorage ?? null; } catch { return null; } };
+ const hostOf = value => { try { return new URL(value).host || null; } catch { return null; } };
+ const statusLabelFor = status => t[status === 'met' ? 'planStatusMet' : status === 'not_met' ? 'planStatusNotMet' : 'planStatusUnknown'];
+ const tagFor = status => t[status === 'met' ? 'planMetTag' : status === 'not_met' ? 'planNotMetTag' : 'planUnknownTag'];
  const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
  const navigation = Object.entries(routes).map(([key,href]) => `
   <a class="dashboard-nav-link" href="${href}">${icon(key)}
@@ -88,6 +98,18 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   parked.clear();
  }
  function attachTools() {
+  // The plan comes before the assessment tool. A student returning to this route
+  // should see what they already assessed, and what it asks of them, before the
+  // form that produces another assessment.
+  if (view === 'assessments') {
+   const section = document.createElement('section');
+   section.className = 'dashboard-plan';
+   section.id = 'dashboard-plan';
+   section.hidden = true;
+   section.setAttribute('aria-labelledby', 'dashboard-plan-title');
+   panel.append(section);
+   void renderPlanSection(section);
+  }
   for (const selector of toolsByRoute[view] ?? []) {
    const node = site.querySelector(selector);
    const placeholder = document.createComment('Dashboard tool');
@@ -108,7 +130,12 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   const {documents, assessment} = getStatus();
   const saved = getSavedResearchIds().length;
   const {profile, state: profileState} = profileSnapshot();
-  const readiness = buildReadiness({profile, documents, assessment: !!assessment, savedCount: saved, profileState});
+  // A plan is durable, so a returning student has an assessment even when this
+  // session never ran one. Reading the store keeps the ledger from claiming
+  // "no assessments" beside a saved plan.
+  const owner = accountId();
+  const plans = owner ? loadPlans(storage(), owner).entries : [];
+  const readiness = buildReadiness({profile, documents, assessment: !!assessment || plans.length > 0, savedCount: saved, profileState});
   const library = documentLibrarySnapshot();
   const stepLabels = {profile:t.stepProfile, documents:t.stepDocuments, assessment:t.stepAssessment, shortlist:t.stepShortlist};
   const stepDetails = {
@@ -118,7 +145,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     documents === null ? t.unavailableDocuments :
     !documents.total ? t.noDocuments :
     documents.pending ? count(documents.pending,t.documentReview) : count(documents.total,t.documentCount),
-   assessment: () => assessment ? t.assessmentReady : t.noAssessment,
+   assessment: () => plans.length ? count(plans.length, t.planCount) : assessment ? t.assessmentReady : t.noAssessment,
    shortlist: () => saved ? count(saved,t.savedCount) : t.noSaved
   };
   const stateLabels = {done:t.stateDone, next:t.stateNext, not_started:t.stateTodo, unknown:t.stateUnknown};
@@ -192,6 +219,270 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    const token = await getInferenceToken();
    return documentRequest('/api/profile', {token});
   });
+ }
+ // The application plan turns one reviewed assessment into a durable record the
+ // student can return to: each unmet or unknown requirement keeps its quoted
+ // source line, the action it needs, the evidence that would resolve it, and a
+ // note the student can tick off. Nothing here is submitted anywhere.
+ async function renderPlanSection(section, message = '') {
+  if (!section) return;
+  const account = await awaitAccount();
+  // A language switch or a route change detaches the section while the identity
+  // question is in flight; painting then would write into a removed document.
+  if (!section.isConnected) return;
+  section.replaceChildren();
+  if (!account) {
+   section.hidden = true;
+   return;
+  }
+  section.hidden = false;
+  const actions = actionText[language] ?? actionText.en;
+  const {entries, state} = loadPlans(storage(), account);
+  const head = document.createElement('div');
+  head.className = 'dashboard-section-head';
+  const heading = document.createElement('h2');
+  heading.id = 'dashboard-plan-title';
+  heading.tabIndex = -1;
+  heading.textContent = t.planTitle;
+  head.append(heading);
+  if (entries.length) {
+   const total = document.createElement('p');
+   total.className = 'dashboard-progress-count';
+   total.textContent = count(entries.length, t.planCount);
+   const recheck = document.createElement('button');
+   recheck.type = 'button';
+   recheck.className = 'dashboard-plan-recheck';
+   recheck.textContent = t.planRecheck;
+   recheck.addEventListener('click', async () => {
+    recheck.disabled = true;
+    status.textContent = t.planRechecking;
+    const started = account;
+    try {
+     const token = await getInferenceToken();
+     let failed = 0;
+     // Re-evaluating reads the current reviewed catalog and the current private
+     // profile on the server, so new evidence changes the answer without the
+     // student re-entering anything.
+     for (const entry of loadPlans(storage(), started).entries) {
+      try {
+       const result = await documentRequest('/api/evaluate', {token, method: 'POST', body: {scholarshipId: entry.plan.scholarshipId}});
+       const plan = buildAssessmentPlan({
+        scholarshipId: entry.plan.scholarshipId, title: entry.plan.title, sourceUrl: entry.plan.sourceUrl,
+        sourceDigest: result.results?.[0]?.source?.digest ?? null, results: result.results,
+        summary: result.summary, coverage: result.coverage, evaluatedAt: new Date().toISOString()
+       });
+       if (!plan) { failed += 1; continue; }
+       savePlan(storage(), started, plan);
+      } catch { failed += 1; }
+     }
+     if (await awaitAccount() !== started) return;
+     await renderPlanSection(section, failed ? t.planRecheckPartial : t.planRecheckDone);
+    } catch {
+     status.textContent = t.planRecheckPartial;
+    } finally {
+     recheck.disabled = false;
+    }
+   });
+   head.append(total, recheck);
+  }
+  const note = document.createElement('p');
+  note.className = 'dashboard-note';
+  note.textContent = t.planNote;
+  const body = document.createElement('div');
+  body.className = 'dashboard-plan-body';
+  const status = document.createElement('p');
+  status.className = 'dashboard-plan-status';
+  status.setAttribute('role', 'status');
+  status.setAttribute('aria-live', 'polite');
+  status.textContent = message;
+  if (!entries.length) {
+   const empty = document.createElement('p');
+   empty.className = 'dashboard-note';
+   empty.textContent = state === 'unavailable' ? t.planUnavailableStorage : t.planEmpty;
+   body.append(empty);
+   if (state !== 'unavailable') {
+    const link = document.createElement('a');
+    link.className = 'dashboard-text-link';
+    link.href = '#local-assessment';
+    link.textContent = t.planAssess;
+    body.append(link);
+   }
+   section.replaceChildren(head, note, body, status);
+   return;
+  }
+  for (const entry of entries) {
+   const {plan} = entry;
+   const card = document.createElement('article');
+   card.className = 'dashboard-plan-card';
+   card.dataset.scholarship = plan.scholarshipId;
+   card.dataset.summary = plan.summary;
+   const cardHead = document.createElement('div');
+   cardHead.className = 'dashboard-plan-head';
+   const title = document.createElement('h3');
+   title.dir = 'auto';
+   title.textContent = plan.title ?? hostOf(plan.sourceUrl) ?? plan.scholarshipId;
+   const chip = document.createElement('span');
+   chip.className = 'dashboard-tag plan-status';
+   chip.dataset.status = plan.summary;
+   chip.textContent = statusLabelFor(plan.summary);
+   cardHead.append(title, chip);
+   const meta = document.createElement('p');
+   meta.className = 'dashboard-plan-meta';
+   const time = document.createElement('time');
+   time.dateTime = plan.evaluatedAt;
+   time.textContent = formatLocalizedDate(plan.evaluatedAt, language);
+   meta.append(`${t.planAssessed} `, time);
+   const tags = document.createElement('span');
+   tags.className = 'dashboard-plan-tags';
+   for (const [key, value] of [['met', 'met'], ['notMet', 'not_met'], ['unknown', 'unknown']]) {
+    if (!plan.counts[key]) continue;
+    const tag = document.createElement('span');
+    tag.className = 'dashboard-tag';
+    tag.dataset.status = value;
+    tag.textContent = `${tagFor(value)} ${number.format(plan.counts[key])}`;
+    tags.append(tag);
+   }
+   const progress = planProgress(plan, entry.done);
+   let progressNode = null;
+   if (progress.total) {
+    progressNode = document.createElement('span');
+    progressNode.className = 'dashboard-plan-progress';
+    progressNode.textContent = `${number.format(progress.completed)} / ${number.format(progress.total)} ${t.planStepsProgress}`;
+    tags.append(progressNode);
+   }
+   meta.append(tags);
+   const source = document.createElement(plan.sourceUrl ? 'a' : 'span');
+   source.className = 'dashboard-plan-source';
+   if (plan.sourceUrl) {
+    source.href = plan.sourceUrl;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    source.textContent = t.leadsSource;
+   } else source.textContent = t.noSource;
+   meta.append(source);
+   card.append(cardHead, meta);
+   if (plan.barriers.length) {
+    const list = document.createElement('ol');
+    list.className = 'dashboard-plan-barriers';
+    for (const barrier of plan.barriers) {
+     const item = document.createElement('li');
+     item.dataset.status = barrier.status;
+     const top = document.createElement('div');
+     top.className = 'dashboard-plan-barrier-head';
+     const tag = document.createElement('span');
+     tag.className = 'dashboard-tag';
+     tag.dataset.status = barrier.status;
+     tag.textContent = tagFor(barrier.status);
+     top.append(tag);
+     if (barrier.sourceUrl) {
+      const link = document.createElement('a');
+      link.className = 'dashboard-plan-source';
+      link.href = barrier.sourceUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = t.leadsSource;
+      top.append(link);
+     }
+     item.append(top);
+     if (barrier.excerpt) {
+      const quote = document.createElement('blockquote');
+      quote.dir = 'auto';
+      quote.textContent = barrier.excerpt;
+      item.append(quote);
+     }
+     const action = document.createElement('p');
+     action.className = 'dashboard-plan-action';
+     action.textContent = actions[barrier.actionCode] ?? actions.clarify_evidence;
+     const evidence = document.createElement('p');
+     evidence.className = 'dashboard-plan-evidence';
+     evidence.textContent = `${t.planEvidenceLabel} ${t.planEvidence[barrier.evidenceKind] ?? t.planEvidence.requirement_confirmation}`;
+     item.append(action, evidence);
+     const step = plan.steps.find(candidate => candidate.requirementId === barrier.id);
+     if (step) {
+      const label = document.createElement('label');
+      label.className = 'dashboard-plan-step';
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.checked = entry.done.includes(step.id);
+      item.dataset.done = String(box.checked);
+      box.addEventListener('change', async () => {
+       if (await awaitAccount() !== account) return;
+       setPlanStep(storage(), account, plan.scholarshipId, step.id, box.checked);
+       item.dataset.done = String(box.checked);
+       const done = new Set(entry.done);
+       if (box.checked) done.add(step.id); else done.delete(step.id);
+       entry.done = [...done];
+       if (progressNode) progressNode.textContent = `${number.format(plan.steps.filter(candidate => done.has(candidate.id)).length)} / ${number.format(plan.steps.length)} ${t.planStepsProgress}`;
+      });
+      const text = document.createElement('span');
+      text.textContent = t.planStepRecord;
+      label.append(box, text);
+      item.append(label);
+     }
+     list.append(item);
+    }
+    card.append(list);
+   } else {
+    const clear = document.createElement('p');
+    clear.className = 'dashboard-note';
+    clear.textContent = t.planNoBarriers;
+    card.append(clear);
+   }
+   // A recheck may have replaced the reviewed source itself. That is not the
+   // same as "your evidence changed", so it is reported on its own.
+   if (entry.previousStatuses) {
+    const diff = reassess(
+     {statuses: entry.previousStatuses, sourceDigest: entry.previousDigest},
+     {requirements: plan.requirements, sourceDigest: plan.sourceDigest}
+    );
+    if (diff.sourceChanged) {
+     const warn = document.createElement('p');
+     warn.className = 'dashboard-plan-delta warn';
+     warn.textContent = t.planSourceChanged;
+     card.append(warn);
+    } else if (diff.changed) {
+     const delta = document.createElement('div');
+     delta.className = 'dashboard-plan-delta';
+     const deltaTitle = document.createElement('p');
+     deltaTitle.textContent = t.planDeltaTitle;
+     const list = document.createElement('ul');
+     for (const [value, label] of [
+      [diff.improved.length, t.planDeltaMet],
+      [diff.worsened.length, t.planDeltaAttention],
+      [diff.added.length, t.planDeltaAdded],
+      [diff.removed.length, t.planDeltaRemoved]
+     ]) {
+      if (!value) continue;
+      const item = document.createElement('li');
+      const amount = document.createElement('bdi');
+      amount.textContent = number.format(value);
+      item.append(amount, ` ${label}`);
+      list.append(item);
+     }
+     delta.append(deltaTitle, list);
+     card.append(delta);
+    }
+   }
+   const footer = document.createElement('div');
+   footer.className = 'dashboard-plan-footer';
+   const remove = document.createElement('button');
+   remove.type = 'button';
+   remove.className = 'dashboard-plan-remove';
+   remove.textContent = t.planRemove;
+   remove.addEventListener('click', async () => {
+    if (await awaitAccount() !== account) return;
+    const removed = removePlan(storage(), account, plan.scholarshipId);
+    await renderPlanSection(section, removed.removed ? t.planRemoved : t.planRecheckPartial);
+    section.querySelector('h2')?.focus();
+   });
+   footer.append(remove);
+   card.append(footer);
+   body.append(card);
+  }
+  const device = document.createElement('p');
+  device.className = 'dashboard-note dashboard-plan-device';
+  device.textContent = t.planDevice;
+  section.replaceChildren(head, note, body, device, status);
  }
  function renderSaved() {
   const saved = new Set(getSavedResearchIds());
@@ -278,6 +569,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    try {
     const token = await getInferenceToken();
     await documentRequest('/api/erase', {token, method: 'DELETE'});
+    // "Delete all my data" must include the device-only plans for this account.
+    const erased = await awaitAccount();
+    if (erased) clearPlans(storage(), erased);
     status.textContent = t.deleted;
     // Documents and verifications now belong to an empty account: remount them
     // so no stale record stays visible after deletion.
@@ -363,6 +657,17 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   // into the removed document.
   if (view === 'home' && root.isConnected) renderHome();
  });
+ const refreshAccountViews = () => {
+  if (!root.isConnected) return;
+  if (view === 'home') renderHome();
+  else if (view === 'assessments') {
+   const section = panel.querySelector('#dashboard-plan');
+   if (section) void renderPlanSection(section);
+  }
+ };
+ // A saved assessment and an identity change both alter these views.
+ document.addEventListener('bursyar:plan', refreshAccountViews);
+ onAccountChange(refreshAccountViews);
  return {sync, update() {
   if (view === 'home') {
    const focused = panel.contains(document.activeElement) ? document.activeElement : null;

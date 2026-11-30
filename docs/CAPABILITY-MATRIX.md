@@ -17,7 +17,7 @@ verified** · **Incomplete** · **Externally blocked** · **Outside approved sco
 | 6 | Scholarship matching | Implemented but partially verified | Country/level/funding facets, confirmed-only fee and no-IELTS filters that fail closed, past-deadline handling, search normalisation for fa/ps keyboard forms (`src/research-catalog.js`) | `tests/research-catalog.test.js` 17/17; `verification/research-browser.mjs` | There is no eligibility-based matching because no shipped row has reviewed eligibility; the card now says so instead of implying a match (see #7) |
 | 7 | Scholarship discovery | Fully implemented and verified | 12 research leads with official HTTPS sources, check date, provenance, freshness state, deadline state, and now an explicit Afghan-eligibility position per card (`src/research-explorer.js`, `src/research-catalog.js`, `src/research-data.js`) | `npm run check:research`: 12 rows, 0 overdue, structural gate passes as of 2026-11-27; `verification/research-browser.mjs`; rendered `en`/`fa` in `verification/artifacts/research/` | Every row still needs a re-read before this code ships again; the recheck window is earned per provenance (14 days automated, 30 days human) |
 | 8 | Saved opportunities | Fully implemented and verified | Public IDs only in local storage, saved list on the dashboard, JSON export (`src/research-catalog.js`, `src/student-dashboard.js`) | Workspace scenes `06`, `06b`, `14`; `tests/research-catalog.test.js` export tests | Nothing known |
-| 9 | Application readiness | Incomplete | Documented as a narrative capability and partly present: the dashboard home reports what is ready (documents to review, assessment ready), and the PathFinder lists Discover → Document → Qualify → Apply → Follow up with next actions from the assessment (`src/student-dashboard.js`, `src/gap-actions.js`, `src/pathfinder.js`) | Workspace scenes `01`, `05b`, `05c`; `tests/gap-evidence-versus-competence.test.js`, `tests/local-pathfinder-wiring.test.js` | There is **no per-application readiness tracker**: no way to mark which requirements a student has collected for a specific award, and no deadline-driven checklist. Building one safely needs issuer-verified requirements, which is #11 |
+| 9 | Application readiness | Implemented but partially verified | A durable application plan per reviewed assessment: every requirement keeps its three-valued status, quoted source line, action, required evidence and a preparation-step note; the plan rechecks against the current reviewed catalog and current private profile and reports what changed; stored on this device per account (`src/assessment-plan.js`, `src/plan-store.js`, `src/student-dashboard.js`, `src/local-workflow.js`) | `tests/assessment-plan.test.js` (10), `tests/plan-store.test.js` (9); `verification/dashboard-browser.mjs` asserts the empty state, two reviewed exclusions staying `unknown`, the quoted line, the evidence label, step persistence across a reload, recheck, axe at 320/1280 and removal; `verification/dashboard-visual.mjs` renders it at six widths in en/fa/ps | No deadline-driven checklist; plans live on one device and are not synced to the account; the reviewed catalog still holds a single programme, so a plan can only be built from that source |
 | 10 | PathFinder guidance | Fully implemented and verified | Next actions derived from the assessment, localized, with provenance preserved and no completion claimed without evidence (`src/gap-actions.js`) | Workspace scene `05b` (`Next: obtain missing documents` in `#next-actions`); `tests/pathfinder-assessment.test.js`, `tests/pathfinder-language.test.js`, `tests/pathfinder-provenance.test.js` | Nothing known |
 | 11 | Document verification | Externally blocked | Panel, issuer selector, request list, provider outage state (`src/verifications.js`, `engine/verification-providers.js`) | Only the unavailable state is verified locally: workspace scene `07` asserts the honest outage copy, the saved document staying selectable, and no sign-in wording; `tests/verification-api.test.js`, `verification/emulator.mjs` 58 checks for rules and isolation | No issuing-organisation integration or credentials exist, so no verification can actually be performed; `/api/verifications` answers 503 by design |
 | 12 | Account and privacy management | Implemented but partially verified | Sign out, language switch, per-document delete, download all data, delete all data with double confirmation (`src/student-dashboard.js`) | Engine/API: `tests/verification-api.test.js` and `tests/remote-documents.test.js` exercise `/api/export` and `/api/erase` including failure and retry states; rendered buttons and the destructive-vs-primary styling are asserted in workspace scene `08`; per-document deletion is exercised in `04d` and `verification/document-library-browser.mjs` | The export download and the delete-all confirmation have not been clicked through in a rendered browser (the harness has no hosted account to delete); that remains owner acceptance |
@@ -25,16 +25,19 @@ verified** · **Incomplete** · **Externally blocked** · **Outside approved sco
 ## How this matrix was produced
 
 - Every "verified" claim names a check that ran in this workspace on 2026-11-27.
-  `npm test` is 584/584; `npm run test:workspace` is
+  `npm test` is 632/632; `npm run test:workspace` is
   27 scenes with 0 axe violations, 0 overflow and 0 unexpected errors;
-  `verification/document-ocr-integration.mjs` and `verification/research-browser.mjs`
-  are part of the standing suite list in `docs/EXECUTION-STATE.md`.
+  `verification/document-ocr-integration.mjs`, `verification/research-browser.mjs`,
+  `verification/dashboard-browser.mjs` and `verification/dashboard-visual.mjs`
+  (108 rendered shots: six routes × six widths × en/fa/ps) are part of the
+  standing suite list in `docs/EXECUTION-STATE.md`.
 - Anything not exercised end to end is marked partial even where unit coverage is
   strong, because unit coverage cannot show that a screen renders, a focus target is
   reachable, or a failure state is understandable.
-- Rows 9 and 11 are the only capabilities that are not fully deliverable from this
-  repository alone, and both are named with what would unblock them rather than
-  quietly described as done.
+- Row 11 is the one capability this repository cannot deliver alone, and it is
+  named with what would unblock it rather than quietly described as done. Row 9
+  is now implemented and exercised end to end, but stays partial because it has
+  no deadline-driven checklist and its plans are device-local rather than synced.
 
 ## Constrained-device measurement (2026-11-27)
 

@@ -420,3 +420,96 @@ html[dir=rtl] :is(.verification-center h3, .dashboard-privacy h2) {
 }
 
 html[dir=rtl] .verification-status { letter-spacing: normal; }
+
+/* Application plan: the durable record of one reviewed assessment. It sits
+   above the assessment tool so a returning student reads their own position
+   before the form that produces another one. */
+.dashboard-plan {
+  margin-block-end: 24px;
+  padding-block-end: 20px;
+  border-block-end: 1px solid var(--dashboard-line);
+}
+.dashboard-plan[hidden] { display: none; }
+.dashboard-plan .dashboard-section-head { flex-wrap: wrap; align-items: center; }
+.dashboard-plan-recheck {
+  min-block-size: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--dashboard-navy);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--dashboard-navy);
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.dashboard-plan-recheck:hover { background: var(--dashboard-sand); }
+.dashboard-plan-recheck[disabled] { opacity: .55; cursor: progress; }
+.dashboard-plan-body { display: grid; gap: 14px; }
+.dashboard-plan-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px clamp(12px, 2vw, 18px);
+  border: 1px solid var(--dashboard-line);
+  border-radius: 10px;
+}
+.dashboard-plan-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.dashboard-plan-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.plan-status[data-status="met"] { background: #dbe6d1; color: #263e29; }
+.plan-status[data-status="not_met"] { background: #f7e6d8; color: #7a4520; }
+.plan-status[data-status="unknown"] { background: transparent; border: 1px dashed var(--dashboard-line); color: #52606d; }
+.dashboard-plan-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0; color: #52606d; font-size: .8rem; }
+.dashboard-plan-meta time { font-variant-numeric: tabular-nums; }
+.dashboard-plan-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.dashboard-plan-tags .dashboard-tag[data-status="met"] { background: #dbe6d1; color: #263e29; }
+.dashboard-plan-tags .dashboard-tag[data-status="not_met"] { background: #f7e6d8; color: #7a4520; }
+.dashboard-plan-progress { color: #3f4c5a; font-size: .75rem; }
+.dashboard-plan-source { font-size: .8rem; color: var(--dashboard-navy); text-underline-offset: 2px; }
+.dashboard-plan-barriers { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.dashboard-plan-barriers li {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--dashboard-sand);
+}
+.dashboard-plan-barriers li[data-status="not_met"] { box-shadow: inset 3px 0 0 #a4632c; }
+html[dir=rtl] .dashboard-plan-barriers li[data-status="not_met"] { box-shadow: inset -3px 0 0 #a4632c; }
+.dashboard-plan-barrier-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.dashboard-plan-barriers blockquote {
+  margin: 0;
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid #cfc4b7;
+  font-size: .82rem;
+  line-height: 1.55;
+}
+.dashboard-plan-action { margin: 0; font-size: .85rem; line-height: 1.55; }
+.dashboard-plan-evidence { margin: 0; font-size: .78rem; color: #52606d; line-height: 1.5; }
+.dashboard-plan-step { display: flex; align-items: center; gap: 8px; min-block-size: 40px; font-size: .8rem; cursor: pointer; }
+.dashboard-plan-step input { inline-size: 18px; block-size: 18px; margin: 0; flex: 0 0 auto; }
+.dashboard-plan-barriers li[data-done="true"] .dashboard-plan-action { color: #52606d; text-decoration: line-through; text-decoration-thickness: 1px; }
+.dashboard-plan-delta { padding: 8px 10px; border-radius: 8px; background: #eef3ea; font-size: .8rem; }
+.dashboard-plan-delta.warn { background: #f7e6d8; color: #5c3413; }
+.dashboard-plan-delta p { margin: 0 0 4px; font-weight: 600; }
+.dashboard-plan-delta ul { margin: 0; padding-inline-start: 18px; }
+.dashboard-plan-footer { display: flex; justify-content: flex-end; }
+.dashboard-plan-remove {
+  min-block-size: 40px;
+  padding: 6px 12px;
+  border: 1px solid #8a2b2b;
+  border-radius: 8px;
+  background: transparent;
+  color: #8a2b2b;
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+}
+.dashboard-plan-remove:hover { background: #fbeaea; color: #7a2020; }
+.dashboard-plan-status { min-block-size: 1.2em; margin: 0; font-size: .8rem; color: #52606d; }
+.dashboard-plan-device { margin-block: 8px 0; font-size: .75rem; }
