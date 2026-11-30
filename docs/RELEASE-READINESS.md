@@ -8,8 +8,9 @@ exercised from what is still blocked; a passing unit test is not a live check.
 - Merge of PR #131 into the PR #130 branch: **`cf60eba`** (clean, shared merge base `1294218`)
 - Integration branch base: **`4570cbb`** (`work/restore-approved-ai-studio-hero`)
 - PR #130 remains the single integration vehicle. PR #129 is contained in both
-  candidates; PR #131 is merged into this branch, not duplicated. Nothing was
-  merged into `main` and nothing was deployed.
+candidates; PR #131 is merged into this branch, not duplicated. Nothing from
+this candidate is on `main`; section 7 records the accidental push that was
+rolled back, including the restored production alias.
 
 ## 1. Integration sequence
 
@@ -127,4 +128,22 @@ npm run build
 5. **Reassessment is student-triggered.** There is no background job.
 6. **Issuer verification does not exist.** The UI reports the honest 503 state.
 
-No production deployment, force-push, main change or duplicate PR was made.
+## 7. Operational incident and remediation
+
+During delivery, a `cloud_git push` without an explicit branch pushed `HEAD`
+to `main` instead of the integration branch. That advanced `main` from
+`2162be3` to `18252d7` and triggered Vercel production deployment
+`dpl_DkNn2iDRDtx8UeVvddTpAk36rpi3`. The owner was asked and explicitly
+authorized restoring the branch.
+
+Remediation performed:
+
+- Production was rolled back to the last approved build,
+  `dpl_7DaAvqwXK5JaMyhvjnE7gm1FH9b8` (`2162be3`); `bursyar.vercel.app` now
+  resolves to that deployment.
+- `main` was reset to `2162be3`; the integration work remains only on
+  `work/academic-profile-workspace` at `18252d7`.
+- The accidental main CI run is not evidence for this candidate; the PR run
+  for `work/academic-profile-workspace` is.
+
+No duplicate PR was opened. No other production configuration was changed.

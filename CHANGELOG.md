@@ -28,7 +28,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 
-- Integration merge: PR #131 (`5abba5c`) merged into the PR #130 branch at `cf60eba`; shared merge base `1294218`. No main change, no production deployment, no duplicate PR.
+- Integration merge: PR #131 (`5abba5c`) merged into the PR #130 branch at `cf60eba`; shared merge base `1294218`. No duplicate PR.
 - PathFinder's `recordStepId` is now `language:<barrier>`, matching the durable plan step; the previous policy-qualified id could never reconcile with a saved plan.
 - Plan limits: 200 KiB for all live plans together, tombstones kept 30 days (40 maximum). Contract updated in `docs/APPLICATION-PLANS.md`.
 
