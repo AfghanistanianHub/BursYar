@@ -43,8 +43,12 @@ function evaluate(r,profile,depth=0){
   return v.includes(r.document)?'met':'unknown';
  }
  if(r.type==='deadline'){
-  const v=usableProfileFact(profile,'applicationSubmitted')?.value;
-  return date(v)&&date(r.deadline)?Date.parse(v)<=Date.parse(r.deadline)?'met':'not_met':'unknown';
+  const submission=usableProfileFact(profile,'applicationSubmitted');
+  if(r.submissionProgrammeId&&submission?.programmeId!==r.submissionProgrammeId)return 'unknown';
+  if(!date(submission?.value)||!date(r.deadline))return 'unknown';
+  const submittedAt=Date.parse(submission.value),deadlineAt=Date.parse(r.deadline);
+  if(r.deadlinePrecision==='minute'&&submittedAt>=deadlineAt&&submittedAt<deadlineAt+60000)return 'unknown';
+  return submittedAt<=deadlineAt?'met':'not_met';
  }
  if(r.type==='funding_condition'&&r.field==='fullTimeEnrollment'&&typeof r.expected==='boolean')return bool(usableProfileFact(profile,r.field)?.value,r.expected);
  if(r.type==='documented_exemption'&&r.field==='languageExemption'&&r.expected===true)return bool(usableProfileFact(profile,r.field)?.value,true);

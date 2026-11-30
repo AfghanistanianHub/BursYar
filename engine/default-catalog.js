@@ -24,6 +24,6 @@ export const ethEsop2027 = {
  sourceDigest:createHash('sha256').update(esopSourceText).digest('hex'),
  coverageComplete:false,
  review:{status:'approved',sourceVerification:'official_source_reviewed',reviewer:'engineering_source_check_not_admissions',reviewedAt:'2026-11-29',expiresAt:'2026-11-30T10:59:00Z'},
- rules:[{id:'esop-submission-2027',type:'deadline',deadline:'2026-11-30T10:59:00Z',sourceExcerpt:esopDeadline}],
+ rules:[{id:'esop-submission-2027',type:'deadline',submissionProgrammeId:'eth-zurich-esop-2027',deadlinePrecision:'minute',deadline:'2026-11-30T10:59:00Z',sourceExcerpt:esopDeadline}],
 };
 defaultCatalog.push(ethEsop2027);

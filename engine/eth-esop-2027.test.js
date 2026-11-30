@@ -16,11 +16,16 @@ test('ETH autumn 2027 review expires at the advertised application cutoff',()=>{
 });
 
 test('the published ETH cutoff supports a late decision but early submission alone leaves overall eligibility unknown',()=>{
- const evaluate=value=>evaluateReviewedScholarship(ethEsop2027,{applicationSubmitted:{origin:'user_declared',value}});
+ const evaluate=value=>evaluateReviewedScholarship(ethEsop2027,{applicationSubmitted:{origin:'user_declared',programmeId:id,value}});
  const early=evaluate('2026-11-30T10:58:00Z');
  assert.equal(early.results[0].status,'met');
  assert.equal(early.summary,'unknown');
  assert.equal(early.results[0].source.url,ethEsop2027.sourceUrl);
  assert.equal(evaluate('2026-11-30T11:00:00Z').summary,'not_met');
+ assert.equal(evaluate('2026-11-30T10:59:30Z').summary,'unknown');
  assert.equal(evaluateReviewedScholarship(ethEsop2027,{}).summary,'unknown');
+ for(const programmeId of [undefined,'another-programme']){
+  const applicationSubmitted={origin:'user_declared',programmeId,value:'2026-11-30T11:00:00Z'};
+  assert.equal(evaluateReviewedScholarship(ethEsop2027,{applicationSubmitted}).summary,'unknown');
+ }
 });
