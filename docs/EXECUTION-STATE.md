@@ -37,6 +37,38 @@ created: `211801c` (the first published commit of the recovered history).
 Recorded with the commands actually run on this branch; a check that was not run is
 not listed as passing.
 
+### 2026-11-30 — integrated release candidate (#130 + #131)
+
+Branch `work/academic-profile-workspace`, HEAD `5e0f984`. The intelligence
+workstream (#131, `5abba5c`) was merged into the student-workspace branch at
+`cf60eba` with `1294218` as the three-way base; no file conflicted. The full
+evidence matrix and the live blockers are in `docs/RELEASE-READINESS.md`.
+
+| Check | Result |
+| --- | --- |
+| `npm test` | 811/811, research gate 12 rows / 0 overdue |
+| `npm run test:evaluation` | 60/60 offline fixtures |
+| `npm run test:intelligence` | 19/19 |
+| `npm run test:acceptance` | 36 focused tests + seven persona API journeys |
+| `npm run test:personas` | seven personas, `{"ok":true}` |
+| `npm run test:personas:browser` | 27 screenshots, 0 axe violations, 0 overflow in 18 cells, policy switch to Oxford |
+| `node verification/dashboard-browser.mjs` | pass, including Dari at 390px |
+| `npm run build` | exit 0 |
+| GitHub Actions | not yet run for `cf60eba`/`5e0f984`; last green run `23486fa` |
+
+Merged-contract fixes: the language route now dispatches across UBC, Oxford and
+ETH by an allowlisted policy id; the new credential types, classifications,
+evidence fields and guidance codes are localized; PathFinder record ids match
+the durable plan ids; the request validator accepts only a bounded query; a
+reused plan request id can no longer replay a different payload or report a
+live plan as deleted.
+
+Live probe this batch: the API host still does not answer (curl 000); Vercel
+reports a ready preview build for `23486fa` but enforces SSO on all deployments,
+so `/` and `/health` return 302. Production serves an older `main` commit
+(`2162be3`). No live Supabase write, OAuth round trip or deployed-backend check
+was performed.
+
 ### 2026-11-30 — integrated persona batch
 
 Branch `work/academic-profile-workspace` (PR #130), integrated with

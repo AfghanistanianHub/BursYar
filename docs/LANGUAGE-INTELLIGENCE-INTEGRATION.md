@@ -53,3 +53,32 @@ matrix (git-ignored).
 Limits: a test result is still a user-declared fact until the review flow
 accepts it; no score conversion or institutional exemption is computed; live
 issuer or admissions verification does not exist.
+
+## Merged release candidate (2026-11-30)
+
+The intelligence workstream's Oxford and ETH policies are now reachable through
+the same reviewed server path. `GET /api/language?policy=<id>` accepts only the
+allowlisted ids `ubc-undergraduate`, `oxford-graduate` and `eth-zurich-master`;
+an unknown id is a 400, not a silent fallback. `languageProfile` dispatches to
+`evaluateLanguagePolicy` and `languageGuidanceFor`, and returns the policy view
+plus the list of reviewed policies. UBC remains the default. No cycle or review
+date is invented for Oxford or ETH: those policies return `cycle: null`, and the
+panel renders a short reviewed-source sentence instead of a dated note.
+
+The panel adds a policy selector and shows the reviewed source even when no
+certificate is recorded. It also displays issuer-recorded `languageWaiver`,
+`graduateOffer` and `languageOfInstruction` facts when present; only an
+`issuer_verified` fact can change a verdict, so a self-declared waiver or offer
+still fails closed. `tests/integration-contracts.test.js` proves both the
+dispatch and the fail-closed behaviour.
+
+The merged guidance vocabulary is localized in en/fa/ps: the new qualification
+action codes, evidence keys and reassessment triggers, and the Oxford/ETH
+barriers. Unknown barriers use a localized generic sentence rather than the
+engine's English prose. `schools`-style raw codes are no longer printed.
+
+One shared id changed deliberately: PathFinder emits
+`language:<barrier>` as `recordStepId`, matching `guidanceSteps` in
+`src/assessment-plan.js`. The earlier `language:<policy>:<barrier>` id could
+never reconcile with a saved plan step. `verification/intelligence-v3.test.mjs`
+asserts the shared id.
