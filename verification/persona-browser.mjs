@@ -21,6 +21,8 @@ import {createPlanRecord} from '../src/plan-record.js';
 
 const OUT = 'verification/artifacts/personas';
 const SCHOLARSHIP = 'ubc-international-scholars-2027';
+// The panel localizes the server's classification code; it never invents one.
+const CLASS_LABELS = {technical_vocational: 'Technical and vocational', university_first_degree: 'University first degree', university_postgraduate_degree: 'University postgraduate degree'};
 mkdirSync(OUT, {recursive: true});
 
 const server = await createServer({server: {host: '127.0.0.1', port: 0}});
@@ -163,7 +165,7 @@ try {
   await expect(dashboard.getByRole('heading', {name: 'Documents & profile', exact: true})).toBeVisible();
   const record = dashboard.locator('.academic-profile');
   await expect(record.getByRole('heading', {name: 'Academic record', exact: true})).toBeVisible();
-  await expect(record.getByText(persona.classification, {exact: false}).first()).toBeVisible();
+  await expect(record.getByText(CLASS_LABELS[persona.classification] ?? persona.classification, {exact: false}).first()).toBeVisible();
   await expect(record.locator('.academic-fact .academic-badge[data-state=missing]')).toHaveCount(persona.missing);
   const guidance = record.locator('.academic-guidance-list li');
   await expect(guidance.first()).toBeVisible();
@@ -216,11 +218,18 @@ async function openPlans(locale, width, tag) {
  await expect(plan.locator('.dashboard-plan-guidance li').first()).toBeVisible({timeout: 20000});
  // A source link in a barrier header must never paint over the quoted excerpt.
  assert.deepEqual(await page.evaluate(() => {
-  const link = document.querySelector('#dashboard-plan .dashboard-plan-barriers li .dashboard-plan-source');
-  const quote = link?.closest('li')?.querySelector('blockquote');
-  if (!link || !quote) return [];
-  const a = link.getBoundingClientRect(), b = quote.getBoundingClientRect();
-  return a.bottom > b.top + 1 && a.top < b.bottom - 1 && a.right > b.left + 1 && a.left < b.right - 1 ? ['source link overlaps excerpt'] : [];
+  const problems = [];
+  for (const link of document.querySelectorAll('#dashboard-plan .dashboard-plan-barriers li .dashboard-plan-source')) {
+   const item = link.closest('li');
+   const quote = item?.querySelector('blockquote');
+   const a = link.getBoundingClientRect(), b = item.getBoundingClientRect();
+   if (a.bottom > b.bottom + 1 || a.top < b.top - 1 || a.right > b.right + 1 || a.left < b.left - 1) problems.push('source link leaves its step');
+   if (quote) {
+    const q = quote.getBoundingClientRect();
+    if (a.bottom > q.top + 1 && a.top < q.bottom - 1 && a.right > q.left + 1 && a.left < q.right - 1) problems.push('source link overlaps excerpt');
+   }
+  }
+  return problems;
  }), [], tag + ' barrier layout');
  await page.screenshot({path: join(OUT, tag + '.png'), fullPage: true});
 }

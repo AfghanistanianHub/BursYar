@@ -97,6 +97,8 @@ export const dashboardCopy = {
   planConflictField: ['preparation steps', 'status', 'status date', 'deadline', 'notes', 'assessment', 'deletion'],
   planGuidanceTitle: 'Qualification and language actions',
   planGuidanceNote: 'Saved from the reviewed qualification and language guidance. A tick records that you have the evidence; it is not an institutional decision.',
+  planGuidanceLanguageNeed: 'one official result from a single sitting, or written confirmation of another accepted route',
+  planGuidanceLanguageReassess: 'a usable result or a written institutional decision is available',
   planGuidanceEvidenceLabel: 'Evidence to obtain:',
   planGuidanceReassessLabel: 'Reassess:',
   planGuidanceLabels: {
@@ -106,7 +108,13 @@ export const dashboardCopy = {
    ask_about_partial_study: 'Ask how partial study is treated',
    ask_about_vocational_progression: 'Ask about vocational progression',
    check_professional_recognition: 'Check professional recognition',
-   request_institution_specific_recognition: 'Request institution-specific recognition'
+   request_institution_specific_recognition: 'Request institution-specific recognition',
+   language_certificate_missing: 'Add an accepted English result',
+   language_test_thresholds_not_met: 'Ask which English route applies',
+   language_certificate_outside_cycle: 'Check the test date against the cycle',
+   language_certificate_invalid: 'Check the recorded scores and date',
+   language_evidence_unresolved: 'Resolve the conflicting language evidence',
+   language_policy_review_required: 'Wait for the policy recheck',
   },
   planGuidanceEvidence: {
    original_records_and_issuer_confirmation: 'original records and issuer confirmation',
@@ -222,6 +230,8 @@ export const dashboardCopy = {
   planConflictField: ['قدم‌های آماده‌سازی', 'وضعیت', 'تاریخ وضعیت', 'مهلت', 'یادداشت‌ها', 'ارزیابی', 'حذف'],
   planGuidanceTitle: 'اقدام‌های مدرک و زبان',
   planGuidanceNote: 'از راهنمای بازبینی‌شدهٔ مدرک و زبان ذخیره شده است. تیک یعنی سند را دارید؛ تصمیم مؤسسه نیست.',
+  planGuidanceLanguageNeed: 'یک نتیجهٔ رسمی از یک نوبت آزمون، یا تأیید کتبی یک مسیر پذیرفته‌شدهٔ دیگر',
+  planGuidanceLanguageReassess: 'نتیجهٔ قابل استفاده یا تصمیم کتبی مؤسسه در دسترس است',
   planGuidanceEvidenceLabel: 'سندی که باید تهیه شود:',
   planGuidanceReassessLabel: 'بازبینی:',
   planGuidanceLabels: {
@@ -231,7 +241,13 @@ export const dashboardCopy = {
    ask_about_partial_study: 'بپرسید تحصیل ناتمام چگونه بررسی می‌شود',
    ask_about_vocational_progression: 'دربارهٔ ادامهٔ تحصیل حرفه‌ای بپرسید',
    check_professional_recognition: 'شناخت حرفه‌ای را بررسی کنید',
-   request_institution_specific_recognition: 'شناخت مخصوص همان مؤسسه را درخواست کنید'
+   request_institution_specific_recognition: 'شناخت مخصوص همان مؤسسه را درخواست کنید',
+   language_certificate_missing: 'یک نتیجهٔ انگلیسی پذیرفته‌شده بیفزایید',
+   language_test_thresholds_not_met: 'بپرسید کدام مسیر انگلیسی پذیرفته می‌شود',
+   language_certificate_outside_cycle: 'تاریخ آزمون را با دورهٔ پذیرش بسنجید',
+   language_certificate_invalid: 'نمره‌ها و تاریخ ثبت‌شده را بررسی کنید',
+   language_evidence_unresolved: 'شواهد زبانی متعارض را روشن کنید',
+   language_policy_review_required: 'منتظر بازبینی سیاست بمانید'
   },
   planGuidanceEvidence: {
    original_records_and_issuer_confirmation: 'سوابق اصلی و تأیید صادرکننده',
@@ -347,6 +363,8 @@ export const dashboardCopy = {
   planConflictField: ['چمتوالي ګامونه', 'دریځ', 'د دریځ نېټه', 'پای نېټه', 'یادښتونه', 'ارزونه', 'لرې کول'],
   planGuidanceTitle: 'د سند او ژبې ګامونه',
   planGuidanceNote: 'د سند او ژبې د بیاکتل شوي لارښود څخه ساتل شوی. تیک یې دا مانا لري چې سند مو ترلاسه کړی؛ د ادارې پرېکړه نه ده.',
+  planGuidanceLanguageNeed: 'یوه رسمي پایله له یوې ناستې، یا د بل منل شوي مسیر لیکلی تایید',
+  planGuidanceLanguageReassess: 'د کار وړ پایله یا د ادارې لیکلې پرېکړه شته',
   planGuidanceEvidenceLabel: 'هغه سند چې باید ترلاسه شي:',
   planGuidanceReassessLabel: 'بیا ارزونه:',
   planGuidanceLabels: {
@@ -356,7 +374,13 @@ export const dashboardCopy = {
    ask_about_partial_study: 'وپوښتئ چې نیمګړې زده‌کړې څنګه ارزول کیږي',
    ask_about_vocational_progression: 'د مسلکي زده‌کړې د دوام په اړه وپوښتئ',
    check_professional_recognition: 'مسلکي پېژندنه وګورئ',
-   request_institution_specific_recognition: 'د همدې ادارې ځانګړې پېژندنه وغواړئ'
+   request_institution_specific_recognition: 'د همدې ادارې ځانګړې پېژندنه وغواړئ',
+   language_certificate_missing: 'یوه منل شوې انګلیسي پایله ورزیاته کړئ',
+   language_test_thresholds_not_met: 'وپوښتئ کومه انګلیسي لاره منل کیږي',
+   language_certificate_outside_cycle: 'د ازموینې نېټه له دورې سره وګورئ',
+   language_certificate_invalid: 'ثبت شوې نمرې او نېټه وګورئ',
+   language_evidence_unresolved: 'متضادې ژبې شواهد روښانه کړئ',
+   language_policy_review_required: 'د تګلارې بیاکتنې ته انتظار وکړئ'
   },
   planGuidanceEvidence: {
    original_records_and_issuer_confirmation: 'اصلي سوابق او د صادرونکي تایید',

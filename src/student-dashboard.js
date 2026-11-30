@@ -537,16 +537,21 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
      text.textContent = t.planGuidanceLabels[step.actionCode] ?? step.actionCode.replace(/_/g, ' ');
      label.append(box, text);
      item.append(label);
+     // A language step's evidence and trigger are the engine's English prose;
+     // the plan card shows the localized equivalent instead of that sentence.
+     const languageStep = step.kind === 'language';
      if (step.requiredEvidence) {
       const need = document.createElement('p');
       need.className = 'dashboard-plan-guidance-need';
-      need.textContent = `${t.planGuidanceEvidenceLabel} ${t.planGuidanceEvidence[step.requiredEvidence] ?? step.requiredEvidence}`;
+      const evidence = languageStep ? t.planGuidanceLanguageNeed : (t.planGuidanceEvidence[step.requiredEvidence] ?? step.requiredEvidence);
+      need.textContent = `${t.planGuidanceEvidenceLabel} ${evidence}`;
       item.append(need);
      }
      if (step.reassessWhen) {
       const when = document.createElement('p');
       when.className = 'dashboard-plan-field-note';
-      when.textContent = `${t.planGuidanceReassessLabel} ${t.planGuidanceReassess[step.reassessWhen] ?? step.reassessWhen}`;
+      const trigger = languageStep ? t.planGuidanceLanguageReassess : (t.planGuidanceReassess[step.reassessWhen] ?? step.reassessWhen);
+      when.textContent = `${t.planGuidanceReassessLabel} ${trigger}`;
       item.append(when);
      }
      if (step.sourceUrl) {

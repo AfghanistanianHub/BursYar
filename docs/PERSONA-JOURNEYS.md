@@ -85,8 +85,11 @@ a result outside the cycle, a below-threshold section and a disputed record each
 produce their own barrier, evidence request and reassessment trigger.
 
 The panel's action, evidence, reassessment and alternative-route text is
-localized for English, Dari and Pashto. Only an unknown barrier code falls back to
-the engine's reviewed English sentence.
+localized for English, Dari and Pashto, and the saved-plan card localizes the
+language step's evidence and trigger the same way. Only an unknown barrier code
+falls back to the engine's reviewed English sentence. The academic record also
+localizes the server's classification code (`technical_vocational` and the
+degree levels) for display; it never derives or renames the classification.
 
 ## Plan steps
 

@@ -35,7 +35,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Removing the last plan left no visible sync control to push the deletion; the tombstone is now sent immediately.
 - The language panel's section score fields were created as `<select>` elements and then assigned `type = 'number'`; the browser throws on that assignment, so the whole panel fell back to its error state. They are number fields now, found by the first rendered persona pass.
 - Long reviewed identifiers and document field names widened the page at 320px in English; the reviewed panels now wrap them instead of expanding the layout.
-- The language guidance sentence and alternative-route tokens were English and machine-formatted inside the Dari and Pashto panels; known barriers and routes now render from localized copy.
+- The language guidance sentence and alternative-route tokens were English and machine-formatted inside the Dari and Pashto panels; known barriers and routes now render from localized copy. The saved-plan card does the same for the language step's evidence and reassessment text, and the academic record localizes the server's classification code instead of printing it raw.
 
 ## [1.0.0] - 2026-11-21
 

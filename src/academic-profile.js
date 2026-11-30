@@ -101,6 +101,12 @@ const isYear = value => Number.isInteger(value) && value >= 1200 && value <= 220
 
 // A pure projection of the server interpretation. It never adds a conversion,
 // an equivalency or a deadline; anything the server did not state is null.
+const CLASSIFICATIONS = {
+ en: {technical_vocational: 'Technical and vocational', university_first_degree: 'University first degree', university_postgraduate_degree: 'University postgraduate degree', first_professional_degree: 'First professional degree', interrupted: 'Interrupted university study', unknown: 'Not known'},
+ fa: {technical_vocational: 'فنی و حرفه‌ای', university_first_degree: 'لیسانس (دورهٔ اول دانشگاه)', university_postgraduate_degree: 'دورهٔ تحصیلات تکمیلی', first_professional_degree: 'دورهٔ اول حرفه‌ای', interrupted: 'تحصیل دانشگاهی نیمه‌تمام', unknown: 'نامعلوم'},
+ ps: {technical_vocational: 'تخنیکي او مسلکي', university_first_degree: 'د لومړي دورې پوهنتوني سند', university_postgraduate_degree: 'د لوړو زده‌کړو سند', first_professional_degree: 'لومړنی مسلکي سند', interrupted: 'نیمګړې پوهنتوني زده‌کړې', unknown: 'نامعلوم'}
+};
+
 export function academicProfileModel({profile = {}, qualification = null, actions = []} = {}) {
  const fact = key => (profile && typeof profile === 'object' ? profile[key] ?? null : null);
  const value = key => fact(key)?.value ?? null;
@@ -182,7 +188,9 @@ export function mountAcademicProfile(root, language = 'en') {
    if (source) { const link = el('a', dd, t.source); link.href = source; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.className = 'academic-source'; }
    return row;
   };
-  if (model.classification) factRow(t.classification, model.classification);
+  // The server classifies; the browser only localizes the label and never
+  // derives a classification or an equivalency from the code.
+  if (model.classification) factRow(t.classification, CLASSIFICATIONS[language]?.[model.classification] ?? model.classification);
   if (model.institution) factRow(t.institution, model.institution);
   if (model.programme) factRow(t.programme, model.programme);
   factRow(t.attendance, `${formatYear(model.attendance.started)} → ${formatYear(model.attendance.ended)}`,
