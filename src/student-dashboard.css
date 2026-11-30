@@ -513,3 +513,51 @@ html[dir=rtl] .dashboard-plan-barriers li[data-status="not_met"] { box-shadow: i
 .dashboard-plan-remove:hover { background: #fbeaea; color: #7a2020; }
 .dashboard-plan-status { min-block-size: 1.2em; margin: 0; font-size: .8rem; color: #52606d; }
 .dashboard-plan-device { margin-block: 8px 0; font-size: .75rem; }
+.dashboard-plan-sync {
+ margin: 0; padding: 3px 9px; border-radius: 999px; font-size: .72rem;
+ background: #efe9dd; color: #5c4a2c; border: 1px solid #dccfae;
+}
+.dashboard-plan-sync[data-state="synced"] { background: #dbe6d1; color: #263e29; border-color: #b9cda9; }
+.dashboard-plan-sync[data-state="offline"],
+.dashboard-plan-sync[data-state="partial"] { background: #f7e6d8; color: #5c3413; border-color: #e2c3a4; }
+.dashboard-plan-manage { display: grid; gap: 14px; margin-block-start: 4px; }
+.dashboard-plan-field { display: grid; gap: 6px; margin: 0; font-size: .85rem; }
+.dashboard-plan-field > label,
+.dashboard-plan-field-title { margin: 0; font-weight: 600; font-size: .8rem; color: #3f4c5a; }
+.dashboard-plan-field-note { font-size: .72rem; color: #60707f; line-height: 1.5; }
+.dashboard-plan-field-error { margin: 0; font-size: .75rem; color: #7a2020; }
+.dashboard-plan-manage select,
+.dashboard-plan-manage input,
+.dashboard-plan-manage textarea {
+ min-block-size: 40px; padding: 8px 10px; font: inherit; font-size: 16px;
+ border: 1px solid #cfc6b6; border-radius: 8px; background: #fffdf9; color: inherit;
+ max-inline-size: 100%;
+}
+.dashboard-plan-manage textarea { min-block-size: 64px; resize: vertical; }
+.dashboard-plan-deadline-value { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0; font-size: .85rem; }
+.dashboard-plan-deadline-value time { font-variant-numeric: tabular-nums; font-weight: 600; }
+.dashboard-plan-deadline-value span { font-size: .75rem; color: #60707f; }
+.dashboard-plan-deadline-form,
+.dashboard-plan-note-form { display: grid; gap: 8px; justify-items: start; }
+.dashboard-plan-deadline-form input { inline-size: min(100%, 260px); }
+.dashboard-plan-note-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.dashboard-plan-note-list li {
+ display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; background: #f6f1e7;
+}
+.dashboard-plan-note-list p { margin: 0; font-size: .82rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dashboard-plan-note-remove {
+ justify-self: start; min-block-size: 32px; padding: 4px 8px; border: 0; border-radius: 6px;
+ background: transparent; color: #7a2020; font: inherit; font-size: .75rem; text-decoration: underline;
+ text-underline-offset: 2px; cursor: pointer;
+}
+.dashboard-plan-note-remove:hover { background: #fbeaea; }
+.dashboard-plan-history { font-size: .8rem; }
+.dashboard-plan-history summary { min-block-size: 40px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.dashboard-plan-history ol { margin: 6px 0 0; padding-inline-start: 18px; display: grid; gap: 4px; color: #4a5866; }
+.dashboard-plan-history time { font-variant-numeric: tabular-nums; }
+.dashboard-plan-conflict {
+ display: grid; gap: 6px; justify-items: start; padding: 10px 12px; border-radius: 8px;
+ background: #f7e6d8; border: 1px solid #e2c3a4; color: #5c3413; font-size: .8rem;
+}
+.dashboard-plan-conflict p { margin: 0; }
+html[dir=rtl] .dashboard-plan-manage { text-align: start; }

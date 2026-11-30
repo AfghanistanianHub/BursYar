@@ -10,10 +10,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - Application plan: one reviewed assessment becomes a durable, per-account record on the student dashboard. Each requirement keeps its `met` / `not_met` / `unknown` status, the quoted source line, the action it needs and the evidence that would resolve it, plus a preparation-step note the student records themselves. Rechecking re-evaluates every saved plan against the current reviewed catalog and the current private profile and reports what changed.
 - `src/assessment-plan.js` (pure plan and reassessment model), `src/plan-store.js` (device-scoped, per-account storage) and `src/account-scope.js` (one memoized identity built on `onAuthChange`).
+- **Account-synchronised application records.** Each plan is stored in the account's private owner snapshot beside the documents, with one versioned row per plan: compare-and-swap on write, request-id idempotency, tombstones for deletion, and an outbox that keeps unsent work on the device. A v1 device plan is converted once and uploaded; the old bytes are never modified. Contract and limits in `docs/APPLICATION-PLANS.md`.
+- **Application management.** A record now carries a student-set status (`preparing`, `submitted by you`, `admission confirmed by you`), a deadline copied from the reviewed source or typed by the student (never estimated), notes, an append-only history and the previous-evaluation delta. Deadlines order the application list; passed and soon dates are flagged without claiming an opportunity closed.
+- Plans are included in `GET /api/export` and removed by `DELETE /api/erase`; `/api/me` reports `capabilities.plans`, `/health` reports `planStorage`.
+- `tests/plan-record.test.js`, `tests/plan-sync.test.js`, `tests/plans-api.test.js`; the browser journey now runs a second browser context against the same account and checks deadline, status, notes, step merge and deletion propagation.
 
 ### Fixed
 
 - A doctorate profile no longer loses every research lead to the catalog's `phd` spelling: leads now compare canonical degree levels.
+- The plan validator rejected preparation step ids containing the `requirement:action` separator; the browser journey caught it and the grammar is now shared end to end.
+- Pulling a deletion tombstone changed the local plans but did not count as a change, leaving a removed plan visible until reload.
+- Removing the last plan left no visible sync control to push the deletion; the tombstone is now sent immediately.
 
 ## [1.0.0] - 2026-11-21
 
