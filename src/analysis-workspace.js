@@ -87,7 +87,18 @@ export function mountAnalysisWorkspace(root,language='en'){
  });
  const flow=el('div',null,'aw-flow',shell);
  flow.dataset.selected=state.selected;
- const rerender=()=>mountAnalysisWorkspace(root,language);
+ // Rebuilding the demo must not send keyboard users back to the document body.
+ const rerender=()=>{
+  const active=document.activeElement;
+  const controls=Array.from(root.querySelectorAll('button, [role="button"][tabindex="0"]'));
+  const index=controls.indexOf(active);
+  const key=active?.dataset.focusKey;
+  mountAnalysisWorkspace(root,language);
+  if(index<0)return;
+  const fresh=Array.from(root.querySelectorAll('button, [role="button"][tabindex="0"]'));
+  const target=key?fresh.find(node=>node.dataset.focusKey===key):fresh[index];
+  target?.focus({preventScroll:true});
+ };
  // Stage 1: source.
  const s1=el('article',null,'aw-stage',flow);s1.dataset.stage='source';
  el('h3',t.sourceTitle,'aw-stage-title',s1);
@@ -104,7 +115,7 @@ export function mountAnalysisWorkspace(root,language='en'){
  SOURCE_SENTENCES.forEach((sentence,i)=>{
   const rule=RULES.find(r=>r.sentence===i);
   if(rule){
-   const m=el('mark',sentence,null,excerpt);m.dataset.req=rule.id;
+   const m=el('mark',sentence,null,excerpt);m.dataset.req=rule.id;m.dataset.focusKey='source:'+rule.id;
    m.tabIndex=0;m.setAttribute('role','button');
    const pick=()=>{state.selected=rule.id;rerender();};
    m.addEventListener('click',pick);
@@ -118,7 +129,7 @@ export function mountAnalysisWorkspace(root,language='en'){
  const reqList=el('div',null,'aw-reqs',s2);reqList.setAttribute('role','group');
  for(const r of assessment.results){
   const b=el('button',null,'aw-req',reqList);
-  b.dataset.req=r.requirementId;b.dataset.status=r.status;
+  b.dataset.req=r.requirementId;b.dataset.status=r.status;b.dataset.focusKey='requirement:'+r.requirementId;
   b.setAttribute('aria-pressed',String(state.selected===r.requirementId));
   el('span',names[r.requirementId]??r.requirementId,'aw-req-name',b);
   el('span',t.words[r.status],'aw-chip',b);
@@ -138,9 +149,11 @@ export function mountAnalysisWorkspace(root,language='en'){
    el('p',claim.text,'aw-claim-text',line).dir='auto';
    const row=el('div',null,'aw-claim-actions',line);
    const confirm=el('button',t.confirm,'aw-mini',row);
+   confirm.dataset.focusKey='confirm:'+claim.id;
    confirm.setAttribute('aria-pressed',String(!flagged));
    confirm.addEventListener('click',()=>{delete state.reviews[claim.id];rerender();});
    const flag=el('button',t.flag,'aw-mini aw-flag',row);
+   flag.dataset.focusKey='flag:'+claim.id;
    flag.setAttribute('aria-pressed',String(flagged));
    flag.addEventListener('click',()=>{state.reviews[claim.id]='flagged';rerender();});
    el('p',flagged?t.flagged:t.confirmedNote,'aw-claim-state',line);
@@ -184,6 +197,7 @@ export function mountAnalysisWorkspace(root,language='en'){
   if(b.evidence?.excerpt)el('blockquote',b.evidence.excerpt,'aw-next-quote',item).dir='auto';
  }
  const reset=el('button',t.reset,'aw-reset',shell);
+ reset.dataset.focusKey='reset';
  reset.addEventListener('click',()=>{state.selected='degree';state.reviews={};rerender();});
  // Async source digest (real SHA-256 of the fixture text).
  if(!state.digest&&window.crypto?.subtle){
