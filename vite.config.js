@@ -21,6 +21,10 @@ const commit=buildCommit();
 
 export default defineConfig({
  server:{proxy:{'/api':{target:'http://127.0.0.1:8080',changeOrigin:false}}},
+ // The commit is also compiled into the client bundle, so a served JavaScript
+ // file can be tied to a revision without trusting Vercel metadata or the HTML
+ // stamp alone. scripts/verify-deployment.mjs asserts both.
+ define:{__BURS_BUILD__:JSON.stringify(commit)},
  plugins:[{
   name:'bursyar-build-stamp',
   transformIndexHtml(html){return html.replace('</head>',`<meta name="bursyar-build" content="${commit}"/></head>`);}
