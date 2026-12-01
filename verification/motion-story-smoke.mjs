@@ -41,6 +41,15 @@ try {
         await page.locator('.by-story-visual').scrollIntoViewIfNeeded();
         await page.waitForTimeout(150);
         assert(await page.locator('.by-story-outcome, .by-discovery-marker-copy, .editorial-opportunity-num, .pathfinder-index').evaluateAll(nodes=>nodes.every(n=>n.style.opacity===''&&n.style.transform==='')),'Reduced motion must leave no inline opacity');
+        const demo=page.locator('#guided-demo');
+        if(!(await demo.evaluate(node=>node.open)))await demo.locator('summary').click();
+        const requirement=page.locator('#analysis-workspace .aw-req').nth(1);
+        await requirement.waitFor();
+        await requirement.focus();
+        const focusKey=await requirement.getAttribute('data-focus-key');
+        await requirement.press('Enter');
+        assert.equal(await page.evaluate(()=>document.activeElement?.dataset.focusKey),focusKey,'Evidence rerender lost keyboard focus');
+        assert.equal(await page.locator('#analysis-workspace .aw-flow').getAttribute('data-selected'),'english');
         const next=language==='en'?'fa':'en';
         await page.locator('#language').selectOption(next);
         await page.waitForTimeout(400);
