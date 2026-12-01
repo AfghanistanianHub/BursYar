@@ -21,6 +21,8 @@ try {
         const errors=[];
         page.on('pageerror',e=>errors.push(e.message));
         await page.goto(url);
+        await page.locator('.by-story-visual').waitFor();
+        await page.waitForFunction(()=>performance.getEntriesByType('resource').some(entry=>/motion-story[^/]*\.js(?:\?|$)/.test(entry.name)));
         const scenes=page.locator('.by-story-visual, .by-discovery-art, .editorial-opportunity, .pathfinder-timeline > li');
         for(const selector of ['.by-story-visual','.by-discovery-art','.editorial-opportunity','.pathfinder-timeline > li']){
           assert(await page.locator(selector).count()>0,'Missing section: '+selector);
@@ -29,8 +31,8 @@ try {
           await scene.scrollIntoViewIfNeeded();
           await page.waitForTimeout(900);
           assert(await scene.isVisible());
-          const values=await scene.locator('.by-story-outcome, .by-discovery-marker-copy, .editorial-opportunity-num, .pathfinder-index').evaluateAll(nodes=>nodes.map(n=>n.style.opacity));
-          assert(values.length>0&&values.every(v=>v===''||Number(v)>=0.99),'Story content must return to full opacity');
+          const values=await scene.locator('.by-story-outcome, .by-discovery-marker-copy, .editorial-opportunity-num, .pathfinder-index').evaluateAll(nodes=>nodes.map(n=>({opacity:n.style.opacity,transform:n.style.transform})));
+          assert(values.length>0&&values.every(v=>v.opacity===''&&v.transform===''),'Story content must restore its original CSS state');
         }
         assert.equal(await page.locator('html').getAttribute('dir'),language==='en'?'ltr':'rtl');
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow');
@@ -38,7 +40,7 @@ try {
         await page.evaluate(()=>scrollTo(0,0));
         await page.locator('.by-story-visual').scrollIntoViewIfNeeded();
         await page.waitForTimeout(150);
-        assert(await page.locator('.by-story-outcome, .by-discovery-marker-copy, .editorial-opportunity-num, .pathfinder-index').evaluateAll(nodes=>nodes.every(n=>n.style.opacity==='')),'Reduced motion must leave no inline opacity');
+        assert(await page.locator('.by-story-outcome, .by-discovery-marker-copy, .editorial-opportunity-num, .pathfinder-index').evaluateAll(nodes=>nodes.every(n=>n.style.opacity===''&&n.style.transform==='')),'Reduced motion must leave no inline opacity');
         const next=language==='en'?'fa':'en';
         await page.locator('#language').selectOption(next);
         await page.waitForTimeout(400);
