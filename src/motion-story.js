@@ -89,21 +89,27 @@ export function mountMotionStory(root, isPaused) {
       ['.by-story-visual', '.by-story-outcome'],
       ['.by-discovery-art', '.by-discovery-marker-copy'],
       ['.editorial-opportunity', '.editorial-opportunity-num'],
-      ['.pathfinder-timeline > li', '.pathfinder-index']
+      ['.pathfinder-timeline > li', '.pathfinder-index'],
+      ['.by-story-scene-copy', 'h2'],
+      ['.by-discovery-heading', 'h2'],
+      ['.editorial-selected-heading', 'h2'],
+      ['.pathfinder-intro', 'h2']
     ];
     for (const [sceneSelector, itemSelector] of groups) {
       for (const scene of root.querySelectorAll(sceneSelector)) {
       const items = Array.from(scene.querySelectorAll(itemSelector));
       if (!items.length) continue;
       const decorative = scene.matches('.by-story-visual, .by-discovery-art');
-      const fromOpacity = decorative ? 0.8 : 0.9;
+      // Whole-heading text reveal preserves Arabic shaping, bidi and screen-reader text.
+      const heading = itemSelector === 'h2';
+      const fromOpacity = decorative ? 0.8 : heading ? 0.96 : 0.9;
       stops.push(inView(scene, () => {
         if (blocked()) return () => {};
         items.forEach((item, index) => {
           running.get(item)?.cancel();
-          const keyframes = decorative ? {opacity: [fromOpacity, 1], transform: ['translateY(8px)', 'translateY(0px)']} : {opacity: [fromOpacity, 1]};
+          const keyframes = decorative || heading ? {opacity: [fromOpacity, 1], transform: [heading ? 'translateY(5px)' : 'translateY(8px)', 'translateY(0px)']} : {opacity: [fromOpacity, 1]};
           const animation = animate(item, keyframes, {
-            duration: decorative ? 0.58 : 0.36, delay: index * 0.11, ease: [0.22, 1, 0.36, 1]
+            duration: decorative ? 0.58 : heading ? 0.42 : 0.36, delay: index * 0.11, ease: [0.22, 1, 0.36, 1]
           });
           running.set(item, animation);
           const finish = () => {
