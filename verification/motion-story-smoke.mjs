@@ -22,7 +22,14 @@ try {
         page.on('pageerror',e=>errors.push(e.message));
         await page.goto(url);
         await page.locator('.by-story-visual').waitFor();
-        await page.waitForFunction(()=>performance.getEntriesByType('resource').some(entry=>/motion-story[^/]*\.js(?:\?|$)/.test(entry.name)));
+        await page.locator('.by-story-visual').scrollIntoViewIfNeeded();
+        const motionLoaded=()=>performance.getEntriesByType('resource').some(entry=>/motion-story[^/]*\.js(?:\?|$)/.test(entry.name));
+        if(reducedMotion==='no-preference'){
+          await page.waitForFunction(motionLoaded);
+        }else{
+          await page.waitForTimeout(250);
+          assert.equal(await page.evaluate(motionLoaded),false,'Reduced motion should avoid the optional Motion download');
+        }
         const sceneSelectors=['.by-story-visual','.by-discovery-art','.editorial-opportunity','.pathfinder-timeline > li','.by-story-scene-copy','.by-discovery-heading','.editorial-selected-heading','.pathfinder-intro'];
         const scenes=page.locator(sceneSelectors.join(', '));
         for(const selector of sceneSelectors){
