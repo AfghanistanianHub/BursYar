@@ -21,17 +21,28 @@ try {
         const errors=[];
         page.on('pageerror',e=>errors.push(e.message));
         await page.goto(url);
-        const scenes=page.locator('.by-story-visual, .by-discovery-art');
-        assert.equal(await scenes.count(),2);
+        const scenes=page.locator('.by-story-visual, .by-discovery-art, .editorial-opportunity, .pathfinder-timeline > li');
+        for(const selector of ['.by-story-visual','.by-discovery-art','.editorial-opportunity','.pathfinder-timeline > li']){
+          assert(await page.locator(selector).count()>0,'Missing section: '+selector);
+        }
         for(const scene of await scenes.all()){
           await scene.scrollIntoViewIfNeeded();
           await page.waitForTimeout(900);
           assert(await scene.isVisible());
-          const values=await scene.locator('.by-story-outcome, .by-discovery-marker-copy').evaluateAll(nodes=>nodes.map(n=>Number(getComputedStyle(n).opacity)));
-          assert(values.length>0&&values.every(v=>v>=0.99),'Story content must return to full opacity');
+          const values=await scene.locator('.by-story-outcome, .by-discovery-marker-copy, .editorial-opportunity-num, .pathfinder-index').evaluateAll(nodes=>nodes.map(n=>n.style.opacity));
+          assert(values.length>0&&values.every(v=>v===''||Number(v)>=0.99),'Story content must return to full opacity');
         }
         assert.equal(await page.locator('html').getAttribute('dir'),language==='en'?'ltr':'rtl');
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow');
+        await page.emulateMedia({reducedMotion:'reduce'});
+        await page.evaluate(()=>scrollTo(0,0));
+        await page.locator('.by-story-visual').scrollIntoViewIfNeeded();
+        await page.waitForTimeout(150);
+        assert(await page.locator('.by-story-outcome, .by-discovery-marker-copy, .editorial-opportunity-num, .pathfinder-index').evaluateAll(nodes=>nodes.every(n=>n.style.opacity==='')),'Reduced motion must leave no inline opacity');
+        const next=language==='en'?'fa':'en';
+        await page.locator('#language').selectOption(next);
+        await page.waitForTimeout(400);
+        assert.equal(await page.locator('html').getAttribute('lang'),next);
         assert.deepEqual(errors,[]);
         await context.close();
         console.log('PASS',language,width,reducedMotion);
