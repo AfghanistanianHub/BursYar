@@ -355,10 +355,43 @@ sampleResults.addEventListener('click',event=>{
 document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>{const panel=document.querySelector(el.dataset.open);if(panel)panel.open=true;if(el.dataset.open==='#eligibility-example')void ensureMount('eligibility').then(()=>{document.querySelector('#eligibility-example')?.setAttribute('open','');});}));
 cleanupReferenceHero=mountReferenceHero(app,state.language,heroMotionPaused,paused=>{heroMotionPaused=paused;});
 mountHeroDocumentDemo(document.querySelector('.hero'),state.language);
-const motionGeneration=mountGeneration;
-void import('./motion-story.js').then(({mountMotionStory})=>{
- if(motionGeneration===mountGeneration)cleanupMotionStory=mountMotionStory(app,()=>heroMotionPaused);
-}).catch(error=>recordClientError('mount_motion_story',error));
+// Motion is optional. Wait until a relevant section approaches the viewport,
+// and never request the optional module while reduced motion is enabled.
+{
+ const motionGeneration=mountGeneration;
+ const preference=matchMedia('(prefers-reduced-motion: reduce)');
+ let observer, mounted, loading=false, disposed=false, nearby=false;
+ const start=()=>{
+  if(disposed||motionGeneration!==mountGeneration||loading||mounted||preference.matches||heroMotionPaused||!nearby)return;
+  loading=true;
+  void import('./motion-story.js').then(({mountMotionStory})=>{
+   if(!disposed&&motionGeneration===mountGeneration&&!preference.matches){
+    mounted=mountMotionStory(app,()=>heroMotionPaused);
+    observer?.disconnect();
+   }
+  }).catch(error=>recordClientError('mount_motion_story',error)).finally(()=>{loading=false;});
+ };
+ const onPreference=()=>start();
+ const motionButton=app.querySelector('.by-motion');
+ preference.addEventListener('change',onPreference);
+ motionButton?.addEventListener('click',onPreference);
+ if('IntersectionObserver' in window){
+  const visible=new Set();
+  observer=new IntersectionObserver(entries=>{
+   for(const entry of entries){if(entry.isIntersecting)visible.add(entry.target);else visible.delete(entry.target);}
+   nearby=visible.size>0;
+   start();
+  },{rootMargin:'240px'});
+  for(const target of app.querySelectorAll('.by-story-scene,.editorial-selected,.by-discovery-scene,.pathfinder-dashboard,#guided-demo,#explore'))observer.observe(target);
+ }
+ cleanupMotionStory=()=>{
+  disposed=true;
+  observer?.disconnect();
+  preference.removeEventListener('change',onPreference);
+  motionButton?.removeEventListener('click',onPreference);
+  mounted?.();
+ };
+}
 mountJourney(document.querySelector('#journey-nav-mount'),state.language);
 // Rebuild the result panel after the shell is replaced by a language switch.
 // User-specific next-step text is kept verbatim, never machine-translated.
