@@ -74,11 +74,14 @@ try {
   if (width === 390 || width === 1280) {
     await motion.click();
     await expect(hero.locator('.by-arc-band')).toHaveClass(/is-paused/);
-    const tile = arc.locator('.by-tile:visible').first();
-    const position = await tile.getAttribute('transform');
-    await expect(tile).toHaveAttribute('transform', position);
+    // The documents stay anchored; the evidence dot is what moves. Pausing must
+    // freeze the dot and playing must resume it.
+    const dot = arc.locator('.by-flow-dot-left');
+    const position = await dot.getAttribute('cx');
+    await page.waitForTimeout(250);
+    await expect(dot).toHaveAttribute('cx', position);
     await motion.click();
-    await expect.poll(() => tile.getAttribute('transform')).not.toBe(position);
+    await expect.poll(() => dot.getAttribute('cx')).not.toBe(position);
     await page.emulateMedia({reducedMotion:'reduce'});
     await expect(motion).toBeHidden();
     await expect(hero.locator('.by-arc-band')).toHaveClass(/is-paused/);

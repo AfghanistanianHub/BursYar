@@ -277,6 +277,8 @@ fieldset label{display:block; margin-block:6px}
 footer{margin-top:24px; padding-block:16px;
  display:flex; flex-wrap:wrap; gap:6px 20px}
 footer span:last-child{max-width:70ch}
+.site-build{display:inline-flex;align-items:center;gap:5px;margin-inline-start:10px;color:#6b665f;font:400 10.5px/1.4 var(--font-ui,system-ui,sans-serif);letter-spacing:.03em;vertical-align:middle}
+.site-build code{font:inherit;color:#1e3a5f;background:#f5f0e8;border:1px solid #d8d0c8;border-radius:2px;padding:1px 5px}
 /* ---- RTL ---- */
 [dir=rtl]{line-height:var(--lh-arabic)}
 [dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .logo,[dir=rtl] button,[dir=rtl] .primary-link,[dir=rtl] summary{letter-spacing:0!important}

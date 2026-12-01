@@ -46,6 +46,7 @@
     "test:intelligence": "node --test verification/intelligence-v3.test.mjs",
     "rehearsal:smoke": "node verification/rehearsal-smoke.mjs",
     "release:check": "node scripts/release-check.mjs",
+    "verify:deployment": "node scripts/verify-deployment.mjs",
     "check:research": "node scripts/check-research.mjs",
     "research:recheck": "node scripts/research-recheck.mjs",
     "diagnose:meta-network": "node verification/meta-network.mjs",
