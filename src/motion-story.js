@@ -21,6 +21,35 @@ export function mountMotionStory(root, isPaused) {
   document.addEventListener('visibilitychange', onPreference);
   const button = root.querySelector('.by-motion');
   button?.addEventListener('click', onPreference);
+  // Progressive detail reveal: the panel is already rendered and focused by
+  // the application. Never delay content, focus, or close actions for motion.
+  const detail = root.querySelector('#detail');
+  let currentPanel;
+  const detailObserver = detail && 'MutationObserver' in window ? new MutationObserver(() => {
+    const panel = detail.querySelector('.detail');
+    if (panel === currentPanel) return;
+    if (currentPanel && running.has(currentPanel)) {
+      running.get(currentPanel).cancel();
+      running.delete(currentPanel);
+      currentPanel.style.removeProperty('opacity');
+      currentPanel.style.removeProperty('transform');
+    }
+    currentPanel = panel;
+    if (!panel || blocked()) return;
+    const animation = animate(panel, {
+      opacity: [0.92, 1],
+      transform: ['translateY(6px)', 'translateY(0px)']
+    }, {duration: 0.32, ease: [0.22, 1, 0.36, 1]});
+    running.set(panel, animation);
+    const finish = () => {
+      if (running.get(panel) !== animation) return;
+      running.delete(panel);
+      panel.style.removeProperty('opacity');
+      panel.style.removeProperty('transform');
+    };
+    Promise.resolve(animation).then(finish, finish);
+  }) : null;
+  detailObserver?.observe(detail, {childList: true});
   if ('IntersectionObserver' in window) {
     const groups = [
       ['.by-story-visual', '.by-story-outcome'],
@@ -67,6 +96,7 @@ export function mountMotionStory(root, isPaused) {
   }
   return () => {
     disposed = true;
+    detailObserver?.disconnect();
     stops.forEach(stop => stop());
     cancel();
     reduced.removeEventListener('change', onPreference);
