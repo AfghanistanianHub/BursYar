@@ -55,11 +55,39 @@ export function mountMotionStory(root, isPaused) {
 
   const detail = root.querySelector('#detail');
   let currentPanel = detail?.querySelector('.detail');
+  let sourceRect;
+  // Capture before the normal click handler renders and focuses the new panel.
+  const captureSource = event => {
+    const source = event.target.closest?.('#sample-results .detail-button');
+    if (!source) return;
+    const card = source.closest('.scholarship');
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    sourceRect = {rect, scrollX:window.scrollX, scrollY:window.scrollY};
+  };
+  root.addEventListener('click',captureSource,true);
   const detailObserver = detail && 'MutationObserver' in window ? new MutationObserver(() => {
     const panel = detail.querySelector('.detail');
     if (panel === currentPanel) return;
     if (currentPanel) stop(currentPanel);
     currentPanel = panel;
+    const source = sourceRect;
+    sourceRect = undefined;
+    if (!panel || blocked()) return;
+    const end = panel.getBoundingClientRect();
+    const clamp = (n,min,max) => Math.max(min,Math.min(max,n));
+    if (source && end.width > 0 && end.height > 0) {
+      const dx = source.rect.left + source.scrollX - window.scrollX - end.left;
+      const dy = source.rect.top + source.scrollY - window.scrollY - end.top;
+      // Use only a bounded geometric cue; avoid moving readable text across
+      // the entire viewport when the selected card is far above the panel.
+      if (Math.abs(dx)<end.width && Math.abs(dy)<innerHeight) {
+        const x=clamp(dx,-12,12), y=clamp(dy,-18,18);
+        play(panel,{opacity:[0.94,1],transform:[`translate(${x}px,${y}px) scale(.985)`,'translate(0px,0px) scale(1)']},
+          {duration:0.38,ease:[0.22,1,0.36,1]});
+        return;
+      }
+    }
     reveal(panel,0.92,6,0.32);
   }) : null;
   detailObserver?.observe(detail,{childList:true});
@@ -116,6 +144,8 @@ export function mountMotionStory(root, isPaused) {
     if (disposed) return;
     disposed = true;
     detailObserver?.disconnect();
+    root.removeEventListener('click',captureSource,true);
+    sourceRect=undefined;
     workspaceObserver?.disconnect();
     stops.forEach(unsubscribe => unsubscribe());
     cancel();
