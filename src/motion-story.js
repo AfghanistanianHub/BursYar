@@ -11,6 +11,7 @@ export function mountMotionStory(root, isPaused) {
     for (const [item, animation] of running) {
       animation.cancel();
       item.style.removeProperty('opacity');
+      item.style.removeProperty('transform');
     }
     running.clear();
   };
@@ -37,14 +38,16 @@ export function mountMotionStory(root, isPaused) {
         if (blocked()) return () => {};
         items.forEach((item, index) => {
           running.get(item)?.cancel();
-          const animation = animate(item, {opacity: [fromOpacity, 1]}, {
-            duration: 0.48, delay: index * 0.09, ease: 'easeOut'
+          const keyframes = decorative ? {opacity: [fromOpacity, 1], transform: ['translateY(8px)', 'translateY(0px)']} : {opacity: [fromOpacity, 1]};
+          const animation = animate(item, keyframes, {
+            duration: decorative ? 0.58 : 0.36, delay: index * 0.11, ease: [0.22, 1, 0.36, 1]
           });
           running.set(item, animation);
           const finish = () => {
             if (running.get(item) !== animation) return;
             running.delete(item);
             item.style.removeProperty('opacity');
+      item.style.removeProperty('transform');
           };
           Promise.resolve(animation).then(finish, finish);
         });
@@ -55,6 +58,7 @@ export function mountMotionStory(root, isPaused) {
             running.delete(item);
             animation.cancel();
             item.style.removeProperty('opacity');
+      item.style.removeProperty('transform');
           }
         };
       }, {amount: 0.25}));
