@@ -23,19 +23,33 @@ try {
         await page.goto(url);
         await page.locator('.by-story-visual').waitFor();
         await page.waitForFunction(()=>performance.getEntriesByType('resource').some(entry=>/motion-story[^/]*\.js(?:\?|$)/.test(entry.name)));
-        const scenes=page.locator('.by-story-visual, .by-discovery-art, .editorial-opportunity, .pathfinder-timeline > li');
-        for(const selector of ['.by-story-visual','.by-discovery-art','.editorial-opportunity','.pathfinder-timeline > li']){
+        const sceneSelectors=['.by-story-visual','.by-discovery-art','.editorial-opportunity','.pathfinder-timeline > li','.by-story-scene-copy','.by-discovery-heading','.editorial-selected-heading','.pathfinder-intro'];
+        const scenes=page.locator(sceneSelectors.join(', '));
+        for(const selector of sceneSelectors){
           assert(await page.locator(selector).count()>0,'Missing section: '+selector);
         }
         for(const scene of await scenes.all()){
           await scene.scrollIntoViewIfNeeded();
           await page.waitForTimeout(900);
           assert(await scene.isVisible());
-          const values=await scene.locator('.by-story-outcome, .by-discovery-marker-copy, .editorial-opportunity-num, .pathfinder-index').evaluateAll(nodes=>nodes.map(n=>({opacity:n.style.opacity,transform:n.style.transform})));
+          const values=await scene.locator('.by-story-outcome, .by-discovery-marker-copy, .editorial-opportunity-num, .pathfinder-index, h2').evaluateAll(nodes=>nodes.map(n=>({opacity:n.style.opacity,transform:n.style.transform})));
           assert(values.length>0&&values.every(v=>v.opacity===''&&v.transform===''),'Story content must restore its original CSS state');
         }
         assert.equal(await page.locator('html').getAttribute('dir'),language==='en'?'ltr':'rtl');
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow');
+        const resources=page.locator('details.resources');
+        if(!(await resources.evaluate(node=>node.open)))await resources.locator('summary').first().click();
+        const detailButton=page.locator('#sample-results .detail-button').first();
+        await detailButton.waitFor();
+        await detailButton.click();
+        const panel=page.locator('#detail .detail');
+        await panel.waitFor();
+        assert(await panel.evaluate(node=>node===document.activeElement),'Detail panel must receive focus immediately');
+        await page.waitForTimeout(450);
+        assert(await panel.evaluate(node=>!node.style.opacity&&!node.style.transform),'Detail transition must restore styles');
+        await panel.locator('#close-detail').click();
+        assert.equal(await panel.count(),0);
+        assert(await detailButton.evaluate(node=>node===document.activeElement),'Close must restore focus');
         await page.emulateMedia({reducedMotion:'reduce'});
         await page.evaluate(()=>scrollTo(0,0));
         await page.locator('.by-story-visual').scrollIntoViewIfNeeded();
