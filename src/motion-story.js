@@ -21,13 +21,23 @@ export function mountMotionStory(root, isPaused) {
   const button = root.querySelector('.by-motion');
   button?.addEventListener('click', onPreference);
   if ('IntersectionObserver' in window) {
-    for (const scene of root.querySelectorAll('.by-story-visual, .by-discovery-art')) {
-      const items = Array.from(scene.querySelectorAll('.by-story-outcome, .by-discovery-marker-copy'));
+    const groups = [
+      ['.by-story-visual', '.by-story-outcome'],
+      ['.by-discovery-art', '.by-discovery-marker-copy'],
+      ['.editorial-opportunity', '.editorial-opportunity-num'],
+      ['.pathfinder-timeline > li', '.pathfinder-index']
+    ];
+    for (const [sceneSelector, itemSelector] of groups) {
+      for (const scene of root.querySelectorAll(sceneSelector)) {
+      const items = Array.from(scene.querySelectorAll(itemSelector));
+      if (!items.length) continue;
+      const decorative = scene.matches('.by-story-visual, .by-discovery-art');
+      const fromOpacity = decorative ? 0.8 : 0.9;
       stops.push(inView(scene, () => {
         if (blocked()) return () => {};
         items.forEach((item, index) => {
           running.get(item)?.cancel();
-          const animation = animate(item, {opacity: [0.8, 1]}, {
+          const animation = animate(item, {opacity: [fromOpacity, 1]}, {
             duration: 0.48, delay: index * 0.09, ease: 'easeOut'
           });
           running.set(item, animation);
@@ -48,6 +58,7 @@ export function mountMotionStory(root, isPaused) {
           }
         };
       }, {amount: 0.25}));
+      }
     }
   }
   return () => {
