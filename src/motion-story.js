@@ -50,6 +50,40 @@ export function mountMotionStory(root, isPaused) {
     Promise.resolve(animation).then(finish, finish);
   }) : null;
   detailObserver?.observe(detail, {childList: true});
+  // The guided analysis demo replaces its shell when the selected requirement
+  // changes. Animate only the matching reason, never the verdict or its input.
+  const workspace = root.querySelector('#analysis-workspace');
+  let previousFlow;
+  const workspaceObserver = workspace && 'MutationObserver' in window ? new MutationObserver(() => {
+    const flow = workspace.querySelector('.aw-flow');
+    if (!flow || flow === previousFlow) return;
+    const initial = !previousFlow;
+    previousFlow = flow;
+    for (const [item, animation] of running) {
+      if (!item.isConnected) {
+        running.delete(item);
+        animation.cancel();
+      }
+    }
+    if (initial || blocked() || !workspace.getClientRects().length) return;
+    const reason = Array.from(flow.querySelectorAll('.aw-reason')).find(item => item.dataset.req === flow.dataset.selected);
+    const target = reason?.querySelector('.aw-reason-text');
+    if (!target) return;
+    const animation = animate(target, {
+      opacity: [0.94, 1],
+      transform: ['translateY(4px)', 'translateY(0px)']
+    }, {duration: 0.28, ease: [0.22, 1, 0.36, 1]});
+    running.set(target, animation);
+    const finish = () => {
+      if (running.get(target) !== animation) return;
+      running.delete(target);
+      target.style.removeProperty('opacity');
+      target.style.removeProperty('transform');
+    };
+    Promise.resolve(animation).then(finish, finish);
+  }) : null;
+  previousFlow = workspace?.querySelector('.aw-flow');
+  workspaceObserver?.observe(workspace, {childList: true});
   if ('IntersectionObserver' in window) {
     const groups = [
       ['.by-story-visual', '.by-story-outcome'],
@@ -97,6 +131,7 @@ export function mountMotionStory(root, isPaused) {
   return () => {
     disposed = true;
     detailObserver?.disconnect();
+    workspaceObserver?.disconnect();
     stops.forEach(stop => stop());
     cancel();
     reduced.removeEventListener('change', onPreference);
