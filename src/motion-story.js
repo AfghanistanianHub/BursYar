@@ -1,35 +1,53 @@
 import { animate, inView } from 'motion';
 
-// Motion Primitives' in-view pattern, adapted to the existing DOM architecture.
-// Only decorative elements are animated; existing content remains accessible.
+// DOM-native adaptation of Motion Primitives' InView pattern.
+// Existing scroll transforms and semantic content remain untouched.
 export function mountMotionStory(root, isPaused) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const stops = [];
-  const running = new Set();
+  const running = new Map();
   let disposed = false;
   const cancel = () => {
-    for (const animation of running) animation.cancel();
+    for (const [item, animation] of running) {
+      animation.cancel();
+      item.style.removeProperty('opacity');
+    }
     running.clear();
   };
-  const onPreference = () => { if (reduced.matches || isPaused()) cancel(); };
+  const blocked = () => disposed || reduced.matches || isPaused() || document.hidden;
+  const onPreference = () => { if (blocked()) cancel(); };
   reduced.addEventListener('change', onPreference);
-  document.addEventListener('visibilitychange', cancel);
+  document.addEventListener('visibilitychange', onPreference);
   const button = root.querySelector('.by-motion');
   button?.addEventListener('click', onPreference);
   if ('IntersectionObserver' in window) {
     for (const scene of root.querySelectorAll('.by-story-visual, .by-discovery-art')) {
       const items = Array.from(scene.querySelectorAll('.by-story-outcome, .by-discovery-marker-copy'));
       stops.push(inView(scene, () => {
-        if (disposed || reduced.matches || isPaused() || document.hidden) return;
+        if (blocked()) return () => {};
         items.forEach((item, index) => {
-          // Opacity only: no conflicts with CSS scroll transforms or RTL geometry.
-          const animation = animate(item, {opacity: [0.45, 1]}, {
-            duration: 0.55, delay: index * 0.12, ease: 'easeOut'
+          running.get(item)?.cancel();
+          const animation = animate(item, {opacity: [0.8, 1]}, {
+            duration: 0.48, delay: index * 0.09, ease: 'easeOut'
           });
-          running.add(animation);
-          Promise.resolve(animation).then(() => running.delete(animation), () => running.delete(animation));
+          running.set(item, animation);
+          const finish = () => {
+            if (running.get(item) !== animation) return;
+            running.delete(item);
+            item.style.removeProperty('opacity');
+          };
+          Promise.resolve(animation).then(finish, finish);
         });
-      }, {amount: 0.35}));
+        return () => {
+          for (const item of items) {
+            const animation = running.get(item);
+            if (!animation) continue;
+            running.delete(item);
+            animation.cancel();
+            item.style.removeProperty('opacity');
+          }
+        };
+      }, {amount: 0.25}));
     }
   }
   return () => {
@@ -37,7 +55,7 @@ export function mountMotionStory(root, isPaused) {
     stops.forEach(stop => stop());
     cancel();
     reduced.removeEventListener('change', onPreference);
-    document.removeEventListener('visibilitychange', cancel);
+    document.removeEventListener('visibilitychange', onPreference);
     button?.removeEventListener('click', onPreference);
   };
 }
