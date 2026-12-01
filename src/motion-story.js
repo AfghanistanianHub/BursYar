@@ -8,7 +8,7 @@ export function mountMotionStory(root, isPaused) {
   const running = new Set();
   let disposed = false;
   const cancel = () => {
-    for (const animation of running) animation.stop();
+    for (const animation of running) animation.cancel();
     running.clear();
   };
   const onPreference = () => { if (reduced.matches || isPaused()) cancel(); };
@@ -16,7 +16,7 @@ export function mountMotionStory(root, isPaused) {
   document.addEventListener('visibilitychange', cancel);
   const button = root.querySelector('.by-motion');
   button?.addEventListener('click', onPreference);
-  if (!reduced.matches && !isPaused() && 'IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window) {
     for (const scene of root.querySelectorAll('.by-story-visual, .by-discovery-art')) {
       const items = Array.from(scene.querySelectorAll('.by-story-outcome, .by-discovery-marker-copy'));
       stops.push(inView(scene, () => {
@@ -27,7 +27,7 @@ export function mountMotionStory(root, isPaused) {
             duration: 0.55, delay: index * 0.12, ease: 'easeOut'
           });
           running.add(animation);
-          animation.finished?.then(() => running.delete(animation), () => running.delete(animation));
+          Promise.resolve(animation).then(() => running.delete(animation), () => running.delete(animation));
         });
       }, {amount: 0.35}));
     }
