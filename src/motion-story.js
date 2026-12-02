@@ -1,4 +1,4 @@
-import { animate, inView } from 'motion';
+import { animate, frame, inView } from 'motion';
 
 // DOM-native adaptation of Motion Primitives. Motion is progressive enhancement:
 // no content, focus, eligibility decision or navigation depends on animation.
@@ -44,7 +44,9 @@ export function mountMotionStory(root, isPaused) {
       restore(item, original);
       cleanup?.();
     };
-    Promise.resolve(animation).then(finish, finish);
+    // Motion writes the final keyframes during its render phase.
+    const restoreAfterRender = () => frame.postRender(finish);
+    animation.finished.then(restoreAfterRender, restoreAfterRender);
   };
   const reveal = (item, opacity, distance, duration, delay=0) => play(item,
     distance ? {opacity:[opacity,1], transform:[`translateY(${distance}px)`,'translateY(0px)']} : {opacity:[opacity,1]},

@@ -75,8 +75,9 @@ try {
           await scene.scrollIntoViewIfNeeded();
           await page.waitForTimeout(900);
           assert(await scene.isVisible());
-          const values=await scene.locator('.by-story-outcome, .by-discovery-marker-copy, .editorial-opportunity-num, .pathfinder-index, h2').evaluateAll(nodes=>nodes.map(n=>({opacity:n.style.opacity,transform:n.style.transform})));
-          assert(values.length>0&&values.every(v=>v.opacity===''&&v.transform===''),'Story content must restore its original CSS state');
+          const targets=scene.locator('.by-story-outcome, .by-discovery-marker-copy, .editorial-opportunity-num, .pathfinder-index, h2');
+          assert(await targets.count()>0,'Story scene must contain animation targets');
+          await page.waitForFunction(elements=>elements.every(element=>element.style.opacity===''&&element.style.transform===''),await targets.elementHandles(),{timeout:5000});
         }
         assert.equal(await page.locator('html').getAttribute('dir'),language==='en'?'ltr':'rtl');
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow');
