@@ -20,8 +20,32 @@ try {
         const page=await context.newPage();
         const errors=[];
         page.on('pageerror',e=>errors.push(e.message));
+        await page.addInitScript(()=>{
+          const metrics={lcp:null,cls:0,interactionMax:null};
+          let windowStart=0,lastShift=0,windowValue=0;
+          const observe=(type,callback,options={})=>{
+            if(!PerformanceObserver.supportedEntryTypes.includes(type))return;
+            new PerformanceObserver(list=>list.getEntries().forEach(callback)).observe({type,buffered:true,...options});
+          };
+          observe('largest-contentful-paint',entry=>{metrics.lcp=entry.startTime;});
+          observe('layout-shift',entry=>{
+            if(entry.hadRecentInput)return;
+            if(!windowValue||entry.startTime-lastShift>1000||entry.startTime-windowStart>5000){
+              windowStart=entry.startTime;
+              windowValue=0;
+            }
+            lastShift=entry.startTime;
+            windowValue+=entry.value;
+            metrics.cls=Math.max(metrics.cls,windowValue);
+          });
+          observe('event',entry=>{
+            if(entry.interactionId)metrics.interactionMax=Math.max(metrics.interactionMax??0,entry.duration);
+          },{durationThreshold:16});
+          window.__motionLabMetrics=metrics;
+        });
         await page.goto(url);
         await page.locator('.by-story-visual').waitFor();
+        await page.waitForTimeout(700);
         await page.locator('.by-story-visual').scrollIntoViewIfNeeded();
         const motionLoaded=()=>performance.getEntriesByType('resource').some(entry=>/motion-story[^/]*\.js(?:\?|$)/.test(entry.name));
         if(reducedMotion==='no-preference'){
@@ -54,6 +78,13 @@ try {
         assert(await panel.evaluate(node=>node===document.activeElement),'Detail panel must receive focus immediately');
         await page.waitForTimeout(450);
         assert(await panel.evaluate(node=>!node.style.opacity&&!node.style.transform),'Detail transition must restore styles');
+        assert.equal(await detailButton.getAttribute('aria-expanded'),'true');
+        await panel.press('Escape');
+        assert.equal(await panel.count(),0);
+        assert.equal(await detailButton.getAttribute('aria-expanded'),'false');
+        assert(await detailButton.evaluate(node=>node===document.activeElement),'Escape must restore focus');
+        await detailButton.click();
+        await panel.waitFor();
         await panel.locator('#close-detail').click();
         assert.equal(await panel.count(),0);
         assert(await detailButton.evaluate(node=>node===document.activeElement),'Close must restore focus');
@@ -71,6 +102,12 @@ try {
         await requirement.press('Enter');
         assert.equal(await page.evaluate(()=>document.activeElement?.dataset.focusKey),focusKey,'Evidence rerender lost keyboard focus');
         assert.equal(await page.locator('#analysis-workspace .aw-flow').getAttribute('data-selected'),'english');
+        await page.waitForTimeout(200);
+        const metrics=await page.evaluate(()=>({
+          ...window.__motionLabMetrics,
+          jsTransferred:performance.getEntriesByType('resource').filter(e=>/\.js(?:\?|$)/.test(e.name)).reduce((n,e)=>n+e.transferSize,0)
+        }));
+        console.log('MOTION_LAB',JSON.stringify({language,width,reducedMotion,...metrics}));
         const next=language==='en'?'fa':'en';
         await page.locator('#language').selectOption(next);
         await page.waitForTimeout(400);
