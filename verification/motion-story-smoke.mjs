@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { chromium } from '@playwright/test';
 import { spawn } from 'node:child_process';
+import {mkdirSync,writeFileSync} from 'node:fs';
+const report=[];
+mkdirSync('motion-evidence',{recursive:true});
 const port=4179;
 const url='http://127.0.0.1:'+port;
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port',String(port),'--strictPort'],{stdio:'inherit'});
@@ -46,6 +49,7 @@ try {
         await page.goto(url);
         await page.locator('.by-story-visual').waitFor();
         await page.waitForTimeout(700);
+        await page.screenshot({path:`motion-evidence/${language}-${width}-${reducedMotion}-home.png`});
         await page.locator('.by-story-visual').scrollIntoViewIfNeeded();
         const motionLoaded=()=>performance.getEntriesByType('resource').some(entry=>/motion-story[^/]*\.js(?:\?|$)/.test(entry.name));
         if(reducedMotion==='no-preference'){
@@ -68,6 +72,9 @@ try {
         }
         assert.equal(await page.locator('html').getAttribute('dir'),language==='en'?'ltr':'rtl');
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow');
+        await page.locator('.by-discovery-art').scrollIntoViewIfNeeded();
+        await page.waitForTimeout(1400);
+        await page.screenshot({path:`motion-evidence/${language}-${width}-${reducedMotion}-discovery.png`});
         const resources=page.locator('details.resources');
         if(!(await resources.evaluate(node=>node.open)))await resources.locator('summary').first().click();
         const detailButton=page.locator('#sample-results .detail-button').first();
@@ -107,7 +114,8 @@ try {
           ...window.__motionLabMetrics,
           jsTransferred:performance.getEntriesByType('resource').filter(e=>/\.js(?:\?|$)/.test(e.name)).reduce((n,e)=>n+e.transferSize,0)
         }));
-        console.log('MOTION_LAB',JSON.stringify({language,width,reducedMotion,...metrics}));
+        report.push({language,width,reducedMotion,...metrics});
+        console.log('MOTION_LAB',JSON.stringify(report.at(-1)));
         const next=language==='en'?'fa':'en';
         await page.locator('#language').selectOption(next);
         await page.waitForTimeout(400);
@@ -119,6 +127,7 @@ try {
     }
   }
 } finally {
+  writeFileSync('motion-evidence/metrics.json',JSON.stringify(report,null,2));
   await browser?.close();
   server.kill();
 }
