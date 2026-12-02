@@ -58,19 +58,25 @@ try {
         document.querySelector('.resources')?.setAttribute('open', '');
       });
       await page.waitForTimeout(250);
+      await page.evaluate(() => document.fonts.ready);
       const m = await page.evaluate(() => {
         const de = document.documentElement;
         const over = [];
         for (const el of document.querySelectorAll('header, main, footer, .listing, .filters, #research-explorer')) {
           if (el.scrollWidth > el.clientWidth + 1) over.push(el.tagName.toLowerCase() + '.' + (el.className?.baseVal ?? el.className ?? '').toString().split(' ')[0] + ':' + el.scrollWidth + '>' + el.clientWidth);
         }
-        return {lang: de.lang, dir: de.dir, docOver: de.scrollWidth - de.clientWidth,
+        const transcript = document.querySelector('.hero-paper-preview svg');
+        const clippedTranscript = transcript ? Array.from(transcript.querySelectorAll('text'))
+          .filter(text => {
+            const {x, width} = text.getBBox();
+            return x < -1 || x + width > transcript.viewBox.baseVal.width + 1;
+          }).map(text => text.textContent) : ['Missing sample transcript'];
+        return {clippedTranscript, lang: de.lang, dir: de.dir, docOver: de.scrollWidth - de.clientWidth,
           bodyOver: document.body.scrollWidth - document.body.clientWidth, over};
       });
       const shot = `${OUT}/${locale}-${width}x${height}.png`;
-      await page.evaluate(() => document.fonts.ready);
       await page.screenshot({path: shot});
-      const bad = m.docOver > 1 || m.bodyOver > 1 || m.over.length > 0 || errors.length > 0;
+      const bad = m.docOver > 1 || m.bodyOver > 1 || m.over.length > 0 || m.clippedTranscript.length > 0 || errors.length > 0;
       if (bad) failures++;
       report.push({locale, width, height, ...m, errors, shot, ok: !bad});
       await page.close();
