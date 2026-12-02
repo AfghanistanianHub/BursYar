@@ -45,6 +45,14 @@ try {
             if(entry.interactionId)metrics.interactionMax=Math.max(metrics.interactionMax??0,entry.duration);
           },{durationThreshold:16});
           window.__motionLabMetrics=metrics;
+          // Record actual Web Animations calls on the detail panel and decorative layer.
+          const nativeAnimate=Element.prototype.animate;
+          window.__motionObserved=[];
+          if(nativeAnimate)Element.prototype.animate=function(...args){
+            const animation=nativeAnimate.apply(this,args);
+            if(this.matches('#detail .detail,.by-motion-background,.by-detail-morph'))window.__motionObserved.push(this.className);
+            return animation;
+          };
         });
         await page.goto(url);
         await page.locator('.by-story-visual').waitFor();
@@ -83,6 +91,11 @@ try {
         const panel=page.locator('#detail .detail');
         await panel.waitFor();
         assert(await panel.evaluate(node=>node===document.activeElement),'Detail panel must receive focus immediately');
+        if(reducedMotion==='no-preference'){
+          await page.waitForFunction(()=>window.__motionObserved.includes('detail')||document.querySelector('#detail .detail')?.getAnimations().length>0);
+        }else{
+          assert.equal(await page.evaluate(()=>window.__motionObserved.length),0,'Reduced motion must not animate optional targets');
+        }
         await page.waitForTimeout(550);
         assert.equal(await page.locator('.by-detail-morph').count(),0,'Morph outline must be removed after completion');
         assert(await panel.evaluate(node=>!node.style.opacity&&!node.style.transform),'Detail transition must restore styles');
