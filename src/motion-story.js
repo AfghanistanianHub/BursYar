@@ -19,11 +19,11 @@ export function mountMotionStory(root, isPaused) {
     const entry = running.get(item);
     if (!entry) return;
     running.delete(item);
-    try { entry.animation.cancel(); } finally { restore(item, entry.original); }
+    try { entry.animation.cancel(); } catch { /* optional enhancement */ } finally { restore(item, entry.original); entry.cleanup?.(); }
   };
   const cancel = () => { for (const item of running.keys()) stop(item); };
-  const play = (item, frames, options) => {
-    if (!item || blocked() || !item.isConnected) return;
+  const play = (item, frames, options, cleanup) => {
+    if (!item || blocked() || !item.isConnected) { cleanup?.(); return; }
     stop(item);
     const original = Object.keys(frames).map(property => [
       property, item.style.getPropertyValue(property), item.style.getPropertyPriority(property)
@@ -33,14 +33,16 @@ export function mountMotionStory(root, isPaused) {
       animation = animate(item, frames, options);
     } catch {
       restore(item, original);
+      cleanup?.();
       return;
     }
-    const entry = {animation, original};
+    const entry = {animation, original, cleanup};
     running.set(item, entry);
     const finish = () => {
       if (running.get(item) !== entry) return;
       running.delete(item);
       restore(item, original);
+      cleanup?.();
     };
     Promise.resolve(animation).then(finish, finish);
   };
@@ -63,13 +65,38 @@ export function mountMotionStory(root, isPaused) {
     const card = source.closest('.scholarship');
     if (!card) return;
     const rect = card.getBoundingClientRect();
-    sourceRect = {rect, scrollX:window.scrollX, scrollY:window.scrollY};
+    sourceRect = {rect, card, scrollX:window.scrollX, scrollY:window.scrollY};
   };
   root.addEventListener('click',captureSource,true);
+  // Animate an inert outline rather than duplicating or scaling readable text.
+  // The real panel and keyboard focus are available throughout the transition.
+  let morphLayer;
+  const removeMorph = () => {
+    if (morphLayer) stop(morphLayer);
+    morphLayer?.remove();
+    morphLayer = undefined;
+  };
+  const morph = (from,to) => {
+    if (blocked() || !from.width || !from.height || !to.width || !to.height) return;
+    if (from.bottom<0 || from.top>innerHeight || to.bottom<0 || to.top>innerHeight) return;
+    removeMorph();
+    const layer = document.createElement('span');
+    morphLayer=layer;
+    layer.setAttribute('aria-hidden','true');
+    layer.className='by-detail-morph';
+    layer.style.cssText='position:fixed;pointer-events:none;z-index:40;box-sizing:border-box;border:1px solid rgba(30,58,95,.35);border-radius:5px;transform-origin:top left;';
+    Object.assign(layer.style,{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px'});
+    document.body.append(layer);
+    play(layer,{opacity:[0.65,0],transform:[`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${from.width/to.width},${from.height/to.height})`,'translate(0px,0px) scale(1,1)']},{duration:0.38,ease:[0.22,1,0.36,1]},()=>{
+      layer.remove();
+      if(morphLayer===layer)morphLayer=undefined;
+    });
+  };
   const detailObserver = detail && 'MutationObserver' in window ? new MutationObserver(() => {
     const panel = detail.querySelector('.detail');
     if (panel === currentPanel) return;
     if (currentPanel) stop(currentPanel);
+    removeMorph();
     currentPanel = panel;
     const source = sourceRect;
     sourceRect = undefined;
@@ -77,6 +104,7 @@ export function mountMotionStory(root, isPaused) {
     const end = panel.getBoundingClientRect();
     const clamp = (n,min,max) => Math.max(min,Math.min(max,n));
     if (source && end.width > 0 && end.height > 0) {
+      if(source.card.isConnected)morph(source.card.getBoundingClientRect(),end);
       const dx = source.rect.left + source.scrollX - window.scrollX - end.left;
       const dy = source.rect.top + source.scrollY - window.scrollY - end.top;
       // Use only a bounded geometric cue; avoid moving readable text across
@@ -146,6 +174,7 @@ export function mountMotionStory(root, isPaused) {
     detailObserver?.disconnect();
     root.removeEventListener('click',captureSource,true);
     sourceRect=undefined;
+    removeMorph();
     workspaceObserver?.disconnect();
     stops.forEach(unsubscribe => unsubscribe());
     cancel();
