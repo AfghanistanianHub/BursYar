@@ -326,7 +326,7 @@ const sampleResults=document.querySelector('#sample-results');
 function updateSampleResults(){
  const items=filterScholarships(sampleScholarships,state);
  sampleResults.querySelector('.count').textContent=`${t.results}: ${fmt.format(items.length)}`;
- sampleResults.querySelector('#sample-listing').innerHTML=`${items.length?'':`<p class="empty-note">${esc(t.noResults)}</p>`}<div class="listing">${items.map(x=>`<article class="scholarship"><p class="small-caps">${esc(localizedCountry(x.country,state.language))} · ${esc(localizedLevel(x.level,state.language))}</p><h3>${esc(t.demoTitle)} — ${esc(localizedCountry(x.country,state.language))}</h3><p class="muted">${esc(t.sourceMissing)}</p><div class="card-bottom"><span class="pill">${esc(t.unverified)}</span><button class="detail-button" data-id="${esc(x.id)}">${esc(t.details)} <span aria-hidden="true">↗</span></button></div></article>`).join('')}</div>`;
+ sampleResults.querySelector('#sample-listing').innerHTML=`${items.length?'':`<p class="empty-note">${esc(t.noResults)}</p>`}<div class="listing">${items.map(x=>`<article class="scholarship"><p class="small-caps">${esc(localizedCountry(x.country,state.language))} · ${esc(localizedLevel(x.level,state.language))}</p><h3>${esc(t.demoTitle)} — ${esc(localizedCountry(x.country,state.language))}</h3><p class="muted">${esc(t.sourceMissing)}</p><div class="card-bottom"><span class="pill">${esc(t.unverified)}</span><button class="detail-button" aria-expanded="false" aria-controls="detail" data-id="${esc(x.id)}">${esc(t.details)} <span aria-hidden="true">↗</span></button></div></article>`).join('')}</div>`;
 }
 updateSampleResults();
 const sampleDetail=document.querySelector('#detail');
@@ -345,10 +345,16 @@ sampleResults.addEventListener('click',event=>{
  if(!button)return;
  const selected=sampleScholarships.find(x=>x.id===button.dataset.id);
  if(!selected)return;
- sampleDetail.innerHTML=`<section class="detail" tabindex="-1"><h3>${esc(t.demoTitle)} · ${esc(localizedCountry(selected.country,state.language))}</h3><p>${esc(t.demo)}</p><p>${esc(t.deadline)}: ${esc(t.none)}</p><p>${esc(t.sourceMissing)}</p><button id="close-detail" type="button" aria-label="${esc(t.close)}">×</button></section>`;
- sampleDetail.querySelector('#close-detail').addEventListener('click',()=>{
+ sampleResults.querySelectorAll(".detail-button").forEach(item=>item.setAttribute("aria-expanded",String(item===button)));
+ sampleDetail.innerHTML=`<section class="detail" role="region" aria-labelledby="sample-detail-title" tabindex="-1"><h3 id="sample-detail-title">${esc(t.demoTitle)} · ${esc(localizedCountry(selected.country,state.language))}</h3><p>${esc(t.demo)}</p><p>${esc(t.deadline)}: ${esc(t.none)}</p><p>${esc(t.sourceMissing)}</p><button id="close-detail" type="button" aria-label="${esc(t.close)}">×</button></section>`;
+ const closeDetail=()=>{
   sampleDetail.replaceChildren();
-  button.focus();
+  button.setAttribute('aria-expanded','false');
+  if(button.isConnected)button.focus({preventScroll:true});
+ };
+ sampleDetail.querySelector('#close-detail').addEventListener('click',closeDetail);
+ sampleDetail.firstElementChild.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){event.preventDefault();closeDetail();}
  });
  sampleDetail.firstElementChild.focus();
 });
