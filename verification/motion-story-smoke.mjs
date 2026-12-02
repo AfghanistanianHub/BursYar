@@ -83,11 +83,13 @@ try {
         const panel=page.locator('#detail .detail');
         await panel.waitFor();
         assert(await panel.evaluate(node=>node===document.activeElement),'Detail panel must receive focus immediately');
-        await page.waitForTimeout(450);
+        await page.waitForTimeout(550);
+        assert.equal(await page.locator('.by-detail-morph').count(),0,'Morph outline must be removed after completion');
         assert(await panel.evaluate(node=>!node.style.opacity&&!node.style.transform),'Detail transition must restore styles');
         assert.equal(await detailButton.getAttribute('aria-expanded'),'true');
         await panel.press('Escape');
         assert.equal(await panel.count(),0);
+        await page.waitForFunction(()=>!document.querySelector('.by-detail-morph'));
         assert.equal(await detailButton.getAttribute('aria-expanded'),'false');
         assert(await detailButton.evaluate(node=>node===document.activeElement),'Escape must restore focus');
         await detailButton.click();
@@ -95,7 +97,11 @@ try {
         await panel.locator('#close-detail').click();
         assert.equal(await panel.count(),0);
         assert(await detailButton.evaluate(node=>node===document.activeElement),'Close must restore focus');
+        await detailButton.click();
+        await panel.waitFor();
         await page.emulateMedia({reducedMotion:'reduce'});
+        await page.waitForFunction(()=>!document.querySelector('.by-detail-morph'));
+        await panel.press('Escape');
         await page.evaluate(()=>scrollTo(0,0));
         await page.locator('.by-story-visual').scrollIntoViewIfNeeded();
         await page.waitForTimeout(150);
@@ -121,6 +127,7 @@ try {
         await page.waitForTimeout(400);
         assert.equal(await page.locator('html').getAttribute('lang'),next);
         assert.deepEqual(errors,[]);
+        assert.equal(await page.locator('.by-detail-morph').count(),0,'Language change must remove detached motion overlays');
         await context.close();
         console.log('PASS',language,width,reducedMotion);
       }
