@@ -184,3 +184,8 @@ to compare one catalog deadline with embedded text from a local PDF using the
 Docling PDF backend. The output identifies a supplied snapshot and its SHA-256.
 It does not fetch a URL or update the catalog. Limits are 5 MiB and five pages.
 Scanned PDFs require separate OCR or human review.
+
+The Docling CI check uses synthetic text-layer PDFs and verifies that the
+dry-run reports an exact printed date and preserves a nearby negative
+condition. A missing date or a scan without embedded text requires review.
+This check does not approve a deadline, certify a source, or enable OCR.
