@@ -9,6 +9,10 @@ on:
       - 'components/motion-primitives/**'
       - 'verification/motion-story-smoke.mjs'
       - 'verification/motion-bundle-budget.mjs'
+      - 'verification/full-page-cls.mjs'
+      - 'src/style.css'
+      - 'src/pathfinder-map.js'
+      - 'src/pathfinder-map.css'
       - 'src/analysis-workspace.js'
       - 'vite.config.js'
       - 'package*.json'
@@ -33,6 +37,7 @@ jobs:
         shell: bash
       - run: npx playwright install --with-deps chromium
       - run: node verification/motion-story-smoke.mjs
+      - run: node verification/full-page-cls.mjs
       - name: Preserve browser evidence
         if: always()
         uses: actions/upload-artifact@v4

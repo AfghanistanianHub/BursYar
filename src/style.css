@@ -83,7 +83,10 @@ main{max-width:none}
  box-shadow:var(--shadow-sm)}
 .assistant{padding:clamp(18px,2.6vw,26px)}
 .assistant-copy{font-size:var(--fs-small); color:var(--muted); margin-block:0 12px}
-#eligibility-mount:empty{display:none}
+/* Reserve the closed-workflow height so a late lazy mount cannot push the
+   pathfinder and resources down while the reader is looking at them. */
+#local-workflow-mount{min-height:76px}
+#eligibility-mount{min-height:93px}
 .local-workflow{padding:14px 18px}
 .local-workflow>summary{font-size:1rem}
 .workspace,.resources{padding:4px 18px 12px}

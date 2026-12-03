@@ -17,6 +17,24 @@ try {
     page.on('pageerror', error => errors.push(error.message));
     page.on('request', request => assets.push(request.url()));
     await page.addInitScript(value => localStorage.setItem('bursyar-language',value), language);
+    await page.addInitScript(() => {
+      window.__mapAnimations = [];
+      const nativeAnimate = Element.prototype.animate;
+      if (!nativeAnimate) return;
+      Element.prototype.animate = function (...args) {
+        const animation = nativeAnimate.apply(this, args);
+        if (this.closest?.('.pathfinder-map-canvas')) {
+          window.__mapAnimations.push({
+            tag: this.tagName,
+            className: this.className,
+            keyframes: args[0],
+            options: args[1],
+            playState: animation.playState
+          });
+        }
+        return animation;
+      };
+    });
     await page.goto('http://127.0.0.1:' + address.port);
     const map = page.locator('.pathfinder-map');
     assert.ok(!assets.some(url => url.includes('pathfinder-map-')));
@@ -31,6 +49,14 @@ try {
       const size = await target.boundingBox();
       assert.ok(size && size.width >= 24 && size.height >= 24,
         `${language}: map link must measure at least 24×24 CSS px (${JSON.stringify(size)})`);
+    }
+    await page.waitForTimeout(320);
+    const mapAnimations = await page.evaluate(() => window.__mapAnimations);
+    if (language === 'ps') {
+      assert.equal(mapAnimations.length, 0, 'reduced motion must bypass the vendored InView animation');
+    } else {
+      assert.ok(mapAnimations.some(animation => JSON.stringify(animation.keyframes).includes('opacity')),
+        `${language}: vendored InView must animate the map opacity (${JSON.stringify(mapAnimations)})`);
     }
     assert.equal(await links.first().getAttribute('href'), '#research-explorer-mount');
     await links.first().click({timeout:8000});

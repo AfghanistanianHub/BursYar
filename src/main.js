@@ -25,6 +25,7 @@ import './homepage-flow.css';
 import {referenceHero,mountReferenceHero} from './hero-cables-reference.js';
 import './student-dashboard.css';
 import {heroDocumentDemo,heroDocumentReader,heroDemoCopy,mountHeroDocumentDemo} from './hero-document-demo.js';
+import {mountAnalyzer} from './analyzer.js';
 import {sampleScholarships,filterScholarships,localizedCountry,localizedLevel} from './catalog.js';
 import {journeyCopy} from './journey-copy.js';
 import {translations} from './i18n.js';
@@ -53,9 +54,8 @@ const lazyMounts={
   cleanupResearchExplorer=mountResearchExplorer(document.querySelector('#research-explorer-mount'),state.language);
  },
  async analysis(gen){
-  const [{mountAnalyzer},{mountAnalysisWorkspace}]=await Promise.all([import('./analyzer.js'),import('./analysis-workspace.js')]);
+  const {mountAnalysisWorkspace}=await import('./analysis-workspace.js');
   if(gen!==mountGeneration)return;
-  mountAnalyzer(document.querySelector('#analyze-form'),state.language,esc,analyzerInput);
   mountAnalysisWorkspace(document.querySelector('#analysis-workspace'),state.language);
  },
  async offline(gen){
@@ -124,7 +124,7 @@ function wireLazyMounts(){
     observer.unobserve(entry.target);
     ensureMount(entry.target.dataset.lazyMount);
    }
-  },{rootMargin:'400px 0px'});
+  },{rootMargin:'200% 0px'});
   mountObserver=observer;
   for(const [selector,name] of regions){
    const target=document.querySelector(selector);
@@ -139,6 +139,17 @@ function wireLazyMounts(){
   if(details.open)ensureMount(name);
   details.addEventListener('toggle',()=>{if(details.open)ensureMount(name);});
  }
+ // Prepare the two small below-the-fold workflows after first paint. Their
+ // containers keep a reserved height, but mounting them before the reader
+ // reaches them removes the last source of avoidable scroll layout shifts.
+ const lazyGeneration=mountGeneration;
+ const mountBelowFold=()=>{
+  if(lazyGeneration!==mountGeneration)return;
+  ensureMount('offline');
+  ensureMount('eligibility');
+ };
+ if('requestIdleCallback' in window)requestIdleCallback(mountBelowFold,{timeout:2500});
+ else setTimeout(mountBelowFold,1200);
  // The workspace start card is the destination of the guided entry links and of
  // #workspace-overview shortcuts, and it is a small, static chunk. Mounting it with
  // the shell keeps a labelled section from sitting empty (and one pixel tall) far
@@ -312,6 +323,11 @@ app.innerHTML=`<div class="site"><a class="skip-link" href="#top">${esc(t.skipTo
  </ol>
  <details class="pathfinder-map"><summary>${esc(state.language==='fa'?'نقشهٔ مراحل':state.language==='ps'?'د ګامونو نقشه':'Step map')}</summary><div class="pathfinder-map-canvas"></div></details>
  <div class="pathfinder-live"><p class="pathfinder-eyebrow">${esc(pathUI.barrier)}</p><section id="next-steps"><h2>${fmt.format(4)} · ${esc(j.next)}</h2><div id="next-actions"><p class="empty-note">${esc(j.nextEmpty)} <a href="#assistant">${esc(j.nextEmptyCta)}</a></p></div><p>${esc(j.nextNote)}</p></section></div></section><details class="resources" id="resources"><summary>${esc(j.resources)}</summary><div id="research-explorer-mount"></div><section id="explore" class="section"><div class="section-top"><div><p class="eyebrow">BURS YAR / 01</p><h2>${esc(t.scholarships)}</h2></div><span class="sample-note">${esc(t.demo)}</span></div><div class="filters"><label><span class="sr-only">${esc(t.search)}</span><input id="search" type="search" value="${esc(state.q)}" placeholder="${esc(t.search)}" autocomplete="off"></label><label><span class="sr-only">${esc(t.country)}</span><select id="country"><option value="all">${esc(t.allCountries)}</option>${['Canada','Germany','Japan'].map(x=>`<option value="${x}" ${state.country===x?'selected':''}>${esc(localizedCountry(x,state.language))}</option>`).join('')}</select></label><label><span class="sr-only">${esc(t.degree)}</span><select id="level"><option value="all">${esc(t.allLevels)}</option>${['Undergraduate','Masters','PhD'].map(x=>`<option value="${x}" ${state.level===x?'selected':''}>${esc(localizedLevel(x,state.language))}</option>`).join('')}</select></label></div><div id="sample-results"><p class="count" role="status"></p><div id="sample-listing"></div></div><div id="detail" aria-live="polite"></div></section><section class="section about" id="about"><p class="eyebrow">BURS YAR / 03</p><h2>${esc(t.missionTitle)}</h2><p>${esc(t.missionCopy)}</p></section></details></main><footer><span>${esc(t.brand)} © 2026</span><span>${esc(t.footnote)}</span></footer></div><div id="student-dashboard" hidden></div>`;
+// The source-entry instrument is part of the assistant section's first paint.
+// Mounting it synchronously keeps the section's final height stable; the
+// heavier analysis workspace and the offline/eligibility workflows stay lazy.
+const analyzerForm=document.querySelector('#analyze-form');
+if(analyzerForm)mountAnalyzer(analyzerForm,state.language,esc,analyzerInput);
 // A language switch still re-localises the shell, but it must not throw the
 // reader to the top: keep the scroll offset and focus the picker in place.
 document.querySelector('#language').addEventListener('change',e=>{

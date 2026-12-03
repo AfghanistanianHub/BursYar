@@ -89,7 +89,8 @@ test('desktop band crops only the dead space around the arc ink', () => {
 });
 
 test('header navigation fits four items on a 320px viewport', () => {
-  assert.match(flow, /@media screen and \(max-width:380px\)\{[\s\S]*?\.editorial-nav a\{font-size:\.6875rem/);
+  assert.match(flow, /@media screen and \(max-width:900px\)\{[\s\S]*?\.editorial-nav\{[\s\S]*?gap:6px[\s\S]*?font-size:11px/);
+  assert.match(flow, /@media screen and \(max-width:380px\)\{[\s\S]*?\.editorial-nav\{gap:8px\}[\s\S]*?\.editorial-nav a\{font-size:10px;letter-spacing:0\}/);
 });
 
 test('hero instrument is one bordered surface with a labelled evidence connector', () => {

@@ -72,16 +72,25 @@ export function mountMotionStory(root, isPaused) {
   root.addEventListener('click',captureSource,true);
   // Animate an inert outline rather than duplicating or scaling readable text.
   // The real panel and keyboard focus are available throughout the transition.
-  let morphLayer;
+  let morphLayer, morphStarted=0;
   const removeMorph = () => {
     if (morphLayer) stop(morphLayer);
     morphLayer?.remove();
     morphLayer = undefined;
   };
+  // The focus scroll that follows a detail click is part of opening the panel.
+  // Cancel only a later reader scroll or a resize, so the outline is never left
+  // floating over content that has moved underneath it.
+  const cancelMorphOnScroll = () => {
+    if (morphLayer && performance.now()-morphStarted>140) removeMorph();
+  };
+  const cancelMorphOnResize = () => removeMorph();
+  window.addEventListener('scroll', cancelMorphOnScroll, {passive:true});
+  window.addEventListener('resize', cancelMorphOnResize);
   const morph = (from,to) => {
     if (blocked() || !from.width || !from.height || !to.width || !to.height) return;
-    if (from.bottom<0 || from.top>innerHeight || to.bottom<0 || to.top>innerHeight) return;
     removeMorph();
+    morphStarted=performance.now();
     const layer = document.createElement('span');
     morphLayer=layer;
     layer.setAttribute('aria-hidden','true');
@@ -106,7 +115,10 @@ export function mountMotionStory(root, isPaused) {
     const end = panel.getBoundingClientRect();
     const clamp = (n,min,max) => Math.max(min,Math.min(max,n));
     if (source && end.width > 0 && end.height > 0) {
-      if(source.card.isConnected)morph(source.card.getBoundingClientRect(),end);
+      // Use the rect captured at click time. On compact layouts focus scrolls
+      // the panel into view, so the card's live rect is already offscreen; the
+      // captured rect preserves the geometric link the reader just saw.
+      morph(source.rect,end);
       const dx = source.rect.left + source.scrollX - window.scrollX - end.left;
       const dy = source.rect.top + source.scrollY - window.scrollY - end.top;
       // Use only a bounded geometric cue; avoid moving readable text across
@@ -153,7 +165,7 @@ export function mountMotionStory(root, isPaused) {
       ['.by-story-visual','.by-story-outcome',0.8,8,0.58],
       ['.by-discovery-art','.by-discovery-marker-copy',0.8,8,0.58],
       ['.editorial-opportunity','.editorial-opportunity-num',0.9,0,0.36],
-      ['.pathfinder-timeline > li','.pathfinder-index',0.9,0,0.36],
+      ['.pathfinder-timeline','.pathfinder-index',0.9,0,0.36],
       ['.by-story-scene-copy','h2',0.96,5,0.42],
       ['.by-discovery-heading','h2',0.96,5,0.42],
       ['.editorial-selected-heading','h2',0.96,5,0.42],
@@ -175,6 +187,8 @@ export function mountMotionStory(root, isPaused) {
     disposed = true;
     detailObserver?.disconnect();
     root.removeEventListener('click',captureSource,true);
+    window.removeEventListener('scroll',cancelMorphOnScroll);
+    window.removeEventListener('resize',cancelMorphOnResize);
     sourceRect=undefined;
     removeMorph();
     workspaceObserver?.disconnect();

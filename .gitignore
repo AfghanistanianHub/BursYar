@@ -9,6 +9,8 @@ dist/
 *.db-*
 *-debug.log*
 verification/artifacts/
+# Generated motion screenshots/reports uploaded by CI, not source.
+motion-evidence/
 # Generated screenshot matrix (verification/dashboard-visual.mjs) and the
 # baseline/final PNGs referenced by audit docs: evidence only.
 verification/*.png

@@ -71,12 +71,20 @@ try {
             const {x, width} = text.getBBox();
             return x < -1 || x + width > transcript.viewBox.baseVal.width + 1;
           }).map(text => text.textContent) : ['Missing sample transcript'];
+        const navText = [...document.querySelectorAll('.editorial-nav a')].map(a => {
+          const range = document.createRange();
+          range.selectNodeContents(a);
+          const rect = range.getBoundingClientRect();
+          return {text: a.textContent.trim(), left: rect.left, right: rect.right};
+        }).sort((a, b) => a.left - b.left);
+        const navGaps = navText.slice(1).map((item, i) => +(item.left - navText[i].right).toFixed(1));
+        const navCollisions = navGaps.filter(gap => gap < 2);
         return {clippedTranscript, lang: de.lang, dir: de.dir, docOver: de.scrollWidth - de.clientWidth,
-          bodyOver: document.body.scrollWidth - document.body.clientWidth, over};
+          bodyOver: document.body.scrollWidth - document.body.clientWidth, over, navGaps, navCollisions};
       });
       const shot = `${OUT}/${locale}-${width}x${height}.png`;
       await page.screenshot({path: shot});
-      const bad = m.docOver > 1 || m.bodyOver > 1 || m.over.length > 0 || m.clippedTranscript.length > 0 || errors.length > 0;
+      const bad = m.docOver > 1 || m.bodyOver > 1 || m.over.length > 0 || m.clippedTranscript.length > 0 || m.navCollisions.length > 0 || errors.length > 0;
       if (bad) failures++;
       report.push({locale, width, height, ...m, errors, shot, ok: !bad});
       await page.close();
@@ -88,6 +96,6 @@ try {
 }
 
 writeFileSync(join(OUT, 'report.json'), JSON.stringify(report, null, 1));
-for (const r of report) console.log(`${r.ok ? 'PASS' : 'FAIL'} ${r.locale} ${r.width}×${r.height} lang=${r.lang} dir=${r.dir} docOver=${r.docOver} bodyOver=${r.bodyOver} extras=${r.over.join(';') || 'none'} errors=${r.errors.length ? r.errors.join(' | ') : 'none'}`);
+for (const r of report) console.log(`${r.ok ? 'PASS' : 'FAIL'} ${r.locale} ${r.width}×${r.height} lang=${r.lang} dir=${r.dir} docOver=${r.docOver} bodyOver=${r.bodyOver} navGaps=${r.navGaps.join(',')} extras=${r.over.join(';') || 'none'} errors=${r.errors.length ? r.errors.join(' | ') : 'none'}`);
 console.log(failures ? `\n${failures} failing combos — see ${OUT}/report.json` : '\nAll viewport and locale combinations passed.');
 process.exit(failures ? 1 : 0);

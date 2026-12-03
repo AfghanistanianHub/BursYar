@@ -221,7 +221,7 @@
     display:grid;
     grid-template-columns:repeat(4,minmax(0,1fr));
     justify-items:stretch;
-    gap:4px;
+    gap:6px;
     width:100%;
     margin:4px 0 0;
     padding:0;
@@ -231,8 +231,8 @@
   html .site>.header .editorial-nav a{
     justify-content:center;
     min-height:44px;
-    font-size:12px;
-    letter-spacing:.01em;
+    font-size:11px;
+    letter-spacing:0;
     text-align:center;
     white-space:normal;
     line-height:1.2;
@@ -241,8 +241,8 @@
 }
 @media screen and (max-width:380px){
   html .site>.header{padding-inline:12px}
-  html .site>.header .editorial-nav{gap:2px}
-  html .site>.header .editorial-nav a{font-size:.6875rem;letter-spacing:-.01em}
+  html .site>.header .editorial-nav{gap:8px}
+  html .site>.header .editorial-nav a{font-size:10px;letter-spacing:0}
 }
 @media (prefers-reduced-motion:reduce){
   html .site>.header .editorial-nav a::after{transition:none}

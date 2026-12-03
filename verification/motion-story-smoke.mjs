@@ -45,19 +45,37 @@ try {
             if(entry.interactionId)metrics.interactionMax=Math.max(metrics.interactionMax??0,entry.duration);
           },{durationThreshold:16});
           window.__motionLabMetrics=metrics;
+          window.__motionLabReset=()=>{
+            const snapshot={lcp:metrics.lcp,cls:metrics.cls,interactionMax:metrics.interactionMax};
+            metrics.lcp=null;
+            metrics.cls=0;
+            metrics.interactionMax=null;
+            windowStart=0;
+            lastShift=0;
+            windowValue=0;
+            return snapshot;
+          };
           // Record actual Web Animations calls on the detail panel and decorative layer.
           const nativeAnimate=Element.prototype.animate;
           window.__motionObserved=[];
+          window.__pathfinderAnimations=[];
+          const pathfinderSeen=new WeakSet();
           if(nativeAnimate)Element.prototype.animate=function(...args){
             const animation=nativeAnimate.apply(this,args);
             if(this.matches('#detail .detail,.by-motion-background,.by-detail-morph'))window.__motionObserved.push(this.className);
+            if(this.matches('.pathfinder-index')&&!pathfinderSeen.has(this)){
+              pathfinderSeen.add(this);
+              window.__pathfinderAnimations.push(Number(args[1]?.delay??0));
+            }
             return animation;
           };
         });
         await page.goto(url);
         await page.locator('.by-story-visual').waitFor();
-        await page.waitForTimeout(700);
+        await page.evaluate(()=>document.fonts.ready);
+        await page.waitForTimeout(900);
         await page.screenshot({path:`motion-evidence/${language}-${width}-${reducedMotion}-home.png`});
+        const initialMetrics=await page.evaluate(()=>window.__motionLabReset());
         await page.locator('.by-story-visual').scrollIntoViewIfNeeded();
         const motionLoaded=()=>performance.getEntriesByType('resource').some(entry=>/motion-story[^/]*\.js(?:\?|$)/.test(entry.name));
         if(reducedMotion==='no-preference'){
@@ -78,6 +96,14 @@ try {
           const targets=scene.locator('.by-story-outcome, .by-discovery-marker-copy, .editorial-opportunity-num, .pathfinder-index, h2');
           assert(await targets.count()>0,'Story scene must contain animation targets');
           await page.waitForFunction(elements=>elements.every(element=>element.style.opacity===''&&element.style.transform===''),await targets.elementHandles(),{timeout:5000});
+        }
+        const pathfinderDelays=await page.evaluate(()=>window.__pathfinderAnimations);
+        if(reducedMotion==='no-preference'){
+          assert(pathfinderDelays.length>=5,`PathFinder must animate every step, got ${pathfinderDelays.length}`);
+          assert(pathfinderDelays.slice(0,5).every((delay,index,list)=>index===0||delay>list[index-1]),
+            `PathFinder steps must stagger, got ${JSON.stringify(pathfinderDelays)}`);
+        }else{
+          assert.equal(pathfinderDelays.length,0,'Reduced motion must not stagger PathFinder steps');
         }
         assert.equal(await page.locator('html').getAttribute('dir'),language==='en'?'ltr':'rtl');
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow');
@@ -107,8 +133,10 @@ try {
         assert(await panel.evaluate(node=>node===document.activeElement),'Detail panel must receive focus immediately');
         if(reducedMotion==='no-preference'){
           await page.waitForFunction(()=>window.__motionObserved.includes('detail')||document.querySelector('#detail .detail')?.getAnimations().length>0);
+          assert(await page.evaluate(()=>window.__motionObserved.includes('by-detail-morph')),`Morph outline must execute at ${width}px`);
         }else{
           assert.equal(await page.evaluate(()=>window.__motionObserved.length),0,'Reduced motion must not animate optional targets');
+          assert.equal(await page.evaluate(()=>window.__motionObserved.includes('by-detail-morph')),false,'Reduced motion must not morph');
         }
         await page.waitForTimeout(550);
         assert.equal(await page.locator('.by-detail-morph').count(),0,'Morph outline must be removed after completion');
@@ -147,8 +175,18 @@ try {
           ...window.__motionLabMetrics,
           jsTransferred:performance.getEntriesByType('resource').filter(e=>/\.js(?:\?|$)/.test(e.name)).reduce((n,e)=>n+e.transferSize,0)
         }));
-        report.push({language,width,reducedMotion,...metrics});
-        console.log('MOTION_LAB',JSON.stringify(report.at(-1)));
+        const result={
+          language,width,reducedMotion,
+          initialLcp:initialMetrics.lcp,
+          initialCls:initialMetrics.cls,
+          scrollCls:metrics.cls,
+          interactionMax:metrics.interactionMax,
+          jsTransferred:metrics.jsTransferred
+        };
+        report.push(result);
+        console.log('MOTION_LAB',JSON.stringify(result));
+        assert.ok(initialMetrics.cls<0.1,`Initial CLS must stay below 0.1, got ${initialMetrics.cls}`);
+        assert.ok(metrics.cls<0.1,`Full-page scroll CLS must stay below 0.1, got ${metrics.cls}`);
         const next=language==='en'?'fa':'en';
         await page.locator('#language').selectOption(next);
         await page.waitForTimeout(400);
