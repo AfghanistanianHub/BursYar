@@ -40,6 +40,7 @@ let analyzerInput={};
 // disclosure opens, so a landing-page visit does not download every feature.
 let latestCompilation, mountGeneration=0, mountObserver, eligibilityQueue=Promise.resolve();
 const mountedAt=new Map();
+let cleanupResearchExplorer;
 const lazyMounts={
  async overview(gen){
   const {mountWorkspaceOverview}=await import('./workspace-overview.js');
@@ -49,7 +50,7 @@ const lazyMounts={
  async research(gen){
   const {mountResearchExplorer}=await import('./research-explorer.js');
   if(gen!==mountGeneration)return;
-  mountResearchExplorer(document.querySelector('#research-explorer-mount'),state.language);
+  cleanupResearchExplorer=mountResearchExplorer(document.querySelector('#research-explorer-mount'),state.language);
  },
  async analysis(gen){
   const [{mountAnalyzer},{mountAnalysisWorkspace}]=await Promise.all([import('./analyzer.js'),import('./analysis-workspace.js')]);
@@ -167,7 +168,7 @@ let cleanupReferenceHero;
 let cleanupMotionStory;
 let heroMotionPaused=false;
 let cleanupPathfinderMap;
-function render(){cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;mountGeneration++;cleanupMotionStory?.();cleanupMotionStory=undefined;cleanupReferenceHero?.();const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
+function render(){cleanupResearchExplorer?.();cleanupResearchExplorer=undefined;cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;mountGeneration++;cleanupMotionStory?.();cleanupMotionStory=undefined;cleanupReferenceHero?.();const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
 const j=journeyCopy[state.language];
 const ed={
 en:{platform:"Platform",scholarships:"Scholarships",resources:"Resources",about:"About",headlineHtml:'Start with the <span class="by-hero-accent">documents you have.</span>',lead:"Build a profile from your transcript, review what was extracted, and check it against scholarship requirements.",explore:"Explore Scholarships",pillars:[["Start with what you have","Review your information and documents when you are ready."],["Understand each requirement","See what is met, not met, or still unknown — without guessing."],["Find your next step","Turn missing evidence and unanswered questions into a practical plan."]],curated:"A place to begin.",selected:"Opportunities to explore",note:"Browse opportunities with source and verification status. Sample data is always identified.",view:"Browse scholarships",heroNote:"Explore without an account. Nothing is submitted on your behalf."},

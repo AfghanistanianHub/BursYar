@@ -26,8 +26,14 @@ export function mountResearchExplorer(root,language='en') {
  const semanticEnabled=import.meta.env?.VITE_BURSYAR_SEMANTIC_SEARCH==='1';
  const [semanticLabel,semanticLoading,semanticDone,semanticUnavailable]=semanticCopy(lang);
  let semantic=null;
- let pending=false;
+ let request=null;
  let status='';
+ const resetSemantic=()=>{
+  request?.abort();
+  request=null;
+  semantic=null;
+  status='';
+ };
 
  function render(focusId=null,selection=null){
   // Keep the native search element mounted while filtering. Replacing it on
@@ -46,7 +52,7 @@ export function mountResearchExplorer(root,language='en') {
    <div class="filters research-filters"><label for="research-search">${esc(t.search)}<input id="research-search" type="search" value="${esc(state.q)}" autocomplete="off"></label>
    <label for="research-country">${esc(t.country)}<select id="research-country"><option value="all">${esc(t.allCountries)}</option>${countries.map(country=>`<option value="${esc(country)}" ${country===state.country?'selected':''}>${esc(researchLabel(country,lang))}</option>`).join('')}</select></label>
    <label for="research-degree">${esc(t.degree)}<select id="research-degree"><option value="all">${esc(t.allDegrees)}</option>${['bachelor','master','phd'].map(degree=>`<option value="${degree}" ${degree===state.degree?'selected':''}>${esc(researchLabel(degree,lang))}</option>`).join('')}</select></label><label for="research-funding">${esc(t.funding)}<select id="research-funding"><option value="all">${esc(t.allFunding)}</option>${[['full','fullFunding'],['partial','partialFunding'],['unknown','unknownFunding']].map(([value,label])=>`<option value="${value}" ${state.funding===value?'selected':''}>${esc(t[label])}</option>`).join('')}</select></label></div>
-   ${semanticEnabled?`<button type="button" class="text-button" aria-describedby="research-semantic-status" id="research-semantic" ${pending||state.q.trim().length<3?'disabled':''}>${esc(semanticLabel)}</button><p id="research-semantic-status" role="status">${esc(status)}</p>`:''}
+   ${semanticEnabled?`<button type="button" class="text-button" aria-describedby="research-semantic-status" id="research-semantic" ${request||state.q.trim().length<3?'disabled':''}>${esc(semanticLabel)}</button><p id="research-semantic-status" role="status">${esc(status)}</p>`:''}
    <div class="research-toggles">${[['no-fee','noFee'],['no-ielts','noIelts'],['hide-past','hidePast'],['saved-only','savedOnly']].map(([id,key])=>`<label><input id="research-${id}" type="checkbox" ${state[key]?'checked':''}> ${esc(t[key])}</label>`).join('')}</div>
    <p class="muted">${esc(t.filtersNote)}</p><p>${esc(t.storageNote)}</p>
    <div class="research-actions secondary-actions"><button class="text-button" id="research-export" type="button" ${saved.length?'':'disabled'}>${esc(t.export)}</button><button class="text-button danger" id="research-clear" type="button" ${saved.length?'':'disabled'}>${esc(t.clear)}</button></div>
@@ -62,32 +68,37 @@ export function mountResearchExplorer(root,language='en') {
    newSearch.addEventListener('compositionstart',()=>{composing=true;});
    newSearch.addEventListener('compositionend',event=>{
     composing=false;
-    semantic=null;status='';state.q=event.target.value;
+    if(state.q!==event.target.value)resetSemantic();
+    state.q=event.target.value;
     render('research-search',event.target.selectionStart);
    });
    newSearch.addEventListener('input',event=>{
-    semantic=null;status='';state.q=event.target.value;
+    if(state.q!==event.target.value)resetSemantic();
+    state.q=event.target.value;
     if(composing||event.isComposing)return;
     render('research-search',event.target.selectionStart);
    });
   }
   root.querySelector('#research-semantic')?.addEventListener('click',async()=>{
    const query=state.q;
-   pending=true;status=semanticLoading;render();
+   const current=new AbortController();
+   request=current;status=semanticLoading;render();
    try{
     const {searchByMeaning}=await import('./research-semantic.js');
+    current.signal.throwIfAborted();
     const candidates=filterResearch(researchScholarships,{...state,q:''}).filter(row=>!state.savedOnly||saved.includes(row.id));
-    const ids=candidates.length?await searchByMeaning(query,candidates):[];
-    if(query===state.q){semantic={query,ids};status=semanticDone;}
-   }catch{if(query===state.q)status=semanticUnavailable;}
+    const ids=candidates.length?await searchByMeaning(query,candidates,{signal:current.signal}):[];
+    if(request===current){semantic={query,ids};status=semanticDone;}
+   }catch{if(request===current)status=semanticUnavailable;}
    finally{
-    pending=false;
-    if(query!==state.q)status='';
-    if(root.isConnected)render();
+    if(request===current){
+     request=null;
+     if(root.isConnected)render(root.contains(document.activeElement)?document.activeElement.id:null);
+    }
    }
   });
-  for(const key of ['country','degree','funding'])root.querySelector('#research-'+key).addEventListener('change',event=>{state[key]=event.target.value;render('research-'+key);});
-  for(const [id,key] of [['no-fee','noFee'],['no-ielts','noIelts'],['hide-past','hidePast'],['saved-only','savedOnly']])root.querySelector('#research-'+id).addEventListener('change',event=>{state[key]=event.target.checked;render('research-'+id);});
+  for(const key of ['country','degree','funding'])root.querySelector('#research-'+key).addEventListener('change',event=>{resetSemantic();state[key]=event.target.value;render('research-'+key);});
+  for(const [id,key] of [['no-fee','noFee'],['no-ielts','noIelts'],['hide-past','hidePast'],['saved-only','savedOnly']])root.querySelector('#research-'+id).addEventListener('change',event=>{resetSemantic();state[key]=event.target.checked;render('research-'+id);});
   root.querySelectorAll('[data-research-save]').forEach(button=>button.addEventListener('click',()=>{
    const id=button.dataset.researchSave;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
    storageFailed=!saveResearchIds(storage(),saved);render();notifySaved();
@@ -110,4 +121,5 @@ export function mountResearchExplorer(root,language='en') {
   if(focusId){const input=root.querySelector('#'+focusId);input?.focus({preventScroll:true});if(selection!==null&&typeof input?.setSelectionRange==='function')input.setSelectionRange(selection,selection);}
  }
  render();
+ return resetSemantic;
 }

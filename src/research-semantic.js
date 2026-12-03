@@ -5,14 +5,17 @@ const copy = {
 };
 export const semanticCopy = language => copy[language] ?? copy.en;
 
-export async function searchByMeaning(query, rows) {
+export async function searchByMeaning(query, rows, {signal} = {}) {
+  signal?.throwIfAborted();
   const worker = new Worker(new URL('./research-semantic-worker.js', import.meta.url), {type:'module'});
+  let timer, onAbort;
   try {
     const scores = await new Promise((resolve, reject) => {
-      const timer = setTimeout(() => reject(Error('Semantic search timed out')), 45000);
-      const finish = callback => value => {clearTimeout(timer); callback(value);};
-      worker.onmessage = finish(({data}) => data.unavailable ? reject(Error('Semantic search unavailable')) : resolve(data.scores));
-      worker.onerror = finish(() => reject(Error('Semantic worker unavailable')));
+      timer = setTimeout(() => reject(Error('Semantic search timed out')), 45000);
+      onAbort = () => reject(signal.reason);
+      signal?.addEventListener('abort', onAbort, {once:true});
+      worker.onmessage = ({data}) => data?.unavailable ? reject(Error('Semantic search unavailable')) : resolve(data?.scores);
+      worker.onerror = () => reject(Error('Semantic worker unavailable'));
       worker.postMessage({
         query:query.trim().slice(0,256),
         passages:rows.map(row => [row.title,row.provider,row.country,...row.degrees].join(' ').slice(0,512)),
@@ -23,6 +26,8 @@ export async function searchByMeaning(query, rows) {
       .sort((left,right) => right.score-left.score)
       .slice(0,5).map(row => row.id);
   } finally {
+    clearTimeout(timer);
+    if(onAbort)signal?.removeEventListener('abort', onAbort);
     worker.terminate();
   }
 }
