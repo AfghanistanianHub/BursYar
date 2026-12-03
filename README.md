@@ -199,3 +199,16 @@ to check a saved UTF-8 page of up to 512 KiB. Crawl4AI's HTML parser processes
 the file without launching a browser. The result is usable only when its text
 agrees with BursYar's source extractor. The output identifies the supplied file
 by SHA-256 and does not change catalog review dates.
+
+### PaddleOCR candidate qualification
+
+Install `scripts/requirements-paddleocr.txt` in a separate Python environment.
+Use the PaddlePaddle `arabic_PP-OCRv5_mobile_rec` model files
+(`inference.json`, `inference.pdiparams`, `inference.yml`) from
+[revision 33d9163](https://huggingface.co/PaddlePaddle/arabic_PP-OCRv5_mobile_rec/tree/33d91636a65dca87f5562cc48860332ae367ee1b).
+The reader checks their SHA-256 digests before inference. Run
+`python verification/paddle-ocr-quality.py /path/to/model /path/to/NotoSans-Regular.ttf /path/to/NotoSansArabic-Regular.ttf`
+with fonts and a Pillow build that supports bidirectional text. The benchmark
+runs on CPU against synthetic English, Persian and Pashto date images. Exit code
+1 indicates at least one incorrect date. The candidate is not used by the
+application's OCR workflow.
