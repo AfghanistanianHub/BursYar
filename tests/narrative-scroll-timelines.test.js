@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {shellSource} from './helpers/shell-source.js';
 
 const css=readFileSync(new URL('../src/homepage-flow.css',import.meta.url),'utf8');
 const block=selector=>{
@@ -41,13 +42,13 @@ test('the document particle transition rides the evidence lanes', () => {
  const travel=keyframes('by-story-particle-travel');
  assert.match(travel,/offset-distance:var\(--d/);
  // Reduced motion keeps the fragments where extraction left them.
- assert.match(css,/@media \(prefers-reduced-motion:reduce\)\{[\s\S]*?by-story-particle\{offset-distance:var\(--d/);
+ assert.match(css,/@media \(prefers-reduced-motion:\s*reduce\)\{[\s\S]*?by-story-particle\{offset-distance:var\(--d/);
  // The connector has to point at the cards in RTL too.
  assert.match(css,/html\[dir=rtl\] \.by-story-route\{transform:scaleX\(-1\)\}/);
 });
 
 test('the story markup carries a reader shell and both outcome lanes', () => {
- const markup=readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
+ const markup=shellSource();
  assert.match(markup,/by-story-paper-chrome/);
  assert.match(markup,/by-story-paper-caret/);
  for(const lane of ['by-story-lane-a','by-story-lane-b'])assert.match(markup,new RegExp(lane));

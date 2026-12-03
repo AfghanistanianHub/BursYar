@@ -1,18 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {shellSource} from './helpers/shell-source.js';
 const theme = readFileSync(new URL('../src/workspace-theme.css', import.meta.url), 'utf8');
-const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+const main = shellSource();
 
-test('hero pairs the document reader with the editable example and retains both entry actions', () => {
-  // The evidence workflow intentionally places a decorative connector between
-  // the source reader and the editable example. Assert their order rather than
-  // their former immediate adjacency, which the connector replaced.
-  const reader = main.indexOf('${heroDocumentReader(state.language)}');
-  const connector = main.indexOf('<div class="hero-evidence-connector" aria-hidden="true">');
-  const demo = main.indexOf('${heroDocumentDemo(state.language)}');
-  assert.ok(reader >= 0 && reader < connector && connector < demo, 'hero keeps reader, connector, example order');
-  assert.match(main, /<div class="hero-evidence-connector" aria-hidden="true">/);
+test('hero merges the document reader and the editable check into one instrument', () => {
+  // The reader, the evidence list and the requirement check are one surface now;
+  // there is no decorative connector between two detached cards.
+  assert.match(main, /\$\{heroInstrument\(state\.language\)\}/);
+  const actions = main.slice(main.indexOf('<div class="hero-actions">'));
+  assert.ok(actions.indexOf('href="#documents-mount" data-open=".workspace"') < actions.indexOf('href="#research-explorer-mount" data-open=".resources"'), 'document action leads');
   assert.ok(main.includes('href="#documents-mount" data-open=".workspace"'));
   assert.ok(main.includes('href="#research-explorer-mount" data-open=".resources"'));
 });

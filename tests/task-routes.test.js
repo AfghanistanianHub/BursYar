@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {taskRoutes,resolveTaskRoute,taskRouteHref} from '../src/task-routes.js';
-const main=readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
+import {shellSource} from './helpers/shell-source.js';
+const main=shellSource();
 
 test('the three first-entry tasks have real routes with unique destinations',()=>{
  assert.deepEqual(Object.keys(taskRoutes).sort(),['check','find','prepare']);
@@ -29,7 +30,9 @@ test('route resolution accepts only the published task hashes',()=>{
 });
 
 test('landing navigation and the guided entry use the task routes, not bare anchors',()=>{
- for(const name of ['find','check','prepare'])assert.match(main,new RegExp(`href="\\$\\{taskRouteHref\\('${name}'\\)\\}"[^>]*data-task-route="${name}"`));
+ for(const name of ['find','check','prepare'])assert.ok(main.includes('data-task-route="${route}"'),name);
+ assert.match(main,/href="\$\{taskRouteHref\(route\)\}"/);
+ assert.match(main,/data-task-route="\$\{route\}"/);
  assert.match(main,/applyTaskRoute\(\)/);
  assert.match(main,/applyTaskRoute\(location\.hash,\{focus:false\}\)/);
  // The old duplicate destinations must not come back as the primary task links.

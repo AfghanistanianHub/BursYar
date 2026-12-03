@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const theme = readFileSync(new URL('../src/workspace-theme.css', import.meta.url), 'utf8');
-const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+import {shellSource} from './helpers/shell-source.js';
+const main = shellSource();
 
 test('M08-1: source panel carries a visible heading reusing its label', () => {
   assert.match(main, /<section class="assistant" id="assistant" aria-labelledby="assistant-heading"><h2 id="assistant-heading">\$\{esc\(welcome\.understand\)\}<\/h2>/);

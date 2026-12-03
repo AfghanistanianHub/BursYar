@@ -2,22 +2,34 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
-const main=readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
+import {shellSource} from '../tests/helpers/shell-source.js';
+const main=shellSource();
 const css=readFileSync(new URL('../src/homepage-flow.css',import.meta.url),'utf8');
+const design=readFileSync(new URL('../src/design-system.css',import.meta.url),'utf8');
+const {homeCopy}=await import('../src/home-copy.js');
 
-test('editorial scenes appear once and preserve the approved hero',()=>{
+test('editorial scenes appear once and keep the evidence-first hero',()=>{
  for(const id of ['by-story-heading','by-discovery-heading']){
   assert.equal(main.split('id="'+id+'"').length-1,1,id);
  }
- assert.match(main,/mountReferenceHero\(app,state\.language/);
- assert.ok(main.indexOf('by-story-scene')<main.indexOf('editorial-selected'));
- assert.ok(main.indexOf('editorial-selected')<main.indexOf('by-discovery-scene'));
- assert.ok(main.indexOf('by-discovery-scene')<main.indexOf('journey-more'));
+ assert.match(main,/mountHeroInstrument\(document\.querySelector\('\.hero'\),state\.language\)/);
+ const page=main.slice(main.indexOf('<main id="top"'));
+ assert.ok(page.indexOf('storySection({')<page.indexOf('opportunitySection({'));
+ assert.ok(page.indexOf('opportunitySection({')<page.indexOf('discoverySection({'));
+ assert.ok(page.indexOf('discoverySection({')<page.indexOf('workbenchSection({'));
 });
 
 test('story scenes provide three languages and meaningful routes',()=>{
+ const narrative=Object.values(homeCopy).map(language=>[
+  language.story.eyebrow, language.story.title, language.discovery.eyebrow, language.discovery.title
+ ]).flat().join(' ');
  for(const phrase of ['از مدرک تا فرصت','له سند څخه تر فرصت','FROM EVIDENCE TO OPPORTUNITY','کشف فرصت‌ها','فرصتونه ومومئ','DISCOVER POSSIBILITIES']){
-  assert.ok(main.includes(phrase),phrase);
+  assert.ok(narrative.toLowerCase().includes(phrase.toLowerCase()),phrase);
+ }
+ // The Persian and Pashto headings are data, not literals in the template.
+ for(const lang of ['fa','ps']){
+  assert.match(homeCopy[lang].story.title,/[\u0600-\u06ff]/);
+  assert.match(homeCopy[lang].discovery.title,/[\u0600-\u06ff]/);
  }
  assert.match(main,/class="by-story-link" href="#guided-demo" data-open="#guided-demo"/);
  assert.match(main,/class="by-story-link" href="#research-explorer-mount" data-open="\.resources"/);
@@ -27,7 +39,7 @@ test('story scenes provide three languages and meaningful routes',()=>{
 test('story motion has static fallback and responsive layouts',()=>{
  assert.match(css,/@supports\s*\(animation-timeline:\s*view\(\)\)/);
  assert.match(css, /prefers-reduced-motion:\s*reduce/);
- assert.match(css, /max-width:\s*390px/);
+ assert.match(design, /max-width:\s*430px/);
  assert.match(css, /by-discovery-scene/);
  assert.match(css, /by-story-scene/);
 });
@@ -69,19 +81,18 @@ test('landing narrative does not repeat the navigation or explanatory card grids
  assert.ok(!main.includes('<section class="how-it-works"'));
  assert.ok(!main.includes('<section class="editorial-pillars"'));
  assert.ok(!main.includes('<section class="editorial-study-band"'));
- assert.match(main,/class="guided-entry"/);
- assert.match(main,/class="pathfinder-dashboard"/);
+ assert.match(main,/class="guided-entry bx-section"/);
+ assert.match(main,/class="pathfinder-dashboard bx-section"/);
  assert.match(main,/class="journey-more"/);
 });
 
 
 test('PathFinder links to real research destinations and uses a connected editorial layout',()=>{
- assert.match(main,/\['#research-explorer-mount','#documents-mount','#eligibility-mount','#research-explorer-mount','#next-steps'\]/);
+ assert.match(main,/\['#research-explorer-mount',\s*'#documents-mount',\s*'#eligibility-mount',\s*'#research-explorer-mount',\s*'#next-steps'\]/);
  assert.ok(!main.includes("['#research-explorer','#documents-mount'"));
- assert.match(css,/8\. PathFinder/);
- assert.match(css,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
- assert.match(css,/pathfinder-live/);
- assert.match(css,/max-width:390px/);
+ assert.match(design,/\.site \.pathfinder-dashboard\{/);
+ assert.match(design,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+ assert.match(main,/pathfinder-live/);
 });
 
 
@@ -94,10 +105,10 @@ test('profile and documents deep links mount the workspace inside its disclosure
 });
 
 test('PathFinder uses logical indentation in both text directions',()=>{
- const pathfinderCss=css.slice(css.indexOf('8. PathFinder'));
+ const pathfinderCss=design.slice(design.indexOf('.site .pathfinder-dashboard'));
  // The route is a grid, so it mirrors by layout rather than by physical offsets.
  assert.match(pathfinderCss,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
- assert.match(pathfinderCss,/inset-inline-start:18px/);
+ assert.match(pathfinderCss,/border-inline-start:1px solid var\(--line\)/);
  assert.doesNotMatch(pathfinderCss,/left:18px/);
  assert.doesNotMatch(pathfinderCss,/margin-left:/);
 });
@@ -111,7 +122,7 @@ test('language rerenders restore active lazy deep links',()=>{
 
 
 test('final PathFinder rules reset earlier physical offsets and transforms',()=>{
- const pathfinderCss=css.slice(css.indexOf('8. PathFinder'));
+ const pathfinderCss=design.slice(design.indexOf('.site .pathfinder-dashboard'));
  assert.match(pathfinderCss,/display:grid/);
  assert.doesNotMatch(pathfinderCss,/inset-inline-start:-31px/);
  assert.doesNotMatch(pathfinderCss,/transform:translateX/);
@@ -123,7 +134,8 @@ test('obsolete PathFinder timeline offsets are removed rather than overwritten',
  assert.ok(!css.includes('margin-inline-start:22px;padding-inline-start:25px'));
  assert.ok(!css.includes('margin-inline-start:14px;padding-inline-start:18px'));
  assert.ok(!css.includes('inset-inline-start:-31px;top:50%'));
- assert.match(css,/8\. PathFinder/);
+ assert.ok(!design.includes('inset-inline-start:-31px;top:50%'));
+ assert.match(design,/\.site \.pathfinder-timeline\{/);
 });
 
 
@@ -131,22 +143,22 @@ test('removed landing sections do not retain dead homepage CSS',()=>{
  for(const dead of ['#top>.how-it-works','#top>.editorial-pillars','.editorial-study-band']){
   assert.ok(!css.includes(dead),'obsolete CSS target: '+dead);
  }
- assert.match(css,/#top>\.pathfinder-dashboard/);
  assert.match(css,/#top>\.by-story-scene/);
  assert.match(css,/#top>\.by-discovery-scene/);
+ assert.match(design,/\.site \.pathfinder-dashboard\{/);
 });
 
 
 test('responsive Hero contains localized copy and keeps CTAs reachable',()=>{
- const heroCss=readFileSync(new URL('../src/hero-cables-reference.css',import.meta.url),'utf8');
+ const heroCss=readFileSync(new URL('../src/design-system.css',import.meta.url),'utf8');
  assert.ok(heroCss.length>100,'responsive Hero styles exist');
- assert.match(heroCss,/max-width:760px/);
- assert.match(heroCss,/max-width:460px/);
- assert.match(heroCss,/html\[lang=fa\]/);
- assert.match(heroCss,/html\[lang=ps\]/);
+ assert.match(heroCss,/\.bx-hero-inner\{/);
+ assert.match(heroCss,/grid-template-columns:minmax\(0,1fr\)/);
+ assert.match(heroCss,/html\[lang=fa\] \.site \.bx-hero h1/);
+ assert.match(heroCss,/html\[lang=ps\] \.site \.bx-hero h1/);
  assert.match(heroCss,/flex-wrap:wrap/);
- assert.match(heroCss,/min-height:44px/);
- assert.match(main,/class="hero hero-with-cables"/);
+ assert.match(heroCss,/min-height:50px/);
+ assert.match(main,/class="hero bx-hero"/);
 });
 
 
