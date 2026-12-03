@@ -4,24 +4,37 @@ import {researchScholarships, researchLabel, researchSourceUrl} from './research
 import {taskRouteHref} from './task-routes.js';
 import {localizedCountry, localizedLevel} from './catalog.js';
 
-// The homepage shell: one narrative from document to decision, in four moves.
-// It receives the localized tables render() already owns so a language switch
-// rebuilds the same structure with different words, never a different app.
+// The homepage shell: one narrative from document to decision. It receives the
+// localized tables render() already owns so a language switch rebuilds the same
+// structure with different words, never a different app. Every chapter carries the
+// same three graphic ideas — the sheet, the hairline route and the verdict — so the
+// page reads as one instrument rather than a stack of panels.
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
 const arrow = '<span aria-hidden="true">↗</span>';
 
+const stepArt = {
+ document: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h16l8 8v24H10z"/><path d="M26 6v8h8"/><path d="M15 20h14M15 25h14M15 30h9"/></svg>',
+ evidence: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h28M8 22h18M8 32h12"/><path d="M28 24l6 6-6 6" stroke-linecap="round"/><path d="M34 30H20"/></svg>',
+ requirement: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="13" r="4"/><circle cx="11" cy="24" r="4"/><circle cx="11" cy="35" r="4"/><path d="M20 13h15M20 24h15M20 35h9"/></svg>',
+ route: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22h9c6 0 6-10 12-10h7M17 22c6 0 6 10 12 10h7"/><path d="M32 8l4 4-4 4M32 28l4 4-4 4"/></svg>'
+};
+
 function chainSection({state, copy, t, j, welcome}) {
  const optionNotes = copy.chain.options;
- return `<section class="guided-entry bx-section" id="getting-started" aria-labelledby="guided-entry-heading">
-  <div class="bx-inner bx-tight">
+ const arts = ['document', 'evidence', 'requirement', 'route'];
+ return `<section class="guided-entry bx-section bx-route" id="getting-started" aria-labelledby="guided-entry-heading">
+  <div class="bx-inner">
    <div class="bx-section-head">
     <div><p class="bx-eyebrow">${esc(copy.chain.eyebrow)}</p><h2 id="guided-entry-heading">${esc(copy.chain.title)}</h2></div>
     <p class="bx-lead">${esc(copy.chain.lead)}</p>
    </div>
-   <ol class="bx-chain">
-    ${copy.chain.steps.map(([index, title, note]) => `<li class="bx-chain-step"><span class="bx-eyebrow">${esc(index)}</span><strong>${esc(title)}</strong><p>${esc(note)}</p></li>`).join('')}
-   </ol>
+   <div class="bx-route-band">
+    <span class="bx-route-rail" aria-hidden="true"></span>
+    <ol class="bx-chain">
+     ${copy.chain.steps.map(([index, title, note], i) => `<li class="bx-chain-step"><span class="bx-step-art" aria-hidden="true">${stepArt[arts[i]]}</span><span class="bx-eyebrow">${esc(index)}</span><strong>${esc(title)}</strong><p>${esc(note)}</p></li>`).join('')}
+    </ol>
+   </div>
    <div class="bx-startbar" aria-label="${esc(copy.chain.start)}">
     ${optionNotes.map(([title, note, route]) => `<a href="${taskRouteHref(route)}" data-task-route="${route}" class="guided-option"><span class="guided-icon" aria-hidden="true">${route === 'find' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>' : route === 'check' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 4h14v16H5z"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.9-3.6 3.7-5.5 7-5.5s6.1 1.9 7 5.5"/></svg>'}</span><span class="bx-copy"><strong>${esc(title)}</strong><span>${esc(note)}</span></span><span class="bx-arrow">${arrow}</span></a>`).join('')}
    </div>
@@ -87,6 +100,11 @@ function opportunitySection({copy, state}) {
   <h2 id="editorial-selected-heading">${esc(copy.opportunities.title)}</h2>
   <p class="editorial-research-disclaimer">${esc(copy.opportunities.note)}</p>
   <a class="editorial-browse-all" href="#research-explorer-mount" data-open=".resources">${esc(copy.opportunities.browse)} ${arrow}</a>
+  <figure class="bx-lead-figure" aria-hidden="true">
+   <span class="bx-lead-sheet"><i></i><i></i><i></i></span>
+   <span class="bx-lead-sheet"><i></i><i></i><i></i></span>
+   <span class="bx-lead-sheet"><i></i><i></i><i></i></span>
+  </figure>
  </div>
  <div class="editorial-opportunities">
  ${researchScholarships.slice(0, 3).map((row, i) => `<article class="editorial-opportunity">
@@ -95,10 +113,11 @@ function opportunitySection({copy, state}) {
       <p class="editorial-opportunity-meta">${esc(researchLabel(row.country, state.language))} · ${esc(row.degrees.map((degree) => researchLabel(degree, state.language)).join(' / '))}</p>
       <h3 dir="auto">${esc(row.title)}</h3>
       <p class="editorial-opportunity-provider" dir="auto">${esc(row.provider)}</p>
+      <p class="editorial-opportunity-compare"><span class="bx-slot-dots" aria-hidden="true"><i></i><i></i><i></i></span>${esc(copy.opportunities.compare)}</p>
       <span class="editorial-opportunity-status">${esc(state.language === 'fa' ? 'بررسی منبع رسمی' : state.language === 'ps' ? 'رسمي سرچینه وګورئ' : 'Check official details')}</span>
     </div>
     <a href="${esc(researchSourceUrl(row.sourceUrl) ?? '#research-explorer')}" ${researchSourceUrl(row.sourceUrl) ? 'target="_blank" rel="noopener noreferrer"' : 'data-open=".resources"'} aria-label="${esc(row.title)} — ${esc(copy.opportunities.open)}"><span aria-hidden="true">↗</span></a>
-  </article>`).join('')}
+   </article>`).join('')}
  </div>
  </div>
  </div>
@@ -128,42 +147,35 @@ function discoverySection({copy, storyCopy}) {
 </section>`;
 }
 
-function pathfinderSection({copy, pathUI, fmt, j, legend}) {
- return `<section class="pathfinder-dashboard bx-section" aria-labelledby="pathfinder-dashboard-title">
- <div class="bx-inner bx-tight">
- <div class="pathfinder-intro">
-  <p class="pathfinder-eyebrow">${esc(copy.pathfinder.eyebrow)}</p>
-  <h2 id="pathfinder-dashboard-title">${esc(copy.pathfinder.title)}</h2>
-  <p class="pathfinder-note">${esc(copy.pathfinder.note)}</p>
-  <ul class="pathfinder-legend" aria-label="${esc(j.states ?? 'Requirement states')}">
-   <li data-state="met"><i aria-hidden="true"></i>${esc(pathUI.legend?.met ?? 'Met')}</li>
-   <li data-state="not_met"><i aria-hidden="true"></i>${esc(pathUI.legend?.notMet ?? 'Not met')}</li>
-   <li data-state="unknown"><i aria-hidden="true"></i>${esc(pathUI.legend?.unknown ?? 'Unknown')}</li>
-  </ul>
- </div>
- <ol class="pathfinder-timeline">
-  ${pathUI.steps.map((step, i) => `<li><a href="${['#research-explorer-mount', '#documents-mount', '#eligibility-mount', '#research-explorer-mount', '#next-steps'][i]}" ${i < 4 ? `data-open="${['.resources', '.workspace', '#eligibility-example', '.resources'][i]}"` : ''}><span class="pathfinder-index">${fmt.format(i + 1)}</span><span class="pathfinder-step-copy"><strong>${esc(step[0])}</strong><small>${esc(step[1])}</small></span><span class="pathfinder-step-arrow" aria-hidden="true">↗</span></a></li>`).join('')}
- </ol>
- <div class="pathfinder-live">
-  <p class="pathfinder-eyebrow">${esc(copy.pathfinder.next)}</p>
-  <section id="next-steps"><h2>${fmt.format(4)} · ${esc(j.next)}</h2><div id="next-actions"><p class="empty-note">${esc(copy.pathfinder.empty)} <a href="#assistant">${esc(copy.pathfinder.emptyCta)}</a></p></div><p>${esc(copy.pathfinder.checkNote)}</p></section>
- </div>
- </div>
-</section>`;
-}
-
 function workbenchSection({copy, welcome, analysisWorkspaceCopy, state, j, t}) {
- return `<section class="bx-section" aria-labelledby="bx-workbench-title">
- <div class="bx-inner bx-tight">
+ const desk = copy.workbench.desk.map(([title, note], i) => `<li class="bx-desk-sheet" data-kind="${['profile', 'document', 'evidence', 'decision'][i]}">
+   <span class="bx-desk-no" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+   <div class="bx-desk-sheet-copy"><strong>${esc(title)}</strong><p>${esc(note)}</p></div>
+   ${i === 2 ? '<span class="bx-desk-fields" aria-hidden="true"><i></i><i></i><i></i></span>' : ''}
+   ${i === 3 ? `<span class="bx-desk-verdict" aria-hidden="true"><span data-status="met">${esc(state.language === 'fa' ? 'برآورده' : state.language === 'ps' ? 'پوره' : 'Met')}</span><span data-status="unknown">${esc(state.language === 'fa' ? 'نامشخص' : state.language === 'ps' ? 'نامعلوم' : 'Unknown')}</span></span>` : ''}
+  </li>`).join('');
+ return `<section class="bx-section bx-workspace" aria-labelledby="bx-workbench-title">
+ <div class="bx-inner">
   <div class="bx-section-head">
    <div><p class="bx-eyebrow">${esc(copy.workbench.eyebrow)}</p><h2 id="bx-workbench-title">${esc(copy.workbench.title)}</h2></div>
    <p class="bx-lead">${esc(copy.workbench.lead)}</p>
   </div>
+  <div class="bx-desk">
+   <ol class="bx-desk-stack" aria-label="${esc(copy.workbench.title)}">${desk}</ol>
+   <div class="bx-desk-copy">
+    <div class="bx-desk-actions">
+     <a class="bx-desk-action" href="#profile-mount" data-open=".workspace"><span>${esc(copy.workbench.actionProfile)}</span><span aria-hidden="true">↗</span></a>
+     <a class="bx-desk-action" href="#assistant" data-open="#assistant"><span>${esc(copy.workbench.actionSource)}</span><span aria-hidden="true">↗</span></a>
+     <a class="bx-desk-action" href="#eligibility-mount" data-open="#eligibility-example"><span>${esc(copy.workbench.actionEligibility)}</span><span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="bx-note bx-desk-note">${esc(copy.workbench.saved)}</p>
+   </div>
+  </div>
+  <div class="bx-workbench-head"><h3>${esc(copy.workbench.tools)}</h3><p class="bx-note">${esc(copy.workbench.toolsNote)}</p></div>
   <div class="bx-workbench">
-   <details class="journey-more"><summary>${esc(copy.workbench.guidance)}</summary><div id="journey-nav-mount"></div></details>
-   <section id="workspace-overview" aria-label="${esc(t.brand)}"></section>
+   <details class="journey-more"><summary>${esc(copy.workbench.guidance)}</summary><div id="journey-nav-mount"></div><section id="workspace-overview" aria-label="${esc(t.brand)}"></section></details>
    <details class="guided-demo" id="guided-demo"><summary>${esc(copy.workbench.example)}</summary><p class="guided-demo-note">${esc(welcome.demoNote)}</p><section id="analysis-workspace" aria-label="${esc((analysisWorkspaceCopy[state.language] ?? analysisWorkspaceCopy.en).title)}"></section></details>
-   <section class="assistant" id="assistant" aria-labelledby="assistant-heading"><h2 id="assistant-heading">${esc(welcome.understand)}</h2><p class="assistant-copy">${esc(welcome.understandNote)}</p><form id="analyze-form"><div id="source-entry"></div><div id="source-text" hidden><label for="requirements">${esc(t.inputLabel)}</label><textarea id="requirements" minlength="30" maxlength="12000" placeholder="${esc(t.inputPlaceholder)}" required rows="7" dir="auto"></textarea></div><div id="analysis-consent" hidden><button type="submit" class="primary-link">${esc(t.translate)}</button></div><section id="requirements-step" hidden><h2 tabindex="-1">${'2'} · ${esc(j.requirements)}</h2><div role="status" id="analysis-result" class="status" hidden></div><a class="next-link" href="#eligibility-mount" data-open="#eligibility-example">${esc(j.eligibility)}</a></section></form></section>
+   <details class="assistant" id="assistant"><summary>${esc(copy.workbench.source)}</summary><div class="bx-assistant-body"><h2 id="assistant-heading">${esc(welcome.understand)}</h2><p class="assistant-copy">${esc(welcome.understandNote)}</p><form id="analyze-form"><div id="source-entry"></div><div id="source-text" hidden><label for="requirements">${esc(t.inputLabel)}</label><textarea id="requirements" minlength="30" maxlength="12000" placeholder="${esc(t.inputPlaceholder)}" required rows="7" dir="auto"></textarea></div><div id="analysis-consent" hidden><button type="submit" class="primary-link">${esc(t.translate)}</button></div><section id="requirements-step" hidden><h2 tabindex="-1">${'2'} · ${esc(j.requirements)}</h2><div role="status" id="analysis-result" class="status" hidden></div><a class="next-link" href="#eligibility-mount" data-open="#eligibility-example">${esc(j.eligibility)}</a></section></form></div></details>
    <div id="local-workflow-mount"></div>
    <div id="eligibility-mount"></div>
    <details class="workspace"><summary>${esc(copy.workbench.setup)}</summary><div id="profile-mount"></div><div id="academic-evidence-mount"></div><div id="documents-mount"></div></details>
@@ -172,8 +184,66 @@ function workbenchSection({copy, welcome, analysisWorkspaceCopy, state, j, t}) {
 </section>`;
 }
 
-function resourcesSection({t, state, j, ed}) {
- return `<details class="resources" id="resources"><summary>${esc(j.resources)}</summary><div id="research-explorer-mount"></div><section id="explore" class="section"><div class="section-top"><div><p class="eyebrow">BURS YAR / 01</p><h2>${esc(t.scholarships)}</h2></div><span class="sample-note">${esc(t.demo)}</span></div><div class="filters"><label><span class="sr-only">${esc(t.search)}</span><input id="search" type="search" value="${esc(state.q)}" placeholder="${esc(t.search)}" autocomplete="off"></label><label><span class="sr-only">${esc(t.country)}</span><select id="country"><option value="all">${esc(t.allCountries)}</option>${['Canada', 'Germany', 'Japan'].map((x) => `<option value="${x}" ${state.country === x ? 'selected' : ''}>${esc(localizedCountry(x, state.language))}</option>`).join('')}</select></label><label><span class="sr-only">${esc(t.degree)}</span><select id="level"><option value="all">${esc(t.allLevels)}</option>${['Undergraduate', 'Masters', 'PhD'].map((x) => `<option value="${x}" ${state.level === x ? 'selected' : ''}>${esc(localizedLevel(x, state.language))}</option>`).join('')}</select></label></div><div id="sample-results"><p class="count" role="status"></p><div id="sample-listing"></div></div><div id="detail" aria-live="polite"></div></section><section class="section about" id="about"><p class="eyebrow">BURS YAR / 03</p><h2>${esc(t.missionTitle)}</h2><p>${esc(t.missionCopy)}</p></section></details>`;
+function pathfinderSection({copy, pathUI, fmt, j, legend}) {
+ const outcomeHrefs = ['#research-explorer-mount', '#documents-mount', '#research-explorer-mount'];
+ const outcomeOpen = ['.resources', '.workspace', '.resources'];
+ return `<section class="pathfinder-dashboard bx-section" aria-labelledby="pathfinder-dashboard-title">
+ <div class="bx-inner">
+ <div class="bx-section-head">
+  <div><p class="pathfinder-eyebrow">${esc(copy.pathfinder.eyebrow)}</p><h2 id="pathfinder-dashboard-title">${esc(copy.pathfinder.title)}</h2></div>
+  <p class="bx-lead">${esc(copy.pathfinder.note)}</p>
+ </div>
+ <div class="pf-board">
+  <div class="pf-stages">
+   <p class="bx-eyebrow">${esc(copy.pathfinder.legendTitle)}</p>
+   <ol class="pathfinder-timeline">
+    ${pathUI.steps.map((step, i) => `<li><a href="${['#research-explorer-mount', '#documents-mount', '#eligibility-mount', '#research-explorer-mount', '#next-steps'][i]}" ${i < 4 ? `data-open="${['.resources', '.workspace', '#eligibility-example', '.resources'][i]}"` : ''}><span class="pathfinder-index">${fmt.format(i + 1)}</span><span class="pathfinder-step-copy"><strong>${esc(step[0])}</strong><small>${esc(step[1])}</small></span></a></li>`).join('')}
+   </ol>
+  </div>
+  <ul class="pf-outcomes" aria-label="${esc(copy.pathfinder.legendTitle)}">
+   ${copy.pathfinder.outcomes.map(([status, title, note], i) => `<li class="pf-outcome" data-status="${status}">
+     <span class="pf-outcome-node" aria-hidden="true"></span>
+     <span class="pf-outcome-head"><span class="bx-status" data-status="${status}">${esc(status === 'met' ? (legend.met ?? 'Met') : status === 'not_met' ? (legend.notMet ?? 'Not met') : (legend.unknown ?? 'Unknown'))}</span><strong>${esc(title)}</strong></span>
+     <p>${esc(note)}</p>
+     <a href="${outcomeHrefs[i]}" data-open="${outcomeOpen[i]}">${esc(copy.pathfinder.outcomeCta[i])} <span aria-hidden="true">↗</span></a>
+    </li>`).join('')}
+  </ul>
+ </div>
+ <div class="pathfinder-live">
+  <p class="pathfinder-eyebrow">${esc(copy.pathfinder.next)}</p>
+  <section id="next-steps"><h2>${fmt.format(4)} · ${esc(j.next)}</h2><div id="next-actions"><p class="empty-note">${esc(copy.pathfinder.empty)} <a href="#assistant">${esc(copy.pathfinder.emptyCta)}</a></p></div><p>${esc(copy.pathfinder.checkNote)}</p></section>
+ </div>
+ </div>
+</section>`;
+}
+
+function resourcesSection({copy, t, state, j, ed}) {
+ return `<section class="bx-resources-strip" aria-labelledby="resources-heading">
+ <div class="bx-inner bx-resources-inner">
+  <div class="bx-resources-head"><p class="bx-eyebrow">BURS YAR / 03</p><h2 id="resources-heading">${esc(copy.resources.title)}</h2><p class="bx-note">${esc(copy.resources.note)}</p></div>
+  <details class="resources" id="resources"><summary>${esc(copy.resources.open)}</summary><div id="research-explorer-mount"></div><section id="explore" class="section"><div class="section-top"><div><p class="eyebrow">BURS YAR / 01</p><h2>${esc(t.scholarships)}</h2></div><span class="sample-note">${esc(t.demo)}</span></div><div class="filters"><label><span class="sr-only">${esc(t.search)}</span><input id="search" type="search" value="${esc(state.q)}" placeholder="${esc(t.search)}" autocomplete="off"></label><label><span class="sr-only">${esc(t.country)}</span><select id="country"><option value="all">${esc(t.allCountries)}</option>${['Canada', 'Germany', 'Japan'].map((x) => `<option value="${x}" ${state.country === x ? 'selected' : ''}>${esc(localizedCountry(x, state.language))}</option>`).join('')}</select></label><label><span class="sr-only">${esc(t.degree)}</span><select id="level"><option value="all">${esc(t.allLevels)}</option>${['Undergraduate', 'Masters', 'PhD'].map((x) => `<option value="${x}" ${state.level === x ? 'selected' : ''}>${esc(localizedLevel(x, state.language))}</option>`).join('')}</select></label></div><div id="sample-results"><p class="count" role="status"></p><div id="sample-listing"></div></div><div id="detail" aria-live="polite"></div></section><section class="section about" id="about"><p class="eyebrow">BURS YAR / 03</p><h2>${esc(t.missionTitle)}</h2><p>${esc(t.missionCopy)}</p></section></details>
+ </div>
+</section>`;
+}
+
+function ctaSection({copy, j}) {
+ return `<section class="bx-section bx-cta" aria-labelledby="bx-cta-title">
+ <div class="bx-inner bx-cta-inner">
+  <div class="bx-cta-copy">
+   <p class="bx-eyebrow">${esc(copy.cta.eyebrow)}</p>
+   <h2 id="bx-cta-title">${esc(copy.cta.title)}</h2>
+   <p class="bx-lead">${esc(copy.cta.lead)}</p>
+   <div class="hero-actions"><a class="primary-link" href="#documents-mount" data-open=".workspace">${esc(copy.cta.primary)}</a><a class="primary-link secondary" href="#research-explorer-mount" data-open=".resources">${esc(copy.cta.secondary)} <span aria-hidden="true">↗&#xfe0e;</span></a></div>
+   <p class="bx-note">${esc(copy.cta.trust)}</p>
+  </div>
+  <div class="bx-cta-art" aria-hidden="true">
+   <span class="bx-cta-sheet"><i></i><i></i><i></i><i></i></span>
+   <span class="bx-cta-check">✓</span>
+   <span class="bx-cta-route"></span>
+   <span class="bx-cta-target">${esc(copy.cta.secondary)} <span aria-hidden="true">↗</span></span>
+  </div>
+ </div>
+</section>`;
 }
 
 function footer({copy, t, ed}) {
@@ -234,7 +304,8 @@ export function homeShell({state, translations, ed, dashboardCopy, journeyCopy, 
  ${discoverySection({copy, storyCopy})}
  ${workbenchSection({copy, welcome: localizedWelcome, analysisWorkspaceCopy, state, j, t})}
  ${pathfinderSection({copy, pathUI, fmt, j, legend: {met: trustCopy.met, notMet: trustCopy.notMet, unknown: trustCopy.unknown}})}
- ${resourcesSection({t, state, j, ed})}
+ ${resourcesSection({copy, t, state, j, ed})}
+ ${ctaSection({copy, j})}
 </main>
 ${footer({copy, t, ed})}
 </div>

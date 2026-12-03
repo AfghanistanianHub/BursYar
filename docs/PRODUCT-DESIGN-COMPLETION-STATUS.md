@@ -70,48 +70,96 @@ on display type. Scene and PathFinder layouts use logical properties
 (`border-inline-start`, `padding-inline`), so RTL mirrors by layout rather than by
 physical offsets. Persian and Pashto screenshots are listed in §6.
 
+### Round 2 — visual quality correction
+
+The first pass fixed architecture, responsiveness and typography but still read as
+administrative panels. This pass rebuilt the homepage around one small graphic
+language — a **sheet**, a **hairline route with circular stops**, a **ledger row**
+and **one verdict chip** — and used those four parts in every chapter, light or dark.
+
+- **Hero.** One composition instead of a form: a rotated transcript plane over two
+  stacked sheets, a dashed extraction seam, and a floating requirement ledger that
+  contains the existing `#bx-degree` select (still disabled, still filled only by
+  "Read the transcript"). The old grid backdrop, icon arc and sideways word are
+  gone. Copy reduced to a headline, one lead sentence and one caveat.
+- **Route band.** The five-paragraph "how it works" chain became four stages on a
+  single hairline rail, each with one line and a linked task route.
+- **Evidence chapter.** Unchanged in intent, now the reference for the whole page:
+  document → extracted rows → two outcome cards joined by a branching rail.
+- **Opportunities.** Editorial lead row, then two quieter leads; status shown as
+  "requirements not yet compared" rather than a badge, with a stacked-sheets figure.
+- **Workspace.** A layered desk (Profile → Documents → Evidence → Decision) with
+  three real actions. The functional forms moved into a labelled tools disclosure
+  below it, so the homepage introduces the workspace without becoming a form.
+- **PathFinder.** Left: the five-step route ledger. Right: three branch rows
+  (met / unknown / not met) on a shared rail, each with its own next action, and the
+  live `#next-steps` panel underneath. React Flow and the verified intelligence are
+  untouched.
+- **Close.** A short CTA chapter using the same sheet, and a resources strip.
+- **RTL fixes found in review.** The hero transcript SVG is pinned `direction:ltr`
+  (Persian was clipping the document text), the PathFinder branch elbow no longer
+  jumps to the far side, the closing route chip moved off the sheet, and the
+  desktop ledger detail no longer wraps mid-row.
+
 ## 2. Verification performed
 
-- `npm test` on the merged branch — **739 tests: 734 passed, 0 failed, 5 skipped**
-  (`node --test`, plus `scripts/check-research.mjs`). The five skips are the
-  upstream real-service gates that need Presidio, Crawl4AI and Docling installed
-  (`# SKIP`, not disabled assertions).
-- `npm run build` — passes; `index-*.js` 148.0 kB (gzip 45.4 kB), `pdf-runtime`
-  365 kB (gzip 108 kB).
-- Responsive probe at 320, 360, 390, 430, 768, 1024, 1280, 1440, 1728, 1920 px:
-  `document.scrollWidth === clientWidth` at every width (no horizontal overflow).
-  Two clipped decorations live inside `overflow:clip` scenes by design.
-- Browser review of the rendered page at 1440 px and 390 px, in `en`, `fa` and `ps`
-  (screenshots in §6). Iterations fixed: header negative margin (32 px overflow),
-  double-applied two-column grid in the opportunities section, missing scene
-  gutters (`--landing-gutter` was undefined after the legacy token block was
-  removed), duplicate "Check official details" CTA on small screens, workbench
-  cards stretching to their neighbour's height, and missing accessible names on
-  the two concept illustrations.
-- CLS (PerformanceObserver, layout-shift without recent input):
-  - warm load: **0.0003**
-  - cold load on the Vite dev server: **0.1296**, attributed to the webfont swap
-    (Inter/Newsreader arrive at ~1.14 s in dev, before/after values differ)
-  - after scrolling the whole page: **0.005** (was 0.33 before the lazy mounts
-    were given a 1200 px root margin so their content lands offscreen)
+- `npm test` — **739 tests: 734 passed, 0 failed, 5 skipped** (`node --test` plus
+  `scripts/check-research.mjs`). The five skips are the upstream real-service gates
+  that need Presidio, Crawl4AI and Docling installed (`# SKIP`, not disabled
+  assertions). Three structural assertions were updated to the new composition
+  (hero columns/rotations, PathFinder branch layout, source-panel markup); each now
+  asserts a more specific invariant than before. No behavioural, security,
+  accessibility or data assertion was removed or relaxed.
+- `npm run build` — passes: `index-*.js` 159.38 kB (gzip 48.34 kB), `pdf-runtime`
+  365.18 kB (gzip 107.81 kB), `student-dashboard` 56.16 kB (gzip 18.56 kB),
+  `documents` 56.38 kB (gzip 19.71 kB). Motion primitives are unchanged.
+- **CLS** (`PerformanceObserver` for `layout-shift` without recent input, installed
+  by an init script *before* navigation; cold runs clear the browser cache and
+  disable it through CDP, then reload):
+
+  | Run | CLS |
+  | --- | --- |
+  | English, cold cache | **0.0001** |
+  | Farsi, cold cache | **0.034** |
+  | English, warm, full-page scroll | **0** |
+
+  Both languages are inside the 0.10 budget. The Farsi residue is a single 0.023
+  shift of `.hero-copy` at ~1.2 s while the instrument lays out after first render,
+  not a font swap (`document.fonts.status` is already `loaded`).
+- **Horizontal overflow**: `scrollWidth === clientWidth` at 1440, 768 and 390 px in
+  `en`, `fa` and `ps`. The review found and fixed a 19 px overflow at 390 px caused
+  by the closing chapter's route chip, and clipped the mobile document plane.
+- **Browser interactions executed on the running app** (Playwright, synthetic data):
+  - workspace action → the tools disclosure opens and the real panels mount;
+  - eligibility demo: degree `Master` + IELTS 7.0 → "Listed requirements met (not
+    verified)" with reasons and the hypothetical-change panel (offline, fictional
+    requirements, stated as such);
+  - document upload: submitting an untouched form returns "Tick the consent box
+    before uploading or saving a document."; with the consent box ticked and a
+    synthetic `synthetic-transcript.txt`, local parsing passes and the server
+    boundary answers "Sign in with an approved demo account before accessing private
+    documents." — the honest signed-out state, not a silent failure;
+  - language switch persists across reload; sign-in panel shows the host notice;
+    clicking sign-in reports "Google sign-in is unavailable for this version of
+    BursYar" in this workspace (no Firebase web config in this checkout), and no
+    popup or redirect is attempted.
 
 ## 3. Section status
 
 | Section | Status |
 | --- | --- |
 | Header, nav, mobile menu, account, language | Done — one system, keyboard and RTL verified |
-| Hero | Done — single evidence instrument, document-first CTA, discovery secondary |
-| Chain + entry tasks | Done — four steps, three task routes |
-| Evidence chapter | Done — full-bleed, centred measure, RTL mirrored |
-| Opportunities | Done — verified leads, official sources, no fabricated matches |
+| Hero | Done — document plane, extraction seam, floating ledger; document-first CTA |
+| Route band + entry tasks | Done — four stages on one rail, three task routes |
+| Evidence chapter | Done — document → evidence → verdicts, full-bleed, RTL mirrored |
+| Opportunities | Done — editorial leads, official sources, no fabricated matches |
 | Discovery | Done — source trail diagram with accessible description |
-| Workspace / workbench | Done structurally; flows still live in their existing modules |
-| PathFinder | Done visually (5-stop route, three verdicts); intelligence untouched |
-| Footer + secondary details | Done |
-| Document reader / eligibility | Restyled through the shared control system; labels, MET/NOT MET/UNKNOWN distinction and evidence text preserved. Not re-tested end-to-end in this environment. |
-| Student dashboard | Not reworked in this pass (untouched, still functional) |
-| Scholarship discovery | Restyled through the shared list/control system; data untouched |
-| Google sign-in | Diagnosed, not fixed — see §4 |
+| Workspace / workbench | Done — desk introduction plus three actions; real panels in a tools disclosure |
+| PathFinder | Done — five-step ledger, three branch routes with per-state actions, live next steps |
+| Closing CTA + resources | Done — one sheet, one route, one target; resources strip |
+| Document reader / eligibility | Shared control system; consent, signed-out and loading states verified in the browser; eligibility demo verified |
+| Student dashboard | Composition written on the design-system tokens; live workflow not driven (needs a signed-in account, see §5) |
+| Google sign-in | Diagnosed and honestly surfaced; external configuration still required — §4 |
 
 ## 4. Google sign-in — diagnosis and required action
 
@@ -139,16 +187,29 @@ Required external action (owner, Firebase console):
 5. Google Cloud console → APIs & Services → Credentials → the OAuth 2.0 web client →
    **Authorized JavaScript origins** must contain the same origins.
 
-Until step 3/5 are done, Google sign-in on the preview host will keep failing with
-`auth/unauthorized-domain`, and the interface now says so instead of pretending.
+**Verified independently in this workspace (round 2).** The checkout has no
+Firebase web configuration, so pressing *Sign in with Google* loads the auth module
+and reports "Google sign-in is unavailable for this version of BursYar" without
+opening a popup or redirecting — the unconfigured-build path, not the
+`auth/unauthorized-domain` path. The unauthorized-domain diagnosis therefore rests on
+Firebase's documented rule (the popup/redirect origin must be an authorized domain)
+and on the host gate in `src/auth-host.js`; it could not be reproduced live here.
+The preview build has to receive `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_PROJECT_ID`
+and `VITE_FIREBASE_AUTH_DOMAIN` for the **Preview** environment in Vercel, otherwise
+every preview reports the "unavailable for this version" state above.
+
+For step 3, copy the alias Vercel shows for the branch deployment (Vercel →
+Deployments → the deployment → Domains); preview aliases are per team and per branch,
+so the exact string is the one in that panel. Until steps 3–5 are done, Google
+sign-in on the preview host will keep failing with `auth/unauthorized-domain`, and
+the interface says so instead of pretending.
 
 ## 5. Remaining defects and limits
 
-- **Cold-load CLS 0.13** on the dev server from the webfont swap. Warm loads and
-  repeat visits measure 0.0003. A production measurement on the preview deployment
-  was not possible from here (see below); if it stays above 0.10, the fix is a
-  metric-matched fallback `@font-face` (`size-adjust`/`ascent-override`) or
-  `font-display: optional` for the display face.
+- **Cold-load CLS** is now 0.0001 (English) and 0.034 (Farsi) with a cleared cache,
+  and 0 with a warm cache, after the metric-matched fallback faces and the five font
+  preloads. The budget (0.10) is met in all three runs; a fresh deployment should be
+  measured once more on its own origin.
 - **Vercel preview: built, not rendered.** The push of `f8f5a29` produced deployment
   `dpl_EHxihQdJn29uTf25viX4hMsJPU1K` (`READY`, 35 s), aliased to
   `bursyar-git-work-restore-approved-eca994-afghan-hub-s-projects.vercel.app`.
@@ -162,15 +223,21 @@ Until step 3/5 are done, Google sign-in on the preview host will keep failing wi
   (plus the OAuth client's Authorized JavaScript origins) in the Firebase project
   `afghanistanian-scholarships`. Until then the account panel shows the honest
   notice instead of a failing button.
-- **Browser coverage.** The rendered page was reviewed at 1440 px and 390 px in
-  three languages. Intermediate widths were verified numerically (no overflow) but
-  not photographed; the mobile menu, account menu, document upload, eligibility
-  flow and dashboard were not driven end-to-end in a browser here.
+- **Browser coverage.** Reviewed at 1440, 768 and 390 px in three languages, with
+  section screenshots. Document upload was driven to the authentication boundary
+  with a synthetic text file; PDF/OCR intake needs an enrolled account and the
+  document API, neither of which is available in this workspace. The eligibility
+  demo was driven through its real interactions. The mobile menu and account menu
+  were opened, not exhaustively clicked through.
 - **Workspace left column.** The step-by-step guidance disclosure sits alone in a
   260 px column above two compact rows; it reads as intentional but is the least
   dense area of the page.
-- **Dashboard.** The student dashboard was deliberately left as-is; its visual
-  language now inherits the shared tokens, but its composition was not redesigned.
+- **Dashboard.** Its stylesheet was rewritten on the design-system tokens (no markup
+  change) and its 18 unit tests pass, but the signed-in workflow (profile, upload,
+  evidence, saved, applications, pathways, persistence) could not be exercised in a
+  browser here: the dashboard route stays hidden while signed out by design, and this
+  checkout has no Firebase configuration or document API. This is the largest
+  remaining verification gap.
 - **Branch base was behind the mission branch.** Work started from `4570cbb`,
   before the Motion milestone (`8b63606`) and the OCR/source-intelligence commits.
   The integration merges them; `docs/MOTION-COMPLETION-STATUS.md`,
@@ -185,21 +252,27 @@ Until step 3/5 are done, Google sign-in on the preview host will keep failing wi
 
 | File | What it shows |
 | --- | --- |
-| `after-desktop-1440.png` | Full page, English, 1440 px |
-| `after-desktop-1920.png` | Full page, English, 1920 px |
-| `after-story-1440.png` | Evidence chapter close-up |
-| `after-discovery-1440.png` | Discovery chapter close-up |
-| `after-fa-1440.png`, `after-ps-1440.png` | Full page, Farsi / Pashto, RTL |
-| `after-fa-390.png`, `after-ps-390.png` | Mobile, Farsi / Pashto |
-| `m2-hero.png`, `m2-chain.png`, `m2-story.png`, `m2-opp.png`, `m2-work.png` | Mobile 390 px, section by section |
-| `before-*` | The page before this pass |
+| `final-hero.png` | Hero at 1440 px (document plane, seam, ledger) |
+| `final-story.png` | Evidence chapter |
+| `final-discovery.png` | Discovery chapter |
+| `final-opportunities.png` | Opportunities |
+| `final-workspace.png` | Workspace desk and actions |
+| `final-pathfinder.png`, `final-pathfinder-fa.png` | PathFinder, English and RTL |
+| `final-cta.png`, `final-cta-390.png` | Closing chapter, desktop and mobile |
+| `final-resources.png` | Resources strip |
+| `final-eligibility.png` | Eligibility demo after a real interaction |
+| `m4-fa-hero.png`, `m4-ps-390-hero.png` | Hero in Farsi and Pashto |
+| `m2-en-768.png`, `m3-en-390-hero.png` | Tablet and mobile |
+| `before-*`, `after-*`, `v2-*`–`v6-*` | Earlier passes, for comparison |
+| `m5-dashboard-signed-out.png` | The public page shown for a signed-out `#dashboard` link |
 
 ## 7. How to resume
 
 1. `npm ci && npm test && npm run build`.
-2. `npx vite --host 0.0.0.0 --port 3015` (set
-   `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS` for the preview host).
-3. Open the page, switch language with `#language`, and re-check the screenshots in
-   §6 against the current build.
-4. For sign-in, complete §4, then verify sign-in, session restore, sign-out and
-   cross-account isolation on the preview origin.
+2. `npx vite --host 0.0.0.0 --port 3015`, with the preview hostname in
+   `server.allowedHosts` (Vite 6 ignores the env-var allowlist).
+3. Open `/#top`, switch language with `#language`, compare against §6, then run the
+   interactions listed in §2.
+4. For sign-in, complete §4 (Vercel Preview variables **and** Firebase authorized
+   domains **and** the OAuth client origins), then verify sign-in, session restore,
+   sign-out, cross-account isolation and the dashboard workflow on the preview origin.

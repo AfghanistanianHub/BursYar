@@ -6,7 +6,7 @@ import {shellSource} from './helpers/shell-source.js';
 const main = shellSource();
 
 test('M08-1: source panel carries a visible heading reusing its label', () => {
-  assert.match(main, /<section class="assistant" id="assistant" aria-labelledby="assistant-heading"><h2 id="assistant-heading">\$\{esc\(welcome\.understand\)\}<\/h2>/);
+  assert.match(main, /<details class="assistant" id="assistant"><summary>[^<]+<\/summary><div class="bx-assistant-body"><h2 id="assistant-heading">\$\{esc\(welcome\.understand\)\}<\/h2>/);
   assert.match(theme, /\.assistant>h2\{margin:0 0 4px\}/);
 });
 

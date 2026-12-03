@@ -4,6 +4,10 @@ import {homeCopy} from './home-copy.js';
 // evidence appears, requirements are compared, and one next step follows. It uses
 // sample data only and says so, and every status comes from the interaction below
 // rather than from a pre-written outcome.
+//
+// Visually it is a single composition, not a form: the transcript lies on a plane
+// with two sheets behind it, the evidence ledger floats over its lower edge, and a
+// hairline seam carries the extracted fields from one to the other.
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
 const statusCopy = {
@@ -16,13 +20,11 @@ export function heroInstrument(language = 'en') {
  const t = (homeCopy[language] ?? homeCopy.en).instrument;
  const s = statusCopy[language] ?? statusCopy.en;
  return `<div class="bx-instrument" id="bx-instrument">
-  <div class="bx-instrument-head">
-   <span class="bx-index" aria-hidden="true">01</span>
-   <strong>${esc(t.head)}</strong>
-   <span class="bx-sample">${esc(t.sample)}</span>
-  </div>
-  <div class="bx-instrument-body">
-   <div class="bx-doc-well">
+  <p class="bx-instrument-kicker"><span class="bx-index" aria-hidden="true">01</span><strong>${esc(t.head)}</strong><span class="bx-sample">${esc(t.sample)}</span></p>
+  <div class="bx-instrument-stage">
+   <div class="bx-doc-plane">
+    <span class="bx-plane-sheet bx-plane-sheet-back" aria-hidden="true"></span>
+    <span class="bx-plane-sheet bx-plane-sheet-mid" aria-hidden="true"></span>
     <figure class="bx-paper">
      <span class="bx-scan" aria-hidden="true"></span>
      <svg viewBox="0 0 300 210" role="img" aria-label="Sample academic transcript from Kabul University">
@@ -49,17 +51,18 @@ export function heroInstrument(language = 'en') {
      </svg>
     </figure>
     <p class="bx-paper-caption"><span>${esc(t.docCaption)}</span><span>1 / 2</span></p>
-    <button type="button" class="bx-read" data-bx-read aria-controls="bx-degree">${esc(t.read)} <span aria-hidden="true">→</span></button>
-    <button type="button" class="bx-motion" data-bx-motion hidden aria-pressed="false">
-     <span data-bx-motion-label>${esc(t.pause)}</span>
-    </button>
+    <div class="bx-instrument-controls">
+     <button type="button" class="bx-read" data-bx-read aria-controls="bx-degree">${esc(t.read)} <span aria-hidden="true">→</span></button>
+     <button type="button" class="bx-motion" data-bx-motion hidden aria-pressed="false"><span data-bx-motion-label>${esc(t.pause)}</span></button>
+    </div>
    </div>
+   <span class="bx-instrument-seam" aria-hidden="true"><i></i></span>
    <div class="bx-ledger">
     <div class="bx-ledger-head"><strong>${esc(t.ledgerTitle)}</strong><span>${esc(t.ledgerNote)}</span></div>
     <div class="bx-row">
      <div class="bx-row-top">
       <strong>${esc(t.degreeLabel)}</strong>
-      <span class="bx-status" id="bx-degree-status" data-status="unknown">${esc(s.unknown)}</span>
+      <span class="bx-status" id="bx-degree-status" data-status="unknown" aria-live="polite">${esc(s.unknown)}</span>
      </div>
      <label class="sr-only" for="bx-degree">${esc(t.degreeLabel)}</label>
      <select id="bx-degree" aria-describedby="bx-degree-hint" disabled>
@@ -90,6 +93,7 @@ export function heroInstrument(language = 'en') {
     </div>
    </div>
   </div>
+  <p class="bx-instrument-caption">${esc(t.stage)}</p>
  </div>`;
 }
 

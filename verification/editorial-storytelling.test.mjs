@@ -81,7 +81,7 @@ test('landing narrative does not repeat the navigation or explanatory card grids
  assert.ok(!main.includes('<section class="how-it-works"'));
  assert.ok(!main.includes('<section class="editorial-pillars"'));
  assert.ok(!main.includes('<section class="editorial-study-band"'));
- assert.match(main,/class="guided-entry bx-section"/);
+ assert.match(main,/class="guided-entry bx-section/);
  assert.match(main,/class="pathfinder-dashboard bx-section"/);
  assert.match(main,/class="journey-more"/);
 });
@@ -91,7 +91,7 @@ test('PathFinder links to real research destinations and uses a connected editor
  assert.match(main,/\['#research-explorer-mount',\s*'#documents-mount',\s*'#eligibility-mount',\s*'#research-explorer-mount',\s*'#next-steps'\]/);
  assert.ok(!main.includes("['#research-explorer','#documents-mount'"));
  assert.match(design,/\.site \.pathfinder-dashboard\{/);
- assert.match(design,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+ assert.match(design,/grid-template-columns:minmax\(0,\.7fr\) minmax\(0,1\.3fr\)/);
  assert.match(main,/pathfinder-live/);
 });
 
@@ -107,8 +107,8 @@ test('profile and documents deep links mount the workspace inside its disclosure
 test('PathFinder uses logical indentation in both text directions',()=>{
  const pathfinderCss=design.slice(design.indexOf('.site .pathfinder-dashboard'));
  // The route is a grid, so it mirrors by layout rather than by physical offsets.
- assert.match(pathfinderCss,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
- assert.match(pathfinderCss,/border-inline-start:1px solid var\(--line\)/);
+ assert.match(pathfinderCss,/@media\(min-width:920px\)\{\.site \.pf-board\{grid-template-columns:minmax\(0,\.7fr\) minmax\(0,1\.3fr\)/);
+ assert.match(pathfinderCss,/\.site \.pf-outcome::before\{[^}]*inset-inline-start:14px/);
  assert.doesNotMatch(pathfinderCss,/left:18px/);
  assert.doesNotMatch(pathfinderCss,/margin-left:/);
 });
@@ -126,7 +126,7 @@ test('final PathFinder rules reset earlier physical offsets and transforms',()=>
  assert.match(pathfinderCss,/display:grid/);
  assert.doesNotMatch(pathfinderCss,/inset-inline-start:-31px/);
  assert.doesNotMatch(pathfinderCss,/transform:translateX/);
- assert.match(pathfinderCss,/grid-template-columns:repeat\(5/);
+ assert.match(pathfinderCss,/grid-template-columns:minmax\(0,\.7fr\) minmax\(0,1\.3fr\)/);
 });
 
 

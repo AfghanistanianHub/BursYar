@@ -5,12 +5,14 @@ const en = {
  heroNote: 'Explore without an account. Nothing is submitted on your behalf.',
  instrument: {
   head: 'Document → evidence',
+  seam: 'Extracted',
+  stage: 'Reading a sample transcript',
   sample: 'Sample',
   docCaption: 'Official transcript · sample only',
   read: 'Read the transcript',
   extracted: 'Extracted evidence',
   ledgerTitle: 'Requirement check',
-  ledgerNote: 'Sample requirement',
+  ledgerNote: 'Sample',
   degreeLabel: 'Degree level',
   asks: 'The programme asks for a bachelor’s degree',
   empty: 'Select a degree',
@@ -32,19 +34,19 @@ const en = {
   play: 'Play animation',
   evidence: [
    ['Degree awarded', 'B.Sc.', 'transcript'],
-   ['Cumulative GPA', '3.72 / 4.00', 'transcript'],
+   ['GPA', '3.72/4.00', 'transcript'],
    ['Language test', 'Not found', 'unknown']
   ]
  },
  chain: {
-  eyebrow: 'How BursYar works',
-  title: 'Evidence in. Clear decisions out.',
-  lead: 'Every status traces back to a document you supplied or a source you can open yourself.',
+  eyebrow: 'The route',
+  title: 'One document. Four honest states.',
+  lead: 'Each stage is something you can open, review and correct. Nothing is inferred from a name, a country or a guess.',
   steps: [
-   ['01', 'Documents', 'A transcript, certificate or test result you already hold.'],
-   ['02', 'Evidence', 'The reader extracts fields you can review, correct or reject.'],
-   ['03', 'Requirements', 'Each one is marked met, not met or unknown — never guessed.'],
-   ['04', 'Opportunities', 'You see what is realistic, and exactly what would change it.']
+   ['01', 'Document', 'A transcript, certificate or test result you already hold.'],
+   ['02', 'Evidence', 'The fields that matter, lifted out for your review.'],
+   ['03', 'Requirement', 'Met, not met or unknown — each with its source.'],
+   ['04', 'Route', 'One next step, specific to that state.']
   ],
   start: 'Start here',
   options: [
@@ -63,10 +65,13 @@ const en = {
  },
  opportunities: {
   label: 'Opportunities to explore',
-  title: 'A place to begin.',
+  title: 'Three places to begin.',
   note: 'Research leads, not verified openings. Recheck dates and eligibility at the official source.',
   browse: 'Browse scholarships',
-  open: 'Open program source'
+  open: 'Open program source',
+  compare: 'Requirements not yet compared',
+  slot: 'Requirement',
+  featured: 'Lead'
  },
  discovery: {
   eyebrow: 'Discover possibilities',
@@ -77,21 +82,55 @@ const en = {
  },
  workbench: {
   eyebrow: 'Your workspace',
-  title: 'Everything you have, in one place.',
-  lead: 'Read a source, review your documents and check your profile. When you sign in, your work is saved to your account — never shared without you.',
+  title: 'A desk that keeps the evidence straight.',
+  lead: 'Profile, documents and requirement checks sit together. You decide what is saved and what is shared.',
   setup: 'Profile and documents',
   example: 'Guided example (fictional data)',
   guidance: 'Step-by-step guidance',
-  local: 'Assessment without an AI provider'
+  source: 'Analyse an official source',
+  local: 'Assessment without an AI provider',
+  eligibility: 'Eligibility check (fictional requirements)',
+  saved: 'Saved to your account when you sign in. Nothing is submitted on your behalf.',
+  desk: [
+   ['Profile', 'Declared once, reviewable any time.'],
+   ['Documents', 'Transcripts and certificates you add.'],
+   ['Evidence', 'Fields extracted for your approval.'],
+   ['Decision', 'A route you can act on.']
+  ],
+  actionProfile: 'Open profile and documents',
+  actionSource: 'Analyse a source',
+  actionEligibility: 'See an eligibility check',
+  tools: 'The tools behind the desk',
+  toolsNote: 'Open only what you need. Every panel reads and writes the same reviewed information.'
  },
  pathfinder: {
   eyebrow: 'PathFinder',
-  title: 'Your path, mapped.',
-  note: 'Guidance appears here once an assessment exists. Nothing is marked complete without evidence.',
+  title: 'Three verdicts. Three honest routes.',
+  note: 'A missing document is not a rejection. Each state opens exactly one next step.',
   next: 'Your next actions',
   empty: 'Your next steps will appear here after you assess a scholarship source.',
   emptyCta: 'Read a scholarship source first',
-  checkNote: 'Check unresolved conditions with the institution before applying.'
+  checkNote: 'Check unresolved conditions with the institution before applying.',
+  legendTitle: 'How a route is chosen',
+  outcomeCta: ['See how to apply', 'Add the missing evidence', 'Compare another programme'],
+  outcomes: [
+   ['met', 'Apply through the official route', 'Every stated requirement is covered by evidence you reviewed.'],
+   ['unknown', 'Collect the missing evidence', 'Not enough to decide. Ask the institution, take the test, or add the document.'],
+   ['not_met', 'Change the target, not the facts', 'A different programme, level or intake — with its own requirements.'],
+  ]
+ },
+ cta: {
+  eyebrow: 'Begin',
+  title: 'Start with the document you already have.',
+  lead: 'Reading it takes a minute. Deciding what to do next takes less.',
+  primary: 'Review my documents',
+  secondary: 'Browse scholarships',
+  trust: 'No account needed to look. Nothing is submitted for you.'
+ },
+ resources: {
+  title: 'Sources, examples and method.',
+  note: 'Open the research list, the sample records and the product method. Nothing here is an application.',
+  open: 'Open research list and method'
  },
  footer: {
   tagline: 'Evidence-grounded educational intelligence for Afghan students. Scholarships, requirements and next steps in English, Dari and Pashto.',
@@ -113,12 +152,14 @@ const fa = {
  heroNote: 'بدون حساب کاربری ببینید. هیچ درخواستی از طرف شما ارسال نمی‌شود.',
  instrument: {
   head: 'از مدرک تا شواهد',
+  seam: 'استخراج‌شده',
+  stage: 'خواندن یک ریزنمرات نمونه',
   sample: 'نمونه',
   docCaption: 'ریزنمرات رسمی · فقط نمونه',
   read: 'خواندن ریزنمرات',
   extracted: 'شواهد استخراج‌شده',
   ledgerTitle: 'بررسی شرایط',
-  ledgerNote: 'شرط نمونه',
+  ledgerNote: 'نمونه',
   degreeLabel: 'مقطع تحصیلی',
   asks: 'برنامه مدرک کارشناسی می‌خواهد',
   empty: 'انتخاب مقطع',
@@ -140,19 +181,19 @@ const fa = {
   play: 'پخش حرکت',
   evidence: [
    ['مدرک اعطاشده', 'B.Sc.', 'ریزنمرات'],
-   ['معدل کل', '۳٫۷۲ از ۴٫۰۰', 'ریزنمرات'],
+   ['معدل', '۳٫۷۲/۴٫۰۰', 'ریزنمرات'],
    ['آزمون زبان', 'یافت نشد', 'نامشخص']
   ]
  },
  chain: {
-  eyebrow: 'بورس‌یار چگونه کار می‌کند',
-  title: 'شواهد وارد می‌شود، تصمیم روشن بیرون می‌آید.',
-  lead: 'هر وضعیت به مدرکی که شما داده‌اید یا منبعی که خودتان می‌توانید باز کنید برمی‌گردد.',
+  eyebrow: 'مسیر',
+  title: 'یک مدرک، چهار وضعیت صادقانه.',
+  lead: 'هر مرحله را می‌توانید باز کنید، بازبینی و اصلاح کنید. هیچ چیز از روی نام، کشور یا حدس ساخته نمی‌شود.',
   steps: [
-   ['۰۱', 'مدارک', 'ریزنمرات، تصدیق یا نتیجهٔ آزمونی که دارید.'],
-   ['۰۲', 'شواهد', 'خوانشگر فیلدهایی را استخراج می‌کند که بازبینی و اصلاح کنید.'],
-   ['۰۳', 'شرایط', 'هر شرط برآورده، برآورده‌نشده یا نامشخص علامت می‌خورد — بدون حدس.'],
-   ['۰۴', 'فرصت‌ها', 'می‌بینید چه چیزی واقع‌بینانه است و چه چیزی آن را تغییر می‌دهد.']
+   ['۰۱', 'مدرک', 'ریزنمرات، تصدیق یا نتیجهٔ آزمونی که دارید.'],
+   ['۰۲', 'شواهد', 'همان فیلدهایی که مهم‌اند، برای بازبینی شما جدا می‌شوند.'],
+   ['۰۳', 'شرط', 'برآورده، برآورده‌نشده یا نامشخص — هر یک با منبع خود.'],
+   ['۰۴', 'مسیر', 'یک گام بعدی، دقیقاً برای همان وضعیت.']
   ],
   start: 'از اینجا شروع کنید',
   options: [
@@ -171,10 +212,13 @@ const fa = {
  },
  opportunities: {
   label: 'فرصت‌هایی برای بررسی',
-  title: 'جایی برای شروع.',
+  title: 'سه نقطهٔ شروع.',
   note: 'فرصت‌های پژوهشی، نه پذیرش تأییدشده. تاریخ‌ها و شرایط را در منبع رسمی دوباره بررسی کنید.',
   browse: 'مشاهدهٔ بورسیه‌ها',
-  open: 'بازکردن منبع برنامه'
+  open: 'بازکردن منبع برنامه',
+  compare: 'شرایط هنوز مقایسه نشده',
+  slot: 'شرط',
+  featured: 'سرنخ'
  },
  discovery: {
   eyebrow: 'کشف فرصت‌ها',
@@ -185,21 +229,55 @@ const fa = {
  },
  workbench: {
   eyebrow: 'فضای کاری شما',
-  title: 'همهٔ داشته‌های شما، در یک جا.',
-  lead: 'یک منبع را بخوانید، مدارک خود را بازبینی کنید و پروفایل خود را بسنجید. با ورود به حساب، کار شما ذخیره می‌شود و بدون اجازهٔ شما به اشتراک گذاشته نمی‌شود.',
+  title: 'میز کاری که شواهد را سرِ جای خود نگه می‌دارد.',
+  lead: 'پروفایل، مدارک و بررسی شرایط در یک جا. خودتان تعیین می‌کنید چه چیزی ذخیره یا به اشتراک گذاشته شود.',
   setup: 'پروفایل و مدارک',
   example: 'نمونهٔ راهنما (اطلاعات فرضی)',
   guidance: 'راهنمای گام‌به‌گام',
-  local: 'ارزیابی بدون ارائه‌دهندهٔ هوش مصنوعی'
+  source: 'تحلیل یک منبع رسمی',
+  local: 'ارزیابی بدون ارائه‌دهندهٔ هوش مصنوعی',
+  eligibility: 'بررسی شرایط (شرایط فرضی)',
+  saved: 'با ورود به حساب ذخیره می‌شود. هیچ درخواستی از طرف شما ارسال نمی‌شود.',
+  desk: [
+   ['پروفایل', 'یک‌بار اعلام می‌شود، هر زمان بازبینی می‌شود.'],
+   ['مدارک', 'ریزنمرات و تصدیق‌هایی که اضافه می‌کنید.'],
+   ['شواهد', 'فیلدهای استخراج‌شده برای تأیید شما.'],
+   ['تصمیم', 'مسیری که می‌توانید روی آن اقدام کنید.']
+  ],
+  actionProfile: 'بازکردن پروفایل و مدارک',
+  actionSource: 'تحلیل یک منبع',
+  actionEligibility: 'دیدن یک بررسی شرایط',
+  tools: 'ابزارهای پشت این میز',
+  toolsNote: 'فقط آنچه لازم دارید باز کنید. همهٔ بخش‌ها همان اطلاعات بازبینی‌شده را می‌خوانند.'
  },
  pathfinder: {
   eyebrow: 'مسیر‌یاب',
-  title: 'مسیر شما، روشن و مشخص.',
-  note: 'پس از ارزیابی، راهنمایی در این بخش نمایش داده می‌شود. هیچ مرحله‌ای بدون مدرک تکمیل‌شده محسوب نمی‌شود.',
+  title: 'سه حکم، سه مسیر صادقانه.',
+  note: 'نبودِ یک مدرک به معنای رد شدن نیست. هر وضعیت دقیقاً یک گام بعدی باز می‌کند.',
   next: 'گام‌های بعدی شما',
   empty: 'پس از ارزیابی منبع یک بورسیه، گام‌های بعدی شما اینجا نمایش داده می‌شود.',
   emptyCta: 'نخست منبع یک بورسیه را بخوانید',
-  checkNote: 'پیش از درخواست، شرایط حل‌نشده را با مؤسسه بررسی کنید.'
+  checkNote: 'پیش از درخواست، شرایط حل‌نشده را با مؤسسه بررسی کنید.',
+  legendTitle: 'مسیر چگونه انتخاب می‌شود',
+  outcomeCta: ['مسیر درخواست را ببینید', 'شاهد ناقص را اضافه کنید', 'برنامهٔ دیگری را مقایسه کنید'],
+  outcomes: [
+   ['met', 'از مسیر رسمی درخواست دهید', 'همهٔ شرایط اعلام‌شده با شواهد بازبینی‌شده پوشش داده شده است.'],
+   ['unknown', 'شاهد ناقص را گردآوری کنید', 'برای تصمیم کافی نیست: از مؤسسه بپرسید، آزمون دهید یا مدرک را اضافه کنید.'],
+   ['not_met', 'هدف را تغییر دهید، نه واقعیت را', 'برنامه، مقطع یا دورهٔ دیگری — با شرایط خودش.'],
+  ]
+ },
+ cta: {
+  eyebrow: 'آغاز',
+  title: 'با همان مدرکی شروع کنید که دارید.',
+  lead: 'خواندنش یک دقیقه وقت می‌گیرد؛ تصمیم بعدی کمتر.',
+  primary: 'بررسی مدارک من',
+  secondary: 'مشاهدهٔ بورسیه‌ها',
+  trust: 'برای دیدن، حساب لازم نیست. هیچ درخواستی از طرف شما ارسال نمی‌شود.'
+ },
+ resources: {
+  title: 'منابع، نمونه‌ها و روش کار.',
+  note: 'فهرست پژوهش، رکوردهای نمونه و روش محصول را باز کنید. هیچ‌کدام درخواست نیست.',
+  open: 'بازکردن فهرست پژوهش و روش'
  },
  footer: {
   tagline: 'هوش آموزشی مبتنی بر شواهد برای دانشجویان افغان؛ بورسیه‌ها، شرایط و گام‌های بعدی به انگلیسی، دری و پشتو.',
@@ -221,12 +299,14 @@ const ps = {
  heroNote: 'له حساب پرته وګورئ. ستاسو په استازیتوب هېڅ غوښتنلیک نه لېږل کېږي.',
  instrument: {
   head: 'له سند څخه شواهدو ته',
+  seam: 'رایستل شوی',
+  stage: 'د بېلګې کارنامې لوستل',
   sample: 'بېلګه',
   docCaption: 'رسمي کارنامه · یوازې بېلګه',
   read: 'کارنامه ولولئ',
   extracted: 'رایستل شوي شواهد',
   ledgerTitle: 'د شرطونو کتنه',
-  ledgerNote: 'بېلګه شرط',
+  ledgerNote: 'بېلګه',
   degreeLabel: 'د زده‌کړو کچه',
   asks: 'پروګرام لیسانس غواړي',
   empty: 'کچه وټاکئ',
@@ -248,19 +328,19 @@ const ps = {
   play: 'حرکت پیل کړئ',
   evidence: [
    ['ورکړل شوی سند', 'B.Sc.', 'کارنامه'],
-   ['ټولیز اوسط', '۳٫۷۲ له ۴٫۰۰', 'کارنامه'],
+   ['اوسط', '۳٫۷۲/۴٫۰۰', 'کارنامه'],
    ['د ژبې ازموینه', 'ونه موندل شوه', 'نامعلوم']
   ]
  },
  chain: {
-  eyebrow: 'بورس‌یار څنګه کار کوي',
-  title: 'شواهد داخلېږي. روښانه پرېکړه راوځي.',
-  lead: 'هر حالت هغه سند ته ورګرځي چې تاسو ورکړی یا هغې سرچینې ته چې پخپله یې پرانیستلای شئ.',
+  eyebrow: 'لاره',
+  title: 'یو سند، څلور رښتیني حالتونه.',
+  lead: 'هر پړاو پرانیستلای، بیاکتلای او سمولای شئ. هېڅ شی له نوم، هېواد یا اټکل څخه نه جوړېږي.',
   steps: [
-   ['۰۱', 'اسناد', 'کارنامه، تصدیق یا د ازموینې پایله چې تاسو لرئ.'],
-   ['۰۲', 'شواهد', 'لوستونکی هغه برخې راباسي چې بیاکتنه، سمون یا رد یې کړئ.'],
-   ['۰۳', 'شرطونه', 'هر شرط پوره، ناپوره یا نامعلوم ښودل کېږي — پرته له اټکل.'],
-   ['۰۴', 'فرصتونه', 'ګورئ څه واقعي دي او څه یې بدلولای شي.']
+   ['۰۱', 'سند', 'کارنامه، تصدیق یا د ازموینې پایله چې تاسو لرئ.'],
+   ['۰۲', 'شواهد', 'هغه برخې چې مهمې دي، ستاسو د بیاکتنې لپاره بېلې کېږي.'],
+   ['۰۳', 'شرط', 'پوره، ناپوره یا نامعلوم — هر یو له خپلې سرچینې سره.'],
+   ['۰۴', 'لاره', 'یو راتلونکی ګام، سم د هماغه حالت لپاره.']
   ],
   start: 'له دې ځایه پیل کړئ',
   options: [
@@ -279,10 +359,13 @@ const ps = {
  },
  opportunities: {
   label: 'د څېړلو فرصتونه',
-  title: 'د پیل ځای.',
+  title: 'د پیل درې ځایونه.',
   note: 'څېړنیز فرصتونه، نه تایید شوې پرانیستې. نېټې او شرایط په رسمي سرچینه کې بیا وګورئ.',
   browse: 'بورسونه وګورئ',
-  open: 'د پروګرام سرچینه پرانیزئ'
+  open: 'د پروګرام سرچینه پرانیزئ',
+  compare: 'شرطونه لا پرتله شوي نه دي',
+  slot: 'شرط',
+  featured: 'نښه'
  },
  discovery: {
   eyebrow: 'فرصتونه ومومئ',
@@ -293,21 +376,55 @@ const ps = {
  },
  workbench: {
   eyebrow: 'ستاسو کاري ځای',
-  title: 'هر څه چې لرئ، په یو ځای کې.',
-  lead: 'یوه سرچینه ولولئ، خپل اسناد بیاکتنه کړئ او پروفایل وګورئ. کله چې ننوځئ، کار مو ستاسو په حساب کې ساتل کېږي او پرته له اجازې نه شریکېږي.',
+  title: 'هغه مېز چې شواهد په خپل ځای ساتي.',
+  lead: 'پروفایل، اسناد او د شرطونو کتنې یو ځای دي. تاسو ټاکئ څه خوندي شي او څه شریک شي.',
   setup: 'پروفایل او اسناد',
   example: 'لارښوود بېلګه (فرضي معلومات)',
   guidance: 'ګام په ګام لارښوونې',
-  local: 'له AI پرته ارزونه'
+  source: 'رسمي سرچینه تحلیل کړئ',
+  local: 'له AI پرته ارزونه',
+  eligibility: 'د وړتوب کتنه (فرضي شرایط)',
+  saved: 'کله چې ننوځئ په حساب کې ساتل کېږي. ستاسو په استازیتوب هېڅ غوښتنلیک نه لېږل کېږي.',
+  desk: [
+   ['پروفایل', 'یو ځل څرګند شي، هر وخت بیاکتل کېږي.'],
+   ['اسناد', 'کارنامې او تصدیقونه چې تاسو زیاتوئ.'],
+   ['شواهد', 'ستاسو د تایید لپاره رایستل شوې برخې.'],
+   ['پرېکړه', 'هغه لاره چې پرې اقدام کولای شئ.'],
+  ],
+  actionProfile: 'پروفایل او اسناد پرانیزئ',
+  actionSource: 'سرچینه تحلیل کړئ',
+  actionEligibility: 'د وړتوب کتنه وګورئ',
+  tools: 'د مېز شاته وسایل',
+  toolsNote: 'یوازې هغه څه پرانیزئ چې اړتیا ورته لرئ. ټول پینلونه هغه معلومات لولي چې بیاکتل شوي.'
  },
  pathfinder: {
   eyebrow: 'لارموندونکی',
-  title: 'ستاسې لاره، روښانه.',
-  note: 'تر ارزونې وروسته دلته لارښوونې ښودل کېږي. هېڅ پړاو له شواهدو پرته بشپړ نه ګڼل کېږي.',
+  title: 'درې پرېکړې، درې رښتینې لارې.',
+  note: 'د سند نه شتون ردېدل نه دي. هر حالت یوازې یو راتلونکی ګام پرانیزي.',
   next: 'ستاسې راتلونکي ګامونه',
   empty: 'تر هغه چې د بورس سرچینه وارزوئ، ستاسو راتلونکي ګامونه دلته ښکاري.',
   emptyCta: 'لومړی د بورس سرچینه ولولئ',
-  checkNote: 'تر غوښتنلیک مخکې حل نه شوې شرایط له ادارې سره وګورئ.'
+  checkNote: 'تر غوښتنلیک مخکې حل نه شوې شرایط له ادارې سره وګورئ.',
+  legendTitle: 'لاره څنګه ټاکل کېږي',
+  outcomeCta: ['د غوښتنلیک لاره وګورئ', 'نیمګړی شاهد زیات کړئ', 'بل پروګرام پرتله کړئ'],
+  outcomes: [
+   ['met', 'د رسمي لارې له مخې غوښتنلیک', 'ټول ټاکلي شرایط ستاسو د کتل شوو شواهدو پوښلي دي.'],
+   ['unknown', 'نیمګړي شواهد راټول کړئ', 'د پرېکړې لپاره کافي نه دي: له ادارې وپوښتئ، ازموینه ورکړئ یا سند زیات کړئ.'],
+   ['not_met', 'هدف بدل کړئ، نه واقعیت', 'بل پروګرام، کچه یا دوره — له خپلو شرایطو سره.'],
+  ]
+ },
+ cta: {
+  eyebrow: 'پیل',
+  title: 'له هغه سند سره پیل وکړئ چې لرئ.',
+  lead: 'لوستل یې یوه دقیقه نیسي؛ بیا پرېکړه لږ.',
+  primary: 'زما اسناد وګورئ',
+  secondary: 'بورسونه وګورئ',
+  trust: 'د کتلو لپاره حساب نه غواړي. ستاسو په استازیتوب هېڅ نه لېږل کېږي.'
+ },
+ resources: {
+  title: 'سرچینې، بېلګې او د کار طریقه.',
+  note: 'د څېړنې لړلیک، بېلګې او د محصول طریقه پرانیزئ. هېڅ یو غوښتنلیک نه دی.',
+  open: 'د څېړنې لړلیک او طریقه پرانیزئ'
  },
  footer: {
   tagline: 'د افغان زده‌کوونکو لپاره پر شواهدو ولاړه تعلیمي ځیرکتیا؛ بورسونه، شرطونه او راتلونکي ګامونه په انګلیسي، دري او پښتو.',

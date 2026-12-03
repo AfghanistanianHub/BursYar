@@ -61,13 +61,23 @@ test('the instrument copy keeps identical keys across en/fa/ps', () => {
   }
 });
 
-test('desktop hero is two columns and one instrument, mobile is a stack', () => {
+test('desktop hero composes a document plane, a seam and one floating ledger', () => {
   assert.match(css, /\.site \.bx-hero-inner\{[^}]*grid-template-columns:minmax\(0,1fr\)/);
-  assert.match(css, /@media\(min-width:1000px\)\{\.site \.bx-hero-inner\{grid-template-columns:minmax\(0,\.92fr\) minmax\(0,1\.08fr\)\}\}/);
-  assert.match(css, /\.site \.bx-instrument\{[^}]*border:1px solid var\(--line-strong\)/);
-  assert.match(css, /\.site \.bx-instrument\{[^}]*box-shadow:var\(--shadow-lg\)/);
-  // The document and the ledger share the surface instead of floating as cards.
-  assert.match(css, /@media\(min-width:720px\)\{\.site \.bx-instrument-body\{grid-template-columns:minmax\(0,\.88fr\) minmax\(0,1\.12fr\)\}\}/);
+  assert.match(css, /@media\(min-width:1000px\)\{\.site \.bx-hero-inner\{grid-template-columns:minmax\(0,\.8fr\) minmax\(0,1\.2fr\)\}\}/);
+  // The hero is a composition with depth, not an administrative card: an angled
+  // document plane over two stacked sheets, an extraction seam, and the ledger
+  // floating over the plane's lower edge.
+  assert.match(css, /\.site \.bx-instrument-stage\{[^}]*perspective:1500px/);
+  assert.match(css, /\.site \.bx-doc-plane\{[^}]*transform:rotate\(-1\.6deg\)/);
+  assert.match(css, /\.site \.bx-doc-plane \.bx-plane-sheet-back\{transform:rotate\(3\.4deg\)/);
+  assert.match(css, /\.site \.bx-ledger\{[^}]*border:1px solid var\(--line-strong\)/);
+  assert.match(css, /\.site \.bx-ledger\{[^}]*box-shadow:var\(--shadow-lg\)/);
+  assert.match(css, /@media\(min-width:720px\)\{\.site \.bx-instrument-stage\{grid-template-columns:minmax\(0,1\.08fr\) minmax\(0,\.92fr\)/);
+  assert.match(css, /\.site \.bx-instrument-seam i\{[^}]*background:var\(--accent\)/);
+  assert.match(instrumentSource, /class="bx-instrument-seam"/);
+  assert.match(instrumentSource, /bx-plane-sheet bx-plane-sheet-back/);
+  // The old 96px graph-paper grid is gone: only the paper and one hairline arc.
+  assert.doesNotMatch(css, /\.site \.bx-hero\{[^}]*linear-gradient/);
 });
 
 test('hero keeps a document-first primary action and a discovery secondary action', () => {
