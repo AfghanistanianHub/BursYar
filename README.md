@@ -166,3 +166,13 @@ scholarship cases. The script exits unsuccessfully when any automatic gate
 fails. Passing these small checks would still require fluent review before
 using translations in the applicant workflow. The model is not wired into
 source previews or eligibility decisions.
+
+### Research review from a PDF snapshot
+
+Install `scripts/requirements-docling.txt` into a Python virtual environment and
+set `BURSYAR_DOCLING_PYTHON` to its absolute Python executable path. Run
+`npm run research:recheck -- --only=gates-cambridge-2027 --pdf=/path/to/snapshot.pdf --dry-run`
+to compare one catalog deadline with embedded text from a local PDF using the
+Docling PDF backend. The output identifies a supplied snapshot and its SHA-256.
+It does not fetch a URL or update the catalog. Limits are 5 MiB and five pages.
+Scanned PDFs require separate OCR or human review.
