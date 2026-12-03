@@ -82,6 +82,7 @@
   },
   "overrides": {
     "@grpc/grpc-js": "^1.13.6",
+    "websocket-driver": "^0.8.3",
     "firebase-tools": {
       "@opentelemetry/core": "^2.8.0",
       "uuid": "^11.1.1"

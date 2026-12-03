@@ -50,7 +50,17 @@ try {
       assert.ok(size && size.width >= 24 && size.height >= 24,
         `${language}: map link must measure at least 24×24 CSS px (${JSON.stringify(size)})`);
     }
-    await page.waitForTimeout(320);
+    if (language === 'ps') {
+      // Give the non-animated mount the same time an animation would take, then
+      // prove no Web Animations call was made for the map.
+      await page.waitForTimeout(320);
+    } else {
+      // Wait for the observed call instead of a fixed delay so React mounting
+      // under load cannot turn a real animation into a flaky failure.
+      await page.waitForFunction(() =>
+        window.__mapAnimations.some(animation => JSON.stringify(animation.keyframes).includes('opacity')),
+      {timeout:5000});
+    }
     const mapAnimations = await page.evaluate(() => window.__mapAnimations);
     if (language === 'ps') {
       assert.equal(mapAnimations.length, 0, 'reduced motion must bypass the vendored InView animation');
