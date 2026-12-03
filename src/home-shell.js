@@ -295,7 +295,26 @@ export function homeShell({state, translations, ed, dashboardCopy, journeyCopy, 
     <div class="hero-actions"><a class="primary-link" href="#documents-mount" data-open=".workspace">${esc(j.startDocuments)}</a><a class="primary-link secondary" href="#research-explorer-mount" data-open=".resources">${esc(ed.explore)} <span aria-hidden="true">↗&#xfe0e;</span></a></div>
     <p class="bx-hero-note">${esc(copy.heroNote)}</p>
    </div>
-   <div class="bx-hero-visual">${heroInstrument(state.language)}</div>
+   <div class="bx-hero-visual">
+    <div class="bx-landing-art" aria-hidden="true">
+     <svg viewBox="0 0 560 440" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <rect x="80" y="38" width="356" height="354" rx="32" fill="#E7EFF6"/>
+      <rect x="216" y="46" width="240" height="300" rx="14" fill="#C9DCEB" stroke="#B8CDDF"/>
+      <rect x="173" y="78" width="240" height="300" rx="14" fill="#D9E6F1" stroke="#C1D3E2"/>
+      <rect x="130" y="110" width="240" height="300" rx="14" fill="#FFFFFF" stroke="#CBD8E3"/>
+      <path d="M162 151h97" stroke="#21496D" stroke-width="9" stroke-linecap="round"/>
+      <path d="M162 185h176m-176 20h150m-150 20h169m-169 106h135m-135 20h111" stroke="#CBD8E3" stroke-width="5" stroke-linecap="round"/>
+      <rect x="151" y="252" width="196" height="52" rx="8" fill="#E7EFF6"/>
+      <path d="M166 272h119" stroke="#21496D" stroke-width="6" stroke-linecap="round"/>
+      <path d="M166 286h87" stroke="#AFC5D8" stroke-width="4" stroke-linecap="round"/>
+      <path d="M348 278h32q16 0 16 16v12h22" stroke="#21496D" stroke-width="2" stroke-dasharray="4 5"/>
+      <rect x="395" y="299" width="128" height="94" rx="14" fill="#FFFFFF" stroke="#CBD8E3"/>
+      <circle cx="422" cy="326" r="12" fill="#E8F1EC"/><path d="m416 326 4 4 8-9" stroke="#216847" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M442 326h57m-80 25h80m-80 14h58" stroke="#AFC5D8" stroke-width="5" stroke-linecap="round"/>
+     </svg>
+    </div>
+    <details class="bx-hero-demo"><summary>${esc(copy.story.cta)}</summary>${heroInstrument(state.language)}</details>
+   </div>
   </div>
  </section>
  ${chainSection({state, copy, t, j, welcome: localizedWelcome})}
