@@ -13,12 +13,12 @@ export async function ocrRuntime(){
   // from a real same-origin script instead of a blob: URL, and the SIMD/non-SIMD
   // LSTM core plus the traineddata are resolved inside our own origin.
   createWorker:(language,oem=1,options={},config={})=>api.createWorker(language,oem,{
+   ...options,
    workerPath:`${base}worker.min.js`,
    corePath:base,
    langPath:`${base}lang`,
    workerBlobURL:false,
-   gzip:true,
-   ...options
+   gzip:true
   },config)
  };
 }

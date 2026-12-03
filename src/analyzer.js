@@ -76,7 +76,12 @@ export function mountAnalyzer(form,language,esc,initial={}){
    if(current.signal.aborted||!form.isConnected)return;
    renderAnalysis(a,submittedSource);
   }catch(error){if(!current.signal.aborted&&form.isConnected){
-    result.textContent=error.status===401?t.unauthorized:error.status===429?t.quota:error.status===503?t.gateway:t.error;
+    const privacyNote={
+     en:'Remove personal contact or identity details and try again.',
+     fa:'اطلاعات شخصی تماس یا هویتی را حذف کنید و دوباره تلاش کنید.',
+     ps:'د شخصي اړیکو یا پېژندنې معلومات لرې کړئ او بیا هڅه وکړئ.',
+    };
+    result.textContent=error.status===422?(privacyNote[language]??privacyNote.en):error.status===401?t.unauthorized:error.status===429?t.quota:error.status===503?t.gateway:t.error;
     // No fabricated model result or automatic retry; the offline workflow uses a separate authenticated deterministic API.
     const fallback=document.createElement('button');fallback.type='button';fallback.textContent=t.offline;
     fallback.id='deterministic-fallback';fallback.addEventListener('click',()=>{

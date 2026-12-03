@@ -208,6 +208,10 @@ try {
         await new Promise(resolve => setTimeout(resolve, 60));
       }
     });
+    // A click leaves the pointer over its target; park it before evidence so a
+    // hover state is never mistaken for the resting design.
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(120);
     const metrics = await measure();
     // Pixels first: an assertion below must never cost the evidence of what the
     // screen actually looked like.

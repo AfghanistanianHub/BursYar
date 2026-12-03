@@ -1,5 +1,7 @@
 import {defineConfig} from 'vite';
 import {execFileSync} from 'node:child_process';
+import {existsSync} from 'node:fs';
+import {join} from 'node:path';
 
 // Stamp every build with the commit it came from. Vercel and GitHub Actions
 // export the commit being deployed; a local build falls back to the checkout.
@@ -20,8 +22,17 @@ function buildCommit(){
 const commit=buildCommit();
 
 export default defineConfig({
+ worker:{format:'es'},
  server:{proxy:{'/api':{target:'http://127.0.0.1:8080',changeOrigin:false}}},
  plugins:[{
+  name:'bursyar-exclude-opus-experiment',
+  apply:'build',
+  configResolved(config){
+   if(config.publicDir&&existsSync(join(config.publicDir,'models','Xenova','opus-mt-en-mul'))){
+    throw Error('OPUS-MT is experimental. Move public/models/Xenova/opus-mt-en-mul outside public/ before building.');
+   }
+  }
+ },{
   name:'bursyar-build-stamp',
   transformIndexHtml(html){return html.replace('</head>',`<meta name="bursyar-build" content="${commit}"/></head>`);}
  }]

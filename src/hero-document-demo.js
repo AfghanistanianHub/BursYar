@@ -33,7 +33,7 @@ export function heroDocumentReader(language) {
       <span class="hero-reader-badge">${t.sample}</span>
     </div>
     <div class="hero-reader-source">
-      <figure class="hero-paper-preview" aria-hidden="true">
+      <figure class="hero-paper-preview" dir="ltr" aria-hidden="true">
         <svg viewBox="0 0 152 90" width="152" height="90" focusable="false">
           <rect class="hp-page" x=".6" y=".6" width="150.8" height="88.8" rx="1.5"/>
           <text class="hp-kicker" x="11" y="13">OFFICIAL TRANSCRIPT · SAMPLE</text>

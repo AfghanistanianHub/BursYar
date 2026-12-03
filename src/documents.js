@@ -213,11 +213,12 @@ export function mountDocuments(root,language='en'){
  previewText.rows=10;previewText.maxLength=12000;previewText.dir='auto';previewText.autocomplete='off';
  const previewConfirm=element('button',t.previewConfirm,preview);previewConfirm.type='button';previewConfirm.className='primary-link';
  const previewCancel=element('button',t.previewCancel,preview);previewCancel.type='button';previewCancel.className='text-button';
- let pendingMethod=null;
- const clearPreview=()=>{pendingMethod=null;previewText.value='';preview.hidden=true;setDocumentStage('upload');};
+ let pendingMethod=null,selectionRevision=0;
+ const clearPreview=()=>{selectionRevision++;pendingMethod=null;previewText.value='';preview.hidden=true;setDocumentStage('upload');};
  previewCancel.addEventListener('click',clearPreview);
  file.addEventListener('change',clearPreview);
  paste.addEventListener('toggle',clearPreview);
+ pasted.addEventListener('input',clearPreview);
  ocrSelect.addEventListener('change',clearPreview);
  const load=element('button',t.load);load.type='button';load.className='primary-link secondary';
  const l=libraryCopy[language]??libraryCopy.en;const library=element('fieldset');element('legend',l.title,library);
@@ -363,9 +364,14 @@ export function mountDocuments(root,language='en'){
   // Signed-out visitors get the in-place sign-in action instead of local OCR
   // work whose result could never be saved.
   if(requiresSignIn){status.textContent=t.signInRequired;return;}  const selected=paste.open?new File([pasted.value],'pasted-education.txt',{type:'text/plain'}):file.files[0];
+  const revision=selectionRevision;
+  // File, OCR language, and paste controls stay usable while local OCR runs.
+  // A result belonging to a replaced selection must never re-open its preview.
+  const selectionIsCurrent=()=>revision===selectionRevision&&section.isConnected&&mountEpoch===identityEpoch&&consent.checked;
   let extracted;
   try{extracted=await extractDocumentText(selected,{ocrLanguage:ocrSelect.value});}
   catch(error){
+   if(!selectionIsCurrent())return;
    // An OCR model may return no characters, particularly on Pashto records.
    // Offer explicit manual transcription instead of inventing content.
    if(error?.code==='emptyFile'&&!paste.open&&/\.(pdf|png|jpe?g)$/i.test(selected?.name??'')){
@@ -374,6 +380,7 @@ export function mountDocuments(root,language='en'){
    }
    throw error;
   }
+  if(!selectionIsCurrent())return;
   if(extracted.method!=='utf8_text'){
    pendingMethod=extracted.method;previewText.value=extracted.text;preview.hidden=false;setDocumentStage('extract');previewText.focus();status.textContent=t.previewNote;return;
   }

@@ -15,6 +15,8 @@
 import {existsSync,writeFileSync} from 'node:fs';
 import {researchScholarships,researchDeadlineOn,researchCheckedOn} from '../src/research-catalog.js';
 import {extractArticle,sourceURL,SourceFailure} from '../engine/source-fetch.js';
+import {readPdfSnapshot} from './research-pdf-snapshot.mjs';
+import {readHtmlSnapshot} from './research-html-snapshot.mjs';
 import {assessRow,renderDraft,draftPath,isIsoDay,isDraftPath} from './research-recheck-lib.mjs';
 
 const args=process.argv.slice(2);
@@ -28,6 +30,12 @@ if(!isIsoDay(date)){
 const dryRun=Boolean(flag('dry-run'));
 const force=Boolean(flag('force'));
 const only=flag('only')&&flag('only')!==true?String(flag('only')).split(',').map(value=>value.trim()).filter(Boolean):null;
+const pdf=flag('pdf'),html=flag('html');
+const snapshot=pdf??html;
+if(snapshot!==undefined && ((pdf!==undefined&&html!==undefined)||typeof snapshot!=='string'||!snapshot||!dryRun||only?.length!==1)){
+ console.error('research:recheck — use one --pdf=<path> or --html=<path> with --dry-run and one --only=<catalog-id>');
+ process.exit(2);
+}
 const out=draftPath(date);
 // The assistant writes exactly one kind of file. Refusing anything else keeps a
 // typo from landing on source data or on a reviewed record.
@@ -44,6 +52,13 @@ const rows=only?researchScholarships.filter(row=>only.includes(row.id)):research
 if(!rows.length){
  console.error(`research:recheck — --only matched no shipped row (${only?.join(', ')})`);
  process.exit(2);
+}
+
+if(snapshot){
+ const row=rows[0],page=pdf?readPdfSnapshot(snapshot):readHtmlSnapshot(snapshot,row.sourceUrl);
+ const assessment=assessRow(row,page);
+ console.log(JSON.stringify({id:row.id,recordedDeadline:researchDeadlineOn(row),source:pdf?'operator_supplied_pdf_snapshot':'operator_supplied_html_snapshot',snapshotDigest:page.snapshotDigest,...assessment},null,2));
+ process.exit(['deadline_found','no_recorded_deadline'].includes(assessment.status)?0:1);
 }
 
 const UA='BursYar-ResearchRecheck/1.0 (+https://github.com/AfghanistanianHub/BursYar)';

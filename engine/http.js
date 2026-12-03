@@ -1,6 +1,7 @@
 import {resolveFamilyScope} from './family.js';
 import {evaluateReviewedScholarship} from './deterministic.js';
 import {authorizeAnalysisContext} from './provider-policy.js';
+import {createPresidioGuard} from './presidio.js';
 import {createSourceFetcher,SourceFailure} from './source-fetch.js';
 import {auditScholarshipEvidence} from './source-provenance.js';
 import {metaReservationUnits} from './meta-request.js';
@@ -21,7 +22,7 @@ async function readInput(req,validate=validateEvidenceRequest,maxBody=MAX_BODY){
  for await(const chunk of req){size+=chunk.length;if(size>maxBody)throw Object.assign(Error(),{status:413});chunks.push(chunk);}
  try{return validate(JSON.parse(Buffer.concat(chunks).toString('utf8')));}catch{throw Object.assign(Error(),{status:400});}
 }
-export function createInferenceServer({verify,projectId,quota,infer,origin,maxConcurrent=2,canInfer=()=>true,providers=null,catalog=null,loadFamilyGrant=null,policyContextForRequest=async()=>{throw Error('Provider policy unavailable');},documents=null,verifications=null,sources=createSourceFetcher(),capabilities=null,diagnose=record=>console.error(JSON.stringify(record))}){
+export function createInferenceServer({verify,projectId,quota,infer,origin,maxConcurrent=2,canInfer=()=>true,providers=null,catalog=null,loadFamilyGrant=null,policyContextForRequest=async()=>{throw Error('Provider policy unavailable');},documents=null,verifications=null,sources=createSourceFetcher(),capabilities=null,privacyGuard=createPresidioGuard(),diagnose=record=>console.error(JSON.stringify(record))}){
  if(!verify || !projectId || !quota || (!infer&&!providers) || !origin || !Number.isSafeInteger(maxConcurrent) || maxConcurrent<1)throw Error('Missing gateway configuration');
  // Per-class capacity (BY-11): documents, verification, sources and local
  // evaluation must not compete with each other or with model analysis. A short
@@ -196,6 +197,12 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
    if(adapter.provider!==(context.provider??'meta'))return send(res,403,{error:'Analysis unavailable for this request'});
    if(!canInfer(adapter.provider))return send(res,503,{error:'Analysis unavailable'});
    if(res.destroyed)return;
+   if(privacyGuard && adapter.provider!=='self_hosted'){
+    let blocked;
+    try{blocked=await privacyGuard(input.text,pending.signal);}catch{return send(res,503,{error:'Analysis unavailable'});}
+    if(res.destroyed)return;
+    if(blocked!==false)return send(res,422,{error:'Remove personal contact or identity details before analysis'});
+   }
    const messages=evidencePrompt(input);
    // UTF-8 bytes conservatively bound input tokens; fixed maximum output reservation.
    const units=typeof adapter.reservationUnits==='function'?adapter.reservationUnits(messages):metaReservationUnits(adapter.model,messages);

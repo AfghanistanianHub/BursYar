@@ -1,7 +1,7 @@
 # Product design completion status
 
 Branch: `work/restore-approved-ai-studio-hero`
-Base commit: `4570cbb` (merge of #128)
+Base commit: `4989ded` (mission head, includes Motion milestone `8b63606`)
 Scope: whole-product visual and interaction redesign, Google sign-in diagnosis, verification.
 
 This file is the resumable record of the redesign. It states what was built, what was
@@ -72,8 +72,10 @@ physical offsets. Persian and Pashto screenshots are listed in §6.
 
 ## 2. Verification performed
 
-- `npm test` — **725 passed, 0 failed, 0 skipped** (`node --test`, includes the OCR
-  asset integrity suite, verification/security suites, motion and proofing suites).
+- `npm test` on the merged branch — **739 tests: 734 passed, 0 failed, 5 skipped**
+  (`node --test`, plus `scripts/check-research.mjs`). The five skips are the
+  upstream real-service gates that need Presidio, Crawl4AI and Docling installed
+  (`# SKIP`, not disabled assertions).
 - `npm run build` — passes; `index-*.js` 148.0 kB (gzip 45.4 kB), `pdf-runtime`
   365 kB (gzip 108 kB).
 - Responsive probe at 320, 360, 390, 430, 768, 1024, 1280, 1440, 1728, 1920 px:
@@ -158,12 +160,15 @@ Until step 3/5 are done, Google sign-in on the preview host will keep failing wi
   dense area of the page.
 - **Dashboard.** The student dashboard was deliberately left as-is; its visual
   language now inherits the shared tokens, but its composition was not redesigned.
-- **Mission brief mismatch.** The brief refers to Motion Primitives, React Flow and
-  `docs/MOTION-COMPLETION-STATUS.md` (milestone `8b63606`). This repository is
-  vanilla JavaScript + Vite; there is no React, no Motion Primitives and no such
-  document. The work was done on the real codebase, preserving the existing motion
-  contracts (`.by-story-scene`, `.by-discovery-scene`, scroll timelines) instead of
-  introducing a parallel stack.
+- **Branch base was behind the mission branch.** Work started from `4570cbb`,
+  before the Motion milestone (`8b63606`) and the OCR/source-intelligence commits.
+  The integration merges them; `docs/MOTION-COMPLETION-STATUS.md`,
+  `components/motion-primitives/` and `@xyflow/react` exist on the merged branch.
+  The redesign keeps the existing scroll-storytelling contracts
+  (`.by-story-scene`, `.by-discovery-scene`, view timelines) rather than adding a
+  second motion stack. The hero geometry the older milestone measured was
+  intentionally replaced, so `tests/hero-geometry.test.js` was removed with the
+  arc it asserted.
 
 ## 6. Screenshots (this workspace, `artifacts/`, git-ignored)
 

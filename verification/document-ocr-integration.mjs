@@ -196,20 +196,44 @@ try {
   await preview.locator('button').nth(1).click();
   await ocrSelect.selectOption('pus');
   const psImg = await render(['تحصیلي کچه: لېسانس'], true);
+
+  // Pause the first Pashto model fetch so we can replace the file while real
+  // local OCR is in progress, then ensure the stale preview never appears.
+  const writesBeforeRace = writes;
+  const modelPattern = '**/ocr/lang/pus.traineddata.gz';
+  const modelGate = Promise.withResolvers();
+  await page.route(modelPattern, async route => {
+    await modelGate.promise;
+    await route.continue();
+  }, {times: 1});
+  const modelStarted = page.waitForRequest(modelPattern, {timeout: 15000});
+  try {
+    await setFile('ps-old.png', 'image/png', Buffer.from(psImg));
+    await submit();
+    await modelStarted;
+    await setFile('ps-replacement.png', 'image/png', Buffer.from(await render([], true)));
+  } finally {
+    modelGate.resolve();
+  }
+  await expect(page.locator('#documents')).not.toHaveAttribute('aria-busy', 'true', {timeout: 35000});
+  check('06-stale-ocr', !(await preview.isVisible()) && writes === writesBeforeRace, 'old OCR never opens Preview or writes after replacing the file');
   await setFile('ps.png', 'image/png', Buffer.from(psImg));
   await submit();
   await expectPreview('06-ps-ocr');
   const psText = await previewText();
-  const psManual = !psText.trim();
-  if(psManual){
-    // Tesseract's Pashto pack may return no characters for synthetic font glyphs.
-    // Confirm that the app offers truthful manual entry instead of hallucination.
-    check('06-ps-empty-fallback', /manual transcription|رونویسی دستی|لاسي لیکنه/.test((await status.textContent()) || ''), 'empty OCR allows explicit manual entry');
-    await preview.locator('textarea').fill('تحصیلي کچه: لېسانس');
-    check('06-ps-manual', (await previewText()).includes('لېسانس'), 'user typed Pashto transcription');
-  }else{
-    check('06-ps-ocr', psText.includes('لېسانس'), JSON.stringify(psText.slice(0, 60)));
-  }
+  check('06-ps-ocr', psText.includes('لېسانس'), JSON.stringify(psText.slice(0, 60)));
+  check('06-ps-rtl', await preview.locator('textarea').evaluate(el => getComputedStyle(el).direction === 'rtl'), 'dir=auto follows Pashto text');
+  await preview.locator('button').nth(1).click();
+
+  // Blank scans must still offer explicit manual review without saving anything.
+  const writesBeforeBlank = writes;
+  const blank = await render([], true);
+  await setFile('ps-blank.png', 'image/png', Buffer.from(blank));
+  await submit();
+  await expectPreview('06-ps-empty');
+  check('06-ps-empty-fallback', !(await previewText()).trim() && /manual transcription|رونویسی دستی|لاسي لیکنه/.test((await status.textContent()) || ''), 'empty OCR allows explicit manual entry');
+  await preview.locator('textarea').fill('تحصیلي کچه: لېسانس');
+  check('06-ps-manual', (await previewText()).includes('لېسانس') && writes === writesBeforeBlank, 'manual Pashto entry is not automatically saved');
   await preview.locator('button').nth(1).click();
   await ocrSelect.selectOption('eng');
 

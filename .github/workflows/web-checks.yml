@@ -30,6 +30,64 @@ jobs:
       # then the rehearsal against that build. A red pre-flight fails this run
       # instead of being noticed during a promotion.
       - run: npm run release:check
+  trafilatura-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install the optional extractor in an isolated virtual environment
+        run: |
+          python -m venv "$RUNNER_TEMP/bursyar-trafilatura"
+          "$RUNNER_TEMP/bursyar-trafilatura/bin/python" -m pip install --only-binary=:all: -r engine/requirements-trafilatura.txt
+      - name: Verify real Python extraction and evidence preservation
+        run: BURSYAR_TRAFILATURA_PYTHON="$RUNNER_TEMP/bursyar-trafilatura/bin/python" node verification/trafilatura-source-integration.mjs
+  docling-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install the optional PDF reader in an isolated virtual environment
+        run: |
+          python -m venv "$RUNNER_TEMP/bursyar-docling"
+          "$RUNNER_TEMP/bursyar-docling/bin/python" -m pip install --only-binary=:all: -r scripts/requirements-docling.txt
+      - name: Verify Docling PDF evidence and the dry-run boundary
+        env:
+          BURSYAR_TEST_DOCLING_PYTHON: ${{ runner.temp }}/bursyar-docling/bin/python
+        run: node --test tests/research-pdf-snapshot.test.js
+  presidio-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install the optional privacy scanner in an isolated virtual environment
+        run: |
+          python -m venv "$RUNNER_TEMP/bursyar-presidio"
+          "$RUNNER_TEMP/bursyar-presidio/bin/python" -m pip install --only-binary=:all: -r engine/requirements-presidio.txt
+      - name: Verify real privacy scanner and its gateway boundary
+        env:
+          BURSYAR_TEST_PRESIDIO_PYTHON: ${{ runner.temp }}/bursyar-presidio/bin/python
+        run: node --test engine/tests/presidio.test.js engine/provider-gateway.test.js
   emulator:
     # Pinned for the same reason as the browser job below: Playwright 1.56.1
     # has no chromium dependencies for ubuntu 26.04 (ubuntu-latest).
@@ -80,6 +138,7 @@ jobs:
       - run: node verification/dashboard-visual.mjs
       - run: node verification/auth-feedback-browser.mjs
       - run: node verification/research-browser.mjs
+      - run: node verification/semantic-search-cancellation.mjs
       - run: node verification/document-review-browser.mjs
       - run: node verification/document-library-browser.mjs
       - run: node verification/local-pdf-browser.mjs
@@ -90,6 +149,7 @@ jobs:
       - run: node verification/responsive-probe.mjs
       - run: node verification/document-production-gate-browser.mjs
       - run: node verification/audit-remediation-browser.mjs
+      - run: node verification/pathfinder-map-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

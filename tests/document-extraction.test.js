@@ -239,3 +239,85 @@ test('bitmap arriving after deadline is closed and never passed to OCR',async()=
   assert.equal(result,'extractionUnavailable');assert.equal(closed,1);assert.equal(ocrCalls,0);
  }finally{if(prior===undefined)delete globalThis.createImageBitmap;else globalThis.createImageBitmap=prior;}
 });
+
+test('empty Pashto image OCR retries once in sparse mode without changing other OCR',async()=>{
+ const prior=globalThis.createImageBitmap;
+ let closed=0,terminated=0;
+ globalThis.createImageBitmap=async()=>({width:900,height:116,close(){closed++;}});
+ try{
+  for(const [language,initial,sparse,expected,attempts] of [
+   ['pus',' \n','تحصیلي کچه: لېسانس','تحصیلي کچه: لېسانس',2],
+   ['pus','د زده کړو سند','unused','د زده کړو سند',1],
+   ['pus','','',null,2],
+   ['fas','','unused',null,1],
+   ['eng','','unused',null,1]
+  ]){
+   const calls=[];
+   const ocrLoader=async()=>({createWorker:async selected=>{
+    assert.equal(selected,language);
+    return {recognize:async(input,options)=>{
+     calls.push({input,options});
+     return {data:{text:options?sparse:initial}};
+    },terminate(){terminated++;}};
+   }});
+   const extraction=extractDocumentText(png,{ocrLanguage:language,ocrLoader});
+   if(expected)assert.deepEqual(await extraction,{text:expected,method:'local_image_ocr'});
+   else await assert.rejects(extraction,e=>e.code==='emptyFile');
+   assert.equal(calls.length,attempts);
+   assert.equal(calls[0].options,undefined);
+   if(attempts===2){
+    assert.deepEqual(calls[1].options,{tessedit_pageseg_mode:'11'});
+    assert.equal(calls[0].input,calls[1].input,'retry must reuse the same image');
+   }
+  }
+  assert.equal(closed,5);
+  assert.equal(terminated,5);
+ }finally{if(prior===undefined)delete globalThis.createImageBitmap;else globalThis.createImageBitmap=prior;}
+});
+
+test('sparse Pashto OCR consumes the original deadline and cleans up on timeout',async()=>{
+ const prior=globalThis.createImageBitmap;
+ let closed=0,terminated=0,calls=0;
+ globalThis.createImageBitmap=async()=>({width:900,height:116,close(){closed++;}});
+ try{
+  const ocrLoader=async()=>({createWorker:async()=>({
+   recognize:async(input,options)=>{calls++;return options?pending():{data:{text:''}};},
+   terminate(){terminated++;}
+  })});
+  assert.equal(await extractionOutcome(extractDocumentText(png,{ocrLanguage:'pus',ocrLoader,timeoutMs:50})),'extractionUnavailable');
+  assert.equal(calls,2);
+  assert.equal(closed,1);
+  assert.equal(terminated,1);
+ }finally{if(prior===undefined)delete globalThis.createImageBitmap;else globalThis.createImageBitmap=prior;}
+});
+
+test('scanned Pashto PDF retries only the empty page on the same worker',async()=>{
+ const prior=globalThis.document;
+ const calls=[];
+ let terminated=0;
+ globalThis.document={createElement:()=>({width:0,height:0,getContext:()=>({})})};
+ const pdfLoader=async()=>({GlobalWorkerOptions:{},getDocument:()=>({promise:Promise.resolve({
+  numPages:2,
+  getPage:async()=>({
+   getViewport:()=>({width:900,height:116}),
+   getTextContent:async()=>({items:[]}),
+   render:()=>({promise:Promise.resolve()}),cleanup(){}
+  }),destroy(){}
+ })})});
+ const ocrLoader=async()=>({createWorker:async()=>({
+  recognize:async(input,options)=>{
+   calls.push({input,options});
+   return {data:{text:['','لېسانس','د زده کړو سند'][calls.length-1]}};
+  },
+  terminate(){terminated++;}
+ })});
+ try{
+  assert.deepEqual(await extractDocumentText(pdf(),{ocrLanguage:'pus',pdfLoader,ocrLoader}),{
+   text:'لېسانس\nد زده کړو سند',method:'local_pdf_text_or_ocr'
+  });
+  assert.deepEqual(calls.map(x=>x.options),[undefined,{tessedit_pageseg_mode:'11'},undefined]);
+  assert.equal(calls[0].input,calls[1].input);
+  assert.notEqual(calls[1].input,calls[2].input);
+  assert.equal(terminated,1);
+ }finally{if(prior===undefined)delete globalThis.document;else globalThis.document=prior;}
+});
