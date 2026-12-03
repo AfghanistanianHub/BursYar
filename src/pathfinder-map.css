@@ -10,11 +10,21 @@
 }
 .pathfinder-map-canvas .react-flow__node-default {
   width: 210px;
+  padding: 7px 10px;
 }
 .pathfinder-map-canvas .react-flow__node a {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
   color: inherit;
-}
-.pathfinder-map-canvas .react-flow__node a {
   pointer-events: auto;
+}
+.pathfinder-map-canvas .react-flow__attribution a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding-inline: 4px;
+  color: #385675;
 }
