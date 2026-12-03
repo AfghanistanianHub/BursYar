@@ -142,3 +142,17 @@ There is no contribution guide yet; keep changes small, keep `npm test` green, a
 ## Licence
 
 MIT — see [LICENSE](LICENSE).
+
+### Optional on-device scholarship search
+
+Run `node scripts/prepare-semantic-assets.mjs`, then build with
+`VITE_BURSYAR_SEMANTIC_SEARCH=1 npm run build`. The script requires curl and
+checks each model file against its pinned SHA-256 digest. Build with the flag
+unset to keep the control hidden. Run
+`node verification/semantic-search-browser.mjs` against the enabled build.
+
+Transformers.js (Apache-2.0) runs the ONNX conversion of the MIT-licensed
+[intfloat multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small)
+in a same-origin Web Worker. The optional download is roughly 143 MiB. Queries
+stay in the browser. The worker is stopped after the request and exact keyword
+results and catalog filters remain available throughout.

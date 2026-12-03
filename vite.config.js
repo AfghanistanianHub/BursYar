@@ -20,6 +20,7 @@ function buildCommit(){
 const commit=buildCommit();
 
 export default defineConfig({
+ worker:{format:'es'},
  server:{proxy:{'/api':{target:'http://127.0.0.1:8080',changeOrigin:false}}},
  plugins:[{
   name:'bursyar-build-stamp',

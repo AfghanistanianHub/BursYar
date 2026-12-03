@@ -59,6 +59,7 @@
     "@fontsource/inter": "^5.3.0",
     "@fontsource/noto-naskh-arabic": "^5.3.0",
     "@fontsource/vazirmatn": "^5.3.0",
+    "@huggingface/transformers": "4.3.2",
     "@tesseract.js-data/eng": "1.0.0",
     "@tesseract.js-data/fas": "1.0.0",
     "@tesseract.js-data/pus": "1.0.0",

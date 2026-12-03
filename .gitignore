@@ -19,3 +19,6 @@ public/ocr/
 .preview/
 .work/
 artifacts/
+
+# Locally prepared, optional semantic search assets
+public/models/
