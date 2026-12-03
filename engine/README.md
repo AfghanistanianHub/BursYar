@@ -7,3 +7,12 @@ Use [INFERENCE-RUNBOOK.md](../docs/INFERENCE-RUNBOOK.md) for exact setup and rel
 The executable binds only 127.0.0.1 and fails startup if configuration is missing. No publicly deployed API. Missing credentials never produce fake analyses.
 
 `engine.js` and `engine.test.js` retain the original PR #2 baseline and are not used by the active HTTP inference path. The current runbook is [INFERENCE-RUNBOOK.md](../docs/INFERENCE-RUNBOOK.md); the historical regression handoff is archived in [checkpoint 04](../docs/archive/checkpoints/04-regression-and-resume.md).
+
+### Optional Trafilatura source extraction
+
+Install `engine/requirements-trafilatura.txt` into a Python virtual environment
+and set `BURSYAR_TRAFILATURA_PYTHON` to its absolute Python executable path.
+Trafilatura (Apache-2.0) receives bounded, already downloaded HTML over stdin.
+It can preserve article formatting on pages without semantic landmarks when its
+visible text agrees with the built-in extractor. The built-in extractor remains
+available if the worker fails, times out, or returns different text.
