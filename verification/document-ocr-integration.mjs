@@ -200,16 +200,19 @@ try {
   await submit();
   await expectPreview('06-ps-ocr');
   const psText = await previewText();
-  const psManual = !psText.trim();
-  if(psManual){
-    // Tesseract's Pashto pack may return no characters for synthetic font glyphs.
-    // Confirm that the app offers truthful manual entry instead of hallucination.
-    check('06-ps-empty-fallback', /manual transcription|رونویسی دستی|لاسي لیکنه/.test((await status.textContent()) || ''), 'empty OCR allows explicit manual entry');
-    await preview.locator('textarea').fill('تحصیلي کچه: لېسانس');
-    check('06-ps-manual', (await previewText()).includes('لېسانس'), 'user typed Pashto transcription');
-  }else{
-    check('06-ps-ocr', psText.includes('لېسانس'), JSON.stringify(psText.slice(0, 60)));
-  }
+  check('06-ps-ocr', psText.includes('لېسانس'), JSON.stringify(psText.slice(0, 60)));
+  check('06-ps-rtl', await preview.locator('textarea').evaluate(el => getComputedStyle(el).direction === 'rtl'), 'dir=auto follows Pashto text');
+  await preview.locator('button').nth(1).click();
+
+  // Blank scans must still offer explicit manual review without saving anything.
+  const writesBeforeBlank = writes;
+  const blank = await render([], true);
+  await setFile('ps-blank.png', 'image/png', Buffer.from(blank));
+  await submit();
+  await expectPreview('06-ps-empty');
+  check('06-ps-empty-fallback', !(await previewText()).trim() && /manual transcription|رونویسی دستی|لاسي لیکنه/.test((await status.textContent()) || ''), 'empty OCR allows explicit manual entry');
+  await preview.locator('textarea').fill('تحصیلي کچه: لېسانس');
+  check('06-ps-manual', (await previewText()).includes('لېسانس') && writes === writesBeforeBlank, 'manual Pashto entry is not automatically saved');
   await preview.locator('button').nth(1).click();
   await ocrSelect.selectOption('eng');
 
