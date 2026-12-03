@@ -196,6 +196,27 @@ try {
   await preview.locator('button').nth(1).click();
   await ocrSelect.selectOption('pus');
   const psImg = await render(['تحصیلي کچه: لېسانس'], true);
+
+  // Pause the first Pashto model fetch so we can replace the file while real
+  // local OCR is in progress, then ensure the stale preview never appears.
+  const writesBeforeRace = writes;
+  const modelPattern = '**/ocr/lang/pus.traineddata.gz';
+  const modelGate = Promise.withResolvers();
+  await page.route(modelPattern, async route => {
+    await modelGate.promise;
+    await route.continue();
+  }, {times: 1});
+  const modelStarted = page.waitForRequest(modelPattern, {timeout: 15000});
+  try {
+    await setFile('ps-old.png', 'image/png', Buffer.from(psImg));
+    await submit();
+    await modelStarted;
+    await setFile('ps-replacement.png', 'image/png', Buffer.from(await render([], true)));
+  } finally {
+    modelGate.resolve();
+  }
+  await expect(page.locator('#documents')).not.toHaveAttribute('aria-busy', 'true', {timeout: 35000});
+  check('06-stale-ocr', !(await preview.isVisible()) && writes === writesBeforeRace, 'old OCR never opens Preview or writes after replacing the file');
   await setFile('ps.png', 'image/png', Buffer.from(psImg));
   await submit();
   await expectPreview('06-ps-ocr');
