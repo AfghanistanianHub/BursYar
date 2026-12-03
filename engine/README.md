@@ -35,3 +35,15 @@ returning matching text. If the worker fails, the gateway stops the request.
 The Presidio recognizers cover selected email addresses, telephone numbers, and
 labeled passport numbers. This pattern-based check does not detect every kind
 of personal information and does not change original evidence.
+
+CI exercises the actual MIT-licensed [Presidio](https://mcr.microsoft.com/en-us/product/presidio-analyzer/about)
+worker and the real analysis route with synthetic English, Dari, and Pashto text.
+Recognized patterns must stop the request before quota or provider invocation;
+clean examples must reach only a fake provider in the test. The CI job installs
+no language model and does not enable the scanner on a deployment. To run the
+same checks locally:
+
+```sh
+BURSYAR_TEST_PRESIDIO_PYTHON=/absolute/path/to/venv/bin/python \
+  node --test engine/tests/presidio.test.js engine/provider-gateway.test.js
+```

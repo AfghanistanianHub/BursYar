@@ -48,6 +48,26 @@ jobs:
           "$RUNNER_TEMP/bursyar-trafilatura/bin/python" -m pip install --only-binary=:all: -r engine/requirements-trafilatura.txt
       - name: Verify real Python extraction and evidence preservation
         run: BURSYAR_TRAFILATURA_PYTHON="$RUNNER_TEMP/bursyar-trafilatura/bin/python" node verification/trafilatura-source-integration.mjs
+  presidio-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install the optional privacy scanner in an isolated virtual environment
+        run: |
+          python -m venv "$RUNNER_TEMP/bursyar-presidio"
+          "$RUNNER_TEMP/bursyar-presidio/bin/python" -m pip install --only-binary=:all: -r engine/requirements-presidio.txt
+      - name: Verify real privacy scanner and its gateway boundary
+        env:
+          BURSYAR_TEST_PRESIDIO_PYTHON: ${{ runner.temp }}/bursyar-presidio/bin/python
+        run: node --test engine/tests/presidio.test.js engine/provider-gateway.test.js
   emulator:
     # Pinned for the same reason as the browser job below: Playwright 1.56.1
     # has no chromium dependencies for ubuntu 26.04 (ubuntu-latest).
