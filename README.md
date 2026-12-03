@@ -156,3 +156,13 @@ Transformers.js (Apache-2.0) runs the ONNX conversion of the MIT-licensed
 in a same-origin Web Worker. The optional download is roughly 143 MiB. Queries
 stay in the browser. The worker is stopped after the request and exact keyword
 results and catalog filters remain available throughout.
+
+### OPUS-MT translation qualification check
+
+Run `node scripts/prepare-semantic-assets.mjs --opus`, then
+`node verification/opus-translation.mjs`. The pinned Helsinki-NLP OPUS-MT
+candidate (Apache-2.0) runs on CPU against synthetic Persian and Pashto
+scholarship cases. The script exits unsuccessfully when any automatic gate
+fails. Passing these small checks would still require fluent review before
+using translations in the applicant workflow. The model is not wired into
+source previews or eligibility decisions.
