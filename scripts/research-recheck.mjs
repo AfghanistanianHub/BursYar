@@ -16,6 +16,7 @@ import {existsSync,writeFileSync} from 'node:fs';
 import {researchScholarships,researchDeadlineOn,researchCheckedOn} from '../src/research-catalog.js';
 import {extractArticle,sourceURL,SourceFailure} from '../engine/source-fetch.js';
 import {readPdfSnapshot} from './research-pdf-snapshot.mjs';
+import {readHtmlSnapshot} from './research-html-snapshot.mjs';
 import {assessRow,renderDraft,draftPath,isIsoDay,isDraftPath} from './research-recheck-lib.mjs';
 
 const args=process.argv.slice(2);
@@ -29,9 +30,10 @@ if(!isIsoDay(date)){
 const dryRun=Boolean(flag('dry-run'));
 const force=Boolean(flag('force'));
 const only=flag('only')&&flag('only')!==true?String(flag('only')).split(',').map(value=>value.trim()).filter(Boolean):null;
-const snapshot=flag('pdf');
-if(snapshot!==undefined && (typeof snapshot!=='string'||!snapshot||!dryRun||only?.length!==1)){
- console.error('research:recheck — use --pdf=<path> with --dry-run and one --only=<catalog-id>');
+const pdf=flag('pdf'),html=flag('html');
+const snapshot=pdf??html;
+if(snapshot!==undefined && ((pdf!==undefined&&html!==undefined)||typeof snapshot!=='string'||!snapshot||!dryRun||only?.length!==1)){
+ console.error('research:recheck — use one --pdf=<path> or --html=<path> with --dry-run and one --only=<catalog-id>');
  process.exit(2);
 }
 const out=draftPath(date);
@@ -53,8 +55,9 @@ if(!rows.length){
 }
 
 if(snapshot){
- const row=rows[0],page=readPdfSnapshot(snapshot),assessment=assessRow(row,page);
- console.log(JSON.stringify({id:row.id,recordedDeadline:researchDeadlineOn(row),source:'operator_supplied_pdf_snapshot',snapshotDigest:page.snapshotDigest,...assessment},null,2));
+ const row=rows[0],page=pdf?readPdfSnapshot(snapshot):readHtmlSnapshot(snapshot,row.sourceUrl);
+ const assessment=assessRow(row,page);
+ console.log(JSON.stringify({id:row.id,recordedDeadline:researchDeadlineOn(row),source:pdf?'operator_supplied_pdf_snapshot':'operator_supplied_html_snapshot',snapshotDigest:page.snapshotDigest,...assessment},null,2));
  process.exit(['deadline_found','no_recorded_deadline'].includes(assessment.status)?0:1);
 }
 

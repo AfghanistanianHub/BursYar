@@ -189,3 +189,13 @@ The Docling CI check uses synthetic text-layer PDFs and verifies that the
 dry-run reports an exact printed date and preserves a nearby negative
 condition. A missing date or a scan without embedded text requires review.
 This check does not approve a deadline, certify a source, or enable OCR.
+
+### Research review from an HTML snapshot
+
+Install `scripts/requirements-crawl4ai.txt` into a Python virtual environment and
+set `BURSYAR_CRAWL4AI_PYTHON` to its absolute Python executable path. Use
+`npm run research:recheck -- --only=gates-cambridge-2027 --html=/path/to/snapshot.html --dry-run`
+to check a saved UTF-8 page of up to 512 KiB. Crawl4AI's HTML parser processes
+the file without launching a browser. The result is usable only when its text
+agrees with BursYar's source extractor. The output identifies the supplied file
+by SHA-256 and does not change catalog review dates.
