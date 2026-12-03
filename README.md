@@ -167,6 +167,14 @@ fails. Passing these small checks would still require fluent review before
 using translations in the applicant workflow. The model is not wired into
 source previews or eligibility decisions.
 
+The pinned candidate failed all four automatic checks on the initial run:
+Persian and Pashto deadline and fee examples. The Pashto deadline dropped the
+day of the month. Keep the original source as evidence and do not enable this
+model for applicants. The experiment downloads model files under the ignored
+`artifacts/opus-models/` directory, outside Vite’s public assets. If an older
+checkout staged the model under `public/models/Xenova/opus-mt-en-mul`, move
+that directory outside `public/` before building; the build rejects it.
+
 ### Research review from a PDF snapshot
 
 Install `scripts/requirements-docling.txt` into a Python virtual environment and

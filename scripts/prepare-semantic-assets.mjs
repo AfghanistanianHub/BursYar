@@ -7,8 +7,8 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
-const output=join(root,'public/models');
 const opus=process.argv.includes('--opus');
+const output=join(root,opus?'artifacts/opus-models':'public/models');
 const model=opus?'Xenova/opus-mt-en-mul':'Xenova/multilingual-e5-small';
 const revision=opus?'e57f9759f8e1e9ed97067bfc11e53e1eab63e57e':'761b726dd34fb83930e26aab4e9ac3899aa1fa78';
 const files=opus?{
@@ -44,14 +44,16 @@ for(const [file,expected] of Object.entries(files)){
  bytes+=(await stat(target)).size;
 }
 
-const require=createRequire(import.meta.url);
-const transformersRequire=createRequire(require.resolve('@huggingface/transformers'));
-const ortDist=dirname(transformersRequire.resolve('onnxruntime-web'));
-const ortOutput=join(output,'ort');
-await mkdir(ortOutput,{recursive:true});
-for(const file of ['ort-wasm-simd-threaded.mjs','ort-wasm-simd-threaded.wasm']){
- const source=join(ortDist,file);
- await copyFile(source,join(ortOutput,file));
- bytes+=(await stat(source)).size;
+if(!opus){
+ const require=createRequire(import.meta.url);
+ const transformersRequire=createRequire(require.resolve('@huggingface/transformers'));
+ const ortDist=dirname(transformersRequire.resolve('onnxruntime-web'));
+ const ortOutput=join(output,'ort');
+ await mkdir(ortOutput,{recursive:true});
+ for(const file of ['ort-wasm-simd-threaded.mjs','ort-wasm-simd-threaded.wasm']){
+  const source=join(ortDist,file);
+  await copyFile(source,join(ortOutput,file));
+  bytes+=(await stat(source)).size;
+ }
 }
 console.log(`Prepared ${model} assets: ${(bytes/1048576).toFixed(1)} MiB.`);

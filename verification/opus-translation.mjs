@@ -3,7 +3,7 @@ import {AutoModelForSeq2SeqLM, AutoTokenizer, Tensor, env} from '@huggingface/tr
 
 env.allowLocalModels=true;
 env.allowRemoteModels=false;
-env.localModelPath=fileURLToPath(new URL('../public/models/',import.meta.url));
+env.localModelPath=fileURLToPath(new URL('../artifacts/opus-models/',import.meta.url));
 const model='Xenova/opus-mt-en-mul';
 const tokenizer=await AutoTokenizer.from_pretrained(model);
 const translator=await AutoModelForSeq2SeqLM.from_pretrained(model,{device:'cpu',dtype:'q8'});
