@@ -23,3 +23,15 @@ This check also runs in GitHub Actions: it uses the actual Python worker with
 synthetic English, Dari, and Pashto HTML, checks that deadlines and negative
 conditions stay intact, and checks that the built-in parser takes over on
 disagreement or worker failure. It does not enable Trafilatura on a deployment.
+
+### Optional Presidio privacy check
+
+Install `engine/requirements-presidio.txt` in a Python virtual environment and
+set `BURSYAR_PRESIDIO_PYTHON` to that environment's absolute Python executable.
+When enabled, the analysis gateway checks text locally before sending it to a
+third-party provider or reserving quota. The worker returns a decision without
+returning matching text. If the worker fails, the gateway stops the request.
+
+The Presidio recognizers cover selected email addresses, telephone numbers, and
+labeled passport numbers. This pattern-based check does not detect every kind
+of personal information and does not change original evidence.

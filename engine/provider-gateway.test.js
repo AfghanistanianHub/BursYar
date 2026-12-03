@@ -7,15 +7,16 @@ const projectId='demo-bursyar';
 const sourceText='Applicants must have completed a bachelor degree before the application deadline.';
 const requestBody={text:sourceText,sourceUrl:'https://example.edu/scholarships',language:'en'};
 
-async function runGateway(policyContextForRequest) {
+async function runGateway(policyContextForRequest, privacyGuard) {
  let calls=0, reservations=0;
  const infer=async()=>{calls++;throw Error('Provider must never be invoked');};
  infer.reservationUnits=()=>1;
+ infer.configuration={model:'muse-spark-1.3'};
  const server=createInferenceServer({
   projectId,origin:'http://127.0.0.1:5173',
   verify:async()=>({uid:'test-user',aud:projectId,iss:'https://securetoken.google.com/'+projectId,bursyarDemo:true,firebase:{sign_in_provider:'google.com'}}),
   quota:{reserve:()=>{reservations++;}},
-  infer,canInfer:()=>true,
+  infer,canInfer:()=>true,privacyGuard,
   ...(policyContextForRequest===undefined?{}:{policyContextForRequest}),
   diagnose:()=>{}
  });
@@ -36,4 +37,19 @@ test('restricted, minor, unknown and Contributor contexts deny before provider',
   {audience:'minor_targeted'}, {model:'muse-spark-1.3-contributor'}, {consentVerified:false}
  ])assert.deepEqual(await runGateway(async()=>({...baseline,...change})),{status:403,calls:0,reservations:0});
  assert.deepEqual(await runGateway(async()=>{throw Error('No reliable policy source');}),{status:403,calls:0,reservations:0});
+});
+
+test('configured privacy guard blocks or fails before quota and inference',async()=>{
+ const baseline={provider:'meta',userAgeBand:'adult_18_plus',subjectAgeBand:'adult_18_plus',audience:'adult_only',locationDecision:'allowed',consentVerified:true,dataClass:'user_content'};
+ const resolve=async()=>({...baseline,model:'muse-spark-1.3'});
+ let calls=0;
+ const deny=await runGateway(resolve,async(text,signal)=>{
+  calls++;
+  assert.equal(text,sourceText);
+  assert.equal(signal.aborted,false);
+  return true;
+ });
+ assert.equal(calls,1);
+ assert.deepEqual(deny,{status:422,calls:0,reservations:0});
+ assert.deepEqual(await runGateway(resolve,async()=>{throw Error('scanner unavailable');}),{status:503,calls:0,reservations:0});
 });
