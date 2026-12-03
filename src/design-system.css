@@ -10,10 +10,10 @@
 :root{
  /* Palette: warm paper, deep navy ink, one restrained brass accent. */
  --paper:#fbfaf7; --paper-2:#f5f2ec; --paper-3:#ece7dd; --paper-4:#e2dccf;
- --ink:#15202b; --ink-2:#2b3947; --muted:#59646f; --faint:#828b94;
+ --ink:#15202b; --ink-2:#2b3947; --muted:#59646f; --faint:#616D78;
  --line:#e4dfd4; --line-strong:#cfc7b8; --line-ink:#26384c;
  --navy:#14263a; --navy-2:#1d3a57; --navy-3:#2c4c6b; --navy-soft:#eaeff4; --navy-mist:#f2f5f8;
- --accent:#9c713f; --accent-soft:#f2e7d6;
+ --accent:#805A2E; --accent-soft:#f2e7d6;
  --ok:#1c6b4c; --ok-bg:#e5f1ea; --bad:#96392b; --bad-bg:#f8e6e1; --warn:#7d5b1c; --warn-bg:#f7eed6;
  /* Legacy token names keep their meaning for the modules that still use them. */
  --bg:var(--paper); --surface:#fffefb; --surface-2:var(--paper-2); --surface-3:var(--paper-3);
@@ -769,3 +769,7 @@ html[dir=rtl] .site .bx-landing-art svg{transform:scaleX(-1)}
 @media(max-width:640px){.site .bx-hero .bx-hero-inner{gap:20px}.site .bx-landing-art{max-width:380px}.site .bx-hero h1{font-size:clamp(2.2rem,9vw,3.2rem)}}
 @media print{.site .skip-link{display:none!important}.site .bx-hero-demo{display:none}.site .bx-hero .hero-actions{display:flex!important}}
 
+
+/* Keep the disclosure text legible in resting and interactive states. */
+.site .bx-hero-demo>summary,.site .bx-hero-demo>summary:hover,.site .bx-hero-demo>summary:focus-visible{color:#21496D;background:#FEFDFB;min-height:44px}
+.site .bx-hero-demo .bx-read-reveal{opacity:1}
