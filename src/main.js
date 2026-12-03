@@ -166,7 +166,8 @@ let nextActionsRevision=0;
 let cleanupReferenceHero;
 let cleanupMotionStory;
 let heroMotionPaused=false;
-function render(){mountGeneration++;cleanupMotionStory?.();cleanupMotionStory=undefined;cleanupReferenceHero?.();const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
+let cleanupPathfinderMap;
+function render(){cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;mountGeneration++;cleanupMotionStory?.();cleanupMotionStory=undefined;cleanupReferenceHero?.();const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
 const j=journeyCopy[state.language];
 const ed={
 en:{platform:"Platform",scholarships:"Scholarships",resources:"Resources",about:"About",headlineHtml:'Start with the <span class="by-hero-accent">documents you have.</span>',lead:"Build a profile from your transcript, review what was extracted, and check it against scholarship requirements.",explore:"Explore Scholarships",pillars:[["Start with what you have","Review your information and documents when you are ready."],["Understand each requirement","See what is met, not met, or still unknown — without guessing."],["Find your next step","Turn missing evidence and unanswered questions into a practical plan."]],curated:"A place to begin.",selected:"Opportunities to explore",note:"Browse opportunities with source and verification status. Sample data is always identified.",view:"Browse scholarships",heroNote:"Explore without an account. Nothing is submitted on your behalf."},
@@ -308,6 +309,7 @@ app.innerHTML=`<div class="site"><a class="skip-link" href="#top">${esc(t.skipTo
  <ol class="pathfinder-timeline">
   ${pathUI.steps.map((step,i)=>`<li><a href="${['#research-explorer-mount','#documents-mount','#eligibility-mount','#research-explorer-mount','#next-steps'][i]}" ${i<4?`data-open="${['.resources','.workspace','#eligibility-example','.resources'][i]}"`:''}><span class="pathfinder-index">${fmt.format(i+1)}</span><span class="pathfinder-step-copy"><strong>${esc(step[0])}</strong><small>${esc(step[1])}</small></span><span class="pathfinder-step-arrow" aria-hidden="true">↗</span></a></li>`).join('')}
  </ol>
+ <details class="pathfinder-map"><summary>${esc(state.language==='fa'?'نقشهٔ مراحل':state.language==='ps'?'د ګامونو نقشه':'Step map')}</summary><div class="pathfinder-map-canvas"></div></details>
  <div class="pathfinder-live"><p class="pathfinder-eyebrow">${esc(pathUI.barrier)}</p><section id="next-steps"><h2>${fmt.format(4)} · ${esc(j.next)}</h2><div id="next-actions"><p class="empty-note">${esc(j.nextEmpty)} <a href="#assistant">${esc(j.nextEmptyCta)}</a></p></div><p>${esc(j.nextNote)}</p></section></div></section><details class="resources" id="resources"><summary>${esc(j.resources)}</summary><div id="research-explorer-mount"></div><section id="explore" class="section"><div class="section-top"><div><p class="eyebrow">BURS YAR / 01</p><h2>${esc(t.scholarships)}</h2></div><span class="sample-note">${esc(t.demo)}</span></div><div class="filters"><label><span class="sr-only">${esc(t.search)}</span><input id="search" type="search" value="${esc(state.q)}" placeholder="${esc(t.search)}" autocomplete="off"></label><label><span class="sr-only">${esc(t.country)}</span><select id="country"><option value="all">${esc(t.allCountries)}</option>${['Canada','Germany','Japan'].map(x=>`<option value="${x}" ${state.country===x?'selected':''}>${esc(localizedCountry(x,state.language))}</option>`).join('')}</select></label><label><span class="sr-only">${esc(t.degree)}</span><select id="level"><option value="all">${esc(t.allLevels)}</option>${['Undergraduate','Masters','PhD'].map(x=>`<option value="${x}" ${state.level===x?'selected':''}>${esc(localizedLevel(x,state.language))}</option>`).join('')}</select></label></div><div id="sample-results"><p class="count" role="status"></p><div id="sample-listing"></div></div><div id="detail" aria-live="polite"></div></section><section class="section about" id="about"><p class="eyebrow">BURS YAR / 03</p><h2>${esc(t.missionTitle)}</h2><p>${esc(t.missionCopy)}</p></section></details></main><footer><span>${esc(t.brand)} © 2026</span><span>${esc(t.footnote)}</span></footer></div><div id="student-dashboard" hidden></div>`;
 // A language switch still re-localises the shell, but it must not throw the
 // reader to the top: keep the scroll offset and focus the picker in place.
@@ -321,6 +323,19 @@ document.querySelector('#language').addEventListener('change',e=>{
  renderAccountControls();
  window.scrollTo({top:y,behavior:'instant'});
  document.querySelector('#student-dashboard:not([hidden]) #dashboard-language, .site:not([hidden]) #language')?.focus({preventScroll:true});
+});
+const pathfinderMap = app.querySelector('.pathfinder-map');
+const mapCanvas = pathfinderMap.querySelector('.pathfinder-map-canvas');
+const mapLanguage = state.language;
+pathfinderMap.addEventListener('toggle', async () => {
+ if(!pathfinderMap.open || cleanupPathfinderMap)return;
+ try {
+  const {mountPathfinderMap}=await import('./pathfinder-map.js');
+  if(!pathfinderMap.isConnected || !pathfinderMap.open || cleanupPathfinderMap)return;
+  cleanupPathfinderMap=mountPathfinderMap(mapCanvas,[...app.querySelectorAll('.pathfinder-timeline a')],mapLanguage);
+ } catch {
+  pathfinderMap.hidden=true;
+ }
 });
 const sampleResults=document.querySelector('#sample-results');
 function updateSampleResults(){

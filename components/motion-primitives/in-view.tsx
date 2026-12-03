@@ -26,13 +26,13 @@ app/page.tsx
 
 */
 'use client';
-import { ReactNode, useRef, useState } from 'react';
+import React, { type ReactNode, useRef, useState } from 'react';
 import {
   motion,
   useInView,
-  Variant,
-  Transition,
-  UseInViewOptions,
+  type Variant,
+  type Transition,
+  type UseInViewOptions,
 } from 'motion/react';
 
 export type InViewProps = {
