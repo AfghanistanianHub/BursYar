@@ -30,6 +30,24 @@ jobs:
       # then the rehearsal against that build. A red pre-flight fails this run
       # instead of being noticed during a promotion.
       - run: npm run release:check
+  trafilatura-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install the optional extractor in an isolated virtual environment
+        run: |
+          python -m venv "$RUNNER_TEMP/bursyar-trafilatura"
+          "$RUNNER_TEMP/bursyar-trafilatura/bin/python" -m pip install --only-binary=:all: -r engine/requirements-trafilatura.txt
+      - name: Verify real Python extraction and evidence preservation
+        run: BURSYAR_TRAFILATURA_PYTHON="$RUNNER_TEMP/bursyar-trafilatura/bin/python" node verification/trafilatura-source-integration.mjs
   emulator:
     # Pinned for the same reason as the browser job below: Playwright 1.56.1
     # has no chromium dependencies for ubuntu 26.04 (ubuntu-latest).

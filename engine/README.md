@@ -16,3 +16,10 @@ Trafilatura (Apache-2.0) receives bounded, already downloaded HTML over stdin.
 It can preserve article formatting on pages without semantic landmarks when its
 visible text agrees with the built-in extractor. The built-in extractor remains
 available if the worker fails, times out, or returns different text.
+
+With the virtual environment configured, run
+`node verification/trafilatura-source-integration.mjs` from the repository root.
+This check also runs in GitHub Actions: it uses the actual Python worker with
+synthetic English, Dari, and Pashto HTML, checks that deadlines and negative
+conditions stay intact, and checks that the built-in parser takes over on
+disagreement or worker failure. It does not enable Trafilatura on a deployment.
