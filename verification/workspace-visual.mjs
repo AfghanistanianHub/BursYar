@@ -217,7 +217,7 @@ try {
     // screen actually looked like.
     await page.screenshot({path: join(outDir, name + '.png')});
     const violations = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
-    assert.deepEqual(violations.violations.map(v => ({id: v.id, nodes: v.nodes.length})), [], `axe ${name}`);
+    assert.deepEqual(violations.violations.map(v => ({id: v.id, nodes: v.nodes.map(n => ({target: n.target, failureSummary: n.failureSummary}))})), [], `axe ${name}`);
     assert.equal(metrics.scrollWidth <= width, true, `horizontal overflow at ${name}: ${metrics.scrollWidth} > ${width}`);
     assert.deepEqual(metrics.overflowing, [], `elements outside the viewport at ${name}: ` + JSON.stringify(metrics.overflowing));
     scenes.push({name, width, reducedMotion: !!reducedMotion, ...metrics, violations: 0});
