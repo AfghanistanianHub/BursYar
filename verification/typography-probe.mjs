@@ -27,6 +27,8 @@ try {
       await page.goto(baseUrl);
       await page.locator('#language').selectOption(language);
       await page.waitForTimeout(800);
+      await page.locator('.bx-hero-demo > summary').click();
+      await page.locator('.bx-hero-demo .bx-motion').waitFor({state:'visible'});
       const fonts = await page.evaluate(async () => {
         await document.fonts.ready;
         const loads = {};
@@ -42,23 +44,27 @@ try {
           const loaded = await document.fonts.load('16px "Noto Naskh Arabic"', '\u06B1');
           naskhFallback = loaded.length > 0 && document.fonts.check('16px "Noto Naskh Arabic"', '\u06B1');
         } catch { naskhFallback = false; }
-        const wordmark = document.querySelector('.by-hub-fa');
+        // The landing illustration replaced the retired hub. Inspect the real
+        // localized header mark and the actual sample control, not obsolete nodes.
+        const wordmark = document.querySelector('.site .logo span:last-child');
+        const logo = document.querySelector('.site .logo');
         const label = wordmark.getBoundingClientRect();
-        const ring = document.querySelector('.by-hub-inner').getBoundingClientRect();
+        const bounds = logo.getBoundingClientRect();
         const head = document.querySelector('.site .header').getBoundingClientRect();
-        const motion = document.querySelector('.by-motion').getBoundingClientRect();
+        const motion = document.querySelector('.bx-hero-demo .bx-motion').getBoundingClientRect();
+        const rtl = document.documentElement.lang !== 'en';
         return {
-          markOk: wordmark instanceof HTMLElement && wordmark.lang === 'fa'
-            && getComputedStyle(wordmark).direction === 'rtl' && wordmark.textContent === 'بورس‌یار'
-            && Math.abs((label.left + label.right - ring.left - ring.right) / 2) < 1
-            && label.top > ring.top && label.bottom < ring.bottom
-            && label.left > ring.left && label.right < ring.right,
+          markOk: wordmark instanceof HTMLElement && wordmark.textContent.trim().length > 0
+            && getComputedStyle(wordmark).direction === (rtl ? 'rtl' : 'ltr')
+            && label.width > 0 && label.height > 0
+            && label.top >= bounds.top - 1 && label.bottom <= bounds.bottom + 1
+            && label.left >= bounds.left - 1 && label.right <= bounds.right + 1,
           compactHeader: head.height < 112,
           motionTarget: motion.width >= 44 && motion.height >= 44,
           // Check the loaded script subset; the default Latin sample may still be unloaded.
           body, h1, loads,
-          motion: getComputedStyle(document.querySelector('.by-motion')).fontFamily,
-          excerpt: getComputedStyle(document.querySelector('.hero-reader-source p')).fontFamily,
+          motion: getComputedStyle(document.querySelector('.bx-hero-demo .bx-motion')).fontFamily,
+          excerpt: getComputedStyle(document.querySelector('.bx-paper svg text')).fontFamily,
           inter: document.fonts.check('16px "Inter"', 'Scholarship'),
           // The editorial reconstruction sets Newsreader as the English display face
           // (self-hosted, no CDN); it must actually load, not only be requested.
@@ -91,6 +97,7 @@ try {
       const face = language === 'ps' ? 'noto-naskh-arabic' : 'vazirmatn';
       const arabicSubset = fontHosts.some((h) => h.includes(face + '-arabic-400'));
       report.cases.push({ language, width, ...fonts, stackOk, arabicSubset: language === 'en' ? true : arabicSubset, externalFontRequests: fontHosts, fontResponses, pashtoCoverage });
+      await page.locator('.bx-hero-demo > summary').click();
       await page.screenshot({ path: `verification/artifacts/typography/after-${language}-${width}.png`, fullPage: false });
       // "Before" proxy: force the old generic system stack to show the visual delta.
       await page.addStyleTag({ content: 'body,.hero h1,h2,h3,button,input,select,textarea{font-family:system-ui,-apple-system,"Segoe UI",sans-serif !important;letter-spacing:normal !important}' });
