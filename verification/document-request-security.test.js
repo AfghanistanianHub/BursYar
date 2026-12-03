@@ -12,10 +12,16 @@ test('document API refuses missing identity token without sending a request',asy
 });
 test('document API rejects off-origin and malformed request paths',async()=>{
  let calls=0;const fetchImpl=async()=>{calls++;return success();};
- for(const path of ['https://example.org/api/documents','//example.org/api/documents','/api/documents?x=1','/health']){
+ for(const path of ['https://example.org/api/documents','//example.org/api/documents','/api/documents?x=<script>','/api/documents?x=../../etc','/api/documents?x=1&y=2#frag','/api/documents?x=%2e%2e','/health']){
   await assert.rejects(documentRequest(path,{token:'token',fetchImpl}),e=>e.code==='error');
  }
  assert.equal(calls,0);
+});
+test('a bounded same-origin query selects a reviewed option',async()=>{
+ const seen=[];const fetchImpl=async path=>{seen.push(path);return success();};
+ await documentRequest('/api/language?policy=oxford-graduate',{token:'token',fetchImpl});
+ await documentRequest('/api/language?policy=ubc-undergraduate',{token:'token',fetchImpl});
+ assert.deepEqual(seen,['/api/language?policy=oxford-graduate','/api/language?policy=ubc-undergraduate']);
 });
 test('authorized document requests omit cookies and include bearer token',async()=>{
  let options;const result=await documentRequest('/api/documents',{token:'test-token',fetchImpl:async(_path,input)=>{options=input;return success();}});

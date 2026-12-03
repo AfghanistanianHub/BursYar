@@ -1,5 +1,7 @@
 import {resolveFamilyScope} from './family.js';
 import {evaluateReviewedScholarship} from './deterministic.js';
+import {interpretAfghanQualification,qualificationActions} from './afghan-qualification.js';
+import {languageProfile,DEFAULT_LANGUAGE_POLICY,isLanguagePolicyId} from './language-profile.js';
 import {authorizeAnalysisContext} from './provider-policy.js';
 import {createPresidioGuard} from './presidio.js';
 import {createSourceFetcher,SourceFailure} from './source-fetch.js';
@@ -44,10 +46,14 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
   let route=req.url;
   const family=/^\/api\/family\/([a-zA-Z0-9_-]{1,80})(\/.*)$/.exec(route??'');
   if(family)route='/api'+family[2];
+  // A query string selects options (for example the reviewed language policy);
+  // it must never change which route runs.
+  const query=new URL(req.url,'http://localhost').searchParams;
+  route=route.split('?')[0];
   const localRoute=['/api/evaluate','/api/scholarships','/api/export','/api/erase'].includes(route);
   const sourceRoute=!family&&req.method==='POST'&&['/api/source','/api/source/import'].includes(route);
   const importRoute=route==='/api/source/import';
-  const documentRoute=/^\/api\/(?:documents(?:\/[a-f0-9-]{36}(?:\/(?:review|map))?)?|profile)$/.test(route??'');
+  const documentRoute=/^\/api\/(?:documents(?:\/[a-f0-9-]{36}(?:\/(?:review|map))?)?|profile|qualification|language)$/.test(route??'');
   // Credential verification: students may record a request; only a server-side
   // issuer decision (no HTTP route) can change a status to verified.
   const verificationProviderRoute=route==='/api/verifications/providers';
@@ -64,7 +70,7 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
    if(req.method!=='GET')return send(res,405,{error:'Method unavailable'});
    try{
     const identity=await identify(req.headers.authorization,verify,projectId);
-    return send(res,200,{authenticated:true,enrolled:identity.enrolled,enrollment:'closed_pilot',capabilities:{documents:identity.enrolled,profile:identity.enrolled,plans:identity.enrolled&&Boolean(documents),verifications:identity.enrolled&&Boolean(verifications),analysis:identity.enrolled}});
+    return send(res,200,{authenticated:true,enrolled:identity.enrolled,enrollment:'closed_pilot',capabilities:{documents:identity.enrolled,profile:identity.enrolled,plans:identity.enrolled&&Boolean(documents),qualification:identity.enrolled&&Boolean(documents),verifications:identity.enrolled&&Boolean(verifications),analysis:identity.enrolled}});
    }catch{return send(res,401,{error:'Sign in required',code:'unauthorized'});}
   }
   // No CORS headers; proxy same-origin /api to this service. No cookie authentication.
@@ -88,7 +94,9 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
     if(!documents)return send(res,503,{error:'Application plan storage unavailable'});
     try{
      const planId=planRoute[1];
-     if(req.method==='GET'&&!planId)return send(res,200,{plans:await documents.listPlans(storageOwner)});
+     // prunedThrough is the owner's deletion watermark. A client that lists
+     // before it writes can see why an old copy must not be recreated.
+     if(req.method==='GET'&&!planId)return send(res,200,{plans:await documents.listPlans(storageOwner),...typeof documents.listPlanMeta==='function'?{prunedThrough:(await documents.listPlanMeta(storageOwner)).prunedThrough}:{}});
      // The expected version is the client's concurrency token. A mismatch is a
      // conflict that names the committed version, never a silent overwrite.
      if(req.method==='PUT'&&planId){
@@ -172,6 +180,23 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
      if(req.method==='DELETE'&&route==='/api/profile')return send(res,200,await documents.deleteProfile(storageOwner));
      if(req.method==='GET'&&route==='/api/documents')return send(res,200,await documents.list(storageOwner));
      if(req.method==='GET'&&route==='/api/profile')return send(res,200,await documents.profile(storageOwner));
+     // The qualification interpretation is computed here, from stored facts,
+     // so the browser never invents a classification or an equivalency.
+     if(req.method==='GET'&&route==='/api/qualification'){
+      const profile=await documents.profile(storageOwner);
+      const qualification=interpretAfghanQualification(profile);
+      return send(res,200,{contractVersion:2,qualification,actions:qualificationActions(qualification)});
+     }
+     // Language evidence is interpreted here, against the reviewed policy, so
+     // the browser renders a verdict instead of comparing scores itself. The
+     // policy is an allowlisted id; a query string is routing, not user input
+     // that may select an unreviewed rule.
+     if(req.method==='GET'&&route==='/api/language'){
+      const policyId=query.get('policy')??DEFAULT_LANGUAGE_POLICY;
+      if(!isLanguagePolicyId(policyId))return send(res,400,{error:'Unknown language policy'});
+      const profile=await documents.profile(storageOwner);
+      return send(res,200,languageProfile(profile,{policyId}));
+     }
      if(req.method==='POST'&&route==='/api/documents')return send(res,201,await documents.upload(storageOwner,await readInput(req,x=>x)));
      if(req.method==='GET'&&id)return send(res,200,await documents.get(storageOwner,id));
      if(req.method==='DELETE'&&id)return send(res,200,await documents.delete(storageOwner,id));

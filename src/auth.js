@@ -1,3 +1,4 @@
+import {FIRST_REQUEST_TIMEOUT_MS} from './document-request.js';
 let session;
 const KEEP_KEY='bursyar:keep-signed-in';
 // A build without Firebase configuration is a supported state: deterministic and
@@ -55,7 +56,11 @@ export async function getAccountCapability(){
  if(!auth.currentUser)return {authenticated:false,enrolled:false,enrollment:'closed_pilot'};
  const token=await auth.currentUser.getIdToken();
  try{
-  const response=await fetch('/api/me',{credentials:'omit',headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(20000)});
+  // The free-tier backend can take most of a minute to answer its first request
+  // after it idles out (BY-05). This probe is often that first request, so it
+  // shares the document client's cold-start budget instead of reporting an
+  // enrolled account as unreachable after 20 seconds.
+  const response=await fetch('/api/me',{credentials:'omit',headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(FIRST_REQUEST_TIMEOUT_MS)});
   if(!response.ok)return {authenticated:true,enrolled:false,enrollment:'unknown'};
   return await response.json();
  }catch{

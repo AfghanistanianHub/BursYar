@@ -55,7 +55,16 @@ secret or environment variable.
 ```
 
 Limits enforced on both sides: 12 active plans per account, 32 KiB per record,
-20 notes, 40 history entries, 100 step ids, 1 MiB for the whole owner snapshot.
+200 KiB for all live plans together, 20 notes, 40 history entries, 100 step ids,
+1 MiB for the whole owner snapshot. The 200 KiB budget is checked before a plan
+row changes, so an oversized write is refused with `limit` and leaves the
+snapshot untouched; the client keeps the device copy, settles the operation and
+reports it, so one record cannot block the rest of the outbox.
+
+A deletion is kept as a tombstone for **30 days** (and at most 40 tombstones),
+not pruned by count at the next write. A device that has not synced for longer
+than the retention window may re-create a plan the account deleted; that is the
+recoverable direction, and the local record is not silently dropped.
 
 `deadline.source` has exactly two values. There is no `inferred` source, and the
 UI never computes a date.
@@ -136,6 +145,31 @@ it has committed.
 | Browser | `verification/dashboard-browser.mjs` records a deadline, status and note, reloads, opens a **second browser context with separate storage**, reads the record from the account, checks the second step there, syncs both ways and observes the deletion tombstone — with zero console errors on both devices |
 | Visual | `verification/dashboard-visual.mjs` 108 shots, 0 failures (6 widths × 3 languages) |
 | Workspace | `npm run test:workspace` 27 scenes with the real Auth emulator and SDK |
+
+## Durable deletion (2026-11-30)
+
+Tombstone retention alone cannot stop resurrection: a device that was offline
+longer than the retention window sees no tombstone and would recreate the plan.
+The archive now keeps two per-owner watermarks in a `plan_meta` table that is
+never pruned with the tombstones:
+
+- `pruned_through` — the newest tombstone version that pruning removed;
+- `erased_at` — when the owner's record was erased.
+
+A create whose `record.plan.evaluatedAt` is older than `prunedThrough` is refused
+with `code: 'stale'`. A create for an id that has a tombstone is refused unless
+the client sends `confirmNew: true`, and the client never sends it on its own.
+`GET /api/plans` returns `prunedThrough` so a device learns the watermark on its
+next pull. The dashboard shows a deleted-copy conflict with an explicit revive
+action; nothing is recreated silently.
+
+Storage is bounded rather than grown: plan history is capped at 64 KiB per plan,
+the restore payload at 256 KiB, and the client outbox at 256 KiB. A capacity
+failure settles that one operation; it does not block the queue.
+
+`tests/plan-deletion-durability.test.js` (9 tests) covers age pruning, the
+40-tombstone cap, the erasure watermark, no auto-recreate (no PUT is attempted),
+the stale 409, remote erase, and the byte budgets.
 
 ### Not proven here
 

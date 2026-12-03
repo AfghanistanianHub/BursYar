@@ -1,0 +1,13 @@
+#!/bin/sh
+# Fail-closed branch safety guard. Installed with `npm run hooks:install`,
+# which sets core.hooksPath to .githooks.
+#
+# Git supplies the remote name and URL as $1 and $2; the refs to update arrive
+# on stdin. The guard refuses protected branches, deletions, non-branch refs,
+# force pushes and non-fast-forwards. See docs/BRANCH-PROTECTION.md.
+#
+# Resolve the guard from this hook's repository, not from the current working
+# directory: Git runs hooks with the working tree as cwd, but a test or a
+# multi-repository shell may invoke this same hook from a different checkout.
+hook_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec node "$hook_dir/../scripts/dev/push-guard.mjs" --pre-push "$1" "$2"

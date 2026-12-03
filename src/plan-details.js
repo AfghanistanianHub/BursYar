@@ -248,7 +248,7 @@ function conflictBlock(record, {t, language, formatDate, commit}) {
  banner.className = 'dashboard-plan-conflict';
  banner.setAttribute('role', 'status');
  const text = document.createElement('p');
- const index = {done: 0, status: 1, statusSetAt: 2, deadline: 3, notes: 4, plan: 5, delete: 6}[record.conflict.field] ?? 0;
+ const index = {done: 0, status: 1, statusSetAt: 2, deadline: 3, notes: 4, plan: 5, delete: 6, deleted: 6}[record.conflict.field] ?? 0;
  const fieldLabel = Array.isArray(t.planConflictField) ? t.planConflictField[index] : String(t.planConflictField);
  text.textContent = `${t.planSyncConflict} (${fieldLabel})`;
  const meta = document.createElement('p');
@@ -267,7 +267,9 @@ function conflictBlock(record, {t, language, formatDate, commit}) {
  const keep = document.createElement('button');
  keep.type = 'button';
  keep.className = 'dashboard-plan-note-remove';
- keep.textContent = t.planConflictKeep;
+ // "Keep mine" on a deleted plan is not a merge: it is the explicit choice to
+ // re-create the record in the account, which updatePlan marks confirmNew.
+ keep.textContent = record.conflict.field === 'deleted' ? t.planConflictRevive : t.planConflictKeep;
  keep.addEventListener('click', () => commit(current => ({...current, conflict: null, updatedAt: new Date().toISOString()})));
  banner.append(keep);
  return banner;

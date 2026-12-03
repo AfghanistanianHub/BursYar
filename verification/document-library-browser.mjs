@@ -226,7 +226,7 @@ try {
   await page.locator('#documents > div > form button').click();
   await expect(page.locator('.document-claim')).toHaveCount(0, {timeout: 20000});
   check('LIB-REVIEWED-PROFILE', documents.profile(userA).degree?.value === 'bachelor', 'profile holds reviewed fact');
-  await page.locator('#documents > div > button').click();
+  await page.locator('#documents [data-action="delete-document"]').click();
   await expect(page.locator('.document-source')).toHaveCount(0, {timeout: 20000});
   await expect.poll(async () => librarySelect.locator('option').count(), {timeout: 20000}).toBe(1);
   const remaining = await librarySelect.locator('option').evaluateAll(els => els.map(el => el.value));

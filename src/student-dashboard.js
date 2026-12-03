@@ -42,9 +42,16 @@ export {isDashboardRoute};
 const lastPlanSync = new Map();
 const autoPlanSync = new Set();
 const toolsByRoute = {
- documents:['#documents-mount','#profile-mount','#academic-evidence-mount'],
+ documents:['#documents-mount','#profile-mount','#academic-evidence-mount','#academic-profile-mount','#language-profile-mount'],
  assessments:['#assistant','#local-workflow-mount','#eligibility-mount','#next-steps']
 };
+// A document correction changes the profile the plans were assessed against.
+// The reader emits one event; the plan list's own recheck button performs the
+// re-evaluation, so there is exactly one implementation of that request.
+document.addEventListener('bursyar:reassess', () => {
+ const button = document.querySelector('[data-plan-recheck]');
+ if (button && !button.disabled) button.click();
+});
 export function mountStudentDashboard(root, {language, brand, languageLabel, skipLabel, getStatus, ensure = () => Promise.resolve()}) {
  const t = dashboardCopy[language] ?? dashboardCopy.en;
  const site = root.previousElementSibling;
@@ -53,6 +60,15 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  const originalLanguage = site.querySelector('#language');
  const number = new Intl.NumberFormat(language);
  const count = (value, forms) => `${number.format(value)} ${forms[value === 1 ? 0 : 1]}`;
+ // A bare `3 / 4` in an RTL paragraph is reordered by the bidi algorithm and
+ // reads as `4 / 3`. Isolate the fraction in LTR while the localized label
+ // stays in the surrounding direction.
+ const setPlanProgress = (node, completed, total, label) => {
+  const fraction = document.createElement('bdi');
+  fraction.dir = 'ltr';
+  fraction.textContent = `${number.format(completed)} / ${number.format(total)}`;
+  node.replaceChildren(fraction, ` ${label}`);
+ };
  // Device-scoped plan storage. A blocked partition is a supported state, not a
  // crash: the panel says it cannot show plans instead of failing the route.
  const storage = () => { try { return globalThis.localStorage ?? null; } catch { return null; } };
@@ -199,7 +215,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    <section class="dashboard-readiness" aria-labelledby="dashboard-readiness-title">
     <div class="dashboard-section-head">
      <h2 id="dashboard-readiness-title">${t.readinessTitle}</h2>
-     <p class="dashboard-progress-count">${number.format(readiness.done)} / ${number.format(readiness.steps.length)}</p>
+     <p class="dashboard-progress-count"><bdi dir="ltr">${number.format(readiness.done)} / ${number.format(readiness.steps.length)}</bdi></p>
     </div>
     <p class="dashboard-note">${t.readinessNote}</p>
     <ol class="dashboard-steps">
@@ -258,6 +274,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    const recheck = document.createElement('button');
    recheck.type = 'button';
    recheck.className = 'dashboard-plan-recheck';
+   recheck.dataset.planRecheck = 'true';
    recheck.textContent = t.planRecheck;
    recheck.addEventListener('click', async () => {
     recheck.disabled = true;
@@ -275,7 +292,10 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
        const plan = buildAssessmentPlan({
         scholarshipId: entry.record.plan.scholarshipId, title: entry.record.plan.title, sourceUrl: entry.record.plan.sourceUrl,
         sourceDigest: result.results?.[0]?.source?.digest ?? null, results: result.results,
-        summary: result.summary, coverage: result.coverage, evaluatedAt: new Date().toISOString()
+        summary: result.summary, coverage: result.coverage, evaluatedAt: new Date().toISOString(),
+        // The reviewed guidance becomes durable preparation steps with stable
+        // ids, so a recheck updates them instead of duplicating them.
+        qualificationActions: result.qualificationActions, languageGuidance: result.languageGuidance
        });
        if (!plan) { failed += 1; continue; }
        savePlan(storage(), started, plan);
@@ -314,7 +334,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    sync.className = 'dashboard-plan-sync';
    sync.dataset.state = syncState?.status ?? 'idle';
    sync.textContent = syncState
-    ? (syncState.status === 'synced' ? t.planSyncSynced : syncState.status === 'offline' ? t.planSyncOffline : syncState.status === 'unsupported' ? t.planSyncUnsupported : syncState.status === 'partial' ? t.planSyncFailed : t.planSyncLocal)
+    ? (syncState.status === 'synced' ? t.planSyncSynced : syncState.status === 'offline' ? t.planSyncOffline : syncState.status === 'unsupported' ? t.planSyncUnsupported : syncState.status === 'storageFull' ? t.planSyncStorageFull : syncState.status === 'partial' ? t.planSyncFailed : t.planSyncLocal)
     : t.planSyncLocal;
    const now = document.createElement('button');
    now.type = 'button';
@@ -329,7 +349,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
      const result = await syncPlans({storage: storage(), accountId: account, request: (path, init) => documentRequest(path, {token, ...init})});
      lastPlanSync.set(account, result);
      if (await awaitAccount() !== account) return;
-     await renderPlanSection(section, result.status === 'synced' ? (result.conflicts ? t.planSyncConflict : t.planSyncDone) : result.status === 'unsupported' ? t.planSyncUnsupported : t.planSyncFailed);
+     await renderPlanSection(section, result.status === 'synced' ? (result.conflicts ? t.planSyncConflict : t.planSyncDone) : result.status === 'unsupported' ? t.planSyncUnsupported : result.status === 'storageFull' ? t.planSyncStorageFull : t.planSyncFailed);
     } catch {
      status.textContent = t.planSyncFailed;
     } finally {
@@ -411,7 +431,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    if (progress.total) {
     progressNode = document.createElement('span');
     progressNode.className = 'dashboard-plan-progress';
-    progressNode.textContent = `${number.format(progress.completed)} / ${number.format(progress.total)} ${t.planStepsProgress}`;
+    setPlanProgress(progressNode, progress.completed, progress.total, t.planStepsProgress);
     tags.append(progressNode);
    }
    meta.append(tags);
@@ -476,7 +496,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
        const done = new Set(entry.record.done);
        if (box.checked) done.add(step.id); else done.delete(step.id);
        entry.record.done = [...done];
-       if (progressNode) progressNode.textContent = `${number.format(plan.steps.filter(candidate => done.has(candidate.id)).length)} / ${number.format(plan.steps.length)} ${t.planStepsProgress}`;
+       if (progressNode) setPlanProgress(progressNode, plan.steps.filter(candidate => done.has(candidate.id)).length, plan.steps.length, t.planStepsProgress);
       });
       const text = document.createElement('span');
       text.textContent = t.planStepRecord;
@@ -491,6 +511,71 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     clear.className = 'dashboard-note';
     clear.textContent = t.planNoBarriers;
     card.append(clear);
+   }
+   // Qualification and language guidance are preparation steps too. They are
+   // rendered from the stored plan, so they survive reloads and devices, and a
+   // tick is the student's own note that the evidence is in hand.
+   const guidance = plan.steps.filter(step => step.kind === 'qualification' || step.kind === 'language');
+   if (guidance.length) {
+    const block = document.createElement('div');
+    block.className = 'dashboard-plan-guidance';
+    const heading = document.createElement('p');
+    heading.className = 'dashboard-plan-guidance-title';
+    heading.textContent = t.planGuidanceTitle;
+    const note = document.createElement('p');
+    note.className = 'dashboard-note';
+    note.textContent = t.planGuidanceNote;
+    const list = document.createElement('ul');
+    list.className = 'dashboard-plan-barriers';
+    for (const step of guidance) {
+     const item = document.createElement('li');
+     item.dataset.kind = step.kind;
+     const label = document.createElement('label');
+     label.className = 'dashboard-plan-step';
+     const box = document.createElement('input');
+     box.type = 'checkbox';
+     box.checked = entry.record.done.includes(step.id);
+     box.addEventListener('change', async () => {
+      if (await awaitAccount() !== account) return;
+      setPlanStep(storage(), account, plan.scholarshipId, step.id, box.checked);
+      const done = new Set(entry.record.done);
+      if (box.checked) done.add(step.id); else done.delete(step.id);
+      entry.record.done = [...done];
+     });
+     const text = document.createElement('span');
+     text.textContent = t.planGuidanceLabels[step.actionCode] ?? step.actionCode.replace(/_/g, ' ');
+     label.append(box, text);
+     item.append(label);
+     // A language step's evidence and trigger are the engine's English prose;
+     // the plan card shows the localized equivalent instead of that sentence.
+     const languageStep = step.kind === 'language';
+     if (step.requiredEvidence) {
+      const need = document.createElement('p');
+      need.className = 'dashboard-plan-guidance-need';
+      const evidence = languageStep ? t.planGuidanceLanguageNeed : (t.planGuidanceEvidence[step.requiredEvidence] ?? step.requiredEvidence);
+      need.textContent = `${t.planGuidanceEvidenceLabel} ${evidence}`;
+      item.append(need);
+     }
+     if (step.reassessWhen) {
+      const when = document.createElement('p');
+      when.className = 'dashboard-plan-field-note';
+      const trigger = languageStep ? t.planGuidanceLanguageReassess : (t.planGuidanceReassess[step.reassessWhen] ?? step.reassessWhen);
+      when.textContent = `${t.planGuidanceReassessLabel} ${trigger}`;
+      item.append(when);
+     }
+     if (step.sourceUrl) {
+      const link = document.createElement('a');
+      link.className = 'dashboard-plan-source';
+      link.href = step.sourceUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = t.leadsSource;
+      item.append(link);
+     }
+     list.append(item);
+    }
+    block.append(heading, note, list);
+    card.append(block);
    }
    // A recheck may have replaced the reviewed source itself. That is not the
    // same as "your evidence changed", so it is reported on its own.
@@ -611,14 +696,18 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  }
  function renderAccount() {
   panel.innerHTML = `<section class="dashboard-privacy">
-   <h2>${t.privacy}</h2>
-   <p>${t.privacyNote}</p>
-   <div class="privacy-actions">
-    <button type="button" class="dashboard-action" data-privacy="export">${t.exportData}</button>
-    <button type="button" class="dashboard-action danger" data-privacy="delete">${t.deleteData}</button>
+   <div class="privacy-intro">
+    <h2>${t.privacy}</h2>
+    <p>${t.privacyNote}</p>
    </div>
-   <p class="privacy-status" role="status"></p>
-   <p class="privacy-note">${t.deleteLocalNote}</p></section>`;
+   <div class="privacy-card">
+    <div class="privacy-actions">
+     <button type="button" class="dashboard-action" data-privacy="export">${t.exportData}</button>
+     <button type="button" class="dashboard-action danger" data-privacy="delete">${t.deleteData}</button>
+    </div>
+    <p class="privacy-status" role="status"></p>
+    <p class="privacy-note">${t.deleteLocalNote}</p>
+   </div></section>`;
   const status = panel.querySelector('.privacy-status');
   const [exportButton, deleteButton] = panel.querySelectorAll('[data-privacy]');
   let confirming = false, timer;

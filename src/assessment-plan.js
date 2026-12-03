@@ -9,6 +9,13 @@
 
 const ID = /^[a-zA-Z0-9_-]{1,80}$/;
 const STATUSES = new Set(['met', 'not_met', 'unknown']);
+// Guidance step ids are `kind:code`. The code comes from the reviewed engine
+// vocabulary (qualificationActions, languageGuidance), never from free text, and
+// the id is stable across reassessments so a completed step stays completed
+// while its meaning is unchanged.
+const GUIDANCE_CODE = /^[a-z0-9_]{1,60}$/i;
+const GUIDANCE_STEP = /^[a-zA-Z0-9_:-]{1,160}$/;
+export const GUIDANCE_PREFIXES = Object.freeze({qualification: 'qualification:', language: 'language:'});
 
 // Lower runs first. A stated exclusion can change the whole decision, so it is
 // read before anything else; a degree shortfall follows because it decides
@@ -79,6 +86,39 @@ function excerptOf(value) {
  return typeof value === 'string' ? value.trim().slice(0, 2000) : '';
 }
 
+const shortText = (value, max = 120) => typeof value === 'string' && value.trim() ? value.trim().slice(0, max) : null;
+
+// One step per reviewed guidance action. `condition` is the part of the action
+// that must still be true for a completed checkbox to mean anything; a
+// reassessment that changes the evidence or the trigger starts the step over.
+export function guidanceSteps({qualificationActions, languageGuidance} = {}) {
+ const steps = [];
+ const add = (kind, code, action) => {
+  if (typeof code !== 'string' || !GUIDANCE_CODE.test(code)) return;
+  const id = GUIDANCE_PREFIXES[kind] + code;
+  if (!GUIDANCE_STEP.test(id) || steps.some(step => step.id === id)) return;
+  const requiredEvidence = shortText(action.requiredEvidence);
+  const reassessWhen = shortText(action.reassessWhen);
+  steps.push({
+   id,
+   requirementId: null,
+   actionCode: code,
+   kind,
+   sourceUrl: safeUrl(action.sourceUrl ?? action.source?.url),
+   requiredEvidence,
+   reassessWhen,
+   condition: [code, requiredEvidence, reassessWhen].join('|')
+  });
+ };
+ for (const action of Array.isArray(qualificationActions) ? qualificationActions.slice(0, 16) : []) {
+  if (action && typeof action === 'object') add('qualification', action.code, action);
+ }
+ if (languageGuidance && typeof languageGuidance === 'object' && !Array.isArray(languageGuidance)) {
+  add('language', languageGuidance.barrier, languageGuidance);
+ }
+ return steps;
+}
+
 function isoDay(value, now) {
  if (typeof value === 'string' && Number.isFinite(Date.parse(value))) return new Date(value).toISOString();
  return now.toISOString();
@@ -132,6 +172,7 @@ export function buildAssessmentPlan(input, { now = new Date() } = {}) {
   unknown: requirements.filter(requirement => requirement.status === 'unknown').length
  };
  const computed = counts.notMet ? 'not_met' : counts.unknown ? 'unknown' : 'met';
+ const guidance = guidanceSteps(input);
  return {
   version: 1,
   scholarshipId,
@@ -148,7 +189,18 @@ export function buildAssessmentPlan(input, { now = new Date() } = {}) {
   requirements,
   barriers: bars,
   nextAction: bars[0]?.id ?? null,
-  steps: bars.map(barrier => ({ id: barrier.id + ':' + barrier.actionCode, requirementId: barrier.id, actionCode: barrier.actionCode })),
+  // Requirement preparation steps and durable guidance steps share one list so
+  // progress, storage and sync treat them identically. Guidance ids are
+  // namespaced by kind, so a requirement and a qualification action can never
+  // collide even when they share a code.
+  steps: [
+   ...bars.map(barrier => ({ id: barrier.id + ':' + barrier.actionCode, requirementId: barrier.id, actionCode: barrier.actionCode })),
+   ...guidance
+  ],
+  guidance: {
+   qualification: guidance.filter(step => step.kind === 'qualification').length,
+   language: guidance.filter(step => step.kind === 'language').length
+  },
   requiresHumanReview: true
  };
 }

@@ -187,9 +187,13 @@ export function withReassessment(record, plan, { now = new Date() } = {}) {
  // "no change": the previous snapshot is carried forward untouched. The
  // comparison is over the evaluated result, not the clock, so a re-run that
  // genuinely changed an answer is still recorded.
+ // The signature covers the preparation steps too: a reassessment can leave
+ // every requirement status untouched and still change what the reviewed
+ // guidance asks for, and that change must be recorded rather than ignored.
  const signature = value => JSON.stringify([
   value.sourceDigest ?? null, value.summary ?? null,
-  value.requirements.map(requirement => [requirement.id, requirement.status])
+  value.requirements.map(requirement => [requirement.id, requirement.status]),
+  (value.steps ?? []).map(step => [step.id, step.condition ?? step.requiredEvidence ?? null])
  ]);
  if (signature(plan) === signature(record.plan)) return record;
  const previous = {
@@ -202,7 +206,22 @@ export function withReassessment(record, plan, { now = new Date() } = {}) {
   plan: structuredClone(plan),
   previous
  };
- return {...next, history: trimHistory([...record.history, historyEntry('reassessed', { now, at: plan.evaluatedAt })])};
+ // A completed step only stays completed while the step means the same thing.
+ // A reassessment that drops an action, or changes the evidence it requires,
+ // reopens it instead of carrying a stale tick forward. Requirement steps keep
+ // their existing behaviour because their id already encodes the action.
+ const before = new Map((record.plan.steps ?? []).map(step => [step.id, step.condition ?? null]));
+ const kept = record.done.filter(id => {
+  const step = plan.steps.find(candidate => candidate.id === id);
+  return !!step && (before.get(id) ?? null) === (step.condition ?? null);
+ });
+ next.done = kept;
+ const history = [...record.history, historyEntry('reassessed', { now, at: plan.evaluatedAt })];
+ if (kept.length !== record.done.length) {
+  // The change is visible: nothing was silently un-ticked.
+  history.push(historyEntry('reassessed', { now, detail: `reopened:${record.done.length - kept.length}` }));
+ }
+ return {...next, history: trimHistory(history)};
 }
 
 export function withConflict(record, conflict, { now = new Date() } = {}) {

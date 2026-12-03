@@ -103,6 +103,15 @@ test('hero instrument is one bordered surface with a labelled evidence connector
   assert.match(flow, /\.hero-paper-preview\{[^}]*border:1px solid #c9c0b2/);
 });
 
+test('RTL reading instrument keeps the transcript and metadata at full width', () => {
+  // A longer RTL button label used to flex-shrink the transcript to a sliver.
+  // The transcript must stay a fixed 152px facsimile and the copy must wrap.
+  assert.match(demoCss, /\.hero-paper-preview\{[^}]*flex:0 0 152px;max-width:152px/);
+  assert.match(demoCss, /\.hero-reader-copy\{[^}]*flex:1 1 12rem;min-width:0/);
+  assert.match(demoCss, /\.hero-reader-source \.hero-reader-meta\{[^}]*text-align:start/);
+  assert.match(demoCss, /\.hero-reader-source p\{[^}]*overflow-wrap:anywhere/);
+});
+
 test('the hero legend names both sides of the document-to-source arc', () => {
   for (const language of ['en', 'fa', 'ps']) {
     const markup = referenceHero(language);

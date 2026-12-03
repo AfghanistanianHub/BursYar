@@ -113,7 +113,24 @@ export async function syncPlans({storage, accountId, request, now = new Date()} 
  let pushed = 0;
  let removed = 0;
  let conflicts = 0;
+ let stale = 0;
  let blocked = null;
+ // A plan this device synced before is absent from the account. Its tombstone
+ // may already be pruned, so "absent" is the only evidence left. The copy is
+ // marked, never silently re-uploaded and never silently dropped.
+ const listed = new Set(rows.filter(row => row && typeof row.id === 'string').map(row => row.id));
+ const queued = new Set(loadOutbox(storage, accountId).map(op => op.id));
+ for (const entry of loadPlans(storage, accountId).entries) {
+  const id = entry.record.scholarshipId;
+  if (entry.version > 0 && !listed.has(id) && !queued.has(id) && entry.record.conflict?.field !== 'deleted') {
+   saveRecord(storage, accountId, withConflict(entry.record, {field: 'deleted', accountValue: {version: null}}, {now}), {
+    version: entry.version, serverUpdatedAt: entry.serverUpdatedAt, base: entry.base
+   });
+   stale += 1;
+   conflicts += 1;
+  }
+ }
+ entries = loadPlans(storage, accountId).entries;
 
  const fetchCurrent = async id => {
   const fresh = await listing(request);
@@ -132,7 +149,7 @@ export async function syncPlans({storage, accountId, request, now = new Date()} 
     let settled = false;
     for (let attempt = 0; attempt < 2 && !settled; attempt += 1) {
      try {
-      const result = await request(path, {method: 'PUT', body: {version: expected, requestId: attempt === 0 ? op.requestId : requestId(), record}});
+      const result = await request(path, {method: 'PUT', body: {version: expected, requestId: attempt === 0 ? op.requestId : requestId(), record, ...(op.confirmNew === true ? {confirmNew: true} : {})}});
       if (!result || result.ok !== true || !isPlanRecord(result.record)) throw Object.assign(Error('malformed'), {code: 'unsupported'});
       saveRecord(storage, accountId, withConflict(result.record, null, {now}), {
        version: result.version, serverUpdatedAt: result.updatedAt, base: result.record
@@ -144,11 +161,18 @@ export async function syncPlans({storage, accountId, request, now = new Date()} 
       if (error?.code !== 'conflictError') throw error;
       const row = await fetchCurrent(op.id);
       if (!row || row.deleted || !isPlanRecord(row.record)) {
-       // The account no longer has this plan. Re-create it rather than
-       // dropping the student's work.
-       expected = 0;
-       record = current.record;
-       continue;
+       // The account has no live plan. A device that has not synced for a long
+       // time must not silently recreate a record the student deleted, so the
+       // local copy is kept and marked. Re-creating is an explicit action
+       // (plan-store.revivePlan), never an automatic retry.
+       saveRecord(storage, accountId, withConflict(current.record, {field: 'deleted', accountValue: {version: row && Number.isSafeInteger(row.version) ? row.version : null}}, {now}), {
+        version: current.version, serverUpdatedAt: current.serverUpdatedAt, base: current.base
+       });
+       settleOp(storage, accountId, op.id);
+       stale += 1;
+       conflicts += 1;
+       settled = true;
+       break;
       }
       const merged = mergeRecords(current.base, current.record, row.record, {now});
       conflicts += merged.conflicts.length;
@@ -189,6 +213,14 @@ export async function syncPlans({storage, accountId, request, now = new Date()} 
     settleOp(storage, accountId, op.id);
     continue;
    }
+   if (code === 'limitError' || error?.status === 413) {
+    // The account refused this record permanently (plan count or snapshot
+    // budget). The device copy stays; the operation is settled so it cannot
+    // block every later plan in the outbox, and the reason is reported.
+    settleOp(storage, accountId, op.id);
+    blocked = 'storageFull';
+    continue;
+   }
    blocked = OFFLINE_CODES.has(code) ? 'offline' : 'partial';
    break;
   }
@@ -196,13 +228,14 @@ export async function syncPlans({storage, accountId, request, now = new Date()} 
 
  entries = loadPlans(storage, accountId).entries;
  return {
-  status: blocked ? (blocked === 'offline' ? 'offline' : 'partial') : 'synced',
+  status: blocked ? (blocked === 'offline' ? 'offline' : blocked === 'storageFull' ? 'storageFull' : 'partial') : 'synced',
   entries,
   pushed,
   pulled,
   dropped,
   removed,
   conflicts,
+  stale,
   error: blocked ?? null
  };
 }

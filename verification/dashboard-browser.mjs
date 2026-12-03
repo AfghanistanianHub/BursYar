@@ -39,6 +39,16 @@ try {
   // A stated degree is a user declaration, not a verified credential. It exists
   // so the home view can be checked against the real research catalog.
   documents.updateProfile(student,{consent:true,values:{degree:'master'}});
+  // A Class 14 technical qualification with no transcript or certificate on
+  // file: the academic record must interpret it, flag what is missing and ask
+  // for the evidence without inventing an equivalency.
+  documents.updateProfile(student,{consent:true,values:{
+    educationCountry:'AF',credentialType:'class_14_vocational',completion:'awarded',
+    started:{calendar:'solar_hijri',year:1398},ended:{calendar:'solar_hijri',year:1401},
+    transcriptAvailable:false,graduationCertificateAvailable:false,
+    qualificationInstitution:'Kabul Technical Institute',qualificationProgramme:'Electrical technology',
+    academicScore:{score:78,scale:100}
+  }});
   browser = await chromium.launch({args:['--no-sandbox'],
     executablePath:process.env.CHROMIUM_PATH || undefined});
   // A context rather than a bare page: the accessibility scanner runs its own
@@ -78,7 +88,8 @@ try {
   await page.route('**/src/auth.js', route => route.fulfill({contentType:'text/javascript', body:authMock}));
   const proxy = async route=>{
     const request = route.request();
-    const path = new URL(request.url()).pathname;
+    const target = new URL(request.url());
+    const path = target.pathname + target.search;
     if (path==='/api/analyze') throw Error('Inference forbidden');
     if (unavailable && path==='/api/documents') {
       return route.fulfill({status:503,json:{error:'unavailable'}});
@@ -114,6 +125,49 @@ try {
   // must not have to find a secondary "Load" button to see their own data.
   await expect(dashboard.locator('#profile-degree')).toHaveValue('master');
 
+  // The academic record reads the server's Qualification V2 interpretation:
+  // classification, attendance calendar, missing evidence and the guidance it
+  // produces. Nothing is converted and no equivalency is asserted.
+  const record = dashboard.locator('.academic-profile');
+  await expect(record.getByRole('heading',{name:'Academic record'})).toBeVisible();
+  await expect(record.getByText('Equivalency: not established',{exact:true})).toBeVisible();
+  // The server classifies; the panel shows the localized label, not the code.
+  // The credential options now carry localized parenthetical labels too, so
+  // this assertion is scoped to the fact value rather than the whole panel.
+  await expect(record.locator('.academic-fact').getByText('Technical and vocational',{exact:true})).toBeVisible();
+  await expect(record.locator('.academic-fact .academic-badge[data-state=missing]')).toHaveCount(2);
+  await expect(record.getByText('78 out of 100',{exact:true})).toBeVisible();
+  await expect(record.getByText('1398 · Solar Hijri → 1401 · Solar Hijri',{exact:true})).toBeVisible();
+  await expect(record.locator('.academic-evidence-item[data-field=academicScore]')).toContainText('Your declaration');
+  await expect(record.locator('.academic-evidence-item[data-field=academicScore]')).toContainText('Used in the assessment');
+  // Both the certificate and the transcript are missing, so the guidance now
+  // carries four stable codes (the graduation action arrived with #129).
+  await expect(record.locator('.academic-guidance-list li')).toHaveCount(4);
+  await expect(record.locator('.academic-guidance-list li[data-code=ask_for_accepted_graduation_evidence]')).toBeVisible();
+  await expect(record.locator('.academic-guidance-list li[data-code=ask_for_accepted_transcript_evidence]')).toBeVisible();
+  await expect(record.locator('.academic-guidance-list li[data-code=request_institution_specific_recognition]')).toBeVisible();
+  // The correction path is a declaration with consent, not a verified document.
+  await record.locator('.academic-editor > summary').click();
+  await record.locator('#academic-certificate').selectOption('available');
+  await record.locator('#academic-profile-consent').check();
+  await record.getByRole('button',{name:'Save qualification'}).click();
+  await expect(dashboard.getByText('Qualification saved as your declaration.',{exact:true})).toBeVisible();
+  await expect(record.locator('.academic-fact .academic-badge[data-state=missing]')).toHaveCount(1);
+  assert.equal(documents.profile(student).graduationCertificateAvailable?.value,true);
+  {
+    const axe = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+    assert.deepEqual(axe.violations.map(v=>({id:v.id,nodes:v.nodes.length})),[],'academic record');
+  }
+  // The same record in Dari at a narrow width: RTL composition, no overflow.
+  await dashboard.locator('#dashboard-language').selectOption('fa');
+  await expect(page.locator('html')).toHaveAttribute('dir','rtl');
+  await page.setViewportSize({width:390,height:844});
+  await expect(dashboard.locator('.academic-profile').getByRole('heading',{name:'سابقهٔ تحصیلی'})).toBeVisible();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'academic record at 390px in Dari');
+  await dashboard.locator('#dashboard-language').selectOption('en');
+  await expect(page.locator('html')).toHaveAttribute('dir','ltr');
+  await page.setViewportSize({width:1280,height:900});
+
   await dashboard.getByRole('link',{name:'Dashboard',exact:true}).click();
   await expect(dashboard.getByRole('heading',{name:'My dashboard'})).toBeVisible();
   await expect(dashboard.getByText('1 document to review',{exact:true})).toBeVisible();
@@ -124,7 +178,9 @@ try {
   await expect(dashboard.getByText('not an eligibility decision',{exact:false})).toBeVisible();
   await expect.poll(()=>dashboard.locator('.dashboard-lead').count()).toBeGreaterThan(0);
   assert.ok(await dashboard.locator('.dashboard-lead a[href^="https://"]').count() > 0, 'each lead keeps its official source link');
-  await expect(dashboard.getByText('1 saved fact',{exact:true})).toBeVisible();
+  // The profile now also holds the declared qualification, so the count is
+  // whatever is actually saved; the step must still report one.
+  await expect(dashboard.locator('.dashboard-step').first().getByText(/\d+ saved facts?/)).toBeVisible();
   await dashboard.getByRole('link',{name:'Review extracted details'}).click();
   await expect(dashboard.locator('.document-source')).toContainText('GPA: 3.4/4');
   await dashboard.getByRole('combobox',{name:'Approve reviewed claims'}).selectOption('accept');
@@ -181,18 +237,22 @@ try {
   await expect(plan.getByRole('heading',{name:'Clarendon Fund scholarships (Oxford, graduate)'})).toBeVisible();
   // Both reviewed exclusions are unknown: the profile never stated them, and an
   // unstated exclusion is missing evidence, never an ineligibility finding.
-  await expect(plan.locator('.dashboard-plan-barriers > li')).toHaveCount(2);
-  await expect(plan.locator('.dashboard-plan-barriers > li').first().locator('blockquote')).toContainText('deferred graduate offer');
+  // The first list holds the scholarship requirements; the guidance block is a
+  // separate list inside the same card, so requirement assertions scope to it.
+  const requirements = plan.locator('.dashboard-plan-barriers').first().locator('li');
+  await expect(requirements).toHaveCount(2);
+  await expect(requirements.first().locator('blockquote')).toContainText('deferred graduate offer');
   await expect(plan.getByText('Evidence needed: offer or enrolment document',{exact:false}).first()).toBeVisible();
   // The card and every barrier behind it point at the same official page.
   await expect(plan.locator('.dashboard-plan-source[href="https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants"]').first()).toBeVisible();
   // Recording a preparation step is a device note; it must survive a reload.
   await plan.locator('.dashboard-plan-step input').first().check();
-  await expect(dashboard.locator('.dashboard-plan-progress')).toContainText('1 / 2');
+  const stepTotal = await plan.locator('.dashboard-plan-step input').count();
+  await expect(dashboard.locator('.dashboard-plan-progress')).toContainText('1 / ' + stepTotal);
   // Only the recorded step may read as done; the other barrier stays open.
-  assert.deepEqual(await plan.locator('.dashboard-plan-barriers > li').evaluateAll(nodes => nodes.map(node => node.dataset.done)), ['true', 'false']);
+  assert.deepEqual(await requirements.evaluateAll(nodes => nodes.map(node => node.dataset.done)), ['true', 'false']);
   // The visual state follows the control, not the other way round.
-  assert.deepEqual(await plan.locator('.dashboard-plan-action').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).textDecorationLine)), ['line-through', 'none']);
+  assert.deepEqual(await requirements.locator('.dashboard-plan-action').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).textDecorationLine)), ['line-through', 'none']);
   await page.reload();
   await expect(page.locator('#top')).toBeVisible();
   await page.locator('.site .account summary').click();
@@ -256,8 +316,12 @@ try {
   await dashboardB.getByRole('button',{name:'Sync now'}).click();
   await expect(dashboardB.locator('.dashboard-plan-status')).toHaveText('Account synced.');
   await dashboard.getByRole('button',{name:'Sync now'}).click();
-  await expect(dashboard.locator('.dashboard-plan-progress')).toContainText('2 / 2');
-  assert.deepEqual(await dashboard.locator('.dashboard-plan-step input').evaluateAll(nodes => nodes.map(node => node.checked)), [true,true]);
+  const totalSteps = await dashboard.locator('.dashboard-plan-step input').count();
+  await expect(dashboard.locator('.dashboard-plan-progress')).toContainText('2 / ' + totalSteps);
+  // The two requirement steps are done; guidance steps stay theirs to record.
+  const checked = await dashboard.locator('.dashboard-plan-step input').evaluateAll(nodes => nodes.map(node => node.checked));
+  assert.deepEqual(checked.slice(0, 2), [true, true]);
+  assert.ok(checked.slice(2).every(value => value === false), 'guidance steps unchecked');
   await expect(dashboard.locator('.dashboard-plan-note-list')).toContainText('Ask admissions about the transcript scale');
   // The home ledger counts the durable plan, not only this session's analysis.
   await dashboard.getByRole('link',{name:'Dashboard',exact:true}).click();

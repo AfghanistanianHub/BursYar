@@ -36,6 +36,7 @@ export class RemoteDocumentStore {
  get(uid,id){return this.run(uid,'get',[id]);}
  export(uid){return this.run(uid,'export',[]);}
  listPlans(uid){return this.run(uid,'listPlans',[]);}
+ listPlanMeta(uid){return this.run(uid,'listPlanMeta',[]);}
  exportPlans(uid){return this.run(uid,'exportPlans',[]);}
  putPlan(uid,id,input){return this.run(uid,'putPlan',[id,input],true);}
  deletePlan(uid,id,input){return this.run(uid,'deletePlan',[id,input],true);}
