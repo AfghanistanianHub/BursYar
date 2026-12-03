@@ -149,8 +149,19 @@ Until step 3/5 are done, Google sign-in on the preview host will keep failing wi
   was not possible from here (see below); if it stays above 0.10, the fix is a
   metric-matched fallback `@font-face` (`size-adjust`/`ascent-override`) or
   `font-display: optional` for the display face.
-- **Vercel preview not verified.** No deployment was triggered and no credentials
-  were requested. The page was verified on the Vite server in this workspace only.
+- **Vercel preview: built, not rendered.** The push of `f8f5a29` produced deployment
+  `dpl_EHxihQdJn29uTf25viX4hMsJPU1K` (`READY`, 35 s), aliased to
+  `bursyar-git-work-restore-approved-eca994-afghan-hub-s-projects.vercel.app`.
+  The project has SSO protection on every preview deployment, so every request
+  answers `302` to the Vercel login: the deployment is healthy but it cannot be
+  inspected or screenshotted without signing in to Vercel. No credentials were
+  requested or used. The rendered review in §2 was done on the Vite server in this
+  workspace, which builds from the same commit.
+- **Sign-in on the preview host needs that exact hostname**, not a wildcard:
+  `bursyar-git-work-restore-approved-eca994-afghan-hub-s-projects.vercel.app`
+  (plus the OAuth client's Authorized JavaScript origins) in the Firebase project
+  `afghanistanian-scholarships`. Until then the account panel shows the honest
+  notice instead of a failing button.
 - **Browser coverage.** The rendered page was reviewed at 1440 px and 390 px in
   three languages. Intermediate widths were verified numerically (no overflow) but
   not photographed; the mobile menu, account menu, document upload, eligibility
