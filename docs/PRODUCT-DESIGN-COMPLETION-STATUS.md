@@ -194,9 +194,12 @@ opening a popup or redirecting — the unconfigured-build path, not the
 `auth/unauthorized-domain` path. The unauthorized-domain diagnosis therefore rests on
 Firebase's documented rule (the popup/redirect origin must be an authorized domain)
 and on the host gate in `src/auth-host.js`; it could not be reproduced live here.
-The preview build has to receive `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_PROJECT_ID`
-and `VITE_FIREBASE_AUTH_DOMAIN` for the **Preview** environment in Vercel, otherwise
-every preview reports the "unavailable for this version" state above.
+The Vercel **Preview** environment already carries `VITE_FIREBASE_API_KEY`,
+`VITE_FIREBASE_PROJECT_ID` and `VITE_FIREBASE_AUTH_DOMAIN` (visible in the
+deployment's build environment), so a preview build has working Firebase code; this
+checkout does not, which is why sign-in reports "unavailable for this version"
+here. On the preview, sign-in therefore reaches Firebase and is stopped by the
+authorized-domain rule until step 3 is done.
 
 For step 3, copy the alias Vercel shows for the branch deployment (Vercel →
 Deployments → the deployment → Domains); preview aliases are per team and per branch,
@@ -210,19 +213,21 @@ the interface says so instead of pretending.
   and 0 with a warm cache, after the metric-matched fallback faces and the five font
   preloads. The budget (0.10) is met in all three runs; a fresh deployment should be
   measured once more on its own origin.
-- **Vercel preview: built, not rendered.** The push of `f8f5a29` produced deployment
-  `dpl_EHxihQdJn29uTf25viX4hMsJPU1K` (`READY`, 35 s), aliased to
-  `bursyar-git-work-restore-approved-eca994-afghan-hub-s-projects.vercel.app`.
-  The project has SSO protection on every preview deployment, so every request
-  answers `302` to the Vercel login: the deployment is healthy but it cannot be
-  inspected or screenshotted without signing in to Vercel. No credentials were
-  requested or used. The rendered review in §2 was done on the Vite server in this
-  workspace, which builds from the same commit.
+- **Vercel preview: built and aliased, not rendered.** `c48e632` deployed as
+  `dpl_5FgjUB4mJBf75KogFYfLewN7kjQW` — `READY` in 31.8 s — and was assigned the
+  branch alias
+  `bursyar-git-work-restore-approved-eca994-afghan-hub-s-projects.vercel.app`
+  (deployment URL `bursyar-pbs1b1xqz-afghan-hub-s-projects.vercel.app`). The project
+  is SSO-protected (`public: false`): both URLs answer `302` to
+  `vercel.com/sso-api`, so the deployed page could not be rendered, screenshotted or
+  driven here. No credentials were requested or used. The rendered review in §2 was
+  done in this workspace against the same commit.
 - **Sign-in on the preview host needs that exact hostname**, not a wildcard:
   `bursyar-git-work-restore-approved-eca994-afghan-hub-s-projects.vercel.app`
   (plus the OAuth client's Authorized JavaScript origins) in the Firebase project
-  `afghanistanian-scholarships`. Until then the account panel shows the honest
-  notice instead of a failing button.
+  configured by `VITE_FIREBASE_PROJECT_ID`. Until then the preview's sign-in attempt
+  fails with `auth/unauthorized-domain`, and the account panel explains why before
+  the click.
 - **Browser coverage.** Reviewed at 1440, 768 and 390 px in three languages, with
   section screenshots. Document upload was driven to the authentication boundary
   with a synthetic text file; PDF/OCR intake needs an enrolled account and the
@@ -276,3 +281,19 @@ the interface says so instead of pretending.
 4. For sign-in, complete §4 (Vercel Preview variables **and** Firebase authorized
    domains **and** the OAuth client origins), then verify sign-in, session restore,
    sign-out, cross-account isolation and the dashboard workflow on the preview origin.
+
+## 8. Delivery
+
+- Branch: `work/restore-approved-ai-studio-hero` (integration branch
+  `integration-design` locally).
+- App commit: **`c48e632`** — "Finish the visual correction pass and record its
+  evidence" (pushed; fast-forward from `ea625fd`).
+- Preview deployment: `dpl_5FgjUB4mJBf75KogFYfLewN7kjQW`, `READY`, alias
+  `https://bursyar-git-work-restore-approved-eca994-afghan-hub-s-projects.vercel.app`
+  (SSO-protected: `302` to Vercel sign-in for anonymous requests).
+- This document was committed in a docs-only follow-up; Vercel rebuilds the same app
+  for it, so the alias serves the app code above unchanged.
+- Local verification only: the page, the three languages, the four interactions in
+  §2 and the screenshots in §6. The protected preview was not rendered, so it is
+  **deployed, not visually confirmed**. Production was not deployed and `main` was
+  not touched.
