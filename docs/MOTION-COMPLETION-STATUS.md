@@ -178,7 +178,26 @@ From `motion-evidence/metrics.json` and `motion-evidence/full-page-cls.json`
    include violations above 0.10; the fixed build is stable below 0.05. The
    committed test enforces the threshold, so future regressions fail CI.
 
-## 7. Resume instructions
+## 7. Final CI and preview verification
+
+Code + evidence commit `30cc2ca` (fix commit `fd9410e`):
+
+- GitHub check runs: **10/10 success** — `verify` (×3), `browser`,
+  `emulator`, `macos-helper`, `presidio-integration`, `docling-integration`,
+  `trafilatura-integration`, `Vercel Preview Comments`.
+- Workflows: “BursYar web checks”, “BursYar recovery verification” and “Motion
+  Primitives regression” all completed successfully.
+- Motion artifact uploaded:
+  `motion-evidence-30cc2ca905287b3f583acd6407e18774425380fb` (2,535,751 bytes,
+  not expired), containing the screenshots, `metrics.json`, `full-page-cls.json`
+  and `bundle.json`.
+- Vercel deployment for `30cc2ca` reports `success` / “Deployment has
+  completed” (deployment `tSbrY9WfAZsgNVa8n8r6Schaw4VT`). The branch alias is
+  still SSO-protected (`302` to `vercel.com/sso-api`), which is intentional.
+- Later commits that touch only this document do not change the verified code
+  commit; re-run the resume commands if code changes.
+
+## 8. Resume instructions
 
 ```bash
 git switch work/restore-approved-ai-studio-hero
