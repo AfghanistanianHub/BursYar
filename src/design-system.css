@@ -743,3 +743,29 @@ html[dir=rtl] .site .bx-cta-route{inset-inline:30% 44%}
  .site .header,.site .hero-actions,.site .bx-motion,.site .bx-menu,.site .bx-cta-art{display:none!important}
  .site .bx-hero,.site .bx-band,.site .by-story-scene{background:#fff; color:#000}
 }
+
+
+/* Landing art is intentionally separate from the working sample instrument. */
+.site .bx-hero::before,.site .bx-hero::after{display:none}
+.site .bx-hero .bx-hero-inner{gap:clamp(24px,4vw,64px)}
+.site .bx-hero .bx-hero-copy{max-width:620px}
+.site .bx-hero h1{max-width:19ch}
+.site .bx-hero .bx-hero-note{border:0;padding-top:0}
+.site .bx-hero .bx-hero-visual{min-width:0}
+.site .bx-landing-art{width:100%;max-width:620px;margin-inline:auto}
+.site .bx-landing-art svg{display:block;width:100%;height:auto}
+html[dir=rtl] .site .bx-landing-art svg{transform:scaleX(-1)}
+.site .bx-hero-demo{margin:12px auto 0;max-width:620px;border:1px solid #CBD8E3;border-radius:12px;background:#FEFDFB;padding-inline:16px}
+.site .bx-hero-demo>summary{padding-block:12px;color:#21496D;font-size:.875rem;cursor:pointer}
+.site .bx-hero-demo[open]{padding-bottom:16px}
+.site .bx-hero-demo .bx-instrument{padding-block:10px}
+.site .bx-hero-demo .bx-instrument-stage{grid-template-columns:minmax(0,1fr)}
+.site .bx-hero-demo .bx-doc-plane{max-width:320px;width:100%;margin-inline:auto}
+.site .bx-hero-demo .bx-instrument-seam{display:none}
+.site .bx-hero-demo .bx-ledger{margin-block-start:0}
+.site .bx-hero-demo .bx-read{min-height:44px}
+.site .bx-hero-demo .bx-motion{min-height:44px}
+@media(min-width:1000px){.site .bx-hero .bx-hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:640px){.site .bx-hero .bx-hero-inner{gap:20px}.site .bx-landing-art{max-width:380px}.site .bx-hero h1{font-size:clamp(2.2rem,9vw,3.2rem)}}
+@media print{.site .skip-link{display:none!important}.site .bx-hero-demo{display:none}.site .bx-hero .hero-actions{display:flex!important}}
+
