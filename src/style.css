@@ -24,7 +24,8 @@ html[lang=ps]{--font-ui:var(--font-ps)}
 body{font-family:var(--font-ui); margin:0}
 /* Keep focused fields and anchor targets clear of the sticky site header. */
 html{scroll-padding-top:112px}
-@media(min-width:701px){html{scroll-padding-top:92px}}
+/* The navigation remains two rows through 900px (see homepage-flow.css). */
+@media(min-width:901px){html{scroll-padding-top:92px}}
 *{box-sizing:border-box}
 a{color:inherit; text-underline-offset:3px}
 button,input,select,textarea{font:inherit; color:inherit}

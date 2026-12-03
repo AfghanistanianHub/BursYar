@@ -40,7 +40,11 @@ test('workspace anchors clear the mobile and desktop headers', () => {
   // A second per-element scroll margin stacked on top of it and doubled the gap.
   const style = readFileSync(new URL('../src/style.css', import.meta.url), 'utf8');
   assert.match(style, /html\{scroll-padding-top:112px\}/);
-  assert.match(style, /@media\(min-width:701px\)\{html\{scroll-padding-top:92px\}\}/);
+  const home = readFileSync(new URL('../src/homepage-flow.css', import.meta.url), 'utf8');
+  const compactHeader = home.match(/@media screen and \(max-width:(\d+)px\)\{\s*html \.site>\.header\{\s*display:grid;/);
+  const desktopOffset = style.match(/@media\(min-width:(\d+)px\)\{html\{scroll-padding-top:92px\}\}/);
+  assert.ok(compactHeader && desktopOffset, 'both header breakpoints must be defined');
+  assert.equal(Number(desktopOffset[1]), Number(compactHeader[1]) + 1);
   assert.doesNotMatch(theme, /scroll-margin-top/);
 });
 

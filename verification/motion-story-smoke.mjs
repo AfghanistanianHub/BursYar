@@ -81,8 +81,21 @@ try {
         }
         assert.equal(await page.locator('html').getAttribute('dir'),language==='en'?'ltr':'rtl');
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow');
-        await page.locator('.by-discovery-art').scrollIntoViewIfNeeded();
+        if(width<=900){
+          // Art is stacked under the heading on compact layouts. Frame the
+          // heading first so the sticky header cannot obscure it in evidence.
+          await page.locator('.by-discovery-heading').evaluate(element=>
+            element.scrollIntoView({block:'start',behavior:'instant'}));
+        }else{
+          await page.locator('.by-discovery-art').scrollIntoViewIfNeeded();
+        }
         await page.waitForTimeout(1400);
+        const discoveryHeadingVisible=await page.evaluate(()=>{
+          const heading=document.querySelector('#by-discovery-heading').getBoundingClientRect();
+          const header=document.querySelector('.site>.header').getBoundingClientRect();
+          return heading.top>=header.bottom-1&&heading.bottom<=innerHeight+1;
+        });
+        assert(discoveryHeadingVisible,'Discovery heading must clear the sticky header');
         await page.screenshot({path:`motion-evidence/${language}-${width}-${reducedMotion}-discovery.png`});
         const resources=page.locator('details.resources');
         if(!(await resources.evaluate(node=>node.open)))await resources.locator('summary').first().click();
