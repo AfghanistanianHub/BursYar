@@ -58,12 +58,15 @@ try {
   await page.route('**/api/analyze',async route=>{const body=route.request().postDataJSON();expect(body.language).toBe(language);expect(body).not.toHaveProperty('transcripts');expect(route.request().headers().authorization).toBe(`Bearer ${browserToken}`);sawRequest=true;calls++;if(analyzeGate)await analyzeGate;await new Promise(resolve=>setTimeout(resolve,80));await route.fulfill({status:responseStatus,contentType:'application/json',body:JSON.stringify(responseStatus===200?{...normalizeEvidence(JSON.stringify({criteria:responseEvidence.criteria.map(({kind,required,excerpt,en,fa,ps})=>({kind,required,excerpt,en,fa,ps})),deadline:responseEvidence.deadline,funding:responseEvidence.funding}),{text:body.text,sourceUrl:body.sourceUrl}),sourceProvenance:body.receipt??{kind:'user_pasted_text'}}:{error:'test-error'})});});
   await page.goto(baseUrl);await page.locator('#language').selectOption(language);phase('load+language');
   const hero = page.locator('.hero');
-  const arc = hero.locator('#heroArc');
-  const motion = hero.locator('.by-motion');
+  const art = hero.locator('.bx-landing-art svg');
+  const disclosure = hero.locator('.bx-hero-demo');
+  const motion = hero.locator('.bx-motion');
+  const instrument = hero.locator('#bx-instrument');
   await expect(hero.getByRole('heading', {level:1})).toBeVisible();
-  await expect(arc).toBeVisible();
-  await expect(arc).toHaveAttribute('viewBox', width <= 760 ? '0 0 560 216' : '0 80 1120 268');
-  await expect(arc.locator('.by-tile:visible')).toHaveCount(width <= 760 ? 8 : 12);
+  await expect(art).toBeVisible();
+  await expect(art).toHaveAttribute('viewBox','0 0 560 440');
+  expect(await art.evaluate(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-1&&r.right<=innerWidth+1;})).toBe(true);
+  await expect(disclosure).not.toHaveAttribute('open','');
   await hero.locator('a[href="#documents-mount"]').click();
   await expect(page.locator('details.workspace')).toHaveAttribute('open', '');
   await page.locator('details.workspace').evaluate(el => { el.open = false; });
@@ -72,30 +75,33 @@ try {
   await page.locator('details.resources').evaluate(el => { el.open = false; });
   await page.evaluate(() => window.scrollTo({top:0, behavior:'instant'}));
   if (width === 390 || width === 1280) {
+    await disclosure.locator('summary').click();
     await motion.click();
-    await expect(hero.locator('.by-arc-band')).toHaveClass(/is-paused/);
-    const tile = arc.locator('.by-tile:visible').first();
-    const position = await tile.getAttribute('transform');
-    await expect(tile).toHaveAttribute('transform', position);
+    await expect(instrument).toHaveClass(/is-paused/);
+    await expect(motion).toHaveAttribute('aria-pressed','true');
+    expect(await instrument.locator('.bx-scan').evaluate(el=>getComputedStyle(el).animationPlayState)).toBe('paused');
     await motion.click();
-    await expect.poll(() => tile.getAttribute('transform')).not.toBe(position);
+    await expect(motion).toHaveAttribute('aria-pressed','false');
+    expect(await instrument.locator('.bx-scan').evaluate(el=>getComputedStyle(el).animationPlayState)).toBe('running');
     await page.emulateMedia({reducedMotion:'reduce'});
     await expect(motion).toBeHidden();
-    await expect(hero.locator('.by-arc-band')).toHaveClass(/is-paused/);
+    await expect(instrument.locator('.bx-scan')).toBeHidden();
     await page.emulateMedia({reducedMotion:'no-preference'});
     await expect(motion).toBeVisible();
   }
   if (width === 390) {
     await motion.focus();
     await page.keyboard.press('Space');
-    await expect(motion).toHaveClass(/shows-play/);
+    await expect(motion).toHaveAttribute('aria-pressed','true');
     const otherLanguage = language === 'en' ? 'fa' : 'en';
     await page.locator('#language').selectOption(otherLanguage);
-    await expect(motion).toHaveClass(/shows-play/);
+    await expect(disclosure).toHaveAttribute('open','');
+    await expect(motion).toHaveAttribute('aria-pressed','true');
     await page.locator('#language').selectOption(language);
-    await expect(motion).toHaveClass(/shows-play/);
+    await expect(motion).toHaveAttribute('aria-pressed','true');
     await motion.click();
   }
+  if(await disclosure.evaluate(el=>el.open))await disclosure.locator('summary').click();
   if (width === 1280) {
     const pathfinder = page.locator('.pathfinder-timeline');
     await pathfinder.locator('a[href="#eligibility-mount"]').click();
@@ -183,16 +189,17 @@ try {
   await expect(page.locator('.editorial-opportunity a').first()).toHaveAttribute('href',/^https:\/\//);
   await expect(page.locator('.editorial-opportunity a').first()).toHaveAttribute('rel','noopener noreferrer');
   await expect(page.locator('.editorial-nav a')).toHaveCount(4);
-  const heroDemo=page.locator('.document-demo');
+  await disclosure.locator('summary').click();
+  const heroDemo=instrument;
   await expect(heroDemo).toBeVisible();
-  await expect(heroDemo.locator('select')).toBeDisabled();
-  // The reader now lives in the evidence workflow, beside the demo, rather
-  // than inside the hero statement column.
-  await page.locator('.hero-evidence-flow [data-demo-read]').click();
-  await expect(heroDemo.locator('select')).toHaveValue('bachelor');
-  await expect(heroDemo.locator('[data-demo-result]')).toHaveAttribute('data-status','met');
-  await heroDemo.locator('select').selectOption('associate');
-  await expect(heroDemo.locator('[data-demo-result]')).toHaveAttribute('data-status','not_met');
+  await expect(heroDemo.locator('#bx-degree')).toBeDisabled();
+  await expect(heroDemo.locator('#bx-degree-status')).toHaveAttribute('data-status','unknown');
+  await heroDemo.locator('[data-bx-read]').click();
+  await expect(heroDemo.locator('#bx-degree')).toHaveValue('bachelor');
+  await expect(heroDemo.locator('#bx-degree-status')).toHaveAttribute('data-status','met');
+  await heroDemo.locator('#bx-degree').selectOption('associate');
+  await expect(heroDemo.locator('#bx-degree-status')).toHaveAttribute('data-status','not_met');
+  await disclosure.locator('summary').click();
   const editorialGeometry=await page.evaluate(()=>{
     // Measure layout geometry, not painted boxes: the entry and selection bands
     // use view-timeline transforms that translate them while entering, which
@@ -200,9 +207,9 @@ try {
     const box=selector=>{const el=document.querySelector(selector);return {top:el.offsetTop,bottom:el.offsetTop+el.offsetHeight,width:el.offsetWidth}};
     // The old editorial-pillars and how-it-works bands were removed; the
     // story and discovery scenes now sit between entry, selection and guidance.
-    const order=['.hero','.guided-entry','.by-story-scene','.editorial-selected','.by-discovery-scene','.journey-more'].map(box);
+    const order=['.hero','.guided-entry','.by-story-scene','.editorial-selected','.by-discovery-scene','.bx-workspace'].map(box);
     const selected=box('.editorial-selected');
-    const network=document.querySelector('.document-demo');
+    const network=document.querySelector('.bx-landing-art svg');
     return {order,selected,imageLoaded:!!network&&network.getBoundingClientRect().width>0};
   });
   expect(editorialGeometry.imageLoaded).toBe(true);
