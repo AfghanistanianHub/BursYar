@@ -34,7 +34,7 @@ let analyzerInput={};
 // BY-17: the entry chunk is the shell plus the above-the-fold hero. Each workflow
 // below is a separate chunk fetched when its region approaches the viewport or its
 // disclosure opens, so a landing-page visit does not download every feature.
-let latestCompilation, mountGeneration=0, mountObserver, eligibilityQueue=Promise.resolve();
+let latestCompilation, mountGeneration=0, mountObserver, cleanupResearch, eligibilityQueue=Promise.resolve();
 const mountedAt=new Map();
 const lazyMounts={
  async overview(gen){
@@ -45,7 +45,8 @@ const lazyMounts={
  async research(gen){
   const {mountResearchExplorer}=await import('./research-explorer.js');
   if(gen!==mountGeneration)return;
-  mountResearchExplorer(document.querySelector('#research-explorer-mount'),state.language);
+  cleanupResearch?.();
+  cleanupResearch=mountResearchExplorer(document.querySelector('#research-explorer-mount'),state.language,()=>ensureMount('analysis'));
  },
  async analysis(gen){
   const [{mountAnalyzer},{mountAnalysisWorkspace}]=await Promise.all([import('./analyzer.js'),import('./analysis-workspace.js')]);
@@ -182,7 +183,7 @@ function bindPathfinderMap(language){
  void loadMap();
 }
 
-function render(){mountGeneration++;cleanupHeroInstrument?.();cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo','bx-hero-demo','pathfinder-map','assistant','journey-more'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
+function render(){mountGeneration++;cleanupResearch?.();cleanupResearch=undefined;cleanupHeroInstrument?.();cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo','bx-hero-demo','pathfinder-map','assistant','journey-more'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
 const j=journeyCopy[state.language];
 const ed={
 en:{platform:"Platform",scholarships:"Scholarships",resources:"Resources",about:"About",headlineHtml:'Start with the <span class="by-hero-accent">documents you have.</span>',lead:"Build a profile from your transcript, review what was extracted, and check it against scholarship requirements.",explore:"Explore Scholarships",pillars:[["Start with what you have","Review your information and documents when you are ready."],["Understand each requirement","See what is met, not met, or still unknown — without guessing."],["Find your next step","Turn missing evidence and unanswered questions into a practical plan."]],curated:"A place to begin.",selected:"Opportunities to explore",note:"Browse opportunities with source and verification status. Sample data is always identified.",view:"Browse scholarships",heroNote:"Explore without an account. Nothing is submitted on your behalf."},
@@ -343,11 +344,12 @@ function revealHashTarget(){
  const id=location.hash.slice(1);
  // Task routes (#/find, #/check, #/prepare) are handled by applyTaskRoute.
  if(!id||id.startsWith('dashboard')||id.startsWith('/'))return;
- const target=document.getElementById(id);
+ const mountId=id==='research-explorer'?'research-explorer-mount':id;
+ const target=document.getElementById(mountId);
  if(!target)return;
  // Shortcuts may land on a currently empty lazy-mount node. Populate it
  // before scrolling so a visually hidden placeholder never becomes a dead end.
- const lazyShortcut={ 'local-workflow-mount':'offline', 'research-explorer-mount':'research', 'workspace-overview':'overview', 'profile-mount':'workspace', 'documents-mount':'workspace', 'academic-evidence-mount':'workspace' }[id];
+ const lazyShortcut={ 'local-workflow-mount':'offline', 'research-explorer-mount':'research', 'workspace-overview':'overview', 'profile-mount':'workspace', 'documents-mount':'workspace', 'academic-evidence-mount':'workspace' }[mountId];
  if(lazyShortcut){
   // Reveal a closed parent before mounting; otherwise its descendants cannot
   // intersect the viewport and the browser scrolls to an invisible anchor.
@@ -356,7 +358,9 @@ function revealHashTarget(){
   void ensureMount(lazyShortcut).then(()=>{
    if(location.hash!=='#'+id||!target.isConnected||!target.childElementCount)return;
    requestAnimationFrame(()=>{
-    if(location.hash==='#'+id)target.scrollIntoView({behavior:'instant',block:'start'});
+    if(location.hash!=='#'+id)return;
+    if(id==='research-explorer')target.querySelector('#research-title')?.scrollIntoView({behavior:'instant',block:'start'});
+    else target.scrollIntoView({behavior:'instant',block:'start'});
    });
   });
   return;

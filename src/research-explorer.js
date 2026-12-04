@@ -1,7 +1,7 @@
 import {checkedPrograms,programWindow,verifiedProgramCopy} from './verified-programs.js';
 import {researchScholarships,researchCountries,filterResearch,researchLabel,researchDeadlineState,researchDeadlineOn,researchCheckedOn,researchCheckedBy,researchFreshness,researchApplicantEligibility,researchSourceUrl,loadResearchSaved,saveResearchIds,exportResearchSaved} from './research-catalog.js';
 import {researchCopy} from './research-copy.js';
-import {semanticCopy} from './research-semantic.js';
+import {searchByMeaning,semanticCopy} from './research-semantic.js';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Discovery state contains no profile or document data. Keep it across shell
 // language rerenders without remounting any analysis/auth workflows on search.
@@ -17,7 +17,7 @@ export function clearSavedResearch(){
  return {cleared:!storageFailed,saved:getSavedResearchIds()};
 }
 const notifySaved=()=>document.dispatchEvent(new Event('bursyar:research-saved'));
-export function mountResearchExplorer(root,language='en') {
+export function mountResearchExplorer(root,language='en',prepareAnalysis) {
  if(!root)return;
  const lang=researchCopy[language]?language:'en';const t=researchCopy[lang],v=verifiedProgramCopy[lang];
  if(saved===null)saved=loadResearchSaved(storage());
@@ -84,7 +84,6 @@ export function mountResearchExplorer(root,language='en') {
    const current=new AbortController();
    request=current;status=semanticLoading;render();
    try{
-    const {searchByMeaning}=await import('./research-semantic.js');
     current.signal.throwIfAborted();
     const candidates=filterResearch(researchScholarships,{...state,q:''}).filter(row=>!state.savedOnly||saved.includes(row.id));
     const ids=candidates.length?await searchByMeaning(query,candidates,{signal:current.signal}):[];
@@ -104,12 +103,17 @@ export function mountResearchExplorer(root,language='en') {
    storageFailed=!saveResearchIds(storage(),saved);render();notifySaved();
    (root.querySelector(`[data-research-save="${id}"]`)??root.querySelector('#research-saved-only')).focus();
   }));
-  root.querySelectorAll('[data-research-prepare], [data-verified-prepare]').forEach(button=>button.addEventListener('click',()=>{
+  root.querySelectorAll('[data-research-prepare], [data-verified-prepare]').forEach(button=>button.addEventListener('click',async()=>{
    const row=[...researchScholarships,...checkedPrograms].find(item=>item.id===(button.dataset.researchPrepare??button.dataset.verifiedPrepare));
-   const url=researchSourceUrl(row?.sourceUrl);const input=document.querySelector('#source-url');
-   if(!url||!input)return;
+   const url=researchSourceUrl(row?.sourceUrl);
+   const assistant=document.querySelector('#assistant');
+   if(!url||!assistant)return;
+   assistant.open=true;
+   await prepareAnalysis?.();
+   const input=assistant.querySelector('#source-url');
+   if(!root.isConnected||!input)return;
    input.value=url;input.dispatchEvent(new Event('input',{bubbles:true}));
-   document.querySelector('#assistant')?.scrollIntoView({block:'start'});input.focus({preventScroll:true});
+   assistant.scrollIntoView({block:'start'});input.focus({preventScroll:true});
   }));
   root.querySelector('#research-clear').addEventListener('click',()=>{saved=[];storageFailed=!saveResearchIds(storage(),saved);render('research-saved-only');notifySaved();});
   root.querySelector('#research-export').addEventListener('click',()=>{

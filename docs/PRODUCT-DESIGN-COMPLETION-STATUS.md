@@ -347,3 +347,12 @@ The restored PathFinder lazy-load test and document review test passed in all
 three languages. The dashboard visual fixture produced 108 viewport/route
 captures with no matrix failures. The PathFinder chunk is about 172 kB gzip and
 loads on opening the map disclosure.
+
+The English Oxford scenario subsequently passed at 390px. The research
+explorer had returned an abort callback that the shell never used on language
+changes. The shell now calls it before replacing the view, and the semantic
+cancellation regression passes for query, filter and language changes. The
+legacy `#research-explorer` address now loads its disclosure before scrolling
+to the heading. Document and research browser checks use the visible homepage
+entry links, so the existing consent, OCR, review and preparation assertions
+still run through the student journey.

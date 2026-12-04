@@ -39,7 +39,7 @@ try{
    await route.fulfill({status:response.status,contentType:'application/json',body:await response.text()});
   });
   await page.goto(origin);
-  await page.locator('#workspace-overview a[href="#profile-mount"]').click();
+  await page.locator('.bx-hero a[href="#documents-mount"]').click();
   const form=page.locator('#documents > form');
   await form.locator('input[type=checkbox]').check();
   const file=form.locator('input[type=file]');

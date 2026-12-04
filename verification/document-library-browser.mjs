@@ -63,7 +63,7 @@ try {
   await mockIdentity(page, userA);
   await proxyApi(page);
   await page.goto(origin);
-  await page.locator('#workspace-overview a[href="#profile-mount"]').click();
+  await page.locator('.bx-hero a[href="#documents-mount"]').click();
   const form = page.locator('#documents > form');
   const librarySelect = page.locator('#documents > fieldset select');
   const refreshButton = page.locator('#documents [data-action="refresh-library"]');
@@ -82,7 +82,7 @@ try {
 
   // Reload: the library must populate on mount with NO manual refresh click.
   await page.reload();
-  await page.locator('#workspace-overview a[href="#profile-mount"]').click();
+  await page.locator('.bx-hero a[href="#documents-mount"]').click();
   let autoloaded = false;
   try {
     await expect.poll(async () => librarySelect.locator('option').count(), {timeout: 20000}).toBe(2);
@@ -126,7 +126,7 @@ try {
   await mockIdentity(pageB, userB);
   await proxyApi(pageB);
   await pageB.goto(origin);
-  await pageB.locator('#workspace-overview a[href="#profile-mount"]').click();
+  await pageB.locator('.bx-hero a[href="#documents-mount"]').click();
   const libraryB = pageB.locator('#documents > fieldset select');
   let bLoaded = false;
   try {

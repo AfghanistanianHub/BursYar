@@ -501,8 +501,12 @@ html[lang=fa] .bx-desk-sheet-copy strong,html[lang=ps] .bx-desk-sheet-copy stron
 .site .pf-board{display:grid; gap:clamp(28px,4vw,52px); margin-block:clamp(8px,2vw,20px) clamp(24px,3vw,36px)}
 @media(min-width:920px){.site .pf-board{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); align-items:start}}
 .site .pf-stages{min-width:0}
-.site .pathfinder-timeline{display:grid; gap:0; list-style:none; margin:0; padding:0; border-top:1px solid var(--line-strong)}
-.site .pathfinder-timeline li{border-bottom:1px solid var(--line)}
+.site .pathfinder-timeline{position:relative; display:grid; gap:0; list-style:none; margin:0; padding:0; border-top:1px solid var(--line-strong)}
+.site .pathfinder-timeline::before{
+ content:""; position:absolute; inset-block:28px 34px; inset-inline-start:11px;
+ inline-size:2px; pointer-events:none; background:linear-gradient(var(--navy-2),var(--line-strong));
+}
+.site .pathfinder-timeline li{position:relative; border-bottom:1px solid var(--line)}
 .site .pathfinder-timeline a{display:grid; grid-template-columns:auto minmax(0,1fr); align-items:start; gap:var(--s3);
  padding:12px 8px 12px 0; text-decoration:none; color:inherit; transition:background var(--dur) var(--ease)}
 .site .pathfinder-timeline a:hover{background:var(--paper-2)}

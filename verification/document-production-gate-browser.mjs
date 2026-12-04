@@ -191,7 +191,7 @@ try {
   check('PROD-IDENTITY-STUBBED', tokenStubbed, 'synthetic identity installed at the bundle boundary');
   check('PROD-CSP-HEADER', /script-src 'self'/.test(servedCsp) && /wasm-unsafe-eval/.test(servedCsp), servedCsp ? servedCsp.slice(0, 90) : 'no CSP header served');
 
-  await page.locator('#workspace-overview a[href="#profile-mount"]').click();
+  await page.locator('.bx-hero a[href="#documents-mount"]').click();
   const form = page.locator('#documents > form');
   const status = page.locator('#documents > [role=status]');
   const preview = page.locator('.document-extraction-preview');

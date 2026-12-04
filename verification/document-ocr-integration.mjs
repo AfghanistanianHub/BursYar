@@ -119,7 +119,7 @@ try {
     if (url.origin !== origin && url.origin !== apiBase && request.method() !== 'GET') externalPosts.push(request.method() + ' ' + url.origin);
   });
   await page.goto(origin);
-  await page.locator('#workspace-overview a[href="#profile-mount"]').click();
+  await page.locator('.bx-hero a[href="#documents-mount"]').click();
   const form = page.locator('#documents > form');
   const file = form.locator('input[type=file]');
   const status = page.locator('#documents > [role=status]');
@@ -310,7 +310,7 @@ try {
 
   // 20. reload persistence
   await page.reload();
-  await page.locator('#workspace-overview a[href="#profile-mount"]').click();
+  await page.locator('.bx-hero a[href="#documents-mount"]').click();
   await page.locator('#documents [data-action="refresh-library"]').click();
   // Refresh is asynchronous: wait until the authenticated API has populated
   // the selector rather than checking an empty list in the same task tick.
@@ -349,7 +349,7 @@ try {
     });
     await page2.route(/cdn\.jsdelivr\.net|unpkg\.com/, route => route.abort('internetdisconnected'));
     await page2.goto(origin);
-    await page2.locator('#workspace-overview a[href="#profile-mount"]').click();
+    await page2.locator('.bx-hero a[href="#documents-mount"]').click();
     const form2 = page2.locator('#documents > form');
     await form2.locator('input[type=checkbox]').check();
     const probe = await page2.evaluate(async () => {
