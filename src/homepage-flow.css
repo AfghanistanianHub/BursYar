@@ -684,7 +684,6 @@ html[dir=rtl] #top>.by-discovery-scene .by-discovery-map{transform:scaleX(-1)}
   html #top .pathfinder-live{background:#fff!important}
 }
 
-When content arrives, the region resumes its authored layout automatically. */
 @media screen{
  /* Keep observed lazy mounts in layout: display:none prevents IntersectionObserver
     from ever observing them, leaving the workspace permanently blank. */

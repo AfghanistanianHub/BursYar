@@ -1,5 +1,5 @@
 import {onAuthChange,signIn,signOut} from './auth.js';
-import {signInFailureMessage} from './auth-feedback.js';
+import {signInFeedback,signInFailureMessage} from './auth-feedback.js';
 import {authHostNotice} from './auth-host.js';
 import {dashboardCopy} from './dashboard-copy.js';
 import {isDashboardRoute} from './dashboard-route.js';
@@ -384,53 +384,55 @@ document.addEventListener('click',event=>{const link=event.target.closest?.('a[h
 function renderAccountControls(){
  const root=document.querySelector('#account-controls');
  if(!root)return;
- root.replaceChildren();
- root.classList.toggle('bx-auth-entry',!signedIn);
- if(!signedIn){
-  const copy=({
-   en:['Your workspace','Sign in to review your documents, save opportunities and plan your next steps.','Continue browsing'],
-   fa:['فضای کاری شما','برای بازبینی مدارک، ذخیرهٔ فرصت‌ها و برنامه‌ریزی گام‌های بعدی وارد شوید.','ادامهٔ مرور سایت'],
-   ps:['ستاسې کاري ځای','د اسنادو د بیاکتنې، د فرصتونو د خوندي کولو او د راتلونکو ګامونو د پلان لپاره ننوځئ.','د سایټ کتلو ته دوام ورکړئ']
-  })[state.language]??['Your workspace','Sign in to review your documents and save opportunities.','Continue browsing'];
-  const intro=document.createElement('div');intro.className='bx-auth-intro';
-  const title=document.createElement('strong');title.textContent=copy[0];
-  const description=document.createElement('p');description.textContent=copy[1];
-  intro.append(title,description);root.append(intro);
-  const browse=document.createElement('button');browse.type='button';browse.className='bx-auth-browse';browse.textContent=copy[2];
-  browse.addEventListener('click',()=>{const panel=root.closest('details');if(panel){panel.open=false;panel.querySelector('summary')?.focus();}});
-  root.append(browse);
+ const account=root.closest('details');
+ const dialog=account?.querySelector('.account-dialog');
+ const trigger=account?.querySelector('summary');
+ if(dialog&&!trigger.hasAttribute('aria-haspopup')){
+  trigger.setAttribute('aria-haspopup','dialog');
+  account.addEventListener('toggle',()=>{
+   if(account.open&&!dialog.open)dialog.showModal();
+   else if(!account.open&&dialog.open)dialog.close();
+  });
+  dialog.addEventListener('close',()=>{
+   if(dialog.open)return;
+   account.open=false;
+   if(trigger.getClientRects().length)trigger.focus();
+  });
+  dialog.addEventListener('click',event=>{
+   const rect=dialog.getBoundingClientRect();
+   if(event.target===dialog&&(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom))dialog.close();
+  });
  }
+ root.replaceChildren();
+ const copy=({
+  en:{title:'Your workspace',browse:'Continue browsing',close:'Close',login:'Sign in with Google',logout:'Sign out'},
+  fa:{title:'فضای کاری شما',browse:'ادامهٔ مرور سایت',close:'بستن',login:'ورود با گوگل',logout:'خروج از حساب'},
+  ps:{title:'ستاسې کاري ځای',browse:'د سایټ کتلو ته دوام ورکړئ',close:'تړل',login:'له ګوګل سره ننوتل',logout:'له حسابه وتل'}
+ })[state.language];
+ const hostNotice=authHostNotice(state.language);
+ const feedback=signInFeedback[state.language];
+ const status=document.createElement('p');
+ status.setAttribute('role','status');
  const button=document.createElement('button');
  button.className='bx-auth-primary';
  button.type='button';
- button.textContent=signedIn
-  ?(state.language==='fa'?'خروج از حساب':state.language==='ps'?'له حسابه وتل':'Sign out')
-  :(state.language==='fa'?'ورود با گوگل':state.language==='ps'?'له ګوګل سره ننوتل':'Sign in with Google');
- // A visible status region: a failed sign-in must explain itself in the reader's
- // language instead of only reaching the console, and a missing configuration is
- // an expected state rather than a client fault.
- const status=document.createElement('p');
- status.setAttribute('role','status');
- // A preview deployment is not a Firebase authorized domain. That is a
- // configuration fact, not a user mistake, so it is explained before the
- // click in the reader's language instead of after a failed popup.
- const hostNotice=authHostNotice(state.language);
- if(!signedIn&&!hostNotice.available){
-  const note=document.createElement('div');
-  note.className='bx-auth-note';
-  const title=document.createElement('strong');
-  title.textContent=hostNotice.title;
-  const body=document.createElement('p');
-  body.textContent=hostNotice.body;
-  note.append(title,body);
-  if(hostNotice.productionUrl){
-   const link=document.createElement('a');
-   link.href=hostNotice.productionUrl;
-   link.textContent=`${hostNotice.action} ↗`;
-   note.append(link);
-  }
-  root.append(note);
+ button.textContent=signedIn?copy.logout:copy.login;
+
+ function showUnavailable(){
+  button.hidden=true;
+  status.textContent=feedback.host;
+  const link=document.createElement('a');
+  link.href=hostNotice.productionUrl;
+  link.textContent=hostNotice.action;
+  if(location.origin!==link.origin)status.after(link);
  }
+
+ if(dialog){
+  dialog.querySelector('h2').textContent=copy.title;
+  dialog.querySelector('.bx-auth-browse').textContent=signedIn?copy.close:copy.browse;
+ }
+ root.append(button,status);
+ if(!signedIn&&!hostNotice.available)showUnavailable();
  button.addEventListener('click',async()=>{
   button.disabled=true;
   status.textContent='';
@@ -439,25 +441,16 @@ function renderAccountControls(){
    else await signIn();
    document.dispatchEvent(new Event('bursyar:identity'));
   }catch(error){
-   status.textContent=signInFailureMessage(error,state.language);
-   if(error?.code==='auth/unauthorized-domain'&&!root.querySelector('.bx-auth-note')){
-    const note=document.createElement('div');
-    note.className='bx-auth-note';
-    const title=document.createElement('strong');
-    title.textContent=hostNotice.title;
-    const body=document.createElement('p');
-    body.textContent=hostNotice.body;
-    const fix=document.createElement('p');
-    fix.textContent=hostNotice.fix;
-    note.append(title,body,fix);
-    if(hostNotice.productionUrl){const link=document.createElement('a');link.href=hostNotice.productionUrl;link.textContent=`${hostNotice.action} ↗`;note.append(link);}
-    root.append(note);
+   if(error?.code==='auth/unauthorized-domain'){
+    showUnavailable();
+    dialog?.querySelector('.bx-auth-browse').focus();
+   }else{
+    status.textContent=signInFailureMessage(error,state.language);
+    if(error?.message!=='Firebase sign-in is not configured')recordClientError('account_action',error);
    }
-   if(error?.message!=='Firebase sign-in is not configured'&&error?.code!=='auth/unauthorized-domain')recordClientError('account_action',error);
   }finally{button.disabled=false;}
  });
- const browse=root.querySelector('.bx-auth-browse');
- if(browse){root.insertBefore(button,browse);root.append(status);}else root.append(button,status);
+
 }
 function recordClientError(stage,error){
  // Sanitised only: never the account, the token, the document text or a URL.

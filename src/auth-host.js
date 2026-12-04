@@ -27,9 +27,7 @@ export function configuredHosts(env = {}) {
 export function isAuthorizedHost(hostname, hosts = DEFAULT_HOSTS) {
  const host = String(hostname ?? '').toLowerCase();
  if (!host) return false;
- return hosts.some((allowed) => host === allowed)
-  || host.endsWith('.firebaseapp.com')
-  || host.endsWith('.web.app');
+ return hosts.includes(host);
 }
 
 export function authHostStatus(context = {}) {

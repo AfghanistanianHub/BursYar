@@ -217,7 +217,7 @@ html[dir="rtl"] #dashboard-language { padding-inline: 12px 34px; }
 .dashboard-panel { max-inline-size: 1000px; }
 #student-dashboard #dashboard-title {
   font-size: clamp(1.9rem, 3vw, 2.65rem);
-  font-weight: 300;
+  font-weight: 500;
   line-height: 1.08;
   letter-spacing: -.03em;
   margin: 0 0 clamp(20px, 2.6vw, 30px);

@@ -52,15 +52,9 @@ button,a,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}
  border-radius:var(--r-sm); background:var(--surface-2); list-style:none}
 .account summary::-webkit-details-marker{display:none}
 .account summary:hover{background:var(--surface-3)}
-.account[open] #account-controls{position:absolute; z-index:40; inset-inline-end:0; top:calc(100% + 8px);
- width:min(300px,78vw); padding:14px 16px; background:var(--surface);
- border:1px solid var(--line); border-radius:var(--r-md); box-shadow:var(--shadow-md)}
 .account button{display:block; width:100%; text-align:start; margin-block:6px}
+.account button[hidden]{display:none}
 .account p{font-size:13px; color:var(--muted); margin:8px 0 0}
-@media(max-width:700px){
- .account{position:static}
- .account[open] #account-controls{inset-inline-end:12px; top:calc(100% + 8px); width:min(300px,82vw)}
-}
 /* ---- Compact page header ---- */
 
 .hero h1{margin:0 0 6px; }
@@ -172,6 +166,10 @@ html[lang=fa] .source-steps,html[lang=ps] .source-steps{list-style-type:persian}
 .criterion p{margin-block:6px}
 blockquote{margin:10px 0; padding:8px 12px; background:#fff; border:1px solid var(--line-soft);
  border-inline-start:4px solid var(--accent); border-radius:var(--r-sm); overflow-wrap:anywhere}
+#analysis-result fieldset{min-inline-size:0}
+#analysis-result legend{max-inline-size:100%;overflow-wrap:anywhere}
+#analysis-result select{min-inline-size:0;max-inline-size:100%}
+#barrier-guidance{overflow-wrap:anywhere}
 .source-inventory{margin-top:12px}
 .source-inventory ol{padding-inline-start:22px}
 .source-inventory li{margin-block:8px}

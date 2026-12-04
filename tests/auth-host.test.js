@@ -8,6 +8,8 @@ test('only registered Google sign-in origins are treated as available', () => {
   assert.equal(isAuthorizedHost('bursyar.firebaseapp.com'), true);
   assert.equal(isAuthorizedHost('bursyar-git-work-restore.vercel.app'), false);
   assert.equal(isAuthorizedHost('pv-e9baf59c-agent37.freebuff.site'), false);
+  assert.equal(isAuthorizedHost('other-project.firebaseapp.com'), false);
+  assert.equal(isAuthorizedHost('other-project.web.app'), false);
   assert.equal(isAuthorizedHost(''), false);
   assert.equal(isAuthorizedHost('evil-bursyar.vercel.app.attacker.tld'), false);
 });

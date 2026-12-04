@@ -200,12 +200,32 @@ html[dir=rtl] .site .editorial-nav a::after{--origin:right}
 .site .account>summary::before{display:none}
 .site .account>summary:hover{background:var(--surface); border-color:var(--line-strong)}
 .site .account[open]>summary{background:var(--surface); border-color:var(--line-strong)}
-.site .account[open] #account-controls{inset-inline-end:0; top:calc(100% + 10px); width:min(320px,88vw);
- padding:var(--s4) var(--s5); background:var(--surface); border:1px solid var(--line);
- border-radius:var(--r-md); box-shadow:var(--shadow-md)}
-.site .account button{margin-block:8px 0}
-.site .account p{font-size:var(--text-caption); color:var(--muted); line-height:1.55; margin:10px 0 0}
-.site .account button{padding:10px 14px}
+.site .account-dialog {
+ position:fixed; inset:0; margin:auto; box-sizing:border-box;
+ inline-size:min(26rem,calc(100% - 2rem)); max-block-size:calc(100% - 2rem);
+ overflow:auto; overscroll-behavior:contain; padding:var(--s5);
+ color:var(--ink); background:var(--surface); border:1px solid var(--line);
+ border-radius:var(--r-md); box-shadow:var(--shadow-md);
+}
+.site .account-dialog::backdrop {background:rgb(21 43 64 / 35%)}
+html:has(.account-dialog[open]) {overflow:hidden}
+.site .account-dialog h2 {font-size:1.2rem; margin:0 0 var(--s4)}
+.site .account-dialog p {margin-block:var(--s3); overflow-wrap:anywhere}
+.site .account-dialog p:empty {display:none}
+.site .account-dialog button,.site .account-dialog a {
+ min-block-size:44px; padding:10px 14px; white-space:normal;
+ border:1px solid var(--line); border-radius:var(--r-sm);
+}
+.site .account-dialog a {display:flex; align-items:center; text-align:start; margin-block:var(--s3)}
+.site .account-dialog .bx-auth-primary {background:var(--navy-2); color:white}
+.site .account-dialog .bx-auth-browse {background:var(--surface); color:var(--navy-2)}
+@media(max-width:640px){
+ .site .account-dialog {
+  inset:auto 0 0; margin:0 auto; inline-size:100%; max-inline-size:100%;
+  padding-block-end:max(var(--s5),env(safe-area-inset-bottom));
+  border-end-start-radius:0; border-end-end-radius:0;
+ }
+}
 .site .dashboard-entry{font-size:var(--text-caption); font-weight:600; color:var(--navy-2); text-decoration:underline; white-space:nowrap}
 .site .header-tools{display:flex; align-items:center; gap:8px}
 .site .bx-menu{display:none}
@@ -688,7 +708,7 @@ html[dir=rtl] .site .bx-cta-route{inset-inline:30% 44%}
  .site .language select{min-height:36px; padding:6px 28px 6px 10px; font-size:.75rem;
   background-position:right 9px center; background-size:12px}
  html[dir=rtl] .site .language select{background-position:left 9px center; padding-inline:10px 28px}
- .site .account>summary{min-height:36px; padding:6px 10px; font-size:.75rem}
+ .site .account>summary{min-height:44px; padding:6px 10px; font-size:.75rem}
  .site .bx-hero{padding-top:26px}
  .site .bx-hero::before{inset-inline-end:-40%; top:-18%}
  .site .bx-hero-visual{order:2; min-width:0; max-width:100%}
@@ -766,7 +786,16 @@ html[dir=rtl] .site .bx-landing-art svg{transform:scaleX(-1)}
 .site .bx-hero-demo .bx-read{min-height:44px}
 .site .bx-hero-demo .bx-motion{min-height:44px}
 @media(min-width:1000px){.site .bx-hero .bx-hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:640px){.site .bx-hero .bx-hero-inner{gap:20px}.site .bx-landing-art{max-width:380px}.site .bx-hero h1{font-size:clamp(2.2rem,9vw,3.2rem)}}
+@media(max-width:640px){
+ .site .bx-hero{padding-block-start:22px}
+ .site .bx-hero .bx-hero-inner{gap:12px}
+ .site .bx-landing-art{max-width:320px}
+ .site .bx-hero h1{font-size:clamp(1.9rem,8vw,2.7rem);margin-block-end:var(--s3)}
+ .site .bx-hero .bx-lead{font-size:1rem;line-height:1.5}
+ .site .bx-hero .hero-actions{gap:4px;margin-block-start:var(--s4)}
+ .site .bx-hero .hero-actions .secondary{min-block-size:44px;padding-block:8px}
+ .site .bx-hero .bx-hero-note{margin-block-start:var(--s3)}
+}
 @media print{.site .skip-link{display:none!important}.site .bx-hero-demo{display:none}.site .bx-hero .hero-actions{display:flex!important}}
 
 
@@ -847,16 +876,6 @@ html[dir=rtl] .site .bx-landing-art svg{transform:scaleX(-1)}
 @media(max-width:520px){.site .pf-board{grid-template-columns:minmax(0,1fr)}.site .pf-outcome{padding-inline:36px 14px}.site .pf-outcome-head{gap:8px}}
 
 
-/* Account entry: a distinct, localized workspace invitation, without an auth bypass. */
-#account-controls.bx-auth-entry {padding:18px;background:#FEFDFB;border:1px solid #D4DEE7;border-radius:14px;box-shadow:0 14px 38px -16px rgba(21,43,64,.28);box-sizing:border-box;max-inline-size:calc(100vw - 28px)}
-#account-controls .bx-auth-intro {padding:14px;background:#E7EFF6;border-radius:10px;color:#152B40;margin-block-end:12px}
-#account-controls .bx-auth-intro strong {display:block;font-size:1.15rem;line-height:1.4}
-#account-controls .bx-auth-intro p {color:#526477;margin:8px 0 0;overflow-wrap:anywhere}
-#account-controls.bx-auth-entry .bx-auth-primary {width:100%;min-height:44px;background:#21496D;color:#fff;border:1px solid #21496D;white-space:normal}
-#account-controls.bx-auth-entry .bx-auth-browse {width:100%;min-height:44px;color:#21496D;background:transparent;border:1px solid #D4DEE7;white-space:normal}
-#account-controls .bx-auth-note {padding:12px;border:1px solid #D4DEE7;background:#FAF6EA;color:#7D5B1C;border-radius:10px;overflow-wrap:anywhere}
-#account-controls [role=status]:empty {margin:0;min-height:0}
-#account-controls button:disabled {opacity:1;color:#526477;background:#E7EFF6;border-color:#D4DEE7}
 /* Prevent transient disabled/transition paint from lowering the upload label contrast. */
 #documents #document-upload-form > button.primary-link {transition:none;opacity:1;white-space:normal;max-inline-size:100%;overflow-wrap:anywhere}
 #documents #document-upload-form > button.primary-link:not(:disabled) {background:#21496D;color:#fff;border-color:#21496D}

@@ -50,6 +50,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  const site = root.previousElementSibling;
  const accountControls = site.querySelector('#account-controls');
  const originalAccount = accountControls.parentElement;
+ const accountFooter = accountControls.nextElementSibling;
  const originalLanguage = site.querySelector('#language');
  const number = new Intl.NumberFormat(language);
  const count = (value, forms) => `${number.format(value)} ${forms[value === 1 ? 0 : 1]}`;
@@ -676,7 +677,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   site.hidden = !!view;
   panel.replaceChildren();
   if (!view) {
-   originalAccount.append(accountControls);
+   originalAccount.insertBefore(accountControls, accountFooter);
    if (wasOpen) {
     const target = document.getElementById(location.hash.slice(1)) ?? site.querySelector('#top');
     if (target) {
@@ -689,6 +690,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    }
    return;
   }
+  originalAccount.close?.();
   account.append(accountControls);
   title.textContent = view === 'home' ? t.title : t[view];
   for (const link of root.querySelectorAll('.dashboard-nav-link')) {

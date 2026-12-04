@@ -297,3 +297,41 @@ the interface says so instead of pretending.
   §2 and the screenshots in §6. The protected preview was not rendered, so it is
   **deployed, not visually confirmed**. Production was not deployed and `main` was
   not touched.
+
+## Continuation checkpoint — mobile account and eligibility reflow
+
+Baseline: `ef906e72e767d49afb82e151beea5c4591d2a51d`. GitHub Actions
+[web checks #802](https://github.com/AfghanistanianHub/BursYar/actions/runs/47381711273)
+failed in all three languages at the 390px Oxford scenario after a language
+switch. A Chromium reproduction identified the analyzer's barrier fieldset and
+guidance as the overflowing elements. The recovery workflow passed on that SHA.
+
+- The public account now opens a native modal, presented as a bottom sheet on
+  phones. The dialog owns focus, background interaction and dismissal. The guest
+  notice uses localized product language and hides the sign-in action when the
+  configured hostname list excludes the page, or Firebase reports an unauthorized
+  domain. The header and dashboard still share the existing account controls.
+- Mobile hero spacing was reduced. The barrier fieldset, legend, selects and
+  guidance now reflow within the analysis column. The dashboard heading uses the
+  weight expected by the browser regression test.
+- Verification used an isolated cloud checkout after the existing Codespace
+  editor connected but its terminal remained blank. GitHub ref updates use a
+  non-forced update against the observed baseline. Run browser regression again
+  after any source change so Vite hot reload cannot interrupt active journeys.
+- Resume with the latest branch Actions run and its browser artifacts. Run
+  `node verification/auth-feedback-browser.mjs` for the mock Google error states,
+  `node verification/dashboard-browser.mjs` for signed-in fixtures, and
+  `npm run test:browser` for the wider browser matrix. Then verify the deployed
+  preview and run the remaining browsers and workflows against that SHA.
+- Vercel Deployment Protection redirected the cloud browser to login. Its
+  deployment metadata showed a READY preview on the baseline SHA. Live Google
+  OAuth, Firebase authorized domains and enrolled-account behavior require access
+  to the protected preview and a permitted test identity. Check both the Firebase
+  domain entry and `VITE_AUTH_AUTHORIZED_HOSTS` before enabling the preview
+  action. Keep pilot enrollment and access policies in place.
+- Integration inventory from the baseline source: Tesseract/Tessdata run through
+  the OCR runtime, JSON Logic runs in PathFinder, React Flow and the vendored
+  Motion Primitives `InView` run in the PathFinder map, and Transformers.js with
+  multilingual E5 runs in the opt-in semantic search worker. Trafilatura and
+  Presidio are optional server adapters. No production integration was confirmed
+  for Docling, PaddleOCR, Crawl4AI, FlagEmbedding or OPUS-MT.
