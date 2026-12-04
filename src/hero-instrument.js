@@ -99,6 +99,8 @@ export function heroInstrument(language = 'en') {
 
 // Mounting is deliberately local: no global state, no cross-panel event bus, and
 // every listener is disposed when the shell is re-rendered (language switch).
+let sampleMotionPaused = false;
+
 export function mountHeroInstrument(root, language = 'en') {
  const instrument = root.querySelector('#bx-instrument');
  if (!instrument) return () => {};
@@ -112,7 +114,7 @@ export function mountHeroInstrument(root, language = 'en') {
  const degreeStatus = instrument.querySelector('#bx-degree-status');
  const next = instrument.querySelector('#bx-next');
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
- let paused = false;
+ let paused = sampleMotionPaused;
 
  function syncMotion() {
   if (!motion) return;
@@ -160,6 +162,7 @@ export function mountHeroInstrument(root, language = 'en') {
 
  function onMotion() {
   paused = !paused;
+  sampleMotionPaused = paused;
   syncMotion();
  }
 
