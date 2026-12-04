@@ -385,7 +385,23 @@ function renderAccountControls(){
  const root=document.querySelector('#account-controls');
  if(!root)return;
  root.replaceChildren();
+ root.classList.toggle('bx-auth-entry',!signedIn);
+ if(!signedIn){
+  const copy=({
+   en:['Your workspace','Sign in to review your documents, save opportunities and plan your next steps.','Continue browsing'],
+   fa:['فضای کاری شما','برای بازبینی مدارک، ذخیرهٔ فرصت‌ها و برنامه‌ریزی گام‌های بعدی وارد شوید.','ادامهٔ مرور سایت'],
+   ps:['ستاسې کاري ځای','د اسنادو د بیاکتنې، د فرصتونو د خوندي کولو او د راتلونکو ګامونو د پلان لپاره ننوځئ.','د سایټ کتلو ته دوام ورکړئ']
+  })[state.language]??['Your workspace','Sign in to review your documents and save opportunities.','Continue browsing'];
+  const intro=document.createElement('div');intro.className='bx-auth-intro';
+  const title=document.createElement('strong');title.textContent=copy[0];
+  const description=document.createElement('p');description.textContent=copy[1];
+  intro.append(title,description);root.append(intro);
+  const browse=document.createElement('button');browse.type='button';browse.className='bx-auth-browse';browse.textContent=copy[2];
+  browse.addEventListener('click',()=>{const panel=root.closest('details');if(panel){panel.open=false;panel.querySelector('summary')?.focus();}});
+  root.append(browse);
+ }
  const button=document.createElement('button');
+ button.className='bx-auth-primary';
  button.type='button';
  button.textContent=signedIn
   ?(state.language==='fa'?'خروج از حساب':state.language==='ps'?'له حسابه وتل':'Sign out')
@@ -440,7 +456,8 @@ function renderAccountControls(){
    if(error?.message!=='Firebase sign-in is not configured'&&error?.code!=='auth/unauthorized-domain')recordClientError('account_action',error);
   }finally{button.disabled=false;}
  });
- root.append(button,status);
+ const browse=root.querySelector('.bx-auth-browse');
+ if(browse){root.insertBefore(button,browse);root.append(status);}else root.append(button,status);
 }
 function recordClientError(stage,error){
  // Sanitised only: never the account, the token, the document text or a URL.
