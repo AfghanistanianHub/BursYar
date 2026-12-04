@@ -373,3 +373,13 @@ forced the new one-column workbench to create a second track. Removing that
 placement returned the closed guidance row from several hundred pixels to
 about 59px in Chromium at 1280px. The full desktop journey retains its
 existing disclosure and keyboard assertions.
+
+Web checks #807 reached the production responsive probe after the multilingual
+and dashboard suites passed. The probe still looked for retired transcript
+markup and measured hidden desktop navigation links on mobile. It now opens
+the real sample transcript, checks both edges of its SVG text, and checks
+the navigation rendered for the viewport. The matrix includes 375px. The
+following access audit found short text buttons, checkboxes and standalone
+links. Their clickable areas were enlarged, and the audit checks duplicate
+destinations in the active navigation. Each breakpoint keeps its own visible
+menu and the existing destinations.

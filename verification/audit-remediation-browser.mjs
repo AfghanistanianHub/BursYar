@@ -24,7 +24,9 @@ async function measure(page,label){
    .slice(0,25).map(el=>{const r=el.getBoundingClientRect();return {tag:el.tagName.toLowerCase(),text:(el.textContent||el.getAttribute('aria-label')||'').trim().slice(0,40),w:Math.round(r.width),h:Math.round(r.height)};});
   const headings=[...document.querySelectorAll('h1')].map(h=>({text:h.textContent.trim().slice(0,60),hidden:!h.getClientRects().length}));
   const dupes={};
-  for(const a of document.querySelectorAll('header nav a[href]'))dupes[a.getAttribute('href')]=(dupes[a.getAttribute('href')]??0)+1;
+  for(const a of interactive.filter(el=>el.matches('header nav a[href]'))){
+   dupes[a.getAttribute('href')]=(dupes[a.getAttribute('href')]??0)+1;
+  }
   return {
    label,
    interactive:interactive.length,
