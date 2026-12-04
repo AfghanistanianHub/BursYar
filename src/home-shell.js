@@ -297,7 +297,7 @@ export function homeShell({state, translations, ed, dashboardCopy, journeyCopy, 
    </div>
    <div class="bx-hero-visual">
     <div class="bx-landing-art" aria-hidden="true">
-     <svg viewBox="0 0 560 440" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" fill="none">
+     <svg viewBox="0 0 560 440" width="560" height="440" xmlns="http://www.w3.org/2000/svg" fill="none">
       <rect x="80" y="38" width="356" height="354" rx="32" fill="#E7EFF6"/>
       <rect x="216" y="46" width="240" height="300" rx="14" fill="#C9DCEB" stroke="#B8CDDF"/>
       <rect x="173" y="78" width="240" height="300" rx="14" fill="#D9E6F1" stroke="#C1D3E2"/>
