@@ -261,6 +261,9 @@ try {
   await expect(steps.nth(2)).toHaveAttribute('href','#eligibility-mount');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
   await expect(page.locator('html')).toHaveAttribute('dir',language==='en'?'ltr':'rtl');
+  // The analysis form is intentionally a disclosure. Follow the real journey link.
+  await steps.nth(1).click();
+  await expect(page.locator('#assistant')).toHaveAttribute('open','');
   await expect(page.locator('#fetch-source')).toBeVisible();
   await expect(page.locator('#requirements')).toBeHidden();
   await expect(page.locator('#analysis-consent')).toBeHidden();await expect(page.locator('#analyze-form button.primary-link:visible')).toHaveCount(1);
