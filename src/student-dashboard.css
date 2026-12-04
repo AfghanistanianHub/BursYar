@@ -677,3 +677,55 @@ html[dir="rtl"] :is(.dashboard-plan-field > label, .dashboard-plan-field-title) 
 }
 .dashboard-plan-conflict p { margin: 0; }
 html[dir="rtl"] .dashboard-plan-manage { text-align: start; }
+
+
+/* Workspace composition aligned with the document-first landing design.
+   Presentation only: the existing routes, readiness states and data remain intact. */
+#student-dashboard {
+  --dashboard-paper:#FEFDFB;
+  --dashboard-workspace-rail:#F0F4F7;
+  --dashboard-workspace-tint:#E7EFF6;
+  background:var(--dashboard-paper);
+}
+#student-dashboard .dashboard-header { background:var(--dashboard-paper); }
+#student-dashboard .dashboard-nav-link[aria-current="page"] {
+  background:var(--dashboard-workspace-tint);
+  color:#21496D;
+}
+#student-dashboard .dashboard-next {
+  background:var(--dashboard-workspace-tint);
+  border-color:#D4DEE7;
+  border-radius:16px;
+}
+#student-dashboard .dashboard-next-label { color:#21496D; }
+#student-dashboard .dashboard-next-label::before { background:#21496D; }
+#student-dashboard .dashboard-action:not(.danger) { background:#21496D; border-color:#21496D; }
+#student-dashboard .dashboard-action:not(.danger):hover { background:#152B40; border-color:#152B40; }
+#student-dashboard .dashboard-steps { gap:8px; border-block-start:0; }
+#student-dashboard .dashboard-step {
+  min-inline-size:0;
+  padding:16px;
+  border:1px solid #D4DEE7;
+  border-radius:10px;
+  background:#fff;
+}
+#student-dashboard .dashboard-step[data-state="next"] {
+  border-inline-start:3px solid #21496D;
+  background:#F0F5F9;
+}
+#student-dashboard .dashboard-step-state { max-inline-size:100%; white-space:normal; overflow-wrap:anywhere; }
+#student-dashboard .dashboard-section-head { gap:8px 16px; }
+@media(min-width:761px) {
+  #student-dashboard .dashboard-nav {
+    background:var(--dashboard-workspace-rail);
+    min-block-size:calc(100dvh - 68px);
+    padding:24px 16px;
+  }
+  #student-dashboard .dashboard-nav-link { min-block-size:46px; }
+  #student-dashboard .dashboard-panel { max-inline-size:1080px; }
+}
+@media(max-width:760px) {
+  #student-dashboard .dashboard-next { padding:20px; gap:12px; }
+  #student-dashboard .dashboard-next .dashboard-action { max-inline-size:100%; }
+  #student-dashboard .dashboard-step { padding:12px 14px; }
+}
