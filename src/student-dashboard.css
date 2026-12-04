@@ -699,8 +699,8 @@ html[dir="rtl"] .dashboard-plan-manage { text-align: start; }
 }
 #student-dashboard .dashboard-next-label { color:#21496D; }
 #student-dashboard .dashboard-next-label::before { background:#21496D; }
-#student-dashboard .dashboard-action:not(.danger) { background:#21496D; border-color:#21496D; }
-#student-dashboard .dashboard-action:not(.danger):hover { background:#152B40; border-color:#152B40; }
+#student-dashboard .dashboard-action:not(.danger):not([data-saved-clear]) { background:#21496D; border-color:#21496D; }
+#student-dashboard .dashboard-action:not(.danger):not([data-saved-clear]):hover { background:#152B40; border-color:#152B40; }
 #student-dashboard .dashboard-steps { gap:8px; border-block-start:0; }
 #student-dashboard .dashboard-step {
   min-inline-size:0;
