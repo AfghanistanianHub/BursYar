@@ -162,7 +162,23 @@ function dashboardOptions(){
 let dashboard, signedIn=false, signedInUid, documentStatus, hasLocalAssessment=false;
 let lastLocalNextAction=null;
 let nextActionsRevision=0;
-let cleanupHeroInstrument,cleanupPathfinderMap;
+let cleanupHeroInstrument,cleanupPathfinderMap,cleanupStory;
+function bindStoryMotion(site){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ if(reduced.matches||!('IntersectionObserver' in window))return;
+ let dispose;
+ let cancelled=false;
+ const observer=new IntersectionObserver(entries=>{
+  if(!entries.some(entry=>entry.isIntersecting)||reduced.matches)return;
+  observer.disconnect();
+  void import('./motion-story.js').then(({mountMotionStory})=>{
+   if(!cancelled&&site.isConnected&&!reduced.matches)dispose=mountMotionStory(site,()=>false);
+  }).catch(error=>recordClientError('story_motion',error));
+ });
+ for(const scene of site.querySelectorAll('.by-story-visual,.by-discovery-art,.pathfinder-timeline,#sample-results'))observer.observe(scene);
+ return ()=>{cancelled=true;observer.disconnect();dispose?.();};
+}
+
 function bindPathfinderMap(language){
  const panel=document.querySelector('.pathfinder-map');
  const canvas=panel.querySelector('.pathfinder-map-canvas');
@@ -183,7 +199,7 @@ function bindPathfinderMap(language){
  void loadMap();
 }
 
-function render(){mountGeneration++;cleanupResearch?.();cleanupResearch=undefined;cleanupHeroInstrument?.();cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo','bx-hero-demo','pathfinder-map','assistant','journey-more'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
+function render(){mountGeneration++;cleanupResearch?.();cleanupResearch=undefined;cleanupStory?.();cleanupHeroInstrument?.();cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo','bx-hero-demo','pathfinder-map','assistant','journey-more'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
 const j=journeyCopy[state.language];
 const ed={
 en:{platform:"Platform",scholarships:"Scholarships",resources:"Resources",about:"About",headlineHtml:'Start with the <span class="by-hero-accent">documents you have.</span>',lead:"Build a profile from your transcript, review what was extracted, and check it against scholarship requirements.",explore:"Explore Scholarships",pillars:[["Start with what you have","Review your information and documents when you are ready."],["Understand each requirement","See what is met, not met, or still unknown — without guessing."],["Find your next step","Turn missing evidence and unanswered questions into a practical plan."]],curated:"A place to begin.",selected:"Opportunities to explore",note:"Browse opportunities with source and verification status. Sample data is always identified.",view:"Browse scholarships",heroNote:"Explore without an account. Nothing is submitted on your behalf."},
@@ -233,7 +249,7 @@ const sampleResults=document.querySelector('#sample-results');
 function updateSampleResults(){
  const items=filterScholarships(sampleScholarships,state);
  sampleResults.querySelector('.count').textContent=`${t.results}: ${fmt.format(items.length)}`;
- sampleResults.querySelector('#sample-listing').innerHTML=`${items.length?'':`<p class="empty-note">${esc(t.noResults)}</p>`}<div class="listing">${items.map(x=>`<article class="scholarship"><p class="small-caps">${esc(localizedCountry(x.country,state.language))} · ${esc(localizedLevel(x.level,state.language))}</p><h3>${esc(t.demoTitle)} — ${esc(localizedCountry(x.country,state.language))}</h3><p class="muted">${esc(t.sourceMissing)}</p><div class="card-bottom"><span class="pill">${esc(t.unverified)}</span><button class="detail-button" data-id="${esc(x.id)}">${esc(t.details)} <span aria-hidden="true">↗</span></button></div></article>`).join('')}</div>`;
+ sampleResults.querySelector('#sample-listing').innerHTML=`${items.length?'':`<p class="empty-note">${esc(t.noResults)}</p>`}<div class="listing">${items.map(x=>`<article class="scholarship"><p class="small-caps">${esc(localizedCountry(x.country,state.language))} · ${esc(localizedLevel(x.level,state.language))}</p><h3>${esc(t.demoTitle)} — ${esc(localizedCountry(x.country,state.language))}</h3><p class="muted">${esc(t.sourceMissing)}</p><div class="card-bottom"><span class="pill">${esc(t.unverified)}</span><button class="detail-button" aria-expanded="false" aria-controls="detail" data-id="${esc(x.id)}">${esc(t.details)} <span aria-hidden="true">↗</span></button></div></article>`).join('')}</div>`;
 }
 updateSampleResults();
 const sampleDetail=document.querySelector('#detail');
@@ -253,15 +269,23 @@ sampleResults.addEventListener('click',event=>{
  const selected=sampleScholarships.find(x=>x.id===button.dataset.id);
  if(!selected)return;
  sampleDetail.innerHTML=`<section class="detail" tabindex="-1"><h3>${esc(t.demoTitle)} · ${esc(localizedCountry(selected.country,state.language))}</h3><p>${esc(t.demo)}</p><p>${esc(t.deadline)}: ${esc(t.none)}</p><p>${esc(t.sourceMissing)}</p><button id="close-detail" type="button" aria-label="${esc(t.close)}">×</button></section>`;
- sampleDetail.querySelector('#close-detail').addEventListener('click',()=>{
+ sampleResults.querySelector('[aria-expanded=true]')?.setAttribute('aria-expanded','false');
+ button.setAttribute('aria-expanded','true');
+ const close=()=>{
   sampleDetail.replaceChildren();
+  button.setAttribute('aria-expanded','false');
   button.focus();
+ };
+ sampleDetail.querySelector('#close-detail').addEventListener('click',close);
+ sampleDetail.firstElementChild.addEventListener('keydown',event=>{
+  if(event.key==='Escape')close();
  });
  sampleDetail.firstElementChild.focus();
 });
 document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>{const panel=document.querySelector(el.dataset.open);if(panel)panel.open=true;if(el.dataset.open==='#eligibility-example')void ensureMount('eligibility').then(()=>{document.querySelector('#eligibility-example')?.setAttribute('open','');});}));
 cleanupHeroInstrument=mountHeroInstrument(document.querySelector('.hero'),state.language);
 bindPathfinderMap(state.language);
+cleanupStory=bindStoryMotion(app.querySelector('.site'));
 mountJourney(document.querySelector('#journey-nav-mount'),state.language);
 // Rebuild the result panel after the shell is replaced by a language switch.
 // User-specific next-step text is kept verbatim, never machine-translated.

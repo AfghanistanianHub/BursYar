@@ -356,3 +356,14 @@ legacy `#research-explorer` address now loads its disclosure before scrolling
 to the heading. Document and research browser checks use the visible homepage
 entry links, so the existing consent, OCR, review and preparation assertions
 still run through the student journey.
+
+Motion CI #40 exposed a second disconnected module: the optional DOM story
+motion was absent from the production manifest. The homepage now loads it on
+intersection for readers who have not requested reduced motion, and disposes
+its observers and overlays when changing language. The sample detail panel
+again supports Escape, restores focus on dismissal, and exposes its expanded
+state. The production manifest budget passed with 23,356 bytes of deferred
+JavaScript compressed with gzip. Vite prebundles the lazy animation dependencies
+in development so loading them for the first time cannot reload an active
+student session. Recheck the complete browser and Motion CI workflows on this
+revision.

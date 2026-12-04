@@ -191,7 +191,7 @@ function pathfinderSection({copy, pathUI, fmt, j, legend, language}) {
  return `<section class="pathfinder-dashboard bx-section" aria-labelledby="pathfinder-dashboard-title">
  <div class="bx-inner">
  <div class="bx-section-head">
-  <div><p class="pathfinder-eyebrow">${esc(copy.pathfinder.eyebrow)}</p><h2 id="pathfinder-dashboard-title">${esc(copy.pathfinder.title)}</h2></div>
+  <div class="pathfinder-intro"><p class="pathfinder-eyebrow">${esc(copy.pathfinder.eyebrow)}</p><h2 id="pathfinder-dashboard-title">${esc(copy.pathfinder.title)}</h2></div>
   <p class="bx-lead">${esc(copy.pathfinder.note)}</p>
  </div>
  <div class="pf-board">
