@@ -81,3 +81,24 @@ html[dir=rtl] .document-stage-list li:not(:last-child)::after{transform:translat
  #documents input[type=file],#documents button[type=submit],.document-drop-hint{display:none}
  .document-stage-list{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* Document-first workspace palette, shared by public and signed-in views. */
+#documents {background-color:#FEFDFB;background-image:none;min-inline-size:0}
+#documents .document-figure {background:#E7EFF6;border-color:#D4DEE7;border-radius:14px;box-shadow:none}
+#documents .document-stage-list {background:#F0F4F7;border-color:#D4DEE7;border-radius:12px;min-inline-size:0}
+#documents .document-stage-list li {min-inline-size:0;overflow-wrap:anywhere}
+#documents .document-stage-list li[aria-current=step] {color:#152B40;box-shadow:inset 0 -3px #21496D}
+#documents>form {background:#fff;border-color:#9DB4C9;border-radius:12px;min-inline-size:0}
+#documents>form.drop-active {background:#E7EFF6}
+#documents :is(.document-claim,.document-extraction-preview,.document-public-check,.document-source) {
+ background:#fff;border-color:#D4DEE7;border-radius:10px;box-shadow:none;min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere;
+}
+#documents .document-claim {border-inline-start:3px solid #21496D}
+#documents .document-claim blockquote {background:#F0F4F7;border-inline-start-color:#9DB4C9;overflow-wrap:anywhere}
+#documents :is(.document-provenance,.document-figure figcaption,[role=status]) {color:#526477}
+#documents .document-method {color:#21496D;border-color:#21496D}
+@media(max-width:520px){
+ #documents .document-stage-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #documents .document-figure{margin-inline:0}
+}
+@media print{#documents{background:#fff}}
