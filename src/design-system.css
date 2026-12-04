@@ -845,3 +845,21 @@ html[dir=rtl] .site .bx-landing-art svg{transform:scaleX(-1)}
 .site .pf-outcome>a {max-inline-size:100%;white-space:normal}
 .site .pathfinder-live {background:#E7EFF6;border-color:#D4DEE7;border-radius:14px;min-inline-size:0}
 @media(max-width:520px){.site .pf-board{grid-template-columns:minmax(0,1fr)}.site .pf-outcome{padding-inline:36px 14px}.site .pf-outcome-head{gap:8px}}
+
+
+/* Account entry: a distinct, localized workspace invitation, without an auth bypass. */
+#account-controls.bx-auth-entry {padding:18px;background:#FEFDFB;border:1px solid #D4DEE7;border-radius:14px;box-shadow:0 14px 38px -16px rgba(21,43,64,.28);box-sizing:border-box;max-inline-size:calc(100vw - 28px)}
+#account-controls .bx-auth-intro {padding:14px;background:#E7EFF6;border-radius:10px;color:#152B40;margin-block-end:12px}
+#account-controls .bx-auth-intro strong {display:block;font-size:1.15rem;line-height:1.4}
+#account-controls .bx-auth-intro p {color:#526477;margin:8px 0 0;overflow-wrap:anywhere}
+#account-controls.bx-auth-entry .bx-auth-primary {width:100%;min-height:44px;background:#21496D;color:#fff;border:1px solid #21496D;white-space:normal}
+#account-controls.bx-auth-entry .bx-auth-browse {width:100%;min-height:44px;color:#21496D;background:transparent;border:1px solid #D4DEE7;white-space:normal}
+#account-controls .bx-auth-note {padding:12px;border:1px solid #D4DEE7;background:#FAF6EA;color:#7D5B1C;border-radius:10px;overflow-wrap:anywhere}
+#account-controls [role=status]:empty {margin:0;min-height:0}
+#account-controls button:disabled {opacity:1;color:#526477;background:#E7EFF6;border-color:#D4DEE7}
+/* Prevent transient disabled/transition paint from lowering the upload label contrast. */
+#documents #document-upload-form > button.primary-link {transition:none;opacity:1;white-space:normal;max-inline-size:100%;overflow-wrap:anywhere}
+#documents #document-upload-form > button.primary-link:not(:disabled) {background:#21496D;color:#fff;border-color:#21496D}
+#documents #document-upload-form > button.primary-link:disabled {background:#E7EFF6;color:#526477;border-color:#D4DEE7}
+#documents :is(form,fieldset,.document-claim,.document-source,.document-extraction-preview,blockquote,details,summary,label,p) {min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
+#documents :is(input,select,textarea,button) {min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
