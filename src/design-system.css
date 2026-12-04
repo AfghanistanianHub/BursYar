@@ -773,3 +773,20 @@ html[dir=rtl] .site .bx-landing-art svg{transform:scaleX(-1)}
 /* Keep the disclosure text legible in resting and interactive states. */
 .site .bx-hero-demo>summary,.site .bx-hero-demo>summary:hover,.site .bx-hero-demo>summary:focus-visible{color:#21496D;background:#FEFDFB;min-height:44px}
 .site .bx-hero-demo .bx-read-reveal{opacity:1}
+
+/* Evidence text and nested grid items must not force the eligibility form
+   beyond the available inline size, including narrow RTL viewports. */
+.site :is(.bx-workspace,.bx-workbench,#eligibility-mount,#eligibility-example,#eligibility-demo,#eligibility-form),
+.site #eligibility-form :is(.field,.consent-field,fieldset,details,ol,li,output,.secondary-actions),
+.site #eligibility-details :is(p,blockquote,summary,details) {
+ min-inline-size:0; max-inline-size:100%; overflow-wrap:anywhere;
+}
+.site #eligibility-form {grid-template-columns:minmax(0,1fr)}
+.site #eligibility-form :is(select,input:not([type=checkbox]):not([type=radio]),textarea) {max-inline-size:100%;min-inline-size:0}
+.site #eligibility-details :is(p,blockquote) {white-space:normal}
+.site .bx-workbench {grid-template-columns:minmax(0,1fr)}
+@media(max-width:480px){
+ .site #eligibility-form .secondary-actions{flex-wrap:wrap}
+ .site #eligibility-form .secondary-actions button{max-inline-size:100%;white-space:normal}
+ .site #eligibility-example[open]{padding-inline:12px}
+}
