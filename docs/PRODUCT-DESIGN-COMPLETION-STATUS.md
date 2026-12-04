@@ -367,3 +367,9 @@ JavaScript compressed with gzip. Vite prebundles the lazy animation dependencies
 in development so loading them for the first time cannot reload an active
 student session. Recheck the complete browser and Motion CI workflows on this
 revision.
+
+The 1280px browser pass exposed an old global desktop grid placement that
+forced the new one-column workbench to create a second track. Removing that
+placement returned the closed guidance row from several hundred pixels to
+about 59px in Chromium at 1280px. The full desktop journey retains its
+existing disclosure and keyboard assertions.

@@ -68,7 +68,6 @@ main{max-width:none}
 @media(min-width:1024px){
  #top{grid-template-columns:250px minmax(0,1fr); align-items:start; gap:20px}
  #journey-nav-mount{grid-column:1; position:sticky; top:76px; align-self:start; max-height:calc(100vh - 92px); overflow:auto}
- .assistant,.local-workflow,#eligibility-mount,.workspace,#next-steps,.resources{grid-column:2}
 }
 /* ---- Panels and cards ---- */
 .assistant,.workspace,#next-steps,.resources,.local-workflow,#eligibility-demo,
