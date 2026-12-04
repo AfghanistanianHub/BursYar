@@ -27,7 +27,7 @@ try{for(const language of ['en','fa','ps']){
   if(dropNextUpload&&path==='/api/documents'&&request.method()==='POST'){dropNextUpload=false;await route.abort('failed');return;}
   await route.fulfill({status:response.status,contentType:'application/json',body:await response.text()});
  });
- await page.goto(origin);await page.locator('#workspace-overview a[href="#profile-mount"]').click();
+ await page.goto(origin);await page.locator('.bx-hero a[href="#documents-mount"]').click();
  const form=page.locator('#documents > form'),file=form.locator('input[type=file]'),consent=form.locator('input[type=checkbox]'),status=page.locator('#documents > [role=status]');
  await consent.check();
  for(const [name,buffer]of [['scan.pdf',Buffer.from('pdf')],['large.txt',Buffer.alloc(12001,65)],['empty.txt',Buffer.from(' \n')],['invalid.txt',Buffer.from([0xc3,0x28])]]){
@@ -41,7 +41,7 @@ try{for(const language of ['en','fa','ps']){
  const choices=page.locator('.document-claim select');await choices.nth(0).selectOption('correct');await page.locator('.document-claim').nth(0).locator('input').fill('master');await choices.nth(1).selectOption('reject');await choices.nth(2).selectOption('accept');await review.locator('button').click();
  await expect(page.locator('.document-claim')).toHaveCount(0);
  const profile=documents.profile(uid);expect(profile.degree.value).toBe('master');expect(profile.degree.origin).toBe('user_declared');expect(profile.gpa).toBeUndefined();expect(profile.languageTest.value.test).toBe('TOEFL iBT');expect(profile.languageTest.verificationStatus).toBe('not_verified');
- await page.reload();await page.locator('#workspace-overview a[href="#profile-mount"]').click();await page.locator('#documents [data-action="refresh-library"]').click();await expect.poll(async()=>page.locator('#documents > fieldset select option').count(),{timeout:20000}).toBeGreaterThanOrEqual(1);await page.locator('#documents [data-action="open-document"]').click();await expect(page.locator('.document-source')).toContainText('SYNTHETIC TEST ONLY');
+ await page.reload();await page.locator('.bx-hero a[href="#documents-mount"]').click();await page.locator('#documents [data-action="refresh-library"]').click();await expect.poll(async()=>page.locator('#documents > fieldset select option').count(),{timeout:20000}).toBeGreaterThanOrEqual(1);await page.locator('#documents [data-action="open-document"]').click();await expect(page.locator('.document-source')).toContainText('SYNTHETIC TEST ONLY');
  await page.locator('#documents > div > button').click();await expect(page.locator('.document-source')).toHaveCount(0);expect(documents.list(uid)).toHaveLength(0);expect(documents.profile(uid)).toEqual({});
  // A GPA correction must support changing BOTH the score and its scale.
  const secondForm=page.locator('#documents > form');await secondForm.locator('input[type=checkbox]').check();

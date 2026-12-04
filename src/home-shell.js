@@ -184,7 +184,8 @@ function workbenchSection({copy, welcome, analysisWorkspaceCopy, state, j, t}) {
 </section>`;
 }
 
-function pathfinderSection({copy, pathUI, fmt, j, legend}) {
+function pathfinderSection({copy, pathUI, fmt, j, legend, language}) {
+ const mapLabel = {en:"View pathway map",fa:"دیدن نقشهٔ مسیر",ps:"د لارې نقشه وګورئ"}[language];
  const outcomeHrefs = ['#research-explorer-mount', '#documents-mount', '#research-explorer-mount'];
  const outcomeOpen = ['.resources', '.workspace', '.resources'];
  return `<section class="pathfinder-dashboard bx-section" aria-labelledby="pathfinder-dashboard-title">
@@ -209,6 +210,7 @@ function pathfinderSection({copy, pathUI, fmt, j, legend}) {
     </li>`).join('')}
   </ul>
  </div>
+ <details class="pathfinder-map"><summary>${esc(mapLabel)}</summary><div class="pathfinder-map-canvas"></div></details>
  <div class="pathfinder-live">
   <p class="pathfinder-eyebrow">${esc(copy.pathfinder.next)}</p>
   <section id="next-steps"><h2>${fmt.format(4)} · ${esc(j.next)}</h2><div id="next-actions"><p class="empty-note">${esc(copy.pathfinder.empty)} <a href="#assistant">${esc(copy.pathfinder.emptyCta)}</a></p></div><p>${esc(copy.pathfinder.checkNote)}</p></section>
@@ -322,7 +324,7 @@ export function homeShell({state, translations, ed, dashboardCopy, journeyCopy, 
  ${opportunitySection({copy, state})}
  ${discoverySection({copy, storyCopy})}
  ${workbenchSection({copy, welcome: localizedWelcome, analysisWorkspaceCopy, state, j, t})}
- ${pathfinderSection({copy, pathUI, fmt, j, legend: {met: trustCopy.met, notMet: trustCopy.notMet, unknown: trustCopy.unknown}})}
+ ${pathfinderSection({copy, pathUI, fmt, j, language:state.language, legend: {met: trustCopy.met, notMet: trustCopy.notMet, unknown: trustCopy.unknown}})}
  ${resourcesSection({copy, t, state, j, ed})}
  ${ctaSection({copy, j})}
 </main>

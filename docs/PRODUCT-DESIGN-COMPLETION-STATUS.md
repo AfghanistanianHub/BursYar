@@ -312,7 +312,7 @@ guidance as the overflowing elements. The recovery workflow passed on that SHA.
   configured hostname list excludes the page, or Firebase reports an unauthorized
   domain. The header and dashboard still share the existing account controls.
 - Mobile hero spacing was reduced. The barrier fieldset, legend, selects and
-  guidance now reflow within the analysis column. The dashboard heading uses the
+  guidance reflow in both the analysis result and the PathFinder next-actions grid. The dashboard heading uses the
   weight expected by the browser regression test.
 - Verification used an isolated cloud checkout after the existing Codespace
   editor connected but its terminal remained blank. GitHub ref updates use a
@@ -331,7 +331,19 @@ guidance as the overflowing elements. The recovery workflow passed on that SHA.
   action. Keep pilot enrollment and access policies in place.
 - Integration inventory from the baseline source: Tesseract/Tessdata run through
   the OCR runtime, JSON Logic runs in PathFinder, React Flow and the vendored
-  Motion Primitives `InView` run in the PathFinder map, and Transformers.js with
+  Motion Primitives `InView` were present on the baseline but disconnected from
+  the homepage. The PathFinder disclosure now mounts the map on demand, and Transformers.js with
   multilingual E5 runs in the opt-in semantic search worker. Trafilatura and
   Presidio are optional server adapters. No production integration was confirmed
   for Docling, PaddleOCR, Crawl4AI, FlagEmbedding or OPUS-MT.
+
+The follow-up removed the global compact-status rule from barrier guidance rows
+identified by `data-criterion`. Those rows carry complete sentences and retain
+their existing numbered guidance styling. The barrier layout regression is
+covered by the 390px Oxford scenario. Chromium and Firefox passed the mobile
+account open/dismiss check in all three languages. WebKit could not start in the
+isolated runner because GTK 4, Graphene and WOFF2 system libraries were missing.
+The restored PathFinder lazy-load test and document review test passed in all
+three languages. The dashboard visual fixture produced 108 viewport/route
+captures with no matrix failures. The PathFinder chunk is about 172 kB gzip and
+loads on opening the map disclosure.
