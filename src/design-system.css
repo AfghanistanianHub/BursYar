@@ -814,3 +814,34 @@ html[dir=rtl] .site .bx-landing-art svg{transform:scaleX(-1)}
 .site #eligibility-form,.site #eligibility-details {inline-size:100%;box-sizing:border-box}
 .site #eligibility-form :is(.field,.scenarios,.secondary-actions),.site #eligibility-details li {box-sizing:border-box}
 .site #eligibility-details :is(pre,code,a,bdi) {white-space:pre-wrap;overflow-wrap:anywhere}
+
+
+/* Eligibility results are block announcements, not compact status badges.
+   The generic status selector also matched the live output and forced nowrap. */
+.site #eligibility-result {
+ display:block; white-space:normal; overflow-wrap:anywhere; word-break:normal;
+ min-inline-size:0; max-inline-size:100%; inline-size:100%; box-sizing:border-box;
+}
+.site #eligibility-result::before {display:inline-block;margin-inline-end:7px}
+.site #eligibility-details :is(li,p,summary,blockquote),.site #analysis-result,
+.site #analysis-result :is(p,li,summary,blockquote) {white-space:normal;overflow-wrap:anywhere;min-inline-size:0}
+.site #analysis-workspace :is(.aw-reason,.aw-reason-text,.aw-used,.aw-reqs,.aw-stage) {white-space:normal;overflow-wrap:anywhere;min-inline-size:0}
+.site #analysis-workspace .aw-reason-text {flex:1 1 0%;word-break:normal}
+/* PathFinder: aligned route and readable outcome cards, retaining status text. */
+.site .pf-board {gap:clamp(20px,3vw,40px);min-inline-size:0}
+.site .pf-stages {min-inline-size:0;background:#F0F4F7;border:1px solid #D4DEE7;border-radius:14px;padding:clamp(16px,2vw,24px)}
+.site .pathfinder-timeline {border-block-start:0}
+.site .pathfinder-timeline li:last-child {border-block-end:0}
+.site .pathfinder-index {background:#fff;color:#21496D;border-color:#9DB4C9}
+.site .pf-outcomes {gap:12px;min-inline-size:0}
+.site .pf-outcome {min-inline-size:0;border:1px solid #D4DEE7;border-radius:12px;background:#fff;padding:20px 20px 20px 44px;padding-inline:44px 20px;overflow-wrap:anywhere}
+.site .pf-outcome:last-child {border-block-end:1px solid #D4DEE7}
+.site .pf-outcome[data-status=met] {background:#F1F7F3}
+.site .pf-outcome[data-status=not_met] {background:#FCF4F2}
+.site .pf-outcome[data-status=unknown] {background:#FAF6EA}
+.site .pf-outcome::before {display:none}
+.site .pf-outcome::after {inset-inline-start:16px}
+.site .pf-outcome-node {inset-inline-start:12px}
+.site .pf-outcome>a {max-inline-size:100%;white-space:normal}
+.site .pathfinder-live {background:#E7EFF6;border-color:#D4DEE7;border-radius:14px;min-inline-size:0}
+@media(max-width:520px){.site .pf-board{grid-template-columns:minmax(0,1fr)}.site .pf-outcome{padding-inline:36px 14px}.site .pf-outcome-head{gap:8px}}
