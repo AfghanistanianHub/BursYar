@@ -1,0 +1,26 @@
+# Institutional language evidence and application plans
+
+## Policies implemented
+
+- UBC undergraduate English Language Admission Standard, 2027/2028 Winter Session, reviewed 2026-11-29. IELTS Academic 6.5 overall and 6.0 in every component. TOEFL iBT legacy 90 overall with Reading/Listening 22 and Writing/Speaking 21. Revised TOEFL iBT 4.5 overall with Reading/Writing 4.5, Listening 5, and Speaking 4. Duolingo 125 overall with Reading/Listening 115 and Writing/Speaking 120. Cambridge B2 First, C1 Advanced, and C2 Proficiency require 180. Use one test sitting and the institution's January 1, 2025 earliest date. https://you.ubc.ca/applying-ubc/requirements/english-language-competency/
+- Oxford graduate online pre-sessional IELTS Academic entry scores are 6.5 overall with 6.0 per part for Standard and 7.0 overall with 6.5 per part for Higher. The offer holder must confirm the route, test recency and deadline with the department. Completion at the required level is separate. https://www.lang.ox.ac.uk/summer-presessional-english-course
+- ETH Zurich publishes English evidence exceptions including an entire bachelor's taught only in English, with official confirmation where applicable. The current engine leaves these exemptions unresolved. The rule cannot be transferred to a German requirement. https://ethz.ch/en/studies/master/application/language-requirements.html
+- Nuffic documents Class 14 routes that can sometimes lead to professionally oriented higher education. It also describes Afghan medical and veterinary qualifications. The next step asks the selected institution or regulator for a scoped decision and never assumes transfer credits or professional recognition. https://www.nuffic.nl/en/education-systems/afghanistan/secondary-vocational-education and https://www.nuffic.nl/en/education-systems/afghanistan/higher-education
+
+## Freebuff contract
+
+The existing profile endpoint accepts an optional languageCertificate with kind, overall, sections and takenOn (ISO calendar date). For Cambridge, sections is null because this UBC rule has no component cutoff. For the other tests the four keys are reading, listening, writing and speaking. Capture one sitting per fact and preserve the original test scale. Manual input remains user-declared. An issuer or offer decision remains subject to the existing evidence review flow.
+
+The UBC assessment adds language (certificate-route verdict, reason, official source and claim IDs) and languageGuidance (barrier, action, evidence, alternative dependencies and reassessment trigger). A failed test route does not determine scholarship eligibility. The review window ends after 2026-12-13 pending source recheck. Oxford guidance is exported for a trusted offer context with the actual course level and applicable two-year test window. It is not yet wired into the scholarship API. Never pass an unverified offer or date window into that adapter.
+
+Keep Freebuff's account plan format and concurrency token. The guidance can be displayed from the fresh assessment or mapped to durable steps with stable IDs after the student chooses to prepare. Keep raw scores and evidence claim IDs in the private profile/reader and store only the relevant derived action and source in a plan snapshot.
+
+## Semantic checks for independent review
+
+| Meaning to preserve | English | Dari | Pashto |
+| --- | --- | --- | --- |
+| One sitting | All required scores must come from one test sitting. | همهٔ نمره‌های لازم باید از یک نوبت آزمون باشند. | ټولې اړینې نمرې باید د ازموینې له یوې ناستې وي. |
+| Route only | This test result falls short. Ask admissions whether another route applies. | نتیجهٔ این آزمون به حد نصاب نمی‌رسد. از بخش پذیرش بپرسید آیا مسیر دیگری برای شما وجود دارد. | د دې ازموینې پایله ټاکلې کچې ته نه رسېږي. د داخلې له څانګې وپوښتئ چې بله لاره درته شته که نه. |
+| Conditional alternative | Ask your department whether this course can satisfy the language condition in your offer. | از دیپارتمنت خود بپرسید آیا این دوره می‌تواند شرط زبان در نامهٔ پذیرش شما را برآورده کند. | له خپلې څانګې وپوښتئ چې ایا دا کورس ستاسو د منلو په لیک کې د ژبې شرط پوره کولی شي. |
+
+These reference translations await independent qualified review. The automated benchmark checks the underlying status and evidence, not translation proficiency.
