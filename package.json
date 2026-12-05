@@ -43,6 +43,7 @@
     "check:mac": "node verification/macos-start.mjs check",
     "diagnose:mac": "node verification/macos-start.mjs diagnose",
     "test:evaluation": "node verification/evaluate.mjs",
+    "test:intelligence": "node --test verification/intelligence-v3.test.mjs",
     "rehearsal:smoke": "node verification/rehearsal-smoke.mjs",
     "release:check": "node scripts/release-check.mjs",
     "check:research": "node scripts/check-research.mjs",
