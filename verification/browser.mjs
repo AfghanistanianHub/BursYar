@@ -2,7 +2,7 @@ import {localProgram} from './fixtures/local-program.mjs';
 import {createScholarshipCatalog} from '../engine/deterministic.js';
 import {createSourceFetcher,SourceFailure} from '../engine/source-fetch.js';
 import {normalizeEvidence} from '../engine/evidence.js';
-import {chromium,expect} from '@playwright/test';
+import {chromium,expect,webkit} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {createServer} from 'vite';
 import {mkdirSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
@@ -10,6 +10,10 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {DocumentStore} from '../engine/documents.js';
 import {createInferenceServer} from '../engine/http.js';
+const browserEngine=process.env.BROWSER_ENGINE??'chromium';
+const browserType={chromium,webkit}[browserEngine];
+if(browserType!==chromium&&browserType!==webkit)throw new Error('Unsupported BROWSER_ENGINE: '+browserEngine);
+const useWebKit=browserType===webkit;
 const vite=await createServer({root:process.cwd(),server:{host:'127.0.0.1',port:0}});await vite.listen();
 const baseUrl=`http://127.0.0.1:${vite.httpServer.address().port}`;
 const documentDir=mkdtempSync(join(tmpdir(),'bursyar-browser-docs-'));
@@ -23,12 +27,12 @@ let browser;
 // single keep-alive socket or a frozen Chromium used to leave the child running
 // forever; the parallel runner then waited on a process that would never exit.
 const closeWithin=async(label,fn)=>{let timer;try{await Promise.race([fn(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(`${label} teardown timed out`)),15000);})]);}catch(error){console.error(JSON.stringify({event:'teardown_failed',stage:label,message:error.message}));}finally{clearTimeout(timer);}};
-try{browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});}catch(error){await vite.close();await new Promise(resolve=>api.close(resolve));documents.close();rmSync(documentDir,{recursive:true,force:true});throw error;}
+try{browser=await browserType.launch({headless:true,...(useWebKit?{}:{args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']})});}catch(error){await vite.close();await new Promise(resolve=>api.close(resolve));documents.close();rmSync(documentDir,{recursive:true,force:true});throw error;}
 const evidence=normalizeEvidence(JSON.stringify({criteria:[{kind:'transcripts',required:true,excerpt:'Applicants must provide academic transcripts.',en:'Provide transcripts.',fa:'اسناد تحصیلی ارائه کنید.',ps:'تحصیلي اسناد وړاندې کړئ.'}],funding:['Tuition fees are covered.'],deadline:null}),{text:'Applicants must provide academic transcripts. Tuition fees are covered.',sourceUrl:'https://university.example/award'});
 // The parallel runner starts one process per language; each one keeps the whole
 // width matrix, so nothing is skipped from the coverage.
 const reportPath=process.env.BROWSER_REPORT??'verification/artifacts/browser-report.json';
-const report={mode:'BROWSER_WITH_MOCK_AUTH_AND_API',liveMetaVerified:false,liveGoogleSignInVerified:false,cases:[]};
+const report={mode:'BROWSER_WITH_MOCK_AUTH_AND_API',liveMetaVerified:false,liveGoogleSignInVerified:false,browserEngine,cases:[]};
 mkdirSync('verification/artifacts',{recursive:true});
 try {
  const caseTimings=[];
@@ -44,7 +48,8 @@ try {
   const caseStarted=Date.now();
   let phaseAt=caseStarted;
   const phase=label=>{if(timing)console.log(`  [${language} ${width}] ${label}: ${Date.now()-phaseAt}ms`);phaseAt=Date.now();};
-  const context=await browser.newContext({viewport:{width,height:900}});const page=await context.newPage();
+  const mobileWebKit=useWebKit&&width<=390;
+  const context=await browser.newContext({viewport:{width,height:mobileWebKit?844:900},...(mobileWebKit?{isMobile:true,hasTouch:true}:{})});const page=await context.newPage();
   // Playwright's library default is no timeout at all, so one element that never
   // becomes actionable used to hang the whole suite instead of failing its case.
   context.setDefaultTimeout(45000);let unexpectedSourceRequests=0;page.on('request',request=>{if(new URL(request.url()).hostname==='malicious.invalid')unexpectedSourceRequests++;});

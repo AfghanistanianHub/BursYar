@@ -19,7 +19,7 @@ export function readHtmlSnapshot(path,sourceUrl,executable=process.env.BURSYAR_C
   return {error:'Snapshot has no readable source content'};
  }
  const result=spawnSync(executable,['-I','-B',script],{
-  env:{LANG:'C.UTF-8'},input,encoding:'utf8',timeout:8000,maxBuffer:1024*1024,killSignal:'SIGKILL',
+  env:{LANG:'C.UTF-8'},input,encoding:'utf8',timeout:20000,maxBuffer:1024*1024,killSignal:'SIGKILL',
  });
  const cleaned=result.stdout?.trim();
  if(result.error || result.status!==0 || !cleaned)return {error:'Crawl4AI could not extract this HTML snapshot'};
