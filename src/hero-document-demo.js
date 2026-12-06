@@ -1,6 +1,6 @@
 const copy = {
   en: {
-    sample:'Interactive sample', title:'Master’s scholarship example', source:'Sample transcript', tool:'Sample document reader · demo',
+    sample:'Interactive sample', title:'Master’s scholarship example', source:'Sample transcript', tool:'Sample document reader · demo', awarded:'Degree awarded', degree:'Bachelor of Science',
     flow:'From transcript to assessment',
     read:'Read sample', field:'Degree level', empty:'Select a degree', bachelor:'Bachelor’s', associate:'Associate', master:'Master’s',
     waiting:'Read the sample to fill this field.', ready:'Suggested from the transcript. Review or edit it.', edited:'Edited by you. The source is unchanged.',
@@ -8,7 +8,7 @@ const copy = {
     next:'Next step', choose:'Read the sample transcript.', tests:'Check accepted language tests.', minimum:'Check the program’s minimum degree requirement.',
   },
   fa: {
-    sample:'نمونهٔ تعاملی', title:'نمونهٔ بورسیهٔ کارشناسی ارشد', source:'کارنامهٔ نمونه', tool:'خوانش مدرک با هوش مصنوعی · نمونه',
+    sample:'نمونهٔ تعاملی', title:'نمونهٔ بورسیهٔ کارشناسی ارشد', source:'کارنامهٔ نمونه', tool:'خوانش مدرک با هوش مصنوعی · نمونه', awarded:'مدرک اعطاشده', degree:'کارشناسی علوم',
     flow:'از کارنامه تا ارزیابی',
     read:'خواندن نمونه', field:'مقطع تحصیلی', empty:'انتخاب مقطع', bachelor:'کارشناسی', associate:'کاردانی', master:'کارشناسی ارشد',
     waiting:'نمونه را بخوانید تا این فیلد پر شود.', ready:'پیشنهاد از روی کارنامه. می‌توانید آن را اصلاح کنید.', edited:'شما این مقدار را اصلاح کردید. متن کارنامه تغییر نکرد.',
@@ -16,7 +16,7 @@ const copy = {
     next:'قدم بعدی', choose:'کارنامهٔ نمونه را بخوانید.', tests:'آزمون‌های زبان پذیرفته‌شده را بررسی کنید.', minimum:'حداقل مدرک تحصیلی را در شرایط برنامه بررسی کنید.',
   },
   ps: {
-    sample:'ازمایښتي بېلګه', title:'د ماسټرۍ بورس بېلګه', source:'ازمایښتي کارنامه', tool:'په مصنوعي ځیرکتیا د سند لوستل · بېلګه',
+    sample:'ازمایښتي بېلګه', title:'د ماسټرۍ بورس بېلګه', source:'ازمایښتي کارنامه', tool:'په مصنوعي ځیرکتیا د سند لوستل · بېلګه', awarded:'ورکړل شوی مدرک', degree:'لیسانس علوم',
     flow:'له کارنامې تر ارزونې',
     read:'بېلګه ولولئ', field:'د زده‌کړو کچه', empty:'کچه وټاکئ', bachelor:'لیسانس', associate:'دوه کلن سند', master:'ماسټري',
     waiting:'د دې برخې د ډکولو لپاره بېلګه ولولئ.', ready:'له سند څخه وړاندیز شوی. دا ارزښت بدلولی شئ.', edited:'تاسو دا ارزښت بدل کړ. اصلي سند هماغسې پاتې دی.',
@@ -31,13 +31,14 @@ export function heroDemoFlow(language) {
 
 export function heroDocumentReader(language) {
   const t=copy[language]??copy.en;
+  const rtl=language==='fa'||language==='ps';
   return `<div class="hero-document-reader">
     <div class="hero-reader-heading">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M7 12h10"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>
       <strong>${t.tool}</strong>
     </div>
     <div class="hero-reader-source">
-      <div><small>${t.source}</small><p dir="ltr" lang="en">Degree awarded: <mark>Bachelor of Science</mark></p></div>
+      <div><small>${t.source}</small><p dir="${rtl?'rtl':'ltr'}" lang="${rtl?language:'en'}">${t.awarded}: <mark>${t.degree}</mark></p></div>
       <button type="button" data-demo-read aria-controls="document-demo-degree">${t.read} <span aria-hidden="true">→</span></button>
     </div>
   </div>`;

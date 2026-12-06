@@ -7,7 +7,7 @@ html[lang=fa] .hero-demo-flow,html[lang=ps] .hero-demo-flow{font-family:var(--fo
 .hero-reader-heading::before,.document-demo>div:first-child::before{content:"0" counter(hero-step);counter-increment:hero-step;display:inline-grid;place-items:center;flex:none;inline-size:22px;block-size:22px;border:1px solid #cbb99c;border-radius:50%;color:#795a37;font:600 .65rem var(--font-en);letter-spacing:0}
 .hero-reader-heading svg{color:#916223;flex:none}
 .hero-reader-source{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.3rem .8rem;margin-block-start:.55rem;padding-block-start:.55rem;border-top:1px solid #e8e0d3}
-.hero-reader-source p{margin:0;font-size:.83rem;text-align:left;overflow-wrap:anywhere}
+.hero-reader-source p{margin:0;font-size:.83rem;text-align:start;overflow-wrap:anywhere}
 .hero-reader-source mark{padding:0 .12rem;background:#f4e5b9;color:#1e3a5f}
 .hero-demo-link{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;color:#916223}
 .hero-demo-link span{inline-size:1px;block-size:10px;background:#d8d0c8}
