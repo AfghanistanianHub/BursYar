@@ -35,9 +35,11 @@ async function getSession(){
 }
 export async function signIn(){
  const {auth,sdk}=await getSession();
- try{await sdk.signInWithPopup(auth,new sdk.GoogleAuthProvider());return 'popup';}
+ const provider=new sdk.GoogleAuthProvider();
+ provider.setCustomParameters({prompt:'select_account'});
+ try{await sdk.signInWithPopup(auth,provider);return 'popup';}
  catch(error){
-  if(redirectErrors.has(error?.code)){await sdk.signInWithRedirect(auth,new sdk.GoogleAuthProvider());return 'redirect';}
+  if(redirectErrors.has(error?.code)){await sdk.signInWithRedirect(auth,provider);return 'redirect';}
   throw error;
  }
 }
