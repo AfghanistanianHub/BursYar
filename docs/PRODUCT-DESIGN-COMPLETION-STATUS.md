@@ -452,3 +452,9 @@ menu and the existing destinations.
 - The deployed fictional guided example traced a degree requirement through its source, evidence, eligibility reasoning and four PathFinder actions. The desktop reasoning text collapsed to 7 px and evidence buttons wrapped within words.
 - Codespace commit `2b1b02bba1d1946d1216f85d058bf672c5890b5c` corrected the two layout rules. Build and diff checks passed. Vercel Preview deployment `dpl_AedVAgQVPrB9dTZ4SeEvS759ee6F` was READY. The live 1913 px viewport showed a 135 px reasoning text column, readable action labels and all four PathFinder actions. Captured before and after screenshots. The consolidated branch CI is separate from this targeted check.
 - The protected Preview remained signed out at the account-switch retest. A fresh enrolled sign-in, private API acceptance, a persisted application plan and physical iPhone Safari remain pending. **NO-GO**.
+
+### Live account-scope retest
+
+- Saved Gates Cambridge under the first signed-in test session and confirmed it persisted on reload. After sign-out, the guest list showed its legacy Chevening reference and did not show Gates Cambridge. Signed-in versus guest isolation passed.
+- After the user reported selecting the second enrolled account, the dashboard still showed Gates Cambridge. The account UI confirms a signed-in session but does not identify which Google account was active. Two-account isolation has not passed live acceptance. Confirm two distinct Firebase identities before attributing the carryover to storage behavior.
+- The signed-in Documents & profile view still required an approved demo account and asked the user to sign in to load or save a private profile. Private persistence and physical Safari remain unverified. **NO-GO**.
