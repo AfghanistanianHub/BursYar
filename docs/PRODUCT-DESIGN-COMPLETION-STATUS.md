@@ -458,3 +458,9 @@ menu and the existing destinations.
 - Saved Gates Cambridge under the first signed-in test session and confirmed it persisted on reload. After sign-out, the guest list showed its legacy Chevening reference and did not show Gates Cambridge. Signed-in versus guest isolation passed.
 - After the user reported selecting the second enrolled account, the dashboard still showed Gates Cambridge. The account UI confirms a signed-in session but does not identify which Google account was active. Two-account isolation has not passed live acceptance. Confirm two distinct Firebase identities before attributing the carryover to storage behavior.
 - The signed-in Documents & profile view still required an approved demo account and asked the user to sign in to load or save a private profile. Private persistence and physical Safari remain unverified. **NO-GO**.
+
+### Confirmed two-account saved scholarship acceptance
+
+- Google account chooser change `d422045a9124afc4b92bf3cca9bb6f08a5075401` passed web CI (run 47610711221) and reached the protected Preview. The user confirmed the earlier carryover was the same Google account, then switched to a different test account.
+- **PASS:** Gates Cambridge was saved and survived reload under the first account. In the same browser, the second account's Saved scholarships list was empty before and after reload. The signed-out list previously retained its separate legacy Chevening reference.
+- Private Documents & profile still displayed the approved-demo sign-in gate while the dashboard was signed in. Private persistence, populated application planning, and physical iPhone Safari remain unverified. **NO-GO**.
