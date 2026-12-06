@@ -49,6 +49,22 @@ try {
   let phaseAt=caseStarted;
   const phase=label=>{if(timing)console.log(`  [${language} ${width}] ${label}: ${Date.now()-phaseAt}ms`);phaseAt=Date.now();};
   const mobileWebKit=useWebKit&&width<=390;
+  const activate=locator=>mobileWebKit?locator.tap():locator.click();
+  const grantProfileConsent=async(profile,{exercise=false}={})=>{
+   const checkbox=profile.locator('#profile-consent');
+   const label=profile.locator('label[for="profile-consent"]');
+   if (exercise && mobileWebKit) {
+    await expect(checkbox).not.toBeChecked();
+    for (const toggle of [()=>label.tap(),()=>label.click(),()=>checkbox.press('Space')]) {
+     await toggle();
+     await expect(checkbox).toBeChecked();
+     await toggle();
+     await expect(checkbox).not.toBeChecked();
+    }
+   }
+   if (!await checkbox.isChecked()) await activate(label);
+   await expect(checkbox).toBeChecked();
+  };
   const context=await browser.newContext({viewport:{width,height:mobileWebKit?844:900},...(mobileWebKit?{isMobile:true,hasTouch:true}:{})});const page=await context.newPage();
   // Playwright's library default is no timeout at all, so one element that never
   // becomes actionable used to hang the whole suite instead of failing its case.
@@ -81,11 +97,11 @@ try {
   await page.evaluate(() => window.scrollTo({top:0, behavior:'instant'}));
   if (width === 390 || width === 1280) {
     await disclosure.locator('summary').click();
-    await motion.click();
+    await activate(motion);
     await expect(instrument).toHaveClass(/is-paused/);
     await expect(motion).toHaveAttribute('aria-pressed','true');
     expect(await instrument.locator('.bx-scan').evaluate(el=>getComputedStyle(el).animationPlayState)).toBe('paused');
-    await motion.click();
+    await activate(motion);
     await expect(motion).toHaveAttribute('aria-pressed','false');
     expect(await instrument.locator('.bx-scan').evaluate(el=>getComputedStyle(el).animationPlayState)).toBe('running');
     await page.emulateMedia({reducedMotion:'reduce'});
@@ -104,7 +120,7 @@ try {
     await expect(motion).toHaveAttribute('aria-pressed','true');
     await page.locator('#language').selectOption(language);
     await expect(motion).toHaveAttribute('aria-pressed','true');
-    await motion.click();
+    await activate(motion);
   }
   if(await disclosure.evaluate(el=>el.open))await disclosure.locator('summary').click();
   if (width === 1280) {
@@ -151,11 +167,11 @@ try {
   // Guided entry now uses dedicated hash routes, not legacy anchor/data-open pairs.
   await expect(page.locator('.guided-option[data-task-route="find"]')).toHaveAttribute('href','#/find');
   await expect(page.locator('.guided-option[data-task-route="prepare"]')).toHaveAttribute('href','#/prepare');
-  await page.locator('.guided-option[data-task-route="find"]').click();
+  await activate(page.locator('.guided-option[data-task-route="find"]'));
   await expect(page).toHaveURL(/#\/find$/);
   await expect(page.locator('.resources')).toHaveAttribute('open','');
   await expect(page.locator('.guided-option[data-task-route="find"]')).toHaveAttribute('aria-current','page');
-  await page.locator('.guided-option[data-task-route="prepare"]').click();
+  await activate(page.locator('.guided-option[data-task-route="prepare"]'));
   await expect(page).toHaveURL(/#\/prepare$/);
   await expect(page.locator('.workspace')).toHaveAttribute('open','');
   await expect(page.locator('.guided-option[data-task-route="prepare"]')).toHaveAttribute('aria-current','page');
@@ -199,7 +215,7 @@ try {
   await expect(heroDemo).toBeVisible();
   await expect(heroDemo.locator('#bx-degree')).toBeDisabled();
   await expect(heroDemo.locator('#bx-degree-status')).toHaveAttribute('data-status','unknown');
-  await heroDemo.locator('[data-bx-read]').click();
+  await activate(heroDemo.locator('[data-bx-read]'));
   await expect(heroDemo.locator('#bx-degree')).toHaveValue('bachelor');
   await expect(heroDemo.locator('#bx-degree-status')).toHaveAttribute('data-status','met');
   await heroDemo.locator('#bx-degree').selectOption('associate');
@@ -334,7 +350,7 @@ try {
   report.cases.push({language,width,overflow,accessibilityViolations:axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length}))});
   expect(axe.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))).toEqual([]);
   if(width===390){
-   await page.locator('.workspace').evaluate(el=>el.open=true);const profile=page.locator('#profile-form');await profile.locator('[name=academicHistory]').fill('SYNTHETIC EDUCATION ONLY');await profile.locator('[name=languages]').fill('English (self-declared)');await page.locator('#profile-oxford').evaluate(el=>el.open=true);await profile.locator('[name=continuingSameDegree]').selectOption('false');await profile.locator('[name=consent]').check();await profile.locator('button[type=submit]').click();await expect(page.locator('#profile [role=status]')).toContainText({en:'Profile saved.',fa:'پروفایل ذخیره شد.',ps:'پروفایل وساتل شو.'}[language]);await expect(page.locator('#profile-form [name=academicHistory]')).toHaveValue('SYNTHETIC EDUCATION ONLY');
+   await page.locator('.workspace').evaluate(el=>el.open=true);const profile=page.locator('#profile-form');await profile.locator('[name=academicHistory]').fill('SYNTHETIC EDUCATION ONLY');await profile.locator('[name=languages]').fill('English (self-declared)');await page.locator('#profile-oxford').evaluate(el=>el.open=true);await profile.locator('[name=continuingSameDegree]').selectOption('false');await grantProfileConsent(profile,{exercise:true});await profile.locator('button[type=submit]').click();await expect(page.locator('#profile [role=status]')).toContainText({en:'Profile saved.',fa:'پروفایل ذخیره شد.',ps:'پروفایل وساتل شو.'}[language]);await expect(page.locator('#profile-form [name=academicHistory]')).toHaveValue('SYNTHETIC EDUCATION ONLY');
    // Exercise the real local document API with synthetic text and mocked identity.
    const upload=page.locator('#documents form').first();
    await upload.locator('input[type=file]').setInputFiles({name:'synthetic-education.txt',mimeType:'text/plain',buffer:Buffer.from('SYNTHETIC TEST ONLY\nDegree: bachelor\nIELTS Academic: overall=7; listening=7; reading=7; writing=6; speaking=7')});
@@ -342,10 +358,10 @@ try {
    await expect(page.locator('#documents .document-claim')).toHaveCount(2);
    const decisions=page.locator('#documents .document-claim select');
    await expect(decisions.nth(0)).toHaveValue('');await expect(decisions.nth(1)).toHaveValue('');
-   await page.locator('#documents form').nth(1).locator('button[type=submit]').click();
+   await activate(page.locator('#documents form').nth(1).locator('button[type=submit]'));
    await expect(page.locator('#documents .document-claim')).toHaveCount(2); // No implicit acceptance.
    await decisions.nth(0).selectOption('accept');await decisions.nth(1).selectOption('accept');
-   await page.locator('#documents form').nth(1).locator('button[type=submit]').click();
+   await activate(page.locator('#documents form').nth(1).locator('button[type=submit]'));
    await expect(page.locator('#eligibility-form [name=degree]')).toHaveValue('bachelor');
    await expect(page.locator('#eligibility-form [name=hasTest]')).toBeChecked();
    const canonical=await page.locator('#eligibility-result').getAttribute('data-status');
@@ -381,7 +397,7 @@ try {
    const deferred='Applicants who hold a deferred graduate offer are not eligible to be considered for this scholarship.';
    const source=`SYNTHETIC BROWSER FIXTURE ONLY\n${deferred}\n${continuing}\nCourse-specific deadlines require confirmation.`;
    responseEvidence=normalizeEvidence(JSON.stringify({criteria:[{kind:'other',required:true,excerpt:deferred,en:'Deferred offers are excluded.',fa:'پذیرش به‌تعویق‌افتاده مشمول نیست.',ps:'ځنډول شوی وړاندیز نه منل کېږي.'}],deadline:null,funding:[]}),{text:source,sourceUrl:'https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants'});
-   await page.locator('.workspace').evaluate(el=>el.open=true);await page.locator('#profile-oxford').evaluate(el=>el.open=true);const profile=page.locator('#profile-form');await profile.locator('[name=deferredOffer]').selectOption('true');await profile.locator('[name=continuingSameDegree]').selectOption('false');await profile.locator('[name=consent]').check();await profile.locator('button[type=submit]').click();await expect(page.locator('#profile [role=status]')).toContainText({en:'Profile saved.',fa:'پروفایل ذخیره شد.',ps:'پروفایل وساتل شو.'}[language]);
+   await page.locator('.workspace').evaluate(el=>el.open=true);await page.locator('#profile-oxford').evaluate(el=>el.open=true);const profile=page.locator('#profile-form');await profile.locator('[name=deferredOffer]').selectOption('true');await profile.locator('[name=continuingSameDegree]').selectOption('false');await grantProfileConsent(profile);await profile.locator('button[type=submit]').click();await expect(page.locator('#profile [role=status]')).toContainText({en:'Profile saved.',fa:'پروفایل ذخیره شد.',ps:'پروفایل وساتل شو.'}[language]);
    responseStatus=200;await page.locator('#requirements').fill(source);await page.locator('[name=sourceUrl]').fill(responseEvidence.sourceUrl);await page.locator('#source-approved').check();await page.locator('#analyze-form button[type=submit]').click();
    await expect(page.locator('#eligibility-result')).toHaveAttribute('data-status','not_met');
    await page.locator('.source-inventory summary').click();await expect(page.locator('.source-inventory')).toContainText(continuing);
@@ -414,6 +430,11 @@ try {
   await expect(page.locator('#source-url')).toHaveValue('https://university.example/blocked');
   await expect(page.locator('#source-status')).not.toContainText(/403|HTTP|Cloudflare/);
   const recoveryAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(recoveryAxe.violations).toEqual([]);
+   if(timing){
+    const contrast=recoveryAxe.passes.find(rule=>rule.id==='color-contrast');
+    const sourceButtons=contrast?.nodes.filter(node=>node.target.some(target=>['#fetch-source','#manual-source'].includes(target)));
+    console.log('source recovery contrast',JSON.stringify(sourceButtons?.map(node=>({target:node.target,checks:node.any.map(check=>check.data)}))));
+   }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
   if(width===390)await page.screenshot({path:`verification/artifacts/${language}-recovery-390.png`,fullPage:true});
   await page.locator('#source-options > summary').click();await expect(page.locator('#open-source')).toHaveAttribute('href','https://university.example/blocked');

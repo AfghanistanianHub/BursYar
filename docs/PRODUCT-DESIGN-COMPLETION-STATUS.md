@@ -396,3 +396,23 @@ menu and the existing destinations.
 - WebKit 26.0 installed in Codespaces. At 390x844 the homepage rendered at a 390 px scroll width; this Linux run reported zero native touch points. First journey results: Persian passed, English failed a 4.29:1 refresh-button contrast check (4.5:1 required), and Pashto failed the sample-read degree assertion. The refresh button now uses an opaque navy text color while disabled. Verify this on a stable build and diagnose the Pashto interaction before release.
 - Consolidated local run before the contrast and adapter timeout corrections: npm test (734 passed, 0 failed, 5 skipped) and npm run test:evaluation (60/60 passed). Recheck the corrected tree through branch CI and the targeted WebKit cases.
 - Next: run BROWSER_ENGINE=webkit BROWSER_CASE=ps:390 node verification/browser.mjs on a stable tree and diagnose the sample-read interaction, then confirm the English contrast fix and the Persian case. Inspect the branch CI result before counting the corrected commit as verified. Browser-based Google sign-in and physical Safari are still open.
+
+### Mobile WebKit continuation
+
+- Remote and Codespace HEAD: a6afef8e4e23228254c6b0a1d054378bb439734e. Vercel reported success and the preview returned HTTP 302. GitHub returned no Actions run for this SHA. The last known seven-job pass is for f0b30950.
+- Ran the 390×844 WebKit journeys with mocked authentication. Pashto stopped at the Find-to-Prepare transition. Switching the two guided links to the existing mobile tap helper let the Pashto retest pass that stage. English reached the profile consent checkbox and the click did not change its state. The consent interaction remains open. Syntax and diff checks passed.
+- Next: inspect /tmp/bursyar-webkit-{ps-retest,en-retest,fa}.log in the existing Codespace, then run only failing cases, keeping explicit route and checked-state assertions. Finish with one consolidated CI run. The existing integration and live authentication blockers above still apply.
+
+- Persian passed the 390×844 WebKit journey in 89.4 s. The Pashto retest passed guided navigation and reached the source-recovery axe scan, where the manual-entry button measured 4.07:1 against the required 4.5:1. The English consent and Pashto recovery contrast failures still block release.
+
+## Targeted release blocker follow-up
+
+- The existing Codespace and remote matched a6afef8e4e23228254c6b0a1d054378bb439734e before editing. The pending WebKit navigation and status changes were preserved.
+- The scoped Firestore API override resolves minimatch to 11.0.10. The regenerated lockfile changes one package entry and the production audit reported zero vulnerabilities.
+- Source recovery exchanges primary and text button treatments. Foreground and background now switch together, and the disabled fetch button keeps its label opaque. Recovery axe measured Fetch at 13.73:1 and manual entry at 15.34:1 in each language.
+- The 390 by 844 WebKit journeys passed in English (169.4 s), Persian (175.0 s), and Pashto (174.1 s) with mock identity and API data. All three verified grant and withdrawal via label tap, label click, and Space on the native checkbox. The previous pointer click failure was intermittent. The preserved working tree also passed an English run before the expanded consent assertions, so the precise trigger for the earlier failure remains unconfirmed.
+- PaddleOCR is deferred. The previous run reached recognition without a result in 20 seconds. The pinned weights were absent from the probed local caches, and offline runtime import hit its 22-second cap. No new download or inference benchmark ran.
+- Crawl4AI is experimental. Two prior offline checks passed. A robots-aware headless Chromium trial against the official Gates Cambridge timeline produced no snapshot within the 30-second wall budget. Live ingestion remains unverified.
+- FlagEmbedding is deferred. The checked caches lacked a comparable runtime and model. No benchmark ran and multilingual E5 remains in use.
+- OPUS-MT is rejected for operational eligibility at the tested revision. It failed four Persian and Pashto deadline and cost checks. Original source evidence and explicit uncertainty are preserved.
+- Live authentication requires an authorized Vercel team session, the stable preview host in Firebase Authentication authorized domains and VITE_AUTH_AUTHORIZED_HOSTS, and two approved synthetic Google identities enrolled in the pilot to exercise sign-in, sign-out, reload persistence, and account isolation. Physical iPhone Safari remains a separate device check.

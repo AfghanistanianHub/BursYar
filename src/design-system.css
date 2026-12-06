@@ -132,6 +132,9 @@ html[dir=rtl] .site select{background-position:left 14px center; padding-inline:
 .site button.text-button{background:none; border:0; min-block-size:28px; padding:2px 0; color:var(--navy-2);
  text-decoration:underline; text-underline-offset:4px; font-weight:600; border-radius:var(--r-xs)}
 .site button.text-button:hover{background:none; color:var(--navy)}
+/* Source recovery swaps primary and text treatments. Switch their paint together. */
+.site button:is(#fetch-source,#manual-source){transition-property:transform,box-shadow}
+.site button#fetch-source:disabled{opacity:1;color:var(--navy);background:var(--paper-3)}
 .site button.text-button[data-action="refresh-library"]:disabled{opacity:1; color:var(--navy-2)}
 .site :is(a,button,summary,[tabindex]):focus-visible{outline:2px solid var(--navy-2); outline-offset:3px; border-radius:var(--r-xs)}
 .site :is(button,.primary-link) svg{flex:0 0 auto}
