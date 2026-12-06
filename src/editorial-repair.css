@@ -68,6 +68,12 @@
  .site .header{padding-inline:16px;gap:8px}
  .site .header .editorial-nav{gap:10px;overflow-x:auto;scrollbar-width:thin;justify-content:space-between}
 }
+/* On tablets the wider English nav outgrows its track by a few pixels and
+ * runs into the Account control. Tighten the link padding instead of making
+ * the type smaller again. */
+@media(min-width:761px) and (max-width:980px){
+ .site .header .editorial-nav a{padding-inline:2px}
+}
 @media(max-width:390px){
  .site .header .editorial-nav{gap:6px}
  .site .header .editorial-nav a{font-size:11px}
