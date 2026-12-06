@@ -1,6 +1,7 @@
 const copy = {
   en: {
     sample:'Interactive sample', title:'Master’s scholarship example', source:'Sample transcript', tool:'Sample document reader · demo',
+    flow:'From transcript to assessment',
     read:'Read sample', field:'Degree level', empty:'Select a degree', bachelor:'Bachelor’s', associate:'Associate', master:'Master’s',
     waiting:'Read the sample to fill this field.', ready:'Suggested from the transcript. Review or edit it.', edited:'Edited by you. The source is unchanged.',
     requirement:'Academic requirement', language:'Language requirement', unknown:'Unknown', met:'Met', notMet:'Not met',
@@ -8,6 +9,7 @@ const copy = {
   },
   fa: {
     sample:'نمونهٔ تعاملی', title:'نمونهٔ بورسیهٔ کارشناسی ارشد', source:'کارنامهٔ نمونه', tool:'خوانش مدرک با هوش مصنوعی · نمونه',
+    flow:'از کارنامه تا ارزیابی',
     read:'خواندن نمونه', field:'مقطع تحصیلی', empty:'انتخاب مقطع', bachelor:'کارشناسی', associate:'کاردانی', master:'کارشناسی ارشد',
     waiting:'نمونه را بخوانید تا این فیلد پر شود.', ready:'پیشنهاد از روی کارنامه. می‌توانید آن را اصلاح کنید.', edited:'شما این مقدار را اصلاح کردید. متن کارنامه تغییر نکرد.',
     requirement:'شرط مدرک تحصیلی', language:'شرط زبان', unknown:'نامشخص', met:'برآورده شد', notMet:'برآورده نشد',
@@ -15,12 +17,17 @@ const copy = {
   },
   ps: {
     sample:'ازمایښتي بېلګه', title:'د ماسټرۍ بورس بېلګه', source:'ازمایښتي کارنامه', tool:'په مصنوعي ځیرکتیا د سند لوستل · بېلګه',
+    flow:'له کارنامې تر ارزونې',
     read:'بېلګه ولولئ', field:'د زده‌کړو کچه', empty:'کچه وټاکئ', bachelor:'لیسانس', associate:'دوه کلن سند', master:'ماسټري',
     waiting:'د دې برخې د ډکولو لپاره بېلګه ولولئ.', ready:'له سند څخه وړاندیز شوی. دا ارزښت بدلولی شئ.', edited:'تاسو دا ارزښت بدل کړ. اصلي سند هماغسې پاتې دی.',
     requirement:'د تحصیلي سند شرط', language:'د ژبې شرط', unknown:'نامعلوم', met:'پوره شو', notMet:'پوره نه شو',
     next:'بل ګام', choose:'د نومرو بېلګه ولولئ.', tests:'د ژبې منل شوې ازموینې وګورئ.', minimum:'د پروګرام لږ تر لږه تحصیلي شرط وګورئ.',
   },
 };
+
+export function heroDemoFlow(language) {
+  return (copy[language]??copy.en).flow;
+}
 
 export function heroDocumentReader(language) {
   const t=copy[language]??copy.en;
@@ -38,7 +45,7 @@ export function heroDocumentReader(language) {
 
 export function heroDocumentDemo(language) {
   const t=copy[language]??copy.en;
-  return `<aside class="hero-visual document-demo-visual"><section class="document-demo" aria-labelledby="document-demo-title">
+  return `<section class="document-demo" aria-labelledby="document-demo-title">
     <div><small>${t.sample}</small><h2 id="document-demo-title">${t.title}</h2></div>
     <div class="document-demo-field">
       <label for="document-demo-degree">${t.field}</label>
@@ -54,7 +61,7 @@ export function heroDocumentDemo(language) {
       <div class="document-demo-result document-demo-language"><strong>${t.language}</strong><span data-status="unknown">${t.unknown}</span></div>
       <div class="document-demo-next"><small>${t.next}</small><p data-demo-next>${t.choose}</p></div>
     </div>
-  </section></aside>`;
+  </section>`;
 }
 
 export function mountHeroDocumentDemo(root,language) {

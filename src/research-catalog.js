@@ -43,6 +43,15 @@ export function researchDeadlineState(row,now=new Date()) {
  if(!Number.isFinite(date.getTime())||date.toISOString().slice(0,10)!==value)return 'unknown';
  return value<now.toISOString().slice(0,10)?'past':'unconfirmed';
 }
+// Nearest upcoming deadline among saved references; past and unknown dates are
+// not "next", so they are ignored rather than shown as an upcoming date.
+export function nextResearchDeadline(rows, ids, now = new Date()) {
+ const saved = new Set(ids);
+ return rows
+  .filter(row => saved.has(row.id) && researchDeadlineState(row, now) === 'unconfirmed')
+  .map(row => row.deadline)
+  .sort()[0] ?? null;
+}
 // Normalize search only; keep displayed titles and evidence unchanged.
 const searchText=value=>value.normalize('NFKC').toLocaleLowerCase().replace(/[يى]/gu,'ی').replace(/ك/gu,'ک').replace(/[\u064b-\u065f\u0670\u0640]/gu,'').replace(/[\u200c\u200d]/gu,' ');
 // Pure discovery filters; no student data, eligibility score, or exclusion for

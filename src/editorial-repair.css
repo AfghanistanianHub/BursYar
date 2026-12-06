@@ -70,15 +70,16 @@
 }
 @media(max-width:390px){
  .site .header .editorial-nav{gap:6px}
- .site .header .editorial-nav a{font-size:9px}
+ .site .header .editorial-nav a{font-size:11px}
  #journey-nav-mount .journey-nav ol{grid-template-columns:1fr}
 }
-html[lang=fa] .editorial-opportunity h3,html[lang=ps] .editorial-opportunity h3{font-family:var(--font-fa);letter-spacing:0}
+html[lang=fa] .editorial-opportunity h3,html[lang=ps] .editorial-opportunity h3{font-family:var(--font-display-fa);font-weight:500;letter-spacing:0;line-height:1.5}
 
 /* Document review — actual persisted workflow; no issuer-verification claims */
 #documents{padding:clamp(20px,3.2vw,44px);background:#FEFDFB;border:1px solid var(--line);border-radius:3px;box-shadow:none}
 #documents>h2{font-family:var(--editorial-serif);font-size:clamp(20px,2.2vw,26px);line-height:1.22;font-weight:400;letter-spacing:-.03em;margin:0 0 14px}
-#profile>h2{font-size:clamp(20px,2.2vw,26px);margin:0 0 10px}
+#profile>h2{font-family:var(--editorial-serif);font-size:clamp(20px,2.2vw,26px);font-weight:400;letter-spacing:-.03em;line-height:1.25;margin:0 0 10px}
+html[lang=fa] #profile>h2,html[lang=ps] #profile>h2{font-family:var(--font-display-fa);font-weight:500;letter-spacing:0;line-height:1.55}
 #documents>p{max-width:65ch;font-size:13px;line-height:1.8;color:var(--muted)}
 .document-stage-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:30px 0 25px;padding:0;border-block:1px solid var(--line)}
 .document-stage-list li{display:flex;gap:12px;align-items:center;padding:16px 12px;color:#5B554F;border-inline-end:1px solid var(--line);font-size:12px;min-width:0}
@@ -98,7 +99,7 @@ html[lang=fa] .editorial-opportunity h3,html[lang=ps] .editorial-opportunity h3{
 #documents .document-paste{border:1px solid var(--line);padding:12px;background:#fff}
 #documents .document-format{border-bottom:1px solid var(--line);padding:10px 0}
 #documents [aria-busy=true]{opacity:.8}
-html[lang=fa] #documents>h2,html[lang=ps] #documents>h2{font-family:var(--font-fa);font-weight:500;letter-spacing:0;line-height:1.55}
+html[lang=fa] #documents>h2,html[lang=ps] #documents>h2{font-family:var(--font-display-fa);font-weight:500;letter-spacing:0;line-height:1.55}
 /* PathFinder uses real navigation and existing next-actions event content */
 #top > .pathfinder-dashboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);border-block:1px solid var(--line);background:#FEFDFB;margin-top:42px}
 .pathfinder-intro{padding:clamp(24px,4.5vw,62px);min-width:0}
@@ -119,7 +120,7 @@ html[lang=fa] #documents>h2,html[lang=ps] #documents>h2{font-family:var(--font-f
 .pathfinder-live #next-steps>h2{font:clamp(25px,2.8vw,38px) var(--editorial-serif);letter-spacing:-.035em;font-weight:400;margin-block:0 24px}
 .pathfinder-live #next-actions{border-top:1px solid var(--line);padding-top:22px;min-height:150px}
 .pathfinder-live #next-actions :where(p,div){overflow-wrap:anywhere}
-html[lang=fa] .pathfinder-intro h2,html[lang=ps] .pathfinder-intro h2,html[lang=fa] .pathfinder-step-copy strong,html[lang=ps] .pathfinder-step-copy strong,html[lang=fa] .pathfinder-live h2,html[lang=ps] .pathfinder-live h2{font-family:var(--font-fa);letter-spacing:0;line-height:1.6}
+html[lang=fa] .pathfinder-intro h2,html[lang=ps] .pathfinder-intro h2,html[lang=fa] .pathfinder-step-copy strong,html[lang=ps] .pathfinder-step-copy strong,html[lang=fa] .pathfinder-live h2,html[lang=ps] .pathfinder-live h2{font-family:var(--font-display-fa);font-weight:500;letter-spacing:0;line-height:1.6}
 @media(max-width:850px){
  #top > .pathfinder-dashboard{grid-template-columns:1fr}
  .pathfinder-live{border-inline-start:0;border-top:1px solid var(--line)}
@@ -139,8 +140,9 @@ html[lang=fa] .pathfinder-intro h2,html[lang=ps] .pathfinder-intro h2,html[lang=
 .site .header .logo-mark{display:inline-flex;align-items:center;justify-content:center;border:0;min-width:38px;min-height:38px;color:#474D4D;background:none}
 .site .header .logo-mark svg{max-width:38px;max-height:38px}
 .site .header .logo{margin-inline-end:0;gap:8px}
-.site .header .header-start{background:var(--brand);color:white;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 18px;border:1px solid var(--brand);font-size:11px;font-weight:600;text-decoration:none;white-space:nowrap;border-radius:2px}
+.site .header .header-start{background:var(--brand);color:white;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border:1px solid var(--brand);font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap;border-radius:2px}
 .site .header .header-start:hover{background:var(--brand-dark)}
+.site .header .account summary{white-space:nowrap}
 @media(max-width:760px){.site .header .header-start{padding:8px 11px;font-size:11px;min-height:44px}.site .header .logo-mark svg{width:30px;height:30px}}
 /* Keep the language control on the first header row at phone widths: the
  * English labels are wider than Dari/Pashto and used to push it to its own row. */

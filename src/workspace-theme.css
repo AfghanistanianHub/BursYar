@@ -25,8 +25,9 @@
 #workspace-overview{grid-column:1/-1;padding:clamp(18px,3vw,32px);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm)}
 .workspace-kicker{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 8px}
 [dir=rtl] .workspace-kicker{letter-spacing:0}
-#workspace-overview>h2{font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.035em;margin:0}
+#workspace-overview>h2{font-family:var(--editorial-serif);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:400;letter-spacing:-.035em;margin:0}
 [dir=rtl] #workspace-overview>h2{letter-spacing:0}
+html[lang=fa] #workspace-overview>h2,html[lang=ps] #workspace-overview>h2{font-family:var(--font-display-fa);font-weight:500;line-height:1.55}
 .workspace-intro{color:var(--muted);margin-block:8px 24px}
 .workspace-overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .workspace-start-card{position:relative;overflow:hidden;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:12px}

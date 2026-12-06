@@ -27,6 +27,17 @@ test('past date overrides stale open status; unknown dates remain unknown', () =
  assert.equal(catalog.researchDeadlineState(rows[3],NOW),'unknown');
  assert.deepEqual(catalog.filterResearch(rows,{hidePast:true},NOW).map(x=>x.id),['today','unknown','invalid']);
 });
+test('dashboard nearest deadline uses only saved, upcoming dated references', () => {
+ const rows=[listing({id:'later',deadline:'2027-03-01'}),listing({id:'soonest',deadline:'2026-11-20'}),
+  listing({id:'past',deadline:'2026-10-30'}),listing({id:'missing',deadline:null}),
+  listing({id:'invalid',deadline:'2026-02-30'}),listing({id:'unsaved',deadline:'2026-11-05'})];
+ assert.equal(catalog.nextResearchDeadline(rows,[],NOW),null);
+ assert.equal(catalog.nextResearchDeadline(rows,['past','missing','invalid'],NOW),null);
+ assert.equal(catalog.nextResearchDeadline(rows,['later','past'],NOW),'2027-03-01');
+ assert.equal(catalog.nextResearchDeadline(rows,['later','soonest','past','missing','invalid'],NOW),'2026-11-20');
+ assert.equal(catalog.nextResearchDeadline(rows,['unsaved'],NOW),'2026-11-05');
+ assert.equal(catalog.nextResearchDeadline(rows,['soonest'],new Date('2026-11-21T00:00:00Z')),null);
+});
 test('multilingual multiword search combines country, degree and title', () => {
  const rows=[listing({title:'Science Fellowship'}),listing({id:'uk',country:'United Kingdom',degrees:['phd']})];
  for(const q of ['Germany science','آلمان ماستری','جرمني ماسټري'])assert.deepEqual(catalog.filterResearch(rows,{q},NOW).map(x=>x.id),['test']);

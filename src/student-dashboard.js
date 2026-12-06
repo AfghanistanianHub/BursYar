@@ -1,6 +1,6 @@
 import {dashboardCopy} from './dashboard-copy.js';
 import {openPendingDocument} from './documents.js';
-import {researchScholarships, researchSourceUrl} from './research-catalog.js';
+import {nextResearchDeadline, researchScholarships, researchSourceUrl} from './research-catalog.js';
 import {getSavedResearchIds,clearSavedResearch} from './research-explorer.js';
 import {mountVerifications} from './verifications.js';
 import {getInferenceToken} from './auth.js';
@@ -44,6 +44,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  const originalAccount = accountControls.parentElement;
  const originalLanguage = site.querySelector('#language');
  const number = new Intl.NumberFormat(language);
+ const date = new Intl.DateTimeFormat(language, {dateStyle: 'medium', timeZone: 'UTC'});
  const count = (value, forms) => `${number.format(value)} ${forms[value === 1 ? 0 : 1]}`;
  const navigation = Object.entries(routes).map(([key,href]) => `
   <a class="dashboard-nav-link" href="${href}">${icon(key === 'verifications' ? 'verified' : key)}
@@ -97,7 +98,11 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  }
  function renderHome() {
   const {documents, assessment} = getStatus();
-  const saved = getSavedResearchIds().length;
+  const savedIds = getSavedResearchIds();
+  const saved = savedIds.length;
+  const deadline = nextResearchDeadline(researchScholarships, savedIds);
+  const deadlineText = deadline ? `${t.deadline}: ${date.format(new Date(deadline + 'T00:00:00Z'))}` : t.noDeadline;
+  const documentTotal = typeof documents?.total === 'number' ? number.format(documents.total) : '—';
   const documentStatus = documents === undefined ? t.loadingDocuments :
    documents === null ? t.unavailableDocuments :
    documents.pending ? count(documents.pending,t.documentReview) :
@@ -113,11 +118,29 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     <h2 id="dashboard-next-title">${next.title}</h2>
     <a class="dashboard-action" href="${routes[next.route]}" ${next.review ? 'data-dashboard-review' : ''}>${next.action}</a>
    </div>${illustration}</section>
-   <div class="dashboard-shortcuts">
-    ${[['documents',documentStatus],['saved',saved ? count(saved,t.savedCount) : t.noSaved],
-      ['assessments',assessment ? t.assessmentReady : t.noAssessment]].map(([key,status]) =>
-     `<a href="${routes[key]}" class="dashboard-shortcut">${icon(key)}<span>${status}</span></a>`).join('')}
-   </div>`;
+   <section class="dashboard-glance" aria-labelledby="dashboard-glance-title">
+    <h2 id="dashboard-glance-title">${t.atGlance}</h2>
+    <div class="dashboard-glance-grid">
+     <a href="${routes.documents}" class="dashboard-stat">
+      <span class="dashboard-stat-label">${t.mobileDocuments}</span>
+      <strong class="dashboard-stat-value">${documentTotal}</strong>
+      <span class="dashboard-stat-note">${documentStatus}</span>
+      <span class="dashboard-stat-arrow" aria-hidden="true">↗</span>
+     </a>
+     <a href="${routes.saved}" class="dashboard-stat">
+      <span class="dashboard-stat-label">${t.mobileSaved}</span>
+      <strong class="dashboard-stat-value">${number.format(saved)}</strong>
+      <span class="dashboard-stat-note">${saved ? deadlineText : t.noSaved}</span>
+      <span class="dashboard-stat-arrow" aria-hidden="true">↗</span>
+     </a>
+     <a href="${routes.assessments}" class="dashboard-stat">
+      <span class="dashboard-stat-label">${t.mobileAssessments}</span>
+      <strong class="dashboard-stat-value dashboard-stat-value-text">${assessment ? t.ready : t.notStarted}</strong>
+      <span class="dashboard-stat-note">${assessment ? t.assessmentReady : t.noAssessment}</span>
+      <span class="dashboard-stat-arrow" aria-hidden="true">↗</span>
+     </a>
+    </div>
+   </section>`;
  }
  function renderSaved() {
   const saved = new Set(getSavedResearchIds());

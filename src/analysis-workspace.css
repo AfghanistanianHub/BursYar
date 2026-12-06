@@ -7,8 +7,9 @@
 .aw-shell{min-width:0;max-width:100%;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:clamp(18px,3vw,32px)}
 .aw-head{max-width:78ch}
 .aw-synthetic{display:inline-block;font-size:.75rem;font-weight:700;color:var(--warn);background:var(--warn-bg);border:1px solid currentColor;border-radius:var(--r-sm);padding:4px 10px;margin:0 0 12px}
-.aw-head h2{font-size:clamp(1.4rem,2.6vw,1.9rem);letter-spacing:-.02em;margin:0 0 6px}
+.aw-head h2{font-family:var(--editorial-serif);font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:400;letter-spacing:-.02em;margin:0 0 6px}
 [dir=rtl] .aw-head h2{letter-spacing:0}
+html[lang=fa] .aw-head h2,html[lang=ps] .aw-head h2{font-family:var(--font-display-fa);font-weight:500;line-height:1.55}
 .aw-intro{color:var(--muted);margin:0 0 18px}
 /* ---- Stage spine ---- */
 .aw-spine{list-style:none;display:flex;gap:8px;margin:0 0 20px;padding:0;flex-wrap:wrap}

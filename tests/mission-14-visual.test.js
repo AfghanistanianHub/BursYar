@@ -5,7 +5,8 @@ const theme = readFileSync(new URL('../src/workspace-theme.css', import.meta.url
 const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
 
 test('hero pairs the document reader with the editable example and retains both entry actions', () => {
-  assert.ok(main.includes('${heroDocumentReader(state.language)}</div>${heroDocumentDemo(state.language)}'));
+  assert.match(main, /<div class="hero-demo-card">\$\{heroDocumentReader\(state\.language\)\}<div class="hero-demo-link"/);
+  assert.match(main, /\$\{heroDocumentDemo\(state\.language\)\}<\/div><\/div>/);
   assert.ok(main.includes('href="#documents-mount" data-open=".workspace"'));
   assert.ok(main.includes('href="#research-explorer" data-open=".resources"'));
 });
