@@ -1,3 +1,4 @@
+import {setCurrentAccountId} from './research-account.js';
 import {onAuthChange,signIn,signOut} from './auth.js';
 import {signInFeedback,signInFailureMessage} from './auth-feedback.js';
 import {authHostNotice} from './auth-host.js';
@@ -520,7 +521,10 @@ onAuthChange(user=>{
  const wasSignedIn=signedIn;
  signedIn=!!user;
  if(wasSignedIn&&user?.uid!==signedInUid)document.dispatchEvent(new Event('bursyar:identity'));
+ const researchScopeChanged=user?.uid!==signedInUid;
  signedInUid=user?.uid;
+ setCurrentAccountId(signedInUid);
+ if(researchScopeChanged)document.dispatchEvent(new Event('bursyar:research-scope'));
  renderAccountControls();
  // Signing in must not throw away the work in progress: only send the user to
  // the dashboard from the landing page, not from a section they are using.

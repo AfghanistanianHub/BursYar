@@ -1,3 +1,4 @@
+import {getCurrentAccountId} from './research-account.js';
 import {checkedPrograms,programWindow,verifiedProgramCopy} from './verified-programs.js';
 import {researchScholarships,researchCountries,filterResearch,researchLabel,researchDeadlineState,researchDeadlineOn,researchCheckedOn,researchCheckedBy,researchFreshness,researchApplicantEligibility,researchSourceUrl,loadResearchSaved,saveResearchIds,exportResearchSaved} from './research-catalog.js';
 import {researchCopy} from './research-copy.js';
@@ -8,11 +9,31 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;
 const state={q:'',country:'all',degree:'all',funding:'all',noFee:false,noIelts:false,hidePast:false,savedOnly:false};
 let saved=null;
 let storageFailed=false;
-const storage=()=>{try{return globalThis.localStorage;}catch{return null;}};
-export function getSavedResearchIds(){return [...(saved??loadResearchSaved(storage()))];}
+let savedAccountId;
+function storage(){
+ try{
+  const local=globalThis.localStorage;
+  const uid=getCurrentAccountId();
+  if(!uid)return local;
+  const scopedKey=key=>key+':account:'+encodeURIComponent(uid);
+  return {
+   getItem:key=>local.getItem(scopedKey(key)),
+   setItem:(key,value)=>local.setItem(scopedKey(key),value)
+  };
+ }catch{return null;}
+}
+function syncSavedScope(){
+ const uid=getCurrentAccountId();
+ if(saved!==null&&uid===savedAccountId)return;
+ savedAccountId=uid;
+ saved=loadResearchSaved(storage());
+ storageFailed=false;
+}
+export function getSavedResearchIds(){syncSavedScope();return [...saved];}
 // Clear the browser-local saved list from any view (the dashboard saved page)
 // and keep this module's copy in sync with storage.
 export function clearSavedResearch(){
+ syncSavedScope();
  saved=[];storageFailed=!saveResearchIds(storage(),saved);notifySaved();
  return {cleared:!storageFailed,saved:getSavedResearchIds()};
 }
@@ -20,7 +41,7 @@ const notifySaved=()=>document.dispatchEvent(new Event('bursyar:research-saved')
 export function mountResearchExplorer(root,language='en',prepareAnalysis) {
  if(!root)return;
  const lang=researchCopy[language]?language:'en';const t=researchCopy[lang],v=verifiedProgramCopy[lang];
- if(saved===null)saved=loadResearchSaved(storage());
+ syncSavedScope();
  const number=new Intl.NumberFormat(lang);
  const countries=researchCountries();
  const semanticEnabled=import.meta.env?.VITE_BURSYAR_SEMANTIC_SEARCH==='1';
@@ -99,6 +120,7 @@ export function mountResearchExplorer(root,language='en',prepareAnalysis) {
   for(const key of ['country','degree','funding'])root.querySelector('#research-'+key).addEventListener('change',event=>{resetSemantic();state[key]=event.target.value;render('research-'+key);});
   for(const [id,key] of [['no-fee','noFee'],['no-ielts','noIelts'],['hide-past','hidePast'],['saved-only','savedOnly']])root.querySelector('#research-'+id).addEventListener('change',event=>{resetSemantic();state[key]=event.target.checked;render('research-'+id);});
   root.querySelectorAll('[data-research-save]').forEach(button=>button.addEventListener('click',()=>{
+   syncSavedScope();
    const id=button.dataset.researchSave;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
    storageFailed=!saveResearchIds(storage(),saved);render();notifySaved();
    (root.querySelector(`[data-research-save="${id}"]`)??root.querySelector('#research-saved-only')).focus();
@@ -125,5 +147,13 @@ export function mountResearchExplorer(root,language='en',prepareAnalysis) {
   if(focusId){const input=root.querySelector('#'+focusId);input?.focus({preventScroll:true});if(selection!==null&&typeof input?.setSelectionRange==='function')input.setSelectionRange(selection,selection);}
  }
  render();
- return resetSemantic;
+ function refreshSavedScope(){
+  syncSavedScope();
+  render();
+ }
+ document.addEventListener('bursyar:research-scope',refreshSavedScope);
+ return ()=>{
+  document.removeEventListener('bursyar:research-scope',refreshSavedScope);
+  resetSemantic();
+ };
 }
