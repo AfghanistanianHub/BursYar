@@ -1,13 +1,14 @@
 import {getInferenceToken} from './auth.js';
+import {mountSignInAction} from './sign-in-action.js';
 import {validProfileValue} from '../engine/profile-schema.js';
 
 // These are user declarations, never issuer-verified scores or accepted tests.
 // This form edits only GPA and languageTest; existing profile fields remain intact.
 // fa/ps strings are UNREVIEWED pending fluent human review (see docs/TRANSLATION-REVIEW.json).
 export const academicEvidenceCopy={
- en:{title:'Academic scores (optional)',note:'Enter scores only as stated on your records. Nothing here proves issuer authenticity, scholarship eligibility or acceptance of a test.',gpa:'GPA',scale:'Official GPA scale',test:'Language test',none:'Not provided',overall:'Overall',reading:'Reading',listening:'Listening',speaking:'Speaking',writing:'Writing',consent:'I approve storing these scores privately as unverified declarations.',save:'Save score declarations',load:'Reload saved scores',remove:'Clear these score declarations',saved:'Score declarations saved; not issuer verified.',error:'Could not save or load scores.',locked:'Issuer-verified scores cannot be edited here.',working:'Working…'},
- fa:{title:'نمره‌های تحصیلی (اختیاری)',note:'نمره‌ها را فقط مطابق مدارک خود وارد کنید. این اطلاعات تأیید صادرکننده، واجد شرایط بودن یا پذیرش آزمون را اثبات نمی‌کند.',gpa:'معدل (GPA)',scale:'مقیاس رسمی معدل',test:'آزمون زبان',none:'ارائه نشده',overall:'نمره مجموع',reading:'خواندن',listening:'شنیدن',speaking:'صحبت کردن',writing:'نوشتن',consent:'ذخیره خصوصی این نمره‌ها را به‌عنوان اظهارات تأییدنشده می‌پذیرم.',save:'ذخیره نمره‌های اظهارشده',load:'بارگذاری نمره‌های ذخیره‌شده',remove:'پاک کردن نمره‌های اظهارشده',saved:'نمره‌ها ذخیره شدند؛ تأیید صادرکننده نیستند.',error:'ذخیره یا بارگذاری نمره‌ها ممکن نشد.',locked:'نمره‌های تأییدشدهٔ صادرکننده در اینجا قابل ویرایش نیستند.',working:'در حال انجام…'},
- ps:{title:'تحصیلي نمرې (اختیاري)',note:'یوازې د خپلو اسنادو مطابق نمرې ولیکئ. دا د صادرونکي تایید، د بورس وړتوب یا د ازموینې منل نه ثابتوي.',gpa:'اوسط نمره (GPA)',scale:'د اوسط رسمي مقیاس',test:'د ژبې ازموینه',none:'نه ده ورکړل شوې',overall:'ټولیزې نمرې',reading:'لوستل',listening:'اورېدل',speaking:'خبرې کول',writing:'لیکل',consent:'زه د دې نه تایید شویو نمراتو شخصي ساتنې ته رضایت ورکوم.',save:'د نمراتو ثبتول',load:'ساتل شوې نمرې راوړل',remove:'ثبت شوې نمرې پاکول',saved:'نمرې وساتل شوې؛ د صادرونکي تایید نه دی.',error:'د نمراتو ساتل یا راوړل ناکام شول.',locked:'د صادرونکي تایید شوې نمرې دلته نه شي بدلېدای.',working:'کار روان دی…'}
+ en:{title:'Academic scores (optional)',note:'Enter scores only as stated on your records. Nothing here proves issuer authenticity, scholarship eligibility or acceptance of a test.',gpa:'GPA',scale:'Official GPA scale',test:'Language test',none:'Not provided',overall:'Overall',reading:'Reading',listening:'Listening',speaking:'Speaking',writing:'Writing',consent:'I approve storing these scores privately as unverified declarations.',save:'Save score declarations',load:'Reload saved scores',remove:'Clear these score declarations',saved:'Score declarations saved; not issuer verified.',loaded:'Saved score declarations loaded; not issuer verified.',cleared:'Score declarations cleared.',clearConfirm:'Click again to clear these score declarations',error:'Could not save or load scores.',locked:'Issuer-verified scores cannot be edited here.',working:'Working…'},
+ fa:{title:'نمره‌های تحصیلی (اختیاری)',note:'نمره‌ها را فقط مطابق مدارک خود وارد کنید. این اطلاعات تأیید صادرکننده، واجد شرایط بودن یا پذیرش آزمون را اثبات نمی‌کند.',gpa:'معدل (GPA)',scale:'مقیاس رسمی معدل',test:'آزمون زبان',none:'ارائه نشده',overall:'نمرهٔ کل',reading:'خواندن',listening:'شنیدن',speaking:'صحبت کردن',writing:'نوشتن',consent:'ذخیره خصوصی این نمره‌ها را به‌عنوان اظهارات تأییدنشده می‌پذیرم.',save:'ذخیره نمره‌های اظهارشده',load:'بارگذاری نمره‌های ذخیره‌شده',remove:'پاک کردن نمره‌های اظهارشده',saved:'نمره‌ها ذخیره شدند؛ تأیید صادرکننده نیستند.',loaded:'نمره‌های ذخیره‌شده بارگذاری شدند؛ تأیید صادرکننده نیستند.',cleared:'نمره‌های اظهارشده پاک شدند.',clearConfirm:'برای پاک کردن این نمره‌ها دوباره کلیک کنید',error:'ذخیره یا بارگذاری نمره‌ها ممکن نشد.',locked:'نمره‌های تأییدشدهٔ صادرکننده در اینجا قابل ویرایش نیستند.',working:'در حال انجام…'},
+ ps:{title:'تحصیلي نمرې (اختیاري)',note:'یوازې د خپلو اسنادو مطابق نمرې ولیکئ. دا د صادرونکي تایید، د بورس وړتوب یا د ازموینې منل نه ثابتوي.',gpa:'اوسط نمره (GPA)',scale:'د اوسط رسمي مقیاس',test:'د ژبې ازموینه',none:'نه ده ورکړل شوې',overall:'ټولیزې نمرې',reading:'لوستل',listening:'اورېدل',speaking:'خبرې کول',writing:'لیکل',consent:'زه د دې نه تایید شویو نمراتو شخصي ساتنې ته رضایت ورکوم.',save:'د نمراتو ثبتول',load:'ساتل شوې نمرې راوړل',remove:'ثبت شوې نمرې پاکول',saved:'نمرې وساتل شوې؛ د صادرونکي تایید نه دی.',loaded:'ساتل شوې نمرې راوړل شوې؛ د صادرونکي تایید نه دي.',cleared:'ثبت شوې نمرې پاکې شوې.',clearConfirm:'د دې نمراتو د پاکولو لپاره بیا کلیک وکړئ',error:'د نمراتو ساتل یا راوړل ناکام شول.',locked:'د صادرونکي تایید شوې نمرې دلته نه شي بدلېدای.',working:'کار روان دی…'}
 };
 const sections=['listening','reading','speaking','writing'];
 let profile={},epoch=0,notice='';
@@ -39,6 +40,7 @@ export function mountAcademicEvidence(root,language='en'){
  const save=create('button',form,t.save);save.type='submit';
  const reload=create('button',section,t.load);reload.type='button';
  const clear=create('button',section,t.remove);clear.type='button';
+ const lockNote=create('p',section,t.locked);lockNote.className='status';lockNote.hidden=true;
  const status=create('p',section,notice);status.setAttribute('role','status');
  const locked=key=>profile[key]?.origin==='issuer_verified';
  const refresh=()=>{
@@ -51,6 +53,7 @@ export function mountAcademicEvidence(root,language='en'){
   gpa.disabled=scale.disabled=locked('gpa');
   test.disabled=overall.disabled=locked('languageTest');
   for(const key of sections)sectionInputs[key].disabled=locked('languageTest');
+  lockNote.hidden=!(locked('gpa')||locked('languageTest'));
   scores.hidden=!test.value;
   updateLimits();
  };
@@ -80,12 +83,29 @@ export function mountAcademicEvidence(root,language='en'){
   const data=await result.json();if(epoch!==ownEpoch)throw Error('Identity changed');
   profile=data;document.dispatchEvent(new CustomEvent('bursyar:profile',{detail:data}));refresh();
  }
- async function act(fn){
+ // api() dispatches 'bursyar:profile', whose listener remounts this section
+ // synchronously. Keep the notice at module level and write it to the live
+ // status node after the action so a save/load/clear is never silent.
+ async function act(fn,message='saved'){
   status.textContent=t.working;for(const button of [save,reload,clear])button.disabled=true;
-  try{await fn();status.textContent=t.saved;}catch{status.textContent=t.error;}finally{for(const button of [save,reload,clear])button.disabled=false;}
+  try{await fn();notice=t[message];}catch{notice=t.error;}
+  finally{
+   const live=root.querySelector('#academic-evidence [role=status]');if(live)live.textContent=notice;
+   for(const button of [save,reload,clear])button.disabled=false;
+  }
  }
  form.addEventListener('submit',e=>{e.preventDefault();act(async()=>{if(!consent.checked)throw Error('Consent required');const values=valuesForSave();if(!Object.keys(values).length)throw Error('No values');await api('PUT',values);});});
- reload.addEventListener('click',()=>act(()=>api('GET')));
- clear.addEventListener('click',()=>act(async()=>{if(!consent.checked||locked('gpa')||locked('languageTest'))throw Error('Unavailable');await api('PUT',{gpa:null,languageTest:null});}));
+ reload.addEventListener('click',()=>act(()=>api('GET'),'loaded'));
+ let clearConfirming=false,clearTimer;
+ clear.addEventListener('click',()=>{
+  if(!clearConfirming){clearConfirming=true;clear.textContent=t.clearConfirm;clearTimer=setTimeout(()=>{clearConfirming=false;clear.textContent=t.remove;},8000);return;}
+  clearTimeout(clearTimer);clearConfirming=false;clear.textContent=t.remove;
+  act(async()=>{if(locked('gpa')||locked('languageTest'))throw Error('Unavailable');await api('PUT',{gpa:null,languageTest:null});},'cleared');
+ });
  refresh();
+ getInferenceToken().then(()=>{},()=>{
+  if(epoch!==ownEpoch)return;
+  save.disabled=reload.disabled=clear.disabled=true;
+  section.insertBefore(mountSignInAction(language),form);
+ });
 }

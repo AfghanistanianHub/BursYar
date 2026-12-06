@@ -80,6 +80,16 @@ html[dir=rtl] .story-index-kicker{padding:14px 0 14px 18px}
  .story-index li{border-inline-start:0}
  .story-index li:nth-child(2){border-top:1px solid var(--sb-rule-soft)}
 }
+@media(max-width:700px){
+ .story-index{padding:0}
+ html[dir=rtl] .story-index{padding:0}
+ .story-index-inner{display:block}
+ .story-index-kicker{padding:12px 20px 4px}
+ html[dir=rtl] .story-index-kicker{padding:12px 20px 4px}
+}
+@media(min-width:391px) and (max-width:700px){
+ .story-index ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(prefers-reduced-motion:reduce){
  .story-index a,.guided-option,.story-flow>li,.story-flow>li::after{transition:none;animation:none}
  .story-index a:hover{background:transparent}

@@ -15,7 +15,7 @@
   --shadow-sm:none; --shadow-md:none;
   --topbar-bg:#FEFDFB;
   --font-en:"Inter",system-ui,sans-serif;
-  --editorial-serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --editorial-serif:Georgia,"Times New Roman",serif;
 }
 html {background:var(--bg);scroll-behavior:smooth}
 body {background:var(--bg);color:var(--ink);font-size:14px;letter-spacing:-.005em}
@@ -56,7 +56,7 @@ body {background:var(--bg);color:var(--ink);font-size:14px;letter-spacing:-.005e
  repeating-linear-gradient(90deg,transparent 0,transparent 43px,#D8D0C866 44px);
  mask-image:linear-gradient(135deg,transparent,black 55%,transparent);
 }
-.hero-visual::after {content:"BURS YAR / EVIDENCE FIRST";position:absolute;inset-block-end:18px;inset-inline-end:25px;font:10px var(--font-en);letter-spacing:.18em;color:var(--faint)}
+.hero-visual::after {content:"BursYar / Evidence first";position:absolute;inset-block-end:18px;inset-inline-end:25px;font:10px var(--font-en);letter-spacing:.18em;color:var(--faint)}
 .evidence-preview {position:relative;z-index:1;border:1px solid var(--line);border-radius:2px;background:rgba(255,253,251,.96);box-shadow:none;max-width:510px;width:100%;padding:clamp(20px,3vw,38px)}
 .evidence-preview .chain li {border-color:var(--line-soft)}
 .how-it-works {max-width:none;padding:clamp(32px,4vw,56px) clamp(18px,4vw,56px);border-bottom:1px solid var(--line);background:var(--bg)}
@@ -65,7 +65,7 @@ body {background:var(--bg);color:var(--ink);font-size:14px;letter-spacing:-.005e
 .how-it-works li {border-inline-end:1px solid var(--line);background:transparent;border-radius:0;box-shadow:none}
 .how-it-works li:hover {background:var(--surface-2)}
 .how-it-works li a {border:0}
-.step-num {color:var(--brand);font-family:var(--editorial-serif);font-size:28px;font-weight:300}
+.step-num {color:#fff;font-family:var(--editorial-serif);font-size:15px;font-weight:400}
 .site :where(h2,h3) {letter-spacing:-.025em}
 .section-top h2,.about h2,#next-steps>h2,.assistant>h2 {font-family:var(--editorial-serif);font-weight:400;letter-spacing:-.035em}
 .site :where(.workspace,.resources,.assistant,#next-steps,.section,.scholarship,.detail) {border-color:var(--line);box-shadow:none}

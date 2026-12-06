@@ -250,7 +250,7 @@ fieldset label{display:block; margin-block:6px}
 .detail-button{background:none; border:0; box-shadow:none; color:var(--brand); font-weight:800; padding:8px 4px}
 .detail{padding:14px 16px; margin-top:12px; position:relative}
 .detail button#close-detail{position:absolute; top:6px; inset-inline-end:6px; border:0; box-shadow:none;
- background:transparent; font-size:22px; line-height:1; padding:8px 12px}
+ background:transparent; font-size:22px; line-height:1; padding:8px 12px; min-width:44px}
 .about p{max-width:65ch}
 /* ---- Footer ---- */
 footer{margin-top:24px; border-top:1px solid var(--line); padding-block:16px;
@@ -297,6 +297,7 @@ footer span:last-child{max-width:70ch}
 #barrier-guidance p[data-status=unknown]::before{background:var(--warn)}
 .workspace [role=status]{display:block; background:var(--brand-ghost); border:1px solid var(--line);
  border-radius:var(--r-sm); padding:8px 12px; margin-top:10px}
+.workspace [role=status]:empty{display:none}
 #profile .status{font-weight:800}
 .empty-note{background:var(--surface-2); border:1px dashed #9db3a4; border-radius:var(--r-md);
  padding:12px 14px; color:var(--muted); margin-top:8px}

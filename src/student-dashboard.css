@@ -114,6 +114,14 @@
   line-height: 1.3;
   margin: 0 0 18px;
 }
+/* The heading receives programmatic focus after navigation; show it as a
+ * heading, not as a text input with a full-width focus ring. */
+#student-dashboard #dashboard-title:focus { outline: none; }
+#student-dashboard #dashboard-title:focus-visible {
+  outline: 2px solid var(--dashboard-navy);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
 
 .dashboard-next {
   display: grid;
@@ -194,13 +202,13 @@
   .dashboard-brand { gap: 8px; font-size: 1.125rem; }
   .dashboard-brand svg { inline-size: 24px; }
   .dashboard-header-actions { gap: 4px; }
-  .dashboard-main { padding-block-end: calc(84px + env(safe-area-inset-bottom)); }
+  .dashboard-main { padding-block-end: calc(116px + env(safe-area-inset-bottom)); }
   .dashboard-nav {
     position: fixed;
     z-index: 10;
     inset: auto 0 0;
     display: grid;
-    grid-template-columns: repeat(4,minmax(0,1fr));
+    grid-template-columns: repeat(3,minmax(0,1fr));
     gap: 2px;
     padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
     background: var(--dashboard-paper);
@@ -219,7 +227,7 @@
 /* Credential verification + privacy controls (Mission 41) */
 .verification-center .verification-request,
 .verification-center .verification-list { margin-top: 1.75rem; display: grid; gap: .6rem; }
-.verification-center h3 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 1.15rem; margin: 0; }
+.verification-center h3 { font-family: Georgia, serif; font-weight: 400; font-size: 1.15rem; margin: 0; }
 .verification-center label { display: grid; gap: .35rem; font-size: .9rem; }
 .verification-center select,
 .verification-center input[type="text"] { max-width: 32rem; padding: .55rem .6rem; border: 1px solid #d8d0c8; border-radius: 4px; background: #fefdfb; color: #1a1a1a; font: inherit; }
@@ -243,7 +251,7 @@
 .verification-legend { font-size: .85rem; margin-top: .75rem; }
 .verification-center [role="status"] { min-height: 1.2rem; font-size: .85rem; }
 .dashboard-privacy { display: grid; gap: .75rem; max-width: 44rem; }
-.dashboard-privacy h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; margin: 0; }
+.dashboard-privacy h2 { font-family: Georgia, serif; font-weight: 400; margin: 0; }
 .privacy-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .dashboard-privacy .dashboard-action { border: 1px solid #1a1a1a; background: #1a1a1a; color: #fefdfb; padding: .6rem 1rem; border-radius: 3px; font: inherit; cursor: pointer; }
 .privacy-status { font-size: .85rem; min-height: 1.2rem; margin: 0; }

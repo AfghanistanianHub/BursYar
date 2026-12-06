@@ -7,10 +7,10 @@ export const signInActionCopy={
  fa:{action:'برای ادامه وارد شوید',busy:'در حال باز کردن ورود…',failed:'ورود ممکن نیست. تنظیمات حساب را بررسی و دوباره تلاش کنید.',note:'این بخش خصوصی و مربوط به حساب شماست. می‌توانید بدون ورود به مرور و ارزیابی ادامه دهید.'},
  ps:{action:'د دوام لپاره ننوځئ',busy:'ننوتل پرانیستل کېږي…',failed:'ننوتل ممکن نه دي. د حساب تنظیمات وګورئ او بیا هڅه وکړئ.',note:'دا برخه ستاسو حساب ته ځانګړې ده. پرته له ننوتلو هم کولای شئ وګورئ او ارزونه وکړئ.'}
 };
-export function mountSignInAction(language='en'){
+export function mountSignInAction(language='en',noteText){
  const t=signInActionCopy[language]??signInActionCopy.en;
  const wrap=document.createElement('div');wrap.className='sign-in-action';
- const note=document.createElement('p');note.textContent=t.note;
+ const note=document.createElement('p');note.textContent=noteText??t.note;
  const button=document.createElement('button');button.type='button';button.className='primary-link';button.textContent=t.action;
  const status=document.createElement('p');status.setAttribute('role','status');
  button.addEventListener('click',async()=>{

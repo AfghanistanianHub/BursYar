@@ -55,24 +55,24 @@ export function demoAssessment(flaggedClaimIds=[]){
 export const analysisWorkspaceCopy={
  en:{title:'Analysis workspace',intro:'Follow one scholarship from its official source to your next step. Select any requirement to trace its evidence.',synthetic:'SYNTHETIC DEMONSTRATION — fictional source, documents, and profile. No real data.',
   stages:['Source','Requirements','Evidence','Reasoning','Next steps'],
-  sourceTitle:'Official source',retrieved:'Retrieved for review',digest:'Source digest (SHA-256)',openSource:'Open source',
+  sourceTitle:'Official source',retrieved:'Retrieved for review',digest:'Source digest (SHA-256)',openSource:'Open source',syntheticSource:'Synthetic source — no live page exists.',
   reqTitle:'Requirements',reqHint:'Select a requirement to trace it across the workspace.',
   evTitle:'Your evidence',docTranscript:'Transcript excerpt',docIelts:'IELTS result',confirm:'Confirm',flag:'Flag',flagged:'Flagged — excluded from reasoning',confirmedNote:'Reviewed — counts toward reasoning',
   reasonTitle:'Eligibility reasoning',decided:'requirements decided',summary:{met:'Listed requirements met (not verified)',not_met:'One requirement is not met',unknown:'Cannot determine yet'},
   words:{met:'Met',not_met:'Not met',unknown:'Unknown'},
-  reasons:{degree_comparison:'Bachelor degree meets the stated minimum.',test_thresholds_met:'Overall 7.0 with every band at 6.5+ meets 6.5 / 6.0.',gpa_comparison:'GPA 3.2 is below the stated 3.5 minimum.',missing_exclusion_evidence:'No reviewed statement about continuing enrolment — unknown, not eligible.',exclusion_not_reported:'No continuing enrolment reported.',fallback:'Compared the stated rule against reviewed profile facts.'},
+  reasons:{degree_comparison:'Bachelor degree meets the stated minimum.',test_thresholds_met:'Overall 7.0 with every band at 6.5+ meets 6.5 / 6.0.',gpa_comparison:'GPA 3.2 is below the stated 3.5 minimum.',missing_exclusion_evidence:'No reviewed statement about continuing enrolment — unknown, so there is not enough evidence to decide.',exclusion_not_reported:'No continuing enrolment reported.',fallback:'Compared the stated rule against reviewed profile facts.'},
   factOrigin:{document_extracted:'document evidence',user_declared:'your declaration'},
-  nextTitle:'PathFinder — next steps',reset:'Reset demo',quotedIn:'Quoted in source'},
+  nextTitle:'PathFinder — next steps',reset:'Reset demo'},
  fa:{title:'فضای کاری تحلیل',intro:'یک بورسیه را از منبع رسمی تا گام بعدی دنبال کنید. هر شرط را انتخاب کنید تا شواهد آن مشخص شود.',synthetic:'نمایش فرضی — منبع، اسناد و پروفایل کاملاً ساختگی‌اند. دادهٔ واقعی نیست.',
   stages:['منبع','شرایط','شواهد','استدلال','گام‌های بعدی'],
-  sourceTitle:'منبع رسمی',retrieved:'بازیابی‌شده برای بررسی',digest:'اثر منبع (SHA-256)',openSource:'باز کردن منبع',
+  sourceTitle:'منبع رسمی',retrieved:'بازیابی‌شده برای بررسی',digest:'اثر منبع (SHA-256)',openSource:'باز کردن منبع',syntheticSource:'منبع ساختگی — صفحهٔ واقعی وجود ندارد.',
   reqTitle:'شرایط',reqHint:'یک شرط را انتخاب کنید تا مسیر آن در فضای کاری مشخص شود.',
   evTitle:'شواهد شما',docTranscript:'گزیدهٔ کارنامه',docIelts:'نتیجهٔ آیلتس',confirm:'تأیید',flag:'علامت‌گذاری',flagged:'علامت‌گذاری شد — از استدلال حذف شد',confirmedNote:'بررسی شد — در استدلال لحاظ می‌شود',
   reasonTitle:'استدلال واجد شرایط بودن',decided:'شرایط تعیین‌تکلیف‌شده',summary:{met:'شروط نمونه برآورده شده‌اند (تأیید نشده)',not_met:'یک شرط برآورده نشده است',unknown:'هنوز مشخص نیست'},
   words:{met:'برآورده شد',not_met:'برآورده نشد',unknown:'نامشخص'},
-  reasons:{degree_comparison:'مدرک لیسانس، حداقل اعلام‌شده را برآورده می‌کند.',test_thresholds_met:'نمرهٔ ۷ با همهٔ مهارت‌ها بالای ۶٫۵، حد ۶٫۵ / ۶ را برآورده می‌کند.',gpa_comparison:'معدل ۳٫۲ از حداقل ۳٫۵ کمتر است.',missing_exclusion_evidence:'اظهار بررسی‌شده‌ای دربارهٔ ادامهٔ تحصیل نیست — نامشخص است، نه واجد شرایط.',exclusion_not_reported:'ادامهٔ تحصیلی گزارش نشده است.',fallback:'شرط اعلام‌شده با حقایق بررسی‌شدهٔ پروفایل مقایسه شد.'},
+  reasons:{degree_comparison:'مدرک لیسانس، حداقل اعلام‌شده را برآورده می‌کند.',test_thresholds_met:'نمرهٔ ۷ با همهٔ مهارت‌ها بالای ۶٫۵، حد ۶٫۵ / ۶ را برآورده می‌کند.',gpa_comparison:'معدل ۳٫۲ از حداقل ۳٫۵ کمتر است.',missing_exclusion_evidence:'اظهار بررسی‌شده‌ای دربارهٔ ادامهٔ تحصیل نیست — وضعیت نامشخص است و شواهد کافی برای تصمیم وجود ندارد.',exclusion_not_reported:'ادامهٔ تحصیلی گزارش نشده است.',fallback:'شرط اعلام‌شده با حقایق بررسی‌شدهٔ پروفایل مقایسه شد.'},
   factOrigin:{document_extracted:'سند',user_declared:'اظهار شما'},
-  nextTitle:'راه‌یاب — گام‌های بعدی',reset:'شروع مجدد نمایش',quotedIn:'نقل‌شده در منبع'},
+  nextTitle:'راه‌یاب — گام‌های بعدی',reset:'شروع مجدد نمایش'},
  ps:{title:'د تحلیل کاري ځای',intro:'یو بورس له رسمي سرچینې تر بل ګام پورې تعقیب کړئ. هر شرط وټاکئ چې شواهد یې روښانه شي.',synthetic:'فرضي ننداره — سرچینه، اسناد او پروفایل ټول جوړ شوي دي. رښتیني معلومات نه دي.',
   stages:['سرچینه','شرایط','شواهد','استدلال','بل ګامونه'],
   sourceTitle:'رسمي سرچینه',retrieved:'د کتنې لپاره راوړل شوې',digest:'د سرچینې نښه (SHA-256)',openSource:'سرچینه پرانیزئ',
@@ -80,9 +80,9 @@ export const analysisWorkspaceCopy={
   evTitle:'ستاسې شواهد',docTranscript:'د نمرو لنډیز',docIelts:'د IELTS پایله',confirm:'تایید',flag:'په نښه کول',flagged:'په نښه شو — له استدلال وویستل شو',confirmedNote:'وکتل شو — په استدلال کې شمېرل کېږي',
   reasonTitle:'د وړتوب استدلال',decided:'ټاکل شوي شرایط',summary:{met:'د بېلګې شرطونه پوره دي (نه دي تایید شوي)',not_met:'یو شرط نه دی پوره شوی',unknown:'لا نه دي څرګند'},
   words:{met:'پوره شو',not_met:'پوره نه شو',unknown:'نامعلوم'},
-  reasons:{degree_comparison:'د لېسانس سند ټاکلی حد پوره کوي.',test_thresholds_met:'۷ نمره او ټول مهارتونه تر ۶٫۵ لوړ، د ۶٫۵ / ۶ حد پوره کوي.',gpa_comparison:'۳٫۲ معدل د ۳٫۵ تر حد ټیټ دی.',missing_exclusion_evidence:'د زده کړو د دوام په اړه هېڅ کتل شوی بیان نشته — نامعلوم، نه وړ.',exclusion_not_reported:'د زده کړو دوام نه دی راپور شوی.',fallback:'ټاکلی شرط له کتل شویو حقایقو سره پرتله شو.'},
+  reasons:{degree_comparison:'د لېسانس سند ټاکلی حد پوره کوي.',test_thresholds_met:'۷ نمره او ټول مهارتونه تر ۶٫۵ لوړ، د ۶٫۵ / ۶ حد پوره کوي.',gpa_comparison:'۳٫۲ معدل د ۳٫۵ تر حد ټیټ دی.',missing_exclusion_evidence:'د زده کړو د دوام په اړه هېڅ کتل شوی بیان نشته — نامعلوم دی او د پرېکړې لپاره کافي شواهد نشته.',exclusion_not_reported:'د زده کړو دوام نه دی راپور شوی.',fallback:'ټاکلی شرط له کتل شویو حقایقو سره پرتله شو.'},
   factOrigin:{document_extracted:'سند',user_declared:'ستاسې وینا'},
-  nextTitle:'لارموند — بل ګامونه',reset:'ننداره له سره پیل کړئ',quotedIn:'په سرچینه کې نقل شوی'}
+  nextTitle:'لارموند — بل ګامونه',reset:'ننداره له سره پیل کړئ'}
 };
 const REQ_NAMES={en:{degree:'Degree',english:'English test',gpa:'GPA',continuity:'Enrolment status'},fa:{degree:'مدرک',english:'آزمون زبان',gpa:'معدل',continuity:'وضعیت ثبت‌نام'},ps:{degree:'سند',english:'د ژبې ازموینه',gpa:'معدل',continuity:'د نوملیکنې حالت'}};
 
@@ -112,19 +112,27 @@ export function mountAnalysisWorkspace(root,language='en'){
  t.stages.forEach((label,i)=>{
   const li=el('li',null,'aw-node',spine);
   li.dataset.done=String(i===0||i<decided+1&&i>0?true:i===0);
-  el('span',String(i+1),'aw-node-num',li).setAttribute('aria-hidden','true');
+  el('span',new Intl.NumberFormat(language).format(i+1),'aw-node-num',li).setAttribute('aria-hidden','true');
   el('span',label,'aw-node-label',li);
  });
  const flow=el('div',null,'aw-flow',shell);
  flow.dataset.selected=state.selected;
- const rerender=()=>mountAnalysisWorkspace(root,language);
+ // A re-render replaces every control; return keyboard focus to the equivalent
+ // requirement button instead of dropping it on <body>.
+ const rerender=(focusRequirement=null)=>{
+  mountAnalysisWorkspace(root,language);
+  if(focusRequirement)root.querySelector(`.aw-req[data-req="${focusRequirement}"]`)?.focus({preventScroll:true});
+ };
  // Stage 1: source.
  const s1=el('article',null,'aw-stage',flow);s1.dataset.stage='source';
  el('h3',t.sourceTitle,'aw-stage-title',s1);
  const srcMeta=el('div',null,'aw-source-meta',s1);
  el('span','Meridian Future Scholars','aw-issuer',srcMeta).dir='auto';
- const link=el('a',t.openSource,'aw-source-link',srcMeta);
- link.href=SOURCE_URL;link.target='_blank';link.rel='noopener noreferrer';
+ // The fixture source is deliberately fictional; do not offer a dead link.
+ const liveSource=!SOURCE_URL.includes('example.org');
+ const link=el(liveSource?'a':'span',liveSource?t.openSource:t.syntheticSource,'aw-source-link',srcMeta);
+ if(liveSource){link.href=SOURCE_URL;link.target='_blank';link.rel='noopener noreferrer';}
+ else{link.title=t.syntheticSource;link.setAttribute('aria-disabled','true');}
  const prov=el('p',null,'aw-provenance',s1);
  prov.innerHTML='';
  el('span',`${t.retrieved} · `,null,prov);
@@ -136,10 +144,11 @@ export function mountAnalysisWorkspace(root,language='en'){
   if(rule){
    const m=el('mark',sentence,null,excerpt);m.dataset.req=rule.id;
    m.tabIndex=0;m.setAttribute('role','button');
-   const pick=()=>{state.selected=rule.id;rerender();};
+   const pick=()=>{state.selected=rule.id;rerender(rule.id);};
    m.addEventListener('click',pick);
    m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
-  }else el('span',sentence+' ',null,excerpt);
+  }else el('span',sentence,null,excerpt);
+  excerpt.append(' ');
  });
  // Stage 2: requirements.
  const s2=el('article',null,'aw-stage',flow);s2.dataset.stage='requirements';
@@ -152,7 +161,7 @@ export function mountAnalysisWorkspace(root,language='en'){
   b.setAttribute('aria-pressed',String(state.selected===r.requirementId));
   el('span',names[r.requirementId]??r.requirementId,'aw-req-name',b);
   el('span',t.words[r.status],'aw-chip',b);
-  b.addEventListener('click',()=>{state.selected=r.requirementId;rerender();});
+  b.addEventListener('click',()=>{state.selected=r.requirementId;rerender(r.requirementId);});
  }
  // Stage 3: evidence.
  const s3=el('article',null,'aw-stage',flow);s3.dataset.stage='evidence';
@@ -169,10 +178,10 @@ export function mountAnalysisWorkspace(root,language='en'){
    const row=el('div',null,'aw-claim-actions',line);
    const confirm=el('button',t.confirm,'aw-mini',row);
    confirm.setAttribute('aria-pressed',String(!flagged));
-   confirm.addEventListener('click',()=>{delete state.reviews[claim.id];rerender();});
+   confirm.addEventListener('click',()=>{delete state.reviews[claim.id];rerender(claim.field==='languageTest'?'english':claim.field);});
    const flag=el('button',t.flag,'aw-mini aw-flag',row);
    flag.setAttribute('aria-pressed',String(flagged));
-   flag.addEventListener('click',()=>{state.reviews[claim.id]='flagged';rerender();});
+   flag.addEventListener('click',()=>{state.reviews[claim.id]='flagged';rerender(claim.field==='languageTest'?'english':claim.field);});
    el('p',flagged?t.flagged:t.confirmedNote,'aw-claim-state',line);
   }
  }
@@ -214,7 +223,7 @@ export function mountAnalysisWorkspace(root,language='en'){
   if(b.evidence?.excerpt)el('blockquote',b.evidence.excerpt,'aw-next-quote',item).dir='auto';
  }
  const reset=el('button',t.reset,'aw-reset',shell);
- reset.addEventListener('click',()=>{state.selected='degree';state.reviews={};rerender();});
+ reset.addEventListener('click',()=>{state.selected='degree';state.reviews={};rerender('degree');});
  // Async source digest (real SHA-256 of the fixture text).
  if(!state.digest&&window.crypto?.subtle){
   crypto.subtle.digest('SHA-256',new TextEncoder().encode(SOURCE_TEXT)).then(buf=>{

@@ -52,7 +52,9 @@
  html[lang=en] #top>.hero .hero-copy .lead{max-width:57ch;margin-bottom:0}
  html[lang=en] #top>.hero .hero-actions{margin-top:1rem}
  html[lang=en] #top>.hero .hero-document-reader{grid-area:2/1;margin:0;max-width:34rem}
- html[lang=en] #top>.hero .document-demo-visual{grid-area:2/2;justify-content:flex-start;padding:0}
+ /* Keep the sample visual in the first row so the right column is not empty
+  * above it on desktop and tablet widths. */
+ html[lang=en] #top>.hero .document-demo-visual{grid-area:1/2;align-self:center;justify-content:flex-start;padding:0}
 }
 @media screen and (min-width:761px) and (max-width:950px){
  html[lang=en] #top>.hero .hero-copy h1{font-size:clamp(27px,3.3vw,32px);max-width:none}

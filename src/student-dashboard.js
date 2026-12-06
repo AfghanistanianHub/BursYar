@@ -39,6 +39,7 @@ export const isDashboardRoute = hash => Object.values(routes).includes(hash);
 export function mountStudentDashboard(root, {language, brand, languageLabel, skipLabel, getStatus}) {
  const t = dashboardCopy[language] ?? dashboardCopy.en;
  const site = root.previousElementSibling;
+ const siteTitle = document.title;
  const accountControls = site.querySelector('#account-controls');
  const originalAccount = accountControls.parentElement;
  const originalLanguage = site.querySelector('#language');
@@ -59,7 +60,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    </div>
   </header>
   <div class="dashboard-layout">
-   <nav class="dashboard-nav" aria-label="${t.home}">${navigation}</nav>
+   <nav class="dashboard-nav" aria-label="${t.navLabel ?? t.home}">${navigation}</nav>
    <main class="dashboard-main">
     <h1 id="dashboard-title" tabindex="-1"></h1>
     <div class="dashboard-panel"></div>
@@ -226,6 +227,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   site.hidden = !!view;
   panel.replaceChildren();
   if (!view) {
+   document.title = siteTitle;
    originalAccount.append(accountControls);
    if (wasOpen) {
     const target = document.getElementById(location.hash.slice(1)) ?? site.querySelector('#top');
@@ -239,6 +241,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   }
   account.append(accountControls);
   title.textContent = view === 'home' ? t.title : t[view];
+  // Every dashboard view is a separate location for history, bookmarks and
+  // screen-reader view changes, so the tab title must follow it.
+  document.title = `${title.textContent} · ${brand}`;
   for (const link of root.querySelectorAll('.dashboard-nav-link')) {
    if (link.hash === routes[view]) link.setAttribute('aria-current','page');
    else link.removeAttribute('aria-current');
@@ -255,7 +260,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   if (view === 'documents' && reviewRequested) openPendingDocument(panel.querySelector('#documents-mount'));
   reviewRequested = false;
  }
- root.addEventListener('click', event => {
+ // The root element survives every render, so replace its handler instead of
+ // adding another one each time the dashboard is mounted.
+ const onClick = event => {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest('a');
   if (!link) return;
@@ -266,7 +273,10 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    target.tabIndex = -1;
    target.focus();
   }
- });
+ };
+ root.__dashboardCleanup?.();
+ root.addEventListener('click', onClick);
+ root.__dashboardCleanup = () => root.removeEventListener('click', onClick);
  return {sync, update() {
   if (view === 'home') {
    const focused = panel.contains(document.activeElement) ? document.activeElement : null;

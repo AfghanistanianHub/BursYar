@@ -1,6 +1,6 @@
 const copy = {
   en: {
-    sample:'Interactive sample', title:'Master’s scholarship example', source:'Sample transcript', tool:'AI document reader · demo',
+    sample:'Interactive sample', title:'Master’s scholarship example', source:'Sample transcript', tool:'Sample document reader · demo',
     read:'Read sample', field:'Degree level', empty:'Select a degree', bachelor:'Bachelor’s', associate:'Associate', master:'Master’s',
     waiting:'Read the sample to fill this field.', ready:'Suggested from the transcript. Review or edit it.', edited:'Edited by you. The source is unchanged.',
     requirement:'Academic requirement', language:'Language requirement', unknown:'Unknown', met:'Met', notMet:'Not met',
