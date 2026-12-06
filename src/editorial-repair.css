@@ -68,11 +68,17 @@
  .site .header{padding-inline:16px;gap:8px}
  .site .header .editorial-nav{gap:10px;overflow-x:auto;scrollbar-width:thin;justify-content:space-between}
 }
-/* On tablets the wider English nav outgrows its track by a few pixels and
- * runs into the Account control. Tighten the link padding instead of making
- * the type smaller again. */
+/* The English nav is the widest language and outgrows its header track at both
+ * ends of the compact header: just above the 760px phone layout, and again
+ * just above 980px where the desktop gap and padding return. Tighten only the
+ * English nav's own spacing; Dari and Pashto fit with the defaults. The two
+ * ranges follow the base layout's own 980px breakpoint. */
 @media(min-width:761px) and (max-width:980px){
- .site .header .editorial-nav a{padding-inline:2px}
+ html[lang=en] .editorial-nav{gap:2px}
+ html[lang=en] .editorial-nav a{padding-inline:0}
+}
+@media(min-width:981px) and (max-width:1000px){
+ html[lang=en] .editorial-nav a{padding-inline:4px}
 }
 @media(max-width:390px){
  .site .header .editorial-nav{gap:6px}

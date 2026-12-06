@@ -125,10 +125,21 @@ try {
   await expect(page.locator('#requirements')).toBeHidden();
   await expect(page.locator('#analysis-consent')).toBeHidden();await expect(page.locator('#analyze-form button.primary-link:visible')).toHaveCount(1);
   await page.screenshot({path:`verification/artifacts/${language}-entry-${width}.png`,fullPage:true});
-  const zoomStyle=await page.addStyleTag({content:'html{font-size:200%}'});
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
+  // 200% text: an inline root size beats the :root{font-size:16px} rule, so it
+  // actually applies. An added html{font-size:200%} tag lost on specificity and
+  // silently left this check at 100%.
+  const textZoom=await page.evaluate(()=>{
+    document.documentElement.style.fontSize='200%';
+    const card=document.querySelector('.hero-demo-card');const bounds=card.getBoundingClientRect();
+    const select=card.querySelector('select').getBoundingClientRect();
+    return {rootFontSize:getComputedStyle(document.documentElement).fontSize,
+      documentOverflow:document.documentElement.scrollWidth>innerWidth+1,cardOverflow:card.scrollWidth>card.clientWidth+1,
+      clipped:[...card.querySelectorAll('*')].filter(el=>{const box=el.getBoundingClientRect();return box.width>0&&(box.right>bounds.right+1||box.left<bounds.left-1);}).map(el=>`${el.tagName}.${String(el.className)}`),
+      select:{width:select.width,height:select.height}};
+  });
+  expect({language,width,rootFontSize:textZoom.rootFontSize,documentOverflow:textZoom.documentOverflow,cardOverflow:textZoom.cardOverflow,clipped:textZoom.clipped,usableSelect:textZoom.select.width>=44&&textZoom.select.height>=44}).toEqual({language,width,rootFontSize:'32px',documentOverflow:false,cardOverflow:false,clipped:[],usableSelect:true});
   await page.screenshot({path:`verification/artifacts/${language}-text200-${width}.png`,fullPage:true});
-  await zoomStyle.evaluate(el=>el.remove());
+  await page.evaluate(()=>{document.documentElement.style.fontSize='';});
   if(width===1280){/* Simulate actual browser page zoom by halving the layout viewport, rather than CSS body zoom which does not update media queries. */ await page.setViewportSize({width:640,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);await page.screenshot({path:`verification/artifacts/${language}-layout200-1280.png`,fullPage:true});await page.setViewportSize({width,height:900});}
   await page.locator('#source-url').focus();await page.keyboard.press('Tab');await expect(page.locator('#fetch-source')).toBeFocused();
   await page.locator('#source-url').fill('https://university.example/blocked');await page.locator('#fetch-source').click();
@@ -297,5 +308,35 @@ try {
   await page.screenshot({path:`verification/artifacts/${language}-local-${width}.png`,fullPage:true});
   await context.close();
  }
- console.log(JSON.stringify({mode:report.mode,cases:report.cases.length,passed:true,liveMetaVerified:false,liveGoogleSignInVerified:false}));
+ // Tablet header boundaries: the English nav is the widest language and used to
+ // clip just above the 760px phone layout (761-793) and again just above the
+ // 980px tablet spacing (981-990). Check both edges and that the tighter rule
+ // stays scoped to English.
+ const boundary=await browser.newContext({viewport:{width:1000,height:900}});
+ const boundaryPage=await boundary.newPage();
+ await boundaryPage.route('**/src/auth.js',route=>route.fulfill({contentType:'text/javascript',body:'export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "boundary-test";}'}));
+ await boundaryPage.goto(baseUrl);await expect(boundaryPage.locator('.editorial-nav a')).toHaveCount(4);
+ for(const [language,tabletPadding] of [['en','0px'],['fa','4px'],['ps','4px']]){
+  await boundaryPage.locator('#language').selectOption(language);await expect(boundaryPage.locator('html')).toHaveAttribute('lang',language);
+  for(const width of [761,768,793,980,981,990,1000,1001]){
+   await boundaryPage.setViewportSize({width,height:900});
+   const headerFacts=await boundaryPage.evaluate(()=>{
+    const nav=document.querySelector('.editorial-nav');const navBox=nav.getBoundingClientRect();const header=document.querySelector('.site .header');
+    const siblings=[...nav.parentElement.children].filter(el=>el!==nav).map(el=>el.getBoundingClientRect());
+    return {clip:nav.scrollWidth-nav.clientWidth,
+     linkOutside:Math.max(0,...[...nav.querySelectorAll('a')].map(link=>{const box=link.getBoundingClientRect();return Math.max(box.right-navBox.right,navBox.left-box.left);})),
+     overlaps:siblings.some(box=>box.width>0&&navBox.left<box.right-1&&navBox.right>box.left+1),
+     headerClip:header.scrollWidth-header.clientWidth,
+     documentOverflow:document.documentElement.scrollWidth>innerWidth+1};
+   });
+   expect({language,width,navFits:headerFacts.clip<=1,linksInside:headerFacts.linkOutside<=1,noOverlap:!headerFacts.overlaps,headerFits:headerFacts.headerClip<=1,pageFits:!headerFacts.documentOverflow}).toEqual({language,width,navFits:true,linksInside:true,noOverlap:true,headerFits:true,pageFits:true});
+  }
+  for(const width of [800,990]){
+   await boundaryPage.setViewportSize({width,height:900});
+   const padding=await boundaryPage.evaluate(()=>getComputedStyle(document.querySelector('.editorial-nav a')).paddingInlineStart);
+   expect({language,width,padding}).toEqual({language,width,padding:width===990?(language==='en'?'4px':'6px'):tabletPadding});
+  }
+ }
+ await boundary.close();
+ console.log(JSON.stringify({mode:report.mode,cases:report.cases.length,tabletBoundaries:true,textZoom:true,passed:true,liveMetaVerified:false,liveGoogleSignInVerified:false}));
 }finally{writeFileSync('verification/artifacts/browser-report.json',JSON.stringify(report,null,2));await browser.close();await vite.close();await new Promise(resolve=>api.close(resolve));documents.close();rmSync(documentDir,{recursive:true,force:true});}

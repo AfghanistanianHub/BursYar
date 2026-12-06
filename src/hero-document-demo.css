@@ -12,7 +12,7 @@ html[lang=fa] .hero-demo-flow,html[lang=ps] .hero-demo-flow{font-family:var(--fo
 .hero-demo-link{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;color:#916223}
 .hero-demo-link span{inline-size:1px;block-size:10px;background:#d8d0c8}
 .hero-demo-link svg{display:block;inline-size:18px;block-size:18px}
-.document-demo{display:grid;gap:.7rem;width:100%;max-width:none;min-width:0;padding:.55rem 0 0;background:transparent;border:0;border-radius:0;color:#22354a;text-align:start}
+.document-demo{display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem;width:100%;max-width:none;min-width:0;padding:.55rem 0 0;background:transparent;border:0;border-radius:0;color:#22354a;text-align:start}
 .document-demo>div:first-child{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:start;gap:0 .55rem;min-block-size:24px}
 .document-demo>div:first-child::before{grid-column:1;grid-row:1/3;margin-block-start:2px}
 .document-demo>div:first-child>small,.document-demo>div:first-child>h2{grid-column:2}
@@ -20,12 +20,16 @@ html[lang=fa] .hero-demo-flow,html[lang=ps] .hero-demo-flow{font-family:var(--fo
 .document-demo h2{font-family:var(--editorial-serif);font-size:clamp(1.2rem,2vw,1.6rem);font-weight:400;line-height:1.2;letter-spacing:-.02em;color:#1e3a5f}
 html[lang=fa] .document-demo h2,html[lang=ps] .document-demo h2{font-family:var(--font-display-fa);font-weight:500;line-height:1.55;letter-spacing:0}
 .document-demo small,.hero-reader-source small{display:block;color:#505c67;font-size:.75rem}
-/* The control column sizes to the select's own text, so "Select a degree"
- * never truncates in the narrow two-column hero demo. */
-.document-demo-field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.25rem .65rem;font-size:.9rem}
-.document-demo-field small{grid-column:1/-1}
+/* The label and the select share one row, and the select keeps its own text
+ * width, so "Select a degree" never truncates. At 200% text neither fits the
+ * card side by side, so the select wraps onto its own full-width row instead
+ * of pushing the label into a one-character column. */
+.document-demo-field{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .65rem;font-size:.9rem}
+.document-demo-field label{flex:1 1 auto;min-width:0}
+.document-demo-field small{flex:1 1 100%}
 .document-demo select,.hero-reader-source button{min-height:44px;padding:.35rem .55rem;border:1px solid #8995a1;border-radius:6px;background:#fff;color:#1e3a5f;font:inherit;font-size:.83rem}
-.document-demo-result{display:flex;justify-content:space-between;align-items:center;gap:.25rem .75rem;border-top:1px solid #ded8ce;padding:.55rem 0 .3rem;font-size:.89rem}
+.document-demo select{min-width:0;max-width:100%}
+.document-demo-result{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem .75rem;border-top:1px solid #ded8ce;padding:.55rem 0 .3rem;font-size:.89rem}
 .document-demo-result [data-status]{border-radius:4px;padding:0 .4rem;background:#faf2df;color:#78500e}
 .document-demo-result [data-status="met"]{background:#ebf4ec;color:#176643}
 .document-demo-result [data-status="not_met"]{background:#f9ece9;color:#96342c}
