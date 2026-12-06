@@ -864,7 +864,7 @@ html[dir=rtl] .site .bx-landing-art svg{transform:scaleX(-1)}
 .site #eligibility-details :is(li,p,summary,blockquote),.site #analysis-result,
 .site #analysis-result :is(p,li,summary,blockquote) {white-space:normal;overflow-wrap:anywhere;min-inline-size:0}
 .site #analysis-workspace :is(.aw-reason,.aw-reason-text,.aw-used,.aw-reqs,.aw-stage) {white-space:normal;overflow-wrap:anywhere;min-inline-size:0}
-.site #analysis-workspace .aw-reason-text {flex:1 1 0%;word-break:normal}
+.site #analysis-workspace .aw-reason-text {flex:1 1 100%;word-break:normal}
 /* PathFinder: aligned route and readable outcome cards, retaining status text. */
 .site .pf-board {gap:clamp(20px,3vw,40px);min-inline-size:0}
 .site .pf-stages {min-inline-size:0;background:#F0F4F7;border:1px solid #D4DEE7;border-radius:14px;padding:clamp(16px,2vw,24px)}
