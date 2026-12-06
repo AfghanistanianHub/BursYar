@@ -464,3 +464,9 @@ menu and the existing destinations.
 - Google account chooser change `d422045a9124afc4b92bf3cca9bb6f08a5075401` passed web CI (run 47610711221) and reached the protected Preview. The user confirmed the earlier carryover was the same Google account, then switched to a different test account.
 - **PASS:** Gates Cambridge was saved and survived reload under the first account. In the same browser, the second account's Saved scholarships list was empty before and after reload. The signed-out list previously retained its separate legacy Chevening reference.
 - Private Documents & profile still displayed the approved-demo sign-in gate while the dashboard was signed in. Private persistence, populated application planning, and physical iPhone Safari remain unverified. **NO-GO**.
+
+### Private API availability check
+
+- The stable protected Preview served READY ledger commit `237233595b077a668843dc6c8aafab405cc1aff2`. The branch still rewrites private routes to `bursyar-api.onrender.com`.
+- From the existing Codespace, read-only unauthenticated `GET /api/me` requests with the Preview and production Origin headers each timed out after 65 seconds with zero response bytes. No origin or enrollment decision was observed. Around the check, production Render app logs reported “Quota storage unavailable.” No production settings were edited.
+- The existing Render release-review service still tracks its separate review branch and uses temporary storage. A current, isolated Preview backend is required to continue private-record acceptance independently of the production service. **NO-GO**.
