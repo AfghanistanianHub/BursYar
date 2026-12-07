@@ -63,12 +63,10 @@ try {
     const printFacts=await page.evaluate(()=>({
       skip:getComputedStyle(document.querySelector('.skip-link')).display,
       workflowOverflow:(()=>{const e=document.querySelector('.aw-flow');return e.scrollWidth>e.clientWidth+2;})(),
-      pathfinderStrip:!!document.querySelector('.editorial-pathfinder-image'),
       stageCount:document.querySelectorAll('.aw-stage').length
     }));
     expect(printFacts.skip).toBe('none');
     expect(printFacts.workflowOverflow).toBe(false);
-    expect(printFacts.pathfinderStrip).toBe(false);
     expect(printFacts.stageCount).toBe(5);
     await page.pdf({path:'verification/artifacts/editorial-print-en.pdf',format:'A4',printBackground:true});
     await page.emulateMedia({media:'screen'});
@@ -77,7 +75,7 @@ try {
   }
   // Editorial regression gate: all top-level landing sections must follow
   // the preceding section, not overlap the legacy sidebar grid.
-  await expect(page.locator('.editorial-opportunity')).toHaveCount(3);
+  expect(await page.locator('.editorial-opportunity').count()).toBeGreaterThanOrEqual(10);
   await expect(page.locator('.editorial-opportunity a').first()).toHaveAttribute('href',/^https:\/\//);
   await expect(page.locator('.editorial-opportunity a').first()).toHaveAttribute('rel','noopener noreferrer');
   await expect(page.locator('.editorial-nav a')).toHaveCount(4);
@@ -91,17 +89,19 @@ try {
   await expect(heroDemo.locator('[data-demo-result]')).toHaveAttribute('data-status','not_met');
   const editorialGeometry=await page.evaluate(()=>{
     const rect=selector=>{const b=document.querySelector(selector).getBoundingClientRect();return {top:b.top,bottom:b.bottom,left:b.left,right:b.right,width:b.width}};
-    const hero=rect('.hero'),pillars=rect('.editorial-pillars'),selected=rect('.editorial-selected'),how=rect('.how-it-works');
-    const nav=rect('.journey-more');
+    const hero=rect('.hero'),guided=rect('.guided-entry'),how=rect('.how-it-works');
+    const nav=rect('.journey-more'),assistant=rect('.assistant'),selected=rect('.editorial-selected'),panel=rect('.next-steps-panel');
     const network=document.querySelector('.document-demo');
-    return {hero,pillars,selected,how,nav,imageLoaded:!!network&&network.getBoundingClientRect().width>0};
+    return {hero,guided,how,nav,assistant,selected,panel,imageLoaded:!!network&&network.getBoundingClientRect().width>0};
   });
   expect(editorialGeometry.imageLoaded).toBe(true);
-  expect(editorialGeometry.pillars.top).toBeGreaterThanOrEqual(editorialGeometry.hero.bottom-2);
-  expect(editorialGeometry.selected.top).toBeGreaterThanOrEqual(editorialGeometry.pillars.bottom-2);
-  expect(editorialGeometry.how.top).toBeGreaterThanOrEqual(editorialGeometry.selected.bottom-2);
+  expect(editorialGeometry.guided.top).toBeGreaterThanOrEqual(editorialGeometry.hero.bottom-2);
+  expect(editorialGeometry.how.top).toBeGreaterThanOrEqual(editorialGeometry.guided.bottom-2);
   expect(editorialGeometry.nav.top).toBeGreaterThanOrEqual(editorialGeometry.how.bottom-2);
+  expect(editorialGeometry.assistant.top).toBeGreaterThanOrEqual(editorialGeometry.nav.bottom-2);
+  expect(editorialGeometry.selected.top).toBeGreaterThanOrEqual(editorialGeometry.assistant.bottom-2);
   expect(editorialGeometry.selected.width).toBeGreaterThan(width*0.8);
+  expect(editorialGeometry.panel.top).toBeGreaterThanOrEqual(editorialGeometry.selected.bottom-2);
 
   // Mission 04: secondary help is opt-in, but remains accessible.
   await expect(page.locator('.journey-more')).not.toHaveAttribute('open','');

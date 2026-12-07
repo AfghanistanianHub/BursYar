@@ -9,7 +9,6 @@
 #top > #workspace-overview{grid-column:1/-1;grid-row:auto;margin:28px clamp(18px,4vw,64px) 0}
 #top > #analysis-workspace{grid-column:1/-1;grid-row:auto;margin:28px clamp(18px,4vw,64px) 0}
 #top > :is(.assistant,#local-workflow-mount,#eligibility-mount,.workspace,#next-steps,.resources){grid-column:1/-1;grid-row:auto;margin:28px clamp(18px,4vw,64px) 0}
-#top > .editorial-pathfinder-image{margin-top:44px}
 #top > .editorial-study-band{margin-top:0}
 #top > .how-it-works{margin-top:0}
 #top > #journey-nav-mount{margin-top:28px}
@@ -26,15 +25,15 @@
 #top > .editorial-selected{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}
 #top > .about{margin:28px clamp(18px,4vw,64px) 0}
 .editorial-selected-heading{position:sticky;top:110px}
-.editorial-research-disclaimer{font-size:12px;color:#655F58;max-width:45ch;line-height:1.8;margin:24px 0 0}
+.editorial-research-disclaimer{font-size:13px;color:#655F58;max-width:45ch;line-height:1.8;margin:24px 0 0}
 .editorial-opportunities{border-top:1px solid var(--line);min-width:0}
 .editorial-opportunity{display:grid;grid-template-columns:35px minmax(0,1fr) 44px;gap:14px;align-items:start;padding:24px 0;border-bottom:1px solid var(--line)}
 .editorial-opportunity-num{font-family:var(--editorial-serif);font-size:14px;color:#5A5148}
 .editorial-opportunity-body{min-width:0}
-.editorial-opportunity-meta{font-size:10px;letter-spacing:.09em;color:#655F58;text-transform:uppercase;margin:0 0 8px}
+.editorial-opportunity-meta{font-size:11px;letter-spacing:.09em;color:#655F58;text-transform:uppercase;margin:0 0 8px}
 .editorial-opportunity h3{font-family:var(--editorial-serif);font-size:clamp(20px,1.7vw,25px);font-weight:400;line-height:1.25;letter-spacing:-.025em;margin:0 0 10px}
-.editorial-opportunity-provider{font-size:12px;line-height:1.5;color:#655F58;margin:0 0 10px}
-.editorial-opportunity-status{font-size:10px;font-weight:600;letter-spacing:.025em;color:#765C3B;border:1px solid #CBB99C;background:#F8F1E7;padding:4px 7px;display:inline-block;border-radius:2px}
+.editorial-opportunity-provider{font-size:13px;line-height:1.5;color:#655F58;margin:0 0 10px}
+.editorial-opportunity-status{font-size:11px;font-weight:600;letter-spacing:.025em;color:#765C3B;border:1px solid #CBB99C;background:#F8F1E7;padding:4px 7px;display:inline-block;border-radius:2px}
 .editorial-opportunity>a{display:flex;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;color:var(--brand);text-decoration:none;font-size:17px}
 .editorial-opportunity>a:hover,.editorial-opportunity>a:focus-visible{background:var(--brand);color:white}
 .editorial-browse-all{display:flex;align-items:center;justify-content:space-between;gap:15px;width:max-content;max-width:100%;border-bottom:1px solid var(--brand);text-decoration:none;color:var(--brand);font-size:12px;padding:15px 0}
@@ -112,40 +111,24 @@ html[lang=fa] #profile>h2,html[lang=ps] #profile>h2{font-family:var(--font-displ
 #documents .document-format{border-bottom:1px solid var(--line);padding:10px 0}
 #documents [aria-busy=true]{opacity:.8}
 html[lang=fa] #documents>h2,html[lang=ps] #documents>h2{font-family:var(--font-display-fa);font-weight:500;letter-spacing:0;line-height:1.55}
-/* PathFinder uses real navigation and existing next-actions event content */
-#top > .pathfinder-dashboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);border-block:1px solid var(--line);background:#FEFDFB;margin-top:42px}
-.pathfinder-intro{padding:clamp(24px,4.5vw,62px);min-width:0}
+/* Shared eyebrow, note and live-pane chrome reused by the next-steps panel;
+ * the PathFinder dashboard that first defined them has been removed. */
 .pathfinder-eyebrow{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#5B554F;margin:0 0 20px;font-weight:600}
-.pathfinder-intro h2{font-family:var(--editorial-serif);font-size:clamp(43px,5vw,76px);line-height:1.08;letter-spacing:-.05em;font-weight:400;margin:0 0 25px}
 .pathfinder-note{font-size:12px;color:#625E59;line-height:1.8;max-width:55ch;margin-bottom:24px}
-.pathfinder-timeline{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.pathfinder-timeline li{border-bottom:1px solid var(--line)}
-.pathfinder-timeline a{display:grid;grid-template-columns:52px minmax(0,1fr) 28px;gap:12px;align-items:center;padding:15px 0;color:var(--ink);text-decoration:none}
-.pathfinder-timeline a:hover{background:#F8F5F0}
-.pathfinder-index{border:1px solid var(--line);font:25px var(--editorial-serif);width:44px;height:44px;display:grid;place-items:center}
-.pathfinder-step-copy{display:grid;gap:4px}
-.pathfinder-step-copy strong{font:26px var(--editorial-serif);font-weight:400;letter-spacing:-.035em}
-.pathfinder-step-copy small{font-size:11px;color:#5B554F;line-height:1.6}
-.pathfinder-step-arrow{font-size:17px;color:var(--brand)}
 .pathfinder-live{border-inline-start:1px solid var(--line);padding:clamp(24px,4.5vw,62px);min-width:0;background:#FAF8F4}
 #top .pathfinder-live #next-steps{margin:0;padding:0;border:0;box-shadow:none;background:transparent}
 .pathfinder-live #next-steps>h2{font:clamp(25px,2.8vw,38px) var(--editorial-serif);letter-spacing:-.035em;font-weight:400;margin-block:0 24px}
 .pathfinder-live #next-actions{border-top:1px solid var(--line);padding-top:22px;min-height:150px}
 .pathfinder-live #next-actions :where(p,div){overflow-wrap:anywhere}
-html[lang=fa] .pathfinder-intro h2,html[lang=ps] .pathfinder-intro h2,html[lang=fa] .pathfinder-step-copy strong,html[lang=ps] .pathfinder-step-copy strong,html[lang=fa] .pathfinder-live h2,html[lang=ps] .pathfinder-live h2{font-family:var(--font-display-fa);font-weight:500;letter-spacing:0;line-height:1.6}
+html[lang=fa] .pathfinder-live h2,html[lang=ps] .pathfinder-live h2{font-family:var(--font-display-fa);font-weight:500;letter-spacing:0;line-height:1.6}
 @media(max-width:850px){
- #top > .pathfinder-dashboard{grid-template-columns:1fr}
  .pathfinder-live{border-inline-start:0;border-top:1px solid var(--line)}
- .pathfinder-intro,.pathfinder-live{padding:26px 22px}
 }
 @media(max-width:520px){
  .document-stage-list li{gap:6px;padding:10px 6px;flex-direction:column;align-items:flex-start;font-size:10px}
  .document-stage-list li>span:first-child{font-size:20px}
  #documents{padding:20px 14px}
  #documents > form{padding:16px 12px}
- .pathfinder-intro h2{font-size:44px}
- .pathfinder-timeline a{grid-template-columns:44px minmax(0,1fr) 22px}
- .pathfinder-step-copy strong{font-size:23px}
 }
 
 /* Editorial branding and primary entry to functional profile workflow */
@@ -178,3 +161,29 @@ html[lang=fa] .pathfinder-intro h2,html[lang=ps] .pathfinder-intro h2,html[lang=
  .site .header .header-start{padding:6px 6px;font-size:10px;min-height:44px}
 }
 @media(max-width:390px){.site .header .logo-mark{min-width:29px}.site .header .logo{gap:3px}.site .header .header-start{padding:6px 9px}}
+
+/* One journey spine: the live next-step panel replaces the five-step PathFinder
+ * timeline, so the page states the same route once, then acts on it. Reuses the
+ * existing .pathfinder-live pane and #next-steps event target. */
+#top>.next-steps-panel{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);border-block:1px solid var(--line);background:#FEFDFB;margin-top:42px}
+.next-steps-copy{padding:clamp(24px,4.5vw,62px);min-width:0;display:flex;flex-direction:column;justify-content:center}
+.next-steps-copy .pathfinder-eyebrow{margin-bottom:16px}
+.next-steps-copy h2{font-family:var(--editorial-serif);font-size:clamp(38px,4.4vw,64px);line-height:1.1;letter-spacing:-.05em;font-weight:400;margin:0 0 22px}
+.next-steps-copy .pathfinder-note{margin-bottom:0}
+#top>.next-steps-panel .pathfinder-live{display:flex;flex-direction:column;justify-content:center}
+.next-steps-panel .pathfinder-live #next-actions{min-height:0}
+.next-steps-panel .pathfinder-live #next-actions .empty-note{display:grid;gap:14px;justify-items:start;border:1px dashed #B5AFA7;background:#FEFDFB;padding:20px;font-size:13px;line-height:1.8;color:#5B554F;max-width:46ch;margin:0}
+.next-steps-panel .pathfinder-live #next-actions .empty-note a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;background:var(--brand);color:#fff;text-decoration:none;font-size:12px;font-weight:600;border-radius:2px}
+.next-steps-panel .pathfinder-live #next-actions .empty-note a:hover{background:var(--brand-dark)}
+.next-steps-panel .pathfinder-live #next-actions .empty-note a:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+html[lang=fa] .next-steps-copy h2,html[lang=ps] .next-steps-copy h2{font-family:var(--font-display-fa);font-weight:500;letter-spacing:0;line-height:1.55}
+@media(max-width:850px){
+ #top>.next-steps-panel{grid-template-columns:1fr}
+ .next-steps-copy,.next-steps-panel .pathfinder-live{padding:26px 22px}
+}
+
+/* A dated research lead states its date instead of a generic status. */
+.editorial-leads-note{font-size:12px;letter-spacing:.02em;color:#5B554F;margin:10px 0 0;font-variant-numeric:tabular-nums}
+.editorial-opportunity-status[data-state=urgent]{color:#7A2E1D;background:#FBEAE3;border-color:#D9A08C}
+.editorial-opportunity-status[data-state=soon]{color:#3F4A3A;background:#EEF2E9;border-color:#BFC9B3}
+.editorial-opportunity-status[data-state=past]{color:#5B554F;background:#F1EEE9;border-color:#CFC7BC}
