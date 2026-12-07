@@ -58,6 +58,23 @@ const verify=createFirebaseVerifier({projectId:env.FIREBASE_PROJECT_ID,webApiKey
 const buildCommit=resolveBuildCommit(env);
 const capabilities=describeCapabilities({build:{commit:buildCommit},providerConfigPresent:!!(env.BURSYAR_PROVIDER_CONFIG||env.BURSYAR_PROVIDER_JSON),providerEnabled:config.meta?.enabled===true,familyGrantsPresent:!!env.BURSYAR_FAMILY_GRANTS,metaAvailable:providers.meta?.available===true,spendingConfirmed:isSpendingConfirmed(env),spendingApproved:config.meta?.spendingApproved===true,policyRecordsConfigured:!!(env.BURSYAR_POLICY_RECORDS||env.BURSYAR_POLICY_RECORDS_JSON),documentsAvailable:!!documents,catalogAvailable:!!catalog});
 const server=createInferenceServer({documents,verifications,verify,projectId:env.FIREBASE_PROJECT_ID,quota:{reserve(){throw Error('Provider unavailable');}},providers,catalog,loadFamilyGrant,origin:env.BURSYAR_ORIGIN,canInfer:provider=>isSpendingConfirmed(env)&&config[provider]?.spendingApproved===true,policyContextForRequest,capabilities});
+// Limit operational diagnostics to the isolated review service and fixed routes.
+if(env.RENDER_EXTERNAL_URL==='https://bursyar-release-review.onrender.com'){
+ const observedPaths=new Set(['/health','/api/me','/api/profile','/api/documents','/api/plans']);
+ server.on('request',(req,res)=>{
+  const path=req.url?.split('?')[0];
+  if(!observedPaths.has(path))return;
+  res.once('finish',()=>{
+   console.info(JSON.stringify({
+    event:'review_private_request',
+    path,
+    status:res.statusCode,
+    bearer:typeof req.headers.authorization==='string'&&req.headers.authorization.startsWith('Bearer '),
+    origin:req.headers.origin===undefined?'absent':req.headers.origin===env.BURSYAR_ORIGIN?'expected':'other'
+   }));
+  });
+ });
+}
 server.listen(port,listenHost(env));
 console.log(formatCapabilities(capabilities));
 for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>{server.close(()=>{for(const quota of quotas)quota.close();verifications?.close();documents?.close();process.exit(0);});server.closeIdleConnections();});
