@@ -482,3 +482,9 @@ menu and the existing destinations.
 - Candidate `a10cbd7ec6224ad1f5b2491f467b4fe7e8261dde` permits same-origin credentials for API calls on the exact protected Preview hostname while preserving Firebase bearer authorization and the existing credential mode elsewhere. The release checker now selects unconditional production rewrites.
 - The scoped credential check and 23 targeted tests passed. Node tests passed 734 with 5 skips and the build passed. The aggregate `npm test` command separately failed the research catalog freshness gate on existing stale entries. Preview deployment `dpl_4Q9FJASGmjGkaKupUyk8fiC2ZqRh` reached READY.
 - The signed-in dashboard still could not load a private profile after the rebuilt Preview was reloaded. No successful private write or backend enrollment decision was observed. Private persistence, plan acceptance, and physical Safari remain open. **NO-GO**.
+
+### Review routing and Firebase account lookup diagnosis
+
+- Protected Preview `/health` now resolves to the isolated Render review API and returned healthy with review backend commit `c7ca1c7bd83caf3732e2b153913ac402be2c08b9`. Health matching now tolerates a query string added by the proxy.
+- Review-only redacted logs confirm private profile and document calls arrive with bearer authorization. The Firebase SDK signature check passes. Firebase Identity Toolkit `accounts:lookup` returns HTTP 400, which correctly fails closed as HTTP 401 before enrollment or storage access. The precise provider error code is not yet confirmed. The logs contain no tokens, account identifiers, or account bodies.
+- The focused auth and HTTP tests passed 30/30. The account-lookup tests passed 10/10 and Render deployed lookup diagnosis commit `d8ede318317b7d9e3ea84098e2d0de4ee5d9b0da` to review only. Private workflow acceptance and physical Safari remain pending. **NO-GO**.
