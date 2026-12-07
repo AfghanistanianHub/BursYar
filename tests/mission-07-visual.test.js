@@ -33,7 +33,22 @@ test('mission 07 gives the research explorer the shared empty state', () => {
 test('mission 07 keeps RTL-safe kickers and native disclosure markers', () => {
   assert.match(theme, /\[dir=rtl\] \.workspace-kicker\{letter-spacing:0\}/);
   assert.match(theme, /summary::marker\{color:var\(--brand\)\}/);
-  assert.match(theme, /scroll-margin-top:90px/);
+});
+
+test('workspace anchors clear the mobile and desktop headers', () => {
+  // Header clearance now comes from the single document-level scroll padding.
+  // A second per-element scroll margin stacked on top of it and doubled the gap.
+  const style = readFileSync(new URL('../src/style.css', import.meta.url), 'utf8');
+  assert.match(style, /html\{scroll-padding-top:112px\}/);
+  // The header now has exactly one owner, so its compact rules live with it.
+  const design = readFileSync(new URL('../src/design-system.css', import.meta.url), 'utf8');
+  const compactHeader = design.match(/@media\(max-width:899px\)\{[\s\S]*?\.site \.header\{[^}]*min-height:62px/);
+  const desktopOffset = style.match(/@media\(min-width:(\d+)px\)\{html\{scroll-padding-top:92px\}\}/);
+  assert.ok(compactHeader && desktopOffset, 'both header breakpoints must be defined');
+  // The desktop offset starts one pixel after the compact header ends.
+  assert.equal(Number(desktopOffset[1]), 901);
+  assert.match(design, /\.site \.header\{[^}]*min-height:70px/);
+  assert.doesNotMatch(theme, /scroll-margin-top/);
 });
 
 test('mission 07 keeps phone rules and honest busy affordance', () => {
@@ -42,5 +57,5 @@ test('mission 07 keeps phone rules and honest busy affordance', () => {
 });
 
 test('mission 07 matches the browser chrome to the paper background', () => {
-  assert.match(index, /<meta name="theme-color" content="#f5f7fb"\/>/);
+  assert.match(index, /<meta name="theme-color" content="#FEFDFB"\/>/);
 });

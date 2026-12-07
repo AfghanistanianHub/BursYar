@@ -1,5 +1,5 @@
 #top>.hero .document-demo-visual{min-width:0;min-height:0;max-height:none;overflow:visible;padding:clamp(12px,3vw,38px);background:transparent}
-.document-demo{display:grid;gap:.8rem;width:100%;max-width:510px;min-width:0;padding:clamp(.85rem,2vw,1.45rem);background:#fffefa;border:1px solid #ded8ce;border-radius:14px;color:#22354a;text-align:start}
+.document-demo{display:grid;gap:.8rem;width:100%;max-width:510px;min-width:0;padding:clamp(.85rem,1.6vw,1.25rem);background:#fffefa;border:1px solid #ded8ce;border-radius:14px;color:#22354a;text-align:start}
 .document-demo h2,.document-demo p{margin:0}
 .document-demo h2{font-size:clamp(1.15rem,2vw,1.65rem);color:#1e3a5f}
 .document-demo small,.hero-reader-source small{display:block;color:#505c67;font-size:.75rem}
@@ -18,6 +18,7 @@
 .hero-reader-heading svg{color:#916223;flex:none}
 .hero-reader-source{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.3rem .8rem;margin-block-start:.4rem;padding-block-start:.42rem;border-top:1px solid #e8e0d3}
 .hero-reader-source p{margin:0;font-size:.83rem;text-align:left;overflow-wrap:anywhere}
+.hero-reader-source p[lang=en]{font-family:var(--font-en)}
 .hero-reader-source mark{padding:0 .12rem;background:#f4e5b9;color:#1e3a5f}
 .hero-reader-source button{border-color:#b9c5d2;background:#edf3fa;font-weight:650;cursor:pointer}
 .hero-reader-source button:hover{background:#dce8f5}
@@ -34,28 +35,6 @@
  .document-demo{gap:.5rem;padding:.72rem}
  .hero-document-reader{margin-block-start:.6rem;padding:.45rem .55rem}
  .hero-reader-source p,.hero-reader-source button{font-size:.72rem}
-}
-
-@media screen and (min-width:761px){
- html[lang=en] #top>.hero{
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  grid-template-rows:auto auto;
-  align-content:center;
-  align-items:start;
-  column-gap:clamp(20px,4vw,64px);
-  row-gap:1rem;
-  padding:clamp(28px,4vw,58px) clamp(24px,4vw,70px);
- }
- html[lang=en] #top>.hero .hero-copy{display:contents}
- html[lang=en] #top>.hero .hero-intro{grid-area:1/1}
- html[lang=en] #top>.hero .hero-copy h1{max-width:20ch;font-size:clamp(36px,4vw,58px);line-height:1.08}
- html[lang=en] #top>.hero .hero-copy .lead{max-width:57ch;margin-bottom:0}
- html[lang=en] #top>.hero .hero-actions{margin-top:1rem}
- html[lang=en] #top>.hero .hero-document-reader{grid-area:2/1;margin:0;max-width:34rem}
- html[lang=en] #top>.hero .document-demo-visual{grid-area:2/2;justify-content:flex-start;padding:0}
-}
-@media screen and (min-width:761px) and (max-width:950px){
- html[lang=en] #top>.hero .hero-copy h1{font-size:clamp(27px,3.3vw,32px);max-width:none}
 }
 
 

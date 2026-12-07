@@ -1,6 +1,7 @@
 import {resolveFamilyScope} from './family.js';
 import {evaluateReviewedScholarship} from './deterministic.js';
 import {authorizeAnalysisContext} from './provider-policy.js';
+import {createPresidioGuard} from './presidio.js';
 import {createSourceFetcher,SourceFailure} from './source-fetch.js';
 import {auditScholarshipEvidence} from './source-provenance.js';
 import {metaReservationUnits} from './meta-request.js';
@@ -10,20 +11,34 @@ import {VerificationError} from './verification.js';
 import {createServer} from 'node:http';
 import {randomUUID} from 'node:crypto';
 import {MetaFailure} from './meta.js';
-import {authenticate} from './auth.js';
+import {authenticate,identify} from './auth.js';
 import {QuotaExceeded} from './quota.js';
 import {validateEvidenceRequest,normalizeEvidence,evidencePrompt,EvidenceFailure} from './evidence.js';
 const MAX_BODY=56*1024;
-function send(res,status,body){res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','content-security-policy':"default-src 'none'; frame-ancestors 'none'"});res.end(JSON.stringify(body));}
+function send(res,status,body,headers={}){res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','content-security-policy':"default-src 'none'; frame-ancestors 'none'",...headers});res.end(JSON.stringify(body));}
 async function readInput(req,validate=validateEvidenceRequest,maxBody=MAX_BODY){
  if(!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']??''))throw Object.assign(Error(),{status:415});
  let size=0;const chunks=[];
  for await(const chunk of req){size+=chunk.length;if(size>maxBody)throw Object.assign(Error(),{status:413});chunks.push(chunk);}
  try{return validate(JSON.parse(Buffer.concat(chunks).toString('utf8')));}catch{throw Object.assign(Error(),{status:400});}
 }
-export function createInferenceServer({verify,projectId,quota,infer,origin,maxConcurrent=2,canInfer=()=>true,providers=null,catalog=null,loadFamilyGrant=null,policyContextForRequest=async()=>{throw Error('Provider policy unavailable');},documents=null,verifications=null,sources=createSourceFetcher(),capabilities=null,diagnose=record=>console.error(JSON.stringify(record))}){
+export function createInferenceServer({verify,projectId,quota,infer,origin,maxConcurrent=2,canInfer=()=>true,providers=null,catalog=null,loadFamilyGrant=null,policyContextForRequest=async()=>{throw Error('Provider policy unavailable');},documents=null,verifications=null,sources=createSourceFetcher(),capabilities=null,privacyGuard=createPresidioGuard(),diagnose=record=>console.error(JSON.stringify(record))}){
  if(!verify || !projectId || !quota || (!infer&&!providers) || !origin || !Number.isSafeInteger(maxConcurrent) || maxConcurrent<1)throw Error('Missing gateway configuration');
- let active=0;
+ // Per-class capacity (BY-11): documents, verification, sources and local
+ // evaluation must not compete with each other or with model analysis. A short
+ // queue absorbs a burst instead of failing the third concurrent student.
+ const activeByClass=new Map();
+ const classLimit=key=>key==='analysis'?maxConcurrent:Math.max(2,Number(process.env.BURSyar_ROUTE_CONCURRENCY??4));
+ async function acquire(key,waitMs=2000){
+  const started=Date.now();
+  while((activeByClass.get(key)??0)>=classLimit(key)){
+   if(Date.now()-started>=waitMs)return false;
+   await new Promise(resolve=>setTimeout(resolve,40));
+  }
+  activeByClass.set(key,(activeByClass.get(key)??0)+1);
+  return true;
+ }
+ const release=key=>activeByClass.set(key,Math.max(0,(activeByClass.get(key)??1)-1));
  const server=createServer(async(req,res)=>{
   if(req.method==='GET' && req.url==='/health')return send(res,200,capabilities?{ok:true,capabilities}: {ok:true});
   let route=req.url;
@@ -32,21 +47,34 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
   const localRoute=['/api/evaluate','/api/scholarships','/api/export','/api/erase'].includes(route);
   const sourceRoute=!family&&req.method==='POST'&&['/api/source','/api/source/import'].includes(route);
   const importRoute=route==='/api/source/import';
-  const documentRoute=/^\/api\/(?:documents(?:\/[a-f0-9-]{36}(?:\/review)?)?|profile)$/.test(route??'');
+  const documentRoute=/^\/api\/(?:documents(?:\/[a-f0-9-]{36}(?:\/(?:review|map))?)?|profile)$/.test(route??'');
   // Credential verification: students may record a request; only a server-side
   // issuer decision (no HTTP route) can change a status to verified.
   const verificationProviderRoute=route==='/api/verifications/providers';
   const verificationRoute=/^\/api\/verifications(?:\/[a-f0-9-]{36})?$/.test(route??'');
-  if(!(req.method==='POST'&&req.url==='/api/analyze')&&!documentRoute&&!sourceRoute&&!localRoute&&!family&&!verificationRoute&&!verificationProviderRoute)return send(res,404,{error:'Not found'});
+  const accountRoute=route==='/api/me';
+  // Application plans are personal account state; unlike documents they have no
+  // guardian-scoped route, so a family request can never read or write them.
+  const planRoute=/^\/api\/plans(?:\/([a-zA-Z0-9_-]{1,80}))?$/.exec(route??'');
+  if(!(req.method==='POST'&&req.url==='/api/analyze')&&!documentRoute&&!sourceRoute&&!localRoute&&!family&&!verificationRoute&&!verificationProviderRoute&&!accountRoute&&!planRoute)return send(res,404,{error:'Not found'});
   if(req.headers.origin && req.headers.origin!==origin)return send(res,403,{error:'Origin denied'});
+  if(accountRoute){
+   // Capability probe. It reports enrolment so the client can explain the
+   // closed pilot before a form is filled; it never authorises a private route.
+   if(req.method!=='GET')return send(res,405,{error:'Method unavailable'});
+   try{
+    const identity=await identify(req.headers.authorization,verify,projectId);
+    return send(res,200,{authenticated:true,enrolled:identity.enrolled,enrollment:'closed_pilot',capabilities:{documents:identity.enrolled,profile:identity.enrolled,plans:identity.enrolled&&Boolean(documents),verifications:identity.enrolled&&Boolean(verifications),analysis:identity.enrolled}});
+   }catch{return send(res,401,{error:'Sign in required',code:'unauthorized'});}
+  }
   // No CORS headers; proxy same-origin /api to this service. No cookie authentication.
-  if(active>=maxConcurrent)return send(res,429,{error:'Busy; retry later'});
-  active++;
+  const routeClass=localRoute?'local':documentRoute?'documents':planRoute?'plans':verificationRoute||verificationProviderRoute?'verifications':sourceRoute?'sources':'analysis';
+  if(!(await acquire(routeClass)))return send(res,429,{error:'Busy; retry later'},{'retry-after':'2'});
   const pending=new AbortController();
   const disconnected=()=>{if(!res.writableEnded)pending.abort();};
   res.once('close',disconnected);
   try {
-   let uid;try{uid=await authenticate(req.headers.authorization,verify,projectId);}catch{return send(res,401,{error:'Sign in with an approved account'});}
+   let uid;try{uid=await authenticate(req.headers.authorization,verify,projectId);}catch(error){return send(res,error?.status===403?403:401,{error:'Sign in with an approved account',code:error?.code??'unauthorized'});}
    let storageOwner=uid;
    if(family){
     // Family routes have no generative endpoint, even for an adult guardian.
@@ -55,28 +83,67 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
     // A majority handoff durably revokes the old guardian-scoped data route.
     if(await documents?.isTransferred(storageOwner))return send(res,403,{error:'Family request unavailable'});
    }
+   if(family&&planRoute)return send(res,403,{error:'Family request unavailable'});
+   if(planRoute){
+    if(!documents)return send(res,503,{error:'Application plan storage unavailable'});
+    try{
+     const planId=planRoute[1];
+     if(req.method==='GET'&&!planId)return send(res,200,{plans:await documents.listPlans(storageOwner)});
+     // The expected version is the client's concurrency token. A mismatch is a
+     // conflict that names the committed version, never a silent overwrite.
+     if(req.method==='PUT'&&planId){
+      const result=await documents.putPlan(storageOwner,planId,await readInput(req,x=>x));
+      return send(res,result.ok?200:result.code==='limit'?429:409,result);
+     }
+     if(req.method==='DELETE'&&planId){
+      const result=await documents.deletePlan(storageOwner,planId,await readInput(req,x=>x));
+      return send(res,result.ok?200:409,result);
+     }
+     // A plan id only supports PUT and DELETE. GET of one plan is not part of
+     // the contract, so it must not be mistaken for a write.
+     return send(res,404,{error:'Not found'});
+    }catch(error){
+     const status=error instanceof DocumentError?error.status:[400,413,415].includes(error.status)?error.status:503;
+     try{diagnose({event:'plan_route_failed',requestId:randomUUID(),route,status,code:error?.code??error?.name??'unknown'});}catch{/* logging must not change the response */}
+     return send(res,status,{error:'Application plan storage unavailable'});
+    }
+   }
    if(localRoute){
     try{
      if(route==='/api/scholarships'&&req.method==='GET')return send(res,200,{scholarships:catalog?.list()??[],externalInference:false});
      if(!documents)return send(res,503,{error:'Local processing unavailable'});
      if(route==='/api/evaluate'&&req.method==='POST'){
-      const body=await readInput(req,x=>x);if(!catalog||typeof body?.scholarshipId!=='string')return send(res,422,{error:'Reviewed scholarship unavailable'});
-      return send(res,200,evaluateReviewedScholarship(catalog.get(body.scholarshipId),await documents.profile(storageOwner)));
+      const body=await readInput(req,x=>x);
+      // An unknown scholarship id is a client validation error (422), never a
+      // service fault: resolve it explicitly before the evaluator runs.
+      let scholarship=null;
+      if(catalog&&typeof body?.scholarshipId==='string'){try{scholarship=catalog.get(body.scholarshipId)??null;}catch{scholarship=null;}}
+      if(!scholarship)return send(res,422,{error:'Reviewed scholarship unavailable'});
+      return send(res,200,evaluateReviewedScholarship(scholarship,await documents.profile(storageOwner)));
      }
      if(route==='/api/export'&&req.method==='GET'){
       const data=await documents.export(storageOwner);
       // A student's export includes their verification requests and the issuer
       // decisions recorded for them, never an inferred authenticity claim.
+      // Plans live in the same owner snapshot, so the export is one read.
       return send(res,200,verifications?{...data,verificationRequests:verifications.list(storageOwner).requests}:data);
      }
      if(route==='/api/erase'&&req.method==='DELETE'){
-      await documents.eraseOwner(storageOwner);
-      // Account deletion also erases verification requests and their audit trail.
+      // Erase verification records first: if this step fails, retain the
+      // documents so the caller can safely retry without partial data loss.
+      // Both stores must complete before reporting success.
       verifications?.eraseOwner?.(storageOwner);
+      await documents.eraseOwner(storageOwner);
       return send(res,200,{deleted:true});
      }
      return send(res,405,{error:'Method unavailable'});
-    }catch{return send(res,422,{error:'Local processing unavailable'});}
+    }catch(error){
+     // Client-shape errors keep their own status; anything else is a retryable
+     // service fault. Bodies stay generic so no storage detail leaks.
+     const status=Number.isInteger(error?.status)?error.status:503;
+     try{diagnose({event:'local_route_failed',requestId:randomUUID(),route,status,code:error?.code??error?.name??'unknown'});}catch{/* logging must not change the response */}
+     return send(res,status,{error:'Local processing unavailable'});
+    }
    }
    if(verificationRoute||verificationProviderRoute){
     if(!verifications)return send(res,503,{error:'Verification workflow unavailable'});
@@ -87,6 +154,7 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
      }
      const id=route.split('/')[3];
      if(req.method==='GET'&&!id)return send(res,200,verifications.list(storageOwner));
+     if(req.method==='GET'&&id)return send(res,200,verifications.get(storageOwner,id));
      if(req.method==='POST'&&!id)return send(res,201,verifications.create(storageOwner,await readInput(req,x=>x)));
      if(req.method==='DELETE'&&id)return send(res,200,verifications.withdraw(storageOwner,id));
      return send(res,405,{error:'Method unavailable'});
@@ -108,6 +176,7 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
      if(req.method==='GET'&&id)return send(res,200,await documents.get(storageOwner,id));
      if(req.method==='DELETE'&&id)return send(res,200,await documents.delete(storageOwner,id));
      if(req.method==='POST'&&id&&route.endsWith('/review'))return send(res,200,await documents.review(storageOwner,id,(await readInput(req,x=>x))?.decisions));
+     if(req.method==='POST'&&id&&route.endsWith('/map'))return send(res,200,await documents.map(storageOwner,id,await readInput(req,x=>x)));
      return send(res,405,{error:'Method unavailable'});
     }catch(error){return send(res,error instanceof DocumentError?error.status:[400,413,415].includes(error.status)?error.status:503,{error:'Document request unavailable'});}
    }
@@ -128,6 +197,12 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
    if(adapter.provider!==(context.provider??'meta'))return send(res,403,{error:'Analysis unavailable for this request'});
    if(!canInfer(adapter.provider))return send(res,503,{error:'Analysis unavailable'});
    if(res.destroyed)return;
+   if(privacyGuard && adapter.provider!=='self_hosted'){
+    let blocked;
+    try{blocked=await privacyGuard(input.text,pending.signal);}catch{return send(res,503,{error:'Analysis unavailable'});}
+    if(res.destroyed)return;
+    if(blocked!==false)return send(res,422,{error:'Remove personal contact or identity details before analysis'});
+   }
    const messages=evidencePrompt(input);
    // UTF-8 bytes conservatively bound input tokens; fixed maximum output reservation.
    const units=typeof adapter.reservationUnits==='function'?adapter.reservationUnits(messages):metaReservationUnits(adapter.model,messages);
@@ -166,7 +241,7 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
     return send(res,known?error.status:502,{error:'Analysis unavailable'});
    }
   }catch(error){return send(res,[400,413,415].includes(error.status)?error.status:500,{error:'Invalid analysis request'});}
-  finally{active--;res.off('close',disconnected);}
+  finally{release(routeClass);res.off('close',disconnected);}
  });
  server.requestTimeout=15000;server.headersTimeout=10000;server.timeout=MAX_META_TIMEOUT_MS+10000;
  return server;

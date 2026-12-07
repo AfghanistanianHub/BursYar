@@ -27,10 +27,12 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test",
+    "test": "node --test && node scripts/check-research.mjs",
     "start:engine": "node engine/server.js",
     "test:emulator": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth,firestore \"node verification/emulator.mjs\"",
-    "test:browser": "node verification/browser.mjs",
+    "test:browser": "node verification/browser-parallel.mjs",
+    "test:browser:serial": "BROWSER_PARALLEL=1 node verification/browser-parallel.mjs",
+    "test:workspace": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth,firestore \"node verification/workspace-visual.mjs\"",
     "test:journey": "node verification/journey-audit.mjs",
     "test:ocr": "node verification/document-ocr-integration.mjs",
     "test:live": "node verification/live-demo.mjs",
@@ -41,6 +43,10 @@
     "check:mac": "node verification/macos-start.mjs check",
     "diagnose:mac": "node verification/macos-start.mjs diagnose",
     "test:evaluation": "node verification/evaluate.mjs",
+    "rehearsal:smoke": "node verification/rehearsal-smoke.mjs",
+    "release:check": "node scripts/release-check.mjs",
+    "check:research": "node scripts/check-research.mjs",
+    "research:recheck": "node scripts/research-recheck.mjs",
     "diagnose:meta-network": "node verification/meta-network.mjs",
     "diagnose:meta-size": "node verification/meta-request-size.mjs",
     "prepare:ocr": "node scripts/prepare-ocr-assets.mjs",
@@ -49,29 +55,41 @@
     "pretest": "node scripts/prepare-ocr-assets.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/newsreader": "^5.3.0",
     "@fontsource/inter": "^5.3.0",
     "@fontsource/noto-naskh-arabic": "^5.3.0",
     "@fontsource/vazirmatn": "^5.3.0",
+    "@huggingface/transformers": "4.3.2",
     "@tesseract.js-data/eng": "1.0.0",
     "@tesseract.js-data/fas": "1.0.0",
     "@tesseract.js-data/pus": "1.0.0",
+    "@xyflow/react": "13.0.3",
     "firebase": "^13.1.0",
     "firebase-admin": "^14.5.0",
     "ipaddr.js": "2.5.0",
+    "json-logic-js": "2.0.5",
+    "motion": "11.18.2",
     "parse5": "8.0.1",
     "pdfjs-dist": "4.10.38",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
     "tesseract.js": "5.1.1",
     "tesseract.js-core": "5.1.1",
     "vite": "^6.3.5"
   },
   "engines": {
-    "node": ">=24.12"
+    "node": ">=24.12 <25"
   },
   "overrides": {
     "@grpc/grpc-js": "^1.13.6",
+    "websocket-driver": "^0.8.3",
     "firebase-tools": {
       "@opentelemetry/core": "^2.8.0",
       "uuid": "^11.1.1"
+    },
+    "@google-cloud/firestore-api": {
+      "rimraf": "6.1.4",
+      "minimatch": "11.0.10"
     }
   },
   "devDependencies": {

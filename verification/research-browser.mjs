@@ -15,9 +15,9 @@ try {
   let paidRequests=0;
   await page.route('**/api/**',route=>{if(route.request().method()==='POST')paidRequests++;return route.fulfill({status:503,contentType:'application/json',body:'{}'});});
   await page.goto(url);
-  await page.locator('#workspace-overview a[href="#profile-mount"]').click();
+  await page.locator('.bx-hero a[href="#documents-mount"]').click();
   await expect(page.locator('.workspace')).toHaveAttribute('open','');
-  await page.locator('#workspace-overview a[href="#research-explorer"]').click();
+  await page.locator('.bx-hero a[href="#research-explorer-mount"]').click();
   await expect(page.locator('.resources')).toHaveAttribute('open','');
   await expect(page.locator('.verified-programs article')).toHaveCount(1);
   await expect(page.locator('.verified-programs')).toContainText('ETH Zurich');

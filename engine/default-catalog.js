@@ -1,12 +1,77 @@
 import {createHash} from 'node:crypto';
 import {OXFORD_CLARENDON} from './source-inventory.js';
-// Limited official-source excerpts rechecked 2026-10-29. This is not a full
+// Limited official-source excerpts rechecked 2026-11-29. This is not a full
 // scholarship specification: missing course deadlines/selection rules force an
 // unknown overall result even when both enumerated exclusions are satisfied.
 const deferred='Applicants who hold a deferred graduate offer are not eligible to be considered for this scholarship.';
 const continuing='Current students who will continue to study for the same degree at Oxford in the next year are not eligible for this scholarship.';
 const sourceText=deferred+'\n'+continuing;
-export const defaultCatalog=[{id:'oxford-clarendon-exclusions',sourceUrl:OXFORD_CLARENDON,sourceText,sourceDigest:createHash('sha256').update(sourceText).digest('hex'),coverageComplete:false,review:{status:'approved',sourceVerification:'official_source_reviewed',reviewer:'engineering_source_check_not_admissions',reviewedAt:'2026-10-29',expiresAt:'2026-11-29T00:00:00Z'},rules:[
+export const defaultCatalog=[{id:'oxford-clarendon-exclusions',title:'Clarendon Fund scholarships (Oxford, graduate)',sourceUrl:OXFORD_CLARENDON,sourceText,sourceDigest:createHash('sha256').update(sourceText).digest('hex'),coverageComplete:false,review:{status:'approved',sourceVerification:'official_source_reviewed',reviewer:'engineering_source_check_not_admissions',reviewedAt:'2026-11-29',expiresAt:'2026-12-30T00:00:00Z'},rules:[
  {id:'deferred',type:'boolean_exclusion',field:'deferredOffer',excludedValue:true,sourceExcerpt:deferred},
  {id:'continuing',type:'boolean_exclusion',field:'continuingSameDegree',excludedValue:true,sourceExcerpt:continuing}
 ]}];
+
+// The annual call and the admissions timetable agree on the same deadline.
+// Course-specific academic and language conditions still require review.
+const esopDeadline = 'The next application window is open Nov, 1 - Nov, 30 2026, 11.59h, MEZ for a start in the Master programme in HS27.';
+const esopExclusions = "If you are already enrolled in a Master's degree programme at ETH Zurich, or hold a Master degree, you are not eligible for ESOP.";
+const esopRank = 'top 10% of Bachelor’s degree programme';
+const esopProposal = 'upload a pre-proposal for your master thesis';
+const esopReferences = 'name two reference persons (professors)';
+const esopSourceText = [esopDeadline,esopExclusions,esopRank,esopProposal,esopReferences].join('\n');
+export const ethEsop2027 = {
+ id:'eth-zurich-esop-2027',
+ title:'ETH Zurich Excellence Scholarship & Opportunity Programme (Autumn 2027)',
+ sourceUrl:'https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html',
+ sourceText:esopSourceText,
+ sourceDigest:createHash('sha256').update(esopSourceText).digest('hex'),
+ coverageComplete:false,
+ review:{status:'approved',sourceVerification:'official_source_reviewed',reviewer:'engineering_source_check_not_admissions',reviewedAt:'2026-11-29',expiresAt:'2026-11-30T10:59:00Z'},
+ rules:[{id:'esop-submission-2027',type:'deadline',submissionProgrammeId:'eth-zurich-esop-2027',deadlinePrecision:'minute',deadline:'2026-11-30T10:59:00Z',sourceExcerpt:esopDeadline},
+  {id:'esop-existing-master',type:'prior_master_exclusion',sourceExcerpt:esopExclusions},
+  {id:'esop-cohort-rank',type:'manual_review',sourceExcerpt:esopRank},
+  {id:'esop-thesis-proposal',type:'manual_review',sourceExcerpt:esopProposal},
+  {id:'esop-conditional-references',type:'manual_review',sourceExcerpt:esopReferences}],
+};
+defaultCatalog.push(ethEsop2027);
+
+// Limited reviewed records. Unresolved requirements never imply an award decision.
+const ubcId = 'ubc-international-scholars-2027';
+const ubcDeadline = 'Deadline Dec 2 2026 12:00 PM (PST)';
+const ubcNomination = 'requesting a nomination from your institution';
+const ubcText = [ubcDeadline, ubcNomination].join('\n');
+const jameelText = 'The Jameel Education Foundation Cambridge Scholarship is available to PhD applicants from Afghanistan';
+const reviewUntil = expiresAt => ({status:'approved',sourceVerification:'official_source_reviewed',reviewer:'engineering_source_check_not_admissions',reviewedAt:'2026-11-29',expiresAt});
+export const reviewedExpansion = [
+ {
+  id:ubcId,title:'UBC International Scholars Program (2027 undergraduate entry)',
+  sourceUrl:'https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/',
+  sourceText:ubcText,sourceDigest:createHash('sha256').update(ubcText).digest('hex'),coverageComplete:false,
+  review:reviewUntil('2026-12-02T20:00:00Z'),
+  rules:[
+   {id:'ubc-award-receipt',type:'deadline',submissionProgrammeId:ubcId,deadlinePrecision:'minute',deadline:'2026-12-02T20:00:00Z',sourceExcerpt:ubcDeadline},
+   {id:'ubc-nomination',type:'manual_review',sourceExcerpt:ubcNomination}
+  ]
+ },
+ {
+  id:'cambridge-jameel-phd',title:'Jameel Education Foundation Cambridge Scholarship (PhD)',
+  sourceUrl:'https://www.cambridgetrust.org/scholarship/jameel-education-foundation-cambridge-scholarship/',
+  sourceText:jameelText,sourceDigest:createHash('sha256').update(jameelText).digest('hex'),coverageComplete:false,
+  review:reviewUntil('2026-12-13T00:00:00Z'),
+  rules:[{id:'jameel-phd-and-country',type:'manual_review',sourceExcerpt:jameelText}]
+ }
+];
+defaultCatalog.push(...reviewedExpansion);
+
+const oxfordAfghanWomenSource = 'https://www.ox.ac.uk/news/2026-10-12-new-scholarship-to-support-afghan-women-to-study-at-oxford';
+const oxfordAfghanWomenExcerpt = 'receive an offer of a place on an eligible master’s course';
+defaultCatalog.push({
+ id:'oxford-basij-rasikh-masters',
+ title:'Oxford Afghan women’s master’s scholarship',
+ sourceUrl:oxfordAfghanWomenSource,
+ sourceText:oxfordAfghanWomenExcerpt,
+ sourceDigest:createHash('sha256').update(oxfordAfghanWomenExcerpt).digest('hex'),
+ coverageComplete:false,
+ review:reviewUntil('2026-12-13T00:00:00Z'),
+ rules:[{id:'eligible-oxford-masters-offer',type:'manual_review',sourceExcerpt:oxfordAfghanWomenExcerpt}]
+});

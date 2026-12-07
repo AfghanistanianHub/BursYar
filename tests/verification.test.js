@@ -92,6 +92,61 @@ test('verification requests are consent-gated, owner-scoped, idempotent and pers
  }finally{reopened?.close();try{store.close();}catch{/* already closed */}rmSync(dir,{recursive:true,force:true});}
 });
 
+test('issuer decision is atomic with audit and verified state is terminal',()=>{
+ const {dir,docs,store}=workspace();
+ try{
+  const service=createVerificationService({store,documents:docs});
+  const doc=docs.upload('alice',{text:'Transcript',mime:'text/plain',consent:true});
+  const request=service.create('alice',{documentId:doc.id,providerId:'ielts',consent:true});
+  const originalEvent=store.event.bind(store);
+  store.event=()=>{throw Error('audit unavailable');};
+  assert.throws(()=>service.recordIssuerOutcome('alice',request.id,{authorized:true,status:'VERIFIED_BY_ISSUER',evidence}),/audit unavailable/);
+  assert.equal(service.list('alice').requests[0].status,'PENDING');
+  assert.equal(service.list('alice').requests[0].issuerEvidence,null);
+  store.event=originalEvent;
+  const verified=service.recordIssuerOutcome('alice',request.id,{authorized:true,status:'VERIFIED_BY_ISSUER',evidence});
+  assert.equal(verified.status,'VERIFIED_BY_ISSUER');
+  assert.throws(()=>service.recordIssuerOutcome('alice',request.id,{authorized:true,status:'REJECTED_BY_ISSUER',evidence}),error=>error.status===409);
+  assert.equal(service.list('alice').requests[0].status,'VERIFIED_BY_ISSUER');
+ }finally{store.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('issuer outcome cannot be recorded after withdrawal and account erasure clears audit',()=>{
+ const {dir,docs,store}=workspace();
+ try{
+  const service=createVerificationService({store,documents:docs});
+  const doc=docs.upload('alice',{text:'Diploma',mime:'text/plain',consent:true});
+  const request=service.create('alice',{documentId:doc.id,providerId:'ielts',consent:true});
+  assert.equal(service.withdraw('alice',request.id).withdrawn,true);
+  assert.throws(()=>service.recordIssuerOutcome('alice',request.id,{authorized:true,status:'VERIFIED_BY_ISSUER',evidence}),error=>error.status===404);
+  assert.equal(service.list('alice').requests.length,0);
+  const next=service.create('alice',{documentId:doc.id,providerId:'ielts',consent:true});
+  assert.notEqual(next.id,request.id);
+  service.eraseOwner('alice');
+  assert.equal(service.list('alice').requests.length,0);
+  assert.equal(store.db.prepare('SELECT COUNT(*) AS count FROM verification_events WHERE owner=?').get(store.owner('alice')).count,0);
+  assert.equal(store.db.prepare('SELECT COUNT(*) AS count FROM verification_requests WHERE owner=?').get(store.owner('alice')).count,0);
+ }finally{store.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('request creation rolls back when audit logging fails, and retry creates one request',()=>{
+ const {dir,docs,store}=workspace();
+ try{
+  const service=createVerificationService({store,documents:docs});
+  const doc=docs.upload('alice',{text:'Transcript',mime:'text/plain',consent:true});
+  const input={documentId:doc.id,providerId:'ielts',consent:true};
+  const original=store.event.bind(store);
+  store.event=()=>{throw Error('audit storage unavailable');};
+  assert.throws(()=>service.create('alice',input),/audit storage unavailable/);
+  assert.equal(service.list('alice').requests.length,0,'failed creation must not leave an unaudited request');
+  store.event=original;
+  const request=service.create('alice',input);
+  assert.equal(request.status,'PENDING');
+  assert.equal(service.create('alice',input).id,request.id);
+  assert.equal(service.list('alice').requests.length,1);
+ }finally{store.close();rmSync(dir,{recursive:true,force:true});}
+});
+
 test('request count is bounded and private database refusals stay enforced',()=>{
  const {dir,docs,store}=workspace();
  try{

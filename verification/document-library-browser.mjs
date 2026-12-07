@@ -35,7 +35,10 @@ const check = (id, cond, detail) => {
 };
 const mockIdentity = (page, uid) => page.route('**/src/auth.js', route => route.fulfill({
   contentType: 'text/javascript',
-  body: `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "${uid}";}`
+  // The whole auth surface must exist: the lazy workspace/dashboard chunks import
+  // keepSignedIn, setKeepSignedIn and getAccountCapability, and a missing export
+  // aborts their module graph before anything renders.
+  body: `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "${uid}";}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}`
 }));
 const proxyApi = page => page.route('**/api/**', async route => {
   const request = route.request();
@@ -60,11 +63,11 @@ try {
   await mockIdentity(page, userA);
   await proxyApi(page);
   await page.goto(origin);
-  await page.locator('#workspace-overview a[href="#profile-mount"]').click();
+  await page.locator('.bx-hero a[href="#documents-mount"]').click();
   const form = page.locator('#documents > form');
   const librarySelect = page.locator('#documents > fieldset select');
-  const refreshButton = page.locator('#documents > fieldset > button').first();
-  const openButton = page.locator('#documents > fieldset > button').nth(1);
+  const refreshButton = page.locator('#documents [data-action="refresh-library"]');
+  const openButton = page.locator('#documents [data-action="open-document"]');
   await form.locator('input[type=checkbox]').check();
 
   // Two saved records through the real upload path (TXT saves directly).
@@ -79,7 +82,7 @@ try {
 
   // Reload: the library must populate on mount with NO manual refresh click.
   await page.reload();
-  await page.locator('#workspace-overview a[href="#profile-mount"]').click();
+  await page.locator('.bx-hero a[href="#documents-mount"]').click();
   let autoloaded = false;
   try {
     await expect.poll(async () => librarySelect.locator('option').count(), {timeout: 20000}).toBe(2);
@@ -123,7 +126,7 @@ try {
   await mockIdentity(pageB, userB);
   await proxyApi(pageB);
   await pageB.goto(origin);
-  await pageB.locator('#workspace-overview a[href="#profile-mount"]').click();
+  await pageB.locator('.bx-hero a[href="#documents-mount"]').click();
   const libraryB = pageB.locator('#documents > fieldset select');
   let bLoaded = false;
   try {
@@ -136,7 +139,7 @@ try {
   const bValues = await libraryB.locator('option').evaluateAll(els => els.map(el => el.value));
   const bText = await libraryB.locator('option').allTextContents();
   check('LIB-ISOLATION-EMPTY', bValues.length === 1 && bValues[0] === '', JSON.stringify(bText[0] ?? ''));
-  check('LIB-ISOLATION-OPEN-DISABLED', await pageB.locator('#documents > fieldset > button').nth(1).isDisabled(), 'open disabled when empty');
+  check('LIB-ISOLATION-OPEN-DISABLED', await pageB.locator('#documents [data-action="open-document"]').isDisabled(), 'open disabled when empty');
   const directStatus = await pageB.evaluate(async id => {
     const res = await fetch('/api/documents/' + id, {headers: {authorization: 'Bearer library-user-b'}});
     return res.status;
@@ -144,6 +147,72 @@ try {
   check('LIB-ISOLATION-DIRECT-GET', directStatus === 404, `status=${directStatus}`);
   check('LIB-ISOLATION-ENGINE', documents.list(userB).length === 0 && documents.list(userA).length === 2, 'engine lists stay per-owner');
   await contextB.close();
+
+  // Same-tab account switching, including a response started by the old
+  // account. Drive the application's auth observers without reloading the page.
+  const switchPage = await context.newPage();
+  await switchPage.route('**/src/auth.js', route => route.fulfill({contentType:'text/javascript',body:`
+    let uid = ${JSON.stringify(userA)};
+    const observers = new Set();
+    export async function signIn(){}
+    export async function signOut(){}
+    export async function getInferenceToken(){return uid;}
+    export async function onAuthChange(observer){
+      observers.add(observer);observer({uid});return ()=>observers.delete(observer);
+    }
+    export function changeAccount(next){uid=next;for(const observer of observers)observer({uid});}
+    export function keepSignedIn(){return false;}
+    export function setKeepSignedIn(){}
+    export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}
+  `}));
+  await proxyApi(switchPage);
+  await switchPage.goto(origin+'/#dashboard/documents');
+  const switchList = switchPage.locator('#document-chooser');
+  const switchOpen = switchPage.locator('#documents [data-action="open-document"]');
+  const switchSource = switchPage.locator('#documents .document-source');
+  await expect(switchList.locator('option')).toHaveCount(2);
+  await switchList.selectOption(firstId);
+  await switchOpen.click();
+  await expect(switchSource).toContainText('SYNTHETIC LIBRARY DOC ONE');
+
+  // Hold the second document until after the application has mounted B's view.
+  let release;
+  const responseHeld = new Promise(resolve => {release=resolve;});
+  await switchPage.route('**/api/documents/'+secondId, async route => {
+    const response = await fetch(apiBase+'/api/documents/'+secondId,{
+      headers:{authorization:route.request().headers().authorization,origin}
+    });
+    const body = await response.text();
+    await responseHeld;
+    await route.fulfill({status:response.status,contentType:'application/json',body});
+  },{times:1});
+  await switchList.selectOption(secondId);
+  await Promise.all([
+    switchPage.waitForRequest(request=>new URL(request.url()).pathname==='/api/documents/'+secondId),
+    switchOpen.click()
+  ]);
+  const switchTo = uid => switchPage.evaluate(async next=>{
+    (await import('/src/auth.js')).changeAccount(next);
+  },uid);
+  await Promise.all([
+    switchPage.waitForResponse(response=>new URL(response.url()).pathname==='/api/documents'
+      && response.request().headers().authorization==='Bearer '+userB && response.status()===200),
+    switchTo(userB)
+  ]);
+  await expect(switchSource).toHaveCount(0);
+  await expect(switchList).toBeDisabled();
+  const finished = switchPage.waitForEvent('requestfinished',
+    request=>new URL(request.url()).pathname==='/api/documents/'+secondId);
+  release();await finished;
+  await switchPage.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  await expect(switchSource).toHaveCount(0);
+  await expect(switchOpen).toBeDisabled();
+  await expect(switchList).toHaveValue('');
+  await switchTo(userA);
+  await expect(switchList.locator('option')).toHaveCount(2);
+  await expect(switchSource).toHaveCount(0);
+  await switchPage.close();
+  check('LIB-SAME-TAB-SWITCH',true,'account change clears open records and rejects a late prior-account response');
 
   // Deletion: review one record, then delete it; library, engine and profile agree.
   await librarySelect.selectOption(firstId);

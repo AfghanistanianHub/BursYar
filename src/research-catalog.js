@@ -36,15 +36,54 @@ export function researchLabel(value,language='en') {
 export function researchSourceUrl(value) {
  try {const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:null;} catch {return null;}
 }
-export function researchDeadlineState(row,now=new Date()) {
- const value=row.deadline;
- if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return 'unknown';
+const isoDay=value=>{
+ if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;
  const date=new Date(value+'T00:00:00Z');
- if(!Number.isFinite(date.getTime())||date.toISOString().slice(0,10)!==value)return 'unknown';
+ return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===value?value:null;
+};
+// Whether an Afghan applicant may apply is the fact every reader needs and the
+// one no shipped row establishes. A row can only leave 'unreviewed' by carrying
+// a dated review with the source line it rests on; anything missing or malformed
+// fails closed, and nothing is inferred from a provider's nationality wording.
+export function researchApplicantEligibility(row) {
+ const review=row?.eligibilityReview;
+ if(!review||typeof review!=='object'||Array.isArray(review))return 'unreviewed';
+ const reviewedAt=isoDay(review.reviewedAt);
+ const excerpt=typeof review.sourceExcerpt==='string'?review.sourceExcerpt.trim():'';
+ if(!reviewedAt||!excerpt)return 'unreviewed';
+ return review.status==='applicant_eligible'||review.status==='applicant_restricted'?review.status:'unreviewed';
+}
+export function researchDeadlineOn(row){return isoDay(row?.deadline);}
+export function researchDeadlineState(row,now=new Date()) {
+ const value=researchDeadlineOn(row);
+ if(!value||!Number.isFinite(now?.getTime?.()))return 'unknown';
  return value<now.toISOString().slice(0,10)?'past':'unconfirmed';
 }
+// A recorded check date is the export's claim about when a source was last
+// read, never a live verification, so it ages out explicitly.
+export function researchCheckedOn(row){return isoDay(row?.lastCheckedAt);}
+// Who read the source is part of the claim: an automated fetch must never be
+// presented as a human check. This one table is the list of accepted
+// provenance values and the recheck window each one earns. An automated read
+// only proves the page was reachable and still printed the recorded details,
+// while a human read also judged them, so the weaker claim expires sooner.
+// Unknown provenance is dropped, not guessed, and inherits the shorter window.
+export const RESEARCH_RECHECK_DAYS=Object.freeze({human_source_check:30,automated_source_read:14});
+export const RESEARCH_CHECK_SOURCES=Object.freeze(Object.keys(RESEARCH_RECHECK_DAYS));
+export function researchCheckedBy(row){const value=row?.lastCheckedBy;return RESEARCH_CHECK_SOURCES.includes(value)?value:null;}
+export function researchRecheckDays(row){return RESEARCH_RECHECK_DAYS[researchCheckedBy(row)]??RESEARCH_RECHECK_DAYS.automated_source_read;}
+export function researchFreshness(row,now=new Date()) {
+ const value=researchCheckedOn(row);
+ if(!value||!Number.isFinite(now?.getTime?.()))return 'unknown';
+ const age=Math.floor((now.getTime()-Date.parse(value+'T00:00:00Z'))/86400000);
+ if(age<0)return 'unknown';
+ return age>researchRecheckDays(row)?'stale':'fresh';
+}
+// Expiry must force work, not just paint a badge: anything not provably fresh
+// (stale, unknown or undateable) is returned so a caller can block on it.
+export function researchNeedsRecheck(rows,now=new Date()){return rows.filter(row=>researchFreshness(row,now)!=='fresh');}
 // Normalize search only; keep displayed titles and evidence unchanged.
-const searchText=value=>value.normalize('NFKC').toLocaleLowerCase().replace(/[يى]/gu,'ی').replace(/ك/gu,'ک').replace(/[\u064b-\u065f\u0670\u0640]/gu,'').replace(/[\u200c\u200d]/gu,' ');
+const searchText=value=>String(value??'').normalize('NFKC').toLocaleLowerCase().replace(/[يى]/gu,'ی').replace(/ك/gu,'ک').replace(/[\u064b-\u065f\u0670\u0640]/gu,'').replace(/[\u200c\u200d]/gu,' ');
 // Pure discovery filters; no student data, eligibility score, or exclusion for
 // missing credentials. "No IELTS" never means no English requirement.
 export function filterResearch(rows,{q='',country='all',degree='all',funding='all',noFee=false,noIelts=false,hidePast=false}={},now=new Date()) {
@@ -70,7 +109,7 @@ export function saveResearchIds(storage,ids,rows=researchScholarships) {
 }
 export function exportResearchSaved(ids,rows=researchScholarships,now=new Date()) {
  const known=new Set(knownIds(ids,rows));
- return {format:'bursyar-public-research-v1',exportedAt:now.toISOString(),verification:'needs_reverification',entries:rows.filter(row=>known.has(row.id)).map(row=>({
-  id:row.id,title:row.title,provider:row.provider,country:row.country,degrees:[...row.degrees],sourceUrl:researchSourceUrl(row.sourceUrl),lastCheckedAt:row.lastCheckedAt??null,deadline:row.deadline??null,reviewStatus:'needs_reverification'
+ return {format:'bursyar-public-research-v1',exportedAt:Number.isFinite(now?.getTime?.())?now.toISOString():null,verification:'needs_reverification',entries:rows.filter(row=>known.has(row.id)).map(row=>({
+  id:row.id,title:row.title,provider:row.provider,country:row.country,degrees:[...row.degrees],sourceUrl:researchSourceUrl(row.sourceUrl),lastCheckedAt:researchCheckedOn(row),lastCheckedBy:researchCheckedBy(row),deadline:researchDeadlineOn(row),reviewStatus:'needs_reverification'
  }))};
 }

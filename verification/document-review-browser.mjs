@@ -16,7 +16,7 @@ const browser=await chromium.launch({headless:true});mkdirSync('verification/art
 try{for(const language of ['en','fa','ps']){
  const context=await browser.newContext({viewport:{width:390,height:900}});const page=await context.newPage();const uid='document-review-'+language;let uploads=0,reviews=0;let statusOverride=null,releaseUpload=null,dropNextUpload=false;
  await page.addInitScript(lang=>localStorage.setItem('bursyar-language',lang),language);
- await page.route('**/src/auth.js',route=>route.fulfill({contentType:'text/javascript',body:`export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{}};export async function getInferenceToken(){return '${uid}'}` }));
+ await page.route('**/src/auth.js',route=>route.fulfill({contentType:'text/javascript',body:`export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{}};export async function getInferenceToken(){return '${uid}'};export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}` }));
  await page.route('**/api/**',async route=>{
   const request=route.request(),path=new URL(request.url()).pathname;
   if(path==='/api/analyze')throw Error('Inference forbidden in document review test');
@@ -27,7 +27,7 @@ try{for(const language of ['en','fa','ps']){
   if(dropNextUpload&&path==='/api/documents'&&request.method()==='POST'){dropNextUpload=false;await route.abort('failed');return;}
   await route.fulfill({status:response.status,contentType:'application/json',body:await response.text()});
  });
- await page.goto(origin);await page.locator('#workspace-overview a[href="#profile-mount"]').click();
+ await page.goto(origin);await page.locator('.bx-hero a[href="#documents-mount"]').click();
  const form=page.locator('#documents > form'),file=form.locator('input[type=file]'),consent=form.locator('input[type=checkbox]'),status=page.locator('#documents > [role=status]');
  await consent.check();
  for(const [name,buffer]of [['scan.pdf',Buffer.from('pdf')],['large.txt',Buffer.alloc(12001,65)],['empty.txt',Buffer.from(' \n')],['invalid.txt',Buffer.from([0xc3,0x28])]]){
@@ -41,7 +41,7 @@ try{for(const language of ['en','fa','ps']){
  const choices=page.locator('.document-claim select');await choices.nth(0).selectOption('correct');await page.locator('.document-claim').nth(0).locator('input').fill('master');await choices.nth(1).selectOption('reject');await choices.nth(2).selectOption('accept');await review.locator('button').click();
  await expect(page.locator('.document-claim')).toHaveCount(0);
  const profile=documents.profile(uid);expect(profile.degree.value).toBe('master');expect(profile.degree.origin).toBe('user_declared');expect(profile.gpa).toBeUndefined();expect(profile.languageTest.value.test).toBe('TOEFL iBT');expect(profile.languageTest.verificationStatus).toBe('not_verified');
- await page.reload();await page.locator('#workspace-overview a[href="#profile-mount"]').click();await page.locator('#documents > fieldset > button').first().click();await expect.poll(async()=>page.locator('#documents > fieldset select option').count(),{timeout:20000}).toBeGreaterThanOrEqual(1);await page.locator('#documents > fieldset > button').nth(1).click();await expect(page.locator('.document-source')).toContainText('SYNTHETIC TEST ONLY');
+ await page.reload();await page.locator('.bx-hero a[href="#documents-mount"]').click();await page.locator('#documents [data-action="refresh-library"]').click();await expect.poll(async()=>page.locator('#documents > fieldset select option').count(),{timeout:20000}).toBeGreaterThanOrEqual(1);await page.locator('#documents [data-action="open-document"]').click();await expect(page.locator('.document-source')).toContainText('SYNTHETIC TEST ONLY');
  await page.locator('#documents > div > button').click();await expect(page.locator('.document-source')).toHaveCount(0);expect(documents.list(uid)).toHaveLength(0);expect(documents.profile(uid)).toEqual({});
  // A GPA correction must support changing BOTH the score and its scale.
  const secondForm=page.locator('#documents > form');await secondForm.locator('input[type=checkbox]').check();
@@ -62,10 +62,10 @@ try{for(const language of ['en','fa','ps']){
  await secondForm.locator('.document-paste summary').click();await secondForm.locator('textarea').fill('SYNTHETIC LOST RESPONSE TEST ONLY\nDegree: bachelor');await secondForm.locator('button').click();
  await expect(status).toContainText({en:'Your change may already be saved',fa:'ممکن است تغییر شما ذخیره شده باشد',ps:'ښايي بدلون خوندي شوی وي'}[language]);
  expect(documents.list(uid)).toHaveLength(1);expect(uploads).toBe(uploadsBeforeLoss+1);
- await page.locator('#documents > fieldset > button').first().click();await expect.poll(async()=>page.locator('#documents > fieldset select option').count(),{timeout:20000}).toBeGreaterThanOrEqual(1);await page.locator('#documents > fieldset > button').nth(1).click();await expect(page.locator('.document-source')).toContainText('SYNTHETIC LOST RESPONSE TEST ONLY');
+ await page.locator('#documents [data-action="refresh-library"]').click();await expect.poll(async()=>page.locator('#documents > fieldset select option').count(),{timeout:20000}).toBeGreaterThanOrEqual(1);await page.locator('#documents [data-action="open-document"]').click();await expect(page.locator('.document-source')).toContainText('SYNTHETIC LOST RESPONSE TEST ONLY');
  expect(uploads).toBe(uploadsBeforeLoss+1);
  await page.locator('#documents > div > button').click();await expect(page.locator('.document-source')).toHaveCount(0);
- for(const code of [401,409,429,503]){statusOverride=code;await page.locator('#documents > fieldset > button').first().click();await expect(status).not.toBeEmpty();}
+ for(const code of [401,409,429,503]){statusOverride=code;await page.locator('#documents [data-action="refresh-library"]').click();await expect(status).not.toBeEmpty();}
  statusOverride=null;
  await page.locator('#documents .document-format summary').click();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);

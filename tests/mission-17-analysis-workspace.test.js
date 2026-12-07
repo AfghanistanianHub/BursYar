@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {demoAssessment,analysisWorkspaceCopy} from '../src/analysis-workspace.js';
 const css=readFileSync(new URL('../src/analysis-workspace.css',import.meta.url),'utf8');
-const main=readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
+import {shellSource} from './helpers/shell-source.js';
+const main=shellSource();
 
 test('M17 demo contract: default verdicts are met/met/not_met/unknown',()=>{
  const assessment=demoAssessment();

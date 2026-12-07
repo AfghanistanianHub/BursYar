@@ -1,25 +1,97 @@
 name: BursYar web checks
+# Every pushed branch is gated, not only main: the branch that carries the
+# product's newest work is exactly the one a main-only trigger never checks.
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: ['**']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
+      # Full history: the release pre-flight proves the recorded frontend commit
+      # exists and is an ancestor of its branch, which a shallow clone cannot.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - run: npm install --global npm@11.9.0 --no-audit --no-fund
       - run: npm ci --no-audit --no-fund
+      - run: npm audit --omit=dev
       - run: npm test
       - run: npm run test:evaluation
-      - run: npm run build
+      # The release pre-flight, in the packet's order: clean tree, RELEASE.md
+      # rows, hostname agreement, research freshness, a build stamped with HEAD,
+      # then the rehearsal against that build. A red pre-flight fails this run
+      # instead of being noticed during a promotion.
+      - run: npm run release:check
+  trafilatura-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install the optional extractor in an isolated virtual environment
+        run: |
+          python -m venv "$RUNNER_TEMP/bursyar-trafilatura"
+          "$RUNNER_TEMP/bursyar-trafilatura/bin/python" -m pip install --only-binary=:all: -r engine/requirements-trafilatura.txt
+      - name: Verify real Python extraction and evidence preservation
+        run: BURSYAR_TRAFILATURA_PYTHON="$RUNNER_TEMP/bursyar-trafilatura/bin/python" node verification/trafilatura-source-integration.mjs
+  docling-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install the optional PDF reader in an isolated virtual environment
+        run: |
+          python -m venv "$RUNNER_TEMP/bursyar-docling"
+          "$RUNNER_TEMP/bursyar-docling/bin/python" -m pip install --only-binary=:all: -r scripts/requirements-docling.txt
+      - name: Verify Docling PDF evidence and the dry-run boundary
+        env:
+          BURSYAR_TEST_DOCLING_PYTHON: ${{ runner.temp }}/bursyar-docling/bin/python
+        run: node --test tests/research-pdf-snapshot.test.js
+  presidio-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install the optional privacy scanner in an isolated virtual environment
+        run: |
+          python -m venv "$RUNNER_TEMP/bursyar-presidio"
+          "$RUNNER_TEMP/bursyar-presidio/bin/python" -m pip install --only-binary=:all: -r engine/requirements-presidio.txt
+      - name: Verify real privacy scanner and its gateway boundary
+        env:
+          BURSYAR_TEST_PRESIDIO_PYTHON: ${{ runner.temp }}/bursyar-presidio/bin/python
+        run: node --test engine/tests/presidio.test.js engine/provider-gateway.test.js
   emulator:
-    runs-on: ubuntu-latest
+    # Pinned for the same reason as the browser job below: Playwright 1.56.1
+    # has no chromium dependencies for ubuntu 26.04 (ubuntu-latest).
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,9 +104,18 @@ jobs:
       - run: npm install --global npm@11.9.0 --no-audit --no-fund
       - run: npm ci --no-audit --no-fund
       - run: npm run test:emulator
+      # The workspace inspection signs in through the Auth emulator with the real
+      # SDK, renders every authenticated screen and scans it with axe.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:workspace
   browser:
     # Pinned: Playwright 1.56.1 has no chromium deps for ubuntu 26.04 (ubuntu-latest).
     runs-on: ubuntu-24.04
+    # Without this the job inherited GitHub's 360-minute default, so one hung
+    # helper script could hold a runner for six hours. The limits nest with the
+    # suite's own budget (verification/browser-budget.mjs):
+    # child 10m < suite 22m < step 25m < job 40m.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -42,18 +123,33 @@ jobs:
           node-version: '24'
       - run: npm install --global npm@11.9.0 --no-audit --no-fund
       - run: npm ci --no-audit --no-fund
+      # OCR assets are generated, not committed. The browser job invokes the
+      # real OCR integration directly, so it must prepare them itself rather
+      # than relying on the unit job's pretest step in another runner.
+      - run: npm run prepare:ocr
       - run: npx playwright install --with-deps chromium
       - run: node verification/typography-probe.mjs
-      - run: npm run test:browser
+      - name: Run the multilingual browser suite
+        timeout-minutes: 25
+        run: npm run test:browser
       - run: node verification/dashboard-browser.mjs
+      # Every dashboard route at six widths in EN/FA/PS. Screenshots are kept in
+      # the job workspace as evidence and ignored by git.
+      - run: node verification/dashboard-visual.mjs
+      - run: node verification/auth-feedback-browser.mjs
       - run: node verification/research-browser.mjs
+      - run: node verification/semantic-search-cancellation.mjs
       - run: node verification/document-review-browser.mjs
       - run: node verification/document-library-browser.mjs
       - run: node verification/local-pdf-browser.mjs
       - run: node verification/document-ocr-integration.mjs
       - run: node verification/document-preview-browser.mjs
       - run: npm run build
+      - run: node verification/animation-accessibility.mjs
+      - run: node verification/responsive-probe.mjs
       - run: node verification/document-production-gate-browser.mjs
+      - run: node verification/audit-remediation-browser.mjs
+      - run: node verification/pathfinder-map-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

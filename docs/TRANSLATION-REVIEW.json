@@ -6,6 +6,128 @@
     "fa": "Dari fluent reviewer required",
     "ps": "Pashto fluent reviewer required"
   },
+  "pendingStrings": [
+    {
+      "source": "src/documents.js",
+      "key": "consentRequired",
+      "en": "Tick the consent box before uploading or saving a document.",
+      "fa": "پیش از بارگذاری یا ذخیرهٔ سند، کادر رضایت را علامت بزنید.",
+      "ps": "تر پورته کولو یا ساتلو مخکې د رضایت چوکاټ وټاکئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/profile-form.js",
+      "key": "consentRequired",
+      "en": "Tick the consent box before saving your profile.",
+      "fa": "پیش از ذخیرهٔ پروفایل، کادر رضایت را علامت بزنید.",
+      "ps": "تر ساتلو مخکې د رضایت چوکاټ وټاکئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/academic-evidence-form.js",
+      "key": "consentRequired",
+      "en": "Tick the consent box before saving these scores.",
+      "fa": "پیش از ذخیرهٔ نمره‌ها، کادر رضایت را علامت بزنید.",
+      "ps": "تر ساتلو مخکې د رضایت چوکاټ وټاکئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "consentRequired",
+      "en": "Tick the consent box before saving this degree.",
+      "fa": "پیش از ذخیرهٔ این مدرک، کادر رضایت را علامت بزنید.",
+      "ps": "د دې سند ساتلو مخکې د رضایت چوکاټ وټاکئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/verifications.js",
+      "key": "consentRequired",
+      "en": "Tick the consent box before recording a verification request.",
+      "fa": "پیش از ثبت درخواست تأیید، کادر رضایت را علامت بزنید.",
+      "ps": "د تایید غوښتنې ثبتولو مخکې د رضایت چوکاټ وټاکئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/verifications.js",
+      "key": "statusLegend",
+      "en": "What each status means",
+      "fa": "معنی هر وضعیت",
+      "ps": "د هر حالت مانا",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerTitle",
+      "en": "Document reader",
+      "fa": "خوانش سند",
+      "ps": "د سند لوستنه",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/verifications.js",
+      "key": "providersEmpty",
+      "en": "No issuing organisation is connected yet.",
+      "fa": "هنوز سازمان صادرکننده‌ای متصل نشده است.",
+      "ps": "تر اوسه کومه صادرونکې اداره نه ده نښلول شوې.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/verifications.js",
+      "key": "unavailable",
+      "en": "Verification details could not be loaded. Nothing was lost; try again in a moment.",
+      "fa": "جزئیات تأیید بارگذاری نشد. چیزی از دست نرفت؛ لحظه‌ای بعد دوباره تلاش کنید.",
+      "ps": "د تایید جزئیات ونه لوستل شول. هېڅ شی له لاسه نه دی ورک شوی؛ لږ وروسته بیا هڅه وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/documents.js",
+      "key": "duplicateNote",
+      "en": "An identical copy of this document is already saved. Delete this one if you do not need a second copy.",
+      "fa": "یک نسخهٔ یکسان از این سند پیش‌تر ذخیره شده است. اگر به نسخهٔ دوم نیاز ندارید، این یکی را حذف کنید.",
+      "ps": "د دې سند یوه ورته کاپي لا دمخه ساتل شوې ده. که دوهمه کاپي ته اړتیا نه لرئ، دا یوه ړنګه کړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/documents.js",
+      "key": "libraryCopy.duplicate",
+      "en": "duplicate",
+      "fa": "تکراری",
+      "ps": "تکراري",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-copy.js",
+      "key": "eligibilityUnreviewed",
+      "en": "Afghan applicant eligibility not yet reviewed — confirm nationality and residency rules at the source.",
+      "fa": "واجد شرایط بودن متقاضیان افغان هنوز بررسی نشده است؛ قواعد تابعیت و اقامت را در منبع رسمی تأیید کنید.",
+      "ps": "د افغان غوښتونکو وړتوب لا نه ده کتل شوې؛ د تابعیت او اوسېدو قواعد له رسمي سرچینې تایید کړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-copy.js",
+      "key": "eligibilityEligible",
+      "en": "Applicant eligibility for Afghan applicants was reviewed at the source; confirm it again before applying.",
+      "fa": "شرایط پذیرش متقاضیان افغان در منبع بررسی شده است؛ پیش از درخواست دوباره آن را تأیید کنید.",
+      "ps": "د افغان غوښتونکو وړتوب په سرچینه کې کتل شوې ده؛ تر غوښتنلیک مخکې یې بیا تایید کړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-copy.js",
+      "key": "eligibilityRestricted",
+      "en": "The source records a restriction that may exclude Afghan applicants; read it before applying.",
+      "fa": "منبع محدودیتی را ثبت کرده که ممکن است متقاضیان افغان را مستثنی کند؛ پیش از درخواست آن را بخوانید.",
+      "ps": "سرچینه یوه محدودیت لیکلي چې کېدای شي افغان غوښتونکي وباسي؛ تر غوښتنلیک مخکې یې ولولئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-copy.js",
+      "key": "degreeUnknown",
+      "en": "Study level not recorded — confirm with the provider",
+      "fa": "مقطع تحصیلی ثبت نشده است؛ از ارائه‌دهنده تأیید کنید",
+      "ps": "د زده‌کړې کچه نه ده ثبت شوې؛ له ادارې یې تایید کړئ",
+      "status": "PENDING"
+    }
+  ],
   "checks": [
     "Compare every criterion explanation with exact original excerpt",
     "Keep full-time/part-time and negative conditions",
@@ -20,7 +142,10 @@
     "Review blocked-page recovery, original URL retention and supplied-versus-fetched labels in English/Dari/Pashto",
     "Review source approval, saved HTML/TXT privacy wording and Other options at 320/390/768/1280/1440 px",
     "Bind semantic approval of the verified live output to actual source/output digests; never approve diagnostic metadata alone",
-    "Review credential-verification request, status and privacy export/deletion wording in English, Dari and Pashto; never imply issuer confirmation without an issuer record"
+    "Review credential-verification request, status and privacy export/deletion wording in English, Dari and Pashto; never imply issuer confirmation without an issuer record",
+    "Review the research check-date provenance strings (Last checked, automated source read warning, human source check) in Dari and Pashto; they stay UNREVIEWED until a fluent reviewer signs them off",
+    "Review the BY-12 guided field-mapping strings (title, explanation, source-line labels, degree/GPA/test/date labels, refusals and errors) in Dari and Pashto; they stay UNREVIEWED until a fluent reviewer signs them off",
+    "Review every pendingStrings row: the consent-required sentence must name the exact action being refused, and the status legend must describe the issuer's decision rather than BursYar's own check"
   ],
   "approvalRule": "An authorized fluent human must supply reviewer identity, timestamp and specific output digest before marking reviewed. Automated tests never approve translations."
 }

@@ -20,17 +20,27 @@ const integer=name=>{const n=Number(env[name]);if(!Number.isSafeInteger(n)||n<1)
 const config=(await readPrivateSetting(env,'BURSYAR_PROVIDER_CONFIG','BURSYAR_PROVIDER_JSON'))??{};
 if(!config||typeof config!=='object'||Array.isArray(config))throw Error('Provider configuration object required');
 const providers={},quotas=[];
-for(const provider of ['meta','gemini','self_hosted']){
+for(const provider of ['meta','gemini','self_hosted','experiential']){
  const p=config[provider]??{};
  // Family service is a separate product boundary. Meta/Gemini are disabled in
  // any deployment that provisions guardian grants, irrespective of caller age.
  const enabled=p.enabled===true&&(!env.BURSYAR_FAMILY_GRANTS||provider==='self_hosted');
- const adapter=createProvider({...p,provider,enabled,key:provider==='meta'?env.META_API_KEY:provider==='gemini'?env.GEMINI_API_KEY:env.QWEN_API_KEY,model:p.model??(provider==='meta'?'muse-spark-1.3':undefined)});
+ const adapter=createProvider({...p,provider,enabled,key:provider==='meta'?env.META_API_KEY:provider==='gemini'?env.GEMINI_API_KEY:provider==='experiential'?env.EXPLABS_API_KEY:env.QWEN_API_KEY,model:p.model??(provider==='meta'?'muse-spark-1.3':undefined)});
  if(adapter.available){
   if(p.costReviewed!==true||!(p.worstCaseUsdPerUnit>0)||!Number.isFinite(p.worstCaseUsdPerUnit)||!(p.spendLimitUSD>0)||!Number.isFinite(p.spendLimitUSD))throw Error('Reviewed provider spending bound required');
   const lifetimeUnits=Math.min(integer('BURSYAR_LIFETIME_UNITS'),Math.floor(p.spendLimitUSD/p.worstCaseUsdPerUnit));
   if(!Number.isSafeInteger(lifetimeUnits)||lifetimeUnits<1)throw Error('Invalid provider spending bound');
-  const quota=await createQuotaStorage(env,{provider,limits:{userMinute:integer('BURSYAR_USER_MINUTE'),userDay:integer('BURSYAR_USER_DAY'),globalDay:integer('BURSYAR_GLOBAL_DAY'),lifetimeUnits}});quotas.push(quota);providers[provider]=Object.freeze({...adapter,quota});
+  let quota;
+  try{
+   quota=await createQuotaStorage(env,{provider,limits:{userMinute:integer('BURSYAR_USER_MINUTE'),userDay:integer('BURSYAR_USER_DAY'),globalDay:integer('BURSYAR_GLOBAL_DAY'),lifetimeUnits}});
+  }catch{
+   // Fail closed: an unavailable or mismatched quota must NEVER enable inference.
+   // Keep deterministic scholarship/document endpoints available instead of crashing.
+   console.error(`Provider ${provider} disabled: quota initialization failed; review registered limits and storage configuration`);
+   providers[provider]=Object.freeze({...adapter,available:false});
+   continue;
+  }
+  quotas.push(quota);providers[provider]=Object.freeze({...adapter,quota});
  }else providers[provider]=adapter;
 }
 const policyContextForRequest=createTrustedPolicyResolver({providers:config,loadRecord:async uid=>{
@@ -48,6 +58,23 @@ const verify=createFirebaseVerifier({projectId:env.FIREBASE_PROJECT_ID,webApiKey
 const buildCommit=resolveBuildCommit(env);
 const capabilities=describeCapabilities({build:{commit:buildCommit},providerConfigPresent:!!(env.BURSYAR_PROVIDER_CONFIG||env.BURSYAR_PROVIDER_JSON),providerEnabled:config.meta?.enabled===true,familyGrantsPresent:!!env.BURSYAR_FAMILY_GRANTS,metaAvailable:providers.meta?.available===true,spendingConfirmed:isSpendingConfirmed(env),spendingApproved:config.meta?.spendingApproved===true,policyRecordsConfigured:!!(env.BURSYAR_POLICY_RECORDS||env.BURSYAR_POLICY_RECORDS_JSON),documentsAvailable:!!documents,catalogAvailable:!!catalog});
 const server=createInferenceServer({documents,verifications,verify,projectId:env.FIREBASE_PROJECT_ID,quota:{reserve(){throw Error('Provider unavailable');}},providers,catalog,loadFamilyGrant,origin:env.BURSYAR_ORIGIN,canInfer:provider=>isSpendingConfirmed(env)&&config[provider]?.spendingApproved===true,policyContextForRequest,capabilities});
+// Limit operational diagnostics to the isolated review service and fixed routes.
+if(env.RENDER_EXTERNAL_URL==='https://bursyar-release-review.onrender.com'){
+ const observedPaths=new Set(['/health','/api/me','/api/profile','/api/documents','/api/plans']);
+ server.on('request',(req,res)=>{
+  const path=req.url?.split('?')[0];
+  if(!observedPaths.has(path))return;
+  res.once('finish',()=>{
+   console.info(JSON.stringify({
+    event:'review_private_request',
+    path,
+    status:res.statusCode,
+    bearer:typeof req.headers.authorization==='string'&&req.headers.authorization.startsWith('Bearer '),
+    origin:req.headers.origin===undefined?'absent':req.headers.origin===env.BURSYAR_ORIGIN?'expected':'other'
+   }));
+  });
+ });
+}
 server.listen(port,listenHost(env));
 console.log(formatCapabilities(capabilities));
 for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>{server.close(()=>{for(const quota of quotas)quota.close();verifications?.close();documents?.close();process.exit(0);});server.closeIdleConnections();});

@@ -42,7 +42,7 @@ try {
  server=createInferenceServer({policyContextForRequest,documents,projectId,origin:'http://localhost:5173',verify:token=>auth.verifyIdToken(token,true),quota,infer:async()=>{calls++;return JSON.stringify(inference);},maxConcurrent:10});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const post=(token,extra={})=>fetch(`http://127.0.0.1:${server.address().port}/api/analyze`,{method:'POST',headers:{'content-type':'application/json',...(token?{authorization:`Bearer ${token}`}:{})},body:JSON.stringify({text:source,sourceUrl:'https://example.edu/scholarship',language:'ps',...extra})});
- assert.equal((await post()).status,401);assert.equal((await post(unapproved.idToken)).status,401);checks+=2;
+ assert.equal((await post()).status,401);assert.equal((await post(unapproved.idToken)).status,403,'valid but unenrolled pilot accounts must be forbidden');checks+=2;
  const responses=await Promise.all([post(a.idToken),post(a.idToken,{uid:b.localId}),post(a.idToken,{quota:{used:0}})]);
  assert.equal(responses.filter(r=>r.status===200).length,1);assert.equal(responses.filter(r=>r.status===429).length,2);assert.equal(calls,1);checks+=3;
  assert.equal((await post(b.idToken)).status,200);assert.equal(calls,2);checks++;
@@ -53,6 +53,28 @@ try {
  assert.equal((await documentRequest(a.idToken,`/api/documents/${document.id}/review`,'POST',{decisions:{[document.pending[0].id]:{action:'accept'}}})).status,200);checks++;
  assert.equal((await (await documentRequest(a.idToken,'/api/profile')).json()).degree.origin,'document_extracted');checks++;
  assert.deepEqual(await (await documentRequest(b.idToken,'/api/profile')).json(),{});checks++;
+ // Switch identities between requests to the same server and database. A
+ // signed-in student can manage only the documents owned by their Firebase UID.
+ const otherUpload=await documentRequest(b.idToken,'/api/documents','POST',{mime:'text/plain',consent:true,text:'SYNTHETIC SECOND ACCOUNT ONLY\nDegree: master'});
+ assert.equal(otherUpload.status,201);const otherDocument=await otherUpload.json();checks++;
+ async function ownerSnapshot(token,expectedId){
+  const list=await documentRequest(token,'/api/documents');
+  assert.equal(list.status,200);assert.deepEqual((await list.json()).map(item=>item.id),[expectedId]);
+  const exported=await documentRequest(token,'/api/export');assert.equal(exported.status,200);
+  const data=await exported.json();assert.deepEqual(data.documents.map(item=>item.id),[expectedId]);
+  return data;
+ }
+ const aliceBefore=await ownerSnapshot(a.idToken,document.id);
+ const bobBefore=await ownerSnapshot(b.idToken,otherDocument.id);checks+=2;
+ assert.deepEqual(bobBefore.profile,{});assert.equal(aliceBefore.profile.degree.value,'bachelor');checks+=2;
+ const foreignPath=`/api/documents/${otherDocument.id}`;
+ assert.equal((await documentRequest(a.idToken,foreignPath+'/review','POST',{decisions:{[otherDocument.pending[0].id]:{action:'accept'}}})).status,404);checks++;
+ assert.equal((await documentRequest(a.idToken,foreignPath,'DELETE')).status,404);checks++;
+ assert.deepEqual(await ownerSnapshot(b.idToken,otherDocument.id),bobBefore);checks++;
+ assert.equal((await documentRequest(b.idToken,'/api/erase','DELETE')).status,200);checks++;
+ const erased=await documentRequest(b.idToken,'/api/export');assert.equal(erased.status,200);
+ assert.deepEqual((await erased.json()).documents,[]);checks++;
+ assert.deepEqual(await ownerSnapshot(a.idToken,document.id),aliceBefore);checks++;
  assert.equal((await documentRequest(a.idToken,`/api/documents/${document.id}`,'DELETE')).status,200);checks++;
  assert.equal((await documentRequest(a.idToken,`/api/documents/${document.id}`)).status,404);checks++;
  await auth.updateUser(b.localId,{disabled:true});assert.equal((await post(b.idToken)).status,401);checks++;
