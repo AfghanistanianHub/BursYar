@@ -470,3 +470,9 @@ menu and the existing destinations.
 - The stable protected Preview served READY ledger commit `237233595b077a668843dc6c8aafab405cc1aff2`. The branch still rewrites private routes to `bursyar-api.onrender.com`.
 - From the existing Codespace, read-only unauthenticated `GET /api/me` requests with the Preview and production Origin headers each timed out after 65 seconds with zero response bytes. No origin or enrollment decision was observed. Around the check, production Render app logs reported “Quota storage unavailable.” No production settings were edited.
 - The existing Render release-review service still tracks its separate review branch and uses temporary storage. A current, isolated Preview backend is required to continue private-record acceptance independently of the production service. **NO-GO**.
+
+### Isolated review API deployment
+
+- The existing non-production `bursyar-release-review` service now tracks the acceptance branch. Render deployment `dep-dcavg4p7lnhs73d0oefg` is live for `5deb592c6e62aa728ae5b552912c2f06f2a44f63`. Direct review health reports document and plan storage available, deterministic operation and no external inference. SQLite is temporary and stored in an owner-only server directory.
+- The same commit added host-specific Preview rewrites while preserving the production fallbacks. Vercel deployment `dpl_2RL2Yh9KFDyRWeV57BhHDcc5r8J3` is READY. The protected stable Preview's unauthenticated `/api/me` returned the API's sign-in-required response. The stable `/health` route still returned Not found even though direct review health passed, so end-to-end backend routing is not yet fully verified.
+- An already signed-in dashboard session still showed the approved-demo gate and could not load a private profile. Fresh enrolled-session authorization and private workflow acceptance remain outstanding. No production configuration was changed. **NO-GO**.
