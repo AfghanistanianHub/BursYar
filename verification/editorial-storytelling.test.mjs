@@ -9,32 +9,28 @@ const design=readFileSync(new URL('../src/design-system.css',import.meta.url),'u
 const {homeCopy}=await import('../src/home-copy.js');
 
 test('editorial scenes appear once and keep the evidence-first hero',()=>{
- for(const id of ['by-story-heading','by-discovery-heading']){
-  assert.equal(main.split('id="'+id+'"').length-1,1,id);
+ assert.equal(main.split('id="guided-entry-heading"').length-1,1,'one walkthrough heading');
+ // The repeated route, evidence-story, discovery and closing scenes are gone.
+ for(const removed of ['by-discovery-heading','by-story-heading','bx-cta-title','bx-desk-stack','resources-heading']){
+  assert.ok(!main.includes(removed),removed);
  }
  assert.match(main,/mountHeroInstrument\(document\.querySelector\('\.hero'\),state\.language\)/);
  const page=main.slice(main.indexOf('<main id="top"'));
- // The two narrative scenes run together, then the scholarships, then the desk.
- assert.ok(page.indexOf('storySection({')<page.indexOf('discoverySection({'));
- assert.ok(page.indexOf('discoverySection({')<page.indexOf('opportunitySection({'));
- assert.ok(page.indexOf('opportunitySection({')<page.indexOf('resourcesSection({'));
- assert.ok(page.indexOf('resourcesSection({')<page.indexOf('workbenchSection({'));
+ // One walkthrough, then the scholarships, then the workspace tools.
+ assert.ok(page.indexOf('walkthroughSection({')<page.indexOf('opportunitySection({'));
+ assert.ok(page.indexOf('opportunitySection({')<page.indexOf('workbenchSection({'));
+ assert.ok(!page.includes('discoverySection(')&&!page.includes('ctaSection(')&&!page.includes('resourcesSection('));
 });
 
-test('story scenes provide three languages and meaningful routes',()=>{
- const narrative=Object.values(homeCopy).map(language=>[
-  language.story.eyebrow, language.story.title, language.discovery.eyebrow, language.discovery.title
- ]).flat().join(' ');
- for(const phrase of ['از مدرک تا فرصت','له سند څخه تر فرصت','FROM EVIDENCE TO OPPORTUNITY','کشف فرصت‌ها','فرصتونه ومومئ','DISCOVER POSSIBILITIES']){
-  assert.ok(narrative.toLowerCase().includes(phrase.toLowerCase()),phrase);
- }
- // The Persian and Pashto headings are data, not literals in the template.
+test('the walkthrough provides three languages and opens the detailed example',()=>{
+ // The Persian and Pashto walkthrough copy is data, not literals in the template.
  for(const lang of ['fa','ps']){
-  assert.match(homeCopy[lang].story.title,/[\u0600-\u06ff]/);
-  assert.match(homeCopy[lang].discovery.title,/[\u0600-\u06ff]/);
+  for(const text of [homeCopy[lang].chain.eyebrow,homeCopy[lang].chain.title,homeCopy[lang].story.lead,homeCopy[lang].story.cta])assert.match(text,/[\u0600-\u06ff]/);
  }
+ assert.equal(homeCopy.en.chain.eyebrow,'How it works');
  assert.match(main,/class="by-story-link" href="#guided-demo" data-open="#guided-demo"/);
- assert.match(main,/class="by-story-link" href="#research-explorer-mount" data-open="\.resources"/);
+ // The full explorer is reached through its task route from the discovery section.
+ assert.match(main,/class="editorial-browse-all" href="\$\{taskRouteHref\('find'\)\}"/);
  assert.match(main,/Concept illustration/);
 });
 
@@ -42,7 +38,7 @@ test('story motion has static fallback and responsive layouts',()=>{
  assert.match(css,/@supports\s*\(animation-timeline:\s*view\(\)\)/);
  assert.match(css, /prefers-reduced-motion:\s*reduce/);
  assert.match(design, /max-width:\s*430px/);
- assert.match(css, /by-discovery-scene/);
+ assert.doesNotMatch(css, /by-discovery/);
  assert.match(css, /by-story-scene/);
 });
 
@@ -56,7 +52,9 @@ test('workspace shortcuts point to mounted destinations and hash routing waits f
  assert.ok(!overview.includes("'local-assessment'"));
  assert.match(main,/const lazyShortcut=\{/);
  assert.match(main,/ensureMount\(lazyShortcut\)\.then/);
- assert.match(main,/target\.scrollIntoView/);
+ assert.match(main,/destination\.scrollIntoView\(\{behavior:'instant',block:'start'\}\)/);
+ // Keyboard focus follows the view to the mounted destination.
+ assert.match(main,/target\.focus\(\{preventScroll:true\}\)/);
  assert.match(main,/location\.hash!=='#'\+id/);
 });
 
@@ -83,8 +81,9 @@ test('landing narrative does not repeat the navigation or explanatory card grids
  assert.ok(!main.includes('<section class="how-it-works"'));
  assert.ok(!main.includes('<section class="editorial-pillars"'));
  assert.ok(!main.includes('<section class="editorial-study-band"'));
- assert.match(main,/class="guided-entry bx-section/);
- assert.match(main,/class="pathfinder-dashboard bx-section"/);
+ assert.match(main,/class="guided-entry by-story-scene bx-walkthrough"/);
+ // PathFinder is a workspace panel, not a full page band.
+ assert.match(main,/<details class="pathfinder-dashboard pathfinder-panel" id="pathfinder">/);
  assert.match(main,/class="journey-more"/);
 });
 
@@ -92,7 +91,7 @@ test('landing narrative does not repeat the navigation or explanatory card grids
 test('PathFinder links to real research destinations and uses a connected editorial layout',()=>{
  assert.match(main,/\['#research-explorer-mount',\s*'#documents-mount',\s*'#eligibility-mount',\s*'#research-explorer-mount',\s*'#next-steps'\]/);
  assert.ok(!main.includes("['#research-explorer','#documents-mount'"));
- assert.match(design,/\.site \.pathfinder-dashboard\{/);
+ assert.match(design,/\.site \.pathfinder-panel-body\{/);
  assert.match(design,/grid-template-columns:minmax\(0,\.7fr\) minmax\(0,1\.3fr\)/);
  assert.match(main,/pathfinder-live/);
 });
@@ -107,7 +106,7 @@ test('profile and documents deep links mount the workspace inside its disclosure
 });
 
 test('PathFinder uses logical indentation in both text directions',()=>{
- const pathfinderCss=design.slice(design.indexOf('.site .pathfinder-dashboard'));
+ const pathfinderCss=design.slice(design.indexOf('.site .pathfinder-panel-body'));
  // The route is a grid, so it mirrors by layout rather than by physical offsets.
  assert.match(pathfinderCss,/@media\(min-width:920px\)\{\.site \.pf-board\{grid-template-columns:minmax\(0,\.7fr\) minmax\(0,1\.3fr\)/);
  assert.match(pathfinderCss,/\.site \.pf-outcome::before\{[^}]*inset-inline-start:14px/);
@@ -124,7 +123,7 @@ test('language rerenders restore active lazy deep links',()=>{
 
 
 test('final PathFinder rules reset earlier physical offsets and transforms',()=>{
- const pathfinderCss=design.slice(design.indexOf('.site .pathfinder-dashboard'));
+ const pathfinderCss=design.slice(design.indexOf('.site .pathfinder-panel-body'));
  assert.match(pathfinderCss,/display:grid/);
  assert.doesNotMatch(pathfinderCss,/inset-inline-start:-31px/);
  assert.doesNotMatch(pathfinderCss,/transform:translateX/);
@@ -146,8 +145,9 @@ test('removed landing sections do not retain dead homepage CSS',()=>{
   assert.ok(!css.includes(dead),'obsolete CSS target: '+dead);
  }
  assert.match(css,/#top>\.by-story-scene/);
- assert.match(css,/#top>\.by-discovery-scene/);
- assert.match(design,/\.site \.pathfinder-dashboard\{/);
+ assert.doesNotMatch(css,/by-discovery/);
+ assert.doesNotMatch(design,/bx-desk|bx-cta|bx-chain|bx-resources-strip/);
+ assert.match(design,/\.site \.pathfinder-panel-body\{/);
 });
 
 

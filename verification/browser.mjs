@@ -124,6 +124,9 @@ try {
   }
   if(await disclosure.evaluate(el=>el.open))await disclosure.locator('summary').click();
   if (width === 1280) {
+    // PathFinder is a collapsed workspace panel; open it like a reader would.
+    await page.locator('#pathfinder > summary').click();
+    await expect(page.locator('#pathfinder')).toHaveAttribute('open','');
     const pathfinder = page.locator('.pathfinder-timeline');
     await pathfinder.locator('a[href="#eligibility-mount"]').click();
     await expect(page.locator('#eligibility-form')).toBeVisible();
@@ -229,7 +232,8 @@ try {
     // The old editorial-pillars and how-it-works bands were removed; the
     // story and discovery scenes now sit between entry, selection and guidance.
     // Narrative scenes first, then the featured scholarships, the full list, and the desk.
-    const order=['.hero','.guided-entry','.by-story-scene','.by-discovery-scene','.editorial-selected','.bx-resources-strip','.bx-workspace'].map(box);
+    // One walkthrough, one discovery section with the explorer, then the workspace.
+    const order=['.hero','.guided-entry','.editorial-selected','.bx-workspace'].map(box);
     const selected=box('.editorial-selected');
     const network=document.querySelector('.bx-landing-art svg');
     return {order,selected,imageLoaded:!!network&&network.getBoundingClientRect().width>0};

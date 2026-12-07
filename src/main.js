@@ -176,7 +176,7 @@ function bindStoryMotion(site){
    if(!cancelled&&site.isConnected&&!reduced.matches)dispose=mountMotionStory(site,()=>false);
   }).catch(error=>recordClientError('story_motion',error));
  });
- for(const scene of site.querySelectorAll('.by-story-visual,.by-discovery-art,.pathfinder-timeline,#sample-results'))observer.observe(scene);
+ for(const scene of site.querySelectorAll('.by-story-visual,.pathfinder-timeline,#sample-results'))observer.observe(scene);
  return ()=>{cancelled=true;observer.disconnect();dispose?.();};
 }
 
@@ -200,12 +200,12 @@ function bindPathfinderMap(language){
  void loadMap();
 }
 
-function render(){mountGeneration++;cleanupResearch?.();cleanupResearch=undefined;cleanupStory?.();cleanupHeroInstrument?.();cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo','bx-hero-demo','pathfinder-map','assistant','journey-more'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
+function render(){mountGeneration++;cleanupResearch?.();cleanupResearch=undefined;cleanupStory?.();cleanupHeroInstrument?.();cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo','bx-hero-demo','pathfinder-panel','pathfinder-map','assistant','journey-more'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
 const j=journeyCopy[state.language];
 const ed={
-en:{platform:"Platform",check:"Check a source",prepare:"Your profile",scholarships:"Scholarships",resources:"Resources",about:"About",headlineHtml:'Start with the <span class="by-hero-accent">documents you have.</span>',lead:"Build a profile from your transcript, review what was extracted, and check it against scholarship requirements.",explore:"Explore Scholarships",pillars:[["Start with what you have","Review your information and documents when you are ready."],["Understand each requirement","See what is met, not met, or still unknown — without guessing."],["Find your next step","Turn missing evidence and unanswered questions into a practical plan."]],curated:"A place to begin.",selected:"Opportunities to explore",note:"Browse opportunities with source and verification status. Sample data is always identified.",view:"Browse scholarships",heroNote:"Explore without an account. Nothing is submitted on your behalf."},
-fa:{platform:"پلتفرم",check:"بررسی منبع",prepare:"پروفایل شما",scholarships:"بورسیه‌ها",resources:"منابع",about:"دربارهٔ ما",headlineHtml:'با مدارکی که دارم، <span class="by-hero-accent">از کجا شروع کنم؟</span>',lead:"از روی کارنامهٔ خود پروفایل بسازید، اطلاعات آن را بازبینی کنید و شرایط بورسیه را بسنجید.",explore:"جست‌وجوی بورسیه‌ها",pillars:[["از داشته‌های خود شروع کنید","هر زمان آماده بودید، اطلاعات و مدارک خود را بررسی کنید."],["شرایط را روشن بفهمید","ببینید کدام شرایط برآورده شده، نشده یا هنوز نامشخص است."],["گام بعدی را پیدا کنید","پرسش‌ها و مدارک ناقص را به یک برنامهٔ عملی تبدیل کنید."]],curated:"جایی برای شروع.",selected:"فرصت‌هایی برای بررسی",note:"فرصت‌ها را همراه با وضعیت منبع و صحت‌سنجی بررسی کنید. داده‌های نمونه مشخص شده‌اند.",view:"مشاهدهٔ بورسیه‌ها",heroNote:"بدون حساب کاربری ببینید. هیچ درخواستی از طرف شما ارسال نمی‌شود."},
-ps:{platform:"پلېټفارم",check:"سرچینه وګورئ",prepare:"ستاسو پروفایل",scholarships:"بورسونه",resources:"سرچینې",about:"زموږ په اړه",headlineHtml:'له خپلو شته اسنادو <span class="by-hero-accent">څنګه پیل وکړم؟</span>',lead:"له خپلو نومرو پروفایل جوړ کړئ، راایستل شوي معلومات وګورئ او د بورس شرطونه وارزوئ.",explore:"بورسونه وپلټئ",pillars:[["له شته معلوماتو پیل وکړئ","کله چې چمتو وئ خپل معلومات او اسناد وګورئ."],["هر شرط درک کړئ","وګورئ کوم شرطونه پوره، ناپوره یا لا هم نامعلوم دي."],["راتلونکی ګام ومومئ","ناڅرګندې پوښتنې په عملي پلان بدلې کړئ."]],curated:"د پیل ځای.",selected:"د څېړلو فرصتونه",note:"فرصتونه د سرچینې او تایید له حالت سره وګورئ. بېلګې په ښکاره نښه کېږي.",view:"بورسونه وګورئ",heroNote:"له حساب پرته وګورئ. ستاسو په استازیتوب هېڅ غوښتنلیک نه لېږل کېږي."}
+en:{platform:"Platform",check:"Check a source",prepare:"Your profile",scholarships:"Scholarships",resources:"Resources",about:"About",headlineHtml:'Start with the <span class="by-hero-accent">documents you have.</span>',lead:"Build a profile from your transcript, review what was extracted, and check it against scholarship requirements.",explore:"Browse scholarships",pillars:[["Start with what you have","Review your information and documents when you are ready."],["Understand each requirement","See what is met, not met, or still unknown — without guessing."],["Find your next step","Turn missing evidence and unanswered questions into a practical plan."]],curated:"A place to begin.",selected:"Opportunities to explore",note:"Browse opportunities with source and verification status. Sample data is always identified.",view:"Browse scholarships",heroNote:"Explore without an account. Nothing is submitted on your behalf."},
+fa:{platform:"پلتفرم",check:"بررسی منبع",prepare:"پروفایل شما",scholarships:"بورسیه‌ها",resources:"منابع",about:"دربارهٔ ما",headlineHtml:'با مدارکی که دارم، <span class="by-hero-accent">از کجا شروع کنم؟</span>',lead:"از روی کارنامهٔ خود پروفایل بسازید، اطلاعات آن را بازبینی کنید و شرایط بورسیه را بسنجید.",explore:"مشاهدهٔ بورسیه‌ها",pillars:[["از داشته‌های خود شروع کنید","هر زمان آماده بودید، اطلاعات و مدارک خود را بررسی کنید."],["شرایط را روشن بفهمید","ببینید کدام شرایط برآورده شده، نشده یا هنوز نامشخص است."],["گام بعدی را پیدا کنید","پرسش‌ها و مدارک ناقص را به یک برنامهٔ عملی تبدیل کنید."]],curated:"جایی برای شروع.",selected:"فرصت‌هایی برای بررسی",note:"فرصت‌ها را همراه با وضعیت منبع و صحت‌سنجی بررسی کنید. داده‌های نمونه مشخص شده‌اند.",view:"مشاهدهٔ بورسیه‌ها",heroNote:"بدون حساب کاربری ببینید. هیچ درخواستی از طرف شما ارسال نمی‌شود."},
+ps:{platform:"پلېټفارم",check:"سرچینه وګورئ",prepare:"ستاسو پروفایل",scholarships:"بورسونه",resources:"سرچینې",about:"زموږ په اړه",headlineHtml:'له خپلو شته اسنادو <span class="by-hero-accent">څنګه پیل وکړم؟</span>',lead:"له خپلو نومرو پروفایل جوړ کړئ، راایستل شوي معلومات وګورئ او د بورس شرطونه وارزوئ.",explore:"بورسونه وګورئ",pillars:[["له شته معلوماتو پیل وکړئ","کله چې چمتو وئ خپل معلومات او اسناد وګورئ."],["هر شرط درک کړئ","وګورئ کوم شرطونه پوره، ناپوره یا لا هم نامعلوم دي."],["راتلونکی ګام ومومئ","ناڅرګندې پوښتنې په عملي پلان بدلې کړئ."]],curated:"د پیل ځای.",selected:"د څېړلو فرصتونه",note:"فرصتونه د سرچینې او تایید له حالت سره وګورئ. بېلګې په ښکاره نښه کېږي.",view:"بورسونه وګورئ",heroNote:"له حساب پرته وګورئ. ستاسو په استازیتوب هېڅ غوښتنلیک نه لېږل کېږي."}
 }[state.language]||null;
 const pathUI={
 en:{eyebrow:'PATHFINDER',title:'Your path, mapped.',steps:[['Discover','Find promising opportunities.'],['Document','Collect and review your evidence.'],['Qualify','Check each requirement without guessing.'],['Apply','Use the institution’s official application route.'],['Follow up','Review dates and next actions.']],barrier:'Your next actions',note:'Guidance appears here when an assessment is available. Nothing is marked complete without evidence.'},
@@ -306,6 +306,9 @@ queueMicrotask(()=>{
 });
 }
 // Only a localized action message is propagated; never broadcast private profile data.
+// PathFinder is a collapsed workspace panel; a real result must never be
+// written into it unseen, so open the panel whenever next steps arrive.
+function revealNextSteps(actions){const panel=actions.closest('details');if(panel)panel.open=true;}
 function paintNextEmpty(){const actions=document.querySelector('#next-actions');if(!actions)return;const t=journeyCopy[state.language];actions.innerHTML=`<p class="empty-note">${esc(t.nextEmpty)} <a href="#assistant">${esc(t.nextEmptyCta)}</a></p>`;}
 document.addEventListener('bursyar:local-next',event=>{
  hasLocalAssessment=typeof event.detail==='string'&&!!event.detail;
@@ -317,6 +320,7 @@ document.addEventListener('bursyar:local-next',event=>{
  actions.replaceChildren();
  if(typeof event.detail==='string'&&event.detail){
   const p=document.createElement('p');p.textContent=event.detail;p.lang=state.language;actions.append(p);
+  revealNextSteps(actions);
  }else{
   paintNextEmpty();
  }
@@ -350,7 +354,7 @@ document.addEventListener('bursyar:compilation',event=>{
   if(!active){paintNextEmpty();return;}
   const fields=result.querySelector('fieldset');
   const guidance=result.querySelector('#barrier-guidance');
-  if(fields)actions.replaceChildren(...[fields,guidance].filter(Boolean));
+  if(fields){actions.replaceChildren(...[fields,guidance].filter(Boolean));revealNextSteps(actions);}
  });
 });
 document.addEventListener('bursyar:identity',()=>{
@@ -384,8 +388,14 @@ function revealHashTarget(){
    if(location.hash!=='#'+id||!target.isConnected||!target.childElementCount)return;
    requestAnimationFrame(()=>{
     if(location.hash!=='#'+id)return;
-    if(id==='research-explorer')target.querySelector('#research-title')?.scrollIntoView({behavior:'instant',block:'start'});
-    else target.scrollIntoView({behavior:'instant',block:'start'});
+    const destination=id==='research-explorer'?target.querySelector('#research-title')??target:target;
+    destination.scrollIntoView({behavior:'instant',block:'start'});
+    // Move keyboard focus with the view, so Tab continues from the destination
+    // (the hero's two actions land here) instead of from the top of the page.
+    if(!target.contains(document.activeElement)){
+     if(!target.hasAttribute('tabindex'))target.setAttribute('tabindex','-1');
+     target.focus({preventScroll:true});
+    }
    });
   });
   return;

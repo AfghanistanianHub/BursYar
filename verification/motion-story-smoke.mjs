@@ -84,7 +84,10 @@ try {
           await page.waitForTimeout(250);
           assert.equal(await page.evaluate(motionLoaded),false,'Reduced motion should avoid the optional Motion download');
         }
-        const sceneSelectors=['.by-story-visual','.by-discovery-art','.editorial-opportunity','.pathfinder-timeline > li','.by-story-scene-copy','.by-discovery-heading','.editorial-selected-heading','.pathfinder-intro'];
+        // PathFinder is a collapsed workspace panel: open it so its staggered
+        // route is part of the scroll story being checked.
+        await page.locator('#pathfinder > summary').click();
+        const sceneSelectors=['.by-story-visual','.editorial-opportunity','.pathfinder-timeline > li','.by-story-scene-copy','.editorial-selected-heading'];
         const scenes=page.locator(sceneSelectors.join(', '));
         for(const selector of sceneSelectors){
           assert(await page.locator(selector).count()>0,'Missing section: '+selector);
@@ -93,7 +96,7 @@ try {
           await scene.scrollIntoViewIfNeeded();
           await page.waitForTimeout(900);
           assert(await scene.isVisible());
-          const targets=scene.locator('.by-story-outcome, .by-discovery-marker-copy, .editorial-opportunity-num, .pathfinder-index, h2');
+          const targets=scene.locator('.by-story-outcome, .editorial-opportunity-num, .pathfinder-index, h2');
           assert(await targets.count()>0,'Story scene must contain animation targets');
           await page.waitForFunction(elements=>elements.every(element=>element.style.opacity===''&&element.style.transform===''),await targets.elementHandles(),{timeout:5000});
         }
@@ -107,22 +110,17 @@ try {
         }
         assert.equal(await page.locator('html').getAttribute('dir'),language==='en'?'ltr':'rtl');
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow');
-        if(width<=900){
-          // Art is stacked under the heading on compact layouts. Frame the
-          // heading first so the sticky header cannot obscure it in evidence.
-          await page.locator('.by-discovery-heading').evaluate(element=>
-            element.scrollIntoView({block:'start',behavior:'instant'}));
-        }else{
-          await page.locator('.by-discovery-art').scrollIntoViewIfNeeded();
-        }
+        // Frame the walkthrough heading so the sticky header cannot obscure it.
+        await page.locator('#guided-entry-heading').evaluate(element=>
+          element.scrollIntoView({block:'start',behavior:'instant'}));
         await page.waitForTimeout(1400);
-        const discoveryHeadingVisible=await page.evaluate(()=>{
-          const heading=document.querySelector('#by-discovery-heading').getBoundingClientRect();
+        const walkthroughHeadingVisible=await page.evaluate(()=>{
+          const heading=document.querySelector('#guided-entry-heading').getBoundingClientRect();
           const header=document.querySelector('.site>.header').getBoundingClientRect();
           return heading.top>=header.bottom-1&&heading.bottom<=innerHeight+1;
         });
-        assert(discoveryHeadingVisible,'Discovery heading must clear the sticky header');
-        await page.screenshot({path:`motion-evidence/${language}-${width}-${reducedMotion}-discovery.png`});
+        assert(walkthroughHeadingVisible,'Walkthrough heading must clear the sticky header');
+        await page.screenshot({path:`motion-evidence/${language}-${width}-${reducedMotion}-walkthrough.png`});
         const resources=page.locator('details.resources');
         if(!(await resources.evaluate(node=>node.open)))await resources.locator('summary').first().click();
         const detailButton=page.locator('#sample-results .detail-button').first();
@@ -160,7 +158,7 @@ try {
         await page.evaluate(()=>scrollTo(0,0));
         await page.locator('.by-story-visual').scrollIntoViewIfNeeded();
         await page.waitForTimeout(150);
-        assert(await page.locator('.by-story-outcome, .by-discovery-marker-copy, .editorial-opportunity-num, .pathfinder-index').evaluateAll(nodes=>nodes.every(n=>n.style.opacity===''&&n.style.transform==='')),'Reduced motion must leave no inline opacity');
+        assert(await page.locator('.by-story-outcome, .editorial-opportunity-num, .pathfinder-index').evaluateAll(nodes=>nodes.every(n=>n.style.opacity===''&&n.style.transform==='')),'Reduced motion must leave no inline opacity');
         const demo=page.locator('#guided-demo');
         if(!(await demo.evaluate(node=>node.open)))await demo.locator('summary').click();
         const requirement=page.locator('#analysis-workspace .aw-req').nth(1);

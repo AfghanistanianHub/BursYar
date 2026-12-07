@@ -39,12 +39,11 @@ try{
     // The animated nodes are the cards and markers inside the scenes, not the
     // scenes themselves.
     const paper=document.querySelector('.by-story-paper');
-    const marker=document.querySelector('.by-discovery-marker');
     const particle=document.querySelector('.by-story-particle');
     const route=document.querySelector('.by-story-route');
     const scene=document.querySelector('.by-story-scene');
     const read=el=>el?{timeline:getComputedStyle(el).animationTimeline,name:getComputedStyle(el).animationName}:null;
-    return {paper:read(paper),marker:read(marker),particle:read(particle),
+    return {paper:read(paper),particle:read(particle),
      onLane:particle?getComputedStyle(particle).offsetPath!=='none':false,
      // Below 900px the story stacks and removes the desktop diagram, so the
      // connector and the fragment lane are not rendered: assertions about their
@@ -59,7 +58,6 @@ try{
    // the anonymous view() form, but never a timer or an auto timeline.
    const scrollTimeline=timeline=>timeline==='view()'||timeline==='--evidence-scene';
    check(scrollTimeline(narrative.paper?.timeline),`${label}: story paper lost its view timeline (${JSON.stringify(narrative.paper)})`);
-   check(scrollTimeline(narrative.marker?.timeline),`${label}: discovery marker lost its view timeline (${JSON.stringify(narrative.marker)})`);
    check(narrative.sceneTimeline==='--evidence-scene',`${label}: evidence scene lost its named view timeline (${narrative.sceneTimeline})`);
    // Document-specific particle transition: the fragments must ride the evidence
    // lanes and be driven by the scroll, not by a fixed position or a timer.

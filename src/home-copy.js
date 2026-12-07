@@ -39,7 +39,7 @@ const en = {
   ]
  },
  chain: {
-  eyebrow: 'The route',
+  eyebrow: 'How it works',
   title: 'One document. Four honest states.',
   lead: 'Each stage is something you can open, review and correct. Nothing is inferred from a name, a country or a guess.',
   steps: [
@@ -186,7 +186,7 @@ const fa = {
   ]
  },
  chain: {
-  eyebrow: 'مسیر',
+  eyebrow: 'چگونه کار می‌کند',
   title: 'یک مدرک، چهار وضعیت صادقانه.',
   lead: 'هر مرحله را می‌توانید باز کنید، بازبینی و اصلاح کنید. هیچ چیز از روی نام، کشور یا حدس ساخته نمی‌شود.',
   steps: [
@@ -333,7 +333,7 @@ const ps = {
   ]
  },
  chain: {
-  eyebrow: 'لاره',
+  eyebrow: 'دا څنګه کار کوي',
   title: 'یو سند، څلور رښتیني حالتونه.',
   lead: 'هر پړاو پرانیستلای، بیاکتلای او سمولای شئ. هېڅ شی له نوم، هېواد یا اټکل څخه نه جوړېږي.',
   steps: [

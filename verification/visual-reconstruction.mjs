@@ -10,11 +10,9 @@ mkdirSync('verification/reconstruction', {recursive: true});
 
 const sections = [
   ['hero', '.hero'],
-  ['guided', '.guided-entry'],
-  ['story', '.by-story-scene'],
+  ['walkthrough', '.guided-entry'],
   ['selected', '.editorial-selected'],
-  ['discovery', '.by-discovery-scene'],
-  ['pathfinder', '.pathfinder-dashboard'],
+  ['workspace', '.bx-workspace'],
   ['footer', '.site > footer'],
 ];
 
@@ -55,8 +53,7 @@ try {
       await page.screenshot({path: `verification/reconstruction/${prefix}-full-1440.png`, fullPage: true});
       await page.emulateMedia({reducedMotion: 'no-preference'});
     } else {
-      await shoot(page, `story-1440-${language}`, page.locator('.by-story-scene'));
-      await shoot(page, `discovery-1440-${language}`, page.locator('.by-discovery-scene'));
+      await shoot(page, `walkthrough-1440-${language}`, page.locator('.by-story-scene'));
     }
     await context.close();
   }

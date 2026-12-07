@@ -5,7 +5,6 @@ import { animate, frame, inView } from 'motion';
 export function mountMotionStory(root, isPaused) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const stops = [];
-  const backgrounds = [];
   const running = new Map();
   let disposed = false;
   const blocked = () => disposed || reduced.matches || isPaused() || document.hidden;
@@ -149,35 +148,20 @@ export function mountMotionStory(root, isPaused) {
   workspaceObserver?.observe(workspace,{childList:true});
 
   if ('IntersectionObserver' in window) {
-    for (const scene of root.querySelectorAll('.by-discovery-art')) {
-      const layer = document.createElement('span');
-      layer.className = 'by-motion-background';
-      layer.setAttribute('aria-hidden','true');
-      layer.style.cssText = 'position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:0;opacity:0;background:radial-gradient(ellipse at center,rgba(30,58,95,.07),transparent 72%)';
-      scene.prepend(layer);
-      backgrounds.push(layer);
-      stops.push(inView(scene,() => {
-        play(layer,{opacity:[0,1,0]},{duration:1.2,ease:'easeInOut'});
-        return () => stop(layer);
-      },{amount:0.3}));
-    }
     const groups = [
-      ['.by-story-visual','.by-story-outcome',0.8,8,0.58],
-      ['.by-discovery-art','.by-discovery-marker-copy',0.8,8,0.58],
+      // The sample outcome cards carry small text: rise, never fade.
+      ['.by-story-visual','.by-story-outcome',1,8,0.58],
       ['.editorial-opportunity','.editorial-opportunity-num',0.9,0,0.36],
       ['.pathfinder-timeline','.pathfinder-index',0.9,0,0.36],
-      // Section progression: each operational group arrives in reading order.
-      // Movement only (opacity stays 1), so text never passes through a lower
-      // contrast while it settles, nothing is hidden from a fast scroller, and
-      // only transforms change, so no layout shift is added.
-      ['.guided-entry','.guided-option',1,6,0.4],
-      ['.bx-desk-stack','.bx-desk-sheet',1,10,0.5],
+      // Section progression: each group arrives in reading order. Movement
+      // only (opacity stays 1), so text never passes through a lower contrast
+      // while it settles, nothing is hidden from a fast scroller, and only
+      // transforms change, so no layout shift is added.
+      ['.bx-walk-steps','li',1,6,0.4],
+      ['.bx-startbar','.guided-option',1,6,0.4],
       ['.pf-outcomes','.pf-outcome',1,8,0.44],
-      ['.bx-cta-inner','.bx-cta-art',1,8,0.5],
       ['.by-story-scene-copy','h2',0.96,5,0.42],
-      ['.by-discovery-heading','h2',0.96,5,0.42],
-      ['.editorial-selected-heading','h2',0.96,5,0.42],
-      ['.pathfinder-intro','h2',0.96,5,0.42]
+      ['.editorial-selected-heading','h2',0.96,5,0.42]
     ];
     for (const [selector,target,opacity,distance,duration] of groups) {
       for (const scene of root.querySelectorAll(selector)) {
@@ -202,7 +186,6 @@ export function mountMotionStory(root, isPaused) {
     workspaceObserver?.disconnect();
     stops.forEach(unsubscribe => unsubscribe());
     cancel();
-    backgrounds.forEach(layer => layer.remove());
     reduced.removeEventListener('change',onPreference);
     document.removeEventListener('visibilitychange',onPreference);
     button?.removeEventListener('click',onPreference);

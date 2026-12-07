@@ -114,6 +114,8 @@ try{
   });
   const eligibilityLink=()=>page.locator('.pathfinder-timeline a[href="#eligibility-mount"]').first();
   await check('J02b','"Assess eligibility" reveals the assessment instead of a collapsed summary',async()=>{
+    // PathFinder is a collapsed workspace panel; open it before following its route.
+    if(!await page.locator('#pathfinder').evaluate(el=>el.open))await page.locator('#pathfinder > summary').click();
     await eligibilityLink().click();
     await page.waitForSelector('#eligibility-example',{timeout:15000});
     await page.waitForFunction(()=>document.querySelector('#eligibility-example')?.open===true,undefined,{timeout:5000}).catch(()=>{});
@@ -428,6 +430,7 @@ try{
     // The illustration is lazy-mounted; activate a visible deep link instead of
     // assuming a previous scroll already loaded it.
     const link=gpage.locator('.pathfinder-timeline a[href="#eligibility-mount"]').first();
+    if(await link.count()&&!await gpage.locator('#pathfinder').evaluate(el=>el.open))await gpage.locator('#pathfinder > summary').click();
     if(await link.count())await link.click();
     else{const summary=gpage.locator('#eligibility-example > summary');if(await summary.count())await summary.click();}
     await gpage.waitForSelector('#eligibility-form select[name=degree]',{timeout:15000});

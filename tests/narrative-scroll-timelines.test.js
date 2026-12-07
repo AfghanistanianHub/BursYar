@@ -14,7 +14,7 @@ test('scene clipping does not turn the scene into a scroll container', () => {
  // overflow:hidden makes the scene the nearest scrollport for its children, so
  // every view() timeline inside it freezes at one progress value: the paper and
  // the markers never moved as the reader scrolled.
- for(const selector of ['#top>.by-story-scene{','#top>.by-discovery-scene{']){
+ for(const selector of ['#top>.by-story-scene{']){
   const rule=block(selector);
   assert.match(rule,/overflow:clip/);
   assert.doesNotMatch(rule,/overflow:hidden/);
@@ -59,6 +59,6 @@ test('the story markup carries a reader shell and both outcome lanes', () => {
 
 test('entrances for text-bearing cards rise instead of fading', () => {
  // A fade put visible copy at 2.3–4.1:1 contrast; only decorative artwork fades.
- for(const name of ['by-story-paper-arrive','by-story-guidance-arrive','by-discovery-marker-enter'])assert.doesNotMatch(keyframes(name),/opacity/);
+ for(const name of ['by-story-paper-arrive','by-story-guidance-arrive'])assert.doesNotMatch(keyframes(name),/opacity/);
  assert.match(keyframes('bursyar-story-artwork'),/opacity/);
 });
