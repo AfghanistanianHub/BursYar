@@ -12,7 +12,7 @@ export function createFirebaseVerifier({projectId, credential=applicationDefault
   else app=initializeApp({projectId,credential},'bursyar-inference');
   const auth=getAuth(app);
   if(webApiKey===undefined)return async token => auth.verifyIdToken(token,true);
-  const checkAccount=createFirebaseAccountCheck({projectId,webApiKey,...(accountFetch?{fetchImpl:accountFetch}:{})});
+  const checkAccount=createFirebaseAccountCheck({projectId,webApiKey,onFailure:onVerificationFailure,...(accountFetch?{fetchImpl:accountFetch}:{})});
   return async token => {
     let decoded;
     try{decoded=await auth.verifyIdToken(token,false);}
