@@ -1,3 +1,4 @@
+import {apiCredentials} from './api-credentials.js';
 import {getInferenceToken} from './auth.js';
 import {validProfileValue} from '../engine/profile-schema.js';
 
@@ -84,7 +85,7 @@ export function mountAcademicEvidence(root,language='en'){
  async function api(method,values){
   const token=await getInferenceToken();
   if(epoch!==ownEpoch)throw Error('Identity changed');
-  const result=await fetch('/api/profile',{method,credentials:'omit',headers:{authorization:`Bearer ${token}`,'content-type':'application/json'},...(values?{body:JSON.stringify({consent:true,values})}:{}),signal:AbortSignal.timeout(15000)});
+  const result=await fetch('/api/profile',{method,credentials:apiCredentials(),headers:{authorization:`Bearer ${token}`,'content-type':'application/json'},...(values?{body:JSON.stringify({consent:true,values})}:{}),signal:AbortSignal.timeout(15000)});
   if(!result.ok)throw Error('Request failed');
   const data=await result.json();if(epoch!==ownEpoch)throw Error('Identity changed');
   notice=method==='GET'?t.loaded:values?.gpa===null?t.cleared:t.saved;

@@ -88,8 +88,10 @@ export function hostnameAgreement({vercelJson,renderYaml,releaseMd,smokeSource})
   add(false,`vercel.json parses (${error.message})`);
   return {checks,failures};
  }
- const healthRewrite=rewrites.find(row=>row.source==='/health');
- const apiRewrite=rewrites.find(row=>row.source==='/api/:path*');
+ // Production uses the unconditional fallbacks, after any host-scoped Preview routes.
+ const productionRewrites=rewrites.filter(row=>!row.has&&!row.missing);
+ const healthRewrite=productionRewrites.find(row=>row.source==='/health');
+ const apiRewrite=productionRewrites.find(row=>row.source==='/api/:path*');
  const health=urlOf(healthRewrite?.destination??'');
  const api=urlOf(apiRewrite?.destination??'');
  add(Boolean(api),`vercel.json rewrites /api/:path* to an absolute URL (${apiRewrite?.destination??'missing'})`);
