@@ -5,10 +5,17 @@ const theme = readFileSync(new URL('../src/workspace-theme.css', import.meta.url
 const explorer = readFileSync(new URL('../src/research-explorer.js', import.meta.url), 'utf8');
 const index = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
-test('mission 07 theme keeps the approved slate tokens', () => {
-  assert.match(theme, /--bg:#f5f7fb/);
-  assert.match(theme, /--brand:#385675/);
-  assert.match(theme, /--brand-dark:#243f5b/);
+test('colour tokens are declared once, by the design system', () => {
+  // The slate values this theme used to redeclare were always overridden by
+  // design-system.css (imported last); keeping them only hid which one applied.
+  const system = readFileSync(new URL('../src/design-system.css', import.meta.url), 'utf8');
+  for (const file of ['style.css', 'workspace-theme.css', 'editorial-design.css']) {
+    const css = readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8');
+    for (const token of ['--bg', '--ink', '--muted', '--line', '--line-soft', '--brand', '--brand-dark', '--accent', '--surface']) {
+      assert.doesNotMatch(css, new RegExp(`(^|[;{\\s])${token}\\s*:`), `${file} redeclares ${token}`);
+    }
+  }
+  for (const token of ['--ink:#15202b', '--brand:var(--navy)', '--line-soft:', '--accent-bg:']) assert.ok(system.includes(token), token);
 });
 
 test('mission 07 uses no gradients, decorative transitions or rotating accents', () => {

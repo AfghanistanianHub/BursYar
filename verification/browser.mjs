@@ -228,7 +228,8 @@ try {
     const box=selector=>{const el=document.querySelector(selector);return {top:el.offsetTop,bottom:el.offsetTop+el.offsetHeight,width:el.offsetWidth}};
     // The old editorial-pillars and how-it-works bands were removed; the
     // story and discovery scenes now sit between entry, selection and guidance.
-    const order=['.hero','.guided-entry','.by-story-scene','.editorial-selected','.by-discovery-scene','.bx-workspace'].map(box);
+    // Narrative scenes first, then the featured scholarships, the full list, and the desk.
+    const order=['.hero','.guided-entry','.by-story-scene','.by-discovery-scene','.editorial-selected','.bx-resources-strip','.bx-workspace'].map(box);
     const selected=box('.editorial-selected');
     const network=document.querySelector('.bx-landing-art svg');
     return {order,selected,imageLoaded:!!network&&network.getBoundingClientRect().width>0};

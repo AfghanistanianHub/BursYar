@@ -14,9 +14,11 @@ test('editorial scenes appear once and keep the evidence-first hero',()=>{
  }
  assert.match(main,/mountHeroInstrument\(document\.querySelector\('\.hero'\),state\.language\)/);
  const page=main.slice(main.indexOf('<main id="top"'));
- assert.ok(page.indexOf('storySection({')<page.indexOf('opportunitySection({'));
- assert.ok(page.indexOf('opportunitySection({')<page.indexOf('discoverySection({'));
- assert.ok(page.indexOf('discoverySection({')<page.indexOf('workbenchSection({'));
+ // The two narrative scenes run together, then the scholarships, then the desk.
+ assert.ok(page.indexOf('storySection({')<page.indexOf('discoverySection({'));
+ assert.ok(page.indexOf('discoverySection({')<page.indexOf('opportunitySection({'));
+ assert.ok(page.indexOf('opportunitySection({')<page.indexOf('resourcesSection({'));
+ assert.ok(page.indexOf('resourcesSection({')<page.indexOf('workbenchSection({'));
 });
 
 test('story scenes provide three languages and meaningful routes',()=>{

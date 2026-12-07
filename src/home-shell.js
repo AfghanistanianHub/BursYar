@@ -223,7 +223,7 @@ function resourcesSection({copy, t, state, j, ed}) {
  return `<section class="bx-resources-strip" aria-labelledby="resources-heading">
  <div class="bx-inner bx-resources-inner">
   <div class="bx-resources-head"><p class="bx-eyebrow">${esc(ed.resources)}</p><h2 id="resources-heading">${esc(copy.resources.title)}</h2><p class="bx-note">${esc(copy.resources.note)}</p></div>
-  <details class="resources" id="resources"><summary>${esc(copy.resources.open)}</summary><div id="research-explorer-mount"></div><section id="explore" class="section"><div class="section-top"><div><p class="eyebrow">BURS YAR / 01</p><h2>${esc(t.scholarships)}</h2></div><span class="sample-note">${esc(t.demo)}</span></div><div class="filters"><label><span class="sr-only">${esc(t.search)}</span><input id="search" type="search" value="${esc(state.q)}" placeholder="${esc(t.search)}" autocomplete="off"></label><label><span class="sr-only">${esc(t.country)}</span><select id="country"><option value="all">${esc(t.allCountries)}</option>${['Canada', 'Germany', 'Japan'].map((x) => `<option value="${x}" ${state.country === x ? 'selected' : ''}>${esc(localizedCountry(x, state.language))}</option>`).join('')}</select></label><label><span class="sr-only">${esc(t.degree)}</span><select id="level"><option value="all">${esc(t.allLevels)}</option>${['Undergraduate', 'Masters', 'PhD'].map((x) => `<option value="${x}" ${state.level === x ? 'selected' : ''}>${esc(localizedLevel(x, state.language))}</option>`).join('')}</select></label></div><div id="sample-results"><p class="count" role="status"></p><div id="sample-listing"></div></div><div id="detail" aria-live="polite"></div></section><section class="section about" id="about"><p class="eyebrow">BURS YAR / 03</p><h2>${esc(t.missionTitle)}</h2><p>${esc(t.missionCopy)}</p></section></details>
+  <details class="resources" id="resources"><summary>${esc(copy.resources.open)}</summary><div id="research-explorer-mount"></div><section id="explore" class="section"><div class="section-top"><div><p class="eyebrow">${esc(ed.scholarships)}</p><h2>${esc(t.scholarships)}</h2></div><span class="sample-note">${esc(t.demo)}</span></div><div class="filters"><label><span class="sr-only">${esc(t.search)}</span><input id="search" type="search" value="${esc(state.q)}" placeholder="${esc(t.search)}" autocomplete="off"></label><label><span class="sr-only">${esc(t.country)}</span><select id="country"><option value="all">${esc(t.allCountries)}</option>${['Canada', 'Germany', 'Japan'].map((x) => `<option value="${x}" ${state.country === x ? 'selected' : ''}>${esc(localizedCountry(x, state.language))}</option>`).join('')}</select></label><label><span class="sr-only">${esc(t.degree)}</span><select id="level"><option value="all">${esc(t.allLevels)}</option>${['Undergraduate', 'Masters', 'PhD'].map((x) => `<option value="${x}" ${state.level === x ? 'selected' : ''}>${esc(localizedLevel(x, state.language))}</option>`).join('')}</select></label></div><div id="sample-results"><p class="count" role="status"></p><div id="sample-listing"></div></div><div id="detail" aria-live="polite"></div></section><section class="section about" id="about"><p class="eyebrow">${esc(ed.about)}</p><h2>${esc(t.missionTitle)}</h2><p>${esc(t.missionCopy)}</p></section></details>
  </div>
 </section>`;
 }
@@ -241,8 +241,6 @@ function ctaSection({copy, j}) {
   <div class="bx-cta-art" aria-hidden="true">
    <span class="bx-cta-sheet"><i></i><i></i><i></i><i></i></span>
    <span class="bx-cta-check">✓</span>
-   <span class="bx-cta-route"></span>
-   <span class="bx-cta-target">${esc(copy.cta.secondary)} <span aria-hidden="true">↗</span></span>
   </div>
  </div>
 </section>`;
@@ -251,7 +249,7 @@ function ctaSection({copy, j}) {
 function footer({copy, t, ed}) {
  return `<footer class="bx-footer"><div class="bx-footer-grid">
   <div class="bx-footer-brand"><strong>${esc(t.brand)}</strong><p>${esc(copy.footer.tagline)}</p><p class="bx-note">${esc(copy.footer.privacyNote)}</p></div>
-  <div><h2>${esc(copy.footer.explore)}</h2><ul><li><a href="${taskRouteHref('find')}">${esc(ed.scholarships)}</a></li><li><a href="#resources" data-open=".resources">${esc(copy.footer.sources)}</a></li><li><a href="#getting-started">${esc(copy.chain.start)}</a></li></ul></div>
+  <div><h2>${esc(copy.footer.explore)}</h2><ul><li><a href="${taskRouteHref('find')}">${esc(ed.scholarships)}</a></li><li><a href="${taskRouteHref('check')}">${esc(ed.check)}</a></li><li><a href="#getting-started">${esc(copy.chain.start)}</a></li></ul></div>
   <div><h2>${esc(copy.footer.trust)}</h2><ul><li><a href="#trust-explainer">${esc(copy.footer.howItWorks)}</a></li><li><a href="#editorial-selected">${esc(copy.footer.sources)}</a></li><li><a href="#about" data-open=".resources">${esc(copy.footer.privacy)}</a></li></ul></div>
   <div><h2>${esc(copy.footer.account)}</h2><ul><li><a href="${taskRouteHref('prepare')}">${esc(copy.footer.signIn)}</a></li><li><a href="#dashboard">${esc(copy.footer.dashboard)}</a></li></ul></div>
  </div><div class="bx-footer-base"><span>${esc(copy.footer.rights)}</span><span>${esc(t.footnote)}</span></div></footer>`;
@@ -262,6 +260,8 @@ export function homeShell({state, translations, ed, dashboardCopy, journeyCopy, 
  const j = journeyCopy[state.language];
  const copy = homeCopy[state.language] ?? homeCopy.en;
  const startLabel = state.language === 'fa' ? 'شروع' : state.language === 'ps' ? 'پیل' : 'Get started';
+ // One link per task route, so no two header links open the same panel.
+ const navTasks = [['find', ed.scholarships], ['check', ed.check], ['prepare', ed.prepare]];
  const navLabel = state.language === 'fa' ? 'ناوبری اصلی' : state.language === 'ps' ? 'اصلي تګلاره' : 'Main navigation';
  const localizedWelcome = {
   ...welcome,
@@ -278,8 +278,8 @@ export function homeShell({state, translations, ed, dashboardCopy, journeyCopy, 
  return `<div class="site"><a class="skip-link" href="#top">${esc(t.skipToContent)}</a>
 <header class="header">
  <a class="logo" href="#top" aria-label="${esc(t.brand)}"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 42 42" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M21 34c-6-5-11-5-17-4V11c7-1 12 1 17 5 5-4 10-6 17-5v19c-6-1-11-1-17 4Z"/><path d="M21 16v18M6 33c7-1 11 0 15 3 4-3 8-4 15-3"/><path d="M21 4a7 7 0 0 0-7 7c0 5 7 11 7 11s7-6 7-11a7 7 0 0 0-7-7Z"/><circle cx="21" cy="11" r="2.5"/></svg></span><span>${esc(t.brand)}</span></a>
- <nav class="editorial-nav" aria-label="${esc(navLabel)}"><a href="#top" data-task-route="home" aria-current="page">${esc(ed.platform)}</a><a href="${taskRouteHref('find')}" data-task-route="find">${esc(ed.scholarships)}</a><a href="#resources" data-open=".resources">${esc(ed.resources)}</a><a href="#about" data-open=".resources">${esc(ed.about)}</a></nav>
- <details class="bx-menu"><summary aria-label="${esc(navLabel)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="bx-menu-panel" aria-label="${esc(navLabel)}"><a href="#top">${esc(ed.platform)}</a><a href="${taskRouteHref('find')}">${esc(ed.scholarships)}</a><a href="#resources" data-open=".resources">${esc(ed.resources)}</a><a href="#about" data-open=".resources">${esc(ed.about)}</a><a href="#getting-started">${esc(startLabel)}</a></nav></details>
+ <nav class="editorial-nav" aria-label="${esc(navLabel)}">${navTasks.map(([route,label])=>`<a href="${taskRouteHref(route)}" data-task-route="${route}">${esc(label)}</a>`).join('')}<a href="#about" data-open=".resources">${esc(ed.about)}</a></nav>
+ <details class="bx-menu"><summary aria-label="${esc(navLabel)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="bx-menu-panel" aria-label="${esc(navLabel)}">${navTasks.map(([route,label])=>`<a href="${taskRouteHref(route)}" data-task-route="${route}">${esc(label)}</a>`).join('')}<a href="#about" data-open=".resources">${esc(ed.about)}</a><a href="#getting-started">${esc(startLabel)}</a></nav></details>
  <a class="dashboard-entry" id="dashboard-entry" href="#dashboard" hidden>${esc(dashboardCopy[state.language].home)}</a>
  <div class="header-tools">
   <details class="account"><summary>${esc(j.account)}</summary><dialog class="account-dialog" aria-labelledby="account-dialog-title"><h2 id="account-dialog-title"></h2><div id="account-controls"></div><form method="dialog"><button class="bx-auth-browse" type="submit"></button></form></dialog></details>
@@ -321,11 +321,11 @@ export function homeShell({state, translations, ed, dashboardCopy, journeyCopy, 
  </section>
  ${chainSection({state, copy, t, j, welcome: localizedWelcome})}
  ${storySection({copy, storyCopy, documentCopy})}
- ${opportunitySection({copy, state})}
  ${discoverySection({copy, storyCopy})}
+ ${opportunitySection({copy, state})}
+ ${resourcesSection({copy, t, state, j, ed})}
  ${workbenchSection({copy, welcome: localizedWelcome, analysisWorkspaceCopy, state, j, t})}
  ${pathfinderSection({copy, pathUI, fmt, j, language:state.language, legend: {met: trustCopy.met, notMet: trustCopy.notMet, unknown: trustCopy.unknown}})}
- ${resourcesSection({copy, t, state, j, ed})}
  ${ctaSection({copy, j})}
 </main>
 ${footer({copy, t, ed})}

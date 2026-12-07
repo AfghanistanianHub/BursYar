@@ -166,6 +166,14 @@ export function mountMotionStory(root, isPaused) {
       ['.by-discovery-art','.by-discovery-marker-copy',0.8,8,0.58],
       ['.editorial-opportunity','.editorial-opportunity-num',0.9,0,0.36],
       ['.pathfinder-timeline','.pathfinder-index',0.9,0,0.36],
+      // Section progression: each operational group arrives in reading order.
+      // Movement only (opacity stays 1), so text never passes through a lower
+      // contrast while it settles, nothing is hidden from a fast scroller, and
+      // only transforms change, so no layout shift is added.
+      ['.guided-entry','.guided-option',1,6,0.4],
+      ['.bx-desk-stack','.bx-desk-sheet',1,10,0.5],
+      ['.pf-outcomes','.pf-outcome',1,8,0.44],
+      ['.bx-cta-inner','.bx-cta-art',1,8,0.5],
       ['.by-story-scene-copy','h2',0.96,5,0.42],
       ['.by-discovery-heading','h2',0.96,5,0.42],
       ['.editorial-selected-heading','h2',0.96,5,0.42],

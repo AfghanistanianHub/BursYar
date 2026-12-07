@@ -5,16 +5,6 @@
  * Imported LAST so this layer can adapt legacy component styles.
  */
 :root {
-  --bg:#FEFDFB; --surface:#FFFCF8; --surface-2:#FAF8F4; --surface-3:#F2EEE9;
-  --ink:#111110; --muted:#62615E; --faint:#77736F;
-  --line:#D8D0C8; --line-soft:#E9E2DA;
-  --brand:#1E3A5F; --brand-dark:#152A45; --brand-ink:#fff;
-  --brand-soft:#E9EEF3; --brand-ghost:#F2F5F7;
-  --accent:#795A37; --accent-bg:#F5EFE6;
-  --r-lg:4px; --r-md:4px; --r-sm:3px;
-  --shadow-sm:none; --shadow-md:none;
-  --topbar-bg:#FEFDFB;
-  --font-en:"Inter",system-ui,sans-serif;
   --editorial-serif:"Newsreader Variable","Newsreader",Georgia,"Times New Roman",serif;
 }
 html {background:var(--bg);scroll-behavior:smooth}

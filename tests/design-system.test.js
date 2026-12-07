@@ -49,7 +49,9 @@ test('status language carries all three verdicts and never relies on colour alon
 
 test('the homepage shell is one narrative with named destinations', () => {
   const page = shell.slice(shell.indexOf('export function homeShell'));
-  const order = ['chainSection({', 'storySection({', 'opportunitySection({', 'discoverySection({', 'workbenchSection({', 'pathfinderSection({', 'resourcesSection({'];
+  // Narrative first (route, story, discovery), then the scholarship list beside the
+  // featured three, then the operational desk and the outcomes it produces.
+  const order = ['chainSection({', 'storySection({', 'discoverySection({', 'opportunitySection({', 'resourcesSection({', 'workbenchSection({', 'pathfinderSection({', 'ctaSection({'];
   let last = -1;
   for (const section of order) {
     const at = page.indexOf(section);

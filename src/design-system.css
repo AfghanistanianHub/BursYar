@@ -49,6 +49,10 @@
  color:var(--ink); background:var(--paper);
  font-family:var(--font-ui); font-size:16px; line-height:var(--lh-body);
  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+
+ /* Formerly redeclared in style.css, workspace-theme.css and editorial-design.css;
+    this is now the only declaration of every shared colour and shape token. */
+ --line-soft:#E9E2DA; --accent-bg:#F5EFE6; --topbar-bg:#FEFDFB;
 }
 html[lang=fa],html[lang=ps]{--font-ui:var(--font-fa); --lh-body:var(--lh-arabic); --text-body:1.0625rem}
 html[lang=ps]{--font-ui:var(--font-ps)}
@@ -663,22 +667,16 @@ html[dir=rtl] .site .bx-resources-head h2{font-family:var(--font-ui); letter-spa
  width:52px; height:52px; border-radius:50%; background:var(--ok-bg); color:var(--ok);
  border:1px solid rgba(28,107,76,.25); font-size:20px; font-weight:700;
  box-shadow:0 10px 24px -14px rgba(21,32,43,.4)}
-.site .bx-cta-route{position:absolute; inset-inline:44% 30%; inset-block-start:64%; height:1px;
- background:repeating-linear-gradient(90deg,var(--line-strong) 0 5px,transparent 5px 10px)}
-.site .bx-cta-target{position:absolute; inset-block-start:calc(64% - 11px); inset-inline-start:calc(70% - 4px);
- display:inline-flex; align-items:center; gap:6px; padding:3px 9px; background:var(--paper-2);
- border:1px solid var(--line-strong); border-radius:var(--r-pill); font-size:var(--text-micro);
- font-weight:600; color:var(--navy-2); white-space:nowrap}
-@media(max-width:640px){.site .bx-cta-target,.site .bx-cta-route{display:none}}
 .site .bx-cta-sheet{width:58%}
-html[dir=rtl] .site .bx-cta-target{inset-inline-start:auto; inset-inline-end:2%}
-html[dir=rtl] .site .bx-cta-route{inset-inline:30% 44%}
+/* Below the two-column layout the illustration only pushes the footer away. */
+@media(max-width:859px){.site .bx-cta-art{display:none}}
 
 /* ---------- Footer ---------- */
 .site .bx-footer{display:block; margin:0; padding:clamp(40px,5vw,64px) var(--gutter) var(--s6);
  background:var(--paper-2); border-top:1px solid var(--line)}
 .site .bx-footer-grid{display:grid; gap:var(--s6); max-width:var(--page); margin-inline:auto}
 @media(min-width:800px){.site .bx-footer-grid{grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr))}}
+@media(min-width:420px) and (max-width:799px){.site .bx-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.site .bx-footer-brand{grid-column:1/-1}}
 .site .bx-footer-brand{display:grid; gap:var(--s3); max-width:36ch}
 .site .bx-footer-brand strong{color:var(--ink); font-family:var(--font-display); font-size:1.5rem; font-weight:500; letter-spacing:-.02em}
 .site .bx-footer-brand p{font-size:var(--text-caption); color:var(--muted); margin:0; line-height:1.6}
@@ -793,6 +791,8 @@ html[dir=rtl] .site .bx-cta-route{inset-inline:30% 44%}
 @media print{
  .site .header,.site .hero-actions,.site .bx-motion,.site .bx-menu,.site .bx-cta-art{display:none!important}
  .site .bx-hero,.site .bx-band,.site .by-story-scene{background:#fff; color:#000}
+ /* The overlapping desk sheets only read as a stack when printed together. */
+ .site .bx-desk-stack{break-inside:avoid}
 }
 
 
@@ -865,12 +865,27 @@ html[dir=rtl] .site .bx-landing-art svg{transform:scaleX(-1)}
 #research-explorer .research-toggles {display:flex;flex-wrap:wrap;gap:12px 20px;margin-block:16px}
 #research-explorer .research-toggles label {display:flex;align-items:flex-start;gap:8px;min-inline-size:0}
 #research-explorer .listing {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-#research-explorer .scholarship {min-inline-size:0;background:#fff;border:1px solid #D4DEE7;border-radius:12px;padding:clamp(16px,2.4vw,26px);box-shadow:none;gap:8px}
-#research-explorer .scholarship h3 {font-size:clamp(1.25rem,2vw,1.65rem);line-height:1.3;overflow-wrap:anywhere}
-#research-explorer .scholarship p {margin:0;line-height:1.65}
-#research-explorer .scholarship .card-bottom {display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-block-start:8px;padding-block-start:14px;border-block-start:1px solid #D4DEE7}
-#research-explorer .card-bottom a {color:#21496D;text-underline-offset:4px}
-#research-explorer .card-bottom button {min-inline-size:0;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere;min-block-size:44px}
+/* Research cards: the one rule set for them (the base .scholarship band and the
+   saved-state colour stay in workspace-theme.css, shared with the sample list). */
+#research-explorer .scholarship {min-inline-size:0;display:grid;align-content:start;gap:10px;background:#fff;border:1px solid #D4DEE7;border-radius:var(--r-md);padding:clamp(16px,2.2vw,22px);box-shadow:none;overflow-wrap:anywhere}
+#research-explorer .scholarship::before {content:none}
+#research-explorer .scholarship h3 {margin:0;font-size:clamp(1.125rem,1.6vw,1.375rem);line-height:1.3;overflow-wrap:anywhere}
+#research-explorer .scholarship p {margin:0;line-height:1.55}
+#research-explorer .research-card-meta {font-size:.75rem;font-weight:600;color:var(--muted)}
+#research-explorer .research-card-provider {font-size:.8125rem;color:var(--muted)}
+#research-explorer .research-card-tags {display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:.8125rem}
+#research-explorer .research-card-tags .pill {flex:none;margin:0}
+#research-explorer .research-card-dates {display:grid;gap:2px;font-size:.8125rem;color:var(--ink)}
+#research-explorer .research-cautions {display:grid;gap:4px;margin:0;padding:10px 12px;list-style:none;background:var(--paper-2);border-inline-start:2px solid var(--warn);border-radius:4px;font-size:.75rem;line-height:1.5;color:var(--ink-2)}
+#research-explorer .research-cautions li {margin:0;padding:0}
+#research-explorer .scholarship .card-bottom {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin:4px 0 0;padding-block-start:12px;border-block-start:1px solid #D4DEE7}
+#research-explorer .card-bottom a {color:#21496D;text-underline-offset:4px;font-size:.875rem}
+#research-explorer .research-card-buttons {display:flex;flex-wrap:wrap;gap:8px;margin-inline-start:auto}
+#research-explorer .card-bottom button {min-inline-size:0;max-inline-size:100%;inline-size:auto;white-space:normal;overflow-wrap:anywhere;min-block-size:44px;padding-inline:16px;font-size:.875rem}
+#research-explorer .verified-programs .scholarship h4 {margin:0;font-family:var(--font-display);font-size:1.125rem;font-weight:400;line-height:1.35}
+#research-explorer .research-toggles label {align-items:center}
+#research-explorer .research-toggles input[type=checkbox] {margin:0;flex:none}
+#research-explorer .research-actions .text-button:disabled {background:none}
 #research-explorer .research-notice {padding:16px;background:#E7EFF6;color:#152B40;border-radius:10px}
 #research-explorer .verified-programs {min-inline-size:0}
 @media(max-width:520px){#research-explorer .research-filters{grid-template-columns:minmax(0,1fr);padding:12px}}
