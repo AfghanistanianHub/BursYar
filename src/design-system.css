@@ -891,3 +891,25 @@ html[dir=rtl] .site .bx-landing-art svg{transform:scaleX(-1)}
 #documents #document-upload-form > button.primary-link:disabled {background:#E7EFF6;color:#526477;border-color:#D4DEE7}
 #documents :is(form,fieldset,.document-claim,.document-source,.document-extraction-preview,blockquote,details,summary,label,p) {min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
 #documents :is(input,select,textarea,button) {min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
+
+/* Give the open research library the full workspace track. */
+.site .bx-resources-inner:has(> .resources[open]) { grid-template-columns: minmax(0, 1fr); }
+.site .bx-resources-strip .resources[open] { justify-self: stretch; max-width: none; min-width: 0; }
+.site .bx-resources-strip .resources .scholarship::before { content: none; }
+.site .bx-resources-strip .resources > #explore { margin-block-start: var(--s5); border-block-start: 1px solid var(--line); }
+@media screen and (min-width: 1080px) {
+ #research-explorer .listing { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Print complete references with their source links. */
+@media print {
+ .site .bx-resources-inner,
+ .site .bx-resources-strip .resources[open],
+ .site .bx-resources-strip .resources .listing { display: block; max-width: none; }
+ .site .bx-resources-strip .resources[open] { margin-block-start: 4mm; padding: 0; border: 0; }
+ .site .bx-resources-strip .resources[open] > summary,
+ .site .bx-resources-strip .resources :is(button, form, .research-filters, .research-toggles, .research-actions, [role="status"]) { display: none !important; }
+ .site .bx-resources-strip :is(h2, h3, h4) { break-after: avoid; }
+ .site .bx-resources-strip .resources .scholarship { display: block; padding: 3mm; margin-block: 0 3mm; break-inside: avoid; }
+ .site .bx-resources-strip .resources .scholarship h3 { font-size: 13pt; }
+}
