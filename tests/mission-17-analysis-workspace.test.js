@@ -45,8 +45,8 @@ test('M17 workspace copy exists in en/fa/ps with no empty strings',()=>{
  assert.match(analysisWorkspaceCopy.ps.title,/[\u0600-\u06ff]/);
 });
 
-test('M17 stylesheet: five-stage flow, RTL logical properties, no gradients',()=>{
- assert.match(css,/\.aw-flow\{[^}]*grid-template-columns:repeat\(5/);
+test('M17 stylesheet: responsive stage flow, RTL logical properties, no gradients',()=>{
+ assert.match(css,/\.aw-flow\{[^}]*grid-template-columns:repeat\(auto-fit,/);
  assert.match(css,/border-inline-start/);
  assert.match(css,/padding-inline-start/);
  assert.match(css,/\[dir=rtl\]/);

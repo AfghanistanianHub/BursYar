@@ -1,6 +1,6 @@
 /* Mission 17 analysis workspace: source → requirements → evidence →
  * reasoning → PathFinder. Reuses production tokens; logical properties for
- * RTL; horizontal flow on desktop, stacked timeline on mobile. Motion is
+ * RTL; wrapping stages on desktop, stacked timeline on mobile. Motion is
  * limited to opacity/highlight transitions guarded by
  * prefers-reduced-motion. */
 #analysis-workspace{grid-column:1/-1;min-width:0;max-width:100%}
@@ -19,8 +19,7 @@
 .aw-node[data-done=true] .aw-node-num{background:var(--brand);color:#fff}
 /* ---- Flow stages ---- */
 .aw-flow{display:grid;gap:14px;grid-template-columns:1fr;align-items:start}
-@media(min-width:760px){.aw-flow{grid-template-columns:repeat(5,minmax(208px,1fr));overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}.aw-stage{scroll-snap-align:start}}
-@media(min-width:1200px){.aw-flow{grid-template-columns:repeat(5,minmax(0,1fr));overflow-x:auto}}
+@media screen and (min-width:760px){.aw-flow{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(15rem,28%)),1fr))}}
 @media(min-width:1024px){#analysis-workspace{grid-column:2}}
 .aw-stage{position:relative;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:var(--r-md);padding:16px;min-width:0}
 .aw-stage-title{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);font-weight:800;margin:0 0 12px}
@@ -50,7 +49,7 @@
 .aw-flow[data-selected=gpa] mark[data-req=gpa],
 .aw-flow[data-selected=continuity] mark[data-req=continuity]{background:#eed3a8;border-bottom-width:3px}
 /* ---- Requirement buttons ---- */
-.aw-reqs{display:grid;gap:8px}
+.aw-reqs{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .aw-req{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:10px 12px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-sm);font-weight:700;text-align:start}
 .aw-req:hover{border-color:var(--brand)}
 .aw-req[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
@@ -76,7 +75,7 @@
 .aw-verdict[data-status=met]{background:var(--ok-bg);color:var(--ok);border-color:currentColor}
 .aw-verdict[data-status=not_met]{background:var(--bad-bg);color:var(--bad);border-color:currentColor}
 .aw-verdict[data-status=unknown]{background:var(--warn-bg);color:var(--warn);border-color:currentColor}
-.aw-ring-wrap{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.aw-ring-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px}
 .aw-ring{width:64px;height:64px;flex:none}
 .aw-ring-bg{fill:none;stroke:var(--surface-3);stroke-width:8}
 .aw-ring-fg{fill:none;stroke-width:8;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .4s ease}
