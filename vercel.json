@@ -2,6 +2,26 @@
   "rewrites": [
     {
       "source": "/api/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "bursyar-git-work-restore-approved-eca994-afghan-hub-s-projects.vercel.app"
+        }
+      ],
+      "destination": "https://bursyar-release-review.onrender.com/api/:path*"
+    },
+    {
+      "source": "/health",
+      "has": [
+        {
+          "type": "host",
+          "value": "bursyar-git-work-restore-approved-eca994-afghan-hub-s-projects.vercel.app"
+        }
+      ],
+      "destination": "https://bursyar-release-review.onrender.com/health"
+    },
+    {
+      "source": "/api/:path*",
       "destination": "https://bursyar-api.onrender.com/api/:path*"
     },
     {
