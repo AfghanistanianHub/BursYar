@@ -2,7 +2,7 @@ import {createFirebaseAccountCheck} from './firebase-account-check.js';
 import {initializeApp, applicationDefault, getApp} from 'firebase-admin/app';
 import {getAuth} from 'firebase-admin/auth';
 
-export function createFirebaseVerifier({projectId, credential=applicationDefault(), webApiKey, accountFetch} = {}) {
+export function createFirebaseVerifier({projectId, credential=applicationDefault(), webApiKey, accountFetch, onVerificationFailure} = {}) {
   if (!projectId || !/^[a-z][a-z0-9-]{4,62}$/.test(projectId)) throw new Error('Firebase project ID required');
   // Admin SDK accepts emulator unsigned tokens; this executable must never use that mode.
   if (process.env.FIREBASE_AUTH_EMULATOR_HOST) throw new Error('Auth emulator forbidden in inference server');
@@ -14,8 +14,11 @@ export function createFirebaseVerifier({projectId, credential=applicationDefault
   if(webApiKey===undefined)return async token => auth.verifyIdToken(token,true);
   const checkAccount=createFirebaseAccountCheck({projectId,webApiKey,...(accountFetch?{fetchImpl:accountFetch}:{})});
   return async token => {
-    const decoded=await auth.verifyIdToken(token,false);
-    await checkAccount(token,decoded); // Mandatory disabled/revoked/account checks.
+    let decoded;
+    try{decoded=await auth.verifyIdToken(token,false);}
+    catch(error){onVerificationFailure?.('jwt');throw error;}
+    try{await checkAccount(token,decoded);}
+    catch(error){onVerificationFailure?.('account_lookup');throw error;}
     return decoded;
   };
 }

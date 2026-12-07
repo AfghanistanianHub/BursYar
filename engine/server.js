@@ -54,12 +54,17 @@ const documents=await createDocumentStorage(env);
 // Credential verification requires both the private document store (ownership
 // checks) and its own private database. Otherwise the workflow is unavailable.
 const verifications=env.BURSYAR_VERIFICATION_DB&&documents?createVerificationService({store:new VerificationStore(env.BURSYAR_VERIFICATION_DB),documents}):null;
-const verify=createFirebaseVerifier({projectId:env.FIREBASE_PROJECT_ID,webApiKey:env.FIREBASE_WEB_API_KEY?.trim()||undefined});
+const isIsolatedReview=env.RENDER_EXTERNAL_URL==='https://bursyar-release-review.onrender.com';
+const verify=createFirebaseVerifier({
+ projectId:env.FIREBASE_PROJECT_ID,
+ webApiKey:env.FIREBASE_WEB_API_KEY?.trim()||undefined,
+ onVerificationFailure:isIsolatedReview?stage=>console.info(JSON.stringify({event:'review_firebase_verification_failed',stage})):undefined
+});
 const buildCommit=resolveBuildCommit(env);
 const capabilities=describeCapabilities({build:{commit:buildCommit},providerConfigPresent:!!(env.BURSYAR_PROVIDER_CONFIG||env.BURSYAR_PROVIDER_JSON),providerEnabled:config.meta?.enabled===true,familyGrantsPresent:!!env.BURSYAR_FAMILY_GRANTS,metaAvailable:providers.meta?.available===true,spendingConfirmed:isSpendingConfirmed(env),spendingApproved:config.meta?.spendingApproved===true,policyRecordsConfigured:!!(env.BURSYAR_POLICY_RECORDS||env.BURSYAR_POLICY_RECORDS_JSON),documentsAvailable:!!documents,catalogAvailable:!!catalog});
 const server=createInferenceServer({documents,verifications,verify,projectId:env.FIREBASE_PROJECT_ID,quota:{reserve(){throw Error('Provider unavailable');}},providers,catalog,loadFamilyGrant,origin:env.BURSYAR_ORIGIN,canInfer:provider=>isSpendingConfirmed(env)&&config[provider]?.spendingApproved===true,policyContextForRequest,capabilities});
 // Limit operational diagnostics to the isolated review service and fixed routes.
-if(env.RENDER_EXTERNAL_URL==='https://bursyar-release-review.onrender.com'){
+if(isIsolatedReview){
  const observedPaths=new Set(['/health','/api/me','/api/profile','/api/documents','/api/plans']);
  server.on('request',(req,res)=>{
   const path=req.url?.split('?')[0];

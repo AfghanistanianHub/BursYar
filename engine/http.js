@@ -40,7 +40,7 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
  }
  const release=key=>activeByClass.set(key,Math.max(0,(activeByClass.get(key)??1)-1));
  const server=createServer(async(req,res)=>{
-  if(req.method==='GET' && req.url==='/health')return send(res,200,capabilities?{ok:true,capabilities}: {ok:true});
+  if(req.method==='GET' && req.url?.split('?',1)[0]==='/health')return send(res,200,capabilities?{ok:true,capabilities}: {ok:true});
   let route=req.url;
   const family=/^\/api\/family\/([a-zA-Z0-9_-]{1,80})(\/.*)$/.exec(route??'');
   if(family)route='/api'+family[2];
