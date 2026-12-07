@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {evaluateLanguagePolicy,languageGuidanceFor,languageCertificateState} from './language-qualification.js';
 import {interpretAfghanQualification,qualificationActions} from './afghan-qualification.js';
 import {assessRequirement,usableProfileFact} from './eligibility.js';
 const date=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s.replace('Z','.000Z');
@@ -60,11 +61,13 @@ function evaluate(r,profile,depth=0){
  if(r.type==='documented_exemption'&&r.field==='languageExemption'&&r.expected===true)return bool(usableProfileFact(profile,r.field)?.value,true);
  return 'unknown';
 }
-export function evaluateReviewedScholarship(program,profile){
+export function evaluateReviewedScholarship(program,profile,options){
  const results=program.rules.map(r=>{const rule={...r,sourceUrl:program.sourceUrl};const ambiguous=r.ambiguous||r.conflicting;const detailed=!ambiguous&&['minimum_degree','ielts_academic','boolean_exclusion','minimum_gpa','toefl_ibt'].includes(r.type)?assessRequirement({...rule,ambiguous:false},profile):null;// `type` is the reviewed rule's own kind. It lets guidance name the evidence a
  // gap needs instead of guessing from a generic reason string.
  return {requirementId:r.id,type:r.type,document:r.document??null,status:detailed?.status??evaluate(rule,profile),source:{url:program.sourceUrl,excerpt:r.sourceExcerpt,digest:program.sourceDigest},reason:ambiguous?'conflicting_or_ambiguous':detailed?.reason??'reviewed_rule_comparison',issuerAuthenticated:false};});
  const summary=results.some(r=>r.status==='not_met')?'not_met':results.length&&results.every(r=>r.status==='met')?'met':'unknown';
+ const languagePolicyId=program.languagePolicyId??(program.id==='ubc-international-scholars-2027'?'ubc-undergraduate':null);
+ const language=languagePolicyId?evaluateLanguagePolicy(languagePolicyId,profile,options):null;
  const qualification=interpretAfghanQualification(profile);
- return {...(qualification ? {qualification,qualificationActions:qualificationActions(qualification)} : {}),summary:summary==='met'&&program.coverageComplete!==true?'unknown':summary,enumeratedSummary:summary,results,externalInference:false,awardGuaranteed:false,coverage:'reviewed_enumerated_requirements_only',requiresHumanReview:true,sourceReview:program.review};
+ return {...(language ? {language,languageGuidance:languageGuidanceFor(language)} : {}),...(qualification ? {qualification,qualificationActions:qualificationActions(qualification)} : {}),languageEvidence:languageCertificateState(profile,options),summary:summary==='met'&&program.coverageComplete!==true?'unknown':summary,enumeratedSummary:summary,results,externalInference:false,awardGuaranteed:false,coverage:'reviewed_enumerated_requirements_only',requiresHumanReview:true,sourceReview:program.review};
 }

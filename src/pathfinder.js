@@ -51,3 +51,78 @@ export function barrierText(result,language='en'){
  }
  const mismatch=result.status==='potential mismatch';return {status:mismatch?t.mismatch:t.unknown,action:mismatch?t.ask:t.verify};
 }
+
+const SAFE_ID = /[^a-zA-Z0-9_-]+/g;
+const safeId = (...parts) => parts.map(part => String(part ?? 'unknown').replace(SAFE_ID, '_').slice(0, 80)).join(':');
+const httpsUrl = value => {
+ try {
+  const url = new URL(value);
+  return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
+ } catch {
+  return null;
+ }
+};
+const text = (value, fallback) => typeof value === 'string' && value.trim() ? value.trim().slice(0, 600) : fallback;
+
+// Turns language, qualification and reviewed-requirement gaps into one
+// source-grounded action list. Every action keeps its uncertainty and the
+// condition that would justify reassessment. A stable recordStepId lets the
+// account plan store map the action without treating it as an application.
+export function buildPathfinderPlan({language, languageGuidance, qualificationActions: qualificationSteps, results}={}) {
+ const actions=[];
+ if (language && language.status!=='met') {
+  const guidance=languageGuidance??{};
+  const id=safeId('language',language.policyId,language.reason);
+  actions.push({
+   id,
+   domain:'language',
+   barrier:text(language.reason,'language_requirement_unresolved'),
+   status:language.status,
+   source:{url:httpsUrl(language.source?.url),excerpt:text(language.source?.excerpt,null)},
+   requiredEvidence:text(guidance.requiredEvidence,'The official test result or a written institution decision.'),
+   nextAction:text(guidance.action,'Ask the institution which language evidence or route it accepts for this programme.'),
+   alternatives:Array.isArray(guidance.alternatives)?guidance.alternatives.map(item=>({kind:text(item.kind,'alternative'),sourceUrl:httpsUrl(item.sourceUrl),dependency:text(item.dependency,'Institution confirmation is required.')})):[],
+   dependencies:Array.isArray(guidance.dependencies)?guidance.dependencies.map(item=>text(item,null)).filter(Boolean):[],
+   uncertainty:text(language.uncertainty,'unknown'),
+   reassessWhen:text(guidance.reassessWhen,'A usable result or written institution decision is available.'),
+   recordStepId:safeId('language',language.policyId,language.reason)
+  });
+ }
+ for (const step of Array.isArray(qualificationSteps)?qualificationSteps:[]) {
+  if (!step || typeof step!=='object' || !step.code) continue;
+  const id=safeId('qualification',step.code);
+  actions.push({
+   id,
+   domain:'qualification',
+   barrier:text(step.barrier??step.code,step.code),
+   status:step.status==='met'?'met':'unknown',
+   source:{url:httpsUrl(step.sourceUrl),excerpt:null},
+   requiredEvidence:text(step.requiredEvidence,'Original academic records and a written institution decision.'),
+   nextAction:text(step.action,'Ask the receiving institution or authority for a written decision before relying on this route.'),
+   alternatives:(Array.isArray(step.alternatives)?step.alternatives:[]).map(item=>({kind:text(item.kind,'alternative'),sourceUrl:httpsUrl(item.sourceUrl),dependency:text(item.dependency,'Institution confirmation is required.')})),
+   dependencies:Array.isArray(step.dependencies)?step.dependencies.map(item=>text(item,null)).filter(Boolean):[],
+   uncertainty:text(step.uncertainty,'unknown'),
+   reassessWhen:text(step.reassessWhen,'A written institution decision or additional evidence is available.'),
+   recordStepId:safeId('qualification',step.code)
+  });
+ }
+ for (const result of Array.isArray(results)?results:[]) {
+  if (!result || result.status==='met') continue;
+  const id=safeId('requirement',result.requirementId,result.reason);
+  actions.push({
+   id,
+   domain:'scholarship_requirement',
+   barrier:text(result.reason,'reviewed_requirement_unresolved'),
+   status:result.status==='not_met'?'not_met':'unknown',
+   source:{url:httpsUrl(result.source?.url),excerpt:text(result.source?.excerpt,null)},
+   requiredEvidence:text(result.document?`Official evidence for ${result.document}.`:'The evidence named by the reviewed requirement.','The evidence named by the reviewed requirement.'),
+   nextAction:'Ask the funding office to confirm the exact requirement and any documented alternative before relying on this assessment.',
+   alternatives:[],
+   dependencies:['Funding office confirmation'],
+   uncertainty:'unknown',
+   reassessWhen:'The funding office confirms the requirement or the missing evidence is available.',
+   recordStepId:safeId('requirement',result.requirementId,result.reason)
+  });
+ }
+ return {version:1,actions,ownership:{frontend:'Freebuff',accountPersistence:'Freebuff',intelligence:'BursYar intelligence workstream'},requiresHumanReview:true,awardGuaranteed:false};
+}
