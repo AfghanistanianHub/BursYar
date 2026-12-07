@@ -67,8 +67,12 @@ main{max-width:none}
 .assistant,.workspace,#next-steps,.resources,#eligibility-mount,#local-workflow-mount{min-width:0}
 @media(min-width:1024px){
  #top{grid-template-columns:250px minmax(0,1fr); align-items:start; gap:20px}
- #journey-nav-mount{grid-column:1; position:sticky; top:76px; align-self:start; max-height:calc(100vh - 92px); overflow:auto}
 }
+/* The step list now lives inside the "Step-by-step guidance" disclosure, not
+   in a sidebar column. The old sidebar rule kept it position:sticky, so while
+   scrolling (and in printed PDFs, which capture the stuck offset) it slid over
+   the panels that follow. It flows with its panel now. */
+#journey-nav-mount{position:static}
 /* ---- Panels and cards ---- */
 .assistant,.workspace,#next-steps,.resources,.local-workflow,#eligibility-demo,
 #profile,#academic-evidence,#documents,.scholarship,.detail{

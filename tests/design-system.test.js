@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, existsSync} from 'node:fs';
 
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 const css = read('src/design-system.css');
@@ -68,6 +68,8 @@ test('the homepage shell is one narrative with named destinations', () => {
 test('the superseded homepage stylesheets are no longer loaded', () => {
   for (const dead of ['editorial-landing.css', 'editorial-repair.css', 'editorial-composition.css', 'guided-entry.css', 'hero-cables-reference.css', 'hero-document-demo.css']) {
     assert.ok(!main.includes(`import './${dead}'`), dead);
+    // Deleted, not merely unloaded: components kept silently depending on them.
+    assert.ok(!existsSync(new URL(`../src/${dead}`, import.meta.url)), `${dead} should be deleted`);
   }
   // The one that remains owns the two narrative scenes only: its header block was
   // removed rather than left to compete with the design system.

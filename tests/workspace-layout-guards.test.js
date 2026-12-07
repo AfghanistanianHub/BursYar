@@ -41,11 +41,33 @@ test('the account menu is an out-of-flow menu with its own surface', () => {
   assert.match(rule, /background:/);
 });
 
-test('the document stage rail clears the floated illustration plate', () => {
+test('the document stage rail owns its layout without a retired stylesheet', () => {
   const css = read('src/documents-storyboard.css');
   const start = css.indexOf('.document-stage-list{');
   const rule = css.slice(start, css.indexOf('}', start));
-  assert.match(rule, /clear:both/, 'the float squeezes four stages into wrapped labels');
+  // Without these the numeral spans became full-width grid items with
+  // border-radius:50% and painted as ellipses (PDF review, page 12).
+  assert.match(rule, /display:grid/);
+  assert.match(rule, /list-style:none/);
+  assert.match(css, /\.document-stage-list li\{[^}]*display:flex/);
+  assert.match(css, /\.document-stage-list li>span:first-child\{[^}]*inline-size:28px/);
+  assert.doesNotMatch(read('src/documents.js'), /document-figure/, 'no floated human illustration plate');
+});
+
+test('only inline badges inherit the status pill shape', () => {
+  const css = read('src/design-system.css');
+  // A bare [data-status] selector turned reasoning cards, list items and
+  // buttons into ellipse-shaped pills.
+  assert.doesNotMatch(css, /:is\(\[data-status=met\]/);
+  assert.match(css, /span\[data-status=met\]/);
+});
+
+test('sticky elements are screen-only so print does not overlap them', () => {
+  const ds = read('src/design-system.css');
+  assert.doesNotMatch(ds, /^\.site \.editorial-selected-heading\{position:sticky/m);
+  assert.match(ds, /@media screen and \(min-width:920px\)\{\.site \.editorial-selected-heading\{position:sticky/);
+  // The step list sits inside a disclosure; sticking it overlapped the next panels.
+  assert.doesNotMatch(read('src/style.css'), /#journey-nav-mount\{[^}]*position:sticky/);
 });
 
 test('opening a pending document enters the reader at its own heading', () => {

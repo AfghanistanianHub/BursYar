@@ -29,7 +29,7 @@ test('one scroll-offset mechanism for anchored sections (BY-15)',()=>{
  const style=read('src/style.css');
  assert.match(style,/html\{scroll-padding-top:112px\}/);
  assert.match(style,/scroll-padding-top:92px/);
- for(const file of ['src/editorial-repair.css','src/homepage-flow.css','src/workspace-theme.css','src/guided-entry.css','src/analysis-workspace.css']){
+ for(const file of ['src/homepage-flow.css','src/workspace-theme.css','src/analysis-workspace.css']){
   assert.doesNotMatch(read(file),/scroll-margin-top/,`${file} must not stack a second scroll offset`);
  }
 });

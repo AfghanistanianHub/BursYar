@@ -41,9 +41,12 @@ test('journey navigation marks the visible section without changing links', () =
   assert.match(journey, /offline\.addEventListener\('click',\(\)=>\{[^}]*removeAttribute\('aria-current'\)/);
 });
 
-test('phone widths wrap journey chips so no step hides in scroll', () => {
-  assert.match(journeyCss, /max-width:700px[\s\S]*?\.journey-nav ol\{[^}]*flex-wrap:wrap/);
-  assert.match(journeyCss, /max-width:700px[\s\S]*?\.journey-nav li\{[^}]*flex:1 1 40%/);
+test('tablet and phone widths wrap journey steps so no step hides in scroll', () => {
+  // Below the sidebar breakpoint the steps form a grid; nothing scrolls sideways
+  // (a scroller hid step 4 at tablet widths and was clipped in print).
+  assert.match(journeyCss, /max-width:1023px[\s\S]*?\.journey-nav ol\{[^}]*display:grid[^}]*overflow-x:visible/);
+  assert.doesNotMatch(journeyCss, /overflow-x:auto/);
+  assert.match(journeyCss, /max-width:700px[\s\S]*?\.journey-nav ol\{grid-template-columns:minmax\(0,1fr\)/);
 });
 
 test('barrier guidance exposes per-requirement status and honest counts', () => {

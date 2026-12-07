@@ -682,6 +682,11 @@ html[dir=rtl] #top>.by-discovery-scene .by-discovery-map{transform:scaleX(-1)}
   html #top .by-discovery-core{background:#1e3a5f!important;color:#fff!important}
   html #top .by-discovery-marker{box-shadow:none!important}
   html #top .pathfinder-live{background:#fff!important}
+  /* PathFinder is taller than a page once its map is open; keeping it whole
+     pushed it to a new page and printed a blank sheet. Keep its parts whole. */
+  html #top>.pathfinder-dashboard{break-inside:auto}
+  html #top .pathfinder-dashboard :is(.pf-stages,.pf-outcome,.pathfinder-live){break-inside:avoid}
+  .site .bx-footer{break-inside:avoid}
 }
 
 @media screen{

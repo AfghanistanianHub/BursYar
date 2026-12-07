@@ -59,7 +59,7 @@ function chainSection({state, copy, t, j, welcome}) {
 function storySection({copy, storyCopy, documentCopy}) {
  return `<section class="by-story-scene" aria-labelledby="by-story-heading">
  <div class="by-story-scene-copy">
-  <p class="by-story-eyebrow">${esc(copy.story.eyebrow)}</p>
+  <p class="by-story-eyebrow bx-eyebrow">${esc(copy.story.eyebrow)}</p>
   <h2 id="by-story-heading">${esc(copy.story.title)}</h2>
   <p>${esc(copy.story.lead)}</p>
   <a class="by-story-link" href="#guided-demo" data-open="#guided-demo">${esc(copy.story.cta)} ${arrow}</a>
@@ -127,7 +127,7 @@ function opportunitySection({copy, state}) {
 function discoverySection({copy, storyCopy}) {
  return `<section class="by-discovery-scene" aria-labelledby="by-discovery-heading">
  <div class="by-discovery-heading">
-  <p class="by-story-eyebrow">${esc(copy.discovery.eyebrow)}</p>
+  <p class="by-story-eyebrow bx-eyebrow">${esc(copy.discovery.eyebrow)}</p>
   <h2 id="by-discovery-heading">${esc(copy.discovery.title)}</h2>
   <p>${esc(copy.discovery.lead)}</p>
   <a class="by-story-link" href="#research-explorer-mount" data-open=".resources">${esc(copy.discovery.cta)} ${arrow}</a>
@@ -222,7 +222,7 @@ function pathfinderSection({copy, pathUI, fmt, j, legend, language}) {
 function resourcesSection({copy, t, state, j, ed}) {
  return `<section class="bx-resources-strip" aria-labelledby="resources-heading">
  <div class="bx-inner bx-resources-inner">
-  <div class="bx-resources-head"><p class="bx-eyebrow">BURS YAR / 03</p><h2 id="resources-heading">${esc(copy.resources.title)}</h2><p class="bx-note">${esc(copy.resources.note)}</p></div>
+  <div class="bx-resources-head"><p class="bx-eyebrow">${esc(ed.resources)}</p><h2 id="resources-heading">${esc(copy.resources.title)}</h2><p class="bx-note">${esc(copy.resources.note)}</p></div>
   <details class="resources" id="resources"><summary>${esc(copy.resources.open)}</summary><div id="research-explorer-mount"></div><section id="explore" class="section"><div class="section-top"><div><p class="eyebrow">BURS YAR / 01</p><h2>${esc(t.scholarships)}</h2></div><span class="sample-note">${esc(t.demo)}</span></div><div class="filters"><label><span class="sr-only">${esc(t.search)}</span><input id="search" type="search" value="${esc(state.q)}" placeholder="${esc(t.search)}" autocomplete="off"></label><label><span class="sr-only">${esc(t.country)}</span><select id="country"><option value="all">${esc(t.allCountries)}</option>${['Canada', 'Germany', 'Japan'].map((x) => `<option value="${x}" ${state.country === x ? 'selected' : ''}>${esc(localizedCountry(x, state.language))}</option>`).join('')}</select></label><label><span class="sr-only">${esc(t.degree)}</span><select id="level"><option value="all">${esc(t.allLevels)}</option>${['Undergraduate', 'Masters', 'PhD'].map((x) => `<option value="${x}" ${state.level === x ? 'selected' : ''}>${esc(localizedLevel(x, state.language))}</option>`).join('')}</select></label></div><div id="sample-results"><p class="count" role="status"></p><div id="sample-listing"></div></div><div id="detail" aria-live="polite"></div></section><section class="section about" id="about"><p class="eyebrow">BURS YAR / 03</p><h2>${esc(t.missionTitle)}</h2><p>${esc(t.missionCopy)}</p></section></details>
  </div>
 </section>`;

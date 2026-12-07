@@ -3,7 +3,6 @@ import {extractDocumentText} from './document-extraction.js';
 import {publicDocumentReferenceAudit,issuerFromText} from './document-public-evidence.js';
 import {getInferenceToken} from './auth.js';
 import {mountSignInAction,signInActionCopy} from './sign-in-action.js';
-import {journeyCopy} from './journey-copy.js';
 import {formatLocalizedDate} from './localized-date.js';
 // PDF and image intake is enabled in production too: the OCR worker, the WASM
 // core and the EN/FA/PS language data are served from this application's own
@@ -170,9 +169,6 @@ export function mountDocuments(root,language='en'){
  root.replaceChildren();const section=document.createElement('section');section.className='section';section.id='documents';root.append(section);
  const element=(tag,text,parent=section)=>{const el=document.createElement(tag);if(text)el.textContent=text;parent.append(el);return el;};
  element('h2',t.title);element('p',t.note);
- const figure=element('figure','',section);figure.className='document-figure';
- const plate=element('img','',figure);plate.className='document-figure-art';plate.src='/editorial/document-student.webp';plate.alt='';plate.loading='lazy';plate.decoding='async';
- element('figcaption',(journeyCopy[language]??journeyCopy.en).heroCaption,figure);
  // No official verification is implied by the stages.
  const stepCopy=documentSteps[language]??documentSteps.en;
  const stageList=element('ol','',section);stageList.className='document-stage-list';stageList.setAttribute('aria-label',t.title);
@@ -397,6 +393,6 @@ export function mountDocuments(root,language='en'){
   // sign in; no local extraction is spent on a record that cannot be saved.
   requiresSignIn=true;upload.disabled=true;
   status.textContent=t.signInRequired;
-  section.insertBefore(mountSignInAction(language),figure);
+  section.insertBefore(mountSignInAction(language),stageList);
  });
 }

@@ -211,3 +211,8 @@
 #barrier-guidance p:not(.barrier-summary)::after{content:counter(by-barrier);position:absolute;inset-inline-end:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);font-size:.75rem;font-weight:700;display:grid;place-items:center}
 /* ---- Mission 14 responsive ---- */
 @media(max-width:700px){.hero{margin-block:22px 4px}.evidence-preview{padding:16px}.chain-icon{width:36px;height:36px}.how-it-works h2{font-size:1.15rem}.journey-nav li::after{display:none}.journey-nav li a{padding-inline-end:12px}}
+
+/* Fields nested in a disclosure are not grid children of the form, so they lost
+   the form's 12px rhythm and each label sat flush against the previous input. */
+#profile form details>.field,#profile form details>p{margin-block:12px 0}
+#profile form details>.field:first-of-type{margin-block-start:4px}
