@@ -13,13 +13,19 @@ export function createFirebaseAccountCheck({projectId,webApiKey,fetchImpl=fetch,
   const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(denied());},timeoutMs);});
   const lookup=async()=>{
    const response=await fetchImpl(endpoint,{method:'POST',redirect:'error',cache:'no-store',credentials:'omit',headers:{'content-type':'application/json'},body:JSON.stringify({idToken:token}),signal:controller.signal});
-   if(!response.ok)reject('lookup_http_'+response.status);
+   const httpStage='lookup_http_'+response.status;
+   if(!response.ok&&!onFailure)reject(httpStage);
    if(!/^application\/json(?:\s*;|$)/i.test(response.headers.get('content-type')??'')||!response.body)reject('lookup_response');
    reader=response.body.getReader();const chunks=[];let size=0;
    try{
     while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>MAX_BODY)throw denied();chunks.push(value);}
    }finally{reader.releaseLock();reader=null;}
    const result=JSON.parse(Buffer.concat(chunks).toString('utf8'));
+   if(!response.ok){
+    const message=typeof result?.error?.message==='string'?result.error.message:'';
+    const category=message.match(/^(API_KEY_INVALID|API key not valid|PROJECT_NUMBER_MISMATCH|INVALID_ID_TOKEN|TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_API_KEY|OPERATION_NOT_ALLOWED|CONFIGURATION_NOT_FOUND|MISSING_ID_TOKEN)(?:$|[:. ])/i)?.[1];
+    reject(category?httpStage+'_'+category.toUpperCase().replaceAll(' ','_'):httpStage);
+   }
    if(!Array.isArray(result?.users)||result.users.length!==1)reject('lookup_account_count');
    const account=result.users[0];
    if(!account||account.localId!==claims.uid||(account.disabled!==undefined&&account.disabled!==false)||account.tenantId)reject('lookup_account_state');
