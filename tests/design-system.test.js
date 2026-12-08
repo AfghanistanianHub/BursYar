@@ -49,8 +49,8 @@ test('status language carries all three verdicts and never relies on colour alon
 
 test('the homepage shell is one narrative with named destinations', () => {
   const page = shell.slice(shell.indexOf('export function homeShell'));
-  // One walkthrough, one discovery section (with the full explorer inside it),
-  // then the workspace tools, PathFinder among them.
+  // One walkthrough, one discovery section, then the tools view (shown in
+  // place of the homepage on a task route), with PathFinder and the explorer.
   const order = ['walkthroughSection({', 'opportunitySection({', 'workbenchSection({'];
   let last = -1;
   for (const section of order) {
@@ -58,10 +58,10 @@ test('the homepage shell is one narrative with named destinations', () => {
     assert.ok(at > last, `${section} is composed in narrative order`);
     last = at;
   }
-  for (const id of ['hero bx-hero', 'by-story-scene', 'editorial-selected']) {
+  for (const id of ['hero bx-hero', 'by-story-visual', 'bx-walkthrough', 'editorial-selected']) {
     assert.ok(shell.includes(id), id);
   }
-  for (const id of ['getting-started', 'workspace-overview', 'assistant', 'eligibility-mount', 'next-steps', 'research-explorer-mount', 'student-dashboard']) {
+  for (const id of ['getting-started', 'tools', 'workspace-overview', 'assistant', 'eligibility-mount', 'next-steps', 'research-explorer-mount', 'student-dashboard']) {
     assert.ok(shell.includes(`id="${id}"`), id);
   }
   assert.match(shell, /<footer class="bx-footer">/);

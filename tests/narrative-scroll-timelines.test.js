@@ -10,15 +10,10 @@ const block=selector=>{
  return css.slice(start,css.indexOf('}',start)+1);
 };
 
-test('scene clipping does not turn the scene into a scroll container', () => {
- // overflow:hidden makes the scene the nearest scrollport for its children, so
- // every view() timeline inside it freezes at one progress value: the paper and
- // the markers never moved as the reader scrolled.
- for(const selector of ['#top>.by-story-scene{']){
-  const rule=block(selector);
-  assert.match(rule,/overflow:clip/);
-  assert.doesNotMatch(rule,/overflow:hidden/);
- }
+test('the evidence picture is the hero, not a separate scroll scene', () => {
+ // The walkthrough no longer repeats the transcript: it lives in the hero only.
+ assert.doesNotMatch(css,/by-story-scene/);
+ assert.match(block('.site .bx-hero .by-story-visual{'),/container-type:inline-size/);
 });
 
 const keyframes=name=>{
@@ -58,7 +53,6 @@ test('the story markup carries a reader shell and both outcome lanes', () => {
 });
 
 test('entrances for text-bearing cards rise instead of fading', () => {
- // A fade put visible copy at 2.3–4.1:1 contrast; only decorative artwork fades.
+ // A fade put visible copy at 2.3–4.1:1 contrast; the cards only move.
  for(const name of ['by-story-paper-arrive','by-story-guidance-arrive'])assert.doesNotMatch(keyframes(name),/opacity/);
- assert.match(keyframes('bursyar-story-artwork'),/opacity/);
 });

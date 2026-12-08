@@ -1,7 +1,8 @@
 // Homepage narrative copy. One table per language so the shell never falls back
 // to English mid-sentence; every string here is product copy, not machine text.
 const en = {
- kicker: 'Educational intelligence',
+ kicker: 'Scholarship requirement checker',
+ toolsBack: '← Back to overview',
  heroNote: 'Explore without an account. Nothing is submitted on your behalf.',
  instrument: {
   head: 'Document → evidence',
@@ -148,7 +149,8 @@ const en = {
 };
 
 const fa = {
- kicker: 'هوش آموزشی',
+ kicker: 'بررسی شرایط بورسیه',
+ toolsBack: '→ بازگشت به صفحهٔ اصلی',
  heroNote: 'بدون حساب کاربری ببینید. هیچ درخواستی از طرف شما ارسال نمی‌شود.',
  instrument: {
   head: 'از مدرک تا شواهد',
@@ -295,7 +297,8 @@ const fa = {
 };
 
 const ps = {
- kicker: 'تعلیمي ځیرکتیا',
+ kicker: 'د بورس د شرطونو کتنه',
+ toolsBack: '→ اصلي پاڼې ته ستنېدل',
  heroNote: 'له حساب پرته وګورئ. ستاسو په استازیتوب هېڅ غوښتنلیک نه لېږل کېږي.',
  instrument: {
   head: 'له سند څخه شواهدو ته',

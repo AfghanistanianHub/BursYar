@@ -84,22 +84,28 @@ try {
           await page.waitForTimeout(250);
           assert.equal(await page.evaluate(motionLoaded),false,'Reduced motion should avoid the optional Motion download');
         }
-        // PathFinder is a collapsed workspace panel: open it so its staggered
-        // route is part of the scroll story being checked.
+        // Homepage scenes arrive as the reader scrolls; each must settle with no
+        // inline style left behind. PathFinder's route is checked in the tools view.
+        const checkScenes=async(sceneSelectors,targetSelector)=>{
+          for(const selector of sceneSelectors){
+            assert(await page.locator(selector).count()>0,'Missing section: '+selector);
+          }
+          for(const scene of await page.locator(sceneSelectors.join(', ')).all()){
+            await scene.scrollIntoViewIfNeeded();
+            await page.waitForTimeout(900);
+            assert(await scene.isVisible());
+            const targets=scene.locator(targetSelector);
+            assert(await targets.count()>0,'Story scene must contain animation targets');
+            await page.waitForFunction(elements=>elements.every(element=>element.style.opacity===''&&element.style.transform===''),await targets.elementHandles(),{timeout:5000});
+          }
+        };
+        await checkScenes(['.bx-walk-head','.bx-walk-steps','.editorial-selected-heading','.editorial-opportunities'],'h2, :scope > li, :scope > .editorial-opportunity');
+        // Readers reach the tools view by a click; scripted hash changes would
+        // count the view swap as an unprompted layout shift.
+        await page.locator('.editorial-browse-all').click();
         await page.locator('#pathfinder > summary').click();
-        const sceneSelectors=['.by-story-visual','.editorial-opportunity','.pathfinder-timeline > li','.by-story-scene-copy','.editorial-selected-heading'];
-        const scenes=page.locator(sceneSelectors.join(', '));
-        for(const selector of sceneSelectors){
-          assert(await page.locator(selector).count()>0,'Missing section: '+selector);
-        }
-        for(const scene of await scenes.all()){
-          await scene.scrollIntoViewIfNeeded();
-          await page.waitForTimeout(900);
-          assert(await scene.isVisible());
-          const targets=scene.locator('.by-story-outcome, .editorial-opportunity-num, .pathfinder-index, h2');
-          assert(await targets.count()>0,'Story scene must contain animation targets');
-          await page.waitForFunction(elements=>elements.every(element=>element.style.opacity===''&&element.style.transform===''),await targets.elementHandles(),{timeout:5000});
-        }
+        await page.locator('#pathfinder[open]').waitFor();
+        await checkScenes(['.pathfinder-timeline > li'],'.pathfinder-index');
         const pathfinderDelays=await page.evaluate(()=>window.__pathfinderAnimations);
         if(reducedMotion==='no-preference'){
           assert(pathfinderDelays.length>=5,`PathFinder must animate every step, got ${pathfinderDelays.length}`);
@@ -110,18 +116,21 @@ try {
         }
         assert.equal(await page.locator('html').getAttribute('dir'),language==='en'?'ltr':'rtl');
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow');
-        // Frame the walkthrough heading so the sticky header cannot obscure it.
+        // Back to the homepage; frame the walkthrough heading so the sticky header cannot obscure it.
+        await page.locator('.bx-tools-back').click();
+        await page.waitForFunction(()=>document.documentElement.dataset.view==='home');
         await page.locator('#guided-entry-heading').evaluate(element=>
           element.scrollIntoView({block:'start',behavior:'instant'}));
         await page.waitForTimeout(1400);
         const walkthroughHeadingVisible=await page.evaluate(()=>{
           const heading=document.querySelector('#guided-entry-heading').getBoundingClientRect();
           const header=document.querySelector('.site>.header').getBoundingClientRect();
-          return heading.top>=header.bottom-1&&heading.bottom<=innerHeight+1;
+          return {ok:heading.top>=header.bottom-1&&heading.bottom<=innerHeight+1,top:heading.top,bottom:heading.bottom,header:header.bottom,view:document.documentElement.dataset.view,hash:location.hash};
         });
-        assert(walkthroughHeadingVisible,'Walkthrough heading must clear the sticky header');
+        assert(walkthroughHeadingVisible.ok,'Walkthrough heading must clear the sticky header '+JSON.stringify(walkthroughHeadingVisible));
         await page.screenshot({path:`motion-evidence/${language}-${width}-${reducedMotion}-walkthrough.png`});
         const resources=page.locator('details.resources');
+        await page.locator('.editorial-browse-all').click();
         if(!(await resources.evaluate(node=>node.open)))await resources.locator('summary').first().click();
         const detailButton=page.locator('#sample-results .detail-button').first();
         await detailButton.waitFor();
@@ -155,10 +164,8 @@ try {
         await page.emulateMedia({reducedMotion:'reduce'});
         await page.waitForFunction(()=>!document.querySelector('.by-detail-morph'));
         await panel.press('Escape');
-        await page.evaluate(()=>scrollTo(0,0));
-        await page.locator('.by-story-visual').scrollIntoViewIfNeeded();
         await page.waitForTimeout(150);
-        assert(await page.locator('.by-story-outcome, .editorial-opportunity-num, .pathfinder-index').evaluateAll(nodes=>nodes.every(n=>n.style.opacity===''&&n.style.transform==='')),'Reduced motion must leave no inline opacity');
+        assert(await page.locator('.by-story-outcome, .editorial-opportunity, .bx-walk-steps > li, .pathfinder-index').evaluateAll(nodes=>nodes.every(n=>n.style.opacity===''&&n.style.transform==='')),'Reduced motion must leave no inline opacity');
         const demo=page.locator('#guided-demo');
         if(!(await demo.evaluate(node=>node.open)))await demo.locator('summary').click();
         const requirement=page.locator('#analysis-workspace .aw-req').nth(1);

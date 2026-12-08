@@ -93,19 +93,27 @@ try{
     return `back to ${await page.evaluate(()=>location.hash)} with site visible; open disclosures=${disclosures.length?disclosures.join(','):'none'}`;
   });
 
-  await check('J01','homepage renders a headline and three entry choices',async()=>{
+  // The homepage and the tools view swap places with the hash; these move
+  // between them the way a reader's links do.
+  const showHome=async p=>{await p.evaluate(()=>{location.hash='#top';});await p.waitForSelector('.bx-hero',{state:'visible',timeout:5000});};
+  const showTool=async(p,hash)=>{await p.evaluate(h=>{location.hash=h;},hash);await p.waitForSelector('#tools',{state:'visible',timeout:5000});};
+  await check('J01','homepage renders a headline and its two start actions',async()=>{
     if(!(await visible(page,'main h1')))throw Error('no visible h1');
-    const options=await page.locator('.guided-option').count();
-    if(options!==3)throw Error(`expected 3 guided options, found ${options}`);
-    return `${options} options; h1="${(await text(page,'main h1')).slice(0,60)}"`;
+    const actions=await page.locator('.hero-actions a').count();
+    if(actions!==2)throw Error(`expected 2 hero actions, found ${actions}`);
+    if(await page.locator('.guided-option').count())throw Error('a second row of start choices is back');
+    return `${actions} actions; h1="${(await text(page,'main h1')).slice(0,60)}"`;
   });
   await check('J02','"Get started" entry is reachable and the link resolves',async()=>{
     const href=await page.locator('.header-start').getAttribute('href');
     if(!await page.locator(href).count())throw Error(`target ${href} missing`);
     const headerCta=await page.locator('.header-start').isVisible();
     if(headerCta){
+      // "Get started" is the same first step as the hero's primary action.
       await page.locator('.header-start').click();
-      if(await page.evaluate(()=>location.hash)!=='#getting-started')throw Error('hash did not change');
+      if(await page.evaluate(()=>location.hash)!=='#documents-mount')throw Error('hash did not change');
+      await page.waitForSelector('#documents',{state:'visible',timeout:15000});
+      await showHome(page);
     }else{
       await page.locator('#getting-started').scrollIntoViewIfNeeded();
     }
@@ -114,8 +122,8 @@ try{
   });
   const eligibilityLink=()=>page.locator('.pathfinder-timeline a[href="#eligibility-mount"]').first();
   await check('J02b','"Assess eligibility" reveals the assessment instead of a collapsed summary',async()=>{
-    // PathFinder is a collapsed workspace panel; open it before following its route.
-    if(!await page.locator('#pathfinder').evaluate(el=>el.open))await page.locator('#pathfinder > summary').click();
+    // PathFinder is a collapsed panel in the tools view; a link to it opens both.
+    await showTool(page,'#pathfinder');
     await eligibilityLink().click();
     await page.waitForSelector('#eligibility-example',{timeout:15000});
     await page.waitForFunction(()=>document.querySelector('#eligibility-example')?.open===true,undefined,{timeout:5000}).catch(()=>{});
@@ -148,7 +156,7 @@ try{
     return 'all disclosure targets resolve';
   });
   await check('J05','guided "prepare my profile" opens the workspace it points at',async()=>{
-    await page.locator('.guided-option[data-task-route="prepare"]').click();
+    await page.locator('.bx-footer a[href="#/prepare"]').click();
     // The route is applied by the hashchange listener, so a click can resolve
     // before the disclosure opens. Wait for the route contract, not a frame.
     await page.waitForFunction(()=>location.hash==='#/prepare'&&document.querySelector('details.workspace')?.open===true,undefined,{timeout:5000}).catch(()=>{});
@@ -159,6 +167,7 @@ try{
     return 'workspace disclosure opened and profile target is visible';
   });
   await check('J06','hero document CTA opens the document workflow',async()=>{
+    await showHome(page);
     await page.locator('.hero-actions a[href="#documents-mount"]').click();
     await page.waitForSelector('#documents',{state:'visible',timeout:15000});
     return 'documents section visible';
@@ -315,7 +324,8 @@ try{
     return `status="${(await text(page,'#local-status')).slice(0,60)}"; next="${next.slice(0,70)}"`;
   });
   await check('J13','saving a scholarship from discovery is reflected in saved results',async()=>{
-    await page.locator('details.resources > summary').click();
+    await showTool(page,'#resources');
+    if(!await page.locator('details.resources').evaluate(el=>el.open))await page.locator('details.resources > summary').click();
     await page.waitForSelector('[data-research-save]',{timeout:10000});
     await page.locator('[data-research-save]').first().click();
     const pressed=await page.locator('[data-research-save]').first().getAttribute('aria-pressed');
@@ -410,6 +420,7 @@ try{
     return 'public site shown, dashboard entry hidden';
   });
   await observe('G02','guest document upload: what the user is told and offered',async()=>{
+    await showHome(gpage);
     await gpage.locator('.hero-actions a[href="#documents-mount"]').click();
     await gpage.waitForSelector('#documents .sign-in-action',{timeout:10000});
     const uploadDisabled=await gpage.locator('#document-upload-form button[type=submit]').isDisabled();
@@ -430,7 +441,7 @@ try{
     // The illustration is lazy-mounted; activate a visible deep link instead of
     // assuming a previous scroll already loaded it.
     const link=gpage.locator('.pathfinder-timeline a[href="#eligibility-mount"]').first();
-    if(await link.count()&&!await gpage.locator('#pathfinder').evaluate(el=>el.open))await gpage.locator('#pathfinder > summary').click();
+    if(await link.count())await showTool(gpage,'#pathfinder');
     if(await link.count())await link.click();
     else{const summary=gpage.locator('#eligibility-example > summary');if(await summary.count())await summary.click();}
     await gpage.waitForSelector('#eligibility-form select[name=degree]',{timeout:15000});
@@ -442,7 +453,8 @@ try{
     return result.slice(0,80);
   });
   await observe('G05','guest saving a scholarship: where the saved result can be found',async()=>{
-    await gpage.locator('details.resources > summary').click();
+    await showTool(gpage,'#resources');
+    if(!await gpage.locator('details.resources').evaluate(el=>el.open))await gpage.locator('details.resources > summary').click();
     await gpage.waitForSelector('[data-research-save]',{timeout:10000});
     await gpage.locator('[data-research-save]').first().click();
     const reachable=await gpage.evaluate(()=>!!document.querySelector('#dashboard-entry:not([hidden])'));

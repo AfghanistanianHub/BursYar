@@ -149,18 +149,17 @@ export function mountMotionStory(root, isPaused) {
 
   if ('IntersectionObserver' in window) {
     const groups = [
-      // The sample outcome cards carry small text: rise, never fade.
-      ['.by-story-visual','.by-story-outcome',1,8,0.58],
-      ['.editorial-opportunity','.editorial-opportunity-num',0.9,0,0.36],
+      // The hero's sample outcomes animate once on arrival in CSS; scrolling
+      // brings in the stages, then the three leads, in reading order.
+      ['.editorial-opportunities','.editorial-opportunity',1,10,0.44],
       ['.pathfinder-timeline','.pathfinder-index',0.9,0,0.36],
       // Section progression: each group arrives in reading order. Movement
       // only (opacity stays 1), so text never passes through a lower contrast
       // while it settles, nothing is hidden from a fast scroller, and only
       // transforms change, so no layout shift is added.
-      ['.bx-walk-steps','li',1,6,0.4],
-      ['.bx-startbar','.guided-option',1,6,0.4],
+      ['.bx-walk-steps','li',1,8,0.44],
       ['.pf-outcomes','.pf-outcome',1,8,0.44],
-      ['.by-story-scene-copy','h2',0.96,5,0.42],
+      ['.bx-walk-head','h2',0.96,5,0.42],
       ['.editorial-selected-heading','h2',0.96,5,0.42]
     ];
     for (const [selector,target,opacity,distance,duration] of groups) {

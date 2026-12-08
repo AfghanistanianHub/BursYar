@@ -33,42 +33,32 @@ try{
    await page.addScriptTag({path:axePath});
    const label=`${language} ${viewport.width}px`;
 
-   // The narrative sections must still animate: a contrast fix that silently
-   // removed the motion would pass every axe run and lose the design.
+   // The narrative must still animate: a contrast fix that silently removed
+   // the motion would pass every axe run and lose the design. The hero picture
+   // plays once on arrival; the walkthrough's stage rule is tied to scroll.
    const narrative=await page.evaluate(()=>{
-    // The animated nodes are the cards and markers inside the scenes, not the
-    // scenes themselves.
-    const paper=document.querySelector('.by-story-paper');
-    const particle=document.querySelector('.by-story-particle');
-    const route=document.querySelector('.by-story-route');
-    const scene=document.querySelector('.by-story-scene');
-    const read=el=>el?{timeline:getComputedStyle(el).animationTimeline,name:getComputedStyle(el).animationName}:null;
-    return {paper:read(paper),particle:read(particle),
+    const paper=document.querySelector('.bx-hero .by-story-paper');
+    const particle=document.querySelector('.bx-hero .by-story-particle');
+    const card=document.querySelector('.bx-hero .by-story-evidence');
+    const route=document.querySelector('.bx-hero .by-story-route');
+    const rule=document.querySelector('.bx-walk-steps');
+    const read=(el,pseudo)=>el?{timeline:getComputedStyle(el,pseudo).animationTimeline,name:getComputedStyle(el,pseudo).animationName}:null;
+    return {paper:read(paper),particle:read(particle),card:read(card),rule:read(rule,'::before'),
      onLane:particle?getComputedStyle(particle).offsetPath!=='none':false,
-     // Below 900px the story stacks and removes the desktop diagram, so the
-     // connector and the fragment lane are not rendered: assertions about their
-     // geometry only apply where the diagram exists.
-     particleRendered:particle?(()=>{const r=particle.getBoundingClientRect();return getComputedStyle(particle).display!=='none'&&r.width>0&&r.height>0;})():false,
+     // On phones the connector is not drawn, so its fragments are not either.
+     particleRendered:particle?(()=>{const r=particle.getBoundingClientRect();return getComputedStyle(route).display!=='none'&&r.width>0&&r.height>0;})():false,
      routeDisplay:route?getComputedStyle(route).display:null,
-     routeTransform:route?getComputedStyle(route).transform:null,
-     sceneTimeline:scene?getComputedStyle(scene).getPropertyValue('view-timeline-name').trim():null};
+     routeTransform:route?getComputedStyle(route).transform:null};
    });
-   // The evidence scene uses one named view timeline so the paper, guidance
-   // cards and fragments share progress. Accept either the named timeline or
-   // the anonymous view() form, but never a timer or an auto timeline.
-   const scrollTimeline=timeline=>timeline==='view()'||timeline==='--evidence-scene';
-   check(scrollTimeline(narrative.paper?.timeline),`${label}: story paper lost its view timeline (${JSON.stringify(narrative.paper)})`);
-   check(narrative.sceneTimeline==='--evidence-scene',`${label}: evidence scene lost its named view timeline (${narrative.sceneTimeline})`);
-   // Document-specific particle transition: the fragments must ride the evidence
-   // lanes and be driven by the scroll, not by a fixed position or a timer.
-   check(scrollTimeline(narrative.particle?.timeline),`${label}: document particles lost their view timeline (${JSON.stringify(narrative.particle)})`);
+   check(narrative.paper?.name==='by-story-paper-arrive',`${label}: hero transcript lost its arrival motion (${JSON.stringify(narrative.paper)})`);
+   check(narrative.card?.name==='by-story-guidance-arrive',`${label}: hero outcome cards lost their arrival motion (${JSON.stringify(narrative.card)})`);
+   check(narrative.particle?.name==='by-story-particle-travel',`${label}: document particles lost their travel (${JSON.stringify(narrative.particle)})`);
    check(narrative.onLane,`${label}: document particles are not placed on an evidence lane`);
+   if(viewport.width>=860)check(narrative.rule?.timeline==='view()',`${label}: walkthrough stage rule is not tied to scroll (${JSON.stringify(narrative.rule)})`);
    // The connector has to point from the document to the outcome cards. In RTL the
    // paper and cards swap sides while the SVG geometry does not, so it must mirror.
    const mirrored=/^matrix\(-1,\s*0,\s*0,\s*1/.test(narrative.routeTransform??'');
    if(narrative.routeDisplay!=='none')check(language==='en'?!mirrored:mirrored,`${label}: story connector is not mirrored for the reading direction (${narrative.routeTransform})`);
-   // Where the diagram renders, its fragments must render too. Hiding them with
-   // CSS used to pass because the travel assertion was skipped for unrendered nodes.
    if(narrative.routeDisplay!=='none')check(narrative.particleRendered,`${label}: document particles are not rendered beside the desktop diagram`);
 
    // PathFinder: the chapter numeral must stand alone (an older workspace icon
@@ -96,6 +86,10 @@ try{
    check(/linear-gradient/.test(pathfinder.connector??''),`${label}: PathFinder lost its five-stop connector`);
    check(pathfinder.reserved==='0px',`${label}: PathFinder guidance block reserves empty height (${pathfinder.reserved})`);
 
+   // Contrast: the homepage, then the tools view that replaces it on a task route.
+   for(const view of ['#top','#tools']){
+   await page.evaluate(hash=>{location.hash=hash;},view);
+   await page.waitForTimeout(300);
    const height=await page.evaluate(()=>document.documentElement.scrollHeight);
    const step=Math.max(200,Math.round(viewport.height*0.75));
    const positions=[];
@@ -111,25 +105,24 @@ try{
       const key=node.target.join(' ');
       if(seen.has(key))continue;
       seen.add(key);
-      failures.push(`${label} @${y}px ${key}: ${(node.failureSummary??'').split('\n').slice(1,2).join(' ').trim()}`);
+      failures.push(`${label} ${view} @${y}px ${key}: ${(node.failureSummary??'').split('\n').slice(1,2).join(' ').trim()}`);
      }
     }
    }
-   // The motion itself must be scroll-linked: a fixed translate would mean the
-   // view timeline stopped driving the scene.
-   const motion=await page.evaluate(async()=>{
-    const paper=document.querySelector('.by-story-paper');
-    const particle=document.querySelector('.by-story-particle');
-    if(!paper)return null;
-    const top=paper.getBoundingClientRect().top+scrollY;
-    const settle=async y=>{window.scrollTo({top:y,behavior:'instant'});await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));};
-    const sample=async y=>{await settle(y);return {paper:getComputedStyle(paper).translate,particle:particle?getComputedStyle(particle).offsetDistance:null};};
-    const entering=await sample(Math.max(0,top-innerHeight+60));
-    const centred=await sample(Math.max(0,top-innerHeight/2));
-    return {entering,centred};
-   });
-   check(motion&&motion.entering.paper!==motion.centred.paper,`${label}: the story paper no longer moves with scroll (${JSON.stringify(motion)})`);
-   if(narrative.particleRendered)check(motion&&motion.entering.particle!==motion.centred.particle,`${label}: the document particles do not travel with scroll (${JSON.stringify(motion)})`);
+   }
+   await page.evaluate(()=>{location.hash='#top';});
+   // The stage rule must draw with scroll: a fixed scale would mean the view
+   // timeline stopped driving it. Wide screens only, where the rule is drawn.
+   if(viewport.width>=860){
+    const motion=await page.evaluate(async()=>{
+     const steps=document.querySelector('.bx-walk-steps');
+     const top=steps.getBoundingClientRect().top+scrollY;
+     const settle=async y=>{window.scrollTo({top:y,behavior:'instant'});await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));};
+     const sample=async y=>{await settle(y);return getComputedStyle(steps,'::before').transform;};
+     return {entering:await sample(Math.max(0,top-innerHeight+40)),centred:await sample(Math.max(0,top-innerHeight/3))};
+    });
+    check(motion.entering!==motion.centred,`${label}: the walkthrough rule no longer draws with scroll (${JSON.stringify(motion)})`);
+   }
 
    // Reduced motion must show the same content with no animation at all.
    await page.emulateMedia({reducedMotion:'reduce'});

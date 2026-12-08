@@ -79,21 +79,30 @@ try {
   await page.route('**/api/analyze',async route=>{const body=route.request().postDataJSON();expect(body.language).toBe(language);expect(body).not.toHaveProperty('transcripts');expect(route.request().headers().authorization).toBe(`Bearer ${browserToken}`);sawRequest=true;calls++;if(analyzeGate)await analyzeGate;await new Promise(resolve=>setTimeout(resolve,80));await route.fulfill({status:responseStatus,contentType:'application/json',body:JSON.stringify(responseStatus===200?{...normalizeEvidence(JSON.stringify({criteria:responseEvidence.criteria.map(({kind,required,excerpt,en,fa,ps})=>({kind,required,excerpt,en,fa,ps})),deadline:responseEvidence.deadline,funding:responseEvidence.funding}),{text:body.text,sourceUrl:body.sourceUrl}),sourceProvenance:body.receipt??{kind:'user_pasted_text'}}:{error:'test-error'})});});
   await page.goto(baseUrl);await page.locator('#language').selectOption(language);phase('load+language');
   const hero = page.locator('.hero');
-  const art = hero.locator('.bx-landing-art svg');
-  const disclosure = hero.locator('.bx-hero-demo');
-  const motion = hero.locator('.bx-motion');
-  const instrument = hero.locator('#bx-instrument');
+  // The hero's picture is the fictional transcript and its two outcomes; the
+  // working sample opens from the walkthrough below it.
+  const art = hero.locator('.by-story-visual');
+  const disclosure = page.locator('.bx-sample-demo');
+  const motion = disclosure.locator('.bx-motion');
+  const instrument = disclosure.locator('#bx-instrument');
+  const backHome = async () => { await page.locator('.bx-tools-back').click(); await expect(page.locator('html')).toHaveAttribute('data-view','home'); };
   await expect(hero.getByRole('heading', {level:1})).toBeVisible();
   await expect(art).toBeVisible();
-  await expect(art).toHaveAttribute('viewBox','0 0 560 440');
+  await expect(hero.locator('.by-story-evidence')).toBeVisible();
+  await expect(hero.locator('.by-story-unknown')).toBeVisible();
   expect(await art.evaluate(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-1&&r.right<=innerWidth+1;})).toBe(true);
   await expect(disclosure).not.toHaveAttribute('open','');
+  // Both actions open the tools view in place of the homepage; the back link returns.
   await hero.locator('a[href="#documents-mount"]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-view','tools');
   await expect(page.locator('details.workspace')).toHaveAttribute('open', '');
+  await expect(hero).toBeHidden();
   await page.locator('details.workspace').evaluate(el => { el.open = false; });
+  await backHome();
   await hero.locator('a[href="#research-explorer-mount"]').click();
   await expect(page.locator('#research-explorer')).toBeVisible();
   await page.locator('details.resources').evaluate(el => { el.open = false; });
+  await backHome();
   await page.evaluate(() => window.scrollTo({top:0, behavior:'instant'}));
   if (width === 390 || width === 1280) {
     await disclosure.locator('summary').click();
@@ -124,8 +133,9 @@ try {
   }
   if(await disclosure.evaluate(el=>el.open))await disclosure.locator('summary').click();
   if (width === 1280) {
-    // PathFinder is a collapsed workspace panel; open it like a reader would.
-    await page.locator('#pathfinder > summary').click();
+    // PathFinder is a collapsed panel in the tools view; a link to it opens both.
+    await page.evaluate(() => { location.hash = '#pathfinder'; });
+    await expect(page.locator('html')).toHaveAttribute('data-view','tools');
     await expect(page.locator('#pathfinder')).toHaveAttribute('open','');
     const pathfinder = page.locator('.pathfinder-timeline');
     await pathfinder.locator('a[href="#eligibility-mount"]').click();
@@ -156,9 +166,11 @@ try {
     expect(sampleErrors).toEqual([]);
     page.off('pageerror', recordError);
     await page.locator('details.resources > summary').click();
+    await backHome();
   }
   phase('hero+research');
-  await expect(page.locator('.guided-option')).toHaveCount(3);
+  // No second row of start choices under the hero.
+  await expect(page.locator('.guided-option')).toHaveCount(0);
   await expect(page.locator('#trust-explainer')).not.toHaveAttribute('open','');
   await page.locator('#trust-explainer > summary').click();
   await expect(page.locator('#trust-explainer')).toHaveAttribute('open','');
@@ -167,17 +179,20 @@ try {
   await expect(page.locator('.trust-verdict[data-status=unknown]')).toBeVisible();
   await page.locator('#trust-explainer > summary').click();
   await expect(page.locator('#trust-explainer')).not.toHaveAttribute('open','');
-  // Guided entry now uses dedicated hash routes, not legacy anchor/data-open pairs.
-  await expect(page.locator('.guided-option[data-task-route="find"]')).toHaveAttribute('href','#/find');
-  await expect(page.locator('.guided-option[data-task-route="prepare"]')).toHaveAttribute('href','#/prepare');
-  await activate(page.locator('.guided-option[data-task-route="find"]'));
+  // The task routes open the tools view: "Browse scholarships" in the
+  // discovery section, and the footer's sign-in link for the profile.
+  const browseAll = page.locator('.editorial-browse-all');
+  const signIn = page.locator('.bx-footer a[href="#/prepare"]');
+  await expect(browseAll).toHaveAttribute('href','#/find');
+  await activate(browseAll);
   await expect(page).toHaveURL(/#\/find$/);
+  await expect(page.locator('html')).toHaveAttribute('data-view','tools');
   await expect(page.locator('.resources')).toHaveAttribute('open','');
-  await expect(page.locator('.guided-option[data-task-route="find"]')).toHaveAttribute('aria-current','page');
-  await activate(page.locator('.guided-option[data-task-route="prepare"]'));
+  await expect(browseAll).toHaveAttribute('aria-current','page');
+  await activate(signIn);
   await expect(page).toHaveURL(/#\/prepare$/);
   await expect(page.locator('.workspace')).toHaveAttribute('open','');
-  await expect(page.locator('.guided-option[data-task-route="prepare"]')).toHaveAttribute('aria-current','page');
+  await expect(page.locator('.editorial-nav a[data-task-route="prepare"]')).toHaveAttribute('aria-current','page');
   await expect(page.locator('#guided-demo')).not.toHaveAttribute('open','');
   if(language==='en'&&width===1280){
     await page.locator('#guided-demo > summary').click();
@@ -213,6 +228,7 @@ try {
   await expect(page.locator('.editorial-opportunity a').first()).toHaveAttribute('href',/^https:\/\//);
   await expect(page.locator('.editorial-opportunity a').first()).toHaveAttribute('rel','noopener noreferrer');
   await expect(page.locator('.editorial-nav a')).toHaveCount(4);
+  await backHome();
   await disclosure.locator('summary').click();
   const heroDemo=instrument;
   await expect(heroDemo).toBeVisible();
@@ -235,7 +251,8 @@ try {
     // One walkthrough, one discovery section with the explorer, then the workspace.
     const order=['.hero','.guided-entry','.editorial-selected','.bx-workspace'].map(box);
     const selected=box('.editorial-selected');
-    const network=document.querySelector('.bx-landing-art svg');
+    // The tools view is hidden on the homepage, so it has no width here.
+    const network=document.querySelector('.bx-hero .by-story-visual');
     return {order,selected,imageLoaded:!!network&&network.getBoundingClientRect().width>0};
   });
   expect(editorialGeometry.imageLoaded).toBe(true);
@@ -246,7 +263,10 @@ try {
   for(let i=1;i<visibleSections.length;i++)expect(visibleSections[i].top).toBeGreaterThanOrEqual(visibleSections[i-1].bottom-2);
   if(editorialGeometry.selected.width)expect(editorialGeometry.selected.width).toBeGreaterThan(width*0.8);
 
-  // Mission 04: secondary help is opt-in, but remains accessible.
+  expect(editorialGeometry.order[3].width).toBe(0);
+  // Mission 04: secondary help is opt-in, but remains accessible in the tools view.
+  await page.evaluate(() => { location.hash = '#tools'; });
+  await expect(page.locator('html')).toHaveAttribute('data-view','tools');
   await expect(page.locator('.journey-more')).not.toHaveAttribute('open','');
   await page.locator('.journey-more > summary').click();
   await expect(page.locator('.journey-more')).toHaveAttribute('open','');

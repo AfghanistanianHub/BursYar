@@ -72,6 +72,11 @@ try {
       }
       await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
       await sleep(500);
+      // The tools sit in their own view; open it the way a reader does, with a
+      // click, so the swap is user-initiated, then walk its panels too.
+      await page.locator('.editorial-browse-all').click();
+      await page.locator('#tools').waitFor();
+      await sleep(600);
       for (const selector of ['#assistant', '.pathfinder-dashboard', 'details.resources', 'footer']) {
         await page.locator(selector).scrollIntoViewIfNeeded();
         await sleep(180);

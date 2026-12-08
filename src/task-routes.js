@@ -28,6 +28,9 @@ export function applyTaskRoute(hash=(typeof location==='undefined'?'':location.h
  if(!target)return route;
  const holder=route.disclosure?document.querySelector(route.disclosure):null;
  if(holder)holder.open=true;
+ // A route that names a disclosure itself (#/check → the source analyser)
+ // must land on it open, not on a collapsed summary.
+ if(target.tagName==='DETAILS')target.open=true;
  target.scrollIntoView({block:'start'});
  if(focus){
   if(!target.hasAttribute('tabindex'))target.setAttribute('tabindex','-1');

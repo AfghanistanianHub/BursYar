@@ -27,8 +27,8 @@ try {
       await page.goto(baseUrl);
       await page.locator('#language').selectOption(language);
       await page.waitForTimeout(800);
-      await page.locator('.bx-hero-demo > summary').click();
-      await page.locator('.bx-hero-demo .bx-motion').waitFor({state:'visible'});
+      await page.locator('.bx-sample-demo > summary').click();
+      await page.locator('.bx-sample-demo .bx-motion').waitFor({state:'visible'});
       const fonts = await page.evaluate(async () => {
         await document.fonts.ready;
         const loads = {};
@@ -51,7 +51,7 @@ try {
         const label = wordmark.getBoundingClientRect();
         const bounds = logo.getBoundingClientRect();
         const head = document.querySelector('.site .header').getBoundingClientRect();
-        const motion = document.querySelector('.bx-hero-demo .bx-motion').getBoundingClientRect();
+        const motion = document.querySelector('.bx-sample-demo .bx-motion').getBoundingClientRect();
         const rtl = document.documentElement.lang !== 'en';
         return {
           markOk: wordmark instanceof HTMLElement && wordmark.textContent.trim().length > 0
@@ -63,7 +63,7 @@ try {
           motionTarget: motion.width >= 44 && motion.height >= 44,
           // Check the loaded script subset; the default Latin sample may still be unloaded.
           body, h1, loads,
-          motion: getComputedStyle(document.querySelector('.bx-hero-demo .bx-motion')).fontFamily,
+          motion: getComputedStyle(document.querySelector('.bx-sample-demo .bx-motion')).fontFamily,
           excerpt: getComputedStyle(document.querySelector('.bx-paper svg text')).fontFamily,
           inter: document.fonts.check('16px "Inter"', 'Scholarship'),
           // The editorial reconstruction sets Newsreader as the English display face
@@ -97,7 +97,7 @@ try {
       const face = language === 'ps' ? 'noto-naskh-arabic' : 'vazirmatn';
       const arabicSubset = fontHosts.some((h) => h.includes(face + '-arabic-400'));
       report.cases.push({ language, width, ...fonts, stackOk, arabicSubset: language === 'en' ? true : arabicSubset, externalFontRequests: fontHosts, fontResponses, pashtoCoverage });
-      await page.locator('.bx-hero-demo > summary').click();
+      await page.locator('.bx-sample-demo > summary').click();
       await page.screenshot({ path: `verification/artifacts/typography/after-${language}-${width}.png`, fullPage: false });
       // "Before" proxy: force the old generic system stack to show the visual delta.
       await page.addStyleTag({ content: 'body,.hero h1,h2,h3,button,input,select,textarea{font-family:system-ui,-apple-system,"Segoe UI",sans-serif !important;letter-spacing:normal !important}' });

@@ -12,7 +12,6 @@ const sections = [
   ['hero', '.hero'],
   ['walkthrough', '.guided-entry'],
   ['selected', '.editorial-selected'],
-  ['workspace', '.bx-workspace'],
   ['footer', '.site > footer'],
 ];
 
@@ -47,13 +46,17 @@ try {
       for (const [name, selector] of sections.slice(1)) {
         await shoot(page, `${name}-1440`, page.locator(selector));
       }
+      // The tools view replaces the homepage on a task route.
+      await page.evaluate(() => { location.hash = '#tools'; });
+      await shoot(page, 'workspace-1440', page.locator('#tools'));
+      await page.evaluate(() => { location.hash = '#top'; });
       await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}));
       await page.waitForTimeout(300);
       await page.emulateMedia({reducedMotion: 'reduce'});
       await page.screenshot({path: `verification/reconstruction/${prefix}-full-1440.png`, fullPage: true});
       await page.emulateMedia({reducedMotion: 'no-preference'});
     } else {
-      await shoot(page, `walkthrough-1440-${language}`, page.locator('.by-story-scene'));
+      await shoot(page, `walkthrough-1440-${language}`, page.locator('.guided-entry'));
     }
     await context.close();
   }

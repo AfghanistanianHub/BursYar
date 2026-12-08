@@ -5,7 +5,7 @@ import {authHostNotice} from './auth-host.js';
 import {dashboardCopy} from './dashboard-copy.js';
 import {isDashboardRoute} from './dashboard-route.js';
 import {mountJourney} from './journey-navigation.js';
-import {applyTaskRoute,taskRouteHref} from './task-routes.js';
+import {applyTaskRoute,resolveTaskRoute,taskRouteHref} from './task-routes.js';
 import {analysisWorkspaceCopy} from './analysis-workspace-copy.js';
 import './fonts.css';
 import '@fontsource-variable/newsreader/wght.css';
@@ -200,7 +200,7 @@ function bindPathfinderMap(language){
  void loadMap();
 }
 
-function render(){mountGeneration++;cleanupResearch?.();cleanupResearch=undefined;cleanupStory?.();cleanupHeroInstrument?.();cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo','bx-hero-demo','pathfinder-panel','pathfinder-map','assistant','journey-more'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
+function render(){mountGeneration++;cleanupResearch?.();cleanupResearch=undefined;cleanupStory?.();cleanupHeroInstrument?.();cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo','bx-sample-demo','pathfinder-panel','pathfinder-map','assistant','journey-more'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
 const j=journeyCopy[state.language];
 const ed={
 en:{platform:"Platform",check:"Check a source",prepare:"Your profile",scholarships:"Scholarships",resources:"Resources",about:"About",headlineHtml:'Start with the <span class="by-hero-accent">documents you have.</span>',lead:"Build a profile from your transcript, review what was extracted, and check it against scholarship requirements.",explore:"Browse scholarships",pillars:[["Start with what you have","Review your information and documents when you are ready."],["Understand each requirement","See what is met, not met, or still unknown — without guessing."],["Find your next step","Turn missing evidence and unanswered questions into a practical plan."]],curated:"A place to begin.",selected:"Opportunities to explore",note:"Browse opportunities with source and verification status. Sample data is always identified.",view:"Browse scholarships",heroNote:"Explore without an account. Nothing is submitted on your behalf."},
@@ -284,7 +284,7 @@ sampleResults.addEventListener('click',event=>{
  sampleDetail.firstElementChild.focus();
 });
 document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>{const panel=document.querySelector(el.dataset.open);if(panel)panel.open=true;if(el.dataset.open==='#eligibility-example')void ensureMount('eligibility').then(()=>{document.querySelector('#eligibility-example')?.setAttribute('open','');});}));
-cleanupHeroInstrument=mountHeroInstrument(document.querySelector('.hero'),state.language);
+cleanupHeroInstrument=mountHeroInstrument(document.querySelector('#getting-started'),state.language);
 bindPathfinderMap(state.language);
 cleanupStory=bindStoryMotion(app.querySelector('.site'));
 mountJourney(document.querySelector('#journey-nav-mount'),state.language);
@@ -437,10 +437,31 @@ function revealHashTarget(){
   });
  }
 }
-window.addEventListener('hashchange',()=>{applyTaskRoute();revealHashTarget();if(isDashboardRoute(location.hash))ensureMount('dashboard');dashboard?.sync(signedIn,true);});
+// The homepage ends at the footer. The working tools (upload, source analysis,
+// PathFinder, profile and the full research library) form a separate view that
+// replaces the homepage sections while a task route or a link into one of those
+// tools is active, and gives way to the homepage again for any other hash.
+function syncView(){
+ const hash=location.hash;
+ let view='home',target=null;
+ if(resolveTaskRoute(hash))view='tools';
+ else if(hash.length>1&&!isDashboardRoute(hash)){
+  let id=hash.slice(1);
+  try{id=decodeURIComponent(id);}catch{}
+  target=document.getElementById(id==='research-explorer'?'research-explorer-mount':id);
+  if(target?.closest('#tools'))view='tools';
+ }
+ const root=document.documentElement;
+ if(root.dataset.view===view)return;
+ root.dataset.view=view;
+ // The browser's own anchor scroll ran while the destination was hidden.
+ if(target&&target.id!=='top')target.scrollIntoView({behavior:'instant',block:'start'});
+ else if(!resolveTaskRoute(hash))window.scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('hashchange',()=>{syncView();applyTaskRoute();revealHashTarget();if(isDashboardRoute(location.hash))ensureMount('dashboard');dashboard?.sync(signedIn,true);});
 // Re-selecting a link whose hash is already current fires no hashchange, so the
 // same target must still open its disclosure instead of silently doing nothing.
-document.addEventListener('click',event=>{const link=event.target.closest?.('a[href^="#"]');if(!link)return;const href=link.getAttribute('href');if(!href||href.length<2)return;queueMicrotask(()=>{if(location.hash===href){applyTaskRoute();revealHashTarget();}});});
+document.addEventListener('click',event=>{const link=event.target.closest?.('a[href^="#"]');if(!link)return;const href=link.getAttribute('href');if(!href||href.length<2)return;queueMicrotask(()=>{if(location.hash===href){syncView();applyTaskRoute();revealHashTarget();}});});
 function renderAccountControls(){
  const root=document.querySelector('#account-controls');
  if(!root)return;
@@ -526,7 +547,7 @@ function showRecoveryCard(){
 }
 window.addEventListener('error',event=>recordClientError('uncaught',event.error??event.message));
 window.addEventListener('unhandledrejection',event=>recordClientError('unhandled_rejection',event.reason));
-try{render();renderAccountControls();applyTaskRoute(location.hash,{focus:false});revealHashTarget();}catch(error){recordClientError('render',error);showRecoveryCard();}
+try{render();renderAccountControls();syncView();applyTaskRoute(location.hash,{focus:false});revealHashTarget();}catch(error){recordClientError('render',error);showRecoveryCard();}
 onAuthChange(user=>{
  const wasSignedIn=signedIn;
  signedIn=!!user;

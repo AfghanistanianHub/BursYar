@@ -56,7 +56,7 @@ try {
       await page.evaluate(() => {
         document.querySelector('.workspace')?.setAttribute('open', '');
         document.querySelector('.resources')?.setAttribute('open', '');
-        document.querySelector('.bx-hero-demo')?.setAttribute('open', '');
+        document.querySelector('.bx-sample-demo')?.setAttribute('open', '');
       });
       await page.waitForTimeout(250);
       await page.evaluate(() => document.fonts.ready);
@@ -66,7 +66,7 @@ try {
         for (const el of document.querySelectorAll('header, main, footer, .listing, .filters, #research-explorer')) {
           if (el.scrollWidth > el.clientWidth + 1) over.push(el.tagName.toLowerCase() + '.' + (el.className?.baseVal ?? el.className ?? '').toString().split(' ')[0] + ':' + el.scrollWidth + '>' + el.clientWidth);
         }
-        const transcript = document.querySelector('.bx-hero-demo .bx-paper svg');
+        const transcript = document.querySelector('.bx-sample-demo .bx-paper svg');
         const transcriptText = transcript?.querySelectorAll('text');
         const clippedTranscript = transcript?.getBoundingClientRect().width && transcriptText?.length
           ? Array.from(transcriptText).filter(text => {

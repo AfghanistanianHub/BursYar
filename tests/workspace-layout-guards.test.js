@@ -64,8 +64,8 @@ test('only inline badges inherit the status pill shape', () => {
 
 test('sticky elements are screen-only so print does not overlap them', () => {
   const ds = read('src/design-system.css');
-  assert.doesNotMatch(ds, /^\.site \.editorial-selected-heading\{position:sticky/m);
-  assert.match(ds, /@media screen and \(min-width:920px\)\{\.site \.editorial-selected-heading\{position:sticky/);
+  // The discovery heading is a row above the three leads now, never sticky.
+  assert.doesNotMatch(ds, /editorial-selected-heading\{[^}]*position:sticky/);
   // The step list sits inside a disclosure; sticking it overlapped the next panels.
   assert.doesNotMatch(read('src/style.css'), /#journey-nav-mount\{[^}]*position:sticky/);
 });
