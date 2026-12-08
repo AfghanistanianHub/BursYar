@@ -430,3 +430,18 @@ html[lang=fa] .ui-footer h2,html[lang=ps] .ui-footer h2{text-transform:none; let
 /* Keep observed lazy mounts in layout: display:none prevents IntersectionObserver
    from ever observing them, leaving a tool permanently blank. */
 .site :is(#workspace-overview,#local-workflow-mount,#eligibility-mount):empty:not([hidden]){display:block!important;min-height:1px!important}
+
+/* English catalogue text inside a Dari or Pashto page keeps LTR shaping but
+   aligns with the page's start edge, so titles do not drift to the far side. */
+html[dir=rtl] .site [lang=en][dir=ltr]:is(h1,h2,h3,p){text-align:right}
+
+/* Status text on its tinted background needs a deeper shade than the hue alone
+   to reach 4.5:1 at 12-14px. Same colours, just ink weight. */
+:root{--ok-ink:#166534; --warn-ink:#854d0e; --bad-ink:#9f1c11; --info-ink:#1e40af}
+.site :is(.ui-status,span,.pill,.bx-status)[data-status=met]{color:var(--ok-ink)}
+.site :is(.ui-status,span,.bx-status)[data-status=unknown]{color:var(--warn-ink)}
+.site :is(.ui-status,span,.bx-status)[data-status=not_met]{color:var(--bad-ink)}
+.site .ui-steps .ui-step-title{font-family:var(--font-ui); font-size:var(--fs-16); font-weight:600; line-height:1.4; letter-spacing:0; margin:0 0 6px}
+/* The demo rows were dimmed until "read"; dimmed text fails contrast, so the
+   staged reveal keeps full opacity on the demo page. */
+.site #getting-started .bx-read-reveal{opacity:1}

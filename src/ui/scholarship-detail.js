@@ -43,7 +43,7 @@ export function renderScholarshipDetail(root, id, language = 'en', now = new Dat
     ${fact(d.destination, esc(countryLine(row, language)))}
     ${fact(d.checked, esc(checked ? formatDay(checked, language) : c.deadline.unknown), by ? `<small>${esc(by === 'automated_source_read' ? d.automated : d.human)}</small>` : '')}
    </dl>
-   ${source ? `<a class="ui-button ui-button-primary ui-button-block" href="${esc(source)}" target="_blank" rel="noopener noreferrer">${esc(d.openSource)} ${icon('arrow-up-right', {size: 16})}<span class="sr-only"> (opens in a new tab)</span></a>
+   ${source ? `<a class="ui-button ui-button-primary ui-button-block" href="${esc(source)}" target="_blank" rel="noopener noreferrer">${esc(d.openSource)} ${icon('arrow-up-right', {size: 16})}<span class="sr-only"> ${esc(c.common.newTab)}</span></a>
    <button type="button" class="ui-button ui-button-secondary ui-button-block" data-research-prepare="${esc(row.id)}">${icon('file-search', {size: 16})}${esc(d.checkSource)}</button>` : ''}
   </aside>
  </div>`;

@@ -75,7 +75,7 @@ export function scholarshipCard(row, language, {saved = null, now = new Date(), 
   <div class="ui-scholarship-chips">${deadlineChipHtml(row, language, now)}<span class="ui-badge" data-funding="${esc(row.funding ?? 'unknown')}">${icon('wallet', {size: 14})}${esc(fundingLabel(row, language))}</span></div>
   <div class="ui-scholarship-actions">
    <a class="ui-button ui-button-primary ui-button-sm" href="${detail}">${esc(c.common.viewDetails)}</a>
-   ${source ? `<a class="ui-button ui-button-ghost ui-button-sm" href="${esc(source)}" target="_blank" rel="noopener noreferrer">${esc(c.common.official)} ${icon('arrow-up-right', {size: 14})}<span class="sr-only"> (opens in a new tab)</span></a>` : ''}
+   ${source ? `<a class="ui-button ui-button-ghost ui-button-sm" href="${esc(source)}" target="_blank" rel="noopener noreferrer">${esc(c.common.official)} ${icon('arrow-up-right', {size: 14})}<span class="sr-only"> ${esc(c.common.newTab)}</span></a>` : ''}
    ${saved === null ? '' : `<button type="button" class="ui-icon-button ui-save" data-research-save="${esc(row.id)}" aria-pressed="${saved}" aria-label="${esc(saved ? c.list.saved : c.list.save)}: ${esc(row.title)}">${icon(saved ? 'bookmark-check' : 'bookmark', {size: 18})}</button>`}
   </div>
  </article>`;

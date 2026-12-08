@@ -166,7 +166,7 @@ function demoPage({state, c, t, analysisWorkspaceCopy, welcome}) {
  ${pageHead({eyebrow: d.eyebrow, title: d.title, lead: d.lead, id: 'demo-title'})}
  <div class="ui-container ui-page-body ui-stack">
   <p class="ui-banner ui-banner-neutral" role="note">${icon('sparkles', {size: 18})}<span><strong>${esc(c.common.fictional)}.</strong> ${esc(d.lead)}</span></p>
-  <section class="ui-card ui-panel guided-demo" id="guided-demo" aria-label="${esc((analysisWorkspaceCopy[state.language] ?? analysisWorkspaceCopy.en).title)}"><p class="guided-demo-note">${esc(welcome.demoNote)}</p><section id="analysis-workspace" aria-label="${esc((analysisWorkspaceCopy[state.language] ?? analysisWorkspaceCopy.en).title)}"></section></section>
+  <div class="ui-card ui-panel guided-demo" id="guided-demo"><p class="guided-demo-note">${esc(welcome.demoNote)}</p><section id="analysis-workspace" aria-label="${esc((analysisWorkspaceCopy[state.language] ?? analysisWorkspaceCopy.en).title)}"></section></div>
   <section class="ui-card ui-panel" id="getting-started">${heroInstrument(state.language)}</section>
   <section class="ui-panel-plain" id="explore" aria-labelledby="sample-title">
    <div class="ui-section-head"><div><h2 id="sample-title">${esc(d.listingsTitle)}</h2><p class="ui-muted">${esc(d.listingsLead)}</p></div></div>
@@ -195,7 +195,7 @@ function howPage({c}) {
  return `<section class="ui-page" data-page="how" aria-labelledby="how-page-title" hidden>
  ${pageHead({eyebrow: h.eyebrow, title: h.title, lead: h.lead, id: 'how-page-title'})}
  <div class="ui-container ui-page-body ui-stack" id="trust-explainer">
-  <ol class="ui-steps">${c.landing.steps.map(([title, note], i) => `<li><span class="ui-step-index">${i + 1}</span><h3>${esc(title)}</h3><p>${esc(note)}</p></li>`).join('')}</ol>
+  <ol class="ui-steps">${c.landing.steps.map(([title, note], i) => `<li><span class="ui-step-index">${i + 1}</span><h2 class="ui-step-title">${esc(title)}</h2><p>${esc(note)}</p></li>`).join('')}</ol>
   <ul class="ui-grid ui-grid-3">${h.layers.map(([title, note], i) => `<li class="ui-card ui-feature"><span class="ui-trust-icon">${icon(['file-search', 'sparkles', 'badge-check'][i], {size: 20})}</span><h2>${esc(title)}</h2><p>${esc(note)}</p></li>`).join('')}</ul>
   <section aria-labelledby="how-verdicts"><h2 id="how-verdicts">${esc(h.verdictsTitle)}</h2><ul class="ui-grid ui-grid-3 ui-verdicts">${c.landing.verdicts.map(([status, , note]) => `<li class="ui-card ui-verdict" data-status="${status}">${statusBadge(status, verdictLabel[status])}<p>${esc(note)}</p></li>`).join('')}</ul><p class="ui-muted">${esc(h.offline)}</p></section>
   <section class="ui-card ui-panel" aria-labelledby="how-limits" id="about"><h2 id="how-limits">${esc(h.limitsTitle)}</h2><ul class="ui-checklist">${h.limits.map(item => `<li>${icon('info', {size: 16})}${esc(item)}</li>`).join('')}</ul></section>
