@@ -8,16 +8,18 @@
    is built from those four parts, so the page reads as one instrument. */
 
 :root{
- /* Palette: warm paper, deep navy ink, one restrained brass accent. */
- --paper:#fbfaf7; --paper-2:#f5f2ec; --paper-3:#ece7dd; --paper-4:#e2dccf;
- --ink:#15202b; --ink-2:#2b3947; --muted:#59646f; --faint:#616D78;
- --line:#e4dfd4; --line-strong:#cfc7b8; --line-ink:#26384c;
- --navy:#14263a; --navy-2:#1d3a57; --navy-3:#2c4c6b; --navy-soft:#eaeff4; --navy-mist:#f2f5f8;
- --accent:#805A2E; --accent-soft:#f2e7d6;
- --ok:#1c6b4c; --ok-bg:#e5f1ea; --bad:#96392b; --bad-bg:#f8e6e1; --warn:#7d5b1c; --warn-bg:#f7eed6;
+ /* Palette: cool neutral paper, deep ink navy, one teal accent (see
+    design-audit/PLAN.md). Every text pair meets WCAG AA on --surface and --paper. */
+ --paper:#f7f8fa; --paper-2:#f1f4f7; --paper-3:#e8edf2; --paper-4:#dde4eb;
+ --ink:#0f1b2d; --ink-2:#334155; --muted:#526072; --faint:#5b6878;
+ --line:#e3e8ee; --line-strong:#cbd3dd; --line-ink:#1e2d44;
+ --navy:#13233a; --navy-2:#1c3352; --navy-3:#2a4568; --navy-soft:#e9eef5; --navy-mist:#f2f5f9;
+ --accent:#0f766e; --accent-strong:#0b5f59; --accent-soft:#e6f4f2;
+ --ok:#15803d; --ok-bg:#e8f5ec; --bad:#b42318; --bad-bg:#fdecea; --warn:#a15c07; --warn-bg:#fdf3e1;
+ --info:#1d4ed8; --info-bg:#eaf0fd;
  /* Legacy token names keep their meaning for the modules that still use them. */
- --bg:var(--paper); --surface:#fffefb; --surface-2:var(--paper-2); --surface-3:var(--paper-3);
- --brand:var(--navy); --brand-dark:#0e1b29; --brand-ink:#ffffff; --brand-soft:var(--navy-soft); --brand-ghost:var(--navy-mist);
+ --bg:var(--paper); --surface:#ffffff; --surface-2:var(--paper-2); --surface-3:var(--paper-3);
+ --brand:var(--navy); --brand-dark:#0b1626; --brand-ink:#ffffff; --brand-soft:var(--navy-soft); --brand-ghost:var(--navy-mist);
  /* Type */
  --font-en:"Inter","Inter Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
  --font-fa:"Vazirmatn","Vazirmatn Fallback","Noto Naskh Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
@@ -52,7 +54,7 @@
 
  /* Formerly redeclared in style.css, workspace-theme.css and editorial-design.css;
     this is now the only declaration of every shared colour and shape token. */
- --line-soft:#E9E2DA; --accent-bg:#F5EFE6; --topbar-bg:#FEFDFB;
+ --line-soft:#edf1f5; --accent-bg:#e6f4f2; --topbar-bg:#ffffff;
 }
 html[lang=fa],html[lang=ps]{--font-ui:var(--font-fa); --lh-body:var(--lh-arabic); --text-body:1.0625rem}
 html[lang=ps]{--font-ui:var(--font-ps)}
@@ -738,39 +740,6 @@ html[lang=fa] .pf-outcome-head strong,html[lang=ps] .pf-outcome-head strong{font
 }
 
 
-/* Research results: a readable, source-first list rather than dense tiles.
-   Shared across the public explorer and signed-in workspace. */
-#research-explorer {min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
-#research-explorer .research-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;background:#F0F4F7;border:1px solid #D4DEE7;border-radius:12px}
-#research-explorer .research-filters label {min-inline-size:0}
-#research-explorer .research-filters label:first-child {grid-column:1/-1}
-#research-explorer .research-toggles {display:flex;flex-wrap:wrap;gap:12px 20px;margin-block:16px}
-#research-explorer .research-toggles label {display:flex;align-items:flex-start;gap:8px;min-inline-size:0}
-#research-explorer .listing {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-/* Research cards: the one rule set for them (the base .scholarship band and the
-   saved-state colour stay in workspace-theme.css, shared with the sample list). */
-#research-explorer .scholarship {min-inline-size:0;display:grid;align-content:start;gap:10px;background:#fff;border:1px solid #D4DEE7;border-radius:var(--r-md);padding:clamp(16px,2.2vw,22px);box-shadow:none;overflow-wrap:anywhere}
-#research-explorer .scholarship::before {content:none}
-#research-explorer .scholarship h3 {margin:0;font-size:clamp(1.125rem,1.6vw,1.375rem);line-height:1.3;overflow-wrap:anywhere}
-#research-explorer .scholarship p {margin:0;line-height:1.55}
-#research-explorer .research-card-meta {font-size:.75rem;font-weight:600;color:var(--muted)}
-#research-explorer .research-card-provider {font-size:.8125rem;color:var(--muted)}
-#research-explorer .research-card-tags {display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:.8125rem}
-#research-explorer .research-card-tags .pill {flex:none;margin:0}
-#research-explorer .research-card-dates {display:grid;gap:2px;font-size:.8125rem;color:var(--ink)}
-#research-explorer .research-cautions {display:grid;gap:4px;margin:0;padding:10px 12px;list-style:none;background:var(--paper-2);border-inline-start:2px solid var(--warn);border-radius:4px;font-size:.75rem;line-height:1.5;color:var(--ink-2)}
-#research-explorer .research-cautions li {margin:0;padding:0}
-#research-explorer .scholarship .card-bottom {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin:4px 0 0;padding-block-start:12px;border-block-start:1px solid #D4DEE7}
-#research-explorer .card-bottom a {color:#21496D;text-underline-offset:4px;font-size:.875rem}
-#research-explorer .research-card-buttons {display:flex;flex-wrap:wrap;gap:8px;margin-inline-start:auto}
-#research-explorer .card-bottom button {min-inline-size:0;max-inline-size:100%;inline-size:auto;white-space:normal;overflow-wrap:anywhere;min-block-size:44px;padding-inline:16px;font-size:.875rem}
-#research-explorer .verified-programs .scholarship h4 {margin:0;font-family:var(--font-display);font-size:1.125rem;font-weight:400;line-height:1.35}
-#research-explorer .research-toggles label {align-items:center}
-#research-explorer .research-toggles input[type=checkbox] {margin:0;flex:none}
-#research-explorer .research-actions .text-button:disabled {background:none}
-#research-explorer .research-notice {padding:16px;background:#E7EFF6;color:#152B40;border-radius:10px}
-#research-explorer .verified-programs {min-inline-size:0}
-@media(max-width:520px){#research-explorer .research-filters{grid-template-columns:minmax(0,1fr);padding:12px}}
 /* Keep diagnostic evidence lists and generated text within their own content box. */
 .site #eligibility-form,.site #eligibility-details {inline-size:100%;box-sizing:border-box}
 .site #eligibility-form :is(.field,.scenarios,.secondary-actions),.site #eligibility-details li {box-sizing:border-box}
@@ -819,7 +788,6 @@ html[lang=fa] .pf-outcome-head strong,html[lang=ps] .pf-outcome-head strong{font
 .site #tools .resources .scholarship::before { content: none; }
 .site #tools .resources > #explore { margin-block-start: var(--s5); border-block-start: 1px solid var(--line); }
 @media screen and (min-width: 1080px) {
- #research-explorer .listing { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Print complete references with their source links. */

@@ -9,9 +9,6 @@ html[lang=fa]{--font-ui:var(--font-fa)}
 html[lang=ps]{--font-ui:var(--font-ps)}
 body{font-family:var(--font-ui); margin:0}
 /* Keep focused fields and anchor targets clear of the sticky site header. */
-html{scroll-padding-top:112px}
-/* The navigation remains two rows through 900px (see homepage-flow.css). */
-@media(min-width:901px){html{scroll-padding-top:92px}}
 *{box-sizing:border-box}
 a{color:inherit; text-underline-offset:3px}
 button,input,select,textarea{font:inherit; color:inherit}
@@ -65,7 +62,6 @@ main{max-width:none}
  background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg);
  box-shadow:var(--shadow-sm)}
 .assistant{padding:clamp(18px,2.6vw,26px)}
-.assistant-copy{font-size:var(--fs-small); color:var(--muted); margin-block:0 12px}
 /* Reserve the closed-workflow height so a late lazy mount cannot push the
    pathfinder and resources down while the reader is looking at them. */
 #local-workflow-mount{min-height:76px}
@@ -292,7 +288,7 @@ footer span:last-child{max-width:70ch}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 /* Research references are public metadata, distinct from reviewed eligibility. */
-#research-explorer{border-block-end:1px solid var(--line,#d8d7cf); padding-block-end:1.5rem}
+
 #research-explorer .research-notice{padding:.875rem 1rem; border-inline-start:3px solid currentColor; background:var(--surface-2)}
 
 #research-explorer label{min-width:0}
