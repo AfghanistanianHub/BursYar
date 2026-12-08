@@ -1,3 +1,4 @@
+import {formatLocalizedDate} from './localized-date.js';
 import {journeyCopy} from './journey-copy.js';
 import {recoveryCopy} from './recovery-copy.js';
 import {getInferenceToken} from './auth.js';
@@ -42,7 +43,7 @@ export function mountSourcePreview(form,url,textarea,submit,language,initial={})
   const note=document.createElement('p');note.id='source-origin';note.textContent=data.receipt.kind==='server_fetched'?t.review:r.supplied;preview.append(h,host,note);
   const details=document.createElement('details'),title=document.createElement('summary');title.textContent=journeyCopy[language].evidence;details.append(title);
   const supplied=data.receipt.kind!=='server_fetched';
-  for(const [key,value]of [[r.origin,supplied?(data.receipt.kind==='user_supplied_html'?r.html:r.text):r.server],[supplied?r.suppliedAt:t.status,data.receipt.retrievedAt??data.receipt.suppliedAt],[t.original,data.receipt.requestedUrl],[t.digest,data.receipt.digest]]){const p=document.createElement('p');p.className='source-digest';p.textContent=`${key}: ${value}`;p.dir='auto';details.append(p);}preview.append(details);
+  for(const [key,value]of [[r.origin,supplied?(data.receipt.kind==='user_supplied_html'?r.html:r.text):r.server],[supplied?r.suppliedAt:t.status,formatLocalizedDate(data.receipt.retrievedAt??data.receipt.suppliedAt,language,{time:true})||'—'],[t.original,data.receipt.requestedUrl]]){const p=document.createElement('p');p.className='source-digest';p.textContent=`${key}: ${value}`;p.dir='auto';details.append(p);}preview.append(details);
   if(data.links?.length){const links=document.createElement('details'),summary=document.createElement('summary');summary.textContent=t.links;links.append(summary);for(const href of data.links){const p=document.createElement('p'),a=document.createElement('a');a.href=href;a.textContent=href;a.dir='ltr';a.target='_blank';a.rel='noopener noreferrer';p.append(a);links.append(p);}preview.append(links);}
  };
  approval.addEventListener('change',sync);

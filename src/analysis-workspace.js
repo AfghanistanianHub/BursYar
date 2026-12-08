@@ -108,9 +108,9 @@ export function mountAnalysisWorkspace(root,language='en'){
  link.href=SOURCE_URL;link.target='_blank';link.rel='noopener noreferrer';
  const prov=el('p',null,'aw-provenance',s1);
  prov.innerHTML='';
- el('span',`${t.retrieved} · `,null,prov);
- el('code',state.digest?state.digest.slice(0,12)+'…':'…','aw-digest',prov);
- el('span',` · ${t.digest}`,null,prov);
+ // The source digest is still computed for the record, but a hash is not
+ // something a student can read, so it is not displayed.
+ el('span',t.retrieved,null,prov);
  const excerpt=el('div',null,'aw-excerpt',s1);excerpt.dir='auto';excerpt.lang='en';
  SOURCE_SENTENCES.forEach((sentence,i)=>{
   const rule=RULES.find(r=>r.sentence===i);
