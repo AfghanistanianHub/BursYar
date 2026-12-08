@@ -4,8 +4,12 @@ import {signInFeedback,signInFailureMessage} from './auth-feedback.js';
 import {authHostNotice} from './auth-host.js';
 import {dashboardCopy} from './dashboard-copy.js';
 import {isDashboardRoute} from './dashboard-route.js';
-import {mountJourney} from './journey-navigation.js';
-import {applyTaskRoute,resolveTaskRoute,taskRouteHref} from './task-routes.js';
+import {resolvePath,legacyHashes,routableLink,pagePaths} from './router.js';
+import {renderScholarshipDetail} from './ui/scholarship-detail.js';
+import {homeCopy} from './home-copy.js';
+import {ui} from './ui/copy.js';
+import {researchSourceUrl as sourceUrlOf} from './research-catalog.js';
+import {checkedPrograms} from './verified-programs.js';
 import {analysisWorkspaceCopy} from './analysis-workspace-copy.js';
 import './fonts.css';
 import '@fontsource-variable/newsreader/wght.css';
@@ -14,12 +18,10 @@ import './journey-navigation.css';
 import './workspace-theme.css';
 import './analysis-workspace.css';
 import './editorial-design.css';
-import './trust-explainer.css';
-import './storyboard.css';
 import './documents-storyboard.css';
-import './homepage-flow.css';
 import './student-dashboard.css';
 import './design-system.css';
+import './ui/app.css';
 import {homeShell} from './home-shell.js';
 import {mountHeroInstrument} from './hero-instrument.js';
 import {sampleScholarships,filterScholarships,localizedCountry,localizedLevel} from './catalog.js';
@@ -163,76 +165,19 @@ function dashboardOptions(){
 let dashboard, signedIn=false, signedInUid, documentStatus, hasLocalAssessment=false;
 let lastLocalNextAction=null;
 let nextActionsRevision=0;
-let cleanupHeroInstrument,cleanupPathfinderMap,cleanupStory;
-function bindStoryMotion(site){
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- if(reduced.matches||!('IntersectionObserver' in window))return;
- let dispose;
- let cancelled=false;
- const observer=new IntersectionObserver(entries=>{
-  if(!entries.some(entry=>entry.isIntersecting)||reduced.matches)return;
-  observer.disconnect();
-  void import('./motion-story.js').then(({mountMotionStory})=>{
-   if(!cancelled&&site.isConnected&&!reduced.matches)dispose=mountMotionStory(site,()=>false);
-  }).catch(error=>recordClientError('story_motion',error));
- });
- for(const scene of site.querySelectorAll('.by-story-visual,.pathfinder-timeline,#sample-results'))observer.observe(scene);
- return ()=>{cancelled=true;observer.disconnect();dispose?.();};
-}
-
-function bindPathfinderMap(language){
- const panel=document.querySelector('.pathfinder-map');
- const canvas=panel.querySelector('.pathfinder-map-canvas');
- const links=[...document.querySelectorAll('.pathfinder-timeline li>a')];
- let loading=false;
- async function loadMap(){
-  if(!panel.open||loading||canvas.childElementCount)return;
-  loading=true;
-  try{
-   const {mountPathfinderMap}=await import('./pathfinder-map.js');
-   if(panel.isConnected&&panel.open)cleanupPathfinderMap=mountPathfinderMap(canvas,links,language);
-  }catch(error){
-   if(panel.isConnected)panel.open=false;
-   recordClientError('pathfinder_map',error);
-  }finally{loading=false;}
- }
- panel.addEventListener('toggle',loadMap);
- void loadMap();
-}
-
-function render(){mountGeneration++;cleanupResearch?.();cleanupResearch=undefined;cleanupStory?.();cleanupHeroInstrument?.();cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo','bx-sample-demo','pathfinder-panel','pathfinder-map','assistant','journey-more'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
-const j=journeyCopy[state.language];
-const ed={
-en:{platform:"Platform",check:"Check a source",prepare:"Your profile",scholarships:"Scholarships",resources:"Resources",about:"About",headlineHtml:'Start with the <span class="by-hero-accent">documents you have.</span>',lead:"Build a profile from your transcript, review what was extracted, and check it against scholarship requirements.",explore:"Browse scholarships",pillars:[["Start with what you have","Review your information and documents when you are ready."],["Understand each requirement","See what is met, not met, or still unknown — without guessing."],["Find your next step","Turn missing evidence and unanswered questions into a practical plan."]],curated:"A place to begin.",selected:"Opportunities to explore",note:"Browse opportunities with source and verification status. Sample data is always identified.",view:"Browse scholarships",heroNote:"Explore without an account. Nothing is submitted on your behalf."},
-fa:{platform:"پلتفرم",check:"بررسی منبع",prepare:"پروفایل شما",scholarships:"بورسیه‌ها",resources:"منابع",about:"دربارهٔ ما",headlineHtml:'با مدارکی که دارم، <span class="by-hero-accent">از کجا شروع کنم؟</span>',lead:"از روی کارنامهٔ خود پروفایل بسازید، اطلاعات آن را بازبینی کنید و شرایط بورسیه را بسنجید.",explore:"مشاهدهٔ بورسیه‌ها",pillars:[["از داشته‌های خود شروع کنید","هر زمان آماده بودید، اطلاعات و مدارک خود را بررسی کنید."],["شرایط را روشن بفهمید","ببینید کدام شرایط برآورده شده، نشده یا هنوز نامشخص است."],["گام بعدی را پیدا کنید","پرسش‌ها و مدارک ناقص را به یک برنامهٔ عملی تبدیل کنید."]],curated:"جایی برای شروع.",selected:"فرصت‌هایی برای بررسی",note:"فرصت‌ها را همراه با وضعیت منبع و صحت‌سنجی بررسی کنید. داده‌های نمونه مشخص شده‌اند.",view:"مشاهدهٔ بورسیه‌ها",heroNote:"بدون حساب کاربری ببینید. هیچ درخواستی از طرف شما ارسال نمی‌شود."},
-ps:{platform:"پلېټفارم",check:"سرچینه وګورئ",prepare:"ستاسو پروفایل",scholarships:"بورسونه",resources:"سرچینې",about:"زموږ په اړه",headlineHtml:'له خپلو شته اسنادو <span class="by-hero-accent">څنګه پیل وکړم؟</span>',lead:"له خپلو نومرو پروفایل جوړ کړئ، راایستل شوي معلومات وګورئ او د بورس شرطونه وارزوئ.",explore:"بورسونه وګورئ",pillars:[["له شته معلوماتو پیل وکړئ","کله چې چمتو وئ خپل معلومات او اسناد وګورئ."],["هر شرط درک کړئ","وګورئ کوم شرطونه پوره، ناپوره یا لا هم نامعلوم دي."],["راتلونکی ګام ومومئ","ناڅرګندې پوښتنې په عملي پلان بدلې کړئ."]],curated:"د پیل ځای.",selected:"د څېړلو فرصتونه",note:"فرصتونه د سرچینې او تایید له حالت سره وګورئ. بېلګې په ښکاره نښه کېږي.",view:"بورسونه وګورئ",heroNote:"له حساب پرته وګورئ. ستاسو په استازیتوب هېڅ غوښتنلیک نه لېږل کېږي."}
-}[state.language]||null;
-const pathUI={
-en:{eyebrow:'PATHFINDER',title:'Your path, mapped.',steps:[['Discover','Find promising opportunities.'],['Document','Collect and review your evidence.'],['Qualify','Check each requirement without guessing.'],['Apply','Use the institution’s official application route.'],['Follow up','Review dates and next actions.']],barrier:'Your next actions',note:'Guidance appears here when an assessment is available. Nothing is marked complete without evidence.'},
-fa:{eyebrow:'مسیر‌یاب',title:'مسیر شما، روشن و مشخص.',steps:[['کشف','فرصت‌های مناسب را پیدا کنید.'],['مدارک','شواهد خود را گردآوری و بازبینی کنید.'],['ارزیابی','هر شرط را بدون حدس بررسی کنید.'],['درخواست','از مسیر رسمی مؤسسه درخواست دهید.'],['پیگیری','مهلت‌ها و گام‌های بعدی را بررسی کنید.']],barrier:'گام‌های بعدی شما',note:'پس از ارزیابی، راهنمایی در این بخش نمایش داده می‌شود. هیچ مرحله‌ای بدون مدرک تکمیل‌شده محسوب نمی‌شود.'},
-ps:{eyebrow:'لارموندونکی',title:'ستاسې لاره، روښانه.',steps:[['موندل','مناسب فرصتونه ومومئ.'],['اسناد','شواهد راټول او بیاکتنه وکړئ.'],['ارزونه','هر شرط له اټکل پرته وارزوئ.'],['غوښتنلیک','د ادارې رسمي لاره وکاروئ.'],['تعقیب','نېټې او راتلونکي ګامونه وګورئ.']],barrier:'ستاسې راتلونکي ګامونه',note:'تر ارزونې وروسته دلته لارښوونې ښودل کېږي. هېڅ پړاو له شواهدو پرته بشپړ نه ګڼل کېږي.'}
-}[state.language]||null;
+let cleanupHeroInstrument;
+function render(){mountGeneration++;cleanupResearch?.();cleanupResearch=undefined;cleanupHeroInstrument?.();const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo','bx-sample-demo','pathfinder-panel','pathfinder-map','assistant','journey-more'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
 const welcome={
 en:{eyebrow:'START HERE',title:'What would you like to do today?',intro:'Choose one step. You can explore first and return to the others whenever you are ready.',browse:'Find scholarships',browseNote:'Explore research leads and check their official sources. No account needed.',understand:'Understand a scholarship',understandNote:'Bring a public scholarship link. Review the source before any analysis.',prepare:'Prepare my profile',prepareNote:'Sign in when you are ready to save or review your own information.',reassurance:'You are in control. Nothing here submits an application to a university.',demo:'See a guided example (fictional data)',demoNote:'Optional: explore how BursYar connects a source to evidence and next steps.'},
 fa:{eyebrow:'از اینجا شروع کنید',title:'امروز می‌خواهید چه کاری انجام دهید؟',intro:'فقط یک مسیر را انتخاب کنید. هر زمان آماده بودید، می‌توانید سراغ بخش‌های دیگر بروید.',browse:'یافتن بورسیه‌ها',browseNote:'فرصت‌های پژوهشی و منابع رسمی آن‌ها را ببینید؛ بدون نیاز به حساب کاربری.',understand:'بررسی یک بورسیه',understandNote:'پیوند عمومی بورسیه را وارد کنید و پیش از تحلیل، منبع را بررسی کنید.',prepare:'آماده‌کردن پروفایل',prepareNote:'وقتی آمادهٔ ذخیره یا بررسی اطلاعات شخصی خود بودید، وارد حساب شوید.',reassurance:'کنترل با شماست. بورس‌یار هیچ درخواستی را مستقیماً به دانشگاه ارسال نمی‌کند.',demo:'مشاهدهٔ نمونهٔ راهنما (اطلاعات فرضی)',demoNote:'اختیاری: ببینید چگونه منبع، شواهد و گام‌های بعدی به هم وصل می‌شوند.'},
 ps:{eyebrow:'له دې ځایه پیل کړئ',title:'نن څه کول غواړئ؟',intro:'یوه لاره وټاکئ. هر وخت چې چمتو وئ، نورو برخو ته تلای شئ.',browse:'بورسونه موندل',browseNote:'څېړنیز فرصتونه او رسمي سرچینې یې وګورئ؛ حساب ته اړتیا نشته.',understand:'د بورس پوهېدل',understandNote:'د بورس عامه لینک ورکړئ او تر تحلیل مخکې یې سرچینه وګورئ.',prepare:'خپل پروفایل چمتو کول',prepareNote:'کله چې خپل معلومات ساتل یا کتل غواړئ، حساب ته ننوځئ.',reassurance:'واک ستاسو په لاس کې دی. بورس‌یار پوهنتون ته ستاسو پر ځای غوښتنلیک نه لېږي.',demo:'لارښوود بېلګه وګورئ (فرضی معلومات)',demoNote:'اختیاري: وګورئ چې سرچینه، شواهد او راتلونکي ګامونه څنګه نښلي.'}
-}[state.language]||null;
-// The transcript facsimile is quoted as issued: an English-language registrar's
-// document with English course rows, shown unchanged in every locale. Only the
-// reading around it is translated. Translating the document itself would invent
-// wording no registrar wrote and mix two languages inside one sheet.
-const documentCopy={kicker:'OFFICIAL TRANSCRIPT',school:'Kabul University',award:'Degree awarded',gpa:'Cumulative GPA',registrar:'Registrar · 14 June 2026',registrarName:'Kabul University',seal:'KABUL<br>UNIVERSITY<br>REGISTRAR'};
-const storyCopy={
- en:{outcome:'Sample outcome',degree:'Bachelor’s degree',language:'Language test',met:'Evidence in transcript',unknown:'No language evidence yet',paperKicker:'OFFICIAL TRANSCRIPT',paperSchool:'Kabul University',paperAward:'Degree awarded',lead:'Research lead',leadNote:'An opportunity worth checking',unverified:'Unverified',source:'Official page',sourceNote:'The provider’s own words',sourceTag:'Source',requirement:'Requirement',requirementNote:'Compare with your evidence',requirementTag:'Your evidence',seal:'Source check',states:'Requirement states'},
- fa:{outcome:'نتیجهٔ نمونه',degree:'مدرک کارشناسی',language:'آزمون زبان',met:'شواهد در کارنامه',unknown:'هنوز شاهد زبانی نیست',paperKicker:'ریزنمرات رسمی',paperSchool:'دانشگاه کابل',paperAward:'مدرک اعطاشده',lead:'فرصت پژوهشی',leadNote:'فرصتی که ارزش بررسی دارد',unverified:'تأییدنشده',source:'صفحهٔ رسمی',sourceNote:'متن خود ارائه‌دهنده',sourceTag:'منبع',requirement:'شرط برنامه',requirementNote:'با شواهد خود مقایسه کنید',requirementTag:'شواهد شما',seal:'بررسی منبع',states:'وضعیت شرایط'},
- ps:{outcome:'د بېلګې پایله',degree:'د لیسانس سند',language:'د ژبې ازموینه',met:'کارنامه کې شواهد',unknown:'لا د ژبې شواهد نشته',paperKicker:'رسمي کارنامه',paperSchool:'کابل پوهنتون',paperAward:'ورکړل شوی سند',lead:'څېړنیز فرصت',leadNote:'د کتلو وړ فرصت',unverified:'نه دی تایید شوی',source:'رسمي پاڼه',sourceNote:'د چمتوکوونکي خپل متن',sourceTag:'سرچینه',requirement:'د پروګرام شرط',requirementNote:'له خپلو شواهدو سره پرتله کړئ',requirementTag:'ستاسو شواهد',seal:'د سرچینې کتنه',states:'د شرطونو حالت'}
 }[state.language]||null;
 const trustCopy={
  en:{summary:'How can I trust these results?',intro:'BursYar separates what a source says, what a tool interprets, and what you have checked. A badge never means a university has approved an application.',source:'Official source',sourceNote:'A link or quotation from a program provider. Check the live provider page for changes.',ai:'AI interpretation',aiNote:'A suggested reading of source text. It may be wrong and needs your review.',human:'Reviewed by you',humanNote:'You confirmed this information for your own assessment. This does not authenticate a document.',met:'Met',metNote:'The reviewed evidence satisfies the stated requirement.',notMet:'Not met',notMetNote:'The reviewed evidence conflicts with the stated requirement.',unknown:'Unknown',unknownNote:'There is not enough reliable evidence to decide. It is not a rejection.',offline:'When AI is unavailable, the rule-based assessment can still work on reviewed information.'},
  fa:{summary:'چطور می‌توانم به این نتیجه‌ها اعتماد کنم؟',intro:'بورس‌یار متن منبع، تفسیر ابزار و بررسی شما را جدا نشان می‌دهد. هیچ نشانکی به معنی تأیید درخواست از طرف دانشگاه نیست.',source:'منبع رسمی',sourceNote:'پیوند یا نقل‌قول از ارائه‌دهندهٔ بورسیه؛ تغییرات را در صفحهٔ رسمی بررسی کنید.',ai:'تفسیر هوش مصنوعی',aiNote:'برداشت پیشنهادی از متن منبع که ممکن است اشتباه باشد و باید بازبینی شود.',human:'بازبینی‌شده توسط شما',humanNote:'شما اطلاعات را برای ارزیابی خود بررسی کرده‌اید؛ این به معنی تأیید اصالت سند نیست.',met:'برآورده شده',metNote:'شواهد بازبینی‌شده با شرط اعلام‌شده سازگار است.',notMet:'برآورده نشده',notMetNote:'شواهد بازبینی‌شده با شرط اعلام‌شده ناسازگار است.',unknown:'نامشخص',unknownNote:'هنوز شواهد قابل اتکای کافی وجود ندارد؛ این به معنی رد درخواست نیست.',offline:'وقتی AI در دسترس نیست، ارزیابی مبتنی بر قواعد همچنان می‌تواند با اطلاعات بازبینی‌شده کار کند.'},
  ps:{summary:'پر دغو پایلو څنګه باور وکړم؟',intro:'بورس‌یار د سرچینې متن، د وسیلې تفسیر او ستاسو بیاکتنه بېل ښيي. هېڅ نښه د پوهنتون د منلو معنا نه لري.',source:'رسمي سرچینه',sourceNote:'د بورس چمتوکوونکي لینک یا نقل‌قول؛ بدلونونه یې په رسمي پاڼه کې وګورئ.',ai:'د AI تفسیر',aiNote:'د سرچینې د متن وړاندیز شوی تعبیر دی؛ تېروتنه پکې کېدای شي او بیاکتنې ته اړتیا لري.',human:'ستاسو له خوا بیاکتل شوی',humanNote:'تاسو معلومات د خپلې ارزونې لپاره کتلي؛ د سند اصالت نه تاییدوي.',met:'پوره شوی',metNote:'کتل شوي شواهد له ټاکلي شرط سره سمون لري.',notMet:'ناپوره',notMetNote:'کتل شوي شواهد له ټاکلي شرط سره سمون نه لري.',unknown:'نامعلوم',unknownNote:'د پرېکړې لپاره کافي باوري شواهد نشته؛ دا رد نه دی.',offline:'کله چې AI نه وي، د قواعدو ارزونه لا هم په بیاکتل شوو معلوماتو کار کولای شي.'}
 }[state.language]||null;
-app.innerHTML=homeShell({state,translations,ed,dashboardCopy,journeyCopy,analysisWorkspaceCopy,fmt,trustCopy,storyCopy,documentCopy,pathUI,welcome});
+app.innerHTML=homeShell({state,translations,dashboardCopy,journeyCopy,analysisWorkspaceCopy,homeCopy,welcome,legend:{met:trustCopy.met,notMet:trustCopy.notMet,unknown:trustCopy.unknown}});
 // A language switch still re-localises the shell, but it must not throw the
 // reader to the top: keep the scroll offset and focus the picker in place.
 document.querySelector('#language').addEventListener('change',e=>{
@@ -250,7 +195,7 @@ const sampleResults=document.querySelector('#sample-results');
 function updateSampleResults(){
  const items=filterScholarships(sampleScholarships,state);
  sampleResults.querySelector('.count').textContent=`${t.results}: ${fmt.format(items.length)}`;
- sampleResults.querySelector('#sample-listing').innerHTML=`${items.length?'':`<p class="empty-note">${esc(t.noResults)}</p>`}<div class="listing">${items.map(x=>`<article class="scholarship"><p class="small-caps">${esc(localizedCountry(x.country,state.language))} · ${esc(localizedLevel(x.level,state.language))}</p><h3>${esc(t.demoTitle)} — ${esc(localizedCountry(x.country,state.language))}</h3><p class="muted">${esc(t.sourceMissing)}</p><div class="card-bottom"><span class="pill">${esc(t.unverified)}</span><button class="detail-button" aria-expanded="false" aria-controls="detail" data-id="${esc(x.id)}">${esc(t.details)} <span aria-hidden="true">↗</span></button></div></article>`).join('')}</div>`;
+ sampleResults.querySelector('#sample-listing').innerHTML=`${items.length?'':`<p class="empty-note">${esc(t.noResults)}</p>`}<div class="ui-grid ui-grid-3 listing">${items.map(x=>`<article class="ui-card ui-scholarship" data-sample><div class="ui-scholarship-top"><p class="ui-scholarship-meta"><span>${esc(localizedCountry(x.country,state.language))}</span><span aria-hidden="true">·</span><span>${esc(localizedLevel(x.level,state.language))}</span></p><span class="ui-badge ui-badge-neutral">${esc(ui(state.language).common.fictional)}</span></div><h3 class="ui-scholarship-title">${esc(t.demoTitle)} — ${esc(localizedCountry(x.country,state.language))}</h3><p class="ui-scholarship-provider">${esc(t.sourceMissing)}</p><div class="ui-scholarship-actions"><button class="ui-button ui-button-secondary ui-button-sm detail-button" type="button" aria-expanded="false" aria-controls="detail" data-id="${esc(x.id)}">${esc(t.details)}</button></div></article>`).join('')}</div>`;
 }
 updateSampleResults();
 const sampleDetail=document.querySelector('#detail');
@@ -269,7 +214,7 @@ sampleResults.addEventListener('click',event=>{
  if(!button)return;
  const selected=sampleScholarships.find(x=>x.id===button.dataset.id);
  if(!selected)return;
- sampleDetail.innerHTML=`<section class="detail" tabindex="-1"><h3>${esc(t.demoTitle)} · ${esc(localizedCountry(selected.country,state.language))}</h3><p>${esc(t.demo)}</p><p>${esc(t.deadline)}: ${esc(t.none)}</p><p>${esc(t.sourceMissing)}</p><button id="close-detail" type="button" aria-label="${esc(t.close)}">×</button></section>`;
+ sampleDetail.innerHTML=`<section class="detail ui-callout" tabindex="-1"><h3>${esc(t.demoTitle)} · ${esc(localizedCountry(selected.country,state.language))}</h3><p>${esc(t.demo)}</p><p>${esc(t.deadline)}: ${esc(t.none)}</p><p>${esc(t.sourceMissing)}</p><button id="close-detail" class="ui-button ui-button-ghost ui-button-sm" type="button">${esc(t.close)}</button></section>`;
  sampleResults.querySelector('[aria-expanded=true]')?.setAttribute('aria-expanded','false');
  button.setAttribute('aria-expanded','true');
  const close=()=>{
@@ -285,9 +230,7 @@ sampleResults.addEventListener('click',event=>{
 });
 document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>{const panel=document.querySelector(el.dataset.open);if(panel)panel.open=true;if(el.dataset.open==='#eligibility-example')void ensureMount('eligibility').then(()=>{document.querySelector('#eligibility-example')?.setAttribute('open','');});}));
 cleanupHeroInstrument=mountHeroInstrument(document.querySelector('#getting-started'),state.language);
-bindPathfinderMap(state.language);
-cleanupStory=bindStoryMotion(app.querySelector('.site'));
-mountJourney(document.querySelector('#journey-nav-mount'),state.language);
+bindShellControls();
 // Rebuild the result panel after the shell is replaced by a language switch.
 // User-specific next-step text is kept verbatim, never machine-translated.
 if(lastLocalNextAction){
@@ -299,6 +242,8 @@ if(lastLocalNextAction){
 // here incorrectly resets dashboard progress and the user's next-step status.
 for(const [key,open]of Object.entries(disclosures))if(open!==undefined&&document.querySelector('.'+key))document.querySelector('.'+key).open=open;
 wireLazyMounts();
+// A language switch rebuilt every page hidden; show the active one again.
+if(currentPage!==null)showPage(currentRoute(),{scroll:false});
 // Language changes replace the entire DOM without changing location.hash.
 // Re-resolve the active deep link against the new mounts and disclosures.
 queueMicrotask(()=>{
@@ -371,11 +316,12 @@ document.addEventListener('bursyar:research-saved',()=>dashboard?.update());
 // user asked for is actually visible instead of landing on a collapsed summary.
 function revealHashTarget(){
  const id=location.hash.slice(1);
- // Task routes (#/find, #/check, #/prepare) are handled by applyTaskRoute.
+ // Legacy task hashes (#/find, #/check, #/prepare) are redirected by the router.
  if(!id||id.startsWith('dashboard')||id.startsWith('/'))return;
  const mountId=id==='research-explorer'?'research-explorer-mount':id;
  const target=document.getElementById(mountId);
  if(!target)return;
+ selectTabFor(target);
  // Shortcuts may land on a currently empty lazy-mount node. Populate it
  // before scrolling so a visually hidden placeholder never becomes a dead end.
  const lazyShortcut={ 'local-workflow-mount':'offline', 'research-explorer-mount':'research', 'workspace-overview':'overview', 'profile-mount':'workspace', 'documents-mount':'workspace', 'academic-evidence-mount':'workspace' }[mountId];
@@ -437,31 +383,134 @@ function revealHashTarget(){
   });
  }
 }
-// The homepage ends at the footer. The working tools (upload, source analysis,
-// PathFinder, profile and the full research library) form a separate view that
-// replaces the homepage sections while a task route or a link into one of those
-// tools is active, and gives way to the homepage again for any other hash.
-function syncView(){
+// ---------- Routing ----------
+// One page is visible at a time. Tool mounts load when their page opens, and a
+// hash that names an element (an old deep link, an in-module "#next-steps")
+// opens the page that contains it.
+const pageMounts={scholarships:['research'],check:['analysis','offline'],workspace:['eligibility'],demo:['analysis'],profile:['workspace']};
+let currentPage=null;
+function pageOf(element){return element?.closest?.('[data-page]')?.dataset.page??null;}
+function showPage(route,{focus=false,scroll=true}={}){
+ const pageName=route.page;
+ for(const page of document.querySelectorAll('.site [data-page]'))page.hidden=page.dataset.page!==pageName;
+ for(const link of document.querySelectorAll('.site [data-nav]')){
+  const owns=link.dataset.nav===pageName||(link.dataset.nav==='scholarships'&&pageName==='scholarship');
+  if(owns)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+ }
+ document.documentElement.dataset.view=pageName;
+ const c=ui(state.language);
+ let title=null;
+ if(pageName==='scholarship'){
+  const row=renderScholarshipDetail(document.querySelector('#scholarship-detail-mount'),route.id,state.language);
+  title=row?.title??c.detail.notFound;
+ }else{
+  title=document.querySelector(`[data-page="${pageName}"] h1`)?.textContent??null;
+ }
+ const brand=translations[state.language].brand;
+ document.title=pageName==='home'||!title?`${brand} | ${translations[state.language].missionTitle}`:`${title} | ${brand}`;
+ for(const name of pageMounts[pageName]??[])void ensureMount(name);
+ currentPage=pageName;
+ document.querySelector('.ui-drawer')?.removeAttribute('open');
+ if(scroll)window.scrollTo({top:0,behavior:'instant'});
+ if(focus)document.querySelector(`[data-page="${pageName}"] h1`)?.focus({preventScroll:true});
+}
+function currentRoute(){return resolvePath(location.pathname);}
+function navigate(path,{replace=false}={}){
+ const url=new URL(path,location.origin);
+ if(url.pathname+url.hash===location.pathname+location.hash&&!replace){showPage(currentRoute(),{focus:true});return;}
+ history[replace?'replaceState':'pushState'](null,'',url.pathname+url.search+url.hash);
+ routeFromLocation({focus:true});
+}
+// Resolve the URL: legacy task hashes become paths, a hash naming an element
+// opens that element's page, and the private dashboard hashes are left alone.
+function routeFromLocation({focus=false}={}){
+ const legacy=legacyHashes[location.hash.replace(/\/$/,'')];
+ if(legacy){history.replaceState(null,'',legacy);showPage(resolvePath(legacy),{focus});return;}
  const hash=location.hash;
- let view='home',target=null;
- if(resolveTaskRoute(hash))view='tools';
- else if(hash.length>1&&!isDashboardRoute(hash)){
+ if(hash.length>1&&!isDashboardRoute(hash)){
   let id=hash.slice(1);
   try{id=decodeURIComponent(id);}catch{}
-  target=document.getElementById(id==='research-explorer'?'research-explorer-mount':id);
-  if(target?.closest('#tools'))view='tools';
+  const target=document.getElementById(id==='research-explorer'?'research-explorer-mount':id);
+  const owner=pageOf(target);
+  if(owner&&owner!=='scholarship'){
+   const path=pagePaths[owner];
+   if(path&&path!==location.pathname)history.replaceState(null,'',path+hash);
+   if(owner!==currentPage)showPage({page:owner},{scroll:false});
+   revealHashTarget();
+   return;
+  }
  }
- const root=document.documentElement;
- if(root.dataset.view===view)return;
- root.dataset.view=view;
- // The browser's own anchor scroll ran while the destination was hidden.
- if(target&&target.id!=='top')target.scrollIntoView({behavior:'instant',block:'start'});
- else if(!resolveTaskRoute(hash))window.scrollTo({top:0,behavior:'instant'});
+ showPage(currentRoute(),{focus});
 }
-window.addEventListener('hashchange',()=>{syncView();applyTaskRoute();revealHashTarget();if(isDashboardRoute(location.hash))ensureMount('dashboard');dashboard?.sync(signedIn,true);});
-// Re-selecting a link whose hash is already current fires no hashchange, so the
-// same target must still open its disclosure instead of silently doing nothing.
-document.addEventListener('click',event=>{const link=event.target.closest?.('a[href^="#"]');if(!link)return;const href=link.getAttribute('href');if(!href||href.length<2)return;queueMicrotask(()=>{if(location.hash===href){syncView();applyTaskRoute();revealHashTarget();}});});
+window.addEventListener('popstate',()=>routeFromLocation({focus:true}));
+window.addEventListener('hashchange',()=>{routeFromLocation();if(isDashboardRoute(location.hash))ensureMount('dashboard');dashboard?.sync(signedIn,true);});
+document.addEventListener('click',event=>{
+ const url=routableLink(event);
+ if(url){event.preventDefault();navigate(url.pathname+url.search+url.hash);return;}
+ // Re-selecting a link whose hash is already current fires no hashchange, so the
+ // same target must still be revealed instead of silently doing nothing.
+ const link=event.target.closest?.('a[href^="#"]');if(!link)return;const href=link.getAttribute('href');if(!href||href.length<2)return;queueMicrotask(()=>{if(location.hash===href)routeFromLocation();});
+});
+// "Review this source" (list, detail page, recently checked programme): open the
+// source check with the official URL filled in, never submitted on its own.
+document.addEventListener('click',async event=>{
+ const button=event.target.closest?.('[data-research-prepare],[data-verified-prepare]');
+ if(!button)return;
+ const id=button.dataset.researchPrepare??button.dataset.verifiedPrepare;
+ const row=[...researchScholarships,...checkedPrograms].find(item=>item.id===id);
+ const url=sourceUrlOf(row?.sourceUrl);
+ if(!url)return;
+ navigate(pagePaths.check);
+ await ensureMount('analysis');
+ const input=document.querySelector('#assistant #source-url');
+ if(!input)return;
+ input.value=url;input.dispatchEvent(new Event('input',{bubbles:true}));
+ input.focus();
+});
+// Tooltips close on Escape (WCAG 1.4.13), the drawer closes on Escape too.
+document.addEventListener('keydown',event=>{
+ if(event.key!=='Escape')return;
+ const tip=document.activeElement?.closest?.('.ui-tip');
+ if(tip){tip.dataset.dismissed='true';return;}
+ const drawer=document.querySelector('.ui-drawer[open]');
+ if(drawer){drawer.open=false;drawer.querySelector('summary')?.focus();}
+});
+document.addEventListener('focusout',event=>{event.target.closest?.('.ui-tip')?.removeAttribute('data-dismissed');});
+function bindShellControls(){
+ // Language buttons in the drawer and footer drive the one language select.
+ for(const button of document.querySelectorAll('[data-set-language]'))button.addEventListener('click',()=>{
+  const select=document.querySelector('#language');
+  if(!select||select.value===button.dataset.setLanguage)return;
+  select.value=button.dataset.setLanguage;
+  select.dispatchEvent(new Event('change'));
+ });
+ // Profile tabs (WAI-ARIA tabs pattern with arrow keys and automatic activation).
+ const tabs=[...document.querySelectorAll('.ui-tabs [role=tab]')];
+ const select=tab=>{
+  for(const other of tabs){
+   const on=other===tab;
+   other.setAttribute('aria-selected',String(on));other.tabIndex=on?0:-1;
+   document.getElementById(other.getAttribute('aria-controls')).hidden=!on;
+  }
+ };
+ tabs.forEach((tab,i)=>{
+  tab.addEventListener('click',()=>select(tab));
+  tab.addEventListener('keydown',event=>{
+   const rtl=document.documentElement.dir==='rtl';
+   const step={ArrowRight:rtl?-1:1,ArrowLeft:rtl?1:-1,Home:-i,End:tabs.length-1-i}[event.key];
+   if(step===undefined)return;
+   event.preventDefault();
+   const next=tabs[(i+step+tabs.length)%tabs.length];
+   select(next);next.focus();
+  });
+ });
+}
+// A deep link into one profile tab (for example #documents-mount from the
+// dashboard) has to select that tab, not land inside a hidden panel.
+function selectTabFor(target){
+ const panel=target?.closest?.('.ui-tabpanel');
+ if(panel&&panel.hidden)document.querySelector(`[aria-controls="${panel.id}"]`)?.click();
+}
 function renderAccountControls(){
  const root=document.querySelector('#account-controls');
  if(!root)return;
@@ -485,6 +534,8 @@ function renderAccountControls(){
   });
  }
  root.replaceChildren();
+ const label=account?.querySelector('.account-label');
+ if(label)label.textContent=signedIn?ui(state.language).account.account:ui(state.language).account.signIn;
  const copy=({
   en:{title:'Your workspace',browse:'Continue browsing',close:'Close',login:'Sign in with Google',logout:'Sign out'},
   fa:{title:'فضای کاری شما',browse:'ادامهٔ مرور سایت',close:'بستن',login:'ورود با گوگل',logout:'خروج از حساب'},
@@ -547,7 +598,7 @@ function showRecoveryCard(){
 }
 window.addEventListener('error',event=>recordClientError('uncaught',event.error??event.message));
 window.addEventListener('unhandledrejection',event=>recordClientError('unhandled_rejection',event.reason));
-try{render();renderAccountControls();syncView();applyTaskRoute(location.hash,{focus:false});revealHashTarget();}catch(error){recordClientError('render',error);showRecoveryCard();}
+try{render();renderAccountControls();routeFromLocation();}catch(error){recordClientError('render',error);showRecoveryCard();}
 onAuthChange(user=>{
  const wasSignedIn=signedIn;
  signedIn=!!user;
@@ -559,7 +610,7 @@ onAuthChange(user=>{
  renderAccountControls();
  // Signing in must not throw away the work in progress: only send the user to
  // the dashboard from the landing page, not from a section they are using.
- if(signedIn&&!wasSignedIn&&(!location.hash||location.hash==='#top'))location.hash='#dashboard';
+ if(signedIn&&!wasSignedIn&&location.pathname==='/'&&(!location.hash||location.hash==='#top'))location.hash='#dashboard';
  if(!signedIn&&wasSignedIn&&isDashboardRoute(location.hash))history.replaceState(null,'','#top');
  dashboard?.sync(signedIn,true);
  if(signedIn)ensureMount('dashboard');

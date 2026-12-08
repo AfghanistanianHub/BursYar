@@ -27,6 +27,38 @@
     {
       "source": "/health",
       "destination": "https://bursyar-api.onrender.com/health"
+    },
+    {
+      "source": "/scholarships",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/scholarships/:id",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/check",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/workspace",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/demo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/profile",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/how-it-works",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/index.html"
     }
   ],
   "headers": [
