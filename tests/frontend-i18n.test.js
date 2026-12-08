@@ -80,13 +80,14 @@ test('main shell wires localized copy, counts and accessible close', () => {
   const main = shellSource();
   assert.match(main, /localizedCountry\(/);
   assert.match(main, /localizedLevel\(/);
-  assert.match(main, /welcome\.understandNote/);
+  assert.match(main, /welcome\.demoNote/);
   assert.match(main, /const welcome=\{/);
-  assert.match(main, /aria-label="\$\{esc\(t\.close\)\}"/);
+  // The close control carries its localized name as visible text.
+  assert.match(main, /<button id="close-detail"[^>]*>\$\{esc\(t\.close\)\}<\/button>/);
   assert.match(main, /new Intl\.NumberFormat\(state\.language\)/);
   assert.match(main, /noResults/);
   assert.match(main, /class="empty-note"/);
-  assert.match(main, /class="count" role="status"/);
+  assert.match(main, /class="count[^"]*" role="status"/);
   assert.match(main, /document\.title=/);
   assert.match(main, /meta\[name="description"\]/);
 });

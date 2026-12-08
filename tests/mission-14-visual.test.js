@@ -5,24 +5,18 @@ import {shellSource} from './helpers/shell-source.js';
 const theme = readFileSync(new URL('../src/workspace-theme.css', import.meta.url), 'utf8');
 const main = shellSource();
 
-test('hero merges the document reader and the editable check into one instrument', () => {
-  // The reader, the evidence list and the requirement check are one surface now;
-  // there is no decorative connector between two detached cards.
-  assert.match(main, /\$\{heroInstrument\(state\.language\)\}/);
-  const actions = main.slice(main.indexOf('<div class="hero-actions">'));
-  assert.ok(actions.indexOf('href="#documents-mount" data-open=".workspace"') < actions.indexOf('href="#research-explorer-mount" data-open=".resources"'), 'document action leads');
-  assert.ok(main.includes('href="#documents-mount" data-open=".workspace"'));
-  assert.ok(main.includes('href="#research-explorer-mount" data-open=".resources"'));
+test('the guided demo keeps the document reader and editable check as one instrument', () => {
+  // The reader, the evidence list and the requirement check are one surface;
+  // it now lives on the demo page rather than in the landing hero.
+  assert.match(main, /data-page="demo"[\s\S]*?\$\{heroInstrument\(state\.language\)\}/);
 });
 
-test('M14 PathFinder journey links the real document, eligibility and next-step targets', () => {
-  // The old full-width how-it-works band was replaced by the connected
-  // PathFinder timeline (see eaca8c0 / b7140ff); these are its live targets.
+test('M14 workspace stepper links the real profile, source, assessment and next-step targets', () => {
   assert.doesNotMatch(main, /<section class="how-it-works"/);
-  assert.match(main, /#documents-mount/);
-  assert.match(main, /#eligibility-mount/);
-  assert.match(main, /#next-steps/);
-  assert.match(main, /<section id="next-steps"><h2>/);
+  assert.match(main, /const targets = \['#ws-profile', '#ws-source', '#ws-assessment', '#next-steps'\]/);
+  for (const id of ['ws-profile', 'ws-source', 'ws-assessment']) assert.ok(main.includes(`id="${id}"`), id);
+  assert.match(main, /id="eligibility-mount"/);
+  assert.match(main, /<section id="next-steps" aria-label="\$\{esc\(j\.next\)\}">/);
 });
 
 test('M14 icon set uses embedded original SVGs, no gradients', () => {

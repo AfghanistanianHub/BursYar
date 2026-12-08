@@ -103,9 +103,10 @@ test('researchNeedsRecheck returns exactly the rows that cannot prove freshness 
 
 test('stale checks are labelled in the explorer and exports keep only validated check dates',async()=>{
  const fs=await import('node:fs');
- const explorer=fs.readFileSync(new URL('../src/research-explorer.js',import.meta.url),'utf8');
+ // The explorer renders rows through the shared card; the detail page shows the check date.
+ const explorer=['../src/research-explorer.js','../src/ui/scholarship-card.js','../src/ui/scholarship-detail.js'].map(f=>fs.readFileSync(new URL(f,import.meta.url),'utf8')).join('\n');
  assert.match(explorer,/researchCheckedOn\(row\)/);
- assert.match(explorer,/researchFreshness\(row\)/);
+ assert.match(explorer,/researchFreshness\(row[,)]/);
  assert.match(explorer,/data-freshness="stale"/);
  assert.match(explorer,/researchCheckedBy\(row\)/);
  assert.match(explorer,/data-checked-by=/);
@@ -159,7 +160,7 @@ test('Afghan applicant eligibility is never assumed from a provider listing', ()
 });
 
 test('the research card states the eligibility question it cannot answer', () => {
- const explorer=readFileSync(new URL('../src/research-explorer.js',import.meta.url),'utf8');
+ const explorer=['../src/research-explorer.js','../src/ui/scholarship-card.js'].map(f=>readFileSync(new URL(f,import.meta.url),'utf8')).join('\n');
  assert.match(explorer,/researchApplicantEligibility/);
  assert.match(explorer,/data-eligibility="\$\{esc\(eligibility\)\}"/);
  for(const key of ['eligibilityUnreviewed','eligibilityEligible','eligibilityRestricted'])assert.match(explorer,new RegExp(key));
@@ -175,8 +176,8 @@ test('a row whose study level was never recorded says so instead of rendering a 
  assert.deepEqual(unrecorded.degrees,[]);
  assert.deepEqual(catalog.filterResearch([unrecorded],{degree:'master'},NOW),[]);
  assert.deepEqual(catalog.filterResearch([unrecorded],{degree:'all'},NOW).map(x=>x.id),['mmeg-us-canada']);
- const explorer=readFileSync(new URL('../src/research-explorer.js',import.meta.url),'utf8');
- assert.match(explorer,/row\.degrees\.length\?/,'an empty level list renders the unknown note, not an empty slot');
+ const explorer=['../src/research-explorer.js','../src/ui/scholarship-card.js'].map(f=>readFileSync(new URL(f,import.meta.url),'utf8')).join('\n');
+ assert.match(explorer,/row\.degrees\.length \?/,'an empty level list renders the unknown note, not an empty slot');
  const copy=readFileSync(new URL('../src/research-copy.js',import.meta.url),'utf8');
  assert.equal(copy.split('degreeUnknown').length-1,3,'degreeUnknown must exist in en, fa and ps');
 });

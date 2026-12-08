@@ -8,9 +8,9 @@ const main = shellSource();
 const theme = readFileSync(new URL('../src/workspace-theme.css', import.meta.url), 'utf8');
 
 test('M16 next-steps section is always visible with a localized empty state', () => {
-  assert.doesNotMatch(main, /<section id="next-steps" hidden>/);
-  assert.match(main, /<section id="next-steps"><h2>/);
-  assert.match(main, /<p class="empty-note">\$\{esc\(copy\.pathfinder\.empty\)\} <a href="#assistant">\$\{esc\(copy\.pathfinder\.emptyCta\)\}<\/a><\/p>/);
+  assert.doesNotMatch(main, /<section id="next-steps"[^>]*hidden/);
+  assert.match(main, /<section id="next-steps" aria-label=/);
+  assert.match(main, /<p class="empty-note">\$\{esc\(copy\.pathfinder\.empty\)\} <a href="\$\{pagePaths\.check\}">\$\{esc\(copy\.pathfinder\.emptyCta\)\}<\/a><\/p>/);
   for (const lang of ['en', 'fa', 'ps']) {
     assert.ok(homeCopy[lang].pathfinder.empty.length > 10, `${lang}.pathfinder.empty`);
     assert.ok(homeCopy[lang].pathfinder.emptyCta.length > 3, `${lang}.pathfinder.emptyCta`);
@@ -28,7 +28,7 @@ test('M16 inactive analysis restores the empty state instead of hiding', () => {
 });
 
 test('M16 stage-4 and journey links target a rendered section', () => {
-  assert.match(main, /<section id="next-steps"><h2>/);
+  assert.match(main, /<section id="next-steps" aria-label=/);
   assert.match(main, /'#next-steps'/);
   assert.match(main, /<div id="next-actions">/);
 });

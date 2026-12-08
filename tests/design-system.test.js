@@ -6,7 +6,7 @@ const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf
 const css = read('src/design-system.css');
 const main = read('src/main.js');
 const shell = read('src/home-shell.js');
-const homepageFlow = read('src/homepage-flow.css');
+const homepageFlow = existsSync(new URL("../src/homepage-flow.css", import.meta.url)) ? read("src/homepage-flow.css") : "";
 
 test('one token set owns the palette and keeps the legacy names honest', () => {
   for (const token of ['--paper:', '--ink:', '--navy:', '--accent:', '--line:', '--ok:', '--bad:', '--warn:']) {
@@ -15,7 +15,7 @@ test('one token set owns the palette and keeps the legacy names honest', () => {
   // Modules still spend the old names, so they must resolve to this palette.
   assert.match(css, /--brand:var\(--navy\)/);
   assert.match(css, /--bg:var\(--paper\)/);
-  assert.match(css, /--surface:#fffefb/);
+  assert.match(css, /--surface:#ffffff/);
 });
 
 test('typography is one scale with display and UI roles', () => {
@@ -42,29 +42,22 @@ test('status language carries all three verdicts and never relies on colour alon
     assert.ok(css.includes(`data-status=${state}`), state);
   }
   assert.match(css, /\[data-status=met\][^{]*::before\{[^}]*background:currentColor/);
-  assert.match(css, /--ok:#1c6b4c/);
-  assert.match(css, /--bad:#96392b/);
-  assert.match(css, /--warn:#7d5b1c/);
+  // Met green, Not met red, Unknown amber: each passes AA on white.
+  assert.match(css, /--ok:#15803d/);
+  assert.match(css, /--bad:#b42318/);
+  assert.match(css, /--warn:#a15c07/);
 });
 
-test('the homepage shell is one narrative with named destinations', () => {
-  const page = shell.slice(shell.indexOf('export function homeShell'));
-  // One walkthrough, one discovery section, then the tools view (shown in
-  // place of the homepage on a task route), with PathFinder and the explorer.
-  const order = ['walkthroughSection({', 'opportunitySection({', 'workbenchSection({'];
-  let last = -1;
-  for (const section of order) {
-    const at = page.indexOf(section);
-    assert.ok(at > last, `${section} is composed in narrative order`);
-    last = at;
+test('the shell renders one page per route with named destinations', () => {
+  // Each route is its own page section; the landing page no longer stacks every tool.
+  for (const page of ['home', 'scholarships', 'scholarship', 'check', 'workspace', 'demo', 'profile', 'how', 'privacy', 'notfound']) {
+    assert.ok(shell.includes(`data-page="${page}"`), page);
   }
-  for (const id of ['hero bx-hero', 'by-story-visual', 'bx-walkthrough', 'editorial-selected']) {
-    assert.ok(shell.includes(id), id);
-  }
-  for (const id of ['getting-started', 'tools', 'workspace-overview', 'assistant', 'eligibility-mount', 'next-steps', 'research-explorer-mount', 'student-dashboard']) {
+  for (const id of ['getting-started', 'workspace-overview', 'assistant', 'eligibility-mount', 'next-steps', 'research-explorer-mount', 'student-dashboard']) {
     assert.ok(shell.includes(`id="${id}"`), id);
   }
-  assert.match(shell, /<footer class="bx-footer">/);
+  assert.match(shell, /<header class="ui-header"/);
+  assert.match(shell, /<footer class="ui-footer"/);
 });
 
 test('the superseded homepage stylesheets are no longer loaded', () => {

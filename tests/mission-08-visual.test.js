@@ -5,9 +5,9 @@ const theme = readFileSync(new URL('../src/workspace-theme.css', import.meta.url
 import {shellSource} from './helpers/shell-source.js';
 const main = shellSource();
 
-test('M08-1: source panel carries a visible heading reusing its label', () => {
-  assert.match(main, /<details class="assistant" id="assistant"><summary>[^<]+<\/summary><div class="bx-assistant-body"><h2 id="assistant-heading">\$\{esc\(welcome\.understand\)\}<\/h2>/);
-  assert.match(theme, /\.assistant>h2\{margin:0 0 4px\}/);
+test('M08-1: source panel is labelled by a heading reusing its label', () => {
+  // The page head carries the visible title; the panel keeps a programmatic heading.
+  assert.match(main, /<div class="ui-card ui-panel assistant" id="assistant">\s*<h2 id="assistant-heading" class="sr-only">\$\{esc\(welcome\.understand\)\}<\/h2>/);
 });
 
 test('M08-2: pre-analysis eligibility disclosure renders as a card', () => {

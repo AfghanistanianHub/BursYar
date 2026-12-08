@@ -1,41 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {taskRoutes,resolveTaskRoute,taskRouteHref} from '../src/task-routes.js';
+import {pages, pagePaths, legacyHashes, resolvePath, scholarshipPath} from '../src/router.js';
 import {shellSource} from './helpers/shell-source.js';
-const main=shellSource();
+const main = shellSource();
 
-test('the three first-entry tasks have real routes with unique destinations',()=>{
- assert.deepEqual(Object.keys(taskRoutes).sort(),['check','find','prepare']);
- const routes=Object.values(taskRoutes);
- assert.deepEqual(routes.map(route=>route.hash).sort(),['#/check','#/find','#/prepare']);
- assert.equal(new Set(routes.map(route=>route.target)).size,routes.length);
- for(const route of routes){
-  assert.match(route.target,/^[a-z-]+$/);
-  assert.ok(main.includes(`id="${route.target}"`),`missing mount point #${route.target}`);
+test('every public page has one unique path and one rendered section', () => {
+ const paths = Object.values(pagePaths);
+ assert.equal(new Set(paths).size, paths.length);
+ for (const page of pages) assert.ok(main.includes(`data-page="${page}"`), `missing page ${page}`);
+ for (const [page, path] of Object.entries(pagePaths)) assert.equal(resolvePath(path).page, page);
+});
+
+test('route resolution accepts only published paths and public scholarship ids', () => {
+ assert.deepEqual(resolvePath('/scholarships/eth-zurich-excellence'), {page: 'scholarship', id: 'eth-zurich-excellence'});
+ assert.equal(resolvePath('/scholarships/').page, 'scholarships');
+ assert.equal(resolvePath('/index.html').page, 'home');
+ for (const path of ['/admin', '/scholarships/../admin', '/scholarships/a/b', '/scholarships/UPPER', '/profile/me', null]) {
+  assert.equal(resolvePath(path).page, 'notfound', `unexpected route for ${String(path)}`);
  }
- assert.equal(taskRoutes.find.disclosure,'.resources');
- assert.equal(taskRoutes.prepare.disclosure,'.workspace');
- assert.equal(taskRoutes.check.disclosure,null);
+ assert.equal(resolvePath(undefined).page, 'home');
+ assert.equal(scholarshipPath('a b'), '/scholarships/a%20b');
 });
 
-test('route resolution accepts only the published task hashes',()=>{
- assert.equal(resolveTaskRoute('#/find').name,'find');
- assert.equal(resolveTaskRoute('#/check').name,'check');
- assert.equal(resolveTaskRoute('#/prepare').name,'prepare');
- assert.equal(resolveTaskRoute('#/prepare/').name,'prepare');
- for(const hash of ['#/unknown','#/','#/find/../../admin','#/prepare/step-2','#research-explorer','#geting-started','',null,undefined])assert.equal(resolveTaskRoute(hash),null,`unexpected route for ${String(hash)}`);
- assert.equal(taskRouteHref('find'),'#/find');
- assert.equal(taskRouteHref('missing'),'#getting-started');
-});
-
-test('landing navigation and the guided entry use the task routes, not bare anchors',()=>{
- for(const name of ['find','check','prepare'])assert.ok(main.includes('data-task-route="${route}"'),name);
- assert.match(main,/href="\$\{taskRouteHref\(route\)\}"/);
- assert.match(main,/data-task-route="\$\{route\}"/);
- assert.match(main,/applyTaskRoute\(\)/);
- assert.match(main,/applyTaskRoute\(location\.hash,\{focus:false\}\)/);
- // The old duplicate destinations must not come back as the primary task links.
- assert.doesNotMatch(main,/guided-option[^>]*href="#research-explorer"/);
- assert.doesNotMatch(main,/guided-option[^>]*href="#profile-mount"/);
+test('bookmarks from the single-page era redirect to the new pages', () => {
+ assert.deepEqual(legacyHashes, {'#/find': '/scholarships', '#/check': '/check', '#/prepare': '/profile'});
+ assert.match(main, /legacyHashes\[/);
 });

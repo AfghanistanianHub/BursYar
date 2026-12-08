@@ -1,56 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+// The routed redesign replaced the scrolling homepage narrative; the checks kept
+// here pin behaviour (lazy mounts, deep links, honest assessment) that still applies.
 
 import {shellSource} from '../tests/helpers/shell-source.js';
 const main=shellSource();
-const css=readFileSync(new URL('../src/homepage-flow.css',import.meta.url),'utf8');
+const css=readFileSync(new URL('../src/ui/app.css',import.meta.url),'utf8');
 const design=readFileSync(new URL('../src/design-system.css',import.meta.url),'utf8');
 const {homeCopy}=await import('../src/home-copy.js');
-
-test('editorial scenes appear once and keep the evidence-first hero',()=>{
- assert.equal(main.split('id="guided-entry-heading"').length-1,1,'one walkthrough heading');
- // The repeated route, evidence-story, discovery and closing scenes are gone.
- for(const removed of ['by-discovery-heading','by-story-heading','bx-cta-title','bx-desk-stack','resources-heading']){
-  assert.ok(!main.includes(removed),removed);
- }
- // The working sample sits in the walkthrough; the hero carries the picture.
- assert.match(main,/mountHeroInstrument\(document\.querySelector\('#getting-started'\),state\.language\)/);
- assert.match(main,/\$\{evidenceVisual\(\{storyCopy, documentCopy/);
- assert.equal(main.split('class="by-story-visual"').length-1,1,'the transcript picture appears once');
- const page=main.slice(main.indexOf('<main id="top"'));
- // One walkthrough, then the scholarships, then the tools view.
- assert.ok(page.indexOf('walkthroughSection({')<page.indexOf('opportunitySection({'));
- assert.ok(page.indexOf('opportunitySection({')<page.indexOf('workbenchSection({'));
- assert.ok(!page.includes('discoverySection(')&&!page.includes('ctaSection(')&&!page.includes('resourcesSection('));
-});
-
-test('the walkthrough provides three languages and opens the detailed example',()=>{
- // The Persian and Pashto walkthrough copy is data, not literals in the template.
- for(const lang of ['fa','ps']){
-  for(const text of [homeCopy[lang].chain.eyebrow,homeCopy[lang].chain.title,homeCopy[lang].story.lead,homeCopy[lang].story.cta])assert.match(text,/[\u0600-\u06ff]/);
- }
- assert.equal(homeCopy.en.chain.eyebrow,'How it works');
- // The detailed fictional example opens in place as the working sample.
- assert.match(main,/<details class="bx-sample-demo"><summary>\$\{esc\(copy\.story\.cta\)\}<\/summary>\$\{heroInstrument\(state\.language\)\}/);
- // The full explorer is reached through its task route from the discovery section.
- assert.match(main,/class="editorial-browse-all" href="\$\{taskRouteHref\('find'\)\}"/);
- // The picture is labelled as a fictional concept in every language.
- assert.match(main,/<figcaption class="by-story-footnote">\$\{esc\(footnote\)\}<\/figcaption>/);
- assert.match(main,/footnote: copy\.story\.footnote/);
- assert.match(homeCopy.en.story.footnote,/^Concept illustration/);
-});
-
-test('story motion has static fallback and responsive layouts',()=>{
- // Arrival motion for the hero picture, a scroll-tied stage rule, and a
- // static version for readers who ask for less motion.
- assert.match(css,/prefers-reduced-motion:no-preference\)\{\n  \.site \.bx-hero \.by-story-paper\{animation:/);
- assert.match(design,/@supports\(animation-timeline:view\(\)\)\{\n  \.site \.bx-walk-steps::before/);
- assert.match(css, /prefers-reduced-motion:\s*reduce/);
- assert.match(design, /max-width:\s*430px/);
- assert.doesNotMatch(css, /by-discovery|by-story-scene/);
-});
-
 
 test('workspace shortcuts point to mounted destinations and hash routing waits for lazy content',()=>{
  const overview=readFileSync(new URL('../src/workspace-overview.js',import.meta.url),'utf8');
@@ -67,46 +25,16 @@ test('workspace shortcuts point to mounted destinations and hash routing waits f
  assert.match(main,/location\.hash!=='#'\+id/);
 });
 
-test('all discovery CTAs resolve to the actual research explorer mount',()=>{
- const anchors=[...main.matchAll(/href="#research-explorer[^"]*" data-open="\.resources"/g)];
- assert.ok(anchors.length>0,'at least one research CTA is present');
- assert.ok(anchors.every(([anchor])=>anchor.includes('#research-explorer-mount')),'no CTA uses the missing research-explorer id');
- assert.match(main,/id="research-explorer-mount"/);
-});
-
-
 test('empty lazy mount shells remain observable for progressive loading',()=>{
  assert.match(main,/\['#workspace-overview','overview'\]/);
  assert.match(main,/\['#local-workflow-mount','offline'\]/);
  assert.match(main,/\['#eligibility-mount','eligibility'\]/);
  const emptyRules=css.slice(css.indexOf('Keep observed lazy mounts in layout:'));
+ assert.ok(css.includes('Keep observed lazy mounts in layout:'),'the lazy-mount rule exists');
  assert.ok(emptyRules.includes('display:block!important'),'observer targets must stay in layout');
  assert.ok(!emptyRules.includes('display:none!important'),'do not hide observer targets');
  assert.match(emptyRules,/min-height:1px!important/);
 });
-
-test('landing narrative does not repeat the navigation or explanatory card grids',()=>{
- assert.ok(!main.includes('<nav class="story-index"'));
- assert.ok(!main.includes('<section class="how-it-works"'));
- assert.ok(!main.includes('<section class="editorial-pillars"'));
- assert.ok(!main.includes('<section class="editorial-study-band"'));
- assert.match(main,/class="guided-entry bx-section bx-walkthrough"/);
- // No second set of start choices below the hero.
- assert.ok(!main.includes('bx-startbar'));
- // PathFinder is a workspace panel, not a full page band.
- assert.match(main,/<details class="pathfinder-dashboard pathfinder-panel" id="pathfinder">/);
- assert.match(main,/class="journey-more"/);
-});
-
-
-test('PathFinder links to real research destinations and uses a connected editorial layout',()=>{
- assert.match(main,/\['#research-explorer-mount',\s*'#documents-mount',\s*'#eligibility-mount',\s*'#research-explorer-mount',\s*'#next-steps'\]/);
- assert.ok(!main.includes("['#research-explorer','#documents-mount'"));
- assert.match(design,/\.site \.pathfinder-panel-body\{/);
- assert.match(design,/grid-template-columns:minmax\(0,\.7fr\) minmax\(0,1\.3fr\)/);
- assert.match(main,/pathfinder-live/);
-});
-
 
 test('profile and documents deep links mount the workspace inside its disclosure',()=>{
  for(const target of ["'profile-mount':'workspace'","'documents-mount':'workspace'","'academic-evidence-mount':'workspace'"]){
@@ -160,29 +88,6 @@ test('removed landing sections do not retain dead homepage CSS',()=>{
  assert.match(design,/\.site \.pathfinder-panel-body\{/);
 });
 
-
-test('responsive Hero contains localized copy and keeps CTAs reachable',()=>{
- const heroCss=readFileSync(new URL('../src/design-system.css',import.meta.url),'utf8');
- assert.ok(heroCss.length>100,'responsive Hero styles exist');
- assert.match(heroCss,/\.bx-hero-inner\{/);
- assert.match(heroCss,/grid-template-columns:minmax\(0,1fr\)/);
- assert.match(heroCss,/html\[lang=fa\] \.site \.bx-hero h1/);
- assert.match(heroCss,/html\[lang=ps\] \.site \.bx-hero h1/);
- assert.match(heroCss,/flex-wrap:wrap/);
- assert.match(heroCss,/min-height:50px/);
- assert.match(main,/class="hero bx-hero"/);
-});
-
-
-test('the tools view replaces the homepage only while a tool is open',()=>{
- assert.match(main,/<section class="bx-section bx-workspace" id="tools"/);
- assert.match(main,/function syncView\(\)\{/);
- assert.match(main,/if\(target\?\.closest\('#tools'\)\)view='tools'/);
- assert.match(main,/window\.addEventListener\('hashchange',\(\)=>\{syncView\(\);applyTaskRoute\(\)/);
- assert.match(design,/html:not\(\[data-view=tools\]\) \.site #tools\{display:none\}/);
- assert.match(design,/html\[data-view=tools\] \.site #top>:not\(#tools\)\{display:none\}/);
- assert.match(main,/class="bx-tools-back" href="#top"/);
-});
 
 test('ordinary deep links scroll after opening their disclosure',()=>{
  assert.match(main,/const opened=holders\.some\(details=>details&&!details\.open\)/);

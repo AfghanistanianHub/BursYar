@@ -26,10 +26,11 @@ test('switching language keeps the reader in place and does not steal focus by s
 });
 
 test('one scroll-offset mechanism for anchored sections (BY-15)',()=>{
- const style=read('src/style.css');
- assert.match(style,/html\{scroll-padding-top:112px\}/);
- assert.match(style,/scroll-padding-top:92px/);
- for(const file of ['src/homepage-flow.css','src/workspace-theme.css','src/analysis-workspace.css']){
+ // The sticky header height is the single source of the anchor offset.
+ const app=read('src/ui/app.css');
+ assert.match(app,/html\{scroll-padding-top:calc\(var\(--header-h\) \+ 16px\)\}/);
+ for(const file of ['src/style.css','src/workspace-theme.css','src/analysis-workspace.css']){
+  assert.doesNotMatch(read(file),/scroll-padding-top/,`${file} must not declare a second scroll offset`);
   assert.doesNotMatch(read(file),/scroll-margin-top/,`${file} must not stack a second scroll offset`);
  }
 });

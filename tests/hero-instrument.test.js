@@ -80,13 +80,13 @@ test('desktop hero composes a document plane, a seam and one floating ledger', (
   assert.doesNotMatch(css, /\.site \.bx-hero\{[^}]*linear-gradient/);
 });
 
-test('hero keeps a document-first primary action and a discovery secondary action', () => {
-  const actions = shell.slice(shell.indexOf('<div class="hero-actions">'), shell.indexOf('</div>', shell.indexOf('<div class="hero-actions">')));
-  const primary = actions.indexOf('href="#documents-mount" data-open=".workspace"');
-  const secondary = actions.indexOf('href="#research-explorer-mount" data-open=".resources"');
-  assert.ok(primary > 0, 'document action exists');
-  assert.ok(secondary > primary, 'discovery action follows the document action');
-  assert.match(shell, /class="hero bx-hero"/);
+test('landing hero offers discovery first and source checking second', () => {
+  const actions = shell.slice(shell.indexOf('<div class="ui-actions">'), shell.indexOf('</div>', shell.indexOf('<div class="ui-actions">')));
+  const primary = actions.indexOf('href="${pagePaths.scholarships}"');
+  const secondary = actions.indexOf('href="${pagePaths.check}"');
+  assert.ok(primary > 0, 'discovery action exists');
+  assert.ok(secondary > primary, 'source check follows discovery');
+  assert.match(shell, /class="ui-hero"/);
   // The old administrative demo card and the icon arc are gone from the shell.
   assert.doesNotMatch(shell, /hero-with-cables|document-demo|hero-document-reader/);
 });

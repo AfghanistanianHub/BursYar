@@ -1,12 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {shellSource} from './helpers/shell-source.js';
-const main = shellSource();
-const style = readFileSync(new URL('../src/style.css', import.meta.url), 'utf8');
+const shell = readFileSync(new URL('../src/home-shell.js', import.meta.url), 'utf8');
+const copy = readFileSync(new URL('../src/ui/copy.js', import.meta.url), 'utf8');
 
-test('assistant helper copy hook is styled as muted panel intro', () => {
-  assert.match(main, /assistant-copy/);
-  assert.match(style, /\.assistant-copy\{[^}]*font-size:var\(--fs-small\)/);
-  assert.match(style, /\.assistant-copy\{[^}]*color:var\(--muted\)/);
+// The check page explains itself once, in its page lead, instead of repeating a
+// muted helper paragraph inside the assistant panel.
+test('the check page introduces the assistant once, in its page lead', () => {
+  const page = shell.slice(shell.indexOf('function checkPage'), shell.indexOf('function', shell.indexOf('function checkPage') + 10));
+  assert.match(page, /pageHead\(\{eyebrow: k\.eyebrow, title: k\.title, lead: k\.lead/);
+  assert.match(page, /id="assistant"/);
+  assert.doesNotMatch(page, /assistant-copy/);
+  assert.match(copy, /check: \{eyebrow: 'Check a source'[^}]*lead: 'Paste a public link or the page text/);
 });

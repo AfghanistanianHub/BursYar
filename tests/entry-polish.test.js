@@ -5,7 +5,6 @@ import {translations} from '../src/i18n.js';
 import {shellSource} from './helpers/shell-source.js';
 const main = shellSource();
 const style = readFileSync(new URL('../src/style.css', import.meta.url), 'utf8');
-const design = readFileSync(new URL('../src/editorial-design.css', import.meta.url), 'utf8');
 const explorer = readFileSync(new URL('../src/research-explorer.js', import.meta.url), 'utf8');
 const index = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const ARABIC = /[\u0600-\u06ff]/;
@@ -17,24 +16,16 @@ test('entry offers a skip link targeting the focusable main landmark', () => {
   assert.match(style, /\.skip-link:focus-visible\{[^}]*top:8px/);
 });
 
-test('hero actions reuse localized labels and open their disclosures', () => {
-  assert.match(main, /<div class="hero-actions">/);
-  assert.match(main, /<a class="primary-link" href="#documents-mount" data-open="\.workspace">\$\{esc\(j\.startDocuments\)\}<\/a>/);
-  assert.match(main, /<a class="primary-link secondary" href="#research-explorer-mount" data-open="\.resources">\$\{esc\(ed\.explore\)\}/);
-  assert.match(main, /querySelectorAll\('\[data-open\]'\)/);
-  assert.match(main, /el\.dataset\.open/);
+test('hero actions reuse localized labels and route to real pages', () => {
+  assert.match(main, /<div class="ui-actions"><a class="ui-button ui-button-primary ui-button-lg" href="\$\{pagePaths\.scholarships\}">\$\{esc\(l\.primary\)\}/);
+  assert.match(main, /<a class="ui-button ui-button-secondary ui-button-lg" href="\$\{pagePaths\.check\}">\$\{esc\(l\.secondary\)\}<\/a>/);
 });
 
-test('hero action targets and disclosures exist in the shell', () => {
+test('hero action targets exist in the shell', () => {
   assert.match(explorer, /<section id="research-explorer"/);
-  assert.match(main, /id="research-explorer-mount"/);
-  assert.match(main, /<details class="workspace">[\s\S]*?id="documents-mount"/);
-  assert.match(main, /<details class="workspace">/);
-  assert.match(main, /<details class="resources" id="resources">/);
-  // The editorial layer is the rule that actually lays out the hero actions;
-  // the superseded base copy was removed in the CSS consolidation (BY-15).
-  assert.match(design, /\.hero-actions \{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap\}/);
-  assert.match(style, /max-width:700px\)\{\.hero-actions>\*\{flex:1 1 100%\}/);
+  assert.match(main, /data-page="scholarships"[\s\S]*?id="research-explorer-mount"/);
+  assert.match(main, /data-page="check"[\s\S]*?id="assistant"/);
+  assert.match(main, /function profilePage[\s\S]*?'documents-mount'[\s\S]*?data-page="profile"/);
 });
 
 test('skip link label is localized in English, Farsi and Pashto', () => {
