@@ -425,10 +425,16 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     source.textContent = t.leadsSource;
    } else source.textContent = t.noSource;
    meta.append(source);
-   card.append(cardHead, meta);
+   card.append(cardHead);
    if (plan.barriers.length) {
     const list = document.createElement('ol');
     list.className = 'dashboard-plan-barriers';
+    const updateNextStep = () => {
+      const next = list.querySelector('li:not([data-done="true"])');
+      for (const label of list.querySelectorAll('.dashboard-plan-next-label')) {
+        label.hidden = label.parentElement !== next;
+      }
+    };
     for (const barrier of plan.barriers) {
      const item = document.createElement('li');
      item.dataset.status = barrier.status;
@@ -448,20 +454,29 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
       link.textContent = t.leadsSource;
       top.append(link);
      }
-     item.append(top);
+     const nextLabel = document.createElement('span');
+     nextLabel.className = 'dashboard-plan-next-label';
+     nextLabel.textContent = t.planNextAction;
+     const action = document.createElement('p');
+     action.className = 'dashboard-plan-action';
+     action.textContent = actions[barrier.actionCode] ?? actions.clarify_evidence;
+     item.append(nextLabel, action, top);
+     const details = document.createElement('details');
+     details.className = 'dashboard-plan-action-evidence';
+     const summary = document.createElement('summary');
+     summary.textContent = t.planQuote;
+     details.append(summary);
      if (barrier.excerpt) {
       const quote = document.createElement('blockquote');
       quote.dir = 'auto';
       quote.textContent = barrier.excerpt;
-      item.append(quote);
-     }
-     const action = document.createElement('p');
-     action.className = 'dashboard-plan-action';
-     action.textContent = actions[barrier.actionCode] ?? actions.clarify_evidence;
-     const evidence = document.createElement('p');
+      details.append(quote);
+    }
+    const evidence = document.createElement('p');
      evidence.className = 'dashboard-plan-evidence';
      evidence.textContent = `${t.planEvidenceLabel} ${t.planEvidence[barrier.evidenceKind] ?? t.planEvidence.requirement_confirmation}`;
-     item.append(action, evidence);
+     item.append(evidence);
+     if (barrier.excerpt) item.append(details);
      const step = plan.steps.find(candidate => candidate.requirementId === barrier.id);
      if (step) {
       const label = document.createElement('label');
@@ -477,6 +492,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
        const done = new Set(entry.record.done);
        if (box.checked) done.add(step.id); else done.delete(step.id);
        entry.record.done = [...done];
+       updateNextStep();
        if (progressNode) progressNode.textContent = `${number.format(plan.steps.filter(candidate => done.has(candidate.id)).length)} / ${number.format(plan.steps.length)} ${t.planStepsProgress}`;
       });
       const text = document.createElement('span');
@@ -486,13 +502,23 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
      }
      list.append(item);
     }
+    updateNextStep();
     card.append(list);
-   } else {
+  } else {
     const clear = document.createElement('p');
     clear.className = 'dashboard-note';
     clear.textContent = t.planNoBarriers;
     card.append(clear);
    }
+   const scope = document.createElement('details');
+   scope.className = 'dashboard-plan-scope';
+   const scopeHeading = document.createElement('summary');
+   scopeHeading.textContent = t.planAssessmentScope;
+   const scopeNote = document.createElement('p');
+   scopeNote.className = 'dashboard-note';
+   scopeNote.textContent = t.planAssessmentScopeNote;
+   scope.append(scopeHeading, scopeNote);
+   card.append(meta, scope);
    // A recheck may have replaced the reviewed source itself. That is not the
    // same as "your evidence changed", so it is reported on its own.
    if (entry.record.previous?.statuses) {

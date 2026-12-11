@@ -583,6 +583,32 @@ html[lang="fa"] .dashboard-plan-head h3, html[lang="ps"] .dashboard-plan-head h3
 .dashboard-plan-barriers li[data-status="unknown"] { border-inline-start-color: var(--warn); }
 .dashboard-plan-barriers li[data-status="met"] { border-inline-start-color: var(--ok); }
 .dashboard-plan-barrier-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.dashboard-plan-barriers li:has(> .dashboard-plan-next-label:not([hidden])) {
+  padding: clamp(14px, 3vw, 22px);
+  border-inline-start-color: var(--navy);
+  background: var(--paper);
+}
+.dashboard-plan-next-label {
+  color: var(--navy);
+  font-size: var(--text-caption);
+  font-weight: 700;
+}
+.dashboard-plan-barriers li:has(> .dashboard-plan-next-label:not([hidden])) .dashboard-plan-action {
+  font-size: 1rem;
+  font-weight: 700;
+}
+.dashboard-plan-action-evidence,
+.dashboard-plan-scope { overflow-wrap: anywhere; }
+.dashboard-plan-action-evidence > summary,
+.dashboard-plan-scope > summary {
+  cursor: pointer;
+  min-block-size: 28px;
+  padding-block: 4px;
+  color: var(--navy-2);
+  font-size: var(--text-caption);
+}
+.dashboard-plan-scope { border-block-start: 1px solid var(--line-strong); }
+.dashboard-plan-action-evidence > :not(summary) { margin-block-start: 6px; }
 .dashboard-plan-barriers blockquote {
   margin: 0;
   padding-inline-start: 10px;

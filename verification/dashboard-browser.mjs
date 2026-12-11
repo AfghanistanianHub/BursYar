@@ -186,9 +186,18 @@ try {
   await expect(plan.getByText('Evidence needed: offer or enrolment document',{exact:false}).first()).toBeVisible();
   // The card and every barrier behind it point at the same official page.
   await expect(plan.locator('.dashboard-plan-source[href="https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants"]').first()).toBeVisible();
+  const planSteps = plan.locator('.dashboard-plan-barriers > li');
+  await expect(planSteps.first().getByText('Your next step', {exact:true})).toBeVisible();
+  await expect(planSteps.last().getByText('Your next step', {exact:true})).toBeHidden();
+  await planSteps.first().locator('details summary').click();
+  await expect(planSteps.first().locator('blockquote')).toBeVisible();
+  await plan.getByText('Assessment scope and progress', {exact:true}).click();
+  await expect(plan.getByText('The counts cover the requirements reviewed', {exact:false})).toBeVisible();
   // Recording a preparation step is a device note; it must survive a reload.
   await plan.locator('.dashboard-plan-step input').first().check();
   await expect(dashboard.locator('.dashboard-plan-progress')).toContainText('1 / 2');
+  await expect(planSteps.first().getByText('Your next step', {exact:true})).toBeHidden();
+  await expect(planSteps.last().getByText('Your next step', {exact:true})).toBeVisible();
   // Only the recorded step may read as done; the other barrier stays open.
   assert.deepEqual(await plan.locator('.dashboard-plan-barriers > li').evaluateAll(nodes => nodes.map(node => node.dataset.done)), ['true', 'false']);
   // The visual state follows the control, not the other way round.
