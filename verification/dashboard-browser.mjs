@@ -344,6 +344,35 @@ try {
   await expect(page.locator('#top')).toBeVisible();
   await expect(sourceUrl).toHaveValue('');
   await expect(page.locator('#open-source')).not.toHaveAttribute('href', /.+/);
+  unavailable = false;
+  await page.locator('.site .account summary').click();
+  await page.locator('#account-controls button').first().click();
+  await expect(dashboard).toBeVisible();
+  const reviewedUrl = 'https://example.edu/graduate/award';
+  await dashboard.getByRole('link',{name:'Assessments',exact:true}).click();
+  const eligibility = dashboard.locator('#eligibility-mount');
+  await expect(dashboard.locator('#analyze-form')).toBeAttached();
+  await expect(eligibility.getByRole('button', {name:'Save this action plan'})).toHaveCount(0);
+  await page.evaluate(sourceUrl => {
+    const compilation = { rules: [{
+      id: 'degree', type: 'minimum_degree', minimum: 'bachelor', ambiguous: false,
+      sourceUrl, sourceExcerpt: 'A bachelor’s degree is required for this synthetic award.',
+    }] };
+    document.querySelector('#analyze-form').analysis = {url: sourceUrl, data: {compilation}};
+    document.dispatchEvent(new CustomEvent('bursyar:compilation', {detail: compilation}));
+  }, reviewedUrl);
+  await eligibility.locator('#eligibility-degree').selectOption('bachelor');
+  await expect(eligibility.locator('#eligibility-result')).toHaveAttribute('data-status', 'met');
+  await eligibility.getByRole('button', {name:'Save this action plan'}).click();
+  await expect(eligibility.getByText('Action plan saved on this device.')).toBeVisible();
+  const sourcePlan = dashboard.locator('.dashboard-plan-card').filter({has:page.locator('a[href="'+reviewedUrl+'"]')});
+  await expect(sourcePlan).toHaveCount(1);
+  await expect(sourcePlan).toHaveAttribute('data-summary', 'unknown');
+  await page.reload();
+  await expect(page.locator('#top')).toBeVisible();
+  await page.locator('.site .account summary').click();
+  await page.locator('#account-controls button').first().click();
+  await expect(sourcePlan).toHaveCount(1);
   assert.deepEqual(unexpectedResponses,[]);
   assert.deepEqual(errors,[]);
   console.log('Dashboard browser checks passed');

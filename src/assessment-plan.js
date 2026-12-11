@@ -7,6 +7,7 @@
 // plus the evidence a student would need to resolve it. Nothing is inferred
 // from a missing document beyond "unknown".
 
+export const SOURCE_PLAN_PREFIX = 'reviewed-source-';
 const ID = /^[a-zA-Z0-9_-]{1,80}$/;
 const STATUSES = new Set(['met', 'not_met', 'unknown']);
 

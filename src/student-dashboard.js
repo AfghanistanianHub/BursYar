@@ -9,7 +9,7 @@ import {mountVerifications} from './verifications.js';
 import {getInferenceToken} from './auth.js';
 import {documentRequest} from './document-request.js';
 import {accountId, awaitAccount, onAccountChange} from './account-scope.js';
-import {buildAssessmentPlan, planProgress, reassess} from './assessment-plan.js';
+import {buildAssessmentPlan, planProgress, reassess, SOURCE_PLAN_PREFIX } from './assessment-plan.js';
 import {clearPlans, loadPlans, removePlan, savePlan, setPlanStep, updatePlan} from './plan-store.js';
 import {renderPlanManagement} from './plan-details.js';
 import {sortByDeadline} from './plan-record.js';
@@ -267,7 +267,8 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    const total = document.createElement('p');
    total.className = 'dashboard-progress-count';
    total.textContent = count(entries.length, t.planCount);
-   const recheck = document.createElement('button');
+   const hasCatalogPlan = entries.some(entry => !entry.record.plan.scholarshipId.startsWith(SOURCE_PLAN_PREFIX));
+      const recheck = document.createElement('button');
    recheck.type = 'button';
    recheck.className = 'dashboard-plan-recheck';
    recheck.textContent = t.planRecheck;
@@ -282,6 +283,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
      // profile on the server, so new evidence changes the answer without the
      // student re-entering anything.
      for (const entry of loadPlans(storage(), started).entries) {
+            if (entry.record.plan.scholarshipId.startsWith(SOURCE_PLAN_PREFIX)) continue;
       try {
        const result = await documentRequest('/api/evaluate', {token, method: 'POST', body: {scholarshipId: entry.record.plan.scholarshipId}});
        const plan = buildAssessmentPlan({
@@ -301,7 +303,8 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
      recheck.disabled = false;
     }
    });
-   head.append(total, recheck);
+   head.append(total);
+      if (hasCatalogPlan) head.append(recheck);
   }
   // Cross-device sync is attempted once per account per page load, then only on
   // request. A backend without plan storage is a supported state: the panel

@@ -1,3 +1,7 @@
+import { accountId, awaitAccount } from './account-scope.js';
+import { buildAssessmentPlan, SOURCE_PLAN_PREFIX } from './assessment-plan.js';
+import { dashboardCopy } from './dashboard-copy.js';
+import { savePlan } from './plan-store.js';
 import {journeyCopy} from './journey-copy.js';
 import {planGaps,actionText} from './gap-actions.js';
 import {assessScholarship,simulate} from '../engine/eligibility.js';
@@ -71,6 +75,52 @@ export function mountEligibility(root,language='en',compilation=null){
   return profile;
  }
  for(const [name,value] of Object.entries(savedFields)){const el=form.elements.namedItem(name);if(el){if(el.type==='checkbox')el.checked=value;else el.value=value;}}
+ if (compilation && rules.length) {
+   const labels = dashboardCopy[language] ?? dashboardCopy.en;
+   const save = document.createElement('button');
+   save.type = 'button';
+   save.className = 'primary-link secondary';
+   save.textContent = labels.saveSourcePlan;
+   const status = document.createElement('p');
+   status.setAttribute('role', 'status');
+   form.querySelector('#eligibility-details').after(save, status);
+   save.addEventListener('click', async () => {
+     const analysis = document.querySelector('#analyze-form')?.analysis;
+     if (analysis?.data?.compilation !== compilation) return;
+     const assessment = assessScholarship(rules, snapshot());
+     save.disabled = true;
+     status.textContent = '';
+     try {
+       const owner = await awaitAccount();
+       if (!owner) {
+         status.textContent = labels.sourcePlanSignIn;
+         return;
+       }
+       const source = new URL(analysis.url);
+       if (source.protocol !== 'https:' || source.username || source.password) throw new Error('source');
+       source.hash = '';
+       const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(source.href));
+       if (accountId() !== owner || !save.isConnected ||
+           document.querySelector('#analyze-form')?.analysis !== analysis) return;
+       const id = Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, '0')).join('');
+       const plan = buildAssessmentPlan({
+         scholarshipId: SOURCE_PLAN_PREFIX + id,
+         sourceUrl: source.href,
+         sourceDigest: analysis.data.sourceDigest,
+         results: assessment.results,
+         summary: assessment.summary === 'met' ? 'unknown' : assessment.summary,
+         coverage: 'incomplete',
+       });
+       if (!plan || !savePlan(localStorage, owner, plan).ok) throw new Error('storage');
+       status.textContent = labels.sourcePlanSaved;
+       document.dispatchEvent(new Event('bursyar:plan'));
+     } catch {
+       status.textContent = labels.sourcePlanFailed;
+     } finally {
+       save.disabled = false;
+     }
+   });
+ }
  function render(){
   savedFields={...savedFields,...Object.fromEntries([...form.elements].filter(el=>el.name).map(el=>[el.name,el.type==='checkbox'?el.checked:el.value]))};
   scores.hidden=!form.elements.namedItem('hasTest').checked;const assessment=assessScholarship(rules,snapshot());form.querySelector('#eligibility-result').dataset.status=assessment.summary;form.querySelector('#eligibility-result').textContent=t.state[assessment.summary];
