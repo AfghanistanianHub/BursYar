@@ -16,10 +16,11 @@ const url = `http://127.0.0.1:${server.httpServer.address().port}`;
 const directory = mkdtempSync(join(tmpdir(),'bursyar-dashboard-'));
 const documents = new DocumentStore(join(directory,'documents.db'));
 const student = 'dashboard-test-student';
+let catalogNow;
 const api = createInferenceServer({
   projectId:'demo-bursyar', origin:url, documents,
   // The reviewed catalog is the only source of rules; no inference is involved.
-  catalog:createScholarshipCatalog(defaultCatalog),
+  catalog:createScholarshipCatalog(defaultCatalog,{now:()=>catalogNow ?? Date.now()}),
   quota:{reserve(){throw Error('Inference forbidden in dashboard verification');}},
   infer:async()=>{throw Error('Inference forbidden in dashboard verification');},
   verify:async token=>({uid:token,aud:'demo-bursyar',
@@ -48,16 +49,19 @@ try {
   const errors = [];
   const unexpectedResponses = [];
   let unavailable = false;
-  let deniedDocuments = false;
-  let simulateDeniedDocuments = true;
+  let deniedDocuments = 0;
+  let deniedDocumentsInConsole = 0;
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => {
     if(message.type()!=='error')return;
     // The deliberate outage below really is a 503 and Chromium logs the resource
     // failure itself. Ignore only that exact line while `unavailable` is set, so
     // every other console error still fails this run.
-    if (simulateDeniedDocuments && /\/api\/documents(?:\?|$)/.test(message.location().url) &&
-        message.text().startsWith('Failed to load resource: the server responded with a status of 403')) return;
+    if (/\/api\/documents(?:\?|$)/.test(message.location().url) &&
+        message.text().startsWith('Failed to load resource: the server responded with a status of 403')) {
+      deniedDocumentsInConsole++;
+      return;
+    }
     if(unavailable && message.text().startsWith('Failed to load resource: the server responded with a status of 503'))return;
     errors.push(message.text());
   });
@@ -97,7 +101,7 @@ try {
   await page.route('**/api/**', proxy);
   const denyPilotDocuments = async route => {
     if (route.request().method() !== 'GET') return route.fallback();
-    deniedDocuments = true;
+    deniedDocuments++;
     await route.fulfill({status:403, json:{code:'account_not_enrolled'}});
   };
   await page.route('**/api/documents', denyPilotDocuments);
@@ -121,10 +125,9 @@ try {
   }
   await expect(dashboard.locator('#documents-mount')).toBeVisible();
   const uploadControl = dashboard.locator('#documents-mount form button[type="submit"]');
-  await expect.poll(() => deniedDocuments).toBe(true);
+  await expect.poll(() => deniedDocuments).toBeGreaterThan(0);
   await expect(uploadControl).toBeDisabled();
   await page.unroute('**/api/documents', denyPilotDocuments);
-  simulateDeniedDocuments = false;
   await dashboard.getByRole('button',{name:'Refresh list'}).click();
   await expect(uploadControl).toBeEnabled();
 
@@ -391,6 +394,14 @@ try {
   await page.locator('.site .account summary').click();
   await page.locator('#account-controls button').first().click();
   await expect(sourcePlan).toHaveCount(1);
+  catalogNow = Date.parse('2026-12-11T12:00:00Z');
+  await dashboard.getByRole('button',{name:'Load reviewed scholarships'}).click();
+  await dashboard.locator('#local-program').selectOption('sfu-communication-phd-2027');
+  await dashboard.getByRole('button',{name:'Assess saved profile'}).click();
+  const sfuPlan = dashboard.locator('.dashboard-plan-card').filter({hasText:'Simon Fraser University'});
+  await expect(sfuPlan).toHaveAttribute('data-summary','unknown');
+  await expect(sfuPlan.locator('.dashboard-plan-barriers > li')).toHaveCount(3);
+  assert.equal(deniedDocumentsInConsole,deniedDocuments);
   assert.deepEqual(unexpectedResponses,[]);
   assert.deepEqual(errors,[]);
   console.log('Dashboard browser checks passed');

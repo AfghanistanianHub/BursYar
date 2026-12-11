@@ -203,5 +203,22 @@ export const researchData = [
     "reviewStatus": "needs_reverification",
     "feeVerified": false,
     "englishVerified": false
+  },
+  {
+    "id": "sfu-communication-phd-2027",
+    "funding": "unknown",
+    "title": "Simon Fraser University — PhD in Communication (Fall 2027)",
+    "provider": "Simon Fraser University",
+    "country": "Canada",
+    "degrees": [
+      "phd"
+    ],
+    "sourceUrl": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+    "lastCheckedAt": "2026-12-11",
+    "lastCheckedBy": "automated_source_read",
+    "deadline": "2027-01-15",
+    "reviewStatus": "needs_reverification",
+    "feeVerified": false,
+    "englishVerified": false
   }
 ];

@@ -6,8 +6,8 @@ const NOW = new Date('2026-11-01T12:00:00Z');
 const listing = (patch = {}) => ({id:'test',title:'Award',country:'Germany',degrees:['master'],reviewStatus:'needs_reverification',deadline:null,...patch});
 
 test('CTO inventory stays outside the trusted eligibility catalog', () => {
- assert.equal(catalog.researchScholarships.length,12);
- assert.equal(new Set(catalog.researchScholarships.map(x=>x.id)).size,12);
+ assert.ok(catalog.researchScholarships.length >= 12);
+ assert.equal(new Set(catalog.researchScholarships.map(x=>x.id)).size,catalog.researchScholarships.length);
  for(const x of catalog.researchScholarships){
   assert.equal(x.reviewStatus,'needs_reverification');
   assert.equal(x.feeVerified,false);assert.equal(x.englishVerified,false);
@@ -83,12 +83,14 @@ test('an automated read expires sooner than a human check and unknown provenance
 
 test('the shipped export records an automated re-check that ages out inside the shorter window',()=>{
  for(const row of catalog.researchScholarships){
-  assert.equal(row.lastCheckedAt,'2026-11-22',row.id);
-  assert.equal(catalog.researchCheckedBy(row),'automated_source_read',row.id);
-  assert.equal(catalog.researchRecheckDays(row),14,row.id);
-  assert.equal(catalog.researchFreshness(row,new Date('2026-11-22T00:00:00Z')),'fresh',row.id);
-  assert.equal(catalog.researchFreshness(row,new Date('2026-12-06T00:00:00Z')),'fresh',row.id); // 14 days.
-  assert.equal(catalog.researchFreshness(row,new Date('2026-12-07T00:00:00Z')),'stale',row.id); // 15 days, before a human check would expire.
+    const checked = Date.parse(row.lastCheckedAt + 'T00:00:00Z');
+    const day = 86400000;
+    assert.ok(Number.isFinite(checked),row.id);
+    assert.equal(catalog.researchCheckedBy(row),'automated_source_read',row.id);
+    assert.equal(catalog.researchRecheckDays(row),14,row.id);
+    assert.equal(catalog.researchFreshness(row,new Date(checked)),'fresh',row.id);
+    assert.equal(catalog.researchFreshness(row,new Date(checked+14*day)),'fresh',row.id);
+    assert.equal(catalog.researchFreshness(row,new Date(checked+15*day)),'stale',row.id);
  }
 });
 

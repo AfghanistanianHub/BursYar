@@ -75,3 +75,27 @@ defaultCatalog.push({
  review:reviewUntil('2026-12-13T00:00:00Z'),
  rules:[{id:'eligible-oxford-masters-offer',type:'manual_review',sourceExcerpt:oxfordAfghanWomenExcerpt}]
 });
+
+// The source gives a calendar date and a field-specific degree requirement.
+// Keep both for manual confirmation without inferring a cutoff time or equivalency.
+const sfuPhdDegree = 'a master’s degree in communication or an equivalent degree in a social sciences or humanities program.';
+const sfuPhdDeadline = 'January 15, 2027';
+const sfuPhdWriting = 'Two samples of scholarly writing.';
+const sfuPhdSource = [sfuPhdDegree, sfuPhdDeadline, sfuPhdWriting].join('\n');
+defaultCatalog.push({
+  id: 'sfu-communication-phd-2027',
+  title: 'Simon Fraser University — PhD in Communication (Fall 2027)',
+  sourceUrl: 'https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html',
+  sourceText: sfuPhdSource,
+  sourceDigest: createHash('sha256').update(sfuPhdSource).digest('hex'),
+  coverageComplete: false,
+  review: {
+    ...reviewUntil('2027-01-16T00:00:00Z'),
+    reviewedAt: '2026-12-11',
+  },
+  rules: [
+    {id: 'sfu-communication-degree-equivalency', type: 'manual_review', sourceExcerpt: sfuPhdDegree},
+    {id: 'sfu-communication-application-deadline', type: 'manual_review', sourceExcerpt: sfuPhdDeadline},
+    {id: 'sfu-communication-writing-samples', type: 'manual_review', sourceExcerpt: sfuPhdWriting},
+  ],
+});

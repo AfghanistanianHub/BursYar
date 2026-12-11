@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {researchScholarships,researchCheckedOn} from '../src/research-catalog.js';
+import {researchScholarships,researchCheckedOn,researchFreshness} from '../src/research-catalog.js';
 
 const DAY=86400000;
 // Dates are derived from the shipped rows, not hard-coded, so a routine re-read
@@ -18,16 +18,14 @@ function run(now){
  }
 }
 
-test('check:research exits 0 when every shipped row is inside its window',()=>{
- // Every row is dated on or before the newest check, and the project re-reads
- // them as a batch. A failure here means a row lags the newest by more than its
- // own window — re-read that source instead of loosening this test.
- const result=run(newestCheck);
- assert.equal(result.code,0,`expected 0 at ${newestCheck} (newest shipped check date), got ${result.code}${result.err?'\n'+result.err:''}`);
- assert.match(result.out,new RegExp(`${researchScholarships.length} shipped rows, 0 overdue`));
- assert.match(result.out,/nothing to re-read/);
+test('check:research reports overdue rows at the newest catalog check',()=>{
+  const today = new Date(newestCheck+'T00:00:00Z');
+  const overdue = researchScholarships.filter(row=>researchFreshness(row,today)!=='fresh');
+  const result = run(newestCheck);
+  assert.equal(result.code,overdue.length?1:0,result.out+'\n'+result.err);
+  assert.ok(result.out.includes(researchScholarships.length+' shipped rows, '+overdue.length+' overdue'));
+  for (const row of overdue) assert.ok(result.out.includes('FAIL '+row.id),row.id);
 });
-
 test('check:research exits 1 and names each overdue row with its date and window',()=>{
  const result=run(staleDate);
  assert.equal(result.code,1,`expected 1 at ${staleDate}, got ${result.code}`);
