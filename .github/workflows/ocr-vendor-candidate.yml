@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   build-candidate:
-    runs-on: ubuntu-24.04
+    runs-on: runcloud-standard-4
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
