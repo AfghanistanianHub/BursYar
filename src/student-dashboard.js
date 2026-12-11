@@ -180,7 +180,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   const leads = recommendLeads(researchScholarships, profile);
   const leadItems = leads.rows.map(row => {
    const source = researchSourceUrl(row.sourceUrl);
-   const deadline = row.deadline ? `<time datetime="${escapeHtml(row.deadline)}">${escapeHtml(formatLocalizedDate(row.deadline + 'T00:00:00Z', language))}</time> · ${t.leadsRecordedDeadline}` : t.leadsUnknownDeadline;
+   const deadline = row.deadline ? `<time datetime="${escapeHtml(row.deadline)}">${escapeHtml(formatLocalizedDate(row.deadline, language))}</time> · ${t.leadsRecordedDeadline}` : t.leadsUnknownDeadline;
    return `<li class="dashboard-lead">
     <h3 dir="ltr">${escapeHtml(row.title)}</h3>
     <p class="dashboard-lead-meta">${escapeHtml([row.provider,row.country].filter(Boolean).join(' · '))}</p>

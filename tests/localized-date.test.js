@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {formatLocalizedDate} from '../src/localized-date.js';
 
-const deadline = new Date('2026-11-30T00:00:00Z');
+const deadline = '2026-11-30';
 
 test('English keeps the documented medium date', () => {
  assert.equal(formatLocalizedDate(deadline, 'en'), 'Nov 30, 2026');
@@ -27,4 +27,19 @@ test('Pashto time uses the same calendar and Pashto digits', () => {
 test('an undateable value is empty rather than "Invalid Date"', () => {
  assert.equal(formatLocalizedDate('not-a-date', 'ps'), '');
  assert.equal(formatLocalizedDate(undefined, 'en'), '');
+});
+
+test('date-only deadlines preserve the published day in Vancouver', () => {
+  const previous = process.env.TZ;
+  try {
+    process.env.TZ = 'UTC';
+    const labels = ['en', 'fa', 'ps'].map(lang => formatLocalizedDate('2027-01-03', lang));
+    process.env.TZ = 'America/Vancouver';
+    assert.deepEqual(['en', 'fa', 'ps'].map(lang => formatLocalizedDate('2027-01-03', lang)), labels);
+    assert.equal(labels[0], 'Jan 3, 2027');
+    assert.equal(formatLocalizedDate('2027-01-03T00:00:00Z', 'en'), 'Jan 2, 2027');
+  } finally {
+    if (previous === undefined) delete process.env.TZ;
+    else process.env.TZ = previous;
+  }
 });
