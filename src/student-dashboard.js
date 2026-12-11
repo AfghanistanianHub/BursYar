@@ -103,6 +103,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   for (const [node, placeholder] of parked) placeholder.replaceWith(node);
   parked.clear();
  }
+ let pendingLeadSource = null;
  function attachTools() {
   // The plan comes before the assessment tool. A student returning to this route
   // should see what they already assessed, and what it asks of them, before the
@@ -129,6 +130,16 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    void Promise.all([ensure('analysis'),ensure('offline'),ensure('eligibility')]).then(() => {
     const workflow = panel.querySelector('.local-workflow');
     if (workflow) workflow.open = true;
+    if (view !== 'assessments' || !pendingLeadSource) return;
+    const assistant = panel.querySelector('#assistant');
+    const input = assistant?.querySelector('#source-url');
+    const source = pendingLeadSource;
+    pendingLeadSource = null;
+    if (!input) return;
+    assistant.open = true;
+    input.value = source;
+    input.dispatchEvent(new Event('input', {bubbles:true}));
+    input.focus();
    });
   }
  }
@@ -174,7 +185,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     <h3 dir="ltr">${escapeHtml(row.title)}</h3>
     <p class="dashboard-lead-meta">${escapeHtml([row.provider,row.country].filter(Boolean).join(' · '))}</p>
     <p class="dashboard-lead-tags"><span class="dashboard-tag">${deadline}</span>${row.freshness === 'fresh' ? '' : `<span class="dashboard-tag warn">${t.leadsStale}</span>`}</p>
-    ${source ? `<a class="dashboard-lead-source" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${t.leadsSource}</a>` : `<span class="dashboard-lead-source">${t.noSource}</span>`}
+    ${source ? `<a class="dashboard-lead-source" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${t.leadsSource}</a> <a class="dashboard-text-link" href="${routes.assessments}" data-dashboard-lead-source="${escapeHtml(source)}">${t.leadsReview}</a>` : `<span class="dashboard-lead-source">${t.noSource}</span>`}
    </li>`;
   }).join('');
   let leadsBody;
@@ -699,6 +710,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   const wasOpen = !!view;
   restoreTools();
   view = next;
+  if (view !== 'assessments') pendingLeadSource = null;
   root.hidden = !view;
   site.hidden = !!view;
   panel.replaceChildren();
@@ -747,6 +759,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest('a');
   if (!link) return;
+  if (link.hasAttribute('data-dashboard-lead-source')) {
+    pendingLeadSource = researchSourceUrl(link.dataset.dashboardLeadSource);
+  }
   if (link.hasAttribute('data-dashboard-review')) reviewRequested = true;
   if (link.hash === '#dashboard-title' || (view === 'assessments' && link.hash === '#eligibility-mount')) {
    event.preventDefault();

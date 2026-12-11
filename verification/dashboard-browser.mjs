@@ -124,6 +124,13 @@ try {
   await expect(dashboard.getByText('not an eligibility decision',{exact:false})).toBeVisible();
   await expect.poll(()=>dashboard.locator('.dashboard-lead').count()).toBeGreaterThan(0);
   assert.ok(await dashboard.locator('.dashboard-lead a[href^="https://"]').count() > 0, 'each lead keeps its official source link');
+  const firstLead = dashboard.locator('.dashboard-lead').first();
+  const leadUrl = await firstLead.locator('.dashboard-lead-source').getAttribute('href');
+  await firstLead.getByRole('link', {name:'Review this opportunity'}).click();
+  await expect(dashboard.locator('#source-url')).toHaveValue(leadUrl);
+  await expect(dashboard.locator('#source-url')).toBeFocused();
+  await page.goto(url + '/#dashboard');
+  await expect(dashboard.locator('.dashboard-lead').first()).toBeVisible();
   await expect(dashboard.getByText('1 saved fact',{exact:true})).toBeVisible();
   await dashboard.getByRole('link',{name:'Review extracted details'}).click();
   await expect(dashboard.locator('.document-source')).toContainText('GPA: 3.4/4');
