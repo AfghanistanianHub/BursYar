@@ -11,6 +11,15 @@ export const SOURCE_PLAN_PREFIX = 'reviewed-source-';
 const ID = /^[a-zA-Z0-9_-]{1,80}$/;
 const STATUSES = new Set(['met', 'not_met', 'unknown']);
 
+export function requirementState(requirement) {
+ if (requirement?.status === 'not_met') return 'not_met';
+ if (requirement?.status === 'met') return 'match';
+ if (requirement?.reason === 'conflicting_or_ambiguous') return 'ask_provider';
+ if (requirement?.type === 'document_available' || requirement?.reason === 'missing_language_test') return 'need_document';
+ if (/^(missing_|unsupported_gpa_scale|unsupported_or_incomplete_test|inconsistent_test_scores)/.test(requirement?.reason ?? '')) return 'needs_review';
+ return 'not_assessed';
+}
+
 // Lower runs first. A stated exclusion can change the whole decision, so it is
 // read before anything else; a degree shortfall follows because it decides
 // whether the programme is reachable at all. Evidence the student can actually
@@ -46,6 +55,7 @@ export function actionFor(reason, status, type) {
   if (reason === 'test_thresholds_not_met') return 'confirm_accepted_tests';
   if (reason === 'gpa_comparison' || type === 'academic_minimum') return 'check_stated_minimum';
  }
+ if (reason === 'unsupported_gpa_scale') return 'clarify_evidence';
  if (type === 'document_available' || type === 'funding_condition') return 'gather_evidence';
  if (type === 'academic_minimum') return 'gather_evidence';
  if (GATHER.has(reason)) return 'gather_evidence';

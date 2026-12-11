@@ -41,6 +41,7 @@ test('a Dari transcript with no parsed claims can be mapped manually with per-fi
   store.close();
   const reopened=new DocumentStore(join(dir,'docs.db'));
   try{
+    assert.deepEqual(reopened.profile('alice').gpa.value,{gpa:3.4,scale:4});
    assert.equal(reopened.profile('alice').gpa.sourceExcerpt,'معدل کل ۳٫۴ از ۴');
    assert.equal(reopened.get('alice',doc.id).mapping.length,3);
   }finally{reopened.close();}

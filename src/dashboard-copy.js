@@ -1,3 +1,9 @@
+export const requirementStateCopy = {
+ en: {match:'Match', not_met:'Not Met', need_document:'Need Document', needs_review:'Needs Review', ask_provider:'Ask Provider', not_assessed:'Not Assessed', support:'Evidence Support', scope:'Only the cited requirements are shown. Other requirements and document authenticity are not assessed.'},
+ fa: {match:'تطابق', not_met:'برآورده نشده', need_document:'نیاز به مدرک', needs_review:'نیاز به بازبینی', ask_provider:'از مؤسسه بپرسید', not_assessed:'ارزیابی نشده', support:'پشتوانهٔ شواهد', scope:'فقط شرایط نقل‌شده نشان داده می‌شوند. سایر شرایط و اصالت مدارک ارزیابی نشده‌اند.'},
+ ps: {match:'سمون', not_met:'نه دی پوره', need_document:'سند ته اړتیا', needs_review:'بیاکتنې ته اړتیا', ask_provider:'له ادارې وپوښتئ', not_assessed:'نه دی ارزول شوی', support:'د شواهدو ملاتړ', scope:'یوازې یاد شوي شرطونه ښودل شوي. نور شرطونه او د اسنادو اصالت نه دي ارزول شوي.'}
+};
+
 export const dashboardCopy = {
  en: {
   title: 'My dashboard', home: 'Dashboard', mobileHome: 'Home',

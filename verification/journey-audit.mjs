@@ -304,6 +304,8 @@ try{
     return future.slice(0,90);
   });
   await check('J12','deterministic Barrier PathFinder evaluates a reviewed scholarship',async()=>{
+    await showTool(page,'#local-workflow-mount');
+    await page.waitForSelector('.local-workflow',{state:'visible',timeout:15000});
     const panel=page.locator('.local-workflow');
     if(!await panel.evaluate(el=>el.open))await panel.locator('summary').click();
     await page.locator('#local-degree').selectOption('bachelor');
@@ -395,6 +397,9 @@ try{
 
   /* ---------------- AI-unavailable recovery state ---------------- */
   await check('J22','analysis failure shows an honest error and a deterministic recovery path',async()=>{
+    await showTool(page,'#assistant');
+    await page.locator('#assistant').evaluate(el=>{el.open=true;});
+    await page.waitForSelector('#source-url',{state:'visible',timeout:15000});
     await page.locator('#assistant').scrollIntoViewIfNeeded();
     await page.locator('#source-url').fill('https://example.edu/scholarship');
     await page.locator('#manual-source').click();

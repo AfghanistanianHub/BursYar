@@ -104,10 +104,10 @@ export function renderGuidedMapping(container,doc,language,save){
  const gpaGroup=group('gpa',t.gpa);
  const gpaClaim=pending.get('gpa')?.value;
  const gpa=numberInput(gpaGroup.row,'map-gpa',t.gpa,{min:0,max:5,step:'any'});
- const scale=selectInput(gpaGroup.row,'map-scale',t.scale,[['4','4'],['5','5']]);
- if(gpaClaim&&Number.isFinite(gpaClaim.gpa)){gpa.value=String(gpaClaim.gpa);scale.value=String(gpaClaim.scale);}else scale.value='4';
- gpa.max=scale.value;scale.addEventListener('change',()=>{gpa.max=scale.value;});
- const readGpa=()=>{if(gpa.value.trim()==='')return null;const value=Number(gpa.value),scaleValue=Number(scale.value);if(!Number.isFinite(value)||value<0||value>scaleValue)throw Error('Invalid GPA');return {gpa:value,scale:scaleValue};};
+ const scale=selectInput(gpaGroup.row,'map-scale',t.scale,[['',t.none],['4','4'],['5','5']]);
+ if(gpaClaim&&Number.isFinite(gpaClaim.gpa)){gpa.value=String(gpaClaim.gpa);scale.value=String(gpaClaim.scale);}
+ const syncScale=()=>{gpa.max=scale.value||'5';};scale.addEventListener('change',syncScale);syncScale();
+ const readGpa=()=>{if(gpa.value.trim()==='')return null;const value=Number(gpa.value),scaleValue=Number(scale.value);if(!scale.value||!Number.isFinite(value)||value<0||value>scaleValue)throw Error('Invalid GPA');return {gpa:value,scale:scaleValue};};
  register('gpa',gpaGroup,readGpa);
 
  const testGroup=group('languageTest',t.test);

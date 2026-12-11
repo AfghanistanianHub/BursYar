@@ -134,6 +134,28 @@ try {
   // The dashboard route loads the saved profile itself; a returning student
   // must not have to find a secondary "Load" button to see their own data.
   await expect(dashboard.locator('#profile-degree')).toHaveValue('master');
+  const scaleMapping = await page.evaluate(async () => {
+   const {renderGuidedMapping} = await import('/src/documents.js');
+   const container = document.createElement('div');
+   document.body.append(container);
+   let saved = null;
+   renderGuidedMapping(container, {text:'Synthetic GPA: 3.4 out of 5', pending:[]}, 'en', fields => {saved = fields;});
+   const scale = container.querySelector('#map-scale');
+   const initial = scale.value;
+   container.querySelector('#map-gpa').value = '3.4';
+   container.querySelector('#map-line-gpa').value = 'Synthetic GPA: 3.4 out of 5';
+   container.querySelector('form').requestSubmit();
+   const missingScaleRejected = saved === null;
+   scale.value = '5';
+   container.querySelector('form').requestSubmit();
+  await Promise.resolve();
+   const result = {initial, missingScaleRejected, saved};
+   container.remove();
+   return result;
+  });
+  assert.equal(scaleMapping.initial, '');
+  assert.equal(scaleMapping.missingScaleRejected, true);
+  assert.deepEqual(scaleMapping.saved[0].value, {gpa:3.4,scale:5});
 
   await dashboard.getByRole('link',{name:'Dashboard',exact:true}).click();
   await expect(dashboard.getByRole('heading',{name:'My dashboard'})).toBeVisible();
@@ -184,7 +206,7 @@ try {
     const axe = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     assert.deepEqual(axe.violations.map(v=>({id:v.id,nodes:v.nodes.length})),[],`dashboard ${label}`);
   };
-  for (const width of [320,390,1280]) {
+  for (const width of [320,390,768,1440]) {
     await page.setViewportSize({width,height:900});
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     await accessibility(`${width}px`);
@@ -219,23 +241,25 @@ try {
   await expect(planSteps.last().getByText('Your next step', {exact:true})).toBeHidden();
   await planSteps.first().locator('details summary').click();
   await expect(planSteps.first().locator('blockquote')).toBeVisible();
-  await plan.getByText('Assessment scope and progress', {exact:true}).click();
+  await plan.getByText('Evidence Support · Assessment scope and progress', {exact:true}).click();
   await expect(plan.getByText('The counts cover the requirements reviewed', {exact:false})).toBeVisible();
+  await expect(plan.locator('.dashboard-plan-scope')).toContainText('Needs Review');
   // Recording a preparation step is a device note; it must survive a reload.
   await plan.locator('.dashboard-plan-step input').first().check();
   await expect(dashboard.locator('.dashboard-plan-progress')).toContainText('1 / 2');
-  await expect(planSteps.first().getByText('Your next step', {exact:true})).toBeHidden();
-  await expect(planSteps.last().getByText('Your next step', {exact:true})).toBeVisible();
+  await expect(planSteps.first().getByText('Your next step', {exact:true})).toBeVisible();
+  await expect(planSteps.last().getByText('Your next step', {exact:true})).toBeHidden();
   // Only the recorded step may read as done; the other barrier stays open.
-  assert.deepEqual(await plan.locator('.dashboard-plan-barriers > li').evaluateAll(nodes => nodes.map(node => node.dataset.done)), ['true', 'false']);
+  assert.deepEqual(await plan.locator('.dashboard-plan-barriers > li').evaluateAll(nodes => nodes.map(node => node.dataset.done)), ['false', 'true']);
   // The visual state follows the control, not the other way round.
-  assert.deepEqual(await plan.locator('.dashboard-plan-action').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).textDecorationLine)), ['line-through', 'none']);
+  assert.deepEqual(await plan.locator('.dashboard-plan-action').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).textDecorationLine)), ['none', 'line-through']);
   await page.reload();
   await expect(page.locator('#top')).toBeVisible();
   await page.locator('.site .account summary').click();
   await page.locator('#account-controls button').first().click();
   await expect(dashboard.locator('.dashboard-plan-card')).toHaveCount(1);
-  await expect(dashboard.locator('.dashboard-plan-step input').first()).toBeChecked();
+  await expect(dashboard.locator('.dashboard-plan-step input').last()).toBeChecked();
+  await expect(dashboard.locator('.dashboard-plan-barriers > li').first().getByText('Your next step', {exact:true})).toBeVisible();
   // The record is an application tracker, not only an evaluation: a recorded
   // deadline, a self-reported status and the student's own notes are persisted
   // with it, and none of them is inferred.
@@ -289,7 +313,7 @@ try {
   await expect(dashboardB.locator('.dashboard-plan-deadline-value')).toContainText('2026');
   await expect(dashboardB.locator('.dashboard-plan-note-list')).toContainText('Ask admissions about the transcript scale');
   // The other device records the second step; the account must keep both.
-  await dashboardB.locator('.dashboard-plan-step input').nth(1).check();
+  await dashboardB.locator('.dashboard-plan-step input').first().check();
   await dashboardB.getByRole('button',{name:'Sync now'}).click();
   await expect(dashboardB.locator('.dashboard-plan-status')).toHaveText('Account synced.');
   await dashboard.getByRole('button',{name:'Sync now'}).click();
@@ -305,10 +329,11 @@ try {
   await dashboard.getByRole('button',{name:'Recheck saved plans'}).click();
   await expect(dashboard.locator('.dashboard-plan-status')).toHaveText('Saved plans rechecked against the current reviewed source.');
   await expect(dashboard.locator('.dashboard-plan-card')).toHaveCount(1);
-  for (const width of [320,1280]) {
+  for (const width of [320,390,768,1440]) {
    await page.setViewportSize({width,height:900});
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`plan overflow at ${width}px`);
    await accessibility(`plan at ${width}px`);
+    if (process.env.BURSYAR_SCREENSHOT_DIR) await plan.screenshot({path:join(process.env.BURSYAR_SCREENSHOT_DIR,`plan-${width}.png`)});
   }
   await dashboard.getByRole('button',{name:'Remove plan'}).click();
   await expect(dashboard.locator('.dashboard-plan-status')).toHaveText('Plan removed from this device.');
@@ -400,6 +425,14 @@ try {
   await dashboard.getByRole('button',{name:'Assess saved profile'}).click();
   const sfuPlan = dashboard.locator('.dashboard-plan-card').filter({hasText:'Simon Fraser University'});
   await expect(sfuPlan).toHaveAttribute('data-summary','unknown');
+  await expect(sfuPlan.locator('.dashboard-plan-barriers > li')).toHaveCount(3);
+  await expect(sfuPlan.locator('.dashboard-plan-scope')).toContainText('Evidence Support');
+  await dashboard.getByRole('button',{name:'Sync now'}).click();
+  await expect(dashboard.locator('.dashboard-plan-status')).toHaveText('Account synced.');
+  await page.reload();
+  await expect(page.locator('#top')).toBeVisible();
+  await page.locator('.site .account summary').click();
+  await page.locator('#account-controls button').first().click();
   await expect(sfuPlan.locator('.dashboard-plan-barriers > li')).toHaveCount(3);
   assert.equal(deniedDocumentsInConsole,deniedDocuments);
   assert.deepEqual(unexpectedResponses,[]);

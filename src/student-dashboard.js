@@ -1,4 +1,4 @@
-import {dashboardCopy} from './dashboard-copy.js';
+import {dashboardCopy, requirementStateCopy} from './dashboard-copy.js';
 import {formatLocalizedDate} from './localized-date.js';
 import {documentLibrarySnapshot, openPendingDocument} from './documents.js';
 import {buildReadiness, recommendLeads} from './dashboard-progress.js';
@@ -9,7 +9,7 @@ import {mountVerifications} from './verifications.js';
 import {getInferenceToken} from './auth.js';
 import {documentRequest} from './document-request.js';
 import {accountId, awaitAccount, onAccountChange} from './account-scope.js';
-import {buildAssessmentPlan, planProgress, reassess, SOURCE_PLAN_PREFIX } from './assessment-plan.js';
+import {buildAssessmentPlan, planProgress, reassess, requirementState, SOURCE_PLAN_PREFIX } from './assessment-plan.js';
 import {clearPlans, loadPlans, removePlan, savePlan, setPlanStep, updatePlan} from './plan-store.js';
 import {renderPlanManagement} from './plan-details.js';
 import {sortByDeadline} from './plan-record.js';
@@ -47,6 +47,7 @@ const toolsByRoute = {
 };
 export function mountStudentDashboard(root, {language, brand, languageLabel, skipLabel, getStatus, ensure = () => Promise.resolve()}) {
  const t = dashboardCopy[language] ?? dashboardCopy.en;
+ const evidenceCopy = requirementStateCopy[language] ?? requirementStateCopy.en;
  const site = root.previousElementSibling;
  const accountControls = site.querySelector('#account-controls');
  const originalAccount = accountControls.parentElement;
@@ -444,20 +445,25 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     const list = document.createElement('ol');
     list.className = 'dashboard-plan-barriers';
     const updateNextStep = () => {
+      const items = [...list.children].sort((first, second) =>
+        Number(first.dataset.done === 'true') - Number(second.dataset.done === 'true') ||
+        Number(first.dataset.order) - Number(second.dataset.order));
+      list.append(...items);
       const next = list.querySelector('li:not([data-done="true"])');
       for (const label of list.querySelectorAll('.dashboard-plan-next-label')) {
         label.hidden = label.parentElement !== next;
       }
     };
-    for (const barrier of plan.barriers) {
+    for (const [index, barrier] of plan.barriers.entries()) {
      const item = document.createElement('li');
      item.dataset.status = barrier.status;
+     item.dataset.order = String(index);
      const top = document.createElement('div');
      top.className = 'dashboard-plan-barrier-head';
      const tag = document.createElement('span');
      tag.className = 'dashboard-tag';
      tag.dataset.status = barrier.status;
-     tag.textContent = tagFor(barrier.status);
+    tag.textContent = evidenceCopy[requirementState(barrier)];
      top.append(tag);
      if (barrier.sourceUrl) {
       const link = document.createElement('a');
@@ -507,6 +513,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
        if (box.checked) done.add(step.id); else done.delete(step.id);
        entry.record.done = [...done];
        updateNextStep();
+      box.focus();
        if (progressNode) progressNode.textContent = `${number.format(plan.steps.filter(candidate => done.has(candidate.id)).length)} / ${number.format(plan.steps.length)} ${t.planStepsProgress}`;
       });
       const text = document.createElement('span');
@@ -527,11 +534,30 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    const scope = document.createElement('details');
    scope.className = 'dashboard-plan-scope';
    const scopeHeading = document.createElement('summary');
-   scopeHeading.textContent = t.planAssessmentScope;
+  scopeHeading.textContent = `${evidenceCopy.support} · ${t.planAssessmentScope}`;
    const scopeNote = document.createElement('p');
    scopeNote.className = 'dashboard-note';
    scopeNote.textContent = t.planAssessmentScopeNote;
    scope.append(scopeHeading, scopeNote);
+  const limitations = document.createElement('p');
+  limitations.className = 'dashboard-note';
+  limitations.textContent = evidenceCopy.scope;
+  scope.append(limitations);
+  const requirements = document.createElement('ul');
+  for (const requirement of plan.requirements) {
+   const item = document.createElement('li');
+   const state = document.createElement('strong');
+   state.textContent = evidenceCopy[requirementState(requirement)];
+   item.append(state);
+   if (requirement.excerpt) {
+    const quote = document.createElement('blockquote');
+    quote.dir = 'auto';
+    quote.textContent = requirement.excerpt;
+    item.append(quote);
+   }
+   requirements.append(item);
+  }
+  scope.append(requirements);
    card.append(meta, scope);
    // A recheck may have replaced the reviewed source itself. That is not the
    // same as "your evidence changed", so it is reported on its own.

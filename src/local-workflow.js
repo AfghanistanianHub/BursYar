@@ -3,7 +3,7 @@ import {getInferenceToken} from './auth.js';
 import {mountSignInAction} from './sign-in-action.js';
 import {assessBarriers,barrierText} from './pathfinder.js';
 import {planGaps,actionText} from './gap-actions.js';
-import {buildAssessmentPlan} from './assessment-plan.js';
+import {buildAssessmentPlan,requirementState} from './assessment-plan.js';
 import {savePlan} from './plan-store.js';
 import {awaitAccount} from './account-scope.js';
 // fa/ps strings are UNREVIEWED pending fluent human review (see docs/TRANSLATION-REVIEW.json).
@@ -13,6 +13,14 @@ export const localWorkflowCopy={
  ps:{title:'له هوښیار ماډل پرته ارزونه',note:'د بورس بیاکتل شوي شرایط او ساتل شوی پروفایل وکاروئ. نامعلوم شواهد نامعلوم پاتې کېږي. دا د بورس ورکول یا د صادرونکي تایید نه دی.',student:'د زده کوونکي پېژند (د سرپرست اجازه غواړي؛ د ځان لپاره تش پرېږدئ)',refresh:'بیاکتل شوي بورسونه راوړئ',program:'بیاکتل شوی بورس',degree:'لوړ تحصیلي سند',unknown:'نامعلوم',bachelor:'لېسانس',master:'ماسټري',doctorate:'دوکتورا',secondary:'ثانوي',consent:'دا سند منم او شخصي محلي ساتنې ته اجازه ورکوم.',consentRequired:'د دې سند ساتلو مخکې د رضایت چوکاټ وټاکئ.',save:'په دې پروفایل کې سند وساتئ',evaluate:'ساتل شوی پروفایل وارزوئ',empty:'اوس مهال د بیاکتنې معتبر بورس نشته.',error:'نه شته. ننوتل، بیاکتل شوی لړ یا د سرپرست اجازه وګورئ.',saved:'سند په ټاکلي پروفایل کې وساتل شو.',met:'یوازې بیاکتل شوي شرایط پوره دي',not_met:'یو بیاکتل شوی شرط نه دی پوره',unknownResult:'ورک، متضاد یا نه ملاتړ شوي شواهد',nextMet:'بل ګام: تازه رسمي شرطونه وګورئ او اسناد یوازې د ادارې رسمي لارې وسپارئ.',nextNotMet:'بل ګام: یاد شوی شرط وڅېړئ او د رسمي استثنا یا منل شوې بدیلې لارې پوښتنه وکړئ.',nextUnknown:'بل ګام: ورک سند برابر کړئ یا له ادارې د نامعلوم شرط وضاحت وغواړئ. نامعلومه پایله رد نه دی.',official:'د خپلواکې کتنې لپاره سرچینه پرانیزئ',sourceNote:'دا سرچینه د محلي قواعدو لپاره بیاکتل شوې؛ تازه شرطونه له ادارې سره تایید کړئ.'}
 };
 const handlers=new WeakMap();
+const evidenceCopy={
+ en:{heading:'Evidence Support',source:'Official requirement',student:'Student evidence',studentNote:'The individual facts used are not included in this response. Review your saved profile.',checked:'Source reviewed',scope:'Not assessed: document authenticity, admission decisions, and requirements outside the reviewed list.',states:{match:'Match',notMet:'Not Met',needDocument:'Need Document',needsReview:'Needs Review',askProvider:'Ask Provider',notAssessed:'Not Assessed'}},
+ fa:{heading:'پشتیبانی شواهد',source:'شرط رسمی',student:'شواهد دانشجو',studentNote:'جزئیات اطلاعات استفاده‌شده در این پاسخ موجود نیست. پروفایل ذخیره‌شده را بررسی کنید.',checked:'بازبینی منبع',scope:'ارزیابی نشده: اصالت اسناد، تصمیم پذیرش و شرایط خارج از فهرست بازبینی‌شده.',states:{match:'مطابقت',notMet:'برآورده نشده',needDocument:'نیاز به سند',needsReview:'نیاز به بررسی',askProvider:'پرسش از مؤسسه',notAssessed:'ارزیابی نشده'}},
+ ps:{heading:'د شواهدو ملاتړ',source:'رسمي شرط',student:'د زده کوونکي شواهد',studentNote:'کارول شوي جلا معلومات په دې ځواب کې نشته. خپل ساتل شوی پروفایل وګورئ.',checked:'سرچینه کتل شوې',scope:'نه دي ارزول شوي: د اسنادو اصالت، د منلو پرېکړې او له بیاکتل شوي لړ بهر شرطونه.',states:{match:'سمون',notMet:'نه دی پوره',needDocument:'سند ته اړتیا',needsReview:'بیاکتنې ته اړتیا',askProvider:'له ادارې پوښتنه',notAssessed:'نه دی ارزول شوی'}}
+};
+export function evidenceState(result){
+ return {match:'match',not_met:'notMet',need_document:'needDocument',needs_review:'needsReview',ask_provider:'askProvider',not_assessed:'notAssessed'}[requirementState(result)];
+}
 // Device-only plan storage. A blocked partition must not break the assessment.
 const deviceStorage=()=>{try{return localStorage;}catch{return null;}};
 export function mountLocalWorkflow(root,language='en'){
@@ -58,5 +66,7 @@ export function mountLocalWorkflow(root,language='en'){
    }catch{/* storage is optional; the assessment still renders */}
    document.dispatchEvent(new Event('bursyar:plan'));
   }
-  const barriers=assessBarriers(result.results);const gaps=new Map(planGaps(result).map(g=>[g.requirementId,g]));const actions=actionText[language]??actionText.en;output.replaceChildren();status.textContent=t[result.summary==='unknown'?'unknownResult':result.summary];for(const r of result.results){const p=add('p',`${r.requirementId}: ${t[r.status==='unknown'?'unknownResult':r.status]}`,output);p.dir='auto';const quote=add('blockquote',r.source.excerpt,output);quote.dir='auto';const barrier=barriers.find(b=>b.requirementId===r.requirementId);if(barrier){const text=barrierText(barrier,language);const item=add('p',`${text.status} — ${text.action}`,output);item.dir='auto';item.dataset.requirement=r.requirementId;}const gap=gaps.get(r.requirementId);if(gap&&actions[gap.action]){const item=add('p',actions[gap.action],output);item.dir='auto';}}const next=add('p',t[result.summary==='met'?'nextMet':result.summary==='not_met'?'nextNotMet':'nextUnknown'],output);next.setAttribute('role','note');publish(next.textContent);});});
+  const barriers=assessBarriers(result.results);const gaps=new Map(planGaps(result).map(g=>[g.requirementId,g]));const actions=actionText[language]??actionText.en;const evidence=evidenceCopy[language]??evidenceCopy.en;output.replaceChildren();status.textContent=t[result.summary==='unknown'?'unknownResult':result.summary];
+  add('h3',evidence.heading,output);if(result.sourceReview?.reviewedAt){const reviewed=add('p',`${evidence.checked}: ${result.sourceReview.reviewedAt.slice(0,10)}`,output);reviewed.className='local-evidence-meta';}
+  for(const r of result.results){const card=add('article',null,output);card.className='local-evidence-item';const heading=add('h4',`${r.requirementId}: ${evidence.states[evidenceState(r)]}`,card);heading.dir='auto';add('strong',evidence.source,card);const quote=add('blockquote',r.source?.excerpt,card);quote.dir='auto';add('strong',evidence.student,card);add('p',evidence.studentNote,card);const barrier=barriers.find(b=>b.requirementId===r.requirementId);if(barrier){const text=barrierText(barrier,language);const item=add('p',`${text.status} — ${text.action}`,card);item.dir='auto';item.dataset.requirement=r.requirementId;}const gap=gaps.get(r.requirementId);if(gap&&actions[gap.action]){const item=add('p',actions[gap.action],card);item.dir='auto';}}add('p',evidence.scope,output);const next=add('p',t[result.summary==='met'?'nextMet':result.summary==='not_met'?'nextNotMet':'nextUnknown'],output);next.setAttribute('role','note');publish(next.textContent);});});
 }

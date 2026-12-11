@@ -3,7 +3,18 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {assessBarriers, barrierText} from '../src/pathfinder.js';
 import {planGaps, actionText} from '../src/gap-actions.js';
+import {evidenceState} from '../src/local-workflow.js';
 const ARABIC = /[\u0600-\u06ff]/;
+test('requirement labels distinguish evidence gaps without inventing a verdict', () => {
+  assert.equal(evidenceState({status:'met'}), 'match');
+  assert.equal(evidenceState({status:'not_met',type:'document_available'}), 'notMet');
+  assert.equal(evidenceState({status:'unknown',type:'document_available'}), 'needDocument');
+  assert.equal(evidenceState({status:'unknown',reason:'unsupported_gpa_scale'}), 'needsReview');
+  assert.equal(evidenceState({status:'unknown',reason:'conflicting_or_ambiguous'}), 'askProvider');
+  assert.equal(evidenceState({status:'unknown',reason:'unreviewed_or_unsupported_requirement'}), 'notAssessed');
+  assert.equal(evidenceState({status:'unknown',type:'manual_review'}), 'notAssessed');
+  assert.equal(evidenceState({status:'unknown',reason:'missing_language_test'}), 'needDocument');
+});
 // Synthetic /api/evaluate-shaped payload; never a real scholarship decision.
 const evaluated = {
   summary: 'not_met',

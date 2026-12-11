@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ACTION_PRIORITY, actionFor, buildAssessmentPlan, evidenceFor, isAssessmentPlan, planProgress, reassess} from '../src/assessment-plan.js';
+import {ACTION_PRIORITY, actionFor, buildAssessmentPlan, evidenceFor, isAssessmentPlan, planProgress, reassess, requirementState} from '../src/assessment-plan.js';
+import {actionText} from '../src/gap-actions.js';
 
 const source = 'https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants';
 const result = (requirementId, status, reason, extra = {}) => ({
@@ -48,6 +49,24 @@ test('barriers are ordered by what can change the decision first', () => {
  assert.ok(plan.barriers.every((barrier, index) => index === 0 || barrier.priority >= plan.barriers[index - 1].priority));
 });
 
+test('every planned action has copy in each supported language', () => {
+ for (const language of ['en', 'fa', 'ps']) {
+  for (const action of Object.keys(ACTION_PRIORITY)) {
+   assert.ok(actionText[language][action], `${language}: ${action}`);
+  }
+ }
+});
+
+test('requirement states preserve failures and distinguish uncertainty without inventing evidence', () => {
+ assert.equal(requirementState({status:'met'}), 'match');
+ assert.equal(requirementState({status:'not_met', type:'document_available'}), 'not_met');
+ assert.equal(requirementState({status:'unknown', reason:'conflicting_or_ambiguous', type:'document_available'}), 'ask_provider');
+ assert.equal(requirementState({status:'unknown', type:'document_available'}), 'need_document');
+ assert.equal(requirementState({status:'unknown', reason:'missing_or_unsupported_gpa'}), 'needs_review');
+ assert.equal(requirementState({status:'unknown', type:'manual_review'}), 'not_assessed');
+ assert.equal(requirementState({status:'unknown', reason:'unreviewed_or_unsupported_requirement'}), 'not_assessed');
+});
+
 test('met requirements are not barriers and carry no action', () => {
  const plan = buildAssessmentPlan({
   scholarshipId: 'synthetic-reviewed',
@@ -65,6 +84,7 @@ test('the action names the evidence a student needs, without promising a waiver'
  assert.equal(actionFor('missing_language_test', 'unknown'), 'gather_evidence');
  assert.equal(actionFor('missing_or_unsupported_degree', 'unknown'), 'gather_evidence');
  assert.equal(actionFor('unsupported_gpa_scale', 'unknown'), 'clarify_evidence');
+ assert.equal(actionFor('unsupported_gpa_scale', 'unknown', 'academic_minimum'), 'clarify_evidence');
  assert.equal(actionFor('explicit_exclusion_applies', 'not_met'), 'review_exclusion');
  assert.equal(actionFor('degree_comparison', 'not_met'), 'check_degree_route');
  assert.equal(actionFor('gpa_comparison', 'not_met'), 'check_stated_minimum');
