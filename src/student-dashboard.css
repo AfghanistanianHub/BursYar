@@ -755,3 +755,10 @@ html[dir="rtl"] .dashboard-plan-manage { text-align: start; }
   #student-dashboard .dashboard-next .dashboard-action { max-inline-size:100%; }
   #student-dashboard .dashboard-step { padding:12px 14px; }
 }
+
+.dashboard-personal-details { margin-block-end: var(--s6); }
+.dashboard-personal-details fieldset { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+.personal-details-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--s3); }
+.personal-details-fields label { display: grid; gap: var(--s2); }
+.personal-details-fields input { box-sizing: border-box; inline-size: 100%; min-inline-size: 0; padding: 0.65rem; font: inherit; border: 1px solid currentColor; border-radius: var(--r-sm); }
+.personal-details-consent { display: flex; align-items: baseline; gap: var(--s2); margin-block: var(--s3); }

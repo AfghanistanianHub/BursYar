@@ -47,7 +47,7 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
   const localRoute=['/api/evaluate','/api/scholarships','/api/export','/api/erase'].includes(route);
   const sourceRoute=!family&&req.method==='POST'&&['/api/source','/api/source/import'].includes(route);
   const importRoute=route==='/api/source/import';
-  const documentRoute=/^\/api\/(?:documents(?:\/[a-f0-9-]{36}(?:\/(?:review|map))?)?|profile)$/.test(route??'');
+  const documentRoute=/^\/api\/(?:documents(?:\/[a-f0-9-]{36}(?:\/(?:review|map))?)?|profile(?:\/personal)?)$/.test(route??'');
   // Credential verification: students may record a request; only a server-side
   // issuer decision (no HTTP route) can change a status to verified.
   const verificationProviderRoute=route==='/api/verifications/providers';
@@ -77,6 +77,7 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
    let uid;try{uid=await authenticate(req.headers.authorization,verify,projectId);}catch(error){return send(res,error?.status===403?403:401,{error:'Sign in with an approved account',code:error?.code??'unauthorized'});}
    let storageOwner=uid;
    if(family){
+    if(route==='/api/profile/personal')return send(res,403,{error:'Family request unavailable'});
     // Family routes have no generative endpoint, even for an adult guardian.
     if(!documentRoute&&!localRoute)return send(res,403,{error:'Family request unavailable'});
     try{storageOwner=(await resolveFamilyScope({uid,subjectId:family[1],loadGrant:loadFamilyGrant})).storageOwner;}catch{return send(res,403,{error:'Family request unavailable'});}
@@ -122,7 +123,7 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
       return send(res,200,evaluateReviewedScholarship(scholarship,await documents.profile(storageOwner)));
      }
      if(route==='/api/export'&&req.method==='GET'){
-      const data=await documents.export(storageOwner);
+      const data=await documents.export(storageOwner,{includePersonalDetails:!family});
       // A student's export includes their verification requests and the issuer
       // decisions recorded for them, never an inferred authenticity claim.
       // Plans live in the same owner snapshot, so the export is one read.
@@ -168,6 +169,11 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
     if(!documents)return send(res,503,{error:'Document workflow unavailable'});
     try{
      const id=route.split('/')[3];
+     if(route==='/api/profile/personal'){
+      if(req.method==='GET')return send(res,200,await documents.personalDetails(uid));
+      if(req.method==='PUT')return send(res,200,await documents.updatePersonalDetails(uid,await readInput(req,x=>x)));
+      return send(res,405,{error:'Method unavailable'});
+     }
      if(req.method==='PUT'&&route==='/api/profile')return send(res,200,await documents.updateProfile(storageOwner,await readInput(req,x=>x)));
      if(req.method==='DELETE'&&route==='/api/profile')return send(res,200,await documents.deleteProfile(storageOwner));
      if(req.method==='GET'&&route==='/api/documents')return send(res,200,await documents.list(storageOwner));

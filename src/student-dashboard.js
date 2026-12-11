@@ -1,4 +1,5 @@
 import {dashboardCopy, requirementStateCopy} from './dashboard-copy.js';
+import {mountPersonalDetails} from './personal-details.js';
 import {formatLocalizedDate} from './localized-date.js';
 import {documentLibrarySnapshot, openPendingDocument} from './documents.js';
 import {buildReadiness, recommendLeads} from './dashboard-progress.js';
@@ -676,8 +677,15 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   }
   panel.replaceChildren(list,note,browse,clear,status);
  }
+ function refreshPersonalDetails() {
+  const current = panel.querySelector('[data-personal-details]');
+  if (!current) return;
+  const next = current.cloneNode(false);
+  current.replaceWith(next);
+  mountPersonalDetails(next, {language, signIn: t.signInRequired});
+ }
  function renderAccount() {
-  panel.innerHTML = `<section class="dashboard-privacy">
+  panel.innerHTML = `<div data-personal-details></div><section class="dashboard-privacy">
    <h2>${t.privacy}</h2>
    <p>${t.privacyNote}</p>
    <div class="privacy-actions">
@@ -686,6 +694,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    </div>
    <p class="privacy-status" role="status"></p>
    <p class="privacy-note">${t.deleteLocalNote}</p></section>`;
+  refreshPersonalDetails();
   const status = panel.querySelector('.privacy-status');
   const [exportButton, deleteButton] = panel.querySelectorAll('[data-privacy]');
   let confirming = false, timer;
@@ -719,6 +728,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     const erased = await awaitAccount();
     if (erased) clearPlans(storage(), erased);
     status.textContent = t.deleted;
+    refreshPersonalDetails();
     // Documents and verifications now belong to an empty account: remount them
     // so no stale record stays visible after deletion.
     document.dispatchEvent(new CustomEvent('bursyar:identity'));
@@ -818,7 +828,13 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  };
  // A saved assessment and an identity change both alter these views.
  document.addEventListener('bursyar:plan', refreshAccountViews);
- onAccountChange(refreshAccountViews);
+ let displayedAccount = accountId();
+ onAccountChange(() => {
+  const currentAccount = accountId();
+  if (view === 'account' && currentAccount !== displayedAccount) refreshPersonalDetails();
+  displayedAccount = currentAccount;
+  refreshAccountViews();
+ });
  return {sync, update() {
   if (view === 'home') {
    const focused = panel.contains(document.activeElement) ? document.activeElement : null;
