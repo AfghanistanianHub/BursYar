@@ -48,12 +48,16 @@ try {
   const errors = [];
   const unexpectedResponses = [];
   let unavailable = false;
+  let deniedDocuments = false;
+  let simulateDeniedDocuments = true;
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => {
     if(message.type()!=='error')return;
     // The deliberate outage below really is a 503 and Chromium logs the resource
     // failure itself. Ignore only that exact line while `unavailable` is set, so
     // every other console error still fails this run.
+    if (simulateDeniedDocuments && /\/api\/documents(?:\?|$)/.test(message.location().url) &&
+        message.text().startsWith('Failed to load resource: the server responded with a status of 403')) return;
     if(unavailable && message.text().startsWith('Failed to load resource: the server responded with a status of 503'))return;
     errors.push(message.text());
   });
@@ -91,6 +95,12 @@ try {
     await route.fulfill({status:response.status,contentType:'application/json',body:await response.text()});
   };
   await page.route('**/api/**', proxy);
+  const denyPilotDocuments = async route => {
+    if (route.request().method() !== 'GET') return route.fallback();
+    deniedDocuments = true;
+    await route.fulfill({status:403, json:{code:'account_not_enrolled'}});
+  };
+  await page.route('**/api/documents', denyPilotDocuments);
   await page.goto(url+'/#dashboard/documents');
   await expect(page.locator('#top')).toBeVisible();
   await expect(page.locator('#documents-mount')).toBeHidden();
@@ -110,6 +120,14 @@ try {
     throw new Error('Dashboard did not open after mock sign-in: '+JSON.stringify({state,errors})+'; '+error.message);
   }
   await expect(dashboard.locator('#documents-mount')).toBeVisible();
+  const uploadControl = dashboard.locator('#documents-mount form button[type="submit"]');
+  await expect.poll(() => deniedDocuments).toBe(true);
+  await expect(uploadControl).toBeDisabled();
+  await page.unroute('**/api/documents', denyPilotDocuments);
+  simulateDeniedDocuments = false;
+  await dashboard.getByRole('button',{name:'Refresh list'}).click();
+  await expect(uploadControl).toBeEnabled();
+
   // The dashboard route loads the saved profile itself; a returning student
   // must not have to find a secondary "Load" button to see their own data.
   await expect(dashboard.locator('#profile-degree')).toHaveValue('master');

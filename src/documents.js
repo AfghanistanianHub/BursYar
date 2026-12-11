@@ -241,6 +241,9 @@ export function mountDocuments(root,language='en'){
  async function refreshLibrary(){
   try{
    const items=await api('/api/documents');
+      requiresSignIn=false;
+      signInAction?.remove();
+      signInAction=null;
    librarySnapshot={items:Array.isArray(items)?items.map(({id,uploadedAt,reviewed,duplicateOf})=>({id,uploadedAt,reviewed,duplicateOf})):[],total:Array.isArray(items)?items.length:0,pending:Array.isArray(items)?items.filter(item=>!item.reviewed).length:0,known:true};
    chooser.replaceChildren();
    const number=new Intl.NumberFormat(language);
@@ -259,6 +262,7 @@ export function mountDocuments(root,language='en'){
    upload.disabled=atCapacity||requiresSignIn;
    if(atCapacity)status.textContent=(capacityCopy[language]??capacityCopy.en).full;
   }catch(error){
+      if(error.code==='accountNotEnrolled'||error.code==='signInRequired') requiresSignIn=true;
    pendingId=undefined;
    publishStatus(null);
    throw error;
@@ -386,13 +390,15 @@ export function mountDocuments(root,language='en'){
  // Issue #91: populate the library on mount so saved records survive reload
  // without a manual refresh. Signed-out visitors skip silently; explicit
  // Refresh remains the recovery path for uncertain states.
- let requiresSignIn=false;
+ let requiresSignIn=true,signInAction=null;
+  upload.disabled=true;
  getInferenceToken().then(()=>{if(mountEpoch===identityEpoch)busy(refreshLibrary);},()=>{
   if(mountEpoch!==identityEpoch)return;
   // Signed-out visitors keep the public explanation and get an in-place way to
   // sign in; no local extraction is spent on a record that cannot be saved.
   requiresSignIn=true;upload.disabled=true;
   status.textContent=t.signInRequired;
-  section.insertBefore(mountSignInAction(language),stageList);
+  signInAction=mountSignInAction(language);
+    section.insertBefore(signInAction,stageList);
  });
 }
