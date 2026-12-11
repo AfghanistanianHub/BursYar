@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,7 +19,7 @@ jobs:
       - run: npm run test:evaluation
       - run: npm run build
   emulator:
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,7 +34,7 @@ jobs:
       - run: npm run test:emulator
   browser:
     # Pinned: Playwright 1.56.1 has no chromium deps for ubuntu 26.04 (ubuntu-latest).
-    runs-on: ubuntu-24.04
+    runs-on: runcloud-standard-4
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -61,7 +61,7 @@ jobs:
           path: verification/artifacts/
           retention-days: 7
   macos-helper:
-    runs-on: macos-15
+    runs-on: runcloud-macos-arm64
     steps:
       - uses: actions/checkout@v4
       - name: Compile native masked-entry and Keychain helper
