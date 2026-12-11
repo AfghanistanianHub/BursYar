@@ -17,6 +17,7 @@ try {
   await page.goto(url);
   await page.locator('.bx-hero a[href="#documents-mount"]').click();
   await expect(page.locator('.workspace')).toHaveAttribute('open','');
+  await page.goto(url+'/#top');
   await page.locator('.bx-hero a[href="#research-explorer-mount"]').click();
   await expect(page.locator('.resources')).toHaveAttribute('open','');
   await expect(page.locator('.verified-programs article')).toHaveCount(1);
@@ -25,10 +26,11 @@ try {
   await expect(page.locator('#source-url')).toHaveValue('https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html');
   await expect(page.locator('#source-approved')).not.toBeChecked();
   expect(paidRequests).toBe(0);
-  await expect(page.locator('#research-explorer > .listing article')).toHaveCount(12);
+  await expect(page.locator('#research-explorer > .listing article')).toHaveCount(13);
   await page.locator('#research-country').selectOption('Canada');
-  await expect(page.locator('#research-explorer > .listing article')).toHaveCount(1);
-  await expect(page.locator('#research-explorer > .listing article')).toContainText('Margaret McNamara');
+  await expect(page.locator('#research-explorer > .listing article')).toHaveCount(2);
+  await expect(page.locator('#research-explorer > .listing')).toContainText('Margaret McNamara');
+  await expect(page.locator('#research-explorer > .listing')).toContainText('Simon Fraser University');
   await page.locator('#research-country').selectOption('all');
   await page.locator('#research-funding').selectOption('full');
   await expect(page.locator('#research-explorer > .listing article')).toHaveCount(4);
