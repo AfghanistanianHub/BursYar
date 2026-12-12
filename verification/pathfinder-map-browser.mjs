@@ -35,7 +35,8 @@ try {
         return animation;
       };
     });
-    await page.goto('http://127.0.0.1:' + address.port);
+    await page.goto('http://127.0.0.1:' + address.port + '/#pathfinder');
+    assert.equal(await page.locator('html').getAttribute('data-view'), 'tools');
     const map = page.locator('.pathfinder-map');
     assert.ok(!assets.some(url => url.includes('pathfinder-map-')));
     assert.equal(await page.locator('html').getAttribute('lang'), language);

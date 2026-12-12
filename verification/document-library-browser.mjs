@@ -81,8 +81,10 @@ try {
   const [firstId, secondId] = documents.list(userA).map(r => r.id);
 
   // Reload: the library must populate on mount with NO manual refresh click.
+  await expect(page).toHaveURL(/#documents-mount$/);
   await page.reload();
-  await page.locator('.bx-hero a[href="#documents-mount"]').click();
+  await expect(page.locator('html[data-view="tools"]')).toBeAttached();
+  await expect(page.locator('#documents > form')).toBeVisible();
   let autoloaded = false;
   try {
     await expect.poll(async () => librarySelect.locator('option').count(), {timeout: 20000}).toBe(2);

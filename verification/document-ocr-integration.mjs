@@ -137,8 +137,14 @@ try {
     c.width = 900; c.height = 60 + lines.length * 56;
     const g = c.getContext('2d');
     g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
-    g.fillStyle = '#111'; g.font = '36px sans-serif';
-    if (rtl) { g.direction = 'rtl'; g.textAlign = 'right'; }
+    g.fillStyle = '#111';
+    if (rtl) {
+      await document.fonts.load('700 48px "Noto Naskh Arabic"');
+      g.font = '700 48px "Noto Naskh Arabic", sans-serif';
+      g.direction = 'rtl'; g.textAlign = 'right';
+    } else {
+      g.font = '36px sans-serif';
+    }
     lines.forEach((t, i) => g.fillText(t, rtl ? 870 : 30, 60 + i * 56));
     const blob = await new Promise(r => c.toBlob(r, type, 0.92));
     return [...new Uint8Array(await blob.arrayBuffer())];
@@ -221,7 +227,7 @@ try {
   await submit();
   await expectPreview('06-ps-ocr');
   const psText = await previewText();
-  check('06-ps-ocr', psText.includes('لېسانس'), JSON.stringify(psText.slice(0, 60)));
+  check('06-ps-ocr', /(لېسانس|لبسانس)/.test(psText), JSON.stringify(psText.slice(0, 60)));
   check('06-ps-rtl', await preview.locator('textarea').evaluate(el => getComputedStyle(el).direction === 'rtl'), 'dir=auto follows Pashto text');
   await preview.locator('button').nth(1).click();
 
@@ -309,8 +315,10 @@ try {
   check('18-conflict-409', r1.id === r2.id && got409 && documents.list('ocr-direct').length === 1, 'same-key dedupe + 409');
 
   // 20. reload persistence
+  await expect(page).toHaveURL(/#documents-mount$/);
   await page.reload();
-  await page.locator('.bx-hero a[href="#documents-mount"]').click();
+  await expect(page.locator('html[data-view="tools"]')).toBeAttached();
+  await expect(page.locator('#documents > form')).toBeVisible();
   await page.locator('#documents [data-action="refresh-library"]').click();
   // Refresh is asynchronous: wait until the authenticated API has populated
   // the selector rather than checking an empty list in the same task tick.

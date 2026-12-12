@@ -1,5 +1,6 @@
 import {heroInstrument} from './hero-instrument.js';
 import {homeCopy} from './home-copy.js';
+import {approvedStoryCopy} from './approved-story-copy.js';
 import {researchScholarships, researchLabel, researchSourceUrl} from './research-catalog.js';
 import {taskRouteHref} from './task-routes.js';
 import {localizedCountry, localizedLevel} from './catalog.js';
@@ -25,11 +26,11 @@ const stepArt = {
 // met and an unknown requirement. Decorative; the caption says it is fictional.
 function evidenceVisual({storyCopy, documentCopy, footnote, language}) {
  const v0Copy = {
-  en:{document:'YOUR DOCUMENT',requirement:'REQUIREMENT',path:'YOUR SCHOLARSHIP PATH',ready:'Ready',overview:'Readiness overview',scholarship:'Scholarship readiness',requirements:'Requirement status',reviewed:'3 reviewed',missing:'Missing',unclear:'Unclear',needsReview:'Needs review',evidenceUnavailable:'Evidence unavailable',based:'Based on provided information and criteria'},
-  fa:{document:'سند شما',requirement:'شرط',path:'مسیر بورس شما',ready:'آماده',overview:'نمای کلی آمادگی',scholarship:'آمادگی برای بورس',requirements:'وضعیت شرایط',reviewed:'۳ بازبینی‌شده',missing:'مفقود',unclear:'نامعلوم',needsReview:'نیاز به بازبینی',evidenceUnavailable:'مدرک در دسترس نیست',based:'بر اساس اطلاعات و معیارهای ارائه‌شده'},
-  ps:{document:'ستاسو سند',requirement:'شرط',path:'ستاسو د بورس لاره',ready:'چمتو',overview:'د چمتووالی کتنه',scholarship:'د بورس چمتووالی',requirements:'د شرایطو وضعیت',reviewed:'۳ بازبینی‌شوی',missing:'نشته',unclear:'ناڅرګند',needsReview:'بیاکتنه ته اړتیا',evidenceUnavailable:'ثبوت موجود نه دی',based:'د ورکړل شویو معلوماتو او معیارونو پر اساس'}
+  en:{document:'YOUR DOCUMENT',requirement:'REQUIREMENT',path:'YOUR SCHOLARSHIP PATH',ready:'Ready',overview:'Readiness overview',scholarship:'Scholarship readiness',example:'Example analysis',caption:'FROM INFORMATION TO CLARITY',gpa:'GPA',requirements:'Requirement status',reviewed:'3 reviewed',missing:'Missing',unclear:'Unclear',needsReview:'Needs review',evidenceUnavailable:'Evidence unavailable',based:'Based on provided information and criteria'},
+  fa:{document:'سند شما',requirement:'شرط',path:'مسیر بورس شما',ready:'آماده',overview:'نمای کلی آمادگی',scholarship:'آمادگی برای بورس',example:'تحلیل نمونه',caption:'از اطلاعات تا شفافیت',gpa:'معدل',requirements:'وضعیت شرایط',reviewed:'۳ بازبینی‌شده',missing:'مفقود',unclear:'نامعلوم',needsReview:'نیاز به بازبینی',evidenceUnavailable:'مدرک در دسترس نیست',based:'بر اساس اطلاعات و معیارهای ارائه‌شده'},
+  ps:{document:'ستاسو سند',requirement:'شرط',path:'ستاسو د بورس لاره',ready:'چمتو',overview:'د چمتووالي کتنه',scholarship:'د بورس چمتووالی',example:'د ارزونې بېلګه',caption:'له معلوماتو تر روڼتیا',gpa:'اوسط',requirements:'د شرایطو وضعیت',reviewed:'۳ بیاکتل شوي',missing:'نشته',unclear:'ناڅرګند',needsReview:'بیاکتنې ته اړتیا',evidenceUnavailable:'ثبوت موجود نه دی',based:'د ورکړل شویو معلوماتو او معیارونو پر اساس'}
  }[language] ?? {
-  document:'YOUR DOCUMENT',requirement:'REQUIREMENT',path:'YOUR SCHOLARSHIP PATH',ready:'Ready',overview:'Readiness overview',scholarship:'Scholarship readiness',requirements:'Requirement status',reviewed:'3 reviewed',missing:'Missing',unclear:'Unclear',needsReview:'Needs review',evidenceUnavailable:'Evidence unavailable',based:'Based on provided information and criteria'
+  document:'YOUR DOCUMENT',requirement:'REQUIREMENT',path:'YOUR SCHOLARSHIP PATH',ready:'Ready',overview:'Readiness overview',scholarship:'Scholarship readiness',example:'Example analysis',caption:'FROM INFORMATION TO CLARITY',gpa:'GPA',requirements:'Requirement status',reviewed:'3 reviewed',missing:'Missing',unclear:'Unclear',needsReview:'Needs review',evidenceUnavailable:'Evidence unavailable',based:'Based on provided information and criteria'
  };
  return `<figure class="bx-hero-visual" aria-label="${esc(footnote)}">
  <div class="v0-story-visual" aria-hidden="true">
@@ -40,53 +41,113 @@ function evidenceVisual({storyCopy, documentCopy, footnote, language}) {
   <div class="v0-float v0-float-b"><div class="v0-float-icon">${esc(documentCopy.gpa.charAt(0))}</div><div class="v0-float-copy"><span>${esc(v0Copy.document)}</span><strong>${esc(documentCopy.gpa)}</strong></div></div>
   <div class="v0-float v0-float-c"><div class="v0-float-icon">✓</div><div class="v0-float-copy"><span>${esc(v0Copy.requirement)}</span><strong>${esc(storyCopy.degree)}</strong></div></div>
   <div class="v0-card">
-   <div class="v0-card-top"><div class="v0-brand"><span class="v0-brand-mark">✳</span><span>${esc(v0Copy.overview)}<small>${esc(v0Copy.scholarship)}</small></span></div></div>
-   <div class="v0-card-body"><div class="v0-card-intro"><div><span class="v0-overline">${esc(v0Copy.path)}</span><h3>${esc(storyCopy.degree)}</h3><p>${esc(storyCopy.outcome)}</p></div><div class="v0-ring"><span><b>87%</b>${esc(v0Copy.ready)}</span></div></div><div class="v0-divider"></div><div class="v0-status-head"><span>${esc(v0Copy.requirements)}</span><span>${esc(v0Copy.reviewed)}</span></div><div class="v0-status-list">
+  <div class="v0-card-top"><div class="v0-brand"><span class="v0-brand-mark">✳</span><span>${esc(v0Copy.overview)}<small>${esc(v0Copy.scholarship)}</small></span></div><span class="v0-example-label">${esc(v0Copy.example)}</span></div>
+  <div class="v0-card-body"><div class="v0-card-intro"><div><span class="v0-overline">${esc(v0Copy.path)}</span><h3>${esc(storyCopy.degree)}</h3><p>${esc(storyCopy.outcome)}</p></div><div class="v0-ring"><span><b>87%</b>${esc(v0Copy.ready)}</span></div></div><div class="v0-divider"></div><div class="v0-status-head"><span>${esc(v0Copy.requirements)}</span><span>${esc(v0Copy.reviewed)}</span></div><div class="v0-status-list">
     <div class="v0-status-row"><span class="v0-status-icon met">✓</span><span class="v0-status-text">${esc(documentCopy.award)}<small>${esc(storyCopy.met)}</small></span><span class="v0-status-pill met">${esc(storyCopy.met)}</span></div>
     <div class="v0-status-row"><span class="v0-status-icon missing">×</span><span class="v0-status-text">${esc(storyCopy.language)}<small>${esc(v0Copy.evidenceUnavailable)}</small></span><span class="v0-status-pill missing">${esc(v0Copy.missing)}</span></div>
-    <div class="v0-status-row"><span class="v0-status-icon unclear">?</span><span class="v0-status-text">GPA<small>${esc(v0Copy.needsReview)}</small></span><span class="v0-status-pill unclear">${esc(v0Copy.unclear)}</span></div>
+    <div class="v0-status-row"><span class="v0-status-icon unclear">?</span><span class="v0-status-text">${esc(v0Copy.gpa)}<small>${esc(v0Copy.needsReview)}</small></span><span class="v0-status-pill unclear">${esc(v0Copy.unclear)}</span></div>
    </div></div>
    <div class="v0-card-bottom"><span>${esc(v0Copy.based)}</span><span aria-hidden="true">→</span></div>
   </div>
-  <div class="v0-caption"><span class="v0-caption-dot"></span>FROM INFORMATION TO CLARITY</div><div class="v0-index">01 / 04</div>
+  <div class="v0-caption"><span class="v0-caption-dot"></span>${esc(v0Copy.caption)}</div><div class="v0-index">01 / 04</div>
  </div>
  <figcaption class="by-story-footnote">${esc(footnote)}</figcaption>
 </figure>`;
 }
 
-// How it works: four steps across the page and one working sample on request.
-// The hero already shows the outcome, so this section explains the stages and
-// lets the reader try them; it repeats neither the start actions nor the art.
-function walkthroughSection({state, copy, welcome}) {
+function walkthroughSection({state, copy, welcome, trustCopy}) {
  const arts = ['document', 'evidence', 'requirement', 'route'];
+ const v0 = approvedStoryCopy[state.language] ?? approvedStoryCopy.en;
+ const route = taskRouteHref;
+ const chapters = v0.navigation.chapters;
  return `<section class="guided-entry bx-section bx-walkthrough" id="getting-started" aria-labelledby="guided-entry-heading">
- <div class="bx-inner">
- <div class="bx-walk-head">
-  <div><p class="bx-eyebrow">${esc(copy.chain.eyebrow)}</p>
-  <h2 id="guided-entry-heading">${esc(copy.chain.title)}</h2></div>
-  <p class="bx-walk-lead">${esc(copy.story.lead)}</p>
- </div>
- <ol class="bx-walk-steps">
-  ${copy.chain.steps.map(([index, title, note], i) => `<li><span class="bx-step-art" aria-hidden="true">${stepArt[arts[i]]}</span><span class="bx-walk-step-copy"><span class="bx-walk-index">${esc(index)}</span><strong>${esc(title)}</strong><span>${esc(note)}</span></span></li>`).join('')}
- </ol>
- <div class="bx-walk-foot">
-  <details class="bx-sample-demo"><summary>${esc(copy.story.cta)}</summary>${heroInstrument(state.language)}</details>
-  <details class="trust-explainer" id="trust-explainer">
-   <summary>${esc(state.language === 'fa' ? 'چطور می‌توانم به این نتیجه‌ها اعتماد کنم؟' : state.language === 'ps' ? 'پر دغو پایلو څنګه باور وکړم؟' : 'How can I trust these results?')}</summary>
-   <div class="trust-body">
-    <p class="trust-intro">${esc(welcome.trustIntro)}</p>
-    <div class="trust-columns" role="list">
-     ${[[welcome.trustSource, welcome.trustSourceNote, 'source'], [welcome.trustAi, welcome.trustAiNote, 'interpretation'], [welcome.trustHuman, welcome.trustHumanNote, 'human']].map(([title, note, kind]) => `<div class="trust-cell" role="listitem"><span class="trust-pill" data-kind="${kind}">${esc(title)}</span><p>${esc(note)}</p></div>`).join('')}
+ <div class="v0-approved-story">
+  <nav class="v0-story-thread" aria-label="${esc(v0.navigation.label)}">
+   <div class="v0-story-thread-inner"><span>${esc(v0.documents.profile)}</span><div class="v0-story-chapters">${chapters.map(([target,label]) => `<a href="#${target}" data-story-target="${target}">${esc(label)}</a>`).join('')}</div><span class="v0-story-count" aria-hidden="true">01 / 06</span></div>
+   <div class="v0-story-progress" aria-hidden="true"><span></span></div>
+  </nav>
+  <section class="v0-scene v0-documents-scene" id="how" data-story-scene aria-labelledby="approved-documents-heading">
+   <div class="v0-story-inner">
+    <div class="v0-documents-layout">
+     <div class="v0-section-copy">
+      <p class="v0-section-kicker">${esc(v0.documents.eyebrow)}</p>
+      <h2 id="approved-documents-heading">${esc(v0.documents.title)}<br><em>${esc(v0.documents.accent)}</em></h2>
+      <p>${esc(v0.documents.lead)}</p>
+      <a class="v0-inline-link" href="${route('prepare')}" data-task-route="prepare">${esc(v0.documents.action)} <span aria-hidden="true">↗</span></a>
+     </div>
+     <div class="v0-document-stage" role="img" aria-label="${esc(v0.documents.overview)}">
+      <div class="v0-stage-grid" aria-hidden="true"></div>
+      <div class="v0-folder">
+       <div class="v0-folder-head"><span>${esc(v0.documents.profile)}</span><span>${esc(v0.documents.overview)}</span></div>
+       ${v0.documents.files.map(([title,note],index) => `<div class="v0-file-row"><span class="v0-file-icon" data-tone="${index}" aria-hidden="true">${['▤','✓','＋'][index]}</span><span><strong>${esc(title)}</strong><small>${esc(note)}</small></span><span class="v0-file-check" aria-hidden="true">✓</span></div>`).join('')}
+      </div>
+      <span class="v0-stage-caption">${esc(v0.documents.note)}</span>
+     </div>
     </div>
-    <div class="trust-states" role="list">
-     ${[[welcome.trustMet, welcome.trustMetNote, 'met'], [welcome.trustNotMet, welcome.trustNotMetNote, 'not_met'], [welcome.trustUnknown, welcome.trustUnknownNote, 'unknown']].map(([title, note, kind]) => `<div class="trust-state" role="listitem"><span class="trust-verdict" data-status="${kind}">${esc(title)}</span><span>${esc(note)}</span></div>`).join('')}
+    <div class="v0-document-steps">
+     <div class="bx-walk-head">
+      <div><p class="bx-eyebrow">${esc(copy.chain.eyebrow)}</p><h2 id="guided-entry-heading">${esc(v0.documents.stepsTitle)}</h2></div>
+      <p class="bx-walk-lead">${esc(copy.story.lead)}</p>
+     </div>
+     <ol class="bx-walk-steps">${copy.chain.steps.map(([index,title,note],i) => `<li><span class="bx-step-art" aria-hidden="true">${stepArt[arts[i]]}</span><span class="bx-walk-step-copy"><span class="bx-walk-index">${esc(index)}</span><strong>${esc(title)}</strong><span>${esc(note)}</span></span></li>`).join('')}</ol>
+     <div class="bx-walk-foot"><details class="bx-sample-demo"><summary>${esc(copy.story.cta)}</summary>${heroInstrument(state.language)}</details></div>
     </div>
-    <p class="trust-offline">${esc(welcome.trustOffline)}</p>
    </div>
-  </details>
- </div>
+  </section>
+  <section class="v0-scene v0-requirements-scene" id="requirements-story" data-story-scene aria-labelledby="approved-requirements-heading">
+   <div class="v0-story-inner">
+    <div class="v0-center-copy"><p class="v0-section-kicker">${esc(v0.requirements.eyebrow)}</p><h2 id="approved-requirements-heading">${esc(v0.requirements.title)}<br><em>${esc(v0.requirements.accent)}</em></h2><p>${esc(v0.requirements.lead)}</p></div>
+    <section class="v0-reasoning-system" aria-label="${esc(v0.requirements.system)}">
+     <div class="v0-system-header"><div><span>${esc(v0.requirements.example)}</span><h3>${esc(v0.requirements.system)}</h3></div><a href="${route('check')}" data-task-route="check">${esc(copy.workbench.source)} <span aria-hidden="true">↗</span></a></div>
+    <div class="v0-system-flow"><div class="v0-evidence-journey" aria-hidden="true"><span class="v0-evidence-packet">▤</span><span class="v0-evidence-packet">▤</span><span class="v0-evidence-packet">▤</span></div>${v0.requirements.columns.map(([heading,items],index) => `${index ? '<span class="v0-system-connector" aria-hidden="true">→</span>' : ''}<div class="v0-system-column"><h4>${esc(heading)}</h4><ul>${items.map((item,itemIndex) => `<li data-column="${index}" data-item="${itemIndex}"><span aria-hidden="true">${index === 3 ? ['✓','×','?'][itemIndex] : index === 4 ? '↗' : '·'}</span>${esc(item)}</li>`).join('')}</ul></div>`).join('')}</div>
+     <p class="v0-system-disclaimer">${esc(v0.clarity.sourceNote)}</p>
+    </section>
+    <p class="v0-transition-line"><span></span>${esc(v0.requirements.transition)}<span></span></p>
+   </div>
+  </section>
+  <section class="v0-scene v0-clarity-scene" id="clarity" data-story-scene aria-labelledby="approved-clarity-heading">
+   <div class="v0-story-inner v0-split v0-split-reverse">
+    <div class="v0-section-copy"><p class="v0-section-kicker">${esc(v0.clarity.eyebrow)}</p><h2 id="approved-clarity-heading">${esc(v0.clarity.title)}<br><em>${esc(v0.clarity.accent)}</em></h2><p>${esc(v0.clarity.lead)}</p><a class="v0-inline-link" href="${route('check')}" data-task-route="check">${esc(copy.workbench.source)} <span aria-hidden="true">↗</span></a></div>
+    <div class="v0-clarity-card"><div class="v0-clarity-head"><div><span>${esc(v0.clarity.example)}</span><h3>${esc(v0.clarity.cardTitle)}</h3></div><span class="v0-example-badge">${esc(v0.clarity.example)}</span></div>
+     ${v0.clarity.items.map(([title,description,status,tone]) => `<article class="v0-clarity-row"><span class="v0-status-icon" data-status="${tone}" aria-hidden="true">${tone === 'met' ? '✓' : tone === 'missing' ? '×' : '?'}</span><div><h4>${esc(title)}</h4><p>${esc(description)}</p></div><span class="v0-status-pill" data-status="${tone}">${esc(status)}</span></article>`).join('')}
+     <p class="v0-clarity-note">${esc(v0.clarity.sourceNote)}</p>
+    </div>
+   </div>
+  </section>
+  <section class="v0-scene v0-evidence-scene" id="evidence" data-story-scene aria-labelledby="approved-evidence-heading">
+   <div class="v0-story-inner v0-evidence-inner"><div class="v0-center-copy"><p class="v0-section-kicker">${esc(v0.evidence.eyebrow)}</p><h2 id="approved-evidence-heading">${esc(v0.evidence.title)}<br><em>${esc(v0.evidence.accent)}</em></h2><p>${esc(v0.evidence.lead)}</p></div>
+    <ol class="v0-evidence-flow">${v0.evidence.steps.map(([title,note],index) => `<li><span class="v0-evidence-icon" aria-hidden="true">${['▤','↗','⌕','?'][index]}</span><strong>${esc(title)}</strong><small>${esc(note)}</small></li>`).join('')}</ol>
+   </div>
+  </section>
+  <section class="v0-scene v0-uncertainty-scene" id="uncertainty" data-story-scene aria-labelledby="approved-uncertainty-heading">
+   <div class="v0-story-inner v0-split"><div class="v0-section-copy"><p class="v0-section-kicker">${esc(v0.uncertainty.eyebrow)}</p><h2 id="approved-uncertainty-heading">${esc(v0.uncertainty.title)}<br><em>${esc(v0.uncertainty.accent)}</em></h2><p>${esc(v0.uncertainty.lead)}</p></div>
+    <div class="v0-uncertainty-card"><div class="v0-uncertainty-head"><span class="v0-status-icon" data-status="unclear" aria-hidden="true">?</span><strong>${esc(v0.uncertainty.status)}</strong></div><p>${esc(v0.uncertainty.prompt)}</p>
+     <div class="v0-uncertainty-options">${v0.uncertainty.options.map(([key,label]) => `<button type="button" data-story-choice="${key}" aria-pressed="${key === 'evidence'}">${esc(label)}</button>`).join('')}</div>
+     <div class="v0-uncertainty-output" aria-live="polite"><span>${esc(v0.uncertainty.paths.evidence[0])}</span><p>${esc(v0.uncertainty.paths.evidence[1])}</p><a href="${route(v0.uncertainty.paths.evidence[3])}" data-story-branch-link>${esc(v0.uncertainty.paths.evidence[2])} <span aria-hidden="true">↗</span></a></div>
+    </div>
+   </div>
+  </section>
+  <section class="v0-scene v0-journey-scene" id="journey" data-story-scene aria-labelledby="approved-journey-heading">
+   <div class="v0-story-inner"><div class="v0-journey-heading"><div><p class="v0-section-kicker">${esc(v0.journey.eyebrow)}</p><h2 id="approved-journey-heading">${esc(v0.journey.title)}<br><em>${esc(v0.journey.accent)}</em></h2></div><p>${esc(v0.journey.lead)}</p></div>
+    <ol class="v0-journey-path">${v0.journey.points.map(([kicker,title,note,task],index) => `<li data-step="${index}"><span class="v0-journey-node" aria-hidden="true">${index === 0 ? '✓' : index === 1 ? '✳' : '↗'}</span><div><small>${esc(kicker)}</small><h3>${esc(title)}</h3><p>${esc(note)}</p><a href="${route(task)}" data-task-route="${task}">${esc(task === 'prepare' ? v0.documents.action : copy.workbench.source)} <span aria-hidden="true">↗</span></a></div></li>`).join('')}</ol>
+    <div class="v0-ecosystem"><span>${esc(v0.journey.ecosystem)}</span><div>${v0.journey.partners.map((name,index) => `${index ? '<i aria-hidden="true"></i>' : ''}<span>${esc(name)}</span>`).join('')}</div></div>
+   </div>
+  </section>
+  <section class="v0-support-section" id="evidence-support" aria-labelledby="v0-support-heading"><div class="v0-story-inner"><div class="v0-section-copy"><p class="v0-section-kicker">${esc(v0.confidence.eyebrow)}</p><h2 id="v0-support-heading">${esc(v0.confidence.title)}</h2><p>${esc(v0.confidence.lead)}</p></div>
+  <div class="v0-support-grid">${v0.confidence.cards.map(([title,detail,limit],index) => `<article class="v0-support-card" data-level="${index}"><span class="v0-support-badge">${esc(title)}</span><span class="v0-support-example">${esc(v0.confidence.exampleLabel)} · ${esc(title)}</span><p>${esc(detail)}</p><p>${esc(limit)}</p><button type="button" data-support-toggle="${index}" aria-expanded="false" aria-controls="v0-support-limits-${index}">${esc(v0.confidence.explore)} <span aria-hidden="true">⌄</span></button><div class="v0-support-limits" id="v0-support-limits-${index}" hidden><strong>${esc(v0.integrity.cards[1][0])}</strong><ul>${v0.confidence.can.map(item => `<li>${esc(item)}</li>`).join('')}</ul><strong>${esc(v0.integrity.cards[2][0])}</strong><ul>${v0.confidence.cannot.map(item => `<li>${esc(item)}</li>`).join('')}</ul></div></article>`).join('')}</div>
+   <p class="v0-support-statement"><span aria-hidden="true"></span>${esc(v0.confidence.statement)}</p>
+  </div></section>
+  <section class="v0-integrity-section" id="assessment-integrity" aria-labelledby="v0-integrity-heading"><div class="v0-story-inner"><div class="v0-section-copy"><p class="v0-section-kicker">${esc(v0.integrity.eyebrow)}</p><h2 id="v0-integrity-heading">${esc(v0.integrity.title)}</h2><p>${esc(v0.integrity.lead)}</p></div>
+   <div class="v0-integrity-grid">${v0.integrity.cards.map(([title,items,note],index) => `<article class="v0-integrity-card"><span class="v0-integrity-icon" aria-hidden="true">${['⌕','▦','◇'][index]}</span><h3>${esc(title)}</h3><ul>${items.map(item => `<li><span aria-hidden="true">${index === 2 ? '×' : '✓'}</span>${esc(item)}</li>`).join('')}</ul><p>${esc(note)}</p></article>`).join('')}</div><p class="v0-integrity-note">${esc(v0.integrity.note)}</p>
+   <details class="trust-explainer" id="trust-explainer"><summary>${esc(trustCopy.summary)}</summary><div class="trust-body"><p class="trust-intro">${esc(trustCopy.intro)}</p><div class="trust-columns" role="list">${[[trustCopy.source,trustCopy.sourceNote,'source'],[trustCopy.ai,trustCopy.aiNote,'interpretation'],[trustCopy.human,trustCopy.humanNote,'human']].map(([title,note,kind]) => `<div class="trust-cell" role="listitem"><span class="trust-pill" data-kind="${kind}">${esc(title)}</span><p>${esc(note)}</p></div>`).join('')}</div><div class="trust-states" role="list">${[[trustCopy.met,trustCopy.metNote,'met'],[trustCopy.notMet,trustCopy.notMetNote,'not_met'],[trustCopy.unknown,trustCopy.unknownNote,'unknown']].map(([title,note,kind]) => `<div class="trust-state" role="listitem"><span class="trust-verdict" data-status="${kind}">${esc(title)}</span><span>${esc(note)}</span></div>`).join('')}</div><p class="trust-offline">${esc(trustCopy.offline)}</p></div></details>
+  </div></section>
  </div>
 </section>`;
+}
+
+function closingSection({language}) {
+ const copy = approvedStoryCopy[language] ?? approvedStoryCopy.en;
+ return `<section class="v0-closing-section" id="start-assessment" aria-labelledby="v0-closing-heading"><div class="v0-closing-inner"><span aria-hidden="true">✳</span><p class="v0-section-kicker">${esc(copy.closing.eyebrow)}</p><h2 id="v0-closing-heading">${esc(copy.closing.title)}<br><em>${esc(copy.closing.accent)}</em></h2><p>${esc(copy.closing.lead)}</p><a class="primary-link" href="${taskRouteHref('check')}" data-task-route="check">${esc(copy.closing.action)} <span aria-hidden="true">↗</span></a></div></section>`;
 }
 
 // The single discovery section: three catalogue leads across the page and one
@@ -125,7 +186,7 @@ function researchLibrary({copy, state, t, ed}) {
 // The tools view. It is not part of the homepage: main.js shows it in place of
 // the homepage sections when a task route (#/find, #/check, #/prepare) or a
 // link to one of its tools is opened, and returns to the homepage otherwise.
-function workbenchSection({copy, welcome, analysisWorkspaceCopy, state, j, t, pathfinder, library}) {
+function workbenchSection({copy, welcome, trustCopy, analysisWorkspaceCopy, state, j, t, pathfinder, library}) {
  return `<section class="bx-section bx-workspace" id="tools" aria-labelledby="bx-workbench-title">
  <div class="bx-inner">
   <a class="bx-tools-back" href="#top">${esc(copy.toolsBack)}</a>
@@ -136,7 +197,7 @@ function workbenchSection({copy, welcome, analysisWorkspaceCopy, state, j, t, pa
   <div class="bx-workbench">
    <details class="journey-more"><summary>${esc(copy.workbench.guidance)}</summary><div id="journey-nav-mount"></div><section id="workspace-overview" aria-label="${esc(t.brand)}"></section></details>
    <details class="guided-demo" id="guided-demo"><summary>${esc(copy.workbench.example)}</summary><p class="guided-demo-note">${esc(welcome.demoNote)}</p><section id="analysis-workspace" aria-label="${esc((analysisWorkspaceCopy[state.language] ?? analysisWorkspaceCopy.en).title)}"></section></details>
-   <details class="assistant" id="assistant"><summary>${esc(copy.workbench.source)}</summary><div class="bx-assistant-body"><h2 id="assistant-heading">${esc(welcome.understand)}</h2><p class="assistant-copy">${esc(welcome.understandNote)}</p><form id="analyze-form"><div id="source-entry"></div><div id="source-text" hidden><label for="requirements">${esc(t.inputLabel)}</label><textarea id="requirements" minlength="30" maxlength="12000" placeholder="${esc(t.inputPlaceholder)}" required rows="7" dir="auto"></textarea></div><div id="analysis-consent" hidden><button type="submit" class="primary-link">${esc(t.translate)}</button></div><section id="requirements-step" hidden><h2 tabindex="-1">${'2'} · ${esc(j.requirements)}</h2><div role="status" id="analysis-result" class="status" hidden></div><a class="next-link" href="#eligibility-mount" data-open="#eligibility-example">${esc(j.eligibility)}</a></section></form></div></details>
+  <details class="assistant" id="assistant"><summary>${esc(copy.workbench.source)}</summary><div class="bx-assistant-body"><div class="v0-assessment-layout"><div class="v0-assessment-main"><h2 id="assistant-heading">${esc(welcome.understand)}</h2><p class="assistant-copy">${esc(welcome.understandNote)}</p><form id="analyze-form" class="v0-analysis-form"><div class="v0-analysis-form-head"><span aria-hidden="true">▤</span><div><h3>${esc(copy.workbench.source)}</h3><p>${esc(copy.workbench.toolsNote)}</p></div></div><div id="source-entry"></div><div id="source-text" hidden><label for="requirements">${esc(t.inputLabel)}</label><textarea id="requirements" minlength="30" maxlength="12000" placeholder="${esc(t.inputPlaceholder)}" required rows="7" dir="auto"></textarea></div><div id="analysis-consent" hidden><button type="submit" class="primary-link">${esc(t.translate)}</button></div><section id="requirements-step" hidden><h2 tabindex="-1">${'2'} · ${esc(j.requirements)}</h2><a class="next-link" href="#eligibility-mount" data-open="#eligibility-example">${esc(j.eligibility)}</a></section></form></div><aside class="v0-analysis-aside"><span class="v0-analysis-aside-icon" aria-hidden="true">✳</span><p class="v0-section-kicker">${esc(welcome.eyebrow)}</p><h3>${esc(welcome.understand)}</h3><p>${esc(welcome.understandNote)}</p><div class="v0-analysis-statuses" role="list"><div role="listitem"><span data-status="met" aria-hidden="true">✓</span>${esc(trustCopy.met)}</div><div role="listitem"><span data-status="not_met" aria-hidden="true">×</span>${esc(trustCopy.notMet)}</div><div role="listitem"><span data-status="unknown" aria-hidden="true">?</span>${esc(trustCopy.unknown)}</div></div><p class="v0-analysis-privacy">${esc(trustCopy.intro)}</p></aside><section id="analysis-result" class="status v0-analysis-results" role="status" aria-live="polite" hidden></section></div></div></details>
    <div id="local-workflow-mount"></div>
    <div id="eligibility-mount"></div>
    ${pathfinder}
@@ -235,9 +296,10 @@ export function homeShell({state, translations, ed, dashboardCopy, journeyCopy, 
    ${evidenceVisual({storyCopy, documentCopy, footnote: copy.story.footnote, language: state.language})}
   </div>
  </section>
- ${walkthroughSection({state, copy, welcome: localizedWelcome})}
+ ${walkthroughSection({state, copy, welcome: localizedWelcome, trustCopy})}
  ${opportunitySection({copy, state})}
- ${workbenchSection({copy, welcome: localizedWelcome, analysisWorkspaceCopy, state, j, t, library: researchLibrary({copy, state, t, ed}), pathfinder: pathfinderPanel({copy, pathUI, fmt, j, language:state.language, legend: {met: trustCopy.met, notMet: trustCopy.notMet, unknown: trustCopy.unknown}})})}
+ ${closingSection({language: state.language})}
+ ${workbenchSection({copy, welcome: localizedWelcome, trustCopy, analysisWorkspaceCopy, state, j, t, library: researchLibrary({copy, state, t, ed}), pathfinder: pathfinderPanel({copy, pathUI, fmt, j, language:state.language, legend: {met: trustCopy.met, notMet: trustCopy.notMet, unknown: trustCopy.unknown}})})}
 </main>
 ${footer({copy, t, ed})}
 </div>

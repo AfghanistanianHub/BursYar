@@ -7,6 +7,7 @@ import {isDashboardRoute} from './dashboard-route.js';
 import {mountJourney} from './journey-navigation.js';
 import {applyTaskRoute,resolveTaskRoute,taskRouteHref} from './task-routes.js';
 import {analysisWorkspaceCopy} from './analysis-workspace-copy.js';
+import {approvedStoryCopy} from './approved-story-copy.js';
 import './fonts.css';
 import '@fontsource-variable/newsreader/wght.css';
 import './style.css';
@@ -164,7 +165,7 @@ function dashboardOptions(){
 let dashboard, signedIn=false, signedInUid, documentStatus, hasLocalAssessment=false;
 let lastLocalNextAction=null;
 let nextActionsRevision=0;
-let cleanupHeroInstrument,cleanupPathfinderMap,cleanupStory;
+let cleanupHeroInstrument,cleanupPathfinderMap,cleanupStory,cleanupApprovedStory;
 function bindStoryMotion(site){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  if(reduced.matches||!('IntersectionObserver' in window))return;
@@ -180,6 +181,71 @@ function bindStoryMotion(site){
  for(const scene of site.querySelectorAll('.by-story-visual,.pathfinder-timeline,#sample-results'))observer.observe(scene);
  return ()=>{cancelled=true;observer.disconnect();dispose?.();};
 }
+
+function bindApprovedStory(site){
+ const story=site.querySelector('.v0-approved-story');
+ if(!story)return;
+ const scenes=[...story.querySelectorAll('[data-story-scene]')];
+ const chapters=[...story.querySelectorAll('[data-story-target]')];
+ const progress=story.querySelector('.v0-story-progress span');
+ const count=story.querySelector('.v0-story-count');
+ let activeIndex=-1;
+ const setActive=index=>{
+  if(index<0||index>=scenes.length||index===activeIndex)return;
+  activeIndex=index;
+  const scene=scenes[index];
+  scene.classList.add('is-entered');
+  for(const link of chapters){
+   if(link.dataset.storyTarget===scene.id)link.setAttribute('aria-current','step');
+   else link.removeAttribute('aria-current');
+  }
+  if(progress)progress.style.setProperty('--v0-progress',`${((index+1)/scenes.length)*100}%`);
+  if(count)count.textContent=`${String(index+1).padStart(2,'0')} / ${String(scenes.length).padStart(2,'0')}`;
+ };
+ let observer;
+ if('IntersectionObserver' in window){
+  observer=new IntersectionObserver(entries=>{
+   const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+    for(const entry of entries){
+     if(entry.isIntersecting)entry.target.classList.add('is-entered');
+     const reasoning=entry.target.querySelector('.v0-reasoning-system');
+     reasoning?.classList.toggle('is-thinking',entry.isIntersecting);
+    }
+   if(visible)setActive(scenes.indexOf(visible.target));
+  },{rootMargin:'-20% 0px -45% 0px',threshold:[0,.2,.45,.7]});
+  for(const scene of scenes)observer.observe(scene);
+ }else if(scenes.length)setActive(0);
+
+ const onClick=event=>{
+  const choice=event.target.closest?.('[data-story-choice]');
+  if(choice&&story.contains(choice)){
+   const language=translations[state.language]?state.language:'en';
+   const paths=approvedStoryCopy[language]?.uncertainty?.paths;
+   const path=paths?.[choice.dataset.storyChoice];
+   const output=choice.closest('.v0-uncertainty-card')?.querySelector('.v0-uncertainty-output');
+   if(path&&output){
+    for(const button of story.querySelectorAll('[data-story-choice]'))button.setAttribute('aria-pressed',String(button===choice));
+    output.querySelector('span').textContent=path[0];
+    output.querySelector('p').textContent=path[1];
+    const link=output.querySelector('a');
+    link.href=taskRouteHref(path[3]);
+    link.firstChild.textContent=path[2]+' ';
+   }
+   return;
+  }
+  const toggle=event.target.closest?.('[data-support-toggle]');
+  if(toggle&&story.contains(toggle)){
+   const details=document.getElementById(toggle.getAttribute('aria-controls'));
+   if(!details)return;
+   const expanded=toggle.getAttribute('aria-expanded')!=='true';
+   toggle.setAttribute('aria-expanded',String(expanded));
+   details.hidden=!expanded;
+  }
+ };
+ story.addEventListener('click',onClick);
+ return ()=>{observer?.disconnect();story.removeEventListener('click',onClick);};
+}
+
 
 function bindPathfinderMap(language){
  const panel=document.querySelector('.pathfinder-map');
@@ -201,7 +267,7 @@ function bindPathfinderMap(language){
  void loadMap();
 }
 
-function render(){mountGeneration++;cleanupResearch?.();cleanupResearch=undefined;cleanupStory?.();cleanupHeroInstrument?.();cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo','bx-sample-demo','pathfinder-panel','pathfinder-map','assistant','journey-more'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
+function render(){mountGeneration++;cleanupResearch?.();cleanupResearch=undefined;cleanupStory?.();cleanupApprovedStory?.();cleanupHeroInstrument?.();cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo','bx-sample-demo','pathfinder-panel','pathfinder-map','assistant','journey-more'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
 const j=journeyCopy[state.language];
 const ed={
 en:{platform:"Platform",check:"Check a source",prepare:"Your profile",scholarships:"Scholarships",resources:"Resources",about:"About",headlineHtml:'Start with the <span class="by-hero-accent">documents you have.</span>',lead:"Build a profile from your transcript, review what was extracted, and check it against scholarship requirements.",explore:"Browse scholarships",pillars:[["Start with what you have","Review your information and documents when you are ready."],["Understand each requirement","See what is met, not met, or still unknown — without guessing."],["Find your next step","Turn missing evidence and unanswered questions into a practical plan."]],curated:"A place to begin.",selected:"Opportunities to explore",note:"Browse opportunities with source and verification status. Sample data is always identified.",view:"Browse scholarships",heroNote:"Explore without an account. Nothing is submitted on your behalf."},
@@ -288,6 +354,7 @@ document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click'
 cleanupHeroInstrument=mountHeroInstrument(document.querySelector('#getting-started'),state.language);
 bindPathfinderMap(state.language);
 cleanupStory=bindStoryMotion(app.querySelector('.site'));
+cleanupApprovedStory=bindApprovedStory(app.querySelector('.site'));
 mountJourney(document.querySelector('#journey-nav-mount'),state.language);
 // Rebuild the result panel after the shell is replaced by a language switch.
 // User-specific next-step text is kept verbatim, never machine-translated.
