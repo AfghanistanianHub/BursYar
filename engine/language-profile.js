@@ -105,9 +105,10 @@ export function languageConflicts(profile) {
 // `policyId` selects one reviewed policy. The caller (the HTTP route) is
 // responsible for validating it, so an unknown id is a programming error here
 // rather than a silent fallback to a different institution's rule.
-export function languageProfile(profile, {asOf, policyId = DEFAULT_LANGUAGE_POLICY} = {}) {
+export function languageProfile(profile, {asOf, policyId = DEFAULT_LANGUAGE_POLICY, assessmentContext} = {}) {
  if (!isLanguagePolicyId(policyId)) throw Object.assign(new TypeError('Unknown language policy'), {code: 'unknown_language_policy'});
- const evaluation = asOf ? evaluateLanguagePolicy(policyId, profile, {asOf}) : evaluateLanguagePolicy(policyId, profile);
+ const evaluationOptions={...(asOf?{asOf}:{}),...(assessmentContext?{assessmentContext}:{})};
+ const evaluation = evaluateLanguagePolicy(policyId, profile, evaluationOptions);
  const certificate = profile?.languageCertificate ?? null;
  return {
   contractVersion: 1,

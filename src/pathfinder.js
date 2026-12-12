@@ -120,13 +120,12 @@ export function buildPathfinderPlan({language, languageGuidance, qualificationAc
    recordStepId:safeId('requirement',result.requirementId,result.reason)
   });
  }
- const deduplicated=[];
- const seen=new Set();
+ const deduplicated=new Map();
  for(const action of actions){
   const key=action.recordStepId;
-  if(seen.has(key))continue;
-  seen.add(key);
-  deduplicated.push(action);
+  const previous=deduplicated.get(key);
+  if(previous && JSON.stringify(previous)!==JSON.stringify(action)) throw new Error('Conflicting PathFinder actions share a durable step identifier');
+  if(!previous)deduplicated.set(key,action);
  }
- return {version:1,actions:deduplicated,ownership:{frontend:'Freebuff',accountPersistence:'Freebuff',intelligence:'BursYar intelligence workstream'},requiresHumanReview:true,awardGuaranteed:false};
+ return {version:1,actions:[...deduplicated.values()],ownership:{frontend:'Freebuff',accountPersistence:'Freebuff',intelligence:'BursYar intelligence workstream'},requiresHumanReview:true,awardGuaranteed:false};
 }
