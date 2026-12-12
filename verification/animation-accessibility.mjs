@@ -37,29 +37,21 @@ try{
    // the motion would pass every axe run and lose the design. The hero picture
    // plays once on arrival; the walkthrough's stage rule is tied to scroll.
    const narrative=await page.evaluate(()=>{
-    const paper=document.querySelector('.bx-hero .by-story-paper');
-    const particle=document.querySelector('.bx-hero .by-story-particle');
-    const card=document.querySelector('.bx-hero .by-story-evidence');
-    const route=document.querySelector('.bx-hero .by-story-route');
+    const visual=document.querySelector('.bx-hero .v0-story-visual');
+    const card=document.querySelector('.bx-hero .v0-card');
+    const float=document.querySelector('.bx-hero .v0-float-a');
     const rule=document.querySelector('.bx-walk-steps');
     const read=(el,pseudo)=>el?{timeline:getComputedStyle(el,pseudo).animationTimeline,name:getComputedStyle(el,pseudo).animationName}:null;
-    return {paper:read(paper),particle:read(particle),card:read(card),rule:read(rule,'::before'),
-     onLane:particle?getComputedStyle(particle).offsetPath!=='none':false,
-     // On phones the connector is not drawn, so its fragments are not either.
-     particleRendered:particle?(()=>{const r=particle.getBoundingClientRect();return getComputedStyle(route).display!=='none'&&r.width>0&&r.height>0;})():false,
-     routeDisplay:route?getComputedStyle(route).display:null,
-     routeTransform:route?getComputedStyle(route).transform:null};
+    const floatRect=float?.getBoundingClientRect();
+    return {visual:read(visual),card:read(card),float:read(float),rule:read(rule,'::before'),
+     visualRendered:visual?.getBoundingClientRect().width>0,
+     cardRendered:card?.getBoundingClientRect().height>0,
+     floatRendered:floatRect?.width>0&&floatRect?.height>0};
    });
-   check(narrative.paper?.name==='by-story-paper-arrive',`${label}: hero transcript lost its arrival motion (${JSON.stringify(narrative.paper)})`);
-   check(narrative.card?.name==='by-story-guidance-arrive',`${label}: hero outcome cards lost their arrival motion (${JSON.stringify(narrative.card)})`);
-   check(narrative.particle?.name==='by-story-particle-travel',`${label}: document particles lost their travel (${JSON.stringify(narrative.particle)})`);
-   check(narrative.onLane,`${label}: document particles are not placed on an evidence lane`);
+   check(narrative.visualRendered,`${label}: v0 hero visual is missing`);
+   check(narrative.cardRendered,`${label}: v0 readiness card is missing`);
+   if(viewport.width>=861)check(narrative.floatRendered,`${label}: v0 document nodes are not rendered beside the desktop diagram`);
    if(viewport.width>=860)check(narrative.rule?.timeline==='view()',`${label}: walkthrough stage rule is not tied to scroll (${JSON.stringify(narrative.rule)})`);
-   // The connector has to point from the document to the outcome cards. In RTL the
-   // paper and cards swap sides while the SVG geometry does not, so it must mirror.
-   const mirrored=/^matrix\(-1,\s*0,\s*0,\s*1/.test(narrative.routeTransform??'');
-   if(narrative.routeDisplay!=='none')check(language==='en'?!mirrored:mirrored,`${label}: story connector is not mirrored for the reading direction (${narrative.routeTransform})`);
-   if(narrative.routeDisplay!=='none')check(narrative.particleRendered,`${label}: document particles are not rendered beside the desktop diagram`);
 
    // PathFinder: the chapter numeral must stand alone (an older workspace icon
    // chip painted a second glyph beside it), the guidance panel must size to its
@@ -130,11 +122,11 @@ try{
    await page.waitForTimeout(100);
    const reduced=await page.evaluate(()=>{
     const animated=[...document.querySelectorAll('#top *')].filter(el=>getComputedStyle(el).animationName!=='none');
-    const paper=document.querySelector('.by-story-paper');
+    const paper=document.querySelector('.v0-card');
     return {animated:animated.length,opacity:paper?getComputedStyle(paper).opacity:null};
    });
    check(reduced.animated===0,`${label}: ${reduced.animated} elements still animate under prefers-reduced-motion`);
-   check(reduced.opacity==='1',`${label}: reduced-motion story paper is not fully opaque (${reduced.opacity})`);
+   check(reduced.opacity==='1',`${label}: reduced-motion v0 card is not fully opaque (${reduced.opacity})`);
 
    check(errors.length===0,`${label}: console errors ${JSON.stringify(errors.slice(0,3))}`);
    await context.close();

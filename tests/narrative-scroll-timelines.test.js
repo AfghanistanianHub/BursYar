@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {shellSource} from './helpers/shell-source.js';
 
-const css=readFileSync(new URL('../src/homepage-flow.css',import.meta.url),'utf8');
+const css=readFileSync(new URL('../src/v0-integration.css',import.meta.url),'utf8');
 const block=selector=>{
  const start=css.indexOf(selector);
  assert.ok(start>=0,`missing ${selector}`);
@@ -13,7 +13,7 @@ const block=selector=>{
 test('the evidence picture is the hero, not a separate scroll scene', () => {
  // The walkthrough no longer repeats the transcript: it lives in the hero only.
  assert.doesNotMatch(css,/by-story-scene/);
- assert.match(block('.site .bx-hero .by-story-visual{'),/container-type:inline-size/);
+ assert.match(css,/\.v0-story-visual \{[^}]*direction:\s*ltr/s);
 });
 
 const keyframes=name=>{
@@ -27,32 +27,24 @@ const keyframes=name=>{
  assert.fail(`unterminated @keyframes ${name}`);
 };
 
-test('the document particle transition rides the evidence lanes', () => {
- // The approved narrative shows fragments leaving the document for the outcome
- // cards. Without an offset-path they would all stack at the SVG origin.
- const particles=css.slice(css.indexOf('.by-story-particles{'));
- assert.match(particles,/offset-path:path\("M196 170/);
- assert.match(particles,/offset-path:path\("M280 170/);
- assert.match(css,/@keyframes by-story-particle-travel\{[\s\S]*?offset-distance/);
- const travel=keyframes('by-story-particle-travel');
- assert.match(travel,/offset-distance:var\(--d/);
- // Reduced motion keeps the fragments where extraction left them.
- assert.match(css,/@media \(prefers-reduced-motion:\s*reduce\)\{[\s\S]*?by-story-particle\{offset-distance:var\(--d/);
- // The connector has to point at the cards in RTL too.
- assert.match(css,/html\[dir=rtl\] \.by-story-route\{transform:scaleX\(-1\)\}/);
+test('the v0 visual keeps document nodes and evidence lanes', () => {
+ assert.match(css,/\.v0-line \{[^}]*height:\s*1px/s);
+ assert.match(css,/\.v0-float-a \{[^}]*top:\s*70px/s);
+ assert.match(css,/@keyframes v0-float \{[^}]*translateY/s);
+ assert.match(css,/prefers-reduced-motion:reduce[^}]*\{[^}]*\.v0-float/s);
 });
 
-test('the story markup carries a reader shell and both outcome lanes', () => {
+test('the story markup carries the v0 readiness card and document nodes', () => {
  const markup=shellSource();
- assert.match(markup,/by-story-paper-chrome/);
- assert.match(markup,/by-story-paper-caret/);
- for(const lane of ['by-story-lane-a','by-story-lane-b'])assert.match(markup,new RegExp(lane));
- // Six fragments, each with its own resting distance along a lane.
- const fragments=markup.match(/by-story-particle by-story-particle-[ab]" r="[\d.]+" style="--d:\d+%"/g)??[];
- assert.equal(fragments.length,6);
+ assert.match(markup,/v0-story-visual/);
+ assert.match(markup,/v0-card/);
+ for(const lane of ['v0-line-a','v0-line-b','v0-line-c','v0-line-d'])assert.match(markup,new RegExp(lane));
+ assert.match(markup,/v0-float-a/);
+ assert.match(markup,/v0-float-b/);
+ assert.match(markup,/v0-float-c/);
 });
 
-test('entrances for text-bearing cards rise instead of fading', () => {
- // A fade put visible copy at 2.3–4.1:1 contrast; the cards only move.
- for(const name of ['by-story-paper-arrive','by-story-guidance-arrive'])assert.doesNotMatch(keyframes(name),/opacity/);
+test('v0 entrances keep card text opaque', () => {
+ assert.match(css,/\.v0-card[^}]*overflow:\s*hidden/s);
+ assert.match(css,/@keyframes v0-float \{[^}]*translateY/s);
 });

@@ -79,17 +79,17 @@ try {
   await page.route('**/api/analyze',async route=>{const body=route.request().postDataJSON();expect(body.language).toBe(language);expect(body).not.toHaveProperty('transcripts');expect(route.request().headers().authorization).toBe(`Bearer ${browserToken}`);sawRequest=true;calls++;if(analyzeGate)await analyzeGate;await new Promise(resolve=>setTimeout(resolve,80));await route.fulfill({status:responseStatus,contentType:'application/json',body:JSON.stringify(responseStatus===200?{...normalizeEvidence(JSON.stringify({criteria:responseEvidence.criteria.map(({kind,required,excerpt,en,fa,ps})=>({kind,required,excerpt,en,fa,ps})),deadline:responseEvidence.deadline,funding:responseEvidence.funding}),{text:body.text,sourceUrl:body.sourceUrl}),sourceProvenance:body.receipt??{kind:'user_pasted_text'}}:{error:'test-error'})});});
   await page.goto(baseUrl);await page.locator('#language').selectOption(language);phase('load+language');
   const hero = page.locator('.hero');
-  // The hero's picture is the fictional transcript and its two outcomes; the
-  // working sample opens from the walkthrough below it.
-  const art = hero.locator('.by-story-visual');
+  // The approved v0 hero uses the readiness illustration; the working sample
+  // opens from the walkthrough below it.
+  const art = hero.locator('.v0-story-visual');
   const disclosure = page.locator('.bx-sample-demo');
   const motion = disclosure.locator('.bx-motion');
   const instrument = disclosure.locator('#bx-instrument');
   const backHome = async () => { await page.locator('.bx-tools-back').click(); await expect(page.locator('html')).toHaveAttribute('data-view','home'); };
   await expect(hero.getByRole('heading', {level:1})).toBeVisible();
   await expect(art).toBeVisible();
-  await expect(hero.locator('.by-story-evidence')).toBeVisible();
-  await expect(hero.locator('.by-story-unknown')).toBeVisible();
+  await expect(hero.locator('.v0-card')).toBeVisible();
+  await expect(hero.locator('.v0-status-list')).toBeVisible();
   expect(await art.evaluate(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-1&&r.right<=innerWidth+1;})).toBe(true);
   await expect(disclosure).not.toHaveAttribute('open','');
   // Both actions open the tools view in place of the homepage; the back link returns.
@@ -252,7 +252,7 @@ try {
     const order=['.hero','.guided-entry','.editorial-selected','.bx-workspace'].map(box);
     const selected=box('.editorial-selected');
     // The tools view is hidden on the homepage, so it has no width here.
-    const network=document.querySelector('.bx-hero .by-story-visual');
+    const network=document.querySelector('.bx-hero .v0-story-visual');
     return {order,selected,imageLoaded:!!network&&network.getBoundingClientRect().width>0};
   });
   expect(editorialGeometry.imageLoaded).toBe(true);

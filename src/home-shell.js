@@ -23,30 +23,32 @@ const stepArt = {
 // The fictional transcript and its two sample outcomes. It is the hero's
 // picture of the product: one document, read into evidence, branching into a
 // met and an unknown requirement. Decorative; the caption says it is fictional.
-function evidenceVisual({storyCopy, documentCopy, footnote}) {
- return `<figure class="bx-hero-visual">
- <div class="by-story-visual" aria-hidden="true">
-  <div class="by-story-paper" lang="en">
-   <span class="by-story-paper-fold"></span>
-   <span class="by-story-paper-chrome"><i></i><i></i><i></i></span>
-   <span class="by-story-paper-sheet">
-    <span class="by-story-paper-kicker">${esc(documentCopy.kicker)}</span>
-    <strong class="by-story-paper-school">${esc(documentCopy.school)}</strong>
-    <span class="by-story-paper-rows">
-     <span><i>Advanced Mathematics</i><b>A</b></span>
-     <span><i>English Literature</i><b>B+</b></span>
-     <span><i>Physics</i><b>A−</b></span>
-     <span><i>Computer Science</i><b>A−</b></span>
-    </span>
-    <span class="by-story-paper-award"><i>${esc(documentCopy.award)}</i><b>B.Sc.</b></span>
-    <span class="by-story-paper-gpa"><i>${esc(documentCopy.gpa)}</i><b>3.72 / 4.00</b></span>
-    <span class="by-story-paper-registrar"><i>${esc(documentCopy.registrar)}<span class="by-story-paper-caret"></span></i><b>${esc(documentCopy.registrarName)}</b></span>
-   </span>
-   <span class="by-story-paper-seal">${documentCopy.seal}</span>
+function evidenceVisual({storyCopy, documentCopy, footnote, language}) {
+ const v0Copy = {
+  en:{document:'YOUR DOCUMENT',requirement:'REQUIREMENT',path:'YOUR SCHOLARSHIP PATH',ready:'Ready',overview:'Readiness overview',scholarship:'Scholarship readiness',requirements:'Requirement status',reviewed:'3 reviewed',missing:'Missing',unclear:'Unclear',needsReview:'Needs review',evidenceUnavailable:'Evidence unavailable',based:'Based on provided information and criteria'},
+  fa:{document:'سند شما',requirement:'شرط',path:'مسیر بورس شما',ready:'آماده',overview:'نمای کلی آمادگی',scholarship:'آمادگی برای بورس',requirements:'وضعیت شرایط',reviewed:'۳ بازبینی‌شده',missing:'مفقود',unclear:'نامعلوم',needsReview:'نیاز به بازبینی',evidenceUnavailable:'مدرک در دسترس نیست',based:'بر اساس اطلاعات و معیارهای ارائه‌شده'},
+  ps:{document:'ستاسو سند',requirement:'شرط',path:'ستاسو د بورس لاره',ready:'چمتو',overview:'د چمتووالی کتنه',scholarship:'د بورس چمتووالی',requirements:'د شرایطو وضعیت',reviewed:'۳ بازبینی‌شوی',missing:'نشته',unclear:'ناڅرګند',needsReview:'بیاکتنه ته اړتیا',evidenceUnavailable:'ثبوت موجود نه دی',based:'د ورکړل شویو معلوماتو او معیارونو پر اساس'}
+ }[language] ?? {
+  document:'YOUR DOCUMENT',requirement:'REQUIREMENT',path:'YOUR SCHOLARSHIP PATH',ready:'Ready',overview:'Readiness overview',scholarship:'Scholarship readiness',requirements:'Requirement status',reviewed:'3 reviewed',missing:'Missing',unclear:'Unclear',needsReview:'Needs review',evidenceUnavailable:'Evidence unavailable',based:'Based on provided information and criteria'
+ };
+ return `<figure class="bx-hero-visual" aria-label="${esc(footnote)}">
+ <div class="v0-story-visual" aria-hidden="true">
+  <div class="v0-grid"></div>
+  <div class="v0-orbit v0-orbit-a"></div><div class="v0-orbit v0-orbit-b"></div>
+  <div class="v0-line v0-line-a"></div><div class="v0-line v0-line-b"></div><div class="v0-line v0-line-c"></div><div class="v0-line v0-line-d"></div>
+  <div class="v0-float v0-float-a"><div class="v0-float-icon">${esc(documentCopy.award.charAt(0))}</div><div class="v0-float-copy"><span>${esc(v0Copy.document)}</span><strong>${esc(documentCopy.award)}</strong></div></div>
+  <div class="v0-float v0-float-b"><div class="v0-float-icon">${esc(documentCopy.gpa.charAt(0))}</div><div class="v0-float-copy"><span>${esc(v0Copy.document)}</span><strong>${esc(documentCopy.gpa)}</strong></div></div>
+  <div class="v0-float v0-float-c"><div class="v0-float-icon">✓</div><div class="v0-float-copy"><span>${esc(v0Copy.requirement)}</span><strong>${esc(storyCopy.degree)}</strong></div></div>
+  <div class="v0-card">
+   <div class="v0-card-top"><div class="v0-brand"><span class="v0-brand-mark">✳</span><span>${esc(v0Copy.overview)}<small>${esc(v0Copy.scholarship)}</small></span></div></div>
+   <div class="v0-card-body"><div class="v0-card-intro"><div><span class="v0-overline">${esc(v0Copy.path)}</span><h3>${esc(storyCopy.degree)}</h3><p>${esc(storyCopy.outcome)}</p></div><div class="v0-ring"><span><b>87%</b>${esc(v0Copy.ready)}</span></div></div><div class="v0-divider"></div><div class="v0-status-head"><span>${esc(v0Copy.requirements)}</span><span>${esc(v0Copy.reviewed)}</span></div><div class="v0-status-list">
+    <div class="v0-status-row"><span class="v0-status-icon met">✓</span><span class="v0-status-text">${esc(documentCopy.award)}<small>${esc(storyCopy.met)}</small></span><span class="v0-status-pill met">${esc(storyCopy.met)}</span></div>
+    <div class="v0-status-row"><span class="v0-status-icon missing">×</span><span class="v0-status-text">${esc(storyCopy.language)}<small>${esc(v0Copy.evidenceUnavailable)}</small></span><span class="v0-status-pill missing">${esc(v0Copy.missing)}</span></div>
+    <div class="v0-status-row"><span class="v0-status-icon unclear">?</span><span class="v0-status-text">GPA<small>${esc(v0Copy.needsReview)}</small></span><span class="v0-status-pill unclear">${esc(v0Copy.unclear)}</span></div>
+   </div></div>
+   <div class="v0-card-bottom"><span>${esc(v0Copy.based)}</span><span aria-hidden="true">→</span></div>
   </div>
-  <svg class="by-story-route" viewBox="0 0 520 330" preserveAspectRatio="xMidYMid meet"><path class="by-story-lane by-story-lane-a" d="M196 170 H255 Q280 170 280 145 V120 Q280 96 307 96 H348"/><path class="by-story-lane by-story-lane-b" d="M280 170 V228 Q280 252 306 252 H348"/><circle cx="280" cy="170" r="5"/><circle cx="348" cy="96" r="4"/><circle cx="348" cy="252" r="4"/><g class="by-story-particles"><circle class="by-story-particle by-story-particle-a" r="3.6" style="--d:58%"/><circle class="by-story-particle by-story-particle-a" r="2.6" style="--d:78%"/><circle class="by-story-particle by-story-particle-a" r="3" style="--d:92%"/><circle class="by-story-particle by-story-particle-b" r="3.6" style="--d:54%"/><circle class="by-story-particle by-story-particle-b" r="2.6" style="--d:76%"/><circle class="by-story-particle by-story-particle-b" r="3" style="--d:90%"/></g></svg>
-  <div class="by-story-evidence"><span class="by-story-evidence-symbol">✓</span><div class="by-story-outcome"><small>${esc(storyCopy.outcome)}</small><strong>${esc(storyCopy.degree)}</strong><span class="by-story-outcome-status" data-state="met">${esc(storyCopy.met)}</span></div></div>
-  <div class="by-story-unknown"><span class="by-story-unknown-symbol">?</span><div class="by-story-outcome"><small>${esc(storyCopy.outcome)}</small><strong>${esc(storyCopy.language)}</strong><span class="by-story-outcome-status" data-state="unknown">${esc(storyCopy.unknown)}</span></div></div>
+  <div class="v0-caption"><span class="v0-caption-dot"></span>FROM INFORMATION TO CLARITY</div><div class="v0-index">01 / 04</div>
  </div>
  <figcaption class="by-story-footnote">${esc(footnote)}</figcaption>
 </figure>`;
@@ -230,7 +232,7 @@ export function homeShell({state, translations, ed, dashboardCopy, journeyCopy, 
     <div class="hero-actions"><a class="primary-link" href="#documents-mount" data-open=".workspace">${esc(j.startDocuments)}</a><a class="primary-link secondary" href="#research-explorer-mount" data-open=".resources">${esc(ed.explore)} <span aria-hidden="true">↗&#xfe0e;</span></a></div>
     <p class="bx-hero-note">${esc(copy.heroNote)}</p>
    </div>
-   ${evidenceVisual({storyCopy, documentCopy, footnote: copy.story.footnote})}
+   ${evidenceVisual({storyCopy, documentCopy, footnote: copy.story.footnote, language: state.language})}
   </div>
  </section>
  ${walkthroughSection({state, copy, welcome: localizedWelcome})}

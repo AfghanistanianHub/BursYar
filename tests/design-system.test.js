@@ -58,7 +58,7 @@ test('the homepage shell is one narrative with named destinations', () => {
     assert.ok(at > last, `${section} is composed in narrative order`);
     last = at;
   }
-  for (const id of ['hero bx-hero', 'by-story-visual', 'bx-walkthrough', 'editorial-selected']) {
+  for (const id of ['hero bx-hero', 'v0-story-visual', 'bx-walkthrough', 'editorial-selected']) {
     assert.ok(shell.includes(id), id);
   }
   for (const id of ['getting-started', 'tools', 'workspace-overview', 'assistant', 'eligibility-mount', 'next-steps', 'research-explorer-mount', 'student-dashboard']) {

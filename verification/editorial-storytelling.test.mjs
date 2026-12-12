@@ -4,7 +4,8 @@ import {readFileSync} from 'node:fs';
 
 import {shellSource} from '../tests/helpers/shell-source.js';
 const main=shellSource();
-const css=readFileSync(new URL('../src/homepage-flow.css',import.meta.url),'utf8');
+const css=readFileSync(new URL('../src/v0-integration.css',import.meta.url),'utf8');
+const homepageCss=readFileSync(new URL('../src/homepage-flow.css',import.meta.url),'utf8');
 const design=readFileSync(new URL('../src/design-system.css',import.meta.url),'utf8');
 const {homeCopy}=await import('../src/home-copy.js');
 
@@ -17,7 +18,7 @@ test('editorial scenes appear once and keep the evidence-first hero',()=>{
  // The working sample sits in the walkthrough; the hero carries the picture.
  assert.match(main,/mountHeroInstrument\(document\.querySelector\('#getting-started'\),state\.language\)/);
  assert.match(main,/\$\{evidenceVisual\(\{storyCopy, documentCopy/);
- assert.equal(main.split('class="by-story-visual"').length-1,1,'the transcript picture appears once');
+ assert.equal(main.split('class="v0-story-visual"').length-1,1,'the v0 readiness picture appears once');
  const page=main.slice(main.indexOf('<main id="top"'));
  // One walkthrough, then the scholarships, then the tools view.
  assert.ok(page.indexOf('walkthroughSection({')<page.indexOf('opportunitySection({'));
@@ -36,7 +37,8 @@ test('the walkthrough provides three languages and opens the detailed example',(
  // The full explorer is reached through its task route from the discovery section.
  assert.match(main,/class="editorial-browse-all" href="\$\{taskRouteHref\('find'\)\}"/);
  // The picture is labelled as a fictional concept in every language.
- assert.match(main,/<figcaption class="by-story-footnote">\$\{esc\(footnote\)\}<\/figcaption>/);
+ assert.match(main,/class="bx-hero-visual" aria-label=/);
+ assert.match(main,/class="by-story-footnote">\$\{esc\(footnote\)\}<\/figcaption>/);
  assert.match(main,/footnote: copy\.story\.footnote/);
  assert.match(homeCopy.en.story.footnote,/^Concept illustration/);
 });
@@ -44,7 +46,8 @@ test('the walkthrough provides three languages and opens the detailed example',(
 test('story motion has static fallback and responsive layouts',()=>{
  // Arrival motion for the hero picture, a scroll-tied stage rule, and a
  // static version for readers who ask for less motion.
- assert.match(css,/prefers-reduced-motion:no-preference\)\{\n  \.site \.bx-hero \.by-story-paper\{animation:/);
+ assert.match(css,/\.v0-float \{[^}]*animation:v0-float/s);
+ assert.match(css,/prefers-reduced-motion:\s*reduce/);
  assert.match(design,/@supports\(animation-timeline:view\(\)\)\{\n  \.site \.bx-walk-steps::before/);
  assert.match(css, /prefers-reduced-motion:\s*reduce/);
  assert.match(design, /max-width:\s*430px/);
@@ -79,7 +82,7 @@ test('empty lazy mount shells remain observable for progressive loading',()=>{
  assert.match(main,/\['#workspace-overview','overview'\]/);
  assert.match(main,/\['#local-workflow-mount','offline'\]/);
  assert.match(main,/\['#eligibility-mount','eligibility'\]/);
- const emptyRules=css.slice(css.indexOf('Keep observed lazy mounts in layout:'));
+ const emptyRules=homepageCss.slice(homepageCss.indexOf('Keep observed lazy mounts in layout:'));
  assert.ok(emptyRules.includes('display:block!important'),'observer targets must stay in layout');
  assert.ok(!emptyRules.includes('display:none!important'),'do not hide observer targets');
  assert.match(emptyRules,/min-height:1px!important/);
