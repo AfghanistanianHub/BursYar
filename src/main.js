@@ -162,7 +162,7 @@ function dashboardOptions(){
    assessment:hasLocalAssessment||!!document.querySelector('#analyze-form')?.analysis?.data?.compilation?.rules?.length
   })};
 }
-let dashboard, signedIn=false, signedInUid, documentStatus, hasLocalAssessment=false;
+let dashboard, signedIn=false, signedInUid, signedInName='', documentStatus, hasLocalAssessment=false;
 let lastLocalNextAction=null;
 let nextActionsRevision=0;
 let cleanupHeroInstrument,cleanupPathfinderMap,cleanupStory,cleanupApprovedStory;
@@ -178,7 +178,7 @@ function bindStoryMotion(site){
    if(!cancelled&&site.isConnected&&!reduced.matches)dispose=mountMotionStory(site,()=>false);
   }).catch(error=>recordClientError('story_motion',error));
  });
- for(const scene of site.querySelectorAll('.by-story-visual,.pathfinder-timeline,#sample-results'))observer.observe(scene);
+ for(const scene of site.querySelectorAll('.bx-hero,.pathfinder-timeline,#sample-results'))observer.observe(scene);
  return ()=>{cancelled=true;observer.disconnect();dispose?.();};
 }
 
@@ -554,12 +554,16 @@ function renderAccountControls(){
  }
  root.replaceChildren();
  const copy=({
-  en:{title:'Your workspace',browse:'Continue browsing',close:'Close',login:'Sign in with Google',logout:'Sign out'},
-  fa:{title:'فضای کاری شما',browse:'ادامهٔ مرور سایت',close:'بستن',login:'ورود با گوگل',logout:'خروج از حساب'},
-  ps:{title:'ستاسې کاري ځای',browse:'د سایټ کتلو ته دوام ورکړئ',close:'تړل',login:'له ګوګل سره ننوتل',logout:'له حسابه وتل'}
+  en:{title:'Your workspace',browse:'Continue browsing',close:'Close',login:'Sign in with Google',logout:'Sign out',name:'Signed in as'},
+  fa:{title:'فضای کاری شما',browse:'ادامهٔ مرور سایت',close:'بستن',login:'ورود با گوگل',logout:'خروج از حساب',name:'نام حساب'},
+  ps:{title:'ستاسې کاري ځای',browse:'د سایټ کتلو ته دوام ورکړئ',close:'تړل',login:'له ګوګل سره ننوتل',logout:'له حسابه وتل',name:'د حساب نوم'}
  })[state.language];
  const hostNotice=authHostNotice(state.language);
  const feedback=signInFeedback[state.language];
+ const identity=document.createElement('p');
+ identity.className='bx-account-identity';
+ identity.dir='auto';
+ identity.textContent=signedInName?`${copy.name}: ${signedInName}`:'';
  const status=document.createElement('p');
  status.setAttribute('role','status');
  const button=document.createElement('button');
@@ -580,7 +584,7 @@ function renderAccountControls(){
   dialog.querySelector('h2').textContent=copy.title;
   dialog.querySelector('.bx-auth-browse').textContent=signedIn?copy.close:copy.browse;
  }
- root.append(button,status);
+ root.append(identity,button,status);
  if(!signedIn&&!hostNotice.available)showUnavailable();
  button.addEventListener('click',async()=>{
   button.disabled=true;
@@ -619,6 +623,7 @@ try{render();renderAccountControls();syncView();applyTaskRoute(location.hash,{fo
 onAuthChange(user=>{
  const wasSignedIn=signedIn;
  signedIn=!!user;
+ signedInName=typeof user?.displayName==='string'?user.displayName.trim():'';
  if(wasSignedIn&&user?.uid!==signedInUid)document.dispatchEvent(new Event('bursyar:identity'));
  const researchScopeChanged=user?.uid!==signedInUid;
  signedInUid=user?.uid;

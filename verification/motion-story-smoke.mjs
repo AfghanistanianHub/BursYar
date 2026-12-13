@@ -71,12 +71,12 @@ try {
           };
         });
         await page.goto(url);
-        await page.locator('.by-story-visual').waitFor();
+        await page.locator('.bx-hero').waitFor();
         await page.evaluate(()=>document.fonts.ready);
         await page.waitForTimeout(900);
         await page.screenshot({path:`motion-evidence/${language}-${width}-${reducedMotion}-home.png`});
         const initialMetrics=await page.evaluate(()=>window.__motionLabReset());
-        await page.locator('.by-story-visual').scrollIntoViewIfNeeded();
+        await page.locator('.bx-hero').scrollIntoViewIfNeeded();
         const motionLoaded=()=>performance.getEntriesByType('resource').some(entry=>/motion-story[^/]*\.js(?:\?|$)/.test(entry.name));
         if(reducedMotion==='no-preference'){
           await page.waitForFunction(motionLoaded);
@@ -164,8 +164,7 @@ try {
         await page.emulateMedia({reducedMotion:'reduce'});
         await page.waitForFunction(()=>!document.querySelector('.by-detail-morph'));
         await panel.press('Escape');
-        await page.waitForTimeout(150);
-        assert(await page.locator('.by-story-outcome, .editorial-opportunity, .bx-walk-steps > li, .pathfinder-index').evaluateAll(nodes=>nodes.every(n=>n.style.opacity===''&&n.style.transform==='')),'Reduced motion must leave no inline opacity');
+        await page.waitForFunction(()=>[...document.querySelectorAll('.by-story-outcome, .editorial-opportunity, .bx-walk-steps > li, .pathfinder-index')].every(node=>node.style.opacity===''&&node.style.transform===''),undefined,{timeout:3000});
         const demo=page.locator('#guided-demo');
         if(!(await demo.evaluate(node=>node.open)))await demo.locator('summary').click();
         const requirement=page.locator('#analysis-workspace .aw-req').nth(1);

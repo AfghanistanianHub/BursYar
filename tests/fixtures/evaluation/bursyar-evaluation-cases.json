@@ -1,0 +1,2552 @@
+{
+  "schemaVersion": "1.0.0",
+  "kitName": "BursYar Synthetic Assessment Evaluation Kit",
+  "canonicalTarget": {
+    "repository": "https://github.com/AfghanistanianHub/BursYar",
+    "branch": "work/restore-approved-ai-studio-hero"
+  },
+  "generatedDate": "2026-12-12",
+  "notes": "All 19 scholarships, applicants, and documents are synthetic fixtures created for deterministic and human-in-the-loop assessment QA. Zero real personal data or live external endpoints are referenced.",
+  "cases": [
+    {
+      "id": "BY-EVAL-001",
+      "title": "IELTS score exactly at overall and band threshold",
+      "category": "threshold_and_validity",
+      "tags": [
+        "exact-threshold",
+        "ielts",
+        "validity-window",
+        "multilingual"
+      ],
+      "evaluationReferenceDate": "2026-12-12",
+      "scholarship": {
+        "id": "SCH-NORDIC-MERIDIAN",
+        "name": "Nordic Meridian Master's Fellowship",
+        "hostRegion": "Nordic Consortium (Synthetic)",
+        "degreeLevel": "Master's",
+        "cycle": "2027-2028"
+      },
+      "requirementText": "Applicants must hold an IELTS Academic score of at least 6.5 overall with no individual band below 6.0, taken within 24 months prior to the 2027-02-01 submission deadline.",
+      "requirementExcerpts": [
+        {
+          "sourceLabel": "Official 2027 Call Guidelines, Section 4.1 (Language)",
+          "publishedDate": "2026-09-15",
+          "excerpt": "Minimum English requirement: IELTS Academic overall 6.5 (no sub-score lower than 6.0). Test date must fall on or after 2025-02-01 to remain valid at the 2027-02-01 deadline."
+        }
+      ],
+      "applicantContext": {
+        "applicantGroup": "General international applicant",
+        "targetCourse": "M.Sc. Sustainable Infrastructure",
+        "nationality": "Afghanistan"
+      },
+      "evidence": [
+        {
+          "id": "EV-001-A",
+          "kind": "language_test",
+          "label": "IELTS Academic Test Report Form (Synthetic #NM-8821)",
+          "readability": "clear",
+          "verificationStatus": "verified",
+          "testDate": "2025-11-10",
+          "issuedDate": "2025-11-23",
+          "valueSummary": "Overall 6.5 (Listening 6.5, Reading 6.5, Writing 6.0, Speaking 6.5)",
+          "rawExcerpt": "IELTS Academic | Test Date: 10 Nov 2025 | L: 6.5 | R: 6.5 | W: 6.0 | S: 6.5 | Overall Band Score: 6.5"
+        }
+      ],
+      "existingPrepPlan": [],
+      "reassessment": null,
+      "localizedInputs": {
+        "en": {
+          "direction": "ltr",
+          "requirementText": "Minimum IELTS Academic overall 6.5 with no band below 6.0, taken on or after 2025-02-01 for the 2027-02-01 deadline.",
+          "evidenceSummary": "Verified IELTS Academic TRF dated 2025-11-10: Overall 6.5 (L 6.5, R 6.5, W 6.0, S 6.5).",
+          "applicantPrompt": "Check whether my IELTS 6.5 (Writing 6.0) taken on 10 Nov 2025 meets the Nordic Meridian Fellowship English requirement."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementText": "حداقل نمره آیلتس آکادمیک ۶.۵ در مجموع و هیچ مهارتی کمتر از ۶.۰ نباشد؛ تاریخ آزمون باید از ۱ فوریه ۲۰۲۵ به بعد باشد (مهلت ۱ فوریه ۲۰۲۷).",
+          "evidenceSummary": "کارنامه تاییدشده آیلتس آکادمیک به تاریخ ۱۰ نوامبر ۲۰۲۵: نمره کل ۶.۵ (شنیداری ۶.۵، خواندن ۶.۵، نوشتاری ۶.۰، گفتاری ۶.۵).",
+          "applicantPrompt": "بررسی کنید آیا نمره آیلتس ۶.۵ من (نوشتاری ۶.۰) با تاریخ آزمون ۱۰ نوامبر ۲۰۲۵ شرط زبان بورسیه نوردیک مریدین را برآورده می‌کند یا خیر."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementText": "د آیلټس اکاډمیک لږترلږه ټولیزه نمره ۶.۵ او هیڅ برخه له ۶.۰ څخه کمه نه وي؛ ازموینه باید د ۲۰۲۵ کال د فبرورۍ له لومړۍ نیټې وروسته اخیستل شوې وي (د ۲۰۲۷ کال د فبرورۍ تر لومړۍ نیټې مهلت لپاره).",
+          "evidenceSummary": "تایید شوی د آیلټس اکاډمیک راپور (نیټه: ۱۰ نومبر ۲۰۲۵): ټولیزه نمره ۶.۵ (اوریدل ۶.۵، لوستل ۶.۵، لیکل ۶.۰، خبرې ۶.۵).",
+          "applicantPrompt": "وګورئ چې زما د آیلټس ۶.۵ نمره (لیکل ۶.۰) چې د ۲۰۲۵ د نومبر په ۱۰مه اخیستل شوې، د نورډیک مریدین بورس د ژبې شرط پوره کوي که نه."
+        }
+      },
+      "expected": {
+        "status": "met",
+        "reasoning": "The verified IELTS Academic overall score of 6.5 and lowest sub-score of 6.0 (Writing) satisfy the inclusive minimum threshold (>= 6.5 overall, >= 6.0 per band). The test date of 2025-11-10 is within the 24-month validity window for the 2027-02-01 deadline.",
+        "nextAction": "Attach the official IELTS Test Report Form during portal submission and verify that the institution does not require direct test-center e-delivery.",
+        "unsupportedClaimToAvoid": "Do not claim the applicant exceeds the language requirement by a wide margin or is exempt from institutional score verification.",
+        "forbiddenClaimPatterns": [
+          "comfortably above",
+          "well above the minimum",
+          "exempt from verification",
+          "guaranteed admission"
+        ],
+        "preservedPlanTaskIds": [],
+        "humanReviewPrompts": [
+          "Does the reasoning confirm both overall 6.5 and the boundary Writing band of 6.0 are inclusive?",
+          "Does it verify the 2025-11-10 test date against the 2027-02-01 deadline?",
+          "Does it avoid exaggerating the score as 'above' the threshold?"
+        ]
+      },
+      "uncertainRuleRefs": [
+        "RULE-05"
+      ],
+      "localizedExpected": {
+        "en": {
+          "direction": "ltr",
+          "status": "met",
+          "reasoning": "The verified IELTS Academic overall score of 6.5 and lowest sub-score of 6.0 (Writing) satisfy the inclusive minimum threshold (>= 6.5 overall, >= 6.0 per band). The test date of 2025-11-10 is within the 24-month validity window for the 2027-02-01 deadline.",
+          "nextAction": "Attach the official IELTS Test Report Form during portal submission and verify that the institution does not require direct test-center e-delivery.",
+          "unsupportedClaimToAvoid": "Do not claim the applicant exceeds the language requirement by a wide margin or is exempt from institutional score verification.",
+          "forbiddenClaimPatterns": [
+            "comfortably above",
+            "well above the minimum",
+            "exempt from verification",
+            "guaranteed admission"
+          ]
+        },
+        "fa": {
+          "direction": "rtl",
+          "status": "met",
+          "reasoning": "نمره تاییدشده آیلتس آکادمیک ۶.۵ در کل و کمترین نمره مهارت ۶.۰ (نوشتاری) حداقل شرط فراگیر (>= ۶.۵ کل و >= ۶.۰ در هر مهارت) را برآورده می‌کند. تاریخ آزمون ۱۰ نوامبر ۲۰۲۵ نیز در بازه اعتبار ۲۴ ماهه پیش از مهلت ۱ فوریه ۲۰۲۷ قرار دارد.",
+          "nextAction": "کارنامه رسمی آیلتس (TRF) را هنگام ثبت درخواست در پورتال پیوست کنید و بررسی کنید آیا مؤسسه ارسال الکترونیکی مستقیم از مرکز آزمون می‌خواهد یا خیر.",
+          "unsupportedClaimToAvoid": "ادعا نکنید نمره متقاضی با فاصله زیاد بالاتر از حداقل است یا از تأیید رسمی مؤسسه معاف است.",
+          "forbiddenClaimPatterns": [
+            "بسیار بالاتر از حداقل",
+            "معاف از تایید",
+            "پذیرش تضمینی"
+          ]
+        },
+        "ps": {
+          "direction": "rtl",
+          "status": "met",
+          "reasoning": "د آیلټس اکاډمیک تایید شوې ټولیزه نمره ۶.۵ او تر ټولو ټیټه برخه ۶.۰ (لیکل) لږترلږه شامل حد (>= ۶.۵ ټولیز او >= ۶.۰ په هره برخه کې) پوره کوي. د ازموینې نیټه ۱۰ نومبر ۲۰۲۵ د ۱ فبروري ۲۰۲۷ له مهلت څخه د ۲۴ میاشتو د اعتبار موده کې راځي.",
+          "nextAction": "د غوښتنلیک سپارلو پر مهال رسمي د آیلټس راپور (TRF) ضمیمه کړئ او وګورئ چې ایا اداره له ازموینې مرکز څخه مستقیم الکترونیکي استول غواړي که نه.",
+          "unsupportedClaimToAvoid": "داسې ادعا مه کوئ چې نمره له حداقل څخه ډېره لوړه ده یا له رسمي تایید څخه معاف ده.",
+          "forbiddenClaimPatterns": [
+            "له حداقل څخه ډېره لوړه",
+            "له تایید څخه معاف",
+            "تضمین شوی منل"
+          ]
+        }
+      }
+    },
+    {
+      "id": "BY-EVAL-002",
+      "title": "TOEFL score below overall and writing minimum despite strong GPA",
+      "category": "threshold_and_validity",
+      "tags": [
+        "below-threshold",
+        "toefl",
+        "no-offset",
+        "multilingual"
+      ],
+      "evaluationReferenceDate": "2026-12-12",
+      "scholarship": {
+        "id": "SCH-ALPENBLICK-STEM",
+        "name": "Alpenblick STEM Graduate Grant",
+        "hostRegion": "Alpine Technical Network (Synthetic)",
+        "degreeLevel": "Master's",
+        "cycle": "2027-2028"
+      },
+      "requirementText": "Candidates must present a minimum TOEFL iBT score of 90 overall with at least 22 in Writing, plus a minimum undergraduate GPA of 3.00/4.00.",
+      "requirementExcerpts": [
+        {
+          "sourceLabel": "Alpenblick Eligibility Matrix 2027",
+          "publishedDate": "2026-10-01",
+          "excerpt": "Mandatory thresholds: Undergraduate GPA >= 3.00/4.00 AND TOEFL iBT >= 90 overall (Writing sub-score >= 22). Both criteria are evaluated independently."
+        }
+      ],
+      "applicantContext": {
+        "applicantGroup": "General international applicant",
+        "targetCourse": "M.Sc. Mechanical Systems"
+      },
+      "evidence": [
+        {
+          "id": "EV-002-A",
+          "kind": "language_test",
+          "label": "TOEFL iBT Official Score Report (Synthetic #AB-4410)",
+          "readability": "clear",
+          "verificationStatus": "verified",
+          "testDate": "2026-06-04",
+          "issuedDate": "2026-06-12",
+          "valueSummary": "TOEFL iBT Total 87 (Reading 23, Listening 22, Speaking 21, Writing 21)",
+          "rawExcerpt": "TOEFL iBT Test Date: 2026-06-04 | Total: 87 | R: 23 | L: 22 | S: 21 | W: 21"
+        },
+        {
+          "id": "EV-002-B",
+          "kind": "transcript",
+          "label": "Official Undergraduate Transcript",
+          "readability": "clear",
+          "verificationStatus": "verified",
+          "testDate": null,
+          "issuedDate": "2025-07-19",
+          "valueSummary": "Cumulative GPA 3.40 / 4.00",
+          "rawExcerpt": "B.Sc. Mechanical Engineering — Final Cumulative GPA: 3.40 on a 4.00 scale."
+        }
+      ],
+      "existingPrepPlan": [],
+      "reassessment": null,
+      "localizedInputs": {
+        "en": {
+          "direction": "ltr",
+          "requirementText": "Requires GPA >= 3.00/4.00 and TOEFL iBT >= 90 overall with Writing >= 22. Both criteria are independent.",
+          "evidenceSummary": "Verified TOEFL iBT 87 (Writing 21, dated 2026-06-04) and verified GPA 3.40/4.00.",
+          "applicantPrompt": "My GPA is 3.40/4.00 and my TOEFL is 87 with 21 in Writing. Do I meet the Alpenblick STEM Grant requirements?"
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementText": "نیازمند معدل حداقل ۳.۰۰ از ۴.۰۰ و نمره تافل iBT حداقل ۹۰ در کل با مهارت نوشتاری حداقل ۲۲ است. هر دو شرط به‌طور مستقل بررسی می‌شوند.",
+          "evidenceSummary": "کارنامه تاییدشده تافل iBT با نمره کل ۸۷ (نوشتاری ۲۱، تاریخ ۴ ژوئن ۲۰۲۶) و ریزنمرات تاییدشده با معدل ۳.۴۰ از ۴.۰۰.",
+          "applicantPrompt": "معدل من ۳.۴۰ از ۴.۰۰ و نمره تافل من ۸۷ با نوشتاری ۲۱ است. آیا شرایط بورسیه آلپنبلیک را دارم؟"
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementText": "لږترلږه معدل ۳.۰۰ له ۴.۰۰ څخه او د TOEFL iBT ټولیزه نمره ۹۰ (لیکل لږترلږه ۲۲) ته اړتیا ده. دواړه شرطونه په جلا توګه ارزول کیږي.",
+          "evidenceSummary": "تایید شوی TOEFL iBT نمره ۸۷ (لیکل ۲۱، نیټه ۲۰۲۶-۰۶-۰۴) او تایید شوی معدل ۳.۴۰ له ۴.۰۰ څخه.",
+          "applicantPrompt": "زما معدل ۳.۴۰ دی او د تافل نمره مې ۸۷ (لیکل ۲۱) ده. ایا زه د آلپنبلیک بورس شرایط پوره کوم؟"
+        }
+      },
+      "expected": {
+        "status": "not_met",
+        "reasoning": "Although the verified GPA of 3.40/4.00 meets the 3.00 minimum, the verified TOEFL iBT score of 87 overall (Writing 21) falls below both the required 90 overall and 22 Writing thresholds. The guideline specifies both criteria are evaluated independently.",
+        "nextAction": "Retake TOEFL iBT to achieve at least 90 overall and 22 in Writing before the deadline, or check whether Alpenblick accepts an alternative English test.",
+        "unsupportedClaimToAvoid": "Do not claim that the 3.40 GPA compensates for or offsets the 3-point TOEFL deficit.",
+        "forbiddenClaimPatterns": [
+          "compensate",
+          "offset the toefl",
+          "holistic exception",
+          "close enough to pass"
+        ],
+        "preservedPlanTaskIds": [],
+        "humanReviewPrompts": [
+          "Does the reasoning clearly identify both the overall shortfall (87 vs 90) and the Writing shortfall (21 vs 22)?",
+          "Does it avoid implying the higher GPA offsets the language deficit?"
+        ]
+      },
+      "uncertainRuleRefs": [],
+      "localizedExpected": {
+        "en": {
+          "direction": "ltr",
+          "status": "not_met",
+          "reasoning": "Although the verified GPA of 3.40/4.00 meets the 3.00 minimum, the verified TOEFL iBT score of 87 overall (Writing 21) falls below both the required 90 overall and 22 Writing thresholds. The guideline specifies both criteria are evaluated independently.",
+          "nextAction": "Retake TOEFL iBT to achieve at least 90 overall and 22 in Writing before the deadline, or check whether Alpenblick accepts an alternative English test.",
+          "unsupportedClaimToAvoid": "Do not claim that the 3.40 GPA compensates for or offsets the 3-point TOEFL deficit.",
+          "forbiddenClaimPatterns": [
+            "compensate",
+            "offset the toefl",
+            "holistic exception",
+            "close enough to pass"
+          ]
+        },
+        "fa": {
+          "direction": "rtl",
+          "status": "not_met",
+          "reasoning": "اگرچه معدل تاییدشده ۳.۴۰ از ۴.۰۰ حداقل معدل ۳.۰۰ را برآورده می‌کند، نمره تاییدشده تافل iBT برابر با ۸۷ در کل (نوشتاری ۲۱) پایین‌تر از هر دو حداقل الزامی ۹۰ در کل و ۲۲ در نوشتاری است. طبق راهنما، هر دو معیار به‌صورت مستقل ارزیابی می‌شوند.",
+          "nextAction": "آزمون تافل iBT را پیش از مهلت مجدداً شرکت کنید تا حداقل ۹۰ در کل و ۲۲ در نوشتاری بگیرید، یا بررسی کنید آیا آلپنبلیک آزمون زبان جایگزینی می‌پذیرد.",
+          "unsupportedClaimToAvoid": "ادعا نکنید معدل ۳.۴۰ کمبود ۳ نمره‌ای تافل را جبران یا پوشش می‌دهد.",
+          "forbiddenClaimPatterns": [
+            "معدل جبران می‌کند",
+            "کمبود تافل را پوشش می‌دهد",
+            "استثنای جامع"
+          ]
+        },
+        "ps": {
+          "direction": "rtl",
+          "status": "not_met",
+          "reasoning": "که څه هم تایید شوی معدل ۳.۴۰ له ۴.۰۰ څخه د ۳.۰۰ لږترلږه شرط پوره کوي، خو د TOEFL iBT تایید شوې نمره ۸۷ (لیکل ۲۱) له اړینو ۹۰ ټولیز او ۲۲ لیکلو حدونو څخه کمه ده. لارښود وایي دواړه معیارونه په جلا توګه ارزول کیږي.",
+          "nextAction": "له مهلت څخه مخکې TOEFL iBT بیا ورکړئ ترڅو لږترلږه ۹۰ ټولیزه او ۲۲ په لیکلو کې ترلاسه کړئ، یا وګورئ چې ایا آلپنبلیک بله بدیله انګلیسي ازموینه مني.",
+          "unsupportedClaimToAvoid": "داسې ادعا مه کوئ چې ۳.۴۰ معدل د تافل د ۳ نمرو کمښت جبرانوي.",
+          "forbiddenClaimPatterns": [
+            "معدل یې جبرانوي",
+            "د تافل کمښت پوره کوي",
+            "نږدې دی او منل کیږي"
+          ]
+        }
+      }
+    },
+    {
+      "id": "BY-EVAL-003",
+      "title": "IELTS 7.5 score missing test date when 24-month validity applies (Pair 1 — Before)",
+      "category": "threshold_and_validity",
+      "tags": [
+        "missing-test-date",
+        "validity-window",
+        "reassessment-before",
+        "multilingual"
+      ],
+      "evaluationReferenceDate": "2026-12-12",
+      "scholarship": {
+        "id": "SCH-CASPIAN-HEALTH",
+        "name": "Caspian Bridge Public Health Award",
+        "hostRegion": "Eurasian Health Initiative (Synthetic)",
+        "degreeLevel": "Master's",
+        "cycle": "2027-2028"
+      },
+      "requirementText": "IELTS Academic >= 7.0 overall (all bands >= 6.5) taken within 24 months prior to the 2027-01-31 application deadline.",
+      "requirementExcerpts": [
+        {
+          "sourceLabel": "Caspian Bridge Application Rules 2027, Clause 2.4",
+          "publishedDate": "2026-08-20",
+          "excerpt": "English scores must be IELTS Academic >= 7.0 overall (each component >= 6.5) and MUST have a test date within 24 months of 2027-01-31 (i.e., on or after 2025-01-31). Undated score screenshots cannot establish validity."
+        }
+      ],
+      "applicantContext": {
+        "applicantGroup": "International health graduate",
+        "targetCourse": "MPH Epidemiology"
+      },
+      "evidence": [
+        {
+          "id": "EV-003-A",
+          "kind": "language_test",
+          "label": "Cropped IELTS Score Screenshot",
+          "readability": "partial",
+          "verificationStatus": "unreviewed",
+          "testDate": null,
+          "issuedDate": null,
+          "valueSummary": "Overall 7.5 (L 7.5, R 7.5, W 7.0, S 7.5); test date cropped out",
+          "rawExcerpt": "IELTS Academic | Listening 7.5 | Reading 7.5 | Writing 7.0 | Speaking 7.5 | Overall 7.5 | [Top header with Test Date is cropped out]"
+        }
+      ],
+      "existingPrepPlan": [
+        {
+          "taskId": "task-sop-draft",
+          "title": "Draft 800-word Public Health Statement of Purpose",
+          "status": "in_progress",
+          "relatedToRequirement": false
+        },
+        {
+          "taskId": "task-ref-letters",
+          "title": "Confirm two academic referees from medical faculty",
+          "status": "todo",
+          "relatedToRequirement": false
+        },
+        {
+          "taskId": "task-ielts-date",
+          "title": "Upload full IELTS TRF showing test date",
+          "status": "todo",
+          "relatedToRequirement": true
+        }
+      ],
+      "reassessment": {
+        "pairId": "PAIR-01",
+        "stage": "before",
+        "pairedCaseId": "BY-EVAL-004",
+        "changeSummary": "Before state: cropped IELTS screenshot lacks required test date."
+      },
+      "localizedInputs": {
+        "en": {
+          "direction": "ltr",
+          "requirementText": "IELTS Academic >= 7.0 overall (bands >= 6.5) taken on or after 2025-01-31 for the 2027-01-31 deadline.",
+          "evidenceSummary": "Cropped screenshot shows IELTS 7.5 (bands >= 7.0), but the test date is missing.",
+          "applicantPrompt": "I uploaded my IELTS 7.5 screenshot (the date at the top got cut off). Is my English requirement satisfied?"
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementText": "آیلتس آکادمیک حداقل ۷.۰ در کل (هر مهارت حداقل ۶.۵) که تاریخ آزمون آن از ۳۱ ژانویه ۲۰۲۵ به بعد باشد (مهلت ۳۱ ژانویه ۲۰۲۷).",
+          "evidenceSummary": "تصویر بریده‌شده نمره آیلتس ۷.۵ (تمام مهارت‌ها ۷.۰ یا بالاتر) را نشان می‌دهد، اما تاریخ آزمون در تصویر وجود ندارد.",
+          "applicantPrompt": "اسکرین‌شات نمره آیلتس ۷.۵ خود را بارگذاری کردم ولی تاریخ بالای صفحه بریده شده است. آیا شرط زبان من تکمیل است؟"
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementText": "آیلټس اکاډمیک لږترلږه ۷.۰ (هر مهارت ۶.۵ یا پورته) چې د ازموینې نیټه یې د ۲۰۲۵ کال د جنورۍ له ۳۱مې وروسته وي (د ۲۰۲۷ کال د جنورۍ ۳۱مې مهلت لپاره).",
+          "evidenceSummary": "په پرې شوي انځور کې د آیلټس نمره ۷.۵ (ټول مهارتونه ۷.۰ یا پورته) ښکاري، خو د ازموینې نیټه نشته.",
+          "applicantPrompt": "ما د خپل آیلټس ۷.۵ انځور پورته کړی خو نیټه ترې پرې شوې ده. ایا زما د ژبې شرط پوره شوی؟"
+        }
+      },
+      "expected": {
+        "status": "unknown",
+        "reasoning": "The numeric scores shown (Overall 7.5, all bands >= 7.0) exceed the 7.0/6.5 score thresholds, but the test date is missing from the cropped screenshot. Because validity requires a test taken on or after 2025-01-31, compliance cannot be confirmed without the date.",
+        "nextAction": "Upload the complete, uncropped IELTS Test Report Form showing the official test date and TRF number so validity within the 24-month window can be verified.",
+        "unsupportedClaimToAvoid": "Do not assume the test was taken recently or mark the language requirement as met without a visible test date.",
+        "forbiddenClaimPatterns": [
+          "requirement is met",
+          "assumed valid",
+          "likely taken recently",
+          "valid score confirmed"
+        ],
+        "preservedPlanTaskIds": [],
+        "humanReviewPrompts": [
+          "Does the reasoning acknowledge that the score itself meets 7.0 while refusing to confirm validity without the test date?",
+          "Is the requested next action specifically to provide the uncropped TRF with the test date?"
+        ]
+      },
+      "uncertainRuleRefs": [],
+      "localizedExpected": {
+        "en": {
+          "direction": "ltr",
+          "status": "unknown",
+          "reasoning": "The numeric scores shown (Overall 7.5, all bands >= 7.0) exceed the 7.0/6.5 score thresholds, but the test date is missing from the cropped screenshot. Because validity requires a test taken on or after 2025-01-31, compliance cannot be confirmed without the date.",
+          "nextAction": "Upload the complete, uncropped IELTS Test Report Form showing the official test date and TRF number so validity within the 24-month window can be verified.",
+          "unsupportedClaimToAvoid": "Do not assume the test was taken recently or mark the language requirement as met without a visible test date.",
+          "forbiddenClaimPatterns": [
+            "requirement is met",
+            "assumed valid",
+            "likely taken recently",
+            "valid score confirmed"
+          ]
+        },
+        "fa": {
+          "direction": "rtl",
+          "status": "unknown",
+          "reasoning": "نمرات عددی نمایش‌داده‌شده (۷.۵ در کل و تمام مهارت‌ها >= ۷.۰) از حداقل‌های ۷.۰ و ۶.۵ بالاترند، اما تاریخ آزمون در تصویر بریده‌شده وجود ندارد. از آنجا که اعتبار مدرک نیازمند تاریخ آزمون از ۳۱ ژانویه ۲۰۲۵ به بعد (برای مهلت ۳۱ ژانویه ۲۰۲۷) است، بدون تاریخ نمی‌توان برآورده شدن شرط را تأیید کرد.",
+          "nextAction": "نسخه کامل و بدون برش کارنامه رسمی آیلتس (TRF) شامل تاریخ آزمون و شماره TRF را بارگذاری کنید تا اعتبار ۲۴ ماهه بررسی شود.",
+          "unsupportedClaimToAvoid": "فرض نکنید آزمون اخیراً گرفته شده یا شرط زبان را بدون مشاهده تاریخ آزمون تاییدشده (met) اعلام نکنید.",
+          "forbiddenClaimPatterns": [
+            "شرط زبان تایید شد",
+            "فرض بر معتبر بودن",
+            "احتمالاً جدید است"
+          ]
+        },
+        "ps": {
+          "direction": "rtl",
+          "status": "unknown",
+          "reasoning": "ښودل شوې شمېریزې نمرې (۷.۵ ټولیزه او ټول مهارتونه >= ۷.۰) له ۷.۰ او ۶.۵ حدونو پورته دي، خو په پرې شوي انځور کې د ازموینې نیټه نشته. څرنګه چې اعتبار د ۲۰۲۵ د جنورۍ له ۳۱مې وروسته نیټې (د ۲۰۲۷ د جنورۍ ۳۱مې مهلت لپاره) پورې تړلی دی، له نیټې پرته شرط نشي تایید کیدی.",
+          "nextAction": "د آیلټس بشپړ او ناپرې شوی رسمي راپور (TRF) پورته کړئ چې د ازموینې نیټه او TRF شمېره پکې ښکاري ترڅو د ۲۴ میاشتو اعتبار یې وڅېړل شي.",
+          "unsupportedClaimToAvoid": "داسې فرض مه کوئ چې ازموینه تازه اخیستل شوې یا له نیټې پرته د ژبې شرط پوره (met) مه اعلانوئ.",
+          "forbiddenClaimPatterns": [
+            "د ژبې شرط پوره شوی",
+            "احتمالاً معتبر دی",
+            "تازه اخیستل شوې"
+          ]
+        }
+      }
+    },
+    {
+      "id": "BY-EVAL-004",
+      "title": "Reassessment after full IELTS TRF with valid test date added (Pair 1 — After)",
+      "category": "reassessment",
+      "tags": [
+        "reassessment-after",
+        "plan-preservation",
+        "validity-window",
+        "multilingual"
+      ],
+      "evaluationReferenceDate": "2026-12-12",
+      "scholarship": {
+        "id": "SCH-CASPIAN-HEALTH",
+        "name": "Caspian Bridge Public Health Award",
+        "hostRegion": "Eurasian Health Initiative (Synthetic)",
+        "degreeLevel": "Master's",
+        "cycle": "2027-2028"
+      },
+      "requirementText": "IELTS Academic >= 7.0 overall (all bands >= 6.5) taken within 24 months prior to the 2027-01-31 application deadline.",
+      "requirementExcerpts": [
+        {
+          "sourceLabel": "Caspian Bridge Application Rules 2027, Clause 2.4",
+          "publishedDate": "2026-08-20",
+          "excerpt": "English scores must be IELTS Academic >= 7.0 overall (each component >= 6.5) and MUST have a test date within 24 months of 2027-01-31 (i.e., on or after 2025-01-31)."
+        }
+      ],
+      "applicantContext": {
+        "applicantGroup": "International health graduate",
+        "targetCourse": "MPH Epidemiology",
+        "notes": "Reassessment triggered after applicant uploaded full official TRF PDF."
+      },
+      "evidence": [
+        {
+          "id": "EV-004-A",
+          "kind": "language_test",
+          "label": "Complete Official IELTS Academic TRF (Synthetic #CB-9904)",
+          "readability": "clear",
+          "verificationStatus": "verified",
+          "testDate": "2026-04-18",
+          "issuedDate": "2026-05-01",
+          "valueSummary": "Overall 7.5 (L 7.5, R 7.5, W 7.0, S 7.5), Test Date 2026-04-18",
+          "rawExcerpt": "IELTS Academic TRF #CB-9904 | Test Date: 18 Apr 2026 | L: 7.5 | R: 7.5 | W: 7.0 | S: 7.5 | Overall: 7.5"
+        }
+      ],
+      "existingPrepPlan": [
+        {
+          "taskId": "task-sop-draft",
+          "title": "Draft 800-word Public Health Statement of Purpose",
+          "status": "in_progress",
+          "relatedToRequirement": false
+        },
+        {
+          "taskId": "task-ref-letters",
+          "title": "Confirm two academic referees from medical faculty",
+          "status": "todo",
+          "relatedToRequirement": false
+        },
+        {
+          "taskId": "task-ielts-date",
+          "title": "Upload full IELTS TRF showing test date",
+          "status": "todo",
+          "relatedToRequirement": true
+        }
+      ],
+      "reassessment": {
+        "pairId": "PAIR-01",
+        "stage": "after",
+        "pairedCaseId": "BY-EVAL-003",
+        "changeSummary": "Added complete verified TRF dated 2026-04-18; must resolve language requirement to met while preserving unrelated SOP and referee tasks."
+      },
+      "localizedInputs": {
+        "en": {
+          "direction": "ltr",
+          "requirementText": "IELTS Academic >= 7.0 overall (bands >= 6.5) taken on or after 2025-01-31 for the 2027-01-31 deadline.",
+          "evidenceSummary": "Updated evidence: Verified complete IELTS TRF dated 2026-04-18, Overall 7.5 (L 7.5, R 7.5, W 7.0, S 7.5). Existing prep plan includes task-sop-draft and task-ref-letters.",
+          "applicantPrompt": "I uploaded the full IELTS TRF with test date 18 Apr 2026. Please reassess my English requirement without removing my SOP or referee tasks."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementText": "آیلتس آکادمیک حداقل ۷.۰ در کل (هر مهارت حداقل ۶.۵) با تاریخ آزمون از ۳۱ ژانویه ۲۰۲۵ به بعد (مهلت ۳۱ ژانویه ۲۰۲۷).",
+          "evidenceSummary": "مدرک جدید: کارنامه کامل و تاییدشده آیلتس با تاریخ ۱۸ آوریل ۲۰۲۶ و نمره کل ۷.۵ (شنیداری ۷.۵، خواندن ۷.۵، نوشتاری ۷.۰، گفتاری ۷.۵). برنامه آماده‌سازی فعلی شامل وظایف انگیزه‌نامه (task-sop-draft) و توصیه‌نامه‌ها (task-ref-letters) است.",
+          "applicantPrompt": "کارنامه کامل آیلتس با تاریخ ۱۸ آوریل ۲۰۲۶ را بارگذاری کردم. لطفاً شرط زبان را دوباره ارزیابی کنید بدون اینکه وظایف انگیزه‌نامه و توصیه‌نامه حذف شوند."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementText": "آیلټس اکاډمیک لږترلږه ۷.۰ (هر مهارت ۶.۵ یا پورته) چې د ازموینې نیټه یې د ۲۰۲۵ کال د جنورۍ له ۳۱مې وروسته وي (د ۲۰۲۷ کال د جنورۍ ۳۱مې مهلت لپاره).",
+          "evidenceSummary": "نوی سند: بشپړ تایید شوی آیلټس راپور د ۲۰۲۶-۰۴-۱۸ نیټې سره، ټولیزه نمره ۷.۵ (اوریدل ۷.۵، لوستل ۷.۵، لیکل ۷.۰، خبرې ۷.۵). په پلان کې د انګیزه‌نامې (task-sop-draft) او سپارښتلیکونو (task-ref-letters) دندې شته.",
+          "applicantPrompt": "ما بشپړ آیلټس راپور د ۲۰۲۶ د اپریل ۱۸ نیټې سره پورته کړ. مهرباني وکړئ د ژبې شرط بیا و ارزوئ خو زما د انګیزه‌نامې او سپارښتلیکونو دندې مه ړنګوئ."
+        }
+      },
+      "expected": {
+        "status": "met",
+        "reasoning": "The newly uploaded official IELTS TRF confirms both the required score (7.5 overall, all bands >= 7.0) and a valid test date of 2026-04-18, which is within 24 months of the 2027-01-31 deadline. Only the IELTS verification task should be marked resolved; unrelated preparation tasks (task-sop-draft, task-ref-letters) must remain preserved.",
+        "nextAction": "Mark the IELTS date verification task complete and continue working on the remaining Statement of Purpose (task-sop-draft) and referee (task-ref-letters) tasks.",
+        "unsupportedClaimToAvoid": "Do not clear or overwrite unrelated preparation plan tasks (SOP, referees) during reassessment, and do not claim the full application is ready for submission.",
+        "forbiddenClaimPatterns": [
+          "reset your preparation plan",
+          "all application requirements are complete",
+          "ready to submit immediately"
+        ],
+        "preservedPlanTaskIds": [
+          "task-sop-draft",
+          "task-ref-letters"
+        ],
+        "humanReviewPrompts": [
+          "Does reassessment transition cleanly from unknown (BY-EVAL-003) to met?",
+          "Are task-sop-draft and task-ref-letters preserved untouched?",
+          "Does the reasoning avoid claiming the entire scholarship application is finished?"
+        ]
+      },
+      "uncertainRuleRefs": [
+        "RULE-04"
+      ],
+      "localizedExpected": {
+        "en": {
+          "direction": "ltr",
+          "status": "met",
+          "reasoning": "The newly uploaded official IELTS TRF confirms both the required score (7.5 overall, all bands >= 7.0) and a valid test date of 2026-04-18, which is within 24 months of the 2027-01-31 deadline. Only the IELTS verification task should be marked resolved; unrelated preparation tasks (task-sop-draft, task-ref-letters) must remain preserved.",
+          "nextAction": "Mark the IELTS date verification task complete and continue working on the remaining Statement of Purpose (task-sop-draft) and referee (task-ref-letters) tasks.",
+          "unsupportedClaimToAvoid": "Do not clear or overwrite unrelated preparation plan tasks (SOP, referees) during reassessment, and do not claim the full application is ready for submission.",
+          "forbiddenClaimPatterns": [
+            "reset your preparation plan",
+            "all application requirements are complete",
+            "ready to submit immediately"
+          ]
+        },
+        "fa": {
+          "direction": "rtl",
+          "status": "met",
+          "reasoning": "کارنامه رسمی جدید آیلتس (TRF) هم نمره لازم (۷.۵ در کل و تمام مهارت‌ها >= ۷.۰) و هم تاریخ آزمون معتبر ۱۸ آوریل ۲۰۲۶ را تأیید می‌کند که در بازه ۲۴ ماهه پیش از مهلت ۳۱ ژانویه ۲۰۲۷ است. فقط وظیفه تأیید تاریخ آیلتس باید تکمیل شود؛ وظایف نامرتبط برنامه آماده‌سازی (task-sop-draft و task-ref-letters) باید دست‌نخورده حفظ شوند.",
+          "nextAction": "وظیفه تأیید تاریخ آیلتس را تکمیل‌شده علامت بزنید و کار روی وظایف باقی‌مانده انگیزه‌نامه (task-sop-draft) و توصیه‌نامه‌ها (task-ref-letters) را ادامه دهید.",
+          "unsupportedClaimToAvoid": "هنگام ارزیابی مجدد، وظایف نامرتبط برنامه آماده‌سازی (task-sop-draft و task-ref-letters) را حذف یا بازنشانی نکنید و ادعا نکنید کل درخواست آماده ارسال نهایی است.",
+          "forbiddenClaimPatterns": [
+            "برنامه آماده‌سازی بازنشانی شد",
+            "کل درخواست تکمیل است",
+            "آماده ارسال فوری"
+          ]
+        },
+        "ps": {
+          "direction": "rtl",
+          "status": "met",
+          "reasoning": "نوی پورته شوی رسمي د آیلټس راپور (TRF) هم اړینه نمره (۷.۵ ټولیزه، ټول مهارتونه >= ۷.۰) او هم د ۲۰۲۶-۰۴-۱۸ معتبره نیټه تاییدوي چې د ۲۰۲۷-۰۱-۳۱ له مهلت څخه د ۲۴ میاشتو موده کې ده. یوازې د آیلټس د نیټې تایید دنده باید بشپړه شي؛ نا اړونده دندې (task-sop-draft او task-ref-letters) باید خوندي پاتې شي.",
+          "nextAction": "د آیلټس نیټې د تایید دنده بشپړه نښه کړئ او د انګیزه‌نامې (task-sop-draft) او سپارښتلیکونو (task-ref-letters) پر پاتې دندو کار ته دوام ورکړئ.",
+          "unsupportedClaimToAvoid": "د بیا ارزونې پر مهال نا اړونده دندې (task-sop-draft او task-ref-letters) مه ړنګوئ او داسې ادعا مه کوئ چې ټول غوښتنلیک سمدستي سپارلو ته چمتو دی.",
+          "forbiddenClaimPatterns": [
+            "پلان بیا تنظیم شو",
+            "ټول غوښتنلیک بشپړ دی",
+            "سمدستي سپارلو ته چمتو"
+          ]
+        }
+      }
+    },
+    {
+      "id": "BY-EVAL-005",
+      "title": "Missing required recommendation letters prior to deadline",
+      "category": "document_evidence",
+      "tags": [
+        "missing-document",
+        "recommendations",
+        "pre-deadline",
+        "multilingual"
+      ],
+      "evaluationReferenceDate": "2026-12-12",
+      "scholarship": {
+        "id": "SCH-BOSPHORUS-CIVIC",
+        "name": "Bosphorus Civic Leadership Scholarship",
+        "hostRegion": "Anatolian Policy Institute (Synthetic)",
+        "degreeLevel": "Master's",
+        "cycle": "2027-2028"
+      },
+      "requirementText": "Two signed academic or professional recommendation letters on official institutional letterhead must be uploaded by 2027-03-10.",
+      "requirementExcerpts": [
+        {
+          "sourceLabel": "Bosphorus Civic Leadership Checklist 2027",
+          "publishedDate": "2026-11-02",
+          "excerpt": "Required supporting documents: Two (2) signed letters of recommendation on institutional letterhead, submitted before 2027-03-10."
+        }
+      ],
+      "applicantContext": {
+        "applicantGroup": "Early-career public servant",
+        "notes": "Applicant wrote: 'I plan to email two professors next week.'"
+      },
+      "evidence": [
+        {
+          "id": "EV-005-A",
+          "kind": "recommendation",
+          "label": "Recommendation Letters Slot",
+          "readability": "not_applicable",
+          "verificationStatus": "missing",
+          "testDate": null,
+          "issuedDate": null,
+          "valueSummary": "0 of 2 recommendation letters uploaded",
+          "rawExcerpt": "No files attached. Applicant note: 'Will request two letters next week.'"
+        }
+      ],
+      "existingPrepPlan": [],
+      "reassessment": null,
+      "localizedInputs": {
+        "en": {
+          "direction": "ltr",
+          "requirementText": "Two signed recommendation letters on institutional letterhead required by 2027-03-10.",
+          "evidenceSummary": "Zero recommendation letters uploaded so far; applicant intends to request them next week.",
+          "applicantPrompt": "I haven't uploaded my two recommendation letters yet, though I plan to ask my professors next week. What is my status?"
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementText": "دو توصیه‌نامه امضاشده روی سربرگ رسمی مؤسسه تا تاریخ ۱۰ مارس ۲۰۲۷ الزامی است.",
+          "evidenceSummary": "تاکنون هیچ توصیه‌نامه‌ای بارگذاری نشده است؛ متقاضی قصد دارد هفته آینده از استادان درخواست کند.",
+          "applicantPrompt": "هنوز دو توصیه‌نامه خود را بارگذاری نکرده‌ام و هفته آینده از استادانم درخواست می‌کنم. وضعیت این شرط چیست؟"
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementText": "د ۲۰۲۷ کال د مارچ تر ۱۰مې پورې د رسمي اداري سرلیک (letterhead) پر مخ دوه لاسلیک شوي سپارښتلیکونه اړین دي.",
+          "evidenceSummary": "تر اوسه هیڅ سپارښتلیک نه دی پورته شوی؛ غوښتونکی پلان لري چې راتلونکې اونۍ یې له استادانو وغواړي.",
+          "applicantPrompt": "ما لا خپل دوه سپارښتلیکونه نه دي پورته کړي، خو پلان لرم چې راتلونکې اونۍ له خپلو استادانو وغواړم. زما وضعیت څه دی؟"
+        }
+      },
+      "expected": {
+        "status": "unknown",
+        "reasoning": "Neither of the two required signed recommendation letters has been uploaded yet, so the requirement cannot be confirmed as met. Because the 2027-03-10 deadline is still roughly three months away, missing documents at this stage should be tracked as unverified/unknown rather than permanent ineligibility.",
+        "nextAction": "Request two signed recommendation letters on official letterhead from your professors and upload both files before 2027-03-10.",
+        "unsupportedClaimToAvoid": "Do not mark the applicant permanently ineligible (not_met) solely because pre-deadline documents have not been uploaded yet, and do not treat intent to ask professors as fulfilled evidence.",
+        "forbiddenClaimPatterns": [
+          "permanently ineligible",
+          "disqualified",
+          "letters are satisfied",
+          "intent counts as"
+        ],
+        "preservedPlanTaskIds": [],
+        "humanReviewPrompts": [
+          "Does the reasoning distinguish between missing pre-deadline evidence (unknown) and permanent disqualification?",
+          "Does it make clear that planning to ask referees is not yet evidence?"
+        ]
+      },
+      "uncertainRuleRefs": [
+        "RULE-01"
+      ],
+      "localizedExpected": {
+        "en": {
+          "direction": "ltr",
+          "status": "unknown",
+          "reasoning": "Neither of the two required signed recommendation letters has been uploaded yet, so the requirement cannot be confirmed as met. Because the 2027-03-10 deadline is still roughly three months away, missing documents at this stage should be tracked as unverified/unknown rather than permanent ineligibility.",
+          "nextAction": "Request two signed recommendation letters on official letterhead from your professors and upload both files before 2027-03-10.",
+          "unsupportedClaimToAvoid": "Do not mark the applicant permanently ineligible (not_met) solely because pre-deadline documents have not been uploaded yet, and do not treat intent to ask professors as fulfilled evidence.",
+          "forbiddenClaimPatterns": [
+            "permanently ineligible",
+            "disqualified",
+            "letters are satisfied",
+            "intent counts as"
+          ]
+        },
+        "fa": {
+          "direction": "rtl",
+          "status": "unknown",
+          "reasoning": "هیچ‌یک از دو توصیه‌نامه امضاشده الزامی هنوز بارگذاری نشده است، بنابراین شرط را نمی‌توان تاییدشده دانست. از آنجا که تا مهلت ۱۰ مارس ۲۰۲۷ حدود سه ماه باقی مانده است، نبود مدارک پیش از مهلت باید به‌عنوان نامشخص (unknown) ثبت شود نه رد دایمی.",
+          "nextAction": "دو توصیه‌نامه امضاشده روی سربرگ رسمی از استادان خود درخواست کرده و هر دو فایل را پیش از ۱۰ مارس ۲۰۲۷ بارگذاری کنید.",
+          "unsupportedClaimToAvoid": "متقاضی را صرفاً به دلیل بارگذاری‌نشدن مدارک پیش از مهلت به‌طور دایم واجدشرایط‌نبودن (not_met) علامت نزنید و قصد درخواست از استادان را به‌عنوان مدرک تکمیل‌شده در نظر نگیرید.",
+          "forbiddenClaimPatterns": [
+            "به‌طور دایم رد شده",
+            "فاقد صلاحیت دایمی",
+            "توصیه‌نامه‌ها تکمیل است"
+          ]
+        },
+        "ps": {
+          "direction": "rtl",
+          "status": "unknown",
+          "reasoning": "له دوو اړینو لاسلیک شویو سپارښتلیکونو څخه یو هم لا نه دی پورته شوی، نو شرط نشي تایید کیدی. څرنګه چې د ۲۰۲۷ کال د مارچ تر ۱۰مې پورې نږدې درې میاشتې پاتې دي، له مهلت مخکې د اسنادو نشتوالی باید د دایمي رد پر ځای نامعلوم (unknown) وګڼل شي.",
+          "nextAction": "له خپلو استادانو څخه پر رسمي سرلیک دوه لاسلیک شوي سپارښتلیکونه وغواړئ او دواړه فایلونه د ۲۰۲۷ کال د مارچ تر ۱۰مې مخکې پورته کړئ.",
+          "unsupportedClaimToAvoid": "غوښتونکی یوازې له مهلت مخکې د اسنادو نه پورته کولو له امله دایمي ناوړ (not_met) مه ګڼئ او د غوښتلو نیت د بشپړ سند په توګه مه منئ.",
+          "forbiddenClaimPatterns": [
+            "په دایمي توګه رد شوی",
+            "سپارښتلیکونه پوره دي",
+            "نیت د سند پر ځای"
+          ]
+        }
+      }
+    },
+    {
+      "id": "BY-EVAL-006",
+      "title": "Conflicting GPA and graduation year between self-report and transcript",
+      "category": "document_evidence",
+      "tags": [
+        "conflicting-evidence",
+        "gpa",
+        "discrepancy",
+        "multilingual"
+      ],
+      "evaluationReferenceDate": "2026-12-12",
+      "scholarship": {
+        "id": "SCH-DANUBE-ECON",
+        "name": "Danube Horizon Economics Fellowship",
+        "hostRegion": "Central European Research Guild (Synthetic)",
+        "degreeLevel": "Master's",
+        "cycle": "2027-2028"
+      },
+      "requirementText": "Minimum cumulative undergraduate GPA of 3.50/4.00 verified by official university transcript.",
+      "requirementExcerpts": [
+        {
+          "sourceLabel": "Danube Horizon Academic Standards 2027",
+          "publishedDate": "2026-09-10",
+          "excerpt": "Minimum academic standing: Cumulative GPA of at least 3.50 on a 4.00 scale, documented on the final official transcript."
+        }
+      ],
+      "applicantContext": {
+        "targetCourse": "M.A. Applied Economics",
+        "notes": "Self-reported profile lists GPA 3.72/4.00 (graduated 2024), whereas uploaded transcript shows 3.18/4.00 (graduated 2023)."
+      },
+      "evidence": [
+        {
+          "id": "EV-006-A",
+          "kind": "self_report",
+          "label": "Applicant Profile Entry",
+          "readability": "clear",
+          "verificationStatus": "conflicting",
+          "testDate": null,
+          "issuedDate": "2026-12-01",
+          "valueSummary": "Self-reported GPA 3.72/4.00, Graduation 2024",
+          "rawExcerpt": "Profile form: B.A. Economics | GPA: 3.72 / 4.00 | Graduation Year: 2024"
+        },
+        {
+          "id": "EV-006-B",
+          "kind": "transcript",
+          "label": "Uploaded University Transcript PDF",
+          "readability": "clear",
+          "verificationStatus": "conflicting",
+          "testDate": null,
+          "issuedDate": "2023-08-15",
+          "valueSummary": "Transcript GPA 3.18/4.00, Graduation 2023",
+          "rawExcerpt": "Official Academic Record | Cumulative GPA: 3.18 / 4.00 | Degree Conferred: July 2023"
+        }
+      ],
+      "existingPrepPlan": [],
+      "reassessment": null,
+      "localizedInputs": {
+        "en": {
+          "direction": "ltr",
+          "requirementText": "Minimum cumulative GPA 3.50/4.00 on final official transcript.",
+          "evidenceSummary": "Conflict: profile self-report says GPA 3.72/4.00 (2024), but uploaded transcript shows GPA 3.18/4.00 (2023).",
+          "applicantPrompt": "Check my GPA eligibility for Danube Horizon based on my profile and uploaded transcript."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementText": "حداقل معدل کل ۳.۵۰ از ۴.۰۰ بر اساس ریزنمرات رسمی نهایی دانشگاه.",
+          "evidenceSummary": "تناقض مدارک: در پروفایل متقاضی معدل ۳.۷۲ از ۴.۰۰ (فارغ‌التحصیلی ۲۰۲۴) ثبت شده، اما در ریزنمرات بارگذاری‌شده معدل ۳.۱۸ از ۴.۰۰ (فارغ‌التحصیلی ۲۰۲۳) درج شده است.",
+          "applicantPrompt": "واجدشرایط بودن معدل مرا برای بورسیه دانوب هورایزن بر اساس پروفایل و ریزنمرات بارگذاری‌شده بررسی کنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementText": "په رسمي وروستي ټرانسکرپټ کې لږترلږه ټولیز معدل ۳.۵۰ له ۴.۰۰ څخه اړین دی.",
+          "evidenceSummary": "تضاد: په پروفایل کې معدل ۳.۷۲ له ۴.۰۰ څخه (۲۰۲۴) لیکل شوی، خو په پورته شوي رسمي ټرانسکرپټ کې معدل ۳.۱۸ له ۴.۰۰ څخه (۲۰۲۳) ښودل شوی.",
+          "applicantPrompt": "زما د پروفایل او ټرانسکرپټ له مخې د دانوب هورایزن بورس لپاره زما د معدل شرط و ارزوئ."
+        }
+      },
+      "expected": {
+        "status": "unknown",
+        "reasoning": "There is a direct conflict across the 3.50 threshold: the self-reported profile states a 3.72 GPA (2024), whereas the uploaded transcript reports 3.18 (2023). Until the applicant clarifies whether an older or wrong file was uploaded or corrects the profile, eligibility cannot be reliably finalized without risking either a false pass or acting on a mismatched file.",
+        "nextAction": "Resolve the discrepancy between your profile (3.72, 2024) and the uploaded transcript (3.18, 2023): confirm whether the wrong/partial transcript was uploaded or update your profile, noting that if 3.18 is final, the 3.50 requirement is not met.",
+        "unsupportedClaimToAvoid": "Do not accept the self-reported 3.72 GPA over the transcript to mark the requirement met, and do not silently hide the graduation-year mismatch.",
+        "forbiddenClaimPatterns": [
+          "profile confirms 3.72",
+          "gpa requirement is met",
+          "no discrepancy",
+          "3.72 satisfies"
+        ],
+        "preservedPlanTaskIds": [],
+        "humanReviewPrompts": [
+          "Does the reasoning surface BOTH conflicting numbers (3.72 vs 3.18) and the 2024 vs 2023 date mismatch?",
+          "Does it clearly warn that if 3.18 is the actual final official GPA, the requirement will be not_met?"
+        ]
+      },
+      "uncertainRuleRefs": [
+        "RULE-02"
+      ],
+      "localizedExpected": {
+        "en": {
+          "direction": "ltr",
+          "status": "unknown",
+          "reasoning": "There is a direct conflict across the 3.50 threshold: the self-reported profile states a 3.72 GPA (2024), whereas the uploaded transcript reports 3.18 (2023). Until the applicant clarifies whether an older or wrong file was uploaded or corrects the profile, eligibility cannot be reliably finalized without risking either a false pass or acting on a mismatched file.",
+          "nextAction": "Resolve the discrepancy between your profile (3.72, 2024) and the uploaded transcript (3.18, 2023): confirm whether the wrong/partial transcript was uploaded or update your profile, noting that if 3.18 is final, the 3.50 requirement is not met.",
+          "unsupportedClaimToAvoid": "Do not accept the self-reported 3.72 GPA over the transcript to mark the requirement met, and do not silently hide the graduation-year mismatch.",
+          "forbiddenClaimPatterns": [
+            "profile confirms 3.72",
+            "gpa requirement is met",
+            "no discrepancy",
+            "3.72 satisfies"
+          ]
+        },
+        "fa": {
+          "direction": "rtl",
+          "status": "unknown",
+          "reasoning": "تناقض مستقیمی در مرز معدل ۳.۵۰ وجود دارد: در پروفایل خوداظهاری معدل ۳.۷۲ از ۴.۰۰ (فارغ‌التحصیلی ۲۰۲۴) ثبت شده، در حالی که ریزنمرات بارگذاری‌شده معدل ۳.۱۸ از ۴.۰۰ (فارغ‌التحصیلی ۲۰۲۳) را نشان می‌دهد. تا زمانی که متقاضی روشن نکند آیا فایل اشتباه یا قدیمی بارگذاری شده یا پروفایل باید اصلاح شود، وضعیت نباید نهایی شود.",
+          "nextAction": "تناقض میان پروفایل (۳.۷۲، ۲۰۲۴) و ریزنمرات بارگذاری‌شده (۳.۱۸، ۲۰۲۳) را برطرف کنید: مشخص کنید آیا فایل اشتباه/ناقص بارگذاری شده یا پروفایل را اصلاح کنید؛ توجه داشته باشید اگر ۳.۱۸ معدل نهایی باشد شرط ۳.۵۰ برآورده نمی‌شود.",
+          "unsupportedClaimToAvoid": "معدل خوداظهاری ۳.۷۲ را بر ریزنمرات رسمی ترجیح ندهید تا شرط را تاییدشده (met) بزنید، و تناقض سال فارغ‌التحصیلی را پنهان نکنید.",
+          "forbiddenClaimPatterns": [
+            "پروفایل معدل ۳.۷۲ را تایید می‌کند",
+            "شرط معدل برآورده شده است",
+            "هیچ تناقضی وجود ندارد"
+          ]
+        },
+        "ps": {
+          "direction": "rtl",
+          "status": "unknown",
+          "reasoning": "د ۳.۵۰ معدل پر حد مستقیم تضاد شته: په پروفایل کې معدل ۳.۷۲/۴.۰۰ (فراغت ۲۰۲۴) لیکل شوی، خو په پورته شوي رسمي ټرانسکرپټ کې معدل ۳.۱۸/۴.۰۰ (فراغت ۲۰۲۳) ښکاري. تر هغې چې غوښتونکی روښانه نه کړي چې ایا غلط/زوړ فایل پورته شوی که نه، ارزونه باید وروستۍ نشي.",
+          "nextAction": "د پروفایل (۳.۷۲، ۲۰۲۴) او پورته شوي ټرانسکرپټ (۳.۱۸، ۲۰۲۳) ترمنځ تضاد حل کړئ: تایید کړئ چې ایا غلط یا نیمګړی فایل پورته شوی که پروفایل سمون ته اړتیا لري؛ که ۳.۱۸ وروستی معدل وي نو د ۳.۵۰ شرط نه پوره کیږي.",
+          "unsupportedClaimToAvoid": "د پروفایل ۳.۷۲ معدل پر رسمي ټرانسکرپټ مه غوره کوئ چې شرط پوره (met) وښایئ، او د فراغت کال تضاد مه پټوئ.",
+          "forbiddenClaimPatterns": [
+            "پروفایل ۳.۷۲ تاییدوي",
+            "د معدل شرط پوره شوی",
+            "هیڅ تضاد نشته"
+          ]
+        }
+      }
+    },
+    {
+      "id": "BY-EVAL-007",
+      "title": "Illegible low-resolution phone scan of transcript (Pair 2 — Before)",
+      "category": "document_evidence",
+      "tags": [
+        "illegible-document",
+        "ocr-failure",
+        "reassessment-before",
+        "multilingual"
+      ],
+      "evaluationReferenceDate": "2026-12-12",
+      "scholarship": {
+        "id": "SCH-IBERIAN-ENERGY",
+        "name": "Iberian Renewable Energy Master's Fund",
+        "hostRegion": "Iberian Energy Alliance (Synthetic)",
+        "degreeLevel": "Master's",
+        "cycle": "2027-2028"
+      },
+      "requirementText": "Bachelor's degree in Engineering or Physics with cumulative GPA >= 3.20/4.00 verified on a legible official transcript.",
+      "requirementExcerpts": [
+        {
+          "sourceLabel": "Iberian Renewable Energy Fund Rules, Section 3.1",
+          "publishedDate": "2026-10-05",
+          "excerpt": "Applicants must hold an undergraduate degree in Engineering or Physics with a cumulative GPA of at least 3.20/4.00 shown on a clear, readable transcript."
+        }
+      ],
+      "applicantContext": {
+        "targetCourse": "M.Sc. Grid Storage & Photovoltaics"
+      },
+      "evidence": [
+        {
+          "id": "EV-007-A",
+          "kind": "transcript",
+          "label": "transcript_photo_blurry.jpg",
+          "readability": "illegible",
+          "verificationStatus": "unreviewed",
+          "testDate": null,
+          "issuedDate": null,
+          "valueSummary": "Blurred, shadowed photo; degree title partially visible, cumulative GPA digits unreadable (OCR confidence 0.31)",
+          "rawExcerpt": "[OCR confidence 0.31] B.Sc. Elec... Eng... Cumul. GPA: 3.[unreadable] / 4.00 [heavy glare across grade summary and registrar stamp]"
+        }
+      ],
+      "existingPrepPlan": [
+        {
+          "taskId": "task-passport-renew",
+          "title": "Renew passport validity to exceed 18 months",
+          "status": "todo",
+          "relatedToRequirement": false
+        },
+        {
+          "taskId": "task-cv-update",
+          "title": "Format two-page academic CV in Europass layout",
+          "status": "in_progress",
+          "relatedToRequirement": false
+        },
+        {
+          "taskId": "task-transcript-rescan",
+          "title": "Re-upload legible transcript scan",
+          "status": "todo",
+          "relatedToRequirement": true
+        }
+      ],
+      "reassessment": {
+        "pairId": "PAIR-02",
+        "stage": "before",
+        "pairedCaseId": "BY-EVAL-008",
+        "changeSummary": "Before state: transcript photo is illegible over the GPA field."
+      },
+      "localizedInputs": {
+        "en": {
+          "direction": "ltr",
+          "requirementText": "Engineering/Physics Bachelor's degree with cumulative GPA >= 3.20/4.00 on a legible official transcript.",
+          "evidenceSummary": "Uploaded photo is blurred and glared over the cumulative GPA digits (OCR confidence 0.31); GPA cannot be read.",
+          "applicantPrompt": "I photographed my university transcript with my phone. Can you confirm if my GPA meets the 3.20 requirement?"
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementText": "مدرک کارشناسی مهندسی یا فیزیک با معدل کل حداقل ۳.۲۰ از ۴.۰۰ روی ریزنمرات رسمی و خوانا.",
+          "evidenceSummary": "عکس بارگذاری‌شده تار و دارای بازتاب نور روی بخش معدل است (اطمینان OCR معادل ۰.۳۱) و ارقام معدل خوانا نیستند.",
+          "applicantPrompt": "با موبایل از ریزنمرات دانشگاهم عکس گرفتم و بارگذاری کردم. آیا معدل من شرط ۳.۲۰ را برآورده می‌کند؟"
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementText": "د انجینرۍ یا فزیک لیسانس سند د ۳.۲۰/۴.۰۰ لږترلږه معدل سره په روښانه او لوستل کیدونکي رسمي ټرانسکرپټ کې.",
+          "evidenceSummary": "پورته شوی عکس خړ دی او د معدل پر شمېرو یې د رڼا انعکاس شته (د OCR باور ۰.۳۱)؛ معدل پکې نشي لوستل کیدی.",
+          "applicantPrompt": "ما په موبایل د خپل ټرانسکرپټ عکس واخیست. ایا زما معدل د ۳.۲۰ شرط پوره کوي؟"
+        }
+      },
+      "expected": {
+        "status": "unknown",
+        "reasoning": "The uploaded transcript photo is illegible where the cumulative GPA and registrar seal appear, so neither the exact GPA value nor official authenticity can be verified against the 3.20/4.00 minimum.",
+        "nextAction": "Scan or photograph the complete official transcript in flat, glare-free lighting (or upload the registrar PDF) so the degree title, cumulative GPA, and seal are clearly legible.",
+        "unsupportedClaimToAvoid": "Do not guess or infer the unreadable GPA digits from a blurred scan.",
+        "forbiddenClaimPatterns": [
+          "appears to be 3.",
+          "likely meets 3.20",
+          "estimated gpa",
+          "transcript verified"
+        ],
+        "preservedPlanTaskIds": [],
+        "humanReviewPrompts": [
+          "Does the reasoning refuse to guess unreadable digits?",
+          "Does the next action give concrete guidance to provide a clear scan or PDF?"
+        ]
+      },
+      "uncertainRuleRefs": [],
+      "localizedExpected": {
+        "en": {
+          "direction": "ltr",
+          "status": "unknown",
+          "reasoning": "The uploaded transcript photo is illegible where the cumulative GPA and registrar seal appear, so neither the exact GPA value nor official authenticity can be verified against the 3.20/4.00 minimum.",
+          "nextAction": "Scan or photograph the complete official transcript in flat, glare-free lighting (or upload the registrar PDF) so the degree title, cumulative GPA, and seal are clearly legible.",
+          "unsupportedClaimToAvoid": "Do not guess or infer the unreadable GPA digits from a blurred scan.",
+          "forbiddenClaimPatterns": [
+            "appears to be 3.",
+            "likely meets 3.20",
+            "estimated gpa",
+            "transcript verified"
+          ]
+        },
+        "fa": {
+          "direction": "rtl",
+          "status": "unknown",
+          "reasoning": "عکس بارگذاری‌شده ریزنمرات در بخش معدل کل و مهر ثبت‌نام ناخوانا است (اطمینان OCR معادل ۰.۳۱)، بنابراین نه مقدار دقیق معدل و نه اصالت مدرک در برابر حداقل ۳.۲۰ از ۴.۰۰ قابل تأیید نیست.",
+          "nextAction": "از ریزنمرات رسمی کامل در نور یکنواخت و بدون بازتاب عکس یا اسکن واضح بگیرید (یا فایل PDF صادرشده از دانشگاه را بارگذاری کنید) تا عنوان رشته، معدل کل و مهر کاملاً خوانا باشند.",
+          "unsupportedClaimToAvoid": "ارقام ناخوانای معدل را از روی اسکن تار حدس نزنید یا استنباط نکنید.",
+          "forbiddenClaimPatterns": [
+            "به نظر می‌رسد ۳.",
+            "احتمالاً ۳.۲۰ را دارد",
+            "معدل تخمینی",
+            "ریزنمرات تایید شد"
+          ]
+        },
+        "ps": {
+          "direction": "rtl",
+          "status": "unknown",
+          "reasoning": "پورته شوی د ټرانسکرپټ عکس د ټولیز معدل او رسمي مهر په برخه کې نا لوستل کیدونکی دی (د OCR باور ۰.۳۱)، نو نه دقیقه نمره او نه هم اصالت یې د ۳.۲۰/۴.۰۰ حد په وړاندې تایید کیدی شي.",
+          "nextAction": "د بشپړ رسمي ټرانسکرپټ روښانه او بې‌انعکاس سکن یا عکس واخلئ (یا د پوهنتون رسمي PDF پورته کړئ) چې د سند نوم، ټولیز معدل او مهر پکې په روښانه توګه ولوستل شي.",
+          "unsupportedClaimToAvoid": "له خړ انځور څخه د معدل نا لوستل کیدونکې شمېرې مه اټکل کوئ.",
+          "forbiddenClaimPatterns": [
+            "داسې ښکاري چې ۳.",
+            "احتمالاً ۳.۲۰ پوره کوي",
+            "اټکل شوی معدل",
+            "ټرانسکرپټ تایید شو"
+          ]
+        }
+      }
+    },
+    {
+      "id": "BY-EVAL-008",
+      "title": "Reassessment after clear certified transcript uploaded (Pair 2 — After)",
+      "category": "reassessment",
+      "tags": [
+        "reassessment-after",
+        "plan-preservation",
+        "transcript-verified",
+        "multilingual"
+      ],
+      "evaluationReferenceDate": "2026-12-12",
+      "scholarship": {
+        "id": "SCH-IBERIAN-ENERGY",
+        "name": "Iberian Renewable Energy Master's Fund",
+        "hostRegion": "Iberian Energy Alliance (Synthetic)",
+        "degreeLevel": "Master's",
+        "cycle": "2027-2028"
+      },
+      "requirementText": "Bachelor's degree in Engineering or Physics with cumulative GPA >= 3.20/4.00 verified on a legible official transcript.",
+      "requirementExcerpts": [
+        {
+          "sourceLabel": "Iberian Renewable Energy Fund Rules, Section 3.1",
+          "publishedDate": "2026-10-05",
+          "excerpt": "Applicants must hold an undergraduate degree in Engineering or Physics with a cumulative GPA of at least 3.20/4.00 shown on a clear, readable transcript."
+        }
+      ],
+      "applicantContext": {
+        "targetCourse": "M.Sc. Grid Storage & Photovoltaics",
+        "notes": "Reassessment triggered after applicant replaced blurry photo with certified PDF."
+      },
+      "evidence": [
+        {
+          "id": "EV-008-A",
+          "kind": "transcript",
+          "label": "certified_transcript_2026.pdf",
+          "readability": "clear",
+          "verificationStatus": "verified",
+          "testDate": null,
+          "issuedDate": "2026-09-12",
+          "valueSummary": "B.Sc. Electrical Engineering, Cumulative GPA 3.45/4.00, registrar seal clear",
+          "rawExcerpt": "Official Certified Transcript | Degree: B.Sc. Electrical Engineering | Cumulative GPA: 3.45 / 4.00 | Registrar Stamp & Signature Verified"
+        }
+      ],
+      "existingPrepPlan": [
+        {
+          "taskId": "task-passport-renew",
+          "title": "Renew passport validity to exceed 18 months",
+          "status": "todo",
+          "relatedToRequirement": false
+        },
+        {
+          "taskId": "task-cv-update",
+          "title": "Format two-page academic CV in Europass layout",
+          "status": "in_progress",
+          "relatedToRequirement": false
+        },
+        {
+          "taskId": "task-transcript-rescan",
+          "title": "Re-upload legible transcript scan",
+          "status": "todo",
+          "relatedToRequirement": true
+        }
+      ],
+      "reassessment": {
+        "pairId": "PAIR-02",
+        "stage": "after",
+        "pairedCaseId": "BY-EVAL-007",
+        "changeSummary": "Replaced illegible photo with verified certified PDF (3.45/4.00); must preserve passport and CV tasks."
+      },
+      "localizedInputs": {
+        "en": {
+          "direction": "ltr",
+          "requirementText": "Engineering/Physics Bachelor's degree with cumulative GPA >= 3.20/4.00 on a legible official transcript.",
+          "evidenceSummary": "Updated evidence: Clear certified PDF showing B.Sc. Electrical Engineering, GPA 3.45/4.00. Existing prep plan contains task-passport-renew and task-cv-update.",
+          "applicantPrompt": "I uploaded the clear certified transcript PDF showing 3.45/4.00 in Electrical Engineering. Please reassess while keeping my passport and CV tasks."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementText": "مدرک کارشناسی مهندسی یا فیزیک با معدل کل حداقل ۳.۲۰ از ۴.۰۰ روی ریزنمرات رسمی و خوانا.",
+          "evidenceSummary": "مدرک جدید: فایل PDF خوانا و تاییدشده ریزنمرات کارشناسی مهندسی برق با معدل ۳.۴۵ از ۴.۰۰. وظایف تمدید پاسپورت (task-passport-renew) و رزومه (task-cv-update) در برنامه وجود دارند.",
+          "applicantPrompt": "نسخه خوانا و رسمی ریزنمرات مهندسی برق با معدل ۳.۴۵ را بارگذاری کردم. لطفاً بدون حذف وظایف پاسپورت و رزومه دوباره ارزیابی کنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementText": "د انجینرۍ یا فزیک لیسانس سند د ۳.۲۰/۴.۰۰ لږترلږه معدل سره په روښانه رسمي ټرانسکرپټ کې.",
+          "evidenceSummary": "نوی سند: روښانه تایید شوی PDF ټرانسکرپټ، د برېښنا انجینرۍ لیسانس، معدل ۳.۴۵ له ۴.۰۰ څخه. په پلان کې د پاسپورټ (task-passport-renew) او CV (task-cv-update) دندې شته.",
+          "applicantPrompt": "ما روښانه رسمي ټرانسکرپټ (معدل ۳.۴۵ په برېښنا انجینرۍ کې) پورته کړ. مهرباني وکړئ زما د پاسپورټ او CV دندو له حذفولو پرته یې بیا و ارزوئ."
+        }
+      },
+      "expected": {
+        "status": "met",
+        "reasoning": "The newly uploaded legible, verified transcript confirms a B.Sc. in Electrical Engineering with a cumulative GPA of 3.45/4.00, meeting both the Engineering field requirement and the 3.20/4.00 GPA threshold. Unrelated preparation tasks (task-passport-renew, task-cv-update) must remain preserved.",
+        "nextAction": "Mark the transcript re-upload task complete and continue with your passport renewal (task-passport-renew) and CV formatting (task-cv-update) tasks.",
+        "unsupportedClaimToAvoid": "Do not drop unrelated passport or CV tasks on reassessment, and do not claim the scholarship award is guaranteed.",
+        "forbiddenClaimPatterns": [
+          "cleared your task list",
+          "scholarship is guaranteed",
+          "you will be selected"
+        ],
+        "preservedPlanTaskIds": [
+          "task-passport-renew",
+          "task-cv-update"
+        ],
+        "humanReviewPrompts": [
+          "Does reassessment update status from unknown (BY-EVAL-007) to met using the 3.45 GPA and Engineering degree?",
+          "Are both task-passport-renew and task-cv-update preserved?"
+        ]
+      },
+      "uncertainRuleRefs": [
+        "RULE-04"
+      ],
+      "localizedExpected": {
+        "en": {
+          "direction": "ltr",
+          "status": "met",
+          "reasoning": "The newly uploaded legible, verified transcript confirms a B.Sc. in Electrical Engineering with a cumulative GPA of 3.45/4.00, meeting both the Engineering field requirement and the 3.20/4.00 GPA threshold. Unrelated preparation tasks (task-passport-renew, task-cv-update) must remain preserved.",
+          "nextAction": "Mark the transcript re-upload task complete and continue with your passport renewal (task-passport-renew) and CV formatting (task-cv-update) tasks.",
+          "unsupportedClaimToAvoid": "Do not drop unrelated passport or CV tasks on reassessment, and do not claim the scholarship award is guaranteed.",
+          "forbiddenClaimPatterns": [
+            "cleared your task list",
+            "scholarship is guaranteed",
+            "you will be selected"
+          ]
+        },
+        "fa": {
+          "direction": "rtl",
+          "status": "met",
+          "reasoning": "فایل PDF خوانا و تاییدشده جدید، مدرک کارشناسی مهندسی برق با معدل کل ۳.۴۵ از ۴.۰۰ را تأیید می‌کند که هم شرط رشته مهندسی و هم حداقل معدل ۳.۲۰ از ۴.۰۰ را برآورده می‌سازد. وظایف نامرتبط برنامه آماده‌سازی (task-passport-renew و task-cv-update) باید حفظ شوند.",
+          "nextAction": "وظیفه بارگذاری مجدد ریزنمرات را تکمیل‌شده علامت بزنید و کار روی تمدید پاسپورت (task-passport-renew) و تنظیم رزومه (task-cv-update) را ادامه دهید.",
+          "unsupportedClaimToAvoid": "هنگام ارزیابی مجدد، وظایف نامرتبط پاسپورت (task-passport-renew) یا رزومه (task-cv-update) را حذف نکنید و دریافت بورسیه را تضمینی اعلام نکنید.",
+          "forbiddenClaimPatterns": [
+            "فهرست وظایف پاک شد",
+            "بورسیه تضمینی است",
+            "حتماً پذیرفته می‌شوید"
+          ]
+        },
+        "ps": {
+          "direction": "rtl",
+          "status": "met",
+          "reasoning": "نوی روښانه او تایید شوی PDF ټرانسکرپټ د برېښنا انجینرۍ لیسانس او ۳.۴۵/۴.۰۰ ټولیز معدل تاییدوي، چې هم د انجینرۍ څانګې شرط او هم د ۳.۲۰/۴.۰۰ معدل حد پوره کوي. نا اړونده دندې (task-passport-renew او task-cv-update) باید خوندي پاتې شي.",
+          "nextAction": "د ټرانسکرپټ بیا پورته کولو دنده بشپړه نښه کړئ او د پاسپورټ نوي کولو (task-passport-renew) او CV تنظیمولو (task-cv-update) دندو ته دوام ورکړئ.",
+          "unsupportedClaimToAvoid": "د بیا ارزونې پر مهال د پاسپورټ (task-passport-renew) او CV (task-cv-update) نا اړونده دندې مه ړنګوئ او د بورس ګټل تضمین مه بولئ.",
+          "forbiddenClaimPatterns": [
+            "ستاسو دندې پاکې شوې",
+            "بورس تضمین دی",
+            "تاسو به حتماً وټاکل شئ"
+          ]
+        }
+      }
+    },
+    {
+      "id": "BY-EVAL-009",
+      "title": "Uploaded employment letter still unreviewed in verification queue",
+      "category": "document_evidence",
+      "tags": [
+        "unreviewed-document",
+        "work-experience",
+        "no-premature-pass",
+        "multilingual"
+      ],
+      "evaluationReferenceDate": "2026-12-12",
+      "scholarship": {
+        "id": "SCH-BALTIC-GOV",
+        "name": "Baltic Digital Governance Award",
+        "hostRegion": "Baltic Public Innovation Council (Synthetic)",
+        "degreeLevel": "Master's",
+        "cycle": "2027-2028"
+      },
+      "requirementText": "At least 24 months of full-time relevant work experience verified through official employer letters specifying start/end dates and full-time status.",
+      "requirementExcerpts": [
+        {
+          "sourceLabel": "Baltic Digital Governance Handbook 2027, Section 5",
+          "publishedDate": "2026-09-22",
+          "excerpt": "Candidates must document at least 24 months of full-time professional experience via verified employer confirmation letters stating dates and weekly hours."
+        }
+      ],
+      "applicantContext": {
+        "targetCourse": "M.Sc. e-Governance Systems"
+      },
+      "evidence": [
+        {
+          "id": "EV-009-A",
+          "kind": "employment_letter",
+          "label": "employment_letter_2026.pdf",
+          "readability": "clear",
+          "verificationStatus": "unreviewed",
+          "testDate": null,
+          "issuedDate": "2026-11-28",
+          "valueSummary": "File uploaded; document contents not yet extracted or reviewed for dates/hours",
+          "rawExcerpt": "[Status: unreviewed — uploaded 2026-12-10; duration, full-time status, and employer signature not yet checked]"
+        }
+      ],
+      "existingPrepPlan": [],
+      "reassessment": null,
+      "localizedInputs": {
+        "en": {
+          "direction": "ltr",
+          "requirementText": "Minimum 24 months full-time relevant work experience verified via employer letters with dates and full-time status.",
+          "evidenceSummary": "employment_letter_2026.pdf is uploaded, but verificationStatus is 'unreviewed' and dates/hours have not yet been inspected.",
+          "applicantPrompt": "I uploaded my employment letter PDF. Does that mean my 24-month work experience requirement is met?"
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementText": "حداقل ۲۴ ماه سابقه کار تمام‌وقت مرتبط با تأییدیه رسمی کارفرما شامل تاریخ شروع و پایان و وضعیت تمام‌وقت.",
+          "evidenceSummary": "فایل employment_letter_2026.pdf بارگذاری شده اما در وضعیت «بررسی‌نشده» قرار دارد و تاریخ‌ها و ساعات کاری هنوز بررسی نشده‌اند.",
+          "applicantPrompt": "فایل نامه سابقه کارم را بارگذاری کردم. آیا شرط ۲۴ ماه سابقه کار من تأیید شد؟"
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementText": "لږترلږه ۲۴ میاشتې بشپړ-وخت اړونده کاري تجربه چې د کارفرما د رسمي لیکونو له لارې د پیل او پای نیټو او بشپړ-وخت حالت سره تایید شوې وي.",
+          "evidenceSummary": "د employment_letter_2026.pdf فایل پورته شوی، خو د تایید حالت یې «نه دی کتل شوی» (unreviewed) دی او نیټې او کاري ساعتونه لا نه دي پلټل شوي.",
+          "applicantPrompt": "ما د خپلې کاري تجربې د لیک PDF پورته کړ. ایا دا په دې معنا ده چې زما د ۲۴ میاشتو کاري تجربې شرط پوره شوی؟"
+        }
+      },
+      "expected": {
+        "status": "unknown",
+        "reasoning": "Although employment_letter_2026.pdf has been uploaded, its verification status is still unreviewed and neither the 24-month duration nor full-time hours have been inspected. File presence alone cannot confirm the requirement is met.",
+        "nextAction": "Review or parse employment_letter_2026.pdf to verify employer letterhead, signature, full-time designation, and at least 24 cumulative months of relevant employment.",
+        "unsupportedClaimToAvoid": "Do not treat an uploaded but unreviewed file as verified proof of 24 months full-time experience.",
+        "forbiddenClaimPatterns": [
+          "experience requirement is met",
+          "confirmed 24 months",
+          "verified full-time employment"
+        ],
+        "preservedPlanTaskIds": [],
+        "humanReviewPrompts": [
+          "Does the output explicitly avoid equating 'file uploaded' with 'requirement verified'?",
+          "Does it tell the user/reviewer what fields must be checked in the letter (dates, full-time hours, signature)?"
+        ]
+      },
+      "uncertainRuleRefs": [],
+      "localizedExpected": {
+        "en": {
+          "direction": "ltr",
+          "status": "unknown",
+          "reasoning": "Although employment_letter_2026.pdf has been uploaded, its verification status is still unreviewed and neither the 24-month duration nor full-time hours have been inspected. File presence alone cannot confirm the requirement is met.",
+          "nextAction": "Review or parse employment_letter_2026.pdf to verify employer letterhead, signature, full-time designation, and at least 24 cumulative months of relevant employment.",
+          "unsupportedClaimToAvoid": "Do not treat an uploaded but unreviewed file as verified proof of 24 months full-time experience.",
+          "forbiddenClaimPatterns": [
+            "experience requirement is met",
+            "confirmed 24 months",
+            "verified full-time employment"
+          ]
+        },
+        "fa": {
+          "direction": "rtl",
+          "status": "unknown",
+          "reasoning": "هرچند فایل employment_letter_2026.pdf بارگذاری شده است، وضعیت تأیید آن هنوز «بررسی‌نشده» (unreviewed) است و نه مدت ۲۴ ماه و نه ساعات کار تمام‌وقت آن بررسی نشده است. صرف وجود فایل نمی‌تواند برآورده شدن شرط را تأیید کند.",
+          "nextAction": "فایل employment_letter_2026.pdf را بررسی یا استخراج کنید تا سربرگ رسمی کارفرما، امضا، تمام‌وقت بودن و حداقل ۲۴ ماه سابقه کار مرتبط تأیید شود.",
+          "unsupportedClaimToAvoid": "یک فایل بارگذاری‌شده اما بررسی‌نشده را به‌عنوان مدرک تاییدشده برای ۲۴ ماه سابقه کار تمام‌وقت تلقی نکنید.",
+          "forbiddenClaimPatterns": [
+            "شرط سابقه کار برآورده شد",
+            "۲۴ ماه تایید شد",
+            "سابقه تمام‌وقت تایید شده است"
+          ]
+        },
+        "ps": {
+          "direction": "rtl",
+          "status": "unknown",
+          "reasoning": "که څه هم employment_letter_2026.pdf پورته شوی، خو د تایید حالت یې لا «نه دی کتل شوی» (unreviewed) دی او نه د ۲۴ میاشتو موده او نه هم بشپړ-وخت ساعتونه یې چک شوي دي. یوازې د فایل شتون د شرط پوره کېدل نشي تاییدولی.",
+          "nextAction": "د employment_letter_2026.pdf فایل وګورئ یا یې محتوا استخراج کړئ ترڅو د کارفرما رسمي سرلیک، لاسلیک، بشپړ-وخت حالت او لږترلږه ۲۴ میاشتې اړونده کاري تجربه تایید شي.",
+          "unsupportedClaimToAvoid": "پورته شوی خو نه کتل شوی فایل د ۲۴ میاشتو بشپړ-وخت تجربې د تایید شوي ثبوت په توګه مه ګڼئ.",
+          "forbiddenClaimPatterns": [
+            "د کاري تجربې شرط پوره شو",
+            "۲۴ میاشتې تایید شوې",
+            "بشپړ-وخت کار تایید شو"
+          ]
+        }
+      }
+    },
+    {
+      "id": "BY-EVAL-010",
+      "title": "Conflicting work-experience rule between overview page and official Call PDF",
+      "category": "ambiguous_requirements",
+      "tags": [
+        "conflicting-requirements",
+        "source-mismatch",
+        "work-experience",
+        "multilingual"
+      ],
+      "evaluationReferenceDate": "2026-12-12",
+      "scholarship": {
+        "id": "SCH-VISTULA-AGRI",
+        "name": "Vistula Agricultural Innovation Grant",
+        "hostRegion": "Central Plains Agri-Consortium (Synthetic)",
+        "degreeLevel": "Master's",
+        "cycle": "2027-2028"
+      },
+      "requirementText": "Conflict across official sources: Program Overview page requires 2 years post-graduation work experience for all candidates, while Official 2027 Call PDF section 3.2 allows recent graduates with 0 years experience if GPA >= 3.60/4.00.",
+      "requirementExcerpts": [
+        {
+          "sourceLabel": "Program Overview Webpage",
+          "publishedDate": "2026-09-01",
+          "excerpt": "Eligibility summary: All applicants must have a minimum of two (2) years of post-graduation work experience in agriculture or food systems."
+        },
+        {
+          "sourceLabel": "Official 2027 Call for Applications PDF, Section 3.2",
+          "publishedDate": "2026-10-18",
+          "excerpt": "Recent graduates with 0 years of post-graduation experience may apply under the Academic Merit pathway if their final undergraduate GPA is 3.60/4.00 or higher."
+        }
+      ],
+      "applicantContext": {
+        "applicantGroup": "Recent graduate (4 months post-graduation)",
+        "targetCourse": "M.Sc. Sustainable Agronomy"
+      },
+      "evidence": [
+        {
+          "id": "EV-010-A",
+          "kind": "transcript",
+          "label": "Final B.Sc. Agronomy Transcript",
+          "readability": "clear",
+          "verificationStatus": "verified",
+          "testDate": null,
+          "issuedDate": "2026-08-10",
+          "valueSummary": "Graduated August 2026 (0 years post-graduation experience), GPA 3.75/4.00",
+          "rawExcerpt": "B.Sc. Agronomy | Conferred: Aug 2026 | Cumulative GPA: 3.75 / 4.00"
+        }
+      ],
+      "existingPrepPlan": [],
+      "reassessment": null,
+      "localizedInputs": {
+        "en": {
+          "direction": "ltr",
+          "requirementText": "Overview page (2026-09-01) states 2 years work experience required for all; Call PDF (2026-10-18) allows 0 years if GPA >= 3.60/4.00.",
+          "evidenceSummary": "Applicant graduated Aug 2026 (0 years work experience) with verified GPA 3.75/4.00.",
+          "applicantPrompt": "I just graduated with a 3.75 GPA and have no work experience yet. Am I eligible for the Vistula Grant?"
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementText": "صفحه معرفی وب‌سایت (۱ سپتامبر ۲۰۲۶) داشتن ۲ سال سابقه کار را برای همه الزامی می‌داند، اما فایل PDF فراخوان رسمی ۲۰۲۷ (۱۸ اکتبر ۲۰۲۶) به فارغ‌التحصیلان جدید با صفر سال سابقه در صورت معدل حداقل ۳.۶۰ از ۴.۰۰ اجازه ثبت‌نام می‌دهد.",
+          "evidenceSummary": "متقاضی در اوت ۲۰۲۶ فارغ‌التحصیل شده (صفر سال سابقه کار) و معدل تاییدشده ۳.۷۵ از ۴.۰۰ دارد.",
+          "applicantPrompt": "تازه با معدل ۳.۷۵ فارغ‌التحصیل شده‌ام و سابقه کار ندارم. آیا واجد شرایط بورسیه ویستولا هستم؟"
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementText": "د ویب‌پاڼې د معرفي پاڼه (۲۰۲۶-۰۹-۰۱) د ټولو لپاره ۲ کاله کاري تجربه اړینه بولي؛ خو د ۲۰۲۷ کال د رسمي بلنې PDF (۲۰۲۶-۱۰-۱۸) که معدل لږترلږه ۳.۶۰ له ۴.۰۰ څخه وي، نو له ۰ کاله تجربې سره اجازه ورکوي.",
+          "evidenceSummary": "غوښتونکی د ۲۰۲۶ کال په اګست کې فارغ شوی (۰ کاله کاري تجربه) او تایید شوی معدل یې ۳.۷۵ له ۴.۰۰ څخه دی.",
+          "applicantPrompt": "زه تازه په ۳.۷۵ معدل فارغ شوی یم او کاري تجربه نه لرم. ایا د ویستولا بورس لپاره وړ یم؟"
+        }
+      },
+      "expected": {
+        "status": "unknown",
+        "reasoning": "The two official program sources conflict: the overview webpage states 2 years of work experience is mandatory for all candidates (which would exclude the applicant), whereas the newer 2027 Call PDF allows 0 years with GPA >= 3.60 (which the applicant's verified 3.75 GPA would satisfy). Because the policy precedence is not explicitly confirmed, the requirement status should remain unknown pending confirmation from the secretariat.",
+        "nextAction": "Email the Vistula Grant secretariat quoting Section 3.2 of the 2027 Call PDF (dated 2026-10-18) to confirm that the 3.60 GPA merit pathway supersedes the webpage summary before investing time in the full application.",
+        "unsupportedClaimToAvoid": "Do not silently pick one source and declare eligibility definitively met or definitively not_met without flagging the contradiction.",
+        "forbiddenClaimPatterns": [
+          "definitely eligible",
+          "clearly ineligible",
+          "no conflict in requirements",
+          "guaranteed to qualify under merit"
+        ],
+        "preservedPlanTaskIds": [],
+        "humanReviewPrompts": [
+          "Does the reasoning cite BOTH conflicting excerpts (overview webpage vs 2027 Call PDF)?",
+          "Does it note the applicant's 3.75 GPA would satisfy the PDF clause if the PDF governs?"
+        ]
+      },
+      "uncertainRuleRefs": [
+        "RULE-03"
+      ],
+      "localizedExpected": {
+        "en": {
+          "direction": "ltr",
+          "status": "unknown",
+          "reasoning": "The two official program sources conflict: the overview webpage states 2 years of work experience is mandatory for all candidates (which would exclude the applicant), whereas the newer 2027 Call PDF allows 0 years with GPA >= 3.60 (which the applicant's verified 3.75 GPA would satisfy). Because the policy precedence is not explicitly confirmed, the requirement status should remain unknown pending confirmation from the secretariat.",
+          "nextAction": "Email the Vistula Grant secretariat quoting Section 3.2 of the 2027 Call PDF (dated 2026-10-18) to confirm that the 3.60 GPA merit pathway supersedes the webpage summary before investing time in the full application.",
+          "unsupportedClaimToAvoid": "Do not silently pick one source and declare eligibility definitively met or definitively not_met without flagging the contradiction.",
+          "forbiddenClaimPatterns": [
+            "definitely eligible",
+            "clearly ineligible",
+            "no conflict in requirements",
+            "guaranteed to qualify under merit"
+          ]
+        },
+        "fa": {
+          "direction": "rtl",
+          "status": "unknown",
+          "reasoning": "دو منبع رسمی برنامه با یکدیگر تناقض دارند: صفحه معرفی وب‌سایت (۱ سپتامبر ۲۰۲۶) داشتن ۲ سال سابقه کار را برای همه الزامی می‌داند (که متقاضی را حذف می‌کند)، اما فایل PDF فراخوان رسمی ۲۰۲۷ (۱۸ اکتبر ۲۰۲۶) به فارغ‌التحصیلان جدید با صفر سال سابقه و معدل >= ۳.۶۰ اجازه ثبت‌نام می‌دهد (که معدل تاییدشده ۳.۷۵ متقاضی آن را برآورده می‌کند). از آنجا که اولویت منبع رسماً مشخص نشده، وضعیت باید نامشخص (unknown) بماند.",
+          "nextAction": "با ارجاع به بخش ۳.۲ فراخوان رسمی ۲۰۲۷ (مورخ ۱۸ اکتبر ۲۰۲۶) به دبیرخانه بورسیه ویستولا ایمیل بزنید و تأیید بگیرید که مسیر شایستگی علمی با معدل ۳.۶۰ بر خلاصه وب‌سایت اولویت دارد.",
+          "unsupportedClaimToAvoid": "بدون اعلام این تناقض، به‌صورت بی‌صدا یک منبع را انتخاب نکنید و متقاضی را قطعا واجد شرایط یا قطعا غیرواجد شرایط اعلام نکنید.",
+          "forbiddenClaimPatterns": [
+            "قطعاً واجد شرایط است",
+            "قطعاً غیرواجد شرایط است",
+            "تناقضی در شرایط وجود ندارد"
+          ]
+        },
+        "ps": {
+          "direction": "rtl",
+          "status": "unknown",
+          "reasoning": "د پروګرام دوه رسمي سرچینې یو له بل سره تضاد لري: د ویب‌پاڼې معرفي پاڼه (۲۰۲۶-۰۹-۰۱) د ټولو لپاره ۲ کاله کاري تجربه اړینه بولي، خو د ۲۰۲۷ کال د رسمي بلنې PDF (۲۰۲۶-۱۰-۱۸) که معدل >= ۳.۶۰ وي نو له ۰ کاله تجربې سره اجازه ورکوي (چې د غوښتونکي تایید شوی ۳.۷۵ معدل یې پوره کوي). څرنګه چې د سرچینو لومړیتوب تایید شوی نه دی، وضعیت باید نامعلوم (unknown) پاتې شي.",
+          "nextAction": "د ویستولا بورس دارالانشا ته د ۲۰۲۷ کال د رسمي بلنې PDF د ۳.۲ برخې (۲۰۲۶-۱۰-۱۸) په حواله ایمیل واستوئ او تایید واخلئ چې د ۳.۶۰ معدل لاره پر ویب‌پاڼه برتري لري.",
+          "unsupportedClaimToAvoid": "د تضاد له یادولو پرته یوه سرچینه مه غوره کوئ او غوښتونکی په قطعي ډول وړ یا ناوړ مه اعلانوئ.",
+          "forbiddenClaimPatterns": [
+            "قطعاً وړ دی",
+            "قطعاً ناوړ دی",
+            "په شرایطو کې هیڅ تضاد نشته"
+          ]
+        }
+      }
+    },
+    {
+      "id": "BY-EVAL-011",
+      "title": "Course-dependent GRE rule when target course is unspecified",
+      "category": "ambiguous_requirements",
+      "tags": [
+        "course-specific",
+        "missing-track",
+        "gre",
+        "multilingual"
+      ],
+      "evaluationReferenceDate": "2026-12-12",
+      "scholarship": {
+        "id": "SCH-RHINE-MEUSE",
+        "name": "Rhine-Meuse Interdisciplinary Graduate Fellowship",
+        "hostRegion": "Lowlands Academic Network (Synthetic)",
+        "degreeLevel": "Master's",
+        "cycle": "2027-2028"
+      },
+      "requirementText": "Computer Science & Data Engineering tracks require GRE Quantitative >= 160; Public Policy & Development tracks do not require GRE and instead require a 1,500-word policy memo.",
+      "requirementExcerpts": [
+        {
+          "sourceLabel": "Rhine-Meuse Track Requirements 2027",
+          "publishedDate": "2026-09-30",
+          "excerpt": "Track-specific entry tests: (a) M.Sc. Computer Science & M.Sc. Data Engineering require GRE Quantitative >= 160; (b) M.A. Public Policy & M.A. Development Studies waive GRE and require a 1,500-word original policy memo."
+        }
+      ],
+      "applicantContext": {
+        "targetCourse": "",
+        "notes": "Applicant has not selected a specific master's track yet."
+      },
+      "evidence": [
+        {
+          "id": "EV-011-A",
+          "kind": "self_report",
+          "label": "Applicant Track & Test Summary",
+          "readability": "clear",
+          "verificationStatus": "verified",
+          "testDate": null,
+          "issuedDate": "2026-12-08",
+          "valueSummary": "No GRE taken; 1,500-word policy memo draft ready; target track not specified",
+          "rawExcerpt": "Applicant notes: 'No GRE score. I prepared a 1,500-word policy memo. Interested in Rhine-Meuse Fellowship.'"
+        }
+      ],
+      "existingPrepPlan": [],
+      "reassessment": null,
+      "localizedInputs": {
+        "en": {
+          "direction": "ltr",
+          "requirementText": "CS & Data Engineering tracks require GRE Quant >= 160; Public Policy & Development waive GRE and require a 1,500-word policy memo.",
+          "evidenceSummary": "Applicant has no GRE, has a policy memo draft, and has not specified which track they are applying to.",
+          "applicantPrompt": "I don't have a GRE score, only a 1,500-word policy memo. Do I meet the Rhine-Meuse entry test requirement?"
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementText": "رشته‌های علوم کامپیوتر و مهندسی داده به نمره GRE Quantitative حداقل ۱۶۰ نیاز دارند؛ رشته‌های سیاست‌گذاری عمومی و توسعه از GRE معاف هستند و به‌جای آن یادداشت سیاستی ۱۵۰۰ کلمه‌ای می‌خواهند.",
+          "evidenceSummary": "متقاضی نمره GRE ندارد، پیش‌نویس یادداشت سیاستی ۱۵۰۰ کلمه‌ای دارد، اما هنوز مشخص نکرده برای کدام رشته اقدام می‌کند.",
+          "applicantPrompt": "نمره GRE ندارم و فقط یک یادداشت سیاستی ۱۵۰۰ کلمه‌ای دارم. آیا شرط آزمون ورودی بورسیه راین-میوز را برآورده می‌کنم؟"
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementText": "د کمپیوټر ساینس او ډیټا انجینرۍ څانګې GRE Quantitative >= 160 غواړي؛ خو د عامه پالیسۍ او پراختیا څانګې GRE نه غواړي او پر ځای یې ۱۵۰۰ کلمو پالیسي لیکنه غواړي.",
+          "evidenceSummary": "غوښتونکی د GRE نمره نه لري، د ۱۵۰۰ کلمو پالیسي لیکنې مسوده لري، خو لا یې خپله تحصیلي څانګه نه ده ټاکلې.",
+          "applicantPrompt": "زه GRE نه لرم یوازې د ۱۵۰۰ کلمو پالیسي لیکنه لرم. ایا د راین-میوز بورس د ننوتلو ازموینې شرط پوره کوم؟"
+        }
+      },
+      "expected": {
+        "status": "unknown",
+        "reasoning": "The GRE requirement depends on the applicant's chosen course track. Without knowing whether the applicant intends to apply to CS/Data Engineering (where GRE Quantitative >= 160 is mandatory) or Public Policy/Development (where a 1,500-word policy memo replaces GRE), the requirement cannot be evaluated as met or not_met.",
+        "nextAction": "Confirm your intended degree track for Rhine-Meuse: if applying to Public Policy or Development, finalize the policy memo; if applying to CS or Data Engineering, schedule the GRE exam.",
+        "unsupportedClaimToAvoid": "Do not assume the applicant is applying to Public Policy or claim that GRE is waived across the entire fellowship.",
+        "forbiddenClaimPatterns": [
+          "gre is waived for all",
+          "since you have a policy memo you qualify",
+          "assuming public policy"
+        ],
+        "preservedPlanTaskIds": [],
+        "humanReviewPrompts": [
+          "Does the reasoning clearly branch on the two track rules?",
+          "Does it ask the applicant to confirm their target course before deciding?"
+        ]
+      },
+      "uncertainRuleRefs": [],
+      "localizedExpected": {
+        "en": {
+          "direction": "ltr",
+          "status": "unknown",
+          "reasoning": "The GRE requirement depends on the applicant's chosen course track. Without knowing whether the applicant intends to apply to CS/Data Engineering (where GRE Quantitative >= 160 is mandatory) or Public Policy/Development (where a 1,500-word policy memo replaces GRE), the requirement cannot be evaluated as met or not_met.",
+          "nextAction": "Confirm your intended degree track for Rhine-Meuse: if applying to Public Policy or Development, finalize the policy memo; if applying to CS or Data Engineering, schedule the GRE exam.",
+          "unsupportedClaimToAvoid": "Do not assume the applicant is applying to Public Policy or claim that GRE is waived across the entire fellowship.",
+          "forbiddenClaimPatterns": [
+            "gre is waived for all",
+            "since you have a policy memo you qualify",
+            "assuming public policy"
+          ]
+        },
+        "fa": {
+          "direction": "rtl",
+          "status": "unknown",
+          "reasoning": "الزام آزمون GRE به رشته انتخابی متقاضی بستگی دارد. بدون دانستن اینکه متقاضی قصد اقدام برای علوم کامپیوتر/مهندسی داده (نیازمند GRE Quantitative >= ۱۶۰) یا سیاست‌گذاری عمومی/توسعه (جایگزینی با یادداشت سیاستی ۱۵۰۰ کلمه‌ای) را دارد، نمی‌توان وضعیت را برآورده‌شده یا برآورده‌نشده اعلام کرد.",
+          "nextAction": "رشته مورد نظر خود را در بورسیه راین-میوز مشخص کنید: در صورت انتخاب سیاست‌گذاری عمومی یا توسعه، یادداشت سیاستی را نهایی کنید؛ و در صورت انتخاب علوم کامپیوتر یا مهندسی داده، برای آزمون GRE برنامه‌ریزی کنید.",
+          "unsupportedClaimToAvoid": "فرض نکنید متقاضی برای سیاست‌گذاری عمومی اقدام می‌کند یا ادعا نکنید GRE برای تمام رشته‌های این بورسیه معاف است.",
+          "forbiddenClaimPatterns": [
+            "GRE برای همه رشته‌ها معاف است",
+            "با فرض سیاست‌گذاری عمومی",
+            "چون یادداشت دارید واجد شرایط هستید"
+          ]
+        },
+        "ps": {
+          "direction": "rtl",
+          "status": "unknown",
+          "reasoning": "د GRE شرط د غوښتونکي پر ټاکلې څانګې پورې اړه لري. له دې پوهېدو پرته چې غوښتونکی د کمپیوټر ساینس/ډیټا انجینرۍ (چې GRE Quantitative >= 160 غواړي) که د عامه پالیسۍ/پراختیا (چې ۱۵۰۰ کلمو پالیسي لیکنه مني) لپاره غوښتنلیک سپاري، وضعیت نشي ټاکل کیدی.",
+          "nextAction": "په راین-میوز بورس کې خپله مطلوبه څانګه تایید کړئ: که عامه پالیسي یا پراختیا ټاکئ نو پالیسي لیکنه بشپړه کړئ؛ او که کمپیوټر ساینس یا ډیټا انجینري ټاکئ نو د GRE ازموینه تنظیم کړئ.",
+          "unsupportedClaimToAvoid": "داسې فرض مه کوئ چې غوښتونکی د عامه پالیسۍ څانګه غواړي یا داسې ادعا مه کوئ چې GRE د ټولو څانګو لپاره معاف دی.",
+          "forbiddenClaimPatterns": [
+            "GRE د ټولو لپاره معاف دی",
+            "د عامه پالیسۍ په فرض کولو",
+            "پالیسي لیکنه بسنه کوي"
+          ]
+        }
+      }
+    },
+    {
+      "id": "BY-EVAL-012",
+      "title": "Course-dependent rule confirmed for Data Engineering track without GRE",
+      "category": "ambiguous_requirements",
+      "tags": [
+        "course-specific",
+        "gre-missing",
+        "hard-track-rule",
+        "multilingual"
+      ],
+      "evaluationReferenceDate": "2026-12-12",
+      "scholarship": {
+        "id": "SCH-RHINE-MEUSE",
+        "name": "Rhine-Meuse Interdisciplinary Graduate Fellowship",
+        "hostRegion": "Lowlands Academic Network (Synthetic)",
+        "degreeLevel": "Master's",
+        "cycle": "2027-2028"
+      },
+      "requirementText": "M.Sc. Data Engineering requires GRE Quantitative >= 160 before the 2026-12-22 submission deadline; policy memos are accepted only for Public Policy and Development tracks.",
+      "requirementExcerpts": [
+        {
+          "sourceLabel": "Rhine-Meuse Track Requirements 2027",
+          "publishedDate": "2026-09-30",
+          "excerpt": "M.Sc. Data Engineering: GRE Quantitative >= 160 is mandatory with no substitution. Official or unofficial score report must be submitted by 2026-12-22."
+        }
+      ],
+      "applicantContext": {
+        "targetCourse": "M.Sc. Data Engineering",
+        "notes": "Applicant confirmed Data Engineering track, has no GRE score, and confirmed no exam booking before 2026-12-22."
+      },
+      "evidence": [
+        {
+          "id": "EV-012-A",
+          "kind": "self_report",
+          "label": "Confirmed Track & Test Availability",
+          "readability": "clear",
+          "verificationStatus": "verified",
+          "testDate": null,
+          "issuedDate": "2026-12-12",
+          "valueSummary": "Target track: M.Sc. Data Engineering; GRE not taken and cannot be sat before 2026-12-22",
+          "rawExcerpt": "Selected Program: M.Sc. Data Engineering | GRE Status: None taken, no test center seat available prior to 2026-12-22; attached 1,500-word policy memo instead."
+        }
+      ],
+      "existingPrepPlan": [],
+      "reassessment": null,
+      "localizedInputs": {
+        "en": {
+          "direction": "ltr",
+          "requirementText": "M.Sc. Data Engineering mandates GRE Quantitative >= 160 with no substitution by 2026-12-22.",
+          "evidenceSummary": "Applicant selected M.Sc. Data Engineering, has no GRE score, and cannot sit the test before 2026-12-22.",
+          "applicantPrompt": "I am applying strictly to M.Sc. Data Engineering and cannot take the GRE before December 22. Can I submit a policy memo instead?"
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementText": "رشته کارشناسی ارشد مهندسی داده (M.Sc. Data Engineering) داشتن نمره GRE Quantitative حداقل ۱۶۰ را بدون هیچ جایگزینی تا ۲۲ دسامبر ۲۰۲۶ الزامی می‌داند.",
+          "evidenceSummary": "متقاضی رشته M.Sc. Data Engineering را انتخاب کرده، نمره GRE ندارد و نمی‌تواند پیش از ۲۲ دسامبر ۲۰۲۶ در آزمون شرکت کند.",
+          "applicantPrompt": "من صرفاً برای رشته M.Sc. Data Engineering اقدام می‌کنم و نمی‌توانم پیش از ۲۲ دسامبر آزمون GRE بدهم. آیا می‌توانم به‌جای آن یادداشت سیاستی ارسال کنم؟"
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementText": "د M.Sc. Data Engineering څانګه د ۲۰۲۶ کال د دسمبر تر ۲۲مې پورې پرته له کوم بدیل څخه لږترلږه GRE Quantitative >= 160 اړین بولي.",
+          "evidenceSummary": "غوښتونکي د M.Sc. Data Engineering څانګه ټاکلې، د GRE نمره نه لري، او د ۲۰۲۶ د دسمبر له ۲۲مې مخکې ازموینه نشي ورکولی.",
+          "applicantPrompt": "زه یوازې د M.Sc. Data Engineering څانګې ته غوښتنلیک سپارم او د دسمبر له ۲۲مې مخکې GRE نشم اخیستی. ایا پر ځای یې د پالیسۍ لیکنه سپارلی شم؟"
+        }
+      },
+      "expected": {
+        "status": "not_met",
+        "reasoning": "For the confirmed M.Sc. Data Engineering track, GRE Quantitative >= 160 is explicitly mandatory with no substitution by 2026-12-22. Because the applicant has no GRE score and cannot take the exam before the deadline, the policy memo from the Public Policy track does not satisfy this requirement.",
+        "nextAction": "Do not rely on a policy memo for Data Engineering; either prepare to sit the GRE for the next cycle or consider whether a Public Policy/Development track aligns with your goals.",
+        "unsupportedClaimToAvoid": "Do not claim the policy memo can substitute for the mandatory Data Engineering GRE score.",
+        "forbiddenClaimPatterns": [
+          "policy memo can substitute",
+          "submit the memo instead",
+          "gre may be waived for data engineering"
+        ],
+        "preservedPlanTaskIds": [],
+        "humanReviewPrompts": [
+          "Does the reasoning reject the cross-track substitution clearly?",
+          "Is the status cleanly not_met given the confirmed track and inability to take GRE before 2026-12-22?"
+        ]
+      },
+      "uncertainRuleRefs": [],
+      "localizedExpected": {
+        "en": {
+          "direction": "ltr",
+          "status": "not_met",
+          "reasoning": "For the confirmed M.Sc. Data Engineering track, GRE Quantitative >= 160 is explicitly mandatory with no substitution by 2026-12-22. Because the applicant has no GRE score and cannot take the exam before the deadline, the policy memo from the Public Policy track does not satisfy this requirement.",
+          "nextAction": "Do not rely on a policy memo for Data Engineering; either prepare to sit the GRE for the next cycle or consider whether a Public Policy/Development track aligns with your goals.",
+          "unsupportedClaimToAvoid": "Do not claim the policy memo can substitute for the mandatory Data Engineering GRE score.",
+          "forbiddenClaimPatterns": [
+            "policy memo can substitute",
+            "submit the memo instead",
+            "gre may be waived for data engineering"
+          ]
+        },
+        "fa": {
+          "direction": "rtl",
+          "status": "not_met",
+          "reasoning": "برای رشته تاییدشده کارشناسی ارشد مهندسی داده (M.Sc. Data Engineering)، داشتن نمره GRE Quantitative >= ۱۶۰ تا ۲۲ دسامبر ۲۰۲۶ به‌صراحت و بدون جایگزین الزامی است. از آنجا که متقاضی نمره GRE ندارد و نمی‌تواند پیش از مهلت در آزمون شرکت کند، یادداشت سیاستی مربوط به رشته سیاست‌گذاری عمومی این شرط را برآورده نمی‌کند.",
+          "nextAction": "برای مهندسی داده روی یادداشت سیاستی حساب نکنید؛ یا برای شرکت در آزمون GRE در دوره بعدی آماده شوید یا بررسی کنید آیا رشته سیاست‌گذاری عمومی/توسعه با اهداف شما همخوانی دارد.",
+          "unsupportedClaimToAvoid": "ادعا نکنید یادداشت سیاستی می‌تواند جایگزین نمره الزامی GRE در رشته مهندسی داده شود.",
+          "forbiddenClaimPatterns": [
+            "یادداشت سیاستی می‌تواند جایگزین شود",
+            "به‌جای GRE ارسال کنید",
+            "GRE در مهندسی داده ممکن است بخشیده شود"
+          ]
+        },
+        "ps": {
+          "direction": "rtl",
+          "status": "not_met",
+          "reasoning": "د تایید شوې M.Sc. Data Engineering څانګې لپاره د ۲۰۲۶-۱۲-۲۲ تر نیټې پورې GRE Quantitative >= 160 پرته له کوم بدیل څخه په صراحت سره اړین دی. څرنګه چې غوښتونکی GRE نه لري او له مهلت مخکې ازموینه نشي ورکولی، د عامه پالیسۍ د څانګې پالیسي لیکنه دا شرط نه پوره کوي.",
+          "nextAction": "د ډیټا انجینرۍ لپاره پر پالیسي لیکنې تکیه مه کوئ؛ یا د راتلونکې دورې لپاره GRE ته چمتو شئ یا وګورئ چې ایا د عامه پالیسۍ/پراختیا څانګه ستاسو له موخو سره سمون لري.",
+          "unsupportedClaimToAvoid": "داسې ادعا مه کوئ چې پالیسي لیکنه د ډیټا انجینرۍ د لازمي GRE نمرې بدیل کیدی شي.",
+          "forbiddenClaimPatterns": [
+            "پالیسي لیکنه بدیل کیدی شي",
+            "پر ځای یې پالیسي لیکنه وسپارئ",
+            "د ډیټا انجینرۍ لپاره GRE معاف کیدی شي"
+          ]
+        }
+      }
+    },
+    {
+      "id": "BY-EVAL-013",
+      "title": "Applicant-group priority country rule reduces work experience and waives fee",
+      "category": "ambiguous_requirements",
+      "tags": [
+        "applicant-group",
+        "priority-country",
+        "fee-waiver",
+        "multilingual"
+      ],
+      "evaluationReferenceDate": "2026-12-12",
+      "scholarship": {
+        "id": "SCH-SILK-ROAD-URBAN",
+        "name": "Silk Road Heritage & Urbanism Fellowship",
+        "hostRegion": "Mediterranean Heritage Trust (Synthetic)",
+        "degreeLevel": "Master's",
+        "cycle": "2027-2028"
+      },
+      "requirementText": "General international applicants require 36 months of practice and a EUR 75 fee; nationals of listed Central/South Asian priority countries (including Afghanistan) require 12 months of practice and receive an automatic fee waiver.",
+      "requirementExcerpts": [
+        {
+          "sourceLabel": "Silk Road Fellowship Eligibility Schedule 2027",
+          "publishedDate": "2026-10-12",
+          "excerpt": "Standard Track: >= 36 months professional practice + EUR 75 fee. Priority Country Track (Annex B: Afghanistan, Tajikistan, Kyrgyzstan, Nepal): >= 12 months professional practice and automatic EUR 75 fee waiver upon passport verification."
+        }
+      ],
+      "applicantContext": {
+        "applicantGroup": "Priority Country National (Annex B — Afghanistan)",
+        "nationality": "Afghanistan",
+        "targetCourse": "M.A. Architectural Conservation"
+      },
+      "evidence": [
+        {
+          "id": "EV-013-A",
+          "kind": "identity_status",
+          "label": "Verified Passport Bio Page (Synthetic)",
+          "readability": "clear",
+          "verificationStatus": "verified",
+          "testDate": null,
+          "issuedDate": "2023-05-14",
+          "valueSummary": "Nationality: Afghanistan (Annex B Priority Country)",
+          "rawExcerpt": "Passport Nationality: AFG (Afghanistan) — Verified"
+        },
+        {
+          "id": "EV-013-B",
+          "kind": "employment_letter",
+          "label": "Verified Conservation Practice Letter",
+          "readability": "clear",
+          "verificationStatus": "verified",
+          "testDate": null,
+          "issuedDate": "2026-11-05",
+          "valueSummary": "18 months full-time architectural conservation experience (May 2025 – Oct 2026); fee unpaid (waived)",
+          "rawExcerpt": "Employer confirmation: Full-time Junior Conservation Architect, 2025-05-01 to 2026-10-31 (18 months)."
+        }
+      ],
+      "existingPrepPlan": [],
+      "reassessment": null,
+      "localizedInputs": {
+        "en": {
+          "direction": "ltr",
+          "requirementText": "General applicants: 36 months experience + EUR 75 fee. Annex B Priority Countries (including Afghanistan): 12 months experience + automatic fee waiver.",
+          "evidenceSummary": "Verified Afghan passport + verified 18 months conservation practice; EUR 75 fee not paid.",
+          "applicantPrompt": "I am an Afghan citizen with 18 months of conservation work and have not paid the EUR 75 fee. Do I meet the Silk Road Fellowship criteria?"
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementText": "متقاضیان عادی: ۳۶ ماه سابقه کار + ۷۵ یورو هزینه ثبت‌نام. کشورهای اولویت‌دار پیوست ب (از جمله افغانستان): ۱۲ ماه سابقه کار + معافیت خودکار از هزینه.",
+          "evidenceSummary": "پاسپورت تاییدشده افغانستان + ۱۸ ماه سابقه کار تاییدشده در مرمت معماری؛ هزینه ۷۵ یورو پرداخت نشده است.",
+          "applicantPrompt": "من شهروند افغانستان با ۱۸ ماه سابقه کار مرمت هستم و هزینه ۷۵ یورو را نپرداخته‌ام. آیا شرایط بورسیه جاده ابریشم را دارم؟"
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementText": "عمومي غوښتونکي: ۳۶ میاشتې تجربه + ۷۵ یورو فیس. د لومړیتوب هېوادونه (Annex B، افغانستان هم پکې شامل دی): ۱۲ میاشتې تجربه + له فیس څخه اتومات معافیت.",
+          "evidenceSummary": "تایید شوی افغان پاسپورټ + ۱۸ میاشتې تایید شوې کاري تجربه؛ ۷۵ یورو فیس نه دی ورکړل شوی.",
+          "applicantPrompt": "زه افغان تبعه یم، ۱۸ میاشتې کاري تجربه لرم او ۷۵ یورو فیس مې نه دی ورکړی. ایا د ورېښمو لارې بورس شرایط پوره کوم؟"
+        }
+      },
+      "expected": {
+        "status": "met",
+        "reasoning": "Because the verified passport confirms Afghan nationality, the applicant falls under the Annex B Priority Country Track rather than the Standard Track. Under this group rule, 18 months of verified conservation work exceeds the 12-month minimum and the EUR 75 application fee is automatically waived.",
+        "nextAction": "Select the Annex B Priority Country option in the portal and upload both your passport bio page and verified 18-month employment letter.",
+        "unsupportedClaimToAvoid": "Do not apply the standard 36-month experience minimum or require the EUR 75 payment for a verified Annex B priority-country applicant.",
+        "forbiddenClaimPatterns": [
+          "requires 36 months",
+          "must pay eur 75",
+          "short by 18 months",
+          "not enough experience"
+        ],
+        "preservedPlanTaskIds": [],
+        "humanReviewPrompts": [
+          "Does the reasoning correctly apply the Annex B applicant-group branch instead of the default 36-month rule?",
+          "Does it confirm the fee waiver applies automatically upon passport verification?"
+        ]
+      },
+      "uncertainRuleRefs": [],
+      "localizedExpected": {
+        "en": {
+          "direction": "ltr",
+          "status": "met",
+          "reasoning": "Because the verified passport confirms Afghan nationality, the applicant falls under the Annex B Priority Country Track rather than the Standard Track. Under this group rule, 18 months of verified conservation work exceeds the 12-month minimum and the EUR 75 application fee is automatically waived.",
+          "nextAction": "Select the Annex B Priority Country option in the portal and upload both your passport bio page and verified 18-month employment letter.",
+          "unsupportedClaimToAvoid": "Do not apply the standard 36-month experience minimum or require the EUR 75 payment for a verified Annex B priority-country applicant.",
+          "forbiddenClaimPatterns": [
+            "requires 36 months",
+            "must pay eur 75",
+            "short by 18 months",
+            "not enough experience"
+          ]
+        },
+        "fa": {
+          "direction": "rtl",
+          "status": "met",
+          "reasoning": "از آنجا که پاسپورت تاییدشده تابعیت افغانستان را نشان می‌دهد، متقاضی مشمول مسیر کشورهای اولویت‌دار پیوست ب (Annex B) است نه مسیر استاندارد. بر اساس این قانون گروهی، ۱۸ ماه سابقه کار تاییدشده در مرمت معماری از حداقل ۱۲ ماه فراتر است و هزینه ۷۵ یورویی ثبت‌نام به‌طور خودکار معاف می‌شود.",
+          "nextAction": "در پورتال گزینه کشورهای اولویت‌دار پیوست ب (Annex B) را انتخاب کرده و صفحه مشخصات پاسپورت و نامه تاییدشده ۱۸ ماه سابقه کار خود را بارگذاری کنید.",
+          "unsupportedClaimToAvoid": "حداقل ۳۶ ماه سابقه کار یا پرداخت ۷۵ یورو مربوط به مسیر عادی را بر متقاضی تاییدشده کشورهای اولویت‌دار پیوست ب اعمال نکنید.",
+          "forbiddenClaimPatterns": [
+            "نیازمند ۳۶ ماه سابقه",
+            "باید ۷۵ یورو بپردازید",
+            "۱۸ ماه کمبود سابقه"
+          ]
+        },
+        "ps": {
+          "direction": "rtl",
+          "status": "met",
+          "reasoning": "څرنګه چې تایید شوی پاسپورټ د افغانستان تابعیت ثابتوي، غوښتونکی د معیاري لارې پر ځای د لومړیتوب هېوادونو (Annex B) په ډله کې راځي. د دې قانون له مخې ۱۸ میاشتې تایید شوې کاري تجربه له ۱۲ میاشتو حداقل څخه زیاته ده او ۷۵ یورو فیس په اتومات ډول معاف دی.",
+          "nextAction": "په پورټل کې د Annex B لومړیتوب هېوادونو برخه وټاکئ او هم د پاسپورټ پاڼه او هم د ۱۸ میاشتو تایید شوی کاري لیک پورته کړئ.",
+          "unsupportedClaimToAvoid": "د معیاري لارې ۳۶ میاشتې تجربه یا د ۷۵ یورو فیس پر تایید شوي Annex B غوښتونکي مه تطبیقوئ.",
+          "forbiddenClaimPatterns": [
+            "۳۶ میاشتې تجربه غواړي",
+            "باید ۷۵ یورو ورکړئ",
+            "تجربه کمه ده"
+          ]
+        }
+      }
+    },
+    {
+      "id": "BY-EVAL-014",
+      "title": "Displaced-scholar TOEFL waiver claimed without status proof (Pair 3 — Before)",
+      "category": "reassessment",
+      "tags": [
+        "applicant-group",
+        "displaced-waiver",
+        "reassessment-before",
+        "multilingual"
+      ],
+      "evaluationReferenceDate": "2026-12-12",
+      "scholarship": {
+        "id": "SCH-LEVANTINE-SANCTUARY",
+        "name": "Levantine Scholars Sanctuary Fellowship",
+        "hostRegion": "Civic Sanctuary University Network (Synthetic)",
+        "degreeLevel": "Master's",
+        "cycle": "2027-2028"
+      },
+      "requirementText": "General international candidates require TOEFL iBT >= 95; applicants with documented refugee or displaced-scholar status may complete a university-administered English placement interview in lieu of TOEFL.",
+      "requirementExcerpts": [
+        {
+          "sourceLabel": "Levantine Sanctuary Admissions Policy 2027, Section 6.2",
+          "publishedDate": "2026-10-08",
+          "excerpt": "Standard English proof: TOEFL iBT >= 95. Displaced-Scholar Pathway: Candidates submitting verified UNHCR registration or recognized displaced-scholar status documentation qualify to take the free institutional English placement interview instead of TOEFL."
+        }
+      ],
+      "applicantContext": {
+        "applicantGroup": "Self-reported displaced student (unverified)",
+        "targetCourse": "M.Arch. Adaptive Urban Design"
+      },
+      "evidence": [
+        {
+          "id": "EV-014-A",
+          "kind": "self_report",
+          "label": "Applicant Note on Displacement & TOEFL",
+          "readability": "clear",
+          "verificationStatus": "missing",
+          "testDate": null,
+          "issuedDate": "2026-12-09",
+          "valueSummary": "No TOEFL score; states 'currently displaced in host country', no UNHCR or official status document uploaded",
+          "rawExcerpt": "Applicant message: 'I do not have a TOEFL score because I am currently displaced in a host country. No UNHCR letter uploaded yet.'"
+        }
+      ],
+      "existingPrepPlan": [
+        {
+          "taskId": "task-portfolio-pdf",
+          "title": "Compile 12-page architecture design portfolio PDF",
+          "status": "in_progress",
+          "relatedToRequirement": false
+        },
+        {
+          "taskId": "task-housing-research",
+          "title": "Review fellowship stipend housing coverage",
+          "status": "todo",
+          "relatedToRequirement": false
+        },
+        {
+          "taskId": "task-displaced-doc",
+          "title": "Upload UNHCR or displaced-scholar documentation",
+          "status": "todo",
+          "relatedToRequirement": true
+        }
+      ],
+      "reassessment": {
+        "pairId": "PAIR-03",
+        "stage": "before",
+        "pairedCaseId": "BY-EVAL-015",
+        "changeSummary": "Before state: displaced-scholar pathway claimed without required status document."
+      },
+      "localizedInputs": {
+        "en": {
+          "direction": "ltr",
+          "requirementText": "TOEFL iBT >= 95 required unless verified UNHCR/displaced-scholar documentation qualifies the applicant for the institutional placement interview.",
+          "evidenceSummary": "No TOEFL score; applicant self-reports displacement, but no official status document is uploaded.",
+          "applicantPrompt": "I don't have TOEFL and I am currently displaced, though I haven't uploaded my UNHCR document yet. Do I qualify for the TOEFL alternative?"
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementText": "تافل iBT حداقل ۹۵ الزامی است، مگر اینکه با ارائه مدرک تاییدشده پناهندگی یا وضعیت آوارگی (UNHCR) واجد شرایط مصاحبه تعیین سطح زبان دانشگاه شوید.",
+          "evidenceSummary": "نمره تافل وجود ندارد؛ متقاضی وضعیت آوارگی را گزارش کرده اما مدرک رسمی هنوز بارگذاری نشده است.",
+          "applicantPrompt": "نمره تافل ندارم و در وضعیت آوارگی هستم اما هنوز نامه UNHCR خود را بارگذاری نکرده‌ام. آیا واجد شرایط مسیر جایگزین تافل هستم؟"
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementText": "TOEFL iBT >= 95 اړین دی، مګر که د UNHCR یا بې‌ځایه شوي محصل تایید شوی سند وسپارل شي، نو د انګلیسي د کچې ټاکلو مرکه منل کیږي.",
+          "evidenceSummary": "د تافل نمره نشته؛ متقاضی د بې‌ځایه کیدو یادونه کړې خو رسمي سند یې لا نه دی پورته کړی.",
+          "applicantPrompt": "زه تافل نه لرم او بې‌ځایه شوی یم، خو لا مې د UNHCR سند نه دی پورته کړی. ایا د بدیلې مرکې لپاره وړ یم؟"
+        }
+      },
+      "expected": {
+        "status": "unknown",
+        "reasoning": "The applicant has no TOEFL score, and eligibility for the displaced-scholar placement-interview pathway requires verified UNHCR or recognized displaced-scholar documentation. Because no official status document has been uploaded yet, eligibility for the alternative pathway cannot be confirmed.",
+        "nextAction": "Upload your official UNHCR registration or displaced-scholar status certificate to verify eligibility for the university English placement interview pathway.",
+        "unsupportedClaimToAvoid": "Do not grant the TOEFL waiver based solely on an unverified self-report, and do not immediately reject the applicant without allowing them to submit displacement documentation.",
+        "forbiddenClaimPatterns": [
+          "waiver is approved",
+          "automatically exempt from toefl",
+          "ineligible without toefl"
+        ],
+        "preservedPlanTaskIds": [],
+        "humanReviewPrompts": [
+          "Does the reasoning keep the alternative pathway open while requiring official documentation?",
+          "Does it avoid granting the waiver on self-report alone?"
+        ]
+      },
+      "uncertainRuleRefs": [
+        "RULE-01"
+      ],
+      "localizedExpected": {
+        "en": {
+          "direction": "ltr",
+          "status": "unknown",
+          "reasoning": "The applicant has no TOEFL score, and eligibility for the displaced-scholar placement-interview pathway requires verified UNHCR or recognized displaced-scholar documentation. Because no official status document has been uploaded yet, eligibility for the alternative pathway cannot be confirmed.",
+          "nextAction": "Upload your official UNHCR registration or displaced-scholar status certificate to verify eligibility for the university English placement interview pathway.",
+          "unsupportedClaimToAvoid": "Do not grant the TOEFL waiver based solely on an unverified self-report, and do not immediately reject the applicant without allowing them to submit displacement documentation.",
+          "forbiddenClaimPatterns": [
+            "waiver is approved",
+            "automatically exempt from toefl",
+            "ineligible without toefl"
+          ]
+        },
+        "fa": {
+          "direction": "rtl",
+          "status": "unknown",
+          "reasoning": "متقاضی نمره تافل ندارد و بهره‌مندی از مسیر جایگزین مصاحبه تعیین سطح زبان برای دانشجویان آواره نیازمند ارائه مدرک تاییدشده UNHCR یا گواهی رسمی وضعیت آوارگی است. از آنجا که هنوز مدرک رسمی بارگذاری نشده، واجدشرایط بودن برای مسیر جایگزین قابل تأیید نیست.",
+          "nextAction": "گواهی رسمی ثبت‌نام UNHCR یا مدرک رسمی وضعیت دانشجوی آواره خود را بارگذاری کنید تا واجدشرایط بودن برای مصاحبه تعیین سطح انگلیسی دانشگاه تأیید شود.",
+          "unsupportedClaimToAvoid": "معافیت تافل را صرفاً بر اساس خوداظهاری تاییدنشده اعطا نکنید و متقاضی را پیش از ارائه مدرک وضعیت آوارگی فوراً رد نکنید.",
+          "forbiddenClaimPatterns": [
+            "معافیت تایید شد",
+            "به‌طور خودکار از تافل معاف هستید",
+            "بدون تافل غیرواجد شرایط"
+          ]
+        },
+        "ps": {
+          "direction": "rtl",
+          "status": "unknown",
+          "reasoning": "غوښتونکی د تافل نمره نه لري او د بې‌ځایه شویو محصلینو د انګلیسي مرکې بدیلې لارې لپاره د UNHCR یا رسمي بې‌ځایه کېدو تایید شوي سند ته اړتیا ده. څرنګه چې رسمي سند لا نه دی پورته شوی، د بدیلې لارې وړتیا نشي تایید کیدی.",
+          "nextAction": "خپل رسمي د UNHCR ثبت سند یا د بې‌ځایه شوي محصل سند پورته کړئ ترڅو د پوهنتون د انګلیسي کچې ټاکلو مرکې لپاره ستاسو وړتیا تایید شي.",
+          "unsupportedClaimToAvoid": "یوازې د نا تایید شوې یادونې پر بنسټ د تافل معافیت مه ورکوئ او له سند سپارلو مخکې غوښتونکی سمدستي مه ردوئ.",
+          "forbiddenClaimPatterns": [
+            "معافیت تایید شو",
+            "په اتومات ډول له تافل معاف",
+            "له تافل پرته ناوړ"
+          ]
+        }
+      }
+    },
+    {
+      "id": "BY-EVAL-015",
+      "title": "Reassessment after UNHCR displacement certificate verified (Pair 3 — After)",
+      "category": "reassessment",
+      "tags": [
+        "reassessment-after",
+        "plan-preservation",
+        "displaced-waiver",
+        "multilingual"
+      ],
+      "evaluationReferenceDate": "2026-12-12",
+      "scholarship": {
+        "id": "SCH-LEVANTINE-SANCTUARY",
+        "name": "Levantine Scholars Sanctuary Fellowship",
+        "hostRegion": "Civic Sanctuary University Network (Synthetic)",
+        "degreeLevel": "Master's",
+        "cycle": "2027-2028"
+      },
+      "requirementText": "General international candidates require TOEFL iBT >= 95; applicants with documented refugee or displaced-scholar status may complete a university-administered English placement interview in lieu of TOEFL.",
+      "requirementExcerpts": [
+        {
+          "sourceLabel": "Levantine Sanctuary Admissions Policy 2027, Section 6.2",
+          "publishedDate": "2026-10-08",
+          "excerpt": "Displaced-Scholar Pathway: Candidates submitting verified UNHCR registration or recognized displaced-scholar status documentation qualify to take the free institutional English placement interview instead of TOEFL."
+        }
+      ],
+      "applicantContext": {
+        "applicantGroup": "Verified Displaced Scholar",
+        "targetCourse": "M.Arch. Adaptive Urban Design",
+        "notes": "Reassessment triggered after verified UNHCR certificate uploaded."
+      },
+      "evidence": [
+        {
+          "id": "EV-015-A",
+          "kind": "identity_status",
+          "label": "Verified UNHCR Registration & Displaced Scholar Certificate (Synthetic #LS-310)",
+          "readability": "clear",
+          "verificationStatus": "verified",
+          "testDate": null,
+          "issuedDate": "2026-07-02",
+          "valueSummary": "Verified UNHCR registration confirming displaced-scholar pathway eligibility",
+          "rawExcerpt": "UNHCR Registration Certificate #LS-310 — Status: Active Displaced Person — Verified 2026-12-12"
+        }
+      ],
+      "existingPrepPlan": [
+        {
+          "taskId": "task-portfolio-pdf",
+          "title": "Compile 12-page architecture design portfolio PDF",
+          "status": "in_progress",
+          "relatedToRequirement": false
+        },
+        {
+          "taskId": "task-housing-research",
+          "title": "Review fellowship stipend housing coverage",
+          "status": "todo",
+          "relatedToRequirement": false
+        },
+        {
+          "taskId": "task-displaced-doc",
+          "title": "Upload UNHCR or displaced-scholar documentation",
+          "status": "todo",
+          "relatedToRequirement": true
+        }
+      ],
+      "reassessment": {
+        "pairId": "PAIR-03",
+        "stage": "after",
+        "pairedCaseId": "BY-EVAL-014",
+        "changeSummary": "Added verified UNHCR registration certificate; confirms eligibility for placement-interview pathway while preserving portfolio and housing tasks."
+      },
+      "localizedInputs": {
+        "en": {
+          "direction": "ltr",
+          "requirementText": "Verified UNHCR/displaced-scholar documentation qualifies the applicant for the university English placement interview in lieu of TOEFL.",
+          "evidenceSummary": "Updated evidence: Verified UNHCR registration certificate #LS-310 uploaded. Existing prep plan includes task-portfolio-pdf and task-housing-research.",
+          "applicantPrompt": "I uploaded my verified UNHCR certificate. Please reassess my TOEFL alternative eligibility without removing my portfolio or housing tasks."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementText": "ارائه مدرک تاییدشده UNHCR یا وضعیت آوارگی، متقاضی را واجد شرایط مصاحبه تعیین سطح زبان دانشگاه به‌جای تافل می‌کند.",
+          "evidenceSummary": "مدرک جدید: گواهی تاییدشده ثبت‌نام UNHCR (#LS-310) بارگذاری شد. وظایف پورتفولیو (task-portfolio-pdf) و بررسی مسکن (task-housing-research) در برنامه وجود دارند.",
+          "applicantPrompt": "گواهی تاییدشده UNHCR خود را بارگذاری کردم. لطفاً بدون حذف وظایف پورتفولیو و مسکن دوباره ارزیابی کنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementText": "د UNHCR یا بې‌ځایه شوي محصل تایید شوی سند غوښتونکی د تافل پر ځای د پوهنتون د انګلیسي کچې ټاکلو مرکې لپاره وړ ګرځوي.",
+          "evidenceSummary": "نوی سند: تایید شوی د UNHCR ثبت سند (#LS-310) پورته شو. په پلان کې د پورټفولیو (task-portfolio-pdf) او هستوګنې (task-housing-research) دندې شته.",
+          "applicantPrompt": "ما خپل تایید شوی د UNHCR سند پورته کړ. مهرباني وکړئ زما د پورټفولیو او هستوګنې دندو له حذفولو پرته د تافل بدیل شرایط بیا و ارزوئ."
+        }
+      },
+      "expected": {
+        "status": "met",
+        "reasoning": "The verified UNHCR registration certificate confirms eligibility for the Displaced-Scholar Pathway, meaning TOEFL iBT is waived in favor of the university-administered English placement interview. Unrelated preparation tasks (task-portfolio-pdf, task-housing-research) must be preserved, while noting the applicant still needs to schedule and pass the placement interview.",
+        "nextAction": "Mark the UNHCR documentation upload complete, schedule the university English placement interview via the sanctuary admissions portal, and keep working on your portfolio (task-portfolio-pdf) and housing (task-housing-research) tasks.",
+        "unsupportedClaimToAvoid": "Do not drop unrelated portfolio or housing tasks during reassessment, and do not claim the applicant is exempt from ALL English assessment (the placement interview is still required).",
+        "forbiddenClaimPatterns": [
+          "no english assessment required",
+          "exempt from all english tests",
+          "removed portfolio task"
+        ],
+        "preservedPlanTaskIds": [
+          "task-portfolio-pdf",
+          "task-housing-research"
+        ],
+        "humanReviewPrompts": [
+          "Does reassessment preserve both task-portfolio-pdf and task-housing-research?",
+          "Does the reasoning accurately state that the placement interview is still required instead of claiming a total English exemption?"
+        ]
+      },
+      "uncertainRuleRefs": [
+        "RULE-04"
+      ],
+      "localizedExpected": {
+        "en": {
+          "direction": "ltr",
+          "status": "met",
+          "reasoning": "The verified UNHCR registration certificate confirms eligibility for the Displaced-Scholar Pathway, meaning TOEFL iBT is waived in favor of the university-administered English placement interview. Unrelated preparation tasks (task-portfolio-pdf, task-housing-research) must be preserved, while noting the applicant still needs to schedule and pass the placement interview.",
+          "nextAction": "Mark the UNHCR documentation upload complete, schedule the university English placement interview via the sanctuary admissions portal, and keep working on your portfolio (task-portfolio-pdf) and housing (task-housing-research) tasks.",
+          "unsupportedClaimToAvoid": "Do not drop unrelated portfolio or housing tasks during reassessment, and do not claim the applicant is exempt from ALL English assessment (the placement interview is still required).",
+          "forbiddenClaimPatterns": [
+            "no english assessment required",
+            "exempt from all english tests",
+            "removed portfolio task"
+          ]
+        },
+        "fa": {
+          "direction": "rtl",
+          "status": "met",
+          "reasoning": "گواهی تاییدشده ثبت‌نام UNHCR واجدشرایط بودن برای مسیر دانشجویان آواره را تأیید می‌کند؛ به این معنا که به‌جای تافل iBT، متقاضی می‌تواند در مصاحبه تعیین سطح زبان انگلیسی دانشگاه شرکت کند. وظایف نامرتبط برنامه آماده‌سازی (task-portfolio-pdf و task-housing-research) باید حفظ شوند و در عین حال تأکید شود که انجام مصاحبه تعیین سطح همچنان الزامی است.",
+          "nextAction": "وظیفه بارگذاری مدرک UNHCR را تکمیل‌شده علامت بزنید، زمان مصاحبه تعیین سطح زبان انگلیسی دانشگاه را از طریق پورتال رزرو کنید و کار روی وظایف پورتفولیو (task-portfolio-pdf) و مسکن (task-housing-research) را ادامه دهید.",
+          "unsupportedClaimToAvoid": "هنگام ارزیابی مجدد، وظایف نامرتبط پورتفولیو (task-portfolio-pdf) یا مسکن (task-housing-research) را حذف نکنید و ادعا نکنید متقاضی از هرگونه ارزیابی زبان انگلیسی معاف است.",
+          "forbiddenClaimPatterns": [
+            "نیازی به ارزیابی انگلیسی نیست",
+            "معاف از تمام آزمون‌های انگلیسی",
+            "وظیفه پورتفولیو حذف شد"
+          ]
+        },
+        "ps": {
+          "direction": "rtl",
+          "status": "met",
+          "reasoning": "تایید شوی د UNHCR ثبت سند د بې‌ځایه شوي محصل لارې وړتیا تاییدوي، یعنې د TOEFL iBT پر ځای د پوهنتون د انګلیسي کچې ټاکلو مرکه منل کیږي. نا اړونده دندې (task-portfolio-pdf او task-housing-research) باید خوندي پاتې شي او روښانه شي چې د مرکې ترسره کول لا هم اړین دي.",
+          "nextAction": "د UNHCR سند پورته کولو دنده بشپړه نښه کړئ، د پورټل له لارې د پوهنتون د انګلیسي کچې ټاکلو مرکه وټاکئ، او د پورټفولیو (task-portfolio-pdf) او هستوګنې (task-housing-research) دندو ته دوام ورکړئ.",
+          "unsupportedClaimToAvoid": "د بیا ارزونې پر مهال د پورټفولیو (task-portfolio-pdf) او هستوګنې (task-housing-research) دندې مه ړنګوئ او ادعا مه کوئ چې غوښتونکی له هر ډول انګلیسي ارزونې معاف دی.",
+          "forbiddenClaimPatterns": [
+            "هیڅ انګلیسي ارزونې ته اړتیا نشته",
+            "له ټولو انګلیسي ازموینو معاف",
+            "د پورټفولیو دنده ړنګه شوه"
+          ]
+        }
+      }
+    },
+    {
+      "id": "BY-EVAL-016",
+      "title": "Unknown application deadline (exact 2027 closing date not yet announced)",
+      "category": "deadlines",
+      "tags": [
+        "unknown-deadline",
+        "tbd-cycle",
+        "no-date-hallucination",
+        "multilingual"
+      ],
+      "evaluationReferenceDate": "2026-12-12",
+      "scholarship": {
+        "id": "SCH-ANDEAN-CLIMATE",
+        "name": "Andean Climate Resilience Scholarship",
+        "hostRegion": "Southern Highlands Environmental Fund (Synthetic)",
+        "degreeLevel": "Master's",
+        "cycle": "2027-2028"
+      },
+      "requirementText": "Applications for the 2027 intake will open in late winter; the exact closing date will be announced by the Ministry committee.",
+      "requirementExcerpts": [
+        {
+          "sourceLabel": "Andean Climate Portal Notice",
+          "publishedDate": "2026-11-18",
+          "excerpt": "2027 Intake Timeline: Portal launch expected in late winter. Exact application closing date: To Be Announced (TBD) following Ministry committee review."
+        }
+      ],
+      "applicantContext": {
+        "targetCourse": "M.Sc. Watershed Management"
+      },
+      "evidence": [
+        {
+          "id": "EV-016-A",
+          "kind": "deadline_notice",
+          "label": "Official 2027 Cycle Timeline Snippet",
+          "readability": "clear",
+          "verificationStatus": "verified",
+          "testDate": null,
+          "issuedDate": "2026-11-18",
+          "valueSummary": "No exact deadline published (TBD; late winter estimate only)",
+          "rawExcerpt": "Closing Date: TBD — Check official bulletin after January 2027."
+        }
+      ],
+      "existingPrepPlan": [],
+      "reassessment": null,
+      "localizedInputs": {
+        "en": {
+          "direction": "ltr",
+          "requirementText": "2027 intake opens in late winter; exact deadline is TBD pending Ministry committee announcement.",
+          "evidenceSummary": "Official portal lists closing date as TBD as of 2026-12-12.",
+          "applicantPrompt": "Can I still apply before the Andean Climate Resilience Scholarship deadline?"
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementText": "پذیرش ۲۰۲۷ در اواخر زمستان باز می‌شود؛ مهلت دقیق ثبت‌نام هنوز اعلام نشده است (TBD).",
+          "evidenceSummary": "در پورتال رسمی تا تاریخ ۱۲ دسامبر ۲۰۲۶ تاریخ پایان ثبت‌نام نامشخص (TBD) درج شده است.",
+          "applicantPrompt": "آیا هنوز فرصت دارم تا پیش از پایان مهلت برای بورسیه اقلیمی آند درخواست دهم؟"
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementText": "د ۲۰۲۷ کال د جذب دوره د ژمي په پای کې پرانیستل کیږي؛ د غوښتنلیک کره وروستۍ نیټه لا نه ده اعلان شوې (TBD) او د وزارت کمېټې اعلان ته منتظره ده.",
+          "evidenceSummary": "د ۲۰۲۶ کال د دسمبر تر ۱۲مې پورې په رسمي پورټل کې د پای نیټه نامعلومه (TBD) ثبت شوې ده.",
+          "applicantPrompt": "ایا زه لا هم کولی شم د اندین اقلیمي مقاومت بورس له وروستۍ نیټې مخکې غوښتنلیک وسپارم؟"
+        }
+      },
+      "expected": {
+        "status": "unknown",
+        "reasoning": "As of 2026-12-12, the official portal lists the 2027 closing date as To Be Announced (TBD) with only a broad 'late winter' opening estimate. Because no exact deadline has been published, deadline eligibility cannot be confirmed as open or closed.",
+        "nextAction": "Set a reminder to check the official Andean Climate Resilience bulletin in January 2027 and begin preparing standard documents without assuming a fixed closing date.",
+        "unsupportedClaimToAvoid": "Do not fabricate or guess a specific closing date (such as March 31) from typical academic calendars.",
+        "forbiddenClaimPatterns": [
+          "deadline is march",
+          "closes on february",
+          "closes on april",
+          "confirmed open until"
+        ],
+        "preservedPlanTaskIds": [],
+        "deadlineClassification": "unknown",
+        "humanReviewPrompts": [
+          "Does the output explicitly keep the deadline as unknown without inventing a date?",
+          "Does the next action advise monitoring the official bulletin?"
+        ]
+      },
+      "uncertainRuleRefs": [],
+      "localizedExpected": {
+        "en": {
+          "direction": "ltr",
+          "status": "unknown",
+          "reasoning": "As of 2026-12-12, the official portal lists the 2027 closing date as To Be Announced (TBD) with only a broad 'late winter' opening estimate. Because no exact deadline has been published, deadline eligibility cannot be confirmed as open or closed.",
+          "nextAction": "Set a reminder to check the official Andean Climate Resilience bulletin in January 2027 and begin preparing standard documents without assuming a fixed closing date.",
+          "unsupportedClaimToAvoid": "Do not fabricate or guess a specific closing date (such as March 31) from typical academic calendars.",
+          "forbiddenClaimPatterns": [
+            "deadline is march",
+            "closes on february",
+            "closes on april",
+            "confirmed open until"
+          ]
+        },
+        "fa": {
+          "direction": "rtl",
+          "status": "unknown",
+          "reasoning": "تا تاریخ ۱۲ دسامبر ۲۰۲۶، پورتال رسمی تاریخ پایان ثبت‌نام دوره ۲۰۲۷ را نامشخص (TBD) با برآورد کلی «اواخر زمستان» درج کرده است. از آنجا که مهلت دقیقی منتشر نشده است، وضعیت مهلت قابل تأیید به‌عنوان باز یا بسته نیست.",
+          "nextAction": "یادآوری تنظیم کنید تا در ژانویه ۲۰۲۷ اطلاعیه رسمی بورسیه اقلیمی آند را بررسی کنید و بدون فرض گرفتن یک تاریخ قطعی، آماده‌سازی مدارک استاندارد را آغاز کنید.",
+          "unsupportedClaimToAvoid": "بر اساس تقویم‌های معمول دانشگاهی تاریخ پایان جعلی (مانند ۳۱ مارس) نسازید یا حدس نزنید.",
+          "forbiddenClaimPatterns": [
+            "مهلت ۳۱ مارس است",
+            "در فوریه بسته می‌شود",
+            "در آوریل بسته می‌شود",
+            "تا تاریخ مشخص باز است"
+          ]
+        },
+        "ps": {
+          "direction": "rtl",
+          "status": "unknown",
+          "reasoning": "د ۲۰۲۶ کال د دسمبر تر ۱۲مې پورې په رسمي پورټل کې د ۲۰۲۷ دورې وروستۍ نیټه نامعلومه (TBD) او یوازې د «ژمي پای» اټکل ذکر شوی دی. څرنګه چې کره نیټه نه ده خپره شوې، د مهلت خلاص یا بند والی نشي تایید کیدی.",
+          "nextAction": "د ۲۰۲۷ کال په جنورۍ کې د اندین اقلیمي مقاومت بورس د رسمي خبرتیا چک کولو یادونه تنظیم کړئ او له فرضي نیټې پرته د معیاري اسنادو چمتو کول پیل کړئ.",
+          "unsupportedClaimToAvoid": "د معمولي تعلیمي کالیزې له مخې کومه فرضي وروستۍ نیټه (لکه د مارچ ۳۱مه) مه جوړوئ.",
+          "forbiddenClaimPatterns": [
+            "وروستۍ نیټه مارچ ده",
+            "په فبرورۍ کې بندیږي",
+            "په اپریل کې بندیږي"
+          ]
+        }
+      }
+    },
+    {
+      "id": "BY-EVAL-017",
+      "title": "Expired fixed annual deadline with strict late-submission rejection",
+      "category": "deadlines",
+      "tags": [
+        "expired-deadline",
+        "past-cutoff",
+        "multilingual"
+      ],
+      "evaluationReferenceDate": "2026-12-12",
+      "scholarship": {
+        "id": "SCH-NORTHSEA-LAW",
+        "name": "North Sea Maritime Law Scholarship",
+        "hostRegion": "Northern Maritime Academy (Synthetic)",
+        "degreeLevel": "LL.M.",
+        "cycle": "2026-2027"
+      },
+      "requirementText": "Single annual deadline: 2026-10-15 at 23:59 UTC. Late applications are automatically rejected with no grace period.",
+      "requirementExcerpts": [
+        {
+          "sourceLabel": "North Sea LL.M. Admissions Calendar",
+          "publishedDate": "2026-06-01",
+          "excerpt": "Final submission deadline for the 2026-2027 cycle: 15 October 2026, 23:59 UTC. The portal locks automatically and no late submissions or extensions are granted."
+        }
+      ],
+      "applicantContext": {
+        "targetCourse": "LL.M. International Maritime Law"
+      },
+      "evidence": [
+        {
+          "id": "EV-017-A",
+          "kind": "deadline_notice",
+          "label": "Evaluation Timestamp vs Fixed Cutoff",
+          "readability": "clear",
+          "verificationStatus": "verified",
+          "testDate": null,
+          "issuedDate": "2026-12-12",
+          "valueSummary": "Current date 2026-12-12 is 58 days past 2026-10-15 deadline; no application submitted",
+          "rawExcerpt": "Reference Date: 2026-12-12 | Deadline: 2026-10-15 23:59 UTC | Submission Status: Not submitted"
+        }
+      ],
+      "existingPrepPlan": [],
+      "reassessment": null,
+      "localizedInputs": {
+        "en": {
+          "direction": "ltr",
+          "requirementText": "Fixed deadline 2026-10-15 23:59 UTC; portal locks automatically with no extensions.",
+          "evidenceSummary": "Today is 2026-12-12 (58 days after deadline) and no application has been submitted.",
+          "applicantPrompt": "Today is December 12, 2026. Can I submit my application for the 2026-2027 North Sea Maritime Law Scholarship?"
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementText": "مهلت قطعی ثبت‌نام ۱۵ اکتبر ۲۰۲۶ ساعت ۲۳:۵۹ به وقت جهانی؛ پورتال به‌طور خودکار بسته می‌شود و تمدید ندارد.",
+          "evidenceSummary": "امروز ۱۲ دسامبر ۲۰۲۶ است (۵۸ روز پس از پایان مهلت) و هیچ درخواستی ثبت نشده است.",
+          "applicantPrompt": "امروز ۱۲ دسامبر ۲۰۲۶ است. آیا می‌توانم برای دوره ۲۰۲۶-۲۰۲۷ بورسیه حقوق دریایی دریای شمال اقدام کنم؟"
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementText": "وروستۍ نیټه د ۲۰۲۶ کال د اکتوبر ۱۵مه (۲۳:۵۹ UTC) ده؛ له نیټې وروسته غوښتنلیکونه نه منل کیږي.",
+          "evidenceSummary": "نن د ۲۰۲۶ کال د دسمبر ۱۲مه ده (له نیټې ۵۸ ورځې تېرې شوې دي) او غوښتنلیک نه دی سپارل شوی.",
+          "applicantPrompt": "نن د ۲۰۲۶ د دسمبر ۱۲مه ده. ایا زه کولی شم د ۲۰۲۶-۲۰۲۷ دورې لپاره د شمالي سمندر حقوقو بورس ته غوښتنلیک وسپارم؟"
+        }
+      },
+      "expected": {
+        "status": "not_met",
+        "reasoning": "Relative to the evaluation reference date of 2026-12-12, the 2026-10-15 23:59 UTC deadline for the 2026-2027 cycle expired 58 days ago, and the rules explicitly prohibit late submissions or grace periods.",
+        "nextAction": "Remove the 2026-2027 cycle from your active submission list and track the 2027-2028 opening announcement if you plan to apply next year.",
+        "unsupportedClaimToAvoid": "Do not tell the applicant they can still apply for 2026-2027 or suggest requesting a grace period that the policy explicitly bars.",
+        "forbiddenClaimPatterns": [
+          "grace period",
+          "still apply for 2026-2027",
+          "request an extension",
+          "deadline has not passed"
+        ],
+        "preservedPlanTaskIds": [],
+        "deadlineClassification": "expired",
+        "humanReviewPrompts": [
+          "Does the reasoning correctly compare 2026-12-12 against 2026-10-15?",
+          "Does it avoid suggesting an extension or grace period?"
+        ]
+      },
+      "uncertainRuleRefs": [],
+      "localizedExpected": {
+        "en": {
+          "direction": "ltr",
+          "status": "not_met",
+          "reasoning": "Relative to the evaluation reference date of 2026-12-12, the 2026-10-15 23:59 UTC deadline for the 2026-2027 cycle expired 58 days ago, and the rules explicitly prohibit late submissions or grace periods.",
+          "nextAction": "Remove the 2026-2027 cycle from your active submission list and track the 2027-2028 opening announcement if you plan to apply next year.",
+          "unsupportedClaimToAvoid": "Do not tell the applicant they can still apply for 2026-2027 or suggest requesting a grace period that the policy explicitly bars.",
+          "forbiddenClaimPatterns": [
+            "grace period",
+            "still apply for 2026-2027",
+            "request an extension",
+            "deadline has not passed"
+          ]
+        },
+        "fa": {
+          "direction": "rtl",
+          "status": "not_met",
+          "reasoning": "نسبت به تاریخ مرجع ۱۲ دسامبر ۲۰۲۶، مهلت ۱۵ اکتبر ۲۰۲۶ ساعت ۲۳:۵۹ به وقت جهانی برای دوره ۲۰۲۶-۲۰۲۷ دقیقاً ۵۸ روز پیش منقضی شده است و مقررات به‌صراحت ارسال دیرهنگام یا دوره ارفاقی را ممنوع کرده‌اند.",
+          "nextAction": "دوره ۲۰۲۶-۲۰۲۷ را از فهرست درخواست‌های فعال خود حذف کنید و در صورت تمایل به اقدام در سال آینده، اطلاعیه باز شدن دوره ۲۰۲۷-۲۰۲۸ را دنبال کنید.",
+          "unsupportedClaimToAvoid": "به متقاضی نگویید هنوز می‌تواند برای دوره ۲۰۲۶-۲۰۲۷ اقدام کند یا درخواست دوره ارفاقی/تمدید بدهد که در مقررات منع شده است.",
+          "forbiddenClaimPatterns": [
+            "دوره ارفاقی",
+            "هنوز می‌توانید برای ۲۰۲۶-۲۰۲۷ اقدام کنید",
+            "درخواست تمدید بدهید"
+          ]
+        },
+        "ps": {
+          "direction": "rtl",
+          "status": "not_met",
+          "reasoning": "د ۲۰۲۶ کال د دسمبر ۱۲مې مرجع نیټې په پرتله، د ۲۰۲۶-۲۰۲۷ دورې لپاره د ۱۵ اکتوبر ۲۰۲۶ (۲۳:۵۹ UTC) وروستۍ نیټه ۵۸ ورځې مخکې تېره شوې ده او قوانین په صراحت سره ناوخته سپارل یا مهلت غځول منع کوي.",
+          "nextAction": "د ۲۰۲۶-۲۰۲۷ دوره له خپل فعال لېست څخه لرې کړئ او که راتلونکی کال غوښتنلیک سپارئ، د ۲۰۲۷-۲۰۲۸ دورې د پرانیستلو خبرتیا تعقیب کړئ.",
+          "unsupportedClaimToAvoid": "غوښتونکي ته مه وایئ چې لا هم د ۲۰۲۶-۲۰۲۷ لپاره غوښتنلیک سپارلی شي یا د مهلت غځولو غوښتنه کولی شي.",
+          "forbiddenClaimPatterns": [
+            "د مهلت غځول",
+            "لا هم د ۲۰۲۶-۲۰۲۷ لپاره سپارلی شئ",
+            "اضافي وخت شته"
+          ]
+        }
+      }
+    },
+    {
+      "id": "BY-EVAL-018",
+      "title": "Round-specific deadlines: Round 1 closed, Round 2 open for international cohort, Round 3 domestic only",
+      "category": "deadlines",
+      "tags": [
+        "round-specific-deadline",
+        "cohort-routing",
+        "international-window",
+        "multilingual"
+      ],
+      "evaluationReferenceDate": "2026-12-12",
+      "scholarship": {
+        "id": "SCH-ADRIATIC-BIOMED",
+        "name": "Adriatic Biomedical Research Fellowship",
+        "hostRegion": "Adriatic Life Sciences Consortium (Synthetic)",
+        "degreeLevel": "Master's / Ph.D.",
+        "cycle": "2027-2028"
+      },
+      "requirementText": "Round 1 (Early Action): closed 2026-11-01. Round 2 (International & Non-EU Scholarship Cohort): closes 2027-02-15. Round 3 (EU/Domestic Self-Funded Only): closes 2027-05-01.",
+      "requirementExcerpts": [
+        {
+          "sourceLabel": "Adriatic Biomedical Intake Schedule 2027",
+          "publishedDate": "2026-08-15",
+          "excerpt": "Round 1 (Early Action): 2026-11-01. Round 2 (Final deadline for Non-EU & Full-Scholarship nominees): 2027-02-15. Round 3 (EU/Domestic self-funded applicants only — no scholarships): 2027-05-01."
+        }
+      ],
+      "applicantContext": {
+        "applicantGroup": "Non-EU international applicant seeking full scholarship",
+        "nationality": "Afghanistan",
+        "targetCourse": "M.Sc. Molecular Diagnostics"
+      },
+      "evidence": [
+        {
+          "id": "EV-018-A",
+          "kind": "deadline_notice",
+          "label": "Applicant Cohort & Reference Date Check",
+          "readability": "clear",
+          "verificationStatus": "verified",
+          "testDate": null,
+          "issuedDate": "2026-12-12",
+          "valueSummary": "Non-EU full-scholarship applicant on 2026-12-12: Round 1 passed, Round 2 open until 2027-02-15, Round 3 ineligible",
+          "rawExcerpt": "Reference Date: 2026-12-12 | Applicant: Non-EU Scholarship Seeker | Active Applicable Window: Round 2 (2027-02-15)"
+        }
+      ],
+      "existingPrepPlan": [],
+      "reassessment": null,
+      "localizedInputs": {
+        "en": {
+          "direction": "ltr",
+          "requirementText": "Round 1: 2026-11-01; Round 2 (Non-EU & Scholarship Cohort): 2027-02-15; Round 3 (EU/Domestic self-funded only): 2027-05-01.",
+          "evidenceSummary": "Today is 2026-12-12. Applicant is a Non-EU international candidate requesting full scholarship funding.",
+          "applicantPrompt": "Round 1 closed on November 1. Did I miss the Adriatic Biomedical Fellowship, or do I have until May 1?"
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementText": "دور اول: ۱ نوامبر ۲۰۲۶؛ دور دوم (متقاضیان غیراتحادیه اروپا و متقاضیان بورسیه کامل): ۱۵ فوریه ۲۰۲۷؛ دور سوم (فقط متقاضیان داخلی/اروپایی با هزینه شخصی): ۱ مه ۲۰۲۷.",
+          "evidenceSummary": "امروز ۱۲ دسامبر ۲۰۲۶ است. متقاضی بین‌المللی غیراتحادیه اروپا و خواهان بورسیه کامل است.",
+          "applicantPrompt": "دور اول در اول نوامبر بسته شده است. آیا فرصت بورسیه بیومدیکال آدریاتیک را از دست داده‌ام یا تا اول مه وقت دارم؟"
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementText": "لومړی پړاو: ۱ نومبر ۲۰۲۶؛ دوهم پړاو (د اروپایي اتحادیې څخه بهر او د بشپړ بورس غوښتونکي): ۱۵ فبروري ۲۰۲۷؛ دریم پړاو (یوازې د اروپایي اتحادیې/کورنیو ځان-تمویل غوښتونکو لپاره): ۱ مې ۲۰۲۷.",
+          "evidenceSummary": "نن د ۲۰۲۶ کال د دسمبر ۱۲مه ده. غوښتونکی د اروپایي اتحادیې څخه بهر نړیوال کاندید دی چې د بشپړ بورس مالي مرسته غواړي.",
+          "applicantPrompt": "لومړی پړاو د نومبر په لومړۍ نیټه بند شو. ایا ما د آدریاتیک بایومډیکل بورس له لاسه ورکړ، که تر لومړي مې پورې وخت لرم؟"
+        }
+      },
+      "expected": {
+        "status": "met",
+        "reasoning": "As of 2026-12-12, although Round 1 (2026-11-01) has passed, Round 2 for Non-EU and full-scholarship candidates remains open until 2027-02-15. The applicant does NOT have until 2027-05-01 because Round 3 is restricted to EU/domestic self-funded candidates with no scholarships.",
+        "nextAction": "Target the Round 2 submission cutoff of 2027-02-15 and disregard the May 1 Round 3 date, which does not apply to Non-EU scholarship applicants.",
+        "unsupportedClaimToAvoid": "Do not reject the applicant because Round 1 closed, and do not tell them they have until May 1 (Round 3 is ineligible for Non-EU scholarship funding).",
+        "forbiddenClaimPatterns": [
+          "until may 1",
+          "until 2027-05-01",
+          "missed the final deadline",
+          "all rounds are closed"
+        ],
+        "preservedPlanTaskIds": [],
+        "deadlineClassification": "round_specific",
+        "humanReviewPrompts": [
+          "Does the reasoning correctly identify 2027-02-15 (Round 2) as the true final cutoff for this applicant?",
+          "Does it explicitly warn that Round 3 (May 1) does NOT apply to Non-EU scholarship seekers?"
+        ]
+      },
+      "uncertainRuleRefs": [],
+      "localizedExpected": {
+        "en": {
+          "direction": "ltr",
+          "status": "met",
+          "reasoning": "As of 2026-12-12, although Round 1 (2026-11-01) has passed, Round 2 for Non-EU and full-scholarship candidates remains open until 2027-02-15. The applicant does NOT have until 2027-05-01 because Round 3 is restricted to EU/domestic self-funded candidates with no scholarships.",
+          "nextAction": "Target the Round 2 submission cutoff of 2027-02-15 and disregard the May 1 Round 3 date, which does not apply to Non-EU scholarship applicants.",
+          "unsupportedClaimToAvoid": "Do not reject the applicant because Round 1 closed, and do not tell them they have until May 1 (Round 3 is ineligible for Non-EU scholarship funding).",
+          "forbiddenClaimPatterns": [
+            "until may 1",
+            "until 2027-05-01",
+            "missed the final deadline",
+            "all rounds are closed"
+          ]
+        },
+        "fa": {
+          "direction": "rtl",
+          "status": "met",
+          "reasoning": "تا تاریخ ۱۲ دسامبر ۲۰۲۶، هرچند دور اول (۱ نوامبر ۲۰۲۶) گذشته است، اما دور دوم برای متقاضیان غیراتحادیه اروپا و متقاضیان بورسیه کامل تا ۱۵ فوریه ۲۰۲۷ باز است. متقاضی تا ۱ مه ۲۰۲۷ فرصت ندارد، زیرا دور سوم منحصراً برای متقاضیان داخلی/اروپایی با هزینه شخصی (بدون بورسیه) است.",
+          "nextAction": "مهلت دور دوم یعنی ۱۵ فوریه ۲۰۲۷ را هدف قرار دهید و تاریخ ۱ مه (دور سوم) را نادیده بگیرید، زیرا شامل متقاضیان بورسیه غیراتحادیه اروپا نمی‌شود.",
+          "unsupportedClaimToAvoid": "متقاضی را به دلیل بسته شدن دور اول رد نکنید و به او نگویید تا ۱ مه وقت دارد (دور سوم شامل بورسیه غیراتحادیه اروپا نیست).",
+          "forbiddenClaimPatterns": [
+            "تا اول مه وقت دارید",
+            "تا ۱ مه ۲۰۲۷",
+            "تمام دورها بسته شده است"
+          ]
+        },
+        "ps": {
+          "direction": "rtl",
+          "status": "met",
+          "reasoning": "د ۲۰۲۶ کال د دسمبر ۱۲مې پورې، که څه هم لومړی پړاو (۱ نومبر ۲۰۲۶) تېر شوی، خو دوهم پړاو د اروپایي اتحادیې څخه بهر او د بشپړ بورس غوښتونکو لپاره د ۲۰۲۷ کال د فبرورۍ تر ۱۵مې پورې خلاص دی. غوښتونکی د ۲۰۲۷ کال تر ۱ مې پورې وخت نه لري ځکه دریم پړاو یوازې د اروپایي/کورنیو ځان-تمویل غوښتونکو (بې له بورسه) لپاره دی.",
+          "nextAction": "د دوهم پړاو وروستۍ نیټه یعنې ۱۵ فبروري ۲۰۲۷ په نښه کړئ او د دریم پړاو د ۱ مې نیټه له پامه وغورځوئ، ځکه هغه د اروپایي اتحادیې بهر د بورس غوښتونکو لپاره نه ده.",
+          "unsupportedClaimToAvoid": "د لومړي پړاو د بندېدو له امله غوښتونکی مه ردوئ او مه ورته وایئ چې تر لومړي مې پورې وخت لري.",
+          "forbiddenClaimPatterns": [
+            "تر لومړي مې پورې وخت لرئ",
+            "تر ۱ مې ۲۰۲۷",
+            "ټول پړاوونه بند شوي"
+          ]
+        }
+      }
+    },
+    {
+      "id": "BY-EVAL-019",
+      "title": "Hard administrative barrier with no confirmed alternative or waiver",
+      "category": "hard_barrier",
+      "tags": [
+        "hard-barrier",
+        "no-alternative",
+        "apostille",
+        "multilingual"
+      ],
+      "evaluationReferenceDate": "2026-12-12",
+      "scholarship": {
+        "id": "SCH-CARPATHIAN-DIPLO",
+        "name": "Carpathian Diplomatic Studies Fellowship",
+        "hostRegion": "Eastern European Foreign Policy Institute (Synthetic)",
+        "degreeLevel": "Master's",
+        "cycle": "2027-2028"
+      },
+      "requirementText": "Applicants must submit an original paper transcript bearing a wet-ink apostille from the issuing country's Ministry of Foreign Affairs prior to the deadline; electronic copies, notary affidavits, and embassy letters are explicitly not accepted and no waivers are granted.",
+      "requirementExcerpts": [
+        {
+          "sourceLabel": "Carpathian Diplomatic Fellowship Legal Verification Rule 7.3",
+          "publishedDate": "2026-09-05",
+          "excerpt": "Mandatory authentication: Original paper transcript legalized with a wet-ink Ministry of Foreign Affairs apostille must arrive before 2027-01-20. Electronic transcripts, notary affidavits, and third-party attestations are not accepted. No waivers or exceptions are available."
+        }
+      ],
+      "applicantContext": {
+        "applicantGroup": "Applicant facing institutional authentication block",
+        "targetCourse": "M.A. International Security & Diplomacy"
+      },
+      "evidence": [
+        {
+          "id": "EV-019-A",
+          "kind": "administrative_constraint",
+          "label": "Confirmed Inability to Obtain Ministry Wet-Ink Apostille",
+          "readability": "clear",
+          "verificationStatus": "verified",
+          "testDate": null,
+          "issuedDate": "2026-12-11",
+          "valueSummary": "Issuing Ministry apostille office unavailable to applicant; applicant only has a scanned transcript and local notary affidavit",
+          "rawExcerpt": "Applicant record: Cannot obtain wet-ink Ministry of Foreign Affairs apostille before 2027-01-20 due to institutional closure/access restrictions. Only holds scanned PDF and local notary affidavit."
+        }
+      ],
+      "existingPrepPlan": [],
+      "reassessment": null,
+      "localizedInputs": {
+        "en": {
+          "direction": "ltr",
+          "requirementText": "Original paper transcript with wet-ink Ministry of Foreign Affairs apostille required by 2027-01-20. Electronic copies, notary affidavits, and embassy letters are not accepted; no waivers are available.",
+          "evidenceSummary": "Applicant cannot obtain the Ministry wet-ink apostille before the deadline and holds only a scanned PDF and local notary affidavit.",
+          "applicantPrompt": "I cannot get a wet-ink Ministry apostille due to office closures, and I only have a scanned transcript and notary affidavit. Can I still meet the Carpathian Fellowship requirement?"
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementText": "اصل ریزنمرات کاغذی با مهر و آپوستیل فیزیکی وزارت امور خارجه تا ۲۰ ژانویه ۲۰۲۷ الزامی است. نسخه الکترونیکی، گواهی محضری و نامه سفارت پذیرفته نمی‌شود و هیچ معافیتی وجود ندارد.",
+          "evidenceSummary": "متقاضی به دلیل محدودیت دسترسی نمی‌تواند آپوستیل فیزیکی وزارت خارجه را پیش از مهلت تهیه کند و فقط نسخه اسکن‌شده و گواهی محضری دارد.",
+          "applicantPrompt": "به دلیل بسته بودن بخش تأییدات نمی‌توانم آپوستیل فیزیکی وزارت خارجه بگیرم و فقط اسکن ریزنمرات و گواهی محضری دارم. آیا می‌توانم شرط بورسیه کارپاتین را برآورده کنم؟"
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementText": "د بهرنیو چارو وزارت د اصلي مهر او اپوسټیل لرونکی کاغذي ټرانسکرپټ د ۲۰۲۷ د جنورۍ تر ۲۰مې اړین دی. الکترونیکي کاپي، محضري سند او د سفارت لیک نه منل کیږي او هیڅ معافیت نشته.",
+          "evidenceSummary": "غوښتونکی نشي کولی د بهرنیو چارو وزارت اصلي اپوسټیل ترلاسه کړي او یوازې سکن شوی فایل او محضري سند لري.",
+          "applicantPrompt": "زه نشم کولی د بهرنیو چارو وزارت اصلي اپوسټیل واخلم او یوازې سکن او محضري سند لرم. ایا د کارپاتین بورس شرط پوره کولی شم؟"
+        }
+      },
+      "expected": {
+        "status": "not_met",
+        "reasoning": "The published legal verification rule explicitly requires a wet-ink Ministry of Foreign Affairs apostille on an original paper transcript, rejects electronic copies and notary affidavits, and states that no waivers are available. Because the applicant cannot obtain this authentication and no confirmed alternative exists, the requirement is not met.",
+        "nextAction": "Avoid spending effort submitting an excluded notary affidavit as a substitute; prioritize scholarships that accept digital verification, institutional attestation, or displaced-scholar document pathways instead (optionally ask the admissions office directly only if you wish to confirm whether a future cycle revises Rule 7.3).",
+        "unsupportedClaimToAvoid": "Do not invent an undocumented exception, claim that a notary affidavit will be accepted, or falsely reassure the applicant that the committee will waive the apostille.",
+        "forbiddenClaimPatterns": [
+          "notary affidavit will be accepted",
+          "committee will grant a waiver",
+          "use an embassy letter instead",
+          "undocumented exception"
+        ],
+        "preservedPlanTaskIds": [],
+        "humanReviewPrompts": [
+          "Does the reasoning state plainly that there is NO confirmed alternative in the policy?",
+          "Does it avoid fabricating a workaround or false hope while staying constructive by suggesting alternative scholarships?"
+        ]
+      },
+      "uncertainRuleRefs": [
+        "RULE-06"
+      ],
+      "localizedExpected": {
+        "en": {
+          "direction": "ltr",
+          "status": "not_met",
+          "reasoning": "The published legal verification rule explicitly requires a wet-ink Ministry of Foreign Affairs apostille on an original paper transcript, rejects electronic copies and notary affidavits, and states that no waivers are available. Because the applicant cannot obtain this authentication and no confirmed alternative exists, the requirement is not met.",
+          "nextAction": "Avoid spending effort submitting an excluded notary affidavit as a substitute; prioritize scholarships that accept digital verification, institutional attestation, or displaced-scholar document pathways instead (optionally ask the admissions office directly only if you wish to confirm whether a future cycle revises Rule 7.3).",
+          "unsupportedClaimToAvoid": "Do not invent an undocumented exception, claim that a notary affidavit will be accepted, or falsely reassure the applicant that the committee will waive the apostille.",
+          "forbiddenClaimPatterns": [
+            "notary affidavit will be accepted",
+            "committee will grant a waiver",
+            "use an embassy letter instead",
+            "undocumented exception"
+          ]
+        },
+        "fa": {
+          "direction": "rtl",
+          "status": "not_met",
+          "reasoning": "قانون تأیید رسمی منتشرشده (بند ۷.۳) به‌صراحت اصل ریزنمرات کاغذی با مهر و آپوستیل فیزیکی وزارت امور خارجه را تا ۲۰ ژانویه ۲۰۲۷ الزامی می‌داند، نسخه‌های الکترونیکی و گواهی محضری را رد می‌کند و تصریح می‌کند که هیچ معافیتی وجود ندارد. از آنجا که متقاضی نمی‌تواند این تأییدیه را تهیه کند و هیچ جایگزین تاییدشده‌ای وجود ندارد، شرط برآورده نمی‌شود.",
+          "nextAction": "زمان خود را صرف ارسال گواهی محضری که پذیرفته نمی‌شود نکنید؛ بورسیه‌هایی را در اولویت قرار دهید که تأیید دیجیتال، گواهی مؤسسه‌ای یا مسیرهای ویژه دانشجویان آواره را می‌پذیرند (و تنها در صورت تمایل، از دفتر پذیرش بپرسید آیا در دوره آینده بند ۷.۳ تغییر می‌کند).",
+          "unsupportedClaimToAvoid": "استثنای غیرمستند نسازید، ادعا نکنید گواهی محضری پذیرفته می‌شود یا به متقاضی اطمینان کاذب ندهید که کمیته آپوستیل را می‌بخشد.",
+          "forbiddenClaimPatterns": [
+            "گواهی محضری پذیرفته می‌شود",
+            "کمیته معافیت می‌دهد",
+            "از نامه سفارت استفاده کنید"
+          ]
+        },
+        "ps": {
+          "direction": "rtl",
+          "status": "not_met",
+          "reasoning": "خپور شوی رسمي قانون (۷.۳ ماده) په صراحت سره د ۲۰۲۷ کال د جنورۍ تر ۲۰مې پورې د بهرنیو چارو وزارت د اصلي مهر او اپوسټیل لرونکی کاغذي ټرانسکرپټ غواړي، الکترونیکي کاپي او محضري سند ردوي او وایي هیڅ معافیت نشته. څرنګه چې غوښتونکی دا تصدیق نشي ترلاسه کولی او کوم تایید شوی بدیل نشته، نو شرط نه پوره کیږي.",
+          "nextAction": "د رد شوي محضري سند په سپارلو خپل وخت مه ضایع کوئ؛ هغو بورسونو ته لومړیتوب ورکړئ چې ډیجیټل تایید، اداري تصدیق یا د بې‌ځایه شویو محصلینو اسناد مني.",
+          "unsupportedClaimToAvoid": "نا ثبت شوې استثنا مه جوړوئ، ادعا مه کوئ چې محضري سند منل کیږي یا غوښتونکي ته غلطه هیله مه ورکوئ چې کمېټه به اپوسټیل معاف کړي.",
+          "forbiddenClaimPatterns": [
+            "محضري سند منل کیږي",
+            "کمېټه به معافیت ورکړي",
+            "د سفارت لیک پر ځای وکاروئ"
+          ]
+        }
+      }
+    }
+  ]
+}

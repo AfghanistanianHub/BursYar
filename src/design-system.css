@@ -223,6 +223,7 @@ html[dir=rtl] .site .editorial-nav a::after{--origin:right}
 html:has(.account-dialog[open]) {overflow:hidden}
 .site .account-dialog h2 {font-size:1.2rem; margin:0 0 var(--s4)}
 .site .account-dialog p {margin-block:var(--s3); overflow-wrap:anywhere}
+.site .account-dialog .bx-account-identity {font-weight:700; color:var(--ink)}
 .site .account-dialog p:empty {display:none}
 .site .account-dialog button,.site .account-dialog a {
  min-block-size:44px; padding:10px 14px; white-space:normal;

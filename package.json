@@ -43,6 +43,7 @@
     "check:mac": "node verification/macos-start.mjs check",
     "diagnose:mac": "node verification/macos-start.mjs diagnose",
     "test:evaluation": "node verification/evaluate.mjs",
+    "test:evaluation:kit": "node --test tests/evaluation-kit.test.js",
     "rehearsal:smoke": "node verification/rehearsal-smoke.mjs",
     "release:check": "node scripts/release-check.mjs",
     "check:research": "node scripts/check-research.mjs",
@@ -95,7 +96,8 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
     "@firebase/rules-unit-testing": "^6.0.0",
-    "@playwright/test": "^1.56.1",
+    "@playwright/test": "^1.65.2",
+    "ajv": "^8.20.0",
     "firebase-tools": "^15.34.1"
   },
   "packageManager": "npm@11.9.0"

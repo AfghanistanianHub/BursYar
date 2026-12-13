@@ -196,7 +196,7 @@ test('ordinary deep links scroll after opening their disclosure',()=>{
 
 
 test('language rerenders preserve live document and assessment progress',()=>{
- assert.match(main,/let dashboard, signedIn=false, signedInUid, documentStatus, hasLocalAssessment=false/);
+ assert.match(main,/let dashboard, signedIn=false, signedInUid, signedInName='', documentStatus, hasLocalAssessment=false/);
  assert.ok(!main.includes('mountJourney(document.querySelector(\'#journey-nav-mount\'),state.language);\nhasLocalAssessment=false;'));
  assert.ok(!main.includes('mountJourney(document.querySelector(\'#journey-nav-mount\'),state.language);\nhasLocalAssessment=false;\ndocumentStatus=undefined;'));
  assert.match(main,/document\.addEventListener\('bursyar:document-status'/);

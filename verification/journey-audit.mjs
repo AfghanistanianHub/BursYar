@@ -35,7 +35,7 @@ const api=createInferenceServer({
 await new Promise(resolve=>api.listen(0,'127.0.0.1',resolve));
 const apiUrl=`http://127.0.0.1:${api.address().port}`;
 
-const authModule=(mode,uid='audit-user')=>`let current=${mode==='signedIn'?`{uid:'${uid}'}`:'null'};const listeners=new Set();
+const authModule=(mode,uid='audit-user')=>`let current=${mode==='signedIn'?`{uid:'${uid}',displayName:'Synthetic Student'}`:'null'};const listeners=new Set();
 const set=user=>{current=user;for(const listener of listeners)listener(user);};
 window.__setAuditUser=set;
 // Mirror the real module's export surface exactly; a missing named export
@@ -43,7 +43,7 @@ window.__setAuditUser=set;
 // Like Firebase's onAuthStateChanged, keep every subscriber instead of one.
 export function keepSignedIn(){return false;}
 export function setKeepSignedIn(){}
-export async function signIn(){set({uid:'${uid}'});}
+export async function signIn(){set({uid:'${uid}',displayName:'Synthetic Student'});}
 export async function signOut(){set(null);}
 export async function onAuthChange(callback){listeners.add(callback);setTimeout(()=>callback(current),0);return ()=>listeners.delete(callback);}
 export async function getInferenceToken(){if(current)return current.uid;throw Object.assign(Error('Sign in required'),{code:'signInRequired'});}
@@ -103,6 +103,15 @@ try{
     if(actions!==2)throw Error(`expected 2 hero actions, found ${actions}`);
     if(await page.locator('.guided-option').count())throw Error('a second row of start choices is back');
     return `${actions} actions; h1="${(await text(page,'main h1')).slice(0,60)}"`;
+  });
+  await check('A01','the account dialog shows the signed-in Google display name',async()=>{
+    await page.locator('.site .account > summary').click();
+    const identity=page.locator('#account-controls .bx-account-identity');
+    await identity.waitFor({state:'visible'});
+    const name=await text(page,'#account-controls .bx-account-identity');
+    if(!name.includes('Synthetic Student'))throw Error(`account name missing: "${name}"`);
+    await page.locator('.site .account-dialog .bx-auth-browse').click();
+    return name;
   });
   await check('J02','"Get started" entry is reachable and the link resolves',async()=>{
     const href=await page.locator('.header-start').getAttribute('href');
