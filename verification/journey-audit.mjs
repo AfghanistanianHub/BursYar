@@ -329,15 +329,15 @@ try{
     await showTool(page,'#local-workflow-mount');
     await page.waitForSelector('.local-workflow',{state:'visible',timeout:15000});
     const panel=page.locator('.local-workflow');
-    if(!await panel.evaluate(el=>el.open))await panel.locator('summary').click();
+    if(!await panel.evaluate(el=>el.open))await panel.locator('> summary').click();
     await page.locator('#local-degree').selectOption('bachelor');
     await page.locator('#local-consent').check();
     // The reviewed rules evaluate the saved scope profile, so persist the
     // degree first; refreshing the catalog alone leaves the evaluation unknown.
-    await page.locator('#local-assessment button:not([type=submit])').nth(0).click();
+    await page.locator('#local-save').click();
     await page.waitForFunction(()=>/saved|ساتل|ذخیره/i.test(document.querySelector('#local-status')?.textContent??''),{timeout:10000});
-    await page.locator('#local-assessment button:not([type=submit])').nth(1).click();
-    try{await page.waitForFunction(()=>document.querySelectorAll('#local-program option').length>0,{timeout:10000});}
+    await page.locator('#local-refresh').click();
+    try{await page.waitForFunction(()=>document.querySelector('#local-program')?.value,{timeout:10000});}
     catch{throw Error('catalog did not load; '+JSON.stringify(await page.evaluate(()=>({status:document.querySelector('#local-status')?.textContent,options:document.querySelectorAll('#local-program option').length,signIn:!!document.querySelector('.local-workflow .sign-in-action'),buttons:[...document.querySelectorAll('#local-assessment button')].map(b=>({text:b.textContent,disabled:b.disabled}))}))));}
     await page.locator('#local-program').selectOption({index:0});
     await page.locator('#local-assessment button[type=submit]').click();

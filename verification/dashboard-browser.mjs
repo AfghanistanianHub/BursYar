@@ -201,7 +201,7 @@ try {
   await expect(dashboard.locator('.dashboard-saved-list li')).toHaveCount(1);
 
   await dashboard.getByRole('link',{name:'Dashboard',exact:true}).click();
-  assert.equal(await dashboard.locator('h1').evaluate(el=>getComputedStyle(el).fontWeight),'500');
+  assert.equal(await dashboard.locator('h1').evaluate(el=>getComputedStyle(el).fontWeight),'400');
   const accessibility = async label => {
     const axe = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     assert.deepEqual(axe.violations.map(v=>({id:v.id,nodes:v.nodes.length})),[],`dashboard ${label}`);

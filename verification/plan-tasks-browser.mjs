@@ -213,6 +213,10 @@ try {
     const pageB = await open(deviceB);
     await signIn(pageB);
     await expect(pageB.locator('#student-dashboard .dashboard-plan-task')).toHaveCount(2);
+    // The same two tasks arrive with their progress, not just a matching count.
+    assert.deepEqual(await pageB.locator('#student-dashboard .dashboard-plan-task').evaluateAll(nodes => nodes.map(node => [node.dataset.taskId, node.dataset.state, node.querySelector('.dashboard-plan-task-title').textContent, node.querySelector('.dashboard-plan-task-note')?.textContent ?? ''])), [
+      [ids[0], 'in_progress', 'Portfolio PDF', '8 of 12 pages drafted'], [ids[1], 'done', 'Housing research', '']
+    ]);
     await deviceB.close();
     assert.deepEqual(errors.filter(text => !/Failed to load resource/.test(text)), [], 'no page or console errors');
     report.push({...combo, tasks: ids.length, axeViolations: 0, tapTargetMin: Math.min(...targets), checks: 'add/edit/progress/done, keyboard+focus, error state, reassess, leave+reopen, sync, second device'});

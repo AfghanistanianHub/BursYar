@@ -58,8 +58,10 @@ const lazyMounts={
   mountAnalysisWorkspace(document.querySelector('#analysis-workspace'),state.language);
  },
  async offline(gen){
-  const {mountLocalWorkflow}=await import('./local-workflow.js');
+  const module=await import('./local-workflow.js');
   if(gen!==mountGeneration)return;
+  openLocalWorkflow=module.openLocalWorkflow;
+  const {mountLocalWorkflow}=module;
   mountLocalWorkflow(document.querySelector('#local-workflow-mount'),state.language);
  },
  async workspace(gen){
@@ -157,6 +159,8 @@ function dashboardOptions(){
  const t=translations[state.language];
  return {language:state.language,brand:t.brand,languageLabel:t.language,skipLabel:t.skipToContent,
   ensure:name=>ensureMount(name),
+  getDisplayName:()=>signedInName,
+  onLeave:()=>syncView(),
   getStatus:()=>({
    documents:documentStatus,
    assessment:hasLocalAssessment||!!document.querySelector('#analyze-form')?.analysis?.data?.compilation?.rules?.length
@@ -164,6 +168,10 @@ function dashboardOptions(){
 }
 let dashboard, signedIn=false, signedInUid, signedInName='', documentStatus, hasLocalAssessment=false;
 let lastLocalNextAction=null;
+// Set by local-workflow.js when its chunk loads; opens the form and focuses it.
+let openLocalWorkflow=null;
+// The saved plan the latest assessment belongs to, if it was stored.
+let lastPlanId=null;
 let nextActionsRevision=0;
 let cleanupHeroInstrument,cleanupPathfinderMap,cleanupStory,cleanupApprovedStory;
 function bindStoryMotion(site){
@@ -360,7 +368,7 @@ mountJourney(document.querySelector('#journey-nav-mount'),state.language);
 // User-specific next-step text is kept verbatim, never machine-translated.
 if(lastLocalNextAction){
  const actions=document.querySelector('#next-actions');
- if(actions){const p=document.createElement('p');p.textContent=lastLocalNextAction.text;p.lang=lastLocalNextAction.language;actions.replaceChildren(p);}
+ if(actions){const p=document.createElement('p');p.textContent=lastLocalNextAction.text;p.lang=lastLocalNextAction.language;actions.replaceChildren(p);appendPlanAction(actions);}
 }
 // Preserve the current assessment and document state across language rerenders.
 // The lazy modules will remount into the new shell; clearing their shared state
@@ -378,16 +386,26 @@ queueMicrotask(()=>{
 // written into it unseen, so open the panel whenever next steps arrive.
 function revealNextSteps(actions){const panel=actions.closest('details');if(panel)panel.open=true;}
 function paintNextEmpty(){const actions=document.querySelector('#next-actions');if(!actions)return;const t=journeyCopy[state.language];actions.innerHTML=`<p class="empty-note">${esc(t.nextEmpty)} <a href="#assistant">${esc(t.nextEmptyCta)}</a></p>`;}
+// PathFinder's step becomes useful once it is in the plan, so a stored result
+// offers that directly instead of leaving the student to copy the sentence.
+function appendPlanAction(actions){
+ const step=lastLocalNextAction;
+ if(!step?.planId)return;
+ void import('./plan-action.js').then(({mountPlanAction})=>{
+  if(step===lastLocalNextAction&&actions.isConnected&&!actions.querySelector('.plan-action'))mountPlanAction(actions,{scholarshipId:step.planId,text:step.text,language:state.language});
+ }).catch(error=>recordClientError('plan_action',error));
+}
+document.addEventListener('bursyar:plan',event=>{if(event.detail)lastPlanId=event.detail.scholarshipId??null;});
 document.addEventListener('bursyar:local-next',event=>{
  hasLocalAssessment=typeof event.detail==='string'&&!!event.detail;
  nextActionsRevision++;
- lastLocalNextAction=hasLocalAssessment?{text:event.detail,language:state.language}:null;
+ lastLocalNextAction=hasLocalAssessment?{text:event.detail,language:state.language,planId:lastPlanId}:null;
  dashboard?.update();
  const actions=document.querySelector('#next-actions');
  if(!actions)return;
  actions.replaceChildren();
  if(typeof event.detail==='string'&&event.detail){
-  const p=document.createElement('p');p.textContent=event.detail;p.lang=state.language;actions.append(p);
+  const p=document.createElement('p');p.textContent=event.detail;p.lang=state.language;actions.append(p);appendPlanAction(actions);
   revealNextSteps(actions);
  }else{
   paintNextEmpty();
@@ -434,6 +452,9 @@ document.addEventListener('bursyar:document-status',event=>{
  dashboard?.update();
 });
 document.addEventListener('bursyar:research-saved',()=>dashboard?.update());
+// Public names for content that a lazy module creates: the hash names what the
+// student asked for, the mount point is what exists before the module loads.
+const hashAliases={'research-explorer':'research-explorer-mount','local-assessment':'local-workflow-mount'};
 // A hash may point at content inside a closed disclosure (for example the
 // eligibility illustration or the profile workspace). Open it so the target the
 // user asked for is actually visible instead of landing on a collapsed summary.
@@ -441,7 +462,7 @@ function revealHashTarget(){
  const id=location.hash.slice(1);
  // Task routes (#/find, #/check, #/prepare) are handled by applyTaskRoute.
  if(!id||id.startsWith('dashboard')||id.startsWith('/'))return;
- const mountId=id==='research-explorer'?'research-explorer-mount':id;
+ const mountId=hashAliases[id]??id;
  const target=document.getElementById(mountId);
  if(!target)return;
  // Shortcuts may land on a currently empty lazy-mount node. Populate it
@@ -456,6 +477,7 @@ function revealHashTarget(){
    if(location.hash!=='#'+id||!target.isConnected||!target.childElementCount)return;
    requestAnimationFrame(()=>{
     if(location.hash!=='#'+id)return;
+    if(id==='local-assessment'&&openLocalWorkflow?.(target))return;
     const destination=id==='research-explorer'?target.querySelector('#research-title')??target:target;
     destination.scrollIntoView({behavior:'instant',block:'start'});
     // Move keyboard focus with the view, so Tab continues from the destination
@@ -516,7 +538,7 @@ function syncView(){
  else if(hash.length>1&&!isDashboardRoute(hash)){
   let id=hash.slice(1);
   try{id=decodeURIComponent(id);}catch{}
-  target=document.getElementById(id==='research-explorer'?'research-explorer-mount':id);
+  target=document.getElementById(hashAliases[id]??id);
   if(target?.closest('#tools'))view='tools';
  }
  const root=document.documentElement;
@@ -526,7 +548,9 @@ function syncView(){
  if(target&&target.id!=='top')target.scrollIntoView({behavior:'instant',block:'start'});
  else if(!resolveTaskRoute(hash))window.scrollTo({top:0,behavior:'instant'});
 }
-window.addEventListener('hashchange',()=>{syncView();applyTaskRoute();revealHashTarget();if(isDashboardRoute(location.hash))ensureMount('dashboard');dashboard?.sync(signedIn,true);});
+// The dashboard borrows tool nodes out of #tools. It must hand them back before
+// the view is chosen, or a link into one of them resolves to the homepage.
+window.addEventListener('hashchange',()=>{if(isDashboardRoute(location.hash))ensureMount('dashboard');dashboard?.sync(signedIn,true);syncView();applyTaskRoute();revealHashTarget();});
 // Re-selecting a link whose hash is already current fires no hashchange, so the
 // same target must still open its disclosure instead of silently doing nothing.
 document.addEventListener('click',event=>{const link=event.target.closest?.('a[href^="#"]');if(!link)return;const href=link.getAttribute('href');if(!href||href.length<2)return;queueMicrotask(()=>{if(location.hash===href){syncView();applyTaskRoute();revealHashTarget();}});});
@@ -633,8 +657,10 @@ onAuthChange(user=>{
  // Signing in must not throw away the work in progress: only send the user to
  // the dashboard from the landing page, not from a section they are using.
  if(signedIn&&!wasSignedIn&&(!location.hash||location.hash==='#top'))location.hash='#dashboard';
+ if(researchScopeChanged)lastPlanId=null;
  if(!signedIn&&wasSignedIn&&isDashboardRoute(location.hash))history.replaceState(null,'','#top');
  dashboard?.sync(signedIn,true);
+ dashboard?.update();
  if(signedIn)ensureMount('dashboard');
 }).catch(error=>{
  // No Firebase configuration is an expected deployment state, not a client fault:

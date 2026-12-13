@@ -1,5 +1,22 @@
 # Claude Code handoff
 
+## Checkpoint: student journeys and one visual system (2026-12-13)
+
+Frontend only; `engine/` and the review backend are unchanged. The branch alias in the next section serves the newest commit. Read the deployed SHA from Vercel and the backend SHA from `/health`.
+
+Defects reproduced and fixed:
+
+- **Empty plan → assessment.** "Assess a scholarship" landed on the homepage story. At `hashchange` the form was still held by the dashboard, so the shell did not find it in `#tools`. The dashboard now opens its own tools, and returns borrowed nodes before the shell picks a view.
+- **False "Saved to your account".** An earlier sync of an empty list labelled a later, unsent plan as synced. The label now also requires an empty outbox.
+- **Lost typing during sync.** The redraw after a background sync dropped focus and half-typed tasks or notes. `src/plan-redraw.js` carries them over, per account.
+- **Catalog → checker** kept `#/find` in the address. It now moves to `#/check`, so Back returns to the list.
+- **Names.** Empty name fields mean no BursYar name is saved. The Google display name is a separate record; Account now shows both, with "Add your name".
+- **Evidence and PathFinder.** A plan requirement links to the tool that records its evidence, with a way back. PathFinder's next step can be added to the plan as a personal task.
+
+Styles: `:root` in `src/design-system.css` owns the palette, including the v0 colours. Tools borrowed by the dashboard sit in `.dashboard-tools.site.bx-workbench` so they keep the public styles.
+
+New suite: `npm run test:empty-plan` (EN/FA/PS at 1440, 390 and 320 px; identity mocked, local API real). New Persian and Pashto strings still need review by a fluent reader.
+
 ## Checkpoint: saved-plan sync on the protected preview (2026-12-13)
 
 Supersedes the release point below for deployment state and BY-JOURNEY-004.

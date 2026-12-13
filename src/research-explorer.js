@@ -1,3 +1,4 @@
+import {applyTaskRoute,taskRoutes} from './task-routes.js';
 import {getCurrentAccountId} from './research-account.js';
 import {checkedPrograms,programWindow,verifiedProgramCopy} from './verified-programs.js';
 import {researchScholarships,researchCountries,filterResearch,researchLabel,researchDeadlineState,researchDeadlineOn,researchCheckedOn,researchCheckedBy,researchFreshness,researchApplicantEligibility,researchSourceUrl,loadResearchSaved,saveResearchIds,exportResearchSaved} from './research-catalog.js';
@@ -138,6 +139,11 @@ export function mountResearchExplorer(root,language='en',prepareAnalysis) {
    await prepareAnalysis?.();
    const input=assistant.querySelector('#source-url');
    if(!root.isConnected||!input)return;
+   // Choosing a source is a move to the checker: Back returns to this list, and
+   // the navigation names the page the student is now on.
+   const {hash}=taskRoutes.check;
+   if(location.hash!==hash)history.pushState(null,'',hash);
+   applyTaskRoute(hash,{focus:false});
    input.value=url;input.dispatchEvent(new Event('input',{bubbles:true}));
    assistant.scrollIntoView({block:'start'});input.focus({preventScroll:true});
   }));

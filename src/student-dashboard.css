@@ -59,11 +59,9 @@ html[dir="rtl"] #student-dashboard select { background-position: left 14px cente
 #student-dashboard label { font-size: var(--text-caption); font-weight: 600; color: var(--ink-2); }
 #student-dashboard label:has(> input[type="checkbox"], > input[type="radio"]) { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; color: var(--muted); line-height: 1.5; }
 #student-dashboard fieldset { border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s5); margin: 0 0 var(--s5); background: var(--surface); }
-#student-dashboard legend { font-family: var(--font-display); font-size: var(--text-h3); padding: 0 var(--s2); color: var(--ink); }
-html[lang="fa"] #student-dashboard legend, html[lang="ps"] #student-dashboard legend { font-family: var(--font-ui); }
 #student-dashboard :is(a, button, summary, [tabindex]):focus-visible { outline: 2px solid var(--navy-2); outline-offset: 3px; border-radius: var(--r-xs); }
 #student-dashboard :is(input[type="checkbox"], input[type="radio"]) { inline-size: 20px; block-size: 20px; min-block-size: 0; margin: 0; padding: 0; accent-color: var(--navy); flex: 0 0 auto; }
-#student-dashboard :is(h2, h3, h4) { font-family: var(--font-display); font-weight: 400; color: var(--ink); letter-spacing: -.02em; text-wrap: balance; }
+#student-dashboard :is(h1, h2, h3, h4) { font-family: var(--font-display); font-weight: 400; color: var(--ink); letter-spacing: -.02em; text-wrap: balance; }
 html[lang="fa"] #student-dashboard :is(h1, h2, h3, h4), html[lang="ps"] #student-dashboard :is(h1, h2, h3, h4) { font-family: var(--font-ui); letter-spacing: 0; }
 
 /* ---------- Header ---------- */
@@ -90,7 +88,8 @@ html[lang="fa"] #student-dashboard :is(h1, h2, h3, h4), html[lang="ps"] #student
   text-decoration: none;
 }
 html[lang="fa"] .dashboard-brand, html[lang="ps"] .dashboard-brand { font-family: var(--font-ui); }
-.dashboard-brand svg { inline-size: 28px; block-size: 28px; color: var(--navy); }
+.dashboard-brand .logo-mark { display: inline-flex; inline-size: 30px; border: 0; color: var(--navy); }
+.dashboard-brand svg { inline-size: 30px; block-size: 30px; }
 #dashboard-language {
   max-inline-size: 118px;
   min-block-size: 40px;
@@ -166,7 +165,6 @@ html[dir="rtl"] #dashboard-language { padding-inline: 12px 34px; }
   flex-direction: column;
   gap: 2px;
   padding: 26px 14px;
-  border-inline-end: 1px solid var(--line);
   /* A document reader is longer than the viewport. Without this the navigation
      scrolls away and leaves an empty column beside the reading pane, so the
      reader has no way back to another section except scrolling to the top. */
@@ -216,9 +214,9 @@ html[dir="rtl"] #dashboard-language { padding-inline: 12px 34px; }
 .dashboard-main { min-inline-size: 0; padding: clamp(20px, 3.6vw, 44px) clamp(18px, 3.4vw, 46px) clamp(48px, 6vw, 76px); }
 .dashboard-panel { max-inline-size: 1000px; }
 #student-dashboard #dashboard-title {
-  font-size: clamp(1.9rem, 3vw, 2.65rem);
-  font-weight: 500;
-  line-height: 1.08;
+  font-size: var(--text-h1);
+  font-weight: 400;
+  line-height: var(--lh-head);
   letter-spacing: -.03em;
   margin: 0 0 clamp(20px, 2.6vw, 30px);
   padding-block-end: clamp(14px, 2vw, 20px);
@@ -363,8 +361,8 @@ html[dir="rtl"] .dashboard-step { padding: 14px 14px 14px 0; }
 html[dir="rtl"] .dashboard-step-state { letter-spacing: normal; }
 .dashboard-step-state::before { content: ""; inline-size: 6px; block-size: 6px; border-radius: 50%; background: currentColor; flex: 0 0 auto; }
 .dashboard-step[data-state="done"] .dashboard-step-state { background: var(--ok-bg); border-color: rgba(28, 107, 76, .18); color: var(--ok); }
-.dashboard-step[data-state="next"] { border-inline-start-color: var(--accent); background: linear-gradient(90deg, rgba(156, 113, 63, .05), transparent 42%); }
-html[dir="rtl"] .dashboard-step[data-state="next"] { background: linear-gradient(270deg, rgba(156, 113, 63, .05), transparent 42%); }
+.dashboard-step[data-state="next"] { border-inline-start-color: var(--accent); background: linear-gradient(90deg, rgba(49, 88, 216, .05), transparent 42%); }
+html[dir="rtl"] .dashboard-step[data-state="next"] { background: linear-gradient(270deg, rgba(49, 88, 216, .05), transparent 42%); }
 .dashboard-step[data-state="next"] .dashboard-step-state { background: var(--navy); border-color: var(--navy); color: var(--brand-ink); }
 .dashboard-step[data-state="unknown"] .dashboard-step-state { background: var(--warn-bg); border-color: rgba(125, 91, 28, .2); color: var(--warn); }
 
@@ -389,8 +387,8 @@ html[lang="fa"] .dashboard-lead h3, html[lang="ps"] .dashboard-lead h3 { font-fa
 
 /* ---------- Mounted tools ---------- */
 .dashboard-panel > * { min-inline-size: 0; }
-.dashboard-panel > :where(#assistant, #documents-mount, #profile-mount, #academic-evidence-mount,
-  #local-workflow-mount, #eligibility-mount, #next-steps) { margin-block: 0 var(--s5); max-inline-size: 100%; }
+.dashboard-tools > :where(#assistant, #documents-mount, #profile-mount, #academic-evidence-mount,
+  #local-workflow-mount, #eligibility-mount, #next-steps) { margin-block: 0; max-inline-size: 100%; }
 .dashboard-panel pre, .dashboard-panel blockquote { overflow-wrap: anywhere; white-space: pre-wrap; }
 .dashboard-panel :is(input, select, textarea) { max-inline-size: 100%; }
 /* The offline assessment is a setup sequence, not a stack of equally weighted
@@ -438,7 +436,7 @@ html[lang="fa"] .dashboard-lead h3, html[lang="ps"] .dashboard-lead h3 { font-fa
   .dashboard-layout { display: block; }
   .dashboard-header { min-block-size: 60px; padding: 8px 14px; }
   .dashboard-brand { gap: 8px; font-size: 1.15rem; }
-  .dashboard-brand svg { inline-size: 24px; }
+  .dashboard-brand svg { inline-size: 26px; block-size: 26px; }
   .dashboard-header-actions { gap: 6px; }
   /* The tab bar holds every route. Six destinations in four columns wrapped
      into a second row that was clipped by the safe-area padding, so the last
@@ -456,7 +454,6 @@ html[lang="fa"] .dashboard-lead h3, html[lang="ps"] .dashboard-lead h3 { font-fa
     overflow-y: visible;
     background: var(--paper);
     border-block-start: 1px solid var(--line);
-    border-inline-end: 0;
   }
   .dashboard-nav-link { flex-direction: column; justify-content: center; gap: 3px; padding: 5px 2px; font-size: .72rem; font-weight: 600; text-align: center; }
   .dashboard-nav-link[aria-current="page"]::before { display: none; }
@@ -498,7 +495,7 @@ html[lang="fa"] .verification-center h3, html[lang="ps"] .verification-center h3
 .verification-center button:hover { background: var(--navy-2); border-color: var(--navy-2); }
 .verification-center button[disabled] { opacity: .55; cursor: progress; }
 .verification-notice,
-.verification-auto-note { border-inline-start: 2px solid var(--accent); padding: 8px 12px; background: rgba(156, 113, 63, .05); font-size: var(--text-caption); line-height: 1.55; margin: 0; }
+.verification-auto-note { border-inline-start: 2px solid var(--accent); padding: 8px 12px; background: rgba(49, 88, 216, .05); font-size: var(--text-caption); line-height: 1.55; margin: 0; }
 .verification-provider-note { font-size: var(--text-caption); line-height: 1.55; margin: 0; }
 .verification-official { color: var(--navy-2); text-underline-offset: 3px; }
 .verification-hint { font-size: var(--text-micro); color: var(--muted); margin: 0; }
@@ -574,19 +571,18 @@ html[lang="fa"] .dashboard-plan-head h3, html[lang="ps"] .dashboard-plan-head h3
 .dashboard-plan-barriers li {
   display: grid;
   gap: 6px;
-  padding: 12px 14px;
+  padding: 16px 18px;
   border-radius: var(--r-sm);
   background: var(--paper-2);
-  border-inline-start: 2px solid var(--line-strong);
+  border-inline-start: 3px solid var(--line-strong);
 }
 .dashboard-plan-barriers li[data-status="not_met"] { border-inline-start-color: var(--bad); }
 .dashboard-plan-barriers li[data-status="unknown"] { border-inline-start-color: var(--warn); }
 .dashboard-plan-barriers li[data-status="met"] { border-inline-start-color: var(--ok); }
 .dashboard-plan-barrier-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
 .dashboard-plan-barriers li:has(> .dashboard-plan-next-label:not([hidden])) {
-  padding: clamp(14px, 3vw, 22px);
-  border-inline-start-color: var(--navy);
-  background: var(--paper);
+  border-inline-start-color: var(--accent);
+  background: var(--v0-soft);
 }
 .dashboard-plan-next-label {
   color: var(--navy);
@@ -704,7 +700,6 @@ html[dir="rtl"] :is(.dashboard-plan-field > label, .dashboard-plan-field-title) 
 .dashboard-plan-task-form { display: grid; gap: 8px; justify-items: start; }
 .dashboard-plan-history { font-size: var(--text-caption); }
 .dashboard-plan-history summary { min-block-size: 40px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
-.dashboard-plan-history summary::before { display: none; }
 .dashboard-plan-history ol { margin: 6px 0 0; padding-inline-start: 18px; display: grid; gap: 4px; color: var(--muted); }
 .dashboard-plan-history time { font-variant-numeric: tabular-nums; }
 .dashboard-plan-conflict {
@@ -722,62 +717,115 @@ html[dir="rtl"] :is(.dashboard-plan-field > label, .dashboard-plan-field-title) 
 html[dir="rtl"] .dashboard-plan-manage { text-align: start; }
 
 
-/* Workspace composition aligned with the document-first landing design.
-   Presentation only: the existing routes, readiness states and data remain intact. */
-#student-dashboard {
-  --dashboard-paper:#FEFDFB;
-  --dashboard-workspace-rail:#F0F4F7;
-  --dashboard-workspace-tint:#E7EFF6;
-  background:var(--dashboard-paper);
-}
-#student-dashboard .dashboard-header { background:var(--dashboard-paper); }
-#student-dashboard .dashboard-nav-link[aria-current="page"] {
-  background:var(--dashboard-workspace-tint);
-  color:#21496D;
-}
-#student-dashboard .dashboard-next {
-  background:var(--dashboard-workspace-tint);
-  border-color:#D4DEE7;
-  border-radius:16px;
-}
-#student-dashboard .dashboard-next-label { color:#21496D; }
-#student-dashboard .dashboard-next-label::before { background:#21496D; }
-#student-dashboard .dashboard-action:not(.danger):not([data-saved-clear]) { background:#21496D; border-color:#21496D; }
-#student-dashboard .dashboard-action:not(.danger):not([data-saved-clear]):hover { background:#152B40; border-color:#152B40; }
-#student-dashboard .dashboard-steps { gap:8px; border-block-start:0; }
+/* ---------- Workspace composition ----------
+   White cards on warm paper with the approved v0 blue as the accent, as on the
+   homepage. Every value is a shared token; nothing here has its own palette. */
+#student-dashboard .dashboard-header { min-block-size: 70px; padding-inline: var(--gutter); }
+#student-dashboard .dashboard-nav-link[aria-current="page"] { background: var(--accent-soft); color: var(--navy); }
+#student-dashboard .dashboard-nav-link[aria-current="page"] svg { color: var(--accent); }
+#student-dashboard .dashboard-next { background: var(--v0-soft); border-color: var(--v0-line); border-radius: var(--r-card); }
+#student-dashboard .dashboard-steps { gap: 8px; border-block-start: 0; }
 #student-dashboard .dashboard-step {
-  min-inline-size:0;
-  padding:16px;
-  border:1px solid #D4DEE7;
-  border-radius:10px;
-  background:#fff;
+  min-inline-size: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: #fff;
 }
-#student-dashboard .dashboard-step[data-state="next"] {
-  border-inline-start:3px solid #21496D;
-  background:#F0F5F9;
+#student-dashboard .dashboard-step[data-state="next"] { border-inline-start: 3px solid var(--accent); background: var(--accent-soft); }
+#student-dashboard .dashboard-step-state { max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; }
+#student-dashboard .dashboard-section-head { gap: 8px 16px; }
+#student-dashboard .dashboard-plan-card { background: #fff; border-radius: var(--r-card); }
+#student-dashboard :is(.dashboard-plan, .dashboard-readiness, .dashboard-leads-section, .dashboard-recent, .dashboard-privacy, .verification-center) > h2,
+#student-dashboard .dashboard-section-head h2 { font-size: var(--text-h3); line-height: 1.3; }
+@media (min-width: 761px) {
+  #student-dashboard .dashboard-layout { max-inline-size: calc(var(--page) + 2 * var(--gutter)); min-block-size: calc(100dvh - 70px); }
+  #student-dashboard .dashboard-nav { min-block-size: calc(100dvh - 70px); padding: 28px 16px; }
+  #student-dashboard .dashboard-nav-link { min-block-size: 46px; }
+  /* On the page column, so the divider runs the full height of a long page. */
+  #student-dashboard:not(.dashboard-review-mode) .dashboard-main { border-inline-start: 1px solid var(--line); }
+  #student-dashboard .dashboard-panel { max-inline-size: none; }
 }
-#student-dashboard .dashboard-step-state { max-inline-size:100%; white-space:normal; overflow-wrap:anywhere; }
-#student-dashboard .dashboard-section-head { gap:8px 16px; }
-@media(min-width:761px) {
-  #student-dashboard .dashboard-nav {
-    background:var(--dashboard-workspace-rail);
-    min-block-size:calc(100dvh - 68px);
-    padding:24px 16px;
-  }
-  #student-dashboard .dashboard-nav-link { min-block-size:46px; }
-  #student-dashboard .dashboard-panel { max-inline-size:1080px; }
+@media (max-width: 760px) {
+  #student-dashboard .dashboard-header { min-block-size: 62px; padding-inline: 14px; }
+  #student-dashboard .dashboard-next { padding: 20px; gap: 12px; }
+  #student-dashboard .dashboard-next .dashboard-action { max-inline-size: 100%; }
+  #student-dashboard .dashboard-step { padding: 12px 14px; }
 }
-@media(max-width:760px) {
-  #student-dashboard .dashboard-next { padding:20px; gap:12px; }
-  #student-dashboard .dashboard-next .dashboard-action { max-inline-size:100%; }
-  #student-dashboard .dashboard-step { padding:12px 14px; }
+
+/* The public disclosure marker, at the size of these smaller summaries. */
+:is(.dashboard-plan-card, .verification-legend) summary { list-style: none; display: flex; align-items: center; gap: 8px; font-weight: 600; }
+:is(.dashboard-plan-card, .verification-legend) summary::-webkit-details-marker { display: none; }
+:is(.dashboard-plan-action-evidence, .dashboard-plan-scope, .dashboard-plan-history, .verification-legend) > summary::before {
+  content: "";
+  display: block;
+  flex: 0 0 auto;
+  inline-size: 18px;
+  block-size: 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: linear-gradient(var(--navy), var(--navy)) center / 8px 1.4px no-repeat, linear-gradient(var(--navy), var(--navy)) center / 1.4px 8px no-repeat;
+  transition: transform var(--dur) var(--ease);
 }
+:is(.dashboard-plan-card details, .verification-legend)[open] > summary::before { transform: rotate(45deg); }
+
+/* Verification request: one field per row, with room between decisions. */
+.verification-center form { display: grid; justify-items: start; gap: var(--s4); padding: clamp(16px, 3vw, 24px); border: 1px solid var(--line); border-radius: var(--r-card); background: #fff; }
+.verification-center form > * { max-inline-size: 100%; margin: 0; }
+.verification-center form > label { inline-size: min(100%, 560px); }
+.verification-center form > label:last-of-type { inline-size: auto; align-items: center; }
+#student-dashboard .local-evidence-item h4, #student-dashboard .local-evidence-state { font-family: var(--font-ui); font-weight: 600; }
+
+/* Plan header: what it is on one line, what can be done with it on the next. */
+.dashboard-plan-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-block: 0 var(--s4); }
+.dashboard-plan-empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--s3);
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--v0-line);
+  border-radius: var(--r-card);
+  background: var(--v0-soft);
+}
+.dashboard-plan-empty p { margin: 0; max-inline-size: 60ch; color: var(--ink-2); font-size: var(--text-small); }
+.dashboard-plan-supply { justify-self: start; display: inline-flex; align-items: center; min-block-size: 32px; }
+/* Forms inside a plan card sit side by side when there is room for both. */
+.dashboard-plan-manage { border-block-start: 1px solid var(--line); padding-block-start: var(--s4); gap: var(--s5); }
+.dashboard-plan-field > input, .dashboard-plan-field > select { max-inline-size: 420px; }
+.dashboard-plan-note-form textarea, .dashboard-plan-deadline-form input { inline-size: min(100%, 420px); }
+.dashboard-plan-note-form textarea { min-block-size: 84px; }
+
+/* The way back to the plan a student left to add evidence. */
+.dashboard-return {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-block-end: var(--s4);
+  padding: 14px 18px;
+  border: 1px solid var(--v0-line);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--r-md);
+  background: var(--v0-soft);
+}
+.dashboard-return p { margin: 0; flex: 1 1 24ch; font-size: var(--text-small); overflow-wrap: anywhere; }
+.dashboard-return bdi { font-weight: 600; }
+
+.dashboard-identity { margin-block-end: var(--s6); }
+.dashboard-identity dl { display: grid; margin: 0; border-block-start: 1px solid var(--line); }
+.dashboard-identity dl > div { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); align-items: center; gap: 4px 16px; min-block-size: 52px; padding-block: 8px; border-block-end: 1px solid var(--line); }
+.dashboard-identity dt { color: var(--muted); font-size: var(--text-caption); }
+.dashboard-identity dd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin: 0; font-size: var(--text-small); font-weight: 600; overflow-wrap: anywhere; }
+.dashboard-identity button { min-block-size: 36px; padding: 4px 2px; border: 0; background: none; font: inherit; font-size: var(--text-caption); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.dashboard-identity p { margin: 0; }
+@media (max-width: 480px) { .dashboard-identity dl > div { grid-template-columns: minmax(0, 1fr); } }
 
 .dashboard-personal-details { margin-block-end: var(--s6); }
 .dashboard-personal-details fieldset { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
 .personal-details-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--s3); }
 .personal-details-fields label { display: grid; gap: var(--s2); }
-.personal-details-fields input { box-sizing: border-box; inline-size: 100%; min-inline-size: 0; padding: 0.65rem; font: inherit; border: 1px solid currentColor; border-radius: var(--r-sm); }
+.personal-details-fields input { min-inline-size: 0; }
 .personal-details-consent { display: flex; align-items: baseline; gap: var(--s2); margin-block: var(--s3); }
 
 /* The review entry is a separate, shareable prototype route—not a new student nav item. */

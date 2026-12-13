@@ -8,12 +8,15 @@
    is built from those four parts, so the page reads as one instrument. */
 
 :root{
- /* Palette: warm paper, deep navy ink, one restrained brass accent. */
+ /* Palette: warm paper, deep navy ink, and the approved v0 blue as the accent. */
  --paper:#fbfaf7; --paper-2:#f5f2ec; --paper-3:#ece7dd; --paper-4:#e2dccf;
  --ink:#15202b; --ink-2:#2b3947; --muted:#59646f; --faint:#616D78;
  --line:#e4dfd4; --line-strong:#cfc7b8; --line-ink:#26384c;
  --navy:#14263a; --navy-2:#1d3a57; --navy-3:#2c4c6b; --navy-soft:#eaeff4; --navy-mist:#f2f5f8;
- --accent:#805A2E; --accent-soft:#f2e7d6;
+ --accent:#3158d8; --accent-soft:#eef2ff;
+ /* The approved v0 story palette. Declared here because the working tools use it
+    too; inside the story it was undefined for every other screen. */
+ --v0-blue:var(--accent); --v0-ink:#233148; --v0-sub:#5b6881; --v0-line:#e8ecf3; --v0-soft:#eef5ff;
  --ok:#1c6b4c; --ok-bg:#e5f1ea; --bad:#96392b; --bad-bg:#f8e6e1; --warn:#7d5b1c; --warn-bg:#f7eed6;
  /* Legacy token names keep their meaning for the modules that still use them. */
  --bg:var(--paper); --surface:#fffefb; --surface-2:var(--paper-2); --surface-3:var(--paper-3);
@@ -40,7 +43,7 @@
  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:128px;
  --section:clamp(56px,7.5vw,104px);
  /* Shape */
- --r-xs:4px; --r-sm:8px; --r-md:10px; --r-lg:14px; --r-pill:999px;
+ --r-xs:4px; --r-sm:8px; --r-md:10px; --r-lg:14px; --r-card:16px; --r-pill:999px;
  --shadow-sm:0 1px 2px rgba(21,32,43,.05);
  --shadow-md:0 10px 30px -18px rgba(21,32,43,.28),0 2px 6px rgba(21,32,43,.04);
  --shadow-lg:0 30px 60px -34px rgba(21,32,43,.32),0 2px 10px rgba(21,32,43,.05);
@@ -52,7 +55,7 @@
 
  /* Formerly redeclared in style.css, workspace-theme.css and editorial-design.css;
     this is now the only declaration of every shared colour and shape token. */
- --line-soft:#E9E2DA; --accent-bg:#F5EFE6; --topbar-bg:#FEFDFB;
+ --line-soft:#E9E2DA; --accent-bg:var(--accent-soft); --topbar-bg:#FEFDFB;
 }
 html[lang=fa],html[lang=ps]{--font-ui:var(--font-fa); --lh-body:var(--lh-arabic); --text-body:1.0625rem}
 html[lang=ps]{--font-ui:var(--font-ps)}
@@ -230,7 +233,7 @@ html:has(.account-dialog[open]) {overflow:hidden}
  border:1px solid var(--line); border-radius:var(--r-sm);
 }
 .site .account-dialog a {display:flex; align-items:center; direction:inherit; unicode-bidi:normal; text-align:start; margin-block:var(--s3)}
-.site .account-dialog .bx-auth-primary {background:var(--navy-2); color:white}
+.site .account-dialog .bx-auth-primary {background:var(--navy); color:white}
 .site .account-dialog .bx-auth-browse {background:var(--surface); color:var(--navy-2)}
 @media(max-width:640px){
  .site .account-dialog {
@@ -556,6 +559,73 @@ html[lang=fa] .pf-outcome-head strong,html[lang=ps] .pf-outcome-head strong{font
 .site .workspace-shortcuts a{font-size:var(--text-caption); font-weight:600; color:var(--navy-2)}
 .site .workspace-overview-note{font-size:var(--text-caption); color:var(--faint); margin:0}
 
+/* The reviewed assessment: three numbered steps, then the answer. */
+.site .bx-workbench #local-workflow-mount,.site.bx-workbench #local-workflow-mount{min-height:0}
+.site .local-workflow>p:not([role]){max-width:72ch; color:var(--muted); font-size:var(--text-small)}
+.site #local-assessment{display:grid; gap:var(--s4)}
+.site #local-assessment:focus{outline:none}
+.site #local-assessment .local-step{display:grid; gap:var(--s3); margin:0; padding:var(--s5); min-width:0; border-radius:var(--r-md); background:#fff}
+.site .local-step legend{float:inline-start; width:100%; padding:0; font-family:var(--font-ui); font-size:1.0625rem; font-weight:600}
+.site .local-step>*{clear:both; min-width:0}
+.site .local-step-note{margin:0; max-width:68ch; font-size:var(--text-small); color:var(--muted)}
+.site #local-assessment :is(select,input:not([type=checkbox])){max-width:560px}
+.site .local-actions{display:flex; flex-wrap:wrap; align-items:center; gap:var(--s3) var(--s4)}
+.site .local-link{display:inline-flex; align-items:center; min-height:44px; font-size:var(--text-small); font-weight:600; color:var(--navy-2); text-underline-offset:4px}
+.site #local-assessment button{justify-self:start}
+.site #local-assessment button:not([type=submit]){background:transparent; color:var(--navy); border-color:var(--line-strong)}
+.site #local-assessment button:not([type=submit]):hover{background:var(--paper-2); border-color:var(--navy-2)}
+.site #local-assessment button[data-action=sign-in]{background:var(--navy); color:var(--brand-ink)}
+.site .bx-workbench .local-guardian,.site.bx-workbench .local-guardian{border:0; padding:0; background:none}
+.site .bx-workbench .local-guardian>summary,.site.bx-workbench .local-guardian>summary{padding-block:6px; font-size:var(--text-caption); color:var(--muted)}
+.site .local-guardian[open]{display:grid; gap:var(--s2)}
+.site .local-empty{display:grid; gap:var(--s2); padding:var(--s4); border:1px dashed var(--line-strong); border-radius:var(--r-sm); background:var(--paper-2)}
+.site .local-empty[hidden]{display:none}
+.site .local-empty p{margin:0; max-width:68ch; font-size:var(--text-small)}
+.site #local-source-info{font-size:var(--text-caption)}
+.site #local-source-info:empty,.site #local-status:empty{display:none}
+.site #local-source-info p{margin:4px 0 0; color:var(--muted)}
+.site #local-status{margin:var(--s4) 0 0; font-size:1.0625rem; font-weight:600; scroll-margin-top:90px}
+.site .local-result{display:grid; gap:var(--s3); margin-top:var(--s3)}
+.site .local-result:empty{display:none}
+.site .local-result:focus{outline:none}
+.site .local-result>:is(p,h3){margin:0}
+.site .local-plan-note{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px var(--s4); padding:10px var(--s4); border-radius:var(--r-sm); background:var(--v0-soft); border:1px solid var(--v0-line)}
+.site .local-plan-note p{margin:0; flex:1 1 28ch; font-size:var(--text-small)}
+.site .local-evidence-item{display:grid; gap:var(--s2); padding:var(--s4) var(--s5); border:1px solid var(--line); border-radius:var(--r-md); background:#fff}
+.site .local-evidence-item :is(p,h4,blockquote){margin:0}
+.site .local-evidence-item h4{display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2) var(--s3); font-family:var(--font-ui); font-size:var(--text-small); font-weight:600}
+.site .local-evidence-item h4 bdi::first-letter{text-transform:uppercase}
+.site .local-evidence-item>strong{margin-top:var(--s1); font-size:var(--text-caption); color:var(--muted)}
+.site .local-evidence-item>p{font-size:var(--text-small)}
+.site .local-evidence-state{display:inline-flex; align-items:center; gap:7px; padding:4px 10px; border-radius:var(--r-pill); border:1px solid rgba(125,91,28,.2); background:var(--warn-bg); color:var(--warn); font-size:var(--text-caption)}
+.site .local-evidence-state::before{content:""; width:7px; height:7px; border-radius:50%; background:currentColor}
+.site .local-evidence-state[data-state=match]{background:var(--ok-bg); color:var(--ok); border-color:rgba(28,107,76,.18)}
+.site .local-evidence-state[data-state=notMet]{background:var(--bad-bg); color:var(--bad); border-color:rgba(150,57,43,.18)}
+.site .local-workflow [role=note]{padding:var(--s4); border:0; border-inline-start:3px solid var(--accent); border-radius:var(--r-sm); background:var(--accent-soft); font-size:var(--text-small)}
+.site .plan-action{margin-top:var(--s2)}
+
+/* A route moves focus to its section so the next Tab continues from there. The
+   section is not a control, so it is announced without a ring around the page. */
+.site :is(#assistant,#research-explorer-mount,#profile-mount,#documents-mount,#academic-evidence-mount,#local-workflow-mount,#eligibility-mount,#next-steps,#pathfinder)[tabindex="-1"]:focus-visible{outline:none}
+
+.site :is(#documents,#profile,#academic-evidence) button.primary-link{border-radius:var(--r-sm); font-weight:600}
+
+/* Borrowed by the dashboard, the same panels keep the workbench surface. */
+.site.bx-workbench{background:none; margin:0; display:grid; gap:var(--s4)}
+.site.bx-workbench :is(.assistant,.local-workflow,#eligibility-example),.site.bx-workbench #next-steps{
+ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-card); box-shadow:none; padding:0 var(--s5)}
+.site.bx-workbench #next-steps{padding-block:var(--s4)}
+.site.bx-workbench :is(.assistant,.local-workflow,#eligibility-example)>summary{padding-block:var(--s4); font-size:var(--text-small)}
+.site.bx-workbench :is(.assistant,.local-workflow,#eligibility-example)[open]{padding-bottom:var(--s5)}
+.site.bx-workbench .section{margin:0}
+.site.bx-workbench .section:not(details){padding:var(--s5); border-radius:var(--r-card)}
+.site.bx-workbench .section h2{margin:0 0 var(--s3); font-size:var(--text-h3); line-height:1.3}
+@media(max-width:640px){
+ .site.bx-workbench :is(.assistant,.local-workflow,#eligibility-example),.site.bx-workbench #next-steps{padding-inline:var(--s4)}
+ .site #local-assessment .local-step{padding:var(--s4)}
+ .site .local-evidence-item{padding:var(--s4)}
+}
+
 /* Legacy panels keep their component shape, restyled on the new tokens. */
 .site .panel,.site .card,.site .scholarship,.site .detail,.site #profile,.site #academic-evidence,.site #documents{
  background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); box-shadow:none;
@@ -742,7 +812,7 @@ html[lang=fa] .pf-outcome-head strong,html[lang=ps] .pf-outcome-head strong{font
 /* Research results: a readable, source-first list rather than dense tiles.
    Shared across the public explorer and signed-in workspace. */
 #research-explorer {min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
-#research-explorer .research-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;background:#F0F4F7;border:1px solid #D4DEE7;border-radius:12px}
+#research-explorer .research-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px}
 #research-explorer .research-filters label {min-inline-size:0}
 #research-explorer .research-filters label:first-child {grid-column:1/-1}
 #research-explorer .research-toggles {display:flex;flex-wrap:wrap;gap:12px 20px;margin-block:16px}
@@ -750,7 +820,7 @@ html[lang=fa] .pf-outcome-head strong,html[lang=ps] .pf-outcome-head strong{font
 #research-explorer .listing {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 /* Research cards: the one rule set for them (the base .scholarship band and the
    saved-state colour stay in workspace-theme.css, shared with the sample list). */
-#research-explorer .scholarship {min-inline-size:0;display:grid;align-content:start;gap:10px;background:#fff;border:1px solid #D4DEE7;border-radius:var(--r-md);padding:clamp(16px,2.2vw,22px);box-shadow:none;overflow-wrap:anywhere}
+#research-explorer .scholarship {min-inline-size:0;display:grid;align-content:start;gap:10px;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:clamp(16px,2.2vw,22px);box-shadow:none;overflow-wrap:anywhere}
 #research-explorer .scholarship::before {content:none}
 #research-explorer .scholarship h3 {margin:0;font-size:clamp(1.125rem,1.6vw,1.375rem);line-height:1.3;overflow-wrap:anywhere}
 #research-explorer .scholarship p {margin:0;line-height:1.55}
@@ -761,15 +831,15 @@ html[lang=fa] .pf-outcome-head strong,html[lang=ps] .pf-outcome-head strong{font
 #research-explorer .research-card-dates {display:grid;gap:2px;font-size:.8125rem;color:var(--ink)}
 #research-explorer .research-cautions {display:grid;gap:4px;margin:0;padding:10px 12px;list-style:none;background:var(--paper-2);border-inline-start:2px solid var(--warn);border-radius:4px;font-size:.75rem;line-height:1.5;color:var(--ink-2)}
 #research-explorer .research-cautions li {margin:0;padding:0}
-#research-explorer .scholarship .card-bottom {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin:4px 0 0;padding-block-start:12px;border-block-start:1px solid #D4DEE7}
-#research-explorer .card-bottom a {color:#21496D;text-underline-offset:4px;font-size:.875rem}
+#research-explorer .scholarship .card-bottom {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin:4px 0 0;padding-block-start:12px;border-block-start:1px solid var(--line)}
+#research-explorer .card-bottom a {color:var(--navy);text-underline-offset:4px;font-size:.875rem}
 #research-explorer .research-card-buttons {display:flex;flex-wrap:wrap;gap:8px;margin-inline-start:auto}
 #research-explorer .card-bottom button {min-inline-size:0;max-inline-size:100%;inline-size:auto;white-space:normal;overflow-wrap:anywhere;min-block-size:44px;padding-inline:16px;font-size:.875rem}
 #research-explorer .verified-programs .scholarship h4 {margin:0;font-family:var(--font-display);font-size:1.125rem;font-weight:400;line-height:1.35}
 #research-explorer .research-toggles label {align-items:center}
 #research-explorer .research-toggles input[type=checkbox] {margin:0;flex:none}
 #research-explorer .research-actions .text-button:disabled {background:none}
-#research-explorer .research-notice {padding:16px;background:#E7EFF6;color:#152B40;border-radius:10px}
+#research-explorer .research-notice {padding:16px;background:var(--v0-soft);color:var(--ink);border-radius:10px}
 #research-explorer .verified-programs {min-inline-size:0}
 @media(max-width:520px){#research-explorer .research-filters{grid-template-columns:minmax(0,1fr);padding:12px}}
 /* Keep diagnostic evidence lists and generated text within their own content box. */
@@ -791,13 +861,13 @@ html[lang=fa] .pf-outcome-head strong,html[lang=ps] .pf-outcome-head strong{font
 .site #analysis-workspace .aw-reason-text {flex:1 1 100%;word-break:normal}
 /* PathFinder: aligned route and readable outcome cards, retaining status text. */
 .site .pf-board {gap:clamp(20px,3vw,40px);min-inline-size:0}
-.site .pf-stages {min-inline-size:0;background:#F0F4F7;border:1px solid #D4DEE7;border-radius:14px;padding:clamp(16px,2vw,24px)}
+.site .pf-stages {min-inline-size:0;background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2vw,24px)}
 .site .pathfinder-timeline {border-block-start:0}
 .site .pathfinder-timeline li:last-child {border-block-end:0}
-.site .pathfinder-index {background:#fff;color:#21496D;border-color:#9DB4C9}
+.site .pathfinder-index {background:#fff;color:var(--navy);border-color:var(--line-strong)}
 .site .pf-outcomes {gap:12px;min-inline-size:0}
-.site .pf-outcome {min-inline-size:0;border:1px solid #D4DEE7;border-radius:12px;background:#fff;padding:20px 20px 20px 44px;padding-inline:44px 20px;overflow-wrap:anywhere}
-.site .pf-outcome:last-child {border-block-end:1px solid #D4DEE7}
+.site .pf-outcome {min-inline-size:0;border:1px solid var(--line);border-radius:12px;background:#fff;padding:20px 20px 20px 44px;padding-inline:44px 20px;overflow-wrap:anywhere}
+.site .pf-outcome:last-child {border-block-end:1px solid var(--line)}
 .site .pf-outcome[data-status=met] {background:#F1F7F3}
 .site .pf-outcome[data-status=not_met] {background:#FCF4F2}
 .site .pf-outcome[data-status=unknown] {background:#FAF6EA}
@@ -805,14 +875,14 @@ html[lang=fa] .pf-outcome-head strong,html[lang=ps] .pf-outcome-head strong{font
 .site .pf-outcome::after {inset-inline-start:16px}
 .site .pf-outcome-node {inset-inline-start:12px}
 .site .pf-outcome>a {max-inline-size:100%;white-space:normal}
-.site .pathfinder-live {background:#E7EFF6;border-color:#D4DEE7;border-radius:14px;min-inline-size:0}
+.site .pathfinder-live {background:var(--v0-soft);border-color:var(--line);border-radius:14px;min-inline-size:0}
 @media(max-width:520px){.site .pf-board{grid-template-columns:minmax(0,1fr)}.site .pf-outcome{padding-inline:36px 14px}.site .pf-outcome-head{gap:8px}}
 
 
 /* Prevent transient disabled/transition paint from lowering the upload label contrast. */
 #documents #document-upload-form > button.primary-link {transition:none;opacity:1;white-space:normal;max-inline-size:100%;overflow-wrap:anywhere}
-#documents #document-upload-form > button.primary-link:not(:disabled) {background:#21496D;color:#fff;border-color:#21496D}
-#documents #document-upload-form > button.primary-link:disabled {background:#E7EFF6;color:#526477;border-color:#D4DEE7}
+#documents #document-upload-form > button.primary-link:not(:disabled) {background:var(--navy);color:#fff;border-color:var(--navy)}
+#documents #document-upload-form > button.primary-link:disabled {background:var(--v0-soft);color:var(--muted);border-color:var(--line)}
 #documents :is(form,fieldset,.document-claim,.document-source,.document-extraction-preview,blockquote,details,summary,label,p) {min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
 #documents :is(input,select,textarea,button) {min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
 

@@ -485,13 +485,13 @@ try {
   report.sourcePreviewCases=(report.sourcePreviewCases??0)+1;
   await page.locator('.local-workflow > summary').click();
   for(const scope of ['', 'student']){
-   await page.locator('#local-scope').fill(scope);
+   await page.locator('.local-guardian').evaluate(node=>{node.open=true;});await page.locator('#local-scope').fill(scope);
    await page.locator('#local-assessment button').filter({hasText:{en:'Load reviewed scholarships',fa:'بارگذاری بورسیه‌های بازبینی‌شده',ps:'بیاکتل شوي بورسونه راوړئ'}[language]}).click();
    await expect(page.locator('#local-program')).toHaveValue('synthetic-local-test');
    await expect(page.locator('#local-source-info a')).toHaveAttribute('href',/^https:\/\//);
    await expect(page.locator('#local-source-info')).toContainText({en:'Source was reviewed',fa:'بازبینی شده',ps:'بیاکتل شوې'}[language]);
    await page.locator('#local-degree').selectOption('bachelor');await page.locator('#local-consent').check();
-   await page.locator('#local-assessment button').filter({hasText:{en:'Save degree in this scope',fa:'ذخیرهٔ مدرک در این پروفایل',ps:'په دې پروفایل کې سند وساتئ'}[language]}).click();
+   await page.locator('#local-assessment button').filter({hasText:{en:'Save degree',fa:'ذخیرهٔ مدرک',ps:'سند وساتئ'}[language]}).click();
    await expect(page.locator('#local-status')).toContainText({en:'Degree saved',fa:'مدرک در پروفایل',ps:'سند په ټاکلي'}[language]);
    await page.locator('#local-assessment button[type=submit]').click();
    await expect(page.locator('#local-status')).toContainText({en:'Meets reviewed requirements only',fa:'فقط شرایط بازبینی‌شده',ps:'یوازې بیاکتل شوي'}[language]);

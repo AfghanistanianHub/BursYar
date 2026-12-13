@@ -8,7 +8,7 @@ const pathsBlock = source.match(/const paths = \{([\s\S]*?)\n\};/)?.[1] ?? '';
 const iconNames = [...pathsBlock.matchAll(/^\s*([a-zA-Z]+):\s*'/gm)].map(match => match[1]);
 
 test('every dashboard icon path is defined', () => {
-  assert.ok(iconNames.length >= 8, 'could not read the dashboard icon paths');
+  assert.ok(iconNames.length >= Object.keys(dashboardRoutes).length, 'could not read the dashboard icon paths');
   for (const name of iconNames) assert.ok(pathsBlock.match(new RegExp(`^\\s*${name}:\\s*'[^']+'`, 'm')), `${name} path is empty`);
 });
 

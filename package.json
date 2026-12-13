@@ -35,6 +35,7 @@
     "test:workspace": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth,firestore \"node verification/workspace-visual.mjs\"",
     "test:journey": "node verification/journey-audit.mjs",
     "test:plan-tasks": "node verification/plan-tasks-browser.mjs",
+    "test:empty-plan": "node verification/empty-plan-browser.mjs",
     "test:ocr": "node verification/document-ocr-integration.mjs",
     "test:live": "node verification/live-demo.mjs",
     "verify:live-verification": "node scripts/verify-live-verification-api.mjs",

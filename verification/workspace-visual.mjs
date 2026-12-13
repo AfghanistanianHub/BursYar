@@ -317,8 +317,8 @@ try {
   await programSelect.selectOption('oxford-clarendon-exclusions');
   await dashboard.locator('#local-degree').selectOption('bachelor');
   await dashboard.locator('#local-consent').check();
-  await workflow.getByRole('button', {name: 'Save degree in this scope'}).click();
-  await expect(dashboard.locator('#local-status')).toHaveText('Degree saved in the selected scope.');
+  await workflow.getByRole('button', {name: 'Save degree', exact: true}).click();
+  await expect(dashboard.locator('#local-status')).toHaveText('Degree saved in the selected profile.');
   await workflow.getByRole('button', {name: 'Assess saved profile'}).click();
   // The catalog declares incomplete coverage, so the honest result is unknown.
   await expect(dashboard.locator('#local-status')).toHaveText('Missing, conflicting or unsupported evidence');

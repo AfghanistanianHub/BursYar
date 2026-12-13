@@ -181,7 +181,7 @@ test('the tools view replaces the homepage only while a tool is open',()=>{
  assert.match(main,/<section class="bx-section bx-workspace" id="tools"/);
  assert.match(main,/function syncView\(\)\{/);
  assert.match(main,/if\(target\?\.closest\('#tools'\)\)view='tools'/);
- assert.match(main,/window\.addEventListener\('hashchange',\(\)=>\{syncView\(\);applyTaskRoute\(\)/);
+ assert.match(main,/window\.addEventListener\('hashchange',\(\)=>\{[^}]*dashboard\?\.sync\(signedIn,true\);syncView\(\);applyTaskRoute\(\);revealHashTarget\(\)/);
  assert.match(design,/html:not\(\[data-view=tools\]\) \.site #tools\{display:none\}/);
  assert.match(design,/html\[data-view=tools\] \.site #top>:not\(#tools\)\{display:none\}/);
  assert.match(main,/class="bx-tools-back" href="#top"/);
@@ -206,7 +206,7 @@ test('language rerenders preserve live document and assessment progress',()=>{
 
 test('local next-step guidance survives a language shell rebuild without false translation',()=>{
  assert.match(main,/let lastLocalNextAction=null/);
- assert.match(main,/lastLocalNextAction=hasLocalAssessment\?\{text:event\.detail,language:state\.language\}:null/);
+ assert.match(main,/lastLocalNextAction=hasLocalAssessment\?\{text:event\.detail,language:state\.language,planId:lastPlanId\}:null/);
  assert.match(main,/p\.textContent=lastLocalNextAction\.text;p\.lang=lastLocalNextAction\.language/);
  assert.match(main,/lastLocalNextAction=null;\n document\.querySelector\('#next-actions'\)\?\.replaceChildren\(\)/);
  assert.match(main,/if\(!active\)\{paintNextEmpty\(\);return;\}/);
