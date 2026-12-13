@@ -61,7 +61,7 @@ try {
         window.__fullPageCls = metrics;
       });
       await page.goto(url);
-      await page.locator('.by-story-visual').waitFor();
+      await page.locator('.bx-hero').waitFor();
       await page.evaluate(() => document.fonts.ready);
       await sleep(300);
       const step = await page.evaluate(() => Math.max(200, Math.round(innerHeight * 0.75)));
