@@ -37,14 +37,52 @@ export const UNVERIFIED_BY_CASE = Object.freeze({
  'BY-EVAL-019': ['The evaluator does not model wet-ink apostille constraints or classify an unavailable non-waivable document as not_met.']
 });
 
-export const KNOWN_STATUS_MISMATCHES = Object.freeze([
- 'BY-EVAL-008',
- 'BY-EVAL-012',
- 'BY-EVAL-013',
- 'BY-EVAL-017',
- 'BY-EVAL-018',
- 'BY-EVAL-019'
-]);
+// Diagnosis of every fixture whose expected status the deterministic engine
+// cannot reach. `classes` use: unsupported_input (no rule type or profile fact
+// exists for the requirement) and product_decision (the fixture asserts a
+// policy BursYar has not settled). `supported` lists the requirements the real
+// engine does decide from the fixture's evidence; every other requirement must
+// stay unknown. No case is a confirmed application defect.
+export const MISMATCH_DIAGNOSIS = Object.freeze({
+ 'BY-EVAL-008': {
+  classes: ['unsupported_input', 'product_decision'],
+  supported: {degree: 'met', gpa: 'met'},
+  cause: 'The profile schema has no field of study and the engine no field rule, so "Engineering or Physics" cannot be checked. Degree and GPA are met from the verified transcript.',
+  decision: 'Whether "Electrical Engineering" belongs to "Engineering" needs a reviewed field taxonomy. Preserved custom task IDs are the separate RULE-04 plan-model gap.'
+ },
+ 'BY-EVAL-012': {
+  classes: ['unsupported_input', 'product_decision'],
+  supported: {},
+  cause: 'There is no GRE rule type or score fact. The only evidence is a self-report that no GRE was taken and none can be sat before the deadline.',
+  decision: 'Whether a declared inability to sit a test before a deadline may produce not_met, as RULE-01 treats missing evidence as unknown.'
+ },
+ 'BY-EVAL-013': {
+  classes: ['unsupported_input', 'product_decision'],
+  supported: {},
+  cause: 'The engine has no nationality-group routing, no work-experience duration and no fee-waiver rule, and the profile schema has no nationality or experience fact.',
+  decision: 'Whether an automatic fee waiver is a requirement to be met or a benefit that follows the track.'
+ },
+ 'BY-EVAL-017': {
+  classes: ['unsupported_input', 'product_decision'],
+  supported: {},
+  cause: 'The deadline rule compares a recorded submission time with the deadline. The engine takes no clock and has no way to record "not submitted", so an absent applicationSubmitted fact is unknown by design.',
+  decision: 'Whether a declared "not submitted" status plus a passed deadline may yield not_met, and who supplies the evaluation date.'
+ },
+ 'BY-EVAL-018': {
+  classes: ['unsupported_input', 'product_decision'],
+  supported: {},
+  cause: 'The engine cannot choose an applicant-specific round, and its deadline "met" means a submission was made on time.',
+  decision: 'Whether an open, unsubmitted deadline may be shown as met; a student could read it as finished.'
+ },
+ 'BY-EVAL-019': {
+  classes: ['unsupported_input', 'product_decision'],
+  supported: {},
+  cause: 'No rule type models a wet-ink apostille or an unavailable non-waivable document. The applicant cannot obtain it before 2027-01-20, the stated cutoff.',
+  decision: 'RULE-06: whether a hard administrative barrier is not_met or unknown.'
+ }
+});
+
+export const KNOWN_STATUS_MISMATCHES = Object.freeze(Object.keys(MISMATCH_DIAGNOSIS));
 
 const sourceUrlFor = fixture =>
  `https://evaluation.invalid/${fixture.scholarship.id.toLowerCase()}`;

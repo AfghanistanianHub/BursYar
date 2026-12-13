@@ -6,7 +6,7 @@ import {createPlanRecord, withReassessment} from '../src/plan-record.js';
 import {reassess} from '../src/assessment-plan.js';
 import {loadPlans, savePlan} from '../src/plan-store.js';
 import {
- evaluateFixture, KNOWN_STATUS_MISMATCHES, UNVERIFIED_BY_CASE
+ evaluateFixture, KNOWN_STATUS_MISMATCHES, MISMATCH_DIAGNOSIS, UNVERIFIED_BY_CASE
 } from './helpers/evaluation-adapter.js';
 
 const fixtureUrl = new URL('./fixtures/evaluation/bursyar-evaluation-cases.json', import.meta.url);
@@ -58,6 +58,36 @@ test('all canonical English fixtures run against deterministic assessment and pl
   .map(row => `${row.id} | expected ${row.expected} | actual ${row.actual} | ${row.outcome}`)
   .join('\n')}`);
  t.diagnostic(`Known unsupported-status cases: ${mismatches.join(', ')}`);
+});
+
+test('each unsupported-status mismatch is diagnosed and decides only what the engine supports', () => {
+ assert.equal(KNOWN_STATUS_MISMATCHES.length, 6);
+ for (const id of KNOWN_STATUS_MISMATCHES) {
+  const fixture = byId.get(id);
+  const diagnosis = MISMATCH_DIAGNOSIS[id];
+  assert.ok(diagnosis.classes.length && diagnosis.cause && diagnosis.decision, `${id} diagnosis is complete`);
+  assert.ok(!diagnosis.classes.includes('confirmed_defect'), id);
+  const {assessment} = evaluateFixture(fixture, 'en');
+  for (const result of assessment.results) {
+   // Evidence is accepted for supported rules; every other rule fails closed
+   // however verified the fixture's evidence is.
+   const expected = diagnosis.supported[result.requirementId] ?? 'unknown';
+   assert.equal(result.status, expected, `${id} ${result.requirementId}`);
+  }
+  assert.equal(assessment.summary, 'unknown', id);
+  assert.notEqual(assessment.summary, fixture.expected.status, `${id} still differs from its fixture`);
+ }
+});
+
+test('the adapter consumes the same canonical input for every locale', () => {
+ // Persian/Dari and Pashto fixture text is checked for presence only. The
+ // evaluator never parses it, so these runs prove nothing about localized input.
+ for (const fixture of suite.cases) {
+  const english = evaluateFixture(fixture, 'en').assessment;
+  for (const locale of ['fa', 'ps']) {
+   assert.deepEqual(evaluateFixture(fixture, locale).assessment, english, `${fixture.id} ${locale}`);
+  }
+ }
 });
 
 test('each reassessment pair runs before/after through BursYar plan code', t => {
