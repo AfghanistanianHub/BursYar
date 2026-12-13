@@ -9,5 +9,5 @@ export const dashboardRoutes = Object.freeze({
   verifications: '#dashboard/verifications',
   account: '#dashboard/account'
 });
-export const journeyReviewRoute = '#review-journeys';
-export const isDashboardRoute = hash => hash === journeyReviewRoute || Object.values(dashboardRoutes).includes(hash);
+export const journeyReviewRoute = import.meta.env?.DEV ? '#review-journeys' : null;
+export const isDashboardRoute = hash => (journeyReviewRoute !== null && hash === journeyReviewRoute) || Object.values(dashboardRoutes).includes(hash);

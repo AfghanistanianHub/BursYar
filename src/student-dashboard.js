@@ -741,7 +741,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   });
  }
  function sync(signedIn, focus = false) {
-  if (location.hash === journeyReviewRoute) {
+  if (journeyReviewRoute !== null && location.hash === journeyReviewRoute) {
    restoreTools();
    view = 'review';
    root.classList.add('dashboard-review-mode');
