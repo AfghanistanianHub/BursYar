@@ -685,6 +685,23 @@ html[dir="rtl"] :is(.dashboard-plan-field > label, .dashboard-plan-field-title) 
   cursor: pointer;
 }
 .dashboard-plan-note-remove:hover { background: var(--bad-bg); }
+/* Personal tasks: the student's own list, kept visually and structurally apart
+   from the actions the assessment generated. State is always written out. */
+.dashboard-plan-task-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.dashboard-plan-task { display: grid; gap: 6px; padding: 10px 12px; border-radius: var(--r-sm); background: var(--paper-2); border: 1px solid var(--line); min-inline-size: 0; }
+.dashboard-plan-task-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.dashboard-plan-task-title { margin: 0; font-weight: 600; font-size: var(--text-caption); line-height: 1.5; overflow-wrap: anywhere; min-inline-size: 0; flex: 1 1 12ch; }
+.dashboard-plan-task-note { margin: 0; font-size: var(--text-caption); line-height: 1.6; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.dashboard-plan-task-state[data-state="done"] { background: var(--ok-bg); border-color: rgba(28, 107, 76, .18); color: var(--ok); }
+.dashboard-plan-task-state[data-state="in_progress"] { background: var(--warn-bg); border-color: rgba(125, 91, 28, .2); color: var(--warn); }
+.dashboard-plan-task .dashboard-plan-task-toggle { justify-self: start; min-block-size: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--paper); color: var(--ink); font-size: var(--text-caption); text-decoration: none; }
+.dashboard-plan-task .dashboard-plan-task-toggle:hover { background: var(--paper-2); border-color: var(--ink); }
+.dashboard-plan-task-edit { font-size: var(--text-caption); }
+.dashboard-plan-task-edit summary { min-block-size: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.dashboard-plan-task-edit[open] { display: grid; gap: 8px; justify-items: start; }
+.dashboard-plan-task-edit[open] > summary { justify-self: stretch; }
+.dashboard-plan-tasks :is(.dashboard-plan-task-edit, .dashboard-plan-task-form) :is(input[type="text"], select) { inline-size: min(100%, 420px); }
+.dashboard-plan-task-form { display: grid; gap: 8px; justify-items: start; }
 .dashboard-plan-history { font-size: var(--text-caption); }
 .dashboard-plan-history summary { min-block-size: 40px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
 .dashboard-plan-history summary::before { display: none; }

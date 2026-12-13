@@ -199,3 +199,53 @@ test('plan routes require a signed-in owner and reject guardian scope', async ()
   close();
  }
 });
+
+test('personal tasks are validated, stored and not discarded by an older client write', () => {
+ const {store, close} = openStore();
+ try {
+  const record = recordFor();
+  const tasks = [
+   {id: 'task-portfolio', title: 'Portfolio PDF', state: 'in_progress', note: '8 of 12 pages drafted', createdAt: '2026-11-30T10:00:00.000Z', updatedAt: '2026-11-30T10:00:00.000Z'},
+   {id: 'task-housing', title: 'Housing research', state: 'done', note: '', createdAt: '2026-11-30T10:00:00.000Z', updatedAt: '2026-11-30T10:00:00.000Z'}
+  ];
+  const send = (input, version = 0) => store.putPlan('alice', 'clarendon', {version, requestId: randomUUID(), record: input});
+  for (const bad of [
+   [{...tasks[0], state: 'blocked'}], [{...tasks[0], id: 'step:with-colon'}], [{...tasks[0], title: ''}], [{...tasks[0], note: 'x'.repeat(301)}],
+   [tasks[0], tasks[0]], Array.from({length: 21}, (_, i) => ({...tasks[0], id: `task-${i}`})), 'not a list'
+  ]) assert.throws(() => send({...record, tasks: bad}), error => error.status === 400);
+  assert.equal(store.listPlans('alice').length, 0);
+
+  const created = send({...record, tasks});
+  assert.equal(created.ok, true);
+  // A client that predates tasks writes the record without the field.
+  const older = send({...record, status: 'submitted', statusSetAt: '2026-11-30T12:00:00.000Z'}, 1);
+  assert.equal(older.ok, true);
+  assert.deepEqual(older.record.tasks.map(task => task.id), ['task-portfolio', 'task-housing']);
+  assert.deepEqual(store.listPlans('alice')[0].record.tasks, tasks);
+  assert.equal(store.listPlans('alice')[0].record.status, 'submitted');
+  // An explicit empty list is how a current client removes them.
+  assert.deepEqual(send({...record, tasks: []}, 2).record.tasks, []);
+ } finally { close(); }
+});
+
+test('an older client write that would overflow once tasks are restored sheds history, not tasks', () => {
+ const {store, close} = openStore();
+ try {
+  const base = recordFor();
+  const at = '2026-11-30T10:00:00.000Z';
+  const tasks = Array.from({length: 20}, (_, i) => ({id: `task-${i}`, title: 'ب'.repeat(100), state: 'open', note: 'ن'.repeat(300), createdAt: at, updatedAt: at}));
+  const notes = Array.from({length: 3}, (_, i) => ({id: `n${i}`, text: 'م'.repeat(1000), createdAt: at}));
+  const history = Array.from({length: 40}, (_, i) => ({id: `h${i}`, kind: 'step', at, detail: 'done:' + 'x'.repeat(150)}));
+  const withTasks = {...base, tasks, notes, history: history.slice(0, 2)};
+  assert.equal(store.putPlan('alice', 'clarendon', {version: 0, requestId: randomUUID(), record: withTasks}).ok, true);
+  // The older client's own record is valid and under the limit without tasks.
+  const older = {...base, notes, history};
+  assert.ok(Buffer.byteLength(JSON.stringify(older)) < 32768);
+  const result = store.putPlan('alice', 'clarendon', {version: 1, requestId: randomUUID(), record: older});
+  assert.equal(result.ok, true);
+  assert.equal(result.record.tasks.length, 20);
+  assert.equal(result.record.notes.length, 3);
+  assert.ok(Buffer.byteLength(JSON.stringify(result.record)) <= 32768);
+  assert.ok(result.record.history.length < 40, 'only history was shortened');
+ } finally { close(); }
+});

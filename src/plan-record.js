@@ -13,8 +13,22 @@ export const PLAN_STATUSES = Object.freeze(['preparing', 'submitted', 'admission
 export const MAX_NOTES = 20;
 export const MAX_HISTORY = 40;
 export const MAX_NOTE_LENGTH = 1000;
+// Student-owned preparation tasks. They are the student's own to-do list: a
+// task is never an assessment action and never evidence. A record without the
+// `tasks` field is a valid older record that simply has none.
+export const TASK_STATES = Object.freeze(['open', 'in_progress', 'done']);
+export const MAX_TASKS = 20;
+// Bounded so twenty tasks stay well inside the 32 KB account record even when
+// every character takes two bytes.
+export const MAX_TASK_TITLE = 100;
+export const MAX_TASK_NOTE = 300;
+export const MAX_RECORD_BYTES = 32 * 1024;
 
 const ID = /^[a-zA-Z0-9_-]{1,80}$/;
+// Generated step ids contain a colon and task ids never do, so the two kinds
+// of id cannot collide.
+const TASK_ID = /^task-[a-zA-Z0-9_-]{1,70}$/;
+const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffd]/u;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_DATE = Date.UTC(2200, 0, 1);
 
@@ -109,8 +123,43 @@ export function isPlanRecord(value) {
  if (!Array.isArray(value.history) || value.history.length > MAX_HISTORY) return false;
  if (!value.history.every(item => plain(item) && typeof item.id === 'string' && ID.test(item.id) && iso(item.at) && typeof item.kind === 'string')) return false;
  if (value.conflict !== null && (!plain(value.conflict) || typeof value.conflict.field !== 'string' || !iso(value.conflict.detectedAt))) return false;
+ if (value.tasks !== undefined && !isTaskList(value.tasks)) return false;
  if (!iso(value.createdAt) || !iso(value.updatedAt)) return false;
  return true;
+}
+
+export function isTask(value) {
+ return plain(value) && typeof value.id === 'string' && TASK_ID.test(value.id) &&
+  typeof value.title === 'string' && value.title.length > 0 && value.title.length <= MAX_TASK_TITLE && value.title === value.title.trim() && !CONTROL.test(value.title) &&
+  TASK_STATES.includes(value.state) &&
+  typeof value.note === 'string' && value.note.length <= MAX_TASK_NOTE && !CONTROL.test(value.note) &&
+  iso(value.createdAt) && iso(value.updatedAt);
+}
+
+export function isTaskList(value) {
+ return Array.isArray(value) && value.length <= MAX_TASKS && value.every(isTask) && new Set(value.map(task => task.id)).size === value.length;
+}
+
+// An absent field means "no tasks", never "tasks were removed".
+export const tasksOf = record => (Array.isArray(record?.tasks) ? record.tasks : []);
+
+export function recordBytes(record) {
+ try { return new TextEncoder().encode(JSON.stringify(record)).length; } catch { return Number.POSITIVE_INFINITY; }
+}
+
+// The history is the only part of a record that can be shortened without
+// losing the student's work. A merge or an older client's write can push a
+// record past the account's size limit; dropping the oldest entries brings it
+// back under rather than refusing the write.
+export function fitRecord(record) {
+ if (!plain(record) || !Array.isArray(record.history)) return record;
+ let history = record.history;
+ let next = record;
+ while (recordBytes(next) > MAX_RECORD_BYTES && history.length > 1) {
+  history = history.slice(1);
+  next = { ...record, history };
+ }
+ return next;
 }
 
 export function isDeadline(value) {
@@ -140,11 +189,12 @@ export function withStatus(record, status, { now = new Date() } = {}) {
 export function addNote(record, text, { now = new Date(), id = randomId() } = {}) {
  const value = typeof text === 'string' ? text.trim() : '';
  if (!isPlanRecord(record) || !value || value.length > MAX_NOTE_LENGTH || record.notes.length >= MAX_NOTES) return record;
- return {
+ const next = {
   ...touch(record, now),
   notes: [...record.notes, { id, text: value, createdAt: now.toISOString() }],
   history: trimHistory([...record.history, historyEntry('note', { now })])
  };
+ return recordBytes(fitRecord(next)) > MAX_RECORD_BYTES ? record : fitRecord(next);
 }
 
 export function removeNote(record, noteId, { now = new Date() } = {}) {
@@ -163,6 +213,38 @@ export function withDeadline(record, deadline, { now = new Date() } = {}) {
   deadline: next,
   history: trimHistory([...record.history, historyEntry('deadline', { now, detail: next ? next.date : 'cleared' })])
  };
+}
+
+const squash = value => (typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : '');
+const cleanNote = value => (typeof value === 'string' ? value.replace(/\r\n?/g, '\n').trim() : '');
+
+// Adding, editing or completing a task touches only `tasks`. It does not read
+// or write the assessment, the generated steps or the history of requirement
+// changes, so no task state can supply evidence for a requirement.
+export function addTask(record, { title, note = '', state = 'open' } = {}, { now = new Date(), id = 'task-' + randomId() } = {}) {
+ if (!isPlanRecord(record)) return record;
+ const task = { id, title: squash(title), state, note: cleanNote(note), createdAt: now.toISOString(), updatedAt: now.toISOString() };
+ const tasks = [...tasksOf(record), task];
+ if (!isTaskList(tasks)) return record;
+ const next = { ...touch(record, now), tasks };
+ return recordBytes(next) > MAX_RECORD_BYTES ? record : next;
+}
+
+export function updateTask(record, taskId, patch = {}, { now = new Date() } = {}) {
+ if (!isPlanRecord(record) || !plain(patch)) return record;
+ const current = tasksOf(record).find(task => task.id === taskId);
+ if (!current) return record;
+ const merged = {
+  ...current,
+  ...(patch.title !== undefined ? { title: squash(patch.title) } : {}),
+  ...(patch.state !== undefined ? { state: patch.state } : {}),
+  ...(patch.note !== undefined ? { note: cleanNote(patch.note) } : {})
+ };
+ if (merged.title === current.title && merged.state === current.state && merged.note === current.note) return record;
+ const tasks = tasksOf(record).map(task => (task.id === taskId ? { ...merged, updatedAt: now.toISOString() } : task));
+ if (!isTaskList(tasks)) return record;
+ const next = { ...touch(record, now), tasks };
+ return recordBytes(next) > MAX_RECORD_BYTES ? record : next;
 }
 
 export function withStep(record, stepId, done, { now = new Date() } = {}) {
@@ -276,4 +358,4 @@ export function sameRecordContent(a, b) {
 
 // Fields a three-way merge may combine. The evaluated plan is deliberately not
 // in this list: a newer evaluation replaces an older one whole.
-export const MERGEABLE_FIELDS = Object.freeze(['done', 'status', 'statusSetAt', 'deadline', 'notes']);
+export const MERGEABLE_FIELDS = Object.freeze(['done', 'status', 'statusSetAt', 'deadline', 'notes', 'tasks']);

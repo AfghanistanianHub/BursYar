@@ -388,11 +388,14 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    // Every management change is a local write first: it is persisted and
    // queued before the account is asked, so a refused or failed request never
    // loses the student's edit.
-   const commit = async (updater, message = t.planSyncLocal) => {
+   const commit = async (updater, message = t.planSyncLocal, focus = null) => {
     if (await awaitAccount() !== account) return;
     const result = updatePlan(storage(), account, plan.scholarshipId, updater);
     if (!result.ok) { status.textContent = t.planSaveFailed; return; }
     await renderPlanSection(section, message);
+    // The section is rebuilt after every write; keyboard users return to the
+    // control they used instead of the top of the page.
+    if (focus) section.querySelector(`[data-scholarship="${plan.scholarshipId}"] ${focus}`)?.focus();
    };
    const card = document.createElement('article');
    card.className = 'dashboard-plan-card';

@@ -5,7 +5,8 @@
 // changed. BursYar submits nothing and confirms nothing; the copy says so
 // beside the status control.
 import {
- PLAN_STATUSES, addNote, applicationUrgency, isCalendarDate, isDeadline, removeNote, withDeadline, withStatus
+ MAX_TASKS, MAX_TASK_NOTE, MAX_TASK_TITLE, PLAN_STATUSES, TASK_STATES, addNote, addTask, applicationUrgency,
+ isCalendarDate, isDeadline, isTaskList, removeNote, tasksOf, updateTask, withDeadline, withStatus
 } from './plan-record.js';
 
 const escape = value => String(value ?? '');
@@ -22,6 +23,12 @@ function accountValueFor(record) {
  if (field === 'status' && PLAN_STATUSES.includes(accountValue)) return {status: accountValue, statusSetAt: null};
  if (field === 'deadline' && (accountValue === null || isDeadline(accountValue))) return {deadline: accountValue};
  if ((field === 'done' || field === 'notes') && Array.isArray(accountValue)) return {[field]: accountValue};
+ if (field === 'tasks' && isTaskList(accountValue)) {
+  // The marker carries only the tasks that disagreed, so taking the account's
+  // version replaces those tasks and leaves every other task alone.
+  const theirs = new Map(accountValue.map(task => [task.id, task]));
+  return {tasks: tasksOf(record).map(task => theirs.get(task.id) ?? task)};
+ }
  return null;
 }
 
@@ -152,6 +159,171 @@ function deadlineBlock(record, {t, language, formatDate, commit, now = new Date(
  return wrapper;
 }
 
+const TASK_STATE_KEYS = {open: 'planTaskStateOpen', in_progress: 'planTaskStateProgress', done: 'planTaskStateDone'};
+
+function taskStateLabel(t, state) {
+ return t[TASK_STATE_KEYS[state]] ?? t.planTaskStateOpen;
+}
+
+// Personal tasks are the student's own to-do list for this application. They
+// are rendered from the record alone and are never mixed with the actions the
+// assessment generated; completing one is a note, not evidence.
+function tasksBlock(record, {t, commit}) {
+ const wrapper = document.createElement('div');
+ wrapper.className = 'dashboard-plan-field dashboard-plan-tasks';
+ const headingId = `plan-tasks-${record.scholarshipId}`;
+ const title = document.createElement('p');
+ title.className = 'dashboard-plan-field-title';
+ title.id = headingId;
+ title.textContent = t.planTasksLabel;
+ const hint = document.createElement('p');
+ hint.className = 'dashboard-plan-field-note';
+ hint.textContent = t.planTasksNote;
+ wrapper.append(title, hint);
+ const tasks = tasksOf(record);
+ if (!tasks.length) {
+  const empty = document.createElement('p');
+  empty.className = 'dashboard-note';
+  empty.textContent = t.planTaskEmpty;
+  wrapper.append(empty);
+ } else {
+  const list = document.createElement('ul');
+  list.className = 'dashboard-plan-task-list';
+  list.setAttribute('aria-labelledby', headingId);
+  for (const task of tasks) list.append(taskItem(record, task, {t, commit}));
+  wrapper.append(list);
+ }
+ const form = document.createElement('div');
+ form.className = 'dashboard-plan-task-form';
+ const nameId = `plan-task-new-${record.scholarshipId}`;
+ const noteId = `plan-task-new-note-${record.scholarshipId}`;
+ const name = document.createElement('input');
+ name.type = 'text';
+ name.id = nameId;
+ name.dir = 'auto';
+ name.maxLength = MAX_TASK_TITLE;
+ const note = document.createElement('input');
+ note.type = 'text';
+ note.id = noteId;
+ note.dir = 'auto';
+ note.maxLength = MAX_TASK_NOTE;
+ const add = document.createElement('button');
+ add.type = 'button';
+ add.className = 'dashboard-plan-recheck';
+ add.textContent = t.planTaskAdd;
+ const error = document.createElement('p');
+ error.className = 'dashboard-plan-field-error';
+ error.setAttribute('role', 'alert');
+ error.hidden = true;
+ add.addEventListener('click', () => {
+  if (!name.value.trim()) {
+   error.textContent = t.planTaskNameRequired;
+   error.hidden = false;
+   name.focus();
+   return;
+  }
+  if (tasks.length >= MAX_TASKS) {
+   error.textContent = t.planTaskLimit;
+   error.hidden = false;
+   return;
+  }
+  error.hidden = true;
+  commit(current => addTask(current, {title: name.value, note: note.value}), t.planTaskAdded, `#${CSS.escape(nameId)}`);
+ });
+ form.append(labelFor(t.planTaskName, nameId), name, labelFor(t.planTaskProgress, noteId), note, add, error);
+ wrapper.append(form);
+ return wrapper;
+}
+
+function taskItem(record, task, {t, commit}) {
+ const item = document.createElement('li');
+ item.className = 'dashboard-plan-task';
+ item.dataset.taskId = task.id;
+ item.dataset.state = task.state;
+ const summary = document.createElement('div');
+ summary.className = 'dashboard-plan-task-summary';
+ const name = document.createElement('p');
+ name.className = 'dashboard-plan-task-title';
+ name.dir = 'auto';
+ name.textContent = task.title;
+ // The state is always spelled out; color and position never carry it alone.
+ const state = document.createElement('span');
+ state.className = 'dashboard-tag dashboard-plan-task-state';
+ state.dataset.state = task.state;
+ state.textContent = taskStateLabel(t, task.state);
+ summary.append(name, state);
+ item.append(summary);
+ if (task.note) {
+  const progress = document.createElement('p');
+  progress.className = 'dashboard-plan-task-note';
+  progress.dir = 'auto';
+  progress.textContent = task.note;
+  item.append(progress);
+ }
+ const toggle = document.createElement('button');
+ toggle.type = 'button';
+ toggle.className = 'dashboard-plan-note-remove dashboard-plan-task-toggle';
+ toggle.dataset.taskKey = `${task.id}:toggle`;
+ toggle.textContent = task.state === 'done' ? t.planTaskMarkOpen : t.planTaskMarkDone;
+ toggle.setAttribute('aria-label', `${toggle.textContent}: ${task.title.slice(0, 60)}`);
+ toggle.addEventListener('click', () => commit(
+  current => updateTask(current, task.id, {state: task.state === 'done' ? 'open' : 'done'}),
+  t.planTaskSaved, `[data-task-key="${task.id}:toggle"]`
+ ));
+ const edit = document.createElement('details');
+ edit.className = 'dashboard-plan-task-edit';
+ const editSummary = document.createElement('summary');
+ editSummary.textContent = t.planTaskEdit;
+ editSummary.setAttribute('aria-label', `${t.planTaskEdit}: ${task.title.slice(0, 60)}`);
+ const base = `plan-task-${task.id}`;
+ const nameInput = document.createElement('input');
+ nameInput.type = 'text';
+ nameInput.id = `${base}-name`;
+ nameInput.dir = 'auto';
+ nameInput.maxLength = MAX_TASK_TITLE;
+ nameInput.value = task.title;
+ const select = document.createElement('select');
+ select.id = `${base}-state`;
+ for (const value of TASK_STATES) {
+  const option = document.createElement('option');
+  option.value = value;
+  option.textContent = taskStateLabel(t, value);
+  option.selected = task.state === value;
+  select.append(option);
+ }
+ const noteInput = document.createElement('input');
+ noteInput.type = 'text';
+ noteInput.id = `${base}-note`;
+ noteInput.dir = 'auto';
+ noteInput.maxLength = MAX_TASK_NOTE;
+ noteInput.value = task.note;
+ const error = document.createElement('p');
+ error.className = 'dashboard-plan-field-error';
+ error.setAttribute('role', 'alert');
+ error.hidden = true;
+ const save = document.createElement('button');
+ save.type = 'button';
+ save.className = 'dashboard-plan-recheck';
+ save.textContent = t.planTaskSave;
+ save.addEventListener('click', () => {
+  if (!nameInput.value.trim()) {
+   error.textContent = t.planTaskNameRequired;
+   error.hidden = false;
+   nameInput.focus();
+   return;
+  }
+  error.hidden = true;
+  commit(
+   current => updateTask(current, task.id, {title: nameInput.value, state: select.value, note: noteInput.value}),
+   t.planTaskSaved, `[data-task-key="${task.id}:toggle"]`
+  );
+ });
+ edit.append(editSummary, labelFor(t.planTaskName, nameInput.id), nameInput, labelFor(t.planTaskStatus, select.id), select,
+  labelFor(t.planTaskProgress, noteInput.id), noteInput, save, error);
+ item.append(toggle, edit);
+ return item;
+}
+
 function notesBlock(record, {t, language, formatDate, commit}) {
  const wrapper = document.createElement('div');
  wrapper.className = 'dashboard-plan-field dashboard-plan-notes';
@@ -248,7 +420,7 @@ function conflictBlock(record, {t, language, formatDate, commit}) {
  banner.className = 'dashboard-plan-conflict';
  banner.setAttribute('role', 'status');
  const text = document.createElement('p');
- const index = {done: 0, status: 1, statusSetAt: 2, deadline: 3, notes: 4, plan: 5, delete: 6}[record.conflict.field] ?? 0;
+ const index = {done: 0, status: 1, statusSetAt: 2, deadline: 3, notes: 4, plan: 5, delete: 6, tasks: 7}[record.conflict.field] ?? 0;
  const fieldLabel = Array.isArray(t.planConflictField) ? t.planConflictField[index] : String(t.planConflictField);
  text.textContent = `${t.planSyncConflict} (${fieldLabel})`;
  const meta = document.createElement('p');
@@ -282,6 +454,7 @@ export function renderPlanManagement(container, entry, options) {
  wrapper.append(
   statusSelect(record, options),
   deadlineBlock(record, options),
+  tasksBlock(record, options),
   notesBlock(record, options),
   historyBlock(record, options)
  );

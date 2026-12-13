@@ -292,10 +292,24 @@ export class DocumentStore {
     // Bound tombstone growth without dropping a live plan.
     this.db.prepare('DELETE FROM plans WHERE owner=? AND deleted=1 AND id IN (SELECT id FROM plans WHERE owner=? AND deleted=1 ORDER BY updated_at ASC LIMIT 4)').run(owner,owner);
    }
+   // A record without a `tasks` field comes from a client that predates
+   // personal tasks. The account's tasks are the student's work, so an older
+   // copy keeps them; an explicit empty list is how a client removes them.
+   let record=input.record;
+   if(existing&&!existing.deleted&&existing.data&&record.tasks===undefined){
+    const stored=JSON.parse(existing.data);
+    if(Array.isArray(stored.tasks)&&stored.tasks.length){
+     record={...record,tasks:stored.tasks};
+     // The older client's write was valid on its own. Shorten only the audit
+     // history, never the student's work, to stay inside the record limit.
+     while(planRecordBytes(record)>32768&&record.history.length>1)record={...record,history:record.history.slice(1)};
+     if(!isPlanRecord(record)||planRecordBytes(record)>32768)throw new DocumentError(400);
+    }
+   }
    const version=(existing?.version??0)+1;
-   this.db.prepare('INSERT INTO plans VALUES(?,?,?,?,?,?,?) ON CONFLICT(owner,id) DO UPDATE SET version=excluded.version,updated_at=excluded.updated_at,deleted=excluded.deleted,request_id=excluded.request_id,data=excluded.data').run(owner,id,version,now,0,input.requestId,JSON.stringify(input.record));
+   this.db.prepare('INSERT INTO plans VALUES(?,?,?,?,?,?,?) ON CONFLICT(owner,id) DO UPDATE SET version=excluded.version,updated_at=excluded.updated_at,deleted=excluded.deleted,request_id=excluded.request_id,data=excluded.data').run(owner,id,version,now,0,input.requestId,JSON.stringify(record));
    this.db.exec('COMMIT');
-   return {ok:true,id,version,updatedAt:now,deleted:false,record:input.record};
+   return {ok:true,id,version,updatedAt:now,deleted:false,record};
   }catch(error){this.db.exec('ROLLBACK');throw error;}
  }
  deletePlan(uid,id,input){

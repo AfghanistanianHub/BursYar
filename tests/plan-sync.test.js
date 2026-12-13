@@ -242,3 +242,125 @@ test('a version 1 device plan is uploaded once after migration', async () => {
  assert.equal(second.pushed, 0);
  assert.equal(account.rows.get('clarendon').version, 1);
 });
+
+// --- Student-owned preparation tasks -------------------------------------
+import {MAX_RECORD_BYTES, addNote, addTask, createPlanRecord, recordBytes, updateTask, tasksOf, isPlanRecord} from '../src/plan-record.js';
+import {mergeTasks, mergeRecords} from '../src/plan-sync.js';
+import {updatePlan} from '../src/plan-store.js';
+
+const stamp = new Date('2026-11-30T12:00:00.000Z');
+const addTo = (storage, account, spec, id) => updatePlan(storage, account, 'clarendon', (record, at) => addTask(record, spec, {now: at, id}), {now: stamp});
+const edit = (storage, account, id, patch, at = stamp) => updatePlan(storage, account, 'clarendon', record => updateTask(record, id, patch, {now: at}), {now: at});
+const tasksIn = (storage, account) => tasksOf(loadPlans(storage, account).entries[0].record);
+
+test('personal tasks travel through the outbox to the account and to another device', async () => {
+ const account = fakeAccount();
+ const deviceA = memory(), deviceB = memory();
+ savePlan(deviceA, 'alice', planFor());
+ await sync(deviceA, 'alice', account.request);
+ addTo(deviceA, 'alice', {title: 'Portfolio PDF', state: 'in_progress', note: '8 of 12 pages drafted'}, 'task-portfolio');
+ addTo(deviceA, 'alice', {title: 'Housing research', state: 'done'}, 'task-housing');
+ assert.equal(loadOutbox(deviceA, 'alice').length, 1, 'one pending write carries the latest state');
+ assert.equal(loadOutbox(deviceA, 'alice')[0].record.tasks.length, 2);
+ await sync(deviceA, 'alice', account.request);
+ assert.deepEqual(account.rows.get('clarendon').record.tasks.map(task => task.id), ['task-portfolio', 'task-housing']);
+
+ await sync(deviceB, 'alice', account.request);
+ assert.deepEqual(tasksIn(deviceB, 'alice').map(task => [task.id, task.state, task.note]), [
+  ['task-portfolio', 'in_progress', '8 of 12 pages drafted'], ['task-housing', 'done', '']
+ ]);
+});
+
+test('different task fields edited on two devices both survive; the same field is a recorded conflict', async () => {
+ const account = fakeAccount();
+ const deviceA = memory(), deviceB = memory();
+ savePlan(deviceA, 'alice', planFor());
+ addTo(deviceA, 'alice', {title: 'Portfolio PDF', state: 'in_progress', note: '8 of 12 pages drafted'}, 'task-portfolio');
+ await sync(deviceA, 'alice', account.request);
+ await sync(deviceB, 'alice', account.request);
+
+ edit(deviceA, 'alice', 'task-portfolio', {note: '10 of 12 pages drafted'});
+ await sync(deviceA, 'alice', account.request);
+ edit(deviceB, 'alice', 'task-portfolio', {state: 'done'}, new Date('2026-11-30T13:00:00.000Z'));
+ await sync(deviceB, 'alice', account.request);
+ const [merged] = account.rows.get('clarendon').record.tasks;
+ assert.deepEqual([merged.state, merged.note], ['done', '10 of 12 pages drafted']);
+ assert.equal(account.rows.get('clarendon').record.conflict, null);
+
+ // Both change the note differently: this device keeps its text and records the account's.
+ await sync(deviceA, 'alice', account.request);
+ edit(deviceA, 'alice', 'task-portfolio', {note: 'final proofread'});
+ await sync(deviceA, 'alice', account.request);
+ edit(deviceB, 'alice', 'task-portfolio', {note: 'sent to mentor'}, new Date('2026-11-30T14:00:00.000Z'));
+ const result = await sync(deviceB, 'alice', account.request);
+ assert.ok(result.conflicts >= 1);
+ const final = account.rows.get('clarendon').record;
+ assert.equal(final.tasks[0].note, 'sent to mentor');
+ assert.equal(final.conflict.field, 'tasks');
+ assert.equal(final.conflict.accountValue[0].note, 'final proofread');
+});
+
+test('a task added on each device is kept on both; nothing is deleted to merge', () => {
+ const task = (id, extra = {}) => ({id, title: id, state: 'open', note: '', createdAt: '2026-11-30T10:00:00.000Z', updatedAt: '2026-11-30T10:00:00.000Z', ...extra});
+ const base = [task('task-a')];
+ const merged = mergeTasks(base, [task('task-a'), task('task-b')], [task('task-a'), task('task-c', {createdAt: '2026-11-30T11:00:00.000Z'})]);
+ assert.deepEqual(merged.tasks.map(item => item.id), ['task-a', 'task-b', 'task-c']);
+ assert.deepEqual(merged.conflicts, []);
+ // A task absent from the other side is never treated as a deletion.
+ assert.deepEqual(mergeTasks(base, [task('task-a')], []).tasks.map(item => item.id), ['task-a']);
+});
+
+test('an older account or device copy without the tasks field cannot discard personal tasks', async () => {
+ const local = addTask(createPlanRecord(planFor(), {now: stamp}), {title: 'Portfolio PDF', state: 'in_progress', note: '8 of 12 pages drafted'}, {now: stamp, id: 'task-portfolio'});
+ const {tasks: _dropped, ...older} = local;
+ assert.equal(isPlanRecord(older), true);
+ const withNote = {...older, status: 'submitted', statusSetAt: stamp.toISOString(), updatedAt: '2026-11-30T15:00:00.000Z'};
+ const merged = mergeRecords(local, local, withNote, {now: stamp});
+ assert.deepEqual(tasksOf(merged.record), tasksOf(local));
+ assert.equal(merged.record.status, 'submitted', 'the older copy still contributes what it did change');
+
+ // The device side: an older local copy picks up the account's tasks.
+ const adopted = mergeRecords(older, older, local, {now: stamp});
+ assert.deepEqual(tasksOf(adopted.record), tasksOf(local));
+
+ // End to end: a device that only has the older copy syncs and receives them.
+ const account = fakeAccount();
+ const current = memory(), stale = memory();
+ savePlan(current, 'alice', planFor());
+ addTo(current, 'alice', {title: 'Portfolio PDF', state: 'in_progress', note: '8 of 12 pages drafted'}, 'task-portfolio');
+ await sync(current, 'alice', account.request);
+ savePlan(stale, 'alice', planFor());
+ await sync(stale, 'alice', account.request);
+ assert.deepEqual(tasksIn(stale, 'alice').map(item => item.id), ['task-portfolio']);
+ assert.deepEqual(account.rows.get('clarendon').record.tasks.map(item => item.id), ['task-portfolio']);
+});
+
+test('a merge that cannot fit every task reports the overflow instead of dropping it silently', () => {
+ const task = (id, minute) => ({id, title: id, state: 'open', note: '', createdAt: `2026-11-30T10:${String(minute).padStart(2, '0')}:00.000Z`, updatedAt: `2026-11-30T10:${String(minute).padStart(2, '0')}:00.000Z`});
+ const mine = Array.from({length: 12}, (_, i) => task(`task-local-${i}`, i));
+ const theirs = Array.from({length: 12}, (_, i) => task(`task-remote-${i}`, 20 + i));
+ const result = mergeTasks(null, mine, theirs);
+ assert.equal(result.tasks.length, 20);
+ assert.deepEqual(result.tasks.slice(0, 12).map(item => item.id), mine.map(item => item.id), 'this device keeps all of its own tasks');
+ assert.ok(result.conflicts.length > 0, 'the tasks that did not fit are reported');
+ assert.ok(result.conflicts.every(item => theirs.some(other => other.id === item.id)));
+ const record = mergeRecords(null, addTask(createPlanRecord(planFor(), {now: stamp}), {title: 'x'}, {now: stamp, id: 'task-x'}), createPlanRecord(planFor(), {now: stamp}), {now: stamp});
+ assert.deepEqual(tasksOf(record.record).map(item => item.id), ['task-x']);
+});
+
+test('a merged record that would exceed the account size limit sheds history, never tasks or notes', () => {
+ let local = createPlanRecord(planFor(), {now: stamp});
+ for (let i = 0; i < 20; i += 1) local = addTask(local, {title: `Task ${i} ${'ب'.repeat(80)}`, note: 'ن'.repeat(300)}, {now: stamp, id: `task-${i}`});
+ for (let i = 0; i < 3; i += 1) local = addNote(local, 'م'.repeat(1000), {now: stamp, id: `note-${i}`});
+ assert.ok(recordBytes(local) < MAX_RECORD_BYTES - 1000);
+ // The account's copy carries a long audit history this device has not seen.
+ const longHistory = Array.from({length: 30}, (_, i) => ({id: `remote-${i}`, kind: 'step', at: `2026-11-30T11:${String(i).padStart(2, '0')}:00.000Z`, detail: 'done:' + 'x'.repeat(150)}));
+ const remote = {...local, status: 'submitted', statusSetAt: stamp.toISOString(), updatedAt: '2026-11-30T15:00:00.000Z', history: [...local.history, ...longHistory]};
+ assert.equal(isPlanRecord(remote), true);
+ const merged = mergeRecords(local, local, remote, {now: stamp}).record;
+ assert.ok(recordBytes(merged) <= MAX_RECORD_BYTES, `${recordBytes(merged)} bytes`);
+ assert.equal(tasksOf(merged).length, 20);
+ assert.equal(merged.notes.length, 3);
+ assert.equal(merged.status, 'submitted');
+ assert.ok(merged.history.length < local.history.length + longHistory.length, 'history was shortened');
+});

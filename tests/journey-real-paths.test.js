@@ -8,7 +8,7 @@ import {DocumentStore} from '../engine/documents.js';
 import {evaluateReviewedScholarship} from '../engine/deterministic.js';
 import {buildAssessmentPlan, reassess} from '../src/assessment-plan.js';
 import {
- addNote, createPlanRecord, withDeadline, withReassessment, withStatus, withStep
+ addNote, addTask, createPlanRecord, tasksOf, updateTask, withDeadline, withReassessment, withStatus, withStep
 } from '../src/plan-record.js';
 import {loadPlans, savePlan, updatePlan} from '../src/plan-store.js';
 
@@ -133,7 +133,7 @@ test('BY-JOURNEY-003: a reviewed letter without a GPA leaves GPA Unknown and ask
  assert.equal(barrier.evidenceKind, 'academic_record');
 }));
 
-test('BY-JOURNEY-004: reassessment and reopening keep the student record; custom tasks are not representable', () => {
+test('BY-JOURNEY-004: personal tasks and progress survive reassessment, leaving and reopening the saved plan', () => {
  const unknown = assess(degreeAndGpa, {});
  const values = new Map();
  const storage = {
@@ -145,28 +145,51 @@ test('BY-JOURNEY-004: reassessment and reopening keep the student record; custom
  const step = unknown.plan.steps[0];
  const saved = updatePlan(storage, 'student', 'horizon', (record, at) => {
   let next = withStep(record, step.id, true, {now: at});
-  next = addNote(next, 'Portfolio PDF: 8 of 12 pages drafted', {now: at});
+  next = addTask(next, {title: 'Portfolio PDF', state: 'in_progress', note: '8 of 12 pages drafted'}, {now: at, id: 'task-portfolio-pdf'});
+  next = addTask(next, {title: 'Housing research', state: 'done'}, {now: at, id: 'task-housing-research'});
+  next = addNote(next, 'Ask the department about deferral', {now: at});
   next = withStatus(next, 'submitted', {now: at});
   return withDeadline(next, {date: '2027-01-20', source: 'student'}, {now: at});
  }, {now: NOW});
  assert.equal(saved.ok, true);
+ const before = loadPlans(storage, 'student').entries[0].record;
 
+ // Reassess a separate requirement (degree becomes met); GPA stays unknown.
  const evidence = {degree: {value: 'bachelor', origin: 'user_declared', verificationStatus: 'not_verified'}};
  const later = new Date('2026-12-14T09:00:00.000Z');
- assert.equal(savePlan(storage, 'student', assess(degreeAndGpa, evidence, later).plan, {now: later}).ok, true);
+ const reassessed = assess(degreeAndGpa, evidence, later);
+ assert.notDeepEqual(reassessed.plan.steps.map(item => item.id), unknown.plan.steps.map(item => item.id), 'the generated actions changed');
+ assert.equal(savePlan(storage, 'student', reassessed.plan, {now: later}).ok, true);
 
- const reopened = loadPlans(storage, 'student').entries[0].record;
+ // Leave the plan: the next load reads only what the device persisted.
+ const reopenedStorage = {...storage, getItem: key => JSON.parse(JSON.stringify(values.get(key) ?? null))};
+ const reopened = loadPlans(reopenedStorage, 'student').entries[0].record;
+ assert.deepEqual(tasksOf(reopened).map(task => [task.id, task.title, task.state, task.note]), [
+  ['task-portfolio-pdf', 'Portfolio PDF', 'in_progress', '8 of 12 pages drafted'],
+  ['task-housing-research', 'Housing research', 'done', '']
+ ]);
  assert.deepEqual(reopened.previous.statuses, {degree: 'unknown', gpa: 'unknown'});
- assert.deepEqual(reopened.done, [step.id]);
- assert.equal(reopened.notes[0].text, 'Portfolio PDF: 8 of 12 pages drafted');
+ assert.deepEqual(reopened.done, before.done);
+ assert.equal(reopened.notes[0].text, 'Ask the department about deferral');
  assert.equal(reopened.status, 'submitted');
  assert.equal(reopened.deadline.date, '2027-01-20');
+ assert.equal(reopened.plan.requirements.find(item => item.id === 'degree').status, 'met');
 
- // Gap: a student-owned task with its own state ("Portfolio PDF" in progress,
- // "Housing research" completed) has no field in the record. Steps come only
- // from requirements and only done/open exists, so these IDs are refused.
- for (const id of ['task-portfolio-pdf', 'task-housing-research']) {
-  assert.equal(withStep(reopened, id, true, {now: later}), reopened, id);
- }
- assert.equal('tasks' in reopened, false);
+ // Editing progress alone changes no assessment status and supplies no evidence.
+ const statuses = record => record.plan.requirements.map(item => [item.id, item.status]);
+ const edited = updatePlan(storage, 'student', 'horizon', (record, at) => {
+  const next = updateTask(record, 'task-portfolio-pdf', {note: '12 of 12 pages drafted', state: 'done'}, {now: at});
+  return updateTask(next, 'task-housing-research', {state: 'open'}, {now: at});
+ }, {now: later});
+ assert.equal(edited.ok, true);
+ const after = loadPlans(storage, 'student').entries[0].record;
+ assert.deepEqual(statuses(after), statuses(reopened));
+ assert.deepEqual(after.plan, reopened.plan);
+ assert.equal(after.plan.summary, 'unknown');
+ assert.deepEqual(tasksOf(after).map(task => [task.id, task.state, task.note]), [
+  ['task-portfolio-pdf', 'done', '12 of 12 pages drafted'], ['task-housing-research', 'open', '']
+ ]);
+ // The student's tasks never become a requirement-derived action or step.
+ assert.equal(withStep(after, 'task-portfolio-pdf', true, {now: later}), after);
+ assert.equal(after.plan.steps.some(item => item.id.startsWith('task-')), false);
 });

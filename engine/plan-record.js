@@ -12,6 +12,9 @@ export const MAX_PLAN_BYTES = 32 * 1024;
 export const MAX_PLAN_NOTES = 20;
 export const MAX_PLAN_HISTORY = 40;
 export const MAX_ACTIVE_PLANS = 12;
+export const MAX_PLAN_TASKS = 20;
+const TASK_STATES = ['open', 'in_progress', 'done'];
+const TASK_ID = /^task-[a-zA-Z0-9_-]{1,70}$/;
 
 const ID = /^[a-zA-Z0-9_-]{1,80}$/;
 // Preparation step ids are `requirement:action` (see assessment-plan.js), so a
@@ -48,6 +51,20 @@ function validPlan(plan, scholarshipId) {
  return true;
 }
 
+const cleanText = value => typeof value === 'string' && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffd]/u.test(value);
+
+// Student-owned tasks are optional: a record without the field is a valid older
+// record. They are the student's own to-do list and carry no assessment data.
+function validTasks(tasks) {
+ if (!Array.isArray(tasks) || tasks.length > MAX_PLAN_TASKS) return false;
+ if (new Set(tasks.map(task => task?.id)).size !== tasks.length) return false;
+ return tasks.every(task => plain(task) && typeof task.id === 'string' && TASK_ID.test(task.id) &&
+  shortText(task.title, 100) && task.title === task.title.trim() &&
+  TASK_STATES.includes(task.state) &&
+  typeof task.note === 'string' && task.note.length <= 300 && cleanText(task.note) &&
+  iso(task.createdAt) && iso(task.updatedAt));
+}
+
 function validDeadline(deadline) {
  if (deadline === null) return true;
  if (!plain(deadline)) return false;
@@ -75,6 +92,7 @@ export function isPlanRecord(record) {
  if (!PLAN_STATUSES.includes(record.status)) return false;
  if (record.statusSetAt !== null && !iso(record.statusSetAt)) return false;
  if (!validDeadline(record.deadline)) return false;
+ if (record.tasks !== undefined && !validTasks(record.tasks)) return false;
  if (!Array.isArray(record.notes) || record.notes.length > MAX_PLAN_NOTES) return false;
  if (!record.notes.every(note => plain(note) && typeof note.id === 'string' && ID.test(note.id) && shortText(note.text, 1000) && iso(note.createdAt))) return false;
  if (!Array.isArray(record.history) || record.history.length > MAX_PLAN_HISTORY) return false;

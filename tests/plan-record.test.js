@@ -140,3 +140,66 @@ test('the application list is ordered by recorded deadline with undated plans la
  // The caller's array is not mutated.
  assert.equal(entries[0].record.scholarshipId, 'undated-a');
 });
+
+// --- Student-owned preparation tasks -------------------------------------
+import {MAX_TASKS, addTask, isTaskList, tasksOf, updateTask} from '../src/plan-record.js';
+
+const later = new Date('2026-12-01T10:00:00.000Z');
+
+test('a record saved before personal tasks is valid, has none, and can gain one', () => {
+ const record = createPlanRecord(planFor(), {now});
+ assert.equal('tasks' in record, false);
+ assert.deepEqual(tasksOf(record), []);
+ const next = addTask(record, {title: 'Portfolio PDF'}, {now: later, id: 'task-portfolio'});
+ assert.deepEqual(tasksOf(next).map(task => [task.id, task.title, task.state, task.note]), [['task-portfolio', 'Portfolio PDF', 'open', '']]);
+ assert.equal(isPlanRecord(next), true);
+ assert.equal('tasks' in record, false, 'the original record is not mutated');
+});
+
+test('a task is open, in progress or done with an editable progress note and a stable id', () => {
+ let record = addTask(createPlanRecord(planFor(), {now}), {title: '  Portfolio   PDF ', state: 'in_progress', note: '8 of 12 pages drafted'}, {now, id: 'task-portfolio'});
+ assert.equal(tasksOf(record)[0].title, 'Portfolio PDF');
+ record = updateTask(record, 'task-portfolio', {note: '10 of 12 pages drafted'}, {now: later});
+ record = updateTask(record, 'task-portfolio', {state: 'done'}, {now: later});
+ const [task] = tasksOf(record);
+ assert.deepEqual([task.id, task.state, task.note, task.createdAt, task.updatedAt], ['task-portfolio', 'done', '10 of 12 pages drafted', now.toISOString(), later.toISOString()]);
+ // Editing with nothing changed returns the same record, so no write is queued.
+ assert.equal(updateTask(record, 'task-portfolio', {note: '10 of 12 pages drafted'}, {now: later}), record);
+ assert.equal(updateTask(record, 'task-missing', {note: 'x'}, {now: later}), record);
+});
+
+test('invalid tasks are refused and the limits hold', () => {
+ const record = createPlanRecord(planFor(), {now});
+ assert.equal(addTask(record, {title: '   '}, {now}), record);
+ assert.equal(addTask(record, {title: 'x'.repeat(101)}, {now}), record);
+ assert.equal(addTask(record, {title: 'ok', state: 'finished'}, {now}), record);
+ assert.equal(addTask(record, {title: 'ok', note: 'x'.repeat(301)}, {now}), record);
+ assert.equal(addTask(record, {title: 'bad\u0000title'}, {now}), record);
+ assert.equal(addTask(record, {title: 'ok'}, {now, id: 'step:with-colon'}), record, 'a task id cannot look like a generated step id');
+ let full = record;
+ for (let i = 0; i < MAX_TASKS; i += 1) full = addTask(full, {title: `Task ${i}`}, {now, id: `task-${i}`});
+ assert.equal(tasksOf(full).length, MAX_TASKS);
+ assert.equal(addTask(full, {title: 'one more'}, {now, id: 'task-extra'}), full);
+ assert.equal(isTaskList([{id: 'task-a', title: 'A', state: 'open', note: '', createdAt: now.toISOString(), updatedAt: now.toISOString()}, {id: 'task-a', title: 'B', state: 'open', note: '', createdAt: now.toISOString(), updatedAt: now.toISOString()}]), false);
+ assert.equal(isPlanRecord({...record, tasks: [{id: 'task-a', title: 'A', state: 'blocked', note: '', createdAt: now.toISOString(), updatedAt: now.toISOString()}]}), false);
+});
+
+test('a task never reaches the assessment, the generated steps or the done list', () => {
+ const record = addTask(createPlanRecord(planFor(), {now}), {title: 'Housing research'}, {now, id: 'task-housing'});
+ const done = updateTask(record, 'task-housing', {state: 'done', note: 'shortlist made'}, {now: later});
+ assert.deepEqual(done.plan, record.plan);
+ assert.deepEqual(done.done, record.done);
+ assert.equal(done.history.length, record.history.length);
+ // A task id is not a preparation step, so it cannot be completed as one.
+ assert.equal(withStep(done, 'task-housing', true, {now: later}), done);
+});
+
+test('a reassessment that changes the generated actions keeps every task and its progress', () => {
+ let record = addTask(createPlanRecord(planFor('clarendon', '2026-11-29T00:00:00.000Z', 'unknown'), {now}), {title: 'Portfolio PDF', state: 'in_progress', note: '8 of 12 pages drafted'}, {now, id: 'task-portfolio'});
+ record = addTask(record, {title: 'Housing research', state: 'done'}, {now, id: 'task-housing'});
+ const stepBefore = record.plan.steps.map(step => step.id);
+ const next = withReassessment(record, planFor('clarendon', '2026-12-02T00:00:00.000Z', 'met'), {now: later});
+ assert.notDeepEqual(next.plan.steps.map(step => step.id), stepBefore, 'the generated actions changed');
+ assert.deepEqual(next.tasks, record.tasks);
+ assert.equal(next.previous.statuses.degree, 'unknown');
+});
