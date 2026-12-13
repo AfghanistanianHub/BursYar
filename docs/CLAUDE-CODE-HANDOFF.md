@@ -1,5 +1,13 @@
 # Claude Code handoff
 
+## Checkpoint: funding limits, wording and consistency (2026-12-13)
+
+- **Twente and Radboud.** `src/research-notes.js` states Twente's one-year amount and Radboud's provisional fee in EN/FA/PS on the catalog card, dashboard leads and saved list. Both facts are in `RESEARCH-RECHECK-2026-11-22.md` and were still printed on the official pages on 2026-12-13. **No check date was moved**: all 12 rows stay overdue.
+- **Freebuff five-record patch: not applied.** The ZIP was not in the Codespace, on PR #136 or in the connected Drive. `src/research-data.js` is untouched so the patch can be checked against it. Until then the Twente title still reads “/year”; the note beneath it gives the one-year limit.
+- **Wording.** Persian now uses the formal "you" in the dashboard, «پلان» for a saved plan and «نامشخص» for unknown. Pashto "Admission confirmed" no longer says "decision confirmed". 82 strings were added to `TRANSLATION-REVIEW.json`; a fluent reader has approved none of them.
+- **Consistency.** Date fields, field weight and panel titles share one style. The homepage sample card is localized, and its "Missing" and "Unclear" labels no longer use the "Met" colour.
+- **Live BY-JOURNEY-004: still open.** It stops at Google sign-in, because no enrolled session is available here.
+
 ## Checkpoint: student journeys and one visual system (2026-12-13)
 
 Frontend only; `engine/` and the review backend are unchanged. The branch alias in the next section serves the newest commit. Read the deployed SHA from Vercel and the backend SHA from `/health`.

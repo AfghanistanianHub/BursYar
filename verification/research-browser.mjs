@@ -1,4 +1,5 @@
 // Offline UI fixtures: no identity, personal data, source retrieval or inference.
+import {researchNotes} from '../src/research-notes.js';
 import {chromium,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {createServer} from 'vite';
@@ -35,6 +36,11 @@ try {
   await page.locator('#research-funding').selectOption('full');
   await expect(page.locator('#research-explorer > .listing article')).toHaveCount(4);
   await page.locator('#research-funding').selectOption('all');
+  for(const [query,id] of [['Twente','uts-twente-2027'],['Radboud','radboud-2027']]){
+   await page.locator('#research-search').fill(query);
+   await expect(page.locator('.research-card-note')).toHaveText(researchNotes[language][id]);
+   await expect(page.locator('.research-freshness')).toHaveCount(1);
+  }
   await page.locator('#research-search').fill('Gates');
   await expect(page.locator('#research-explorer > .listing article')).toHaveCount(1);
   await page.locator('[data-research-prepare]').click();

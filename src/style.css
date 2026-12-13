@@ -91,7 +91,7 @@ section,article,details,form{min-width:0}
 #source-entry{display:grid; gap:8px}
 label{font-weight:600; display:block}
 .assistant label{margin-block:4px}
-input:not([type=checkbox]):not([type=file]),select,textarea{background:#fff; border:1px solid #9db3a4;
+input:not([type=checkbox]):not([type=file]),select,textarea{background:#fff; border:1px solid var(--line-strong);
  border-radius:var(--r-md); padding:10px 12px; min-height:46px; max-width:100%; min-width:0}
 input:not([type=checkbox]):not([type=file]),textarea{width:100%}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9a6134; outline-offset:1px; border-color:var(--brand)}
@@ -99,14 +99,14 @@ textarea{resize:vertical; display:block; margin-block:8px 14px; line-height:var(
 input[type=checkbox]{width:20px; height:20px; flex:none; accent-color:var(--brand)}
 input[type=number]{font-variant-numeric:tabular-nums}
 input[type=file]{font-size:var(--fs-small)}
-button,.primary-link{border:1px solid #9db3a4; border-radius:var(--r-md); min-height:44px;
+button,.primary-link{border:1px solid var(--line-strong); border-radius:var(--r-md); min-height:44px;
  padding:9px 16px; background:var(--surface); text-decoration:none; font-weight:700;
  white-space:normal; box-shadow:var(--shadow-sm)}
 button:hover,.primary-link:hover{border-color:var(--brand)}
 .primary-link{display:inline-flex; justify-content:center; align-items:center; color:var(--brand-ink);
  background:var(--brand); border-color:var(--brand); gap:8px}
 .primary-link:hover{background:var(--brand-dark); border-color:var(--brand-dark)}
-.primary-link.secondary{border-color:#9db3a4}
+.primary-link.secondary{border-color:var(--line-strong)}
 #fetch-source{justify-self:start; margin-top:2px}
 #manual-source{margin-top:2px}
 .text-button{border:0; box-shadow:none; justify-self:start; padding-inline:0; background:transparent;
@@ -117,7 +117,7 @@ button:disabled{opacity:.55; cursor:not-allowed}
 #source-entry>p:empty{display:none}
 #source-entry>p{margin:0; color:var(--muted); font-size:var(--fs-small)}
 #source-text{margin-top:16px}
-#analysis-consent{margin-top:14px; background:var(--surface-2); border:1px dashed #9db3a4;
+#analysis-consent{margin-top:14px; background:var(--surface-2); border:1px dashed var(--line-strong);
  border-radius:var(--r-md); padding:12px 14px}
 #analysis-consent label{display:flex; gap:10px; font-weight:600; align-items:flex-start}
 #analysis-consent p{font-size:var(--fs-small); color:#665033}
@@ -211,7 +211,7 @@ fieldset label{display:block; margin-block:6px}
 #eligibility-details li[data-status=not_met]>p:first-child::before{background:var(--bad)}
 
 #eligibility-details li[data-status=unknown]>p:first-child::before{background:var(--warn)}
-.scenarios{margin-top:12px; background:var(--surface-2); border:1px dashed #9db3a4; border-radius:var(--r-md);
+.scenarios{margin-top:12px; background:var(--surface-2); border:1px dashed var(--line-strong); border-radius:var(--r-md);
  padding:4px 14px 10px}
 .scenarios label{margin-top:8px}
 .scenarios button{margin-block:8px}
@@ -313,10 +313,10 @@ footer span:last-child{max-width:70ch}
 .workspace [role=status]:not(:empty){display:block; background:var(--brand-ghost); border:1px solid var(--line);
  border-radius:var(--r-sm); padding:8px 12px; margin-top:10px}
 #profile .status{font-weight:800}
-.empty-note{background:var(--surface-2); border:1px dashed #9db3a4; border-radius:var(--r-md);
+.empty-note{background:var(--surface-2); border:1px dashed var(--line-strong); border-radius:var(--r-md);
  padding:12px 14px; color:var(--muted); margin-top:8px}
 
-.scholarship:hover{border-color:#9db3a4}
+.scholarship:hover{border-color:var(--line-strong)}
 .card-bottom .pill{flex:none}
 .section{padding-block:14px}
 .section-top h2{margin:0}

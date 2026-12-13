@@ -17,6 +17,7 @@ import {sortByDeadline} from './plan-record.js';
 import {syncPlans} from './plan-sync.js';
 import {actionText} from './gap-actions.js';
 import {capturePlanState, restorePlanState, settleDrafts, trackDrafts} from './plan-redraw.js';
+import {researchNote} from './research-notes.js';
 import {logoMark} from './logo-mark.js';
 import {journeyReviewTitle, mountJourneyReview} from './journey-review.js';
 
@@ -267,6 +268,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    return `<li class="dashboard-lead">
     <h3 dir="ltr">${escapeHtml(row.title)}</h3>
     <p class="dashboard-lead-meta">${escapeHtml([row.provider,row.country].filter(Boolean).join(' · '))}</p>
+    ${researchNote(row.id, language) ? `<p class="dashboard-lead-note">${escapeHtml(researchNote(row.id, language))}</p>` : ''}
     <p class="dashboard-lead-tags"><span class="dashboard-tag">${deadline}</span>${row.freshness === 'fresh' ? '' : `<span class="dashboard-tag warn">${t.leadsStale}</span>`}</p>
     ${source ? `<a class="dashboard-lead-source" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${t.leadsSource}</a> <a class="dashboard-text-link" href="${routes.assessments}" data-dashboard-lead-source="${escapeHtml(source)}">${t.leadsReview}</a>` : `<span class="dashboard-lead-source">${t.noSource}</span>`}
    </li>`;
@@ -779,6 +781,13 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
      label.rel = 'noopener noreferrer';
     } else label.append(` · ${t.noSource}`);
     item.append(label);
+    const limit = researchNote(row.id, language);
+    if (limit) {
+     const text = document.createElement('p');
+     text.className = 'dashboard-lead-note';
+     text.textContent = limit;
+     item.append(text);
+    }
     list.append(item);
    }
   }

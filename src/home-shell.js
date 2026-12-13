@@ -25,10 +25,10 @@ const stepArt = {
 // The fictional transcript and its two sample outcomes. It is the hero's
 // picture of the product: one document, read into evidence, branching into a
 // met and an unknown requirement. Decorative; the caption says it is fictional.
-function evidenceVisual({storyCopy, documentCopy, footnote, language}) {
+function evidenceVisual({storyCopy, footnote, language}) {
  const v0Copy = {
   en:{document:'YOUR DOCUMENT',requirement:'REQUIREMENT',path:'YOUR SCHOLARSHIP PATH',ready:'Ready',overview:'Readiness overview',scholarship:'Scholarship readiness',example:'Example analysis',caption:'FROM INFORMATION TO CLARITY',gpa:'GPA',requirements:'Requirement status',reviewed:'3 reviewed',missing:'Missing',unclear:'Unclear',needsReview:'Needs review',evidenceUnavailable:'Evidence unavailable',based:'Based on provided information and criteria'},
-  fa:{document:'سند شما',requirement:'شرط',path:'مسیر بورس شما',ready:'آماده',overview:'نمای کلی آمادگی',scholarship:'آمادگی برای بورس',example:'تحلیل نمونه',caption:'از اطلاعات تا شفافیت',gpa:'معدل',requirements:'وضعیت شرایط',reviewed:'۳ بازبینی‌شده',missing:'مفقود',unclear:'نامعلوم',needsReview:'نیاز به بازبینی',evidenceUnavailable:'مدرک در دسترس نیست',based:'بر اساس اطلاعات و معیارهای ارائه‌شده'},
+  fa:{document:'سند شما',requirement:'شرط',path:'مسیر بورسیهٔ شما',ready:'آماده',overview:'نمای کلی آمادگی',scholarship:'آمادگی برای بورسیه',example:'تحلیل نمونه',caption:'از اطلاعات تا شفافیت',gpa:'معدل',requirements:'وضعیت شرایط',reviewed:'۳ بازبینی‌شده',missing:'مفقود',unclear:'نامشخص',needsReview:'نیاز به بازبینی',evidenceUnavailable:'مدرک در دسترس نیست',based:'بر اساس اطلاعات و معیارهای ارائه‌شده'},
   ps:{document:'ستاسو سند',requirement:'شرط',path:'ستاسو د بورس لاره',ready:'چمتو',overview:'د چمتووالي کتنه',scholarship:'د بورس چمتووالی',example:'د ارزونې بېلګه',caption:'له معلوماتو تر روڼتیا',gpa:'اوسط',requirements:'د شرایطو وضعیت',reviewed:'۳ بیاکتل شوي',missing:'نشته',unclear:'ناڅرګند',needsReview:'بیاکتنې ته اړتیا',evidenceUnavailable:'ثبوت موجود نه دی',based:'د ورکړل شویو معلوماتو او معیارونو پر اساس'}
  }[language] ?? {
   document:'YOUR DOCUMENT',requirement:'REQUIREMENT',path:'YOUR SCHOLARSHIP PATH',ready:'Ready',overview:'Readiness overview',scholarship:'Scholarship readiness',example:'Example analysis',caption:'FROM INFORMATION TO CLARITY',gpa:'GPA',requirements:'Requirement status',reviewed:'3 reviewed',missing:'Missing',unclear:'Unclear',needsReview:'Needs review',evidenceUnavailable:'Evidence unavailable',based:'Based on provided information and criteria'
@@ -38,13 +38,13 @@ function evidenceVisual({storyCopy, documentCopy, footnote, language}) {
   <div class="v0-grid"></div>
   <div class="v0-orbit v0-orbit-a"></div><div class="v0-orbit v0-orbit-b"></div>
   <div class="v0-line v0-line-a"></div><div class="v0-line v0-line-b"></div><div class="v0-line v0-line-c"></div><div class="v0-line v0-line-d"></div>
-  <div class="v0-float v0-float-a"><div class="v0-float-icon">${esc(documentCopy.award.charAt(0))}</div><div class="v0-float-copy"><span>${esc(v0Copy.document)}</span><strong>${esc(documentCopy.award)}</strong></div></div>
-  <div class="v0-float v0-float-b"><div class="v0-float-icon">${esc(documentCopy.gpa.charAt(0))}</div><div class="v0-float-copy"><span>${esc(v0Copy.document)}</span><strong>${esc(documentCopy.gpa)}</strong></div></div>
+  <div class="v0-float v0-float-a"><div class="v0-float-icon">${esc(storyCopy.paperAward.charAt(0))}</div><div class="v0-float-copy"><span>${esc(v0Copy.document)}</span><strong>${esc(storyCopy.paperAward)}</strong></div></div>
+  <div class="v0-float v0-float-b"><div class="v0-float-icon">${esc(v0Copy.gpa.charAt(0))}</div><div class="v0-float-copy"><span>${esc(v0Copy.document)}</span><strong>${esc(v0Copy.gpa)}</strong></div></div>
   <div class="v0-float v0-float-c"><div class="v0-float-icon">✓</div><div class="v0-float-copy"><span>${esc(v0Copy.requirement)}</span><strong>${esc(storyCopy.degree)}</strong></div></div>
   <div class="v0-card">
   <div class="v0-card-top"><div class="v0-brand"><span class="v0-brand-mark">✳</span><span>${esc(v0Copy.overview)}<small>${esc(v0Copy.scholarship)}</small></span></div><span class="v0-example-label">${esc(v0Copy.example)}</span></div>
   <div class="v0-card-body"><div class="v0-card-intro"><div><span class="v0-overline">${esc(v0Copy.path)}</span><h3>${esc(storyCopy.degree)}</h3><p>${esc(storyCopy.outcome)}</p></div><div class="v0-ring"><span><b>87%</b>${esc(v0Copy.ready)}</span></div></div><div class="v0-divider"></div><div class="v0-status-head"><span>${esc(v0Copy.requirements)}</span><span>${esc(v0Copy.reviewed)}</span></div><div class="v0-status-list">
-    <div class="v0-status-row"><span class="v0-status-icon met">✓</span><span class="v0-status-text">${esc(documentCopy.award)}<small>${esc(storyCopy.met)}</small></span><span class="v0-status-pill met">${esc(storyCopy.met)}</span></div>
+    <div class="v0-status-row"><span class="v0-status-icon met">✓</span><span class="v0-status-text">${esc(storyCopy.paperAward)}<small>${esc(storyCopy.met)}</small></span><span class="v0-status-pill met">${esc(storyCopy.met)}</span></div>
     <div class="v0-status-row"><span class="v0-status-icon missing">×</span><span class="v0-status-text">${esc(storyCopy.language)}<small>${esc(v0Copy.evidenceUnavailable)}</small></span><span class="v0-status-pill missing">${esc(v0Copy.missing)}</span></div>
     <div class="v0-status-row"><span class="v0-status-icon unclear">?</span><span class="v0-status-text">${esc(v0Copy.gpa)}<small>${esc(v0Copy.needsReview)}</small></span><span class="v0-status-pill unclear">${esc(v0Copy.unclear)}</span></div>
    </div></div>
@@ -252,7 +252,7 @@ function footer({copy, t, ed}) {
  </div><div class="bx-footer-base"><span>${esc(copy.footer.rights)}</span><span>${esc(t.footnote)}</span></div></footer>`;
 }
 
-export function homeShell({state, translations, ed, dashboardCopy, journeyCopy, analysisWorkspaceCopy, fmt, trustCopy, storyCopy, documentCopy, pathUI, welcome}) {
+export function homeShell({state, translations, ed, dashboardCopy, journeyCopy, analysisWorkspaceCopy, fmt, trustCopy, storyCopy, pathUI, welcome}) {
  const t = translations[state.language];
  const j = journeyCopy[state.language];
  const copy = homeCopy[state.language] ?? homeCopy.en;
@@ -294,7 +294,7 @@ export function homeShell({state, translations, ed, dashboardCopy, journeyCopy, 
     <div class="hero-actions"><a class="primary-link" href="#documents-mount" data-open=".workspace">${esc(j.startDocuments)}</a><a class="primary-link secondary" href="#research-explorer-mount" data-open=".resources">${esc(ed.explore)} <span aria-hidden="true">↗&#xfe0e;</span></a></div>
     <p class="bx-hero-note">${esc(copy.heroNote)}</p>
    </div>
-   ${evidenceVisual({storyCopy, documentCopy, footnote: copy.story.footnote, language: state.language})}
+   ${evidenceVisual({storyCopy, footnote: copy.story.footnote, language: state.language})}
   </div>
  </section>
  ${walkthroughSection({state, copy, welcome: localizedWelcome, trustCopy})}

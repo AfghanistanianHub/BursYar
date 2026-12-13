@@ -22,7 +22,7 @@ html[lang="ps"] #student-dashboard { --font-ui: var(--font-ps); }
 
 /* One control language, scoped here because the dashboard sits outside `.site`. */
 #student-dashboard :is(input[type="text"], input[type="search"], input[type="url"], input[type="email"],
-  input[type="password"], input[type="number"], input:not([type]), textarea, select) {
+  input[type="password"], input[type="number"], input[type="date"], input[type="month"], input:not([type]), textarea, select) {
   inline-size: 100%;
   min-block-size: 46px;
   padding: 11px 14px;
@@ -32,6 +32,7 @@ html[lang="ps"] #student-dashboard { --font-ui: var(--font-ps); }
   border-radius: var(--r-sm);
   font: inherit;
   font-size: var(--text-small);
+  font-weight: 400;
   line-height: 1.45;
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
 }
@@ -235,14 +236,14 @@ html[lang="ps"] #student-dashboard #dashboard-title { font-weight: 500; line-hei
    two competing titles. */
 #student-dashboard .dashboard-panel #documents > h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  font-size: var(--text-h3);
   font-weight: 400;
   letter-spacing: -.01em;
   line-height: 1.3;
   margin-block: 0 12px;
 }
 html[lang="fa"] #student-dashboard .dashboard-panel #documents > h2,
-html[lang="ps"] #student-dashboard .dashboard-panel #documents > h2 { font-family: var(--font-ui); font-weight: 600; }
+html[lang="ps"] #student-dashboard .dashboard-panel #documents > h2 { font-family: var(--font-ui); }
 #student-dashboard .dashboard-panel #documents > form > label:first-child {
   font-family: var(--font-ui);
   font-size: var(--text-small);
@@ -811,6 +812,8 @@ html[dir="rtl"] .dashboard-plan-manage { text-align: start; }
 }
 .dashboard-return p { margin: 0; flex: 1 1 24ch; font-size: var(--text-small); overflow-wrap: anywhere; }
 .dashboard-return bdi { font-weight: 600; }
+
+.dashboard-lead-note { margin: 0; max-inline-size: 60ch; font-size: var(--text-caption); line-height: 1.55; color: var(--ink-2); }
 
 .dashboard-identity { margin-block-end: var(--s6); }
 .dashboard-identity dl { display: grid; margin: 0; border-block-start: 1px solid var(--line); }

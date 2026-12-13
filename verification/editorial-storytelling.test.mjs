@@ -17,7 +17,7 @@ test('editorial scenes appear once and keep the evidence-first hero',()=>{
  }
  // The working sample sits in the walkthrough; the hero carries the picture.
  assert.match(main,/mountHeroInstrument\(document\.querySelector\('#getting-started'\),state\.language\)/);
- assert.match(main,/\$\{evidenceVisual\(\{storyCopy, documentCopy/);
+ assert.match(main,/\$\{evidenceVisual\(\{storyCopy, footnote/);
  assert.equal(main.split('class="v0-story-visual"').length-1,1,'the v0 readiness picture appears once');
  const page=main.slice(main.indexOf('<main id="top"'));
  // One walkthrough, then the scholarships, then the tools view.

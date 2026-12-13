@@ -87,10 +87,11 @@ html[lang=fa] .bx-eyebrow,html[lang=ps] .bx-eyebrow{letter-spacing:0; font-size:
 .bx-tight{max-width:var(--page-tight)}
 
 /* ---------- Controls: one implementation for every module ---------- */
-.site :is(input[type=text],input[type=search],input[type=url],input[type=email],input[type=password],input[type=number],input:not([type]),textarea,select){
+.site :is(input[type=text],input[type=search],input[type=url],input[type=email],input[type=password],input[type=number],input:not([type]),textarea,select),
+.site :is(input[type=date],input[type=month]){
  width:100%; min-height:46px; padding:11px 14px; color:var(--ink);
  background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--r-sm);
- font:inherit; font-size:var(--text-small); line-height:1.45;
+ font:inherit; font-size:var(--text-small); font-weight:400; line-height:1.45;
  transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),background var(--dur) var(--ease);
 }
 .site textarea{min-height:120px; resize:vertical; line-height:1.6}
@@ -609,6 +610,14 @@ html[lang=fa] .pf-outcome-head strong,html[lang=ps] .pf-outcome-head strong{font
 .site :is(#assistant,#research-explorer-mount,#profile-mount,#documents-mount,#academic-evidence-mount,#local-workflow-mount,#eligibility-mount,#next-steps,#pathfinder)[tabindex="-1"]:focus-visible{outline:none}
 
 .site :is(#documents,#profile,#academic-evidence) button.primary-link{border-radius:var(--r-sm); font-weight:600}
+
+/* One size for the title inside a panel: its summary already names it. */
+.site .bx-workbench :is(.assistant h2,.aw-head h2,#workspace-overview>h2,#next-steps h2,#documents>h2),
+.site.bx-workbench :is(.assistant h2,.aw-head h2,#next-steps h2,#documents>h2){
+ font-family:var(--font-display); font-size:var(--text-h3); font-weight:400; line-height:1.35; letter-spacing:-.01em}
+html:is([lang=fa],[lang=ps]) .site :is(.assistant h2,.aw-head h2,#workspace-overview>h2,#next-steps h2,#documents>h2){font-family:var(--font-ui); letter-spacing:0}
+.site #next-steps h2::before{content:none; display:none}
+.site .research-card-note{padding-inline-start:10px; border-inline-start:2px solid var(--accent); font-size:.8125rem; color:var(--ink-2)}
 
 /* Borrowed by the dashboard, the same panels keep the workbench surface. */
 .site.bx-workbench{background:none; margin:0; display:grid; gap:var(--s4)}
