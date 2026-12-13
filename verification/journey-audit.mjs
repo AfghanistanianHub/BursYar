@@ -34,6 +34,13 @@ const api=createInferenceServer({
 });
 await new Promise(resolve=>api.listen(0,'127.0.0.1',resolve));
 const apiUrl=`http://127.0.0.1:${api.address().port}`;
+const screenshotDir=process.env.JOURNEY_SCREENSHOT_DIR;
+const screenshotLabel=process.env.JOURNEY_SCREEN_LABEL??'desktop';
+if(screenshotDir)mkdirSync(screenshotDir,{recursive:true});
+const captureScreenshot=async(page,name,fullPage=false)=>{
+  if(!screenshotDir)return;
+  await page.screenshot({path:join(screenshotDir,`journey-${name}-${screenshotLabel}.png`),fullPage});
+};
 
 const authModule=(mode,uid='audit-user')=>`let current=${mode==='signedIn'?`{uid:'${uid}',displayName:'Synthetic Student'}`:'null'};const listeners=new Set();
 const set=user=>{current=user;for(const listener of listeners)listener(user);};
@@ -60,7 +67,8 @@ const browser=await chromium.launch({headless:true,args:['--no-sandbox','--disab
 const consoleErrors=[];
 
 async function openPage(mode,{hash='' ,context,uid='audit-user',ocrStub=false}={}){
-  const ctx=context??await browser.newContext({viewport:{width:1280,height:900}});
+  const [width,height]=(process.env.JOURNEY_VIEWPORT??'1280x900').split('x').map(Number);
+  const ctx=context??await browser.newContext({viewport:{width,height}});
   const page=await ctx.newPage();
   page.on('pageerror',error=>consoleErrors.push(`${mode}: ${error.message}`));
   page.on('console',message=>{if(message.type()==='error'&&!/Failed to load resource/.test(message.text()))consoleErrors.push(`${mode} console: ${message.text()}`);});
@@ -102,6 +110,7 @@ try{
     const actions=await page.locator('.hero-actions a').count();
     if(actions!==2)throw Error(`expected 2 hero actions, found ${actions}`);
     if(await page.locator('.guided-option').count())throw Error('a second row of start choices is back');
+    await captureScreenshot(page,'homepage',true);
     return `${actions} actions; h1="${(await text(page,'main h1')).slice(0,60)}"`;
   });
   await check('A01','the account dialog shows the signed-in Google display name',async()=>{
@@ -138,6 +147,8 @@ try{
     await page.waitForFunction(()=>document.querySelector('#eligibility-example')?.open===true,undefined,{timeout:5000}).catch(()=>{});
     if(!await page.locator('#eligibility-example').evaluate(el=>el.open))throw Error('#eligibility-example stayed closed, so only its summary is visible');
     if(!(await visible(page,'#eligibility-heading')))throw Error('eligibility heading not visible');
+    await page.locator('#eligibility-heading').scrollIntoViewIfNeeded();
+    await captureScreenshot(page,'assessment-form');
     return 'lazy illustration mounted and its disclosure opened';
   });
   await check('J02c','re-selecting the same eligibility link reopens its disclosure',async()=>{
@@ -301,6 +312,8 @@ try{
     if(!result)throw Error('no verdict text');
     const rows=await page.locator('#eligibility-details li').count();
     if(!rows)throw Error('no per-requirement reasoning rows');
+    await page.locator('#eligibility-heading').scrollIntoViewIfNeeded();
+    await captureScreenshot(page,'assessment-results');
     return `"${result.slice(0,70)}" · ${rows} requirement row(s)`;
   });
   await check('J11','hypothetical score comparison produces a scenario result',async()=>{
@@ -379,6 +392,7 @@ try{
     await page.locator('.dashboard-nav-link[href="#dashboard/assessments"]').click();
     await page.waitForSelector('#student-dashboard #assistant',{timeout:5000});
     if(!await page.locator('#student-dashboard #next-steps').count())throw Error('#next-steps not mounted');
+    await captureScreenshot(page,'saved-plan',true);
     return 'assistant and PathFinder mounted';
   });
   await check('J18','dashboard account route offers privacy actions',async()=>{
