@@ -16,6 +16,7 @@ import {renderPlanManagement} from './plan-details.js';
 import {sortByDeadline} from './plan-record.js';
 import {syncPlans} from './plan-sync.js';
 import {actionText} from './gap-actions.js';
+import {journeyReviewTitle, mountJourneyReview} from './journey-review.js';
 
 const paths = {
  home: 'M3 10l9-7 9 7v10h-6v-6H9v6H3z',
@@ -38,7 +39,7 @@ const illustration = `<svg class="dashboard-illustration" aria-hidden="true" vie
  <path d="m167 115 22 22a4 4 0 0 0 6-6l-22-22M136 91h24m-24 8h18m-18 8h12"/>
  </svg>`;
 
-import {dashboardRoutes as routes, isDashboardRoute} from './dashboard-route.js';
+import {dashboardRoutes as routes, isDashboardRoute, journeyReviewRoute} from './dashboard-route.js';
 export {isDashboardRoute};
 const lastPlanSync = new Map();
 const autoPlanSync = new Set();
@@ -740,6 +741,18 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   });
  }
  function sync(signedIn, focus = false) {
+  if (location.hash === journeyReviewRoute) {
+   restoreTools();
+   view = 'review';
+   root.classList.add('dashboard-review-mode');
+   root.hidden = false;
+   site.hidden = true;
+   panel.replaceChildren();
+   title.textContent = journeyReviewTitle(language);
+   mountJourneyReview(panel, language);
+   return;
+  }
+  root.classList.remove('dashboard-review-mode');
   // A private dashboard deep link is preserved while signed out: the public site
   // is shown, and the pending route opens as soon as the visitor signs in.
   const next = signedIn && Object.keys(routes).find(key => routes[key] === location.hash);

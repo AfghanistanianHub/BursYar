@@ -762,3 +762,103 @@ html[dir="rtl"] .dashboard-plan-manage { text-align: start; }
 .personal-details-fields label { display: grid; gap: var(--s2); }
 .personal-details-fields input { box-sizing: border-box; inline-size: 100%; min-inline-size: 0; padding: 0.65rem; font: inherit; border: 1px solid currentColor; border-radius: var(--r-sm); }
 .personal-details-consent { display: flex; align-items: baseline; gap: var(--s2); margin-block: var(--s3); }
+
+/* The review entry is a separate, shareable prototype route—not a new student nav item. */
+#student-dashboard.dashboard-review-mode .dashboard-layout { display: block; max-inline-size: 1120px; min-block-size: calc(100dvh - 68px); }
+#student-dashboard.dashboard-review-mode .dashboard-nav,
+#student-dashboard.dashboard-review-mode .dashboard-account { display: none; }
+#student-dashboard.dashboard-review-mode .dashboard-main { max-inline-size: 1120px; margin-inline: auto; }
+#student-dashboard.dashboard-review-mode .dashboard-panel { max-inline-size: none; }
+#student-dashboard.dashboard-review-mode #dashboard-title { margin-block-end: 20px; }
+.journey-review { display: grid; gap: 18px; color: var(--ink); }
+.journey-review-heading { max-inline-size: 76ch; }
+.journey-review-heading p:last-child { margin: 0; color: var(--muted); line-height: 1.6; }
+.journey-review-eyebrow { margin: 0 0 8px; color: var(--navy-2); font-size: var(--text-micro); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+html[dir="rtl"] .journey-review-eyebrow { letter-spacing: 0; text-transform: none; }
+.journey-review-case-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.journey-review-id { color: var(--muted); font: 600 var(--text-micro)/1.4 var(--font-mono); letter-spacing: 0; direction: ltr; unicode-bidi: isolate; }
+.journey-review-case-title { margin: 0; font-size: clamp(1.35rem, 2vw, 1.8rem); line-height: 1.35; }
+.journey-review-case-description { margin: -10px 0 0; color: var(--muted); line-height: 1.6; }
+.journey-review-back, .journey-review-primary, .journey-review-secondary {
+  display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; padding: 9px 16px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--navy);
+  font: inherit; font-size: var(--text-caption); font-weight: 600; text-align: center; cursor: pointer;
+}
+.journey-review-back { min-block-size: 38px; padding: 6px 12px; }
+.journey-review-primary { background: var(--navy); border-color: var(--navy); color: var(--brand-ink); }
+.journey-review-primary:hover { background: var(--navy-2); border-color: var(--navy-2); }
+.journey-review-secondary:hover, .journey-review-back:hover { background: var(--paper-2); border-color: var(--navy-2); }
+.journey-review-primary:disabled { opacity: .55; cursor: not-allowed; }
+.journey-review-cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block-start: 1px solid var(--line-strong); }
+.journey-review-case { display: grid; align-content: start; gap: 10px; min-inline-size: 0; padding: 18px 18px 18px 0; border: 0; border-block-end: 1px solid var(--line); background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+html[dir="rtl"] .journey-review-case { padding: 18px 0 18px 18px; }
+.journey-review-case:nth-child(odd) { border-inline-end: 1px solid var(--line); }
+.journey-review-case:nth-child(even) { padding-inline-start: 18px; padding-inline-end: 0; }
+.journey-review-case strong { font-size: var(--text-small); line-height: 1.55; }
+.journey-review-case > span:not(.journey-review-id) { color: var(--muted); font-size: var(--text-caption); line-height: 1.55; }
+.journey-review-case .journey-review-open { color: var(--navy-2) !important; font-weight: 700; }
+.journey-review-stepper { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.journey-review-stepper li { display: flex; align-items: center; gap: 8px; min-inline-size: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--muted); }
+.journey-review-stepper li[aria-current="step"] { border-color: var(--navy-2); color: var(--navy); font-weight: 700; }
+.journey-review-stepper li > span { display: grid; place-items: center; inline-size: 25px; block-size: 25px; flex: 0 0 25px; border: 1px solid currentColor; border-radius: 50%; font-size: var(--text-micro); }
+.journey-review-stepper small { font-size: var(--text-micro); line-height: 1.4; }
+.journey-review-content { min-inline-size: 0; }
+.journey-review-panel { display: grid; gap: 16px; padding: clamp(16px, 2.5vw, 26px); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.journey-review-section-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5px 14px; padding-block-end: 12px; border-block-end: 1px solid var(--line); }
+.journey-review-section-heading > span:first-child { grid-column: 1 / -1; color: var(--muted); font-size: var(--text-micro); font-weight: 700; }
+.journey-review-section-heading h3 { margin: 0; font-size: var(--text-small); }
+.journey-review-status { display: inline-flex; justify-self: start; max-inline-size: 100%; padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: var(--paper-2); color: var(--ink); font-size: var(--text-micro); font-weight: 700; line-height: 1.45; }
+.journey-review-status[data-state="met"], .journey-review-status[data-state="complete"] { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+.journey-review-status[data-state="not-met"] { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+.journey-review-status[data-state="unknown"], .journey-review-status[data-state="pending"] { border-style: dashed; }
+.journey-review-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 18px; padding-block: 9px; border-block-end: 1px solid var(--line); font-size: var(--text-caption); line-height: 1.55; }
+.journey-review-row > span { color: var(--muted); }
+.journey-review-row > strong { max-inline-size: 70%; text-align: end; overflow-wrap: anywhere; }
+.journey-review-task { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 16px; padding-block: 12px; border-block-end: 1px solid var(--line); }
+.journey-review-task > div:first-child { display: grid; gap: 6px; }
+.journey-review-task > div:first-child > span { color: var(--muted); font-size: var(--text-micro); }
+.journey-review-task h3 { margin: 0; font-size: var(--text-small); }
+.journey-review-task label { margin-block-start: 4px; }
+.journey-review-task input { inline-size: min(100%, 360px); }
+.journey-review-task > button { grid-column: 1 / -1; justify-self: start; }
+.journey-review-callout, .journey-review-note { margin: 0; padding: 12px 14px; border-inline-start: 3px solid var(--navy-2); background: var(--paper-2); color: var(--ink); font-size: var(--text-caption); line-height: 1.65; }
+.journey-review-panel label { font-size: var(--text-caption); font-weight: 600; }
+.journey-review-panel input { max-inline-size: 100%; min-block-size: 44px; padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--text-caption); }
+.journey-review-panel input:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 2px; }
+.journey-review-panel input[aria-invalid="true"] { border-color: var(--bad); }
+.journey-review-message { min-block-size: 1.5em; margin: 0; color: var(--muted); font-size: var(--text-caption); line-height: 1.6; }
+.journey-review-result { display: grid; gap: 9px; padding: 14px; border: 1px solid var(--line); border-radius: var(--r-sm); }
+.journey-review-result h3, .journey-review-result h4 { margin: 0; font-size: var(--text-small); }
+.journey-review-result p { margin: 0; font-size: var(--text-caption); line-height: 1.6; }
+.journey-review-document, .journey-review-scholarship { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block-end: 12px; border-block-end: 1px solid var(--line); }
+.journey-review-document > div, .journey-review-scholarship { min-inline-size: 0; }
+.journey-review-document h3, .journey-review-scholarship strong { margin: 4px 0 0; display: block; font-size: var(--text-small); overflow-wrap: anywhere; }
+.journey-review-document > div > span, .journey-review-scholarship > span, .journey-review-next-action > span { color: var(--muted); font-size: var(--text-micro); font-weight: 700; }
+.journey-review-next-action { display: grid; gap: 6px; padding: 14px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); }
+.journey-review-next-action strong { font-size: var(--text-caption); line-height: 1.6; }
+.journey-review-summary { display: grid; }
+.journey-review-controls { display: flex; justify-content: space-between; gap: 10px; }
+.journey-review-disclaimer, .journey-review-footer { margin: 0; color: var(--muted); font-size: var(--text-micro); line-height: 1.6; }
+.journey-review-footer { padding-block-start: 12px; border-block-start: 1px solid var(--line); }
+@media (max-width: 700px) {
+  #student-dashboard.dashboard-review-mode .dashboard-header { padding-inline: 14px; }
+  #student-dashboard.dashboard-review-mode .dashboard-main { padding: 18px 14px 48px; }
+  #student-dashboard.dashboard-review-mode #dashboard-title { font-size: 1.55rem; line-height: 1.35; }
+  .journey-review { gap: 14px; }
+  .journey-review-cases { grid-template-columns: minmax(0, 1fr); }
+  .journey-review-case, html[dir="rtl"] .journey-review-case,
+  .journey-review-case:nth-child(even) { padding: 15px 0; border-inline-end: 0; }
+  .journey-review-stepper { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+  .journey-review-stepper li { align-items: flex-start; }
+  .journey-review-stepper small { overflow-wrap: anywhere; }
+  .journey-review-panel { gap: 13px; padding: 15px; }
+  .journey-review-row > strong { max-inline-size: 100%; text-align: start; }
+  .journey-review-task { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .journey-review-task > button { grid-column: auto; }
+  .journey-review-controls { justify-content: stretch; }
+  .journey-review-controls > button { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #student-dashboard.dashboard-review-mode *, #student-dashboard.dashboard-review-mode *::before,
+  #student-dashboard.dashboard-review-mode *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
