@@ -1,6 +1,34 @@
 # Claude Code handoff
 
-## Release point
+## Checkpoint: saved-plan sync on the protected preview (2026-12-13)
+
+Supersedes the release point below for deployment state and BY-JOURNEY-004.
+
+| Surface | URL | SHA |
+| --- | --- | --- |
+| Frontend (application code) | https://bursyar-git-work-restore-approved-eca994-afghan-hub-s-projects.vercel.app/ | `ba8cd17f8fe1f8684f1b2ab1559abfba2fc9a760` |
+| Review backend | https://bursyar-release-review.onrender.com/ | `ba8cd17f8fe1f8684f1b2ab1559abfba2fc9a760` (deploy `dep-dcf5ulrl550s73831h8g`) |
+
+Later documentation-only commits rebuild the branch alias under their own SHA.
+
+- **Use only the branch alias above for signed-in tests.** `vercel.json` sends `/api` and `/health` to the review backend for that exact host only. Per-deployment URLs, including `bursyar-j3pprxjnr-…`, call the **production** backend (`7dbd75f6889ea09e96c129831bec40c463b6e64e`, which reports no plan storage). Both routes were confirmed from each host's `/health`.
+- The review backend was at `a4fb39b`, without task validation or preservation. It was redeployed through its existing manual deploy of this branch, with no settings changed.
+- Review plan storage is SQLite under `/tmp`. A restart, redeploy or free-instance spin-down erases it, so a live reopen test must finish while the instance stays up. A missing plan after an idle gap is not evidence of a sync bug.
+
+| Check | Result | Kind |
+| --- | --- | --- |
+| Alias `/health` reports `ba8cd17` with plan storage available | Pass | Live |
+| `/api/me` and `/api/plans` refuse unauthenticated calls with 401 | Pass | Live |
+| "Sign in with Google" opens Google's account page, desktop and mobile | Pass | Live; no account used |
+| Plan record, sync, API, auth and journey tests | 50/50 | Local |
+| `npm run test:plan-tasks`, EN/FA/PS on desktop and mobile | 6/6 | Local; mocked identity, real local API |
+| Completed sign-in, display name, live plan sync, reopen in a fresh session | **Unverified** | Needs a test account |
+
+The local browser check covers BY-JOURNEY-004: "Portfolio PDF" in progress with "8 of 12 pages drafted" and "Housing research" done survive reassessment, sync and a second browser context; task edits do not change assessment status; RTL, keyboard focus and axe pass. The dashboard is hidden while signed out, so none of this was exercised on the live preview.
+
+**Remaining blocker:** a person must sign in on the branch alias with a test Google account enrolled in the pilot (`bursyarDemo` claim) and repeat BY-JOURNEY-004, including a fresh browser session.
+
+## Previous release point (`890e6a2`)
 
 - Branch: `work/restore-approved-ai-studio-hero`
 - Verified application SHA: `890e6a2946ce3973679b7ba2996acacd9bd72989` (the subsequent handoff commit changes documentation only).
