@@ -544,7 +544,9 @@ try{
     return 'no malformed icon paths; no console errors';
   });
 
-  await writeFileSync('verification/artifacts/journey-audit.json',JSON.stringify({mode:'BROWSER_WITH_MOCK_IDENTITY_AND_REAL_LOCAL_API',liveInference:false,liveGoogleSignIn:false,generatedAt:new Date().toISOString(),consoleErrors,cases:results},null,2));
+  // The artifacts folder is git-ignored, so a clean checkout does not have it.
+  mkdirSync('verification/artifacts',{recursive:true});
+  writeFileSync('verification/artifacts/journey-audit.json',JSON.stringify({mode:'BROWSER_WITH_MOCK_IDENTITY_AND_REAL_LOCAL_API',liveInference:false,liveGoogleSignIn:false,generatedAt:new Date().toISOString(),consoleErrors,cases:results},null,2));
   const failures=results.filter(item=>item.status==='fail');
   console.log(results.map(item=>`${item.status==='pass'?'PASS':item.status==='fail'?'FAIL':'NOTE'} ${item.id} ${item.step}${item.detail?` — ${item.detail}`:''}`).join('\n'));
   console.log(`\n${results.filter(item=>item.status==='pass').length} passed, ${failures.length} failed, ${results.filter(item=>item.status==='observation').length} observation(s); console errors: ${consoleErrors.length}`);
