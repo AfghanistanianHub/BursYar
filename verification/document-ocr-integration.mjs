@@ -125,7 +125,12 @@ try {
   const status = page.locator('#documents > [role=status]');
   const preview = page.locator('.document-extraction-preview');
   const ocrSelect = form.locator('select');
-  const setFile = (name, mimeType, buffer) => file.setInputFiles({name, mimeType, buffer});
+  // A successful save clears consent, so every upload is consented to again,
+  // as a student would. The consent-withdrawn case unticks it after choosing.
+  const setFile = async (name, mimeType, buffer) => {
+    await form.locator('input[type=checkbox]').check();
+    await file.setInputFiles({name, mimeType, buffer});
+  };
   const submit = () => form.locator('button[type=submit]').click();
   const settledStatus = () => page.waitForFunction(() => {
     const el = document.querySelector('#documents > [role=status]');

@@ -14,7 +14,10 @@ const api=createInferenceServer({quota:{reserve(){throw Error('Inference quota f
 await new Promise(resolve=>api.listen(0,'127.0.0.1',resolve));
 const browser=await chromium.launch({headless:true});mkdirSync('verification/artifacts',{recursive:true});
 try{for(const language of ['en','fa','ps']){
- const context=await browser.newContext({viewport:{width:390,height:900}});const page=await context.newPage();const uid='document-review-'+language;let uploads=0,reviews=0;let statusOverride=null,releaseUpload=null,dropNextUpload=false;
+ const context=await browser.newContext({viewport:{width:390,height:900}});const page=await context.newPage();
+ // Deleting a document is two taps: the first asks, the second deletes.
+ const confirmDelete=async()=>{const remove=page.locator('#documents > div > button');await remove.click();await remove.click();};
+ const uid='document-review-'+language;let uploads=0,reviews=0;let statusOverride=null,releaseUpload=null,dropNextUpload=false;
  await page.addInitScript(lang=>localStorage.setItem('bursyar-language',lang),language);
  await page.route('**/src/auth.js',route=>route.fulfill({contentType:'text/javascript',body:`export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{}};export async function getInferenceToken(){return '${uid}'};export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}` }));
  await page.route('**/api/**',async route=>{
@@ -42,7 +45,7 @@ try{for(const language of ['en','fa','ps']){
  await expect(page.locator('.document-claim')).toHaveCount(0);
  const profile=documents.profile(uid);expect(profile.degree.value).toBe('master');expect(profile.degree.origin).toBe('user_declared');expect(profile.gpa).toBeUndefined();expect(profile.languageTest.value.test).toBe('TOEFL iBT');expect(profile.languageTest.verificationStatus).toBe('not_verified');
  await expect(page).toHaveURL(/#documents-mount$/);await page.reload();await expect(page.locator('html[data-view="tools"]')).toBeAttached();await expect(page.locator('#documents > form')).toBeVisible();await page.locator('#documents [data-action="refresh-library"]').click();await expect.poll(async()=>page.locator('#documents > fieldset select option').count(),{timeout:20000}).toBeGreaterThanOrEqual(1);await page.locator('#documents [data-action="open-document"]').click();await expect(page.locator('.document-source')).toContainText('SYNTHETIC TEST ONLY');
- await page.locator('#documents > div > button').click();await expect(page.locator('.document-source')).toHaveCount(0);expect(documents.list(uid)).toHaveLength(0);expect(documents.profile(uid)).toEqual({});
+ await confirmDelete();await expect(page.locator('.document-source')).toHaveCount(0);expect(documents.list(uid)).toHaveLength(0);expect(documents.profile(uid)).toEqual({});
  // A GPA correction must support changing BOTH the score and its scale.
  const secondForm=page.locator('#documents > form');await secondForm.locator('input[type=checkbox]').check();
  await secondForm.locator('.document-paste summary').click();await secondForm.locator('textarea').fill('SYNTHETIC TEST ONLY\nGPA: 3.4/4');await expect(secondForm.locator('input[type=file]')).toBeDisabled();await secondForm.locator('button').click();
@@ -51,20 +54,24 @@ try{for(const language of ['en','fa','ps']){
  expect(await page.locator('.document-claim input').nth(0).evaluate(el=>el.validity.valid)).toBe(true);
  await page.locator('#documents > div > form button').click();await expect(page.locator('.document-claim')).toHaveCount(0);
  expect(documents.profile(uid).gpa.value).toEqual({gpa:4.5,scale:5});
- await page.locator('#documents > div > button').click();await expect(page.locator('.document-source')).toHaveCount(0);
- await secondForm.locator('.document-paste summary').click();await expect(secondForm.locator('textarea')).toBeDisabled();
+ await confirmDelete();await expect(page.locator('.document-source')).toHaveCount(0);
+ // A save also closes the paste box, so the next upload goes through the file control.
+ await expect(secondForm.locator('.document-paste')).not.toHaveAttribute('open','');await expect(secondForm.locator('textarea')).toBeDisabled();
+ // Each save clears consent; this upload is consented to again.
+ await secondForm.locator('input[type=checkbox]').check();
  await secondForm.locator('input[type=file]').setInputFiles({name:'synthetic-conflict.txt',mimeType:'text/plain',buffer:Buffer.from('SYNTHETIC TEST ONLY\nDegree: bachelor\nDegree: master')});await secondForm.locator('button').click();
  await expect(page.locator('#documents > div > p')).toContainText({en:'Conflicting values',fa:'مقادیر متعارض',ps:'متضاد ارزښتونه'}[language]);
  await expect(page.locator('.document-claim')).toHaveCount(0);expect(documents.profile(uid)).toEqual({});
- await page.locator('#documents > div > button').click();await expect(page.locator('.document-source')).toHaveCount(0);
+ await confirmDelete();await expect(page.locator('.document-source')).toHaveCount(0);
  // The server commits but the response is lost: never silently re-submit.
  const uploadsBeforeLoss=uploads;dropNextUpload=true;
+ await secondForm.locator('input[type=checkbox]').check();
  await secondForm.locator('.document-paste summary').click();await secondForm.locator('textarea').fill('SYNTHETIC LOST RESPONSE TEST ONLY\nDegree: bachelor');await secondForm.locator('button').click();
  await expect(status).toContainText({en:'Your change may already be saved',fa:'ممکن است تغییر شما ذخیره شده باشد',ps:'ښايي بدلون خوندي شوی وي'}[language]);
  expect(documents.list(uid)).toHaveLength(1);expect(uploads).toBe(uploadsBeforeLoss+1);
  await page.locator('#documents [data-action="refresh-library"]').click();await expect.poll(async()=>page.locator('#documents > fieldset select option').count(),{timeout:20000}).toBeGreaterThanOrEqual(1);await page.locator('#documents [data-action="open-document"]').click();await expect(page.locator('.document-source')).toContainText('SYNTHETIC LOST RESPONSE TEST ONLY');
  expect(uploads).toBe(uploadsBeforeLoss+1);
- await page.locator('#documents > div > button').click();await expect(page.locator('.document-source')).toHaveCount(0);
+ await confirmDelete();await expect(page.locator('.document-source')).toHaveCount(0);
  for(const code of [401,409,429,503]){statusOverride=code;await page.locator('#documents [data-action="refresh-library"]').click();await expect(status).not.toBeEmpty();}
  statusOverride=null;
  await page.locator('#documents .document-format summary').click();

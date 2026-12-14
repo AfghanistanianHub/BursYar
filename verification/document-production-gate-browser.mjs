@@ -218,6 +218,8 @@ try {
   check('PROD-ACCEPT', /\.pdf/.test(accept) && /\.png/.test(accept) && /\.jpe?g/.test(accept), accept);
 
   await form.locator('input[type=checkbox]').check();
+  // Each successful save clears consent, so every later upload ticks it again.
+  const consentAgain = () => form.locator('input[type=checkbox]').check();
 
   // 1. TXT still saves directly, without extraction preview.
   await file.setInputFiles({name: 'ok.txt', mimeType: 'text/plain', buffer: Buffer.from('SYNTHETIC PROD TXT ONLY\nDegree: bachelor')});
@@ -226,6 +228,7 @@ try {
   check('PROD-TXT', writes === 1 && !(await preview.isVisible()), `writes=${writes}`);
 
   // 2. Text-layer PDF through the self-hosted PDF.js worker.
+  await consentAgain();
   await file.setInputFiles({name: 'text.pdf', mimeType: 'application/pdf', buffer: textPdf([['SYNTHETIC PROD PDF ONLY', 'Degree: bachelor', 'GPA: 3.4/4']])});
   await submit();
   await expect(preview).toBeVisible({timeout: 120000});
@@ -238,6 +241,7 @@ try {
 
   // 3. Image-only (scanned) PDF: OCR must run on the rendered page.
   const jpeg = await render(['SCANNED PROD SYNTHETIC ONLY', 'Degree: master'], 'image/jpeg');
+  await consentAgain();
   await file.setInputFiles({name: 'scan.pdf', mimeType: 'application/pdf', buffer: imagePdf(Buffer.from(jpeg), 900, 172)});
   await submit();
   await expect(preview).toBeVisible({timeout: 180000});
@@ -254,6 +258,7 @@ try {
 
   // 4. PNG OCR.
   const png = await render(['IMAGE PROD SYNTHETIC ONLY', 'Degree: doctorate']);
+  await consentAgain();
   await file.setInputFiles({name: 'ocr.png', mimeType: 'image/png', buffer: Buffer.from(png)});
   await submit();
   await expect(preview).toBeVisible({timeout: 180000});
@@ -271,6 +276,7 @@ try {
   // 6. Malformed and over-limit inputs fail closed with no write.
   const writesBeforeNegatives = writes;
   const negative = async (id, name, mimeType, buffer, want) => {
+    await consentAgain();
     await file.setInputFiles({name, mimeType, buffer});
     await submit();
     const message = await settledStatus();

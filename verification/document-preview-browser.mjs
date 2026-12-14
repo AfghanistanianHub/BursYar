@@ -61,6 +61,8 @@ try{
   expect(documents.list(user)).toHaveLength(1);
   assertNoProof(documents.get(user,documents.list(user)[0].id));
   // OCR with no characters must not invent a credential or store an empty record.
+  // The save above cleared consent; a new upload is consented to again.
+  await form.locator('input[type=checkbox]').check();
   await file.setInputFiles({name:'blank.png',mimeType:'image/png',buffer:Buffer.from([137,80,78,71,13,10,26,10,0,0])});
   await form.locator('button[type=submit]').click();
   await expect(preview).toBeVisible();
