@@ -1,5 +1,6 @@
 // Offline UI fixtures: no identity, personal data, source retrieval or inference.
 import {researchNotes} from '../src/research-notes.js';
+import {researchScholarships,researchFreshness} from '../src/research-catalog.js';
 import {chromium,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {createServer} from 'vite';
@@ -39,10 +40,13 @@ try {
   for(const [query,id] of [['Twente','uts-twente-2027'],['Radboud','radboud-2027']]){
    await page.locator('#research-search').fill(query);
    await expect(page.locator('.research-card-note')).toHaveText(researchNotes[language][id]);
-   await expect(page.locator('.research-freshness')).toHaveCount(1);
+   // The recheck badge follows the row's own check date, so this stays right after a re-date.
+   const stale=researchFreshness(researchScholarships.find(row=>row.id===id))==='stale';
+   await expect(page.locator('.research-freshness')).toHaveCount(stale?1:0);
   }
   await page.locator('#research-search').fill('Gates');
   await expect(page.locator('#research-explorer > .listing article')).toHaveCount(1);
+  await expect(page.locator('.research-freshness')).toHaveCount(researchFreshness(researchScholarships.find(row=>row.id==='gates-cambridge-2027'))==='stale'?1:0);
   await page.locator('[data-research-prepare]').click();
   await expect(page.locator('#source-url')).toHaveValue('https://www.gatescambridge.org/apply/timeline/');
   await expect(page.locator('#source-approved')).not.toBeChecked();
@@ -69,12 +73,14 @@ try {
   await expect(page.locator('#research-explorer > .listing article')).toHaveCount(0);
   await expect(page.locator('#research-export')).toBeDisabled();
   await page.locator('#research-saved-only').uncheck();
-  await page.locator('#research-no-fee').check();
-  await expect(page.locator('#research-explorer > .listing article')).toHaveCount(0);
-  await page.locator('#research-no-fee').uncheck();
-  await page.locator('#research-no-ielts').check();
-  await expect(page.locator('#research-explorer > .listing article')).toHaveCount(0);
-  await page.locator('#research-no-ielts').uncheck();
+  // "Confirmed no fee / no IELTS" filters only render once some row is confirmed;
+  // until then they could only ever empty the list, so they must be absent.
+  for(const [id,field] of [['research-no-fee','feeVerified'],['research-no-ielts','englishVerified']]){
+   if(!researchScholarships.some(row=>row[field]===true)){await expect(page.locator(`#${id}`)).toHaveCount(0);continue;}
+   await page.locator(`#${id}`).check();
+   await expect(page.locator('#research-explorer > .listing article')).toHaveCount(0);
+   await page.locator(`#${id}`).uncheck();
+  }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
   await page.screenshot({path:`verification/artifacts/${language}-connected-research-mobile.png`,fullPage:true});
   const a11y=await new AxeBuilder({page}).include('#research-explorer').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
