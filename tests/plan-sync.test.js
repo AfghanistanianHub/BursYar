@@ -652,3 +652,47 @@ test('an edit made during a conflicting upload keeps the merged account work on 
  const local = loadPlans(deviceA, 'alice').entries[0].record.notes.map(n => n.id).sort();
  assert.deepEqual(local, ids);
 });
+
+test('a deletion made during a conflicting upload does not delete account work it never saw', async () => {
+ const {addNote: note} = await import('../src/plan-record.js');
+ const {updatePlan} = await import('../src/plan-store.js');
+ const account = fakeAccount();
+ const deviceA = memory(), deviceB = memory();
+ savePlan(deviceA, 'alice', planFor());
+ await sync(deviceA, 'alice', account.request);
+ await sync(deviceB, 'alice', account.request);
+ updatePlan(deviceB, 'alice', 'clarendon', (record, now) => note(record, 'account note', {now, id: 'n-account'}));
+ await sync(deviceB, 'alice', account.request);
+ updatePlan(deviceA, 'alice', 'clarendon', (record, now) => note(record, 'local note', {now, id: 'n-local'}));
+ let removed = false;
+ const request = async (path, init = {}) => {
+  if (init.method === 'PUT' && !removed) { removed = true; removePlan(deviceA, 'alice', 'clarendon'); }
+  return account.request(path, init);
+ };
+ await sync(deviceA, 'alice', request);
+ const next = await sync(deviceA, 'alice', account.request);
+ const row = account.rows.get('clarendon');
+ assert.equal(row.deleted, false, 'the account copy with unseen work is kept');
+ assert.ok(row.record.notes.some(n => n.id === 'n-account'));
+ assert.equal(next.conflicts, 1);
+ const local = loadPlans(deviceA, 'alice').entries[0];
+ assert.equal(local.record.conflict?.field, 'delete');
+});
+
+test('a deletion made during a plain upload still deletes on the next sync', async () => {
+ const account = fakeAccount();
+ const device = memory();
+ savePlan(device, 'alice', planFor());
+ await sync(device, 'alice', account.request);
+ const step = loadPlans(device, 'alice').entries[0].record.plan.steps[0].id;
+ setPlanStep(device, 'alice', 'clarendon', step, true);
+ let removed = false;
+ const request = async (path, init = {}) => {
+  if (init.method === 'PUT' && !removed) { removed = true; removePlan(device, 'alice', 'clarendon'); }
+  return account.request(path, init);
+ };
+ await sync(device, 'alice', request);
+ await sync(device, 'alice', account.request);
+ assert.equal(account.rows.get('clarendon').deleted, true);
+ assert.equal(loadOutbox(device, 'alice').length, 0);
+});

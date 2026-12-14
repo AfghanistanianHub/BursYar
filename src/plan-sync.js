@@ -220,9 +220,14 @@ export async function syncPlans({storage, accountId, request, now = new Date()} 
          saveRecord(storage, accountId, combined.record, {version: result.version, serverUpdatedAt: result.updatedAt, base: result.record});
          rebaseOp(storage, accountId, op.id, result.version, combined.record);
         }
-       } else {
+       } else if (sameRecordContent(result.record, op.record)) {
+        // The account holds exactly what the student last saw, so the
+        // deletion may name the new version.
         rebaseOp(storage, accountId, op.id, result.version);
        }
+       // Otherwise the upload merged account work the student never saw. The
+       // deletion keeps its old version, so it conflicts and the plan stays
+       // with a marker for the student to review instead of being deleted.
       } else {
        // A merged record that carried a conflict marker keeps it after the
        // upload succeeds: the student has not reviewed that decision yet.
