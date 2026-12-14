@@ -15,7 +15,7 @@ const en = {
  level: {bachelor: 'Bachelor’s', master: 'Master’s', phd: 'PhD', unknown: 'Level not recorded'},
  landing: {
   eyebrow: 'Scholarship guidance in English, Dari and Pashto',
-  title: 'Know what a scholarship asks — and what you can show.',
+  title: 'Know what a scholarship asks — and what you can show.', titleAccent: 'what you can show',
   lead: 'BursYar reads official scholarship pages, compares each requirement with your own documents, and tells you plainly what is met, not met or still unknown.',
   primary: 'Browse scholarships', secondary: 'Check a scholarship page',
   trust: ['Free to use', 'No account needed to explore', 'Never submits on your behalf'],
@@ -91,7 +91,7 @@ const fa = {
  level: {bachelor: 'لیسانس', master: 'ماستری', phd: 'دوکتورا', unknown: 'مقطع ثبت نشده'},
  landing: {
   eyebrow: 'راهنمای بورسیه به انگلیسی، دری و پښتو',
-  title: 'بدانید بورسیه چه می‌خواهد و شما چه چیزی را می‌توانید نشان دهید.',
+  title: 'بدانید بورسیه چه می‌خواهد و شما چه چیزی را می‌توانید نشان دهید.', titleAccent: 'چه چیزی را می‌توانید نشان دهید',
   lead: 'بورس‌یار صفحه‌های رسمی بورسیه را می‌خواند، هر شرط را با مدارک خود شما مقایسه می‌کند و روشن می‌گوید کدام شرط برآورده شده، نشده یا هنوز نامشخص است.',
   primary: 'مشاهدهٔ بورسیه‌ها', secondary: 'بررسی صفحهٔ یک بورسیه',
   trust: ['رایگان', 'برای مرور به حساب نیاز نیست', 'هیچ درخواستی از طرف شما ارسال نمی‌شود'],
@@ -167,7 +167,7 @@ const ps = {
  level: {bachelor: 'لېسانس', master: 'ماسټري', phd: 'دوکتورا', unknown: 'کچه نه ده ثبت'},
  landing: {
   eyebrow: 'په انګلیسي، دري او پښتو کې د بورس لارښوونه',
-  title: 'پوه شئ چې بورس څه غواړي او تاسو څه ښودلای شئ.',
+  title: 'پوه شئ چې بورس څه غواړي او تاسو څه ښودلای شئ.', titleAccent: 'څه ښودلای شئ',
   lead: 'بورس‌یار د بورس رسمي پاڼې لولي، هر شرط ستاسو له اسنادو سره پرتله کوي او په ساده ډول وايي چې کوم شرط پوره، ناپوره یا لا نامعلوم دی.',
   primary: 'بورسونه وګورئ', secondary: 'د یو بورس پاڼه وګورئ',
   trust: ['وړیا', 'د کتلو لپاره حساب ته اړتیا نشته', 'ستاسو پر ځای هېڅ نه لېږي'],

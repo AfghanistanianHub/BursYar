@@ -10,8 +10,8 @@ import {scholarshipCard, esc} from './ui/scholarship-card.js';
 // so the signed-in dashboard can still borrow them by id.
 
 const statusIcon = {met: 'circle-check', unknown: 'help', not_met: 'circle-x', recheck: 'refresh'};
-export function statusBadge(status, label) {
- return `<span class="ui-status" data-status="${status}">${icon(statusIcon[status] ?? 'help', {size: 14})}${esc(label)}</span>`;
+export function statusBadge(status, label, extra = '') {
+ return `<span class="ui-status${extra ? ` ${extra}` : ''}" data-status="${status}">${icon(statusIcon[status] ?? 'help', {size: 14})}${esc(label)}</span>`;
 }
 
 const logo = `<svg viewBox="0 0 42 42" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 34c-6-5-11-5-17-4V11c7-1 12 1 17 5 5-4 10-6 17-5v19c-6-1-11-1-17 4Z"/><path d="M21 16v18"/><path d="M21 4a7 7 0 0 0-7 7c0 5 7 11 7 11s7-6 7-11a7 7 0 0 0-7-7Z"/><circle cx="21" cy="11" r="2.5"/></svg>`;
@@ -56,17 +56,44 @@ function languageButtons(state, c) {
  return `<div class="ui-segmented" role="group" aria-label="${esc(c.lang.label)}">${['en', 'fa', 'ps'].map(code => `<button type="button" data-set-language="${code}" lang="${code}" aria-pressed="${state.language === code}">${esc(c.lang[code])}</button>`).join('')}</div>`;
 }
 
+// The one accent phrase of the hero: Fraunces italic in English, a highlighter
+// stroke in Dari and Pashto (Arabic script has no italic).
+function accentTitle(title, accent) {
+ const at = accent ? title.indexOf(accent) : -1;
+ if (at < 0) return esc(title);
+ return `${esc(title.slice(0, at))}<em class="ui-accent">${esc(accent)}</em>${esc(title.slice(at + accent.length))}`;
+}
+
+// A fictional transcript drawn as abstract lines: no words, so it needs no
+// translation and cannot be mistaken for a real record. Two highlighted lines
+// are the evidence the card in front reads; the dashed route carries it over.
+const transcriptSheet = `<svg class="ui-sheet" viewBox="0 0 300 380" aria-hidden="true" focusable="false">
+ <path class="ui-sheet-paper" d="M8 6h236l48 48v318H8z"/>
+ <path class="ui-sheet-fold" d="M244 6v48h48"/>
+ <circle class="ui-sheet-seal" cx="236" cy="104" r="26"/><circle class="ui-sheet-seal" cx="236" cy="104" r="18"/>
+ <rect class="ui-sheet-ink" x="32" y="40" width="120" height="10" rx="2"/>
+ <rect class="ui-sheet-line" x="32" y="62" width="168" height="6" rx="3"/>
+ <rect class="ui-sheet-line" x="32" y="78" width="96" height="6" rx="3"/>
+ <rect class="ui-sheet-mark" x="26" y="146" width="188" height="20" rx="3"/>
+ <rect class="ui-sheet-mark" x="26" y="226" width="140" height="20" rx="3"/>
+ ${[152, 172, 192, 212, 232, 252, 272, 292].map((y, i) => `<rect class="ui-sheet-line" x="32" y="${y}" width="${[150, 120, 176, 132, 104, 168, 140, 112][i]}" height="6" rx="3"/><rect class="ui-sheet-line" x="232" y="${y}" width="36" height="6" rx="3"/>`).join('')}
+ <path class="ui-sheet-rule" d="M32 322h236"/>
+ <rect class="ui-sheet-ink" x="200" y="336" width="68" height="8" rx="2"/>
+ <path class="ui-route" d="M214 156c40 0 70 20 92 52"/>
+</svg>`;
+
 function assessmentMock(c) {
  const m = c.landing.mock;
  const label = {met: c.status.met, unknown: c.status.unknown, not_met: c.status.notMet};
  return `<figure class="ui-hero-visual" aria-label="${esc(m.label)} — ${esc(m.fictional)}">
+  ${transcriptSheet}
   <div class="ui-mock">
    <div class="ui-mock-head">
     <div><p class="ui-mock-kicker">${esc(m.label)} <span class="ui-badge ui-badge-neutral">${esc(m.fictional)}</span></p><p class="ui-mock-title">${esc(m.programme)}</p></div>
    </div>
    <div class="ui-mock-summary"><div class="ui-mock-summary-text"><strong>${esc(m.summary)}</strong><span>${esc(m.notMetCount)}</span></div>
     <div class="ui-progress" aria-hidden="true"><span data-status="met" style="--w:50%"></span><span data-status="not_met" style="--w:25%"></span><span data-status="unknown" style="--w:25%"></span></div></div>
-   <ul class="ui-mock-rows">${m.rows.map(([name, status, evidence]) => `<li><div><strong>${esc(name)}</strong><span>${esc(evidence)}</span></div>${statusBadge(status, label[status])}</li>`).join('')}</ul>
+   <ul class="ui-mock-rows">${m.rows.map(([name, status, evidence], i) => `<li style="--i:${i}"><div><strong>${esc(name)}</strong><span>${esc(evidence)}</span></div>${statusBadge(status, label[status], 'ui-stamp')}</li>`).join('')}</ul>
    <p class="ui-mock-next">${icon('route', {size: 16})}<span>${esc(m.next)}</span></p>
   </div>
  </figure>`;
@@ -79,7 +106,7 @@ function landingPage({state, c}) {
  <section class="ui-hero"><div class="ui-container ui-hero-grid">
   <div class="ui-hero-copy">
    <p class="ui-eyebrow">${esc(l.eyebrow)}</p>
-   <h1 id="home-title" tabindex="-1">${esc(l.title)}</h1>
+   <h1 id="home-title" tabindex="-1">${accentTitle(l.title, l.titleAccent)}</h1>
    <p class="ui-lead">${esc(l.lead)}</p>
    <div class="ui-actions"><a class="ui-button ui-button-primary ui-button-lg" href="${pagePaths.scholarships}">${esc(l.primary)} ${icon('arrow-right', {size: 18})}</a><a class="ui-button ui-button-secondary ui-button-lg" href="${pagePaths.check}">${esc(l.secondary)}</a></div>
    <ul class="ui-trustline">${l.trust.map(item => `<li>${icon('check', {size: 16})}${esc(item)}</li>`).join('')}</ul>
@@ -88,25 +115,28 @@ function landingPage({state, c}) {
  </div></section>
 
  <section class="ui-section ui-section-alt" id="getting-started-steps" aria-labelledby="how-title"><div class="ui-container">
-  <div class="ui-section-head"><div><p class="ui-eyebrow">${esc(l.howEyebrow)}</p><h2 id="how-title">${esc(l.howTitle)}</h2></div><a class="ui-link" href="${pagePaths.how}">${esc(l.howLink)} ${icon('arrow-right', {size: 16})}</a></div>
-  <ol class="ui-steps">${l.steps.map(([title, note], i) => `<li><span class="ui-step-index">${new Intl.NumberFormat(state.language).format(i + 1)}</span><h3>${esc(title)}</h3><p>${esc(note)}</p></li>`).join('')}</ol>
+  <div class="ui-section-head"><div><h2 id="how-title">${esc(l.howTitle)}</h2></div><a class="ui-link" href="${pagePaths.how}">${esc(l.howLink)} ${icon('arrow-right', {size: 16})}</a></div>
+  <ol class="ui-steps ui-route-steps">${l.steps.map(([title, note], i) => `<li><span class="ui-step-index">${new Intl.NumberFormat(state.language).format(i + 1)}</span><h3>${esc(title)}</h3><p>${esc(note)}</p></li>`).join('')}</ol>
  </div></section>
 
  <section class="ui-section" aria-labelledby="featured-title"><div class="ui-container">
-  <div class="ui-section-head"><div><p class="ui-eyebrow">${esc(l.featuredEyebrow)}</p><h2 id="featured-title">${esc(l.featuredTitle)}</h2></div><a class="ui-link" href="${pagePaths.scholarships}">${esc(l.featuredAll)} ${icon('arrow-right', {size: 16})}</a></div>
+  <div class="ui-section-head"><div><h2 id="featured-title">${esc(l.featuredTitle)}</h2></div><a class="ui-link" href="${pagePaths.scholarships}">${esc(l.featuredAll)} ${icon('arrow-right', {size: 16})}</a></div>
   <p class="ui-banner" role="note">${icon('info', {size: 18})}<span><strong>${esc(c.list.banner)}</strong> ${esc(c.list.bannerMore)}</span></p>
   <div class="ui-grid ui-grid-3" id="featured-scholarships">${researchScholarships.slice(0, 3).map(row => scholarshipCard(row, state.language)).join('')}</div>
  </div></section>
 
  <section class="ui-section ui-section-alt" aria-labelledby="verdict-title"><div class="ui-container">
-  <div class="ui-section-head"><div><p class="ui-eyebrow">${esc(l.verdictEyebrow)}</p><h2 id="verdict-title">${esc(l.verdictTitle)}</h2></div></div>
-  <ul class="ui-grid ui-grid-3 ui-verdicts">${l.verdicts.map(([status, , note]) => `<li class="ui-card ui-verdict" data-status="${status}">${statusBadge(status, verdictLabel[status])}<p>${esc(note)}</p></li>`).join('')}</ul>
+  <div class="ui-section-head"><div><h2 id="verdict-title">${esc(l.verdictTitle)}</h2></div></div>
+  <ul class="ui-grid ui-grid-3 ui-verdicts">${l.verdicts.map(([status, , note]) => `<li class="ui-card ui-verdict" data-status="${status}">${statusBadge(status, verdictLabel[status], 'ui-stamp')}<p>${esc(note)}</p></li>`).join('')}</ul>
  </div></section>
 
  <section class="ui-section" aria-labelledby="trust-title"><div class="ui-container">
   <h2 id="trust-title" class="ui-h3-center">${esc(l.trustTitle)}</h2>
   <ul class="ui-trust">${l.trustItems.map(([name, title, note]) => `<li><span class="ui-trust-icon">${icon(name, {size: 20})}</span><div><h3>${esc(title)}</h3><p>${esc(note)}</p></div></li>`).join('')}</ul>
-  <div class="ui-cta"><div><h2>${esc(l.ctaTitle)}</h2><p>${esc(l.ctaLead)}</p></div><a class="ui-button ui-button-primary ui-button-lg" href="${pagePaths.check}">${esc(l.ctaButton)} ${icon('arrow-right', {size: 18})}</a></div>
+ </div></section>
+
+ <section class="ui-band-ink" aria-labelledby="cta-title"><div class="ui-container">
+  <div class="ui-cta"><div><h2 id="cta-title">${esc(l.ctaTitle)}</h2><p>${esc(l.ctaLead)}</p></div><a class="ui-button ui-button-primary ui-button-lg" href="${pagePaths.check}">${esc(l.ctaButton)} ${icon('arrow-right', {size: 18})}</a></div>
  </div></section>
 </section>`;
 }
