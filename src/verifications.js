@@ -6,7 +6,7 @@ import {mountSignInAction} from './sign-in-action.js';
 // credential, and this UI never shows a verified result it did not receive.
 export const verificationCopy = {
  en: {
-  title: 'Verification requests',
+  title: 'Credential verification',
   intro: 'Ask the organisation that issued your certificate to confirm your result. BursYar records your request and its outcome; it never decides authenticity itself.',
   notice: 'Uploading a document, reading its text or matching an issuer name on a public page never proves a credential is genuine. Only the issuing organisation can confirm it.',
   requestTitle: 'Request a verification',
@@ -53,7 +53,7 @@ export const verificationCopy = {
   }
  },
  fa: {
-  title: 'درخواست‌های تأیید مدرک',
+  title: 'تأیید اصالت مدارک',
   intro: 'از سازمانی که مدرک شما را صادر کرده بخواهید نتیجه را تأیید کند. بورس‌یار درخواست و پاسخ را ثبت می‌کند و خودش دربارهٔ اصالت تصمیم نمی‌گیرد.',
   notice: 'بارگذاری مدرک، خواندن متن آن یا یافتن نام صادرکننده در یک صفحهٔ عمومی هرگز اصالت مدرک را ثابت نمی‌کند. فقط سازمان صادرکننده می‌تواند آن را تأیید کند.',
   requestTitle: 'درخواست تأیید',
@@ -100,7 +100,7 @@ export const verificationCopy = {
   }
  },
  ps: {
-  title: 'د سند د تایید غوښتنې',
+  title: 'د سند اصالت تایید',
   intro: 'له هغې ادارې وغواړئ چې ستاسو سند یې صادر کړی، ستاسو پایله تایید کړي. بورس‌یار غوښتنه او ځواب ثبتوي او پخپله د اصالت په اړه پریکړه نه کوي.',
   notice: 'د سند پورته کول، د هغه متن لوستل یا په عامه پاڼه کې د صادرونکي نوم موندل هېڅکله د سند اصالت نه ثابتوي. یوازې صادرونکې اداره یې تاییدولی شي.',
   requestTitle: 'د تایید غوښتنه',

@@ -1104,22 +1104,6 @@
       "status": "PENDING"
     },
     {
-      "source": "src/dashboard-copy.js",
-      "key": "verifications",
-      "en": "Verification requests",
-      "fa": "درخواست‌های تأیید",
-      "ps": "د تایید غوښتنې",
-      "status": "PENDING"
-    },
-    {
-      "source": "src/dashboard-copy.js",
-      "key": "mobileVerifications",
-      "en": "Requests",
-      "fa": "درخواست‌ها",
-      "ps": "غوښتنې",
-      "status": "PENDING"
-    },
-    {
       "source": "src/eligibility-demo.js",
       "key": "overall",
       "en": "IELTS overall",
@@ -1157,14 +1141,6 @@
       "en": "Sign in with an approved account before fetching.",
       "fa": "پیش از دریافت، با حساب مجاز وارد شوید.",
       "ps": "تر ترلاسه کولو مخکې له مجاز حساب سره ننوځئ.",
-      "status": "PENDING"
-    },
-    {
-      "source": "src/verifications.js",
-      "key": "title",
-      "en": "Verification requests",
-      "fa": "درخواست‌های تأیید مدرک",
-      "ps": "د سند د تایید غوښتنې",
       "status": "PENDING"
     },
     {

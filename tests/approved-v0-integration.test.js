@@ -71,3 +71,18 @@ test('the About note keeps its approved place inside the research card', () => {
  // no separate band added around it.
  assert.doesNotMatch(read('design-system.css'), /\.site #about\{/);
 });
+
+test('the verification menu and panel keep their approved names', async () => {
+ const {dashboardCopy} = await import('../src/dashboard-copy.js');
+ const {verificationCopy} = await import('../src/verifications.js');
+ const approved = {
+  en: ['Verification', 'Verify', 'Credential verification'],
+  fa: ['تأیید مدارک', 'تأیید', 'تأیید اصالت مدارک'],
+  ps: ['د سند تایید', 'تایید', 'د سند اصالت تایید']
+ };
+ for (const [language, [menu, mobile, title]] of Object.entries(approved)) {
+  assert.equal(dashboardCopy[language].verifications, menu, `${language} menu label`);
+  assert.equal(dashboardCopy[language].mobileVerifications, mobile, `${language} mobile label`);
+  assert.equal(verificationCopy[language].title, title, `${language} panel title`);
+ }
+});
