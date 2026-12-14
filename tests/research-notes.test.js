@@ -24,10 +24,15 @@ test('Twente states one year and Radboud states a provisional fee', () => {
 });
 
 test('the notes rest on the dated record of each row', () => {
+  // A note may also rest on a newer recheck that read the page without
+  // re-dating the row (it stays overdue until every claim is confirmed).
+  const evidence = {'uts-twente-2027': /for one year/, 'radboud-2027': /to be confirmed/, 'gates-cambridge-2027': /6th January 2027/, 'kaust-2027': /27 September 2026/};
   for (const id of Object.keys(researchNotes.en)) {
-    const record = readFileSync(new URL(`../docs/RESEARCH-RECHECK-${researchCheckedOn(row(id))}.md`, import.meta.url), 'utf8');
-    const line = record.split('\n').find(text => text.startsWith(`| \`${id}\``));
-    assert.match(line, id.startsWith('uts') ? /for one year/ : /to be confirmed/);
+    const dates = [researchCheckedOn(row(id)), '2026-12-14'];
+    const lines = dates.map(date => readFileSync(new URL(`../docs/RESEARCH-RECHECK-${date}.md`, import.meta.url), 'utf8'))
+      .flatMap(record => record.split('\n').filter(text => text.startsWith(`| \`${id}\``)));
+    assert.ok(evidence[id], `${id} has no recorded evidence pattern`);
+    assert.ok(lines.some(line => evidence[id].test(line)), `${id} note is not backed by a recheck record`);
   }
 });
 

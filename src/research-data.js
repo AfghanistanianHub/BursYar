@@ -36,7 +36,7 @@ export const researchData = [
     "sourceUrl": "https://www.gatescambridge.org/apply/timeline/",
     "lastCheckedAt": "2026-11-22",
     "lastCheckedBy": "automated_source_read",
-    "deadline": "2026-12-08",
+    "deadline": null,
     "reviewStatus": "needs_reverification",
     "feeVerified": false,
     "englishVerified": false
@@ -163,7 +163,7 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
-    "lastCheckedAt": "2026-11-22",
+    "lastCheckedAt": "2026-12-14",
     "lastCheckedBy": "automated_source_read",
     "deadline": "2027-04-01",
     "reviewStatus": "needs_reverification",
@@ -180,7 +180,7 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
-    "lastCheckedAt": "2026-11-22",
+    "lastCheckedAt": "2026-12-14",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -197,7 +197,7 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
-    "lastCheckedAt": "2026-11-22",
+    "lastCheckedAt": "2026-12-14",
     "lastCheckedBy": "automated_source_read",
     "deadline": "2027-01-31",
     "reviewStatus": "needs_reverification",
