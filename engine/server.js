@@ -7,6 +7,7 @@ import {createFirebaseVerifier} from './auth.js';
 import {createQuotaStorage} from './remote-quota.js';
 import {createProvider} from './providers.js';
 import {createTrustedPolicyResolver} from './trusted-policy.js';
+import {selfDeclaredConsentPolicy,recordFromSelfDeclaredConsent} from './ai-consent.js';
 import {createScholarshipCatalog} from './deterministic.js';
 import {readPrivateJson,readPrivateSetting} from './private-config.js';
 import {describeCapabilities,formatCapabilities,resolveBuildCommit} from './capabilities.js';
@@ -43,14 +44,27 @@ for(const provider of ['meta','gemini','self_hosted','experiential','groq']){
   quotas.push(quota);providers[provider]=Object.freeze({...adapter,quota});
  }else providers[provider]=adapter;
 }
-const policyContextForRequest=createTrustedPolicyResolver({providers:config,loadRecord:async uid=>{
- const records=await readPrivateSetting(env,'BURSYAR_POLICY_RECORDS','BURSYAR_POLICY_RECORDS_JSON');
- if(!Array.isArray(records))throw Error('Trusted evidence unavailable');
- return records.find(r=>r.uid===uid&&r.subjectId===uid);
-}});
 const catalog=env.BURSYAR_REVIEWED_CATALOG?createScholarshipCatalog(await readPrivateJson(env.BURSYAR_REVIEWED_CATALOG)):createScholarshipCatalog(defaultCatalog);
 const loadFamilyGrant=env.BURSYAR_FAMILY_GRANTS?async(uid,subjectId)=>(await readPrivateJson(env.BURSYAR_FAMILY_GRANTS)).find(r=>r.guardianUid===uid&&r.subjectId===subjectId):null;
 const documents=await createDocumentStorage(env);
+// Owner-enabled exception (ai-consent.js): a Groq entry with selfDeclaredConsent
+// lets a student's own stored consent stand in for an administrator record.
+// Family deployments never use it, and Meta/Gemini cannot.
+let aiConsentPolicy=null;
+if(!env.BURSYAR_FAMILY_GRANTS&&documents){
+ try{aiConsentPolicy=selfDeclaredConsentPolicy(config);}
+ catch{console.error('Self-declared AI consent disabled: review the provider consentVersion and regions');}
+}
+const policyContextForRequest=createTrustedPolicyResolver({providers:config,loadRecord:async uid=>{
+ const records=await readPrivateSetting(env,'BURSYAR_POLICY_RECORDS','BURSYAR_POLICY_RECORDS_JSON');
+ // A current administrator record wins over a self-declared one; an expired
+ // one no longer blocks the student's own consent.
+ const record=Array.isArray(records)?records.find(r=>r.uid===uid&&r.subjectId===uid&&(!aiConsentPolicy||Number.isSafeInteger(r.expiresAt)&&r.expiresAt>Date.now())):undefined;
+ if(record)return record;
+ if(aiConsentPolicy)return recordFromSelfDeclaredConsent({uid,stored:await documents.aiConsent(uid),policy:aiConsentPolicy});
+ if(!Array.isArray(records))throw Error('Trusted evidence unavailable');
+ return undefined;
+}});
 // Credential verification requires both the private document store (ownership
 // checks) and its own private database. Otherwise the workflow is unavailable.
 const verifications=env.BURSYAR_VERIFICATION_DB&&documents?createVerificationService({store:new VerificationStore(env.BURSYAR_VERIFICATION_DB),documents}):null;
@@ -62,7 +76,7 @@ const verify=createFirebaseVerifier({
 });
 const buildCommit=resolveBuildCommit(env);
 const capabilities=describeCapabilities({build:{commit:buildCommit},providerConfigPresent:!!(env.BURSYAR_PROVIDER_CONFIG||env.BURSYAR_PROVIDER_JSON),providerEnabled:config.meta?.enabled===true,familyGrantsPresent:!!env.BURSYAR_FAMILY_GRANTS,metaAvailable:providers.meta?.available===true,spendingConfirmed:isSpendingConfirmed(env),spendingApproved:config.meta?.spendingApproved===true,policyRecordsConfigured:!!(env.BURSYAR_POLICY_RECORDS||env.BURSYAR_POLICY_RECORDS_JSON),documentsAvailable:!!documents,catalogAvailable:!!catalog});
-const server=createInferenceServer({documents,verifications,verify,projectId:env.FIREBASE_PROJECT_ID,quota:{reserve(){throw Error('Provider unavailable');}},providers,catalog,loadFamilyGrant,origin:env.BURSYAR_ORIGIN,canInfer:provider=>isSpendingConfirmed(env)&&config[provider]?.spendingApproved===true,policyContextForRequest,capabilities});
+const server=createInferenceServer({documents,verifications,verify,projectId:env.FIREBASE_PROJECT_ID,quota:{reserve(){throw Error('Provider unavailable');}},providers,catalog,loadFamilyGrant,origin:env.BURSYAR_ORIGIN,canInfer:provider=>isSpendingConfirmed(env)&&config[provider]?.spendingApproved===true,policyContextForRequest,aiConsentPolicy,capabilities});
 // Limit operational diagnostics to the isolated review service and fixed routes.
 if(isIsolatedReview){
  const observedPaths=new Set(['/health','/api/me','/api/profile','/api/documents','/api/plans']);
