@@ -1,7 +1,7 @@
 import {dashboardCopy, requirementStateCopy} from './dashboard-copy.js';
 import {mountPersonalDetails} from './personal-details.js';
 import {formatLocalizedDate} from './localized-date.js';
-import {documentLibrarySnapshot, openPendingDocument} from './documents.js';
+import {documentLibrarySnapshot, mountDocuments, openPendingDocument} from './documents.js';
 import {buildReadiness, recommendLeads} from './dashboard-progress.js';
 import {loadProfile, profileSnapshot, subscribeProfile} from './profile-cache.js';
 import {researchScholarships, researchSourceUrl} from './research-catalog.js';
@@ -241,7 +241,8 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   const library = documentLibrarySnapshot();
   const stepLabels = {profile:t.stepProfile, documents:t.stepDocuments, assessment:t.stepAssessment, shortlist:t.stepShortlist};
   const stepDetails = {
-   profile: () => readiness.steps[0].state === 'unknown' ? t.stateUnknown :
+   profile: () => readiness.steps[0].state === 'unavailable' ? (profileState === 'unavailable' ? t.profileNotEnrolled : t.profileTemporary) :
+    readiness.steps[0].state === 'unknown' ? t.stateUnknown :
     readiness.steps[0].count ? count(readiness.steps[0].count,t.factCount) : t.stateTodo,
    documents: () => documents === undefined ? t.stateUnknown :
     documents === null ? t.unavailableDocuments :
@@ -250,7 +251,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    assessment: () => plans.length ? count(plans.length, t.planCount) : assessment ? t.assessmentReady : t.noAssessment,
    shortlist: () => saved ? count(saved,t.savedCount) : t.noSaved
   };
-  const stateLabels = {done:t.stateDone, next:t.stateNext, not_started:t.stateTodo, unknown:t.stateUnknown};
+  const stateLabels = {done:t.stateDone, next:t.stateNext, not_started:t.stateTodo, unknown:t.stateUnknown, unavailable:t.stateUnavailable};
   // One primary action, chosen from the same data as the checklist. It never
   // claims eligibility, and a loading document list is not shown as "add one".
   let next;
@@ -275,7 +276,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    </li>`;
   }).join('');
   let leadsBody;
-  if (profileState !== 'ready') leadsBody = `<p class="dashboard-note">${profileState === 'idle' || profileState === 'loading' ? t.stateUnknown : t.profileUnavailable}</p>`;
+  if (profileState !== 'ready') leadsBody = `<p class="dashboard-note">${profileState === 'idle' || profileState === 'loading' ? t.stateUnknown : profileState === 'unavailable' ? t.profileNotEnrolled : t.profileTemporary}</p>`;
   else if (!leads.level) leadsBody = `<p class="dashboard-note">${t.leadsNoLevel}</p>`;
   else if (!leads.rows.length) leadsBody = `<p class="dashboard-note">${t.leadsNoMatch}</p>`;
   else leadsBody = `<ul class="dashboard-leads">${leadItems}</ul><a class="dashboard-text-link" href="#research-explorer-mount">${t.leadsBrowse}</a>`;
@@ -305,6 +306,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
       <div><h3>${stepLabels[step.key]}</h3><p>${stepDetails[step.key]()}</p></div>
       <span class="dashboard-step-state">${stateLabels[step.state]}</span></li>`).join('')}
     </ol>
+    ${readiness.unavailable ? `<p class="dashboard-note dashboard-retry"><span role="status">${t.statusTemporary}</span> <button type="button" class="dashboard-text-link" data-dashboard-retry>${t.retryStatus}</button></p>` : ''}
    </section>
    <section class="dashboard-leads-section" aria-labelledby="dashboard-leads-title">
     <h2 id="dashboard-leads-title">${t.leadsTitle}</h2>
@@ -318,11 +320,20 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    </section>`;
   // The profile is private and only fetched once per page; the cache announces
   // the result so the checklist and leads fill in without a reload.
-  void loadProfile(async () => {
-   const token = await getInferenceToken();
-   return documentRequest('/api/profile', {token});
+  void loadProfile(profileLoader);
+  panel.querySelector('[data-dashboard-retry]')?.addEventListener('click', event => {
+   // A temporary failure (503, offline, a cold start) is retried only when the
+   // student asks; the document list is requested again by remounting it.
+   event.currentTarget.disabled = true;
+   const mount = document.querySelector('#documents-mount');
+   if (mount) mountDocuments(mount, language);
+   void loadProfile(profileLoader, {retry: true}).then(() => { if (view === 'home' && root.isConnected) renderHome(); });
   });
  }
+ const profileLoader = async () => {
+  const token = await getInferenceToken();
+  return documentRequest('/api/profile', {token});
+ };
  // The application plan turns one reviewed assessment into a durable record the
  // student can return to: each unmet or unknown requirement keeps its quoted
  // source line, the action it needs, the evidence that would resolve it, and a

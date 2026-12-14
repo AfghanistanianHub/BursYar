@@ -86,3 +86,13 @@ test('without a stated level there are no leads, not a guessed list', () => {
  assert.deepEqual(leads.rows, []);
  assert.equal(leads.total, 0);
 });
+
+test('a failed profile or document request reads as unavailable, not as still checking', () => {
+ const failed = buildReadiness({profile: null, documents: null, assessment: false, savedCount: 0, profileState: 'error'});
+ assert.equal(failed.steps[0].state, 'unavailable');
+ assert.equal(failed.steps[1].state, 'unavailable');
+ assert.equal(failed.unavailable, true);
+ assert.equal(failed.next, 'assessment', 'an unavailable step is never offered as the next action');
+ assert.equal(buildReadiness({profile: null, documents: undefined, profileState: 'loading'}).steps[0].state, 'unknown');
+ assert.equal(buildReadiness({profile: null, documents: undefined, profileState: 'unavailable'}).steps[0].state, 'unavailable');
+});
