@@ -2,12 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {referenceHero, referenceHeroGeometry} from '../src/hero-cables-reference.js';
+import {heroDemoCopy} from '../src/hero-document-demo.js';
 
 const css = readFileSync(new URL('../src/hero-cables-reference.css', import.meta.url), 'utf8');
 const flow = readFileSync(new URL('../src/homepage-flow.css', import.meta.url), 'utf8');
 const demo = readFileSync(new URL('../src/hero-document-demo.js', import.meta.url), 'utf8');
 const source = readFileSync(new URL('../src/hero-cables-reference.js', import.meta.url), 'utf8');
 const demoCss = readFileSync(new URL('../src/hero-document-demo.css', import.meta.url), 'utf8');
+const evidence = readFileSync(new URL('../src/evidence-instrument.css', import.meta.url), 'utf8');
 const {desktop, mobile} = referenceHeroGeometry;
 
 function box(viewBox) {
@@ -41,10 +43,15 @@ test('mobile wing paths keep tiles clear of the emblem', () => {
   assert.ok(source.includes("svg.setAttribute('viewBox', cfg.viewBox)"), 'mount must apply the responsive viewBox');
 });
 
-test('motion control never falls back into the caption row', () => {
-  assert.doesNotMatch(css, /\.by-motion\{position:static\}/);
-  assert.match(css, /\.by-motion\{[^}]*position:absolute/);
-  assert.match(css, /\.by-motion\{[^}]*inset-inline-end:0/);
+test('motion control is integrated into the legend with a touch-sized target', () => {
+  // The control belongs to the legend row now: it is labelled, aligned with the
+  // document/source legend and never floats over the arc as loose punctuation.
+  assert.doesNotMatch(css, /\.by-motion\{[^}]*position:absolute/);
+  assert.doesNotMatch(css, /\.by-motion\{[^}]*inset-inline-end/);
+  assert.match(css, /\.by-arc-meta\{[^}]*grid-template-columns:auto minmax\(0,1fr\) auto auto/);
+  assert.match(css, /\.by-motion\{[^}]*min-height:44px/);
+  assert.match(css, /\.by-motion\{[^}]*white-space:nowrap/);
+  assert.match(referenceHero('en'), /<button class="by-motion" type="button" hidden>/);
 });
 
 test('desktop hero shares one band between the statement and the reading instrument', () => {
@@ -64,8 +71,9 @@ test('desktop hero shares one band between the statement and the reading instrum
   // rendered its hub at 58px and its document tiles at ~21px on a 1440 screen.
   assert.match(css, /max-width:1040px/, 'arc band uses the page width instead of collapsing to a decorative strip');
   assert.match(css, /padding:4px 16px 36px/, 'phones keep the tighter stacked rhythm');
-  // The demo card's padding cap is part of the 1440x900 fit budget.
-  assert.match(demoCss, /padding:clamp\(\.85rem,1\.6vw,1\.25rem\)/);
+  // The instrument keeps a substantial document column rather than a thumbnail.
+  assert.match(evidence, /\.ev-source\{[^}]*grid-template-columns:minmax\(160px,216px\) minmax\(0,1fr\)/);
+  assert.match(evidence, /\.ev-paper\{[^}]*max-width:216px/);
 });
 
 test('desktop band crops only the dead space around the arc ink', () => {
@@ -98,17 +106,43 @@ test('hero instrument is one bordered surface with a labelled evidence connector
   assert.match(css, /\.hero-evidence-flow\{[^}]*border:1px solid #cfc6b9/);
   assert.match(css, /\.hero-evidence-flow\{[^}]*background:#fffdf7/);
   assert.match(flow, /\.hero-evidence-connector em\{[^}]*text-transform:uppercase/);
-  assert.match(flow, /\.hero-reader-source\{[^}]*grid-template-columns:152px minmax\(0,1fr\)/);
-  assert.match(flow, /\.hero-paper-preview\{[^}]*border:1px solid #c9c0b2/);
+  assert.match(evidence, /\.ev-reader\{[^}]*padding:16px 20px 10px/);
+  assert.match(demo, /data-anno="1"/, 'the source sheet carries numbered evidence annotations');
+  assert.match(demo, /class="ev-facts"/);
 });
 
-test('RTL reading instrument keeps the transcript and metadata at full width', () => {
-  // A longer RTL button label used to flex-shrink the transcript to a sliver.
-  // The transcript must stay a fixed 152px facsimile and the copy must wrap.
-  assert.match(demoCss, /\.hero-paper-preview\{[^}]*flex:0 0 152px;max-width:152px/);
-  assert.match(demoCss, /\.hero-reader-copy\{[^}]*flex:1 1 12rem;min-width:0/);
-  assert.match(demoCss, /\.hero-reader-source \.hero-reader-meta\{[^}]*text-align:start/);
-  assert.match(demoCss, /\.hero-reader-source p\{[^}]*overflow-wrap:anywhere/);
+test('RTL keeps the transcript at full width and wraps the extracted facts', () => {
+  // The source sheet is an explicit grid column, not a flex item that a longer
+  // RTL button can squeeze. The sheet itself stays LTR because the document is.
+  assert.match(evidence, /\.ev-source\{[^}]*grid-template-columns:minmax\(160px,216px\) minmax\(0,1fr\)/);
+  assert.match(evidence, /\.ev-paper\{[^}]*max-width:216px/);
+  assert.match(evidence, /\.ev-paper\{[^}]*direction:ltr/);
+  assert.match(evidence, /\.ev-fact strong\{[^}]*overflow-wrap:anywhere/);
+  assert.ok(demo.indexOf('class="hero-paper-preview ev-paper"') < demo.indexOf('class="ev-facts"'), 'the source sheet precedes the extracted facts');
+});
+
+test('the demonstration is an honest four-stage reading instrument', () => {
+  for (const language of ['en', 'fa', 'ps']) {
+    const t = heroDemoCopy[language];
+    for (const key of ['sourceTitle', 'recognised', 'title', 'next', 'whyLanguage', 'demoNote', 'requirementTag', 'whyMet', 'whyNotMet']) {
+      assert.ok(t[key] && t[key].trim(), `${language}: ${key} copy is present`);
+    }
+    assert.match(t.badge, /./, `${language}: the sample is labelled`);
+  }
+  for (const step of ['01', '02', '03', '04']) {
+    assert.match(demo, new RegExp(`class="hero-stage-index" aria-hidden="true">${step}`), `stage ${step} is numbered`);
+  }
+  assert.match(demo, /Sample, not a live scholarship/);
+  assert.match(demo, /not AI or issuer verification/);
+});
+
+test('the canopy is a document frieze with an anchored evidence path', () => {
+  const markup = referenceHero('en');
+  assert.match(markup, /class="by-sheet"/, 'nodes are paper sheets, not generic icon circles');
+  assert.match(markup, /by-flow-dot-left/);
+  assert.match(markup, /by-flow-dot-right/);
+  assert.doesNotMatch(markup, /by-hub-pulse/, 'the repetitive emblem rings are gone');
+  assert.doesNotMatch(markup, /by-tile-circle/);
 });
 
 test('the hero legend names both sides of the document-to-source arc', () => {
@@ -121,10 +155,11 @@ test('the hero legend names both sides of the document-to-source arc', () => {
 
 test('the transcript illustration carries real document information', () => {
   const demo = readFileSync(new URL('../src/hero-document-demo.js', import.meta.url), 'utf8');
-  assert.match(demo, /OFFICIAL TRANSCRIPT/);
+  assert.match(demo, /SAMPLE · NOT AN OFFICIAL DOCUMENT/);
   assert.match(demo, /Kabul University/);
-  assert.match(demo, /Degree awarded/);
-  assert.match(demo, /<mark>Bachelor of Science<\/mark>/);
+  assert.match(demo, /DEGREE AWARDED/);
+  assert.match(demo, /class="hp-degree"[^>]*>Bachelor of Science</);
+  assert.match(demo, /class="hp-gpa"[^>]*>3\.72 \/ 4\.00</);
   assert.doesNotMatch(demo, /hero-paper-preview[^>]*><i><\/i><i><\/i>/, 'the paper is no longer five skeleton bars');
 });
 

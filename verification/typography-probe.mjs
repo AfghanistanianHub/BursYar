@@ -58,7 +58,10 @@ try {
           // Check the loaded script subset; the default Latin sample may still be unloaded.
           body, h1, loads,
           motion: getComputedStyle(document.querySelector('.by-motion')).fontFamily,
-          excerpt: getComputedStyle(document.querySelector('.hero-reader-source p')).fontFamily,
+          // The transcript facsimile stays Latin/Inter in every language; the
+          // extracted facts must use the reader's language face.
+          excerpt: getComputedStyle(document.querySelector('.ev-paper .hp-row')).fontFamily,
+          localizedFact: getComputedStyle(document.querySelector('.ev-fact strong')).fontFamily,
           inter: document.fonts.check('16px "Inter"', 'Scholarship'),
           // The editorial reconstruction sets Newsreader as the English display face
           // (self-hosted, no CDN); it must actually load, not only be requested.
@@ -90,7 +93,8 @@ try {
         && (language !== 'en' || fonts.newsreader);
       const face = language === 'ps' ? 'noto-naskh-arabic' : 'vazirmatn';
       const arabicSubset = fontHosts.some((h) => h.includes(face + '-arabic-400'));
-      report.cases.push({ language, width, ...fonts, stackOk, arabicSubset: language === 'en' ? true : arabicSubset, externalFontRequests: fontHosts, fontResponses, pashtoCoverage });
+      const localizedOk = firstFamily(fonts.localizedFact) === expected;
+      report.cases.push({ language, width, ...fonts, stackOk, localizedOk, arabicSubset: language === 'en' ? true : arabicSubset, externalFontRequests: fontHosts, fontResponses, pashtoCoverage });
       await page.screenshot({ path: `verification/artifacts/typography/after-${language}-${width}.png`, fullPage: false });
       // "Before" proxy: force the old generic system stack to show the visual delta.
       await page.addStyleTag({ content: 'body,.hero h1,h2,h3,button,input,select,textarea{font-family:system-ui,-apple-system,"Segoe UI",sans-serif !important;letter-spacing:normal !important}' });
@@ -99,7 +103,7 @@ try {
       await context.close();
     }
   }
-  report.passed = report.cases.every((c) => c.stackOk && c.markOk && (c.width > 760 || (c.compactHeader && c.motionTarget)) && c.excerpt.startsWith("Inter") && c.inter && c.vazirmatn && c.arabicSubset && c.naskhFallback && Object.values(c.loads).every(Boolean) && c.fontResponses.length > 0 && c.fontResponses.every(r => r.status === 200))
+  report.passed = report.cases.every((c) => c.stackOk && c.markOk && (c.width > 760 || (c.compactHeader && c.motionTarget)) && c.excerpt.startsWith("Inter") && c.localizedOk && c.inter && c.vazirmatn && c.arabicSubset && c.naskhFallback && Object.values(c.loads).every(Boolean) && c.fontResponses.length > 0 && c.fontResponses.every(r => r.status === 200))
     && report.externalFontRequests.length === 0;
   // Naskh must cover every Pashto letter (Vazirmatn covers all but U+06B1 per fontTools audit).
   report.pashtoFallbackOk = report.cases.every((c) => PASHTO.every((ch) => c.pashtoCoverage[ch].naskh));

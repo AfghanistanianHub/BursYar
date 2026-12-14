@@ -86,6 +86,21 @@ jobs:
       - run: node verification/document-ocr-integration.mjs
       - run: node verification/document-preview-browser.mjs
       - run: npm run build
+      # READY is not acceptance. Serve the freshly built output, then assert the
+      # HTML stamp, loaded asset contents, absence of legacy copy and the actual
+      # rendered document-frieze DOM. The screenshot is kept as job evidence.
+      - name: Verify the served production build
+        run: |
+          set -euo pipefail
+          npm run preview -- --host 127.0.0.1 --port 4173 > "$RUNNER_TEMP/served-build.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 40); do
+            if curl -fsS -o /dev/null http://127.0.0.1:4173/; then break; fi
+            sleep 0.5
+          done
+          curl -fsS -o /dev/null http://127.0.0.1:4173/
+          node scripts/verify-deployment.mjs --url http://127.0.0.1:4173 --expected "$GITHUB_SHA" --screenshot verification/artifacts/served-build.png
       - run: node verification/animation-accessibility.mjs
       - run: node verification/responsive-probe.mjs
       - run: node verification/document-production-gate-browser.mjs

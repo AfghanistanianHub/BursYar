@@ -39,24 +39,26 @@ export const referenceHeroGeometry = Object.freeze({
   mobile: MOBILE,
 });
 
+// The canopy is a document frieze, not an icon ring. Each node is a miniature
+// sheet: student records on the left carry a warm evidence mark, official sources
+// on the right carry a navy seal. Twelve nodes keep the band populated at desktop
+// width; the four secondary records drop out on phones.
 const NODES = [
-  // Left wing (student documents -> BursYar)
-  {side: 'left', key: 'transcript', color: '#1E3A5F', mobile: true, svg: '<path d="M7 3h7l4 4v14H7z"/><path d="M10 8h5M10 12h5M10 16h3"/>'},
-  {side: 'left', key: 'motivation', color: '#2E4A6D', mobile: false, svg: '<path d="M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"/>'},
-  {side: 'left', key: 'ielts', color: '#1E3A5F', mobile: true, svg: '<circle cx="12" cy="9" r="5"/><path d="M10 9l1.5 1.5L15 7"/><path d="M9.5 13.5L8 21l4-2.5L16 21l-1.5-7.5"/>'},
-  {side: 'left', key: 'bank', color: '#4B4845', mobile: false, svg: '<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/>'},
-  {side: 'left', key: 'degree', color: '#1E3A5F', mobile: true, svg: '<circle cx="12" cy="9" r="5"/><path d="M9 13.5L6.5 21 12 18l5.5 3L15 13.5"/>'},
-  {side: 'left', key: 'passport', color: '#2E4A6D', mobile: true, svg: '<rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="7" width="4" height="5"/><path d="M14 8h3M14 12h3M8 16h8"/>'},
-  // Right wing (official sources & scholarships -> BursYar)
-  {side: 'right', key: 'cv', color: '#2E4A6D', mobile: true, svg: '<path d="M7 3h7l4 4v14H7z"/><circle cx="12" cy="10" r="2.2"/><path d="M8.5 17c.7-1.8 2-2.7 3.5-2.7s2.8.9 3.5 2.7"/>'},
-  {side: 'right', key: 'official', color: '#1E3A5F', mobile: true, svg: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.6 3 14.4 0 18M12 3c-3 3.6-3 14.4 0 18"/>'},
-  {side: 'right', key: 'recommendation', color: '#4B4845', mobile: false, svg: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>'},
-  {side: 'right', key: 'university', color: '#1E3A5F', mobile: true, svg: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>'},
-  {side: 'right', key: 'scholarships', color: '#2E4A6D', mobile: true, svg: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>'},
-  {side: 'right', key: 'profile', color: '#4B4845', mobile: false, svg: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.5 3.8-5.5 7-5.5s6 2 7 5.5"/>'},
+  {side: 'left', key: 'transcript', mark: 'rules', mobile: true, anchor: true},
+  {side: 'left', key: 'degree', mark: 'seal', mobile: false},
+  {side: 'left', key: 'language', mark: 'band', mobile: true, anchor: true},
+  {side: 'left', key: 'identity', mark: 'portrait', mobile: false},
+  {side: 'left', key: 'cv', mark: 'rules', mobile: true},
+  {side: 'left', key: 'translation', mark: 'band', mobile: true},
+  {side: 'right', key: 'requirements', mark: 'paragraph', mobile: true, anchor: true},
+  {side: 'right', key: 'eligibility', mark: 'seal', mobile: false},
+  {side: 'right', key: 'deadline', mark: 'calendar', mobile: true, anchor: true},
+  {side: 'right', key: 'funding', mark: 'band', mobile: false},
+  {side: 'right', key: 'policy', mark: 'paragraph', mobile: true},
+  {side: 'right', key: 'source', mark: 'link', mobile: true},
 ];
 
-// Deterministic quadratic point helper for initial SSR/pre-paint node positions
+// Deterministic quadratic point helper for SSR/pre-paint node positions.
 function quadPoint(p0, p1, p2, t) {
   const mt = 1 - t;
   const x = mt * mt * p0[0] + 2 * mt * t * p1[0] + t * t * p2[0];
@@ -77,71 +79,96 @@ const MOBILE_QUADS = {
 const DESKTOP_OFFSETS = [0.09, 0.25, 0.41, 0.57, 0.73, 0.89];
 const MOBILE_OFFSETS = [0.14, 0.37, 0.60, 0.83];
 
+function sheetArt(node) {
+  const seal = node.mark === 'seal'
+    ? '<circle class="by-sheet-seal" cx="6" cy="10.5" r="4.2"/><path class="by-sheet-seal-mark" d="M4 10.5l1.4 1.4 2.6-3"/>'
+    : '';
+  const band = node.mark === 'band' || node.mark === 'calendar'
+    ? '<rect class="by-sheet-band" x="-8" y="7" width="16" height="3.4" rx="1"/>'
+    : '';
+  const calendar = node.mark === 'calendar'
+    ? '<path class="by-sheet-fold-line" d="M-7 2h14"/><path class="by-sheet-tick" d="M-3 -1v-2M3 -1v-2"/>'
+    : '';
+  const portrait = node.mark === 'portrait'
+    ? '<circle class="by-sheet-portrait" cx="0" cy="0" r="3.4"/><path class="by-sheet-rules" d="M-7 7h14M-7 11h9"/>'
+    : '';
+  const link = node.mark === 'link'
+    ? '<circle class="by-sheet-link" cx="-2" cy="4" r="3.2"/><circle class="by-sheet-link" cx="4" cy="10" r="3.2"/>'
+    : '';
+  const rules = portrait || link
+    ? ''
+    : '<path class="by-sheet-rules" d="M-8 -7h16M-8 -2.5h16M-8 2h10"/>';
+  return `<path class="by-sheet-back" d="M-11 -16h22a1.4 1.4 0 0 1 1.4 1.4v30a1.4 1.4 0 0 1-1.4 1.4h-22a1.4 1.4 0 0 1-1.4-1.4v-30a1.4 1.4 0 0 1 1.4-1.4Z"/><rect class="by-sheet" x="-13" y="-18" width="26" height="36" rx="1.4"/><path class="by-sheet-fold" d="M7 -18v6h6"/>${rules}${band}${calendar}${portrait}${link}${seal}`;
+}
+
 const copy = {
   en: {
-    ariaLabel: 'Documents and official scholarship sources connecting into BursYar',
-    caption: 'Compare your documents with official requirements',
-    documents: 'Student documents',
-    sources: 'Official sources',
-    pause: 'Pause animation',
-    play: 'Play animation',
+    ariaLabel: 'Student records and published scholarship requirements being read together by BursYar',
+    caption: 'Your records, read against published requirements',
+    documents: 'Student records',
+    sources: 'Published sources',
+    pause: 'Pause evidence flow',
+    play: 'Play evidence flow',
+    flow: 'Evidence',
     labels: {
       transcript: 'Transcript',
-      motivation: 'Motivation letter',
-      ielts: 'Language test',
-      bank: 'Bank statement',
-      degree: 'Degree',
-      passport: 'Passport',
-      cv: 'CV',
-      official: 'Official page',
-      recommendation: 'Recommendation',
-      university: 'University',
-      scholarships: 'Scholarships',
-      profile: 'Profile',
+      degree: 'Degree certificate',
+      language: 'Language certificate',
+      identity: 'Identity document',
+      cv: 'Curriculum vitae',
+      translation: 'Certified translation',
+      requirements: 'Programme requirements',
+      eligibility: 'Eligibility rules',
+      deadline: 'Application deadline',
+      funding: 'Funding terms',
+      policy: 'Institutional policy',
+      source: 'Official source',
     },
   },
   fa: {
-    ariaLabel: 'اتصال مدارک شما و منابع رسمی بورسیه به بورس‌یار',
-    caption: 'مدارک‌تان را با شرایط رسمی مقایسه کنید',
+    ariaLabel: 'مدارک دانشجو و شرایط اعلام‌شدهٔ بورسیه که بورس‌یار آن‌ها را کنار هم می‌خواند',
+    caption: 'مدارک شما در کنار شرایط اعلام‌شده خوانده می‌شود',
     documents: 'مدارک شما',
-    sources: 'منابع رسمی',
-    pause: 'توقف حرکت',
-    play: 'پخش حرکت',
+    sources: 'منابع منتشرشده',
+    pause: 'توقف مسیر شواهد',
+    play: 'پخش مسیر شواهد',
+    flow: 'شواهد',
     labels: {
       transcript: 'ریزنمرات',
-      motivation: 'انگیزه‌نامه',
-      ielts: 'آزمون زبان',
-      bank: 'صورت‌حساب بانکی',
       degree: 'مدرک تحصیلی',
-      passport: 'گذرنامه',
+      language: 'گواهی زبان',
+      identity: 'سند هویت',
       cv: 'رزومه',
-      official: 'صفحهٔ رسمی',
-      recommendation: 'توصیه‌نامه',
-      university: 'دانشگاه',
-      scholarships: 'بورسیه‌ها',
-      profile: 'پروفایل',
+      translation: 'ترجمهٔ رسمی',
+      requirements: 'شرایط برنامه',
+      eligibility: 'قواعد واجدشرایطی',
+      deadline: 'مهلت درخواست',
+      funding: 'شرایط مالی',
+      policy: 'سیاست نهاد',
+      source: 'منبع رسمی',
     },
   },
   ps: {
-    ariaLabel: 'ستاسو اسناد او رسمي سرچینې بورس‌یار ته نښلي',
-    caption: 'خپل اسناد له رسمي شرطونو سره پرتله کړئ',
+    ariaLabel: 'د زده‌کوونکي اسناد او خپرې شوې بورس شرطونه چې بورس‌یار یوځای لولي',
+    caption: 'ستاسو اسناد د خپرې شوو شرطونو تر څنګ لوستل کیږي',
     documents: 'ستاسو اسناد',
-    sources: 'رسمي سرچینې',
-    pause: 'حرکت ودروئ',
-    play: 'حرکت پیل کړئ',
+    sources: 'خپرې شوې سرچینې',
+    pause: 'د شواهدو بهیر ودروئ',
+    play: 'د شواهدو بهیر پیل کړئ',
+    flow: 'شواهد',
     labels: {
       transcript: 'د نمرو لړلیک',
-      motivation: 'انګېزه‌لیک',
-      ielts: 'د ژبې ازموینه',
-      bank: 'بانکي حساب',
       degree: 'تحصیلي سند',
-      passport: 'پاسپورټ',
+      language: 'د ژبې سند',
+      identity: 'د هویت سند',
       cv: 'ژوندلیک',
-      official: 'رسمي پاڼه',
-      recommendation: 'سپارښت‌لیک',
-      university: 'پوهنتون',
-      scholarships: 'بورسونه',
-      profile: 'پروفایل',
+      translation: 'رسمي ژباړه',
+      requirements: 'د پروګرام شرطونه',
+      eligibility: 'د وړتوب قواعد',
+      deadline: 'د غوښتنلیک موده',
+      funding: 'د لګښت شرطونه',
+      policy: 'د ادارې تګلاره',
+      source: 'رسمي سرچینه',
     },
   },
 };
@@ -155,10 +182,9 @@ export function referenceHero(language) {
     const sideIdx = node.side === 'left' ? leftIndex++ : rightIndex++;
     const [ix, iy] = quadPoint(...DESKTOP_QUADS[node.side], DESKTOP_OFFSETS[sideIdx]);
     const label = t.labels[node.key] ?? node.key;
-    return `<g class="by-tile${node.mobile ? '' : ' by-tile-desktop'}" data-side="${node.side}" data-side-idx="${sideIdx}" data-mobile="${node.mobile ? '1' : '0'}" transform="translate(${ix.toFixed(1)},${iy.toFixed(1)})">
+    return `<g class="by-tile${node.mobile ? '' : ' by-tile-desktop'}${node.anchor ? ' is-anchor' : ''}" data-side="${node.side}" data-side-idx="${sideIdx}" data-offset="${DESKTOP_OFFSETS[sideIdx]}" data-mobile="${node.mobile ? '1' : '0'}" transform="translate(${ix.toFixed(1)},${iy.toFixed(1)})">
       <title>${label}</title>
-      <circle class="by-tile-circle" r="${DESKTOP.nodeR}" fill="#FFFFFF" stroke="#CFC6BC" stroke-width="1.35"/>
-      <g class="by-tile-glyph" transform="${DESKTOP.iconTransform}" fill="none" stroke="${node.color}" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${node.svg}</g>
+      <g class="by-tile-frame">${sheetArt(node)}</g>
     </g>`;
   }).join('');
 
@@ -169,20 +195,26 @@ export function referenceHero(language) {
         <title>${t.ariaLabel}</title>
         <defs>
           <radialGradient id="byHubGlow">
-            <stop offset="0%" stop-color="#1E3A5F" stop-opacity="0.11"/>
+            <stop offset="0%" stop-color="#1E3A5F" stop-opacity="0.09"/>
             <stop offset="100%" stop-color="#1E3A5F" stop-opacity="0"/>
           </radialGradient>
         </defs>
-        <path class="by-arc-track" d="${DESKTOP.track}" fill="none" stroke="#D8D0C8" stroke-width="1.5" opacity="0.9"/>
+        <path class="by-arc-track" d="${DESKTOP.track}" fill="none" stroke="#D8D0C8" stroke-width="1.1" opacity="0.9"/>
         <path class="by-arc-wing-left" d="${DESKTOP.leftWing}" fill="none" stroke="none"/>
         <path class="by-arc-wing-right" d="${DESKTOP.rightWing}" fill="none" stroke="none"/>
         <circle class="by-hub-glow" cx="${DESKTOP.cx}" cy="${DESKTOP.cy}" r="${DESKTOP.glowR}" fill="url(#byHubGlow)"/>
-        <circle class="by-hub-pulse by-hub-pulse-1" cx="${DESKTOP.cx}" cy="${DESKTOP.cy}" r="${DESKTOP.hubR}" fill="none" stroke="#1E3A5F" stroke-width="1.2"/>
-        <circle class="by-hub-pulse by-hub-pulse-2" cx="${DESKTOP.cx}" cy="${DESKTOP.cy}" r="${DESKTOP.hubR}" fill="none" stroke="#1E3A5F" stroke-width="1.2"/>
-        <circle class="by-hub-outer" cx="${DESKTOP.cx}" cy="${DESKTOP.cy}" r="${DESKTOP.hubR}" fill="#FEFDFB" stroke="#1A1A1A" stroke-width="1.5"/>
+        <circle class="by-hub-outer" cx="${DESKTOP.cx}" cy="${DESKTOP.cy}" r="${DESKTOP.hubR}" fill="#FEFDFB" stroke="#1A1A1A" stroke-width="1.3"/>
         <circle class="by-hub-inner" cx="${DESKTOP.cx}" cy="${DESKTOP.cy}" r="${DESKTOP.innerR}" fill="none" stroke="#D8D0C8" stroke-width="1"/>
+        <g class="by-hub-ticks" aria-hidden="true">
+          <path d="M${DESKTOP.cx} ${DESKTOP.cy - DESKTOP.hubR} v-5"/>
+          <path d="M${DESKTOP.cx} ${DESKTOP.cy + DESKTOP.hubR} v5"/>
+          <path d="M${DESKTOP.cx - DESKTOP.hubR} ${DESKTOP.cy} h-6"/>
+          <path d="M${DESKTOP.cx + DESKTOP.hubR} ${DESKTOP.cy} h6"/>
+        </g>
         <text class="by-hub-en" x="${DESKTOP.cx}" y="${DESKTOP.enY}" text-anchor="middle" font-size="${DESKTOP.enSize}" font-weight="700" fill="#1A1A1A">BursYar</text>
         ${nodesMarkup}
+        <circle class="by-flow-dot by-flow-dot-left" cx="28" cy="346" r="3.4" fill="#1E3A5F"/>
+        <circle class="by-flow-dot by-flow-dot-right" cx="1092" cy="346" r="3.4" fill="#1E3A5F"/>
       </svg>
       <span class="by-hub-fa" lang="fa" dir="rtl" aria-hidden="true">بورس‌یار</span>
       </div>
@@ -210,11 +242,13 @@ export function mountReferenceHero(root, language, paused, onPauseChange) {
   const leftPath = section.querySelector('.by-arc-wing-left');
   const rightPath = section.querySelector('.by-arc-wing-right');
   const glow = section.querySelector('.by-hub-glow');
-  const pulses = [...section.querySelectorAll('.by-hub-pulse')];
   const outer = section.querySelector('.by-hub-outer');
   const inner = section.querySelector('.by-hub-inner');
+  const ticks = section.querySelector('.by-hub-ticks');
   const enText = section.querySelector('.by-hub-en');
   const tileNodes = [...section.querySelectorAll('.by-tile')];
+  const leftDot = section.querySelector('.by-flow-dot-left');
+  const rightDot = section.querySelector('.by-flow-dot-right');
   const button = section.querySelector('.by-motion');
   const buttonLabel = button.querySelector('.by-motion-label');
 
@@ -240,12 +274,6 @@ export function mountReferenceHero(root, language, paused, onPauseChange) {
     glow.setAttribute('cx', cfg.cx);
     glow.setAttribute('cy', cfg.cy);
     glow.setAttribute('r', cfg.glowR);
-    for (const pulse of pulses) {
-      pulse.setAttribute('cx', cfg.cx);
-      pulse.setAttribute('cy', cfg.cy);
-      pulse.setAttribute('r', cfg.hubR);
-      pulse.style.transformOrigin = `${cfg.cx}px ${cfg.cy}px`;
-    }
     outer.setAttribute('cx', cfg.cx);
     outer.setAttribute('cy', cfg.cy);
     outer.setAttribute('r', cfg.hubR);
@@ -255,23 +283,41 @@ export function mountReferenceHero(root, language, paused, onPauseChange) {
     enText.setAttribute('x', cfg.cx);
     enText.setAttribute('y', cfg.enY);
     enText.setAttribute('font-size', cfg.enSize);
+    if (ticks) {
+      ticks.innerHTML = [
+        `M${cfg.cx} ${cfg.cy - cfg.hubR} v-5`,
+        `M${cfg.cx} ${cfg.cy + cfg.hubR} v5`,
+        `M${cfg.cx - cfg.hubR} ${cfg.cy} h-6`,
+        `M${cfg.cx + cfg.hubR} ${cfg.cy} h6`,
+      ].map((d) => `<path d="${d}"/>`).join('');
+    }
 
+    // The sheets read a little larger than their nominal radius so the ruled
+    // paper and evidence marks stay visible at a 1440-wide canopy.
+    const scale = (cfg.nodeR / DESKTOP.nodeR) * (isMobile ? 1.06 : 1.18);
     for (const node of tileNodes) {
-      node.querySelector('.by-tile-circle').setAttribute('r', cfg.nodeR);
-      node.querySelector('.by-tile-glyph').setAttribute('transform', cfg.iconTransform);
+      const frameEl = node.querySelector('.by-tile-frame');
+      if (frameEl) frameEl.setAttribute('transform', `scale(${scale.toFixed(3)})`);
     }
     leftLen = typeof leftPath.getTotalLength === 'function' ? leftPath.getTotalLength() : 0;
     rightLen = typeof rightPath.getTotalLength === 'function' ? rightPath.getTotalLength() : 0;
+    placeTiles();
   }
 
-  function edgeOpacity(progress) {
-    if (progress < 0.08) return progress / 0.08;
-    if (progress > 0.9) return (1 - progress) / 0.1;
-    return 1;
-  }
-
-  function draw(animateProgress) {
+  function pointOn(side, progress) {
+    const pathEl = side === 'left' ? leftPath : rightPath;
+    const pathLen = side === 'left' ? leftLen : rightLen;
+    if (pathLen > 0 && typeof pathEl.getPointAtLength === 'function') {
+      const pt = pathEl.getPointAtLength(progress * pathLen);
+      return [pt.x, pt.y];
+    }
     const quads = isMobile ? MOBILE_QUADS : DESKTOP_QUADS;
+    return quadPoint(...quads[side], progress);
+  }
+
+  function placeTiles() {
+    const quads = isMobile ? MOBILE_QUADS : DESKTOP_QUADS;
+    const offsets = isMobile ? MOBILE_OFFSETS : DESKTOP_OFFSETS;
     let mobileLeftIdx = 0;
     let mobileRightIdx = 0;
 
@@ -283,29 +329,50 @@ export function mountReferenceHero(root, language, paused, onPauseChange) {
         continue;
       }
       node.style.display = '';
-
       const idx = isMobile
         ? (side === 'left' ? mobileLeftIdx++ : mobileRightIdx++)
         : Number(node.dataset.sideIdx);
-      const offsets = isMobile ? MOBILE_OFFSETS : DESKTOP_OFFSETS;
-      const baseOffset = offsets[idx % offsets.length];
-      const progress = animateProgress
-        ? (baseOffset + elapsed / 11000) % 1
-        : baseOffset;
-
-      let x, y;
-      const pathEl = side === 'left' ? leftPath : rightPath;
-      const pathLen = side === 'left' ? leftLen : rightLen;
-      if (pathLen > 0 && typeof pathEl.getPointAtLength === 'function') {
-        const pt = pathEl.getPointAtLength(progress * pathLen);
-        x = pt.x;
-        y = pt.y;
-      } else {
-        [x, y] = quadPoint(...quads[side], progress);
-      }
-
+      const offset = offsets[idx % offsets.length];
+      node.dataset.offset = offset;
+      const [x, y] = pointOn(side, offset);
       node.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`);
-      node.setAttribute('opacity', animateProgress ? edgeOpacity(progress).toFixed(2) : '1');
+      node.removeAttribute('opacity');
+    }
+    if (quads) {
+      const [lx, ly] = pointOn('left', 0.02);
+      const [rx, ry] = pointOn('right', 0.02);
+      leftDot?.setAttribute('cx', lx.toFixed(1));
+      leftDot?.setAttribute('cy', ly.toFixed(1));
+      rightDot?.setAttribute('cx', rx.toFixed(1));
+      rightDot?.setAttribute('cy', ry.toFixed(1));
+    }
+  }
+
+  function markReading(progress) {
+    for (const node of tileNodes) {
+      if (node.style.display === 'none') {
+        node.classList.remove('is-reading');
+        continue;
+      }
+      const offset = Number(node.dataset.offset);
+      const near = Math.abs(offset - progress) < 0.055;
+      node.classList.toggle('is-reading', near);
+    }
+  }
+
+  function draw(animateProgress) {
+    const leftProgress = animateProgress ? (elapsed / 14000) % 1 : 0.32;
+    const rightProgress = animateProgress ? (0.5 + elapsed / 14000) % 1 : 0.32;
+    const [lx, ly] = pointOn('left', leftProgress);
+    const [rx, ry] = pointOn('right', rightProgress);
+    leftDot?.setAttribute('cx', lx.toFixed(1));
+    leftDot?.setAttribute('cy', ly.toFixed(1));
+    rightDot?.setAttribute('cx', rx.toFixed(1));
+    rightDot?.setAttribute('cy', ry.toFixed(1));
+    if (animateProgress) {
+      markReading(leftProgress);
+    } else {
+      for (const node of tileNodes) node.classList.remove('is-reading');
     }
   }
 
