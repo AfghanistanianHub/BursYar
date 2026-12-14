@@ -171,7 +171,6 @@ export function mountResearchExplorer(root,language='en',prepareAnalysis) {
   if(focusId){const input=root.querySelector('#'+focusId);input?.focus({preventScroll:true});if(selection!==null&&typeof input?.setSelectionRange==='function')input.setSelectionRange(selection,selection);}
  }
  repaint=()=>{if(root.isConnected&&saved!==null)render();};
- repaint=()=>{if(root.isConnected&&saved!==null)render();};
  render();
  function refreshSavedScope(){
   syncSavedScope();
