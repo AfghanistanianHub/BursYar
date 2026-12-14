@@ -7,7 +7,6 @@ import {recoveryCopy} from '../src/recovery-copy.js';
 import {actionText} from '../src/gap-actions.js';
 import {assessmentActionText,barrierLabels} from '../src/pathfinder.js';
 import {researchCopy} from '../src/research-copy.js';
-import {sampleScholarships,filterScholarships,localizedCountry,localizedLevel,countryLabels,levelLabels} from '../src/catalog.js';
 import {shellSource} from './helpers/shell-source.js';
 
 const ARABIC = /[\u0600-\u06ff]/;
@@ -49,44 +48,12 @@ test('fa/ps UI copy is present and uses Arabic script', () => {
   assertLocalizedStrings('barrierLabels', barrierLabels);
 });
 
-test('demo explorer labels cover every sample country and level', () => {
-  for (const entry of [...Object.values(countryLabels), ...Object.values(levelLabels)]) {
-    assert.deepEqual(Object.keys(entry).sort(), ['en', 'fa', 'ps']);
-    assert.match(entry.fa, ARABIC);
-    assert.match(entry.ps, ARABIC);
-  }
-  for (const row of sampleScholarships) {
-    assert.ok(countryLabels[row.country], row.country);
-    assert.ok(levelLabels[row.level], row.level);
-    assert.equal(localizedCountry(row.country, 'en'), row.country);
-    assert.equal(localizedLevel(row.level, 'en'), row.level);
-  }
-  assert.equal(localizedCountry('Atlantis', 'fa'), 'Atlantis');
-  assert.equal(localizedLevel('Certificate', 'ps'), 'Certificate');
-});
-
-test('demo search matches English and localized country/level names', () => {
-  assert.equal(filterScholarships(sampleScholarships, {q: 'canada'}).length, 1);
-  assert.equal(filterScholarships(sampleScholarships, {q: 'کانادا'}).length, 1);
-  assert.equal(filterScholarships(sampleScholarships, {q: 'کاناډا'}).length, 1);
-  assert.equal(filterScholarships(sampleScholarships, {q: 'جرمني'}).length, 1);
-  assert.equal(filterScholarships(sampleScholarships, {q: 'ماستری'}).length, 1);
-  assert.equal(filterScholarships(sampleScholarships, {q: 'nonexistent'}).length, 0);
-  assert.equal(filterScholarships(sampleScholarships, {country: 'Germany'}).length, 1);
-  assert.equal(filterScholarships(sampleScholarships, {level: 'PhD'}).length, 1);
-});
-
-test('main shell wires localized copy, counts and accessible close', () => {
+test('main shell wires localized copy and page metadata', () => {
   const main = shellSource();
-  assert.match(main, /localizedCountry\(/);
-  assert.match(main, /localizedLevel\(/);
   assert.match(main, /welcome\.understandNote/);
   assert.match(main, /const welcome=\{/);
-  assert.match(main, /aria-label="\$\{esc\(t\.close\)\}"/);
   assert.match(main, /new Intl\.NumberFormat\(state\.language\)/);
-  assert.match(main, /noResults/);
   assert.match(main, /class="empty-note"/);
-  assert.match(main, /class="count" role="status"/);
   assert.match(main, /document\.title=/);
   assert.match(main, /meta\[name="description"\]/);
 });

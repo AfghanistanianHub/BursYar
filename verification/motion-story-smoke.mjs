@@ -132,38 +132,7 @@ try {
         const resources=page.locator('details.resources');
         await page.locator('.editorial-browse-all').click();
         if(!(await resources.evaluate(node=>node.open)))await resources.locator('summary').first().click();
-        const detailButton=page.locator('#sample-results .detail-button').first();
-        await detailButton.waitFor();
-        await detailButton.click();
-        const panel=page.locator('#detail .detail');
-        await panel.waitFor();
-        assert(await panel.evaluate(node=>node===document.activeElement),'Detail panel must receive focus immediately');
-        if(reducedMotion==='no-preference'){
-          await page.waitForFunction(()=>window.__motionObserved.includes('detail')||document.querySelector('#detail .detail')?.getAnimations().length>0);
-          assert(await page.evaluate(()=>window.__motionObserved.includes('by-detail-morph')),`Morph outline must execute at ${width}px`);
-        }else{
-          assert.equal(await page.evaluate(()=>window.__motionObserved.length),0,'Reduced motion must not animate optional targets');
-          assert.equal(await page.evaluate(()=>window.__motionObserved.includes('by-detail-morph')),false,'Reduced motion must not morph');
-        }
-        await page.waitForTimeout(550);
-        assert.equal(await page.locator('.by-detail-morph').count(),0,'Morph outline must be removed after completion');
-        assert(await panel.evaluate(node=>!node.style.opacity&&!node.style.transform),'Detail transition must restore styles');
-        assert.equal(await detailButton.getAttribute('aria-expanded'),'true');
-        await panel.press('Escape');
-        assert.equal(await panel.count(),0);
-        await page.waitForFunction(()=>!document.querySelector('.by-detail-morph'));
-        assert.equal(await detailButton.getAttribute('aria-expanded'),'false');
-        assert(await detailButton.evaluate(node=>node===document.activeElement),'Escape must restore focus');
-        await detailButton.click();
-        await panel.waitFor();
-        await panel.locator('#close-detail').click();
-        assert.equal(await panel.count(),0);
-        assert(await detailButton.evaluate(node=>node===document.activeElement),'Close must restore focus');
-        await detailButton.click();
-        await panel.waitFor();
         await page.emulateMedia({reducedMotion:'reduce'});
-        await page.waitForFunction(()=>!document.querySelector('.by-detail-morph'));
-        await panel.press('Escape');
         await page.waitForFunction(()=>[...document.querySelectorAll('.by-story-outcome, .editorial-opportunity, .bx-walk-steps > li, .pathfinder-index')].every(node=>node.style.opacity===''&&node.style.transform===''),undefined,{timeout:3000});
         const demo=page.locator('#guided-demo');
         if(!(await demo.evaluate(node=>node.open)))await demo.locator('summary').click();

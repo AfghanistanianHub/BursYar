@@ -903,7 +903,6 @@ html:is([lang=fa],[lang=ps]) .site :is(.assistant h2,.aw-head h2,#workspace-over
 
 /* Give the open research library the full workspace track. */
 .site #tools .resources .scholarship::before { content: none; }
-.site #tools .resources > #explore { margin-block-start: var(--s5); border-block-start: 1px solid var(--line); }
 @media screen and (min-width: 1080px) {
  #research-explorer .listing { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

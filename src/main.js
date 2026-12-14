@@ -24,13 +24,12 @@ import './student-dashboard.css';
 import './design-system.css';
 import {homeShell} from './home-shell.js';
 import {mountHeroInstrument} from './hero-instrument.js';
-import {sampleScholarships,filterScholarships,localizedCountry,localizedLevel} from './catalog.js';
 import {journeyCopy} from './journey-copy.js';
 import {translations} from './i18n.js';
 import {researchScholarships,researchLabel,researchSourceUrl} from './research-catalog.js';
 const app=document.querySelector('#app');
 function readLanguagePreference(){try{return localStorage.getItem('bursyar-language')||'en';}catch{return 'en';}}
-const state={language:readLanguagePreference(),q:'',country:'all',level:'all'};
+const state={language:readLanguagePreference()};
 if(!translations[state.language])state.language='en';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let analyzerInput={};
@@ -186,7 +185,7 @@ function bindStoryMotion(site){
    if(!cancelled&&site.isConnected&&!reduced.matches)dispose=mountMotionStory(site,()=>false);
   }).catch(error=>recordClientError('story_motion',error));
  });
- for(const scene of site.querySelectorAll('.bx-hero,.pathfinder-timeline,#sample-results'))observer.observe(scene);
+ for(const scene of site.querySelectorAll('.bx-hero,.pathfinder-timeline'))observer.observe(scene);
  return ()=>{cancelled=true;observer.disconnect();dispose?.();};
 }
 
@@ -315,43 +314,6 @@ document.querySelector('#language').addEventListener('change',e=>{
  renderAccountControls();
  window.scrollTo({top:y,behavior:'instant'});
  document.querySelector('#student-dashboard:not([hidden]) #dashboard-language, .site:not([hidden]) #language')?.focus({preventScroll:true});
-});
-const sampleResults=document.querySelector('#sample-results');
-function updateSampleResults(){
- const items=filterScholarships(sampleScholarships,state);
- sampleResults.querySelector('.count').textContent=`${t.results}: ${fmt.format(items.length)}`;
- sampleResults.querySelector('#sample-listing').innerHTML=`${items.length?'':`<p class="empty-note">${esc(t.noResults)}</p>`}<div class="listing">${items.map(x=>`<article class="scholarship"><p class="small-caps">${esc(localizedCountry(x.country,state.language))} · ${esc(localizedLevel(x.level,state.language))}</p><h3>${esc(t.demoTitle)} — ${esc(localizedCountry(x.country,state.language))}</h3><p class="muted">${esc(t.sourceMissing)}</p><div class="card-bottom"><span class="pill">${esc(t.unverified)}</span><button class="detail-button" aria-expanded="false" aria-controls="detail" data-id="${esc(x.id)}">${esc(t.details)} <span aria-hidden="true">↗</span></button></div></article>`).join('')}</div>`;
-}
-updateSampleResults();
-const sampleDetail=document.querySelector('#detail');
-document.querySelector('#search').addEventListener('input',e=>{
- state.q=e.target.value;
- sampleDetail.replaceChildren();
- updateSampleResults();
-});
-for(const id of ['country','level'])document.querySelector('#'+id).addEventListener('change',e=>{
- state[id]=e.target.value;
- sampleDetail.replaceChildren();
- updateSampleResults();
-});
-sampleResults.addEventListener('click',event=>{
- const button=event.target.closest('.detail-button');
- if(!button)return;
- const selected=sampleScholarships.find(x=>x.id===button.dataset.id);
- if(!selected)return;
- sampleDetail.innerHTML=`<section class="detail" tabindex="-1"><h3>${esc(t.demoTitle)} · ${esc(localizedCountry(selected.country,state.language))}</h3><p>${esc(t.demo)}</p><p>${esc(t.deadline)}: ${esc(t.none)}</p><p>${esc(t.sourceMissing)}</p><button id="close-detail" type="button" aria-label="${esc(t.close)}">×</button></section>`;
- sampleResults.querySelector('[aria-expanded=true]')?.setAttribute('aria-expanded','false');
- button.setAttribute('aria-expanded','true');
- const close=()=>{
-  sampleDetail.replaceChildren();
-  button.setAttribute('aria-expanded','false');
-  button.focus();
- };
- sampleDetail.querySelector('#close-detail').addEventListener('click',close);
- sampleDetail.firstElementChild.addEventListener('keydown',event=>{
-  if(event.key==='Escape')close();
- });
- sampleDetail.firstElementChild.focus();
 });
 document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>{const panel=document.querySelector(el.dataset.open);if(panel)panel.open=true;if(el.dataset.open==='#eligibility-example')void ensureMount('eligibility').then(()=>{document.querySelector('#eligibility-example')?.setAttribute('open','');});}));
 cleanupHeroInstrument=mountHeroInstrument(document.querySelector('#getting-started'),state.language);

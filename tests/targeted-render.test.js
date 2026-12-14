@@ -6,10 +6,6 @@ const main=read('src/main.js');
 const sliceAfter=(needle,length=500)=>{const i=main.indexOf(needle);assert.ok(i>=0,`missing ${needle}`);return main.slice(i,i+length);};
 
 test('keystrokes update only their own panel, never the app shell (BY-14)',()=>{
- // The listing filter handler may update the list; it must not re-run the app render.
- const search=sliceAfter("document.querySelector('#search').addEventListener('input'");
- assert.match(search,/updateSampleResults\(\)/);
- assert.doesNotMatch(search,/render\(\)/);
  // The shell render is only reachable from the boot path and the language switch.
  const calls=[...main.matchAll(/(?<!function )(?<![.\w])render\(\)/g)].map(match=>match.index);
  assert.equal(calls.length,2,`unexpected render() call sites: ${calls.length}`);
