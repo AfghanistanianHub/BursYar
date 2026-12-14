@@ -178,6 +178,11 @@ blockquote{margin:10px 0; padding:8px 12px; background:#fff; border:1px solid va
 .consent-field{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:10px; align-items:start;
  font-weight:600; line-height:var(--lh-body)}
 .consent-field>input{margin-block-start:.22em}
+/* Student consent for the optional Groq reading (src/ai-consent.js). */
+.ai-consent{display:grid;gap:10px;margin-block-end:16px;padding:14px 16px;border:1px solid currentColor;border-radius:8px;border-color:color-mix(in srgb,currentColor 18%,transparent)}
+.ai-consent h3,.ai-consent p{margin:0}
+.ai-consent label:not(.consent-field){display:grid;gap:4px}
+.ai-consent button{justify-self:start}
 .form-actions{display:grid; gap:10px; justify-items:start; margin:0}
 .form-actions>button,.secondary-actions>button{margin-block:0}
 .form-status{color:var(--muted); margin:0; overflow-wrap:anywhere}

@@ -1,0 +1,75 @@
+import {apiCredentials} from './api-credentials.js';
+import {getInferenceToken} from './auth.js';
+
+// The student's own choice to send pasted scholarship text to Groq. The
+// server only offers it when the owner enabled self-declared consent for an
+// enabled Groq entry; otherwise the panel stays hidden.
+// fa/ps strings are UNREVIEWED pending fluent human review (see docs/TRANSLATION-REVIEW.json).
+export const aiConsentCopy={
+ en:{title:'Optional AI reading with Groq',note:'For an AI reading of a scholarship page, the text you paste is sent to Groq, a US company. Groq says it does not keep this text by default. Do not paste personal details. You can withdraw at any time.',adult:'I am 18 or older.',country:'Country I am in now',other:'Another country',agree:'I agree that the scholarship text I paste for analysis is sent to Groq.',give:'Give consent',withdraw:'Withdraw consent',given:'You gave consent on {date} ({country}).',withdrawn:'Consent withdrawn. Nothing more will be sent to Groq.',required:'Tick both boxes and choose your country.',region:'AI reading is not offered in this country yet. You can still use the assessment without AI.',error:'Could not save your choice. Nothing was changed.',saved:'Consent saved. You can now ask for an AI reading.',busy:'Saving…'},
+ fa:{title:'خوانش اختیاری با هوش مصنوعی Groq',note:'برای خوانش هوش مصنوعی از صفحهٔ بورسیه، متنی که می‌چسپانید به Groq، یک شرکت امریکایی، فرستاده می‌شود. Groq می‌گوید این متن را به‌طور پیش‌فرض نگه نمی‌دارد. اطلاعات شخصی خود را نچسپانید. هر وقت بخواهید می‌توانید رضایت خود را پس بگیرید.',adult:'۱۸ سال یا بیشتر دارم.',country:'کشوری که اکنون در آن هستم',other:'کشوری دیگر',agree:'موافقم متن بورسیه‌ای که برای بررسی می‌چسپانم به Groq فرستاده شود.',give:'دادن رضایت',withdraw:'پس گرفتن رضایت',given:'شما در {date} رضایت دادید ({country}).',withdrawn:'رضایت پس گرفته شد. دیگر چیزی به Groq فرستاده نمی‌شود.',required:'هر دو کادر را علامت بزنید و کشور خود را انتخاب کنید.',region:'خوانش هوش مصنوعی هنوز در این کشور ارائه نمی‌شود. ارزیابی بدون هوش مصنوعی همچنان در دسترس است.',error:'انتخاب شما ذخیره نشد. چیزی تغییر نکرد.',saved:'رضایت ذخیره شد. اکنون می‌توانید خوانش هوش مصنوعی بخواهید.',busy:'در حال ذخیره…'},
+ ps:{title:'د Groq مصنوعي ځیرکتیا اختیاري لوستنه',note:'د بورس د پاڼې د مصنوعي ځیرکتیا لوستنې لپاره، هغه متن چې تاسو یې ورکوئ Groq ته لېږل کېږي، چې یو امریکايي شرکت دی. Groq وايي چې دا متن په عادي ډول نه ساتي. شخصي معلومات مه ورکوئ. هر وخت کولای شئ خپل رضایت بېرته واخلئ.',adult:'زه ۱۸ کلن یا تر دې زیات یم.',country:'هغه هېواد چې اوس پکې یم',other:'بل هېواد',agree:'زه منم چې کوم د بورس متن د څېړنې لپاره ورکوم Groq ته ولېږل شي.',give:'رضایت ورکول',withdraw:'رضایت بېرته اخیستل',given:'تاسو په {date} رضایت ورکړ ({country}).',withdrawn:'رضایت بېرته واخیستل شو. نور څه Groq ته نه لېږل کېږي.',required:'دواړه چوکاټونه په نښه کړئ او خپل هېواد وټاکئ.',region:'د مصنوعي ځیرکتیا لوستنه لا په دې هېواد کې نشته. له مصنوعي ځیرکتیا پرته ارزونه لا هم شته.',error:'ستاسو انتخاب ونه ساتل شو. هېڅ شی بدل نه شو.',saved:'رضایت وساتل شو. اوس کولای شئ د مصنوعي ځیرکتیا لوستنه وغواړئ.',busy:'ساتل کېږي…'}
+};
+
+function countryName(code,language){
+ try{return new Intl.DisplayNames([language],{type:'region'}).of(code)??code;}catch{return code;}
+}
+function formatDate(iso,language){
+ try{return new Intl.DateTimeFormat(language,{dateStyle:'medium'}).format(new Date(iso));}catch{return iso.slice(0,10);}
+}
+
+// Returns the panel element (hidden until the server offers consent).
+export function mountAiConsent(before,language,{fetchImpl=(...args)=>fetch(...args),getToken=getInferenceToken,doc=globalThis.document}={}){
+ const t=aiConsentCopy[language]??aiConsentCopy.en;
+ const make=(tag,parent,text)=>{const node=doc.createElement(tag);if(text!==undefined)node.textContent=text;parent?.append(node);return node;};
+ const section=make('section');section.className='ai-consent';section.hidden=true;section.setAttribute('aria-labelledby','ai-consent-title');
+ const title=make('h3',section,t.title);title.id='ai-consent-title';
+ make('p',section,t.note);
+ const body=make('div',section);
+ const status=make('p',section);status.className='ai-consent-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ before?.before?.(section);
+ let offer=null,busy=false,alive=true;
+ const request=async(method,payload)=>{
+  const token=await getToken();
+  const response=await fetchImpl('/api/ai-consent',{method,credentials:apiCredentials(),headers:{authorization:`Bearer ${token}`,...(payload?{'content-type':'application/json'}:{})},...(payload?{body:JSON.stringify(payload)}:{}),signal:AbortSignal.timeout(20000)});
+  const data=await response.json().catch(()=>null);
+  if(!response.ok)throw Object.assign(Error('AI consent request failed'),{status:response.status,code:data?.code});
+  return data;
+ };
+ const run=async(method,payload,success)=>{
+  if(busy)return;busy=true;status.textContent=t.busy;section.setAttribute('aria-busy','true');
+  try{offer=await request(method,payload);if(!alive)return;render();status.textContent=success;}
+  catch(error){if(alive)status.textContent=error.code==='region'?t.region:t.error;}
+  finally{busy=false;section.removeAttribute('aria-busy');}
+ };
+ function render(){
+  body.replaceChildren();
+  if(!offer?.available){section.hidden=true;return;}
+  section.hidden=false;
+  if(offer.consent){
+   make('p',body,t.given.replace('{date}',formatDate(offer.consent.givenAt,language)).replace('{country}',countryName(offer.consent.country,language)));
+   const withdraw=make('button',body,t.withdraw);withdraw.type='button';withdraw.className='secondary';
+   withdraw.addEventListener('click',()=>run('DELETE',null,t.withdrawn));
+   return;
+  }
+  const adultLabel=make('label',body);adultLabel.className='consent-field';
+  const adult=make('input',adultLabel);adult.type='checkbox';adult.name='ai-consent-adult';make('span',adultLabel,t.adult);
+  const countryLabel=make('label',body,t.country);
+  const select=make('select',countryLabel);select.name='ai-consent-country';
+  make('option',select,'').value='';
+  for(const code of offer.regions){const option=make('option',select,countryName(code,language));option.value=code;}
+  const other=make('option',select,t.other);other.value='other';
+  const agreeLabel=make('label',body);agreeLabel.className='consent-field';
+  const agree=make('input',agreeLabel);agree.type='checkbox';agree.name='ai-consent-agree';make('span',agreeLabel,t.agree);
+  const give=make('button',body,t.give);give.type='button';
+  select.addEventListener('change',()=>{status.textContent=select.value==='other'?t.region:'';});
+  give.addEventListener('click',()=>{
+   if(select.value==='other'){status.textContent=t.region;return;}
+   if(!adult.checked||!agree.checked||!select.value){status.textContent=t.required;return;}
+   run('PUT',{provider:offer.provider,version:offer.version,adult:true,consent:true,country:select.value},t.saved);
+  });
+ }
+ // Signed-out visitors and servers without the offer see nothing here.
+ const ready=request('GET').then(data=>{if(alive){offer=data;render();}}).catch(()=>{});
+ return {section,ready,cleanup(){alive=false;section.remove();}};
+}

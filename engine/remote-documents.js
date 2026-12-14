@@ -37,6 +37,9 @@ export class RemoteDocumentStore {
  export(uid,options){return this.run(uid,'export',[options]);}
  personalDetails(uid){return this.run(uid,'personalDetails',[]);}
  updatePersonalDetails(uid,input){return this.run(uid,'updatePersonalDetails',[input],true);}
+ aiConsent(uid){return this.run(uid,'aiConsent',[]);}
+ setAiConsent(uid,record){return this.run(uid,'setAiConsent',[record],true);}
+ withdrawAiConsent(uid){return this.run(uid,'withdrawAiConsent',[],true);}
  listPlans(uid){return this.run(uid,'listPlans',[]);}
  exportPlans(uid){return this.run(uid,'exportPlans',[]);}
  putPlan(uid,id,input){return this.run(uid,'putPlan',[id,input],true);}

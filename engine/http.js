@@ -7,6 +7,7 @@ import {auditScholarshipEvidence} from './source-provenance.js';
 import {metaReservationUnits} from './meta-request.js';
 import {MAX_META_TIMEOUT_MS,safeProviderDiagnostics} from './provider-config.js';
 import {DocumentError} from './documents.js';
+import {AiConsentError,buildAiConsent,describeAiConsent} from './ai-consent.js';
 import {VerificationError} from './verification.js';
 import {createServer} from 'node:http';
 import {randomUUID} from 'node:crypto';
@@ -22,7 +23,7 @@ async function readInput(req,validate=validateEvidenceRequest,maxBody=MAX_BODY){
  for await(const chunk of req){size+=chunk.length;if(size>maxBody)throw Object.assign(Error(),{status:413});chunks.push(chunk);}
  try{return validate(JSON.parse(Buffer.concat(chunks).toString('utf8')));}catch{throw Object.assign(Error(),{status:400});}
 }
-export function createInferenceServer({verify,projectId,quota,infer,origin,maxConcurrent=2,canInfer=()=>true,providers=null,catalog=null,loadFamilyGrant=null,policyContextForRequest=async()=>{throw Error('Provider policy unavailable');},documents=null,verifications=null,sources=createSourceFetcher(),capabilities=null,privacyGuard=createPresidioGuard(),diagnose=record=>console.error(JSON.stringify(record))}){
+export function createInferenceServer({verify,projectId,quota,infer,origin,maxConcurrent=2,canInfer=()=>true,providers=null,catalog=null,loadFamilyGrant=null,policyContextForRequest=async()=>{throw Error('Provider policy unavailable');},aiConsentPolicy=null,documents=null,verifications=null,sources=createSourceFetcher(),capabilities=null,privacyGuard=createPresidioGuard(),diagnose=record=>console.error(JSON.stringify(record))}){
  if(!verify || !projectId || !quota || (!infer&&!providers) || !origin || !Number.isSafeInteger(maxConcurrent) || maxConcurrent<1)throw Error('Missing gateway configuration');
  // Per-class capacity (BY-11): documents, verification, sources and local
  // evaluation must not compete with each other or with model analysis. A short
@@ -53,10 +54,13 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
   const verificationProviderRoute=route==='/api/verifications/providers';
   const verificationRoute=/^\/api\/verifications(?:\/[a-f0-9-]{36})?$/.test(route??'');
   const accountRoute=route==='/api/me';
+  // A student's own consent for the one self-declared AI provider (Groq).
+  // Personal account state: never reachable through a family route.
+  const aiConsentRoute=route==='/api/ai-consent';
   // Application plans are personal account state; unlike documents they have no
   // guardian-scoped route, so a family request can never read or write them.
   const planRoute=/^\/api\/plans(?:\/([a-zA-Z0-9_-]{1,80}))?$/.exec(route??'');
-  if(!(req.method==='POST'&&req.url==='/api/analyze')&&!documentRoute&&!sourceRoute&&!localRoute&&!family&&!verificationRoute&&!verificationProviderRoute&&!accountRoute&&!planRoute)return send(res,404,{error:'Not found'});
+  if(!(req.method==='POST'&&req.url==='/api/analyze')&&!documentRoute&&!sourceRoute&&!localRoute&&!family&&!verificationRoute&&!verificationProviderRoute&&!accountRoute&&!planRoute&&!aiConsentRoute)return send(res,404,{error:'Not found'});
   if(req.headers.origin && req.headers.origin!==origin)return send(res,403,{error:'Origin denied'});
   if(accountRoute){
    // Capability probe. It reports enrolment so the client can explain the
@@ -68,7 +72,7 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
    }catch{return send(res,401,{error:'Sign in required',code:'unauthorized'});}
   }
   // No CORS headers; proxy same-origin /api to this service. No cookie authentication.
-  const routeClass=localRoute?'local':documentRoute?'documents':planRoute?'plans':verificationRoute||verificationProviderRoute?'verifications':sourceRoute?'sources':'analysis';
+  const routeClass=localRoute?'local':documentRoute||aiConsentRoute?'documents':planRoute?'plans':verificationRoute||verificationProviderRoute?'verifications':sourceRoute?'sources':'analysis';
   if(!(await acquire(routeClass)))return send(res,429,{error:'Busy; retry later'},{'retry-after':'2'});
   const pending=new AbortController();
   const disconnected=()=>{if(!res.writableEnded)pending.abort();};
@@ -84,7 +88,22 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
     // A majority handoff durably revokes the old guardian-scoped data route.
     if(await documents?.isTransferred(storageOwner))return send(res,403,{error:'Family request unavailable'});
    }
-   if(family&&planRoute)return send(res,403,{error:'Family request unavailable'});
+   if(family&&(planRoute||aiConsentRoute))return send(res,403,{error:'Family request unavailable'});
+   if(aiConsentRoute){
+    try{
+     if(req.method==='GET')return send(res,200,describeAiConsent(aiConsentPolicy,aiConsentPolicy&&documents?await documents.aiConsent(uid):null));
+     if(!aiConsentPolicy||!documents)return send(res,503,{error:'AI consent unavailable',code:'unavailable'});
+     if(req.method==='PUT'){
+      const record=buildAiConsent(await readInput(req,x=>x),aiConsentPolicy);
+      return send(res,200,describeAiConsent(aiConsentPolicy,await documents.setAiConsent(uid,record)));
+     }
+     if(req.method==='DELETE'){await documents.withdrawAiConsent(uid);return send(res,200,describeAiConsent(aiConsentPolicy,null));}
+     return send(res,405,{error:'Method unavailable'});
+    }catch(error){
+     const status=error instanceof AiConsentError||error instanceof DocumentError?error.status:[400,413,415].includes(error.status)?error.status:503;
+     return send(res,status,{error:'AI consent unavailable',code:error instanceof AiConsentError?error.code:status===503?'unavailable':'invalid'});
+    }
+   }
    if(planRoute){
     if(!documents)return send(res,503,{error:'Application plan storage unavailable'});
     try{

@@ -5,6 +5,7 @@ import {journeyCopy} from './journey-copy.js';
 import {mountSourcePreview} from './source-preview.js';
 import {CLIENT_ANALYSIS_TIMEOUT_MS} from '../engine/provider-config.js';
 import {getInferenceToken} from './auth.js';
+import {mountAiConsent} from './ai-consent.js';
 import {findBarriers,barrierText,barrierLabels} from './pathfinder.js';
 if(!globalThis.__bursyarAccountDismiss){globalThis.__bursyarAccountDismiss=true;
  // The site header and the dashboard each render a details.account; dismiss
@@ -43,7 +44,9 @@ export function mountAnalyzer(form,language,esc,initial={}){
  const approved=mountSourcePreview(form,url,textarea,submit,language,initial);
  // The source preview keeps a document-level identity listener; release it
  // when the shell replaces this form on the next render.
- form.__cleanup=()=>form.__sourceCleanup?.();
+ // Groq consent sits just above the analyzer; the server decides whether it is offered.
+ const aiConsent=mountAiConsent(form,language);
+ form.__cleanup=()=>{form.__sourceCleanup?.();aiConsent.cleanup();};
  // Standalone opt-in Puter Q&A; never receives form, source text, identity or documents.
  // The optional Puter assistant loads a third-party script that the deployed
  // Content-Security-Policy does not allow, so it is offered only on a build that

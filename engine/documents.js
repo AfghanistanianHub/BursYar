@@ -1,5 +1,6 @@
 import {manualProfileUpdates,validProfileValue} from './profile-schema.js';
 import {validatePersonalDetails} from './personal-details.js';
+import {validateAiConsentRecord} from './ai-consent.js';
 import {DatabaseSync} from 'node:sqlite';
 import {randomUUID,createHash} from 'node:crypto';
 import {isAbsolute,dirname} from 'node:path';
@@ -9,7 +10,7 @@ import {isPlanRecord,isPlanId,isRequestId,planRecordBytes,MAX_ACTIVE_PLANS} from
 export class DocumentError extends Error {constructor(status){super('Document request unavailable');this.status=status;}}
 // Local-only UTF-8 text document workflow. No external inference or authenticity check.
 // Require a dedicated private directory; never re-use the quota database.
-const DOCUMENT_SCHEMA=`PRAGMA busy_timeout=5000; PRAGMA secure_delete=ON; CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY, owner TEXT NOT NULL, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS profiles(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS personal_details(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS profile_history(owner TEXT NOT NULL,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS majority_transfers(source_owner TEXT PRIMARY KEY,target_owner TEXT NOT NULL, transferred_at TEXT NOT NULL); CREATE TABLE IF NOT EXISTS plans(owner TEXT NOT NULL,id TEXT NOT NULL,version INTEGER NOT NULL,updated_at TEXT NOT NULL,deleted INTEGER NOT NULL DEFAULT 0,request_id TEXT,data TEXT,PRIMARY KEY(owner,id));`;
+const DOCUMENT_SCHEMA=`PRAGMA busy_timeout=5000; PRAGMA secure_delete=ON; CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY, owner TEXT NOT NULL, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS profiles(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS personal_details(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS profile_history(owner TEXT NOT NULL,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS majority_transfers(source_owner TEXT PRIMARY KEY,target_owner TEXT NOT NULL, transferred_at TEXT NOT NULL); CREATE TABLE IF NOT EXISTS ai_consent(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS plans(owner TEXT NOT NULL,id TEXT NOT NULL,version INTEGER NOT NULL,updated_at TEXT NOT NULL,deleted INTEGER NOT NULL DEFAULT 0,request_id TEXT,data TEXT,PRIMARY KEY(owner,id));`;
 export class DocumentStore {
  constructor(path){
   if(!isAbsolute(path))throw Error('Absolute document database path required');
@@ -27,7 +28,7 @@ export class DocumentStore {
   if(!state||!Array.isArray(state.documents)||state.documents.length>10||!Array.isArray(state.history)||state.history.length>20||(state.profile!==null&&typeof state.profile!=='string')||(typeof state.profile==='string'&&Buffer.byteLength(state.profile)>131072))throw new DocumentError(503);
   const owner=this.owner(uid);
   // Validate the entire untrusted snapshot before mutating the request-scoped store.
-  let documents,profile,history,plans,personalDetails;
+  let documents,profile,history,plans,personalDetails,aiConsent;
   try{
    documents=state.documents.map(row=>{
     if(!row||typeof row.id!=='string'||!/^[a-f0-9-]{36}$/.test(row.id)||typeof row.data!=='string'||Buffer.byteLength(row.data)>131072)throw Error('Invalid document');
@@ -39,6 +40,8 @@ export class DocumentStore {
    profile=state.profile===null?null:JSON.parse(state.profile);
    if(profile!==null&&(!profile||typeof profile!=='object'||Array.isArray(profile)))throw Error('Invalid profile');
    personalDetails=validatePersonalDetails(state.personalDetails===undefined?{}:state.personalDetails);
+   // Student AI consent arrived after plans; older snapshots have none.
+   aiConsent=state.aiConsent===undefined?null:validateAiConsentRecord(state.aiConsent);
    history=state.history.map(item=>{if(typeof item!=='string'||Buffer.byteLength(item)>131072)throw Error('Invalid history');const entry=JSON.parse(item);if(!entry||typeof entry!=='object'||Array.isArray(entry)||!Array.isArray(entry.fields)||!entry.previous||typeof entry.previous!=='object'||Array.isArray(entry.previous))throw Error('Invalid history');return item;});
    // Plans arrived after the first deployed snapshot. A snapshot without them
    // is a valid older revision, never a corrupted one.
@@ -55,6 +58,7 @@ export class DocumentStore {
    for(const row of documents)this.db.prepare('INSERT INTO documents VALUES(?,?,?)').run(row.id,owner,row.data);
    if(profile!==null)this.db.prepare('INSERT INTO profiles VALUES(?,?)').run(owner,state.profile);
    if(Object.keys(personalDetails).length)this.db.prepare('INSERT INTO personal_details VALUES(?,?)').run(owner,JSON.stringify(personalDetails));
+   if(aiConsent)this.db.prepare('INSERT INTO ai_consent VALUES(?,?)').run(owner,JSON.stringify(aiConsent));
    for(const item of history)this.db.prepare('INSERT INTO profile_history VALUES(?,?)').run(owner,item);
    for(const row of plans)this.db.prepare('INSERT INTO plans VALUES(?,?,?,?,?,?,?)').run(owner,row.id,row.version,row.updated_at,row.deleted,row.request_id,row.data);
    this.db.exec('COMMIT');
@@ -63,8 +67,8 @@ export class DocumentStore {
    throw new DocumentError(503);
   }
  }
- snapshot(uid){const owner=this.owner(uid),personalDetails=this.personalDetails(uid);return {documents:this.db.prepare('SELECT id,data FROM documents WHERE owner=? ORDER BY rowid').all(owner).map(r=>({...r})),profile:this.db.prepare('SELECT data FROM profiles WHERE owner=?').get(owner)?.data??null,history:this.db.prepare('SELECT data FROM profile_history WHERE owner=? ORDER BY rowid').all(owner).map(r=>r.data),...(Object.keys(personalDetails).length?{personalDetails}:{}),plans:this.planRows(owner).map(row=>({id:row.id,version:row.version,updatedAt:row.updated_at,deleted:!!row.deleted,requestId:row.request_id??null,record:row.data?JSON.parse(row.data):null}))};}
- export(uid,{includePersonalDetails=true}={}){const personalDetails=includePersonalDetails?this.personalDetails(uid):{};return {profile:this.profile(uid),...(Object.keys(personalDetails).length?{personalDetails}:{}),documents:this.list(uid).map(d=>this.get(uid,d.id)),plans:this.exportPlans(uid),issuerAuthenticated:false};}
+ snapshot(uid){const owner=this.owner(uid),personalDetails=this.personalDetails(uid),aiConsent=this.aiConsent(uid);return {documents:this.db.prepare('SELECT id,data FROM documents WHERE owner=? ORDER BY rowid').all(owner).map(r=>({...r})),profile:this.db.prepare('SELECT data FROM profiles WHERE owner=?').get(owner)?.data??null,history:this.db.prepare('SELECT data FROM profile_history WHERE owner=? ORDER BY rowid').all(owner).map(r=>r.data),...(Object.keys(personalDetails).length?{personalDetails}:{}),...(aiConsent?{aiConsent}:{}),plans:this.planRows(owner).map(row=>({id:row.id,version:row.version,updatedAt:row.updated_at,deleted:!!row.deleted,requestId:row.request_id??null,record:row.data?JSON.parse(row.data):null}))};}
+ export(uid,{includePersonalDetails=true}={}){const personalDetails=includePersonalDetails?this.personalDetails(uid):{},aiConsent=this.aiConsent(uid);return {profile:this.profile(uid),...(Object.keys(personalDetails).length?{personalDetails}:{}),...(aiConsent?{aiConsent}:{}),documents:this.list(uid).map(d=>this.get(uid,d.id)),plans:this.exportPlans(uid),issuerAuthenticated:false};}
  isTransferred(uid){return !!this.db.prepare('SELECT 1 FROM majority_transfers WHERE source_owner=?').get(this.owner(uid));}
  owner(uid){if(typeof uid!=='string'||!uid||uid.length>128)throw new DocumentError(400);return createHash('sha256').update(uid).digest('hex');}
  assertWritable(uid){if(this.isTransferred(uid))throw new DocumentError(403);}
@@ -139,6 +143,25 @@ export class DocumentStore {
  personalDetails(uid){
   const row=this.db.prepare('SELECT data FROM personal_details WHERE owner=?').get(this.owner(uid));
   return row?JSON.parse(row.data):{};
+ }
+ // The student's own AI-provider consent (see ai-consent.js). The caller
+ // builds and checks the record against the live provider policy.
+ aiConsent(uid){
+  const row=this.db.prepare('SELECT data FROM ai_consent WHERE owner=?').get(this.owner(uid));
+  return row?JSON.parse(row.data):null;
+ }
+ setAiConsent(uid,record){
+  let value;try{value=validateAiConsentRecord(record);}catch{throw new DocumentError(400);}
+  const owner=this.owner(uid);
+  this.db.exec('BEGIN IMMEDIATE');
+  try{this.assertWritable(uid);this.db.prepare('INSERT INTO ai_consent VALUES(?,?) ON CONFLICT(owner) DO UPDATE SET data=excluded.data').run(owner,JSON.stringify(value));this.db.exec('COMMIT');return value;}
+  catch(error){this.db.exec('ROLLBACK');throw error;}
+ }
+ withdrawAiConsent(uid){
+  const owner=this.owner(uid);
+  this.db.exec('BEGIN IMMEDIATE');
+  try{this.assertWritable(uid);this.db.prepare('DELETE FROM ai_consent WHERE owner=?').run(owner);this.db.exec('COMMIT');return {withdrawn:true};}
+  catch(error){this.db.exec('ROLLBACK');throw error;}
  }
  updatePersonalDetails(uid,input){
   if(input?.consent!==true)throw new DocumentError(400);
@@ -333,7 +356,7 @@ export class DocumentStore {
  eraseOwner(uid){
   this.assertWritable(uid);
   const owner=this.owner(uid);this.db.exec('BEGIN IMMEDIATE');
-  try{this.assertWritable(uid);for(const table of ['documents','profiles','personal_details','profile_history','plans'])this.db.prepare(`DELETE FROM ${table} WHERE owner=?`).run(owner);this.db.exec('COMMIT');}catch(error){this.db.exec('ROLLBACK');throw error;}
+  try{this.assertWritable(uid);for(const table of ['documents','profiles','personal_details','ai_consent','profile_history','plans'])this.db.prepare(`DELETE FROM ${table} WHERE owner=?`).run(owner);this.db.exec('COMMIT');}catch(error){this.db.exec('ROLLBACK');throw error;}
  }
  close(){this.db.close();}
 }
