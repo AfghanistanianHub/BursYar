@@ -22,3 +22,52 @@ test('the consent panel only talks to its own route and never submits the analyz
  assert.match(analyzer,/mountAiConsent\(form,language\)/);
  assert.match(analyzer,/aiConsent\.cleanup\(\)/);
 });
+
+// Minimal DOM stand-in: enough for the panel's own elements.
+function fakeDocument(){
+ const make=tag=>{
+  const node={tag,children:[],attributes:{},listeners:{},hidden:false,textContent:'',value:'',checked:false,
+   append(...items){node.children.push(...items);},
+   replaceChildren(...items){node.children=items;},
+   before(item){node.inserted=item;},
+   remove(){node.removed=true;},
+   setAttribute(k,v){node.attributes[k]=v;},removeAttribute(k){delete node.attributes[k];},
+   addEventListener(type,fn){node.listeners[type]=fn;}};
+  return node;
+ };
+ return {createElement:make};
+}
+const flush=()=>new Promise(resolve=>setTimeout(resolve,0));
+const offer={available:true,provider:'groq',version:1,regions:['AF','CA'],consent:null};
+const json=(status,body)=>({ok:status<300,status,json:async()=>body});
+
+test('the consent panel appears once Firebase reports a signed-in account, and hides on sign-out', async () => {
+ const {mountAiConsent}=await import('../src/ai-consent.js');
+ let authCallback,unsubscribed=false,calls=0;
+ const anchor={before(node){anchor.panel=node;}};
+ const panel=mountAiConsent(anchor,'fa',{
+  doc:fakeDocument(),
+  onAuth:async callback=>{authCallback=callback;return ()=>{unsubscribed=true;};},
+  getToken:async()=>'token',
+  fetchImpl:async(url,options)=>{calls++;assert.equal(url,'/api/ai-consent');assert.equal(options.headers.authorization,'Bearer token');return json(200,offer);},
+ });
+ await flush();
+ assert.equal(panel.section.hidden,true);
+ assert.equal(calls,0);
+ // Firebase restores the session after the analyzer has already rendered.
+ authCallback({uid:'student'});
+ await panel.ready;await flush();
+ assert.equal(calls,1);
+ assert.equal(panel.section.hidden,false);
+ authCallback(null);
+ assert.equal(panel.section.hidden,true);
+ panel.cleanup();
+ assert.equal(unsubscribed,true);
+});
+
+test('a server without the offer keeps the panel hidden for a signed-in student', async () => {
+ const {mountAiConsent}=await import('../src/ai-consent.js');
+ const panel=mountAiConsent({before(){}},'ps',{doc:fakeDocument(),onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>'token',fetchImpl:async()=>json(200,{available:false})});
+ await panel.ready;await flush();
+ assert.equal(panel.section.hidden,true);
+});
