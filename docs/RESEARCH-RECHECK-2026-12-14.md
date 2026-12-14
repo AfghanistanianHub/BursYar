@@ -16,7 +16,7 @@ Each overdue row's recorded `sourceUrl` was read again (automated source read; p
 
 | Row | What the official page supports | What it does not support |
 |---|---|---|
-| `chevening-2027` | 2027/28 cycle; applications opened August 2026 and closed October 2026 (11:00 UTC; exact day on country pages). `deadline: null` is correct. | "Fully-funded master's" is not printed on the recorded page. |
+| `chevening-2027` | 2027/28 cycle; applications opened August 2026 and closed October 2026 (11:00 UTC; exact day on country pages). `deadline: null` is correct. A note now says the round has closed, so the null deadline no longer reads as "unknown" (added in the PR #138 audit; no check date changed). | "Fully-funded master's" is not printed on the recorded page. |
 | `gates-cambridge-2027` | US residents: 14 October 2026; all others: "usually either Tuesday 8th December 2026 or Wednesday 6th January 2027", 11:59pm UK time, depending on the course. | Full-cost funding is not printed on the timeline page. **Data correction:** the row recorded only 8 December 2026, which made the award read as past for courses whose deadline is 6 January 2027. `deadline` is now `null` and a note states both course-dependent dates. |
 | `nyuad-2027` | Page is reachable and mentions Early Decision. | No 2027 dates and nothing on need-based aid. A Key Dates page exists; switching the source URL needs a reviewer. |
 | `auaf-online` | AUAF "has transformed itself into a virtual university" offering Afghan students online learning. | Specific online degree programmes and accreditation are not described. |
