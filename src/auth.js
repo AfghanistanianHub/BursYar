@@ -53,7 +53,7 @@ export async function signIn(){
 export async function signOut(){const {auth,sdk}=await getSession();await sdk.signOut(auth);setKeepSignedIn(false);}
 export async function onAuthChange(callback){const {auth,sdk}=await getSession();return sdk.onAuthStateChanged(auth,callback);}
 export async function getInferenceToken(){
- const {auth}=await getSession();if(!auth.currentUser)throw Error('Sign in required');
+ const {auth}=await getSession();if(!auth.currentUser)throw Object.assign(Error('Sign in required'),{code:'signInRequired'});
  return auth.currentUser.getIdToken();
 }
 // Capability probe (BY-02). A valid Google identity is not the same as an

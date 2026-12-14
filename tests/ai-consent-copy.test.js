@@ -87,4 +87,8 @@ test('a signed-in account outside the pilot sees why AI reading is missing', asy
  const signedOut=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>{throw Error('Sign in required');},fetchImpl:async()=>{throw Error('unexpected');}});
  await signedOut.ready;await flush();
  assert.equal(signedOut.section.hidden,true);
+ const tokenFailed=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>{throw Object.assign(Error('network'),{code:'auth/network-request-failed'});},fetchImpl:async()=>{throw Error('unexpected');}});
+ await tokenFailed.ready;await flush();
+ assert.equal(tokenFailed.section.hidden,false);
+ assert.match(text(tokenFailed.section),/Could not check AI reading/);
 });
