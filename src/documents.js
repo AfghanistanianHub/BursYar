@@ -215,7 +215,10 @@ export function mountDocuments(root,language='en'){
  const clearPreview=()=>{selectionRevision++;pendingMethod=null;previewText.value='';preview.hidden=true;setDocumentStage('upload');};
  previewCancel.addEventListener('click',clearPreview);
  file.addEventListener('change',clearPreview);
- paste.addEventListener('toggle',clearPreview);
+ // A save closes the paste box itself; that toggle must not reset the stage the
+ // save has just shown (it would mark "upload" while the review is on screen).
+ let closingAfterSave=false;
+ paste.addEventListener('toggle',()=>{if(closingAfterSave&&!paste.open){closingAfterSave=false;return;}clearPreview();});
  pasted.addEventListener('input',clearPreview);
  ocrSelect.addEventListener('change',clearPreview);
  const l=libraryCopy[language]??libraryCopy.en;const library=element('fieldset');element('legend',l.title,library);
@@ -362,7 +365,7 @@ export function mountDocuments(root,language='en'){
   lastUploadText=null;lastUploadRequestId=null;clearPreview();show(current);
   // A successful save consumes the chosen file, pasted text and consent. Leaving
   // them selected let a second click create a duplicate record.
-  file.value='';pasted.value='';paste.open=false;consent.checked=false;
+  file.value='';pasted.value='';if(paste.open){closingAfterSave=true;paste.open=false;}consent.checked=false;
   await refreshLibrary();
  }
  previewConfirm.addEventListener('click',()=>{if(!pendingMethod)return;if(!requireConsent())return;busy(async()=>{await saveExtractedText(previewText.value,pendingMethod);});});

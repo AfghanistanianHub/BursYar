@@ -49,7 +49,10 @@ try{for(const language of ['en','fa','ps']){
  // A GPA correction must support changing BOTH the score and its scale.
  const secondForm=page.locator('#documents > form');await secondForm.locator('input[type=checkbox]').check();
  await secondForm.locator('.document-paste summary').click();await secondForm.locator('textarea').fill('SYNTHETIC TEST ONLY\nGPA: 3.4/4');await expect(secondForm.locator('input[type=file]')).toBeDisabled();await secondForm.locator('button').click();
- await expect(page.locator('.document-claim')).toHaveCount(1);await page.locator('.document-claim select').selectOption('correct');
+ await expect(page.locator('.document-claim')).toHaveCount(1);
+ // Closing the paste box after a save must not move the steps back to upload.
+ await page.evaluate(()=>new Promise(resolve=>setTimeout(resolve,100)));await expect(page.locator('#documents')).toHaveAttribute('data-document-stage','review');
+ await page.locator('.document-claim select').selectOption('correct');
  await page.locator('.document-claim input').nth(1).fill('5');await page.locator('.document-claim input').nth(0).fill('4.5');
  expect(await page.locator('.document-claim input').nth(0).evaluate(el=>el.validity.valid)).toBe(true);
  await page.locator('#documents > div > form button').click();await expect(page.locator('.document-claim')).toHaveCount(0);
