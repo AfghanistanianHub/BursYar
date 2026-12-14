@@ -5,7 +5,7 @@
  * Imported LAST so this layer can adapt legacy component styles.
  */
 :root {
-  --editorial-serif:"Newsreader Variable","Newsreader",Georgia,"Times New Roman",serif;
+  --editorial-serif:"Fraunces Variable","Fraunces",Georgia,"Times New Roman",serif;
 }
 html {background:var(--bg);scroll-behavior:smooth}
 body {background:var(--bg);color:var(--ink);font-size:14px;letter-spacing:-.005em}

@@ -8,24 +8,26 @@
    is built from those four parts, so the page reads as one instrument. */
 
 :root{
- /* Palette: cool neutral paper, deep ink navy, one teal accent (see
-    design-audit/PLAN.md). Every text pair meets WCAG AA on --surface and --paper. */
- --paper:#f7f8fa; --paper-2:#f1f4f7; --paper-3:#e8edf2; --paper-4:#dde4eb;
- --ink:#0f1b2d; --ink-2:#334155; --muted:#526072; --faint:#5b6878;
- --line:#e3e8ee; --line-strong:#cbd3dd; --line-ink:#1e2d44;
- --navy:#13233a; --navy-2:#1c3352; --navy-3:#2a4568; --navy-soft:#e9eef5; --navy-mist:#f2f5f9;
- --accent:#0f766e; --accent-strong:#0b5f59; --accent-soft:#e6f4f2;
- --ok:#15803d; --ok-bg:#e8f5ec; --bad:#b42318; --bad-bg:#fdecea; --warn:#a15c07; --warn-bg:#fdf3e1;
- --info:#1d4ed8; --info-bg:#eaf0fd;
+ /* Palette "Paper & Ink" (design-audit/round-2/DIRECTION.md): warm paper, ink,
+    one deep-teal accent, a highlighter for marks only. Every text pair below
+    meets WCAG AA on --paper, --paper-2 and --surface (checked in round 2). */
+ --paper:#f6f2ea; --paper-2:#efe9dd; --paper-3:#e6decf; --paper-4:#d9cfbd;
+ --ink:#14202e; --ink-2:#33404f; --muted:#4f5866; --faint:#5c6573;
+ --line:#e4dccd; --line-strong:#cfc4b1; --line-ink:#2a3a4e;
+ --navy:#14202e; --navy-2:#22344a; --navy-3:#33496a; --navy-soft:#ebe5d9; --navy-mist:#f2ede3;
+ --accent:#0b6e63; --accent-strong:#08564d; --accent-soft:#e3efea; --accent-on-ink:#7fd1c4;
+ --highlight:#f8e7a8; --highlight-soft:#fbf1cc;
+ --ok:#166534; --ok-bg:#e5f2e8; --bad:#9f1c11; --bad-bg:#fbe7e3; --warn:#854d0e; --warn-bg:#fbf0d9;
+ --info:#1e40af; --info-bg:#e7edfb;
  /* Legacy token names keep their meaning for the modules that still use them. */
- --bg:var(--paper); --surface:#ffffff; --surface-2:var(--paper-2); --surface-3:var(--paper-3);
- --brand:var(--navy); --brand-dark:#0b1626; --brand-ink:#ffffff; --brand-soft:var(--navy-soft); --brand-ghost:var(--navy-mist);
+ --bg:var(--paper); --surface:#fffdf8; --surface-2:var(--paper-2); --surface-3:var(--paper-3);
+ --brand:var(--navy); --brand-dark:#0d1722; --brand-ink:#ffffff; --brand-soft:var(--navy-soft); --brand-ghost:var(--navy-mist);
  /* Type */
  --font-en:"Inter","Inter Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
  --font-fa:"Vazirmatn","Vazirmatn Fallback","Noto Naskh Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
  --font-ps:"Noto Naskh Arabic","Vazirmatn Fallback","Vazirmatn",system-ui,"Segoe UI",Tahoma,sans-serif;
  --font-ui:var(--font-en);
- --font-display:"Newsreader Variable","Newsreader","Newsreader Fallback",Georgia,"Times New Roman",serif;
+ --font-display:"Fraunces Variable","Fraunces","Fraunces Fallback",Georgia,"Times New Roman",serif;
  --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
  --text-display:clamp(2.55rem,5vw,4.25rem);
  --text-h1:clamp(2rem,3.6vw,3rem);
@@ -54,7 +56,7 @@
 
  /* Formerly redeclared in style.css, workspace-theme.css and editorial-design.css;
     this is now the only declaration of every shared colour and shape token. */
- --line-soft:#edf1f5; --accent-bg:#e6f4f2; --topbar-bg:#ffffff;
+ --line-soft:#ece5d8; --accent-bg:var(--accent-soft); --topbar-bg:var(--surface);
 }
 html[lang=fa],html[lang=ps]{--font-ui:var(--font-fa); --lh-body:var(--lh-arabic); --text-body:1.0625rem}
 html[lang=ps]{--font-ui:var(--font-ps)}

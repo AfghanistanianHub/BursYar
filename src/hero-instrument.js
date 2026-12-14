@@ -30,7 +30,7 @@ export function heroInstrument(language = 'en') {
      <svg viewBox="0 0 300 210" role="img" aria-label="Sample academic transcript from Kabul University">
       <rect x="0" y="0" width="300" height="210" fill="#fff"/>
       <text x="22" y="24" font-family="Inter, sans-serif" font-size="7" letter-spacing="1.4" fill="#828b94">OFFICIAL TRANSCRIPT · SAMPLE</text>
-      <text x="22" y="44" font-family="Newsreader, Georgia, serif" font-size="15" fill="#15202b">Kabul University</text>
+      <text x="22" y="44" font-family="Fraunces Variable, Georgia, serif" font-size="15" fill="#15202b">Kabul University</text>
       <line x1="22" y1="53" x2="278" y2="53" stroke="#e4dfd4"/>
       <text x="22" y="70" font-family="Inter, sans-serif" font-size="8" fill="#59646f">Student</text>
       <text x="278" y="70" text-anchor="end" font-family="Inter, sans-serif" font-size="8" fill="#15202b">Faculty of Science</text>

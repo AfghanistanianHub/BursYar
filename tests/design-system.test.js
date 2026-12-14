@@ -15,11 +15,11 @@ test('one token set owns the palette and keeps the legacy names honest', () => {
   // Modules still spend the old names, so they must resolve to this palette.
   assert.match(css, /--brand:var\(--navy\)/);
   assert.match(css, /--bg:var\(--paper\)/);
-  assert.match(css, /--surface:#ffffff/);
+  assert.match(css, /--surface:#fffdf8/);
 });
 
 test('typography is one scale with display and UI roles', () => {
-  assert.match(css, /--font-display:"Newsreader Variable"/);
+  assert.match(css, /--font-display:"Fraunces Variable"/);
   assert.match(css, /--font-ui:var\(--font-en\)/);
   assert.match(css, /html\[lang=fa\],html\[lang=ps\]\{--font-ui:var\(--font-fa\)/);
   assert.match(css, /\.site h1,\.site h2,\.site h3,\.site h4\{font-family:var\(--font-display\)/);
@@ -42,10 +42,10 @@ test('status language carries all three verdicts and never relies on colour alon
     assert.ok(css.includes(`data-status=${state}`), state);
   }
   assert.match(css, /\[data-status=met\][^{]*::before\{[^}]*background:currentColor/);
-  // Met green, Not met red, Unknown amber: each passes AA on white.
-  assert.match(css, /--ok:#15803d/);
-  assert.match(css, /--bad:#b42318/);
-  assert.match(css, /--warn:#a15c07/);
+  // Met green, Not met red, Unknown amber: each passes AA on paper and on its tint.
+  assert.match(css, /--ok:#166534/);
+  assert.match(css, /--bad:#9f1c11/);
+  assert.match(css, /--warn:#854d0e/);
 });
 
 test('the shell renders one page per route with named destinations', () => {

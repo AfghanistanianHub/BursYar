@@ -11,7 +11,7 @@
 
 /* Metric-matched fallbacks: the webfont is swapped in only after its file is
  * available, so the fallback must occupy the same lines or the swap shifts the
- * page. The overrides below are the measured Arial->Inter and Georgia->Newsreader
+ * page. The overrides below are the measured Arial->Inter and Georgia->Fraunces
  * adjustments (ascent/descent/line-gap as a share of the em, plus size-adjust).
  * They are the reason a cold load stays inside the CLS budget instead of
  * reflowing every heading when the font arrives. */
@@ -25,11 +25,11 @@
 }
 
 @font-face {
-  font-family: 'Newsreader Fallback';
+  font-family: 'Fraunces Fallback';
   src: local('Georgia'), local('Times New Roman'), local('Liberation Serif');
-  size-adjust: 96.5%;
-  ascent-override: 89%;
-  descent-override: 24%;
+  size-adjust: 112%;
+  ascent-override: 87.3%;
+  descent-override: 22.8%;
   line-gap-override: 0%;
 }
 

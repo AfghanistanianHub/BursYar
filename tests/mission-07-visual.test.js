@@ -15,7 +15,7 @@ test('colour tokens are declared once, by the design system', () => {
       assert.doesNotMatch(css, new RegExp(`(^|[;{\\s])${token}\\s*:`), `${file} redeclares ${token}`);
     }
   }
-  for (const token of ['--ink:#0f1b2d', '--brand:var(--navy)', '--line-soft:', '--accent-bg:']) assert.ok(system.includes(token), token);
+  for (const token of ['--ink:#14202e', '--brand:var(--navy)', '--line-soft:', '--accent-bg:']) assert.ok(system.includes(token), token);
 });
 
 test('mission 07 uses no gradients, decorative transitions or rotating accents', () => {
@@ -57,5 +57,5 @@ test('mission 07 keeps phone rules and honest busy affordance', () => {
 });
 
 test('mission 07 matches the browser chrome to the paper background', () => {
-  assert.match(index, /<meta name="theme-color" content="#FEFDFB"\/>/);
+  assert.match(index, /<meta name="theme-color" content="#F6F2EA"\/>/);
 });
