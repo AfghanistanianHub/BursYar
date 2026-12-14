@@ -71,6 +71,9 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
     return send(res,200,{authenticated:true,enrolled:identity.enrolled,enrollment:'closed_pilot',capabilities:{documents:identity.enrolled,profile:identity.enrolled,plans:identity.enrolled&&Boolean(documents),verifications:identity.enrolled&&Boolean(verifications),analysis:identity.enrolled}});
    }catch{return send(res,401,{error:'Sign in required',code:'unauthorized'});}
   }
+  // Signed-out visitors may learn only whether Groq consent is offered, so the
+  // page can ask them to sign in; regions and stored consent need an account.
+  if(aiConsentRoute&&req.method==='GET'&&!req.headers.authorization)return send(res,200,{available:Boolean(aiConsentPolicy&&documents),signedIn:false});
   // No CORS headers; proxy same-origin /api to this service. No cookie authentication.
   const routeClass=localRoute?'local':documentRoute||aiConsentRoute?'documents':planRoute?'plans':verificationRoute||verificationProviderRoute?'verifications':sourceRoute?'sources':'analysis';
   if(!(await acquire(routeClass)))return send(res,429,{error:'Busy; retry later'},{'retry-after':'2'});

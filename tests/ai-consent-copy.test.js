@@ -94,4 +94,12 @@ test('a signed-in account outside the pilot sees why AI reading is missing', asy
  const noAuth=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async()=>{throw Error('Firebase sign-in is not configured');},getToken:async()=>{throw Error('Firebase sign-in is not configured');},fetchImpl:async()=>{throw Error('unexpected');}});
  await noAuth.ready;await flush();
  assert.equal(noAuth.section.hidden,true);
+ // Signed out with Groq offered: the panel asks for sign-in instead of hiding.
+ const invite=mountAiConsent({before(){}},'fa',{doc:fakeDocument(),onAuth:async callback=>{callback(null);return ()=>{};},getToken:async()=>{throw Error('unexpected');},fetchImpl:async(url,init)=>{assert.equal(init.headers?.authorization,undefined);return json(200,{available:true,signedIn:false});}});
+ await invite.ready;await flush();
+ assert.equal(invite.section.hidden,false);
+ assert.match(text(invite.section),new RegExp(aiConsentCopy.fa.signIn));
+ const notOffered=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async callback=>{callback(null);return ()=>{};},getToken:async()=>{throw Error('unexpected');},fetchImpl:async()=>json(200,{available:false,signedIn:false})});
+ await notOffered.ready;await flush();
+ assert.equal(notOffered.section.hidden,true);
 });

@@ -92,10 +92,13 @@ test('consent routes: signed-in student only, never through a family route, hidd
  };
  const off=await start(null);
  assert.deepEqual(await (await off('student')).json(),{available:false});
+ assert.deepEqual(await (await off(null)).json(),{available:false,signedIn:false});
  assert.equal((await off('student','PUT',input)).status,503);
 
  const call=await start(policy);
- assert.equal((await call(null)).status,401);
+ assert.deepEqual(await (await call(null)).json(),{available:true,signedIn:false});
+ assert.equal((await call(null,'PUT',input)).status,401);
+ assert.equal((await call(null,'DELETE')).status,401);
  assert.equal((await call('student','GET',undefined,'/api/family/subject/ai-consent')).status,403);
  const empty=await (await call('student')).json();
  assert.deepEqual(empty,{available:true,provider:'groq',version:1,regions:['AF','CA'],consent:null});
