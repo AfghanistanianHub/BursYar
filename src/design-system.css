@@ -656,9 +656,6 @@ html:is([lang=fa],[lang=ps]) .site :is(.assistant h2,.aw-head h2,#workspace-over
 .site .empty-note{font-size:var(--text-small); color:var(--muted)}
 .site .detail{padding:var(--s5); position:relative}
 .site .eyebrow{font-family:var(--font-ui); font-size:var(--text-micro); letter-spacing:.16em; text-transform:uppercase; color:var(--accent)}
-/* The mission note follows the sample listing inside the research card; give it
-   its own band so it does not read as the last listing's caption. */
-.site #about{margin-block-start:var(--s7); padding-block-start:var(--s6); border-block-start:1px solid var(--line)}
 .site .small-caps{font-size:var(--text-micro); letter-spacing:.14em; text-transform:uppercase; color:var(--faint)}
 
 /* ---------- Full research explorer, opened under the three examples ---------- */

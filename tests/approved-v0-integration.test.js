@@ -57,3 +57,17 @@ test('source analysis distinguishes source review from supported eligibility res
  assert.match(eligibility,/data-status="\$\{r\.status\}"/);
  assert.match(eligibility,/t\.state\[assessment\.summary\]/);
 });
+
+test('the footer keeps the approved early-preview notice in every language', async () => {
+ const {translations} = await import('../src/i18n.js');
+ const preview = {en: 'Early development preview · ', fa: 'نسخه توسعه اولیه · ', ps: 'لومړنۍ ازمایښتي نسخه · '};
+ for (const [language, prefix] of Object.entries(preview)) {
+  assert.ok(translations[language].footnote.startsWith(prefix), `${language} footnote says this is a preview`);
+ }
+});
+
+test('the About note keeps its approved place inside the research card', () => {
+ // #about is focused on arrival (main.js); its look is the approved one, with
+ // no separate band added around it.
+ assert.doesNotMatch(read('design-system.css'), /\.site #about\{/);
+});
