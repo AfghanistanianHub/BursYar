@@ -31,11 +31,6 @@ await step('research filters', async () => {
   await page.waitForTimeout(800);
   await page.locator('#research-country').selectOption('all');
 });
-await step('empty state', async () => {
-  await page.locator('#search').fill('zzzznoresults');
-  await page.waitForTimeout(800);
-  await page.locator('#search').fill('');
-});
 await step('switch to Farsi (RTL)', async () => {
   await page.locator('#language').selectOption('fa');
   await page.locator('#workspace-overview').scrollIntoViewIfNeeded();

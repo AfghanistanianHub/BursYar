@@ -4,7 +4,7 @@ export const researchScholarships = Object.freeze(researchData.map(row => Object
 // is deliberately not expanded into an invented complete country list.
 const destinations = {
  'United States or Canada':['United States','Canada'],
- 'Austria, Sweden, United Kingdom':['Austria','Sweden','United Kingdom'],
+ 'Austria, Sweden, United Kingdom, Greece':['Austria','Sweden','United Kingdom','Greece'],
  'Afghanistan (online, international accreditation)':['Afghanistan'],
  'Asia and the Pacific (17 of the 27 designated institutions are in Japan)':[]
 };
@@ -15,6 +15,7 @@ const countryNames = {
  'United States':['ایالات متحده','متحده ایالات'],
  'Austria':['اتریش','اتریش'],
  'Sweden':['سوئد','سویډن'],
+ 'Greece':['یونان','یونان'],
  'Afghanistan':['افغانستان','افغانستان'],
  'Germany': ['آلمان','جرمني'],
  'United Kingdom': ['بریتانیا','بریتانیا'],
@@ -24,7 +25,7 @@ const countryNames = {
  'China': ['چین','چین'],
  'Netherlands': ['هلند','هالنډ'],
  'United States or Canada': ['ایالات متحده یا کانادا','متحده ایالات یا کاناډا'],
- 'Austria, Sweden, United Kingdom': ['اتریش، سوئد، بریتانیا','اتریش، سویډن، بریتانیا'],
+ 'Austria, Sweden, United Kingdom, Greece': ['اتریش، سوئد، بریتانیا، یونان','اتریش، سویډن، بریتانیا، یونان'],
  'Afghanistan (online, international accreditation)': ['افغانستان (آنلاین، اعتبار بین‌المللی)','افغانستان (انلاین، نړیوال اعتبار)'],
  'Asia and the Pacific (17 of the 27 designated institutions are in Japan)': ['آسیا و اقیانوسیه (۱۷ نهاد از ۲۷ نهاد در جاپان)','اسیا او ارام سمندر (له ۲۷ ادارو ۱۷ په جاپان کې دي)']
 };

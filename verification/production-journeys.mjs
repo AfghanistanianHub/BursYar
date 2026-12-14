@@ -26,14 +26,6 @@ await page.locator('#top').waitFor({timeout: 30000});
 record('A', 'landing loads', true, await page.title());
 await expect(page.locator('.editorial-nav a')).toHaveCount(4);
 record('A', 'editorial nav has 4 links', true);
-await page.locator('.resources').evaluate(el => { el.open = true; });
-await page.locator('#search').fill('germany');
-record('A', 'search filters', (await page.locator('.scholarship').count()) >= 1);
-await page.locator('.scholarship .detail-button').first().click();
-await expect(page.locator('#detail .detail')).toBeVisible();
-const detailText = await page.locator('#detail .detail').innerText();
-record('A', 'detail opens with honest demo labels',
-  /sample|نمونه|بېلگ/i.test(detailText) || /not active|نمونه|بېلګې/i.test(detailText), detailText.slice(0, 80));
 await shot(page, 'A-discovery');
 
 // ---------- Journey C — offline eligibility (en) ----------

@@ -142,30 +142,6 @@ try {
     await expect(page.locator('#eligibility-form')).toBeVisible();
     // Live evidence can replace the fictional example asynchronously; assert the stable user-facing form.
     await expect(page.locator('#eligibility-demo')).toBeVisible();
-    await page.locator('details.resources > summary').click();
-    const search = page.locator('#search');
-    const sampleErrors = [];
-    const recordError = error => sampleErrors.push(error.message);
-    page.on('pageerror', recordError);
-    const searchControl = await search.elementHandle();
-    await search.pressSequentially(language === 'en' ? 'Canada' : 'demo-01');
-    await expect(page.locator('#explore .scholarship')).toHaveCount(1);
-    await expect(search).toBeFocused();
-    expect(await searchControl.evaluate(input => input === document.activeElement)).toBe(true);
-    await page.locator('#country').selectOption('Japan');
-    await expect(page.locator('#explore .scholarship')).toHaveCount(0);
-    await page.locator('#country').selectOption('all');
-    await page.locator('#sample-results .detail-button').click();
-    await expect(page.locator('#detail .detail')).toBeFocused();
-    await page.locator('#close-detail').click();
-    await expect(page.locator('#sample-results .detail-button')).toBeFocused();
-    expect(await searchControl.evaluate(input => input === document.querySelector('#search'))).toBe(true);
-    await searchControl.dispose();
-    await search.fill('');
-    await expect(page.locator('#explore .scholarship')).toHaveCount(3);
-    expect(sampleErrors).toEqual([]);
-    page.off('pageerror', recordError);
-    await page.locator('details.resources > summary').click();
     await backHome();
   }
   phase('hero+research');
@@ -404,8 +380,8 @@ try {
    await expect(page.locator('#eligibility-form [name=degree]')).toHaveValue('');
   }
   if(width===390)await page.screenshot({path:`verification/artifacts/${language}-390.png`,fullPage:true});
-  // Re-rendering via unrelated search must retain ephemeral source input.
-  await page.locator('.resources').evaluate(el=>el.open=true);await page.locator('#search').fill('test');await expect(page.locator('#requirements')).toHaveValue('Applicants must provide academic transcripts. Tuition fees are covered.');
+  // Ephemeral source input survives the steps above.
+  await expect(page.locator('#requirements')).toHaveValue('Applicants must provide academic transcripts. Tuition fees are covered.');
   responseStatus=429;await page.locator('#analyze-form button[type=submit]').click();await expect(page.locator('#analysis-result')).toContainText({en:'Quota',fa:'محدودیت',ps:'حد'}[language]);
   await expect(page.locator('#deterministic-fallback')).toBeVisible();
   await page.locator('#deterministic-fallback').click();
