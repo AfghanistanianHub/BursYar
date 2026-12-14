@@ -82,7 +82,7 @@ export const researchData = [
       "bachelor"
     ],
     "sourceUrl": "https://asian-university.org/admissions/",
-    "lastCheckedAt": "2026-11-22",
+    "lastCheckedAt": "2026-12-14",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -92,8 +92,8 @@ export const researchData = [
   {
     "id": "mespom-2027",
     "title": "MESPOM — Erasmus Mundus Joint Master in Environmental Sciences, Policy and Management (2027–2029)",
-    "provider": "Erasmus Mundus consortium: Central European University, Lund University, University of Manchester",
-    "country": "Austria, Sweden, United Kingdom",
+    "provider": "Erasmus Mundus consortium: Central European University, Lund University, University of Manchester, University of the Aegean",
+    "country": "Austria, Sweden, United Kingdom, Greece",
     "degrees": [
       "master"
     ],

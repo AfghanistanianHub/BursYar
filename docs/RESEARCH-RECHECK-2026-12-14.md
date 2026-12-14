@@ -27,3 +27,26 @@ Each overdue row's recorded `sourceUrl` was read again (automated source read; p
 | `mmeg-us-canada` | "Accepts applications between September 15 and January 15 (11:59pm Eastern Standard Time)." | The page prints no year, so the recorded 15 January 2027 is an inferred cycle year and is not confirmed. |
 
 Remaining overdue rows block `npm test` and `release:check` through `scripts/check-research.mjs` until a reviewer confirms them from the official pages named above (or a more specific official page is recorded as the source). The handoff ZIP with the five-record recheck and scoped-deadline patches was not available in this environment.
+
+## Second pass, 2026-12-14 (live reads)
+
+The nine overdue rows were read again on 2026-12-14 between 06:30 and 07:00 UTC, most of them as live page fetches (Chevening, Gates Cambridge, KAUST, Yenching, MMEG, MESPOM, AUW admissions, AUAF home, NYUAD key dates and financial aid). The AUW eligibility and aid pages and the AUAF admissions and accreditation pages were stored copies retrieved 2026-12-13. This is still an automated source read, not a human check.
+
+### Changed
+
+| Row | Change | Official evidence |
+|---|---|---|
+| `mespom-2027` | `provider` and `country` now include the University of the Aegean and Greece. | The deadlines page lists four "Consortium partners": Central European University, Lund University, University of Manchester and University of the Aegean. Deadlines unchanged: 7 January 2027 (financial aid and visa-sensitive applicants), 15 April 2027, 15 July 2027, all 23:59 CET. The row stays overdue: the page does not call the programme an Erasmus Mundus Joint Master (it says "funded with support from the European Commission"). |
+| `auw-bachelor` | Re-dated to 2026-12-14. | [AUW admissions](https://asian-university.org/admissions/): "ADMISSIONS ARE OPEN!"; an undergraduate programme in the liberal arts and sciences; "need blind" admissions; "The majority of the women currently enrolled are on full scholarship". No dates are printed, so `deadline` stays `null`. Afghanistan is not named; the who-can-apply page names the region as "primarily South, Southeast, West Asia, and Middle East", so the Afghan-eligibility flag stays unreviewed. |
+
+### Matches the record, still not re-dated
+
+| Row | What the page supports now | Why it stays overdue |
+|---|---|---|
+| `chevening-2027` | Applications opened August 2026 and closed October 2026, 11:00 UTC; 2027-28 scholars start September/October 2027. | "Fully-funded master's" is not printed on the timeline page. |
+| `gates-cambridge-2027` | Page modified 2026-11-18. US residents 14 October 2026; all others "usually either Tuesday 8th December 2026 or Wednesday 6th January 2027", 11:59pm UK time. The note matches. | Full-cost funding is not printed on the timeline page. |
+| `nyuad-2027` | [Key Dates](https://nyuad.nyu.edu/en/apply/undergraduate/apply/key-dates-and-deadlines.html): Early Decision I November 1, Early Decision II January 1, Regular Decision January 5, 11:59pm EST (no year printed). [Financial aid](https://nyuad.nyu.edu/en/apply/undergraduate/scholarships-and-financial-aid.html): "All financial aid grants offered by NYUAD (for non-Emirati citizens) are based on financial need"; aid applications accepted "regardless of citizenship". The page also says the CSS Profile was temporarily disabled after a College Board security incident (updated 12/7/26). | The recorded source URL prints neither the dates nor the aid policy. Switching the source to the Key Dates page needs a reviewer; no year is printed, so no deadline is inferred. |
+| `auaf-online` | Home page: "AUAF has transformed itself into a virtual university", "internationally accredited". Admissions page (stored copy): undergraduate (AA or BA) applications open October 2026 for Fall 2027, deadline "TBD"; a Spring 2027 MBA. Accreditation page: ACBSP for the BBA in Finance, BBA in Management and MBA. | The recorded source (home page) names no degree programmes. Whether `degrees` should add `master` for the MBA, and whether the MBA is taught online, needs a reviewer. |
+| `kaust-2027` | Round 2 (Fall 2027: MS, MS/PhD, PhD) deadline 3 January 2027; "These dates are tentative"; no time zone. The note matches. | Full funding is not printed on the timeline page. |
+| `yenching-2027` | International candidates: November 30, 2026, 9:00 am Beijing time (closed); fellowship covers tuition, accommodation, monthly stipend, one round-trip fare and field study. | The page does not name a Master in China Studies. |
+| `mmeg-us-canada` | "September 15 and January 15 (11:59pm Eastern Standard Time)"; women at least 25; already enrolled full-time in the US or Canada; Afghanistan is on the [country eligibility list](https://www.mmeg.org/eligibility-country-list) (World Bank, July 2026). | No year is printed, so the recorded 15 January 2027 is still an inferred cycle year. |
