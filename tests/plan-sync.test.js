@@ -590,3 +590,19 @@ test('an oversized conflict marker gives up the account copy before any student 
 function settleAll(storage, accountId) {
  for (const op of loadOutbox(storage, accountId)) settleOp(storage, accountId, op.id);
 }
+
+test("a version-0 deletion never removes another device's plan for the same scholarship", async () => {
+ const account = fakeAccount();
+ const deviceA = memory(), deviceB = memory();
+ savePlan(deviceB, 'alice', planFor());
+ await sync(deviceB, 'alice', account.request);
+ // A creates and deletes the same scholarship offline; its upload never left.
+ savePlan(deviceA, 'alice', planFor());
+ removePlan(deviceA, 'alice', 'clarendon');
+ const result = await sync(deviceA, 'alice', account.request);
+ assert.equal(result.status, 'synced');
+ const row = account.rows.get('clarendon');
+ assert.equal(row.deleted, false, "B's plan is untouched");
+ assert.equal(row.version, 1);
+ assert.equal(loadOutbox(deviceA, 'alice').length, 0);
+});

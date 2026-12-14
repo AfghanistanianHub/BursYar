@@ -265,8 +265,22 @@ export async function syncPlans({storage, accountId, request, now = new Date()} 
      // account may hold that upload. Delete what this device created.
      if (error?.code !== 'conflictError' || op.version !== 0) throw error;
      const row = await fetchCurrent(op.id);
-     if (!row || row.deleted) result = {ok: true};
-     else result = await request(path, {method: 'DELETE', body: {version: row.version, requestId: op.requestId}});
+     if (!row || row.deleted || !op.upload || !isPlanRecord(op.upload.record)) result = {ok: true};
+     else {
+      // Version 0 does not prove this device created the account's row:
+      // another device may own it. Replaying the lost upload's request id
+      // answers that. The account returns the committed row only if it holds
+      // exactly that request; anything else is someone else's plan and stays.
+      let mine = null;
+      try {
+       mine = await request(path, {method: 'PUT', body: {version: 0, requestId: op.upload.requestId, record: op.upload.record}});
+      } catch (replayError) {
+       if (replayError?.code !== 'conflictError') throw replayError;
+      }
+      result = mine?.ok === true && mine.replayed === true && Number.isSafeInteger(mine.version)
+       ? await request(path, {method: 'DELETE', body: {version: mine.version, requestId: op.requestId}})
+       : {ok: true};
+     }
     }
     if (!result || result.ok !== true) throw Object.assign(Error('malformed'), {code: 'unsupported'});
     settleOp(storage, accountId, op.id);

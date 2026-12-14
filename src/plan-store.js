@@ -267,8 +267,11 @@ export function removePlan(storage, accountId, scholarshipId) {
  // A plan with an upload still queued may already exist on the account if that
  // upload's response was lost, so its deletion stays queued as a version-0
  // delete that sync resolves against the account's current row.
- const uploading = loadOutbox(storage, accountId).some(op => op.id === scholarshipId && op.op === 'put');
- if (ok && (existing.version > 0 || uploading)) enqueue(storage, accountId, {id: scholarshipId, op: 'delete', version: existing.version, record: null, requestId: requestId()});
+ // The delete remembers that upload's request id: only a row the account
+ // committed for that exact request may be deleted on this device's behalf.
+ const uploading = loadOutbox(storage, accountId).find(op => op.id === scholarshipId && op.op === 'put');
+ if (ok && (existing.version > 0 || uploading)) enqueue(storage, accountId, {id: scholarshipId, op: 'delete', version: existing.version, record: null, requestId: requestId(),
+  ...(existing.version === 0 && uploading ? {upload: {requestId: uploading.requestId, record: uploading.record}} : {})});
  else if (ok) settleOp(storage, accountId, scholarshipId);
  return {ok, removed: true, entries: next};
 }
