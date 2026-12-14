@@ -44,3 +44,24 @@ The flags on the boards are placeholders; the real cards keep `flag-icons`.
 - Ink navy is used for one dark band per page: the call to action and the footer.
 
 **For your review once built:** the paper tone itself and the highlighter marks. I will keep any texture very subtle and show it to you before settling it.
+
+## Built (round 2, direction A)
+
+Screenshots: `after/` (9 routes at 1440, 768 and 375) and `after/fa/` (home and detail in Dari), taken with reduced motion so every animated element shows its final state.
+
+| Audit point | What changed |
+|---|---|
+| 1. Hero has no signature | A drawn transcript sheet sits behind the assessment card; two lines are highlighted and a dashed route carries them across. Verdicts are stamps that press in one after another (about 1.6s, once). Reduced motion shows the final state. |
+| 2. One component for everything | Steps are stops on a dashed route, verdicts are stamps, privacy is one ledger sheet, the workspace overview is a route, and the call to action is an ink band. Cards stay only where things are cards. |
+| 3. Page heads look like documents | No white band and no repeated eyebrow: title and lead side by side, closed by one ink rule. |
+| 4. Cards can't be scanned | The deadline leads (highlighter when within 14 days), flags are 28px, titles are Fraunces with three lines, funding is quiet text, and only "View details" and "Official source" remain. |
+| 5. Workspace reads as a form | Route overview, profile and source side by side, outcome columns split by dashed rules. A real "n of 4 decided" summary still needs data the page does not have yet. |
+| 6. Demo mixes three languages | The analysis demo now uses the teal accent for selection and focus and the highlighter for quotes; the repeated fictional-data sentence is gone from the head. |
+| 7. Type lacks confidence | Fraunces 500–550, larger section titles, an italic teal accent phrase in English and a highlighter stroke in Dari and Pashto. |
+| 8. No imagery or brand | Wordless Paper & Ink drawings for empty and not-found states, and an SVG favicon. An Open Graph image is still to do. |
+| 9. Palette cold and flat | Warm paper `#F6F2EA`, card `#FFFDF8`, a visibly different alternate band, ink footer. |
+| 10. Rhythm and footer | How it works has real spacing and a reading measure; the list filters stay in reach on wide screens. |
+
+Checks: axe (WCAG 2.2 AA tags) is clean on all 10 routes in English, Dari and Pashto at 1440 and 375, with no horizontal overflow. `node --test` passes except `tests/ocr-selfhosted.test.js`, which also fails on the starting commit.
+
+Still for your review: the paper tone and the highlighter. No paper texture was added.
