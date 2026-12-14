@@ -106,7 +106,12 @@ export function mountLocalWorkflow(root,language='en'){
   },()=>{showUnavailable(t.loadFailed);status.textContent='';});
  }
  select.addEventListener('change',()=>{output.replaceChildren();status.textContent='';showSource();publish(null);});
- save.addEventListener('click',()=>{if(!scope.reportValidity())return;if(!consent.checked){consent.setAttribute('aria-invalid','true');status.textContent=t.consentRequired;consent.focus();return;}consent.removeAttribute('aria-invalid');busy(async()=>{await api('/profile','PUT',{consent:true,values:{degree:degree.value||null}});output.replaceChildren();publish(null);status.textContent=t.saved;});});
+ save.addEventListener('click',()=>{if(!scope.reportValidity())return;if(!consent.checked){consent.setAttribute('aria-invalid','true');status.textContent=t.consentRequired;consent.focus();return;}consent.removeAttribute('aria-invalid');busy(async()=>{const selfScope=!scope.value;const saved=await api('/profile','PUT',{consent:true,values:{degree:degree.value||null}});
+  // The student's own profile changed: tell the page-level copy so dashboard
+  // readiness and leads use the new degree. A guardian-scoped save is another
+  // student's data and is never published into this page.
+  if(selfScope&&saved&&typeof saved==='object')document.dispatchEvent(new CustomEvent('bursyar:profile',{detail:saved}));
+  output.replaceChildren();publish(null);status.textContent=t.saved;});});
  refresh.addEventListener('click',()=>{if(!scope.reportValidity())return;void loadCatalog();});
  // Opening the panel is the request to assess, so a signed-in student sees the
  // current list without having to find a load button first.

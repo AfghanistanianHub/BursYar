@@ -185,7 +185,10 @@ export function reassess(previous, next) {
   const was = before.get(id);
   if (was === status) unchanged.push(id);
   else if (status === 'met') improved.push(id);
-  else if (was === 'met') worsened.push(id);
+  // Any other change needs the student's attention: met to anything, unknown
+  // to not_met (a barrier is now established) and not_met to unknown (the
+  // evidence no longer settles it).
+  else worsened.push(id);
  }
  const removed = [...before.keys()].filter(id => !after.has(id));
  const previousDigest = previous?.sourceDigest ?? null;

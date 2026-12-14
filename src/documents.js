@@ -47,7 +47,9 @@ export function openPendingDocument(root){pendingOpeners.get(root)?.();}
 // empty until the library has actually answered once.
 let librarySnapshot={items:[],total:0,pending:0,known:false};
 export function documentLibrarySnapshot(){return librarySnapshot;}
-document.addEventListener('bursyar:identity',()=>{current=null;identityEpoch++;const root=document.querySelector('#documents-mount');if(root)mountDocuments(root,document.documentElement.lang);});
+document.addEventListener('bursyar:identity',()=>{current=null;identityEpoch++;
+ // The previous account's library must not stay visible under the next one.
+ librarySnapshot={items:[],total:0,pending:0,known:false};const root=document.querySelector('#documents-mount');if(root)mountDocuments(root,document.documentElement.lang);});
 // BY-12 guided field mapping. fa/ps strings are UNREVIEWED pending fluent human
 // review (see docs/TRANSLATION-REVIEW.json).
 export const mappingCopy={
