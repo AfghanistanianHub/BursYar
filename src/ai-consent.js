@@ -37,6 +37,9 @@ export function mountAiConsent(before,language,{fetchImpl=(...args)=>fetch(...ar
   const response=await fetchImpl('/api/ai-consent',{method,credentials:apiCredentials(),headers:{authorization:`Bearer ${token}`,...(payload?{'content-type':'application/json'}:{})},...(payload?{body:JSON.stringify(payload)}:{}),signal:AbortSignal.timeout(20000)});
   const data=await response.json().catch(()=>null);
   if(!response.ok)throw Object.assign(Error('AI consent request failed'),{status:response.status,code:data?.code});
+  // Anything but the server's own answer (an HTML page from a host without the
+  // /api proxy, an empty body) is an error to show, never a silent hide.
+  if(!data||typeof data!=='object'||typeof data.available!=='boolean')throw Object.assign(Error('Unexpected AI consent response'),{status:response.status});
   return data;
  };
  const run=async(method,payload,success)=>{

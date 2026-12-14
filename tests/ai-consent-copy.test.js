@@ -83,6 +83,11 @@ test('a signed-in account outside the pilot sees why AI reading is missing', asy
  await broken.ready;await flush();
  assert.equal(broken.section.hidden,false);
  assert.match(text(broken.section),/Could not check AI reading/);
+ // A host that answers /api with its own page (not the BursYar server) is shown as an error.
+ const wrongHost=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>'token',fetchImpl:async()=>({ok:true,status:200,json:async()=>{throw SyntaxError('html');}})});
+ await wrongHost.ready;await flush();
+ assert.equal(wrongHost.section.hidden,false);
+ assert.match(text(wrongHost.section),/Could not check AI reading/);
  // A missing session stays quiet: the page already offers sign-in.
  const signedOut=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>{throw Error('Sign in required');},fetchImpl:async()=>{throw Error('unexpected');}});
  await signedOut.ready;await flush();
