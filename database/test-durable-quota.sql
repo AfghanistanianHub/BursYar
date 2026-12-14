@@ -25,6 +25,8 @@ BEGIN
  PERFORM public.bursyar_quota_initialize('gemini',caps);
  IF NOT public.bursyar_quota_reserve('gemini',repeat('d',64),10) THEN RAISE EXCEPTION 'Exact lifetime boundary failed'; END IF;
  IF public.bursyar_quota_reserve('gemini',repeat('e',64),1) THEN RAISE EXCEPTION 'Lifetime cap bypassed'; END IF;
+ PERFORM public.bursyar_quota_initialize('groq','{"userMinute":1,"userDay":1,"globalDay":1,"lifetimeUnits":5}');
+ IF NOT public.bursyar_quota_reserve('groq',repeat('f',64),5) THEN RAISE EXCEPTION 'Groq budget failed'; END IF;
  IF EXISTS(SELECT 1 FROM bursyar_quota.buckets WHERE used<1) THEN RAISE EXCEPTION 'Invalid bucket accounting'; END IF;
 END;
 $$;

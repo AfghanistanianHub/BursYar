@@ -1,9 +1,15 @@
 import {createExperientialClient,EXPERIENTIAL_MODEL} from './experiential-client.js';
 import {createMetaInference,MetaFailure} from './meta.js';
 import {metaTimeout} from './provider-config.js';
+// Groq's OpenAI-compatible endpoint. Production open-weight models only; preview
+// models can be withdrawn at short notice. Groq retains no inference content by
+// default and offers Zero Data Retention; the policy layer still requires the
+// operator to record that no-training/no-retention review explicitly.
+export const GROQ_ENDPOINT='https://api.groq.com/openai/v1/chat/completions';
+export const GROQ_MODELS=Object.freeze(['openai/gpt-oss-120b','openai/gpt-oss-20b']);
 // No fallback, retries, or credential discovery. Configuration is server-owned.
 export function createProvider({provider,enabled=false,key,model,endpoint,timeoutMs=60000,fetchImpl=fetch}) {
- if(!['meta','gemini','self_hosted','experiential'].includes(provider))throw Error('Unsupported provider');
+ if(!['meta','gemini','self_hosted','experiential','groq'].includes(provider))throw Error('Unsupported provider');
  const unavailable=Object.freeze({provider,model:model??null,available:false});
  if(enabled!==true||!model||provider!=='self_hosted'&&!key)return unavailable;
  if(provider==='experiential'){
@@ -30,12 +36,13 @@ export function createProvider({provider,enabled=false,key,model,endpoint,timeou
  }
  timeoutMs=metaTimeout(timeoutMs);
  if(provider==='gemini'&&!/^gemini-[a-z0-9.-]+$/.test(model))throw Error('Invalid Gemini model');
+ if(provider==='groq'&&!GROQ_MODELS.includes(model))throw Error('Invalid Groq model');
  if(provider==='self_hosted'){
   const url=new URL(endpoint);
   // Local reviewed deployment only. No arbitrary remote endpoint / redirects.
   if(model!=='qwen3-local'||url.protocol!=='http:'||!['127.0.0.1','[::1]'].includes(url.hostname)||url.username||url.password||url.search||url.hash||url.pathname!=='/v1/chat/completions')throw Error('Local Qwen endpoint required');
  }
- const build=messages=>provider==='gemini'?{systemInstruction:{parts:messages.filter(m=>m.role!=='user').map(m=>({text:m.content}))},contents:messages.filter(m=>m.role==='user').map(m=>({role:'user',parts:[{text:m.content}]})),generationConfig:{responseMimeType:'application/json',maxOutputTokens:4000}}:{model,messages,max_tokens:4000,stream:false,response_format:{type:'json_object'}};
+ const build=messages=>provider==='gemini'?{systemInstruction:{parts:messages.filter(m=>m.role!=='user').map(m=>({text:m.content}))},contents:messages.filter(m=>m.role==='user').map(m=>({role:'user',parts:[{text:m.content}]})),generationConfig:{responseMimeType:'application/json',maxOutputTokens:4000}}:provider==='groq'?{model,messages,max_tokens:4000,stream:false,response_format:{type:'json_object'},reasoning_effort:'low',include_reasoning:false}:{model,messages,max_tokens:4000,stream:false,response_format:{type:'json_object'}};
  const reservationUnits=messages=>Buffer.byteLength(JSON.stringify(build(messages)))+4000;
  const infer=async(messages,{signal:callerSignal}={})=>{
   if(!Array.isArray(messages)||!messages.length||messages.some(m=>!['developer','system','user'].includes(m?.role)||typeof m.content!=='string'))throw new MetaFailure('provider_input',400);
@@ -45,7 +52,7 @@ export function createProvider({provider,enabled=false,key,model,endpoint,timeou
   timer=setTimeout(()=>controller.abort(),timeoutMs);
   try{
    if(signal.aborted)await aborted;
-   const response=await Promise.race([fetchImpl(provider==='gemini'?`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`:endpoint,{method:'POST',redirect:'error',headers:{'content-type':'application/json',...(provider==='gemini'?{'x-goog-api-key':key}:key?{authorization:`Bearer ${key}`}:{})},body:JSON.stringify(build(messages)),signal}),aborted]);
+   const response=await Promise.race([fetchImpl(provider==='gemini'?`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`:provider==='groq'?GROQ_ENDPOINT:endpoint,{method:'POST',redirect:'error',headers:{'content-type':'application/json',...(provider==='gemini'?{'x-goog-api-key':key}:key?{authorization:`Bearer ${key}`}:{})},body:JSON.stringify(build(messages)),signal}),aborted]);
    if(!response.ok||!/application\/json/i.test(response.headers.get('content-type')??'')||!response.body)throw new MetaFailure('provider_service',response.status===429?503:502);
    reader=response.body.getReader();let size=0;const chunks=[];
    while(true){const {done,value}=await Promise.race([reader.read(),aborted]);if(done)break;size+=value.length;if(size>128*1024)throw new MetaFailure('provider_response_size');chunks.push(value);}
