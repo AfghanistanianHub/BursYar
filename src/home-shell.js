@@ -3,6 +3,7 @@ import {researchScholarships} from './research-catalog.js';
 import {pagePaths} from './router.js';
 import {ui} from './ui/copy.js';
 import {icon} from './ui/icons.js';
+import {illustration} from './ui/illustrations.js';
 import {scholarshipCard, esc} from './ui/scholarship-card.js';
 
 // The application shell: one header, one footer and one <section data-page> per
@@ -178,8 +179,10 @@ function workspacePage({c, copy, j, legend}) {
  <div class="ui-container ui-page-body">
   <nav aria-label="${esc(w.overview)}"><ol class="ui-stepper">${w.steps.map(([title, note], i) => `<li><a href="${targets[i]}"><span class="ui-stepper-index">${i + 1}</span><span><strong>${esc(title)}</strong><small>${esc(note)}</small></span></a></li>`).join('')}</ol></nav>
   <div class="ui-stack">
+   <div class="ui-ws-pair">
    <section class="ui-card ui-panel" id="ws-profile" aria-labelledby="ws-profile-title"><div class="ui-panel-head"><span class="ui-panel-index">1</span><div><h2 id="ws-profile-title">${esc(w.steps[0][0])}</h2><p>${esc(w.profileLead)}</p></div><a class="ui-button ui-button-secondary ui-button-sm" href="${pagePaths.profile}">${esc(w.openProfile)} ${icon('arrow-right', {size: 16})}</a></div><div id="workspace-overview" hidden></div></section>
    <section class="ui-card ui-panel" id="ws-source" aria-labelledby="ws-source-title"><div class="ui-panel-head"><span class="ui-panel-index">2</span><div><h2 id="ws-source-title">${esc(w.steps[1][0])}</h2><p>${esc(w.sourceLead)}</p></div><a class="ui-button ui-button-secondary ui-button-sm" href="${pagePaths.check}">${esc(w.openCheck)} ${icon('arrow-right', {size: 16})}</a></div></section>
+   </div>
    <section class="ui-card ui-panel" id="ws-assessment" aria-labelledby="ws-assessment-title"><div class="ui-panel-head"><span class="ui-panel-index">3</span><div><h2 id="ws-assessment-title">${esc(w.steps[2][0])}</h2></div></div><div id="eligibility-mount"></div></section>
    <section class="ui-card ui-panel pathfinder-panel" id="pathfinder" aria-labelledby="ws-next-title"><div class="ui-panel-head"><span class="ui-panel-index">4</span><div><h2 id="ws-next-title">${esc(w.steps[3][0])}</h2><p>${esc(copy.pathfinder.note)}</p></div></div>
     <section id="next-steps" aria-label="${esc(j.next)}"><div id="next-actions"><p class="empty-note">${esc(copy.pathfinder.empty)} <a href="${pagePaths.check}">${esc(copy.pathfinder.emptyCta)}</a></p></div></section>
@@ -243,7 +246,7 @@ function privacyPage({c}) {
 
 function notFoundPage({c}) {
  return `<section class="ui-page" data-page="notfound" aria-labelledby="notfound-title" hidden><div class="ui-container ui-empty ui-page-body">
-  <span class="ui-empty-icon">${icon('file-search', {size: 28})}</span><h1 id="notfound-title" tabindex="-1">${esc(c.notFound.title)}</h1><p>${esc(c.notFound.lead)}</p><a class="ui-button ui-button-primary" href="/">${esc(c.notFound.action)}</a>
+  ${illustration('lost')}<h1 id="notfound-title" tabindex="-1">${esc(c.notFound.title)}</h1><p>${esc(c.notFound.lead)}</p><a class="ui-button ui-button-primary" href="/">${esc(c.notFound.action)}</a>
  </div></section>`;
 }
 

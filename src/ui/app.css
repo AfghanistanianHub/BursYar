@@ -52,8 +52,14 @@ html[dir=rtl] .ui-icon-flip{transform:scaleX(-1)}
 .ui-section-alt{background:var(--paper-2); border-block:1px solid var(--line)}
 .ui-section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px 32px; flex-wrap:wrap; margin-block-end:32px}
 .ui-section-head h2{margin:0; max-inline-size:24ch}
-.ui-page-head{background:var(--surface); border-block-end:1px solid var(--line); padding-block:clamp(32px,5vw,56px) clamp(28px,4vw,40px)}
-.ui-page-head h1{font-size:var(--fs-36); margin-block-end:12px}
+/* Page heads sit on the paper: a compact title and lead, closed by one ink rule. */
+.ui-page-head{background:var(--paper); padding-block:clamp(28px,4vw,48px) 0}
+.ui-page-head>.ui-container{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px 48px; align-items:end; padding-block-end:clamp(20px,3vw,28px); background:linear-gradient(var(--ink),var(--ink)) center bottom/calc(100% - 2 * var(--gutter)) 1.5px no-repeat}
+.ui-page-head>.ui-container>:not(h1):not(.ui-lead){grid-column:1/-1}
+.ui-page-head .ui-eyebrow{display:none}
+.ui-page-head h1{font-size:clamp(2.125rem,4vw,3.25rem); margin:0}
+.ui-page-head .ui-lead{font-size:1.0625rem; color:var(--ink-2)}
+@media (max-width:820px){.ui-page-head>.ui-container{grid-template-columns:1fr}}
 .ui-page-head h1:focus{outline:none}
 .ui-page-body{padding-block:32px clamp(48px,7vw,80px)}
 .ui-stack{display:grid; gap:24px}
@@ -207,19 +213,24 @@ html[dir=rtl] .site .ui-status.ui-stamp{transform:rotate(2.5deg)}
 .ui-status[data-status=not_met]{color:var(--bad); background:var(--bad-bg)}
 .ui-badge{display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px; font-size:var(--fs-12); font-weight:600; color:var(--ink-2); background:var(--paper-2); border:1px solid var(--line); white-space:nowrap}
 .ui-badge[data-funding=full]{color:var(--accent-strong); background:var(--accent-soft); border-color:transparent}
+.ui-scholarship .ui-badge{background:transparent; border-color:transparent; padding-inline:2px; font-weight:500; color:var(--muted)}
+.ui-scholarship .ui-badge[data-funding=full]{color:var(--accent-strong); font-weight:600}
 .ui-badge-neutral{text-transform:none; letter-spacing:0}
-.ui-deadline{display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:var(--radius-control); font-size:var(--fs-14); font-weight:600; color:var(--ink); background:var(--paper-2)}
-.ui-deadline[data-deadline=soon]{color:var(--warn); background:var(--warn-bg)}
-.ui-deadline[data-deadline=past]{color:var(--muted); background:var(--paper-2); text-decoration:none}
+.ui-deadline{display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:var(--radius-control); font-size:var(--fs-14); font-weight:600; color:var(--ink); background:var(--paper-2); border-inline-start:3px solid var(--ink)}
+.ui-deadline:not([data-deadline=unknown]){border-start-start-radius:0; border-end-start-radius:0}
+.ui-deadline[data-deadline=soon]{color:var(--ink); background:var(--highlight); border-inline-start-color:var(--warn)}
+.ui-deadline[data-deadline=past]{color:var(--muted); background:var(--paper-2); border-inline-start-color:var(--line-strong); text-decoration:none}
 .ui-deadline[data-deadline=unknown]{color:var(--muted); background:transparent; border:1px dashed var(--line-strong); font-weight:500}
 
 /* ---------- Cards ---------- */
 .ui-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card); box-shadow:var(--shadow-sm)}
-.ui-scholarship{position:relative; display:flex; flex-direction:column; gap:10px; padding:20px; transition:box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--ease)}
+/* A scholarship card is an index card: the deadline is the first thing read,
+   the title is set in the display face, and only two actions sit at the foot. */
+.ui-scholarship{position:relative; display:flex; flex-direction:column; gap:10px; padding:20px 22px; transition:box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--ease)}
 .ui-scholarship:hover{box-shadow:var(--shadow-md); border-color:var(--line-strong); transform:translateY(-2px)}
 .ui-scholarship-top{display:flex; align-items:center; justify-content:space-between; gap:8px; min-block-size:28px}
 .ui-scholarship-meta{display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:0; font-size:var(--fs-12); font-weight:600; color:var(--muted)}
-.ui-scholarship-title{margin:0; font-family:var(--font-ui)!important; font-size:1.0625rem!important; font-weight:600; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.ui-scholarship-title{margin:0; font-family:var(--font-display)!important; font-size:1.25rem!important; font-weight:500; letter-spacing:-.01em; line-height:1.25; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
 .ui-scholarship-title a{color:var(--ink); text-decoration:none}
 .ui-scholarship-title a:hover{color:var(--accent-strong)}
 /* The whole card is the link target for pointer users; keyboard focus stays on the real link. */
@@ -227,11 +238,13 @@ html[dir=rtl] .site .ui-status.ui-stamp{transform:rotate(2.5deg)}
 .ui-scholarship :is(.ui-tip,.ui-scholarship-actions a,.ui-scholarship-actions button){position:relative; z-index:1}
 .ui-scholarship-provider{margin:0; font-size:var(--fs-14); color:var(--muted); display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden}
 .ui-scholarship-chips{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-block-start:4px}
-.ui-scholarship-actions{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-block-start:auto; padding-block-start:14px; border-block-start:1px solid var(--line)}
+.ui-scholarship .ui-deadline{order:-1}
+.ui-scholarship-actions{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-block-start:auto; padding-block-start:14px; border-block-start:1px dashed var(--line-strong)}
 .ui-scholarship-actions .ui-save{margin-inline-start:auto}
 .site .ui-save[aria-pressed=true]{color:var(--accent); background:var(--accent-soft)}
 .ui-flags{display:inline-flex; align-items:center}
-.ui-flags img{inline-size:20px; block-size:15px; border-radius:2px; box-shadow:0 0 0 1px rgba(15,27,45,.12); object-fit:cover}
+.ui-flags img{inline-size:28px; block-size:21px; border-radius:3px; box-shadow:0 0 0 1px rgba(20,32,46,.14); object-fit:cover}
+.ui-scholarship-meta{gap:8px!important; font-size:var(--fs-12)}
 .ui-flags img+img{margin-inline-start:-5px}
 .ui-flags-region{color:var(--muted)}
 
@@ -251,10 +264,26 @@ html[dir=rtl] .site .ui-status.ui-stamp{transform:rotate(2.5deg)}
 .ui-callout ul{margin:0; padding-inline-start:20px; display:grid; gap:6px; font-size:var(--fs-14)}
 .ui-empty{display:grid; justify-items:center; text-align:center; gap:12px; padding:48px 24px}
 .ui-empty p{margin:0; color:var(--muted); max-inline-size:52ch}
-.ui-empty-inline{padding:24px 16px; background:var(--paper); border-radius:var(--radius-card)}
+.ui-empty-inline{padding:24px 16px; background:var(--paper); border:1px dashed var(--line-strong); border-radius:var(--radius-card)}
+.ui-art{display:block; color:var(--ink); overflow:visible}
+.ui-art-paper{fill:var(--surface); stroke:var(--ink); stroke-width:1.5; stroke-linejoin:round}
+.ui-art-fold{fill:var(--paper-2); stroke:var(--ink); stroke-width:1.5; stroke-linejoin:round}
+.ui-art-ink{fill:var(--ink)}
+.ui-art-line{stroke:var(--paper-4); stroke-width:4; stroke-linecap:round}
+.ui-art-mark{fill:var(--highlight)}
+.ui-art-stamp{fill:none; stroke:var(--accent); stroke-width:1.5; stroke-dasharray:4 3}
+.ui-art-route{fill:none; stroke:var(--ink); stroke-width:1.5; stroke-dasharray:4 5; stroke-linecap:round; opacity:.6}
+.ui-art-stop{fill:var(--paper); stroke:var(--accent); stroke-width:2}
+.ui-art-dot{fill:var(--accent)}
+html[dir=rtl] .ui-art{transform:scaleX(-1)}
+.ui-page-head-detail>.ui-container{grid-template-columns:minmax(0,1fr)}
+.ui-page-head-detail h1{font-size:clamp(1.875rem,3.4vw,2.75rem); max-inline-size:30ch}
 .ui-empty-icon{display:grid; place-items:center; inline-size:52px; block-size:52px; border-radius:50%; background:var(--accent-soft); color:var(--accent)}
 
 /* ---------- Filters & toolbar ---------- */
+/* The list filters stay in reach while scanning a long list (wide screens only;
+   on phones a sticky bar would eat the viewport). */
+@media (min-width:1001px) and (min-height:700px){#research-explorer .ui-filterbar{position:sticky; inset-block-start:calc(var(--header-h) + 8px); z-index:20; box-shadow:var(--shadow-md)}}
 .ui-filterbar{display:grid; grid-template-columns:minmax(220px,2fr) repeat(4,minmax(140px,1fr)); gap:12px; align-items:end; padding:16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card); margin-block-end:16px}
 @media (min-width:1001px){#explore .ui-filterbar{grid-template-columns:minmax(220px,2fr) repeat(2,minmax(140px,1fr))}}
 @media (max-width:1000px){.ui-filterbar{grid-template-columns:1fr 1fr}.ui-field-grow{grid-column:1/-1}}
@@ -373,24 +402,33 @@ html[lang=fa] .ui-fact dt,html[lang=ps] .ui-fact dt{text-transform:none; letter-
 /* ---------- Workspace ---------- */
 .ui-stepper{list-style:none; margin:0 0 24px; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
 @media (max-width:760px){.ui-stepper{grid-template-columns:1fr 1fr}}
-.ui-stepper a{display:flex; gap:12px; align-items:center; padding:12px 14px; border-radius:var(--radius-card); background:var(--surface); border:1px solid var(--line); text-decoration:none; color:var(--ink); block-size:100%}
-.ui-stepper a:hover{border-color:var(--accent)}
+/* The overview is the same dashed route as the home page steps. */
+.ui-stepper a{position:relative; display:flex; gap:12px; align-items:center; padding:8px 4px; border-radius:var(--radius-card); background:transparent; border:0; text-decoration:none; color:var(--ink); block-size:100%}
+.ui-stepper a:hover strong{text-decoration:underline; text-underline-offset:3px}
+@media (min-width:761px){.ui-stepper li:not(:last-child) a::after{content:""; flex:1 1 24px; min-inline-size:16px; align-self:center; border-block-start:1.5px dashed var(--line-ink); opacity:.45}}
 .ui-stepper strong{display:block; font-size:var(--fs-14)}
 .ui-stepper small{display:block; font-size:var(--fs-12); color:var(--muted)}
-.ui-stepper-index,.ui-panel-index{display:grid; place-items:center; flex:0 0 auto; inline-size:30px; block-size:30px; border-radius:50%; border:2px solid var(--accent); color:var(--accent-strong); font-weight:700; font-size:var(--fs-14)}
+.ui-stepper-index,.ui-panel-index{display:grid; place-items:center; flex:0 0 auto; inline-size:36px; block-size:36px; border-radius:50%; border:1.5px solid var(--ink); background:var(--surface); color:var(--ink); font-family:var(--font-display); font-weight:500; font-size:1.0625rem; line-height:1}
+html:is([lang=fa],[lang=ps]) :is(.ui-stepper-index,.ui-panel-index){font-family:var(--font-ui); font-weight:700; font-size:var(--fs-14)}
+.ui-ws-pair{display:grid; grid-template-columns:1fr 1fr; gap:24px}
+@media (max-width:860px){.ui-ws-pair{grid-template-columns:1fr}}
+.ui-ws-pair .ui-panel-head{display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 16px}
+.ui-ws-pair .ui-panel-head>.ui-button{grid-column:2; justify-self:start; inline-size:auto; margin-block-start:10px}
 .ui-panel-head{display:flex; gap:16px; align-items:flex-start}
 .ui-panel-head>div{flex:1 1 auto}
 .ui-panel-head p{margin:0; color:var(--muted); font-size:var(--fs-14)}
 .ui-panel-head h2{margin:2px 0 4px}
-@media (max-width:640px){.ui-panel-head{flex-wrap:wrap}.ui-panel-head .ui-button{inline-size:100%}}
+@media (max-width:640px){.ui-panel-head{display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 14px}.ui-panel-head .ui-button{grid-column:1/-1; inline-size:100%}.ui-ws-pair .ui-panel-head>.ui-button{grid-column:1/-1; inline-size:100%}}
 #ws-assessment #eligibility-mount:not(:empty),#next-steps{margin-block-start:20px}
 .ui-outcomes{list-style:none; margin:20px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
 @media (max-width:820px){.ui-outcomes{grid-template-columns:1fr}}
-.ui-outcomes li{display:grid; gap:8px; align-content:start; padding:16px; border-radius:var(--radius-card); background:var(--paper); border:1px solid var(--line)}
+.ui-outcomes li{display:grid; gap:8px; align-content:start; padding:4px 20px 4px 0; border-radius:0; background:transparent; border:0; border-inline-end:1px dashed var(--line-strong)}
+.ui-outcomes li:last-child{border-inline-end:0}
+@media (max-width:820px){.ui-outcomes li{border-inline-end:0; border-block-end:1px dashed var(--line-strong); padding:0 0 16px}.ui-outcomes li:last-child{border-block-end:0}}
 .ui-outcomes .ui-status{justify-self:start}
 .ui-outcomes h3{margin:0}
 .ui-outcomes p{margin:0; font-size:var(--fs-14); color:var(--muted)}
-#next-actions .empty-note{margin:0; padding:16px; border-radius:var(--radius-card); background:var(--paper); color:var(--muted); border:0}
+#next-actions .empty-note{margin:0; padding:16px; border-radius:var(--radius-card); background:var(--paper); color:var(--muted); border:1px dashed var(--line-strong)}
 
 /* ---------- Check page ---------- */
 .ui-progress-steps{list-style:none; margin:0 0 20px; padding:0; display:flex; flex-wrap:wrap; gap:8px 24px; color:var(--muted); font-size:var(--fs-14)}

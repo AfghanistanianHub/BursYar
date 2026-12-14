@@ -3,6 +3,7 @@
 import {researchScholarships, researchDestinations, researchSourceUrl, researchCheckedOn, researchCheckedBy} from '../research-catalog.js';
 import {pagePaths} from '../router.js';
 import {ui} from './copy.js';
+import {illustration} from './illustrations.js';
 import {icon} from './icons.js';
 import {flagStack} from './flags.js';
 import {formatDay} from './format.js';
@@ -13,7 +14,7 @@ export function renderScholarshipDetail(root, id, language = 'en', now = new Dat
  const c = ui(language), d = c.detail;
  const row = researchScholarships.find(item => item.id === id);
  if (!row) {
-  root.innerHTML = `<div class="ui-container ui-empty ui-page-body"><span class="ui-empty-icon">${icon('file-search', {size: 28})}</span><h1 id="scholarship-title" tabindex="-1">${esc(d.notFound)}</h1><a class="ui-button ui-button-primary" href="${pagePaths.scholarships}">${esc(d.notFoundAction)}</a></div>`;
+  root.innerHTML = `<div class="ui-container ui-empty ui-page-body">${illustration('lost')}<h1 id="scholarship-title" tabindex="-1">${esc(d.notFound)}</h1><a class="ui-button ui-button-primary" href="${pagePaths.scholarships}">${esc(d.notFoundAction)}</a></div>`;
   return null;
  }
  const source = researchSourceUrl(row.sourceUrl);
@@ -21,7 +22,7 @@ export function renderScholarshipDetail(root, id, language = 'en', now = new Dat
  const checked = researchCheckedOn(row);
  const by = researchCheckedBy(row);
  const fact = (label, value, extra = '') => `<div class="ui-fact"><dt>${esc(label)}</dt><dd>${value}${extra}</dd></div>`;
- root.innerHTML = `<header class="ui-page-head"><div class="ui-container">
+ root.innerHTML = `<header class="ui-page-head ui-page-head-detail"><div class="ui-container">
   <a class="ui-backlink" href="${pagePaths.scholarships}">${icon('arrow-left', {size: 16})}${esc(d.back)}</a>
   <p class="ui-scholarship-meta">${flagStack(researchDestinations(row))}<span>${esc(countryLine(row, language))}</span><span aria-hidden="true">·</span><span>${esc(levelLabel(row, language))}</span></p>
   <h1 id="scholarship-title" tabindex="-1" lang="en" dir="ltr">${esc(row.title)}</h1>
@@ -30,7 +31,7 @@ export function renderScholarshipDetail(root, id, language = 'en', now = new Dat
  <div class="ui-container ui-page-body ui-detail">
   <div class="ui-detail-main ui-stack">
    <section class="ui-card ui-panel" aria-labelledby="detail-req"><h2 id="detail-req">${esc(d.requirements)}</h2>
-    <div class="ui-empty ui-empty-inline"><span class="ui-empty-icon">${icon('list', {size: 24})}</span><p><strong>${esc(d.requirementsEmpty)}</strong> ${esc(d.requirementsHint)}</p>${source ? `<button type="button" class="ui-button ui-button-primary" data-research-prepare="${esc(row.id)}">${esc(d.checkSource)}</button>` : ''}</div>
+    <div class="ui-empty ui-empty-inline">${illustration('empty', {size: 112})}<p><strong>${esc(d.requirementsEmpty)}</strong> ${esc(d.requirementsHint)}</p>${source ? `<button type="button" class="ui-button ui-button-primary" data-research-prepare="${esc(row.id)}">${esc(d.checkSource)}</button>` : ''}</div>
    </section>
    <section class="ui-callout" aria-labelledby="detail-before"><h2 id="detail-before">${icon('info', {size: 18})}${esc(d.before)}</h2><ul>${cautionList(row, language, now).map(([kind, text]) => `<li data-caution="${kind}">${esc(text)}</li>`).join('')}</ul></section>
   </div>

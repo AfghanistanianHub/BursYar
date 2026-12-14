@@ -5,6 +5,7 @@ import {researchCopy} from './research-copy.js';
 import {searchByMeaning,semanticCopy} from './research-semantic.js';
 import {ui,fill} from './ui/copy.js';
 import {icon} from './ui/icons.js';
+import {illustration} from './ui/illustrations.js';
 import {formatDay} from './ui/format.js';
 import {scholarshipCard} from './ui/scholarship-card.js';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -116,7 +117,7 @@ export function mountResearchExplorer(root,language='en',prepareAnalysis) {
     ${storageFailed?`<p role="status" class="ui-error">${esc(t.storageError)}</p>`:''}</div>
    </details>
    ${recent}
-   <div class="ui-grid ui-grid-3 listing">${ordered.map(row=>scholarshipCard(row,lang,{saved:saved.includes(row.id)})).join('')}</div>${ordered.length?'':`<div class="ui-empty"><span class="ui-empty-icon">${icon('search',{size:24})}</span><p class="empty-note">${esc(t.empty)}</p>${active?`<button type="button" class="ui-button ui-button-secondary" id="research-reset">${esc(c.list.emptyAction)}</button>`:''}</div>`}</section>`;
+   <div class="ui-grid ui-grid-3 listing">${ordered.map(row=>scholarshipCard(row,lang,{saved:saved.includes(row.id)})).join('')}</div>${ordered.length?'':`<div class="ui-empty">${illustration('empty',{size:112})}<p class="empty-note">${esc(t.empty)}</p>${active?`<button type="button" class="ui-button ui-button-secondary" id="research-reset">${esc(c.list.emptyAction)}</button>`:''}</div>`}</section>`;
   const newSearch=root.querySelector('#research-search');
   if(existingSearch){newSearch.replaceWith(existingSearch);existingSearch.value=state.q;existingSearch.setAttribute('aria-label',t.search);}
   else {
