@@ -1,0 +1,57 @@
+import {chromium, expect} from '@playwright/test';
+import {createServer} from 'vite';
+
+// A signed-out #dashboard address must explain itself whatever happened to
+// sign-in: a normal signed-out answer, sign-in not configured on this build,
+// or Firebase failing to start (offline, blocked script, network error). In
+// every case the account dialog opens with the reason instead of the private
+// address silently showing the homepage.
+const authModes = {
+  signedOut: 'export async function onAuthChange(callback) { callback(null); return () => {}; }',
+  notConfigured: "export async function onAuthChange() { throw Error('Firebase sign-in is not configured'); }",
+  offline: "export async function onAuthChange() { throw Object.assign(Error('network'), {code:'auth/network-request-failed'}); }"
+};
+const reasons = {
+  en: 'Sign in to open your dashboard.',
+  fa: 'برای باز کردن پیشخوان وارد حساب شوید.',
+  ps: 'د خپلې کاري پاڼې د پرانیستلو لپاره ننوځئ.'
+};
+const server = await createServer({server:{host:'127.0.0.1',port:0}});
+let browser;
+try {
+  await server.listen();
+  browser = await chromium.launch();
+  const base = 'http://127.0.0.1:' + server.httpServer.address().port;
+  for (const [mode, onAuthChange] of Object.entries(authModes)) {
+    for (const [language, reason] of Object.entries(reasons)) {
+      const context = await browser.newContext({viewport:{width:390,height:844}});
+      await context.addInitScript(value => localStorage.setItem('bursyar-language', value), language);
+      const page = await context.newPage();
+      await page.route('**/src/auth.js', route => route.fulfill({
+        contentType:'text/javascript',
+        body:`
+          ${onAuthChange}
+          export async function signOut() {}
+          export async function getInferenceToken() { throw Error('Unexpected protected request'); }
+          export function keepSignedIn() { return false; }
+          export function setKeepSignedIn() {}
+          export async function getAccountCapability() { return {authenticated:false, enrolled:false, enrollment:'closed_pilot'}; }
+          export async function signIn() { throw Error('Firebase sign-in is not configured'); }`
+      }));
+      await page.goto(base + '/#dashboard/saved');
+      const account = page.locator('details.account').filter({has:page.locator('#account-controls')});
+      try {
+        await expect(account, `${mode}/${language}: account dialog opens`).toHaveAttribute('open', '', {timeout:15000});
+        await expect(account.locator('#account-controls [role=status]'), `${mode}/${language}: reason shown`).toHaveText(reason);
+      } catch (error) {
+        console.error(JSON.stringify({event:'signed_out_browser', passed:false, mode, language}));
+        throw error;
+      }
+      await context.close();
+    }
+  }
+  console.log(JSON.stringify({event:'signed_out_browser', passed:true, modes:Object.keys(authModes), languages:Object.keys(reasons)}));
+} finally {
+  await browser?.close();
+  await server.close();
+}

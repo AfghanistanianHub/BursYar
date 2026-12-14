@@ -690,6 +690,10 @@ onAuthChange(user=>{
  if(signedIn)ensureMount('dashboard');
  if(!authResolved){authResolved=true;promptDashboardSignIn();}
 }).catch(error=>{
+ // Sign-in could not start (offline, blocked script, or not configured). The
+ // student is signed out either way, so a #dashboard address still explains
+ // itself instead of silently showing the homepage.
+ if(!authResolved){authResolved=true;promptDashboardSignIn();}
  // No Firebase configuration is an expected deployment state, not a client fault:
  // the account control stays signed out and a sign-in attempt explains the setup.
  if(error?.message==='Firebase sign-in is not configured')return;

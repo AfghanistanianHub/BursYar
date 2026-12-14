@@ -134,6 +134,7 @@ jobs:
       # the job workspace as evidence and ignored by git.
       - run: node verification/dashboard-visual.mjs
       - run: node verification/auth-feedback-browser.mjs
+      - run: node verification/signed-out-browser.mjs
       - run: node verification/research-browser.mjs
       - run: node verification/semantic-search-cancellation.mjs
       - run: node verification/document-review-browser.mjs
