@@ -71,3 +71,27 @@ test('a server without the offer keeps the panel hidden for a signed-in student'
  await panel.ready;await flush();
  assert.equal(panel.section.hidden,true);
 });
+
+test('a signed-in account outside the pilot sees why AI reading is missing', async () => {
+ const {mountAiConsent,aiConsentCopy}=await import('../src/ai-consent.js');
+ const text=node=>[node.textContent,...(node.children??[]).map(text)].join(' ');
+ const refused=mountAiConsent({before(){}},'fa',{doc:fakeDocument(),onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>'token',fetchImpl:async()=>json(403,{error:'Sign in with an approved account',code:'account_not_enrolled'})});
+ await refused.ready;await flush();
+ assert.equal(refused.section.hidden,false);
+ assert.match(text(refused.section),new RegExp(aiConsentCopy.fa.notEnrolled));
+ const broken=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>'token',fetchImpl:async()=>json(503,{error:'AI consent unavailable'})});
+ await broken.ready;await flush();
+ assert.equal(broken.section.hidden,false);
+ assert.match(text(broken.section),/Could not check AI reading/);
+ // A missing session stays quiet: the page already offers sign-in.
+ const signedOut=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>{throw Error('Sign in required');},fetchImpl:async()=>{throw Error('unexpected');}});
+ await signedOut.ready;await flush();
+ assert.equal(signedOut.section.hidden,true);
+ const tokenFailed=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>{throw Object.assign(Error('network'),{code:'auth/network-request-failed'});},fetchImpl:async()=>{throw Error('unexpected');}});
+ await tokenFailed.ready;await flush();
+ assert.equal(tokenFailed.section.hidden,false);
+ assert.match(text(tokenFailed.section),/Could not check AI reading/);
+ const noAuth=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async()=>{throw Error('Firebase sign-in is not configured');},getToken:async()=>{throw Error('Firebase sign-in is not configured');},fetchImpl:async()=>{throw Error('unexpected');}});
+ await noAuth.ready;await flush();
+ assert.equal(noAuth.section.hidden,true);
+});
