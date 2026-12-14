@@ -273,10 +273,9 @@ try {
 
   // Journey: conflicting evidence is surfaced and never silently applied.
   const documentsPanel = dashboard.locator('#documents');
+  const conflictText = 'SYNTHETIC CONFLICT ONLY\nIssuer: Example University\nDegree: bachelor\nDegree: master';
   await documentsPanel.locator('.document-paste summary').click();
-  await documentsPanel.locator('.document-paste textarea').fill(
-    'SYNTHETIC CONFLICT ONLY\nIssuer: Example University\nDegree: bachelor\nDegree: master'
-  );
+  await documentsPanel.locator('.document-paste textarea').fill(conflictText);
   await dashboard.locator('#document-consent').check();
   await documentsPanel.getByRole('button', {name: 'Upload and inspect'}).click();
   await expect(documentsPanel.getByText('Conflicting values were found.')).toBeVisible();
@@ -290,13 +289,21 @@ try {
   // Journey: uploading the same document again keeps its own record but says so,
   // then deleting the copy leaves the original untouched.
   const beforeCopy = documents.list(session.localId).length;
+  // A save empties the pasted text and consent, so sending the same text again is
+  // a deliberate second paste with fresh consent.
+  await documentsPanel.locator('.document-paste summary').click();
+  await documentsPanel.locator('.document-paste textarea').fill(conflictText);
+  await dashboard.locator('#document-consent').check();
   await documentsPanel.getByRole('button', {name: 'Upload and inspect'}).click();
   await expect(documentsPanel.locator('.document-duplicate-note')).toBeVisible();
   await expect(documentsPanel.locator('#document-chooser')).toContainText('duplicate');
   assert.equal(documents.list(session.localId).length, beforeCopy + 1, 'the copy keeps its own consent record');
   await documentsPanel.locator('#document-reader-heading').scrollIntoViewIfNeeded();
   await capture('04c-duplicate-1280-en');
+  // Deleting takes a confirming second click.
   await documentsPanel.getByRole('button', {name: 'Delete document and linked profile facts'}).click();
+  assert.equal(documents.list(session.localId).length, beforeCopy + 1, 'the first click deletes nothing');
+  await documentsPanel.getByRole('button', {name: 'Click again to delete this document and its linked profile facts'}).click();
   await expect(documentsPanel.locator('.document-source')).toHaveCount(0);
   await expect(documentsPanel.locator('.document-duplicate-note')).toHaveCount(0);
   assert.equal(await documentsPanel.evaluate(el => el.dataset.documentStage), 'upload', 'an emptied reader returns the rail to intake');

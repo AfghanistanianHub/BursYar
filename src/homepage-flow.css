@@ -169,7 +169,7 @@ html[dir=rtl] .site .bx-hero .by-story-paper{transform:rotate(3.5deg)}
   margin-inline-start:2px;
   vertical-align:-.12em;
   background:#1e3a5f;
-  animation:by-story-caret 1.2s steps(1) infinite;
+  animation:by-story-caret 1.2s steps(1) 4;
 }
 .site .bx-hero .by-story-route{
   position:absolute;

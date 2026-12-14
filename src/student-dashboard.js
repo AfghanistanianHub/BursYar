@@ -1,7 +1,7 @@
 import {dashboardCopy, requirementStateCopy} from './dashboard-copy.js';
 import {mountPersonalDetails} from './personal-details.js';
 import {formatLocalizedDate} from './localized-date.js';
-import {documentLibrarySnapshot, openPendingDocument} from './documents.js';
+import {documentLibrarySnapshot, mountDocuments, openPendingDocument} from './documents.js';
 import {buildReadiness, recommendLeads} from './dashboard-progress.js';
 import {loadProfile, profileSnapshot, subscribeProfile} from './profile-cache.js';
 import {researchScholarships, researchSourceUrl} from './research-catalog.js';
@@ -73,6 +73,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  const t = dashboardCopy[language] ?? dashboardCopy.en;
  const evidenceCopy = requirementStateCopy[language] ?? requirementStateCopy.en;
  const site = root.previousElementSibling;
+ const siteTitle = document.title;
  const accountControls = site.querySelector('#account-controls');
  const originalAccount = accountControls.parentElement;
  const accountFooter = accountControls.nextElementSibling;
@@ -101,7 +102,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    </div>
   </header>
   <div class="dashboard-layout">
-   <nav class="dashboard-nav" aria-label="${t.home}">${navigation}</nav>
+   <nav class="dashboard-nav" aria-label="${t.navLabel ?? t.home}">${navigation}</nav>
    <main class="dashboard-main">
     <h1 id="dashboard-title" tabindex="-1"></h1>
     <div class="dashboard-panel"></div>
@@ -240,7 +241,8 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   const library = documentLibrarySnapshot();
   const stepLabels = {profile:t.stepProfile, documents:t.stepDocuments, assessment:t.stepAssessment, shortlist:t.stepShortlist};
   const stepDetails = {
-   profile: () => readiness.steps[0].state === 'unknown' ? t.stateUnknown :
+   profile: () => readiness.steps[0].state === 'unavailable' ? (profileState === 'unavailable' ? t.profileNotEnrolled : t.profileTemporary) :
+    readiness.steps[0].state === 'unknown' ? t.stateUnknown :
     readiness.steps[0].count ? count(readiness.steps[0].count,t.factCount) : t.stateTodo,
    documents: () => documents === undefined ? t.stateUnknown :
     documents === null ? t.unavailableDocuments :
@@ -249,7 +251,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    assessment: () => plans.length ? count(plans.length, t.planCount) : assessment ? t.assessmentReady : t.noAssessment,
    shortlist: () => saved ? count(saved,t.savedCount) : t.noSaved
   };
-  const stateLabels = {done:t.stateDone, next:t.stateNext, not_started:t.stateTodo, unknown:t.stateUnknown};
+  const stateLabels = {done:t.stateDone, next:t.stateNext, not_started:t.stateTodo, unknown:t.stateUnknown, unavailable:t.stateUnavailable};
   // One primary action, chosen from the same data as the checklist. It never
   // claims eligibility, and a loading document list is not shown as "add one".
   let next;
@@ -274,7 +276,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    </li>`;
   }).join('');
   let leadsBody;
-  if (profileState !== 'ready') leadsBody = `<p class="dashboard-note">${profileState === 'idle' || profileState === 'loading' ? t.stateUnknown : t.profileUnavailable}</p>`;
+  if (profileState !== 'ready') leadsBody = `<p class="dashboard-note">${profileState === 'idle' || profileState === 'loading' ? t.stateUnknown : profileState === 'unavailable' ? t.profileNotEnrolled : t.profileTemporary}</p>`;
   else if (!leads.level) leadsBody = `<p class="dashboard-note">${t.leadsNoLevel}</p>`;
   else if (!leads.rows.length) leadsBody = `<p class="dashboard-note">${t.leadsNoMatch}</p>`;
   else leadsBody = `<ul class="dashboard-leads">${leadItems}</ul><a class="dashboard-text-link" href="#research-explorer-mount">${t.leadsBrowse}</a>`;
@@ -304,6 +306,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
       <div><h3>${stepLabels[step.key]}</h3><p>${stepDetails[step.key]()}</p></div>
       <span class="dashboard-step-state">${stateLabels[step.state]}</span></li>`).join('')}
     </ol>
+    ${readiness.unavailable ? `<p class="dashboard-note dashboard-retry"><span role="status">${t.statusTemporary}</span> <button type="button" class="dashboard-text-link" data-dashboard-retry>${t.retryStatus}</button></p>` : ''}
    </section>
    <section class="dashboard-leads-section" aria-labelledby="dashboard-leads-title">
     <h2 id="dashboard-leads-title">${t.leadsTitle}</h2>
@@ -317,11 +320,20 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    </section>`;
   // The profile is private and only fetched once per page; the cache announces
   // the result so the checklist and leads fill in without a reload.
-  void loadProfile(async () => {
-   const token = await getInferenceToken();
-   return documentRequest('/api/profile', {token});
+  void loadProfile(profileLoader);
+  panel.querySelector('[data-dashboard-retry]')?.addEventListener('click', event => {
+   // A temporary failure (503, offline, a cold start) is retried only when the
+   // student asks; the document list is requested again by remounting it.
+   event.currentTarget.disabled = true;
+   const mount = document.querySelector('#documents-mount');
+   if (mount) mountDocuments(mount, language);
+   void loadProfile(profileLoader, {retry: true}).then(() => { if (view === 'home' && root.isConnected) renderHome(); });
   });
  }
+ const profileLoader = async () => {
+  const token = await getInferenceToken();
+  return documentRequest('/api/profile', {token});
+ };
  // The application plan turns one reviewed assessment into a durable record the
  // student can return to: each unmet or unknown requirement keeps its quoted
  // source line, the action it needs, the evidence that would resolve it, and a
@@ -838,10 +850,13 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    clearTimeout(timer); confirming = false;
    exportButton.disabled = deleteButton.disabled = true; status.textContent = t.privacyBusy;
    try {
+    // The erase applies to the account signed in when the student confirmed.
+    // Its device plans are the ones cleared, even if the account changes while
+    // the request is in flight.
+    const erased = await awaitAccount();
     const token = await getInferenceToken();
     await documentRequest('/api/erase', {token, method: 'DELETE'});
     // "Delete all my data" must include the device-only plans for this account.
-    const erased = await awaitAccount();
     if (erased) clearPlans(storage(), erased);
     status.textContent = t.deleted;
     refreshPersonalDetails();
@@ -884,6 +899,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   site.hidden = !!view;
   panel.replaceChildren();
   if (!view) {
+   document.title = siteTitle;
    originalAccount.insertBefore(accountControls, accountFooter);
    if (wasOpen) {
     // The tools are back in the public page: let the shell show the view that
@@ -903,6 +919,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   originalAccount.close?.();
   account.append(accountControls);
   title.textContent = view === 'home' ? t.title : t[view];
+  // Every dashboard view is a separate location for history, bookmarks and
+  // screen-reader view changes, so the tab title must follow it.
+  document.title = `${title.textContent} · ${brand}`;
   for (const link of root.querySelectorAll('.dashboard-nav-link')) {
    if (link.hash === routes[view]) link.setAttribute('aria-current','page');
    else link.removeAttribute('aria-current');
@@ -932,7 +951,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    if (link.route === view) void revealTool(link);
   }
  }
- root.addEventListener('click', event => {
+ // The root element survives every render, so replace its handler instead of
+ // adding another one each time the dashboard is mounted.
+ const onClick = event => {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest('a');
   if (!link) return;
@@ -963,7 +984,10 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     target.focus({preventScroll:true});
    }
   }
- });
+ };
+ root.__dashboardCleanup?.();
+ root.addEventListener('click', onClick);
+ root.__dashboardCleanup = () => root.removeEventListener('click', onClick);
  subscribeProfile(() => {
   // A detached dashboard (language switch rebuilt the shell) must not paint
   // into the removed document.

@@ -49,8 +49,10 @@ export function buildReadiness({profile, documents, assessment, savedCount, prof
  const steps = [
   // Until the profile request answers, an empty fact list means unknown, not an
   // empty profile: claiming "not started" would misdescribe a returning student.
-  {key: 'profile', state: profileState !== 'ready' ? 'unknown' : facts.length ? 'done' : 'not_started', count: facts.length},
-  {key: 'documents', state: total === null ? 'unknown' : total === 0 ? 'not_started' : pending ? 'next' : 'done', count: total, pending},
+  // A failed or refused request is "unavailable", which the student can retry;
+  // it is never shown as still checking or as an empty account.
+  {key: 'profile', state: profileState === 'error' || profileState === 'unavailable' ? 'unavailable' : profileState !== 'ready' ? 'unknown' : facts.length ? 'done' : 'not_started', count: facts.length},
+  {key: 'documents', state: documents === null ? 'unavailable' : total === null ? 'unknown' : total === 0 ? 'not_started' : pending ? 'next' : 'done', count: total, pending},
   {key: 'assessment', state: assessment ? 'done' : 'not_started'},
   {key: 'shortlist', state: saved ? 'done' : 'not_started', count: saved}
  ];
@@ -64,7 +66,8 @@ export function buildReadiness({profile, documents, assessment, savedCount, prof
   steps,
   next,
   done: steps.filter(step => step.state === 'done').length,
-  started: steps.filter(step => step.state !== 'not_started' && step.state !== 'unknown').length,
+  started: steps.filter(step => !['not_started', 'unknown', 'unavailable'].includes(step.state)).length,
+  unavailable: steps.some(step => step.state === 'unavailable'),
   leadCount: Math.min(facts.filter(fact => ['degree', 'targetDegree'].includes(fact.key)).length, 1)
  };
 }

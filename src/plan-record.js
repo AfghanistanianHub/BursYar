@@ -159,6 +159,11 @@ export function fitRecord(record) {
   history = history.slice(1);
   next = { ...record, history };
  }
+ // The account's copy carried on a conflict marker is a convenience for
+ // "Use the account version". It gives way before the student's own work does.
+ if (recordBytes(next) > MAX_RECORD_BYTES && plain(next.conflict) && next.conflict.accountValue !== null) {
+  next = { ...next, conflict: { ...next.conflict, accountValue: null } };
+ }
  return next;
 }
 

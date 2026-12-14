@@ -379,7 +379,8 @@ function notesBlock(record, {t, language, formatDate, commit}) {
   if (!value) { input.focus(); return; }
   if (record.notes.length >= 20) { status.textContent = t.planNoteLimit; status.hidden = false; return; }
   status.hidden = true;
-  input.value = '';
+  // The text stays in the field until the note is saved: a refused or failed
+  // save must not lose what the student wrote. A saved note settles the draft.
   commit(current => addNote(current, value));
  });
  form.append(labelFor(t.planNotesLabel, noteId), input, add, status);
@@ -422,7 +423,7 @@ function conflictBlock(record, {t, language, formatDate, commit}) {
  const text = document.createElement('p');
  const index = {done: 0, status: 1, statusSetAt: 2, deadline: 3, notes: 4, plan: 5, delete: 6, tasks: 7}[record.conflict.field] ?? 0;
  const fieldLabel = Array.isArray(t.planConflictField) ? t.planConflictField[index] : String(t.planConflictField);
- text.textContent = `${t.planSyncConflict} (${fieldLabel})`;
+ text.textContent = record.conflict.field === 'capacity' && t.planSyncCapacity ? t.planSyncCapacity : `${t.planSyncConflict} (${fieldLabel})`;
  const meta = document.createElement('p');
  meta.className = 'dashboard-plan-field-note';
  meta.textContent = formatDate(record.conflict.detectedAt, language);

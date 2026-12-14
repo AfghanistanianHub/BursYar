@@ -13,10 +13,10 @@ function accessRequestUrl(){
  const value=import.meta.env.VITE_ACCESS_REQUEST_URL;
  try{const url=new URL(value);return url.protocol==='https:'?url.href:null;}catch{return null;}
 }
-export function mountSignInAction(language='en'){
+export function mountSignInAction(language='en',noteText){
  const t=signInActionCopy[language]??signInActionCopy.en;
  const wrap=document.createElement('div');wrap.className='sign-in-action';
- const note=document.createElement('p');note.textContent=t.note;
+ const note=document.createElement('p');note.textContent=noteText??t.note;
  const keepLabel=document.createElement('label');keepLabel.className='sign-in-keep';
  const keep=document.createElement('input');keep.type='checkbox';keep.checked=keepSignedIn();
  const keepText=document.createElement('span');keepText.textContent=t.keepSignedIn;

@@ -74,6 +74,8 @@ try {
   await form.locator('input[type=file]').setInputFiles({name: 'one.txt', mimeType: 'text/plain', buffer: Buffer.from('SYNTHETIC LIBRARY DOC ONE\nDegree: bachelor')});
   await form.locator('button[type=submit]').click();
   await expect(page.locator('.document-source')).toContainText('SYNTHETIC LIBRARY DOC ONE', {timeout: 20000});
+  // A successful save clears consent, so each upload is consented to again.
+  await form.locator('input[type=checkbox]').check();
   await form.locator('input[type=file]').setInputFiles({name: 'two.txt', mimeType: 'text/plain', buffer: Buffer.from('SYNTHETIC LIBRARY DOC TWO\nGPA: 3.4/4')});
   await form.locator('button[type=submit]').click();
   await expect(page.locator('.document-source')).toContainText('SYNTHETIC LIBRARY DOC TWO', {timeout: 20000});
@@ -228,7 +230,12 @@ try {
   await page.locator('#documents > div > form button').click();
   await expect(page.locator('.document-claim')).toHaveCount(0, {timeout: 20000});
   check('LIB-REVIEWED-PROFILE', documents.profile(userA).degree?.value === 'bachelor', 'profile holds reviewed fact');
-  await page.locator('#documents > div > button').click();
+  // Deleting is two taps: the first only asks for confirmation.
+  const deleteButton = page.locator('#documents > div > button');
+  await deleteButton.click();
+  await expect(page.locator('.document-source')).toHaveCount(1);
+  check('LIB-DELETE-CONFIRM', documents.list(userA).length === 2, 'first tap deletes nothing');
+  await deleteButton.click();
   await expect(page.locator('.document-source')).toHaveCount(0, {timeout: 20000});
   await expect.poll(async () => librarySelect.locator('option').count(), {timeout: 20000}).toBe(1);
   const remaining = await librarySelect.locator('option').evaluateAll(els => els.map(el => el.value));

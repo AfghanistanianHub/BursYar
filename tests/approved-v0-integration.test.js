@@ -57,3 +57,32 @@ test('source analysis distinguishes source review from supported eligibility res
  assert.match(eligibility,/data-status="\$\{r\.status\}"/);
  assert.match(eligibility,/t\.state\[assessment\.summary\]/);
 });
+
+test('the footer keeps the approved early-preview notice in every language', async () => {
+ const {translations} = await import('../src/i18n.js');
+ const preview = {en: 'Early development preview · ', fa: 'نسخه توسعه اولیه · ', ps: 'لومړنۍ ازمایښتي نسخه · '};
+ for (const [language, prefix] of Object.entries(preview)) {
+  assert.ok(translations[language].footnote.startsWith(prefix), `${language} footnote says this is a preview`);
+ }
+});
+
+test('the About note keeps its approved place inside the research card', () => {
+ // #about is focused on arrival (main.js); its look is the approved one, with
+ // no separate band added around it.
+ assert.doesNotMatch(read('design-system.css'), /\.site #about\{/);
+});
+
+test('the verification menu and panel keep their approved names', async () => {
+ const {dashboardCopy} = await import('../src/dashboard-copy.js');
+ const {verificationCopy} = await import('../src/verifications.js');
+ const approved = {
+  en: ['Verification', 'Verify', 'Credential verification'],
+  fa: ['تأیید مدارک', 'تأیید', 'تأیید اصالت مدارک'],
+  ps: ['د سند تایید', 'تایید', 'د سند اصالت تایید']
+ };
+ for (const [language, [menu, mobile, title]] of Object.entries(approved)) {
+  assert.equal(dashboardCopy[language].verifications, menu, `${language} menu label`);
+  assert.equal(dashboardCopy[language].mobileVerifications, mobile, `${language} mobile label`);
+  assert.equal(verificationCopy[language].title, title, `${language} panel title`);
+ }
+});

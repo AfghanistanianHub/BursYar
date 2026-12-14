@@ -459,9 +459,12 @@ try{
   await observe('G03','guest profile save: what the user is told and offered',async()=>{
     await gpage.locator('#profile-degree').selectOption('bachelor');
     await gpage.locator('#profile-form input[type=checkbox]').check();
-    await gpage.locator('#profile-form button[type=submit]').click();
-    await gpage.waitForTimeout(800);
-    const status=await text(gpage,'#profile-form [role=status]');
+    const submit=gpage.locator('#profile-form button[type=submit]');
+    // A guest cannot save to an account, so the button may be disabled with
+    // the sign-in action beside it; record that instead of timing out.
+    const disabled=await submit.isDisabled();
+    if(!disabled){await submit.click();await gpage.waitForTimeout(800);}
+    const status=(disabled?'save disabled for guest; ':'')+await text(gpage,'#profile-form [role=status]');
     const signInActions=await gpage.locator('#profile button, #profile a').evaluateAll(nodes=>nodes.filter(node=>/sign in|ورود|ننوتل/i.test(node.textContent??'')).length);
     return `status="${status}"; in-panel sign-in actions=${signInActions}`;
   });
@@ -496,7 +499,9 @@ try{
     return `site shown; pending route kept=${await gpage.evaluate(()=>location.hash)}`;
   });
   await check('G06b','signing in from a private dashboard deep link opens that dashboard view',async()=>{
-    await gpage.locator('.site .account summary').click();
+    // A signed-out #dashboard deep link opens the account dialog by itself and
+    // says why; open it only if it is not already showing.
+    if(!(await gpage.locator('.site details.account').evaluate(el=>el.open)))await gpage.locator('.site .account summary').click();
     await gpage.locator('#account-controls button').first().click();
     await gpage.waitForSelector('#student-dashboard #documents-mount',{timeout:10000});
     return `dashboard documents view opened at ${await gpage.evaluate(()=>location.hash)}`;
@@ -539,7 +544,9 @@ try{
     return 'no malformed icon paths; no console errors';
   });
 
-  await writeFileSync('verification/artifacts/journey-audit.json',JSON.stringify({mode:'BROWSER_WITH_MOCK_IDENTITY_AND_REAL_LOCAL_API',liveInference:false,liveGoogleSignIn:false,generatedAt:new Date().toISOString(),consoleErrors,cases:results},null,2));
+  // The artifacts folder is git-ignored, so a clean checkout does not have it.
+  mkdirSync('verification/artifacts',{recursive:true});
+  writeFileSync('verification/artifacts/journey-audit.json',JSON.stringify({mode:'BROWSER_WITH_MOCK_IDENTITY_AND_REAL_LOCAL_API',liveInference:false,liveGoogleSignIn:false,generatedAt:new Date().toISOString(),consoleErrors,cases:results},null,2));
   const failures=results.filter(item=>item.status==='fail');
   console.log(results.map(item=>`${item.status==='pass'?'PASS':item.status==='fail'?'FAIL':'NOTE'} ${item.id} ${item.step}${item.detail?` — ${item.detail}`:''}`).join('\n'));
   console.log(`\n${results.filter(item=>item.status==='pass').length} passed, ${failures.length} failed, ${results.filter(item=>item.status==='observation').length} observation(s); console errors: ${consoleErrors.length}`);

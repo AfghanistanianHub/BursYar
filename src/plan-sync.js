@@ -9,7 +9,7 @@
 // student can see and reverse the decision. Nothing is deleted to resolve a
 // conflict.
 import {fitRecord, isPlanRecord, isTaskList, sameRecordContent, withConflict, MAX_NOTES, MAX_HISTORY, MAX_TASKS} from './plan-record.js';
-import {applyServerRows, loadOutbox, loadPlans, saveRecord, settleOp} from './plan-store.js';
+import {applyServerRows, loadOutbox, loadPlans, pendingOp, rebaseOp, saveRecord, settleOp} from './plan-store.js';
 
 const clone = value => (value === undefined ? undefined : structuredClone(value));
 const json = value => JSON.stringify(value ?? null);
@@ -54,12 +54,12 @@ export function mergeTasks(base, local, remote) {
   return next;
  });
  const added = [...remoteById.values()].sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
- const room = Math.max(0, MAX_TASKS - merged.length);
- const tasks = [...merged, ...clone(added.slice(0, room))];
- // Tasks that cannot fit are never dropped silently: they are reported in the
- // conflict marker so the student can see that the account holds more.
- const overflow = clone(added.slice(room));
- return {tasks: isTaskList(tasks) ? tasks : ours, conflicts: [...conflicts, ...overflow].slice(0, 5)};
+ // A union larger than a record can hold cannot be uploaded without deleting
+ // someone's task. Report it as a capacity problem for the student to resolve
+ // instead of truncating either side.
+ if (merged.length + added.length > MAX_TASKS) return {tasks: Array.isArray(local) ? clone(local) : undefined, conflicts, overflow: true};
+ const tasks = [...merged, ...clone(added)];
+ return {tasks: isTaskList(tasks) ? tasks : ours, conflicts: conflicts.slice(0, 5), overflow: false};
 }
 
 // `base` is the record last synced with the account. A missing base means this
@@ -73,29 +73,45 @@ export function mergeRecords(base, local, remote, { now = new Date() } = {}) {
  const ancestor = isPlanRecord(base) ? base : null;
  const merged = clone(local);
  const conflicts = [];
+ let capacity = false;
  for (const field of ['done', 'status', 'statusSetAt', 'deadline', 'notes']) {
   const remoteChanged = !ancestor || json(ancestor[field]) !== json(remote[field]);
   if (!remoteChanged) continue;
-  if (!ancestor || json(local[field]) === json(ancestor[field])) {
+  if (json(local[field]) === json(remote[field])) continue;
+  // Without an ancestor nothing says which side changed. Only a field this
+  // device never filled in can take the account's value without a decision.
+  const untouched = ancestor ? json(local[field]) === json(ancestor[field]) : isEmptyField(field, local[field]);
+  if (untouched) {
    merged[field] = clone(remote[field]);
    continue;
   }
-  if (json(local[field]) === json(remote[field])) continue;
+  if (field === 'statusSetAt') continue; // follows the status decision below
   if (field === 'done') {
    // A step completed on either device is completed; unchecking one must not
    // erase the other device's completion without a human deciding.
    merged.done = [...new Set([...(local.done ?? []), ...(remote.done ?? [])])].slice(0, 100);
    conflicts.push({field: 'done', accountValue: clone(remote.done)});
   } else if (field === 'notes') {
-   merged.notes = unionById(remote.notes ?? [], local.notes ?? []).slice(-MAX_NOTES);
-   conflicts.push({field: 'notes', accountValue: (remote.notes ?? []).map(note => note.text).slice(-3)});
+   const union = unionById(remote.notes ?? [], local.notes ?? []);
+   // Keep whole note records so "Use the account version" yields a valid
+   // record; an over-full union is a capacity problem, never a truncation.
+   if (union.length > MAX_NOTES) capacity = true;
+   else merged.notes = union;
+   conflicts.push({field: 'notes', accountValue: clone(remote.notes ?? [])});
   } else {
    conflicts.push({field, accountValue: clone(remote[field])});
   }
  }
  const taskMerge = mergeTasks(ancestor?.tasks, local.tasks, remote.tasks);
- if (taskMerge.tasks !== undefined && json(taskMerge.tasks) !== json(local.tasks)) merged.tasks = taskMerge.tasks;
+ if (taskMerge.overflow) capacity = true;
+ else if (taskMerge.tasks !== undefined && json(taskMerge.tasks) !== json(local.tasks)) merged.tasks = taskMerge.tasks;
  if (taskMerge.conflicts.length) conflicts.push({field: 'tasks', accountValue: taskMerge.conflicts});
+ if (capacity) {
+  // Nothing is uploaded: the device keeps its own record and says why, and the
+  // queued write stays queued until the student makes room.
+  const counts = {notes: (remote.notes ?? []).length, tasks: Array.isArray(remote.tasks) ? remote.tasks.length : 0};
+  return {record: withConflict(local, {field: 'capacity', accountValue: counts}, {now}), conflicts: [...conflicts, {field: 'capacity', accountValue: counts}], blocked: true};
+ }
  // The evaluated plan is replaced whole by the newer evaluation. Two different
  // evaluations with the same timestamp keep the local one and record the
  // account's, because choosing silently would hide that they disagree.
@@ -111,6 +127,12 @@ export function mergeRecords(base, local, remote, { now = new Date() } = {}) {
  merged.createdAt = Date.parse(local.createdAt) <= Date.parse(remote.createdAt) ? local.createdAt : remote.createdAt;
  const marker = conflicts[0] ?? (local.conflict && !conflicts.length ? local.conflict : null);
  return {record: fitRecord(withConflict(merged, marker, {now})), conflicts};
+}
+
+function isEmptyField(field, value) {
+ if (field === 'done' || field === 'notes') return !Array.isArray(value) || value.length === 0;
+ if (field === 'status') return value === 'preparing';
+ return value === null || value === undefined;
 }
 
 const requestId = () => {
@@ -175,14 +197,46 @@ export async function syncPlans({storage, accountId, request, now = new Date()} 
     let expected = op.version;
     let record = op.record;
     let settled = false;
+    let capacity = false;
     for (let attempt = 0; attempt < 2 && !settled; attempt += 1) {
      try {
       const result = await request(path, {method: 'PUT', body: {version: expected, requestId: attempt === 0 ? op.requestId : requestId(), record}});
       if (!result || result.ok !== true || !isPlanRecord(result.record)) throw Object.assign(Error('malformed'), {code: 'unsupported'});
-      saveRecord(storage, accountId, withConflict(result.record, null, {now}), {
-       version: result.version, serverUpdatedAt: result.updatedAt, base: result.record
-      });
-      settleOp(storage, accountId, op.id);
+      const queued = pendingOp(storage, accountId, op.id);
+      if (queued && queued.requestId !== op.requestId) {
+       // The student changed or deleted this plan while the upload was in
+       // flight. Keep that newer change and send it against the new version.
+       if (queued.op === 'put' && isPlanRecord(queued.record)) {
+        // The newer edit was made from this device's copy before the account
+        // answered. When a conflict retry committed a merge, that merge holds
+        // account work the newer edit never saw: combine them before the
+        // newer edit may pass the version check and overwrite it.
+        const combined = mergeRecords(current.record, queued.record, result.record, {now});
+        if (combined.blocked) {
+         // Leave the queued edit on its old version; the next sync conflicts
+         // and reports the capacity problem instead of overwriting anything.
+         saveRecord(storage, accountId, queued.record, {version: current.version, serverUpdatedAt: current.serverUpdatedAt, base: current.base});
+        } else {
+         saveRecord(storage, accountId, combined.record, {version: result.version, serverUpdatedAt: result.updatedAt, base: result.record});
+         rebaseOp(storage, accountId, op.id, result.version, combined.record);
+        }
+       } else if (sameRecordContent(result.record, op.record)) {
+        // The account holds exactly what the student last saw, so the
+        // deletion may name the new version.
+        rebaseOp(storage, accountId, op.id, result.version);
+       }
+       // Otherwise the upload merged account work the student never saw. The
+       // deletion keeps its old version, so it conflicts and the plan stays
+       // with a marker for the student to review instead of being deleted.
+      } else {
+       // A merged record that carried a conflict marker keeps it after the
+       // upload succeeds: the student has not reviewed that decision yet.
+       const stored = result.record.conflict ? result.record : withConflict(result.record, null, {now});
+       saveRecord(storage, accountId, stored, {
+        version: result.version, serverUpdatedAt: result.updatedAt, base: result.record
+       });
+       settleOp(storage, accountId, op.id);
+      }
       pushed += 1;
       settled = true;
      } catch (error) {
@@ -191,12 +245,20 @@ export async function syncPlans({storage, accountId, request, now = new Date()} 
       if (!row || row.deleted || !isPlanRecord(row.record)) {
        // The account no longer has this plan. Re-create it rather than
        // dropping the student's work.
-       expected = 0;
+       // A tombstone keeps its version, so the write must name it.
+       expected = row && Number.isSafeInteger(row.version) ? row.version : 0;
        record = current.record;
        continue;
       }
       const merged = mergeRecords(current.base, current.record, row.record, {now});
       conflicts += merged.conflicts.length;
+      if (merged.blocked) {
+       // Too many notes or tasks to combine. Nothing is uploaded and the write
+       // stays queued until the student makes room.
+       saveRecord(storage, accountId, merged.record, {version: current.version, serverUpdatedAt: current.serverUpdatedAt, base: current.base});
+       capacity = true;
+       break;
+      }
       if (sameRecordContent(merged.record, row.record)) {
        saveRecord(storage, accountId, withConflict(row.record, null, {now}), {
         version: row.version, serverUpdatedAt: row.updatedAt, base: row.record
@@ -212,9 +274,33 @@ export async function syncPlans({storage, accountId, request, now = new Date()} 
       }
      }
     }
-    if (!settled) blocked = 'conflictError';
+    if (!settled) blocked = capacity ? 'capacity' : 'conflictError';
    } else {
-    const result = await request(path, {method: 'DELETE', body: {version: op.version, requestId: op.requestId}});
+    let result;
+    try {
+     result = await request(path, {method: 'DELETE', body: {version: op.version, requestId: op.requestId}});
+    } catch (error) {
+     // A version-0 delete follows an upload whose answer never arrived; the
+     // account may hold that upload. Delete what this device created.
+     if (error?.code !== 'conflictError' || op.version !== 0) throw error;
+     const row = await fetchCurrent(op.id);
+     if (!row || row.deleted || !op.upload || !isPlanRecord(op.upload.record)) result = {ok: true};
+     else {
+      // Version 0 does not prove this device created the account's row:
+      // another device may own it. Replaying the lost upload's request id
+      // answers that. The account returns the committed row only if it holds
+      // exactly that request; anything else is someone else's plan and stays.
+      let mine = null;
+      try {
+       mine = await request(path, {method: 'PUT', body: {version: 0, requestId: op.upload.requestId, record: op.upload.record}});
+      } catch (replayError) {
+       if (replayError?.code !== 'conflictError') throw replayError;
+      }
+      result = mine?.ok === true && mine.replayed === true && Number.isSafeInteger(mine.version)
+       ? await request(path, {method: 'DELETE', body: {version: mine.version, requestId: op.requestId}})
+       : {ok: true};
+     }
+    }
     if (!result || result.ok !== true) throw Object.assign(Error('malformed'), {code: 'unsupported'});
     settleOp(storage, accountId, op.id);
     removed += 1;
@@ -224,7 +310,14 @@ export async function syncPlans({storage, accountId, request, now = new Date()} 
    if (code === 'conflictError') {
     // A newer version exists. Keep the plan instead of applying a stale
     // deletion, and let the student delete again with the account's version.
-    const row = await fetchCurrent(op.id).catch(() => null);
+    let row;
+    try { row = await fetchCurrent(op.id); } catch (listError) {
+     // Without the account's current row the deletion cannot be settled
+     // either way, so it stays queued and the pass reports the failure.
+     const listCode = listError?.code ?? 'error';
+     blocked = OFFLINE_CODES.has(listCode) ? 'offline' : 'partial';
+     break;
+    }
     if (row && !row.deleted && isPlanRecord(row.record)) {
      saveRecord(storage, accountId, withConflict(row.record, {field: 'delete', accountValue: row.version}, {now}), {
       version: row.version, serverUpdatedAt: row.updatedAt, base: row.record

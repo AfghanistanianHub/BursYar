@@ -156,3 +156,12 @@ test('step ids stay stable across a reassessment that keeps the same action', ()
  const second = buildAssessmentPlan({scholarshipId: 'ok', results: [result('english', 'unknown', 'missing_language_test')]});
  assert.deepEqual(first.steps, second.steps);
 });
+
+test('a requirement moving between unknown and not_met is reported as a change', () => {
+ const failed = reassess({results: [{requirementId: 'exclusion', status: 'unknown'}]}, {results: [{requirementId: 'exclusion', status: 'not_met'}]});
+ assert.equal(failed.changed, true);
+ assert.deepEqual(failed.worsened, ['exclusion']);
+ const unsettled = reassess({results: [{requirementId: 'exclusion', status: 'not_met'}]}, {results: [{requirementId: 'exclusion', status: 'unknown'}]});
+ assert.equal(unsettled.changed, true);
+ assert.deepEqual(unsettled.worsened, ['exclusion']);
+});

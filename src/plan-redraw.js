@@ -20,6 +20,9 @@ export function trackDrafts(section) {
 // What a control just saved is no longer a draft: its fields come back empty and
 // its editor closes. Other unsaved text in the plan is left alone.
 export function settleDrafts(control) {
+ // An autosaving control (the status dropdown) saved its own value; a later
+ // redraw must show the stored value, not restore this one over it.
+ if (control?.dataset?.draft) delete control.dataset.draft;
  const group = control?.closest?.('.dashboard-plan-deadline-form, .dashboard-plan-task-form, .dashboard-plan-note-form, .dashboard-plan-task-edit');
  if (!group) return;
  for (const field of group.querySelectorAll('[data-draft]')) delete field.dataset.draft;

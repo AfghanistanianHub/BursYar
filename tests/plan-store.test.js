@@ -122,12 +122,15 @@ test('removal and clearing affect only the named account', () => {
  assert.deepEqual(loadPlans(storage, 'student-b').entries.map(entry => entry.record.plan.scholarshipId), ['three']);
 });
 
-test('the store keeps a bounded list', () => {
+test('the store keeps a bounded list by refusing new plans, never by evicting saved ones', () => {
  const storage = memory();
- for (let index = 0; index < MAX_PLANS + 4; index += 1) savePlan(storage, 'student-a', planFor('plan-' + index));
+ const results = [];
+ for (let index = 0; index < MAX_PLANS + 4; index += 1) results.push(savePlan(storage, 'student-a', planFor('plan-' + index)));
  const {entries} = loadPlans(storage, 'student-a');
  assert.equal(entries.length, MAX_PLANS);
- assert.equal(entries[0].record.plan.scholarshipId, 'plan-' + (MAX_PLANS + 3));
+ assert.equal(entries[0].record.plan.scholarshipId, 'plan-' + (MAX_PLANS - 1));
+ assert.ok(entries.some(entry => entry.record.plan.scholarshipId === 'plan-0'));
+ assert.deepEqual(results.slice(MAX_PLANS).map(result => result.reason), ['capacity', 'capacity', 'capacity', 'capacity']);
 });
 
 test('invalid plans are refused whole', () => {
@@ -181,12 +184,15 @@ test('saving a plan queues exactly one account write per plan', () => {
  assert.equal(settleOp(storage, account, 'one').length, 0);
 });
 
-test('removing a synced plan queues a tombstone; an unsynced one is only dropped', () => {
+test('removing a synced plan queues a tombstone; an unsynced one queues a version-0 delete', () => {
  const storage = memory();
  const account = 'student-a';
  savePlan(storage, account, planFor('one'));
  removePlan(storage, account, 'one');
- assert.deepEqual(loadOutbox(storage, account), []);
+ // Its upload may already have reached the account with the answer lost, so
+ // the deletion is kept for sync to resolve against the account's row.
+ assert.deepEqual(loadOutbox(storage, account).map(op => [op.op, op.version]), [['delete', 0]]);
+ settleOp(storage, account, 'one');
 
  // A synced entry carries its account version, so removal must tell the server.
  storage.setItem(planStorageKey(account), JSON.stringify({

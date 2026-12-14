@@ -275,7 +275,7 @@ function bindPathfinderMap(language){
  void loadMap();
 }
 
-function render(){mountGeneration++;cleanupResearch?.();cleanupResearch=undefined;cleanupStory?.();cleanupApprovedStory?.();cleanupHeroInstrument?.();cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo','bx-sample-demo','pathfinder-panel','pathfinder-map','assistant','journey-more'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
+function render(){mountGeneration++;cleanupResearch?.();cleanupResearch=undefined;cleanupStory?.();cleanupApprovedStory?.();cleanupHeroInstrument?.();cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo','bx-sample-demo','pathfinder-panel','pathfinder-map','assistant','journey-more'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};if(old)old.__cleanup?.();latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
 const j=journeyCopy[state.language];
 const ed={
 en:{platform:"Platform",check:"Check a source",prepare:"Your profile",scholarships:"Scholarships",resources:"Resources",about:"About",headlineHtml:'Start with the <span class="by-hero-accent">documents you have.</span>',lead:"Build a profile from your transcript, review what was extracted, and check it against scholarship requirements.",explore:"Browse scholarships",pillars:[["Start with what you have","Review your information and documents when you are ready."],["Understand each requirement","See what is met, not met, or still unknown — without guessing."],["Find your next step","Turn missing evidence and unanswered questions into a practical plan."]],curated:"A place to begin.",selected:"Opportunities to explore",note:"Browse opportunities with source and verification status. Sample data is always identified.",view:"Browse scholarships",heroNote:"Explore without an account. Nothing is submitted on your behalf."},
@@ -513,13 +513,22 @@ function revealHashTarget(){
  // Native hash scrolling can run while the target is hidden inside a closed
  // disclosure. Reposition only after opening it, without overriding ordinary
  // browser anchor behavior for already-visible sections.
- if(opened||id==='eligibility-mount'){
-  requestAnimationFrame(()=>{
+ const inResources=!!target.closest('#resources')&&id!=='resources';
+ if(opened||inResources||id==='eligibility-mount'){
+  // Opening the research disclosure also mounts the library above the
+  // section, which pushes a later target (#about) out of view. Wait for that
+  // mount, then position and focus the destination.
+  const settled=target.closest('#resources')?ensureMount('research'):Promise.resolve();
+  void settled.then(()=>requestAnimationFrame(()=>{
    if(location.hash!=='#'+id||!target.isConnected)return;
    const destination=id==='eligibility-mount'
     ?document.querySelector('#eligibility-heading')||target:target;
    destination.scrollIntoView({behavior:'instant',block:'start'});
-  });
+   if((opened||inResources)&&!target.contains(document.activeElement)){
+    if(!target.hasAttribute('tabindex'))target.setAttribute('tabindex','-1');
+    target.focus({preventScroll:true});
+   }
+  }));
  }
 }
 // The homepage ends at the footer. The working tools (upload, source analysis,
@@ -545,10 +554,10 @@ function syncView(){
 }
 // The dashboard borrows tool nodes out of #tools. It must hand them back before
 // the view is chosen, or a link into one of them resolves to the homepage.
-window.addEventListener('hashchange',()=>{if(isDashboardRoute(location.hash))ensureMount('dashboard');dashboard?.sync(signedIn,true);syncView();applyTaskRoute();revealHashTarget();});
+window.addEventListener('hashchange',()=>{if(isDashboardRoute(location.hash))ensureMount('dashboard');dashboard?.sync(signedIn,true);syncView();applyTaskRoute();revealHashTarget();promptDashboardSignIn();});
 // Re-selecting a link whose hash is already current fires no hashchange, so the
 // same target must still open its disclosure instead of silently doing nothing.
-document.addEventListener('click',event=>{const link=event.target.closest?.('a[href^="#"]');if(!link)return;const href=link.getAttribute('href');if(!href||href.length<2)return;queueMicrotask(()=>{if(location.hash===href){syncView();applyTaskRoute();revealHashTarget();}});});
+document.addEventListener('click',event=>{const link=event.target.closest?.('a[href^="#"]');if(!link)return;const href=link.getAttribute('href');if(!href||href.length<2)return;queueMicrotask(()=>{if(location.hash===href){syncView();applyTaskRoute();revealHashTarget();promptDashboardSignIn();}});});
 function renderAccountControls(){
  const root=document.querySelector('#account-controls');
  if(!root)return;
@@ -624,6 +633,30 @@ function renderAccountControls(){
  });
 
 }
+// A dashboard address is private. Signed out, it opens the account dialog with
+// a reason instead of silently showing the homepage under a #dashboard URL;
+// signing in from there keeps the address, so the requested view opens.
+let authResolved=false;
+const dashboardSignInCopy={
+ en:'Sign in to open your dashboard.',
+ fa:'برای باز کردن پیشخوان وارد حساب شوید.',
+ ps:'د خپلې کاري پاڼې د پرانیستلو لپاره ننوځئ.'
+};
+function promptDashboardSignIn(){
+ if(!authResolved||signedIn||!isDashboardRoute(location.hash))return;
+ const account=document.querySelector('.site details.account');
+ const status=account?.querySelector('#account-controls [role=status]');
+ if(!account)return;
+ if(status&&!status.textContent)status.textContent=dashboardSignInCopy[state.language]??dashboardSignInCopy.en;
+ if(!account.open){
+  account.open=true;
+  // Declining leaves the private address behind, so a reload does not ask again.
+  // The opening itself queues a toggle event, so wait for the one that closes.
+  const onToggle=()=>{if(account.open)return;account.removeEventListener('toggle',onToggle);if(!signedIn&&isDashboardRoute(location.hash))history.replaceState(null,'','#top');};
+  account.addEventListener('toggle',onToggle);
+ }
+ queueMicrotask(()=>account.querySelector('.bx-auth-primary:not([hidden])')?.focus());
+}
 function recordClientError(stage,error){
  // Sanitised only: never the account, the token, the document text or a URL.
  try{console.error(JSON.stringify({event:'client_error',stage,message:String(error?.message??error).slice(0,240)}));}catch{/* logging must never break the page */}
@@ -657,7 +690,12 @@ onAuthChange(user=>{
  dashboard?.sync(signedIn,true);
  dashboard?.update();
  if(signedIn)ensureMount('dashboard');
+ if(!authResolved){authResolved=true;promptDashboardSignIn();}
 }).catch(error=>{
+ // Sign-in could not start (offline, blocked script, or not configured). The
+ // student is signed out either way, so a #dashboard address still explains
+ // itself instead of silently showing the homepage.
+ if(!authResolved){authResolved=true;promptDashboardSignIn();}
  // No Firebase configuration is an expected deployment state, not a client fault:
  // the account control stays signed out and a sign-in attempt explains the setup.
  if(error?.message==='Firebase sign-in is not configured')return;

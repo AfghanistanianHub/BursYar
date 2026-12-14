@@ -246,7 +246,8 @@ test('a version 1 device plan is uploaded once after migration', async () => {
 // --- Student-owned preparation tasks -------------------------------------
 import {MAX_RECORD_BYTES, addNote, addTask, createPlanRecord, recordBytes, updateTask, tasksOf, isPlanRecord} from '../src/plan-record.js';
 import {mergeTasks, mergeRecords} from '../src/plan-sync.js';
-import {updatePlan} from '../src/plan-store.js';
+import {updatePlan, applyServerRows, settleOp, MAX_PLANS} from '../src/plan-store.js';
+import {fitRecord, withConflict, withDeadline} from '../src/plan-record.js';
 
 const stamp = new Date('2026-11-30T12:00:00.000Z');
 const addTo = (storage, account, spec, id) => updatePlan(storage, account, 'clarendon', (record, at) => addTask(record, spec, {now: at, id}), {now: stamp});
@@ -335,15 +336,20 @@ test('an older account or device copy without the tasks field cannot discard per
  assert.deepEqual(account.rows.get('clarendon').record.tasks.map(item => item.id), ['task-portfolio']);
 });
 
-test('a merge that cannot fit every task reports the overflow instead of dropping it silently', () => {
+test('a merge that cannot fit every task is blocked as a capacity problem; neither side is truncated', () => {
  const task = (id, minute) => ({id, title: id, state: 'open', note: '', createdAt: `2026-11-30T10:${String(minute).padStart(2, '0')}:00.000Z`, updatedAt: `2026-11-30T10:${String(minute).padStart(2, '0')}:00.000Z`});
  const mine = Array.from({length: 12}, (_, i) => task(`task-local-${i}`, i));
  const theirs = Array.from({length: 12}, (_, i) => task(`task-remote-${i}`, 20 + i));
  const result = mergeTasks(null, mine, theirs);
- assert.equal(result.tasks.length, 20);
- assert.deepEqual(result.tasks.slice(0, 12).map(item => item.id), mine.map(item => item.id), 'this device keeps all of its own tasks');
- assert.ok(result.conflicts.length > 0, 'the tasks that did not fit are reported');
- assert.ok(result.conflicts.every(item => theirs.some(other => other.id === item.id)));
+ assert.equal(result.overflow, true);
+ assert.deepEqual(result.tasks.map(item => item.id), mine.map(item => item.id), 'this device keeps all of its own tasks');
+ const base = createPlanRecord(planFor(), {now: stamp});
+ const local = {...base, tasks: mine};
+ const remote = {...base, tasks: theirs, updatedAt: '2026-11-30T13:00:00.000Z'};
+ const blocked = mergeRecords(null, local, remote, {now: stamp});
+ assert.equal(blocked.blocked, true);
+ assert.equal(blocked.record.conflict.field, 'capacity');
+ assert.deepEqual(tasksOf(blocked.record).map(item => item.id), mine.map(item => item.id));
  const record = mergeRecords(null, addTask(createPlanRecord(planFor(), {now: stamp}), {title: 'x'}, {now: stamp, id: 'task-x'}), createPlanRecord(planFor(), {now: stamp}), {now: stamp});
  assert.deepEqual(tasksOf(record.record).map(item => item.id), ['task-x']);
 });
@@ -363,4 +369,330 @@ test('a merged record that would exceed the account size limit sheds history, ne
  assert.equal(merged.notes.length, 3);
  assert.equal(merged.status, 'submitted');
  assert.ok(merged.history.length < local.history.length + longHistory.length, 'history was shortened');
+});
+
+// Findings from the PR #136 review: each test reproduces one data-loss path.
+
+test('without a merge ancestor, fields this device filled in are kept and the difference is recorded', () => {
+ const base = createPlanRecord(planFor(), {now: stamp});
+ const local = addNote({...base, status: 'submitted', statusSetAt: stamp.toISOString()}, '8 of 12 pages drafted', {now: stamp, id: 'note-local'});
+ const remote = {...withDeadline(base, {date: '2027-01-15', source: 'student'}, {now: stamp}), status: 'admission_confirmed', statusSetAt: '2026-11-30T13:00:00.000Z', updatedAt: '2026-11-30T13:00:00.000Z'};
+ const merged = mergeRecords(null, local, remote, {now: stamp});
+ assert.equal(merged.record.status, 'submitted', 'the device status is not silently replaced');
+ assert.equal(merged.record.statusSetAt, stamp.toISOString());
+ assert.deepEqual(merged.record.notes.map(note => note.id), ['note-local']);
+ assert.equal(merged.record.deadline?.date, '2027-01-15', 'a field the device never set takes the account value');
+ assert.ok(merged.conflicts.some(item => item.field === 'status'));
+ assert.equal(merged.record.conflict.field, 'status');
+});
+
+test('a notes conflict stores whole note records so taking the account version stays valid', () => {
+ const base = createPlanRecord(planFor(), {now: stamp});
+ const ancestor = addNote(base, 'shared', {now: stamp, id: 'note-shared'});
+ const local = addNote(ancestor, 'mine', {now: stamp, id: 'note-mine'});
+ const remote = addNote(ancestor, 'theirs', {now: stamp, id: 'note-theirs'});
+ const merged = mergeRecords(ancestor, local, remote, {now: stamp});
+ const marker = merged.conflicts.find(item => item.field === 'notes');
+ assert.ok(marker);
+ assert.ok(marker.accountValue.every(note => typeof note === 'object' && typeof note.id === 'string'));
+ assert.equal(isPlanRecord({...merged.record, notes: marker.accountValue}), true);
+});
+
+test('a notes union above the limit blocks the upload instead of truncating', async () => {
+ const account = fakeAccount();
+ const deviceA = memory(), deviceB = memory();
+ savePlan(deviceA, 'alice', planFor());
+ await sync(deviceA, 'alice', account.request);
+ await sync(deviceB, 'alice', account.request);
+ for (let i = 0; i < 12; i += 1) updatePlan(deviceA, 'alice', 'clarendon', current => addNote(current, `A${i}`, {now: stamp, id: `note-a-${i}`}));
+ await sync(deviceA, 'alice', account.request);
+ for (let i = 0; i < 12; i += 1) updatePlan(deviceB, 'alice', 'clarendon', current => addNote(current, `B${i}`, {now: stamp, id: `note-b-${i}`}));
+ const result = await sync(deviceB, 'alice', account.request);
+ assert.equal(result.status, 'partial');
+ assert.equal(result.error, 'capacity');
+ assert.equal(account.rows.get('clarendon').record.notes.length, 12, 'the account keeps its notes');
+ const local = loadPlans(deviceB, 'alice').entries[0].record;
+ assert.equal(local.notes.length, 12, 'this device keeps its notes');
+ assert.equal(local.conflict.field, 'capacity');
+ assert.equal(loadOutbox(deviceB, 'alice').length, 1, 'the write stays queued');
+});
+
+test('a local edit made while an upload is in flight is kept and sent next', async () => {
+ const account = fakeAccount();
+ const device = memory();
+ savePlan(device, 'alice', planFor());
+ const step = loadPlans(device, 'alice').entries[0].record.plan.steps[0].id;
+ let edited = false;
+ const request = async (path, init = {}) => {
+  if (init.method === 'PUT' && !edited) {
+   edited = true;
+   // The student ticks a step after the request left but before it returned.
+   setPlanStep(device, 'alice', 'clarendon', step, true);
+  }
+  return account.request(path, init);
+ };
+ const first = await sync(device, 'alice', request);
+ assert.equal(first.status, 'synced');
+ const entry = loadPlans(device, 'alice').entries[0];
+ assert.deepEqual(entry.record.done, [step], 'the newer edit survives the upload response');
+ assert.equal(entry.version, 1);
+ const queued = loadOutbox(device, 'alice');
+ assert.equal(queued.length, 1);
+ assert.equal(queued[0].version, 1, 'the queued edit is rebased onto the uploaded version');
+ const second = await sync(device, 'alice', account.request);
+ assert.equal(second.status, 'synced');
+ assert.deepEqual(account.rows.get('clarendon').record.done, [step]);
+ assert.equal(loadOutbox(device, 'alice').length, 0);
+});
+
+test('a plan deleted while its first upload is in flight is not resurrected and is deleted on the account', async () => {
+ const account = fakeAccount();
+ const device = memory();
+ savePlan(device, 'alice', planFor());
+ let removed = false;
+ const request = async (path, init = {}) => {
+  if (init.method === 'PUT' && !removed) { removed = true; removePlan(device, 'alice', 'clarendon'); }
+  return account.request(path, init);
+ };
+ await sync(device, 'alice', request);
+ assert.equal(loadPlans(device, 'alice').entries.length, 0);
+ await sync(device, 'alice', account.request);
+ assert.equal(account.rows.get('clarendon').deleted, true);
+ assert.equal(loadPlans(device, 'alice').entries.length, 0);
+ assert.equal(loadOutbox(device, 'alice').length, 0);
+});
+
+test('a plan deleted after an upload whose answer was lost is still deleted on the account', async () => {
+ const account = fakeAccount();
+ const device = memory();
+ savePlan(device, 'alice', planFor());
+ // The account commits the upload, but the response never reaches the device.
+ const lost = async (path, init = {}) => {
+  const result = await account.request(path, init);
+  if (init.method === 'PUT') throw Object.assign(Error('lost'), {code: 'requestNetworkError'});
+  return result;
+ };
+ const first = await sync(device, 'alice', lost);
+ assert.equal(first.status, 'offline');
+ assert.equal(account.rows.get('clarendon').version, 1);
+ removePlan(device, 'alice', 'clarendon');
+ assert.equal(loadOutbox(device, 'alice')[0].op, 'delete', 'the deletion intent is queued');
+ const second = await sync(device, 'alice', account.request);
+ assert.equal(second.status, 'synced');
+ assert.equal(account.rows.get('clarendon').deleted, true);
+ assert.equal(loadPlans(device, 'alice').entries.length, 0);
+});
+
+test('a queued deletion is not undone by the account row it has not reached yet', () => {
+ const device = memory();
+ savePlan(device, 'alice', planFor());
+ const record = loadPlans(device, 'alice').entries[0].record;
+ // Pretend the plan synced at version 1, then the student deletes it offline.
+ applyServerRows(device, 'alice', [{id: 'clarendon', version: 1, updatedAt: '2026-11-30T10:00:00.000Z', deleted: false, record}]);
+ settleAll(device, 'alice');
+ removePlan(device, 'alice', 'clarendon');
+ applyServerRows(device, 'alice', [{id: 'clarendon', version: 1, updatedAt: '2026-11-30T10:00:00.000Z', deleted: false, record}]);
+ assert.equal(loadPlans(device, 'alice').entries.length, 0);
+});
+
+test('a re-created plan names the tombstone version instead of 0', async () => {
+ const account = fakeAccount();
+ const deviceA = memory(), deviceB = memory();
+ savePlan(deviceA, 'alice', planFor());
+ await sync(deviceA, 'alice', account.request);
+ await sync(deviceB, 'alice', account.request);
+ // B edits, then A deletes before B syncs.
+ const step = loadPlans(deviceB, 'alice').entries[0].record.plan.steps[0].id;
+ setPlanStep(deviceB, 'alice', 'clarendon', step, true);
+ removePlan(deviceA, 'alice', 'clarendon');
+ await sync(deviceA, 'alice', account.request);
+ assert.equal(account.rows.get('clarendon').deleted, true);
+ const result = await sync(deviceB, 'alice', account.request);
+ assert.equal(result.status, 'synced');
+ const row = account.rows.get('clarendon');
+ assert.equal(row.deleted, false, "B's newer edit re-creates the plan rather than being stuck");
+ assert.deepEqual(row.record.done, [step]);
+});
+
+test('a full device refuses a new plan instead of evicting a saved one', () => {
+ const device = memory();
+ for (let i = 0; i < MAX_PLANS; i += 1) assert.equal(savePlan(device, 'alice', planFor(`award-${i}`, `2026-11-${String(10 + i).padStart(2, '0')}T00:00:00.000Z`)).ok, true);
+ const result = savePlan(device, 'alice', planFor('one-too-many', '2026-11-29T00:00:00.000Z'));
+ assert.equal(result.ok, false);
+ assert.equal(result.reason, 'capacity');
+ const ids = loadPlans(device, 'alice').entries.map(entry => entry.record.scholarshipId);
+ assert.equal(ids.length, MAX_PLANS);
+ assert.ok(ids.includes('award-0'), 'the oldest plan is still there');
+ // Re-saving an existing plan still works when the device is full.
+ assert.equal(savePlan(device, 'alice', planFor('award-0', '2026-11-30T00:00:00.000Z')).ok, true);
+});
+
+test('pulling more plans than fit never evicts a plan with unsent work', () => {
+ const device = memory();
+ savePlan(device, 'alice', planFor('local-only', '2026-01-01T00:00:00.000Z'));
+ const rows = Array.from({length: MAX_PLANS}, (_, i) => {
+  const record = createPlanRecord(planFor(`remote-${i}`, `2026-11-${String(10 + i).padStart(2, '0')}T00:00:00.000Z`), {now: stamp});
+  return {id: `remote-${i}`, version: 1, updatedAt: '2026-11-30T10:00:00.000Z', deleted: false, record};
+ });
+ const result = applyServerRows(device, 'alice', rows);
+ const ids = result.entries.map(entry => entry.record.scholarshipId);
+ assert.equal(ids.length, MAX_PLANS);
+ assert.ok(ids.includes('local-only'), 'the unsynced plan is kept');
+ assert.equal(result.overflow, 1);
+});
+
+test('a deletion conflict whose listing fails stays queued and reports the failure', async () => {
+ const account = fakeAccount();
+ const deviceA = memory(), deviceB = memory();
+ savePlan(deviceA, 'alice', planFor());
+ await sync(deviceA, 'alice', account.request);
+ await sync(deviceB, 'alice', account.request);
+ const step = loadPlans(deviceA, 'alice').entries[0].record.plan.steps[0].id;
+ setPlanStep(deviceA, 'alice', 'clarendon', step, true);
+ await sync(deviceA, 'alice', account.request);
+ removePlan(deviceB, 'alice', 'clarendon');
+ let lists = 0;
+ const flaky = async (path, init = {}) => {
+  if (path === '/api/plans' && (init.method ?? 'GET') === 'GET' && ++lists === 2) throw Object.assign(Error('down'), {code: 'requestNetworkError'});
+  return account.request(path, init);
+ };
+ const result = await sync(deviceB, 'alice', flaky);
+ assert.equal(result.status, 'offline');
+ assert.equal(loadOutbox(deviceB, 'alice').length, 1, 'the deletion is not settled silently');
+});
+
+test('a merged record keeps its conflict marker after the retry succeeds', async () => {
+ const account = fakeAccount();
+ const deviceA = memory(), deviceB = memory();
+ savePlan(deviceA, 'alice', planFor());
+ await sync(deviceA, 'alice', account.request);
+ await sync(deviceB, 'alice', account.request);
+ updatePlan(deviceA, 'alice', 'clarendon', current => withDeadline(current, {date: '2027-01-15', source: 'student'}, {now: stamp}));
+ await sync(deviceA, 'alice', account.request);
+ updatePlan(deviceB, 'alice', 'clarendon', current => withDeadline(current, {date: '2027-02-01', source: 'student'}, {now: stamp}));
+ const result = await sync(deviceB, 'alice', account.request);
+ assert.equal(result.status, 'synced');
+ const local = loadPlans(deviceB, 'alice').entries[0].record;
+ assert.equal(local.deadline?.date, '2027-02-01');
+ assert.equal(local.conflict?.field, 'deadline', 'the student still sees the decision to review');
+});
+
+test('an oversized conflict marker gives up the account copy before any student work', () => {
+ let record = createPlanRecord(planFor(), {now: stamp});
+ for (let i = 0; i < 15; i += 1) record = addNote(record, 'م'.repeat(900), {now: stamp, id: `note-${i}`});
+ const marked = fitRecord(withConflict(record, {field: 'notes', accountValue: record.notes}, {now: stamp}));
+ assert.ok(recordBytes(marked) <= MAX_RECORD_BYTES);
+ assert.equal(marked.notes.length, record.notes.length);
+ assert.equal(marked.conflict.field, 'notes');
+ assert.equal(marked.conflict.accountValue, null);
+});
+
+function settleAll(storage, accountId) {
+ for (const op of loadOutbox(storage, accountId)) settleOp(storage, accountId, op.id);
+}
+
+test("a version-0 deletion never removes another device's plan for the same scholarship", async () => {
+ const account = fakeAccount();
+ const deviceA = memory(), deviceB = memory();
+ savePlan(deviceB, 'alice', planFor());
+ await sync(deviceB, 'alice', account.request);
+ // A creates and deletes the same scholarship offline; its upload never left.
+ savePlan(deviceA, 'alice', planFor());
+ removePlan(deviceA, 'alice', 'clarendon');
+ const result = await sync(deviceA, 'alice', account.request);
+ assert.equal(result.status, 'synced');
+ const row = account.rows.get('clarendon');
+ assert.equal(row.deleted, false, "B's plan is untouched");
+ assert.equal(row.version, 1);
+ assert.equal(loadOutbox(deviceA, 'alice').length, 0);
+});
+
+test('a pull that fits keeps every plan even when some have unsent edits', () => {
+ const device = memory();
+ const rows = Array.from({length: MAX_PLANS}, (_, i) => {
+  const record = createPlanRecord(planFor(`award-${i}`, `2026-11-${String(10 + i).padStart(2, '0')}T00:00:00.000Z`), {now: stamp});
+  return {id: `award-${i}`, version: 1, updatedAt: '2026-11-30T10:00:00.000Z', deleted: false, record};
+ });
+ applyServerRows(device, 'alice', rows);
+ const newest = `award-${MAX_PLANS - 1}`;
+ const step = loadPlans(device, 'alice').entries.find(entry => entry.record.scholarshipId === newest).record.plan.steps[0].id;
+ setPlanStep(device, 'alice', newest, step, true);
+ const result = applyServerRows(device, 'alice', rows);
+ assert.equal(result.entries.length, MAX_PLANS);
+ assert.equal(result.overflow, 0);
+});
+
+test('an edit made during a conflicting upload keeps the merged account work on the next sync', async () => {
+ const {addNote: note} = await import('../src/plan-record.js');
+ const {updatePlan} = await import('../src/plan-store.js');
+ const account = fakeAccount();
+ const deviceA = memory(), deviceB = memory();
+ savePlan(deviceA, 'alice', planFor());
+ await sync(deviceA, 'alice', account.request);
+ await sync(deviceB, 'alice', account.request);
+ // Another device adds a note to the account copy.
+ updatePlan(deviceB, 'alice', 'clarendon', (record, now) => note(record, 'account note', {now, id: 'n-account'}));
+ await sync(deviceB, 'alice', account.request);
+ // This device edits from the older version, so its first upload conflicts.
+ updatePlan(deviceA, 'alice', 'clarendon', (record, now) => note(record, 'first local note', {now, id: 'n-local-1'}));
+ let edited = false;
+ const request = async (path, init = {}) => {
+  if (init.method === 'PUT' && !edited) {
+   edited = true;
+   // The student adds another note while that first upload is in flight.
+   updatePlan(deviceA, 'alice', 'clarendon', (record, now) => note(record, 'second local note', {now, id: 'n-local-2'}));
+  }
+  return account.request(path, init);
+ };
+ await sync(deviceA, 'alice', request);
+ await sync(deviceA, 'alice', account.request);
+ assert.equal(loadOutbox(deviceA, 'alice').length, 0);
+ const ids = account.rows.get('clarendon').record.notes.map(n => n.id).sort();
+ assert.deepEqual(ids, ['n-account', 'n-local-1', 'n-local-2']);
+ const local = loadPlans(deviceA, 'alice').entries[0].record.notes.map(n => n.id).sort();
+ assert.deepEqual(local, ids);
+});
+
+test('a deletion made during a conflicting upload does not delete account work it never saw', async () => {
+ const {addNote: note} = await import('../src/plan-record.js');
+ const {updatePlan} = await import('../src/plan-store.js');
+ const account = fakeAccount();
+ const deviceA = memory(), deviceB = memory();
+ savePlan(deviceA, 'alice', planFor());
+ await sync(deviceA, 'alice', account.request);
+ await sync(deviceB, 'alice', account.request);
+ updatePlan(deviceB, 'alice', 'clarendon', (record, now) => note(record, 'account note', {now, id: 'n-account'}));
+ await sync(deviceB, 'alice', account.request);
+ updatePlan(deviceA, 'alice', 'clarendon', (record, now) => note(record, 'local note', {now, id: 'n-local'}));
+ let removed = false;
+ const request = async (path, init = {}) => {
+  if (init.method === 'PUT' && !removed) { removed = true; removePlan(deviceA, 'alice', 'clarendon'); }
+  return account.request(path, init);
+ };
+ await sync(deviceA, 'alice', request);
+ const next = await sync(deviceA, 'alice', account.request);
+ const row = account.rows.get('clarendon');
+ assert.equal(row.deleted, false, 'the account copy with unseen work is kept');
+ assert.ok(row.record.notes.some(n => n.id === 'n-account'));
+ assert.equal(next.conflicts, 1);
+ const local = loadPlans(deviceA, 'alice').entries[0];
+ assert.equal(local.record.conflict?.field, 'delete');
+});
+
+test('a deletion made during a plain upload still deletes on the next sync', async () => {
+ const account = fakeAccount();
+ const device = memory();
+ savePlan(device, 'alice', planFor());
+ await sync(device, 'alice', account.request);
+ const step = loadPlans(device, 'alice').entries[0].record.plan.steps[0].id;
+ setPlanStep(device, 'alice', 'clarendon', step, true);
+ let removed = false;
+ const request = async (path, init = {}) => {
+  if (init.method === 'PUT' && !removed) { removed = true; removePlan(device, 'alice', 'clarendon'); }
+  return account.request(path, init);
+ };
+ await sync(device, 'alice', request);
+ await sync(device, 'alice', account.request);
+ assert.equal(account.rows.get('clarendon').deleted, true);
+ assert.equal(loadOutbox(device, 'alice').length, 0);
 });

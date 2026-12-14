@@ -1,4 +1,5 @@
 import {apiCredentials} from './api-credentials.js';
+import {persistenceFor} from './auth-persistence.js';
 let session;
 const KEEP_KEY='bursyar:keep-signed-in';
 // A build without Firebase configuration is a supported state: deterministic and
@@ -25,7 +26,9 @@ async function getSession(){
   // be redirected to a local emulator by an environment variable.
   if(import.meta.env.DEV&&import.meta.env.VITE_FIREBASE_AUTH_EMULATOR)
    sdk.connectAuthEmulator(auth,import.meta.env.VITE_FIREBASE_AUTH_EMULATOR,{disableWarnings:true});
-  await sdk.setPersistence(auth,keepSignedIn()?sdk.localPersistence:sdk.browserSessionPersistence);
+  // Firebase exports browserLocalPersistence; there is no localPersistence
+  // export, and passing undefined rejected every load after opting in.
+  await sdk.setPersistence(auth,persistenceFor(sdk,keepSignedIn()));
   // Consume the result of a redirect sign-in before anything reads the state.
   // A normal page load has no pending result, which is not an error.
   try{await sdk.getRedirectResult(auth);}catch{/* cancelled or expired redirect */} 
@@ -36,6 +39,9 @@ async function getSession(){
 }
 export async function signIn(){
  const {auth,sdk}=await getSession();
+ // The keep-signed-in box can change after the session was created; apply
+ // the current choice to the sign-in that follows it.
+ await sdk.setPersistence(auth,persistenceFor(sdk,keepSignedIn()));
  const provider=new sdk.GoogleAuthProvider();
  provider.setCustomParameters({prompt:'select_account'});
  try{await sdk.signInWithPopup(auth,provider);return 'popup';}

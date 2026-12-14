@@ -366,6 +366,10 @@ html[dir="rtl"] .dashboard-step-state { letter-spacing: normal; }
 html[dir="rtl"] .dashboard-step[data-state="next"] { background: linear-gradient(270deg, rgba(49, 88, 216, .05), transparent 42%); }
 .dashboard-step[data-state="next"] .dashboard-step-state { background: var(--navy); border-color: var(--navy); color: var(--brand-ink); }
 .dashboard-step[data-state="unknown"] .dashboard-step-state { background: var(--warn-bg); border-color: rgba(125, 91, 28, .2); color: var(--warn); }
+/* A request that failed is not "checking": it is shown plainly, with a retry below the list. */
+.dashboard-step[data-state="unavailable"] .dashboard-step-state { background: transparent; border-style: dashed; border-color: var(--line-strong, #b9b3a6); color: var(--muted, #5b6474); }
+.dashboard-retry { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2, 8px); margin-block-start: var(--s3, 12px); }
+.dashboard-retry button { min-block-size: 44px; }
 
 .dashboard-leads { list-style: none; margin: 0 0 var(--s3); padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; border-block-start: 1px solid var(--line); }
 .dashboard-lead { display: grid; gap: 6px; align-content: start; padding: 16px 18px 16px 0; border-block-end: 1px solid var(--line); }
