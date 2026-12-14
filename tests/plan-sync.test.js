@@ -621,3 +621,34 @@ test('a pull that fits keeps every plan even when some have unsent edits', () =>
  assert.equal(result.entries.length, MAX_PLANS);
  assert.equal(result.overflow, 0);
 });
+
+test('an edit made during a conflicting upload keeps the merged account work on the next sync', async () => {
+ const {addNote: note} = await import('../src/plan-record.js');
+ const {updatePlan} = await import('../src/plan-store.js');
+ const account = fakeAccount();
+ const deviceA = memory(), deviceB = memory();
+ savePlan(deviceA, 'alice', planFor());
+ await sync(deviceA, 'alice', account.request);
+ await sync(deviceB, 'alice', account.request);
+ // Another device adds a note to the account copy.
+ updatePlan(deviceB, 'alice', 'clarendon', (record, now) => note(record, 'account note', {now, id: 'n-account'}));
+ await sync(deviceB, 'alice', account.request);
+ // This device edits from the older version, so its first upload conflicts.
+ updatePlan(deviceA, 'alice', 'clarendon', (record, now) => note(record, 'first local note', {now, id: 'n-local-1'}));
+ let edited = false;
+ const request = async (path, init = {}) => {
+  if (init.method === 'PUT' && !edited) {
+   edited = true;
+   // The student adds another note while that first upload is in flight.
+   updatePlan(deviceA, 'alice', 'clarendon', (record, now) => note(record, 'second local note', {now, id: 'n-local-2'}));
+  }
+  return account.request(path, init);
+ };
+ await sync(deviceA, 'alice', request);
+ await sync(deviceA, 'alice', account.request);
+ assert.equal(loadOutbox(deviceA, 'alice').length, 0);
+ const ids = account.rows.get('clarendon').record.notes.map(n => n.id).sort();
+ assert.deepEqual(ids, ['n-account', 'n-local-1', 'n-local-2']);
+ const local = loadPlans(deviceA, 'alice').entries[0].record.notes.map(n => n.id).sort();
+ assert.deepEqual(local, ids);
+});
