@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     steps:
       # Full history: the release pre-flight proves the recorded frontend commit
       # exists and is an ancestor of its branch, which a shallow clone cannot.
@@ -31,7 +31,7 @@ jobs:
       # instead of being noticed during a promotion.
       - run: npm run release:check
   trafilatura-integration:
-    runs-on: ubuntu-24.04
+    runs-on: runcloud-standard-4
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -49,7 +49,7 @@ jobs:
       - name: Verify real Python extraction and evidence preservation
         run: BURSYAR_TRAFILATURA_PYTHON="$RUNNER_TEMP/bursyar-trafilatura/bin/python" node verification/trafilatura-source-integration.mjs
   docling-integration:
-    runs-on: ubuntu-24.04
+    runs-on: runcloud-standard-4
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -69,7 +69,7 @@ jobs:
           BURSYAR_TEST_DOCLING_PYTHON: ${{ runner.temp }}/bursyar-docling/bin/python
         run: node --test tests/research-pdf-snapshot.test.js
   presidio-integration:
-    runs-on: ubuntu-24.04
+    runs-on: runcloud-standard-4
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -89,9 +89,7 @@ jobs:
           BURSYAR_TEST_PRESIDIO_PYTHON: ${{ runner.temp }}/bursyar-presidio/bin/python
         run: node --test engine/tests/presidio.test.js engine/provider-gateway.test.js
   emulator:
-    # Pinned for the same reason as the browser job below: Playwright 1.56.1
-    # has no chromium dependencies for ubuntu 26.04 (ubuntu-latest).
-    runs-on: ubuntu-24.04
+    runs-on: runcloud-standard-4
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -109,8 +107,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:workspace
   browser:
-    # Pinned: Playwright 1.56.1 has no chromium deps for ubuntu 26.04 (ubuntu-latest).
-    runs-on: ubuntu-24.04
+    runs-on: runcloud-standard-4
     # Without this the job inherited GitHub's 360-minute default, so one hung
     # helper script could hold a runner for six hours. The limits nest with the
     # suite's own budget (verification/browser-budget.mjs):
@@ -157,7 +154,7 @@ jobs:
           path: verification/artifacts/
           retention-days: 7
   macos-helper:
-    runs-on: macos-15
+    runs-on: runcloud-macos-arm64
     steps:
       - uses: actions/checkout@v4
       - name: Compile native masked-entry and Keychain helper

@@ -40,8 +40,18 @@ export function clearSavedResearch(){
  return {cleared:!storageFailed,saved:getSavedResearchIds()};
 }
 const notifySaved=()=>document.dispatchEvent(new Event('bursyar:research-saved'));
+// Another view (the dashboard saved page) can clear the list while this library
+// is already mounted. Repaint only when its module copy actually changed, so a
+// save click does not lose focus to a redundant re-render.
+let repaint=null;
+const savedKey=()=>saved===null?'':saved.join('|');
+let paintedSaved=null;
+if(typeof document!=='undefined')document.addEventListener('bursyar:research-saved',()=>{
+ if(repaint&&saved!==null&&savedKey()!==paintedSaved)repaint();
+});
 export function mountResearchExplorer(root,language='en',prepareAnalysis) {
  if(!root)return;
+ repaint=null;
  const lang=researchCopy[language]?language:'en';const t=researchCopy[lang],v=verifiedProgramCopy[lang];
  syncSavedScope();
  const number=new Intl.NumberFormat(lang);
@@ -58,7 +68,10 @@ export function mountResearchExplorer(root,language='en',prepareAnalysis) {
   status='';
  };
 
+ const supportsFeeFilter=researchScholarships.some(row=>row.feeVerified===true);
+ const supportsEnglishFilter=researchScholarships.some(row=>row.englishVerified===true);
  function render(focusId=null,selection=null){
+  paintedSaved=savedKey();
   // Keep the native search element mounted while filtering. Replacing it on
   // every keystroke breaks IME composition, mobile keyboards and focus.
   const existingSearch=root.querySelector('#research-search');
@@ -70,14 +83,14 @@ export function mountResearchExplorer(root,language='en',prepareAnalysis) {
   const rows=[...lexical,...related.filter(row=>!lexical.includes(row))].filter(row=>!state.savedOnly||saved.includes(row.id));
   root.innerHTML=`<section id="research-explorer" class="section" aria-labelledby="research-title">
    <h2 id="research-title">${esc(t.title)}</h2>
-   <aside class="verified-programs" aria-label="${esc(v.heading)}"><h3>${esc(v.heading)}</h3><p>${esc(v.note)}</p>${checkedPrograms.map(p=>`<article class="scholarship"><h4 lang="en" dir="ltr">${esc(p.title)}</h4><p>${esc(v[programWindow(p)])}</p><p>${esc(v.window)}: <bdi>${esc(p.window.opens)} – ${esc(p.window.closes)} (${esc(p.window.cutoffPublished)})</bdi></p><p>${esc(v.checked)}: <bdi>${esc(p.checkedAt)}</bdi></p><details><summary>${esc(v.details)}</summary><p lang="en" dir="ltr">${esc(p.funding)}</p><p lang="en" dir="ltr">${esc(p.conditions)}</p></details><div class="card-bottom"><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(v.source)}</a><button type="button" data-verified-prepare="${esc(p.id)}">${esc(v.prepare)}</button></div></article>`).join('')}</aside>
+   <aside class="verified-programs" aria-label="${esc(v.heading)}"><h3>${esc(v.heading)}</h3><p>${esc(v.note)}</p>${checkedPrograms.map(p=>`<article class="scholarship"><h4 lang="en" dir="ltr">${esc(p.title)}</h4><p>${esc(v[programWindow(p)])}</p><p>${esc(v.window)}: <bdi>${esc(showDate(p.window.opens))} – ${esc(showDate(p.window.closes))} (${esc(p.window.cutoffPublished)})</bdi></p><p>${esc(v.checked)}: <bdi>${esc(showDate(p.checkedAt)??t.unknown)}</bdi></p><details><summary>${esc(v.details)}</summary><p lang="en" dir="ltr">${esc(p.funding)}</p><p lang="en" dir="ltr">${esc(p.conditions)}</p></details><div class="card-bottom"><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(v.source)}</a><button type="button" data-verified-prepare="${esc(p.id)}">${esc(v.prepare)}</button></div></article>`).join('')}</aside>
    <p class="research-notice">${esc(t.notice)}</p>
    <div class="filters research-filters"><label for="research-search">${esc(t.search)}<input id="research-search" type="search" value="${esc(state.q)}" autocomplete="off"></label>
    <label for="research-country">${esc(t.country)}<select id="research-country"><option value="all">${esc(t.allCountries)}</option>${countries.map(country=>`<option value="${esc(country)}" ${country===state.country?'selected':''}>${esc(researchLabel(country,lang))}</option>`).join('')}</select></label>
    <label for="research-degree">${esc(t.degree)}<select id="research-degree"><option value="all">${esc(t.allDegrees)}</option>${['bachelor','master','phd'].map(degree=>`<option value="${degree}" ${degree===state.degree?'selected':''}>${esc(researchLabel(degree,lang))}</option>`).join('')}</select></label><label for="research-funding">${esc(t.funding)}<select id="research-funding"><option value="all">${esc(t.allFunding)}</option>${[['full','fullFunding'],['partial','partialFunding'],['unknown','unknownFunding']].map(([value,label])=>`<option value="${value}" ${state.funding===value?'selected':''}>${esc(t[label])}</option>`).join('')}</select></label></div>
    ${semanticEnabled?`<button type="button" class="text-button" aria-describedby="research-semantic-status" id="research-semantic" ${request||state.q.trim().length<3?'disabled':''}>${esc(semanticLabel)}</button><p id="research-semantic-status" role="status">${esc(status)}</p>`:''}
-   <div class="research-toggles">${[['no-fee','noFee'],['no-ielts','noIelts'],['hide-past','hidePast'],['saved-only','savedOnly']].map(([id,key])=>`<label><input id="research-${id}" type="checkbox" ${state[key]?'checked':''}> ${esc(t[key])}</label>`).join('')}</div>
-   <p class="muted">${esc(t.filtersNote)}</p><p>${esc(t.storageNote)}</p>
+   <div class="research-toggles">${[['no-fee','noFee',supportsFeeFilter],['no-ielts','noIelts',supportsEnglishFilter],['hide-past','hidePast',true],['saved-only','savedOnly',true]].filter(([, ,supported])=>supported).map(([id,key])=>`<label><input id="research-${id}" type="checkbox" ${state[key]?'checked':''}> ${esc(t[key])}</label>`).join('')}</div>
+   ${supportsFeeFilter||supportsEnglishFilter?`<p class="muted">${esc(t.filtersNote)}</p>`:''}<p>${esc(t.storageNote)}</p>
    <div class="research-actions secondary-actions"><button class="text-button" id="research-export" type="button" ${saved.length?'':'disabled'}>${esc(t.export)}</button><button class="text-button danger" id="research-clear" type="button" ${saved.length?'':'disabled'}>${esc(t.clear)}</button></div>
    <p role="status">${storageFailed?esc(t.storageError):''}</p><p role="status">${esc(t.count)}: ${number.format(rows.length)} · ${esc(t.savedCount)}: ${number.format(saved.length)}</p>
    <div class="listing">${rows.map(row=>{
@@ -124,7 +137,7 @@ export function mountResearchExplorer(root,language='en',prepareAnalysis) {
    }
   });
   for(const key of ['country','degree','funding'])root.querySelector('#research-'+key).addEventListener('change',event=>{resetSemantic();state[key]=event.target.value;render('research-'+key);});
-  for(const [id,key] of [['no-fee','noFee'],['no-ielts','noIelts'],['hide-past','hidePast'],['saved-only','savedOnly']])root.querySelector('#research-'+id).addEventListener('change',event=>{resetSemantic();state[key]=event.target.checked;render('research-'+id);});
+  for(const [id,key] of [['no-fee','noFee'],['no-ielts','noIelts'],['hide-past','hidePast'],['saved-only','savedOnly']])root.querySelector('#research-'+id)?.addEventListener('change',event=>{resetSemantic();state[key]=event.target.checked;render('research-'+id);});
   root.querySelectorAll('[data-research-save]').forEach(button=>button.addEventListener('click',()=>{
    syncSavedScope();
    const id=button.dataset.researchSave;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
@@ -157,6 +170,8 @@ export function mountResearchExplorer(root,language='en',prepareAnalysis) {
   });
   if(focusId){const input=root.querySelector('#'+focusId);input?.focus({preventScroll:true});if(selection!==null&&typeof input?.setSelectionRange==='function')input.setSelectionRange(selection,selection);}
  }
+ repaint=()=>{if(root.isConnected&&saved!==null)render();};
+ repaint=()=>{if(root.isConnected&&saved!==null)render();};
  render();
  function refreshSavedScope(){
   syncSavedScope();

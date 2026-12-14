@@ -59,7 +59,7 @@ export function mountLocalWorkflow(root,language='en'){
  // Guardian access is a rarer task: it stays available without being the first
  // question every student has to understand.
  const guardian=add('details',null,choose);guardian.className='local-guardian';add('summary',t.guardian,guardian);
- const scope=label(t.student,'input','local-scope',guardian);scope.maxLength=80;scope.pattern='[a-zA-Z0-9_-]{1,80}';scope.autocomplete='off';
+ const scope=label(t.student,'input','local-scope',guardian);scope.maxLength=80;scope.dir='ltr';scope.pattern='[a-zA-Z0-9_-]{1,80}';scope.autocomplete='off';
  // 2. What evidence the assessment will read.
  const evidenceStep=step(t.stepEvidence,t.evidenceNote);
  const degree=label(t.degree,'select','local-degree',evidenceStep);for(const value of ['', 'secondary','bachelor','master','doctorate']){const o=add('option',t[value||'unknown'],degree);o.value=value;}
@@ -79,7 +79,7 @@ export function mountLocalWorkflow(root,language='en'){
  const publish=message=>document.dispatchEvent(new CustomEvent('bursyar:local-next',{detail:message}));
  // Identity changes remount the panel so a stale sign-in prompt or a previous
  // account's form state is never reused.
- const identity=()=>{clear();publish(null);if(root.isConnected)mountLocalWorkflow(root,document.documentElement.lang);};document.addEventListener('bursyar:identity',identity);
+ const identity=()=>{clear();publish(null);if(root.isConnected)mountLocalWorkflow(root,document.documentElement.lang);};document.addEventListener('bursyar:identity',identity,{once:true});
  degree.addEventListener('change',()=>{output.replaceChildren();status.textContent='';publish(null);});
  // Re-rendered panels discard their handler before another identity event.
  const cleanup=()=>document.removeEventListener('bursyar:identity',identity);handlers.set(root,cleanup);

@@ -82,7 +82,7 @@ export function mountAnalysisWorkspace(root,language='en'){
  t.stages.forEach((label,i)=>{
   const li=el('li',null,'aw-node',spine);
   li.dataset.done=String(i===0||i<decided+1&&i>0?true:i===0);
-  el('span',String(i+1),'aw-node-num',li).setAttribute('aria-hidden','true');
+  el('span',new Intl.NumberFormat(language).format(i+1),'aw-node-num',li).setAttribute('aria-hidden','true');
   el('span',label,'aw-node-label',li);
  });
  const flow=el('div',null,'aw-flow',shell);
@@ -104,8 +104,11 @@ export function mountAnalysisWorkspace(root,language='en'){
  el('h3',t.sourceTitle,'aw-stage-title',s1);
  const srcMeta=el('div',null,'aw-source-meta',s1);
  el('span','Meridian Future Scholars','aw-issuer',srcMeta).dir='auto';
- const link=el('a',t.openSource,'aw-source-link',srcMeta);
- link.href=SOURCE_URL;link.target='_blank';link.rel='noopener noreferrer';
+ // The fixture source is deliberately fictional; do not offer a dead link.
+ const liveSource=!SOURCE_URL.includes('example.org');
+ const link=el(liveSource?'a':'span',liveSource?t.openSource:t.syntheticSource,'aw-source-link',srcMeta);
+ if(liveSource){link.href=SOURCE_URL;link.target='_blank';link.rel='noopener noreferrer';}
+ else{link.title=t.syntheticSource;link.setAttribute('aria-disabled','true');}
  const prov=el('p',null,'aw-provenance',s1);
  prov.innerHTML='';
  el('span',`${t.retrieved} · `,null,prov);
@@ -117,10 +120,11 @@ export function mountAnalysisWorkspace(root,language='en'){
   if(rule){
    const m=el('mark',sentence,null,excerpt);m.dataset.req=rule.id;m.dataset.focusKey='source:'+rule.id;
    m.tabIndex=0;m.setAttribute('role','button');
-   const pick=()=>{state.selected=rule.id;rerender();};
+   const pick=()=>{state.selected=rule.id;rerender(rule.id);};
    m.addEventListener('click',pick);
    m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
-  }else el('span',sentence+' ',null,excerpt);
+  }else el('span',sentence,null,excerpt);
+  excerpt.append(' ');
  });
  // Stage 2: requirements.
  const s2=el('article',null,'aw-stage',flow);s2.dataset.stage='requirements';
@@ -133,7 +137,7 @@ export function mountAnalysisWorkspace(root,language='en'){
   b.setAttribute('aria-pressed',String(state.selected===r.requirementId));
   el('span',names[r.requirementId]??r.requirementId,'aw-req-name',b);
   el('span',t.words[r.status],'aw-chip',b);
-  b.addEventListener('click',()=>{state.selected=r.requirementId;rerender();});
+  b.addEventListener('click',()=>{state.selected=r.requirementId;rerender(r.requirementId);});
  }
  // Stage 3: evidence.
  const s3=el('article',null,'aw-stage',flow);s3.dataset.stage='evidence';
@@ -151,11 +155,11 @@ export function mountAnalysisWorkspace(root,language='en'){
    const confirm=el('button',t.confirm,'aw-mini',row);
    confirm.dataset.focusKey='confirm:'+claim.id;
    confirm.setAttribute('aria-pressed',String(!flagged));
-   confirm.addEventListener('click',()=>{delete state.reviews[claim.id];rerender();});
+   confirm.addEventListener('click',()=>{delete state.reviews[claim.id];rerender(claim.field==='languageTest'?'english':claim.field);});
    const flag=el('button',t.flag,'aw-mini aw-flag',row);
    flag.dataset.focusKey='flag:'+claim.id;
    flag.setAttribute('aria-pressed',String(flagged));
-   flag.addEventListener('click',()=>{state.reviews[claim.id]='flagged';rerender();});
+   flag.addEventListener('click',()=>{state.reviews[claim.id]='flagged';rerender(claim.field==='languageTest'?'english':claim.field);});
    el('p',flagged?t.flagged:t.confirmedNote,'aw-claim-state',line);
   }
  }

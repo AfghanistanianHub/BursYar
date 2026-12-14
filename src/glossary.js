@@ -10,7 +10,7 @@ const terms = {
   evidence: {en: 'evidence', fa: 'شواهد', ps: 'شواهد'},
   deadline: {en: 'deadline', fa: 'مهلت', ps: 'وروستۍ نېټه'},
   exemption: {en: 'exemption', fa: 'معافیت', ps: 'معافیت'},
-  overallScore: {en: 'overall score', fa: 'نمره مجموع', ps: 'عمومي نمره'},
+  overallScore: {en: 'overall score', fa: 'نمرهٔ کل', ps: 'عمومي نمره'},
   bandScore: {en: 'band score', fa: 'نمره باند', ps: 'د باند نمره'},
   gpa: {en: 'GPA', fa: 'معدل (GPA)', ps: 'اوسط نمره (GPA)'},
   institution: {en: 'institution', fa: 'مؤسسه', ps: 'اداره'},

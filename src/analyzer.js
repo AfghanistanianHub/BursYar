@@ -7,8 +7,11 @@ import {CLIENT_ANALYSIS_TIMEOUT_MS} from '../engine/provider-config.js';
 import {getInferenceToken} from './auth.js';
 import {findBarriers,barrierText,barrierLabels} from './pathfinder.js';
 if(!globalThis.__bursyarAccountDismiss){globalThis.__bursyarAccountDismiss=true;
- document.addEventListener('click',event=>{const details=document.querySelector('details.account');if(details?.open&&!details.contains(event.target))details.open=false;});
- document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;const details=document.querySelector('details.account');if(details?.open){details.open=false;details.querySelector('summary')?.focus();}});}
+ // The site header and the dashboard each render a details.account; dismiss
+ // whichever one is actually visible instead of only the hidden site header.
+ const accountMenus=()=>[...document.querySelectorAll('details.account')].filter(details=>details.getClientRects().length>0);
+ document.addEventListener('click',event=>{for(const details of accountMenus())if(details.open&&!details.contains(event.target))details.open=false;});
+ document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;for(const details of accountMenus())if(details.open){details.open=false;details.querySelector('summary')?.focus();}});}
 // fa/ps strings are UNREVIEWED pending fluent human review (see docs/TRANSLATION-REVIEW.json).
 export const analyzerCopy={
  en:{source:'Official source URL',login:'Sign in with Google (approved demo accounts)',logout:'Sign out',signedIn:'Signed in. Demo approval is checked by the server.',signedOut:'Signed out',authError:'Sign-in unavailable. Check Firebase configuration and the enabled Google provider.',loading:'Analyzing the source…',review:'AI interpretation and translations — not human reviewed. Verify every requirement.',scopeTitle:'Assessment scope',scopeNote:'This source review extracts candidate requirements. It does not evaluate your profile or verify the source or documents. Requirement statuses are available only when supported by reviewed criteria and profile evidence; otherwise they remain unknown.',scopeNotAssessed:'Eligibility: not assessed by source review',scopeResults:'Review requirement assessment',scopeProfile:'Review profile and documents',deadline:'Deadline',unknown:'Unknown; verify with the institution.',funding:'Funding evidence',uncertainties:'Uncertainties',provenance:'Source and review status',unreviewed:'Not human reviewed',analyzed:'Analysis time',digest:'Source SHA-256',barriers:'Optional document availability (stays in this page)',transcripts:'Academic documents',language_test:'Language test',travel_document:'Travel document',skip:'Unknown / skip',available:'Available',unavailable:'Unavailable',error:'Analysis unavailable. No verified result was returned.',unauthorized:'Sign in with an approved demo account.',quota:'Quota or concurrency limit reached. Try later or contact the demo administrator.',gateway:'The analysis service is unavailable. Check the server configuration.',offline:'Open deterministic assessment (no AI provider)'},
@@ -38,6 +41,9 @@ export function mountAnalyzer(form,language,esc,initial={}){
  // container, which duplicated the menu entry and split its feedback.
  form.querySelector('#source-entry').append(source);
  const approved=mountSourcePreview(form,url,textarea,submit,language,initial);
+ // The source preview keeps a document-level identity listener; release it
+ // when the shell replaces this form on the next render.
+ form.__cleanup=()=>form.__sourceCleanup?.();
  // Standalone opt-in Puter Q&A; never receives form, source text, identity or documents.
  mountPuterQuestion(form.parentElement??form,language);
  form.addEventListener('bursyar:sourcechanged',()=>{controller?.abort();form.barrierAnswers={};form.analysis=undefined;form.querySelector('#requirements-step').hidden=true;result.replaceChildren();result.hidden=true;delete result.dataset.state;document.dispatchEvent(new CustomEvent('bursyar:compilation',{detail:null}));});

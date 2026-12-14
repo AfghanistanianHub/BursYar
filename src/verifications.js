@@ -1,11 +1,12 @@
 import {documentRequest} from './document-request.js';
 import {getInferenceToken} from './auth.js';
+import {mountSignInAction} from './sign-in-action.js';
 // fa/ps strings are UNREVIEWED pending fluent human review (docs/TRANSLATION-REVIEW.json).
 // A request is never a verification: only the issuing organisation can confirm a
 // credential, and this UI never shows a verified result it did not receive.
 export const verificationCopy = {
  en: {
-  title: 'Credential verification',
+  title: 'Verification requests',
   intro: 'Ask the organisation that issued your certificate to confirm your result. BursYar records your request and its outcome; it never decides authenticity itself.',
   notice: 'Uploading a document, reading its text or matching an issuer name on a public page never proves a credential is genuine. Only the issuing organisation can confirm it.',
   requestTitle: 'Request a verification',
@@ -20,6 +21,7 @@ export const verificationCopy = {
   submitting: 'Recording request…',
   documentsEmpty: 'No documents saved yet. Add and review a document first.',
   requestsTitle: 'Your verification requests',
+  legendTitle: 'What the statuses mean',
   refresh: 'Refresh requests',
   empty: 'No verification requests yet.',
   withdraw: 'Withdraw',
@@ -51,7 +53,7 @@ export const verificationCopy = {
   }
  },
  fa: {
-  title: 'تأیید اصالت مدارک',
+  title: 'درخواست‌های تأیید مدرک',
   intro: 'از سازمانی که مدرک شما را صادر کرده بخواهید نتیجه را تأیید کند. بورس‌یار درخواست و پاسخ را ثبت می‌کند و خودش دربارهٔ اصالت تصمیم نمی‌گیرد.',
   notice: 'بارگذاری مدرک، خواندن متن آن یا یافتن نام صادرکننده در یک صفحهٔ عمومی هرگز اصالت مدرک را ثابت نمی‌کند. فقط سازمان صادرکننده می‌تواند آن را تأیید کند.',
   requestTitle: 'درخواست تأیید',
@@ -66,6 +68,7 @@ export const verificationCopy = {
   submitting: 'در حال ثبت درخواست…',
   documentsEmpty: 'هنوز مدرکی ذخیره نشده است. ابتدا یک مدرک اضافه و بازبینی کنید.',
   requestsTitle: 'درخواست‌های تأیید شما',
+  legendTitle: 'معنای وضعیت‌ها',
   refresh: 'تازه‌سازی درخواست‌ها',
   empty: 'هنوز درخواست تأییدی ثبت نشده است.',
   withdraw: 'انصراف از درخواست',
@@ -97,7 +100,7 @@ export const verificationCopy = {
   }
  },
  ps: {
-  title: 'د سند اصالت تایید',
+  title: 'د سند د تایید غوښتنې',
   intro: 'له هغې ادارې وغواړئ چې ستاسو سند یې صادر کړی، ستاسو پایله تایید کړي. بورس‌یار غوښتنه او ځواب ثبتوي او پخپله د اصالت په اړه پریکړه نه کوي.',
   notice: 'د سند پورته کول، د هغه متن لوستل یا په عامه پاڼه کې د صادرونکي نوم موندل هېڅکله د سند اصالت نه ثابتوي. یوازې صادرونکې اداره یې تاییدولی شي.',
   requestTitle: 'د تایید غوښتنه',
@@ -112,6 +115,7 @@ export const verificationCopy = {
   submitting: 'غوښتنه ثبتېږي…',
   documentsEmpty: 'تر اوسه کوم سند نه دی ساتل شوی. لومړی سند زیات او بیاکتنه یې کړئ.',
   requestsTitle: 'ستاسو د تایید غوښتنې',
+  legendTitle: 'د حالتونو مانا',
   refresh: 'غوښتنې تازه کړئ',
   empty: 'تر اوسه د تایید غوښتنه نشته.',
   withdraw: 'غوښتنه پرېږدئ',
@@ -120,7 +124,7 @@ export const verificationCopy = {
   verifiedLocked: 'د صادرونکي تاییدشوی پایله لغوه کېدلی نشي.',
   requested: 'د غوښتنې نېټه',
   confirmedOn: 'د تایید نېټه',
-  autoNote: 'په دې نسخه کې د صادرونکو سامانه‌و ته هېڅ مجاز مستقیم اړیکه نشته؛ نو هر ه غوښتنه تر ځواب پورې په تمه پاتې کېږي.',
+  autoNote: 'په دې نسخه کې د صادرونکو سامانه‌و ته هېڅ مجاز مستقیم اړیکه نشته؛ نو هره غوښتنه تر ځواب پورې په تمه پاتې کېږي.',
   official: 'د صادرونکي رسمي تایید پاڼه پرانیزئ',
   loading: 'د تایید جزئیات راځي…',
   refreshing: 'د تایید غوښتنې تازه کېږي…',
@@ -261,12 +265,16 @@ export async function mountVerifications(root, language = 'en') {
   if (officialUrl) official.href = officialUrl;
   else official.removeAttribute('href');
   accessText.textContent = `${t.access[selected.access] ?? ''} `;
-  reference.placeholder = selected.referenceLabel ?? '';
+  // Provider labels come from the server in English; prefix them with the
+  // localised field name so the hint is not English-only.
+  reference.placeholder = selected.referenceLabel ? `${t.referenceLabel}: ${selected.referenceLabel}` : '';
   submit.disabled = inFlight || mutationUncertain || !documents.length || !providers.length || !documentSelect.value;
   referenceField.hidden = false;
  }
  async function api(path, method = 'GET', body) {
-  const token = await getInferenceToken();
+  let token;
+  try { token = await getInferenceToken(); }
+  catch { throw Object.assign(Error('Sign in required'), {code: 'signInRequired'}); }
   return documentRequest(path, {token, method, body});
  }
  function renderRequests(requests) {
@@ -292,6 +300,7 @@ export async function mountVerifications(root, language = 'en') {
     decided.className = 'verification-meta';
     if (request.issuerEvidence.statement) element('blockquote', request.issuerEvidence.statement, item).dir = 'auto';
    }
+   if (request.status === 'VERIFIED_BY_ISSUER') element('p', t.verifiedLocked, item).className = 'verification-meta';
    if (['PENDING', 'MANUAL_REVIEW_REQUIRED', 'UNAVAILABLE', 'REJECTED_BY_ISSUER'].includes(request.status)) {
     const withdraw = element('button', t.withdraw, item);
     withdraw.type = 'button';
@@ -357,6 +366,12 @@ export async function mountVerifications(root, language = 'en') {
   });
   submit.disabled = mutationUncertain || !providers.length || !documentSelect.value || !providerSelect.value;
  }
+ // Do not offer to record a request that cannot be sent: providers and a
+ // reviewed document must both be available.
+ function syncSubmit() {
+  submit.disabled = inFlight || mutationUncertain || !documents.length || !providers.length || !documentSelect.value || !providerSelect.value;
+ }
+ const errorText = error => error.code === 'signInRequired' ? t.signIn : (t[error.code] ?? t.error);
  async function busy(action) {
   if (inFlight) return;
   inFlight = true;
@@ -413,7 +428,8 @@ export async function mountVerifications(root, language = 'en') {
   // Each load is independent. A provider outage used to abort the whole refresh,
   // leaving both selectors empty and telling a signed-in student to sign in.
   const failures = [];
-  const attempt = async run => { try { await run(); return true; } catch { failures.push(1); return false; } };
+  let needsSignIn = false;
+  const attempt = async run => { try { await run(); return true; } catch (error) { failures.push(1); if (error?.code === 'signInRequired') needsSignIn = true; return false; } };
   await attempt(loadProviders);
   if (!providerSelect.options.length) {
    providerSelect.replaceChildren(providerPlaceholder(load.providersEmpty));
@@ -429,7 +445,9 @@ export async function mountVerifications(root, language = 'en') {
   paintProvider();
   mutationUncertain = false;
   submit.disabled = !documents.length || !providers.length || !documentSelect.value || !providerSelect.value;
-  status.textContent = failures.length ? load.unavailable : '';
+  status.textContent = needsSignIn ? t.signIn : failures.length ? load.unavailable : '';
+  // Offer the recovery action only when the failure is actually about access.
+  if (needsSignIn && !section.querySelector('.sign-in-action')) section.insertBefore(mountSignInAction(language, t.signIn), formSection);
  }
  refresh.addEventListener('click', () => busy(reloadAll));
  try { await reloadAll(); }
