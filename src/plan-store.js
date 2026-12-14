@@ -181,10 +181,11 @@ export function loadOutbox(storage, accountId) {
 // Points a queued operation at a newer account version, keeping its record and
 // request id. Used when an earlier upload for the same plan lands while a newer
 // local change is still waiting to be sent.
-export function rebaseOp(storage, accountId, id, version) {
+export function rebaseOp(storage, accountId, id, version, record = null) {
  const key = outboxStorageKey(accountId);
  if (!key || !isStorage(storage) || !Number.isSafeInteger(version) || version < 0) return false;
- const ops = loadOutbox(storage, accountId).map(op => (op.id === id ? {...op, version} : op));
+ if (record !== null && !isPlanRecord(record)) return false;
+ const ops = loadOutbox(storage, accountId).map(op => (op.id === id ? {...op, version, ...(record && op.op === 'put' ? {record} : {})} : op));
  try { storage.setItem(key, JSON.stringify({version: 1, ops})); return true; } catch { return false; }
 }
 
@@ -330,7 +331,8 @@ export function applyServerRows(storage, accountId, rows) {
  // When the account and the device together hold more than fit, plans with
  // unsent work are kept first; only already-synced copies are left to the
  // account, where they remain and can be pulled again.
- const keep = new Set([...sorted.filter(entry => pendingIds.has(entry.record.scholarshipId)), ...sorted].slice(0, MAX_PLANS));
+ const pendingFirst = [...sorted.filter(entry => pendingIds.has(entry.record.scholarshipId)), ...sorted.filter(entry => !pendingIds.has(entry.record.scholarshipId))];
+ const keep = new Set(pendingFirst.slice(0, MAX_PLANS));
  const next = sorted.filter(entry => keep.has(entry));
  return {ok: write(storage, accountId, next), entries: next, overflow: sorted.length - next.length};
 }

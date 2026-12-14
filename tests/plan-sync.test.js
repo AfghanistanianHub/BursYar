@@ -606,3 +606,49 @@ test("a version-0 deletion never removes another device's plan for the same scho
  assert.equal(row.version, 1);
  assert.equal(loadOutbox(deviceA, 'alice').length, 0);
 });
+
+test('a pull that fits keeps every plan even when some have unsent edits', () => {
+ const device = memory();
+ const rows = Array.from({length: MAX_PLANS}, (_, i) => {
+  const record = createPlanRecord(planFor(`award-${i}`, `2026-11-${String(10 + i).padStart(2, '0')}T00:00:00.000Z`), {now: stamp});
+  return {id: `award-${i}`, version: 1, updatedAt: '2026-11-30T10:00:00.000Z', deleted: false, record};
+ });
+ applyServerRows(device, 'alice', rows);
+ const newest = `award-${MAX_PLANS - 1}`;
+ const step = loadPlans(device, 'alice').entries.find(entry => entry.record.scholarshipId === newest).record.plan.steps[0].id;
+ setPlanStep(device, 'alice', newest, step, true);
+ const result = applyServerRows(device, 'alice', rows);
+ assert.equal(result.entries.length, MAX_PLANS);
+ assert.equal(result.overflow, 0);
+});
+
+test('an edit made during a conflicting upload keeps the merged account work on the next sync', async () => {
+ const {addNote: note} = await import('../src/plan-record.js');
+ const {updatePlan} = await import('../src/plan-store.js');
+ const account = fakeAccount();
+ const deviceA = memory(), deviceB = memory();
+ savePlan(deviceA, 'alice', planFor());
+ await sync(deviceA, 'alice', account.request);
+ await sync(deviceB, 'alice', account.request);
+ // Another device adds a note to the account copy.
+ updatePlan(deviceB, 'alice', 'clarendon', (record, now) => note(record, 'account note', {now, id: 'n-account'}));
+ await sync(deviceB, 'alice', account.request);
+ // This device edits from the older version, so its first upload conflicts.
+ updatePlan(deviceA, 'alice', 'clarendon', (record, now) => note(record, 'first local note', {now, id: 'n-local-1'}));
+ let edited = false;
+ const request = async (path, init = {}) => {
+  if (init.method === 'PUT' && !edited) {
+   edited = true;
+   // The student adds another note while that first upload is in flight.
+   updatePlan(deviceA, 'alice', 'clarendon', (record, now) => note(record, 'second local note', {now, id: 'n-local-2'}));
+  }
+  return account.request(path, init);
+ };
+ await sync(deviceA, 'alice', request);
+ await sync(deviceA, 'alice', account.request);
+ assert.equal(loadOutbox(deviceA, 'alice').length, 0);
+ const ids = account.rows.get('clarendon').record.notes.map(n => n.id).sort();
+ assert.deepEqual(ids, ['n-account', 'n-local-1', 'n-local-2']);
+ const local = loadPlans(deviceA, 'alice').entries[0].record.notes.map(n => n.id).sort();
+ assert.deepEqual(local, ids);
+});

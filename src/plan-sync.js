@@ -206,9 +206,23 @@ export async function syncPlans({storage, accountId, request, now = new Date()} 
       if (queued && queued.requestId !== op.requestId) {
        // The student changed or deleted this plan while the upload was in
        // flight. Keep that newer change and send it against the new version.
-       const latest = loadPlans(storage, accountId).entries.find(entry => entry.record.scholarshipId === op.id);
-       if (latest) saveRecord(storage, accountId, latest.record, {version: result.version, serverUpdatedAt: result.updatedAt, base: result.record});
-       rebaseOp(storage, accountId, op.id, result.version);
+       if (queued.op === 'put' && isPlanRecord(queued.record)) {
+        // The newer edit was made from this device's copy before the account
+        // answered. When a conflict retry committed a merge, that merge holds
+        // account work the newer edit never saw: combine them before the
+        // newer edit may pass the version check and overwrite it.
+        const combined = mergeRecords(current.record, queued.record, result.record, {now});
+        if (combined.blocked) {
+         // Leave the queued edit on its old version; the next sync conflicts
+         // and reports the capacity problem instead of overwriting anything.
+         saveRecord(storage, accountId, queued.record, {version: current.version, serverUpdatedAt: current.serverUpdatedAt, base: current.base});
+        } else {
+         saveRecord(storage, accountId, combined.record, {version: result.version, serverUpdatedAt: result.updatedAt, base: result.record});
+         rebaseOp(storage, accountId, op.id, result.version, combined.record);
+        }
+       } else {
+        rebaseOp(storage, accountId, op.id, result.version);
+       }
       } else {
        // A merged record that carried a conflict marker keeps it after the
        // upload succeeds: the student has not reviewed that decision yet.
