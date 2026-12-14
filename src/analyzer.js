@@ -45,7 +45,10 @@ export function mountAnalyzer(form,language,esc,initial={}){
  // when the shell replaces this form on the next render.
  form.__cleanup=()=>form.__sourceCleanup?.();
  // Standalone opt-in Puter Q&A; never receives form, source text, identity or documents.
- mountPuterQuestion(form.parentElement??form,language);
+ // The optional Puter assistant loads a third-party script that the deployed
+ // Content-Security-Policy does not allow, so it is offered only on a build that
+ // turns it on together with a matching policy. Otherwise every attempt failed.
+ if(import.meta.env?.VITE_PUTER_ENABLED==='true')mountPuterQuestion(form.parentElement??form,language);
  form.addEventListener('bursyar:sourcechanged',()=>{controller?.abort();form.barrierAnswers={};form.analysis=undefined;form.querySelector('#requirements-step').hidden=true;result.replaceChildren();result.hidden=true;delete result.dataset.state;document.dispatchEvent(new CustomEvent('bursyar:compilation',{detail:null}));});
 
  function renderAnalysis(a,submittedSource){
