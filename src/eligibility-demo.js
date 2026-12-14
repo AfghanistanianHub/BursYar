@@ -111,7 +111,9 @@ export function mountEligibility(root,language='en',compilation=null){
          summary: assessment.summary === 'met' ? 'unknown' : assessment.summary,
          coverage: 'incomplete',
        });
-       if (!plan || !savePlan(localStorage, owner, plan).ok) throw new Error('storage');
+       const saved = plan ? savePlan(localStorage, owner, plan) : null;
+       if (saved?.reason === 'capacity') { status.textContent = labels.sourcePlanFull ?? labels.sourcePlanFailed; return; }
+       if (!saved?.ok) throw new Error('storage');
        status.textContent = labels.sourcePlanSaved;
        document.dispatchEvent(new Event('bursyar:plan'));
      } catch {

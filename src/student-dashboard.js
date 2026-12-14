@@ -839,10 +839,13 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    clearTimeout(timer); confirming = false;
    exportButton.disabled = deleteButton.disabled = true; status.textContent = t.privacyBusy;
    try {
+    // The erase applies to the account signed in when the student confirmed.
+    // Its device plans are the ones cleared, even if the account changes while
+    // the request is in flight.
+    const erased = await awaitAccount();
     const token = await getInferenceToken();
     await documentRequest('/api/erase', {token, method: 'DELETE'});
     // "Delete all my data" must include the device-only plans for this account.
-    const erased = await awaitAccount();
     if (erased) clearPlans(storage(), erased);
     status.textContent = t.deleted;
     refreshPersonalDetails();

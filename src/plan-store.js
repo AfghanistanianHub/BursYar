@@ -178,6 +178,20 @@ export function loadOutbox(storage, accountId) {
  } catch { return []; }
 }
 
+// Points a queued operation at a newer account version, keeping its record and
+// request id. Used when an earlier upload for the same plan lands while a newer
+// local change is still waiting to be sent.
+export function rebaseOp(storage, accountId, id, version) {
+ const key = outboxStorageKey(accountId);
+ if (!key || !isStorage(storage) || !Number.isSafeInteger(version) || version < 0) return false;
+ const ops = loadOutbox(storage, accountId).map(op => (op.id === id ? {...op, version} : op));
+ try { storage.setItem(key, JSON.stringify({version: 1, ops})); return true; } catch { return false; }
+}
+
+export function pendingOp(storage, accountId, id) {
+ return loadOutbox(storage, accountId).find(op => op.id === id) ?? null;
+}
+
 export function settleOp(storage, accountId, id) {
  const key = outboxStorageKey(accountId);
  if (!key || !isStorage(storage)) return [];
@@ -196,6 +210,9 @@ export function savePlan(storage, accountId, plan, { now = new Date() } = {}) {
  if (!isPlanRecord(createPlanRecord(plan, { now }))) return {ok: false, entries: read(storage, accountId).entries};
  const {entries} = read(storage, accountId);
  const existing = entries.find(entry => entry.record.scholarshipId === plan.scholarshipId) ?? null;
+ // A full device never makes room by evicting another saved plan: that plan
+ // may hold notes and tasks that exist nowhere else.
+ if (!existing && entries.length >= MAX_PLANS) return {ok: false, reason: 'capacity', entries};
  const record = existing
   ? withReassessment(existing.record, plan, { now })
   : createPlanRecord(plan, { now });
@@ -247,8 +264,12 @@ export function removePlan(storage, accountId, scholarshipId) {
  const ok = write(storage, accountId, next);
  // A plan the account has never seen leaves nothing to delete there; one that
  // has synced leaves a tombstone the other devices can observe.
- if (ok && existing.version > 0) enqueue(storage, accountId, {id: scholarshipId, op: 'delete', version: existing.version, record: null, requestId: requestId()});
- if (ok && existing.version === 0) settleOp(storage, accountId, scholarshipId);
+ // A plan with an upload still queued may already exist on the account if that
+ // upload's response was lost, so its deletion stays queued as a version-0
+ // delete that sync resolves against the account's current row.
+ const uploading = loadOutbox(storage, accountId).some(op => op.id === scholarshipId && op.op === 'put');
+ if (ok && (existing.version > 0 || uploading)) enqueue(storage, accountId, {id: scholarshipId, op: 'delete', version: existing.version, record: null, requestId: requestId()});
+ else if (ok) settleOp(storage, accountId, scholarshipId);
  return {ok, removed: true, entries: next};
 }
 
@@ -278,7 +299,11 @@ export function applyServerRows(storage, accountId, rows) {
  const byId = new Map(entries.map(entry => [entry.record.scholarshipId, entry]));
  for (const row of Array.isArray(rows) ? rows : []) {
   if (!row || typeof row.id !== 'string') continue;
-  const pending = loadOutbox(storage, accountId).some(op => op.id === row.id);
+  const op = loadOutbox(storage, accountId).find(item => item.id === row.id);
+  const pending = !!op;
+  // A deletion this device has queued is the student's latest decision; the
+  // account's live row must not bring the plan back before that delete is sent.
+  if (op?.op === 'delete' && !row.deleted) continue;
   if (row.deleted) {
    // A local change that has not reached the account yet must not be deleted
    // by a tombstone it has never seen; that write is reconciled on its own.
@@ -297,6 +322,12 @@ export function applyServerRows(storage, accountId, rows) {
    base: row.record
   });
  }
- const next = [...byId.values()].sort((a, b) => Date.parse(b.record.plan.evaluatedAt) - Date.parse(a.record.plan.evaluatedAt)).slice(0, MAX_PLANS);
- return {ok: write(storage, accountId, next), entries: next};
+ const pendingIds = new Set(loadOutbox(storage, accountId).map(op => op.id));
+ const sorted = [...byId.values()].sort((a, b) => Date.parse(b.record.plan.evaluatedAt) - Date.parse(a.record.plan.evaluatedAt));
+ // When the account and the device together hold more than fit, plans with
+ // unsent work are kept first; only already-synced copies are left to the
+ // account, where they remain and can be pulled again.
+ const keep = new Set([...sorted.filter(entry => pendingIds.has(entry.record.scholarshipId)), ...sorted].slice(0, MAX_PLANS));
+ const next = sorted.filter(entry => keep.has(entry));
+ return {ok: write(storage, accountId, next), entries: next, overflow: sorted.length - next.length};
 }
