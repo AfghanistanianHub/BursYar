@@ -155,7 +155,7 @@ html[dir=rtl] .v0-float-b { right:0; }
 
 /* The complete approved story, integrated into the existing localized shell. */
 .site .v0-approved-story { color:var(--v0-ink); }
-.site .v0-story-thread { position:sticky; top:var(--site-header-h,71px); z-index:8; background:rgba(252,252,250,.96); border-block:1px solid var(--v0-line); backdrop-filter:blur(12px); }
+.site .v0-story-thread { position:sticky; top:var(--site-header-h,70px); z-index:8; background:rgba(252,252,250,.96); border-block:1px solid var(--v0-line); backdrop-filter:blur(12px); }
 .site .v0-story-thread-inner { display:flex; align-items:center; gap:22px; max-width:1290px; min-height:58px; margin:auto; padding:8px 32px; }
 .site .v0-story-thread-inner>span:first-child { flex:none; color:var(--v0-sub); font:700 9px var(--font-en); letter-spacing:.12em; text-transform:uppercase; }
 .site .v0-story-chapters { display:flex; flex:1; justify-content:space-between; gap:5px; overflow-x:auto; scrollbar-width:thin; }
