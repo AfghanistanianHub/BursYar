@@ -30,6 +30,18 @@ export function selfDeclaredConsentPolicy(config){
  return null;
 }
 
+// Public, secret-free summary of why the Groq consent offer is on or off, for
+// /health and the startup log, so an owner can see it without an account.
+export function describeConsentSetup(config,{familyGrants=false,documents=true}={}){
+ if(familyGrants)return {offered:false,reason:'family_deployment'};
+ if(!documents)return {offered:false,reason:'no_document_store'};
+ const p=config?.groq;
+ if(p?.enabled!==true)return {offered:false,reason:'groq_not_enabled'};
+ if(p.selfDeclaredConsent!==true)return {offered:false,reason:'self_declared_consent_off'};
+ try{const policy=selfDeclaredConsentPolicy(config);return policy?{offered:true,regions:[...policy.regions],version:policy.version}:{offered:false,reason:'groq_not_enabled'};}
+ catch{return {offered:false,reason:'invalid_consent_settings'};}
+}
+
 // Shape check for a stored record (also used when restoring durable state).
 export function validateAiConsentRecord(value){
  if(!value||typeof value!=='object'||Array.isArray(value))throw new TypeError('Invalid AI consent');

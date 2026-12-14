@@ -83,6 +83,11 @@ test('a signed-in account outside the pilot sees why AI reading is missing', asy
  await broken.ready;await flush();
  assert.equal(broken.section.hidden,false);
  assert.match(text(broken.section),/Could not check AI reading/);
+ // A host that answers /api with its own page (not the BursYar server) is shown as an error.
+ const wrongHost=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>'token',fetchImpl:async()=>({ok:true,status:200,json:async()=>{throw SyntaxError('html');}})});
+ await wrongHost.ready;await flush();
+ assert.equal(wrongHost.section.hidden,false);
+ assert.match(text(wrongHost.section),/Could not check AI reading/);
  // A missing session stays quiet: the page already offers sign-in.
  const signedOut=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>{throw Error('Sign in required');},fetchImpl:async()=>{throw Error('unexpected');}});
  await signedOut.ready;await flush();
@@ -94,4 +99,12 @@ test('a signed-in account outside the pilot sees why AI reading is missing', asy
  const noAuth=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async()=>{throw Error('Firebase sign-in is not configured');},getToken:async()=>{throw Error('Firebase sign-in is not configured');},fetchImpl:async()=>{throw Error('unexpected');}});
  await noAuth.ready;await flush();
  assert.equal(noAuth.section.hidden,true);
+ // Signed out with Groq offered: the panel asks for sign-in instead of hiding.
+ const invite=mountAiConsent({before(){}},'fa',{doc:fakeDocument(),onAuth:async callback=>{callback(null);return ()=>{};},getToken:async()=>{throw Error('unexpected');},fetchImpl:async(url,init)=>{assert.equal(init.headers?.authorization,undefined);return json(200,{available:true,signedIn:false});}});
+ await invite.ready;await flush();
+ assert.equal(invite.section.hidden,false);
+ assert.match(text(invite.section),new RegExp(aiConsentCopy.fa.signIn));
+ const notOffered=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async callback=>{callback(null);return ()=>{};},getToken:async()=>{throw Error('unexpected');},fetchImpl:async()=>json(200,{available:false,signedIn:false})});
+ await notOffered.ready;await flush();
+ assert.equal(notOffered.section.hidden,true);
 });

@@ -4,7 +4,7 @@ import {DocumentStore} from './documents.js';
 import {createInferenceServer} from './http.js';
 import {createTrustedPolicyResolver} from './trusted-policy.js';
 import {authorizeAnalysisContext} from './provider-policy.js';
-import {selfDeclaredConsentPolicy,buildAiConsent,describeAiConsent,recordFromSelfDeclaredConsent,validateAiConsentRecord,CONSENT_MAX_AGE_MS,DERIVED_RECORD_TTL_MS} from './ai-consent.js';
+import {describeConsentSetup,selfDeclaredConsentPolicy,buildAiConsent,describeAiConsent,recordFromSelfDeclaredConsent,validateAiConsentRecord,CONSENT_MAX_AGE_MS,DERIVED_RECORD_TTL_MS} from './ai-consent.js';
 
 const NOW=Date.parse('2026-12-14T12:00:00Z');
 const groq={provider:'groq',enabled:true,selfDeclaredConsent:true,model:'openai/gpt-oss-120b',models:['openai/gpt-oss-120b'],regions:['AF','CA'],audience:'adult_only',termsReviewed:true,termsValidUntil:NOW+86400000*90,privacyReviewed:true,noTrainingContract:true,consentVersion:1,dataClasses:['user_content'],maxReservationUnits:50000};
@@ -92,10 +92,13 @@ test('consent routes: signed-in student only, never through a family route, hidd
  };
  const off=await start(null);
  assert.deepEqual(await (await off('student')).json(),{available:false});
+ assert.deepEqual(await (await off(null)).json(),{available:false,signedIn:false});
  assert.equal((await off('student','PUT',input)).status,503);
 
  const call=await start(policy);
- assert.equal((await call(null)).status,401);
+ assert.deepEqual(await (await call(null)).json(),{available:true,signedIn:false});
+ assert.equal((await call(null,'PUT',input)).status,401);
+ assert.equal((await call(null,'DELETE')).status,401);
  assert.equal((await call('student','GET',undefined,'/api/family/subject/ai-consent')).status,403);
  const empty=await (await call('student')).json();
  assert.deepEqual(empty,{available:true,provider:'groq',version:1,regions:['AF','CA'],consent:null});
@@ -112,4 +115,14 @@ test('consent routes: signed-in student only, never through a family route, hidd
  assert.equal((await call('student','POST',input)).status,405);
  assert.equal((await (await call('student','DELETE')).json()).consent,null);
  assert.equal((await (await call('student')).json()).consent,null);
+});
+
+test('consent setup summary names why the Groq offer is off',()=>{
+ const groq={enabled:true,provider:'groq',selfDeclaredConsent:true,consentVersion:1,regions:['AF','CA']};
+ assert.deepEqual(describeConsentSetup({groq}),{offered:true,regions:['AF','CA'],version:1});
+ assert.deepEqual(describeConsentSetup({groq},{familyGrants:true}),{offered:false,reason:'family_deployment'});
+ assert.deepEqual(describeConsentSetup({groq},{documents:false}),{offered:false,reason:'no_document_store'});
+ assert.deepEqual(describeConsentSetup({}),{offered:false,reason:'groq_not_enabled'});
+ assert.deepEqual(describeConsentSetup({groq:{...groq,selfDeclaredConsent:undefined}}),{offered:false,reason:'self_declared_consent_off'});
+ assert.deepEqual(describeConsentSetup({groq:{...groq,consentVersion:0}}),{offered:false,reason:'invalid_consent_settings'});
 });

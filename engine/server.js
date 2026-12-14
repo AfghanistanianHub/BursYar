@@ -7,7 +7,7 @@ import {createFirebaseVerifier} from './auth.js';
 import {createQuotaStorage} from './remote-quota.js';
 import {createProvider} from './providers.js';
 import {createTrustedPolicyResolver} from './trusted-policy.js';
-import {selfDeclaredConsentPolicy,recordFromSelfDeclaredConsent} from './ai-consent.js';
+import {selfDeclaredConsentPolicy,recordFromSelfDeclaredConsent,describeConsentSetup} from './ai-consent.js';
 import {createScholarshipCatalog} from './deterministic.js';
 import {readPrivateJson,readPrivateSetting} from './private-config.js';
 import {describeCapabilities,formatCapabilities,resolveBuildCommit} from './capabilities.js';
@@ -75,7 +75,8 @@ const verify=createFirebaseVerifier({
  onVerificationFailure:isIsolatedReview?stage=>console.info(JSON.stringify({event:'review_firebase_verification_failed',stage})):undefined
 });
 const buildCommit=resolveBuildCommit(env);
-const capabilities=describeCapabilities({build:{commit:buildCommit},providerConfigPresent:!!(env.BURSYAR_PROVIDER_CONFIG||env.BURSYAR_PROVIDER_JSON),providerEnabled:config.meta?.enabled===true,familyGrantsPresent:!!env.BURSYAR_FAMILY_GRANTS,metaAvailable:providers.meta?.available===true,spendingConfirmed:isSpendingConfirmed(env),spendingApproved:config.meta?.spendingApproved===true,policyRecordsConfigured:!!(env.BURSYAR_POLICY_RECORDS||env.BURSYAR_POLICY_RECORDS_JSON),documentsAvailable:!!documents,catalogAvailable:!!catalog});
+const groqConsent=describeConsentSetup(config,{familyGrants:!!env.BURSYAR_FAMILY_GRANTS,documents:!!documents});
+const capabilities=Object.freeze({...describeCapabilities({build:{commit:buildCommit},providerConfigPresent:!!(env.BURSYAR_PROVIDER_CONFIG||env.BURSYAR_PROVIDER_JSON),providerEnabled:config.meta?.enabled===true,familyGrantsPresent:!!env.BURSYAR_FAMILY_GRANTS,metaAvailable:providers.meta?.available===true,spendingConfirmed:isSpendingConfirmed(env),spendingApproved:config.meta?.spendingApproved===true,policyRecordsConfigured:!!(env.BURSYAR_POLICY_RECORDS||env.BURSYAR_POLICY_RECORDS_JSON),documentsAvailable:!!documents,catalogAvailable:!!catalog}),groqConsent});
 const server=createInferenceServer({documents,verifications,verify,projectId:env.FIREBASE_PROJECT_ID,quota:{reserve(){throw Error('Provider unavailable');}},providers,catalog,loadFamilyGrant,origin:env.BURSYAR_ORIGIN,canInfer:provider=>isSpendingConfirmed(env)&&config[provider]?.spendingApproved===true,policyContextForRequest,aiConsentPolicy,capabilities});
 // Limit operational diagnostics to the isolated review service and fixed routes.
 if(isIsolatedReview){
@@ -96,4 +97,5 @@ if(isIsolatedReview){
 }
 server.listen(port,listenHost(env));
 console.log(formatCapabilities(capabilities));
+console.log(groqConsent.offered?`Groq student consent offered (${groqConsent.regions.join(',')}).`:`Groq student consent off: ${groqConsent.reason}.`);
 for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>{server.close(()=>{for(const quota of quotas)quota.close();verifications?.close();documents?.close();process.exit(0);});server.closeIdleConnections();});
