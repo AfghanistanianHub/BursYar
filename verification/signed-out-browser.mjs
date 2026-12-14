@@ -50,7 +50,28 @@ try {
       await context.close();
     }
   }
-  console.log(JSON.stringify({event:'signed_out_browser', passed:true, modes:Object.keys(authModes), languages:Object.keys(reasons)}));
+  // Signed out, the private profile and score actions are disabled. Their
+  // link-style buttons must stay links: no filled box behind the text.
+  const context = await browser.newContext({viewport:{width:390,height:844}});
+  const page = await context.newPage();
+  await page.route('**/src/auth.js', route => route.fulfill({contentType:'text/javascript', body:`
+    ${authModes.signedOut}
+    export async function signOut() {}
+    export async function getInferenceToken() { throw Error('signed out'); }
+    export function keepSignedIn() { return false; }
+    export function setKeepSignedIn() {}
+    export async function getAccountCapability() { return {authenticated:false, enrolled:false, enrollment:'closed_pilot'}; }
+    export async function signIn() {}`}));
+  await page.goto(base + '/#/prepare');
+  const links = page.locator('.workspace .text-button:disabled');
+  await expect(links.first()).toBeVisible({timeout:15000});
+  const filled = await links.evaluateAll(nodes => nodes
+    .map(node => ({text:node.textContent.trim(), background:getComputedStyle(node).backgroundColor}))
+    .filter(item => item.background !== 'rgba(0, 0, 0, 0)' && item.background !== 'transparent'));
+  if (filled.length) throw Error('disabled text buttons drawn as filled boxes: ' + JSON.stringify(filled));
+  const disabledCount = await links.count();
+  await context.close();
+  console.log(JSON.stringify({event:'signed_out_browser', passed:true, modes:Object.keys(authModes), languages:Object.keys(reasons), disabledTextButtons:disabledCount}));
 } finally {
   await browser?.close();
   await server.close();
