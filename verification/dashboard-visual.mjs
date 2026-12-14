@@ -91,7 +91,7 @@ try {
  // Sign in once, then keep the dashboard across reloads.
  await page.goto(url + '/#dashboard');
  await expect(page.locator('#top')).toBeVisible();
- await page.locator('.site .account summary').click();
+ if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
  await page.locator('#account-controls button').first().click();
  await expect(page.locator('#student-dashboard')).toBeVisible();
 

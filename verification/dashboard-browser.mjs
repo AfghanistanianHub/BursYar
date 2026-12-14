@@ -108,7 +108,7 @@ try {
   await page.goto(url+'/#dashboard/documents');
   await expect(page.locator('#top')).toBeVisible();
   await expect(page.locator('#documents-mount')).toBeHidden();
-  await page.locator('.site .account summary').click();
+  if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
   await page.locator('#account-controls button').first().click();
   const dashboard = page.locator('#student-dashboard');
   try {
@@ -255,7 +255,7 @@ try {
   assert.deepEqual(await plan.locator('.dashboard-plan-action').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).textDecorationLine)), ['none', 'line-through']);
   await page.reload();
   await expect(page.locator('#top')).toBeVisible();
-  await page.locator('.site .account summary').click();
+  if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
   await page.locator('#account-controls button').first().click();
   await expect(dashboard.locator('.dashboard-plan-card')).toHaveCount(1);
   await expect(dashboard.locator('.dashboard-plan-step input').last()).toBeChecked();
@@ -275,7 +275,7 @@ try {
   await expect(dashboard.locator('.dashboard-plan-note-list')).toContainText('Ask admissions about the transcript scale');
   await page.reload();
   await expect(page.locator('#top')).toBeVisible();
-  await page.locator('.site .account summary').click();
+  if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
   await page.locator('#account-controls button').first().click();
   await expect(dashboard.locator('.dashboard-plan-field select')).toHaveValue('submitted');
   await expect(dashboard.locator('.dashboard-plan-deadline-value')).toContainText('2026');
@@ -298,7 +298,7 @@ try {
   await pageB.route('**/api/**', proxy);
   await pageB.goto(url+'/#dashboard/documents');
   await expect(pageB.locator('#top')).toBeVisible();
-  await pageB.locator('.site .account summary').click();
+  if (!(await pageB.locator('.site details.account').evaluate(el => el.open))) await pageB.locator('.site .account summary').click();
   await pageB.locator('#account-controls button').first().click();
   const dashboardB = pageB.locator('#student-dashboard');
   try {
@@ -348,7 +348,7 @@ try {
   const pulled = pageB.waitForResponse(response => new URL(response.url()).pathname==='/api/plans',{timeout:15000});
   await pageB.reload();
   await expect(pageB.locator('#top')).toBeVisible();
-  await pageB.locator('.site .account summary').click();
+  if (!(await pageB.locator('.site details.account').evaluate(el => el.open))) await pageB.locator('.site .account summary').click();
   await pageB.locator('#account-controls button').first().click();
   await pulled;
   await expect.poll(async () => {
@@ -391,7 +391,7 @@ try {
   await expect(sourceUrl).toHaveValue('');
   await expect(page.locator('#open-source')).not.toHaveAttribute('href', /.+/);
   unavailable = false;
-  await page.locator('.site .account summary').click();
+  if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
   await page.locator('#account-controls button').first().click();
   await expect(dashboard).toBeVisible();
   const reviewedUrl = 'https://example.edu/graduate/award';
@@ -416,7 +416,7 @@ try {
   await expect(sourcePlan).toHaveAttribute('data-summary', 'unknown');
   await page.reload();
   await expect(page.locator('#top')).toBeVisible();
-  await page.locator('.site .account summary').click();
+  if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
   await page.locator('#account-controls button').first().click();
   await expect(sourcePlan).toHaveCount(1);
   catalogNow = Date.parse('2026-12-11T12:00:00Z');
@@ -431,7 +431,7 @@ try {
   await expect(dashboard.locator('.dashboard-plan-status')).toHaveText('Account synced.');
   await page.reload();
   await expect(page.locator('#top')).toBeVisible();
-  await page.locator('.site .account summary').click();
+  if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
   await page.locator('#account-controls button').first().click();
   await expect(sfuPlan.locator('.dashboard-plan-barriers > li')).toHaveCount(3);
 
@@ -441,7 +441,7 @@ try {
   await noDocumentPage.route('**/src/auth.js', route => route.fulfill({contentType:'text/javascript',body:authMock.replaceAll(student,noDocumentStudent)}));
   await noDocumentPage.route('**/api/**', proxy);
   await noDocumentPage.goto(url+'/#dashboard/documents');
-  await noDocumentPage.locator('.site .account summary').click();
+  if (!(await noDocumentPage.locator('.site details.account').evaluate(el => el.open))) await noDocumentPage.locator('.site .account summary').click();
   await noDocumentPage.locator('#account-controls button').first().click();
   const noDocumentDashboard = noDocumentPage.locator('#student-dashboard');
   await expect(noDocumentDashboard.getByRole('heading',{name:'Documents & profile',exact:true})).toBeVisible();
@@ -472,7 +472,7 @@ try {
   await noDocumentDashboard.getByRole('button',{name:'Sync now'}).click();
   await expect(noDocumentDashboard.locator('.dashboard-plan-status')).toHaveText('Account synced.');
   await noDocumentPage.reload();
-  await noDocumentPage.locator('.site .account summary').click();
+  if (!(await noDocumentPage.locator('.site details.account').evaluate(el => el.open))) await noDocumentPage.locator('.site .account summary').click();
   await noDocumentPage.locator('#account-controls button').first().click();
   await expect(noDocumentPlan.locator('.dashboard-plan-progress')).toContainText('1 / 3');
   await expect(noDocumentPlan.locator('.dashboard-plan-step input:checked')).toHaveCount(1);
@@ -483,7 +483,7 @@ try {
   await freshPage.route('**/src/auth.js', route => route.fulfill({contentType:'text/javascript',body:authMock.replaceAll(student,noDocumentStudent)}));
   await freshPage.route('**/api/**', proxy);
   await freshPage.goto(url+'/#dashboard/assessments');
-  await freshPage.locator('.site .account summary').click();
+  if (!(await freshPage.locator('.site details.account').evaluate(el => el.open))) await freshPage.locator('.site .account summary').click();
   await freshPage.locator('#account-controls button').first().click();
   const freshPlan = freshPage.locator('.dashboard-plan-card').filter({hasText:'Simon Fraser University'});
   await expect(freshPlan.locator('.dashboard-plan-progress')).toContainText('1 / 3');
