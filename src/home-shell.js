@@ -248,7 +248,7 @@ function footer({copy, t, ed}) {
   <div class="bx-footer-brand"><strong>${esc(t.brand)}</strong><p>${esc(copy.footer.tagline)}</p><p class="bx-note">${esc(copy.footer.privacyNote)}</p></div>
   <div><h2>${esc(copy.footer.explore)}</h2><ul><li><a href="${taskRouteHref('find')}">${esc(ed.scholarships)}</a></li><li><a href="${taskRouteHref('check')}">${esc(ed.check)}</a></li><li><a href="#getting-started">${esc(copy.chain.start)}</a></li></ul></div>
   <div><h2>${esc(copy.footer.trust)}</h2><ul><li><a href="#trust-explainer">${esc(copy.footer.howItWorks)}</a></li><li><a href="#editorial-selected">${esc(copy.footer.sources)}</a></li><li><a href="#about" data-open=".resources">${esc(copy.footer.privacy)}</a></li></ul></div>
-  <div><h2>${esc(copy.footer.account)}</h2><ul><li><a href="${taskRouteHref('prepare')}">${esc(copy.footer.signIn)}</a></li><li><a href="#dashboard">${esc(copy.footer.dashboard)}</a></li></ul></div>
+  <div><h2>${esc(copy.footer.account)}</h2><ul><li><a href="#dashboard">${esc(copy.footer.signIn)}</a></li><li><a href="#dashboard">${esc(copy.footer.dashboard)}</a></li></ul></div>
  </div><div class="bx-footer-base"><span>${esc(copy.footer.rights)}</span><span>${esc(t.footnote)}</span></div></footer>`;
 }
 

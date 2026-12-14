@@ -513,13 +513,22 @@ function revealHashTarget(){
  // Native hash scrolling can run while the target is hidden inside a closed
  // disclosure. Reposition only after opening it, without overriding ordinary
  // browser anchor behavior for already-visible sections.
- if(opened||id==='eligibility-mount'){
-  requestAnimationFrame(()=>{
+ const inResources=!!target.closest('#resources')&&id!=='resources';
+ if(opened||inResources||id==='eligibility-mount'){
+  // Opening the research disclosure also mounts the library above the
+  // section, which pushes a later target (#about) out of view. Wait for that
+  // mount, then position and focus the destination.
+  const settled=target.closest('#resources')?ensureMount('research'):Promise.resolve();
+  void settled.then(()=>requestAnimationFrame(()=>{
    if(location.hash!=='#'+id||!target.isConnected)return;
    const destination=id==='eligibility-mount'
     ?document.querySelector('#eligibility-heading')||target:target;
    destination.scrollIntoView({behavior:'instant',block:'start'});
-  });
+   if((opened||inResources)&&!target.contains(document.activeElement)){
+    if(!target.hasAttribute('tabindex'))target.setAttribute('tabindex','-1');
+    target.focus({preventScroll:true});
+   }
+  }));
  }
 }
 // The homepage ends at the footer. The working tools (upload, source analysis,
@@ -545,10 +554,10 @@ function syncView(){
 }
 // The dashboard borrows tool nodes out of #tools. It must hand them back before
 // the view is chosen, or a link into one of them resolves to the homepage.
-window.addEventListener('hashchange',()=>{if(isDashboardRoute(location.hash))ensureMount('dashboard');dashboard?.sync(signedIn,true);syncView();applyTaskRoute();revealHashTarget();});
+window.addEventListener('hashchange',()=>{if(isDashboardRoute(location.hash))ensureMount('dashboard');dashboard?.sync(signedIn,true);syncView();applyTaskRoute();revealHashTarget();promptDashboardSignIn();});
 // Re-selecting a link whose hash is already current fires no hashchange, so the
 // same target must still open its disclosure instead of silently doing nothing.
-document.addEventListener('click',event=>{const link=event.target.closest?.('a[href^="#"]');if(!link)return;const href=link.getAttribute('href');if(!href||href.length<2)return;queueMicrotask(()=>{if(location.hash===href){syncView();applyTaskRoute();revealHashTarget();}});});
+document.addEventListener('click',event=>{const link=event.target.closest?.('a[href^="#"]');if(!link)return;const href=link.getAttribute('href');if(!href||href.length<2)return;queueMicrotask(()=>{if(location.hash===href){syncView();applyTaskRoute();revealHashTarget();promptDashboardSignIn();}});});
 function renderAccountControls(){
  const root=document.querySelector('#account-controls');
  if(!root)return;
@@ -624,6 +633,28 @@ function renderAccountControls(){
  });
 
 }
+// A dashboard address is private. Signed out, it opens the account dialog with
+// a reason instead of silently showing the homepage under a #dashboard URL;
+// signing in from there keeps the address, so the requested view opens.
+let authResolved=false;
+const dashboardSignInCopy={
+ en:'Sign in to open your dashboard.',
+ fa:'برای باز کردن پیشخوان وارد حساب شوید.',
+ ps:'د خپلې کاري پاڼې د پرانیستلو لپاره ننوځئ.'
+};
+function promptDashboardSignIn(){
+ if(!authResolved||signedIn||!isDashboardRoute(location.hash))return;
+ const account=document.querySelector('.site details.account');
+ const status=account?.querySelector('#account-controls [role=status]');
+ if(!account)return;
+ if(status&&!status.textContent)status.textContent=dashboardSignInCopy[state.language]??dashboardSignInCopy.en;
+ if(!account.open){
+  account.open=true;
+  // Declining leaves the private address behind, so a reload does not ask again.
+  account.addEventListener('toggle',()=>{if(!account.open&&!signedIn&&isDashboardRoute(location.hash))history.replaceState(null,'','#top');},{once:true});
+ }
+ queueMicrotask(()=>account.querySelector('.bx-auth-primary:not([hidden])')?.focus());
+}
 function recordClientError(stage,error){
  // Sanitised only: never the account, the token, the document text or a URL.
  try{console.error(JSON.stringify({event:'client_error',stage,message:String(error?.message??error).slice(0,240)}));}catch{/* logging must never break the page */}
@@ -657,6 +688,7 @@ onAuthChange(user=>{
  dashboard?.sync(signedIn,true);
  dashboard?.update();
  if(signedIn)ensureMount('dashboard');
+ if(!authResolved){authResolved=true;promptDashboardSignIn();}
 }).catch(error=>{
  // No Firebase configuration is an expected deployment state, not a client fault:
  // the account control stays signed out and a sign-in attempt explains the setup.
