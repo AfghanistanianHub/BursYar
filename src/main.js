@@ -651,7 +651,9 @@ function promptDashboardSignIn(){
  if(!account.open){
   account.open=true;
   // Declining leaves the private address behind, so a reload does not ask again.
-  account.addEventListener('toggle',()=>{if(!account.open&&!signedIn&&isDashboardRoute(location.hash))history.replaceState(null,'','#top');},{once:true});
+  // The opening itself queues a toggle event, so wait for the one that closes.
+  const onToggle=()=>{if(account.open)return;account.removeEventListener('toggle',onToggle);if(!signedIn&&isDashboardRoute(location.hash))history.replaceState(null,'','#top');};
+  account.addEventListener('toggle',onToggle);
  }
  queueMicrotask(()=>account.querySelector('.bx-auth-primary:not([hidden])')?.focus());
 }
