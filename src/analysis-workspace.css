@@ -140,3 +140,29 @@
  #analysis-workspace .aw-stage{grid-column:span 2}
  #analysis-workspace .aw-stage:nth-child(n+4){grid-column:span 3}
 }
+
+/* Round 2, Paper & Ink: the demo speaks the same language as the rest of the
+ * site. Selection and focus use the one teal accent instead of a heavy ink
+ * outline, source quotes are marked with the highlighter, and stages sit on
+ * paper instead of grey. */
+#analysis-workspace .aw-shell{border-color:var(--line-strong)}
+#analysis-workspace .aw-stage{background:var(--paper)}
+#analysis-workspace .aw-stage-title{color:var(--accent-strong)}
+#analysis-workspace .aw-excerpt mark{background:var(--highlight-soft);border-bottom-color:var(--warn);color:var(--ink)}
+#analysis-workspace .aw-excerpt mark:hover,
+#analysis-workspace .aw-flow[data-selected=degree] mark[data-req=degree],
+#analysis-workspace .aw-flow[data-selected=english] mark[data-req=english],
+#analysis-workspace .aw-flow[data-selected=gpa] mark[data-req=gpa],
+#analysis-workspace .aw-flow[data-selected=continuity] mark[data-req=continuity]{background:var(--highlight)}
+#analysis-workspace .aw-flow[data-selected=degree] [data-req=degree],
+#analysis-workspace .aw-flow[data-selected=english] [data-req=english],
+#analysis-workspace .aw-flow[data-selected=gpa] [data-req=gpa],
+#analysis-workspace .aw-flow[data-selected=continuity] [data-req=continuity]{outline:2px solid var(--accent);outline-offset:2px}
+#analysis-workspace .aw-req[aria-pressed=true]{background:var(--surface);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#analysis-workspace :is(.aw-req,.aw-mini,.aw-reset):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#analysis-workspace :is(.aw-mini,.aw-reset){background:var(--surface)}
+#analysis-workspace .aw-mini[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-strong)}
+#analysis-workspace .aw-node[data-done=true] .aw-node-num{background:var(--ink)}
+#analysis-workspace .aw-synthetic{border-radius:5px;letter-spacing:.02em}
+#analysis-workspace .aw-hint,#analysis-workspace .aw-provenance{font-size:.875rem}
+#analysis-workspace .aw-chip{font-size:.75rem}

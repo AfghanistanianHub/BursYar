@@ -374,11 +374,19 @@ html:is([lang=fa],[lang=ps]) .ui-step-index{font-family:var(--font-ui); font-siz
 .ui-feature{padding:24px}
 .ui-feature p{margin:0; color:var(--muted); font-size:var(--fs-14)}
 .ui-feature .ui-trust-icon{margin-block-end:14px}
+/* How it works: real rhythm between its groups, and a reading measure. */
+#trust-explainer{gap:clamp(40px,6vw,72px)}
+#trust-explainer h2#how-verdicts{margin-block-end:20px}
+.ui-note{margin:16px 0 0; max-inline-size:70ch; padding-inline-start:12px; border-inline-start:3px solid var(--highlight); color:var(--ink-2)}
+#about .ui-checklist{max-inline-size:72ch}
 .ui-checklist{list-style:none; margin:0; padding:0; display:grid; gap:10px; color:var(--ink-2)}
 .ui-checklist li{display:flex; gap:10px; align-items:flex-start}
 .ui-checklist .ui-icon{margin-block-start:3px; color:var(--muted)}
 .ui-privacy{list-style:none; margin:0; padding:0; display:grid; gap:16px}
-.ui-privacy li{padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card)}
+/* Privacy reads as one ledger sheet, not five cards. */
+.ui-privacy{gap:0; background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--radius-panel); box-shadow:var(--shadow-sm); padding-inline:clamp(20px,3vw,32px)}
+.ui-privacy li{padding-block:22px; background:transparent; border:0; border-block-end:1px dashed var(--line-strong); border-radius:0}
+.ui-privacy li:last-child{border-block-end:0}
 .ui-privacy h2{margin:0 0 4px}
 
 /* ---------- Detail page ---------- */
