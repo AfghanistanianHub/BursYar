@@ -1130,9 +1130,9 @@
     {
       "source": "src/i18n.js",
       "key": "description",
-      "en": "Understand scholarship requirements in English, Farsi and Pashto. Built for clarity, accessibility and slower connections.",
-      "fa": "شرایط بورسیه‌ها را به انگلیسی، فارسی و پشتو بهتر درک کنید؛ با طراحی ساده، دسترس‌پذیر و مناسب اینترنت ضعیف.",
-      "ps": "د بورسونو شرایط په انګلیسي، فارسي او پښتو ژبو درک کړئ؛ روښانه، لاسرسي وړ او د کمزوري انټرنېټ لپاره مناسب ډیزاین.",
+      "en": "Understand scholarship requirements in English, Dari and Pashto. Built for clarity, accessibility and slower connections.",
+      "fa": "شرایط بورسیه‌ها را به انگلیسی، دری و پشتو بهتر درک کنید؛ با طراحی ساده، دسترس‌پذیر و مناسب اینترنت ضعیف.",
+      "ps": "د بورسونو شرایط په انګلیسي، دري او پښتو ژبو درک کړئ؛ روښانه، لاسرسي وړ او د کمزوري انټرنېټ لپاره مناسب ډیزاین.",
       "status": "PENDING"
     },
     {

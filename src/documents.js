@@ -193,7 +193,7 @@ export function mountDocuments(root,language='en'){
  form.addEventListener('dragleave',e=>{if(!form.classList.contains('drop-active'))return;e.preventDefault();if(--dragDepth<=0)dropReset();});
  form.addEventListener('drop',e=>{e.preventDefault();dropReset();if(!e.dataTransfer?.files?.length)return;if(file.disabled){status.textContent=t.dropDisabled;return;}const dt=new DataTransfer();dt.items.add(e.dataTransfer.files[0]);file.files=dt.files;clearPreview();file.focus();});
  const langLabel=element('label',t.ocrLanguage,form),ocrSelect=element('select','',langLabel);
- for(const [value,name] of [['eng','English'],['fas','فارسی'],['pus','پښتو']]){const option=element('option',name,ocrSelect);option.value=value;}
+ for(const [value,name] of [['eng','English'],['fas','دری'],['pus','پښتو']]){const option=element('option',name,ocrSelect);option.value=value;}
  ocrSelect.value=language==='fa'?'fas':language==='ps'?'pus':'eng';
  const paste=element('details','',form);paste.className='document-paste';element('summary',t.pasteTitle,paste);element('p',t.pasteNote,paste);
  const pasteLabel=element('label',t.pasteLabel,paste),pasted=element('textarea','',pasteLabel);pasted.rows=7;pasted.maxLength=12000;pasted.dir='auto';pasted.disabled=true;pasted.autocomplete='off';

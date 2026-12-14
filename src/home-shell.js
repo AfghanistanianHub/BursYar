@@ -293,7 +293,7 @@ export function homeShell({state, translations, ed, dashboardCopy, journeyCopy, 
  <a class="dashboard-entry" id="dashboard-entry" href="#dashboard" hidden>${esc(dashboardCopy[state.language].home)}</a>
  <div class="header-tools">
   <details class="account"><summary>${esc(j.account)}</summary><dialog class="account-dialog" aria-labelledby="account-dialog-title"><h2 id="account-dialog-title"></h2><div id="account-controls"></div><form method="dialog"><button class="bx-auth-browse" type="submit"></button></form></dialog></details>
-  <label class="language"><span class="sr-only">${esc(t.language)}</span><select id="language" aria-label="${esc(t.language)}"><option value="en" ${state.language === 'en' ? 'selected' : ''}>English</option><option value="fa" ${state.language === 'fa' ? 'selected' : ''}>فارسی</option><option value="ps" ${state.language === 'ps' ? 'selected' : ''}>پښتو</option></select></label>
+  <label class="language"><span class="sr-only">${esc(t.language)}</span><select id="language" aria-label="${esc(t.language)}"><option value="en" ${state.language === 'en' ? 'selected' : ''}>English</option><option value="fa" ${state.language === 'fa' ? 'selected' : ''}>دری</option><option value="ps" ${state.language === 'ps' ? 'selected' : ''}>پښتو</option></select></label>
   <a class="header-start primary-link" href="#documents-mount" data-open=".workspace">${esc(startLabel)}</a>
  </div>
 </header>
