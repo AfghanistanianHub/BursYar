@@ -1,5 +1,5 @@
 import {apiCredentials} from './api-credentials.js';
-import {getInferenceToken} from './auth.js';
+import {getInferenceToken,onAuthChange} from './auth.js';
 
 // The student's own choice to send pasted scholarship text to Groq. The
 // server only offers it when the owner enabled self-declared consent for an
@@ -19,7 +19,7 @@ function formatDate(iso,language){
 }
 
 // Returns the panel element (hidden until the server offers consent).
-export function mountAiConsent(before,language,{fetchImpl=(...args)=>fetch(...args),getToken=getInferenceToken,doc=globalThis.document}={}){
+export function mountAiConsent(before,language,{fetchImpl=(...args)=>fetch(...args),getToken=getInferenceToken,onAuth=onAuthChange,doc=globalThis.document}={}){
  const t=aiConsentCopy[language]??aiConsentCopy.en;
  const make=(tag,parent,text)=>{const node=doc.createElement(tag);if(text!==undefined)node.textContent=text;parent?.append(node);return node;};
  const section=make('section');section.className='ai-consent';section.hidden=true;section.setAttribute('aria-labelledby','ai-consent-title');
@@ -69,7 +69,17 @@ export function mountAiConsent(before,language,{fetchImpl=(...args)=>fetch(...ar
    run('PUT',{provider:offer.provider,version:offer.version,adult:true,consent:true,country:select.value},t.saved);
   });
  }
- // Signed-out visitors and servers without the offer see nothing here.
- const ready=request('GET').then(data=>{if(alive){offer=data;render();}}).catch(()=>{});
- return {section,ready,cleanup(){alive=false;section.remove();}};
+ // Signed-out visitors and servers without the offer see nothing here. The
+ // panel usually mounts before Firebase has restored the session, so it asks
+ // again whenever the signed-in account changes instead of only once.
+ let generation=0,unsubscribe=null;
+ const load=()=>{const current=++generation;return request('GET').then(data=>{if(alive&&current===generation){offer=data;render();}}).catch(()=>{if(alive&&current===generation){offer=null;render();}});};
+ let first;
+ const ready=new Promise(resolve=>{first=resolve;});
+ Promise.resolve().then(()=>onAuth(user=>{
+  if(!alive)return;
+  if(!user){generation++;offer=null;render();status.textContent='';first();return;}
+  load().then(first);
+ })).then(stop=>{unsubscribe=typeof stop==='function'?stop:null;if(!alive)unsubscribe?.();}).catch(()=>{load().then(first);});
+ return {section,ready,cleanup(){alive=false;unsubscribe?.();section.remove();}};
 }
