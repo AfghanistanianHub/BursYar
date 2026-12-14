@@ -1,19 +1,33 @@
-import {dashboardCopy} from './dashboard-copy.js';
-import {openPendingDocument} from './documents.js';
-import {nextResearchDeadline, researchScholarships, researchSourceUrl} from './research-catalog.js';
+import {dashboardCopy, requirementStateCopy} from './dashboard-copy.js';
+import {mountPersonalDetails} from './personal-details.js';
+import {formatLocalizedDate} from './localized-date.js';
+import {documentLibrarySnapshot, mountDocuments, openPendingDocument} from './documents.js';
+import {buildReadiness, recommendLeads} from './dashboard-progress.js';
+import {loadProfile, profileSnapshot, subscribeProfile} from './profile-cache.js';
+import {researchScholarships, researchSourceUrl} from './research-catalog.js';
 import {getSavedResearchIds,clearSavedResearch} from './research-explorer.js';
 import {mountVerifications} from './verifications.js';
 import {getInferenceToken} from './auth.js';
 import {documentRequest} from './document-request.js';
+import {accountId, awaitAccount, onAccountChange} from './account-scope.js';
+import {buildAssessmentPlan, planProgress, reassess, requirementState, SOURCE_PLAN_PREFIX } from './assessment-plan.js';
+import {clearPlans, loadOutbox, loadPlans, removePlan, savePlan, setPlanStep, updatePlan} from './plan-store.js';
+import {renderPlanManagement} from './plan-details.js';
+import {sortByDeadline} from './plan-record.js';
+import {syncPlans} from './plan-sync.js';
+import {actionText} from './gap-actions.js';
+import {capturePlanState, restorePlanState, settleDrafts, trackDrafts} from './plan-redraw.js';
+import {researchNote} from './research-notes.js';
+import {logoMark} from './logo-mark.js';
+import {journeyReviewTitle, mountJourneyReview} from './journey-review.js';
 
 const paths = {
  home: 'M3 10l9-7 9 7v10h-6v-6H9v6H3z',
  documents: 'M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6',
  saved: 'M6 4h12v17l-6-4-6 4z',
  assessments: 'M20 11v9H4V4h11m-7 8 3 3 10-10',
- book: 'M12 6C8 3 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-6-1-10 2v15',
  account: 'M5 20v-2a7 7 0 0 1 14 0v2M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
- verified: 'M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6zM8.5 12l2.5 2.5 4.5-5',
+ verifications: 'M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6zM8.5 12l2.5 2.5 4.5-5',
  privacy: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3'
 };
 const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"
@@ -27,34 +41,61 @@ const illustration = `<svg class="dashboard-illustration" aria-hidden="true" vie
  <path d="m167 115 22 22a4 4 0 0 0 6-6l-22-22M136 91h24m-24 8h18m-18 8h12"/>
  </svg>`;
 
-const routes = {home:'#dashboard', documents:'#dashboard/documents',
- saved:'#dashboard/saved', assessments:'#dashboard/assessments',
- verifications:'#dashboard/verifications', account:'#dashboard/account'};
+import {dashboardRoutes as routes, isDashboardRoute, journeyReviewRoute} from './dashboard-route.js';
+export {isDashboardRoute};
+const lastPlanSync = new Map();
+const autoPlanSync = new Set();
+// Links written for the public tools page, resolved to the dashboard view that
+// holds the same tool. `mount` is the lazy module that fills it.
+const toolLinks = {
+ '#local-assessment': {route:'assessments', target:'#local-workflow-mount', mount:'offline'},
+ '#local-workflow-mount': {route:'assessments', target:'#local-workflow-mount', mount:'offline'},
+ '#assistant': {route:'assessments', target:'#assistant', mount:'analysis'},
+ '#/check': {route:'assessments', target:'#assistant', mount:'analysis'},
+ '#eligibility-mount': {route:'assessments', target:'#eligibility-mount', mount:'eligibility'},
+ '#next-steps': {route:'assessments', target:'#next-steps'},
+ '#documents-mount': {route:'documents', target:'#documents-mount', mount:'workspace'},
+ '#profile-mount': {route:'documents', target:'#profile-mount', mount:'workspace'},
+ '#academic-evidence-mount': {route:'documents', target:'#academic-evidence-mount', mount:'workspace'},
+ '#/prepare': {route:'documents', target:'#profile-mount', mount:'workspace'}
+};
+// Evidence a student can supply themselves, and the tool that records it. The
+// remaining kinds come from an institution, so they get no shortcut.
+const evidenceTool = {
+ language_test:'#documents-mount', degree_document:'#documents-mount',
+ academic_record:'#documents-mount', status_document:'#profile-mount'
+};
 const toolsByRoute = {
  documents:['#documents-mount','#profile-mount','#academic-evidence-mount'],
  assessments:['#assistant','#local-workflow-mount','#eligibility-mount','#next-steps']
 };
-export const isDashboardRoute = hash => Object.values(routes).includes(hash);
-
-export function mountStudentDashboard(root, {language, brand, languageLabel, skipLabel, getStatus}) {
+export function mountStudentDashboard(root, {language, brand, languageLabel, skipLabel, getStatus, ensure = () => Promise.resolve(), getDisplayName = () => '', onLeave = () => {}}) {
  const t = dashboardCopy[language] ?? dashboardCopy.en;
+ const evidenceCopy = requirementStateCopy[language] ?? requirementStateCopy.en;
  const site = root.previousElementSibling;
  const siteTitle = document.title;
  const accountControls = site.querySelector('#account-controls');
  const originalAccount = accountControls.parentElement;
+ const accountFooter = accountControls.nextElementSibling;
  const originalLanguage = site.querySelector('#language');
  const number = new Intl.NumberFormat(language);
- const date = new Intl.DateTimeFormat(language, {dateStyle: 'medium', timeZone: 'UTC'});
  const count = (value, forms) => `${number.format(value)} ${forms[value === 1 ? 0 : 1]}`;
+ // Device-scoped plan storage. A blocked partition is a supported state, not a
+ // crash: the panel says it cannot show plans instead of failing the route.
+ const storage = () => { try { return globalThis.localStorage ?? null; } catch { return null; } };
+ const hostOf = value => { try { return new URL(value).host || null; } catch { return null; } };
+ const statusLabelFor = status => t[status === 'met' ? 'planStatusMet' : status === 'not_met' ? 'planStatusNotMet' : 'planStatusUnknown'];
+ const tagFor = status => t[status === 'met' ? 'planMetTag' : status === 'not_met' ? 'planNotMetTag' : 'planUnknownTag'];
+ const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
  const navigation = Object.entries(routes).map(([key,href]) => `
-  <a class="dashboard-nav-link" href="${href}">${icon(key === 'verifications' ? 'verified' : key)}
+  <a class="dashboard-nav-link" href="${href}">${icon(key)}
    <span class="dashboard-nav-full">${t[key]}</span>
    <span class="dashboard-nav-short">${t['mobile'+key[0].toUpperCase()+key.slice(1)]}</span>
   </a>`).join('');
  root.innerHTML = `
   <a class="skip-link" href="#dashboard-title">${skipLabel}</a>
   <header class="dashboard-header">
-   <a class="dashboard-brand" href="#top" aria-label="${t.website}">${icon('book')}<span></span></a>
+   <a class="dashboard-brand" href="#top" aria-label="${t.website}"><span class="logo-mark" aria-hidden="true">${logoMark}</span><span class="dashboard-brand-name"></span></a>
    <div class="dashboard-header-actions">
     <select id="dashboard-language" aria-label="${languageLabel}"></select>
     <details class="account dashboard-account"><summary aria-label="${t.account}">${icon('account')}</summary></details>
@@ -67,7 +108,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     <div class="dashboard-panel"></div>
    </main>
   </div>`;
- root.querySelector('.dashboard-brand span').textContent = brand;
+ root.querySelector('.dashboard-brand-name').textContent = brand;
  const account = root.querySelector('.dashboard-account');
  const picker = root.querySelector('#dashboard-language');
  picker.append(...Array.from(originalLanguage.options, option => option.cloneNode(true)));
@@ -78,6 +119,8 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  });
  const panel = root.querySelector('.dashboard-panel');
  const title = root.querySelector('h1');
+ // A single, always-present view title: an empty <h1> is a semantics defect.
+ title.textContent = t.title;
  const parked = new Map();
  let view;
  let reviewRequested = false;
@@ -86,61 +129,628 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   for (const [node, placeholder] of parked) placeholder.replaceWith(node);
   parked.clear();
  }
+ let pendingLeadSource = null;
+ let pendingTool = null;
+ let pendingPlan = null;
+ // The plan the student left to add evidence for, so Documents can lead back.
+ let returnPlan = null;
+ // Show a borrowed tool that already sits in this panel and put the keyboard in it.
+ async function revealTool(link) {
+  const started = view;
+  if (link.mount) await ensure(link.mount);
+  if (view !== started || !root.isConnected) return;
+  const target = panel.querySelector(link.target);
+  if (!target) return;
+  if (link.target === '#local-workflow-mount') {
+   const {openLocalWorkflow} = await import('./local-workflow.js');
+   if (view === started && openLocalWorkflow(target)) return;
+  }
+  const disclosure = target.tagName === 'DETAILS' ? target : target.querySelector(':scope > details');
+  if (disclosure) disclosure.open = true;
+  if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({behavior:'instant', block:'start'});
+ }
+ function focusPlan(scholarshipId) {
+  const card = [...panel.querySelectorAll('.dashboard-plan-card')].find(item => item.dataset.scholarship === scholarshipId);
+  const heading = card?.querySelector('h3') ?? panel.querySelector('#dashboard-plan-title');
+  if (!heading) return;
+  heading.tabIndex = -1;
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({behavior:'instant', block:'start'});
+ }
+ // Documents opened from a plan keeps one way back to that same plan.
+ function renderReturn() {
+  if (!returnPlan) return;
+  const bar = document.createElement('aside');
+  bar.className = 'dashboard-return';
+  bar.setAttribute('aria-label', t.planReturnLabel);
+  const text = document.createElement('p');
+  text.append(`${t.planReturnNote} `);
+  const name = document.createElement('bdi');
+  name.textContent = returnPlan.title;
+  text.append(name);
+  const link = document.createElement('a');
+  link.className = 'dashboard-action';
+  link.href = routes.assessments;
+  link.dataset.returnPlan = returnPlan.id;
+  link.textContent = t.planReturn;
+  bar.append(text, link);
+  panel.append(bar);
+ }
  function attachTools() {
+  // The plan comes before the assessment tool. A student returning to this route
+  // should see what they already assessed, and what it asks of them, before the
+  // form that produces another assessment.
+  if (view === 'assessments') {
+   const section = document.createElement('section');
+   section.className = 'dashboard-plan';
+   section.id = 'dashboard-plan';
+   section.hidden = true;
+   section.setAttribute('aria-labelledby', 'dashboard-plan-title');
+   panel.append(section);
+   void renderPlanSection(section).then(() => {
+    if (!pendingPlan || view !== 'assessments') return;
+    const id = pendingPlan;
+    pendingPlan = null;
+    focusPlan(id);
+   });
+  }
+  if (view === 'documents') renderReturn();
+  // Borrowed tools keep the public page's styles: this container carries the
+  // same scope they were written for, so a panel looks the same in both places.
+  const tools = document.createElement('div');
+  tools.className = 'dashboard-tools site bx-workbench';
+  panel.append(tools);
   for (const selector of toolsByRoute[view] ?? []) {
    const node = site.querySelector(selector);
    const placeholder = document.createComment('Dashboard tool');
+   if (!node) continue;
    node.replaceWith(placeholder);
    parked.set(node, placeholder);
-   panel.append(node);
+   tools.append(node);
   }
-  if (view === 'assessments') panel.querySelector('.local-workflow').open = true;
+  if (view === 'documents') void ensure('workspace');
+  else if (view === 'assessments') {
+   void Promise.all([ensure('analysis'),ensure('offline'),ensure('eligibility')]).then(() => {
+    const workflow = panel.querySelector('.local-workflow');
+    if (workflow) workflow.open = true;
+    if (view !== 'assessments' || !pendingLeadSource) return;
+    const assistant = panel.querySelector('#assistant');
+    const input = assistant?.querySelector('#source-url');
+    const source = pendingLeadSource;
+    pendingLeadSource = null;
+    if (!input) return;
+    assistant.open = true;
+    input.value = source;
+    input.dispatchEvent(new Event('input', {bubbles:true}));
+    input.focus();
+   });
+  }
  }
  function renderHome() {
   const {documents, assessment} = getStatus();
-  const savedIds = getSavedResearchIds();
-  const saved = savedIds.length;
-  const deadline = nextResearchDeadline(researchScholarships, savedIds);
-  const deadlineText = deadline ? `${t.deadline}: ${date.format(new Date(deadline + 'T00:00:00Z'))}` : t.noDeadline;
-  const documentTotal = typeof documents?.total === 'number' ? number.format(documents.total) : '—';
-  const documentStatus = documents === undefined ? t.loadingDocuments :
-   documents === null ? t.unavailableDocuments :
-   documents.pending ? count(documents.pending,t.documentReview) :
-   documents.total ? count(documents.total,t.documentCount) : t.noDocuments;
-  let next = {title:t.openDocuments, action:t.openDocuments, route:'documents'};
-  if (documents?.pending) next = {title:t.review, action:t.reviewAction, route:'documents', review:true};
-  else if (documents?.total === 0) next = {title:t.add, action:t.add, route:'documents'};
-  else if (assessment) next = {title:t.assessmentLink, action:t.openAssessments, route:'assessments'};
-  else if (documents?.total) next = {title:t.assess, action:t.openAssessments, route:'assessments'};
+  const saved = getSavedResearchIds().length;
+  const {profile, state: profileState} = profileSnapshot();
+  // A plan is durable, so a returning student has an assessment even when this
+  // session never ran one. Reading the store keeps the ledger from claiming
+  // "no assessments" beside a saved plan.
+  const owner = accountId();
+  const plans = owner ? loadPlans(storage(), owner).entries : [];
+  const readiness = buildReadiness({profile, documents, assessment: !!assessment || plans.length > 0, savedCount: saved, profileState});
+  const library = documentLibrarySnapshot();
+  const stepLabels = {profile:t.stepProfile, documents:t.stepDocuments, assessment:t.stepAssessment, shortlist:t.stepShortlist};
+  const stepDetails = {
+   profile: () => readiness.steps[0].state === 'unavailable' ? (profileState === 'unavailable' ? t.profileNotEnrolled : t.profileTemporary) :
+    readiness.steps[0].state === 'unknown' ? t.stateUnknown :
+    readiness.steps[0].count ? count(readiness.steps[0].count,t.factCount) : t.stateTodo,
+   documents: () => documents === undefined ? t.stateUnknown :
+    documents === null ? t.unavailableDocuments :
+    !documents.total ? t.noDocuments :
+    documents.pending ? count(documents.pending,t.documentReview) : count(documents.total,t.documentCount),
+   assessment: () => plans.length ? count(plans.length, t.planCount) : assessment ? t.assessmentReady : t.noAssessment,
+   shortlist: () => saved ? count(saved,t.savedCount) : t.noSaved
+  };
+  const stateLabels = {done:t.stateDone, next:t.stateNext, not_started:t.stateTodo, unknown:t.stateUnknown, unavailable:t.stateUnavailable};
+  // One primary action, chosen from the same data as the checklist. It never
+  // claims eligibility, and a loading document list is not shown as "add one".
+  let next;
+  if (!readiness.next) next = {title:t.allDone, action:t.openDocuments, route:'documents'};
+  else if (readiness.next === 'profile') next = {title:t.nextProfileTitle, action:t.nextProfileAction, route:'documents'};
+  else if (readiness.next === 'documents') next = documents?.pending ?
+   {title:t.review, action:t.reviewAction, route:'documents', review:true} :
+   {title:t.add, action:t.add, route:'documents'};
+  else if (readiness.next === 'assessment') next = {title:assessment ? t.assessmentLink : t.assess, action:t.openAssessments, route:'assessments'};
+  else next = {title:t.nextShortlistTitle, action:t.nextShortlistAction, route:'saved'};
+
+  const leads = recommendLeads(researchScholarships, profile);
+  const leadItems = leads.rows.map(row => {
+   const source = researchSourceUrl(row.sourceUrl);
+   const deadline = row.deadline ? `<time datetime="${escapeHtml(row.deadline)}">${escapeHtml(formatLocalizedDate(row.deadline, language))}</time> · ${t.leadsRecordedDeadline}` : t.leadsUnknownDeadline;
+   return `<li class="dashboard-lead">
+    <h3 dir="ltr">${escapeHtml(row.title)}</h3>
+    <p class="dashboard-lead-meta">${escapeHtml([row.provider,row.country].filter(Boolean).join(' · '))}</p>
+    ${researchNote(row.id, language) ? `<p class="dashboard-lead-note">${escapeHtml(researchNote(row.id, language))}</p>` : ''}
+    <p class="dashboard-lead-tags"><span class="dashboard-tag">${deadline}</span>${row.freshness === 'fresh' ? '' : `<span class="dashboard-tag warn">${t.leadsStale}</span>`}</p>
+    ${source ? `<a class="dashboard-lead-source" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${t.leadsSource}</a> <a class="dashboard-text-link" href="${routes.assessments}" data-dashboard-lead-source="${escapeHtml(source)}">${t.leadsReview}</a>` : `<span class="dashboard-lead-source">${t.noSource}</span>`}
+   </li>`;
+  }).join('');
+  let leadsBody;
+  if (profileState !== 'ready') leadsBody = `<p class="dashboard-note">${profileState === 'idle' || profileState === 'loading' ? t.stateUnknown : profileState === 'unavailable' ? t.profileNotEnrolled : t.profileTemporary}</p>`;
+  else if (!leads.level) leadsBody = `<p class="dashboard-note">${t.leadsNoLevel}</p>`;
+  else if (!leads.rows.length) leadsBody = `<p class="dashboard-note">${t.leadsNoMatch}</p>`;
+  else leadsBody = `<ul class="dashboard-leads">${leadItems}</ul><a class="dashboard-text-link" href="#research-explorer-mount">${t.leadsBrowse}</a>`;
+
+  const recent = [...(library.items ?? [])]
+   .filter(item => item.uploadedAt && Number.isFinite(Date.parse(item.uploadedAt)))
+   .sort((a,b) => Date.parse(b.uploadedAt) - Date.parse(a.uploadedAt))
+   .slice(0,3);
+  const recentBody = recent.length ? `<ul class="dashboard-activity">${recent.map(item =>
+   `<li><time datetime="${escapeHtml(item.uploadedAt)}">${escapeHtml(formatLocalizedDate(item.uploadedAt, language, {time: true}))}</time><span>${item.reviewed ? t.recentReviewed : t.recentUploaded}</span></li>`).join('')}</ul>` :
+   `<p class="dashboard-note">${library.known ? t.recentEmpty : t.stateUnknown}</p>`;
+
   panel.innerHTML = `<section class="dashboard-next" aria-labelledby="dashboard-next-title">
    <div class="dashboard-next-copy">
     <p class="dashboard-next-label">${t.next}</p>
     <h2 id="dashboard-next-title">${next.title}</h2>
     <a class="dashboard-action" href="${routes[next.route]}" ${next.review ? 'data-dashboard-review' : ''}>${next.action}</a>
    </div>${illustration}</section>
-   <section class="dashboard-glance" aria-labelledby="dashboard-glance-title">
-    <h2 id="dashboard-glance-title">${t.atGlance}</h2>
-    <div class="dashboard-glance-grid">
-     <a href="${routes.documents}" class="dashboard-stat">
-      <span class="dashboard-stat-label">${t.mobileDocuments}</span>
-      <strong class="dashboard-stat-value">${documentTotal}</strong>
-      <span class="dashboard-stat-note">${documentStatus}</span>
-      <span class="dashboard-stat-arrow" aria-hidden="true">↗</span>
-     </a>
-     <a href="${routes.saved}" class="dashboard-stat">
-      <span class="dashboard-stat-label">${t.mobileSaved}</span>
-      <strong class="dashboard-stat-value">${number.format(saved)}</strong>
-      <span class="dashboard-stat-note">${saved ? deadlineText : t.noSaved}</span>
-      <span class="dashboard-stat-arrow" aria-hidden="true">↗</span>
-     </a>
-     <a href="${routes.assessments}" class="dashboard-stat">
-      <span class="dashboard-stat-label">${t.mobileAssessments}</span>
-      <strong class="dashboard-stat-value dashboard-stat-value-text">${assessment ? t.ready : t.notStarted}</strong>
-      <span class="dashboard-stat-note">${assessment ? t.assessmentReady : t.noAssessment}</span>
-      <span class="dashboard-stat-arrow" aria-hidden="true">↗</span>
-     </a>
+   <section class="dashboard-readiness" aria-labelledby="dashboard-readiness-title">
+    <div class="dashboard-section-head">
+     <h2 id="dashboard-readiness-title">${t.readinessTitle}</h2>
+     <p class="dashboard-progress-count">${number.format(readiness.done)} / ${number.format(readiness.steps.length)}</p>
     </div>
+    <p class="dashboard-note">${t.readinessNote}</p>
+    <ol class="dashboard-steps">
+     ${readiness.steps.map(step => `<li class="dashboard-step" data-state="${step.state}">
+      <div><h3>${stepLabels[step.key]}</h3><p>${stepDetails[step.key]()}</p></div>
+      <span class="dashboard-step-state">${stateLabels[step.state]}</span></li>`).join('')}
+    </ol>
+    ${readiness.unavailable ? `<p class="dashboard-note dashboard-retry"><span role="status">${t.statusTemporary}</span> <button type="button" class="dashboard-text-link" data-dashboard-retry>${t.retryStatus}</button></p>` : ''}
+   </section>
+   <section class="dashboard-leads-section" aria-labelledby="dashboard-leads-title">
+    <h2 id="dashboard-leads-title">${t.leadsTitle}</h2>
+    <p class="dashboard-note">${t.leadsNote}</p>
+    ${leadsBody}
+   </section>
+   <section class="dashboard-recent" aria-labelledby="dashboard-recent-title">
+    <div class="dashboard-section-head"><h2 id="dashboard-recent-title">${t.recentTitle}</h2>
+     <a class="dashboard-text-link" href="${routes.documents}">${t.openDocuments}</a></div>
+    ${recentBody}
    </section>`;
+  // The profile is private and only fetched once per page; the cache announces
+  // the result so the checklist and leads fill in without a reload.
+  void loadProfile(profileLoader);
+  panel.querySelector('[data-dashboard-retry]')?.addEventListener('click', event => {
+   // A temporary failure (503, offline, a cold start) is retried only when the
+   // student asks; the document list is requested again by remounting it.
+   event.currentTarget.disabled = true;
+   const mount = document.querySelector('#documents-mount');
+   if (mount) mountDocuments(mount, language);
+   void loadProfile(profileLoader, {retry: true}).then(() => { if (view === 'home' && root.isConnected) renderHome(); });
+  });
+ }
+ const profileLoader = async () => {
+  const token = await getInferenceToken();
+  return documentRequest('/api/profile', {token});
+ };
+ // The application plan turns one reviewed assessment into a durable record the
+ // student can return to: each unmet or unknown requirement keeps its quoted
+ // source line, the action it needs, the evidence that would resolve it, and a
+ // note the student can tick off. Nothing here is submitted anywhere.
+ async function renderPlanSection(section, message = '') {
+  if (!section) return;
+  const account = await awaitAccount();
+  // A language switch or a route change detaches the section while the identity
+  // question is in flight; painting then would write into a removed document.
+  if (!section.isConnected) return;
+  // Unsaved text belongs to the account that typed it, never to the next one.
+  const kept = account && section.dataset.account === account ? capturePlanState(section) : null;
+  section.dataset.account = account ?? '';
+  trackDrafts(section);
+  section.replaceChildren();
+  if (!account) {
+   section.hidden = true;
+   return;
+  }
+  section.hidden = false;
+  const actions = actionText[language] ?? actionText.en;
+  const {entries, state} = loadPlans(storage(), account);
+  // An earlier successful sync says nothing about what was changed since. While
+  // anything is still queued, the plan is a device copy and must say so.
+  const lastSync = lastPlanSync.get(account) ?? null;
+  const syncState = lastSync?.status === 'synced' && loadOutbox(storage(), account).length ? null : lastSync;
+  const head = document.createElement('div');
+  head.className = 'dashboard-section-head';
+  const heading = document.createElement('h2');
+  heading.id = 'dashboard-plan-title';
+  heading.tabIndex = -1;
+  heading.textContent = t.planTitle;
+  head.append(heading);
+  const toolbar = document.createElement('div');
+  toolbar.className = 'dashboard-plan-toolbar';
+  if (entries.length) {
+   const total = document.createElement('p');
+   total.className = 'dashboard-progress-count';
+   total.textContent = count(entries.length, t.planCount);
+   const hasCatalogPlan = entries.some(entry => !entry.record.plan.scholarshipId.startsWith(SOURCE_PLAN_PREFIX));
+      const recheck = document.createElement('button');
+   recheck.type = 'button';
+   recheck.className = 'dashboard-plan-recheck';
+   recheck.textContent = t.planRecheck;
+   recheck.addEventListener('click', async () => {
+    recheck.disabled = true;
+    status.textContent = t.planRechecking;
+    const started = account;
+    try {
+     const token = await getInferenceToken();
+     let failed = 0;
+     // Re-evaluating reads the current reviewed catalog and the current private
+     // profile on the server, so new evidence changes the answer without the
+     // student re-entering anything.
+     for (const entry of loadPlans(storage(), started).entries) {
+            if (entry.record.plan.scholarshipId.startsWith(SOURCE_PLAN_PREFIX)) continue;
+      try {
+       const result = await documentRequest('/api/evaluate', {token, method: 'POST', body: {scholarshipId: entry.record.plan.scholarshipId}});
+       const plan = buildAssessmentPlan({
+        scholarshipId: entry.record.plan.scholarshipId, title: entry.record.plan.title, sourceUrl: entry.record.plan.sourceUrl,
+        sourceDigest: result.results?.[0]?.source?.digest ?? null, results: result.results,
+        summary: result.summary, coverage: result.coverage, evaluatedAt: new Date().toISOString()
+       });
+       if (!plan) { failed += 1; continue; }
+       savePlan(storage(), started, plan);
+      } catch { failed += 1; }
+     }
+     if (await awaitAccount() !== started) return;
+     await renderPlanSection(section, failed ? t.planRecheckPartial : t.planRecheckDone);
+    } catch {
+     status.textContent = t.planRecheckPartial;
+    } finally {
+     recheck.disabled = false;
+    }
+   });
+   head.append(total);
+   if (hasCatalogPlan) toolbar.append(recheck);
+  }
+  // Cross-device sync is attempted once per account per page load, then only on
+  // request. A backend without plan storage is a supported state: the panel
+  // says the plan stays on this device instead of failing or hiding it.
+  if (!autoPlanSync.has(account)) {
+   autoPlanSync.add(account);
+   void (async () => {
+    try {
+     const token = await getInferenceToken();
+     const result = await syncPlans({storage: storage(), accountId: account, request: (path, init) => documentRequest(path, {token, ...init})});
+     lastPlanSync.set(account, result);
+     if (result.status === 'synced' && result.pushed + result.pulled + result.dropped + result.conflicts + result.removed > 0 && section.isConnected) {
+      await renderPlanSection(section, result.conflicts ? t.planSyncConflict : t.planSyncDone);
+     } else if (section.isConnected && ['offline', 'unsupported'].includes(result.status)) {
+      await renderPlanSection(section, '');
+     }
+    } catch { /* the device copy remains authoritative */ }
+   })();
+  }
+  if (entries.length) {
+   const sync = document.createElement('p');
+   sync.className = 'dashboard-plan-sync';
+   sync.dataset.state = syncState?.status ?? 'idle';
+   sync.textContent = syncState
+    ? (syncState.status === 'synced' ? t.planSyncSynced : syncState.status === 'offline' ? t.planSyncOffline : syncState.status === 'unsupported' ? t.planSyncUnsupported : syncState.status === 'partial' ? t.planSyncFailed : t.planSyncLocal)
+    : t.planSyncLocal;
+   const now = document.createElement('button');
+   now.type = 'button';
+   now.className = 'dashboard-plan-recheck';
+   now.textContent = t.planSyncNow;
+   now.hidden = syncState?.status === 'unsupported';
+   now.addEventListener('click', async () => {
+    now.disabled = true;
+    status.textContent = t.planSyncing;
+    try {
+     const token = await getInferenceToken();
+     const result = await syncPlans({storage: storage(), accountId: account, request: (path, init) => documentRequest(path, {token, ...init})});
+     lastPlanSync.set(account, result);
+     if (await awaitAccount() !== account) return;
+     await renderPlanSection(section, result.status === 'synced' ? (result.conflicts ? t.planSyncConflict : t.planSyncDone) : result.status === 'unsupported' ? t.planSyncUnsupported : t.planSyncFailed);
+    } catch {
+     status.textContent = t.planSyncFailed;
+    } finally {
+     now.disabled = false;
+    }
+   });
+   toolbar.prepend(sync, now);
+  }
+  const note = document.createElement('p');
+  note.className = 'dashboard-note';
+  note.textContent = t.planNote;
+  const body = document.createElement('div');
+  body.className = 'dashboard-plan-body';
+  const status = document.createElement('p');
+  status.className = 'dashboard-plan-status';
+  status.setAttribute('role', 'status');
+  status.setAttribute('aria-live', 'polite');
+  status.textContent = message;
+  if (!entries.length) {
+   const empty = document.createElement('p');
+   body.classList.add('dashboard-plan-empty');
+   empty.textContent = state === 'unavailable' ? t.planUnavailableStorage : t.planEmpty;
+   body.append(empty);
+   if (state !== 'unavailable') {
+    const link = document.createElement('a');
+    link.className = 'dashboard-action';
+    link.href = '#local-assessment';
+    link.textContent = t.planAssess;
+    body.append(link);
+   }
+   section.replaceChildren(head, note, body, status);
+   if (kept) restorePlanState(section, kept);
+   return;
+  }
+  // The application list is deadline-driven: the nearest recorded date first,
+  // undated applications last, and never a fabricated date in between.
+  for (const entry of sortByDeadline(entries)) {
+   const plan = entry.record.plan;
+   // Every management change is a local write first: it is persisted and
+   // queued before the account is asked, so a refused or failed request never
+   // loses the student's edit.
+   const commit = async (updater, message = t.planSyncLocal, focus = null) => {
+    const control = document.activeElement;
+    if (await awaitAccount() !== account) return;
+    const result = updatePlan(storage(), account, plan.scholarshipId, updater);
+    if (!result.ok) { status.textContent = t.planSaveFailed; return; }
+    settleDrafts(control);
+    await renderPlanSection(section, message);
+    // The section is rebuilt after every write; keyboard users return to the
+    // control they used instead of the top of the page.
+    if (focus) section.querySelector(`[data-scholarship="${plan.scholarshipId}"] ${focus}`)?.focus();
+   };
+   const card = document.createElement('article');
+   card.className = 'dashboard-plan-card';
+   card.dataset.scholarship = plan.scholarshipId;
+   card.dataset.summary = plan.summary;
+   const cardHead = document.createElement('div');
+   cardHead.className = 'dashboard-plan-head';
+   const title = document.createElement('h3');
+   title.dir = 'auto';
+   title.textContent = plan.title ?? hostOf(plan.sourceUrl) ?? plan.scholarshipId;
+   const chip = document.createElement('span');
+   chip.className = 'dashboard-tag plan-status';
+   chip.dataset.status = plan.summary;
+   chip.textContent = statusLabelFor(plan.summary);
+   cardHead.append(title, chip);
+   const meta = document.createElement('p');
+   meta.className = 'dashboard-plan-meta';
+   const time = document.createElement('time');
+   time.dateTime = plan.evaluatedAt;
+   time.textContent = formatLocalizedDate(plan.evaluatedAt, language);
+   meta.append(`${t.planAssessed} `, time);
+   const tags = document.createElement('span');
+   tags.className = 'dashboard-plan-tags';
+   for (const [key, value] of [['met', 'met'], ['notMet', 'not_met'], ['unknown', 'unknown']]) {
+    if (!plan.counts[key]) continue;
+    const tag = document.createElement('span');
+    tag.className = 'dashboard-tag';
+    tag.dataset.status = value;
+    tag.textContent = `${tagFor(value)} ${number.format(plan.counts[key])}`;
+    tags.append(tag);
+   }
+   const progress = planProgress(plan, entry.record.done);
+   let progressNode = null;
+   if (progress.total) {
+    progressNode = document.createElement('span');
+    progressNode.className = 'dashboard-plan-progress';
+    progressNode.textContent = `${number.format(progress.completed)} / ${number.format(progress.total)} ${t.planStepsProgress}`;
+    tags.append(progressNode);
+   }
+   meta.append(tags);
+   const source = document.createElement(plan.sourceUrl ? 'a' : 'span');
+   source.className = 'dashboard-plan-source';
+   if (plan.sourceUrl) {
+    source.href = plan.sourceUrl;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    source.textContent = t.leadsSource;
+   } else source.textContent = t.noSource;
+   meta.append(source);
+   card.append(cardHead);
+   if (plan.barriers.length) {
+    const list = document.createElement('ol');
+    list.className = 'dashboard-plan-barriers';
+    const updateNextStep = () => {
+      const items = [...list.children].sort((first, second) =>
+        Number(first.dataset.done === 'true') - Number(second.dataset.done === 'true') ||
+        Number(first.dataset.order) - Number(second.dataset.order));
+      list.append(...items);
+      const next = list.querySelector('li:not([data-done="true"])');
+      for (const label of list.querySelectorAll('.dashboard-plan-next-label')) {
+        label.hidden = label.parentElement !== next;
+      }
+    };
+    for (const [index, barrier] of plan.barriers.entries()) {
+     const item = document.createElement('li');
+     item.dataset.status = barrier.status;
+     item.dataset.order = String(index);
+     const top = document.createElement('div');
+     top.className = 'dashboard-plan-barrier-head';
+     const tag = document.createElement('span');
+     tag.className = 'dashboard-tag';
+     tag.dataset.status = barrier.status;
+    tag.textContent = evidenceCopy[requirementState(barrier)];
+     top.append(tag);
+     if (barrier.sourceUrl) {
+      const link = document.createElement('a');
+      link.className = 'dashboard-plan-source';
+      link.href = barrier.sourceUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = t.leadsSource;
+      top.append(link);
+     }
+     const nextLabel = document.createElement('span');
+     nextLabel.className = 'dashboard-plan-next-label';
+     nextLabel.textContent = t.planNextAction;
+     const action = document.createElement('p');
+     action.className = 'dashboard-plan-action';
+     action.textContent = actions[barrier.actionCode] ?? actions.clarify_evidence;
+     item.append(nextLabel, action, top);
+     const details = document.createElement('details');
+     details.className = 'dashboard-plan-action-evidence';
+     const summary = document.createElement('summary');
+     summary.textContent = t.planQuote;
+     details.append(summary);
+     if (barrier.excerpt) {
+      const quote = document.createElement('blockquote');
+      quote.dir = 'auto';
+      quote.textContent = barrier.excerpt;
+      details.append(quote);
+    }
+    const evidence = document.createElement('p');
+     evidence.className = 'dashboard-plan-evidence';
+     evidence.textContent = `${t.planEvidenceLabel} ${t.planEvidence[barrier.evidenceKind] ?? t.planEvidence.requirement_confirmation}`;
+     item.append(evidence);
+     if (evidenceTool[barrier.evidenceKind]) {
+      const supply = document.createElement('a');
+      supply.className = 'dashboard-text-link dashboard-plan-supply';
+      supply.href = routes.documents;
+      supply.dataset.evidenceTool = evidenceTool[barrier.evidenceKind];
+      supply.dataset.evidencePlan = plan.scholarshipId;
+      supply.dataset.evidenceTitle = title.textContent;
+      supply.textContent = t.planSupply;
+      item.append(supply);
+     }
+     if (barrier.excerpt) item.append(details);
+     const step = plan.steps.find(candidate => candidate.requirementId === barrier.id);
+     if (step) {
+      const label = document.createElement('label');
+      label.className = 'dashboard-plan-step';
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.checked = entry.record.done.includes(step.id);
+      item.dataset.done = String(box.checked);
+      box.addEventListener('change', async () => {
+       if (await awaitAccount() !== account) return;
+       setPlanStep(storage(), account, plan.scholarshipId, step.id, box.checked);
+       item.dataset.done = String(box.checked);
+       const done = new Set(entry.record.done);
+       if (box.checked) done.add(step.id); else done.delete(step.id);
+       entry.record.done = [...done];
+       updateNextStep();
+      box.focus();
+       if (progressNode) progressNode.textContent = `${number.format(plan.steps.filter(candidate => done.has(candidate.id)).length)} / ${number.format(plan.steps.length)} ${t.planStepsProgress}`;
+      });
+      const text = document.createElement('span');
+      text.textContent = t.planStepRecord;
+      label.append(box, text);
+      item.append(label);
+     }
+     list.append(item);
+    }
+    updateNextStep();
+    card.append(list);
+  } else {
+    const clear = document.createElement('p');
+    clear.className = 'dashboard-note';
+    clear.textContent = t.planNoBarriers;
+    card.append(clear);
+   }
+   const scope = document.createElement('details');
+   scope.className = 'dashboard-plan-scope';
+   const scopeHeading = document.createElement('summary');
+  scopeHeading.textContent = `${evidenceCopy.support} · ${t.planAssessmentScope}`;
+   const scopeNote = document.createElement('p');
+   scopeNote.className = 'dashboard-note';
+   scopeNote.textContent = t.planAssessmentScopeNote;
+   scope.append(scopeHeading, scopeNote);
+  const limitations = document.createElement('p');
+  limitations.className = 'dashboard-note';
+  limitations.textContent = evidenceCopy.scope;
+  scope.append(limitations);
+  const requirements = document.createElement('ul');
+  for (const requirement of plan.requirements) {
+   const item = document.createElement('li');
+   const state = document.createElement('strong');
+   state.textContent = evidenceCopy[requirementState(requirement)];
+   item.append(state);
+   if (requirement.excerpt) {
+    const quote = document.createElement('blockquote');
+    quote.dir = 'auto';
+    quote.textContent = requirement.excerpt;
+    item.append(quote);
+   }
+   requirements.append(item);
+  }
+  scope.append(requirements);
+   card.append(meta, scope);
+   // A recheck may have replaced the reviewed source itself. That is not the
+   // same as "your evidence changed", so it is reported on its own.
+   if (entry.record.previous?.statuses) {
+    const diff = reassess(
+     {statuses: entry.record.previous.statuses, sourceDigest: entry.record.previous.digest},
+     {requirements: plan.requirements, sourceDigest: plan.sourceDigest}
+    );
+    if (diff.sourceChanged) {
+     const warn = document.createElement('p');
+     warn.className = 'dashboard-plan-delta warn';
+     warn.textContent = t.planSourceChanged;
+     card.append(warn);
+    } else if (diff.changed) {
+     const delta = document.createElement('div');
+     delta.className = 'dashboard-plan-delta';
+     const deltaTitle = document.createElement('p');
+     deltaTitle.textContent = t.planDeltaTitle;
+     const list = document.createElement('ul');
+     for (const [value, label] of [
+      [diff.improved.length, t.planDeltaMet],
+      [diff.worsened.length, t.planDeltaAttention],
+      [diff.added.length, t.planDeltaAdded],
+      [diff.removed.length, t.planDeltaRemoved]
+     ]) {
+      if (!value) continue;
+      const item = document.createElement('li');
+      const amount = document.createElement('bdi');
+      amount.textContent = number.format(value);
+      item.append(amount, ` ${label}`);
+      list.append(item);
+     }
+     delta.append(deltaTitle, list);
+     card.append(delta);
+    }
+   }
+   // Deadlines, self-reported status, notes and history belong to the record,
+   // not to the evaluation, so they are rendered from the record alone.
+   renderPlanManagement(card, entry, {t, language, formatDate: formatLocalizedDate, commit});
+   const footer = document.createElement('div');
+   footer.className = 'dashboard-plan-footer';
+   const remove = document.createElement('button');
+   remove.type = 'button';
+   remove.className = 'dashboard-plan-remove';
+   remove.textContent = t.planRemove;
+   remove.addEventListener('click', async () => {
+    if (await awaitAccount() !== account) return;
+    const removed = removePlan(storage(), account, plan.scholarshipId);
+    await renderPlanSection(section, removed.removed ? t.planRemoved : t.planRecheckPartial);
+    section.querySelector('h2')?.focus();
+    // Removing the last plan empties the list, and the list owns the sync
+    // button. Push the tombstone now so another device observes the deletion
+    // instead of waiting for a fresh page load.
+    void (async () => {
+     try {
+      const token = await getInferenceToken();
+      const result = await syncPlans({storage: storage(), accountId: account, request: (path, init) => documentRequest(path, {token, ...init})});
+      lastPlanSync.set(account, result);
+     } catch { /* the queued delete is retried on the next sync */ }
+    })();
+   });
+   footer.append(remove);
+   card.append(footer);
+   body.append(card);
+  }
+  const device = document.createElement('p');
+  device.className = 'dashboard-note dashboard-plan-device';
+  device.textContent = t.planDevice;
+  // The device note is only true when the account copy is absent or offline.
+  device.hidden = syncState?.status === 'synced';
+  section.replaceChildren(head, note, toolbar, status, body, device);
+  if (kept) restorePlanState(section, kept);
  }
  function renderSaved() {
   const saved = new Set(getSavedResearchIds());
@@ -149,7 +759,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   note.textContent = t.savedNote;
   const browse = document.createElement('a');
   browse.className = 'dashboard-action';
-  browse.href = '#research-explorer';
+  browse.href = '#research-explorer-mount';
   browse.textContent = t.browse;
   const status = document.createElement('p');
   status.setAttribute('role','status');
@@ -183,21 +793,36 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
      label.rel = 'noopener noreferrer';
     } else label.append(` · ${t.noSource}`);
     item.append(label);
+    const limit = researchNote(row.id, language);
+    if (limit) {
+     const text = document.createElement('p');
+     text.className = 'dashboard-lead-note';
+     text.textContent = limit;
+     item.append(text);
+    }
     list.append(item);
    }
   }
   panel.replaceChildren(list,note,browse,clear,status);
  }
+ function refreshPersonalDetails() {
+  const current = panel.querySelector('[data-personal-details]');
+  if (!current) return;
+  const next = current.cloneNode(false);
+  current.replaceWith(next);
+  mountPersonalDetails(next, {language, signIn: t.signInRequired, displayName: getDisplayName()});
+ }
  function renderAccount() {
-  panel.innerHTML = `<section class="dashboard-privacy">
+  panel.innerHTML = `<div data-personal-details></div><section class="dashboard-privacy">
    <h2>${t.privacy}</h2>
    <p>${t.privacyNote}</p>
    <div class="privacy-actions">
     <button type="button" class="dashboard-action" data-privacy="export">${t.exportData}</button>
-    <button type="button" class="dashboard-action" data-privacy="delete">${t.deleteData}</button>
+    <button type="button" class="dashboard-action danger" data-privacy="delete">${t.deleteData}</button>
    </div>
    <p class="privacy-status" role="status"></p>
    <p class="privacy-note">${t.deleteLocalNote}</p></section>`;
+  refreshPersonalDetails();
   const status = panel.querySelector('.privacy-status');
   const [exportButton, deleteButton] = panel.querySelectorAll('[data-privacy]');
   let confirming = false, timer;
@@ -209,8 +834,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'}));
     const link = document.createElement('a');
     link.href = url; link.download = 'bursyar-my-data.json';
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    document.body.append(link);
+    try { link.click(); }
+    finally { link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
     status.textContent = t.exported;
    } catch (error) { status.textContent = t[error.code] ?? t.privacyError; }
    finally { exportButton.disabled = false; }
@@ -224,13 +850,20 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    clearTimeout(timer); confirming = false;
    exportButton.disabled = deleteButton.disabled = true; status.textContent = t.privacyBusy;
    try {
+    // The erase applies to the account signed in when the student confirmed.
+    // Its device plans are the ones cleared, even if the account changes while
+    // the request is in flight.
+    const erased = await awaitAccount();
     const token = await getInferenceToken();
     await documentRequest('/api/erase', {token, method: 'DELETE'});
+    // "Delete all my data" must include the device-only plans for this account.
+    if (erased) clearPlans(storage(), erased);
     status.textContent = t.deleted;
+    refreshPersonalDetails();
     // Documents and verifications now belong to an empty account: remount them
     // so no stale record stays visible after deletion.
     document.dispatchEvent(new CustomEvent('bursyar:identity'));
-   } catch (error) { status.textContent = t[error.code] ?? t.privacyError; }
+   } catch (error) { status.textContent = error.code === 'mutationUncertain' ? t.deleteUncertain : error.code === 'unavailableError' ? t.deleteRetry : (t[error.code] ?? t.privacyError); }
    finally {
     deleteButton.textContent = t.deleteData;
     exportButton.disabled = deleteButton.disabled = false;
@@ -238,30 +871,52 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   });
  }
  function sync(signedIn, focus = false) {
+  if (journeyReviewRoute !== null && location.hash === journeyReviewRoute) {
+   restoreTools();
+   view = 'review';
+   root.classList.add('dashboard-review-mode');
+   root.hidden = false;
+   site.hidden = true;
+   panel.replaceChildren();
+   title.textContent = journeyReviewTitle(language);
+   mountJourneyReview(panel, language);
+   return;
+  }
+  root.classList.remove('dashboard-review-mode');
   // A private dashboard deep link is preserved while signed out: the public site
   // is shown, and the pending route opens as soon as the visitor signs in.
   const next = signedIn && Object.keys(routes).find(key => routes[key] === location.hash);
-  site.querySelector('#dashboard-entry').hidden = !signedIn;
+  const entry = site.querySelector('#dashboard-entry');
+  if (entry) entry.hidden = !signedIn;
   if (view === next) return;
   const wasOpen = !!view;
   restoreTools();
   view = next;
+  if (view !== 'assessments') { pendingLeadSource = null; pendingPlan = null; }
+  // The way back is offered only on the page the student was sent to.
+  if (view !== 'documents') returnPlan = null;
   root.hidden = !view;
   site.hidden = !!view;
   panel.replaceChildren();
   if (!view) {
    document.title = siteTitle;
-   originalAccount.append(accountControls);
+   originalAccount.insertBefore(accountControls, accountFooter);
    if (wasOpen) {
+    // The tools are back in the public page: let the shell show the view that
+    // holds this destination before focus and scroll are applied to it.
+    onLeave();
     const target = document.getElementById(location.hash.slice(1)) ?? site.querySelector('#top');
-    const disclosure = target.closest('details');
-    if (disclosure) disclosure.open = true;
-    target.tabIndex = -1;
-    target.focus({preventScroll:true});
-    target.scrollIntoView({block:'start'});
+    if (target) {
+     const disclosure = target.closest('details');
+     if (disclosure) disclosure.open = true;
+     target.tabIndex = -1;
+     target.focus({preventScroll:true});
+     target.scrollIntoView({block:'start'});
+    }
    }
    return;
   }
+  originalAccount.close?.();
   account.append(accountControls);
   title.textContent = view === 'home' ? t.title : t[view];
   // Every dashboard view is a separate location for history, bookmarks and
@@ -271,17 +926,30 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    if (link.hash === routes[view]) link.setAttribute('aria-current','page');
    else link.removeAttribute('aria-current');
   }
-  if (view === 'home') renderHome();
+  if (view === 'home') {
+   renderHome();
+   // The home summary reports document status, so the private workspace has to
+   // exist even when the reader never opened it on the public site.
+   void ensure('workspace');
+  }
   else if (view === 'saved') renderSaved();
   else if (view === 'verifications') mountVerifications(panel, language);
   else if (view === 'account') renderAccount();
   else attachTools();
   if (focus) {
+   // Mark this focus as part of the route change so the heading is announced
+   // without painting a ring that looks like a validation error.
+   title.classList.add('is-route-focus');
    title.focus({preventScroll:true});
    window.scrollTo(0,0);
   }
   if (view === 'documents' && reviewRequested) openPendingDocument(panel.querySelector('#documents-mount'));
   reviewRequested = false;
+  if (pendingTool) {
+   const link = pendingTool;
+   pendingTool = null;
+   if (link.route === view) void revealTool(link);
+  }
  }
  // The root element survives every render, so replace its handler instead of
  // adding another one each time the dashboard is mounted.
@@ -289,23 +957,87 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest('a');
   if (!link) return;
+  if (link.hasAttribute('data-dashboard-lead-source')) {
+    pendingLeadSource = researchSourceUrl(link.dataset.dashboardLeadSource);
+  }
   if (link.hasAttribute('data-dashboard-review')) reviewRequested = true;
-  if (link.hash === '#dashboard-title' || (view === 'assessments' && link.hash === '#eligibility-mount')) {
+  if (link.dataset.returnPlan) pendingPlan = link.dataset.returnPlan;
+  if (link.dataset.evidenceTool) {
+   returnPlan = {id:link.dataset.evidencePlan, title:link.dataset.evidenceTitle};
+   pendingTool = toolLinks[link.dataset.evidenceTool];
+  }
+  // Only same-page links are ours; an official source may carry any fragment.
+  const tool = link.getAttribute('href')?.startsWith('#') ? toolLinks[link.hash] : null;
+  if (tool) {
+   event.preventDefault();
+   if (tool.route === view) void revealTool(tool);
+   else { pendingTool = tool; location.hash = routes[tool.route]; }
+   return;
+  }
+  if (link.hash === '#dashboard-title') {
    event.preventDefault();
    const target = root.querySelector(link.hash);
-   target.tabIndex = -1;
-   target.focus();
+   if (target) {
+    target.tabIndex = -1;
+    // The reader moved focus deliberately, so the visible focus indicator applies.
+    target.classList.remove('is-route-focus');
+    target.focus({preventScroll:true});
+   }
   }
  };
  root.__dashboardCleanup?.();
  root.addEventListener('click', onClick);
  root.__dashboardCleanup = () => root.removeEventListener('click', onClick);
+ subscribeProfile(() => {
+  // A detached dashboard (language switch rebuilt the shell) must not paint
+  // into the removed document.
+  if (view === 'home' && root.isConnected) renderHome();
+ });
+ const refreshAccountViews = () => {
+  if (!root.isConnected) return;
+  if (view === 'home') renderHome();
+  else if (view === 'assessments') {
+   const section = panel.querySelector('#dashboard-plan');
+   if (section) void renderPlanSection(section);
+  }
+ };
+ // A saved assessment and an identity change both alter these views.
+ document.addEventListener('bursyar:plan', refreshAccountViews);
+ document.addEventListener('bursyar:open-plan', event => {
+  if (!root.isConnected) return;
+  if (view === 'assessments') focusPlan(event.detail);
+  else pendingPlan = event.detail;
+ });
+ let displayedAccount = accountId();
+ let displayedName = getDisplayName();
+ onAccountChange(() => {
+  const currentAccount = accountId();
+  if (view === 'account' && currentAccount !== displayedAccount) refreshPersonalDetails();
+  displayedAccount = currentAccount;
+  refreshAccountViews();
+ });
  return {sync, update() {
+  // The provider name can arrive after the page was drawn.
+  if (view === 'account' && getDisplayName() !== displayedName) refreshPersonalDetails();
+  displayedName = getDisplayName();
   if (view === 'home') {
    const focused = panel.contains(document.activeElement) ? document.activeElement : null;
    const index = [...panel.querySelectorAll('a')].indexOf(focused);
    renderHome();
    if (index >= 0) panel.querySelectorAll('a')[index]?.focus({preventScroll:true});
-  } else if (view === 'saved') renderSaved();
+  } else if (view === 'saved') {
+   // Saved research updates may arrive while keyboard users are browsing this panel.
+   // Preserve focus on the matching source or browse link across DOM replacement.
+   const focused = panel.contains(document.activeElement) ? document.activeElement : null;
+   const links = [...panel.querySelectorAll('a')];
+   const index = links.indexOf(focused);
+   const href = focused?.getAttribute('href');
+   renderSaved();
+   if (index >= 0) {
+    const nextLinks = [...panel.querySelectorAll('a')];
+    const matching = href ? nextLinks.find(link => link.getAttribute('href') === href) : null;
+    (matching ?? nextLinks[Math.min(index,nextLinks.length - 1)])?.focus({preventScroll:true});
+   }
+  }
  }};
 }

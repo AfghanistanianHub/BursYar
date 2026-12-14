@@ -1,3 +1,4 @@
+import {apiCredentials} from './api-credentials.js';
 import {journeyCopy} from './journey-copy.js';
 import {recoveryCopy} from './recovery-copy.js';
 import {getInferenceToken} from './auth.js';
@@ -52,7 +53,7 @@ export function mountSourcePreview(form,url,textarea,submit,language,initial={})
  const requestSource=async(path,body)=>{
   invalidate();const current=controller=new AbortController();busy=true;sync();fetchButton.disabled=true;file.disabled=true;status.textContent=t.loading;
   try{const token=await getInferenceToken().catch(()=>{throw Object.assign(Error(),{status:401});});
-   const response=await fetch(path,{method:'POST',credentials:'omit',headers:{'content-type':'application/json',authorization:`Bearer ${token}`},body:JSON.stringify(body),signal:AbortSignal.any([current.signal,AbortSignal.timeout(15000)])});
+   const response=await fetch(path,{method:'POST',credentials:apiCredentials(),headers:{'content-type':'application/json',authorization:`Bearer ${token}`},body:JSON.stringify(body),signal:AbortSignal.any([current.signal,AbortSignal.timeout(15000)])});
    if(!response.ok){const problem=await response.json().catch(()=>({}));throw Object.assign(Error(),{status:response.status,code:problem.code});}
    const data=await response.json();if(current.signal.aborted||!form.isConnected)return;
    approval.checked=false;textarea.value=data.text;textarea.readOnly=true;url.value=data.receipt.sourceUrl;form.sourceReceipt=data.receipt;form.sourcePreview=data;form.sourceFailure=null;render(data);preview.querySelector('h2')?.focus();sync();status.textContent=r.review;
@@ -69,7 +70,17 @@ export function mountSourcePreview(form,url,textarea,submit,language,initial={})
   }catch{if(form.isConnected)status.textContent=r.fileError;}finally{file.value='';}
  });
  if(initial.preview){render(initial.preview);textarea.readOnly=!!form.sourceReceipt;}else if(form.sourceFailure)status.textContent=form.sourceFailure==='auth'?t.auth:form.sourceFailure==='busy'?t.busy:form.sourceFailure==='challenge'?r.blocked:r.unavailable;
- const onIdentity=()=>{if(!form.isConnected)return;invalidate();form.sourceFailure=null;form.manualMode=false;textarea.value='';sync();status.textContent='';};
+ const onIdentity=()=>{
+  if(!form.isConnected)return;
+  url.value='';
+  textarea.value='';
+  file.value='';
+  preview.replaceChildren();
+  form.sourceFailure=null;
+  form.manualMode=false;
+  status.textContent='';
+  invalidate();
+ };
  document.addEventListener('bursyar:identity',onIdentity);
  form.__sourceCleanup=()=>document.removeEventListener('bursyar:identity',onIdentity);
  sync();return ()=>!busy&&approval.checked;

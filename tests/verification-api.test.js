@@ -8,12 +8,12 @@ import {VerificationStore,createVerificationService} from '../engine/verificatio
 import {createInferenceServer} from '../engine/http.js';
 
 const origin='http://localhost';
-function fixture(){
+function fixture({maxConcurrent=2}={}){
  const dir=mkdtempSync(join(tmpdir(),'bursyar-verify-api-'));
  const documents=new DocumentStore(join(dir,'documents.db'));
  const verifications=createVerificationService({store:new VerificationStore(join(dir,'verifications.db')),documents});
  const server=createInferenceServer({
-  projectId:'demo-bursyar',origin,documents,verifications,
+  projectId:'demo-bursyar',origin,documents,verifications,maxConcurrent,
   quota:{reserve(){throw Error('verification routes must never reserve inference');}},
   infer:async()=>{throw Error('verification routes must never call a model');},
   verify:async token=>{
@@ -95,6 +95,142 @@ test('verification API is authenticated, consent-gated and cannot self-verify',a
   await call(base,'/api/verifications',{method:'POST',body:{documentId:doc.id,providerId:'goethe',consent:true}});
   assert.equal((await call(base,'/api/erase',{method:'DELETE'})).status,200);
   assert.deepEqual((await (await call(base,'/api/verifications')).json()).requests,[]);
+  assert.equal(verifications.list('alice').requests.length,0);
+ }finally{server.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('lost response retry returns the existing request, not a duplicate',async()=>{
+ const {dir,documents,verifications,server}=fixture();
+ const base=await listen(server);
+ try{
+  const doc=documents.upload('alice',{text:'Transcript for verification',mime:'text/plain',consent:true});
+  const body={documentId:doc.id,providerId:'ielts',consent:true,reference:'TRF-2026'};
+  const first=await call(base,'/api/verifications',{method:'POST',body});
+  assert.equal(first.status,201);
+  const firstRecord=await first.json();
+  // Simulate a lost client response by repeating the exact POST.
+  const retry=await call(base,'/api/verifications',{method:'POST',body});
+  assert.ok([200,201].includes(retry.status));
+  const retried=await retry.json();
+  assert.equal(retried.id,firstRecord.id);
+  assert.equal(verifications.list('alice').requests.length,1);
+  // A different issuer must remain an independent request.
+  const other=await call(base,'/api/verifications',{method:'POST',body:{...body,providerId:'toefl'}});
+  assert.equal(other.status,201);
+  assert.notEqual((await other.json()).id,firstRecord.id);
+  assert.equal(verifications.list('alice').requests.length,2);
+  // Once withdrawn, a new request is permitted and gets a new identity.
+  assert.equal((await call(base,`/api/verifications/${firstRecord.id}`,{method:'DELETE'})).status,200);
+  const replacement=await call(base,'/api/verifications',{method:'POST',body});
+  assert.equal(replacement.status,201);
+  assert.notEqual((await replacement.json()).id,firstRecord.id);
+  assert.equal(verifications.list('alice').requests.length,2);
+ }finally{server.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('concurrent verification submissions preserve one active request per document and issuer',async()=>{
+ const {dir,documents,verifications,server}=fixture({maxConcurrent:16});
+ const base=await listen(server);
+ try{
+  const doc=documents.upload('alice',{text:'Transcript',mime:'text/plain',consent:true});
+  const body={documentId:doc.id,providerId:'ielts',consent:true,reference:'TRF-CONCURRENT'};
+  const responses=await Promise.all(Array.from({length:8},()=>call(base,'/api/verifications',{method:'POST',body})));
+  for(const response of responses) assert.ok([200,201].includes(response.status),`Unexpected HTTP status ${response.status}`);
+  const records=await Promise.all(responses.map(response=>response.json()));
+  assert.equal(new Set(records.map(record=>record.id)).size,1);
+  assert.equal(verifications.list('alice').requests.length,1);
+ }finally{server.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('separate SQLite connections share the active-request idempotency guarantee',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'bursyar-verify-connections-'));
+ const documents=new DocumentStore(join(dir,'documents.db'));
+ const firstStore=new VerificationStore(join(dir,'verifications.db'));
+ const secondStore=new VerificationStore(join(dir,'verifications.db'));
+ const first=createVerificationService({store:firstStore,documents});
+ const second=createVerificationService({store:secondStore,documents});
+ try{
+  const doc=documents.upload('alice',{text:'Diploma',mime:'text/plain',consent:true});
+  const input={documentId:doc.id,providerId:'ielts',consent:true,reference:'TRF-SHARED'};
+  const original=first.create('alice',input);
+  const duplicate=second.create('alice',input);
+  assert.equal(duplicate.id,original.id);
+  assert.equal(first.list('alice').requests.length,1);
+  assert.equal(second.list('alice').requests.length,1);
+  second.withdraw('alice',original.id);
+  const next=first.create('alice',input);
+  assert.notEqual(next.id,original.id);
+  assert.equal(second.list('alice').requests.length,1);
+ }finally{first.close();second.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('withdrawal rolls back when audit event insertion fails',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'bursyar-verify-rollback-'));
+ const documents=new DocumentStore(join(dir,'documents.db'));
+ const store=new VerificationStore(join(dir,'verifications.db'));
+ const service=createVerificationService({store,documents});
+ try{
+  const doc=documents.upload('alice',{text:'Transcript',mime:'text/plain',consent:true});
+  const request=service.create('alice',{documentId:doc.id,providerId:'ielts',consent:true});
+  const original=store.event.bind(store);
+  store.event=()=>{throw Error('audit write failed');};
+  assert.throws(()=>service.withdraw('alice',request.id),/audit write failed/);
+  assert.equal(service.list('alice').requests.length,1,'request must survive failed audit');
+  store.event=original;
+  assert.equal(service.withdraw('alice',request.id).withdrawn,true);
+  assert.equal(service.list('alice').requests.length,0);
+ }finally{service.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('authenticated account erasure removes documents, verification requests and audit events',async()=>{
+ const {dir,documents,verifications,server}=fixture();
+ const base=await listen(server);
+ try{
+  const doc=documents.upload('alice',{text:'Transcript',mime:'text/plain',consent:true});
+  const response=await call(base,'/api/verifications',{method:'POST',body:{documentId:doc.id,providerId:'ielts',consent:true}});
+  assert.equal(response.status,201);
+  const request=await response.json();
+  assert.equal((await call(base,'/api/erase',{method:'DELETE',token:'bob'})).status,200);
+  assert.equal(verifications.list('alice').requests.length,1,'another user cannot erase owner records');
+  assert.equal((await call(base,'/api/erase',{method:'DELETE'})).status,200);
+  assert.equal(verifications.list('alice').requests.length,0);
+  assert.equal((await call(base,`/api/verifications/${request.id}`)).status,404);
+  assert.equal((await call(base,'/api/documents')).status,200);
+  assert.equal((await (await call(base,'/api/documents')).json()).length,0);
+ }finally{server.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('failed verification erasure preserves documents for safe account deletion retry',async()=>{
+ const {dir,documents,verifications,server}=fixture();
+ const base=await listen(server);
+ try{
+  const doc=documents.upload('alice',{text:'Transcript',mime:'text/plain',consent:true});
+  const original=verifications.eraseOwner;
+  verifications.eraseOwner=()=>{throw Error('verification database unavailable');};
+  assert.equal((await call(base,'/api/erase',{method:'DELETE'})).status,503);
+  assert.equal((await call(base,`/api/documents/${doc.id}`)).status,200,'documents must survive failed verification erasure');
+  verifications.eraseOwner=original;
+  assert.equal((await call(base,'/api/erase',{method:'DELETE'})).status,200);
+  assert.equal((await call(base,'/api/documents')).status,200);
+  assert.deepEqual(await (await call(base,'/api/documents')).json(),[]);
+ }finally{server.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('document erasure failure is reported and a second attempt completes deletion',async()=>{
+ const {dir,documents,verifications,server}=fixture();
+ const base=await listen(server);
+ try{
+  const doc=documents.upload('alice',{text:'Diploma',mime:'text/plain',consent:true});
+  const created=await call(base,'/api/verifications',{method:'POST',body:{documentId:doc.id,providerId:'ielts',consent:true}});
+  assert.equal(created.status,201);
+  const original=documents.eraseOwner.bind(documents);
+  documents.eraseOwner=()=>{throw Error('document database unavailable');};
+  assert.equal((await call(base,'/api/erase',{method:'DELETE'})).status,503);
+  assert.equal(verifications.list('alice').requests.length,0,'verification records must already be erased');
+  assert.equal((await call(base,`/api/documents/${doc.id}`)).status,200,'failed document erase must be retriable');
+  documents.eraseOwner=original;
+  assert.equal((await call(base,'/api/erase',{method:'DELETE'})).status,200);
+  assert.deepEqual(await (await call(base,'/api/documents')).json(),[]);
   assert.equal(verifications.list('alice').requests.length,0);
  }finally{server.close();rmSync(dir,{recursive:true,force:true});}
 });

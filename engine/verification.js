@@ -77,6 +77,18 @@ export class VerificationStore {
     this.db.prepare('INSERT INTO verification_events(owner,request_id,status,at,detail) VALUES(?,?,?,?,?)').run(
       owner, requestId, status, at, JSON.stringify(detail ?? {}));
   }
+  transaction(action) {
+    // SQLite serializes writers across connections and processes sharing this database.
+    this.db.exec('BEGIN IMMEDIATE');
+    try {
+      const result = action();
+      this.db.exec('COMMIT');
+      return result;
+    } catch (error) {
+      this.db.exec('ROLLBACK');
+      throw error;
+    }
+  }
   erase(uid) {
     const owner = this.owner(uid);
     this.db.exec('BEGIN IMMEDIATE');
@@ -98,8 +110,11 @@ function normalizeReference(value) {
   return text;
 }
 
-export function createVerificationService({ store, documents, clock = () => new Date() } = {}) {
-  if (!store || !documents) throw Error('Verification service requires document storage');
+export function createVerificationService({ store, documents = null, clock = () => new Date() } = {}) {
+  // Document storage is required to *create* a request (ownership is checked
+  // there) but not to record an issuer decision. The operator tool loads this
+  // service without document storage so it can never read a document.
+  if (!store) throw Error('Verification service requires a verification store');
   const known = new Set(listVerificationProviders().map(p => p.id));
   if (known.size !== listVerificationProviders().length) throw Error('Duplicate verification provider');
 
@@ -134,6 +149,7 @@ export function createVerificationService({ store, documents, clock = () => new 
   }
 
   function create(uid, input) {
+    if (!documents) throw new VerificationError(503);
     if (input?.consent !== true) throw new VerificationError(400);
     const providerId = typeof input.providerId === 'string' ? input.providerId : '';
     const provider = getVerificationProvider(providerId);
@@ -144,6 +160,7 @@ export function createVerificationService({ store, documents, clock = () => new 
     try { documents.get(uid, input.documentId); }
     catch (error) { throw new VerificationError(error?.status === 404 ? 404 : 400); }
     const reference = normalizeReference(input.reference);
+    return store.transaction(() => {
     const owner = store.owner(uid);
     const rows = store.rows(uid);
     // A repeated request for the same document and issuer is the same request;
@@ -159,19 +176,29 @@ export function createVerificationService({ store, documents, clock = () => new 
     store.insert(row);
     store.event(owner, id, 'PENDING', at, { consentVersion: 1, requiresIssuerAuthorization: provider.verification.requiresIssuerAuthorization });
     return publicRecord(store.row(uid, id));
+    });
   }
 
   function list(uid) {
     return { requests: store.rows(uid).map(publicRecord), autoVerificationAvailable: false };
   }
 
+  // Owner-scoped single read so a reloaded or shared request URL shows the
+  // current status instead of the generic "method unavailable" fallback.
+  // A missing or foreign id is a 404, never a 403 that would reveal existence.
+  function get(uid, id) {
+    return publicRecord(store.row(uid, id));
+  }
+
   function withdraw(uid, id) {
-    const row = store.row(uid, id);
-    if (row.status === 'VERIFIED_BY_ISSUER') throw new VerificationError(409);
-    const at = isoNow(clock);
-    store.remove(uid, id);
-    store.event(store.owner(uid), id, 'NOT_REQUESTED', at, { withdrawn: true });
-    return { id, status: 'NOT_REQUESTED', withdrawn: true };
+    return store.transaction(() => {
+      const row = store.row(uid, id);
+      if (row.status === 'VERIFIED_BY_ISSUER') throw new VerificationError(409);
+      const at = isoNow(clock);
+      store.remove(uid, id);
+      store.event(store.owner(uid), id, 'NOT_REQUESTED', at, { withdrawn: true });
+      return { id, status: 'NOT_REQUESTED', withdrawn: true };
+    });
   }
 
   // Server-internal only: called by an operator after the issuer itself
@@ -187,19 +214,27 @@ export function createVerificationService({ store, documents, clock = () => new 
     }
     const at = isoNow(clock);
     if (evidence !== undefined && !isIssuerEvidenceAllowed(row.provider_id, evidence)) throw new VerificationError(400);
-    row.status = decision.status;
-    row.updated_at = at;
-    row.evidence = evidence ? JSON.stringify({
-      kind: evidence.kind, issuer: evidence.issuer, authenticatedAt: evidence.authenticatedAt,
-      issuerStatement: evidence.issuerStatement, reference: row.reference
-    }) : null;
-    store.update(row);
-    store.event(row.owner, id, decision.status, at, { source: 'issuer_authorized' });
-    return publicRecord(row);
+    return store.transaction(() => {
+      // Re-read inside the write transaction so a concurrent withdrawal cannot
+      // leave an issuer event without a matching request.
+      const current = store.row(uid, id);
+      if (current.status === 'VERIFIED_BY_ISSUER') throw new VerificationError(409);
+      if (evidence?.reference !== undefined && evidence.reference !== null && evidence.reference !== current.reference) throw new VerificationError(400);
+      current.status = decision.status;
+      current.updated_at = at;
+      current.evidence = evidence ? JSON.stringify({
+        kind: evidence.kind, issuer: evidence.issuer, authenticatedAt: evidence.authenticatedAt,
+        issuerStatement: evidence.issuerStatement, reference: current.reference
+      }) : null;
+      store.update(current);
+      store.event(current.owner, id, decision.status, at, { source: 'issuer_authorized' });
+      return publicRecord(current);
+    });
   }
 
   return {
     create,
+    get,
     list,
     withdraw,
     recordIssuerOutcome,

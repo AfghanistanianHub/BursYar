@@ -2,11 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const theme = readFileSync(new URL('../src/workspace-theme.css', import.meta.url), 'utf8');
-const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+const integrationTheme = readFileSync(new URL('../src/v0-integration.css', import.meta.url), 'utf8');
+import {shellSource} from './helpers/shell-source.js';
+const main = shellSource();
 
-test('M08-1: source panel carries a visible heading reusing its label', () => {
-  assert.match(main, /<section class="assistant" id="assistant" aria-labelledby="assistant-heading"><h2 id="assistant-heading">\$\{esc\(welcome\.understand\)\}<\/h2>/);
-  assert.match(theme, /\.assistant>h2\{margin:0 0 4px\}/);
+test('M08-1: source panel keeps its heading, form target, and live result region', () => {
+  assert.match(main, /<details class="assistant" id="assistant"><summary>\$\{esc\(copy\.workbench\.source\)\}<\/summary><div class="bx-assistant-body"><div class="v0-assessment-layout">/);
+  assert.match(main, /<h2 id="assistant-heading">\$\{esc\(welcome\.understand\)\}<\/h2>/);
+  assert.match(main, /<form id="analyze-form" class="v0-analysis-form">[\s\S]*?<div id="source-entry"><\/div>[\s\S]*?<div id="source-text" hidden>/);
+  assert.match(main, /<section id="analysis-result" class="status v0-analysis-results" role="status" aria-live="polite" hidden><\/section>/);
+  assert.match(integrationTheme, /\.v0-assessment-main>#assistant-heading\s*\{\s*margin:0;/);
 });
 
 test('M08-2: pre-analysis eligibility disclosure renders as a card', () => {

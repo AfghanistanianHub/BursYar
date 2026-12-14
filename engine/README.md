@@ -7,3 +7,43 @@ Use [INFERENCE-RUNBOOK.md](../docs/INFERENCE-RUNBOOK.md) for exact setup and rel
 The executable binds only 127.0.0.1 and fails startup if configuration is missing. No publicly deployed API. Missing credentials never produce fake analyses.
 
 `engine.js` and `engine.test.js` retain the original PR #2 baseline and are not used by the active HTTP inference path. The current runbook is [INFERENCE-RUNBOOK.md](../docs/INFERENCE-RUNBOOK.md); the historical regression handoff is archived in [checkpoint 04](../docs/archive/checkpoints/04-regression-and-resume.md).
+
+### Optional Trafilatura source extraction
+
+Install `engine/requirements-trafilatura.txt` into a Python virtual environment
+and set `BURSYAR_TRAFILATURA_PYTHON` to its absolute Python executable path.
+Trafilatura (Apache-2.0) receives bounded, already downloaded HTML over stdin.
+It can preserve article formatting on pages without semantic landmarks when its
+visible text agrees with the built-in extractor. The built-in extractor remains
+available if the worker fails, times out, or returns different text.
+
+With the virtual environment configured, run
+`node verification/trafilatura-source-integration.mjs` from the repository root.
+This check also runs in GitHub Actions: it uses the actual Python worker with
+synthetic English, Dari, and Pashto HTML, checks that deadlines and negative
+conditions stay intact, and checks that the built-in parser takes over on
+disagreement or worker failure. It does not enable Trafilatura on a deployment.
+
+### Optional Presidio privacy check
+
+Install `engine/requirements-presidio.txt` in a Python virtual environment and
+set `BURSYAR_PRESIDIO_PYTHON` to that environment's absolute Python executable.
+When enabled, the analysis gateway checks text locally before sending it to a
+third-party provider or reserving quota. The worker returns a decision without
+returning matching text. If the worker fails, the gateway stops the request.
+
+The Presidio recognizers cover selected email addresses, telephone numbers, and
+labeled passport numbers. This pattern-based check does not detect every kind
+of personal information and does not change original evidence.
+
+CI exercises the actual MIT-licensed [Presidio](https://mcr.microsoft.com/en-us/product/presidio-analyzer/about)
+worker and the real analysis route with synthetic English, Dari, and Pashto text.
+Recognized patterns must stop the request before quota or provider invocation;
+clean examples must reach only a fake provider in the test. The CI job installs
+no language model and does not enable the scanner on a deployment. To run the
+same checks locally:
+
+```sh
+BURSYAR_TEST_PRESIDIO_PYTHON=/absolute/path/to/venv/bin/python \
+  node --test engine/tests/presidio.test.js engine/provider-gateway.test.js
+```

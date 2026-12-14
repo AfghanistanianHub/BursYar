@@ -32,7 +32,7 @@ test('remote documents survive a new adapter, preserve review provenance, isolat
  const exported=await docs.export('alice');assert.equal(exported.documents.length,1);assert.equal(exported.issuerAuthenticated,false);
  await docs.delete('alice',doc.id);assert.deepEqual(await docs.profile('alice'),{});
  await docs.updateProfile('alice',{consent:true,values:{degree:'master'}});
- await docs.eraseOwner('alice');assert.deepEqual(await docs.export('alice'),{profile:{},documents:[],issuerAuthenticated:false});
+ await docs.eraseOwner('alice');assert.deepEqual(await docs.export('alice'),{profile:{},documents:[],plans:[],issuerAuthenticated:false});
  assert.ok(!JSON.stringify([...db.rows.keys()]).includes('alice'));
 });
 test('invalid consent and invalid profile promotion never commit',async()=>{

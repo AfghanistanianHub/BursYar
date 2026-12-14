@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+import {shellSource} from './helpers/shell-source.js';
+const main = shellSource();
 const style = readFileSync(new URL('../src/style.css', import.meta.url), 'utf8');
 
 test('assistant helper copy hook is styled as muted panel intro', () => {

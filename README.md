@@ -142,3 +142,73 @@ There is no contribution guide yet; keep changes small, keep `npm test` green, a
 ## Licence
 
 MIT — see [LICENSE](LICENSE).
+
+### Optional on-device scholarship search
+
+Run `node scripts/prepare-semantic-assets.mjs`, then build with
+`VITE_BURSYAR_SEMANTIC_SEARCH=1 npm run build`. The script requires curl and
+checks each model file against its pinned SHA-256 digest. Build with the flag
+unset to keep the control hidden. Run
+`node verification/semantic-search-browser.mjs` against the enabled build.
+
+Transformers.js (Apache-2.0) runs the ONNX conversion of the MIT-licensed
+[intfloat multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small)
+in a same-origin Web Worker. The optional download is roughly 143 MiB. Queries
+stay in the browser. The worker is stopped after the request and exact keyword
+results and catalog filters remain available throughout.
+
+### OPUS-MT translation qualification check
+
+Run `node scripts/prepare-semantic-assets.mjs --opus`, then
+`node verification/opus-translation.mjs`. The pinned Helsinki-NLP OPUS-MT
+candidate (Apache-2.0) runs on CPU against synthetic Persian and Pashto
+scholarship cases. The script exits unsuccessfully when any automatic gate
+fails. Passing these small checks would still require fluent review before
+using translations in the applicant workflow. The model is not wired into
+source previews or eligibility decisions.
+
+The pinned candidate failed all four automatic checks on the initial run:
+Persian and Pashto deadline and fee examples. The Pashto deadline dropped the
+day of the month. Keep the original source as evidence and do not enable this
+model for applicants. The experiment downloads model files under the ignored
+`artifacts/opus-models/` directory, outside Vite’s public assets. If an older
+checkout staged the model under `public/models/Xenova/opus-mt-en-mul`, move
+that directory outside `public/` before building; the build rejects it.
+
+### Research review from a PDF snapshot
+
+Install `scripts/requirements-docling.txt` into a Python virtual environment and
+set `BURSYAR_DOCLING_PYTHON` to its absolute Python executable path. Run
+`npm run research:recheck -- --only=gates-cambridge-2027 --pdf=/path/to/snapshot.pdf --dry-run`
+to compare one catalog deadline with embedded text from a local PDF using the
+Docling PDF backend. The output identifies a supplied snapshot and its SHA-256.
+It does not fetch a URL or update the catalog. Limits are 5 MiB and five pages.
+Scanned PDFs require separate OCR or human review.
+
+The Docling CI check uses synthetic text-layer PDFs and verifies that the
+dry-run reports an exact printed date and preserves a nearby negative
+condition. A missing date or a scan without embedded text requires review.
+This check does not approve a deadline, certify a source, or enable OCR.
+
+### Research review from an HTML snapshot
+
+Install `scripts/requirements-crawl4ai.txt` into a Python virtual environment and
+set `BURSYAR_CRAWL4AI_PYTHON` to its absolute Python executable path. Use
+`npm run research:recheck -- --only=gates-cambridge-2027 --html=/path/to/snapshot.html --dry-run`
+to check a saved UTF-8 page of up to 512 KiB. Crawl4AI's HTML parser processes
+the file without launching a browser. The result is usable only when its text
+agrees with BursYar's source extractor. The output identifies the supplied file
+by SHA-256 and does not change catalog review dates.
+
+### PaddleOCR candidate qualification
+
+Install `scripts/requirements-paddleocr.txt` in a separate Python environment.
+Use the PaddlePaddle `arabic_PP-OCRv5_mobile_rec` model files
+(`inference.json`, `inference.pdiparams`, `inference.yml`) from
+[revision 33d9163](https://huggingface.co/PaddlePaddle/arabic_PP-OCRv5_mobile_rec/tree/33d91636a65dca87f5562cc48860332ae367ee1b).
+The reader checks their SHA-256 digests before inference. Run
+`python verification/paddle-ocr-quality.py /path/to/model /path/to/NotoSans-Regular.ttf /path/to/NotoSansArabic-Regular.ttf`
+with fonts and a Pillow build that supports bidirectional text. The benchmark
+runs on CPU against synthetic English, Persian and Pashto date images. Exit code
+1 indicates at least one incorrect date. The candidate is not used by the
+application's OCR workflow.

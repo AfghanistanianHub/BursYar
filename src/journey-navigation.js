@@ -12,12 +12,12 @@ export function mountJourney(root,language='en'){
  nav.className='journey-nav';nav.setAttribute('aria-label',t.label);
  const list=document.createElement('ol');
  const links=[];
- for(const [label,id,disclosure] of [[t.profile,'profile-mount','workspace'],[t.source,'assistant',null],[t.assessment,'eligibility-mount',null],[t.next,'next-steps',null]]){
+ for(const [label,id,disclosure] of [[t.profile,'profile-mount','.workspace'],[t.source,'assistant',null],[t.assessment,'eligibility-mount','#eligibility-example'],[t.next,'next-steps',null]]){
   const li=document.createElement('li'),a=document.createElement('a');a.href='#'+id;a.textContent=label;
   a.addEventListener('click',event=>{
    const target=document.getElementById(id);
    if(!target || target.hidden){event.preventDefault();return;}
-   if(disclosure){const details=target.closest('details');if(details)details.open=true;}
+   if(disclosure){const details=target.closest(disclosure)??target.querySelector(disclosure);if(details)details.open=true;}
    // Do not intercept normal anchor behavior or move sensitive data to URLs.
   });
   li.append(a);list.append(li);
@@ -37,7 +37,35 @@ export function mountJourney(root,language='en'){
   for(const [,id] of links){const section=document.getElementById(id);if(section)spy.observe(section);}
  }
  nav.append(list);
- const offline=document.createElement('button');offline.type='button';offline.className='journey-offline';offline.textContent=t.offline;offline.addEventListener('click',()=>{const panel=document.querySelector('.local-workflow');if(!panel)return;for(const [a] of links)a.removeAttribute('aria-current');panel.open=true;panel.scrollIntoView({block:'start'});panel.querySelector('summary')?.focus();});nav.append(offline);
+ const offline=document.createElement('button');offline.type='button';offline.className='journey-offline';offline.textContent=t.offline;offline.addEventListener('click',()=>{
+  const reveal=()=>{
+   const panel=document.querySelector('.local-workflow');
+   if(!panel)return false;
+   for(const [a] of links)a.removeAttribute('aria-current');
+   panel.open=true;
+   panel.scrollIntoView({block:'start'});
+   panel.querySelector('summary')?.focus();
+   return true;
+  };
+  if(reveal())return;
+  document.dispatchEvent(new Event('bursyar:open-offline-workflow'));
+  // Opening the workspace triggers its lazy module loader. Without this,
+  // the shortcut can wait forever when the workspace is below the viewport.
+  const workspace=document.querySelector('details.workspace');
+  if(workspace&&!workspace.open)workspace.open=true;
+  // Workspace modules mount asynchronously. Preserve an early user click rather
+  // than silently discarding it while the offline workflow is still loading.
+  offline.disabled=true;
+  const observer=new MutationObserver(()=>{
+   if(!reveal())return;
+   observer.disconnect();
+   clearTimeout(timeout);
+   offline.disabled=false;
+  });
+  observer.observe(document.querySelector('#local-workflow-mount')??document.body,{childList:true,subtree:true});
+  const timeout=setTimeout(()=>{observer.disconnect();offline.disabled=false;},8000);
+  if(reveal()){observer.disconnect();clearTimeout(timeout);offline.disabled=false;}
+ });nav.append(offline);
  const note=document.createElement('p');note.textContent=t.note;note.className='journey-note';nav.append(note);
  root.replaceChildren(nav);
 }

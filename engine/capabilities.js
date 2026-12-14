@@ -55,6 +55,12 @@ export function describeCapabilities(input={}){
   documentStorage:documentsAvailable
    ?Object.freeze({available:true})
    :Object.freeze({available:false,reason:'document_database_not_configured',actionable:'Configure a durable private document store (SQLite path or server-only Supabase adapter) and restart.'}),
+  // Application plans share the owner snapshot with documents, so they are
+  // available exactly when that private store is; reporting them separately
+  // lets the client tell a student which behaviour to expect.
+  planStorage:documentsAvailable
+   ?Object.freeze({available:true})
+   :Object.freeze({available:false,reason:'plan_database_not_configured',actionable:'Configure the same durable private owner store used for documents; plans are stored per account in that snapshot.'}),
   meta,
   deterministicOnly:meta.state!=='configured',
   inferenceVerified:false
@@ -65,6 +71,7 @@ export function formatCapabilities(capabilities){
  if(!capabilities||typeof capabilities!=='object')return 'Capabilities unknown: backend did not report status; build unknown; inference not verified.';
  const local=capabilities.localAssessment?.available===true?'available':'unavailable';
  const docs=capabilities.documentStorage?.available===true?'available':'unavailable';
+ const plans=capabilities.planStorage?.available===true?'available':'unavailable';
  const sources=capabilities.sourceRetrieval?.available===true?'available':'unavailable';
  const meta=capabilities.meta;
  const metaText=meta&&typeof meta.state==='string'
@@ -72,5 +79,5 @@ export function formatCapabilities(capabilities){
   :'Meta status unknown';
  const commit=capabilities.build?.commit;
  const buildText=typeof commit==='string'&&/^[0-9a-f]{40}$/i.test(commit)?`Build ${commit.toLowerCase()}.`:'Build unknown.';
- return `Local assessment ${local}; source retrieval ${sources}; document storage ${docs}; ${metaText}. ${buildText} Inference verified: false.`;
+ return `Local assessment ${local}; source retrieval ${sources}; document storage ${docs}; application plans ${plans}; ${metaText}. ${buildText} Inference verified: false.`;
 }

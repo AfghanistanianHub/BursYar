@@ -8,6 +8,7 @@ import {actionText} from '../src/gap-actions.js';
 import {assessmentActionText,barrierLabels} from '../src/pathfinder.js';
 import {researchCopy} from '../src/research-copy.js';
 import {sampleScholarships,filterScholarships,localizedCountry,localizedLevel,countryLabels,levelLabels} from '../src/catalog.js';
+import {shellSource} from './helpers/shell-source.js';
 
 const ARABIC = /[\u0600-\u06ff]/;
 const LANGS = ['en', 'fa', 'ps'];
@@ -76,7 +77,7 @@ test('demo search matches English and localized country/level names', () => {
 });
 
 test('main shell wires localized copy, counts and accessible close', () => {
-  const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+  const main = shellSource();
   assert.match(main, /localizedCountry\(/);
   assert.match(main, /localizedLevel\(/);
   assert.match(main, /welcome\.understandNote/);

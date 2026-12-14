@@ -7,6 +7,8 @@
 import {assessScholarship} from '../engine/eligibility.js';
 import {assessBarriers,barrierText} from './pathfinder.js';
 import {planGaps,actionText} from './gap-actions.js';
+import {analysisWorkspaceCopy} from './analysis-workspace-copy.js';
+export {analysisWorkspaceCopy};
 
 const SOURCE_URL='https://example.org/synthetic-meridian-scholarship';
 const SOURCE_SENTENCES=[
@@ -52,38 +54,6 @@ export function demoAssessment(flaggedClaimIds=[]){
  return assessScholarship(RULES,profile);
 }
 
-export const analysisWorkspaceCopy={
- en:{title:'Analysis workspace',intro:'Follow one scholarship from its official source to your next step. Select any requirement to trace its evidence.',synthetic:'SYNTHETIC DEMONSTRATION — fictional source, documents, and profile. No real data.',
-  stages:['Source','Requirements','Evidence','Reasoning','Next steps'],
-  sourceTitle:'Official source',retrieved:'Retrieved for review',digest:'Source digest (SHA-256)',openSource:'Open source',syntheticSource:'Synthetic source — no live page exists.',
-  reqTitle:'Requirements',reqHint:'Select a requirement to trace it across the workspace.',
-  evTitle:'Your evidence',docTranscript:'Transcript excerpt',docIelts:'IELTS result',confirm:'Confirm',flag:'Flag',flagged:'Flagged — excluded from reasoning',confirmedNote:'Reviewed — counts toward reasoning',
-  reasonTitle:'Eligibility reasoning',decided:'requirements decided',summary:{met:'Listed requirements met (not verified)',not_met:'One requirement is not met',unknown:'Cannot determine yet'},
-  words:{met:'Met',not_met:'Not met',unknown:'Unknown'},
-  reasons:{degree_comparison:'Bachelor degree meets the stated minimum.',test_thresholds_met:'Overall 7.0 with every band at 6.5+ meets 6.5 / 6.0.',gpa_comparison:'GPA 3.2 is below the stated 3.5 minimum.',missing_exclusion_evidence:'No reviewed statement about continuing enrolment — unknown, so there is not enough evidence to decide.',exclusion_not_reported:'No continuing enrolment reported.',fallback:'Compared the stated rule against reviewed profile facts.'},
-  factOrigin:{document_extracted:'document evidence',user_declared:'your declaration'},
-  nextTitle:'PathFinder — next steps',reset:'Reset demo'},
- fa:{title:'فضای کاری تحلیل',intro:'یک بورسیه را از منبع رسمی تا گام بعدی دنبال کنید. هر شرط را انتخاب کنید تا شواهد آن مشخص شود.',synthetic:'نمایش فرضی — منبع، اسناد و پروفایل کاملاً ساختگی‌اند. دادهٔ واقعی نیست.',
-  stages:['منبع','شرایط','شواهد','استدلال','گام‌های بعدی'],
-  sourceTitle:'منبع رسمی',retrieved:'بازیابی‌شده برای بررسی',digest:'اثر منبع (SHA-256)',openSource:'باز کردن منبع',syntheticSource:'منبع ساختگی — صفحهٔ واقعی وجود ندارد.',
-  reqTitle:'شرایط',reqHint:'یک شرط را انتخاب کنید تا مسیر آن در فضای کاری مشخص شود.',
-  evTitle:'شواهد شما',docTranscript:'گزیدهٔ کارنامه',docIelts:'نتیجهٔ آیلتس',confirm:'تأیید',flag:'علامت‌گذاری',flagged:'علامت‌گذاری شد — از استدلال حذف شد',confirmedNote:'بررسی شد — در استدلال لحاظ می‌شود',
-  reasonTitle:'استدلال واجد شرایط بودن',decided:'شرایط تعیین‌تکلیف‌شده',summary:{met:'شروط نمونه برآورده شده‌اند (تأیید نشده)',not_met:'یک شرط برآورده نشده است',unknown:'هنوز مشخص نیست'},
-  words:{met:'برآورده شد',not_met:'برآورده نشد',unknown:'نامشخص'},
-  reasons:{degree_comparison:'مدرک لیسانس، حداقل اعلام‌شده را برآورده می‌کند.',test_thresholds_met:'نمرهٔ ۷ با همهٔ مهارت‌ها بالای ۶٫۵، حد ۶٫۵ / ۶ را برآورده می‌کند.',gpa_comparison:'معدل ۳٫۲ از حداقل ۳٫۵ کمتر است.',missing_exclusion_evidence:'اظهار بررسی‌شده‌ای دربارهٔ ادامهٔ تحصیل نیست — وضعیت نامشخص است و شواهد کافی برای تصمیم وجود ندارد.',exclusion_not_reported:'ادامهٔ تحصیلی گزارش نشده است.',fallback:'شرط اعلام‌شده با حقایق بررسی‌شدهٔ پروفایل مقایسه شد.'},
-  factOrigin:{document_extracted:'سند',user_declared:'اظهار شما'},
-  nextTitle:'راه‌یاب — گام‌های بعدی',reset:'شروع مجدد نمایش'},
- ps:{title:'د تحلیل کاري ځای',intro:'یو بورس له رسمي سرچینې تر بل ګام پورې تعقیب کړئ. هر شرط وټاکئ چې شواهد یې روښانه شي.',synthetic:'فرضي ننداره — سرچینه، اسناد او پروفایل ټول جوړ شوي دي. رښتیني معلومات نه دي.',
-  stages:['سرچینه','شرایط','شواهد','استدلال','بل ګامونه'],
-  sourceTitle:'رسمي سرچینه',retrieved:'د کتنې لپاره راوړل شوې',digest:'د سرچینې نښه (SHA-256)',openSource:'سرچینه پرانیزئ',
-  reqTitle:'شرایط',reqHint:'یو شرط وټاکئ چې په کاري ځای کې یې لاره روښانه شي.',
-  evTitle:'ستاسې شواهد',docTranscript:'د نمرو لنډیز',docIelts:'د IELTS پایله',confirm:'تایید',flag:'په نښه کول',flagged:'په نښه شو — له استدلال وویستل شو',confirmedNote:'وکتل شو — په استدلال کې شمېرل کېږي',
-  reasonTitle:'د وړتوب استدلال',decided:'ټاکل شوي شرایط',summary:{met:'د بېلګې شرطونه پوره دي (نه دي تایید شوي)',not_met:'یو شرط نه دی پوره شوی',unknown:'لا نه دي څرګند'},
-  words:{met:'پوره شو',not_met:'پوره نه شو',unknown:'نامعلوم'},
-  reasons:{degree_comparison:'د لېسانس سند ټاکلی حد پوره کوي.',test_thresholds_met:'۷ نمره او ټول مهارتونه تر ۶٫۵ لوړ، د ۶٫۵ / ۶ حد پوره کوي.',gpa_comparison:'۳٫۲ معدل د ۳٫۵ تر حد ټیټ دی.',missing_exclusion_evidence:'د زده کړو د دوام په اړه هېڅ کتل شوی بیان نشته — نامعلوم دی او د پرېکړې لپاره کافي شواهد نشته.',exclusion_not_reported:'د زده کړو دوام نه دی راپور شوی.',fallback:'ټاکلی شرط له کتل شویو حقایقو سره پرتله شو.'},
-  factOrigin:{document_extracted:'سند',user_declared:'ستاسې وینا'},
-  nextTitle:'لارموند — بل ګامونه',reset:'ننداره له سره پیل کړئ'}
-};
 const REQ_NAMES={en:{degree:'Degree',english:'English test',gpa:'GPA',continuity:'Enrolment status'},fa:{degree:'مدرک',english:'آزمون زبان',gpa:'معدل',continuity:'وضعیت ثبت‌نام'},ps:{degree:'سند',english:'د ژبې ازموینه',gpa:'معدل',continuity:'د نوملیکنې حالت'}};
 
 function workingAssessment(){
@@ -117,11 +87,17 @@ export function mountAnalysisWorkspace(root,language='en'){
  });
  const flow=el('div',null,'aw-flow',shell);
  flow.dataset.selected=state.selected;
- // A re-render replaces every control; return keyboard focus to the equivalent
- // requirement button instead of dropping it on <body>.
- const rerender=(focusRequirement=null)=>{
+ // Rebuilding the demo must not send keyboard users back to the document body.
+ const rerender=()=>{
+  const active=document.activeElement;
+  const controls=Array.from(root.querySelectorAll('button, [role="button"][tabindex="0"]'));
+  const index=controls.indexOf(active);
+  const key=active?.dataset.focusKey;
   mountAnalysisWorkspace(root,language);
-  if(focusRequirement)root.querySelector(`.aw-req[data-req="${focusRequirement}"]`)?.focus({preventScroll:true});
+  if(index<0)return;
+  const fresh=Array.from(root.querySelectorAll('button, [role="button"][tabindex="0"]'));
+  const target=key?fresh.find(node=>node.dataset.focusKey===key):fresh[index];
+  target?.focus({preventScroll:true});
  };
  // Stage 1: source.
  const s1=el('article',null,'aw-stage',flow);s1.dataset.stage='source';
@@ -142,7 +118,7 @@ export function mountAnalysisWorkspace(root,language='en'){
  SOURCE_SENTENCES.forEach((sentence,i)=>{
   const rule=RULES.find(r=>r.sentence===i);
   if(rule){
-   const m=el('mark',sentence,null,excerpt);m.dataset.req=rule.id;
+   const m=el('mark',sentence,null,excerpt);m.dataset.req=rule.id;m.dataset.focusKey='source:'+rule.id;
    m.tabIndex=0;m.setAttribute('role','button');
    const pick=()=>{state.selected=rule.id;rerender(rule.id);};
    m.addEventListener('click',pick);
@@ -157,7 +133,7 @@ export function mountAnalysisWorkspace(root,language='en'){
  const reqList=el('div',null,'aw-reqs',s2);reqList.setAttribute('role','group');
  for(const r of assessment.results){
   const b=el('button',null,'aw-req',reqList);
-  b.dataset.req=r.requirementId;b.dataset.status=r.status;
+  b.dataset.req=r.requirementId;b.dataset.status=r.status;b.dataset.focusKey='requirement:'+r.requirementId;
   b.setAttribute('aria-pressed',String(state.selected===r.requirementId));
   el('span',names[r.requirementId]??r.requirementId,'aw-req-name',b);
   el('span',t.words[r.status],'aw-chip',b);
@@ -177,9 +153,11 @@ export function mountAnalysisWorkspace(root,language='en'){
    el('p',claim.text,'aw-claim-text',line).dir='auto';
    const row=el('div',null,'aw-claim-actions',line);
    const confirm=el('button',t.confirm,'aw-mini',row);
+   confirm.dataset.focusKey='confirm:'+claim.id;
    confirm.setAttribute('aria-pressed',String(!flagged));
    confirm.addEventListener('click',()=>{delete state.reviews[claim.id];rerender(claim.field==='languageTest'?'english':claim.field);});
    const flag=el('button',t.flag,'aw-mini aw-flag',row);
+   flag.dataset.focusKey='flag:'+claim.id;
    flag.setAttribute('aria-pressed',String(flagged));
    flag.addEventListener('click',()=>{state.reviews[claim.id]='flagged';rerender(claim.field==='languageTest'?'english':claim.field);});
    el('p',flagged?t.flagged:t.confirmedNote,'aw-claim-state',line);
@@ -223,7 +201,8 @@ export function mountAnalysisWorkspace(root,language='en'){
   if(b.evidence?.excerpt)el('blockquote',b.evidence.excerpt,'aw-next-quote',item).dir='auto';
  }
  const reset=el('button',t.reset,'aw-reset',shell);
- reset.addEventListener('click',()=>{state.selected='degree';state.reviews={};rerender('degree');});
+ reset.dataset.focusKey='reset';
+ reset.addEventListener('click',()=>{state.selected='degree';state.reviews={};rerender();});
  // Async source digest (real SHA-256 of the fixture text).
  if(!state.digest&&window.crypto?.subtle){
   crypto.subtle.digest('SHA-256',new TextEncoder().encode(SOURCE_TEXT)).then(buf=>{

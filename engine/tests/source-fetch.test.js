@@ -29,3 +29,18 @@ test('timed-out DNS retains concurrency slots until resolver settles and never c
 
 test('wire digest preserves UTF-8 BOM bytes independently of decoded article text',async()=>{const wire='\uFEFF'+page;const f=fakeTransport({body:wire});const r=await f.transport(new URL('https://example.com/'),{address:'93.184.216.34',family:4},new AbortController().signal);assert.equal(r.rawDigest,createHash('sha256').update(Buffer.from(wire)).digest('hex'));assert.equal(r.body,page);const sources=createSourceFetcher({resolve:dns,transport:async()=>r});const source=await sources.fetchSource('https://example.com/',{uid:'a'});assert.equal(source.receipt.rawDigest,r.rawDigest);assert.notEqual(source.receipt.rawDigest,source.receipt.digest);});
 test('Cloudflare challenge responses fail with a recovery code even when HTTP is 200',async()=>{for(const status of [200,403]){const f=fakeTransport({status,challenge:true});await assert.rejects(f.transport(new URL('https://example.com/'),{address:'93.184.216.34',family:4},new AbortController().signal),{code:'challenge'});}});
+
+test('Trafilatura formatting preserves visible evidence and binds the final text to the receipt', async () => {
+ const body='<div>Applicants must submit official transcripts with their application.</div>';
+ const make=extractFallback=>createSourceFetcher({resolve:dns,transport:async()=>({body}),extractFallback});
+ const url='https://example.com/';
+ const same=make(async()=> 'Applicants must submit\nofficial transcripts with their application.');
+ const result=await same.fetchSource(url,{uid:'a'});
+ assert.equal(result.extraction,'trafilatura_article');
+ assert.equal(same.verify(result.receipt,result.text,url,'a').extraction,'trafilatura_article');
+ for(const text of [null,'Official transcripts are optional.','Applicants must submit official transcripts with their application. Hidden extra text.']){
+  const baseline=await make(async()=>text).fetchSource(url,{uid:'a'});
+  assert.equal(baseline.extraction,'body_without_navigation');
+  assert.equal(baseline.text,'Applicants must submit official transcripts with their application.');
+ }
+});

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {demoAssessment,analysisWorkspaceCopy} from '../src/analysis-workspace.js';
 const css=readFileSync(new URL('../src/analysis-workspace.css',import.meta.url),'utf8');
-const main=readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
+import {shellSource} from './helpers/shell-source.js';
+const main=shellSource();
 
 test('M17 demo contract: default verdicts are met/met/not_met/unknown',()=>{
  const assessment=demoAssessment();
@@ -44,8 +45,8 @@ test('M17 workspace copy exists in en/fa/ps with no empty strings',()=>{
  assert.match(analysisWorkspaceCopy.ps.title,/[\u0600-\u06ff]/);
 });
 
-test('M17 stylesheet: five-stage flow, RTL logical properties, no gradients',()=>{
- assert.match(css,/\.aw-flow\{[^}]*grid-template-columns:repeat\(5/);
+test('M17 stylesheet: responsive stage flow, RTL logical properties, no gradients',()=>{
+ assert.match(css,/\.aw-flow\{[^}]*grid-template-columns:repeat\(auto-fit,/);
  assert.match(css,/border-inline-start/);
  assert.match(css,/padding-inline-start/);
  assert.match(css,/\[dir=rtl\]/);

@@ -45,6 +45,14 @@ async function createOcrWorker(ocrLoader=()=>import('./ocr-runtime.js').then(mod
  if(typeof ocrApi.createWorker!=='function')fail('extractionUnavailable');
  try{return await wait(()=>ocrApi.createWorker(language),worker=>release(worker,'terminate'));}catch{fail('extractionUnavailable');}
 }
+async function recognizeOcrText(worker,input,language,wait){
+ const text=(await wait(()=>worker.recognize(input)))?.data?.text??'';
+ if(language!=='pus'||typeof text!=='string'||text.trim())return text;
+ // The default block layout can miss a short Pashto line. Try sparse text
+ // once, on the same worker and deadline. This option is per recognition,
+ // so a later PDF page still starts in block mode.
+ return (await wait(()=>worker.recognize(input,{tessedit_pageseg_mode:'11'})))?.data?.text??'';
+}
 async function recognizeImage(bytes,mime,ocrLoader,language,wait){
  if(typeof createImageBitmap!=='function'||typeof Blob==='undefined')fail('extractionUnavailable');
  let image,worker;
@@ -53,8 +61,7 @@ async function recognizeImage(bytes,mime,ocrLoader,language,wait){
   image=await wait(()=>createImageBitmap(blob),bitmap=>release(bitmap,'close'));
   if(!validDimensions(image.width,image.height))fail('imageDimensions');
   worker=await createOcrWorker(ocrLoader,language,wait);
-  const result=await wait(()=>worker.recognize(blob));
-  return result?.data?.text??'';
+  return await recognizeOcrText(worker,blob,language,wait);
  }catch(error){if(typeof error?.code==='string')throw error;fail('extractionUnavailable');}
  finally{await release(image,'close');await release(worker,'terminate');}
 }
@@ -85,7 +92,7 @@ async function readPdf(bytes,pdfLoader,ocrLoader,language,wait){
     try{await wait(()=>page.render({canvasContext:context,viewport}).promise);}
     catch{fail('extractionUnavailable');}
     worker??=await createOcrWorker(ocrLoader,language,wait);
-    try{text=(await wait(()=>worker.recognize(canvas)))?.data?.text??'';}
+    try{text=await recognizeOcrText(worker,canvas,language,wait);}
     catch{fail('extractionUnavailable');}
     }finally{canvas.width=canvas.height=0;}
    }

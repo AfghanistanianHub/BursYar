@@ -1,8 +1,15 @@
 // No answers are sent to the API or persisted. Availability never proves eligibility.
+import jsonLogic from 'json-logic-js';
 import {glossary} from './glossary.js';
+const missingDocumentRule = {and:[
+  {'===':[{var:'required'},true]},
+  {in:[{var:'kind'},['transcripts','language_test','travel_document']]},
+  {'===':[{var:'availability'},'unavailable']}
+]};
+
 export function findBarriers(criteria, answers = {}) {
   return criteria.map(c=>{
-    const missing = c.required === true && ['transcripts','language_test','travel_document'].includes(c.kind) && answers[c.kind] === 'unavailable';
+    const missing = jsonLogic.apply(missingDocumentRule,{required:c.required,kind:c.kind,availability:answers[c.kind]});
     return {criterionId:c.id,status:missing?'potential mismatch':'cannot determine',action:missing?'Ask the institution whether this requirement applies and which alternatives it explicitly accepts.':'Verify the exact requirement with the institution. Availability alone does not establish eligibility.'};
   });
 }

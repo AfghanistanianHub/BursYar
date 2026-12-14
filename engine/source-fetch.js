@@ -3,6 +3,7 @@ import {request} from 'node:https';
 import {createHash,createHmac,randomBytes,timingSafeEqual} from 'node:crypto';
 import ipaddr from 'ipaddr.js';
 import {parse} from 'parse5';
+import {createTrafilaturaExtractor} from './trafilatura.js';
 export class SourceFailure extends Error {constructor(code){super('Source unavailable');this.code=code;}}
 const fail=code=>{throw new SourceFailure(code);};
 export function sourceURL(value){
@@ -16,7 +17,7 @@ export async function resolvePublic(host,resolve=lookup){
  if(!addresses.length||addresses.some(a=>!publicAddress(a.address)))fail('blocked_address');
  return addresses[0];
 }
-export function extractArticle(html,url){
+export function extractArticle(html,url,{maxLength=12000}={}){
  if(/<title[^>]*>\s*Just a moment/i.test(html)&&/cf-chl-|cdn-cgi\/challenge-platform/i.test(html))fail('challenge');
  const root=parse(html),blocked=new Set(['script','style','noscript','template','nav','header','footer','aside','form','svg','iframe','object','embed','meta','link','base','button']);
  const attr=(n,k)=>n.attrs?.find(a=>a.name===k)?.value;
@@ -30,7 +31,7 @@ export function extractArticle(html,url){
  function read(n){if(ignored(n))return '';if(n.nodeName==='#text')return n.value;if(n.tagName==='a'){try{const u=sourceURL(new URL(attr(n,'href'),url).href);if(u.origin===new URL(url).origin&&!links.includes(u.href)&&links.length<20)links.push(u.href);}catch{}}
  const value=(n.childNodes??[]).map(read).join('');return boundaries.has(n.tagName)?`\n${value}\n`:value;}
  const text=read(scope).split('\n').map(s=>s.replace(/\s+/gu,' ').trim()).filter(Boolean).join('\n');
- if(text.length<30)fail('empty_content');if(text.length>12000)fail('content_too_large');
+ if(text.length<30)fail('empty_content');if(text.length>maxLength)fail('content_too_large');
  return {text,links,extraction:chosen?'semantic_article':'body_without_navigation'};
 }
 export function createSourceTransport(requestImpl=request){return (url,address,signal)=>new Promise((resolve,reject)=>{
@@ -45,7 +46,7 @@ export function createSourceTransport(requestImpl=request){return (url,address,s
  });req.on('error',reject);req.end();
 });}
 const retrieve=createSourceTransport();
-export function createSourceFetcher({resolve=lookup,transport=retrieve,now=()=>Date.now(),timeoutMs=12000}={}){
+export function createSourceFetcher({resolve=lookup,transport=retrieve,now=()=>Date.now(),timeoutMs=12000,extractFallback=createTrafilaturaExtractor()}={}){
  const key=randomBytes(32),rate=new Map(),importRate=new Map();let active=0;
  const sign=r=>createHmac('sha256',key).update(JSON.stringify(r)).digest('hex');
  const owner=uid=>createHmac('sha256',key).update(String(uid??'')).digest('hex');
@@ -68,6 +69,16 @@ export function createSourceFetcher({resolve=lookup,transport=retrieve,now=()=>D
     const response=await transport(url,address,cancel);
     if(response.redirect!==undefined){if(hops===3||!response.redirect)fail('redirect_limit');url=sourceURL(new URL(response.redirect,url).href);if(visited.includes(url.href))fail('redirect_loop');continue;}
     const extracted=response.plain?{text:response.body.trim(),links:[],extraction:'plain_text'}:extractArticle(response.body,url.href);
+    if(extractFallback && extracted.extraction==='body_without_navigation'){
+     const text=await extractFallback(response.body,cancel);
+     if(cancel.aborted)fail('timeout');
+     // Require the same visible text before accepting different article formatting.
+     const normalize=value=>value.replace(/\s+/gu,' ').trim();
+     if(text && normalize(text)===normalize(extracted.text)){
+      extracted.text=text;
+      extracted.extraction='trafilatura_article';
+     }
+    }
     if(extracted.text.length<30)fail('empty_content');if(extracted.text.length>12000)fail('content_too_large');
     const record={kind:'server_fetched',owner:owner(uid),rawDigest:response.rawDigest??createHash('sha256').update(response.body).digest('hex'),requestedUrl:original,sourceUrl:url.href,retrievedAt:new Date(now()).toISOString(),digest:createHash('sha256').update(extracted.text).digest('hex'),extraction:extracted.extraction,redirects:visited.slice(0,-1),trust:'public_web_unverified'};
     return {...extracted,receipt:{...record,signature:sign(record)}};

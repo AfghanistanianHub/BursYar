@@ -12,12 +12,17 @@ function validRequirement(r) {
   return ['minimum_degree','ielts_academic','boolean_exclusion','minimum_gpa','toefl_ibt'].includes(r.type);
 }
 const rank = {secondary:0,bachelor:1,master:2,doctorate:3};
-function fact(profile,key) {
+export function usableProfileFact(profile,key) {
   const f=profile?.[key];
   if (!f || typeof f!=='object' || !own(f,'value') || f.value===null || f.value===undefined) return null;
   // Explicitly refuse facts without provenance, including hypothetical data accidentally placed in the real profile.
   if (!['user_declared','document_extracted','issuer_verified'].includes(f.origin)) return null;
-  if(f.reviewStatus==='pending'||f.verificationStatus==='rejected'||f.contradicted===true) return null;
+  // A disputed, rejected or unresolved extracted fact cannot establish either
+ // eligibility or ineligibility. Keep the requirement UNKNOWN until reviewed.
+ if(['pending','rejected','conflicting','disputed'].includes(f.reviewStatus)
+  ||['rejected','conflicting','disputed'].includes(f.verificationStatus)
+  ||f.contradicted===true||f.conflicting===true
+  ||(Array.isArray(f.conflicts)&&f.conflicts.length>0)) return null;
   return f;
 }
 function sourceUrlValid(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}}
@@ -34,21 +39,22 @@ function evaluateRequirement(requirement,profile) {
   const id=requirement?.id ?? 'invalid';
   if (!validRequirement(requirement) || requirement.ambiguous!==false || typeof requirement.sourceExcerpt!=='string' || !requirement.sourceExcerpt.trim() || typeof requirement.sourceUrl!=='string' || !sourceUrlValid(requirement.sourceUrl))
     return result(id,UNKNOWN,'unreviewed_or_unsupported_requirement');
+  if (requirement.conflicting === true) return result(id,UNKNOWN,'conflicting_or_ambiguous');
   if(requirement.type==='boolean_exclusion'){
     if(!['deferredOffer','continuingSameDegree'].includes(requirement.field)||requirement.excludedValue!==true)return result(id,UNKNOWN,'unsupported_exclusion');
-    const f=fact(profile,requirement.field);if(!f||typeof f.value!=='boolean')return result(id,UNKNOWN,'missing_exclusion_evidence');
+    const f=usableProfileFact(profile,requirement.field);if(!f||typeof f.value!=='boolean')return result(id,UNKNOWN,'missing_exclusion_evidence');
     return result(id,f.value?'not_met':'met',f.value?'explicit_exclusion_applies':'exclusion_not_reported',f.claimIds??[]);
   }
   if (requirement.type==='minimum_degree') {
     if (!own(rank,requirement.minimum)) return result(id,UNKNOWN,'unsupported_degree');
-    const f=fact(profile,'degree');
+    const f=usableProfileFact(profile,'degree');
     if (!f || typeof f.value!=='string' || !own(rank,f.value)) return result(id,UNKNOWN,'missing_or_unsupported_degree');
     return result(id,rank[f.value]>=rank[requirement.minimum]?'met':'not_met','degree_comparison',f.claimIds??[]);
   }
   if (requirement.type==='minimum_gpa') {
     if (!Number.isFinite(requirement.gpaMin) || ![4,5].includes(requirement.scale) || requirement.gpaMin<=0 || requirement.gpaMin>requirement.scale)
       return result(id,UNKNOWN,'unsupported_gpa_rule');
-    const f=fact(profile,'gpa');
+    const f=usableProfileFact(profile,'gpa');
     if (!f) return result(id,UNKNOWN,'missing_or_unsupported_gpa');
     const v=f.value;
     if (!v || typeof v!=='object' || v.scale!==requirement.scale) return result(id,UNKNOWN,'unsupported_gpa_scale');
@@ -58,32 +64,40 @@ function evaluateRequirement(requirement,profile) {
   if (requirement.type==='toefl_ibt') {
     if (requirement.test!=='TOEFL iBT' || !boundedToeflOverall(requirement.overallMin) || !boundedToeflSection(requirement.eachSectionMin))
       return result(id,UNKNOWN,'unsupported_test_rule');
-    const f=fact(profile,'languageTest');
+    const f=usableProfileFact(profile,'languageTest');
     if (!f) return result(id,UNKNOWN,'missing_language_test');
     const v=f.value;
     if (!v || v.test!=='TOEFL iBT' || !boundedToeflOverall(v.overall) || !v.sections || typeof v.sections!=='object')
       return result(id,UNKNOWN,'unsupported_or_incomplete_test');
     const names=['reading','listening','speaking','writing'];
     if (!names.every(n=>boundedToeflSection(v.sections[n]))) return result(id,UNKNOWN,'missing_or_invalid_section');
+    // TOEFL iBT total on the 0–120 scale is the sum of four 0–30 sections.
+    // A mismatched report is inconsistent evidence, not a failed threshold.
+    if(names.reduce((sum,n)=>sum+v.sections[n],0)!==v.overall)return result(id,UNKNOWN,'inconsistent_test_scores');
     const pass=v.overall>=requirement.overallMin && names.every(n=>v.sections[n]>=requirement.eachSectionMin);
     return result(id,pass?'met':'not_met',pass?'test_thresholds_met':'test_thresholds_not_met',f.claimIds??[]);
   }
   if (requirement.test!=='IELTS Academic' || !boundedScore(requirement.overallMin) || !boundedScore(requirement.eachBandMin))
     return result(id,UNKNOWN,'unsupported_test_rule');
-  const f=fact(profile,'languageTest');
+  const f=usableProfileFact(profile,'languageTest');
   if (!f) return result(id,UNKNOWN,'missing_language_test');
   const v=f.value;
   if (!v || v.test!=='IELTS Academic' || !boundedScore(v.overall) || !v.bands || typeof v.bands!=='object')
     return result(id,UNKNOWN,'unsupported_or_incomplete_test');
   const names=['listening','reading','writing','speaking'];
   if (!names.every(n=>boundedScore(v.bands[n]))) return result(id,UNKNOWN,'missing_or_invalid_band');
+  // IELTS Academic reports the mean of the four band scores rounded to
+  // the nearest half band; quarter-band ties round upwards.
+  const bandAverage=names.reduce((sum,n)=>sum+v.bands[n],0)/names.length;
+  const expectedOverall=Math.round(bandAverage*2)/2;
+  if(v.overall!==expectedOverall)return result(id,UNKNOWN,'inconsistent_test_scores');
   const pass=v.overall>=requirement.overallMin && names.every(n=>v.bands[n]>=requirement.eachBandMin);
   return result(id,pass?'met':'not_met',pass?'test_thresholds_met':'test_thresholds_not_met',f.claimIds??[]);
 }
 export function assessRequirement(requirement,profile) {
   const evaluated=evaluateRequirement(requirement,profile);
   const key=requirement?.type==='minimum_degree'?'degree':['ielts_academic','toefl_ibt'].includes(requirement?.type)?'languageTest':requirement?.type==='minimum_gpa'?'gpa':requirement?.field;
-  const used=key?fact(profile,key):null;
+  const used=key?usableProfileFact(profile,key):null;
   return {...evaluated,usedFacts:used?[{field:key,origin:used.origin,claimIds:Array.isArray(used.claimIds)?used.claimIds:[],verificationStatus:used.verificationStatus??'not_verified',sourceDocumentId:used.sourceDocumentId??null}]:[],source:{url:requirement?.sourceUrl??null,excerpt:requirement?.sourceExcerpt??null,provenance:requirement?.provenance??null}};
 }
 export function assessScholarship(requirements,profile) {

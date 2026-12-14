@@ -6,6 +6,1160 @@
     "fa": "Dari fluent reviewer required",
     "ps": "Pashto fluent reviewer required"
   },
+  "pendingStrings": [
+    {
+      "source": "src/documents.js",
+      "key": "consentRequired",
+      "en": "Tick the consent box before uploading or saving a document.",
+      "fa": "پیش از بارگذاری یا ذخیرهٔ سند، کادر رضایت را علامت بزنید.",
+      "ps": "تر پورته کولو یا ساتلو مخکې د رضایت چوکاټ وټاکئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/profile-form.js",
+      "key": "consentRequired",
+      "en": "Tick the consent box before saving your profile.",
+      "fa": "پیش از ذخیرهٔ پروفایل، کادر رضایت را علامت بزنید.",
+      "ps": "تر ساتلو مخکې د رضایت چوکاټ وټاکئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/academic-evidence-form.js",
+      "key": "consentRequired",
+      "en": "Tick the consent box before saving these scores.",
+      "fa": "پیش از ذخیرهٔ نمره‌ها، کادر رضایت را علامت بزنید.",
+      "ps": "تر ساتلو مخکې د رضایت چوکاټ وټاکئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "consentRequired",
+      "en": "Tick the consent box before saving this degree.",
+      "fa": "پیش از ذخیرهٔ این مدرک، کادر رضایت را علامت بزنید.",
+      "ps": "د دې سند ساتلو مخکې د رضایت چوکاټ وټاکئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/verifications.js",
+      "key": "consentRequired",
+      "en": "Tick the consent box before recording a verification request.",
+      "fa": "پیش از ثبت درخواست تأیید، کادر رضایت را علامت بزنید.",
+      "ps": "د تایید غوښتنې ثبتولو مخکې د رضایت چوکاټ وټاکئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/verifications.js",
+      "key": "statusLegend",
+      "en": "What each status means",
+      "fa": "معنی هر وضعیت",
+      "ps": "د هر حالت مانا",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerTitle",
+      "en": "Document reader",
+      "fa": "خوانش سند",
+      "ps": "د سند لوستنه",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/verifications.js",
+      "key": "providersEmpty",
+      "en": "No issuing organisation is connected yet.",
+      "fa": "هنوز سازمان صادرکننده‌ای متصل نشده است.",
+      "ps": "تر اوسه کومه صادرونکې اداره نه ده نښلول شوې.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/verifications.js",
+      "key": "unavailable",
+      "en": "Verification details could not be loaded. Nothing was lost; try again in a moment.",
+      "fa": "جزئیات تأیید بارگذاری نشد. چیزی از دست نرفت؛ لحظه‌ای بعد دوباره تلاش کنید.",
+      "ps": "د تایید جزئیات ونه لوستل شول. هېڅ شی له لاسه نه دی ورک شوی؛ لږ وروسته بیا هڅه وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/documents.js",
+      "key": "duplicateNote",
+      "en": "An identical copy of this document is already saved. Delete this one if you do not need a second copy.",
+      "fa": "یک نسخهٔ یکسان از این سند پیش‌تر ذخیره شده است. اگر به نسخهٔ دوم نیاز ندارید، این یکی را حذف کنید.",
+      "ps": "د دې سند یوه ورته کاپي لا دمخه ساتل شوې ده. که دوهمه کاپي ته اړتیا نه لرئ، دا یوه ړنګه کړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/documents.js",
+      "key": "libraryCopy.duplicate",
+      "en": "duplicate",
+      "fa": "تکراری",
+      "ps": "تکراري",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-copy.js",
+      "key": "eligibilityUnreviewed",
+      "en": "Afghan applicant eligibility not yet reviewed — confirm nationality and residency rules at the source.",
+      "fa": "واجد شرایط بودن متقاضیان افغان هنوز بررسی نشده است؛ قواعد تابعیت و اقامت را در منبع رسمی تأیید کنید.",
+      "ps": "د افغان غوښتونکو وړتوب لا نه ده کتل شوې؛ د تابعیت او اوسېدو قواعد له رسمي سرچینې تایید کړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-copy.js",
+      "key": "eligibilityEligible",
+      "en": "Applicant eligibility for Afghan applicants was reviewed at the source; confirm it again before applying.",
+      "fa": "شرایط پذیرش متقاضیان افغان در منبع بررسی شده است؛ پیش از درخواست دوباره آن را تأیید کنید.",
+      "ps": "د افغان غوښتونکو وړتوب په سرچینه کې کتل شوې ده؛ تر غوښتنلیک مخکې یې بیا تایید کړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-copy.js",
+      "key": "eligibilityRestricted",
+      "en": "The source records a restriction that may exclude Afghan applicants; read it before applying.",
+      "fa": "منبع محدودیتی را ثبت کرده که ممکن است متقاضیان افغان را مستثنی کند؛ پیش از درخواست آن را بخوانید.",
+      "ps": "سرچینه یوه محدودیت لیکلي چې کېدای شي افغان غوښتونکي وباسي؛ تر غوښتنلیک مخکې یې ولولئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-copy.js",
+      "key": "degreeUnknown",
+      "en": "Study level not recorded — confirm with the provider",
+      "fa": "مقطع تحصیلی ثبت نشده است؛ از ارائه‌دهنده تأیید کنید",
+      "ps": "د زده‌کړې کچه نه ده ثبت شوې؛ له ادارې یې تایید کړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "review",
+      "en": "Review your document",
+      "fa": "مدرک خود را بازبینی کنید",
+      "ps": "خپل سند بیا وګورئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "assess",
+      "en": "Check scholarship requirements",
+      "fa": "شرایط بورسیه را بررسی کنید",
+      "ps": "د بورس شرطونه وګورئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "savedNote",
+      "en": "Saved in this browser. Check the official source for current details.",
+      "fa": "این فهرست در همین مرورگر ذخیره می‌شود. جزئیات تازه را در منبع رسمی ببینید.",
+      "ps": "دا لړ په همدې براوزر کې ساتل کېږي. تازه معلومات په رسمي سرچینه کې وګورئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "allDone",
+      "en": "Every saved step is complete",
+      "fa": "همهٔ قدم‌های ذخیره‌شده کامل است",
+      "ps": "ټول ساتل شوي ګامونه بشپړ دي",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "saveSourcePlan",
+      "en": "Save this action plan",
+      "fa": "ذخیرهٔ پلان اقدام",
+      "ps": "دا کاري پلان خوندي کړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "sourcePlanSignIn",
+      "en": "Sign in to save your plan.",
+      "fa": "برای ذخیرهٔ پلان وارد حساب شوید.",
+      "ps": "د پلان خوندي کولو لپاره خپل حساب ته ننوځئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "sourcePlanSaved",
+      "en": "Action plan saved on this device.",
+      "fa": "پلان اقدام در این دستگاه ذخیره شد.",
+      "ps": "کاري پلان په دې وسیله کې خوندي شو.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "sourcePlanFailed",
+      "en": "Could not save this plan. Try again.",
+      "fa": "ذخیرهٔ پلان ممکن نشد. دوباره تلاش کنید.",
+      "ps": "پلان خوندي نه شو. بیا هڅه وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planAssessmentScopeNote",
+      "en": "The counts cover the requirements reviewed in this plan. Check the official source for any additional criteria.",
+      "fa": "این شمارش مربوط به شرایط بررسی‌شده در همین پلان است. شرایط دیگر را در منبع رسمی بررسی کنید.",
+      "ps": "دا شمېرې په دې پلان کې ارزول شوي شرطونه ښيي. نور شرطونه په رسمي سرچینه کې وګورئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planSupply",
+      "en": "Add or correct this evidence",
+      "fa": "افزودن یا اصلاح این مدرک",
+      "ps": "دا سند زیات یا سم کړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planReturn",
+      "en": "Return to your plan",
+      "fa": "بازگشت به پلان",
+      "ps": "خپل پلان ته ستنېدل",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planReturnNote",
+      "en": "You are adding evidence for",
+      "fa": "در حال افزودن مدرک برای",
+      "ps": "تاسو د دې لپاره سند زیاتوئ:",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planReturnLabel",
+      "en": "Return to your plan",
+      "fa": "بازگشت به پلان شما",
+      "ps": "خپل پلان ته ستنېدل",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planStatusAdmission",
+      "en": "Admission confirmed by you",
+      "fa": "به‌گفتهٔ شما پذیرش تأیید شد",
+      "ps": "ستاسو په وینا منل تایید شول",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planStatusNote",
+      "en": "Your own record. BursYar does not submit applications or confirm admission.",
+      "fa": "این سابقهٔ خود شماست. بورس‌یار درخواستی ارسال نمی‌کند و پذیرشی را تأیید نمی‌کند.",
+      "ps": "دا ستاسو خپل ریکارډ دی. بورس‌یار غوښتنلیک نه لېږي او منل نه تاییدوي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planDeadlineClear",
+      "en": "Clear deadline",
+      "fa": "پاک کردن مهلت",
+      "ps": "پای نېټه پاکه کړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planTaskAdded",
+      "en": "Task added. Saved on this device; not synced yet",
+      "fa": "کار افزوده شد. در این دستگاه ذخیره شد؛ هنوز همگام نشده است",
+      "ps": "کار ورزیات شو. په دې وسیله وساتل شو؛ لا همغږی شوی نه دی",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planTaskSaved",
+      "en": "Task saved. Saved on this device; not synced yet",
+      "fa": "کار ذخیره شد. در این دستگاه ذخیره شد؛ هنوز همگام نشده است",
+      "ps": "کار وساتل شو. په دې وسیله وساتل شو؛ لا همغږی شوی نه دی",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planConflictUse",
+      "en": "Use the account version",
+      "fa": "نسخهٔ حساب را بپذیرید",
+      "ps": "د حساب نسخه ومنئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "title",
+      "en": "Assessment without an AI provider",
+      "fa": "ارزیابی بدون ارائه‌دهندهٔ هوش مصنوعی",
+      "ps": "له هوښیار ماډل پرته ارزونه",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "note",
+      "en": "Use reviewed scholarship criteria and your saved profile. Unknown evidence stays unknown. This is not an award or issuer authentication.",
+      "fa": "از شرایط بازبینی‌شدهٔ بورسیه و پروفایل ذخیره‌شده استفاده کنید. شواهد نامشخص، نامشخص می‌مانند. این ارزیابی اعطای بورسیه یا تأیید صادرکننده نیست.",
+      "ps": "د بورس بیاکتل شوي شرایط او ساتل شوی پروفایل وکاروئ. نامعلوم شواهد نامعلوم پاتې کېږي. دا د بورس ورکول یا د صادرونکي تایید نه دی.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "student",
+      "en": "Student scope ID (needs a guardian grant; leave empty for yourself)",
+      "fa": "شناسهٔ دانش‌آموز (نیازمند مجوز سرپرست؛ برای خودتان خالی بگذارید)",
+      "ps": "د زده کوونکي پېژند (د سرپرست اجازه غواړي؛ د ځان لپاره تش پرېږدئ)",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "refresh",
+      "en": "Load reviewed scholarships",
+      "fa": "بارگذاری بورسیه‌های بازبینی‌شده",
+      "ps": "بیاکتل شوي بورسونه راوړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "program",
+      "en": "Reviewed scholarship",
+      "fa": "بورسیهٔ بازبینی‌شده",
+      "ps": "بیاکتل شوی بورس",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "degree",
+      "en": "Highest degree",
+      "fa": "بالاترین مدرک",
+      "ps": "لوړ تحصیلي سند",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "unknown",
+      "en": "Unknown",
+      "fa": "نامشخص",
+      "ps": "نامعلوم",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "bachelor",
+      "en": "Bachelor",
+      "fa": "لیسانس",
+      "ps": "لېسانس",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "master",
+      "en": "Master",
+      "fa": "ماستری",
+      "ps": "ماسټري",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "doctorate",
+      "en": "Doctorate",
+      "fa": "دوکتورا",
+      "ps": "دوکتورا",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "secondary",
+      "en": "Secondary",
+      "fa": "مکتب",
+      "ps": "ثانوي",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "consent",
+      "en": "I confirm this degree and agree to save it in my private profile.",
+      "fa": "این مدرک را تأیید می‌کنم و با ذخیرهٔ آن در پروفایل خصوصی موافقم.",
+      "ps": "دا سند تاییدوم او په شخصي پروفایل کې یې ساتلو ته اجازه ورکوم.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "save",
+      "en": "Save degree",
+      "fa": "ذخیرهٔ مدرک",
+      "ps": "سند وساتئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "evaluate",
+      "en": "Assess saved profile",
+      "fa": "ارزیابی پروفایل ذخیره‌شده",
+      "ps": "ساتل شوی پروفایل وارزوئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "empty",
+      "en": "No current reviewed scholarships are available.",
+      "fa": "بورسیهٔ بازبینی‌شدهٔ معتبر در دسترس نیست.",
+      "ps": "اوس مهال د بیاکتنې معتبر بورس نشته.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "error",
+      "en": "Unavailable. Sign in and check the reviewed catalog or guardian grant.",
+      "fa": "در دسترس نیست. ورود، فهرست بازبینی‌شده یا مجوز سرپرست را بررسی کنید.",
+      "ps": "نه شته. ننوتل، بیاکتل شوی لړ یا د سرپرست اجازه وګورئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "saved",
+      "en": "Degree saved in the selected profile.",
+      "fa": "مدرک در پروفایل انتخاب‌شده ذخیره شد.",
+      "ps": "سند په ټاکلي پروفایل کې وساتل شو.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "met",
+      "en": "Meets reviewed requirements only",
+      "fa": "فقط شرایط بازبینی‌شده برآورده شده‌اند",
+      "ps": "یوازې بیاکتل شوي شرایط پوره دي",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "not_met",
+      "en": "A reviewed requirement is not met",
+      "fa": "یک شرط بازبینی‌شده برآورده نشده است",
+      "ps": "یو بیاکتل شوی شرط نه دی پوره",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "unknownResult",
+      "en": "Missing, conflicting or unsupported evidence",
+      "fa": "شواهد مفقود، متناقض یا پشتیبانی‌نشده",
+      "ps": "ورک، متضاد یا نه ملاتړ شوي شواهد",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "nextMet",
+      "en": "Next: verify current policy and submit documents through the institution’s official channel.",
+      "fa": "گام بعدی: شرایط روز را بررسی کنید و اسناد را فقط از مسیر رسمی مؤسسه ارسال کنید.",
+      "ps": "بل ګام: تازه رسمي شرطونه وګورئ او اسناد یوازې د ادارې رسمي لارې وسپارئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "nextNotMet",
+      "en": "Next: inspect the cited condition and ask the institution whether an official exception or accepted alternative exists.",
+      "fa": "گام بعدی: شرط مستند را بررسی کنید و دربارهٔ استثنا یا راه جایگزین مورد تأیید از مؤسسه بپرسید.",
+      "ps": "بل ګام: یاد شوی شرط وڅېړئ او د رسمي استثنا یا منل شوې بدیلې لارې پوښتنه وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "nextUnknown",
+      "en": "Next: obtain missing documents or ask admissions to clarify the cited requirement. Unknown is not a rejection.",
+      "fa": "گام بعدی: سند مفقود را تهیه کنید یا دربارهٔ شرط نامشخص از بخش پذیرش بپرسید. نتیجهٔ نامشخص به معنی رد شدن نیست.",
+      "ps": "بل ګام: ورک سند برابر کړئ یا له ادارې د نامعلوم شرط وضاحت وغواړئ. نامعلومه پایله رد نه دی.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "official",
+      "en": "Open source for independent verification",
+      "fa": "باز کردن منبع برای بررسی مستقل",
+      "ps": "د خپلواکې کتنې لپاره سرچینه پرانیزئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "sourceNote",
+      "en": "Source was reviewed for this local rule set; confirm its current conditions directly with the institution.",
+      "fa": "این منبع برای قواعد محلی بازبینی شده است؛ شرایط روز آن را مستقیماً از مؤسسه تأیید کنید.",
+      "ps": "دا سرچینه د محلي قواعدو لپاره بیاکتل شوې؛ تازه شرطونه له ادارې سره تایید کړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "stepChoose",
+      "en": "1. Choose a reviewed scholarship",
+      "fa": "۱. یک بورسیهٔ بازبینی‌شده انتخاب کنید",
+      "ps": "۱. یو بیاکتل شوی بورس وټاکئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "stepEvidence",
+      "en": "2. Check your evidence",
+      "fa": "۲. شواهد خود را بررسی کنید",
+      "ps": "۲. خپل شواهد وګورئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "stepResult",
+      "en": "3. See the result",
+      "fa": "۳. نتیجه را ببینید",
+      "ps": "۳. پایله وګورئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "loading",
+      "en": "Loading reviewed scholarships…",
+      "fa": "در حال بارگذاری بورسیه‌های بازبینی‌شده…",
+      "ps": "بیاکتل شوي بورسونه راوړل کېږي…",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "choosePrompt",
+      "en": "Reviewed scholarships have not been loaded yet.",
+      "fa": "بورسیه‌های بازبینی‌شده هنوز بارگذاری نشده‌اند.",
+      "ps": "بیاکتل شوي بورسونه لا نه دي راوړل شوي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "evidenceNote",
+      "en": "The assessment reads only what is saved in your profile. Save your highest degree here, or add grades, language results and documents in your profile.",
+      "fa": "ارزیابی فقط اطلاعات ذخیره‌شده در پروفایل شما را می‌خواند. بالاترین مدرک را اینجا ذخیره کنید یا نمره‌ها، نتایج زبان و مدارک را در پروفایل اضافه کنید.",
+      "ps": "ارزونه یوازې ستاسو په پروفایل کې ساتل شوي معلومات لولي. خپل لوړ سند دلته وساتئ، یا نمرې، د ژبې پایلې او اسناد په پروفایل کې زیات کړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "openProfile",
+      "en": "Open documents & profile",
+      "fa": "باز کردن مدارک و پروفایل",
+      "ps": "اسناد او پروفایل پرانیزئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "resultNote",
+      "en": "You will see each reviewed requirement, what your evidence shows, and the next step.",
+      "fa": "هر شرط بازبینی‌شده، آنچه شواهد شما نشان می‌دهد و قدم بعدی را خواهید دید.",
+      "ps": "هر بیاکتل شوی شرط، ستاسو د شواهدو ښودنه او بل ګام به ووینئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "guardian",
+      "en": "Assess for a student you support",
+      "fa": "ارزیابی برای دانش‌آموزی که حمایت می‌کنید",
+      "ps": "د هغه زده کوونکي لپاره ارزونه چې ملاتړ یې کوئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "emptyNext",
+      "en": "A reviewed scholarship is removed when its review expires, so an old rule is never used. You can check again later, or browse research leads and read the official source yourself.",
+      "fa": "وقتی اعتبار بازبینی یک بورسیه تمام شود، از فهرست حذف می‌شود تا از قاعدهٔ قدیمی استفاده نشود. بعداً دوباره بررسی کنید یا بورسیه‌ها را مرور و منبع رسمی را خودتان بخوانید.",
+      "ps": "کله چې د بورس د بیاکتنې اعتبار پای ته ورسېږي، له لړه لرې کېږي څو زوړ شرط ونه کارول شي. وروسته بیا وګورئ، یا بورسونه وګورئ او رسمي سرچینه پخپله ولولئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "loadFailed",
+      "en": "The reviewed list could not be loaded. Nothing was changed.",
+      "fa": "فهرست بازبینی‌شده بارگذاری نشد. چیزی تغییر نکرد.",
+      "ps": "بیاکتل شوی لړ پورته نه شو. هېڅ شی بدل نه شول.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "signInFirst",
+      "en": "Sign in to load reviewed scholarships.",
+      "fa": "برای بارگذاری بورسیه‌های بازبینی‌شده وارد شوید.",
+      "ps": "د بیاکتل شویو بورسونو د راوړلو لپاره ننوځئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "retry",
+      "en": "Try again",
+      "fa": "تلاش دوباره",
+      "ps": "بیا هڅه وکړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "browse",
+      "en": "Browse scholarships",
+      "fa": "مرور بورسیه‌ها",
+      "ps": "بورسونه وګورئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "planSaved",
+      "en": "Result saved to your application plan on this device; not synced yet.",
+      "fa": "نتیجه در پلان درخواست شما در این دستگاه ذخیره شد؛ هنوز همگام نشده است.",
+      "ps": "پایله ستاسو د غوښتنلیک په پلان کې په دې وسیله وساتل شوه؛ لا همغږې شوې نه ده.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "planNotSaved",
+      "en": "The result is shown here, but it could not be saved as a plan on this device.",
+      "fa": "نتیجه اینجا نمایش داده می‌شود، اما در این دستگاه به‌عنوان پلان ذخیره نشد.",
+      "ps": "پایله دلته ښکاري، خو په دې وسیله د پلان په توګه ونه ساتل شوه.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "planGuardian",
+      "en": "A result for another student is shown here only. It is not saved to your plan.",
+      "fa": "نتیجهٔ دانش‌آموز دیگر فقط اینجا نمایش داده می‌شود و در پلان شما ذخیره نمی‌شود.",
+      "ps": "د بل زده کوونکي پایله یوازې دلته ښکاري او ستاسو په پلان کې نه ساتل کېږي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "openPlan",
+      "en": "Open your application plan",
+      "fa": "باز کردن پلان درخواست",
+      "ps": "د غوښتنلیک پلان پرانیزئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/plan-action.js",
+      "key": "add",
+      "en": "Add this step to my plan",
+      "fa": "افزودن این قدم به پلان من",
+      "ps": "دا ګام زما پلان ته زیات کړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/plan-action.js",
+      "key": "open",
+      "en": "Open your application plan",
+      "fa": "باز کردن پلان درخواست",
+      "ps": "د غوښتنلیک پلان پرانیزئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/plan-action.js",
+      "key": "added",
+      "en": "Added to your own tasks. Saved on this device; not synced yet.",
+      "fa": "به کارهای خودتان اضافه شد. در این دستگاه ذخیره است؛ هنوز همگام نشده.",
+      "ps": "ستاسو خپلو کارونو ته زیات شو. په دې وسیله ساتل شوی؛ لا همغږی شوی نه دی.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/plan-action.js",
+      "key": "exists",
+      "en": "This step is already in your own tasks.",
+      "fa": "این قدم از قبل در کارهای شما هست.",
+      "ps": "دا ګام مخکې ستاسو په کارونو کې شته.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/plan-action.js",
+      "key": "full",
+      "en": "Your plan already has 20 tasks. Remove one before adding another.",
+      "fa": "پلان شما ۲۰ کار دارد. پیش از افزودن، یکی را حذف کنید.",
+      "ps": "ستاسو پلان ۲۰ کارونه لري. د زیاتولو مخکې یو لرې کړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/plan-action.js",
+      "key": "failed",
+      "en": "This step could not be added. Open your plan and try again.",
+      "fa": "این قدم اضافه نشد. پلان را باز کنید و دوباره تلاش کنید.",
+      "ps": "دا ګام زیات نه شو. پلان پرانیزئ او بیا هڅه وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/plan-action.js",
+      "key": "tasks.met",
+      "en": "Confirm the current requirements",
+      "fa": "تأیید شرایط روز",
+      "ps": "تازه شرطونه تایید کړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/plan-action.js",
+      "key": "tasks.not_met",
+      "en": "Ask about the requirement I do not meet",
+      "fa": "پرسش دربارهٔ شرطی که برآورده نکرده‌ام",
+      "ps": "د هغه شرط پوښتنه چې نه یې پوره کوم",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/plan-action.js",
+      "key": "tasks.unknown",
+      "en": "Resolve missing or unclear evidence",
+      "fa": "رفع شواهد ناقص یا نامشخص",
+      "ps": "نیمګړي یا ناڅرګند شواهد حل کړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-notes.js",
+      "key": "uts-twente-2027",
+      "en": "The published amount covers one year. Two-year programmes have separate conditions for a second year.",
+      "fa": "مبلغ اعلام‌شده برای یک سال است. در برنامه‌های دوساله، سال دوم شرایط جداگانه دارد.",
+      "ps": "اعلان شوې اندازه د یوه کال لپاره ده. په دوه کلنو پروګرامونو کې دویم کال جلا شرطونه لري.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-notes.js",
+      "key": "radboud-2027",
+      "en": "The €2,771 fee is provisional: the university says the amount is still to be confirmed.",
+      "fa": "شهریهٔ ۲٬۷۷۱ یورو موقت است: دانشگاه می‌گوید این مبلغ هنوز باید تأیید شود.",
+      "ps": "د ۲٬۷۷۱ یورو فیس موقتي دی: پوهنتون وايي دا اندازه لا باید تایید شي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/personal-details.js",
+      "key": "account",
+      "en": "Your account",
+      "fa": "حساب شما",
+      "ps": "ستاسو حساب",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/personal-details.js",
+      "key": "google",
+      "en": "Google account",
+      "fa": "حساب گوگل",
+      "ps": "د ګوګل حساب",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/personal-details.js",
+      "key": "noGoogle",
+      "en": "Your Google account did not share a name.",
+      "fa": "حساب گوگل شما نامی ارائه نکرده است.",
+      "ps": "ستاسو د ګوګل حساب نوم نه دی ورکړی.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/personal-details.js",
+      "key": "saved_name",
+      "en": "Name in BursYar",
+      "fa": "نام در بورس‌یار",
+      "ps": "په بورس‌یار کې نوم",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/personal-details.js",
+      "key": "noName",
+      "en": "No name saved yet.",
+      "fa": "هنوز نامی ذخیره نشده است.",
+      "ps": "تر اوسه نوم نه دی ساتل شوی.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/personal-details.js",
+      "key": "addName",
+      "en": "Add your name",
+      "fa": "نام خود را اضافه کنید",
+      "ps": "خپل نوم زیات کړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/personal-details.js",
+      "key": "checking",
+      "en": "Checking…",
+      "fa": "در حال بررسی…",
+      "ps": "کتل کېږي…",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/personal-details.js",
+      "key": "unknownName",
+      "en": "Could not be checked.",
+      "fa": "بررسی نشد.",
+      "ps": "ونه کتل شو.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/personal-details.js",
+      "key": "googleNote",
+      "en": "Your Google name is only shown here. BursYar does not copy it into your details.",
+      "fa": "نام گوگل شما فقط اینجا نمایش داده می‌شود و در مشخصات شما کپی نمی‌شود.",
+      "ps": "ستاسو د ګوګل نوم یوازې دلته ښکاري او ستاسو معلوماتو ته نه کاپي کېږي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "reviewAction",
+      "en": "Review extracted details",
+      "fa": "بازبینی اطلاعات استخراج‌شده",
+      "ps": "راایستل شوي معلومات وګورئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "openAssessments",
+      "en": "Open assessments",
+      "fa": "مشاهدهٔ ارزیابی‌ها",
+      "ps": "ارزونې پرانیستل",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planAssessmentScope",
+      "en": "Assessment scope and progress",
+      "fa": "دامنهٔ ارزیابی و پیشرفت",
+      "ps": "د ارزونې حدود او پرمختګ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planConflictKeep",
+      "en": "Keep mine",
+      "fa": "نسخهٔ من بماند",
+      "ps": "زما نسخه وساتئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planStatusPreparing",
+      "en": "Preparing",
+      "fa": "در حال آماده‌سازی",
+      "ps": "چمتووالی",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planStatusSubmitted",
+      "en": "Submitted by you",
+      "fa": "به‌گفتهٔ شما ارسال شد",
+      "ps": "ستاسو په وینا ولېږل شو",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planDeadlineSave",
+      "en": "Record deadline",
+      "fa": "ثبت مهلت",
+      "ps": "پای نېټه ثبت کړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planSyncCapacity",
+      "en": "Your account and this device together have more notes or personal tasks than one plan can hold (20 of each). Nothing was deleted. Remove some here, then sync again.",
+      "fa": "حساب شما و این دستگاه با هم بیش از گنجایش یک پلان یادداشت یا کار شخصی دارند (هر کدام ۲۰ مورد). چیزی حذف نشده است. چند مورد را اینجا بردارید و دوباره همگام‌سازی کنید.",
+      "ps": "ستاسو حساب او دا وسیله په ګډه د یوه پلان له ظرفیت څخه ډېر یادښتونه یا شخصي کارونه لري (له هر یوه ۲۰). هېڅ شی نه دی ړنګ شوی. دلته یو څو لرې کړئ، بیا همغږي وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "sourcePlanFull",
+      "en": "This device already holds 12 saved plans. Remove one in your dashboard, then save again.",
+      "fa": "این دستگاه همین حالا ۱۲ پلان ذخیره‌شده دارد. یکی را در پیشخوان حذف کنید و دوباره ذخیره کنید.",
+      "ps": "په دې وسیله دمخه ۱۲ ساتل شوي پلانونه شته. په خپله کاري پاڼه کې یو لرې کړئ، بیا یې وساتئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "stateUnavailable",
+      "en": "Unavailable",
+      "fa": "در دسترس نیست",
+      "ps": "نه شته",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "profileTemporary",
+      "en": "Your profile could not be loaded just now. Nothing was changed.",
+      "fa": "پروفایل شما همین حالا بارگذاری نشد. چیزی تغییر نکرد.",
+      "ps": "ستاسو پروفایل همدا اوس پورته نه شو. هېڅ شی بدل نه شو.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "profileNotEnrolled",
+      "en": "This account is not enrolled in the pilot, so no profile is stored for it.",
+      "fa": "این حساب در برنامهٔ آزمایشی ثبت نشده است، بنابراین پروفایلی برای آن ذخیره نمی‌شود.",
+      "ps": "دا حساب په ازمېښتي پروګرام کې نه دی ثبت شوی، نو پروفایل یې نه ساتل کېږي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "statusTemporary",
+      "en": "The BursYar service did not answer. It may be starting up.",
+      "fa": "سرویس بورس‌یار پاسخ نداد. شاید در حال راه‌اندازی باشد.",
+      "ps": "د بورس‌یار خدمت ځواب ورنه کړ. ښايي د پیل په حال کې وي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "retryStatus",
+      "en": "Try again",
+      "fa": "تلاش دوباره",
+      "ps": "بیا هڅه وکړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "atGlance",
+      "en": "At a glance",
+      "fa": "در یک نگاه",
+      "ps": "په یوه کتنه",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/local-workflow.js",
+      "key": "planFull",
+      "en": "The result is shown here, but this device already holds 12 saved plans. Remove one in your dashboard to save this result.",
+      "fa": "نتیجه اینجا نمایش داده می‌شود، اما این دستگاه همین حالا ۱۲ پلان ذخیره‌شده دارد. برای ذخیرهٔ این نتیجه، یکی را در پیشخوان حذف کنید.",
+      "ps": "پایله دلته ښکاري، خو په دې وسیله دمخه ۱۲ ساتل شوي پلانونه شته. د دې پایلې د ساتلو لپاره په خپله کاري پاڼه کې یو لرې کړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/analysis-workspace-copy.js",
+      "key": "syntheticSource",
+      "en": "Synthetic source — no live page exists.",
+      "fa": "منبع ساختگی — صفحهٔ واقعی وجود ندارد.",
+      "ps": "فرضي سرچینه — ژوندۍ پاڼه نشته.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/profile-form.js",
+      "key": "removeConfirm",
+      "en": "Click again to delete your profile",
+      "fa": "برای حذف پروفایل دوباره کلیک کنید",
+      "ps": "د پروفایل د ړنګولو لپاره بیا کلیک وکړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/profile-form.js",
+      "key": "loaded",
+      "en": "Profile loaded. Your declarations are not issuer verification.",
+      "fa": "پروفایل بارگذاری شد. اظهارات شما تأیید صادرکننده نیست.",
+      "ps": "پروفایل راوړل شو. ستاسې وینا د صادرونکي تایید نه دی.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/academic-evidence-form.js",
+      "key": "clearConfirm",
+      "en": "Click again to clear these score declarations",
+      "fa": "برای پاک کردن این نمره‌ها دوباره کلیک کنید",
+      "ps": "د دې نمراتو د پاکولو لپاره بیا کلیک وکړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/academic-evidence-form.js",
+      "key": "loaded",
+      "en": "Saved scores loaded.",
+      "fa": "نمره‌های ذخیره‌شده بارگذاری شدند.",
+      "ps": "ساتل شوې نمرې راوړل شوې.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/documents.js",
+      "key": "removeConfirm",
+      "en": "Click again to delete this document and its linked profile facts",
+      "fa": "برای حذف این سند و اطلاعات مرتبط دوباره کلیک کنید",
+      "ps": "د دې سند او تړلو معلوماتو د ړنګولو لپاره بیا کلیک وکړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/gap-actions.js",
+      "key": "confirm_submission_deadline",
+      "en": "Find the portal receipt for this programme and intake. Compare its submission time and time zone with the official deadline. If the cutoff or receipt is unclear, ask the funding office and reassess after it confirms.",
+      "fa": "رسید ثبت درخواست برای همین برنامه و همین دورهٔ پذیرش را در سامانه پیدا کنید. زمان و منطقهٔ زمانی ثبت درخواست را با مهلت رسمی مقایسه کنید. اگر مهلت یا رسید روشن نیست، از دفتر بورسیه تأیید بگیرید و دوباره ارزیابی کنید.",
+      "ps": "د همدې پروګرام او همدې دورې د غوښتنلیک رسید په انلاین سامانه کې پیدا کړئ. د سپارلو وخت او وخت‌سیمه له رسمي مهلت سره پرتله کړئ. که مهلت یا رسید روښانه نه وي، د سکالرشیپ له دفتره تایید واخلئ او بیا ارزونه وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/gap-actions.js",
+      "key": "check_stated_minimum",
+      "en": "Your record is below the minimum this source states. Confirm the exact minimum and any officially documented alternative with the institution before relying on this plan.",
+      "fa": "مدرک شما پایین‌تر از حداقل اعلام‌شده در این منبع است. پیش از تکیه بر این پلان، حداقل دقیق و هر جایگزین رسمی مستند را با مؤسسه تأیید کنید.",
+      "ps": "ستاسو سند له دې سرچینې اعلان شوې لږ تر لږې کچې څخه ټیټ دی. پر دې پلان تکیه کولو دمخه دقیقه کچه او هر رسمي مستند بدیل له ادارې سره تایید کړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/gap-actions.js",
+      "key": "review_exclusion",
+      "en": "The quoted exclusion applies to your supplied answer. Confirm your offer/enrolment status with the funding office; a hypothetical change is not an actual application change.",
+      "fa": "محرومیت نقل‌شده با پاسخ شما تطبیق دارد. وضعیت پذیرش یا ثبت‌نام را از دفتر بورسیه تأیید بگیرید؛ تغییر فرضی، تغییر واقعی درخواست نیست.",
+      "ps": "نقل شوی محرومیت له ستاسې ځواب سره سمون لري. له دفتره د وړاندیز یا نوملیکنې حالت تایید کړئ؛ فرضي بدلون واقعي غوښتنلیک نه بدلوي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/gap-actions.js",
+      "key": "confirm_application_status",
+      "en": "Confirm deferred-offer and continuing-course status using your offer or enrolment evidence.",
+      "fa": "وضعیت پذیرش به‌تعویق‌افتاده و ادامهٔ دوره را با اسناد پذیرش یا ثبت‌نام روشن کنید.",
+      "ps": "ځنډول شوی وړاندیز او د هماغې دورې دوام د منلو یا نوملیکنې له اسنادو روښانه کړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/gap-actions.js",
+      "key": "clarify_deadline",
+      "en": "Find the relevant official course page and its funding deadline. A month or an uncertain date is not a confirmed application deadline.",
+      "fa": "صفحهٔ رسمی دوره و مهلت حمایت مالی آن را پیدا کنید. ذکر ماه یا تاریخ نامطمئن، مهلت قطعی نیست.",
+      "ps": "د دورې رسمي پاڼه او د مالي ملاتړ مهلت پیدا کړئ. یوازې میاشت یا ناڅرګنده نېټه وروستی مهلت نه دی.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/gap-actions.js",
+      "key": "confirm_accepted_tests",
+      "en": "Ask admissions which official tests, score thresholds, validity dates and exemptions apply to this course before booking a test. Missing a certificate does not establish weak English.",
+      "fa": "پیش از ثبت‌نام آزمون، از پذیرش دربارهٔ آزمون‌های رسمی، حد نمره، تاریخ اعتبار و معافیت‌های این دوره بپرسید. نداشتن سند، ضعف انگلیسی را ثابت نمی‌کند.",
+      "ps": "د ازموینې تر نوملیکنې مخکې له ادارې د منل شوو رسمي ازموینو، نمرو، اعتبار نېټو او معافیتونو پوښتنه وکړئ. د سند نشتوالی د انګلیسي کمزوري نه ثابتوي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/gap-actions.js",
+      "key": "check_degree_route",
+      "en": "Ask whether your existing qualification or an officially documented pathway meets this requirement.",
+      "fa": "بپرسید آیا مدرک فعلی یا مسیر رسمی مستند، این شرط را برآورده می‌کند.",
+      "ps": "پوښتنه وکړئ چې اوسنی سند یا رسمي مستنده لاره دا شرط پوره کوي که نه.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/gap-actions.js",
+      "key": "clarify_evidence",
+      "en": "Resolve the missing, ambiguous or conflicting evidence with the institution; do not treat unknown as eligible.",
+      "fa": "شواهد ناقص، مبهم یا متناقض را با مؤسسه روشن کنید؛ نامشخص به معنای واجد شرایط نیست.",
+      "ps": "نیمګړي، مبهم یا متناقض شواهد له ادارې سره روښانه کړئ؛ نامعلوم د وړتوب مانا نه لري.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-notes.js",
+      "key": "gates-cambridge-2027",
+      "en": "The deadline depends on the course: usually 8 December 2026 or 6 January 2027, 11:59pm UK time. US residents applied by 14 October 2026.",
+      "fa": "مهلت به رشته بستگی دارد: معمولاً ۸ دسامبر ۲۰۲۶ یا ۶ جنوری ۲۰۲۷، ساعت ۱۱:۵۹ شب به وقت بریتانیا. مهلت متقاضیان مقیم امریکا ۱۴ اکتوبر ۲۰۲۶ بود.",
+      "ps": "پای نېټه په رشتې پورې اړه لري: معمولاً ۸ ډسمبر ۲۰۲۶ یا ۶ جنوري ۲۰۲۷، د برتانیا په وخت د شپې ۱۱:۵۹. په امریکا کې اوسېدونکو تر ۱۴ اکتوبر ۲۰۲۶ پورې غوښتنلیک ورکړ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-notes.js",
+      "key": "kaust-2027",
+      "en": "The Spring 2027 round (PhD only) closed on 27 September 2026. The Fall 2027 deadline, 3 January 2027, is marked tentative; no time zone is given.",
+      "fa": "دور بهار ۲۰۲۷ (فقط دوکتورا) در ۲۷ سپتامبر ۲۰۲۶ بسته شد. مهلت خزان ۲۰۲۷، یعنی ۳ جنوری ۲۰۲۷، آزمایشی اعلام شده و منطقهٔ زمانی ندارد.",
+      "ps": "د ۲۰۲۷ پسرلي پړاو (یوازې دوکتورا) د ۲۰۲۶ کال د سپټمبر په ۲۷ بند شو. د ۲۰۲۷ منی پای نېټه، د ۲۰۲۷ د جنوري ۳، لنډمهاله ښودل شوې او وخت سیمه یې نه ده ورکړل شوې.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/main.js",
+      "key": "dashboardSignInCopy",
+      "en": "Sign in to open your dashboard.",
+      "fa": "برای باز کردن پیشخوان وارد حساب شوید.",
+      "ps": "د خپلې کاري پاڼې د پرانیستلو لپاره ننوځئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-notes.js",
+      "key": "chevening-2027",
+      "en": "Applications for 2027/28 opened in August 2026 and closed in October 2026, 11:00 UTC; the exact day is on each country page.",
+      "fa": "درخواست‌ها برای دور ۲۰۲۷/۲۸ در اگست ۲۰۲۶ باز شد و در اکتوبر ۲۰۲۶، ساعت ۱۱:۰۰ به وقت UTC، بسته شد؛ روز دقیق در صفحهٔ هر کشور آمده است.",
+      "ps": "د ۲۰۲۷/۲۸ دور غوښتنلیکونه د ۲۰۲۶ کال په اګست کې پرانیستل شول او د ۲۰۲۶ کال په اکتوبر کې، د UTC په وخت ۱۱:۰۰، بند شول؛ دقیقه ورځ د هر هېواد په پاڼه کې ده.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/academic-evidence-form.js",
+      "key": "overall",
+      "en": "Overall",
+      "fa": "نمرهٔ کل",
+      "ps": "ټولیزې نمرې",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/analysis-workspace-copy.js",
+      "key": "reasons.missing_exclusion_evidence",
+      "en": "No reviewed statement about continuing enrolment — unknown, so there is not enough evidence to decide.",
+      "fa": "اظهار بررسی‌شده‌ای دربارهٔ ادامهٔ تحصیل نیست — نامشخص است و شواهد کافی برای تصمیم وجود ندارد.",
+      "ps": "د زده کړو د دوام په اړه هېڅ کتل شوی بیان نشته — نامعلوم دی او د پرېکړې لپاره کافي شواهد نشته.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "navLabel",
+      "en": "Dashboard navigation",
+      "fa": "ناوبری پیشخوان",
+      "ps": "د کاري پاڼې لارښود",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "notStarted",
+      "en": "Not started",
+      "fa": "شروع‌نشده",
+      "ps": "پیل شوی نه دی",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "deadline",
+      "en": "Next deadline",
+      "fa": "مهلت بعدی",
+      "ps": "بل مهلت",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "noDeadline",
+      "en": "None upcoming",
+      "fa": "مهلت پیشرو ثبت نشده",
+      "ps": "راتلونکی مهلت نه دی ثبت شوی",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/eligibility-demo.js",
+      "key": "overall",
+      "en": "IELTS overall",
+      "fa": "نمرهٔ کل آیلتس",
+      "ps": "د IELTS عمومي نمره",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/eligibility-demo.js",
+      "key": "eligibilityOrigins.gpa",
+      "en": "GPA",
+      "fa": "معدل",
+      "ps": "معدل",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/eligibility-demo.js",
+      "key": "eligibilityOrigins.continuity",
+      "en": "Enrolment status",
+      "fa": "وضعیت ثبت‌نام",
+      "ps": "د نوملیکنې حالت",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/i18n.js",
+      "key": "description",
+      "en": "Understand scholarship requirements in English, Farsi and Pashto. Built for clarity, accessibility and slower connections.",
+      "fa": "شرایط بورسیه‌ها را به انگلیسی، فارسی و پشتو بهتر درک کنید؛ با طراحی ساده، دسترس‌پذیر و مناسب اینترنت ضعیف.",
+      "ps": "د بورسونو شرایط په انګلیسي، فارسي او پښتو ژبو درک کړئ؛ روښانه، لاسرسي وړ او د کمزوري انټرنېټ لپاره مناسب ډیزاین.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/source-preview.js",
+      "key": "auth",
+      "en": "Sign in with an approved account before fetching.",
+      "fa": "پیش از دریافت، با حساب مجاز وارد شوید.",
+      "ps": "تر ترلاسه کولو مخکې له مجاز حساب سره ننوځئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/verifications.js",
+      "key": "legendTitle",
+      "en": "What the statuses mean",
+      "fa": "معنای وضعیت‌ها",
+      "ps": "د حالتونو مانا",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/verifications.js",
+      "key": "autoNote",
+      "en": "This release has no authorized direct connection to issuer systems, so every request stays pending until the issuer answers.",
+      "fa": "در این نسخه هیچ اتصال مجاز مستقیمی به سامانه‌های صادرکننده وجود ندارد؛ بنابراین هر درخواست تا پاسخ صادرکننده در حالت انتظار می‌ماند.",
+      "ps": "په دې نسخه کې د صادرونکو سامانه‌و ته هېڅ مجاز مستقیم اړیکه نشته؛ نو هره غوښتنه تر ځواب پورې په تمه پاتې کېږي.",
+      "status": "PENDING"
+    }
+  ],
   "checks": [
     "Compare every criterion explanation with exact original excerpt",
     "Keep full-time/part-time and negative conditions",
@@ -20,7 +1174,10 @@
     "Review blocked-page recovery, original URL retention and supplied-versus-fetched labels in English/Dari/Pashto",
     "Review source approval, saved HTML/TXT privacy wording and Other options at 320/390/768/1280/1440 px",
     "Bind semantic approval of the verified live output to actual source/output digests; never approve diagnostic metadata alone",
-    "Review credential-verification request, status and privacy export/deletion wording in English, Dari and Pashto; never imply issuer confirmation without an issuer record"
+    "Review credential-verification request, status and privacy export/deletion wording in English, Dari and Pashto; never imply issuer confirmation without an issuer record",
+    "Review the research check-date provenance strings (Last checked, automated source read warning, human source check) in Dari and Pashto; they stay UNREVIEWED until a fluent reviewer signs them off",
+    "Review the BY-12 guided field-mapping strings (title, explanation, source-line labels, degree/GPA/test/date labels, refusals and errors) in Dari and Pashto; they stay UNREVIEWED until a fluent reviewer signs them off",
+    "Review every pendingStrings row: the consent-required sentence must name the exact action being refused, and the status legend must describe the issuer's decision rather than BursYar's own check"
   ],
   "approvalRule": "An authorized fluent human must supply reviewer identity, timestamp and specific output digest before marking reviewed. Automated tests never approve translations."
 }

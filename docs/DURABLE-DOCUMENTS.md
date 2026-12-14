@@ -81,3 +81,17 @@ passed all four CI jobs. Production frontend is READY at deployment
 `dpl_6bV2ebp894rCPRvv6cbgoD8DyTXw`. Backend commit
 `81372715e81f2099c319f1b99616d38b7e1b1c0a` is live on Render deployment
 `dep-dbjo0049v7es73alsr9g`; the synthetic profile survived this redeploy.
+
+## Application plans in the same owner snapshot (2026-11-30)
+
+Application records are stored beside the documents in `owner_state`:
+one row per plan (`id`, `version`, `updated_at`, `deleted`, `request_id`,
+`data`) inside the same JSON snapshot. No new table, RPC, schema, RLS policy,
+secret or environment variable was added, and the existing RPCs are unchanged.
+The deployed CHECK constraint requires `documents`, `history` and `profile` and a
+1 MiB ceiling but does not forbid additional keys, so a snapshot containing
+`plans` satisfies it. That is inspection, not a live write: the production
+project was not written to from this workspace, so plan persistence through the
+deployed backend remains unverified until this commit is deployed and exercised
+with a real session. Export and erase cover the new rows; the limits and the
+synchronisation contract are in `docs/APPLICATION-PLANS.md`.

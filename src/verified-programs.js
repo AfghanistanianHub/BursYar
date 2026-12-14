@@ -3,7 +3,7 @@
 export const checkedPrograms=Object.freeze([Object.freeze({
  id:'eth-esop-2027',title:'ETH Zurich — Excellence Scholarship & Opportunity Programme (ESOP), HS27',
  sourceUrl:'https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html',
- sourceKind:'official_page_read',checkedAt:'2026-11-12T05:47:15Z',
+ sourceKind:'official_page_read',checkedAt:'2026-11-19T05:29:38Z',
  window:Object.freeze({opens:'2026-11-01',closes:'2026-11-30',timeZone:'Europe/Zurich',cutoffPublished:'11.59h MEZ'}),
  windowExcerpt:'Nov, 1 - Nov, 30 2026, 11.59h, MEZ',
  funding:'Study and living costs plus a tuition waiver; HS27 support is CHF 13,500 per semester for the regular master duration.',
@@ -17,6 +17,13 @@ export function programWindow(row,now=new Date()){
  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:w.timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
  const part=key=>parts.find(p=>p.type===key).value;const today=`${part('year')}-${part('month')}-${part('day')}`;
  return today<w.opens?'not_yet':today>w.closes?'past':today===w.closes?'confirm_cutoff':'reported_open';
+}
+// The block is headed "recently checked", so it only lists a program while that
+// is true and its published window can still be acted on. A stale check or a
+// window that has ended drops the program instead of leading the page with it.
+export const SHOWN_PROGRAM_STATES=Object.freeze(['reported_open','confirm_cutoff','not_yet']);
+export function currentCheckedPrograms(rows=checkedPrograms,now=new Date()){
+ return rows.filter(row=>SHOWN_PROGRAM_STATES.includes(programWindow(row,now)));
 }
 // Localized interface copy remains pending fluent human review.
 export const verifiedProgramCopy={

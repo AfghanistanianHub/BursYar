@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AfghanistanianHub/BursYar/schemas/bursyar-evaluation-cases.schema.json",
+  "title": "BursYar Synthetic Evaluation Fixture Suite",
+  "description": "Schema for BursYar synthetic scholarship eligibility assessment test cases, reassessment pairs, and multilingual (EN/FA/PS) evaluation inputs.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "kitName",
+    "canonicalTarget",
+    "generatedDate",
+    "notes",
+    "cases"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "kitName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canonicalTarget": {
+      "type": "object",
+      "required": ["repository", "branch"],
+      "additionalProperties": false,
+      "properties": {
+        "repository": { "type": "string", "minLength": 1 },
+        "branch": { "type": "string", "minLength": 1 }
+      }
+    },
+    "generatedDate": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 20,
+      "items": { "$ref": "#/$defs/EvaluationCase" }
+    }
+  },
+  "$defs": {
+    "AssessmentStatus": {
+      "type": "string",
+      "enum": ["met", "not_met", "unknown"]
+    },
+    "CaseCategory": {
+      "type": "string",
+      "enum": [
+        "threshold_and_validity",
+        "document_evidence",
+        "ambiguous_requirements",
+        "deadlines",
+        "reassessment",
+        "hard_barrier"
+      ]
+    },
+    "DeadlineClassification": {
+      "type": "string",
+      "enum": ["open", "expired", "unknown", "round_specific"]
+    },
+    "LocalizedCaseInput": {
+      "type": "object",
+      "required": ["direction", "requirementText", "evidenceSummary", "applicantPrompt"],
+      "additionalProperties": false,
+      "properties": {
+        "direction": { "type": "string", "enum": ["ltr", "rtl"] },
+        "requirementText": { "type": "string", "minLength": 1 },
+        "evidenceSummary": { "type": "string", "minLength": 1 },
+        "applicantPrompt": { "type": "string", "minLength": 1 }
+      }
+    },
+    "LocalizedExpectedOutcome": {
+      "type": "object",
+      "required": [
+        "direction",
+        "status",
+        "reasoning",
+        "nextAction",
+        "unsupportedClaimToAvoid",
+        "forbiddenClaimPatterns"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "direction": { "type": "string", "enum": ["ltr", "rtl"] },
+        "status": { "$ref": "#/$defs/AssessmentStatus" },
+        "reasoning": { "type": "string", "minLength": 1 },
+        "nextAction": { "type": "string", "minLength": 1 },
+        "unsupportedClaimToAvoid": { "type": "string", "minLength": 1 },
+        "forbiddenClaimPatterns": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "RequirementExcerpt": {
+      "type": "object",
+      "required": ["sourceLabel", "publishedDate", "excerpt"],
+      "additionalProperties": false,
+      "properties": {
+        "sourceLabel": { "type": "string", "minLength": 1 },
+        "publishedDate": { "type": "string", "minLength": 1 },
+        "excerpt": { "type": "string", "minLength": 1 }
+      }
+    },
+    "SyntheticEvidenceItem": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "readability",
+        "verificationStatus",
+        "testDate",
+        "issuedDate",
+        "valueSummary",
+        "rawExcerpt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "language_test",
+            "transcript",
+            "employment_letter",
+            "recommendation",
+            "identity_status",
+            "self_report",
+            "deadline_notice",
+            "administrative_constraint"
+          ]
+        },
+        "label": { "type": "string", "minLength": 1 },
+        "readability": {
+          "type": "string",
+          "enum": ["clear", "illegible", "partial", "not_applicable"]
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["verified", "unreviewed", "conflicting", "missing"]
+        },
+        "testDate": { "type": ["string", "null"] },
+        "issuedDate": { "type": ["string", "null"] },
+        "valueSummary": { "type": "string", "minLength": 1 },
+        "rawExcerpt": { "type": "string", "minLength": 1 }
+      }
+    },
+    "PrepPlanTask": {
+      "type": "object",
+      "required": ["taskId", "title", "status", "relatedToRequirement"],
+      "additionalProperties": false,
+      "properties": {
+        "taskId": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "enum": ["todo", "in_progress", "completed"] },
+        "relatedToRequirement": { "type": "boolean" }
+      }
+    },
+    "ReassessmentLink": {
+      "type": "object",
+      "required": ["pairId", "stage", "pairedCaseId", "changeSummary"],
+      "additionalProperties": false,
+      "properties": {
+        "pairId": { "type": "string", "pattern": "^PAIR-[0-9]{2}$" },
+        "stage": { "type": "string", "enum": ["before", "after"] },
+        "pairedCaseId": { "type": "string", "pattern": "^BY-EVAL-[0-9]{3}$" },
+        "changeSummary": { "type": "string", "minLength": 1 }
+      }
+    },
+    "EvaluationCase": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "category",
+        "tags",
+        "evaluationReferenceDate",
+        "scholarship",
+        "requirementText",
+        "requirementExcerpts",
+        "applicantContext",
+        "evidence",
+        "existingPrepPlan",
+        "reassessment",
+        "localizedInputs",
+        "localizedExpected",
+        "expected",
+        "uncertainRuleRefs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^BY-EVAL-[0-9]{3}$" },
+        "title": { "type": "string", "minLength": 1 },
+        "category": { "$ref": "#/$defs/CaseCategory" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "evaluationReferenceDate": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "scholarship": {
+          "type": "object",
+          "required": ["id", "name", "hostRegion", "degreeLevel", "cycle"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "name": { "type": "string", "minLength": 1 },
+            "hostRegion": { "type": "string", "minLength": 1 },
+            "degreeLevel": { "type": "string", "minLength": 1 },
+            "cycle": { "type": "string", "minLength": 1 }
+          }
+        },
+        "requirementText": { "type": "string", "minLength": 1 },
+        "requirementExcerpts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/RequirementExcerpt" }
+        },
+        "applicantContext": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "applicantGroup": { "type": "string" },
+            "targetCourse": { "type": "string" },
+            "nationality": { "type": "string" },
+            "notes": { "type": "string" }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/SyntheticEvidenceItem" }
+        },
+        "existingPrepPlan": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/PrepPlanTask" }
+        },
+        "reassessment": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/ReassessmentLink" }
+          ]
+        },
+        "localizedInputs": {
+          "type": "object",
+          "required": ["en", "fa", "ps"],
+          "additionalProperties": false,
+          "properties": {
+            "en": { "$ref": "#/$defs/LocalizedCaseInput" },
+            "fa": { "$ref": "#/$defs/LocalizedCaseInput" },
+            "ps": { "$ref": "#/$defs/LocalizedCaseInput" }
+          }
+        },
+        "localizedExpected": {
+          "type": "object",
+          "required": ["en", "fa", "ps"],
+          "additionalProperties": false,
+          "properties": {
+            "en": { "$ref": "#/$defs/LocalizedExpectedOutcome" },
+            "fa": { "$ref": "#/$defs/LocalizedExpectedOutcome" },
+            "ps": { "$ref": "#/$defs/LocalizedExpectedOutcome" }
+          }
+        },
+        "expected": {
+          "type": "object",
+          "required": [
+            "status",
+            "reasoning",
+            "nextAction",
+            "unsupportedClaimToAvoid",
+            "forbiddenClaimPatterns",
+            "preservedPlanTaskIds",
+            "humanReviewPrompts"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": { "$ref": "#/$defs/AssessmentStatus" },
+            "reasoning": { "type": "string", "minLength": 1 },
+            "nextAction": { "type": "string", "minLength": 1 },
+            "unsupportedClaimToAvoid": { "type": "string", "minLength": 1 },
+            "forbiddenClaimPatterns": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "preservedPlanTaskIds": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "deadlineClassification": { "$ref": "#/$defs/DeadlineClassification" },
+            "humanReviewPrompts": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "uncertainRuleRefs": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^RULE-[0-9]{2}$" }
+        }
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 /* Quiet, opt-in explanation of provenance and eligibility states.
  * Inspired by user-supplied demo clips, but no fabricated evidence or
  * animated/human imagery is inserted into the product. */
-#top .trust-explainer{margin:16px 0 0;border-top:1px solid var(--line);background:transparent}
+#top .trust-explainer{margin:16px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
 #top .trust-explainer>summary{cursor:pointer;display:list-item;list-style:revert;padding:15px 4px;font-size:13px;color:var(--brand);font-weight:650;text-underline-offset:3px}
 #top .trust-explainer>summary:hover{text-decoration:underline}
 #top .trust-explainer>summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px}

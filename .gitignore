@@ -9,4 +9,18 @@ dist/
 *.db-*
 *-debug.log*
 verification/artifacts/
+# Generated motion screenshots/reports uploaded by CI, not source.
+motion-evidence/
+# Generated screenshot matrix (verification/dashboard-visual.mjs) and the
+# baseline/final PNGs referenced by audit docs: evidence only.
+verification/*.png
+verification/reconstruction/
 public/ocr/
+# Local-only working data: preview server helper, scratch workspace, evidence images.
+# Kept on disk and referenced by the audit docs, never committed.
+.preview/
+.work/
+artifacts/
+
+# Locally prepared, optional semantic search assets
+public/models/

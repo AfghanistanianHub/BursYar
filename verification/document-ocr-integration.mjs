@@ -98,7 +98,9 @@ try {
   let writes = 0;
   let dropNextResponse = false;
   const externalPosts = [];
-  await page.route('**/src/auth.js', route => route.fulfill({contentType: 'text/javascript', body: `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "${user}";}`}));
+  // Keep the mock's surface identical to src/auth.js: a missing export breaks the
+  // lazy workspace chunk's module graph instead of failing the check that needs it.
+  await page.route('**/src/auth.js', route => route.fulfill({contentType: 'text/javascript', body: `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "${user}";}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}`}));
   await page.route('**/api/**', async route => {
     const request = route.request();
     const path = new URL(request.url()).pathname;
@@ -117,13 +119,18 @@ try {
     if (url.origin !== origin && url.origin !== apiBase && request.method() !== 'GET') externalPosts.push(request.method() + ' ' + url.origin);
   });
   await page.goto(origin);
-  await page.locator('#workspace-overview a[href="#profile-mount"]').click();
+  await page.locator('.bx-hero a[href="#documents-mount"]').click();
   const form = page.locator('#documents > form');
   const file = form.locator('input[type=file]');
   const status = page.locator('#documents > [role=status]');
   const preview = page.locator('.document-extraction-preview');
   const ocrSelect = form.locator('select');
-  const setFile = (name, mimeType, buffer) => file.setInputFiles({name, mimeType, buffer});
+  // A successful save clears consent, so every upload is consented to again,
+  // as a student would. The consent-withdrawn case unticks it after choosing.
+  const setFile = async (name, mimeType, buffer) => {
+    await form.locator('input[type=checkbox]').check();
+    await file.setInputFiles({name, mimeType, buffer});
+  };
   const submit = () => form.locator('button[type=submit]').click();
   const settledStatus = () => page.waitForFunction(() => {
     const el = document.querySelector('#documents > [role=status]');
@@ -135,8 +142,14 @@ try {
     c.width = 900; c.height = 60 + lines.length * 56;
     const g = c.getContext('2d');
     g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
-    g.fillStyle = '#111'; g.font = '36px sans-serif';
-    if (rtl) { g.direction = 'rtl'; g.textAlign = 'right'; }
+    g.fillStyle = '#111';
+    if (rtl) {
+      await document.fonts.load('700 48px "Noto Naskh Arabic"');
+      g.font = '700 48px "Noto Naskh Arabic", sans-serif';
+      g.direction = 'rtl'; g.textAlign = 'right';
+    } else {
+      g.font = '36px sans-serif';
+    }
     lines.forEach((t, i) => g.fillText(t, rtl ? 870 : 30, 60 + i * 56));
     const blob = await new Promise(r => c.toBlob(r, type, 0.92));
     return [...new Uint8Array(await blob.arrayBuffer())];
@@ -194,20 +207,44 @@ try {
   await preview.locator('button').nth(1).click();
   await ocrSelect.selectOption('pus');
   const psImg = await render(['تحصیلي کچه: لېسانس'], true);
+
+  // Pause the first Pashto model fetch so we can replace the file while real
+  // local OCR is in progress, then ensure the stale preview never appears.
+  const writesBeforeRace = writes;
+  const modelPattern = '**/ocr/lang/pus.traineddata.gz';
+  const modelGate = Promise.withResolvers();
+  await page.route(modelPattern, async route => {
+    await modelGate.promise;
+    await route.continue();
+  }, {times: 1});
+  const modelStarted = page.waitForRequest(modelPattern, {timeout: 15000});
+  try {
+    await setFile('ps-old.png', 'image/png', Buffer.from(psImg));
+    await submit();
+    await modelStarted;
+    await setFile('ps-replacement.png', 'image/png', Buffer.from(await render([], true)));
+  } finally {
+    modelGate.resolve();
+  }
+  await expect(page.locator('#documents')).not.toHaveAttribute('aria-busy', 'true', {timeout: 35000});
+  check('06-stale-ocr', !(await preview.isVisible()) && writes === writesBeforeRace, 'old OCR never opens Preview or writes after replacing the file');
   await setFile('ps.png', 'image/png', Buffer.from(psImg));
   await submit();
   await expectPreview('06-ps-ocr');
   const psText = await previewText();
-  const psManual = !psText.trim();
-  if(psManual){
-    // Tesseract's Pashto pack may return no characters for synthetic font glyphs.
-    // Confirm that the app offers truthful manual entry instead of hallucination.
-    check('06-ps-empty-fallback', /manual transcription|رونویسی دستی|لاسي لیکنه/.test((await status.textContent()) || ''), 'empty OCR allows explicit manual entry');
-    await preview.locator('textarea').fill('تحصیلي کچه: لېسانس');
-    check('06-ps-manual', (await previewText()).includes('لېسانس'), 'user typed Pashto transcription');
-  }else{
-    check('06-ps-ocr', psText.includes('لېسانس'), JSON.stringify(psText.slice(0, 60)));
-  }
+  check('06-ps-ocr', /(لېسانس|لبسانس)/.test(psText), JSON.stringify(psText.slice(0, 60)));
+  check('06-ps-rtl', await preview.locator('textarea').evaluate(el => getComputedStyle(el).direction === 'rtl'), 'dir=auto follows Pashto text');
+  await preview.locator('button').nth(1).click();
+
+  // Blank scans must still offer explicit manual review without saving anything.
+  const writesBeforeBlank = writes;
+  const blank = await render([], true);
+  await setFile('ps-blank.png', 'image/png', Buffer.from(blank));
+  await submit();
+  await expectPreview('06-ps-empty');
+  check('06-ps-empty-fallback', !(await previewText()).trim() && /manual transcription|رونویسی دستی|لاسي لیکنه/.test((await status.textContent()) || ''), 'empty OCR allows explicit manual entry');
+  await preview.locator('textarea').fill('تحصیلي کچه: لېسانس');
+  check('06-ps-manual', (await previewText()).includes('لېسانس') && writes === writesBeforeBlank, 'manual Pashto entry is not automatically saved');
   await preview.locator('button').nth(1).click();
   await ocrSelect.selectOption('eng');
 
@@ -283,16 +320,18 @@ try {
   check('18-conflict-409', r1.id === r2.id && got409 && documents.list('ocr-direct').length === 1, 'same-key dedupe + 409');
 
   // 20. reload persistence
+  await expect(page).toHaveURL(/#documents-mount$/);
   await page.reload();
-  await page.locator('#workspace-overview a[href="#profile-mount"]').click();
-  await page.locator('#documents > fieldset > button').first().click();
+  await expect(page.locator('html[data-view="tools"]')).toBeAttached();
+  await expect(page.locator('#documents > form')).toBeVisible();
+  await page.locator('#documents [data-action="refresh-library"]').click();
   // Refresh is asynchronous: wait until the authenticated API has populated
   // the selector rather than checking an empty list in the same task tick.
   await expect.poll(async()=>page.locator('#documents > fieldset select option:not([value=""])').count(),{timeout:20000}).toBeGreaterThanOrEqual(3);
   const options = await page.locator('#documents > fieldset select option').allTextContents();
   check('20-library-lists', options.length >= 3, `${options.length} records`);
   await page.locator('#documents > fieldset select').selectOption({index: options.length - 1});
-  await page.locator('#documents > fieldset > button').nth(1).click();
+  await page.locator('#documents [data-action="open-document"]').click();
   await expect(page.locator('.document-source')).toContainText('SYNTHETIC RETRY ONLY', {timeout: 20000});
   check('20-reload', true, 'record persists');
 
@@ -314,7 +353,7 @@ try {
       if (url.pathname.startsWith('/ocr/')) ocrAssetRequests.push(url.pathname);
       else if (url.origin !== origin && url.origin !== apiBase) thirdParty.push(request.url());
     });
-    await page2.route('**/src/auth.js', route => route.fulfill({contentType: 'text/javascript', body: `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "${user2}";}`}));
+    await page2.route('**/src/auth.js', route => route.fulfill({contentType: 'text/javascript', body: `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "${user2}";}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}`}));
     await page2.route('**/api/**', async route => {
       const request = route.request();
       const path = new URL(request.url()).pathname;
@@ -323,7 +362,7 @@ try {
     });
     await page2.route(/cdn\.jsdelivr\.net|unpkg\.com/, route => route.abort('internetdisconnected'));
     await page2.goto(origin);
-    await page2.locator('#workspace-overview a[href="#profile-mount"]').click();
+    await page2.locator('.bx-hero a[href="#documents-mount"]').click();
     const form2 = page2.locator('#documents > form');
     await form2.locator('input[type=checkbox]').check();
     const probe = await page2.evaluate(async () => {
