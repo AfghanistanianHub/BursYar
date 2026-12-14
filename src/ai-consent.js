@@ -30,9 +30,10 @@ export function mountAiConsent(before,language,{fetchImpl=(...args)=>fetch(...ar
  before?.before?.(section);
  let offer=null,busy=false,alive=true;
  const request=async(method,payload)=>{
-  // Only a missing account counts as signed out; a token that fails to
-  // refresh for a signed-in account is shown as a load error instead.
-  const token=await getToken().catch(error=>{throw (error?.code==='signInRequired'||error?.message==='Sign in required')?Object.assign(Error('Sign in required'),{signedOut:true}):error;});
+  // Only a missing account (or a build without sign-in) counts as signed
+  // out; a token that fails to refresh for a signed-in account is shown as a
+  // load error instead.
+  const token=await getToken().catch(error=>{throw (error?.code==='signInRequired'||error?.message==='Sign in required'||error?.message==='Firebase sign-in is not configured')?Object.assign(Error('Sign in required'),{signedOut:true}):error;});
   const response=await fetchImpl('/api/ai-consent',{method,credentials:apiCredentials(),headers:{authorization:`Bearer ${token}`,...(payload?{'content-type':'application/json'}:{})},...(payload?{body:JSON.stringify(payload)}:{}),signal:AbortSignal.timeout(20000)});
   const data=await response.json().catch(()=>null);
   if(!response.ok)throw Object.assign(Error('AI consent request failed'),{status:response.status,code:data?.code});

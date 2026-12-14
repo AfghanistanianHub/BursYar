@@ -91,4 +91,7 @@ test('a signed-in account outside the pilot sees why AI reading is missing', asy
  await tokenFailed.ready;await flush();
  assert.equal(tokenFailed.section.hidden,false);
  assert.match(text(tokenFailed.section),/Could not check AI reading/);
+ const noAuth=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async()=>{throw Error('Firebase sign-in is not configured');},getToken:async()=>{throw Error('Firebase sign-in is not configured');},fetchImpl:async()=>{throw Error('unexpected');}});
+ await noAuth.ready;await flush();
+ assert.equal(noAuth.section.hidden,true);
 });
