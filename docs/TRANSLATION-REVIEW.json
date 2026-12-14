@@ -1054,6 +1054,134 @@
       "fa": "درخواست‌ها برای دور ۲۰۲۷/۲۸ در اگست ۲۰۲۶ باز شد و در اکتوبر ۲۰۲۶، ساعت ۱۱:۰۰ به وقت UTC، بسته شد؛ روز دقیق در صفحهٔ هر کشور آمده است.",
       "ps": "د ۲۰۲۷/۲۸ دور غوښتنلیکونه د ۲۰۲۶ کال په اګست کې پرانیستل شول او د ۲۰۲۶ کال په اکتوبر کې، د UTC په وخت ۱۱:۰۰، بند شول؛ دقیقه ورځ د هر هېواد په پاڼه کې ده.",
       "status": "PENDING"
+    },
+    {
+      "source": "src/academic-evidence-form.js",
+      "key": "overall",
+      "en": "Overall",
+      "fa": "نمرهٔ کل",
+      "ps": "ټولیزې نمرې",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/analysis-workspace-copy.js",
+      "key": "reasons.missing_exclusion_evidence",
+      "en": "No reviewed statement about continuing enrolment — unknown, so there is not enough evidence to decide.",
+      "fa": "اظهار بررسی‌شده‌ای دربارهٔ ادامهٔ تحصیل نیست — نامشخص است و شواهد کافی برای تصمیم وجود ندارد.",
+      "ps": "د زده کړو د دوام په اړه هېڅ کتل شوی بیان نشته — نامعلوم دی او د پرېکړې لپاره کافي شواهد نشته.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "navLabel",
+      "en": "Dashboard navigation",
+      "fa": "ناوبری پیشخوان",
+      "ps": "د کاري پاڼې لارښود",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "notStarted",
+      "en": "Not started",
+      "fa": "شروع‌نشده",
+      "ps": "پیل شوی نه دی",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "deadline",
+      "en": "Next deadline",
+      "fa": "مهلت بعدی",
+      "ps": "بل مهلت",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "noDeadline",
+      "en": "None upcoming",
+      "fa": "مهلت پیشرو ثبت نشده",
+      "ps": "راتلونکی مهلت نه دی ثبت شوی",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "verifications",
+      "en": "Verification requests",
+      "fa": "درخواست‌های تأیید",
+      "ps": "د تایید غوښتنې",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "mobileVerifications",
+      "en": "Requests",
+      "fa": "درخواست‌ها",
+      "ps": "غوښتنې",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/eligibility-demo.js",
+      "key": "overall",
+      "en": "IELTS overall",
+      "fa": "نمرهٔ کل آیلتس",
+      "ps": "د IELTS عمومي نمره",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/eligibility-demo.js",
+      "key": "eligibilityOrigins.gpa",
+      "en": "GPA",
+      "fa": "معدل",
+      "ps": "معدل",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/eligibility-demo.js",
+      "key": "eligibilityOrigins.continuity",
+      "en": "Enrolment status",
+      "fa": "وضعیت ثبت‌نام",
+      "ps": "د نوملیکنې حالت",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/i18n.js",
+      "key": "description",
+      "en": "Understand scholarship requirements in English, Farsi and Pashto. Built for clarity, accessibility and slower connections.",
+      "fa": "شرایط بورسیه‌ها را به انگلیسی، فارسی و پشتو بهتر درک کنید؛ با طراحی ساده، دسترس‌پذیر و مناسب اینترنت ضعیف.",
+      "ps": "د بورسونو شرایط په انګلیسي، فارسي او پښتو ژبو درک کړئ؛ روښانه، لاسرسي وړ او د کمزوري انټرنېټ لپاره مناسب ډیزاین.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/source-preview.js",
+      "key": "auth",
+      "en": "Sign in with an approved account before fetching.",
+      "fa": "پیش از دریافت، با حساب مجاز وارد شوید.",
+      "ps": "تر ترلاسه کولو مخکې له مجاز حساب سره ننوځئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/verifications.js",
+      "key": "title",
+      "en": "Verification requests",
+      "fa": "درخواست‌های تأیید مدرک",
+      "ps": "د سند د تایید غوښتنې",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/verifications.js",
+      "key": "legendTitle",
+      "en": "What the statuses mean",
+      "fa": "معنای وضعیت‌ها",
+      "ps": "د حالتونو مانا",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/verifications.js",
+      "key": "autoNote",
+      "en": "This release has no authorized direct connection to issuer systems, so every request stays pending until the issuer answers.",
+      "fa": "در این نسخه هیچ اتصال مجاز مستقیمی به سامانه‌های صادرکننده وجود ندارد؛ بنابراین هر درخواست تا پاسخ صادرکننده در حالت انتظار می‌ماند.",
+      "ps": "په دې نسخه کې د صادرونکو سامانه‌و ته هېڅ مجاز مستقیم اړیکه نشته؛ نو هره غوښتنه تر ځواب پورې په تمه پاتې کېږي.",
+      "status": "PENDING"
     }
   ],
   "checks": [
