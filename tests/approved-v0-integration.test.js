@@ -30,7 +30,10 @@ test('approved homepage scenes are ordered, localized, and route into live tools
   assert.equal(copy.journey.points.length,3);
  }
  assert.match(shell,/taskRouteHref\('check'\)/);
- assert.match(shell,/taskRouteHref\('prepare'\)/);
+ // The preparation route is reached from the evidence story branch; the footer
+ // Sign in opens the account dialog on #dashboard instead of the profile form.
+ assert.match(shell,/route\(v0\.uncertainty\.paths\.evidence\[3\]\)/);
+ assert.match(shell,/<a href="#dashboard">\$\{esc\(copy\.footer\.signIn\)\}<\/a>/);
 });
 
 test('story controls expose a real keyboard-accessible state and reduced motion', () => {

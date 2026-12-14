@@ -189,7 +189,7 @@ test('the tools view replaces the homepage only while a tool is open',()=>{
 
 test('ordinary deep links scroll after opening their disclosure',()=>{
  assert.match(main,/const opened=holders\.some\(details=>details&&!details\.open\)/);
- assert.match(main,/if\(opened\|\|id==='eligibility-mount'\)/);
+ assert.match(main,/if\(opened\|\|inResources\|\|id==='eligibility-mount'\)/);
  assert.match(main,/if\(location\.hash!=='#'\+id\|\|!target\.isConnected\)return/);
  assert.match(main,/destination\.scrollIntoView\(\{behavior:'instant',block:'start'\}\)/);
 });

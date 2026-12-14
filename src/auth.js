@@ -1,4 +1,5 @@
 import {apiCredentials} from './api-credentials.js';
+import {persistenceFor} from './auth-persistence.js';
 let session;
 const KEEP_KEY='bursyar:keep-signed-in';
 // A build without Firebase configuration is a supported state: deterministic and
@@ -14,7 +15,6 @@ export function setKeepSignedIn(keep){try{keep?localStorage.setItem(KEEP_KEY,'tr
 // Popups are blocked in iOS Safari and inside Telegram/Instagram/Facebook
 // webviews; those environments must fall back to a full-page redirect.
 const redirectErrors=new Set(['auth/popup-blocked','auth/operation-not-supported-in-this-environment']);
-export function persistenceFor(sdk){return keepSignedIn()?sdk.browserLocalPersistence:sdk.browserSessionPersistence;}
 async function getSession(){
  if(!session)session=(async()=>{
   const apiKey=import.meta.env.VITE_FIREBASE_API_KEY,projectId=import.meta.env.VITE_FIREBASE_PROJECT_ID,authDomain=import.meta.env.VITE_FIREBASE_AUTH_DOMAIN;
@@ -28,7 +28,7 @@ async function getSession(){
    sdk.connectAuthEmulator(auth,import.meta.env.VITE_FIREBASE_AUTH_EMULATOR,{disableWarnings:true});
   // Firebase exports browserLocalPersistence; there is no localPersistence
   // export, and passing undefined rejected every load after opting in.
-  await sdk.setPersistence(auth,persistenceFor(sdk));
+  await sdk.setPersistence(auth,persistenceFor(sdk,keepSignedIn()));
   // Consume the result of a redirect sign-in before anything reads the state.
   // A normal page load has no pending result, which is not an error.
   try{await sdk.getRedirectResult(auth);}catch{/* cancelled or expired redirect */} 
@@ -41,7 +41,7 @@ export async function signIn(){
  const {auth,sdk}=await getSession();
  // The keep-signed-in box can change after the session was created; apply
  // the current choice to the sign-in that follows it.
- await sdk.setPersistence(auth,persistenceFor(sdk));
+ await sdk.setPersistence(auth,persistenceFor(sdk,keepSignedIn()));
  const provider=new sdk.GoogleAuthProvider();
  provider.setCustomParameters({prompt:'select_account'});
  try{await sdk.signInWithPopup(auth,provider);return 'popup';}
