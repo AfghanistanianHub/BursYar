@@ -129,7 +129,8 @@ html[dir=rtl] .site .ui-language select{padding-inline:32px 30px; background-pos
  .site .ui-drawer{display:block; position:static}
  .ui-header-row{position:relative}
  .ui-header .ui-language{display:none}
- .ui-header .account-label{display:none}
+ /* Visually hidden, not display:none: the icon-only button keeps its name. */
+ .ui-header .account-label{position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
  .site .ui-header .account>summary{inline-size:40px; padding:0}
 }
 .ui-segmented{display:inline-flex; padding:3px; gap:2px; background:var(--paper-2); border:1px solid var(--line); border-radius:999px}
@@ -549,3 +550,9 @@ html[dir=rtl] .site [lang=en][dir=ltr]:is(h1,h2,h3,p){text-align:right}
 /* The demo rows were dimmed until "read"; dimmed text fails contrast, so the
    staged reveal keeps full opacity on the demo page. */
 .site #getting-started .bx-read-reveal{opacity:1}
+
+/* English catalogue text inside a Dari or Pashto page keeps the English faces:
+   Inter for running text, Fraunces for an English title. The Arabic-script UI
+   faces carry only basic Latin and set it noticeably worse. */
+html:is([lang=fa],[lang=ps]) .site [lang=en]{font-family:var(--font-en)}
+html:is([lang=fa],[lang=ps]) .site :is(h1,h2,h3,.ui-scholarship-title)[lang=en]{font-family:var(--font-display); font-weight:500; letter-spacing:-.015em; line-height:1.2}
