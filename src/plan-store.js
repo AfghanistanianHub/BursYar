@@ -330,7 +330,8 @@ export function applyServerRows(storage, accountId, rows) {
  // When the account and the device together hold more than fit, plans with
  // unsent work are kept first; only already-synced copies are left to the
  // account, where they remain and can be pulled again.
- const keep = new Set([...sorted.filter(entry => pendingIds.has(entry.record.scholarshipId)), ...sorted].slice(0, MAX_PLANS));
+ const pendingFirst = [...sorted.filter(entry => pendingIds.has(entry.record.scholarshipId)), ...sorted.filter(entry => !pendingIds.has(entry.record.scholarshipId))];
+ const keep = new Set(pendingFirst.slice(0, MAX_PLANS));
  const next = sorted.filter(entry => keep.has(entry));
  return {ok: write(storage, accountId, next), entries: next, overflow: sorted.length - next.length};
 }

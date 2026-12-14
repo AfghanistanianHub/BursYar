@@ -606,3 +606,18 @@ test("a version-0 deletion never removes another device's plan for the same scho
  assert.equal(row.version, 1);
  assert.equal(loadOutbox(deviceA, 'alice').length, 0);
 });
+
+test('a pull that fits keeps every plan even when some have unsent edits', () => {
+ const device = memory();
+ const rows = Array.from({length: MAX_PLANS}, (_, i) => {
+  const record = createPlanRecord(planFor(`award-${i}`, `2026-11-${String(10 + i).padStart(2, '0')}T00:00:00.000Z`), {now: stamp});
+  return {id: `award-${i}`, version: 1, updatedAt: '2026-11-30T10:00:00.000Z', deleted: false, record};
+ });
+ applyServerRows(device, 'alice', rows);
+ const newest = `award-${MAX_PLANS - 1}`;
+ const step = loadPlans(device, 'alice').entries.find(entry => entry.record.scholarshipId === newest).record.plan.steps[0].id;
+ setPlanStep(device, 'alice', newest, step, true);
+ const result = applyServerRows(device, 'alice', rows);
+ assert.equal(result.entries.length, MAX_PLANS);
+ assert.equal(result.overflow, 0);
+});
