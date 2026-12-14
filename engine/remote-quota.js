@@ -3,7 +3,7 @@ import {resolve} from 'node:path';
 import {QuotaStore,QuotaExceeded} from './quota.js';
 import {createPrivateSupabaseRpc} from './private-supabase-rpc.js';
 const unavailable=()=>Error('Quota storage unavailable');
-const providers=new Set(['meta','gemini','self_hosted']);
+const providers=new Set(['meta','gemini','self_hosted','groq']);
 export class RemoteQuotaStore {
  constructor({provider,limits,...config}){
   if(!providers.has(provider)||!limits||['userMinute','userDay','globalDay','lifetimeUnits'].some(k=>!Number.isSafeInteger(limits[k])||limits[k]<1))throw Error('Invalid quota configuration');

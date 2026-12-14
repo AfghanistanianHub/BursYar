@@ -3,7 +3,7 @@ CREATE SCHEMA bursyar_quota;
 REVOKE ALL ON SCHEMA bursyar_quota FROM PUBLIC,anon,authenticated;
 GRANT USAGE ON SCHEMA bursyar_quota TO service_role;
 CREATE TABLE bursyar_quota.budgets(
- provider text PRIMARY KEY CHECK(provider IN ('meta','gemini','self_hosted')),
+ provider text PRIMARY KEY CHECK(provider IN ('meta','gemini','self_hosted','groq')),
  limits jsonb NOT NULL,
  lifetime_used bigint NOT NULL DEFAULT 0 CHECK(lifetime_used BETWEEN 0 AND 9007199254740991)
 );
@@ -25,7 +25,7 @@ CREATE FUNCTION public.bursyar_quota_initialize(p_provider text,p_limits jsonb)
 RETURNS boolean LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
 DECLARE k text; registered jsonb;
 BEGIN
- IF p_provider IS NULL OR p_provider NOT IN ('meta','gemini','self_hosted') OR p_limits IS NULL OR jsonb_typeof(p_limits)!='object' THEN RAISE EXCEPTION 'Invalid quota configuration'; END IF;
+ IF p_provider IS NULL OR p_provider NOT IN ('meta','gemini','self_hosted','groq') OR p_limits IS NULL OR jsonb_typeof(p_limits)!='object' THEN RAISE EXCEPTION 'Invalid quota configuration'; END IF;
  FOREACH k IN ARRAY ARRAY['userMinute','userDay','globalDay','lifetimeUnits'] LOOP
   IF NOT p_limits ? k OR jsonb_typeof(p_limits->k)!='number' OR (p_limits->>k)::numeric < 1 OR (p_limits->>k)::numeric > 9007199254740991 OR trunc((p_limits->>k)::numeric)!=(p_limits->>k)::numeric THEN RAISE EXCEPTION 'Invalid quota limits'; END IF;
  END LOOP;

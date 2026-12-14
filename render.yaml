@@ -34,6 +34,9 @@ services:
         value: afghanistanian-scholarships
       - key: FIREBASE_WEB_API_KEY
         sync: false
+      # Optional: Groq provider key, only with a reviewed "groq" provider entry.
+      - key: GROQ_API_KEY
+        sync: false
       # Durable storage for documents, profiles and quota reservations.
       - key: BURSYAR_QUOTA_STORAGE
         value: supabase
