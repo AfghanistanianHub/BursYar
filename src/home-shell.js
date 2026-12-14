@@ -2,7 +2,7 @@ import {logoMark} from './logo-mark.js';
 import {heroInstrument} from './hero-instrument.js';
 import {homeCopy} from './home-copy.js';
 import {approvedStoryCopy} from './approved-story-copy.js';
-import {researchScholarships, researchLabel, researchSourceUrl} from './research-catalog.js';
+import {researchScholarships, researchLabel, researchSourceUrl, researchFreshness, researchDeadlineState, researchDeadlineOn} from './research-catalog.js';
 import {taskRouteHref} from './task-routes.js';
 import {localizedCountry, localizedLevel} from './catalog.js';
 
@@ -151,6 +151,19 @@ function closingSection({language}) {
  return `<section class="v0-closing-section" id="start-assessment" aria-labelledby="v0-closing-heading"><div class="v0-closing-inner"><span aria-hidden="true">✳</span><p class="v0-section-kicker">${esc(copy.closing.eyebrow)}</p><h2 id="v0-closing-heading">${esc(copy.closing.title)}<br><em>${esc(copy.closing.accent)}</em></h2><p>${esc(copy.closing.lead)}</p><a class="primary-link" href="${taskRouteHref('check')}" data-task-route="check">${esc(copy.closing.action)} <span aria-hidden="true">↗</span></a></div></section>`;
 }
 
+// The homepage leads with rows a student can still act on: a source checked
+// inside its recheck window and a deadline that has not passed, soonest deadline
+// first. Stale or past rows only fill places that are left, so a closed round
+// (or one whose details nobody has re-read) is never the first place to begin.
+export function featuredResearchScholarships(rows = researchScholarships, now = new Date(), count = 3) {
+ const rank = (row) => (researchDeadlineState(row, now) === 'past' ? 2 : 0) + (researchFreshness(row, now) === 'fresh' ? 0 : 1);
+ return rows
+  .map((row, index) => ({row, index, rank: rank(row), deadline: researchDeadlineOn(row) ?? '9999-12-31'}))
+  .sort((a, b) => a.rank - b.rank || a.deadline.localeCompare(b.deadline) || a.index - b.index)
+  .slice(0, count)
+  .map(({row}) => row);
+}
+
 // The single discovery section: three catalogue leads across the page and one
 // link to the full explorer, which lives in the tools view (#/find).
 function opportunitySection({copy, state}) {
@@ -163,7 +176,7 @@ function opportunitySection({copy, state}) {
   <a class="editorial-browse-all" href="${taskRouteHref('find')}" data-task-route="find">${esc(copy.opportunities.browse)} ${arrow}</a>
  </div>
  <div class="editorial-opportunities">
- ${researchScholarships.slice(0, 3).map((row, i) => {
+ ${featuredResearchScholarships().map((row, i) => {
   const source = researchSourceUrl(row.sourceUrl);
   return `<article class="editorial-opportunity">
     <span class="editorial-opportunity-num">${String(i + 1).padStart(2, '0')}</span>

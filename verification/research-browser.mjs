@@ -1,6 +1,7 @@
 // Offline UI fixtures: no identity, personal data, source retrieval or inference.
 import {researchNotes} from '../src/research-notes.js';
 import {researchScholarships,researchFreshness} from '../src/research-catalog.js';
+import {currentCheckedPrograms} from '../src/verified-programs.js';
 import {chromium,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {createServer} from 'vite';
@@ -22,11 +23,15 @@ try {
   await page.goto(url+'/#top');
   await page.locator('.bx-hero a[href="#research-explorer-mount"]').click();
   await expect(page.locator('.resources')).toHaveAttribute('open','');
-  await expect(page.locator('.verified-programs article')).toHaveCount(1);
-  await expect(page.locator('.verified-programs')).toContainText('ETH Zurich');
-  await page.locator('[data-verified-prepare]').click();
-  await expect(page.locator('#source-url')).toHaveValue('https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html');
-  await expect(page.locator('#source-approved')).not.toBeChecked();
+  // The "recently checked" block lists a program only while its check is recent
+  // and its published window can still be acted on; otherwise it is absent.
+  if(currentCheckedPrograms().length){
+   await expect(page.locator('.verified-programs article')).toHaveCount(1);
+   await expect(page.locator('.verified-programs')).toContainText('ETH Zurich');
+   await page.locator('[data-verified-prepare]').click();
+   await expect(page.locator('#source-url')).toHaveValue('https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html');
+   await expect(page.locator('#source-approved')).not.toBeChecked();
+  } else await expect(page.locator('.verified-programs')).toHaveCount(0);
   expect(paidRequests).toBe(0);
   await expect(page.locator('#research-explorer > .listing article')).toHaveCount(13);
   await page.locator('#research-country').selectOption('Canada');
