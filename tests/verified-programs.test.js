@@ -23,3 +23,11 @@ test('invalid dates, credential URLs and missing provenance fail closed',()=>{
   assert.equal(programWindow({...row(),...patch},new Date('2026-11-06T12:00:00Z')),'recheck');
  }
 });
+
+test('the recently checked block lists a program only while its window can still be acted on',async()=>{
+ const {currentCheckedPrograms}=await import('../src/verified-programs.js');
+ const p=row();
+ assert.deepEqual(currentCheckedPrograms([p],new Date('2026-11-06T12:00:00Z')).map(x=>x.id),['eth-esop-2027']);
+ assert.deepEqual(currentCheckedPrograms([p],new Date('2026-11-30T12:00:00Z')),[]);
+ assert.deepEqual(currentCheckedPrograms([{...p,checkedAt:'2026-11-25T12:00:00Z'}],new Date('2026-12-01T12:00:00Z')),[]);
+});

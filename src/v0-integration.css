@@ -124,6 +124,10 @@
 .v0-status-pill.unclear { color:#806012; }
 
 html[dir=rtl] .v0-story-visual { direction:ltr; }
+/* The approved card was drawn right-to-left. Keep that in Dari and Pashto, but lay
+   it out left-to-right in English so labels, pills and counts are not mirrored. */
+html:not([dir=rtl]) .v0-float,
+html:not([dir=rtl]) .v0-card { direction:ltr; }
 html[dir=rtl] .v0-float-a,
 html[dir=rtl] .v0-float-b { right:0; }
 
