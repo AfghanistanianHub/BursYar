@@ -366,12 +366,6 @@ export async function mountVerifications(root, language = 'en') {
   });
   submit.disabled = mutationUncertain || !providers.length || !documentSelect.value || !providerSelect.value;
  }
- // Do not offer to record a request that cannot be sent: providers and a
- // reviewed document must both be available.
- function syncSubmit() {
-  submit.disabled = inFlight || mutationUncertain || !documents.length || !providers.length || !documentSelect.value || !providerSelect.value;
- }
- const errorText = error => error.code === 'signInRequired' ? t.signIn : (t[error.code] ?? t.error);
  async function busy(action) {
   if (inFlight) return;
   inFlight = true;
