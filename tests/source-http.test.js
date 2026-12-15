@@ -18,6 +18,7 @@ test('authenticated source preview never spends; explicit approval and intact re
   assert.equal((await post('/api/analyze',body)).status,400);
   assert.equal((await post('/api/analyze',{...body,sourceApproved:true,text:text+' edited'})).status,400);assert.equal(calls,0);assert.equal(reserved,0);
   const a=await post('/api/analyze',{...body,sourceApproved:true});assert.equal(a.status,200);const output=await a.json();assert.equal(output.retrieval.digest,output.sourceDigest);assert.equal(output.retrieval.rawDigest.length,64);assert.equal(output.sourceAudits.length,1);assert.equal(output.sourceAudits[0].metadataConsistent,true);assert.equal(output.sourceAudits[0].sourceAuthenticity,'unverified');assert.equal(output.sourceAudits[0].institutionalAcceptance,'unknown');assert.equal(calls,1);assert.equal(reserved,1);
-  assert.equal(records[0].event,'analysis_validated');
+  // Each refused request logs its gate (PR #150); only the approved request validates.
+  assert.deepEqual(records.map(r=>[r.event,r.stage,r.reason??null]),[['analysis_refused','request','source_not_approved'],['analysis_refused','request','source_receipt_invalid'],['analysis_validated','evidence',null]]);
  }finally{await new Promise(r=>server.close(r));}
 });
