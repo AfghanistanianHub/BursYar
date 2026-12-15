@@ -7,6 +7,27 @@ import {metaTimeout} from './provider-config.js';
 // operator to record that no-training/no-retention review explicitly.
 export const GROQ_ENDPOINT='https://api.groq.com/openai/v1/chat/completions';
 export const GROQ_MODELS=Object.freeze(['openai/gpt-oss-120b','openai/gpt-oss-20b']);
+// A refused provider call keeps its HTTP status and the provider's own short
+// error code (for example "invalid_api_key" or "model_not_found"), so the log
+// says why it failed. Never the message, headers, body text or credentials.
+const PROVIDER_ERROR_TOKEN=/^[a-z][a-z0-9_.-]{0,47}$/;
+export async function providerHttpFailure(response){
+ const s=response.status;
+ const code=s===401?'provider_auth':s===402?'provider_billing':s===403?'provider_access':s===404?'provider_model_or_endpoint':s===413?'provider_request_too_large':s===429?'provider_rate_limit':s===504?'provider_timeout':s>=500?'provider_service':'provider_request';
+ const failure=new MetaFailure(code,s===429||s===402||s===503?503:s===504?504:502,s);
+ try{
+  if(/application\/json/i.test(response.headers.get('content-type')??'')){
+   const text=await response.text();
+   if(text.length<=16*1024){
+    const error=JSON.parse(text)?.error;
+    const pick=value=>typeof value==='string'&&PROVIDER_ERROR_TOKEN.test(value)?value:undefined;
+    const detail={type:pick(error?.type),code:pick(error?.code)};
+    if(detail.type||detail.code)failure.providerError=Object.freeze(Object.fromEntries(Object.entries(detail).filter(([,v])=>v)));
+   }
+  }else response.body?.cancel?.().catch(()=>{});
+ }catch{/* The status alone still explains the failure. */}
+ return failure;
+}
 // No fallback, retries, or credential discovery. Configuration is server-owned.
 export function createProvider({provider,enabled=false,key,model,endpoint,timeoutMs=60000,fetchImpl=fetch}) {
  if(!['meta','gemini','self_hosted','experiential','groq'].includes(provider))throw Error('Unsupported provider');
@@ -53,7 +74,8 @@ export function createProvider({provider,enabled=false,key,model,endpoint,timeou
   try{
    if(signal.aborted)await aborted;
    const response=await Promise.race([fetchImpl(provider==='gemini'?`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`:provider==='groq'?GROQ_ENDPOINT:endpoint,{method:'POST',redirect:'error',headers:{'content-type':'application/json',...(provider==='gemini'?{'x-goog-api-key':key}:key?{authorization:`Bearer ${key}`}:{})},body:JSON.stringify(build(messages)),signal}),aborted]);
-   if(!response.ok||!/application\/json/i.test(response.headers.get('content-type')??'')||!response.body)throw new MetaFailure('provider_service',response.status===429?503:502);
+   if(!response.ok)throw await providerHttpFailure(response);
+   if(!/application\/json/i.test(response.headers.get('content-type')??'')||!response.body)throw new MetaFailure('provider_service',502,response.status);
    reader=response.body.getReader();let size=0;const chunks=[];
    while(true){const {done,value}=await Promise.race([reader.read(),aborted]);if(done)break;size+=value.length;if(size>128*1024)throw new MetaFailure('provider_response_size');chunks.push(value);}
    const json=JSON.parse(Buffer.concat(chunks).toString('utf8'));let raw;

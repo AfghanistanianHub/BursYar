@@ -61,3 +61,30 @@ test('Groq gets its own durable quota budget',async()=>{
  await store.initialize();
  assert.deepEqual(body,{p_provider:'groq',p_limits:limits});
 });
+
+test('a refused Groq call keeps its HTTP status and short error code, never the message',async()=>{
+ const msg=[{role:'user',content:'x'}];
+ const make=response=>createProvider({provider:'groq',enabled:true,key:'TEST',model:'openai/gpt-oss-120b',timeoutMs:200,fetchImpl:async()=>response()});
+ const groqError=(status,error)=>()=>new Response(JSON.stringify({error:{message:'SECRET detail with the key gsk_PRIVATE',...error}}),{status,headers:{'content-type':'application/json'}});
+ const cases=[
+  [401,{type:'invalid_request_error',code:'invalid_api_key'},'provider_auth',502],
+  [400,{type:'invalid_request_error',code:'json_validate_failed'},'provider_request',502],
+  [404,{type:'invalid_request_error',code:'model_not_found'},'provider_model_or_endpoint',502],
+  [413,{type:'tokens',code:'rate_limit_exceeded'},'provider_request_too_large',502],
+  [429,{type:'tokens',code:'rate_limit_exceeded'},'provider_rate_limit',503],
+  [500,{type:'internal_server_error'},'provider_service',502],
+ ];
+ for(const [status,error,code,http] of cases){
+  await assert.rejects(make(groqError(status,error)).infer(msg),e=>{
+   assert.equal(e.code,code);assert.equal(e.status,http);assert.equal(e.providerStatus,status);
+   assert.deepEqual({...e.providerError},Object.fromEntries(Object.entries(error)));
+   assert.ok(!JSON.stringify({...e,providerError:e.providerError}).includes('SECRET'));
+   return true;
+  });
+ }
+ // Anything that is not a short code token is dropped; the status remains.
+ await assert.rejects(make(groqError(400,{type:'Bad Request: PRIVATE text',code:{nested:true}})).infer(msg),e=>e.providerStatus===400&&e.providerError===undefined);
+ await assert.rejects(make(()=>new Response('<html>PRIVATE</html>',{status:403,headers:{'content-type':'text/html'}})).infer(msg),e=>e.code==='provider_access'&&e.providerStatus===403&&e.providerError===undefined);
+ // A 200 that is not JSON keeps its status too.
+ await assert.rejects(make(()=>new Response('ok',{status:200,headers:{'content-type':'text/plain'}})).infer(msg),e=>e.code==='provider_service'&&e.providerStatus===200);
+});
