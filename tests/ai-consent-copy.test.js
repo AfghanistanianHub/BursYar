@@ -83,17 +83,17 @@ test('a signed-in account outside the pilot sees why AI reading is missing', asy
  await refused.ready;await flush();
  assert.equal(refused.section.hidden,false);
  assert.match(text(refused.section),new RegExp(aiConsentCopy.fa.notEnrolled));
- const broken=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>'token',fetchImpl:async()=>json(503,{error:'AI consent unavailable'})});
+ const broken=mountAiConsent({before(){}},'en',{doc:fakeDocument(),wakeMs:0,onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>'token',fetchImpl:async()=>json(503,{error:'AI consent unavailable'})});
  await broken.ready;await flush();
  assert.equal(broken.section.hidden,false);
  assert.match(text(broken.section),/Could not check AI reading/);
  // A host that answers /api with its own page (not the BursYar server) is shown as an error.
- const wrongHost=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>'token',fetchImpl:async()=>({ok:true,status:200,json:async()=>{throw SyntaxError('html');}})});
+ const wrongHost=mountAiConsent({before(){}},'en',{doc:fakeDocument(),wakeMs:0,onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>'token',fetchImpl:async()=>({ok:true,status:200,json:async()=>{throw SyntaxError('html');}})});
  await wrongHost.ready;await flush();
  assert.equal(wrongHost.section.hidden,false);
  assert.match(text(wrongHost.section),/Could not check AI reading/);
  // Signed out and the server unreachable (for example Vercel's login wall): say so, never an empty gap.
- const signedOut=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>{throw Error('Sign in required');},fetchImpl:async()=>{throw Error('unexpected');}});
+ const signedOut=mountAiConsent({before(){}},'en',{doc:fakeDocument(),wakeMs:0,onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>{throw Error('Sign in required');},fetchImpl:async()=>{throw Error('unexpected');}});
  await signedOut.ready;await flush();
  assert.equal(signedOut.section.hidden,false);
  assert.match(text(signedOut.section),/Could not check AI reading/);
@@ -120,4 +120,50 @@ test('a signed-in account outside the pilot sees why AI reading is missing', asy
  const notOffered=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async callback=>{callback(null);return ()=>{};},getToken:async()=>{throw Error('unexpected');},fetchImpl:async()=>json(200,{available:false,signedIn:false})});
  await notOffered.ready;await flush();
  assert.equal(notOffered.section.hidden,true);
+});
+
+test('the panel waits for a sleeping server to wake instead of giving up', async () => {
+ const {mountAiConsent,aiConsentCopy}=await import('../src/ai-consent.js');
+ // The host shows its own loading page twice, then the server answers.
+ let clock=0,calls=0;const waits=[];
+ const loadingPage={ok:true,status:200,json:async()=>{throw SyntaxError('html');}};
+ const waking=mountAiConsent({before(){}},'en',{doc:fakeDocument(),now:()=>clock,sleep:async ms=>{waits.push(ms);clock+=ms;},onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>'token',fetchImpl:async()=>++calls<3?loadingPage:json(200,offer)});
+ await waking.ready;await flush();
+ assert.equal(calls,3);
+ assert.deepEqual(waits,[5000,5000]);
+ assert.equal(waking.section.hidden,false);
+ assert.match(text(waking.section),new RegExp(aiConsentCopy.en.give));
+ // Signed out: the public check waits the same way.
+ let signedOutCalls=0;
+ const invite=mountAiConsent({before(){}},'en',{doc:fakeDocument(),now:()=>0,sleep:async()=>{},onAuth:async callback=>{callback(null);return ()=>{};},getToken:async()=>{throw Error('unexpected');},fetchImpl:async()=>{if(++signedOutCalls<2)throw TypeError('Failed to fetch');return json(200,{available:true,signedIn:false});}});
+ await invite.ready;await flush();
+ assert.equal(signedOutCalls,2);
+ assert.match(text(invite.section),new RegExp(aiConsentCopy.en.signIn));
+ // A server that never wakes is shown as an error once the wait runs out.
+ let late=0,tries=0;
+ const asleep=mountAiConsent({before(){}},'en',{doc:fakeDocument(),now:()=>late,sleep:async ms=>{late+=ms;},onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>'token',fetchImpl:async()=>{tries++;return json(502,null);}});
+ await asleep.ready;await flush();
+ assert.equal(tries,19);
+ assert.match(text(asleep.section),/Could not check AI reading/);
+ // A real answer from the server, such as a refused account, is not asked again.
+ let refusedCalls=0;
+ const refused=mountAiConsent({before(){}},'en',{doc:fakeDocument(),now:()=>0,sleep:async()=>{throw Error('should not wait');},onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>'token',fetchImpl:async()=>{refusedCalls++;return json(403,{code:'account_not_enrolled'});}});
+ await refused.ready;await flush();
+ assert.equal(refusedCalls,1);
+ assert.match(text(refused.section),new RegExp(aiConsentCopy.en.notEnrolled));
+});
+
+test('saving or withdrawing consent is sent once, never repeated', async () => {
+ const {mountAiConsent,aiConsentCopy}=await import('../src/ai-consent.js');
+ let puts=0;
+ const panel=mountAiConsent({before(){}},'en',{doc:fakeDocument(),now:()=>0,sleep:async()=>{},onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>'token',fetchImpl:async(url,init)=>{if(init.method==='PUT'){puts++;throw TypeError('Failed to fetch');}return json(200,offer);}});
+ await panel.ready;await flush();
+ const find=(node,pred)=>pred(node)?node:(node.children??[]).map(child=>find(child,pred)).find(Boolean);
+ find(panel.section,n=>n.name==='ai-consent-adult').checked=true;
+ find(panel.section,n=>n.name==='ai-consent-agree').checked=true;
+ find(panel.section,n=>n.name==='ai-consent-country').value='AF';
+ const give=find(panel.section,n=>n.tag==='button'&&n.textContent===aiConsentCopy.en.give);
+ give.listeners.click();
+ await flush();await flush();
+ assert.equal(puts,1);
 });
