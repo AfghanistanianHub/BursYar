@@ -266,7 +266,7 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
    }catch(error){
     const known=error instanceof MetaFailure;
     // Never spread an error or log messages, headers, source, UID or model output.
-    const record={event:'analysis_failed',requestId,stage,code:known?error.code:error instanceof EvidenceFailure?error.code:stage==='evidence'?'evidence_invalid':'provider_unknown',providerStatus:known?error.providerStatus:null,elapsedMs:Math.round(performance.now()-started),...(known&&error.diagnostics?{provider:safeProviderDiagnostics(error.diagnostics)}:{})};
+    const record={event:'analysis_failed',requestId,stage,code:known?error.code:error instanceof EvidenceFailure?error.code:stage==='evidence'?'evidence_invalid':'provider_unknown',providerStatus:known?error.providerStatus:null,...(known&&error.providerError?{providerError:error.providerError}:{}),elapsedMs:Math.round(performance.now()-started),...(known&&error.diagnostics?{provider:safeProviderDiagnostics(error.diagnostics)}:{})};
     try{diagnose(record);}catch{/* Logging failure must not change the safe response. */}
     return send(res,known?error.status:502,{error:'Analysis unavailable'});
    }

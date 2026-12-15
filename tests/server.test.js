@@ -52,6 +52,13 @@ test('diagnostics distinguish evidence, upstream authentication and timeouts wit
   assert.ok(!JSON.stringify(records).includes(text));assert.ok(!JSON.stringify(records).includes('signed-token'));
  }
 });
+test('a refused provider call logs its HTTP status and short error code only',async()=>{
+ const records=[];
+ const failure=Object.assign(new MetaFailure('provider_auth',502,401),{providerError:Object.freeze({type:'invalid_request_error',code:'invalid_api_key'})});
+ await fixture(async({post})=>{assert.equal((await post()).status,502);},{infer:async()=>{throw failure;},diagnose:r=>records.push(r)});
+ assert.equal(records.length,1);
+ assert.deepEqual({...records[0],requestId:undefined,elapsedMs:undefined},{event:'analysis_failed',requestId:undefined,stage:'provider',code:'provider_auth',providerStatus:401,providerError:{type:'invalid_request_error',code:'invalid_api_key'},elapsedMs:undefined});
+});
 test('logging failure preserves safe HTTP failure and consumed quota',async()=>fixture(async({post})=>{assert.equal((await post()).status,504);assert.equal((await post()).status,504);assert.equal((await post()).status,429);},{infer:async()=>{throw new MetaFailure('provider_timeout',504);},diagnose:()=>{throw Error('logger failed');}}));
 
 test('unconfirmed spending blocks inference before persistent quota reservation',async()=>{
