@@ -88,3 +88,16 @@ test('a refused Groq call keeps its HTTP status and short error code, never the 
  // A 200 that is not JSON keeps its status too.
  await assert.rejects(make(()=>new Response('ok',{status:200,headers:{'content-type':'text/plain'}})).infer(msg),e=>e.code==='provider_service'&&e.providerStatus===200);
 });
+
+test('a large or endless Groq error body is not buffered; the status is still kept',async()=>{
+ const msg=[{role:'user',content:'x'}];
+ let pulled=0,cancelled=false;
+ const big=()=>new Response(new ReadableStream({pull(c){pulled++;c.enqueue(new Uint8Array(4096).fill(32));},cancel(){cancelled=true;}}),{status:400,headers:{'content-type':'application/json'}});
+ const adapter=createProvider({provider:'groq',enabled:true,key:'TEST',model:'openai/gpt-oss-120b',timeoutMs:500,fetchImpl:async()=>big()});
+ await assert.rejects(adapter.infer(msg),e=>e.code==='provider_request'&&e.providerStatus===400&&e.providerError===undefined);
+ assert.ok(pulled<=6,`read ${pulled} chunks`);assert.equal(cancelled,true);
+ // A body that never ends stops at the request deadline instead of hanging.
+ const stalled=()=>new Response(new ReadableStream({pull(){return new Promise(()=>{});}}),{status:401,headers:{'content-type':'application/json'}});
+ const slow=createProvider({provider:'groq',enabled:true,key:'TEST',model:'openai/gpt-oss-120b',timeoutMs:100,fetchImpl:async()=>stalled()});
+ await assert.rejects(slow.infer(msg),e=>e.code==='provider_auth'&&e.providerStatus===401);
+});

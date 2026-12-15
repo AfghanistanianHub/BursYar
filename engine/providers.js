@@ -10,16 +10,21 @@ export const GROQ_MODELS=Object.freeze(['openai/gpt-oss-120b','openai/gpt-oss-20
 // A refused provider call keeps its HTTP status and the provider's own short
 // error code (for example "invalid_api_key" or "model_not_found"), so the log
 // says why it failed. Never the message, headers, body text or credentials.
+const ERROR_BODY_LIMIT=16*1024;
 const PROVIDER_ERROR_TOKEN=/^[a-z][a-z0-9_.-]{0,47}$/;
-export async function providerHttpFailure(response){
+export async function providerHttpFailure(response,deadline=null){
  const s=response.status;
  const code=s===401?'provider_auth':s===402?'provider_billing':s===403?'provider_access':s===404?'provider_model_or_endpoint':s===413?'provider_request_too_large':s===429?'provider_rate_limit':s===504?'provider_timeout':s>=500?'provider_service':'provider_request';
  const failure=new MetaFailure(code,s===429||s===402||s===503?503:s===504?504:502,s);
  try{
-  if(/application\/json/i.test(response.headers.get('content-type')??'')){
-   const text=await response.text();
-   if(text.length<=16*1024){
-    const error=JSON.parse(text)?.error;
+  if(/application\/json/i.test(response.headers.get('content-type')??'')&&response.body){
+   // Read at most 16 KiB; a larger error body is cancelled, never buffered.
+   const reader=response.body.getReader();const chunks=[];let size=0,complete=false;
+   try{
+    while(size<=ERROR_BODY_LIMIT){const {done,value}=await (deadline?Promise.race([reader.read(),deadline]):reader.read());if(done){complete=true;break;}size+=value.length;chunks.push(value);}
+   }finally{if(!complete)reader.cancel().catch(()=>{});reader.releaseLock();}
+   if(complete&&size<=ERROR_BODY_LIMIT){
+    const error=JSON.parse(Buffer.concat(chunks).toString('utf8'))?.error;
     const pick=value=>typeof value==='string'&&PROVIDER_ERROR_TOKEN.test(value)?value:undefined;
     const detail={type:pick(error?.type),code:pick(error?.code)};
     if(detail.type||detail.code)failure.providerError=Object.freeze(Object.fromEntries(Object.entries(detail).filter(([,v])=>v)));
@@ -74,7 +79,7 @@ export function createProvider({provider,enabled=false,key,model,endpoint,timeou
   try{
    if(signal.aborted)await aborted;
    const response=await Promise.race([fetchImpl(provider==='gemini'?`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`:provider==='groq'?GROQ_ENDPOINT:endpoint,{method:'POST',redirect:'error',headers:{'content-type':'application/json',...(provider==='gemini'?{'x-goog-api-key':key}:key?{authorization:`Bearer ${key}`}:{})},body:JSON.stringify(build(messages)),signal}),aborted]);
-   if(!response.ok)throw await providerHttpFailure(response);
+   if(!response.ok)throw await providerHttpFailure(response,aborted);
    if(!/application\/json/i.test(response.headers.get('content-type')??'')||!response.body)throw new MetaFailure('provider_service',502,response.status);
    reader=response.body.getReader();let size=0;const chunks=[];
    while(true){const {done,value}=await Promise.race([reader.read(),aborted]);if(done)break;size+=value.length;if(size>128*1024)throw new MetaFailure('provider_response_size');chunks.push(value);}
