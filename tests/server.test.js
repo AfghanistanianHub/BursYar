@@ -68,8 +68,11 @@ test('actual adapter deadlines retain reservations, return safe diagnostics and 
   assert.equal((await post()).status,429);assert.equal(calls,2);
   assert.ok(quota.db.prepare("SELECT used FROM quota WHERE bucket='lifetime'").get().used>0);
  },{infer,diagnose:record=>records.push(record)});
- assert.equal(records.length,2);
- for(const record of records){assert.equal(record.provider.phase,'awaiting_response_headers');assert.equal(record.provider.timeoutCause,'local_deadline');assert.equal(record.provider.timeoutMs,15);assert.equal(record.provider.maxCompletionTokens,4000);}
+ // The third request is refused at the quota gate and logged as a refusal.
+ assert.deepEqual(records.filter(r=>r.event==='analysis_refused').map(r=>[r.stage,r.reason,r.status]),[['quota','quota_exhausted',429]]);
+ const failures=records.filter(r=>r.event==='analysis_failed');
+ assert.equal(failures.length,2);
+ for(const record of failures){assert.equal(record.provider.phase,'awaiting_response_headers');assert.equal(record.provider.timeoutCause,'local_deadline');assert.equal(record.provider.timeoutMs,15);assert.equal(record.provider.maxCompletionTokens,4000);}
  const logged=JSON.stringify(records);for(const forbidden of ['SECRET KEY','signed-token',text,'one','authorization'])assert.ok(!logged.includes(forbidden));
 });
 test('client disconnect aborts provider work but never refunds the reserved quota',async()=>{
@@ -103,7 +106,9 @@ test('truncated real-adapter mocks consume the full schema-aware reservation and
   const expected=bodies.reduce((sum,b)=>sum+Buffer.byteLength(b,'utf8')+4000,0);
   assert.equal(quota.db.prepare("SELECT used FROM quota WHERE bucket='lifetime'").get().used,expected);
  },{infer,diagnose:r=>records.push(r)});
- assert.equal(records.length,2);assert.ok(records.every(r=>r.code==='provider_truncated'&&r.provider.finishReason==='length'&&r.provider.reasoningTokens===3999&&r.provider.requestId===r.requestId));
+ assert.deepEqual(records.filter(r=>r.event==='analysis_refused').map(r=>[r.stage,r.reason]),[['quota','quota_exhausted']]);
+ const failures=records.filter(r=>r.event==='analysis_failed');
+ assert.equal(failures.length,2);assert.ok(failures.every(r=>r.code==='provider_truncated'&&r.provider.finishReason==='length'&&r.provider.reasoningTokens===3999&&r.provider.requestId===r.requestId));
  assert.ok(!JSON.stringify(records).includes('PRIVATE'));assert.ok(!JSON.stringify(records).includes(text));
 });
 test('a completed provider response succeeds only after downstream schema and exact-source checks',async()=>{

@@ -81,7 +81,7 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
   const disconnected=()=>{if(!res.writableEnded)pending.abort();};
   res.once('close',disconnected);
   try {
-   let uid;try{uid=await authenticate(req.headers.authorization,verify,projectId);}catch(error){return send(res,error?.status===403?403:401,{error:'Sign in with an approved account',code:error?.code??'unauthorized'});}
+   let uid;try{uid=await authenticate(req.headers.authorization,verify,projectId);}catch(error){const status=error?.status===403?403:401;if(routeClass==='analysis'){try{diagnose({event:'analysis_refused',requestId:randomUUID(),stage:'auth',reason:status===403?(error?.code??'account_not_enrolled'):'unauthorized',status});}catch{/* logging must not change the response */}}return send(res,status,{error:'Sign in with an approved account',code:error?.code??'unauthorized'});}
    let storageOwner=uid;
    if(family){
     if(route==='/api/profile/personal')return send(res,403,{error:'Family request unavailable'});
@@ -209,33 +209,35 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
     }catch(error){return send(res,error instanceof DocumentError?error.status:[400,413,415].includes(error.status)?error.status:503,{error:'Document request unavailable'});}
    }
    const rawInput=await readInput(req,x=>x);
-   let input;try{input=validateEvidenceRequest(rawInput);}catch{return send(res,400,{error:'Invalid analysis request'});}
+   // A refused analysis logs only which gate refused it, never the uid, text or record.
+   const refuse=(status,body,stage,reason,extra={})=>{try{diagnose({event:'analysis_refused',requestId:randomUUID(),stage,reason,status,...extra});}catch{/* logging must not change the response */}return send(res,status,body);};
+   let input;try{input=validateEvidenceRequest(rawInput);}catch{return refuse(400,{error:'Invalid analysis request'},'request','invalid_request');}
    let retrieval=null;
-   if(rawInput.receipt){if(rawInput.sourceApproved!==true)return send(res,400,{error:'Review source before analysis'});try{retrieval=sources.verify(rawInput.receipt,input.text,input.sourceUrl,uid);}catch{return send(res,400,{error:'Source preview expired or changed; fetch again or use manual text'});}}
+   if(rawInput.receipt){if(rawInput.sourceApproved!==true)return refuse(400,{error:'Review source before analysis'},'request','source_not_approved');try{retrieval=sources.verify(rawInput.receipt,input.text,input.sourceUrl,uid);}catch{return refuse(400,{error:'Source preview expired or changed; fetch again or use manual text'},'request','source_receipt_invalid');}}
    // Policy is evaluated before prompts, quota reservation or any provider call.
    let adapter,context;
    {
-    try {context=await policyContextForRequest({uid});}catch {return send(res,403,{error:'Analysis unavailable for this request'});}
+    try {context=await policyContextForRequest({uid});}catch(error){return refuse(403,{error:'Analysis unavailable for this request'},'policy',typeof error?.reason==='string'?error.reason:'policy_unavailable',{source:error?.source??null,provider:error?.provider??null});}
     const decision=authorizeAnalysisContext(context);
-    if (!decision.allowed || decision.route==='deterministic'||loadFamilyGrant&&context.provider!=='self_hosted')return send(res,403,{error:'Analysis unavailable for this request'});
+    if (!decision.allowed || decision.route==='deterministic'||loadFamilyGrant&&context.provider!=='self_hosted')return refuse(403,{error:'Analysis unavailable for this request'},'decision',!decision.allowed?decision.reason:decision.route==='deterministic'?'deterministic_route':'family_deployment',{provider:context.provider??null});
    }
    adapter=providers?.[context.provider??'meta']??(!providers&&infer?{provider:'meta',model:infer.configuration?.model,available:true,infer,reservationUnits:infer.reservationUnits,quota}:null);
-   if(adapter&&adapter.model!==context.model)return send(res,403,{error:'Analysis unavailable for this request'});
-   if(!adapter||adapter.available!==true||typeof adapter.infer!=='function')return send(res,503,{error:'Analysis unavailable'});
-   if(adapter.provider!==(context.provider??'meta'))return send(res,403,{error:'Analysis unavailable for this request'});
-   if(!canInfer(adapter.provider))return send(res,503,{error:'Analysis unavailable'});
+   if(adapter&&adapter.model!==context.model)return refuse(403,{error:'Analysis unavailable for this request'},'adapter','model_mismatch',{provider:context.provider??null});
+   if(!adapter||adapter.available!==true||typeof adapter.infer!=='function')return refuse(503,{error:'Analysis unavailable'},'adapter','adapter_unavailable',{provider:context.provider??null});
+   if(adapter.provider!==(context.provider??'meta'))return refuse(403,{error:'Analysis unavailable for this request'},'adapter','provider_mismatch',{provider:context.provider??null});
+   if(!canInfer(adapter.provider))return refuse(503,{error:'Analysis unavailable'},'adapter','spending_not_approved',{provider:adapter.provider});
    if(res.destroyed)return;
    if(privacyGuard && adapter.provider!=='self_hosted'){
     let blocked;
-    try{blocked=await privacyGuard(input.text,pending.signal);}catch{return send(res,503,{error:'Analysis unavailable'});}
+    try{blocked=await privacyGuard(input.text,pending.signal);}catch{return refuse(503,{error:'Analysis unavailable'},'privacy','privacy_guard_unavailable',{provider:adapter.provider});}
     if(res.destroyed)return;
-    if(blocked!==false)return send(res,422,{error:'Remove personal contact or identity details before analysis'});
+    if(blocked!==false)return refuse(422,{error:'Remove personal contact or identity details before analysis'},'privacy','personal_details_found',{provider:adapter.provider});
    }
    const messages=evidencePrompt(input);
    // UTF-8 bytes conservatively bound input tokens; fixed maximum output reservation.
    const units=typeof adapter.reservationUnits==='function'?adapter.reservationUnits(messages):metaReservationUnits(adapter.model,messages);
-   if(!Number.isSafeInteger(units)||units<1||(context.maxReservationUnits!==undefined&&units>context.maxReservationUnits))return send(res,403,{error:'Analysis unavailable for this request'});
-   try{await (adapter.quota??quota).reserve(uid,units);}catch(error){return send(res,error instanceof QuotaExceeded?429:503,{error:error instanceof QuotaExceeded?'Quota exhausted':'Quota storage unavailable'});}
+   if(!Number.isSafeInteger(units)||units<1||(context.maxReservationUnits!==undefined&&units>context.maxReservationUnits))return refuse(403,{error:'Analysis unavailable for this request'},'reservation','reservation_too_large',{provider:adapter.provider});
+   try{await (adapter.quota??quota).reserve(uid,units);}catch(error){return refuse(error instanceof QuotaExceeded?429:503,{error:error instanceof QuotaExceeded?'Quota exhausted':'Quota storage unavailable'},'quota',error instanceof QuotaExceeded?'quota_exhausted':'quota_storage_unavailable',{provider:adapter.provider});}
    const started=performance.now(),requestId=randomUUID();
    let stage='provider';
    try {
