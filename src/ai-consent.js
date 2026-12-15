@@ -18,8 +18,16 @@ function formatDate(iso,language){
  try{return new Intl.DateTimeFormat(language,{dateStyle:'medium'}).format(new Date(iso));}catch{return iso.slice(0,10);}
 }
 
+// The API runs on a host that sleeps when idle and needs about a minute to
+// start. While it wakes, the proxy answers with its own loading page or a
+// gateway error, or the request times out. Reads of the consent state are
+// asked again until WAKE_MS has passed, so the panel keeps saying it is
+// checking instead of giving up. Writes are never repeated.
+const WAKE_MS=90000,WAKE_STEP=5000;
+const transient=error=>Object.assign(error,{transient:true});
+
 // Returns the panel element (hidden until the server offers consent).
-export function mountAiConsent(before,language,{fetchImpl=(...args)=>fetch(...args),getToken=getInferenceToken,onAuth=onAuthChange,doc=globalThis.document}={}){
+export function mountAiConsent(before,language,{fetchImpl=(...args)=>fetch(...args),getToken=getInferenceToken,onAuth=onAuthChange,doc=globalThis.document,wakeMs=WAKE_MS,sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),now=()=>Date.now()}={}){
  const t=aiConsentCopy[language]??aiConsentCopy.en;
  const make=(tag,parent,text)=>{const node=doc.createElement(tag);if(text!==undefined)node.textContent=text;parent?.append(node);return node;};
  const section=make('section');section.className='ai-consent';section.hidden=true;section.setAttribute('aria-labelledby','ai-consent-title');
@@ -34,12 +42,12 @@ export function mountAiConsent(before,language,{fetchImpl=(...args)=>fetch(...ar
   // out; a token that fails to refresh for a signed-in account is shown as a
   // load error instead.
   const token=await getToken().catch(error=>{if(error?.message==='Firebase sign-in is not configured')throw Object.assign(Error('Sign in unavailable'),{signedOut:true,noSignIn:true});throw (error?.code==='signInRequired'||error?.message==='Sign in required')?Object.assign(Error('Sign in required'),{signedOut:true}):error;});
-  const response=await fetchImpl('/api/ai-consent',{method,credentials:apiCredentials(),headers:{authorization:`Bearer ${token}`,...(payload?{'content-type':'application/json'}:{})},...(payload?{body:JSON.stringify(payload)}:{}),signal:AbortSignal.timeout(20000)});
+  const response=await fetchImpl('/api/ai-consent',{method,credentials:apiCredentials(),headers:{authorization:`Bearer ${token}`,...(payload?{'content-type':'application/json'}:{})},...(payload?{body:JSON.stringify(payload)}:{}),signal:AbortSignal.timeout(20000)}).catch(error=>{throw transient(Object.assign(Error('AI consent request did not reach the server'),{cause:error}));});
   const data=await response.json().catch(()=>null);
-  if(!response.ok)throw Object.assign(Error('AI consent request failed'),{status:response.status,code:data?.code});
+  if(!response.ok){const failure=Object.assign(Error('AI consent request failed'),{status:response.status,code:data?.code});throw response.status>=500||!data?transient(failure):failure;}
   // Anything but the server's own answer (an HTML page from a host without the
   // /api proxy, an empty body) is an error to show, never a silent hide.
-  if(!data||typeof data!=='object'||typeof data.available!=='boolean')throw Object.assign(Error('Unexpected AI consent response'),{status:response.status});
+  if(!data||typeof data!=='object'||typeof data.available!=='boolean')throw transient(Object.assign(Error('Unexpected AI consent response'),{status:response.status}));
   return data;
  };
  const run=async(method,payload,success)=>{
@@ -85,10 +93,23 @@ export function mountAiConsent(before,language,{fetchImpl=(...args)=>fetch(...ar
  // Signed out, the server only says whether Groq is offered at all; when it
  // is, the panel asks the visitor to sign in instead of staying invisible. If
  // the server cannot be reached the visitor sees that too, never an empty gap.
- const publicOffer=()=>fetchImpl('/api/ai-consent',{method:'GET',credentials:apiCredentials(),signal:AbortSignal.timeout(20000)}).then(r=>r.ok?r.json():Promise.reject(Error('unavailable'))).then(data=>{if(typeof data?.available!=='boolean')throw Error('unexpected');return data.available?{signIn:true}:null;}).catch(()=>({blocked:'error'}));
  let generation=0,unsubscribe=null;
- const signedOut=current=>publicOffer().then(next=>{if(alive&&current===generation){offer=next;render();}});
- const load=()=>{const current=++generation;offer={checking:true};render();return request('GET').then(data=>{if(alive&&current===generation){offer=data;render();}}).catch(error=>{if(!alive||current!==generation)return;if(error?.noSignIn){offer=null;render();return;}if(error?.signedOut)return signedOut(current);offer={blocked:error?.status===403&&error?.code==='account_not_enrolled'?'notEnrolled':'error'};render();});};
+ const untilAwake=async(attempt,current)=>{
+  const deadline=now()+wakeMs;
+  for(;;){
+   try{return await attempt();}
+   catch(error){if(!error?.transient||!alive||current!==generation||now()+WAKE_STEP>deadline)throw error;await sleep(WAKE_STEP);}
+  }
+ };
+ const publicRead=async()=>{
+  const response=await fetchImpl('/api/ai-consent',{method:'GET',credentials:apiCredentials(),signal:AbortSignal.timeout(20000)}).catch(error=>{throw transient(Object.assign(Error('unreachable'),{cause:error}));});
+  const data=await response.json().catch(()=>null);
+  if(typeof data?.available!=='boolean')throw response.status>=500||response.ok||!data?transient(Error('unexpected')):Error('unavailable');
+  return data.available?{signIn:true}:null;
+ };
+ const publicOffer=current=>untilAwake(publicRead,current).catch(()=>({blocked:'error'}));
+ const signedOut=current=>publicOffer(current).then(next=>{if(alive&&current===generation){offer=next;render();}});
+ const load=()=>{const current=++generation;offer={checking:true};render();return untilAwake(()=>request('GET'),current).then(data=>{if(alive&&current===generation){offer=data;render();}}).catch(error=>{if(!alive||current!==generation)return;if(error?.noSignIn){offer=null;render();return;}if(error?.signedOut)return signedOut(current);offer={blocked:error?.status===403&&error?.code==='account_not_enrolled'?'notEnrolled':'error'};render();});};
  let first;
  const ready=new Promise(resolve=>{first=resolve;});
  Promise.resolve().then(()=>onAuth(user=>{
