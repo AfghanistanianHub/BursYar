@@ -38,18 +38,19 @@ function fakeDocument(){
  return {createElement:make};
 }
 const flush=()=>new Promise(resolve=>setTimeout(resolve,0));
+const text=node=>[node.textContent,...(node.children??[]).map(text)].join(' ');
 const offer={available:true,provider:'groq',version:1,regions:['AF','CA'],consent:null};
 const json=(status,body)=>({ok:status<300,status,json:async()=>body});
 
-test('the consent panel appears once Firebase reports a signed-in account, and hides on sign-out', async () => {
- const {mountAiConsent}=await import('../src/ai-consent.js');
+test('the consent panel appears once Firebase reports a signed-in account, and asks for sign-in after sign-out', async () => {
+ const {mountAiConsent,aiConsentCopy}=await import('../src/ai-consent.js');
  let authCallback,unsubscribed=false,calls=0;
  const anchor={before(node){anchor.panel=node;}};
  const panel=mountAiConsent(anchor,'fa',{
   doc:fakeDocument(),
   onAuth:async callback=>{authCallback=callback;return ()=>{unsubscribed=true;};},
   getToken:async()=>'token',
-  fetchImpl:async(url,options)=>{calls++;assert.equal(url,'/api/ai-consent');assert.equal(options.headers.authorization,'Bearer token');return json(200,offer);},
+  fetchImpl:async(url,options)=>{calls++;assert.equal(url,'/api/ai-consent');if(!options.headers)return json(200,{available:true,signedIn:false});assert.equal(options.headers.authorization,'Bearer token');return json(200,offer);},
  });
  await flush();
  assert.equal(panel.section.hidden,true);
@@ -59,8 +60,12 @@ test('the consent panel appears once Firebase reports a signed-in account, and h
  await panel.ready;await flush();
  assert.equal(calls,1);
  assert.equal(panel.section.hidden,false);
+ // Signing out swaps the form for the sign-in line, asked of the server without a token.
  authCallback(null);
- assert.equal(panel.section.hidden,true);
+ await flush();await flush();
+ assert.equal(calls,2);
+ assert.equal(panel.section.hidden,false);
+ assert.match(text(panel.section),new RegExp(aiConsentCopy.fa.signIn));
  panel.cleanup();
  assert.equal(unsubscribed,true);
 });
@@ -74,7 +79,6 @@ test('a server without the offer keeps the panel hidden for a signed-in student'
 
 test('a signed-in account outside the pilot sees why AI reading is missing', async () => {
  const {mountAiConsent,aiConsentCopy}=await import('../src/ai-consent.js');
- const text=node=>[node.textContent,...(node.children??[]).map(text)].join(' ');
  const refused=mountAiConsent({before(){}},'fa',{doc:fakeDocument(),onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>'token',fetchImpl:async()=>json(403,{error:'Sign in with an approved account',code:'account_not_enrolled'})});
  await refused.ready;await flush();
  assert.equal(refused.section.hidden,false);
@@ -88,10 +92,19 @@ test('a signed-in account outside the pilot sees why AI reading is missing', asy
  await wrongHost.ready;await flush();
  assert.equal(wrongHost.section.hidden,false);
  assert.match(text(wrongHost.section),/Could not check AI reading/);
- // A missing session stays quiet: the page already offers sign-in.
+ // Signed out and the server unreachable (for example Vercel's login wall): say so, never an empty gap.
  const signedOut=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>{throw Error('Sign in required');},fetchImpl:async()=>{throw Error('unexpected');}});
  await signedOut.ready;await flush();
- assert.equal(signedOut.section.hidden,true);
+ assert.equal(signedOut.section.hidden,false);
+ assert.match(text(signedOut.section),/Could not check AI reading/);
+ // While the first answer is pending the panel already says it is checking.
+ let release;const pending=new Promise(resolve=>{release=resolve;});
+ const slow=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>'token',fetchImpl:async()=>{await pending;return json(200,{available:false});}});
+ await flush();
+ assert.equal(slow.section.hidden,false);
+ assert.match(text(slow.section),new RegExp(aiConsentCopy.en.checking));
+ release();await slow.ready;await flush();
+ assert.equal(slow.section.hidden,true);
  const tokenFailed=mountAiConsent({before(){}},'en',{doc:fakeDocument(),onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>{throw Object.assign(Error('network'),{code:'auth/network-request-failed'});},fetchImpl:async()=>{throw Error('unexpected');}});
  await tokenFailed.ready;await flush();
  assert.equal(tokenFailed.section.hidden,false);
