@@ -21,3 +21,16 @@ test('gateway awaits durable reservation and never calls provider after async qu
  let calls=0;const result=await check(adultPolicy,{infer:async()=>{calls++;throw Error('must not call');},quota:{async reserve(){await new Promise(r=>setTimeout(r,10));throw new (await import('./quota.js')).QuotaExceeded();}}});
  assert.equal(result.status,429);assert.equal(calls,0);
 });
+test('a refused analysis logs which gate refused it, without the uid or text',async()=>{
+ const logs=[];
+ const policyError=Object.assign(Error('Policy not cleared'),{reason:'record_longer_than_24h',source:'admin',provider:'meta'});
+ const server=createInferenceServer({projectId:'demo-bursyar',origin:'http://localhost',verify:async()=>({uid:'one',aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true}),quota:{reserve(){throw Error('must not reserve');}},infer:async()=>{throw Error('must not call');},policyContextForRequest:async()=>{throw policyError;},diagnose:record=>logs.push(record)});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ try{
+  const response=await fetch(`http://127.0.0.1:${server.address().port}/api/analyze`,{method:'POST',headers:{authorization:'Bearer test','content-type':'application/json'},body:JSON.stringify({text:'Applicants must hold a bachelor degree.',sourceUrl:'https://example.edu',language:'en'})});
+  assert.equal(response.status,403);
+ }finally{await new Promise(r=>server.close(r));}
+ assert.equal(logs.length,1);
+ assert.deepEqual({...logs[0],requestId:undefined},{event:'analysis_refused',requestId:undefined,stage:'policy',reason:'record_longer_than_24h',status:403,source:'admin',provider:'meta'});
+ assert.doesNotMatch(JSON.stringify(logs),/"one"|bachelor/);
+});
