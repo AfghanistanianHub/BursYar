@@ -7,6 +7,7 @@ import {CLIENT_ANALYSIS_TIMEOUT_MS} from '../engine/provider-config.js';
 import {getInferenceToken} from './auth.js';
 import {mountAiConsent} from './ai-consent.js';
 import {findBarriers,barrierText,barrierLabels} from './pathfinder.js';
+import {analysisFailureCopy,classifyAnalysisFailure} from './analysis-errors.js';
 if(!globalThis.__bursyarAccountDismiss){globalThis.__bursyarAccountDismiss=true;
  // The site header and the dashboard each render a details.account; dismiss
  // whichever one is actually visible instead of only the hidden site header.
@@ -84,11 +85,13 @@ export function mountAnalyzer(form,language,esc,initial={}){
  form.addEventListener('submit',async event=>{
   event.preventDefault();if(!approved())return;form.analysis=undefined;document.dispatchEvent(new CustomEvent('bursyar:compilation',{detail:null}));controller?.abort();const current=controller=new AbortController();
   form.querySelector('#requirements-step').hidden=false;result.hidden=false;result.dataset.state='loading';result.textContent=t.loading;form.setAttribute('aria-busy','true');submit.disabled=true;
+  let response=null;
   try{
    const token=await getInferenceToken().catch(()=>{throw Object.assign(Error(),{status:401});});
    const submittedSource=new URL(url.value);if(submittedSource.protocol!=='https:'||submittedSource.username||submittedSource.password)throw Error();
-   const response=await fetch('/api/analyze',{method:'POST',credentials:apiCredentials(),headers:{'content-type':'application/json',authorization:`Bearer ${token}`},body:JSON.stringify({text:textarea.value,sourceUrl:submittedSource.href,language,sourceApproved:true,...(form.sourceReceipt?{receipt:form.sourceReceipt,sourceApproved:true}:{})}),signal:AbortSignal.any([current.signal,AbortSignal.timeout(CLIENT_ANALYSIS_TIMEOUT_MS)])});
-   if(!response.ok)throw Object.assign(Error(),{status:response.status});
+   try{response=await fetch('/api/analyze',{method:'POST',credentials:apiCredentials(),redirect:'manual',headers:{'content-type':'application/json',authorization:`Bearer ${token}`},body:JSON.stringify({text:textarea.value,sourceUrl:submittedSource.href,language,sourceApproved:true,...(form.sourceReceipt?{receipt:form.sourceReceipt,sourceApproved:true}:{})}),signal:AbortSignal.any([current.signal,AbortSignal.timeout(CLIENT_ANALYSIS_TIMEOUT_MS)])});}catch(fetchError){if(current.signal.aborted)throw fetchError;throw Object.assign(Error(),{transport:fetchError});}
+   if(!response.ok||response.type==='opaqueredirect')throw Object.assign(Error(),{status:response.status,failed:true});
+   if(!/application\/json/i.test(response.headers.get('content-type')??''))throw Object.assign(Error(),{failed:true});
    const a=await response.json();
    if(a.requiresHumanReview!==true||!Array.isArray(a.criteria)||!Array.isArray(a.funding)||!Array.isArray(a.uncertainties)||!a.criteria.every(c=>typeof c.excerpt==='string'&&typeof c.en==='string'&&typeof c[language]==='string'))throw Error();
    if(current.signal.aborted||!form.isConnected)return;
@@ -99,7 +102,14 @@ export function mountAnalyzer(form,language,esc,initial={}){
      fa:'اطلاعات شخصی تماس یا هویتی را حذف کنید و دوباره تلاش کنید.',
      ps:'د شخصي اړیکو یا پېژندنې معلومات لرې کړئ او بیا هڅه وکړئ.',
     };
-    result.dataset.state='error';result.textContent=error.status===422?(privacyNote[language]??privacyNote.en):error.status===401?t.unauthorized:error.status===429?t.quota:error.status===503?t.gateway:t.error;
+    // A request that never left the browser (sign-in token, bad URL) keeps
+    // its status; otherwise the response says why the reading failed.
+    const failure=error.failed?await classifyAnalysisFailure(response):error.transport?await classifyAnalysisFailure(null,error.transport):{kind:'legacy',reference:error.status?String(error.status):response?'response':'request'};
+    if(current.signal.aborted||!form.isConnected)return;
+    const copy=analysisFailureCopy[language]??analysisFailureCopy.en;
+    result.dataset.state='error';result.dataset.failure=failure.kind;
+    result.textContent=failure.kind!=='legacy'?copy[failure.kind]:error.status===422?(privacyNote[language]??privacyNote.en):error.status===401?t.unauthorized:error.status===429?t.quota:error.status===503?t.gateway:t.error;
+    const reference=document.createElement('small');reference.className='analysis-failure-reference';reference.dir='ltr';reference.textContent=`${copy.reference}: ${failure.reference}`;result.append(document.createElement('br'),reference);
     // No fabricated model result or automatic retry; the offline workflow uses a separate authenticated deterministic API.
     const fallback=document.createElement('button');fallback.type='button';fallback.textContent=t.offline;
     fallback.id='deterministic-fallback';fallback.addEventListener('click',()=>{

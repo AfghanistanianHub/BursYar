@@ -1158,6 +1158,78 @@
       "fa": "در این نسخه هیچ اتصال مجاز مستقیمی به سامانه‌های صادرکننده وجود ندارد؛ بنابراین هر درخواست تا پاسخ صادرکننده در حالت انتظار می‌ماند.",
       "ps": "په دې نسخه کې د صادرونکو سامانه‌و ته هېڅ مجاز مستقیم اړیکه نشته؛ نو هره غوښتنه تر ځواب پورې په تمه پاتې کېږي.",
       "status": "PENDING"
+    },
+    {
+      "source": "src/analysis-errors.js",
+      "key": "protection",
+      "en": "Your access to this protected site has expired. Reload the page, sign in again if asked, and try once more.",
+      "fa": "دسترسی شما به این سایت محافظت‌شده تمام شده است. صفحه را دوباره بارگذاری کنید، اگر خواسته شد دوباره وارد شوید و یک بار دیگر تلاش کنید.",
+      "ps": "دې خوندي سایټ ته ستاسو لاسرسی پای ته رسېدلی. پاڼه بیا پرانیزئ، که وغوښتل شول بیا ننوځئ او یو ځل بیا هڅه وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/analysis-errors.js",
+      "key": "waking",
+      "en": "The BursYar server was starting up. Wait a minute and try again.",
+      "fa": "سرور بورس‌یار در حال روشن شدن بود. یک دقیقه صبر کنید و دوباره تلاش کنید.",
+      "ps": "د بورس‌یار سرور د پیل په حال کې و. یوه دقیقه صبر وکړئ او بیا هڅه وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/analysis-errors.js",
+      "key": "network",
+      "en": "BursYar could not be reached. Check your connection, reload the page and try again.",
+      "fa": "به بورس‌یار دسترسی پیدا نشد. اتصال اینترنت را بررسی کنید، صفحه را دوباره بارگذاری کنید و دوباره تلاش کنید.",
+      "ps": "بورس‌یار ته لاسرسی ونه شو. خپل انټرنېټ وګورئ، پاڼه بیا پرانیزئ او بیا هڅه وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/analysis-errors.js",
+      "key": "notEnrolled",
+      "en": "This account is not approved for the BursYar pilot yet, so it cannot ask for an AI reading.",
+      "fa": "این حساب هنوز برای آزمایش بورس‌یار تأیید نشده است، پس نمی‌تواند خوانش هوش مصنوعی بخواهد.",
+      "ps": "دا حساب لا د بورس‌یار آزمېښت لپاره نه دی تایید شوی، نو د مصنوعي ځیرکتیا لوستنه نشي غوښتلای.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/analysis-errors.js",
+      "key": "refused",
+      "en": "An AI reading is not allowed for this account right now. Check that the AI consent box above shows your consent, then try again.",
+      "fa": "خوانش هوش مصنوعی فعلاً برای این حساب مجاز نیست. بررسی کنید که بخش رضایت هوش مصنوعی در بالا رضایت شما را نشان دهد، سپس دوباره تلاش کنید.",
+      "ps": "د مصنوعي ځیرکتیا لوستنه اوس د دې حساب لپاره اجازه نه لري. وګورئ چې پورته د رضایت برخه ستاسو رضایت ښيي، بیا هڅه وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/analysis-errors.js",
+      "key": "invalid",
+      "en": "The source text was not accepted. Fetch the source again, or paste between 30 and 12,000 characters of the official text.",
+      "fa": "متن منبع پذیرفته نشد. منبع را دوباره بیاورید، یا بین ۳۰ تا ۱۲۰۰۰ حرف از متن رسمی را بچسپانید.",
+      "ps": "د سرچینې متن ونه منل شو. سرچینه بیا راوړئ، یا د رسمي متن له ۳۰ تر ۱۲۰۰۰ تورو پورې ولګوئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/analysis-errors.js",
+      "key": "tooLarge",
+      "en": "The source text is too long. Paste only the eligibility section and try again.",
+      "fa": "متن منبع خیلی طولانی است. فقط بخش شرایط واجد بودن را بچسپانید و دوباره تلاش کنید.",
+      "ps": "د سرچینې متن ډېر اوږد دی. یوازې د وړتوب برخه ولګوئ او بیا هڅه وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/analysis-errors.js",
+      "key": "provider",
+      "en": "The AI service did not return a usable answer. Try again in a minute; if it repeats, use the offline assessment.",
+      "fa": "سرویس هوش مصنوعی پاسخ قابل استفاده‌ای نداد. یک دقیقه بعد دوباره تلاش کنید؛ اگر تکرار شد، از بررسی آفلاین استفاده کنید.",
+      "ps": "د مصنوعي ځیرکتیا خدمت د کارولو وړ ځواب ورنکړ. یوه دقیقه وروسته بیا هڅه وکړئ؛ که تکرار شو، آفلاین ارزونه وکاروئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/analysis-errors.js",
+      "key": "reference",
+      "en": "Reference",
+      "fa": "شمارهٔ پیگیری",
+      "ps": "د تعقیب شمېره",
+      "status": "PENDING"
     }
   ],
   "checks": [
