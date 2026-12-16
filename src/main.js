@@ -631,7 +631,7 @@ function renderAccountControls(){
   button.hidden=true;
   status.textContent=feedback.host;
   const link=document.createElement('a');
-  link.className='primary-link bx-auth-primary';
+  link.className='primary-link bx-auth-main-site';
   link.href=hostNotice.productionUrl+(location.hash.startsWith('#dashboard')&&isDashboardRoute(location.hash)?location.hash:'');
   link.textContent=hostNotice.action;
   if(location.origin!==link.origin)status.after(link);

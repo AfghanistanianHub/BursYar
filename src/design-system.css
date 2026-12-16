@@ -244,7 +244,7 @@ html:has(.account-dialog[open]) {overflow:hidden}
 .site .account-dialog #account-controls,.site .account-dialog form{display:grid; gap:var(--s3)}
 .site .account-dialog .bx-auth-browse{margin-block-start:var(--s3)}
 .site .account-dialog .bx-auth-browse:not(:hover){background:var(--surface); color:var(--navy)}
-.site .account-dialog .bx-auth-primary,.site .account-dialog .bx-auth-primary:not(:hover){background:var(--navy); color:white; border-color:var(--navy)}
+.site .account-dialog .bx-auth-main-site,.site .account-dialog .bx-auth-main-site:not(:hover){background:var(--navy); color:white; border-color:var(--navy)}
 @media(max-width:640px){
  .site .account-dialog {
   inset:auto 0 0; margin:0 auto; inline-size:100%; max-inline-size:100%;

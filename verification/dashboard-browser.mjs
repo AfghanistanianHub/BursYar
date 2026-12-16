@@ -63,7 +63,7 @@ try {
       return;
     }
     if(unavailable && message.text().startsWith('Failed to load resource: the server responded with a status of 503'))return;
-    errors.push(message.text());
+    errors.push(message.text()+' @ '+message.location().url);
   });
   page.on('response', response => {
     if(response.status()<500)return;
