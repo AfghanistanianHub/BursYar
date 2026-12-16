@@ -108,6 +108,8 @@ Status: **automated first-pass corrections, not native-speaker approval.** All r
 | Pashto consent / load | `د رضایت خانې نښه کړئ`; `راوړل` for data loading | Uses an instruction for ticking a box and distinguishes loading from uploading. |
 | Pashto plan controls | `کار بشپړ ثبت کړئ`; `ستاسو له خوا سپارل شوی`; `اوسني شرطونه`; `شرطونه` | Replaces malformed controls, unclear “according to you” wording and Persian plural forms. |
 | Pashto evidence | `دا شواهد زیات یا سم کړئ`; `نیمګړي، متناقض یا بې ملاتړه شواهد` | Distinguishes evidence from a document and avoids “lost” for incomplete evidence. |
+| Dari missing / workspace / auth | `ارائه‌نشده`, `فضای کاری`, `توکن تازه‌سازی` | Replaces “lost” for absent evidence, literal desk wording and an obscure refresh-token phrase. |
+| Evidence boundary | `نشان یا برچسبی` for an application badge; `یکپارچگی ارزیابی` for assessment integrity; `حمایت مالی گزارش‌شده (تأییدنشده)` | Aligns badge, integrity and unverified-funding terminology with the underlying evidence statements. |
 
 Preserved approved names: `تأیید مدارک`, `تأیید`, `تأیید اصالت مدارک`, `د سند تایید`, `تایید`, `د سند اصالت تایید` (pinned by the existing approved v0 integration test).
 

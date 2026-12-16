@@ -596,7 +596,10 @@ function renderAccountControls(){
  if(dialog&&!trigger.hasAttribute('aria-haspopup')){
   trigger.setAttribute('aria-haspopup','dialog');
   account.addEventListener('toggle',()=>{
-   if(account.open&&!dialog.open)dialog.showModal();
+   if(account.open&&!dialog.open){
+    dialog.showModal();
+    if(!dialog.contains(document.activeElement))dialog.querySelector('button:not([hidden]):not(:disabled),a[href]')?.focus({preventScroll:true});
+   }
    else if(!account.open&&dialog.open)dialog.close();
   });
   dialog.addEventListener('close',()=>{
