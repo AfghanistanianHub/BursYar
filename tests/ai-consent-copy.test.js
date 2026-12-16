@@ -5,14 +5,14 @@ import {readFileSync} from 'node:fs';
 const source=readFileSync(new URL('../src/ai-consent.js',import.meta.url),'utf8');
 const analyzer=readFileSync(new URL('../src/analyzer.js',import.meta.url),'utf8');
 
-test('Groq consent copy exists in English, Dari and Pashto with the same keys', async () => {
+test('AI consent copy exists in English, Dari and Pashto with the same keys', async () => {
  const {aiConsentCopy}=await import('../src/ai-consent.js');
  const keys=Object.keys(aiConsentCopy.en).sort();
  for(const language of ['fa','ps']){
   assert.deepEqual(Object.keys(aiConsentCopy[language]).sort(),keys,language);
   for(const key of keys)assert.match(aiConsentCopy[language][key],/[؀-ۿ]/u,`${language}.${key}`);
  }
- for(const language of ['en','fa','ps'])assert.match(aiConsentCopy[language].note,/Groq/);
+ for(const language of ['en','fa','ps']){assert.match(aiConsentCopy[language].note,/Amazon Bedrock/);assert.doesNotMatch(JSON.stringify(aiConsentCopy[language]),/Groq/);}
 });
 
 test('the consent panel only talks to its own route and never submits the analyzer form', () => {
@@ -39,7 +39,7 @@ function fakeDocument(){
 }
 const flush=()=>new Promise(resolve=>setTimeout(resolve,0));
 const text=node=>[node.textContent,...(node.children??[]).map(text)].join(' ');
-const offer={available:true,provider:'groq',version:1,regions:['AF','CA'],consent:null};
+const offer={available:true,provider:'bedrock',version:1,regions:['AF','CA'],consent:null};
 const json=(status,body)=>({ok:status<300,status,json:async()=>body});
 
 test('the consent panel appears once Firebase reports a signed-in account, and asks for sign-in after sign-out', async () => {
@@ -166,4 +166,24 @@ test('saving or withdrawing consent is sent once, never repeated', async () => {
  give.listeners.click();
  await flush();await flush();
  assert.equal(puts,1);
+});
+
+test('the consent text names the provider the server actually offers', async () => {
+ const {mountAiConsent,consentCopyFor}=await import('../src/ai-consent.js');
+ for(const language of ['en','fa','ps']){
+  assert.match(consentCopyFor('bedrock',language).agree,/Amazon Bedrock/);
+  assert.match(consentCopyFor('groq',language).agree,/Groq/);
+  assert.match(consentCopyFor('groq',language).note,/Groq/);
+  assert.doesNotMatch(consentCopyFor('groq',language).note,/Bedrock/);
+ }
+ for(const provider of ['groq','bedrock']){
+  const anchor={before(node){anchor.panel=node;}};
+  const panel=mountAiConsent(anchor,'fa',{doc:fakeDocument(),onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>'token',fetchImpl:async()=>json(200,{...offer,provider})});
+  await panel.ready;await flush();
+  const shown=text(panel.section);
+  const name=provider==='groq'?'Groq':'Amazon Bedrock';
+  assert.match(shown,new RegExp(name));
+  assert.doesNotMatch(shown,new RegExp(provider==='groq'?'Bedrock':'Groq'));
+  panel.cleanup?.();
+ }
 });

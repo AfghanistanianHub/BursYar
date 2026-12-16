@@ -1,4 +1,4 @@
-// Student-declared consent for one external AI provider (Groq only).
+// Student-declared consent for one external AI provider (Amazon Bedrock, or Groq).
 //
 // This is an explicit, owner-enabled exception to the trusted-record rule in
 // docs/MULTI-PROVIDER-IMPLEMENTATION.md: when the reviewed provider entry sets
@@ -8,7 +8,9 @@
 // resulting policy record is marked `selfDeclared` and every other gate
 // (provider review, regions, spending, quotas, Meta restrictions) still applies.
 // Meta and Gemini can never use this path.
-export const SELF_DECLARED_PROVIDERS=Object.freeze(['groq']);
+// The first enabled entry in this order is the one offered; a consent given for
+// one provider never counts for another.
+export const SELF_DECLARED_PROVIDERS=Object.freeze(['bedrock','groq']);
 // A stored consent must be re-confirmed after this long.
 export const CONSENT_MAX_AGE_MS=180*24*60*60*1000;
 // Each derived policy record is short lived; it is rebuilt on every request.
@@ -30,15 +32,15 @@ export function selfDeclaredConsentPolicy(config){
  return null;
 }
 
-// Public, secret-free summary of why the Groq consent offer is on or off, for
+// Public, secret-free summary of why the student consent offer is on or off, for
 // /health and the startup log, so an owner can see it without an account.
 export function describeConsentSetup(config,{familyGrants=false,documents=true}={}){
  if(familyGrants)return {offered:false,reason:'family_deployment'};
  if(!documents)return {offered:false,reason:'no_document_store'};
- const p=config?.groq;
- if(p?.enabled!==true)return {offered:false,reason:'groq_not_enabled'};
- if(p.selfDeclaredConsent!==true)return {offered:false,reason:'self_declared_consent_off'};
- try{const policy=selfDeclaredConsentPolicy(config);return policy?{offered:true,regions:[...policy.regions],version:policy.version}:{offered:false,reason:'groq_not_enabled'};}
+ const enabled=SELF_DECLARED_PROVIDERS.filter(provider=>config?.[provider]?.enabled===true);
+ if(!enabled.length)return {offered:false,reason:'provider_not_enabled'};
+ if(!enabled.some(provider=>config[provider].selfDeclaredConsent===true))return {offered:false,reason:'self_declared_consent_off'};
+ try{const policy=selfDeclaredConsentPolicy(config);return policy?{offered:true,provider:policy.provider,regions:[...policy.regions],version:policy.version}:{offered:false,reason:'provider_not_enabled'};}
  catch{return {offered:false,reason:'invalid_consent_settings'};}
 }
 
