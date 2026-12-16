@@ -29,7 +29,9 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
  // evaluation must not compete with each other or with model analysis. A short
  // queue absorbs a burst instead of failing the third concurrent student.
  const activeByClass=new Map();
- const classLimit=key=>key==='analysis'?maxConcurrent:Math.max(2,Number(process.env.BURSyar_ROUTE_CONCURRENCY??4));
+ const configuredRouteLimit=Number(process.env.BURSyar_ROUTE_CONCURRENCY??4);
+ const routeLimit=Number.isSafeInteger(configuredRouteLimit)&&configuredRouteLimit>=2&&configuredRouteLimit<=64?configuredRouteLimit:4;
+ const classLimit=key=>key==='analysis'?maxConcurrent:routeLimit;
  async function acquire(key,waitMs=2000){
   const started=Date.now();
   while((activeByClass.get(key)??0)>=classLimit(key)){
@@ -227,7 +229,8 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
    if(adapter.provider!==(context.provider??'meta'))return refuse(403,{error:'Analysis unavailable for this request'},'adapter','provider_mismatch',{provider:context.provider??null});
    if(!canInfer(adapter.provider))return refuse(503,{error:'Analysis unavailable'},'adapter','spending_not_approved',{provider:adapter.provider});
    if(res.destroyed)return;
-   if(privacyGuard && adapter.provider!=='self_hosted'){
+   if(adapter.provider!=='self_hosted'){
+     if(typeof privacyGuard!=='function')return refuse(503,{error:'Analysis unavailable'},'privacy','privacy_guard_unavailable',{provider:adapter.provider});
     let blocked;
     try{blocked=await privacyGuard(input.text,pending.signal);}catch{return refuse(503,{error:'Analysis unavailable'},'privacy','privacy_guard_unavailable',{provider:adapter.provider});}
     if(res.destroyed)return;
@@ -276,3 +279,4 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
  server.requestTimeout=15000;server.headersTimeout=10000;server.timeout=MAX_META_TIMEOUT_MS+10000;
  return server;
 }
+
