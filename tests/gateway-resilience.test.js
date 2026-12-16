@@ -57,8 +57,13 @@ test('a storage fault is a retryable 503, not a client-shaped 422',async()=>{
  }finally{server.close();rmSync(dir,{recursive:true,force:true});}
 });
 
-test('one saturated route class does not consume another class capacity',async()=>{
- const {dir,documents,server}=fixture({maxConcurrent:2});
+for(const setting of [undefined,'invalid','999999999'])test(`one saturated route class does not consume another class capacity (setting: ${setting??'default'})`,async()=>{
+ const previous=process.env.BURSyar_ROUTE_CONCURRENCY;
+ if(setting===undefined)delete process.env.BURSyar_ROUTE_CONCURRENCY;else process.env.BURSyar_ROUTE_CONCURRENCY=setting;
+ let resources;
+ try{resources=fixture({maxConcurrent:2});}
+ finally{if(previous===undefined)delete process.env.BURSyar_ROUTE_CONCURRENCY;else process.env.BURSyar_ROUTE_CONCURRENCY=previous;}
+ const {dir,documents,server}=resources;
  const base=await listen(server);
  try{
   const original=documents.list.bind(documents);
