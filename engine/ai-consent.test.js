@@ -117,12 +117,12 @@ test('consent routes: signed-in student only, never through a family route, hidd
  assert.equal((await (await call('student')).json()).consent,null);
 });
 
-test('consent setup summary names why the Groq offer is off',()=>{
+test('consent setup summary names the offered provider or why the offer is off',()=>{
  const groq={enabled:true,provider:'groq',selfDeclaredConsent:true,consentVersion:1,regions:['AF','CA']};
- assert.deepEqual(describeConsentSetup({groq}),{offered:true,regions:['AF','CA'],version:1});
+ assert.deepEqual(describeConsentSetup({groq}),{offered:true,provider:'groq',regions:['AF','CA'],version:1});
  assert.deepEqual(describeConsentSetup({groq},{familyGrants:true}),{offered:false,reason:'family_deployment'});
  assert.deepEqual(describeConsentSetup({groq},{documents:false}),{offered:false,reason:'no_document_store'});
- assert.deepEqual(describeConsentSetup({}),{offered:false,reason:'groq_not_enabled'});
+ assert.deepEqual(describeConsentSetup({}),{offered:false,reason:'provider_not_enabled'});
  assert.deepEqual(describeConsentSetup({groq:{...groq,selfDeclaredConsent:undefined}}),{offered:false,reason:'self_declared_consent_off'});
  assert.deepEqual(describeConsentSetup({groq:{...groq,consentVersion:0}}),{offered:false,reason:'invalid_consent_settings'});
 });

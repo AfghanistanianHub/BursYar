@@ -18,15 +18,20 @@ if(!Number.isInteger(port)||port<1||port>65535)throw Error('Invalid PORT');
 if(!env.BURSYAR_ORIGIN||!['http:','https:'].includes(new URL(env.BURSYAR_ORIGIN).protocol)||new URL(env.BURSYAR_ORIGIN).origin!==env.BURSYAR_ORIGIN)throw Error('Exact BURSYAR_ORIGIN required');
 const integer=name=>{const n=Number(env[name]);if(!Number.isSafeInteger(n)||n<1)throw Error(`Positive ${name} required`);return n;};
 // No file => deterministic-only startup; credentials alone never enable a provider.
-const config=(await readPrivateSetting(env,'BURSYAR_PROVIDER_CONFIG','BURSYAR_PROVIDER_JSON'))??{};
-if(!config||typeof config!=='object'||Array.isArray(config))throw Error('Provider configuration object required');
+const baseConfig=(await readPrivateSetting(env,'BURSYAR_PROVIDER_CONFIG','BURSYAR_PROVIDER_JSON'))??{};
+if(!baseConfig||typeof baseConfig!=='object'||Array.isArray(baseConfig))throw Error('Provider configuration object required');
+// The reviewed Amazon Bedrock entry may be kept in its own setting, so it can be
+// added without rewriting the rest of the provider configuration.
+const bedrockConfig=await readPrivateSetting(env,'BURSYAR_BEDROCK_CONFIG','BURSYAR_BEDROCK_JSON');
+if(bedrockConfig!==undefined&&bedrockConfig!==null&&(typeof bedrockConfig!=='object'||Array.isArray(bedrockConfig)))throw Error('Bedrock configuration object required');
+const config=bedrockConfig?{...baseConfig,bedrock:bedrockConfig}:baseConfig;
 const providers={},quotas=[];
-for(const provider of ['meta','gemini','self_hosted','experiential','groq']){
+for(const provider of ['meta','gemini','self_hosted','experiential','groq','bedrock']){
  const p=config[provider]??{};
  // Family service is a separate product boundary. Meta/Gemini are disabled in
  // any deployment that provisions guardian grants, irrespective of caller age.
  const enabled=p.enabled===true&&(!env.BURSYAR_FAMILY_GRANTS||provider==='self_hosted');
- const adapter=createProvider({...p,provider,enabled,key:provider==='meta'?env.META_API_KEY:provider==='gemini'?env.GEMINI_API_KEY:provider==='experiential'?env.EXPLABS_API_KEY:provider==='groq'?env.GROQ_API_KEY:env.QWEN_API_KEY,model:p.model??(provider==='meta'?'muse-spark-1.3':undefined)});
+ const adapter=createProvider({...p,provider,enabled,key:provider==='meta'?env.META_API_KEY:provider==='gemini'?env.GEMINI_API_KEY:provider==='experiential'?env.EXPLABS_API_KEY:provider==='groq'?env.GROQ_API_KEY:provider==='bedrock'?env.BEDROCK_API_KEY?.trim():env.QWEN_API_KEY,model:p.model??(provider==='meta'?'muse-spark-1.3':undefined)});
  if(adapter.available){
   if(p.costReviewed!==true||!(p.worstCaseUsdPerUnit>0)||!Number.isFinite(p.worstCaseUsdPerUnit)||!(p.spendLimitUSD>0)||!Number.isFinite(p.spendLimitUSD))throw Error('Reviewed provider spending bound required');
   const lifetimeUnits=Math.min(integer('BURSYAR_LIFETIME_UNITS'),Math.floor(p.spendLimitUSD/p.worstCaseUsdPerUnit));
@@ -97,5 +102,5 @@ if(isIsolatedReview){
 }
 server.listen(port,listenHost(env));
 console.log(formatCapabilities(capabilities));
-console.log(groqConsent.offered?`Groq student consent offered (${groqConsent.regions.join(',')}).`:`Groq student consent off: ${groqConsent.reason}.`);
+console.log(groqConsent.offered?`Student AI consent offered for ${groqConsent.provider} (${groqConsent.regions.join(',')}).`:`Student AI consent off: ${groqConsent.reason}.`);
 for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>{server.close(()=>{for(const quota of quotas)quota.close();verifications?.close();documents?.close();process.exit(0);});server.closeIdleConnections();});

@@ -37,6 +37,14 @@ services:
       # Optional: Groq provider key, only with a reviewed "groq" provider entry.
       - key: GROQ_API_KEY
         sync: false
+      # Amazon Bedrock API key (Bearer), only with a reviewed "bedrock" entry in
+      # BURSYAR_BEDROCK_JSON. Set in the Render dashboard; never in this file.
+      - key: BEDROCK_API_KEY
+        sync: false
+      # Reviewed Amazon Bedrock provider entry (no credentials), kept separate
+      # from BURSYAR_PROVIDER_JSON so it can be added on its own.
+      - key: BURSYAR_BEDROCK_JSON
+        sync: false
       # Durable storage for documents, profiles and quota reservations.
       - key: BURSYAR_QUOTA_STORAGE
         value: supabase

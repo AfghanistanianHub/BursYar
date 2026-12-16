@@ -5,14 +5,14 @@ import {readFileSync} from 'node:fs';
 const source=readFileSync(new URL('../src/ai-consent.js',import.meta.url),'utf8');
 const analyzer=readFileSync(new URL('../src/analyzer.js',import.meta.url),'utf8');
 
-test('Groq consent copy exists in English, Dari and Pashto with the same keys', async () => {
+test('AI consent copy exists in English, Dari and Pashto with the same keys', async () => {
  const {aiConsentCopy}=await import('../src/ai-consent.js');
  const keys=Object.keys(aiConsentCopy.en).sort();
  for(const language of ['fa','ps']){
   assert.deepEqual(Object.keys(aiConsentCopy[language]).sort(),keys,language);
   for(const key of keys)assert.match(aiConsentCopy[language][key],/[؀-ۿ]/u,`${language}.${key}`);
  }
- for(const language of ['en','fa','ps'])assert.match(aiConsentCopy[language].note,/Groq/);
+ for(const language of ['en','fa','ps']){assert.match(aiConsentCopy[language].note,/Amazon Bedrock/);assert.doesNotMatch(JSON.stringify(aiConsentCopy[language]),/Groq/);}
 });
 
 test('the consent panel only talks to its own route and never submits the analyzer form', () => {
@@ -39,7 +39,7 @@ function fakeDocument(){
 }
 const flush=()=>new Promise(resolve=>setTimeout(resolve,0));
 const text=node=>[node.textContent,...(node.children??[]).map(text)].join(' ');
-const offer={available:true,provider:'groq',version:1,regions:['AF','CA'],consent:null};
+const offer={available:true,provider:'bedrock',version:1,regions:['AF','CA'],consent:null};
 const json=(status,body)=>({ok:status<300,status,json:async()=>body});
 
 test('the consent panel appears once Firebase reports a signed-in account, and asks for sign-in after sign-out', async () => {
