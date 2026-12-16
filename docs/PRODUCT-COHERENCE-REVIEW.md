@@ -52,3 +52,16 @@ Owner procedure when an approved synthetic account exists:
 3. Save a declared profile, upload a synthetic TXT document, review its extracted fields, assess a reviewed scholarship, and save the action plan.
 4. Press **Sync now**, reload, confirm the plan remains, sign out, sign in again, and confirm the account copy returns.
 5. Record the tested commit/build stamp, origin, locale, result and any failure code. Do not record credentials or personal data. A successful health check is not proof of scanner or inference readiness.
+
+### Final automated regression run
+
+GitHub Actions run [`49754035755`](https://github.com/AfghanistanianHub/BursYar/actions/runs/49754035755), job `153272239000`, at verified code commit `788a393` finished in 8m29s. Every product verification step passed. The only failing step is the scholarship freshness release gate, with the same eight overdue rows and no check-date or source changes.
+
+- Node unit, integration and multilingual tests: 868 tests, 863 passed, 5 skipped, 0 failed.
+- Deterministic evaluation: 60/60 passed.
+- Public route matrix: 72 screenshots across 4 routes × 3 locales (en/fa/ps) × 6 widths (320, 390, 768, 1024, 1280, 1440), including WCAG 2.2 AA automated axe, labels, control targets, reflow, reduced motion, keyboard skip link and mobile menu, and dialog modality, focus, Escape dismissal and focus restoration. The dialog checks now pass in every locale and width.
+- Research browser, signed-out browser, localized auth feedback, mocked browser matrix, dashboard browser, dashboard visual, document review, document library, plan tasks, empty plan, real OCR and the cold-mobile baseline comparison all passed.
+- The public-route focus check exposed two product issues, both fixed: a late auth-state re-render replaced the focused account control while the dialog was open, and the lazy dashboard mount re-inserted `#account-controls` into the same dialog, removing the focused node. The account dialog now keeps keyboard focus inside the modal across both paths.
+- The mocked journey still verifies UI, local plan storage and test API contracts, not live account persistence. Hosted Google sign-in, durable save/sync and scanner/provider readiness remain unverified for the reasons above.
+
+The documentation-only commit after `788a393` records this run and changes no application code. This run is not native-speaker linguistic approval, assistive-technology acceptance, hosted sign-in/persistence verification or release approval. The eight overdue scholarship rows, hosted save/sync with an approved synthetic account, hosted Bedrock/consent/scanner readiness and assistive-technology acceptance remain release blockers.
