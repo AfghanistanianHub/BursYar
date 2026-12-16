@@ -2,7 +2,7 @@ import {createSourceTransport,extractArticle,retrievePublicPage,SourceFailure} f
 
 // Operator research permits larger scholarship pages than interactive previews,
 // but still bounds wire bytes, extraction length, redirects and total time.
-const transport=createSourceTransport(undefined,{maxBytes:2*1024*1024,userAgent:'BursYar-ResearchRecheck/1.0 (+https://github.com/AfghanistanianHub/BursYar)'});
+const transport=createSourceTransport(undefined,{maxBytes:2*1024*1024,allowCompression:true,userAgent:'BursYar-ResearchRecheck/1.0 (+https://github.com/AfghanistanianHub/BursYar)'});
 export async function readResearchPage(value,{resolve,transport:retrieve=transport,timeoutMs=20000}={}){
  const signal=AbortSignal.timeout(timeoutMs);
  const abort=new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(new SourceFailure('timeout')),{once:true}));
