@@ -67,6 +67,14 @@ jobs:
       - if: success() || failure()
         run: node verification/dashboard-visual.mjs
       - if: success() || failure()
+        run: node verification/document-review-browser.mjs
+      - if: success() || failure()
+        run: node verification/document-library-browser.mjs
+      - if: success() || failure()
+        run: node verification/plan-tasks-browser.mjs
+      - if: success() || failure()
+        run: node verification/empty-plan-browser.mjs
+      - if: success() || failure()
         run: npm run test:ocr
       - name: Scholarship freshness (release gate)
         if: success() || failure()

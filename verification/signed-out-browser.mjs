@@ -13,7 +13,7 @@ const authModes = {
 };
 const reasons = {
   en: 'Sign in to open your dashboard.',
-  fa: 'برای باز کردن پیشخوان وارد حساب شوید.',
+  fa: 'برای باز کردن صفحۀ کاری وارد حساب شوید.',
   ps: 'د خپلې کاري پاڼې د پرانیستلو لپاره ننوځئ.'
 };
 const server = await createServer({server:{host:'127.0.0.1',port:0}});

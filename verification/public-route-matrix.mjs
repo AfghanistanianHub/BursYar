@@ -1,7 +1,9 @@
-// Public route and keyboard checks against the built SPA. No live identity, API
-// calls, personal files or inference. Screenshots are viewport-sized evidence.
+// Public route, WCAG 2.2 AA, touch-target and keyboard checks against the built
+// SPA. No live identity, API calls, personal files or inference. Screenshots are
+// viewport-sized evidence; automated axe checks are not assistive-technology tests.
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {chromium,expect} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 import {preview} from 'vite';
 
 const output='verification/artifacts/public-route-matrix';
@@ -26,6 +28,8 @@ try{
    const errors=[];
    page.on('pageerror',error=>errors.push(error.message));
    const cases=[['home','','#bx-hero-title'],['find','#/find','#research-search'],['check','#/check','#source-url'],['prepare','#/prepare','#document-upload-form']];
+   const labelled={find:'#research-search',check:'#source-url',prepare:'#document-upload-form input[type=file]'};
+   const status={find:'#research-explorer [role=status]',check:'#source-status',prepare:'#documents [role=status]'};
    for(const [name,hash,ready] of cases){
     await page.goto(`${origin}/?view=${name}${hash}`);
     await expect(page.locator('html')).toHaveAttribute('lang',language);
@@ -42,17 +46,34 @@ try{
      expect(bounds.y).toBeGreaterThanOrEqual(header.height-1);
      expect(bounds.y+bounds.height).toBeLessThan(450);
     }else await expect(page.locator('.v0-card')).not.toContainText('87%');
+    if(labelled[name])expect(await page.locator(labelled[name]).evaluate(el=>el.labels?.length??0),`${name}/${language}/label`).toBeGreaterThan(0);
+    if(status[name])await expect(page.locator(status[name]).first()).toBeAttached();
+    if(language!=='en'&&name==='check')await expect(page.locator('#source-url')).toHaveAttribute('dir','ltr');
     await page.evaluate(()=>document.fonts.ready);
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),`${name}/${language}/${width} reflow`).toBeLessThanOrEqual(1);
+    const motion=await page.evaluate(()=>({reduce:matchMedia('(prefers-reduced-motion: reduce)').matches,scroll:getComputedStyle(document.documentElement).scrollBehavior}));
+    expect(motion.reduce).toBe(true);
+    expect(motion.scroll).toBe('auto');
+    const small=await page.evaluate(()=>[...document.querySelectorAll('button,select,summary,input[type=checkbox],input[type=radio]')]
+     .filter(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return r.width>1&&r.height>1&&s.visibility!=='hidden'&&s.display!=='none'&&!el.matches(':disabled');})
+     .map(el=>{const r=el.getBoundingClientRect();return {tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className.slice(0,60):'',w:Math.round(r.width*10)/10,h:Math.round(r.height*10)/10};})
+     .filter(item=>item.w<23.5||item.h<23.5));
+    expect(small,`${name}/${language}/${width} targets below 24px`).toEqual([]);
+    const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+    expect(axe.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})),`${name}/${language}/${width} axe`).toEqual([]);
     const file=`${name}-${language}-${width}.png`;
     await page.screenshot({path:`${output}/${file}`});
-    report.push({name,language,width,file});
+    report.push({name,language,width,file,axeViolations:axe.violations.length});
    }
    await page.goto(origin+'/?keyboard=1#/find');
    await page.keyboard.press('Tab');
    const skip=page.locator('.site > .skip-link');
    await expect(skip).toBeFocused();
    await expect(skip).toBeInViewport();
+   const focus=await skip.evaluate(el=>{const style=getComputedStyle(el),rect=el.getBoundingClientRect();return {outline:style.outlineStyle,width:parseFloat(style.outlineWidth),top:rect.top};});
+   expect(focus.outline).not.toBe('none');
+   expect(focus.width).toBeGreaterThanOrEqual(2);
+   expect(focus.top).toBeGreaterThanOrEqual(0);
    await page.keyboard.press('Enter');
    await expect(page.locator('#bx-workbench-title')).toBeFocused();
    await expect(page).toHaveURL(/#\/find$/);
@@ -72,10 +93,22 @@ try{
     await expect(nav).toBeHidden();
     await expect(summary).toBeFocused();
    }
+   if(width===390){
+    await page.goto(origin+'/');
+    await expect(page.locator('#bx-hero-title')).toBeVisible();
+    const account=page.locator('.site details.account');
+    await account.locator('> summary').click();
+    const dialog=account.locator('.account-dialog');
+    await expect(dialog).toBeVisible();
+    expect(await dialog.evaluate(el=>el.matches(':modal')&&(el===document.activeElement||el.contains(document.activeElement)))).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(account.locator('> summary')).toBeFocused();
+   }
    expect(errors).toEqual([]);
   }finally{await context.close();}
  }
- console.log(JSON.stringify({event:'public_route_visual_matrix',routes:4,locales:3,widths:6,screenshots:report.length}));
+ console.log(JSON.stringify({event:'public_route_visual_matrix',routes:4,locales:3,widths:6,screenshots:report.length,wcag:'2.2 AA automated axe; keyboard, labels, targets, reflow, reduced motion and dialog focus checked; no assistive technology test'}));
 }finally{
  writeFileSync(`${output}/report.json`,JSON.stringify(report,null,2));
  await browser?.close();
