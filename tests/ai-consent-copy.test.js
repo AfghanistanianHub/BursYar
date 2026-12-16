@@ -167,3 +167,23 @@ test('saving or withdrawing consent is sent once, never repeated', async () => {
  await flush();await flush();
  assert.equal(puts,1);
 });
+
+test('the consent text names the provider the server actually offers', async () => {
+ const {mountAiConsent,consentCopyFor}=await import('../src/ai-consent.js');
+ for(const language of ['en','fa','ps']){
+  assert.match(consentCopyFor('bedrock',language).agree,/Amazon Bedrock/);
+  assert.match(consentCopyFor('groq',language).agree,/Groq/);
+  assert.match(consentCopyFor('groq',language).note,/Groq/);
+  assert.doesNotMatch(consentCopyFor('groq',language).note,/Bedrock/);
+ }
+ for(const provider of ['groq','bedrock']){
+  const anchor={before(node){anchor.panel=node;}};
+  const panel=mountAiConsent(anchor,'fa',{doc:fakeDocument(),onAuth:async callback=>{callback({uid:'student'});return ()=>{};},getToken:async()=>'token',fetchImpl:async()=>json(200,{...offer,provider})});
+  await panel.ready;await flush();
+  const shown=text(panel.section);
+  const name=provider==='groq'?'Groq':'Amazon Bedrock';
+  assert.match(shown,new RegExp(name));
+  assert.doesNotMatch(shown,new RegExp(provider==='groq'?'Bedrock':'Groq'));
+  panel.cleanup?.();
+ }
+});

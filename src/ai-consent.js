@@ -11,6 +11,21 @@ export const aiConsentCopy={
  ps:{title:'د Amazon Bedrock مصنوعي ځیرکتیا اختیاري لوستنه',note:'د بورس د پاڼې د مصنوعي ځیرکتیا لوستنې لپاره، هغه متن چې تاسو یې ورکوئ Amazon Bedrock ته لېږل کېږي، چې د امریکايي شرکت Amazon Web Services (AWS) یو خدمت دی. AWS وايي چې Bedrock دا متن نه ساتي او د ماډلونو د روزنې لپاره یې نه کاروي. شخصي معلومات مه ورکوئ. هر وخت کولای شئ خپل رضایت بېرته واخلئ.',adult:'زه ۱۸ کلن یا تر دې زیات یم.',country:'هغه هېواد چې اوس پکې یم',other:'بل هېواد',agree:'زه منم چې کوم د بورس متن د څېړنې لپاره ورکوم Amazon Bedrock ته ولېږل شي.',give:'رضایت ورکول',withdraw:'رضایت بېرته اخیستل',given:'تاسو په {date} رضایت ورکړ ({country}).',withdrawn:'رضایت بېرته واخیستل شو. نور څه Amazon Bedrock ته نه لېږل کېږي.',required:'دواړه چوکاټونه په نښه کړئ او خپل هېواد وټاکئ.',region:'د مصنوعي ځیرکتیا لوستنه لا په دې هېواد کې نشته. له مصنوعي ځیرکتیا پرته ارزونه لا هم شته.',error:'ستاسو انتخاب ونه ساتل شو. هېڅ شی بدل نه شو.',saved:'رضایت وساتل شو. اوس کولای شئ د مصنوعي ځیرکتیا لوستنه وغواړئ.',busy:'ساتل کېږي…',notEnrolled:'ستاسو حساب لا د بورس‌یار د ازمایښتي پړاو لپاره نه دی تایید شوی، نو د مصنوعي ځیرکتیا لوستنه نشته. له بورس‌یار ټیم وغواړئ چې تایید یې کړي.',loadError:'د دې حساب لپاره د مصنوعي ځیرکتیا لوستنه ونه کتل شوه. د بیا هڅې لپاره پاڼه بیا پرانیزئ.',signIn:'د Amazon Bedrock سره د مصنوعي ځیرکتیا لوستنې د ټاکلو لپاره، په خپل تایید شوي حساب ننوځئ.',checking:'د دې حساب لپاره د مصنوعي ځیرکتیا لوستنه کتل کېږي…'}
 };
 
+// The same panel, when the server offers Groq instead of Amazon Bedrock. The
+// disclosure always names the provider the consent is actually given for.
+export const aiConsentProviderCopy={
+ groq:{
+  en:{title:'Optional AI reading with Groq',note:'For an AI reading of a scholarship page, the text you paste is sent to Groq, a US company. Groq says it does not keep this text by default. Do not paste personal details. You can withdraw at any time.',agree:'I agree that the scholarship text I paste for analysis is sent to Groq.',withdrawn:'Consent withdrawn. Nothing more will be sent to Groq.',signIn:'Sign in with your approved account to choose AI reading with Groq.'},
+  fa:{title:'خوانش اختیاری با هوش مصنوعی Groq',note:'برای خوانش هوش مصنوعی از صفحهٔ بورسیه، متنی که می‌چسپانید به Groq، یک شرکت امریکایی، فرستاده می‌شود. Groq می‌گوید این متن را به‌طور پیش‌فرض نگه نمی‌دارد. اطلاعات شخصی خود را نچسپانید. هر وقت بخواهید می‌توانید رضایت خود را پس بگیرید.',agree:'موافقم متن بورسیه‌ای که برای بررسی می‌چسپانم به Groq فرستاده شود.',withdrawn:'رضایت پس گرفته شد. دیگر چیزی به Groq فرستاده نمی‌شود.',signIn:'برای انتخاب خوانش هوش مصنوعی با Groq، با حساب تأییدشدهٔ خود وارد شوید.'},
+  ps:{title:'د Groq مصنوعي ځیرکتیا اختیاري لوستنه',note:'د بورس د پاڼې د مصنوعي ځیرکتیا لوستنې لپاره، هغه متن چې تاسو یې ورکوئ Groq ته لېږل کېږي، چې یو امریکايي شرکت دی. Groq وايي چې دا متن په عادي ډول نه ساتي. شخصي معلومات مه ورکوئ. هر وخت کولای شئ خپل رضایت بېرته واخلئ.',agree:'زه منم چې کوم د بورس متن د څېړنې لپاره ورکوم Groq ته ولېږل شي.',withdrawn:'رضایت بېرته واخیستل شو. نور څه Groq ته نه لېږل کېږي.',signIn:'د Groq سره د مصنوعي ځیرکتیا لوستنې د ټاکلو لپاره، په خپل تایید شوي حساب ننوځئ.'}
+ }
+};
+export function consentCopyFor(provider,language){
+ const base=aiConsentCopy[language]??aiConsentCopy.en;
+ const override=aiConsentProviderCopy[provider];
+ return override?{...base,...(override[language]??override.en)}:base;
+}
+
 function countryName(code,language){
  try{return new Intl.DisplayNames([language],{type:'region'}).of(code)??code;}catch{return code;}
 }
@@ -28,11 +43,11 @@ const transient=error=>Object.assign(error,{transient:true});
 
 // Returns the panel element (hidden until the server offers consent).
 export function mountAiConsent(before,language,{fetchImpl=(...args)=>fetch(...args),getToken=getInferenceToken,onAuth=onAuthChange,doc=globalThis.document,wakeMs=WAKE_MS,sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),now=()=>Date.now()}={}){
- const t=aiConsentCopy[language]??aiConsentCopy.en;
+ let t=consentCopyFor(null,language);
  const make=(tag,parent,text)=>{const node=doc.createElement(tag);if(text!==undefined)node.textContent=text;parent?.append(node);return node;};
  const section=make('section');section.className='ai-consent';section.hidden=true;section.setAttribute('aria-labelledby','ai-consent-title');
  const title=make('h3',section,t.title);title.id='ai-consent-title';
- make('p',section,t.note);
+ const note=make('p',section,t.note);
  const body=make('div',section);
  const status=make('p',section);status.className='ai-consent-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
  before?.before?.(section);
@@ -58,6 +73,8 @@ export function mountAiConsent(before,language,{fetchImpl=(...args)=>fetch(...ar
  };
  function render(){
   body.replaceChildren();
+  // Name the provider the server actually offers (Bedrock unless only Groq is on).
+  t=consentCopyFor(offer?.provider??null,language);title.textContent=t.title;note.textContent=t.note;
   // A signed-in account the server refuses gets a reason, not a silent gap.
   if(offer?.blocked){section.hidden=false;make('p',body,offer.blocked==='notEnrolled'?t.notEnrolled:t.loadError);return;}
   if(offer?.signIn){section.hidden=false;make('p',body,t.signIn);return;}
@@ -105,7 +122,7 @@ export function mountAiConsent(before,language,{fetchImpl=(...args)=>fetch(...ar
   const response=await fetchImpl('/api/ai-consent',{method:'GET',credentials:apiCredentials(),signal:AbortSignal.timeout(20000)}).catch(error=>{throw transient(Object.assign(Error('unreachable'),{cause:error}));});
   const data=await response.json().catch(()=>null);
   if(typeof data?.available!=='boolean')throw response.status>=500||response.ok||!data?transient(Error('unexpected')):Error('unavailable');
-  return data.available?{signIn:true}:null;
+  return data.available?{signIn:true,provider:typeof data.provider==='string'?data.provider:null}:null;
  };
  const publicOffer=current=>untilAwake(publicRead,current).catch(()=>({blocked:'error'}));
  const signedOut=current=>publicOffer(current).then(next=>{if(alive&&current===generation){offer=next;render();}});
