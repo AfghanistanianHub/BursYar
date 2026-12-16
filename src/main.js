@@ -315,12 +315,9 @@ document.querySelector('#language').addEventListener('change',e=>{
  syncPublicRoute({focus:false,scroll:false});
  window.scrollTo({top:y,behavior:'instant'});
  // The dashboard is a lazy mount and replaces the hidden public picker.
- if(signedIn&&isDashboardRoute(location.hash)){
-  const generation=mountGeneration;
-  void ensureMount('dashboard').then(()=>{
-   if(generation===mountGeneration)document.querySelector('#student-dashboard:not([hidden]) #dashboard-language')?.focus({preventScroll:true});
-  });
- }else document.querySelector('#language')?.focus({preventScroll:true});
+ const focusLanguage=()=>document.querySelector('#student-dashboard:not([hidden]) #dashboard-language, .site:not([hidden]) #language')?.focus({preventScroll:true});
+ if(signedIn&&isDashboardRoute(location.hash)){const generation=mountGeneration;void ensureMount('dashboard').then(()=>{if(generation===mountGeneration)focusLanguage();});}
+ else focusLanguage();
 });
 document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>{const panel=document.querySelector(el.dataset.open);if(panel)panel.open=true;if(el.dataset.open==='#eligibility-example')void ensureMount('eligibility').then(()=>{document.querySelector('#eligibility-example')?.setAttribute('open','');});}));
 const menu=document.querySelector('.bx-menu');
