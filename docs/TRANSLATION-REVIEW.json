@@ -1169,6 +1169,14 @@
     },
     {
       "source": "src/analysis-errors.js",
+      "key": "starting",
+      "en": "Starting the BursYar server. This can take up to a minute; please keep this page open.",
+      "fa": "سرور بورس‌یار در حال روشن شدن است. این کار تا یک دقیقه طول می‌کشد؛ لطفاً این صفحه را باز نگه دارید.",
+      "ps": "د بورس‌یار سرور پیلېږي. دا تر یوې دقیقې وخت نیسي؛ مهرباني وکړئ دا پاڼه پرانیستې وساتئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/analysis-errors.js",
       "key": "waking",
       "en": "The BursYar server was starting up. Wait a minute and try again.",
       "fa": "سرور بورس‌یار در حال روشن شدن بود. یک دقیقه صبر کنید و دوباره تلاش کنید.",

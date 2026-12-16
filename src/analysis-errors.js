@@ -12,6 +12,7 @@
 export const analysisFailureCopy = {
  en: {
   protection: 'Your access to this protected site has expired. Reload the page, sign in again if asked, and try once more.',
+  starting: 'Starting the BursYar server. This can take up to a minute; please keep this page open.',
   waking: 'The BursYar server was starting up. Wait a minute and try again.',
   network: 'BursYar could not be reached. Check your connection, reload the page and try again.',
   notEnrolled: 'This account is not approved for the BursYar pilot yet, so it cannot ask for an AI reading.',
@@ -23,6 +24,7 @@ export const analysisFailureCopy = {
  },
  fa: {
   protection: 'دسترسی شما به این سایت محافظت‌شده تمام شده است. صفحه را دوباره بارگذاری کنید، اگر خواسته شد دوباره وارد شوید و یک بار دیگر تلاش کنید.',
+  starting: 'سرور بورس‌یار در حال روشن شدن است. این کار تا یک دقیقه طول می‌کشد؛ لطفاً این صفحه را باز نگه دارید.',
   waking: 'سرور بورس‌یار در حال روشن شدن بود. یک دقیقه صبر کنید و دوباره تلاش کنید.',
   network: 'به بورس‌یار دسترسی پیدا نشد. اتصال اینترنت را بررسی کنید، صفحه را دوباره بارگذاری کنید و دوباره تلاش کنید.',
   notEnrolled: 'این حساب هنوز برای آزمایش بورس‌یار تأیید نشده است، پس نمی‌تواند خوانش هوش مصنوعی بخواهد.',
@@ -34,6 +36,7 @@ export const analysisFailureCopy = {
  },
  ps: {
   protection: 'دې خوندي سایټ ته ستاسو لاسرسی پای ته رسېدلی. پاڼه بیا پرانیزئ، که وغوښتل شول بیا ننوځئ او یو ځل بیا هڅه وکړئ.',
+  starting: 'د بورس‌یار سرور پیلېږي. دا تر یوې دقیقې وخت نیسي؛ مهرباني وکړئ دا پاڼه پرانیستې وساتئ.',
   waking: 'د بورس‌یار سرور د پیل په حال کې و. یوه دقیقه صبر وکړئ او بیا هڅه وکړئ.',
   network: 'بورس‌یار ته لاسرسی ونه شو. خپل انټرنېټ وګورئ، پاڼه بیا پرانیزئ او بیا هڅه وکړئ.',
   notEnrolled: 'دا حساب لا د بورس‌یار آزمېښت لپاره نه دی تایید شوی، نو د مصنوعي ځیرکتیا لوستنه نشي غوښتلای.',
