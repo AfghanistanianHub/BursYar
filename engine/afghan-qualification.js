@@ -65,6 +65,8 @@ export function qualificationActions(qualification) {
   ...(qualification.graduationCertificate === 'missing' ? [make('ask_for_accepted_graduation_evidence','graduation_certificate_or_written_admissions_response','evidence_received')] : []),
   ...(qualification.transcript === 'missing' ? [make('ask_for_accepted_transcript_evidence','transcript_or_written_admissions_response','evidence_received')] : []),
   ...(['interrupted','in_progress'].includes(qualification.completion) ? [make('ask_about_partial_study','completed_coursework_and_attendance_records','institution_reviews_partial_study')] : []),
+  ...(qualification.classification==='technical_vocational' ? [make('ask_about_vocational_progression','class_14_diploma_and_programme_entry_requirements','receiving_institution_responds')] : []),
+  ...(qualification.classification==='first_professional_degree' ? [make('check_professional_recognition','degree_transcript_and_receiving_regulator_requirements','receiving_regulator_responds')] : []),
   make('request_institution_specific_recognition','written_decision_for_selected_programme','receiving_institution_responds')
  ];
 }
