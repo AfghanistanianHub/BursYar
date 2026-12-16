@@ -78,6 +78,7 @@ html[lang=fa] .site :is(h1,h2,h3,h4),html[lang=ps] .site :is(h1,h2,h3,h4){font-f
 html[lang=fa] .site,html[lang=ps] .site{letter-spacing:0}
 .site ::selection{background:var(--accent-soft); color:var(--ink)}
 .site a{color:inherit; text-underline-offset:3px}
+.site a.skip-link{color:#fff}
 html[dir=rtl] .site :is(a,button.text-button){text-underline-offset:.24em; text-decoration-skip-ink:auto}
 .bx-eyebrow{font-family:var(--font-ui); font-size:var(--text-micro); font-weight:600;
  letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin:0 0 var(--s3)}
