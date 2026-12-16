@@ -614,6 +614,9 @@ function renderAccountControls(){
    if(event.target===dialog&&(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom))dialog.close();
   });
  }
+ // A late auth result can rebuild these controls while the dialog is open:
+ // replacing the focused button would drop focus out of the modal dialog.
+ const hadDialogFocus=!!dialog?.open&&(root.contains(document.activeElement)||document.activeElement===dialog);
  root.replaceChildren();
  const copy=({
   en:{title:'Your workspace',browse:'Continue browsing',close:'Close',login:'Sign in with Google',logout:'Sign out',name:'Signed in as'},
@@ -649,6 +652,7 @@ function renderAccountControls(){
  }
  root.append(identity,button,status);
  if(!signedIn&&!hostNotice.available)showUnavailable();
+ if(dialog?.open&&hadDialogFocus&&!dialog.contains(document.activeElement))dialog.querySelector('button:not([hidden]):not(:disabled),a[href]')?.focus({preventScroll:true});
  button.addEventListener('click',async()=>{
   button.disabled=true;
   status.textContent='';
