@@ -14,8 +14,10 @@ The existing Amazon Bedrock integration for student AI readings is untouched.
 - There is no AWS SDK client, EventBridge rule, Lambda, SQS, DynamoDB, S3,
   CloudWatch or CodeBuild resource in the repository.
 - The existing scheduled research freshness check runs in GitHub Actions
-  (`.github/workflows/research-freshness.yml`) and uses no AWS resources. The
-  monitor CLI can be scheduled there or from EventBridge once authorized.
+  (`.github/workflows/research-freshness.yml`) and uses no AWS resources. Its
+  separate read-only `monitor` job runs the monitor weekly and uploads the
+  review queue artifact without committing or changing catalog dates. The
+  monitor CLI can also be scheduled from EventBridge once authorized.
 
 ## Service-by-service assessment
 
