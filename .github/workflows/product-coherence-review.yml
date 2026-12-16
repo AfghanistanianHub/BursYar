@@ -1,7 +1,7 @@
 name: Product coherence review
 on:
   push:
-    branches: [review/product-coherence]
+    branches: [review/product-coherence, work/rc-integration-2026-12-16]
   workflow_dispatch:
 
 permissions:
@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   regression:
-    if: github.ref == 'refs/heads/review/product-coherence'
+    if: github.ref == 'refs/heads/review/product-coherence' || github.ref == 'refs/heads/work/rc-integration-2026-12-16'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
