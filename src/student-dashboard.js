@@ -901,7 +901,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   panel.replaceChildren();
   if (!view) {
    document.title = siteTitle;
-   originalAccount.insertBefore(accountControls, accountFooter);
+   // Re-inserting an already attached control would remove it and drop focus
+   // from the open account dialog; only bring it back from the dashboard.
+   if (accountControls.parentElement !== originalAccount) originalAccount.insertBefore(accountControls, accountFooter);
    if (wasOpen) {
     // The tools are back in the public page: let the shell show the view that
     // holds this destination before focus and scroll are applied to it.
