@@ -46,6 +46,8 @@ async function scene(name, fn) {
     const response = await fetch(apiUrl + new URL(request.url()).pathname, {method: request.method(), headers: {authorization: request.headers().authorization, origin: baseUrl, 'content-type': 'application/json'}, ...(['POST', 'PUT'].includes(request.method()) ? {body: request.postData()} : {})});
     await route.fulfill({status: response.status, contentType: 'application/json', body: await response.text()});
   });
+  // The analyzer checks /health before it sends a reading (src/server-wake.js).
+  await page.route('**/health', route => route.fulfill({status: 200, contentType: 'application/json', body: '{"ok":true}'}));
   await page.route('**/api/analyze', async route => {
     const body = route.request().postDataJSON();
     await new Promise(resolve => setTimeout(resolve, 1200));

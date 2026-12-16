@@ -8,6 +8,7 @@ import {getInferenceToken} from './auth.js';
 import {mountAiConsent} from './ai-consent.js';
 import {findBarriers,barrierText,barrierLabels} from './pathfinder.js';
 import {analysisFailureCopy,classifyAnalysisFailure} from './analysis-errors.js';
+import {waitForServer} from './server-wake.js';
 if(!globalThis.__bursyarAccountDismiss){globalThis.__bursyarAccountDismiss=true;
  // The site header and the dashboard each render a details.account; dismiss
  // whichever one is actually visible instead of only the hidden site header.
@@ -89,6 +90,13 @@ export function mountAnalyzer(form,language,esc,initial={}){
   try{
    const token=await getInferenceToken().catch(()=>{throw Object.assign(Error(),{status:401});});
    const submittedSource=new URL(url.value);if(submittedSource.protocol!=='https:'||submittedSource.username||submittedSource.password)throw Error();
+   // The API host sleeps when idle. A reading sent while it starts never
+   // reaches BursYar, and a reading is never sent twice, so wait for the free
+   // health check to answer first and then send the reading once.
+   const wake=await waitForServer({credentials:apiCredentials(),signal:current.signal,onWaiting:()=>{if(!current.signal.aborted&&form.isConnected)result.textContent=(analysisFailureCopy[language]??analysisFailureCopy.en).starting;}});
+   if(current.signal.aborted||!form.isConnected)return;
+   if(!wake.awake)throw Object.assign(Error(),{wake:wake.kind});
+   result.textContent=t.loading;
    try{response=await fetch('/api/analyze',{method:'POST',credentials:apiCredentials(),redirect:'manual',headers:{'content-type':'application/json',authorization:`Bearer ${token}`},body:JSON.stringify({text:textarea.value,sourceUrl:submittedSource.href,language,sourceApproved:true,...(form.sourceReceipt?{receipt:form.sourceReceipt,sourceApproved:true}:{})}),signal:AbortSignal.any([current.signal,AbortSignal.timeout(CLIENT_ANALYSIS_TIMEOUT_MS)])});}catch(fetchError){if(current.signal.aborted)throw fetchError;throw Object.assign(Error(),{transport:fetchError});}
    if(!response.ok||response.type==='opaqueredirect')throw Object.assign(Error(),{status:response.status,failed:true});
    if(!/application\/json/i.test(response.headers.get('content-type')??''))throw Object.assign(Error(),{failed:true});
@@ -104,7 +112,7 @@ export function mountAnalyzer(form,language,esc,initial={}){
     };
     // A request that never left the browser (sign-in token, bad URL) keeps
     // its status; otherwise the response says why the reading failed.
-    const failure=error.failed?await classifyAnalysisFailure(response):error.transport?await classifyAnalysisFailure(null,error.transport):{kind:'legacy',reference:error.status?String(error.status):response?'response':'request'};
+    const failure=error.wake?{kind:error.wake,reference:error.wake==='waking'?'wake-timeout':'protection'}:error.failed?await classifyAnalysisFailure(response):error.transport?await classifyAnalysisFailure(null,error.transport):{kind:'legacy',reference:error.status?String(error.status):response?'response':'request'};
     if(current.signal.aborted||!form.isConnected)return;
     const copy=analysisFailureCopy[language]??analysisFailureCopy.en;
     result.dataset.state='error';result.dataset.failure=failure.kind;

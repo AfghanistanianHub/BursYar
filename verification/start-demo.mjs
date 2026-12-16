@@ -74,7 +74,7 @@ try{
  if(!ready||stopping)throw Error('Backend startup did not complete');
  for(const name of ['VITE_FIREBASE_API_KEY','VITE_FIREBASE_PROJECT_ID','VITE_FIREBASE_AUTH_DOMAIN'])process.env[name]=env[name];
  const {createServer:createVite}=await import('vite');
- const vite=await createVite({root,server:{host:'127.0.0.1',port:frontPort,strictPort:true,proxy:{'/api':{target:`http://127.0.0.1:${port}`,changeOrigin:false}}}});
+ const vite=await createVite({root,server:{host:'127.0.0.1',port:frontPort,strictPort:true,proxy:{'/api':{target:`http://127.0.0.1:${port}`,changeOrigin:false},'/health':{target:`http://127.0.0.1:${port}`,changeOrigin:false}}}});
  await vite.listen();process.once('SIGINT',()=>void vite.close());process.once('SIGTERM',()=>void vite.close());engine.once('exit',()=>void vite.close());
  const {lines,deterministicOnly}=buildReadinessLines({spendingConfirmed:isSpendingConfirmed(env),spendLimitUSD:env.BURSYAR_SPEND_LIMIT_USD,capabilities});
  for(const line of lines)console.log(line);
