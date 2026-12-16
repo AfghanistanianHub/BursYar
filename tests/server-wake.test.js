@@ -73,3 +73,10 @@ test('the analyzer waits for the server before it sends the reading, and sends i
 test('the waiting message exists in every language', () => {
  for (const language of ['en', 'fa', 'ps']) assert.ok(analysisFailureCopy[language].starting?.length > 20, language);
 });
+
+test('local dev and demo servers proxy /health to the API, so the wait check reaches it', () => {
+ for (const file of ['../vite.config.js', '../verification/start-demo.mjs']) {
+  const source = readFileSync(new URL(file, import.meta.url), 'utf8');
+  assert.match(source, /'\/api':\{target:.*?changeOrigin:false\},'\/health':\{target:/, file);
+ }
+});

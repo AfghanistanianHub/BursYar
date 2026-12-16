@@ -26,7 +26,7 @@ export default defineConfig({
  // map open does not trigger a page reload while a student is working.
  optimizeDeps:{include:['motion','motion/react','@xyflow/react','react-dom/client']},
  worker:{format:'es'},
- server:{proxy:{'/api':{target:'http://127.0.0.1:8080',changeOrigin:false}}},
+ server:{proxy:{'/api':{target:'http://127.0.0.1:8080',changeOrigin:false},'/health':{target:'http://127.0.0.1:8080',changeOrigin:false}}},
  plugins:[{
   name:'bursyar-exclude-opus-experiment',
   apply:'build',
