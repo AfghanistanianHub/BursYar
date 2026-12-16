@@ -102,7 +102,7 @@ try{
     await expect(dialog).toBeVisible();
     const dialogState=await dialog.evaluate(el=>({modal:el.matches(':modal'),inside:el===document.activeElement||el.contains(document.activeElement),active:document.activeElement?.tagName}));
     expect(dialogState.modal,`${language}/account dialog modal`).toBe(true);
-    expect(dialogState.inside,`${language}/account focus inside`).toBe(true);
+    await expect.poll(()=>dialog.evaluate(el=>el===document.activeElement||el.contains(document.activeElement)),{message:`${language}/account focus inside`}).toBe(true);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
     await expect(account.locator('> summary')).toBeFocused();

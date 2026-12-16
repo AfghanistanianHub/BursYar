@@ -20,3 +20,35 @@ This is a scoped review batch, not release approval. The design reference was `w
 - Prior performance evidence, **not a fresh result for the final commit**: PR #157 reported mean LCP EN 1450 ms, FA 1452 ms, PS 1446 ms and CLS EN 0, FA .0020, PS .0026 after Bedrock integration. An intermediate candidate run measured EN 1448 ms, FA 1464 ms, PS 1460 ms, synthetic wake probe 51 ms, cancellation 0 ms and cleanup 152 ms. The baseline comparison step passes in the final review run. These figures describe controlled cold runs, not production or provider latency, and are not a claim that the final layout was formally benchmarked against those exact per-locale values.
 - Scholarship freshness remains a release gate. The baseline run identified Chevening, Gates Cambridge, NYUAD, AUAF Online, MESPOM, KAUST, Yenching and MMEG US/Canada as overdue. Neither the checker nor verification dates were changed. An official-source reviewer must verify claims before changing dates.
 - Still required for release: fluent review of Dari and Pashto, live Google/Firebase and hosted durable save/sync with an approved synthetic test account, hosted Bedrock/consent and scanner readiness, and assistive-technology acceptance. Original institutional evidence is not machine-translated or replaced. No deployment or merge is authorized by this report. The review branch remains a draft.
+
+
+
+## Multilingual and accessibility pass, 2026-12-16
+
+### Language corrections
+
+The machine first pass normalized the working vocabulary without changing original source quotations or scholarship records:
+
+- Dari uses `صفحۀ کاری` for dashboard, `اسناد` for documents, `کارنامه` for transcript, `گام` for step, `محصل` for student, `خانۀ رضایت` for consent box, `شواهد` for evidence and `ارائه‌نشده` rather than `مفقود` for an absent item. Consistent phrases now cover task status, evidence labels, deadline/source controls, and deletion notes.
+- Pashto uses `سیسټم`, `بورس`, `شرطونه`, `اوسني` for current conditions, `راوړل` for loading, `د رضایت خانې نښه کړئ` for consent instructions and corrected task-status controls. Evidence wording distinguishes evidence from a document.
+- Native story counters now use the selected locale's numerals. ISO source-check dates remain machine-readable evidence, not a translation target.
+- Approved credential-verification names (`تأیید مدارک`, `تأیید اصالت مدارک`, `د سند تایید`, `د سند اصالت تایید`) are preserved by the existing approved v0 integration test.
+
+This is **not** native-speaker approval. `docs/TRANSLATION-REVIEW-WORKSHEET.md` records the remaining lexical and grammatical decisions that need qualified Dari and Pashto reviewers. No native speaker has signed off, and the product does not claim otherwise.
+
+### Accessibility verification
+
+- Automated axe checks now include `wcag2a`, `wcag2aa`, `wcag21aa` and `wcag22aa` on public routes and the main interaction suites. The public-route matrix checks four routes in three languages at 320, 390, 768, 1024, 1280 and 1440px, including form-label associations, mixed-direction inputs, status regions, reflow, visible skip-link focus, mobile-menu focus/Escape, reduced-motion scroll behavior, accessible control target sizes of at least 24px, and native account-dialog modality, focus placement, Escape dismissal and focus restoration.
+- Existing mouse/keyboard flows and tests cover sign-in feedback, source selection and Back, upload/review, document deletion, eligibility, plan tasks, save/sync/reload, and empty-plan recovery. A real screen reader or other assistive technology was not available; these checks are automated browser, DOM, keyboard and axe verification, not a screen-reader acceptance test.
+
+### Hosted journey readiness
+
+The mocked journey verifies the UI, local plan store and test API contracts, not live account persistence. Live hosted authentication could not be exercised: preview hosts (`*.amplify.app`, `*.vercel.app` preview aliases and FreeMilk preview) are not authorized Firebase domains for Google sign-in, and no owner-approved, enrolled synthetic account was supplied. No account was created and no production credentials were changed.
+
+Owner procedure when an approved synthetic account exists:
+
+1. Use the authorized production origin (or add the test origin to Firebase Authentication's authorized domains).
+2. Sign in with the approved synthetic account; do not enter a real student record.
+3. Save a declared profile, upload a synthetic TXT document, review its extracted fields, assess a reviewed scholarship, and save the action plan.
+4. Press **Sync now**, reload, confirm the plan remains, sign out, sign in again, and confirm the account copy returns.
+5. Record the tested commit/build stamp, origin, locale, result and any failure code. Do not record credentials or personal data. A successful health check is not proof of scanner or inference readiness.

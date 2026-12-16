@@ -598,7 +598,9 @@ function renderAccountControls(){
   account.addEventListener('toggle',()=>{
    if(account.open&&!dialog.open){
     dialog.showModal();
-    if(!dialog.contains(document.activeElement))dialog.querySelector('button:not([hidden]):not(:disabled),a[href]')?.focus({preventScroll:true});
+    requestAnimationFrame(()=>{
+     if(dialog.open&&!dialog.contains(document.activeElement))dialog.querySelector('button:not([hidden]):not(:disabled),a[href]')?.focus({preventScroll:true});
+    });
    }
    else if(!account.open&&dialog.open)dialog.close();
   });
