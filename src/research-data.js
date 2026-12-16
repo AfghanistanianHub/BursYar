@@ -16,7 +16,7 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://www.chevening.org/scholarships/application-timeline/",
-    "lastCheckedAt": "2026-11-22",
+    "lastCheckedAt": "2026-12-16",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -34,7 +34,7 @@ export const researchData = [
       "phd"
     ],
     "sourceUrl": "https://www.gatescambridge.org/apply/timeline/",
-    "lastCheckedAt": "2026-11-22",
+    "lastCheckedAt": "2026-12-16",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -49,8 +49,8 @@ export const researchData = [
     "degrees": [
       "bachelor"
     ],
-    "sourceUrl": "https://nyuad.nyu.edu/en/admissions/undergraduate/apply.html",
-    "lastCheckedAt": "2026-11-22",
+    "sourceUrl": "https://nyuad.nyu.edu/en/apply/undergraduate/apply.html",
+    "lastCheckedAt": "2026-12-16",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -63,10 +63,11 @@ export const researchData = [
     "provider": "American University of Afghanistan",
     "country": "Afghanistan (online, international accreditation)",
     "degrees": [
-      "bachelor"
+      "bachelor",
+      "master"
     ],
-    "sourceUrl": "https://auaf.edu.af/",
-    "lastCheckedAt": "2026-11-22",
+    "sourceUrl": "https://www.auaf.edu.af/admissions",
+    "lastCheckedAt": "2026-12-16",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -97,8 +98,8 @@ export const researchData = [
     "degrees": [
       "master"
     ],
-    "sourceUrl": "https://www.mespom.eu/application-deadlines-and-admissions-calendar",
-    "lastCheckedAt": "2026-11-22",
+    "sourceUrl": "https://mespom.eu/application-deadlines-and-admissions-calendar",
+    "lastCheckedAt": "2026-12-16",
     "lastCheckedBy": "automated_source_read",
     "deadline": "2027-01-07",
     "reviewStatus": "needs_reverification",
@@ -116,7 +117,7 @@ export const researchData = [
       "phd"
     ],
     "sourceUrl": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines",
-    "lastCheckedAt": "2026-11-22",
+    "lastCheckedAt": "2026-12-16",
     "lastCheckedBy": "automated_source_read",
     "deadline": "2027-01-03",
     "reviewStatus": "needs_reverification",
@@ -132,9 +133,9 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
-    "lastCheckedAt": "2026-11-22",
+    "lastCheckedAt": "2026-12-16",
     "lastCheckedBy": "automated_source_read",
-    "deadline": "2026-11-30",
+    "deadline": "2026-12-01",
     "reviewStatus": "needs_reverification",
     "feeVerified": false,
     "englishVerified": false
@@ -146,9 +147,9 @@ export const researchData = [
     "country": "United States or Canada",
     "degrees": [],
     "sourceUrl": "https://www.mmeg.org/apply/",
-    "lastCheckedAt": "2026-11-22",
+    "lastCheckedAt": "2026-12-16",
     "lastCheckedBy": "automated_source_read",
-    "deadline": "2027-01-15",
+    "deadline": null,
     "reviewStatus": "needs_reverification",
     "feeVerified": false,
     "englishVerified": false
