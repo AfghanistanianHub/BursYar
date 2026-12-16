@@ -91,9 +91,10 @@ try {
     if (unavailable && path==='/api/documents') {
       return route.fulfill({status:503,json:{error:'unavailable'}});
     }
+    const authorization=request.headers().authorization;
     const response = await fetch(apiUrl+path,{
       method:request.method(),
-      headers:{authorization:request.headers().authorization,origin:url,'content-type':'application/json'},
+      headers:{...(authorization?{authorization}:{}),origin:url,'content-type':'application/json'},
       body:request.postData() ?? undefined
     });
     await route.fulfill({status:response.status,contentType:'application/json',body:await response.text()});
