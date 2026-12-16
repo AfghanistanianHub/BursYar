@@ -1,0 +1,21 @@
+# Product coherence review
+
+This is a scoped review batch, not release approval. The design reference was `work/restore-approved-ai-studio-hero` (`b0183d0`); `main` was `d2604c2`. The review base, `d270c312bd9ae86b1069e4b51f9a00c4573bbf00` ([#157](https://github.com/AfghanistanianHub/BursYar/pull/157)), already carries the approved hero, Bedrock, and the mobile, cancellation and extraction-cleanup changes. The separate [security draft #155](https://github.com/AfghanistanianHub/BursYar/pull/155) requires isolated backend provisioning and was not combined or ported here.
+
+## Findings and changes
+
+| Priority | Surface | Finding and treatment |
+| --- | --- | --- |
+| High | Discovery → source check | A previous manual source could remain in the analyzer after selecting a new scholarship. The catalog now hands off one validated public URL to the shell. Source selection clears previous text, receipts and approval and aborts stale work; it does not fetch or submit. Browser history keeps the catalog and its filters. The authenticated dashboard uses the same source-selection event. |
+| High | Evidence presentation | The illustrative hero showed an unexplained `87%` despite missing and unclear evidence. The example and approved assets stay, but the numeric score is gone. Actual verdict logic, evidence and catalog records were not changed. |
+| High | Public task navigation | Find, Check and Prepare now have their own localized heading and document title. The chosen workflow comes first in DOM and visual order without duplicating its DOM or state; the default order returns for other routes. The skip link stays on the task. |
+| Medium | Mobile, account and RTL | Mobile navigation stays inside the viewport and closes on Escape or selection. The account dialog reuses action styles, preserves private dashboard intent in the main-site link, and the narrow sign-in preference uses a two-column grid. Shared paper, ink, rule and blue match the approved palette; RTL underline spacing, analyzer numbering, an incorrect Dari link and startup recovery copy were adjusted. URLs, timestamps and original source text remain source data. |
+| Medium | Privacy, cancellation | Browser diagnostics no longer include raw exception messages. A replaced analyzer cancels pending work instead of leaving it running after a language render. This is not the separate backend privacy control rollout. |
+
+## Verification and gates
+
+- Review-only GitHub Actions runs existing Node tests, evaluation, signed-out/discovery tests, real OCR, dashboard integration and an English/Dari/Pashto matrix at 320, 390, 768, 1024, 1280 and 1440 px. The public matrix checks a single visible page heading, route entry, overflow, skip-link and mobile menu keyboard behavior, and captures viewport screenshots. The dashboard matrix captures the six dashboard views with synthetic identity and a test SQLite gateway. Cloud results and artifacts are the source of truth for exact candidate counts.
+- The review job compares the candidate and the AWS performance baseline using the existing cold-load harness (390×844, 150 ms latency, 200 KB/s download, two cold runs per locale), plus synthetic wake cancellation and extraction cleanup. No hosted AI calls or personal inputs are required.
+- Prior evidence, **not results from this branch**: PR #157 reported 861 Node passes, 5 skips, zero failures; 15 mocked browser configurations and real OCR passed. Its integrated CodeBuild measured mean LCP EN 1450 ms, FA 1452 ms, PS 1446 ms and CLS EN 0, FA .0020, PS .0026. No production/provider latency is inferred.
+- Scholarship freshness remains a release gate. The baseline run identified Chevening, Gates Cambridge, NYUAD, AUAF Online, MESPOM, KAUST, Yenching and MMEG US/Canada as overdue. Neither the checker nor verification dates were changed. An official-source reviewer must verify claims before changing dates.
+- Still required for release: fluent review of Dari and Pashto, live Google/Firebase and hosted durable save/sync with an approved synthetic test account, hosted Bedrock/consent and scanner readiness, and assistive-technology acceptance. Original institutional evidence is not machine-translated or replaced. No deployment or merge is authorized by this report.

@@ -181,7 +181,7 @@ test('the tools view replaces the homepage only while a tool is open',()=>{
  assert.match(main,/<section class="bx-section bx-workspace" id="tools"/);
  assert.match(main,/function syncView\(\)\{/);
  assert.match(main,/if\(target\?\.closest\('#tools'\)\)view='tools'/);
- assert.match(main,/window\.addEventListener\('hashchange',\(\)=>\{[^}]*dashboard\?\.sync\(signedIn,true\);syncView\(\);applyTaskRoute\(\);revealHashTarget\(\)/);
+ assert.match(main,/window\.addEventListener\('hashchange',\(\)=>\{[^}]*dashboard\?\.sync\(signedIn,true\);\s*syncPublicRoute\(\);revealHashTarget\(\)/);
  assert.match(design,/html:not\(\[data-view=tools\]\) \.site #tools\{display:none\}/);
  assert.match(design,/html\[data-view=tools\] \.site #top>:not\(#tools\)\{display:none\}/);
  assert.match(main,/class="bx-tools-back" href="#top"/);

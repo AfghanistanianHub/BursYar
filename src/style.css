@@ -331,7 +331,7 @@ footer span:last-child{max-width:70ch}
  #profile,#academic-evidence,#documents{padding:12px}
 }
 /* ---- Mission 06 entry polish: skip link + hero actions ---- */
-.skip-link{position:fixed; inset-inline-start:12px; top:-64px; z-index:50; background:var(--brand-dark); color:#fff; font-weight:800; font-size:var(--fs-small); padding:10px 16px; border-radius:var(--r-sm); text-decoration:none}
+.skip-link{position:fixed; inset-inline-start:12px; top:-64px; z-index:100; background:var(--brand-dark); color:#fff; font-weight:800; font-size:var(--fs-small); padding:10px 16px; border-radius:var(--r-sm); text-decoration:none}
 .skip-link:focus-visible{top:8px; color:#fff; outline-color:#fff}
 
 @media(max-width:700px){.hero-actions>*{flex:1 1 100%}}

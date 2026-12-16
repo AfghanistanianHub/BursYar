@@ -33,8 +33,9 @@ test('landing navigation and the guided entry use the task routes, not bare anch
  for(const name of ['find','check','prepare'])assert.ok(main.includes('data-task-route="${route}"'),name);
  assert.match(main,/href="\$\{taskRouteHref\(route\)\}"/);
  assert.match(main,/data-task-route="\$\{route\}"/);
- assert.match(main,/applyTaskRoute\(\)/);
- assert.match(main,/applyTaskRoute\(location\.hash,\{focus:false\}\)/);
+ assert.match(main,/function syncPublicRoute/);
+ assert.match(main,/applyTaskRoute\(location\.hash,\{focus,scroll\}\)/);
+ assert.match(main,/syncPublicRoute\(\{focus:false\}\)/);
  // The old duplicate destinations must not come back as the primary task links.
  assert.doesNotMatch(main,/guided-option[^>]*href="#research-explorer"/);
  assert.doesNotMatch(main,/guided-option[^>]*href="#profile-mount"/);

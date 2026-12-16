@@ -167,6 +167,8 @@ try {
   await expect(page.locator('html')).toHaveAttribute('data-view','tools');
   await expect(page.locator('.resources')).toHaveAttribute('open','');
   await expect(browseAll).toHaveAttribute('aria-current','page');
+  await expect(page.getByRole('heading',{level:1})).toBeFocused();
+  await expect(page.locator('#tools .bx-workbench > :first-child')).toHaveAttribute('id','resources');
   await activate(signIn);
   await expect(page).toHaveURL(/#\/prepare$/);
   await expect(page.locator('.workspace')).toHaveAttribute('open','');

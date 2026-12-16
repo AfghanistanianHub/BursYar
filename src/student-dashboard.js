@@ -217,14 +217,15 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     if (workflow) workflow.open = true;
     if (view !== 'assessments' || !pendingLeadSource) return;
     const assistant = panel.querySelector('#assistant');
-    const input = assistant?.querySelector('#source-url');
+    const form = assistant?.querySelector('#analyze-form');
+    const input = form?.querySelector('#source-url');
     const source = pendingLeadSource;
     pendingLeadSource = null;
-    if (!input) return;
+    if (!input || !root.isConnected) return;
     assistant.open = true;
-    input.value = source;
-    input.dispatchEvent(new Event('input', {bubbles:true}));
-    input.focus();
+    form.dispatchEvent(new CustomEvent('bursyar:select-source',{detail:source}));
+    input.scrollIntoView({behavior:'instant',block:'start'});
+    input.focus({preventScroll:true});
    });
   }
  }

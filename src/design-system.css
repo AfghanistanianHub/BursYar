@@ -8,11 +8,12 @@
    is built from those four parts, so the page reads as one instrument. */
 
 :root{
- /* Palette: warm paper, deep navy ink, and the approved v0 blue as the accent. */
- --paper:#fbfaf7; --paper-2:#f5f2ec; --paper-3:#ece7dd; --paper-4:#e2dccf;
- --ink:#15202b; --ink-2:#2b3947; --muted:#59646f; --faint:#616D78;
- --line:#e4dfd4; --line-strong:#cfc7b8; --line-ink:#26384c;
- --navy:#14263a; --navy-2:#1d3a57; --navy-3:#2c4c6b; --navy-soft:#eaeff4; --navy-mist:#f2f5f8;
+ /* Palette: approved editorial paper, ink and blue. Narrative illustration
+    blue remains a separate accent, not the default control colour. */
+ --paper:#FEFDFB; --paper-2:#f5f2ec; --paper-3:#ece7dd; --paper-4:#e2dccf;
+ --ink:#1A1A1A; --ink-2:#2b3947; --muted:#59646f; --faint:#616D78;
+ --line:#D8D0C8; --line-strong:#cfc7b8; --line-ink:#26384c;
+ --navy:#1E3A5F; --navy-2:#16304f; --navy-3:#2c4c6b; --navy-soft:#eaeff4; --navy-mist:#f2f5f8;
  --accent:#3158d8; --accent-soft:#eef2ff;
  /* The approved v0 story palette. Declared here because the working tools use it
     too; inside the story it was undefined for every other screen. */
@@ -55,7 +56,7 @@
 
  /* Formerly redeclared in style.css, workspace-theme.css and editorial-design.css;
     this is now the only declaration of every shared colour and shape token. */
- --line-soft:#E9E2DA; --accent-bg:var(--accent-soft); --topbar-bg:#FEFDFB;
+ --line-soft:#E9E2DA; --accent-bg:var(--accent-soft); --topbar-bg:var(--paper);
 }
 html[lang=fa],html[lang=ps]{--font-ui:var(--font-fa); --lh-body:var(--lh-arabic); --text-body:1.0625rem}
 html[lang=ps]{--font-ui:var(--font-ps)}
@@ -77,6 +78,7 @@ html[lang=fa] .site :is(h1,h2,h3,h4),html[lang=ps] .site :is(h1,h2,h3,h4){font-f
 html[lang=fa] .site,html[lang=ps] .site{letter-spacing:0}
 .site ::selection{background:var(--accent-soft); color:var(--ink)}
 .site a{color:inherit; text-underline-offset:3px}
+html[dir=rtl] .site :is(a,button.text-button){text-underline-offset:.24em; text-decoration-skip-ink:auto}
 .bx-eyebrow{font-family:var(--font-ui); font-size:var(--text-micro); font-weight:600;
  letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin:0 0 var(--s3)}
 html[lang=fa] .bx-eyebrow,html[lang=ps] .bx-eyebrow{letter-spacing:0; font-size:.75rem}
@@ -188,10 +190,9 @@ html[dir=rtl] .site summary::before{order:-1}
 /* ---------- Header ---------- */
 .site .header{
  position:sticky; top:0; z-index:60; display:flex; align-items:center; gap:clamp(8px,1.4vw,20px);
- min-height:70px; padding-block:10px; padding-inline:var(--gutter); background:rgba(251,250,247,.94);
+ min-height:70px; padding-block:10px; padding-inline:var(--gutter); background:var(--paper);
  border-bottom:1px solid var(--line); margin-inline:0;
 }
-@supports (backdrop-filter:blur(1px)){.site .header{backdrop-filter:blur(10px)}}
 /* Sticky elements below the header (the story chapter nav) sit at its height. */
 .site{--site-header-h:70px}
 .site .logo{gap:11px; font-family:var(--font-display); font-size:1.375rem; font-weight:500;
@@ -238,9 +239,10 @@ html:has(.account-dialog[open]) {overflow:hidden}
  min-block-size:44px; padding:10px 14px; white-space:normal;
  border:1px solid var(--line); border-radius:var(--r-sm);
 }
-.site .account-dialog a {display:flex; align-items:center; direction:inherit; unicode-bidi:normal; text-align:start; margin-block:var(--s3)}
-.site .account-dialog .bx-auth-primary {background:var(--navy); color:white}
-.site .account-dialog .bx-auth-browse {background:var(--surface); color:var(--navy-2)}
+.site .account-dialog #account-controls,.site .account-dialog form{display:grid; gap:var(--s3)}
+.site .account-dialog .bx-auth-browse{margin-block-start:var(--s3)}
+.site .account-dialog .bx-auth-browse:not(:hover){background:var(--surface); color:var(--navy)}
+.site .account-dialog .bx-auth-primary,.site .account-dialog .bx-auth-primary:not(:hover){background:var(--navy); color:white; border-color:var(--navy)}
 @media(max-width:640px){
  .site .account-dialog {
   inset:auto 0 0; margin:0 auto; inline-size:100%; max-inline-size:100%;
@@ -378,6 +380,7 @@ html[lang=fa] .site .bx-ledger-head strong,html[lang=ps] .site .bx-ledger-head s
 .site .bx-section-head{display:grid; gap:var(--s4); margin-bottom:clamp(28px,4vw,48px)}
 @media(min-width:860px){.site .bx-section-head{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); align-items:end; gap:var(--s7)}}
 .site .bx-section-head h2{margin:0; max-width:22ch}
+.site #bx-workbench-title{font-size:var(--text-h1); line-height:1.25; margin:0; overflow-wrap:anywhere}
 .site .bx-section-head .bx-lead{max-width:46ch; margin:0}
 .site .bx-band{background:var(--navy); color:#f3f0e9; padding-inline:var(--gutter)}
 .site .bx-band :is(h2,h3){color:#f7f4ed}
@@ -462,7 +465,7 @@ html[lang=fa] .site .editorial-opportunity-meta,html[lang=ps] .site .editorial-o
 html:not([data-view=tools]) .site #tools{display:none}
 html[data-view=tools] .site #top>:not(#tools){display:none}
 html[data-view=tools] .site #tools{border-top:0; padding-block-start:clamp(28px,4vw,48px)}
-.site .bx-tools-back{display:inline-flex; align-items:center; min-block-size:44px; margin-bottom:var(--s4); color:var(--navy-2); font-size:var(--text-small); font-weight:600; text-underline-offset:4px}
+.site #tools .bx-tools-back{display:inline-flex; align-items:center; min-block-size:44px; margin-bottom:var(--s4); color:var(--navy-2); font-size:var(--text-small); font-weight:600; text-underline-offset:4px}
 
 /* ---------- PathFinder: a trunk with three branching routes ---------- */
 .site .pathfinder-panel-body{display:grid; gap:var(--s5); min-width:0}
@@ -685,7 +688,7 @@ html:is([lang=fa],[lang=ps]) .site :is(.assistant h2,.aw-head h2,#workspace-over
 /* ---------- Auth + dashboard shells ---------- */
 .site .sign-in-action{display:grid; gap:var(--s3); margin-block:var(--s3) var(--s4); font-size:var(--text-caption)}
 .site .sign-in-action>p{color:var(--muted); margin:0; line-height:1.55}
-.site .sign-in-action .sign-in-keep{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:10px; row-gap:2px; align-items:start}
+.site .sign-in-action label.sign-in-keep:has(>input){display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:10px; row-gap:2px; align-items:start; letter-spacing:normal}
 .site .sign-in-action .sign-in-keep>span{align-self:center}
 .site .sign-in-action .sign-in-keep>small{grid-column:2; color:var(--muted); font-size:var(--text-micro); line-height:1.5}
 /* Profile and documents share one disclosure. The profile carries the full
@@ -693,7 +696,7 @@ html:is([lang=fa],[lang=ps]) .site :is(.assistant h2,.aw-head h2,#workspace-over
    later sections repeat only a one-line prompt and the same action. */
 .site .workspace :is(#academic-evidence,#documents) .sign-in-action{display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2) var(--s4); padding:12px 16px}
 .site .workspace :is(#academic-evidence,#documents) .sign-in-action>p:first-child{flex:1 1 24ch}
-.site .workspace :is(#academic-evidence,#documents) .sign-in-action .sign-in-keep{display:none}
+.site .workspace :is(#academic-evidence,#documents) .sign-in-action label.sign-in-keep:has(>input){display:none}
 .site .workspace :is(#academic-evidence,#documents) .sign-in-action :is([role=status]:empty,.sign-in-enrolment[hidden]){display:none}
 .site .workspace :is(#academic-evidence,#documents) .sign-in-action .sign-in-enrolment{flex:1 1 100%}
 .site .sign-in-action .sign-in-enrolment{border-top:1px solid var(--line); padding-top:var(--s3)}
@@ -705,19 +708,19 @@ html:is([lang=fa],[lang=ps]) .site :is(.assistant h2,.aw-head h2,#workspace-over
 /* ---------- Responsive shell ---------- */
 @media(max-width:899px){
  .site .editorial-nav{display:none}
- .site .bx-menu{display:block; position:relative}
+ .site .bx-menu{display:block; position:static}
  .site .bx-menu>summary{min-height:40px; width:40px; justify-content:center; border:1px solid var(--line);
   border-radius:var(--r-sm); background:var(--surface); padding:0}
  .site .bx-menu>summary::before{display:none}
  .site .bx-menu>summary svg{width:18px; height:18px}
  .site .bx-menu[open]>summary{background:var(--paper-2)}
  .site .bx-menu:not([open]) .bx-menu-panel{display:none}
- .site .bx-menu-panel{position:absolute; z-index:70; inset-inline-end:0; top:calc(100% + 8px); width:min(260px,80vw);
+ .site .bx-menu-panel{position:absolute; z-index:70; inset-inline-end:var(--gutter); inset-block-start:100%; inline-size:min(260px,calc(100vw - 2 * var(--gutter)));
   display:grid; gap:2px; padding:var(--s2); background:var(--surface); border:1px solid var(--line);
   border-radius:var(--r-md); box-shadow:var(--shadow-md)}
  .site .bx-menu-panel a{padding:11px 12px; border-radius:var(--r-sm); font-size:var(--text-small);
   font-weight:600; text-decoration:none; color:var(--ink)}
- .site .bx-menu-panel a:hover{background:var(--paper-2); color:var(--navy)}
+ .site .bx-menu-panel a:is(:hover,[aria-current=page]){background:var(--paper-2); color:var(--navy)}
 }
 @media(max-width:640px){
  .site .header{gap:6px; min-height:62px; padding-block:8px}
