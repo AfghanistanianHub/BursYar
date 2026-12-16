@@ -1,6 +1,7 @@
 import {createExperientialClient,EXPERIENTIAL_MODEL} from './experiential-client.js';
 import {createMetaInference,MetaFailure} from './meta.js';
 import {metaTimeout} from './provider-config.js';
+import {EVIDENCE_RESPONSE_FORMAT} from './evidence-contract.js';
 // Groq's OpenAI-compatible endpoint. Production open-weight models only; preview
 // models can be withdrawn at short notice. Groq retains no inference content by
 // default and offers Zero Data Retention; the policy layer still requires the
@@ -18,6 +19,13 @@ export const bedrockEndpoint=region=>`https://bedrock-runtime.${region}.amazonaw
 // gpt-oss can put its reasoning before the answer as <reasoning>…</reasoning>;
 // only the answer after it is kept. Nothing of the reasoning is logged.
 const stripReasoning=raw=>typeof raw==='string'?raw.replace(/^\s*<reasoning>[\s\S]*?<\/reasoning>\s*/,''):raw;
+// Bedrock's gpt-oss endpoint accepts response_format json_schema but does not
+// enforce it: the model never sees the schema and invents its own keys, so every
+// reading failed validation. Bedrock therefore gets the exact evidence schema as
+// a system message, beside json_object mode. The schema is static; no source
+// text or user data goes into this message.
+export const BEDROCK_SCHEMA_MESSAGE=Object.freeze({role:'system',content:`Reply with exactly one JSON object and nothing else. It must validate against this JSON Schema (${EVIDENCE_RESPONSE_FORMAT.json_schema.name}); use no other keys: ${JSON.stringify(EVIDENCE_RESPONSE_FORMAT.json_schema.schema)}`});
+const withBedrockSchema=messages=>{const i=messages.findIndex(m=>m.role==='user');return i<0?[...messages,BEDROCK_SCHEMA_MESSAGE]:[...messages.slice(0,i),BEDROCK_SCHEMA_MESSAGE,...messages.slice(i)];};
 // A refused provider call keeps its HTTP status and the provider's own short
 // error code (for example "invalid_api_key" or "model_not_found"), so the log
 // says why it failed. Never the message, headers, body text or credentials.
@@ -80,7 +88,7 @@ export function createProvider({provider,enabled=false,key,model,endpoint,region
   // Local reviewed deployment only. No arbitrary remote endpoint / redirects.
   if(model!=='qwen3-local'||url.protocol!=='http:'||!['127.0.0.1','[::1]'].includes(url.hostname)||url.username||url.password||url.search||url.hash||url.pathname!=='/v1/chat/completions')throw Error('Local Qwen endpoint required');
  }
- const build=messages=>provider==='gemini'?{systemInstruction:{parts:messages.filter(m=>m.role!=='user').map(m=>({text:m.content}))},contents:messages.filter(m=>m.role==='user').map(m=>({role:'user',parts:[{text:m.content}]})),generationConfig:{responseMimeType:'application/json',maxOutputTokens:4000}}:provider==='groq'?{model,messages,max_tokens:4000,stream:false,response_format:{type:'json_object'},reasoning_effort:'low',include_reasoning:false}:provider==='bedrock'?{model,messages,max_tokens:4000,stream:false,response_format:{type:'json_object'},reasoning_effort:'low'}:{model,messages,max_tokens:4000,stream:false,response_format:{type:'json_object'}};
+ const build=messages=>provider==='gemini'?{systemInstruction:{parts:messages.filter(m=>m.role!=='user').map(m=>({text:m.content}))},contents:messages.filter(m=>m.role==='user').map(m=>({role:'user',parts:[{text:m.content}]})),generationConfig:{responseMimeType:'application/json',maxOutputTokens:4000}}:provider==='groq'?{model,messages,max_tokens:4000,stream:false,response_format:{type:'json_object'},reasoning_effort:'low',include_reasoning:false}:provider==='bedrock'?{model,messages:withBedrockSchema(messages),max_tokens:4000,stream:false,response_format:{type:'json_object'},reasoning_effort:'low'}:{model,messages,max_tokens:4000,stream:false,response_format:{type:'json_object'}};
  const reservationUnits=messages=>Buffer.byteLength(JSON.stringify(build(messages)))+4000;
  const infer=async(messages,{signal:callerSignal}={})=>{
   if(!Array.isArray(messages)||!messages.length||messages.some(m=>!['developer','system','user'].includes(m?.role)||typeof m.content!=='string'))throw new MetaFailure('provider_input',400);
