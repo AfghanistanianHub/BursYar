@@ -14,7 +14,7 @@ concurrency:
 jobs:
   regression:
     if: github.ref == 'refs/heads/review/product-coherence'
-    runs-on: ubuntu-24.04
+    runs-on: runcloud-standard-4
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
@@ -26,8 +26,12 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
-      - run: npm run build
+      - name: Prepare generated OCR assets
+        run: npm run prepare:ocr
+      - name: Build frontend
+        run: npm run build
+      - name: Install browser for public visual checks
+        run: npx playwright install --with-deps chromium
       - name: Compare cold mobile performance with the AWS performance baseline
         run: |
           set -o pipefail
