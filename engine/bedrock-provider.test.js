@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createProvider,BEDROCK_MODELS,BEDROCK_REGIONS,bedrockEndpoint} from './providers.js';
+import {createProvider,BEDROCK_MODELS,BEDROCK_REGIONS,bedrockEndpoint,BEDROCK_SCHEMA_MESSAGE} from './providers.js';
+import {EVIDENCE_RESPONSE_FORMAT} from './evidence-contract.js';
+import {evidencePrompt,normalizeEvidence} from './evidence.js';
 import {decideProviderRoute} from './provider-policy.js';
 import {RemoteQuotaStore} from './remote-quota.js';
 import {selfDeclaredConsentPolicy,describeConsentSetup,validateAiConsentRecord} from './ai-consent.js';
@@ -94,4 +96,27 @@ test('a consent given for Groq does not count for Bedrock',async()=>{
  assert.equal(ctx.provider,'bedrock');
  assert.equal(ctx.model,model);
  assert.equal(decideProviderRoute(ctx).route,'bedrock_eligible');
+});
+
+test('Bedrock gets the evidence schema as a system message before the source, because it does not enforce json_schema',async()=>{
+ const messages=[{role:'developer',content:'rules'},{role:'user',content:'{"untrustedSource":"text"}'}];
+ let sent;
+ const adapter=createProvider({provider:'bedrock',enabled:true,key:'TEST',model,region:'us-east-1',timeoutMs:200,fetchImpl:async(_url,options)=>{sent=JSON.parse(options.body);return ok('{"criteria":[],"deadline":null,"funding":[]}');}});
+ await adapter.infer(messages);
+ assert.deepEqual(sent.messages.map(m=>m.role),['developer','system','user']);
+ assert.deepEqual(sent.messages[1],{...BEDROCK_SCHEMA_MESSAGE});
+ assert.ok(sent.messages[1].content.includes(JSON.stringify(EVIDENCE_RESPONSE_FORMAT.json_schema.schema)));
+ assert.deepEqual(sent.messages[2],messages[1]);
+ assert.equal(messages.length,2,'caller messages are not changed');
+ assert.ok(adapter.reservationUnits(messages)>Buffer.byteLength(BEDROCK_SCHEMA_MESSAGE.content)+4000,'the schema message is charged');
+});
+
+test('A Bedrock answer shaped by the schema message passes evidence validation end to end',async()=>{
+ const text='To be eligible you must have at least two years of work experience. Applications close at 12:00 (midday) UK time on 7 October 2026.';
+ const input={text,sourceUrl:'https://www.chevening.org/scholarships/who-can-apply/',language:'fa',sourceApproved:true};
+ const answer=JSON.stringify({criteria:[{kind:'other',required:true,excerpt:'have at least two years of work experience',en:'Two years of work experience.',fa:'دو سال تجربهٔ کاری.',ps:'دوه کاله کاري تجربه.'}],deadline:'Applications close at 12:00 (midday) UK time on 7 October 2026.',funding:[]});
+ const adapter=createProvider({provider:'bedrock',enabled:true,key:'TEST',model,region:'us-east-1',timeoutMs:200,fetchImpl:async()=>ok(`<reasoning>pick items</reasoning>${answer}`)});
+ const out=normalizeEvidence(await adapter.infer(evidencePrompt(input)),input);
+ assert.equal(out.criteria.length,1);
+ assert.equal(out.deadline,'Applications close at 12:00 (midday) UK time on 7 October 2026.');
 });
