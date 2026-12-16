@@ -54,7 +54,7 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
   const verificationProviderRoute=route==='/api/verifications/providers';
   const verificationRoute=/^\/api\/verifications(?:\/[a-f0-9-]{36})?$/.test(route??'');
   const accountRoute=route==='/api/me';
-  // A student's own consent for the one self-declared AI provider (Groq).
+  // A student's own consent for the one self-declared AI provider (Bedrock or Groq).
   // Personal account state: never reachable through a family route.
   const aiConsentRoute=route==='/api/ai-consent';
   // Application plans are personal account state; unlike documents they have no
@@ -71,9 +71,9 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
     return send(res,200,{authenticated:true,enrolled:identity.enrolled,enrollment:'closed_pilot',capabilities:{documents:identity.enrolled,profile:identity.enrolled,plans:identity.enrolled&&Boolean(documents),verifications:identity.enrolled&&Boolean(verifications),analysis:identity.enrolled}});
    }catch{return send(res,401,{error:'Sign in required',code:'unauthorized'});}
   }
-  // Signed-out visitors may learn only whether Groq consent is offered, so the
+  // Signed-out visitors may learn only whether AI consent is offered (and for which provider), so the
   // page can ask them to sign in; regions and stored consent need an account.
-  if(aiConsentRoute&&req.method==='GET'&&!req.headers.authorization)return send(res,200,{available:Boolean(aiConsentPolicy&&documents),signedIn:false});
+  if(aiConsentRoute&&req.method==='GET'&&!req.headers.authorization)return send(res,200,{available:Boolean(aiConsentPolicy&&documents),...(aiConsentPolicy&&documents?{provider:aiConsentPolicy.provider}:{}),signedIn:false});
   // No CORS headers; proxy same-origin /api to this service. No cookie authentication.
   const routeClass=localRoute?'local':documentRoute||aiConsentRoute?'documents':planRoute?'plans':verificationRoute||verificationProviderRoute?'verifications':sourceRoute?'sources':'analysis';
   if(!(await acquire(routeClass)))return send(res,429,{error:'Busy; retry later'},{'retry-after':'2'});

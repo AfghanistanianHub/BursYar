@@ -7,6 +7,17 @@ import {metaTimeout} from './provider-config.js';
 // operator to record that no-training/no-retention review explicitly.
 export const GROQ_ENDPOINT='https://api.groq.com/openai/v1/chat/completions';
 export const GROQ_MODELS=Object.freeze(['openai/gpt-oss-120b','openai/gpt-oss-20b']);
+// Amazon Bedrock's OpenAI-compatible Chat Completions endpoint, authenticated
+// with a Bedrock API key (Bearer). The same open-weight gpt-oss models as Groq,
+// in fixed US in-Region endpoints only. AWS states Bedrock does not store or use
+// prompts and completions to train models; the policy layer still requires the
+// operator to record that review explicitly.
+export const BEDROCK_MODELS=Object.freeze(['openai.gpt-oss-120b-1:0','openai.gpt-oss-20b-1:0']);
+export const BEDROCK_REGIONS=Object.freeze(['us-east-1','us-east-2','us-west-2']);
+export const bedrockEndpoint=region=>`https://bedrock-runtime.${region}.amazonaws.com/openai/v1/chat/completions`;
+// gpt-oss can put its reasoning before the answer as <reasoning>…</reasoning>;
+// only the answer after it is kept. Nothing of the reasoning is logged.
+const stripReasoning=raw=>typeof raw==='string'?raw.replace(/^\s*<reasoning>[\s\S]*?<\/reasoning>\s*/,''):raw;
 // A refused provider call keeps its HTTP status and the provider's own short
 // error code (for example "invalid_api_key" or "model_not_found"), so the log
 // says why it failed. Never the message, headers, body text or credentials.
@@ -34,8 +45,8 @@ export async function providerHttpFailure(response,deadline=null){
  return failure;
 }
 // No fallback, retries, or credential discovery. Configuration is server-owned.
-export function createProvider({provider,enabled=false,key,model,endpoint,timeoutMs=60000,fetchImpl=fetch}) {
- if(!['meta','gemini','self_hosted','experiential','groq'].includes(provider))throw Error('Unsupported provider');
+export function createProvider({provider,enabled=false,key,model,endpoint,region,timeoutMs=60000,fetchImpl=fetch}) {
+ if(!['meta','gemini','self_hosted','experiential','groq','bedrock'].includes(provider))throw Error('Unsupported provider');
  const unavailable=Object.freeze({provider,model:model??null,available:false});
  if(enabled!==true||!model||provider!=='self_hosted'&&!key)return unavailable;
  if(provider==='experiential'){
@@ -63,12 +74,13 @@ export function createProvider({provider,enabled=false,key,model,endpoint,timeou
  timeoutMs=metaTimeout(timeoutMs);
  if(provider==='gemini'&&!/^gemini-[a-z0-9.-]+$/.test(model))throw Error('Invalid Gemini model');
  if(provider==='groq'&&!GROQ_MODELS.includes(model))throw Error('Invalid Groq model');
+ if(provider==='bedrock'&&(!BEDROCK_MODELS.includes(model)||!BEDROCK_REGIONS.includes(region)))throw Error('Invalid Bedrock model or region');
  if(provider==='self_hosted'){
   const url=new URL(endpoint);
   // Local reviewed deployment only. No arbitrary remote endpoint / redirects.
   if(model!=='qwen3-local'||url.protocol!=='http:'||!['127.0.0.1','[::1]'].includes(url.hostname)||url.username||url.password||url.search||url.hash||url.pathname!=='/v1/chat/completions')throw Error('Local Qwen endpoint required');
  }
- const build=messages=>provider==='gemini'?{systemInstruction:{parts:messages.filter(m=>m.role!=='user').map(m=>({text:m.content}))},contents:messages.filter(m=>m.role==='user').map(m=>({role:'user',parts:[{text:m.content}]})),generationConfig:{responseMimeType:'application/json',maxOutputTokens:4000}}:provider==='groq'?{model,messages,max_tokens:4000,stream:false,response_format:{type:'json_object'},reasoning_effort:'low',include_reasoning:false}:{model,messages,max_tokens:4000,stream:false,response_format:{type:'json_object'}};
+ const build=messages=>provider==='gemini'?{systemInstruction:{parts:messages.filter(m=>m.role!=='user').map(m=>({text:m.content}))},contents:messages.filter(m=>m.role==='user').map(m=>({role:'user',parts:[{text:m.content}]})),generationConfig:{responseMimeType:'application/json',maxOutputTokens:4000}}:provider==='groq'?{model,messages,max_tokens:4000,stream:false,response_format:{type:'json_object'},reasoning_effort:'low',include_reasoning:false}:provider==='bedrock'?{model,messages,max_tokens:4000,stream:false,response_format:{type:'json_object'},reasoning_effort:'low'}:{model,messages,max_tokens:4000,stream:false,response_format:{type:'json_object'}};
  const reservationUnits=messages=>Buffer.byteLength(JSON.stringify(build(messages)))+4000;
  const infer=async(messages,{signal:callerSignal}={})=>{
   if(!Array.isArray(messages)||!messages.length||messages.some(m=>!['developer','system','user'].includes(m?.role)||typeof m.content!=='string'))throw new MetaFailure('provider_input',400);
@@ -78,7 +90,7 @@ export function createProvider({provider,enabled=false,key,model,endpoint,timeou
   timer=setTimeout(()=>controller.abort(),timeoutMs);
   try{
    if(signal.aborted)await aborted;
-   const response=await Promise.race([fetchImpl(provider==='gemini'?`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`:provider==='groq'?GROQ_ENDPOINT:endpoint,{method:'POST',redirect:'error',headers:{'content-type':'application/json',...(provider==='gemini'?{'x-goog-api-key':key}:key?{authorization:`Bearer ${key}`}:{})},body:JSON.stringify(build(messages)),signal}),aborted]);
+   const response=await Promise.race([fetchImpl(provider==='gemini'?`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`:provider==='groq'?GROQ_ENDPOINT:provider==='bedrock'?bedrockEndpoint(region):endpoint,{method:'POST',redirect:'error',headers:{'content-type':'application/json',...(provider==='gemini'?{'x-goog-api-key':key}:key?{authorization:`Bearer ${key}`}:{})},body:JSON.stringify(build(messages)),signal}),aborted]);
    if(!response.ok)throw await providerHttpFailure(response,aborted);
    if(!/application\/json/i.test(response.headers.get('content-type')??'')||!response.body)throw new MetaFailure('provider_service',502,response.status);
    reader=response.body.getReader();let size=0;const chunks=[];
@@ -86,7 +98,7 @@ export function createProvider({provider,enabled=false,key,model,endpoint,timeou
    const json=JSON.parse(Buffer.concat(chunks).toString('utf8'));let raw;
    if(provider==='gemini'){
     const candidate=json.candidates?.[0];if(json.promptFeedback?.blockReason||json.candidates?.length!==1||candidate.finishReason!=='STOP'||candidate.content?.parts?.length!==1||candidate.content.parts[0].thought===true)throw new MetaFailure('provider_schema');raw=candidate.content.parts[0].text;
-   }else{const choice=json.choices?.[0];if(json.choices?.length!==1||choice.finish_reason!=='stop'||choice.message?.refusal)throw new MetaFailure('provider_schema');raw=choice.message?.content;}
+   }else{const choice=json.choices?.[0];if(json.choices?.length!==1||choice.finish_reason!=='stop'||choice.message?.refusal)throw new MetaFailure('provider_schema');raw=provider==='bedrock'?stripReasoning(choice.message?.content):choice.message?.content;}
    if(typeof raw!=='string'||!raw.trim()||raw.length>48000)throw new MetaFailure('provider_schema');JSON.parse(raw);return raw;
   }catch(e){if(e instanceof MetaFailure)throw e;throw new MetaFailure('provider_invalid');}
   finally{clearTimeout(timer);if(reader){reader.cancel().catch(()=>{});reader.releaseLock();}}

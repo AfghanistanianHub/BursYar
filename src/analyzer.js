@@ -46,7 +46,7 @@ export function mountAnalyzer(form,language,esc,initial={}){
  const approved=mountSourcePreview(form,url,textarea,submit,language,initial);
  // The source preview keeps a document-level identity listener; release it
  // when the shell replaces this form on the next render.
- // Groq consent sits just above the analyzer; the server decides whether it is offered.
+ // AI reading consent sits just above the analyzer; the server decides whether it is offered.
  const aiConsent=mountAiConsent(form,language);
  form.__cleanup=()=>{form.__sourceCleanup?.();aiConsent.cleanup();};
  // Standalone opt-in Puter Q&A; never receives form, source text, identity or documents.
