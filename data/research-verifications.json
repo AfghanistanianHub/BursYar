@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Structured official-source verification records for the eight overdue BursYar research rows reviewed on 2026-12-16. Automated source reads only; nothing here is a human source check or an applicant eligibility decision.",
+  "description": "Structured official-source verification records for the eleven shipped BursYar research rows reviewed on 2026-12-16. Automated source reads only; nothing here is a human source check or an applicant eligibility decision. Catalog lastCheckedAt dates are not changed by this review.",
   "recordingPolicy": "Every fact cites an exact excerpt from an official https page read on 2026-12-16. AI interpretations are never recorded as verified facts. Unresolved uncertainty stays visible in checks and uncertainties, and every record requires human review before any eligibility claim.",
   "records": [
     {
@@ -299,23 +299,83 @@
           "role": "accreditation",
           "excerpt": "AUAF’s Business Department offers programs that are accredited by the Accreditation Council for Business Schools and Programs (ACBSP).",
           "excerptDigest": "a584c0417c5d9169f4146fe00b9f53b6159917ca617cededd784ba0afe2984f8"
+        },
+        {
+          "url": "https://www.auaf.edu.af/MBA",
+          "role": "MBA availability",
+          "excerpt": "Applications are now open for the Spring 2027 Masters in Business Administration program.",
+          "excerptDigest": "16e6fdef17ad7e25fa68c2d3dea2d259edde1d04f79cea8c875b83050a7dc7b6"
+        },
+        {
+          "url": "https://www.auaf.edu.af/MBA",
+          "role": "MBA scholarship restriction",
+          "excerpt": "No scholarships are available to Spring 2027 MBA applicants.",
+          "excerptDigest": "639241b2ae77921f8612211fc32d0ac270a659e7621fc608f63511e222d4050c"
+        },
+        {
+          "url": "https://www.auaf.edu.af/MBA",
+          "role": "MBA cycle timing",
+          "excerpt": "MBA applicants who apply by the October 1 deadline will only be considered for the Spring 2027 start. Applications for a Fall 2027 start are separate and will be announced at a later date.",
+          "excerptDigest": "dbcf0f723f51993e955640db64ab62334eb8f0075da2a2af3330deaba9a0caf2"
+        },
+        {
+          "url": "https://www.auaf.edu.af/MBA",
+          "role": "MBA nationality",
+          "excerpt": "Applicant is Afghan",
+          "excerptDigest": "ac6a566a1cc8359e00ddc4f3fee66f17cb50a1f95ab33e35046ccae8a8104830"
+        },
+        {
+          "url": "https://www.auaf.edu.af/MBA",
+          "role": "MBA tuition",
+          "excerpt": "USD $15,399.72",
+          "excerptDigest": "3cb056c966a27a0bb4570bd8c83f4a5fe93dc352bed3bc1aa65601bb99ff62ea"
+        },
+        {
+          "url": "https://www.auaf.edu.af/MBA",
+          "role": "online delivery",
+          "excerpt": "Courses and student life are hosted live and online alongside an array of digital resources, esteemed faculty and world-class instruction.",
+          "excerptDigest": "e8fcabaa39bf81d4c32f6a6d1f47573ce2672a8dd8ba24dbef82e9ea4114d629"
+        },
+        {
+          "url": "https://www.auaf.edu.af/accreditation",
+          "role": "ACBSP scope",
+          "excerpt": "Bachelor of Business Administration in Finance",
+          "excerptDigest": "d614c22155afd387747249efa858ed515a33970c08df1e32d67a6f4def26f54a"
+        },
+        {
+          "url": "https://www.auaf.edu.af/accreditation",
+          "role": "ACBSP scope",
+          "excerpt": "Bachelor of Business Administration in Management",
+          "excerptDigest": "f3340c9a41c124c9616f2e5623f56bc2f64d929a36f5a8cb1d0b6830d18e2057"
+        },
+        {
+          "url": "https://www.auaf.edu.af/accreditation",
+          "role": "ACBSP scope",
+          "excerpt": "Master of Business Administration",
+          "excerptDigest": "ff4760ef8712a66432143b47a93ccf48497ddb527ef34498b37a1fe51525ec98"
+        },
+        {
+          "url": "https://www.auaf.edu.af/accreditation",
+          "role": "Bard dual-associate scope",
+          "excerpt": "Bard College Associate in Arts",
+          "excerptDigest": "aef6889ebff002f0ff1568b714b638748e37e2907b53678735aab314529ac955"
         }
       ],
       "checks": {
         "deadline": {
           "status": "uncertain",
           "value": null,
-          "note": "Admissions page still prints Fall 2026 dates and says Fall 2027 cycle will open in October 2026; no confirmed Fall 2027 deadline."
+          "note": "Admissions page still prints Fall 2026 dates and says the Fall 2027 cycle will open in October 2026. MBA page prints a 1 October 2026 priority deadline with no final closing date, and says Fall 2027 is separate. deadline stays null."
         },
         "availability": {
           "status": "uncertain",
-          "value": "unconfirmed",
-          "note": "Page appears not updated after October 2026; current Fall 2027 availability is unconfirmed."
+          "value": "spring_2027_mba_open_undergraduate_unconfirmed",
+          "note": "Spring 2027 MBA applications are open. Undergraduate admissions page appears not updated after October 2026; current Fall 2027 undergraduate availability is unconfirmed."
         },
         "funding": {
-          "status": "uncertain",
-          "value": "unknown",
-          "note": "Scholarships mentioned as available, not guaranteed; no funding label recorded on the row."
+          "status": "restricted",
+          "value": "no_scholarships_for_spring_2027_mba",
+          "note": "MBA page says no scholarships are available to Spring 2027 MBA applicants and admitted students must prepare to self-fund the two-year programme; printed MBA tuition is USD 15,399.72 for the two-year programme. Undergraduate scholarship availability was not verified."
         },
         "degreeLevels": {
           "status": "supported",
@@ -327,18 +387,19 @@
         },
         "nationalityEligibility": {
           "status": "uncertain",
-          "value": "afghan_focused_but_no_discrete_nationality_checkbox_printed",
-          "note": "Official site describes education for Afghan women and men; specific eligibility conditions are not fully enumerated on the pages read."
+          "value": "afghan_focused_with_mba_afghan_requirement",
+          "note": "MBA page lists Applicant is Afghan; the official site describes education for Afghan women and men. No explicit rule was found for Afghans residing outside Afghanistan or for other nationalities."
         },
         "documentation": {
           "status": "supported",
-          "note": "Online application, English test score, photo, Tazkira/passport, transcripts/diploma; MBA also CV, two recommendation letters and essay."
+          "note": "Online application, English test score, photo, Tazkira/passport, transcripts/diploma; MBA also attested diploma and transcript, CV, two recommendation letters and essay."
         }
       },
       "uncertainties": [
-        "Current Fall 2027 undergraduate availability is unconfirmed; page still shows Fall 2026 enrollment text.",
-        "MBA Spring 2027 priority deadline printed as passed; no final closing date confirmed.",
-        "General institution-wide accreditation beyond named ACBSP business programmes and Bard dual-associate arrangement was not verified."
+        "Current Fall 2027 undergraduate availability is unconfirmed; admissions page still shows Fall 2026 enrollment text.",
+        "Spring 2027 MBA is open, has no scholarships, and prints no final closing date after the 1 October 2026 priority deadline; Fall 2027 MBA starts are separate and will be announced later.",
+        "Whether Afghan applicants residing outside Afghanistan are eligible was not explicitly addressed on the pages reviewed.",
+        "General institution-wide accreditation beyond named ACBSP business programmes and the Bard dual-associate arrangement was not verified."
       ]
     },
     {
@@ -597,7 +658,7 @@
       "uncertainties": [
         "Second-year fellowship is conditional on good academic standing and a separate application.",
         "Chinese student visa requirements and outcomes for Afghan nationals were not verified.",
-        "The general ADMISSIONS page may still print the original 30 November date; the dated extension notice controls."
+        "The general ADMISSIONS page still prints the original 30 November 2026 09:00 deadline; the dated extension notice controls."
       ]
     },
     {
@@ -691,6 +752,422 @@
         "No cycle year is printed, so 2027-01-15 was removed from the deadline field.",
         "The application form URL ends /apply/2028; a human reviewer must confirm which cycle it denotes.",
         "Degree levels are not mapped to the catalog's bachelor/master/phd labels."
+      ]
+    },
+    {
+      "id": "uts-twente-2027",
+      "verifiedOn": "2026-12-16",
+      "verificationMethod": "automated_source_read",
+      "aiInterpretationUsed": false,
+      "requiresHumanReview": true,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
+          "role": "degree level and nationality",
+          "excerpt": "The University Twente Scholarship (UTS) is a scholarship for excellent students from non-EU/EER countries, applying for a graduate programme (MSc) at the University of Twente.",
+          "excerptDigest": "f5f76962b6939a04362dd86d40964c9c7bb49ae07d6db44eca354fd0efc3e0a3"
+        },
+        {
+          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
+          "role": "deadline",
+          "excerpt": "Application forms closes per 1 April 2027, 16.00 CET (for programmes starting September 2027)",
+          "excerptDigest": "0e7a77915b04f9a87918755f045f822b999b071ce5eb52274a0f3cbd67fe48c3"
+        },
+        {
+          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
+          "role": "opening date",
+          "excerpt": "Application form opens per 15 October 2026, 09.00 CET",
+          "excerptDigest": "bb392e9d606fa68f83cdc9bba1a59e06211b4e2ddd7394bd70c6f1f704ce31ef"
+        },
+        {
+          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
+          "role": "funding amount",
+          "excerpt": "€ 3,000 - € 22,000 for one year.",
+          "excerptDigest": "78fc8a0adca687fda2414992e40ad1f384581cd56b64dbbc3cb1479f4af1e978"
+        },
+        {
+          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
+          "role": "funding scope",
+          "excerpt": "The scholarship is not a full scholarship.",
+          "excerptDigest": "54aa28a980425646f94c64fe4a777d109bdaffc64f1dce96ca3e8c1fead1cc2f"
+        },
+        {
+          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
+          "role": "country eligibility",
+          "excerpt": "Afghanistan",
+          "excerptDigest": "5dbddf911f9e565299428e948a92ea5d1943c4099db883cc4491cb32cc757de8"
+        },
+        {
+          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
+          "role": "second-year condition",
+          "excerpt": "The scholarship will only be continued during the second year when students meet the process requirements for the UTS.",
+          "excerptDigest": "971f1e45e99fb30cfeca7a3da159b90bdaa1c80f5883d40c62f21677ae8a47a3"
+        },
+        {
+          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
+          "role": "second-year grade condition",
+          "excerpt": "An average grade of 7 (out of 10) at the end of the third quartile of the first year",
+          "excerptDigest": "41e654b7152b87b48c5b06ebf81571f602837ee1762faa1c5976e6b9cc3dac92"
+        },
+        {
+          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
+          "role": "second-year credit condition",
+          "excerpt": "At least 50% of European Credits at the end of the third quartile of the first year",
+          "excerptDigest": "02dd3057b098b86c6d8f96d47f65ab77eb126e4c8e2081e39be60cda6bb717bb"
+        },
+        {
+          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
+          "role": "exclusions",
+          "excerpt": "The UTS is not available for Dutch and/or current UT students.",
+          "excerptDigest": "1bddf7813f24c5126049103eeed65a7d46a90381cd6d3f30a6b8b50e829d5c69"
+        },
+        {
+          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
+          "role": "exclusions",
+          "excerpt": "The UTS is not available for EU/EEA students.",
+          "excerptDigest": "3cc123fc4a4d918723c2cd0371ada490bb6caeab570b83203c3b41354da81103"
+        },
+        {
+          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
+          "role": "exclusions",
+          "excerpt": "The UTS is not available for the pre-Master programme.",
+          "excerptDigest": "d3f61a852f339fd9f7146d7829ae107a706650a4b7189bb8dcc90e8bee944f98"
+        }
+      ],
+      "checks": {
+        "deadline": {
+          "status": "supported",
+          "value": "2027-04-01",
+          "note": "Application form opens 15 October 2026 09:00 CET and closes 1 April 2027 16:00 CET for programmes starting September 2027. The catalog 2027-04-01 deadline is supported."
+        },
+        "availability": {
+          "status": "supported",
+          "value": "open_until_2027_04_01",
+          "note": "Applications for September 2027 entry are open from 15 October 2026 to 1 April 2027; results are announced in the first week of May 2027."
+        },
+        "funding": {
+          "status": "supported",
+          "value": "partial_3000_to_22000_one_year",
+          "note": "EUR 3,000 to EUR 22,000 for one year; not a full scholarship. A second-year award is possible only with an average grade of 7 and at least 50% of European Credits by the end of the third quartile of year one. Only one UT scholarship can be awarded."
+        },
+        "degreeLevels": {
+          "status": "supported",
+          "value": [
+            "master"
+          ],
+          "note": "Graduate MSc programmes at the University of Twente; excludes ITC master's programmes and the pre-Master programme."
+        },
+        "nationalityEligibility": {
+          "status": "restricted",
+          "value": "non_eu_eea_with_afghanistan_listed",
+          "note": "Afghanistan is on the eligible country list. Excludes EU/EEA students, Dutch and current UT students, ITC master's programmes, pre-Master students, and students paying the statutory tuition fee. Requires admission to a qualifying UT master's programme and an entry visa if applicable."
+        },
+        "documentation": {
+          "status": "supported",
+          "note": "Separate scholarship application after (conditional) admission to a qualifying UT master's programme; requires a student number, admission letter and the English test already provided for admission. No separate document upload list is printed on the page read."
+        }
+      },
+      "uncertainties": [
+        "Catalog deadline 2027-04-01 is supported; catalog lastCheckedAt was not changed by this review.",
+        "The award is partial (EUR 3,000 to EUR 22,000 for one year), not a full scholarship; second-year continuation requires an average grade of 7 and at least 50% of European Credits.",
+        "No Afghanistan-specific exclusion was found, but Dutch entry-visa outcomes for Afghan applicants were not verified."
+      ]
+    },
+    {
+      "id": "adb-jsp",
+      "verifiedOn": "2026-12-16",
+      "verificationMethod": "automated_source_read",
+      "aiInterpretationUsed": false,
+      "requiresHumanReview": true,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+          "role": "institutions and degree level",
+          "excerpt": "Since April 1988, with financing from the Government of Japan, we have offered citizens from developing member countries of ADB the opportunity to pursue graduate studies in 27 selected educational institutions across Asia and the Pacific, including 17 in Japan.",
+          "excerptDigest": "fad355fde3fcddc621a7dbd2aeff026fd49b88f26e58e71c6743c0e62b277c23"
+        },
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+          "role": "approved master's course",
+          "excerpt": "Have gained admission to an approved master’s course at a Designated Institution.",
+          "excerptDigest": "7ee5cdba5f16b41be3f65a2efcace10c7d06abe69234b6411b18e52f76af6ea0"
+        },
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+          "role": "funding",
+          "excerpt": "Full tuition fees",
+          "excerptDigest": "1abd730da26ad05df7a8c97cb936e629578e9642e73ea9befded6759ff94af36"
+        },
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+          "role": "funding",
+          "excerpt": "Monthly subsistence allowance (including housing)",
+          "excerptDigest": "ac58174563616cd4478aa91f15f6d3b020b395b3cc39ebdba60ac0ba600425ce"
+        },
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+          "role": "funding",
+          "excerpt": "Books and instructional materials",
+          "excerptDigest": "10061b4d254305618949d98eebea437b44f01375600acc0b1e65016c9b55f9c9"
+        },
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+          "role": "funding",
+          "excerpt": "Medical insurance",
+          "excerptDigest": "e9c90de53e8e9dcf4d477198f83b694fe85803975fc8eb69a5a7340732891db9"
+        },
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+          "role": "funding",
+          "excerpt": "Travel expenses",
+          "excerptDigest": "7af449495bbb3d26e0a452fea2923ce7698c2a1616350f665bb0f4aa5d77c5e9"
+        },
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+          "role": "country eligibility",
+          "excerpt": "Afghanistan",
+          "excerptDigest": "5dbddf911f9e565299428e948a92ea5d1943c4099db883cc4491cb32cc757de8"
+        },
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+          "role": "age limit",
+          "excerpt": "Not be more than 35 years old at the time of application, unless waived in exceptional cases with the expressed endorsement of the Government of Japan.",
+          "excerptDigest": "37317a5da88568d536310743aebac99ab1e6673573c8d2a619a8deed84401f8e"
+        },
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+          "role": "work experience",
+          "excerpt": "Have at least two (2) years of full-time professional working experience (acquired after a university degree) at the time of application.",
+          "excerptDigest": "452c9c2b6b08e6a294faf621e1cc008bd7a2f2e0465ad0870612fa0a7d5a0c23"
+        },
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+          "role": "residence restriction",
+          "excerpt": "Not be living or working in a country other than your home country.",
+          "excerptDigest": "992ef22f591a3017ff39b50a1753b5adc48ad8cffa7cac9a1228aab2aedaad51"
+        },
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+          "role": "current study restriction",
+          "excerpt": "Not be already enrolled in graduate degree programs.",
+          "excerptDigest": "d78f7c127c86fe89942b34625e137a4d1e40432dbab9a285c5df3ce5b8390e27"
+        },
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program/faq",
+          "role": "scholarship duration",
+          "excerpt": "The maximum duration of scholarship award is two (2) years for masters program.",
+          "excerptDigest": "5a153f62f71f06341382f2de6f159fe664863e795a97dbcd48c625863bf96bc4"
+        },
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program/procedures-applying",
+          "role": "application timing",
+          "excerpt": "Applications for scholarships should be sent at least six months prior to the planned time that you wish to commence studies.",
+          "excerptDigest": "255f6cd28b7053a2cf2360b14fedc7ecac209abe7d15724098d64e672c71fcb7"
+        },
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program/procedures-applying",
+          "role": "no central application",
+          "excerpt": "No separate application to ADB is necessary.",
+          "excerptDigest": "0003ae00e149694aa1836026d6e8bea189654eeed2ba1dbe539ff1103b8cf885"
+        },
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program/faq",
+          "role": "no central deadline",
+          "excerpt": "Please refer to the normal month of intake and deadline of application in the participating academic institutions.",
+          "excerptDigest": "a257cb51855a0c763a8267efb7b1cefe2c35ceb685eef278c9f8c4837397dd6b"
+        },
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program/faq",
+          "role": "selection preference",
+          "excerpt": "Preference to women candidates.",
+          "excerptDigest": "e1a21291855ccb3ba84bef781baa02789e35bbcb94e563cf9ffe89d10377639e"
+        },
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program/procedures-applying",
+          "role": "documentation",
+          "excerpt": "The completed institution application form and required documentation, including the ADB–JSP application sheet form, should be submitted to the academic institution.",
+          "excerptDigest": "f7c98e904c6d8b667f3b23e247c12b3abaed9074f3388b9cfad69c99e65e1f59"
+        },
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program/procedures-applying",
+          "role": "financial documentation",
+          "excerpt": "Applicants are required to submit their latest Income tax return or certification of their annual salary/monthly salary, whichever is available. They should also submit a certification of family income (parent's income).",
+          "excerptDigest": "41cd38d0dd0851fd817f971b67ca891b3007b087afb39c74744977593ca57301"
+        }
+      ],
+      "checks": {
+        "deadline": {
+          "status": "supported",
+          "value": null,
+          "note": "No central deadline is printed. Applications go through a designated institution at least six months before the planned intake, and the institution's normal intake deadline controls. Catalog deadline stays null."
+        },
+        "availability": {
+          "status": "supported",
+          "value": "rolling_by_institution",
+          "note": "No central application cycle is printed; applications are sent to a designated institution at least six months before the planned start."
+        },
+        "funding": {
+          "status": "supported",
+          "value": "full",
+          "note": "Full tuition, monthly subsistence and housing allowance, books and instructional materials, medical insurance and travel expenses; some research thesis grants may be available. Family expenses, short courses, extra travel and equipment are excluded."
+        },
+        "degreeLevels": {
+          "status": "supported",
+          "value": [
+            "master"
+          ],
+          "note": "Approved master's course at a designated institution; maximum scholarship duration is two years."
+        },
+        "nationalityEligibility": {
+          "status": "restricted",
+          "value": "afghanistan_eligible_with_conditions",
+          "note": "Afghanistan is on the eligible country list. Conditions include age 35 or below unless waived, at least two years of full-time professional work experience after a degree, no dual citizenship of a developed country, admission to an approved master's course, and not already enrolled in a graduate degree. Applicants must not be living or working outside their home country and must agree to return home for at least two years after study. Preference is given to women candidates."
+        },
+        "documentation": {
+          "status": "supported",
+          "note": "Institution application form, required academic documentation and the ADB-JSP application sheet submitted to the designated institution; latest income tax return or salary certification and family income certification. Deadlines and any extra institution documents are set by the institution."
+        }
+      },
+      "uncertainties": [
+        "No central deadline is printed; apply through a designated institution at least six months before the intended intake, and each institution's intake deadline controls.",
+        "Eligibility excludes applicants living or working outside their home country and those already enrolled in a graduate degree; a human reviewer must decide how to present these restrictions for Afghans abroad.",
+        "Age limit is 35 or below unless waived with the expressed endorsement of the Government of Japan; two years of full-time professional work experience after a degree is required.",
+        "The automated monitor received an anti-bot challenge from ADB; this evidence record comes from a direct official-page read and catalog lastCheckedAt was not changed."
+      ]
+    },
+    {
+      "id": "sfu-communication-phd-2027",
+      "verifiedOn": "2026-12-16",
+      "verificationMethod": "automated_source_read",
+      "aiInterpretationUsed": false,
+      "requiresHumanReview": true,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+          "role": "deadline",
+          "excerpt": "January 15, 2027",
+          "excerptDigest": "ca10869d575f237aa01d2ec710803611e08aa32fce76ad557426fbe6494033ac"
+        },
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+          "role": "degree requirement",
+          "excerpt": "a master’s degree in communication or an equivalent degree in a social sciences or humanities program.",
+          "excerptDigest": "2f3e50378ee16851813bd9f2cda598ef4e8ca21980f892e4a947b6ed94d60901"
+        },
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+          "role": "documentation",
+          "excerpt": "A statement of interest (up to 1000 words).",
+          "excerptDigest": "3f8b0dc85a0b3f531fd9f5300e92dbe66275f3189f999acf6aa0dc0f7ea1486f"
+        },
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+          "role": "documentation",
+          "excerpt": "A research proposal and bibliography (up to 2000 words).",
+          "excerptDigest": "2964b0bc45cf0db22f17b644e316fa30ddb6bb6314ebba28242ce6b54cf7a3fc"
+        },
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+          "role": "documentation",
+          "excerpt": "A concise abstract (up to 250 words).",
+          "excerptDigest": "2e01bebcc1ee6dd7d194090d234a435ee5048812290ba6afb882477513545e90"
+        },
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+          "role": "documentation",
+          "excerpt": "Copies of all post-secondary transcripts.",
+          "excerptDigest": "7c9b94a9e88176fc88ced7892512e2ee125b3221e5c4ef33247af1c9072c8b1a"
+        },
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+          "role": "documentation",
+          "excerpt": "Two samples of scholarly writing.",
+          "excerptDigest": "11d0e61e3cfbc50fa98c84710b9072506a7460d98b22ac3f7c170265059f681b"
+        },
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+          "role": "documentation",
+          "excerpt": "Academic CV.",
+          "excerptDigest": "76c74f02c8b8bfc608cc44f21c98c4355bfb8d5eeaa71e0b98b8d1974c8bb773"
+        },
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+          "role": "documentation",
+          "excerpt": "Reference letters from three persons.",
+          "excerptDigest": "a7b86b6911bacdb9e0495c6465686ab8fc7ae96d00464ac4eb8f745a314e8efc"
+        },
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+          "role": "English requirement",
+          "excerpt": "TOEFL or IELTS results, if required.",
+          "excerptDigest": "237c7e68ddd271001f9e1e972dc2c6ebd39e760566b0b1a13abd76869d72b8b2"
+        },
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+          "role": "generative AI declaration",
+          "excerpt": "Applicants must clearly indicate whether and how generative AI tools were used in the creation of the statement of interest, research proposal, and samples of scholarly writing.",
+          "excerptDigest": "5c4962b40e91441c2afeacb99e0f7874f93092f36f389522ad56c25ea2b59901"
+        },
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/funding-and-tuition.html",
+          "role": "funding guarantee",
+          "excerpt": "Full-time PhD students (those not simultaneously professionally employed) are guaranteed a minimum of $30,000 per year from all sources for their first four years in the program.",
+          "excerptDigest": "39f2370f4d1f619c70655a5699fc9b50038cc09c983785ec8b0555b235d27d7b"
+        },
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/funding-and-tuition.html",
+          "role": "funding package detail",
+          "excerpt": "Specific funding packages are outlined in our admissions offers to successful applicants.",
+          "excerptDigest": "4808c9509baae9546dacd4d2100da64408bcedfb7752b73baa3ea40ac231de65"
+        },
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/funding-and-tuition.html",
+          "role": "tuition",
+          "excerpt": "Total costs payable to SFU for our MA and PhD programs are approximately $8,437 for the 2026-7 academic year.",
+          "excerptDigest": "8005677e6c164cf106184f346b1e2a6fea3be0ec8eab6729af27257d074f37d4"
+        }
+      ],
+      "checks": {
+        "deadline": {
+          "status": "supported",
+          "value": "2027-01-15",
+          "note": "The fresh official page prints January 15, 2027 with no cutoff time. Earlier cached reads showed January 15, 2026; a fresh read after the page Last-Modified timestamp of 16 December 2026 06:20:01 GMT showed 2027. Catalog deadline 2027-01-15 is supported on the fresh page."
+        },
+        "availability": {
+          "status": "uncertain",
+          "value": "deadline_2027_printed",
+          "note": "The how-to-apply page prints a January 15, 2027 deadline; it does not print the intake term. Catalog title says Fall 2027."
+        },
+        "funding": {
+          "status": "supported",
+          "value": "minimum_30000_per_year_for_four_years",
+          "note": "Full-time PhD students not simultaneously professionally employed are guaranteed a minimum of $30,000 per year from all sources for their first four years; specific packages are in admission offers. Tuition and fees are approximately $8,437 for 2026-7. The catalog funding label stays unknown pending human mapping."
+        },
+        "degreeLevels": {
+          "status": "supported",
+          "value": [
+            "phd"
+          ],
+          "note": "PhD in Communication; requires a master's degree in communication or an equivalent social sciences or humanities degree."
+        },
+        "nationalityEligibility": {
+          "status": "uncertain",
+          "value": "no_afghanistan_specific_restriction_found",
+          "note": "No Afghanistan-specific restriction appears on the pages read; Canadian study-permit rules and outcomes for Afghan applicants were not verified."
+        },
+        "documentation": {
+          "status": "supported",
+          "note": "Online application with statement of interest (up to 1000 words), research proposal and bibliography (up to 2000 words), abstract (up to 250 words), post-secondary transcripts, two scholarly writing samples, academic CV, three reference letters, TOEFL or IELTS if required, and a generative AI use declaration. International transcript application fee is CDN $150."
+        }
+      },
+      "uncertainties": [
+        "No application cutoff time is printed; only the date January 15, 2027.",
+        "A cached copy showed January 15, 2026 earlier; the fresh official page on 2026-12-16 showed January 15, 2027. A reviewer should confirm the update is stable.",
+        "Funding page guarantees a minimum of $30,000 per year from all sources for the first four years for full-time PhD students not simultaneously professionally employed; specific packages are in admission offers and the catalog funding label remains unknown.",
+        "Canadian study-permit rules for Afghan applicants residing outside Afghanistan were not verified."
       ]
     }
   ]

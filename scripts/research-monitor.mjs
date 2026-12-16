@@ -94,7 +94,7 @@ function urlsForRow(row){
   return allSources?officialUrlsForRow(row):[row.sourceUrl];
 }
 
-const fetcher=createSourceFetcher({timeoutMs:20000});
+const fetcher=createSourceFetcher({timeoutMs:12000});
 async function fetchPage(url,row){
   const result=await fetcher.fetchSource(url,{uid:`research-monitor:${row.id}:${sha256(url).slice(0,8)}`});
   return {text:result.text,finalUrl:result.receipt.sourceUrl,rawDigest:result.receipt.rawDigest};

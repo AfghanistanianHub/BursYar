@@ -147,6 +147,8 @@ jobs:
         run: |
           node scripts/research-monitor.mjs \
             --now="$(date -u +%F)" \
+            --all-sources \
+            --max-attempts=2 \
             --state=artifacts/research-monitor/state.json \
             --queue=artifacts/research-monitor/human-review-queue.json \
             --audit=artifacts/research-monitor/audit.jsonl

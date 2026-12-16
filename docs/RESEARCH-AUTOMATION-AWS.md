@@ -13,12 +13,17 @@ The existing Amazon Bedrock integration for student AI readings is untouched.
   (`engine/bedrock-provider.test.js`). The noted project region is `us-east-2`.
 - There is no AWS SDK client, EventBridge rule, Lambda, SQS, DynamoDB, S3,
   CloudWatch or CodeBuild resource in the repository.
+- The repository's existing Amazon Amplify Gen 3 app `bursyar` in `us-east-2`
+  posts pull-request preview builds (for example the PR #159 preview at commit
+  `9baf86e`). That app is existing external infrastructure, has no configuration
+  in this repository, and was not modified by this work.
 - The existing scheduled research freshness check runs in GitHub Actions
   (`.github/workflows/research-freshness.yml`) and uses no AWS resources. Its
-  separate read-only `monitor` job runs the monitor weekly, keeps state and
-  audit history in the Actions cache between runs, and uploads the queue,
-  state and audit files as one artifact without committing or changing catalog
-  dates. The monitor CLI can also be scheduled from EventBridge once authorized.
+  separate read-only `monitor` job runs the monitor weekly with `--all-sources`
+  and `--max-attempts=2`, keeps state and audit history in the Actions cache
+  between runs, and uploads the queue, state and audit files as one artifact
+  without committing or changing catalog dates. The monitor CLI can also be
+  scheduled from EventBridge once authorized.
 
 ## Service-by-service assessment
 

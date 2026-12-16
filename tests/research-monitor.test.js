@@ -42,12 +42,13 @@ const row=(patch={})=>({
 });
 const page=(text,url='https://www.example.edu/scholarships/demo')=>({text,finalUrl:url});
 
-test('the shipped verification ledger is valid and covers all eight reviewed rows',()=>{
+test('the shipped verification ledger is valid and covers the eleven reviewed rows',()=>{
   const result=validateVerificationLedger(ledger,{rows:researchScholarships,now:ledgerNow});
   assert.equal(result.valid,true,result.errors.join('\n'));
-  for(const id of ['chevening-2027','gates-cambridge-2027','nyuad-2027','auaf-online','mespom-2027','kaust-2027','yenching-2027','mmeg-us-canada']){
+  for(const id of ['chevening-2027','gates-cambridge-2027','nyuad-2027','auaf-online','mespom-2027','kaust-2027','yenching-2027','mmeg-us-canada','uts-twente-2027','adb-jsp','sfu-communication-phd-2027']){
     assert.ok(ledger.records.some(record=>record.id===id),id);
   }
+  assert.equal(ledger.records.length,11);
   for(const record of ledger.records){
     assert.equal(record.verificationMethod,'automated_source_read');
     assert.equal(record.aiInterpretationUsed,false);
@@ -152,10 +153,46 @@ test('confidence classification separates matched, missing, undated and unreacha
   assert.equal(changed.requiresHumanReview,true);
   assert.equal(changed.reason,'recorded_deadline_not_found');
 
-  const unreachable=evaluateRow({row:row(),pages:[{url:row().sourceUrl,error:{code:'timeout'}}],officialUrls:[row().sourceUrl],now:ledgerNow});
+  const unreachable=evaluateRow({row:row(),pages:[{url:row().sourceUrl,error:{code:'response_too_large'}}],officialUrls:[row().sourceUrl],now:ledgerNow});
   assert.equal(unreachable.status,'unreachable');
   assert.equal(unreachable.confidence,'low');
   assert.equal(unreachable.requiresHumanReview,true);
+  const queue=buildReviewQueue({results:[unreachable],now:ledgerNow});
+  assert.equal(queue.find(item=>item.kind==='unreachable_source')?.failureCode,'response_too_large');
+});
+
+test('a recorded deadline on another official ledger page is matched and its source URL is retained',()=>{
+  const primary='https://www.example.edu/scholarships/demo';
+  const notice='https://www.example.edu/scholarships/demo/deadline-extension';
+  const rowData=row({sourceUrl:primary,deadline:'2026-12-08'});
+  const result=evaluateRow({
+    row:rowData,
+    pages:[
+      page('Applications close on 1 December 2026 for eligible applicants.',primary),
+      page('The official notice extends the deadline until 8 December 2026 for international applicants.',notice)
+    ],
+    officialUrls:[primary,notice],
+    now:ledgerNow
+  });
+  assert.equal(result.status,'verified_automated');
+  assert.equal(result.confidence,'high');
+  assert.equal(result.deadline.status,'deadline_found');
+  assert.match(result.deadline.matched,/8 December 2026/);
+  assert.equal(result.deadline.sourceUrl,notice);
+  assert.equal(result.sources[0].status,'deadline_not_found');
+  assert.equal(result.sources[1].status,'deadline_found');
+
+  const blocked=evaluateRow({
+    row:rowData,
+    pages:[
+      page('Applications close on 1 December 2026 for eligible applicants.',primary),
+      page('The deadline is 8 December 2026 for international applicants.','https://evil.example/notice')
+    ],
+    officialUrls:[primary,notice],
+    now:ledgerNow
+  });
+  assert.equal(blocked.status,'blocked_source');
+  assert.equal(blocked.confidence,'low');
 });
 
 test('retries are bounded and only transient source failures are retried',async()=>{

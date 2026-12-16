@@ -217,14 +217,21 @@ export function evaluateAiInterpretation(interpretation){
   });
 }
 
-function resultForDeadline(row,primaryPage){
-  if(!primaryPage||primaryPage.error)return {status:'unreachable',matched:null,excerpt:''};
-  if(typeof primaryPage.text!=='string')return {status:'unreachable',matched:null,excerpt:''};
+function resultForDeadline(row,pages=[]){
+  const valid=pages.filter(page=>page&&!page.error&&typeof page.text==='string');
+  if(!valid.length)return {status:'unreachable',matched:null,excerpt:'',sourceUrl:null};
   const recorded=researchDeadlineOn(row);
-  if(!recorded)return {status:'no_recorded_deadline',matched:null,excerpt:''};
-  const evidence=findDeadlineEvidence(separateGluedDates(primaryPage.text),recorded);
-  if(evidence.found)return {status:'deadline_found',matched:evidence.matched,excerpt:evidence.excerpt};
-  return {status:'deadline_not_found',matched:null,excerpt:''};
+  if(!recorded)return {status:'no_recorded_deadline',matched:null,excerpt:'',sourceUrl:null};
+  for(const page of valid){
+    const evidence=findDeadlineEvidence(separateGluedDates(page.text),recorded);
+    if(evidence.found)return {
+      status:'deadline_found',
+      matched:evidence.matched,
+      excerpt:evidence.excerpt,
+      sourceUrl:page.requestedUrl??page.finalUrl??null
+    };
+  }
+  return {status:'deadline_not_found',matched:null,excerpt:'',sourceUrl:null};
 }
 
 // Evaluate one row from fetched pages. `pages` holds one entry per official URL;
@@ -238,7 +245,8 @@ export function evaluateRow({row,pages=[],officialUrls=[],now=new Date()}){
   const sourceResults=[];
   const requirements=[];
   const injectionSignals=[];
-  let primaryDeadline={status:'unreachable',matched:null,excerpt:''};
+  let primaryDeadline={status:'unreachable',matched:null,excerpt:'',sourceUrl:null};
+  const officialPages=[];
   let primaryPage=null;
   let dateCandidates=[];
 
@@ -271,16 +279,16 @@ export function evaluateRow({row,pages=[],officialUrls=[],now=new Date()}){
     if(injection.flagged)injectionSignals.push(...injection.signals.map(signal=>`${requestedUrl}:${signal}`));
     const pageDigest=sha256(page.text);
     const isPrimary=requestedUrl===primaryUrl;
+    officialPages.push({requestedUrl,finalUrl,text:page.text});
     if(isPrimary){
       primaryPage=page;
-      primaryDeadline=resultForDeadline(row,page);
       dateCandidates=[...extractDateCandidates(page.text)];
     }
     for(const line of extractRequirementLines(page.text))if(!requirements.includes(line))requirements.push(line);
     sourceResults.push({
       requestedUrl,
       finalUrl,
-      status:injection.flagged?'untrusted_content':isPrimary?primaryDeadline.status:'reachable',
+      status:injection.flagged?'untrusted_content':'reachable',
       code:injection.flagged?'prompt_injection_risk':null,
       attempts:page.attempts??1,
       pageDigest,
@@ -288,14 +296,26 @@ export function evaluateRow({row,pages=[],officialUrls=[],now=new Date()}){
     });
   }
 
+  if(primaryPage)primaryDeadline=resultForDeadline(row,officialPages);
+  const primarySource=sourceResults.find(source=>source.requestedUrl===primaryUrl);
+  if(primarySource&&primarySource.status==='reachable'){
+    primarySource.status=primaryDeadline.status==='deadline_found'&&primaryDeadline.sourceUrl!==primaryUrl
+      ?'deadline_not_found'
+      :primaryDeadline.status;
+  }
+  if(primaryDeadline.status==='deadline_found'){
+    const matchedSource=sourceResults.find(source=>source.requestedUrl===primaryDeadline.sourceUrl);
+    if(matchedSource&&matchedSource.status==='reachable')matchedSource.status='deadline_found';
+  }
+
   const primary=sourceResults.find(source=>source.requestedUrl===primaryUrl)??sourceResults[0]??{
     requestedUrl:primaryUrl??'',finalUrl:null,status:'unreachable',code:'no_source',attempts:0,pageDigest:null
   };
-  if(!sourceResults.some(source=>source.requestedUrl===primaryUrl)&&primary.status==='unreachable')primaryDeadline={status:'unreachable',matched:null,excerpt:''};
+  if(!sourceResults.some(source=>source.requestedUrl===primaryUrl)&&primary.status==='unreachable')primaryDeadline={status:'unreachable',matched:null,excerpt:'',sourceUrl:null};
   if(primary.requestedUrl===primaryUrl){
-    if(primary.status==='unreachable')primaryDeadline={status:'unreachable',matched:null,excerpt:''};
-    else if(primary.status==='blocked_source')primaryDeadline={status:'unreachable',matched:null,excerpt:''};
-    else if(primary.status==='untrusted_content')primaryDeadline=resultForDeadline(row,primaryPage);
+    if(primary.status==='unreachable')primaryDeadline={status:'unreachable',matched:null,excerpt:'',sourceUrl:null};
+    else if(primary.status==='blocked_source')primaryDeadline={status:'unreachable',matched:null,excerpt:'',sourceUrl:null};
+    else if(primary.status==='untrusted_content')primaryDeadline=resultForDeadline(row,officialPages);
   }
 
   const deadlineValue=researchDeadlineOn(row);
@@ -390,8 +410,8 @@ export function detectChanges(previous,current,{now=new Date()}={}){
   if(previousDeadline.status!==currentDeadline.status||(previousDeadline.matched??null)!==(currentDeadline.matched??null)){
     const detail=`${currentDeadline.status}:${currentDeadline.matched??''}`;
     addEvent(events,current,previous,'deadline_changed',detail,{
-      previous:{status:previousDeadline.status??null,matched:previousDeadline.matched??null,excerpt:(previousDeadline.excerpt??'').slice(0,400)},
-      current:{status:currentDeadline.status??null,matched:currentDeadline.matched??null,excerpt:(currentDeadline.excerpt??'').slice(0,400)}
+      previous:{status:previousDeadline.status??null,matched:previousDeadline.matched??null,sourceUrl:previousDeadline.sourceUrl??null,excerpt:(previousDeadline.excerpt??'').slice(0,400)},
+      current:{status:currentDeadline.status??null,matched:currentDeadline.matched??null,sourceUrl:currentDeadline.sourceUrl??null,excerpt:(currentDeadline.excerpt??'').slice(0,400)}
     },now);
   }
   const before=Array.isArray(previous.requirements)?previous.requirements:[];
@@ -582,9 +602,10 @@ export function buildReviewQueue({results=[],events=[],duplicates=[],discoveries
   const items=[];
   const push=(item)=>items.push(Object.freeze({status:'open',requiresHumanReview:true,createdAt,...item}));
   for(const result of results){
-    if(result.status==='unreachable')push({id:result.id,kind:'unreachable_source',reason:result.reason??'primary_source_unreachable',confidence:result.confidence});
-    else if(result.status==='blocked_source')push({id:result.id,kind:'blocked_source',reason:result.reason??'final_url_not_official',confidence:result.confidence});
-    else if(result.status==='needs_human_review')push({id:result.id,kind:'needs_human_review',reason:result.reason??'requires_review',confidence:result.confidence});
+    const failureCode=result.sources?.[0]?.code??null;
+    if(result.status==='unreachable')push({id:result.id,kind:'unreachable_source',reason:result.reason??'primary_source_unreachable',confidence:result.confidence,failureCode});
+    else if(result.status==='blocked_source')push({id:result.id,kind:'blocked_source',reason:result.reason??'final_url_not_official',confidence:result.confidence,failureCode});
+    else if(result.status==='needs_human_review')push({id:result.id,kind:'needs_human_review',reason:result.reason??'requires_review',confidence:result.confidence,failureCode});
     if(result.expired)push({id:result.id,kind:'expired_opportunity',reason:'recorded_deadline_is_in_the_past',deadline:result.deadlineValue??null});
   }
   for(const event of events)push({id:event.id,kind:'change_event',changeKind:event.kind,eventId:event.eventId,reason:'official_source_changed',evidence:event.evidence});
