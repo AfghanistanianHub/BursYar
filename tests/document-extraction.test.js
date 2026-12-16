@@ -321,3 +321,19 @@ test('scanned Pashto PDF retries only the empty page on the same worker',async()
   assert.equal(terminated,1);
  }finally{if(prior===undefined)delete globalThis.document;else globalThis.document=prior;}
 });
+
+test('independent image cleanup operations begin together without leaving either resource open',async()=>{
+ const original=globalThis.createImageBitmap;
+ let releaseBoth,firstStarted=0;
+ const both=new Promise(resolve=>{releaseBoth=resolve;});
+ const clean=async()=>{if(++firstStarted===2)releaseBoth();await both;};
+ globalThis.createImageBitmap=async()=>({width:100,height:100,close:clean});
+ try{
+  const job=extractDocumentText(png,{ocrLoader:async()=>({createWorker:async()=>({recognize:async()=>({data:{text:'Degree: master'}}),terminate:clean})})});
+  let timer;
+  try{await Promise.race([both,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('cleanup did not start concurrently')),300);})]);}
+  finally{clearTimeout(timer);releaseBoth();}
+  assert.equal((await job).text,'Degree: master');
+  assert.equal(firstStarted,2);
+ }finally{releaseBoth();globalThis.createImageBitmap=original;}
+});

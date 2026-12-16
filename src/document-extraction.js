@@ -63,7 +63,7 @@ async function recognizeImage(bytes,mime,ocrLoader,language,wait){
   worker=await createOcrWorker(ocrLoader,language,wait);
   return await recognizeOcrText(worker,blob,language,wait);
  }catch(error){if(typeof error?.code==='string')throw error;fail('extractionUnavailable');}
- finally{await release(image,'close');await release(worker,'terminate');}
+ finally{await Promise.all([release(image,'close'),release(worker,'terminate')]);}
 }
 async function readPdf(bytes,pdfLoader,ocrLoader,language,wait){
  let pdf,worker,task;
@@ -103,7 +103,7 @@ async function readPdf(bytes,pdfLoader,ocrLoader,language,wait){
   }
   return safeText(lines.join('\n'));
  }catch(error){if(typeof error?.code==='string')throw error;fail('invalidPdf');}
- finally{await release(worker,'terminate');await release(pdf??task,'destroy');}
+ finally{await Promise.all([release(worker,'terminate'),release(pdf??task,'destroy')]);}
 }
 export async function extractDocumentText(file,{pdfLoader=()=>import('./pdf-runtime.js').then(module=>module.pdfRuntime()),ocrLoader=()=>import('./ocr-runtime.js').then(module=>module.ocrRuntime()),ocrLanguage='eng',timeoutMs=30000}={}){
  if(!['eng','fas','pus'].includes(ocrLanguage))fail('unsupportedOcrLanguage');
