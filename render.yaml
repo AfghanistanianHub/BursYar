@@ -55,12 +55,16 @@ services:
       # Quota limits; lifetime units are a conservative reservation budget.
       - key: BURSYAR_USER_MINUTE
         value: "2"
+      # Launch limits chosen 17 Dec: 5 readings per person a day, 100 a day in
+      # all, 5,000,000 lifetime units (about US$5 at most on Amazon Bedrock).
+      # Supabase bursyar_quota.budgets must hold the same numbers, and the
+      # Bedrock entry's spendLimitUSD/worstCaseUsdPerUnit must allow them.
       - key: BURSYAR_USER_DAY
         value: "5"
       - key: BURSYAR_GLOBAL_DAY
-        value: "20"
+        value: "100"
       - key: BURSYAR_LIFETIME_UNITS
-        value: "200000"
+        value: "5000000"
       # Optional model provider. Without these the service starts in
       # deterministic-only mode and reports Meta as disabled.
       - key: BURSYAR_PROVIDER_JSON

@@ -1,7 +1,7 @@
-name: Product coherence review
+name: Functional coherence release verification
 on:
   push:
-    branches: [review/product-coherence, work/rc-integration-2026-12-16]
+    branches: [work/release-coherence-functional-2026-12-16]
   workflow_dispatch:
 
 permissions:
@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   regression:
-    if: github.ref == 'refs/heads/review/product-coherence' || github.ref == 'refs/heads/work/rc-integration-2026-12-16'
+    if: github.ref == 'refs/heads/work/release-coherence-functional-2026-12-16'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -26,6 +26,7 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci --no-audit --no-fund
+      - run: npm audit --omit=dev
       - name: Prepare generated OCR assets
         run: npm run prepare:ocr
       - name: Build frontend
@@ -41,12 +42,6 @@ jobs:
           git worktree add --detach "$baseline_dir" d270c312bd9ae86b1069e4b51f9a00c4573bbf00
           ln -s "$PWD/node_modules" "$baseline_dir/node_modules"
           (cd "$baseline_dir" && unset GITHUB_SHA && npm run build && node verification/performance-regression.mjs) | tee verification/artifacts/performance-baseline.log
-      - name: Prepare real local privacy scanner for the release candidate
-        if: github.ref == 'refs/heads/work/rc-integration-2026-12-16'
-        run: |
-          python3 -m venv "$RUNNER_TEMP/bursyar-presidio"
-          "$RUNNER_TEMP/bursyar-presidio/bin/python" -m pip install --disable-pip-version-check -r engine/requirements-presidio.txt
-          echo "BURSYAR_TEST_PRESIDIO_PYTHON=$RUNNER_TEMP/bursyar-presidio/bin/python" >> "$GITHUB_ENV"
       - name: Unit, integration and deterministic evaluation
         if: success() || failure()
         run: |

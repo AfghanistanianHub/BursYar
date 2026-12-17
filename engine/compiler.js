@@ -15,6 +15,8 @@ function parse(excerpt){
  if(m){const overall=score(m[1]),section=score(m[2]);if(Number.isInteger(overall)&&overall<=120&&Number.isInteger(section)&&section<=30)return {type:'toefl_ibt',test:'TOEFL iBT',overallMin:overall,eachSectionMin:section};}
  return null;
 }
+// A line that only introduces the list below it ends with a colon.
+export const listHeading=excerpt=>/:\s*$/u.test(excerpt);
 export function compileRequirements(evidence,input){
  if(!evidence || !Array.isArray(evidence.criteria) || evidence.sourceDigest!==digest(input.text))throw Error('Source digest mismatch');
  const url=new URL(input.sourceUrl);
@@ -34,11 +36,42 @@ export function compileRequirements(evidence,input){
    compilerStatus:typed&&complete?'supported':'requires_review'};
  });
  // Compact model display must not erase unselected critical source conditions.
+ // Lines under a list heading ("…you must:", "…not eligible if you:") are
+ // conditions even when they do not repeat "must" ("Be a citizen of …").
+ // The first sentence of each such line is kept, with the heading's sense;
+ const listOf=new Map();
+ let heading=null,previousEnd=0;
  for(const item of inventory.items){
-  if(rules.some(r=>r.sourceExcerpt===item.excerpt))continue;
+  // Excerpts are trimmed, so an indented item starts after spaces, not "\n".
+  const lineStart=/^[ \t]*$/.test(input.text.slice(input.text.lastIndexOf('\n',item.start-1)+1,item.start));
+  // "…one of the following:" lists alternatives, not separate conditions:
+  // the heading itself is the condition, so its items are not promoted.
+  // Only a heading that states an obligation or exclusion has conditions as
+  // items: "The scholarship covers:" lists benefits, not requirements.
+  if(listHeading(item.excerpt)){heading=item.tags.some(t=>t==='mandatory'||t==='exclusion')&&!/\b(?:one|any|either)\b[^:]*\b(?:of|following)\b|\bat least one\b/i.test(item.excerpt)?item:null;previousEnd=item.end;continue;}
+  // The list ends at a blank line or at closing commentary ("Please note …");
+  // prose after it is not an item.
+  if(heading&&lineStart&&(/^(?:please )?note\b/i.test(item.excerpt)||/\n[ \t]*\n/.test(input.text.slice(previousEnd,item.start))))heading=null;
+  if(heading&&lineStart)listOf.set(item.id,heading.tags.includes('exclusion')?'exclusion':'mandatory');
+  previousEnd=item.end;
+ }
+ const retained=item=>listOf.has(item.id)||item.tags.some(t=>['mandatory','exclusion','deadline','preference'].includes(t));
+ const shown=item=>!!item&&(retained(item)||rules.some(r=>r.sourceExcerpt.includes(item.excerpt))||!!oxfordExclusion(item.excerpt,url.href));
+ for(const [index,item] of inventory.items.entries()){
+  // A sentence already inside a selected excerpt is shown with that excerpt:
+  // the inventory splits a multi-sentence line, so an exact match alone kept
+  // the same condition twice (Chevening, 17 Dec: three extra boxes).
+  // A curated exclusion inside a larger selected excerpt keeps its own rule:
+  // the larger excerpt is unsupported, so dropping it would lose a not_met.
   const policy=oxfordExclusion(item.excerpt,url.href);
-  if(!policy&&!item.tags.some(t=>['mandatory','exclusion','deadline','preference'].includes(t)))continue;
-  rules.push({...(policy??{type:'unsupported'}),id:item.id,ambiguous:!policy,sourceUrl:url.href,sourceExcerpt:item.excerpt,compilerStatus:policy?'supported':'requires_review',category:policy?'exclusion':item.tags[0],provenance:{sourceDigest:evidence.sourceDigest,sourceItemId:item.id,sourceStatus:'user_supplied_unverified',interpretationStatus:policy?'curated_policy_mapping':'unreviewed'},retainedBeyondModelSelection:true});
+  if(rules.some(r=>r.sourceExcerpt===item.excerpt||(!policy&&r.sourceExcerpt.includes(item.excerpt))))continue;
+  // A list heading ("…you must:") states no condition of its own when the
+  // line after it is shown; as a box it could only say "cannot determine".
+  // If that next line would not be shown, keep the heading so the unstated
+  // condition still leaves the summary unknown.
+  if(!policy&&listHeading(item.excerpt)&&shown(inventory.items[index+1]))continue;
+  if(!policy&&!retained(item))continue;
+  rules.push({...(policy??{type:'unsupported'}),id:item.id,ambiguous:!policy,sourceUrl:url.href,sourceExcerpt:item.excerpt,compilerStatus:policy?'supported':'requires_review',category:policy?'exclusion':(listOf.get(item.id)??item.tags[0]),provenance:{sourceDigest:evidence.sourceDigest,sourceItemId:item.id,sourceStatus:'user_supplied_unverified',interpretationStatus:policy?'curated_policy_mapping':'unreviewed'},retainedBeyondModelSelection:true});
  }
  // Different policies for the same dimension are not silently merged or resolved
  // by choosing the stricter one: course, year and exceptions may differ.

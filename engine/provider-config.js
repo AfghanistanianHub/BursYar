@@ -10,6 +10,7 @@ export function metaTimeout(value=DEFAULT_META_TIMEOUT_MS){
 }
 const models=new Set(['muse-spark-1.1','muse-spark-1.2','muse-spark-1.3','muse-spark-1.2-contributor','muse-spark-1.3-contributor','muse-wonder-1.0']);
 export const safeModel=model=>models.has(model)?model:'other_configured_model';
+const answerShapes=new Set(['not_text','empty','reasoning_unclosed','reasoning_prefix','code_fence','object_unbalanced_or_invalid','object_truncated','array','text']);
 const phases=new Set(['awaiting_response_headers','response_headers','reading_response_body','validating_response']);
 const causes=new Set(['local_deadline','caller_cancelled','provider_http_504']);
 const finishes=new Set(['stop','length','tool_calls','content_filter','function_call','unrecognized']);
@@ -34,7 +35,8 @@ export function safeProviderDiagnostics(value){
  if(value.reasoningEffort==='low')output.reasoningEffort='low';
  if(value.responseFormat==='json_schema')output.responseFormat='json_schema';
  if(value.responseSchema==='bursyar_evidence_v1')output.responseSchema='bursyar_evidence_v1';
- for(const key of ['timeoutMs','requestBytes','messagesBytes','messageCount','inputCodeUnits','maxCompletionTokens','headersAfterMs','firstBodyByteAfterMs','responseBytes','promptTokens','completionTokens','totalTokens','reasoningTokens','maxCriteria']){
+ if(answerShapes.has(value.answerShape))output.answerShape=value.answerShape;
+ for(const key of ['timeoutMs','requestBytes','messagesBytes','messageCount','inputCodeUnits','maxCompletionTokens','headersAfterMs','firstBodyByteAfterMs','responseBytes','promptTokens','completionTokens','totalTokens','reasoningTokens','maxCriteria','answerChars']){
   const n=value[key];if(n===null)output[key]=null;else if(Number.isSafeInteger(n)&&n>=0&&n<=10000000)output[key]=n;
  }
  return output;

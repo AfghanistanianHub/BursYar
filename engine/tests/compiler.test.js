@@ -71,3 +71,100 @@ test('an unselected application window remains visible and limits the assessment
   assert.equal(rule.ambiguous,true);
   assert.equal(assessScholarship(output.compilation.rules,{degree:fact('master')}).summary,'unknown');
 });
+
+test('a retained source sentence already inside a selected excerpt, or a list heading, is not a separate condition',async()=>{
+ const {createHash}=await import('node:crypto');
+ const text='To be eligible you must:\nHold a degree. You must have finished it two years ago.\nYou must not hold British citizenship.';
+ const input={text,sourceUrl:'https://example.org/eligibility'};
+ const evidence={criteria:[{id:'criterion-1',required:true,excerpt:'Hold a degree. You must have finished it two years ago.'}],sourceDigest:createHash('sha256').update(text).digest('hex'),sourceUrl:'https://example.org/eligibility'};
+ const shown=compileRequirements(evidence,input).rules.map(r=>r.sourceExcerpt);
+ assert.deepEqual(shown,['Hold a degree. You must have finished it two years ago.','You must not hold British citizenship.']);
+});
+
+test('a curated exclusion inside a larger selected excerpt still excludes',async()=>{
+ const {createHash}=await import('node:crypto');
+ const {OXFORD_CLARENDON}=await import('../source-inventory.js');
+ const exclusion='Applicants who hold a deferred graduate offer are not eligible to be considered for this scholarship.';
+ const line=`Some offers are deferred. ${exclusion}`;
+ const text=`Clarendon Scholarship eligibility\n${line}`;
+ const evidence={criteria:[{id:'criterion-1',required:true,excerpt:line}],sourceDigest:createHash('sha256').update(text).digest('hex'),sourceUrl:OXFORD_CLARENDON};
+ const rules=compileRequirements(evidence,{text,sourceUrl:OXFORD_CLARENDON}).rules;
+ const rule=rules.find(r=>r.sourceExcerpt===exclusion);
+ assert.equal(rule?.type,'boolean_exclusion');
+ assert.equal(assessScholarship(rules,{deferredOffer:fact(true)}).summary,'not_met');
+});
+
+test('the items under a list heading are kept even without "must", so the summary stays unknown',async()=>{
+ const {createHash}=await import('node:crypto');
+ const text='Applicants must hold a bachelor degree.\nTo be eligible you must also:\nBe resident in Kabul province.';
+ const input={text,sourceUrl:'https://example.org/eligibility'};
+ const evidence={criteria:[{id:'criterion-1',required:true,excerpt:'Applicants must hold a bachelor degree.'}],sourceDigest:createHash('sha256').update(text).digest('hex'),sourceUrl:'https://example.org/eligibility'};
+ const rules=compileRequirements(evidence,input).rules;
+ assert.ok(!rules.some(r=>r.sourceExcerpt==='To be eligible you must also:'));
+ assert.equal(rules.find(r=>r.sourceExcerpt==='Be resident in Kabul province.')?.category,'mandatory');
+ assert.equal(assessScholarship(rules,{degree:fact('master')}).summary,'unknown');
+});
+
+test('a list heading with nothing shown after it stays as a condition',async()=>{
+ const {createHash}=await import('node:crypto');
+ const text='Applicants must hold a bachelor degree.\nApplicants must also meet the following:';
+ const input={text,sourceUrl:'https://example.org/eligibility'};
+ const evidence={criteria:[{id:'criterion-1',required:true,excerpt:'Applicants must hold a bachelor degree.'}],sourceDigest:createHash('sha256').update(text).digest('hex'),sourceUrl:'https://example.org/eligibility'};
+ const rules=compileRequirements(evidence,input).rules;
+ assert.ok(rules.some(r=>r.sourceExcerpt==='Applicants must also meet the following:'));
+ assert.equal(assessScholarship(rules,{degree:fact('master')}).summary,'unknown');
+});
+
+test('a heading that lists alternatives stays one condition; its items are not each required',async()=>{
+ const {createHash}=await import('node:crypto');
+ const text='Applicants must hold a bachelor degree.\nApplicants must have completed one of the following English tests:\nIELTS Academic\nTOEFL iBT';
+ const input={text,sourceUrl:'https://example.org/eligibility'};
+ const evidence={criteria:[{id:'criterion-1',required:true,excerpt:'Applicants must hold a bachelor degree.'}],sourceDigest:createHash('sha256').update(text).digest('hex'),sourceUrl:'https://example.org/eligibility'};
+ const rules=compileRequirements(evidence,input).rules;
+ assert.deepEqual(rules.map(r=>r.sourceExcerpt),['Applicants must hold a bachelor degree.','Applicants must have completed one of the following English tests:']);
+ assert.equal(assessScholarship(rules,{degree:fact('bachelor')}).summary,'unknown');
+});
+
+test('items under a heading that lists benefits are not requirements',async()=>{
+ const {createHash}=await import('node:crypto');
+ const text='Applicants must hold a bachelor degree.\nThe scholarship covers:\nTuition fees\nA monthly stipend';
+ const input={text,sourceUrl:'https://example.org/eligibility'};
+ const evidence={criteria:[{id:'criterion-1',required:true,excerpt:'Applicants must hold a bachelor degree.'}],sourceDigest:createHash('sha256').update(text).digest('hex'),sourceUrl:'https://example.org/eligibility'};
+ const rules=compileRequirements(evidence,input).rules;
+ assert.deepEqual(rules.map(r=>r.sourceExcerpt),['Applicants must hold a bachelor degree.']);
+ assert.equal(assessScholarship(rules,{degree:fact('bachelor')}).summary,'met');
+});
+
+test('indented list items under an obligation heading are still conditions',async()=>{
+ const {createHash}=await import('node:crypto');
+ const text='To be eligible you must:\n  Applicants must hold a bachelor degree.\n  Be resident in Kabul province.';
+ const input={text,sourceUrl:'https://example.org/eligibility'};
+ const evidence={criteria:[{id:'criterion-1',required:true,excerpt:'Applicants must hold a bachelor degree.'}],sourceDigest:createHash('sha256').update(text).digest('hex'),sourceUrl:'https://example.org/eligibility'};
+ const rules=compileRequirements(evidence,input).rules;
+ assert.ok(rules.some(r=>r.sourceExcerpt==='Be resident in Kabul province.'));
+ assert.equal(assessScholarship(rules,{degree:fact('bachelor')}).summary,'unknown');
+});
+
+test('a list of conditions ends at closing commentary or a blank line',async()=>{
+ const {createHash}=await import('node:crypto');
+ for(const text of [
+  'To be eligible you must:\nApplicants must hold a bachelor degree.\nPlease note that decisions are final.\nVisit our website for updates.',
+  'To be eligible you must:\nApplicants must hold a bachelor degree.\n\nVisit our website for updates.'
+ ]){
+  const input={text,sourceUrl:'https://example.org/eligibility'};
+  const evidence={criteria:[{id:'criterion-1',required:true,excerpt:'Applicants must hold a bachelor degree.'}],sourceDigest:createHash('sha256').update(text).digest('hex'),sourceUrl:'https://example.org/eligibility'};
+  const rules=compileRequirements(evidence,input).rules;
+  assert.deepEqual(rules.map(r=>r.sourceExcerpt),['Applicants must hold a bachelor degree.']);
+  assert.equal(assessScholarship(rules,{degree:fact('bachelor')}).summary,'met');
+ }
+});
+
+test('a blank line before a heading does not end the list that heading opens',async()=>{
+ const {createHash}=await import('node:crypto');
+ const text='Applicants must hold a bachelor degree.\n\nTo be eligible you must also:\nBe resident in Kabul province.';
+ const input={text,sourceUrl:'https://example.org/eligibility'};
+ const evidence={criteria:[{id:'criterion-1',required:true,excerpt:'Applicants must hold a bachelor degree.'}],sourceDigest:createHash('sha256').update(text).digest('hex'),sourceUrl:'https://example.org/eligibility'};
+ const rules=compileRequirements(evidence,input).rules;
+ assert.ok(rules.some(r=>r.sourceExcerpt==='Be resident in Kabul province.'));
+ assert.equal(assessScholarship(rules,{degree:fact('bachelor')}).summary,'unknown');
+});

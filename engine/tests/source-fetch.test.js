@@ -46,7 +46,22 @@ test('Trafilatura formatting preserves visible evidence and binds the final text
  }
 });
 
- test('research transport accepts supported compression while bounding compressed and decoded bytes',async()=>{
+test('a missing page that redirects to a 200 "not found" page is refused, not read',async()=>{
+ const {softNotFound}=await import('../source-fetch.js');
+ const missing='<html><body><main><h1>404: We can’t find what you’re looking for!</h1><p>We’re terribly sorry, but the page you are looking for cannot be found.</p></main></body></html>';
+ let calls=0;
+ const f=createSourceFetcher({resolve:dns,extractFallback:null,transport:async url=>{calls++;return url.pathname==='/scholarships/who-can-apply/eligibility-criteria/'?{redirect:'/not-found/'}:{body:missing};}});
+ await assert.rejects(f.fetchSource('https://www.chevening.org/scholarships/who-can-apply/eligibility-criteria/',{uid:'a'}),{code:'not_found'});
+ assert.equal(calls,2);
+ const g=createSourceFetcher({resolve:dns,extractFallback:null,transport:async()=>({body:missing})});
+ await assert.rejects(g.fetchSource('https://example.com/scholarship',{uid:'a'}),{code:'not_found'});
+ for(const [url,text] of [['https://example.com/404','Anything at all here.'],['https://example.com/page-not-found/','x'],['https://example.com/a','Page not found. Try search.'],['https://example.com/a','Sorry, we can\'t find that page.']])assert.equal(softNotFound(url,text),true,url+' '+text);
+ for(const [url,text] of [['https://example.com/eligibility','Chevening eligibility criteria\nIf a page is not found, contact us.'],['https://example.com/404-scholars','Scholarship for 404 students.'],['https://example.com/a','Applicants must have 404 hours of service.']])assert.equal(softNotFound(url,text),false,url+' '+text);
+ const ok=await createSourceFetcher({resolve:dns,extractFallback:null,transport:async()=>({body:page})}).fetchSource('https://example.com/',{uid:'a'});
+ assert.match(ok.text,/All applicants must apply/);
+});
+
+test('research transport accepts supported compression while bounding compressed and decoded bytes',async()=>{
  const options={allowCompression:true,maxBytes:1024};
  const args=[new URL('https://example.com/'),{address:'93.184.216.34',family:4},new AbortController().signal];
  for(const [encoding,compress] of [['gzip',gzipSync],['deflate',deflateSync],['br',brotliCompressSync]]){

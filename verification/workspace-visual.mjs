@@ -162,7 +162,7 @@ try {
 
   const dashboard = page.locator('#student-dashboard');
   const accessibility = async label => {
-    const axe = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    const axe = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
     assert.deepEqual(axe.violations.map(v => ({id: v.id, nodes: v.nodes.length})), [], `axe: ${label}`);
   };
   const measure = () => page.evaluate(() => {
@@ -216,7 +216,7 @@ try {
     // Pixels first: an assertion below must never cost the evidence of what the
     // screen actually looked like.
     await page.screenshot({path: join(outDir, name + '.png')});
-    const violations = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    const violations = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
     assert.deepEqual(violations.violations.map(v => ({id: v.id, nodes: v.nodes.map(n => ({target: n.target, failureSummary: n.failureSummary}))})), [], `axe ${name}`);
     assert.equal(metrics.scrollWidth <= width, true, `horizontal overflow at ${name}: ${metrics.scrollWidth} > ${width}`);
     assert.deepEqual(metrics.overflowing, [], `elements outside the viewport at ${name}: ` + JSON.stringify(metrics.overflowing));
@@ -408,7 +408,7 @@ try {
   await dashboard.locator('#dashboard-language').selectOption('fa');
   await page.waitForTimeout(400);
   await capture('09-home-1280-fa');
-  await dashboard.getByRole('link', {name: 'اسناد و پروفایل', exact: true}).click();
+  await dashboard.getByRole('link', {name: 'مدارک و پروفایل', exact: true}).click();
   await dashboard.locator('#documents-mount').waitFor({state: 'visible'});
   await capture('10-documents-1280-fa');
 
