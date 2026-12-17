@@ -63,6 +63,31 @@ try{
     if(status[name])await expect(page.locator(status[name]).first()).toBeAttached();
     if(language!=='en'&&name==='check')await expect(page.locator('#source-url')).toHaveAttribute('dir','ltr');
     await page.evaluate(()=>document.fonts.ready);
+    if(name==='home'){
+     // Exercise normal motion as well as reduced motion: the old animation
+     // rule added 150vh scroll tracks, invisible to reduced-motion-only tests.
+     await page.emulateMedia({reducedMotion:'no-preference'});
+     const story=await page.locator('.v0-approved-story').evaluate(el=>{
+      const scenes=[...el.querySelectorAll('[data-story-scene]')];
+      const evidence=el.querySelector('.v0-evidence-flow');
+      return {scenes:scenes.map(scene=>({id:scene.id,min:getComputedStyle(scene).minHeight,innerPosition:getComputedStyle(scene.querySelector('.v0-story-inner')).position})),evidenceWidth:evidence.clientWidth,availableWidth:evidence.parentElement.clientWidth,captionSize:parseFloat(getComputedStyle(evidence.querySelector('small')).fontSize),chapterSize:parseFloat(getComputedStyle(el.querySelector('.v0-story-chapters a')).fontSize)};
+     });
+     expect(story.scenes).toHaveLength(6);
+     for(const scene of story.scenes){
+      expect(parseFloat(scene.min)||0,`home/${language}/${width}/${scene.id} artificial scroll height`).toBeLessThan(900);
+      expect(scene.innerPosition).not.toBe('sticky');
+     }
+     expect(story.evidenceWidth).toBeGreaterThanOrEqual(Math.min(story.availableWidth,850)-2);
+     expect(story.captionSize).toBeGreaterThanOrEqual(language==='ps'?15:13);
+     expect(story.chapterSize).toBeGreaterThanOrEqual(language==='ps'?15:13);
+     await page.emulateMedia({reducedMotion:'reduce'});
+     if(width===390||width===1440){
+      for(const chapter of ['#evidence','#evidence-support']){
+       await page.locator(chapter).screenshot({path:`${output}/home-${language}-${width}-${chapter.slice(1)}.png`});
+      }
+      await page.evaluate(()=>window.scrollTo(0,0));
+     }
+    }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),`${name}/${language}/${width} reflow`).toBeLessThanOrEqual(1);
     const motion=await page.evaluate(()=>({reduce:matchMedia('(prefers-reduced-motion: reduce)').matches,scroll:getComputedStyle(document.documentElement).scrollBehavior}));
     expect(motion.reduce).toBe(true);
