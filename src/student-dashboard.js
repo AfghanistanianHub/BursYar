@@ -269,11 +269,11 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    const source = researchSourceUrl(row.sourceUrl);
    const deadline = row.deadline ? `<time datetime="${escapeHtml(row.deadline)}">${escapeHtml(formatLocalizedDate(row.deadline, language))}</time> · ${t.leadsRecordedDeadline}` : t.leadsUnknownDeadline;
    return `<li class="dashboard-lead">
-    <h3 dir="ltr">${escapeHtml(row.title)}</h3>
-    <p class="dashboard-lead-meta">${escapeHtml([row.provider,row.country].filter(Boolean).join(' · '))}</p>
+    <h3 lang="en" dir="ltr">${escapeHtml(row.title)}</h3>
+    <p class="dashboard-lead-meta" lang="en" dir="ltr">${escapeHtml([row.provider,row.country].filter(Boolean).join(' · '))}</p>
     ${researchNote(row.id, language) ? `<p class="dashboard-lead-note">${escapeHtml(researchNote(row.id, language))}</p>` : ''}
     <p class="dashboard-lead-tags"><span class="dashboard-tag">${deadline}</span>${row.freshness === 'fresh' ? '' : `<span class="dashboard-tag warn">${t.leadsStale}</span>`}</p>
-    ${source ? `<a class="dashboard-lead-source" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${t.leadsSource}</a> <a class="dashboard-text-link" href="${routes.assessments}" data-dashboard-lead-source="${escapeHtml(source)}">${t.leadsReview}</a>` : `<span class="dashboard-lead-source">${t.noSource}</span>`}
+    <div class="dashboard-lead-actions">${source ? `<a class="dashboard-lead-source" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${t.leadsSource}</a> <a class="dashboard-text-link" href="${routes.assessments}" data-dashboard-lead-source="${escapeHtml(source)}">${t.leadsReview}</a>` : `<span class="dashboard-lead-source">${t.noSource}</span>`}</div>
    </li>`;
   }).join('');
   let leadsBody;
@@ -776,9 +776,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   clear.addEventListener('click', () => {
    savedNotice = clearSavedResearch().cleared ? t.clearedSaved : t.privacyError;
    renderSaved();
-   panel.querySelector(rows.length ? '[data-saved-clear]' : 'a')?.focus();
+   panel.querySelector(savedNotice===t.clearedSaved ? '.dashboard-saved-empty a' : '[data-saved-clear]')?.focus();
   });
-  const list = document.createElement(rows.length ? 'ul' : 'p');
+  const list = document.createElement(rows.length ? 'ul' : 'h2');
   if (!rows.length) list.textContent = t.noSaved;
   else {
    list.className = 'dashboard-saved-list';
@@ -804,7 +804,15 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     list.append(item);
    }
   }
-  panel.replaceChildren(list,note,browse,clear,status);
+  const actions = document.createElement('div');
+  actions.className = 'dashboard-saved-actions';
+  actions.append(browse,clear);
+  if (!rows.length) {
+   const empty = document.createElement('section');
+   empty.className = 'dashboard-saved-empty';
+   empty.append(list,note,actions);
+   panel.replaceChildren(empty,status);
+  } else panel.replaceChildren(list,note,actions,status);
  }
  function refreshPersonalDetails() {
   const current = panel.querySelector('[data-personal-details]');
