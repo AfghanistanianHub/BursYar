@@ -4,9 +4,10 @@
 // warning only: it never blocks a reading and never claims the page is right.
 const GENERIC=new Set(['www','com','org','net','edu','gov','int','info','co','ac','uk','us','ca','de','nl','fr','au','in','af','html','htm','php','aspx','index','page','pages','en','eng','fa','ps',
  'scholarship','scholarships','apply','applying','application','applications','who','can','how','eligibility','eligible','criteria','requirements','guidance','resource','hub','resources','study','studies','students','student','international','funding','fees','about','news','faqs','faq','admissions','graduate','undergraduate','programme','programmes','program','programs','home','main','content','wp','node','the','and','for','with']);
+const safeDecode=s=>{try{return decodeURIComponent(s);}catch{return s;}};
 export function sourceTokens(href){
  let url;try{url=new URL(href);}catch{return [];}
- const raw=[...url.hostname.split('.'),...decodeURIComponent(url.pathname).split(/[\/_.\-]+/u)];
+ const raw=[...url.hostname.split('.'),...safeDecode(url.pathname).split(/[\/_.\-]+/u)];
  return [...new Set(raw.map(s=>s.toLowerCase()).filter(s=>s.length>=4&&!/^\d+$/.test(s)&&!GENERIC.has(s)))];
 }
 // 'match': a distinctive word of the address appears in the text.

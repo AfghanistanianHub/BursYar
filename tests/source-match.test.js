@@ -31,3 +31,10 @@ test('the warning is written in English, Dari and Pashto',()=>{
  assert.match(sourceMatchCopy.fa,/[\u0600-\u06ff]/u);
  assert.match(sourceMatchCopy.ps,/[\u0600-\u06ff]/u);
 });
+
+test('a malformed percent escape in the address does not throw', () => {
+  const text = 'Chevening Scholarships are the UK government’s global scholarship programme.';
+  assert.doesNotThrow(() => sourceTextMatch('https://www.chevening.org/a%ZZb', text));
+  assert.equal(sourceTextMatch('https://www.chevening.org/a%ZZb', text), 'match');
+  assert.ok(sourceTokens('https://www.chevening.org/guide%E0%A4%A').includes('chevening'));
+});
