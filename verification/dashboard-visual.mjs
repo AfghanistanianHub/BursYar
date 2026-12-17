@@ -13,6 +13,7 @@ import {createScholarshipCatalog} from '../engine/deterministic.js';
 import {defaultCatalog} from '../engine/default-catalog.js';
 import {dashboardCopy} from '../src/dashboard-copy.js';
 import {dashboardRoutes} from '../src/dashboard-route.js';
+import {researchScholarships} from '../src/research-catalog.js';
 
 const outDir = resolve('verification/artifacts/dashboard-matrix');
 mkdirSync(outDir, {recursive: true});
@@ -84,9 +85,12 @@ try {
   await route.fulfill({status: response.status, contentType: 'application/json', body: await response.text()});
  });
  // Save two real catalog rows in this browser before the app boots.
- await page.addInitScript(() => {
-  localStorage.setItem('bursyar:research-saved:v1', JSON.stringify(['chevening-2027', 'kaust-2027']));
- });
+ const savedIds = researchScholarships.slice(0, 2).map(row => row.id);
+ assert.equal(savedIds.length, 2);
+ await page.addInitScript(({uid, ids}) => {
+  // The signed-in library is intentionally account-scoped, not the guest list.
+  localStorage.setItem('bursyar:research-saved:v1:account:' + encodeURIComponent(uid), JSON.stringify(ids));
+ }, {uid: student, ids: savedIds});
 
  // Sign in once, then keep the dashboard across reloads.
  await page.goto(url + '/#dashboard');
@@ -121,6 +125,34 @@ try {
     await expect(heading).toHaveText(dashboardCopy[language][key === 'home' ? 'title' : key]);
     await expect(page.locator('.dashboard-panel')).toBeVisible();
     await page.waitForTimeout(120);
+    const geometry = await page.evaluate(() => {
+     const nav = document.querySelector('.dashboard-nav');
+     const navRect = nav.getBoundingClientRect();
+     const picker = document.querySelector('#dashboard-language');
+     const style = getComputedStyle(picker);
+     const links = [...nav.querySelectorAll('.dashboard-nav-link')].map(el => {
+      const r = el.getBoundingClientRect();
+      return {width:r.width, height:r.height, bottom:r.bottom};
+     });
+     const checks = [...document.querySelectorAll('#student-dashboard input[type=checkbox]')].filter(el=>el.getBoundingClientRect().width>0).map(el=>el.getBoundingClientRect().width);
+     return {navHeight:navRect.height, links, selectArrow:style.backgroundImage!=='none', selectPadding:parseFloat(style.paddingInlineEnd), checks};
+    });
+    expect(geometry.selectArrow, `${key}/${language}/${width} select affordance`).toBe(true);
+    expect(geometry.selectPadding).toBeGreaterThanOrEqual(24);
+    expect(geometry.links).toHaveLength(6);
+    for (const link of geometry.links) {
+     expect(link.width).toBeGreaterThanOrEqual(44);
+     expect(link.height).toBeGreaterThanOrEqual(44);
+     if (width<=760) expect(link.bottom).toBeLessThanOrEqual(901);
+    }
+    if (width<=760) expect(geometry.navHeight).toBeLessThanOrEqual(126);
+    for (const size of geometry.checks) expect(size).toBeGreaterThanOrEqual(23.5);
+    if (key==='saved') await expect(page.locator('.dashboard-saved-list li')).toHaveCount(savedIds.length);
+    if (key==='account') {
+     const measures=await page.locator('.dashboard-privacy').evaluateAll(sections=>sections.map(el=>el.getBoundingClientRect().width));
+     expect(measures).toHaveLength(3);
+     expect(Math.max(...measures)-Math.min(...measures)).toBeLessThanOrEqual(2);
+    }
     const state = await page.evaluate(() => ({
      overflow: document.documentElement.scrollWidth - innerWidth,
      panelHeight: document.querySelector('.dashboard-panel')?.getBoundingClientRect().height ?? 0,
@@ -133,6 +165,14 @@ try {
     report.shots.push({file, language, width, route: key, ...state});
    }
   }
+  // Also cover the true empty state, without touching anyone's real account.
+  await page.setViewportSize({width:390,height:900});
+  await page.evaluate(() => { location.hash='dashboard/saved'; });
+  await expect(page.locator('.dashboard-saved-list li')).toHaveCount(savedIds.length);
+  await page.locator('[data-saved-clear]').click();
+  await expect(page.locator('.dashboard-saved-empty')).toBeVisible();
+  await expect(page.locator('.dashboard-saved-empty a')).toBeFocused();
+  await page.screenshot({path:join(outDir,`saved-empty-${language}-390.png`),fullPage:true});
  }
  report.errors = errors;
  writeFileSync(join(outDir, 'report.json'), JSON.stringify(report, null, 2));
