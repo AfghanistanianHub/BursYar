@@ -16,25 +16,39 @@ export function resolveTaskRoute(hash){
 export function taskRouteHref(name){
  return Object.prototype.hasOwnProperty.call(taskRoutes,name)?taskRoutes[name].hash:'#getting-started';
 }
-// Reveals the destination and marks the matching navigation link. Returns the
-// resolved route (or null) so callers can keep anchor handling separate.
-export function applyTaskRoute(hash=(typeof location==='undefined'?'':location.hash),{focus=true}={}){
+// Keep the current task first in reading and visual order, without duplicating
+// tools or changing the default order for direct links into the workbench.
+const promoted = new WeakMap();
+export function applyTaskRoute(hash=(typeof location==='undefined'?'':location.hash),{focus=true,scroll=true}={}){
  const route=resolveTaskRoute(hash);
  if(typeof document==='undefined')return route;
- for(const link of document.querySelectorAll('[data-task-route]'))link.removeAttribute('aria-current');
- if(!route)return null;
- for(const link of document.querySelectorAll(`[data-task-route="${route.name}"]`))link.setAttribute('aria-current','page');
- const target=document.getElementById(route.target);
- if(!target)return route;
- const holder=route.disclosure?document.querySelector(route.disclosure):null;
- if(holder)holder.open=true;
- // A route that names a disclosure itself (#/check → the source analyser)
- // must land on it open, not on a collapsed summary.
- if(target.tagName==='DETAILS')target.open=true;
- target.scrollIntoView({block:'start'});
- if(focus){
-  if(!target.hasAttribute('tabindex'))target.setAttribute('tabindex','-1');
-  target.focus({preventScroll:true});
+ for(const link of document.querySelectorAll('[data-task-route]')){
+  if(link.dataset.taskRoute===route?.name)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
  }
+ const tools=document.querySelector('#tools');
+ const heading=tools?.querySelector('#bx-workbench-title');
+ const workbench=tools?.querySelector('.bx-workbench');
+ if(!heading||!workbench||tools.closest('.site')?.hidden)return route;
+ const target=route&&document.getElementById(route.target);
+ const panel=target&&(route.disclosure?target.closest(route.disclosure):target);
+ const previous=promoted.get(workbench);
+ if(previous&&previous.panel!==panel){
+  // The dashboard may be borrowing this node. Do not move it out of that view.
+  if(previous.panel.parentElement===workbench)previous.anchor.after(previous.panel);
+  previous.anchor.remove();
+  promoted.delete(workbench);
+ }
+ heading.textContent=heading.dataset[route?.name??'defaultTitle'];
+ if(panel?.parentElement!==workbench)return route;
+ if(previous?.panel!==panel){
+  const anchor=document.createComment('Default task position');
+  panel.before(anchor);
+  workbench.prepend(panel);
+  promoted.set(workbench,{panel,anchor});
+ }
+ panel.open=true;
+ if(scroll)heading.scrollIntoView({behavior:'instant',block:'start'});
+ if(focus)heading.focus({preventScroll:true});
  return route;
 }

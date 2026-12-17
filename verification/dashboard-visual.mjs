@@ -14,7 +14,7 @@ import {defaultCatalog} from '../engine/default-catalog.js';
 import {dashboardCopy} from '../src/dashboard-copy.js';
 import {dashboardRoutes} from '../src/dashboard-route.js';
 
-const outDir = resolve('verification/reconstruction/dashboard-matrix');
+const outDir = resolve('verification/artifacts/dashboard-matrix');
 mkdirSync(outDir, {recursive: true});
 const server = await createServer({server: {host: '127.0.0.1', port: 0}});
 await server.listen();
@@ -31,7 +31,7 @@ const api = createInferenceServer({
   iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true})
 });
 
-const widths = [320, 390, 768, 1024, 1440, 1920];
+const widths = [320, 390, 768, 1024, 1280, 1440];
 const languages = ['en', 'fa', 'ps'];
 const routes = Object.entries(dashboardRoutes);
 const report = {widths, languages, shots: [], failures: []};

@@ -24,13 +24,13 @@ const stepArt = {
 // The fictional transcript and its two sample outcomes. It is the hero's
 // picture of the product: one document, read into evidence, branching into a
 // met and an unknown requirement. Decorative; the caption says it is fictional.
-function evidenceVisual({storyCopy, footnote, language}) {
+function evidenceVisual({storyCopy, footnote, language, fmt}) {
  const v0Copy = {
-  en:{document:'YOUR DOCUMENT',requirement:'REQUIREMENT',path:'YOUR SCHOLARSHIP PATH',ready:'Ready',overview:'Readiness overview',scholarship:'Scholarship readiness',example:'Example analysis',caption:'FROM INFORMATION TO CLARITY',gpa:'GPA',requirements:'Requirement status',reviewed:'3 reviewed',missing:'Missing',unclear:'Unclear',needsReview:'Needs review',evidenceUnavailable:'Evidence unavailable',based:'Based on provided information and criteria'},
-  fa:{document:'سند شما',requirement:'شرط',path:'مسیر بورسیهٔ شما',ready:'آماده',overview:'نمای کلی آمادگی',scholarship:'آمادگی برای بورسیه',example:'تحلیل نمونه',caption:'از اطلاعات تا شفافیت',gpa:'معدل',requirements:'وضعیت شرایط',reviewed:'۳ بازبینی‌شده',missing:'مفقود',unclear:'نامشخص',needsReview:'نیاز به بازبینی',evidenceUnavailable:'مدرک در دسترس نیست',based:'بر اساس اطلاعات و معیارهای ارائه‌شده'},
-  ps:{document:'ستاسو سند',requirement:'شرط',path:'ستاسو د بورس لاره',ready:'چمتو',overview:'د چمتووالي کتنه',scholarship:'د بورس چمتووالی',example:'د ارزونې بېلګه',caption:'له معلوماتو تر روڼتیا',gpa:'اوسط',requirements:'د شرایطو وضعیت',reviewed:'۳ بیاکتل شوي',missing:'نشته',unclear:'ناڅرګند',needsReview:'بیاکتنې ته اړتیا',evidenceUnavailable:'ثبوت موجود نه دی',based:'د ورکړل شویو معلوماتو او معیارونو پر اساس'}
+  en:{document:'YOUR DOCUMENT',requirement:'REQUIREMENT',path:'YOUR SCHOLARSHIP PATH',overview:'Readiness overview',scholarship:'Scholarship readiness',example:'Example analysis',caption:'FROM INFORMATION TO CLARITY',gpa:'GPA',requirements:'Requirement status',reviewed:'3 reviewed',missing:'Missing',unclear:'Unclear',needsReview:'Needs review',evidenceUnavailable:'Evidence unavailable',based:'Based on provided information and criteria'},
+  fa:{document:'سند شما',requirement:'شرط',path:'مسیر بورسیهٔ شما',overview:'نمای کلی آمادگی',scholarship:'آمادگی برای بورسیه',example:'تحلیل نمونه',caption:'از اطلاعات تا شفافیت',gpa:'معدل',requirements:'وضعیت شرایط',reviewed:'۳ بازبینی‌شده',missing:'ارائه نشده',unclear:'نامشخص',needsReview:'نیاز به بازبینی',evidenceUnavailable:'شواهد در دسترس نیست',based:'بر اساس اطلاعات و معیارهای ارائه‌شده'},
+  ps:{document:'ستاسو سند',requirement:'شرط',path:'ستاسو د بورس لاره',overview:'د چمتووالي کتنه',scholarship:'د بورس چمتووالی',example:'د ارزونې بېلګه',caption:'له معلوماتو تر روڼتیا',gpa:'GPA (اوسط)',requirements:'د شرایطو وضعیت',reviewed:'۳ بیاکتل شوي',missing:'نشته',unclear:'ناڅرګند',needsReview:'بیاکتنې ته اړتیا',evidenceUnavailable:'ثبوت موجود نه دی',based:'د ورکړل شویو معلوماتو او معیارونو پر اساس'}
  }[language] ?? {
-  document:'YOUR DOCUMENT',requirement:'REQUIREMENT',path:'YOUR SCHOLARSHIP PATH',ready:'Ready',overview:'Readiness overview',scholarship:'Scholarship readiness',example:'Example analysis',caption:'FROM INFORMATION TO CLARITY',gpa:'GPA',requirements:'Requirement status',reviewed:'3 reviewed',missing:'Missing',unclear:'Unclear',needsReview:'Needs review',evidenceUnavailable:'Evidence unavailable',based:'Based on provided information and criteria'
+  document:'YOUR DOCUMENT',requirement:'REQUIREMENT',path:'YOUR SCHOLARSHIP PATH',overview:'Readiness overview',scholarship:'Scholarship readiness',example:'Example analysis',caption:'FROM INFORMATION TO CLARITY',gpa:'GPA',requirements:'Requirement status',reviewed:'3 reviewed',missing:'Missing',unclear:'Unclear',needsReview:'Needs review',evidenceUnavailable:'Evidence unavailable',based:'Based on provided information and criteria'
  };
  return `<figure class="bx-hero-visual" aria-label="${esc(footnote)}">
  <div class="v0-story-visual" aria-hidden="true">
@@ -42,20 +42,20 @@ function evidenceVisual({storyCopy, footnote, language}) {
   <div class="v0-float v0-float-c"><div class="v0-float-icon">✓</div><div class="v0-float-copy"><span>${esc(v0Copy.requirement)}</span><strong>${esc(storyCopy.degree)}</strong></div></div>
   <div class="v0-card">
   <div class="v0-card-top"><div class="v0-brand"><span class="v0-brand-mark">✳</span><span>${esc(v0Copy.overview)}<small>${esc(v0Copy.scholarship)}</small></span></div><span class="v0-example-label">${esc(v0Copy.example)}</span></div>
-  <div class="v0-card-body"><div class="v0-card-intro"><div><span class="v0-overline">${esc(v0Copy.path)}</span><h3>${esc(storyCopy.degree)}</h3><p>${esc(storyCopy.outcome)}</p></div><div class="v0-ring"><span><b>87%</b>${esc(v0Copy.ready)}</span></div></div><div class="v0-divider"></div><div class="v0-status-head"><span>${esc(v0Copy.requirements)}</span><span>${esc(v0Copy.reviewed)}</span></div><div class="v0-status-list">
+  <div class="v0-card-body"><div class="v0-card-intro"><div><span class="v0-overline">${esc(v0Copy.path)}</span><h3>${esc(storyCopy.degree)}</h3><p>${esc(storyCopy.outcome)}</p></div></div><div class="v0-divider"></div><div class="v0-status-head"><span>${esc(v0Copy.requirements)}</span><span>${esc(v0Copy.reviewed)}</span></div><div class="v0-status-list">
     <div class="v0-status-row"><span class="v0-status-icon met">✓</span><span class="v0-status-text">${esc(storyCopy.paperAward)}<small>${esc(storyCopy.met)}</small></span><span class="v0-status-pill met">${esc(storyCopy.met)}</span></div>
     <div class="v0-status-row"><span class="v0-status-icon missing">×</span><span class="v0-status-text">${esc(storyCopy.language)}<small>${esc(v0Copy.evidenceUnavailable)}</small></span><span class="v0-status-pill missing">${esc(v0Copy.missing)}</span></div>
     <div class="v0-status-row"><span class="v0-status-icon unclear">?</span><span class="v0-status-text">${esc(v0Copy.gpa)}<small>${esc(v0Copy.needsReview)}</small></span><span class="v0-status-pill unclear">${esc(v0Copy.unclear)}</span></div>
    </div></div>
    <div class="v0-card-bottom"><span>${esc(v0Copy.based)}</span><span aria-hidden="true">→</span></div>
   </div>
-  <div class="v0-caption"><span class="v0-caption-dot"></span>${esc(v0Copy.caption)}</div><div class="v0-index">01 / 04</div>
+  <div class="v0-caption"><span class="v0-caption-dot"></span>${esc(v0Copy.caption)}</div><div class="v0-index">${esc(fmt.format(1))} / ${esc(fmt.format(4))}</div>
  </div>
  <figcaption class="by-story-footnote">${esc(footnote)}</figcaption>
 </figure>`;
 }
 
-function walkthroughSection({state, copy, welcome, trustCopy}) {
+function walkthroughSection({state, copy, welcome, trustCopy, fmt}) {
  const arts = ['document', 'evidence', 'requirement', 'route'];
  const v0 = approvedStoryCopy[state.language] ?? approvedStoryCopy.en;
  const route = taskRouteHref;
@@ -63,7 +63,7 @@ function walkthroughSection({state, copy, welcome, trustCopy}) {
  return `<section class="guided-entry bx-section bx-walkthrough" id="getting-started" aria-labelledby="guided-entry-heading">
  <div class="v0-approved-story">
   <nav class="v0-story-thread" aria-label="${esc(v0.navigation.label)}">
-   <div class="v0-story-thread-inner"><span>${esc(v0.documents.profile)}</span><div class="v0-story-chapters">${chapters.map(([target,label]) => `<a href="#${target}" data-story-target="${target}">${esc(label)}</a>`).join('')}</div><span class="v0-story-count" aria-hidden="true">01 / 06</span></div>
+   <div class="v0-story-thread-inner"><span>${esc(v0.documents.profile)}</span><div class="v0-story-chapters">${chapters.map(([target,label]) => `<a href="#${target}" data-story-target="${target}">${esc(label)}</a>`).join('')}</div><span class="v0-story-count" aria-hidden="true">${esc(fmt.format(1))} / ${esc(fmt.format(6))}</span></div>
    <div class="v0-story-progress" aria-hidden="true"><span></span></div>
   </nav>
   <section class="v0-scene v0-documents-scene" id="how" data-story-scene aria-labelledby="approved-documents-heading">
@@ -199,18 +199,18 @@ function researchLibrary({copy, state, t, ed}) {
 // The tools view. It is not part of the homepage: main.js shows it in place of
 // the homepage sections when a task route (#/find, #/check, #/prepare) or a
 // link to one of its tools is opened, and returns to the homepage otherwise.
-function workbenchSection({copy, welcome, trustCopy, analysisWorkspaceCopy, state, j, t, pathfinder, library}) {
+function workbenchSection({copy, ed, welcome, trustCopy, analysisWorkspaceCopy, state, j, t, fmt, pathfinder, library}) {
  return `<section class="bx-section bx-workspace" id="tools" aria-labelledby="bx-workbench-title">
  <div class="bx-inner">
   <a class="bx-tools-back" href="#top">${esc(copy.toolsBack)}</a>
   <div class="bx-section-head">
-   <div><p class="bx-eyebrow">${esc(copy.workbench.eyebrow)}</p><h2 id="bx-workbench-title">${esc(copy.workbench.title)}</h2></div>
+   <div><p class="bx-eyebrow">${esc(copy.workbench.eyebrow)}</p><h1 id="bx-workbench-title" tabindex="-1" data-default-title="${esc(copy.workbench.title)}" data-find="${esc(ed.scholarships)}" data-check="${esc(welcome.understand)}" data-prepare="${esc(ed.prepare)}">${esc(copy.workbench.title)}</h1></div>
    <p class="bx-lead">${esc(copy.workbench.lead)} ${esc(copy.workbench.toolsNote)}</p>
   </div>
   <div class="bx-workbench">
    <details class="journey-more"><summary>${esc(copy.workbench.guidance)}</summary><div id="journey-nav-mount"></div><section id="workspace-overview" aria-label="${esc(t.brand)}"></section></details>
    <details class="guided-demo" id="guided-demo"><summary>${esc(copy.workbench.example)}</summary><p class="guided-demo-note">${esc(welcome.demoNote)}</p><section id="analysis-workspace" aria-label="${esc((analysisWorkspaceCopy[state.language] ?? analysisWorkspaceCopy.en).title)}"></section></details>
-  <details class="assistant" id="assistant"><summary>${esc(copy.workbench.source)}</summary><div class="bx-assistant-body"><div class="v0-assessment-layout"><div class="v0-assessment-main"><h2 id="assistant-heading">${esc(welcome.understand)}</h2><p class="assistant-copy">${esc(welcome.understandNote)}</p><form id="analyze-form" class="v0-analysis-form"><div id="source-entry"></div><div id="source-text" hidden><label for="requirements">${esc(t.inputLabel)}</label><textarea id="requirements" minlength="30" maxlength="12000" placeholder="${esc(t.inputPlaceholder)}" required rows="7" dir="auto"></textarea></div><div id="analysis-consent" hidden><button type="submit" class="primary-link">${esc(t.translate)}</button></div><section id="requirements-step" hidden><h2 tabindex="-1">${'2'} · ${esc(j.requirements)}</h2><a class="next-link" href="#eligibility-mount" data-open="#eligibility-example">${esc(j.eligibility)}</a></section></form></div><aside class="v0-analysis-aside"><h3>${esc(trustCopy.summary)}</h3><p>${esc(trustCopy.intro)}</p><div class="v0-analysis-statuses" role="list"><div role="listitem"><span data-status="met" aria-hidden="true">✓</span><p><strong>${esc(trustCopy.met)}</strong> ${esc(trustCopy.metNote)}</p></div><div role="listitem"><span data-status="not_met" aria-hidden="true">×</span><p><strong>${esc(trustCopy.notMet)}</strong> ${esc(trustCopy.notMetNote)}</p></div><div role="listitem"><span data-status="unknown" aria-hidden="true">?</span><p><strong>${esc(trustCopy.unknown)}</strong> ${esc(trustCopy.unknownNote)}</p></div></div></aside><section id="analysis-result" class="status v0-analysis-results" role="status" aria-live="polite" hidden></section></div></div></details>
+  <details class="assistant" id="assistant"><summary>${esc(copy.workbench.source)}</summary><div class="bx-assistant-body"><div class="v0-assessment-layout"><div class="v0-assessment-main"><h2 id="assistant-heading">${esc(welcome.understand)}</h2><p class="assistant-copy">${esc(welcome.understandNote)}</p><form id="analyze-form" class="v0-analysis-form"><div id="source-entry"></div><div id="source-text" hidden><label for="requirements">${esc(t.inputLabel)}</label><textarea id="requirements" minlength="30" maxlength="12000" placeholder="${esc(t.inputPlaceholder)}" required rows="7" dir="auto"></textarea></div><div id="analysis-consent" hidden><button type="submit" class="primary-link">${esc(t.translate)}</button></div><section id="requirements-step" hidden><h2 tabindex="-1">${fmt.format(2)} · ${esc(j.requirements)}</h2><a class="next-link" href="#eligibility-mount" data-open="#eligibility-example">${esc(j.eligibility)}</a></section></form></div><aside class="v0-analysis-aside"><h3>${esc(trustCopy.summary)}</h3><p>${esc(trustCopy.intro)}</p><div class="v0-analysis-statuses" role="list"><div role="listitem"><span data-status="met" aria-hidden="true">✓</span><p><strong>${esc(trustCopy.met)}</strong> ${esc(trustCopy.metNote)}</p></div><div role="listitem"><span data-status="not_met" aria-hidden="true">×</span><p><strong>${esc(trustCopy.notMet)}</strong> ${esc(trustCopy.notMetNote)}</p></div><div role="listitem"><span data-status="unknown" aria-hidden="true">?</span><p><strong>${esc(trustCopy.unknown)}</strong> ${esc(trustCopy.unknownNote)}</p></div></div></aside><section id="analysis-result" class="status v0-analysis-results" role="status" aria-live="polite" hidden></section></div></div></details>
    <div id="local-workflow-mount"></div>
    <div id="eligibility-mount"></div>
    ${pathfinder}
@@ -306,13 +306,13 @@ export function homeShell({state, translations, ed, dashboardCopy, journeyCopy, 
     <div class="hero-actions"><a class="primary-link" href="#documents-mount" data-open=".workspace">${esc(j.startDocuments)}</a><a class="primary-link secondary" href="#research-explorer-mount" data-open=".resources">${esc(ed.explore)} <span aria-hidden="true">↗&#xfe0e;</span></a></div>
     <p class="bx-hero-note">${esc(copy.heroNote)}</p>
    </div>
-   ${evidenceVisual({storyCopy, footnote: copy.story.footnote, language: state.language})}
+   ${evidenceVisual({storyCopy, footnote: copy.story.footnote, language: state.language, fmt})}
   </div>
  </section>
- ${walkthroughSection({state, copy, welcome: localizedWelcome, trustCopy})}
+ ${walkthroughSection({state, copy, welcome: localizedWelcome, trustCopy, fmt})}
  ${opportunitySection({copy, state})}
  ${closingSection({language: state.language})}
- ${workbenchSection({copy, welcome: localizedWelcome, trustCopy, analysisWorkspaceCopy, state, j, t, library: researchLibrary({copy, state, t, ed}), pathfinder: pathfinderPanel({copy, pathUI, fmt, j, language:state.language, legend: {met: trustCopy.met, notMet: trustCopy.notMet, unknown: trustCopy.unknown}})})}
+ ${workbenchSection({copy, ed, welcome: localizedWelcome, trustCopy, analysisWorkspaceCopy, state, j, t, fmt, library: researchLibrary({copy, state, t, ed}), pathfinder: pathfinderPanel({copy, pathUI, fmt, j, language:state.language, legend: {met: trustCopy.met, notMet: trustCopy.notMet, unknown: trustCopy.unknown}})})}
 </main>
 ${footer({copy, t, ed})}
 </div>

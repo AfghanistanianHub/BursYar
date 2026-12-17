@@ -105,7 +105,7 @@ try {
   };
   const overflow = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
   const axe = async (page, label) => {
-    const result = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+    const result = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     assert.deepEqual(result.violations.map(v => `${v.id} ${v.nodes[0].target}`), [], label + ' axe');
   };
   const finish = async (page, label) => {

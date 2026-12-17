@@ -1,0 +1,87 @@
+name: Product coherence review
+on:
+  push:
+    branches: [review/product-coherence]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: product-coherence-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    if: github.ref == 'refs/heads/review/product-coherence'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Prepare generated OCR assets
+        run: npm run prepare:ocr
+      - name: Build frontend
+        run: npm run build
+      - name: Install browser for public visual checks
+        run: npx playwright install chromium
+      - name: Compare cold mobile performance with the AWS performance baseline
+        run: |
+          set -o pipefail
+          mkdir -p verification/artifacts
+          node verification/performance-regression.mjs | tee verification/artifacts/performance-candidate.log
+          baseline_dir="$RUNNER_TEMP/bursyar-baseline"
+          git worktree add --detach "$baseline_dir" d270c312bd9ae86b1069e4b51f9a00c4573bbf00
+          ln -s "$PWD/node_modules" "$baseline_dir/node_modules"
+          (cd "$baseline_dir" && unset GITHUB_SHA && npm run build && node verification/performance-regression.mjs) | tee verification/artifacts/performance-baseline.log
+      - name: Unit, integration and deterministic evaluation
+        if: success() || failure()
+        run: |
+          mkdir -p verification/artifacts
+          node --test > verification/artifacts/node-tests.log 2>&1
+          code=$?
+          tail -n 20 verification/artifacts/node-tests.log
+          exit "$code"
+        shell: bash {0}
+      - if: success() || failure()
+        run: npm run test:evaluation
+      - if: success() || failure()
+        run: node verification/public-route-matrix.mjs
+      - if: success() || failure()
+        run: node verification/research-browser.mjs
+      - if: success() || failure()
+        run: node verification/signed-out-browser.mjs
+      - if: success() || failure()
+        run: node verification/auth-feedback-browser.mjs
+      - if: success() || failure()
+        run: npm run test:browser
+      - if: success() || failure()
+        run: node verification/dashboard-browser.mjs
+      - if: success() || failure()
+        run: node verification/dashboard-visual.mjs
+      - if: success() || failure()
+        run: node verification/document-review-browser.mjs
+      - if: success() || failure()
+        run: node verification/document-library-browser.mjs
+      - if: success() || failure()
+        run: node verification/plan-tasks-browser.mjs
+      - if: success() || failure()
+        run: node verification/empty-plan-browser.mjs
+      - if: success() || failure()
+        run: npm run test:ocr
+      - name: Scholarship freshness (release gate)
+        if: success() || failure()
+        run: npm run check:research
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: product-coherence-evidence
+          path: verification/artifacts/
+          retention-days: 7

@@ -91,3 +91,26 @@ Scope: `src/verifications.js` (`verificationCopy`) — the request form, the sta
 | official | Open the issuer's official verification page | باز کردن صفحهٔ رسمی تأیید صادرکننده | د صادرونکي رسمي تایید پاڼه پرانیزئ |  | PENDING |
 
 Reviewer rule for this section: a translation passes only if it makes clear that BursYar records a request and cannot itself confirm authenticity. Any wording that reads as an approval, a stamp or a guarantee must be corrected before release marketing mentions verification.
+
+
+
+## 2026-12-16 terminology and instruction pass
+
+Status: **automated first-pass corrections, not native-speaker approval.** All rows remain pending fluent review. Original source quotations, institutional evidence, scholarship titles and verification dates were not changed.
+
+| Area | Corrected wording | Reason |
+| --- | --- | --- |
+| Dari dashboard | `صفحۀ کاری` instead of `پیشخوان` | Keeps the interface in Afghan usage rather than an Iranian office term. |
+| Dari documents / transcript / step | `اسناد`, `کارنامه`, `گام` consistently | Removes mixed synonyms (`مدارک`, `ریزنمرات`, `قدم`) from interface copy. |
+| Dari student / consent / evidence | `محصل`, `خانۀ رضایت`, `شواهد` where the source says evidence | Avoids the Iranian school-pupil word and separates evidence from a credential or award. |
+| Dari plan controls | `کار را انجام‌شده ثبت کنید`; `خودتان ارسال کرده‌اید`; `شرایط فعلی`; `شرط نقل‌شده` | Replaces literal English-word order and makes clear the user, not BursYar, records status. |
+| Pashto system / grant | `سیسټم`, `بورس` | Removes Persian loan forms from Pashto copy. |
+| Pashto consent / load | `د رضایت خانې نښه کړئ`; `راوړل` for data loading | Uses an instruction for ticking a box and distinguishes loading from uploading. |
+| Pashto plan controls | `کار بشپړ ثبت کړئ`; `ستاسو له خوا سپارل شوی`; `اوسني شرطونه`; `شرطونه` | Replaces malformed controls, unclear “according to you” wording and Persian plural forms. |
+| Pashto evidence | `دا شواهد زیات یا سم کړئ`; `نیمګړي، متناقض یا بې ملاتړه شواهد` | Distinguishes evidence from a document and avoids “lost” for incomplete evidence. |
+| Dari missing / workspace / auth | `ارائه‌نشده`, `فضای کاری`, `توکن تازه‌سازی` | Replaces “lost” for absent evidence, literal desk wording and an obscure refresh-token phrase. |
+| Evidence boundary | `نشان یا برچسبی` for an application badge; `یکپارچگی ارزیابی` for assessment integrity; `حمایت مالی گزارش‌شده (تأییدنشده)` | Aligns badge, integrity and unverified-funding terminology with the underlying evidence statements. |
+
+Preserved approved names: `تأیید مدارک`, `تأیید`, `تأیید اصالت مدارک`, `د سند تایید`, `تایید`, `د سند اصالت تایید` (pinned by the existing approved v0 integration test).
+
+Still requiring qualified human review: Afghan academic register for `پلان اقدام`, `کارنامه` versus `سابقهٔ تحصیلی`, `مقطع`/`مدرک تحصیلی` labels, Pashto possessive and gendered agreement (`ستاسو`/`ستاسې`, `اړیکه`, `کار`), honorific verb agreement, natural error-recovery phrasing, and whether each local term fits the intended university audience. Automated checks confirm terminology consistency and key parity, not native fluency.

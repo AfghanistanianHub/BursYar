@@ -39,7 +39,7 @@ try {
     await page.selectOption('#language', language);
     await account.locator('summary').click();
     await expect(account.getByRole('dialog')).toBeVisible();
-    const login = account.locator('.bx-auth-primary');
+    const login = account.locator('button.bx-auth-primary');
     const status = account.getByRole('status');
     for (const [code, messages] of outcomes) {
       await page.evaluate(value => { window.testAuthCode = value; }, code);
