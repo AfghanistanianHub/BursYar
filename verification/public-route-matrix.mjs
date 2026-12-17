@@ -45,6 +45,18 @@ try{
      const header=await page.locator('.site .header').boundingBox();
      expect(bounds.y).toBeGreaterThanOrEqual(header.height-1);
      expect(bounds.y+bounds.height).toBeLessThan(450);
+     const back=await page.locator('#tools .bx-tools-back').boundingBox();
+     expect(back.y,`${name}/${language}/${width} back-link clipping`).toBeGreaterThanOrEqual(header.height-1);
+     if(name==='find'&&width>=1024){
+      const cols=await page.locator('#research-explorer .research-filters').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+      expect(cols).toBe(3);
+     }
+     if(name==='check'){
+      const order=await page.locator('#analyze-form').evaluate(el=>({entryBeforeConsent:!!(el.querySelector('#source-entry').compareDocumentPosition(el.querySelector('.ai-consent'))&Node.DOCUMENT_POSITION_FOLLOWING),consentBeforeSubmit:!!(el.querySelector('.ai-consent').compareDocumentPosition(el.querySelector('#analysis-consent'))&Node.DOCUMENT_POSITION_FOLLOWING),shadow:getComputedStyle(el).boxShadow}));
+      expect(order.entryBeforeConsent&&order.consentBeforeSubmit).toBe(true);
+      expect(order.shadow).toBe('none');
+      if(width<=900)expect(await page.locator('.v0-analysis-aside').evaluate(el=>el.getBoundingClientRect().top>=el.parentElement.querySelector('.v0-assessment-main').getBoundingClientRect().bottom-1)).toBe(true);
+     }
     }else await expect(page.locator('.v0-card')).not.toContainText('87%');
     if(labelled[name])expect(await page.locator(labelled[name]).evaluate(el=>el.labels?.length??0),`${name}/${language}/label`).toBeGreaterThan(0);
     if(status[name])await expect(page.locator(status[name]).first()).toBeAttached();
