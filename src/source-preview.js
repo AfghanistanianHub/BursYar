@@ -38,7 +38,7 @@ export function mountSourcePreview(form,url,textarea,submit,language,initial={})
  };
  const invalidate=()=>{revision++;form.dispatchEvent(new Event('bursyar:sourcechanged'));controller?.abort();approval.checked=false;textarea.readOnly=false;form.sourceReceipt=null;form.sourcePreview=null;preview.hidden=true;sync();};
  const render=data=>{preview.replaceChildren();preview.hidden=false;
-  const h=document.createElement('h2');h.tabIndex=-1;h.textContent='1 · '+journeyCopy[language].overview;
+  const h=document.createElement('h2');h.tabIndex=-1;h.textContent=new Intl.NumberFormat(language).format(1)+' · '+journeyCopy[language].overview;
   const host=document.createElement('p');host.textContent=new URL(data.receipt.sourceUrl).hostname;host.dir='ltr';
   const note=document.createElement('p');note.id='source-origin';note.textContent=data.receipt.kind==='server_fetched'?t.review:r.supplied;preview.append(h,host,note);
   const details=document.createElement('details'),title=document.createElement('summary');title.textContent=journeyCopy[language].evidence;details.append(title);
@@ -48,6 +48,19 @@ export function mountSourcePreview(form,url,textarea,submit,language,initial={})
  };
  approval.addEventListener('change',sync);
  url.addEventListener('input',()=>{const hadReceipt=!!form.sourceReceipt;if(hadReceipt){textarea.value='';textarea.readOnly=false;}form.sourceFailure=null;invalidate();status.textContent=hadReceipt?t.changed:'';});
+ // Selecting a different scholarship is not the same as correcting an address
+ // while typing. Discard pasted as well as fetched text so it can't be approved
+ // against the new scholarship's URL, and cancel any pending retrieval.
+ form.addEventListener('bursyar:select-source',event=>{
+  url.value=event.detail;
+  textarea.value='';
+  file.value='';
+  form.manualMode=false;
+  form.sourceFailure=null;
+  status.textContent='';
+  invalidate();
+  preview.replaceChildren();
+ });
  textarea.addEventListener('input',()=>{invalidate();status.textContent=r.supplied;});
  manual.addEventListener('click',()=>{invalidate();form.manualMode=true;textarea.readOnly=false;sync();status.textContent=r.supplied;textarea.focus();});
  const requestSource=async(path,body)=>{
@@ -82,6 +95,6 @@ export function mountSourcePreview(form,url,textarea,submit,language,initial={})
   invalidate();
  };
  document.addEventListener('bursyar:identity',onIdentity);
- form.__sourceCleanup=()=>document.removeEventListener('bursyar:identity',onIdentity);
+ form.__sourceCleanup=()=>{controller?.abort();document.removeEventListener('bursyar:identity',onIdentity);};
  sync();return ()=>!busy&&approval.checked;
 }

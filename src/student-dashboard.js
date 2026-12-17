@@ -217,14 +217,15 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     if (workflow) workflow.open = true;
     if (view !== 'assessments' || !pendingLeadSource) return;
     const assistant = panel.querySelector('#assistant');
-    const input = assistant?.querySelector('#source-url');
+    const form = assistant?.querySelector('#analyze-form');
+    const input = form?.querySelector('#source-url');
     const source = pendingLeadSource;
     pendingLeadSource = null;
-    if (!input) return;
+    if (!input || !root.isConnected) return;
     assistant.open = true;
-    input.value = source;
-    input.dispatchEvent(new Event('input', {bubbles:true}));
-    input.focus();
+    form.dispatchEvent(new CustomEvent('bursyar:select-source',{detail:source}));
+    input.scrollIntoView({behavior:'instant',block:'start'});
+    input.focus({preventScroll:true});
    });
   }
  }
@@ -900,7 +901,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   panel.replaceChildren();
   if (!view) {
    document.title = siteTitle;
-   originalAccount.insertBefore(accountControls, accountFooter);
+   // Re-inserting an already attached control would remove it and drop focus
+   // from the open account dialog; only bring it back from the dashboard.
+   if (accountControls.parentElement !== originalAccount) originalAccount.insertBefore(accountControls, accountFooter);
    if (wasOpen) {
     // The tools are back in the public page: let the shell show the view that
     // holds this destination before focus and scroll are applied to it.

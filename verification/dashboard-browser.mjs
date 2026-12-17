@@ -63,7 +63,7 @@ try {
       return;
     }
     if(unavailable && message.text().startsWith('Failed to load resource: the server responded with a status of 503'))return;
-    errors.push(message.text());
+    errors.push(message.text()+' @ '+message.location().url);
   });
   page.on('response', response => {
     if(response.status()<500)return;
@@ -91,9 +91,10 @@ try {
     if (unavailable && path==='/api/documents') {
       return route.fulfill({status:503,json:{error:'unavailable'}});
     }
+    const authorization=request.headers().authorization;
     const response = await fetch(apiUrl+path,{
       method:request.method(),
-      headers:{authorization:request.headers().authorization,origin:url,'content-type':'application/json'},
+      headers:{...(authorization?{authorization}:{}),origin:url,'content-type':'application/json'},
       body:request.postData() ?? undefined
     });
     await route.fulfill({status:response.status,contentType:'application/json',body:await response.text()});
@@ -203,7 +204,7 @@ try {
   await dashboard.getByRole('link',{name:'Dashboard',exact:true}).click();
   assert.equal(await dashboard.locator('h1').evaluate(el=>getComputedStyle(el).fontWeight),'400');
   const accessibility = async label => {
-    const axe = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+    const axe = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
     assert.deepEqual(axe.violations.map(v=>({id:v.id,nodes:v.nodes.length})),[],`dashboard ${label}`);
   };
   for (const width of [320,390,768,1440]) {
