@@ -160,6 +160,10 @@ jobs:
       - run: node verification/document-ocr-integration.mjs
       - run: node verification/document-preview-browser.mjs
       - run: npm run build
+      # Every public route at six widths in EN/FA/PS, including axe WCAG 2.2 AA,
+      # keyboard, focus, label and RTL geometry checks. Replaces the separate
+      # review-only visual workflow without dropping coverage.
+      - run: node verification/public-route-matrix.mjs
       - run: node verification/animation-accessibility.mjs
       - run: node verification/responsive-probe.mjs
       - run: node verification/document-production-gate-browser.mjs
