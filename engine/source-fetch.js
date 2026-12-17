@@ -11,6 +11,16 @@ export function sourceURL(value){
  if(u.protocol!=='https:'||u.username||u.password||u.port||u.href.length>2048||u.hostname.endsWith('.')||u.hostname.includes('%'))fail('blocked_url');
  u.hash='';return u;
 }
+// Some sites answer a missing page with a redirect to an error page that still
+// says 200 (Chevening's old eligibility-criteria address ends at /not-found/,
+// "404: We can't find what you're looking for!"). Read as a source, it gave a
+// reading with no requirements. It is refused like any other missing page.
+export function softNotFound(url,text){
+ const path=new URL(url).pathname.toLowerCase();
+ if(/(?:^|\/)(?:not-?found|page-?not-?found|404)(?:\.html?)?\/?$/.test(path))return true;
+ const first=String(text).split('\n',1)[0].trim();
+ return /^(?:error\s*)?404\b|^page not found\b|^(?:sorry,? )?(?:we|this page) (?:can(?:no|'|’)?t|could ?n[o'’]t) (?:find|be found)/i.test(first);
+}
 export function publicAddress(value){try{const ip=ipaddr.process(value);return ip.range()==='unicast';}catch{return false;}}
 export async function resolvePublic(host,resolve=lookup){
  const addresses=await resolve(host,{all:true,verbatim:true});
@@ -80,6 +90,7 @@ export function createSourceFetcher({resolve=lookup,transport=retrieve,now=()=>D
      }
     }
     if(extracted.text.length<30)fail('empty_content');if(extracted.text.length>12000)fail('content_too_large');
+    if(softNotFound(url,extracted.text))fail('not_found');
     const record={kind:'server_fetched',owner:owner(uid),rawDigest:response.rawDigest??createHash('sha256').update(response.body).digest('hex'),requestedUrl:original,sourceUrl:url.href,retrievedAt:new Date(now()).toISOString(),digest:createHash('sha256').update(extracted.text).digest('hex'),extraction:extracted.extraction,redirects:visited.slice(0,-1),trust:'public_web_unverified'};
     return {...extracted,receipt:{...record,signature:sign(record)}};
    }
