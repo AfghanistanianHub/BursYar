@@ -55,8 +55,9 @@ services:
       # Quota limits; lifetime units are a conservative reservation budget.
       - key: BURSYAR_USER_MINUTE
         value: "2"
+      # Raised from 5 for the pre-launch test period (owner's request, 17 Dec).
       - key: BURSYAR_USER_DAY
-        value: "5"
+        value: "20"
       - key: BURSYAR_GLOBAL_DAY
         value: "20"
       - key: BURSYAR_LIFETIME_UNITS
