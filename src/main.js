@@ -1,5 +1,6 @@
 import {setCurrentAccountId} from './research-account.js';
 import {onAuthChange,signIn,signOut} from './auth.js';
+import {installStaleBuildReload} from './stale-build.js';
 import {signInFeedback,signInFailureMessage} from './auth-feedback.js';
 import {authHostNotice} from './auth-host.js';
 import {dashboardCopy} from './dashboard-copy.js';
@@ -714,6 +715,8 @@ function showRecoveryCard(){
  const retry=document.createElement('button');retry.type='button';retry.className='primary-link';retry.textContent=action;retry.addEventListener('click',()=>location.reload());
  card.append(title,body,retry);document.querySelector('#app')?.replaceChildren(card);
 }
+// After a deploy, an open tab's lazy chunks 404: reload once onto the current build.
+installStaleBuildReload({onGiveUp:payload=>{recordClientError('stale_build',payload);showRecoveryCard();}});
 window.addEventListener('error',event=>recordClientError('uncaught',event.error??event.message));
 window.addEventListener('unhandledrejection',event=>recordClientError('unhandled_rejection',event.reason));
 try{render();renderAccountControls();syncPublicRoute({focus:false});revealHashTarget();}catch(error){recordClientError('render',error);showRecoveryCard();}
