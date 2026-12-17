@@ -106,12 +106,12 @@ try{
   const showHome=async p=>{await p.evaluate(()=>{location.hash='#top';});await p.waitForSelector('.bx-hero',{state:'visible',timeout:5000});};
   const showTool=async(p,hash)=>{await p.evaluate(h=>{location.hash=h;},hash);await p.waitForSelector('#tools',{state:'visible',timeout:5000});};
   await check('J01','homepage renders a headline and its two start actions',async()=>{
-    if(!(await visible(page,'main h1')))throw Error('no visible h1');
+    if(!(await visible(page,'main #bx-hero-title')))throw Error('no visible h1');
     const actions=await page.locator('.hero-actions a').count();
     if(actions!==2)throw Error(`expected 2 hero actions, found ${actions}`);
     if(await page.locator('.guided-option').count())throw Error('a second row of start choices is back');
     await captureScreenshot(page,'homepage',true);
-    return `${actions} actions; h1="${(await text(page,'main h1')).slice(0,60)}"`;
+    return `${actions} actions; h1="${(await text(page,'main #bx-hero-title')).slice(0,60)}"`;
   });
   await check('A01','the account dialog shows the signed-in Google display name',async()=>{
     await page.locator('.site .account > summary').click();

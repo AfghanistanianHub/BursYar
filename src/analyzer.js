@@ -30,7 +30,7 @@ export const analyzerInventoryLabels={
  ps:{title:'بشپړه سرچینه او ساتل شوي شرطونه',note:'ټول لېږل شوی متن ساتل شوی. نښې د لارښوونې لپاره دي، نه دي بیاکتل شوې؛ د ځیرکتیا ټاکنې بشپړ شرایط نه دي.',mandatory:'احتمالي لازمي شرط',exclusion:'محرومیت',preference:'د ټاکنې ترجیح',deadline:'د دورې مهلت',funding:'مالي ملاتړ',unknown:'بیاکتنې ته اړتیا'}};
 export const analyzerOxfordNotice={
  en:{policy:'Scholarship eligibility and course admission are separate. Confirm the course deadline and its actual English-test policy; do not book a test solely from this scholarship analysis.',link:'Official Oxford English-language guidance'},
- fa:{policy:'شرایط بورسیه و پذیرش دوره جدا هستند. مهلت دوره و سیاست واقعی آزمون زبان را بررسی کنید؛ فقط بر اساس این تحلیل آزمون رزرو نکنید.',link:'لارښود رسمی زبان آکسفورد'},
+ fa:{policy:'شرایط بورسیه و پذیرش دوره جدا هستند. مهلت دوره و سیاست واقعی آزمون زبان را بررسی کنید؛ فقط بر اساس این تحلیل آزمون رزرو نکنید.',link:'راهنمای رسمی زبان آکسفورد'},
  ps:{policy:'د بورس وړتوب او د دورې منل جلا دي. د دورې مهلت او د ژبې واقعي تګلاره وګورئ؛ یوازې له دې تحلیل څخه ازموینه مه رزروئ.',link:'د اکسفورډ رسمي ژبنی لارښود'}};
 export function mountAnalyzer(form,language,esc,initial={}){
  const coverage=analyzerCoverage[language];
@@ -48,7 +48,7 @@ export function mountAnalyzer(form,language,esc,initial={}){
  // when the shell replaces this form on the next render.
  // AI reading consent sits just above the analyzer; the server decides whether it is offered.
  const aiConsent=mountAiConsent(form,language);
- form.__cleanup=()=>{form.__sourceCleanup?.();aiConsent.cleanup();};
+ form.__cleanup=()=>{controller?.abort();form.__sourceCleanup?.();aiConsent.cleanup();};
  // Standalone opt-in Puter Q&A; never receives form, source text, identity or documents.
  // The optional Puter assistant loads a third-party script that the deployed
  // Content-Security-Policy does not allow, so it is offered only on a build that

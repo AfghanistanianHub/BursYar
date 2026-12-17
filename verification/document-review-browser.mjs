@@ -79,7 +79,7 @@ try{for(const language of ['en','fa','ps']){
  statusOverride=null;
  await page.locator('#documents .document-format summary').click();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
- const axe=await new AxeBuilder({page}).include('#documents').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(axe.violations.map(x=>x.id)).toEqual([]);
+ const axe=await new AxeBuilder({page}).include('#documents').withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();expect(axe.violations.map(x=>x.id)).toEqual([]);
  await page.screenshot({path:`verification/artifacts/${language}-document-review.png`,fullPage:true});
  console.log(`${language}: invalid files blocked before network; explicit correction/rejection/acceptance, provenance, reload, deletion, duplicate guard, errors and axe passed; no inference`);await context.close();
 }}finally{await browser.close();await vite.close();await new Promise(resolve=>api.close(resolve));documents.close();rmSync(dir,{recursive:true,force:true});}

@@ -48,7 +48,7 @@ const lazyMounts={
   const {mountResearchExplorer}=await import('./research-explorer.js');
   if(gen!==mountGeneration)return;
   cleanupResearch?.();
-  cleanupResearch=mountResearchExplorer(document.querySelector('#research-explorer-mount'),state.language,()=>ensureMount('analysis'));
+  cleanupResearch=mountResearchExplorer(document.querySelector('#research-explorer-mount'),state.language);
  },
  async analysis(gen){
   const [{mountAnalyzer},{mountAnalysisWorkspace}]=await Promise.all([import('./analyzer.js'),import('./analysis-workspace.js')]);
@@ -207,7 +207,8 @@ function bindApprovedStory(site){
    else link.removeAttribute('aria-current');
   }
   if(progress)progress.style.setProperty('--v0-progress',`${((index+1)/scenes.length)*100}%`);
-  if(count)count.textContent=`${String(index+1).padStart(2,'0')} / ${String(scenes.length).padStart(2,'0')}`;
+  const number=new Intl.NumberFormat(state.language,{minimumIntegerDigits:2,useGrouping:false});
+  if(count)count.textContent=`${number.format(index+1)} / ${number.format(scenes.length)}`;
  };
  let observer;
  if('IntersectionObserver' in window){
@@ -312,10 +313,19 @@ document.querySelector('#language').addEventListener('change',e=>{
  // button has to be written into the fresh node: without this a language switch
  // left the account menu empty until the next auth state change.
  renderAccountControls();
+ syncPublicRoute({focus:false,scroll:false});
  window.scrollTo({top:y,behavior:'instant'});
- document.querySelector('#student-dashboard:not([hidden]) #dashboard-language, .site:not([hidden]) #language')?.focus({preventScroll:true});
+ // The dashboard is a lazy mount and replaces the hidden public picker.
+ const focusLanguage=()=>document.querySelector('#student-dashboard:not([hidden]) #dashboard-language, .site:not([hidden]) #language')?.focus({preventScroll:true});
+ if(signedIn&&isDashboardRoute(location.hash)){const generation=mountGeneration;void ensureMount('dashboard').then(()=>{if(generation===mountGeneration)focusLanguage();});}
+ else focusLanguage();
 });
 document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>{const panel=document.querySelector(el.dataset.open);if(panel)panel.open=true;if(el.dataset.open==='#eligibility-example')void ensureMount('eligibility').then(()=>{document.querySelector('#eligibility-example')?.setAttribute('open','');});}));
+const menu=document.querySelector('.bx-menu');
+menu.querySelector('nav').addEventListener('click',event=>{
+ if(!event.target.closest('a')||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ menu.open=false;
+});
 cleanupHeroInstrument=mountHeroInstrument(document.querySelector('#getting-started'),state.language);
 bindPathfinderMap(state.language);
 cleanupStory=bindStoryMotion(app.querySelector('.site'));
@@ -514,12 +524,69 @@ function syncView(){
  if(target&&target.id!=='top')target.scrollIntoView({behavior:'instant',block:'start'});
  else if(!resolveTaskRoute(hash))window.scrollTo({top:0,behavior:'instant'});
 }
-// The dashboard borrows tool nodes out of #tools. It must hand them back before
-// the view is chosen, or a link into one of them resolves to the homepage.
-window.addEventListener('hashchange',()=>{if(isDashboardRoute(location.hash))ensureMount('dashboard');dashboard?.sync(signedIn,true);syncView();applyTaskRoute();revealHashTarget();promptDashboardSignIn();});
-// Re-selecting a link whose hash is already current fires no hashchange, so the
-// same target must still open its disclosure instead of silently doing nothing.
-document.addEventListener('click',event=>{const link=event.target.closest?.('a[href^="#"]');if(!link)return;const href=link.getAttribute('href');if(!href||href.length<2)return;queueMicrotask(()=>{if(location.hash===href){syncView();applyTaskRoute();revealHashTarget();promptDashboardSignIn();}});});
+// The dashboard can borrow tool nodes. Return them before resolving a public
+// destination. Use this same path for native links and programmatic navigation.
+function syncPublicRoute({focus=true,scroll=true}={}){
+ syncView();
+ const route=applyTaskRoute(location.hash,{focus,scroll});
+ if(route)void ensureMount({find:'research',check:'analysis',prepare:'workspace'}[route.name]);
+ const heading=document.querySelector('#bx-workbench-title');
+ const isTools=document.documentElement.dataset.view==='tools';
+ if(!document.querySelector('#student-dashboard:not([hidden])')){
+  const t=translations[state.language];
+  document.title=isTools&&heading?`${heading.textContent} · ${t.brand}`:`${t.brand} | ${t.missionTitle}`;
+ }
+ return route;
+}
+window.addEventListener('hashchange',()=>{
+ sourceSelection++;
+ if(isDashboardRoute(location.hash))ensureMount('dashboard');
+ dashboard?.sync(signedIn,true);
+ syncPublicRoute();revealHashTarget();promptDashboardSignIn();
+});
+// Re-selecting the current hash does not fire hashchange. The public skip link
+// moves focus without switching back to the homepage or changing browser history.
+document.addEventListener('click',event=>{
+ if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ const link=event.target.closest?.('a[href^="#"]');
+ const href=link?.getAttribute('href');
+ if(link?.matches('.site > .skip-link')){
+  event.preventDefault();
+  const target=document.querySelector(document.documentElement.dataset.view==='tools'?'#bx-workbench-title':'#top');
+  target?.focus({preventScroll:true});
+  target?.scrollIntoView({behavior:'instant',block:'start'});
+ }else if(href&&href===location.hash){
+  syncPublicRoute();revealHashTarget();promptDashboardSignIn();
+ }
+});
+document.addEventListener('keydown',event=>{
+ if(event.defaultPrevented||event.key!=='Escape'||document.querySelector('.account-dialog[open]'))return;
+ const menu=document.querySelector('.site:not([hidden]) .bx-menu[open]');
+ const summary=menu?.querySelector('summary');
+ if(!summary?.getClientRects().length)return;
+ event.preventDefault();
+ menu.open=false;
+ summary.focus();
+});
+let sourceSelection=0;
+document.addEventListener('bursyar:review-public-source',async event=>{
+ const url=researchSourceUrl(event.detail);
+ if(!url)return;
+ const revision=++sourceSelection;
+ const hash=taskRouteHref('check');
+ if(location.hash!==hash)history.pushState(null,'',hash);
+ dashboard?.sync(signedIn);
+ syncPublicRoute({focus:false});
+ const generation=mountGeneration;
+ await ensureMount('analysis');
+ if(location.hash!==hash||revision!==sourceSelection||generation!==mountGeneration)return;
+ const form=document.querySelector('#analyze-form');
+ const input=form?.querySelector('#source-url');
+ if(!input)return;
+ form.dispatchEvent(new CustomEvent('bursyar:select-source',{detail:url}));
+ input.scrollIntoView({behavior:'instant',block:'nearest'});
+ input.focus({preventScroll:true});
+});
 function renderAccountControls(){
  const root=document.querySelector('#account-controls');
  if(!root)return;
@@ -529,7 +596,12 @@ function renderAccountControls(){
  if(dialog&&!trigger.hasAttribute('aria-haspopup')){
   trigger.setAttribute('aria-haspopup','dialog');
   account.addEventListener('toggle',()=>{
-   if(account.open&&!dialog.open)dialog.showModal();
+   if(account.open&&!dialog.open){
+    dialog.showModal();
+    requestAnimationFrame(()=>{
+     if(dialog.open&&!dialog.contains(document.activeElement))dialog.querySelector('button:not([hidden]):not(:disabled),a[href]')?.focus({preventScroll:true});
+    });
+   }
    else if(!account.open&&dialog.open)dialog.close();
   });
   dialog.addEventListener('close',()=>{
@@ -542,6 +614,9 @@ function renderAccountControls(){
    if(event.target===dialog&&(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom))dialog.close();
   });
  }
+ // A late auth result can rebuild these controls while the dialog is open:
+ // replacing the focused button would drop focus out of the modal dialog.
+ const hadDialogFocus=!!dialog?.open&&(root.contains(document.activeElement)||document.activeElement===dialog);
  root.replaceChildren();
  const copy=({
   en:{title:'Your workspace',browse:'Continue browsing',close:'Close',login:'Sign in with Google',logout:'Sign out',name:'Signed in as'},
@@ -565,7 +640,8 @@ function renderAccountControls(){
   button.hidden=true;
   status.textContent=feedback.host;
   const link=document.createElement('a');
-  link.href=hostNotice.productionUrl;
+  link.className='primary-link bx-auth-main-site';
+  link.href=hostNotice.productionUrl+(location.hash.startsWith('#dashboard')&&isDashboardRoute(location.hash)?location.hash:'');
   link.textContent=hostNotice.action;
   if(location.origin!==link.origin)status.after(link);
  }
@@ -576,6 +652,7 @@ function renderAccountControls(){
  }
  root.append(identity,button,status);
  if(!signedIn&&!hostNotice.available)showUnavailable();
+ if(dialog?.open&&hadDialogFocus&&!dialog.contains(document.activeElement))dialog.querySelector('button:not([hidden]):not(:disabled),a[href]')?.focus({preventScroll:true});
  button.addEventListener('click',async()=>{
   button.disabled=true;
   status.textContent='';
@@ -620,20 +697,26 @@ function promptDashboardSignIn(){
  queueMicrotask(()=>account.querySelector('.bx-auth-primary:not([hidden])')?.focus());
 }
 function recordClientError(stage,error){
- // Sanitised only: never the account, the token, the document text or a URL.
- try{console.error(JSON.stringify({event:'client_error',stage,message:String(error?.message??error).slice(0,240)}));}catch{/* logging must never break the page */}
+ // Log only the known stage; raw exceptions may contain account or source data.
+ try{console.error(JSON.stringify({event:'client_error',stage}));}catch{/* logging must never break the page */}
 }
+const startupCopy={
+ en:['BursYar could not start','This page did not load. Reload to try again.','Reload BursYar'],
+ fa:['بورس‌یار باز نشد','این صفحه بارگیری نشد. برای تلاش دوباره صفحه را تازه کنید.','بارگیری دوبارهٔ بورس‌یار'],
+ ps:['بورس‌یار پرانیستل نه شو','دا پاڼه راوړل نه شوه. د بیا هڅې لپاره پاڼه تازه کړئ.','بورس‌یار بیا پرانیزئ']
+};
 function showRecoveryCard(){
  if(document.querySelector('.app-recovery'))return;
+ const [heading,message,action]=startupCopy[state.language];
  const card=document.createElement('div');card.className='app-recovery';card.setAttribute('role','alert');
- const title=document.createElement('h1');title.textContent='BursYar could not start';
- const body=document.createElement('p');body.textContent='Something went wrong while loading this page. Nothing you saved was changed.';
- const retry=document.createElement('button');retry.type='button';retry.className='primary-link';retry.textContent='Reload BursYar';retry.addEventListener('click',()=>location.reload());
- card.append(title,body,retry);document.querySelector('#app')?.append(card);
+ const title=document.createElement('h1');title.textContent=heading;
+ const body=document.createElement('p');body.textContent=message;
+ const retry=document.createElement('button');retry.type='button';retry.className='primary-link';retry.textContent=action;retry.addEventListener('click',()=>location.reload());
+ card.append(title,body,retry);document.querySelector('#app')?.replaceChildren(card);
 }
 window.addEventListener('error',event=>recordClientError('uncaught',event.error??event.message));
 window.addEventListener('unhandledrejection',event=>recordClientError('unhandled_rejection',event.reason));
-try{render();renderAccountControls();syncView();applyTaskRoute(location.hash,{focus:false});revealHashTarget();}catch(error){recordClientError('render',error);showRecoveryCard();}
+try{render();renderAccountControls();syncPublicRoute({focus:false});revealHashTarget();}catch(error){recordClientError('render',error);showRecoveryCard();}
 onAuthChange(user=>{
  const wasSignedIn=signedIn;
  signedIn=!!user;

@@ -1,5 +1,4 @@
 import {researchNote} from './research-notes.js';
-import {applyTaskRoute,taskRoutes} from './task-routes.js';
 import {getCurrentAccountId} from './research-account.js';
 import {checkedPrograms,currentCheckedPrograms,programWindow,verifiedProgramCopy} from './verified-programs.js';
 import {researchScholarships,researchCountries,filterResearch,researchLabel,researchDeadlineState,researchDeadlineOn,researchCheckedOn,researchCheckedBy,researchFreshness,researchApplicantEligibility,researchSourceUrl,loadResearchSaved,saveResearchIds,exportResearchSaved} from './research-catalog.js';
@@ -49,7 +48,7 @@ let paintedSaved=null;
 if(typeof document!=='undefined')document.addEventListener('bursyar:research-saved',()=>{
  if(repaint&&saved!==null&&savedKey()!==paintedSaved)repaint();
 });
-export function mountResearchExplorer(root,language='en',prepareAnalysis) {
+export function mountResearchExplorer(root,language='en') {
  if(!root)return;
  repaint=null;
  const lang=researchCopy[language]?language:'en';const t=researchCopy[lang],v=verifiedProgramCopy[lang];
@@ -145,22 +144,10 @@ export function mountResearchExplorer(root,language='en',prepareAnalysis) {
    storageFailed=!saveResearchIds(storage(),saved);render();notifySaved();
    (root.querySelector(`[data-research-save="${id}"]`)??root.querySelector('#research-saved-only')).focus();
   }));
-  root.querySelectorAll('[data-research-prepare], [data-verified-prepare]').forEach(button=>button.addEventListener('click',async()=>{
+  root.querySelectorAll('[data-research-prepare], [data-verified-prepare]').forEach(button=>button.addEventListener('click',()=>{
    const row=[...researchScholarships,...checkedPrograms].find(item=>item.id===(button.dataset.researchPrepare??button.dataset.verifiedPrepare));
    const url=researchSourceUrl(row?.sourceUrl);
-   const assistant=document.querySelector('#assistant');
-   if(!url||!assistant)return;
-   assistant.open=true;
-   await prepareAnalysis?.();
-   const input=assistant.querySelector('#source-url');
-   if(!root.isConnected||!input)return;
-   // Choosing a source is a move to the checker: Back returns to this list, and
-   // the navigation names the page the student is now on.
-   const {hash}=taskRoutes.check;
-   if(location.hash!==hash)history.pushState(null,'',hash);
-   applyTaskRoute(hash,{focus:false});
-   input.value=url;input.dispatchEvent(new Event('input',{bubbles:true}));
-   assistant.scrollIntoView({block:'start'});input.focus({preventScroll:true});
+   if(url)document.dispatchEvent(new CustomEvent('bursyar:review-public-source',{detail:url}));
   }));
   root.querySelector('#research-clear').addEventListener('click',()=>{saved=[];storageFailed=!saveResearchIds(storage(),saved);render('research-saved-only');notifySaved();});
   root.querySelector('#research-export').addEventListener('click',()=>{
