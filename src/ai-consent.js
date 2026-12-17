@@ -44,7 +44,12 @@ const transient=error=>Object.assign(error,{transient:true});
 // Returns the panel element (hidden until the server offers consent).
 export function mountAiConsent(before,language,{fetchImpl=(...args)=>fetch(...args),getToken=getInferenceToken,onAuth=onAuthChange,doc=globalThis.document,wakeMs=WAKE_MS,sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),now=()=>Date.now()}={}){
  let t=consentCopyFor(null,language);
- const make=(tag,parent,text)=>{const node=doc.createElement(tag);if(text!==undefined)node.textContent=text;parent?.append(node);return node;};
+ const make=(tag,parent,text)=>{const node=doc.createElement(tag);
+  // Consent uses its own explicit API actions. Even when displayed between
+  // source entry and analysis approval, none of its controls can belong to
+  // or implicitly submit the surrounding analyzer form.
+  if(['input','select','button'].includes(tag))node.setAttribute('form','');
+  if(text!==undefined)node.textContent=text;parent?.append(node);return node;};
  const section=make('section');section.className='ai-consent';section.hidden=true;section.setAttribute('aria-labelledby','ai-consent-title');
  const title=make('h3',section,t.title);title.id='ai-consent-title';
  const note=make('p',section,t.note);
