@@ -44,3 +44,20 @@ test('Trafilatura formatting preserves visible evidence and binds the final text
   assert.equal(baseline.text,'Applicants must submit official transcripts with their application.');
  }
 });
+
+test('a missing page that redirects to a 200 "not found" page is refused, not read',async()=>{
+ const {softNotFound}=await import('../source-fetch.js');
+ const missing='<html><body><main><h1>404: We can’t find what you’re looking for!</h1><p>We’re terribly sorry, but the page you are looking for cannot be found.</p></main></body></html>';
+ let calls=0;
+ const f=createSourceFetcher({resolve:dns,extractFallback:null,transport:async url=>{calls++;return url.pathname==='/scholarships/who-can-apply/eligibility-criteria/'?{redirect:'/not-found/'}:{body:missing};}});
+ await assert.rejects(f.fetchSource('https://www.chevening.org/scholarships/who-can-apply/eligibility-criteria/',{uid:'a'}),{code:'not_found'});
+ assert.equal(calls,2);
+ // The same page under an ordinary address is still recognised by its heading.
+ const g=createSourceFetcher({resolve:dns,extractFallback:null,transport:async()=>({body:missing})});
+ await assert.rejects(g.fetchSource('https://example.com/scholarship',{uid:'a'}),{code:'not_found'});
+ for(const [url,text] of [['https://example.com/404','Anything at all here.'],['https://example.com/page-not-found/','x'],['https://example.com/a','Page not found. Try search.'],['https://example.com/a','Sorry, we can\'t find that page.']])assert.equal(softNotFound(url,text),true,url+' '+text);
+ // Real pages that mention 404 or "not found" later on are kept.
+ for(const [url,text] of [['https://example.com/eligibility','Chevening eligibility criteria\nIf a page is not found, contact us.'],['https://example.com/404-scholars','Scholarship for 404 students.'],['https://example.com/a','Applicants must have 404 hours of service.']])assert.equal(softNotFound(url,text),false,url+' '+text);
+ const ok=await createSourceFetcher({resolve:dns,extractFallback:null,transport:async()=>({body:page})}).fetchSource('https://example.com/',{uid:'a'});
+ assert.match(ok.text,/All applicants must apply/);
+});
