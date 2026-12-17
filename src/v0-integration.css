@@ -333,8 +333,7 @@ html[dir=rtl] .site .v0-system-flow { direction:rtl; }
 
 @supports (animation-timeline:view()) {
  @media (min-width:901px) and (prefers-reduced-motion:no-preference) {
-  .site .v0-scene { min-height:150svh; padding:0; overflow:clip; }
-  .site .v0-scene>.v0-story-inner { position:sticky; top:0; min-height:100svh; padding-block:70px; display:flex; flex-direction:column; justify-content:center; }
+  /* Animate details, not the length or position of whole chapters. */
   .site .v0-system-column { animation:v0-reasoning-enter linear both; animation-timeline:view(); animation-range:entry 0% entry 40%; }
   .site .v0-system-column:nth-of-type(3) { animation-range:entry 10% entry 55%; }
   .site .v0-system-column:nth-of-type(5) { animation-range:entry 20% entry 65%; }
@@ -414,6 +413,61 @@ html[dir=rtl] .site .v0-system-flow { direction:rtl; }
  .site .v0-support-statement { align-items:flex-start; text-align:start; }
  .site .v0-integrity-section .trust-explainer { padding-inline:12px; }
 }
+/* Content-led chapter rhythm: the hero is intentionally outside this scope.
+   Keep the chapter thread and small animations without viewport-sized blank
+   scroll tracks. Localized text can determine height, including at zoom. */
+.site .v0-approved-story {
+ --story-section:clamp(48px,6vw,96px);
+ --story-label:var(--text-caption);
+ --story-small:var(--text-small);
+ --story-lead:var(--text-body);
+}
+.site :is(.v0-scene,.v0-support-section,.v0-integrity-section) {
+ padding-block:var(--story-section);
+ scroll-margin-block-start:calc(var(--site-header-h) + 76px);
+}
+.site .v0-story-chapters a { font-size:var(--story-label); }
+.site .v0-story-thread-inner>span:first-child { font-family:var(--font-ui); font-size:var(--story-label); letter-spacing:0; }
+.site :is(.v0-approved-story,.v0-closing-section) .v0-section-kicker { font-size:var(--story-label, var(--text-caption)); }
+.site .v0-approved-story :is(.v0-section-copy,.v0-center-copy)>p:not(.v0-section-kicker),
+.site .v0-approved-story .v0-journey-heading>p { font-size:var(--story-lead); line-height:var(--lh-body); }
+.site .v0-approved-story :is(.v0-section-copy,.v0-center-copy,.v0-journey-heading) h2 { font-size:clamp(2rem,3.3vw,3rem); }
+.site .v0-approved-story :is(.v0-inline-link,.v0-system-header>a,.v0-journey-path a,.v0-uncertainty-output a) { font-size:var(--story-small); line-height:var(--lh-body); }
+.site .v0-document-stage { min-height:0; align-content:center; gap:var(--s4); }
+.site .v0-stage-caption { position:relative; inset-block-end:auto; max-width:min(100%,390px); font-size:var(--story-label); line-height:var(--lh-body); }
+.site .v0-approved-story :is(.v0-folder-head,.v0-file-row strong,.v0-clarity-row h4,.v0-evidence-flow strong) { font-size:var(--story-small); line-height:var(--lh-body); }
+.site .v0-approved-story :is(.v0-folder-head span:first-child,.v0-system-header>div>span,.v0-system-column h4,.v0-clarity-head>div>span,.v0-uncertainty-output>span,.v0-journey-path small,.v0-support-example) {
+ font-family:var(--font-ui); font-size:var(--story-label); line-height:var(--lh-body); letter-spacing:0;
+}
+.site .v0-approved-story :is(.v0-file-row small,.v0-system-disclaimer,.v0-evidence-flow small,.v0-clarity-note,.v0-clarity-row p,.v0-journey-path p,.v0-ecosystem,.v0-integrity-note,.v0-integrity-card>p,.v0-support-card>p+p,.v0-support-limits ul) {
+ font-size:var(--story-label); line-height:var(--lh-body);
+}
+.site .v0-approved-story :is(.v0-system-column li,.v0-uncertainty-card>p,.v0-uncertainty-output p,.v0-support-card>p,.v0-integrity-card li) {
+ font-size:var(--story-small); line-height:var(--lh-body); overflow-wrap:anywhere;
+}
+.site .v0-approved-story :is(.v0-system-header h3,.v0-clarity-head h3,.v0-journey-path h3,.v0-integrity-card h3) { font-size:var(--text-h3); }
+.site .v0-approved-story :is(.v0-example-badge,.v0-status-pill,.v0-support-badge,.v0-support-statement,.v0-support-limits strong,.v0-transition-line) { font-size:var(--story-label); }
+.site .v0-approved-story :is(.v0-uncertainty-options button,.v0-support-card>button,.v0-integrity-section .trust-explainer>summary) { min-height:44px; font-size:var(--story-small); line-height:var(--lh-body); }
+.site .v0-evidence-inner .v0-center-copy { margin-block-end:0; }
+.site .v0-evidence-flow { width:min(100%,850px); gap:var(--s4); margin-block-start:var(--s7); }
+.site .v0-evidence-flow small { max-width:24ch; }
+.site .v0-support-grid { align-items:stretch; }
+.site .v0-support-card,.site .v0-integrity-card { display:flex; flex-direction:column; align-items:flex-start; border-radius:var(--r-card); box-shadow:var(--shadow-sm); }
+.site .v0-support-card>button { margin-block-start:auto; padding-block-start:var(--s4); }
+.site .v0-support-card>p+p { margin-block-end:var(--s5); }
+.site .v0-integrity-card>p { width:100%; margin-block-start:auto; }
+.site .v0-integrity-card ul { margin-block-end:var(--s5); }
+html[lang=ps] .site .v0-approved-story { --story-label:.9375rem; --story-small:1.0625rem; --story-lead:1.1875rem; }
+html[dir=rtl] .site .v0-approved-story :is(.v0-section-copy,.v0-center-copy,.v0-journey-heading) h2 { line-height:1.45; }
+.site .v0-closing-section { padding-block:var(--section); }
+.site .v0-closing-inner>p:not(.v0-section-kicker) { font-size:var(--text-body); line-height:var(--lh-body); }
+@media (max-width:680px) {
+ .site .v0-evidence-flow { gap:var(--s5) var(--s3); margin-block-start:var(--s6); }
+ .site .v0-clarity-row { display:grid; grid-template-columns:28px minmax(0,1fr); }
+ .site .v0-clarity-row .v0-status-pill { grid-column:2; justify-self:start; }
+ .site .v0-story-chapters a { padding-inline:var(--s3); }
+}
+
 @media (prefers-reduced-motion:reduce) {
  .site .v0-story-progress span,.site .v0-scene,.site .v0-folder,.site .v0-file-row,.site .v0-clarity-row,.site .v0-system-column,.site .v0-evidence-flow li,.site .v0-journey-path::after,.site .v0-evidence-packet { animation:none!important; transition:none!important; translate:none!important; transform:none!important; }
  .site .v0-evidence-journey { display:none; }
