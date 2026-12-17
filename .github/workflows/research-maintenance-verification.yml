@@ -1,0 +1,25 @@
+name: Research maintenance verification
+on:
+  push:
+    branches: [work/research-maintenance-safe-2026-12-16]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm audit --omit=dev
+      - run: node --test engine/tests/source-fetch.test.js tests/research-page.test.js tests/research-monitor.test.js
+      - run: npm test
+      - run: npm run test:evaluation
+      - run: npm run check:research
+      - run: npm run build
