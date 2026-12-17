@@ -55,6 +55,7 @@ try{
       const order=await page.locator('#analyze-form').evaluate(el=>({entryBeforeConsent:!!(el.querySelector('#source-entry').compareDocumentPosition(el.querySelector('.ai-consent'))&Node.DOCUMENT_POSITION_FOLLOWING),consentBeforeSubmit:!!(el.querySelector('.ai-consent').compareDocumentPosition(el.querySelector('#analysis-consent'))&Node.DOCUMENT_POSITION_FOLLOWING),shadow:getComputedStyle(el).boxShadow}));
       expect(order.entryBeforeConsent&&order.consentBeforeSubmit).toBe(true);
       expect(order.shadow).toBe('none');
+      expect(await page.locator('.ai-consent :is(input,select,button)').evaluateAll(controls=>controls.every(control=>control.form===null))).toBe(true);
       if(width<=900)expect(await page.locator('.v0-analysis-aside').evaluate(el=>el.getBoundingClientRect().top>=el.parentElement.querySelector('.v0-assessment-main').getBoundingClientRect().bottom-1)).toBe(true);
      }
     }else await expect(page.locator('.v0-card')).not.toContainText('87%');
