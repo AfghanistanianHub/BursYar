@@ -2,6 +2,7 @@ import {apiCredentials} from './api-credentials.js';
 import {journeyCopy} from './journey-copy.js';
 import {recoveryCopy} from './recovery-copy.js';
 import {getInferenceToken} from './auth.js';
+import {sourceTextMatch,sourceMatchCopy} from './source-match.js';
 // fa/ps strings are UNREVIEWED pending fluent human review (see docs/TRANSLATION-REVIEW.json).
 export const sourcePreviewCopy={
  en:{notFound:'This address now leads to a “page not found” page, so there is nothing to read. Open the scholarship’s website, find the current page and paste its address.',fetch:'Fetch scholarship page',loading:'Retrieving public page…',manual:'Manual text fallback',review:'Review the extracted source below. Web content and linked pages are unverified; course-specific conditions may remain unresolved.',approve:'I reviewed this source and approve sending this text for AI analysis.',error:'This page could not be retrieved safely. It may be blocked, too large, or unsupported. Use the manual text fallback.',auth:'Sign in with an approved account before fetching.',busy:'Retrieval limit reached. Wait a minute and try again.',status:'Retrieved',original:'Requested URL',digest:'Extracted text SHA-256',links:'Same-site links to review manually (not fetched)',changed:'Source changed. Review and approve it again.',translation:'Dari and Pashto translations await fluent human review.',steps:['Paste an official https URL','Fetch the page and review the extracted text','Approve the source to enable Prepare analysis']},
@@ -13,6 +14,7 @@ export function mountSourcePreview(form,url,textarea,submit,language,initial={})
  const fetchButton=document.createElement('button');fetchButton.type='button';fetchButton.id='fetch-source';fetchButton.textContent=t.fetch;
  const manual=document.createElement('button');manual.type='button';manual.id='manual-source';manual.textContent=r.paste;
  const status=document.createElement('p');status.setAttribute('role','status');status.id='source-status';
+ const mismatch=document.createElement('p');mismatch.id='source-mismatch';mismatch.className='source-mismatch';mismatch.setAttribute('role','alert');mismatch.hidden=true;mismatch.textContent=sourceMatchCopy[language]??sourceMatchCopy.en;
  const preview=document.createElement('div');preview.className='source-preview';preview.hidden=true;
  const options=document.createElement('details');options.id='source-options';options.hidden=true;
  const summary=document.createElement('summary');summary.textContent=r.other;
@@ -24,11 +26,13 @@ export function mountSourcePreview(form,url,textarea,submit,language,initial={})
  const warning=document.createElement('p');warning.textContent=t.translation;
  const steps=document.createElement('ol');steps.id='source-progression';steps.className='source-steps';
  const stepItems=(t.steps??sourcePreviewCopy.en.steps).map(text=>{const li=document.createElement('li');li.textContent=text;steps.append(li);return li;});
- url.parentElement.after(fetchButton,manual,status,steps,options,preview);form.querySelector('#analysis-consent').prepend(label,warning);
+ url.parentElement.after(fetchButton,manual,status,mismatch,steps,options,preview);form.querySelector('#analysis-consent').prepend(label,warning);
  let controller,revision=0,busy=false;
  form.sourceReceipt=initial.receipt??null;form.sourcePreview=initial.preview??null;form.manualMode=initial.manualMode===true;form.sourceFailure=initial.sourceFailure??null;approval.checked=initial.sourceApproved===true;
  const safeURL=()=>{try{const u=new URL(url.value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null;}catch{return null;}};
  const sync=()=>{const hasText=textarea.value.trim().length>0,failed=!!form.sourceFailure;
+  // Fetched text came from this address; only pasted or typed text can differ.
+  mismatch.hidden=!!form.sourceReceipt||sourceTextMatch(url.value,textarea.value)!=='mismatch';form.sourceMismatch=!mismatch.hidden;
   form.querySelector('#source-text').hidden=!hasText&&!form.manualMode;form.querySelector('#analysis-consent').hidden=!hasText;
   options.hidden=!failed&&!form.manualMode&&!hasText;const href=safeURL();open.hidden=!href;if(href)open.href=href;else open.removeAttribute('href');
   fetchButton.className=failed||hasText?'text-button':'primary-link';manual.className=failed&&!hasText?'primary-link':'text-button';
