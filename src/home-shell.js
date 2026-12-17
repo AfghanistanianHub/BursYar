@@ -214,7 +214,7 @@ function workbenchSection({copy, ed, welcome, trustCopy, analysisWorkspaceCopy, 
    <div id="local-workflow-mount"></div>
    <div id="eligibility-mount"></div>
    ${pathfinder}
-   <details class="workspace"><summary>${esc(copy.workbench.setup)}</summary><div id="profile-mount"></div><div id="academic-evidence-mount"></div><div id="documents-mount"></div></details>
+   <details class="workspace"><summary>${esc(copy.workbench.setup)}</summary><div id="profile-mount"></div><div id="academic-evidence-mount"></div><div id="documents-mount"></div><div id="academic-profile-mount"></div><div id="language-profile-mount"></div></details>
    ${library}
   </div>
  </div>

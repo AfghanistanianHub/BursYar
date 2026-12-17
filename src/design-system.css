@@ -617,7 +617,7 @@ html[lang=fa] .pf-outcome-head strong,html[lang=ps] .pf-outcome-head strong{font
 
 /* A route moves focus to its section so the next Tab continues from there. The
    section is not a control, so it is announced without a ring around the page. */
-.site :is(#assistant,#research-explorer-mount,#profile-mount,#documents-mount,#academic-evidence-mount,#local-workflow-mount,#eligibility-mount,#next-steps,#pathfinder)[tabindex="-1"]:focus-visible{outline:none}
+.site :is(#assistant,#research-explorer-mount,#profile-mount,#documents-mount,#academic-evidence-mount,#academic-profile-mount,#language-profile-mount,#local-workflow-mount,#eligibility-mount,#next-steps,#pathfinder)[tabindex="-1"]:focus-visible{outline:none}
 
 .site :is(#documents,#profile,#academic-evidence) button.primary-link{border-radius:var(--r-sm); font-weight:600}
 

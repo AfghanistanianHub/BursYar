@@ -65,11 +65,13 @@ const lazyMounts={
   mountLocalWorkflow(document.querySelector('#local-workflow-mount'),state.language);
  },
  async workspace(gen){
-  const [{mountProfile},{mountAcademicEvidence},{mountDocuments}]=await Promise.all([import('./profile-form.js'),import('./academic-evidence-form.js'),import('./documents.js')]);
+  const [{mountProfile},{mountAcademicEvidence},{mountDocuments},{mountAcademicProfile},{mountLanguageProfile}]=await Promise.all([import('./profile-form.js'),import('./academic-evidence-form.js'),import('./documents.js'),import('./academic-profile.js'),import('./language-profile.js')]);
   if(gen!==mountGeneration)return;
   mountProfile(document.querySelector('#profile-mount'),state.language);
   mountAcademicEvidence(document.querySelector('#academic-evidence-mount'),state.language);
   mountDocuments(document.querySelector('#documents-mount'),state.language);
+  mountAcademicProfile(document.querySelector('#academic-profile-mount'),state.language);
+  mountLanguageProfile(document.querySelector('#language-profile-mount'),state.language);
  },
  eligibility(){return mountEligibilityNow();},
  async dashboard(gen){
@@ -435,7 +437,7 @@ function revealHashTarget(){
  if(!target)return;
  // Shortcuts may land on a currently empty lazy-mount node. Populate it
  // before scrolling so a visually hidden placeholder never becomes a dead end.
- const lazyShortcut={ 'local-workflow-mount':'offline', 'research-explorer-mount':'research', 'workspace-overview':'overview', 'profile-mount':'workspace', 'documents-mount':'workspace', 'academic-evidence-mount':'workspace' }[mountId];
+ const lazyShortcut={ 'local-workflow-mount':'offline', 'research-explorer-mount':'research', 'workspace-overview':'overview', 'profile-mount':'workspace', 'documents-mount':'workspace', 'academic-evidence-mount':'workspace', 'academic-profile-mount':'workspace', 'language-profile-mount':'workspace' }[mountId];
  if(lazyShortcut){
   // Reveal a closed parent before mounting; otherwise its descendants cannot
   // intersect the viewport and the browser scrolls to an invisible anchor.

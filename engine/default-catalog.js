@@ -6,7 +6,7 @@ import {OXFORD_CLARENDON} from './source-inventory.js';
 const deferred='Applicants who hold a deferred graduate offer are not eligible to be considered for this scholarship.';
 const continuing='Current students who will continue to study for the same degree at Oxford in the next year are not eligible for this scholarship.';
 const sourceText=deferred+'\n'+continuing;
-export const defaultCatalog=[{id:'oxford-clarendon-exclusions',title:'Clarendon Fund scholarships (Oxford, graduate)',sourceUrl:OXFORD_CLARENDON,sourceText,sourceDigest:createHash('sha256').update(sourceText).digest('hex'),coverageComplete:false,review:{status:'approved',sourceVerification:'official_source_reviewed',reviewer:'engineering_source_check_not_admissions',reviewedAt:'2026-11-29',expiresAt:'2026-12-30T00:00:00Z'},rules:[
+export const defaultCatalog=[{id:'oxford-clarendon-exclusions',title:'Clarendon Fund scholarships (Oxford, graduate)',languagePolicyId:'oxford-graduate',sourceUrl:OXFORD_CLARENDON,sourceText,sourceDigest:createHash('sha256').update(sourceText).digest('hex'),coverageComplete:false,review:{status:'approved',sourceVerification:'official_source_reviewed',reviewer:'engineering_source_check_not_admissions',reviewedAt:'2026-11-29',expiresAt:'2026-12-30T00:00:00Z'},rules:[
  {id:'deferred',type:'boolean_exclusion',field:'deferredOffer',excludedValue:true,sourceExcerpt:deferred},
  {id:'continuing',type:'boolean_exclusion',field:'continuingSameDegree',excludedValue:true,sourceExcerpt:continuing}
 ]}];
@@ -22,6 +22,7 @@ const esopSourceText = [esopDeadline,esopExclusions,esopRank,esopProposal,esopRe
 export const ethEsop2027 = {
  id:'eth-zurich-esop-2027',
  title:'ETH Zurich Excellence Scholarship & Opportunity Programme (Autumn 2027)',
+ languagePolicyId:'eth-zurich-master',
  sourceUrl:'https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html',
  sourceText:esopSourceText,
  sourceDigest:createHash('sha256').update(esopSourceText).digest('hex'),
@@ -45,6 +46,7 @@ const reviewUntil = expiresAt => ({status:'approved',sourceVerification:'officia
 export const reviewedExpansion = [
  {
   id:ubcId,title:'UBC International Scholars Program (2027 undergraduate entry)',
+  languagePolicyId:'ubc-undergraduate',
   sourceUrl:'https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/',
   sourceText:ubcText,sourceDigest:createHash('sha256').update(ubcText).digest('hex'),coverageComplete:false,
   review:reviewUntil('2026-12-02T20:00:00Z'),
@@ -68,6 +70,7 @@ const oxfordAfghanWomenExcerpt = 'receive an offer of a place on an eligible mas
 defaultCatalog.push({
  id:'oxford-basij-rasikh-masters',
  title:'Oxford Afghan women’s master’s scholarship',
+ languagePolicyId:'oxford-graduate',
  sourceUrl:oxfordAfghanWomenSource,
  sourceText:oxfordAfghanWomenExcerpt,
  sourceDigest:createHash('sha256').update(oxfordAfghanWomenExcerpt).digest('hex'),

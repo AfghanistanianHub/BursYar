@@ -57,6 +57,8 @@ const toolLinks = {
  '#documents-mount': {route:'documents', target:'#documents-mount', mount:'workspace'},
  '#profile-mount': {route:'documents', target:'#profile-mount', mount:'workspace'},
  '#academic-evidence-mount': {route:'documents', target:'#academic-evidence-mount', mount:'workspace'},
+ '#academic-profile-mount': {route:'documents', target:'#academic-profile-mount', mount:'workspace'},
+ '#language-profile-mount': {route:'documents', target:'#language-profile-mount', mount:'workspace'},
  '#/prepare': {route:'documents', target:'#profile-mount', mount:'workspace'}
 };
 // Evidence a student can supply themselves, and the tool that records it. The
@@ -66,7 +68,7 @@ const evidenceTool = {
  academic_record:'#documents-mount', status_document:'#profile-mount'
 };
 const toolsByRoute = {
- documents:['#documents-mount','#profile-mount','#academic-evidence-mount'],
+ documents:['#documents-mount','#profile-mount','#academic-evidence-mount','#academic-profile-mount','#language-profile-mount'],
  assessments:['#assistant','#local-workflow-mount','#eligibility-mount','#next-steps']
 };
 export function mountStudentDashboard(root, {language, brand, languageLabel, skipLabel, getStatus, ensure = () => Promise.resolve(), getDisplayName = () => '', onLeave = () => {}}) {
