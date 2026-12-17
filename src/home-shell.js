@@ -204,7 +204,7 @@ function workbenchSection({copy, ed, welcome, trustCopy, analysisWorkspaceCopy, 
  <div class="bx-inner">
   <a class="bx-tools-back" href="#top">${esc(copy.toolsBack)}</a>
   <div class="bx-section-head">
-   <div><p class="bx-eyebrow">${esc(copy.workbench.eyebrow)}</p><h1 id="bx-workbench-title" tabindex="-1" data-default-title="${esc(copy.workbench.title)}" data-find="${esc(ed.scholarships)}" data-check="${esc(welcome.understand)}" data-prepare="${esc(ed.prepare)}">${esc(copy.workbench.title)}</h1></div>
+   <div><p class="bx-eyebrow">${esc(copy.workbench.eyebrow)}</p><h1 id="bx-workbench-title" tabindex="-1" data-default-title="${esc(copy.workbench.title)}" data-find="${esc(ed.scholarships)}" data-check="${esc(ed.check)}" data-prepare="${esc(ed.prepare)}">${esc(copy.workbench.title)}</h1></div>
    <p class="bx-lead">${esc(copy.workbench.lead)} ${esc(copy.workbench.toolsNote)}</p>
   </div>
   <div class="bx-workbench">

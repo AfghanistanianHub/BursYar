@@ -48,7 +48,9 @@ export function applyTaskRoute(hash=(typeof location==='undefined'?'':location.h
   promoted.set(workbench,{panel,anchor});
  }
  panel.open=true;
- if(scroll)heading.scrollIntoView({behavior:'instant',block:'start'});
+ // Scroll to the complete route introduction (back link, eyebrow and heading),
+ // not the heading alone, so the sticky header never clips its preceding context.
+ if(scroll)tools.scrollIntoView({behavior:'instant',block:'start'});
  if(focus)heading.focus({preventScroll:true});
  return route;
 }
