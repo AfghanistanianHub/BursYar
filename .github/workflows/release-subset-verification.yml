@@ -1,0 +1,43 @@
+name: Release subset verification
+on:
+  push:
+    branches: [work/release-ready-subset-2026-12-16]
+permissions:
+  contents: read
+jobs:
+  release-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm audit --omit=dev
+      - run: npm test
+      - run: npm run test:evaluation
+      - run: npm run release:check
+  real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run prepare:ocr
+      - run: npx playwright install chromium
+      - run: npm run build
+      - run: node verification/performance-regression.mjs
+      - run: npm run test:ocr
+      - run: npm run test:browser
+      - run: node verification/research-browser.mjs
