@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readResearchPage} from '../scripts/research-page.mjs';
+import {readResearchPage,fetchResearchPageForMonitor} from '../scripts/research-page.mjs';
+import {SourceFailure} from '../engine/source-fetch.js';
 const publicDNS=async()=>[{address:'93.184.216.34',family:4}];
 const body='<main><p>Applicants must submit transcripts by January 3, 2027.</p></main>';
 test('research follows a validated public redirect and retains the full deadline and final URL',async()=>{
@@ -30,4 +31,33 @@ test('research refuses non-HTTPS and redirect loops, oversized plain text and st
   const result=await readResearchPage('https://example.edu',{resolve:async()=>{await wait;return publicDNS();},transport:async()=>{calls++;return {body};},timeoutMs:20});
   assert.match(result.error,/timeout/);release();await new Promise(r=>setImmediate(r));assert.equal(calls,0);
  }finally{clearTimeout(keep);}
+});
+
+test('operator research refuses a soft-404 page even when HTTP answered 200',async()=>{
+ const missing='<main><h1>404: We can’t find what you’re looking for!</h1><p>We’re terribly sorry, but the page you are looking for cannot be found.</p></main>';
+ for(const transport of [
+  async url=>url.pathname==='/old'?{redirect:'/not-found/'}:{body:missing},
+  async()=>({body:missing})
+ ]){
+  const r=await readResearchPage('https://example.edu/old',{resolve:publicDNS,transport});
+  assert.match(r.error,/not_found/);
+ }
+});
+
+test('monitor retries bounded preview size and encoding errors with the same guarded operator transport',async()=>{
+ const digest='a'.repeat(64);
+ for(const code of ['response_too_large','content_too_large','unsupported_encoding']){
+  let calls=0;
+  const result=await fetchResearchPageForMonitor('https://example.edu',async()=>{throw new SourceFailure(code);},{resolve:publicDNS,transport:async()=>{calls++;return {body,rawDigest:digest};}});
+  assert.equal(result.rawDigest,digest);assert.equal(result.finalUrl,'https://example.edu/');assert.match(result.text,/transcripts/);assert.equal(calls,1);
+ }
+});
+test('monitor does not bypass blocked URLs, DNS policy, challenges or other preview failures',async()=>{
+ for(const code of ['blocked_address','blocked_url','challenge','timeout']){
+  let calls=0;
+  await assert.rejects(fetchResearchPageForMonitor('https://example.edu',async()=>{throw new SourceFailure(code);},{resolve:publicDNS,transport:async()=>{calls++;return {body};}}),error=>error.code===code);
+  assert.equal(calls,0);
+ }
+ const normal={text:'existing preview',finalUrl:'https://example.edu/'};
+ assert.equal(await fetchResearchPageForMonitor('https://example.edu',async()=>normal),normal);
 });

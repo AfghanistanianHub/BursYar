@@ -14,6 +14,7 @@ import {appendFileSync,existsSync,mkdirSync,readFileSync,writeFileSync} from 'no
 import {dirname,resolve} from 'node:path';
 import {researchScholarships} from '../src/research-catalog.js';
 import {createSourceFetcher} from '../engine/source-fetch.js';
+import {fetchResearchPageForMonitor} from './research-page.mjs';
 import {isIsoDay} from './research-recheck-lib.mjs';
 import {
   assertValidVerificationLedger,
@@ -96,8 +97,10 @@ function urlsForRow(row){
 
 const fetcher=createSourceFetcher({timeoutMs:12000});
 async function fetchPage(url,row){
-  const result=await fetcher.fetchSource(url,{uid:`research-monitor:${row.id}:${sha256(url).slice(0,8)}`});
-  return {text:result.text,finalUrl:result.receipt.sourceUrl,rawDigest:result.receipt.rawDigest};
+  return fetchResearchPageForMonitor(url,async value=>{
+    const result=await fetcher.fetchSource(value,{uid:`research-monitor:${row.id}:${sha256(value).slice(0,8)}`});
+    return {text:result.text,finalUrl:result.receipt.sourceUrl,rawDigest:result.receipt.rawDigest};
+  });
 }
 
 let output;

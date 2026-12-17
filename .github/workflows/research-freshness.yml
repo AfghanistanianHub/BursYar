@@ -13,10 +13,6 @@ on:
 permissions:
   contents: read
   issues: write
-# The report job reads shipped rows only and needs no dependency install. The
-# monitor job is separate so a registry failure cannot block the date-window
-# report; it runs in read-only mode and only uploads its review queue artifact.
-# Neither job commits, edits the catalog or advances a check date.
 concurrency:
   group: research-freshness
   cancel-in-progress: false
@@ -115,59 +111,3 @@ jobs:
           else
             echo 'Nothing to close'
           fi
-  monitor:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      # The monitor reuses engine/source-fetch.js, which imports parse5 and
-      # ipaddr.js from the locked dependency tree. It never edits or commits
-      # src/research-data.js or any other repository file.
-      - run: npm ci --ignore-scripts --no-audit --no-fund
-      # Restore the previous run's state and audit trail from the Actions cache.
-      # The unique key saves a new cache each run; restore-keys selects the most
-      # recent earlier cache so change detection has a real baseline.
-      - name: Restore research monitor state
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            artifacts/research-monitor/state.json
-            artifacts/research-monitor/audit.jsonl
-          key: research-monitor-state-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            research-monitor-state-
-      - name: Run the read-only research monitor
-        run: |
-          node scripts/research-monitor.mjs \
-            --now="$(date -u +%F)" \
-            --all-sources \
-            --max-attempts=2 \
-            --state=artifacts/research-monitor/state.json \
-            --queue=artifacts/research-monitor/human-review-queue.json \
-            --audit=artifacts/research-monitor/audit.jsonl
-      - name: Save research monitor state for the next run
-        if: always() && hashFiles('artifacts/research-monitor/state.json') != ''
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            artifacts/research-monitor/state.json
-            artifacts/research-monitor/audit.jsonl
-          key: research-monitor-state-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Upload the review queue, state and audit files
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: research-review-queue
-          path: |
-            artifacts/research-monitor/human-review-queue.json
-            artifacts/research-monitor/state.json
-            artifacts/research-monitor/audit.jsonl
-          retention-days: 14
-          if-no-files-found: warn
