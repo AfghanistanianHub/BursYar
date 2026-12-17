@@ -80,3 +80,34 @@ test('local dev and demo servers proxy /health to the API, so the wait check rea
   assert.match(source, /'\/api':\{target:.*?changeOrigin:false\},'\/health':\{target:/, file);
  }
 });
+
+test('a slow network probe is bounded by the overall deadline', async () => {
+ const started=performance.now();
+ const keep=setTimeout(()=>{},500);
+ try{
+  const result=await waitForServer({wakeMs:40,stepMs:10,fetchImpl:(_url,{signal})=>new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(signal.reason),{once:true}))});
+  assert.deepEqual(result,{awake:false,kind:'waking'});
+  assert.ok(performance.now()-started<350);
+ }finally{clearTimeout(keep);}
+});
+test('cancellation interrupts the default five-second pause promptly', async () => {
+ const controller=new AbortController();
+ let notify;
+ const entered=new Promise(resolve=>{notify=resolve;});
+ const pending=waitForServer({fetchImpl:async()=>html(503),signal:controller.signal,onWaiting:notify});
+ await entered;
+ const start=performance.now();controller.abort();
+ await assert.rejects(pending,{name:'AbortError'});
+ assert.ok(performance.now()-start<350);
+});
+test('a late healthy response cannot exceed the overall clock budget', async () => {
+ let elapsed=0;
+ const result=await waitForServer({wakeMs:50,stepMs:10,now:()=>elapsed,fetchImpl:async()=>{elapsed=51;return json(200,{ok:true});}});
+ assert.deepEqual(result,{awake:false,kind:'waking'});
+});
+test('an already cancelled request makes no health probe', async () => {
+ const c=new AbortController();c.abort();
+ let count=0;
+ await assert.rejects(waitForServer({signal:c.signal,fetchImpl:async()=>{count++;return json(200,{ok:true});}}),{name:'AbortError'});
+ assert.equal(count,0);
+});
