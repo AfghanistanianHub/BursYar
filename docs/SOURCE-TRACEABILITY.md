@@ -10,6 +10,12 @@ capture before any release or submission claim.
 Machine-readable seed: [data/scholarship-sources.json](../data/scholarship-sources.json)
 (`schemaVersion: 1`).
 
+Official-source verification records for the eleven shipped rows reviewed on
+2026-12-16 are in [data/research-verifications.json](../data/research-verifications.json),
+with exact excerpts, SHA-256 excerpt digests, checks and uncertainties. Catalog
+check dates were not changed by that queue review. The monitor and its
+validation rules are described in [RESEARCH-AUTOMATION.md](RESEARCH-AUTOMATION.md).
+
 Each record carries:
 
 | Field | Meaning |
