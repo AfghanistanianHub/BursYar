@@ -87,3 +87,9 @@ test('real Presidio guards the analysis route before quota and inference', {
   assert.deepEqual(result,{status:200,calls:1,reservations:1},language);
  }
 });
+
+test('missing privacy scanner must stop third-party analysis',async()=>{
+ const policy=async()=>({provider:'meta',model:'muse-spark-1.3',userAgeBand:'adult_18_plus',subjectAgeBand:'adult_18_plus',audience:'adult_only',locationDecision:'allowed',consentVerified:true,dataClass:'user_content'});
+ assert.deepEqual(await runGateway(policy,null,requestBody,true),{status:503,calls:0,reservations:0});
+ assert.deepEqual(await runGateway(policy,async()=>false,requestBody,true),{status:200,calls:1,reservations:1});
+});

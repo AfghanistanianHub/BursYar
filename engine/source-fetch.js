@@ -1,5 +1,6 @@
 import {lookup} from 'node:dns/promises';
 import {request} from 'node:https';
+import {gunzipSync,inflateSync,brotliDecompressSync} from 'node:zlib';
 import {createHash,createHmac,randomBytes,timingSafeEqual} from 'node:crypto';
 import ipaddr from 'ipaddr.js';
 import {parse} from 'parse5';
@@ -34,18 +35,43 @@ export function extractArticle(html,url,{maxLength=12000}={}){
  if(text.length<30)fail('empty_content');if(text.length>maxLength)fail('content_too_large');
  return {text,links,extraction:chosen?'semantic_article':'body_without_navigation'};
 }
-export function createSourceTransport(requestImpl=request){return (url,address,signal)=>new Promise((resolve,reject)=>{
- const req=requestImpl(url,{method:'GET',agent:false,autoSelectFamily:false,signal,lookup:(_host,_options,cb)=>cb(null,address.address,address.family),headers:{accept:'text/html, text/plain;q=0.8','accept-encoding':'identity','user-agent':'BursYar-SourcePreview/1.0'}},res=>{
+export function createSourceTransport(requestImpl=request,{maxBytes=512*1024,userAgent='BursYar-SourcePreview/1.0',allowCompression=false}={}){return (url,address,signal)=>new Promise((resolve,reject)=>{
+ const req=requestImpl(url,{method:'GET',agent:false,autoSelectFamily:false,signal,lookup:(_host,_options,cb)=>cb(null,address.address,address.family),headers:{accept:'text/html, text/plain;q=0.8','accept-encoding':allowCompression?'gzip, deflate, br':'identity','user-agent':userAgent}},res=>{
   if(!publicAddress(res.socket.remoteAddress)||ipaddr.process(res.socket.remoteAddress).toString()!==ipaddr.process(address.address).toString()){res.destroy();return reject(new SourceFailure('connection_denied'));}
-  if([301,302,303,307,308].includes(res.statusCode)){res.destroy();return resolve({redirect:res.headers.location});}
+  if([301,302,303,307,308].includes(res.statusCode)){res.destroy();return typeof res.headers.location==='string'&&res.headers.location?resolve({redirect:res.headers.location}):reject(new SourceFailure('redirect_limit'));}
   if(res.headers['cf-mitigated']==='challenge'||res.statusCode!==200){res.destroy();return reject(new SourceFailure(res.headers['cf-mitigated']==='challenge'?'challenge':'inaccessible'));}
-  if(res.headers['content-encoding']&&res.headers['content-encoding']!=='identity'){res.destroy();return reject(new SourceFailure('unsupported_encoding'));}
+  const encoding=String(res.headers['content-encoding']??'identity').toLowerCase().trim();
+  if(encoding!=='identity'&&(!allowCompression||!['gzip','deflate','br'].includes(encoding))){res.destroy();return reject(new SourceFailure('unsupported_encoding'));}
   const type=res.headers['content-type']??'';if(!/^(text\/html|text\/plain)(?:;|$)/i.test(type)||(/charset=/i.test(type)&&!/charset=["']?utf-8\b/i.test(type))){res.destroy();return reject(new SourceFailure('unsupported_content'));}
-  let size=0;const chunks=[];res.on('data',chunk=>{size+=chunk.length;if(size>512*1024)res.destroy(new SourceFailure('response_too_large'));else chunks.push(chunk);});
-  res.on('error',reject);res.on('end',()=>{try{const bytes=Buffer.concat(chunks);resolve({rawDigest:createHash('sha256').update(bytes).digest('hex'),body:new TextDecoder('utf-8',{fatal:true}).decode(bytes),plain:/^text\/plain/i.test(type)});}catch{reject(new SourceFailure('unsupported_encoding'));}});
+  let size=0;const chunks=[];res.on('data',chunk=>{size+=chunk.length;if(size>maxBytes)res.destroy(new SourceFailure('response_too_large'));else chunks.push(chunk);});
+  res.on('error',reject);res.on('end',()=>{try{
+   const wire=Buffer.concat(chunks);
+   const decompress={gzip:gunzipSync,deflate:inflateSync,br:brotliDecompressSync}[encoding];
+   const bytes=encoding==='identity'?wire:decompress(wire,{maxOutputLength:maxBytes});
+   resolve({rawDigest:createHash('sha256').update(wire).digest('hex'),body:new TextDecoder('utf-8',{fatal:true}).decode(bytes),plain:/^text\/plain/i.test(type)});
+  }catch(error){reject(new SourceFailure(error?.code==='ERR_BUFFER_TOO_LARGE'?'response_too_large':'unsupported_encoding'));}});
  });req.on('error',reject);req.end();
 });}
 const retrieve=createSourceTransport();
+// Shared network boundary for previews and operator-driven research. Validate
+// every hop, pin each connection and preserve the final URL and redirect history.
+export async function retrievePublicPage(value,{resolve=lookup,transport=retrieve,signal}={}){
+ const original=sourceURL(value).href;let url=sourceURL(value);const visited=[];
+ for(let hops=0;hops<=3;hops++){
+  if(signal?.aborted)fail('timeout');visited.push(url.href);
+  const address=await resolvePublic(url.hostname,resolve);if(signal?.aborted)fail('timeout');
+  const response=await transport(url,address,signal);
+  if(signal?.aborted)fail('timeout');
+  if(response.redirect!==undefined){
+   if(hops===3||!response.redirect)fail('redirect_limit');
+   url=sourceURL(new URL(response.redirect,url).href);
+   if(visited.includes(url.href))fail('redirect_loop');
+   continue;
+  }
+  return {response,original,url,redirects:visited.slice(0,-1)};
+ }
+ fail('redirect_limit');
+}
 export function createSourceFetcher({resolve=lookup,transport=retrieve,now=()=>Date.now(),timeoutMs=12000,extractFallback=createTrafilaturaExtractor()}={}){
  const key=randomBytes(32),rate=new Map(),importRate=new Map();let active=0;
  const sign=r=>createHmac('sha256',key).update(JSON.stringify(r)).digest('hex');
@@ -62,12 +88,7 @@ export function createSourceFetcher({resolve=lookup,transport=retrieve,now=()=>D
   const timeout=AbortSignal.timeout(timeoutMs),cancel=signal?AbortSignal.any([signal,timeout]):timeout;
   const abort=new Promise((_,reject)=>{if(cancel.aborted)reject(new SourceFailure('timeout'));else cancel.addEventListener('abort',()=>reject(new SourceFailure('timeout')),{once:true});});
   try{return await Promise.race([(async()=>{try{
-   const original=sourceURL(value).href;let url=sourceURL(value);const visited=[];
-   for(let hops=0;hops<=3;hops++){
-    if(cancel.aborted)fail('timeout');visited.push(url.href);
-    const address=await resolvePublic(url.hostname,resolve);if(cancel.aborted)fail('timeout');
-    const response=await transport(url,address,cancel);
-    if(response.redirect!==undefined){if(hops===3||!response.redirect)fail('redirect_limit');url=sourceURL(new URL(response.redirect,url).href);if(visited.includes(url.href))fail('redirect_loop');continue;}
+   const {original,url,response,redirects}=await retrievePublicPage(value,{resolve,transport,signal:cancel});
     const extracted=response.plain?{text:response.body.trim(),links:[],extraction:'plain_text'}:extractArticle(response.body,url.href);
     if(extractFallback && extracted.extraction==='body_without_navigation'){
      const text=await extractFallback(response.body,cancel);
@@ -80,9 +101,8 @@ export function createSourceFetcher({resolve=lookup,transport=retrieve,now=()=>D
      }
     }
     if(extracted.text.length<30)fail('empty_content');if(extracted.text.length>12000)fail('content_too_large');
-    const record={kind:'server_fetched',owner:owner(uid),rawDigest:response.rawDigest??createHash('sha256').update(response.body).digest('hex'),requestedUrl:original,sourceUrl:url.href,retrievedAt:new Date(now()).toISOString(),digest:createHash('sha256').update(extracted.text).digest('hex'),extraction:extracted.extraction,redirects:visited.slice(0,-1),trust:'public_web_unverified'};
+    const record={kind:'server_fetched',owner:owner(uid),rawDigest:response.rawDigest??createHash('sha256').update(response.body).digest('hex'),requestedUrl:original,sourceUrl:url.href,retrievedAt:new Date(now()).toISOString(),digest:createHash('sha256').update(extracted.text).digest('hex'),extraction:extracted.extraction,redirects,trust:'public_web_unverified'};
     return {...extracted,receipt:{...record,signature:sign(record)}};
-   }
   }finally{active--;}})(),abort]);}catch(error){if(error instanceof SourceFailure)throw error;throw new SourceFailure('inaccessible');}
  }
  function importSource(input,{uid}={}){
