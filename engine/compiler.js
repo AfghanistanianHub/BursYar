@@ -43,7 +43,8 @@ export function compileRequirements(evidence,input){
  const listOf=new Map();
  let heading=null;
  for(const item of inventory.items){
-  const lineStart=item.start===0||input.text[item.start-1]==='\n';
+  // Excerpts are trimmed, so an indented item starts after spaces, not "\n".
+  const lineStart=/^[ \t]*$/.test(input.text.slice(input.text.lastIndexOf('\n',item.start-1)+1,item.start));
   // "…one of the following:" lists alternatives, not separate conditions:
   // the heading itself is the condition, so its items are not promoted.
   // Only a heading that states an obligation or exclusion has conditions as

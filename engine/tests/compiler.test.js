@@ -134,3 +134,13 @@ test('items under a heading that lists benefits are not requirements',async()=>{
  assert.deepEqual(rules.map(r=>r.sourceExcerpt),['Applicants must hold a bachelor degree.']);
  assert.equal(assessScholarship(rules,{degree:fact('bachelor')}).summary,'met');
 });
+
+test('indented list items under an obligation heading are still conditions',async()=>{
+ const {createHash}=await import('node:crypto');
+ const text='To be eligible you must:\n  Applicants must hold a bachelor degree.\n  Be resident in Kabul province.';
+ const input={text,sourceUrl:'https://example.org/eligibility'};
+ const evidence={criteria:[{id:'criterion-1',required:true,excerpt:'Applicants must hold a bachelor degree.'}],sourceDigest:createHash('sha256').update(text).digest('hex'),sourceUrl:'https://example.org/eligibility'};
+ const rules=compileRequirements(evidence,input).rules;
+ assert.ok(rules.some(r=>r.sourceExcerpt==='Be resident in Kabul province.'));
+ assert.equal(assessScholarship(rules,{degree:fact('bachelor')}).summary,'unknown');
+});
