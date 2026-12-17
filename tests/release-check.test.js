@@ -89,7 +89,7 @@ test('release-control documents name one resolvable candidate commit',()=>{
 test('render.yaml keeps the per-user daily reading limit within the global daily limit', () => {
   const yaml = readFileSync(new URL('../render.yaml', import.meta.url), 'utf8');
   const value = key => Number(yaml.match(new RegExp(`key: ${key}\\n\\s+value: "(\\d+)"`))?.[1]);
-  assert.equal(value('BURSYAR_USER_DAY'), 20);
+  assert.equal(value('BURSYAR_USER_DAY'), 5);
   assert.ok(value('BURSYAR_USER_DAY') <= value('BURSYAR_GLOBAL_DAY'));
-  assert.equal(value('BURSYAR_LIFETIME_UNITS'), 200000);
+  assert.equal(value('BURSYAR_LIFETIME_UNITS'), 5000000);
 });
