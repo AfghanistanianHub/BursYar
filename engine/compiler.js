@@ -15,6 +15,8 @@ function parse(excerpt){
  if(m){const overall=score(m[1]),section=score(m[2]);if(Number.isInteger(overall)&&overall<=120&&Number.isInteger(section)&&section<=30)return {type:'toefl_ibt',test:'TOEFL iBT',overallMin:overall,eachSectionMin:section};}
  return null;
 }
+// A line that only introduces the list below it ends with a colon.
+export const listHeading=excerpt=>/:\s*$/u.test(excerpt);
 export function compileRequirements(evidence,input){
  if(!evidence || !Array.isArray(evidence.criteria) || evidence.sourceDigest!==digest(input.text))throw Error('Source digest mismatch');
  const url=new URL(input.sourceUrl);
@@ -35,8 +37,14 @@ export function compileRequirements(evidence,input){
  });
  // Compact model display must not erase unselected critical source conditions.
  for(const item of inventory.items){
-  if(rules.some(r=>r.sourceExcerpt===item.excerpt))continue;
+  // A sentence already inside a selected excerpt is shown with that excerpt:
+  // the inventory splits a multi-sentence line, so an exact match alone kept
+  // the same condition twice (Chevening, 17 Dec: three extra boxes).
+  if(rules.some(r=>r.sourceExcerpt.includes(item.excerpt)))continue;
   const policy=oxfordExclusion(item.excerpt,url.href);
+  // A list heading ("…you must:") states no condition of its own; its items
+  // follow on their own lines. As a box it could only say "cannot determine".
+  if(!policy&&listHeading(item.excerpt))continue;
   if(!policy&&!item.tags.some(t=>['mandatory','exclusion','deadline','preference'].includes(t)))continue;
   rules.push({...(policy??{type:'unsupported'}),id:item.id,ambiguous:!policy,sourceUrl:url.href,sourceExcerpt:item.excerpt,compilerStatus:policy?'supported':'requires_review',category:policy?'exclusion':item.tags[0],provenance:{sourceDigest:evidence.sourceDigest,sourceItemId:item.id,sourceStatus:'user_supplied_unverified',interpretationStatus:policy?'curated_policy_mapping':'unreviewed'},retainedBeyondModelSelection:true});
  }

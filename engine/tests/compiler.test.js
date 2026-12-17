@@ -71,3 +71,12 @@ test('an unselected application window remains visible and limits the assessment
   assert.equal(rule.ambiguous,true);
   assert.equal(assessScholarship(output.compilation.rules,{degree:fact('master')}).summary,'unknown');
 });
+
+test('a retained source sentence already inside a selected excerpt, or a list heading, is not a separate condition',async()=>{
+ const {createHash}=await import('node:crypto');
+ const text='To be eligible you must:\nHold a degree. You must have finished it two years ago.\nYou must not hold British citizenship.';
+ const input={text,sourceUrl:'https://example.org/eligibility'};
+ const evidence={criteria:[{id:'criterion-1',required:true,excerpt:'Hold a degree. You must have finished it two years ago.'}],sourceDigest:createHash('sha256').update(text).digest('hex'),sourceUrl:'https://example.org/eligibility'};
+ const shown=compileRequirements(evidence,input).rules.map(r=>r.sourceExcerpt);
+ assert.deepEqual(shown,['Hold a degree. You must have finished it two years ago.','You must not hold British citizenship.']);
+});
