@@ -158,3 +158,13 @@ test('a list of conditions ends at closing commentary or a blank line',async()=>
   assert.equal(assessScholarship(rules,{degree:fact('bachelor')}).summary,'met');
  }
 });
+
+test('a blank line before a heading does not end the list that heading opens',async()=>{
+ const {createHash}=await import('node:crypto');
+ const text='Applicants must hold a bachelor degree.\n\nTo be eligible you must also:\nBe resident in Kabul province.';
+ const input={text,sourceUrl:'https://example.org/eligibility'};
+ const evidence={criteria:[{id:'criterion-1',required:true,excerpt:'Applicants must hold a bachelor degree.'}],sourceDigest:createHash('sha256').update(text).digest('hex'),sourceUrl:'https://example.org/eligibility'};
+ const rules=compileRequirements(evidence,input).rules;
+ assert.ok(rules.some(r=>r.sourceExcerpt==='Be resident in Kabul province.'));
+ assert.equal(assessScholarship(rules,{degree:fact('bachelor')}).summary,'unknown');
+});

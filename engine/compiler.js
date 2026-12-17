@@ -48,7 +48,7 @@ export function compileRequirements(evidence,input){
   // the heading itself is the condition, so its items are not promoted.
   // Only a heading that states an obligation or exclusion has conditions as
   // items: "The scholarship covers:" lists benefits, not requirements.
-  if(listHeading(item.excerpt)){heading=item.tags.some(t=>t==='mandatory'||t==='exclusion')&&!/\b(?:one|any|either)\b[^:]*\b(?:of|following)\b|\bat least one\b/i.test(item.excerpt)?item:null;continue;}
+  if(listHeading(item.excerpt)){heading=item.tags.some(t=>t==='mandatory'||t==='exclusion')&&!/\b(?:one|any|either)\b[^:]*\b(?:of|following)\b|\bat least one\b/i.test(item.excerpt)?item:null;previousEnd=item.end;continue;}
   // The list ends at a blank line or at closing commentary ("Please note …");
   // prose after it is not an item.
   if(heading&&lineStart&&(/^(?:please )?note\b/i.test(item.excerpt)||/\n[ \t]*\n/.test(input.text.slice(previousEnd,item.start))))heading=null;
