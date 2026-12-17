@@ -44,7 +44,9 @@ export function compileRequirements(evidence,input){
  let heading=null;
  for(const item of inventory.items){
   const lineStart=item.start===0||input.text[item.start-1]==='\n';
-  if(listHeading(item.excerpt)){heading=item;continue;}
+  // "…one of the following:" lists alternatives, not separate conditions:
+  // the heading itself is the condition, so its items are not promoted.
+  if(listHeading(item.excerpt)){heading=/\b(?:one|any|either)\b[^:]*\b(?:of|following)\b|\bat least one\b/i.test(item.excerpt)?null:item;continue;}
   if(heading&&lineStart&&!/^(?:please )?note\b/i.test(item.excerpt))listOf.set(item.id,heading.tags.includes('exclusion')?'exclusion':'mandatory');
  }
  const retained=item=>listOf.has(item.id)||item.tags.some(t=>['mandatory','exclusion','deadline','preference'].includes(t));

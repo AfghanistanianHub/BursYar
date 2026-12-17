@@ -114,3 +114,13 @@ test('a list heading with nothing shown after it stays as a condition',async()=>
  assert.ok(rules.some(r=>r.sourceExcerpt==='Applicants must also meet the following:'));
  assert.equal(assessScholarship(rules,{degree:fact('master')}).summary,'unknown');
 });
+
+test('a heading that lists alternatives stays one condition; its items are not each required',async()=>{
+ const {createHash}=await import('node:crypto');
+ const text='Applicants must hold a bachelor degree.\nApplicants must have completed one of the following English tests:\nIELTS Academic\nTOEFL iBT';
+ const input={text,sourceUrl:'https://example.org/eligibility'};
+ const evidence={criteria:[{id:'criterion-1',required:true,excerpt:'Applicants must hold a bachelor degree.'}],sourceDigest:createHash('sha256').update(text).digest('hex'),sourceUrl:'https://example.org/eligibility'};
+ const rules=compileRequirements(evidence,input).rules;
+ assert.deepEqual(rules.map(r=>r.sourceExcerpt),['Applicants must hold a bachelor degree.','Applicants must have completed one of the following English tests:']);
+ assert.equal(assessScholarship(rules,{degree:fact('bachelor')}).summary,'unknown');
+});
