@@ -34,9 +34,6 @@ services:
         value: afghanistanian-scholarships
       - key: FIREBASE_WEB_API_KEY
         sync: false
-      # Optional: Groq provider key, only with a reviewed "groq" provider entry.
-      - key: GROQ_API_KEY
-        sync: false
       # Amazon Bedrock API key (Bearer), only with a reviewed "bedrock" entry in
       # BURSYAR_BEDROCK_JSON. Set in the Render dashboard; never in this file.
       - key: BEDROCK_API_KEY
@@ -65,11 +62,9 @@ services:
         value: "100"
       - key: BURSYAR_LIFETIME_UNITS
         value: "5000000"
-      # Optional model provider. Without these the service starts in
-      # deterministic-only mode and reports Meta as disabled.
+      # Provider configuration (no credentials). Amazon Bedrock is the only AI
+      # provider; Groq and Meta are retired and have no key here.
       - key: BURSYAR_PROVIDER_JSON
         sync: false
       - key: BURSYAR_POLICY_RECORDS_JSON
-        sync: false
-      - key: META_API_KEY
         sync: false
