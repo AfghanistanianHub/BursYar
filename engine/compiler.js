@@ -39,9 +39,8 @@ export function compileRequirements(evidence,input){
  // Lines under a list heading ("…you must:", "…not eligible if you:") are
  // conditions even when they do not repeat "must" ("Be a citizen of …").
  // The first sentence of each such line is kept, with the heading's sense;
- // a closing "Please note …" line is commentary, not an item.
  const listOf=new Map();
- let heading=null;
+ let heading=null,previousEnd=0;
  for(const item of inventory.items){
   // Excerpts are trimmed, so an indented item starts after spaces, not "\n".
   const lineStart=/^[ \t]*$/.test(input.text.slice(input.text.lastIndexOf('\n',item.start-1)+1,item.start));
@@ -50,7 +49,11 @@ export function compileRequirements(evidence,input){
   // Only a heading that states an obligation or exclusion has conditions as
   // items: "The scholarship covers:" lists benefits, not requirements.
   if(listHeading(item.excerpt)){heading=item.tags.some(t=>t==='mandatory'||t==='exclusion')&&!/\b(?:one|any|either)\b[^:]*\b(?:of|following)\b|\bat least one\b/i.test(item.excerpt)?item:null;continue;}
-  if(heading&&lineStart&&!/^(?:please )?note\b/i.test(item.excerpt))listOf.set(item.id,heading.tags.includes('exclusion')?'exclusion':'mandatory');
+  // The list ends at a blank line or at closing commentary ("Please note …");
+  // prose after it is not an item.
+  if(heading&&lineStart&&(/^(?:please )?note\b/i.test(item.excerpt)||/\n[ \t]*\n/.test(input.text.slice(previousEnd,item.start))))heading=null;
+  if(heading&&lineStart)listOf.set(item.id,heading.tags.includes('exclusion')?'exclusion':'mandatory');
+  previousEnd=item.end;
  }
  const retained=item=>listOf.has(item.id)||item.tags.some(t=>['mandatory','exclusion','deadline','preference'].includes(t));
  const shown=item=>!!item&&(retained(item)||rules.some(r=>r.sourceExcerpt.includes(item.excerpt))||!!oxfordExclusion(item.excerpt,url.href));

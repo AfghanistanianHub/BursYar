@@ -144,3 +144,17 @@ test('indented list items under an obligation heading are still conditions',asyn
  assert.ok(rules.some(r=>r.sourceExcerpt==='Be resident in Kabul province.'));
  assert.equal(assessScholarship(rules,{degree:fact('bachelor')}).summary,'unknown');
 });
+
+test('a list of conditions ends at closing commentary or a blank line',async()=>{
+ const {createHash}=await import('node:crypto');
+ for(const text of [
+  'To be eligible you must:\nApplicants must hold a bachelor degree.\nPlease note that decisions are final.\nVisit our website for updates.',
+  'To be eligible you must:\nApplicants must hold a bachelor degree.\n\nVisit our website for updates.'
+ ]){
+  const input={text,sourceUrl:'https://example.org/eligibility'};
+  const evidence={criteria:[{id:'criterion-1',required:true,excerpt:'Applicants must hold a bachelor degree.'}],sourceDigest:createHash('sha256').update(text).digest('hex'),sourceUrl:'https://example.org/eligibility'};
+  const rules=compileRequirements(evidence,input).rules;
+  assert.deepEqual(rules.map(r=>r.sourceExcerpt),['Applicants must hold a bachelor degree.']);
+  assert.equal(assessScholarship(rules,{degree:fact('bachelor')}).summary,'met');
+ }
+});
