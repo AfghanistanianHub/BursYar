@@ -150,3 +150,15 @@ test('a network failure before any answer says it broke while waiting for the pr
  const adapter=createProvider({provider:'bedrock',enabled:true,key:'TEST',model,region:'us-east-1',timeoutMs:200,fetchImpl:async()=>{throw Object.assign(new TypeError('fetch failed'),{cause:{code:'ECONNRESET'}});}});
  await assert.rejects(adapter.infer([{role:'user',content:'test'}]),error=>error.code==='provider_invalid'&&error.diagnostics.phase==='awaiting_response_headers'&&error.diagnostics.transportCode==='ECONNRESET'&&!('answerShape' in error.diagnostics));
 });
+
+test('a draft object inside unfinished reasoning is never taken as the answer',async()=>{
+ const draft='<reasoning>I might return {"criteria":[],"deadline":null,"funding":[]} but need to inspect';
+ assert.equal(extractBedrockAnswer(draft).startsWith('<reasoning>'),true);
+ const adapter=createProvider({provider:'bedrock',enabled:true,key:'TEST',model,region:'us-east-1',timeoutMs:200,fetchImpl:async()=>ok(draft)});
+ await assert.rejects(adapter.infer([{role:'user',content:'test'}]),error=>error.code==='provider_invalid'&&error.diagnostics.answerShape==='reasoning_unclosed');
+});
+
+test('a cut-off answer keeps its finish reason in the log',async()=>{
+ const adapter=createProvider({provider:'bedrock',enabled:true,key:'TEST',model,region:'us-east-1',timeoutMs:200,fetchImpl:async()=>Response.json({choices:[{finish_reason:'length',message:{content:'{"criteria":['}}],usage:{completion_tokens:4000}})});
+ await assert.rejects(adapter.infer([{role:'user',content:'test'}]),error=>error.code==='provider_schema'&&error.diagnostics.finishReason==='length'&&error.diagnostics.completionTokens===4000&&error.diagnostics.phase==='validating_response');
+});

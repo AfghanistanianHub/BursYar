@@ -1,6 +1,6 @@
 import {createExperientialClient,EXPERIENTIAL_MODEL} from './experiential-client.js';
 import {createMetaInference,MetaFailure} from './meta.js';
-import {metaTimeout,safeTransportCode,safeFinishReason,safeTokenCount} from './provider-config.js';
+import {metaTimeout,safeTransportCode,safeFinishReason,safeTokenCount,safeProviderDiagnostics} from './provider-config.js';
 import {EVIDENCE_RESPONSE_FORMAT} from './evidence-contract.js';
 // Groq's OpenAI-compatible endpoint. Production open-weight models only; preview
 // models can be withdrawn at short notice. Groq retains no inference content by
@@ -24,6 +24,8 @@ export const bedrockEndpoint=region=>`https://bedrock-runtime.${region}.amazonaw
 export function extractBedrockAnswer(raw){
  if(typeof raw!=='string')return raw;
  const text=raw.replace(/<reasoning>[\s\S]*?<\/reasoning>/g,'').trim();
+ // Unfinished reasoning can hold a draft object; it is never taken as the answer.
+ if(text.includes('<reasoning>'))return text;
  try{JSON.parse(text);return text;}catch{/* try the outermost object below */}
  const start=text.indexOf('{'),end=text.lastIndexOf('}');
  if(start<0||end<=start)return text;
@@ -135,10 +137,12 @@ export function createProvider({provider,enabled=false,key,model,endpoint,region
     const candidate=json.candidates?.[0];if(json.promptFeedback?.blockReason||json.candidates?.length!==1||candidate.finishReason!=='STOP'||candidate.content?.parts?.length!==1||candidate.content.parts[0].thought===true)throw new MetaFailure('provider_schema');raw=candidate.content.parts[0].text;
    }else{const choice=json.choices?.[0];if(json.choices?.length!==1||choice.finish_reason!=='stop'||choice.message?.refusal)throw new MetaFailure('provider_schema');answer=choice.message?.content;raw=provider==='bedrock'?extractBedrockAnswer(answer):choice.message?.content;}
    if(typeof raw!=='string'||!raw.trim()||raw.length>48000)throw new MetaFailure('provider_schema');JSON.parse(raw);return raw;
-  }catch(e){if(e instanceof MetaFailure)throw e;
+  }catch(e){
    // Say where it broke (phase), any network code, and the answer's shape and
    // size, never its text, so the next failure names its own cause.
-   throw new MetaFailure('provider_invalid',502,null,{requestId,phase,transportCode:safeTransportCode(e),finishReason:safeFinishReason(finishReason),responseBytes:size,promptTokens:safeTokenCount(usage?.prompt_tokens),completionTokens:safeTokenCount(usage?.completion_tokens),...(answer!==undefined?{answerShape:answerShape(answer),answerChars:typeof answer==='string'?answer.length:null}:{})});}
+   const details={requestId,phase,transportCode:safeTransportCode(e),finishReason:safeFinishReason(finishReason),responseBytes:size,promptTokens:safeTokenCount(usage?.prompt_tokens),completionTokens:safeTokenCount(usage?.completion_tokens),...(answer!==undefined?{answerShape:answerShape(answer),answerChars:typeof answer==='string'?answer.length:null}:{})};
+   if(e instanceof MetaFailure){if(!e.diagnostics&&['provider_schema','provider_response_size','provider_timeout'].includes(e.code))e.diagnostics=Object.freeze(safeProviderDiagnostics(details));throw e;}
+   throw new MetaFailure('provider_invalid',502,null,details);}
   finally{clearTimeout(timer);if(reader){reader.cancel().catch(()=>{});reader.releaseLock();}}
  };
  return Object.freeze({provider,model,available:true,infer,reservationUnits});
