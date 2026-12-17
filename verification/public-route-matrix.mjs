@@ -82,10 +82,14 @@ try{
      expect(story.chapterSize).toBeGreaterThanOrEqual(language==='ps'?15:13);
      await page.emulateMedia({reducedMotion:'reduce'});
      if(width===390||width===1440){
+      await page.locator('[data-story-target=evidence]').click();
+      await expect.poll(()=>page.locator('#evidence').evaluate(el=>Math.round(el.getBoundingClientRect().top-document.querySelector('.v0-story-thread').getBoundingClientRect().bottom)),{message:`home/${language}/${width} evidence anchor alignment`}).toBeLessThanOrEqual(55);
+      expect(await page.locator('#evidence h2').evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('.v0-story-thread').getBoundingClientRect().bottom)).toBe(true);
       for(const chapter of ['#evidence','#evidence-support']){
        await page.locator(chapter).screenshot({path:`${output}/home-${language}-${width}-${chapter.slice(1)}.png`});
       }
-      await page.evaluate(()=>window.scrollTo(0,0));
+      await page.goto(`${origin}/?view=home`);
+      await expect(page.locator('#bx-hero-title')).toBeVisible();
      }
     }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),`${name}/${language}/${width} reflow`).toBeLessThanOrEqual(1);

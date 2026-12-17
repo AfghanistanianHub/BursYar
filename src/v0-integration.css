@@ -424,7 +424,8 @@ html[dir=rtl] .site .v0-system-flow { direction:rtl; }
 }
 .site :is(.v0-scene,.v0-support-section,.v0-integrity-section) {
  padding-block:var(--story-section);
- scroll-margin-block-start:calc(var(--site-header-h) + 76px);
+ /* The root already reserves the main header; add only the story thread. */
+ scroll-margin-block-start:48px;
 }
 .site .v0-story-chapters a { font-size:var(--story-label); }
 .site .v0-story-thread-inner>span:first-child { font-family:var(--font-ui); font-size:var(--story-label); letter-spacing:0; }
@@ -461,6 +462,9 @@ html[lang=ps] .site .v0-approved-story { --story-label:.9375rem; --story-small:1
 html[dir=rtl] .site .v0-approved-story :is(.v0-section-copy,.v0-center-copy,.v0-journey-heading) h2 { line-height:1.45; }
 .site .v0-closing-section { padding-block:var(--section); }
 .site .v0-closing-inner>p:not(.v0-section-kicker) { font-size:var(--text-body); line-height:var(--lh-body); }
+@media (max-width:900px) {
+ .site :is(.v0-scene,.v0-support-section,.v0-integrity-section) { scroll-margin-block-start:36px; }
+}
 @media (max-width:680px) {
  .site .v0-evidence-flow { gap:var(--s5) var(--s3); margin-block-start:var(--s6); }
  .site .v0-clarity-row { display:grid; grid-template-columns:28px minmax(0,1fr); }
