@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createProvider,BEDROCK_MODELS,BEDROCK_REGIONS,bedrockEndpoint,BEDROCK_SCHEMA_MESSAGE} from './providers.js';
+import {createProvider,BEDROCK_MODELS,BEDROCK_REGIONS,bedrockEndpoint,BEDROCK_SCHEMA_MESSAGE,extractBedrockAnswer,answerShape} from './providers.js';
 import {EVIDENCE_RESPONSE_FORMAT} from './evidence-contract.js';
 import {evidencePrompt,normalizeEvidence} from './evidence.js';
 import {decideProviderRoute} from './provider-policy.js';
@@ -119,4 +119,34 @@ test('A Bedrock answer shaped by the schema message passes evidence validation e
  const out=normalizeEvidence(await adapter.infer(evidencePrompt(input)),input);
  assert.equal(out.criteria.length,1);
  assert.equal(out.deadline,'Applications close at 12:00 (midday) UK time on 7 October 2026.');
+});
+
+test('Bedrock answers wrapped in a code fence or extra words are reduced to the JSON object, never repaired',()=>{
+ assert.equal(extractBedrockAnswer('```json\n{"criteria":[]}\n```'),'{"criteria":[]}');
+ assert.equal(extractBedrockAnswer('Here is the JSON: {"criteria":[]} Done.'),'{"criteria":[]}');
+ assert.equal(extractBedrockAnswer('<reasoning>a</reasoning>{"criteria":[]}'),'{"criteria":[]}');
+ assert.equal(extractBedrockAnswer('{"ok":{"value":true}'),'{"ok":{"value":true}','unbalanced JSON is left as it is and fails');
+});
+
+test('an answer that will not parse fails with its phase and shape, never its text',async()=>{
+ const secret='{"criteria":[{"excerpt":"PRIVATE SOURCE TEXT"';
+ const adapter=createProvider({provider:'bedrock',enabled:true,key:'TEST',model,region:'us-east-1',timeoutMs:200,fetchImpl:async()=>Response.json({choices:[{finish_reason:'stop',message:{content:secret}}],usage:{prompt_tokens:900,completion_tokens:30}})});
+ await assert.rejects(adapter.infer([{role:'user',content:'test'}],{requestId:'c77ae39d-22bf-4b82-82a7-4fb86819e6d1'}),error=>{
+  assert.equal(error.code,'provider_invalid');
+  assert.equal(error.diagnostics.phase,'validating_response');
+  assert.equal(error.diagnostics.answerShape,'object_truncated');
+  assert.equal(error.diagnostics.answerChars,secret.length);
+  assert.equal(error.diagnostics.finishReason,'stop');
+  assert.equal(error.diagnostics.completionTokens,30);
+  assert.equal(error.diagnostics.requestId,'c77ae39d-22bf-4b82-82a7-4fb86819e6d1');
+  assert.ok(!JSON.stringify(error.diagnostics).includes('PRIVATE'));
+  return true;
+ });
+ assert.equal(answerShape('```json'),'code_fence');
+ assert.equal(answerShape('<reasoning>never closed'),'reasoning_unclosed');
+});
+
+test('a network failure before any answer says it broke while waiting for the provider',async()=>{
+ const adapter=createProvider({provider:'bedrock',enabled:true,key:'TEST',model,region:'us-east-1',timeoutMs:200,fetchImpl:async()=>{throw Object.assign(new TypeError('fetch failed'),{cause:{code:'ECONNRESET'}});}});
+ await assert.rejects(adapter.infer([{role:'user',content:'test'}]),error=>error.code==='provider_invalid'&&error.diagnostics.phase==='awaiting_response_headers'&&error.diagnostics.transportCode==='ECONNRESET'&&!('answerShape' in error.diagnostics));
 });
