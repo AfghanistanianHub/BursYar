@@ -18,8 +18,25 @@ export function evidencePrompt(input) {
 export function normalizeEvidence(raw, input) {
   if (typeof raw !== 'string' || raw.length > 48000) throw new EvidenceFailure('evidence_schema');
   let value;try{value=JSON.parse(raw);}catch{throw new EvidenceFailure('evidence_json');}
+  // A quote is kept only as the source's own text. gpt-oss often writes a
+  // straight ' or " where the page has a curly one (Chevening: "two years’
+  // work experience"), which failed the whole reading. Quote marks are swapped
+  // one for one, so the same position in the source gives its exact text back.
+  const plainQuotes = s => s.replace(/[\u2018\u2019\u201B\u2032]/gu,"'").replace(/[\u201C\u201D\u201F\u2033]/gu,'"');
+  const sourceQuote = s => {
+    if (typeof s !== 'string') return s;
+    if (input.text.includes(s)) return s;
+    const at = plainQuotes(input.text).indexOf(plainQuotes(s));
+    return at < 0 ? s : input.text.slice(at, at + s.length);
+  };
   const exact = s => typeof s === 'string' && s.length >= 10 && s.length <= EVIDENCE_LIMITS.excerpt && input.text.includes(s);
   if (!exactKeys(value,['criteria','deadline','funding']) || !Array.isArray(value.criteria) || value.criteria.length > EVIDENCE_LIMITS.criteria || !Array.isArray(value.funding) || value.funding.length > EVIDENCE_LIMITS.funding) throw new EvidenceFailure('evidence_schema');
+  value.criteria = value.criteria.map(c=>c && typeof c === 'object' && !Array.isArray(c) && 'excerpt' in c ? {...c, excerpt: sourceQuote(c.excerpt)} : c);
+  if (typeof value.deadline === 'string') value.deadline = sourceQuote(value.deadline);
+  if (Array.isArray(value.funding)) value.funding = value.funding.map(sourceQuote);
+  // The same sentence selected twice is one requirement, shown once.
+  const seenExcerpts = new Set();
+  value.criteria = value.criteria.filter(c => !(c && typeof c.excerpt === 'string') || (seenExcerpts.has(c.excerpt) ? false : (seenExcerpts.add(c.excerpt), true)));
   const criteria = value.criteria.map((c,i)=>{
     if(c && !exact(c.excerpt))throw new EvidenceFailure('evidence_excerpt');
     if (!exactKeys(c,['kind','required','excerpt','en','fa','ps']) || !kinds.includes(c.kind) || !['en','fa','ps'].every(k=>typeof c[k]==='string' && c[k].trim().length > 0 && c[k].length<=EVIDENCE_LIMITS.explanation) || !/[\u0600-\u06ff]/u.test(c.fa) || !/[\u0600-\u06ff]/u.test(c.ps)) throw new EvidenceFailure('evidence_schema');
