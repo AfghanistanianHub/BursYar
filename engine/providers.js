@@ -1,6 +1,6 @@
 import {createExperientialClient,EXPERIENTIAL_MODEL} from './experiential-client.js';
 import {createMetaInference,MetaFailure} from './meta.js';
-import {metaTimeout} from './provider-config.js';
+import {metaTimeout,safeTransportCode,safeFinishReason,safeTokenCount,safeProviderDiagnostics} from './provider-config.js';
 import {EVIDENCE_RESPONSE_FORMAT} from './evidence-contract.js';
 // Groq's OpenAI-compatible endpoint. Production open-weight models only; preview
 // models can be withdrawn at short notice. Groq retains no inference content by
@@ -17,8 +17,33 @@ export const BEDROCK_MODELS=Object.freeze(['openai.gpt-oss-120b-1:0','openai.gpt
 export const BEDROCK_REGIONS=Object.freeze(['us-east-1','us-east-2','us-west-2']);
 export const bedrockEndpoint=region=>`https://bedrock-runtime.${region}.amazonaws.com/openai/v1/chat/completions`;
 // gpt-oss can put its reasoning before the answer as <reasoning>…</reasoning>;
-// only the answer after it is kept. Nothing of the reasoning is logged.
-const stripReasoning=raw=>typeof raw==='string'?raw.replace(/^\s*<reasoning>[\s\S]*?<\/reasoning>\s*/,''):raw;
+// only the answer is kept. Nothing of the reasoning is logged.
+// gpt-oss on Bedrock sometimes wraps its JSON in a code fence or adds a word
+// around it. The answer is the outermost {...}; it must still parse and pass
+// evidence validation, so nothing is invented or repaired here.
+export function extractBedrockAnswer(raw){
+ if(typeof raw!=='string')return raw;
+ const text=raw.replace(/<reasoning>[\s\S]*?<\/reasoning>/g,'').trim();
+ // Unfinished reasoning can hold a draft object; it is never taken as the answer.
+ if(text.includes('<reasoning>'))return text;
+ try{JSON.parse(text);return text;}catch{/* try the outermost object below */}
+ const start=text.indexOf('{'),end=text.lastIndexOf('}');
+ if(start<0||end<=start)return text;
+ const inner=text.slice(start,end+1);
+ try{JSON.parse(inner);return inner;}catch{return text;}
+}
+// The shape of an answer that would not parse, for the log only: never its text.
+export function answerShape(raw){
+ if(typeof raw!=='string')return 'not_text';
+ const t=raw.trim();
+ if(!t)return 'empty';
+ if(/<reasoning>/.test(t)&&!/<\/reasoning>/.test(t))return 'reasoning_unclosed';
+ if(t.startsWith('<reasoning>'))return 'reasoning_prefix';
+ if(t.startsWith('```'))return 'code_fence';
+ if(t.startsWith('{'))return t.endsWith('}')?'object_unbalanced_or_invalid':'object_truncated';
+ if(t.startsWith('['))return 'array';
+ return 'text';
+}
 // Bedrock's gpt-oss endpoint accepts response_format json_schema but does not
 // enforce it: the model never sees the schema and invents its own keys, so every
 // reading failed validation. Bedrock therefore gets the exact evidence schema as
@@ -90,25 +115,34 @@ export function createProvider({provider,enabled=false,key,model,endpoint,region
  }
  const build=messages=>provider==='gemini'?{systemInstruction:{parts:messages.filter(m=>m.role!=='user').map(m=>({text:m.content}))},contents:messages.filter(m=>m.role==='user').map(m=>({role:'user',parts:[{text:m.content}]})),generationConfig:{responseMimeType:'application/json',maxOutputTokens:4000}}:provider==='groq'?{model,messages,max_tokens:4000,stream:false,response_format:{type:'json_object'},reasoning_effort:'low',include_reasoning:false}:provider==='bedrock'?{model,messages:withBedrockSchema(messages),max_tokens:4000,stream:false,response_format:{type:'json_object'},reasoning_effort:'low'}:{model,messages,max_tokens:4000,stream:false,response_format:{type:'json_object'}};
  const reservationUnits=messages=>Buffer.byteLength(JSON.stringify(build(messages)))+4000;
- const infer=async(messages,{signal:callerSignal}={})=>{
+ const infer=async(messages,{signal:callerSignal,requestId}={})=>{
   if(!Array.isArray(messages)||!messages.length||messages.some(m=>!['developer','system','user'].includes(m?.role)||typeof m.content!=='string'))throw new MetaFailure('provider_input',400);
   const controller=new AbortController();const signal=callerSignal?AbortSignal.any([controller.signal,callerSignal]):controller.signal;
   let timer,reader;
   const aborted=new Promise((_,reject)=>{const abort=()=>reject(new MetaFailure(controller.signal.aborted?'provider_timeout':'provider_cancelled',controller.signal.aborted?504:499));signal.addEventListener('abort',abort,{once:true});if(signal.aborted)abort();});
   timer=setTimeout(()=>controller.abort(),timeoutMs);
+  let phase='awaiting_response_headers',size=0,finishReason,usage,answer;
   try{
    if(signal.aborted)await aborted;
    const response=await Promise.race([fetchImpl(provider==='gemini'?`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`:provider==='groq'?GROQ_ENDPOINT:provider==='bedrock'?bedrockEndpoint(region):endpoint,{method:'POST',redirect:'error',headers:{'content-type':'application/json',...(provider==='gemini'?{'x-goog-api-key':key}:key?{authorization:`Bearer ${key}`}:{})},body:JSON.stringify(build(messages)),signal}),aborted]);
+   phase='response_headers';
    if(!response.ok)throw await providerHttpFailure(response,aborted);
    if(!/application\/json/i.test(response.headers.get('content-type')??'')||!response.body)throw new MetaFailure('provider_service',502,response.status);
-   reader=response.body.getReader();let size=0;const chunks=[];
+   phase='reading_response_body';
+   reader=response.body.getReader();const chunks=[];
    while(true){const {done,value}=await Promise.race([reader.read(),aborted]);if(done)break;size+=value.length;if(size>128*1024)throw new MetaFailure('provider_response_size');chunks.push(value);}
-   const json=JSON.parse(Buffer.concat(chunks).toString('utf8'));let raw;
+   phase='validating_response';
+   const json=JSON.parse(Buffer.concat(chunks).toString('utf8'));let raw;finishReason=json.choices?.[0]?.finish_reason;usage=json.usage;
    if(provider==='gemini'){
     const candidate=json.candidates?.[0];if(json.promptFeedback?.blockReason||json.candidates?.length!==1||candidate.finishReason!=='STOP'||candidate.content?.parts?.length!==1||candidate.content.parts[0].thought===true)throw new MetaFailure('provider_schema');raw=candidate.content.parts[0].text;
-   }else{const choice=json.choices?.[0];if(json.choices?.length!==1||choice.finish_reason!=='stop'||choice.message?.refusal)throw new MetaFailure('provider_schema');raw=provider==='bedrock'?stripReasoning(choice.message?.content):choice.message?.content;}
+   }else{const choice=json.choices?.[0];if(json.choices?.length!==1||choice.finish_reason!=='stop'||choice.message?.refusal)throw new MetaFailure('provider_schema');answer=choice.message?.content;raw=provider==='bedrock'?extractBedrockAnswer(answer):choice.message?.content;}
    if(typeof raw!=='string'||!raw.trim()||raw.length>48000)throw new MetaFailure('provider_schema');JSON.parse(raw);return raw;
-  }catch(e){if(e instanceof MetaFailure)throw e;throw new MetaFailure('provider_invalid');}
+  }catch(e){
+   // Say where it broke (phase), any network code, and the answer's shape and
+   // size, never its text, so the next failure names its own cause.
+   const details={requestId,phase,transportCode:safeTransportCode(e),finishReason:safeFinishReason(finishReason),responseBytes:size,promptTokens:safeTokenCount(usage?.prompt_tokens),completionTokens:safeTokenCount(usage?.completion_tokens),...(answer!==undefined?{answerShape:answerShape(answer),answerChars:typeof answer==='string'?answer.length:null}:{})};
+   if(e instanceof MetaFailure){if(!e.diagnostics&&['provider_schema','provider_response_size','provider_timeout'].includes(e.code))e.diagnostics=Object.freeze(safeProviderDiagnostics(details));throw e;}
+   throw new MetaFailure('provider_invalid',502,null,details);}
   finally{clearTimeout(timer);if(reader){reader.cancel().catch(()=>{});reader.releaseLock();}}
  };
  return Object.freeze({provider,model,available:true,infer,reservationUnits});
