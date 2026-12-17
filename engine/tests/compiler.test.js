@@ -124,3 +124,13 @@ test('a heading that lists alternatives stays one condition; its items are not e
  assert.deepEqual(rules.map(r=>r.sourceExcerpt),['Applicants must hold a bachelor degree.','Applicants must have completed one of the following English tests:']);
  assert.equal(assessScholarship(rules,{degree:fact('bachelor')}).summary,'unknown');
 });
+
+test('items under a heading that lists benefits are not requirements',async()=>{
+ const {createHash}=await import('node:crypto');
+ const text='Applicants must hold a bachelor degree.\nThe scholarship covers:\nTuition fees\nA monthly stipend';
+ const input={text,sourceUrl:'https://example.org/eligibility'};
+ const evidence={criteria:[{id:'criterion-1',required:true,excerpt:'Applicants must hold a bachelor degree.'}],sourceDigest:createHash('sha256').update(text).digest('hex'),sourceUrl:'https://example.org/eligibility'};
+ const rules=compileRequirements(evidence,input).rules;
+ assert.deepEqual(rules.map(r=>r.sourceExcerpt),['Applicants must hold a bachelor degree.']);
+ assert.equal(assessScholarship(rules,{degree:fact('bachelor')}).summary,'met');
+});
