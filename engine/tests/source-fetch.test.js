@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {gzipSync,deflateSync,brotliCompressSync} from 'node:zlib';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {sourceURL,publicAddress,resolvePublic,extractArticle,createSourceFetcher} from '../source-fetch.js';
@@ -17,8 +18,8 @@ test('global concurrency bounded while retrieval pending',async()=>{let done;con
 
 import {EventEmitter} from 'node:events';
 import {createSourceTransport} from '../source-fetch.js';
-function fakeTransport({status=200,type='text/html; charset=utf-8',encoding,remote='93.184.216.34',body=page,challenge=false}={}){
- let options;const transport=createSourceTransport((_url,o,callback)=>{options=o;const req=new EventEmitter();req.end=()=>queueMicrotask(()=>{const res=new EventEmitter();res.socket={remoteAddress:remote};res.statusCode=status;res.headers={'content-type':type,...(encoding?{'content-encoding':encoding}:{}),...(challenge?{'cf-mitigated':'challenge'}:{})};let destroyed=false;res.destroy=error=>{destroyed=true;if(error)queueMicrotask(()=>res.emit('error',error));};callback(res);if(!destroyed){res.emit('data',Buffer.from(body));if(!destroyed)res.emit('end');}});return req;});return {transport,options:()=>options};
+function fakeTransport({status=200,type='text/html; charset=utf-8',encoding,remote='93.184.216.34',body=page,challenge=false}={},transportOptions={}){
+ let options;const transport=createSourceTransport((_url,o,callback)=>{options=o;const req=new EventEmitter();req.end=()=>queueMicrotask(()=>{const res=new EventEmitter();res.socket={remoteAddress:remote};res.statusCode=status;res.headers={'content-type':type,...(encoding?{'content-encoding':encoding}:{}),...(challenge?{'cf-mitigated':'challenge'}:{})};let destroyed=false;res.destroy=error=>{destroyed=true;if(error)queueMicrotask(()=>res.emit('error',error));};callback(res);if(!destroyed){res.emit('data',Buffer.from(body));if(!destroyed)res.emit('end');}});return req;},transportOptions);return {transport,options:()=>options};
 }
 test('transport pins lookup, disables pooled connections and preserves TLS verification defaults',async()=>{const f=fakeTransport();await f.transport(new URL('https://example.com/'),{address:'93.184.216.34',family:4},new AbortController().signal);const o=f.options();assert.equal(o.agent,false);assert.equal(o.autoSelectFamily,false);assert.equal(o.rejectUnauthorized,undefined);assert.equal(o.headers['accept-encoding'],'identity');o.lookup('anything',{},(error,address,family)=>{assert.equal(error,null);assert.equal(address,'93.184.216.34');assert.equal(family,4);});});
 test('transport rejects nonpublic/mismatched peer, errors, encodings, content types and oversized responses',async()=>{for(const config of [{remote:'127.0.0.1'},{remote:'93.184.216.35'},{status:403},{challenge:true},{encoding:'gzip'},{type:'application/pdf'},{type:'text/html; charset=iso-8859-1'},{body:'x'.repeat(512*1024+1)}]){const f=fakeTransport(config);await assert.rejects(f.transport(new URL('https://example.com/'),{address:'93.184.216.34',family:4},new AbortController().signal),undefined,JSON.stringify(config).slice(0,100));}});
@@ -43,4 +44,19 @@ test('Trafilatura formatting preserves visible evidence and binds the final text
   assert.equal(baseline.extraction,'body_without_navigation');
   assert.equal(baseline.text,'Applicants must submit official transcripts with their application.');
  }
+});
+
+ test('research transport accepts supported compression while bounding compressed and decoded bytes',async()=>{
+ const options={allowCompression:true,maxBytes:1024};
+ const args=[new URL('https://example.com/'),{address:'93.184.216.34',family:4},new AbortController().signal];
+ for(const [encoding,compress] of [['gzip',gzipSync],['deflate',deflateSync],['br',brotliCompressSync]]){
+  const wire=compress(Buffer.from(page));
+  const f=fakeTransport({encoding,body:wire},options);
+  const r=await f.transport(...args);
+  assert.equal(r.body,page);assert.equal(r.rawDigest,createHash('sha256').update(wire).digest('hex'));
+  assert.equal(f.options().headers['accept-encoding'],'gzip, deflate, br');
+  await assert.rejects(fakeTransport({encoding,body:compress(Buffer.from('x'.repeat(1025)))},options).transport(...args),{code:'response_too_large'});
+  await assert.rejects(fakeTransport({encoding,body:wire}).transport(...args),{code:'unsupported_encoding'});
+ }
+ await assert.rejects(fakeTransport({encoding:'gzip, br',body:page},options).transport(...args),{code:'unsupported_encoding'});
 });
