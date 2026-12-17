@@ -207,6 +207,7 @@ fieldset label{display:block; margin-block:6px}
 #eligibility-details{padding:0; margin:10px 0; list-style:none; display:grid; gap:8px}
 #eligibility-details li{background:var(--surface-2); border:1px solid var(--line-soft);
  border-radius:var(--r-md); padding:10px 14px}
+#eligibility-details .eligibility-condition{margin:4px 0 6px; padding:0; border:0; font-size:.875rem; color:var(--ink)}
 #eligibility-details li>p:first-child{display:flex; align-items:center; gap:10px; font-weight:800; margin:0 0 4px}
 #eligibility-details li>p:first-child::before{content:""; flex:none; width:10px; height:10px; border-radius:50%;
  background:var(--faint)}
