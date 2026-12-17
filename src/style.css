@@ -207,6 +207,7 @@ fieldset label{display:block; margin-block:6px}
 #eligibility-details{padding:0; margin:10px 0; list-style:none; display:grid; gap:8px}
 #eligibility-details li{background:var(--surface-2); border:1px solid var(--line-soft);
  border-radius:var(--r-md); padding:10px 14px}
+#eligibility-details .eligibility-condition{margin:4px 0 6px; padding:0; border:0; font-size:.875rem; color:var(--ink)}
 #eligibility-details li>p:first-child{display:flex; align-items:center; gap:10px; font-weight:800; margin:0 0 4px}
 #eligibility-details li>p:first-child::before{content:""; flex:none; width:10px; height:10px; border-radius:50%;
  background:var(--faint)}
@@ -331,7 +332,7 @@ footer span:last-child{max-width:70ch}
  #profile,#academic-evidence,#documents{padding:12px}
 }
 /* ---- Mission 06 entry polish: skip link + hero actions ---- */
-.skip-link{position:fixed; inset-inline-start:12px; top:-64px; z-index:50; background:var(--brand-dark); color:#fff; font-weight:800; font-size:var(--fs-small); padding:10px 16px; border-radius:var(--r-sm); text-decoration:none}
+.skip-link{position:fixed; inset-inline-start:12px; top:-64px; z-index:100; background:var(--brand-dark); color:#fff; font-weight:800; font-size:var(--fs-small); padding:10px 16px; border-radius:var(--r-sm); text-decoration:none}
 .skip-link:focus-visible{top:8px; color:#fff; outline-color:#fff}
 
 @media(max-width:700px){.hero-actions>*{flex:1 1 100%}}

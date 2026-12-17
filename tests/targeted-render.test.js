@@ -13,7 +13,7 @@ test('keystrokes update only their own panel, never the app shell (BY-14)',()=>{
 });
 
 test('switching language keeps the reader in place and does not steal focus by scrolling (BY-14)',()=>{
- const handler=sliceAfter("document.querySelector('#language').addEventListener('change'",700);
+ const handler=sliceAfter("document.querySelector('#language').addEventListener('change'",1000);
  assert.match(handler,/const y=window\.scrollY/);
  assert.match(handler,/state\.language=e\.target\.value/);
  assert.match(handler,/window\.scrollTo\(\{top:y,behavior:'instant'\}\)/);

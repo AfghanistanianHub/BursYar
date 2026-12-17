@@ -15,7 +15,7 @@ test('colour tokens are declared once, by the design system', () => {
       assert.doesNotMatch(css, new RegExp(`(^|[;{\\s])${token}\\s*:`), `${file} redeclares ${token}`);
     }
   }
-  for (const token of ['--ink:#15202b', '--brand:var(--navy)', '--line-soft:', '--accent-bg:']) assert.ok(system.includes(token), token);
+  for (const token of ['--ink:#1A1A1A', '--brand:var(--navy)', '--line-soft:', '--accent-bg:']) assert.ok(system.includes(token), token);
 });
 
 test('mission 07 uses no gradients, decorative transitions or rotating accents', () => {

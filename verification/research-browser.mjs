@@ -31,7 +31,11 @@ try {
    await page.locator('[data-verified-prepare]').click();
    await expect(page.locator('#source-url')).toHaveValue('https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html');
    await expect(page.locator('#source-approved')).not.toBeChecked();
+   await page.goBack();
+   await expect(page.locator('html')).toHaveAttribute('data-view', /^(home|tools)$/);
   } else await expect(page.locator('.verified-programs')).toHaveCount(0);
+  await page.goto(url+'/#/find');
+  await expect(page.locator('#research-search')).toBeVisible();
   expect(paidRequests).toBe(0);
   await expect(page.locator('#research-explorer > .listing article')).toHaveCount(13);
   await page.locator('#research-country').selectOption('Canada');
@@ -57,6 +61,20 @@ try {
   await expect(page.locator('#source-approved')).not.toBeChecked();
   await expect(page.locator('#source-url')).toBeFocused();
   expect(paidRequests).toBe(0);
+  await expect(page.locator('#bx-workbench-title')).toBeVisible();
+  await page.locator('#manual-source').click();
+  await page.locator('#requirements').fill('Synthetic source text about Cambridge; not valid for a different scholarship.');
+  await page.locator('#source-approved').check();
+  await page.goBack();
+  await expect(page.locator('#research-search')).toHaveValue('Gates');
+  await page.locator('#research-search').fill('KAUST');
+  await page.locator('[data-research-prepare="kaust-2027"]').click();
+  await expect(page.locator('#source-url')).toHaveValue(researchScholarships.find(row=>row.id==='kaust-2027').sourceUrl);
+  await expect(page.locator('#source-url')).toBeFocused();
+  await expect(page.locator('#requirements')).toHaveValue('');
+  await expect(page.locator('#source-approved')).not.toBeChecked();
+  await page.goBack();
+  await expect(page.locator('html')).toHaveAttribute('data-view', /^(home|tools)$/);
   await page.locator('[data-research-save]').click();
   await expect(page.locator('[data-research-save]')).toHaveAttribute('aria-pressed','true');
   await page.locator('#research-search').fill('');
@@ -88,9 +106,9 @@ try {
   }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
   await page.screenshot({path:`verification/artifacts/${language}-connected-research-mobile.png`,fullPage:true});
-  const a11y=await new AxeBuilder({page}).include('#research-explorer').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+  const a11y=await new AxeBuilder({page}).include('#research-explorer').withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
   expect(a11y.violations.map(x=>({id:x.id,nodes:x.nodes.map(n=>n.target)}))).toEqual([]);
-  const overviewA11y=await new AxeBuilder({page}).include('#workspace-overview').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+  const overviewA11y=await new AxeBuilder({page}).include('#workspace-overview').withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
   expect(overviewA11y.violations.map(x=>x.id)).toEqual([]);
   expect(paidRequests).toBe(0);
   console.log(`${language}: search, save, reload, export, clear, strict filters, mobile layout, axe passed; zero POST requests`);
