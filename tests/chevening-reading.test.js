@@ -87,7 +87,13 @@ test('My eligibility shows each Chevening condition once, and no list heading as
   assert.ok(!shown.includes('You are not eligible for a Chevening Scholarship if you:'));
   // The conditions the model did not pick are still kept for review.
   assert.ok(shown.includes('Hold refugee status in a country not eligible for Chevening.'));
-  assert.equal(reading.compilation.rules.length,7);
+  // Items under a heading are conditions even without "must": dropping them
+  // with the heading would let an excluded applicant read as eligible.
+  const rule=excerpt=>reading.compilation.rules.find(r=>r.sourceExcerpt===excerpt);
+  assert.equal(rule('Be a citizen of a Chevening-eligible country or territory.')?.category,'mandatory');
+  assert.equal(rule('Are resident in the UK at the time of application (excluding the British Overseas Territories).')?.category,'exclusion');
+  assert.ok(!shown.some(s=>/^Please note/.test(s)),'closing note is not a condition');
+  assert.equal(reading.compilation.rules.length,14);
  }finally{server.close();}
 });
 

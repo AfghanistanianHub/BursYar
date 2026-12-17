@@ -36,17 +36,34 @@ export function compileRequirements(evidence,input){
    compilerStatus:typed&&complete?'supported':'requires_review'};
  });
  // Compact model display must not erase unselected critical source conditions.
+ // Lines under a list heading ("…you must:", "…not eligible if you:") are
+ // conditions even when they do not repeat "must" ("Be a citizen of …").
+ // The first sentence of each such line is kept, with the heading's sense;
+ // a closing "Please note …" line is commentary, not an item.
+ const listOf=new Map();
+ let heading=null;
  for(const item of inventory.items){
+  const lineStart=item.start===0||input.text[item.start-1]==='\n';
+  if(listHeading(item.excerpt)){heading=item;continue;}
+  if(heading&&lineStart&&!/^(?:please )?note\b/i.test(item.excerpt))listOf.set(item.id,heading.tags.includes('exclusion')?'exclusion':'mandatory');
+ }
+ const retained=item=>listOf.has(item.id)||item.tags.some(t=>['mandatory','exclusion','deadline','preference'].includes(t));
+ const shown=item=>!!item&&(retained(item)||rules.some(r=>r.sourceExcerpt.includes(item.excerpt))||!!oxfordExclusion(item.excerpt,url.href));
+ for(const [index,item] of inventory.items.entries()){
   // A sentence already inside a selected excerpt is shown with that excerpt:
   // the inventory splits a multi-sentence line, so an exact match alone kept
   // the same condition twice (Chevening, 17 Dec: three extra boxes).
-  if(rules.some(r=>r.sourceExcerpt.includes(item.excerpt)))continue;
+  // A curated exclusion inside a larger selected excerpt keeps its own rule:
+  // the larger excerpt is unsupported, so dropping it would lose a not_met.
   const policy=oxfordExclusion(item.excerpt,url.href);
-  // A list heading ("…you must:") states no condition of its own; its items
-  // follow on their own lines. As a box it could only say "cannot determine".
-  if(!policy&&listHeading(item.excerpt))continue;
-  if(!policy&&!item.tags.some(t=>['mandatory','exclusion','deadline','preference'].includes(t)))continue;
-  rules.push({...(policy??{type:'unsupported'}),id:item.id,ambiguous:!policy,sourceUrl:url.href,sourceExcerpt:item.excerpt,compilerStatus:policy?'supported':'requires_review',category:policy?'exclusion':item.tags[0],provenance:{sourceDigest:evidence.sourceDigest,sourceItemId:item.id,sourceStatus:'user_supplied_unverified',interpretationStatus:policy?'curated_policy_mapping':'unreviewed'},retainedBeyondModelSelection:true});
+  if(rules.some(r=>r.sourceExcerpt===item.excerpt||(!policy&&r.sourceExcerpt.includes(item.excerpt))))continue;
+  // A list heading ("…you must:") states no condition of its own when the
+  // line after it is shown; as a box it could only say "cannot determine".
+  // If that next line would not be shown, keep the heading so the unstated
+  // condition still leaves the summary unknown.
+  if(!policy&&listHeading(item.excerpt)&&shown(inventory.items[index+1]))continue;
+  if(!policy&&!retained(item))continue;
+  rules.push({...(policy??{type:'unsupported'}),id:item.id,ambiguous:!policy,sourceUrl:url.href,sourceExcerpt:item.excerpt,compilerStatus:policy?'supported':'requires_review',category:policy?'exclusion':(listOf.get(item.id)??item.tags[0]),provenance:{sourceDigest:evidence.sourceDigest,sourceItemId:item.id,sourceStatus:'user_supplied_unverified',interpretationStatus:policy?'curated_policy_mapping':'unreviewed'},retainedBeyondModelSelection:true});
  }
  // Different policies for the same dimension are not silently merged or resolved
  // by choosing the stricter one: course, year and exceptions may differ.
