@@ -14,6 +14,7 @@ import {interpretAfghanQualification, qualificationActions} from '../engine/afgh
 import {guidanceSteps} from '../src/assessment-plan.js';
 import {buildPathfinderPlan} from '../src/pathfinder.js';
 import {validProfileValue} from '../engine/profile-schema.js';
+import {documentRequest} from '../src/document-request.js';
 
 const LANGUAGES = ['en', 'fa', 'ps'];
 const fact = (value, extra = {}) => ({value, origin: 'document_extracted', reviewStatus: 'confirmed_by_user', ...extra});
@@ -151,6 +152,17 @@ test('every reviewed language barrier has localized plan and panel fallbacks', (
    assert.ok(languageProfileCopy[language].guidanceAction?.[guidance.barrier] ?? languageProfileCopy[language].guidanceFallback, `${language}:panel:${guidance.barrier}`);
   }
  }
+});
+
+test('document requests accept reviewed query options and reject arbitrary paths', async () => {
+ const calls = [];
+ const fetchImpl = async (path, options) => { calls.push({path, options}); return Response.json({ok: true}); };
+ assert.deepEqual(await documentRequest('/api/language?policy=ubc-undergraduate', {token: 'synthetic-token', fetchImpl}), {ok: true});
+ assert.equal(calls[0].path, '/api/language?policy=ubc-undergraduate');
+ for (const path of ['/api/language?policy=../secret', '/api/language?policy=a%2Fb', 'https://example.edu/api/language', '/api/language?policy=a b']) {
+  await assert.rejects(() => documentRequest(path, {token: 'synthetic-token', fetchImpl}), error => error.code === 'error', path);
+ }
+ assert.equal(calls.length, 1, 'rejected paths never reach fetch');
 });
 
 test('pathfinder record ids are the ids the durable plan store reconciles', () => {

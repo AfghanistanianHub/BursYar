@@ -71,6 +71,13 @@ const toolsByRoute = {
  documents:['#documents-mount','#profile-mount','#academic-evidence-mount','#academic-profile-mount','#language-profile-mount'],
  assessments:['#assistant','#local-workflow-mount','#eligibility-mount','#next-steps']
 };
+// A document correction changes the profile the plans were assessed against.
+// The reader emits one event; the plan list's own recheck button performs the
+// re-evaluation, so there is exactly one implementation of that request.
+document.addEventListener('bursyar:reassess', () => {
+ const button = document.querySelector('[data-plan-recheck]');
+ if (button && !button.disabled) button.click();
+});
 export function mountStudentDashboard(root, {language, brand, languageLabel, skipLabel, getStatus, ensure = () => Promise.resolve(), getDisplayName = () => '', onLeave = () => {}}) {
  const t = dashboardCopy[language] ?? dashboardCopy.en;
  const evidenceCopy = requirementStateCopy[language] ?? requirementStateCopy.en;
@@ -380,6 +387,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
       const recheck = document.createElement('button');
    recheck.type = 'button';
    recheck.className = 'dashboard-plan-recheck';
+   recheck.dataset.planRecheck = 'true';
    recheck.textContent = t.planRecheck;
    recheck.addEventListener('click', async () => {
     recheck.disabled = true;
@@ -398,7 +406,10 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
        const plan = buildAssessmentPlan({
         scholarshipId: entry.record.plan.scholarshipId, title: entry.record.plan.title, sourceUrl: entry.record.plan.sourceUrl,
         sourceDigest: result.results?.[0]?.source?.digest ?? null, results: result.results,
-        summary: result.summary, coverage: result.coverage, evaluatedAt: new Date().toISOString()
+        summary: result.summary, coverage: result.coverage, evaluatedAt: new Date().toISOString(),
+        // The reviewed guidance becomes durable preparation steps with stable
+        // ids, so a recheck updates them instead of duplicating them.
+        qualificationActions: result.qualificationActions, languageGuidance: result.languageGuidance
        });
        if (!plan) { failed += 1; continue; }
        savePlan(storage(), started, plan);
@@ -438,7 +449,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    sync.className = 'dashboard-plan-sync';
    sync.dataset.state = syncState?.status ?? 'idle';
    sync.textContent = syncState
-    ? (syncState.status === 'synced' ? t.planSyncSynced : syncState.status === 'offline' ? t.planSyncOffline : syncState.status === 'unsupported' ? t.planSyncUnsupported : syncState.status === 'partial' ? t.planSyncFailed : t.planSyncLocal)
+    ? (syncState.status === 'synced' ? t.planSyncSynced : syncState.status === 'offline' ? t.planSyncOffline : syncState.status === 'unsupported' ? t.planSyncUnsupported : syncState.status === 'storageFull' ? t.planSyncStorageFull : syncState.status === 'partial' ? t.planSyncFailed : t.planSyncLocal)
     : t.planSyncLocal;
    const now = document.createElement('button');
    now.type = 'button';
@@ -453,7 +464,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
      const result = await syncPlans({storage: storage(), accountId: account, request: (path, init) => documentRequest(path, {token, ...init})});
      lastPlanSync.set(account, result);
      if (await awaitAccount() !== account) return;
-     await renderPlanSection(section, result.status === 'synced' ? (result.conflicts ? t.planSyncConflict : t.planSyncDone) : result.status === 'unsupported' ? t.planSyncUnsupported : t.planSyncFailed);
+     await renderPlanSection(section, result.status === 'synced' ? (result.conflicts ? t.planSyncConflict : t.planSyncDone) : result.status === 'unsupported' ? t.planSyncUnsupported : result.status === 'storageFull' ? t.planSyncStorageFull : t.planSyncFailed);
     } catch {
      status.textContent = t.planSyncFailed;
     } finally {
@@ -683,6 +694,71 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   }
   scope.append(requirements);
    card.append(meta, scope);
+   // Qualification and language guidance are preparation steps too. They are
+   // rendered from the stored plan, so they survive reloads and devices, and a
+   // tick is the student's own note that the evidence is in hand.
+   const guidance = plan.steps.filter(step => step.kind === 'qualification' || step.kind === 'language');
+   if (guidance.length) {
+    const block = document.createElement('div');
+    block.className = 'dashboard-plan-guidance';
+    const heading = document.createElement('p');
+    heading.className = 'dashboard-plan-guidance-title';
+    heading.textContent = t.planGuidanceTitle;
+    const note = document.createElement('p');
+    note.className = 'dashboard-note';
+    note.textContent = t.planGuidanceNote;
+    const list = document.createElement('ul');
+    list.className = 'dashboard-plan-barriers';
+    for (const step of guidance) {
+     const item = document.createElement('li');
+     item.dataset.kind = step.kind;
+     const label = document.createElement('label');
+     label.className = 'dashboard-plan-step';
+     const box = document.createElement('input');
+     box.type = 'checkbox';
+     box.checked = entry.record.done.includes(step.id);
+     box.addEventListener('change', async () => {
+      if (await awaitAccount() !== account) return;
+      setPlanStep(storage(), account, plan.scholarshipId, step.id, box.checked);
+      const done = new Set(entry.record.done);
+      if (box.checked) done.add(step.id); else done.delete(step.id);
+      entry.record.done = [...done];
+     });
+     const text = document.createElement('span');
+     text.textContent = t.planGuidanceLabels[step.actionCode] ?? step.actionCode.replace(/_/g, ' ');
+     label.append(box, text);
+     item.append(label);
+     // A language step's evidence and trigger are the engine's English prose;
+     // the plan card shows the localized equivalent instead of that sentence.
+     const languageStep = step.kind === 'language';
+     if (step.requiredEvidence) {
+      const need = document.createElement('p');
+      need.className = 'dashboard-plan-guidance-need';
+      const evidence = languageStep ? t.planGuidanceLanguageNeed : (t.planGuidanceEvidence[step.requiredEvidence] ?? step.requiredEvidence);
+      need.textContent = `${t.planGuidanceEvidenceLabel} ${evidence}`;
+      item.append(need);
+     }
+     if (step.reassessWhen) {
+      const when = document.createElement('p');
+      when.className = 'dashboard-plan-field-note';
+      const trigger = languageStep ? t.planGuidanceLanguageReassess : (t.planGuidanceReassess[step.reassessWhen] ?? step.reassessWhen);
+      when.textContent = `${t.planGuidanceReassessLabel} ${trigger}`;
+      item.append(when);
+     }
+     if (step.sourceUrl) {
+      const link = document.createElement('a');
+      link.className = 'dashboard-plan-source';
+      link.href = step.sourceUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = t.leadsSource;
+      item.append(link);
+     }
+     list.append(item);
+    }
+    block.append(heading, note, list);
+    card.append(block);
+   }
    // A recheck may have replaced the reviewed source itself. That is not the
    // same as "your evidence changed", so it is reported on its own.
    if (entry.record.previous?.statuses) {
