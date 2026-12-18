@@ -1427,7 +1427,7 @@
       "source": "src/auth-copy.js",
       "key": "resetIntro",
       "en": "Enter the email address you sign in with. We will send a link to choose a new password.",
-      "fa": "نشانی ایمیلی را که با آن وارد می‌شوید بنویسید. پیوندی برای انتخاب رمز تازه برایتان می‌فرستیم.",
+      "fa": "نشانی ایمیلی را که با آن وارد می‌شوید بنویسید. پیوندی برای انتخاب رمز عبور تازه برایتان می‌فرستیم.",
       "ps": "هغه برېښنالیک پته ولیکئ چې پرې ننوځئ. د نوي پټنوم د ټاکلو لپاره لینک درلېږو.",
       "status": "PENDING"
     },
@@ -1571,7 +1571,7 @@
       "source": "src/auth-copy.js",
       "key": "wrongCredentials",
       "en": "The email or password is not right. Check both, or reset your password.",
-      "fa": "ایمیل یا رمز عبور درست نیست. هر دو را بررسی کنید یا رمز را بازیابی کنید.",
+      "fa": "ایمیل یا رمز عبور درست نیست. هر دو را بررسی کنید یا رمز عبور را بازیابی کنید.",
       "ps": "برېښنالیک یا پټنوم سم نه دی. دواړه وګورئ یا پټنوم بیا جوړ کړئ.",
       "status": "PENDING"
     },
@@ -1579,7 +1579,7 @@
       "source": "src/auth-copy.js",
       "key": "emailInUse",
       "en": "An account already uses this address. Sign in instead, or reset the password. If you made it with Google, continue with Google.",
-      "fa": "حسابی از قبل با این نشانی وجود دارد. وارد شوید یا رمز را بازیابی کنید. اگر آن را با گوگل ساخته‌اید، با گوگل ادامه دهید.",
+      "fa": "حسابی از قبل با این نشانی وجود دارد. وارد شوید یا رمز عبور را بازیابی کنید. اگر آن را با گوگل ساخته‌اید، با گوگل ادامه دهید.",
       "ps": "په دې پته مخکې حساب شته. ننوځئ یا پټنوم بیا جوړ کړئ. که مو له ګوګل سره جوړ کړی، له ګوګل سره دوام ورکړئ.",
       "status": "PENDING"
     },
@@ -1587,7 +1587,7 @@
       "source": "src/auth-copy.js",
       "key": "weakPassword",
       "en": "Choose a longer password that is harder to guess.",
-      "fa": "رمز بلندتری انتخاب کنید که حدس زدنش سخت‌تر باشد.",
+      "fa": "رمز عبور بلندتری انتخاب کنید که حدس زدنش سخت‌تر باشد.",
       "ps": "اوږد پټنوم وټاکئ چې اټکل یې ګران وي.",
       "status": "PENDING"
     },
@@ -1683,7 +1683,7 @@
       "source": "src/auth-copy.js",
       "key": "linkTitle",
       "en": "Use your password once to link Google",
-      "fa": "برای وصل کردن گوگل یک بار با رمز وارد شوید",
+      "fa": "برای وصل کردن گوگل یک بار با رمز عبور وارد شوید",
       "ps": "د ګوګل د نښلولو لپاره یو ځل په پټنوم ننوځئ",
       "status": "PENDING"
     },
@@ -1691,7 +1691,7 @@
       "source": "src/auth-copy.js",
       "key": "linkBody",
       "en": "{email} already has a BursYar account with a password. Sign in with that password once and Google will be added to the same account, so you keep one record.",
-      "fa": "برای {email} از قبل یک حساب بورس‌یار با رمز عبور وجود دارد. یک بار با همان رمز وارد شوید تا گوگل به همان حساب افزوده شود و فقط یک پرونده داشته باشید.",
+      "fa": "برای {email} از قبل یک حساب بورس‌یار با رمز عبور وجود دارد. یک بار با همان رمز عبور وارد شوید تا گوگل به همان حساب افزوده شود و فقط یک پرونده داشته باشید.",
       "ps": "{email} مخکې د پټنوم سره د بورس‌یار حساب لري. یو ځل په همغه پټنوم ننوځئ چې ګوګل همغه حساب ته ور زیات شي او یوازې یو ریکارډ ولرئ.",
       "status": "PENDING"
     },
@@ -1875,7 +1875,7 @@
       "source": "src/auth-copy.js",
       "key": "changePassword",
       "en": "Email me a password change link",
-      "fa": "پیوند تغییر رمز را برایم ایمیل کنید",
+      "fa": "پیوند تغییر رمز عبور را برایم ایمیل کنید",
       "ps": "د پټنوم د بدلولو لینک راته ولېږئ",
       "status": "PENDING"
     },

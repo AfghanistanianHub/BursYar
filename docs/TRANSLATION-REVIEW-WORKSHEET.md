@@ -91,3 +91,16 @@ Scope: `src/verifications.js` (`verificationCopy`) — the request form, the sta
 | official | Open the issuer's official verification page | باز کردن صفحهٔ رسمی تأیید صادرکننده | د صادرونکي رسمي تایید پاڼه پرانیزئ |  | PENDING |
 
 Reviewer rule for this section: a translation passes only if it makes clear that BursYar records a request and cannot itself confirm authenticity. Any wording that reads as an approval, a stamp or a guarantee must be corrected before release marketing mentions verification.
+
+## Sign-in and account (`src/auth-copy.js`)
+
+All 92 sign-in strings are PENDING in `docs/TRANSLATION-REVIEW.json`. The rows below are the ones a reviewer should settle first. A "Correction" here is a proposal from a non-native review; it is not applied to the live strings and is not an approval.
+
+| Key | English (source) | Farsi/Dari (current) | Pashto (current) | Correction | Status |
+|---|---|---|---|---|---|
+| signedInAs | Signed in as | وارد شده به‌عنوان | ننوتلی په توګه | Pashto: «په توګه» needs «د … په توګه» around the name, but here it stands before «: name». Proposed: «ننوتلی حساب». | PENDING |
+| signingIn | Signing in… | در حال ورود… | ننوتل روان دی… | Pashto: infinitive nouns usually take plural agreement. Proposed: «ننوتل روان دي…» (the wording before be64181). | PENDING |
+| showLabel | Show password | نمایش رمز عبور | پټنوم وښایاست | Pashto: the standard polite imperative is «وښایئ». Proposed: «پټنوم وښایئ». | PENDING |
+| (Dari terminology) | password | رمز عبور | پټنوم | Dari now uses «رمز عبور» in every password string (resetIntro, wrongCredentials, emailInUse, weakPassword, linkTitle, linkBody, changePassword). Confirm that the full term reads naturally where it repeats. | PENDING |
+
+Reviewer rule for this section: one term per concept in each language (Dari «رمز عبور», «ایمیل», «ورود»; Pashto «پټنوم», «برېښنالیک», «ننوتل»), and no wording that suggests creating an account grants private storage or AI.
