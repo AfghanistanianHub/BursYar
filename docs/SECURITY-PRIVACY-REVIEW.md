@@ -36,8 +36,15 @@ serialiser actually sends and asserts none of those values appear.
    provider. Only an explicit `false` from the scanner permits a third-party
    call; a detection is a `422`, and an absent, failing, timed-out or
    non-boolean answer is a `503` with no model request and no quota reserved.
-   See [PRIVACY-SCANNER-DEPLOYMENT.md](PRIVACY-SCANNER-DEPLOYMENT.md) for the
-   separate installation and deployment requirements.
+   The scanner uses labelled email, phone, passport, date-of-birth, address,
+   full-name and Afghan Tazkira/national-ID patterns in English, Dari/Pashto;
+   it is not a comprehensive personal-data detector. See
+   [PRIVACY-SCANNER-DEPLOYMENT.md](PRIVACY-SCANNER-DEPLOYMENT.md) for the
+   separate installation, runtime readiness and deployment requirements.
+   The authenticated `GET /api/privacy/scanner` route runs two fixed synthetic
+   probes and reports only fixed readiness fields; it accepts no source text,
+   calls no model and reserves no quota. Deterministic assessment remains
+   available when the scanner is failing.
 4. **Spending + quota** — `engine/spending.js` triple-gate;
    `engine/remote-quota.js` (Supabase CAS RPC, SHA-256 UID) or `engine/quota.js`
    (SQLite WAL, owner-only). No retries or refunds; failures consume the
@@ -93,9 +100,16 @@ Every hop of a redirect chain is validated, not only the first. `engine/source-f
 - **UNVERIFIED**: production applied-state of Firestore rules and Supabase SQL;
   backups unconfirmed.
 - **UNVERIFIED**: currently-serving Render/Vercel SHAs (no hosting API access).
-- **UNVERIFIED**: whether any deployment has the mandatory privacy scanner
-  installed; `GET /health` does not report it. Until an owner provisions
-  `BURSYAR_PRESIDIO_PYTHON`, every external AI reading is fail-closed.
+- **UNVERIFIED**: whether any live deployment has the mandatory privacy scanner
+  installed. The authenticated `GET /api/privacy/scanner` probe now reports only
+  fixed readiness fields; `GET /health` still does not report scanner readiness.
+  Until an owner provisions `BURSYAR_PRESIDIO_PYTHON` and confirms that probe,
+  every external AI reading is fail-closed.
+- **Not comprehensive PII detection**: the reviewed pattern set covers labelled
+  email, phone, passport, date of birth, address, full name and Afghan
+  Tazkira/national ID in EN/FA/PS. Unlabelled details and other national-ID
+  formats can pass; institution addresses/names may be flagged by reviewed
+  labels. Human review of the pattern set is pending.
 - Human semantic + Dari/Pashto fluency review pending
   (`docs/TRANSLATION-REVIEW.json`: `PENDING_HUMAN_REVIEW`).
 - Live document file-upload UI check unfinished.

@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {once} from 'node:events';
 import {createInferenceServer} from './http.js';
 import {createPresidioGuard} from './presidio.js';
 import {authorizeAnalysisContext} from './provider-policy.js';
 import {createProvider,BEDROCK_MODELS} from './providers.js';
 import {evidencePrompt} from './evidence.js';
+import {createScholarshipCatalog} from './deterministic.js';
 import {DocumentStore} from './documents.js';
 
 const projectId='demo-bursyar';
@@ -43,6 +45,22 @@ async function runGateway(policyContextForRequest, privacyGuard, body=requestBod
 }
 const outcome=({status,calls,reservations})=>({status,calls,reservations});
 
+async function runPrivacyReadiness(privacyGuard,{headers={'authorization':'Bearer token',origin:'http://127.0.0.1:5173'}}={}){
+ let calls=0,reservations=0;
+ const server=createInferenceServer({
+  projectId,origin:'http://127.0.0.1:5173',
+  verify:async()=>({uid:'test-user',aud:projectId,iss:'https://securetoken.google.com/'+projectId,bursyarDemo:true,firebase:{sign_in_provider:'google.com'}}),
+  quota:{reserve:()=>{reservations++;}},
+  infer:async()=>{calls++;return '{}';},
+  privacyGuard
+ });
+ server.listen(0,'127.0.0.1');await once(server,'listening');
+ try{
+  const response=await fetch('http://127.0.0.1:'+server.address().port+'/api/privacy/scanner',{headers});
+  return {status:response.status,body:await response.json(),calls,reservations};
+ }finally{await new Promise((resolve,reject)=>server.close(err=>err?reject(err):resolve()));}
+}
+
 test('no resolver denies analysis before provider or quota',async()=>{
  assert.deepEqual(outcome(await runGateway(undefined)),{status:403,calls:0,reservations:0});
 });
@@ -77,11 +95,16 @@ test('real Presidio guards the analysis route before quota and inference', {
   ['en','Send the letter to sample@example.test. Applications close January 10.'],
   ['fa','شماره پاسپورت: AB۱۲۳۴۵۶. آخرین مهلت ثبت درخواست ۳۰ نوامبر است.'],
   ['ps','د اړیکې شمېره: ۰۷۰۰ ۱۲۳ ۴۵۶. غوښتنلیک باید پر وخت وسپارل شي.'],
+  ['en','Date of birth: 2004-05-12. Applications close January 10.'],
+  ['fa','نشانی منزل: سرک ۱۲، کابل، افغانستان.'],
+  ['ps','بشپړ نوم: زرمینه بېلګه. غوښتنلیک باید پر وخت وسپارل شي.'],
+  ['en','Tazkira number: 1403123456789. Applications close January 10.'],
  ]){
   assert.deepEqual(outcome(await runGateway(metaPolicy,guard,{...requestBody,language,text})),{status:422,calls:0,reservations:0},language);
  }
  for(const [language,text] of [
   ['en','Applicants must provide a transcript. IELTS 6.5 and GPA 3.4/4. Deadline: 2027-01-15.'],
+  ['en','Date of submission: 2027-01-15. The scholarship name is Synthetic Award.'],
   ['fa','متقاضیان باید ریزنمرات داشته باشند. آخرین مهلت ثبت درخواست ۳۰ نوامبر است.'],
   ['ps','غوښتونکي باید د زده کړو اسناد ولري. غوښتنلیک باید پر وخت وسپارل شي.'],
  ]){
@@ -92,6 +115,84 @@ test('real Presidio guards the analysis route before quota and inference', {
 test('missing privacy scanner must stop third-party analysis',async()=>{
  assert.deepEqual(outcome(await runGateway(metaPolicy,null,requestBody,true)),{status:503,calls:0,reservations:0});
  assert.deepEqual(outcome(await runGateway(metaPolicy,async()=>false,requestBody,true)),{status:200,calls:1,reservations:1});
+});
+
+test('authenticated scanner readiness uses two fixed synthetic probes and never calls a provider or quota',async()=>{
+ const seen=[];
+ const guard=async text=>{
+  seen.push(text);
+  return text.includes('synthetic.readiness@example.test');
+ };
+ const ready=await runPrivacyReadiness(guard);
+ assert.equal(ready.status,200);
+ assert.deepEqual(ready.body,{state:'ready',configured:true,reason:'synthetic_self_test_passed'});
+ assert.equal(ready.calls,0);assert.equal(ready.reservations,0);
+ assert.equal(seen.length,2);
+ assert.match(seen[0],/synthetic\.readiness@example\.test/);
+ assert.equal(seen[1],'Applicants must provide an academic transcript.');
+
+ const missing=await runPrivacyReadiness(null);
+ assert.equal(missing.status,200);
+ assert.deepEqual(missing.body,{state:'unavailable',configured:false,reason:'not_configured'});
+ assert.equal(missing.calls,0);assert.equal(missing.reservations,0);
+
+ const failing=await runPrivacyReadiness(async()=>{throw Error('spawn ENOENT for /opt/private/venv/bin/python');});
+ assert.equal(failing.status,200);
+ assert.deepEqual(failing.body,{state:'unavailable',configured:true,reason:'scanner_unavailable'});
+ assert.ok(!JSON.stringify(failing.body).includes('/opt/private'));
+ assert.equal(failing.calls,0);assert.equal(failing.reservations,0);
+
+ const unauthenticated=await runPrivacyReadiness(guard,{headers:{origin:'http://127.0.0.1:5173'}});
+ assert.equal(unauthenticated.status,401);
+ const foreign=await runPrivacyReadiness(guard,{headers:{authorization:'Bearer token',origin:'https://evil.example'}});
+ assert.equal(foreign.status,403);
+});
+
+test('deterministic assessment remains available while the external privacy scanner is failing',async()=>{
+ const documents=DocumentStore.memory();
+ const sourceText='Applicants must hold a bachelor degree.';
+ const program={
+  id:'synthetic-privacy-outage-test',coverageComplete:true,sourceUrl:'https://example.edu/award',sourceText,
+  sourceDigest:createHash('sha256').update(sourceText).digest('hex'),
+  review:{status:'approved',sourceVerification:'official_source_reviewed',reviewedAt:'2026-10-29',expiresAt:'2030-01-01T00:00:00Z'},
+  rules:[{id:'degree',type:'minimum_degree',minimum:'bachelor',sourceExcerpt:sourceText}],
+ };
+ let providerCalls=0,reservations=0,scannerCalls=0;
+ const logs=[];
+ const server=createInferenceServer({
+  projectId,origin:'http://127.0.0.1:5173',
+  verify:async()=>({uid:'test-user',aud:projectId,iss:'https://securetoken.google.com/'+projectId,bursyarDemo:true,firebase:{sign_in_provider:'google.com'}}),
+  quota:{reserve(){reservations++;}},
+  providers:{meta:{provider:'meta',model:'muse-spark-1.3',available:true,infer:async()=>{providerCalls++;return '{}';},reservationUnits:()=>1}},
+  documents,catalog:createScholarshipCatalog([program]),policyContextForRequest:metaPolicy,
+  privacyGuard:async()=>{scannerCalls++;throw Error('scanner unavailable');},
+  diagnose:record=>logs.push(record)
+ });
+ server.listen(0,'127.0.0.1');await once(server,'listening');
+ const api=(path,method='GET',body)=>fetch('http://127.0.0.1:'+server.address().port+'/api'+path,{
+  method,headers:{authorization:'Bearer token','content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{})
+ });
+ try{
+  assert.equal((await api('/profile','PUT',{consent:true,values:{degree:'bachelor'}})).status,200);
+  const assessed=await api('/evaluate','POST',{scholarshipId:program.id});
+  assert.equal(assessed.status,200);
+  const result=await assessed.json();
+  assert.equal(result.summary,'met');assert.equal(result.externalInference,false);
+  assert.equal(result.results[0].status,'met');
+  assert.deepEqual({scannerCalls,providerCalls,reservations},{scannerCalls:0,providerCalls:0,reservations:0});
+
+  const text='Applicants must hold a bachelor degree before the deadline and provide a transcript.';
+  const refused=await api('/analyze','POST',{text,sourceUrl:program.sourceUrl,language:'en'});
+  assert.equal(refused.status,503);
+  assert.deepEqual({scannerCalls,providerCalls,reservations},{scannerCalls:1,providerCalls:0,reservations:0});
+  assert.equal(logs.length,1);
+  assert.deepEqual({...logs[0],requestId:undefined},{event:'analysis_refused',requestId:undefined,stage:'privacy',reason:'privacy_guard_unavailable',status:503,provider:'meta'});
+  assert.ok(!JSON.stringify(logs).includes(text));
+  assert.ok(!JSON.stringify(logs).includes('scanner unavailable'));
+ }finally{
+  await new Promise((resolve,reject)=>server.close(err=>err?reject(err):resolve()));
+  documents.close();
+ }
 });
 
 // A screening failure is not a finding. Each of these previously fell through
@@ -194,7 +295,7 @@ test('only a self-hosted model may be reached without the local scanner',async()
 
 test('a refused analysis logs which gate refused it, never the text, uid or scanner detail',async()=>{
  // Synthetic text carrying a value the scanner would flag, so a leak would show.
- const body={...requestBody,text:'Applications close soon. Write to zarmeena.synthetic@example.edu for help.'};
+ const body={...requestBody,text:'Applications close soon. Write to zarmeena.synthetic@example.edu. Date of birth: 2004-05-12. Full name: Zarmeena Synthetic. Home address: 12 Example Street, Kabul. Tazkira number: 1403123456789.'};
  for(const [label,guard,expected] of [
   ['detected',async()=>true,'personal_details_found'],
   ['unavailable',async()=>{throw Error('spawn ENOENT for /opt/private/venv/bin/python');},'privacy_guard_unavailable'],
@@ -205,7 +306,7 @@ test('a refused analysis logs which gate refused it, never the text, uid or scan
   const record=logs[0];
   assert.equal(record.event,'analysis_refused');assert.equal(record.stage,'privacy');assert.equal(record.reason,expected);
   const serialized=JSON.stringify(record);
-  for(const secret of ['zarmeena.synthetic@example.edu','Applications close soon','test-user','Bearer token','/opt/private/venv','ENOENT']){
+  for(const secret of ['zarmeena.synthetic@example.edu','Applications close soon','2004-05-12','Zarmeena Synthetic','12 Example Street','1403123456789','test-user','Bearer token','/opt/private/venv','ENOENT']){
    assert.ok(!serialized.includes(secret),`${label}: the log must not contain ${JSON.stringify(secret)}`);
   }
   // It carries only the allowlisted correlation and provider facts.

@@ -1,123 +1,160 @@
-# Privacy scanner: installation and deployment requirements
+# Privacy scanner: installation, readiness and deployment
 
-The local privacy scanner is the gate that stands between a student's pasted
-source text and every external model provider. This document records the two
-separate steps an operator has to perform, because conflating them is how a
-deployment ends up reporting healthy while silently refusing all AI analysis —
-or, before the fix recorded below, reporting a personal-data finding that was
+The local privacy scanner is the gate between a student's pasted source text and
+every external model provider. Installation, runtime readiness and deployment are
+three separate steps. Conflating them is how a deployment reports healthy while
+excluding all AI analysis, or, before 2026-12-17, reports a detection that was
 never made.
 
-Status: **code complete on the integration branch. Not provisioned on any
-deployment.** No production configuration was changed.
+Status: **prepared on `work/rc-integration-2026-12-16`; not provisioned on any
+live deployment.** No production environment or configuration was changed.
 
 ## 1. Why it is mandatory
 
 `engine/http.js` refuses any request to a third-party provider (Meta, Groq,
 Amazon Bedrock, Gemini, Experiential) unless the scanner returns an explicit
-booleans answer. The single exception is the `self_hosted` provider, which calls
-a loopback model that is not a third party.
-
-The gateway distinguishes three outcomes, and only one of them is a finding:
+boolean answer. The single exception is `self_hosted`, which calls a loopback
+model that is not a third party.
 
 | Scanner outcome | HTTP | Logged reason | Meaning |
 | --- | --- | --- | --- |
 | `false` | proceeds | — | Screened, nothing detected |
-| `true` | `422` | `personal_details_found` | Screened, contact/identity data detected |
-| anything else — absent, non-callable, thrown, timed out, non-boolean | `503` | `privacy_guard_unavailable` or `privacy_guard_inconclusive` | **Not screened.** No model request, no quota reserved |
+| `true` | `422` | `personal_details_found` | Screened, selected contact/identity data detected |
+| anything else — absent, non-callable, thrown, timed out, non-boolean | `503` | `privacy_guard_unavailable` or `privacy_guard_inconclusive` | **Not screened.** No model request and no quota reserved |
 
-Before this change the third row was collapsed into the second: a scanner that
-timed out, was missing, or returned an unexpected value produced the same `422`
-"Remove personal contact or identity details" message as a real detection. That
-told the student their text contained personal data the system had never looked
-for, and it made a screening outage indistinguishable from a finding in the
-logs. Both are now separate.
+A screening failure is never reported as a detection.
 
 ## 2. Installation (a build step)
 
-Install the pinned scanner into an isolated virtual environment. The gateway
-executes it with `-I -B`, so no site-packages or bytecode from the host leaks in
-and nothing is written beside the venv.
+`engine/requirements-presidio.txt` pins `presidio-analyzer==2.2.360`. Presidio
+2.2.360 supports Python `>=3.9,<3.14`; **do not use Render's current default
+Python 3.14**. Pin Python `3.12.16` for the review build.
+
+The checked-in installer creates an isolated, cleared virtual environment,
+installs binary wheels only, checks the installed analyzer version, and runs two
+fixed synthetic scanner decisions. It never includes a real document or profile.
 
 ```sh
-python -m venv /absolute/private/bursyar-presidio
-/absolute/private/bursyar-presidio/bin/python -m pip install --only-binary=:all: \
-  -r engine/requirements-presidio.txt
+# Local or CI checkout; VENV may be absolute or relative to the checkout.
+BURSYAR_PRESIDIO_VENV="$PWD/.bursyar-presidio" \
+  node scripts/install-presidio.mjs
 ```
 
-`engine/requirements-presidio.txt` pins `presidio-analyzer==2.2.360`. The
-`--only-binary=:all:` flag makes a missing wheel fail loudly instead of
-compiling an unpinned transitive dependency.
+The installer:
 
-The scanner itself is `engine/presidio_scan.py`. It reads at most 48 KiB of
-UTF-8 from stdin, normalises with NFKC, and prints exactly `blocked` or `clear`.
-It returns a decision, never the matching text.
+1. creates the venv with `python3 -m venv --clear`;
+2. rejects Python outside `>=3.9,<3.14`;
+3. runs `pip install --no-cache-dir --only-binary=:all: -r engine/requirements-presidio.txt`;
+4. requires the installed `presidio-analyzer` version to be exactly `2.2.360`;
+5. requires one fixed synthetic address to return `blocked` and one fixed clean
+   sentence to return `clear`;
+6. prints the absolute runtime executable path for the service setting.
 
-### What it detects
+`.bursyar-presidio/` is ignored by Git. The gateway executes the worker with
+`-I -B`, so host site-packages cannot leak in and no bytecode is written beside
+the runtime.
 
-Selected contact and identity patterns only: email addresses, international and
-labelled telephone numbers, and labelled passport numbers, in English, Dari and
-Pashto. It is **not** a general personal-data detector. A name, an address, a
-date of birth or a national ID number in another format will pass. This is a
-documented limit, not a claim of comprehensive screening.
-
-### CI coverage
-
-`.github/workflows/web-checks.yml` (`presidio-integration`) creates that venv,
-installs the pinned wheel, and runs the real scanner against the real analysis
-route with synthetic English, Dari and Pashto text:
+The CI job `presidio-integration` in `.github/workflows/web-checks.yml` runs
+that same installer with setup-python 3.12 and then:
 
 ```sh
 node --test engine/tests/presidio.test.js engine/provider-gateway.test.js
 ```
 
-The recognised patterns must stop the request before any quota or provider call;
-the clean examples reach only a fake provider. No language model is installed and
-no deployment is enabled by that job.
+### What it detects — and what passes
 
-## 3. Deployment (a separate, deliberate step)
+The pattern set is deliberately labelled and limited. It now covers:
 
-Installation does nothing on its own. The gateway reads the path from the
-environment on every start:
+- email addresses;
+- international and labelled telephone numbers;
+- labelled passport/travel-document numbers;
+- labelled dates of birth;
+- labelled home/postal/mailing addresses;
+- labelled full/application names;
+- labelled Afghan Tazkira/national-ID numbers.
 
-| Variable | Required | Value |
-| --- | --- | --- |
-| `BURSYAR_PRESIDIO_PYTHON` | For any external provider | Absolute path to the venv's `python` inside the deployed container |
+Labels are accepted in English, Dari/Persian and Pashto. The scanner reads at
+most 48 KiB of UTF-8, normalises with NFKC, and prints exactly `blocked` or
+`clear`; it never returns the matching text.
 
-Notes that have caught previous rollouts:
+**Limits, not a comprehensive detector:** unlabelled names, unlabelled addresses,
+unlabelled dates of birth, unlabelled Tazkira numbers, most national-ID formats
+outside the reviewed labels, and free-text identity details can pass. Institution
+or scholarship-office addresses and names may be flagged when they use a reviewed
+label. The pattern set needs human review before any broad privacy claim is made
+to applicants.
 
-- The path must be **absolute** and must exist *inside the running container*.
-  A path from a developer machine, or from a build stage that is not copied into
-  the runtime image, produces `privacy_guard_unavailable` on every request.
-- A relative path is rejected at startup: `createPresidioGuard` throws, the
-  server logs `Privacy scanner configuration invalid; third-party inference
-  remains blocked.`, and it keeps running in a fail-closed state. Deterministic
-  assessment, documents, plans and source retrieval stay available.
-- The Render blueprint (`render.yaml`) does not set it and should not: a path is
-  environment-specific. Set it in the host's environment settings.
-- `GET /health` is **not** proof that the scanner works. It reports provider
-  configuration, not scanner readiness. The only honest check is an
-  authenticated synthetic request that is expected to be refused at 422.
+## 3. Runtime readiness (a separate, authenticated check)
 
-### Verifying a deployment
+`GET /api/privacy/scanner` is an authenticated, same-origin capability probe.
+It accepts no body, calls no model, reserves no quota and uses only two fixed
+synthetic strings: `Synthetic contact: synthetic.readiness@example.test` and
+`Applicants must provide an academic transcript.`
 
-1. Send an authenticated `/api/analyze` request whose text contains a synthetic
-   email address. Expect `422` with `code: personal_details_found` in the log.
-2. Send one with clean scholarship text. Expect `200`.
-3. Both steps must be on the same commit and the same container.
+It returns only fixed, non-sensitive fields:
 
-Step 1 returning `503` means the scanner is not deployed even though the
-provider is configured. Step 2 returning `503` means the scanner is present but
-failing on clean input. Neither is a pass.
+```json
+{"state":"ready","configured":true,"reason":"synthetic_self_test_passed"}
+```
 
-## 4. Current blockers and human decisions
+Other reasons are `not_configured`, `configuration_invalid`, `scanner_unavailable`
+and `self_test_failed`. No executable path, environment value, source text,
+account identifier or match is returned or logged.
 
-1. **No deployment has the scanner provisioned.** Every external AI reading is
-   therefore fail-closed in production. This is the intended secure default, not
-   a defect, but it means the AI reading feature is unavailable until an owner
-   provisions the venv and sets the path.
-2. **Provisioning is an owner decision** and a change to production
-   configuration. It was deliberately not performed here.
-3. **The pattern set needs review** before any claim of privacy protection is
-   made to applicants. It detects three categories, not personal data generally.
-4. **Dari and Pashto review is outstanding** for the 422 message shown to
-   students (`src/analyzer.js`), as for all fa/ps copy.
+This proves that the configured executable resolves to a Python runtime that
+imports Presidio and answers both synthetic probes. It is not a live student-text
+screening result and does not replace an authenticated `/api/analyze` check.
+`GET /health` still does **not** report scanner readiness.
+
+## 4. Deployment (a separate, owner-approved step)
+
+The review backend is the separate manual Render service
+`https://bursyar-release-review.onrender.com`, not in `render.yaml`. Repository
+configuration alone does not change that service: installing the scanner there
+requires an owner to set its build command and environment.
+
+On the **review service only**, set:
+
+| Setting | Value |
+| --- | --- |
+| `PYTHON_VERSION` | `3.12.16` |
+| Build command | `npm ci --no-audit --no-fund && node scripts/install-presidio.mjs` |
+| Start command | unchanged: `npm run start:engine` |
+| `BURSYAR_PRESIDIO_PYTHON` | `/opt/render/project/src/.bursyar-presidio/bin/python` |
+
+The last path is the default Render checkout location. If this service has a
+different repository root, use that actual absolute path — the installer prints
+the required path at the end of its build log. Keep the path inside the running
+container and inside the service checkout. Do not set it in `render.yaml` or on
+the production service without separate approval.
+
+After saving the review configuration, Render rebuilds and deploys the review
+service. Then, using an approved review account and the review hostname:
+
+```sh
+curl -H "Authorization: Bearer <review-account-id-token>" \
+  https://bursyar-release-review.onrender.com/api/privacy/scanner
+```
+
+Expect `state: ready`. Then run one authenticated synthetic `/api/analyze`
+request expected to be refused at `422`; it must make no provider request and
+reserve no quota. Both checks must be on the same commit and container.
+
+Production rollout is a separate owner decision. Production has no external
+provider enabled today, so the gate is fail-closed but not exercised. Do not
+change production configuration until approved.
+
+## 5. Current blockers and human decisions
+
+1. The live review and production services are not yet provisioned with the
+   pinned venv. The repository installation is prepared; applying the Render
+   build/start configuration remains an owner action.
+2. `BURSYAR_PRESIDIO_PYTHON` must be set only after the review readiness probe
+   passes. A path from a developer machine or a build stage not present in the
+   runtime produces `privacy_guard_unavailable` on every request.
+3. The pattern set is not a comprehensive personal-data detector; review the
+   added labels and false-positive limits before making claims to applicants.
+4. Dari and Pashto human review remains outstanding for the 422 message and all
+   fa/ps product copy.
+5. `GET /health` remains provider-configuration telemetry only; use the
+   authenticated scanner readiness route and synthetic analysis checks.

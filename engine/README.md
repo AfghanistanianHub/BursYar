@@ -28,20 +28,29 @@ disagreement or worker failure. It does not enable Trafilatura on a deployment.
 
 Install `engine/requirements-presidio.txt` in a Python virtual environment and
 set `BURSYAR_PRESIDIO_PYTHON` to that environment's absolute Python executable.
-This is **required for any external provider** (Meta, Groq, Bedrock, Gemini,
-Experiential); only the self-hosted loopback model runs without it. Without it,
-every external analysis request is refused at 503 before quota or transport.
-Deterministic assessment, documents, plans and source retrieval stay available.
+Use Python `>=3.9,<3.14`; the review build pins 3.12.16 and can install with
+`node scripts/install-presidio.mjs`. This is **required for any external
+provider** (Meta, Groq, Bedrock, Gemini, Experiential); only the self-hosted
+loopback model runs without it. Without it, every external analysis request is
+refused at 503 before quota or transport. Deterministic assessment, documents,
+plans and source retrieval stay available.
 
-The worker returns a decision without returning matching text. Three outcomes are
-distinct: `false` proceeds, `true` is a 422 finding, and an absent, failing,
+The worker returns a decision without returning matching text. Three outcomes
+are distinct: `false` proceeds, `true` is a 422 finding, and an absent, failing,
 timed-out or non-boolean answer is a 503 — never reported to the student as a
-detection. Installation and deployment are separate steps; see
+detection. Installation, readiness and deployment are separate steps; see
 [docs/PRIVACY-SCANNER-DEPLOYMENT.md](../docs/PRIVACY-SCANNER-DEPLOYMENT.md).
 
-The Presidio recognizers cover selected email addresses, telephone numbers, and
-labeled passport numbers. This pattern-based check does not detect every kind
-of personal information and does not change original evidence.
+The authenticated `GET /api/privacy/scanner` self-test uses only two fixed
+synthetic strings and returns fixed readiness fields. It accepts no source text
+and never calls a provider or reserves quota; it is not a claim about a student
+document.
+
+The Presidio recognizers cover selected labelled email addresses, telephone
+numbers, passport numbers, dates of birth, addresses, full names and Afghan
+Tazkira/national-ID numbers in English, Dari and Pashto. This pattern-based
+check does not detect every kind of personal information and does not change
+original evidence.
 
 CI exercises the actual MIT-licensed [Presidio](https://mcr.microsoft.com/en-us/product/presidio-analyzer/about)
 worker and the real analysis route with synthetic English, Dari, and Pashto text.
@@ -51,6 +60,7 @@ no language model and does not enable the scanner on a deployment. To run the
 same checks locally:
 
 ```sh
-BURSYAR_TEST_PRESIDIO_PYTHON=/absolute/path/to/venv/bin/python \
+BURSYAR_PRESIDIO_VENV="$PWD/.bursyar-presidio" node scripts/install-presidio.mjs
+BURSYAR_TEST_PRESIDIO_PYTHON="$PWD/.bursyar-presidio/bin/python" \
   node --test engine/tests/presidio.test.js engine/provider-gateway.test.js
 ```

@@ -93,9 +93,9 @@ jobs:
           python-version: '3.12'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Install the optional privacy scanner in an isolated virtual environment
-        run: |
-          python -m venv "$RUNNER_TEMP/bursyar-presidio"
-          "$RUNNER_TEMP/bursyar-presidio/bin/python" -m pip install --only-binary=:all: -r engine/requirements-presidio.txt
+        env:
+          BURSYAR_PRESIDIO_VENV: ${{ runner.temp }}/bursyar-presidio
+        run: node scripts/install-presidio.mjs
       - name: Verify real privacy scanner and its gateway boundary
         env:
           BURSYAR_TEST_PRESIDIO_PYTHON: ${{ runner.temp }}/bursyar-presidio/bin/python
