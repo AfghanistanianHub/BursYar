@@ -152,6 +152,13 @@ html[dir="rtl"] #student-dashboard #dashboard-language { padding-inline: 12px 34
 }
 .dashboard-account #account-controls button:hover { background: var(--paper-2); border-color: var(--navy-2); }
 .dashboard-account #account-controls p { margin: 10px 0 0; font-size: var(--text-caption); color: var(--muted); line-height: 1.55; }
+.dashboard-account #account-controls .bx-account-identity { color: var(--ink); font-weight: 600; }
+.dashboard-account #account-controls .bx-auth-verify { display: grid; gap: 4px; margin-block-start: 10px; padding: 10px 12px; border: 1px solid var(--warn); border-radius: var(--r-sm); background: var(--warn-bg); }
+.dashboard-account #account-controls .bx-auth-verify strong { color: var(--warn); font-size: var(--text-caption); }
+.dashboard-account #account-controls .bx-auth-verify p { margin: 0; color: var(--ink-2); }
+.dashboard-account #account-controls .bx-auth-badge { display: inline-block; padding: 2px 10px; border-radius: var(--r-pill); background: var(--ok-bg); color: var(--ok); font-weight: 600; }
+.dashboard-account #account-controls .bx-auth-settings { display: flex; align-items: center; min-block-size: 44px; margin-block-start: 8px; padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); color: var(--navy); font-size: var(--text-caption); font-weight: 600; text-decoration: none; }
+.dashboard-account #account-controls .bx-auth-settings:hover { background: var(--paper-2); border-color: var(--navy-2); }
 
 /* ---------- Layout ---------- */
 .dashboard-layout {
@@ -523,6 +530,23 @@ html[lang="fa"] .verification-center h3, html[lang="ps"] .verification-center h3
 .dashboard-privacy .dashboard-action.danger { border-color: var(--bad); background: transparent; color: var(--bad); }
 .dashboard-privacy .dashboard-action.danger:hover { background: var(--bad-bg); color: var(--bad); }
 .privacy-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+/* Download and delete are two separate blocks; the delete block carries the
+   danger colour on its edge as well as its button. */
+.privacy-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--s3); }
+.privacy-block { display: grid; gap: var(--s2); align-content: start; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--paper); }
+.privacy-block h3 { margin: 0; font-size: var(--text-body); }
+.privacy-block .dashboard-action { justify-self: start; }
+.privacy-block-danger { border-inline-start: 4px solid var(--bad); }
+.account-methods { display: grid; grid-template-columns: max-content 1fr; gap: 6px var(--s4); margin: 0; }
+.account-methods > div { display: contents; }
+.account-methods dt { font-weight: 600; }
+.account-methods dd { margin: 0; color: var(--muted); }
+.account-methods dd[data-connected="true"] { color: var(--ok); font-weight: 600; }
+.dashboard-security h3 { margin: 0; font-size: var(--text-small); }
+.account-email bdi { font-weight: 600; }
+.account-verify-badge { display: inline-block; padding: 2px 10px; border-radius: var(--r-pill); font-size: var(--text-caption); font-weight: 600; background: var(--warn-bg); color: var(--warn); }
+.account-verify-badge[data-verified="true"] { background: var(--ok-bg); color: var(--ok); }
+#student-dashboard .dashboard-security .dashboard-action:not(:hover) { background: var(--surface); color: var(--navy); }
 .privacy-status { font-size: var(--text-caption); min-height: 1.2rem; margin: 0; }
 .privacy-note { font-size: var(--text-micro); color: var(--muted); margin: 0; }
 html[dir="rtl"] :is(.verification-center h3, .dashboard-privacy h2) { font-family: var(--font-ui); line-height: var(--lh-head); }
