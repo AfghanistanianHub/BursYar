@@ -57,7 +57,7 @@ Vercel builds a preview for every push to this branch. `b26c803` was READY as `b
 
 ## Still open
 
-1. **PR #168: not merged, because it is superseded.** Two of its five commits (`cd1aa6e` AI consent, `7dfc52c` chapter anchors) are already in this branch. For the other three, 207 of 216 added lines are already here. The remaining 9 were deliberately changed later: the chapter scroll offset, the privacy-section count (3 to 4 in `4b3ef22`), the research notice and example badge (today), and the matrix's scroll reset. Merging would undo those through its four conflicts. Its only unique file is a CI workflow that triggers solely on the #168 branch. The PR can be closed as superseded by #160; it is left open for the owner to close.
+1. **PR #168: not merged, because it is superseded.** Two of its five commits (`cd1aa6e` AI consent, `7dfc52c` chapter anchors) are already in this branch. For the other three, 207 of 216 added lines are already here. The remaining 9 were deliberately changed later: the chapter scroll offset, the privacy-section count (3 to 4 in `4b3ef22`), the research notice and example badge (today), and the matrix's scroll reset. Merging would undo those through its four conflicts. Its only unique file is a CI workflow that triggers solely on the #168 branch. It was closed as superseded by #160, with an explanatory comment. Its branch is kept, so it can be reopened.
 2. **Mobile tab bar.** It is kept as a 3 × 2 grid. One row of six would squeeze the labels at 320 px.
 3. **Selects.** The public tools keep native select arrows (a documented decision), while the dashboard uses a custom chevron.
 4. **Translations.** The two new fa/ps picker strings await fluent review, like the other pending strings.
