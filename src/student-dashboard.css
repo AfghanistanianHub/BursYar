@@ -945,6 +945,10 @@ html[dir="rtl"] .journey-review-case { padding: 18px 0 18px 18px; }
 #student-dashboard {
   --dashboard-control-measure: 42rem;
   --dashboard-section-measure: 52rem;
+  /* Workspace micro text carries status (met, not met, unknown), provenance
+     and evidence notes, so it is read, not glanced at: 13px in every
+     language, as Pashto already had. Homepage art keeps the 11px token. */
+  --text-micro: .8125rem;
 }
 html[lang="ps"] #student-dashboard {
   --text-caption: .9375rem;

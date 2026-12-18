@@ -969,6 +969,9 @@ html:is([lang=fa],[lang=ps]) .site :is(.assistant h2,.aw-head h2,#workspace-over
  .site #profile-form { max-inline-size:none; }
  .site #profile-form>.profile-field { min-inline-size:0; }
  .site #profile-form>.profile-field textarea { min-block-size:100px; }
+ /* Where a value came from (declared, read from a document, issuer-verified)
+    is provenance, not decoration: caption size, never the browser's smaller. */
+ #profile-form .profile-field>small[id$="-origin"] { font-size:var(--text-caption); line-height:1.45; color:var(--muted); }
  .site #profile-form>details { border-color:var(--line); border-radius:var(--r-md); }
  .site #tools :is(#profile,#academic-evidence,#documents) { padding:clamp(12px,2vw,24px); margin-block:0 var(--s4); }
  /* Native arrow: the old field background shorthand erased the custom
