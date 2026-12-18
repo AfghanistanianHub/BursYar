@@ -245,6 +245,46 @@ html:has(.account-dialog[open]) {overflow:hidden}
 .site .account-dialog .bx-auth-browse{margin-block-start:var(--s3)}
 .site .account-dialog .bx-auth-browse:not(:hover){background:var(--surface); color:var(--navy)}
 .site .account-dialog .bx-auth-main-site,.site .account-dialog .bx-auth-main-site:not(:hover){background:var(--navy); color:white; border-color:var(--navy)}
+/* Sign-in, create-account and recovery screens inside the account dialog. The
+   dialog keeps its approved surface; these rules only give the forms rhythm,
+   44px targets, visible focus and logical (RTL-safe) placement. */
+.site .account-dialog h3{font-size:1rem; margin:0; color:var(--ink)}
+.site .account-dialog h3:focus{outline:none}
+.site .account-dialog .bx-auth-tabs{display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; background:var(--paper-2); border-radius:var(--r-sm)}
+.site .account-dialog .bx-auth-tabs button{border-color:transparent; background:transparent; color:var(--ink-2); font-weight:600}
+.site .account-dialog .bx-auth-tabs button[aria-pressed=true]{background:var(--surface); border-color:var(--line-strong); color:var(--navy); box-shadow:var(--shadow-sm)}
+.site .account-dialog .bx-auth-body{display:grid; gap:var(--s3)}
+.site .account-dialog .bx-auth-primary{background:var(--navy); color:white; border-color:var(--navy); font-weight:600}
+.site .account-dialog .bx-auth-primary:hover{background:var(--navy-2)}
+.site .account-dialog .bx-auth-or{display:flex; align-items:center; gap:var(--s3); margin:0; color:var(--muted); font-size:var(--text-caption)}
+.site .account-dialog .bx-auth-or::before,.site .account-dialog .bx-auth-or::after{content:""; flex:1; border-block-start:1px solid var(--line)}
+.site .account-dialog .bx-auth-form{gap:var(--s2)}
+.site .account-dialog .bx-auth-form label{font-weight:600; font-size:var(--text-small); color:var(--ink)}
+.site .account-dialog .bx-auth-form input:not([type=checkbox]){box-sizing:border-box; inline-size:100%; min-block-size:44px; padding:10px 12px; font:inherit;
+ color:var(--ink); background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--r-sm)}
+.site .account-dialog .bx-auth-form input[aria-invalid=true]{border-color:var(--bad); box-shadow:0 0 0 1px var(--bad)}
+.site .account-dialog :is(input,button,a):focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.site .account-dialog .bx-password{position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--s2); align-items:stretch}
+.site .account-dialog .bx-password>*{block-size:44px; min-block-size:44px; margin:0}
+.site .account-dialog .bx-password-toggle{min-inline-size:72px; background:var(--surface); color:var(--navy); font-weight:600}
+.site .account-dialog .bx-field-error{margin:0; color:var(--bad); font-size:var(--text-caption); font-weight:600}
+.site .account-dialog .bx-auth-hint{margin:0; color:var(--muted); font-size:var(--text-caption); line-height:1.55}
+.site .account-dialog .bx-auth-optional{display:grid; gap:var(--s2); margin:0; padding:var(--s3); border:1px dashed var(--line-strong); border-radius:var(--r-sm)}
+.site .account-dialog .bx-auth-optional legend{padding-inline:var(--s1); font-weight:600; font-size:var(--text-small)}
+.site .account-dialog label.sign-in-keep{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:10px; row-gap:2px; align-items:start; font-weight:500}
+.site .account-dialog label.sign-in-keep>small{grid-column:2; color:var(--muted); font-size:var(--text-micro); font-weight:400; line-height:1.5}
+.site .account-dialog label.sign-in-keep input{inline-size:22px; block-size:22px; margin:2px 0 0}
+.site .account-dialog .bx-auth-submit{background:var(--surface); color:var(--navy); border-color:var(--navy); font-weight:600}
+.site .account-dialog .bx-auth-submit:hover{background:var(--navy-soft)}
+.site .account-dialog .bx-auth-text{justify-self:start; border-color:transparent; background:transparent; color:var(--navy-2); text-decoration:underline; padding-inline:0}
+.site .account-dialog [aria-busy=true]{opacity:.75}
+.site .account-dialog button:disabled{cursor:progress}
+.site .account-dialog :is(.bx-auth-link-note,.bx-auth-verify){display:grid; gap:var(--s2); padding:var(--s3); border:1px solid var(--warn); border-radius:var(--r-sm); background:var(--warn-bg)}
+.site .account-dialog :is(.bx-auth-link-note,.bx-auth-verify) p{margin:0}
+.site .account-dialog .bx-auth-secondary{background:var(--surface); color:var(--navy)}
+.site .account-dialog .bx-auth-badge{justify-self:start; margin:0; padding:2px 10px; border-radius:var(--r-pill); background:var(--ok-bg); color:var(--ok); font-weight:600; font-size:var(--text-caption)}
+.site .account-dialog .bx-auth-settings{display:inline-flex; align-items:center; justify-content:center; color:var(--navy); text-decoration:none; font-weight:600}
+.site .account-dialog .bx-auth-after:empty{display:none}
 @media(max-width:640px){
  .site .account-dialog {
   inset:auto 0 0; margin:0 auto; inline-size:100%; max-inline-size:100%;
