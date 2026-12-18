@@ -502,7 +502,7 @@ try{
     // A signed-out #dashboard deep link opens the account dialog by itself and
     // says why; open it only if it is not already showing.
     if(!(await gpage.locator('.site details.account').evaluate(el=>el.open)))await gpage.locator('.site .account summary').click();
-    await gpage.locator('#account-controls button').first().click();
+    await gpage.locator('#account-controls button.bx-auth-primary').first().click();
     await gpage.waitForSelector('#student-dashboard #documents-mount',{timeout:10000});
     return `dashboard documents view opened at ${await gpage.evaluate(()=>location.hash)}`;
   });

@@ -79,7 +79,7 @@ try {
       await page.goto(url + '/#dashboard/assessments');
       await expect(page.locator('#top')).toBeVisible();
       if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
-      await page.locator('#account-controls button').first().click();
+      await page.locator('#account-controls button.bx-auth-primary').first().click();
       await expect(page.locator('#student-dashboard #dashboard-plan-title')).toBeVisible();
     };
     const setLanguage = async (page, language) => {
