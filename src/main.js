@@ -635,18 +635,23 @@ function renderAccountControls(){
  mountAccountPanel(root,{
   language:state.language,signedIn,account:signedInAccount,displayName:signedInName,
   hostNotice:authHostNotice(state.language),dialog,
-  onIdentity:()=>{void refreshAccount();},
+  onIdentity:()=>{void refreshAccount({identity:true});},
+  onAccountChanged:()=>{void refreshAccount();},
   onError:recordClientError
  });
  if(dialog?.open&&hadDialogFocus&&!dialog.contains(document.activeElement))dialog.querySelector('button:not([hidden]):not(:disabled),a[href]')?.focus({preventScroll:true});
 }
 // A verification check or a link changes the account without a new sign-in, so
 // Firebase sends no auth-state event: read the account again and redraw.
-async function refreshAccount(){
+// After a sign-in or sign-out the private panels remount for whoever is here
+// now; a verification or a newly linked provider keeps the same person, so their
+// drafts stay and only the account controls are redrawn.
+async function refreshAccount({identity=false}={}){
  try{const next=await currentAccount();if(next&&next.uid===signedInUid)signedInAccount=next;}catch{/* keep the last known account */}
  renderAccountControls();
- document.dispatchEvent(new Event('bursyar:identity'));
+ if(identity)document.dispatchEvent(new Event('bursyar:identity'));
 }
+document.addEventListener('bursyar:account-updated',()=>{void refreshAccount();});
 // A dashboard address is private. Signed out, it opens the account dialog with
 // a reason instead of silently showing the homepage under a #dashboard URL;
 // signing in from there keeps the address, so the requested view opens.
