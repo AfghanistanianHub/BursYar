@@ -54,7 +54,7 @@ export async function signIn(){set({uid:'${uid}',displayName:'Synthetic Student'
 export async function signOut(){set(null);}
 export async function onAuthChange(callback){listeners.add(callback);setTimeout(()=>callback(current),0);return ()=>listeners.delete(callback);}
 export async function getInferenceToken(){if(current)return current.uid;throw Object.assign(Error('Sign in required'),{code:'signInRequired'});}
-export async function getAccountCapability(){return current?{authenticated:true,enrolled:true,enrollment:'enrolled'}:{authenticated:false,enrolled:false,enrollment:'closed_pilot'};}`;
+export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return current?{authenticated:true,enrolled:true,enrollment:'enrolled'}:{authenticated:false,enrolled:false,enrollment:'closed_pilot'};}`;
 
 const results=[];
 const record=(id,step,status,detail)=>results.push({id,step,status,detail});

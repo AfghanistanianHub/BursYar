@@ -1,7 +1,9 @@
 import {setCurrentAccountId} from './research-account.js';
-import {onAuthChange,signIn,signOut} from './auth.js';
+import {onAuthChange,currentAccount} from './auth.js';
+import {mountAccountPanel} from './account-panel.js';
+import {accountSummary} from './auth-email.js';
 import {installStaleBuildReload} from './stale-build.js';
-import {signInFeedback,signInFailureMessage} from './auth-feedback.js';
+import {signInFeedback} from './auth-feedback.js';
 import {authHostNotice} from './auth-host.js';
 import {dashboardCopy} from './dashboard-copy.js';
 import {isDashboardRoute} from './dashboard-route.js';
@@ -167,6 +169,9 @@ function dashboardOptions(){
   })};
 }
 let dashboard, signedIn=false, signedInUid, signedInName='', documentStatus, hasLocalAssessment=false;
+// The signed-in student's own sign-in facts (email, verification, linked
+// providers) for the account dialog only; the server never trusts them.
+let signedInAccount=null;
 let lastLocalNextAction=null;
 // Set by local-workflow.js when its chunk loads; opens the form and focuses it.
 let openLocalWorkflow=null;
@@ -618,60 +623,29 @@ function renderAccountControls(){
  // A late auth result can rebuild these controls while the dialog is open:
  // replacing the focused button would drop focus out of the modal dialog.
  const hadDialogFocus=!!dialog?.open&&(root.contains(document.activeElement)||document.activeElement===dialog);
- root.replaceChildren();
  const copy=({
-  en:{title:'Your workspace',browse:'Continue browsing',close:'Close',login:'Sign in with Google',logout:'Sign out',name:'Signed in as'},
-  fa:{title:'فضای کاری شما',browse:'ادامهٔ مرور سایت',close:'بستن',login:'ورود با گوگل',logout:'خروج از حساب',name:'نام حساب'},
-  ps:{title:'ستاسې کاري ځای',browse:'د سایټ کتلو ته دوام ورکړئ',close:'تړل',login:'له ګوګل سره ننوتل',logout:'له حسابه وتل',name:'د حساب نوم'}
+  en:{title:'Your account',browse:'Continue browsing',close:'Close'},
+  fa:{title:'حساب شما',browse:'ادامهٔ مرور سایت',close:'بستن'},
+  ps:{title:'ستاسو حساب',browse:'د سایټ کتلو ته دوام ورکړئ',close:'تړل'}
  })[state.language];
- const hostNotice=authHostNotice(state.language);
- const feedback=signInFeedback[state.language];
- const identity=document.createElement('p');
- identity.className='bx-account-identity';
- identity.dir='auto';
- identity.textContent=signedInName?`${copy.name}: ${signedInName}`:'';
- const status=document.createElement('p');
- status.setAttribute('role','status');
- const button=document.createElement('button');
- button.className='bx-auth-primary';
- button.type='button';
- button.textContent=signedIn?copy.logout:copy.login;
-
- function showUnavailable(){
-  button.hidden=true;
-  status.textContent=feedback.host;
-  const link=document.createElement('a');
-  link.className='primary-link bx-auth-main-site';
-  link.href=hostNotice.productionUrl+(location.hash.startsWith('#dashboard')&&isDashboardRoute(location.hash)?location.hash:'');
-  link.textContent=hostNotice.action;
-  if(location.origin!==link.origin)status.after(link);
- }
-
  if(dialog){
   dialog.querySelector('h2').textContent=copy.title;
   dialog.querySelector('.bx-auth-browse').textContent=signedIn?copy.close:copy.browse;
  }
- root.append(identity,button,status);
- if(!signedIn&&!hostNotice.available)showUnavailable();
- if(dialog?.open&&hadDialogFocus&&!dialog.contains(document.activeElement))dialog.querySelector('button:not([hidden]):not(:disabled),a[href]')?.focus({preventScroll:true});
- button.addEventListener('click',async()=>{
-  button.disabled=true;
-  status.textContent='';
-  try{
-   if(signedIn)await signOut();
-   else await signIn();
-   document.dispatchEvent(new Event('bursyar:identity'));
-  }catch(error){
-   if(error?.code==='auth/unauthorized-domain'){
-    showUnavailable();
-    dialog?.querySelector('.bx-auth-browse').focus();
-   }else{
-    status.textContent=signInFailureMessage(error,state.language);
-    if(error?.message!=='Firebase sign-in is not configured')recordClientError('account_action',error);
-   }
-  }finally{button.disabled=false;}
+ mountAccountPanel(root,{
+  language:state.language,signedIn,account:signedInAccount,displayName:signedInName,
+  hostNotice:authHostNotice(state.language),dialog,
+  onIdentity:()=>{void refreshAccount();},
+  onError:recordClientError
  });
-
+ if(dialog?.open&&hadDialogFocus&&!dialog.contains(document.activeElement))dialog.querySelector('button:not([hidden]):not(:disabled),a[href]')?.focus({preventScroll:true});
+}
+// A verification check or a link changes the account without a new sign-in, so
+// Firebase sends no auth-state event: read the account again and redraw.
+async function refreshAccount(){
+ try{const next=await currentAccount();if(next&&next.uid===signedInUid)signedInAccount=next;}catch{/* keep the last known account */}
+ renderAccountControls();
+ document.dispatchEvent(new Event('bursyar:identity'));
 }
 // A dashboard address is private. Signed out, it opens the account dialog with
 // a reason instead of silently showing the homepage under a #dashboard URL;
@@ -724,6 +698,7 @@ onAuthChange(user=>{
  const wasSignedIn=signedIn;
  signedIn=!!user;
  signedInName=typeof user?.displayName==='string'?user.displayName.trim():'';
+ signedInAccount=accountSummary(user);
  if(wasSignedIn&&user?.uid!==signedInUid)document.dispatchEvent(new Event('bursyar:identity'));
  const researchScopeChanged=user?.uid!==signedInUid;
  signedInUid=user?.uid;
