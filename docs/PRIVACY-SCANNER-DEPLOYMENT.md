@@ -136,9 +136,11 @@ curl -H "Authorization: Bearer <review-account-id-token>" \
   https://bursyar-release-review.onrender.com/api/privacy/scanner
 ```
 
-Expect `state: ready`. Then run one authenticated synthetic `/api/analyze`
-request expected to be refused at `422`; it must make no provider request and
-reserve no quota. Both checks must be on the same commit and container.
+Expect `state: ready`. If it is not ready, keep third-party inference disabled;
+`GET /health` is not a substitute. Then run one authenticated synthetic
+`/api/analyze` request expected to be refused at `422`; it must make no provider
+request and reserve no quota. Both checks must be on the same commit and
+container.
 
 Production rollout is a separate owner decision. Production has no external
 provider enabled today, so the gate is fail-closed but not exercised. Do not
@@ -149,8 +151,9 @@ change production configuration until approved.
 1. The live review and production services are not yet provisioned with the
    pinned venv. The repository installation is prepared; applying the Render
    build/start configuration remains an owner action.
-2. `BURSYAR_PRESIDIO_PYTHON` must be set only after the review readiness probe
-   passes. A path from a developer machine or a build stage not present in the
+2. `BURSYAR_PRESIDIO_PYTHON` must name the installed runtime inside the running
+   container; set it with the review build and confirm the readiness probe. A
+   path from a developer machine or a build stage that is not copied into the
    runtime produces `privacy_guard_unavailable` on every request.
 3. The pattern set is not a comprehensive personal-data detector; review the
    added labels and false-positive limits before making claims to applicants.
