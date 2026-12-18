@@ -87,7 +87,8 @@ The reconciliation report itself is committed separately as a docs-only commit a
 
 ## Preview and deployment status
 
-- No hosted preview URL was generated in this workspace.
+- A local preview of the built SPA was started on port 3001 and shown at `https://pv-8ac71a8b6c14-agent37-cd270c08-4967-4203-a304-2b93d092f504.freebuff.site/` (the preview host requires owner sign-in; it answers 200 when requested locally with that Host header and shows the BursYar title and build stamp).
+- No hosted branch preview URL from Vercel or another host was generated in this workspace.
 - No production deployment was triggered.
 - No merge into `main` was performed.
 - Hosted CI was not run from this workspace; workflow changes are committed for hosted execution.
@@ -99,4 +100,4 @@ The reconciliation report itself is committed separately as a docs-only commit a
 2. **Hosted third-party AI** remains fail-closed until `BURSYAR_PRESIDIO_PYTHON` points to an installed Presidio runtime. This is a security gate and was not bypassed.
 3. **UBC language policy freshness** requires a human source review and updated reviewed policy date before the route can return a verdict again.
 4. **Stale catalogue candidates** (`ubc-vantage-one-2027`, `uopeople-afghan-women-fund`) require current source verification before inclusion.
-5. **Hosted CI and preview deployment** were not run here. The local browser matrix passed; the owner should confirm the same checks in hosted CI and a preview environment before promotion.
+5. **Hosted CI and hosted preview deployment** were not run here. The local browser matrix and the local preview passed; the owner should confirm the same checks in hosted CI and a hosted preview environment before promotion.
