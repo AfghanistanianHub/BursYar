@@ -276,8 +276,36 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
    }
   });
   if (focus === 'email') email.focus();
-  if (focus === 'password') password.input.focus();
+  if (focus === 'password' || (pending && !creating)) password.input.focus();
+  if (pending && !creating && dialog) {
+   // If the dialog opens after this render, its first-control focus must not
+   // replace the collision password prompt.
+   const focusPassword = () => {
+    if (!dialog.open) { requestAnimationFrame(focusPassword); return; }
+    requestAnimationFrame(() => { if (dialog.open) password.input.focus(); });
+   };
+   requestAnimationFrame(focusPassword);
+  }
  }
 
- void render();
+ async function firstRender() {
+  const issue = await accountAction('takeRedirectIssue').catch(() => null);
+  if (issue) {
+   const account = root.closest('details');
+   if (dialog && !dialog.open && account && !account.open) account.open = true;
+  }
+  await render({focus: issue === 'link' ? 'password' : undefined});
+  if (issue === 'link' && dialog) {
+   // Wait for the modal dialog to open, then take focus after the header's
+   // initial focus lands, so the password prompt is the active control.
+   const focusPassword = () => {
+    if (!dialog.open) { requestAnimationFrame(focusPassword); return; }
+    requestAnimationFrame(() => {
+     if (dialog.open) root.querySelector('input[autocomplete="current-password"]')?.focus();
+    });
+   };
+   requestAnimationFrame(focusPassword);
+  } else if (issue) say(signInFailureMessage({code: issue}, language));
+ }
+ void firstRender();
 }

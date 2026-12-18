@@ -44,6 +44,9 @@ export function mountSignInAction(language='en',noteText){
   event.stopPropagation();
   account.open=true;
  });
+ // Async collision recovery opens after the click event has finished, so the
+ // outside-click handler cannot close the dialog opened inside the catch.
+ const openAccountDialog=()=>setTimeout(()=>{const account=document.querySelector('.site details.account');if(account&&!account.open)account.open=true;},0);
  wrap.append(note,keepLabel,button,useEmail,status,enrolment);
  async function verify(){
   status.textContent=t.checking;
@@ -68,6 +71,14 @@ export function mountSignInAction(language='en',noteText){
    if(mode==='redirect')return;
    await verify();
   }catch(error){
+   // A Google address that already has a password account needs the account
+   // dialog's password prompt and linking offer, not a generic failure.
+   if(error?.code==='auth/account-exists-with-different-credential'&&error.linkEmail){
+    status.textContent='';
+    document.dispatchEvent(new Event('bursyar:account-updated'));
+    openAccountDialog();
+    return;
+   }
    status.textContent=error?.code==='auth/popup-closed-by-user'||error?.code==='auth/cancelled-popup-request'?t.popupClosed:t.failed;
   }finally{button.disabled=false;}
  });

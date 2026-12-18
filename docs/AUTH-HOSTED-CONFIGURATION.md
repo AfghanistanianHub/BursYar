@@ -20,8 +20,8 @@ its existing pilot behaviour.
 | Password reset | `accountAction('resetPassword')` sends the Firebase reset email; unknown addresses and wrong passwords share one message |
 | Sign-out and session persistence | Default is browser-session persistence; "Keep me signed in on this device" opts into local persistence until sign-out; sign-out clears the opt-in flag |
 | Display name and account settings | Display name is optional at registration, editable in Account → Sign-in and security, and stored only on the Firebase sign-in profile; Account settings shows methods, verification state, password change email, Google linking, personal details, download and data deletion |
-| Google/email collisions | `auth/account-exists-with-different-credential` keeps the Google credential in memory only, asks for the existing password once, then links Google to the same UID; no duplicate account |
-| Pilot-enrolment and protected routes | `engine/auth.js` requires the `bursyarDemo` claim for private data; password sessions also require `email_verified=true`; `#dashboard/...` deep links are preserved while signed out and open the account dialog with a reason |
+| Google/email collisions | `auth/account-exists-with-different-credential` keeps the Google credential in memory only, asks for the existing password once, then links Google to the same UID; no duplicate account. This works for popup sign-in, redirect fallback and the private-panel sign-in button. |
+| Pilot-enrolment and protected routes | `engine/auth.js` requires the `bursyarDemo` claim for private data; password sessions also require `email_verified=true`; `#dashboard/...` deep links are preserved while signed out and open the account dialog with a reason; an unenrolled signed-in account sees the refusal reason on private panels |
 | Localization | English, Dari and Pashto copy in `src/auth-copy.js`, `src/auth-feedback.js`, `src/sign-in-action.js`, `src/auth-host.js`; fa/ps strings remain flagged unreviewed in `docs/TRANSLATION-REVIEW.json` |
 
 The account dialog keeps the existing focus repair: opening it moves focus into
@@ -101,7 +101,8 @@ npm run test:auth-emulator
 # verification, display-name edit, reload persistence, account switching.
 npm run test:auth-browser
 
-# Google ↔ password collision screen in English and Dari (RTL).
+# Google ↔ password collision screen in English and Dari (RTL), including
+# redirect fallback and the private-panel sign-in button.
 node verification/auth-linking-browser.mjs
 ```
 

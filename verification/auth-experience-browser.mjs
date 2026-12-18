@@ -17,6 +17,7 @@ import {getAuth} from 'firebase-admin/auth';
 import {DocumentStore} from '../engine/documents.js';
 import {createInferenceServer} from '../engine/http.js';
 import {authCopy} from '../src/auth-copy.js';
+import {signInActionCopy} from '../src/sign-in-action.js';
 
 const projectId = 'demo-bursyar';
 const authHost = process.env.FIREBASE_AUTH_EMULATOR_HOST ?? '127.0.0.1:9099';
@@ -282,7 +283,13 @@ try {
   const googleMe = await page.evaluate(async () => (await import('/src/auth.js')).getAccountCapability());
   ok(googleMe.authenticated && googleMe.enrolled === false && googleMe.enrollment === 'closed_pilot', 'a Firebase Google account alone is not enrolled');
   await shot(page, 'en-desktop-9-google-signed-in');
-  await controls.locator('.bx-auth-settings').click();
+  // Denied pilot enrolment: the dashboard is reachable, but private storage
+  // must explain the refusal instead of looking empty or broken.
+  await page.evaluate(() => { location.hash = 'dashboard/documents'; });
+  await expect(page.locator('#student-dashboard')).toBeVisible({timeout: 15000});
+  await expect(page.locator('#documents-mount').getByText(signInActionCopy.en.notEnrolled).first()).toBeVisible({timeout: 15000});
+  await shot(page, 'en-desktop-9b-google-not-enrolled');
+  await page.evaluate(() => { location.hash = 'dashboard/account'; });
   const security = page.locator('#student-dashboard .dashboard-security');
   await expect(security).toBeVisible({timeout: 15000});
   await expect(security.locator('dd').nth(0)).toHaveText(t.connected);
@@ -302,7 +309,8 @@ try {
   await switchDialog.locator('input[autocomplete="current-password"]').fill('long pass phrase en 2027');
   await switchDialog.locator('.bx-auth-submit').click();
   await expect(page.locator('#student-dashboard')).toBeVisible({timeout: 15000});
-  await page.locator('#student-dashboard .dashboard-account > summary').click();
+  const switchedAccount = page.locator('#student-dashboard .dashboard-account');
+  if (!(await switchedAccount.evaluate(el => el.open))) await switchedAccount.locator('summary').click();
   const switched = page.locator('#account-controls');
   await expect(switched.locator('.bx-account-identity')).toContainText('Mariam Ahmadi Edited');
   const switchedMe = await page.evaluate(async () => (await import('/src/auth.js')).getAccountCapability());
@@ -310,6 +318,31 @@ try {
   await switched.locator('button.bx-auth-primary').click();
   await expect(page.locator('#student-dashboard')).toBeHidden({timeout: 15000});
   ok(errors.length === 0, `no page errors in the Google flow (${errors.join(' | ')})`);
+  await context.close();
+ }
+
+ // ---------- Keep me signed in, session restore and sign-out ----------
+ {
+  const {page, context, errors} = await newPage('en', viewports.phone);
+  const dialog = await openDialog(page);
+  const keep = dialog.locator('input[type="checkbox"]');
+  await expect(keep).not.toBeChecked();
+  await keep.check();
+  await dialog.locator('input[type="email"]').fill('student.en@example.test');
+  await dialog.locator('input[autocomplete="current-password"]').fill('long pass phrase en 2027');
+  await dialog.locator('.bx-auth-submit').click();
+  await expect(page.locator('#student-dashboard')).toBeVisible({timeout: 15000});
+  ok(await page.evaluate(() => localStorage.getItem('bursyar:keep-signed-in')) === 'true', 'the opt-in preference is stored for local persistence');
+  await page.reload();
+  await expect(page.locator('#student-dashboard')).toBeVisible({timeout: 20000});
+  const keepAccount = page.locator('#student-dashboard .dashboard-account');
+  if (!(await keepAccount.evaluate(el => el.open))) await keepAccount.locator('summary').click();
+  const controls = page.locator('#account-controls');
+  await expect(controls.locator('.bx-account-identity')).toContainText('Mariam Ahmadi Edited');
+  await controls.locator('button.bx-auth-primary').click();
+  await expect(page.locator('#student-dashboard')).toBeHidden({timeout: 15000});
+  ok(await page.evaluate(() => localStorage.getItem('bursyar:keep-signed-in')) === null, 'sign-out clears the keep-signed-in preference');
+  ok(errors.length === 0, `no page errors in the keep-signed-in flow (${errors.join(' | ')})`);
   await context.close();
  }
  console.log(JSON.stringify({mode: 'LOCAL_AUTH_EMULATOR_BROWSER', languages: ['en', 'fa', 'ps'], viewports: Object.keys(viewports), checks, screenshots: shots, axeScans, passed: true}));

@@ -1,13 +1,17 @@
 import {apiCredentials} from './api-credentials.js';
 import {persistenceFor} from './auth-persistence.js';
 import {FIRST_REQUEST_TIMEOUT_MS} from './document-request.js';
-import {normalizeEmail,cleanName,displayNameFrom,actionCodeSettings,accountSummary as summary} from './auth-email.js';
+import {normalizeEmail,cleanName,displayNameFrom,actionCodeSettings,accountSummary as summary,collisionEmail} from './auth-email.js';
 import {authHostStatus} from './auth-host.js';
 let session;
 // A Google sign-in that found an existing password account for the same
 // address. The credential stays in memory only, for this page, until the
 // student proves the password; it is never written to storage.
 let pendingGoogleLink=null;
+// A sign-in that returned by redirect can end with an error before the account
+// panel mounts. Keep the reason in memory for that one page so the panel can
+// explain it or open the collision password prompt.
+let redirectIssue=null;
 const KEEP_KEY='bursyar:keep-signed-in';
 // A build without Firebase configuration is a supported state: deterministic and
 // local features keep working and only sign-in is unavailable. Callers must be
@@ -38,7 +42,17 @@ async function getSession(){
   await sdk.setPersistence(auth,persistenceFor(sdk,keepSignedIn()));
   // Consume the result of a redirect sign-in before anything reads the state.
   // A normal page load has no pending result, which is not an error.
-  try{await sdk.getRedirectResult(auth);}catch{/* cancelled or expired redirect */} 
+  try{await sdk.getRedirectResult(auth);}catch(error){
+   if(error?.code==='auth/account-exists-with-different-credential'){
+    const credential=sdk.GoogleAuthProvider.credentialFromError(error);
+    const email=collisionEmail(error);
+    if(credential&&email){pendingGoogleLink={credential,email};redirectIssue='link';}
+    else redirectIssue='auth/unexpected';
+   }else if(error?.code==='auth/popup-closed-by-user'||error?.code==='auth/cancelled-popup-request'){
+    /* A closed redirect window needs no error message. */
+   }else if(typeof error?.code==='string')redirectIssue=error.code;
+   else if(error?.message!=='Firebase sign-in is not configured')redirectIssue='auth/unexpected';
+  }
   await auth.authStateReady();
   return {auth,sdk};
  })().catch(error=>{session=undefined;throw error;});
@@ -60,7 +74,7 @@ export async function signIn(){
   // UID instead of creating a duplicate.
   if(error?.code==='auth/account-exists-with-different-credential'){
    const credential=sdk.GoogleAuthProvider.credentialFromError(error);
-   const email=normalizeEmail(error?.customData?.email);
+   const email=collisionEmail(error);
    if(credential&&email){pendingGoogleLink={credential,email};error.linkEmail=email;}
   }
   throw error;
@@ -79,6 +93,8 @@ export async function accountAction(action,input={}){
  const {auth,sdk}=await getSession();
  switch(action){
   case 'pendingLink':return pendingGoogleLink?{email:pendingGoogleLink.email}:null;
+  case 'peekRedirectIssue':return redirectIssue;
+  case 'takeRedirectIssue':{const issue=redirectIssue;redirectIssue=null;return issue;}
   case 'cancelLink':pendingGoogleLink=null;return null;
   case 'signIn':{
    await sdk.setPersistence(auth,persistenceFor(sdk,keepSignedIn()));
@@ -142,7 +158,7 @@ export async function accountAction(action,input={}){
   default:throw Error('Unknown account action');
  }
 }
-export async function signOut(){const {auth,sdk}=await getSession();pendingGoogleLink=null;await sdk.signOut(auth);setKeepSignedIn(false);}
+export async function signOut(){const {auth,sdk}=await getSession();pendingGoogleLink=null;redirectIssue=null;await sdk.signOut(auth);setKeepSignedIn(false);}
 export async function onAuthChange(callback){const {auth,sdk}=await getSession();return sdk.onAuthStateChanged(auth,callback);}
 export async function getInferenceToken(){
  const {auth}=await getSession();if(!auth.currentUser)throw Object.assign(Error('Sign in required'),{code:'signInRequired'});
