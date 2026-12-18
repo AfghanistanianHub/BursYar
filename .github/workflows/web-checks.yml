@@ -117,9 +117,15 @@ jobs:
       - run: npm install --global npm@11.9.0 --no-audit --no-fund
       - run: npm ci --no-audit --no-fund
       - run: npm run test:emulator
+      # Email/password, verification, recovery, linking, session expiry and
+      # cross-account isolation run against the Auth emulator (Node + real SDK).
+      - run: npm run test:auth-emulator
+      - run: npx playwright install chromium
+      # The browser auth suite signs in, verifies and switches accounts through
+      # the Auth emulator with the real SDK in English, Dari and Pashto.
+      - run: npm run test:auth-browser
       # The workspace inspection signs in through the Auth emulator with the real
       # SDK, renders every authenticated screen and scans it with axe.
-      - run: npx playwright install chromium
       - run: npm run test:workspace
   browser:
     runs-on: ubuntu-24.04
@@ -151,6 +157,7 @@ jobs:
       # the job workspace as evidence and ignored by git.
       - run: node verification/dashboard-visual.mjs
       - run: node verification/auth-feedback-browser.mjs
+      - run: node verification/auth-linking-browser.mjs
       - run: node verification/signed-out-browser.mjs
       - run: node verification/research-browser.mjs
       - run: node verification/semantic-search-cancellation.mjs

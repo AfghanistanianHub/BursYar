@@ -33,7 +33,22 @@ export async function mountAccountSecurity(root, {language = 'en', onChange = an
 
  const row = (label, connected) => make('div', {}, make('dt', {text: label}), make('dd', {'data-connected': String(connected), text: connected ? t.connected : t.notConnected}));
  const methods = make('dl', {class: 'account-methods', 'aria-label': t.methods}, row(t.googleMethod, account.usesGoogle), row(t.passwordMethod, account.usesPassword));
- const parts = [heading, make('h3', {text: t.methods}), methods];
+ const nameForm = make('form', {class: 'account-name-form'});
+ const nameInput = make('input', {id: 'account-display-name', name: 'displayName', dir: 'auto', maxlength: '120', autocomplete: 'name', value: account.displayName, 'data-account': 'display-name', 'aria-describedby': 'account-display-name-hint'});
+ const nameSave = make('button', {type: 'submit', class: 'dashboard-action', 'data-account': 'save-display-name', text: t.saveDisplayName});
+ nameForm.append(make('label', {for: 'account-display-name', text: t.displayName}), nameInput, make('p', {class: 'privacy-note', id: 'account-display-name-hint', text: t.displayNameHint}), nameSave);
+ nameForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  nameSave.disabled = true; status.textContent = t.saving;
+  try {
+   const next = await accountAction('updateDisplayName', {displayName: nameInput.value});
+   nameInput.value = next?.displayName ?? '';
+   status.textContent = t.displayNameSaved;
+   onChange();
+  } catch (error) { status.textContent = t[emailAuthProblem(error)] ?? t.retry; }
+  finally { nameSave.disabled = false; }
+ });
+ const parts = [heading, nameForm, make('h3', {text: t.methods}), methods];
 
  if (account.email) {
   const badge = account.usesPassword ? make('span', {class: 'account-verify-badge', 'data-verified': String(account.emailVerified), text: account.emailVerified ? t.verified : t.unverified}) : null;

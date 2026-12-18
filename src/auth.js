@@ -1,7 +1,7 @@
 import {apiCredentials} from './api-credentials.js';
 import {persistenceFor} from './auth-persistence.js';
 import {FIRST_REQUEST_TIMEOUT_MS} from './document-request.js';
-import {normalizeEmail,displayNameFrom,actionCodeSettings,accountSummary as summary} from './auth-email.js';
+import {normalizeEmail,cleanName,displayNameFrom,actionCodeSettings,accountSummary as summary} from './auth-email.js';
 import {authHostStatus} from './auth-host.js';
 let session;
 // A Google sign-in that found an existing password account for the same
@@ -114,6 +114,13 @@ export async function accountAction(action,input={}){
    // The server reads email_verified from the ID token, so a fresh token is
    // what actually lets a newly verified address reach private routes.
    if(auth.currentUser.emailVerified)await auth.currentUser.getIdToken(true);
+   return summary(auth.currentUser);
+  }
+  case 'updateDisplayName':{
+   if(!auth.currentUser)throw Object.assign(Error('Sign in required'),{code:'signInRequired'});
+   // Only the student's own Firebase sign-in profile changes here. Server-side
+   // personal details and enrolment stay separate records.
+   await sdk.updateProfile(auth.currentUser,{displayName:cleanName(input.displayName)});
    return summary(auth.currentUser);
   }
   case 'resetPassword':

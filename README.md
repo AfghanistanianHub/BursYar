@@ -103,6 +103,8 @@ Without a backend, the deterministic pages still render; analysis and document r
 | `npm run test:evaluation` | 60 deterministic evaluation fixtures, explicitly not live inference | Node only |
 | `npm run build` | Production bundle | Node only |
 | `npm run test:emulator` | Firestore rules + auth emulator | Java 21 |
+| `npm run test:auth-emulator` | Email/password, verification, reset, linking, session expiry, account switching against the Auth emulator | Java 21 |
+| `npm run test:auth-browser` | Real sign-in dialog in EN/Dari/Pashto at phone and desktop widths, axe, reload and account switching | Java 21 + Chromium |
 | `npm run test:browser` | Playwright UI, RTL, axe accessibility | Chromium |
 | `npm run verify:live-verification` | Read-only production route/origin/commit check | Network |
 | `npm run test:mac` / `check:mac` | macOS Keychain helper | macOS |

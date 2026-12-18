@@ -26,7 +26,9 @@ serialiser actually sends and asserts none of those values appear.
 ## Enforcement gates (in request order)
 
 1. **Auth** — `engine/auth.js`: Firebase Admin verification; emulator hosts
-   throw; `bursyarDemo` claim + aud/iss + non-anonymous enforced.
+   throw; `bursyarDemo` claim + aud/iss + non-anonymous enforced. A
+   password-provider session is never enrolled until Firebase reports its email
+   verified, even when the pilot claim is present.
 2. **Trusted policy** — `engine/trusted-policy.js` + `engine/provider-policy.js`:
    24h verified window, adult caller+subject, active consent (matching
    version/provider/subject), allowlisted country, jurisdiction allowed,
@@ -69,7 +71,10 @@ serialiser actually sends and asserts none of those values appear.
 - No Firebase token is forwarded to Supabase; Supabase keys are server-only;
   no `VITE_*` secrets (`.env.example` taxonomy; `engine/private-config.js`
   enforces owner-only 600 files or env JSON, mutually exclusive).
-- Auth persistence is in-memory only (`src/auth.js`).
+- Auth persistence defaults to browser-session persistence; "Keep me signed
+  in on this device" explicitly opts into local persistence of the Firebase
+  refresh token until sign-out (`src/auth.js`, `src/auth-persistence.js`). No
+  password is stored by BursYar; Firebase handles credentials.
 
 ## SSRF boundary (source retrieval)
 

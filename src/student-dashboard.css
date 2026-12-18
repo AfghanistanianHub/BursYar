@@ -537,6 +537,10 @@ html[lang="fa"] .verification-center h3, html[lang="ps"] .verification-center h3
 .privacy-block h3 { margin: 0; font-size: var(--text-body); }
 .privacy-block .dashboard-action { justify-self: start; }
 .privacy-block-danger { border-inline-start: 4px solid var(--bad); }
+.account-name-form { display: grid; gap: 8px; max-inline-size: 28rem; }
+.account-name-form label { font-weight: 600; }
+.account-name-form input { min-block-size: 44px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font: inherit; }
+.account-name-form .dashboard-action { justify-self: start; }
 .account-methods { display: grid; grid-template-columns: max-content 1fr; gap: 6px var(--s4); margin: 0; }
 .account-methods > div { display: contents; }
 .account-methods dt { font-weight: 600; }

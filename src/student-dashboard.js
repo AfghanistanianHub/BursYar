@@ -80,7 +80,7 @@ document.addEventListener('bursyar:reassess', () => {
  const button = document.querySelector('[data-plan-recheck]');
  if (button && !button.disabled) button.click();
 });
-export function mountStudentDashboard(root, {language, brand, languageLabel, skipLabel, getStatus, ensure = () => Promise.resolve(), getDisplayName = () => '', onLeave = () => {}}) {
+export function mountStudentDashboard(root, {language, brand, languageLabel, skipLabel, getStatus, ensure = () => Promise.resolve(), getDisplayName = () => '', getAccount = () => null, onLeave = () => {}}) {
  const t = dashboardCopy[language] ?? dashboardCopy.en;
  const evidenceCopy = requirementStateCopy[language] ?? requirementStateCopy.en;
  const site = root.previousElementSibling;
@@ -899,7 +899,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   if (!current) return;
   const next = current.cloneNode(false);
   current.replaceWith(next);
-  mountPersonalDetails(next, {language, signIn: t.signInRequired, displayName: getDisplayName()});
+  mountPersonalDetails(next, {language, signIn: t.signInRequired, displayName: getDisplayName(), account: getAccount()});
  }
  function renderAccount() {
   // Settings, then the student's own details, then their data. Download and
