@@ -98,7 +98,12 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
     check.disabled = true; say(t.sending);
     try {
      const next = await accountAction('refreshVerification');
-     if (next?.emailVerified) { memory.flash = 'nowVerified'; onAccountChanged(); }
+     if (next?.emailVerified) {
+      // Verification changes what the server allows this account to do, so
+      // every private panel reloads as for a new identity (nothing could be
+      // drafted in them before, so nothing is lost).
+      memory.flash = 'nowVerified'; onIdentity();
+     }
      else say(t.stillUnverified);
     } catch (error) { say(t[emailAuthProblem(error)] ?? t.retry); onError('verification_refresh', error); }
     finally { check.disabled = false; }

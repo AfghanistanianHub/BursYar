@@ -815,6 +815,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   current.replaceWith(next);
   mountPersonalDetails(next, {language, signIn: t.signInRequired, displayName: getDisplayName()});
  }
+ // A new identity, or a newly verified address, changes what the account may
+ // read: the open settings page reloads its personal details for it.
+ document.addEventListener('bursyar:identity', () => { if (root.isConnected && view === 'account') refreshPersonalDetails(); });
  function renderAccount() {
   // Settings, then the student's own details, then their data. Download and
   // deletion are separate blocks with their own explanation, so a student

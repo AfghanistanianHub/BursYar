@@ -652,6 +652,7 @@ async function refreshAccount({identity=false}={}){
  if(identity)document.dispatchEvent(new Event('bursyar:identity'));
 }
 document.addEventListener('bursyar:account-updated',()=>{void refreshAccount();});
+document.addEventListener('bursyar:account-verified',()=>{void refreshAccount({identity:true});});
 // A dashboard address is private. Signed out, it opens the account dialog with
 // a reason instead of silently showing the homepage under a #dashboard URL;
 // signing in from there keeps the address, so the requested view opens.
