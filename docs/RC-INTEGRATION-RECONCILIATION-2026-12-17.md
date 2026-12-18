@@ -82,16 +82,16 @@ The reconciliation report itself is committed separately as a docs-only commit a
 | `npm test` | 1079 tests, 1074 pass, 0 fail, 5 skipped after merging the remote security-hardening workstream; research freshness gate 13 rows, 0 overdue as of 2026-12-18 |
 | `npm run test:evaluation` | 60/60 pass |
 | `npm run build` | Passed; Vite production build completed |
-| `node verification/public-route-matrix.mjs` | Attempted after installing Playwright headless Chromium; the browser binary cannot start because the VM lacks system libraries (`libglib-2.0.so.0`). No screenshots were captured. |
+| `node verification/public-route-matrix.mjs` | **Passed** on final HEAD after installing Playwright Chromium and staging the missing system libraries and font configuration locally (no root). 4 routes × 3 locales × 6 widths; 72 route screenshots plus 12 homepage chapter screenshots written to `verification/artifacts/public-route-matrix/` (gitignored); 0 axe violations, 0 page errors; keyboard, labels, targets, reflow, reduced motion, and dialog focus assertions passed. |
 | `npm run release:check` | Passed on the final merged HEAD after rebuild; see the final chat report for the pushed commit. |
 
 ## Preview and deployment status
 
-- No preview URL was generated in this workspace.
+- No hosted preview URL was generated in this workspace.
 - No production deployment was triggered.
 - No merge into `main` was performed.
 - Hosted CI was not run from this workspace; workflow changes are committed for hosted execution.
-- The browser route matrix could not run in this VM because Chromium is missing system libraries. The owner should run it in hosted CI or a preview environment.
+- The public-route browser matrix ran locally against the built SPA and passed (see Verification). The screenshots and report are under `verification/artifacts/public-route-matrix/` and are gitignored. Hosted CI should still run the same matrix on the pushed commit before promotion.
 
 ## Remaining blockers and human decisions
 
@@ -99,4 +99,4 @@ The reconciliation report itself is committed separately as a docs-only commit a
 2. **Hosted third-party AI** remains fail-closed until `BURSYAR_PRESIDIO_PYTHON` points to an installed Presidio runtime. This is a security gate and was not bypassed.
 3. **UBC language policy freshness** requires a human source review and updated reviewed policy date before the route can return a verdict again.
 4. **Stale catalogue candidates** (`ubc-vantage-one-2027`, `uopeople-afghan-women-fund`) require current source verification before inclusion.
-5. **Preview/browser verification** was not completed here because the VM lacks Chromium system libraries (`libglib-2.0.so.0`); the owner should run hosted CI and a preview deployment before promotion.
+5. **Hosted CI and preview deployment** were not run here. The local browser matrix passed; the owner should confirm the same checks in hosted CI and a preview environment before promotion.
