@@ -415,11 +415,23 @@ try {
   await capture('10-documents-1280-fa');
 
   await capture('10b-documents-320-fa', {width: 320, height: 720});
+  // The account menu hangs off the header button that once overflowed narrow
+  // screens; in RTL it opens towards the left edge, so measure it open there.
+  await dashboard.locator('.dashboard-account summary').click();
+  await expect(dashboard.locator('#account-controls')).toBeVisible();
+  await capture('10c-account-menu-320-fa', {width: 320, height: 720});
+  await dashboard.locator('.dashboard-account summary').click();
+  await go('#dashboard');
+  await capture('10d-home-390-fa-reduced', {width: 390, height: 844, reducedMotion: true});
 
   await dashboard.locator('#dashboard-language').selectOption('ps');
   await page.waitForTimeout(400);
   await capture('11-documents-1280-ps');
   await capture('11b-documents-390-ps', {width: 390, height: 844});
+  // The unavailable verification state, in Pashto on a phone, with reduced
+  // motion: the failure must still read as a state, not a broken page.
+  await go('#dashboard/verifications');
+  await capture('11c-verifications-390-ps-reduced', {width: 390, height: 844, reducedMotion: true});
   await dashboard.locator('#dashboard-language').selectOption('en');
   await page.waitForTimeout(400);
 
