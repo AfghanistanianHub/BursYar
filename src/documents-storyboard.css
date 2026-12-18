@@ -30,7 +30,7 @@
 @media(max-width:420px){#documents>form>label:first-child{font-size:clamp(1.05rem,5.4vw,1.4rem)}}
 /* .site scope: the generic label>span{display:block} otherwise collapsed the
    round drop icon into a thin bar. */
-.site .document-drop-hint{display:flex;align-items:center;gap:10px;font-size:var(--text-micro);font-weight:600;color:var(--sb-navy);line-height:1.6}
+.site .document-drop-hint{display:flex;align-items:center;gap:10px;font-size:var(--text-caption);font-weight:600;color:var(--sb-navy);line-height:1.6}
 .document-drop-hint::before{content:"";flex:none;width:26px;height:26px;border:1.5px solid var(--sb-navy);border-radius:50%;background:var(--sb-card) radial-gradient(circle at 50% 42%,var(--sb-navy) 2px,transparent 2.6px)}
 #documents>form.drop-active .document-drop-hint{color:var(--sb-navy-deep)}
 /* ---- Evidence plates: claims, source, preview, library ---- */
