@@ -27,6 +27,8 @@ export function createFirebaseVerifier({projectId, credential=applicationDefault
 //   401 unauthorized       — no valid Firebase identity (sign in again)
 //   403 account_not_enrolled — valid identity, but the closed pilot has not
 //                              enrolled it yet (request access; do not sign in again)
+//   403 email_not_verified   — an email/password session whose address is not
+//                              verified yet (verify the address, then refresh)
 // Both keep the same message text so no account existence is leaked.
 export class AuthError extends Error {
   constructor(status, code) { super('Unauthorized'); this.status = status; this.code = code; }
@@ -38,11 +40,20 @@ export async function identify(header, verify, projectId) {
   let user;
   try { user = await verify(header.slice(7)); } catch { throw new AuthError(401, 'unauthorized'); }
   if (!user || typeof user.uid !== 'string' || !user.uid || user.uid.length > 128 || user.aud !== projectId || user.iss !== `https://securetoken.google.com/${projectId}` || user.firebase?.sign_in_provider === 'anonymous') throw new AuthError(401, 'unauthorized');
-  return { uid: user.uid, enrolled: user.bursyarDemo === true };
+  // An email/password session proves only that someone typed an address. Until
+  // Firebase reports that address verified, the session is never enrolled, even
+  // if an administrator has already granted the pilot claim to this account, so
+  // a password account created for someone else's address cannot reach their
+  // private storage, AI or plans.
+  const emailUnverified = user.firebase?.sign_in_provider === 'password' && user.email_verified !== true;
+  return { uid: user.uid, enrolled: user.bursyarDemo === true && !emailUnverified, emailUnverified };
 }
 
 export async function authenticate(header, verify, projectId) {
   const identity = await identify(header, verify, projectId);
+  // Verification is checked first so the client can ask for it instead of an
+  // enrolment that would not help yet.
+  if (identity.emailUnverified) throw new AuthError(403, 'email_not_verified');
   // Closed pilot: the demo claim is still required for every private route.
   if (!identity.enrolled) throw new AuthError(403, 'account_not_enrolled');
   return identity.uid;
