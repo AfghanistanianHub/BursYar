@@ -1364,7 +1364,7 @@
       "key": "showLabel",
       "en": "Show password",
       "fa": "نمایش رمز عبور",
-      "ps": "پټنوم وښایه",
+      "ps": "پټنوم وښایاست",
       "status": "PENDING"
     },
     {
@@ -1372,14 +1372,14 @@
       "key": "hideLabel",
       "en": "Hide password",
       "fa": "پنهان کردن رمز عبور",
-      "ps": "پټنوم پټ کړه",
+      "ps": "پټنوم پټ کړئ",
       "status": "PENDING"
     },
     {
       "source": "src/auth-copy.js",
       "key": "keep",
       "en": "Keep me signed in on this device",
-      "fa": "مرا در این دستگاه وارد نگه دار",
+      "fa": "مرا در این دستگاه وارد نگه دارید",
       "ps": "په دې وسیله ننوتلی وساتئ",
       "status": "PENDING"
     },
@@ -1484,7 +1484,7 @@
       "key": "access",
       "en": "Creating an account does not turn on private storage or AI. The pilot is invitation-only, and the server checks every private request.",
       "fa": "ساختن حساب، ذخیرهٔ خصوصی یا هوش مصنوعی را فعال نمی‌کند. این برنامهٔ آزمایشی فقط با دعوت است و سرور هر درخواست خصوصی را بررسی می‌کند.",
-      "ps": "د حساب جوړول شخصي ساتنه یا مصنوعي ځیرکتیا نه فعالوي. دا ازموینه یوازې د بلنې له مخې ده او سرور هره شخصي غوښتنه کتي.",
+      "ps": "د حساب جوړول شخصي ساتنه یا مصنوعي ځیرکتیا نه فعالوي. دا ازموینه یوازې د بلنې له مخې ده او سرور د هرې شخصي غوښتنې کتنه کوي.",
       "status": "PENDING"
     },
     {
@@ -1500,7 +1500,7 @@
       "key": "signingIn",
       "en": "Signing in…",
       "fa": "در حال ورود…",
-      "ps": "ننوتل روان دي…",
+      "ps": "ننوتل روان دی…",
       "status": "PENDING"
     },
     {
@@ -1715,8 +1715,8 @@
       "source": "src/auth-copy.js",
       "key": "signedInAs",
       "en": "Signed in as",
-      "fa": "وارد شده با",
-      "ps": "ننوتلی د",
+      "fa": "وارد شده به‌عنوان",
+      "ps": "ننوتلی په توګه",
       "status": "PENDING"
     },
     {
@@ -1875,7 +1875,7 @@
       "source": "src/auth-copy.js",
       "key": "changePassword",
       "en": "Email me a password change link",
-      "fa": "پیوند تغییر رمز را برایم ایمیل کن",
+      "fa": "پیوند تغییر رمز را برایم ایمیل کنید",
       "ps": "د پټنوم د بدلولو لینک راته ولېږئ",
       "status": "PENDING"
     },
