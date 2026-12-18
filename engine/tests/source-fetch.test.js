@@ -12,6 +12,39 @@ test('article extraction removes active content and navigation, retains exact no
 test('extractor rejects empty and overlong content rather than silently truncating conditions',()=>{assert.throws(()=>extractArticle('<script>Scholarship conditions are secret</script>','https://example.com/'));assert.throws(()=>extractArticle(`<main>${'A'.repeat(12001)}</main>`,'https://example.com/'),{code:'content_too_large'});});
 test('source receipt binds URL, timestamp, digest and extraction; edits cannot claim retrieval',async()=>{let now=100000;const f=createSourceFetcher({resolve:dns,transport:async()=>({body:page}),now:()=>now});const r=await f.fetchSource('https://example.com/',{uid:'a'});assert.equal(f.verify(r.receipt,r.text,'https://example.com/','a').trust,'public_web_unverified');assert.throws(()=>f.verify(r.receipt,r.text+' edited','https://example.com/','a'));assert.throws(()=>f.verify({...r.receipt,retrievedAt:'later'},r.text,'https://example.com/','a'));assert.throws(()=>f.verify(r.receipt,r.text,'https://other.example/','a'));now+=1800001;assert.throws(()=>f.verify(r.receipt,r.text,'https://example.com/','a'));});
 test('each redirect is resolved and rejected before connecting to private address',async()=>{let calls=0;const f=createSourceFetcher({resolve:async host=>host==='example.com'?dns():[{address:'127.0.0.1',family:4}],transport:async()=>{calls++;return {redirect:'https://internal.example/'};}});await assert.rejects(f.fetchSource('https://example.com/',{uid:'a'}),{code:'blocked_address'});assert.equal(calls,1);});
+
+// A receipt is a bearer capability for one user, one address and one text. Each
+// of the three bindings is checked independently, so a receipt cannot be moved
+// between accounts, pointed at a different page, or reused after the source was
+// edited — and a signed record cannot be re-signed by the caller.
+test('a source receipt stays bound to one user, one source and one digest',async()=>{
+ let now=100000;
+ const f=createSourceFetcher({resolve:dns,transport:async()=>({body:page}),now:()=>now});
+ const alice=await f.fetchSource('https://example.com/',{uid:'alice'});
+ const bob=await f.fetchSource('https://example.com/',{uid:'bob'});
+ // Same page, different accounts: neither receipt works for the other.
+ assert.equal(f.verify(alice.receipt,alice.text,'https://example.com/','alice').owner,undefined,'the owner binding is stripped from the returned provenance');
+ assert.throws(()=>f.verify(alice.receipt,alice.text,'https://example.com/','bob'),{code:'invalid_receipt'});
+ assert.throws(()=>f.verify(bob.receipt,bob.text,'https://example.com/','alice'),{code:'invalid_receipt'});
+ assert.notEqual(alice.receipt.owner,bob.receipt.owner,'the stored owner binding is per account');
+ // One byte of change to the digest-bearing text invalidates it.
+ for(const edited of [alice.text+' ',alice.text.slice(1),alice.text.replace('Clarendon','Clarendon ')]){
+  assert.throws(()=>f.verify(alice.receipt,edited,'https://example.com/','alice'),{code:'invalid_receipt'});
+ }
+ // Re-pointing the receipt at another address invalidates it.
+ assert.throws(()=>f.verify(alice.receipt,alice.text,'https://example.com/other','alice'),{code:'invalid_receipt'});
+ // Rewriting a field inside the signed record invalidates it, including the owner.
+ for(const [key,value] of [['digest','a'.repeat(64)],['sourceUrl','https://other.example/'],['owner',bob.receipt.owner],['retrievedAt','2020-01-01T00:00:00.000Z'],['trust','issuer_authenticated']]){
+  assert.throws(()=>f.verify({...alice.receipt,[key]:value},alice.text,'https://example.com/','alice'),{code:'invalid_receipt'},`a rewritten ${key} must be refused`);
+ }
+ // A forged or missing signature is refused before any field is trusted.
+ for(const receipt of [{...alice.receipt,signature:'f'.repeat(64)},{...alice.receipt,signature:undefined},{...alice.receipt,signature:'short'},null,{}]){
+  assert.throws(()=>f.verify(receipt,alice.text,'https://example.com/','alice'),{code:'invalid_receipt'});
+ }
+ // The untouched receipt still verifies, so the loop above is not vacuous.
+ assert.equal(f.verify(alice.receipt,alice.text,'https://example.com/','alice').trust,'public_web_unverified');
+});
+
 test('redirect loops and redirect limits fail closed',async()=>{const f=createSourceFetcher({resolve:dns,transport:async()=>({redirect:'https://example.com/'})});await assert.rejects(f.fetchSource('https://example.com/',{uid:'a'}),{code:'redirect_loop'});let i=0;const g=createSourceFetcher({resolve:dns,transport:async()=>({redirect:`https://example.com/${++i}`})});await assert.rejects(g.fetchSource('https://example.com/',{uid:'a'}),{code:'redirect_limit'});});
 test('per-user request limits, total deadlines and cancellation',async()=>{const f=createSourceFetcher({resolve:dns,transport:async()=>({body:page})});for(let i=0;i<5;i++)await f.fetchSource('https://example.com/',{uid:'a'});await assert.rejects(f.fetchSource('https://example.com/',{uid:'a'}),{code:'busy'});const g=createSourceFetcher({resolve:()=>new Promise(()=>{}),timeoutMs:20});const keep=setTimeout(()=>{},100);await assert.rejects(g.fetchSource('https://example.com/',{uid:'a'}),{code:'timeout'});clearTimeout(keep);await assert.rejects(f.fetchSource('https://example.com/',{uid:'b',signal:AbortSignal.abort()}),{code:'timeout'});});
 test('global concurrency bounded while retrieval pending',async()=>{let done;const waiting=new Promise(r=>done=r);const f=createSourceFetcher({resolve:dns,transport:async()=>{await waiting;return {body:page};}});const a=f.fetchSource('https://example.com/',{uid:'a'}),b=f.fetchSource('https://example.com/',{uid:'b'});await assert.rejects(f.fetchSource('https://example.com/',{uid:'c'}),{code:'busy'});done();await Promise.all([a,b]);});

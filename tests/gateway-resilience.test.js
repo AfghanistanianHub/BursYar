@@ -81,3 +81,46 @@ for(const setting of [undefined,'invalid','999999999'])test(`one saturated route
   documents.list=original;
  }finally{server.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+// An unvalidated route limit was a real bypass: Math.max(2, Number(setting))
+// turns '999999999' into a million concurrent document and plan requests, and a
+// non-numeric value into NaN, which makes every comparison false and therefore
+// admits everything. Each invalid form must now answer to the reviewed default.
+// An upper cap means a typo cannot be used to bypass the per-request bounds the
+// rest of the gateway relies on; it is a configuration error, not permission.
+async function peakConcurrency(setting,{requests=8,delayMs=60}={}){
+ const previous=process.env.BURSyar_ROUTE_CONCURRENCY;
+ if(setting===undefined)delete process.env.BURSyar_ROUTE_CONCURRENCY;else process.env.BURSyar_ROUTE_CONCURRENCY=setting;
+ let resources;
+ try{resources=fixture({maxConcurrent:2});}
+ finally{if(previous===undefined)delete process.env.BURSyar_ROUTE_CONCURRENCY;else process.env.BURSyar_ROUTE_CONCURRENCY=previous;}
+ const {dir,documents,server}=resources;
+ const base=await listen(server);
+ try{
+  let concurrent=0,peak=0;
+  const original=documents.list.bind(documents);
+  documents.list=async(...args)=>{
+   concurrent++;peak=Math.max(peak,concurrent);
+   try{await sleep(delayMs);return await original(...args);}finally{concurrent--;}
+  };
+  const responses=await Promise.all(Array.from({length:requests},()=>call(base,'/api/documents')));
+  for(const response of responses)assert.equal(response.status,200,'a bounded queue still serves every request');
+  documents.list=original;
+  return peak;
+ }finally{server.close();rmSync(dir,{recursive:true,force:true});}
+}
+
+for(const [label,setting] of [['unset',undefined],['non-numeric','invalid'],['not a number','NaN'],['empty',''],['enormous','999999999'],['negative','-1'],['fractional','2.5'],['zero','0'],['above the cap','65']]){
+ test(`an invalid route concurrency setting cannot admit unbounded work (${label})`,async()=>{
+  const peak=await peakConcurrency(setting);
+  assert.ok(peak<=4,`at most 4 document reads may run at once, saw ${peak} with setting ${JSON.stringify(setting)}`);
+  assert.ok(peak>=2,'the queue must still allow the documented minimum of 2');
+ });
+}
+
+// The cap is applied, not merely defaulted: a value inside 2..64 is honoured, so
+// the guard above is not passing because everything collapses to 4.
+test('a valid route concurrency setting within the reviewed range is honoured',async()=>{
+ assert.equal(await peakConcurrency('2'),2);
+ assert.equal(await peakConcurrency('3'),3);
+});
