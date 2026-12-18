@@ -33,10 +33,6 @@
 .site .document-drop-hint{display:flex;align-items:center;gap:10px;font-size:var(--text-micro);font-weight:600;color:var(--sb-navy);line-height:1.6}
 .document-drop-hint::before{content:"";flex:none;width:26px;height:26px;border:1.5px solid var(--sb-navy);border-radius:50%;background:var(--sb-card) radial-gradient(circle at 50% 42%,var(--sb-navy) 2px,transparent 2.6px)}
 #documents>form.drop-active .document-drop-hint{color:var(--sb-navy-deep)}
-#documents input[type=file]{display:block;inline-size:100%;padding:10px;font:inherit;font-size:.875rem;background:#fff;border:1px solid var(--sb-rule);border-radius:var(--sb-radius);max-width:100%;min-width:0}
-#documents input[type=file]::file-selector-button{margin-inline-end:12px;padding:8px 14px;border:1px solid var(--sb-navy);border-radius:8px;background:#fff;color:var(--sb-navy);font:inherit;font-weight:600;cursor:pointer}
-#documents input[type=file]:focus-visible{outline:3px solid var(--sb-navy);outline-offset:2px}
-#documents input[type=file]:disabled{opacity:.55}
 /* ---- Evidence plates: claims, source, preview, library ---- */
 #documents :where(.document-claim,.document-extraction-preview,.document-public-check){background:var(--sb-card);border:1px solid var(--sb-rule);border-radius:var(--sb-radius);box-shadow:7px 7px 0 -5px var(--sb-rule)}
 .document-claim{border-inline-start:3px solid var(--sb-navy)}
@@ -69,7 +65,7 @@
 @media print{
  #documents{background-image:none}
  #documents>form,.document-claim,.document-extraction-preview,.document-public-check,.document-source{box-shadow:none;break-inside:avoid}
- #documents input[type=file],#documents button[type=submit],.document-drop-hint{display:none}
+ #documents .file-control,#documents button[type=submit],.document-drop-hint{display:none}
  .document-stage-list{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 

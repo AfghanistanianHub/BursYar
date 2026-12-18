@@ -156,6 +156,25 @@ html[dir=rtl] .site select{background-position:left 14px center; padding-inline:
 .site :is(a,button,summary,[tabindex]):focus-visible{outline:2px solid var(--navy-2); outline-offset:3px; border-radius:var(--r-xs)}
 .site :is(button,.primary-link) svg{flex:0 0 auto}
 
+/* File picker (src/file-control.js), scoped to .site so the generic
+   `label>span{display:block}` cannot unset its row. The native input lies transparent over a
+   localized button and file name, so the page's language shows, not the
+   browser's. The input keeps the click, focus, label and drop target. */
+.site .file-control{position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2) var(--s3);
+ inline-size:100%; min-inline-size:0; min-block-size:46px; padding:var(--s1) var(--s2);
+ background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--r-sm)}
+.file-control>input[type=file]{position:absolute; inset:0; inline-size:100%; block-size:100%; margin:0; padding:0;
+ opacity:0; cursor:pointer; font-size:var(--text-small)}
+.file-control-button{display:inline-flex; align-items:center; min-block-size:36px; padding:6px 14px;
+ border:1px solid var(--navy); border-radius:var(--r-sm); background:var(--surface); color:var(--navy);
+ font-size:var(--text-small); font-weight:600; line-height:1.3; pointer-events:none}
+.file-control-name{flex:1 1 12ch; min-inline-size:0; color:var(--ink-2); font-size:var(--text-small); line-height:1.4; overflow-wrap:anywhere; pointer-events:none}
+.file-control[data-empty] .file-control-name{color:var(--muted)}
+.file-control:hover .file-control-button{background:var(--navy-mist)}
+.file-control:has(>input:focus-visible){outline:3px solid var(--accent); outline-offset:2px}
+.file-control:has(>input:disabled){opacity:.55}
+.file-control:has(>input:disabled)>input{cursor:not-allowed}
+
 /* Disclosure: one marker language across every <details> in the product. */
 .site details{background:transparent; border-radius:var(--r-md)}
 .site summary{list-style:none; cursor:pointer; font-weight:600; color:var(--ink); display:flex; align-items:center; gap:12px}

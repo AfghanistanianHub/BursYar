@@ -1958,6 +1958,22 @@
       "fa": "حساب شما",
       "ps": "ستاسو حساب",
       "status": "PENDING"
+    },
+    {
+      "source": "src/file-control.js",
+      "key": "choose",
+      "en": "Choose file",
+      "fa": "انتخاب فایل",
+      "ps": "فایل وټاکئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/file-control.js",
+      "key": "none",
+      "en": "No file chosen",
+      "fa": "هیچ فایلی انتخاب نشده است",
+      "ps": "هېڅ فایل نه دی ټاکل شوی",
+      "status": "PENDING"
     }
   ],
   "checks": [

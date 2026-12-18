@@ -1,3 +1,4 @@
+import {localizeFileInput} from './file-control.js';
 import {documentRequest} from './document-request.js';
 import {extractDocumentText} from './document-extraction.js';
 import {publicDocumentReferenceAudit,issuerFromText} from './document-public-evidence.js';
@@ -190,6 +191,7 @@ export function mountDocuments(root,language='en'){
  // The hint says "choose one below", so it has to sit above the file control it
  // points at instead of after it.
  label.insertBefore(dropHint,file);
+ localizeFileInput(file,language);
  const hasFiles=e=>[...(e.dataTransfer?.types??[])].includes('Files');
  let dragDepth=0;
  const dropReset=()=>{dragDepth=0;form.classList.remove('drop-active');dropHint.textContent=t.dropHint;};
