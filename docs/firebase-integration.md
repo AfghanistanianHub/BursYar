@@ -2,6 +2,10 @@
 
 Existing Firebase project: `afghanistanian-scholarships` (reported/observed in Firebase Console). **Do not deploy any rules from this file without reviewing existing production collections**, because the default deny may interrupt unrelated functionality.
 
+For the standard Google and email/password authentication flow, hosted
+configuration requirements and the pilot-enrolment boundary are in
+[`AUTH-HOSTED-CONFIGURATION.md`](AUTH-HOSTED-CONFIGURATION.md).
+
 ## Data access boundary
 
 Public clients read only reviewed records from `scholarships` where `status == "published"`. Writes are denied through client SDKs. A trusted server using Firebase Admin SDK will need separate administrative authentication and a human approval workflow before publishing.

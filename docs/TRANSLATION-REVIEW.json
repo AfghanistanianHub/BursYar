@@ -1974,6 +1974,70 @@
       "fa": "هیچ فایلی انتخاب نشده است",
       "ps": "هېڅ فایل نه دی ټاکل شوی",
       "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "displayName",
+      "en": "Display name",
+      "fa": "نام نمایشی",
+      "ps": "ښکاره نوم",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "displayNameHint",
+      "en": "Shown on your account. You can leave it empty.",
+      "fa": "در حساب شما نمایش داده می‌شود. می‌توانید آن را خالی بگذارید.",
+      "ps": "ستاسو په حساب کې ښکاري. تش یې پرېښودلی شئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "saveDisplayName",
+      "en": "Save name",
+      "fa": "ذخیرهٔ نام",
+      "ps": "نوم خوندي کړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "saving",
+      "en": "Saving…",
+      "fa": "در حال ذخیره…",
+      "ps": "خوندي کېږي…",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "displayNameSaved",
+      "en": "Display name saved.",
+      "fa": "نام نمایشی ذخیره شد.",
+      "ps": "ښکاره نوم خوندي شو.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/personal-details.js",
+      "key": "accountName",
+      "en": "Account name",
+      "fa": "نام حساب",
+      "ps": "د حساب نوم",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/personal-details.js",
+      "key": "noAccountName",
+      "en": "This account has no display name yet.",
+      "fa": "این حساب هنوز نام نمایشی ندارد.",
+      "ps": "دا حساب لا تر اوسه ښکاره نوم نه لري.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/personal-details.js",
+      "key": "accountNote",
+      "en": "Your display name is only shown here. BursYar does not copy it into your personal details.",
+      "fa": "نام نمایشی شما فقط اینجا دیده می‌شود و در مشخصات شخصی شما کپی نمی‌شود.",
+      "ps": "ستاسو ښکاره نوم یوازې دلته ښکاري او ستاسو شخصي معلوماتو ته نه کاپي کېږي.",
+      "status": "PENDING"
     }
   ],
   "checks": [

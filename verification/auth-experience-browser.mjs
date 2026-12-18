@@ -189,6 +189,9 @@ try {
   await expect(page.locator('#student-dashboard .privacy-block')).toHaveCount(2);
   await expect(page.locator('#account-delete-title')).toHaveText(t.deleteTitle);
   await expect(page.locator('.dashboard-personal-details input[autocomplete="given-name"]')).toBeVisible();
+  await noOverflow(security, `${language}/phone account settings`);
+  const accountNameLabel = await page.locator('[data-account-name-label]').textContent();
+  ok(!/Google|گوگل|ګوګل/.test(accountNameLabel), `${language}: a password account is not labelled as a Google account`);
   await page.waitForTimeout(800);
   await shot(page, `${language}-phone-7-account-settings`);
   await page.setViewportSize(viewports.desktop);
@@ -197,6 +200,25 @@ try {
   await page.setViewportSize(viewports.phone);
   const axeSettings = await new AxeBuilder({page}).include('#student-dashboard .dashboard-panel').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   assert.deepEqual(axeSettings.violations.map(v => `${v.id}:${v.nodes.length}`), [], `axe ${language} settings`); axeScans++;
+  // Display name is editable in account settings. Save it, reload, and prove
+  // the session and the new name are restored from Firebase.
+  const editedName = language === 'en' ? 'Mariam Ahmadi Edited' : language === 'fa' ? 'مریم احمدی ویرایش' : 'مریم احمدی سمون';
+  const nameInput = security.locator('[data-account="display-name"]');
+  await expect(nameInput).toHaveValue(language === 'en' ? 'Mariam Ahmadi' : 'مریم احمدی');
+  await nameInput.fill(editedName);
+  await security.locator('[data-account="save-display-name"]').click();
+  await expect(security.getByRole('status')).toHaveText(t.displayNameSaved);
+  ok((await adminAuth.getUserByEmail(email)).displayName === editedName, `${language}: display name is saved on the account`);
+  ok(await page.evaluate(() => localStorage.getItem('bursyar:keep-signed-in')) === null, `${language}: default session is browser-session only`);
+  await expect(controls.locator('.bx-account-identity')).toContainText(editedName);
+  await expect(page.locator('[data-account-google]')).toHaveText(editedName);
+  await page.reload();
+  await expect(page.locator('#student-dashboard')).toBeVisible({timeout: 20000});
+  await expect(security).toBeVisible({timeout: 15000});
+  await expect(security.locator('[data-account="display-name"]')).toHaveValue(editedName);
+  ok(new URL(page.url()).hash === '#dashboard/account', `${language}: reload restores the private account route`);
+  await expect(controls.locator('.bx-account-identity')).toContainText(editedName);
+  ok(errors.length === 0, `${language}: no page errors after reload (${errors.join(' | ')})`);
   // Change-password link from settings.
   await security.locator('[data-account="change-password"]').click();
   await expect(security.getByRole('status')).toHaveText(t.passwordLinkSent(email));
@@ -265,7 +287,7 @@ try {
   await expect(security).toBeVisible({timeout: 15000});
   await expect(security.locator('dd').nth(0)).toHaveText(t.connected);
   await expect(security.locator('dd').nth(1)).toHaveText(t.notConnected);
-  await expect(security.locator('.privacy-note').first()).toHaveText(t.noPasswordNote);
+  await expect(security.locator('p.privacy-note', {hasText: t.noPasswordNote})).toBeVisible();
   await expect(security.locator('[data-account="change-password"]')).toHaveCount(0);
   await page.waitForTimeout(600);
   await shot(page, 'en-desktop-10-google-account-settings');
@@ -273,6 +295,20 @@ try {
   await expect(page.locator('#student-dashboard')).toBeHidden({timeout: 15000});
   const after = await page.evaluate(async () => (await import('/src/auth.js')).getAccountCapability());
   ok(after.authenticated === false, 'signing out ends the session');
+  // Switch to a different account in the same tab: the verified email account
+  // from the English flow signs in without any Google state carrying over.
+  const switchDialog = await openDialog(page);
+  await switchDialog.locator('input[type="email"]').fill('student.en@example.test');
+  await switchDialog.locator('input[autocomplete="current-password"]').fill('long pass phrase en 2027');
+  await switchDialog.locator('.bx-auth-submit').click();
+  await expect(page.locator('#student-dashboard')).toBeVisible({timeout: 15000});
+  await page.locator('#student-dashboard .dashboard-account > summary').click();
+  const switched = page.locator('#account-controls');
+  await expect(switched.locator('.bx-account-identity')).toContainText('Mariam Ahmadi Edited');
+  const switchedMe = await page.evaluate(async () => (await import('/src/auth.js')).getAccountCapability());
+  ok(switchedMe.authenticated === true && switchedMe.enrolled === true, 'switching to the email account uses that account, not the Google one');
+  await switched.locator('button.bx-auth-primary').click();
+  await expect(page.locator('#student-dashboard')).toBeHidden({timeout: 15000});
   ok(errors.length === 0, `no page errors in the Google flow (${errors.join(' | ')})`);
   await context.close();
  }

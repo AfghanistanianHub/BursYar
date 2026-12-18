@@ -165,6 +165,7 @@ function dashboardOptions(){
  return {language:state.language,brand:t.brand,languageLabel:t.language,skipLabel:t.skipToContent,
   ensure:name=>ensureMount(name),
   getDisplayName:()=>signedInName,
+  getAccount:()=>signedInAccount,
   onLeave:()=>syncView(),
   getStatus:()=>({
    documents:documentStatus,
@@ -650,8 +651,17 @@ function renderAccountControls(){
 // now; a verification or a newly linked provider keeps the same person, so their
 // drafts stay and only the account controls are redrawn.
 async function refreshAccount({identity=false}={}){
- try{const next=await currentAccount();if(next&&next.uid===signedInUid)signedInAccount=next;}catch{/* keep the last known account */}
+ let nameChanged=false;
+ try{
+  const next=await currentAccount();
+  if(next&&next.uid===signedInUid){
+   nameChanged=next.displayName!==signedInName;
+   signedInAccount=next;
+   signedInName=next.displayName;
+  }
+ }catch{/* keep the last known account */}
  renderAccountControls();
+ if(nameChanged)dashboard?.update();
  if(identity)document.dispatchEvent(new Event('bursyar:identity'));
 }
 document.addEventListener('bursyar:account-updated',()=>{void refreshAccount();});
