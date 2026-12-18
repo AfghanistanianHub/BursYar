@@ -41,7 +41,11 @@ test('research refuses malformed and credential-bearing addresses before any DNS
   'https://user:secret@example.edu/',
   'https://example.edu:8443/',
   'https://example.edu./',
-  'https://ex%41mple.edu/',
+  // A percent escape in the host is refused; a *valid* escape that the URL
+  // parser resolves to a normal hostname is not a bypass and is covered below.
+  'https://ex%ZZmple.edu/',
+  // Null and control bytes never reach the resolver.
+  'https://exa%00mple.edu/',
   `https://example.edu/${'a'.repeat(2050)}`,
   'file:///etc/passwd',
   'ftp://example.edu/award',
@@ -60,6 +64,10 @@ test('research refuses malformed and credential-bearing addresses before any DNS
  let connected=0;
  const ok=await readResearchPage('https://example.edu/award',{resolve:publicDNS,transport:async()=>{connected++;return {body};}});
  assert.match(ok.text,/transcripts/);assert.equal(connected,1);
+ // A valid percent escape that normalises to an ordinary hostname is resolved,
+ // not treated as an obfuscated address: the parser has already decided.
+ const normalised=await readResearchPage('https://ex%41mple.edu/award',{resolve:publicDNS,transport:async()=>({body})});
+ assert.equal(normalised.finalUrl,'https://example.edu/award');
 });
 
 test('a redirect to a credential-bearing, non-HTTPS or oversized-URL target is refused mid-chain',async()=>{

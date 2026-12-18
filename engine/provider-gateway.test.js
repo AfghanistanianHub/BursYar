@@ -115,6 +115,33 @@ test('an unavailable, timed out, misconfigured or inconclusive scanner fails clo
  assert.deepEqual(outcome(await runGateway(metaPolicy,async()=>true,requestBody,true)),{status:422,calls:0,reservations:0});
 });
 
+// Per-request authorisation is derived only from server-held state. A caller can
+// put anything in the body or the headers; none of it may stand in for consent,
+// an age band, a country decision, a quota reservation or the provider itself.
+test('client-supplied consent, age, country, provider and quota fields never reach authorisation',async()=>{
+ const seen=[];
+ const resolve=async request=>{
+  seen.push(request);
+  return {...adult,provider:'meta',model:'muse-spark-1.3'};
+ };
+ const spoofed={
+  ...requestBody,
+  consent:true, consentVerified:true, adult:true, adultVerified:true,
+  age:99, userAgeBand:'adult_18_plus', subjectAgeBand:'adult_18_plus',
+  country:'CA', locationDecision:'allowed', jurisdictionDecision:'allowed',
+  dataClass:'public_source', provider:'bedrock', model:'openai.gpt-oss-120b-1:0',
+  uid:'someone-else', units:0, quota:null, reserved:0
+ };
+ // A bedrock adapter is registered too, so a redirected call would be observable.
+ let bedrockCalls=0;
+ const bedrock={provider:'bedrock',model:'openai.gpt-oss-120b-1:0',available:true,infer:async()=>{bedrockCalls++;return '{}';},reservationUnits:()=>1};
+ const result=await runGateway(resolve,async()=>false,spoofed,true,{providers:{meta:{provider:'meta',model:'muse-spark-1.3',available:true,infer:async()=>JSON.stringify({criteria:[],deadline:null,funding:[]}),reservationUnits:()=>1},bedrock}});
+ assert.deepEqual(seen,[{uid:'test-user'}],'the resolver is called with the authenticated uid only');
+ assert.equal(bedrockCalls,0,'the spoofed provider field must not select another adapter');
+ assert.equal(result.status,200);
+ assert.equal(result.reservations,1,'exactly one server-computed reservation, not the client value');
+});
+
 test('every blocked privacy outcome makes zero outbound model requests and reserves no quota',async()=>{
  for(const [label,guard] of [
   ['absent',null],
@@ -150,10 +177,18 @@ test('only a self-hosted model may be reached without the local scanner',async()
   // The policy layer clears every one of these, which is why the privacy gate —
   // not the policy layer — has to be what stops the five third-party providers.
   assert.equal(authorizeAnalysisContext(context).allowed,true,provider);
-  const adapter={provider,model,available:true,infer:async()=>JSON.stringify({criteria:[],deadline:null,funding:[]}),reservationUnits:()=>1};
+  // The gateway dispatches to providers[context.provider], not to the harness
+  // infer, so the counter has to live on the adapter that would be called.
+  let dispatched=0;
+  const adapter={provider,model,available:true,infer:async()=>{dispatched++;return JSON.stringify({criteria:[],deadline:null,funding:[]});},reservationUnits:()=>1};
   const result=outcome(await runGateway(async()=>context,null,requestBody,true,{providers:{[provider]:adapter}}));
-  if(provider==='self_hosted')assert.deepEqual(result,{status:200,calls:1,reservations:1},'the loopback route still runs');
-  else assert.deepEqual(result,{status:503,calls:0,reservations:0},`${provider} must fail closed without a scanner`);
+  if(provider==='self_hosted'){
+   assert.equal(result.status,200,'the loopback route still runs');
+   assert.equal(dispatched,1,'the loopback adapter is the one called');
+  }else{
+   assert.deepEqual(result,{status:503,calls:0,reservations:0},`${provider} must fail closed without a scanner`);
+   assert.equal(dispatched,0,`${provider} must not dispatch to its adapter`);
+  }
  }
 });
 
