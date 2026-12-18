@@ -98,6 +98,7 @@ jobs:
         run: node scripts/install-presidio.mjs
       - name: Verify real privacy scanner and its gateway boundary
         env:
+          BURSYAR_PRESIDIO_PYTHON: ${{ runner.temp }}/bursyar-presidio/bin/python
           BURSYAR_TEST_PRESIDIO_PYTHON: ${{ runner.temp }}/bursyar-presidio/bin/python
         run: node --test engine/tests/presidio.test.js engine/provider-gateway.test.js
   emulator:

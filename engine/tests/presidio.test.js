@@ -39,6 +39,10 @@ test('real Presidio patterns detect synthetic English, Dari and Pashto details',
  skip:!process.env.BURSYAR_TEST_PRESIDIO_PYTHON,
 },async()=>{
  const guard=createPresidioGuard(process.env.BURSYAR_TEST_PRESIDIO_PYTHON);
+ if(process.env.BURSYAR_PRESIDIO_PYTHON){
+  const configured=createPresidioGuard(process.env.BURSYAR_PRESIDIO_PYTHON);
+  assert.deepEqual(await describePresidioReadiness(configured),{state:'ready',configured:true,reason:'synthetic_self_test_passed'});
+ }
  const blocked=[
   'Send the letter to sample@example.test. The scholarship deadline is January 10.',
   'شماره پاسپورت: AB۱۲۳۴۵۶. مهلت ارسال مدارک تا ۳۰ نوامبر است.',
