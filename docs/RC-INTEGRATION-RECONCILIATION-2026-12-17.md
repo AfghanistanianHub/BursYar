@@ -60,8 +60,9 @@ PR #155, #158, #159, and #160 are in the integration branch ancestry because the
 | `4a60fb517d4d08126280be18c031e4316fa452a4` | Port reviewed academic and language intelligence from PRs #129–#133. |
 | `2ad23c12e31314412033f3551d6bda3fbf17b8f9` | Port durable plan deletion, watermarks, and history budgets from PR #134. |
 | `daba6043c67b960938dbbcc824718a79c445e58b` | Complete compatible PR #133/#134 client and UI wiring: bounded language-policy query paths, document review history and explicit reassessment, saved guidance steps in plans, guidance through recheck/local assessment, remote plan watermark forwarding, cold-start request budget. |
+| `49a47a3b37aa55714cfb025802f4aaaa3bc164ac` | Merge the remote security-hardening workstream on `work/rc-integration-2026-12-16` (preview routing, fail-closed privacy scanner, release topology/security records) without dropping this reconciliation. |
 
-The reconciliation report itself is committed separately as a docs-only commit after `daba604`.
+The reconciliation report itself is committed separately as a docs-only commit after `49a47a3`.
 
 ## Rejected or deliberately not copied
 
@@ -78,11 +79,11 @@ The reconciliation report itself is committed separately as a docs-only commit a
 | --- | --- |
 | `node --test tests/plan-storage-limits.test.js tests/integration-contracts.test.js tests/document-reader-history.test.js tests/language-profile.test.js tests/journey-real-paths.test.js` | 28 tests, 28 pass, 0 fail |
 | `node --test tests/plan-deletion-durability.test.js tests/plan-guidance.test.js tests/document-reader-history.test.js tests/plan-store.test.js tests/plan-sync.test.js tests/plan-record.test.js tests/plans-api.test.js` | 88 tests, 88 pass, 0 fail (earlier tested commit; re-run below covers the same files) |
-| `npm test` | 1043 tests, 1038 pass, 0 fail, 5 skipped; research freshness gate 13 rows, 0 overdue as of 2026-12-18 |
+| `npm test` | 1079 tests, 1074 pass, 0 fail, 5 skipped after merging the remote security-hardening workstream; research freshness gate 13 rows, 0 overdue as of 2026-12-18 |
 | `npm run test:evaluation` | 60/60 pass |
 | `npm run build` | Passed; Vite production build completed |
 | `node verification/public-route-matrix.mjs` | Attempted after installing Playwright headless Chromium; the browser binary cannot start because the VM lacks system libraries (`libglib-2.0.so.0`). No screenshots were captured. |
-| `npm run release:check` | Passed on the preceding committed HEAD `11790e1`; re-run on the final docs commit after rebuild. |
+| `npm run release:check` | Passed on the final merged HEAD after rebuild; see the final chat report for the pushed commit. |
 
 ## Preview and deployment status
 
