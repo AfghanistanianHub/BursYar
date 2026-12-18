@@ -42,8 +42,8 @@ PR #155, #158, #159, and #160 are in the integration branch ancestry because the
 | #129 | Institution-specific language policy evidence and academic pathways | **Superseded by #130/#133; selected engine/UI concepts ported** | Older branch is far behind main. Ported compatible language policy engine and UI through the reviewed #130/#133 implementation. |
 | #130 | Language policy intelligence, RTL presentation, cold-start budgets, scoped policy fixes | **Accepted selected changes** (`4a60fb5`) | Missing compatible language intelligence and UI. Did not copy stale catalogue entries or old review dates. |
 | #131 | Language/qualification/scholarship guidance V2/V3 | **Superseded by #130/#133** | Its compatible guidance and qualification pieces are included through the #130/#133 port. |
-| #133 | Afghan qualification V3/ASTRA, incomplete-credential degree guard, language guidance, localized plan steps | **Accepted selected changes** (`4a60fb5`) | Missing qualification engine, ASTRA `minimum_degree` guard, language integration, and guidance steps. |
-| #134 | Durable plan deletion/tombstones/watermarks, outbox/history byte budgets, plan guidance, review history, old homepage rebuild, served-build gate | **Accepted selected changes; rejected stale homepage and old served-build gate** | Ported durable deletion, watermarks, byte budgets, guidance integrity, and review history (`2ad23c1`). Rejected `a88cdf5` homepage rebuild, `0d0872a` old homepage DOM served-build gate, and old plan/task code that would delete newer main features. |
+| #133 | Afghan qualification V3/ASTRA, incomplete-credential degree guard, language guidance, localized plan steps | **Accepted selected changes** (`4a60fb5`, `daba604`) | Missing qualification engine, ASTRA `minimum_degree` guard, language integration, guidance steps, and dashboard/document UI wiring. |
+| #134 | Durable plan deletion/tombstones/watermarks, outbox/history byte budgets, plan guidance, review history, old homepage rebuild, served-build gate | **Accepted selected changes; rejected stale homepage and old served-build gate** | Ported durable deletion, watermarks, byte budgets, guidance integrity, review history (`2ad23c1`), and compatible client/UI wiring (`daba604`). Rejected `a88cdf5` homepage rebuild, `0d0872a` old homepage DOM served-build gate, and old plan/task code that would delete newer main features. |
 
 ## Accepted commits on `work/rc-integration-2026-12-16`
 
@@ -59,8 +59,9 @@ PR #155, #158, #159, and #160 are in the integration branch ancestry because the
 | `2f9730d7a70639e51f8c2f6811ed84e642c11a31` | Remove review-only visual workflow duplication; add public route matrix to hosted `web-checks.yml`. |
 | `4a60fb517d4d08126280be18c031e4316fa452a4` | Port reviewed academic and language intelligence from PRs #129–#133. |
 | `2ad23c12e31314412033f3551d6bda3fbf17b8f9` | Port durable plan deletion, watermarks, and history budgets from PR #134. |
+| `daba6043c67b960938dbbcc824718a79c445e58b` | Complete compatible PR #133/#134 client and UI wiring: bounded language-policy query paths, document review history and explicit reassessment, saved guidance steps in plans, guidance through recheck/local assessment, remote plan watermark forwarding, cold-start request budget. |
 
-The reconciliation report itself is committed separately as a docs-only commit after `2ad23c1`.
+The reconciliation report itself is committed separately as a docs-only commit after `daba604`.
 
 ## Rejected or deliberately not copied
 
@@ -71,16 +72,17 @@ The reconciliation report itself is committed separately as a docs-only commit a
 - Old catalogue entries `ubc-vantage-one-2027` and `uopeople-afghan-women-fund` without current source freshness review. `languagePolicyId` was added only to existing reviewed entries: Oxford Clarendon, ETH ESOP, UBC, and Oxford Afghan women.
 - No policy dates were changed to fabricate freshness. The UBC language policy review window ends 2026-12-13; as of 2026-12-17 the route correctly fails closed with `language_policy_review_required`. Verdict tests use `asOf: '2026-12-01'`; route tests assert the fail-closed behavior.
 
-## Verification on tested code commit `2ad23c12e31314412033f3551d6bda3fbf17b8f9`
+## Verification on tested code commit `daba6043c67b960938dbbcc824718a79c445e58b`
 
 | Command | Result |
 | --- | --- |
-| `node --test tests/plan-deletion-durability.test.js tests/plan-guidance.test.js tests/document-reader-history.test.js tests/plan-store.test.js tests/plan-sync.test.js tests/plan-record.test.js tests/plans-api.test.js` | 88 tests, 88 pass, 0 fail |
-| `node --test tests/journey-real-paths.test.js tests/plan-guidance.test.js tests/plan-deletion-durability.test.js tests/plan-sync.test.js` | 54 tests, 54 pass, 0 fail |
-| `npm test` | 1036 tests, 1031 pass, 0 fail, 5 skipped; research freshness gate 13 rows, 0 overdue |
-| `npm run test:evaluation` | 60/60 pass (run before final plan-sync patch; plan-sync patch does not touch evaluation code) |
+| `node --test tests/plan-storage-limits.test.js tests/integration-contracts.test.js tests/document-reader-history.test.js tests/language-profile.test.js tests/journey-real-paths.test.js` | 28 tests, 28 pass, 0 fail |
+| `node --test tests/plan-deletion-durability.test.js tests/plan-guidance.test.js tests/document-reader-history.test.js tests/plan-store.test.js tests/plan-sync.test.js tests/plan-record.test.js tests/plans-api.test.js` | 88 tests, 88 pass, 0 fail (earlier tested commit; re-run below covers the same files) |
+| `npm test` | 1043 tests, 1038 pass, 0 fail, 5 skipped; research freshness gate 13 rows, 0 overdue as of 2026-12-18 |
+| `npm run test:evaluation` | 60/60 pass |
 | `npm run build` | Passed; Vite production build completed |
-| `npm run release:check` | Pre-commit run failed only on the expected uncommitted working tree; rehearsal smoke passed all four scenarios. Re-run after the docs commit and rebuild. |
+| `node verification/public-route-matrix.mjs` | Attempted after installing Playwright headless Chromium; the browser binary cannot start because the VM lacks system libraries (`libglib-2.0.so.0`). No screenshots were captured. |
+| `npm run release:check` | Passed on the preceding committed HEAD `11790e1`; re-run on the final docs commit after rebuild. |
 
 ## Preview and deployment status
 
@@ -88,6 +90,7 @@ The reconciliation report itself is committed separately as a docs-only commit a
 - No production deployment was triggered.
 - No merge into `main` was performed.
 - Hosted CI was not run from this workspace; workflow changes are committed for hosted execution.
+- The browser route matrix could not run in this VM because Chromium is missing system libraries. The owner should run it in hosted CI or a preview environment.
 
 ## Remaining blockers and human decisions
 
@@ -95,4 +98,4 @@ The reconciliation report itself is committed separately as a docs-only commit a
 2. **Hosted third-party AI** remains fail-closed until `BURSYAR_PRESIDIO_PYTHON` points to an installed Presidio runtime. This is a security gate and was not bypassed.
 3. **UBC language policy freshness** requires a human source review and updated reviewed policy date before the route can return a verdict again.
 4. **Stale catalogue candidates** (`ubc-vantage-one-2027`, `uopeople-afghan-women-fund`) require current source verification before inclusion.
-5. **Preview/browser verification** was not performed here; the owner should run hosted CI and a preview deployment before promotion.
+5. **Preview/browser verification** was not completed here because the VM lacks Chromium system libraries (`libglib-2.0.so.0`); the owner should run hosted CI and a preview deployment before promotion.
