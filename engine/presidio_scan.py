@@ -7,10 +7,10 @@ from presidio_analyzer import Pattern, PatternRecognizer
 MAX_BYTES = 48 * 1024
 DATE_OF_BIRTH = (
     r"(?:date\s+of\s+birth|birth\s*date|dob|تاریخ\s*(?:تولد|تولّد)|د\s+زیږون\s+نېټه|د\s+زیږیدو\s+نېټه)\s*[:：]?\s*(?:"
-    r"(?:1[34]|19|20)\d{2}[-/. ]\d{1,2}[-/. ]\d{1,2}"
-    r"|\d{1,2}[-/. ]\d{1,2}[-/. ](?:(?:1[34]|19|20)\d{2}|\d{2})"
-    r"|\d{1,2}\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+(?:1[34]|19|20)\d{2}"
-    r"|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+\d{1,2},?\s+(?:1[34]|19|20)\d{2}"
+    r"\d{4}[-/. ]\d{1,2}[-/. ]\d{1,2}"
+    r"|\d{1,2}[-/. ]\d{1,2}[-/. ](?:\d{4}|\d{2})"
+    r"|\d{1,2}\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+\d{4}"
+    r"|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+\d{1,2},?\s+\d{4}"
     r")"
 )
 ADDRESS = (
