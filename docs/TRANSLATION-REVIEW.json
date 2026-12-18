@@ -2038,6 +2038,62 @@
       "fa": "نام نمایشی شما فقط اینجا دیده می‌شود و در مشخصات شخصی شما کپی نمی‌شود.",
       "ps": "ستاسو ښکاره نوم یوازې دلته ښکاري او ستاسو شخصي معلوماتو ته نه کاپي کېږي.",
       "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "savedSyncSynced",
+      "en": "Saved scholarships synced with your account.",
+      "fa": "بورسیه‌های ذخیره‌شده با حساب شما همگام شدند.",
+      "ps": "ساتل شوي بورسونه ستاسو له حساب سره همغږي شول.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "savedSyncLocal",
+      "en": "Saved on this device; not synced with your account yet.",
+      "fa": "در این دستگاه ذخیره شد؛ هنوز با حساب شما همگام نشده است.",
+      "ps": "په دې وسیله کې وساتل شول؛ لا ستاسو له حساب سره نه دي همغږي شوي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "savedSyncOffline",
+      "en": "Offline: saved on this device and will sync when you reconnect.",
+      "fa": "آفلاین: در این دستگاه ذخیره شد و پس از اتصال دوباره همگام می‌شود.",
+      "ps": "آفلاین: په دې وسیله کې وساتل شول او د اړیکې له بېرته راتلو سره به همغږي شي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "savedSyncUnsupported",
+      "en": "Account sync is not enabled on this server; saved scholarships stay on this browser.",
+      "fa": "همگام‌سازی حساب در این سرور فعال نیست؛ بورسیه‌های ذخیره‌شده در همین مرورگر می‌مانند.",
+      "ps": "د حساب همغږي په دې سرور کې فعاله نه ده؛ ساتل شوي بورسونه په همدې براوزر کې پاتې کېږي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "savedSyncFailed",
+      "en": "Could not sync saved scholarships now. Your list stays saved on this device.",
+      "fa": "همگام‌سازی بورسیه‌های ذخیره‌شده اکنون ممکن نشد. فهرست شما در این دستگاه ذخیره می‌ماند.",
+      "ps": "ساتل شوي بورسونه همدا اوس همغږي نه شول. ستاسو لړ په دې وسیله کې خوندي پاتې کېږي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/documents.js",
+      "key": "notFoundError",
+      "en": "This document is no longer in your account. The library was refreshed.",
+      "fa": "این سند دیگر در حساب شما وجود ندارد. فهرست اسناد تازه شد.",
+      "ps": "دا سند نور ستاسو په حساب کې نشته. د اسنادو لړ تازه شو.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "savedSyncDone",
+      "en": "Saved scholarships synced with your account.",
+      "fa": "بورسیه‌های ذخیره‌شده با حساب شما همگام شدند.",
+      "ps": "ساتل شوي بورسونه ستاسو له حساب سره همغږي شول.",
+      "status": "PENDING"
     }
   ],
   "checks": [
