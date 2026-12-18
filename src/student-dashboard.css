@@ -962,6 +962,10 @@ html[lang="ps"] #student-dashboard {
   line-height: 1.5;
 }
 html[dir="rtl"] #student-dashboard #dashboard-language { background-position: left 10px center; padding-inline: 12px 32px; }
+/* The disclosure must be as wide as its 44px button. Shrunk by the header
+   flex row it measured the button's content box (28px), so the button spilt
+   16px out of it and 2px past a 320-390px screen in either direction. */
+#student-dashboard .dashboard-account { flex: none; inline-size: 44px; }
 #student-dashboard .dashboard-account summary { inline-size: 44px; block-size: 44px; }
 #student-dashboard :is(input[type="checkbox"],input[type="radio"]) { inline-size: 24px; block-size: 24px; min-block-size: 24px; }
 #student-dashboard .dashboard-progress-count { direction: ltr; unicode-bidi: isolate; }

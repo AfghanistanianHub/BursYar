@@ -178,7 +178,9 @@ try {
     };
     // Content inside a closed disclosure is not painted, so it cannot overflow
     // the visible page; an open menu is measured by its own scene.
-    const painted = el => { const details = el.closest('details'); return !details || details.open; };
+    // A closed disclosure still paints its own <summary>: the header account
+    // button is one, and it is exactly what overflowed narrow screens.
+    const painted = el => { const details = el.closest('details'); return !details || details.open || !!el.closest('summary'); };
     const overflowing = [...document.querySelectorAll('#student-dashboard *')].filter(el => {
       const rect = el.getBoundingClientRect();
       return painted(el) && rect.width > 0 && (rect.right > innerWidth + 1 || rect.left < -1);
@@ -412,9 +414,12 @@ try {
   await dashboard.locator('#documents-mount').waitFor({state: 'visible'});
   await capture('10-documents-1280-fa');
 
+  await capture('10b-documents-320-fa', {width: 320, height: 720});
+
   await dashboard.locator('#dashboard-language').selectOption('ps');
   await page.waitForTimeout(400);
   await capture('11-documents-1280-ps');
+  await capture('11b-documents-390-ps', {width: 390, height: 844});
   await dashboard.locator('#dashboard-language').selectOption('en');
   await page.waitForTimeout(400);
 
