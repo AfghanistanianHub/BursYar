@@ -19,7 +19,9 @@ export async function documentRequest(path,{token,method='GET',body,fetchImpl=fe
    // failure: the panel must offer a request path instead of another sign-in.
    if(response.status===403&&typeof response.json==='function'){
     const payload=await response.json().catch(()=>null);
-    if(payload?.code==='account_not_enrolled')code='accountNotEnrolled';
+    // An unverified email address is not enrolled yet either; the account
+    // dialog and settings ask for the verification itself.
+    if(payload?.code==='account_not_enrolled'||payload?.code==='email_not_verified')code='accountNotEnrolled';
    }
    throw failure(code);
   }

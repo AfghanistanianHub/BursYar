@@ -1,5 +1,7 @@
 import {dashboardCopy, requirementStateCopy} from './dashboard-copy.js';
 import {mountPersonalDetails} from './personal-details.js';
+import {mountAccountSecurity} from './account-security.js';
+import {authText} from './auth-copy.js';
 import {formatLocalizedDate} from './localized-date.js';
 import {documentLibrarySnapshot, mountDocuments, openPendingDocument} from './documents.js';
 import {buildReadiness, recommendLeads} from './dashboard-progress.js';
@@ -307,7 +309,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
       <div><h3>${stepLabels[step.key]}</h3><p>${stepDetails[step.key]()}</p></div>
       <span class="dashboard-step-state">${stateLabels[step.state]}</span></li>`).join('')}
     </ol>
-    ${readiness.unavailable ? `<p class="dashboard-note dashboard-retry"><span role="status">${t.statusTemporary}</span> <button type="button" class="dashboard-text-link" data-dashboard-retry>${t.retryStatus}</button></p>` : ''}
+    ${readiness.unavailable && profileState !== 'unavailable' ? `<p class="dashboard-note dashboard-retry"><span role="status">${t.statusTemporary}</span> <button type="button" class="dashboard-text-link" data-dashboard-retry>${t.retryStatus}</button></p>` : ''}
    </section>
    <section class="dashboard-leads-section" aria-labelledby="dashboard-leads-title">
     <h2 id="dashboard-leads-title">${t.leadsTitle}</h2>
@@ -814,15 +816,28 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   mountPersonalDetails(next, {language, signIn: t.signInRequired, displayName: getDisplayName()});
  }
  function renderAccount() {
-  panel.innerHTML = `<div data-personal-details></div><section class="dashboard-privacy">
-   <h2>${t.privacy}</h2>
+  // Settings, then the student's own details, then their data. Download and
+  // deletion are separate blocks with their own explanation, so a student
+  // reaching for a copy never lands on the destructive action.
+  const a = authText(language);
+  panel.innerHTML = `<div data-account-security></div><div data-personal-details></div><section class="dashboard-privacy" aria-labelledby="account-data-title">
+   <h2 id="account-data-title">${t.privacy}</h2>
    <p>${t.privacyNote}</p>
-   <div class="privacy-actions">
-    <button type="button" class="dashboard-action" data-privacy="export">${t.exportData}</button>
-    <button type="button" class="dashboard-action danger" data-privacy="delete">${t.deleteData}</button>
+   <div class="privacy-split">
+    <section class="privacy-block" aria-labelledby="account-export-title">
+     <h3 id="account-export-title">${escapeHtml(a.exportTitle)}</h3>
+     <p>${escapeHtml(a.exportNote)}</p>
+     <button type="button" class="dashboard-action" data-privacy="export">${t.exportData}</button>
+    </section>
+    <section class="privacy-block privacy-block-danger" aria-labelledby="account-delete-title">
+     <h3 id="account-delete-title">${escapeHtml(a.deleteTitle)}</h3>
+     <p>${escapeHtml(a.deleteNote)}</p>
+     <button type="button" class="dashboard-action danger" data-privacy="delete">${t.deleteData}</button>
+    </section>
    </div>
    <p class="privacy-status" role="status"></p>
    <p class="privacy-note">${t.deleteLocalNote}</p></section>`;
+  void mountAccountSecurity(panel.querySelector('[data-account-security]'), {language});
   refreshPersonalDetails();
   const status = panel.querySelector('.privacy-status');
   const [exportButton, deleteButton] = panel.querySelectorAll('[data-privacy]');

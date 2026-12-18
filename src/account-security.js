@@ -1,0 +1,82 @@
+// Account settings → Sign-in and security. Shows how the student signs in,
+// lets a password account verify its address, link Google or change its
+// password, and signs out. It reads only the student's own Firebase account;
+// enrolment and every private route are still decided by the server.
+import {currentAccount, accountAction, signOut} from './auth.js';
+import {authText} from './auth-copy.js';
+import {emailAuthProblem} from './auth-email.js';
+
+function make(tag, props = {}, ...children) {
+ const node = document.createElement(tag);
+ for (const [key, value] of Object.entries(props)) {
+  if (value === undefined || value === null || value === false) continue;
+  if (key === 'class') node.className = value;
+  else if (key === 'text') node.textContent = value;
+  else node.setAttribute(key, value === true ? '' : value);
+ }
+ node.append(...children.filter(Boolean));
+ return node;
+}
+
+// The header's account dialog listens for this to redraw the same account.
+const announce = () => document.dispatchEvent(new Event('bursyar:account-updated'));
+export async function mountAccountSecurity(root, {language = 'en', onChange = announce} = {}) {
+ const t = authText(language);
+ const section = make('section', {class: 'dashboard-privacy dashboard-security', 'aria-labelledby': 'account-security-title'});
+ const status = make('p', {class: 'privacy-status', role: 'status'});
+ root.replaceChildren(section);
+ let account = null;
+ try { account = await currentAccount(); } catch { account = null; }
+ if (!root.isConnected || !root.contains(section)) return;
+ const heading = make('h2', {id: 'account-security-title', text: t.securityTitle});
+ if (!account) { section.append(heading, make('p', {text: t.retry})); return; }
+
+ const row = (label, connected) => make('div', {}, make('dt', {text: label}), make('dd', {'data-connected': String(connected), text: connected ? t.connected : t.notConnected}));
+ const methods = make('dl', {class: 'account-methods', 'aria-label': t.methods}, row(t.googleMethod, account.usesGoogle), row(t.passwordMethod, account.usesPassword));
+ const parts = [heading, make('h3', {text: t.methods}), methods];
+
+ if (account.email) {
+  const badge = account.usesPassword ? make('span', {class: 'account-verify-badge', 'data-verified': String(account.emailVerified), text: account.emailVerified ? t.verified : t.unverified}) : null;
+  parts.push(make('p', {class: 'account-email'}, make('bdi', {dir: 'ltr', text: account.email}), badge ? ' ' : null, badge));
+ }
+ const actions = make('div', {class: 'privacy-actions'});
+ const busy = (button, work) => async () => {
+  button.disabled = true; status.textContent = t.sending;
+  try { await work(); }
+  catch (error) { status.textContent = t[emailAuthProblem(error)] ?? t.retry; }
+  finally { button.disabled = false; }
+ };
+ if (account.usesPassword && !account.emailVerified) {
+  parts.push(make('p', {dir: 'auto', text: t.verifyBody(account.email)}));
+  const resend = make('button', {type: 'button', class: 'dashboard-action', 'data-account': 'resend-verification', text: t.resend});
+  const check = make('button', {type: 'button', class: 'dashboard-action', 'data-account': 'check-verification', text: t.checkVerified});
+  resend.addEventListener('click', busy(resend, async () => { await accountAction('sendVerification'); status.textContent = t.verifySent; }));
+  check.addEventListener('click', busy(check, async () => {
+   const next = await accountAction('refreshVerification');
+   if (next?.emailVerified) { onChange(); await mountAccountSecurity(root, {language, onChange}); root.querySelector('.privacy-status').textContent = t.nowVerified; }
+   else status.textContent = t.stillUnverified;
+  }));
+  actions.append(resend, check);
+ }
+ if (account.usesPassword && !account.usesGoogle) {
+  const link = make('button', {type: 'button', class: 'dashboard-action', 'data-account': 'link-google', text: t.linkGoogle});
+  link.addEventListener('click', busy(link, async () => {
+   status.textContent = t.linkingGoogle;
+   const result = await accountAction('linkGoogle');
+   if (result === 'redirect') return;
+   onChange(); await mountAccountSecurity(root, {language, onChange});
+   root.querySelector('.privacy-status').textContent = t.linked;
+  }));
+  actions.append(link);
+ }
+ if (account.usesPassword) {
+  const change = make('button', {type: 'button', class: 'dashboard-action', 'data-account': 'change-password', text: t.changePassword});
+  change.addEventListener('click', busy(change, async () => { await accountAction('resetPassword', {email: account.email}); status.textContent = t.passwordLinkSent(account.email); }));
+  actions.append(change);
+ } else parts.push(make('p', {class: 'privacy-note', text: t.noPasswordNote}));
+ const out = make('button', {type: 'button', class: 'dashboard-action', 'data-account': 'sign-out', text: t.signOut});
+ out.addEventListener('click', busy(out, async () => { await signOut(); status.textContent = ''; }));
+ actions.append(out);
+ parts.push(actions, status, make('p', {class: 'privacy-note', text: t.signOutNote}));
+ section.append(...parts);
+}
