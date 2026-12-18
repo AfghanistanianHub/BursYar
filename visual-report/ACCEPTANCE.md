@@ -1,10 +1,12 @@
 # BursYar visual refinement: acceptance report (2026-12-18)
 
 Branch: `work/rc-integration-2026-12-16` (PR #160, release candidate, not merged).
-Baseline: `9e25604`. Tested and pushed: `b26c803`.
+Tested and pushed: `79b9e19`. Other contributors pushed account and sign-in work to this branch during the session (up to `4b3ef22`); this work sits on top of it.
 Nothing was merged into main. Nothing was deployed to production. No env vars, billing, caps or paid inference were touched.
 
 ## Commits
+
+### Round 1 (baseline `9e25604`)
 
 | Commit | What it fixes |
 |---|---|
@@ -13,46 +15,50 @@ Nothing was merged into main. Nothing was deployed to production. No env vars, b
 | `10d8a1c` | Off-scale corners (9, 11, 12 px) mapped to the radius tokens. Callout bars unified at 3 px (some were 4 px). The research notice bar uses the accent colour instead of near-black. |
 | `b26c803` | Keeps the Hero ledger's 9 px icon corners exactly as approved. |
 
-Changed files: `src/student-dashboard.css`, `src/design-system.css`, `src/documents-storyboard.css`, `src/v0-integration.css`, `src/workspace-theme.css`, `src/analysis-workspace.css`, `src/style.css`, `verification/workspace-visual.mjs`.
+### Round 2 (baseline `4b3ef22`)
 
-## Root cause of the overflow
+| Commit | What it fixes |
+|---|---|
+| `2e2da24` | Removes the retired "No document goes to Meta" and "never sent to Meta" sentences in English, Dari and Pashto. The rest of each message is unchanged. The translation review worksheet is updated to match. |
+| `23903d4` | The document drop hint's round icon had collapsed into a thin bar before "Drag and drop a file here", because `.site label>span{display:block}` overrode it. The hint text moves from a fixed 12 px to the caption token. |
+| `a0d6bcd` | The file picker now uses the page's language: "انتخاب فایل" / "فایل وټاکئ" instead of the browser's English "Choose File / No file chosen". A shared `src/file-control.js` lays the real native input (label, focus, required state, drop target and announced file list kept) transparently over a localized button and file name. Both uploads use it. The new fa/ps strings are registered in `docs/TRANSLATION-REVIEW.json`. |
+| `ed9e10a` | In "A closer look at requirements", only the *met* tick and pill were caught by the generic status-pill rule. The tick became a dotted circle with the tick spilling out, and "Supported" no longer matched "Missing" and "Unclear". The rule now leaves the illustration's own icons and pills alone, at unchanged specificity. The card's duplicated "ILLUSTRATIVE EXAMPLE" badge is removed. |
+| `79b9e19` | Public functional text moves from 11 px to the caption size: requirement status chips, trust explainer pills and verdicts, footer headings and footer line. Editorial ornaments (mono "01" numerals, eyebrows) and the Hero keep the micro size. |
 
-The header `<details class="account">` shrank in the flex row to 28 px (its button's content box), while the `<summary>` button stayed 44 px. The harness missed it because its overflow check skipped everything inside a closed `<details>`, including the summary that is always painted. The check is now stricter; no assertion was weakened.
+## Verification at `79b9e19`
 
-## Verification at `b26c803`
-
-| Command | Baseline `9e25604` | `b26c803` |
+| Command | Baseline | `79b9e19` |
 |---|---|---|
-| `npm run test:workspace` (real emulator sign-in, axe, overflow) | FAIL: `horizontal overflow at 02b-documents-390-en: 392 > 390` | PASS, 29 scenes, including the new strict `<summary>` check |
+| `npm run test:workspace` (real emulator sign-in, axe, overflow) | FAIL at `9e25604`: `horizontal overflow at 02b-documents-390-en: 392 > 390` | PASS, 29 scenes |
 | `node verification/public-route-matrix.mjs` (4 routes × 3 languages × 6 widths, axe WCAG 2.2 AA, keyboard, targets, reflow, reduced motion, dialog focus) | PASS 72 | PASS 72 |
-| Signed-in matrix: 6 routes × 320/390/768/1024/1280/1440 × en/fa/ps = 108 shots | 36 of 36 narrow shots overflow | 0 overflow, 0 axe violations |
-| Text under 12 px in the signed-in workspace (style census) | 95 nodes at 11 px | 0 |
-| `npm test` | – | 1074 pass, 0 fail, 5 skipped |
+| Signed-in matrix: 6 routes × 6 widths × en/fa/ps = 108 shots (round 1) | 36 of 36 narrow shots overflow | 0 overflow, 0 axe violations |
+| Text under 12 px in the signed-in workspace | 95 nodes | 0 |
+| Full-page public screenshots: home, find, check, prepare × en/fa/ps × 390/1440, plus homepage with motion at 1440 | not taken before | no horizontal scroll. Remaining sub-12 px text is only the Hero art and editorial ornaments |
+| `npm test` | – | 1086 pass, 0 fail, 5 skipped |
 | `npm run build` | – | OK |
 
-Hero: a fresh baseline run and `b26c803` are pixel-identical on all 30 homepage shots (3 languages × 6 widths, plus the evidence sections).
+**Hero:** the 18 homepage first-screen shots (3 languages × 6 widths) at `79b9e19` are pixel-identical to a fresh run of `4b3ef22`. The evidence-chapter shots shift 1–2 px vertically, because the card above lost its duplicate badge; the chapter's content is unchanged.
 
-Local runs used the pre-installed Chromium (build 1243) through a launch preload, because the project's Playwright version expects build 1255. The harnesses themselves are unchanged, apart from the stricter check above.
+Local runs used the pre-installed Chromium (build 1243) through a launch preload, because the project's Playwright version expects build 1255. Apart from the stricter overflow check, the harnesses are unchanged.
 
 ## Preview
 
-Vercel preview for `b26c803`: deployment `dpl_8ZeRnbnQAwjS8dyVVQcLd9xK4Xuo` (`bursyar-i525qma97-afghan-hub-s-projects.vercel.app`), READY. This session's network cannot open `*.vercel.app` in a browser, so every screenshot comes from a local build of the same commit.
+Vercel builds a preview for every push to this branch. `b26c803` was READY as `bursyar-i525qma97-afghan-hub-s-projects.vercel.app`. This session cannot open `*.vercel.app` in a browser, so the screenshots come from local builds of the same commits.
 
 ## Screenshots in this folder
 
 - `header-home-{390-en,390-fa,320-ps}.png`: header before and after.
 - `workspace-*.png`: signed-in routes at 390 px, before and after.
 - `captions-assessments-390-en.png`: status tags at 11 px before, 13 px after.
+- `file-picker-fa-ps-en.png`: localized picker and restored drop icon in Dari (320), Pashto (390) and English (390).
+- `requirements-illustration-390-en.png`: the illustration's statuses before and after.
 - `10b-documents-320-fa.png`, `11b-documents-390-ps.png`: new RTL narrow scenes.
 - `public-find-*.png`: research notice callout.
-- The full sets are in the session scratchpad: `before/`, `after/`.
 
-## Not done, or needs a decision
+## Still open
 
-1. **Stale copy (content decision).** "No document goes to Meta" and "never sent to Meta" still appear in the documents and profile copy. The statement is still true, but Meta is retired. Should this copy be removed? It is not changed here.
-2. **Native file input.** "Choose File / No file chosen" is the browser's own text and is not localized in Dari or Pashto. Fixing it needs a labelled custom control (a JS and markup change).
-3. **Mobile tab bar.** Six destinations in a 3 × 2 grid take about 100 px of a 390 px-wide screen. This is unchanged: one row of six would squeeze the labels at 320 px.
-4. **Selects.** The public tools use native select arrows (a documented decision in `design-system.css`), while the dashboard uses a custom chevron. Left as is.
-5. **Public 11 px text remains** in `storyboard.css` and `trust-explainer.css` (story captions, verdict pills), and in the homepage micro token used by the Hero art. These are outside the signed-in workspace and close to the approved art, so they were not changed.
-6. **Coverage gaps.** The public matrix captures each route's first screen and the evidence sections, not every lower homepage chapter at every width. Login, the account menu, failure (503 verification) and reduced motion are covered by the workspace harness at 1280 px English. No assistive-technology test was run.
-7. **PR #168** (visual coherence) is still not in this integration branch. It is 7 commits behind main and was not merged here.
+1. **PR #168 (owner decision).** It is still not in this branch. It has 5 commits and 354 lines, including JS behaviour changes (AI consent controls, dashboard markup, task routes). A trial merge conflicts in `design-system.css`, `student-dashboard.css`, `v0-integration.css` and `verification/dashboard-visual.mjs`. The branch's stated scope is #155, #157, #158 and #159, so it was not merged.
+2. **Mobile tab bar.** It is kept as a 3 × 2 grid. One row of six would squeeze the labels at 320 px.
+3. **Selects.** The public tools keep native select arrows (a documented decision), while the dashboard uses a custom chevron.
+4. **Translations.** The two new fa/ps picker strings await fluent review, like the other pending strings.
+5. **Coverage.** No assistive-technology test was run. The account menu, failure states and reduced motion are covered in English at 1280 px only.
