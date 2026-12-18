@@ -165,7 +165,7 @@ html[dir=rtl] .v0-float-b { right:0; }
 .site .v0-story-count { flex:none; color:var(--v0-sub); font:600 10px var(--font-en); direction:ltr; }
 .site .v0-story-progress { height:2px; background:#e9edf5; }
 .site .v0-story-progress span { display:block; width:var(--v0-progress,0%); height:100%; background:var(--v0-blue); transition:width .25s ease; }
-.site .v0-scene { position:relative; padding:clamp(72px,10vw,142px) 0; overflow:hidden; border-bottom:1px solid var(--v0-line); scroll-margin-top:64px; }
+.site .v0-scene { position:relative; padding:clamp(72px,10vw,142px) 0; overflow:clip; border-bottom:1px solid var(--v0-line); scroll-margin-top:64px; }
 .site .v0-story-inner { width:min(100% - 48px,1190px); margin-inline:auto; }
 .site .v0-scene:nth-of-type(even) { background:#f8fbff; }
 .site .v0-documents-layout,.site .v0-split { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); align-items:center; gap:clamp(32px,7vw,100px); }

@@ -710,7 +710,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     note.className = 'dashboard-note';
     note.textContent = t.planGuidanceNote;
     const list = document.createElement('ul');
-    list.className = 'dashboard-plan-barriers';
+    list.className = 'dashboard-plan-guidance-list';
     for (const step of guidance) {
      const item = document.createElement('li');
      item.dataset.kind = step.kind;

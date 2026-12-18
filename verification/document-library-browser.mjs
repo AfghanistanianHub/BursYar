@@ -231,7 +231,7 @@ try {
   await expect(page.locator('.document-claim')).toHaveCount(0, {timeout: 20000});
   check('LIB-REVIEWED-PROFILE', documents.profile(userA).degree?.value === 'bachelor', 'profile holds reviewed fact');
   // Deleting is two taps: the first only asks for confirmation.
-  const deleteButton = page.locator('#documents > div > button');
+  const deleteButton = page.locator('#documents [data-action="delete-document"]');
   await deleteButton.click();
   await expect(page.locator('.document-source')).toHaveCount(1);
   check('LIB-DELETE-CONFIRM', documents.list(userA).length === 2, 'first tap deletes nothing');

@@ -149,8 +149,9 @@ try {
     for (const size of geometry.checks) expect(size).toBeGreaterThanOrEqual(23.5);
     if (key==='saved') await expect(page.locator('.dashboard-saved-list li')).toHaveCount(savedIds.length);
     if (key==='account') {
+     // Security, identity, personal details and account data share one width.
      const measures=await page.locator('.dashboard-privacy').evaluateAll(sections=>sections.map(el=>el.getBoundingClientRect().width));
-     expect(measures).toHaveLength(3);
+     expect(measures).toHaveLength(4);
      expect(Math.max(...measures)-Math.min(...measures)).toBeLessThanOrEqual(2);
     }
     const state = await page.evaluate(() => ({
@@ -165,15 +166,17 @@ try {
     report.shots.push({file, language, width, route: key, ...state});
    }
   }
-  // Also cover the true empty state, without touching anyone's real account.
-  await page.setViewportSize({width:390,height:900});
-  await page.evaluate(() => { location.hash='dashboard/saved'; });
-  await expect(page.locator('.dashboard-saved-list li')).toHaveCount(savedIds.length);
-  await page.locator('[data-saved-clear]').click();
-  await expect(page.locator('.dashboard-saved-empty')).toBeVisible();
-  await expect(page.locator('.dashboard-saved-empty a')).toBeFocused();
-  await page.screenshot({path:join(outDir,`saved-empty-${language}-390.png`),fullPage:true});
  }
+ // Also cover the true empty state, without touching anyone's real account.
+ // Clearing the account-scoped list ends the matrix; clearing it inside the
+ // language loop left the later languages with no saved rows to photograph.
+ await page.setViewportSize({width:390,height:900});
+ await page.evaluate(() => { location.hash='dashboard/saved'; });
+ await expect(page.locator('.dashboard-saved-list li')).toHaveCount(savedIds.length);
+ await page.locator('[data-saved-clear]').click();
+ await expect(page.locator('.dashboard-saved-empty')).toBeVisible();
+ await expect(page.locator('.dashboard-saved-empty a')).toBeFocused();
+ await page.screenshot({path:join(outDir,'saved-empty-390.png'),fullPage:true});
  report.errors = errors;
  writeFileSync(join(outDir, 'report.json'), JSON.stringify(report, null, 2));
 

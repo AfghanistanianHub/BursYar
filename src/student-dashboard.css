@@ -596,8 +596,8 @@ html[lang="fa"] .dashboard-plan-head h3, html[lang="ps"] .dashboard-plan-head h3
 .dashboard-plan-tags .dashboard-tag[data-status="not_met"] { background: var(--bad-bg); border-color: rgba(150, 57, 43, .18); color: var(--bad); }
 .dashboard-plan-progress { color: var(--muted); font-size: var(--text-micro); }
 .dashboard-plan-source { font-size: var(--text-caption); color: var(--navy-2); text-underline-offset: 3px; }
-.dashboard-plan-barriers { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.dashboard-plan-barriers li {
+.dashboard-plan-barriers, .dashboard-plan-guidance-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.dashboard-plan-barriers li, .dashboard-plan-guidance-list li {
   display: grid;
   gap: 6px;
   padding: 16px 18px;
@@ -648,7 +648,7 @@ html[lang="fa"] .dashboard-plan-head h3, html[lang="ps"] .dashboard-plan-head h3
 .dashboard-plan-step input { inline-size: 18px; block-size: 18px; margin: 0; flex: 0 0 auto; accent-color: var(--navy); }
 .dashboard-plan-guidance { display: grid; gap: 8px; }
 .dashboard-plan-guidance-title { margin: 0; font-size: var(--text-caption); font-weight: 650; letter-spacing: .01em; }
-.dashboard-plan-guidance .dashboard-plan-barriers li { background: var(--paper-2); }
+.dashboard-plan-guidance .dashboard-plan-guidance-list li { background: var(--paper-2); }
 .dashboard-plan-guidance-need { margin: 0; font-size: var(--text-micro); line-height: 1.5; color: var(--muted); }
 .dashboard-plan-barriers li[data-done="true"] .dashboard-plan-action { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
 .dashboard-plan-delta { padding: 10px 12px; border-radius: var(--r-sm); background: var(--ok-bg); font-size: var(--text-caption); }
