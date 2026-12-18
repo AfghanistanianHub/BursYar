@@ -1,0 +1,170 @@
+✖ IND-01 recognition: Afghan Doctor of Medicine entered as "doctorate" must not satisfy a master's minimum (1.767824ms)
+✖ IND-02 recognition: Class 14 technical diploma entered as "bachelor" must not satisfy a bachelor minimum (0.287652ms)
+✖ IND-03 recognition: Grade 12 certificate contradicting a declared bachelor stays unknown (0.190953ms)
+✖ IND-04 expired requirement: a stored, already-past testExpiry must stop an IELTS rule from reading "met" (0.681634ms)
+✔ IND-05 document barrier: a missing passport is never proof of ineligibility (0.927695ms)
+✖ IND-06 (production path of DEF-V4-02, not counted as independent): self-declared language exemption saved through the student profile route must not satisfy documented_exemption (0.237653ms)
+✔ IND-07 incomplete evidence: IELTS General Training is not IELTS Academic (0.164964ms)
+✖ IND-08 source contradiction: a stricter unselected requirement on the same page must not leave the selected one reading "met" (1.40914ms)
+✖ IND-09 (production analogue of V4-INT-02, not counted): a deadline rule without a programme binding must not accept any submission receipt (0.362043ms)
+✔ IND-14 expired requirement: an expired source review makes the scholarship unavailable instead of evaluable (0.778351ms)
+✔ IND-19 source contradiction: a model slicing the permissive half out of a two-sentence line stays requires_review (0.517175ms)
+﹣ IND-10 conditional pathway: in-progress degree whose award cutoff has already passed is not "conditionally met" (0.051667ms) # V4 reference evaluator absent at tests/helpers/v4-reference-evaluator.js (present on PR #177/#179 stack)
+﹣ IND-11 conditional pathway: preparatory route with recognition requirement unstated and a self-declared Grade 12 must not be funded-met (0.030713ms) # V4 reference evaluator absent at tests/helpers/v4-reference-evaluator.js (present on PR #177/#179 stack)
+﹣ IND-12 conditional pathway: a funded preparatory "met" with no follow-up obligations is inconsistent and fails closed (0.02254ms) # V4 reference evaluator absent at tests/helpers/v4-reference-evaluator.js (present on PR #177/#179 stack)
+﹣ IND-13 incomplete evidence: Solar Hijri dates written in ISO form must not count as Gregorian employment (0.023295ms) # V4 reference evaluator absent at tests/helpers/v4-reference-evaluator.js (present on PR #177/#179 stack)
+﹣ IND-15 source contradiction: a precedence "confirmation" reported by the applicant is not a secretariat confirmation (0.068091ms) # V4 reference evaluator absent at tests/helpers/v4-reference-evaluator.js (present on PR #177/#179 stack)
+﹣ IND-16 scholarship rounds: an unbound deadline rule must not accept a receipt naming a different scholarship (0.025638ms) # V4 reference evaluator absent at tests/helpers/v4-reference-evaluator.js (present on PR #177/#179 stack)
+﹣ IND-17 document barrier: a self-report cannot carry verificationStatus "verified" to unlock a policy-gated not_met (0.019864ms) # V4 reference evaluator absent at tests/helpers/v4-reference-evaluator.js (present on PR #177/#179 stack)
+﹣ IND-18 conditional pathway: a conditional offer gate cannot be met entirely from self-declared facts (0.019364ms) # V4 reference evaluator absent at tests/helpers/v4-reference-evaluator.js (present on PR #177/#179 stack)
+﹣ IND-20 expired requirement: unrecognised validity anchor kind fails closed instead of being treated as a fixed date (0.01955ms) # V4 reference evaluator absent at tests/helpers/v4-reference-evaluator.js (present on PR #177/#179 stack)
+﹣ POLICY-GUARD RULE-10: the reference default must not enable the unsubmitted-expired-deadline transition before owner approval (0.019239ms) # V4 reference evaluator absent at tests/helpers/v4-reference-evaluator.js (present on PR #177/#179 stack)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 4
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 10
+ℹ todo 0
+ℹ duration_ms 70.524731
+
+✖ failing tests:
+
+test at audit/mission11/independent-regressions.audit.mjs:47:1
+✖ IND-01 recognition: Afghan Doctor of Medicine entered as "doctorate" must not satisfy a master's minimum (1.767824ms)
+  AssertionError [ERR_ASSERTION]: got met/degree_comparison: professional first degree recorded as doctorate produced a definitive result
+  
+  'met' !== 'unknown'
+  
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:52:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'unknown',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/independent-regressions.audit.mjs:55:1
+✖ IND-02 recognition: Class 14 technical diploma entered as "bachelor" must not satisfy a bachelor minimum (0.287652ms)
+  AssertionError [ERR_ASSERTION]: got met/degree_comparison: post-secondary diploma accepted as a bachelor's degree
+  
+  'met' !== 'unknown'
+  
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:58:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'unknown',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/independent-regressions.audit.mjs:61:1
+✖ IND-03 recognition: Grade 12 certificate contradicting a declared bachelor stays unknown (0.190953ms)
+  AssertionError [ERR_ASSERTION]: got met/degree_comparison: contradictory credential and award level were not flagged
+  
+  'met' !== 'unknown'
+  
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:64:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'unknown',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/independent-regressions.audit.mjs:67:1
+✖ IND-04 expired requirement: a stored, already-past testExpiry must stop an IELTS rule from reading "met" (0.681634ms)
+  AssertionError [ERR_ASSERTION]: expired score read as met although the profile records its expiry
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:73:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'met',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/independent-regressions.audit.mjs:84:1
+✖ IND-06 (production path of DEF-V4-02, not counted as independent): self-declared language exemption saved through the student profile route must not satisfy documented_exemption (0.237653ms)
+  AssertionError [ERR_ASSERTION]: got met: unverified self-report satisfied a documented exemption
+  
+  'met' !== 'unknown'
+  
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:87:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'unknown',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/independent-regressions.audit.mjs:96:1
+✖ IND-08 source contradiction: a stricter unselected requirement on the same page must not leave the selected one reading "met" (1.40914ms)
+  AssertionError [ERR_ASSERTION]: same-dimension contradiction with a retained (unselected) line was not detected
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:105:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'met',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/independent-regressions.audit.mjs:108:1
+✖ IND-09 (production analogue of V4-INT-02, not counted): a deadline rule without a programme binding must not accept any submission receipt (0.362043ms)
+  AssertionError [ERR_ASSERTION]: unbound receipt (any programme, any cycle) satisfied the deadline
+  
+  'met' !== 'unknown'
+  
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:112:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'unknown',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
