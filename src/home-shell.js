@@ -108,7 +108,7 @@ function walkthroughSection({state, copy, welcome, trustCopy, fmt}) {
   <section class="v0-scene v0-clarity-scene" id="clarity" data-story-scene aria-labelledby="approved-clarity-heading">
    <div class="v0-story-inner v0-split v0-split-reverse">
     <div class="v0-section-copy"><p class="v0-section-kicker">${esc(v0.clarity.eyebrow)}</p><h2 id="approved-clarity-heading">${esc(v0.clarity.title)}<br><em>${esc(v0.clarity.accent)}</em></h2><p>${esc(v0.clarity.lead)}</p><a class="v0-inline-link" href="${route('check')}" data-task-route="check">${esc(copy.workbench.source)} <span aria-hidden="true">↗</span></a></div>
-    <div class="v0-clarity-card"><div class="v0-clarity-head"><div><span>${esc(v0.clarity.example)}</span><h3>${esc(v0.clarity.cardTitle)}</h3></div><span class="v0-example-badge">${esc(v0.clarity.example)}</span></div>
+    <div class="v0-clarity-card"><div class="v0-clarity-head"><div><span>${esc(v0.clarity.example)}</span><h3>${esc(v0.clarity.cardTitle)}</h3></div></div>
      ${v0.clarity.items.map(([title,description,status,tone]) => `<article class="v0-clarity-row"><span class="v0-status-icon" data-status="${tone}" aria-hidden="true">${tone === 'met' ? '✓' : tone === 'missing' ? '×' : '?'}</span><div><h4>${esc(title)}</h4><p>${esc(description)}</p></div><span class="v0-status-pill" data-status="${tone}">${esc(status)}</span></article>`).join('')}
      <p class="v0-clarity-note">${esc(v0.clarity.sourceNote)}</p>
     </div>
@@ -204,7 +204,7 @@ function workbenchSection({copy, ed, welcome, trustCopy, analysisWorkspaceCopy, 
  <div class="bx-inner">
   <a class="bx-tools-back" href="#top">${esc(copy.toolsBack)}</a>
   <div class="bx-section-head">
-   <div><p class="bx-eyebrow">${esc(copy.workbench.eyebrow)}</p><h1 id="bx-workbench-title" tabindex="-1" data-default-title="${esc(copy.workbench.title)}" data-find="${esc(ed.scholarships)}" data-check="${esc(welcome.understand)}" data-prepare="${esc(ed.prepare)}">${esc(copy.workbench.title)}</h1></div>
+   <div><p class="bx-eyebrow">${esc(copy.workbench.eyebrow)}</p><h1 id="bx-workbench-title" tabindex="-1" data-default-title="${esc(copy.workbench.title)}" data-find="${esc(ed.scholarships)}" data-check="${esc(ed.check)}" data-prepare="${esc(ed.prepare)}">${esc(copy.workbench.title)}</h1></div>
    <p class="bx-lead">${esc(copy.workbench.lead)} ${esc(copy.workbench.toolsNote)}</p>
   </div>
   <div class="bx-workbench">
@@ -214,7 +214,7 @@ function workbenchSection({copy, ed, welcome, trustCopy, analysisWorkspaceCopy, 
    <div id="local-workflow-mount"></div>
    <div id="eligibility-mount"></div>
    ${pathfinder}
-   <details class="workspace"><summary>${esc(copy.workbench.setup)}</summary><div id="profile-mount"></div><div id="academic-evidence-mount"></div><div id="documents-mount"></div></details>
+   <details class="workspace"><summary>${esc(copy.workbench.setup)}</summary><div id="profile-mount"></div><div id="academic-evidence-mount"></div><div id="documents-mount"></div><div id="academic-profile-mount"></div><div id="language-profile-mount"></div></details>
    ${library}
   </div>
  </div>

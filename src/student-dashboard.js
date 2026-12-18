@@ -1,5 +1,7 @@
 import {dashboardCopy, requirementStateCopy} from './dashboard-copy.js';
 import {mountPersonalDetails} from './personal-details.js';
+import {mountAccountSecurity} from './account-security.js';
+import {authText} from './auth-copy.js';
 import {formatLocalizedDate} from './localized-date.js';
 import {documentLibrarySnapshot, mountDocuments, openPendingDocument} from './documents.js';
 import {buildReadiness, recommendLeads} from './dashboard-progress.js';
@@ -57,6 +59,8 @@ const toolLinks = {
  '#documents-mount': {route:'documents', target:'#documents-mount', mount:'workspace'},
  '#profile-mount': {route:'documents', target:'#profile-mount', mount:'workspace'},
  '#academic-evidence-mount': {route:'documents', target:'#academic-evidence-mount', mount:'workspace'},
+ '#academic-profile-mount': {route:'documents', target:'#academic-profile-mount', mount:'workspace'},
+ '#language-profile-mount': {route:'documents', target:'#language-profile-mount', mount:'workspace'},
  '#/prepare': {route:'documents', target:'#profile-mount', mount:'workspace'}
 };
 // Evidence a student can supply themselves, and the tool that records it. The
@@ -66,10 +70,17 @@ const evidenceTool = {
  academic_record:'#documents-mount', status_document:'#profile-mount'
 };
 const toolsByRoute = {
- documents:['#documents-mount','#profile-mount','#academic-evidence-mount'],
+ documents:['#documents-mount','#profile-mount','#academic-evidence-mount','#academic-profile-mount','#language-profile-mount'],
  assessments:['#assistant','#local-workflow-mount','#eligibility-mount','#next-steps']
 };
-export function mountStudentDashboard(root, {language, brand, languageLabel, skipLabel, getStatus, ensure = () => Promise.resolve(), getDisplayName = () => '', onLeave = () => {}}) {
+// A document correction changes the profile the plans were assessed against.
+// The reader emits one event; the plan list's own recheck button performs the
+// re-evaluation, so there is exactly one implementation of that request.
+document.addEventListener('bursyar:reassess', () => {
+ const button = document.querySelector('[data-plan-recheck]');
+ if (button && !button.disabled) button.click();
+});
+export function mountStudentDashboard(root, {language, brand, languageLabel, skipLabel, getStatus, ensure = () => Promise.resolve(), getDisplayName = () => '', getAccount = () => null, onLeave = () => {}}) {
  const t = dashboardCopy[language] ?? dashboardCopy.en;
  const evidenceCopy = requirementStateCopy[language] ?? requirementStateCopy.en;
  const site = root.previousElementSibling;
@@ -269,11 +280,11 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    const source = researchSourceUrl(row.sourceUrl);
    const deadline = row.deadline ? `<time datetime="${escapeHtml(row.deadline)}">${escapeHtml(formatLocalizedDate(row.deadline, language))}</time> · ${t.leadsRecordedDeadline}` : t.leadsUnknownDeadline;
    return `<li class="dashboard-lead">
-    <h3 dir="ltr">${escapeHtml(row.title)}</h3>
-    <p class="dashboard-lead-meta">${escapeHtml([row.provider,row.country].filter(Boolean).join(' · '))}</p>
+    <h3 lang="en" dir="ltr">${escapeHtml(row.title)}</h3>
+    <p class="dashboard-lead-meta" lang="en" dir="ltr">${escapeHtml([row.provider,row.country].filter(Boolean).join(' · '))}</p>
     ${researchNote(row.id, language) ? `<p class="dashboard-lead-note">${escapeHtml(researchNote(row.id, language))}</p>` : ''}
     <p class="dashboard-lead-tags"><span class="dashboard-tag">${deadline}</span>${row.freshness === 'fresh' ? '' : `<span class="dashboard-tag warn">${t.leadsStale}</span>`}</p>
-    ${source ? `<a class="dashboard-lead-source" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${t.leadsSource}</a> <a class="dashboard-text-link" href="${routes.assessments}" data-dashboard-lead-source="${escapeHtml(source)}">${t.leadsReview}</a>` : `<span class="dashboard-lead-source">${t.noSource}</span>`}
+    <div class="dashboard-lead-actions">${source ? `<a class="dashboard-lead-source" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${t.leadsSource}</a> <a class="dashboard-text-link" href="${routes.assessments}" data-dashboard-lead-source="${escapeHtml(source)}">${t.leadsReview}</a>` : `<span class="dashboard-lead-source">${t.noSource}</span>`}</div>
    </li>`;
   }).join('');
   let leadsBody;
@@ -307,7 +318,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
       <div><h3>${stepLabels[step.key]}</h3><p>${stepDetails[step.key]()}</p></div>
       <span class="dashboard-step-state">${stateLabels[step.state]}</span></li>`).join('')}
     </ol>
-    ${readiness.unavailable ? `<p class="dashboard-note dashboard-retry"><span role="status">${t.statusTemporary}</span> <button type="button" class="dashboard-text-link" data-dashboard-retry>${t.retryStatus}</button></p>` : ''}
+    ${readiness.unavailable && profileState !== 'unavailable' ? `<p class="dashboard-note dashboard-retry"><span role="status">${t.statusTemporary}</span> <button type="button" class="dashboard-text-link" data-dashboard-retry>${t.retryStatus}</button></p>` : ''}
    </section>
    <section class="dashboard-leads-section" aria-labelledby="dashboard-leads-title">
     <h2 id="dashboard-leads-title">${t.leadsTitle}</h2>
@@ -378,6 +389,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
       const recheck = document.createElement('button');
    recheck.type = 'button';
    recheck.className = 'dashboard-plan-recheck';
+   recheck.dataset.planRecheck = 'true';
    recheck.textContent = t.planRecheck;
    recheck.addEventListener('click', async () => {
     recheck.disabled = true;
@@ -396,7 +408,10 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
        const plan = buildAssessmentPlan({
         scholarshipId: entry.record.plan.scholarshipId, title: entry.record.plan.title, sourceUrl: entry.record.plan.sourceUrl,
         sourceDigest: result.results?.[0]?.source?.digest ?? null, results: result.results,
-        summary: result.summary, coverage: result.coverage, evaluatedAt: new Date().toISOString()
+        summary: result.summary, coverage: result.coverage, evaluatedAt: new Date().toISOString(),
+        // The reviewed guidance becomes durable preparation steps with stable
+        // ids, so a recheck updates them instead of duplicating them.
+        qualificationActions: result.qualificationActions, languageGuidance: result.languageGuidance
        });
        if (!plan) { failed += 1; continue; }
        savePlan(storage(), started, plan);
@@ -436,7 +451,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    sync.className = 'dashboard-plan-sync';
    sync.dataset.state = syncState?.status ?? 'idle';
    sync.textContent = syncState
-    ? (syncState.status === 'synced' ? t.planSyncSynced : syncState.status === 'offline' ? t.planSyncOffline : syncState.status === 'unsupported' ? t.planSyncUnsupported : syncState.status === 'partial' ? t.planSyncFailed : t.planSyncLocal)
+    ? (syncState.status === 'synced' ? t.planSyncSynced : syncState.status === 'offline' ? t.planSyncOffline : syncState.status === 'unsupported' ? t.planSyncUnsupported : syncState.status === 'storageFull' ? t.planSyncStorageFull : syncState.status === 'partial' ? t.planSyncFailed : t.planSyncLocal)
     : t.planSyncLocal;
    const now = document.createElement('button');
    now.type = 'button';
@@ -451,7 +466,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
      const result = await syncPlans({storage: storage(), accountId: account, request: (path, init) => documentRequest(path, {token, ...init})});
      lastPlanSync.set(account, result);
      if (await awaitAccount() !== account) return;
-     await renderPlanSection(section, result.status === 'synced' ? (result.conflicts ? t.planSyncConflict : t.planSyncDone) : result.status === 'unsupported' ? t.planSyncUnsupported : t.planSyncFailed);
+     await renderPlanSection(section, result.status === 'synced' ? (result.conflicts ? t.planSyncConflict : t.planSyncDone) : result.status === 'unsupported' ? t.planSyncUnsupported : result.status === 'storageFull' ? t.planSyncStorageFull : t.planSyncFailed);
     } catch {
      status.textContent = t.planSyncFailed;
     } finally {
@@ -681,6 +696,71 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   }
   scope.append(requirements);
    card.append(meta, scope);
+   // Qualification and language guidance are preparation steps too. They are
+   // rendered from the stored plan, so they survive reloads and devices, and a
+   // tick is the student's own note that the evidence is in hand.
+   const guidance = plan.steps.filter(step => step.kind === 'qualification' || step.kind === 'language');
+   if (guidance.length) {
+    const block = document.createElement('div');
+    block.className = 'dashboard-plan-guidance';
+    const heading = document.createElement('p');
+    heading.className = 'dashboard-plan-guidance-title';
+    heading.textContent = t.planGuidanceTitle;
+    const note = document.createElement('p');
+    note.className = 'dashboard-note';
+    note.textContent = t.planGuidanceNote;
+    const list = document.createElement('ul');
+    list.className = 'dashboard-plan-guidance-list';
+    for (const step of guidance) {
+     const item = document.createElement('li');
+     item.dataset.kind = step.kind;
+     const label = document.createElement('label');
+     label.className = 'dashboard-plan-step';
+     const box = document.createElement('input');
+     box.type = 'checkbox';
+     box.checked = entry.record.done.includes(step.id);
+     box.addEventListener('change', async () => {
+      if (await awaitAccount() !== account) return;
+      setPlanStep(storage(), account, plan.scholarshipId, step.id, box.checked);
+      const done = new Set(entry.record.done);
+      if (box.checked) done.add(step.id); else done.delete(step.id);
+      entry.record.done = [...done];
+     });
+     const text = document.createElement('span');
+     text.textContent = t.planGuidanceLabels[step.actionCode] ?? step.actionCode.replace(/_/g, ' ');
+     label.append(box, text);
+     item.append(label);
+     // A language step's evidence and trigger are the engine's English prose;
+     // the plan card shows the localized equivalent instead of that sentence.
+     const languageStep = step.kind === 'language';
+     if (step.requiredEvidence) {
+      const need = document.createElement('p');
+      need.className = 'dashboard-plan-guidance-need';
+      const evidence = languageStep ? t.planGuidanceLanguageNeed : (t.planGuidanceEvidence[step.requiredEvidence] ?? step.requiredEvidence);
+      need.textContent = `${t.planGuidanceEvidenceLabel} ${evidence}`;
+      item.append(need);
+     }
+     if (step.reassessWhen) {
+      const when = document.createElement('p');
+      when.className = 'dashboard-plan-field-note';
+      const trigger = languageStep ? t.planGuidanceLanguageReassess : (t.planGuidanceReassess[step.reassessWhen] ?? step.reassessWhen);
+      when.textContent = `${t.planGuidanceReassessLabel} ${trigger}`;
+      item.append(when);
+     }
+     if (step.sourceUrl) {
+      const link = document.createElement('a');
+      link.className = 'dashboard-plan-source';
+      link.href = step.sourceUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = t.leadsSource;
+      item.append(link);
+     }
+     list.append(item);
+    }
+    block.append(heading, note, list);
+    card.append(block);
+   }
    // A recheck may have replaced the reviewed source itself. That is not the
    // same as "your evidence changed", so it is reported on its own.
    if (entry.record.previous?.statuses) {
@@ -776,9 +856,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   clear.addEventListener('click', () => {
    savedNotice = clearSavedResearch().cleared ? t.clearedSaved : t.privacyError;
    renderSaved();
-   panel.querySelector(rows.length ? '[data-saved-clear]' : 'a')?.focus();
+   panel.querySelector(savedNotice===t.clearedSaved ? '.dashboard-saved-empty a' : '[data-saved-clear]')?.focus();
   });
-  const list = document.createElement(rows.length ? 'ul' : 'p');
+  const list = document.createElement(rows.length ? 'ul' : 'h2');
   if (!rows.length) list.textContent = t.noSaved;
   else {
    list.className = 'dashboard-saved-list';
@@ -804,25 +884,46 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     list.append(item);
    }
   }
-  panel.replaceChildren(list,note,browse,clear,status);
+  const actions = document.createElement('div');
+  actions.className = 'dashboard-saved-actions';
+  actions.append(browse,clear);
+  if (!rows.length) {
+   const empty = document.createElement('section');
+   empty.className = 'dashboard-saved-empty';
+   empty.append(list,note,actions);
+   panel.replaceChildren(empty,status);
+  } else panel.replaceChildren(list,note,actions,status);
  }
  function refreshPersonalDetails() {
   const current = panel.querySelector('[data-personal-details]');
   if (!current) return;
   const next = current.cloneNode(false);
   current.replaceWith(next);
-  mountPersonalDetails(next, {language, signIn: t.signInRequired, displayName: getDisplayName()});
+  mountPersonalDetails(next, {language, signIn: t.signInRequired, displayName: getDisplayName(), account: getAccount()});
  }
  function renderAccount() {
-  panel.innerHTML = `<div data-personal-details></div><section class="dashboard-privacy">
-   <h2>${t.privacy}</h2>
+  // Settings, then the student's own details, then their data. Download and
+  // deletion are separate blocks with their own explanation, so a student
+  // reaching for a copy never lands on the destructive action.
+  const a = authText(language);
+  panel.innerHTML = `<div data-account-security></div><div data-personal-details></div><section class="dashboard-privacy" aria-labelledby="account-data-title">
+   <h2 id="account-data-title">${t.privacy}</h2>
    <p>${t.privacyNote}</p>
-   <div class="privacy-actions">
-    <button type="button" class="dashboard-action" data-privacy="export">${t.exportData}</button>
-    <button type="button" class="dashboard-action danger" data-privacy="delete">${t.deleteData}</button>
+   <div class="privacy-split">
+    <section class="privacy-block" aria-labelledby="account-export-title">
+     <h3 id="account-export-title">${escapeHtml(a.exportTitle)}</h3>
+     <p>${escapeHtml(a.exportNote)}</p>
+     <button type="button" class="dashboard-action" data-privacy="export">${t.exportData}</button>
+    </section>
+    <section class="privacy-block privacy-block-danger" aria-labelledby="account-delete-title">
+     <h3 id="account-delete-title">${escapeHtml(a.deleteTitle)}</h3>
+     <p>${escapeHtml(a.deleteNote)}</p>
+     <button type="button" class="dashboard-action danger" data-privacy="delete">${t.deleteData}</button>
+    </section>
    </div>
    <p class="privacy-status" role="status"></p>
    <p class="privacy-note">${t.deleteLocalNote}</p></section>`;
+  void mountAccountSecurity(panel.querySelector('[data-account-security]'), {language});
   refreshPersonalDetails();
   const status = panel.querySelector('.privacy-status');
   const [exportButton, deleteButton] = panel.querySelectorAll('[data-privacy]');
@@ -1011,6 +1112,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   if (view === 'assessments') focusPlan(event.detail);
   else pendingPlan = event.detail;
  });
+ // A newly verified address keeps the same account id but changes what the
+ // server allows, so an open settings page reloads its personal details.
+ document.addEventListener('bursyar:identity', () => { if (root.isConnected && view === 'account') refreshPersonalDetails(); });
  let displayedAccount = accountId();
  let displayedName = getDisplayName();
  onAccountChange(() => {

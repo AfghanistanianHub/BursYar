@@ -10,7 +10,11 @@ export async function documentRequest(path,{token,method='GET',body,fetchImpl=fe
  if(!Number.isSafeInteger(timeoutMs)||timeoutMs<1000||timeoutMs>120000)throw failure('error');
  const write=!['GET','HEAD'].includes(method);
  if(typeof token!=='string'||!token.trim())throw failure('signInRequired');
- if(typeof path!=='string'||!/^\/api\/(?:[a-z0-9/_-]+)$/.test(path))throw failure('error');
+ // A same-origin API path only. A short query is allowed for reviewed options
+ // (for example the language policy); it cannot contain a slash, a second
+ // question mark, a fragment, an encoded value or whitespace, so it cannot
+ // become a different URL.
+ if(typeof path!=='string'||!/^\/api\/(?:[a-z0-9/_-]+)(?:\?[a-z0-9_=&-]{1,160})?$/i.test(path))throw failure('error');
  try{
   const response=await fetchImpl(path,{method,credentials:apiCredentials(),headers:{authorization:`Bearer ${token}`,'content-type':'application/json'},...(body!==undefined?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(timeoutMs)});
   if(!response.ok){
@@ -19,7 +23,9 @@ export async function documentRequest(path,{token,method='GET',body,fetchImpl=fe
    // failure: the panel must offer a request path instead of another sign-in.
    if(response.status===403&&typeof response.json==='function'){
     const payload=await response.json().catch(()=>null);
-    if(payload?.code==='account_not_enrolled')code='accountNotEnrolled';
+    // An unverified email address is not enrolled yet either; the account
+    // dialog and settings ask for the verification itself.
+    if(payload?.code==='account_not_enrolled'||payload?.code==='email_not_verified')code='accountNotEnrolled';
    }
    throw failure(code);
   }

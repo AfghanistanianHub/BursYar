@@ -46,8 +46,9 @@ export function mountAnalyzer(form,language,esc,initial={}){
  const approved=mountSourcePreview(form,url,textarea,submit,language,initial);
  // The source preview keeps a document-level identity listener; release it
  // when the shell replaces this form on the next render.
- // AI reading consent sits just above the analyzer; the server decides whether it is offered.
- const aiConsent=mountAiConsent(form,language);
+ // Read/fetch the public source first. AI consent remains before the analysis
+ // submit control in DOM order; the server still decides whether it is offered.
+ const aiConsent=mountAiConsent(form.querySelector('#analysis-consent'),language);
  form.__cleanup=()=>{controller?.abort();form.__sourceCleanup?.();aiConsent.cleanup();};
  // Standalone opt-in Puter Q&A; never receives form, source text, identity or documents.
  // The optional Puter assistant loads a third-party script that the deployed

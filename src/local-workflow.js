@@ -129,7 +129,7 @@ export function mountLocalWorkflow(root,language='en'){
   if(!scope.value){
    try{
     const owner=await awaitAccount(1000);
-    const plan=buildAssessmentPlan({scholarshipId,title:titleMap.get(scholarshipId)??null,sourceUrl:sourceMap.get(scholarshipId)??null,sourceDigest:result.results?.[0]?.source?.digest??null,results:result.results,summary:result.summary,coverage:result.coverage,evaluatedAt:new Date().toISOString()});
+    const plan=buildAssessmentPlan({scholarshipId,title:titleMap.get(scholarshipId)??null,sourceUrl:sourceMap.get(scholarshipId)??null,sourceDigest:result.results?.[0]?.source?.digest??null,results:result.results,summary:result.summary,coverage:result.coverage,evaluatedAt:new Date().toISOString(),qualificationActions:result.qualificationActions,languageGuidance:result.languageGuidance});
     if(owner&&plan){const saved=savePlan(deviceStorage(),owner,plan);stored=saved.ok===true;full=saved.reason==='capacity';}
    }catch{/* storage is optional; the assessment still renders */}
    document.dispatchEvent(new CustomEvent('bursyar:plan',{detail:{scholarshipId:stored?scholarshipId:null}}));

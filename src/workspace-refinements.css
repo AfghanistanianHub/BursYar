@@ -1,0 +1,21 @@
+/* Task and account surfaces only. Preserve the editorial Hero. */
+#tools #profile-mount .sign-in-action label.sign-in-keep:has(>input) {
+ display:grid!important;
+ grid-template-columns:auto minmax(0,1fr);
+ gap:4px 10px;
+ align-items:start;
+}
+#tools #profile-mount .sign-in-keep>small {grid-column:2;font-size:0.8125rem;line-height:1.6}
+.site .account-dialog .bx-auth-primary[hidden]+.bx-auth-or {display:none}
+.site .account-dialog .bx-auth-body:has(.bx-auth-primary[hidden]) .bx-auth-submit {
+ background:#1e3a5f;color:#fff;border-color:#1e3a5f
+}
+.site .account-dialog a.bx-auth-main-site.primary-link {background:transparent;color:#1e3a5f;border-color:currentColor}
+#tools .bx-section-head>.bx-lead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#pathfinder #next-steps:has(.empty-note)>h2 {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#pathfinder #next-steps:has(.empty-note), #pathfinder #next-actions .empty-note {background:transparent;border:0;padding:0;box-shadow:none}
+#tools .workspace #profile-mount>section, #tools .workspace #documents-mount>section {border:0;padding-inline:0;box-shadow:none;background:transparent}
+:is(#academic-profile-mount,#language-profile-mount) .academic-eyebrow {display:none}
+@media (prefers-reduced-motion: reduce) {
+  #language, #dashboard-language {transition:none!important}
+}

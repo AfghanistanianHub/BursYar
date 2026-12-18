@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildAssessmentPlan} from '../src/assessment-plan.js';
-import {loadPlans, loadOutbox, planStorageKey, removePlan, savePlan, setPlanStep} from '../src/plan-store.js';
+import {loadPlans, loadOutbox, planStorageKey, removePlan, revivePlan, savePlan, setPlanStep} from '../src/plan-store.js';
 import {syncPlans} from '../src/plan-sync.js';
 
 const memory = () => {
@@ -495,7 +495,7 @@ test('a queued deletion is not undone by the account row it has not reached yet'
  assert.equal(loadPlans(device, 'alice').entries.length, 0);
 });
 
-test('a re-created plan names the tombstone version instead of 0', async () => {
+test('a deleted plan is marked for explicit revival instead of silently re-created', async () => {
  const account = fakeAccount();
  const deviceA = memory(), deviceB = memory();
  savePlan(deviceA, 'alice', planFor());
@@ -509,8 +509,16 @@ test('a re-created plan names the tombstone version instead of 0', async () => {
  assert.equal(account.rows.get('clarendon').deleted, true);
  const result = await sync(deviceB, 'alice', account.request);
  assert.equal(result.status, 'synced');
+ assert.equal(result.stale, 1);
+ assert.equal(account.rows.get('clarendon').deleted, true, 'a stale device does not silently recreate a deleted plan');
+ const kept = loadPlans(deviceB, 'alice').entries[0];
+ assert.equal(kept.record.conflict.field, 'deleted');
+ assert.deepEqual(kept.record.done, [step], 'the local work is kept for the student to revive');
+ // The explicit action re-creates it with confirmNew and the tombstone version.
+ assert.equal(revivePlan(deviceB, 'alice', 'clarendon').ok, true);
+ await sync(deviceB, 'alice', account.request);
  const row = account.rows.get('clarendon');
- assert.equal(row.deleted, false, "B's newer edit re-creates the plan rather than being stuck");
+ assert.equal(row.deleted, false);
  assert.deepEqual(row.record.done, [step]);
 });
 

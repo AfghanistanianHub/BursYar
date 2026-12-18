@@ -131,7 +131,7 @@ const en = {
  resources: {
   title: 'Sources, examples and method.',
   note: 'Open the research list, the sample records and the product method. Nothing here is an application.',
-  open: 'Open research list and method'
+  open: 'Scholarship catalogue and research method'
  },
  footer: {
   tagline: 'Evidence-grounded educational intelligence for Afghan students. Scholarships, requirements and next steps in English, Dari and Pashto.',
@@ -279,7 +279,7 @@ const fa = {
  resources: {
   title: 'منابع، نمونه‌ها و روش کار.',
   note: 'فهرست پژوهش، رکوردهای نمونه و روش محصول را باز کنید. هیچ‌کدام درخواست نیست.',
-  open: 'بازکردن فهرست پژوهش و روش'
+  open: 'فهرست بورسیه‌ها و روش پژوهش'
  },
  footer: {
   tagline: 'هوش آموزشی مبتنی بر شواهد برای دانشجویان افغان؛ بورسیه‌ها، شرایط و گام‌های بعدی به انگلیسی، دری و پشتو.',
@@ -427,7 +427,7 @@ const ps = {
  resources: {
   title: 'سرچینې، بېلګې او د کار طریقه.',
   note: 'د څېړنې لړلیک، بېلګې او د محصول طریقه پرانیزئ. هېڅ یو غوښتنلیک نه دی.',
-  open: 'د څېړنې لړلیک او طریقه پرانیزئ'
+  open: 'د بورسونو لړلیک او د څېړنې طریقه'
  },
  footer: {
   tagline: 'د افغان زده‌کوونکو لپاره پر شواهدو ولاړه تعلیمي ځیرکتیا؛ بورسونه، شرطونه او راتلونکي ګامونه په انګلیسي، دري او پښتو.',

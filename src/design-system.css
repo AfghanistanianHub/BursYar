@@ -156,6 +156,25 @@ html[dir=rtl] .site select{background-position:left 14px center; padding-inline:
 .site :is(a,button,summary,[tabindex]):focus-visible{outline:2px solid var(--navy-2); outline-offset:3px; border-radius:var(--r-xs)}
 .site :is(button,.primary-link) svg{flex:0 0 auto}
 
+/* File picker (src/file-control.js), scoped to .site so the generic
+   `label>span{display:block}` cannot unset its row. The native input lies transparent over a
+   localized button and file name, so the page's language shows, not the
+   browser's. The input keeps the click, focus, label and drop target. */
+.site .file-control{position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2) var(--s3);
+ inline-size:100%; min-inline-size:0; min-block-size:46px; padding:var(--s1) var(--s2);
+ background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--r-sm)}
+.file-control>input[type=file]{position:absolute; inset:0; inline-size:100%; block-size:100%; margin:0; padding:0;
+ opacity:0; cursor:pointer; font-size:var(--text-small)}
+.file-control-button{display:inline-flex; align-items:center; min-block-size:36px; padding:6px 14px;
+ border:1px solid var(--navy); border-radius:var(--r-sm); background:var(--surface); color:var(--navy);
+ font-size:var(--text-small); font-weight:600; line-height:1.3; pointer-events:none}
+.file-control-name{flex:1 1 12ch; min-inline-size:0; color:var(--ink-2); font-size:var(--text-small); line-height:1.4; overflow-wrap:anywhere; pointer-events:none}
+.file-control[data-empty] .file-control-name{color:var(--muted)}
+.file-control:hover .file-control-button{background:var(--navy-mist)}
+.file-control:has(>input:focus-visible){outline:3px solid var(--accent); outline-offset:2px}
+.file-control:has(>input:disabled){opacity:.55}
+.file-control:has(>input:disabled)>input{cursor:not-allowed}
+
 /* Disclosure: one marker language across every <details> in the product. */
 .site details{background:transparent; border-radius:var(--r-md)}
 .site summary{list-style:none; cursor:pointer; font-weight:600; color:var(--ink); display:flex; align-items:center; gap:12px}
@@ -174,17 +193,20 @@ html[dir=rtl] .site summary::before{order:-1}
 
 /* Status language: MET / NOT MET / UNKNOWN are never colour-only.
    Only inline badges (spans) become pills. Cards, list items, buttons and
-   outputs that carry data-status own their shape in their component sheet. */
-.site :is(span[data-status=met],span[data-status=not_met],span[data-status=unknown],.trust-verdict,.pill,.bx-status){
+   outputs that carry data-status own their shape in their component sheet,
+   and so do the illustration's icons and pills (.v0-status-icon,
+   .v0-status-pill): as generic pills only the "met" ones changed shape, so its
+   tick became a dotted circle and "Supported" no longer matched "Missing". */
+.site :is(span[data-status=met]:where(:not(.v0-status-icon,.v0-status-pill)),span[data-status=not_met]:where(:not(.v0-status-icon,.v0-status-pill)),span[data-status=unknown]:where(:not(.v0-status-icon,.v0-status-pill)),.trust-verdict,.pill,.bx-status){
  display:inline-flex; align-items:center; gap:7px; min-height:0; padding:4px 10px;
  border-radius:var(--r-pill); border:1px solid transparent;
  font-family:var(--font-ui); font-size:var(--text-caption); font-weight:600; line-height:1.5; white-space:nowrap;
 }
-.site :is(span[data-status=met],.pill[data-status=met],.bx-status[data-status=met]){background:var(--ok-bg); color:var(--ok); border-color:rgba(28,107,76,.18)}
+.site :is(span[data-status=met]:where(:not(.v0-status-icon,.v0-status-pill)),.pill[data-status=met],.bx-status[data-status=met]){background:var(--ok-bg); color:var(--ok); border-color:rgba(28,107,76,.18)}
 .site :is(span[data-status=not_met],.bx-status[data-status=not_met]){background:var(--bad-bg); color:var(--bad); border-color:rgba(150,57,43,.18)}
 .site :is(span[data-status=unknown],.bx-status[data-status=unknown]){background:var(--warn-bg); color:var(--warn); border-color:rgba(125,91,28,.2)}
 .site .pill{background:var(--paper-2); color:var(--muted); border-color:var(--line)}
-.site :is(span[data-status=met],span[data-status=not_met],span[data-status=unknown])::before{
+.site :is(span[data-status=met]:where(:not(.v0-status-icon,.v0-status-pill)),span[data-status=not_met]:where(:not(.v0-status-icon,.v0-status-pill)),span[data-status=unknown]:where(:not(.v0-status-icon,.v0-status-pill)))::before{
  content:""; width:7px; height:7px; border-radius:50%; background:currentColor; flex:0 0 auto;
 }
 .site .bx-grid{display:grid; gap:var(--s5)}
@@ -245,6 +267,46 @@ html:has(.account-dialog[open]) {overflow:hidden}
 .site .account-dialog .bx-auth-browse{margin-block-start:var(--s3)}
 .site .account-dialog .bx-auth-browse:not(:hover){background:var(--surface); color:var(--navy)}
 .site .account-dialog .bx-auth-main-site,.site .account-dialog .bx-auth-main-site:not(:hover){background:var(--navy); color:white; border-color:var(--navy)}
+/* Sign-in, create-account and recovery screens inside the account dialog. The
+   dialog keeps its approved surface; these rules only give the forms rhythm,
+   44px targets, visible focus and logical (RTL-safe) placement. */
+.site .account-dialog h3{font-size:1rem; margin:0; color:var(--ink)}
+.site .account-dialog h3:focus{outline:none}
+.site .account-dialog .bx-auth-tabs{display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; background:var(--paper-2); border-radius:var(--r-sm)}
+.site .account-dialog .bx-auth-tabs button{border-color:transparent; background:transparent; color:var(--ink-2); font-weight:600}
+.site .account-dialog .bx-auth-tabs button[aria-pressed=true]{background:var(--surface); border-color:var(--line-strong); color:var(--navy); box-shadow:var(--shadow-sm)}
+.site .account-dialog .bx-auth-body{display:grid; gap:var(--s3)}
+.site .account-dialog .bx-auth-primary{background:var(--navy); color:white; border-color:var(--navy); font-weight:600}
+.site .account-dialog .bx-auth-primary:hover{background:var(--navy-2)}
+.site .account-dialog .bx-auth-or{display:flex; align-items:center; gap:var(--s3); margin:0; color:var(--muted); font-size:var(--text-caption)}
+.site .account-dialog .bx-auth-or::before,.site .account-dialog .bx-auth-or::after{content:""; flex:1; border-block-start:1px solid var(--line)}
+.site .account-dialog .bx-auth-form{gap:var(--s2)}
+.site .account-dialog .bx-auth-form label{font-weight:600; font-size:var(--text-small); color:var(--ink)}
+.site .account-dialog .bx-auth-form input:not([type=checkbox]){box-sizing:border-box; inline-size:100%; min-block-size:44px; padding:10px 12px; font:inherit;
+ color:var(--ink); background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--r-sm)}
+.site .account-dialog .bx-auth-form input[aria-invalid=true]{border-color:var(--bad); box-shadow:0 0 0 1px var(--bad)}
+.site .account-dialog :is(input,button,a):focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.site .account-dialog .bx-password{position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--s2); align-items:stretch}
+.site .account-dialog .bx-password>*{block-size:44px; min-block-size:44px; margin:0}
+.site .account-dialog .bx-password-toggle{min-inline-size:72px; background:var(--surface); color:var(--navy); font-weight:600}
+.site .account-dialog .bx-field-error{margin:0; color:var(--bad); font-size:var(--text-caption); font-weight:600}
+.site .account-dialog .bx-auth-hint{margin:0; color:var(--muted); font-size:var(--text-caption); line-height:1.55}
+.site .account-dialog .bx-auth-optional{display:grid; gap:var(--s2); margin:0; padding:var(--s3); border:1px dashed var(--line-strong); border-radius:var(--r-sm)}
+.site .account-dialog .bx-auth-optional legend{padding-inline:var(--s1); font-weight:600; font-size:var(--text-small)}
+.site .account-dialog label.sign-in-keep{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:10px; row-gap:2px; align-items:start; font-weight:500}
+.site .account-dialog label.sign-in-keep>small{grid-column:2; color:var(--muted); font-size:var(--text-micro); font-weight:400; line-height:1.5}
+.site .account-dialog label.sign-in-keep input{inline-size:22px; block-size:22px; margin:2px 0 0}
+.site .account-dialog .bx-auth-submit{background:var(--surface); color:var(--navy); border-color:var(--navy); font-weight:600}
+.site .account-dialog .bx-auth-submit:hover{background:var(--navy-soft)}
+.site .account-dialog .bx-auth-text{justify-self:start; border-color:transparent; background:transparent; color:var(--navy-2); text-decoration:underline; padding-inline:0}
+.site .account-dialog [aria-busy=true]{opacity:.75}
+.site .account-dialog button:disabled{cursor:progress}
+.site .account-dialog :is(.bx-auth-link-note,.bx-auth-verify){display:grid; gap:var(--s2); padding:var(--s3); border:1px solid var(--warn); border-radius:var(--r-sm); background:var(--warn-bg)}
+.site .account-dialog :is(.bx-auth-link-note,.bx-auth-verify) p{margin:0}
+.site .account-dialog .bx-auth-secondary{background:var(--surface); color:var(--navy)}
+.site .account-dialog .bx-auth-badge{justify-self:start; margin:0; padding:2px 10px; border-radius:var(--r-pill); background:var(--ok-bg); color:var(--ok); font-weight:600; font-size:var(--text-caption)}
+.site .account-dialog .bx-auth-settings{display:inline-flex; align-items:center; justify-content:center; color:var(--navy); text-decoration:none; font-weight:600}
+.site .account-dialog .bx-auth-after:empty{display:none}
 @media(max-width:640px){
  .site .account-dialog {
   inset:auto 0 0; margin:0 auto; inline-size:100%; max-inline-size:100%;
@@ -617,7 +679,7 @@ html[lang=fa] .pf-outcome-head strong,html[lang=ps] .pf-outcome-head strong{font
 
 /* A route moves focus to its section so the next Tab continues from there. The
    section is not a control, so it is announced without a ring around the page. */
-.site :is(#assistant,#research-explorer-mount,#profile-mount,#documents-mount,#academic-evidence-mount,#local-workflow-mount,#eligibility-mount,#next-steps,#pathfinder)[tabindex="-1"]:focus-visible{outline:none}
+.site :is(#assistant,#research-explorer-mount,#profile-mount,#documents-mount,#academic-evidence-mount,#academic-profile-mount,#language-profile-mount,#local-workflow-mount,#eligibility-mount,#next-steps,#pathfinder)[tabindex="-1"]:focus-visible{outline:none}
 
 .site :is(#documents,#profile,#academic-evidence) button.primary-link{border-radius:var(--r-sm); font-weight:600}
 
@@ -677,14 +739,14 @@ html:is([lang=fa],[lang=ps]) .site :is(.assistant h2,.aw-head h2,#workspace-over
 .site .bx-footer-brand{display:grid; gap:var(--s3); max-width:36ch}
 .site .bx-footer-brand strong{color:var(--ink); font-family:var(--font-display); font-size:1.5rem; font-weight:500; letter-spacing:-.02em}
 .site .bx-footer-brand p{font-size:var(--text-caption); color:var(--muted); margin:0; line-height:1.6}
-.site .bx-footer h2{font-family:var(--font-ui); font-size:var(--text-micro); font-weight:600;
+.site .bx-footer h2{font-family:var(--font-ui); font-size:var(--text-caption); font-weight:600;
  letter-spacing:.14em; text-transform:uppercase; color:var(--faint); margin:0 0 var(--s3)}
 .site .bx-footer ul{list-style:none; margin:0; padding:0; display:grid; gap:10px}
 .site .bx-footer li a{display:inline-flex; align-items:center; min-inline-size:24px; min-block-size:28px; font-size:var(--text-caption); color:var(--ink-2); text-decoration:none}
 .site .bx-footer li a:hover{color:var(--navy); text-decoration:underline; text-underline-offset:4px}
 .site .bx-footer-base{display:flex; flex-wrap:wrap; gap:var(--s3) var(--s5); justify-content:space-between;
  margin-top:clamp(32px,4vw,52px); padding-top:var(--s4); border-top:1px solid var(--line);
- max-width:var(--page); margin-inline:auto; font-size:var(--text-micro); color:var(--faint)}
+ max-width:var(--page); margin-inline:auto; font-size:var(--text-caption); color:var(--faint)}
 .site .bx-footer-base span{max-width:70ch; line-height:1.6}
 
 /* ---------- Auth + dashboard shells ---------- */
@@ -832,7 +894,7 @@ html:is([lang=fa],[lang=ps]) .site :is(.assistant h2,.aw-head h2,#workspace-over
 /* Research results: a readable, source-first list rather than dense tiles.
    Shared across the public explorer and signed-in workspace. */
 #research-explorer {min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
-#research-explorer .research-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px}
+#research-explorer .research-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-md)}
 #research-explorer .research-filters label {min-inline-size:0}
 #research-explorer .research-filters label:first-child {grid-column:1/-1}
 #research-explorer .research-toggles {display:flex;flex-wrap:wrap;gap:12px 20px;margin-block:16px}
@@ -886,7 +948,7 @@ html:is([lang=fa],[lang=ps]) .site :is(.assistant h2,.aw-head h2,#workspace-over
 .site .pathfinder-timeline li:last-child {border-block-end:0}
 .site .pathfinder-index {background:#fff;color:var(--navy);border-color:var(--line-strong)}
 .site .pf-outcomes {gap:12px;min-inline-size:0}
-.site .pf-outcome {min-inline-size:0;border:1px solid var(--line);border-radius:12px;background:#fff;padding:20px 20px 20px 44px;padding-inline:44px 20px;overflow-wrap:anywhere}
+.site .pf-outcome {min-inline-size:0;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;padding:20px 20px 20px 44px;padding-inline:44px 20px;overflow-wrap:anywhere}
 .site .pf-outcome:last-child {border-block-end:1px solid var(--line)}
 .site .pf-outcome[data-status=met] {background:#F1F7F3}
 .site .pf-outcome[data-status=not_met] {background:#FCF4F2}
@@ -922,4 +984,75 @@ html:is([lang=fa],[lang=ps]) .site :is(.assistant h2,.aw-head h2,#workspace-over
  .site .editorial-selected :is(h2, h3, h4) { break-after: avoid; }
  .site #tools .resources .scholarship { display: block; padding: 3mm; margin-block: 0 3mm; break-inside: avoid; }
  .site #tools .resources .scholarship h3 { font-size: 13pt; }
+}
+
+
+/* Task surfaces share the editorial palette without stacking multiple card
+   frames around the same input. Keep the approved homepage art untouched. */
+@media screen {
+ .site #tools .bx-tools-back { margin-block-end:var(--s2); }
+ .site #tools .bx-section-head {
+  grid-template-columns:minmax(0,1fr); align-items:start;
+  gap:var(--s2); margin-block-end:var(--s5);
+ }
+ .site #tools .bx-section-head .bx-lead { max-inline-size:76ch; font-size:var(--text-small); line-height:var(--lh-body); }
+ .site #tools .bx-workbench { gap:var(--s3); }
+ .site #tools .bx-workbench>.resources { margin-block-start:0; }
+ .site #tools .bx-workbench>details {
+  padding-inline:clamp(12px,2vw,24px);
+  border-radius:var(--r-md);
+ }
+ .site #tools .bx-workbench>details[open]>summary {
+  border-block-end:1px solid var(--line-soft); margin-block-end:var(--s4);
+ }
+ .site #tools .bx-workbench>details[open] { padding-block-end:var(--s5); }
+ .site #tools .bx-assistant-body { padding:0; }
+ .site .v0-assessment-layout { gap:var(--s5); grid-template-columns:minmax(0,1fr) minmax(0,300px); }
+ .site .v0-assessment-main>.assistant-copy { margin-block:var(--s2) var(--s4); font-size:var(--text-small); line-height:var(--lh-body); }
+ .site #analyze-form.v0-analysis-form {
+  min-inline-size:0; padding:0; border:0; border-radius:0; box-shadow:none; background:transparent;
+ }
+ .site #source-entry { padding:var(--s4); border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface-2); }
+ .site #source-entry .source-steps { background:transparent; border:0; border-block-start:1px solid var(--line); border-radius:0; }
+ .site #source-entry input { border-color:var(--line-strong); }
+ .site #analyze-form>.ai-consent { margin:0; padding:var(--s4); border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); }
+ .site #analyze-form>.ai-consent h3 { font-size:var(--text-h3); }
+ .site #analyze-form>.ai-consent p { font-size:var(--text-small); line-height:var(--lh-body); }
+ .site .v0-analysis-aside { padding:var(--s4); background:var(--navy-mist); border:1px solid var(--line); border-radius:var(--r-md); }
+ .site .v0-analysis-aside h3 { font-size:var(--text-h3); line-height:1.45; }
+ .site .v0-analysis-aside>p:not(.v0-section-kicker),.site .v0-analysis-statuses>div { font-size:var(--text-caption); line-height:var(--lh-body); }
+ .site .v0-analysis-statuses { margin-block-start:var(--s4); padding-block:var(--s4) 0; border-block-end:0; }
+ .site .v0-analysis-statuses>div>span[data-status=met] { background:var(--ok-bg); color:var(--ok); }
+ .site .v0-analysis-statuses>div>span[data-status=not_met] { background:var(--bad-bg); color:var(--bad); }
+ .site .v0-analysis-statuses>div>span[data-status=unknown] { background:var(--warn-bg); color:var(--warn); }
+ #research-explorer .research-filters { border-radius:var(--r-md); }
+ #research-explorer .research-filters label { font-size:var(--text-caption); letter-spacing:0; text-transform:none; }
+ #research-explorer .research-notice { background:var(--navy-mist); border-radius:var(--r-md); border-inline-start-color:var(--accent); }
+ .site #profile-form { max-inline-size:none; }
+ .site #profile-form>.profile-field { min-inline-size:0; }
+ .site #profile-form>.profile-field textarea { min-block-size:100px; }
+ /* Where a value came from (declared, read from a document, issuer-verified)
+    is provenance, not decoration: caption size, never the browser's smaller. */
+ #profile-form .profile-field>small[id$="-origin"] { font-size:var(--text-caption); line-height:1.45; color:var(--muted); }
+ .site #profile-form>details { border-color:var(--line); border-radius:var(--r-md); }
+ .site #tools :is(#profile,#academic-evidence,#documents) { padding:clamp(12px,2vw,24px); margin-block:0 var(--s4); }
+ /* Native arrow: the old field background shorthand erased the custom
+    arrow. Native controls retain a visible affordance and locale direction. */
+ .site :is(#tools,.bx-workbench) select,.site.bx-workbench select {
+  appearance:auto; -webkit-appearance:auto; background-image:none; padding-inline:14px;
+ }
+}
+@media screen and (min-width:1024px) {
+ #research-explorer .research-filters { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .site #profile-form { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s4); }
+ .site #profile-form>:not(.profile-field) { grid-column:1/-1; }
+}
+@media screen and (max-width:900px) {
+ .site .v0-assessment-layout { grid-template-columns:minmax(0,1fr); gap:var(--s4); }
+ .site .v0-analysis-aside { order:0; }
+}
+@media screen and (max-width:520px) {
+ #research-explorer .research-filters { grid-template-columns:minmax(0,1fr); }
+ .site #tools .bx-workbench>details[open] { padding-block-end:var(--s4); }
+ .site #source-entry { padding:var(--s3); }
 }

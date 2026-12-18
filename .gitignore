@@ -24,3 +24,5 @@ artifacts/
 
 # Locally prepared, optional semantic search assets
 public/models/
+# Build-step Presidio runtime; installed by scripts/install-presidio.mjs
+.bursyar-presidio/

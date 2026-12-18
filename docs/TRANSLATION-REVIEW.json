@@ -1238,6 +1238,806 @@
       "fa": "شمارهٔ پیگیری",
       "ps": "د تعقیب شمېره",
       "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "dialogTitle",
+      "en": "Your account",
+      "fa": "حساب شما",
+      "ps": "ستاسو حساب",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "signInTab",
+      "en": "Sign in",
+      "fa": "ورود",
+      "ps": "ننوتل",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "createTab",
+      "en": "Create account",
+      "fa": "ساخت حساب",
+      "ps": "حساب جوړول",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "modeLabel",
+      "en": "Account options",
+      "fa": "گزینه‌های حساب",
+      "ps": "د حساب انتخابونه",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "signInTitle",
+      "en": "Sign in to BursYar",
+      "fa": "ورود به بورس‌یار",
+      "ps": "بورس‌یار ته ننوتل",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "createTitle",
+      "en": "Create your BursYar account",
+      "fa": "ساخت حساب بورس‌یار",
+      "ps": "د بورس‌یار حساب جوړ کړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "resetTitle",
+      "en": "Reset your password",
+      "fa": "بازیابی رمز عبور",
+      "ps": "پټنوم بیا جوړ کړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "google",
+      "en": "Continue with Google",
+      "fa": "ادامه با گوگل",
+      "ps": "له ګوګل سره دوام ورکړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "or",
+      "en": "or use your email",
+      "fa": "یا با ایمیل خود",
+      "ps": "یا خپل برېښنالیک وکاروئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "email",
+      "en": "Email address",
+      "fa": "نشانی ایمیل",
+      "ps": "برېښنالیک پته",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "password",
+      "en": "Password",
+      "fa": "رمز عبور",
+      "ps": "پټنوم",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "newPassword",
+      "en": "Create a password",
+      "fa": "یک رمز عبور بسازید",
+      "ps": "پټنوم جوړ کړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "passwordHint",
+      "en": "At least 8 characters. A longer phrase is easier to remember and harder to guess.",
+      "fa": "دست‌کم ۸ نویسه. یک عبارت بلندتر آسان‌تر به یاد می‌ماند و حدس زدنش سخت‌تر است.",
+      "ps": "لږ تر لږه ۸ توري. اوږده جمله اسانه په یاد پاتې کېږي او اټکل یې ګران دی.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "show",
+      "en": "Show",
+      "fa": "نمایش",
+      "ps": "ښودل",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "hide",
+      "en": "Hide",
+      "fa": "پنهان",
+      "ps": "پټول",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "showLabel",
+      "en": "Show password",
+      "fa": "نمایش رمز عبور",
+      "ps": "پټنوم وښایاست",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "hideLabel",
+      "en": "Hide password",
+      "fa": "پنهان کردن رمز عبور",
+      "ps": "پټنوم پټ کړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "keep",
+      "en": "Keep me signed in on this device",
+      "fa": "مرا در این دستگاه وارد نگه دارید",
+      "ps": "په دې وسیله ننوتلی وساتئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "keepNote",
+      "en": "Only tick this on a device you control. Otherwise you are signed out when this browser closes.",
+      "fa": "این گزینه را فقط در دستگاهی که کنترل می‌کنید انتخاب کنید. در غیر این صورت با بستن مرورگر از حساب خارج می‌شوید.",
+      "ps": "دا یوازې په هغه وسیله وټاکئ چې کنټرول یې لرئ. که نه، د براوزر په تړلو سره له حسابه وځئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "signInSubmit",
+      "en": "Sign in with email",
+      "fa": "ورود با ایمیل",
+      "ps": "له برېښنالیک سره ننوتل",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "createSubmit",
+      "en": "Create account",
+      "fa": "ساخت حساب",
+      "ps": "حساب جوړ کړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "forgot",
+      "en": "Forgot your password?",
+      "fa": "رمز عبور را فراموش کرده‌اید؟",
+      "ps": "پټنوم مو هېر شوی؟",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "back",
+      "en": "Back to sign in",
+      "fa": "بازگشت به ورود",
+      "ps": "ننوتلو ته ستنېدل",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "resetIntro",
+      "en": "Enter the email address you sign in with. We will send a link to choose a new password.",
+      "fa": "نشانی ایمیلی را که با آن وارد می‌شوید بنویسید. پیوندی برای انتخاب رمز عبور تازه برایتان می‌فرستیم.",
+      "ps": "هغه برېښنالیک پته ولیکئ چې پرې ننوځئ. د نوي پټنوم د ټاکلو لپاره لینک درلېږو.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "resetSubmit",
+      "en": "Send reset link",
+      "fa": "فرستادن پیوند بازیابی",
+      "ps": "د بیا جوړولو لینک ولېږئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "resetSent",
+      "en": "If an account uses this address, a reset link is on its way. Check your inbox and spam folder.",
+      "fa": "اگر حسابی با این نشانی باشد، پیوند بازیابی در راه است. صندوق ورودی و پوشهٔ هرزنامه را ببینید.",
+      "ps": "که په دې پته کوم حساب وي، د بیا جوړولو لینک په لاره دی. خپل صندوق او د سپام فولډر وګورئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "optional",
+      "en": "Optional: your name",
+      "fa": "اختیاری: نام شما",
+      "ps": "اختیاري: ستاسو نوم",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "givenName",
+      "en": "Given name",
+      "fa": "نام",
+      "ps": "نوم",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "familyName",
+      "en": "Family name",
+      "fa": "نام خانوادگی",
+      "ps": "تخلص",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "optionalNote",
+      "en": "You can leave these empty. You can add nationality and country of residence later in Account settings.",
+      "fa": "می‌توانید این‌ها را خالی بگذارید. تابعیت و کشور محل اقامت را بعداً در تنظیمات حساب می‌توانید بیفزایید.",
+      "ps": "دا تش پرېښودلی شئ. تابعیت او د اوسېدو هېواد وروسته د حساب په تنظیماتو کې زیاتولی شئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "access",
+      "en": "Creating an account does not turn on private storage or AI. The pilot is invitation-only, and the server checks every private request.",
+      "fa": "ساختن حساب، ذخیرهٔ خصوصی یا هوش مصنوعی را فعال نمی‌کند. این برنامهٔ آزمایشی فقط با دعوت است و سرور هر درخواست خصوصی را بررسی می‌کند.",
+      "ps": "د حساب جوړول شخصي ساتنه یا مصنوعي ځیرکتیا نه فعالوي. دا ازموینه یوازې د بلنې له مخې ده او سرور د هرې شخصي غوښتنې کتنه کوي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "googleBusy",
+      "en": "Opening Google…",
+      "fa": "در حال باز کردن گوگل…",
+      "ps": "ګوګل پرانیستل کېږي…",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "signingIn",
+      "en": "Signing in…",
+      "fa": "در حال ورود…",
+      "ps": "ننوتل روان دی…",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "creating",
+      "en": "Creating your account…",
+      "fa": "در حال ساخت حساب…",
+      "ps": "حساب جوړېږي…",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "sending",
+      "en": "Sending…",
+      "fa": "در حال فرستادن…",
+      "ps": "لېږل کېږي…",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "fixFields",
+      "en": "Check the highlighted field.",
+      "fa": "خانهٔ مشخص‌شده را بررسی کنید.",
+      "ps": "ښودل شوې خانه وګورئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "emailRequired",
+      "en": "Enter your email address.",
+      "fa": "نشانی ایمیل خود را بنویسید.",
+      "ps": "خپله برېښنالیک پته ولیکئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "emailInvalid",
+      "en": "Enter an email address like name@example.com.",
+      "fa": "نشانی ایمیلی مانند name@example.com بنویسید.",
+      "ps": "د name@example.com په څېر برېښنالیک پته ولیکئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "passwordRequired",
+      "en": "Enter your password.",
+      "fa": "رمز عبور خود را بنویسید.",
+      "ps": "خپل پټنوم ولیکئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "passwordShort",
+      "en": "Use at least 8 characters.",
+      "fa": "دست‌کم ۸ نویسه به کار ببرید.",
+      "ps": "لږ تر لږه ۸ توري وکاروئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "passwordLong",
+      "en": "Use 128 characters or fewer.",
+      "fa": "حداکثر ۱۲۸ نویسه به کار ببرید.",
+      "ps": "تر ۱۲۸ تورو زیات مه کاروئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "wrongCredentials",
+      "en": "The email or password is not right. Check both, or reset your password.",
+      "fa": "ایمیل یا رمز عبور درست نیست. هر دو را بررسی کنید یا رمز عبور را بازیابی کنید.",
+      "ps": "برېښنالیک یا پټنوم سم نه دی. دواړه وګورئ یا پټنوم بیا جوړ کړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "emailInUse",
+      "en": "An account already uses this address. Sign in instead, or reset the password. If you made it with Google, continue with Google.",
+      "fa": "حسابی از قبل با این نشانی وجود دارد. وارد شوید یا رمز عبور را بازیابی کنید. اگر آن را با گوگل ساخته‌اید، با گوگل ادامه دهید.",
+      "ps": "په دې پته مخکې حساب شته. ننوځئ یا پټنوم بیا جوړ کړئ. که مو له ګوګل سره جوړ کړی، له ګوګل سره دوام ورکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "weakPassword",
+      "en": "Choose a longer password that is harder to guess.",
+      "fa": "رمز عبور بلندتری انتخاب کنید که حدس زدنش سخت‌تر باشد.",
+      "ps": "اوږد پټنوم وټاکئ چې اټکل یې ګران وي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "tooMany",
+      "en": "Too many attempts. Wait a few minutes, then try again.",
+      "fa": "تلاش‌ها زیاد بود. چند دقیقه صبر کنید و دوباره تلاش کنید.",
+      "ps": "هڅې ډېرې شوې. څو دقیقې صبر وکړئ، بیا هڅه وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "network",
+      "en": "No connection. Check your internet, then try again.",
+      "fa": "اتصال برقرار نیست. اینترنت را بررسی کنید و دوباره تلاش کنید.",
+      "ps": "اړیکه نشته. انټرنېټ وګورئ، بیا هڅه وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "disabled",
+      "en": "This account is turned off. Contact the person who invited you.",
+      "fa": "این حساب غیرفعال است. با کسی که شما را دعوت کرده تماس بگیرید.",
+      "ps": "دا حساب بند دی. له هغه چا سره اړیکه ونیسئ چې تاسو یې بللي یاست.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "emailProviderOff",
+      "en": "Email sign-in is not turned on for this version of BursYar yet. You can continue with Google.",
+      "fa": "ورود با ایمیل هنوز در این نسخهٔ بورس‌یار فعال نیست. می‌توانید با گوگل ادامه دهید.",
+      "ps": "د بورس‌یار په دې نسخه کې له برېښنالیک سره ننوتل لا نه دي فعال. له ګوګل سره دوام ورکولی شئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "credentialInUse",
+      "en": "That Google account already belongs to a different BursYar account. Nothing was merged.",
+      "fa": "آن حساب گوگل از قبل به حساب دیگری در بورس‌یار تعلق دارد. هیچ چیزی ادغام نشد.",
+      "ps": "دا ګوګل حساب مخکې په بورس‌یار کې د بل حساب دی. هېڅ شی یو ځای نه شو.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "alreadyLinked",
+      "en": "Google is already linked to this account.",
+      "fa": "گوگل از قبل به این حساب وصل است.",
+      "ps": "ګوګل مخکې له دې حساب سره نښلول شوی.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "recentLogin",
+      "en": "For your safety, sign out, sign in again, then retry.",
+      "fa": "برای امنیت شما، خارج شوید، دوباره وارد شوید و سپس تلاش کنید.",
+      "ps": "ستاسو د خوندیتوب لپاره، ووځئ، بیا ننوځئ، بیا هڅه وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "linkExpired",
+      "en": "This link has expired or was already used. Ask for a new one.",
+      "fa": "این پیوند منقضی شده یا قبلاً به کار رفته است. پیوند تازه بخواهید.",
+      "ps": "دا لینک پای ته رسېدلی یا مخکې کارول شوی. نوی لینک وغواړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "cancelled",
+      "en": "Cancelled. You can try again when you are ready.",
+      "fa": "لغو شد. هر وقت آماده بودید دوباره تلاش کنید.",
+      "ps": "لغوه شو. کله چې چمتو یاست بیا هڅه وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "configuration",
+      "en": "Sign-in is unavailable for this version of BursYar. You can still explore scholarships.",
+      "fa": "ورود در این نسخهٔ بورس‌یار در دسترس نیست. هنوز می‌توانید بورسیه‌ها را جست‌وجو کنید.",
+      "ps": "د بورس‌یار په دې نسخه کې ننوتل ممکن نه دي. تاسو لا هم بورسونه لټولی شئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "retry",
+      "en": "That did not finish. Please try again.",
+      "fa": "کامل نشد. لطفاً دوباره تلاش کنید.",
+      "ps": "بشپړ نه شو. مهرباني وکړئ بیا هڅه وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "linkTitle",
+      "en": "Use your password once to link Google",
+      "fa": "برای وصل کردن گوگل یک بار با رمز عبور وارد شوید",
+      "ps": "د ګوګل د نښلولو لپاره یو ځل په پټنوم ننوځئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "linkBody",
+      "en": "{email} already has a BursYar account with a password. Sign in with that password once and Google will be added to the same account, so you keep one record.",
+      "fa": "برای {email} از قبل یک حساب بورس‌یار با رمز عبور وجود دارد. یک بار با همان رمز عبور وارد شوید تا گوگل به همان حساب افزوده شود و فقط یک پرونده داشته باشید.",
+      "ps": "{email} مخکې د پټنوم سره د بورس‌یار حساب لري. یو ځل په همغه پټنوم ننوځئ چې ګوګل همغه حساب ته ور زیات شي او یوازې یو ریکارډ ولرئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "linkCancel",
+      "en": "Cancel linking",
+      "fa": "لغو وصل کردن",
+      "ps": "نښلول لغوه کړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "linked",
+      "en": "Google is now linked to your account.",
+      "fa": "گوگل اکنون به حساب شما وصل است.",
+      "ps": "ګوګل اوس ستاسو له حساب سره نښلول شوی.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "signedInAs",
+      "en": "Signed in as",
+      "fa": "وارد شده به‌عنوان",
+      "ps": "ننوتلی په توګه",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "verified",
+      "en": "Email verified",
+      "fa": "ایمیل تأیید شده",
+      "ps": "برېښنالیک تایید شوی",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "unverified",
+      "en": "Email not verified yet",
+      "fa": "ایمیل هنوز تأیید نشده",
+      "ps": "برېښنالیک لا نه دی تایید شوی",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "verifyBody",
+      "en": "Open the link we sent to {email}. Private features stay off until the address is verified.",
+      "fa": "پیوندی را که به {email} فرستادیم باز کنید. تا تأیید نشانی، بخش‌های خصوصی خاموش می‌مانند.",
+      "ps": "هغه لینک پرانیزئ چې {email} ته مو لېږلی. تر څو پته تایید شوې نه وي، شخصي برخې بندې پاتې کېږي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "resend",
+      "en": "Send the link again",
+      "fa": "فرستادن دوبارهٔ پیوند",
+      "ps": "لینک بیا ولېږئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "checkVerified",
+      "en": "I have verified it",
+      "fa": "تأیید کرده‌ام",
+      "ps": "ما تایید کړی",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "verifySent",
+      "en": "A new verification link is on its way.",
+      "fa": "پیوند تأیید تازه در راه است.",
+      "ps": "د تایید نوی لینک په لاره دی.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "stillUnverified",
+      "en": "Not verified yet. Open the link in the email, then try again.",
+      "fa": "هنوز تأیید نشده است. پیوند داخل ایمیل را باز کنید و دوباره تلاش کنید.",
+      "ps": "لا نه دی تایید شوی. په برېښنالیک کې لینک پرانیزئ، بیا هڅه وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "nowVerified",
+      "en": "Your email is verified.",
+      "fa": "ایمیل شما تأیید شد.",
+      "ps": "ستاسو برېښنالیک تایید شو.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "created",
+      "en": "Your account was created. We sent a verification link to your email.",
+      "fa": "حساب شما ساخته شد. پیوند تأیید را به ایمیل شما فرستادیم.",
+      "ps": "ستاسو حساب جوړ شو. د تایید لینک مو ستاسو برېښنالیک ته ولېږه.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "settings",
+      "en": "Account settings",
+      "fa": "تنظیمات حساب",
+      "ps": "د حساب تنظیمات",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "signOut",
+      "en": "Sign out",
+      "fa": "خروج از حساب",
+      "ps": "له حسابه وتل",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "securityTitle",
+      "en": "Sign-in and security",
+      "fa": "ورود و امنیت",
+      "ps": "ننوتل او خوندیتوب",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "methods",
+      "en": "Sign-in methods",
+      "fa": "روش‌های ورود",
+      "ps": "د ننوتلو لارې",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "googleMethod",
+      "en": "Google",
+      "fa": "گوگل",
+      "ps": "ګوګل",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "passwordMethod",
+      "en": "Email and password",
+      "fa": "ایمیل و رمز عبور",
+      "ps": "برېښنالیک او پټنوم",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "connected",
+      "en": "Connected",
+      "fa": "وصل است",
+      "ps": "نښلول شوی",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "notConnected",
+      "en": "Not connected",
+      "fa": "وصل نیست",
+      "ps": "نه دی نښلول شوی",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "linkGoogle",
+      "en": "Link Google",
+      "fa": "وصل کردن گوگل",
+      "ps": "ګوګل ونښلوئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "linkingGoogle",
+      "en": "Linking Google…",
+      "fa": "در حال وصل کردن گوگل…",
+      "ps": "ګوګل نښلول کېږي…",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "changePassword",
+      "en": "Email me a password change link",
+      "fa": "پیوند تغییر رمز عبور را برایم ایمیل کنید",
+      "ps": "د پټنوم د بدلولو لینک راته ولېږئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "passwordLinkSent",
+      "en": "A link to change your password was sent to {email}.",
+      "fa": "پیوند تغییر رمز عبور به {email} فرستاده شد.",
+      "ps": "د پټنوم د بدلولو لینک {email} ته ولېږل شو.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "noPasswordNote",
+      "en": "You sign in with Google. To also use a password, choose “Forgot your password?” on the sign-in screen with this address.",
+      "fa": "شما با گوگل وارد می‌شوید. برای استفاده از رمز عبور هم، در صفحهٔ ورود با همین نشانی «رمز عبور را فراموش کرده‌اید؟» را انتخاب کنید.",
+      "ps": "تاسو له ګوګل سره ننوځئ. د پټنوم د کارولو لپاره هم، د ننوتلو په پاڼه کې په همدې پته «پټنوم مو هېر شوی؟» وټاکئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "signOutNote",
+      "en": "Signing out keeps your saved data. On a shared device, always sign out.",
+      "fa": "خروج از حساب، داده‌های ذخیره‌شدهٔ شما را نگه می‌دارد. در دستگاه مشترک همیشه خارج شوید.",
+      "ps": "وتل ستاسو ساتل شوي معلومات نه ړنګوي. په ګډه وسیله تل ووځئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "exportTitle",
+      "en": "Download your data",
+      "fa": "دانلود داده‌های شما",
+      "ps": "خپل معلومات ډاونلوډ کړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "exportNote",
+      "en": "A file with your profile, documents and verification requests.",
+      "fa": "فایلی شامل پروفایل، اسناد و درخواست‌های تأیید شما.",
+      "ps": "یوه فایل چې ستاسو پروفایل، اسناد او د تایید غوښتنې لري.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "deleteTitle",
+      "en": "Delete your BursYar data",
+      "fa": "حذف داده‌های شما در بورس‌یار",
+      "ps": "په بورس‌یار کې خپل معلومات حذف کړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "deleteNote",
+      "en": "Removes your profile, documents and verification requests from BursYar. It cannot be undone. Your sign-in account itself is not deleted, so you can still sign in afterwards.",
+      "fa": "پروفایل، اسناد و درخواست‌های تأیید شما را از بورس‌یار پاک می‌کند و برگشت‌پذیر نیست. خود حساب ورود شما حذف نمی‌شود و پس از آن هم می‌توانید وارد شوید.",
+      "ps": "ستاسو پروفایل، اسناد او د تایید غوښتنې له بورس‌یار څخه پاکوي او بېرته نه راګرځي. ستاسو د ننوتلو حساب پخپله نه حذف کېږي، نو وروسته هم ننوتلی شئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/sign-in-action.js",
+      "key": "emailUnverified",
+      "en": "Verify your email address first. Open the link we sent you, then press “Check again”.",
+      "fa": "اول نشانی ایمیل خود را تأیید کنید. پیوندی را که فرستادیم باز کنید و سپس «بررسی دوباره» را بزنید.",
+      "ps": "لومړی خپله برېښنالیک پته تایید کړئ. هغه لینک پرانیزئ چې درمو لېږلی، بیا «بیا کتنه» وټاکئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/sign-in-action.js",
+      "key": "useEmail",
+      "en": "Sign in with email instead",
+      "fa": "به جای آن با ایمیل وارد شوید",
+      "ps": "پر ځای یې له برېښنالیک سره ننوځئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/main.js",
+      "key": "accountDialogTitle",
+      "en": "Your account",
+      "fa": "حساب شما",
+      "ps": "ستاسو حساب",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/file-control.js",
+      "key": "choose",
+      "en": "Choose file",
+      "fa": "انتخاب فایل",
+      "ps": "فایل وټاکئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/file-control.js",
+      "key": "none",
+      "en": "No file chosen",
+      "fa": "هیچ فایلی انتخاب نشده است",
+      "ps": "هېڅ فایل نه دی ټاکل شوی",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "displayName",
+      "en": "Display name",
+      "fa": "نام نمایشی",
+      "ps": "ښکاره نوم",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "displayNameHint",
+      "en": "Shown on your account. You can leave it empty.",
+      "fa": "در حساب شما نمایش داده می‌شود. می‌توانید آن را خالی بگذارید.",
+      "ps": "ستاسو په حساب کې ښکاري. تش یې پرېښودلی شئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "saveDisplayName",
+      "en": "Save name",
+      "fa": "ذخیرهٔ نام",
+      "ps": "نوم خوندي کړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "saving",
+      "en": "Saving…",
+      "fa": "در حال ذخیره…",
+      "ps": "خوندي کېږي…",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "displayNameSaved",
+      "en": "Display name saved.",
+      "fa": "نام نمایشی ذخیره شد.",
+      "ps": "ښکاره نوم خوندي شو.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/personal-details.js",
+      "key": "accountName",
+      "en": "Account name",
+      "fa": "نام حساب",
+      "ps": "د حساب نوم",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/personal-details.js",
+      "key": "noAccountName",
+      "en": "This account has no display name yet.",
+      "fa": "این حساب هنوز نام نمایشی ندارد.",
+      "ps": "دا حساب لا تر اوسه ښکاره نوم نه لري.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/personal-details.js",
+      "key": "accountNote",
+      "en": "Your display name is only shown here. BursYar does not copy it into your personal details.",
+      "fa": "نام نمایشی شما فقط اینجا دیده می‌شود و در مشخصات شخصی شما کپی نمی‌شود.",
+      "ps": "ستاسو ښکاره نوم یوازې دلته ښکاري او ستاسو شخصي معلوماتو ته نه کاپي کېږي.",
+      "status": "PENDING"
     }
   ],
   "checks": [

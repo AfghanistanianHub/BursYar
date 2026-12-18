@@ -178,7 +178,9 @@ try {
     };
     // Content inside a closed disclosure is not painted, so it cannot overflow
     // the visible page; an open menu is measured by its own scene.
-    const painted = el => { const details = el.closest('details'); return !details || details.open; };
+    // A closed disclosure still paints its own <summary>: the header account
+    // button is one, and it is exactly what overflowed narrow screens.
+    const painted = el => { const details = el.closest('details'); return !details || details.open || !!el.closest('summary'); };
     const overflowing = [...document.querySelectorAll('#student-dashboard *')].filter(el => {
       const rect = el.getBoundingClientRect();
       return painted(el) && rect.width > 0 && (rect.right > innerWidth + 1 || rect.left < -1);
@@ -412,9 +414,29 @@ try {
   await dashboard.locator('#documents-mount').waitFor({state: 'visible'});
   await capture('10-documents-1280-fa');
 
+  await capture('10b-documents-320-fa', {width: 320, height: 720});
+  // The account menu hangs off the header button that once overflowed narrow
+  // screens; in RTL it opens towards the left edge, so measure it open there.
+  await dashboard.locator('.dashboard-account summary').click();
+  await expect(dashboard.locator('#account-controls')).toBeVisible();
+  await capture('10c-account-menu-320-fa', {width: 320, height: 720});
+  await dashboard.locator('.dashboard-account summary').click();
+  await go('#dashboard');
+  await capture('10d-home-390-fa-reduced', {width: 390, height: 844, reducedMotion: true});
+
   await dashboard.locator('#dashboard-language').selectOption('ps');
   await page.waitForTimeout(400);
   await capture('11-documents-1280-ps');
+  await capture('11b-documents-390-ps', {width: 390, height: 844});
+  // The unavailable verification state, in Pashto on a phone, with reduced
+  // motion: the failure must still read as a state, not a broken page.
+  await go('#dashboard/verifications');
+  await capture('11c-verifications-390-ps-reduced', {width: 390, height: 844, reducedMotion: true});
+  await expect(dashboard.locator('.verification-requests')).toContainText('د تایید جزئیات ونه لوستل شول');
+  // Upload dates must read in Pashto, not Chromium's English ps-AF fallback.
+  const pashtoDates = await dashboard.locator('.verification-request select').first().locator('option').allTextContents();
+  assert.ok(pashtoDates.length > 0, 'the Pashto document list must not be empty');
+  for (const text of pashtoDates) assert.doesNotMatch(text, /[A-Za-z0-9]/, `Latin letters or digits in a Pashto date: ${text}`);
   await dashboard.locator('#dashboard-language').selectOption('en');
   await page.waitForTimeout(400);
 
