@@ -75,6 +75,31 @@ export function manifestSmokeTarget(releaseMd){
 
 const urlOf=value=>{try{return new URL(value);}catch{return null;}};
 
+// Vercel applies rewrites in order and the first match wins. `has` host
+// conditions are exact (lowercased) matches, so a branch hostname that no
+// host-scoped row names falls through to the first unconditional row. That is
+// why the unconditional row has to be the review backend: a preview of a new
+// branch would otherwise write to the production student data.
+export function rewriteFor(rewrites,{host,path=''}={}){
+ const hostname=String(host??'').toLowerCase();
+ for(const row of rewrites??[]){
+  if(!row||row.missing)continue;
+  if(typeof row.destination!=='string')continue;
+  if(row.has!==undefined){
+   if(!Array.isArray(row.has)||row.has.some(condition=>condition?.type!=='host'))continue;
+   if(!row.has.every(condition=>String(condition.value??'').toLowerCase()===hostname))continue;
+  }
+  const source=String(row.source??'');
+  if(source.endsWith('/:path*')){
+   const prefix=source.slice(0,-':path*'.length);
+   if(path.length>prefix.length&&path.startsWith(prefix))return {row,destination:row.destination.replace(':path*',path.slice(prefix.length))};
+   continue;
+  }
+  if(source===path)return {row,destination:row.destination};
+ }
+ return undefined;
+}
+
 // Everything here is offline: it only compares what the checked-in files claim.
 export function hostnameAgreement({vercelJson,renderYaml,releaseMd,smokeSource}){
  const failures=[];
@@ -88,27 +113,41 @@ export function hostnameAgreement({vercelJson,renderYaml,releaseMd,smokeSource})
   add(false,`vercel.json parses (${error.message})`);
   return {checks,failures};
  }
- // Production uses the unconditional fallbacks, after any host-scoped Preview routes.
- const productionRewrites=rewrites.filter(row=>!row.has&&!row.missing);
- const healthRewrite=productionRewrites.find(row=>row.source==='/health');
- const apiRewrite=productionRewrites.find(row=>row.source==='/api/:path*');
+ const manifestTarget=urlOf(manifestSmokeTarget(releaseMd));
+ const smokeBase=urlOf(releaseSmokeBase(smokeSource));
+ // Production is the host that RELEASE.md's smoke target names; every other
+ // hostname, including every preview branch, is routed by what is left over.
+ const frontendHost=manifestTarget?.host??smokeBase?.host??'';
+ // A hostname no row names stands for a new integration preview branch.
+ const newPreviewHost='bursyar-git-work-new-preview-000000-afghan-hub-s-projects.vercel.app';
+ const healthRewrite=frontendHost?rewriteFor(rewrites,{host:frontendHost,path:'/health'}):undefined;
+ const apiRewrite=frontendHost?rewriteFor(rewrites,{host:frontendHost,path:'/api/plans'}):undefined;
  const health=urlOf(healthRewrite?.destination??'');
  const api=urlOf(apiRewrite?.destination??'');
- add(Boolean(api),`vercel.json rewrites /api/:path* to an absolute URL (${apiRewrite?.destination??'missing'})`);
- add(Boolean(health),`vercel.json rewrites /health to an absolute URL (${healthRewrite?.destination??'missing'})`);
+ add(Boolean(api),`vercel.json rewrites /api/:path* to an absolute URL (${apiRewrite?.row.destination??'missing'})`);
+ add(Boolean(health),`vercel.json rewrites /health to an absolute URL (${healthRewrite?.row.destination??'missing'})`);
  add(health?.pathname==='/health',`the /health rewrite keeps the path (${health?.pathname??'none'})`);
  add(Boolean(api?.pathname?.startsWith('/api')),`the /api rewrite keeps the /api prefix (${api?.pathname??'none'})`);
  add(Boolean(health&&api&&health.host===api.host),
   `both rewrites target one backend host (${health?.host??'?'} / ${api?.host??'?'})`);
+
+ // A new preview must reach one backend, and never the production backend.
+ const previewHealth=urlOf(rewriteFor(rewrites,{host:newPreviewHost,path:'/health'})?.destination??'');
+ const previewApi=urlOf(rewriteFor(rewrites,{host:newPreviewHost,path:'/api/plans'})?.destination??'');
+ add(Boolean(previewHealth&&previewApi&&previewHealth.host===previewApi.host),
+  `a new preview hostname reaches one backend host (${previewHealth?.host??'?'} / ${previewApi?.host??'?'})`);
+ add(Boolean(previewHealth&&health&&previewHealth.host!==health.host),
+  `a new preview hostname does not reach the production backend (${previewHealth?.host??'?'} / ${health?.host??'?'})`);
+ add(rewrites.filter(row=>row.has?.some(condition=>condition?.type==='host'&&String(condition.value??'').toLowerCase()!==String(frontendHost).toLowerCase()))
+  .every(row=>{try{return new URL(row.destination).hostname!==health?.host;}catch{return false;}}),
+  'no preview hostname rewrite targets the production backend');
 
  const vars=renderServiceVars(renderYaml);
  const origin=urlOf(vars.BURSYAR_ORIGIN??'');
  add(Boolean(origin),`render.yaml sets BURSYAR_ORIGIN to an absolute URL (${vars.BURSYAR_ORIGIN??'missing'})`);
  add(/^\s*healthCheckPath:\s*\/health\s*$/m.test(renderYaml),'render.yaml healthCheckPath is /health');
 
- const manifestTarget=urlOf(manifestSmokeTarget(releaseMd));
  add(Boolean(manifestTarget),`RELEASE.md documents a release-smoke URL (${manifestSmokeTarget(releaseMd)||'missing'})`);
- const smokeBase=urlOf(releaseSmokeBase(smokeSource));
  add(Boolean(smokeBase),`release-smoke.mjs declares DEFAULT_BASE (${releaseSmokeBase(smokeSource)||'missing'})`);
  add(Boolean(manifestTarget&&smokeBase&&manifestTarget.host===smokeBase.host),
   `RELEASE.md's smoke target and DEFAULT_BASE name one frontend host (${manifestTarget?.host??'?'} / ${smokeBase?.host??'?'})`);

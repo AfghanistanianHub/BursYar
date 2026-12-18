@@ -56,6 +56,35 @@ test('a render CORS origin that is not the frontend is rejected',()=>{
  assert.ok(verdict.failures.some(label=>/CORS origin/.test(label)),verdict.failures.join('; '));
 });
 
+test('the previous catch-all-to-production routing no longer passes',()=>{
+ // The shape before this change: two preview hosts went to the review backend
+ // and every other hostname — including every new preview — reached
+ // production, so signing in on a preview could write to production data.
+ const files=repoFiles();
+ files.vercelJson=JSON.stringify({rewrites:[
+  {source:'/api/:path*',has:[{type:'host',value:'bursyar-git-work-rc-integration-20-2641a1-afghan-hub-s-projects.vercel.app'}],destination:'https://bursyar-release-review.onrender.com/api/:path*'},
+  {source:'/health',has:[{type:'host',value:'bursyar-git-work-rc-integration-20-2641a1-afghan-hub-s-projects.vercel.app'}],destination:'https://bursyar-release-review.onrender.com/health'},
+  {source:'/api/:path*',destination:'https://bursyar-api.onrender.com/api/:path*'},
+  {source:'/health',destination:'https://bursyar-api.onrender.com/health'}
+ ]});
+ const verdict=hostnameAgreement(files);
+ assert.ok(verdict.failures.some(label=>/does not reach the production backend/.test(label)),verdict.failures.join('; '));
+});
+
+test('a preview host-scoped rewrite that targets production is rejected',()=>{
+ const files=repoFiles();
+ const config=JSON.parse(files.vercelJson);
+ config.rewrites.unshift({
+  source:'/api/:path*',
+  has:[{type:'host',value:'bursyar-git-work-rc-integration-20-2641a1-afghan-hub-s-projects.vercel.app'}],
+  destination:'https://bursyar-api.onrender.com/api/:path*'
+ });
+ files.vercelJson=JSON.stringify(config);
+ const verdict=hostnameAgreement(files);
+ assert.ok(verdict.failures.some(label=>/no preview hostname rewrite targets the production backend/.test(label)),verdict.failures.join('; '));
+ assert.ok(verdict.failures.some(label=>/one backend host/.test(label)),verdict.failures.join('; '));
+});
+
 test('the release-smoke command in RELEASE.md is found',()=>{
  assert.equal(manifestSmokeTarget(read('RELEASE.md')),'https://bursyar.vercel.app');
 });
