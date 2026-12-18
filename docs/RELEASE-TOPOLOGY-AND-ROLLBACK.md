@@ -97,9 +97,13 @@ start is not an error state.
 ## 5. Gaps that remain
 
 1. **BY-01 — production is behind Vercel Authentication.** A student on
-   `bursyar.vercel.app` gets Vercel's `401`, not the app. This is an owner
-   setting in Vercel. It also blocks the release smoke from reading the
-   frontend. Never record a bypass-token run as a student-facing green.
+   `bursyar.vercel.app` gets Vercel's `401` JSON, not the app. This is an
+   owner setting in Vercel. The runbook's row describes this as a `302` to
+   `vercel.com/sso-api`; today's answer is a `401` `Protected deployment`
+   body with `auto_vercel_auth_redirect: true`, which is the same setting —
+   a browser may still be redirected. It also blocks the release smoke from
+   reading the frontend. Never record a bypass-token run as a
+   student-facing green.
 2. **No isolated preview backend can be used end to end** until the review
    backend's `BURSYAR_ORIGIN` names the host being tested, or a preview
    account is enrolled; and every Vercel host must be reachable, so the same
