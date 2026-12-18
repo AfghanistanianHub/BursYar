@@ -47,7 +47,7 @@ Read-only, no credentials used and nothing promoted.
 | `GET <RC integration preview alias>/health` | `401` `Protected deployment` — the same protection covers the preview aliases |
 | Served frontend build SHA | **Unmeasurable** while protection is on: the document and the `/health` rewrite never reach an unauthenticated caller. Not inferred from the manifest |
 | Live routing through a Vercel hostname | **Unmeasurable** for the same reason. Proven offline instead, by the first-match resolver and its tests |
-| `origin/main` | `36c853c` — one commit ahead of the production backend build `a99791f`; `#175` drops the retired provider keys from `render.yaml` only, so no engine code differs |
+| `origin/main` | `36c853c` — reconciled into this branch at `1b8e923`. `#175` drops the retired Groq and Meta keys from the blueprint, matching the live service, whose Meta reports `meta_credentials_missing`; it changes no engine code, and the production backend build stays `a99791f` |
 | `RELEASE.md` recorded rows | frontend `2162be3` and backend `7dbd75f`, both measured 2026-11-22. Neither is today's state; the manifest is bookkeeping until step 5 of its release procedure is re-run |
 
 ### Which API each hostname reaches
