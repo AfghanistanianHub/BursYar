@@ -1,7 +1,8 @@
 // Mission 07 — Evidence-Grounded Eligibility Intelligence V4 verification suite.
-// Validates the V4 regression fixtures and Draft 2020-12 schema, enforces
-// trilingual/RTL and immutable-unknown invariants, and reproducibly documents
-// baseline engine behavior (including DEF-V4-01..04 and LIM-V4-01) for Freebuff.
+// Validates the 30 V4 regression fixtures and Draft 2020-12 schema, enforces
+// trilingual/RTL and immutable-unknown invariants, reproducibly documents
+// baseline engine behavior (including DEF-V4-01..04 and LIM-V4-01), and
+// executably verifies every V4 contract via tests/helpers/v4-reference-evaluator.js.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -11,6 +12,7 @@ import {evaluateReviewedScholarship} from '../engine/deterministic.js';
 import {usableProfileFact} from '../engine/eligibility.js';
 import {addTask, createPlanRecord, tasksOf, withReassessment} from '../src/plan-record.js';
 import {evaluateFixture, KNOWN_STATUS_MISMATCHES} from './helpers/evaluation-adapter.js';
+import {DEFAULT_POLICY_FLAGS, evaluateV4Rule, usableProfileFactV4} from './helpers/v4-reference-evaluator.js';
 
 const v4FixtureUrl = new URL('./fixtures/evaluation/v4-regression-fixtures.json', import.meta.url);
 const v4SchemaUrl = new URL('./fixtures/evaluation/v4-regression-fixtures.schema.json', import.meta.url);
@@ -33,7 +35,7 @@ const REQUIRED_UNSUPPORTED_CASES = [
  'BY-EVAL-019'
 ];
 
-const REQUIRED_DOMAINS = [
+const CORE_PAIR_DOMAINS = [
  'field_of_study',
  'gre_and_availability',
  'nationality_track_and_experience',
@@ -45,6 +47,11 @@ const REQUIRED_DOMAINS = [
  'exemptions',
  'conflicting_sources',
  'direct_vs_preparatory_pathway'
+];
+
+const REQUIRED_DOMAINS = [
+ ...CORE_PAIR_DOMAINS,
+ 'per_section_language_threshold'
 ];
 
 function syntheticProgram(caseItem) {
@@ -62,7 +69,7 @@ function syntheticProgram(caseItem) {
 }
 
 test('V4 regression fixtures satisfy their Draft 2020-12 schema and reject invalid shapes', () => {
- assert.equal(v4Suite.cases.length, 22);
+ assert.equal(v4Suite.cases.length, 30);
  assert.equal(validateV4(v4Suite), true, JSON.stringify(validateV4.errors));
 
  const invalidStatus = structuredClone(v4Suite);
@@ -95,6 +102,17 @@ test('V4 suite covers all 6 unsupported-status cases, all 5 additional domains, 
  const coveredDomains = new Set(v4Suite.cases.map(item => item.domain));
  for (const domain of REQUIRED_DOMAINS) {
   assert.ok(coveredDomains.has(domain), `missing required V4 domain: ${domain}`);
+ }
+
+ // Every core domain (all 6 unsupported-case domains + all 5 additional domains) must ship both
+ // a positive example and at least one counterexample or defect reproduction.
+ for (const domain of CORE_PAIR_DOMAINS) {
+  const inDomain = v4Suite.cases.filter(item => item.domain === domain);
+  assert.ok(
+   inDomain.some(item => item.kind === 'positive_example') &&
+   inDomain.some(item => item.kind === 'counterexample' || item.kind === 'defect_reproduction'),
+   `${domain} requires both positive_example and counterexample/defect_reproduction`
+  );
  }
 
  // Unique IDs and strict synthetic-only invariant.
@@ -156,10 +174,15 @@ test('baseline defect reproductions (DEF-V4-01, DEF-V4-02, DEF-V4-03, LIM-V4-01)
  const exemptionResult = evaluateReviewedScholarship(syntheticProgram(reg019), reg019.profileFacts);
  assert.equal(exemptionResult.summary, 'met', 'DEF-V4-02 baseline: user_declared satisfies documented_exemption');
 
- // DEF-V4-03: ielts_academic ignores testDate/testExpiry and returns met on an expired 2024-11-01 test (V4-REG-016).
+ // DEF-V4-03: ielts_academic ignores testDate/testExpiry and returns met on an expired 2024-11-01 test (V4-REG-016)
+ // and on an undated test (V4-REG-023).
  const reg016 = v4ById.get('V4-REG-016');
  const expiredIeltsResult = evaluateReviewedScholarship(syntheticProgram(reg016), reg016.profileFacts);
  assert.equal(expiredIeltsResult.summary, 'met', 'DEF-V4-03 baseline: expired IELTS 7.5 returns false met');
+
+ const reg023 = v4ById.get('V4-REG-023');
+ const undatedIeltsResult = evaluateReviewedScholarship(syntheticProgram(reg023), reg023.profileFacts);
+ assert.equal(undatedIeltsResult.summary, 'met', 'DEF-V4-03 baseline: undated IELTS 7.5 returns false met');
 
  // LIM-V4-01: toefl_ibt uniform eachSectionMin: 22 rejects a valid Writing-only >= 22 applicant (S: 21, W: 23, Total: 91).
  const toeflProgram = {
@@ -219,3 +242,137 @@ test('DEF-V4-04 proof: src/plan-record.js already preserves 2/2 unrelated tasks 
   }
  }
 });
+
+test('V4 reference evaluator satisfies all 30 fixtures in default fail-closed and policy-enabled modes', () => {
+ for (const item of v4Suite.cases) {
+  const exp = item.expected;
+
+  // 1. Default fail-closed evaluation (no optional policy overrides).
+  const defaultRes = evaluateV4Rule(item.ruleContract, item.profileFacts, {
+   evaluationNow: item.evaluationNow,
+   policyFlags: DEFAULT_POLICY_FLAGS
+  });
+  assert.equal(
+   defaultRes.status,
+   exp.v4DefaultStatus,
+   `${item.id} default status: expected ${exp.v4DefaultStatus}, got ${defaultRes.status} (${defaultRes.reason})`
+  );
+
+  // 2. Policy-enabled evaluation (with fixture's explicit policyFlagsRequiredForTarget).
+  const policyRes = evaluateV4Rule(item.ruleContract, item.profileFacts, {
+   evaluationNow: item.evaluationNow,
+   policyFlags: {...DEFAULT_POLICY_FLAGS, ...(item.policyFlagsRequiredForTarget ?? {})}
+  });
+  assert.equal(
+   policyRes.status,
+   exp.v4PolicyEnabledStatus,
+   `${item.id} policy-enabled status: expected ${exp.v4PolicyEnabledStatus}, got ${policyRes.status} (${policyRes.reason})`
+  );
+  assert.equal(
+   policyRes.reason,
+   exp.v4ReasonCode,
+   `${item.id} reason code: expected ${exp.v4ReasonCode}, got ${policyRes.reason}`
+  );
+
+  if (exp.conditionality !== undefined) {
+   assert.equal(policyRes.conditionality, exp.conditionality, `${item.id} conditionality`);
+  }
+  if (exp.followUpConditions !== undefined) {
+   assert.deepEqual(policyRes.followUpConditions, exp.followUpConditions, `${item.id} followUpConditions`);
+  }
+  if (exp.windowStatus !== undefined) {
+   assert.equal(policyRes.windowStatus, exp.windowStatus, `${item.id} windowStatus`);
+  }
+  if (exp.submissionComplete !== undefined) {
+   assert.equal(policyRes.submissionComplete, exp.submissionComplete, `${item.id} submissionComplete`);
+  }
+  if (exp.selectedTrackId !== undefined) {
+   assert.equal(policyRes.selectedTrackId, exp.selectedTrackId, `${item.id} selectedTrackId`);
+  }
+  if (exp.selectedRoundId !== undefined) {
+   assert.equal(policyRes.selectedRoundId, exp.selectedRoundId, `${item.id} selectedRoundId`);
+  }
+  if (exp.derivedBenefits !== undefined) {
+   assert.deepEqual(policyRes.derivedBenefits, exp.derivedBenefits, `${item.id} derivedBenefits`);
+  }
+  if (exp.pathwayKind !== undefined) {
+   assert.equal(policyRes.pathwayKind, exp.pathwayKind, `${item.id} pathwayKind`);
+  }
+  if (exp.directStatus !== undefined) {
+   assert.equal(policyRes.directStatus, exp.directStatus, `${item.id} directStatus`);
+  }
+  if (exp.preparatoryStatus !== undefined) {
+   assert.equal(policyRes.preparatoryStatus, exp.preparatoryStatus, `${item.id} preparatoryStatus`);
+  }
+  if (exp.mustSurfaceConflictCount !== undefined) {
+   const count = policyRes.conflictingSources?.length ?? policyRes.conflictingEvidenceCount ?? 0;
+   assert.equal(count, exp.mustSurfaceConflictCount, `${item.id} mustSurfaceConflictCount`);
+  }
+ }
+});
+
+test('V4 reference evaluator edge cases: provenance gate, per-section TOEFL, interval merging, and offline clock', () => {
+ // 1. Hardened provenance gate (fixes DEF-V4-01).
+ for (const blockedStatus of ['unreviewed', 'missing', 'pending', 'rejected', 'conflicting', 'disputed']) {
+  assert.equal(
+   usableProfileFactV4({degree: {value: 'bachelor', origin: 'document_extracted', verificationStatus: blockedStatus}}, 'degree'),
+   null,
+   `usableProfileFactV4 must reject verificationStatus=${blockedStatus}`
+  );
+ }
+ for (const blockedRead of ['illegible', 'partial']) {
+  assert.equal(
+   usableProfileFactV4({degree: {value: 'bachelor', origin: 'document_extracted', verificationStatus: 'verified', readability: blockedRead}}, 'degree'),
+   null,
+   `usableProfileFactV4 must reject readability=${blockedRead}`
+  );
+ }
+ assert.notEqual(
+  usableProfileFactV4({targetTrack: {value: 'msc-data-engineering', origin: 'user_declared', verificationStatus: 'not_verified', reviewStatus: 'confirmed_by_user'}}, 'targetTrack'),
+  null,
+  'usableProfileFactV4 allows user-confirmed not_verified self-declared facts when requireVerified is false'
+ );
+
+ // 2. LIM-V4-01 counterexample: sectionMins { writing: 22 } rejects W=21 even when Total >= 90.
+ const reg024 = v4ById.get('V4-REG-024');
+ const toeflFail = evaluateV4Rule(reg024.ruleContract, {
+  languageTest: {
+   value: {test: 'TOEFL iBT', overall: 91, sections: {reading: 24, listening: 23, speaking: 23, writing: 21}, testDate: '2026-06-04'},
+   origin: 'issuer_verified',
+   verificationStatus: 'verified'
+  }
+ });
+ assert.equal(toeflFail.status, 'not_met');
+ assert.equal(toeflFail.reason, 'test_thresholds_not_met');
+
+ // 3. work_experience overlapping-interval deduplication (must not double-count concurrent jobs).
+ const overlapRule = {
+  id: 'experience',
+  type: 'work_experience',
+  minimumMonths: 18,
+  employmentType: 'full_time',
+  fullTimeWeeklyHoursMin: 35,
+  postGraduationOnly: false,
+  requireVerifiedEmployerLetter: true,
+  sourceExcerpt: 'At least 18 months full-time professional experience.'
+ };
+ const overlapRes = evaluateV4Rule(overlapRule, {
+  workExperience: {
+   value: [
+    {role: 'Job A', startDate: '2025-01-01', endDate: '2025-12-31', fullTime: true, weeklyHours: 40, postGraduation: true, employerLetterVerified: true},
+    {role: 'Job B', startDate: '2025-03-01', endDate: '2026-02-28', fullTime: true, weeklyHours: 40, postGraduation: true, employerLetterVerified: true}
+   ],
+   origin: 'issuer_verified',
+   verificationStatus: 'verified'
+  }
+ });
+ assert.equal(overlapRes.status, 'not_met', 'concurrent 12-month jobs merge to 14 months, not 24');
+ assert.equal(overlapRes.reason, 'work_experience_not_met');
+
+ // 4. Pure offline clock guard: missing evaluationNow fails closed to unknown (zero implicit Date.now()).
+ const reg012 = v4ById.get('V4-REG-012');
+ const noClockRes = evaluateV4Rule(reg012.ruleContract, reg012.profileFacts, {});
+ assert.equal(noClockRes.status, 'unknown');
+ assert.equal(noClockRes.reason, 'missing_evaluation_clock');
+});
+

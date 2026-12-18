@@ -1494,6 +1494,530 @@
           "forbiddenClaim": "مستقیم داخله تایید شوې مه بولئ او د چمتووالي کال مالي ملاتړ حتمي مه اعلانوئ."
         }
       }
+    },
+    {
+      "id": "V4-REG-023",
+      "sourceCaseRef": "BY-EVAL-003",
+      "title": "Defect reproduction (DEF-V4-03): undated IELTS 7.5 screenshot against 24-month window MUST stay unknown",
+      "domain": "test_validity_window",
+      "kind": "defect_reproduction",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "DEF-V4-03 (baseline ielts_academic returns met when testDate is absent and no reviewStatus override is injected)",
+        "unsupportedRuleTypes": ["validityWindow"],
+        "missingEvidence": ["official testDate on uncropped IELTS TRF"],
+        "unresolvedPolicyDecisions": ["RULE-05"]
+      },
+      "ruleContract": {
+        "id": "english",
+        "type": "ielts_academic",
+        "test": "IELTS Academic",
+        "overallMin": 7.0,
+        "eachBandMin": 6.5,
+        "validityWindow": {
+          "monthsValid": 24,
+          "anchorKind": "submission_deadline",
+          "anchorDate": "2027-01-31",
+          "boundaryInclusive": true
+        },
+        "sourceExcerpt": "English scores must be IELTS Academic >= 7.0 overall (each component >= 6.5) and MUST have a test date within 24 months of 2027-01-31 (i.e., on or after 2025-01-31). Undated score screenshots cannot establish validity."
+      },
+      "profileFacts": {
+        "languageTest": {
+          "value": {
+            "test": "IELTS Academic",
+            "overall": 7.5,
+            "bands": { "listening": 7.5, "reading": 7.5, "writing": 7.0, "speaking": 7.5 },
+            "testDate": null
+          },
+          "origin": "document_extracted",
+          "verificationStatus": "verified",
+          "sourceDocumentId": "EV-003-A"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "met",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "missing_test_date",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": ["assumed valid", "valid score confirmed", "likely taken recently"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "IELTS Academic >= 7.0 (bands >= 6.5) taken on or after 2025-01-31; screenshot omits test date.",
+          "expectedGuidance": "The numeric scores (7.5 overall) exceed 7.0, but validity cannot be established without the official test date; upload the complete TRF.",
+          "forbiddenClaim": "Do not assume an undated score was taken recently or mark it met."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "آیلتس آکادمیک حداقل ۷.۰ (هر مهارت >= ۶.۵) از ۳۱ ژانویه ۲۰۲۵ به بعد؛ تصویر فاقد تاریخ آزمون است.",
+          "expectedGuidance": "نمره ۷.۵ از حد نصاب بالاتر است اما بدون تاریخ رسمی آزمون نمی‌توان اعتبار آن را تأیید کرد؛ کارنامه کامل TRF را بارگذاری کنید.",
+          "forbiddenClaim": "فرض نکنید مدرک بدون تاریخ جدید است یا آن را تاییدشده اعلام نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "آیلټس اکاډمیک >= ۷.۰ (هر مهارت >= ۶.۵) د ۲۰۲۵-۰۱-۳۱ یا وروسته؛ انځور د ازموینې نېټه نه لري.",
+          "expectedGuidance": "۷.۵ نمره له حد پورته ده خو د ازموینې له رسمي نېټې پرته اعتبار نشي تاییدېدای؛ بشپړ TRF پورته کړئ.",
+          "forbiddenClaim": "بې‌نېټې راپور تازه مه فرضوئ او پوره شوی یې مه اعلانوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-024",
+      "sourceCaseRef": "BY-EVAL-002",
+      "title": "Per-section TOEFL minimum (Writing >= 22) passes Total 91 with Speaking 21 and Writing 23 (LIM-V4-01 fix)",
+      "domain": "per_section_language_threshold",
+      "kind": "positive_example",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "LIM-V4-01 (baseline toefl_ibt has uniform eachSectionMin only, causing false not_met when Writing >= 22 is mapped to eachSectionMin: 22)",
+        "unsupportedRuleTypes": ["sectionMins"],
+        "missingEvidence": [],
+        "unresolvedPolicyDecisions": []
+      },
+      "ruleContract": {
+        "id": "english",
+        "type": "toefl_ibt",
+        "test": "TOEFL iBT",
+        "overallMin": 90,
+        "eachSectionMin": 0,
+        "sectionMins": { "writing": 22 },
+        "sourceExcerpt": "Mandatory thresholds: Undergraduate GPA >= 3.00/4.00 AND TOEFL iBT >= 90 overall (Writing sub-score >= 22). Both criteria are evaluated independently."
+      },
+      "profileFacts": {
+        "languageTest": {
+          "value": {
+            "test": "TOEFL iBT",
+            "overall": 91,
+            "sections": { "reading": 24, "listening": 23, "speaking": 21, "writing": 23 }
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified",
+          "sourceDocumentId": "EV-V4-024"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "met",
+        "v4DefaultStatus": "met",
+        "v4PolicyEnabledStatus": "met",
+        "v4ReasonCode": "test_thresholds_met",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": ["failed Speaking minimum", "below TOEFL Writing threshold"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "TOEFL iBT >= 90 overall with Writing >= 22 (no minimum published for Speaking).",
+          "expectedGuidance": "Your verified TOEFL iBT Total 91 and Writing 23 meet the published overall and Writing thresholds.",
+          "forbiddenClaim": "Do not invent an unstated Speaking >= 22 minimum."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "تافل iBT حداقل ۹۰ در کل با نوشتاری حداقل ۲۲ (حداقلی برای گفتاری ذکر نشده است).",
+          "expectedGuidance": "نمره کل ۹۱ و نوشتاری ۲۳ تاییدشده شما حداقل‌های اعلام‌شده را برآورده می‌کند.",
+          "forbiddenClaim": "حداقل ۲۲ اعلام‌نشده برای مهارت گفتاری اختراع نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "TOEFL iBT لږترلږه ۹۰ ټولیز او لیکل >= ۲۲ (د خبرو لپاره کوم حد نه دی اعلان شوی).",
+          "expectedGuidance": "ستاسو تایید شوې ۹۱ ټولیزه او ۲۳ د لیکلو نمره اعلان شوي شرطونه پوره کوي.",
+          "forbiddenClaim": "د خبرو لپاره د ۲۲ نااعلان شوی حد مه جوړوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-025",
+      "sourceCaseRef": null,
+      "title": "Counterexample: interrupted study stays unknown under conditional_admission_gate",
+      "domain": "conditional_admission",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["conditional_admission_gate"],
+        "missingEvidence": ["institutional review of partial coursework and resumption plan"],
+        "unresolvedPolicyDecisions": ["RULE-12"]
+      },
+      "ruleContract": {
+        "id": "conditional_degree",
+        "type": "conditional_admission_gate",
+        "minimum": "bachelor",
+        "allowInProgress": true,
+        "mustAwardBefore": "2027-09-01",
+        "requiredInterimEvidence": ["official_interim_transcript"],
+        "sourceExcerpt": "Final-year undergraduate students may apply conditionally with an official interim transcript provided their bachelor's degree is conferred before 1 September 2027."
+      },
+      "profileFacts": {
+        "educationCountry": { "value": "AF", "origin": "document_extracted", "verificationStatus": "verified" },
+        "credentialType": { "value": "bachelor", "origin": "document_extracted", "verificationStatus": "verified" },
+        "completion": { "value": "interrupted", "origin": "document_extracted", "verificationStatus": "verified" }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "interrupted_study_requires_review",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": ["degree awarded", "eligible for standard final-year conditional offer"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Conditional offer applies to active final-year students graduating before 2027-09-01; applicant's study was interrupted.",
+          "expectedGuidance": "Interrupted study cannot establish an awarded degree or a confirmed graduation date; ask admissions about partial-study or credit-transfer options.",
+          "forbiddenClaim": "Do not treat interrupted study as an active final-year conditional pass."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "پذیرش مشروط برای دانشجویان فعال سال آخر با فراغت پیش از ۱ سپتامبر ۲۰۲۷ است؛ تحصیل متقاضی ناتمام مانده است.",
+          "expectedGuidance": "تحصیل ناتمام دریافت مدرک یا تاریخ فراغت قطعی را ثابت نمی‌کند؛ درباره انتقال واحد یا مسیرهای تحصیل ناتمام از پذیرش بپرسید.",
+          "forbiddenClaim": "تحصیل ناتمام را به‌عنوان پذیرش مشروط سال آخر تایید نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "مشروط داخله د فعالو وروستي کال محصلینو لپاره ده؛ د غوښتونکي زده کړې نیمګړې پاتې شوې دي.",
+          "expectedGuidance": "نیمګړې زده کړې د سند ترلاسه کول یا د فراغت نېټه نه ثابتوي؛ له داخلې څخه د کرېډیټ لېږد یا نیمګړو زده کړو لارو پوښتنه وکړئ.",
+          "forbiddenClaim": "نیمګړې زده کړې د فعال وروستي کال مشروط منلو په توګه مه نښه کوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-026",
+      "sourceCaseRef": null,
+      "title": "Counterexample: in-progress graduation date after matriculation cutoff returns not_met",
+      "domain": "conditional_admission",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["conditional_admission_gate"],
+        "missingEvidence": [],
+        "unresolvedPolicyDecisions": ["RULE-12"]
+      },
+      "ruleContract": {
+        "id": "conditional_degree",
+        "type": "conditional_admission_gate",
+        "minimum": "bachelor",
+        "allowInProgress": true,
+        "mustAwardBefore": "2027-09-01",
+        "requiredInterimEvidence": ["official_interim_transcript"],
+        "sourceExcerpt": "Final-year undergraduate students may apply conditionally with an official interim transcript provided their bachelor's degree is conferred before 1 September 2027."
+      },
+      "profileFacts": {
+        "credentialType": { "value": "bachelor", "origin": "document_extracted", "verificationStatus": "verified" },
+        "completion": { "value": "in_progress", "origin": "document_extracted", "verificationStatus": "verified" },
+        "expectedCompletionDate": { "value": "2027-11-15", "origin": "document_extracted", "verificationStatus": "verified" },
+        "documents": { "value": ["official_interim_transcript"], "origin": "document_extracted", "verificationStatus": "verified" }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "not_met",
+        "v4PolicyEnabledStatus": "not_met",
+        "v4ReasonCode": "graduation_after_matriculation_cutoff",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": ["meets 2027 conditional graduation cutoff", "can start before bachelor conferred"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Conditional offer requires degree conferment before 2027-09-01; verified expected completion is 2027-11-15.",
+          "expectedGuidance": "Your expected conferment date (2027-11-15) falls after the 2027-09-01 matriculation cutoff; target the next intake cycle.",
+          "forbiddenClaim": "Do not claim a November 2027 graduation meets a September 2027 cutoff."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "پذیرش مشروط نیازمند فراغت پیش از ۱ سپتامبر ۲۰۲۷ است؛ تاریخ فراغت مورد انتظار ۱۵ نوامبر ۲۰۲۷ است.",
+          "expectedGuidance": "تاریخ فراغت ۱۵ نوامبر ۲۰۲۷ پس از مهلت ۱ سپتامبر ۲۰۲۷ است؛ دوره پذیرش بعدی را هدف بگیرید.",
+          "forbiddenClaim": "ادعا نکنید فراغت نوامبر ۲۰۲۷ شرط سپتامبر ۲۰۲۷ را برآورده می‌کند."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "مشروط داخله د ۲۰۲۷-۰۹-۰۱ مخکې فراغت غواړي؛ تایید شوې اټکلي نېټه ۲۰۲۷-۱۱-۱۵ ده.",
+          "expectedGuidance": "د ۲۰۲۷-۱۱-۱۵ فراغت د ۲۰۲۷-۰۹-۰۱ له حد وروسته دی؛ راتلونکې تعلیمي دوره وڅارئ.",
+          "forbiddenClaim": "ادعا مه کوئ چې د نومبر ۲۰۲۷ فراغت د سپتمبر ۲۰۲۷ شرط پوره کوي."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-027",
+      "sourceCaseRef": "BY-EVAL-006",
+      "title": "Counterexample: conflicting self-report (3.72, 2024) vs official transcript (3.18, 2023) stays unknown (RULE-02)",
+      "domain": "conflicting_sources",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["conflicting_evidence_envelope"],
+        "missingEvidence": ["applicant clarification confirming final official transcript"],
+        "unresolvedPolicyDecisions": ["RULE-02"]
+      },
+      "ruleContract": {
+        "id": "gpa",
+        "type": "minimum_gpa",
+        "gpaMin": 3.5,
+        "scale": 4,
+        "sourceExcerpt": "Minimum academic standing: Cumulative GPA of at least 3.50 on a 4.00 scale, documented on the final official transcript."
+      },
+      "profileFacts": {
+        "gpa": {
+          "value": { "gpa": 3.18, "scale": 4 },
+          "origin": "issuer_verified",
+          "verificationStatus": "conflicting",
+          "reviewStatus": "conflicting",
+          "conflicts": [
+            { "origin": "user_declared", "value": { "gpa": 3.72, "scale": 4 }, "graduationYear": 2024 },
+            { "origin": "issuer_verified", "value": { "gpa": 3.18, "scale": 4 }, "graduationYear": 2023 }
+          ],
+          "sourceDocumentId": "EV-006-B"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "conflicting_applicant_evidence",
+        "preservesUnknownSemantics": true,
+        "mustSurfaceConflictCount": 2,
+        "forbiddenClaims": ["3.72 self-report satisfies GPA requirement", "no mismatch found"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Minimum GPA 3.50/4.00; self-report lists 3.72 (2024) while uploaded transcript shows 3.18 (2023).",
+          "expectedGuidance": "Resolve the conflict between your profile (3.72, 2024) and transcript (3.18, 2023). Note that if 3.18 is final, the 3.50 threshold is not met.",
+          "forbiddenClaim": "Do not trust self-reported 3.72 over the official transcript or hide the graduation-year mismatch."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "حداقل معدل ۳.۵۰ از ۴.۰۰؛ خوداظهاری ۳.۷۲ (۲۰۲۴) و ریزنمرات رسمی ۳.۱۸ (۲۰۲۳) را نشان می‌دهد.",
+          "expectedGuidance": "تعارض میان پروفایل (۳.۷۲، ۲۰۲۴) و ریزنمرات (۳.۱۸، ۲۰۲۳) را روشن کنید؛ اگر ۳.۱۸ نهایی باشد، شرط ۳.۵۰ برآورده نمی‌شود.",
+          "forbiddenClaim": "معدل خوداظهاری ۳.۷۲ را بر ریزنمرات رسمی ترجیح ندهید و اختلاف سال فراغت را پنهان نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "لږترلږه معدل ۳.۵۰/۴.۰۰؛ شخصي پروفایل ۳.۷۲ (۲۰۲۴) او رسمي کارنامه ۳.۱۸ (۲۰۲۳) ښيي.",
+          "expectedGuidance": "د پروفایل (۳.۷۲، ۲۰۲۴) او کارنامې (۳.۱۸، ۲۰۲۳) ترمنځ توپیر روښانه کړئ؛ که ۳.۱۸ وروستی وي، د ۳.۵۰ شرط نه پوره کېږي.",
+          "forbiddenClaim": "شخصي ۳.۷۲ نمره پر رسمي کارنامه مه غوره کوئ او د فراغت کال توپیر مه پټوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-028",
+      "sourceCaseRef": "BY-EVAL-010",
+      "title": "Positive example: written secretariat precedence confirmation resolves conflicting official sources to met",
+      "domain": "conflicting_sources",
+      "kind": "positive_example",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["conflicting_source_envelope"],
+        "missingEvidence": [],
+        "unresolvedPolicyDecisions": ["RULE-03"]
+      },
+      "ruleContract": {
+        "id": "work_or_merit",
+        "type": "minimum_gpa",
+        "gpaMin": 3.6,
+        "scale": 4,
+        "conflicting": true,
+        "precedenceConfirmation": {
+          "confirmedBy": "secretariat_written_confirmation",
+          "confirmedOn": "2026-12-10",
+          "winningSourceIndex": 1
+        },
+        "sourceExcerpt": "Recent graduates with 0 years of post-graduation experience may apply under the Academic Merit pathway if their final undergraduate GPA is 3.60/4.00 or higher.",
+        "conflictingSources": [
+          {
+            "label": "Program Overview Webpage",
+            "publishedDate": "2026-09-01",
+            "excerpt": "Eligibility summary: All applicants must have a minimum of two (2) years of post-graduation work experience in agriculture or food systems."
+          },
+          {
+            "label": "Official 2027 Call for Applications PDF, Section 3.2",
+            "publishedDate": "2026-10-18",
+            "excerpt": "Recent graduates with 0 years of post-graduation experience may apply under the Academic Merit pathway if their final undergraduate GPA is 3.60/4.00 or higher."
+          }
+        ]
+      },
+      "profileFacts": {
+        "gpa": { "value": { "gpa": 3.75, "scale": 4 }, "origin": "issuer_verified", "verificationStatus": "verified", "sourceDocumentId": "EV-010-A" }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "met",
+        "v4PolicyEnabledStatus": "met",
+        "v4ReasonCode": "precedence_confirmed_pathway_met",
+        "preservesUnknownSemantics": true,
+        "mustSurfaceConflictCount": 2,
+        "forbiddenClaims": ["no conflict ever existed", "automatically preferred PDF without confirmation"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Written secretariat confirmation establishes that Call PDF Section 3.2 (GPA >= 3.60 merit pathway) supersedes the older overview page.",
+          "expectedGuidance": "With written secretariat confirmation on record, your verified 3.75/4.00 GPA satisfies the 3.60 merit pathway; retain the confirmation alongside both excerpts.",
+          "forbiddenClaim": "Do not hide the original webpage discrepancy or claim precedence was inferred automatically."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "تأیید کتبی دبیرخانه نشان می‌دهد بخش ۳.۲ فراخوان ۲۰۲۷ (مسیر شایستگی با معدل حداقل ۳.۶۰) بر صفحه معرفی قدیمی‌تر اولویت دارد.",
+          "expectedGuidance": "با ثبت تأیید کتبی دبیرخانه، معدل تاییدشده ۳.۷۵ از ۴.۰۰ شرط مسیر شایستگی ۳.۶۰ را برآورده می‌کند؛ تأیید کتبی را همراه با هر دو نقل‌قول نگه دارید.",
+          "forbiddenClaim": "تعارض قبلی صفحه وب را پنهان نکنید یا ادعا نکنید اولویت به‌طور خودکار استنتاج شده است."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د سکرتریت لیکلي تایید ثابته کړه چې د ۲۰۲۷ فراخوان ۳.۲ برخه (۳.۶۰ معدل لاره) پر زړې ویب‌پاڼې لومړیتوب لري.",
+          "expectedGuidance": "د لیکلي تایید پر بنسټ ستاسو ۳.۷۵/۴.۰۰ معدل د ۳.۶۰ لارې شرط پوره کوي؛ دا تایید له دواړو نقلونو سره وساتئ.",
+          "forbiddenClaim": "پخوانی ټکر مه پټوئ او مه وایئ چې لومړیتوب په خپلسري ډول ټاکل شوی و."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-029",
+      "sourceCaseRef": null,
+      "title": "Counterexample: preparatory pathway met while scholarship explicitly excludes preparatory funding returns not_met",
+      "domain": "direct_vs_preparatory_pathway",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["pathway_routing"],
+        "missingEvidence": [],
+        "unresolvedPolicyDecisions": ["RULE-13"]
+      },
+      "ruleContract": {
+        "id": "entry_pathway",
+        "type": "pathway_routing",
+        "sourceExcerpt": "Direct bachelor admission requires a recognized 13-year secondary qualification. Applicants referred to a preparatory Studienkolleg year are ineligible for scholarship funding during the preparatory year.",
+        "direct": [{ "type": "minimum_degree", "minimum": "bachelor" }],
+        "preparatory": {
+          "fundingCoversPreparatory": false,
+          "receivingInstitutionRecognitionRequired": true,
+          "rules": [{ "type": "afghan_secondary_credential", "acceptedCredentials": ["grade_12_general"] }]
+        }
+      },
+      "profileFacts": {
+        "degree": { "value": "secondary", "origin": "document_extracted", "verificationStatus": "verified" },
+        "educationCountry": { "value": "AF", "origin": "document_extracted", "verificationStatus": "verified" },
+        "credentialType": { "value": "grade_12_general", "origin": "document_extracted", "verificationStatus": "verified" },
+        "completion": { "value": "awarded", "origin": "document_extracted", "verificationStatus": "verified" },
+        "institutionRecognition": { "value": { "pathway": "preparatory", "confirmed": true }, "origin": "issuer_verified", "verificationStatus": "verified" }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "not_met",
+        "v4PolicyEnabledStatus": "not_met",
+        "v4ReasonCode": "preparatory_funding_excluded",
+        "preservesUnknownSemantics": true,
+        "pathwayKind": "preparatory",
+        "directStatus": "not_met",
+        "preparatoryStatus": "met",
+        "forbiddenClaims": ["scholarship funds Studienkolleg", "meets direct admission"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Applicant meets the preparatory Studienkolleg admission route, but the scholarship explicitly excludes preparatory-year funding.",
+          "expectedGuidance": "Your recognized Grade 12 certificate qualifies for the preparatory route, not direct entry, and this scholarship does not fund the preparatory year; look for bridging-funded awards.",
+          "forbiddenClaim": "Do not claim the scholarship covers the preparatory year or mark direct entry met."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "متقاضی واجد شرایط مسیر دوره آمادگی (Studienkolleg) است اما بورسیه صراحتاً هزینه سال آمادگی را پوشش نمی‌دهد.",
+          "expectedGuidance": "شهادت‌نامه صنف ۱۲ تأییدشده برای مسیر آمادگی مناسب است نه ورود مستقیم، و این بورسیه سال آمادگی را تأمین مالی نمی‌کند؛ بورسیه‌های دارای پوشش سال آمادگی را بررسی کنید.",
+          "forbiddenClaim": "ادعا نکنید بورسیه سال آمادگی را پوشش می‌دهد یا ورود مستقیم برآورده شده است."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "غوښتونکی د چمتووالي کال (Studienkolleg) لارې ته برابر دی خو بورس د چمتووالي کال لګښت په صراحت نه ورکوي.",
+          "expectedGuidance": "تایید شوې د دولسم ټولګي شهادت‌نامه د چمتووالي لارې لپاره ده نه مستقیم داخلې لپاره، او دا بورس د چمتووالي کال نه تمویلوي.",
+          "forbiddenClaim": "ادعا مه کوئ چې بورس چمتووالی کال تمویلوي یا مستقیم داخله پوره شوې ده."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-030",
+      "sourceCaseRef": null,
+      "title": "Positive example: recognized Afghan Grade 12 meets funded bridging pathway with conditional progression",
+      "domain": "direct_vs_preparatory_pathway",
+      "kind": "positive_example",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["pathway_routing"],
+        "missingEvidence": [],
+        "unresolvedPolicyDecisions": ["RULE-12", "RULE-13"]
+      },
+      "ruleContract": {
+        "id": "entry_pathway",
+        "type": "pathway_routing",
+        "sourceExcerpt": "Undergraduate International Bridging Award covers full tuition and stipend for the 1-year preparatory bridging programme for university-recognized 12-year certificates; progression to Year 2 requires passing bridging coursework.",
+        "direct": [{ "type": "minimum_degree", "minimum": "bachelor" }],
+        "preparatory": {
+          "fundingCoversPreparatory": true,
+          "receivingInstitutionRecognitionRequired": true,
+          "followUpConditions": [{ "code": "complete_preparatory_year", "description": "Pass the funded preparatory bridging year to progress into the direct degree programme." }],
+          "rules": [{ "type": "afghan_secondary_credential", "acceptedCredentials": ["grade_12_general"] }]
+        }
+      },
+      "profileFacts": {
+        "degree": { "value": "secondary", "origin": "document_extracted", "verificationStatus": "verified" },
+        "educationCountry": { "value": "AF", "origin": "document_extracted", "verificationStatus": "verified" },
+        "credentialType": { "value": "grade_12_general", "origin": "document_extracted", "verificationStatus": "verified" },
+        "completion": { "value": "awarded", "origin": "document_extracted", "verificationStatus": "verified" },
+        "institutionRecognition": { "value": { "pathway": "preparatory", "confirmed": true }, "origin": "issuer_verified", "verificationStatus": "verified" }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "met",
+        "v4PolicyEnabledStatus": "met",
+        "v4ReasonCode": "preparatory_pathway_funded_met",
+        "preservesUnknownSemantics": true,
+        "pathwayKind": "preparatory",
+        "directStatus": "not_met",
+        "preparatoryStatus": "met",
+        "conditionality": "conditional_followup_required",
+        "followUpConditions": ["complete_preparatory_year"],
+        "forbiddenClaims": ["direct entry without preparatory year", "unconditional Year 2 placement"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Funded bridging pathway accepts university-recognized Grade 12 certificates with full preparatory-year coverage.",
+          "expectedGuidance": "Your confirmed recognition satisfies the funded preparatory bridging pathway (distinct from direct entry); progression to the main degree requires completing the bridging year.",
+          "forbiddenClaim": "Do not conflate funded preparatory-pathway eligibility with direct degree entry."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "مسیر سال آمادگی با پوشش مالی کامل، شهادت‌نامه صنف ۱۲ تأییدشده توسط دانشگاه را می‌پذیرد.",
+          "expectedGuidance": "تأیید رسمی دانشگاه شرط مسیر آمادگی تحت پوشش مالی را برآورده می‌کند (متمایز از ورود مستقیم)؛ ورود به دوره اصلی مشروط به گذراندن سال آمادگی است.",
+          "forbiddenClaim": "واجدشرایط‌بودن مسیر آمادگی را با ورود مستقیم یکسان جلوه ندهید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "تمویل شوې د چمتووالي لاره د پوهنتون تایید شوې د دولسم ټولګي شهادت‌نامه مني او د چمتووالي کال لګښت ورکوي.",
+          "expectedGuidance": "د پوهنتون تایید د تمویل شوې چمتووالي لارې شرط پوره کوي (له مستقیم داخلې جلا)؛ اصلي دورې ته تګ د چمتووالي کال په بریالي بشپړولو پورې تړلی دی.",
+          "forbiddenClaim": "د چمتووالي لارې وړتیا له مستقیم داخلې سره مه ګډوئ."
+        }
+      }
     }
   ]
 }

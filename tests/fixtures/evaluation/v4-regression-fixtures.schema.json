@@ -53,6 +53,7 @@
         "applicant_specific_rounds",
         "document_authentication",
         "test_validity_window",
+        "per_section_language_threshold",
         "conditional_admission",
         "exemptions",
         "conflicting_sources",
