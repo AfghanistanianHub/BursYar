@@ -12,7 +12,6 @@
 }
 .site .account-dialog a.bx-auth-main-site.primary-link {background:transparent;color:#1e3a5f;border-color:currentColor}
 #tools .bx-section-head>.bx-lead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#tools .bx-workbench>details.resources[open] #research-title,
 #pathfinder #next-steps:has(.empty-note)>h2 {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #pathfinder #next-steps:has(.empty-note), #pathfinder #next-actions .empty-note {background:transparent;border:0;padding:0;box-shadow:none}
 #tools .workspace #profile-mount>section, #tools .workspace #documents-mount>section {border:0;padding-inline:0;box-shadow:none;background:transparent}
