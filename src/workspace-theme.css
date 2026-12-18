@@ -29,7 +29,7 @@
 [dir=rtl] #workspace-overview>h2{letter-spacing:0}
 .workspace-intro{color:var(--muted);margin-block:8px 24px}
 .workspace-overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.workspace-start-card{position:relative;overflow:hidden;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.workspace-start-card{position:relative;overflow:hidden;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md)}
 .workspace-card-number{display:block;color:var(--brand);font-size:.75rem;font-weight:700;margin-bottom:12px}
 .workspace-start-card h3{font-size:1.15rem;margin:0 0 8px}
 .workspace-start-card p{color:var(--muted);font-size:.875rem;max-width:48ch;min-height:3em}
@@ -139,7 +139,7 @@
 .chain{list-style:none;margin:0;padding:0}
 .chain li{display:flex;gap:14px;align-items:flex-start;padding:14px 2px}
 .chain li+li{border-top:1px solid var(--line-soft)}
-.chain-icon{width:42px;height:42px;flex:none;border-radius:12px;background:var(--brand-ghost) no-repeat center;background-size:25px}
+.chain-icon{width:42px;height:42px;flex:none;border-radius:var(--r-md);background:var(--brand-ghost) no-repeat center;background-size:25px}
 .chain-icon[data-icon=quote]{background-image:var(--glyph-quote)}
 .chain-icon[data-icon=shield]{background-image:var(--glyph-shield)}
 .chain-icon[data-icon=chart]{background-image:var(--glyph-chart)}
@@ -161,7 +161,7 @@
 @media(min-width:1024px){.how-it-works ol{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:1024px){.how-it-works ol::before{content:"";position:absolute;top:35px;inset-inline:56px;height:2px;background:var(--line);z-index:0}}
 .how-it-works li{position:relative;z-index:1}
-.how-it-works li a{display:block;height:100%;background:var(--surface);border-radius:12px;padding:18px 16px 16px;text-decoration:none;color:inherit}
+.how-it-works li a{display:block;height:100%;background:var(--surface);border-radius:var(--r-md);padding:18px 16px 16px;text-decoration:none;color:inherit}
 .how-it-works li a:hover{border-color:var(--brand)}
 .step-num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);margin-bottom:12px}
 .how-it-works strong{display:block;font-size:.93rem;margin-bottom:6px}
@@ -176,7 +176,7 @@
 .journey-nav li a{padding-inline-end:44px}
 /* ---- Section header icons ---- */
 .assistant>h2,#eligibility-demo h2,#next-steps h2{display:flex;align-items:center;gap:10px}
-.assistant>h2::before,#eligibility-demo h2::before,#next-steps h2::before{content:"";width:30px;height:30px;flex:none;border-radius:9px;background:var(--brand-ghost) no-repeat center;background-size:19px}
+.assistant>h2::before,#eligibility-demo h2::before,#next-steps h2::before{content:"";width:30px;height:30px;flex:none;border-radius:var(--r-sm);background:var(--brand-ghost) no-repeat center;background-size:19px}
 .assistant>h2::before{background-image:var(--glyph-quote)}
 #eligibility-demo h2::before{background-image:var(--glyph-chart)}
 #next-steps h2::before{background-image:var(--glyph-route)}
@@ -195,7 +195,7 @@
 #eligibility-details li[data-status=not_met]>p:first-child{color:var(--bad)}
 #eligibility-details li[data-status=unknown]>p:first-child{color:var(--warn)}
 /* ---- Source surface: a designed input stage ---- */
-#source-entry{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px}
+#source-entry{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:var(--r-md);padding:16px 18px}
 #source-url{background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='18'%20height='18'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23718198'%20stroke-width='1.7'%3E%3Ccircle%20cx='12'%20cy='12'%20r='9'/%3E%3Cpath%20d='M3%2012h18M12%203c5%205%205%2013%200%2018-5-5-5-13%200-18'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center;padding-inline-start:40px}
 [dir=rtl] #source-url{background-position:right 12px center}
 /* ---- PathFinder: numbered graphical journey ---- */

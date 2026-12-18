@@ -832,7 +832,7 @@ html:is([lang=fa],[lang=ps]) .site :is(.assistant h2,.aw-head h2,#workspace-over
 /* Research results: a readable, source-first list rather than dense tiles.
    Shared across the public explorer and signed-in workspace. */
 #research-explorer {min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
-#research-explorer .research-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px}
+#research-explorer .research-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-md)}
 #research-explorer .research-filters label {min-inline-size:0}
 #research-explorer .research-filters label:first-child {grid-column:1/-1}
 #research-explorer .research-toggles {display:flex;flex-wrap:wrap;gap:12px 20px;margin-block:16px}
@@ -886,7 +886,7 @@ html:is([lang=fa],[lang=ps]) .site :is(.assistant h2,.aw-head h2,#workspace-over
 .site .pathfinder-timeline li:last-child {border-block-end:0}
 .site .pathfinder-index {background:#fff;color:var(--navy);border-color:var(--line-strong)}
 .site .pf-outcomes {gap:12px;min-inline-size:0}
-.site .pf-outcome {min-inline-size:0;border:1px solid var(--line);border-radius:12px;background:#fff;padding:20px 20px 20px 44px;padding-inline:44px 20px;overflow-wrap:anywhere}
+.site .pf-outcome {min-inline-size:0;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;padding:20px 20px 20px 44px;padding-inline:44px 20px;overflow-wrap:anywhere}
 .site .pf-outcome:last-child {border-block-end:1px solid var(--line)}
 .site .pf-outcome[data-status=met] {background:#F1F7F3}
 .site .pf-outcome[data-status=not_met] {background:#FCF4F2}
@@ -965,7 +965,7 @@ html:is([lang=fa],[lang=ps]) .site :is(.assistant h2,.aw-head h2,#workspace-over
  .site .v0-analysis-statuses>div>span[data-status=unknown] { background:var(--warn-bg); color:var(--warn); }
  #research-explorer .research-filters { border-radius:var(--r-md); }
  #research-explorer .research-filters label { font-size:var(--text-caption); letter-spacing:0; text-transform:none; }
- #research-explorer .research-notice { background:var(--navy-mist); border-radius:var(--r-md); }
+ #research-explorer .research-notice { background:var(--navy-mist); border-radius:var(--r-md); border-inline-start-color:var(--accent); }
  .site #profile-form { max-inline-size:none; }
  .site #profile-form>.profile-field { min-inline-size:0; }
  .site #profile-form>.profile-field textarea { min-block-size:100px; }

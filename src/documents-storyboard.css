@@ -37,7 +37,7 @@
 #documents input[type=file]:disabled{opacity:.55}
 /* ---- Evidence plates: claims, source, preview, library ---- */
 #documents :where(.document-claim,.document-extraction-preview,.document-public-check){background:var(--sb-card);border:1px solid var(--sb-rule);border-radius:var(--sb-radius);box-shadow:7px 7px 0 -5px var(--sb-rule)}
-.document-claim{border-inline-start:4px solid var(--sb-navy)}
+.document-claim{border-inline-start:3px solid var(--sb-navy)}
 .document-claim legend{color:var(--sb-navy-deep)}
 .document-provenance{font-size:var(--text-micro);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sb-muted)}
 .document-claim blockquote{margin:8px 0;border-inline-start:3px solid var(--sb-dot);padding:6px 12px;background:var(--sb-paper);font-size:13px;line-height:1.7}
@@ -82,10 +82,10 @@
 
 /* Document-first workspace palette, shared by public and signed-in views. */
 #documents {background-color:var(--surface);background-image:none;min-inline-size:0}
-#documents .document-stage-list {background:var(--paper-2);border-color:var(--line);border-radius:12px;min-inline-size:0}
+#documents .document-stage-list {background:var(--paper-2);border-color:var(--line);border-radius:var(--r-md);min-inline-size:0}
 #documents .document-stage-list li {min-inline-size:0;overflow-wrap:anywhere}
 #documents .document-stage-list li[aria-current=step] {color:var(--ink);box-shadow:inset 0 -3px var(--navy)}
-#documents>form {background:#fff;border-color:var(--line-strong);border-radius:12px;min-inline-size:0}
+#documents>form {background:#fff;border-color:var(--line-strong);border-radius:var(--r-md);min-inline-size:0}
 #documents>form.drop-active {background:var(--v0-soft)}
 #documents :is(.document-claim,.document-extraction-preview,.document-public-check,.document-source) {
  background:#fff;border-color:var(--line);border-radius:10px;box-shadow:none;min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere;
