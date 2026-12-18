@@ -1,0 +1,83 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {emailProblem, passwordProblem, emailAuthProblem, displayNameFrom, actionCodeSettings, accountSummary, PASSWORD_MIN} from '../src/auth-email.js';
+import {authCopy} from '../src/auth-copy.js';
+import {readFileSync} from 'node:fs';
+
+test('email checks catch only undeliverable input and never echo it', () => {
+ assert.equal(emailProblem(''), 'emailRequired');
+ assert.equal(emailProblem('   '), 'emailRequired');
+ for (const bad of ['name', 'name@', '@example.com', 'name@example', 'na me@example.com', 'a@b@example.com']) assert.equal(emailProblem(bad), 'emailInvalid', bad);
+ for (const good of ['student@example.test', ' student@example.test ', 'نام@example.test', 'a.b+c@sub.example.org']) assert.equal(emailProblem(good), null, good);
+});
+
+test('password rules apply only when creating, counted in characters not bytes', () => {
+ assert.equal(passwordProblem('', {creating: false}), 'passwordRequired');
+ assert.equal(passwordProblem('x', {creating: false}), null, 'sign-in never second-guesses an existing password');
+ assert.equal(passwordProblem('a'.repeat(PASSWORD_MIN - 1), {creating: true}), 'passwordShort');
+ assert.equal(passwordProblem('۱۲۳۴۵۶۷۸', {creating: true}), null, 'eight Persian digits are eight characters');
+ assert.equal(passwordProblem('a'.repeat(129), {creating: true}), 'passwordLong');
+});
+
+test('Firebase outcomes map to copy keys; unknown address and wrong password are indistinguishable', () => {
+ const map = code => emailAuthProblem(Object.assign(Error('raw provider text'), {code}));
+ assert.equal(map('auth/invalid-credential'), 'wrongCredentials');
+ assert.equal(map('auth/user-not-found'), 'wrongCredentials');
+ assert.equal(map('auth/wrong-password'), 'wrongCredentials');
+ assert.equal(map('auth/email-already-in-use'), 'emailInUse');
+ assert.equal(map('auth/weak-password'), 'weakPassword');
+ assert.equal(map('auth/password-does-not-meet-requirements'), 'weakPassword');
+ assert.equal(map('auth/too-many-requests'), 'tooMany');
+ assert.equal(map('auth/network-request-failed'), 'network');
+ assert.equal(map('auth/operation-not-allowed'), 'emailProviderOff');
+ assert.equal(map('auth/credential-already-in-use'), 'credentialInUse');
+ assert.equal(map('auth/popup-closed-by-user'), 'cancelled');
+ assert.equal(map('auth/something-new'), 'retry');
+ assert.equal(emailAuthProblem(Error('Firebase sign-in is not configured')), 'configuration');
+});
+
+test('every mapped key has copy in all three languages with the same keys', () => {
+ const keys = Object.keys(authCopy.en).sort();
+ for (const language of ['fa', 'ps']) assert.deepEqual(Object.keys(authCopy[language]).sort(), keys, language);
+ const codes = ['auth/invalid-credential', 'auth/email-already-in-use', 'auth/weak-password', 'auth/too-many-requests', 'auth/network-request-failed', 'auth/user-disabled', 'auth/operation-not-allowed', 'auth/credential-already-in-use', 'auth/provider-already-linked', 'auth/requires-recent-login', 'auth/expired-action-code', 'auth/popup-closed-by-user', 'auth/invalid-email', 'auth/missing-password', 'x'];
+ for (const language of ['en', 'fa', 'ps']) {
+  for (const code of codes) {
+   const value = authCopy[language][emailAuthProblem({code})];
+   assert.equal(typeof value, 'string', `${language} ${code}`);
+   assert.doesNotMatch(value, /auth\/|Firebase/, `${language} ${code} leaks provider text`);
+  }
+  for (const [key, value] of Object.entries(authCopy[language])) {
+   if (typeof value === 'function') assert.match(value('student@example.test'), /student@example\.test/, `${language}.${key}`);
+   else assert.ok(value.trim().length > 0, `${language}.${key}`);
+  }
+ }
+ for (const key of ['emailRequired', 'emailInvalid', 'passwordRequired', 'passwordShort', 'passwordLong']) assert.ok(authCopy.en[key]);
+});
+
+test('optional names are trimmed and joined; empty names stay empty', () => {
+ assert.equal(displayNameFrom('  Mariam ', ' Ahmadi'), 'Mariam Ahmadi');
+ assert.equal(displayNameFrom('', ''), '');
+ assert.equal(displayNameFrom('مریم', ''), 'مریم');
+ assert.equal(displayNameFrom('x'.repeat(200), '').length, 120);
+});
+
+test('verification and reset emails return only to a registered address', () => {
+ assert.deepEqual(actionCodeSettings({origin: 'https://bursyar.vercel.app', authorized: true}), {url: 'https://bursyar.vercel.app/#dashboard/account'});
+ assert.equal(actionCodeSettings({origin: 'https://bursyar-git-x.vercel.app', authorized: false}), undefined);
+ assert.equal(actionCodeSettings({origin: 'javascript:alert(1)', authorized: true}), undefined);
+ assert.equal(actionCodeSettings({origin: '', authorized: true}), undefined);
+});
+
+test('account summary reports linked providers and verification without trusting shape', () => {
+ assert.equal(accountSummary(null), null);
+ const summary = accountSummary({uid: 'u1', email: 'student@example.test', emailVerified: false, displayName: ' Mariam ', providerData: [{providerId: 'password'}, {providerId: 'google.com'}, null]});
+ assert.deepEqual(summary, {uid: 'u1', email: 'student@example.test', emailVerified: false, displayName: 'Mariam', providers: ['password', 'google.com'], usesPassword: true, usesGoogle: true});
+ assert.equal(accountSummary({uid: 'u2', emailVerified: 'yes'}).emailVerified, false);
+});
+
+test('the account dialog keeps password-manager and accessibility contracts in source', () => {
+ const panel = readFileSync(new URL('../src/account-panel.js', import.meta.url), 'utf8');
+ for (const token of ["autocomplete: 'username'", "'current-password'", "'new-password'", "'given-name'", "'family-name'", "'aria-pressed'", "'aria-controls'", "'aria-invalid'", "role: 'status'", 'novalidate']) assert.ok(panel.includes(token), token);
+ // A password must never be kept outside its own input.
+ assert.doesNotMatch(panel, /memory\.password|localStorage|sessionStorage/);
+});

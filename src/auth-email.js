@@ -1,0 +1,100 @@
+// Email/password rules shared by the account dialog and its tests. Kept free of
+// the Firebase SDK so validation and error mapping can be checked in node.
+//
+// The minimum is stricter than Firebase's default of six characters. If the
+// project later enables a stronger Firebase password policy, the server's
+// answer (auth/password-does-not-meet-requirements) is still explained.
+export const PASSWORD_MIN = 8;
+export const PASSWORD_MAX = 128;
+const EMAIL_MAX = 254;
+
+export function normalizeEmail(value) {
+ return String(value ?? '').trim();
+}
+
+// A deliberately small check: the address is confirmed by the verification
+// email, not by a pattern. This only catches what cannot possibly be delivered.
+export function emailProblem(value) {
+ const email = normalizeEmail(value);
+ if (!email) return 'emailRequired';
+ if (email.length > EMAIL_MAX || /\s/.test(email) || !/^[^@]+@[^@]+\.[^@.]+$/.test(email)) return 'emailInvalid';
+ return null;
+}
+
+export function passwordProblem(value, {creating = false} = {}) {
+ const password = String(value ?? '');
+ if (!password) return 'passwordRequired';
+ if (!creating) return null;
+ if ([...password].length < PASSWORD_MIN) return 'passwordShort';
+ if ([...password].length > PASSWORD_MAX) return 'passwordLong';
+ return null;
+}
+
+// Optional names only. Nothing here is required, and an empty value is valid.
+export function cleanName(value) {
+ return String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, 120);
+}
+
+export function displayNameFrom(givenName, familyName) {
+ return [cleanName(givenName), cleanName(familyName)].filter(Boolean).join(' ');
+}
+
+// Firebase error codes → copy keys. Raw provider text is never shown. With
+// Firebase's email-enumeration protection a wrong password and an unknown
+// address both arrive as auth/invalid-credential, so they share one message
+// that never says whether the address has an account.
+export function emailAuthProblem(error) {
+ switch (error?.code) {
+  case 'auth/invalid-credential':
+  case 'auth/invalid-login-credentials':
+  case 'auth/wrong-password':
+  case 'auth/user-not-found': return 'wrongCredentials';
+  case 'auth/invalid-email': return 'emailInvalid';
+  case 'auth/missing-password': return 'passwordRequired';
+  case 'auth/email-already-in-use': return 'emailInUse';
+  case 'auth/weak-password':
+  case 'auth/password-does-not-meet-requirements': return 'weakPassword';
+  case 'auth/too-many-requests': return 'tooMany';
+  case 'auth/network-request-failed': return 'network';
+  case 'auth/user-disabled': return 'disabled';
+  case 'auth/operation-not-allowed':
+  case 'auth/admin-restricted-operation': return 'emailProviderOff';
+  case 'auth/credential-already-in-use': return 'credentialInUse';
+  case 'auth/provider-already-linked': return 'alreadyLinked';
+  case 'auth/requires-recent-login': return 'recentLogin';
+  case 'auth/expired-action-code':
+  case 'auth/invalid-action-code': return 'linkExpired';
+  case 'auth/popup-closed-by-user':
+  case 'auth/cancelled-popup-request': return 'cancelled';
+  default: return error?.message === 'Firebase sign-in is not configured' ? 'configuration' : 'retry';
+ }
+}
+
+// Where Firebase's verification and reset emails send the student back. Only a
+// registered address can be a continue URL; anything else would make Firebase
+// refuse to send the email, so an unregistered preview simply omits it.
+export function actionCodeSettings({origin, authorized}) {
+ try {
+  const url = new URL(String(origin ?? ''));
+  if (!authorized || !/^https?:$/.test(url.protocol)) return undefined;
+  return {url: `${url.origin}/#dashboard/account`};
+ } catch {
+  return undefined;
+ }
+}
+
+// The signed-in student's own sign-in facts for their own screens. Built from a
+// Firebase user object; nothing here authorises anything on the server.
+export function accountSummary(user) {
+ if (!user || typeof user.uid !== 'string') return null;
+ const providers = (Array.isArray(user.providerData) ? user.providerData : []).map(item => item?.providerId).filter(id => typeof id === 'string');
+ return {
+  uid: user.uid,
+  email: typeof user.email === 'string' ? user.email : '',
+  emailVerified: user.emailVerified === true,
+  displayName: typeof user.displayName === 'string' ? user.displayName.trim() : '',
+  providers,
+  usesPassword: providers.includes('password'),
+  usesGoogle: providers.includes('google.com')
+ };
+}

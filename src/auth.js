@@ -1,7 +1,13 @@
 import {apiCredentials} from './api-credentials.js';
 import {persistenceFor} from './auth-persistence.js';
 import {FIRST_REQUEST_TIMEOUT_MS} from './document-request.js';
+import {normalizeEmail,displayNameFrom,actionCodeSettings,accountSummary as summary} from './auth-email.js';
+import {authHostStatus} from './auth-host.js';
 let session;
+// A Google sign-in that found an existing password account for the same
+// address. The credential stays in memory only, for this page, until the
+// student proves the password; it is never written to storage.
+let pendingGoogleLink=null;
 const KEEP_KEY='bursyar:keep-signed-in';
 // A build without Firebase configuration is a supported state: deterministic and
 // local features keep working and only sign-in is unavailable. Callers must be
@@ -45,13 +51,91 @@ export async function signIn(){
  await sdk.setPersistence(auth,persistenceFor(sdk,keepSignedIn()));
  const provider=new sdk.GoogleAuthProvider();
  provider.setCustomParameters({prompt:'select_account'});
- try{await sdk.signInWithPopup(auth,provider);return 'popup';}
+ try{await sdk.signInWithPopup(auth,provider);pendingGoogleLink=null;return 'popup';}
  catch(error){
   if(redirectErrors.has(error?.code)){await sdk.signInWithRedirect(auth,provider);return 'redirect';}
+  // One address, one student record: Firebase refuses to make a second account
+  // when a password account already owns this address. Keep the Google
+  // credential and ask for the password; linking then adds Google to the same
+  // UID instead of creating a duplicate.
+  if(error?.code==='auth/account-exists-with-different-credential'){
+   const credential=sdk.GoogleAuthProvider.credentialFromError(error);
+   const email=normalizeEmail(error?.customData?.email);
+   if(credential&&email){pendingGoogleLink={credential,email};error.linkEmail=email;}
+  }
   throw error;
  }
 }
-export async function signOut(){const {auth,sdk}=await getSession();await sdk.signOut(auth);setKeepSignedIn(false);}
+function settingsForEmail(){
+ const status=authHostStatus();
+ return actionCodeSettings({origin:typeof location!=='undefined'?location.origin:'',authorized:status.available});
+}
+// The signed-in student's own account, for their own screens only.
+export async function currentAccount(){const {auth}=await getSession();return summary(auth.currentUser);}
+// Email/password, verification, recovery and linking. Every action returns
+// only what the screen needs; errors keep their Firebase code for localized
+// copy and never reach the page as raw text.
+export async function accountAction(action,input={}){
+ const {auth,sdk}=await getSession();
+ switch(action){
+  case 'pendingLink':return pendingGoogleLink?{email:pendingGoogleLink.email}:null;
+  case 'cancelLink':pendingGoogleLink=null;return null;
+  case 'signIn':{
+   await sdk.setPersistence(auth,persistenceFor(sdk,keepSignedIn()));
+   const email=normalizeEmail(input.email);
+   const result=await sdk.signInWithEmailAndPassword(auth,email,String(input.password??''));
+   let linked=false;
+   if(pendingGoogleLink&&pendingGoogleLink.email.toLowerCase()===email.toLowerCase()){
+    await sdk.linkWithCredential(result.user,pendingGoogleLink.credential);
+    pendingGoogleLink=null;linked=true;
+    await result.user.getIdToken(true);
+   }
+   return {linked,account:summary(result.user)};
+  }
+  case 'create':{
+   await sdk.setPersistence(auth,persistenceFor(sdk,keepSignedIn()));
+   const result=await sdk.createUserWithEmailAndPassword(auth,normalizeEmail(input.email),String(input.password??''));
+   const displayName=displayNameFrom(input.givenName,input.familyName);
+   // The name goes only on the student's own Firebase sign-in profile, like a
+   // Google name. It is not copied into BursYar's private personal details.
+   if(displayName)await sdk.updateProfile(result.user,{displayName});
+   let verificationSent=true;
+   try{await sdk.sendEmailVerification(result.user,settingsForEmail());}catch{verificationSent=false;}
+   pendingGoogleLink=null;
+   return {verificationSent,account:summary(result.user)};
+  }
+  case 'sendVerification':{
+   if(!auth.currentUser)throw Object.assign(Error('Sign in required'),{code:'signInRequired'});
+   await sdk.sendEmailVerification(auth.currentUser,settingsForEmail());return true;
+  }
+  case 'refreshVerification':{
+   if(!auth.currentUser)throw Object.assign(Error('Sign in required'),{code:'signInRequired'});
+   await sdk.reload(auth.currentUser);
+   // The server reads email_verified from the ID token, so a fresh token is
+   // what actually lets a newly verified address reach private routes.
+   if(auth.currentUser.emailVerified)await auth.currentUser.getIdToken(true);
+   return summary(auth.currentUser);
+  }
+  case 'resetPassword':
+   // Firebase answers the same way whether or not the address has an account
+   // when enumeration protection is on; the screen says the same in both cases.
+   await sdk.sendPasswordResetEmail(auth,normalizeEmail(input.email),settingsForEmail());return true;
+  case 'linkGoogle':{
+   if(!auth.currentUser)throw Object.assign(Error('Sign in required'),{code:'signInRequired'});
+   const provider=new sdk.GoogleAuthProvider();
+   provider.setCustomParameters({prompt:'select_account'});
+   try{await sdk.linkWithPopup(auth.currentUser,provider);}
+   catch(error){
+    if(redirectErrors.has(error?.code)){await sdk.linkWithRedirect(auth.currentUser,provider);return 'redirect';}
+    throw error;
+   }
+   await auth.currentUser.getIdToken(true);
+   return summary(auth.currentUser);
+  }
+  default:throw Error('Unknown account action');
+ }
+}
+export async function signOut(){const {auth,sdk}=await getSession();pendingGoogleLink=null;await sdk.signOut(auth);setKeepSignedIn(false);}
 export async function onAuthChange(callback){const {auth,sdk}=await getSession();return sdk.onAuthStateChanged(auth,callback);}
 export async function getInferenceToken(){
  const {auth}=await getSession();if(!auth.currentUser)throw Object.assign(Error('Sign in required'),{code:'signInRequired'});
