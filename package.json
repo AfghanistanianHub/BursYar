@@ -30,6 +30,8 @@
     "test": "node --test && node scripts/check-research.mjs",
     "start:engine": "node engine/server.js",
     "test:emulator": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth,firestore \"node verification/emulator.mjs\"",
+    "test:auth-emulator": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/auth-email-emulator.mjs\"",
+    "test:auth-browser": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/auth-experience-browser.mjs\"",
     "test:browser": "node verification/browser-parallel.mjs",
     "test:browser:serial": "BROWSER_PARALLEL=1 node verification/browser-parallel.mjs",
     "test:workspace": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth,firestore \"node verification/workspace-visual.mjs\"",
