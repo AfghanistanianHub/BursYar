@@ -79,7 +79,7 @@
 .v0-card-bottom { display:flex; align-items:center; justify-content:space-between; padding:16px 19px; }
 .v0-card-top { border-bottom:1px solid #eff2f7; }
 .v0-brand { display:flex; align-items:center; gap:9px; font-size:11px; font-weight:800; }
-.v0-brand-mark { width:30px; height:30px; display:grid; place-items:center; border-radius:var(--r-sm); background:#eef2ff; color:#4f6ef7; }
+.v0-brand-mark { width:30px; height:30px; display:grid; place-items:center; border-radius:9px; background:#eef2ff; color:#4f6ef7; }
 .v0-brand small { display:block; margin-top:4px; color:#a3adbc; font-size:9px; font-weight:400; }
 .v0-example-label { flex:none; color:#5b6881; font-size:9px; }
 .v0-card-body { padding:20px; }
@@ -92,7 +92,7 @@
 .v0-status-head span:last-child { color:#a3adbc; font-weight:400; }
 .v0-status-list { display:flex; flex-direction:column; gap:13px; margin-top:16px; }
 .v0-status-row { display:flex; align-items:center; gap:9px; }
-.v0-status-icon { width:30px; height:30px; display:grid; place-items:center; flex:none; border-radius:var(--r-sm); }
+.v0-status-icon { width:30px; height:30px; display:grid; place-items:center; flex:none; border-radius:9px; }
 .v0-status-icon.met { color:#24b47e; background:#e7f8f1; }
 .v0-status-icon.missing { color:#dd6c53; background:#fff0eb; }
 .v0-status-icon.unclear { color:#b78113; background:#fff8e6; }
