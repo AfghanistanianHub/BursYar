@@ -25,6 +25,15 @@ Nothing was merged into main. Nothing was deployed to production. No env vars, b
 | `ed9e10a` | In "A closer look at requirements", only the *met* tick and pill were caught by the generic status-pill rule. The tick became a dotted circle with the tick spilling out, and "Supported" no longer matched "Missing" and "Unclear". The rule now leaves the illustration's own icons and pills alone, at unchanged specificity. The card's duplicated "ILLUSTRATIVE EXAMPLE" badge is removed. |
 | `79b9e19` | Public functional text moves from 11 px to the caption size: requirement status chips, trust explainer pills and verdicts, footer headings and footer line. Editorial ornaments (mono "01" numerals, eyebrows) and the Hero keep the micro size. |
 
+### Round 3 (baseline `a92cc03`)
+
+| Commit | What it fixes |
+|---|---|
+| `aa198ed` | Closes the coverage gap: the account menu open in Dari at 320 px, the Dari home at 390 px with reduced motion, and the Pashto verification outage at 390 px with reduced motion. All three get the existing overflow and axe checks. The RTL account menu opens fully on screen. |
+| `03aa5db` | The Pashto verification page showed upload dates in English ("Dec 18, 2026, 7:16 AM"), because Chromium has no Pashto date patterns. It now uses the shared date helper the rest of the account area uses (for example "۲۷ لیندۍ ۱۴۰۵، ۰۷:۱۸"), and the picker's list number uses the same digits. The Pashto scene asserts the outage message and that no Latin letters or digits appear in the dates. |
+
+At `03aa5db`: `npm test` 1089 pass, 0 fail, 5 skipped. `npm run build` OK. `npm run test:workspace` PASS, 32 scenes. The 503 console lines are the harness's intended verification outage (no issuer exists locally).
+
 ## Verification at `79b9e19`
 
 | Command | Baseline | `79b9e19` |
@@ -54,6 +63,7 @@ Vercel builds a preview for every push to this branch. `b26c803` was READY as `b
 - `requirements-illustration-390-en.png`: the illustration's statuses before and after.
 - `10b-documents-320-fa.png`, `11b-documents-390-ps.png`: new RTL narrow scenes.
 - `public-find-*.png`: research notice callout.
+- `10c-account-menu-320-fa.png`, `10d-home-390-fa-reduced.png`, `11c-verifications-390-ps-reduced.png`: round 3 scenes (the last one after the date fix).
 
 ## Still open
 
@@ -61,4 +71,4 @@ Vercel builds a preview for every push to this branch. `b26c803` was READY as `b
 2. **Mobile tab bar.** It is kept as a 3 × 2 grid. One row of six would squeeze the labels at 320 px.
 3. **Selects.** The public tools keep native select arrows (a documented decision), while the dashboard uses a custom chevron.
 4. **Translations.** The two new fa/ps picker strings await fluent review, like the other pending strings.
-5. **Coverage.** No assistive-technology test was run. The account menu, failure states and reduced motion are covered in English at 1280 px only.
+5. **Coverage.** No assistive-technology test was run. The account menu, the verification outage and reduced motion are now also covered in Dari and Pashto at phone widths (round 3).
