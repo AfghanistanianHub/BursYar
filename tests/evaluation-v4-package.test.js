@@ -1,0 +1,221 @@
+// Mission 07 — Evidence-Grounded Eligibility Intelligence V4 verification suite.
+// Validates the V4 regression fixtures and Draft 2020-12 schema, enforces
+// trilingual/RTL and immutable-unknown invariants, and reproducibly documents
+// baseline engine behavior (including DEF-V4-01..04 and LIM-V4-01) for Freebuff.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import Ajv2020 from 'ajv/dist/2020.js';
+import {evaluateReviewedScholarship} from '../engine/deterministic.js';
+import {usableProfileFact} from '../engine/eligibility.js';
+import {addTask, createPlanRecord, tasksOf, withReassessment} from '../src/plan-record.js';
+import {evaluateFixture, KNOWN_STATUS_MISMATCHES} from './helpers/evaluation-adapter.js';
+
+const v4FixtureUrl = new URL('./fixtures/evaluation/v4-regression-fixtures.json', import.meta.url);
+const v4SchemaUrl = new URL('./fixtures/evaluation/v4-regression-fixtures.schema.json', import.meta.url);
+const baseFixtureUrl = new URL('./fixtures/evaluation/bursyar-evaluation-cases.json', import.meta.url);
+
+const v4Suite = JSON.parse(readFileSync(v4FixtureUrl, 'utf8'));
+const v4Schema = JSON.parse(readFileSync(v4SchemaUrl, 'utf8'));
+const baseSuite = JSON.parse(readFileSync(baseFixtureUrl, 'utf8'));
+
+const validateV4 = new Ajv2020({allErrors: true, strict: true}).compile(v4Schema);
+const baseById = new Map(baseSuite.cases.map(item => [item.id, item]));
+const v4ById = new Map(v4Suite.cases.map(item => [item.id, item]));
+
+const REQUIRED_UNSUPPORTED_CASES = [
+ 'BY-EVAL-008',
+ 'BY-EVAL-012',
+ 'BY-EVAL-013',
+ 'BY-EVAL-017',
+ 'BY-EVAL-018',
+ 'BY-EVAL-019'
+];
+
+const REQUIRED_DOMAINS = [
+ 'field_of_study',
+ 'gre_and_availability',
+ 'nationality_track_and_experience',
+ 'passed_unsubmitted_deadline',
+ 'applicant_specific_rounds',
+ 'document_authentication',
+ 'test_validity_window',
+ 'conditional_admission',
+ 'exemptions',
+ 'conflicting_sources',
+ 'direct_vs_preparatory_pathway'
+];
+
+function syntheticProgram(caseItem) {
+ const sourceText = caseItem.ruleContract.sourceExcerpt;
+ return {
+  id: caseItem.id.toLowerCase(),
+  title: caseItem.title,
+  sourceUrl: `https://evaluation.invalid/${caseItem.id.toLowerCase()}`,
+  sourceText,
+  sourceDigest: createHash('sha256').update(sourceText).digest('hex'),
+  coverageComplete: true,
+  review: {status: 'synthetic_fixture'},
+  rules: [caseItem.ruleContract]
+ };
+}
+
+test('V4 regression fixtures satisfy their Draft 2020-12 schema and reject invalid shapes', () => {
+ assert.equal(v4Suite.cases.length, 22);
+ assert.equal(validateV4(v4Suite), true, JSON.stringify(validateV4.errors));
+
+ const invalidStatus = structuredClone(v4Suite);
+ invalidStatus.cases[0].expected.v4DefaultStatus = 'eligible';
+ assert.equal(validateV4(invalidStatus), false);
+
+ const weakenedUnknown = structuredClone(v4Suite);
+ weakenedUnknown.cases[0].expected.preservesUnknownSemantics = false;
+ assert.equal(validateV4(weakenedUnknown), false);
+
+ const nonSynthetic = structuredClone(v4Suite);
+ nonSynthetic.cases[0].syntheticOnly = false;
+ assert.equal(validateV4(nonSynthetic), false);
+});
+
+test('V4 suite covers all 6 unsupported-status cases, all 5 additional domains, and counterexamples', () => {
+ assert.deepEqual(KNOWN_STATUS_MISMATCHES, REQUIRED_UNSUPPORTED_CASES);
+
+ const coveredSourceRefs = new Set(v4Suite.cases.map(item => item.sourceCaseRef).filter(Boolean));
+ for (const caseId of REQUIRED_UNSUPPORTED_CASES) {
+  assert.ok(coveredSourceRefs.has(caseId), `missing V4 fixture for ${caseId}`);
+  const related = v4Suite.cases.filter(item => item.sourceCaseRef === caseId);
+  assert.ok(
+   related.some(item => item.kind === 'positive_example') &&
+   related.some(item => item.kind === 'counterexample' || item.kind === 'defect_reproduction'),
+   `${caseId} requires both positive example and counterexample/defect reproduction`
+  );
+ }
+
+ const coveredDomains = new Set(v4Suite.cases.map(item => item.domain));
+ for (const domain of REQUIRED_DOMAINS) {
+  assert.ok(coveredDomains.has(domain), `missing required V4 domain: ${domain}`);
+ }
+
+ // Unique IDs and strict synthetic-only invariant.
+ assert.equal(v4ById.size, v4Suite.cases.length);
+ for (const item of v4Suite.cases) {
+  assert.equal(item.syntheticOnly, true, item.id);
+  assert.equal(item.expected.preservesUnknownSemantics, true, item.id);
+ }
+});
+
+test('every V4 fixture enforces EN (ltr) and Dari/Pashto (rtl) parity with native script', () => {
+ const rtlScript = /[\u0600-\u06FF]/u;
+ for (const item of v4Suite.cases) {
+  assert.equal(item.localized.en.direction, 'ltr', `${item.id} en direction`);
+  for (const locale of ['fa', 'ps']) {
+   const loc = item.localized[locale];
+   assert.equal(loc.direction, 'rtl', `${item.id} ${locale} direction`);
+   assert.ok(rtlScript.test(loc.requirementSummary), `${item.id} ${locale} requirementSummary script`);
+   assert.ok(rtlScript.test(loc.expectedGuidance), `${item.id} ${locale} expectedGuidance script`);
+   assert.ok(rtlScript.test(loc.forbiddenClaim), `${item.id} ${locale} forbiddenClaim script`);
+  }
+ }
+});
+
+test('every V4 fixture matches its recorded baseline engine status without altering unknown', () => {
+ for (const item of v4Suite.cases) {
+  const result = evaluateReviewedScholarship(syntheticProgram(item), item.profileFacts);
+  assert.equal(
+   result.summary,
+   item.expected.baselineEngineStatus,
+   `${item.id}: baseline engine status drift (expected ${item.expected.baselineEngineStatus}, got ${result.summary})`
+  );
+ }
+
+ // Confirm all 6 known unsupported-status cases still fail closed to unknown on the baseline engine.
+ for (const caseId of REQUIRED_UNSUPPORTED_CASES) {
+  const baseline = evaluateFixture(baseById.get(caseId), 'en');
+  assert.equal(baseline.assessment.summary, 'unknown', `${caseId} must remain unknown on baseline`);
+ }
+});
+
+test('baseline defect reproductions (DEF-V4-01, DEF-V4-02, DEF-V4-03, LIM-V4-01) are reproducibly demonstrated for Freebuff', () => {
+ // DEF-V4-01: usableProfileFact currently accepts verificationStatus: 'unreviewed' and 'missing'
+ // when reviewStatus is absent. Freebuff Phase A should change these to return null.
+ const unreviewedFact = usableProfileFact(
+  {degree: {value: 'bachelor', origin: 'document_extracted', verificationStatus: 'unreviewed'}},
+  'degree'
+ );
+ assert.notEqual(unreviewedFact, null, 'DEF-V4-01 baseline: unreviewed fact is currently accepted');
+
+ const missingFact = usableProfileFact(
+  {degree: {value: 'bachelor', origin: 'document_extracted', verificationStatus: 'missing'}},
+  'degree'
+ );
+ assert.notEqual(missingFact, null, 'DEF-V4-01 baseline: missing-status fact is currently accepted');
+
+ // DEF-V4-02: documented_exemption currently returns met on unverified user_declared self-report (V4-REG-019).
+ const reg019 = v4ById.get('V4-REG-019');
+ const exemptionResult = evaluateReviewedScholarship(syntheticProgram(reg019), reg019.profileFacts);
+ assert.equal(exemptionResult.summary, 'met', 'DEF-V4-02 baseline: user_declared satisfies documented_exemption');
+
+ // DEF-V4-03: ielts_academic ignores testDate/testExpiry and returns met on an expired 2024-11-01 test (V4-REG-016).
+ const reg016 = v4ById.get('V4-REG-016');
+ const expiredIeltsResult = evaluateReviewedScholarship(syntheticProgram(reg016), reg016.profileFacts);
+ assert.equal(expiredIeltsResult.summary, 'met', 'DEF-V4-03 baseline: expired IELTS 7.5 returns false met');
+
+ // LIM-V4-01: toefl_ibt uniform eachSectionMin: 22 rejects a valid Writing-only >= 22 applicant (S: 21, W: 23, Total: 91).
+ const toeflProgram = {
+  id: 'lim-v4-01',
+  sourceUrl: 'https://evaluation.invalid/lim-v4-01',
+  sourceText: 'TOEFL iBT >= 90 overall with Writing >= 22.',
+  sourceDigest: createHash('sha256').update('TOEFL iBT >= 90 overall with Writing >= 22.').digest('hex'),
+  coverageComplete: true,
+  review: {status: 'synthetic_fixture'},
+  rules: [{
+   id: 'english',
+   type: 'toefl_ibt',
+   test: 'TOEFL iBT',
+   overallMin: 90,
+   eachSectionMin: 22,
+   sourceExcerpt: 'TOEFL iBT >= 90 overall with Writing >= 22.'
+  }]
+ };
+ const toeflResult = evaluateReviewedScholarship(toeflProgram, {
+  languageTest: {
+   value: {test: 'TOEFL iBT', overall: 91, sections: {reading: 24, listening: 23, speaking: 21, writing: 23}},
+   origin: 'issuer_verified',
+   verificationStatus: 'verified'
+  }
+ });
+ assert.equal(toeflResult.summary, 'not_met', 'LIM-V4-01 baseline: uniform eachSectionMin rejects valid S=21/W=23 applicant');
+});
+
+test('DEF-V4-04 proof: src/plan-record.js already preserves 2/2 unrelated tasks across all 3 reassessment pairs', () => {
+ const afterCases = baseSuite.cases.filter(item => item.reassessment?.stage === 'after');
+ assert.equal(afterCases.length, 3);
+
+ for (const afterCase of afterCases) {
+  const beforeCase = baseById.get(afterCase.reassessment.pairedCaseId);
+  const before = evaluateFixture(beforeCase, 'en');
+  const after = evaluateFixture(afterCase, 'en');
+  const now = new Date(before.plan.evaluatedAt);
+
+  let record = createPlanRecord(before.plan, {now});
+  assert.ok(record, `${afterCase.id} record created`);
+
+  // Seed student-owned unrelated prep tasks into record.tasks using addTask.
+  const unrelatedTasks = beforeCase.existingPrepPlan.filter(task => task.relatedToRequirement === false);
+  assert.ok(unrelatedTasks.length >= 2, `${beforeCase.id} has unrelated tasks`);
+  for (const task of unrelatedTasks) {
+   const state = task.status === 'completed' ? 'done' : task.status === 'in_progress' ? 'in_progress' : 'open';
+   record = addTask(record, {title: task.title, state}, {now, id: task.taskId});
+  }
+
+  const updated = withReassessment(record, after.plan, {now: new Date(after.plan.evaluatedAt)});
+  const preservedIds = new Set(tasksOf(updated).map(task => task.id));
+  for (const expectedId of afterCase.expected.preservedPlanTaskIds) {
+   assert.ok(
+    preservedIds.has(expectedId),
+    `${afterCase.reassessment.pairId}: plan-record.js preserves ${expectedId}`
+   );
+  }
+ }
+});

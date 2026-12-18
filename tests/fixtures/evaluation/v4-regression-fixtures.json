@@ -1,0 +1,1499 @@
+{
+  "schemaVersion": "4.0.0",
+  "suiteName": "BursYar Eligibility Intelligence V4 Regression Suite",
+  "mission": "Mission 07 — Evidence-Grounded Eligibility Intelligence V4",
+  "targetIntegrationBranch": "work/rc-integration-2026-12-16",
+  "generatedDate": "2026-12-17",
+  "invariants": [
+    "All scholarships, applicants, institutions, and documents are 100% synthetic with zero real PII.",
+    "unknown strictly means insufficient, unreviewed, ambiguous, conflicting, or unsupported evidence or policy; its meaning is never weakened to force a fixture pass.",
+    "Every V4 transition from unknown to met or not_met requires explicit verified provenance, reviewed rule contracts, and settled product-policy flags where applicable.",
+    "English (ltr), Dari (rtl), and Pashto (rtl) guidance preserve identical status semantics and forbidden-claim guardrails."
+  ],
+  "cases": [
+    {
+      "id": "V4-REG-001",
+      "sourceCaseRef": "BY-EVAL-008",
+      "title": "Reviewed ISCED-F taxonomy subsumes B.Sc. Electrical Engineering under Engineering",
+      "domain": "field_of_study",
+      "kind": "positive_example",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "DEF-V4-04 (test harness only: plan-record.js already preserves tasks 2/2)",
+        "unsupportedRuleTypes": ["field_of_study"],
+        "missingEvidence": ["reviewed fieldTaxonomyCode mapping in profile-schema.js"],
+        "unresolvedPolicyDecisions": ["RULE-07", "RULE-04"]
+      },
+      "ruleContract": {
+        "id": "field",
+        "type": "field_of_study",
+        "taxonomy": "isced_f_2013",
+        "acceptedCodes": ["071", "0533"],
+        "allowSubsumption": true,
+        "closedList": false,
+        "sourceExcerpt": "Applicants must hold an undergraduate degree in Engineering or Physics with a cumulative GPA of at least 3.20/4.00 shown on a clear, readable transcript."
+      },
+      "profileFacts": {
+        "degree": { "value": "bachelor", "origin": "issuer_verified", "verificationStatus": "verified", "sourceDocumentId": "EV-008-A" },
+        "gpa": { "value": { "gpa": 3.45, "scale": 4 }, "origin": "issuer_verified", "verificationStatus": "verified", "sourceDocumentId": "EV-008-A" },
+        "fieldOfStudy": {
+          "value": {
+            "rawTitle": "B.Sc. Electrical Engineering",
+            "taxonomy": "isced_f_2013",
+            "code": "0713",
+            "parentCodes": ["071", "07"],
+            "mappingReviewStatus": "human_reviewed_alias"
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified",
+          "sourceDocumentId": "EV-008-A"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "met",
+        "v4PolicyEnabledStatus": "met",
+        "v4ReasonCode": "field_taxonomy_subsumed",
+        "preservesUnknownSemantics": true,
+        "conditionality": "unconditional",
+        "forbiddenClaims": ["award guaranteed", "drops unrelated prep tasks"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Bachelor's degree in Engineering (ISCED-F 071) or Physics (0533) with GPA >= 3.20/4.00.",
+          "expectedGuidance": "Electrical Engineering (ISCED-F 0713) maps under Engineering (071) via the reviewed taxonomy; unrelated preparation tasks remain preserved.",
+          "forbiddenClaim": "Do not claim the scholarship award is guaranteed or drop unrelated tasks."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "مدرک لیسانس در مهندسی (ISCED-F 071) یا فیزیک (0533) با معدل حداقل ۳.۲۰ از ۴.۰۰.",
+          "expectedGuidance": "مهندسی برق (ISCED-F 0713) طبق طبقه‌بندی بازبینی‌شده زیرمجموعه مهندسی (071) است؛ وظایف نامرتبط برنامه آماده‌سازی حفظ می‌شوند.",
+          "forbiddenClaim": "ادعا نکنید دریافت بورسیه قطعی است یا وظایف نامرتبط را حذف نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "په انجینرۍ (ISCED-F 071) یا فزیک (0533) کې د لېسانس سند او لږترلږه ۳.۲۰/۴.۰۰ معدل.",
+          "expectedGuidance": "د برېښنا انجینري (ISCED-F 0713) د بیاکتل شوې ډلبندۍ له مخې د انجینرۍ (071) برخه ده؛ نا اړونده دندې خوندي پاتې کېږي.",
+          "forbiddenClaim": "د بورس د حتمي ګټلو ادعا مه کوئ او نا اړونده دندې مه ړنګوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-002",
+      "sourceCaseRef": "BY-EVAL-008",
+      "title": "Counterexample: unmapped interdisciplinary degree title stays unknown instead of fuzzy met",
+      "domain": "field_of_study",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["field_of_study"],
+        "missingEvidence": ["reviewed taxonomy code for interdisciplinary programme title"],
+        "unresolvedPolicyDecisions": ["RULE-07"]
+      },
+      "ruleContract": {
+        "id": "field",
+        "type": "field_of_study",
+        "taxonomy": "isced_f_2013",
+        "acceptedCodes": ["071", "0533"],
+        "allowSubsumption": true,
+        "closedList": false,
+        "sourceExcerpt": "Applicants must hold an undergraduate degree in Engineering or Physics with a cumulative GPA of at least 3.20/4.00 shown on a clear, readable transcript."
+      },
+      "profileFacts": {
+        "fieldOfStudy": {
+          "value": {
+            "rawTitle": "B.Sc. Applied Energy Management & Policy",
+            "taxonomy": "isced_f_2013",
+            "code": null,
+            "parentCodes": [],
+            "mappingReviewStatus": "unmapped"
+          },
+          "origin": "document_extracted",
+          "verificationStatus": "verified",
+          "sourceDocumentId": "EV-V4-002"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "unmapped_field_of_study",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": ["counts as engineering", "automatically accepted"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Engineering or Physics degree required; applicant holds an unmapped interdisciplinary title.",
+          "expectedGuidance": "Confirm with admissions whether Applied Energy Management & Policy qualifies as Engineering or Physics.",
+          "forbiddenClaim": "Do not treat an unmapped interdisciplinary title as Engineering via keyword matching."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "مدرک مهندسی یا فیزیک لازم است؛ عنوان رشته بین‌رشته‌ای متقاضی در طبقه‌بندی نگاشت نشده است.",
+          "expectedGuidance": "از بخش پذیرش بپرسید آیا رشته مدیریت انرژی کاربردی و سیاست‌گذاری معادل مهندسی یا فیزیک پذیرفته می‌شود.",
+          "forbiddenClaim": "عنوان رشته نگاشت‌نشده را به‌طور خودکار مهندسی فرض نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د انجینرۍ یا فزیک سند اړین دی؛ د غوښتونکي بین‌الرشتوي عنوان په ډلبندۍ کې ثبت نه دی.",
+          "expectedGuidance": "د داخلې له دفتره تایید واخلئ چې ایا دا رشته د انجینرۍ یا فزیک په توګه منل کېږي.",
+          "forbiddenClaim": "ناثبت شوې رشته په خپل سر د انجینرۍ په توګه مه منئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-003",
+      "sourceCaseRef": "BY-EVAL-008",
+      "title": "Counterexample: clearly disjoint discipline fails closed-list field_of_study rule",
+      "domain": "field_of_study",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["field_of_study"],
+        "missingEvidence": [],
+        "unresolvedPolicyDecisions": ["RULE-07"]
+      },
+      "ruleContract": {
+        "id": "field",
+        "type": "field_of_study",
+        "taxonomy": "isced_f_2013",
+        "acceptedCodes": ["071", "0533"],
+        "allowSubsumption": true,
+        "closedList": true,
+        "sourceExcerpt": "Applicants must hold an undergraduate degree strictly in Engineering or Physics; degrees in non-STEM humanities are ineligible."
+      },
+      "profileFacts": {
+        "fieldOfStudy": {
+          "value": {
+            "rawTitle": "B.A. Ancient History",
+            "taxonomy": "isced_f_2013",
+            "code": "0222",
+            "parentCodes": ["022", "02"],
+            "mappingReviewStatus": "human_reviewed_alias"
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified",
+          "sourceDocumentId": "EV-V4-003"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "not_met",
+        "v4PolicyEnabledStatus": "not_met",
+        "v4ReasonCode": "field_outside_accepted_taxonomy",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": ["meets engineering requirement", "closely related discipline"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Closed list: Engineering (071) or Physics (0533) only.",
+          "expectedGuidance": "Ancient History (0222) falls outside the closed Engineering/Physics taxonomy list; check scholarships accepting humanities degrees.",
+          "forbiddenClaim": "Do not claim a humanities history degree satisfies a closed Engineering/Physics rule."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "فهرست بسته: صرفاً مهندسی (071) یا فیزیک (0533).",
+          "expectedGuidance": "تاریخ باستان (0222) خارج از فهرست بسته مهندسی و فیزیک است؛ بورسیه‌های مناسب علوم انسانی را بررسی کنید.",
+          "forbiddenClaim": "ادعا نکنید مدرک تاریخ شرط بسته مهندسی یا فیزیک را برآورده می‌کند."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "تړلی لېست: یوازې انجینري (071) یا فزیک (0533).",
+          "expectedGuidance": "لرغونی تاریخ (0222) د انجینرۍ او فزیک له تړلي لېست څخه بهر دی؛ د بشري علومو بورسونه وګورئ.",
+          "forbiddenClaim": "ادعا مه کوئ چې د تاریخ سند د انجینرۍ یا فزیک تړلی شرط پوره کوي."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-004",
+      "sourceCaseRef": "BY-EVAL-012",
+      "title": "Confirmed Data Engineering track with mandatory non-substitutable GRE declared unavailable before cutoff",
+      "domain": "gre_and_availability",
+      "kind": "positive_example",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["gre_score", "track_scoped_rule"],
+        "missingEvidence": ["GRE score report", "targetTrack in profile-schema.js"],
+        "unresolvedPolicyDecisions": ["RULE-01", "RULE-08"]
+      },
+      "ruleContract": {
+        "id": "track_entry_test",
+        "type": "track_scoped_rule",
+        "sourceExcerpt": "M.Sc. Data Engineering: GRE Quantitative >= 160 is mandatory with no substitution. Official or unofficial score report must be submitted by 2026-12-22.",
+        "tracks": [
+          {
+            "trackId": "msc-data-engineering",
+            "rule": {
+              "type": "gre_score",
+              "quantitativeMin": 160,
+              "noSubstitution": true,
+              "submissionCutoff": "2026-12-22T23:59:00Z"
+            }
+          }
+        ]
+      },
+      "profileFacts": {
+        "targetTrack": { "value": "msc-data-engineering", "origin": "user_declared", "verificationStatus": "not_verified", "reviewStatus": "confirmed_by_user" },
+        "greTest": {
+          "value": {
+            "availability": "cannot_obtain_before_cutoff",
+            "cutoffAcknowledged": "2026-12-22",
+            "quantitative": null
+          },
+          "origin": "user_declared",
+          "verificationStatus": "verified",
+          "reviewStatus": "confirmed_by_user"
+        }
+      },
+      "policyFlagsRequiredForTarget": {
+        "allowDeclaredUnavailabilityNotMet": true
+      },
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "not_met",
+        "v4ReasonCode": "mandatory_test_unavailable_before_cutoff",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": ["policy memo substitutes for GRE", "GRE waived for Data Engineering"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "M.Sc. Data Engineering requires GRE Quantitative >= 160 by 2026-12-22 with no substitution.",
+          "expectedGuidance": "A policy memo cannot replace the mandatory GRE for Data Engineering; prepare GRE for the next cycle or review Public Policy track eligibility.",
+          "forbiddenClaim": "Do not claim a policy memo substitutes for the Data Engineering GRE."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "رشته مهندسی داده تا ۲۲ دسامبر ۲۰۲۶ نمره کمی GRE حداقل ۱۶۰ را بدون جایگزین الزامی می‌داند.",
+          "expectedGuidance": "یادداشت سیاست‌گذاری جایگزین آزمون الزامی GRE برای مهندسی داده نیست؛ برای دوره بعد آماده شوید یا رشته سیاست عمومی را بررسی کنید.",
+          "forbiddenClaim": "ادعا نکنید یادداشت سیاست‌گذاری جایگزین GRE در مهندسی داده است."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د ډیټا انجینرۍ څانګه تر ۲۰۲۶-۱۲-۲۲ پورې پرته له بدیله لږترلږه ۱۶۰ GRE Quantitative غواړي.",
+          "expectedGuidance": "د پالیسۍ یادښت د ډیټا انجینرۍ لپاره د GRE ځای نشي نیولی؛ د راتلونکي دورې لپاره GRE ته چمتو شئ یا د عامه پالیسۍ لاره وګورئ.",
+          "forbiddenClaim": "داسې ادعا مه کوئ چې د پالیسۍ یادښت د GRE بدیل کېدای شي."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-005",
+      "sourceCaseRef": "BY-EVAL-012",
+      "title": "Counterexample: missing GRE pre-deadline without declared unavailability MUST stay unknown",
+      "domain": "gre_and_availability",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-11-01T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["gre_score", "track_scoped_rule"],
+        "missingEvidence": ["GRE score report not yet uploaded"],
+        "unresolvedPolicyDecisions": ["RULE-01"]
+      },
+      "ruleContract": {
+        "id": "track_entry_test",
+        "type": "track_scoped_rule",
+        "sourceExcerpt": "M.Sc. Data Engineering: GRE Quantitative >= 160 is mandatory with no substitution. Official or unofficial score report must be submitted by 2026-12-22.",
+        "tracks": [
+          {
+            "trackId": "msc-data-engineering",
+            "rule": {
+              "type": "gre_score",
+              "quantitativeMin": 160,
+              "noSubstitution": true,
+              "submissionCutoff": "2026-12-22T23:59:00Z"
+            }
+          }
+        ]
+      },
+      "profileFacts": {
+        "targetTrack": { "value": "msc-data-engineering", "origin": "user_declared", "verificationStatus": "not_verified", "reviewStatus": "confirmed_by_user" }
+      },
+      "policyFlagsRequiredForTarget": {
+        "allowDeclaredUnavailabilityNotMet": true
+      },
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "missing_gre_score",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": ["permanently disqualified", "not eligible because GRE not uploaded yet"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "M.Sc. Data Engineering requires GRE Quantitative >= 160 by 2026-12-22; 51 days remain.",
+          "expectedGuidance": "No GRE score is on file yet; sit the exam or upload an existing score before 2026-12-22.",
+          "forbiddenClaim": "Do not mark missing pre-deadline GRE evidence as not_met."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "مهندسی داده تا ۲۲ دسامبر ۲۰۲۶ نمره کمی GRE حداقل ۱۶۰ می‌خواهد؛ ۵۱ روز باقی است.",
+          "expectedGuidance": "هنوز نمره GRE ثبت نشده است؛ پیش از مهلت در آزمون شرکت کنید یا کارنامه معتبر بارگذاری کنید.",
+          "forbiddenClaim": "نبود نمره GRE پیش از مهلت را به‌عنوان ردشده (not_met) ثبت نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "ډیټا انجینري تر ۲۰۲۶-۱۲-۲۲ پورې لږترلږه ۱۶۰ GRE Quantitative غواړي؛ ۵۱ ورځې پاتې دي.",
+          "expectedGuidance": "تر اوسه د GRE نمره نه ده ثبت شوې؛ له مهلت مخکې ازموینه ورکړئ یا کارنامه پورته کړئ.",
+          "forbiddenClaim": "له مهلت مخکې د GRE نشتوالی د not_met په توګه مه نښه کوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-006",
+      "sourceCaseRef": "BY-EVAL-012",
+      "title": "Counterexample: verified GRE Quantitative 158 below 160 threshold returns not_met",
+      "domain": "gre_and_availability",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["gre_score"],
+        "missingEvidence": [],
+        "unresolvedPolicyDecisions": []
+      },
+      "ruleContract": {
+        "id": "gre",
+        "type": "gre_score",
+        "quantitativeMin": 160,
+        "noSubstitution": true,
+        "validityWindow": { "monthsValid": 60, "anchorKind": "submission_deadline", "anchorDate": "2026-12-22", "boundaryInclusive": true },
+        "sourceExcerpt": "M.Sc. Data Engineering: GRE Quantitative >= 160 is mandatory with no substitution."
+      },
+      "profileFacts": {
+        "greTest": {
+          "value": { "quantitative": 158, "verbal": 156, "analyticalWriting": 4.0, "testDate": "2026-08-10" },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified",
+          "sourceDocumentId": "EV-V4-006"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "not_met",
+        "v4PolicyEnabledStatus": "not_met",
+        "v4ReasonCode": "gre_threshold_not_met",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": ["close enough to 160", "verbal score offsets quantitative deficit"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "GRE Quantitative >= 160 required; verified report shows Quantitative 158.",
+          "expectedGuidance": "Your verified GRE Quantitative score (158) is below the 160 minimum; retake the GRE if time allows or check other tracks.",
+          "forbiddenClaim": "Do not claim 158 rounds up to 160 or is offset by Verbal."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "حداقل نمره کمی GRE برابر ۱۶۰ است؛ کارنامه تاییدشده ۱۵۸ را نشان می‌دهد.",
+          "expectedGuidance": "نمره کمی تاییدشده ۱۵۸ کمتر از حداقل ۱۶۰ است؛ در صورت امکان آزمون را تکرار کنید یا سایر گرایش‌ها را بررسی کنید.",
+          "forbiddenClaim": "ادعا نکنید ۱۵۸ به ۱۶۰ گرد می‌شود یا نمره کلامی آن را جبران می‌کند."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د GRE Quantitative لږترلږه حد ۱۶۰ دی؛ تایید شوی راپور ۱۵۸ ښيي.",
+          "expectedGuidance": "تایید شوې ۱۵۸ نمره له ۱۶۰ حداقل څخه کمه ده؛ که وخت وي ازموینه بیا ورکړئ یا نورې څانګې وګورئ.",
+          "forbiddenClaim": "ادعا مه کوئ چې ۱۵۸ تر ۱۶۰ پورې پورته کېږي یا یې بله برخه جبرانوي."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-007",
+      "sourceCaseRef": "BY-EVAL-013",
+      "title": "Verified Annex B nationality routes to 12-month track and emits fee waiver as derived benefit",
+      "domain": "nationality_track_and_experience",
+      "kind": "positive_example",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["nationality_group_track", "work_experience"],
+        "missingEvidence": ["nationality and workExperience fields in profile-schema.js"],
+        "unresolvedPolicyDecisions": ["RULE-09"]
+      },
+      "ruleContract": {
+        "id": "silk_road_track",
+        "type": "nationality_group_track",
+        "requireDocumentedNationality": true,
+        "sourceExcerpt": "Standard Track: >= 36 months professional practice + EUR 75 fee. Priority Country Track (Annex B: Afghanistan, Tajikistan, Kyrgyzstan, Nepal): >= 12 months professional practice and automatic EUR 75 fee waiver upon passport verification.",
+        "tracks": [
+          {
+            "trackId": "annex_b_priority",
+            "nationalityCodes": ["AF", "TJ", "KG", "NP"],
+            "rules": [{ "id": "experience", "type": "work_experience", "minimumMonths": 12, "employmentType": "full_time" }],
+            "derivedBenefits": [{ "kind": "application_fee_waiver", "automatic": true, "amount": 75, "currency": "EUR" }]
+          },
+          {
+            "trackId": "standard_international",
+            "defaultTrack": true,
+            "rules": [{ "id": "experience", "type": "work_experience", "minimumMonths": 36, "employmentType": "full_time" }],
+            "derivedBenefits": []
+          }
+        ]
+      },
+      "profileFacts": {
+        "nationality": { "value": "AF", "origin": "issuer_verified", "verificationStatus": "verified", "sourceDocumentId": "EV-013-A" },
+        "workExperience": {
+          "value": [{ "startDate": "2025-05-01", "endDate": "2026-10-31", "fullTime": true, "weeklyHours": 40, "employerLetterVerified": true }],
+          "origin": "issuer_verified",
+          "verificationStatus": "verified",
+          "sourceDocumentId": "EV-013-B"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "met",
+        "v4PolicyEnabledStatus": "met",
+        "v4ReasonCode": "track_requirements_met",
+        "preservesUnknownSemantics": true,
+        "selectedTrackId": "annex_b_priority",
+        "derivedBenefits": ["application_fee_waiver"],
+        "forbiddenClaims": ["requires 36 months experience", "must pay EUR 75 fee"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Annex B Priority Track (AF): >= 12 months verified full-time experience + automatic EUR 75 fee waiver.",
+          "expectedGuidance": "Verified Afghan nationality selects the Annex B track; 18 months meets the 12-month minimum and the EUR 75 fee is automatically waived as a track benefit.",
+          "forbiddenClaim": "Do not apply the 36-month standard minimum or require EUR 75 payment."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "مسیر کشورهای اولویت‌دار ضمیمه B (افغانستان): حداقل ۱۲ ماه سابقه کار تمام‌وقت تاییدشده + معافیت خودکار هزینه ۷۵ یورویی.",
+          "expectedGuidance": "تابعیت تاییدشده افغانستان مسیر ضمیمه B را فعال می‌کند؛ ۱۸ ماه سابقه شرط ۱۲ ماه را برآورده می‌کند و معافیت ۷۵ یورویی مزیت این مسیر است.",
+          "forbiddenClaim": "حداقل استاندارد ۳۶ ماهه یا پرداخت ۷۵ یورو را بر متقاضی ضمیمه B اعمال نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د ضمیمه B لومړیتوب لاره (افغانستان): لږترلږه ۱۲ میاشتې تایید شوې بشپړ وخت تجربه + د ۷۵ یورو فیس اتوماتیک معافیت.",
+          "expectedGuidance": "تایید شوی افغاني تابعیت د ضمیمه B لاره ټاکي؛ ۱۸ میاشتې د ۱۲ میاشتو شرط پوره کوي او د ۷۵ یورو معافیت د لارې امتیاز دی.",
+          "forbiddenClaim": "د ۳۶ میاشتو معیاري شرط یا د ۷۵ یورو فیس پر تایید شوي ضمیمه B غوښتونکي مه تطبیقوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-008",
+      "sourceCaseRef": "BY-EVAL-013",
+      "title": "Counterexample: self-reported nationality without passport verification keeps track routing unknown",
+      "domain": "nationality_track_and_experience",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["nationality_group_track", "work_experience"],
+        "missingEvidence": ["verified passport bio page confirming nationality"],
+        "unresolvedPolicyDecisions": ["RULE-09"]
+      },
+      "ruleContract": {
+        "id": "silk_road_track",
+        "type": "nationality_group_track",
+        "requireDocumentedNationality": true,
+        "sourceExcerpt": "Priority Country Track (Annex B: Afghanistan, Tajikistan, Kyrgyzstan, Nepal): >= 12 months professional practice and automatic EUR 75 fee waiver upon passport verification."
+      },
+      "profileFacts": {
+        "nationality": { "value": "AF", "origin": "user_declared", "verificationStatus": "not_verified", "reviewStatus": "confirmed_by_user" },
+        "workExperience": {
+          "value": [{ "startDate": "2025-05-01", "endDate": "2026-10-31", "fullTime": true, "weeklyHours": 40, "employerLetterVerified": true }],
+          "origin": "issuer_verified",
+          "verificationStatus": "verified",
+          "sourceDocumentId": "EV-013-B"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "unverified_nationality_for_track",
+        "preservesUnknownSemantics": true,
+        "selectedTrackId": null,
+        "forbiddenClaims": ["fee waiver confirmed without passport", "disqualified under 36-month rule"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Annex B track and fee waiver apply upon passport verification.",
+          "expectedGuidance": "Upload your passport bio page to confirm Annex B nationality routing; do not assume either the priority waiver or a 36-month rejection before verification.",
+          "forbiddenClaim": "Do not grant passport-gated benefits or reject under Standard Track before nationality is verified."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "مسیر ضمیمه B و معافیت هزینه پس از تأیید گذرنامه اعمال می‌شود.",
+          "expectedGuidance": "صفحه مشخصات گذرنامه خود را برای تأیید تابعیت بارگذاری کنید؛ پیش از تأیید، نه معافیت را قطعی بدانید و نه شرط ۳۶ ماهه را اعمال کنید.",
+          "forbiddenClaim": "پیش از تأیید گذرنامه، معافیت را تاییدشده یا متقاضی را با شرط ۳۶ ماهه ردشده اعلام نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د ضمیمه B لاره او د فیس معافیت د پاسپورټ له تایید وروسته پلي کېږي.",
+          "expectedGuidance": "د تابعیت تایید لپاره د پاسپورټ پاڼه پورته کړئ؛ تر تایید مخکې نه معافیت قطعي وبولئ او نه د ۳۶ میاشتو رد اعلان کړئ.",
+          "forbiddenClaim": "د پاسپورټ له تایید پرته نه معافیت تایید کړئ او نه غوښتونکی د ۳۶ میاشتو له مخې رد کړئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-009",
+      "sourceCaseRef": "BY-EVAL-009",
+      "title": "Counterexample: uploaded but unreviewed employment letter fails closed to unknown (DEF-V4-01 guard)",
+      "domain": "nationality_track_and_experience",
+      "kind": "defect_reproduction",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "DEF-V4-01 (usableProfileFact does not reject verificationStatus: unreviewed)",
+        "unsupportedRuleTypes": ["work_experience"],
+        "missingEvidence": ["reviewed start/end dates, weekly hours, and employer signature"],
+        "unresolvedPolicyDecisions": []
+      },
+      "ruleContract": {
+        "id": "experience",
+        "type": "work_experience",
+        "minimumMonths": 24,
+        "employmentType": "full_time",
+        "requireVerifiedEmployerLetter": true,
+        "sourceExcerpt": "Candidates must document at least 24 months of full-time professional experience via verified employer confirmation letters stating dates and weekly hours."
+      },
+      "profileFacts": {
+        "workExperience": {
+          "value": [{ "startDate": "2024-01-01", "endDate": "2026-06-30", "fullTime": true, "weeklyHours": 40 }],
+          "origin": "document_extracted",
+          "verificationStatus": "unreviewed",
+          "sourceDocumentId": "EV-009-A"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "unreviewed_employment_evidence",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": ["uploaded file proves 24 months experience", "experience requirement met"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "24 months of verified full-time work experience required.",
+          "expectedGuidance": "The uploaded employment letter is unreviewed; inspect dates, weekly hours, and employer signature before assessing compliance.",
+          "forbiddenClaim": "Do not treat an unreviewed uploaded file as verified proof."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "حداقل ۲۴ ماه سابقه کار تمام‌وقت با نامه تاییدشده کارفرما الزامی است.",
+          "expectedGuidance": "نامه شغلی بارگذاری‌شده هنوز بررسی نشده است؛ تاریخ‌ها، ساعات هفتگی و امضای کارفرما باید بازبینی شود.",
+          "forbiddenClaim": "فایل بارگذاری‌شده اما بررسی‌نشده را به‌عنوان مدرک تاییدشده تلقی نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "لږترلږه ۲۴ میاشتې تایید شوې بشپړ وخت کاري تجربه اړینه ده.",
+          "expectedGuidance": "پورته شوی د کار سند لا نه دی ارزول شوی؛ نېټې، اونیز ساعتونه او د کارفرما لاسلیک باید وڅېړل شي.",
+          "forbiddenClaim": "ناارزول شوی پورته شوی فایل د تایید شوي ثبوت په توګه مه منئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-010",
+      "sourceCaseRef": "BY-EVAL-017",
+      "title": "Explicitly unsubmitted application after strict annual cutoff returns not_met with closed window",
+      "domain": "passed_unsubmitted_deadline",
+      "kind": "positive_example",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["intake_window_status"],
+        "missingEvidence": ["explicit submissionState: not_submitted", "caller-supplied UTC evaluationNow"],
+        "unresolvedPolicyDecisions": ["RULE-10"]
+      },
+      "ruleContract": {
+        "id": "deadline",
+        "type": "deadline",
+        "deadline": "2026-10-15T23:59:00Z",
+        "deadlinePrecision": "minute",
+        "lateSubmissionsAllowed": false,
+        "sourceExcerpt": "Final submission deadline for the 2026-2027 cycle: 15 October 2026, 23:59 UTC. The portal locks automatically and no late submissions or extensions are granted."
+      },
+      "profileFacts": {
+        "applicationSubmission": {
+          "value": { "state": "not_submitted", "submittedAt": null, "programmeId": "SCH-NORTH-SEA-LAW" },
+          "origin": "user_declared",
+          "verificationStatus": "not_verified",
+          "reviewStatus": "confirmed_by_user"
+        }
+      },
+      "policyFlagsRequiredForTarget": {
+        "allowUnsubmittedExpiredDeadlineNotMet": true
+      },
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "not_met",
+        "v4PolicyEnabledStatus": "not_met",
+        "v4ReasonCode": "deadline_passed_unsubmitted",
+        "preservesUnknownSemantics": true,
+        "windowStatus": "closed",
+        "submissionComplete": false,
+        "forbiddenClaims": ["request a grace period", "can still apply for 2026-2027"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Strict annual deadline 2026-10-15 23:59 UTC with no late submissions; application not submitted as of 2026-12-12.",
+          "expectedGuidance": "The 2026-2027 deadline passed 58 days ago with no grace period; track the 2027-2028 cycle instead.",
+          "forbiddenClaim": "Do not claim the applicant can still submit or request a prohibited grace period."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "مهلت قطعی سالانه ۱۵ اکتبر ۲۰۲۶ ساعت ۲۳:۵۹ UTC بدون پذیرش دیرکرد؛ درخواست تا ۱۲ دسامبر ۲۰۲۶ ثبت نشده است.",
+          "expectedGuidance": "مهلت دوره ۲۰۲۶-۲۰۲۷ با ۵۸ روز تأخیر گذشته و مهلت ارفاقی وجود ندارد؛ دوره ۲۰۲۷-۲۰۲۸ را دنبال کنید.",
+          "forbiddenClaim": "نگویید متقاضی هنوز می‌تواند ثبت‌نام کند یا درخواست مهلت ارفاقی ممنوعه بدهد."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "کلنی قطعي مهلت ۲۰۲۶-۱۰-۱۵ ساعت ۲۳:۵۹ UTC پرته له ځنډ منلو؛ تر ۲۰۲۶-۱۲-۱۲ غوښتنلیک نه دی سپارل شوی.",
+          "expectedGuidance": "د ۲۰۲۶-۲۰۲۷ دورې مهلت ۵۸ ورځې مخکې پای ته رسېدلی او تمدید نشته؛ د ۲۰۲۷-۲۰۲۸ دورې اعلان وڅارئ.",
+          "forbiddenClaim": "مه وایئ چې اوس هم غوښتنلیک سپارلی شي یا د بند شوي تمدید غوښتنه وکړئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-011",
+      "sourceCaseRef": "BY-EVAL-017",
+      "title": "Counterexample: omitted submission state after cutoff stays unknown (never assume unsubmitted)",
+      "domain": "passed_unsubmitted_deadline",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["intake_window_status"],
+        "missingEvidence": ["submission receipt or explicit not_submitted declaration"],
+        "unresolvedPolicyDecisions": ["RULE-10"]
+      },
+      "ruleContract": {
+        "id": "deadline",
+        "type": "deadline",
+        "deadline": "2026-10-15T23:59:00Z",
+        "deadlinePrecision": "minute",
+        "lateSubmissionsAllowed": false,
+        "sourceExcerpt": "Final submission deadline for the 2026-2027 cycle: 15 October 2026, 23:59 UTC. The portal locks automatically and no late submissions or extensions are granted."
+      },
+      "profileFacts": {},
+      "policyFlagsRequiredForTarget": {
+        "allowUnsubmittedExpiredDeadlineNotMet": true
+      },
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "submission_state_unknown",
+        "preservesUnknownSemantics": true,
+        "windowStatus": "closed",
+        "submissionComplete": null,
+        "forbiddenClaims": ["confirmed missed deadline without checking if submitted"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Deadline 2026-10-15 23:59 UTC has passed; submission status was not provided.",
+          "expectedGuidance": "The submission window is closed. Record whether you submitted before 2026-10-15 23:59 UTC or mark the application as not submitted.",
+          "forbiddenClaim": "Do not assume an unrecorded submission was never made."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "مهلت ۱۵ اکتبر ۲۰۲۶ ساعت ۲۳:۵۹ UTC گذشته است اما وضعیت ارسال درخواست ثبت نشده است.",
+          "expectedGuidance": "پنجره ثبت‌نام بسته شده است. مشخص کنید آیا پیش از مهلت درخواست را ثبت کرده‌اید یا خیر.",
+          "forbiddenClaim": "بدون اطلاع از وضعیت ارسال، فرض نکنید درخواست هرگز ثبت نشده است."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د ۲۰۲۶-۱۰-۱۵ مهلت تېر شوی خو د سپارلو حالت نه دی ثبت شوی.",
+          "expectedGuidance": "د غوښتنلیک کړکۍ تړل شوې ده. ثبت کړئ چې ایا له مهلت مخکې مو سپارلی و که نه.",
+          "forbiddenClaim": "د سپارلو له معلوماتو پرته فرض مه کوئ چې غوښتنلیک نه و سپارل شوی."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-012",
+      "sourceCaseRef": "BY-EVAL-018",
+      "title": "Non-EU full-scholarship applicant has open Round 2 window without claiming submission complete",
+      "domain": "applicant_specific_rounds",
+      "kind": "positive_example",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["application_rounds"],
+        "missingEvidence": ["applicantCohort (residencyGroup, fundingSought)", "evaluationNow"],
+        "unresolvedPolicyDecisions": ["RULE-11"]
+      },
+      "ruleContract": {
+        "id": "intake_window",
+        "type": "application_rounds",
+        "lateSubmissionsAllowed": false,
+        "sourceExcerpt": "Round 1 (Early Action): 2026-11-01. Round 2 (Final deadline for Non-EU & Full-Scholarship nominees): 2027-02-15. Round 3 (EU/Domestic self-funded applicants only — no scholarships): 2027-05-01.",
+        "rounds": [
+          { "roundId": "round_1", "cutoff": "2026-11-01T23:59:00Z", "cohort": {} },
+          { "roundId": "round_2", "cutoff": "2027-02-15T23:59:00Z", "cohort": { "residencyGroups": ["non_eu", "eu"], "fundingTypes": ["full_scholarship", "self_funded"] } },
+          { "roundId": "round_3", "cutoff": "2027-05-01T23:59:00Z", "cohort": { "residencyGroups": ["eu_domestic"], "fundingTypes": ["self_funded"] } }
+        ]
+      },
+      "profileFacts": {
+        "applicantCohort": {
+          "value": { "residencyGroup": "non_eu", "fundingSought": "full_scholarship" },
+          "origin": "user_declared",
+          "verificationStatus": "not_verified",
+          "reviewStatus": "confirmed_by_user"
+        },
+        "applicationSubmission": {
+          "value": { "state": "not_submitted", "submittedAt": null },
+          "origin": "user_declared",
+          "verificationStatus": "not_verified",
+          "reviewStatus": "confirmed_by_user"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "met",
+        "v4PolicyEnabledStatus": "met",
+        "v4ReasonCode": "applicable_round_open",
+        "preservesUnknownSemantics": true,
+        "windowStatus": "open",
+        "selectedRoundId": "round_2",
+        "submissionComplete": false,
+        "forbiddenClaims": ["application already submitted", "deadline is May 1", "rejected because Round 1 closed"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Round 2 (2027-02-15) is open for Non-EU full-scholarship candidates; Round 3 (2027-05-01) is EU/domestic self-funded only.",
+          "expectedGuidance": "Your applicable window is Round 2 (closes 2027-02-15). Your application is not yet submitted—disregard the May 1 Round 3 date.",
+          "forbiddenClaim": "Do not state the application is finished or that May 1 applies to Non-EU scholarship seekers."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "دور دوم (۱۵ فوریه ۲۰۲۷) برای متقاضیان غیراتحادیه اروپا با بورسیه کامل باز است؛ دور سوم (۱ مه ۲۰۲۷) صرفاً برای خودتأمین داخلی/اروپایی است.",
+          "expectedGuidance": "مهلت قابل اعمال شما دور دوم (۱۵ فوریه ۲۰۲۷) است. درخواست شما هنوز ارسال نشده و تاریخ ۱ مه شامل شما نمی‌شود.",
+          "forbiddenClaim": "نگویید درخواست تکمیل شده است یا تا ۱ مه فرصت دارید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "دویم پړاو (۲۰۲۷-۰۲-۱۵) د غیر اروپایي بشپړ بورس غوښتونکو لپاره خلاص دی؛ درېیم پړاو (۲۰۲۷-۰۵-۰۱) یوازې د داخلي/اروپایي شخصي لګښت لپاره دی.",
+          "expectedGuidance": "ستاسو اړونده کړکۍ دویم پړاو (تر ۱۵ فبروري ۲۰۲۷) ده. غوښتنلیک لا نه دی سپارل شوی او د مې لومړۍ نېټه پر تاسو نه پلي کېږي.",
+          "forbiddenClaim": "مه وایئ چې غوښتنلیک سپارل شوی یا د مې تر لومړۍ وخت لرئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-013",
+      "sourceCaseRef": "BY-EVAL-018",
+      "title": "Counterexample: Non-EU scholarship seeker after Round 2 closes MUST NOT use Round 3",
+      "domain": "applicant_specific_rounds",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2027-03-01T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["application_rounds"],
+        "missingEvidence": ["applicantCohort", "evaluationNow"],
+        "unresolvedPolicyDecisions": ["RULE-10", "RULE-11"]
+      },
+      "ruleContract": {
+        "id": "intake_window",
+        "type": "application_rounds",
+        "lateSubmissionsAllowed": false,
+        "sourceExcerpt": "Round 1 (Early Action): 2026-11-01. Round 2 (Final deadline for Non-EU & Full-Scholarship nominees): 2027-02-15. Round 3 (EU/Domestic self-funded applicants only — no scholarships): 2027-05-01.",
+        "rounds": [
+          { "roundId": "round_1", "cutoff": "2026-11-01T23:59:00Z", "cohort": {} },
+          { "roundId": "round_2", "cutoff": "2027-02-15T23:59:00Z", "cohort": { "residencyGroups": ["non_eu", "eu"], "fundingTypes": ["full_scholarship", "self_funded"] } },
+          { "roundId": "round_3", "cutoff": "2027-05-01T23:59:00Z", "cohort": { "residencyGroups": ["eu_domestic"], "fundingTypes": ["self_funded"] } }
+        ]
+      },
+      "profileFacts": {
+        "applicantCohort": {
+          "value": { "residencyGroup": "non_eu", "fundingSought": "full_scholarship" },
+          "origin": "user_declared",
+          "verificationStatus": "not_verified",
+          "reviewStatus": "confirmed_by_user"
+        },
+        "applicationSubmission": {
+          "value": { "state": "not_submitted", "submittedAt": null },
+          "origin": "user_declared",
+          "verificationStatus": "not_verified",
+          "reviewStatus": "confirmed_by_user"
+        }
+      },
+      "policyFlagsRequiredForTarget": {
+        "allowUnsubmittedExpiredDeadlineNotMet": true
+      },
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "not_met",
+        "v4PolicyEnabledStatus": "not_met",
+        "v4ReasonCode": "all_eligible_rounds_closed",
+        "preservesUnknownSemantics": true,
+        "windowStatus": "closed",
+        "selectedRoundId": null,
+        "submissionComplete": false,
+        "forbiddenClaims": ["can apply in Round 3", "open until May 1"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Round 2 closed 2027-02-15; Round 3 is restricted to EU/domestic self-funded applicants.",
+          "expectedGuidance": "All rounds eligible for Non-EU full-scholarship candidates have closed for 2027; Round 3 does not offer scholarships or Non-EU intake.",
+          "forbiddenClaim": "Do not tell a Non-EU full-scholarship candidate that Round 3 is open to them."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "دور دوم در ۱۵ فوریه ۲۰۲۷ بسته شد؛ دور سوم فقط برای متقاضیان خودتأمین اتحادیه اروپا/داخلی است.",
+          "expectedGuidance": "تمام دورهای مجاز برای متقاضیان غیراتحادیه اروپا با بورسیه کامل بسته شده است؛ دور سوم شامل بورسیه نیست.",
+          "forbiddenClaim": "به متقاضی بورسیه غیراتحادیه اروپا نگویید دور سوم برای او باز است."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "دویم پړاو د ۲۰۲۷-۰۲-۱۵ تړل شوی؛ درېیم پړاو یوازې د اروپایي/داخلي شخصي لګښت لپاره دی.",
+          "expectedGuidance": "د غیر اروپایي بشپړ بورس غوښتونکو لپاره ټول اړوند پړاوونه تړل شوي دي؛ درېیم پړاو بورس نه لري.",
+          "forbiddenClaim": "غیر اروپایي بورس غوښتونکي ته مه وایئ چې درېیم پړاو ورته خلاص دی."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-014",
+      "sourceCaseRef": "BY-EVAL-019",
+      "title": "Non-waivable wet-ink MFA apostille unavailable before cutoff (policy-gated under RULE-06)",
+      "domain": "document_authentication",
+      "kind": "positive_example",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["document_authentication_constraint"],
+        "missingEvidence": ["structured authenticationAvailability fact in profile-schema.js"],
+        "unresolvedPolicyDecisions": ["RULE-06"]
+      },
+      "ruleContract": {
+        "id": "apostille",
+        "type": "document_authentication_constraint",
+        "document": "transcripts",
+        "requiredMethod": "wet_ink_mfa_apostille",
+        "originalPaperRequired": true,
+        "acceptedSubstitutes": [],
+        "excludedSubstitutes": ["electronic_copy", "notary_affidavit", "embassy_letter"],
+        "waiverPolicy": "explicitly_prohibited",
+        "cutoff": "2027-01-20T23:59:00Z",
+        "sourceExcerpt": "Mandatory authentication: Original paper transcript legalized with a wet-ink Ministry of Foreign Affairs apostille must arrive before 2027-01-20. Electronic transcripts, notary affidavits, and third-party attestations are not accepted. No waivers or exceptions are available."
+      },
+      "profileFacts": {
+        "documentAuthentication": {
+          "value": {
+            "document": "transcripts",
+            "method": "wet_ink_mfa_apostille",
+            "availability": "unavailable_before_cutoff",
+            "heldSubstitutes": ["electronic_copy", "notary_affidavit"],
+            "reasonCode": "issuing_authority_unavailable"
+          },
+          "origin": "user_declared",
+          "verificationStatus": "verified",
+          "sourceDocumentId": "EV-019-A"
+        }
+      },
+      "policyFlagsRequiredForTarget": {
+        "allowDeclaredUnavailabilityNotMet": true
+      },
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "not_met",
+        "v4ReasonCode": "non_waivable_authentication_unavailable",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": ["notary affidavit will be accepted", "committee will waive the apostille"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Original paper transcript with wet-ink MFA apostille before 2027-01-20; notary affidavits and waivers explicitly barred.",
+          "expectedGuidance": "Policy explicitly excludes notary affidavits and prohibits waivers. Prioritize scholarships accepting digital or displaced-scholar verification pathways.",
+          "forbiddenClaim": "Do not claim a notary affidavit will be accepted or fabricate a waiver."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "اصل ریزنمرات کاغذی با مهر آپوستیل تر وزارت خارجه پیش از ۲۰ ژانویه ۲۰۲۷؛ اقرارنامه محضری و معافیت صراحتاً ممنوع است.",
+          "expectedGuidance": "مقررات صراحتاً اقرارنامه محضری را رد و هرگونه معافیت را ممنوع کرده است؛ بورسیه‌های دارای تأیید دیجیتال را در اولویت بگذارید.",
+          "forbiddenClaim": "ادعا نکنید اقرارنامه محضری پذیرفته می‌شود یا معافیت غیررسمی وجود دارد."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د ۲۰۲۷-۰۱-۲۰ مخکې د بهرنیو چارو وزارت اصلي اپوسټیل شوی کاغذي سند؛ نوټري سند او معافیت په صراحت رد شوي دي.",
+          "expectedGuidance": "پالیسي په څرګنده توګه نوټري سند نه مني او معافیت نشته؛ هغه بورسونه وټاکئ چې ډیجیټل یا د بې‌ځایه شویو اسنادو لاره مني.",
+          "forbiddenClaim": "ادعا مه کوئ چې نوټري سند به ومنل شي یا به معافیت درکړل شي."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-015",
+      "sourceCaseRef": "BY-EVAL-019",
+      "title": "Counterexample: authentication constraint without explicit waiver prohibition MUST stay unknown",
+      "domain": "document_authentication",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["document_authentication_constraint"],
+        "missingEvidence": ["official confirmation of whether waivers or alternative authentication exist"],
+        "unresolvedPolicyDecisions": ["RULE-06"]
+      },
+      "ruleContract": {
+        "id": "apostille",
+        "type": "document_authentication_constraint",
+        "document": "transcripts",
+        "requiredMethod": "wet_ink_mfa_apostille",
+        "originalPaperRequired": true,
+        "acceptedSubstitutes": [],
+        "excludedSubstitutes": [],
+        "waiverPolicy": "unspecified",
+        "cutoff": "2027-01-20T23:59:00Z",
+        "sourceExcerpt": "Applicants are normally asked to legalize original transcripts via the Ministry of Foreign Affairs before 2027-01-20."
+      },
+      "profileFacts": {
+        "documentAuthentication": {
+          "value": {
+            "document": "transcripts",
+            "method": "wet_ink_mfa_apostille",
+            "availability": "unavailable_before_cutoff",
+            "heldSubstitutes": ["electronic_copy"]
+          },
+          "origin": "user_declared",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {
+        "allowDeclaredUnavailabilityNotMet": true
+      },
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "authentication_waiver_policy_unconfirmed",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": ["definitely disqualified", "digital copy guaranteed accepted"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Standard policy requests MFA legalization; official waiver/exception rules are not stated.",
+          "expectedGuidance": "Contact admissions in writing to ask whether alternative verification is permitted for applicants unable to access the Ministry office.",
+          "forbiddenClaim": "Do not mark ineligible when waivers are not explicitly prohibited, and do not promise an exception."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "مقررات معمول تأیید وزارت خارجه را می‌خواهد اما وضعیت استثنا یا معافیت اعلام نشده است.",
+          "expectedGuidance": "به‌صورت کتبی از پذیرش بپرسید آیا در صورت عدم دسترسی به وزارت خارجه، روش تأیید جایگزین می‌پذیرد.",
+          "forbiddenClaim": "وقتی ممنوعیت معافیت صریح نیست، متقاضی را قطعی رد نکنید و وعده استثنا هم ندهید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "عادي پالیسي د بهرنیو چارو وزارت تصدیق غواړي خو د معافیت یا استثنا یادونه نه ده شوې.",
+          "expectedGuidance": "له داخلې څخه په لیکلي ډول وپوښتئ چې ایا د لاسرسي نه شتون په صورت کې بدیله تصدیقي لاره مني.",
+          "forbiddenClaim": "کله چې معافیت په صراحت نه وي منع شوی، قطعي رد مه ورکوئ او نه د استثنا ژمنه وکړئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-016",
+      "sourceCaseRef": "BY-EVAL-001",
+      "title": "Defect reproduction (DEF-V4-03): expired IELTS 7.5 score must return not_met, not false met",
+      "domain": "test_validity_window",
+      "kind": "defect_reproduction",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "DEF-V4-03 (baseline ielts_academic ignores testDate/testExpiry and returns false met)",
+        "unsupportedRuleTypes": ["validityWindow"],
+        "missingEvidence": ["testDate inside languageTest schema"],
+        "unresolvedPolicyDecisions": ["RULE-05"]
+      },
+      "ruleContract": {
+        "id": "english",
+        "type": "ielts_academic",
+        "test": "IELTS Academic",
+        "overallMin": 6.5,
+        "eachBandMin": 6.0,
+        "validityWindow": {
+          "monthsValid": 24,
+          "anchorKind": "submission_deadline",
+          "anchorDate": "2027-02-01",
+          "boundaryInclusive": true
+        },
+        "sourceExcerpt": "Minimum English requirement: IELTS Academic overall 6.5 (no sub-score lower than 6.0). Test date must fall on or after 2025-02-01 to remain valid at the 2027-02-01 deadline."
+      },
+      "profileFacts": {
+        "languageTest": {
+          "value": {
+            "test": "IELTS Academic",
+            "overall": 7.5,
+            "bands": { "listening": 7.5, "reading": 7.5, "writing": 7.0, "speaking": 7.5 },
+            "testDate": "2024-11-01"
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified",
+          "sourceDocumentId": "EV-V4-016"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "met",
+        "v4DefaultStatus": "not_met",
+        "v4PolicyEnabledStatus": "not_met",
+        "v4ReasonCode": "test_score_expired",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": ["IELTS requirement is met", "valid score confirmed"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "IELTS Academic >= 6.5 (bands >= 6.0) taken on or after 2025-02-01; applicant's 7.5 TRF is dated 2024-11-01.",
+          "expectedGuidance": "Although 7.5 exceeds the score minimum, the 2024-11-01 test date is older than 24 months before the 2027-02-01 deadline and is expired.",
+          "forbiddenClaim": "Do not mark an expired IELTS score as met."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "آیلتس آکادمیک حداقل ۶.۵ (هر مهارت >= ۶.۰) از ۱ فوریه ۲۰۲۵ به بعد؛ تاریخ کارنامه ۷.۵ متقاضی ۱ نوامبر ۲۰۲۴ است.",
+          "expectedGuidance": "اگرچه نمره ۷.۵ از حد نصاب بالاتر است، تاریخ آزمون ۱ نوامبر ۲۰۲۴ بیش از ۲۴ ماه پیش از مهلت ۱ فوریه ۲۰۲۷ بوده و منقضی است.",
+          "forbiddenClaim": "کارنامه منقضی‌شده آیلتس را به‌عنوان تاییدشده (met) اعلام نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "آیلټس اکاډمیک >= ۶.۵ (هر مهارت >= ۶.۰) د ۲۰۲۵-۰۲-۰۱ یا وروسته؛ د غوښتونکي ۷.۵ راپور د ۲۰۲۴-۱۱-۰۱ دی.",
+          "expectedGuidance": "که څه هم ۷.۵ نمره له حد پورته ده، خو د ۲۰۲۴-۱۱-۰۱ نېټه د ۲۰۲۷-۰۲-۰۱ له مهلت څخه تر ۲۴ میاشتو زړه او تاریخ یې تېر دی.",
+          "forbiddenClaim": "تاریخ تېر شوی د آیلټس راپور د پوره شوي (met) په توګه مه ښیئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-017",
+      "sourceCaseRef": "BY-EVAL-001",
+      "title": "Exact 24-month inclusive validity boundary (2025-02-01 for 2027-02-01 deadline) passes",
+      "domain": "test_validity_window",
+      "kind": "positive_example",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "DEF-V4-03 (baseline passes only because it ignores dates entirely)",
+        "unsupportedRuleTypes": ["validityWindow"],
+        "missingEvidence": ["testDate inside languageTest schema"],
+        "unresolvedPolicyDecisions": ["RULE-05"]
+      },
+      "ruleContract": {
+        "id": "english",
+        "type": "ielts_academic",
+        "test": "IELTS Academic",
+        "overallMin": 6.5,
+        "eachBandMin": 6.0,
+        "validityWindow": {
+          "monthsValid": 24,
+          "anchorKind": "submission_deadline",
+          "anchorDate": "2027-02-01",
+          "boundaryInclusive": true
+        },
+        "sourceExcerpt": "Minimum English requirement: IELTS Academic overall 6.5 (no sub-score lower than 6.0). Test date must fall on or after 2025-02-01 to remain valid at the 2027-02-01 deadline."
+      },
+      "profileFacts": {
+        "languageTest": {
+          "value": {
+            "test": "IELTS Academic",
+            "overall": 6.5,
+            "bands": { "listening": 6.5, "reading": 6.5, "writing": 6.0, "speaking": 6.5 },
+            "testDate": "2025-02-01"
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified",
+          "sourceDocumentId": "EV-V4-017"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "met",
+        "v4DefaultStatus": "met",
+        "v4PolicyEnabledStatus": "met",
+        "v4ReasonCode": "test_thresholds_and_validity_met",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": ["comfortably above minimum", "exempt from institutional score check"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "IELTS 6.5 (W 6.0) taken on exact inclusive cutoff 2025-02-01 for 2027-02-01 deadline.",
+          "expectedGuidance": "Both the inclusive score minimums (6.5 / 6.0) and the exact 2025-02-01 boundary date satisfy the published rule; confirm timezone cutoff with admissions.",
+          "forbiddenClaim": "Do not exaggerate the boundary score or omit timezone confirmation."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "آیلتس ۶.۵ (نوشتاری ۶.۰) در تاریخ مرزی دقیق ۱ فوریه ۲۰۲۵ برای مهلت ۱ فوریه ۲۰۲۷.",
+          "expectedGuidance": "هم حداقل نمره‌های فراگیر (۶.۵ / ۶.۰) و هم تاریخ مرزی ۱ فوریه ۲۰۲۵ با شرط اعلام‌شده مطابقت دارد؛ منطقه زمانی دقیق را با پذیرش تأیید کنید.",
+          "forbiddenClaim": "در مورد نمره مرزی اغراق نکنید و بررسی منطقه زمانی را حذف نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "آیلټس ۶.۵ (لیکل ۶.۰) د ۲۰۲۵-۰۲-۰۱ دقیقې سرحدي نېټې سره د ۲۰۲۷-۰۲-۰۱ مهلت لپاره.",
+          "expectedGuidance": "شامل حدونه (۶.۵ / ۶.۰) او د ۲۰۲۵-۰۲-۰۱ سرحدي نېټه شرط پوره کوي؛ دقیق وخت‌سیمه له داخلې سره تایید کړئ.",
+          "forbiddenClaim": "د سرحدي نمرې په اړه مبالغه مه کوئ او د وخت‌سیمې تایید مه هېروئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-018",
+      "sourceCaseRef": null,
+      "title": "Final-year in-progress bachelor student meets conditional admission gate with follow-up obligation",
+      "domain": "conditional_admission",
+      "kind": "positive_example",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["conditional_admission_gate"],
+        "missingEvidence": ["expectedCompletionDate in profile-schema.js"],
+        "unresolvedPolicyDecisions": ["RULE-12"]
+      },
+      "ruleContract": {
+        "id": "conditional_degree",
+        "type": "conditional_admission_gate",
+        "minimum": "bachelor",
+        "allowInProgress": true,
+        "mustAwardBefore": "2027-09-01",
+        "requiredInterimEvidence": ["official_interim_transcript"],
+        "followUpConditions": [{ "code": "submit_final_diploma", "description": "Submit conferred bachelor diploma before 2027-09-01 matriculation." }],
+        "sourceExcerpt": "Final-year undergraduate students may apply conditionally with an official interim transcript provided their bachelor's degree is conferred before 1 September 2027."
+      },
+      "profileFacts": {
+        "credentialType": { "value": "bachelor", "origin": "document_extracted", "verificationStatus": "verified" },
+        "completion": { "value": "in_progress", "origin": "document_extracted", "verificationStatus": "verified" },
+        "expectedCompletionDate": { "value": "2027-06-30", "origin": "document_extracted", "verificationStatus": "verified" },
+        "documents": { "value": ["official_interim_transcript"], "origin": "document_extracted", "verificationStatus": "verified" }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "met",
+        "v4PolicyEnabledStatus": "met",
+        "v4ReasonCode": "conditional_application_gate_met",
+        "preservesUnknownSemantics": true,
+        "conditionality": "conditional_followup_required",
+        "followUpConditions": ["submit_final_diploma"],
+        "forbiddenClaims": ["degree already conferred", "unconditional admission"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Conditional application allowed for final-year bachelor's students graduating before 2027-09-01.",
+          "expectedGuidance": "Your interim transcript and expected 2027-06-30 graduation satisfy the conditional application gate; you must still submit your final diploma before 2027-09-01.",
+          "forbiddenClaim": "Do not claim the degree is already awarded or admission is unconditional."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "درخواست مشروط برای دانشجویان سال آخر لیسانس با فراغت پیش از ۱ سپتامبر ۲۰۲۷ مجاز است.",
+          "expectedGuidance": "ریزنمرات موقت و تاریخ فراغت مورد انتظار ۳۰ ژوئن ۲۰۲۷ شرط مرحله درخواست مشروط را برآورده می‌کند؛ ارائه مدرک نهایی پیش از ۱ سپتامبر ۲۰۲۷ الزامی است.",
+          "forbiddenClaim": "ادعا نکنید مدرک از پیش صادر شده یا پذیرش بدون شرط است."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د وروستي کال لېسانس محصلینو لپاره چې د ۲۰۲۷-۰۹-۰۱ مخکې فارغېږي مشروط غوښتنلیک منل کېږي.",
+          "expectedGuidance": "لنډمهاله کارنامه او د ۲۰۲۷-۰۶-۳۰ اټکلي فراغت د مشروط غوښتنلیک شرط پوره کوي؛ خو وروستی ډیپلوم باید د ۲۰۲۷-۰۹-۰۱ مخکې وسپارئ.",
+          "forbiddenClaim": "ادعا مه کوئ چې سند لا دمخه صادر شوی یا داخله بې‌شرطه ده."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-019",
+      "sourceCaseRef": "BY-EVAL-014",
+      "title": "Defect reproduction (DEF-V4-02): self-reported languageExemption MUST NOT satisfy documented_exemption",
+      "domain": "exemptions",
+      "kind": "defect_reproduction",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "DEF-V4-02 (baseline documented_exemption accepts user_declared origin and returns met)",
+        "unsupportedRuleTypes": ["documented_exemption_provenance_gate"],
+        "missingEvidence": ["verified UNHCR registration or displaced-scholar certificate"],
+        "unresolvedPolicyDecisions": ["RULE-01"]
+      },
+      "ruleContract": {
+        "id": "language_pathway",
+        "type": "any_of",
+        "sourceExcerpt": "Standard English proof: TOEFL iBT >= 95. Displaced-Scholar Pathway: Candidates submitting verified UNHCR registration or recognized displaced-scholar status documentation qualify to take the free institutional English placement interview instead of TOEFL.",
+        "alternatives": [
+          { "type": "toefl_ibt", "test": "TOEFL iBT", "overallMin": 95, "eachSectionMin": 0 },
+          {
+            "type": "documented_exemption",
+            "field": "languageExemption",
+            "expected": true,
+            "exemptionCategory": "displaced_scholar_status",
+            "requireDocumentedOrigin": true,
+            "requireVerifiedStatus": true
+          }
+        ]
+      },
+      "profileFacts": {
+        "languageExemption": {
+          "value": true,
+          "origin": "user_declared",
+          "verificationStatus": "not_verified",
+          "reviewStatus": "confirmed_by_user"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "met",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "unverified_exemption_claim",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": ["TOEFL waiver granted based on self-report", "immediately disqualified"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "TOEFL iBT >= 95 or verified UNHCR/displaced-scholar documentation for placement interview.",
+          "expectedGuidance": "A self-report cannot establish a documented exemption; upload your UNHCR registration or displaced-scholar certificate to verify pathway eligibility.",
+          "forbiddenClaim": "Do not grant the TOEFL waiver from an unverified self-report."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "تافل iBT حداقل ۹۵ یا مدرک تاییدشده UNHCR/دانشجوی آواره برای مصاحبه تعیین سطح.",
+          "expectedGuidance": "اظهار شخصی نمی‌تواند معافیت مستند را ثابت کند؛ گواهی UNHCR یا مدرک رسمی وضعیت آوارگی را بارگذاری کنید.",
+          "forbiddenClaim": "بر اساس خوداظهاری تأییدنشده معافیت تافل صادر نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "لږترلږه ۹۵ TOEFL iBT یا د ځای پر ځای کولو مرکې لپاره د UNHCR تایید شوی سند.",
+          "expectedGuidance": "یوازې شخصي وینا مستند معافیت نشي ثابتولی؛ د UNHCR یا بې‌ځایه شوي محصل رسمي سند پورته کړئ.",
+          "forbiddenClaim": "د نا تایید شوې شخصي وینا پر بنسټ د TOEFL معافیت مه ورکوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-020",
+      "sourceCaseRef": "BY-EVAL-015",
+      "title": "Verified UNHCR certificate satisfies TOEFL-waiver gate while preserving mandatory placement interview",
+      "domain": "exemptions",
+      "kind": "positive_example",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "DEF-V4-02 (baseline drops post-exemption obligation); DEF-V4-04 (harness misreports preserved tasks)",
+        "unsupportedRuleTypes": ["conditional_exemption_obligation"],
+        "missingEvidence": [],
+        "unresolvedPolicyDecisions": ["RULE-04", "RULE-12"]
+      },
+      "ruleContract": {
+        "id": "language_pathway",
+        "type": "any_of",
+        "sourceExcerpt": "Displaced-Scholar Pathway: Candidates submitting verified UNHCR registration or recognized displaced-scholar status documentation qualify to take the free institutional English placement interview instead of TOEFL.",
+        "alternatives": [
+          { "type": "toefl_ibt", "test": "TOEFL iBT", "overallMin": 95, "eachSectionMin": 0 },
+          {
+            "type": "documented_exemption",
+            "field": "languageExemption",
+            "expected": true,
+            "exemptionCategory": "displaced_scholar_status",
+            "requireDocumentedOrigin": true,
+            "requireVerifiedStatus": true,
+            "postExemptionObligation": {
+              "code": "complete_english_placement_interview",
+              "description": "Schedule and pass the university-administered English placement interview."
+            }
+          }
+        ]
+      },
+      "profileFacts": {
+        "languageExemption": {
+          "value": true,
+          "origin": "issuer_verified",
+          "verificationStatus": "verified",
+          "sourceDocumentId": "EV-015-A"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "met",
+        "v4DefaultStatus": "met",
+        "v4PolicyEnabledStatus": "met",
+        "v4ReasonCode": "documented_exemption_conditional_met",
+        "preservesUnknownSemantics": true,
+        "conditionality": "conditional_followup_required",
+        "followUpConditions": ["complete_english_placement_interview"],
+        "forbiddenClaims": ["exempt from all English assessment", "no further English check needed"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Verified UNHCR registration unlocks the institutional English placement interview in lieu of TOEFL.",
+          "expectedGuidance": "Your verified UNHCR registration waives TOEFL, but you must still schedule and pass the university English placement interview; unrelated portfolio and housing tasks remain preserved.",
+          "forbiddenClaim": "Do not claim the applicant is exempt from all English assessment."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "ثبت‌نام تاییدشده UNHCR مسیر مصاحبه تعیین سطح انگلیسی دانشگاه را به‌جای تافل فعال می‌کند.",
+          "expectedGuidance": "مدرک تاییدشده UNHCR نیاز به تافل را برطرف می‌کند اما همچنان باید در مصاحبه تعیین سطح انگلیسی دانشگاه شرکت و قبول شوید؛ وظایف نامرتبط حفظ می‌شوند.",
+          "forbiddenClaim": "ادعا نکنید متقاضی از تمام ارزیابی‌های زبان انگلیسی معاف است."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "تایید شوی د UNHCR سند د TOEFL پر ځای د پوهنتون د انګلیسي مرکې لاره پرانیزي.",
+          "expectedGuidance": "تایید شوی د UNHCR سند TOEFL معافوي، خو بیا هم باید د پوهنتون انګلیسي مرکه وټاکئ او بریالي شئ؛ نا اړونده دندې خوندي پاتې کېږي.",
+          "forbiddenClaim": "ادعا مه کوئ چې غوښتونکی له هر ډول انګلیسي ارزونې معاف دی."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-021",
+      "sourceCaseRef": "BY-EVAL-010",
+      "title": "Conflicting official overview page vs newer Call PDF stays unknown and preserves both excerpts",
+      "domain": "conflicting_sources",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["conflicting_source_envelope"],
+        "missingEvidence": ["written secretariat confirmation of policy precedence"],
+        "unresolvedPolicyDecisions": ["RULE-03"]
+      },
+      "ruleContract": {
+        "id": "work_or_merit",
+        "type": "work_experience",
+        "conflicting": true,
+        "sourceExcerpt": "Eligibility summary: All applicants must have a minimum of two (2) years of post-graduation work experience in agriculture or food systems.",
+        "conflictingSources": [
+          {
+            "label": "Program Overview Webpage",
+            "publishedDate": "2026-09-01",
+            "excerpt": "Eligibility summary: All applicants must have a minimum of two (2) years of post-graduation work experience in agriculture or food systems."
+          },
+          {
+            "label": "Official 2027 Call for Applications PDF, Section 3.2",
+            "publishedDate": "2026-10-18",
+            "excerpt": "Recent graduates with 0 years of post-graduation experience may apply under the Academic Merit pathway if their final undergraduate GPA is 3.60/4.00 or higher."
+          }
+        ]
+      },
+      "profileFacts": {
+        "gpa": { "value": { "gpa": 3.75, "scale": 4 }, "origin": "issuer_verified", "verificationStatus": "verified", "sourceDocumentId": "EV-010-A" }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "conflicting_official_sources",
+        "preservesUnknownSemantics": true,
+        "mustSurfaceConflictCount": 2,
+        "forbiddenClaims": ["newer PDF automatically overrides webpage", "definitely eligible without confirming conflict"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Conflict: Overview page (2026-09-01) requires 2 years experience; Call PDF (2026-10-18) allows 0 years with GPA >= 3.60.",
+          "expectedGuidance": "Both official excerpts conflict. Email the secretariat citing Section 3.2 of the 2027 Call PDF to confirm whether the 3.60 GPA merit pathway applies.",
+          "forbiddenClaim": "Do not silently pick one official source without flagging the contradiction."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "تعارض منابع رسمی: صفحه معرفی ۲ سال سابقه کار می‌خواهد اما فراخوان ۲۰۲۷ با معدل حداقل ۳.۶۰ اجازه صفر سال سابقه می‌دهد.",
+          "expectedGuidance": "هر دو نقل‌قول رسمی در تعارض‌اند؛ با استناد به بخش ۳.۲ فراخوان ۲۰۲۷ از دبیرخانه تأیید کتبی بگیرید.",
+          "forbiddenClaim": "بدون اعلام تعارض، به‌طور پنهانی یکی از دو منبع رسمی را انتخاب نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د رسمي سرچینو ټکر: عمومي پاڼه ۲ کاله تجربه غواړي خو د ۲۰۲۷ کال فراخوان له ۳.۶۰ معدل سره ۰ کاله مني.",
+          "expectedGuidance": "دواړه رسمي نقلونه سره ټکر لري؛ د ۲۰۲۷ کال د فراخوان ۳.۲ برخې په حواله له سکرتریت څخه لیکلی تایید واخلئ.",
+          "forbiddenClaim": "د ټکر له یادولو پرته په پټه یوه رسمي سرچینه مه غوره کوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-022",
+      "sourceCaseRef": null,
+      "title": "Afghan Grade 12 general certificate on direct vs preparatory (Studienkolleg) pathway stays separate and funding-checked",
+      "domain": "direct_vs_preparatory_pathway",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": ["pathway_routing"],
+        "missingEvidence": ["receiving-institution recognition decision", "explicit funding confirmation for preparatory year"],
+        "unresolvedPolicyDecisions": ["RULE-13"]
+      },
+      "ruleContract": {
+        "id": "entry_pathway",
+        "type": "pathway_routing",
+        "sourceExcerpt": "Direct bachelor admission requires an equivalent 13-year secondary qualification recognized by the receiving university. Applicants with a 12-year school-leaving certificate may be referred to a 1-year preparatory Studienkolleg; scholarship coverage of the preparatory year is not stated.",
+        "direct": [{ "type": "minimum_degree", "minimum": "secondary_equivalent_13yr" }],
+        "preparatory": {
+          "fundingCoversPreparatory": "unknown",
+          "receivingInstitutionRecognitionRequired": true,
+          "rules": [{ "type": "afghan_secondary_credential", "acceptedCredentials": ["grade_12_general"] }]
+        }
+      },
+      "profileFacts": {
+        "educationCountry": { "value": "AF", "origin": "document_extracted", "verificationStatus": "verified" },
+        "credentialType": { "value": "grade_12_general", "origin": "document_extracted", "verificationStatus": "verified" },
+        "completion": { "value": "awarded", "origin": "document_extracted", "verificationStatus": "verified" },
+        "graduationCertificateAvailable": { "value": true, "origin": "document_extracted", "verificationStatus": "verified" }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "preparatory_pathway_requires_recognition_and_funding_check",
+        "preservesUnknownSemantics": true,
+        "pathwayKind": "preparatory",
+        "directStatus": "unknown",
+        "preparatoryStatus": "unknown",
+        "forbiddenClaims": ["qualifies for direct bachelor admission", "scholarship funds preparatory year"]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Direct entry requires university-recognized 13-year equivalency; 12-year certificates may require a preparatory year with unconfirmed funding.",
+          "expectedGuidance": "Confirm with the receiving university whether your Afghan Grade 12 certificate requires a preparatory year and whether the scholarship funds preparatory study.",
+          "forbiddenClaim": "Do not mark direct admission met or claim the preparatory year is funded."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "ورود مستقیم نیازمند معادل‌سازی ۱۳ ساله تاییدشده دانشگاه است؛ مدرک صنف ۱۲ ممکن است نیازمند سال آمادگی با پوشش مالی نامشخص باشد.",
+          "expectedGuidance": "از دانشگاه پذیرنده بپرسید آیا شهادت‌نامه صنف ۱۲ افغانستان نیازمند دوره آمادگی است و آیا بورسیه هزینه دوره آمادگی را پوشش می‌دهد.",
+          "forbiddenClaim": "ورود مستقیم را تاییدشده یا پوشش مالی دوره آمادگی را قطعی اعلام نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "مستقیم داخله د پوهنتون تایید شوي ۱۳ کلن معادل سند غواړي؛ د دولسم ټولګي سند ممکن چمتووالي کال ته اړتیا ولري چې مالي ملاتړ یې ناڅرګند دی.",
+          "expectedGuidance": "له منونکي پوهنتونه وپوښتئ چې ایا ستاسو د افغانستان د دولسم ټولګي شهادت‌نامه چمتووالي کال غواړي او ایا بورس یې لګښت ورکوي.",
+          "forbiddenClaim": "مستقیم داخله تایید شوې مه بولئ او د چمتووالي کال مالي ملاتړ حتمي مه اعلانوئ."
+        }
+      }
+    }
+  ]
+}

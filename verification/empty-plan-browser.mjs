@@ -56,7 +56,7 @@ try {
     export async function signIn(){await ready;update(account);return 'popup';}
     export async function signOut(){update(null);}
     export async function getInferenceToken(){await ready;if(!user)throw Error('Sign in required');return user.uid;}
-    export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:!!user,enrolled:!!user,enrollment:user?'pilot':'closed_pilot'};}
+    export async function getAccountCapability(){return {authenticated:!!user,enrolled:!!user,enrollment:user?'pilot':'closed_pilot'};}
     export function keepSignedIn(){return false;}
     export function setKeepSignedIn(){}
   `;

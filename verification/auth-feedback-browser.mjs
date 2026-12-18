@@ -27,7 +27,7 @@ try {
       // import these, and a missing export aborts their module graph.
       export function keepSignedIn() { return false; }
       export function setKeepSignedIn() {}
-      export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability() { return {authenticated:false, enrolled:false, enrollment:'closed_pilot'}; }
+      export async function getAccountCapability() { return {authenticated:false, enrolled:false, enrollment:'closed_pilot'}; }
       export async function signIn() {
         if (window.testAuthCode === 'missing-config') throw Error('Firebase sign-in is not configured');
         throw Object.assign(Error('sensitive-diagnostic-marker'), {code:window.testAuthCode});

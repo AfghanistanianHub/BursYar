@@ -6,7 +6,6 @@ const journeyCss = readFileSync(new URL('../src/journey-navigation.css', import.
 const auth = readFileSync(new URL('../src/auth.js', import.meta.url), 'utf8');
 const analyzer = readFileSync(new URL('../src/analyzer.js', import.meta.url), 'utf8');
 const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
-const accountPanel = readFileSync(new URL('../src/account-panel.js', import.meta.url), 'utf8');
 const preview = readFileSync(new URL('../src/source-preview.js', import.meta.url), 'utf8');
 const style = readFileSync(new URL('../src/style.css', import.meta.url), 'utf8');
 const browserHarness = readFileSync(new URL('../verification/browser.mjs', import.meta.url), 'utf8');
@@ -26,11 +25,8 @@ test('account popover dismisses without obscuring content and one control handle
   // second login/logout pair into the same container, which duplicated the menu
   // entry and split its feedback between two places.
   assert.match(main, /function renderAccountControls\(\)/);
-  // renderAccountControls delegates the dialog's contents to one panel module,
-  // which owns the single live region and the localized Google feedback.
-  assert.match(main, /mountAccountPanel\(root,/);
-  assert.match(accountPanel, /role: 'status'/);
-  assert.match(accountPanel, /signInFailureMessage\(error, language\)/);
+  assert.match(main, /status\.setAttribute\('role','status'\)/);
+  assert.match(main, /signInFailureMessage\(error,state\.language\)/);
   assert.doesNotMatch(analyzer, /#account-controls/);
   assert.match(analyzer, /details\.account/);
   assert.match(analyzer, /Escape/);
