@@ -71,18 +71,30 @@ test('the previous catch-all-to-production routing no longer passes',()=>{
  assert.ok(verdict.failures.some(label=>/does not reach the production backend/.test(label)),verdict.failures.join('; '));
 });
 
+// A preview row that points at the production backend is the ordinary way this
+// regresses: someone adds an alias row for one branch. The structural check
+// catches it from any alias, and the probe catches it when it is the host the
+// probe stands for.
 test('a preview host-scoped rewrite that targets production is rejected',()=>{
- const files=repoFiles();
- const config=JSON.parse(files.vercelJson);
- config.rewrites.unshift({
-  source:'/api/:path*',
-  has:[{type:'host',value:'bursyar-git-work-rc-integration-20-2641a1-afghan-hub-s-projects.vercel.app'}],
-  destination:'https://bursyar-api.onrender.com/api/:path*'
- });
- files.vercelJson=JSON.stringify(config);
- const verdict=hostnameAgreement(files);
- assert.ok(verdict.failures.some(label=>/no preview hostname rewrite targets the production backend/.test(label)),verdict.failures.join('; '));
- assert.ok(verdict.failures.some(label=>/one backend host/.test(label)),verdict.failures.join('; '));
+ const other='bursyar-git-work-rc-integration-20-2641a1-afghan-hub-s-projects.vercel.app';
+ const probed='bursyar-git-work-new-preview-000000-afghan-hub-s-projects.vercel.app';
+ for(const [host,expects] of [
+  [other,['no preview hostname rewrite targets the production backend']],
+  [probed,['no preview hostname rewrite targets the production backend','a new preview hostname reaches one backend host']]
+ ]){
+  const files=repoFiles();
+  const config=JSON.parse(files.vercelJson);
+  config.rewrites.unshift({
+   source:'/api/:path*',
+   has:[{type:'host',value:host}],
+   destination:'https://bursyar-api.onrender.com/api/:path*'
+  });
+  files.vercelJson=JSON.stringify(config);
+  const verdict=hostnameAgreement(files);
+  for(const label of expects){
+   assert.ok(verdict.failures.some(entry=>entry.includes(label)),`${host}: ${label} not reported — ${verdict.failures.join('; ')}`);
+  }
+ }
 });
 
 test('the release-smoke command in RELEASE.md is found',()=>{

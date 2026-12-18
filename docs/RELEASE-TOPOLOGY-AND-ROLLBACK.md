@@ -59,10 +59,18 @@ start is not an error state.
    synthetic enrolled account exists in this environment. A preview on any
    other host is refused at `403 Origin denied` — fail-closed, not a write to
    production.
-4. **Firebase authorized domains.** Recorded 2026-11-01 as `bursyar.vercel.app`
-   for project `afghanistanian-scholarships`; not re-read today. No preview
-   hostname is recorded there, so Google sign-in from a preview is expected
-   to fail with an unauthorized-domain error — unverified.
+4. **Firebase authorized domains.** Project `afghanistanian-scholarships`;
+   `bursyar.vercel.app` was recorded as registered 2026-11-01 and was not
+   re-read today. `src/auth-host.js` carries the build-time list — `bursyar.vercel.app`,
+   `localhost`, `127.0.0.1`, `bursyar.firebaseapp.com`, `bursyar.web.app` — plus
+   a Vercel Preview-scoped `VITE_AUTH_AUTHORIZED_HOSTS`. On any other host the
+   account panel already says honestly, before the attempt, that sign-in needs
+   a registered address, and offers the main site; the popup check is not
+   bypassed. `docs/PRODUCT-DESIGN-COMPLETION-STATUS.md` recorded that the
+   restore-approved preview host was missing from Firebase's list and that
+   `VITE_AUTH_AUTHORIZED_HOSTS` was set for one branch only. Neither the
+   integration preview host nor this branch's Preview variable was readable
+   here.
 5. **Supabase applied state.** The migrations are checked in; whether the
    production project has them applied is unverified without credentials.
 6. **AI inference.** `inferenceVerified: false` on both backends, by design.
