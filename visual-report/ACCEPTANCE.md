@@ -32,6 +32,10 @@ Nothing was merged into main. Nothing was deployed to production. No env vars, b
 | `aa198ed` | Closes the coverage gap: the account menu open in Dari at 320 px, the Dari home at 390 px with reduced motion, and the Pashto verification outage at 390 px with reduced motion. All three get the existing overflow and axe checks. The RTL account menu opens fully on screen. |
 | `03aa5db` | The Pashto verification page showed upload dates in English ("Dec 18, 2026, 7:16 AM"), because Chromium has no Pashto date patterns. It now uses the shared date helper the rest of the account area uses (for example "۲۷ لیندۍ ۱۴۰۵، ۰۷:۱۸"), and the picker's list number uses the same digits. The Pashto scene asserts the outage message and that no Latin letters or digits appear in the dates. |
 
+| `562c763` | The AI consent panel had the same fault: "Dec 18, 2026" and "Afghanistan" in English on the Pashto page. The date now uses the shared helper. Country names use a new `localizedRegionName`: if the browser answers a Pashto lookup in Latin letters, it uses the browser's own Dari name in the same script (Pashto then reads "کانادا", where a Pashto translator would write "کاناډا"). No unreviewed Pashto names were invented. |
+
+At `562c763`: `npm test` 1090 pass, 0 fail, 5 skipped. `npm run build` OK. `npm run test:workspace` PASS, 32 scenes. Public matrix PASS 72.
+
 At `03aa5db`: `npm test` 1089 pass, 0 fail, 5 skipped. `npm run build` OK. `npm run test:workspace` PASS, 32 scenes. The 503 console lines are the harness's intended verification outage (no issuer exists locally).
 
 ## Verification at `79b9e19`
@@ -70,5 +74,5 @@ Vercel builds a preview for every push to this branch. `b26c803` was READY as `b
 1. **PR #168: not merged, because it is superseded.** Two of its five commits (`cd1aa6e` AI consent, `7dfc52c` chapter anchors) are already in this branch. For the other three, 207 of 216 added lines are already here. The remaining 9 were deliberately changed later: the chapter scroll offset, the privacy-section count (3 to 4 in `4b3ef22`), the research notice and example badge (today), and the matrix's scroll reset. Merging would undo those through its four conflicts. Its only unique file is a CI workflow that triggers solely on the #168 branch. It was closed as superseded by #160, with an explanatory comment. Its branch is kept, so it can be reopened.
 2. **Mobile tab bar.** It is kept as a 3 × 2 grid. One row of six would squeeze the labels at 320 px.
 3. **Selects.** The public tools keep native select arrows (a documented decision), while the dashboard uses a custom chevron.
-4. **Translations.** The two new fa/ps picker strings await fluent review, like the other pending strings.
+4. **Translations.** The two new fa/ps picker strings await fluent review, like the other pending strings. In the consent panel, Pashto country names fall back to Dari spellings until a translator supplies Pashto names for the configured regions.
 5. **Coverage.** No assistive-technology test was run. The account menu, the verification outage and reduced motion are now also covered in Dari and Pashto at phone widths (round 3).
