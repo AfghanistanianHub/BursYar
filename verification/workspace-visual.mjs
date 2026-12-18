@@ -432,6 +432,11 @@ try {
   // motion: the failure must still read as a state, not a broken page.
   await go('#dashboard/verifications');
   await capture('11c-verifications-390-ps-reduced', {width: 390, height: 844, reducedMotion: true});
+  await expect(dashboard.locator('.verification-requests')).toContainText('د تایید جزئیات ونه لوستل شول');
+  // Upload dates must read in Pashto, not Chromium's English ps-AF fallback.
+  const pashtoDates = await dashboard.locator('.verification-request select').first().locator('option').allTextContents();
+  assert.ok(pashtoDates.length > 0, 'the Pashto document list must not be empty');
+  for (const text of pashtoDates) assert.doesNotMatch(text, /[A-Za-z0-9]/, `Latin letters or digits in a Pashto date: ${text}`);
   await dashboard.locator('#dashboard-language').selectOption('en');
   await page.waitForTimeout(400);
 
