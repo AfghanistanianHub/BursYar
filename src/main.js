@@ -25,6 +25,7 @@ import './homepage-flow.css';
 import './v0-integration.css';
 import './student-dashboard.css';
 import './design-system.css';
+import './workspace-refinements.css';
 import {homeShell} from './home-shell.js';
 import {mountHeroInstrument} from './hero-instrument.js';
 import {journeyCopy} from './journey-copy.js';
