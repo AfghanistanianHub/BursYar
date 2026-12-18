@@ -56,9 +56,11 @@ function setFieldError(input, errorNode, message) {
  * @param {object} options
  *   language, signedIn, account (summary from currentAccount or null),
  *   hostNotice (authHostNotice), dialog (the account <dialog> or null),
- *   onIdentity() after a sign-in or sign-out, onError(stage, error) for logging.
+ *   onIdentity() after a sign-in or sign-out (a different person may be here),
+ *   onAccountChanged() when the same account changed (address verified),
+ *   onError(stage, error) for logging.
  */
-export function mountAccountPanel(root, {language = 'en', signedIn = false, account = null, displayName = '', hostNotice, dialog, onIdentity = () => {}, onError = () => {}}) {
+export function mountAccountPanel(root, {language = 'en', signedIn = false, account = null, displayName = '', hostNotice, dialog, onIdentity = () => {}, onAccountChanged = () => {}, onError = () => {}}) {
  const t = authText(language);
  const id = `bx-auth-${++sequence}`;
  const status = element('p', {role: 'status', 'aria-live': 'polite'});
@@ -66,7 +68,14 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
  root.replaceChildren();
 
  function say(message) { status.textContent = message ?? ''; }
- function takeFlash() { const message = memory.flash; memory.flash = null; return message ? (t[message] ?? '') : ''; }
+ // A confirmation belongs to the signed-in view it describes. Firebase may
+ // report the new session just after the action resolves, so a signed-out
+ // redraw in between must not use it up.
+ function takeFlash() {
+  if (!memory.flash || !signedIn) return '';
+  const message = memory.flash; memory.flash = null;
+  return t[message] ?? '';
+ }
 
  if (signedIn) {
   const name = account?.displayName || displayName || account?.email || '';
@@ -89,7 +98,7 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
     check.disabled = true; say(t.sending);
     try {
      const next = await accountAction('refreshVerification');
-     if (next?.emailVerified) { memory.flash = 'nowVerified'; onIdentity(); }
+     if (next?.emailVerified) { memory.flash = 'nowVerified'; onAccountChanged(); }
      else say(t.stillUnverified);
     } catch (error) { say(t[emailAuthProblem(error)] ?? t.retry); onError('verification_refresh', error); }
     finally { check.disabled = false; }
@@ -99,7 +108,9 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
    parts.push(element('p', {class: 'bx-auth-badge', text: t.verified}));
   }
   const settings = element('a', {class: 'bx-auth-settings', href: '#dashboard/account', text: t.settings});
-  settings.addEventListener('click', () => { if (dialog?.open) dialog.close(); });
+  // Leave whichever menu holds these controls (the site dialog or the
+  // dashboard's account menu) so the settings page is not covered.
+  settings.addEventListener('click', () => { if (dialog?.open) dialog.close(); root.closest('details')?.removeAttribute('open'); });
   const out = element('button', {type: 'button', class: 'bx-auth-primary', text: t.signOut});
   out.addEventListener('click', async () => {
    out.disabled = true; say('');
@@ -217,7 +228,7 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
   const password = passwordField({id: `${id}-password`, label: creating ? t.newPassword : t.password, autocomplete: creating ? 'new-password' : 'current-password', t, describedBy: [hint && hint.id, passwordError.id].filter(Boolean).join(' ')});
   password.input.addEventListener('input', () => setFieldError(password.input, passwordError, null));
   const submit = element('button', {type: 'submit', class: 'bx-auth-submit', text: creating ? t.createSubmit : t.signInSubmit});
-  form.append(...emailRow, password.label, password.wrap, hint, passwordError, keepLabel, submit);
+  form.append(...[...emailRow, password.label, password.wrap, hint, passwordError, keepLabel, submit].filter(Boolean));
   parts.push(form);
   if (!creating) {
    const forgot = element('button', {type: 'button', class: 'bx-auth-text', 'data-action': 'forgot', text: t.forgot});
@@ -268,6 +279,5 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
   if (focus === 'password') password.input.focus();
  }
 
- const flash = takeFlash();
- void render().then(() => { if (flash) say(flash); });
+ void render();
 }
