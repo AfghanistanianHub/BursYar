@@ -193,17 +193,20 @@ html[dir=rtl] .site summary::before{order:-1}
 
 /* Status language: MET / NOT MET / UNKNOWN are never colour-only.
    Only inline badges (spans) become pills. Cards, list items, buttons and
-   outputs that carry data-status own their shape in their component sheet. */
-.site :is(span[data-status=met],span[data-status=not_met],span[data-status=unknown],.trust-verdict,.pill,.bx-status){
+   outputs that carry data-status own their shape in their component sheet,
+   and so do the illustration's icons and pills (.v0-status-icon,
+   .v0-status-pill): as generic pills only the "met" ones changed shape, so its
+   tick became a dotted circle and "Supported" no longer matched "Missing". */
+.site :is(span[data-status=met]:where(:not(.v0-status-icon,.v0-status-pill)),span[data-status=not_met]:where(:not(.v0-status-icon,.v0-status-pill)),span[data-status=unknown]:where(:not(.v0-status-icon,.v0-status-pill)),.trust-verdict,.pill,.bx-status){
  display:inline-flex; align-items:center; gap:7px; min-height:0; padding:4px 10px;
  border-radius:var(--r-pill); border:1px solid transparent;
  font-family:var(--font-ui); font-size:var(--text-caption); font-weight:600; line-height:1.5; white-space:nowrap;
 }
-.site :is(span[data-status=met],.pill[data-status=met],.bx-status[data-status=met]){background:var(--ok-bg); color:var(--ok); border-color:rgba(28,107,76,.18)}
+.site :is(span[data-status=met]:where(:not(.v0-status-icon,.v0-status-pill)),.pill[data-status=met],.bx-status[data-status=met]){background:var(--ok-bg); color:var(--ok); border-color:rgba(28,107,76,.18)}
 .site :is(span[data-status=not_met],.bx-status[data-status=not_met]){background:var(--bad-bg); color:var(--bad); border-color:rgba(150,57,43,.18)}
 .site :is(span[data-status=unknown],.bx-status[data-status=unknown]){background:var(--warn-bg); color:var(--warn); border-color:rgba(125,91,28,.2)}
 .site .pill{background:var(--paper-2); color:var(--muted); border-color:var(--line)}
-.site :is(span[data-status=met],span[data-status=not_met],span[data-status=unknown])::before{
+.site :is(span[data-status=met]:where(:not(.v0-status-icon,.v0-status-pill)),span[data-status=not_met]:where(:not(.v0-status-icon,.v0-status-pill)),span[data-status=unknown]:where(:not(.v0-status-icon,.v0-status-pill)))::before{
  content:""; width:7px; height:7px; border-radius:50%; background:currentColor; flex:0 0 auto;
 }
 .site .bx-grid{display:grid; gap:var(--s5)}
