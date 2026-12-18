@@ -69,8 +69,14 @@ function syntheticProgram(caseItem) {
 }
 
 test('V4 regression fixtures satisfy their Draft 2020-12 schema and reject invalid shapes', () => {
- assert.equal(v4Suite.cases.length, 30);
+ assert.ok(v4Suite.cases.length >= 60, `expected >= 60 V4 regression cases, got ${v4Suite.cases.length}`);
  assert.equal(validateV4(v4Suite), true, JSON.stringify(validateV4.errors));
+
+ // Preserve all original 30 fixture identities in exact order.
+ for (let i = 1; i <= 30; i += 1) {
+  const expectedId = `V4-REG-${String(i).padStart(3, '0')}`;
+  assert.equal(v4Suite.cases[i - 1].id, expectedId, `original fixture ${expectedId} must remain preserved`);
+ }
 
  const invalidStatus = structuredClone(v4Suite);
  invalidStatus.cases[0].expected.v4DefaultStatus = 'eligible';
@@ -85,7 +91,7 @@ test('V4 regression fixtures satisfy their Draft 2020-12 schema and reject inval
  assert.equal(validateV4(nonSynthetic), false);
 });
 
-test('V4 suite covers all 6 unsupported-status cases, all 5 additional domains, and counterexamples', () => {
+test('V4 suite covers all 6 unsupported-status cases, all 5 additional domains, all V4-INT-01..08 defects, and adversarial scenarios', () => {
  assert.deepEqual(KNOWN_STATUS_MISMATCHES, REQUIRED_UNSUPPORTED_CASES);
 
  const coveredSourceRefs = new Set(v4Suite.cases.map(item => item.sourceCaseRef).filter(Boolean));
@@ -113,6 +119,17 @@ test('V4 suite covers all 6 unsupported-status cases, all 5 additional domains, 
    inDomain.some(item => item.kind === 'counterexample' || item.kind === 'defect_reproduction'),
    `${domain} requires both positive_example and counterexample/defect_reproduction`
   );
+ }
+
+ // Mission 09 defect and adversarial coverage check (V4-INT-01..08 and ADV-01..14).
+ const coveredDefectRefs = new Set(v4Suite.cases.map(item => item.defectRef).filter(Boolean));
+ for (let i = 1; i <= 8; i += 1) {
+  const defectId = `V4-INT-${String(i).padStart(2, '0')}`;
+  assert.ok(coveredDefectRefs.has(defectId), `missing Mission 09 fixture for ${defectId}`);
+ }
+ for (let i = 1; i <= 14; i += 1) {
+  const advId = `ADV-${String(i).padStart(2, '0')}`;
+  assert.ok(coveredDefectRefs.has(advId), `missing Mission 09 fixture for ${advId}`);
  }
 
  // Unique IDs and strict synthetic-only invariant.
@@ -243,7 +260,7 @@ test('DEF-V4-04 proof: src/plan-record.js already preserves 2/2 unrelated tasks 
  }
 });
 
-test('V4 reference evaluator satisfies all 30 fixtures in default fail-closed and policy-enabled modes', () => {
+test('V4 reference evaluator satisfies all V4 fixtures in default fail-closed and policy-enabled modes', () => {
  for (const item of v4Suite.cases) {
   const exp = item.expected;
 
@@ -345,7 +362,7 @@ test('V4 reference evaluator edge cases: provenance gate, per-section TOEFL, int
  assert.equal(toeflFail.status, 'not_met');
  assert.equal(toeflFail.reason, 'test_thresholds_not_met');
 
- // 3. work_experience overlapping-interval deduplication (must not double-count concurrent jobs).
+ // 3. work_experience overlapping-interval deduplication + V4-INT-07 completeness guard.
  const overlapRule = {
   id: 'experience',
   type: 'work_experience',
@@ -356,18 +373,30 @@ test('V4 reference evaluator edge cases: provenance gate, per-section TOEFL, int
   requireVerifiedEmployerLetter: true,
   sourceExcerpt: 'At least 18 months full-time professional experience.'
  };
- const overlapRes = evaluateV4Rule(overlapRule, {
+ const overlapJobs = [
+  {role: 'Job A', startDate: '2025-01-01', endDate: '2025-12-31', fullTime: true, weeklyHours: 40, postGraduation: true, employerLetterVerified: true},
+  {role: 'Job B', startDate: '2025-03-01', endDate: '2026-02-28', fullTime: true, weeklyHours: 40, postGraduation: true, employerLetterVerified: true}
+ ];
+ const incompleteOverlapRes = evaluateV4Rule(overlapRule, {
   workExperience: {
-   value: [
-    {role: 'Job A', startDate: '2025-01-01', endDate: '2025-12-31', fullTime: true, weeklyHours: 40, postGraduation: true, employerLetterVerified: true},
-    {role: 'Job B', startDate: '2025-03-01', endDate: '2026-02-28', fullTime: true, weeklyHours: 40, postGraduation: true, employerLetterVerified: true}
-   ],
+   value: overlapJobs,
    origin: 'issuer_verified',
    verificationStatus: 'verified'
   }
  });
- assert.equal(overlapRes.status, 'not_met', 'concurrent 12-month jobs merge to 14 months, not 24');
- assert.equal(overlapRes.reason, 'work_experience_not_met');
+ assert.equal(incompleteOverlapRes.status, 'unknown', 'V4-INT-07: incomplete insufficient history stays unknown');
+ assert.equal(incompleteOverlapRes.reason, 'incomplete_work_experience_history');
+
+ const completeOverlapRes = evaluateV4Rule(overlapRule, {
+  workExperience: {
+   value: overlapJobs,
+   historyComplete: true,
+   origin: 'issuer_verified',
+   verificationStatus: 'verified'
+  }
+ });
+ assert.equal(completeOverlapRes.status, 'not_met', 'concurrent 12-month jobs merge to 14 months, not 24');
+ assert.equal(completeOverlapRes.reason, 'work_experience_not_met');
 
  // 4. Pure offline clock guard: missing evaluationNow fails closed to unknown (zero implicit Date.now()).
  const reg012 = v4ById.get('V4-REG-012');

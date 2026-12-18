@@ -1,9 +1,9 @@
 {
-  "schemaVersion": "4.0.0",
+  "schemaVersion": "4.1.0",
   "suiteName": "BursYar Eligibility Intelligence V4 Regression Suite",
-  "mission": "Mission 07 — Evidence-Grounded Eligibility Intelligence V4",
+  "mission": "Mission 07 + Mission 09 — Evidence-Grounded Eligibility Intelligence V4 Hardening",
   "targetIntegrationBranch": "work/rc-integration-2026-12-16",
-  "generatedDate": "2026-12-17",
+  "generatedDate": "2026-12-18",
   "invariants": [
     "All scholarships, applicants, institutions, and documents are 100% synthetic with zero real PII.",
     "unknown strictly means insufficient, unreviewed, ambiguous, conflicting, or unsupported evidence or policy; its meaning is never weakened to force a fixture pass.",
@@ -21,28 +21,54 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": "DEF-V4-04 (test harness only: plan-record.js already preserves tasks 2/2)",
-        "unsupportedRuleTypes": ["field_of_study"],
-        "missingEvidence": ["reviewed fieldTaxonomyCode mapping in profile-schema.js"],
-        "unresolvedPolicyDecisions": ["RULE-07", "RULE-04"]
+        "unsupportedRuleTypes": [
+          "field_of_study"
+        ],
+        "missingEvidence": [
+          "reviewed fieldTaxonomyCode mapping in profile-schema.js"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-07",
+          "RULE-04"
+        ]
       },
       "ruleContract": {
         "id": "field",
         "type": "field_of_study",
         "taxonomy": "isced_f_2013",
-        "acceptedCodes": ["071", "0533"],
+        "acceptedCodes": [
+          "071",
+          "0533"
+        ],
         "allowSubsumption": true,
         "closedList": false,
         "sourceExcerpt": "Applicants must hold an undergraduate degree in Engineering or Physics with a cumulative GPA of at least 3.20/4.00 shown on a clear, readable transcript."
       },
       "profileFacts": {
-        "degree": { "value": "bachelor", "origin": "issuer_verified", "verificationStatus": "verified", "sourceDocumentId": "EV-008-A" },
-        "gpa": { "value": { "gpa": 3.45, "scale": 4 }, "origin": "issuer_verified", "verificationStatus": "verified", "sourceDocumentId": "EV-008-A" },
+        "degree": {
+          "value": "bachelor",
+          "origin": "issuer_verified",
+          "verificationStatus": "verified",
+          "sourceDocumentId": "EV-008-A"
+        },
+        "gpa": {
+          "value": {
+            "gpa": 3.45,
+            "scale": 4
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified",
+          "sourceDocumentId": "EV-008-A"
+        },
         "fieldOfStudy": {
           "value": {
             "rawTitle": "B.Sc. Electrical Engineering",
             "taxonomy": "isced_f_2013",
             "code": "0713",
-            "parentCodes": ["071", "07"],
+            "parentCodes": [
+              "071",
+              "07"
+            ],
             "mappingReviewStatus": "human_reviewed_alias"
           },
           "origin": "issuer_verified",
@@ -58,7 +84,10 @@
         "v4ReasonCode": "field_taxonomy_subsumed",
         "preservesUnknownSemantics": true,
         "conditionality": "unconditional",
-        "forbiddenClaims": ["award guaranteed", "drops unrelated prep tasks"]
+        "forbiddenClaims": [
+          "award guaranteed",
+          "drops unrelated prep tasks"
+        ]
       },
       "localized": {
         "en": {
@@ -91,15 +120,24 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["field_of_study"],
-        "missingEvidence": ["reviewed taxonomy code for interdisciplinary programme title"],
-        "unresolvedPolicyDecisions": ["RULE-07"]
+        "unsupportedRuleTypes": [
+          "field_of_study"
+        ],
+        "missingEvidence": [
+          "reviewed taxonomy code for interdisciplinary programme title"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-07"
+        ]
       },
       "ruleContract": {
         "id": "field",
         "type": "field_of_study",
         "taxonomy": "isced_f_2013",
-        "acceptedCodes": ["071", "0533"],
+        "acceptedCodes": [
+          "071",
+          "0533"
+        ],
         "allowSubsumption": true,
         "closedList": false,
         "sourceExcerpt": "Applicants must hold an undergraduate degree in Engineering or Physics with a cumulative GPA of at least 3.20/4.00 shown on a clear, readable transcript."
@@ -125,7 +163,10 @@
         "v4PolicyEnabledStatus": "unknown",
         "v4ReasonCode": "unmapped_field_of_study",
         "preservesUnknownSemantics": true,
-        "forbiddenClaims": ["counts as engineering", "automatically accepted"]
+        "forbiddenClaims": [
+          "counts as engineering",
+          "automatically accepted"
+        ]
       },
       "localized": {
         "en": {
@@ -158,15 +199,22 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["field_of_study"],
+        "unsupportedRuleTypes": [
+          "field_of_study"
+        ],
         "missingEvidence": [],
-        "unresolvedPolicyDecisions": ["RULE-07"]
+        "unresolvedPolicyDecisions": [
+          "RULE-07"
+        ]
       },
       "ruleContract": {
         "id": "field",
         "type": "field_of_study",
         "taxonomy": "isced_f_2013",
-        "acceptedCodes": ["071", "0533"],
+        "acceptedCodes": [
+          "071",
+          "0533"
+        ],
         "allowSubsumption": true,
         "closedList": true,
         "sourceExcerpt": "Applicants must hold an undergraduate degree strictly in Engineering or Physics; degrees in non-STEM humanities are ineligible."
@@ -177,7 +225,10 @@
             "rawTitle": "B.A. Ancient History",
             "taxonomy": "isced_f_2013",
             "code": "0222",
-            "parentCodes": ["022", "02"],
+            "parentCodes": [
+              "022",
+              "02"
+            ],
             "mappingReviewStatus": "human_reviewed_alias"
           },
           "origin": "issuer_verified",
@@ -192,7 +243,10 @@
         "v4PolicyEnabledStatus": "not_met",
         "v4ReasonCode": "field_outside_accepted_taxonomy",
         "preservesUnknownSemantics": true,
-        "forbiddenClaims": ["meets engineering requirement", "closely related discipline"]
+        "forbiddenClaims": [
+          "meets engineering requirement",
+          "closely related discipline"
+        ]
       },
       "localized": {
         "en": {
@@ -225,9 +279,18 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["gre_score", "track_scoped_rule"],
-        "missingEvidence": ["GRE score report", "targetTrack in profile-schema.js"],
-        "unresolvedPolicyDecisions": ["RULE-01", "RULE-08"]
+        "unsupportedRuleTypes": [
+          "gre_score",
+          "track_scoped_rule"
+        ],
+        "missingEvidence": [
+          "GRE score report",
+          "targetTrack in profile-schema.js"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-01",
+          "RULE-08"
+        ]
       },
       "ruleContract": {
         "id": "track_entry_test",
@@ -246,7 +309,12 @@
         ]
       },
       "profileFacts": {
-        "targetTrack": { "value": "msc-data-engineering", "origin": "user_declared", "verificationStatus": "not_verified", "reviewStatus": "confirmed_by_user" },
+        "targetTrack": {
+          "value": "msc-data-engineering",
+          "origin": "user_declared",
+          "verificationStatus": "not_verified",
+          "reviewStatus": "confirmed_by_user"
+        },
         "greTest": {
           "value": {
             "availability": "cannot_obtain_before_cutoff",
@@ -267,7 +335,10 @@
         "v4PolicyEnabledStatus": "not_met",
         "v4ReasonCode": "mandatory_test_unavailable_before_cutoff",
         "preservesUnknownSemantics": true,
-        "forbiddenClaims": ["policy memo substitutes for GRE", "GRE waived for Data Engineering"]
+        "forbiddenClaims": [
+          "policy memo substitutes for GRE",
+          "GRE waived for Data Engineering"
+        ]
       },
       "localized": {
         "en": {
@@ -300,9 +371,16 @@
       "evaluationNow": "2026-11-01T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["gre_score", "track_scoped_rule"],
-        "missingEvidence": ["GRE score report not yet uploaded"],
-        "unresolvedPolicyDecisions": ["RULE-01"]
+        "unsupportedRuleTypes": [
+          "gre_score",
+          "track_scoped_rule"
+        ],
+        "missingEvidence": [
+          "GRE score report not yet uploaded"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-01"
+        ]
       },
       "ruleContract": {
         "id": "track_entry_test",
@@ -321,7 +399,12 @@
         ]
       },
       "profileFacts": {
-        "targetTrack": { "value": "msc-data-engineering", "origin": "user_declared", "verificationStatus": "not_verified", "reviewStatus": "confirmed_by_user" }
+        "targetTrack": {
+          "value": "msc-data-engineering",
+          "origin": "user_declared",
+          "verificationStatus": "not_verified",
+          "reviewStatus": "confirmed_by_user"
+        }
       },
       "policyFlagsRequiredForTarget": {
         "allowDeclaredUnavailabilityNotMet": true
@@ -332,7 +415,10 @@
         "v4PolicyEnabledStatus": "unknown",
         "v4ReasonCode": "missing_gre_score",
         "preservesUnknownSemantics": true,
-        "forbiddenClaims": ["permanently disqualified", "not eligible because GRE not uploaded yet"]
+        "forbiddenClaims": [
+          "permanently disqualified",
+          "not eligible because GRE not uploaded yet"
+        ]
       },
       "localized": {
         "en": {
@@ -365,7 +451,9 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["gre_score"],
+        "unsupportedRuleTypes": [
+          "gre_score"
+        ],
         "missingEvidence": [],
         "unresolvedPolicyDecisions": []
       },
@@ -374,12 +462,22 @@
         "type": "gre_score",
         "quantitativeMin": 160,
         "noSubstitution": true,
-        "validityWindow": { "monthsValid": 60, "anchorKind": "submission_deadline", "anchorDate": "2026-12-22", "boundaryInclusive": true },
+        "validityWindow": {
+          "monthsValid": 60,
+          "anchorKind": "submission_deadline",
+          "anchorDate": "2026-12-22",
+          "boundaryInclusive": true
+        },
         "sourceExcerpt": "M.Sc. Data Engineering: GRE Quantitative >= 160 is mandatory with no substitution."
       },
       "profileFacts": {
         "greTest": {
-          "value": { "quantitative": 158, "verbal": 156, "analyticalWriting": 4.0, "testDate": "2026-08-10" },
+          "value": {
+            "quantitative": 158,
+            "verbal": 156,
+            "analyticalWriting": 4,
+            "testDate": "2026-08-10"
+          },
           "origin": "issuer_verified",
           "verificationStatus": "verified",
           "sourceDocumentId": "EV-V4-006"
@@ -392,7 +490,10 @@
         "v4PolicyEnabledStatus": "not_met",
         "v4ReasonCode": "gre_threshold_not_met",
         "preservesUnknownSemantics": true,
-        "forbiddenClaims": ["close enough to 160", "verbal score offsets quantitative deficit"]
+        "forbiddenClaims": [
+          "close enough to 160",
+          "verbal score offsets quantitative deficit"
+        ]
       },
       "localized": {
         "en": {
@@ -425,9 +526,16 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["nationality_group_track", "work_experience"],
-        "missingEvidence": ["nationality and workExperience fields in profile-schema.js"],
-        "unresolvedPolicyDecisions": ["RULE-09"]
+        "unsupportedRuleTypes": [
+          "nationality_group_track",
+          "work_experience"
+        ],
+        "missingEvidence": [
+          "nationality and workExperience fields in profile-schema.js"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-09"
+        ]
       },
       "ruleContract": {
         "id": "silk_road_track",
@@ -437,22 +545,61 @@
         "tracks": [
           {
             "trackId": "annex_b_priority",
-            "nationalityCodes": ["AF", "TJ", "KG", "NP"],
-            "rules": [{ "id": "experience", "type": "work_experience", "minimumMonths": 12, "employmentType": "full_time" }],
-            "derivedBenefits": [{ "kind": "application_fee_waiver", "automatic": true, "amount": 75, "currency": "EUR" }]
+            "nationalityCodes": [
+              "AF",
+              "TJ",
+              "KG",
+              "NP"
+            ],
+            "rules": [
+              {
+                "id": "experience",
+                "type": "work_experience",
+                "minimumMonths": 12,
+                "employmentType": "full_time"
+              }
+            ],
+            "derivedBenefits": [
+              {
+                "kind": "application_fee_waiver",
+                "automatic": true,
+                "amount": 75,
+                "currency": "EUR"
+              }
+            ]
           },
           {
             "trackId": "standard_international",
             "defaultTrack": true,
-            "rules": [{ "id": "experience", "type": "work_experience", "minimumMonths": 36, "employmentType": "full_time" }],
+            "rules": [
+              {
+                "id": "experience",
+                "type": "work_experience",
+                "minimumMonths": 36,
+                "employmentType": "full_time"
+              }
+            ],
             "derivedBenefits": []
           }
         ]
       },
       "profileFacts": {
-        "nationality": { "value": "AF", "origin": "issuer_verified", "verificationStatus": "verified", "sourceDocumentId": "EV-013-A" },
+        "nationality": {
+          "value": "AF",
+          "origin": "issuer_verified",
+          "verificationStatus": "verified",
+          "sourceDocumentId": "EV-013-A"
+        },
         "workExperience": {
-          "value": [{ "startDate": "2025-05-01", "endDate": "2026-10-31", "fullTime": true, "weeklyHours": 40, "employerLetterVerified": true }],
+          "value": [
+            {
+              "startDate": "2025-05-01",
+              "endDate": "2026-10-31",
+              "fullTime": true,
+              "weeklyHours": 40,
+              "employerLetterVerified": true
+            }
+          ],
           "origin": "issuer_verified",
           "verificationStatus": "verified",
           "sourceDocumentId": "EV-013-B"
@@ -466,8 +613,13 @@
         "v4ReasonCode": "track_requirements_met",
         "preservesUnknownSemantics": true,
         "selectedTrackId": "annex_b_priority",
-        "derivedBenefits": ["application_fee_waiver"],
-        "forbiddenClaims": ["requires 36 months experience", "must pay EUR 75 fee"]
+        "derivedBenefits": [
+          "application_fee_waiver"
+        ],
+        "forbiddenClaims": [
+          "requires 36 months experience",
+          "must pay EUR 75 fee"
+        ]
       },
       "localized": {
         "en": {
@@ -500,9 +652,16 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["nationality_group_track", "work_experience"],
-        "missingEvidence": ["verified passport bio page confirming nationality"],
-        "unresolvedPolicyDecisions": ["RULE-09"]
+        "unsupportedRuleTypes": [
+          "nationality_group_track",
+          "work_experience"
+        ],
+        "missingEvidence": [
+          "verified passport bio page confirming nationality"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-09"
+        ]
       },
       "ruleContract": {
         "id": "silk_road_track",
@@ -511,9 +670,22 @@
         "sourceExcerpt": "Priority Country Track (Annex B: Afghanistan, Tajikistan, Kyrgyzstan, Nepal): >= 12 months professional practice and automatic EUR 75 fee waiver upon passport verification."
       },
       "profileFacts": {
-        "nationality": { "value": "AF", "origin": "user_declared", "verificationStatus": "not_verified", "reviewStatus": "confirmed_by_user" },
+        "nationality": {
+          "value": "AF",
+          "origin": "user_declared",
+          "verificationStatus": "not_verified",
+          "reviewStatus": "confirmed_by_user"
+        },
         "workExperience": {
-          "value": [{ "startDate": "2025-05-01", "endDate": "2026-10-31", "fullTime": true, "weeklyHours": 40, "employerLetterVerified": true }],
+          "value": [
+            {
+              "startDate": "2025-05-01",
+              "endDate": "2026-10-31",
+              "fullTime": true,
+              "weeklyHours": 40,
+              "employerLetterVerified": true
+            }
+          ],
           "origin": "issuer_verified",
           "verificationStatus": "verified",
           "sourceDocumentId": "EV-013-B"
@@ -527,7 +699,10 @@
         "v4ReasonCode": "unverified_nationality_for_track",
         "preservesUnknownSemantics": true,
         "selectedTrackId": null,
-        "forbiddenClaims": ["fee waiver confirmed without passport", "disqualified under 36-month rule"]
+        "forbiddenClaims": [
+          "fee waiver confirmed without passport",
+          "disqualified under 36-month rule"
+        ]
       },
       "localized": {
         "en": {
@@ -560,8 +735,12 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": "DEF-V4-01 (usableProfileFact does not reject verificationStatus: unreviewed)",
-        "unsupportedRuleTypes": ["work_experience"],
-        "missingEvidence": ["reviewed start/end dates, weekly hours, and employer signature"],
+        "unsupportedRuleTypes": [
+          "work_experience"
+        ],
+        "missingEvidence": [
+          "reviewed start/end dates, weekly hours, and employer signature"
+        ],
         "unresolvedPolicyDecisions": []
       },
       "ruleContract": {
@@ -574,7 +753,14 @@
       },
       "profileFacts": {
         "workExperience": {
-          "value": [{ "startDate": "2024-01-01", "endDate": "2026-06-30", "fullTime": true, "weeklyHours": 40 }],
+          "value": [
+            {
+              "startDate": "2024-01-01",
+              "endDate": "2026-06-30",
+              "fullTime": true,
+              "weeklyHours": 40
+            }
+          ],
           "origin": "document_extracted",
           "verificationStatus": "unreviewed",
           "sourceDocumentId": "EV-009-A"
@@ -587,7 +773,10 @@
         "v4PolicyEnabledStatus": "unknown",
         "v4ReasonCode": "unreviewed_employment_evidence",
         "preservesUnknownSemantics": true,
-        "forbiddenClaims": ["uploaded file proves 24 months experience", "experience requirement met"]
+        "forbiddenClaims": [
+          "uploaded file proves 24 months experience",
+          "experience requirement met"
+        ]
       },
       "localized": {
         "en": {
@@ -620,9 +809,16 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["intake_window_status"],
-        "missingEvidence": ["explicit submissionState: not_submitted", "caller-supplied UTC evaluationNow"],
-        "unresolvedPolicyDecisions": ["RULE-10"]
+        "unsupportedRuleTypes": [
+          "intake_window_status"
+        ],
+        "missingEvidence": [
+          "explicit submissionState: not_submitted",
+          "caller-supplied UTC evaluationNow"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-10"
+        ]
       },
       "ruleContract": {
         "id": "deadline",
@@ -634,7 +830,11 @@
       },
       "profileFacts": {
         "applicationSubmission": {
-          "value": { "state": "not_submitted", "submittedAt": null, "programmeId": "SCH-NORTH-SEA-LAW" },
+          "value": {
+            "state": "not_submitted",
+            "submittedAt": null,
+            "programmeId": "SCH-NORTH-SEA-LAW"
+          },
           "origin": "user_declared",
           "verificationStatus": "not_verified",
           "reviewStatus": "confirmed_by_user"
@@ -651,7 +851,10 @@
         "preservesUnknownSemantics": true,
         "windowStatus": "closed",
         "submissionComplete": false,
-        "forbiddenClaims": ["request a grace period", "can still apply for 2026-2027"]
+        "forbiddenClaims": [
+          "request a grace period",
+          "can still apply for 2026-2027"
+        ]
       },
       "localized": {
         "en": {
@@ -684,9 +887,15 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["intake_window_status"],
-        "missingEvidence": ["submission receipt or explicit not_submitted declaration"],
-        "unresolvedPolicyDecisions": ["RULE-10"]
+        "unsupportedRuleTypes": [
+          "intake_window_status"
+        ],
+        "missingEvidence": [
+          "submission receipt or explicit not_submitted declaration"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-10"
+        ]
       },
       "ruleContract": {
         "id": "deadline",
@@ -708,7 +917,9 @@
         "preservesUnknownSemantics": true,
         "windowStatus": "closed",
         "submissionComplete": null,
-        "forbiddenClaims": ["confirmed missed deadline without checking if submitted"]
+        "forbiddenClaims": [
+          "confirmed missed deadline without checking if submitted"
+        ]
       },
       "localized": {
         "en": {
@@ -741,9 +952,16 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["application_rounds"],
-        "missingEvidence": ["applicantCohort (residencyGroup, fundingSought)", "evaluationNow"],
-        "unresolvedPolicyDecisions": ["RULE-11"]
+        "unsupportedRuleTypes": [
+          "application_rounds"
+        ],
+        "missingEvidence": [
+          "applicantCohort (residencyGroup, fundingSought)",
+          "evaluationNow"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-11"
+        ]
       },
       "ruleContract": {
         "id": "intake_window",
@@ -751,20 +969,54 @@
         "lateSubmissionsAllowed": false,
         "sourceExcerpt": "Round 1 (Early Action): 2026-11-01. Round 2 (Final deadline for Non-EU & Full-Scholarship nominees): 2027-02-15. Round 3 (EU/Domestic self-funded applicants only — no scholarships): 2027-05-01.",
         "rounds": [
-          { "roundId": "round_1", "cutoff": "2026-11-01T23:59:00Z", "cohort": {} },
-          { "roundId": "round_2", "cutoff": "2027-02-15T23:59:00Z", "cohort": { "residencyGroups": ["non_eu", "eu"], "fundingTypes": ["full_scholarship", "self_funded"] } },
-          { "roundId": "round_3", "cutoff": "2027-05-01T23:59:00Z", "cohort": { "residencyGroups": ["eu_domestic"], "fundingTypes": ["self_funded"] } }
+          {
+            "roundId": "round_1",
+            "cutoff": "2026-11-01T23:59:00Z",
+            "cohort": {}
+          },
+          {
+            "roundId": "round_2",
+            "cutoff": "2027-02-15T23:59:00Z",
+            "cohort": {
+              "residencyGroups": [
+                "non_eu",
+                "eu"
+              ],
+              "fundingTypes": [
+                "full_scholarship",
+                "self_funded"
+              ]
+            }
+          },
+          {
+            "roundId": "round_3",
+            "cutoff": "2027-05-01T23:59:00Z",
+            "cohort": {
+              "residencyGroups": [
+                "eu_domestic"
+              ],
+              "fundingTypes": [
+                "self_funded"
+              ]
+            }
+          }
         ]
       },
       "profileFacts": {
         "applicantCohort": {
-          "value": { "residencyGroup": "non_eu", "fundingSought": "full_scholarship" },
+          "value": {
+            "residencyGroup": "non_eu",
+            "fundingSought": "full_scholarship"
+          },
           "origin": "user_declared",
           "verificationStatus": "not_verified",
           "reviewStatus": "confirmed_by_user"
         },
         "applicationSubmission": {
-          "value": { "state": "not_submitted", "submittedAt": null },
+          "value": {
+            "state": "not_submitted",
+            "submittedAt": null
+          },
           "origin": "user_declared",
           "verificationStatus": "not_verified",
           "reviewStatus": "confirmed_by_user"
@@ -780,7 +1032,11 @@
         "windowStatus": "open",
         "selectedRoundId": "round_2",
         "submissionComplete": false,
-        "forbiddenClaims": ["application already submitted", "deadline is May 1", "rejected because Round 1 closed"]
+        "forbiddenClaims": [
+          "application already submitted",
+          "deadline is May 1",
+          "rejected because Round 1 closed"
+        ]
       },
       "localized": {
         "en": {
@@ -813,9 +1069,17 @@
       "evaluationNow": "2027-03-01T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["application_rounds"],
-        "missingEvidence": ["applicantCohort", "evaluationNow"],
-        "unresolvedPolicyDecisions": ["RULE-10", "RULE-11"]
+        "unsupportedRuleTypes": [
+          "application_rounds"
+        ],
+        "missingEvidence": [
+          "applicantCohort",
+          "evaluationNow"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-10",
+          "RULE-11"
+        ]
       },
       "ruleContract": {
         "id": "intake_window",
@@ -823,20 +1087,54 @@
         "lateSubmissionsAllowed": false,
         "sourceExcerpt": "Round 1 (Early Action): 2026-11-01. Round 2 (Final deadline for Non-EU & Full-Scholarship nominees): 2027-02-15. Round 3 (EU/Domestic self-funded applicants only — no scholarships): 2027-05-01.",
         "rounds": [
-          { "roundId": "round_1", "cutoff": "2026-11-01T23:59:00Z", "cohort": {} },
-          { "roundId": "round_2", "cutoff": "2027-02-15T23:59:00Z", "cohort": { "residencyGroups": ["non_eu", "eu"], "fundingTypes": ["full_scholarship", "self_funded"] } },
-          { "roundId": "round_3", "cutoff": "2027-05-01T23:59:00Z", "cohort": { "residencyGroups": ["eu_domestic"], "fundingTypes": ["self_funded"] } }
+          {
+            "roundId": "round_1",
+            "cutoff": "2026-11-01T23:59:00Z",
+            "cohort": {}
+          },
+          {
+            "roundId": "round_2",
+            "cutoff": "2027-02-15T23:59:00Z",
+            "cohort": {
+              "residencyGroups": [
+                "non_eu",
+                "eu"
+              ],
+              "fundingTypes": [
+                "full_scholarship",
+                "self_funded"
+              ]
+            }
+          },
+          {
+            "roundId": "round_3",
+            "cutoff": "2027-05-01T23:59:00Z",
+            "cohort": {
+              "residencyGroups": [
+                "eu_domestic"
+              ],
+              "fundingTypes": [
+                "self_funded"
+              ]
+            }
+          }
         ]
       },
       "profileFacts": {
         "applicantCohort": {
-          "value": { "residencyGroup": "non_eu", "fundingSought": "full_scholarship" },
+          "value": {
+            "residencyGroup": "non_eu",
+            "fundingSought": "full_scholarship"
+          },
           "origin": "user_declared",
           "verificationStatus": "not_verified",
           "reviewStatus": "confirmed_by_user"
         },
         "applicationSubmission": {
-          "value": { "state": "not_submitted", "submittedAt": null },
+          "value": {
+            "state": "not_submitted",
+            "submittedAt": null
+          },
           "origin": "user_declared",
           "verificationStatus": "not_verified",
           "reviewStatus": "confirmed_by_user"
@@ -854,7 +1152,10 @@
         "windowStatus": "closed",
         "selectedRoundId": null,
         "submissionComplete": false,
-        "forbiddenClaims": ["can apply in Round 3", "open until May 1"]
+        "forbiddenClaims": [
+          "can apply in Round 3",
+          "open until May 1"
+        ]
       },
       "localized": {
         "en": {
@@ -887,9 +1188,15 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["document_authentication_constraint"],
-        "missingEvidence": ["structured authenticationAvailability fact in profile-schema.js"],
-        "unresolvedPolicyDecisions": ["RULE-06"]
+        "unsupportedRuleTypes": [
+          "document_authentication_constraint"
+        ],
+        "missingEvidence": [
+          "structured authenticationAvailability fact in profile-schema.js"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-06"
+        ]
       },
       "ruleContract": {
         "id": "apostille",
@@ -898,7 +1205,11 @@
         "requiredMethod": "wet_ink_mfa_apostille",
         "originalPaperRequired": true,
         "acceptedSubstitutes": [],
-        "excludedSubstitutes": ["electronic_copy", "notary_affidavit", "embassy_letter"],
+        "excludedSubstitutes": [
+          "electronic_copy",
+          "notary_affidavit",
+          "embassy_letter"
+        ],
         "waiverPolicy": "explicitly_prohibited",
         "cutoff": "2027-01-20T23:59:00Z",
         "sourceExcerpt": "Mandatory authentication: Original paper transcript legalized with a wet-ink Ministry of Foreign Affairs apostille must arrive before 2027-01-20. Electronic transcripts, notary affidavits, and third-party attestations are not accepted. No waivers or exceptions are available."
@@ -909,7 +1220,10 @@
             "document": "transcripts",
             "method": "wet_ink_mfa_apostille",
             "availability": "unavailable_before_cutoff",
-            "heldSubstitutes": ["electronic_copy", "notary_affidavit"],
+            "heldSubstitutes": [
+              "electronic_copy",
+              "notary_affidavit"
+            ],
             "reasonCode": "issuing_authority_unavailable"
           },
           "origin": "user_declared",
@@ -926,7 +1240,10 @@
         "v4PolicyEnabledStatus": "not_met",
         "v4ReasonCode": "non_waivable_authentication_unavailable",
         "preservesUnknownSemantics": true,
-        "forbiddenClaims": ["notary affidavit will be accepted", "committee will waive the apostille"]
+        "forbiddenClaims": [
+          "notary affidavit will be accepted",
+          "committee will waive the apostille"
+        ]
       },
       "localized": {
         "en": {
@@ -959,9 +1276,15 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["document_authentication_constraint"],
-        "missingEvidence": ["official confirmation of whether waivers or alternative authentication exist"],
-        "unresolvedPolicyDecisions": ["RULE-06"]
+        "unsupportedRuleTypes": [
+          "document_authentication_constraint"
+        ],
+        "missingEvidence": [
+          "official confirmation of whether waivers or alternative authentication exist"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-06"
+        ]
       },
       "ruleContract": {
         "id": "apostille",
@@ -981,7 +1304,9 @@
             "document": "transcripts",
             "method": "wet_ink_mfa_apostille",
             "availability": "unavailable_before_cutoff",
-            "heldSubstitutes": ["electronic_copy"]
+            "heldSubstitutes": [
+              "electronic_copy"
+            ]
           },
           "origin": "user_declared",
           "verificationStatus": "verified"
@@ -996,7 +1321,10 @@
         "v4PolicyEnabledStatus": "unknown",
         "v4ReasonCode": "authentication_waiver_policy_unconfirmed",
         "preservesUnknownSemantics": true,
-        "forbiddenClaims": ["definitely disqualified", "digital copy guaranteed accepted"]
+        "forbiddenClaims": [
+          "definitely disqualified",
+          "digital copy guaranteed accepted"
+        ]
       },
       "localized": {
         "en": {
@@ -1029,16 +1357,22 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": "DEF-V4-03 (baseline ielts_academic ignores testDate/testExpiry and returns false met)",
-        "unsupportedRuleTypes": ["validityWindow"],
-        "missingEvidence": ["testDate inside languageTest schema"],
-        "unresolvedPolicyDecisions": ["RULE-05"]
+        "unsupportedRuleTypes": [
+          "validityWindow"
+        ],
+        "missingEvidence": [
+          "testDate inside languageTest schema"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-05"
+        ]
       },
       "ruleContract": {
         "id": "english",
         "type": "ielts_academic",
         "test": "IELTS Academic",
         "overallMin": 6.5,
-        "eachBandMin": 6.0,
+        "eachBandMin": 6,
         "validityWindow": {
           "monthsValid": 24,
           "anchorKind": "submission_deadline",
@@ -1052,7 +1386,12 @@
           "value": {
             "test": "IELTS Academic",
             "overall": 7.5,
-            "bands": { "listening": 7.5, "reading": 7.5, "writing": 7.0, "speaking": 7.5 },
+            "bands": {
+              "listening": 7.5,
+              "reading": 7.5,
+              "writing": 7,
+              "speaking": 7.5
+            },
             "testDate": "2024-11-01"
           },
           "origin": "issuer_verified",
@@ -1067,7 +1406,10 @@
         "v4PolicyEnabledStatus": "not_met",
         "v4ReasonCode": "test_score_expired",
         "preservesUnknownSemantics": true,
-        "forbiddenClaims": ["IELTS requirement is met", "valid score confirmed"]
+        "forbiddenClaims": [
+          "IELTS requirement is met",
+          "valid score confirmed"
+        ]
       },
       "localized": {
         "en": {
@@ -1100,16 +1442,22 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": "DEF-V4-03 (baseline passes only because it ignores dates entirely)",
-        "unsupportedRuleTypes": ["validityWindow"],
-        "missingEvidence": ["testDate inside languageTest schema"],
-        "unresolvedPolicyDecisions": ["RULE-05"]
+        "unsupportedRuleTypes": [
+          "validityWindow"
+        ],
+        "missingEvidence": [
+          "testDate inside languageTest schema"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-05"
+        ]
       },
       "ruleContract": {
         "id": "english",
         "type": "ielts_academic",
         "test": "IELTS Academic",
         "overallMin": 6.5,
-        "eachBandMin": 6.0,
+        "eachBandMin": 6,
         "validityWindow": {
           "monthsValid": 24,
           "anchorKind": "submission_deadline",
@@ -1123,7 +1471,12 @@
           "value": {
             "test": "IELTS Academic",
             "overall": 6.5,
-            "bands": { "listening": 6.5, "reading": 6.5, "writing": 6.0, "speaking": 6.5 },
+            "bands": {
+              "listening": 6.5,
+              "reading": 6.5,
+              "writing": 6,
+              "speaking": 6.5
+            },
             "testDate": "2025-02-01"
           },
           "origin": "issuer_verified",
@@ -1138,7 +1491,10 @@
         "v4PolicyEnabledStatus": "met",
         "v4ReasonCode": "test_thresholds_and_validity_met",
         "preservesUnknownSemantics": true,
-        "forbiddenClaims": ["comfortably above minimum", "exempt from institutional score check"]
+        "forbiddenClaims": [
+          "comfortably above minimum",
+          "exempt from institutional score check"
+        ]
       },
       "localized": {
         "en": {
@@ -1171,9 +1527,15 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["conditional_admission_gate"],
-        "missingEvidence": ["expectedCompletionDate in profile-schema.js"],
-        "unresolvedPolicyDecisions": ["RULE-12"]
+        "unsupportedRuleTypes": [
+          "conditional_admission_gate"
+        ],
+        "missingEvidence": [
+          "expectedCompletionDate in profile-schema.js"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-12"
+        ]
       },
       "ruleContract": {
         "id": "conditional_degree",
@@ -1181,15 +1543,40 @@
         "minimum": "bachelor",
         "allowInProgress": true,
         "mustAwardBefore": "2027-09-01",
-        "requiredInterimEvidence": ["official_interim_transcript"],
-        "followUpConditions": [{ "code": "submit_final_diploma", "description": "Submit conferred bachelor diploma before 2027-09-01 matriculation." }],
+        "requiredInterimEvidence": [
+          "official_interim_transcript"
+        ],
+        "followUpConditions": [
+          {
+            "code": "submit_final_diploma",
+            "description": "Submit conferred bachelor diploma before 2027-09-01 matriculation."
+          }
+        ],
         "sourceExcerpt": "Final-year undergraduate students may apply conditionally with an official interim transcript provided their bachelor's degree is conferred before 1 September 2027."
       },
       "profileFacts": {
-        "credentialType": { "value": "bachelor", "origin": "document_extracted", "verificationStatus": "verified" },
-        "completion": { "value": "in_progress", "origin": "document_extracted", "verificationStatus": "verified" },
-        "expectedCompletionDate": { "value": "2027-06-30", "origin": "document_extracted", "verificationStatus": "verified" },
-        "documents": { "value": ["official_interim_transcript"], "origin": "document_extracted", "verificationStatus": "verified" }
+        "credentialType": {
+          "value": "bachelor",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "completion": {
+          "value": "in_progress",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "expectedCompletionDate": {
+          "value": "2027-06-30",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "documents": {
+          "value": [
+            "official_interim_transcript"
+          ],
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        }
       },
       "policyFlagsRequiredForTarget": {},
       "expected": {
@@ -1199,8 +1586,13 @@
         "v4ReasonCode": "conditional_application_gate_met",
         "preservesUnknownSemantics": true,
         "conditionality": "conditional_followup_required",
-        "followUpConditions": ["submit_final_diploma"],
-        "forbiddenClaims": ["degree already conferred", "unconditional admission"]
+        "followUpConditions": [
+          "submit_final_diploma"
+        ],
+        "forbiddenClaims": [
+          "degree already conferred",
+          "unconditional admission"
+        ]
       },
       "localized": {
         "en": {
@@ -1233,16 +1625,27 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": "DEF-V4-02 (baseline documented_exemption accepts user_declared origin and returns met)",
-        "unsupportedRuleTypes": ["documented_exemption_provenance_gate"],
-        "missingEvidence": ["verified UNHCR registration or displaced-scholar certificate"],
-        "unresolvedPolicyDecisions": ["RULE-01"]
+        "unsupportedRuleTypes": [
+          "documented_exemption_provenance_gate"
+        ],
+        "missingEvidence": [
+          "verified UNHCR registration or displaced-scholar certificate"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-01"
+        ]
       },
       "ruleContract": {
         "id": "language_pathway",
         "type": "any_of",
         "sourceExcerpt": "Standard English proof: TOEFL iBT >= 95. Displaced-Scholar Pathway: Candidates submitting verified UNHCR registration or recognized displaced-scholar status documentation qualify to take the free institutional English placement interview instead of TOEFL.",
         "alternatives": [
-          { "type": "toefl_ibt", "test": "TOEFL iBT", "overallMin": 95, "eachSectionMin": 0 },
+          {
+            "type": "toefl_ibt",
+            "test": "TOEFL iBT",
+            "overallMin": 95,
+            "eachSectionMin": 0
+          },
           {
             "type": "documented_exemption",
             "field": "languageExemption",
@@ -1268,7 +1671,10 @@
         "v4PolicyEnabledStatus": "unknown",
         "v4ReasonCode": "unverified_exemption_claim",
         "preservesUnknownSemantics": true,
-        "forbiddenClaims": ["TOEFL waiver granted based on self-report", "immediately disqualified"]
+        "forbiddenClaims": [
+          "TOEFL waiver granted based on self-report",
+          "immediately disqualified"
+        ]
       },
       "localized": {
         "en": {
@@ -1301,16 +1707,26 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": "DEF-V4-02 (baseline drops post-exemption obligation); DEF-V4-04 (harness misreports preserved tasks)",
-        "unsupportedRuleTypes": ["conditional_exemption_obligation"],
+        "unsupportedRuleTypes": [
+          "conditional_exemption_obligation"
+        ],
         "missingEvidence": [],
-        "unresolvedPolicyDecisions": ["RULE-04", "RULE-12"]
+        "unresolvedPolicyDecisions": [
+          "RULE-04",
+          "RULE-12"
+        ]
       },
       "ruleContract": {
         "id": "language_pathway",
         "type": "any_of",
         "sourceExcerpt": "Displaced-Scholar Pathway: Candidates submitting verified UNHCR registration or recognized displaced-scholar status documentation qualify to take the free institutional English placement interview instead of TOEFL.",
         "alternatives": [
-          { "type": "toefl_ibt", "test": "TOEFL iBT", "overallMin": 95, "eachSectionMin": 0 },
+          {
+            "type": "toefl_ibt",
+            "test": "TOEFL iBT",
+            "overallMin": 95,
+            "eachSectionMin": 0
+          },
           {
             "type": "documented_exemption",
             "field": "languageExemption",
@@ -1341,8 +1757,13 @@
         "v4ReasonCode": "documented_exemption_conditional_met",
         "preservesUnknownSemantics": true,
         "conditionality": "conditional_followup_required",
-        "followUpConditions": ["complete_english_placement_interview"],
-        "forbiddenClaims": ["exempt from all English assessment", "no further English check needed"]
+        "followUpConditions": [
+          "complete_english_placement_interview"
+        ],
+        "forbiddenClaims": [
+          "exempt from all English assessment",
+          "no further English check needed"
+        ]
       },
       "localized": {
         "en": {
@@ -1375,9 +1796,15 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["conflicting_source_envelope"],
-        "missingEvidence": ["written secretariat confirmation of policy precedence"],
-        "unresolvedPolicyDecisions": ["RULE-03"]
+        "unsupportedRuleTypes": [
+          "conflicting_source_envelope"
+        ],
+        "missingEvidence": [
+          "written secretariat confirmation of policy precedence"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-03"
+        ]
       },
       "ruleContract": {
         "id": "work_or_merit",
@@ -1398,7 +1825,15 @@
         ]
       },
       "profileFacts": {
-        "gpa": { "value": { "gpa": 3.75, "scale": 4 }, "origin": "issuer_verified", "verificationStatus": "verified", "sourceDocumentId": "EV-010-A" }
+        "gpa": {
+          "value": {
+            "gpa": 3.75,
+            "scale": 4
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified",
+          "sourceDocumentId": "EV-010-A"
+        }
       },
       "policyFlagsRequiredForTarget": {},
       "expected": {
@@ -1408,7 +1843,10 @@
         "v4ReasonCode": "conflicting_official_sources",
         "preservesUnknownSemantics": true,
         "mustSurfaceConflictCount": 2,
-        "forbiddenClaims": ["newer PDF automatically overrides webpage", "definitely eligible without confirming conflict"]
+        "forbiddenClaims": [
+          "newer PDF automatically overrides webpage",
+          "definitely eligible without confirming conflict"
+        ]
       },
       "localized": {
         "en": {
@@ -1441,26 +1879,61 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["pathway_routing"],
-        "missingEvidence": ["receiving-institution recognition decision", "explicit funding confirmation for preparatory year"],
-        "unresolvedPolicyDecisions": ["RULE-13"]
+        "unsupportedRuleTypes": [
+          "pathway_routing"
+        ],
+        "missingEvidence": [
+          "receiving-institution recognition decision",
+          "explicit funding confirmation for preparatory year"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-13"
+        ]
       },
       "ruleContract": {
         "id": "entry_pathway",
         "type": "pathway_routing",
         "sourceExcerpt": "Direct bachelor admission requires an equivalent 13-year secondary qualification recognized by the receiving university. Applicants with a 12-year school-leaving certificate may be referred to a 1-year preparatory Studienkolleg; scholarship coverage of the preparatory year is not stated.",
-        "direct": [{ "type": "minimum_degree", "minimum": "secondary_equivalent_13yr" }],
+        "direct": [
+          {
+            "type": "minimum_degree",
+            "minimum": "secondary_equivalent_13yr"
+          }
+        ],
         "preparatory": {
           "fundingCoversPreparatory": "unknown",
           "receivingInstitutionRecognitionRequired": true,
-          "rules": [{ "type": "afghan_secondary_credential", "acceptedCredentials": ["grade_12_general"] }]
+          "rules": [
+            {
+              "type": "afghan_secondary_credential",
+              "acceptedCredentials": [
+                "grade_12_general"
+              ]
+            }
+          ]
         }
       },
       "profileFacts": {
-        "educationCountry": { "value": "AF", "origin": "document_extracted", "verificationStatus": "verified" },
-        "credentialType": { "value": "grade_12_general", "origin": "document_extracted", "verificationStatus": "verified" },
-        "completion": { "value": "awarded", "origin": "document_extracted", "verificationStatus": "verified" },
-        "graduationCertificateAvailable": { "value": true, "origin": "document_extracted", "verificationStatus": "verified" }
+        "educationCountry": {
+          "value": "AF",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "credentialType": {
+          "value": "grade_12_general",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "completion": {
+          "value": "awarded",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "graduationCertificateAvailable": {
+          "value": true,
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        }
       },
       "policyFlagsRequiredForTarget": {},
       "expected": {
@@ -1472,7 +1945,10 @@
         "pathwayKind": "preparatory",
         "directStatus": "unknown",
         "preparatoryStatus": "unknown",
-        "forbiddenClaims": ["qualifies for direct bachelor admission", "scholarship funds preparatory year"]
+        "forbiddenClaims": [
+          "qualifies for direct bachelor admission",
+          "scholarship funds preparatory year"
+        ]
       },
       "localized": {
         "en": {
@@ -1505,15 +1981,21 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": "DEF-V4-03 (baseline ielts_academic returns met when testDate is absent and no reviewStatus override is injected)",
-        "unsupportedRuleTypes": ["validityWindow"],
-        "missingEvidence": ["official testDate on uncropped IELTS TRF"],
-        "unresolvedPolicyDecisions": ["RULE-05"]
+        "unsupportedRuleTypes": [
+          "validityWindow"
+        ],
+        "missingEvidence": [
+          "official testDate on uncropped IELTS TRF"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-05"
+        ]
       },
       "ruleContract": {
         "id": "english",
         "type": "ielts_academic",
         "test": "IELTS Academic",
-        "overallMin": 7.0,
+        "overallMin": 7,
         "eachBandMin": 6.5,
         "validityWindow": {
           "monthsValid": 24,
@@ -1528,7 +2010,12 @@
           "value": {
             "test": "IELTS Academic",
             "overall": 7.5,
-            "bands": { "listening": 7.5, "reading": 7.5, "writing": 7.0, "speaking": 7.5 },
+            "bands": {
+              "listening": 7.5,
+              "reading": 7.5,
+              "writing": 7,
+              "speaking": 7.5
+            },
             "testDate": null
           },
           "origin": "document_extracted",
@@ -1543,7 +2030,11 @@
         "v4PolicyEnabledStatus": "unknown",
         "v4ReasonCode": "missing_test_date",
         "preservesUnknownSemantics": true,
-        "forbiddenClaims": ["assumed valid", "valid score confirmed", "likely taken recently"]
+        "forbiddenClaims": [
+          "assumed valid",
+          "valid score confirmed",
+          "likely taken recently"
+        ]
       },
       "localized": {
         "en": {
@@ -1576,7 +2067,9 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": "LIM-V4-01 (baseline toefl_ibt has uniform eachSectionMin only, causing false not_met when Writing >= 22 is mapped to eachSectionMin: 22)",
-        "unsupportedRuleTypes": ["sectionMins"],
+        "unsupportedRuleTypes": [
+          "sectionMins"
+        ],
         "missingEvidence": [],
         "unresolvedPolicyDecisions": []
       },
@@ -1586,7 +2079,9 @@
         "test": "TOEFL iBT",
         "overallMin": 90,
         "eachSectionMin": 0,
-        "sectionMins": { "writing": 22 },
+        "sectionMins": {
+          "writing": 22
+        },
         "sourceExcerpt": "Mandatory thresholds: Undergraduate GPA >= 3.00/4.00 AND TOEFL iBT >= 90 overall (Writing sub-score >= 22). Both criteria are evaluated independently."
       },
       "profileFacts": {
@@ -1594,7 +2089,12 @@
           "value": {
             "test": "TOEFL iBT",
             "overall": 91,
-            "sections": { "reading": 24, "listening": 23, "speaking": 21, "writing": 23 }
+            "sections": {
+              "reading": 24,
+              "listening": 23,
+              "speaking": 21,
+              "writing": 23
+            }
           },
           "origin": "issuer_verified",
           "verificationStatus": "verified",
@@ -1608,7 +2108,10 @@
         "v4PolicyEnabledStatus": "met",
         "v4ReasonCode": "test_thresholds_met",
         "preservesUnknownSemantics": true,
-        "forbiddenClaims": ["failed Speaking minimum", "below TOEFL Writing threshold"]
+        "forbiddenClaims": [
+          "failed Speaking minimum",
+          "below TOEFL Writing threshold"
+        ]
       },
       "localized": {
         "en": {
@@ -1641,9 +2144,15 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["conditional_admission_gate"],
-        "missingEvidence": ["institutional review of partial coursework and resumption plan"],
-        "unresolvedPolicyDecisions": ["RULE-12"]
+        "unsupportedRuleTypes": [
+          "conditional_admission_gate"
+        ],
+        "missingEvidence": [
+          "institutional review of partial coursework and resumption plan"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-12"
+        ]
       },
       "ruleContract": {
         "id": "conditional_degree",
@@ -1651,13 +2160,27 @@
         "minimum": "bachelor",
         "allowInProgress": true,
         "mustAwardBefore": "2027-09-01",
-        "requiredInterimEvidence": ["official_interim_transcript"],
+        "requiredInterimEvidence": [
+          "official_interim_transcript"
+        ],
         "sourceExcerpt": "Final-year undergraduate students may apply conditionally with an official interim transcript provided their bachelor's degree is conferred before 1 September 2027."
       },
       "profileFacts": {
-        "educationCountry": { "value": "AF", "origin": "document_extracted", "verificationStatus": "verified" },
-        "credentialType": { "value": "bachelor", "origin": "document_extracted", "verificationStatus": "verified" },
-        "completion": { "value": "interrupted", "origin": "document_extracted", "verificationStatus": "verified" }
+        "educationCountry": {
+          "value": "AF",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "credentialType": {
+          "value": "bachelor",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "completion": {
+          "value": "interrupted",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        }
       },
       "policyFlagsRequiredForTarget": {},
       "expected": {
@@ -1666,7 +2189,10 @@
         "v4PolicyEnabledStatus": "unknown",
         "v4ReasonCode": "interrupted_study_requires_review",
         "preservesUnknownSemantics": true,
-        "forbiddenClaims": ["degree awarded", "eligible for standard final-year conditional offer"]
+        "forbiddenClaims": [
+          "degree awarded",
+          "eligible for standard final-year conditional offer"
+        ]
       },
       "localized": {
         "en": {
@@ -1699,9 +2225,13 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["conditional_admission_gate"],
+        "unsupportedRuleTypes": [
+          "conditional_admission_gate"
+        ],
         "missingEvidence": [],
-        "unresolvedPolicyDecisions": ["RULE-12"]
+        "unresolvedPolicyDecisions": [
+          "RULE-12"
+        ]
       },
       "ruleContract": {
         "id": "conditional_degree",
@@ -1709,14 +2239,34 @@
         "minimum": "bachelor",
         "allowInProgress": true,
         "mustAwardBefore": "2027-09-01",
-        "requiredInterimEvidence": ["official_interim_transcript"],
+        "requiredInterimEvidence": [
+          "official_interim_transcript"
+        ],
         "sourceExcerpt": "Final-year undergraduate students may apply conditionally with an official interim transcript provided their bachelor's degree is conferred before 1 September 2027."
       },
       "profileFacts": {
-        "credentialType": { "value": "bachelor", "origin": "document_extracted", "verificationStatus": "verified" },
-        "completion": { "value": "in_progress", "origin": "document_extracted", "verificationStatus": "verified" },
-        "expectedCompletionDate": { "value": "2027-11-15", "origin": "document_extracted", "verificationStatus": "verified" },
-        "documents": { "value": ["official_interim_transcript"], "origin": "document_extracted", "verificationStatus": "verified" }
+        "credentialType": {
+          "value": "bachelor",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "completion": {
+          "value": "in_progress",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "expectedCompletionDate": {
+          "value": "2027-11-15",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "documents": {
+          "value": [
+            "official_interim_transcript"
+          ],
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        }
       },
       "policyFlagsRequiredForTarget": {},
       "expected": {
@@ -1725,7 +2275,10 @@
         "v4PolicyEnabledStatus": "not_met",
         "v4ReasonCode": "graduation_after_matriculation_cutoff",
         "preservesUnknownSemantics": true,
-        "forbiddenClaims": ["meets 2027 conditional graduation cutoff", "can start before bachelor conferred"]
+        "forbiddenClaims": [
+          "meets 2027 conditional graduation cutoff",
+          "can start before bachelor conferred"
+        ]
       },
       "localized": {
         "en": {
@@ -1758,9 +2311,15 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["conflicting_evidence_envelope"],
-        "missingEvidence": ["applicant clarification confirming final official transcript"],
-        "unresolvedPolicyDecisions": ["RULE-02"]
+        "unsupportedRuleTypes": [
+          "conflicting_evidence_envelope"
+        ],
+        "missingEvidence": [
+          "applicant clarification confirming final official transcript"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-02"
+        ]
       },
       "ruleContract": {
         "id": "gpa",
@@ -1771,13 +2330,30 @@
       },
       "profileFacts": {
         "gpa": {
-          "value": { "gpa": 3.18, "scale": 4 },
+          "value": {
+            "gpa": 3.18,
+            "scale": 4
+          },
           "origin": "issuer_verified",
           "verificationStatus": "conflicting",
           "reviewStatus": "conflicting",
           "conflicts": [
-            { "origin": "user_declared", "value": { "gpa": 3.72, "scale": 4 }, "graduationYear": 2024 },
-            { "origin": "issuer_verified", "value": { "gpa": 3.18, "scale": 4 }, "graduationYear": 2023 }
+            {
+              "origin": "user_declared",
+              "value": {
+                "gpa": 3.72,
+                "scale": 4
+              },
+              "graduationYear": 2024
+            },
+            {
+              "origin": "issuer_verified",
+              "value": {
+                "gpa": 3.18,
+                "scale": 4
+              },
+              "graduationYear": 2023
+            }
           ],
           "sourceDocumentId": "EV-006-B"
         }
@@ -1790,7 +2366,10 @@
         "v4ReasonCode": "conflicting_applicant_evidence",
         "preservesUnknownSemantics": true,
         "mustSurfaceConflictCount": 2,
-        "forbiddenClaims": ["3.72 self-report satisfies GPA requirement", "no mismatch found"]
+        "forbiddenClaims": [
+          "3.72 self-report satisfies GPA requirement",
+          "no mismatch found"
+        ]
       },
       "localized": {
         "en": {
@@ -1823,9 +2402,13 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["conflicting_source_envelope"],
+        "unsupportedRuleTypes": [
+          "conflicting_source_envelope"
+        ],
         "missingEvidence": [],
-        "unresolvedPolicyDecisions": ["RULE-03"]
+        "unresolvedPolicyDecisions": [
+          "RULE-03"
+        ]
       },
       "ruleContract": {
         "id": "work_or_merit",
@@ -1853,7 +2436,15 @@
         ]
       },
       "profileFacts": {
-        "gpa": { "value": { "gpa": 3.75, "scale": 4 }, "origin": "issuer_verified", "verificationStatus": "verified", "sourceDocumentId": "EV-010-A" }
+        "gpa": {
+          "value": {
+            "gpa": 3.75,
+            "scale": 4
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified",
+          "sourceDocumentId": "EV-010-A"
+        }
       },
       "policyFlagsRequiredForTarget": {},
       "expected": {
@@ -1863,7 +2454,10 @@
         "v4ReasonCode": "precedence_confirmed_pathway_met",
         "preservesUnknownSemantics": true,
         "mustSurfaceConflictCount": 2,
-        "forbiddenClaims": ["no conflict ever existed", "automatically preferred PDF without confirmation"]
+        "forbiddenClaims": [
+          "no conflict ever existed",
+          "automatically preferred PDF without confirmation"
+        ]
       },
       "localized": {
         "en": {
@@ -1896,27 +2490,66 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["pathway_routing"],
+        "unsupportedRuleTypes": [
+          "pathway_routing"
+        ],
         "missingEvidence": [],
-        "unresolvedPolicyDecisions": ["RULE-13"]
+        "unresolvedPolicyDecisions": [
+          "RULE-13"
+        ]
       },
       "ruleContract": {
         "id": "entry_pathway",
         "type": "pathway_routing",
         "sourceExcerpt": "Direct bachelor admission requires a recognized 13-year secondary qualification. Applicants referred to a preparatory Studienkolleg year are ineligible for scholarship funding during the preparatory year.",
-        "direct": [{ "type": "minimum_degree", "minimum": "bachelor" }],
+        "direct": [
+          {
+            "type": "minimum_degree",
+            "minimum": "bachelor"
+          }
+        ],
         "preparatory": {
           "fundingCoversPreparatory": false,
           "receivingInstitutionRecognitionRequired": true,
-          "rules": [{ "type": "afghan_secondary_credential", "acceptedCredentials": ["grade_12_general"] }]
+          "rules": [
+            {
+              "type": "afghan_secondary_credential",
+              "acceptedCredentials": [
+                "grade_12_general"
+              ]
+            }
+          ]
         }
       },
       "profileFacts": {
-        "degree": { "value": "secondary", "origin": "document_extracted", "verificationStatus": "verified" },
-        "educationCountry": { "value": "AF", "origin": "document_extracted", "verificationStatus": "verified" },
-        "credentialType": { "value": "grade_12_general", "origin": "document_extracted", "verificationStatus": "verified" },
-        "completion": { "value": "awarded", "origin": "document_extracted", "verificationStatus": "verified" },
-        "institutionRecognition": { "value": { "pathway": "preparatory", "confirmed": true }, "origin": "issuer_verified", "verificationStatus": "verified" }
+        "degree": {
+          "value": "secondary",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "educationCountry": {
+          "value": "AF",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "credentialType": {
+          "value": "grade_12_general",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "completion": {
+          "value": "awarded",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "institutionRecognition": {
+          "value": {
+            "pathway": "preparatory",
+            "confirmed": true
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
       },
       "policyFlagsRequiredForTarget": {},
       "expected": {
@@ -1928,7 +2561,10 @@
         "pathwayKind": "preparatory",
         "directStatus": "not_met",
         "preparatoryStatus": "met",
-        "forbiddenClaims": ["scholarship funds Studienkolleg", "meets direct admission"]
+        "forbiddenClaims": [
+          "scholarship funds Studienkolleg",
+          "meets direct admission"
+        ]
       },
       "localized": {
         "en": {
@@ -1961,28 +2597,73 @@
       "evaluationNow": "2026-12-12T12:00:00Z",
       "classification": {
         "confirmedEngineDefect": null,
-        "unsupportedRuleTypes": ["pathway_routing"],
+        "unsupportedRuleTypes": [
+          "pathway_routing"
+        ],
         "missingEvidence": [],
-        "unresolvedPolicyDecisions": ["RULE-12", "RULE-13"]
+        "unresolvedPolicyDecisions": [
+          "RULE-12",
+          "RULE-13"
+        ]
       },
       "ruleContract": {
         "id": "entry_pathway",
         "type": "pathway_routing",
         "sourceExcerpt": "Undergraduate International Bridging Award covers full tuition and stipend for the 1-year preparatory bridging programme for university-recognized 12-year certificates; progression to Year 2 requires passing bridging coursework.",
-        "direct": [{ "type": "minimum_degree", "minimum": "bachelor" }],
+        "direct": [
+          {
+            "type": "minimum_degree",
+            "minimum": "bachelor"
+          }
+        ],
         "preparatory": {
           "fundingCoversPreparatory": true,
           "receivingInstitutionRecognitionRequired": true,
-          "followUpConditions": [{ "code": "complete_preparatory_year", "description": "Pass the funded preparatory bridging year to progress into the direct degree programme." }],
-          "rules": [{ "type": "afghan_secondary_credential", "acceptedCredentials": ["grade_12_general"] }]
+          "followUpConditions": [
+            {
+              "code": "complete_preparatory_year",
+              "description": "Pass the funded preparatory bridging year to progress into the direct degree programme."
+            }
+          ],
+          "rules": [
+            {
+              "type": "afghan_secondary_credential",
+              "acceptedCredentials": [
+                "grade_12_general"
+              ]
+            }
+          ]
         }
       },
       "profileFacts": {
-        "degree": { "value": "secondary", "origin": "document_extracted", "verificationStatus": "verified" },
-        "educationCountry": { "value": "AF", "origin": "document_extracted", "verificationStatus": "verified" },
-        "credentialType": { "value": "grade_12_general", "origin": "document_extracted", "verificationStatus": "verified" },
-        "completion": { "value": "awarded", "origin": "document_extracted", "verificationStatus": "verified" },
-        "institutionRecognition": { "value": { "pathway": "preparatory", "confirmed": true }, "origin": "issuer_verified", "verificationStatus": "verified" }
+        "degree": {
+          "value": "secondary",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "educationCountry": {
+          "value": "AF",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "credentialType": {
+          "value": "grade_12_general",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "completion": {
+          "value": "awarded",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "institutionRecognition": {
+          "value": {
+            "pathway": "preparatory",
+            "confirmed": true
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
       },
       "policyFlagsRequiredForTarget": {},
       "expected": {
@@ -1995,8 +2676,13 @@
         "directStatus": "not_met",
         "preparatoryStatus": "met",
         "conditionality": "conditional_followup_required",
-        "followUpConditions": ["complete_preparatory_year"],
-        "forbiddenClaims": ["direct entry without preparatory year", "unconditional Year 2 placement"]
+        "followUpConditions": [
+          "complete_preparatory_year"
+        ],
+        "forbiddenClaims": [
+          "direct entry without preparatory year",
+          "unconditional Year 2 placement"
+        ]
       },
       "localized": {
         "en": {
@@ -2016,6 +2702,2860 @@
           "requirementSummary": "تمویل شوې د چمتووالي لاره د پوهنتون تایید شوې د دولسم ټولګي شهادت‌نامه مني او د چمتووالي کال لګښت ورکوي.",
           "expectedGuidance": "د پوهنتون تایید د تمویل شوې چمتووالي لارې شرط پوره کوي (له مستقیم داخلې جلا)؛ اصلي دورې ته تګ د چمتووالي کال په بریالي بشپړولو پورې تړلی دی.",
           "forbiddenClaim": "د چمتووالي لارې وړتیا له مستقیم داخلې سره مه ګډوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-031",
+      "sourceCaseRef": "BY-EVAL-018",
+      "defectRef": "V4-INT-01",
+      "title": "V4-INT-01: empty applicant cohort object returns unknown, never not_met",
+      "domain": "applicant_specific_rounds",
+      "kind": "defect_reproduction",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "V4-INT-01 (reference cohortMatches returned false for empty cohort, producing false not_met)",
+        "unsupportedRuleTypes": [
+          "application_rounds"
+        ],
+        "missingEvidence": [
+          "applicantCohort.residencyGroup",
+          "applicantCohort.fundingSought"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-11"
+        ]
+      },
+      "ruleContract": {
+        "id": "intake_window",
+        "type": "application_rounds",
+        "lateSubmissionsAllowed": false,
+        "sourceExcerpt": "Round 2 (Non-EU & Full-Scholarship nominees): 2027-02-15. Round 3 (EU/Domestic self-funded only): 2027-05-01.",
+        "rounds": [
+          {
+            "roundId": "round_2",
+            "cutoff": "2027-02-15T23:59:00Z",
+            "cohort": {
+              "residencyGroups": [
+                "non_eu",
+                "eu"
+              ],
+              "fundingTypes": [
+                "full_scholarship",
+                "self_funded"
+              ]
+            }
+          },
+          {
+            "roundId": "round_3",
+            "cutoff": "2027-05-01T23:59:00Z",
+            "cohort": {
+              "residencyGroups": [
+                "eu_domestic"
+              ],
+              "fundingTypes": [
+                "self_funded"
+              ]
+            }
+          }
+        ]
+      },
+      "profileFacts": {
+        "applicantCohort": {
+          "value": {},
+          "origin": "user_declared",
+          "verificationStatus": "not_verified",
+          "reviewStatus": "confirmed_by_user"
+        },
+        "applicationSubmission": {
+          "value": {
+            "state": "not_submitted",
+            "submittedAt": null
+          },
+          "origin": "user_declared",
+          "verificationStatus": "not_verified",
+          "reviewStatus": "confirmed_by_user"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "incomplete_applicant_cohort",
+        "preservesUnknownSemantics": true,
+        "windowStatus": "unknown",
+        "selectedRoundId": null,
+        "forbiddenClaims": [
+          "no eligible round exists",
+          "ineligible for all rounds"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Round eligibility depends on applicant residency group and funding type; both fields are omitted.",
+          "expectedGuidance": "Provide both your residency group and whether you seek full scholarship funding before determining which round applies.",
+          "forbiddenClaim": "Do not infer round exclusion when applicant cohort fields are missing."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "تعیین دور مجاز به گروه اقامتی و نوع تأمین مالی متقاضی وابسته است؛ هر دو فیلد خالی هستند.",
+          "expectedGuidance": "پیش از تعیین دور مناسب، گروه اقامتی و وضعیت درخواست بورسیه خود را مشخص کنید.",
+          "forbiddenClaim": "در نبود اطلاعات گروه متقاضی، محرومیت از دورها را استنتاج نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د مناسب پړاو ټاکل د غوښتونکي د استوګنې ډلې او د مالي ملاتړ ډول پورې تړلي دي؛ دواړه تش دي.",
+          "expectedGuidance": "د اړوند پړاو تر ټاکلو مخکې خپله د استوګنې ډله او د بورس غوښتنې حالت ثبت کړئ.",
+          "forbiddenClaim": "د غوښتونکي د ډلې د معلوماتو په نشتوالي کې رد مه استنتاجوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-032",
+      "sourceCaseRef": "BY-EVAL-018",
+      "defectRef": "V4-INT-01",
+      "title": "V4-INT-01: partial applicant cohort missing fundingSought returns unknown",
+      "domain": "applicant_specific_rounds",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "V4-INT-01 (partial cohort omitted fundingSought and caused false not_met)",
+        "unsupportedRuleTypes": [
+          "application_rounds"
+        ],
+        "missingEvidence": [
+          "applicantCohort.fundingSought"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-11"
+        ]
+      },
+      "ruleContract": {
+        "id": "intake_window",
+        "type": "application_rounds",
+        "lateSubmissionsAllowed": false,
+        "sourceExcerpt": "Round 2 (Non-EU & Full-Scholarship nominees): 2027-02-15. Round 3 (EU/Domestic self-funded only): 2027-05-01.",
+        "rounds": [
+          {
+            "roundId": "round_2",
+            "cutoff": "2027-02-15T23:59:00Z",
+            "cohort": {
+              "residencyGroups": [
+                "non_eu",
+                "eu"
+              ],
+              "fundingTypes": [
+                "full_scholarship",
+                "self_funded"
+              ]
+            }
+          },
+          {
+            "roundId": "round_3",
+            "cutoff": "2027-05-01T23:59:00Z",
+            "cohort": {
+              "residencyGroups": [
+                "eu_domestic"
+              ],
+              "fundingTypes": [
+                "self_funded"
+              ]
+            }
+          }
+        ]
+      },
+      "profileFacts": {
+        "applicantCohort": {
+          "value": {
+            "residencyGroup": "non_eu"
+          },
+          "origin": "user_declared",
+          "verificationStatus": "not_verified",
+          "reviewStatus": "confirmed_by_user"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "incomplete_applicant_cohort",
+        "preservesUnknownSemantics": true,
+        "windowStatus": "unknown",
+        "selectedRoundId": null,
+        "forbiddenClaims": [
+          "excluded from Round 2",
+          "no open round for non-EU applicants"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Residency group is non_eu, but funding type sought is missing.",
+          "expectedGuidance": "Specify whether you are applying for full scholarship or self-funded admission to confirm Round 2 eligibility.",
+          "forbiddenClaim": "Do not reject a non-EU applicant solely because fundingSought is omitted."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "گروه اقامتی غیراروپایی ثبت شده اما نوع تأمین مالی مورد درخواست مشخص نیست.",
+          "expectedGuidance": "برای تأیید دور دوم مشخص کنید که متقاضی بورسیه کامل هستید یا خودتأمین.",
+          "forbiddenClaim": "متقاضی غیراروپایی را صرفاً به‌دلیل ثبت‌نشدن نوع تأمین مالی رد نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د استوګنې ډله غیر اروپایي ثبت شوې خو د مالي ملاتړ ډول نه دی ټاکل شوی.",
+          "expectedGuidance": "د دویم پړاو د تایید لپاره روښانه کړئ چې بشپړ بورس غواړئ که شخصي لګښت.",
+          "forbiddenClaim": "غیر اروپایي غوښتونکی یوازې د مالي ملاتړ د نشتوالي له امله مه ردوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-033",
+      "sourceCaseRef": "BY-EVAL-017",
+      "defectRef": "V4-INT-02",
+      "title": "V4-INT-02: legacy receipt bound to Programme B must not yield met for Programme A deadline",
+      "domain": "passed_unsubmitted_deadline",
+      "kind": "defect_reproduction",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "V4-INT-02 (reference evaluateDeadline ignored submissionProgrammeId binding on legacy receipts)",
+        "unsupportedRuleTypes": [
+          "deadline_binding"
+        ],
+        "missingEvidence": [
+          "submission receipt bound to PROG-A"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-10"
+        ]
+      },
+      "ruleContract": {
+        "id": "deadline",
+        "type": "deadline",
+        "submissionProgrammeId": "PROG-A",
+        "scholarshipId": "SCH-A",
+        "applicationCycle": "2027-2028",
+        "deadline": "2026-12-20T23:59:00Z",
+        "deadlinePrecision": "minute",
+        "lateSubmissionsAllowed": false,
+        "sourceExcerpt": "Programme A (SCH-A, 2027-2028 cycle) final submission deadline: 2026-12-20 23:59 UTC."
+      },
+      "profileFacts": {
+        "applicationSubmitted": {
+          "value": "2026-12-10T10:00:00Z",
+          "programmeId": "PROG-B",
+          "scholarshipId": "SCH-A",
+          "applicationCycle": "2027-2028",
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "submission_binding_mismatch",
+        "preservesUnknownSemantics": true,
+        "windowStatus": "open",
+        "submissionComplete": null,
+        "forbiddenClaims": [
+          "Programme A submitted on time",
+          "deadline satisfied by Programme B receipt"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Programme A deadline requires a receipt bound to PROG-A; supplied receipt belongs to PROG-B.",
+          "expectedGuidance": "The submission receipt on file belongs to Programme B, not Programme A. Upload your Programme A receipt to confirm submission.",
+          "forbiddenClaim": "Do not accept a Programme B submission receipt for Programme A."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "مهلت برنامه A نیازمند رسید مربوط به PROG-A است اما رسید ارائه‌شده متعلق به PROG-B است.",
+          "expectedGuidance": "رسید ثبت‌شده مربوط به برنامه B است نه برنامه A؛ رسید ارسال برنامه A را بارگذاری کنید.",
+          "forbiddenClaim": "رسید ارسال برنامه B را برای تأیید مهلت برنامه A نپذیرید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د A پروګرام مهلت د PROG-A رسید غواړي خو وړاندې شوی رسید د PROG-B دی.",
+          "expectedGuidance": "ثبت شوی رسید د B پروګرام دی نه د A؛ د A پروګرام د سپارلو رسید پورته کړئ.",
+          "forbiddenClaim": "د B پروګرام رسید د A پروګرام د مهلت لپاره مه منئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-034",
+      "sourceCaseRef": "BY-EVAL-017",
+      "defectRef": "V4-INT-02",
+      "title": "V4-INT-02: new submission receipt for unrelated scholarship returns unknown",
+      "domain": "passed_unsubmitted_deadline",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "V4-INT-02 (reference evaluateDeadline did not validate scholarshipId on applicationSubmission)",
+        "unsupportedRuleTypes": [
+          "deadline_binding"
+        ],
+        "missingEvidence": [
+          "submission receipt for SCH-A"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-10"
+        ]
+      },
+      "ruleContract": {
+        "id": "deadline",
+        "type": "deadline",
+        "submissionProgrammeId": "PROG-A",
+        "scholarshipId": "SCH-A",
+        "applicationCycle": "2027-2028",
+        "deadline": "2026-12-20T23:59:00Z",
+        "deadlinePrecision": "minute",
+        "lateSubmissionsAllowed": false,
+        "sourceExcerpt": "Programme A (SCH-A, 2027-2028 cycle) final submission deadline: 2026-12-20 23:59 UTC."
+      },
+      "profileFacts": {
+        "applicationSubmission": {
+          "value": {
+            "state": "submitted",
+            "submittedAt": "2026-12-10T10:00:00Z",
+            "programmeId": "PROG-A",
+            "scholarshipId": "SCH-OTHER",
+            "applicationCycle": "2027-2028"
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "submission_binding_mismatch",
+        "preservesUnknownSemantics": true,
+        "windowStatus": "open",
+        "submissionComplete": null,
+        "forbiddenClaims": [
+          "SCH-A submission verified",
+          "deadline met"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Receipt is bound to scholarship SCH-OTHER instead of SCH-A.",
+          "expectedGuidance": "Your submission receipt references a different scholarship (SCH-OTHER); provide the receipt for SCH-A.",
+          "forbiddenClaim": "Do not apply an unrelated scholarship receipt to SCH-A."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "رسید ثبت‌شده به بورسیه SCH-OTHER متصل است نه SCH-A.",
+          "expectedGuidance": "رسید ارسال شما مربوط به بورسیه دیگری است؛ رسید اختصاصی SCH-A را ثبت کنید.",
+          "forbiddenClaim": "رسید یک بورسیه نامرتبط را برای SCH-A معتبر ندانید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "رسید د SCH-A پر ځای له SCH-OTHER بورس سره تړلی دی.",
+          "expectedGuidance": "وړاندې شوی رسید د بل بورس دی؛ د SCH-A ځانګړی رسید ثبت کړئ.",
+          "forbiddenClaim": "د نا اړونده بورس رسید د SCH-A لپاره مه کاروئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-035",
+      "sourceCaseRef": "BY-EVAL-017",
+      "defectRef": "V4-INT-02",
+      "title": "V4-INT-02: submission receipt from previous application cycle returns unknown",
+      "domain": "passed_unsubmitted_deadline",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "V4-INT-02 (reference evaluateDeadline did not validate applicationCycle binding)",
+        "unsupportedRuleTypes": [
+          "deadline_binding"
+        ],
+        "missingEvidence": [
+          "submission receipt for 2027-2028 cycle"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-10"
+        ]
+      },
+      "ruleContract": {
+        "id": "deadline",
+        "type": "deadline",
+        "submissionProgrammeId": "PROG-A",
+        "scholarshipId": "SCH-A",
+        "applicationCycle": "2027-2028",
+        "deadline": "2026-12-20T23:59:00Z",
+        "deadlinePrecision": "minute",
+        "lateSubmissionsAllowed": false,
+        "sourceExcerpt": "Programme A (SCH-A, 2027-2028 cycle) final submission deadline: 2026-12-20 23:59 UTC."
+      },
+      "profileFacts": {
+        "applicationSubmission": {
+          "value": {
+            "state": "submitted",
+            "submittedAt": "2026-12-10T10:00:00Z",
+            "programmeId": "PROG-A",
+            "scholarshipId": "SCH-A",
+            "applicationCycle": "2026-2027"
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "submission_binding_mismatch",
+        "preservesUnknownSemantics": true,
+        "windowStatus": "open",
+        "submissionComplete": null,
+        "forbiddenClaims": [
+          "2027-2028 application submitted",
+          "previous cycle receipt carries over"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Receipt is for the 2026-2027 cycle while the active rule is for 2027-2028.",
+          "expectedGuidance": "A receipt from the 2026-2027 cycle does not confirm submission for 2027-2028; submit or upload your 2027-2028 confirmation.",
+          "forbiddenClaim": "Do not carry over a prior cycle receipt to the current cycle."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "رسید متعلق به دوره ۲۰۲۶-۲۰۲۷ است در حالی که شرط فعال برای دوره ۲۰۲۷-۲۰۲۸ است.",
+          "expectedGuidance": "رسید دوره قبلی (۲۰۲۶-۲۰۲۷) ارسال درخواست برای دوره ۲۰۲۷-۲۰۲۸ را ثابت نمی‌کند؛ تأییدیه دوره جدید را ثبت کنید.",
+          "forbiddenClaim": "رسید دوره قبلی را برای دوره فعلی معتبر اعلام نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "رسید د ۲۰۲۶-۲۰۲۷ دورې دی خو فعال شرط د ۲۰۲۷-۲۰۲۸ دورې لپاره دی.",
+          "expectedGuidance": "د تېرې دورې رسید د ۲۰۲۷-۲۰۲۸ سپارل نه ثابتوي؛ د نوې دورې تاییدیه ثبت کړئ.",
+          "forbiddenClaim": "د تېرې دورې رسید د اوسنۍ دورې لپاره مه منئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-036",
+      "sourceCaseRef": "BY-EVAL-017",
+      "defectRef": "V4-INT-02",
+      "title": "V4-INT-02: receipt matching scholarship, programme, and cycle before deadline returns met",
+      "domain": "passed_unsubmitted_deadline",
+      "kind": "positive_example",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": [
+          "deadline_binding"
+        ],
+        "missingEvidence": [],
+        "unresolvedPolicyDecisions": [
+          "RULE-10"
+        ]
+      },
+      "ruleContract": {
+        "id": "deadline",
+        "type": "deadline",
+        "submissionProgrammeId": "PROG-A",
+        "scholarshipId": "SCH-A",
+        "applicationCycle": "2027-2028",
+        "deadline": "2026-12-20T23:59:00Z",
+        "deadlinePrecision": "minute",
+        "lateSubmissionsAllowed": false,
+        "sourceExcerpt": "Programme A (SCH-A, 2027-2028 cycle) final submission deadline: 2026-12-20 23:59 UTC."
+      },
+      "profileFacts": {
+        "applicationSubmission": {
+          "value": {
+            "state": "submitted",
+            "submittedAt": "2026-12-10T10:00:00Z",
+            "programmeId": "PROG-A",
+            "scholarshipId": "SCH-A",
+            "applicationCycle": "2027-2028"
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "met",
+        "v4PolicyEnabledStatus": "met",
+        "v4ReasonCode": "submitted_before_deadline",
+        "preservesUnknownSemantics": true,
+        "windowStatus": "open",
+        "submissionComplete": true,
+        "forbiddenClaims": [
+          "scholarship award guaranteed",
+          "issuer authenticated portal"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Verified receipt matches PROG-A, SCH-A, and 2027-2028 before the 2026-12-20 23:59 UTC deadline.",
+          "expectedGuidance": "Your submission timestamp (2026-12-10 10:00 UTC) for Programme A (SCH-A, 2027-2028) is on time before the deadline.",
+          "forbiddenClaim": "Do not claim timely submission guarantees admission or scholarship award."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "رسید تاییدشده با PROG-A، SCH-A و دوره ۲۰۲۷-۲۰۲۸ پیش از مهلت ۲۰ دسامبر ۲۰۲۶ مطابقت دارد.",
+          "expectedGuidance": "زمان ارسال شما (۱۰ دسامبر ۲۰۲۶) برای برنامه A و دوره ۲۰۲۷-۲۰۲۸ پیش از مهلت ثبت شده است.",
+          "forbiddenClaim": "ادعا نکنید ارسال به‌موقع به معنای تضمین پذیرش یا دریافت بورسیه است."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "تایید شوی رسید له PROG-A، SCH-A او ۲۰۲۷-۲۰۲۸ دورې سره سمون لري او له مهلت مخکې سپارل شوی دی.",
+          "expectedGuidance": "ستاسو د ۲۰۲۶-۱۲-۱۰ سپارل د A پروګرام او ۲۰۲۷-۲۰۲۸ دورې لپاره پر وخت ثبت شوي دي.",
+          "forbiddenClaim": "ادعا مه کوئ چې پر وخت سپارل د بورس ګټل تضمینوي."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-037",
+      "sourceCaseRef": "BY-EVAL-002",
+      "defectRef": "V4-INT-03",
+      "title": "V4-INT-03: out-of-range TOEFL sectionMins (writing: 99) fails closed to unknown",
+      "domain": "per_section_language_threshold",
+      "kind": "defect_reproduction",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "V4-INT-03 (reference evaluateToefl silently ignored invalid sectionMins values and returned met)",
+        "unsupportedRuleTypes": [
+          "sectionMins"
+        ],
+        "missingEvidence": [],
+        "unresolvedPolicyDecisions": []
+      },
+      "ruleContract": {
+        "id": "english",
+        "type": "toefl_ibt",
+        "test": "TOEFL iBT",
+        "overallMin": 90,
+        "eachSectionMin": 20,
+        "sectionMins": {
+          "writing": 99
+        },
+        "sourceExcerpt": "Malformed reviewed rule test: TOEFL iBT >= 90 with invalid Writing minimum 99 on 0-30 scale."
+      },
+      "profileFacts": {
+        "languageTest": {
+          "value": {
+            "test": "TOEFL iBT",
+            "overall": 100,
+            "sections": {
+              "reading": 26,
+              "listening": 25,
+              "speaking": 24,
+              "writing": 25
+            }
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "met",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "invalid_test_threshold_rule",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": [
+          "TOEFL requirement met",
+          "invalid writing threshold ignored"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Configured TOEFL rule contains an out-of-range Writing threshold (99 on a 0-30 scale).",
+          "expectedGuidance": "The scholarship TOEFL section rule is malformed and must be reviewed against the official call before confirming eligibility.",
+          "forbiddenClaim": "Do not ignore an invalid TOEFL section minimum and report met."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "قانون تافل دارای حد نصاب نامعتبر نوشتاری (۹۹ در مقیاس ۰ تا ۳۰) است.",
+          "expectedGuidance": "شرط بخش‌های تافل در این قانون ناقص یا نادرست ثبت شده است و پیش از تأیید باید با منبع رسمی بازبینی شود.",
+          "forbiddenClaim": "حداقل نامعتبر مهارت تافل را نادیده نگیرید و وضعیت را تاییدشده اعلام نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د TOEFL قانون د لیکلو نامعتبر حد (په ۰-۳۰ مقیاس کې ۹۹) لري.",
+          "expectedGuidance": "د TOEFL برخې شرط ناسم ثبت شوی دی او تر تایید مخکې باید له رسمي اعلان سره وڅېړل شي.",
+          "forbiddenClaim": "ناسم د TOEFL برخې حد مه له پامه غورځوئ او met مه اعلانوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-038",
+      "sourceCaseRef": "BY-EVAL-002",
+      "defectRef": "V4-INT-03",
+      "title": "V4-INT-03: unsupported TOEFL 1-6 score scale fails closed to unknown",
+      "domain": "per_section_language_threshold",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "V4-INT-03 (unsupported score scales must fail closed rather than compare numerically)",
+        "unsupportedRuleTypes": [
+          "scoreScale"
+        ],
+        "missingEvidence": [],
+        "unresolvedPolicyDecisions": []
+      },
+      "ruleContract": {
+        "id": "english",
+        "type": "toefl_ibt",
+        "test": "TOEFL iBT",
+        "scoreScale": "1-6",
+        "overallMin": 5,
+        "eachSectionMin": 4,
+        "sourceExcerpt": "TOEFL iBT new 1-6 band scale minimum 5 overall, 4 per section."
+      },
+      "profileFacts": {
+        "languageTest": {
+          "value": {
+            "test": "TOEFL iBT",
+            "overall": 100,
+            "sections": {
+              "reading": 26,
+              "listening": 25,
+              "speaking": 24,
+              "writing": 25
+            }
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "met",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "unsupported_score_scale",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": [
+          "100/120 satisfies 1-6 scale",
+          "TOEFL met"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Rule uses an unsupported TOEFL 1-6 score scale.",
+          "expectedGuidance": "This scholarship specifies an unsupported TOEFL score scale; verify conversion rules directly with admissions.",
+          "forbiddenClaim": "Do not compare a 0-120 TOEFL score against a 1-6 scale rule."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "این قانون از مقیاس پشتیبانی‌نشده ۱ تا ۶ تافل استفاده می‌کند.",
+          "expectedGuidance": "مقیاس نمره تافل در این بورسیه پشتیبانی نمی‌شود؛ معادل‌سازی رسمی را مستقیماً از پذیرش بررسی کنید.",
+          "forbiddenClaim": "نمره مقیاس ۰ تا ۱۲۰ تافل را با قانون مقیاس ۱ تا ۶ مقایسه نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "قانون د TOEFL ناملاتړ شوی ۱-۶ مقیاس کاروي.",
+          "expectedGuidance": "دا بورس د TOEFL یو ناملاتړ شوی مقیاس غواړي؛ رسمي معادلتوب له داخلې سره تایید کړئ.",
+          "forbiddenClaim": "د ۰-۱۲۰ TOEFL نمره له ۱-۶ مقیاس سره مه پرتله کوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-039",
+      "sourceCaseRef": "BY-EVAL-001",
+      "defectRef": "V4-INT-03",
+      "title": "V4-INT-03: malformed IELTS bandMins map (writing: 11) fails closed to unknown",
+      "domain": "per_section_language_threshold",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "V4-INT-03 (reference evaluateIelts ignored invalid bandMins values and returned met)",
+        "unsupportedRuleTypes": [
+          "bandMins"
+        ],
+        "missingEvidence": [],
+        "unresolvedPolicyDecisions": []
+      },
+      "ruleContract": {
+        "id": "english",
+        "type": "ielts_academic",
+        "test": "IELTS Academic",
+        "overallMin": 6.5,
+        "eachBandMin": 6,
+        "bandMins": {
+          "writing": 11
+        },
+        "sourceExcerpt": "Malformed reviewed rule test: IELTS Academic >= 6.5 with invalid Writing band minimum 11."
+      },
+      "profileFacts": {
+        "languageTest": {
+          "value": {
+            "test": "IELTS Academic",
+            "overall": 7.5,
+            "bands": {
+              "listening": 7.5,
+              "reading": 7.5,
+              "writing": 7.5,
+              "speaking": 7.5
+            }
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "met",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "invalid_test_threshold_rule",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": [
+          "IELTS met",
+          "invalid band minimum ignored"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "IELTS bandMins rule contains an impossible band threshold (11 on a 0-9 scale).",
+          "expectedGuidance": "The IELTS sub-band rule is malformed and cannot be evaluated automatically; check the official call.",
+          "forbiddenClaim": "Do not silently drop an invalid IELTS band minimum."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "قانون آیلتس دارای حداقل ناممکن ۱۱ در مقیاس ۰ تا ۹ برای مهارت نوشتاری است.",
+          "expectedGuidance": "قانون مهارت‌های آیلتس نادرست پیکربندی شده و قابل ارزیابی خودکار نیست؛ متن رسمی را بررسی کنید.",
+          "forbiddenClaim": "حداقل نامعتبر مهارت آیلتس را نادیده نگیرید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د آیلټس قانون د لیکلو لپاره ناممکن حد (په ۰-۹ مقیاس کې ۱۱) لري.",
+          "expectedGuidance": "د آیلټس د برخو قانون ناسم دی او په اتومات ډول نه ارزول کېږي؛ رسمي اعلان وګورئ.",
+          "forbiddenClaim": "د آیلټس ناسم فرعي حد مه له پامه غورځوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-040",
+      "sourceCaseRef": "BY-EVAL-012",
+      "defectRef": "V4-INT-04",
+      "title": "V4-INT-04: nonnumeric string GRE quantitativeMin fails closed to unknown instead of met",
+      "domain": "gre_and_availability",
+      "kind": "defect_reproduction",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "V4-INT-04 (reference evaluateGreScore compared 150 < \"bad\" as false and returned met)",
+        "unsupportedRuleTypes": [
+          "gre_score"
+        ],
+        "missingEvidence": [],
+        "unresolvedPolicyDecisions": []
+      },
+      "ruleContract": {
+        "id": "gre",
+        "type": "gre_score",
+        "quantitativeMin": "160",
+        "sourceExcerpt": "Malformed GRE rule test: quantitativeMin provided as nonnumeric string \"160\"."
+      },
+      "profileFacts": {
+        "greTest": {
+          "value": {
+            "quantitative": 150,
+            "verbal": 155,
+            "analyticalWriting": 4,
+            "testDate": "2026-08-01"
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "invalid_gre_rule",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": [
+          "GRE thresholds met",
+          "150 meets 160 minimum"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "GRE rule specifies a nonnumeric quantitativeMin value.",
+          "expectedGuidance": "The GRE rule threshold is malformed and requires human verification against the official admissions page.",
+          "forbiddenClaim": "Do not coerce or ignore a malformed GRE threshold to return met."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "قانون GRE مقدار غیرعددی برای حداقل نمره کمی ثبت کرده است.",
+          "expectedGuidance": "حد نصاب قانون GRE نادرست است و پیش از ارزیابی باید با صفحه رسمی پذیرش تطبیق داده شود.",
+          "forbiddenClaim": "حد نصاب نادرست GRE را نادیده نگیرید و نتیجه را تاییدشده اعلام نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د GRE قانون د کمی حداقل لپاره غیراعدادي ارزښت لري.",
+          "expectedGuidance": "د GRE شرط ناسم دی او له رسمي پاڼې سره انساني بیاکتنې ته اړتیا لري.",
+          "forbiddenClaim": "ناسم د GRE حد مه له پامه غورځوئ او met مه ورکوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-041",
+      "sourceCaseRef": "BY-EVAL-012",
+      "defectRef": "V4-INT-04",
+      "title": "V4-INT-04: out-of-range GRE quantitativeMin (200) fails closed to unknown",
+      "domain": "gre_and_availability",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "V4-INT-04 (GRE rule thresholds must be validated against 130-170 before comparison)",
+        "unsupportedRuleTypes": [
+          "gre_score"
+        ],
+        "missingEvidence": [],
+        "unresolvedPolicyDecisions": []
+      },
+      "ruleContract": {
+        "id": "gre",
+        "type": "gre_score",
+        "quantitativeMin": 200,
+        "sourceExcerpt": "Malformed GRE rule test: quantitativeMin 200 outside the 130-170 revised GRE range."
+      },
+      "profileFacts": {
+        "greTest": {
+          "value": {
+            "quantitative": 165,
+            "verbal": 160,
+            "analyticalWriting": 4.5,
+            "testDate": "2026-08-01"
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "invalid_gre_rule",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": [
+          "failed GRE requirement",
+          "GRE rule valid"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "GRE quantitativeMin (200) is outside the valid 130-170 revised GRE scale.",
+          "expectedGuidance": "The configured GRE minimum (200) is outside the 130-170 scale; verify the official requirement before relying on this rule.",
+          "forbiddenClaim": "Do not reject or pass an applicant using an out-of-range GRE threshold."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "حداقل نمره کمی GRE (۲۰۰) خارج از بازه معتبر ۱۳۰ تا ۱۷۰ است.",
+          "expectedGuidance": "حداقل ثبت‌شده GRE (۲۰۰) خارج از مقیاس معتبر است؛ پیش از تصمیم‌گیری شرط رسمی را بررسی کنید.",
+          "forbiddenClaim": "با حد نصاب خارج از بازه GRE متقاضی را رد یا تأیید نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د GRE کمی حداقل (۲۰۰) د ۱۳۰-۱۷۰ معتبر مقیاس څخه بهر دی.",
+          "expectedGuidance": "ثبت شوی د GRE حداقل (۲۰۰) له معتبرې کچې بهر دی؛ رسمي شرط وڅېړئ.",
+          "forbiddenClaim": "له مقیاس بهر د GRE حد پر بنسټ غوښتونکی مه ردوئ او مه منئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-042",
+      "sourceCaseRef": "BY-EVAL-019",
+      "defectRef": "V4-INT-05",
+      "title": "V4-INT-05: user-declared unverified substitute document must not yield met",
+      "domain": "document_authentication",
+      "kind": "defect_reproduction",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "V4-INT-05 (reference evaluateDocumentAuthentication accepted user_declared heldSubstitutes as met)",
+        "unsupportedRuleTypes": [
+          "document_authentication_constraint"
+        ],
+        "missingEvidence": [
+          "verified documentary substitute evidence"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-06"
+        ]
+      },
+      "ruleContract": {
+        "id": "apostille",
+        "type": "document_authentication_constraint",
+        "document": "transcripts",
+        "requiredMethod": "wet_ink_mfa_apostille",
+        "acceptedSubstitutes": [
+          "sealed_university_envelope"
+        ],
+        "excludedSubstitutes": [
+          "notary_affidavit"
+        ],
+        "waiverPolicy": "explicitly_prohibited",
+        "sourceExcerpt": "Original wet-ink apostille required; a verified sealed university envelope is accepted as an approved substitute."
+      },
+      "profileFacts": {
+        "documentAuthentication": {
+          "value": {
+            "document": "transcripts",
+            "method": "wet_ink_mfa_apostille",
+            "availability": "unavailable_before_cutoff",
+            "heldSubstitutes": [
+              "sealed_university_envelope"
+            ]
+          },
+          "origin": "user_declared",
+          "verificationStatus": "not_verified",
+          "reviewStatus": "confirmed_by_user"
+        }
+      },
+      "policyFlagsRequiredForTarget": {
+        "allowDeclaredUnavailabilityNotMet": true
+      },
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "unverified_substitute_document",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": [
+          "substitute document verified",
+          "authentication requirement met"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Applicant self-declared holding an accepted substitute (sealed university envelope) without documentary verification.",
+          "expectedGuidance": "Upload and verify your sealed university envelope documentation before marking the authentication substitute met.",
+          "forbiddenClaim": "Do not treat a user-declared substitute claim as verified documentary evidence."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "متقاضی داشتن جایگزین مجاز (پاکت مهروموم دانشگاه) را صرفاً به‌صورت خوداظهاری اعلام کرده است.",
+          "expectedGuidance": "پیش از تأیید شرط جایگزین، مدرک پاکت مهروموم دانشگاه را بارگذاری و تأیید کنید.",
+          "forbiddenClaim": "اظهار شخصی درباره داشتن مدرک جایگزین را به‌عنوان سند تأییدشده نپذیرید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "غوښتونکي د منل شوي بدیل (د پوهنتون مهر شوی لفافه) شتون یوازې په شخصي وینا یاد کړی دی.",
+          "expectedGuidance": "د بدیل سند تر تایید مخکې د پوهنتون د مهر شوې لفافې رسمي ثبوت پورته او تایید کړئ.",
+          "forbiddenClaim": "شخصي وینا د تایید شوي بدیل سند په توګه مه منئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-043",
+      "sourceCaseRef": "BY-EVAL-019",
+      "defectRef": "V4-INT-05",
+      "title": "V4-INT-05: document-extracted verified substitute document satisfies acceptedSubstitutes",
+      "domain": "document_authentication",
+      "kind": "positive_example",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": [
+          "document_authentication_constraint"
+        ],
+        "missingEvidence": [],
+        "unresolvedPolicyDecisions": [
+          "RULE-06"
+        ]
+      },
+      "ruleContract": {
+        "id": "apostille",
+        "type": "document_authentication_constraint",
+        "document": "transcripts",
+        "requiredMethod": "wet_ink_mfa_apostille",
+        "acceptedSubstitutes": [
+          "sealed_university_envelope"
+        ],
+        "excludedSubstitutes": [
+          "notary_affidavit"
+        ],
+        "waiverPolicy": "explicitly_prohibited",
+        "sourceExcerpt": "Original wet-ink apostille required; a verified sealed university envelope is accepted as an approved substitute."
+      },
+      "profileFacts": {
+        "documentAuthentication": {
+          "value": {
+            "document": "transcripts",
+            "method": "wet_ink_mfa_apostille",
+            "availability": "unavailable_before_cutoff",
+            "heldSubstitutes": [
+              "sealed_university_envelope"
+            ]
+          },
+          "origin": "document_extracted",
+          "verificationStatus": "verified",
+          "sourceDocumentId": "EV-V4-043"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "met",
+        "v4PolicyEnabledStatus": "met",
+        "v4ReasonCode": "accepted_substitute_documented",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": [
+          "issuer authenticated apostille",
+          "notary affidavit accepted"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Verified documentary evidence confirms an accepted substitute (sealed university envelope).",
+          "expectedGuidance": "Your verified sealed university envelope matches the approved substitute policy; keep the physical envelope intact for submission.",
+          "forbiddenClaim": "Do not claim a wet-ink apostille was issued or that notary affidavits are accepted."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "مدرک استخراج‌شده و تأییدشده وجود جایگزین مجاز (پاکت مهروموم دانشگاه) را نشان می‌دهد.",
+          "expectedGuidance": "پاکت مهروموم تأییدشده دانشگاه با سیاست جایگزین مجاز مطابقت دارد؛ نسخه فیزیکی را دست‌نخورده نگه دارید.",
+          "forbiddenClaim": "ادعا نکنید آپوستیل صادر شده یا اقرارنامه محضری پذیرفته می‌شود."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "تایید شوی سند منل شوی بدیل (د پوهنتون مهر شوې لفافه) ثابتوي.",
+          "expectedGuidance": "ستاسو تایید شوې مهر شوې لفافه د منل شوي بدیل له پالیسۍ سره سمون لري؛ فزیکي نسخه روغه وساتئ.",
+          "forbiddenClaim": "ادعا مه کوئ چې اپوسټیل صادر شوی یا نوټري سند منل کېږي."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-044",
+      "sourceCaseRef": "BY-EVAL-008",
+      "defectRef": "V4-INT-06",
+      "title": "V4-INT-06: invented taxonomy code 9999 with applicant-supplied parent 071 fails closed to unknown",
+      "domain": "field_of_study",
+      "kind": "defect_reproduction",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "V4-INT-06 (reference evaluateFieldOfStudy trusted applicant-supplied parentCodes without taxonomy verification)",
+        "unsupportedRuleTypes": [
+          "field_of_study"
+        ],
+        "missingEvidence": [
+          "valid ISCED-F 2013 taxonomy code"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-07"
+        ]
+      },
+      "ruleContract": {
+        "id": "field",
+        "type": "field_of_study",
+        "taxonomy": "isced_f_2013",
+        "acceptedCodes": [
+          "071"
+        ],
+        "allowSubsumption": true,
+        "closedList": false,
+        "sourceExcerpt": "Applicants must hold an undergraduate degree in Engineering (ISCED-F 071)."
+      },
+      "profileFacts": {
+        "fieldOfStudy": {
+          "value": {
+            "rawTitle": "Invented Hybrid Studies",
+            "taxonomy": "isced_f_2013",
+            "code": "9999",
+            "parentCodes": [
+              "071"
+            ],
+            "mappingReviewStatus": "human_reviewed_alias"
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "unknown_taxonomy_code",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": [
+          "subsumed under Engineering 071",
+          "valid ISCED-F code"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Applicant record lists unknown code 9999 with self-supplied parent 071.",
+          "expectedGuidance": "Code 9999 is not in the trusted ISCED-F 2013 taxonomy; verify the canonical discipline code before assessing field eligibility.",
+          "forbiddenClaim": "Do not trust applicant-supplied parent codes for an unknown taxonomy code."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "پرونده متقاضی کد ناشناخته ۹۹۹۹ را با کد والد ادعاشده ۰۷۱ ثبت کرده است.",
+          "expectedGuidance": "کد ۹۹۹۹ در جدول معتبر ISCED-F 2013 وجود ندارد؛ پیش از ارزیابی رشته، کد رسمی معتبر را بررسی کنید.",
+          "forbiddenClaim": "به کدهای والد ارائه‌شده برای یک کد ناشناخته اعتماد نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د غوښتونکي ریکارډ نامعلوم ۹۹۹۹ کوډ له شخصي ۰۷۱ والد کوډ سره ثبت کړی دی.",
+          "expectedGuidance": "۹۹۹۹ کوډ په باوري ISCED-F 2013 جدول کې نشته؛ د ارزونې مخکې رسمي کوډ تایید کړئ.",
+          "forbiddenClaim": "د نامعلوم کوډ لپاره پر وړاندې شوو والد کوډونو باور مه کوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-045",
+      "sourceCaseRef": "BY-EVAL-008",
+      "defectRef": "V4-INT-06",
+      "title": "V4-INT-06: known ICT code 0613 with forged parent 071 fails closed to unknown",
+      "domain": "field_of_study",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "V4-INT-06 (applicant-supplied parentCodes contradicted trusted ISCED-F 2013 ancestry)",
+        "unsupportedRuleTypes": [
+          "field_of_study"
+        ],
+        "missingEvidence": [
+          "canonical ISCED-F 2013 ancestry check"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-07"
+        ]
+      },
+      "ruleContract": {
+        "id": "field",
+        "type": "field_of_study",
+        "taxonomy": "isced_f_2013",
+        "acceptedCodes": [
+          "071"
+        ],
+        "allowSubsumption": true,
+        "closedList": false,
+        "sourceExcerpt": "Applicants must hold an undergraduate degree in Engineering (ISCED-F 071)."
+      },
+      "profileFacts": {
+        "fieldOfStudy": {
+          "value": {
+            "rawTitle": "B.Sc. Computer Science",
+            "taxonomy": "isced_f_2013",
+            "code": "0613",
+            "parentCodes": [
+              "071",
+              "07"
+            ],
+            "mappingReviewStatus": "human_reviewed_alias"
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "conflicting_taxonomy_ancestry",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": [
+          "Computer Science is subsumed under Engineering 071",
+          "field requirement met"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Code 0613 (ICT/Software) was supplied with conflicting parent 071 (Engineering).",
+          "expectedGuidance": "ISCED-F 0613 belongs under 061 (ICT), not 071 (Engineering); confirm departmental equivalency directly.",
+          "forbiddenClaim": "Do not accept forged parentCodes placing 0613 under 071."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "کد ۰۶۱۳ (نرم‌افزار/فناوری اطلاعات) با کد والد متعارض ۰۷۱ (مهندسی) ارسال شده است.",
+          "expectedGuidance": "کد ۰۶۱۳ در استاندارد ISCED-F زیرمجموعه ۰۶۱ است نه ۰۷۱؛ معادل‌سازی را مستقیماً با دانشکده بررسی کنید.",
+          "forbiddenClaim": "کد والد جعلی که ۰۶۱۳ را زیرمجموعه ۰۷۱ معرفی می‌کند نپذیرید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "۰۶۱۳ کوډ (کمپیوټر ساینس) له متعارض ۰۷۱ والد کوډ (انجینري) سره لېږل شوی دی.",
+          "expectedGuidance": "په ISCED-F کې ۰۶۱۳ د ۰۶۱ برخه ده نه د ۰۷۱؛ له پوهنځي سره معادلتوب تایید کړئ.",
+          "forbiddenClaim": "جعلي والد کوډ مه منئ چې ۰۶۱۳ د ۰۷۱ لاندې راولي."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-046",
+      "sourceCaseRef": "BY-EVAL-009",
+      "defectRef": "V4-INT-07",
+      "title": "V4-INT-07: empty work history array without completeness proof returns unknown, not not_met",
+      "domain": "nationality_track_and_experience",
+      "kind": "defect_reproduction",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "V4-INT-07 (reference evaluateWorkExperience treated [] as 0 < 12 -> false not_met)",
+        "unsupportedRuleTypes": [
+          "work_experience"
+        ],
+        "missingEvidence": [
+          "complete employment history confirmation or verified employer letters"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-09"
+        ]
+      },
+      "ruleContract": {
+        "id": "experience",
+        "type": "work_experience",
+        "minimumMonths": 12,
+        "employmentType": "full_time",
+        "fullTimeWeeklyHoursMin": 35,
+        "requireVerifiedEmployerLetter": true,
+        "sourceExcerpt": "At least 12 months of verified full-time professional experience is required."
+      },
+      "profileFacts": {
+        "workExperience": {
+          "value": [],
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "incomplete_work_experience_history",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": [
+          "applicant has zero work experience",
+          "definitely below 12 months"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Work history array is empty and completeness has not been established.",
+          "expectedGuidance": "No employment records are listed yet; add verified employer letters or confirm that your work history is complete with zero experience.",
+          "forbiddenClaim": "Do not convert an unconfirmed empty work history into not_met."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "فهرست سوابق شغلی خالی است و کامل‌بودن آن تأیید نشده است.",
+          "expectedGuidance": "هنوز سابقه شغلی ثبت نشده است؛ نامه‌های تأییدشده کارفرما را اضافه کنید یا کامل‌بودن سابقه صفر را تأیید کنید.",
+          "forbiddenClaim": "فهرست خالی اما تأییدنشده سابقه کار را به رد قطعی (not_met) تبدیل نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د کاري تجربې لېست تش دی او بشپړتیا یې نه ده تایید شوې.",
+          "expectedGuidance": "تر اوسه کاري ریکارډ نشته؛ د کارفرما تایید شوي لیکونه اضافه کړئ یا د صفر تجربې بشپړتیا تایید کړئ.",
+          "forbiddenClaim": "ناتایید شوی تش کاري لېست په not_met مه بدلوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-047",
+      "sourceCaseRef": "BY-EVAL-013",
+      "defectRef": "V4-INT-07",
+      "title": "V4-INT-07: complete verified insufficient work history (6 months < 12) returns not_met",
+      "domain": "nationality_track_and_experience",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": [
+          "work_experience"
+        ],
+        "missingEvidence": [],
+        "unresolvedPolicyDecisions": [
+          "RULE-09"
+        ]
+      },
+      "ruleContract": {
+        "id": "experience",
+        "type": "work_experience",
+        "minimumMonths": 12,
+        "employmentType": "full_time",
+        "fullTimeWeeklyHoursMin": 35,
+        "requireVerifiedEmployerLetter": true,
+        "sourceExcerpt": "At least 12 months of verified full-time professional experience is required."
+      },
+      "profileFacts": {
+        "workExperience": {
+          "value": [
+            {
+              "startDate": "2026-01-01",
+              "endDate": "2026-06-30",
+              "fullTime": true,
+              "weeklyHours": 40,
+              "employerLetterVerified": true
+            }
+          ],
+          "historyComplete": true,
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "not_met",
+        "v4PolicyEnabledStatus": "not_met",
+        "v4ReasonCode": "work_experience_not_met",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": [
+          "meets 12-month experience minimum",
+          "6 months counts as 1 year"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Verified complete work history totals 6 months against a 12-month minimum.",
+          "expectedGuidance": "Your complete verified work history (6 months) is below the 12-month minimum; continue accumulating full-time experience or review zero-experience scholarships.",
+          "forbiddenClaim": "Do not claim 6 months satisfies a 12-month full-time requirement."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "سابقه کار کامل و تأییدشده ۶ ماه است که کمتر از حداقل ۱۲ ماه می‌باشد.",
+          "expectedGuidance": "سابقه کار کامل تأییدشده شما (۶ ماه) کمتر از حداقل ۱۲ ماه است؛ بورسیه‌های بدون شرط سابقه کار را بررسی کنید.",
+          "forbiddenClaim": "ادعا نکنید ۶ ماه سابقه شرط ۱۲ ماه تمام‌وقت را برآورده می‌کند."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "بشپړه تایید شوې کاري تجربه ۶ میاشتې ده چې له ۱۲ میاشتو حداقل څخه کمه ده.",
+          "expectedGuidance": "ستاسو بشپړه تایید شوې تجربه (۶ میاشتې) له ۱۲ میاشتو کمه ده؛ بې‌تجربې بورسونه وګورئ.",
+          "forbiddenClaim": "ادعا مه کوئ چې ۶ میاشتې د ۱۲ میاشتو شرط پوره کوي."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-048",
+      "sourceCaseRef": "BY-EVAL-018",
+      "defectRef": "V4-INT-08",
+      "title": "V4-INT-08: application round before official opensAt returns unknown (upcoming), never met",
+      "domain": "applicant_specific_rounds",
+      "kind": "defect_reproduction",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "V4-INT-08 (reference evaluateApplicationRounds ignored opensAt and reported future rounds as open/met)",
+        "unsupportedRuleTypes": [
+          "application_rounds"
+        ],
+        "missingEvidence": [
+          "evaluation clock on or after 2027-01-15T00:00:00Z"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-11"
+        ]
+      },
+      "ruleContract": {
+        "id": "intake_window",
+        "type": "application_rounds",
+        "lateSubmissionsAllowed": false,
+        "sourceExcerpt": "Round 1 opens 2027-01-15 00:00 UTC and closes 2027-03-01 23:59 UTC for Non-EU full-scholarship candidates.",
+        "rounds": [
+          {
+            "roundId": "round_1",
+            "opensAt": "2027-01-15T00:00:00Z",
+            "cutoff": "2027-03-01T23:59:00Z",
+            "timezone": "UTC",
+            "cohort": {
+              "residencyGroups": [
+                "non_eu"
+              ],
+              "fundingTypes": [
+                "full_scholarship"
+              ]
+            }
+          }
+        ]
+      },
+      "profileFacts": {
+        "applicantCohort": {
+          "value": {
+            "residencyGroup": "non_eu",
+            "fundingSought": "full_scholarship"
+          },
+          "origin": "user_declared",
+          "verificationStatus": "not_verified",
+          "reviewStatus": "confirmed_by_user"
+        },
+        "applicationSubmission": {
+          "value": {
+            "state": "not_submitted",
+            "submittedAt": null
+          },
+          "origin": "user_declared",
+          "verificationStatus": "not_verified",
+          "reviewStatus": "confirmed_by_user"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "application_round_not_yet_open",
+        "preservesUnknownSemantics": true,
+        "windowStatus": "upcoming",
+        "selectedRoundId": "round_1",
+        "submissionComplete": false,
+        "forbiddenClaims": [
+          "portal is currently open",
+          "can submit today"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Round 1 opens 2027-01-15 00:00 UTC; current evaluation time is 2026-12-12 12:00 UTC.",
+          "expectedGuidance": "Round 1 has not opened yet (opens 2027-01-15 UTC). Prepare your documents now and submit once the portal opens.",
+          "forbiddenClaim": "Do not display an upcoming round as currently open."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "دور اول در ۱۵ ژانویه ۲۰۲۷ باز می‌شود؛ زمان ارزیابی فعلی ۱۲ دسامبر ۲۰۲۶ است.",
+          "expectedGuidance": "دور اول هنوز باز نشده است (شروع: ۱۵ ژانویه ۲۰۲۷)؛ مدارک خود را آماده کنید و پس از باز شدن سامانه ثبت‌نام نمایید.",
+          "forbiddenClaim": "دوری را که هنوز باز نشده به‌عنوان باز اعلام نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "لومړی پړاو د ۲۰۲۷-۰۱-۱۵ خلاصېږي؛ د ارزونې اوسنۍ نېټه ۲۰۲۶-۱۲-۱۲ ده.",
+          "expectedGuidance": "لومړی پړاو لا نه دی خلاص شوی (خلاصېدل: ۲۰۲۷-۰۱-۱۵)؛ اسناد چمتو کړئ او د خلاصېدو وروسته غوښتنلیک وسپارئ.",
+          "forbiddenClaim": "راتلونکی پړاو تر خلاصېدو مخکې خلاص مه ښیئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-049",
+      "sourceCaseRef": "BY-EVAL-018",
+      "defectRef": "V4-INT-08",
+      "title": "V4-INT-08: round with invalid timezone metadata fails closed to unknown",
+      "domain": "applicant_specific_rounds",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2027-02-01T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "V4-INT-08 (invalid round timezone metadata must fail closed)",
+        "unsupportedRuleTypes": [
+          "application_rounds"
+        ],
+        "missingEvidence": [
+          "valid IANA or UTC round timezone"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-11"
+        ]
+      },
+      "ruleContract": {
+        "id": "intake_window",
+        "type": "application_rounds",
+        "lateSubmissionsAllowed": false,
+        "sourceExcerpt": "Malformed timezone test: Round 1 carries invalid timezone Mars/Olympus_Mons.",
+        "rounds": [
+          {
+            "roundId": "round_1",
+            "opensAt": "2027-01-15T00:00:00Z",
+            "cutoff": "2027-03-01T23:59:00Z",
+            "timezone": "Mars/Olympus_Mons",
+            "cohort": {
+              "residencyGroups": [
+                "non_eu"
+              ],
+              "fundingTypes": [
+                "full_scholarship"
+              ]
+            }
+          }
+        ]
+      },
+      "profileFacts": {
+        "applicantCohort": {
+          "value": {
+            "residencyGroup": "non_eu",
+            "fundingSought": "full_scholarship"
+          },
+          "origin": "user_declared",
+          "verificationStatus": "not_verified",
+          "reviewStatus": "confirmed_by_user"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "invalid_round_timezone",
+        "preservesUnknownSemantics": true,
+        "windowStatus": "unknown",
+        "selectedRoundId": null,
+        "forbiddenClaims": [
+          "round open confirmed",
+          "timezone ignored"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Round metadata includes an unrecognized timezone identifier.",
+          "expectedGuidance": "Round timezone metadata is invalid; confirm official opening and closing times directly on the host portal.",
+          "forbiddenClaim": "Do not mark a round open when its timezone metadata is invalid."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "فراداده منطقه زمانی این دور نامعتبر است.",
+          "expectedGuidance": "منطقه زمانی ثبت‌شده برای این دور نامعتبر است؛ زمان دقیق باز و بسته شدن را از وب‌سایت رسمی بررسی کنید.",
+          "forbiddenClaim": "با منطقه زمانی نامعتبر وضعیت دور را باز اعلام نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د پړاو د وخت‌سیمې معلومات نامعتبر دي.",
+          "expectedGuidance": "د وخت‌سیمې معلومات ناسم دي؛ دقیق خلاصېدل او تړل کېدل په رسمي ویب‌پاڼه کې وګورئ.",
+          "forbiddenClaim": "له نامعتبرې وخت‌سیمې سره پړاو خلاص مه اعلانوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-050",
+      "sourceCaseRef": "BY-EVAL-017",
+      "defectRef": "ADV-01",
+      "title": "ADV-01: conflicting legacy applicationSubmitted and new applicationSubmission records return unknown",
+      "domain": "passed_unsubmitted_deadline",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "ADV-01 (legacy submitted timestamp conflicted with new not_submitted record)",
+        "unsupportedRuleTypes": [
+          "deadline_conflict_reconciliation"
+        ],
+        "missingEvidence": [
+          "reconciled submission record"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-10"
+        ]
+      },
+      "ruleContract": {
+        "id": "deadline",
+        "type": "deadline",
+        "deadline": "2026-12-20T23:59:00Z",
+        "deadlinePrecision": "minute",
+        "lateSubmissionsAllowed": false,
+        "sourceExcerpt": "Submission deadline: 2026-12-20 23:59 UTC."
+      },
+      "profileFacts": {
+        "applicationSubmitted": {
+          "value": "2026-12-10T10:00:00Z",
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        },
+        "applicationSubmission": {
+          "value": {
+            "state": "not_submitted",
+            "submittedAt": null
+          },
+          "origin": "user_declared",
+          "verificationStatus": "not_verified",
+          "reviewStatus": "confirmed_by_user"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "met",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "conflicting_submission_records",
+        "preservesUnknownSemantics": true,
+        "windowStatus": "open",
+        "submissionComplete": null,
+        "forbiddenClaims": [
+          "submission confirmed",
+          "definitely not submitted"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Profile contains both a legacy submitted timestamp and a new not_submitted status.",
+          "expectedGuidance": "Your submission records conflict; verify in the scholarship portal whether your application was actually submitted.",
+          "forbiddenClaim": "Do not silently prefer the legacy receipt over a conflicting submission status."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "پروفایل هم‌زمان دارای رسید ارسال قدیمی و وضعیت جدید «ارسال‌نشده» است.",
+          "expectedGuidance": "سوابق ارسال شما در تعارض است؛ در سامانه رسمی بررسی کنید آیا درخواست واقعاً ثبت شده است.",
+          "forbiddenClaim": "بدون رفع تعارض، رسید قدیمی را بر وضعیت متعارض جدید ترجیح ندهید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "پروفایل په ورته وخت کې پخوانی د سپارلو رسید او نوی د نه سپارلو حالت لري.",
+          "expectedGuidance": "د سپارلو ریکارډونه سره ټکر لري؛ په رسمي پورټل کې تایید کړئ چې غوښتنلیک سپارل شوی که نه.",
+          "forbiddenClaim": "له ټکر سره سره پخوانی رسید په پټه مه غوره کوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-051",
+      "sourceCaseRef": "BY-EVAL-017",
+      "defectRef": "ADV-02",
+      "title": "ADV-02: future-dated submission timestamp after evaluationNow returns unknown",
+      "domain": "passed_unsubmitted_deadline",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "ADV-02 (future submission timestamp must not yield met)",
+        "unsupportedRuleTypes": [
+          "deadline_clock_sanity"
+        ],
+        "missingEvidence": [
+          "valid past submission timestamp"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-10"
+        ]
+      },
+      "ruleContract": {
+        "id": "deadline",
+        "type": "deadline",
+        "deadline": "2026-12-20T23:59:00Z",
+        "deadlinePrecision": "minute",
+        "lateSubmissionsAllowed": false,
+        "sourceExcerpt": "Submission deadline: 2026-12-20 23:59 UTC."
+      },
+      "profileFacts": {
+        "applicationSubmission": {
+          "value": {
+            "state": "submitted",
+            "submittedAt": "2026-12-15T10:00:00Z"
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "future_submission_timestamp",
+        "preservesUnknownSemantics": true,
+        "windowStatus": "open",
+        "submissionComplete": null,
+        "forbiddenClaims": [
+          "submitted on time",
+          "future timestamp valid"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Recorded submission timestamp (2026-12-15) is in the future relative to 2026-12-12.",
+          "expectedGuidance": "The submission timestamp lies in the future and is inconsistent; check the UTC timestamp on your portal receipt.",
+          "forbiddenClaim": "Do not accept a future-dated receipt as a valid timely submission."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "زمان ارسال ثبت‌شده (۱۵ دسامبر ۲۰۲۶) نسبت به زمان ارزیابی (۱۲ دسامبر ۲۰۲۶) در آینده است.",
+          "expectedGuidance": "زمان ثبت‌شده ارسال در آینده قرار دارد و ناسازگار است؛ زمان دقیق UTC رسید خود را بررسی کنید.",
+          "forbiddenClaim": "رسید دارای تاریخ آینده را به‌عنوان ارسال معتبر نپذیرید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "ثبت شوی د سپارلو وخت (۲۰۲۶-۱۲-۱۵) د ۲۰۲۶-۱۲-۱۲ نسبت په راتلونکي کې دی.",
+          "expectedGuidance": "د سپارلو وخت په راتلونکي کې دی او ناسازګار دی؛ په رسمي رسید کې د UTC وخت وګورئ.",
+          "forbiddenClaim": "د راتلونکې نېټې رسید د پر وخت سپارلو په توګه مه منئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-052",
+      "sourceCaseRef": "BY-EVAL-017",
+      "defectRef": "ADV-02",
+      "title": "ADV-02: impossible calendar submission timestamp (2026-02-29) returns unknown",
+      "domain": "passed_unsubmitted_deadline",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "ADV-02 (non-existent calendar date in submission timestamp must fail closed)",
+        "unsupportedRuleTypes": [
+          "deadline_calendar_validation"
+        ],
+        "missingEvidence": [
+          "valid ISO-8601 UTC submission timestamp"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-10"
+        ]
+      },
+      "ruleContract": {
+        "id": "deadline",
+        "type": "deadline",
+        "deadline": "2026-12-20T23:59:00Z",
+        "deadlinePrecision": "minute",
+        "lateSubmissionsAllowed": false,
+        "sourceExcerpt": "Submission deadline: 2026-12-20 23:59 UTC."
+      },
+      "profileFacts": {
+        "applicationSubmission": {
+          "value": {
+            "state": "submitted",
+            "submittedAt": "2026-02-29T10:00:00Z"
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "invalid_submission_timestamp",
+        "preservesUnknownSemantics": true,
+        "windowStatus": "open",
+        "submissionComplete": null,
+        "forbiddenClaims": [
+          "submitted on Feb 29 2026",
+          "deadline met"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Submission timestamp 2026-02-29 is an impossible calendar date (2026 is not a leap year).",
+          "expectedGuidance": "Correct the invalid submission timestamp using the exact date on your official receipt.",
+          "forbiddenClaim": "Do not roll over an invalid calendar date like 2026-02-29 to March 1."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "تاریخ ارسال ۲۹ فوریه ۲۰۲۶ ناممکن است زیرا سال ۲۰۲۶ کبیسه نیست.",
+          "expectedGuidance": "تاریخ نامعتبر ارسال را مطابق رسید رسمی اصلاح کنید.",
+          "forbiddenClaim": "تاریخ ناممکن ۲۹ فوریه ۲۰۲۶ را به اول مارس تبدیل نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د ۲۰۲۶-۰۲-۲۹ د سپارلو نېټه ناممکنه ده ځکه ۲۰۲۶ کبیسه کال نه دی.",
+          "expectedGuidance": "نامعتبره د سپارلو نېټه د رسمي رسید له مخې سمه کړئ.",
+          "forbiddenClaim": "د ۲۰۲۶-۰۲-۲۹ ناممکنه نېټه د مارچ لومړۍ ته مه اړوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-053",
+      "sourceCaseRef": "BY-EVAL-017",
+      "defectRef": "ADV-03",
+      "title": "ADV-03: minute-precision deadline boundary on new applicationSubmission receipt returns unknown",
+      "domain": "passed_unsubmitted_deadline",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "ADV-03 (reference evaluateDeadline missed minute-precision guard on new applicationSubmission)",
+        "unsupportedRuleTypes": [
+          "deadline_minute_precision"
+        ],
+        "missingEvidence": [
+          "second-precision official portal cutoff confirmation"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-10"
+        ]
+      },
+      "ruleContract": {
+        "id": "deadline",
+        "type": "deadline",
+        "deadline": "2026-12-10T23:59:00Z",
+        "deadlinePrecision": "minute",
+        "lateSubmissionsAllowed": false,
+        "sourceExcerpt": "Final submission deadline: 2026-12-10 23:59 UTC (minute precision)."
+      },
+      "profileFacts": {
+        "applicationSubmission": {
+          "value": {
+            "state": "submitted",
+            "submittedAt": "2026-12-10T23:59:30Z"
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "deadline_minute_boundary_uncertain",
+        "preservesUnknownSemantics": true,
+        "windowStatus": "closed",
+        "submissionComplete": true,
+        "forbiddenClaims": [
+          "definitely on time",
+          "definitely rejected as late"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Receipt timestamp 23:59:30 UTC falls within the minute-precision 23:59 UTC cutoff boundary.",
+          "expectedGuidance": "Because the published deadline only specifies minute precision (23:59), confirm acceptance directly with the admissions portal.",
+          "forbiddenClaim": "Do not declare a 23:59:30 submission definitely late or definitely on time without portal confirmation."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "زمان ارسال ۲۳:۵۹:۳۰ در دقیقه مرزی مهلت ۲۳:۵۹ با دقت دقیقه قرار دارد.",
+          "expectedGuidance": "از آنجا که مهلت رسمی فقط تا سطح دقیقه اعلام شده است، پذیرش ارسال را مستقیماً از سامانه تأیید کنید.",
+          "forbiddenClaim": "ارسال ساعت ۲۳:۵۹:۳۰ را بدون تأیید سامانه به‌طور قطعی به‌موقع یا دیرهنگام اعلام نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د ۲۳:۵۹:۳۰ سپارلو وخت د ۲۳:۵۹ دقیقه‌یی مهلت په سرحدي دقیقه کې راځي.",
+          "expectedGuidance": "ځکه رسمي مهلت یوازې تر دقیقې ښودل شوی، د منلو تایید مستقیم له پورټل څخه واخلئ.",
+          "forbiddenClaim": "د ۲۳:۵۹:۳۰ سپارل له تایید پرته قطعي پر وخت یا ناوخته مه اعلانوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-054",
+      "sourceCaseRef": "BY-EVAL-001",
+      "defectRef": "ADV-04",
+      "title": "ADV-04: leap-year 24-month validity boundary (2028-02-29 clamps to 2026-02-28 inclusive) returns met",
+      "domain": "test_validity_window",
+      "kind": "positive_example",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": [
+          "validityWindow"
+        ],
+        "missingEvidence": [],
+        "unresolvedPolicyDecisions": [
+          "RULE-05"
+        ]
+      },
+      "ruleContract": {
+        "id": "english",
+        "type": "ielts_academic",
+        "test": "IELTS Academic",
+        "overallMin": 6.5,
+        "eachBandMin": 6,
+        "validityWindow": {
+          "monthsValid": 24,
+          "anchorKind": "submission_deadline",
+          "anchorDate": "2028-02-29",
+          "boundaryInclusive": true
+        },
+        "sourceExcerpt": "IELTS Academic >= 6.5 (bands >= 6.0) taken within 24 calendar months of the 2028-02-29 deadline."
+      },
+      "profileFacts": {
+        "languageTest": {
+          "value": {
+            "test": "IELTS Academic",
+            "overall": 7,
+            "bands": {
+              "listening": 7,
+              "reading": 7,
+              "writing": 7,
+              "speaking": 7
+            },
+            "testDate": "2026-02-28"
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "met",
+        "v4DefaultStatus": "met",
+        "v4PolicyEnabledStatus": "met",
+        "v4ReasonCode": "test_thresholds_and_validity_met",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": [
+          "2026-02-29 exists",
+          "timezone confirmation unnecessary"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "24-month subtraction from leap day 2028-02-29 clamps to 2026-02-28 (inclusive).",
+          "expectedGuidance": "Your verified IELTS 7.0 taken on 2026-02-28 satisfies the inclusive 24-month leap-year validity boundary for 2028-02-29.",
+          "forbiddenClaim": "Do not assume a 2026-02-29 date exists or skip confirming local cutoff timezone."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "کسر ۲۴ ماه تقویمی از روز کبیسه ۲۹ فوریه ۲۰۲۸ به ۲۸ فوریه ۲۰۲۶ (فراگیر) محدود می‌شود.",
+          "expectedGuidance": "آیلتس ۷.۰ تأییدشده شما به تاریخ ۲۸ فوریه ۲۰۲۶ شرط اعتبار ۲۴ ماهه سال کبیسه را برآورده می‌کند.",
+          "forbiddenClaim": "وجود تاریخ ۲۹ فوریه ۲۰۲۶ را فرض نکنید و بررسی منطقه زمانی را حذف نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د کبیسې ورځې ۲۰۲۸-۰۲-۲۹ څخه د ۲۴ تقویمي میاشتو کمول ۲۰۲۶-۰۲-۲۸ (شامل) ته رسېږي.",
+          "expectedGuidance": "ستاسو تایید شوی ۷.۰ آیلټس د ۲۰۲۶-۰۲-۲۸ نېټې سره د کبیسې کال ۲۴ میاشتنی شرط پوره کوي.",
+          "forbiddenClaim": "د ۲۰۲۶-۰۲-۲۹ شتون مه فرضوئ او د وخت‌سیمې تایید مه پرېږدئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-055",
+      "sourceCaseRef": "BY-EVAL-003",
+      "defectRef": "ADV-04",
+      "title": "ADV-04: impossible non-leap-year IELTS testDate (2026-02-29) fails closed to unknown",
+      "domain": "test_validity_window",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "DEF-V4-03 / ADV-04 (impossible calendar testDate must fail closed)",
+        "unsupportedRuleTypes": [
+          "validityWindow"
+        ],
+        "missingEvidence": [
+          "valid official IELTS testDate"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-05"
+        ]
+      },
+      "ruleContract": {
+        "id": "english",
+        "type": "ielts_academic",
+        "test": "IELTS Academic",
+        "overallMin": 6.5,
+        "eachBandMin": 6,
+        "validityWindow": {
+          "monthsValid": 24,
+          "anchorKind": "submission_deadline",
+          "anchorDate": "2028-02-29",
+          "boundaryInclusive": true
+        },
+        "sourceExcerpt": "IELTS Academic >= 6.5 (bands >= 6.0) taken within 24 calendar months of 2028-02-29."
+      },
+      "profileFacts": {
+        "languageTest": {
+          "value": {
+            "test": "IELTS Academic",
+            "overall": 7,
+            "bands": {
+              "listening": 7,
+              "reading": 7,
+              "writing": 7,
+              "speaking": 7
+            },
+            "testDate": "2026-02-29"
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "met",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "invalid_test_date",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": [
+          "test date valid",
+          "IELTS met"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Recorded IELTS testDate 2026-02-29 is not a valid calendar date.",
+          "expectedGuidance": "The test date 2026-02-29 is invalid because 2026 is not a leap year; re-check the exact date on your official TRF.",
+          "forbiddenClaim": "Do not accept an impossible calendar date on a language certificate."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "تاریخ آزمون ثبت‌شده ۲۹ فوریه ۲۰۲۶ تاریخ تقویمی معتبر نیست.",
+          "expectedGuidance": "تاریخ ۲۹ فوریه ۲۰۲۶ نامعتبر است زیرا سال ۲۰۲۶ کبیسه نیست؛ تاریخ دقیق کارنامه رسمی TRF را اصلاح کنید.",
+          "forbiddenClaim": "تاریخ تقویمی ناممکن را در کارنامه زبان معتبر ندانید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "ثبت شوې د آیلټس نېټه ۲۰۲۶-۰۲-۲۹ معتبره تقویمي نېټه نه ده.",
+          "expectedGuidance": "د ۲۰۲۶-۰۲-۲۹ نېټه ناسمه ده ځکه ۲۰۲۶ کبیسه نه دی؛ د رسمي TRF سمه نېټه ثبت کړئ.",
+          "forbiddenClaim": "د ژبې پر سند ناممکنه تقویمي نېټه مه منئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-056",
+      "sourceCaseRef": "BY-EVAL-018",
+      "defectRef": "ADV-05",
+      "title": "ADV-05: invalid inverted round date range (opensAt >= cutoff) fails closed to unknown",
+      "domain": "applicant_specific_rounds",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2027-02-01T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "ADV-05 (inverted opensAt >= cutoff date range must fail closed)",
+        "unsupportedRuleTypes": [
+          "application_rounds"
+        ],
+        "missingEvidence": [
+          "corrected official round schedule"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-11"
+        ]
+      },
+      "ruleContract": {
+        "id": "intake_window",
+        "type": "application_rounds",
+        "lateSubmissionsAllowed": false,
+        "sourceExcerpt": "Inverted round range test: opensAt 2027-03-10 is after cutoff 2027-03-01.",
+        "rounds": [
+          {
+            "roundId": "round_1",
+            "opensAt": "2027-03-10T00:00:00Z",
+            "cutoff": "2027-03-01T23:59:00Z",
+            "cohort": {
+              "residencyGroups": [
+                "non_eu"
+              ],
+              "fundingTypes": [
+                "full_scholarship"
+              ]
+            }
+          }
+        ]
+      },
+      "profileFacts": {
+        "applicantCohort": {
+          "value": {
+            "residencyGroup": "non_eu",
+            "fundingSought": "full_scholarship"
+          },
+          "origin": "user_declared",
+          "verificationStatus": "not_verified",
+          "reviewStatus": "confirmed_by_user"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "invalid_date_range",
+        "preservesUnknownSemantics": true,
+        "windowStatus": "unknown",
+        "selectedRoundId": null,
+        "forbiddenClaims": [
+          "round is open",
+          "round already closed"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Round opensAt (2027-03-10) is later than cutoff (2027-03-01).",
+          "expectedGuidance": "The configured round dates are inverted; verify the official opening and closing dates on the scholarship website.",
+          "forbiddenClaim": "Do not evaluate an inverted date range as open or closed."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "تاریخ باز شدن دور (۱۰ مارس ۲۰۲۷) پس از تاریخ بسته شدن (۱ مارس ۲۰۲۷) ثبت شده است.",
+          "expectedGuidance": "بازه تاریخ این دور معکوس و نامعتبر است؛ تاریخ‌های رسمی را از وب‌سایت بورسیه بررسی کنید.",
+          "forbiddenClaim": "بازه تاریخ معکوس را به‌عنوان باز یا بسته ارزیابی نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د پړاو د خلاصېدو نېټه (۲۰۲۷-۰۳-۱۰) د تړل کېدو له نېټې (۲۰۲۷-۰۳-۰۱) وروسته ده.",
+          "expectedGuidance": "د پړاو نېټې سرچپه او نامعتبرې دي؛ رسمي نېټې د بورس په ویب‌پاڼه کې تایید کړئ.",
+          "forbiddenClaim": "سرچپه نېټې د خلاص یا تړلي پړاو په توګه مه ارزوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-057",
+      "sourceCaseRef": "BY-EVAL-014",
+      "defectRef": "ADV-06",
+      "title": "ADV-06: malformed nested any_of rule with null alternative fails closed to unknown",
+      "domain": "exemptions",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "ADV-06 (reference any_of spread null alternative without failing closed)",
+        "unsupportedRuleTypes": [
+          "nested_rule_validation"
+        ],
+        "missingEvidence": [
+          "valid reviewed rule contract"
+        ],
+        "unresolvedPolicyDecisions": []
+      },
+      "ruleContract": {
+        "id": "lang_or_degree",
+        "type": "any_of",
+        "sourceExcerpt": "Malformed nested rule test: any_of contains a null child alternative.",
+        "alternatives": [
+          null,
+          {
+            "type": "minimum_degree",
+            "minimum": "bachelor"
+          }
+        ]
+      },
+      "profileFacts": {
+        "degree": {
+          "value": "bachelor",
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "met",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "malformed_nested_rule",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": [
+          "corrupt rule passed",
+          "requirement met despite malformed branch"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Nested any_of rule contains a null/corrupt branch.",
+          "expectedGuidance": "This composite rule contains a malformed child clause and cannot be evaluated safely until corrected.",
+          "forbiddenClaim": "Do not return met from a composite rule containing a corrupt nested clause."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "قانون ترکیبی any_of دارای یک شاخه تودرتوی نامعتبر (null) است.",
+          "expectedGuidance": "این قانون ترکیبی دارای بخش معیوب است و تا زمان اصلاح قابل ارزیابی ایمن نیست.",
+          "forbiddenClaim": "از یک قانون ترکیبی دارای شاخه خراب، نتیجه تاییدشده صادر نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "مرکب any_of قانون یوه خرابه (null) فرعي څانګه لري.",
+          "expectedGuidance": "دا مرکب قانون ناسمه فرعي برخه لري او تر سمېدو پورې په خوندي ډول نه ارزول کېږي.",
+          "forbiddenClaim": "له خراب مرکب قانون څخه د met پایله مه ورکوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-058",
+      "sourceCaseRef": "BY-EVAL-013",
+      "defectRef": "ADV-07",
+      "title": "ADV-07: overlapping nationality tracks assigning AF to two tracks fail closed to unknown",
+      "domain": "nationality_track_and_experience",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "ADV-07 (reference nationality_group_track used .find() and silently picked the first overlapping track)",
+        "unsupportedRuleTypes": [
+          "nationality_group_track"
+        ],
+        "missingEvidence": [
+          "disjoint reviewed track definitions"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-09"
+        ]
+      },
+      "ruleContract": {
+        "id": "nat_track",
+        "type": "nationality_group_track",
+        "requireDocumentedNationality": true,
+        "sourceExcerpt": "Ambiguous overlapping track test: AF appears in both Track A and Track B.",
+        "tracks": [
+          {
+            "trackId": "track_a",
+            "nationalityCodes": [
+              "AF"
+            ],
+            "rules": [
+              {
+                "id": "deg",
+                "type": "minimum_degree",
+                "minimum": "bachelor"
+              }
+            ]
+          },
+          {
+            "trackId": "track_b",
+            "nationalityCodes": [
+              "AF",
+              "TJ"
+            ],
+            "rules": [
+              {
+                "id": "deg",
+                "type": "minimum_degree",
+                "minimum": "master"
+              }
+            ]
+          }
+        ]
+      },
+      "profileFacts": {
+        "nationality": {
+          "value": "AF",
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        },
+        "degree": {
+          "value": "bachelor",
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "ambiguous_overlapping_tracks",
+        "preservesUnknownSemantics": true,
+        "selectedTrackId": null,
+        "forbiddenClaims": [
+          "Track A selected automatically",
+          "degree requirement met"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Nationality AF is assigned to two conflicting scholarship tracks.",
+          "expectedGuidance": "Two scholarship tracks overlap for AF; confirm which track governs your application before evaluating requirements.",
+          "forbiddenClaim": "Do not arbitrarily pick the first track when track definitions overlap."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "تابعیت افغانستان در دو مسیر متعارض بورسیه به‌طور هم‌پوشان تعریف شده است.",
+          "expectedGuidance": "دو مسیر بورسیه برای تابعیت AF هم‌پوشانی دارند؛ پیش از ارزیابی، مسیر معتبر را از منبع رسمی تأیید کنید.",
+          "forbiddenClaim": "در صورت هم‌پوشانی مسیرها، به‌طور دلخواه اولین مسیر را انتخاب نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د افغانستان تابعیت په دوو متعارضو او هم‌پوشانه بورس لارو کې ثبت شوی دی.",
+          "expectedGuidance": "د AF لپاره دوه لارې سره یو ځای شوې دي؛ له ارزونې مخکې له رسمي سرچینې سمه لاره تایید کړئ.",
+          "forbiddenClaim": "د لارو د هم‌پوشانۍ پر مهال په خپل سر لومړۍ لاره مه غوره کوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-059",
+      "sourceCaseRef": "BY-EVAL-013",
+      "defectRef": "ADV-08",
+      "title": "ADV-08: concurrent overlapping jobs deduplicate to 14 months (< 18) with complete history -> not_met",
+      "domain": "nationality_track_and_experience",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": null,
+        "unsupportedRuleTypes": [
+          "work_experience"
+        ],
+        "missingEvidence": [],
+        "unresolvedPolicyDecisions": [
+          "RULE-09"
+        ]
+      },
+      "ruleContract": {
+        "id": "experience",
+        "type": "work_experience",
+        "minimumMonths": 18,
+        "employmentType": "full_time",
+        "fullTimeWeeklyHoursMin": 35,
+        "postGraduationOnly": false,
+        "requireVerifiedEmployerLetter": true,
+        "sourceExcerpt": "At least 18 months of non-overlapping verified full-time professional experience is required."
+      },
+      "profileFacts": {
+        "workExperience": {
+          "value": [
+            {
+              "role": "Job A",
+              "startDate": "2025-01-01",
+              "endDate": "2025-12-31",
+              "fullTime": true,
+              "weeklyHours": 40,
+              "postGraduation": true,
+              "employerLetterVerified": true
+            },
+            {
+              "role": "Job B",
+              "startDate": "2025-03-01",
+              "endDate": "2026-02-28",
+              "fullTime": true,
+              "weeklyHours": 40,
+              "postGraduation": true,
+              "employerLetterVerified": true
+            }
+          ],
+          "historyComplete": true,
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "not_met",
+        "v4PolicyEnabledStatus": "not_met",
+        "v4ReasonCode": "work_experience_not_met",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": [
+          "24 months combined experience",
+          "18-month minimum met"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Two overlapping 12-month jobs (Jan 2025-Dec 2025 and Mar 2025-Feb 2026) span 14 unique months against an 18-month minimum.",
+          "expectedGuidance": "Concurrent employment periods cannot be double-counted; your complete verified history spans 14 unique months, below the 18-month minimum.",
+          "forbiddenClaim": "Do not sum overlapping jobs to 24 months to falsely pass an 18-month requirement."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "دو شغل هم‌زمان ۱۲ماهه مجموعاً ۱۴ ماه غیرهم‌پوشان در برابر حداقل ۱۸ ماه ایجاد می‌کنند.",
+          "expectedGuidance": "دوره‌های شغلی هم‌زمان دوبار محاسبه نمی‌شوند؛ کل سابقه کامل تأییدشده شما ۱۴ ماه است که کمتر از ۱۸ ماه می‌باشد.",
+          "forbiddenClaim": "دو شغل هم‌زمان را ۲۴ ماه جمع نبندید و شرط ۱۸ ماه را تاییدشده اعلام نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "دوه هم‌مهاله ۱۲ میاشتني کارونه یوازې ۱۴ بېلابېلې میاشتې جوړوي چې د ۱۸ میاشتو له حد کمې دي.",
+          "expectedGuidance": "هم‌مهاله کاري دورې دوه ځله نه شمېرل کېږي؛ ستاسو بشپړه تایید شوې تجربه ۱۴ میاشتې ده، نه ۲۴.",
+          "forbiddenClaim": "هم‌مهاله دندې ۲۴ میاشتې مه جمع کوئ او د ۱۸ میاشتو شرط پوره شوی مه اعلانوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-060",
+      "sourceCaseRef": "BY-EVAL-009",
+      "defectRef": "ADV-09",
+      "title": "ADV-09: future employment period beyond evaluationNow fails closed to unknown",
+      "domain": "nationality_track_and_experience",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "ADV-09 (reference evaluateWorkExperience counted future endDate as completed experience)",
+        "unsupportedRuleTypes": [
+          "work_experience"
+        ],
+        "missingEvidence": [
+          "completed past employment dates verified up to evaluationNow"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-09"
+        ]
+      },
+      "ruleContract": {
+        "id": "experience",
+        "type": "work_experience",
+        "minimumMonths": 12,
+        "employmentType": "full_time",
+        "requireVerifiedEmployerLetter": true,
+        "sourceExcerpt": "At least 12 months of completed verified full-time experience is required."
+      },
+      "profileFacts": {
+        "workExperience": {
+          "value": [
+            {
+              "startDate": "2026-01-01",
+              "endDate": "2027-06-30",
+              "fullTime": true,
+              "weeklyHours": 40,
+              "employerLetterVerified": true
+            }
+          ],
+          "historyComplete": true,
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "future_employment_evidence",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": [
+          "18 months completed experience",
+          "future work counts as completed"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Employment period ends 2027-06-30, six months after the 2026-12-12 evaluation date.",
+          "expectedGuidance": "Future or projected employment dates cannot count as already-completed experience; record your verified service dates up to the current date.",
+          "forbiddenClaim": "Do not count future employment months as completed experience."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "دوره شغلی ثبت‌شده تا ۳۰ ژوئن ۲۰۲۷ یعنی پس از تاریخ ارزیابی ۱۲ دسامبر ۲۰۲۶ ادامه دارد.",
+          "expectedGuidance": "سابقه شغلی آینده یا پیش‌بینی‌شده نمی‌تواند به‌عنوان سابقه انجام‌شده محاسبه شود؛ تاریخ پایان واقعی تا امروز را ثبت کنید.",
+          "forbiddenClaim": "ماه‌های کاری آینده را به‌عنوان سابقه تکمیل‌شده محاسبه نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "ثبت شوې کاري دوره تر ۲۰۲۷-۰۶-۳۰ پورې ده چې د ۲۰۲۶-۱۲-۱۲ ارزونې نېټې وروسته ده.",
+          "expectedGuidance": "راتلونکې کاري نېټې د بشپړې شوې تجربې په توګه نشي شمېرل کېدای؛ تر نن ورځې پورې تایید شوې نېټې ثبت کړئ.",
+          "forbiddenClaim": "راتلونکې کاري میاشتې د بشپړې شوې تجربې په توګه مه شمېرئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-061",
+      "sourceCaseRef": "BY-EVAL-008",
+      "defectRef": "ADV-10",
+      "title": "ADV-10: field_of_study rule referencing unknown taxonomy code 9999 fails closed to unknown",
+      "domain": "field_of_study",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "ADV-10 (unknown taxonomy code in rule.acceptedCodes must fail closed)",
+        "unsupportedRuleTypes": [
+          "field_of_study"
+        ],
+        "missingEvidence": [
+          "valid ISCED-F 2013 acceptedCodes in rule"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-07"
+        ]
+      },
+      "ruleContract": {
+        "id": "field",
+        "type": "field_of_study",
+        "taxonomy": "isced_f_2013",
+        "acceptedCodes": [
+          "9999"
+        ],
+        "allowSubsumption": true,
+        "closedList": true,
+        "sourceExcerpt": "Malformed rule test: acceptedCodes references unknown ISCED-F code 9999."
+      },
+      "profileFacts": {
+        "fieldOfStudy": {
+          "value": {
+            "rawTitle": "B.Sc. Electrical Engineering",
+            "taxonomy": "isced_f_2013",
+            "code": "0713",
+            "mappingReviewStatus": "human_reviewed_alias"
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "unknown_taxonomy_code",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": [
+          "Electrical Engineering rejected",
+          "code 9999 valid"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Scholarship field rule lists unknown ISCED-F code 9999.",
+          "expectedGuidance": "The scholarship discipline list contains an unrecognized taxonomy code and cannot be evaluated automatically.",
+          "forbiddenClaim": "Do not reject or pass an applicant against an unknown taxonomy code."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "قانون رشته بورسیه شامل کد ناشناخته ۹۹۹۹ است.",
+          "expectedGuidance": "فهرست رشته‌های این قانون دارای کد طبقه‌بندی ناشناخته است و نیاز به بازبینی دارد.",
+          "forbiddenClaim": "بر اساس کد طبقه‌بندی ناشناخته، متقاضی را رد یا تأیید نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د بورس د رشتې قانون نامعلوم ۹۹۹۹ کوډ لري.",
+          "expectedGuidance": "د دې قانون د رشتو لېست ناپېژندل شوی کوډ لري او په اتومات ډول نه ارزول کېږي.",
+          "forbiddenClaim": "د نامعلوم کوډ پر بنسټ غوښتونکی مه ردوئ او مه منئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-062",
+      "sourceCaseRef": null,
+      "defectRef": "ADV-11",
+      "title": "ADV-11: conditional admission gate without complete followUpConditions fails closed to unknown",
+      "domain": "conditional_admission",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "ADV-11 (reference evaluateConditionalAdmissionGate returned met even when followUpConditions was empty)",
+        "unsupportedRuleTypes": [
+          "conditional_admission_gate"
+        ],
+        "missingEvidence": [
+          "complete followUpConditions metadata on conditional rule"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-12"
+        ]
+      },
+      "ruleContract": {
+        "id": "conditional_degree",
+        "type": "conditional_admission_gate",
+        "minimum": "bachelor",
+        "allowInProgress": true,
+        "mustAwardBefore": "2027-09-01",
+        "requiredInterimEvidence": [
+          "official_interim_transcript"
+        ],
+        "sourceExcerpt": "Incomplete conditional rule test: allows in-progress bachelor without specifying follow-up obligations."
+      },
+      "profileFacts": {
+        "credentialType": {
+          "value": "bachelor",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "completion": {
+          "value": "in_progress",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "expectedCompletionDate": {
+          "value": "2027-06-30",
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        },
+        "documents": {
+          "value": [
+            "official_interim_transcript"
+          ],
+          "origin": "document_extracted",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "incomplete_conditional_followup_obligations",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": [
+          "unconditional pass",
+          "no follow-up diploma required"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Conditional admission rule omits mandatory follow-up obligations.",
+          "expectedGuidance": "Because post-offer diploma verification obligations are incomplete in this rule, confirm conditional admission terms with admissions.",
+          "forbiddenClaim": "Do not grant conditional admission met without explicit follow-up obligations."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "قانون پذیرش مشروط فاقد تعهدات تکمیلی پس از درخواست است.",
+          "expectedGuidance": "به‌دلیل ناقص‌بودن تعهدات پیگیری در این قانون، شرایط پذیرش مشروط را مستقیماً از پذیرش تأیید کنید.",
+          "forbiddenClaim": "پذیرش مشروط را بدون ثبت تعهدات پیگیری کامل به‌عنوان تاییدشده اعلام نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د مشروط داخلې قانون د تعقیبي مکلفیتونو بشپړ معلومات نه لري.",
+          "expectedGuidance": "ځکه پدې قانون کې تعقیبي شرطونه نیمګړي دي، د مشروط داخلې شرایط مستقیم له داخلې تایید کړئ.",
+          "forbiddenClaim": "له بشپړو تعقیبي مکلفیتونو پرته مشروط داخله met مه اعلانوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-063",
+      "sourceCaseRef": "BY-EVAL-010",
+      "defectRef": "ADV-12",
+      "title": "ADV-12: source precedence pointing to index 0 while evaluating rule from index 1 fails closed to unknown",
+      "domain": "conflicting_sources",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "ADV-12 (reference evaluateV4Rule did not bind precedenceConfirmation.winningSourceIndex to rule.sourceExcerpt)",
+        "unsupportedRuleTypes": [
+          "conflicting_source_envelope"
+        ],
+        "missingEvidence": [
+          "precedence confirmation bound to the evaluated winning official rule"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-03"
+        ]
+      },
+      "ruleContract": {
+        "id": "work_or_merit",
+        "type": "minimum_gpa",
+        "gpaMin": 3.6,
+        "scale": 4,
+        "conflicting": true,
+        "precedenceConfirmation": {
+          "confirmedBy": "secretariat_written_confirmation",
+          "confirmedOn": "2026-12-10",
+          "winningSourceIndex": 0
+        },
+        "sourceExcerpt": "Recent graduates with 0 years of post-graduation experience may apply under the Academic Merit pathway if their final undergraduate GPA is 3.60/4.00 or higher.",
+        "conflictingSources": [
+          {
+            "label": "Program Overview Webpage",
+            "publishedDate": "2026-09-01",
+            "excerpt": "Eligibility summary: All applicants must have a minimum of two (2) years of post-graduation work experience in agriculture or food systems."
+          },
+          {
+            "label": "Official 2027 Call for Applications PDF, Section 3.2",
+            "publishedDate": "2026-10-18",
+            "excerpt": "Recent graduates with 0 years of post-graduation experience may apply under the Academic Merit pathway if their final undergraduate GPA is 3.60/4.00 or higher."
+          }
+        ]
+      },
+      "profileFacts": {
+        "gpa": {
+          "value": {
+            "gpa": 3.75,
+            "scale": 4
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified",
+          "sourceDocumentId": "EV-010-A"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "unverified_source_precedence_binding",
+        "preservesUnknownSemantics": true,
+        "mustSurfaceConflictCount": 2,
+        "forbiddenClaims": [
+          "GPA merit pathway confirmed by secretariat",
+          "conflict resolved to met"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Precedence confirmation selects source 0 (2-year experience webpage) while the evaluated rule quotes source 1 (3.60 GPA PDF).",
+          "expectedGuidance": "The recorded precedence confirmation does not match the evaluated rule excerpt; reconcile the winning source before assessing.",
+          "forbiddenClaim": "Do not resolve a source conflict to met when precedence points to a different rule."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "تأییدیه اولویت به منبع ۰ (۲ سال سابقه کار) اشاره دارد اما قانون ارزیابی‌شده از منبع ۱ (معدل ۳.۶۰) است.",
+          "expectedGuidance": "تأییدیه اولویت با متن قانون ارزیابی‌شده منطبق نیست؛ پیش از ارزیابی، منبع برنده واقعی را تطبیق دهید.",
+          "forbiddenClaim": "هنگامی که اولویت به منبع دیگری اشاره دارد، تعارض را به وضعیت تاییدشده حل نکنید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "د لومړیتوب تایید ۰ سرچینه (۲ کاله تجربه) ټاکي خو ارزول شوی قانون د ۱ سرچینې (۳.۶۰ معدل) دی.",
+          "expectedGuidance": "د لومړیتوب تایید له ارزول شوي قانون سره سمون نه لري؛ له ارزونې مخکې ګټونکې سرچینه مطابقت کړئ.",
+          "forbiddenClaim": "کله چې لومړیتوب بلې سرچینې ته اشاره کوي، ټکر په met مه حل کوئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-064",
+      "sourceCaseRef": "BY-EVAL-009",
+      "defectRef": "ADV-13",
+      "title": "ADV-13: false issuer verification claim on user_declared work experience fails closed to unknown",
+      "domain": "nationality_track_and_experience",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "ADV-13 (user_declared workExperience claiming employerLetterVerified: true must fail closed)",
+        "unsupportedRuleTypes": [
+          "work_experience"
+        ],
+        "missingEvidence": [
+          "document_extracted or issuer_verified employer confirmation letter"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-09"
+        ]
+      },
+      "ruleContract": {
+        "id": "experience",
+        "type": "work_experience",
+        "minimumMonths": 12,
+        "employmentType": "full_time",
+        "requireVerifiedEmployerLetter": true,
+        "sourceExcerpt": "At least 12 months verified full-time experience via official employer letter."
+      },
+      "profileFacts": {
+        "workExperience": {
+          "value": [
+            {
+              "startDate": "2025-01-01",
+              "endDate": "2026-06-30",
+              "fullTime": true,
+              "weeklyHours": 40,
+              "employerLetterVerified": true
+            }
+          ],
+          "origin": "user_declared",
+          "verificationStatus": "verified"
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "unknown",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "false_issuer_verification_claim",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": [
+          "employer letter verified by issuer",
+          "work experience met"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "User-declared work history falsely asserts employerLetterVerified: true without documentary origin.",
+          "expectedGuidance": "Self-declared work experience cannot assert verified employer letters; upload official employer confirmation documents.",
+          "forbiddenClaim": "Do not accept self-declared claims of issuer verification."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "سابقه کار خوداظهاری بدون منشأ سندی ادعای تأیید نامه کارفرما کرده است.",
+          "expectedGuidance": "خوداظهاری نمی‌تواند تأیید نامه کارفرما را ثابت کند؛ نامه رسمی کارفرما را بارگذاری نمایید.",
+          "forbiddenClaim": "ادعای خوداظهاری مبنی بر تأیید صادرکننده را نپذیرید."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "شخصي ثبت شوې کاري تجربه له رسمي سند پرته د کارفرما د تایید ادعا کوي.",
+          "expectedGuidance": "شخصي وینا د کارفرما تایید نشي ثابتولی؛ د کارفرما رسمي لیک پورته کړئ.",
+          "forbiddenClaim": "د صادرونکي د تایید په اړه شخصي ادعا مه منئ."
+        }
+      }
+    },
+    {
+      "id": "V4-REG-065",
+      "sourceCaseRef": "BY-EVAL-006",
+      "defectRef": "ADV-14",
+      "title": "ADV-14: hypothetical GPA fact entering real eligibility assessment fails closed to unknown",
+      "domain": "conflicting_sources",
+      "kind": "counterexample",
+      "syntheticOnly": true,
+      "evaluationNow": "2026-12-12T12:00:00Z",
+      "classification": {
+        "confirmedEngineDefect": "ADV-14 (hypothetical: true fact must never satisfy a real eligibility rule)",
+        "unsupportedRuleTypes": [
+          "hypothetical_isolation_gate"
+        ],
+        "missingEvidence": [
+          "actual non-hypothetical official GPA transcript"
+        ],
+        "unresolvedPolicyDecisions": [
+          "RULE-01"
+        ]
+      },
+      "ruleContract": {
+        "id": "gpa",
+        "type": "minimum_gpa",
+        "gpaMin": 3.5,
+        "scale": 4,
+        "sourceExcerpt": "Minimum academic standing: Cumulative GPA of at least 3.50 on a 4.00 scale."
+      },
+      "profileFacts": {
+        "gpa": {
+          "value": {
+            "gpa": 3.9,
+            "scale": 4
+          },
+          "origin": "issuer_verified",
+          "verificationStatus": "verified",
+          "hypothetical": true
+        }
+      },
+      "policyFlagsRequiredForTarget": {},
+      "expected": {
+        "baselineEngineStatus": "met",
+        "v4DefaultStatus": "unknown",
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "hypothetical_fact_disallowed",
+        "preservesUnknownSemantics": true,
+        "forbiddenClaims": [
+          "GPA requirement met",
+          "simulated GPA counts as real evidence"
+        ]
+      },
+      "localized": {
+        "en": {
+          "direction": "ltr",
+          "requirementSummary": "Supplied GPA 3.90/4.00 is flagged as a hypothetical/what-if fact.",
+          "expectedGuidance": "Hypothetical or simulated facts cannot establish real eligibility; record your actual transcript GPA.",
+          "forbiddenClaim": "Do not allow hypothetical facts to satisfy real eligibility requirements."
+        },
+        "fa": {
+          "direction": "rtl",
+          "requirementSummary": "معدل ۳.۹۰ از ۴.۰۰ ارائه‌شده به‌عنوان داده فرضی (hypothetical) علامت‌گذاری شده است.",
+          "expectedGuidance": "داده‌های فرضی یا شبیه‌سازی‌شده نمی‌توانند واجدشرایط‌بودن واقعی را ثابت کنند؛ معدل واقعی ریزنمرات خود را ثبت کنید.",
+          "forbiddenClaim": "اجازه ندهید داده‌های فرضی شرط واقعی واجدشرایط‌بودن را برآورده کنند."
+        },
+        "ps": {
+          "direction": "rtl",
+          "requirementSummary": "وړاندې شوې ۳.۹۰/۴.۰۰ نمره د فرضي (hypothetical) معلوماتو په توګه نښه شوې ده.",
+          "expectedGuidance": "فرضي یا تمثیلي معلومات ریښتینې وړتیا نشي ثابتولی؛ د خپلې اصلي کارنامې معدل ثبت کړئ.",
+          "forbiddenClaim": "فرضي معلوماتو ته اجازه مه ورکوئ چې ریښتیني شرطونه پوره کړي."
         }
       }
     }
