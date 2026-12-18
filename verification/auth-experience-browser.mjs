@@ -18,6 +18,7 @@ import {DocumentStore} from '../engine/documents.js';
 import {createInferenceServer} from '../engine/http.js';
 import {authCopy} from '../src/auth-copy.js';
 import {signInActionCopy} from '../src/sign-in-action.js';
+import {dashboardCopy} from '../src/dashboard-copy.js';
 
 const projectId = 'demo-bursyar';
 const authHost = process.env.FIREBASE_AUTH_EMULATOR_HOST ?? '127.0.0.1:9099';
@@ -169,12 +170,17 @@ try {
   await adminAuth.setCustomUserClaims(user.uid, {bursyarDemo: true});
   await controls.locator('[data-action="check-verification"]').click();
   await expect(controls.getByRole('status')).toHaveText(t.stillUnverified);
+  await expect(page.locator('#student-dashboard .dashboard-steps')).toContainText(dashboardCopy[language].profileNotEnrolled, {timeout: 15000});
   const meBefore = await page.evaluate(async () => (await import('/src/auth.js')).getAccountCapability());
   ok(meBefore.enrolled === false && meBefore.enrollment === 'email_unverified', `${language}: server reports email_unverified`);
   await applyCode(await oob(email, 'VERIFY_EMAIL'));
   await controls.locator('[data-action="check-verification"]').click();
   await expect(controls.locator('.bx-auth-badge')).toHaveText(t.verified);
   await expect(controls.getByRole('status')).toHaveText(t.nowVerified);
+  // The dashboard that was open before verification must not keep saying the
+  // account is not enrolled once the address is verified.
+  await expect(page.locator('#student-dashboard .dashboard-steps')).not.toContainText(dashboardCopy[language].profileNotEnrolled, {timeout: 15000});
+  ok(true, `${language}: dashboard reloads private data after verification`);
   const meAfter = await page.evaluate(async () => (await import('/src/auth.js')).getAccountCapability());
   ok(meAfter.enrolled === true, `${language}: verified + server claim = enrolled, without signing in again`);
   await shot(page, `${language}-phone-6-signed-in-verified`);

@@ -648,8 +648,10 @@ function renderAccountControls(){
 // A verification check or a link changes the account without a new sign-in, so
 // Firebase sends no auth-state event: read the account again and redraw.
 // After a sign-in or sign-out the private panels remount for whoever is here
-// now; a verification or a newly linked provider keeps the same person, so their
-// drafts stay and only the account controls are redrawn.
+// now. A newly linked provider keeps the same person, so their drafts stay and
+// only the account controls are redrawn. A verified address is the same person
+// too, but the server now allows private routes it refused before, so private
+// panels reload as for a new identity (nothing could be drafted in them yet).
 async function refreshAccount({identity=false}={}){
  let nameChanged=false;
  try{
@@ -665,6 +667,7 @@ async function refreshAccount({identity=false}={}){
  if(identity)document.dispatchEvent(new Event('bursyar:identity'));
 }
 document.addEventListener('bursyar:account-updated',()=>{void refreshAccount();});
+document.addEventListener('bursyar:account-verified',()=>{void refreshAccount({identity:true});});
 // A dashboard address is private. Signed out, it opens the account dialog with
 // a reason instead of silently showing the homepage under a #dashboard URL;
 // signing in from there keeps the address, so the requested view opens.

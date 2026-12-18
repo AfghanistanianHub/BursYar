@@ -68,7 +68,12 @@ export async function mountAccountSecurity(root, {language = 'en', onChange = an
   resend.addEventListener('click', busy(resend, async () => { await accountAction('sendVerification'); status.textContent = t.verifySent; }));
   check.addEventListener('click', busy(check, async () => {
    const next = await accountAction('refreshVerification');
-   if (next?.emailVerified) { onChange(); await mountAccountSecurity(root, {language, onChange}); root.querySelector('.privacy-status').textContent = t.nowVerified; }
+   if (next?.emailVerified) {
+    // A verified address changes what the server allows: reload private data.
+    onChange();
+    document.dispatchEvent(new Event('bursyar:account-verified'));
+    await mountAccountSecurity(root, {language, onChange}); root.querySelector('.privacy-status').textContent = t.nowVerified;
+   }
    else status.textContent = t.stillUnverified;
   }));
   actions.append(resend, check);

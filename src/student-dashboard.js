@@ -1112,6 +1112,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   if (view === 'assessments') focusPlan(event.detail);
   else pendingPlan = event.detail;
  });
+ // A newly verified address keeps the same account id but changes what the
+ // server allows, so an open settings page reloads its personal details.
+ document.addEventListener('bursyar:identity', () => { if (root.isConnected && view === 'account') refreshPersonalDetails(); });
  let displayedAccount = accountId();
  let displayedName = getDisplayName();
  onAccountChange(() => {
