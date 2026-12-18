@@ -33,6 +33,44 @@ test('research refuses non-HTTPS and redirect loops, oversized plain text and st
  }finally{clearTimeout(keep);}
 });
 
+test('research refuses malformed and credential-bearing addresses before any DNS lookup or connection',async()=>{
+ const malformed=[
+  'not a url',
+  '',
+  'https://',
+  'https://user:secret@example.edu/',
+  'https://example.edu:8443/',
+  'https://example.edu./',
+  'https://ex%41mple.edu/',
+  `https://example.edu/${'a'.repeat(2050)}`,
+  'file:///etc/passwd',
+  'ftp://example.edu/award',
+  'javascript:alert(1)',
+  '//example.edu/award'
+ ];
+ for(const value of malformed){
+  let resolved=0,connected=0;
+  const result=await readResearchPage(value,{resolve:async()=>{resolved++;return publicDNS();},transport:async()=>{connected++;return {body};}});
+  assert.ok(typeof result.error==='string',`${JSON.stringify(value).slice(0,60)} must be refused, got ${JSON.stringify(result).slice(0,120)}`);
+  assert.match(result.error,/blocked_url|invalid/,JSON.stringify(value).slice(0,60));
+  assert.equal(resolved,0,`${JSON.stringify(value)} must not reach DNS`);
+  assert.equal(connected,0,`${JSON.stringify(value)} must not connect`);
+ }
+ // A valid address is still reachable, so the loop above is not passing by refusing everything.
+ let connected=0;
+ const ok=await readResearchPage('https://example.edu/award',{resolve:publicDNS,transport:async()=>{connected++;return {body};}});
+ assert.match(ok.text,/transcripts/);assert.equal(connected,1);
+});
+
+test('a redirect to a credential-bearing, non-HTTPS or oversized-URL target is refused mid-chain',async()=>{
+ for(const target of ['https://u:p@example.edu/new','http://example.edu/new','file:///etc/passwd',`https://example.edu/${'a'.repeat(2050)}`]){
+  let connected=0;
+  const r=await readResearchPage('https://example.edu/old',{resolve:publicDNS,transport:async url=>{connected++;return url.pathname==='/old'?{redirect:target}:{body};}});
+  assert.match(r.error,/blocked_url|invalid/,target.slice(0,40));
+  assert.equal(connected,1,'only the first, valid hop may connect');
+ }
+});
+
 test('operator research refuses a soft-404 page even when HTTP answered 200',async()=>{
  const missing='<main><h1>404: We can’t find what you’re looking for!</h1><p>We’re terribly sorry, but the page you are looking for cannot be found.</p></main>';
  for(const transport of [

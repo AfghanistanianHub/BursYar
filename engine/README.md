@@ -24,13 +24,20 @@ synthetic English, Dari, and Pashto HTML, checks that deadlines and negative
 conditions stay intact, and checks that the built-in parser takes over on
 disagreement or worker failure. It does not enable Trafilatura on a deployment.
 
-### Optional Presidio privacy check
+### Mandatory Presidio privacy gate
 
 Install `engine/requirements-presidio.txt` in a Python virtual environment and
 set `BURSYAR_PRESIDIO_PYTHON` to that environment's absolute Python executable.
-When enabled, the analysis gateway checks text locally before sending it to a
-third-party provider or reserving quota. The worker returns a decision without
-returning matching text. If the worker fails, the gateway stops the request.
+This is **required for any external provider** (Meta, Groq, Bedrock, Gemini,
+Experiential); only the self-hosted loopback model runs without it. Without it,
+every external analysis request is refused at 503 before quota or transport.
+Deterministic assessment, documents, plans and source retrieval stay available.
+
+The worker returns a decision without returning matching text. Three outcomes are
+distinct: `false` proceeds, `true` is a 422 finding, and an absent, failing,
+timed-out or non-boolean answer is a 503 — never reported to the student as a
+detection. Installation and deployment are separate steps; see
+[docs/PRIVACY-SCANNER-DEPLOYMENT.md](../docs/PRIVACY-SCANNER-DEPLOYMENT.md).
 
 The Presidio recognizers cover selected email addresses, telephone numbers, and
 labeled passport numbers. This pattern-based check does not detect every kind

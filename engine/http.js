@@ -254,12 +254,17 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
    if(adapter.provider!==(context.provider??'meta'))return refuse(403,{error:'Analysis unavailable for this request'},'adapter','provider_mismatch',{provider:context.provider??null});
    if(!canInfer(adapter.provider))return refuse(503,{error:'Analysis unavailable'},'adapter','spending_not_approved',{provider:adapter.provider});
    if(res.destroyed)return;
+   // Only an explicit negative answer from the scanner permits a third-party
+   // call. Anything else is a screening failure, not a finding: answering 422
+   // "remove personal details" to a timeout would tell the student their text
+   // contains something it was never read for.
    if(adapter.provider!=='self_hosted'){
-     if(typeof privacyGuard!=='function')return refuse(503,{error:'Analysis unavailable'},'privacy','privacy_guard_unavailable',{provider:adapter.provider});
+    if(typeof privacyGuard!=='function')return refuse(503,{error:'Analysis unavailable'},'privacy','privacy_guard_unavailable',{provider:adapter.provider});
     let blocked;
     try{blocked=await privacyGuard(input.text,pending.signal);}catch{return refuse(503,{error:'Analysis unavailable'},'privacy','privacy_guard_unavailable',{provider:adapter.provider});}
     if(res.destroyed)return;
-    if(blocked!==false)return refuse(422,{error:'Remove personal contact or identity details before analysis'},'privacy','personal_details_found',{provider:adapter.provider});
+    if(blocked!==false&&blocked!==true)return refuse(503,{error:'Analysis unavailable'},'privacy','privacy_guard_inconclusive',{provider:adapter.provider});
+    if(blocked===true)return refuse(422,{error:'Remove personal contact or identity details before analysis'},'privacy','personal_details_found',{provider:adapter.provider});
    }
    const messages=evidencePrompt(input);
    // UTF-8 bytes conservatively bound input tokens; fixed maximum output reservation.
