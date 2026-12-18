@@ -1,5 +1,6 @@
 import {apiCredentials} from './api-credentials.js';
 import {getInferenceToken,onAuthChange} from './auth.js';
+import {formatLocalizedDate,localizedRegionName} from './localized-date.js';
 
 // The student's own choice to send pasted scholarship text to Amazon Bedrock.
 // The server only offers it when the owner enabled self-declared consent for an
@@ -26,11 +27,10 @@ export function consentCopyFor(provider,language){
  return override?{...base,...(override[language]??override.en)}:base;
 }
 
-function countryName(code,language){
- try{return new Intl.DisplayNames([language],{type:'region'}).of(code)??code;}catch{return code;}
-}
+const countryName=(code,language)=>localizedRegionName(code,language);
+// Shared helper: Chromium has no Pashto date patterns and would print English.
 function formatDate(iso,language){
- try{return new Intl.DateTimeFormat(language,{dateStyle:'medium'}).format(new Date(iso));}catch{return iso.slice(0,10);}
+ return formatLocalizedDate(iso,language)||String(iso).slice(0,10);
 }
 
 // The API runs on a host that sleeps when idle and needs about a minute to
