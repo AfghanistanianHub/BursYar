@@ -70,6 +70,12 @@ try {
     .filter(item => item.background !== 'rgba(0, 0, 0, 0)' && item.background !== 'transparent'));
   if (filled.length) throw Error('disabled text buttons drawn as filled boxes: ' + JSON.stringify(filled));
   const disabledCount = await links.count();
+  // The same activation must not be treated as an outside click on the dialog.
+  await page.locator('#documents [data-action="sign-in-email"]').press('Enter');
+  const dialog = page.locator('dialog.account-dialog[open]');
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
   await context.close();
   console.log(JSON.stringify({event:'signed_out_browser', passed:true, modes:Object.keys(authModes), languages:Object.keys(reasons), disabledTextButtons:disabledCount}));
 } finally {

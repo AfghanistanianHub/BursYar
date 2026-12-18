@@ -37,7 +37,13 @@ export function mountSignInAction(language='en',noteText){
  // The Google button stays the quick path; students with an email/password
  // account open the account dialog, which holds every sign-in method.
  const useEmail=document.createElement('button');useEmail.type='button';useEmail.className='text-button';useEmail.dataset.action='sign-in-email';useEmail.textContent=t.useEmail;
- useEmail.addEventListener('click',()=>{const account=document.querySelector('.site details.account');if(account)account.open=true;});
+ useEmail.addEventListener('click',event=>{
+  const account=document.querySelector('.site details.account');
+  if(!account)return;
+  // The document's outside-click handler would immediately close this dialog.
+  event.stopPropagation();
+  account.open=true;
+ });
  wrap.append(note,keepLabel,button,useEmail,status,enrolment);
  async function verify(){
   status.textContent=t.checking;
