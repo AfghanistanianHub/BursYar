@@ -18,7 +18,19 @@ export class DocumentError extends Error {constructor(status){super('Document re
 const MAX_HISTORY_ENTRIES=20;
 const MAX_HISTORY_BYTES=64*1024;
 const RESTORE_HISTORY_BYTES=256*1024;
-const DOCUMENT_SCHEMA=`PRAGMA busy_timeout=5000; PRAGMA secure_delete=ON; CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY, owner TEXT NOT NULL, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS profiles(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS personal_details(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS profile_history(owner TEXT NOT NULL,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS majority_transfers(source_owner TEXT PRIMARY KEY,target_owner TEXT NOT NULL, transferred_at TEXT NOT NULL); CREATE TABLE IF NOT EXISTS ai_consent(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS plans(owner TEXT NOT NULL,id TEXT NOT NULL,version INTEGER NOT NULL,updated_at TEXT NOT NULL,deleted INTEGER NOT NULL DEFAULT 0,request_id TEXT,data TEXT,PRIMARY KEY(owner,id)); CREATE TABLE IF NOT EXISTS plan_meta(owner TEXT PRIMARY KEY, pruned_through TEXT, erased_at TEXT);`;
+const DOCUMENT_SCHEMA=`PRAGMA busy_timeout=5000; PRAGMA secure_delete=ON; CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY, owner TEXT NOT NULL, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS profiles(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS personal_details(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS profile_history(owner TEXT NOT NULL,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS majority_transfers(source_owner TEXT PRIMARY KEY,target_owner TEXT NOT NULL, transferred_at TEXT NOT NULL); CREATE TABLE IF NOT EXISTS ai_consent(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS plans(owner TEXT NOT NULL,id TEXT NOT NULL,version INTEGER NOT NULL,updated_at TEXT NOT NULL,deleted INTEGER NOT NULL DEFAULT 0,request_id TEXT,data TEXT,PRIMARY KEY(owner,id)); CREATE TABLE IF NOT EXISTS plan_meta(owner TEXT PRIMARY KEY, pruned_through TEXT, erased_at TEXT); CREATE TABLE IF NOT EXISTS saved_scholarships(owner TEXT PRIMARY KEY,version INTEGER NOT NULL,updated_at TEXT NOT NULL,request_id TEXT,data TEXT NOT NULL);`;
+const MAX_SAVED_SCHOLARSHIPS=100;
+const isScholarshipId=id=>typeof id==='string'&&/^[a-z0-9][a-z0-9-]{0,79}$/.test(id);
+function parseSavedIds(ids){
+ if(!Array.isArray(ids))throw new DocumentError(400);
+ const out=[],seen=new Set();
+ for(const id of ids){
+  if(!isScholarshipId(id))throw new DocumentError(400);
+  if(!seen.has(id)){seen.add(id);out.push(id);}
+ }
+ if(out.length>MAX_SAVED_SCHOLARSHIPS)throw new DocumentError(400);
+ return out;
+}
 export class DocumentStore {
  constructor(path){
   if(!isAbsolute(path))throw Error('Absolute document database path required');
@@ -41,7 +53,7 @@ export class DocumentStore {
   if(typeof planMeta!=='object'||Array.isArray(planMeta)||!stamp(planMeta.prunedThrough??null)||!stamp(planMeta.erasedAt??null))throw new DocumentError(503);
   const owner=this.owner(uid);
   // Validate the entire untrusted snapshot before mutating the request-scoped store.
-  let documents,profile,history,plans,personalDetails,aiConsent;
+  let documents,profile,history,plans,personalDetails,aiConsent,savedScholarships=null;
   try{
    documents=state.documents.map(row=>{
     if(!row||typeof row.id!=='string'||!/^[a-f0-9-]{36}$/.test(row.id)||typeof row.data!=='string'||Buffer.byteLength(row.data)>131072)throw Error('Invalid document');
@@ -66,6 +78,12 @@ export class DocumentStore {
     return {id:row.id,version:row.version,updated_at:row.updatedAt,deleted:row.deleted?1:0,request_id:row.requestId??null,data:row.deleted?null:JSON.stringify(row.record)};
    });
    if(plans.length>60||new Set(plans.map(row=>row.id)).size!==plans.length)throw Error('Invalid plans');
+   if(state.savedScholarships!==undefined&&state.savedScholarships!==null){
+    const s=state.savedScholarships;
+    if(typeof s!=='object'||Array.isArray(s)||!Number.isSafeInteger(s.version)||s.version<1||typeof s.updatedAt!=='string'||!Number.isFinite(Date.parse(s.updatedAt))||(s.requestId!==null&&s.requestId!==undefined&&!isRequestId(s.requestId)))throw Error('Invalid savedScholarships');
+    const ids=parseSavedIds(s.ids);
+    savedScholarships={version:s.version,updated_at:s.updatedAt,request_id:s.requestId??null,data:JSON.stringify(ids)};
+   }
   }catch{throw new DocumentError(503);}
   this.db.exec('BEGIN IMMEDIATE');
   try{
@@ -79,14 +97,15 @@ export class DocumentStore {
    // A restored snapshot is subject to the same byte budget as a live one, so a
    // legacy account cannot be restored into a state no later write can commit.
    this.trimProfileHistory(owner);
+   if(savedScholarships)this.db.prepare('INSERT INTO saved_scholarships VALUES(?,?,?,?,?)').run(owner,savedScholarships.version,savedScholarships.updated_at,savedScholarships.request_id,savedScholarships.data);
    this.db.exec('COMMIT');
   }catch{
    this.db.exec('ROLLBACK');
    throw new DocumentError(503);
   }
  }
- snapshot(uid){const owner=this.owner(uid),personalDetails=this.personalDetails(uid),aiConsent=this.aiConsent(uid);return {documents:this.db.prepare('SELECT id,data FROM documents WHERE owner=? ORDER BY rowid').all(owner).map(r=>({...r})),profile:this.db.prepare('SELECT data FROM profiles WHERE owner=?').get(owner)?.data??null,history:this.db.prepare('SELECT data FROM profile_history WHERE owner=? ORDER BY rowid').all(owner).map(r=>r.data),...(Object.keys(personalDetails).length?{personalDetails}:{}),...(aiConsent?{aiConsent}:{}),plans:this.planRows(owner).map(row=>({id:row.id,version:row.version,updatedAt:row.updated_at,deleted:!!row.deleted,requestId:row.request_id??null,record:row.data?JSON.parse(row.data):null})),planMeta:this.planMeta(owner)};}
- export(uid,{includePersonalDetails=true}={}){const personalDetails=includePersonalDetails?this.personalDetails(uid):{},aiConsent=this.aiConsent(uid);return {profile:this.profile(uid),...(Object.keys(personalDetails).length?{personalDetails}:{}),...(aiConsent?{aiConsent}:{}),documents:this.list(uid).map(d=>this.get(uid,d.id)),plans:this.exportPlans(uid),issuerAuthenticated:false};}
+ snapshot(uid){const owner=this.owner(uid),personalDetails=this.personalDetails(uid),aiConsent=this.aiConsent(uid),savedRow=this.savedRow(owner);return {documents:this.db.prepare('SELECT id,data FROM documents WHERE owner=? ORDER BY rowid').all(owner).map(r=>({...r})),profile:this.db.prepare('SELECT data FROM profiles WHERE owner=?').get(owner)?.data??null,history:this.db.prepare('SELECT data FROM profile_history WHERE owner=? ORDER BY rowid').all(owner).map(r=>r.data),...(Object.keys(personalDetails).length?{personalDetails}:{}),...(aiConsent?{aiConsent}:{}),plans:this.planRows(owner).map(row=>({id:row.id,version:row.version,updatedAt:row.updated_at,deleted:!!row.deleted,requestId:row.request_id??null,record:row.data?JSON.parse(row.data):null})),planMeta:this.planMeta(owner),...(savedRow?{savedScholarships:{version:savedRow.version,updatedAt:savedRow.updated_at,requestId:savedRow.request_id??null,ids:JSON.parse(savedRow.data)}}:{})};}
+ export(uid,{includePersonalDetails=true}={}){const personalDetails=includePersonalDetails?this.personalDetails(uid):{},aiConsent=this.aiConsent(uid);return {profile:this.profile(uid),...(Object.keys(personalDetails).length?{personalDetails}:{}),...(aiConsent?{aiConsent}:{}),documents:this.list(uid).map(d=>this.get(uid,d.id)),plans:this.exportPlans(uid),...(this.savedScholarships(uid).ids.length?{savedScholarships:this.savedScholarships(uid).ids}:{}),issuerAuthenticated:false};}
  isTransferred(uid){return !!this.db.prepare('SELECT 1 FROM majority_transfers WHERE source_owner=?').get(this.owner(uid));}
  owner(uid){if(typeof uid!=='string'||!uid||uid.length>128)throw new DocumentError(400);return createHash('sha256').update(uid).digest('hex');}
  assertWritable(uid){if(this.isTransferred(uid))throw new DocumentError(403);}
@@ -455,12 +474,48 @@ export class DocumentStore {
    return {ok:true,id,version,updatedAt:now,deleted:true,record:null};
   }catch(error){this.db.exec('ROLLBACK');throw error;}
  }
+ savedRow(owner){return this.db.prepare('SELECT version,updated_at,request_id,data FROM saved_scholarships WHERE owner=?').get(owner)??null;}
+ savedScholarships(uid){
+  const owner=this.owner(uid),row=this.savedRow(owner),erasedAt=this.planMeta(owner).erasedAt;
+  return {...(row?{ids:JSON.parse(row.data),version:row.version,updatedAt:row.updated_at}:{ids:[],version:0,updatedAt:null}),...(erasedAt?{erasedAt}:{})};
+ }
+ updateSavedScholarships(uid,input){
+  this.assertWritable(uid);
+  if(!input||typeof input!=='object'||Array.isArray(input)||!Number.isSafeInteger(input.version)||input.version<0||!isRequestId(input.requestId))throw new DocumentError(400);
+  const ids=parseSavedIds(input.ids);
+  const owner=this.owner(uid),now=new Date().toISOString();
+  this.db.exec('BEGIN IMMEDIATE');
+  try{
+   this.assertWritable(uid);
+   const existing=this.savedRow(owner);
+   const erasedAt=this.planMeta(owner).erasedAt??null;
+   if((input.erasedAt??null)!==erasedAt){const current=this.savedScholarships(uid);this.db.exec('ROLLBACK');return {ok:false,code:'conflict',current};}
+   if(existing&&existing.request_id===input.requestId){
+    const current={ids:JSON.parse(existing.data),version:existing.version,updatedAt:existing.updated_at};
+    this.db.exec('ROLLBACK');
+    return existing.version===input.version+1&&JSON.stringify(ids)===existing.data?{ok:true,replayed:true,...current}:{ok:false,code:'conflict',current};
+   }
+   if(!existing&&input.version!==0){
+    this.db.exec('ROLLBACK');
+    return {ok:false,code:'conflict',current:{ids:[],version:0,updatedAt:null}};
+   }
+   if(existing&&existing.version!==input.version){
+    const current={ids:JSON.parse(existing.data),version:existing.version,updatedAt:existing.updated_at};
+    this.db.exec('ROLLBACK');
+    return {ok:false,code:'conflict',current};
+   }
+   const version=(existing?.version??0)+1;
+   this.db.prepare('INSERT INTO saved_scholarships VALUES(?,?,?,?,?) ON CONFLICT(owner) DO UPDATE SET version=excluded.version,updated_at=excluded.updated_at,request_id=excluded.request_id,data=excluded.data').run(owner,version,now,input.requestId,JSON.stringify(ids));
+   this.db.exec('COMMIT');
+   return {ok:true,ids,version,updatedAt:now};
+  }catch(error){this.db.exec('ROLLBACK');throw error;}
+ }
  eraseOwner(uid){
   this.assertWritable(uid);
   const owner=this.owner(uid);this.db.exec('BEGIN IMMEDIATE');
   try{
    this.assertWritable(uid);
-   for(const table of ['documents','profiles','personal_details','ai_consent','profile_history','plans'])this.db.prepare(`DELETE FROM ${table} WHERE owner=?`).run(owner);
+   for(const table of ['documents','profiles','personal_details','ai_consent','profile_history','plans','saved_scholarships'])this.db.prepare(`DELETE FROM ${table} WHERE owner=?`).run(owner);
    // The erasure becomes a watermark, so a device that still holds a copy of
    // the deleted plans cannot migrate it back into the account as if new.
    const now=new Date().toISOString();

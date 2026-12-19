@@ -23,23 +23,25 @@ export function createFirebaseVerifier({projectId, credential=applicationDefault
   };
 }
 
-// Two distinct failures must stay distinct for the client:
-//   401 unauthorized       — no valid Firebase identity (sign in again)
-//   403 account_not_enrolled — valid identity, but the closed pilot has not
-//                              enrolled it yet (request access; do not sign in again)
+// Distinct failures must stay distinct for the client:
+//   401 unauthorized         — no valid Firebase identity (sign in again)
 //   403 email_not_verified   — an email/password session whose address is not
 //                              verified yet (verify the address, then refresh)
-// Both keep the same message text so no account existence is leaked.
+//   403 account_not_enrolled — valid identity, but the closed pilot has not
+//                              enrolled it yet (request access; do not sign in again)
+// Keep the same message text so no account existence is leaked.
 export class AuthError extends Error {
   constructor(status, code) { super('Unauthorized'); this.status = status; this.code = code; }
 }
+
+const DISALLOWED_PROVIDERS = new Set(['anonymous', 'phone']);
 
 /** Verify identity only. Used by the capability probe, never to authorise data. */
 export async function identify(header, verify, projectId) {
   if (typeof header !== 'string' || header.length > 8192 || !/^Bearer [^\s]+$/.test(header)) throw new AuthError(401, 'unauthorized');
   let user;
   try { user = await verify(header.slice(7)); } catch { throw new AuthError(401, 'unauthorized'); }
-  if (!user || typeof user.uid !== 'string' || !user.uid || user.uid.length > 128 || user.aud !== projectId || user.iss !== `https://securetoken.google.com/${projectId}` || user.firebase?.sign_in_provider === 'anonymous') throw new AuthError(401, 'unauthorized');
+  if (!user || typeof user.uid !== 'string' || !user.uid || user.uid.length > 128 || user.aud !== projectId || user.iss !== `https://securetoken.google.com/${projectId}` || DISALLOWED_PROVIDERS.has(user.firebase?.sign_in_provider)) throw new AuthError(401, 'unauthorized');
   // An email/password session proves only that someone typed an address. Until
   // Firebase reports that address verified, the session is never enrolled, even
   // if an administrator has already granted the pilot claim to this account, so

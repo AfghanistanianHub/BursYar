@@ -38,7 +38,7 @@ const complete = {
   documents: f(['transcripts']),
   applicationSubmitted: f('2026-12-01T00:00:00Z'),
   fullTimeEnrollment: f(true),
-  languageExemption: f(true),
+  languageExemption: f(true, {origin: 'issuer_verified', verificationStatus: 'verified'}),
 };
 
 function assertNoPromises(result, profileName) {
