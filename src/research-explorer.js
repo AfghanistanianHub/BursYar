@@ -4,6 +4,7 @@ import {checkedPrograms,currentCheckedPrograms,programWindow,verifiedProgramCopy
 import {researchScholarships,researchCountries,filterResearch,researchLabel,researchDeadlineState,researchDeadlineOn,researchCheckedOn,researchCheckedBy,researchFreshness,researchApplicantEligibility,researchSourceUrl,loadResearchSaved,saveResearchIds,exportResearchSaved} from './research-catalog.js';
 import {researchCopy} from './research-copy.js';
 import {searchByMeaning,semanticCopy} from './research-semantic.js';
+import {clearSavedSyncMeta,markSavedDirty,syncSavedScholarships} from './saved-sync.js';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Discovery state contains no profile or document data. Keep it across shell
 // language rerenders without remounting any analysis/auth workflows on search.
@@ -11,6 +12,9 @@ const state={q:'',country:'all',degree:'all',funding:'all',noFee:false,noIelts:f
 let saved=null;
 let storageFailed=false;
 let savedAccountId;
+let savedScopeEpoch=0;
+if(typeof document!=='undefined')document.addEventListener('bursyar:identity',()=>{if(getCurrentAccountId()!==savedAccountId){savedScopeEpoch++;syncSavedScope();}});
+const rawStorage=()=>{try{return globalThis.localStorage??null;}catch{return null;}};
 function storage(){
  try{
   const local=globalThis.localStorage;
@@ -31,14 +35,52 @@ function syncSavedScope(){
  storageFailed=false;
 }
 export function getSavedResearchIds(){syncSavedScope();return [...saved];}
+// Apply an already-synced account list without marking it as an unsynced local edit.
+export function setSavedResearchIds(ids){
+ syncSavedScope();
+ const next=Array.isArray(ids)?ids.filter(id=>typeof id==='string'&&researchScholarships.some(row=>row.id===id)):[];
+ saved=[...new Set(next)];
+ storageFailed=!saveResearchIds(storage(),saved);
+ notifySaved();
+ return [...saved];
+}
 // Clear the browser-local saved list from any view (the dashboard saved page)
 // and keep this module's copy in sync with storage.
-export function clearSavedResearch(){
+export function clearSavedResearch({clearSyncMeta=false,accountId=getCurrentAccountId()}={}){
+ if(accountId!==getCurrentAccountId()){
+  const local=rawStorage();
+  if(accountId&&clearSyncMeta){
+   const prefix=key=>key+':account:'+encodeURIComponent(accountId);
+   const cleared=saveResearchIds({setItem:(key,value)=>local.setItem(prefix(key),value)},[]);
+   clearSavedSyncMeta(local,accountId);return {cleared,saved:[]};
+  }
+  return {cleared:false,saved:[]};
+ }
  syncSavedScope();
- saved=[];storageFailed=!saveResearchIds(storage(),saved);notifySaved();
+ saved=[];storageFailed=!saveResearchIds(storage(),saved);
+ const uid=getCurrentAccountId();
+ if(uid){
+  if(clearSyncMeta)clearSavedSyncMeta(rawStorage(),uid);
+  else markSavedDirty(rawStorage(),uid);
+ }
+ notifySaved();
  return {cleared:!storageFailed,saved:getSavedResearchIds()};
 }
-const notifySaved=()=>document.dispatchEvent(new Event('bursyar:research-saved'));
+export async function syncResearchSaved({accountId=getCurrentAccountId(),request}={}){
+ syncSavedScope();
+ const epoch=savedScopeEpoch;
+ const allowedIds=researchScholarships.map(row=>row.id);
+ return syncSavedScholarships({
+  storage:rawStorage(),
+  accountId,
+  request,
+  allowedIds,
+  isCurrent:()=>getCurrentAccountId()===accountId&&epoch===savedScopeEpoch,
+  readLocal:()=>getSavedResearchIds(),
+  writeLocal:ids=>{if(getCurrentAccountId()!==accountId||epoch!==savedScopeEpoch)return false;setSavedResearchIds(ids);return !storageFailed;}
+ });
+}
+const notifySaved=()=>{if(typeof document!=='undefined')document.dispatchEvent(new Event('bursyar:research-saved'));};
 // Another view (the dashboard saved page) can clear the list while this library
 // is already mounted. Repaint only when its module copy actually changed, so a
 // save click does not lose focus to a redundant re-render.
@@ -141,7 +183,9 @@ export function mountResearchExplorer(root,language='en') {
   root.querySelectorAll('[data-research-save]').forEach(button=>button.addEventListener('click',()=>{
    syncSavedScope();
    const id=button.dataset.researchSave;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
-   storageFailed=!saveResearchIds(storage(),saved);render();notifySaved();
+   storageFailed=!saveResearchIds(storage(),saved);
+   const uid=getCurrentAccountId();if(uid)markSavedDirty(rawStorage(),uid);
+   render();notifySaved();
    (root.querySelector(`[data-research-save="${id}"]`)??root.querySelector('#research-saved-only')).focus();
   }));
   root.querySelectorAll('[data-research-prepare], [data-verified-prepare]').forEach(button=>button.addEventListener('click',()=>{
@@ -149,7 +193,12 @@ export function mountResearchExplorer(root,language='en') {
    const url=researchSourceUrl(row?.sourceUrl);
    if(url)document.dispatchEvent(new CustomEvent('bursyar:review-public-source',{detail:url}));
   }));
-  root.querySelector('#research-clear').addEventListener('click',()=>{saved=[];storageFailed=!saveResearchIds(storage(),saved);render('research-saved-only');notifySaved();});
+  root.querySelector('#research-clear').addEventListener('click',()=>{
+   syncSavedScope();
+   saved=[];storageFailed=!saveResearchIds(storage(),saved);
+   const uid=getCurrentAccountId();if(uid)markSavedDirty(rawStorage(),uid);
+   render('research-saved-only');notifySaved();
+  });
   root.querySelector('#research-export').addEventListener('click',()=>{
    const blob=new Blob([JSON.stringify(exportResearchSaved(saved),null,2)],{type:'application/json'});
    const url=URL.createObjectURL(blob);

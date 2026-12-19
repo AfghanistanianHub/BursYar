@@ -70,8 +70,9 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
   const planRoute=/^\/api\/plans(?:\/([a-zA-Z0-9_-]{1,80}))?$/.exec(route??'');
   // Authenticated self-test for the mandatory external-provider privacy gate.
   // It never accepts source text and never calls a model or reserves quota.
+  const savedRoute=route==='/api/saved-scholarships';
   const privacyScannerRoute=route==='/api/privacy/scanner';
-  if(!(req.method==='POST'&&req.url==='/api/analyze')&&!documentRoute&&!sourceRoute&&!localRoute&&!family&&!verificationRoute&&!verificationProviderRoute&&!accountRoute&&!planRoute&&!aiConsentRoute&&!privacyScannerRoute)return send(res,404,{error:'Not found'});
+  if(!(req.method==='POST'&&req.url==='/api/analyze')&&!documentRoute&&!sourceRoute&&!localRoute&&!family&&!verificationRoute&&!verificationProviderRoute&&!accountRoute&&!planRoute&&!aiConsentRoute&&!privacyScannerRoute&&!savedRoute)return send(res,404,{error:'Not found'});
   if(req.headers.origin && req.headers.origin!==origin)return send(res,403,{error:'Origin denied'});
   if(accountRoute){
    // Capability probe. It reports enrolment so the client can explain the
@@ -79,14 +80,14 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
    if(req.method!=='GET')return send(res,405,{error:'Method unavailable'});
    try{
     const identity=await identify(req.headers.authorization,verify,projectId);
-    return send(res,200,{authenticated:true,enrolled:identity.enrolled,enrollment:identity.emailUnverified?'email_unverified':'closed_pilot',capabilities:{documents:identity.enrolled,profile:identity.enrolled,plans:identity.enrolled&&Boolean(documents),qualification:identity.enrolled&&Boolean(documents),verifications:identity.enrolled&&Boolean(verifications),analysis:identity.enrolled}});
+    return send(res,200,{authenticated:true,enrolled:identity.enrolled,enrollment:identity.emailUnverified?'email_unverified':'closed_pilot',capabilities:{documents:identity.enrolled,profile:identity.enrolled,plans:identity.enrolled&&Boolean(documents),savedScholarships:identity.enrolled&&Boolean(documents),qualification:identity.enrolled&&Boolean(documents),verifications:identity.enrolled&&Boolean(verifications),analysis:identity.enrolled}});
    }catch{return send(res,401,{error:'Sign in required',code:'unauthorized'});}
   }
   // Signed-out visitors may learn only whether AI consent is offered (and for which provider), so the
   // page can ask them to sign in; regions and stored consent need an account.
   if(aiConsentRoute&&req.method==='GET'&&!req.headers.authorization)return send(res,200,{available:Boolean(aiConsentPolicy&&documents),...(aiConsentPolicy&&documents?{provider:aiConsentPolicy.provider}:{}),signedIn:false});
   // No CORS headers; proxy same-origin /api to this service. No cookie authentication.
-  const routeClass=localRoute?'local':documentRoute||aiConsentRoute?'documents':planRoute?'plans':verificationRoute||verificationProviderRoute?'verifications':sourceRoute?'sources':privacyScannerRoute?'privacy':'analysis';
+  const routeClass=localRoute?'local':documentRoute||aiConsentRoute?'documents':(planRoute||savedRoute)?'plans':verificationRoute||verificationProviderRoute?'verifications':sourceRoute?'sources':privacyScannerRoute?'privacy':'analysis';
   if(!(await acquire(routeClass)))return send(res,429,{error:'Busy; retry later'},{'retry-after':'2'});
   const pending=new AbortController();
   const disconnected=()=>{if(!res.writableEnded)pending.abort();};
@@ -102,14 +103,29 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
    }
    let storageOwner=uid;
    if(family){
-    if(route==='/api/profile/personal')return send(res,403,{error:'Family request unavailable'});
+    if(route==='/api/profile/personal'||savedRoute)return send(res,403,{error:'Family request unavailable'});
     // Family routes have no generative endpoint, even for an adult guardian.
     if(!documentRoute&&!localRoute)return send(res,403,{error:'Family request unavailable'});
     try{storageOwner=(await resolveFamilyScope({uid,subjectId:family[1],loadGrant:loadFamilyGrant})).storageOwner;}catch{return send(res,403,{error:'Family request unavailable'});}
     // A majority handoff durably revokes the old guardian-scoped data route.
     if(await documents?.isTransferred(storageOwner))return send(res,403,{error:'Family request unavailable'});
    }
-   if(family&&(planRoute||aiConsentRoute))return send(res,403,{error:'Family request unavailable'});
+   if(family&&(planRoute||savedRoute||aiConsentRoute))return send(res,403,{error:'Family request unavailable'});
+   if(savedRoute){
+    if(!documents)return send(res,503,{error:'Saved scholarship storage unavailable'});
+    try{
+     if(req.method==='GET')return send(res,200,await documents.savedScholarships(storageOwner));
+     if(req.method==='PUT'){
+      const result=await documents.updateSavedScholarships(storageOwner,await readInput(req,x=>x));
+      return send(res,result.ok?200:409,result);
+     }
+     return send(res,405,{error:'Method unavailable'});
+    }catch(error){
+     const status=error instanceof DocumentError?error.status:[400,413,415].includes(error.status)?error.status:503;
+     try{diagnose({event:'saved_route_failed',requestId:randomUUID(),route,status,code:error?.code??error?.name??'unknown'});}catch{/* logging must not change the response */}
+     return send(res,status,{error:'Saved scholarship storage unavailable'});
+    }
+   }
    if(aiConsentRoute){
     try{
      if(req.method==='GET')return send(res,200,describeAiConsent(aiConsentPolicy,aiConsentPolicy&&documents?await documents.aiConsent(uid):null));

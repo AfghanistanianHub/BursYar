@@ -7,7 +7,7 @@ import {documentLibrarySnapshot, mountDocuments, openPendingDocument} from './do
 import {buildReadiness, recommendLeads} from './dashboard-progress.js';
 import {loadProfile, profileSnapshot, subscribeProfile} from './profile-cache.js';
 import {researchScholarships, researchSourceUrl} from './research-catalog.js';
-import {getSavedResearchIds,clearSavedResearch} from './research-explorer.js';
+import {getSavedResearchIds,clearSavedResearch,syncResearchSaved} from './research-explorer.js';
 import {mountVerifications} from './verifications.js';
 import {getInferenceToken} from './auth.js';
 import {documentRequest} from './document-request.js';
@@ -47,6 +47,8 @@ import {dashboardRoutes as routes, isDashboardRoute, journeyReviewRoute} from '.
 export {isDashboardRoute};
 const lastPlanSync = new Map();
 const autoPlanSync = new Set();
+const lastSavedSync = new Map();
+const autoSavedSync = new Set();
 // Links written for the public tools page, resolved to the dashboard view that
 // holds the same tool. `mount` is the lazy module that fills it.
 const toolLinks = {
@@ -833,15 +835,59 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   section.replaceChildren(head, note, toolbar, status, body, device);
   if (kept) restorePlanState(section, kept);
  }
+ function runSavedSync({announce = false} = {}) {
+  return (async () => {
+   const account = await awaitAccount();
+   if (!account) return;
+   const token = await getInferenceToken();
+   if(accountId()!==account)return;
+   const result = await syncResearchSaved({
+    accountId: account,
+    request: (path, init) => documentRequest(path, {token, ...init})
+   });
+   if(accountId()!==account)return;
+   lastSavedSync.set(account, result);
+   if (announce) {
+    savedNotice = result.status === 'synced' ? t.savedSyncDone
+     : result.status === 'offline' ? t.savedSyncOffline
+     : result.status === 'unsupported' ? t.savedSyncUnsupported
+     : t.savedSyncFailed;
+   }
+   if (view === 'saved' && root.isConnected) renderSaved();
+  })().catch(() => {
+   if (announce) {
+    savedNotice = t.savedSyncFailed;
+    if (view === 'saved' && root.isConnected) renderSaved();
+   }
+  });
+ }
  function renderSaved() {
   const saved = new Set(getSavedResearchIds());
   const rows = researchScholarships.filter(row => saved.has(row.id));
+  const account = accountId();
+  const syncState = account ? lastSavedSync.get(account) : null;
+  const listIsSynced=syncState?.status==='synced'&&JSON.stringify([...saved])===JSON.stringify(syncState.ids);
   const note = document.createElement('p');
-  note.textContent = t.savedNote;
+  note.textContent = listIsSynced ? t.savedSyncSynced
+   : syncState?.status === 'offline' ? t.savedSyncOffline
+   : syncState?.status === 'unsupported' ? t.savedSyncUnsupported
+   : account ? t.savedSyncLocal : t.savedNote;
   const browse = document.createElement('a');
   browse.className = 'dashboard-action';
   browse.href = '#research-explorer-mount';
   browse.textContent = t.browse;
+  const syncButton = document.createElement('button');
+  syncButton.type = 'button';
+  syncButton.className = 'dashboard-action';
+  syncButton.dataset.savedSync = '';
+  syncButton.textContent = t.planSyncNow;
+  syncButton.hidden = !account;
+  syncButton.addEventListener('click', () => {
+   syncButton.disabled = true;
+   savedNotice = t.planSyncing;
+   status.textContent = savedNotice;
+   void runSavedSync({announce: true}).finally(() => { syncButton.disabled = false; });
+  });
   const status = document.createElement('p');
   status.setAttribute('role','status');
   status.textContent = savedNotice;
@@ -857,6 +903,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    savedNotice = clearSavedResearch().cleared ? t.clearedSaved : t.privacyError;
    renderSaved();
    panel.querySelector(savedNotice===t.clearedSaved ? '.dashboard-saved-empty a' : '[data-saved-clear]')?.focus();
+   if (account) void runSavedSync();
   });
   const list = document.createElement(rows.length ? 'ul' : 'h2');
   if (!rows.length) list.textContent = t.noSaved;
@@ -886,13 +933,17 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   }
   const actions = document.createElement('div');
   actions.className = 'dashboard-saved-actions';
-  actions.append(browse,clear);
+  actions.append(browse,syncButton,clear);
   if (!rows.length) {
    const empty = document.createElement('section');
    empty.className = 'dashboard-saved-empty';
    empty.append(list,note,actions);
    panel.replaceChildren(empty,status);
   } else panel.replaceChildren(list,note,actions,status);
+  if (account && !autoSavedSync.has(account)) {
+   autoSavedSync.add(account);
+   void runSavedSync();
+  }
  }
  function refreshPersonalDetails() {
   const current = panel.querySelector('[data-personal-details]');
@@ -953,13 +1004,19 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    exportButton.disabled = deleteButton.disabled = true; status.textContent = t.privacyBusy;
    try {
     // The erase applies to the account signed in when the student confirmed.
-    // Its device plans are the ones cleared, even if the account changes while
-    // the request is in flight.
+    // Its device plans and synced saved scholarships are the ones cleared,
+    // even if the account changes while the request is in flight.
     const erased = await awaitAccount();
     const token = await getInferenceToken();
+    if(!erased||accountId()!==erased)throw Error('Account changed');
     await documentRequest('/api/erase', {token, method: 'DELETE'});
-    // "Delete all my data" must include the device-only plans for this account.
-    if (erased) clearPlans(storage(), erased);
+    // "Delete all my data" must include device-only plans and synced saved list.
+    if (erased) {
+     clearPlans(storage(), erased);
+     clearSavedResearch({clearSyncMeta: true,accountId:erased});
+     lastSavedSync.delete(erased);
+     autoSavedSync.delete(erased);
+    }
     status.textContent = t.deleted;
     refreshPersonalDetails();
     // Documents and verifications now belong to an empty account: remount them

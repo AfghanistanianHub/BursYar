@@ -18,9 +18,9 @@ export async function documentRequest(path,{token,method='GET',body,fetchImpl=fe
  try{
   const response=await fetchImpl(path,{method,credentials:apiCredentials(),headers:{authorization:`Bearer ${token}`,'content-type':'application/json'},...(body!==undefined?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(timeoutMs)});
   if(!response.ok){
-   let code=({401:'signInRequired',403:'signInRequired',409:'conflictError',429:'limitError',503:'unavailableError'})[response.status]??'error';
-   // A signed-in identity the closed pilot has not enrolled is not a sign-in
-   // failure: the panel must offer a request path instead of another sign-in.
+   let code=({401:'signInRequired',403:'signInRequired',404:'notFoundError',409:'conflictError',429:'limitError',503:'unavailableError'})[response.status]??'error';
+   // A signed-in identity the closed pilot has not enrolled or verified is not
+   // a sign-in failure: surface the exact reason so panels show the right step.
    if(response.status===403&&typeof response.json==='function'){
     const payload=await response.json().catch(()=>null);
     // An unverified email address is not enrolled yet either; the account
@@ -31,7 +31,7 @@ export async function documentRequest(path,{token,method='GET',body,fetchImpl=fe
   }
   return await response.json();
  }catch(error){
-  if(error.code&&['signInRequired','accountNotEnrolled','conflictError','limitError','unavailableError','error'].includes(error.code))throw error;
+  if(error.code&&['signInRequired','accountNotEnrolled','emailNotVerified','notFoundError','conflictError','limitError','unavailableError','error'].includes(error.code))throw error;
   throw failure(write?'mutationUncertain':['TimeoutError','AbortError'].includes(error.name)?'requestTimedOut':'requestNetworkError');
  }
 }
