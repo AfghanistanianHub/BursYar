@@ -251,10 +251,11 @@ test('a language remount keeps the hypothetical scenario the reader compared',()
 
 test('disputed or contradictory profile evidence is not accepted for eligibility',()=>{
  const engine=readFileSync(new URL('../engine/eligibility.js',import.meta.url),'utf8');
- assert.match(engine,/\['pending','rejected','conflicting','disputed'\]\.includes\(f\.reviewStatus\)/);
- assert.match(engine,/\['rejected','conflicting','disputed'\]\.includes\(f\.verificationStatus\)/);
- assert.match(engine,/f\.contradicted===true\|\|f\.conflicting===true/);
- assert.match(engine,/Array\.isArray\(f\.conflicts\)&&f\.conflicts\.length>0/);
+ assert.match(engine,/own\(f,'reviewStatus'\) && !\['confirmed_by_user'.*\]\.includes\(f\.reviewStatus\)/);
+ assert.match(engine,/own\(f,'verificationStatus'\) && !\['verified','not_verified'\]\.includes\(f\.verificationStatus\)/);
+ assert.match(engine,/own\(f,'readability'\) && !\['clear','readable','legible'\]\.includes\(f\.readability\)/);
+ assert.match(engine,/f\.contradicted \|\| f\.conflicting \|\| f\.disputed \|\| f\.unresolved/);
+ assert.match(engine,/own\(f,'conflicts'\) && \(!Array\.isArray\(f\.conflicts\) \|\| f\.conflicts\.length\)/);
 });
 
 

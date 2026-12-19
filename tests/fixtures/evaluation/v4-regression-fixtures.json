@@ -1062,7 +1062,7 @@
       },
       "policyFlagsRequiredForTarget": {},
       "expected": {
-        "baselineEngineStatus": "met",
+        "baselineEngineStatus": "not_met",
         "v4DefaultStatus": "not_met",
         "v4PolicyEnabledStatus": "not_met",
         "v4ReasonCode": "test_score_expired",
@@ -1263,7 +1263,7 @@
       },
       "policyFlagsRequiredForTarget": {},
       "expected": {
-        "baselineEngineStatus": "met",
+        "baselineEngineStatus": "unknown",
         "v4DefaultStatus": "unknown",
         "v4PolicyEnabledStatus": "unknown",
         "v4ReasonCode": "unverified_exemption_claim",

@@ -13,7 +13,7 @@ export const program={id:'reviewed-test',coverageComplete:true,sourceUrl:'https:
  {id:'language',type:'any_of',sourceExcerpt:excerpts[5],alternatives:[{type:'ielts_academic',test:'IELTS Academic',overallMin:7,eachBandMin:6.5},{type:'documented_exemption',field:'languageExemption',expected:true}]}
 ]};
 const f=value=>({value,origin:'user_declared',reviewStatus:'confirmed_by_user'});
-const profile={degree:f('bachelor'),academicScore:f({score:85,scale:100}),documents:f(['transcripts']),applicationSubmitted:f('2026-12-01T00:00:00Z'),fullTimeEnrollment:f(true),languageExemption:f(true)};
+const profile={degree:f('bachelor'),academicScore:f({score:85,scale:100}),documents:f(['transcripts']),applicationSubmitted:f('2026-12-01T00:00:00Z'),fullTimeEnrollment:f(true),languageExemption:{value:true,origin:'issuer_verified',verificationStatus:'verified',reviewStatus:'confirmed_by_user'}};
 test('reviewed deterministic criteria cover academic, degree, documents, deadlines, funding and explicit alternatives',()=>{
  const catalog=createScholarshipCatalog([program],{now:()=>Date.parse('2026-10-30')});
  const result=evaluateReviewedScholarship(catalog.get(program.id),profile);

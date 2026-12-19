@@ -136,32 +136,35 @@ test('every V4 fixture matches its recorded baseline engine status without alter
  }
 });
 
-test('baseline defect reproductions (DEF-V4-01, DEF-V4-02, DEF-V4-03, LIM-V4-01) are reproducibly demonstrated for Freebuff', () => {
- // DEF-V4-01: usableProfileFact currently accepts verificationStatus: 'unreviewed' and 'missing'
- // when reviewStatus is absent. Freebuff Phase A should change these to return null.
- const unreviewedFact = usableProfileFact(
-  {degree: {value: 'bachelor', origin: 'document_extracted', verificationStatus: 'unreviewed'}},
-  'degree'
- );
- assert.notEqual(unreviewedFact, null, 'DEF-V4-01 baseline: unreviewed fact is currently accepted');
+test('Phase A safety regressions (DEF-V4-01..03, LIM-V4-01) stay closed after production fixes', () => {
+ // DEF-V4-01: explicit unreviewed, missing, illegible or disputed facts fail closed.
+ for (const bad of [
+  {verificationStatus: 'unreviewed'}, {verificationStatus: 'missing'}, {verificationStatus: 'rejected'},
+  {reviewStatus: 'pending'}, {reviewStatus: 'disputed'}, {readability: 'illegible'}, {readability: 'partial'},
+  {contradicted: true}, {conflicts: ['second claim']}
+ ]) {
+  assert.equal(usableProfileFact({degree: {value: 'bachelor', origin: 'document_extracted', ...bad}}, 'degree'), null,
+   `DEF-V4-01: ${JSON.stringify(bad)} must be rejected`);
+ }
+ assert.ok(usableProfileFact({degree: {value: 'bachelor', origin: 'document_extracted', verificationStatus: 'verified', readability: 'clear'}}, 'degree'));
 
- const missingFact = usableProfileFact(
-  {degree: {value: 'bachelor', origin: 'document_extracted', verificationStatus: 'missing'}},
-  'degree'
- );
- assert.notEqual(missingFact, null, 'DEF-V4-01 baseline: missing-status fact is currently accepted');
-
- // DEF-V4-02: documented_exemption currently returns met on unverified user_declared self-report (V4-REG-019).
+ // DEF-V4-02: an unverified user_declared exemption never satisfies documented_exemption.
  const reg019 = v4ById.get('V4-REG-019');
  const exemptionResult = evaluateReviewedScholarship(syntheticProgram(reg019), reg019.profileFacts);
- assert.equal(exemptionResult.summary, 'met', 'DEF-V4-02 baseline: user_declared satisfies documented_exemption');
+ assert.equal(exemptionResult.summary, 'unknown', 'DEF-V4-02: self-reported exemption stays unknown');
+ const reg020 = v4ById.get('V4-REG-020');
+ assert.equal(evaluateReviewedScholarship(syntheticProgram(reg020), reg020.profileFacts).summary, 'met', 'verified exemption remains met');
 
- // DEF-V4-03: ielts_academic ignores testDate/testExpiry and returns met on an expired 2024-11-01 test (V4-REG-016).
+ // DEF-V4-03: an expired test date fails closed to not_met; a missing date is unknown.
  const reg016 = v4ById.get('V4-REG-016');
- const expiredIeltsResult = evaluateReviewedScholarship(syntheticProgram(reg016), reg016.profileFacts);
- assert.equal(expiredIeltsResult.summary, 'met', 'DEF-V4-03 baseline: expired IELTS 7.5 returns false met');
+ const expiredIelts = evaluateReviewedScholarship(syntheticProgram(reg016), reg016.profileFacts);
+ assert.equal(expiredIelts.summary, 'not_met', 'DEF-V4-03: expired IELTS is not met');
+ assert.equal(expiredIelts.results[0].reason, 'test_score_expired');
+ const undated = structuredClone(reg016.profileFacts);
+ delete undated.languageTest.value.testDate;
+ assert.equal(evaluateReviewedScholarship(syntheticProgram(reg016), undated).summary, 'unknown', 'missing test date is unknown');
 
- // LIM-V4-01: toefl_ibt uniform eachSectionMin: 22 rejects a valid Writing-only >= 22 applicant (S: 21, W: 23, Total: 91).
+ // LIM-V4-01: reviewed per-section threshold accepts Writing >= 22 with Speaking 21.
  const toeflProgram = {
   id: 'lim-v4-01',
   sourceUrl: 'https://evaluation.invalid/lim-v4-01',
@@ -174,7 +177,7 @@ test('baseline defect reproductions (DEF-V4-01, DEF-V4-02, DEF-V4-03, LIM-V4-01)
    type: 'toefl_ibt',
    test: 'TOEFL iBT',
    overallMin: 90,
-   eachSectionMin: 22,
+   sectionMins: {writing: 22},
    sourceExcerpt: 'TOEFL iBT >= 90 overall with Writing >= 22.'
   }]
  };
@@ -185,7 +188,10 @@ test('baseline defect reproductions (DEF-V4-01, DEF-V4-02, DEF-V4-03, LIM-V4-01)
    verificationStatus: 'verified'
   }
  });
- assert.equal(toeflResult.summary, 'not_met', 'LIM-V4-01 baseline: uniform eachSectionMin rejects valid S=21/W=23 applicant');
+ assert.equal(toeflResult.summary, 'met', 'LIM-V4-01: per-section threshold accepts the applicant');
+ const invalidSection = structuredClone(toeflProgram);
+ invalidSection.rules[0].sectionMins = {writing: 31};
+ assert.equal(evaluateReviewedScholarship(invalidSection, {languageTest: {value: {test: 'TOEFL iBT', overall: 91, sections: {reading: 24, listening: 23, speaking: 21, writing: 23}}, origin: 'issuer_verified', verificationStatus: 'verified'}}).summary, 'unknown', 'invalid threshold fails closed');
 });
 
 test('DEF-V4-04 proof: src/plan-record.js already preserves 2/2 unrelated tasks across all 3 reassessment pairs', () => {

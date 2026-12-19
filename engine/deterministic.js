@@ -25,12 +25,12 @@ export function createScholarshipCatalog(programs,{now=Date.now}={}){
  }});
 }
 const bool=(v,pass)=>typeof v==='boolean'?(v===pass?'met':'not_met'):'unknown';
-function evaluate(r,profile,depth=0){
+function evaluate(r,profile,depth=0,options){
  if(r.ambiguous===true||r.conflicting===true||depth>2)return 'unknown';
- if(['minimum_degree','ielts_academic','boolean_exclusion','minimum_gpa','toefl_ibt'].includes(r.type))return assessRequirement({...r,ambiguous:false},profile).status;
+ if(['minimum_degree','ielts_academic','boolean_exclusion','minimum_gpa','toefl_ibt','work_experience'].includes(r.type))return assessRequirement({...r,ambiguous:false},profile,options).status;
  if(r.type==='any_of'){
   if(!Array.isArray(r.alternatives)||!r.alternatives.length||r.alternatives.length>10)return 'unknown';
-  const statuses=r.alternatives.map(a=>evaluate({...a,id:r.id,sourceUrl:r.sourceUrl,sourceExcerpt:r.sourceExcerpt},profile,depth+1));
+  const statuses=r.alternatives.map(a=>evaluate({...a,id:r.id,sourceUrl:r.sourceUrl,sourceExcerpt:r.sourceExcerpt},profile,depth+1,options));
   return statuses.includes('met')?'met':statuses.every(s=>s==='not_met')?'not_met':'unknown';
  }
  if(r.type==='academic_minimum'){
@@ -58,13 +58,30 @@ function evaluate(r,profile,depth=0){
   return submittedAt<=deadlineAt?'met':'not_met';
  }
  if(r.type==='funding_condition'&&r.field==='fullTimeEnrollment'&&typeof r.expected==='boolean')return bool(usableProfileFact(profile,r.field)?.value,r.expected);
- if(r.type==='documented_exemption'&&r.field==='languageExemption'&&r.expected===true)return bool(usableProfileFact(profile,r.field)?.value,true);
+ if(r.type==='documented_exemption'&&r.field==='languageExemption'&&r.expected===true){
+  // An exemption needs a documented, verified source; never a self-report.
+  const f=usableProfileFact(profile,r.field);
+  if(!f||f.value!==true||f.origin==='user_declared')return 'unknown';
+  if(f.origin==='issuer_verified'&&f.verificationStatus!=='verified')return 'unknown';
+  if(f.origin==='document_extracted'&&f.verificationStatus!=='verified')return 'unknown';
+  return 'met';
+ }
  return 'unknown';
 }
+const safeExcerpts=list=>Array.isArray(list)?list.slice(0,4).filter(x=>x&&typeof x==='object').map(x=>({label:typeof x.label==='string'?x.label.slice(0,120):null,publishedDate:typeof x.publishedDate==='string'?x.publishedDate.slice(0,10):null,excerpt:typeof x.excerpt==='string'?x.excerpt.slice(0,800):null})):[];
+const obligationOf=r=>{
+ if(!r||typeof r!=='object')return null;
+ if(r.type==='documented_exemption'&&r.postExemptionObligation?.code)return r.postExemptionObligation;
+ for(const a of Array.isArray(r.alternatives)?r.alternatives:[]){const found=obligationOf(a);if(found)return found;}
+ return null;
+};
 export function evaluateReviewedScholarship(program,profile,options){
- const results=program.rules.map(r=>{const rule={...r,sourceUrl:program.sourceUrl};const ambiguous=r.ambiguous||r.conflicting;const detailed=!ambiguous&&['minimum_degree','ielts_academic','boolean_exclusion','minimum_gpa','toefl_ibt'].includes(r.type)?assessRequirement({...rule,ambiguous:false},profile):null;// `type` is the reviewed rule's own kind. It lets guidance name the evidence a
- // gap needs instead of guessing from a generic reason string.
- return {requirementId:r.id,type:r.type,document:r.document??null,status:detailed?.status??evaluate(rule,profile),source:{url:program.sourceUrl,excerpt:r.sourceExcerpt,digest:program.sourceDigest},reason:ambiguous?'conflicting_or_ambiguous':detailed?.reason??'reviewed_rule_comparison',issuerAuthenticated:false};});
+ const results=program.rules.map(r=>{const rule={...r,sourceUrl:program.sourceUrl};const ambiguous=r.ambiguous||r.conflicting;const detailed=!ambiguous&&['minimum_degree','ielts_academic','boolean_exclusion','minimum_gpa','toefl_ibt','work_experience'].includes(r.type)?assessRequirement({...rule,ambiguous:false},profile,options):null;// `type` is the reviewed rule's own kind. It lets guidance name the evidence a
+ // gap needs instead of guessing by a generic reason string.
+ const status=detailed?.status??evaluate(rule,profile,0,options);
+ const obligation=status==='met'?obligationOf(r):null;
+ const conflicts=ambiguous&&Array.isArray(r.conflictingSources)?safeExcerpts(r.conflictingSources):null;
+ return {requirementId:r.id,type:r.type,document:r.document??null,status,source:{url:program.sourceUrl,excerpt:r.sourceExcerpt,digest:program.sourceDigest},reason:ambiguous?'conflicting_or_ambiguous':detailed?.reason??'reviewed_rule_comparison',issuerAuthenticated:false,...(obligation?{conditionality:'conditional_followup_required',followUpConditions:[typeof obligation==='object'?obligation.code:String(obligation)]}:{}),...(conflicts?{conflicts}:{})};});
  const summary=results.some(r=>r.status==='not_met')?'not_met':results.length&&results.every(r=>r.status==='met')?'met':'unknown';
  const languagePolicyId=program.languagePolicyId??(program.id==='ubc-international-scholars-2027'?'ubc-undergraduate':null);
  const language=languagePolicyId?evaluateLanguagePolicy(languagePolicyId,profile,options):null;
