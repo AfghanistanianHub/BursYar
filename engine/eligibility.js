@@ -166,7 +166,6 @@ function thresholds(rule, toefl) {
   if (own(rule,toefl?'eachBandMin':'eachSectionMin') || own(rule,toefl?'bandMins':'sectionMins')) return null;
   if (own(rule,uniform) && !valid(rule[uniform])) return null;
   if (!own(rule,map) && !own(rule,uniform)) return null;
-  if (own(rule,map) && own(rule,uniform)) return null;
   const parts=rule[map];
   if (own(rule,map) && (!parts || typeof parts!=='object' || Array.isArray(parts) || !Object.keys(parts).length ||
       Object.entries(parts).some(([key,value])=>!components.includes(key)||!valid(value)))) return null;

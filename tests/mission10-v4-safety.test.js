@@ -113,7 +113,10 @@ test('malformed validity windows and mixed threshold shapes fail closed', () => 
   ]) {
     assert.equal(assessRequirement(rule({validityWindow: bad}), {languageTest: verified(ielts('2026-01-01'))}).status, 'unknown');
   }
-  assert.equal(assessRequirement(rule({eachBandMin: 6, bandMins: {writing: 7}}), {languageTest: verified(ielts('2026-01-01'))}).status, 'unknown');
+  // Reviewed uniform + per-section maps combine via Math.max (LIM-V4-01); invalid maps fail closed.
+  const writingSix = verified({...ielts('2026-01-01'), bands: {listening: 7, reading: 7, writing: 6, speaking: 7}});
+  assert.equal(assessRequirement(rule({eachBandMin: 6, bandMins: {writing: 7}}), {languageTest: writingSix}).status, 'not_met');
+  assert.equal(assessRequirement(rule({eachBandMin: 6, bandMins: {writing: 11}}), {languageTest: verified(ielts('2026-01-01'))}).reason, 'unsupported_test_rule');
   const mapOnly = rule({bandMins: {writing: 6}});
   delete mapOnly.eachBandMin;
   assert.equal(assessRequirement(mapOnly, {languageTest: verified(ielts('2026-01-01'))}).status, 'met');
