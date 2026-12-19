@@ -31,7 +31,7 @@ function programFor(rule){
 }
 for(const [rule,field,value,expected] of rules){
   const program=programFor(rule);
-  const fact={origin:'document_extracted',value};
+  const fact={origin:'document_extracted',value,...(rule.type==='documented_exemption'?{verificationStatus:'verified'}:{})};
   test(rule.id+' uses resolved evidence and preserves policy provenance',()=>{
     const outcome=evaluateReviewedScholarship(program,{[field]:fact});
     assert.equal(outcome.summary,expected);

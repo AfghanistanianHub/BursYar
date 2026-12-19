@@ -2,6 +2,8 @@ import {isLanguageCertificate,isLanguageWaiver,isGraduateOffer,isLanguageOfInstr
 
 export const PROFILE_FIELDS=['degree','languageTest','academicHistory','languages','targetDegree','deferredOffer','continuingSameDegree','courseStart','testExpiry','academicScore','gpa','documents','applicationSubmitted','fullTimeEnrollment','languageExemption','educationCountry','credentialType','completion','started','ended','transcriptAvailable','graduationCertificateAvailable','qualificationInstitution','qualificationProgramme','languageCertificate','languageWaiver','graduateOffer','languageOfInstruction','certifiedTranslationAvailable','recordsUnavailable','transferCreditRequested'];
 const date=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
+const logicalKeys=(o,base)=>{const keys=Object.keys(o).sort().join(',');return keys===base||(keys===[...base.split(','),'testDate'].sort().join(',')&&date(o.testDate));};
+const optionalDate=o=>!Object.prototype.hasOwnProperty.call(o,'testDate')||date(o.testDate);
 export function validProfileValue(key,value){
  if(key==='languageCertificate')return isLanguageCertificate(value);
  if(key==='languageWaiver')return isLanguageWaiver(value);
@@ -23,8 +25,8 @@ export function validProfileValue(key,value){
  if(['deferredOffer','continuingSameDegree'].includes(key))return typeof value==='boolean';
  if(['courseStart','testExpiry'].includes(key))return date(value);
  if(['academicHistory','languages'].includes(key))return typeof value==='string'&&value.trim().length>0&&value.length<=(key==='languages'?300:1000);
- if(key==='languageTest'&&value?.test==='TOEFL iBT')return !!value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).sort().join(',')==='overall,sections,test'&&Number.isInteger(value.overall)&&value.overall>=0&&value.overall<=120&&value.sections&&typeof value.sections==='object'&&!Array.isArray(value.sections)&&Object.keys(value.sections).sort().join(',')==='listening,reading,speaking,writing'&&Object.values(value.sections).every(n=>Number.isInteger(n)&&n>=0&&n<=30);
- if(key==='languageTest')return !!value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).sort().join(',')==='bands,overall,test'&&!!value.bands&&typeof value.bands==='object'&&!Array.isArray(value.bands)&&Object.keys(value.bands).sort().join(',')==='listening,reading,speaking,writing'&&value.test==='IELTS Academic'&&['overall','listening','reading','writing','speaking'].every(k=>{const n=k==='overall'?value.overall:value.bands?.[k];return typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=9&&Number.isInteger(n*2);});
+ if(key==='languageTest'&&value?.test==='TOEFL iBT')return !!value&&typeof value==='object'&&!Array.isArray(value)&&logicalKeys(value,'overall,sections,test')&&Number.isInteger(value.overall)&&value.overall>=0&&value.overall<=120&&value.sections&&typeof value.sections==='object'&&!Array.isArray(value.sections)&&Object.keys(value.sections).sort().join(',')==='listening,reading,speaking,writing'&&Object.values(value.sections).every(n=>Number.isInteger(n)&&n>=0&&n<=30)&&optionalDate(value);
+ if(key==='languageTest')return !!value&&typeof value==='object'&&!Array.isArray(value)&&logicalKeys(value,'bands,overall,test')&&!!value.bands&&typeof value.bands==='object'&&!Array.isArray(value.bands)&&Object.keys(value.bands).sort().join(',')==='listening,reading,speaking,writing'&&value.test==='IELTS Academic'&&['overall','listening','reading','writing','speaking'].every(k=>{const n=k==='overall'?value.overall:value.bands?.[k];return typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=9&&Number.isInteger(n*2);})&&optionalDate(value);
  return false;
 }
 export function manualProfileUpdates(values){
