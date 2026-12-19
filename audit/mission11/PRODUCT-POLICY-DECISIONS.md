@@ -1,5 +1,7 @@
 # Mission 11: Product Policy Decision Register (RULE-01..RULE-13)
 
+> **Superseded on 2026-12-19** by `FINAL-INDEPENDENT-AUDIT.md`, `OWNER-POLICY-APPROVAL.md` and `RELEASE-BLOCKERS.md`. Kept for the record. The rule titles in `PRODUCT-POLICY-DECISIONS.md` do not match the repository register.
+
 **Every recommendation below is the auditor's. None is owner approval.** A rule counts as approved only when the owner records the decision, with a name and date, in `docs/mission07/POLICY-DECISIONS.md` (or its successor).
 
 Source of rule definitions: `docs/mission07/POLICY-DECISIONS.md` and `docs/ELIGIBILITY-INTELLIGENCE-V4.md`.

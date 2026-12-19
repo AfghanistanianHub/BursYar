@@ -1,0 +1,40 @@
+✔ FIN-01 RULE-05 / INT-09-TZ residual: an evaluation-date anchor with no reviewed timezone must not decide a boundary day from the UTC calendar (1.377159ms)
+✔ FIN-02 RULE-09 incomplete evidence: Solar Hijri employment dates written in ISO form are not Gregorian evidence (0.340677ms)
+✔ FIN-03 RULE-09 interval merging: the same post in two calendars must not be double-counted into met (0.0919ms)
+✔ FIN-04 RULE-09 verification (unresolved): a self-declared "complete history" flag cannot turn a short self-report into not_met (0.080334ms)
+✔ FIN-05 RULE-09 month arithmetic: contiguous monthly contracts with one-day gaps are not zero months (0.318235ms)
+✔ FIN-06 control: the reviewed-timezone path (INT-09-TZ) stays correct (0.132813ms)
+✖ FIN-07 control: INT-09-CLOCK — no clock or future employment stays unknown (0.77114ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60.887316
+
+✖ failing tests:
+
+test at audit/mission11/final-regressions.audit.mjs:81:1
+✖ FIN-07 control: INT-09-CLOCK — no clock or future employment stays unknown (0.77114ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'unreviewed_or_unsupported_requirement'
+  - 'evaluation_clock_unavailable'
+  
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/final-regressions.audit.mjs:82:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'unreviewed_or_unsupported_requirement',
+    expected: 'evaluation_clock_unavailable',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

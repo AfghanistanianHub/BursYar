@@ -1,5 +1,7 @@
 # Mission 11: Release Readiness
 
+> **Superseded on 2026-12-19** by `FINAL-INDEPENDENT-AUDIT.md`, `OWNER-POLICY-APPROVAL.md` and `RELEASE-BLOCKERS.md`. Kept for the record. The rule titles in `PRODUCT-POLICY-DECISIONS.md` do not match the repository register.
+
 **Decision: NO-GO** for the current release candidate (PR #160 `c60dee3`, with #177 `de9e10e`, #179 `d0172b4` and #178 `9b81c94` stacked on it).
 Main (`07a3c59`) is separately **not releasable**: it fails CI and lacks the email verification gate.
 

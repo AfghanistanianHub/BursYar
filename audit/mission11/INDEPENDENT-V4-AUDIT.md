@@ -1,5 +1,7 @@
 # Mission 11: Independent V4 Eligibility Audit
 
+> **Superseded on 2026-12-19** by `FINAL-INDEPENDENT-AUDIT.md`, `OWNER-POLICY-APPROVAL.md` and `RELEASE-BLOCKERS.md`. Kept for the record. The rule titles in `PRODUCT-POLICY-DECISIONS.md` do not match the repository register.
+
 Audit date: 2026-12-18. Reviewer role: independent architecture, determinism, accessibility and policy review.
 This package is a review artefact. It modifies no production engine file, merges nothing and deploys nothing.
 All test data in it is synthetic. No real student document or personal record was opened.

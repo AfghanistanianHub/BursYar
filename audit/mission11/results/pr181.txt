@@ -1,0 +1,328 @@
+✖ IND-01 recognition: Afghan Doctor of Medicine entered as "doctorate" must not satisfy a master's minimum (1.657744ms)
+✖ IND-02 recognition: Class 14 technical diploma entered as "bachelor" must not satisfy a bachelor minimum (0.235506ms)
+✖ IND-03 recognition: Grade 12 certificate contradicting a declared bachelor stays unknown (0.181334ms)
+✖ IND-04 expired requirement: a stored, already-past testExpiry must stop an IELTS rule from reading "met" (0.725282ms)
+✔ IND-05 document barrier: a missing passport is never proof of ineligibility (0.864092ms)
+✔ IND-06 (production path of DEF-V4-02, not counted as independent): self-declared language exemption saved through the student profile route must not satisfy documented_exemption (0.117361ms)
+✔ IND-07 incomplete evidence: IELTS General Training is not IELTS Academic (0.140934ms)
+✖ IND-08 source contradiction: a stricter unselected requirement on the same page must not leave the selected one reading "met" (1.344846ms)
+✖ IND-09 (production analogue of V4-INT-02, not counted): a deadline rule without a programme binding must not accept any submission receipt (0.358177ms)
+✔ IND-14 expired requirement: an expired source review makes the scholarship unavailable instead of evaluable (0.739816ms)
+✔ IND-19 source contradiction: a model slicing the permissive half out of a two-sentence line stays requires_review (0.351259ms)
+✖ IND-10 conditional pathway: in-progress degree whose award cutoff has already passed is not "conditionally met" (0.6799ms)
+✖ IND-11 conditional pathway: preparatory route with recognition requirement unstated and a self-declared Grade 12 must not be funded-met (1.068187ms)
+✖ IND-12 conditional pathway: a funded preparatory "met" with no follow-up obligations is inconsistent and fails closed (0.303819ms)
+✖ IND-13 incomplete evidence: Solar Hijri dates written in ISO form must not count as Gregorian employment (0.402544ms)
+✔ IND-15 source contradiction: a precedence "confirmation" reported by the applicant is not a secretariat confirmation (0.104359ms)
+✖ IND-16 scholarship rounds: an unbound deadline rule must not accept a receipt naming a different scholarship (0.436237ms)
+✖ IND-17 document barrier: a self-report cannot carry verificationStatus "verified" to unlock a policy-gated not_met (0.252428ms)
+✖ IND-18 conditional pathway: a conditional offer gate cannot be met entirely from self-declared facts (0.236425ms)
+✖ IND-20 expired requirement: unrecognised validity anchor kind fails closed instead of being treated as a fixed date (0.371225ms)
+✖ POLICY-GUARD RULE-10: the reference default must not enable the unsubmitted-expired-deadline transition before owner approval (0.118846ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 6
+ℹ fail 15
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 72.317844
+
+✖ failing tests:
+
+test at audit/mission11/independent-regressions.audit.mjs:47:1
+✖ IND-01 recognition: Afghan Doctor of Medicine entered as "doctorate" must not satisfy a master's minimum (1.657744ms)
+  AssertionError [ERR_ASSERTION]: got met/degree_comparison: professional first degree recorded as doctorate produced a definitive result
+  
+  'met' !== 'unknown'
+  
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:52:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'unknown',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/independent-regressions.audit.mjs:55:1
+✖ IND-02 recognition: Class 14 technical diploma entered as "bachelor" must not satisfy a bachelor minimum (0.235506ms)
+  AssertionError [ERR_ASSERTION]: got met/degree_comparison: post-secondary diploma accepted as a bachelor's degree
+  
+  'met' !== 'unknown'
+  
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:58:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'unknown',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/independent-regressions.audit.mjs:61:1
+✖ IND-03 recognition: Grade 12 certificate contradicting a declared bachelor stays unknown (0.181334ms)
+  AssertionError [ERR_ASSERTION]: got met/degree_comparison: contradictory credential and award level were not flagged
+  
+  'met' !== 'unknown'
+  
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:64:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'unknown',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/independent-regressions.audit.mjs:67:1
+✖ IND-04 expired requirement: a stored, already-past testExpiry must stop an IELTS rule from reading "met" (0.725282ms)
+  AssertionError [ERR_ASSERTION]: expired score read as met although the profile records its expiry
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:73:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'met',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/independent-regressions.audit.mjs:96:1
+✖ IND-08 source contradiction: a stricter unselected requirement on the same page must not leave the selected one reading "met" (1.344846ms)
+  AssertionError [ERR_ASSERTION]: same-dimension contradiction with a retained (unselected) line was not detected
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:105:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'met',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/independent-regressions.audit.mjs:108:1
+✖ IND-09 (production analogue of V4-INT-02, not counted): a deadline rule without a programme binding must not accept any submission receipt (0.358177ms)
+  AssertionError [ERR_ASSERTION]: unbound receipt (any programme, any cycle) satisfied the deadline
+  
+  'met' !== 'unknown'
+  
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:112:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'unknown',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/independent-regressions.audit.mjs:33:30
+✖ IND-10 conditional pathway: in-progress degree whose award cutoff has already passed is not "conditionally met" (0.6799ms)
+  AssertionError [ERR_ASSERTION]: got met/conditional_application_gate_met: stale expected-completion date in the past, still in progress, after the cutoff
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:146:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'met',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/independent-regressions.audit.mjs:33:30
+✖ IND-11 conditional pathway: preparatory route with recognition requirement unstated and a self-declared Grade 12 must not be funded-met (1.068187ms)
+  AssertionError [ERR_ASSERTION]: got met/preparatory_pathway_funded_met: recognition silently assumed; Afghan Grade 12 accepted on self-report
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:155:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'met',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/independent-regressions.audit.mjs:33:30
+✖ IND-12 conditional pathway: a funded preparatory "met" with no follow-up obligations is inconsistent and fails closed (0.303819ms)
+  AssertionError [ERR_ASSERTION]: conditional met emitted with an empty obligation list (ADV-11 standard not applied to pathway_routing)
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:165:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at audit/mission11/independent-regressions.audit.mjs:33:30
+✖ IND-13 incomplete evidence: Solar Hijri dates written in ISO form must not count as Gregorian employment (0.402544ms)
+  AssertionError [ERR_ASSERTION]: got met/work_experience_met: implausible (calendar-confused) employment dates accepted
+  
+  'met' !== 'unknown'
+  
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:174:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'unknown',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/independent-regressions.audit.mjs:33:30
+✖ IND-16 scholarship rounds: an unbound deadline rule must not accept a receipt naming a different scholarship (0.436237ms)
+  AssertionError [ERR_ASSERTION]: got met/submitted_before_deadline: binding enforced only when the rule happens to declare bindings
+  
+  'met' !== 'unknown'
+  
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:192:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'unknown',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/independent-regressions.audit.mjs:33:30
+✖ IND-17 document barrier: a self-report cannot carry verificationStatus "verified" to unlock a policy-gated not_met (0.252428ms)
+  AssertionError [ERR_ASSERTION]: got not_met/non_waivable_authentication_unavailable: inconsistent provenance (user_declared + verified) accepted; same pattern as fixture V4-REG-014
+  + actual - expected
+  
+  + 'not_met'
+  - 'unknown'
+  
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:201:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'not_met',
+    expected: 'unknown',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/independent-regressions.audit.mjs:33:30
+✖ IND-18 conditional pathway: a conditional offer gate cannot be met entirely from self-declared facts (0.236425ms)
+  AssertionError [ERR_ASSERTION]: got met/conditional_application_gate_met: interim transcript "held" only by declaration
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:210:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'met',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/independent-regressions.audit.mjs:33:30
+✖ IND-20 expired requirement: unrecognised validity anchor kind fails closed instead of being treated as a fixed date (0.371225ms)
+  AssertionError [ERR_ASSERTION]: got met/test_thresholds_and_validity_met: an anchor the source calls "to be confirmed" was used as if final
+  
+  'met' !== 'unknown'
+  
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:218:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'unknown',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/independent-regressions.audit.mjs:33:30
+✖ POLICY-GUARD RULE-10: the reference default must not enable the unsubmitted-expired-deadline transition before owner approval (0.118846ms)
+  AssertionError [ERR_ASSERTION]: RULE-10 is "Unresolved — Owner Decision Required" but its unknown→not_met transition is on by default
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file://<repo>/audit/mission11/independent-regressions.audit.mjs:222:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
