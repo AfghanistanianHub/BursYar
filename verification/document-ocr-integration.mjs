@@ -144,7 +144,7 @@ try {
     g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
     g.fillStyle = '#111';
     if (rtl) {
-      await document.fonts.load('700 48px "Noto Naskh Arabic"');
+      await document.fonts.load('700 48px "Noto Naskh Arabic"', lines.join(' '));
       g.font = '700 48px "Noto Naskh Arabic", sans-serif';
       g.direction = 'rtl'; g.textAlign = 'right';
     } else {
