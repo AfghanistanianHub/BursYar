@@ -7,7 +7,7 @@ This is the owner-facing acceptance sheet for the Mission 21 candidate. Automate
 - **Mission 18 RC baseline / PR #187 head:** `fbf4ab6582ecb22d24f03a9de7ff1a484cad8a1d`
 - **Audited Mission 19 commit:** `af4df23f35872c214fad03309ae91b9d1f840821`
 - **Protected preview URL:** see [PROTECTED-PREVIEW.md](PROTECTED-PREVIEW.md) (owner Vercel sign-in required; deployment protection was not changed)
-- **Compare URL (draft PR creation if connector refuses):** `https://github.com/AfghanistanianHub/BursYar/compare/work/mission18-release-ready-2026-12-20...work/mission21-final-protected-preview?expand=1`
+- **Draft PR:** [#188](https://github.com/AfghanistanianHub/BursYar/pull/188) (open draft against `work/mission18-release-ready-2026-12-20`; fallback compare URL: `https://github.com/AfghanistanianHub/BursYar/compare/work/mission18-release-ready-2026-12-20...work/mission21-final-protected-preview?expand=1`)
 - **Reviewer date/sign-off fields:** fill at the bottom of each section.
 
 Use synthetic or approved pilot identities only. Do not upload real student documents. Do not merge to `main` or deploy publicly from this checklist.

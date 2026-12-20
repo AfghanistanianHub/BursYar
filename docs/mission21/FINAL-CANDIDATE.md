@@ -5,7 +5,7 @@
 - **Mission 18 baseline (RC branch / draft PR #187 head):** `fbf4ab6582ecb22d24f03a9de7ff1a484cad8a1d`
 - **Audited Mission 19 commit:** `af4df23f35872c214fad03309ae91b9d1f840821` (tree `c1c4c2eb8fa2d32e82bb55f2f75f61f0b2bc450e`), single commit with parent `fbf4ab6...`
 - **Mission 21 code commit:** `6a904551a48835fbf8cfb18405193da17ceebc28` (parent `af4df23...`)
-- **Documentation commit:** follows on the same branch (`docs/mission21/` only). **Final branch head at handoff** = the commit that adds this file; verify with `git rev-parse origin/work/mission21-final-protected-preview` and the draft PR/compare page.
+- **Documentation commit:** `64062dff0cd629ec404278d0a9b861313678e3c0` (parent `6a90455...`; CI on this head: all non-Amplify checks success). A docs-only record commit follows it with the CI/PR/preview record; **final branch head at handoff** is that record commit — verify with `git rev-parse origin/work/mission21-final-protected-preview` and draft PR [#188](https://github.com/AfghanistanianHub/BursYar/pull/188) (code tree identical to `6a90455`).
 - **Candidate branch:** `work/mission21-final-protected-preview` (isolated; pushed to `origin`)
 - **Target for later integration (after owner sign-off):** `work/mission18-release-ready-2026-12-20` (PR #187, still open draft targeting `main`)
 - **`main`:** `c0b52e954389ab2ba1b6a1fee7a994497a1d5254` — **unchanged**
@@ -18,7 +18,7 @@
 | Remote branch `work/mission19-final-visual-refinement` | exists at `af4df23f35872c214fad03309ae91b9d1f840821` |
 | Mission 19 tree | `c1c4c2eb8fa2d32e82bb55f2f75f61f0b2bc450e` — matches expected |
 | Mission 19 ancestry | `fbf4ab6...` is a direct ancestor (parent); `af4df23` is one commit after Mission 18 RC |
-| Mission 21 branch lineage | `fbf4ab6` → `af4df23` (Mission 19) → `6a90455` (Mission 21 code) → documentation commit |
+| Mission 21 branch lineage | `fbf4ab6` → `af4df23` (Mission 19) → `6a90455` (Mission 21 code) → `64062df` (Mission 21 docs) → docs-only record commit |
 | Mission 18 RC live state | `work/mission18-release-ready-2026-12-20` = `fbf4ab6...` (not moved); PR #187 open draft, base `main` `c0b52e9`; Vercel status success; Amplify preview check failed (pre-existing) |
 | `main` live state / baseline move | unchanged at `c0b52e9...`; no delta to re-audit |
 
@@ -69,13 +69,14 @@ All commands exited 0 on code commit `6a90455`; full table in [VERIFICATION-RESU
 - `verification/account-dialog-focus.mjs`: passed en/fa/ps × 390/1440.
 - Mission 17 regressions: independent 21/21, final 7/7; `auth-probe.mjs` and `pr184-probes.mjs` outputs byte-identical to the Mission 18 baseline.
 - Reused Mission 20 probe on M21 build: 39 rows, zero issues; `layout-sweep.mjs` and `consent-contrast-repro.mjs` results in `evidence/raw/`.
-- CI: PR #187 (baseline `fbf4ab6`) checks verified live — verify/browser/emulator/etc. success, pre-existing Amplify preview check failure; Mission 21 branch CI status recorded in `evidence/raw/ci-mission21.txt` and the final handoff (web-checks run automatically on the pushed branch).
+- CI: PR #187 (baseline `fbf4ab6`) checks verified live — verify/browser/emulator/etc. success, pre-existing Amplify preview check failure. Mission 21 branch CI on `64062df` (snapshot 2026-12-20T21:12:47Z): `verify`, `emulator`, `browser`, `macos-helper`, `presidio-integration`, `trafilatura-integration`, `docling-integration` (two runs each) and `Vercel Preview Comments` all **success**; `Amplify Gen 3: bursyar (preview)` still `in_progress` (pre-existing external job that failed on PR #187's baseline head). Record: `evidence/raw/ci-mission21.txt`; a docs-only record commit follows and triggers a fresh run visible on PR #188.
 - Not run / not passed (honest): real screen readers, native Dari/Pashto human approval, hosted signed-in preview smoke (Vercel protection; not bypassed). See `VERIFICATION-RESULTS.md` "Not run".
 
 ## 5. Protected preview and backend SHAs
 
 - **Direct protected preview URL:** `https://bursyar-git-work-mission21-final-p-696c3f-afghan-hub-s-projects.vercel.app` (owner Vercel sign-in required; protection unchanged).
 - **Verified deployment for code commit `6a90455`:** `dpl_91oVJ5XtDveeFwsdS5FXkHuLnzJR` — `READY`, preview target, `gitSource.sha = 6a904551a48835fbf8cfb18405193da17ceebc28`, URL `https://bursyar-omrns5kmx-afghan-hub-s-projects.vercel.app`.
+- **Verified deployment for documentation head `64062df`:** `dpl_E97pkKXzMUTpM77zw4ixzzakH12q` — `READY` 20:59:22Z, preview target, `gitSource.sha = 64062dff0cd629ec404278d0a9b861313678e3c0`, `githubPrId: 188`, URL `https://bursyar-9wk43wvup-afghan-hub-s-projects.vercel.app`; same branch alias; unauthenticated `/` returned `302` to Vercel SSO.
 - **Backend `bursyar-release-review` `/health`:** `ok: true`, `capabilities.build.commit = fbf4ab6582ecb22d24f03a9de7ff1a484cad8a1d` (Mission 18 RC baseline). Existing review backend reused: no backend file changed since baseline; no Render deploy or credential needed. Production `bursyar-api` observed at `c0b52e9` and untouched.
 - **Capabilities:** `localAssessment`, `sourceRetrieval`, `documentStorage`, `planStorage` available; `meta` disabled (`provider_config_missing`); `groqConsent.offered: false` (no paid provider enabled).
 - Details, protection probe (302 to Vercel SSO) and owner verification steps: [PROTECTED-PREVIEW.md](PROTECTED-PREVIEW.md).
@@ -118,8 +119,8 @@ git push origin work/mission18-release-ready-2026-12-20
 
 ## 8. PR / access record
 
-- Branch `work/mission21-final-protected-preview` pushed to `origin` at code commit `6a90455...`; documentation commit follows.
-- Draft PR targeting `work/mission18-release-ready-2026-12-20`: created if the connected GitHub tool permits; otherwise the exact blocker is recorded in the handoff together with the compare URL `https://github.com/AfghanistanianHub/BursYar/compare/work/mission18-release-ready-2026-12-20...work/mission21-final-protected-preview?expand=1`. (Mission 18 recorded HTTP 403 for the connector's draft-PR creation; Mission 21 does not open a PR against `main`.)
+- Branch `work/mission21-final-protected-preview` pushed to `origin` at code commit `6a90455...`, documentation commit `64062df...`, and this docs-only record commit.
+- **Draft PR [#188](https://github.com/AfghanistanianHub/BursYar/pull/188)** created successfully against `work/mission18-release-ready-2026-12-20` (not `main`), open and `draft: true`, `merged: false`. Fallback compare URL: `https://github.com/AfghanistanianHub/BursYar/compare/work/mission18-release-ready-2026-12-20...work/mission21-final-protected-preview?expand=1`. PR #187 is untouched.
 
 ## 9. Evidence index
 

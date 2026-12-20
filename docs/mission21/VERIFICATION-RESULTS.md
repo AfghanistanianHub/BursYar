@@ -80,7 +80,8 @@ Read live on 2026-12-20 through the connected GitHub tool:
 ### Mission 21 branch checks
 
 - Vercel preview deployment for code commit `6a90455`: **READY**, details in [PROTECTED-PREVIEW.md](PROTECTED-PREVIEW.md).
-- GitHub Actions (`BursYar web checks`, triggered on every pushed branch) run for `6a90455`: status at the time this document was written is recorded in the final handoff and `evidence/raw/ci-mission21.txt` (the documentation-only follow-up commit starts a new run on the same branch; `verify`, `emulator`, `browser` are the jobs to confirm green on the final head).
+- GitHub Actions on documentation head `64062df` (code tree identical to `6a90455`), snapshot 2026-12-20T21:12:47Z: **all non-Amplify check runs completed `success`** — `verify`, `emulator`, `browser`, `macos-helper`, `presidio-integration`, `trafilatura-integration`, `docling-integration` (two runs each, from push and pull_request events) and `Vercel Preview Comments`. `Amplify Gen 3: bursyar (preview)` was still `in_progress` at the snapshot; the same check failed on PR #187's baseline head — a pre-existing external Amplify job, not a required Mission 21 check. Full record: `evidence/raw/ci-mission21.txt`.
+- Draft PR [#188](https://github.com/AfghanistanianHub/BursYar/pull/188): open draft, base `work/mission18-release-ready-2026-12-20` (`fbf4ab6...`), head `work/mission21-final-protected-preview`, not merged. A docs-only record commit follows `64062df` on the same branch and triggers a fresh CI run on the final docs head; confirm it is green on PR #188 before owner integration.
 
 ## Not run / unavailable checks (stated as not passed)
 
@@ -90,4 +91,4 @@ Read live on 2026-12-20 through the connected GitHub tool:
 - **Live Firebase / Google sign-in:** emulator-only; no live Firebase settings or providers were touched.
 - **Live Meta / paid inference providers:** not called or enabled; evaluation runs explicitly report `liveMetaVerified: false`.
 - **Mission 20 `m20-url.mjs` / `m20-select.mjs` scripts rerun verbatim:** they hard-code `/tmp/dist-m18` and `/tmp/dist-m19`; their checks are covered by the expanded public-route-matrix rendered assertions and the reused `m20-probe.mjs` (URL alignment, filter label fit, filter contrast axe incomplete nodes unchanged).
-- **Amplify Gen 3 preview failure on PR #187:** observed failure on the existing RC head; no Mission 21 change was made to Amplify/Vercel/Firebase configuration.
+- **Amplify Gen 3 preview failure on PR #187:** observed failure on the existing RC head; on PR #188 the same check was still `in_progress` at the 21:12:47Z snapshot. No Mission 21 change was made to Amplify/Vercel/Firebase configuration.
