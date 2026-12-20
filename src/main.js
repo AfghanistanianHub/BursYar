@@ -563,6 +563,7 @@ document.addEventListener('click',event=>{
  if(link?.matches('.site > .skip-link')){
   event.preventDefault();
   const target=document.querySelector(document.documentElement.dataset.view==='tools'?'#bx-workbench-title':'#top');
+  target?.classList.remove('is-route-focus');
   target?.focus({preventScroll:true});
   target?.scrollIntoView({behavior:'instant',block:'start'});
  }else if(href&&href===location.hash){
@@ -603,13 +604,14 @@ function renderAccountControls(){
  const account=root.closest('details');
  const dialog=account?.querySelector('.account-dialog');
  const trigger=account?.querySelector('summary');
+ const firstDialogFocus=()=>dialog?.querySelector('#account-controls button:not([hidden]):not(:disabled), #account-controls a[href], button:not([hidden]):not(:disabled), a[href]');
  if(dialog&&!trigger.hasAttribute('aria-haspopup')){
   trigger.setAttribute('aria-haspopup','dialog');
   account.addEventListener('toggle',()=>{
    if(account.open&&!dialog.open){
     dialog.showModal();
     requestAnimationFrame(()=>{
-     if(dialog.open&&!dialog.contains(document.activeElement))dialog.querySelector('button:not([hidden]):not(:disabled),a[href]')?.focus({preventScroll:true});
+     if(dialog.open&&!dialog.contains(document.activeElement))firstDialogFocus()?.focus({preventScroll:true});
     });
    }
    else if(!account.open&&dialog.open)dialog.close();
@@ -635,6 +637,8 @@ function renderAccountControls(){
  if(dialog){
   dialog.querySelector('h2').textContent=copy.title;
   dialog.querySelector('.bx-auth-browse').textContent=signedIn?copy.close:copy.browse;
+  const closeBtn=dialog.querySelector('.bx-dialog-close');
+  if(closeBtn)closeBtn.setAttribute('aria-label',copy.close);
  }
  mountAccountPanel(root,{
   language:state.language,signedIn,account:signedInAccount,displayName:signedInName,
@@ -643,7 +647,7 @@ function renderAccountControls(){
   onAccountChanged:()=>{void refreshAccount();},
   onError:recordClientError
  });
- if(dialog?.open&&hadDialogFocus&&!dialog.contains(document.activeElement))dialog.querySelector('button:not([hidden]):not(:disabled),a[href]')?.focus({preventScroll:true});
+ if(dialog?.open&&hadDialogFocus&&!dialog.contains(document.activeElement))firstDialogFocus()?.focus({preventScroll:true});
 }
 // A verification check or a link changes the account without a new sign-in, so
 // Firebase sends no auth-state event: read the account again and redraw.
