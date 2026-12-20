@@ -845,7 +845,7 @@
       },
       "expected": {
         "baselineEngineStatus": "unknown",
-        "v4DefaultStatus": "not_met",
+        "v4DefaultStatus": "unknown",
         "v4PolicyEnabledStatus": "not_met",
         "v4ReasonCode": "deadline_passed_unsubmitted",
         "preservesUnknownSemantics": true,
@@ -1145,7 +1145,7 @@
       },
       "expected": {
         "baselineEngineStatus": "unknown",
-        "v4DefaultStatus": "not_met",
+        "v4DefaultStatus": "unknown",
         "v4PolicyEnabledStatus": "not_met",
         "v4ReasonCode": "all_eligible_rounds_closed",
         "preservesUnknownSemantics": true,

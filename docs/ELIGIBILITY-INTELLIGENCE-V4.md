@@ -136,7 +136,7 @@ interface EvaluationOptions {
   // Explicit policy gates settled by product governance (defaults fail closed to 'unknown').
   policyFlags?: {
     allowDeclaredUnavailabilityNotMet?: boolean; // RULE-08 (GRE) & RULE-06 (apostille); default: false
-    allowUnsubmittedExpiredDeadlineNotMet?: boolean; // RULE-10; default: true once explicit submissionState === 'not_submitted'
+    allowUnsubmittedExpiredDeadlineNotMet?: boolean; // RULE-10 unresolved; default: false (explicit opt-in required until owner approval)
     allowUserDeclaredNationalityForTrack?: boolean; // RULE-09; default: false (requires document/issuer proof)
   };
 }
@@ -513,7 +513,7 @@ Extends `tests/fixtures/evaluation/uncertain-product-rules.md` (`RULE-01`–`RUL
 | `RULE-07` | `BY-EVAL-008` | Reviewed academic field taxonomy (ISCED-F 2013) & subsumption vs closed-list disqualification. | Subsumption allowed only via human-reviewed taxonomy codes; unmapped/interdisciplinary titles stay `unknown`. |
 | `RULE-08` | `BY-EVAL-012` | Declared inability to sit mandatory non-substitutable GRE before fixed cutoff (`not_met` vs `unknown`). | Mere absence is ALWAYS `unknown`; declared impossibility yields `not_met` ONLY under explicit policy flag + all 5 preconditions. |
 | `RULE-09` | `BY-EVAL-013` | Automatic fee waiver as `derivedBenefits` (not requirement gate); nationality verification threshold; work-experience FTE proration. | Emit fee waiver in `derivedBenefits`; require documented nationality proof; reject unprorated part-time ambiguity as `unknown`. |
-| `RULE-10` | `BY-EVAL-017` | Evaluation clock authority (`evaluationNow`) & unsubmitted expired deadlines. | Absent `applicationSubmitted` stays `unknown`; explicit `state: 'not_submitted'` + `evaluationNow > cutoff` + `lateSubmissionsAllowed === false` yields `not_met`. |
+| `RULE-10` | `BY-EVAL-017` | Evaluation clock authority (`evaluationNow`) & unsubmitted expired deadlines. | Absent `applicationSubmitted` stays `unknown`; explicit `state: 'not_submitted'` + `evaluationNow > cutoff` + `lateSubmissionsAllowed === false` yields `not_met` only when `policyFlags.allowUnsubmittedExpiredDeadlineNotMet === true` (default `false`). |
 | `RULE-11` | `BY-EVAL-018` | Displaying an open unsubmitted applicant-specific round without misleading students into believing submission is complete. | Separate `windowEligibility` (`met`, `windowStatus: 'open'`, `submissionComplete: false`) from `submissionReceipt` (`unknown`). |
 | `RULE-12` | `BY-EVAL-015`, conditional admissions | Representing conditional application-stage clearance (placement interview, final-year graduation pending). | Keep 3-value `status` intact; attach `conditionality: 'conditional_followup_required'` + `followUpConditions[]`. |
 | `RULE-13` | Direct vs preparatory pathways | Separating preparatory/bridging eligibility and funding coverage from direct degree entry. | Never promote preparatory `met` to direct `met`; keep scholarship funding `unknown` unless `fundingCoversPreparatory === true`. |
@@ -525,7 +525,7 @@ Extends `tests/fixtures/evaluation/uncertain-product-rules.md` (`RULE-01`–`RUL
 1. **Phase A — Defect Hardening (Zero Policy Risk)**:
    - Fix **DEF-V4-01** in `engine/eligibility.js` (`usableProfileFact` rejects `verificationStatus` in `['unreviewed','missing','pending']` and `readability` in `['illegible','partial']`).
    - Fix **DEF-V4-04** in `tests/evaluation-kit.test.js` (seed unrelated tasks via `addTask` and assert `tasksOf(updated)` preserves `2/2` on `PAIR-01`, `PAIR-02`, `PAIR-03`).
-   - Fix **LIM-V4-01** in `engine/eligibility.js` (add optional `sectionMins` / `bandMins` to `toefl_ibt` / `ielts_academic`).
+   - Fix **LIM-V4-01** in `engine/eligibility.js` (add optional `sectionMins` / `bandMins` to `toefl_ibt` / `ielts_academic`). Acknowledged audit A-1: when both uniform and per-section/band minima are present, `Math.max` applies the stricter value per component; invalid or wrong-family shapes fail closed to `unknown`.
    - Preserve `conflictingSources[]` on `evaluateReviewedScholarship()` results when `r.conflicting === true`.
 2. **Phase B — Provenance & Validity Hardening (Coordinate Existing Synthetic Tests)**:
    - Fix **DEF-V4-02** (`documented_exemption` requires documented/verified origin + supports `postExemptionObligation` / `conditionality`).
@@ -536,7 +536,9 @@ Extends `tests/fixtures/evaluation/uncertain-product-rules.md` (`RULE-01`–`RUL
 
 ### 7.1 Reference Evaluator Handoff Mapping (`tests/helpers/v4-reference-evaluator.js`)
 
-The pure offline reference evaluator in `tests/helpers/v4-reference-evaluator.js` executes all 30 V4 fixtures in both default fail-closed mode and policy-enabled mode. Freebuff can port each helper directly into the existing deterministic modules:
+> **Non-authoritative test reference.** `tests/helpers/v4-reference-evaluator.js` is test-only and must not be imported by production (`engine/`, `src/`, `scripts/`). Production decisions belong in `engine/eligibility.js`, `engine/deterministic.js` and owner-approved policy. Unapproved Phase C transitions remain disabled in production even where this reference demonstrates them. Its exported marker is `V4_REFERENCE_AUTHORITY = 'non-authoritative'`.
+
+The pure offline reference evaluator in `tests/helpers/v4-reference-evaluator.js` executes all V4 fixtures in both default fail-closed mode and policy-enabled mode. Freebuff can port each helper directly into the existing deterministic modules:
 
 | Reference Helper | Target Module | Defect / Rule Addressed |
 | --- | --- | --- |
