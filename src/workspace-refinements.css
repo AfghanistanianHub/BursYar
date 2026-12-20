@@ -1478,10 +1478,17 @@ html[dir="rtl"] :is(.site, #student-dashboard) :is(input[type="date"], input[typ
 }
 
 /* VIS-02: Homepage readiness illustration legibility, contrast & example badge clarity */
+/* M20-01: the new 500px minimum height is for desktop only. Phones keep the
+   earlier <=760px reset (min-height: 0), and 761-900px keeps the 360px minimum,
+   so the mobile hero adds no empty space above the readiness card. */
 .site .v0-story-visual {
  height: auto;
- min-height: 500px;
  padding-block: 14px 42px;
+}
+@media (min-width: 901px) {
+ .site .v0-story-visual {
+  min-height: 500px;
+ }
 }
 .site .v0-divider {
  margin: 10px 0 9px;
@@ -1687,6 +1694,17 @@ html[dir="rtl"] :is(.site, #student-dashboard) :is(input[type="date"], input[typ
 html[dir="rtl"] #research-explorer .research-filters select {
  background-position: left 11px center;
  padding-inline: 12px 34px;
+}
+/* M20-06: at 320px the full default country label ("All countries and regions") fits
+   only when the inline padding leaves enough room beside the chevron. */
+@media screen and (max-width: 359px) {
+ #research-explorer .research-filters select {
+  padding-inline: 11px 28px;
+  background-position: right 7px center;
+ }
+ html[dir="rtl"] #research-explorer .research-filters select {
+  background-position: left 7px center;
+ }
 }
 
 /* VIS-05: Scholarship card hierarchy & scannable warnings */
