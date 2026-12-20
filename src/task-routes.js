@@ -55,7 +55,9 @@ export function applyTaskRoute(hash=(typeof location==='undefined'?'':location.h
  if(scroll)tools.scrollIntoView({behavior:'instant',block:'start'});
  if(focus){
   heading.classList.add('is-route-focus');
-  heading.addEventListener('blur',()=>heading.classList.remove('is-route-focus'),{once:true});
+  const clearRouteFocus=()=>{heading.classList.remove('is-route-focus');};
+  heading.addEventListener('blur',clearRouteFocus,{once:true});
+  heading.addEventListener('keydown',clearRouteFocus,{once:true});
   heading.focus({preventScroll:true});
  }
  return route;
