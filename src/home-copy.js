@@ -102,7 +102,9 @@ const en = {
   actionSource: 'Analyse a source',
   actionEligibility: 'See an eligibility check',
   tools: 'The tools behind the desk',
-  toolsNote: 'Open only what you need. Every panel reads and writes the same reviewed information.'
+  toolsNote: 'Open only what you need. Every panel reads and writes the same reviewed information.',
+  noDocsNote: 'No document ready yet? You can still enter your profile manually — missing evidence stays honestly marked as unknown.',
+  noDocsAction: 'Continue to profile'
  },
  pathfinder: {
   eyebrow: 'PathFinder',
@@ -250,7 +252,9 @@ const fa = {
   actionSource: 'تحلیل یک منبع',
   actionEligibility: 'دیدن یک بررسی شرایط',
   tools: 'ابزارهای پشت این میز',
-  toolsNote: 'فقط آنچه لازم دارید باز کنید. همهٔ بخش‌ها همان اطلاعات بازبینی‌شده را می‌خوانند.'
+  toolsNote: 'فقط آنچه لازم دارید باز کنید. همهٔ بخش‌ها همان اطلاعات بازبینی‌شده را می‌خوانند.',
+  noDocsNote: 'هنوز سند آماده ندارید؟ می‌توانید پروفایل خود را دستی وارد کنید — شواهد موجودنبوده صادقانه نامشخص می‌مانند.',
+  noDocsAction: 'ادامه به پروفایل'
  },
  pathfinder: {
   eyebrow: 'مسیر‌یاب',
@@ -290,7 +294,7 @@ const fa = {
   sources: 'منابع و صحت‌سنجی',
   howItWorks: 'نتیجه‌ها چگونه کار می‌کنند',
   signIn: 'ورود',
-  dashboard: 'داشبورد',
+  dashboard: 'پیشخوان',
   privacyNote: 'مدارک شما خصوصی می‌ماند. هیچ درخواستی از طرف شما ارسال نمی‌شود.',
   rights: '© ۲۰۲۶ بورس‌یار'
  }
@@ -398,7 +402,9 @@ const ps = {
   actionSource: 'سرچینه تحلیل کړئ',
   actionEligibility: 'د وړتوب کتنه وګورئ',
   tools: 'د مېز شاته وسایل',
-  toolsNote: 'یوازې هغه څه پرانیزئ چې اړتیا ورته لرئ. ټول پینلونه هغه معلومات لولي چې بیاکتل شوي.'
+  toolsNote: 'یوازې هغه څه پرانیزئ چې اړتیا ورته لرئ. ټول پینلونه هغه معلومات لولي چې بیاکتل شوي.',
+  noDocsNote: 'لا تر اوسه سند چمتو نه لرئ؟ بیا هم کولای شئ خپل پروفایل په لاسي ډول ولیکئ — نشت شواهد به په رښتیني ډول نامعلوم پاتې شي.',
+  noDocsAction: 'پروفایل ته دوام ورکړئ'
  },
  pathfinder: {
   eyebrow: 'لارموندونکی',

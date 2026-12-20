@@ -35,6 +35,7 @@ export function applyTaskRoute(hash=(typeof location==='undefined'?'':location.h
  const previous=promoted.get(workbench);
  if(previous&&previous.panel!==panel){
   // The dashboard may be borrowing this node. Do not move it out of that view.
+  previous.panel.removeAttribute('data-route-promoted');
   if(previous.panel.parentElement===workbench)previous.anchor.after(previous.panel);
   previous.anchor.remove();
   promoted.delete(workbench);
@@ -47,10 +48,17 @@ export function applyTaskRoute(hash=(typeof location==='undefined'?'':location.h
   workbench.prepend(panel);
   promoted.set(workbench,{panel,anchor});
  }
+ panel.setAttribute('data-route-promoted','true');
  panel.open=true;
  // Scroll to the complete route introduction (back link, eyebrow and heading),
  // not the heading alone, so the sticky header never clips its preceding context.
  if(scroll)tools.scrollIntoView({behavior:'instant',block:'start'});
- if(focus)heading.focus({preventScroll:true});
+ if(focus){
+  heading.classList.add('is-route-focus');
+  const clearRouteFocus=()=>{heading.classList.remove('is-route-focus');};
+  heading.addEventListener('blur',clearRouteFocus,{once:true});
+  heading.addEventListener('keydown',clearRouteFocus,{once:true});
+  heading.focus({preventScroll:true});
+ }
  return route;
 }
