@@ -71,7 +71,7 @@ function walkthroughSection({state, copy, welcome, trustCopy, fmt}) {
     <div class="v0-documents-layout">
      <div class="v0-section-copy">
       <p class="v0-section-kicker">${esc(v0.documents.eyebrow)}</p>
-      <h2 id="approved-documents-heading">${esc(v0.documents.title)}<br><em>${esc(v0.documents.accent)}</em></h2>
+      <h2 id="approved-documents-heading">${esc(v0.documents.title)} <br><em>${esc(v0.documents.accent)}</em></h2>
       <p>${esc(v0.documents.lead)}</p>
       <a class="v0-inline-link" href="${route('prepare')}" data-task-route="prepare">${esc(v0.documents.action)} ${arrow}</a>
      </div>
@@ -96,7 +96,7 @@ function walkthroughSection({state, copy, welcome, trustCopy, fmt}) {
   </section>
   <section class="v0-scene v0-requirements-scene" id="requirements-story" data-story-scene aria-labelledby="approved-requirements-heading">
    <div class="v0-story-inner">
-    <div class="v0-center-copy"><p class="v0-section-kicker">${esc(v0.requirements.eyebrow)}</p><h2 id="approved-requirements-heading">${esc(v0.requirements.title)}<br><em>${esc(v0.requirements.accent)}</em></h2><p>${esc(v0.requirements.lead)}</p></div>
+    <div class="v0-center-copy"><p class="v0-section-kicker">${esc(v0.requirements.eyebrow)}</p><h2 id="approved-requirements-heading">${esc(v0.requirements.title)} <br><em>${esc(v0.requirements.accent)}</em></h2><p>${esc(v0.requirements.lead)}</p></div>
     <section class="v0-reasoning-system" aria-label="${esc(v0.requirements.system)}">
      <div class="v0-system-header"><div><span>${esc(v0.requirements.example)}</span><h3>${esc(v0.requirements.system)}</h3></div><a href="${route('check')}" data-task-route="check">${esc(copy.workbench.source)} ${arrow}</a></div>
     <div class="v0-system-flow"><div class="v0-evidence-journey" aria-hidden="true"><span class="v0-evidence-packet">▤</span><span class="v0-evidence-packet">▤</span><span class="v0-evidence-packet">▤</span></div>${v0.requirements.columns.map(([heading,items],index) => `${index ? '<span class="v0-system-connector bx-dir-icon" aria-hidden="true">→</span>' : ''}<div class="v0-system-column"><h4>${esc(heading)}</h4><ul>${items.map((item,itemIndex) => `<li data-column="${index}" data-item="${itemIndex}"><span${index === 4 ? ' class="bx-dir-icon"' : ''} aria-hidden="true">${index === 3 ? ['✓','×','?'][itemIndex] : index === 4 ? '↗' : '·'}</span>${esc(item)}</li>`).join('')}</ul></div>`).join('')}</div>
@@ -107,7 +107,7 @@ function walkthroughSection({state, copy, welcome, trustCopy, fmt}) {
   </section>
   <section class="v0-scene v0-clarity-scene" id="clarity" data-story-scene aria-labelledby="approved-clarity-heading">
    <div class="v0-story-inner v0-split v0-split-reverse">
-    <div class="v0-section-copy"><p class="v0-section-kicker">${esc(v0.clarity.eyebrow)}</p><h2 id="approved-clarity-heading">${esc(v0.clarity.title)}<br><em>${esc(v0.clarity.accent)}</em></h2><p>${esc(v0.clarity.lead)}</p><a class="v0-inline-link" href="${route('check')}" data-task-route="check">${esc(copy.workbench.source)} ${arrow}</a></div>
+    <div class="v0-section-copy"><p class="v0-section-kicker">${esc(v0.clarity.eyebrow)}</p><h2 id="approved-clarity-heading">${esc(v0.clarity.title)} <br><em>${esc(v0.clarity.accent)}</em></h2><p>${esc(v0.clarity.lead)}</p><a class="v0-inline-link" href="${route('check')}" data-task-route="check">${esc(copy.workbench.source)} ${arrow}</a></div>
     <div class="v0-clarity-card"><div class="v0-clarity-head"><div><span>${esc(v0.clarity.example)}</span><h3>${esc(v0.clarity.cardTitle)}</h3></div></div>
      ${v0.clarity.items.map(([title,description,status,tone]) => `<article class="v0-clarity-row"><span class="v0-status-icon" data-status="${tone}" aria-hidden="true">${tone === 'met' ? '✓' : tone === 'missing' ? '×' : '?'}</span><div><h4>${esc(title)}</h4><p>${esc(description)}</p></div><span class="v0-status-pill" data-status="${tone}">${esc(status)}</span></article>`).join('')}
      <p class="v0-clarity-note">${esc(v0.clarity.sourceNote)}</p>
@@ -115,12 +115,12 @@ function walkthroughSection({state, copy, welcome, trustCopy, fmt}) {
    </div>
   </section>
   <section class="v0-scene v0-evidence-scene" id="evidence" data-story-scene aria-labelledby="approved-evidence-heading">
-   <div class="v0-story-inner v0-evidence-inner"><div class="v0-center-copy"><p class="v0-section-kicker">${esc(v0.evidence.eyebrow)}</p><h2 id="approved-evidence-heading">${esc(v0.evidence.title)}<br><em>${esc(v0.evidence.accent)}</em></h2><p>${esc(v0.evidence.lead)}</p></div>
+   <div class="v0-story-inner v0-evidence-inner"><div class="v0-center-copy"><p class="v0-section-kicker">${esc(v0.evidence.eyebrow)}</p><h2 id="approved-evidence-heading">${esc(v0.evidence.title)} <br><em>${esc(v0.evidence.accent)}</em></h2><p>${esc(v0.evidence.lead)}</p></div>
     <ol class="v0-evidence-flow">${v0.evidence.steps.map(([title,note],index) => `<li><span class="v0-evidence-icon${index === 1 ? ' bx-dir-icon' : ''}" aria-hidden="true">${['▤','↗','⌕','?'][index]}</span><strong>${esc(title)}</strong><small>${esc(note)}</small></li>`).join('')}</ol>
    </div>
   </section>
   <section class="v0-scene v0-uncertainty-scene" id="uncertainty" data-story-scene aria-labelledby="approved-uncertainty-heading">
-   <div class="v0-story-inner v0-split"><div class="v0-section-copy"><p class="v0-section-kicker">${esc(v0.uncertainty.eyebrow)}</p><h2 id="approved-uncertainty-heading">${esc(v0.uncertainty.title)}<br><em>${esc(v0.uncertainty.accent)}</em></h2><p>${esc(v0.uncertainty.lead)}</p></div>
+   <div class="v0-story-inner v0-split"><div class="v0-section-copy"><p class="v0-section-kicker">${esc(v0.uncertainty.eyebrow)}</p><h2 id="approved-uncertainty-heading">${esc(v0.uncertainty.title)} <br><em>${esc(v0.uncertainty.accent)}</em></h2><p>${esc(v0.uncertainty.lead)}</p></div>
     <div class="v0-uncertainty-card"><div class="v0-uncertainty-head"><span class="v0-status-icon" data-status="unclear" aria-hidden="true">?</span><strong>${esc(v0.uncertainty.status)}</strong></div><p>${esc(v0.uncertainty.prompt)}</p>
      <div class="v0-uncertainty-options">${v0.uncertainty.options.map(([key,label]) => `<button type="button" data-story-choice="${key}" aria-pressed="${key === 'evidence'}">${esc(label)}</button>`).join('')}</div>
      <div class="v0-uncertainty-output" aria-live="polite"><span>${esc(v0.uncertainty.paths.evidence[0])}</span><p>${esc(v0.uncertainty.paths.evidence[1])}</p><a href="${route(v0.uncertainty.paths.evidence[3])}" data-story-branch-link>${esc(v0.uncertainty.paths.evidence[2])} ${arrow}</a></div>
@@ -128,7 +128,7 @@ function walkthroughSection({state, copy, welcome, trustCopy, fmt}) {
    </div>
   </section>
   <section class="v0-scene v0-journey-scene" id="journey" data-story-scene aria-labelledby="approved-journey-heading">
-   <div class="v0-story-inner"><div class="v0-journey-heading"><div><p class="v0-section-kicker">${esc(v0.journey.eyebrow)}</p><h2 id="approved-journey-heading">${esc(v0.journey.title)}<br><em>${esc(v0.journey.accent)}</em></h2></div><p>${esc(v0.journey.lead)}</p></div>
+   <div class="v0-story-inner"><div class="v0-journey-heading"><div><p class="v0-section-kicker">${esc(v0.journey.eyebrow)}</p><h2 id="approved-journey-heading">${esc(v0.journey.title)} <br><em>${esc(v0.journey.accent)}</em></h2></div><p>${esc(v0.journey.lead)}</p></div>
     <ol class="v0-journey-path">${v0.journey.points.map(([kicker,title,note,task],index) => `<li data-step="${index}"><span class="v0-journey-node${index === 2 ? ' bx-dir-icon' : ''}" aria-hidden="true">${index === 0 ? '✓' : index === 1 ? '✳' : '↗'}</span><div><small>${esc(kicker)}</small><h3>${esc(title)}</h3><p>${esc(note)}</p><a href="${route(task)}" data-task-route="${task}">${esc(task === 'prepare' ? v0.documents.action : copy.workbench.source)} ${arrow}</a></div></li>`).join('')}</ol>
     <div class="v0-ecosystem"><span>${esc(v0.journey.ecosystem)}</span><div>${v0.journey.partners.map((name,index) => `${index ? '<i aria-hidden="true"></i>' : ''}<span>${esc(name)}</span>`).join('')}</div></div>
    </div>
@@ -147,7 +147,7 @@ function walkthroughSection({state, copy, welcome, trustCopy, fmt}) {
 
 function closingSection({language}) {
  const copy = approvedStoryCopy[language] ?? approvedStoryCopy.en;
- return `<section class="v0-closing-section" id="start-assessment" aria-labelledby="v0-closing-heading"><div class="v0-closing-inner"><span aria-hidden="true">✳</span><p class="v0-section-kicker">${esc(copy.closing.eyebrow)}</p><h2 id="v0-closing-heading">${esc(copy.closing.title)}<br><em>${esc(copy.closing.accent)}</em></h2><p>${esc(copy.closing.lead)}</p><a class="primary-link" href="${taskRouteHref('check')}" data-task-route="check">${esc(copy.closing.action)} ${arrow}</a></div></section>`;
+ return `<section class="v0-closing-section" id="start-assessment" aria-labelledby="v0-closing-heading"><div class="v0-closing-inner"><span aria-hidden="true">✳</span><p class="v0-section-kicker">${esc(copy.closing.eyebrow)}</p><h2 id="v0-closing-heading">${esc(copy.closing.title)} <br><em>${esc(copy.closing.accent)}</em></h2><p>${esc(copy.closing.lead)}</p><a class="primary-link" href="${taskRouteHref('check')}" data-task-route="check">${esc(copy.closing.action)} ${arrow}</a></div></section>`;
 }
 
 // The homepage leads with rows a student can still act on: a source checked

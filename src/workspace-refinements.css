@@ -1224,20 +1224,13 @@ html[data-view="tools"] .site #tools {
  #research-explorer .research-filter-drawer {
   margin-block-end: 10px;
  }
- #research-explorer .research-filters {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 10px;
- }
- #research-explorer .research-filters label:last-child {
-  grid-column: 1 / -1;
- }
  #research-explorer .research-filters label {
   gap: 3px;
  }
  #research-explorer .research-filters :is(input, select) {
   min-height: 44px;
-  padding: 8px 10px;
-  font-size: 0.8125rem;
+  padding: 8px 12px;
+  font-size: 0.875rem;
  }
  #research-explorer .research-actions {
   gap: 4px 12px;
@@ -1246,6 +1239,15 @@ html[data-view="tools"] .site #tools {
   font-size: 0.8125rem;
   min-block-size: 36px;
   padding-block: 4px;
+ }
+}
+@media screen and (max-width: 1023px) and (min-width: 640px) {
+ #research-explorer .research-filters {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+ }
+ #research-explorer .research-filters label:last-child {
+  grid-column: 1 / -1;
  }
 }
 
@@ -1311,6 +1313,9 @@ html[data-view="tools"] .site #tools {
 .site .account-dialog {
  padding: clamp(18px, 3vw, 26px);
  border-color: var(--line-strong);
+ max-block-size: min(92dvh, 740px);
+ overflow-y: auto;
+ overscroll-behavior: contain;
 }
 .site .account-dialog .bx-dialog-head {
  display: flex;
@@ -1412,14 +1417,28 @@ html[lang="ps"] :is(body, h1, h2, h3, h4, p, li, a, button, label, input, select
  letter-spacing: 0;
 }
 html[lang="ps"] .site :is(h1, h2, h3) {
- line-height: 1.5;
+ line-height: 1.54;
+}
+html[lang="fa"] .site :is(h1, h2, h3) {
+ line-height: 1.44;
+}
+html[lang="ps"] .site :is(p, li) {
+ line-height: 1.66;
 }
 :is(.site, #student-dashboard) :is(input[type="url"], input[type="email"], input[type="date"], input[type="number"]) {
  direction: ltr;
  unicode-bidi: isolate;
 }
-html[dir="rtl"] :is(.site, #student-dashboard) :is(input[type="url"], input[type="email"], input[type="date"], input[type="number"]) {
- text-align: end;
+:is(.site, #student-dashboard) input[type="password"] {
+ direction: ltr;
+ unicode-bidi: isolate;
+}
+/* VIS-08: Inherently LTR URL, email and password fields align left even in RTL locales so caret and prefixes start naturally. */
+html[dir="rtl"] :is(.site, #student-dashboard) :is(input[type="url"], input[type="email"], input[type="password"]) {
+ text-align: left;
+}
+html[dir="rtl"] :is(.site, #student-dashboard) :is(input[type="date"], input[type="number"]) {
+ text-align: left;
 }
 :is(.site, #student-dashboard) :is(time, .v0-story-count, .v0-index, .aw-digest, .dashboard-progress-count, .bx-footer-base span) {
  unicode-bidi: isolate;
@@ -1437,3 +1456,370 @@ html[dir="rtl"] :is(.site, #student-dashboard) :is(input[type="url"], input[type
 #analysis-consent > .primary-link[type="submit"] {
  transition: none;
 }
+
+/* ---------- 12. Mission 19 Visual Quality, Responsive & Trilingual Refinements (VIS-01..VIS-10) ---------- */
+
+/* VIS-01 & VIS-10: Balanced headings & zero overflow at 200% text zoom */
+.site :is(h1, h2) {
+ text-wrap: balance;
+}
+.site .header {
+ flex-wrap: wrap;
+ row-gap: 8px;
+}
+.site .editorial-nav {
+ flex-wrap: wrap;
+ min-inline-size: 0;
+}
+.site .header-tools {
+ flex-wrap: wrap;
+ min-inline-size: 0;
+ max-inline-size: 100%;
+}
+
+/* VIS-02: Homepage readiness illustration legibility, contrast & example badge clarity */
+.site .v0-story-visual {
+ height: auto;
+ min-height: 500px;
+ padding-block: 14px 42px;
+}
+.site .v0-divider {
+ margin: 10px 0 9px;
+}
+.site .v0-status-list {
+ gap: 9px;
+ margin-top: 9px;
+}
+.site .v0-float {
+ border-color: #c8d5e8;
+ box-shadow: 0 8px 22px rgba(30, 58, 95, .09);
+}
+.site .v0-float-a { top: 10px; right: -10px; }
+.site .v0-float-b { bottom: 52px; right: -10px; }
+.site .v0-float-c { top: 154px; left: -12px; }
+.site .v0-story-chapters {
+ padding-inline-end: 8px;
+}
+.site .v0-float-copy span {
+ font-size: 12px;
+ color: #334155;
+}
+.site .v0-float-copy strong {
+ font-size: 12.5px;
+ color: var(--ink);
+}
+.site .v0-brand small {
+ font-size: 12px;
+ color: #334155;
+}
+.site .v0-card-top .v0-example-label {
+ padding: 3px 9px;
+ border: 1px solid var(--line-strong);
+ border-radius: var(--r-pill);
+ background: var(--paper-2);
+ color: var(--navy);
+ font-size: 11.5px;
+ font-weight: 700;
+ line-height: 1.3;
+ white-space: nowrap;
+}
+.site .v0-overline {
+ font-size: 12px;
+ color: #334155;
+}
+.site .v0-card-intro p {
+ font-size: 12.5px;
+ color: #334155;
+}
+.site .v0-status-head {
+ font-size: 12.5px;
+}
+.site .v0-status-head span:last-child {
+ color: #334155;
+ font-weight: 600;
+}
+.site .v0-status-text {
+ font-size: 12.5px;
+}
+.site .v0-status-text small {
+ font-size: 12px;
+ color: #334155;
+}
+.site .v0-status-pill {
+ font-size: 12px;
+ padding: 4px 9px;
+}
+.site .v0-card-bottom {
+ font-size: 12px;
+ color: #334155;
+}
+.site .v0-caption,
+.site .v0-index {
+ font-size: 12px;
+ color: #334155;
+}
+@media (max-width: 760px) {
+ .site .v0-story-visual {
+  padding-block: 4px 32px;
+ }
+ .site .v0-card-top {
+  flex-wrap: wrap;
+  gap: 6px 10px;
+ }
+}
+
+/* VIS-03: Document-first mobile usability — earlier upload & manual-profile alternative */
+.site #documents > h2 {
+ margin-block: 0 4px;
+}
+.site #documents .document-limits {
+ margin: 0 0 8px;
+ font-size: var(--text-caption);
+ color: var(--muted);
+ line-height: 1.5;
+}
+.site #documents .document-quick-alt {
+ margin: 0 0 12px;
+ font-size: var(--text-caption);
+}
+.site #documents .document-quick-alt a {
+ display: inline-flex;
+ align-items: center;
+ gap: 5px;
+ min-block-size: 32px;
+ padding: 3px 10px;
+ border: 1px solid var(--line-strong);
+ border-radius: var(--r-pill);
+ background: var(--paper-2);
+ color: var(--navy);
+ font-weight: 600;
+ text-decoration: none;
+}
+.site #documents .document-quick-alt a:hover {
+ background: var(--surface);
+ border-color: var(--navy);
+}
+.site #documents .document-privacy-note {
+ margin: 4px 0 0;
+ padding: 9px 12px;
+ border: 1px solid var(--line);
+ border-inline-start: 3px solid var(--navy);
+ border-radius: var(--r-sm);
+ background: var(--paper-2);
+ font-size: var(--text-caption);
+ color: var(--ink-2);
+ line-height: 1.52;
+}
+.site #documents .document-stage-list {
+ margin-block: 12px;
+}
+.site #documents .document-format {
+ margin-block: 12px;
+}
+@media (max-width: 680px) {
+ #tools .workspace > #documents-mount:not(:empty) {
+  padding-block-start: 4px;
+ }
+ #tools .workspace #documents .sign-in-action {
+  padding: 11px 12px;
+  gap: 8px;
+ }
+ #tools .workspace #documents .sign-in-action > p:first-child {
+  margin: 0;
+  font-size: var(--text-caption);
+  line-height: 1.45;
+ }
+ #tools .workspace #documents .sign-in-keep {
+  font-size: var(--text-caption);
+ }
+ #tools .workspace #documents .sign-in-keep > small {
+  font-size: 0.75rem;
+  line-height: 1.42;
+ }
+ #tools .workspace #documents .sign-in-action button[data-action="sign-in"] {
+  min-block-size: 44px;
+ }
+ #tools .workspace #documents .sign-in-action button[data-action="sign-in-email"] {
+  min-block-size: 36px;
+  padding-block: 4px;
+  justify-self: start;
+ }
+ .site #documents .document-stage-list {
+  margin-block: 10px;
+ }
+ .site #documents .document-stage-list li {
+  padding: 8px 10px;
+  gap: 7px;
+  font-size: 0.78rem;
+  line-height: 1.3;
+ }
+ .site #documents .document-stage-list li > span:first-child {
+  inline-size: 24px;
+  block-size: 24px;
+  font-size: 11px;
+ }
+ .site #documents .document-dropzone {
+  padding: 12px;
+ }
+}
+
+/* VIS-04: Readable full-width mobile filters & proper native select chevron spacing */
+@media screen and (max-width: 639px) {
+ #research-explorer .research-filters {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+ }
+ #research-explorer .research-filters label:last-child {
+  grid-column: auto;
+ }
+}
+#research-explorer .research-filters select {
+ appearance: none;
+ -webkit-appearance: none;
+ background-color: var(--surface);
+ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231E3A5F' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+ background-repeat: no-repeat;
+ background-position: right 11px center;
+ background-size: 14px;
+ padding-inline: 12px 34px;
+ text-overflow: ellipsis;
+}
+html[dir="rtl"] #research-explorer .research-filters select {
+ background-position: left 11px center;
+ padding-inline: 12px 34px;
+}
+
+/* VIS-05: Scholarship card hierarchy & scannable warnings */
+#research-explorer .scholarship.research-card {
+ gap: 8px;
+ border-color: var(--line);
+ background: var(--surface);
+}
+#research-explorer .scholarship.research-card h3 {
+ color: var(--ink);
+ font-weight: 500;
+}
+#research-explorer .scholarship.research-card .research-card-provider {
+ margin-block-start: -4px;
+ color: var(--ink-2);
+ font-weight: 500;
+}
+#research-explorer .scholarship.research-card .research-card-tags {
+ padding-block: 2px 8px;
+ border-block-end: 1px solid var(--line);
+}
+#research-explorer .scholarship.research-card .research-card-tags > span:not(.pill) {
+ font-weight: 600;
+ color: var(--ink);
+}
+#research-explorer .scholarship.research-card .research-card-dates {
+ gap: 4px 16px;
+ padding: 6px 10px;
+ border-radius: var(--r-sm);
+ background: var(--paper-2);
+ font-size: 0.8125rem;
+}
+@media (min-width: 560px) {
+ #research-explorer .scholarship.research-card .research-card-dates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+ }
+}
+#research-explorer .scholarship.research-card .research-cautions {
+ border-inline-start: 3px solid var(--warn);
+ background: var(--warn-bg);
+ color: var(--ink-2);
+ padding: 9px 12px;
+}
+#research-explorer .scholarship.research-card .card-bottom a {
+ font-weight: 600;
+}
+#research-explorer .scholarship.research-card button[data-research-prepare] {
+ background: var(--navy);
+ color: #fff;
+ border-color: var(--navy);
+ font-weight: 600;
+}
+#research-explorer .scholarship.research-card button[data-research-prepare]:hover {
+ background: var(--navy-2);
+}
+#research-explorer .scholarship.research-card button[data-research-save] {
+ background: var(--surface);
+ color: var(--navy);
+ border-color: var(--line-strong);
+ font-weight: 600;
+}
+#research-explorer .scholarship.research-card button[data-research-save][aria-pressed="true"] {
+ background: var(--navy-soft);
+ border-color: var(--navy);
+}
+
+/* VIS-06: Workbench design coherence */
+.site #tools .v0-analysis-aside {
+ border-color: var(--line);
+ background: var(--paper-2);
+}
+.site #tools .v0-assessment-main h2 {
+ margin-block: 0 6px;
+}
+.site #tools .assistant-copy {
+ margin-block: 0 12px;
+}
+.site #tools .workspace fieldset {
+ border-color: var(--line);
+ border-radius: var(--r-sm);
+ background: var(--surface);
+}
+
+/* VIS-07: Compact AI consent states while checking or blocked/unavailable */
+.site #analyze-form > .ai-consent[data-state="checking"],
+.site #analyze-form > .ai-consent[data-state="blocked"] {
+ padding: 10px 14px;
+ border-color: var(--line);
+ background: var(--paper-2);
+ display: grid;
+ gap: 4px;
+}
+.site #analyze-form > .ai-consent[data-state="checking"] h3,
+.site #analyze-form > .ai-consent[data-state="blocked"] h3 {
+ margin: 0;
+ font-size: var(--text-caption);
+ font-weight: 700;
+ color: var(--ink-2);
+}
+.site #analyze-form > .ai-consent[data-state="checking"] p,
+.site #analyze-form > .ai-consent[data-state="blocked"] p {
+ margin: 0;
+ font-size: var(--text-caption);
+ line-height: 1.48;
+ color: var(--muted);
+}
+.site #analyze-form > .ai-consent .ai-consent-status:empty {
+ display: none;
+}
+
+/* VIS-09: Mobile navigation alignment & narrow-viewport account dialog polish */
+@media (max-width: 430px) {
+ .site .bx-menu-panel {
+  inset-inline: 14px;
+  inline-size: auto;
+  max-inline-size: calc(100vw - 28px);
+ }
+ .site .account-dialog {
+  padding: 16px 14px max(18px, env(safe-area-inset-bottom));
+ }
+ .site .account-dialog .bx-dialog-head {
+  margin-block-end: 12px;
+  padding-block-end: 10px;
+ }
+ .site .account-dialog .bx-password {
+  gap: 6px;
+ }
+ .site .account-dialog .bx-password-toggle {
+  min-inline-size: 62px;
+  padding-inline: 10px;
+  font-size: var(--text-caption);
+ }
+}
+

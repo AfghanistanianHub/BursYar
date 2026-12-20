@@ -81,17 +81,21 @@ export function mountAiConsent(before,language,{fetchImpl=(...args)=>fetch(...ar
   // Name the provider the server actually offers (Bedrock unless only Groq is on).
   t=consentCopyFor(offer?.provider??null,language);title.textContent=t.title;note.textContent=t.note;
   // A signed-in account the server refuses gets a reason, not a silent gap.
-  if(offer?.blocked){section.hidden=false;make('p',body,offer.blocked==='notEnrolled'?t.notEnrolled:t.loadError);return;}
-  if(offer?.signIn){section.hidden=false;make('p',body,t.signIn);return;}
-  if(offer?.checking){section.hidden=false;make('p',body,t.checking);return;}
-  if(!offer?.available){section.hidden=true;return;}
-  section.hidden=false;
+  // Keep checking and unavailable/blocked states compact so lengthy provider
+  // privacy text never occupies mobile space before the server confirms an offer.
+  if(offer?.blocked){section.hidden=false;section.setAttribute('data-state','blocked');note.hidden=true;make('p',body,offer.blocked==='notEnrolled'?t.notEnrolled:t.loadError);return;}
+  if(offer?.signIn){section.hidden=false;section.setAttribute('data-state','signIn');note.hidden=false;make('p',body,t.signIn);return;}
+  if(offer?.checking){section.hidden=false;section.setAttribute('data-state','checking');note.hidden=true;make('p',body,t.checking);return;}
+  if(!offer?.available){section.hidden=true;section.setAttribute('data-state','hidden');note.hidden=true;return;}
+  section.hidden=false;note.hidden=false;
   if(offer.consent){
+   section.setAttribute('data-state','consented');
    make('p',body,t.given.replace('{date}',formatDate(offer.consent.givenAt,language)).replace('{country}',countryName(offer.consent.country,language)));
    const withdraw=make('button',body,t.withdraw);withdraw.type='button';withdraw.className='secondary';
    withdraw.addEventListener('click',()=>run('DELETE',null,t.withdrawn));
    return;
   }
+  section.setAttribute('data-state','available');
   const adultLabel=make('label',body);adultLabel.className='consent-field';
   const adult=make('input',adultLabel);adult.type='checkbox';adult.name='ai-consent-adult';make('span',adultLabel,t.adult);
   const countryLabel=make('label',body,t.country);
