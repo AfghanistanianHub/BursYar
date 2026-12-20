@@ -12,6 +12,11 @@ function validRequirement(r) {
   return ['minimum_degree','ielts_academic','boolean_exclusion','minimum_gpa','toefl_ibt','work_experience'].includes(r.type);
 }
 const rank = {secondary:0,bachelor:1,master:2,doctorate:3};
+const CREDENTIAL_DEGREE_LEVELS = new Map([
+  ['grade_12_general',0],['grade_12_vocational',0],['class_14_vocational',0],
+  ['bachelor',1],['master',2]
+]);
+const NON_ACADEMIC_CREDENTIALS = new Set(['bachelor_incomplete','medical_doctor','doctor_of_veterinary_medicine','foundation','bridging','transfer_credit']);
 export function usableProfileFact(profile,key) {
   if (!profile || !own(profile,key)) return null;
   const f=profile[key];
@@ -39,8 +44,37 @@ function boundedToeflOverall(v) {
 function boundedToeflSection(v) {
   return Number.isInteger(v) && v>=0 && v<=30;
 }
+const DAY_MS=86400000;
+const MIN_GREGORIAN_EMPLOYMENT_YEAR=1900;
 const isoDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
 const isoClock=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s.replace('Z','.000Z');
+let persianCalendarFormatter=null;
+function solarHijriToGregorian(value) {
+  const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof value==='string'?value:'');
+  if (!match) return null;
+  const jy=Number(match[1]), jm=Number(match[2]), jd=Number(match[3]);
+  if (jy<1||jm<1||jm>12||jd<1||jd>31) return null;
+  try {
+    persianCalendarFormatter ??= new Intl.DateTimeFormat('en-u-ca-persian',{timeZone:'UTC',year:'numeric',month:'numeric',day:'numeric'});
+  } catch { return null; }
+  const parts=ms=>{
+    const values=Object.fromEntries(persianCalendarFormatter.formatToParts(new Date(ms)).map(part=>[part.type,part.value]));
+    return [Number(values.year),Number(values.month),Number(values.day)];
+  };
+  let low=Math.floor(Date.UTC(jy+620,0,1)/DAY_MS), high=Math.floor(Date.UTC(jy+623,0,1)/DAY_MS);
+  if (!Number.isFinite(low)||!Number.isFinite(high)) return null;
+  while (low<=high) {
+    const mid=Math.floor((low+high)/2);
+    const [year,month,day]=parts(mid*DAY_MS);
+    if (year===jy&&month===jm&&day===jd) {
+      const gregorian=new Date(mid*DAY_MS).toISOString().slice(0,10);
+      return isoDate(gregorian)?gregorian:null;
+    }
+    const comparison=(year-jy)*10000+(month-jm)*100+(day-jd);
+    if (comparison<0) low=mid+1; else high=mid-1;
+  }
+  return null;
+}
 function explicitClock(options) {
   const raw=options?.evaluationNow ?? options?.now;
   if (!isoClock(raw)) return null;
@@ -57,16 +91,34 @@ function localCalendarDate(clock, timeZone) {
   const date=`${y}-${m}-${d}`;
   return isoDate(date) ? date : null;
 }
-function subtractMonths(date, months) {
+function shiftMonths(date, months) {
   const d=new Date(date+'T00:00:00Z');
   const day=d.getUTCDate();
-  d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-months);
+  d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+months);
   const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();
   d.setUTCDate(Math.min(day,last));
   return d.toISOString().slice(0,10);
 }
-// Validity uses explicit calendar dates only. An optional reviewed anchor timezone
-// selects the local calendar date; an invalid or unresolved timezone fails closed.
+const subtractMonths=(date,months)=>shiftMonths(date,-months);
+// Every real timezone lies between UTC-12 and UTC+14. When a rule has no
+// reviewed anchor timezone, test every calendar date that instant can have.
+function possibleLocalDates(clock) {
+  const dates=[
+    localCalendarDate(new Date(clock.getTime()-12*3600000),'UTC'),
+    localCalendarDate(clock,'UTC'),
+    localCalendarDate(new Date(clock.getTime()+14*3600000),'UTC')
+  ];
+  return [...new Set(dates.filter(isoDate))].sort();
+}
+function validityOutcome(testDate, anchor, months, inclusive) {
+  if (testDate>anchor) return {status:UNKNOWN,reason:'future_test_date'};
+  const cutoff=subtractMonths(anchor,months);
+  const valid=inclusive ? testDate>=cutoff : testDate>cutoff;
+  return valid ? {status:null} : {status:'not_met',reason:'test_score_expired'};
+}
+// Validity uses explicit calendar dates only. An anchor timezone resolves the
+// local calendar date; without one, only dates whose result is the same in
+// every possible timezone are decided, and a boundary day fails closed.
 function validityCheck(rule, value, options) {
   const w=rule.validityWindow;
   if (w===undefined) return {status:null};
@@ -74,45 +126,124 @@ function validityCheck(rule, value, options) {
       !Number.isInteger(w.monthsValid) || w.monthsValid<1 || w.monthsValid>120 ||
       !['submission_deadline','evaluation_date'].includes(w.anchorKind) || typeof w.boundaryInclusive!=='boolean' ||
       (w.anchorTimezone!==undefined && w.anchorTimezone!==null && !isValidTimezone(w.anchorTimezone))) return {status:UNKNOWN,reason:'unsupported_validity_window'};
-  let anchor=w.anchorDate;
-  if (w.anchorKind==='submission_deadline') { if (!isoDate(anchor)) return {status:UNKNOWN,reason:'unsupported_validity_window'}; }
-  else {
-    if (w.anchorDate!==undefined && !isoDate(w.anchorDate)) return {status:UNKNOWN,reason:'unsupported_validity_window'};
-    const clock=explicitClock(options);
-    if (!clock) return {status:UNKNOWN,reason:'evaluation_clock_unavailable'};
-    anchor=w.anchorTimezone!==undefined && w.anchorTimezone!==null
-      ? localCalendarDate(clock,w.anchorTimezone)
-      : clock.toISOString().slice(0,10);
-    if (!isoDate(anchor)) return {status:UNKNOWN,reason:'unsupported_validity_window'};
+  if (w.anchorKind==='submission_deadline') {
+    if (!isoDate(w.anchorDate)) return {status:UNKNOWN,reason:'unsupported_validity_window'};
+    if (!isoDate(value.testDate)) return {status:UNKNOWN,reason:'missing_test_date'};
+    return validityOutcome(value.testDate,w.anchorDate,w.monthsValid,w.boundaryInclusive);
   }
+  if (w.anchorDate!==undefined && !isoDate(w.anchorDate)) return {status:UNKNOWN,reason:'unsupported_validity_window'};
+  const clock=explicitClock(options);
+  if (!clock) return {status:UNKNOWN,reason:'evaluation_clock_unavailable'};
   if (!isoDate(value.testDate)) return {status:UNKNOWN,reason:'missing_test_date'};
-  if (value.testDate>anchor) return {status:UNKNOWN,reason:'future_test_date'};
-  const cutoff=subtractMonths(anchor,w.monthsValid);
-  const valid=w.boundaryInclusive ? value.testDate>=cutoff : value.testDate>cutoff;
-  return valid ? {status:null} : {status:'not_met',reason:'test_score_expired'};
+  if (w.anchorTimezone!==undefined && w.anchorTimezone!==null) {
+    const anchor=localCalendarDate(clock,w.anchorTimezone);
+    if (!isoDate(anchor)) return {status:UNKNOWN,reason:'unsupported_validity_window'};
+    return validityOutcome(value.testDate,anchor,w.monthsValid,w.boundaryInclusive);
+  }
+  const outcomes=possibleLocalDates(clock).map(anchor=>validityOutcome(value.testDate,anchor,w.monthsValid,w.boundaryInclusive));
+  if (!outcomes.length) return {status:UNKNOWN,reason:'unsupported_validity_window'};
+  const first=outcomes[0];
+  if (outcomes.every(outcome=>outcome.status===first.status&&outcome.reason===first.reason)) return first;
+  return {status:UNKNOWN,reason:'unresolved_validity_timezone'};
 }
-// Merge overlapping inclusive [startDate, endDate] intervals and sum whole calendar months.
-function mergedExperienceMonths(periods) {
+// A stored expiry date is used only when its meaning is decidable. A reported
+// (unverified) expiry never becomes an automatic rejection, and no implicit
+// clock is used.
+function testExpiryCheck(profile, options, rule) {
+  const raw=profile?.testExpiry;
+  if (!raw || typeof raw!=='object' || raw.value===null || raw.value===undefined) return {status:null};
+  const f=usableProfileFact(profile,'testExpiry');
+  if (!f) return {status:UNKNOWN,reason:'conflicting_or_ambiguous'};
+  if (!isoDate(f.value)) return {status:UNKNOWN,reason:'invalid_test_expiry'};
+  const clock=explicitClock(options);
+  if (!clock) return {status:UNKNOWN,reason:'evaluation_clock_unavailable'};
+  const timezone=rule?.validityWindow?.anchorTimezone;
+  let dates;
+  if (timezone!==undefined && timezone!==null) {
+    if (!isValidTimezone(timezone)) return {status:UNKNOWN,reason:'unsupported_validity_window'};
+    const local=localCalendarDate(clock,timezone);
+    if (!isoDate(local)) return {status:UNKNOWN,reason:'unsupported_validity_window'};
+    dates=[local];
+  } else {
+    dates=possibleLocalDates(clock);
+  }
+  const outcomes=dates.map(day=>f.value<day?'expired':'valid');
+  if (!outcomes.length) return {status:UNKNOWN,reason:'unsupported_validity_window'};
+  if (!outcomes.every(outcome=>outcome===outcomes[0])) return {status:UNKNOWN,reason:'unresolved_validity_timezone'};
+  if (outcomes[0]==='valid') return {status:null};
+  const verified=['document_extracted','issuer_verified'].includes(f.origin)&&f.verificationStatus==='verified';
+  if (!verified) return {status:UNKNOWN,reason:'unverified_test_expiry'};
+  return {status:'not_met',reason:'test_score_expired'};
+}
+function normalizeEmploymentPeriod(period) {
+  if (!period || typeof period!=='object' || Array.isArray(period)) return {reason:'invalid_employment_dates'};
+  let calendar=period.calendar;
+  const startCalendar=period.startCalendar, endCalendar=period.endCalendar;
+  const calendars=['gregorian','solar_hijri'];
+  if (calendar!==undefined && calendar!==null && !calendars.includes(calendar)) return {reason:'invalid_employment_calendar'};
+  if (startCalendar!==undefined || endCalendar!==undefined) {
+    if (!calendars.includes(startCalendar)||startCalendar!==endCalendar) return {reason:'invalid_employment_calendar'};
+    if (calendar!==undefined&&calendar!==null&&calendar!==startCalendar) return {reason:'invalid_employment_calendar'};
+    calendar=startCalendar;
+  }
+  const startRaw=period.startDate, endRaw=period.endDate;
+  if (typeof startRaw!=='string'||typeof endRaw!=='string') return {reason:'invalid_employment_dates'};
+  if (calendar==='solar_hijri') {
+    const startDate=solarHijriToGregorian(startRaw), endDate=solarHijriToGregorian(endRaw);
+    if (!startDate||!endDate||startDate>endDate) return {reason:'invalid_employment_dates'};
+    return {startDate,endDate};
+  }
+  if (!isoDate(startRaw)||!isoDate(endRaw)||startRaw>endRaw) return {reason:'invalid_employment_dates'};
+  if (Number(startRaw.slice(0,4))<MIN_GREGORIAN_EMPLOYMENT_YEAR||Number(endRaw.slice(0,4))<MIN_GREGORIAN_EMPLOYMENT_YEAR) {
+    return {reason:calendar==='gregorian'?'invalid_employment_calendar':'ambiguous_employment_calendar'};
+  }
+  return {startDate:startRaw,endDate:endRaw};
+}
+// Merge overlapping inclusive [startDate, endDate] intervals after calendar
+// normalisation, so the same job in two calendars is counted once. Whole
+// calendar months preserve the existing definition for aligned intervals.
+// Leftover days are never silently dropped: universal 28-31 day month bounds
+// can decide clear cases, but an in-between total stays unknown because no
+// month-counting policy has been approved.
+function mergedExperienceDuration(periods) {
   const intervals=[];
   for (const p of periods) {
     if (!p || typeof p!=='object' || Array.isArray(p) || !isoDate(p.startDate) || !isoDate(p.endDate) || p.startDate>p.endDate) return null;
-    intervals.push([Date.parse(p.startDate+'T00:00:00Z'), Date.parse(p.endDate+'T00:00:00Z')+86400000]);
+    intervals.push([Date.parse(p.startDate+'T00:00:00Z'), Date.parse(p.endDate+'T00:00:00Z')+DAY_MS, p.startDate, p.endDate]);
   }
   intervals.sort((a,b)=>a[0]-b[0]);
   const merged=[];
   for (const iv of intervals) {
     if (!merged.length || iv[0]>merged[merged.length-1][1]) merged.push([...iv]);
-    else merged[merged.length-1][1]=Math.max(merged[merged.length-1][1],iv[1]);
+    else if (iv[1]>merged[merged.length-1][1]) merged[merged.length-1]=[merged[merged.length-1][0],iv[1],merged[merged.length-1][2],iv[3]];
   }
-  let totalMonths=0;
-  for (const [startMs,endExclusiveMs] of merged) {
+  let wholeMonths=0, leftoverDays=0, totalDays=0;
+  for (const [startMs,endExclusiveMs,startDate] of merged) {
+    totalDays+=(endExclusiveMs-startMs)/DAY_MS;
     const s=new Date(startMs), e=new Date(endExclusiveMs);
-    const months=(e.getUTCFullYear()-s.getUTCFullYear())*12+(e.getUTCMonth()-s.getUTCMonth())+(e.getUTCDate()>=s.getUTCDate()?0:-1);
-    totalMonths+=Math.max(0,months);
+    const months=Math.max(0,(e.getUTCFullYear()-s.getUTCFullYear())*12+(e.getUTCMonth()-s.getUTCMonth())+(e.getUTCDate()>=s.getUTCDate()?0:-1));
+    wholeMonths+=months;
+    const anchorEndMs=Date.parse(shiftMonths(startDate,months)+'T00:00:00Z');
+    leftoverDays+=Math.max(0,Math.round((endExclusiveMs-anchorEndMs)/DAY_MS));
   }
-  return totalMonths;
+  return {wholeMonths,leftoverDays,totalDays};
+}
+function credentialDegreeConflict(profile,degree,credential,completion) {
+  const hasValue=key=>!!profile&&own(profile,key)&&!!profile[key]&&typeof profile[key]==='object'&&profile[key].value!==null&&profile[key].value!==undefined;
+  if ((hasValue('credentialType')&&!usableProfileFact(profile,'credentialType'))||
+      (hasValue('completion')&&!usableProfileFact(profile,'completion'))) return true;
+  if (credential===undefined||credential===null) return false;
+  if (NON_ACADEMIC_CREDENTIALS.has(credential)) return true;
+  const credentialLevel=CREDENTIAL_DEGREE_LEVELS.get(credential);
+  if (credentialLevel===undefined) return true;
+  const degreeLevel=rank[degree];
+  if (credentialLevel===degreeLevel) return ['in_progress','interrupted'].includes(completion);
+  if (credentialLevel>degreeLevel) return !['in_progress','interrupted'].includes(completion);
+  return true;
 }
 // Date-sensitive employment always needs an explicit authoritative clock.
+// Completeness flags are usable only on document- or issuer-verified histories;
+// a self-declared flag never turns a short self-report into a rejection.
 function evaluateWorkExperience(requirement, profile, options) {
   const raw=profile?.workExperience;
   if (raw && typeof raw==='object' && raw.verificationStatus==='unreviewed') return {status:UNKNOWN,reason:'unreviewed_employment_evidence'};
@@ -134,9 +265,9 @@ function evaluateWorkExperience(requirement, profile, options) {
   const evalDay=clock.toISOString().slice(0,10);
   const qualifying=[];
   for (const period of f.value) {
-    if (!period || typeof period!=='object' || Array.isArray(period) || !isoDate(period.startDate) || !isoDate(period.endDate) || period.startDate>period.endDate)
-      return {status:UNKNOWN,reason:'invalid_employment_dates'};
-    if (period.startDate>evalDay || period.endDate>evalDay) return {status:UNKNOWN,reason:'future_employment_evidence'};
+    const normalized=normalizeEmploymentPeriod(period);
+    if (normalized.reason) return {status:UNKNOWN,reason:normalized.reason};
+    if (normalized.startDate>evalDay || normalized.endDate>evalDay) return {status:UNKNOWN,reason:'future_employment_evidence'};
     if (requirement.requireVerifiedEmployerLetter===true && period.employerLetterVerified!==true)
       return {status:UNKNOWN,reason:'unreviewed_employment_evidence'};
     if (requirement.employmentType==='full_time') {
@@ -149,18 +280,29 @@ function evaluateWorkExperience(requirement, profile, options) {
       if (period.postGraduation===false) continue;
       return {status:UNKNOWN,reason:'ambiguous_post_graduation_status'};
     }
-    qualifying.push(period);
+    qualifying.push(normalized);
   }
-  const months=mergedExperienceMonths(qualifying);
-  if (months===null) return {status:UNKNOWN,reason:'invalid_employment_dates'};
-  if (months>=requirement.minimumMonths && (f.value.length>0 || requirement.minimumMonths===0))
+  const duration=mergedExperienceDuration(qualifying);
+  if (duration===null) return {status:UNKNOWN,reason:'invalid_employment_dates'};
+  const minimum=requirement.minimumMonths;
+  if (duration.wholeMonths>=minimum && (f.value.length>0 || minimum===0))
     return {status:'met',reason:'work_experience_met'};
-  // Incomplete histories stay unknown unless completeness is explicitly established.
-  const historyComplete=f.historyComplete===true || f.complete===true || f.completeness==='complete';
+  // Incomplete histories stay unknown unless verified evidence establishes completeness.
+  const verifiedHistory=['document_extracted','issuer_verified'].includes(f.origin)&&f.verificationStatus==='verified';
+  const historyComplete=verifiedHistory && (f.historyComplete===true || f.complete===true || f.completeness==='complete');
   if (!historyComplete) return {status:UNKNOWN,reason:'incomplete_work_experience_history'};
-  return {status:'not_met',reason:'work_experience_not_met'};
+  // Aligned whole-month intervals keep their exact existing comparison.
+  if (duration.leftoverDays===0) return {status:'not_met',reason:'work_experience_not_met'};
+  // Leftover days are checked only against universal calendar-month bounds,
+  // not an unapproved day-to-month conversion policy.
+  if (duration.totalDays<minimum*28) return {status:'not_met',reason:'work_experience_not_met'};
+  if (duration.totalDays>=minimum*31) return {status:'met',reason:'work_experience_met'};
+  return {status:UNKNOWN,reason:'employment_duration_policy_unresolved'};
 }
 const components=['reading','listening','writing','speaking'];
+// Acknowledged audit A-1 / LIM-V4-01: when a reviewed rule sets both a uniform
+// minimum and a per-section/band map, the stricter value applies via Math.max.
+// Invalid or wrong-family threshold shapes still fail closed above.
 function thresholds(rule, toefl) {
   const [uniform,map,valid]=toefl ? ['eachSectionMin','sectionMins',boundedToeflSection] : ['eachBandMin','bandMins',boundedScore];
   if (own(rule,toefl?'eachBandMin':'eachSectionMin') || own(rule,toefl?'bandMins':'sectionMins')) return null;
@@ -188,10 +330,10 @@ function evaluateRequirement(requirement,profile,options) {
     const credential = usableProfileFact(profile,'credentialType')?.value;
     const completion = usableProfileFact(profile,'completion')?.value;
     // Highest award and most recent study are separate fields, not linked records.
-    // A partial credential at the claimed award level needs clarification; it
-    // does not prove the student lacks an earlier, separate award.
-    if ((credential==='bachelor_incomplete' && f.value==='bachelor') ||
-        (credential===f.value && ['interrupted','in_progress'].includes(completion))) {
+    // Cross-check an Afghan credential type when it is present: a first
+    // professional degree, vocational/partial credential or conflicting award
+    // level cannot establish a definitive academic degree comparison.
+    if (credentialDegreeConflict(profile,f.value,credential,completion)) {
       return result(id,UNKNOWN,'conflicting_or_ambiguous');
     }
     return result(id,rank[f.value]>=rank[requirement.minimum]?'met':'not_met','degree_comparison',f.claimIds??[]);
@@ -227,7 +369,10 @@ function evaluateRequirement(requirement,profile,options) {
     const validity=validityCheck(requirement,v,options);
     if (validity.status) return result(id,validity.status,validity.reason,f.claimIds??[]);
     const pass=v.overall>=requirement.overallMin && names.every(n=>v.sections[n]>=minimum(n));
-    return result(id,pass?'met':'not_met',pass?'test_thresholds_met':'test_thresholds_not_met',f.claimIds??[]);
+    if (!pass) return result(id,'not_met','test_thresholds_not_met',f.claimIds??[]);
+    const expiry=testExpiryCheck(profile,options,requirement);
+    if (expiry.status) return result(id,expiry.status,expiry.reason,f.claimIds??[]);
+    return result(id,'met','test_thresholds_met',f.claimIds??[]);
   }
   const minimum=thresholds(requirement,false);
   if (requirement.test!=='IELTS Academic' || !boundedScore(requirement.overallMin) || !minimum)
@@ -247,7 +392,10 @@ function evaluateRequirement(requirement,profile,options) {
   const validity=validityCheck(requirement,v,options);
   if (validity.status) return result(id,validity.status,validity.reason,f.claimIds??[]);
   const pass=v.overall>=requirement.overallMin && names.every(n=>v.bands[n]>=minimum(n));
-  return result(id,pass?'met':'not_met',pass?'test_thresholds_met':'test_thresholds_not_met',f.claimIds??[]);
+  if (!pass) return result(id,'not_met','test_thresholds_not_met',f.claimIds??[]);
+  const expiry=testExpiryCheck(profile,options,requirement);
+  if (expiry.status) return result(id,expiry.status,expiry.reason,f.claimIds??[]);
+  return result(id,'met','test_thresholds_met',f.claimIds??[]);
 }
 export function assessRequirement(requirement,profile,options) {
   const evaluated=evaluateRequirement(requirement,profile,options);
