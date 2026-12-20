@@ -71,15 +71,21 @@ try {
     await page.keyboard.press('Escape');
     await expect(dialog).not.toHaveAttribute('open', '');
     await expect(trigger).toBeFocused();
+    // The dialog close event is queued, and its handler closes the details and
+    // restores focus to the summary. Wait for that state before changing the
+    // route, otherwise a late close event can steal focus from the heading.
+    await expect(page.locator('.site details.account')).not.toHaveAttribute('open', '');
 
     // 6. Verify programmatic route focus (.is-route-focus) never suppresses genuine
     // keyboard focus rings when the user navigates via Tab/Shift+Tab.
-    await page.goto(origin + '/#/find');
-    const workbenchTitle = page.locator('#bx-workbench-title');
-    await expect(workbenchTitle).toBeVisible();
-    // Wait for the route-focus state before sending keyboard input. Pressing
+    // Change the hash in the current document so the real hashchange route
+    // handler runs (a fresh page load intentionally skips route focus). Then
+    // wait for the route-focus state before sending keyboard input: pressing
     // Tab before the route sets focus on the heading makes the next focus
     // target differ between a busy and an idle machine.
+    await page.evaluate(() => { location.hash = '#/find'; });
+    const workbenchTitle = page.locator('#bx-workbench-title');
+    await expect(workbenchTitle).toBeVisible();
     await expect(workbenchTitle).toHaveClass(/is-route-focus/);
     await expect(workbenchTitle).toBeFocused();
     await page.keyboard.press('Tab');
