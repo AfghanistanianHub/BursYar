@@ -563,6 +563,7 @@ document.addEventListener('click',event=>{
  if(link?.matches('.site > .skip-link')){
   event.preventDefault();
   const target=document.querySelector(document.documentElement.dataset.view==='tools'?'#bx-workbench-title':'#top');
+  target?.classList.remove('is-route-focus');
   target?.focus({preventScroll:true});
   target?.scrollIntoView({behavior:'instant',block:'start'});
  }else if(href&&href===location.hash){
@@ -603,13 +604,31 @@ function renderAccountControls(){
  const account=root.closest('details');
  const dialog=account?.querySelector('.account-dialog');
  const trigger=account?.querySelector('summary');
+ // Select the intentional primary control inside #account-controls in explicit
+ // priority order rather than a single comma-separated querySelector (which
+ // follows DOM order and would match the header close button first).
+ const firstDialogFocus=()=>{
+  if(!dialog)return null;
+  const controls=dialog.querySelector('#account-controls');
+  return controls?.querySelector('.bx-auth-primary:not([hidden]):not(:disabled)')
+   ??controls?.querySelector('input[type="email"]:not([hidden]):not(:disabled)')
+   ??controls?.querySelector('input[autocomplete="current-password"]:not([hidden]):not(:disabled)')
+   ??controls?.querySelector('button:not([hidden]):not(:disabled), a[href], input:not([hidden]):not(:disabled)')
+   ??dialog.querySelector('.bx-auth-browse:not([hidden]):not(:disabled)')
+   ??dialog.querySelector('.bx-dialog-close:not([hidden]):not(:disabled)');
+ };
  if(dialog&&!trigger.hasAttribute('aria-haspopup')){
   trigger.setAttribute('aria-haspopup','dialog');
   account.addEventListener('toggle',()=>{
    if(account.open&&!dialog.open){
     dialog.showModal();
+    firstDialogFocus()?.focus({preventScroll:true});
     requestAnimationFrame(()=>{
-     if(dialog.open&&!dialog.contains(document.activeElement))dialog.querySelector('button:not([hidden]):not(:disabled),a[href]')?.focus({preventScroll:true});
+     if(!dialog.open)return;
+     const active=document.activeElement;
+     if(!dialog.contains(active)||active===dialog||active?.classList?.contains('bx-dialog-close')){
+      firstDialogFocus()?.focus({preventScroll:true});
+     }
     });
    }
    else if(!account.open&&dialog.open)dialog.close();
@@ -635,6 +654,8 @@ function renderAccountControls(){
  if(dialog){
   dialog.querySelector('h2').textContent=copy.title;
   dialog.querySelector('.bx-auth-browse').textContent=signedIn?copy.close:copy.browse;
+  const closeBtn=dialog.querySelector('.bx-dialog-close');
+  if(closeBtn)closeBtn.setAttribute('aria-label',copy.close);
  }
  mountAccountPanel(root,{
   language:state.language,signedIn,account:signedInAccount,displayName:signedInName,
@@ -643,7 +664,7 @@ function renderAccountControls(){
   onAccountChanged:()=>{void refreshAccount();},
   onError:recordClientError
  });
- if(dialog?.open&&hadDialogFocus&&!dialog.contains(document.activeElement))dialog.querySelector('button:not([hidden]):not(:disabled),a[href]')?.focus({preventScroll:true});
+ if(dialog?.open&&hadDialogFocus&&!dialog.contains(document.activeElement))firstDialogFocus()?.focus({preventScroll:true});
 }
 // A verification check or a link changes the account without a new sign-in, so
 // Firebase sends no auth-state event: read the account again and redraw.

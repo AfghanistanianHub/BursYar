@@ -462,6 +462,8 @@ try {
    await page.locator('#language').selectOption(language==='en'?'fa':'en');await expect(page.locator('#requirements')).toHaveAttribute('readonly','');await expect(page.locator('#source-approved')).not.toBeChecked();await page.locator('#language').selectOption(language);
    await page.locator('#source-approved').check();await submit.click();await expect(page.locator('.criterion')).toBeVisible();await expect(page.locator('#eligibility-result')).toBeVisible();
   }
+  // Consent toggles change both foreground and background. Avoid low-contrast interpolated colors.
+  expect(await page.locator('#analysis-consent > .primary-link[type="submit"]').evaluate(el=>getComputedStyle(el).transitionProperty)).toBe('none');
   const importedAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();expect(importedAxe.violations).toEqual([]);
   if(width===390)await page.screenshot({path:`verification/artifacts/${language}-supplied-source-390.png`,fullPage:true});
   report.recoveryCases=(report.recoveryCases??0)+1;
