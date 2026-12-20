@@ -1,0 +1,1 @@
+Account dialog focus, late-rerender, Escape restoration, and keyboard focus-ring checks passed (en/fa/ps x 390/1440).

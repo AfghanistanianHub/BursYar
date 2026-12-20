@@ -1,0 +1,77 @@
+# Mission 21 — Protected Preview
+
+- **Date verified:** 2026-12-20 (UTC)
+- **Repository:** `AfghanistanianHub/BursYar`
+- **Candidate branch:** `work/mission21-final-protected-preview` (isolated, pushed to `origin`)
+- **Code commit deployed for preview:** `6a904551a48835fbf8cfb18405193da17ceebc28`
+- **Baseline / Mission 18 RC:** `fbf4ab6582ecb22d24f03a9de7ff1a484cad8a1d`
+- **Audited Mission 19 commit:** `af4df23f35872c214fad03309ae91b9d1f840821`
+- **Documentation commit:** follows on the same branch; it changes `docs/mission21/` only and does not change the frontend build inputs.
+
+## 1. Direct protected preview URL
+
+**Open with an authorized Vercel account (existing deployment protection is unchanged):**
+
+- **Branch preview alias (always serves the newest preview of this branch):**
+  `https://bursyar-git-work-mission21-final-p-696c3f-afghan-hub-s-projects.vercel.app`
+- **Deployment URL for code commit `6a90455` (verified READY):**
+  `https://bursyar-omrns5kmx-afghan-hub-s-projects.vercel.app`
+
+The alias and deployment hostnames are **protected**. Unauthenticated checks on 2026-12-20 returned `302` redirects to `https://vercel.com/sso-api?...` for `/` and `/health` on both hostnames. This is the existing Vercel deployment protection; Mission 21 did **not** change it, disable it or bypass it with a token.
+
+## 2. Frontend preview verification (Vercel)
+
+Read through the connected Vercel integration for project `bursyar` (`prj_doNm7kwcWaHXg66t1bJOfEo3XRTQ`, team `team_Y05xe0lqP2ATXkB4JLUNycKQ` / `afghan-hub-s-projects`, GitHub repo id `1433939769`):
+
+| Field | Observed value |
+|---|---|
+| Deployment ID | `dpl_91oVJ5XtDveeFwsdS5FXkHuLnzJR` |
+| Deployment URL | `bursyar-omrns5kmx-afghan-hub-s-projects.vercel.app` |
+| Branch alias | `bursyar-git-work-mission21-final-p-696c3f-afghan-hub-s-projects.vercel.app` |
+| `gitSource.ref` | `work/mission21-final-protected-preview` |
+| `gitSource.sha` / `meta.githubCommitSha` | `6a904551a48835fbf8cfb18405193da17ceebc28` — **equals the branch head pushed to `origin`** |
+| State | `READY` (created 20:56:48 UTC, ready 20:57:19 UTC, 2026-12-20) |
+| Target / substate | `null` (preview) / `STAGED` — **not production** |
+| Project production branch | `main` at `c0b52e954389ab2ba1b6a1fee7a994497a1d5254` (unchanged) |
+| Deployment protection | Project `ssoProtection.deploymentType: "all"` (unchanged; unauth probe returned 302 to Vercel SSO) |
+
+The branch preview built successfully from commit `6a90455`; its frontend build SHA equals the pushed branch head. A docs-only follow-up commit on the same branch produces another preview from the same code tree; confirm the active deployment's Git commit SHA is that final branch head in Vercel before the owner smoke test.
+
+**Preview routing (`vercel.json`, unchanged):** only the production host `bursyar.vercel.app` rewrites `/api/*` and `/health` to `https://bursyar-api.onrender.com`. Every other (preview) host rewrites `/api/*` and `/health` to `https://bursyar-release-review.onrender.com`. So the protected preview uses the review backend, never the production backend.
+
+## 3. Backend review service verification (`bursyar-release-review`)
+
+`GET https://bursyar-release-review.onrender.com/health` read on 2026-12-20:
+
+```json
+{"ok":true,"capabilities":{"build":{"commit":"fbf4ab6582ecb22d24f03a9de7ff1a484cad8a1d"},"localAssessment":{"available":true,"externalInference":false},"sourceRetrieval":{"available":true,"trust":"public_web_unverified"},"documentStorage":{"available":true},"planStorage":{"available":true},"meta":{"state":"disabled","reason":"provider_config_missing","actionable":"Provision an owner-only provider config file and set BURSYAR_PROVIDER_CONFIG. Deterministic features remain available.","inferenceVerified":false},"deterministicOnly":true,"inferenceVerified":false,"groqConsent":{"offered":false,"reason":"provider_not_enabled"}}}
+```
+
+| Check | Result |
+|---|---|
+| Backend service | `bursyar-release-review` (Render review service) |
+| Backend health SHA (`capabilities.build.commit`) | `fbf4ab6582ecb22d24f03a9de7ff1a484cad8a1d` = Mission 18 RC, the exact baseline of this candidate |
+| Required capabilities | `localAssessment.available: true`, `sourceRetrieval.available: true`, `documentStorage.available: true`, `planStorage.available: true`; `meta.state: disabled`; `groqConsent.offered: false` (no paid provider) |
+| Compatibility decision | **Reuse the existing review backend.** `git diff --name-only fbf4ab6..6a90455 -- engine api scripts data database firebase.json firebase.emulator.json firestore.rules render.yaml package-lock.json` is empty; Mission 19 and 21 changed frontend/docs/tests only. The review backend already runs the exact baseline commit, and the candidate needs no new backend capability. |
+| Backend deploy needed? | **No.** No Render connector/credentials were needed or used, and no Render service was modified. |
+| Production backend `bursyar-api` | Read-only health check observed `ok: true`, `capabilities.build.commit: c0b52e954389ab2ba1b6a1fee7a994497a1d5254`, `groqConsent.offered: true` (production baseline). **Not modified.** |
+
+**Health-through-preview check:** the preview `/health` rewrite points to the review backend (see `vercel.json`). The sandbox could not call the protected preview `/health` without bypassing Vercel Authentication and did not do so. The owner should confirm in the authorized browser session that `https://<preview-alias>/health` returns `capabilities.build.commit = fbf4ab6582ecb22d24f03a9de7ff1a484cad8a1d` and the capabilities above.
+
+## 4. What the owner should verify on the preview
+
+1. Sign in to Vercel with an authorized owner account and open the branch preview alias. Confirm the Vercel protection prompt appears (it was not disabled).
+2. Confirm the Vercel deployment's Git commit SHA equals the final Mission 21 branch head pushed to `origin`.
+3. Open `/health` in the same authorized session: `ok: true`, backend SHA `fbf4ab65...`, `documentStorage`/`planStorage`/`localAssessment` available, `groqConsent.offered: false`.
+4. Confirm the candidate UI loads in EN/FA/PS at 390px and 1280px, and run the checklist in [HUMAN-ACCEPTANCE.md](HUMAN-ACCEPTANCE.md) with synthetic/approved pilot identities only.
+5. AI consent expectation on this preview: because the review backend reports `groqConsent.offered: false` and no provider is enabled, the AI consent panel is expected to remain **hidden** (no claim that AI reading is available). The full checking/blocked/sign-in/available/consented/withdrawal/failure evidence is the emulator-backed suite in `evidence/screenshots/ai-consent/`; do not enable a provider to test the preview.
+
+## 5. Permissions and blockers observed
+
+- **Frontend preview:** worked through the Vercel integration metadata and automatic branch deployment. The deployment protection remains enabled and was not bypassed.
+- **Backend review service:** no Render connector or credentials were available in the workspace, but no backend deployment is needed because the existing review backend is the exact Mission 18 RC baseline and no backend file changed. This is a reuse, not a claim that a new backend was deployed.
+- **Sandbox network:** direct `*.onrender.com` connections timed out from the bash environment; health JSON was read through the web-fetch tool. Vercel hostnames returned `302` to SSO from the sandbox, as expected.
+- **Hosted authenticated smoke:** cannot be completed from the sandbox without bypassing Vercel protection. The owner must complete [HUMAN-ACCEPTANCE.md](HUMAN-ACCEPTANCE.md) §4.
+- **No production change:** `main`, `bursyar-api`, Vercel production, Vercel protection, Firebase providers and all Render/Vercel environment variables are untouched. No paid infrastructure was enabled or purchased.
+- **Compare URL (if draft PR creation is refused by the connector):**
+  `https://github.com/AfghanistanianHub/BursYar/compare/work/mission18-release-ready-2026-12-20...work/mission21-final-protected-preview?expand=1`

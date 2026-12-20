@@ -1,0 +1,14 @@
+﹣ real Presidio guards the analysis route before quota and inference (0.532909ms) # SKIP
+﹣ real Presidio patterns detect synthetic English, Dari and Pashto details (0.112839ms) # SKIP
+﹣ Crawl4AI reads saved HTML and cross-checks visible English, Dari and Pashto text (0.093604ms) # SKIP
+﹣ Docling reads real synthetic PDF text and rejects unsupported snapshots (0.104296ms) # SKIP
+﹣ research recheck uses real PDF text without updating source evidence (0.142612ms) # SKIP
+ℹ tests 1195
+ℹ pass 1190
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 5
+ℹ todo 0
+--- research gate ---
+Research check as of 2026-12-20: 13 shipped rows, 0 overdue
+Every shipped row is inside the window its provenance earns; nothing to re-read as of 2026-12-20.
