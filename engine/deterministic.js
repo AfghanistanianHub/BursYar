@@ -51,7 +51,9 @@ function evaluate(r,profile,depth=0,options){
  }
  if(r.type==='deadline'){
   const submission=usableProfileFact(profile,'applicationSubmitted');
-  if(r.submissionProgrammeId&&submission?.programmeId!==r.submissionProgrammeId)return 'unknown';
+  // An unbound deadline cannot distinguish programmes or cycles, so no receipt can satisfy it.
+  if(typeof r.submissionProgrammeId!=='string'||!r.submissionProgrammeId.trim())return 'unknown';
+  if(submission?.programmeId!==r.submissionProgrammeId)return 'unknown';
   if(!date(submission?.value)||!date(r.deadline))return 'unknown';
   const submittedAt=Date.parse(submission.value),deadlineAt=Date.parse(r.deadline);
   if(r.deadlinePrecision==='minute'&&submittedAt>=deadlineAt&&submittedAt<deadlineAt+60000)return 'unknown';

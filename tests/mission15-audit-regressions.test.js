@@ -308,6 +308,95 @@ test('FIN-05: duration adds contiguous monthly contracts without an unapproved m
 });
 
 // ---------------------------------------------------------------------------
+// Follow-up audit fixes — IND-08 and IND-09 (production paths)
+// ---------------------------------------------------------------------------
+
+test('IND-08: a stricter unselected line on the same page forces review of the selected threshold', () => {
+ const weaker = 'Applicants must have IELTS Academic 6.5 overall, with no band below 6.0.';
+ const stronger = 'Applicants must have IELTS Academic 7.0 overall, with no band below 6.5.';
+ const text = `Eligibility\n${weaker}\nFor the Medicine track:\n${stronger}\n`;
+ const evidence = {
+  sourceUrl: SRC,
+  sourceDigest: createHash('sha256').update(text).digest('hex'),
+  criteria: [{id: 'c1', excerpt: weaker, required: true}]
+ };
+ const compiled = compileRequirements(evidence, {text, sourceUrl: SRC});
+ const selected = compiled.rules.find(rule => rule.id === 'c1');
+ assert.equal(selected.ambiguous, true);
+ assert.equal(selected.compilerStatus, 'requires_review');
+ assert.ok(compiled.contradictions.some(entry => entry.requirementIds.includes('c1')));
+ const profile = manualProfileUpdates({
+  languageTest: {test: 'IELTS Academic', overall: 6.5, bands: {listening: 6.5, reading: 6.5, writing: 6, speaking: 6.5}}
+ });
+ const result = assessRequirement(selected, profile);
+ assert.equal(result.status, 'unknown');
+ assert.notEqual(result.status, 'met');
+
+ // A weaker unselected line does not block a selected stricter threshold.
+ const strongerEvidence = {
+  sourceUrl: SRC,
+  sourceDigest: createHash('sha256').update(text).digest('hex'),
+  criteria: [{id: 'c2', excerpt: stronger, required: true}]
+ };
+ const strongerCompiled = compileRequirements(strongerEvidence, {text, sourceUrl: SRC});
+ const selectedStronger = strongerCompiled.rules.find(rule => rule.id === 'c2');
+ assert.equal(selectedStronger.ambiguous, false);
+ assert.equal(selectedStronger.compilerStatus, 'supported');
+ const strongProfile = manualProfileUpdates({
+  languageTest: {test: 'IELTS Academic', overall: 7, bands: {listening: 7, reading: 7, writing: 7, speaking: 7}}
+ });
+ assert.equal(assessRequirement(selectedStronger, strongProfile).status, 'met');
+
+ // Same-dimension stricter lines for degree, GPA and TOEFL also fail closed.
+ for (const [selectedLine, stricterLine] of [
+  ['Applicants must hold a bachelor degree.', 'Applicants must hold a master degree.'],
+  ['Applicants must hold a minimum GPA of 3.0 on a 4.0 scale.', 'Applicants must hold a minimum GPA of 3.5 on a 4.0 scale.'],
+  ['Applicants must have TOEFL iBT 90 overall, with no section below 20.', 'Applicants must have TOEFL iBT 100 overall, with no section below 22.']
+ ]) {
+  const lines = `Eligibility\n${selectedLine}\nTrack requirement:\n${stricterLine}\n`;
+  const output = compileRequirements({
+   sourceUrl: SRC,
+   sourceDigest: createHash('sha256').update(lines).digest('hex'),
+   criteria: [{id: 'selected', excerpt: selectedLine, required: true}]
+  }, {text: lines, sourceUrl: SRC});
+  const rule = output.rules.find(item => item.id === 'selected');
+  assert.equal(rule.ambiguous, true, selectedLine);
+  assert.equal(rule.compilerStatus, 'requires_review', selectedLine);
+ }
+});
+
+test('IND-09: a deadline rule without a programme binding accepts no submission receipt', () => {
+ const text = 'Applications close 15 January 2027 at 23:59 UTC.';
+ const program = rule => ({
+  id: 'synthetic-deadline', sourceUrl: SRC, sourceText: text,
+  sourceDigest: createHash('sha256').update(text).digest('hex'), coverageComplete: true,
+  review: {status: 'synthetic_fixture'}, rules: [rule]
+ });
+ const unbound = {id: 'deadline', type: 'deadline', deadline: '2027-01-15T23:59:00Z', sourceExcerpt: text};
+ const receipt = (value, programmeId) => ({
+  applicationSubmitted: {
+   value, origin: 'user_declared', verificationStatus: 'not_verified', reviewStatus: 'confirmed_by_user',
+   ...(programmeId === undefined ? {} : {programmeId})
+  }
+ });
+ // Exact IND-09 case: a profile-schema receipt carries no programme binding.
+ const declared = manualProfileUpdates({applicationSubmitted: '2026-12-01T10:00:00Z'});
+ assert.equal(evaluateReviewedScholarship(program(unbound), declared).results[0].status, 'unknown');
+ // An unbound rule also ignores a receipt that happens to name a programme.
+ assert.equal(evaluateReviewedScholarship(program(unbound), receipt('2026-12-01T10:00:00Z', 'PROGRAMME-A')).results[0].status, 'unknown');
+ // A bound rule accepts only a matching receipt and still decides late submissions.
+ const bound = {...unbound, submissionProgrammeId: 'PROGRAMME-A'};
+ assert.equal(evaluateReviewedScholarship(program(bound), receipt('2026-12-01T10:00:00Z', 'PROGRAMME-A')).results[0].status, 'met');
+ assert.equal(evaluateReviewedScholarship(program(bound), receipt('2027-02-01T10:00:00Z', 'PROGRAMME-A')).results[0].status, 'not_met');
+ assert.equal(evaluateReviewedScholarship(program(bound), receipt('2026-12-01T10:00:00Z', 'PROGRAMME-B')).results[0].status, 'unknown');
+ assert.equal(evaluateReviewedScholarship(program(bound), receipt('2026-12-01T10:00:00Z')).results[0].status, 'unknown');
+ // Missing, blank or non-string rule bindings fail closed.
+ for (const submissionProgrammeId of ['', '   ', null, 42]) {
+  assert.equal(evaluateReviewedScholarship(program({...unbound, submissionProgrammeId}), receipt('2026-12-01T10:00:00Z', 'PROGRAMME-A')).results[0].status, 'unknown');
+ }
+});
+
+// ---------------------------------------------------------------------------
 // Priority 3 — policy safety, reference authority, threshold combination
 // ---------------------------------------------------------------------------
 

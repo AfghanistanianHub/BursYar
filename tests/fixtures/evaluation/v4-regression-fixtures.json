@@ -4302,7 +4302,7 @@
       },
       "policyFlagsRequiredForTarget": {},
       "expected": {
-        "baselineEngineStatus": "met",
+        "baselineEngineStatus": "unknown",
         "v4DefaultStatus": "unknown",
         "v4PolicyEnabledStatus": "unknown",
         "v4ReasonCode": "conflicting_submission_records",
