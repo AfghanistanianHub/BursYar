@@ -1,0 +1,13 @@
+IELTS pass, no testExpiry, no clock                  met test_thresholds_met
+IELTS pass, user-declared FUTURE expiry, no clock    unknown evaluation_clock_unavailable
+IELTS pass, user-declared FUTURE expiry, clock       met test_thresholds_met
+IELTS pass, user-declared PAST expiry, clock         unknown unverified_test_expiry
+IELTS pass, verified PAST expiry, clock              not_met test_score_expired
+work m=1: two disjoint 16-day stints, verified complete met work_experience_met
+work m=1: same, not complete                         unknown incomplete_work_experience_history
+work m=12: 12 x 31-day stints w/ gaps, complete      met work_experience_met
+work m=2: 20+20 days complete                        not_met work_experience_not_met
+degree bachelor declared, no credential              met degree_comparison
+degree master, credential master completed           met degree_comparison
+degree doctorate, credential master completed        unknown conflicting_or_ambiguous
+EXIT 0

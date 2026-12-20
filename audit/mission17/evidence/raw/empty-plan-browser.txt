@@ -1,0 +1,12 @@
+PASS en 1440
+PASS en 390
+PASS en 320
+PASS fa 1440
+PASS fa 390
+PASS fa 320
+PASS ps 1440
+PASS ps 390
+PASS ps 320
+PASS typing during sync
+Empty plan browser checks passed
+EXIT 0 (wall 43s)

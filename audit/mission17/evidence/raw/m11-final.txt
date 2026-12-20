@@ -1,0 +1,16 @@
+✔ FIN-01 RULE-05 / INT-09-TZ residual: an evaluation-date anchor with no reviewed timezone must not decide a boundary day from the UTC calendar (14.193595ms)
+✔ FIN-02 RULE-09 incomplete evidence: Solar Hijri employment dates written in ISO form are not Gregorian evidence (0.499712ms)
+✔ FIN-03 RULE-09 interval merging: the same post in two calendars must not be double-counted into met (0.281502ms)
+✔ FIN-04 RULE-09 verification (unresolved): a self-declared "complete history" flag cannot turn a short self-report into not_met (0.387165ms)
+✔ FIN-05 RULE-09 month arithmetic: contiguous monthly contracts with one-day gaps are not zero months (0.513514ms)
+✔ FIN-06 control: the reviewed-timezone path (INT-09-TZ) stays correct (0.807148ms)
+✔ FIN-07 control: INT-09-CLOCK — no clock or future employment stays unknown (0.287378ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 75.375405
+EXIT 0

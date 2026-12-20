@@ -1,0 +1,26 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: ps/1440 genuine keyboard focus outline visible
+
+expect(received).not.toBe(expected) // Object.is equality
+
+Expected: not "none"
+    at captureRawStack (<repo>/node_modules/playwright-core/lib/coreBundle.js:9551:17)
+    at callMatcherAsStep (<repo>/node_modules/playwright/lib/matchers/expect.js:13342:57)
+    at Object.toBe (<repo>/node_modules/playwright/lib/matchers/expect.js:13334:23)
+    at <repo>/verification/account-dialog-focus.mjs:88:100 {
+  matcherResult: {
+    actual: 'none',
+    expected: 'none',
+    message: 'expect(received).not.toBe(expected) // Object.is equality\n' +
+      '\n' +
+      'Expected: not "none"',
+    name: 'toBe',
+    pass: true
+  }
+}
+
+Node.js v24.22.3
+EXIT 1 (wall 4s)

@@ -1,0 +1,65 @@
+npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> bursyar-web@1.0.0 test:emulator
+> firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth,firestore "node verification/emulator.mjs"
+
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-bursyar", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  hub: Error when trying to check port 4400 on ::1: Error: listen EAFNOSUPPORT: address family not supported ::1:4400
+⚠  hub: Port 4400 is available on 127.0.0.1 but not ::1. This may cause issues with some clients.
+⚠  hub: If you encounter connectivity issues, consider switching to a different port or explicitly specifying "host": "<ip address>" instead of hostname in firebase.json
+⚠  logging: Error when trying to check port 4500 on ::1: Error: listen EAFNOSUPPORT: address family not supported ::1:4500
+⚠  logging: Port 4500 is available on 127.0.0.1 but not ::1. This may cause issues with some clients.
+⚠  logging: If you encounter connectivity issues, consider switching to a different port or explicitly specifying "host": "<ip address>" instead of hostname in firebase.json
+i  firestore: downloading cloud-firestore-emulator-v1.22.0.jar...
+⚠  Unable to fetch the CLI MOTD and remote config. This is not a fatal error, but may indicate an issue with your network connection.
+
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node verification/emulator.mjs
+[2026-12-20T07:09:52.017Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x364cc669 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L7, false for 'create' @ L21, false for 'update' @ L7, false for 'update' @ L21
+[2026-12-20T07:09:52.033Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x364cc66a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'update' @ L7, false for 'update' @ L21
+[2026-12-20T07:09:52.043Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x364cc66b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L7, false for 'delete' @ L21
+[2026-12-20T07:09:52.055Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x364cc66c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L21, false for 'update' @ L21
+[2026-12-20T07:09:52.066Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x364cc66d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L21, false for 'update' @ L21
+[2026-12-20T07:09:52.146Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x364cc66f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L7, false for 'create' @ L21, false for 'update' @ L7, false for 'update' @ L21
+[2026-12-20T07:09:52.157Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x364cc670 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'update' @ L7, false for 'update' @ L21
+[2026-12-20T07:09:52.165Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x364cc671 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L7, false for 'delete' @ L21
+[2026-12-20T07:09:52.175Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x364cc672 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L21, false for 'update' @ L21
+[2026-12-20T07:09:52.185Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x364cc673 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L21, false for 'update' @ L21
+[2026-12-20T07:09:52.253Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x364cc675 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L7, false for 'create' @ L21, false for 'update' @ L7, false for 'update' @ L21
+[2026-12-20T07:09:52.262Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x364cc676 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'update' @ L7, false for 'update' @ L21
+[2026-12-20T07:09:52.270Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x364cc677 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L7, false for 'delete' @ L21
+[2026-12-20T07:09:52.279Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x364cc678 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L21, false for 'update' @ L21
+[2026-12-20T07:09:52.291Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x364cc679 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L21, false for 'update' @ L21
+{"event":"analysis_refused","requestId":"98cf04b4-7eb3-4877-a986-d0023b14a056","stage":"auth","reason":"unauthorized","status":401}
+{"event":"analysis_refused","requestId":"b311b6e9-d541-427d-9580-37cba1e78a6d","stage":"auth","reason":"account_not_enrolled","status":403}
+{"event":"analysis_validated","requestId":"f794d6bf-ce75-4f02-95b8-139e25194f57","stage":"evidence","elapsedMs":2,"criteriaCount":1,"fundingCount":1,"requiresHumanReview":true,"coverageComplete":false}
+{"event":"analysis_refused","requestId":"517d7372-511d-40bf-a9cf-8e070fc367f5","stage":"quota","reason":"quota_exhausted","status":429,"provider":"meta"}
+{"event":"analysis_refused","requestId":"7fb09b8c-064a-483b-9959-860328e286ee","stage":"quota","reason":"quota_exhausted","status":429,"provider":"meta"}
+{"event":"analysis_validated","requestId":"54fd582d-779a-41c9-8926-d0e4daf264ed","stage":"evidence","elapsedMs":0,"criteriaCount":1,"fundingCount":1,"requiresHumanReview":true,"coverageComplete":false}
+{"event":"analysis_refused","requestId":"21d5df96-a58e-4b63-9cec-0fa76a26cd51","stage":"auth","reason":"unauthorized","status":401}
+{"mode":"LOCAL_EMULATORS_WITH_FAKE_MODEL","checks":58,"passed":true,"liveFirebaseVerified":false,"liveMetaVerified":false}
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+EXIT 0 (wall 12s)

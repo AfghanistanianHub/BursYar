@@ -1,0 +1,26 @@
+npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> bursyar-web@1.0.0 test:browser
+> node verification/browser-parallel.mjs
+
+Port 5173 is in use, trying another one...
+case en 320px
+case fa 320px
+case en 390px
+case fa 390px
+case en 768px
+case fa 768px
+case en 1280px
+case fa 1280px
+case en 1440px
+case fa 1440px
+{"mode":"BROWSER_WITH_MOCK_AUTH_AND_API","cases":5,"passed":true,"liveMetaVerified":false,"liveGoogleSignInVerified":false,"slowest":[{"language":"en","width":390,"ms":31753},{"language":"en","width":1280,"ms":19327},{"language":"en","width":320,"ms":18858}]}
+case ps 320px
+{"mode":"BROWSER_WITH_MOCK_AUTH_AND_API","cases":5,"passed":true,"liveMetaVerified":false,"liveGoogleSignInVerified":false,"slowest":[{"language":"fa","width":390,"ms":31673},{"language":"fa","width":1280,"ms":19565},{"language":"fa","width":320,"ms":18935}]}
+case ps 390px
+case ps 768px
+case ps 1280px
+case ps 1440px
+{"mode":"BROWSER_WITH_MOCK_AUTH_AND_API","cases":5,"passed":true,"liveMetaVerified":false,"liveGoogleSignInVerified":false,"slowest":[{"language":"ps","width":390,"ms":31074},{"language":"ps","width":320,"ms":18871},{"language":"ps","width":1280,"ms":18717}]}
+{"event":"browser_parallel","passed":true,"cases":15,"wallSeconds":209,"slowest":[{"language":"en","width":390,"ms":31753},{"language":"fa","width":390,"ms":31673},{"language":"ps","width":390,"ms":31074}]}
+EXIT 0 (wall 209s)

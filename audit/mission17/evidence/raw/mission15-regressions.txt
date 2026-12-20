@@ -1,0 +1,32 @@
+✔ IND-01: professional Afghan MD/DVM entered as doctorate cannot satisfy a master minimum (1.786144ms)
+✔ IND-02: Class 14 vocational diploma and other non-academic credentials cannot satisfy a bachelor minimum (0.464921ms)
+✔ IND-03: Grade 12 contradicting a declared bachelor fails closed, and same-level partial study stays ambiguous (0.46405ms)
+✔ IND-04: stored testExpiry is enforced without turning unverified or clockless evidence into rejection (12.954384ms)
+✔ FIN-01: an unspecified timezone at an evaluation-date validity boundary fails closed (1.378118ms)
+✔ FIN-02: calendar identity is validated and Solar Hijri dates are never read as Gregorian employment (1.920997ms)
+✔ FIN-03: duplicate employment periods across calendars merge once and are not double-counted (0.710171ms)
+✔ FIN-04: self-declared completeness flags alone never justify a short-history rejection (0.451765ms)
+✔ FIN-05: duration adds contiguous monthly contracts without an unapproved month-counting policy (0.491424ms)
+✔ IND-08: a stricter unselected line on the same page forces review of the selected threshold (2.703165ms)
+✔ IND-09: a deadline rule without a programme binding accepts no submission receipt (1.232009ms)
+✔ IND-10: stale in-progress award cutoff fails closed in the reference evaluator (0.655066ms)
+✔ IND-11: unstated recognition and self-declared Grade 12 cannot fund a preparatory pathway (0.564472ms)
+✔ IND-12: funded preparatory met without follow-up obligations fails closed (0.171503ms)
+✔ IND-16: an unbound deadline rule rejects a submitted receipt that names another scholarship (0.633362ms)
+✔ IND-17: a self-report cannot spoof verified provenance to unlock a policy-gated not_met (0.374728ms)
+✔ IND-18: a conditional offer gate cannot be met entirely from self-declared facts (1.537333ms)
+✔ RULE-10 default is off and the reference evaluator is marked non-authoritative (0.387924ms)
+✔ production catalog, compiler and writable profile paths cannot emit work_experience or validityWindow (0.796147ms)
+✔ unapproved Phase C rule types remain disabled in production (0.191452ms)
+✔ Math.max applies the stricter of uniform and per-section thresholds (LIM-V4-01 / audit A-1) (0.910668ms)
+✔ historical V4 fixture expectations stay intact; corrected expectations are layered separately (2.911719ms)
+✔ production modules never import the non-authoritative V4 reference evaluator (20.071991ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 125.620268
+EXIT 0

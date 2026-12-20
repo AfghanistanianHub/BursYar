@@ -1,0 +1,370 @@
+[
+ {
+  "label": "63508fc",
+  "language": "en",
+  "width": 390,
+  "transitionProperty": "background, color, border-color, transform, box-shadow / 0.22s, 0.22s, 0.22s, 0.22s, 0.22s",
+  "frozen": [
+   {
+    "progress": 0.1,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(130, 137, 147) on rgb(187, 192, 198)",
+    "violation": "Element has insufficient color contrast of 1.92 (foreground color: #828993, background color: #bbc0c6, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "progress": 0.32,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(204, 206, 211) on rgb(94, 113, 137)",
+    "violation": "Element has insufficient color contrast of 3.17 (foreground color: #ccced3, background color: #5e7189, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "progress": 0.5,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(233, 234, 236) on rgb(57, 81, 113)",
+    "violation": null
+   },
+   {
+    "progress": 0.75,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(251, 251, 251) on rgb(35, 62, 98)",
+    "violation": null
+   }
+  ],
+  "steadyEnabledViolations": []
+ },
+ {
+  "label": "63508fc",
+  "language": "en",
+  "width": 1440,
+  "transitionProperty": "background, color, border-color, transform, box-shadow / 0.22s, 0.22s, 0.22s, 0.22s, 0.22s",
+  "frozen": [
+   {
+    "progress": 0.1,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(130, 137, 147) on rgb(187, 192, 198)",
+    "violation": "Element has insufficient color contrast of 1.92 (foreground color: #828993, background color: #bbc0c6, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "progress": 0.32,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(204, 206, 211) on rgb(94, 113, 137)",
+    "violation": "Element has insufficient color contrast of 3.17 (foreground color: #ccced3, background color: #5e7189, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "progress": 0.5,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(233, 234, 236) on rgb(57, 81, 113)",
+    "violation": null
+   },
+   {
+    "progress": 0.75,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(251, 251, 251) on rgb(35, 62, 98)",
+    "violation": null
+   }
+  ],
+  "steadyEnabledViolations": []
+ },
+ {
+  "label": "63508fc",
+  "language": "fa",
+  "width": 390,
+  "transitionProperty": "background, color, border-color, transform, box-shadow / 0.22s, 0.22s, 0.22s, 0.22s, 0.22s",
+  "frozen": [
+   {
+    "progress": 0.1,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(130, 137, 147) on rgb(187, 192, 198)",
+    "violation": "Element has insufficient color contrast of 1.92 (foreground color: #828993, background color: #bbc0c6, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "progress": 0.32,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(204, 206, 211) on rgb(94, 113, 137)",
+    "violation": "Element has insufficient color contrast of 3.17 (foreground color: #ccced3, background color: #5e7189, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "progress": 0.5,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(233, 234, 236) on rgb(57, 81, 113)",
+    "violation": null
+   },
+   {
+    "progress": 0.75,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(251, 251, 251) on rgb(35, 62, 98)",
+    "violation": null
+   }
+  ],
+  "steadyEnabledViolations": []
+ },
+ {
+  "label": "63508fc",
+  "language": "fa",
+  "width": 1440,
+  "transitionProperty": "background, color, border-color, transform, box-shadow / 0.22s, 0.22s, 0.22s, 0.22s, 0.22s",
+  "frozen": [
+   {
+    "progress": 0.1,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(130, 137, 147) on rgb(187, 192, 198)",
+    "violation": "Element has insufficient color contrast of 1.92 (foreground color: #828993, background color: #bbc0c6, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "progress": 0.32,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(204, 206, 211) on rgb(94, 113, 137)",
+    "violation": "Element has insufficient color contrast of 3.17 (foreground color: #ccced3, background color: #5e7189, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "progress": 0.5,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(233, 234, 236) on rgb(57, 81, 113)",
+    "violation": null
+   },
+   {
+    "progress": 0.75,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(251, 251, 251) on rgb(35, 62, 98)",
+    "violation": null
+   }
+  ],
+  "steadyEnabledViolations": []
+ },
+ {
+  "label": "63508fc",
+  "language": "ps",
+  "width": 390,
+  "transitionProperty": "background, color, border-color, transform, box-shadow / 0.22s, 0.22s, 0.22s, 0.22s, 0.22s",
+  "frozen": [
+   {
+    "progress": 0.1,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(130, 137, 147) on rgb(187, 192, 198)",
+    "violation": null
+   },
+   {
+    "progress": 0.32,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(204, 206, 211) on rgb(94, 113, 137)",
+    "violation": null
+   },
+   {
+    "progress": 0.5,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(233, 234, 236) on rgb(57, 81, 113)",
+    "violation": null
+   },
+   {
+    "progress": 0.75,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(251, 251, 251) on rgb(35, 62, 98)",
+    "violation": null
+   }
+  ],
+  "steadyEnabledViolations": []
+ },
+ {
+  "label": "63508fc",
+  "language": "ps",
+  "width": 1440,
+  "transitionProperty": "background, color, border-color, transform, box-shadow / 0.22s, 0.22s, 0.22s, 0.22s, 0.22s",
+  "frozen": [
+   {
+    "progress": 0.1,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(130, 137, 147) on rgb(187, 192, 198)",
+    "violation": null
+   },
+   {
+    "progress": 0.32,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(204, 206, 211) on rgb(94, 113, 137)",
+    "violation": null
+   },
+   {
+    "progress": 0.5,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(233, 234, 236) on rgb(57, 81, 113)",
+    "violation": null
+   },
+   {
+    "progress": 0.75,
+    "running": [
+     "background-color",
+     "border-bottom-color",
+     "border-left-color",
+     "border-right-color",
+     "border-top-color",
+     "color"
+    ],
+    "colors": "rgb(251, 251, 251) on rgb(35, 62, 98)",
+    "violation": null
+   }
+  ],
+  "steadyEnabledViolations": []
+ }
+]
+63508fc: 4 of 6 locale/width cases show a contrast violation
+EXIT 1

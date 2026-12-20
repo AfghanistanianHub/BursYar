@@ -1,0 +1,202 @@
+[
+ {
+  "label": "69a2bac",
+  "language": "en",
+  "width": 390,
+  "transitionProperty": "none / 0s",
+  "frozen": [
+   {
+    "progress": 0.1,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   },
+   {
+    "progress": 0.32,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   },
+   {
+    "progress": 0.5,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   },
+   {
+    "progress": 0.75,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   }
+  ],
+  "steadyEnabledViolations": []
+ },
+ {
+  "label": "69a2bac",
+  "language": "en",
+  "width": 1440,
+  "transitionProperty": "none / 0s",
+  "frozen": [
+   {
+    "progress": 0.1,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   },
+   {
+    "progress": 0.32,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   },
+   {
+    "progress": 0.5,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   },
+   {
+    "progress": 0.75,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   }
+  ],
+  "steadyEnabledViolations": []
+ },
+ {
+  "label": "69a2bac",
+  "language": "fa",
+  "width": 390,
+  "transitionProperty": "none / 0s",
+  "frozen": [
+   {
+    "progress": 0.1,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   },
+   {
+    "progress": 0.32,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   },
+   {
+    "progress": 0.5,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   },
+   {
+    "progress": 0.75,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   }
+  ],
+  "steadyEnabledViolations": []
+ },
+ {
+  "label": "69a2bac",
+  "language": "fa",
+  "width": 1440,
+  "transitionProperty": "none / 0s",
+  "frozen": [
+   {
+    "progress": 0.1,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   },
+   {
+    "progress": 0.32,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   },
+   {
+    "progress": 0.5,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   },
+   {
+    "progress": 0.75,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   }
+  ],
+  "steadyEnabledViolations": []
+ },
+ {
+  "label": "69a2bac",
+  "language": "ps",
+  "width": 390,
+  "transitionProperty": "none / 0s",
+  "frozen": [
+   {
+    "progress": 0.1,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   },
+   {
+    "progress": 0.32,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   },
+   {
+    "progress": 0.5,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   },
+   {
+    "progress": 0.75,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   }
+  ],
+  "steadyEnabledViolations": []
+ },
+ {
+  "label": "69a2bac",
+  "language": "ps",
+  "width": 1440,
+  "transitionProperty": "none / 0s",
+  "frozen": [
+   {
+    "progress": 0.1,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   },
+   {
+    "progress": 0.32,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   },
+   {
+    "progress": 0.5,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   },
+   {
+    "progress": 0.75,
+    "running": [],
+    "colors": "rgb(255, 255, 255) on rgb(30, 58, 95)",
+    "violation": null
+   }
+  ],
+  "steadyEnabledViolations": []
+ }
+]
+69a2bac: 0 of 6 locale/width cases show a contrast violation
+EXIT 0
