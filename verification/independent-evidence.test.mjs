@@ -12,7 +12,7 @@ const reviewed = {
 const rules = [
   [{id:'documents',type:'document_available',document:'transcripts'},'documents',['transcripts'],'met'],
   [{id:'score',type:'academic_minimum',minimum:80,scale:100},'academicScore',{score:90,scale:100},'met'],
-  [{id:'deadline',type:'deadline',deadline:'2026-11-01T12:00:00Z'},'applicationSubmitted','2026-11-01T12:00:01Z','not_met'],
+  [{id:'deadline',type:'deadline',submissionProgrammeId:'synthetic-programme',deadline:'2026-11-01T12:00:00Z'},'applicationSubmitted','2026-11-01T12:00:01Z','not_met'],
   [{id:'funding',type:'funding_condition',field:'fullTimeEnrollment',expected:true},'fullTimeEnrollment',false,'not_met'],
   [{id:'exemption',type:'documented_exemption',field:'languageExemption',expected:true},'languageExemption',true,'met'],
 ];
@@ -31,7 +31,7 @@ function programFor(rule){
 }
 for(const [rule,field,value,expected] of rules){
   const program=programFor(rule);
-  const fact={origin:'document_extracted',value,...(rule.type==='documented_exemption'?{verificationStatus:'verified'}:{})};
+  const fact={origin:'document_extracted',value,...(rule.type==='documented_exemption'?{verificationStatus:'verified'}:{}),...(rule.type==='deadline'?{programmeId:'synthetic-programme'}:{})};
   test(rule.id+' uses resolved evidence and preserves policy provenance',()=>{
     const outcome=evaluateReviewedScholarship(program,{[field]:fact});
     assert.equal(outcome.summary,expected);

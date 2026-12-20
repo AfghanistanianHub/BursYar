@@ -37,8 +37,11 @@ test('INT-09-TZ: validity uses the reviewed anchor timezone local calendar date 
   assert.equal(assessRequirement(rule(w), profile).reason, 'evaluation_clock_unavailable');
   assert.equal(assessRequirement(rule(w), profile, {now: 'not-a-date'}).reason, 'evaluation_clock_unavailable');
   assert.equal(assessRequirement(rule(w), profile, {evaluationNow: 12345}).reason, 'evaluation_clock_unavailable');
-  // Without a reviewed timezone the UTC calendar date is preserved: 2026-12-18 is the anchor date.
-  assert.equal(assessRequirement(rule(w), profile, {now: '2026-12-18T01:00:00Z'}).status, 'not_met');
+  // FIN-01: without a reviewed timezone an evaluation-date boundary that differs by local calendar day fails closed.
+  const unresolved = assessRequirement(rule(w), profile, {now: '2026-12-18T01:00:00Z'});
+  assert.equal(unresolved.status, 'unknown');
+  assert.equal(unresolved.reason, 'unresolved_validity_timezone');
+  assert.equal(assessRequirement(rule(w), profile, {now: '2026-12-19T12:00:00Z'}).status, 'not_met', 'zone-independent expired result stays definitive');
   // 2026-12-18T01:00:00Z is still 2026-12-17 in America/Vancouver, so the test date is inside 24 months there.
   assert.equal(assessRequirement(rule(vancouver), profile, {now: '2026-12-18T01:00:00Z'}).status, 'met');
   assert.equal(assessRequirement(rule(vancouver), profile, {now: '2026-12-17T12:00:00Z'}).status, 'met');

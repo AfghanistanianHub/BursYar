@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "purpose": "Corrected-engine and corrected-reference expectations layered over tests/fixtures/evaluation/v4-regression-fixtures.json. The historical fixture file keeps its recorded expectations unchanged.",
+  "documentedIn": "docs/mission15/AUDIT-REMEDIATION.md",
+  "corrections": {
+    "V4-REG-010": {
+      "historical": {
+        "v4DefaultStatus": "not_met"
+      },
+      "corrected": {
+        "v4DefaultStatus": "unknown"
+      },
+      "reason": "RULE-10 default is off. The policy-enabled not_met outcome is unchanged."
+    },
+    "V4-REG-013": {
+      "historical": {
+        "v4DefaultStatus": "not_met"
+      },
+      "corrected": {
+        "v4DefaultStatus": "unknown"
+      },
+      "reason": "RULE-10 default is off. The policy-enabled not_met outcome is unchanged."
+    },
+    "V4-REG-014": {
+      "historical": {
+        "v4PolicyEnabledStatus": "not_met",
+        "v4ReasonCode": "non_waivable_authentication_unavailable"
+      },
+      "corrected": {
+        "v4PolicyEnabledStatus": "unknown",
+        "v4ReasonCode": "unverified_authentication_evidence"
+      },
+      "reason": "IND-17: a user_declared fact with verificationStatus=verified cannot unlock a policy-gated not_met."
+    },
+    "V4-REG-050": {
+      "historical": {
+        "baselineEngineStatus": "met"
+      },
+      "corrected": {
+        "baselineEngineStatus": "unknown"
+      },
+      "reason": "IND-09: production deadline rules require an explicit programme binding, so an unbound deadline fails closed."
+    }
+  }
+}

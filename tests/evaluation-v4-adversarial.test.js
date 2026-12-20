@@ -845,5 +845,6 @@ test('Adversarial 12: minimum_degree preserves production contradiction guard', 
 
 test('Policy defaults keep owner-dependent transitions disabled', () => {
  assert.equal(DEFAULT_POLICY_FLAGS.allowDeclaredUnavailabilityNotMet, false);
+ assert.equal(DEFAULT_POLICY_FLAGS.allowUnsubmittedExpiredDeadlineNotMet, false);
  assert.equal(DEFAULT_POLICY_FLAGS.allowUserDeclaredNationalityForTrack, false);
 });

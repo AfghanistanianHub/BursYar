@@ -1,9 +1,16 @@
+// NON-AUTHORITATIVE TEST REFERENCE — do not import this module from engine/,
+// src/, scripts/, or any production path. Production decisions belong in
+// engine/eligibility.js, engine/deterministic.js and owner-approved policy.
+// Unapproved Phase C transitions remain disabled in production even where this
+// reference demonstrates them. Do not port unapproved transitions as-is.
+//
 // Pure, offline, zero-dependency V4 reference evaluator delivered to Freebuff
 // for reviewed integration into engine/eligibility.js and engine/deterministic.js.
 //
 // Core invariant: `unknown` strictly means insufficient, unreviewed, ambiguous,
 // conflicting, or unsupported evidence or policy. Never weaken `unknown` to force
 // a fixture match, and never call Date.now() implicitly inside rule evaluation.
+export const V4_REFERENCE_AUTHORITY = 'non-authoritative';
 
 const UNKNOWN = 'unknown';
 const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
@@ -24,9 +31,14 @@ const VALID_ORIGINS = new Set(['user_declared', 'document_extracted', 'issuer_ve
 
 export const DEFAULT_POLICY_FLAGS = Object.freeze({
  allowDeclaredUnavailabilityNotMet: false,
- allowUnsubmittedExpiredDeadlineNotMet: true,
+ allowUnsubmittedExpiredDeadlineNotMet: false, // RULE-10 is unresolved: default off
  allowUserDeclaredNationalityForTrack: false
 });
+const CREDENTIAL_DEGREE_LEVELS = new Map([
+ ['grade_12_general',0],['grade_12_vocational',0],['class_14_vocational',0],
+ ['bachelor',1],['master',2]
+]);
+const NON_ACADEMIC_CREDENTIALS = new Set(['bachelor_incomplete','medical_doctor','doctor_of_veterinary_medicine','foundation','bridging','transfer_credit']);
 
 // Versioned, trusted UNESCO ISCED-F 2013 taxonomy table (V4-INT-06).
 // Ancestry is derived strictly from this table, never from applicant-supplied parentCodes.
@@ -106,6 +118,73 @@ function subtractCalendarMonths(isoDay, months) {
  const lastDay = new Date(Date.UTC(targetYear, targetMonth + 1, 0)).getUTCDate();
  const clampedDay = Math.min(d, lastDay);
  return new Date(Date.UTC(targetYear, targetMonth, clampedDay)).toISOString().slice(0, 10);
+}
+function localCalendarDay(timestamp, timeZone) {
+ if (!isUtcTimestamp(timestamp) || !isValidTimezone(timeZone)) return null;
+ const parts = new Intl.DateTimeFormat('en-US', {timeZone, year: 'numeric', month: '2-digit', day: '2-digit'}).formatToParts(new Date(timestamp));
+ const part = type => parts.find(p => p.type === type)?.value;
+ const value = `${part('year')}-${part('month')}-${part('day')}`;
+ return isCalendarDay(value) ? value : null;
+}
+function possibleLocalDays(timestamp) {
+ const t = Date.parse(timestamp);
+ const days = [
+  new Date(t - 12 * 3600000).toISOString().slice(0, 10),
+  timestamp.slice(0, 10),
+  new Date(t + 14 * 3600000).toISOString().slice(0, 10)
+ ];
+ return [...new Set(days)].filter(isCalendarDay).sort();
+}
+let persianCalendarFormatter = null;
+function solarHijriToGregorian(value) {
+ const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof value === 'string' ? value : '');
+ if (!match) return null;
+ const jy = Number(match[1]), jm = Number(match[2]), jd = Number(match[3]);
+ if (jy < 1 || jm < 1 || jm > 12 || jd < 1 || jd > 31) return null;
+ try {
+  persianCalendarFormatter ??= new Intl.DateTimeFormat('en-u-ca-persian', {timeZone: 'UTC', year: 'numeric', month: 'numeric', day: 'numeric'});
+ } catch { return null; }
+ const parts = ms => {
+  const values = Object.fromEntries(persianCalendarFormatter.formatToParts(new Date(ms)).map(part => [part.type, part.value]));
+  return [Number(values.year), Number(values.month), Number(values.day)];
+ };
+ const dayMs = 86400000;
+ let low = Math.floor(Date.UTC(jy + 620, 0, 1) / dayMs), high = Math.floor(Date.UTC(jy + 623, 0, 1) / dayMs);
+ if (!Number.isFinite(low) || !Number.isFinite(high)) return null;
+ while (low <= high) {
+  const mid = Math.floor((low + high) / 2);
+  const [year, month, day] = parts(mid * dayMs);
+  if (year === jy && month === jm && day === jd) {
+   const gregorian = new Date(mid * dayMs).toISOString().slice(0, 10);
+   return isCalendarDay(gregorian) ? gregorian : null;
+  }
+  if ((year - jy) * 10000 + (month - jm) * 100 + (day - jd) < 0) low = mid + 1; else high = mid - 1;
+ }
+ return null;
+}
+function normalizeEmploymentPeriod(period) {
+ if (!isPlainObject(period)) return {reason: 'invalid_employment_dates'};
+ let calendar = period.calendar;
+ const startCalendar = period.startCalendar, endCalendar = period.endCalendar;
+ const calendars = ['gregorian', 'solar_hijri'];
+ if (calendar !== undefined && calendar !== null && !calendars.includes(calendar)) return {reason: 'invalid_employment_calendar'};
+ if (startCalendar !== undefined || endCalendar !== undefined) {
+  if (!calendars.includes(startCalendar) || startCalendar !== endCalendar) return {reason: 'invalid_employment_calendar'};
+  if (calendar !== undefined && calendar !== null && calendar !== startCalendar) return {reason: 'invalid_employment_calendar'};
+  calendar = startCalendar;
+ }
+ const startRaw = period.startDate, endRaw = period.endDate;
+ if (typeof startRaw !== 'string' || typeof endRaw !== 'string') return {reason: 'invalid_employment_dates'};
+ if (calendar === 'solar_hijri') {
+  const startDate = solarHijriToGregorian(startRaw), endDate = solarHijriToGregorian(endRaw);
+  if (!startDate || !endDate || startDate > endDate) return {reason: 'invalid_employment_dates'};
+  return {startDate, endDate};
+ }
+ if (!isCalendarDay(startRaw) || !isCalendarDay(endRaw) || startRaw > endRaw) return {reason: 'invalid_employment_dates'};
+ if (Number(startRaw.slice(0, 4)) < 1900 || Number(endRaw.slice(0, 4)) < 1900) {
+  return {reason: calendar === 'gregorian' ? 'invalid_employment_calendar' : 'ambiguous_employment_calendar'};
+ }
+ return {startDate: startRaw, endDate: endRaw};
 }
 
 export function isConflictingFact(fact) {
@@ -188,11 +267,20 @@ function isValidNestedRuleObject(candidate) {
  return isPlainObject(candidate) && typeof candidate.type === 'string' && candidate.type.trim().length > 0;
 }
 
+function validityOutcomeForAnchor(testDate, anchorDate, months, inclusive) {
+ if (testDate > anchorDate) return {status: UNKNOWN, reason: 'inconsistent_test_date'};
+ const cutoff = subtractCalendarMonths(anchorDate, months);
+ return inclusive ? (testDate >= cutoff ? {ok: true, checked: true} : {status: 'not_met', reason: 'test_score_expired'})
+  : (testDate > cutoff ? {ok: true, checked: true} : {status: 'not_met', reason: 'test_score_expired'});
+}
 function checkValidityWindow(testDate, validityWindow, evaluationNow) {
  if (validityWindow === undefined || validityWindow === null) return {ok: true, checked: false};
  if (!isPlainObject(validityWindow)) return {status: UNKNOWN, reason: 'invalid_validity_window'};
  const months = validityWindow.monthsValid;
  if (!Number.isInteger(months) || months <= 0) return {status: UNKNOWN, reason: 'invalid_validity_window'};
+ if (!['submission_deadline', 'evaluation_date'].includes(validityWindow.anchorKind)) {
+  return {status: UNKNOWN, reason: 'invalid_validity_window'};
+ }
  if (validityWindow.anchorTimezone !== undefined && validityWindow.anchorTimezone !== null &&
      !isValidTimezone(validityWindow.anchorTimezone)) {
   return {status: UNKNOWN, reason: 'invalid_validity_window'};
@@ -200,10 +288,16 @@ function checkValidityWindow(testDate, validityWindow, evaluationNow) {
  if (validityWindow.boundaryInclusive !== undefined && typeof validityWindow.boundaryInclusive !== 'boolean') {
   return {status: UNKNOWN, reason: 'invalid_validity_window'};
  }
- let anchorDate;
+ let anchors;
  if (validityWindow.anchorKind === 'evaluation_date') {
-  anchorDate = isUtcTimestamp(evaluationNow) ? evaluationNow.slice(0, 10) : null;
-  if (!isCalendarDay(anchorDate)) return {status: UNKNOWN, reason: 'missing_validity_anchor'};
+  if (!isUtcTimestamp(evaluationNow)) return {status: UNKNOWN, reason: 'missing_validity_anchor'};
+  if (validityWindow.anchorTimezone !== undefined && validityWindow.anchorTimezone !== null) {
+   const local = localCalendarDay(evaluationNow, validityWindow.anchorTimezone);
+   if (!local) return {status: UNKNOWN, reason: 'invalid_validity_window'};
+   anchors = [local];
+  } else {
+   anchors = possibleLocalDays(evaluationNow);
+  }
  } else {
   if (validityWindow.anchorDate === null || validityWindow.anchorDate === undefined) {
    return {status: UNKNOWN, reason: 'missing_validity_anchor'};
@@ -211,18 +305,47 @@ function checkValidityWindow(testDate, validityWindow, evaluationNow) {
   if (!isCalendarDay(validityWindow.anchorDate)) {
    return {status: UNKNOWN, reason: 'invalid_validity_window'};
   }
-  anchorDate = validityWindow.anchorDate;
+  anchors = [validityWindow.anchorDate];
  }
  if (testDate === null || testDate === undefined) return {status: UNKNOWN, reason: 'missing_test_date'};
  if (!isCalendarDay(testDate)) return {status: UNKNOWN, reason: 'invalid_test_date'};
- if (testDate > anchorDate) return {status: UNKNOWN, reason: 'inconsistent_test_date'};
  if (isUtcTimestamp(evaluationNow) && testDate > evaluationNow.slice(0, 10)) {
   return {status: UNKNOWN, reason: 'inconsistent_test_date'};
  }
- const cutoff = subtractCalendarMonths(anchorDate, months);
  const inclusive = validityWindow.boundaryInclusive !== false;
- const valid = inclusive ? testDate >= cutoff : testDate > cutoff;
- return valid ? {ok: true, checked: true} : {status: 'not_met', reason: 'test_score_expired'};
+ const outcomes = anchors.map(anchor => validityOutcomeForAnchor(testDate, anchor, months, inclusive));
+ if (!outcomes.length) return {status: UNKNOWN, reason: 'missing_validity_anchor'};
+ const first = outcomes[0];
+ if (outcomes.every(outcome => outcome.ok === first.ok && outcome.status === first.status && outcome.reason === first.reason)) return first;
+ return {status: UNKNOWN, reason: 'unresolved_validity_timezone'};
+}
+function checkStoredTestExpiry(profile, rule, evaluationNow) {
+ const raw = profile?.testExpiry;
+ if (!raw || typeof raw !== 'object' || raw.value === null || raw.value === undefined) return {ok: true, checked: false};
+ if (isHypotheticalFact(raw) || isConflictingFact(raw) || hasFalseIssuerVerificationClaim(raw) ||
+     !VALID_ORIGINS.has(raw.origin) || BLOCKED_REVIEW.has(raw.reviewStatus) ||
+     BLOCKED_VERIFICATION.has(raw.verificationStatus) || BLOCKED_READABILITY.has(raw.readability)) {
+  return {status: UNKNOWN, reason: 'conflicting_or_ambiguous'};
+ }
+ if (!isCalendarDay(raw.value)) return {status: UNKNOWN, reason: 'invalid_test_expiry'};
+ if (!isUtcTimestamp(evaluationNow)) return {status: UNKNOWN, reason: 'missing_evaluation_clock'};
+ const timezone = rule?.validityWindow?.anchorTimezone;
+ let days;
+ if (timezone !== undefined && timezone !== null) {
+  if (!isValidTimezone(timezone)) return {status: UNKNOWN, reason: 'invalid_validity_window'};
+  const local = localCalendarDay(evaluationNow, timezone);
+  if (!local) return {status: UNKNOWN, reason: 'invalid_validity_window'};
+  days = [local];
+ } else {
+  days = possibleLocalDays(evaluationNow);
+ }
+ const outcomes = days.map(day => raw.value < day ? 'expired' : 'valid');
+ if (!outcomes.length) return {status: UNKNOWN, reason: 'missing_validity_anchor'};
+ if (!outcomes.every(outcome => outcome === outcomes[0])) return {status: UNKNOWN, reason: 'unresolved_validity_timezone'};
+ if (outcomes[0] === 'valid') return {ok: true, checked: true};
+ const verified = ['document_extracted', 'issuer_verified'].includes(raw.origin) && raw.verificationStatus === 'verified';
+ if (!verified) return {status: UNKNOWN, reason: 'unverified_test_expiry'};
+ return {status: 'not_met', reason: 'test_score_expired'};
 }
 
 function boundedIelts(v) {
@@ -295,10 +418,13 @@ function evaluateIelts(rule, profile, ctx) {
   const min = own(bandMins, n) ? Math.max(rule.eachBandMin, bandMins[n]) : rule.eachBandMin;
   return v.bands[n] >= min;
  });
+ if (!pass) return makeResult(rule, 'not_met', 'test_thresholds_not_met');
+ const expiry = checkStoredTestExpiry(profile, rule, ctx.evaluationNow);
+ if (expiry.status) return makeResult(rule, expiry.status, expiry.reason);
  return makeResult(
   rule,
-  pass ? 'met' : 'not_met',
-  pass ? (validity.checked ? 'test_thresholds_and_validity_met' : 'test_thresholds_met') : 'test_thresholds_not_met'
+  'met',
+  validity.checked ? 'test_thresholds_and_validity_met' : 'test_thresholds_met'
  );
 }
 
@@ -338,11 +464,25 @@ function evaluateToefl(rule, profile, ctx) {
   const min = own(sectionMins, n) ? Math.max(eachMin, sectionMins[n]) : eachMin;
   return v.sections[n] >= min;
  });
+ if (!pass) return makeResult(rule, 'not_met', 'test_thresholds_not_met');
+ const expiry = checkStoredTestExpiry(profile, rule, ctx.evaluationNow);
+ if (expiry.status) return makeResult(rule, expiry.status, expiry.reason);
  return makeResult(
   rule,
-  pass ? 'met' : 'not_met',
-  pass ? (validity.checked ? 'test_thresholds_and_validity_met' : 'test_thresholds_met') : 'test_thresholds_not_met'
+  'met',
+  validity.checked ? 'test_thresholds_and_validity_met' : 'test_thresholds_met'
  );
+}
+
+function credentialDegreeConflict(credential, completion, degree) {
+ if (credential === undefined || credential === null) return false;
+ if (NON_ACADEMIC_CREDENTIALS.has(credential)) return true;
+ const credentialLevel = CREDENTIAL_DEGREE_LEVELS.get(credential);
+ if (credentialLevel === undefined) return true;
+ const degreeLevel = DEGREE_RANK[degree];
+ if (credentialLevel === degreeLevel) return ['in_progress', 'interrupted'].includes(completion);
+ if (credentialLevel > degreeLevel) return !['in_progress', 'interrupted'].includes(completion);
+ return true;
 }
 
 function evaluateMinimumDegree(rule, profile) {
@@ -357,9 +497,9 @@ function evaluateMinimumDegree(rule, profile) {
  }
  const credential = usableProfileFactV4(profile, 'credentialType')?.value;
  const completion = usableProfileFactV4(profile, 'completion')?.value;
- // Preserve production engine minimum-degree contradiction guard.
- if ((credential === 'bachelor_incomplete' && f.value === 'bachelor') ||
-     (credential === f.value && ['interrupted', 'in_progress'].includes(completion))) {
+ // Cross-check a present credential type before any definitive comparison.
+ const hasRawCredential = profile?.credentialType && typeof profile.credentialType === 'object' && profile.credentialType.value !== null && profile.credentialType.value !== undefined;
+ if ((hasRawCredential && !usableProfileFactV4(profile, 'credentialType')) || credentialDegreeConflict(credential, completion, f.value)) {
   return makeResult(rule, UNKNOWN, 'conflicting_or_ambiguous');
  }
  return makeResult(rule, DEGREE_RANK[f.value] >= DEGREE_RANK[rule.minimum] ? 'met' : 'not_met', 'degree_comparison');
@@ -537,28 +677,34 @@ function evaluateTrackScopedRule(rule, profile, ctx, depth) {
  return {...inner, selectedTrackId: matched.trackId};
 }
 
-// Merge overlapping inclusive [startDate, endDate] intervals and sum whole calendar months.
-function mergedExperienceMonths(periods) {
+// Merge overlapping inclusive [startDate, endDate] intervals after calendar
+// normalisation. Whole calendar months preserve aligned interval comparisons;
+// leftover days use only universal 28-31 day bounds or fail closed.
+function mergedExperienceDuration(periods) {
+ const dayMs = 86400000;
  const intervals = [];
  for (const p of periods) {
   if (!isPlainObject(p) || !isCalendarDay(p.startDate) || !isCalendarDay(p.endDate) || p.startDate > p.endDate) return null;
-  intervals.push([Date.parse(p.startDate + 'T00:00:00Z'), Date.parse(p.endDate + 'T00:00:00Z') + 86400000]);
+  intervals.push([Date.parse(p.startDate + 'T00:00:00Z'), Date.parse(p.endDate + 'T00:00:00Z') + dayMs, p.startDate]);
  }
  intervals.sort((a, b) => a[0] - b[0]);
  const merged = [];
  for (const iv of intervals) {
-  if (!merged.length || iv[0] > merged[merged.length - 1][1]) merged.push([...iv]);
-  else merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], iv[1]);
+  const last = merged[merged.length - 1];
+  if (!last || iv[0] > last[1]) merged.push([...iv]);
+  else if (iv[1] > last[1]) last[1] = iv[1];
  }
- let totalMonths = 0;
- for (const [startMs, endExclusiveMs] of merged) {
-  const s = new Date(startMs);
-  const e = new Date(endExclusiveMs);
-  const months = (e.getUTCFullYear() - s.getUTCFullYear()) * 12 + (e.getUTCMonth() - s.getUTCMonth()) +
-   (e.getUTCDate() >= s.getUTCDate() ? 0 : -1);
-  totalMonths += Math.max(0, months);
+ let wholeMonths = 0, leftoverDays = 0, totalDays = 0;
+ for (const [startMs, endExclusiveMs, startDate] of merged) {
+  totalDays += (endExclusiveMs - startMs) / dayMs;
+  const s = new Date(startMs), e = new Date(endExclusiveMs);
+  const months = Math.max(0, (e.getUTCFullYear() - s.getUTCFullYear()) * 12 + (e.getUTCMonth() - s.getUTCMonth()) +
+   (e.getUTCDate() >= s.getUTCDate() ? 0 : -1));
+  wholeMonths += months;
+  const anchorEndMs = Date.parse(subtractCalendarMonths(startDate, -months) + 'T00:00:00Z');
+  leftoverDays += Math.max(0, Math.round((endExclusiveMs - anchorEndMs) / dayMs));
  }
- return totalMonths;
+ return {wholeMonths, leftoverDays, totalDays};
 }
 
 function evaluateWorkExperience(rule, profile, ctx) {
@@ -583,10 +729,9 @@ function evaluateWorkExperience(rule, profile, ctx) {
  const evalDay = isUtcTimestamp(ctx.evaluationNow) ? ctx.evaluationNow.slice(0, 10) : null;
  const qualifying = [];
  for (const period of f.value) {
-  if (!isPlainObject(period) || !isCalendarDay(period.startDate) || !isCalendarDay(period.endDate) || period.startDate > period.endDate) {
-   return makeResult(rule, UNKNOWN, 'invalid_employment_dates');
-  }
-  if (evalDay && (period.startDate > evalDay || period.endDate > evalDay)) {
+  const normalized = normalizeEmploymentPeriod(period);
+  if (normalized.reason) return makeResult(rule, UNKNOWN, normalized.reason);
+  if (evalDay && (normalized.startDate > evalDay || normalized.endDate > evalDay)) {
    return makeResult(rule, UNKNOWN, 'future_employment_evidence');
   }
   if (rule.requireVerifiedEmployerLetter === true && period.employerLetterVerified !== true) {
@@ -603,21 +748,25 @@ function evaluateWorkExperience(rule, profile, ctx) {
    if (period.postGraduation === false) continue;
    return makeResult(rule, UNKNOWN, 'ambiguous_post_graduation_status');
   }
-  qualifying.push(period);
+  qualifying.push(normalized);
  }
 
- const months = mergedExperienceMonths(qualifying);
- if (months === null) return makeResult(rule, UNKNOWN, 'invalid_employment_dates');
- if (months >= rule.minimumMonths && (f.value.length > 0 || rule.minimumMonths === 0)) {
+ const duration = mergedExperienceDuration(qualifying);
+ if (duration === null) return makeResult(rule, UNKNOWN, 'invalid_employment_dates');
+ if (duration.wholeMonths >= rule.minimumMonths && (f.value.length > 0 || rule.minimumMonths === 0)) {
   return makeResult(rule, 'met', 'work_experience_met');
  }
 
- // V4-INT-07: Incomplete work-experience histories remain unknown unless completeness is established.
- const historyComplete = f.historyComplete === true || f.complete === true || f.completeness === 'complete';
+ // V4-INT-07 / FIN-04: only verified histories may use a completeness flag to reject.
+ const verifiedHistory = ['document_extracted', 'issuer_verified'].includes(f.origin) && f.verificationStatus === 'verified';
+ const historyComplete = verifiedHistory && (f.historyComplete === true || f.complete === true || f.completeness === 'complete');
  if (!historyComplete) {
   return makeResult(rule, UNKNOWN, 'incomplete_work_experience_history');
  }
- return makeResult(rule, 'not_met', 'work_experience_not_met');
+ if (duration.leftoverDays === 0) return makeResult(rule, 'not_met', 'work_experience_not_met');
+ if (duration.totalDays < rule.minimumMonths * 28) return makeResult(rule, 'not_met', 'work_experience_not_met');
+ if (duration.totalDays >= rule.minimumMonths * 31) return makeResult(rule, 'met', 'work_experience_met');
+ return makeResult(rule, UNKNOWN, 'employment_duration_policy_unresolved');
 }
 
 function evaluateNationalityGroupTrack(rule, profile, ctx, depth) {
@@ -720,8 +869,12 @@ function extractFactBindings(fact) {
  return {ok: true, bindings: out};
 }
 
-function bindingsMatchRule(ruleBindings, receiptBindings) {
- for (const [key, expected] of Object.entries(ruleBindings)) {
+function bindingsMatchRule(ruleBindings, receiptBindings, {submitted = false} = {}) {
+ const expectedEntries = Object.entries(ruleBindings);
+ // IND-16: A submitted receipt that names a programme, scholarship or cycle
+ // cannot satisfy a rule that declares no matching binding at all.
+ if (submitted && expectedEntries.length === 0 && Object.keys(receiptBindings).length > 0) return false;
+ for (const [key, expected] of expectedEntries) {
   if (receiptBindings[key] !== expected) return false;
  }
  return true;
@@ -825,7 +978,8 @@ function evaluateDeadline(rule, profile, ctx) {
 
  const rec = resolved.record;
  // V4-INT-02: Enforce scholarship, programme, and cycle binding on both legacy and new receipts.
- if (!bindingsMatchRule(ruleBindingCheck.bindings, rec.bindings)) {
+ // IND-16: Also reject a bound submitted receipt when the rule declares no bindings.
+ if (!bindingsMatchRule(ruleBindingCheck.bindings, rec.bindings, {submitted: rec.state === 'submitted'})) {
   return makeResult(rule, UNKNOWN, 'submission_binding_mismatch', {windowStatus, submissionComplete: null});
  }
 
@@ -971,7 +1125,7 @@ function evaluateApplicationRounds(rule, profile, ctx) {
  }
  let submissionComplete = null;
  if (resolvedSub.status === 'ok') {
-  if (!bindingsMatchRule(ruleBindingCheck.bindings, resolvedSub.record.bindings)) {
+  if (!bindingsMatchRule(ruleBindingCheck.bindings, resolvedSub.record.bindings, {submitted: resolvedSub.record.state === 'submitted'})) {
    return makeResult(rule, UNKNOWN, 'submission_binding_mismatch', {windowStatus: UNKNOWN, selectedRoundId: null, submissionComplete: null});
   }
   if (resolvedSub.record.state === 'submitted') {
@@ -1076,8 +1230,11 @@ function evaluateDocumentAuthentication(rule, profile, ctx) {
    return makeResult(rule, UNKNOWN, 'unverified_substitute_document');
   }
   if (rule.waiverPolicy === 'explicitly_prohibited' && accepted.length === 0) {
+   // IND-17: Only documented/issuer-verified unavailability can satisfy the
+   // policy-gated transition. A self-report cannot spoof verificationStatus.
    if (ctx.policyFlags.allowDeclaredUnavailabilityNotMet === true) {
-    return makeResult(rule, 'not_met', 'non_waivable_authentication_unavailable');
+    if (isDocumentedVerified) return makeResult(rule, 'not_met', 'non_waivable_authentication_unavailable');
+    return makeResult(rule, UNKNOWN, 'unverified_authentication_evidence');
    }
    return makeResult(rule, UNKNOWN, 'authentication_barrier_policy_pending');
   }
@@ -1118,13 +1275,21 @@ function evaluateDocumentedExemption(rule, profile) {
  return makeResult(rule, 'met', 'documented_exemption_met', {conditionality: 'unconditional'});
 }
 
-function evaluateConditionalAdmissionGate(rule, profile) {
+function evaluateConditionalAdmissionGate(rule, profile, ctx) {
  for (const key of ['completion', 'credentialType', 'expectedCompletionDate', 'documents', 'degree']) {
   const precheck = factPrecheckFailure(rule, profile, key);
   if (precheck) return precheck;
  }
  if (!own(DEGREE_RANK, rule.minimum)) return makeResult(rule, UNKNOWN, 'unsupported_degree');
- const completion = usableProfileFactV4(profile, 'completion')?.value;
+ // IND-18: A conditional met needs documented facts, never self-declaration alone.
+ const documented = {allowedOrigins: ['document_extracted', 'issuer_verified'], requireVerified: true};
+ const completionFact = usableProfileFactV4(profile, 'completion', documented);
+ if (!completionFact) {
+  return usableProfileFactV4(profile, 'completion')
+   ? makeResult(rule, UNKNOWN, 'unverified_conditional_evidence')
+   : makeResult(rule, UNKNOWN, 'conditional_admission_unconfirmed');
+ }
+ const completion = completionFact.value;
  if (completion === 'interrupted') return makeResult(rule, UNKNOWN, 'interrupted_study_requires_review');
  if (completion === 'awarded') {
   return evaluateMinimumDegree({id: rule.id, type: 'minimum_degree', minimum: rule.minimum}, profile);
@@ -1135,7 +1300,13 @@ function evaluateConditionalAdmissionGate(rule, profile) {
  }
 
  // Bind in-progress degree level to the rule's minimum degree level.
- const credentialType = usableProfileFactV4(profile, 'credentialType')?.value;
+ const credentialFact = usableProfileFactV4(profile, 'credentialType', documented);
+ if (!credentialFact) {
+  return usableProfileFactV4(profile, 'credentialType')
+   ? makeResult(rule, UNKNOWN, 'unverified_conditional_evidence')
+   : makeResult(rule, UNKNOWN, 'missing_or_unsupported_degree');
+ }
+ const credentialType = credentialFact.value;
  if (typeof credentialType !== 'string' || !own(DEGREE_RANK, credentialType)) {
   return makeResult(rule, UNKNOWN, 'missing_or_unsupported_degree');
  }
@@ -1143,15 +1314,34 @@ function evaluateConditionalAdmissionGate(rule, profile) {
   return makeResult(rule, 'not_met', 'in_progress_degree_below_minimum');
  }
 
- const expectedDate = usableProfileFactV4(profile, 'expectedCompletionDate')?.value;
+ const expectedFact = usableProfileFactV4(profile, 'expectedCompletionDate', documented);
+ if (!expectedFact) {
+  return usableProfileFactV4(profile, 'expectedCompletionDate')
+   ? makeResult(rule, UNKNOWN, 'unverified_conditional_evidence')
+   : makeResult(rule, UNKNOWN, 'missing_expected_completion_date');
+ }
+ const expectedDate = expectedFact.value;
  if (!isCalendarDay(expectedDate)) return makeResult(rule, UNKNOWN, 'missing_expected_completion_date');
  if (expectedDate > rule.mustAwardBefore) {
   return makeResult(rule, 'not_met', 'graduation_after_matriculation_cutoff');
  }
+ // IND-10: With an explicit clock, an in-progress degree whose expected
+ // completion or award cut-off is already past cannot be conditionally met.
+ const evalDay = isUtcTimestamp(ctx.evaluationNow) ? ctx.evaluationNow.slice(0, 10) : null;
+ if (evalDay && (expectedDate < evalDay || evalDay > rule.mustAwardBefore)) {
+  return makeResult(rule, UNKNOWN, 'conditional_completion_date_passed');
+ }
  const requiredDocs = Array.isArray(rule.requiredInterimEvidence) ? rule.requiredInterimEvidence : [];
- const docs = usableProfileFactV4(profile, 'documents')?.value;
- if (requiredDocs.length && (!Array.isArray(docs) || !requiredDocs.every(d => docs.includes(d)))) {
-  return makeResult(rule, UNKNOWN, 'missing_interim_transcript');
+ if (requiredDocs.length) {
+  const docsFact = usableProfileFactV4(profile, 'documents', documented);
+  const docs = docsFact?.value;
+  if (!Array.isArray(docs) || !requiredDocs.every(d => docs.includes(d))) {
+   const rawDocs = usableProfileFactV4(profile, 'documents')?.value;
+   if (Array.isArray(rawDocs) && requiredDocs.every(d => rawDocs.includes(d))) {
+    return makeResult(rule, UNKNOWN, 'unverified_interim_transcript');
+   }
+   return makeResult(rule, UNKNOWN, 'missing_interim_transcript');
+  }
  }
  // Conditional admission must not return met without complete follow-up obligations.
  if (!Array.isArray(rule.followUpConditions) || !rule.followUpConditions.length ||
@@ -1192,14 +1382,17 @@ function evaluatePathwayRouting(rule, profile, ctx, depth) {
 
  const recognition = usableProfileFactV4(profile, 'institutionRecognition', {allowedOrigins: ['issuer_verified', 'document_extracted'], requireVerified: true})?.value;
  const recognitionConfirmed = recognition?.pathway === 'preparatory' && recognition?.confirmed === true;
- const cred = usableProfileFactV4(profile, 'credentialType')?.value;
- const completion = usableProfileFactV4(profile, 'completion')?.value;
+ // IND-11: Credential facts must be documented and verified, and recognition
+ // cannot be assumed when the preparatory requirement is unstated.
+ const documented = {allowedOrigins: ['document_extracted', 'issuer_verified'], requireVerified: true};
+ const cred = usableProfileFactV4(profile, 'credentialType', documented)?.value;
+ const completion = usableProfileFactV4(profile, 'completion', documented)?.value;
  const prepRule = Array.isArray(prep.rules) ? prep.rules[0] : null;
  const credAccepted = prepRule?.type === 'afghan_secondary_credential' &&
   Array.isArray(prepRule.acceptedCredentials) && prepRule.acceptedCredentials.includes(cred) && completion === 'awarded';
 
  let preparatoryStatus = UNKNOWN;
- if (prep.receivingInstitutionRecognitionRequired === true && !recognitionConfirmed) {
+ if (prep.receivingInstitutionRecognitionRequired !== false && !recognitionConfirmed) {
   preparatoryStatus = UNKNOWN;
  } else if (credAccepted) {
   preparatoryStatus = 'met';
@@ -1213,7 +1406,19 @@ function evaluatePathwayRouting(rule, profile, ctx, depth) {
    return makeResult(rule, 'not_met', 'preparatory_funding_excluded', {pathwayKind: 'preparatory', directStatus, preparatoryStatus});
   }
   if (prep.fundingCoversPreparatory === true) {
-   const followUps = Array.isArray(prep.followUpConditions) ? prep.followUpConditions.map(c => c.code) : [];
+   // IND-12: A funded preparatory met must carry complete follow-up obligations.
+   const rawFollowUps = Array.isArray(prep.followUpConditions) ? prep.followUpConditions : [];
+   const validFollowUps = rawFollowUps.length > 0 && rawFollowUps.every(c =>
+    isPlainObject(c) && typeof c.code === 'string' && c.code.trim() &&
+    typeof c.description === 'string' && c.description.trim());
+   if (!validFollowUps) {
+    return makeResult(rule, UNKNOWN, 'incomplete_conditional_followup_obligations', {
+     pathwayKind: 'preparatory',
+     directStatus,
+     preparatoryStatus
+    });
+   }
+   const followUps = rawFollowUps.map(c => c.code);
    return makeResult(rule, 'met', 'preparatory_pathway_funded_met', {
     pathwayKind: 'preparatory',
     directStatus,
@@ -1292,7 +1497,7 @@ export function evaluateV4Rule(rule, profile, options = {}, depth = 0) {
   case 'application_rounds': return evaluateApplicationRounds(rule, profile, ctx);
   case 'document_authentication_constraint': return evaluateDocumentAuthentication(rule, profile, ctx);
   case 'documented_exemption': return evaluateDocumentedExemption(rule, profile);
-  case 'conditional_admission_gate': return evaluateConditionalAdmissionGate(rule, profile);
+  case 'conditional_admission_gate': return evaluateConditionalAdmissionGate(rule, profile, ctx);
   case 'pathway_routing': return evaluatePathwayRouting(rule, profile, ctx, depth);
   case 'any_of': {
    if (!Array.isArray(rule.alternatives) || !rule.alternatives.length || rule.alternatives.length > 10) {
