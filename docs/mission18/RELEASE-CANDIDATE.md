@@ -5,8 +5,8 @@
 - **Integration base (PR #182):** `60dfb0482c898ecaeaeb8c11f05b07b8aeeac662`
 - **Baseline `main`:** `c0b52e954389ab2ba1b6a1fee7a994497a1d5254`
 - **Final code commit:** `c1849d912493fae04d23f910e343583603c7287b` (tree `cb54c0817a5c3e9e457e2ffc6123f20a3a00abb2`)
-- **Documentation commit:** the `docs/mission18/` commit that follows `c1849d9`; it changes documentation only. The branch head SHA is recorded on the draft release PR.
-- **Status:** verified release candidate; **draft, unmerged, undeployed**. Mission 18 ends after owner review.
+- **Documentation commits:** `633d6396d1a46e1d38283f9afb3d8d59ac55d8d4` adds `docs/mission18/`; a follow-up documentation-only commit records the PR-creation access blocker. Neither changes code, data or tests.
+- **Status:** verified release candidate; **unmerged, undeployed**. Branch pushed to `origin` at `633d6396d1a46e1d38283f9afb3d8d59ac55d8d4` (plus the docs-only status note). **Draft PR creation blocked:** the connected GitHub tool returned `403 Resource not accessible by personal access token` on `POST /pulls`. No draft PR exists yet; create it from the pushed branch (base `main`). Mission 18 ends after owner review.
 
 ## Branch history
 
@@ -38,7 +38,7 @@ Ancestry was verified in Git on the final candidate:
 | #184 | `355a803` | Merged into candidate | Included; PR left open, not closed |
 | #185 | `63508fc` | Not merged separately; already inside #186 | **Superseded by #186**; standalone NO-GO from Mission 17; left open |
 | #186 | `69a2bac` | Merged with complete history | Included; PR left open, not closed |
-| New draft release PR | Branch head | Target `main`, **draft** | Opened for owner review; unmerged |
+| New draft release PR | Branch head | Target `main`, **draft** | **Not created — blocked** by GitHub connector `403 Resource not accessible by personal access token`; branch pushed and ready for draft PR creation |
 
 Superseded PR #185 must not be merged separately. Existing pull requests were not closed in Mission 18 so their review threads remain available.
 
@@ -62,14 +62,14 @@ Superseded PR #185 must not be merged separately. Existing pull requests were no
 4. No Render connector or deployment credentials are available in this workspace, and the Vercel connector requires the user to sign in again. A branch preview also requires the compatible review backend, an allowed `BURSYAR_ORIGIN`, a Firebase authorized domain for the preview host and Vercel protection access.
 5. No paid infrastructure was purchased and no protection was bypassed. The backend-first procedure and preview prerequisites are in [FINAL-RELEASE-RUNBOOK.md](FINAL-RELEASE-RUNBOOK.md).
 
-The draft PR cannot trigger production deployment: production deploys come from Vercel's production branch (`main`) on merge/push, and Render `bursyar-api` has `autoDeploy: false`. The draft PR is unmerged and no main push occurred.
+Branch `work/mission18-release-ready-2026-12-20` is pushed to `origin` at `633d6396d1a46e1d38283f9afb3d8d59ac55d8d4`; the connected GitHub connector refused draft PR creation with `403 Resource not accessible by personal access token` (`POST /repos/AfghanistanianHub/BursYar/pulls`). Create the draft PR from the compare page: https://github.com/AfghanistanianHub/BursYar/compare/main...work/mission18-release-ready-2026-12-20?expand=1 — keep it draft. No PR was created, so no merge and no main push occurred. Production deploys come from Vercel's production branch (`main`) on merge/push, and Render `bursyar-api` has `autoDeploy: false`, so an unmerged draft PR cannot trigger production deployment.
 
 ## Outstanding manual acceptance gates
 
 - **Native language review:** named native Dari and Pashto speakers review the Mission 16 copy (D-15), including the corrected `workbench.noDocsNote` strings and the N-6/N-7 terminology notes.
 - **Screen-reader session:** real screen-reader testing was unavailable; the Mission 17 manual procedure remains pending, including the ps/fa contrast spot-check (N-5).
 - **Protected hosted preview:** accessible only after the review backend is redeployed from the candidate and access/origin/domain prerequisites are met; then verify `/health` SHA, frontend build SHA, authentication, profile persistence, document review, saved scholarships, plan tasks, EN/FA/PS switching, responsive layouts and API compatibility with synthetic identities only.
-- **Draft PR CI:** run and confirm GitHub CI on the final integrated head (not yet observed at documentation time).
+- **Draft PR creation and CI:** the connector token cannot create pull requests (403); once the owner opens the draft PR from the pushed branch, confirm GitHub CI on the final integrated head (not yet observed).
 - **Production release gates (not executed):** backend-first deploy, `/health` SHA, hosted security smoke, research check on release day, then automatic Vercel deployment on `main` merge. See [FINAL-RELEASE-RUNBOOK.md](FINAL-RELEASE-RUNBOOK.md).
 - **Follow-ups, not part of this release:** N-1/D-16 provider allowlist, N-2/RULE-09 day aggregation, N-3 shared foreground/background transition hardening, N-8 one-hour token `email_verified` staleness.
 

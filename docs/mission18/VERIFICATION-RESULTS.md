@@ -4,9 +4,10 @@
 - **Repository:** `AfghanistanianHub/BursYar`
 - **Branch:** `work/mission18-release-ready-2026-12-20`
 - **Final code commit:** `c1849d912493fae04d23f910e343583603c7287b` (tree `cb54c0817a5c3e9e457e2ffc6123f20a3a00abb2`)
+- **Docs commit:** `633d6396d1a46e1d38283f9afb3d8d59ac55d8d4` (plus a docs-only note on the PR-creation blocker)
 - **Environment:** Linux sandbox, Node v24.22.1, npm 11.19.1, Playwright Chromium 159.0.8154.6, Temurin JRE 21 for Firebase emulators. Local Chromium system libraries and fonts were provided from gitignored `.work/` setup; repository dependencies installed with `npm ci`.
 - **Commit provenance:** Browser, emulator and audit suites were run against code commit `f535dd7`, whose application tree is identical to `c1849d9`; `c1849d9` changes only `verification/account-dialog-focus.mjs`. The hardened focus test was run 10 times against `c1849d9`. Core checks were re-run on the final head (documentation-only commit changes no code, data or tests).
-- **Not run:** GitHub CI on the integrated branch (branch was local until the draft PR was opened); protected hosted preview smoke (blocked, see below); native-speaker review; real screen-reader testing.
+- **Not run:** GitHub CI on the integrated branch (branch was pushed at `633d639...`, but draft PR creation failed with GitHub connector `403 Resource not accessible by personal access token`; no PR exists yet); protected hosted preview smoke (blocked, see below); native-speaker review; real screen-reader testing.
 
 ## Core engineering
 
@@ -79,7 +80,7 @@ Locale/responsive coverage: English, Dari and Pashto at 320, 390, 768, 1024, 144
 
 - Native Dari/Pashto review pending (D-15); docs do not claim native approval.
 - Real screen-reader session pending (Mission 17 manual procedure; includes ps/fa contrast spot-check N-5).
-- GitHub CI on the final integrated head not yet observed.
+- Draft PR could not be created by the connected GitHub tool (`403 Resource not accessible by personal access token`); the branch is pushed. GitHub CI on the final integrated head is not yet observed.
 - `dashboard-browser.mjs` can fail under heavy parallel CPU load at line 223; isolated rerun passed. Not in CI; noted for stability.
 - Direct-engine `pr184-probes.mjs` future-expiry probe returns `unknown` without a clock by design; API coverage proves the production server clock fix.
 - N-3 shared color transition, N-6 digits, N-7 terminology, N-8 token staleness, N-9 hosted preview gap remain as recorded in [BLOCKER-CLOSURE.md](BLOCKER-CLOSURE.md).
