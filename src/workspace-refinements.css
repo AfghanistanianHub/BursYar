@@ -1431,3 +1431,9 @@ html[dir="rtl"] :is(.site, #student-dashboard) :is(input[type="url"], input[type
   transition: none !important;
  }
 }
+
+/* Keep consent CTA foreground/background changes atomic across enabled, disabled and hover states.
+   CI 50584557612 observed a transient 3.91:1 color contrast in the imported-source journey. */
+#analysis-consent > .primary-link[type="submit"] {
+ transition: none;
+}
