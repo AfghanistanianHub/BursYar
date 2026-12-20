@@ -1,0 +1,27 @@
+import {pathToFileURL} from 'node:url';
+const R=process.argv[2];
+const {assessRequirement}=await import(pathToFileURL(R+'/engine/eligibility.js').href);
+const {manualProfileUpdates}=await import(pathToFileURL(R+'/engine/profile-schema.js').href);
+const ver=(value,x={})=>({value,origin:'document_extracted',verificationStatus:'verified',sourceDocumentId:'SYN',...x});
+const ielts={id:'english',type:'ielts_academic',test:'IELTS Academic',overallMin:6.5,eachBandMin:6,ambiguous:false,sourceUrl:'https://x.example',sourceExcerpt:'s'};
+const lt=ver({test:'IELTS Academic',overall:7,bands:{reading:7,listening:7,writing:7,speaking:7},testDate:'2026-06-01'});
+const out=(k,r)=>console.log(k.padEnd(52),r.status,r.reason);
+out('IELTS pass, no testExpiry, no clock',assessRequirement(ielts,{languageTest:lt}));
+const decl=manualProfileUpdates({testExpiry:'2030-01-01'});
+out('IELTS pass, user-declared FUTURE expiry, no clock',assessRequirement(ielts,{languageTest:lt,...decl}));
+out('IELTS pass, user-declared FUTURE expiry, clock',assessRequirement(ielts,{languageTest:lt,...decl},{evaluationNow:'2026-12-20T00:00:00Z'}));
+const past=manualProfileUpdates({testExpiry:'2025-01-01'});
+out('IELTS pass, user-declared PAST expiry, clock',assessRequirement(ielts,{languageTest:lt,...past},{evaluationNow:'2026-12-20T00:00:00Z'}));
+out('IELTS pass, verified PAST expiry, clock',assessRequirement(ielts,{languageTest:lt,testExpiry:ver('2025-01-01')},{evaluationNow:'2026-12-20T00:00:00Z'}));
+// work experience day aggregation
+const work=m=>({id:'w',type:'work_experience',minimumMonths:m,ambiguous:false,sourceUrl:'https://x.example',sourceExcerpt:'s'});
+const job=(s,e)=>({startDate:s,endDate:e,fullTime:true,postGraduation:true});
+const W=(p,c)=>({workExperience:ver(p,{historyComplete:c})});
+const NOW={evaluationNow:'2026-12-20T00:00:00Z'};
+out('work m=1: two disjoint 16-day stints, verified complete',assessRequirement(work(1),W([job('2024-01-01','2024-01-16'),job('2024-03-01','2024-03-16')],true),NOW));
+out('work m=1: same, not complete',assessRequirement(work(1),W([job('2024-01-01','2024-01-16'),job('2024-03-01','2024-03-16')],false),NOW));
+out('work m=12: 12 x 31-day stints w/ gaps, complete',assessRequirement(work(12),W(Array.from({length:12},(_,i)=>job(`20${10+i}-01-01`,`20${10+i}-01-31`)),true),NOW));
+out('work m=2: 20+20 days complete',assessRequirement(work(2),W([job('2024-01-01','2024-01-20'),job('2024-03-01','2024-03-20')],true),NOW));
+out('degree bachelor declared, no credential',assessRequirement({id:'d',type:'minimum_degree',minimum:'bachelor',ambiguous:false,sourceUrl:'https://x.example',sourceExcerpt:'s'},manualProfileUpdates({degree:'bachelor'})));
+out('degree master, credential master completed',assessRequirement({id:'d',type:'minimum_degree',minimum:'bachelor',ambiguous:false,sourceUrl:'https://x.example',sourceExcerpt:'s'},{degree:ver('master'),credentialType:ver('master'),completion:ver('completed')}));
+out('degree doctorate, credential master completed',assessRequirement({id:'d',type:'minimum_degree',minimum:'bachelor',ambiguous:false,sourceUrl:'https://x.example',sourceExcerpt:'s'},{degree:ver('doctorate'),credentialType:ver('master'),completion:ver('completed')}));

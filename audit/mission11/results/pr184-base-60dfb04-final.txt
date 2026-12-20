@@ -1,0 +1,108 @@
+✖ FIN-01 RULE-05 / INT-09-TZ residual: an evaluation-date anchor with no reviewed timezone must not decide a boundary day from the UTC calendar 
+✖ FIN-02 RULE-09 incomplete evidence: Solar Hijri employment dates written in ISO form are not Gregorian evidence 
+✖ FIN-03 RULE-09 interval merging: the same post in two calendars must not be double-counted into met 
+✖ FIN-04 RULE-09 verification (unresolved): a self-declared "complete history" flag cannot turn a short self-report into not_met 
+✖ FIN-05 RULE-09 month arithmetic: contiguous monthly contracts with one-day gaps are not zero months 
+✔ FIN-06 control: the reviewed-timezone path (INT-09-TZ) stays correct 
+✔ FIN-07 control: INT-09-CLOCK — no clock or future employment stays unknown 
+ℹ tests 7
+ℹ suites 0
+ℹ pass 2
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 72.666215
+
+✖ failing tests:
+
+test at audit/mission11/final-regressions.audit.mjs:35:1
+✖ FIN-01 RULE-05 / INT-09-TZ residual: an evaluation-date anchor with no reviewed timezone must not decide a boundary day from the UTC calendar 
+  AssertionError [ERR_ASSERTION]: got not_met/test_score_expired: one-day UTC/local disagreement decided as expired
+      at TestContext.<anonymous> (file:///home/user/BursYar/audit/mission11/final-regressions.audit.mjs:41:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'not_met',
+    expected: 'not_met',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/final-regressions.audit.mjs:44:1
+✖ FIN-02 RULE-09 incomplete evidence: Solar Hijri employment dates written in ISO form are not Gregorian evidence 
+  AssertionError [ERR_ASSERTION]: got met/work_experience_met
+  
+  'met' !== 'unknown'
+  
+      at TestContext.<anonymous> (file:///home/user/BursYar/audit/mission11/final-regressions.audit.mjs:48:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'unknown',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/final-regressions.audit.mjs:51:1
+✖ FIN-03 RULE-09 interval merging: the same post in two calendars must not be double-counted into met 
+  AssertionError [ERR_ASSERTION]: got met/work_experience_met: 18 months counted as 36
+      at TestContext.<anonymous> (file:///home/user/BursYar/audit/mission11/final-regressions.audit.mjs:54:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'met',
+    expected: 'met',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/final-regressions.audit.mjs:57:1
+✖ FIN-04 RULE-09 verification (unresolved): a self-declared "complete history" flag cannot turn a short self-report into not_met 
+  AssertionError [ERR_ASSERTION]: got not_met/work_experience_not_met: ineligibility asserted from the applicant's own completeness flag
+      at TestContext.<anonymous> (file:///home/user/BursYar/audit/mission11/final-regressions.audit.mjs:59:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'not_met',
+    expected: 'not_met',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at audit/mission11/final-regressions.audit.mjs:62:1
+✖ FIN-05 RULE-09 month arithmetic: contiguous monthly contracts with one-day gaps are not zero months 
+  AssertionError [ERR_ASSERTION]: got not_met/work_experience_not_met: about 11.6 months of verified work counted as 0
+      at TestContext.<anonymous> (file:///home/user/BursYar/audit/mission11/final-regressions.audit.mjs:72:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'not_met',
+    expected: 'not_met',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
