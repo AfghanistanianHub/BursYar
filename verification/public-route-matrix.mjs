@@ -45,11 +45,53 @@ try{
      const header=await page.locator('.site .header').boundingBox();
      expect(bounds.y).toBeGreaterThanOrEqual(header.height-1);
      expect(bounds.y+bounds.height).toBeLessThan(450);
+     const back=await page.locator('#tools .bx-tools-back').boundingBox();
+     expect(back.y,`${name}/${language}/${width} back-link clipping`).toBeGreaterThanOrEqual(header.height-1);
+     if(name==='find'&&width>=1024){
+      const cols=await page.locator('#research-explorer .research-filters').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+      expect(cols).toBe(3);
+     }
+     if(name==='check'){
+      const order=await page.locator('#analyze-form').evaluate(el=>({entryBeforeConsent:!!(el.querySelector('#source-entry').compareDocumentPosition(el.querySelector('.ai-consent'))&Node.DOCUMENT_POSITION_FOLLOWING),consentBeforeSubmit:!!(el.querySelector('.ai-consent').compareDocumentPosition(el.querySelector('#analysis-consent'))&Node.DOCUMENT_POSITION_FOLLOWING),shadow:getComputedStyle(el).boxShadow}));
+      expect(order.entryBeforeConsent&&order.consentBeforeSubmit).toBe(true);
+      expect(order.shadow).toBe('none');
+      expect(await page.locator('.ai-consent :is(input,select,button)').evaluateAll(controls=>controls.every(control=>control.form===null))).toBe(true);
+      if(width<=900)expect(await page.locator('.v0-analysis-aside').evaluate(el=>el.getBoundingClientRect().top>=el.parentElement.querySelector('.v0-assessment-main').getBoundingClientRect().bottom-1)).toBe(true);
+     }
     }else await expect(page.locator('.v0-card')).not.toContainText('87%');
     if(labelled[name])expect(await page.locator(labelled[name]).evaluate(el=>el.labels?.length??0),`${name}/${language}/label`).toBeGreaterThan(0);
     if(status[name])await expect(page.locator(status[name]).first()).toBeAttached();
     if(language!=='en'&&name==='check')await expect(page.locator('#source-url')).toHaveAttribute('dir','ltr');
     await page.evaluate(()=>document.fonts.ready);
+    if(name==='home'){
+     // Exercise normal motion as well as reduced motion: the old animation
+     // rule added 150vh scroll tracks, invisible to reduced-motion-only tests.
+     await page.emulateMedia({reducedMotion:'no-preference'});
+     const story=await page.locator('.v0-approved-story').evaluate(el=>{
+      const scenes=[...el.querySelectorAll('[data-story-scene]')];
+      const evidence=el.querySelector('.v0-evidence-flow');
+      return {scenes:scenes.map(scene=>({id:scene.id,min:getComputedStyle(scene).minHeight,innerPosition:getComputedStyle(scene.querySelector('.v0-story-inner')).position})),evidenceWidth:evidence.clientWidth,availableWidth:evidence.parentElement.clientWidth,captionSize:parseFloat(getComputedStyle(evidence.querySelector('small')).fontSize),chapterSize:parseFloat(getComputedStyle(el.querySelector('.v0-story-chapters a')).fontSize)};
+     });
+     expect(story.scenes).toHaveLength(6);
+     for(const scene of story.scenes){
+      expect(parseFloat(scene.min)||0,`home/${language}/${width}/${scene.id} artificial scroll height`).toBeLessThan(900);
+      expect(scene.innerPosition).not.toBe('sticky');
+     }
+     expect(story.evidenceWidth).toBeGreaterThanOrEqual(Math.min(story.availableWidth,850)-2);
+     expect(story.captionSize).toBeGreaterThanOrEqual(language==='ps'?15:13);
+     expect(story.chapterSize).toBeGreaterThanOrEqual(language==='ps'?15:13);
+     await page.emulateMedia({reducedMotion:'reduce'});
+     if(width===390||width===1440){
+      await page.locator('[data-story-target=evidence]').click();
+      await expect.poll(()=>page.locator('#evidence').evaluate(el=>Math.round(el.getBoundingClientRect().top-document.querySelector('.v0-story-thread').getBoundingClientRect().bottom)),{message:`home/${language}/${width} evidence anchor alignment`}).toBeLessThanOrEqual(55);
+      expect(await page.locator('#evidence h2').evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('.v0-story-thread').getBoundingClientRect().bottom)).toBe(true);
+      for(const chapter of ['#evidence','#evidence-support']){
+       await page.locator(chapter).screenshot({path:`${output}/home-${language}-${width}-${chapter.slice(1)}.png`});
+      }
+      await page.goto(`${origin}/?view=home`);
+      await expect(page.locator('#bx-hero-title')).toBeVisible();
+     }
+    }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),`${name}/${language}/${width} reflow`).toBeLessThanOrEqual(1);
     const motion=await page.evaluate(()=>({reduce:matchMedia('(prefers-reduced-motion: reduce)').matches,scroll:getComputedStyle(document.documentElement).scrollBehavior}));
     expect(motion.reduce).toBe(true);

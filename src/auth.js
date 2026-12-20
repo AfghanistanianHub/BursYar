@@ -1,6 +1,17 @@
 import {apiCredentials} from './api-credentials.js';
 import {persistenceFor} from './auth-persistence.js';
+import {FIRST_REQUEST_TIMEOUT_MS} from './document-request.js';
+import {normalizeEmail,cleanName,displayNameFrom,actionCodeSettings,accountSummary as summary,collisionEmail} from './auth-email.js';
+import {authHostStatus} from './auth-host.js';
 let session;
+// A Google sign-in that found an existing password account for the same
+// address. The credential stays in memory only, for this page, until the
+// student proves the password; it is never written to storage.
+let pendingGoogleLink=null;
+// A sign-in that returned by redirect can end with an error before the account
+// panel mounts. Keep the reason in memory for that one page so the panel can
+// explain it or open the collision password prompt.
+let redirectIssue=null;
 const KEEP_KEY='bursyar:keep-signed-in';
 // A build without Firebase configuration is a supported state: deterministic and
 // local features keep working and only sign-in is unavailable. Callers must be
@@ -31,7 +42,17 @@ async function getSession(){
   await sdk.setPersistence(auth,persistenceFor(sdk,keepSignedIn()));
   // Consume the result of a redirect sign-in before anything reads the state.
   // A normal page load has no pending result, which is not an error.
-  try{await sdk.getRedirectResult(auth);}catch{/* cancelled or expired redirect */} 
+  try{await sdk.getRedirectResult(auth);}catch(error){
+   if(error?.code==='auth/account-exists-with-different-credential'){
+    const credential=sdk.GoogleAuthProvider.credentialFromError(error);
+    const email=collisionEmail(error);
+    if(credential&&email){pendingGoogleLink={credential,email};redirectIssue='link';}
+    else redirectIssue='auth/unexpected';
+   }else if(error?.code==='auth/popup-closed-by-user'||error?.code==='auth/cancelled-popup-request'){
+    /* A closed redirect window needs no error message. */
+   }else if(typeof error?.code==='string')redirectIssue=error.code;
+   else if(error?.message!=='Firebase sign-in is not configured')redirectIssue='auth/unexpected';
+  }
   await auth.authStateReady();
   return {auth,sdk};
  })().catch(error=>{session=undefined;throw error;});
@@ -44,13 +65,100 @@ export async function signIn(){
  await sdk.setPersistence(auth,persistenceFor(sdk,keepSignedIn()));
  const provider=new sdk.GoogleAuthProvider();
  provider.setCustomParameters({prompt:'select_account'});
- try{await sdk.signInWithPopup(auth,provider);return 'popup';}
+ try{await sdk.signInWithPopup(auth,provider);pendingGoogleLink=null;return 'popup';}
  catch(error){
   if(redirectErrors.has(error?.code)){await sdk.signInWithRedirect(auth,provider);return 'redirect';}
+  // One address, one student record: Firebase refuses to make a second account
+  // when a password account already owns this address. Keep the Google
+  // credential and ask for the password; linking then adds Google to the same
+  // UID instead of creating a duplicate.
+  if(error?.code==='auth/account-exists-with-different-credential'){
+   const credential=sdk.GoogleAuthProvider.credentialFromError(error);
+   const email=collisionEmail(error);
+   if(credential&&email){pendingGoogleLink={credential,email};error.linkEmail=email;}
+  }
   throw error;
  }
 }
-export async function signOut(){const {auth,sdk}=await getSession();await sdk.signOut(auth);setKeepSignedIn(false);}
+function settingsForEmail(){
+ const status=authHostStatus();
+ return actionCodeSettings({origin:typeof location!=='undefined'?location.origin:'',authorized:status.available});
+}
+// The signed-in student's own account, for their own screens only.
+export async function currentAccount(){const {auth}=await getSession();return summary(auth.currentUser);}
+// Email/password, verification, recovery and linking. Every action returns
+// only what the screen needs; errors keep their Firebase code for localized
+// copy and never reach the page as raw text.
+export async function accountAction(action,input={}){
+ const {auth,sdk}=await getSession();
+ switch(action){
+  case 'pendingLink':return pendingGoogleLink?{email:pendingGoogleLink.email}:null;
+  case 'peekRedirectIssue':return redirectIssue;
+  case 'takeRedirectIssue':{const issue=redirectIssue;redirectIssue=null;return issue;}
+  case 'cancelLink':pendingGoogleLink=null;return null;
+  case 'signIn':{
+   await sdk.setPersistence(auth,persistenceFor(sdk,keepSignedIn()));
+   const email=normalizeEmail(input.email);
+   const result=await sdk.signInWithEmailAndPassword(auth,email,String(input.password??''));
+   let linked=false;
+   if(pendingGoogleLink&&pendingGoogleLink.email.toLowerCase()===email.toLowerCase()){
+    await sdk.linkWithCredential(result.user,pendingGoogleLink.credential);
+    pendingGoogleLink=null;linked=true;
+    await result.user.getIdToken(true);
+   }
+   return {linked,account:summary(result.user)};
+  }
+  case 'create':{
+   await sdk.setPersistence(auth,persistenceFor(sdk,keepSignedIn()));
+   const result=await sdk.createUserWithEmailAndPassword(auth,normalizeEmail(input.email),String(input.password??''));
+   const displayName=displayNameFrom(input.givenName,input.familyName);
+   // The name goes only on the student's own Firebase sign-in profile, like a
+   // Google name. It is not copied into BursYar's private personal details.
+   if(displayName)await sdk.updateProfile(result.user,{displayName});
+   let verificationSent=true;
+   try{await sdk.sendEmailVerification(result.user,settingsForEmail());}catch{verificationSent=false;}
+   pendingGoogleLink=null;
+   return {verificationSent,account:summary(result.user)};
+  }
+  case 'sendVerification':{
+   if(!auth.currentUser)throw Object.assign(Error('Sign in required'),{code:'signInRequired'});
+   await sdk.sendEmailVerification(auth.currentUser,settingsForEmail());return true;
+  }
+  case 'refreshVerification':{
+   if(!auth.currentUser)throw Object.assign(Error('Sign in required'),{code:'signInRequired'});
+   await sdk.reload(auth.currentUser);
+   // The server reads email_verified from the ID token, so a fresh token is
+   // what actually lets a newly verified address reach private routes.
+   if(auth.currentUser.emailVerified)await auth.currentUser.getIdToken(true);
+   return summary(auth.currentUser);
+  }
+  case 'updateDisplayName':{
+   if(!auth.currentUser)throw Object.assign(Error('Sign in required'),{code:'signInRequired'});
+   // Only the student's own Firebase sign-in profile changes here. Server-side
+   // personal details and enrolment stay separate records.
+   await sdk.updateProfile(auth.currentUser,{displayName:cleanName(input.displayName)});
+   return summary(auth.currentUser);
+  }
+  case 'resetPassword':
+   // Firebase answers the same way whether or not the address has an account
+   // when enumeration protection is on; the screen says the same in both cases.
+   await sdk.sendPasswordResetEmail(auth,normalizeEmail(input.email),settingsForEmail());return true;
+  case 'linkGoogle':{
+   if(!auth.currentUser)throw Object.assign(Error('Sign in required'),{code:'signInRequired'});
+   const provider=new sdk.GoogleAuthProvider();
+   provider.setCustomParameters({prompt:'select_account'});
+   try{await sdk.linkWithPopup(auth.currentUser,provider);}
+   catch(error){
+    if(redirectErrors.has(error?.code)){await sdk.linkWithRedirect(auth.currentUser,provider);return 'redirect';}
+    throw error;
+   }
+   await auth.currentUser.getIdToken(true);
+   return summary(auth.currentUser);
+  }
+  default:throw Error('Unknown account action');
+ }
+}
+export async function signOut(){const {auth,sdk}=await getSession();pendingGoogleLink=null;redirectIssue=null;await sdk.signOut(auth);setKeepSignedIn(false);}
 export async function onAuthChange(callback){const {auth,sdk}=await getSession();return sdk.onAuthStateChanged(auth,callback);}
 export async function getInferenceToken(){
  const {auth}=await getSession();if(!auth.currentUser)throw Object.assign(Error('Sign in required'),{code:'signInRequired'});
@@ -64,7 +172,11 @@ export async function getAccountCapability(){
  if(!auth.currentUser)return {authenticated:false,enrolled:false,enrollment:'closed_pilot'};
  const token=await auth.currentUser.getIdToken();
  try{
-  const response=await fetch('/api/me',{credentials:apiCredentials(),headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(20000)});
+  // The free-tier backend can take most of a minute to answer its first request
+  // after it idles out (BY-05). This probe is often that first request, so it
+  // shares the document client's cold-start budget instead of reporting an
+  // enrolled account as unreachable after 20 seconds.
+  const response=await fetch('/api/me',{credentials:apiCredentials(),headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(FIRST_REQUEST_TIMEOUT_MS)});
   if(!response.ok)return {authenticated:true,enrolled:false,enrollment:'unknown'};
   return await response.json();
  }catch{

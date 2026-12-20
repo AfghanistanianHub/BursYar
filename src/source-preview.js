@@ -1,3 +1,4 @@
+import {localizeFileInput} from './file-control.js';
 import {apiCredentials} from './api-credentials.js';
 import {journeyCopy} from './journey-copy.js';
 import {recoveryCopy} from './recovery-copy.js';
@@ -20,7 +21,7 @@ export function mountSourcePreview(form,url,textarea,submit,language,initial={})
  const summary=document.createElement('summary');summary.textContent=r.other;
  const open=document.createElement('a');open.id='open-source';open.textContent=r.open;open.target='_blank';open.rel='noopener noreferrer';
  const fileLabel=document.createElement('label');fileLabel.textContent=r.import;
- const file=document.createElement('input');file.id='source-file';file.type='file';file.accept='.html,.htm,.txt';fileLabel.append(file);
+ const file=document.createElement('input');file.id='source-file';file.type='file';file.accept='.html,.htm,.txt';fileLabel.append(file);localizeFileInput(file,language);
  const privacy=document.createElement('p');privacy.textContent=r.privacy;options.append(summary,open,fileLabel,privacy);
  const label=document.createElement('label'),approval=document.createElement('input');approval.type='checkbox';approval.id='source-approved';label.append(approval,document.createTextNode(t.approve));
  const warning=document.createElement('p');warning.textContent=t.translation;

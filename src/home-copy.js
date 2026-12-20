@@ -102,7 +102,9 @@ const en = {
   actionSource: 'Analyse a source',
   actionEligibility: 'See an eligibility check',
   tools: 'The tools behind the desk',
-  toolsNote: 'Open only what you need. Every panel reads and writes the same reviewed information.'
+  toolsNote: 'Open only what you need. Every panel reads and writes the same reviewed information.',
+  noDocsNote: 'No document ready yet? You can still enter your profile manually — missing evidence stays honestly marked as unknown.',
+  noDocsAction: 'Continue to profile'
  },
  pathfinder: {
   eyebrow: 'PathFinder',
@@ -131,7 +133,7 @@ const en = {
  resources: {
   title: 'Sources, examples and method.',
   note: 'Open the research list, the sample records and the product method. Nothing here is an application.',
-  open: 'Open research list and method'
+  open: 'Scholarship catalogue and research method'
  },
  footer: {
   tagline: 'Evidence-grounded educational intelligence for Afghan students. Scholarships, requirements and next steps in English, Dari and Pashto.',
@@ -250,7 +252,9 @@ const fa = {
   actionSource: 'تحلیل یک منبع',
   actionEligibility: 'دیدن یک بررسی شرایط',
   tools: 'ابزارهای پشت این میز',
-  toolsNote: 'فقط آنچه لازم دارید باز کنید. همهٔ بخش‌ها همان اطلاعات بازبینی‌شده را می‌خوانند.'
+  toolsNote: 'فقط آنچه لازم دارید باز کنید. همهٔ بخش‌ها همان اطلاعات بازبینی‌شده را می‌خوانند.',
+  noDocsNote: 'هنوز مدرکی آماده ندارید؟ می‌توانید اطلاعات پروفایل خود را دستی وارد کنید. مواردی که برای آن‌ها مدرک ندارید، «نامشخص» باقی می‌مانند.',
+  noDocsAction: 'ادامه به پروفایل'
  },
  pathfinder: {
   eyebrow: 'مسیر‌یاب',
@@ -279,7 +283,7 @@ const fa = {
  resources: {
   title: 'منابع، نمونه‌ها و روش کار.',
   note: 'فهرست پژوهش، رکوردهای نمونه و روش محصول را باز کنید. هیچ‌کدام درخواست نیست.',
-  open: 'بازکردن فهرست پژوهش و روش'
+  open: 'فهرست بورسیه‌ها و روش پژوهش'
  },
  footer: {
   tagline: 'هوش آموزشی مبتنی بر شواهد برای دانشجویان افغان؛ بورسیه‌ها، شرایط و گام‌های بعدی به انگلیسی، دری و پشتو.',
@@ -290,7 +294,7 @@ const fa = {
   sources: 'منابع و صحت‌سنجی',
   howItWorks: 'نتیجه‌ها چگونه کار می‌کنند',
   signIn: 'ورود',
-  dashboard: 'داشبورد',
+  dashboard: 'پیشخوان',
   privacyNote: 'مدارک شما خصوصی می‌ماند. هیچ درخواستی از طرف شما ارسال نمی‌شود.',
   rights: '© ۲۰۲۶ بورس‌یار'
  }
@@ -398,7 +402,9 @@ const ps = {
   actionSource: 'سرچینه تحلیل کړئ',
   actionEligibility: 'د وړتوب کتنه وګورئ',
   tools: 'د مېز شاته وسایل',
-  toolsNote: 'یوازې هغه څه پرانیزئ چې اړتیا ورته لرئ. ټول پینلونه هغه معلومات لولي چې بیاکتل شوي.'
+  toolsNote: 'یوازې هغه څه پرانیزئ چې اړتیا ورته لرئ. ټول پینلونه هغه معلومات لولي چې بیاکتل شوي.',
+  noDocsNote: 'لا مو اسناد نه دي چمتو کړي؟ کولای شئ د خپل پروفایل معلومات په لاسي ډول ثبت کړئ. هغه موارد چې اسناد ورته نه لرئ، «نامعلوم» پاتې کېږي.',
+  noDocsAction: 'پروفایل ته دوام ورکړئ'
  },
  pathfinder: {
   eyebrow: 'لارموندونکی',
@@ -427,7 +433,7 @@ const ps = {
  resources: {
   title: 'سرچینې، بېلګې او د کار طریقه.',
   note: 'د څېړنې لړلیک، بېلګې او د محصول طریقه پرانیزئ. هېڅ یو غوښتنلیک نه دی.',
-  open: 'د څېړنې لړلیک او طریقه پرانیزئ'
+  open: 'د بورسونو لړلیک او د څېړنې طریقه'
  },
  footer: {
   tagline: 'د افغان زده‌کوونکو لپاره پر شواهدو ولاړه تعلیمي ځیرکتیا؛ بورسونه، شرطونه او راتلونکي ګامونه په انګلیسي، دري او پښتو.',

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/AfghanistanianHub/BursYar/schemas/v4-regression-fixtures.schema.json",
   "title": "BursYar Eligibility Intelligence V4 Regression Fixture Suite",
-  "description": "Strict Draft 2020-12 schema for Mission 07 V4 rule contracts, evidence provenance gates, examples, counterexamples, and trilingual (EN/FA/PS) regression cases for Freebuff integration.",
+  "description": "Strict Draft 2020-12 schema for Mission 07/09 V4 rule contracts, evidence provenance gates, examples, counterexamples, adversarial hardening cases, and trilingual (EN/FA/PS) regression cases.",
   "type": "object",
   "required": [
     "schemaVersion",
@@ -34,7 +34,7 @@
     "cases": {
       "type": "array",
       "minItems": 20,
-      "maxItems": 40,
+      "maxItems": 120,
       "items": { "$ref": "#/$defs/V4RegressionCase" }
     }
   },
@@ -53,6 +53,7 @@
         "applicant_specific_rounds",
         "document_authentication",
         "test_validity_window",
+        "per_section_language_threshold",
         "conditional_admission",
         "exemptions",
         "conflicting_sources",
@@ -186,6 +187,10 @@
         "sourceCaseRef": {
           "type": ["string", "null"],
           "pattern": "^BY-EVAL-[0-9]{3}$"
+        },
+        "defectRef": {
+          "type": ["string", "null"],
+          "pattern": "^(V4-INT-[0-9]{2}|ADV-[0-9]{2})$"
         },
         "title": { "type": "string", "minLength": 1 },
         "domain": { "$ref": "#/$defs/CaseDomain" },

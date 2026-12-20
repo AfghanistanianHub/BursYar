@@ -79,7 +79,97 @@ try {
   if (errors.length) throw Error('page errors: ' + errors.join(' | '));
   await context.close();
  }
- console.log(`${checks} linking checks passed in English and Dari with simulated Firebase outcomes.`);
+
+ // Google redirect fallback collision: the page reloads, the redirect issue is
+ // consumed once, and the account dialog opens itself on the password field.
+ for (const language of ['en', 'fa']) {
+  const t = authCopy[language];
+  const context = await browser.newContext({viewport: {width: 390, height: 844}});
+  await context.addInitScript(value => { localStorage.setItem('bursyar-language', value); }, language);
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.route('**/api/**', route => route.fulfill({status: 403, contentType: 'application/json', body: '{"code":"account_not_enrolled"}'}));
+  await page.route('**/src/auth.js', route => route.fulfill({contentType: 'text/javascript', body: `
+   const pending = {email: 'redirect.student@example.test'};
+   let issue = 'link';
+   export async function onAuthChange(callback) { callback(null); return () => {}; }
+   export async function signOut() {}
+   export async function getInferenceToken() { throw Object.assign(Error('no'), {code: 'signInRequired'}); }
+   export function keepSignedIn() { return false; }
+   export function setKeepSignedIn() {}
+   export async function getAccountCapability() { return {authenticated: false, enrolled: false, enrollment: 'closed_pilot'}; }
+   export async function currentAccount() { return null; }
+   export async function signIn() { throw Error('not used'); }
+   export async function accountAction(action) {
+    if (action === 'peekRedirectIssue') return issue;
+    if (action === 'takeRedirectIssue') { const current = issue; issue = null; if (current) window.__taken = (window.__taken ?? 0) + 1; return current; }
+    if (action === 'pendingLink') return pending;
+    if (action === 'cancelLink') return null;
+    throw Error('unexpected action ' + action);
+   }`}));
+  await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/#top`);
+  const account = page.locator('.site details.account');
+  await expect(account).toHaveAttribute('open', '', {timeout: 10000});
+  const note = account.locator('.bx-auth-link-note');
+  await expect(note).toBeVisible();
+  await expect(note.locator('p')).toHaveText(t.linkBody('redirect.student@example.test'));
+  await expect(account.locator('input[type="email"]')).toHaveValue('redirect.student@example.test');
+  await expect(account.locator('input[autocomplete="current-password"]')).toBeFocused();
+  await expect.poll(() => page.evaluate(() => window.__taken)).toBe(1);
+  checks += 5;
+  await page.screenshot({path: `${outDir}/${language}-phone-13-redirect-link.png`});
+  if (errors.length) throw Error('page errors: ' + errors.join(' | '));
+  await context.close();
+ }
+
+ // Private-panel sign-in button: the same collision must open the dialog's
+ // linking prompt rather than ending with a generic failure.
+ {
+  const t = authCopy.en;
+  const context = await browser.newContext({viewport: {width: 390, height: 844}});
+  await context.addInitScript(() => { localStorage.setItem('bursyar-language', 'en'); });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.route('**/api/**', route => route.fulfill({status: 403, contentType: 'application/json', body: '{"code":"account_not_enrolled"}'}));
+  await page.route('**/src/auth.js', route => route.fulfill({contentType: 'text/javascript', body: `
+   let pending = null;
+   export async function onAuthChange(callback) { callback(null); return () => {}; }
+   export async function signOut() {}
+   export async function getInferenceToken() { throw Object.assign(Error('no'), {code: 'signInRequired'}); }
+   export function keepSignedIn() { return false; }
+   export function setKeepSignedIn() {}
+   export async function getAccountCapability() { return {authenticated: false, enrolled: false, enrollment: 'closed_pilot'}; }
+   export async function currentAccount() { return null; }
+   export async function signIn() {
+    pending = {email: 'panel.student@example.test'};
+    throw Object.assign(Error('sensitive-diagnostic-marker'), {code: 'auth/account-exists-with-different-credential', linkEmail: pending.email});
+   }
+   export async function accountAction(action) {
+    if (action === 'peekRedirectIssue' || action === 'takeRedirectIssue') return null;
+    if (action === 'pendingLink') return pending;
+    if (action === 'cancelLink') { pending = null; return null; }
+    throw Error('unexpected action ' + action);
+   }`}));
+  await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/#/prepare`);
+  const signIn = page.locator('[data-action="sign-in"]').first();
+  await expect(signIn).toBeVisible({timeout: 15000});
+  await signIn.click();
+  const account = page.locator('.site details.account');
+  await expect(account).toHaveAttribute('open', '', {timeout: 10000});
+  const note = account.locator('.bx-auth-link-note');
+  await expect(note).toBeVisible();
+  await expect(note.locator('p')).toHaveText(t.linkBody('panel.student@example.test'));
+  await expect(account.locator('input[type="email"]')).toHaveValue('panel.student@example.test');
+  await expect(account.locator('input[autocomplete="current-password"]')).toBeFocused();
+  await expect(account.locator('[role="status"]').first()).not.toContainText(/sensitive-diagnostic-marker|auth\//);
+  checks += 6;
+  await page.screenshot({path: `${outDir}/en-phone-14-private-link.png`});
+  if (errors.length) throw Error('page errors: ' + errors.join(' | '));
+  await context.close();
+ }
+ console.log(`${checks} linking and collision recovery checks passed in English and Dari with simulated Firebase outcomes.`);
 } finally {
  await browser?.close();
  await server.close();

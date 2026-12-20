@@ -1,7 +1,9 @@
 import {resolveFamilyScope} from './family.js';
+import {interpretAfghanQualification,qualificationActions} from './afghan-qualification.js';
+import {languageProfile,DEFAULT_LANGUAGE_POLICY,isLanguagePolicyId} from './language-profile.js';
 import {evaluateReviewedScholarship} from './deterministic.js';
 import {authorizeAnalysisContext} from './provider-policy.js';
-import {createPresidioGuard} from './presidio.js';
+import {createPresidioGuard,describePresidioReadiness} from './presidio.js';
 import {createSourceFetcher,SourceFailure} from './source-fetch.js';
 import {auditScholarshipEvidence} from './source-provenance.js';
 import {metaReservationUnits} from './meta-request.js';
@@ -23,13 +25,25 @@ async function readInput(req,validate=validateEvidenceRequest,maxBody=MAX_BODY){
  for await(const chunk of req){size+=chunk.length;if(size>maxBody)throw Object.assign(Error(),{status:413});chunks.push(chunk);}
  try{return validate(JSON.parse(Buffer.concat(chunks).toString('utf8')));}catch{throw Object.assign(Error(),{status:400});}
 }
-export function createInferenceServer({verify,projectId,quota,infer,origin,maxConcurrent=2,canInfer=()=>true,providers=null,catalog=null,loadFamilyGrant=null,policyContextForRequest=async()=>{throw Error('Provider policy unavailable');},aiConsentPolicy=null,documents=null,verifications=null,sources=createSourceFetcher(),capabilities=null,privacyGuard=createPresidioGuard(),diagnose=record=>console.error(JSON.stringify(record))}){
+// D-10a: the server is the only evaluation clock. The deterministic engine
+// accepts explicit second-precision UTC only, so the server timestamp is
+// normalised here. An invalid clock becomes null and the engine fails closed.
+function serverEvaluationNow(clock){
+ try{
+  const value=typeof clock==='function'?clock():null;
+  const date=value instanceof Date?value:null;
+  return date&&Number.isFinite(date.getTime())?date.toISOString().replace(/\.\d{3}Z$/,'Z'):null;
+ }catch{return null;}
+}
+export function createInferenceServer({verify,projectId,quota,infer,origin,maxConcurrent=2,canInfer=()=>true,providers=null,catalog=null,loadFamilyGrant=null,policyContextForRequest=async()=>{throw Error('Provider policy unavailable');},aiConsentPolicy=null,documents=null,verifications=null,sources=createSourceFetcher(),capabilities=null,privacyGuard=createPresidioGuard(),privacyReadiness=null,evaluationClock=()=>new Date(),diagnose=record=>console.error(JSON.stringify(record))}){
  if(!verify || !projectId || !quota || (!infer&&!providers) || !origin || !Number.isSafeInteger(maxConcurrent) || maxConcurrent<1)throw Error('Missing gateway configuration');
  // Per-class capacity (BY-11): documents, verification, sources and local
  // evaluation must not compete with each other or with model analysis. A short
  // queue absorbs a burst instead of failing the third concurrent student.
  const activeByClass=new Map();
- const classLimit=key=>key==='analysis'?maxConcurrent:Math.max(2,Number(process.env.BURSyar_ROUTE_CONCURRENCY??4));
+ const configuredRouteLimit=Number(process.env.BURSyar_ROUTE_CONCURRENCY??4);
+ const routeLimit=Number.isSafeInteger(configuredRouteLimit)&&configuredRouteLimit>=2&&configuredRouteLimit<=64?configuredRouteLimit:4;
+ const classLimit=key=>key==='analysis'?maxConcurrent:routeLimit;
  async function acquire(key,waitMs=2000){
   const started=Date.now();
   while((activeByClass.get(key)??0)>=classLimit(key)){
@@ -45,10 +59,14 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
   let route=req.url;
   const family=/^\/api\/family\/([a-zA-Z0-9_-]{1,80})(\/.*)$/.exec(route??'');
   if(family)route='/api'+family[2];
+  // A query string selects options (for example the reviewed language policy);
+  // it must never change which route runs.
+  const query=new URL(req.url,'http://localhost').searchParams;
+  route=route.split('?')[0];
   const localRoute=['/api/evaluate','/api/scholarships','/api/export','/api/erase'].includes(route);
   const sourceRoute=!family&&req.method==='POST'&&['/api/source','/api/source/import'].includes(route);
   const importRoute=route==='/api/source/import';
-  const documentRoute=/^\/api\/(?:documents(?:\/[a-f0-9-]{36}(?:\/(?:review|map))?)?|profile(?:\/personal)?)$/.test(route??'');
+  const documentRoute=/^\/api\/(?:documents(?:\/[a-f0-9-]{36}(?:\/(?:review|map))?)?|profile(?:\/personal)?|qualification|language)$/.test(route??'');
   // Credential verification: students may record a request; only a server-side
   // issuer decision (no HTTP route) can change a status to verified.
   const verificationProviderRoute=route==='/api/verifications/providers';
@@ -60,7 +78,11 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
   // Application plans are personal account state; unlike documents they have no
   // guardian-scoped route, so a family request can never read or write them.
   const planRoute=/^\/api\/plans(?:\/([a-zA-Z0-9_-]{1,80}))?$/.exec(route??'');
-  if(!(req.method==='POST'&&req.url==='/api/analyze')&&!documentRoute&&!sourceRoute&&!localRoute&&!family&&!verificationRoute&&!verificationProviderRoute&&!accountRoute&&!planRoute&&!aiConsentRoute)return send(res,404,{error:'Not found'});
+  // Authenticated self-test for the mandatory external-provider privacy gate.
+  // It never accepts source text and never calls a model or reserves quota.
+  const savedRoute=route==='/api/saved-scholarships';
+  const privacyScannerRoute=route==='/api/privacy/scanner';
+  if(!(req.method==='POST'&&req.url==='/api/analyze')&&!documentRoute&&!sourceRoute&&!localRoute&&!family&&!verificationRoute&&!verificationProviderRoute&&!accountRoute&&!planRoute&&!aiConsentRoute&&!privacyScannerRoute&&!savedRoute)return send(res,404,{error:'Not found'});
   if(req.headers.origin && req.headers.origin!==origin)return send(res,403,{error:'Origin denied'});
   if(accountRoute){
    // Capability probe. It reports enrolment so the client can explain the
@@ -68,30 +90,52 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
    if(req.method!=='GET')return send(res,405,{error:'Method unavailable'});
    try{
     const identity=await identify(req.headers.authorization,verify,projectId);
-    return send(res,200,{authenticated:true,enrolled:identity.enrolled,enrollment:identity.emailUnverified?'email_unverified':'closed_pilot',capabilities:{documents:identity.enrolled,profile:identity.enrolled,plans:identity.enrolled&&Boolean(documents),verifications:identity.enrolled&&Boolean(verifications),analysis:identity.enrolled}});
+    return send(res,200,{authenticated:true,enrolled:identity.enrolled,enrollment:identity.emailUnverified?'email_unverified':'closed_pilot',capabilities:{documents:identity.enrolled,profile:identity.enrolled,plans:identity.enrolled&&Boolean(documents),savedScholarships:identity.enrolled&&Boolean(documents),qualification:identity.enrolled&&Boolean(documents),verifications:identity.enrolled&&Boolean(verifications),analysis:identity.enrolled}});
    }catch{return send(res,401,{error:'Sign in required',code:'unauthorized'});}
   }
   // Signed-out visitors may learn only whether AI consent is offered (and for which provider), so the
   // page can ask them to sign in; regions and stored consent need an account.
   if(aiConsentRoute&&req.method==='GET'&&!req.headers.authorization)return send(res,200,{available:Boolean(aiConsentPolicy&&documents),...(aiConsentPolicy&&documents?{provider:aiConsentPolicy.provider}:{}),signedIn:false});
   // No CORS headers; proxy same-origin /api to this service. No cookie authentication.
-  const routeClass=localRoute?'local':documentRoute||aiConsentRoute?'documents':planRoute?'plans':verificationRoute||verificationProviderRoute?'verifications':sourceRoute?'sources':'analysis';
+  const routeClass=localRoute?'local':documentRoute||aiConsentRoute?'documents':(planRoute||savedRoute)?'plans':verificationRoute||verificationProviderRoute?'verifications':sourceRoute?'sources':privacyScannerRoute?'privacy':'analysis';
   if(!(await acquire(routeClass)))return send(res,429,{error:'Busy; retry later'},{'retry-after':'2'});
   const pending=new AbortController();
   const disconnected=()=>{if(!res.writableEnded)pending.abort();};
   res.once('close',disconnected);
   try {
    let uid;try{uid=await authenticate(req.headers.authorization,verify,projectId);}catch(error){const status=error?.status===403?403:401;if(routeClass==='analysis'){try{diagnose({event:'analysis_refused',requestId:randomUUID(),stage:'auth',reason:status===403?(error?.code??'account_not_enrolled'):'unauthorized',status});}catch{/* logging must not change the response */}}return send(res,status,{error:'Sign in with an approved account',code:error?.code??'unauthorized'});}
+   if(privacyScannerRoute){
+    if(req.method!=='GET')return send(res,405,{error:'Method unavailable'});
+    try{
+     const readiness=typeof privacyReadiness==='function'?await privacyReadiness():await describePresidioReadiness(privacyGuard);
+     return send(res,200,readiness);
+    }catch{return send(res,503,{state:'unavailable',configured:typeof privacyGuard==='function',reason:'readiness_unavailable'});}
+   }
    let storageOwner=uid;
    if(family){
-    if(route==='/api/profile/personal')return send(res,403,{error:'Family request unavailable'});
+    if(route==='/api/profile/personal'||savedRoute)return send(res,403,{error:'Family request unavailable'});
     // Family routes have no generative endpoint, even for an adult guardian.
     if(!documentRoute&&!localRoute)return send(res,403,{error:'Family request unavailable'});
     try{storageOwner=(await resolveFamilyScope({uid,subjectId:family[1],loadGrant:loadFamilyGrant})).storageOwner;}catch{return send(res,403,{error:'Family request unavailable'});}
     // A majority handoff durably revokes the old guardian-scoped data route.
     if(await documents?.isTransferred(storageOwner))return send(res,403,{error:'Family request unavailable'});
    }
-   if(family&&(planRoute||aiConsentRoute))return send(res,403,{error:'Family request unavailable'});
+   if(family&&(planRoute||savedRoute||aiConsentRoute))return send(res,403,{error:'Family request unavailable'});
+   if(savedRoute){
+    if(!documents)return send(res,503,{error:'Saved scholarship storage unavailable'});
+    try{
+     if(req.method==='GET')return send(res,200,await documents.savedScholarships(storageOwner));
+     if(req.method==='PUT'){
+      const result=await documents.updateSavedScholarships(storageOwner,await readInput(req,x=>x));
+      return send(res,result.ok?200:409,result);
+     }
+     return send(res,405,{error:'Method unavailable'});
+    }catch(error){
+     const status=error instanceof DocumentError?error.status:[400,413,415].includes(error.status)?error.status:503;
+     try{diagnose({event:'saved_route_failed',requestId:randomUUID(),route,status,code:error?.code??error?.name??'unknown'});}catch{/* logging must not change the response */}
+     return send(res,status,{error:'Saved scholarship storage unavailable'});
+    }
+   }
    if(aiConsentRoute){
     try{
      if(req.method==='GET')return send(res,200,describeAiConsent(aiConsentPolicy,aiConsentPolicy&&documents?await documents.aiConsent(uid):null));
@@ -111,7 +155,9 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
     if(!documents)return send(res,503,{error:'Application plan storage unavailable'});
     try{
      const planId=planRoute[1];
-     if(req.method==='GET'&&!planId)return send(res,200,{plans:await documents.listPlans(storageOwner)});
+     // prunedThrough is the owner's deletion watermark. A client that lists
+     // before it writes can see why an old copy must not be recreated.
+     if(req.method==='GET'&&!planId)return send(res,200,{plans:await documents.listPlans(storageOwner),...typeof documents.listPlanMeta==='function'?{prunedThrough:(await documents.listPlanMeta(storageOwner)).prunedThrough}:{}});
      // The expected version is the client's concurrency token. A mismatch is a
      // conflict that names the committed version, never a silent overwrite.
      if(req.method==='PUT'&&planId){
@@ -142,7 +188,7 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
       let scholarship=null;
       if(catalog&&typeof body?.scholarshipId==='string'){try{scholarship=catalog.get(body.scholarshipId)??null;}catch{scholarship=null;}}
       if(!scholarship)return send(res,422,{error:'Reviewed scholarship unavailable'});
-      return send(res,200,evaluateReviewedScholarship(scholarship,await documents.profile(storageOwner)));
+      return send(res,200,evaluateReviewedScholarship(scholarship,await documents.profile(storageOwner),{evaluationNow:serverEvaluationNow(evaluationClock)}));
      }
      if(route==='/api/export'&&req.method==='GET'){
       const data=await documents.export(storageOwner,{includePersonalDetails:!family});
@@ -191,6 +237,23 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
     if(!documents)return send(res,503,{error:'Document workflow unavailable'});
     try{
      const id=route.split('/')[3];
+     // The qualification interpretation is computed here, from stored facts,
+     // so the browser never invents a classification or an equivalency.
+     if(req.method==='GET'&&route==='/api/qualification'){
+      const profile=await documents.profile(storageOwner);
+      const qualification=interpretAfghanQualification(profile);
+      return send(res,200,{contractVersion:2,qualification,actions:qualificationActions(qualification)});
+     }
+     // Language evidence is interpreted here, against the reviewed policy, so
+     // the browser renders a verdict instead of comparing scores itself. The
+     // policy is an allowlisted id; a query string is routing, not user input
+     // that may select an unreviewed rule.
+     if(req.method==='GET'&&route==='/api/language'){
+      const policyId=query.get('policy')??DEFAULT_LANGUAGE_POLICY;
+      if(!isLanguagePolicyId(policyId))return send(res,400,{error:'Unknown language policy'});
+      const profile=await documents.profile(storageOwner);
+      return send(res,200,languageProfile(profile,{policyId}));
+     }
      if(route==='/api/profile/personal'){
       if(req.method==='GET')return send(res,200,await documents.personalDetails(uid));
       if(req.method==='PUT')return send(res,200,await documents.updatePersonalDetails(uid,await readInput(req,x=>x)));
@@ -227,11 +290,17 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
    if(adapter.provider!==(context.provider??'meta'))return refuse(403,{error:'Analysis unavailable for this request'},'adapter','provider_mismatch',{provider:context.provider??null});
    if(!canInfer(adapter.provider))return refuse(503,{error:'Analysis unavailable'},'adapter','spending_not_approved',{provider:adapter.provider});
    if(res.destroyed)return;
-   if(privacyGuard && adapter.provider!=='self_hosted'){
+   // Only an explicit negative answer from the scanner permits a third-party
+   // call. Anything else is a screening failure, not a finding: answering 422
+   // "remove personal details" to a timeout would tell the student their text
+   // contains something it was never read for.
+   if(adapter.provider!=='self_hosted'){
+    if(typeof privacyGuard!=='function')return refuse(503,{error:'Analysis unavailable'},'privacy','privacy_guard_unavailable',{provider:adapter.provider});
     let blocked;
     try{blocked=await privacyGuard(input.text,pending.signal);}catch{return refuse(503,{error:'Analysis unavailable'},'privacy','privacy_guard_unavailable',{provider:adapter.provider});}
     if(res.destroyed)return;
-    if(blocked!==false)return refuse(422,{error:'Remove personal contact or identity details before analysis'},'privacy','personal_details_found',{provider:adapter.provider});
+    if(blocked!==false&&blocked!==true)return refuse(503,{error:'Analysis unavailable'},'privacy','privacy_guard_inconclusive',{provider:adapter.provider});
+    if(blocked===true)return refuse(422,{error:'Remove personal contact or identity details before analysis'},'privacy','personal_details_found',{provider:adapter.provider});
    }
    const messages=evidencePrompt(input);
    // UTF-8 bytes conservatively bound input tokens; fixed maximum output reservation.
@@ -276,3 +345,4 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
  server.requestTimeout=15000;server.headersTimeout=10000;server.timeout=MAX_META_TIMEOUT_MS+10000;
  return server;
 }
+

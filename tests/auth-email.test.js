@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {emailProblem, passwordProblem, emailAuthProblem, displayNameFrom, actionCodeSettings, accountSummary, PASSWORD_MIN} from '../src/auth-email.js';
+import {emailProblem, passwordProblem, emailAuthProblem, displayNameFrom, collisionEmail, actionCodeSettings, accountSummary, PASSWORD_MIN} from '../src/auth-email.js';
 import {authCopy} from '../src/auth-copy.js';
 import {readFileSync} from 'node:fs';
 
@@ -59,6 +59,15 @@ test('optional names are trimmed and joined; empty names stay empty', () => {
  assert.equal(displayNameFrom('', ''), '');
  assert.equal(displayNameFrom('مریم', ''), 'مریم');
  assert.equal(displayNameFrom('x'.repeat(200), '').length, 120);
+});
+
+test('a Google collision carries only a deliverable address', () => {
+ const error = (code, email) => ({code, customData: {email}});
+ assert.equal(collisionEmail(error('auth/account-exists-with-different-credential', ' student@example.test ')), 'student@example.test');
+ assert.equal(collisionEmail(error('auth/account-exists-with-different-credential', 'not-an-email')), null);
+ assert.equal(collisionEmail(error('auth/account-exists-with-different-credential', '')), null);
+ assert.equal(collisionEmail(error('auth/other', 'student@example.test')), null);
+ assert.equal(collisionEmail({}), null);
 });
 
 test('verification and reset emails return only to a registered address', () => {

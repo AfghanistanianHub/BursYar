@@ -1,5 +1,6 @@
 import {apiCredentials} from './api-credentials.js';
 import {getInferenceToken,onAuthChange} from './auth.js';
+import {formatLocalizedDate,localizedRegionName} from './localized-date.js';
 
 // The student's own choice to send pasted scholarship text to Amazon Bedrock.
 // The server only offers it when the owner enabled self-declared consent for an
@@ -26,11 +27,10 @@ export function consentCopyFor(provider,language){
  return override?{...base,...(override[language]??override.en)}:base;
 }
 
-function countryName(code,language){
- try{return new Intl.DisplayNames([language],{type:'region'}).of(code)??code;}catch{return code;}
-}
+const countryName=(code,language)=>localizedRegionName(code,language);
+// Shared helper: Chromium has no Pashto date patterns and would print English.
 function formatDate(iso,language){
- try{return new Intl.DateTimeFormat(language,{dateStyle:'medium'}).format(new Date(iso));}catch{return iso.slice(0,10);}
+ return formatLocalizedDate(iso,language)||String(iso).slice(0,10);
 }
 
 // The API runs on a host that sleeps when idle and needs about a minute to
@@ -44,7 +44,12 @@ const transient=error=>Object.assign(error,{transient:true});
 // Returns the panel element (hidden until the server offers consent).
 export function mountAiConsent(before,language,{fetchImpl=(...args)=>fetch(...args),getToken=getInferenceToken,onAuth=onAuthChange,doc=globalThis.document,wakeMs=WAKE_MS,sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),now=()=>Date.now()}={}){
  let t=consentCopyFor(null,language);
- const make=(tag,parent,text)=>{const node=doc.createElement(tag);if(text!==undefined)node.textContent=text;parent?.append(node);return node;};
+ const make=(tag,parent,text)=>{const node=doc.createElement(tag);
+  // Consent uses its own explicit API actions. Even when displayed between
+  // source entry and analysis approval, none of its controls can belong to
+  // or implicitly submit the surrounding analyzer form.
+  if(['input','select','button'].includes(tag))node.setAttribute('form','');
+  if(text!==undefined)node.textContent=text;parent?.append(node);return node;};
  const section=make('section');section.className='ai-consent';section.hidden=true;section.setAttribute('aria-labelledby','ai-consent-title');
  const title=make('h3',section,t.title);title.id='ai-consent-title';
  const note=make('p',section,t.note);

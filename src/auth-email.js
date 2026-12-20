@@ -39,6 +39,15 @@ export function displayNameFrom(givenName, familyName) {
  return [cleanName(givenName), cleanName(familyName)].filter(Boolean).join(' ');
 }
 
+// The address of an existing password account that Google sign-in collided with.
+// Only a deliverable address is returned; the Google credential itself stays in
+// memory in auth.js and is never written to storage.
+export function collisionEmail(error) {
+ if (error?.code !== 'auth/account-exists-with-different-credential') return null;
+ const email = normalizeEmail(error?.customData?.email);
+ return emailProblem(email) ? null : email;
+}
+
 // Firebase error codes → copy keys. Raw provider text is never shown. With
 // Firebase's email-enumeration protection a wrong password and an unknown
 // address both arrive as auth/invalid-credential, so they share one message

@@ -41,11 +41,15 @@ export class RemoteDocumentStore {
  setAiConsent(uid,record){return this.run(uid,'setAiConsent',[record],true);}
  withdrawAiConsent(uid){return this.run(uid,'withdrawAiConsent',[],true);}
  listPlans(uid){return this.run(uid,'listPlans',[]);}
+ listPlanMeta(uid){return this.run(uid,'listPlanMeta',[]);}
  exportPlans(uid){return this.run(uid,'exportPlans',[]);}
  putPlan(uid,id,input){return this.run(uid,'putPlan',[id,input],true);}
  deletePlan(uid,id,input){return this.run(uid,'deletePlan',[id,input],true);}
+ savedScholarships(uid){return this.run(uid,'savedScholarships',[]);}
+ updateSavedScholarships(uid,input){return this.run(uid,'updateSavedScholarships',[input],true);}
  upload(uid,input){return this.run(uid,'upload',[input],true);}
  review(uid,id,decisions){return this.run(uid,'review',[id,decisions],true);}
+ map(uid,id,input){return this.run(uid,'map',[id,input],true);}
  updateProfile(uid,input){return this.run(uid,'updateProfile',[input],true);}
  deleteProfile(uid){return this.run(uid,'deleteProfile',[],true);}
  delete(uid,id){return this.run(uid,'delete',[id],true);}

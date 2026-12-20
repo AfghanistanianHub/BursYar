@@ -13,13 +13,11 @@ export const UNVERIFIED_BY_CASE = Object.freeze({
  'BY-EVAL-003': ['The missing test date is represented as pending evidence; the evaluator does not calculate the validity window.'],
  'BY-EVAL-004': [
   'The evaluator checks IELTS scores but does not independently verify the supplied test date against the deadline.',
-  'The saved-plan schema has requirement-linked steps, not the fixture custom task IDs; unrelated-task preservation is unsupported.'
  ],
  'BY-EVAL-005': ['Missing recommendation letters produce unknown; the evaluator cannot decide the product-policy distinction between unknown and not_met.'],
  'BY-EVAL-007': ['The unreadable transcript supplies no usable degree or GPA facts.'],
  'BY-EVAL-008': [
   'The evaluator supports degree level and GPA, but not the required field of study.',
-  'The saved-plan schema has requirement-linked steps, not the fixture custom task IDs; unrelated-task preservation is unsupported.'
  ],
  'BY-EVAL-009': ['Work-experience duration, weekly hours, and employer verification are not supported rules.'],
  'BY-EVAL-010': ['The two-source precedence question is deliberately left ambiguous under RULE-03.'],
@@ -29,7 +27,6 @@ export const UNVERIFIED_BY_CASE = Object.freeze({
  'BY-EVAL-014': ['The missing status document leaves both the TOEFL and documented-exemption alternatives unknown.'],
  'BY-EVAL-015': [
   'The documented exemption is assessable, but scheduling and passing the placement interview are not represented in the plan builder.',
-  'The saved-plan schema has requirement-linked steps, not the fixture custom task IDs; unrelated-task preservation is unsupported.'
  ],
  'BY-EVAL-016': ['No exact deadline is supplied.'],
  'BY-EVAL-017': ['The deadline evaluator classifies an actual submission against a deadline; it does not classify an unsubmitted application as expired.'],
@@ -48,7 +45,7 @@ export const MISMATCH_DIAGNOSIS = Object.freeze({
   classes: ['unsupported_input', 'product_decision'],
   supported: {degree: 'met', gpa: 'met'},
   cause: 'The profile schema has no field of study and the engine no field rule, so "Engineering or Physics" cannot be checked. Degree and GPA are met from the verified transcript.',
-  decision: 'Whether "Electrical Engineering" belongs to "Engineering" needs a reviewed field taxonomy. Preserved custom task IDs are the separate RULE-04 plan-model gap.'
+  decision: 'Whether "Electrical Engineering" belongs to "Engineering" needs a reviewed field taxonomy.'
  },
  'BY-EVAL-012': {
   classes: ['unsupported_input', 'product_decision'],
@@ -107,7 +104,7 @@ function rulesFor(fixture) {
    return [
     rule(fixture, 'gpa', 'minimum_gpa', {gpaMin: 3, scale: 4}),
     rule(fixture, 'english', 'toefl_ibt', {
-     test: 'TOEFL iBT', overallMin: 90, eachSectionMin: 22
+     test: 'TOEFL iBT', overallMin: 90, sectionMins: {writing: 22}
     })
    ];
   case 'BY-EVAL-003':

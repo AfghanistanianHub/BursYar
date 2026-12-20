@@ -16,10 +16,10 @@ const browser=await chromium.launch({headless:true});mkdirSync('verification/art
 try{for(const language of ['en','fa','ps']){
  const context=await browser.newContext({viewport:{width:390,height:900}});const page=await context.newPage();
  // Deleting a document is two taps: the first asks, the second deletes.
- const confirmDelete=async()=>{const remove=page.locator('#documents > div > button');await remove.click();await remove.click();};
+ const confirmDelete=async()=>{const remove=page.locator('#documents [data-action="delete-document"]');await remove.click();await remove.click();};
  const uid='document-review-'+language;let uploads=0,reviews=0;let statusOverride=null,releaseUpload=null,dropNextUpload=false;
  await page.addInitScript(lang=>localStorage.setItem('bursyar-language',lang),language);
- await page.route('**/src/auth.js',route=>route.fulfill({contentType:'text/javascript',body:`export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{}};export async function getInferenceToken(){return '${uid}'};export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}` }));
+ await page.route('**/src/auth.js',route=>route.fulfill({contentType:'text/javascript',body:`export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{}};export async function getInferenceToken(){return '${uid}'};export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}` }));
  await page.route('**/api/**',async route=>{
   const request=route.request(),path=new URL(request.url()).pathname;
   if(path==='/api/analyze')throw Error('Inference forbidden in document review test');
@@ -63,7 +63,7 @@ try{for(const language of ['en','fa','ps']){
  // Each save clears consent; this upload is consented to again.
  await secondForm.locator('input[type=checkbox]').check();
  await secondForm.locator('input[type=file]').setInputFiles({name:'synthetic-conflict.txt',mimeType:'text/plain',buffer:Buffer.from('SYNTHETIC TEST ONLY\nDegree: bachelor\nDegree: master')});await secondForm.locator('button').click();
- await expect(page.locator('#documents > div > p')).toContainText({en:'Conflicting values',fa:'مقادیر متعارض',ps:'متضاد ارزښتونه'}[language]);
+ await expect(page.locator('#documents > div > .document-conflict')).toContainText({en:'Conflicting values',fa:'مقادیر متعارض',ps:'متضاد ارزښتونه'}[language]);
  await expect(page.locator('.document-claim')).toHaveCount(0);expect(documents.profile(uid)).toEqual({});
  await confirmDelete();await expect(page.locator('.document-source')).toHaveCount(0);
  // The server commits but the response is lost: never silently re-submit.

@@ -1,6 +1,7 @@
 import {documentRequest} from './document-request.js';
 import {getInferenceToken} from './auth.js';
 import {mountSignInAction} from './sign-in-action.js';
+import {formatLocalizedDate} from './localized-date.js';
 // fa/ps strings are UNREVIEWED pending fluent human review (docs/TRANSLATION-REVIEW.json).
 // A request is never a verification: only the issuing organisation can confirm a
 // credential, and this UI never shows a verified result it did not receive.
@@ -167,7 +168,6 @@ export const verificationArray = (response, key) => {
  if (!Array.isArray(response?.[key])) throw new Error('Invalid verification response');
  return response[key];
 };
-const localeFor = language => language === 'fa' ? 'fa-AF' : language === 'ps' ? 'ps-AF' : 'en';
 // Load-state copy. A provider outage is not a sign-in problem, and an empty
 // selector has to say why it is empty. fa/ps strings are UNREVIEWED pending
 // fluent human review (see docs/TRANSLATION-REVIEW.json).
@@ -190,8 +190,9 @@ export async function mountVerifications(root, language = 'en') {
  if (!root) return;
  const t = verificationCopy[language] ?? verificationCopy.en;
  const load = verificationLoadCopy[language] ?? verificationLoadCopy.en;
- const locale = localeFor(language);
- const date = new Intl.DateTimeFormat(locale, {dateStyle: 'medium'});
+ // Dates go through the shared helper: Chromium's ps-AF bundle has no date
+ // patterns and would paint English month names inside the Pashto page.
+ const date = {format: value => formatLocalizedDate(value, language)};
  const safeDate = value => safeVerificationDate(value, date);
  const safeOfficialUrl = safeVerificationUrl;
  root.replaceChildren();
@@ -357,11 +358,13 @@ export async function mountVerifications(root, language = 'en') {
    documentField.hidden = false;
    return;
   }
-  const format = new Intl.DateTimeFormat(locale, {dateStyle: 'medium', timeStyle: 'short'});
+  const format = {format: value => formatLocalizedDate(value, language, {time: true})};
+  // The list number matches the date's digits (Persian digits for fa and ps).
+  const ordinal = new Intl.NumberFormat(language === 'en' ? 'en' : 'fa-AF');
   documents.forEach((item, index) => {
    const option = document.createElement('option');
    option.value = item.id;
-   option.textContent = `${index + 1} · ${safeVerificationDate(item.uploadedAt, format)}`;
+   option.textContent = `${ordinal.format(index + 1)} · ${safeVerificationDate(item.uploadedAt, format)}`;
    documentSelect.append(option);
   });
   submit.disabled = mutationUncertain || !providers.length || !documentSelect.value || !providerSelect.value;

@@ -9,6 +9,7 @@ import {createScholarshipCatalog,evaluateReviewedScholarship} from '../engine/de
 
 const sourceText = 'Applicants must hold a bachelor degree.\nMinimum academic score: 80/100.\nApplicants must provide transcripts.\nApplications must be submitted by 2027-01-01T12:00:00Z.\nFunding requires full-time enrollment.\nA documented language exemption may replace IELTS.';
 const excerpts = sourceText.split('\n');
+const PROGRAMME = 'synthetic-programme';
 const baseProgram = {
   id: 'synthetic-reviewed', coverageComplete: true,
   sourceUrl: 'https://example.edu/synthetic-scholarship', sourceText,
@@ -18,7 +19,7 @@ const baseProgram = {
     {id: 'degree', type: 'minimum_degree', minimum: 'bachelor', sourceExcerpt: excerpts[0]},
     {id: 'academic', type: 'academic_minimum', minimum: 80, scale: 100, sourceExcerpt: excerpts[1]},
     {id: 'docs', type: 'document_available', document: 'transcripts', sourceExcerpt: excerpts[2]},
-    {id: 'deadline', type: 'deadline', deadline: '2027-01-01T12:00:00Z', sourceExcerpt: excerpts[3]},
+    {id: 'deadline', type: 'deadline', submissionProgrammeId: PROGRAMME, deadline: '2027-01-01T12:00:00Z', sourceExcerpt: excerpts[3]},
     {id: 'funding', type: 'funding_condition', field: 'fullTimeEnrollment', expected: true, sourceExcerpt: excerpts[4]},
     {id: 'language', type: 'any_of', sourceExcerpt: excerpts[5], alternatives: [
       {type: 'ielts_academic', test: 'IELTS Academic', overallMin: 7, eachBandMin: 6.5},
@@ -36,9 +37,9 @@ const complete = {
   degree: f('bachelor'),
   academicScore: f({score: 85, scale: 100}),
   documents: f(['transcripts']),
-  applicationSubmitted: f('2026-12-01T00:00:00Z'),
+  applicationSubmitted: f('2026-12-01T00:00:00Z', {programmeId: PROGRAMME}),
   fullTimeEnrollment: f(true),
-  languageExemption: f(true),
+  languageExemption: f(true, {origin: 'issuer_verified', verificationStatus: 'verified'}),
 };
 
 function assertNoPromises(result, profileName) {
@@ -91,10 +92,10 @@ test('incomplete paperwork: absent transcript is missing evidence, not failure',
 test('uncertain deadline: missing or malformed submission date stays unknown', () => {
   const {applicationSubmitted, ...rest} = complete;
   assert.equal(statusOf(assess(rest), 'deadline'), 'unknown');
-  const malformed = assess({...complete, applicationSubmitted: f('next month, maybe')});
+  const malformed = assess({...complete, applicationSubmitted: f('next month, maybe', {programmeId: PROGRAMME})});
   assert.equal(statusOf(malformed, 'deadline'), 'unknown');
   assert.equal(malformed.summary, 'unknown');
-  const late = assess({...complete, applicationSubmitted: f('2027-02-01T00:00:00Z')});
+  const late = assess({...complete, applicationSubmitted: f('2027-02-01T00:00:00Z', {programmeId: PROGRAMME})});
   assert.equal(statusOf(late, 'deadline'), 'not_met');
   assert.equal(late.summary, 'not_met');
   assertNoPromises(malformed, 'uncertain-deadline');

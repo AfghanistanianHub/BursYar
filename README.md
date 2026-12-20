@@ -103,6 +103,8 @@ Without a backend, the deterministic pages still render; analysis and document r
 | `npm run test:evaluation` | 60 deterministic evaluation fixtures, explicitly not live inference | Node only |
 | `npm run build` | Production bundle | Node only |
 | `npm run test:emulator` | Firestore rules + auth emulator | Java 21 |
+| `npm run test:auth-emulator` | Email/password, verification, reset, linking, session expiry, account switching against the Auth emulator | Java 21 |
+| `npm run test:auth-browser` | Real sign-in dialog in EN/Dari/Pashto at phone and desktop widths, axe, reload and account switching | Java 21 + Chromium |
 | `npm run test:browser` | Playwright UI, RTL, axe accessibility | Chromium |
 | `npm run verify:live-verification` | Read-only production route/origin/commit check | Network |
 | `npm run test:mac` / `check:mac` | macOS Keychain helper | macOS |
@@ -111,9 +113,9 @@ CI runs the verify/build job, the emulator job, the Playwright job and the macOS
 
 ## Deployment
 
-The topology has two hosts and one origin. `docs/HOSTED-BACKEND.md` is the reference; `vercel.json` and `render.yaml` are the configuration.
+The topology has one production frontend hostname, one production backend and one isolated review backend. `docs/HOSTED-BACKEND.md` is the reference; `vercel.json` and `render.yaml` are the configuration.
 
-- **Frontend — Vercel.** Static build of `dist/`. `vercel.json` rewrites `/api/:path*` and `/health` to the backend and sets the CSP and security headers. The API hostname appears in that file and nowhere else in configuration.
+- **Frontend — Vercel.** Static build of `dist/`. `vercel.json` rewrites `/api/:path*` and `/health` from `https://bursyar.vercel.app` to the production backend, and from every other hostname — every preview branch and per-deployment URL — to the isolated review backend, so a preview cannot write to production student data. It also sets the CSP and security headers. The production API hostname appears in that file and nowhere else in configuration.
 - **Backend — Render.** Node service `bursyar-api`, built from this repository with `npm ci` and started with `npm run start:engine`. `render.yaml` documents the service (build/start commands, health check, environment variable names); it is not connected as a blueprint, and automatic deploys are disabled so a tested `main` commit is deployed deliberately.
 - **Secrets** live in each host's environment settings. `.env.example` lists every variable name; no key, token or credential belongs in the repository, in `VITE_*` variables, or in a chat message.
 

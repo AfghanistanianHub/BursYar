@@ -4,6 +4,7 @@ import {checkedPrograms,currentCheckedPrograms,programWindow,verifiedProgramCopy
 import {researchScholarships,researchCountries,filterResearch,researchLabel,researchDeadlineState,researchDeadlineOn,researchCheckedOn,researchCheckedBy,researchFreshness,researchApplicantEligibility,researchSourceUrl,loadResearchSaved,saveResearchIds,exportResearchSaved} from './research-catalog.js';
 import {researchCopy} from './research-copy.js';
 import {searchByMeaning,semanticCopy} from './research-semantic.js';
+import {clearSavedSyncMeta,markSavedDirty,syncSavedScholarships} from './saved-sync.js';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Discovery state contains no profile or document data. Keep it across shell
 // language rerenders without remounting any analysis/auth workflows on search.
@@ -11,6 +12,9 @@ const state={q:'',country:'all',degree:'all',funding:'all',noFee:false,noIelts:f
 let saved=null;
 let storageFailed=false;
 let savedAccountId;
+let savedScopeEpoch=0;
+if(typeof document!=='undefined')document.addEventListener('bursyar:identity',()=>{if(getCurrentAccountId()!==savedAccountId){savedScopeEpoch++;syncSavedScope();}});
+const rawStorage=()=>{try{return globalThis.localStorage??null;}catch{return null;}};
 function storage(){
  try{
   const local=globalThis.localStorage;
@@ -31,14 +35,52 @@ function syncSavedScope(){
  storageFailed=false;
 }
 export function getSavedResearchIds(){syncSavedScope();return [...saved];}
+// Apply an already-synced account list without marking it as an unsynced local edit.
+export function setSavedResearchIds(ids){
+ syncSavedScope();
+ const next=Array.isArray(ids)?ids.filter(id=>typeof id==='string'&&researchScholarships.some(row=>row.id===id)):[];
+ saved=[...new Set(next)];
+ storageFailed=!saveResearchIds(storage(),saved);
+ notifySaved();
+ return [...saved];
+}
 // Clear the browser-local saved list from any view (the dashboard saved page)
 // and keep this module's copy in sync with storage.
-export function clearSavedResearch(){
+export function clearSavedResearch({clearSyncMeta=false,accountId=getCurrentAccountId()}={}){
+ if(accountId!==getCurrentAccountId()){
+  const local=rawStorage();
+  if(accountId&&clearSyncMeta){
+   const prefix=key=>key+':account:'+encodeURIComponent(accountId);
+   const cleared=saveResearchIds({setItem:(key,value)=>local.setItem(prefix(key),value)},[]);
+   clearSavedSyncMeta(local,accountId);return {cleared,saved:[]};
+  }
+  return {cleared:false,saved:[]};
+ }
  syncSavedScope();
- saved=[];storageFailed=!saveResearchIds(storage(),saved);notifySaved();
+ saved=[];storageFailed=!saveResearchIds(storage(),saved);
+ const uid=getCurrentAccountId();
+ if(uid){
+  if(clearSyncMeta)clearSavedSyncMeta(rawStorage(),uid);
+  else markSavedDirty(rawStorage(),uid);
+ }
+ notifySaved();
  return {cleared:!storageFailed,saved:getSavedResearchIds()};
 }
-const notifySaved=()=>document.dispatchEvent(new Event('bursyar:research-saved'));
+export async function syncResearchSaved({accountId=getCurrentAccountId(),request}={}){
+ syncSavedScope();
+ const epoch=savedScopeEpoch;
+ const allowedIds=researchScholarships.map(row=>row.id);
+ return syncSavedScholarships({
+  storage:rawStorage(),
+  accountId,
+  request,
+  allowedIds,
+  isCurrent:()=>getCurrentAccountId()===accountId&&epoch===savedScopeEpoch,
+  readLocal:()=>getSavedResearchIds(),
+  writeLocal:ids=>{if(getCurrentAccountId()!==accountId||epoch!==savedScopeEpoch)return false;setSavedResearchIds(ids);return !storageFailed;}
+ });
+}
+const notifySaved=()=>{if(typeof document!=='undefined')document.dispatchEvent(new Event('bursyar:research-saved'));};
 // Another view (the dashboard saved page) can clear the list while this library
 // is already mounted. Repaint only when its module copy actually changed, so a
 // save click does not lose focus to a redundant re-render.
@@ -69,6 +111,9 @@ export function mountResearchExplorer(root,language='en') {
 
  const supportsFeeFilter=researchScholarships.some(row=>row.feeVerified===true);
  const supportsEnglishFilter=researchScholarships.some(row=>row.englishVerified===true);
+ let filtersOpen=null;
+ const countActiveFilters=()=>Number(state.country!=='all')+Number(state.degree!=='all')+Number(state.funding!=='all')+Number(state.noFee)+Number(state.noIelts)+Number(state.hidePast)+Number(state.savedOnly);
+ const isDesktopFilters=()=>typeof window!=='undefined'&&window.innerWidth>=768;
  function render(focusId=null,selection=null){
   paintedSaved=savedKey();
   // Keep the native search element mounted while filtering. Replacing it on
@@ -81,18 +126,29 @@ export function mountResearchExplorer(root,language='en') {
   const related=(semantic?.ids??[]).map(id=>candidates.find(row=>row.id===id)).filter(Boolean);
   const rows=[...lexical,...related.filter(row=>!lexical.includes(row))].filter(row=>!state.savedOnly||saved.includes(row.id));
   const programs=currentCheckedPrograms();
+  const activeFilters=countActiveFilters();
+  const drawerOpen=filtersOpen!==null?filtersOpen:(isDesktopFilters()||activeFilters>0);
+  const filterSummary=activeFilters?t.filtersActive.replace('{n}',number.format(activeFilters)):t.filtersToggle;
   root.innerHTML=`<section id="research-explorer" class="section" aria-labelledby="research-title">
    <h2 id="research-title">${esc(t.title)}</h2>
    ${programs.length?`<aside class="verified-programs" aria-label="${esc(v.heading)}"><h3>${esc(v.heading)}</h3><p>${esc(v.note)}</p>${programs.map(p=>`<article class="scholarship"><h4 lang="en" dir="ltr">${esc(p.title)}</h4><p>${esc(v[programWindow(p)])}</p><p>${esc(v.window)}: <bdi>${esc(p.window.opens)} – ${esc(p.window.closes)} (${esc(p.window.cutoffPublished)})</bdi></p><p>${esc(v.checked)}: <bdi>${esc(p.checkedAt)}</bdi></p><details><summary>${esc(v.details)}</summary><p lang="en" dir="ltr">${esc(p.funding)}</p><p lang="en" dir="ltr">${esc(p.conditions)}</p></details><div class="card-bottom"><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(v.source)}</a><button type="button" data-verified-prepare="${esc(p.id)}">${esc(v.prepare)}</button></div></article>`).join('')}</aside>`:''}
    <p class="research-notice">${esc(t.notice)}</p>
-   <div class="filters research-filters"><label for="research-search">${esc(t.search)}<input id="research-search" type="search" value="${esc(state.q)}" autocomplete="off"></label>
-   <label for="research-country">${esc(t.country)}<select id="research-country"><option value="all">${esc(t.allCountries)}</option>${countries.map(country=>`<option value="${esc(country)}" ${country===state.country?'selected':''}>${esc(researchLabel(country,lang))}</option>`).join('')}</select></label>
-   <label for="research-degree">${esc(t.degree)}<select id="research-degree"><option value="all">${esc(t.allDegrees)}</option>${['bachelor','master','phd'].map(degree=>`<option value="${degree}" ${degree===state.degree?'selected':''}>${esc(researchLabel(degree,lang))}</option>`).join('')}</select></label><label for="research-funding">${esc(t.funding)}<select id="research-funding"><option value="all">${esc(t.allFunding)}</option>${[['full','fullFunding'],['partial','partialFunding'],['unknown','unknownFunding']].map(([value,label])=>`<option value="${value}" ${state.funding===value?'selected':''}>${esc(t[label])}</option>`).join('')}</select></label></div>
+   <div class="research-search-bar"><label class="research-search-label" for="research-search"><span>${esc(t.search)}</span><input id="research-search" type="search" dir="auto" value="${esc(state.q)}" autocomplete="off"></label></div>
    ${semanticEnabled?`<button type="button" class="text-button" aria-describedby="research-semantic-status" id="research-semantic" ${request||state.q.trim().length<3?'disabled':''}>${esc(semanticLabel)}</button><p id="research-semantic-status" role="status">${esc(status)}</p>`:''}
-   <div class="research-toggles">${[['no-fee','noFee',supportsFeeFilter],['no-ielts','noIelts',supportsEnglishFilter],['hide-past','hidePast',true],['saved-only','savedOnly',true]].filter(([, ,supported])=>supported).map(([id,key])=>`<label><input id="research-${id}" type="checkbox" ${state[key]?'checked':''}> ${esc(t[key])}</label>`).join('')}</div>
-   ${supportsFeeFilter||supportsEnglishFilter?`<p class="muted">${esc(t.filtersNote)}</p>`:''}<p>${esc(t.storageNote)}</p>
-   <div class="research-actions secondary-actions"><button class="text-button" id="research-export" type="button" ${saved.length?'':'disabled'}>${esc(t.export)}</button><button class="text-button danger" id="research-clear" type="button" ${saved.length?'':'disabled'}>${esc(t.clear)}</button></div>
-   <p role="status">${storageFailed?esc(t.storageError):''}</p><p role="status">${esc(t.count)}: ${number.format(rows.length)} · ${esc(t.savedCount)}: ${number.format(saved.length)}</p>
+   <div class="research-toolbar"><p class="research-count" role="status">${esc(t.count)}: <bdi>${number.format(rows.length)}</bdi> · ${esc(t.savedCount)}: <bdi>${number.format(saved.length)}</bdi></p>${activeFilters?`<button type="button" class="text-button research-reset-inline" id="research-reset-filters">${esc(t.resetFilters)}</button>`:''}</div>
+   <details class="research-filter-drawer" id="research-filter-drawer" ${drawerOpen?'open':''}>
+    <summary class="research-filter-summary" data-active-count="${activeFilters}"><span class="research-filter-summary-label">${esc(filterSummary)}</span>${activeFilters?`<span class="research-active-badge" aria-hidden="true">${number.format(activeFilters)}</span>`:''}</summary>
+    <div class="research-filter-panel">
+     <div class="filters research-filters">
+      <label for="research-country">${esc(t.country)}<select id="research-country"><option value="all">${esc(t.allCountries)}</option>${countries.map(country=>`<option value="${esc(country)}" ${country===state.country?'selected':''}>${esc(researchLabel(country,lang))}</option>`).join('')}</select></label>
+      <label for="research-degree">${esc(t.degree)}<select id="research-degree"><option value="all">${esc(t.allDegrees)}</option>${['bachelor','master','phd'].map(degree=>`<option value="${degree}" ${degree===state.degree?'selected':''}>${esc(researchLabel(degree,lang))}</option>`).join('')}</select></label>
+      <label for="research-funding">${esc(t.funding)}<select id="research-funding"><option value="all">${esc(t.allFunding)}</option>${[['full','fullFunding'],['partial','partialFunding'],['unknown','unknownFunding']].map(([value,label])=>`<option value="${value}" ${state.funding===value?'selected':''}>${esc(t[label])}</option>`).join('')}</select></label>
+     </div>
+     <div class="research-toggles">${[['no-fee','noFee',supportsFeeFilter],['no-ielts','noIelts',supportsEnglishFilter],['hide-past','hidePast',true],['saved-only','savedOnly',true]].filter(([, ,supported])=>supported).map(([id,key])=>`<label><input id="research-${id}" type="checkbox" ${state[key]?'checked':''}> ${esc(t[key])}</label>`).join('')}</div>
+     ${supportsFeeFilter||supportsEnglishFilter?`<p class="muted research-filters-note">${esc(t.filtersNote)}</p>`:''}
+    </div>
+   </details>
+   <p class="research-storage-error" role="status">${storageFailed?esc(t.storageError):''}</p>
    <div class="listing">${rows.map(row=>{
     const source=researchSourceUrl(row.sourceUrl);const deadline=researchDeadlineOn(row);const deadlineState=researchDeadlineState(row);const eligibility=researchApplicantEligibility(row);const checkedOn=researchCheckedOn(row);const checkedBy=researchCheckedBy(row);const freshness=researchFreshness(row);
     const deadlineNote=t[deadlineState==='past'?'past':deadlineState==='unknown'?'unknown':'unconfirmed'];
@@ -100,9 +156,10 @@ export function mountResearchExplorer(root,language='en') {
     // Every safeguard stays on every card; they are grouped as one caution list
     // instead of loose paragraphs so they read as a set, not as body copy.
     return `<article class="scholarship research-card"><p class="research-card-meta">${esc(researchLabel(row.country,lang))} · ${row.degrees.length?row.degrees.map(d=>esc(researchLabel(d,lang))).join(' / '):esc(t.degreeUnknown)}</p><h3 lang="en" dir="ltr">${esc(row.title)}</h3><p class="research-card-provider" lang="en" dir="ltr">${esc(row.provider)}</p><p class="research-card-tags"><span class="pill">${esc(t.needsReview)}</span><span>${esc(t[row.funding==='full'?'fullFunding':row.funding==='partial'?'partialFunding':'unknownFunding'])}</span></p>${researchNote(row.id,lang)?`<p class="research-card-note">${esc(researchNote(row.id,lang))}</p>`:''}<p class="research-card-dates"><span>${esc(t.checked)}: <bdi>${esc(checkedOn??t.unknown)}</bdi></span><span>${esc(t.deadline)}: <bdi>${esc(deadline??t.unknown)}</bdi>${deadline?` · ${esc(deadlineNote)}`:''}</span></p><ul class="research-cautions">${freshness==='stale'?`<li class="research-freshness" data-freshness="stale">${esc(t.checkStale)}</li>`:''}${checkedBy?`<li class="research-provenance" data-checked-by="${esc(checkedBy)}">${esc(checkedBy==='automated_source_read'?t.checkAutomated:t.checkHuman)}</li>`:''}<li class="research-eligibility" data-eligibility="${esc(eligibility)}">${esc(eligibilityNote)}</li></ul><div class="card-bottom">${source?`<a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${esc(t.source)}</a>`:''}<span class="research-card-buttons"><button type="button" class="secondary" data-research-save="${esc(row.id)}" aria-pressed="${saved.includes(row.id)}">${esc(saved.includes(row.id)?t.remove:t.save)}</button>${source?`<button type="button" data-research-prepare="${esc(row.id)}">${esc(t.prepare)}</button>`:''}</span></div></article>`;
-   }).join('')}</div>${rows.length?'':`<p class="empty-note">${esc(t.empty)}</p>`}</section>`;
+   }).join('')}</div>${rows.length?'':`<p class="empty-note">${esc(t.empty)}</p>`}
+   <div class="research-footer-bar"><div class="research-actions secondary-actions"><button class="text-button" id="research-export" type="button" ${saved.length?'':'disabled'}>${esc(t.export)}</button><button class="text-button danger" id="research-clear" type="button" ${saved.length?'':'disabled'}>${esc(t.clear)}</button></div><p class="research-storage-note">${esc(t.storageNote)}</p></div></section>`;
   const newSearch=root.querySelector('#research-search');
-  if(existingSearch){newSearch.replaceWith(existingSearch);existingSearch.value=state.q;existingSearch.setAttribute('aria-label',t.search);}
+  if(existingSearch){newSearch.replaceWith(existingSearch);existingSearch.value=state.q;existingSearch.setAttribute('aria-label',t.search);existingSearch.setAttribute('dir','auto');}
   else {
    let composing=false;
    newSearch.addEventListener('compositionstart',()=>{composing=true;});
@@ -119,6 +176,13 @@ export function mountResearchExplorer(root,language='en') {
     render('research-search',event.target.selectionStart);
    });
   }
+  const drawer=root.querySelector('#research-filter-drawer');
+  drawer?.addEventListener('toggle',()=>{filtersOpen=drawer.open;});
+  root.querySelector('#research-reset-filters')?.addEventListener('click',()=>{
+   resetSemantic();
+   state.country='all';state.degree='all';state.funding='all';state.noFee=false;state.noIelts=false;state.hidePast=false;state.savedOnly=false;
+   render('research-search');
+  });
   root.querySelector('#research-semantic')?.addEventListener('click',async()=>{
    const query=state.q;
    const current=new AbortController();
@@ -141,15 +205,22 @@ export function mountResearchExplorer(root,language='en') {
   root.querySelectorAll('[data-research-save]').forEach(button=>button.addEventListener('click',()=>{
    syncSavedScope();
    const id=button.dataset.researchSave;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
-   storageFailed=!saveResearchIds(storage(),saved);render();notifySaved();
-   (root.querySelector(`[data-research-save="${id}"]`)??root.querySelector('#research-saved-only')).focus();
+   storageFailed=!saveResearchIds(storage(),saved);
+   const uid=getCurrentAccountId();if(uid)markSavedDirty(rawStorage(),uid);
+   render();notifySaved();
+   (root.querySelector(`[data-research-save="${id}"]`)??root.querySelector('#research-saved-only')??root.querySelector('#research-search')).focus();
   }));
   root.querySelectorAll('[data-research-prepare], [data-verified-prepare]').forEach(button=>button.addEventListener('click',()=>{
    const row=[...researchScholarships,...checkedPrograms].find(item=>item.id===(button.dataset.researchPrepare??button.dataset.verifiedPrepare));
    const url=researchSourceUrl(row?.sourceUrl);
    if(url)document.dispatchEvent(new CustomEvent('bursyar:review-public-source',{detail:url}));
   }));
-  root.querySelector('#research-clear').addEventListener('click',()=>{saved=[];storageFailed=!saveResearchIds(storage(),saved);render('research-saved-only');notifySaved();});
+  root.querySelector('#research-clear').addEventListener('click',()=>{
+   syncSavedScope();
+   saved=[];storageFailed=!saveResearchIds(storage(),saved);
+   const uid=getCurrentAccountId();if(uid)markSavedDirty(rawStorage(),uid);
+   render(root.querySelector('#research-filter-drawer')?.open?'research-saved-only':'research-search');notifySaved();
+  });
   root.querySelector('#research-export').addEventListener('click',()=>{
    const blob=new Blob([JSON.stringify(exportResearchSaved(saved),null,2)],{type:'application/json'});
    const url=URL.createObjectURL(blob);
