@@ -704,7 +704,7 @@ function mergedExperienceDuration(periods) {
   const anchorEndMs = Date.parse(subtractCalendarMonths(startDate, -months) + 'T00:00:00Z');
   leftoverDays += Math.max(0, Math.round((endExclusiveMs - anchorEndMs) / dayMs));
  }
- return {wholeMonths, leftoverDays, totalDays};
+ return {wholeMonths, leftoverDays, totalDays, continuous: merged.length === 1};
 }
 
 function evaluateWorkExperience(rule, profile, ctx) {
@@ -765,7 +765,9 @@ function evaluateWorkExperience(rule, profile, ctx) {
  }
  if (duration.leftoverDays === 0) return makeResult(rule, 'not_met', 'work_experience_not_met');
  if (duration.totalDays < rule.minimumMonths * 28) return makeResult(rule, 'not_met', 'work_experience_not_met');
- if (duration.totalDays >= rule.minimumMonths * 31) return makeResult(rule, 'met', 'work_experience_met');
+ // The >=31-day upper bound is limited to one continuous period. Separate
+ // periods cannot count months by summed days without RULE-09 approval.
+ if (duration.continuous && duration.totalDays >= rule.minimumMonths * 31) return makeResult(rule, 'met', 'work_experience_met');
  return makeResult(rule, UNKNOWN, 'employment_duration_policy_unresolved');
 }
 

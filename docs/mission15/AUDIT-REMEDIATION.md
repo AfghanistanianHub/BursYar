@@ -2,7 +2,7 @@
 
 Integration baseline: PR #182 (`work/rc-final-2026-12-19`) at `60dfb0482c898ecaeaeb8c11f05b07b8aeeac662`.
 Audit branch reviewed: `claude/jolly-bohr-84w0q8` at `50cdd8d`.
-Audited implementation commit: `3719afcfba68ae0a03b9576bee681354331e1faf`.
+Audited implementation commit: `3719afcfba68ae0a03b9576bee681354331e1faf` (PR #184). Review follow-ups 4.1 and 4.2 are on separate branch `fix/mission15-review-4-1-4-2`, based on PR #184 head `355a803`; PR #184 and `main` were not changed.
 Scope: resolve the requested IND-01..IND-04, FIN-01..FIN-05 and policy-safety findings, the follow-up production fixes for IND-08 and IND-09, and the remaining non-authoritative reference-evaluator cases IND-10, IND-11, IND-12, IND-16, IND-17 and IND-18. No merge, deploy, credential revocation, policy approval, Phase C transition or production infrastructure change.
 
 ## Defect-to-test mapping
@@ -21,7 +21,7 @@ All focused tests are in `tests/mission15-audit-regressions.test.js`. Existing r
 | FIN-02 | Validate `calendar` / `startCalendar` / `endCalendar`; convert explicit Solar Hijri dates to Gregorian; reject pre-1900 Gregorian dates and calendar-ambiguous ISO dates instead of reading SH as Gregorian. | `engine/eligibility.js` (`solarHijriToGregorian`, `normalizeEmploymentPeriod`) | `FIN-02: calendar identity is validated and Solar Hijri dates are never read as Gregorian employment` |
 | FIN-03 | Normalise each employment period before merging intervals, so the same post in Gregorian and Solar Hijri overlaps and is counted once. | `engine/eligibility.js` (`normalizeEmploymentPeriod`, `mergedExperienceDuration`) | `FIN-03: duplicate employment periods across calendars merge once and are not double-counted` |
 | FIN-04 | Completeness flags (`historyComplete`, `complete`, `completeness`) are usable only on `document_extracted`/`issuer_verified` histories with `verificationStatus: 'verified'`. Self-declared, spoofed-verified or unverified histories stay `unknown/incomplete_work_experience_history`. | `engine/eligibility.js` (`evaluateWorkExperience`) | `FIN-04: self-declared completeness flags alone never justify a short-history rejection` |
-| FIN-05 | Sum merged whole calendar months plus leftover days. Aligned whole-month histories keep the existing exact comparison. Non-aligned histories use only universal bounds: `< minimum*28` = `not_met`, `>= minimum*31` = `met`, in-between = `unknown/employment_duration_policy_unresolved`. | `engine/eligibility.js` (`mergedExperienceDuration`, `evaluateWorkExperience`) | `FIN-05: duration adds contiguous monthly contracts without an unapproved month-counting policy` |
+| FIN-05 | Sum merged whole calendar months plus leftover days. Aligned whole-month histories keep the existing exact comparison. A single continuous non-aligned period uses universal bounds: `< minimum*28` = `not_met`, `>= minimum*31` = `met`. Separate periods never use summed-day `met`; in-between or multi-period day aggregation returns `unknown/employment_duration_policy_unresolved`. | `engine/eligibility.js` (`mergedExperienceDuration`, `evaluateWorkExperience`) | `FIN-05: duration adds contiguous monthly contracts without an unapproved month-counting policy`; `Review 4.2: day aggregation does not create met across separate periods under RULE-09` |
 | RULE-10 policy safety | Reference evaluator default `allowUnsubmittedExpiredDeadlineNotMet` changed from `true` to `false`; corrected V4-REG-010 and V4-REG-013 defaults are `unknown`, policy-enabled outcomes unchanged. | `tests/helpers/v4-reference-evaluator.js`, `tests/fixtures/evaluation/v4-regression-expectation-corrections.json` | `historical V4 fixture expectations stay intact; corrected expectations are layered separately`; existing `tests/evaluation-v4-package.test.js` |
 | Reference authority | Reference evaluator header marks it **NON-AUTHORITATIVE TEST REFERENCE** and exports `V4_REFERENCE_AUTHORITY = 'non-authoritative'`; production modules must not import it. | `tests/helpers/v4-reference-evaluator.js` | `RULE-10 default is off and the reference evaluator is marked non-authoritative`; `production modules never import the non-authoritative V4 reference evaluator` |
 | Mixed thresholds (LIM-V4-01 / audit A-1) | Acknowledged in `engine/eligibility.js` and V4 docs: when uniform and per-section/band minima coexist, `Math.max` applies the stricter value per component; invalid or wrong-family shapes fail closed. | `engine/eligibility.js` (`thresholds`) | `Math.max applies the stricter of uniform and per-section thresholds (LIM-V4-01 / audit A-1)` |
@@ -76,4 +76,21 @@ Environment: Node v24.22.1, npm 11.19.1; Temurin JDK 21.0.5 and local Playwright
 | `npm run test:browser` | 0 | 15 cases, 0 failures, wall 244s, en/fa/ps x widths, axe |
 | `node verification/public-route-matrix.mjs` | 0 | 4 routes x 3 locales x 6 widths, 72 screenshots, WCAG 2.2 AA automated axe and keyboard/reflow/reduced-motion checks |
 
-Note: unapproved Phase C transitions remain disabled in production. The previous review's open non-blocking observations 4.1 (`/api/evaluate` clock for a stored future `testExpiry`) and 4.2 (P3 day-aggregation path under RULE-09) were not changed by this requested follow-up. Hosted Vercel/Render preview, live Meta, real screen-reader testing and production deployment were not run.
+## Review follow-up 4.1 and 4.2
+
+- **4.1 `/api/evaluate` clock for stored future `testExpiry`:** `/api/evaluate` now passes an explicit server-side UTC `evaluationNow` into `evaluateReviewedScholarship`. The clock comes from `evaluationClock` (default `Date.now` in `createInferenceServer`) and a client-supplied body value is ignored. A stored future `testExpiry` returns `met`; after the expiry it returns `unknown/unverified_test_expiry` for user-declared data, while a verified past expiry still returns `not_met/test_score_expired`. Regression through the HTTP route: `Review 4.1: /api/evaluate uses an explicit server clock for a stored future testExpiry`.
+- **4.2 P3 day aggregation under RULE-09:** the `>= minimumMonths × 31` day fallback now applies only to one continuous merged employment period. Separate periods that reach that day total without enough whole months return `unknown/employment_duration_policy_unresolved` instead of `met`. This is the conservative alternative to owner acceptance; no owner approval was recorded under RULE-09. The same guard is applied to the non-authoritative reference evaluator. Probes: two separate 16-day jobs against a 1-month minimum now return `unknown`, and 12 separate monthly contracts in `FIN-05` now return `unknown` (still not `not_met`). Regression: `Review 4.2: day aggregation does not create met across separate periods under RULE-09`.
+
+### Follow-up branch verification
+
+Branch `fix/mission15-review-4-1-4-2`, based on PR #184 head `355a803006bcdf025798d97a667ea011b69a7b36`.
+
+| Command | Exit | Result |
+| --- | --- | --- |
+| `node --test tests/mission15-audit-regressions.test.js tests/local-workflows.test.js tests/evaluation-v4-package.test.js tests/evaluation-v4-adversarial.test.js` | 0 | 55 pass, 0 fail, 0 skipped (25 mission15 tests) |
+| `BURSYAR_ROOT="$PWD" node --test .work/audit/independent-regressions.audit.mjs` | 0 | 21 pass, 0 fail |
+| `BURSYAR_ROOT="$PWD" node --test .work/audit/final-regressions.audit.mjs` | 0 | 7 pass, 0 fail |
+| `npm test` | 0 | 1171 tests: 1166 pass, 0 fail, 5 skipped; research gate 13 shipped rows, 0 overdue as of 2026-12-20 |
+| `npm run build` | 0 | Production build passed in 8.07s |
+
+Note: unapproved Phase C transitions remain disabled in production. Hosted Vercel/Render preview, live Meta, real screen-reader testing and production deployment were not run.

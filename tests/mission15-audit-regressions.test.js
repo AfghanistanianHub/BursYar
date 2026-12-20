@@ -3,13 +3,16 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createHash} from 'node:crypto';
-import {existsSync, readFileSync, readdirSync, statSync} from 'node:fs';
+import {existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {assessRequirement} from '../engine/eligibility.js';
 import {compileRequirements} from '../engine/compiler.js';
 import {defaultCatalog} from '../engine/default-catalog.js';
-import {evaluateReviewedScholarship} from '../engine/deterministic.js';
+import {createScholarshipCatalog, evaluateReviewedScholarship} from '../engine/deterministic.js';
+import {DocumentStore} from '../engine/documents.js';
+import {createInferenceServer} from '../engine/http.js';
 import {PROFILE_FIELDS, manualProfileUpdates, validProfileValue} from '../engine/profile-schema.js';
 import {mergeProfile, prepareClaims} from '../engine/profile-staging.js';
 import {
@@ -289,7 +292,8 @@ test('FIN-05: duration adds contiguous monthly contracts without an unapproved m
  const audited = assessRequirement(workRule(10), {
   workExperience: {...issuer(monthlyContracts), historyComplete: true}
  }, {evaluationNow: NOW});
- assert.equal(audited.status, 'met', '12 monthly contracts total 354 days, safely above 10*31');
+ assert.equal(audited.status, 'unknown', '12 separate monthly contracts total 354 days but are not one continuous period');
+ assert.equal(audited.reason, 'employment_duration_policy_unresolved');
  // 298 total days (9 whole months + 24 leftover days) against 10 months lies inside [280, 310): unknown.
  const unresolved = assessRequirement(workRule(10), {
   workExperience: {...issuer([job('2024-01-02', '2024-10-25')]), historyComplete: true}
@@ -306,6 +310,76 @@ test('FIN-05: duration adds contiguous monthly contracts without an unapproved m
  const threeMonths = [job('2024-01-01', '2024-04-01')];
  assert.equal(assessRequirement(workRule(3), {workExperience: {...issuer(threeMonths), historyComplete: true}}, {evaluationNow: NOW}).status, 'met');
  assert.equal(assessRequirement(workRule(4), {workExperience: {...issuer(threeMonths), historyComplete: true}}, {evaluationNow: NOW}).status, 'not_met');
+});
+
+test('Review 4.2: day aggregation does not create met across separate periods under RULE-09', () => {
+ const twoShortJobs = [job('2024-01-01', '2024-01-16'), job('2024-02-01', '2024-02-16')];
+ const separate = assessRequirement(workRule(1), {
+  workExperience: {...issuer(twoShortJobs), historyComplete: true}
+ }, {evaluationNow: NOW});
+ assert.equal(separate.status, 'unknown', '32 days across two separate 16-day jobs must not become met');
+ assert.equal(separate.reason, 'employment_duration_policy_unresolved');
+ // A single continuous 31-day period still satisfies the one-month upper bound.
+ const continuous = assessRequirement(workRule(1), {
+  workExperience: {...issuer([job('2024-01-01', '2024-01-31')]), historyComplete: true}
+ }, {evaluationNow: NOW});
+ assert.equal(continuous.status, 'met');
+ assert.equal(continuous.reason, 'work_experience_met');
+});
+
+test('Review 4.1: /api/evaluate uses an explicit server clock for a stored future testExpiry', async () => {
+ const text = 'Applicants must have IELTS Academic 6.5 overall, with no band below 6.0.';
+ const program = {
+  id: 'synthetic-review-4-1', coverageComplete: true,
+  sourceUrl: 'https://example.edu/award', sourceText: text,
+  sourceDigest: createHash('sha256').update(text).digest('hex'),
+  review: {status: 'approved', sourceVerification: 'official_source_reviewed', reviewedAt: '2026-10-29T00:00:00Z', expiresAt: '2030-01-01T00:00:00Z'},
+  rules: [{id: 'english', type: 'ielts_academic', test: 'IELTS Academic', overallMin: 6.5, eachBandMin: 6, sourceExcerpt: text}]
+ };
+ const dir = mkdtempSync(path.join(tmpdir(), 'bursyar-review-4-1-'));
+ const documents = new DocumentStore(path.join(dir, 'docs.db'));
+ const startServer = async clock => {
+  const server = createInferenceServer({
+   projectId: 'demo-bursyar', origin: 'http://localhost', documents,
+   catalog: createScholarshipCatalog([program], {now: clock}), evaluationClock: clock,
+   quota: {reserve() { throw Error('no inference'); }}, infer: async () => { throw Error('no model'); },
+   verify: async uid => ({uid, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true}),
+   diagnose() {}
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  return server;
+ };
+ const evaluate = async server => {
+  const response = await fetch(`http://127.0.0.1:${server.address().port}/api/evaluate`, {
+   method: 'POST', headers: {authorization: 'Bearer student', 'content-type': 'application/json'},
+   // A client-supplied evaluationNow must never select the server clock.
+   body: JSON.stringify({scholarshipId: program.id, evaluationNow: '2030-01-01T00:00:00Z'})
+  });
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  return body.results.find(result => result.requirementId === 'english');
+ };
+ try {
+  documents.updateProfile('student', {consent: true, values: {
+   languageTest: {test: 'IELTS Academic', overall: 7, bands: {listening: 7, reading: 7, writing: 7, speaking: 7}},
+   testExpiry: '2027-06-30'
+  }});
+  let server = await startServer(() => Date.parse('2026-12-13T09:00:00Z'));
+  try {
+   const beforeExpiry = await evaluate(server);
+   assert.equal(beforeExpiry.status, 'met');
+   assert.equal(beforeExpiry.reason, 'test_thresholds_met');
+  } finally { await new Promise(resolve => server.close(resolve)); }
+  server = await startServer(() => Date.parse('2027-07-02T00:00:00Z'));
+  try {
+   const afterExpiry = await evaluate(server);
+   assert.equal(afterExpiry.status, 'unknown');
+   assert.equal(afterExpiry.reason, 'unverified_test_expiry');
+  } finally { await new Promise(resolve => server.close(resolve)); }
+ } finally {
+  documents.close();
+  rmSync(dir, {recursive: true, force: true});
+ }
 });
 
 // ---------------------------------------------------------------------------

@@ -89,6 +89,7 @@ Extends `tests/fixtures/evaluation/uncertain-product-rules.md` (`RULE-01`–`RUL
   2. Confirm whether priority-country track selection requires verified passport/document provenance (`requireDocumentedNationality: true`, default `unknown` on `user_declared` in `V4-REG-008`) or allows `user_declared` with an unverified-track warning (`policyFlags.allowUserDeclaredNationalityForTrack`).
   3. Confirm that overlapping employment periods are deduplicated via interval merging (no double counting) and that part-time roles without an explicit scholarship FTE proration clause stay `unknown` (`ambiguous_employment_hours`).
   4. Confirm `nationality` is NEVER inferred from `educationCountry`.
+  5. **Conservative default until a day-counting policy is approved:** the `>= minimumMonths × 31` day fallback applies only to one continuous merged period. Separate periods whose summed days reach that bound but whose whole months do not stay `unknown` (`employment_duration_policy_unresolved`); they never become `met` by summed days.
 
 ### RULE-10 — Evaluation Clock Authority & Unsubmitted Expired Deadlines
 - **Status**: **Unresolved — Owner Decision Required**.

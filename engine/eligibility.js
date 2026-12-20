@@ -226,7 +226,7 @@ function mergedExperienceDuration(periods) {
     const anchorEndMs=Date.parse(shiftMonths(startDate,months)+'T00:00:00Z');
     leftoverDays+=Math.max(0,Math.round((endExclusiveMs-anchorEndMs)/DAY_MS));
   }
-  return {wholeMonths,leftoverDays,totalDays};
+  return {wholeMonths,leftoverDays,totalDays,continuous:merged.length===1};
 }
 function credentialDegreeConflict(profile,degree,credential,completion) {
   const hasValue=key=>!!profile&&own(profile,key)&&!!profile[key]&&typeof profile[key]==='object'&&profile[key].value!==null&&profile[key].value!==undefined;
@@ -294,9 +294,12 @@ function evaluateWorkExperience(requirement, profile, options) {
   // Aligned whole-month intervals keep their exact existing comparison.
   if (duration.leftoverDays===0) return {status:'not_met',reason:'work_experience_not_met'};
   // Leftover days are checked only against universal calendar-month bounds,
-  // not an unapproved day-to-month conversion policy.
+  // not an unapproved day-to-month conversion policy. The >=31-day upper
+  // bound shortcut applies to one continuous period only. Summing leftover
+  // days across separate jobs would count months by days without owner
+  // approval under RULE-09, so separate periods stay unknown instead.
   if (duration.totalDays<minimum*28) return {status:'not_met',reason:'work_experience_not_met'};
-  if (duration.totalDays>=minimum*31) return {status:'met',reason:'work_experience_met'};
+  if (duration.continuous&&duration.totalDays>=minimum*31) return {status:'met',reason:'work_experience_met'};
   return {status:UNKNOWN,reason:'employment_duration_policy_unresolved'};
 }
 const components=['reading','listening','writing','speaking'];
