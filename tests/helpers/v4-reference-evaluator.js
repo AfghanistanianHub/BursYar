@@ -869,8 +869,12 @@ function extractFactBindings(fact) {
  return {ok: true, bindings: out};
 }
 
-function bindingsMatchRule(ruleBindings, receiptBindings) {
- for (const [key, expected] of Object.entries(ruleBindings)) {
+function bindingsMatchRule(ruleBindings, receiptBindings, {submitted = false} = {}) {
+ const expectedEntries = Object.entries(ruleBindings);
+ // IND-16: A submitted receipt that names a programme, scholarship or cycle
+ // cannot satisfy a rule that declares no matching binding at all.
+ if (submitted && expectedEntries.length === 0 && Object.keys(receiptBindings).length > 0) return false;
+ for (const [key, expected] of expectedEntries) {
   if (receiptBindings[key] !== expected) return false;
  }
  return true;
@@ -974,7 +978,8 @@ function evaluateDeadline(rule, profile, ctx) {
 
  const rec = resolved.record;
  // V4-INT-02: Enforce scholarship, programme, and cycle binding on both legacy and new receipts.
- if (!bindingsMatchRule(ruleBindingCheck.bindings, rec.bindings)) {
+ // IND-16: Also reject a bound submitted receipt when the rule declares no bindings.
+ if (!bindingsMatchRule(ruleBindingCheck.bindings, rec.bindings, {submitted: rec.state === 'submitted'})) {
   return makeResult(rule, UNKNOWN, 'submission_binding_mismatch', {windowStatus, submissionComplete: null});
  }
 
@@ -1120,7 +1125,7 @@ function evaluateApplicationRounds(rule, profile, ctx) {
  }
  let submissionComplete = null;
  if (resolvedSub.status === 'ok') {
-  if (!bindingsMatchRule(ruleBindingCheck.bindings, resolvedSub.record.bindings)) {
+  if (!bindingsMatchRule(ruleBindingCheck.bindings, resolvedSub.record.bindings, {submitted: resolvedSub.record.state === 'submitted'})) {
    return makeResult(rule, UNKNOWN, 'submission_binding_mismatch', {windowStatus: UNKNOWN, selectedRoundId: null, submissionComplete: null});
   }
   if (resolvedSub.record.state === 'submitted') {
@@ -1225,8 +1230,11 @@ function evaluateDocumentAuthentication(rule, profile, ctx) {
    return makeResult(rule, UNKNOWN, 'unverified_substitute_document');
   }
   if (rule.waiverPolicy === 'explicitly_prohibited' && accepted.length === 0) {
+   // IND-17: Only documented/issuer-verified unavailability can satisfy the
+   // policy-gated transition. A self-report cannot spoof verificationStatus.
    if (ctx.policyFlags.allowDeclaredUnavailabilityNotMet === true) {
-    return makeResult(rule, 'not_met', 'non_waivable_authentication_unavailable');
+    if (isDocumentedVerified) return makeResult(rule, 'not_met', 'non_waivable_authentication_unavailable');
+    return makeResult(rule, UNKNOWN, 'unverified_authentication_evidence');
    }
    return makeResult(rule, UNKNOWN, 'authentication_barrier_policy_pending');
   }
@@ -1267,13 +1275,21 @@ function evaluateDocumentedExemption(rule, profile) {
  return makeResult(rule, 'met', 'documented_exemption_met', {conditionality: 'unconditional'});
 }
 
-function evaluateConditionalAdmissionGate(rule, profile) {
+function evaluateConditionalAdmissionGate(rule, profile, ctx) {
  for (const key of ['completion', 'credentialType', 'expectedCompletionDate', 'documents', 'degree']) {
   const precheck = factPrecheckFailure(rule, profile, key);
   if (precheck) return precheck;
  }
  if (!own(DEGREE_RANK, rule.minimum)) return makeResult(rule, UNKNOWN, 'unsupported_degree');
- const completion = usableProfileFactV4(profile, 'completion')?.value;
+ // IND-18: A conditional met needs documented facts, never self-declaration alone.
+ const documented = {allowedOrigins: ['document_extracted', 'issuer_verified'], requireVerified: true};
+ const completionFact = usableProfileFactV4(profile, 'completion', documented);
+ if (!completionFact) {
+  return usableProfileFactV4(profile, 'completion')
+   ? makeResult(rule, UNKNOWN, 'unverified_conditional_evidence')
+   : makeResult(rule, UNKNOWN, 'conditional_admission_unconfirmed');
+ }
+ const completion = completionFact.value;
  if (completion === 'interrupted') return makeResult(rule, UNKNOWN, 'interrupted_study_requires_review');
  if (completion === 'awarded') {
   return evaluateMinimumDegree({id: rule.id, type: 'minimum_degree', minimum: rule.minimum}, profile);
@@ -1284,7 +1300,13 @@ function evaluateConditionalAdmissionGate(rule, profile) {
  }
 
  // Bind in-progress degree level to the rule's minimum degree level.
- const credentialType = usableProfileFactV4(profile, 'credentialType')?.value;
+ const credentialFact = usableProfileFactV4(profile, 'credentialType', documented);
+ if (!credentialFact) {
+  return usableProfileFactV4(profile, 'credentialType')
+   ? makeResult(rule, UNKNOWN, 'unverified_conditional_evidence')
+   : makeResult(rule, UNKNOWN, 'missing_or_unsupported_degree');
+ }
+ const credentialType = credentialFact.value;
  if (typeof credentialType !== 'string' || !own(DEGREE_RANK, credentialType)) {
   return makeResult(rule, UNKNOWN, 'missing_or_unsupported_degree');
  }
@@ -1292,15 +1314,34 @@ function evaluateConditionalAdmissionGate(rule, profile) {
   return makeResult(rule, 'not_met', 'in_progress_degree_below_minimum');
  }
 
- const expectedDate = usableProfileFactV4(profile, 'expectedCompletionDate')?.value;
+ const expectedFact = usableProfileFactV4(profile, 'expectedCompletionDate', documented);
+ if (!expectedFact) {
+  return usableProfileFactV4(profile, 'expectedCompletionDate')
+   ? makeResult(rule, UNKNOWN, 'unverified_conditional_evidence')
+   : makeResult(rule, UNKNOWN, 'missing_expected_completion_date');
+ }
+ const expectedDate = expectedFact.value;
  if (!isCalendarDay(expectedDate)) return makeResult(rule, UNKNOWN, 'missing_expected_completion_date');
  if (expectedDate > rule.mustAwardBefore) {
   return makeResult(rule, 'not_met', 'graduation_after_matriculation_cutoff');
  }
+ // IND-10: With an explicit clock, an in-progress degree whose expected
+ // completion or award cut-off is already past cannot be conditionally met.
+ const evalDay = isUtcTimestamp(ctx.evaluationNow) ? ctx.evaluationNow.slice(0, 10) : null;
+ if (evalDay && (expectedDate < evalDay || evalDay > rule.mustAwardBefore)) {
+  return makeResult(rule, UNKNOWN, 'conditional_completion_date_passed');
+ }
  const requiredDocs = Array.isArray(rule.requiredInterimEvidence) ? rule.requiredInterimEvidence : [];
- const docs = usableProfileFactV4(profile, 'documents')?.value;
- if (requiredDocs.length && (!Array.isArray(docs) || !requiredDocs.every(d => docs.includes(d)))) {
-  return makeResult(rule, UNKNOWN, 'missing_interim_transcript');
+ if (requiredDocs.length) {
+  const docsFact = usableProfileFactV4(profile, 'documents', documented);
+  const docs = docsFact?.value;
+  if (!Array.isArray(docs) || !requiredDocs.every(d => docs.includes(d))) {
+   const rawDocs = usableProfileFactV4(profile, 'documents')?.value;
+   if (Array.isArray(rawDocs) && requiredDocs.every(d => rawDocs.includes(d))) {
+    return makeResult(rule, UNKNOWN, 'unverified_interim_transcript');
+   }
+   return makeResult(rule, UNKNOWN, 'missing_interim_transcript');
+  }
  }
  // Conditional admission must not return met without complete follow-up obligations.
  if (!Array.isArray(rule.followUpConditions) || !rule.followUpConditions.length ||
@@ -1341,14 +1382,17 @@ function evaluatePathwayRouting(rule, profile, ctx, depth) {
 
  const recognition = usableProfileFactV4(profile, 'institutionRecognition', {allowedOrigins: ['issuer_verified', 'document_extracted'], requireVerified: true})?.value;
  const recognitionConfirmed = recognition?.pathway === 'preparatory' && recognition?.confirmed === true;
- const cred = usableProfileFactV4(profile, 'credentialType')?.value;
- const completion = usableProfileFactV4(profile, 'completion')?.value;
+ // IND-11: Credential facts must be documented and verified, and recognition
+ // cannot be assumed when the preparatory requirement is unstated.
+ const documented = {allowedOrigins: ['document_extracted', 'issuer_verified'], requireVerified: true};
+ const cred = usableProfileFactV4(profile, 'credentialType', documented)?.value;
+ const completion = usableProfileFactV4(profile, 'completion', documented)?.value;
  const prepRule = Array.isArray(prep.rules) ? prep.rules[0] : null;
  const credAccepted = prepRule?.type === 'afghan_secondary_credential' &&
   Array.isArray(prepRule.acceptedCredentials) && prepRule.acceptedCredentials.includes(cred) && completion === 'awarded';
 
  let preparatoryStatus = UNKNOWN;
- if (prep.receivingInstitutionRecognitionRequired === true && !recognitionConfirmed) {
+ if (prep.receivingInstitutionRecognitionRequired !== false && !recognitionConfirmed) {
   preparatoryStatus = UNKNOWN;
  } else if (credAccepted) {
   preparatoryStatus = 'met';
@@ -1362,7 +1406,19 @@ function evaluatePathwayRouting(rule, profile, ctx, depth) {
    return makeResult(rule, 'not_met', 'preparatory_funding_excluded', {pathwayKind: 'preparatory', directStatus, preparatoryStatus});
   }
   if (prep.fundingCoversPreparatory === true) {
-   const followUps = Array.isArray(prep.followUpConditions) ? prep.followUpConditions.map(c => c.code) : [];
+   // IND-12: A funded preparatory met must carry complete follow-up obligations.
+   const rawFollowUps = Array.isArray(prep.followUpConditions) ? prep.followUpConditions : [];
+   const validFollowUps = rawFollowUps.length > 0 && rawFollowUps.every(c =>
+    isPlainObject(c) && typeof c.code === 'string' && c.code.trim() &&
+    typeof c.description === 'string' && c.description.trim());
+   if (!validFollowUps) {
+    return makeResult(rule, UNKNOWN, 'incomplete_conditional_followup_obligations', {
+     pathwayKind: 'preparatory',
+     directStatus,
+     preparatoryStatus
+    });
+   }
+   const followUps = rawFollowUps.map(c => c.code);
    return makeResult(rule, 'met', 'preparatory_pathway_funded_met', {
     pathwayKind: 'preparatory',
     directStatus,
@@ -1441,7 +1497,7 @@ export function evaluateV4Rule(rule, profile, options = {}, depth = 0) {
   case 'application_rounds': return evaluateApplicationRounds(rule, profile, ctx);
   case 'document_authentication_constraint': return evaluateDocumentAuthentication(rule, profile, ctx);
   case 'documented_exemption': return evaluateDocumentedExemption(rule, profile);
-  case 'conditional_admission_gate': return evaluateConditionalAdmissionGate(rule, profile);
+  case 'conditional_admission_gate': return evaluateConditionalAdmissionGate(rule, profile, ctx);
   case 'pathway_routing': return evaluatePathwayRouting(rule, profile, ctx, depth);
   case 'any_of': {
    if (!Array.isArray(rule.alternatives) || !rule.alternatives.length || rule.alternatives.length > 10) {

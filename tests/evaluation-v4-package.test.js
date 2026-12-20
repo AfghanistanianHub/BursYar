@@ -12,6 +12,7 @@ import {evaluateReviewedScholarship} from '../engine/deterministic.js';
 import {usableProfileFact} from '../engine/eligibility.js';
 import {addTask, createPlanRecord, tasksOf, withReassessment} from '../src/plan-record.js';
 import {evaluateFixture, KNOWN_STATUS_MISMATCHES} from './helpers/evaluation-adapter.js';
+import {correctedFixtureExpectations} from './helpers/v4-fixture-expectations.js';
 import {DEFAULT_POLICY_FLAGS, evaluateV4Rule, usableProfileFactV4} from './helpers/v4-reference-evaluator.js';
 
 const v4FixtureUrl = new URL('./fixtures/evaluation/v4-regression-fixtures.json', import.meta.url);
@@ -154,13 +155,14 @@ test('every V4 fixture enforces EN (ltr) and Dari/Pashto (rtl) parity with nativ
  }
 });
 
-test('every V4 fixture matches its recorded baseline engine status without altering unknown', () => {
+test('every V4 fixture matches its corrected baseline engine expectation without altering unknown', () => {
  for (const item of v4Suite.cases) {
   const result = evaluateReviewedScholarship(syntheticProgram(item), item.profileFacts);
+  const expected = correctedFixtureExpectations(item);
   assert.equal(
    result.summary,
-   item.expected.baselineEngineStatus,
-   `${item.id}: baseline engine status drift (expected ${item.expected.baselineEngineStatus}, got ${result.summary})`
+   expected.baselineEngineStatus,
+   `${item.id}: baseline engine status drift (historical ${item.expected.baselineEngineStatus}, corrected ${expected.baselineEngineStatus}, got ${result.summary})`
   );
  }
 
@@ -267,7 +269,7 @@ test('DEF-V4-04 proof: src/plan-record.js already preserves 2/2 unrelated tasks 
 
 test('V4 reference evaluator satisfies all V4 fixtures in default fail-closed and policy-enabled modes', () => {
  for (const item of v4Suite.cases) {
-  const exp = item.expected;
+  const exp = correctedFixtureExpectations(item);
 
   // 1. Default fail-closed evaluation (no optional policy overrides).
   const defaultRes = evaluateV4Rule(item.ruleContract, item.profileFacts, {

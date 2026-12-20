@@ -17,6 +17,7 @@ import {
  V4_REFERENCE_AUTHORITY,
  evaluateV4Rule
 } from './helpers/v4-reference-evaluator.js';
+import {correctedFixtureExpectations, fixtureCorrection} from './helpers/v4-fixture-expectations.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = 'https://scholarships.example.org/mission15';
@@ -397,6 +398,138 @@ test('IND-09: a deadline rule without a programme binding accepts no submission 
 });
 
 // ---------------------------------------------------------------------------
+// Reference evaluator audit follow-ups — IND-10, IND-11, IND-12, IND-16,
+// IND-17 and IND-18. The evaluator remains non-authoritative; production
+// Phase C gates stay disabled in the separate guard below.
+// ---------------------------------------------------------------------------
+
+test('IND-10: stale in-progress award cutoff fails closed in the reference evaluator', () => {
+ const rule = {
+  id: 'cond', type: 'conditional_admission_gate', minimum: 'bachelor', allowInProgress: true,
+  mustAwardBefore: '2026-09-01',
+  followUpConditions: [{code: 'submit_final_diploma', description: 'Submit the conferred diploma before matriculation.'}],
+  sourceExcerpt: 'Synthetic.'
+ };
+ const profile = {
+  credentialType: verified('bachelor'),
+  completion: verified('in_progress'),
+  expectedCompletionDate: verified('2026-08-15')
+ };
+ const result = evaluateV4Rule(rule, profile, {evaluationNow: '2026-12-12T12:00:00Z'});
+ assert.equal(result.status, 'unknown');
+ assert.equal(result.reason, 'conditional_completion_date_passed');
+});
+
+test('IND-11: unstated recognition and self-declared Grade 12 cannot fund a preparatory pathway', () => {
+ const rule = {
+  id: 'route', type: 'pathway_routing', sourceExcerpt: 'Synthetic.',
+  direct: [{type: 'minimum_degree', minimum: 'bachelor'}],
+  preparatory: {
+   fundingCoversPreparatory: true,
+   followUpConditions: [{code: 'pass_foundation', description: 'Pass the foundation year.'}],
+   rules: [{type: 'afghan_secondary_credential', acceptedCredentials: ['grade_12_general']}]
+  }
+ };
+ const profile = manualProfileUpdates({
+  degree: 'secondary', credentialType: 'grade_12_general', completion: 'awarded', educationCountry: 'AF'
+ });
+ const result = evaluateV4Rule(rule, profile, {evaluationNow: NOW});
+ assert.equal(result.status, 'unknown');
+ assert.equal(result.reason, 'preparatory_pathway_requires_recognition_and_funding_check');
+ // Even verified recognition cannot promote an unverified self-declared credential.
+ const withRecognition = {...profile, institutionRecognition: issuer({pathway: 'preparatory', confirmed: true})};
+ assert.equal(evaluateV4Rule(rule, withRecognition, {evaluationNow: NOW}).status, 'unknown');
+});
+
+test('IND-12: funded preparatory met without follow-up obligations fails closed', () => {
+ const rule = {
+  id: 'route', type: 'pathway_routing', sourceExcerpt: 'Synthetic.',
+  direct: [{type: 'minimum_degree', minimum: 'bachelor'}],
+  preparatory: {
+   fundingCoversPreparatory: true, receivingInstitutionRecognitionRequired: true, followUpConditions: [],
+   rules: [{type: 'afghan_secondary_credential', acceptedCredentials: ['grade_12_general']}]
+  }
+ };
+ const profile = {
+  degree: verified('secondary'),
+  credentialType: verified('grade_12_general'),
+  completion: verified('awarded'),
+  institutionRecognition: issuer({pathway: 'preparatory', confirmed: true})
+ };
+ const result = evaluateV4Rule(rule, profile, {evaluationNow: NOW});
+ assert.equal(result.status, 'unknown');
+ assert.equal(result.reason, 'incomplete_conditional_followup_obligations');
+});
+
+test('IND-16: an unbound deadline rule rejects a submitted receipt that names another scholarship', () => {
+ const rule = {
+  id: 'deadline', type: 'deadline', deadline: '2027-01-15T23:59:00Z',
+  lateSubmissionsAllowed: false, sourceExcerpt: 'Synthetic.'
+ };
+ const profile = {
+  applicationSubmission: {
+   value: {
+    state: 'submitted', submittedAt: '2026-12-01T10:00:00Z',
+    scholarshipId: 'OTHER-SCHOLARSHIP', cycleId: '2025-2026'
+   },
+   origin: 'user_declared', verificationStatus: 'not_verified', reviewStatus: 'confirmed_by_user'
+  }
+ };
+ const result = evaluateV4Rule(rule, profile, {evaluationNow: NOW});
+ assert.equal(result.status, 'unknown');
+ assert.equal(result.reason, 'submission_binding_mismatch');
+});
+
+test('IND-17: a self-report cannot spoof verified provenance to unlock a policy-gated not_met', () => {
+ const rule = {
+  id: 'apostille', type: 'document_authentication_constraint', document: 'transcripts',
+  requiredMethod: 'wet_ink_mfa_apostille', originalPaperRequired: true,
+  acceptedSubstitutes: [], excludedSubstitutes: ['electronic_copy'],
+  waiverPolicy: 'explicitly_prohibited', cutoff: '2027-01-20T23:59:00Z', sourceExcerpt: 'Synthetic.'
+ };
+ const value = {
+  document: 'transcripts', method: 'wet_ink_mfa_apostille',
+  availability: 'unavailable_before_cutoff', heldSubstitutes: []
+ };
+ const policyFlags = {...DEFAULT_POLICY_FLAGS, allowDeclaredUnavailabilityNotMet: true};
+ const declared = evaluateV4Rule(rule, {
+  documentAuthentication: {value, origin: 'user_declared', verificationStatus: 'verified'}
+ }, {evaluationNow: NOW, policyFlags});
+ assert.equal(declared.status, 'unknown');
+ assert.equal(declared.reason, 'unverified_authentication_evidence');
+ // The policy gate stays intact only for documented/issuer verification.
+ const documented = evaluateV4Rule(rule, {
+  documentAuthentication: issuer(value)
+ }, {evaluationNow: NOW, policyFlags});
+ assert.equal(documented.status, 'not_met');
+ assert.equal(documented.reason, 'non_waivable_authentication_unavailable');
+ assert.equal(evaluateV4Rule(rule, {documentAuthentication: issuer(value)}, {evaluationNow: NOW}).status, 'unknown');
+});
+
+test('IND-18: a conditional offer gate cannot be met entirely from self-declared facts', () => {
+ const rule = {
+  id: 'cond', type: 'conditional_admission_gate', minimum: 'bachelor', allowInProgress: true,
+  mustAwardBefore: '2027-09-01', requiredInterimEvidence: ['official_interim_transcript'],
+  followUpConditions: [{code: 'submit_final_diploma', description: 'Submit the conferred diploma.'}],
+  sourceExcerpt: 'Synthetic.'
+ };
+ const sd = value => ({value, origin: 'user_declared', verificationStatus: 'not_verified', reviewStatus: 'confirmed_by_user'});
+ const declared = evaluateV4Rule(rule, {
+  credentialType: sd('bachelor'), completion: sd('in_progress'),
+  expectedCompletionDate: sd('2027-06-30'), documents: sd(['official_interim_transcript'])
+ }, {evaluationNow: NOW});
+ assert.equal(declared.status, 'unknown');
+ assert.equal(declared.reason, 'unverified_conditional_evidence');
+ // Documented and verified evidence still reaches conditional met with obligations.
+ const documented = evaluateV4Rule(rule, {
+  credentialType: verified('bachelor'), completion: verified('in_progress'),
+  expectedCompletionDate: verified('2027-06-30'), documents: verified(['official_interim_transcript'])
+ }, {evaluationNow: NOW});
+ assert.equal(documented.status, 'met');
+ assert.deepEqual(documented.followUpConditions, ['submit_final_diploma']);
+});
+
+// ---------------------------------------------------------------------------
 // Priority 3 — policy safety, reference authority, threshold combination
 // ---------------------------------------------------------------------------
 
@@ -509,13 +642,17 @@ test('Math.max applies the stricter of uniform and per-section thresholds (LIM-V
  assert.equal(evaluateV4Rule({id: 'toefl', type: 'toefl_ibt', test: 'TOEFL iBT', overallMin: 85, eachSectionMin: 24, sectionMins: {writing: 20}, sourceExcerpt: 'Synthetic.'}, {languageTest: verified(toeflValue({reading: 24, listening: 24, speaking: 24, writing: 20}))}, {evaluationNow: NOW}).status, 'not_met');
 });
 
-test('only the two documented RULE-10 fixture defaults changed; policy-enabled outcomes remain not_met', () => {
+test('historical V4 fixture expectations stay intact; corrected expectations are layered separately', () => {
  const fixtures = JSON.parse(readFileSync(path.join(ROOT, 'tests/fixtures/evaluation/v4-regression-fixtures.json'), 'utf8'));
  const byId = new Map(fixtures.cases.map(item => [item.id, item]));
  for (const id of ['V4-REG-010', 'V4-REG-013']) {
   const item = byId.get(id);
-  assert.equal(item.expected.v4DefaultStatus, 'unknown', `${id} default must fail closed`);
+  assert.equal(item.expected.v4DefaultStatus, 'not_met', `${id} historical default is preserved`);
   assert.equal(item.expected.v4PolicyEnabledStatus, 'not_met', `${id} policy-enabled status is preserved`);
+  assert.deepEqual(fixtureCorrection(id).historical, {v4DefaultStatus: 'not_met'});
+  assert.deepEqual(fixtureCorrection(id).corrected, {v4DefaultStatus: 'unknown'});
+  const expected = correctedFixtureExpectations(item);
+  assert.equal(expected.v4DefaultStatus, 'unknown', `${id} corrected default must fail closed`);
   assert.equal(item.policyFlagsRequiredForTarget.allowUnsubmittedExpiredDeadlineNotMet, true);
   const defaultResult = evaluateV4Rule(item.ruleContract, item.profileFacts, {
    evaluationNow: item.evaluationNow,
@@ -530,7 +667,31 @@ test('only the two documented RULE-10 fixture defaults changed; policy-enabled o
   assert.equal(policyResult.reason, item.expected.v4ReasonCode);
  }
  const flagged = fixtures.cases.filter(item => item.policyFlagsRequiredForTarget?.allowUnsubmittedExpiredDeadlineNotMet === true);
- assert.ok(flagged.every(item => item.expected.v4DefaultStatus === 'unknown'), 'every RULE-10-gated fixture fails closed by default');
+ assert.ok(flagged.every(item => correctedFixtureExpectations(item).v4DefaultStatus === 'unknown'), 'every RULE-10-gated fixture fails closed by default');
+
+ // V4-REG-050 keeps its historical baseline status separately from the corrected engine expectation.
+ const reg050 = byId.get('V4-REG-050');
+ assert.equal(reg050.expected.baselineEngineStatus, 'met', 'V4-REG-050 historical baseline is preserved');
+ assert.deepEqual(fixtureCorrection('V4-REG-050').historical, {baselineEngineStatus: 'met'});
+ assert.deepEqual(fixtureCorrection('V4-REG-050').corrected, {baselineEngineStatus: 'unknown'});
+ assert.equal(correctedFixtureExpectations(reg050).baselineEngineStatus, 'unknown');
+
+ // V4-REG-014 keeps its historical expectation; corrected provenance fails closed.
+ const reg014 = byId.get('V4-REG-014');
+ assert.equal(reg014.expected.v4PolicyEnabledStatus, 'not_met');
+ assert.equal(reg014.profileFacts.documentAuthentication.origin, 'user_declared');
+ assert.deepEqual(fixtureCorrection('V4-REG-014').corrected, {
+  v4PolicyEnabledStatus: 'unknown',
+  v4ReasonCode: 'unverified_authentication_evidence'
+ });
+ const corrected014 = correctedFixtureExpectations(reg014);
+ assert.equal(corrected014.v4PolicyEnabledStatus, 'unknown');
+ const reg014Policy = evaluateV4Rule(reg014.ruleContract, reg014.profileFacts, {
+  evaluationNow: reg014.evaluationNow,
+  policyFlags: {...DEFAULT_POLICY_FLAGS, ...reg014.policyFlagsRequiredForTarget}
+ });
+ assert.equal(reg014Policy.status, 'unknown');
+ assert.equal(reg014Policy.reason, 'unverified_authentication_evidence');
 });
 
 test('production modules never import the non-authoritative V4 reference evaluator', () => {
