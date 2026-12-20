@@ -1,21 +1,791 @@
-/* Task and account surfaces only. Preserve the editorial Hero. */
-#tools #profile-mount .sign-in-action label.sign-in-keep:has(>input) {
- display:grid!important;
- grid-template-columns:auto minmax(0,1fr);
- gap:4px 10px;
- align-items:start;
+/* BursYar visual & UX coherence layer (imported last in src/main.js).
+   Preserves the approved editorial visual identity, immutable unknown
+   semantics, safety disclosures, and authentication/engine contracts. */
+
+/* ---------- 1. Global responsive grid alignment ---------- */
+.site .header {
+ padding-inline: max(var(--gutter), calc((100% - var(--page)) / 2));
 }
-#tools #profile-mount .sign-in-keep>small {grid-column:2;font-size:0.8125rem;line-height:1.6}
-.site .account-dialog .bx-auth-primary[hidden]+.bx-auth-or {display:none}
+.site .bx-hero {
+ padding-block: clamp(22px, 3vw, 40px) clamp(26px, 3.4vw, 44px);
+ padding-inline: var(--gutter);
+}
+.site .bx-hero .bx-hero-inner {
+ width: 100%;
+ max-width: var(--page);
+ margin-inline: auto;
+}
+.site .bx-inner {
+ box-sizing: border-box;
+ width: 100%;
+ max-width: calc(var(--page) + 2 * var(--gutter));
+ padding-inline: var(--gutter);
+}
+.site .bx-walkthrough {
+ padding-block: 0;
+ background: var(--paper);
+}
+.site .bx-walkthrough > .v0-approved-story {
+ max-width: none;
+}
+.site .v0-story-thread-inner {
+ box-sizing: border-box;
+ max-width: none;
+ width: 100%;
+ min-height: 52px;
+ padding-block: 6px;
+ padding-inline: max(var(--gutter), calc((100% - var(--page)) / 2));
+}
+.site .v0-story-chapters a {
+ text-decoration: none;
+}
+.site :is(.v0-scene, .v0-support-section, .v0-integrity-section) {
+ padding-inline: var(--gutter);
+}
+.site .v0-story-inner {
+ box-sizing: border-box;
+ width: 100%;
+ max-width: var(--page);
+ margin-inline: auto;
+ padding-inline: 0;
+}
+@media (min-width: 761px) {
+ #student-dashboard .dashboard-header {
+  padding-inline: max(var(--gutter), calc((100% - var(--page)) / 2));
+ }
+}
+
+/* Restore the missing chevron on the header language selector (higher
+   specificity than the generic input/select background shorthand). */
+.site .language select {
+ background-color: var(--paper-2);
+ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2314263a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+ background-repeat: no-repeat;
+ background-position: right 11px center;
+ background-size: 13px;
+ padding-inline: 12px 32px;
+}
+.site .language select:hover {
+ background-color: var(--surface);
+}
+html[dir="rtl"] .site .language select {
+ background-position: left 11px center;
+ padding-inline: 12px 32px;
+}
+@media (max-width: 430px) {
+ .site .language select {
+  background-position: right 7px center;
+  padding-inline: 8px 24px;
+ }
+ html[dir="rtl"] .site .language select {
+  background-position: left 7px center;
+  padding-inline: 8px 24px;
+ }
+}
+
+/* ---------- 2. Homepage height & content-driven vertical rhythm ---------- */
+.site .v0-approved-story {
+ --story-section: clamp(32px, 3.8vw, 54px);
+}
+.site :is(.v0-scene, .v0-support-section, .v0-integrity-section) {
+ padding-block: var(--story-section);
+}
+.site .v0-documents-layout,
+.site .v0-split {
+ gap: clamp(24px, 4.5vw, 64px);
+}
+.site .v0-section-copy h2,
+.site .v0-center-copy h2,
+.site .v0-journey-heading h2,
+.site .v0-closing-inner h2 {
+ margin-block-start: 14px;
+}
+.site .v0-section-copy > p:not(.v0-section-kicker),
+.site .v0-center-copy > p:not(.v0-section-kicker),
+.site .v0-journey-heading > p {
+ margin-block-start: 12px;
+}
+.site .v0-inline-link {
+ margin-block-start: 14px;
+}
+.site .v0-document-steps {
+ margin-block-start: clamp(24px, 3vw, 34px);
+ padding-block-start: clamp(20px, 2.5vw, 28px);
+}
+.site .v0-document-steps .bx-walk-head {
+ margin-block-end: 18px;
+}
+.site .v0-document-steps .bx-walk-foot {
+ margin-block-start: 18px;
+ padding-block-start: 16px;
+}
+.site .v0-center-copy {
+ margin-block-end: clamp(18px, 2.4vw, 28px);
+}
+.site .v0-reasoning-system {
+ padding: clamp(16px, 2.4vw, 24px);
+}
+.site .v0-system-header {
+ padding-block-end: 14px;
+}
+.site .v0-system-flow {
+ padding-block: 16px;
+}
+.site .v0-transition-line {
+ margin-block-start: 16px;
+}
+.site .v0-clarity-card,
+.site .v0-uncertainty-card {
+ padding: clamp(18px, 2.4vw, 24px);
+}
+.site .v0-clarity-head {
+ padding-block-end: 14px;
+}
+.site .v0-clarity-row {
+ padding-block: 12px;
+}
+.site .v0-evidence-flow {
+ margin-block-start: clamp(22px, 3vw, 34px);
+}
+.site .v0-uncertainty-output {
+ min-height: 0;
+ margin-block-start: 14px;
+ padding: 14px 16px;
+}
+.site .v0-journey-path {
+ margin-block-start: clamp(24px, 3vw, 36px);
+ gap: 20px;
+}
+.site .v0-journey-path li > div {
+ margin-block-start: 14px;
+}
+.site .v0-ecosystem {
+ margin-block-start: clamp(24px, 3vw, 34px);
+ padding-block-start: 16px;
+}
+.site .v0-support-grid,
+.site .v0-integrity-grid {
+ margin-block-start: clamp(20px, 2.5vw, 28px);
+ gap: 16px;
+}
+.site .v0-support-card,
+.site .v0-integrity-card {
+ padding: clamp(16px, 2vw, 22px);
+}
+.site .v0-support-card > p + p {
+ margin-block-end: var(--s3);
+}
+.site .v0-integrity-card ul {
+ gap: 8px;
+ margin-block: 14px var(--s4);
+}
+.site .v0-support-statement {
+ margin-block-start: 18px;
+}
+.site .v0-integrity-section .trust-explainer {
+ margin-block-start: 18px;
+}
+.site .editorial-selected {
+ padding-block: clamp(36px, 4.4vw, 58px);
+}
+.site .editorial-selected-heading {
+ margin-block-end: clamp(18px, 2.2vw, 26px);
+}
+.site .editorial-opportunity {
+ padding: clamp(16px, 2.2vw, 24px);
+}
+.site .v0-closing-section {
+ padding-block: clamp(38px, 4.8vw, 64px);
+ padding-inline: var(--gutter);
+}
+.site .v0-closing-inner > p:not(.v0-section-kicker) {
+ margin: 12px 0 20px;
+}
+.site .bx-footer {
+ padding: clamp(30px, 4vw, 48px) var(--gutter) var(--s5);
+}
+.site .bx-footer-grid {
+ gap: clamp(20px, 3vw, 36px);
+}
+.site .bx-footer-base {
+ margin-block-start: clamp(22px, 3vw, 32px);
+ padding-block-start: var(--s3);
+}
+@media (max-width: 680px) {
+ .site .v0-approved-story {
+  --story-section: 28px;
+ }
+ .site .v0-scene {
+  padding-block: var(--story-section);
+ }
+ .site .v0-documents-layout,
+ .site .v0-split {
+  gap: 20px;
+ }
+ .site .v0-folder {
+  padding: 16px;
+ }
+ .site .v0-file-row {
+  margin-block-start: 12px;
+ }
+ .site .v0-journey-path {
+  gap: 16px;
+ }
+ .site .v0-system-column ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+ }
+ .site .v0-system-column li {
+  min-height: 36px;
+  padding: 7px 8px;
+ }
+ .site .bx-footer {
+  padding-block: 28px var(--s4);
+ }
+}
+
+/* ---------- 3. Approved hero illustration: readability, contrast & balance ---------- */
+.site .v0-story-visual {
+ height: 496px;
+}
+.site .v0-orbit-a {
+ width: 400px;
+ height: 400px;
+}
+.site .v0-orbit-b {
+ width: 496px;
+ height: 496px;
+}
+.site .v0-float {
+ width: auto;
+ min-width: 146px;
+ max-width: 184px;
+ height: auto;
+ min-height: 56px;
+ padding: 8px 10px;
+ border-color: #d6e0ef;
+ background: rgba(255, 255, 255, .97);
+ box-shadow: 0 10px 26px rgba(30, 58, 95, .08);
+}
+.site .v0-float-a { top: 26px; right: -4px; }
+.site .v0-float-b { bottom: 48px; right: -4px; }
+.site .v0-float-c { top: 162px; left: -6px; }
+.site .v0-float-copy span {
+ font-size: 11px;
+ font-weight: 600;
+ letter-spacing: .04em;
+ color: #475569;
+ line-height: 1.3;
+}
+.site .v0-float-copy strong {
+ margin-top: 2px;
+ font-size: 12px;
+ color: var(--ink);
+ line-height: 1.3;
+}
+.site .v0-card {
+ width: min(352px, 100%);
+ border-color: #d5dfee;
+ box-shadow: 0 20px 54px rgba(30, 58, 95, .1), 0 3px 10px rgba(30, 58, 95, .04);
+}
+.site .v0-card-top,
+.site .v0-card-bottom {
+ padding: 13px 16px;
+}
+.site .v0-card-body {
+ padding: 16px;
+}
+.site .v0-brand {
+ font-size: 12.5px;
+ color: var(--ink);
+}
+.site .v0-brand small {
+ margin-top: 2px;
+ font-size: 11px;
+ color: #475569;
+}
+.site .v0-card-top .v0-example-label {
+ font-size: 11px;
+ font-weight: 600;
+ color: #475569;
+}
+.site .v0-overline {
+ font-size: 11px;
+ font-weight: 700;
+ letter-spacing: .06em;
+ color: #475569;
+}
+.site .v0-card-intro h3 {
+ margin-top: 6px;
+ font-size: 17px;
+ line-height: 1.35;
+ color: var(--ink);
+}
+.site .v0-card-intro p {
+ margin-top: 3px;
+ font-size: 12px;
+ color: #475569;
+}
+.site .v0-divider {
+ margin: 14px 0 12px;
+ background: #e1e8f2;
+}
+.site .v0-status-head {
+ font-size: 12px;
+ color: var(--ink);
+}
+.site .v0-status-head span:last-child {
+ color: #475569;
+ font-weight: 500;
+}
+.site .v0-status-list {
+ gap: 11px;
+ margin-top: 12px;
+}
+.site .v0-status-text {
+ font-size: 12px;
+ color: var(--ink);
+}
+.site .v0-status-text small {
+ margin-top: 2px;
+ font-size: 11px;
+ color: #475569;
+}
+.site .v0-status-pill {
+ font-size: 11px;
+ font-weight: 700;
+ padding: 4px 8px;
+}
+.site .v0-card-bottom {
+ font-size: 11px;
+ color: #475569;
+}
+.site .v0-caption {
+ bottom: 8px;
+ left: 8px;
+ font-size: 11px;
+ font-weight: 600;
+ letter-spacing: .08em;
+ color: #475569;
+}
+.site .v0-index {
+ bottom: 8px;
+ right: 8px;
+ font-size: 11px;
+ font-weight: 600;
+ color: #475569;
+ unicode-bidi: isolate;
+}
+@media (max-width: 900px) {
+ .site .v0-story-visual {
+  height: auto;
+  min-height: 410px;
+  padding-block: 10px 36px;
+  transform: none;
+ }
+}
+@media (max-width: 760px) {
+ .site .v0-story-visual {
+  height: auto;
+  min-height: 380px;
+  margin-top: 6px;
+  padding-block: 6px 34px;
+  transform: none;
+ }
+ .site .v0-orbit-a { width: 320px; height: 320px; }
+ .site .v0-orbit-b { width: 390px; height: 390px; }
+ .site .v0-card { width: min(368px, 100%); }
+ .site .v0-caption { bottom: 4px; left: 4px; }
+ .site .v0-index { bottom: 4px; right: 4px; }
+}
+
+/* ---------- 4. Sticky header, skip-link & programmatic route focus ---------- */
+.site > a.skip-link:focus-visible,
+.site > a.skip-link:focus {
+ z-index: 120;
+ top: 10px;
+}
+html[data-view="tools"] .site #tools {
+ padding-block-start: clamp(18px, 2.8vw, 32px);
+}
+.site #bx-workbench-title.is-route-focus:focus-visible {
+ outline: none;
+}
+.site #tools .bx-section-head {
+ margin-block-end: var(--s4);
+}
+#tools .bx-section-head > .bx-lead {
+ position: absolute;
+ width: 1px;
+ height: 1px;
+ overflow: hidden;
+ clip-path: inset(50%);
+}
+.site #tools :is(#documents-mount, #profile-mount, #academic-evidence-mount, #academic-profile-mount, #language-profile-mount, #research-explorer-mount, #assistant, #eligibility-mount, #local-workflow-mount, #about) {
+ scroll-margin-top: 16px;
+}
+
+/* ---------- 5 & 6. Unified workbench surfaces & flattened nested borders ---------- */
+.site #tools .bx-workbench > details[data-route-promoted="true"][open] {
+ border: 0;
+ border-block-start: 1px solid var(--line);
+ border-radius: 0;
+ background: transparent;
+ padding-inline: 0;
+ box-shadow: none;
+}
+.site #tools .bx-workbench > details[data-route-promoted="true"][open] > summary {
+ padding-block: 10px 12px;
+ margin-block-end: var(--s3);
+ color: var(--muted);
+ font-size: var(--text-caption);
+ font-weight: 600;
+}
+.site #tools .resources[data-route-promoted="true"] #research-title {
+ position: absolute;
+ width: 1px;
+ height: 1px;
+ overflow: hidden;
+ clip-path: inset(50%);
+}
+#pathfinder #next-steps:has(.empty-note) > h2 {
+ position: absolute;
+ width: 1px;
+ height: 1px;
+ overflow: hidden;
+ clip-path: inset(50%);
+}
+#pathfinder #next-steps:has(.empty-note),
+#pathfinder #next-actions .empty-note {
+ background: transparent;
+ border: 0;
+ padding: 0;
+ box-shadow: none;
+}
+/* Flatten nested cards inside .workspace so every preparation step shares one calm editorial track. */
+#tools .workspace :is(#documents-mount, #profile-mount, #academic-evidence-mount, #academic-profile-mount, #language-profile-mount) > section {
+ border: 0;
+ border-radius: 0;
+ padding-inline: 0;
+ padding-block: 0;
+ margin-block: 0;
+ box-shadow: none;
+ background: transparent;
+}
+:is(#academic-profile-mount, #language-profile-mount) .academic-eyebrow {
+ display: none;
+}
+
+/* ---------- 9. Sequential, document-first profile & document workflow ---------- */
+#tools .workspace[open] {
+ counter-reset: bx-prep-step;
+}
+#tools .workspace > :is(#documents-mount, #profile-mount, #academic-evidence-mount, #academic-profile-mount, #language-profile-mount):not(:empty) {
+ counter-increment: bx-prep-step;
+ position: relative;
+ padding-block: var(--s5);
+ border-block-start: 1px solid var(--line);
+}
+#tools .workspace > #documents-mount:not(:empty) {
+ padding-block-start: var(--s2);
+ border-block-start: 0;
+}
+#tools .workspace > :is(#documents-mount, #profile-mount, #academic-evidence-mount, #academic-profile-mount, #language-profile-mount):not(:empty)::before {
+ content: counter(bx-prep-step, decimal-leading-zero);
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ margin-block-end: 8px;
+ padding: 2px 9px;
+ border: 1px solid var(--line-strong);
+ border-radius: var(--r-pill);
+ background: var(--paper-2);
+ color: var(--navy);
+ font-family: var(--font-mono);
+ font-size: var(--text-micro);
+ font-weight: 700;
+ line-height: 1.4;
+}
+/* Documents now lead the workspace, so #documents shows the full sign-in prompt
+   while subsequent panels keep the concise one-line action. */
+#tools .workspace #documents .sign-in-action {
+ display: grid;
+ gap: var(--s3);
+ padding: var(--s4);
+}
+#tools .workspace #documents .sign-in-action label.sign-in-keep:has(> input) {
+ display: grid !important;
+ grid-template-columns: auto minmax(0, 1fr);
+ gap: 4px 10px;
+ align-items: start;
+}
+#tools .workspace #documents .sign-in-keep > small {
+ grid-column: 2;
+ font-size: 0.8125rem;
+ line-height: 1.55;
+}
+#tools .workspace :is(#profile, #academic-evidence) .sign-in-action {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: var(--s2) var(--s4);
+ padding: 12px 16px;
+}
+#tools .workspace :is(#profile, #academic-evidence) .sign-in-action > p:first-child {
+ flex: 1 1 24ch;
+}
+#tools .workspace :is(#profile, #academic-evidence) .sign-in-action label.sign-in-keep:has(> input) {
+ display: none !important;
+}
+#tools #profile-mount .sign-in-action label.sign-in-keep:has(> input) {
+ grid-template-columns: auto minmax(0, 1fr);
+ gap: 4px 10px;
+ align-items: start;
+}
+#tools #profile-mount .sign-in-keep > small {
+ grid-column: 2;
+ font-size: 0.8125rem;
+ line-height: 1.6;
+}
+
+/* ---------- 7. Scholarship discovery: reach actual results sooner on mobile ---------- */
+#research-explorer .research-notice {
+ margin-block: 0 var(--s3);
+ padding: 11px 14px;
+ font-size: var(--text-caption);
+ line-height: 1.55;
+}
+#research-explorer .research-filters {
+ margin-block: 0 var(--s2);
+}
+#research-explorer .research-toggles {
+ gap: 8px 16px;
+ margin-block: var(--s2) var(--s2);
+}
+#research-explorer .research-toggles label {
+ font-size: var(--text-caption);
+}
+#research-explorer .research-filters-note {
+ margin: 0 0 var(--s2);
+ font-size: var(--text-caption);
+ color: var(--muted);
+}
+#research-explorer .research-toolbar {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px 16px;
+ margin-block: var(--s2) var(--s3);
+ padding-block: 8px;
+ border-block: 1px solid var(--line);
+}
+#research-explorer .research-count {
+ margin: 0;
+ font-size: var(--text-caption);
+ font-weight: 600;
+ color: var(--ink-2);
+}
+#research-explorer .research-actions {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: 6px 14px;
+ margin: 0;
+}
+#research-explorer .research-storage-error:empty {
+ display: none;
+}
+#research-explorer .research-storage-note {
+ margin-block: var(--s4) 0;
+ font-size: var(--text-caption);
+ color: var(--muted);
+ line-height: 1.6;
+}
+@media screen and (max-width: 767px) {
+ #research-explorer .research-filters {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 10px;
+  padding: 10px 12px;
+ }
+ #research-explorer .research-filters label:first-child,
+ #research-explorer .research-filters label:last-child {
+  grid-column: 1 / -1;
+ }
+ #research-explorer .research-filters label {
+  gap: 3px;
+ }
+ #research-explorer .research-filters :is(input, select) {
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 0.8125rem;
+ }
+ #research-explorer .research-notice {
+  padding: 9px 12px;
+  margin-block-end: var(--s2);
+ }
+ #research-explorer .research-toolbar {
+  gap: 4px 12px;
+  margin-block: 6px var(--s2);
+  padding-block: 6px;
+ }
+ #research-explorer .research-actions {
+  gap: 4px 12px;
+ }
+ #research-explorer .research-actions .text-button {
+  font-size: 0.8125rem;
+  min-block-size: 32px;
+  padding-block: 4px;
+ }
+}
+
+/* ---------- 8. Consistent action hierarchy (primary / secondary / destructive / disabled) ---------- */
+.site :is(button, .primary-link, .button).danger {
+ background: transparent;
+ color: var(--bad);
+ border-color: var(--bad);
+}
+.site :is(button, .primary-link, .button).danger:hover {
+ background: var(--bad-bg);
+ color: var(--bad);
+ border-color: var(--bad);
+}
+.site button.text-button.danger {
+ background: none;
+ border-color: transparent;
+ color: var(--bad);
+ padding-inline: 4px;
+}
+.site button.text-button.danger:hover {
+ background: var(--bad-bg);
+ color: var(--bad);
+}
+.site :is(button, .primary-link, .button):disabled,
+#student-dashboard button:disabled {
+ cursor: not-allowed;
+}
+.site :is(button, .primary-link, .button):disabled:not(.text-button) {
+ background: var(--paper-2);
+ border-color: var(--line);
+ color: #545d6b;
+ opacity: 1;
+}
+.site button.text-button:disabled {
+ color: #545d6b;
+ text-decoration: none;
+ opacity: 1;
+}
+.site [aria-busy="true"] button:disabled,
+#student-dashboard [aria-busy="true"] button:disabled {
+ cursor: progress;
+}
+
+/* ---------- 10. Account dialog refinement (preserves verification & auth rules) ---------- */
+.site .account-dialog {
+ padding: clamp(18px, 3vw, 26px);
+ border-color: var(--line-strong);
+}
+.site .account-dialog .bx-dialog-head {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: var(--s3);
+ margin-block-end: var(--s4);
+ padding-block-end: var(--s3);
+ border-block-end: 1px solid var(--line);
+}
+.site .account-dialog .bx-dialog-head h2 {
+ margin: 0;
+ font-size: 1.25rem;
+ line-height: 1.25;
+}
+.site .account-dialog .bx-dialog-close-form {
+ display: block;
+ margin: 0;
+}
+.site .account-dialog .bx-dialog-close {
+ display: grid;
+ place-items: center;
+ inline-size: 44px;
+ block-size: 44px;
+ min-block-size: 44px;
+ padding: 0;
+ border: 1px solid transparent;
+ border-radius: var(--r-sm);
+ background: transparent;
+ color: var(--muted);
+ font-size: 1.5rem;
+ font-weight: 400;
+ line-height: 1;
+}
+.site .account-dialog .bx-dialog-close:hover {
+ background: var(--paper-2);
+ border-color: var(--line);
+ color: var(--ink);
+}
+.site .account-dialog .bx-auth-text {
+ justify-self: start;
+ inline-size: auto;
+ min-block-size: 44px;
+ padding: 6px 2px;
+ border: 0;
+ background: transparent;
+ color: var(--navy-2);
+ font-size: var(--text-caption);
+ font-weight: 600;
+ text-decoration: underline;
+ text-underline-offset: 4px;
+}
+.site .account-dialog .bx-auth-text:hover {
+ background: transparent;
+ color: var(--navy);
+}
+.site .account-dialog .bx-auth-verify {
+ border-inline-start: 3px solid var(--warn);
+}
+.site .account-dialog button:disabled {
+ cursor: not-allowed;
+}
+.site .account-dialog [aria-busy="true"] button:disabled {
+ cursor: progress;
+}
+.site .account-dialog .bx-auth-primary[hidden] + .bx-auth-or {
+ display: none;
+}
 .site .account-dialog .bx-auth-body:has(.bx-auth-primary[hidden]) .bx-auth-submit {
- background:#1e3a5f;color:#fff;border-color:#1e3a5f
+ background: var(--navy);
+ color: #fff;
+ border-color: var(--navy);
 }
-.site .account-dialog a.bx-auth-main-site.primary-link {background:transparent;color:#1e3a5f;border-color:currentColor}
-#tools .bx-section-head>.bx-lead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#pathfinder #next-steps:has(.empty-note)>h2 {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#pathfinder #next-steps:has(.empty-note), #pathfinder #next-actions .empty-note {background:transparent;border:0;padding:0;box-shadow:none}
-#tools .workspace #profile-mount>section, #tools .workspace #documents-mount>section {border:0;padding-inline:0;box-shadow:none;background:transparent}
-:is(#academic-profile-mount,#language-profile-mount) .academic-eyebrow {display:none}
+.site .account-dialog a.bx-auth-main-site.primary-link {
+ background: transparent;
+ color: var(--navy);
+ border-color: currentColor;
+}
+
+/* ---------- 11. RTL mirroring, mixed-direction text & reduced-motion polish ---------- */
+.bx-dir-icon {
+ display: inline-block;
+}
+html[dir="rtl"] .bx-dir-icon,
+html[dir="rtl"] .site .v0-system-connector,
+html[dir="rtl"] .site .bx-instrument-seam::after {
+ transform: scaleX(-1);
+}
+@media (max-width: 900px) {
+ html[dir="rtl"] .site .v0-system-connector {
+  transform: rotate(90deg);
+ }
+}
+html[dir="rtl"] .site :is(.v0-caption, .v0-overline, .v0-float-copy span, .v0-section-kicker, .bx-eyebrow) {
+ letter-spacing: 0;
+ text-transform: none;
+}
+.site :is(.v0-story-count, .v0-index, .aw-digest) {
+ unicode-bidi: isolate;
+}
 @media (prefers-reduced-motion: reduce) {
-  #language, #dashboard-language {transition:none!important}
+ #language,
+ #dashboard-language {
+  transition: none !important;
+ }
 }
