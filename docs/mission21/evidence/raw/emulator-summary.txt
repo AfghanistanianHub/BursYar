@@ -1,0 +1,1 @@
+{"mode":"LOCAL_EMULATORS_WITH_FAKE_MODEL","checks":58,"passed":true,"liveFirebaseVerified":false,"liveMetaVerified":false}
