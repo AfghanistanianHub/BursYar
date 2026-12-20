@@ -25,7 +25,17 @@ async function readInput(req,validate=validateEvidenceRequest,maxBody=MAX_BODY){
  for await(const chunk of req){size+=chunk.length;if(size>maxBody)throw Object.assign(Error(),{status:413});chunks.push(chunk);}
  try{return validate(JSON.parse(Buffer.concat(chunks).toString('utf8')));}catch{throw Object.assign(Error(),{status:400});}
 }
-export function createInferenceServer({verify,projectId,quota,infer,origin,maxConcurrent=2,canInfer=()=>true,providers=null,catalog=null,loadFamilyGrant=null,policyContextForRequest=async()=>{throw Error('Provider policy unavailable');},aiConsentPolicy=null,documents=null,verifications=null,sources=createSourceFetcher(),capabilities=null,privacyGuard=createPresidioGuard(),privacyReadiness=null,diagnose=record=>console.error(JSON.stringify(record))}){
+// D-10a: the server is the only evaluation clock. The deterministic engine
+// accepts explicit second-precision UTC only, so the server timestamp is
+// normalised here. An invalid clock becomes null and the engine fails closed.
+function serverEvaluationNow(clock){
+ try{
+  const value=typeof clock==='function'?clock():null;
+  const date=value instanceof Date?value:null;
+  return date&&Number.isFinite(date.getTime())?date.toISOString().replace(/\.\d{3}Z$/,'Z'):null;
+ }catch{return null;}
+}
+export function createInferenceServer({verify,projectId,quota,infer,origin,maxConcurrent=2,canInfer=()=>true,providers=null,catalog=null,loadFamilyGrant=null,policyContextForRequest=async()=>{throw Error('Provider policy unavailable');},aiConsentPolicy=null,documents=null,verifications=null,sources=createSourceFetcher(),capabilities=null,privacyGuard=createPresidioGuard(),privacyReadiness=null,evaluationClock=()=>new Date(),diagnose=record=>console.error(JSON.stringify(record))}){
  if(!verify || !projectId || !quota || (!infer&&!providers) || !origin || !Number.isSafeInteger(maxConcurrent) || maxConcurrent<1)throw Error('Missing gateway configuration');
  // Per-class capacity (BY-11): documents, verification, sources and local
  // evaluation must not compete with each other or with model analysis. A short
@@ -178,7 +188,7 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
       let scholarship=null;
       if(catalog&&typeof body?.scholarshipId==='string'){try{scholarship=catalog.get(body.scholarshipId)??null;}catch{scholarship=null;}}
       if(!scholarship)return send(res,422,{error:'Reviewed scholarship unavailable'});
-      return send(res,200,evaluateReviewedScholarship(scholarship,await documents.profile(storageOwner)));
+      return send(res,200,evaluateReviewedScholarship(scholarship,await documents.profile(storageOwner),{evaluationNow:serverEvaluationNow(evaluationClock)}));
      }
      if(route==='/api/export'&&req.method==='GET'){
       const data=await documents.export(storageOwner,{includePersonalDetails:!family});

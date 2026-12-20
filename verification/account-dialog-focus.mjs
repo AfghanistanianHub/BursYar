@@ -75,7 +75,13 @@ try {
     // 6. Verify programmatic route focus (.is-route-focus) never suppresses genuine
     // keyboard focus rings when the user navigates via Tab/Shift+Tab.
     await page.goto(origin + '/#/find');
-    await expect(page.locator('#bx-workbench-title')).toBeVisible();
+    const workbenchTitle = page.locator('#bx-workbench-title');
+    await expect(workbenchTitle).toBeVisible();
+    // Wait for the route-focus state before sending keyboard input. Pressing
+    // Tab before the route sets focus on the heading makes the next focus
+    // target differ between a busy and an idle machine.
+    await expect(workbenchTitle).toHaveClass(/is-route-focus/);
+    await expect(workbenchTitle).toBeFocused();
     await page.keyboard.press('Tab');
     const stillSuppressed = await page.locator('#bx-workbench-title').evaluate(el => el.classList.contains('is-route-focus'));
     expect(stillSuppressed, `${language}/${width} .is-route-focus cleared on keyboard Tab`).toBe(false);

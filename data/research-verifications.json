@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "description": "Structured official-source verification records for the eleven shipped BursYar research rows reviewed on 2026-12-16. Automated source reads only; nothing here is a human source check or an applicant eligibility decision. Catalog lastCheckedAt dates are not changed by this review.",
-  "recordingPolicy": "Every fact cites an exact excerpt from an official https page read on 2026-12-16. AI interpretations are never recorded as verified facts. Unresolved uncertainty stays visible in checks and uncertainties, and every record requires human review before any eligibility claim.",
+  "description": "Structured official-source verification records for thirteen shipped BursYar research rows. Eleven rows were reviewed on 2026-12-16; the five rows due in the release window (auw-bachelor, uts-twente-2027, adb-jsp, radboud-2027, sfu-communication-phd-2027) were re-read on 2026-12-20. Automated source reads only; nothing here is a human source check or an applicant eligibility decision.",
+  "recordingPolicy": "Every fact cites an exact excerpt from an official https page read on the record verifiedOn date. AI interpretations are never recorded as verified facts. Unresolved uncertainty stays visible in checks and uncertainties, and every record requires human review before any eligibility claim.",
   "records": [
     {
       "id": "chevening-2027",
@@ -756,7 +756,7 @@
     },
     {
       "id": "uts-twente-2027",
-      "verifiedOn": "2026-12-16",
+      "verifiedOn": "2026-12-20",
       "verificationMethod": "automated_source_read",
       "aiInterpretationUsed": false,
       "requiresHumanReview": true,
@@ -871,12 +871,13 @@
       "uncertainties": [
         "Catalog deadline 2027-04-01 is supported; catalog lastCheckedAt was not changed by this review.",
         "The award is partial (EUR 3,000 to EUR 22,000 for one year), not a full scholarship; second-year continuation requires an average grade of 7 and at least 50% of European Credits.",
-        "No Afghanistan-specific exclusion was found, but Dutch entry-visa outcomes for Afghan applicants were not verified."
+        "No Afghanistan-specific exclusion was found, but Dutch entry-visa outcomes for Afghan applicants were not verified.",
+        "Re-read on 2026-12-20: deadline 1 April 2027 16:00 CET, scholarship value and eligibility requirements were unchanged. Second-year continuation conditions and the eligible-country list including Afghanistan were re-confirmed."
       ]
     },
     {
       "id": "adb-jsp",
-      "verifiedOn": "2026-12-16",
+      "verifiedOn": "2026-12-20",
       "verificationMethod": "automated_source_read",
       "aiInterpretationUsed": false,
       "requiresHumanReview": true,
@@ -1034,12 +1035,13 @@
         "No central deadline is printed; apply through a designated institution at least six months before the intended intake, and each institution's intake deadline controls.",
         "Eligibility excludes applicants living or working outside their home country and those already enrolled in a graduate degree; a human reviewer must decide how to present these restrictions for Afghans abroad.",
         "Age limit is 35 or below unless waived with the expressed endorsement of the Government of Japan; two years of full-time professional work experience after a degree is required.",
-        "The automated monitor received an anti-bot challenge from ADB; this evidence record comes from a direct official-page read and catalog lastCheckedAt was not changed."
+        "The automated monitor received an anti-bot challenge from ADB; this evidence record comes from a direct official-page read and catalog lastCheckedAt was not changed.",
+        "Re-read the program overview page on 2026-12-20: full funding, 27 designated institutions, master's requirement, and Afghanistan in the eligible-country list were confirmed. The FAQ and application-procedure subpages were not re-read in this pass."
       ]
     },
     {
       "id": "sfu-communication-phd-2027",
-      "verifiedOn": "2026-12-16",
+      "verifiedOn": "2026-12-20",
       "verificationMethod": "automated_source_read",
       "aiInterpretationUsed": false,
       "requiresHumanReview": true,
@@ -1167,7 +1169,165 @@
         "No application cutoff time is printed; only the date January 15, 2027.",
         "A cached copy showed January 15, 2026 earlier; the fresh official page on 2026-12-16 showed January 15, 2027. A reviewer should confirm the update is stable.",
         "Funding page guarantees a minimum of $30,000 per year from all sources for the first four years for full-time PhD students not simultaneously professionally employed; specific packages are in admission offers and the catalog funding label remains unknown.",
-        "Canadian study-permit rules for Afghan applicants residing outside Afghanistan were not verified."
+        "Canadian study-permit rules for Afghan applicants residing outside Afghanistan were not verified.",
+        "Re-read the how-to-apply page on 2026-12-20: January 15, 2027 and the listed admission requirements and documents were unchanged. The funding page was not re-read in this pass."
+      ]
+    },
+    {
+      "id": "auw-bachelor",
+      "verifiedOn": "2026-12-20",
+      "verificationMethod": "automated_source_read",
+      "aiInterpretationUsed": false,
+      "requiresHumanReview": true,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://asian-university.org/admissions/",
+          "role": "availability",
+          "excerpt": "ADMISSIONS ARE OPEN!",
+          "excerptDigest": "55dbc548295f7ba0445bd95b7d0746073de84742ccced2417ccceadb5b606db6"
+        },
+        {
+          "url": "https://asian-university.org/admissions/",
+          "role": "funding",
+          "excerpt": "The majority of the women currently enrolled are on full scholarship although a small number of students are paying a partial fee.",
+          "excerptDigest": "7bba018c509aeb4af870156406a0bbe16484116c8cb80be8509b9fa866914b97"
+        },
+        {
+          "url": "https://asian-university.org/admissions/",
+          "role": "degree level",
+          "excerpt": "An undergraduate program in the liberal arts and sciences with majors in Bioinformatics and Biotechnology; Computer Science, Economics; Environmental Sciences; Humanities; Politics, Philosophy & Economics; and Public Health.",
+          "excerptDigest": "d7a035db5d07e496145023b6a5d1a163dbc9c8c328b5c06225f419996c28e24e"
+        },
+        {
+          "url": "https://asian-university.org/admissions/",
+          "role": "admissions policy",
+          "excerpt": "AUW always adheres to “need blind” admissions practices.",
+          "excerptDigest": "46b348f7073b1c982a20be904bc60a384103b33835fb58e1f1271e92048ac149"
+        }
+      ],
+      "checks": {
+        "deadline": {
+          "status": "not_recorded",
+          "value": null,
+          "note": "No application deadline is printed on the admissions page; catalog deadline stays null."
+        },
+        "availability": {
+          "status": "supported",
+          "value": "admissions_open_no_date_printed",
+          "note": "The page says ADMISSIONS ARE OPEN! and links to the external application portal. No application dates are printed."
+        },
+        "funding": {
+          "status": "supported",
+          "value": "need_blind_majority_full_scholarship",
+          "note": "Need-blind admissions; the majority of enrolled women are on full scholarship and a small number pay a partial fee."
+        },
+        "degreeLevels": {
+          "status": "supported",
+          "value": [
+            "bachelor"
+          ],
+          "note": "Undergraduate program in the liberal arts and sciences, plus preparatory Pathways for Promise and Access Academy programs."
+        },
+        "nationalityEligibility": {
+          "status": "uncertain",
+          "value": "no_afghanistan_specific_text_found",
+          "note": "The page describes a university for women and prints no Afghanistan-specific restriction or eligibility list; it does not print a citizenship rule."
+        },
+        "documentation": {
+          "status": "not_recorded",
+          "note": "No document checklist is printed on the admissions page; the external application portal was not opened in this pass."
+        }
+      },
+      "uncertainties": [
+        "No application deadline is printed, so the catalog deadline stays null; this re-read cannot show whether a 2027 intake is open.",
+        "The page metadata shows a 2021 publish date; no dated 2027 admissions cycle is printed on the page.",
+        "Applicant nationality rules and documents are not printed on the admissions page and were not verified.",
+        "Scholarship details link to an external foundation page that was not re-read in this pass."
+      ]
+    },
+    {
+      "id": "radboud-2027",
+      "verifiedOn": "2026-12-20",
+      "verificationMethod": "automated_source_read",
+      "aiInterpretationUsed": false,
+      "requiresHumanReview": true,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
+          "role": "deadline",
+          "excerpt": "31 January 2027 23:59 CET",
+          "excerptDigest": "66cc05d34937b0ad7678579646ece93bf3197c5cfa5dabf63dbec808da58d065"
+        },
+        {
+          "url": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
+          "role": "completion deadline",
+          "excerpt": "14 February 2027 23:59 CET",
+          "excerptDigest": "e9124a163159394a8d63e8653999cbd015a6e64107d07665bc41bbd6c4bc3ec1"
+        },
+        {
+          "url": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
+          "role": "funding",
+          "excerpt": "A Radboud Scholarship will reduce your tuition fee to €2,771.- (amount to be confirmed).",
+          "excerptDigest": "bfc46e7353f17c9172a159cffb7f260ac663681e7632d978826db6f7a1539dd4"
+        },
+        {
+          "url": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
+          "role": "degree level",
+          "excerpt": "All English-taught Master’s programmes are eligible for the Radboud Scholarship (with the exception of Erasmus Mundus Master's programmes and joint-degree Master's programmes).",
+          "excerptDigest": "44690f5cfb6e295e8c4582fec3b0927add221cc265eef5bc8c67abea885c4147"
+        },
+        {
+          "url": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
+          "role": "nationality",
+          "excerpt": "It offers talented, highly motivated, non-EEA students with outstanding study results the opportunity to be awarded a scholarship for a complete English-taught Radboud University Master’s programme.",
+          "excerptDigest": "9f8a6549e5323e4c671fcb0f6cae521e79b49d661fe0fb3c92068c760fc9f90a"
+        },
+        {
+          "url": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
+          "role": "availability",
+          "excerpt": "For 2027/2028, a maximum of 32 Radboud Scholarships are available at the following faculties:",
+          "excerptDigest": "13b934e60696d7c4c94f70cdfb8a6f1bf4a07e5133ce6b2e7c8fea2ca88d0530"
+        }
+      ],
+      "checks": {
+        "deadline": {
+          "status": "supported",
+          "value": "2027-01-31",
+          "note": "Submit the application in the online OSIRIS Application system by 31 January 2027 23:59 CET and complete it by 14 February 2027 23:59 CET. Catalog deadline 2027-01-31 is supported."
+        },
+        "availability": {
+          "status": "supported",
+          "value": "open_until_2027_01_31",
+          "note": "Applications are made in OSIRIS for a master's starting 1 September 2027; decisions are announced before mid-April 2027 (date subject to change)."
+        },
+        "funding": {
+          "status": "supported",
+          "value": "partial_tuition_reduced_to_2771_provisional",
+          "note": "Tuition is reduced to EUR 2,771 (amount to be confirmed) for 2027/2028; visa, residence permit, health and liability insurance costs are covered; living costs are not. A maximum of 32 scholarships are available."
+        },
+        "degreeLevels": {
+          "status": "supported",
+          "value": [
+            "master"
+          ],
+          "note": "Full English-taught Radboud University Master's programmes, excluding Erasmus Mundus and joint-degree master's programmes. Requires a bachelor's degree earned outside the Netherlands and no prior Dutch degree."
+        },
+        "nationalityEligibility": {
+          "status": "supported",
+          "value": "non_eu_eea",
+          "note": "Offered to non-EU/non-EEA students who are not eligible for the lower EU/EEA tuition fee and can meet Dutch visa conditions. The page does not name Afghanistan; the rule is the general non-EEA rule."
+        },
+        "documentation": {
+          "status": "supported",
+          "note": "Indicate the scholarship interest during the master's admission application in OSIRIS and upload two reference letters and a curriculum vitae."
+        }
+      },
+      "uncertainties": [
+        "The EUR 2,771 tuition amount is explicitly marked \"amount to be confirmed\"; the catalog funding label stays partial.",
+        "Dutch entry-visa outcomes for Afghan applicants were not verified, and the page names no country-specific rules.",
+        "Scholarship selection is separate from admission; meeting the listed conditions does not guarantee an award."
       ]
     }
   ]

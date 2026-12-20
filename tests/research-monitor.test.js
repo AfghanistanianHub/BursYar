@@ -25,7 +25,7 @@ import {
 
 const cli=fileURLToPath(new URL('../scripts/research-monitor.mjs',import.meta.url));
 const ledger=JSON.parse(readFileSync(new URL('../data/research-verifications.json',import.meta.url),'utf8'));
-const ledgerNow=new Date('2026-12-16T00:00:00.000Z');
+const ledgerNow=new Date('2026-12-20T00:00:00.000Z');
 const row=(patch={})=>({
   id:'demo-2027',
   title:'Demo Scholarship 2027',
@@ -42,13 +42,13 @@ const row=(patch={})=>({
 });
 const page=(text,url='https://www.example.edu/scholarships/demo')=>({text,finalUrl:url});
 
-test('the shipped verification ledger is valid and covers the eleven reviewed rows',()=>{
+test('the shipped verification ledger is valid and covers the thirteen reviewed rows',()=>{
   const result=validateVerificationLedger(ledger,{rows:researchScholarships,now:ledgerNow});
   assert.equal(result.valid,true,result.errors.join('\n'));
-  for(const id of ['chevening-2027','gates-cambridge-2027','nyuad-2027','auaf-online','mespom-2027','kaust-2027','yenching-2027','mmeg-us-canada','uts-twente-2027','adb-jsp','sfu-communication-phd-2027']){
+  for(const id of ['chevening-2027','gates-cambridge-2027','nyuad-2027','auaf-online','mespom-2027','kaust-2027','yenching-2027','mmeg-us-canada','uts-twente-2027','adb-jsp','sfu-communication-phd-2027','auw-bachelor','radboud-2027']){
     assert.ok(ledger.records.some(record=>record.id===id),id);
   }
-  assert.equal(ledger.records.length,11);
+  assert.equal(ledger.records.length,13);
   for(const record of ledger.records){
     assert.equal(record.verificationMethod,'automated_source_read');
     assert.equal(record.aiInterpretationUsed,false);

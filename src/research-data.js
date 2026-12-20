@@ -83,7 +83,7 @@ export const researchData = [
       "bachelor"
     ],
     "sourceUrl": "https://asian-university.org/admissions/",
-    "lastCheckedAt": "2026-12-14",
+    "lastCheckedAt": "2026-12-20",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -164,7 +164,7 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
-    "lastCheckedAt": "2026-12-14",
+    "lastCheckedAt": "2026-12-20",
     "lastCheckedBy": "automated_source_read",
     "deadline": "2027-04-01",
     "reviewStatus": "needs_reverification",
@@ -181,7 +181,7 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
-    "lastCheckedAt": "2026-12-14",
+    "lastCheckedAt": "2026-12-20",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -198,7 +198,7 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
-    "lastCheckedAt": "2026-12-14",
+    "lastCheckedAt": "2026-12-20",
     "lastCheckedBy": "automated_source_read",
     "deadline": "2027-01-31",
     "reviewStatus": "needs_reverification",
@@ -215,7 +215,7 @@ export const researchData = [
       "phd"
     ],
     "sourceUrl": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
-    "lastCheckedAt": "2026-12-11",
+    "lastCheckedAt": "2026-12-20",
     "lastCheckedBy": "automated_source_read",
     "deadline": "2027-01-15",
     "reviewStatus": "needs_reverification",
