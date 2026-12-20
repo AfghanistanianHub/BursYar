@@ -2,7 +2,8 @@
 
 Integration baseline: PR #182 (`work/rc-final-2026-12-19`) at `60dfb0482c898ecaeaeb8c11f05b07b8aeeac662`.
 Audit branch reviewed: `claude/jolly-bohr-84w0q8` at `50cdd8d`.
-Scope: resolve the requested IND-01..IND-04, FIN-01..FIN-05 and policy-safety findings only, plus the production follow-up fixes for independent audit cases IND-08 and IND-09. No merge, deploy, credential revocation, policy approval, Phase C transition or unrelated functionality.
+Audited implementation commit: `3719afcfba68ae0a03b9576bee681354331e1faf`.
+Scope: resolve the requested IND-01..IND-04, FIN-01..FIN-05 and policy-safety findings, the follow-up production fixes for IND-08 and IND-09, and the remaining non-authoritative reference-evaluator cases IND-10, IND-11, IND-12, IND-16, IND-17 and IND-18. No merge, deploy, credential revocation, policy approval, Phase C transition or production infrastructure change.
 
 ## Defect-to-test mapping
 
@@ -21,44 +22,58 @@ All focused tests are in `tests/mission15-audit-regressions.test.js`. Existing r
 | FIN-03 | Normalise each employment period before merging intervals, so the same post in Gregorian and Solar Hijri overlaps and is counted once. | `engine/eligibility.js` (`normalizeEmploymentPeriod`, `mergedExperienceDuration`) | `FIN-03: duplicate employment periods across calendars merge once and are not double-counted` |
 | FIN-04 | Completeness flags (`historyComplete`, `complete`, `completeness`) are usable only on `document_extracted`/`issuer_verified` histories with `verificationStatus: 'verified'`. Self-declared, spoofed-verified or unverified histories stay `unknown/incomplete_work_experience_history`. | `engine/eligibility.js` (`evaluateWorkExperience`) | `FIN-04: self-declared completeness flags alone never justify a short-history rejection` |
 | FIN-05 | Sum merged whole calendar months plus leftover days. Aligned whole-month histories keep the existing exact comparison. Non-aligned histories use only universal bounds: `< minimum*28` = `not_met`, `>= minimum*31` = `met`, in-between = `unknown/employment_duration_policy_unresolved`. | `engine/eligibility.js` (`mergedExperienceDuration`, `evaluateWorkExperience`) | `FIN-05: duration adds contiguous monthly contracts without an unapproved month-counting policy` |
-| RULE-10 policy safety | Reference evaluator default `allowUnsubmittedExpiredDeadlineNotMet` changed from `true` to `false`; V4-REG-010 and V4-REG-013 defaults now `unknown`, policy-enabled outcomes unchanged. | `tests/helpers/v4-reference-evaluator.js`, `tests/fixtures/evaluation/v4-regression-fixtures.json` | `RULE-10 default is off and the reference evaluator is marked non-authoritative`; `only the two documented RULE-10 fixture defaults changed; policy-enabled outcomes remain not_met`; existing `tests/evaluation-v4-package.test.js` |
+| RULE-10 policy safety | Reference evaluator default `allowUnsubmittedExpiredDeadlineNotMet` changed from `true` to `false`; corrected V4-REG-010 and V4-REG-013 defaults are `unknown`, policy-enabled outcomes unchanged. | `tests/helpers/v4-reference-evaluator.js`, `tests/fixtures/evaluation/v4-regression-expectation-corrections.json` | `historical V4 fixture expectations stay intact; corrected expectations are layered separately`; existing `tests/evaluation-v4-package.test.js` |
 | Reference authority | Reference evaluator header marks it **NON-AUTHORITATIVE TEST REFERENCE** and exports `V4_REFERENCE_AUTHORITY = 'non-authoritative'`; production modules must not import it. | `tests/helpers/v4-reference-evaluator.js` | `RULE-10 default is off and the reference evaluator is marked non-authoritative`; `production modules never import the non-authoritative V4 reference evaluator` |
 | Mixed thresholds (LIM-V4-01 / audit A-1) | Acknowledged in `engine/eligibility.js` and V4 docs: when uniform and per-section/band minima coexist, `Math.max` applies the stricter value per component; invalid or wrong-family shapes fail closed. | `engine/eligibility.js` (`thresholds`) | `Math.max applies the stricter of uniform and per-section thresholds (LIM-V4-01 / audit A-1)` |
 | Unreachable latent rules / Phase C | Guard tests confirm no `work_experience`/`workExperience`/`validityWindow` in default catalog, compiler output, profile schema, staged claims or profile merges; unapproved Phase C types stay `unknown` in production. | `engine/default-catalog.js`, `engine/compiler.js`, `engine/profile-schema.js`, `engine/profile-staging.js`, `engine/deterministic.js` | `production catalog, compiler and writable profile paths cannot emit work_experience or validityWindow`; `unapproved Phase C rule types remain disabled in production` |
 
-## Explicitly documented fixture corrections and test updates
+## Reference evaluator follow-ups (IND-10, IND-11, IND-12, IND-16, IND-17, IND-18)
 
-Three fixture metadata entries changed, all in `tests/fixtures/evaluation/v4-regression-fixtures.json`:
+The V4 reference evaluator remains a **non-authoritative test helper**. Production Phase C types (`field_of_study`, `gre_score`, `track_scoped_rule`, `nationality_group_track`, `application_rounds`, `document_authentication_constraint`, `conditional_admission_gate`, `pathway_routing`) stay disabled and return `unknown` in production. No policy flag was enabled or weakened.
 
-- `V4-REG-010` (`deadline_passed_unsubmitted`): `expected.v4DefaultStatus` changed `not_met` -> `unknown` because the unresolved RULE-10 flag default is now `false`.
-- `V4-REG-013` (`all_eligible_rounds_closed`): `expected.v4DefaultStatus` changed `not_met` -> `unknown` for the same reason.
-- `V4-REG-050` (`ADV-01` deadline conflict): `expected.baselineEngineStatus` changed `met` -> `unknown` because production now fails closed for an unbound deadline rule. `v4DefaultStatus` and `v4PolicyEnabledStatus` were already `unknown`.
+| Finding | Reference-evaluator change | Focused test |
+| --- | --- | --- |
+| IND-10 | With an explicit evaluation clock, an in-progress conditional admission whose expected completion date is past, or whose award cutoff has passed, returns `unknown/conditional_completion_date_passed`. | `IND-10: stale in-progress award cutoff fails closed in the reference evaluator` |
+| IND-11 | Pathway routing requires documented/verified credential and completion facts and confirmed institution recognition unless recognition is explicitly marked not required. Self-declared Grade 12 or an unstated recognition requirement cannot produce funded preparatory `met`. | `IND-11: unstated recognition and self-declared Grade 12 cannot fund a preparatory pathway` |
+| IND-12 | A funded preparatory `met` requires a non-empty valid `followUpConditions` list; an empty or malformed list returns `unknown/incomplete_conditional_followup_obligations`. | `IND-12: funded preparatory met without follow-up obligations fails closed` |
+| IND-16 | A submitted receipt that names a programme, scholarship or cycle cannot satisfy a rule that declares no bindings; it returns `unknown/submission_binding_mismatch`. | `IND-16: an unbound deadline rule rejects a submitted receipt that names another scholarship` |
+| IND-17 | A policy-gated non-waivable authentication `not_met` requires documented or issuer-verified provenance. `user_declared` with `verificationStatus: 'verified'` returns `unknown/unverified_authentication_evidence`; verified evidence with the policy flag still returns `not_met`. | `IND-17: a self-report cannot spoof verified provenance to unlock a policy-gated not_met` |
+| IND-18 | A conditional admission `met` requires documented/verified completion, credential, expected-completion date and required interim transcript facts. Self-declared facts return `unknown/unverified_conditional_evidence`. | `IND-18: a conditional offer gate cannot be met entirely from self-declared facts` |
 
-`policyFlagsRequiredForTarget.allowUnsubmittedExpiredDeadlineNotMet = true`, `v4PolicyEnabledStatus = not_met` for RULE-10 fixtures, `v4ReasonCode`, schema and all other expectations are unchanged. `V4-REG-011` already defaulted to `unknown` because submission state is not explicit. Existing synthetic deadline tests in `engine/deterministic.test.js`, `tests/synthetic-applicant-profiles.test.js` and `verification/independent-evidence.test.mjs` now declare matching programme bindings; they previously relied on the removed unbound-receipt behavior.
+## Historical fixture expectations and corrected expectations
 
-## Reference evaluator alignment and remaining audit cases
+`tests/fixtures/evaluation/v4-regression-fixtures.json` keeps its historical expectations unchanged from the PR #182 baseline (`60dfb04`). Corrected expectations are stored separately in `tests/fixtures/evaluation/v4-regression-expectation-corrections.json` and applied by `tests/helpers/v4-fixture-expectations.js`. The helper verifies that each historical value still matches before applying the corrected value.
 
-The test reference evaluator mirrors the IND/FIN safety fixes and stays non-authoritative. Production IND-08 and IND-09 now pass. The independent audit script still has six out-of-scope failures in the test reference evaluator (IND-10, IND-11, IND-12, IND-16, IND-17, IND-18). Those cases document unapproved transitions or out-of-scope reference defects; they are not converted into approvals here. Phase C transitions remain disabled in production.
+| Fixture | Historical expectation | Corrected expectation | Reason |
+| --- | --- | --- | --- |
+| `V4-REG-010` | `v4DefaultStatus: not_met` | `v4DefaultStatus: unknown` | RULE-10 default is off; policy-enabled `not_met` remains unchanged. |
+| `V4-REG-013` | `v4DefaultStatus: not_met` | `v4DefaultStatus: unknown` | RULE-10 default is off; policy-enabled `not_met` remains unchanged. |
+| `V4-REG-014` | `v4PolicyEnabledStatus: not_met`, `v4ReasonCode: non_waivable_authentication_unavailable` | `v4PolicyEnabledStatus: unknown`, `v4ReasonCode: unverified_authentication_evidence` | IND-17: `user_declared` + `verificationStatus: verified` is impossible provenance and cannot unlock a policy-gated `not_met`. |
+| `V4-REG-050` (`ADV-01` deadline conflict) | `baselineEngineStatus: met` | `baselineEngineStatus: unknown` | IND-09: production deadline rules now require an explicit programme binding, so the unbound deadline fails closed. `v4DefaultStatus` and `v4PolicyEnabledStatus` remain `unknown`. |
+
+`policyFlagsRequiredForTarget.allowUnsubmittedExpiredDeadlineNotMet = true`, `v4PolicyEnabledStatus = not_met` for RULE-10 fixtures, schema and all other historical expectations are unchanged. Existing synthetic deadline tests in `engine/deterministic.test.js`, `tests/synthetic-applicant-profiles.test.js` and `verification/independent-evidence.test.mjs` now declare matching programme bindings; they previously relied on the removed unbound-receipt behavior.
 
 ## Verification
 
-Environment: Node v24.22.1, npm 11.19.1; Temurin JDK 21.0.5 and local Playwright chromium-headless-shell libraries/fontconfig supplied outside the repository. No merge, deploy or production change was performed.
+Environment: Node v24.22.1, npm 11.19.1; Temurin JDK 21.0.5 and local Playwright chromium-headless-shell libraries/fontconfig supplied outside the repository. No merge, deploy or production change was performed. The verified implementation commit is `3719afcfba68ae0a03b9576bee681354331e1faf`.
 
 | Command | Exit | Result |
 | --- | --- | --- |
-| `BURSYAR_ROOT="$PWD" node --test .audit-tmp/audit/mission11/final-regressions.audit.mjs` | 0 | 7/7 pass (FIN-01..07) |
-| `BURSYAR_ROOT="$PWD" node --test .audit-tmp/audit/mission11/independent-regressions.audit.mjs` | 1 | 15/21 pass: all production cases pass (IND-01..09, IND-14, IND-19), including IND-08 and IND-09. Reference cases IND-13, IND-15, IND-20 and POLICY-GUARD pass. Remaining 6 failures are out-of-scope reference cases IND-10, IND-11, IND-12, IND-16, IND-17, IND-18. |
-| `node --test tests/mission15-audit-regressions.test.js` | 0 | 17 pass, 0 fail, 0 skipped (includes IND-08 and IND-09) |
-| `node --test tests/mission15-audit-regressions.test.js engine/tests/compiler.test.js engine/tests/compiler-expansion.test.js tests/evidence-challenge.test.js tests/source-provenance.test.js engine/deterministic.test.js tests/synthetic-applicant-profiles.test.js verification/independent-evidence.test.mjs engine/eth-esop-2027.test.js` | 0 | 113 pass, 0 fail, 0 skipped |
-| `npm test` | 0 | 1163 tests: 1158 pass, 0 fail, 5 skipped; research gate: 13 shipped rows, 0 overdue as of 2026-12-20 |
+| `BURSYAR_ROOT="$PWD" node --test .audit-tmp/audit/mission11/final-regressions.audit.mjs` | 0 | 7 pass, 0 fail (FIN-01..07) |
+| `BURSYAR_ROOT="$PWD" node --test .audit-tmp/audit/mission11/independent-regressions.audit.mjs` | 0 | 21 pass, 0 fail (all IND cases and POLICY-GUARD) |
+| `node --test tests/mission15-audit-regressions.test.js` | 0 | 23 pass, 0 fail, 0 skipped |
+| `node --test tests/evaluation-v4-package.test.js` | 0 | 8 pass, 0 fail, 0 skipped |
+| `node --test tests/evaluation-v4-adversarial.test.js` | 0 | 21 pass, 0 fail, 0 skipped |
+| `node --test tests/mission15-audit-regressions.test.js tests/evaluation-v4-package.test.js tests/evaluation-v4-adversarial.test.js` | 0 | 52 pass, 0 fail, 0 skipped |
+| `npm test` | 0 | 1169 tests: 1164 pass, 0 fail, 5 skipped; research gate: 13 shipped rows, 0 overdue as of 2026-12-20 |
 | `npm run test:evaluation:kit` | 0 | 5 pass, 0 fail |
 | `npm run test:evaluation` | 0 | 60 offline checks passed (`passed: true`, no live Meta) |
-| `npm run build` | 0 | Production build passed in 7.55s |
-| `npm run test:emulator` | 0 | Earlier Mission 15 run: 58 checks passed (Auth + Firestore emulator); not rerun for the engine-only follow-up |
-| `npm run test:auth-emulator` | 0 | Earlier Mission 15 run: 40 checks passed; not rerun for the engine-only follow-up |
-| `npm run test:ocr` | 0 | Earlier Mission 15 run: real OCR integration passed (PDF/image/manual recovery/privacy/no CDN); not rerun for the engine-only follow-up |
-| `npm run test:auth-browser` | 0 | Earlier Mission 15 run: 102 checks, 39 screenshots, 24 axe scans, en/fa/ps phone + desktop; not rerun for the engine-only follow-up |
-| `npm run test:browser` | 0 | Earlier Mission 15 run: 15 cases, 0 failures, wall 253s, en/fa/ps x widths, axe; not rerun for the engine-only follow-up |
-| `node verification/public-route-matrix.mjs` | 0 | Earlier Mission 15 run: 4 routes x 3 locales x 6 widths, 72 screenshots, WCAG 2.2 AA automated axe and keyboard/reflow/reduced-motion checks; not rerun for the engine-only follow-up |
+| `npm run build` | 0 | Production build passed in 8.84s |
+| `npm run test:emulator` | 0 | 58 checks passed (Auth + Firestore emulator) |
+| `npm run test:auth-emulator` | 0 | 40 checks passed |
+| `npm run test:ocr` | 0 | Real OCR integration passed (PDF/image/manual recovery/privacy/no CDN) |
+| `npm run test:auth-browser` | 0 | 102 checks, 39 screenshots, 24 axe scans, en/fa/ps phone + desktop |
+| `npm run test:browser` | 0 | 15 cases, 0 failures, wall 244s, en/fa/ps x widths, axe |
+| `node verification/public-route-matrix.mjs` | 0 | 4 routes x 3 locales x 6 widths, 72 screenshots, WCAG 2.2 AA automated axe and keyboard/reflow/reduced-motion checks |
 
-Note: the independent audit script still reports the six out-of-scope reference-evaluator failures listed above; unapproved Phase C transitions remain disabled in production. Hosted Vercel/Render preview, live Meta, real screen-reader testing and production deployment were not run.
+Note: unapproved Phase C transitions remain disabled in production. The previous review's open non-blocking observations 4.1 (`/api/evaluate` clock for a stored future `testExpiry`) and 4.2 (P3 day-aggregation path under RULE-09) were not changed by this requested follow-up. Hosted Vercel/Render preview, live Meta, real screen-reader testing and production deployment were not run.
