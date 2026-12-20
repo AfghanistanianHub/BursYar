@@ -1,0 +1,57 @@
+## archive
+d5428e9c4e5ad26ebdb64610c4770230a0d7d8489e44258c343ee05cb3ceaf0a  BursYar-Mission19-Final-Visual-Refinement.zip
+expected d5428e9c4e5ad26ebdb64610c4770230a0d7d8489e44258c343ee05cb3ceaf0a
+189 entries 18132966 bytes uncompressed; testzip: None
+SHA256SUMS.txt lines: 188; failures: 0
+
+## bundle
+mission19-final-visual-refinement.bundle is okay
+The bundle contains this ref:
+af4df23f35872c214fad03309ae91b9d1f840821 refs/heads/work/mission19-final-visual-refinement
+The bundle requires this ref:
+fbf4ab6582ecb22d24f03a9de7ff1a484cad8a1d 
+The bundle uses this hash algorithm: sha1
+
+## commit
+af4df23f35872c214fad03309ae91b9d1f840821 parent=fbf4ab6582ecb22d24f03a9de7ff1a484cad8a1d tree=c1c4c2eb8fa2d32e82bb55f2f75f61f0b2bc450e author=Afghanistanian Hub date=2026-12-20T11:18:25+00:00
+Mission 19: Final visual quality, responsive UX and trilingual typography refinement (VIS-01..VIS-10)
+fbf4ab6 is ancestor of af4df23 (commits ahead: 1)
+
+## patch/tree equivalence
+af4df23 tree: c1c4c2eb8fa2d32e82bb55f2f75f61f0b2bc450e
+fbf4ab6 + mission19-final-visual-refinement.patch (git apply --index) tree: c1c4c2eb8fa2d32e82bb55f2f75f61f0b2bc450e
+fbf4ab6 + 0001-mission19-final-visual-refinement.patch tree: c1c4c2eb8fa2d32e82bb55f2f75f61f0b2bc450e
+mission19-final-visual-refinement.patch is byte-identical to git diff fbf4ab6 af4df23
+files/docs/mission19/ACCESSIBILITY-REPORT.md == af4df23:docs/mission19/ACCESSIBILITY-REPORT.md
+files/docs/mission19/DESIGN-REFINEMENT.md == af4df23:docs/mission19/DESIGN-REFINEMENT.md
+files/docs/mission19/HANDOFF-FREEBUFF.md == af4df23:docs/mission19/HANDOFF-FREEBUFF.md
+files/docs/mission19/LANGUAGE-REVIEW-PENDING.md == af4df23:docs/mission19/LANGUAGE-REVIEW-PENDING.md
+files/docs/mission19/RESPONSIVE-VERIFICATION.md == af4df23:docs/mission19/RESPONSIVE-VERIFICATION.md
+files/docs/mission19/VISUAL-AUDIT.md == af4df23:docs/mission19/VISUAL-AUDIT.md
+files/src/ai-consent.js == af4df23:src/ai-consent.js
+files/src/approved-story-copy.js == af4df23:src/approved-story-copy.js
+files/src/documents.js == af4df23:src/documents.js
+files/src/home-shell.js == af4df23:src/home-shell.js
+files/src/workspace-refinements.css == af4df23:src/workspace-refinements.css
+files/tests/mission19-visual.test.js == af4df23:tests/mission19-visual.test.js
+reports/ACCESSIBILITY-REPORT.md == files/docs/mission19/ACCESSIBILITY-REPORT.md
+reports/DESIGN-REFINEMENT.md == files/docs/mission19/DESIGN-REFINEMENT.md
+reports/HANDOFF-FREEBUFF.md == files/docs/mission19/HANDOFF-FREEBUFF.md
+reports/LANGUAGE-REVIEW-PENDING.md == files/docs/mission19/LANGUAGE-REVIEW-PENDING.md
+reports/RESPONSIVE-VERIFICATION.md == files/docs/mission19/RESPONSIVE-VERIFICATION.md
+reports/VISUAL-AUDIT.md == files/docs/mission19/VISUAL-AUDIT.md
+
+## changed paths
+ docs/mission19/ACCESSIBILITY-REPORT.md    |  58 +++++
+ docs/mission19/DESIGN-REFINEMENT.md       |  34 +++
+ docs/mission19/HANDOFF-FREEBUFF.md        |  86 +++++++
+ docs/mission19/LANGUAGE-REVIEW-PENDING.md |  36 +++
+ docs/mission19/RESPONSIVE-VERIFICATION.md |  80 ++++++
+ docs/mission19/VISUAL-AUDIT.md            |  43 ++++
+ src/ai-consent.js                         |  14 +-
+ src/approved-story-copy.js                |   8 +-
+ src/documents.js                          |  20 +-
+ src/home-shell.js                         |  14 +-
+ src/workspace-refinements.css             | 410 +++++++++++++++++++++++++++++-
+ tests/mission19-visual.test.js            | 102 ++++++++
+ 12 files changed, 872 insertions(+), 33 deletions(-)

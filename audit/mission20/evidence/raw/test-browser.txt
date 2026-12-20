@@ -1,0 +1,2870 @@
+npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> bursyar-web@1.0.0 test:browser
+> node verification/browser-parallel.mjs
+
+Port 5173 is in use, trying another one...
+case fa 320px
+case en 320px
+5:13:28 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:28 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:28 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:28 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:33 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:33 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:33 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:33 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:33 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:33 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:33 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:33 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:38 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:38 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:38 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:38 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:39 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:39 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:39 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:39 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:41 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:41 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:41 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:41 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:41 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:41 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:41 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:41 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:42 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:42 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:42 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:42 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:42 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:42 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:42 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:42 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:43 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:43 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:43 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:43 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:43 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:43 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:43 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:43 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+case en 390px
+case fa 390px
+5:13:50 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:50 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:50 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:50 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:51 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:51 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:52 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:52 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:52 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:52 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:52 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:52 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:57 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:57 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:57 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:57 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:57 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:57 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:57 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:57 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:58 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:58 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:58 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:58 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:58 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:58 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:58 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:13:58 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:03 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:06 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:08 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:08 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:09 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:09 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:09 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:09 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:09 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:09 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:13 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:13 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:13 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:13 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:13 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:13 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:13 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:13 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:16 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:16 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:16 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:16 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:16 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:16 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:16 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:16 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:17 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:17 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:17 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:17 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:17 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:17 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:17 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:17 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:18 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:18 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:18 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:18 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:18 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:18 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:18 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:18 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+case en 768px
+case fa 768px
+5:14:26 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:26 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:26 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:26 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:31 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:31 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:31 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:31 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:31 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:31 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:31 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:31 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:34 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:34 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:35 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:35 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:35 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:35 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:35 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:35 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:37 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:37 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:37 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:37 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:37 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:37 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:38 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:38 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:38 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:38 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:38 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:38 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:38 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:38 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:38 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:38 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:38 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:38 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:39 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:39 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:39 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:39 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:39 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:39 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:41 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:42 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:42 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:42 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:42 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:42 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:42 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:42 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:42 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:42 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:42 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:42 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:42 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:42 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:42 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:42 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:42 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+case en 1280px
+5:14:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+case fa 1280px
+5:14:46 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:46 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:52 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:52 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:52 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:52 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:53 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:53 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:53 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:53 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:56 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:56 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:56 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:56 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:57 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:57 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:57 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:57 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:58 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:58 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:58 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:58 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:59 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:59 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:59 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:14:59 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:00 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:00 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:00 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:00 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:00 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:00 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:00 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:00 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:04 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+case en 1440px
+5:15:07 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:07 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+case fa 1440px
+5:15:09 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:09 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:12 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:12 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:12 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:12 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:14 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:14 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:14 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:14 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:16 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:16 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:16 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:16 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:18 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:18 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:18 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:18 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:18 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:18 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:18 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:18 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:19 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:19 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:19 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:19 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:21 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:21 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:22 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:22 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:22 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:22 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:22 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:22 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:23 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:25 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+{"mode":"BROWSER_WITH_MOCK_AUTH_AND_API","cases":5,"passed":true,"liveMetaVerified":false,"liveGoogleSignInVerified":false,"slowest":[{"language":"en","width":390,"ms":36131},{"language":"en","width":320,"ms":22374},{"language":"en","width":1280,"ms":21651}]}
+Port 5173 is in use, trying another one...
+case ps 320px
+{"mode":"BROWSER_WITH_MOCK_AUTH_AND_API","cases":5,"passed":true,"liveMetaVerified":false,"liveGoogleSignInVerified":false,"slowest":[{"language":"fa","width":390,"ms":36369},{"language":"fa","width":1280,"ms":22510},{"language":"fa","width":320,"ms":22468}]}
+5:15:29 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:29 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:34 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:34 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:34 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:34 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:39 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:39 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:39 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:39 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:41 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:41 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:42 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:42 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:42 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:42 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:43 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:43 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:43 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:43 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:43 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:43 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:45 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:45 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:46 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:46 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:46 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:46 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:46 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:46 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:46 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:46 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:46 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:46 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:46 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:46 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:46 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:46 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:46 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:46 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:46 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:46 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:46 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:46 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+case ps 390px
+5:15:50 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:50 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:51 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:51 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:51 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:51 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:57 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:57 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:57 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:57 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:57 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:57 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:58 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:15:58 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:01 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:01 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:02 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:05 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:05 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:05 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:05 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:05 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:05 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:05 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:05 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:05 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:05 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:05 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:05 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:05 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:05 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:05 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:05 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:05 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:05 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:08 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:08 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:08 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:08 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:12 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:12 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:13 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:13 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:15 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:15 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:15 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:15 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:16 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:16 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:16 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:16 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:17 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:17 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:17 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:17 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+case ps 768px
+5:16:25 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:25 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:29 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:29 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:30 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:30 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:33 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:33 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:33 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:33 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:36 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:36 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:36 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:36 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:36 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:36 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:37 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:37 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:37 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:37 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:37 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:37 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:39 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+case ps 1280px
+5:16:44 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:44 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:50 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:50 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:50 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:50 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:54 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:54 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:54 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:54 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:57 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:57 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:57 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:57 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:57 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:57 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:57 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:57 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:58 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:58 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:58 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:16:58 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:00 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+case ps 1440px
+5:17:05 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:05 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:10 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:10 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:10 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:10 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:14 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:14 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:14 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:14 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:16 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:16 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:16 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:16 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:17 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:17 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:17 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:17 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:17 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:17 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:18 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:18 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/qualification
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:17:20 PM [vite] http proxy error: /api/language?policy=ubc-undergraduate
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+{"mode":"BROWSER_WITH_MOCK_AUTH_AND_API","cases":5,"passed":true,"liveMetaVerified":false,"liveGoogleSignInVerified":false,"slowest":[{"language":"ps","width":390,"ms":34889},{"language":"ps","width":320,"ms":21362},{"language":"ps","width":1280,"ms":21126}]}
+{"event":"browser_parallel","passed":true,"cases":15,"wallSeconds":238,"slowest":[{"language":"fa","width":390,"ms":36369},{"language":"en","width":390,"ms":36131},{"language":"ps","width":390,"ms":34889}]}

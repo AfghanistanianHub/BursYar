@@ -1,0 +1,4 @@
+5:21:29 PM [vite] http proxy error: /api/ai-consent
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+{"event":"signed_out_browser","passed":true,"modes":["signedOut","notConfigured","offline"],"languages":["en","fa","ps"],"disabledTextButtons":3}

@@ -1,0 +1,7 @@
+PASS en desktop
+PASS en mobile
+PASS fa desktop
+PASS fa mobile
+PASS ps desktop
+PASS ps mobile
+Plan task browser checks passed

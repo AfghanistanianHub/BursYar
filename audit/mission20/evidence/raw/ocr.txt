@@ -1,0 +1,72 @@
+npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> bursyar-web@1.0.0 test:ocr
+> node verification/document-ocr-integration.mjs
+
+PASS 01-text-pdf "SYNTHETIC OCR TEST ONLY\nDegree: bachelor\nGPA: 3.4/4"
+PASS 01-saved writes=1
+PASS 07-txt writes=2
+PASS ocr.png "SYNTHETIC OCR TEST ONLY\nDegree: doctorate\n"
+PASS ocr.jpg "SYNTHETIC OCR TEST ONLY\nDegree: doctorate\n"
+PASS 05-fa-ocr "مدرک تحصیلی: لیسانس\nمعدل: 17.5/20\n"
+PASS 05-fa-rtl dir=auto follows Persian text
+PASS 06-stale-ocr old OCR never opens Preview or writes after replacing the file
+PASS 06-ps-ocr "تحصیلی کچه: لېسانس\n"
+PASS 06-ps-rtl dir=auto follows Pashto text
+PASS 06-ps-empty-fallback empty OCR allows explicit manual entry
+PASS 06-ps-manual manual Pashto entry is not automatically saved
+PASS 02-scanned-pdf "SCANNED SYNTHETIC ONLY\nDegree: master"
+PASS 08-corrupt "Invalid or unsupported PDF file."
+PASS 09-encrypted "Invalid or unsupported PDF file."
+PASS 10-oversize "TXT is limited to 12 KB; PDFs and images to 5 MB."
+PASS 11-six-pages "PDFs must have 1 to 5 pages."
+PASS 12-bad-sig "Invalid image file."
+PASS 13-bad-ext "Use a UTF-8 TXT, PDF, PNG, or JPEG document."
+PASS neg-writes writes=2
+PASS 19-replaced latest file processed
+PASS 19-cancel writes=2
+PASS 15-no-consent writes=2
+PASS 16-uncertain "The server response was lost. Your change may alre"
+PASS 17-idempotent-retry records=3
+PASS 18-conflict-409 same-key dedupe + 409
+PASS 20-library-lists 3 records
+PASS 20-reload record persists
+PASS privacy-no-exfil no off-origin writes
+PASS 01-text-pdf "SYNTHETIC OCR TEST ONLY\nDegree: bachelor\nGPA: 3.4/4"
+PASS 01-saved writes=1
+PASS 07-txt writes=2
+PASS ocr.png "SYNTHETIC OCR TEST ONLY\nDegree: doctorate\n"
+PASS ocr.jpg "SYNTHETIC OCR TEST ONLY\nDegree: doctorate\n"
+PASS 05-fa-ocr "مدرک تحصیلی: لیسانس\nمعدل: 17.5/20\n"
+PASS 05-fa-rtl dir=auto follows Persian text
+PASS 06-stale-ocr old OCR never opens Preview or writes after replacing the file
+PASS 06-ps-ocr "تحصیلی کچه: لېسانس\n"
+PASS 06-ps-rtl dir=auto follows Pashto text
+PASS 06-ps-empty-fallback empty OCR allows explicit manual entry
+PASS 06-ps-manual manual Pashto entry is not automatically saved
+PASS 02-scanned-pdf "SCANNED SYNTHETIC ONLY\nDegree: master"
+PASS 08-corrupt "Invalid or unsupported PDF file."
+PASS 09-encrypted "Invalid or unsupported PDF file."
+PASS 10-oversize "TXT is limited to 12 KB; PDFs and images to 5 MB."
+PASS 11-six-pages "PDFs must have 1 to 5 pages."
+PASS 12-bad-sig "Invalid image file."
+PASS 13-bad-ext "Use a UTF-8 TXT, PDF, PNG, or JPEG document."
+PASS neg-writes writes=2
+PASS 19-replaced latest file processed
+PASS 19-cancel writes=2
+PASS 15-no-consent writes=2
+PASS 16-uncertain "The server response was lost. Your change may alre"
+PASS 17-idempotent-retry records=3
+PASS 18-conflict-409 same-key dedupe + 409
+PASS 20-library-lists 3 records
+PASS 20-reload record persists
+PASS privacy-no-exfil no off-origin writes
+PASS 14-ocr-without-cdn "OFFLINE\n"
+PASS 14-no-third-party zero off-origin requests
+PASS 14-worker-first-party 4 first-party OCR asset requests
+PASS 14-core-first-party /ocr/tesseract-core-simd-lstm.wasm.js
+PASS 14-model-first-party /ocr/lang/eng.traineddata.gz
+PASS 14-offline-txt TXT saves without CDN
+PASS 14-model-first-party /ocr/lang/eng.traineddata.gz
+PASS 14-offline-txt TXT saves without CDN
+OCR REAL-INTEGRATION PASSED

@@ -1,0 +1,143 @@
+npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> bursyar-web@1.0.0 release:check
+> node scripts/release-check.mjs
+
+
+## 1/6 working tree
+PASS the tree is clean, so the commit under test is the commit recorded in git
+
+## 2/6 RELEASE.md rows
+PASS the frontend row is a full SHA — 2162be3e21962db23bdb022586bdf0e491ffaa96
+PASS the backend row is a full SHA — 7dbd75f6889ea09e96c129831bec40c463b6e64e
+PASS the frontend commit exists in this clone
+PASS the backend commit exists in this clone
+PASS the recorded frontend commit is on main — origin/main
+fatal: HEAD does not point to a branch
+INFO no upstream configured for this branch; ahead/behind not reported
+
+## 3/6 hostname agreement (offline)
+PASS vercel.json rewrites /api/:path* to an absolute URL (https://bursyar-api.onrender.com/api/:path*)
+PASS vercel.json rewrites /health to an absolute URL (https://bursyar-api.onrender.com/health)
+PASS the /health rewrite keeps the path (/health)
+PASS the /api rewrite keeps the /api prefix (/api/plans)
+PASS both rewrites target one backend host (bursyar-api.onrender.com / bursyar-api.onrender.com)
+PASS a new preview hostname reaches one backend host (bursyar-release-review.onrender.com / bursyar-release-review.onrender.com)
+PASS a new preview hostname does not reach the production backend (bursyar-release-review.onrender.com / bursyar-api.onrender.com)
+PASS no preview hostname rewrite targets the production backend
+PASS render.yaml sets BURSYAR_ORIGIN to an absolute URL (https://bursyar.vercel.app)
+PASS render.yaml healthCheckPath is /health
+PASS RELEASE.md documents a release-smoke URL (https://bursyar.vercel.app)
+PASS release-smoke.mjs declares DEFAULT_BASE (https://bursyar.vercel.app)
+PASS RELEASE.md's smoke target and DEFAULT_BASE name one frontend host (bursyar.vercel.app / bursyar.vercel.app)
+PASS render.yaml's CORS origin is the frontend host (bursyar.vercel.app / bursyar.vercel.app)
+PASS the CSP connect-src allows the backend host (bursyar-api.onrender.com)
+
+## 4/6 research freshness
+Research freshness gate: every shipped check date must still be inside the recheck window its provenance earns (RELEASE.md step 2).
+Research check as of 2026-12-20: 13 shipped rows, 0 overdue
+
+OK   chevening-2027                 2026-12-16  automated_source_read 14d
+OK   gates-cambridge-2027           2026-12-16  automated_source_read 14d
+OK   nyuad-2027                     2026-12-16  automated_source_read 14d
+OK   auaf-online                    2026-12-16  automated_source_read 14d
+OK   auw-bachelor                   2026-12-20  automated_source_read 14d
+OK   mespom-2027                    2026-12-16  automated_source_read 14d
+OK   kaust-2027                     2026-12-16  automated_source_read 14d
+OK   yenching-2027                  2026-12-16  automated_source_read 14d
+OK   mmeg-us-canada                 2026-12-16  automated_source_read 14d
+OK   uts-twente-2027                2026-12-20  automated_source_read 14d
+OK   adb-jsp                        2026-12-20  automated_source_read 14d
+OK   radboud-2027                   2026-12-20  automated_source_read 14d
+OK   sfu-communication-phd-2027     2026-12-20  automated_source_read 14d
+
+Every shipped row is inside the window its provenance earns; nothing to re-read as of 2026-12-20.
+PASS every shipped research row is inside its recheck window
+
+## 5/6 build stamped with HEAD
+PASS the stamp is HEAD (af4df23f35872c214fad03309ae91b9d1f840821 / af4df23f35872c214fad03309ae91b9d1f840821)
+
+## 6/6 release rehearsal
+npm warn Unknown env config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> bursyar-web@1.0.0 rehearsal:smoke
+> node verification/rehearsal-smoke.mjs
+
+Rehearsal host serving 
+     frontend stamp af4df23f35872c214fad03309ae91b9d1f840821, branch HEAD af4df23f35872c214fad03309ae91b9d1f840821
+       PASS GET / → 200
+       PASS no Vercel SSO redirect (location: none)
+       PASS / serves HTML (text/html; charset=utf-8)
+       PASS the app shell is present in the HTML
+       PASS /assets/index-lhqBd4-G.js → 200
+       PASS frontend reports its build commit (af4df23f35872c214fad03309ae91b9d1f840821)
+       PASS GET /health → 200
+       PASS backend reports a build commit (af4df23f35872c214fad03309ae91b9d1f840821)
+       INFO backend commit af4df23f35872c214fad03309ae91b9d1f840821
+       PASS frontend af4df23f35872c214fad03309ae91b9d1f840821 and backend af4df23f35872c214fad03309ae91b9d1f840821 report the same commit
+       INFO RELEASE.md parity is enforced against https://bursyar.vercel.app; this run checks internal agreement only.
+ok   matching frontend and backend pass the smoke
+ok   the matching run reports passed:true
+ok   off-production, the only unmeasurable line is RELEASE.md parity
+       PASS GET / → 200
+       PASS no Vercel SSO redirect (location: none)
+       PASS / serves HTML (text/html; charset=utf-8)
+       PASS the app shell is present in the HTML
+       PASS /assets/index-lhqBd4-G.js → 200
+       PASS frontend reports its build commit (af4df23f35872c214fad03309ae91b9d1f840821)
+       PASS GET /health → 200
+       PASS backend reports a build commit (deadbeefdeadbeefdeadbeefdeadbeefdeadbeef)
+       INFO backend commit deadbeefdeadbeefdeadbeefdeadbeefdeadbeef
+       FAIL frontend af4df23f35872c214fad03309ae91b9d1f840821 and backend deadbeefdeadbeefdeadbeefdeadbeefdeadbeef report the same commit
+       INFO RELEASE.md parity is enforced against https://bursyar.vercel.app; this run checks internal agreement only.
+ok   a divergent backend fails the smoke
+ok   the failure is exactly the commit-parity mismatch
+       PASS GET / → 200
+       PASS no Vercel SSO redirect (location: none)
+       PASS / serves HTML (text/html; charset=utf-8)
+       PASS the app shell is present in the HTML
+       PASS /assets/index-lhqBd4-G.js → 200
+       PASS frontend reports its build commit (af4df23f35872c214fad03309ae91b9d1f840821)
+       PASS GET /health → 200
+       PASS backend reports a build commit (af4df23f35872c214fad03309ae91b9d1f840821)
+       INFO backend commit af4df23f35872c214fad03309ae91b9d1f840821
+       PASS frontend af4df23f35872c214fad03309ae91b9d1f840821 and backend af4df23f35872c214fad03309ae91b9d1f840821 report the same commit
+       PASS RELEASE.md records both commits (frontend 2162be3e21962db23bdb022586bdf0e491ffaa96, backend 7dbd75f6889ea09e96c129831bec40c463b6e64e)
+       FAIL frontend af4df23f35872c214fad03309ae91b9d1f840821 matches RELEASE.md (2162be3e21962db23bdb022586bdf0e491ffaa96)
+       FAIL backend af4df23f35872c214fad03309ae91b9d1f840821 matches RELEASE.md (7dbd75f6889ea09e96c129831bec40c463b6e64e)
+ok   stale RELEASE.md rows fail a run that is otherwise consistent
+ok   the two failures are exactly the frontend and backend RELEASE.md rows
+ok   the manifest itself is still readable, so the failure is a mismatch and not a missing row
+       PASS GET / → 200
+       PASS no Vercel SSO redirect (location: none)
+       PASS / serves HTML (text/html; charset=utf-8)
+       PASS the app shell is present in the HTML
+       PASS /assets/index-lhqBd4-G.js → 200
+       PASS frontend reports its build commit (af4df23f35872c214fad03309ae91b9d1f840821)
+       PASS GET /health → 200
+       PASS backend reports a build commit (af4df23f35872c214fad03309ae91b9d1f840821)
+       INFO backend commit af4df23f35872c214fad03309ae91b9d1f840821
+       PASS frontend af4df23f35872c214fad03309ae91b9d1f840821 and backend af4df23f35872c214fad03309ae91b9d1f840821 report the same commit
+       PASS RELEASE.md records both commits (frontend af4df23f35872c214fad03309ae91b9d1f840821, backend af4df23f35872c214fad03309ae91b9d1f840821)
+       PASS frontend af4df23f35872c214fad03309ae91b9d1f840821 matches RELEASE.md (af4df23f35872c214fad03309ae91b9d1f840821)
+       PASS backend af4df23f35872c214fad03309ae91b9d1f840821 matches RELEASE.md (af4df23f35872c214fad03309ae91b9d1f840821)
+ok   updated RELEASE.md rows pass with nothing unmeasurable
+ok   the green run reports unmeasurable:[]
+{
+  "event": "rehearsal_smoke",
+  "passed": true,
+  "base": "http://127.0.0.1:39351",
+  "stamp": "af4df23f35872c214fad03309ae91b9d1f840821",
+  "failures": []
+}
+PASS the rehearsal passes all four scenarios
+
+Rows to paste into RELEASE.md after the promotion confirms these values:
+
+| Production frontend branch and commit | `main` — `af4df23f35872c214fad03309ae91b9d1f840821` |
+| Backend production SHA | `<the commit /health reports>` — read from `/health` `capabilities.build.commit` on 2026-12-20 |
+
+INFO no --backend given: run node scripts/release-smoke.mjs https://bursyar.vercel.app and pass the SHAs it reports.
+INFO parity is only proven by the smoke against the real hostname; these rows are bookkeeping, not evidence.
+{"event":"release_check","passed":true,"head":"af4df23f35872c214fad03309ae91b9d1f840821","rows":{"frontend":"af4df23f35872c214fad03309ae91b9d1f840821","backend":null,"branch":"main"}}

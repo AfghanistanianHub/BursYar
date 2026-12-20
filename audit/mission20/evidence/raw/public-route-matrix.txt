@@ -1,0 +1,1 @@
+{"event":"public_route_visual_matrix","routes":4,"locales":3,"widths":6,"screenshots":72,"wcag":"2.2 AA automated axe; keyboard, labels, targets, reflow, reduced motion and dialog focus checked; no assistive technology test"}

@@ -1,0 +1,238 @@
+npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> bursyar-web@1.0.0 test:workspace
+> firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth,firestore "node verification/workspace-visual.mjs"
+
+⚠  Unable to fetch the CLI MOTD and remote config. This is not a fatal error, but may indicate an issue with your network connection.
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-bursyar", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  hub: Error when trying to check port 4400 on ::1: Error: listen EAFNOSUPPORT: address family not supported ::1:4400
+⚠  hub: Port 4400 is available on 127.0.0.1 but not ::1. This may cause issues with some clients.
+⚠  hub: If you encounter connectivity issues, consider switching to a different port or explicitly specifying "host": "<ip address>" instead of hostname in firebase.json
+⚠  logging: Error when trying to check port 4500 on ::1: Error: listen EAFNOSUPPORT: address family not supported ::1:4500
+⚠  logging: Port 4500 is available on 127.0.0.1 but not ::1. This may cause issues with some clients.
+⚠  logging: If you encounter connectivity issues, consider switching to a different port or explicitly specifying "host": "<ip address>" instead of hostname in firebase.json
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node verification/workspace-visual.mjs
+reader entry: {"scrollY":1189,"top":55,"active":"document-reader-heading","legendFont":"Inter, \"Inter Fallback\", system-ui, -apple-system, \"Segoe UI"}
+{
+ "failedResponses": [
+  "503 /api/verifications/providers",
+  "503 /api/verifications",
+  "503 /api/verifications/providers",
+  "503 /api/verifications",
+  "503 /api/verifications/providers",
+  "503 /api/verifications"
+ ],
+ "errors": [
+  "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+  "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+  "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+  "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+  "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+  "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+ ],
+ "scenes": [
+  [
+   "01-home-1280-en",
+   "My dashboard",
+   "46.08px",
+   "ltr"
+  ],
+  [
+   "02-documents-1280-en",
+   "Documents & profile",
+   "46.08px",
+   "ltr"
+  ],
+  [
+   "02b-documents-390-en",
+   "Documents & profile",
+   "27.3px",
+   "ltr"
+  ],
+  [
+   "03-reader-1280-en",
+   "Documents & profile",
+   "46.08px",
+   "ltr"
+  ],
+  [
+   "03d-reader-1280-reduced",
+   "Documents & profile",
+   "46.08px",
+   "ltr"
+  ],
+  [
+   "03c-reader-390-en",
+   "Documents & profile",
+   "27.3px",
+   "ltr"
+  ],
+  [
+   "03b-reader-mapping-1280-en",
+   "Documents & profile",
+   "46.08px",
+   "ltr"
+  ],
+  [
+   "04-reader-approved-1280-en",
+   "Documents & profile",
+   "46.08px",
+   "ltr"
+  ],
+  [
+   "04b-conflict-1280-en",
+   "Documents & profile",
+   "46.08px",
+   "ltr"
+  ],
+  [
+   "04c-duplicate-1280-en",
+   "Documents & profile",
+   "46.08px",
+   "ltr"
+  ],
+  [
+   "04d-deleted-1280-en",
+   "Documents & profile",
+   "46.08px",
+   "ltr"
+  ],
+  [
+   "05-assessments-1280-en",
+   "Assessments",
+   "46.08px",
+   "ltr"
+  ],
+  [
+   "05b-assessment-result-1280-en",
+   "Assessments",
+   "46.08px",
+   "ltr"
+  ],
+  [
+   "05d-assessments-768-en",
+   "Assessments",
+   "32px",
+   "ltr"
+  ],
+  [
+   "05e-assessments-390-en",
+   "Assessments",
+   "27.3px",
+   "ltr"
+  ],
+  [
+   "05c-home-after-assessment-1280-en",
+   "My dashboard",
+   "46.08px",
+   "ltr"
+  ],
+  [
+   "06-saved-1280-en",
+   "Saved scholarships",
+   "46.08px",
+   "ltr"
+  ],
+  [
+   "06b-saved-with-official-source-1280-en",
+   "Saved scholarships",
+   "46.08px",
+   "ltr"
+  ],
+  [
+   "07-verifications-1280-en",
+   "Verification",
+   "46.08px",
+   "ltr"
+  ],
+  [
+   "08-account-1280-en",
+   "Account",
+   "46.08px",
+   "ltr"
+  ],
+  [
+   "08b-account-menu-1280-en",
+   "Account",
+   "46.08px",
+   "ltr"
+  ],
+  [
+   "09-home-1280-fa",
+   "پیشخوان من",
+   "46.08px",
+   "rtl"
+  ],
+  [
+   "10-documents-1280-fa",
+   "مدارک و پروفایل",
+   "46.08px",
+   "rtl"
+  ],
+  [
+   "10b-documents-320-fa",
+   "مدارک و پروفایل",
+   "27.2px",
+   "rtl"
+  ],
+  [
+   "10c-account-menu-320-fa",
+   "مدارک و پروفایل",
+   "27.2px",
+   "rtl"
+  ],
+  [
+   "10d-home-390-fa-reduced",
+   "پیشخوان من",
+   "27.3px",
+   "rtl"
+  ],
+  [
+   "11-documents-1280-ps",
+   "زما کاري پاڼه",
+   "46.08px",
+   "rtl"
+  ],
+  [
+   "11b-documents-390-ps",
+   "زما کاري پاڼه",
+   "27.3px",
+   "rtl"
+  ],
+  [
+   "11c-verifications-390-ps-reduced",
+   "د سند تایید",
+   "27.3px",
+   "rtl"
+  ],
+  [
+   "12-home-390-en",
+   "My dashboard",
+   "27.3px",
+   "ltr"
+  ],
+  [
+   "13-home-1280-en-reduced",
+   "My dashboard",
+   "46.08px",
+   "ltr"
+  ],
+  [
+   "14-saved-390-en",
+   "Saved scholarships",
+   "27.3px",
+   "ltr"
+  ]
+ ]
+}
+Workspace visual inspection passed for 32 scenes
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
