@@ -79,7 +79,7 @@ try {
     export async function signIn(){update({uid:${JSON.stringify(student)}});}
     export async function signOut(){update(null);}
     export async function getInferenceToken(){if(!user)throw Error('Sign in required');return user.uid;}
-    export async function getAccountCapability(){return {authenticated:!!user,enrolled:!!user,enrollment:user?'pilot':'closed_pilot'};}
+    export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:!!user,enrolled:!!user,enrollment:user?'pilot':'closed_pilot'};}
     export function keepSignedIn(){return false;}
     export function setKeepSignedIn(){}
   `;
@@ -110,7 +110,7 @@ try {
   await expect(page.locator('#top')).toBeVisible();
   await expect(page.locator('#documents-mount')).toBeHidden();
   if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
-  await page.locator('#account-controls button').first().click();
+  await page.locator('#account-controls button.bx-auth-primary').first().click();
   const dashboard = page.locator('#student-dashboard');
   try {
     await expect(dashboard.getByRole('heading',{name:'Documents & profile',exact:true})).toBeVisible();
@@ -257,7 +257,7 @@ try {
   await page.reload();
   await expect(page.locator('#top')).toBeVisible();
   if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
-  await page.locator('#account-controls button').first().click();
+  await page.locator('#account-controls button.bx-auth-primary').first().click();
   await expect(dashboard.locator('.dashboard-plan-card')).toHaveCount(1);
   await expect(dashboard.locator('.dashboard-plan-step input').last()).toBeChecked();
   await expect(dashboard.locator('.dashboard-plan-barriers > li').first().getByText('Your next step', {exact:true})).toBeVisible();
@@ -277,7 +277,7 @@ try {
   await page.reload();
   await expect(page.locator('#top')).toBeVisible();
   if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
-  await page.locator('#account-controls button').first().click();
+  await page.locator('#account-controls button.bx-auth-primary').first().click();
   await expect(dashboard.locator('.dashboard-plan-field select')).toHaveValue('submitted');
   await expect(dashboard.locator('.dashboard-plan-deadline-value')).toContainText('2026');
   await expect(dashboard.locator('.dashboard-plan-note-list')).toContainText('Ask admissions about the transcript scale');
@@ -300,7 +300,7 @@ try {
   await pageB.goto(url+'/#dashboard/documents');
   await expect(pageB.locator('#top')).toBeVisible();
   if (!(await pageB.locator('.site details.account').evaluate(el => el.open))) await pageB.locator('.site .account summary').click();
-  await pageB.locator('#account-controls button').first().click();
+  await pageB.locator('#account-controls button.bx-auth-primary').first().click();
   const dashboardB = pageB.locator('#student-dashboard');
   try {
    await expect(dashboardB.getByRole('heading',{name:'Documents & profile',exact:true})).toBeVisible();
@@ -350,7 +350,7 @@ try {
   await pageB.reload();
   await expect(pageB.locator('#top')).toBeVisible();
   if (!(await pageB.locator('.site details.account').evaluate(el => el.open))) await pageB.locator('.site .account summary').click();
-  await pageB.locator('#account-controls button').first().click();
+  await pageB.locator('#account-controls button.bx-auth-primary').first().click();
   await pulled;
   await expect.poll(async () => {
    if (await dashboardB.locator('.dashboard-plan-card').count() === 0) return 0;
@@ -393,7 +393,7 @@ try {
   await expect(page.locator('#open-source')).not.toHaveAttribute('href', /.+/);
   unavailable = false;
   if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
-  await page.locator('#account-controls button').first().click();
+  await page.locator('#account-controls button.bx-auth-primary').first().click();
   await expect(dashboard).toBeVisible();
   const reviewedUrl = 'https://example.edu/graduate/award';
   await dashboard.getByRole('link',{name:'Assessments',exact:true}).click();
@@ -418,7 +418,7 @@ try {
   await page.reload();
   await expect(page.locator('#top')).toBeVisible();
   if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
-  await page.locator('#account-controls button').first().click();
+  await page.locator('#account-controls button.bx-auth-primary').first().click();
   await expect(sourcePlan).toHaveCount(1);
   catalogNow = Date.parse('2026-12-11T12:00:00Z');
   await dashboard.getByRole('button',{name:'Load reviewed scholarships'}).click();
@@ -433,7 +433,7 @@ try {
   await page.reload();
   await expect(page.locator('#top')).toBeVisible();
   if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
-  await page.locator('#account-controls button').first().click();
+  await page.locator('#account-controls button.bx-auth-primary').first().click();
   await expect(sfuPlan.locator('.dashboard-plan-barriers > li')).toHaveCount(3);
 
   const noDocumentStudent = 'dashboard-no-document-student';
@@ -443,7 +443,7 @@ try {
   await noDocumentPage.route('**/api/**', proxy);
   await noDocumentPage.goto(url+'/#dashboard/documents');
   if (!(await noDocumentPage.locator('.site details.account').evaluate(el => el.open))) await noDocumentPage.locator('.site .account summary').click();
-  await noDocumentPage.locator('#account-controls button').first().click();
+  await noDocumentPage.locator('#account-controls button.bx-auth-primary').first().click();
   const noDocumentDashboard = noDocumentPage.locator('#student-dashboard');
   await expect(noDocumentDashboard.getByRole('heading',{name:'Documents & profile',exact:true})).toBeVisible();
   await noDocumentDashboard.locator('#profile-degree').selectOption('master');
@@ -474,7 +474,7 @@ try {
   await expect(noDocumentDashboard.locator('.dashboard-plan-status')).toHaveText('Account synced.');
   await noDocumentPage.reload();
   if (!(await noDocumentPage.locator('.site details.account').evaluate(el => el.open))) await noDocumentPage.locator('.site .account summary').click();
-  await noDocumentPage.locator('#account-controls button').first().click();
+  await noDocumentPage.locator('#account-controls button.bx-auth-primary').first().click();
   await expect(noDocumentPlan.locator('.dashboard-plan-progress')).toContainText('1 / 3');
   await expect(noDocumentPlan.locator('.dashboard-plan-step input:checked')).toHaveCount(1);
   assert.equal(documents.list(noDocumentStudent).length,0);
@@ -485,7 +485,7 @@ try {
   await freshPage.route('**/api/**', proxy);
   await freshPage.goto(url+'/#dashboard/assessments');
   if (!(await freshPage.locator('.site details.account').evaluate(el => el.open))) await freshPage.locator('.site .account summary').click();
-  await freshPage.locator('#account-controls button').first().click();
+  await freshPage.locator('#account-controls button.bx-auth-primary').first().click();
   const freshPlan = freshPage.locator('.dashboard-plan-card').filter({hasText:'Simon Fraser University'});
   await expect(freshPlan.locator('.dashboard-plan-progress')).toContainText('1 / 3');
   await expect(freshPlan.locator('.dashboard-plan-step input:checked')).toHaveCount(1);
