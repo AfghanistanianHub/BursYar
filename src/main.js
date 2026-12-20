@@ -604,14 +604,31 @@ function renderAccountControls(){
  const account=root.closest('details');
  const dialog=account?.querySelector('.account-dialog');
  const trigger=account?.querySelector('summary');
- const firstDialogFocus=()=>dialog?.querySelector('#account-controls button:not([hidden]):not(:disabled), #account-controls a[href], button:not([hidden]):not(:disabled), a[href]');
+ // Select the intentional primary control inside #account-controls in explicit
+ // priority order rather than a single comma-separated querySelector (which
+ // follows DOM order and would match the header close button first).
+ const firstDialogFocus=()=>{
+  if(!dialog)return null;
+  const controls=dialog.querySelector('#account-controls');
+  return controls?.querySelector('.bx-auth-primary:not([hidden]):not(:disabled)')
+   ??controls?.querySelector('input[type="email"]:not([hidden]):not(:disabled)')
+   ??controls?.querySelector('input[autocomplete="current-password"]:not([hidden]):not(:disabled)')
+   ??controls?.querySelector('button:not([hidden]):not(:disabled), a[href], input:not([hidden]):not(:disabled)')
+   ??dialog.querySelector('.bx-auth-browse:not([hidden]):not(:disabled)')
+   ??dialog.querySelector('.bx-dialog-close:not([hidden]):not(:disabled)');
+ };
  if(dialog&&!trigger.hasAttribute('aria-haspopup')){
   trigger.setAttribute('aria-haspopup','dialog');
   account.addEventListener('toggle',()=>{
    if(account.open&&!dialog.open){
     dialog.showModal();
+    firstDialogFocus()?.focus({preventScroll:true});
     requestAnimationFrame(()=>{
-     if(dialog.open&&!dialog.contains(document.activeElement))firstDialogFocus()?.focus({preventScroll:true});
+     if(!dialog.open)return;
+     const active=document.activeElement;
+     if(!dialog.contains(active)||active===dialog||active?.classList?.contains('bx-dialog-close')){
+      firstDialogFocus()?.focus({preventScroll:true});
+     }
     });
    }
    else if(!account.open&&dialog.open)dialog.close();

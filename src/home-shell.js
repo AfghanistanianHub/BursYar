@@ -49,7 +49,7 @@ function evidenceVisual({storyCopy, footnote, language, fmt}) {
    </div></div>
    <div class="v0-card-bottom"><span>${esc(v0Copy.based)}</span><span class="bx-dir-icon" aria-hidden="true">→</span></div>
   </div>
-  <div class="v0-caption"><span class="v0-caption-dot"></span>${esc(v0Copy.caption)}</div><div class="v0-index">${esc(fmt.format(1))} / ${esc(fmt.format(4))}</div>
+  <div class="v0-caption"><span class="v0-caption-dot"></span>${esc(v0Copy.caption)}</div><div class="v0-index" dir="ltr">${esc(fmt.format(1))} / ${esc(fmt.format(4))}</div>
  </div>
  <figcaption class="by-story-footnote">${esc(footnote)}</figcaption>
 </figure>`;
@@ -63,7 +63,7 @@ function walkthroughSection({state, copy, welcome, trustCopy, fmt}) {
  return `<section class="guided-entry bx-section bx-walkthrough" id="getting-started" aria-labelledby="guided-entry-heading">
  <div class="v0-approved-story">
   <nav class="v0-story-thread" aria-label="${esc(v0.navigation.label)}">
-   <div class="v0-story-thread-inner"><span>${esc(v0.documents.profile)}</span><div class="v0-story-chapters">${chapters.map(([target,label]) => `<a href="#${target}" data-story-target="${target}">${esc(label)}</a>`).join('')}</div><span class="v0-story-count" aria-hidden="true">${esc(fmt.format(1))} / ${esc(fmt.format(6))}</span></div>
+   <div class="v0-story-thread-inner"><span>${esc(v0.documents.profile)}</span><div class="v0-story-chapters">${chapters.map(([target,label]) => `<a href="#${target}" data-story-target="${target}">${esc(label)}</a>`).join('')}</div><span class="v0-story-count" dir="ltr" aria-hidden="true">${esc(fmt.format(1))} / ${esc(fmt.format(6))}</span></div>
    <div class="v0-story-progress" aria-hidden="true"><span></span></div>
   </nav>
   <section class="v0-scene v0-documents-scene" id="how" data-story-scene aria-labelledby="approved-documents-heading">
@@ -175,10 +175,9 @@ function opportunitySection({copy, state}) {
   <a class="editorial-browse-all" href="${taskRouteHref('find')}" data-task-route="find">${esc(copy.opportunities.browse)} ${arrow}</a>
  </div>
  <div class="editorial-opportunities">
- ${featuredResearchScholarships().map((row, i) => {
+ ${featuredResearchScholarships().map((row) => {
   const source = researchSourceUrl(row.sourceUrl);
   return `<article class="editorial-opportunity">
-    <span class="editorial-opportunity-num">${String(i + 1).padStart(2, '0')}</span>
     <p class="editorial-opportunity-meta">${esc(researchLabel(row.country, state.language))} · ${esc(row.degrees.map((degree) => researchLabel(degree, state.language)).join(' / '))}</p>
     <h3 dir="auto">${esc(row.title)}</h3>
     <p class="editorial-opportunity-provider" dir="auto">${esc(row.provider)}</p>
@@ -214,7 +213,7 @@ function workbenchSection({copy, ed, welcome, trustCopy, analysisWorkspaceCopy, 
    <div id="local-workflow-mount"></div>
    <div id="eligibility-mount"></div>
    ${pathfinder}
-   <details class="workspace"><summary>${esc(copy.workbench.setup)}</summary><div id="documents-mount"></div><div id="profile-mount"></div><div id="academic-evidence-mount"></div><div id="academic-profile-mount"></div><div id="language-profile-mount"></div></details>
+   <details class="workspace"><summary>${esc(copy.workbench.setup)}</summary><div id="documents-mount"></div><p class="bx-nodoc-skip"><span>${esc(copy.workbench.noDocsNote)}</span> <a href="#profile-mount">${esc(copy.workbench.noDocsAction)} ${arrow}</a></p><div id="profile-mount"></div><div id="academic-evidence-mount"></div><div id="academic-profile-mount"></div><div id="language-profile-mount"></div></details>
    ${library}
   </div>
  </div>
@@ -261,7 +260,7 @@ function footer({copy, t, ed}) {
   <div><h2>${esc(copy.footer.explore)}</h2><ul><li><a href="${taskRouteHref('find')}">${esc(ed.scholarships)}</a></li><li><a href="${taskRouteHref('check')}">${esc(ed.check)}</a></li><li><a href="#getting-started">${esc(copy.chain.start)}</a></li></ul></div>
   <div><h2>${esc(copy.footer.trust)}</h2><ul><li><a href="#trust-explainer">${esc(copy.footer.howItWorks)}</a></li><li><a href="#editorial-selected">${esc(copy.footer.sources)}</a></li><li><a href="#about" data-open=".resources">${esc(copy.footer.privacy)}</a></li></ul></div>
   <div><h2>${esc(copy.footer.account)}</h2><ul><li><a href="${taskRouteHref('prepare')}">${esc(copy.footer.signIn)}</a></li><li><a href="#dashboard">${esc(copy.footer.dashboard)}</a></li></ul></div>
- </div><div class="bx-footer-base"><span>${esc(copy.footer.rights)}</span><span>${esc(t.footnote)}</span></div></footer>`;
+ </div><div class="bx-footer-base"><span dir="auto">${esc(copy.footer.rights)}</span><span dir="auto">${esc(t.footnote)}</span></div></footer>`;
 }
 
 export function homeShell({state, translations, ed, dashboardCopy, journeyCopy, analysisWorkspaceCopy, fmt, trustCopy, storyCopy, pathUI, welcome}) {
