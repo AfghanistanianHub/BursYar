@@ -1,0 +1,243 @@
+{
+  "startedAt": "2026-12-21T06:09:05.691Z",
+  "checks": [
+    {
+      "name": "disposable inbox created",
+      "pass": true,
+      "detail": {
+        "status": 201,
+        "localPartHasDot": false
+      }
+    },
+    {
+      "name": "disposable inbox token issued",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "hosted email/password registration accepted",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "hosted verification email accepted by Firebase",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "email": "mission22-mxwvjzq3@euploading.com"
+      }
+    },
+    {
+      "name": "hosted sign-in succeeds for synthetic identity",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "hosted wrong credentials are rejected",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_LOGIN_CREDENTIALS"
+      }
+    },
+    {
+      "name": "review backend /api/me: unverified token reports email_unverified and enrolled:false",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "authenticated": true,
+          "enrolled": false,
+          "enrollment": "email_unverified",
+          "capabilities": {
+            "documents": false,
+            "profile": false,
+            "plans": false,
+            "savedScholarships": false,
+            "qualification": false,
+            "verifications": false,
+            "analysis": false
+          }
+        }
+      }
+    },
+    {
+      "name": "review backend /api/profile refuses unverified token",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "body": {
+          "error": "Sign in with an approved account",
+          "code": "email_not_verified"
+        }
+      }
+    },
+    {
+      "name": "review backend rejects an invalid bearer token",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "body": {
+          "error": "Sign in required",
+          "code": "unauthorized"
+        }
+      }
+    },
+    {
+      "name": "review backend /api/me requires authentication",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "body": {
+          "error": "Sign in required",
+          "code": "unauthorized"
+        }
+      }
+    },
+    {
+      "name": "verification email delivered to disposable inbox",
+      "pass": true,
+      "detail": {
+        "received": true,
+        "from": "noreply@afghanistanian-scholarships.firebaseapp.com",
+        "subject": "Verify your email for BursYar",
+        "timeout": false,
+        "linkHost": "afghanistanian-scholarships.firebaseapp.com"
+      }
+    },
+    {
+      "name": "verification email carries an oobCode link",
+      "pass": true,
+      "detail": {
+        "linkHost": "afghanistanian-scholarships.firebaseapp.com"
+      }
+    },
+    {
+      "name": "hosted password reset request accepted",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "password reset email delivered to disposable inbox",
+      "pass": true,
+      "detail": {
+        "received": true,
+        "subject": "Reset your password for BursYar",
+        "timeout": false
+      }
+    },
+    {
+      "name": "hosted verification oobCode applied",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "hosted sign-in after verification reports email verified",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "review backend /api/me: verified synthetic account is not enrolled in pilot",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "authenticated": true,
+          "enrolled": false,
+          "enrollment": "closed_pilot",
+          "capabilities": {
+            "documents": false,
+            "profile": false,
+            "plans": false,
+            "savedScholarships": false,
+            "qualification": false,
+            "verifications": false,
+            "analysis": false
+          }
+        }
+      }
+    },
+    {
+      "name": "review backend /api/profile refuses a non-enrolled verified account",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "body": {
+          "error": "Sign in with an approved account",
+          "code": "account_not_enrolled"
+        }
+      }
+    }
+  ],
+  "identity": {
+    "kind": "synthetic-disposable",
+    "domain": "euploading.com"
+  },
+  "verificationEmail": {
+    "received": true,
+    "from": "noreply@afghanistanian-scholarships.firebaseapp.com",
+    "subject": "Verify your email for BursYar",
+    "timeout": false,
+    "linkHost": "afghanistanian-scholarships.firebaseapp.com"
+  },
+  "passwordResetEmail": {
+    "received": true,
+    "subject": "Reset your password for BursYar",
+    "timeout": false
+  },
+  "verifiedMe": {
+    "authenticated": true,
+    "enrolled": false,
+    "enrollment": "closed_pilot",
+    "capabilities": {
+      "documents": false,
+      "profile": false,
+      "plans": false,
+      "savedScholarships": false,
+      "qualification": false,
+      "verifications": false,
+      "analysis": false
+    }
+  },
+  "reviewOriginFindings": {
+    "none": {
+      "status": 401,
+      "body": {
+        "error": "Sign in required",
+        "code": "unauthorized"
+      }
+    },
+    "localhost": {
+      "status": 403,
+      "body": {
+        "error": "Origin denied"
+      }
+    },
+    "mission21_preview": {
+      "status": 403,
+      "body": {
+        "error": "Origin denied"
+      }
+    },
+    "production": {
+      "status": 403,
+      "body": {
+        "error": "Origin denied"
+      }
+    }
+  },
+  "finishedAt": "2026-12-21T06:09:16.451Z",
+  "passed": true
+}

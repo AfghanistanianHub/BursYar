@@ -1,0 +1,1 @@
+{"event":"signed_out_browser","passed":true,"modes":["signedOut","notConfigured","offline"],"languages":["en","fa","ps"],"disabledTextButtons":3}
