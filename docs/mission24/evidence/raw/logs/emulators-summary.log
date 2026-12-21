@@ -1,0 +1,5 @@
+test:emulator exit=0
+test:auth-emulator exit=0
+test:auth-browser exit=0
+test:auth-mission22-browser exit=0
+test:ai-consent-browser exit=0

@@ -1,0 +1,51 @@
+npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> bursyar-web@1.0.0 test:journey
+> node verification/journey-audit.mjs
+
+NOTE D01 sign-in lands on dashboard instead of the work in progress — hash=#dashboard; site visible=false; dashboard visible=true
+PASS D02 dashboard has a working route back to the site — back to #top with site visible; open disclosures=none
+PASS J01 homepage renders a headline and its two start actions — 2 actions; h1="Start with the documents you have."
+PASS A01 the account dialog shows the signed-in Google display name — Signed in as: Synthetic Student
+PASS J02 "Get started" entry is reachable and the link resolves — #documents-mount target present; header CTA hidden while signed in (Dashboard replaces it)
+PASS J02b "Assess eligibility" reveals the assessment instead of a collapsed summary — lazy illustration mounted and its disclosure opened
+PASS J02c re-selecting the same eligibility link reopens its disclosure — same-hash click reopened the disclosure
+PASS J03 every in-page link resolves to an element that exists — all anchors resolve
+PASS J04 every [data-open] disclosure target exists — all disclosure targets resolve
+PASS J05 guided "prepare my profile" opens the workspace it points at — workspace disclosure opened and profile target is visible
+PASS J06 hero document CTA opens the document workflow — documents section visible
+PASS J07 signed-in document upload reaches a review step — 2 claim(s); status=""
+PASS J08 evidence review applies accepted claims and updates the profile — degree field="bachelor"; status="Profile updated. Claims remain unverified."
+PASS J07b a PDF with a text layer opens the review-and-correct preview before anything is saved — stage=extract; preview has the PDF text; library unchanged (1)
+PASS J07c the corrected preview text is what gets saved, not the raw extraction — claim GPA 3.6/4; provenance "Text read locally from a PDF"; library 1→2
+PASS J07d approving the PDF claim saves a declared, unverified GPA fact — stage=save; panel 3.6/4; server fact document_extracted, not_verified
+PASS J07e a PDF with no readable text offers manual transcription instead of inventing content — stage=extract; empty editable preview; status="OCR could not read this scan. Type or paste the visible text below. Th"
+PASS J07f manual transcription is saved and recorded as a transcription, not OCR — provenance "Your manual transcription of a PDF"; stored method manual_transcription_from_pdf; GPA fact 3.2
+PASS J09 profile save persists approved declarations — Profile saved. Your declarations are not issuer verification.
+PASS J10 eligibility assessment is reachable and computes a verdict — "Listed requirements met (not verified)" · 2 requirement row(s)
+PASS J11 hypothetical score comparison produces a scenario result — Hypothetical result — not your verified profile: Listed requirements met (not verified)
+PASS J12 deterministic Barrier PathFinder evaluates a reviewed scholarship — status="Meets reviewed requirements only"; next="Next: verify current policy and submit documents through the instituti"
+PASS J13 saving a scholarship from discovery is reflected in saved results — save toggled locally
+PASS J14 dashboard entry opens the signed-in dashboard — next step="Every saved step is complete"
+PASS J15 dashboard documents route shows the saved document — 31 library option(s)
+PASS J16 dashboard saved route lists the saved scholarship — 1 saved item(s)
+PASS J16b the saved page offers the clear action its privacy note promises — cleared 1 item(s); status="Saved scholarships were cleared from this browser."
+PASS J17 dashboard assessments route carries the assessment tools — assistant and PathFinder mounted
+PASS J18 dashboard account route offers privacy actions — export and delete present
+PASS J19 a dashboard deep link survives a reload — deep link rendered documents view
+PASS J20 signing out restores the public site and clears the dashboard route — hash=#top
+PASS J21 returning to the site restores the document workflow in place — documents workflow restored
+PASS J22 analysis failure shows an honest error and a deterministic recovery path — error="Sign in with an approved demo account.Reference: 401Open det"; fallback opened
+PASS G01 guest stays on the site instead of an empty dashboard — public site shown, dashboard entry hidden
+NOTE G02 guest document upload: what the user is told and offered — upload disabled=true; status="Sign in with an approved demo account before accessing private documents."; in-panel sign-in actions=2
+NOTE G03 guest profile save: what the user is told and offered — status="save disabled for guest; "; in-panel sign-in actions=2
+PASS G04 guest can still use the offline eligibility illustration — Cannot determine: information missing or unsupported
+NOTE G05 guest saving a scholarship: where the saved result can be found — saved locally; dashboard entry reachable=false
+PASS G06 guest visiting a private dashboard route sees the public site, not a blank page — site shown; pending route kept=#dashboard/documents
+PASS G06b signing in from a private dashboard deep link opens that dashboard view — dashboard documents view opened at #dashboard/documents
+PASS G07 a signed-out visitor can sign in from the document panel without losing the workflow — 2 claim(s) after in-place sign-in at #documents-mount
+PASS L-fa the in-panel sign-in recovery is localized and does not overflow (fa) — "برای ادامه وارد شوید"
+PASS L-ps the in-panel sign-in recovery is localized and does not overflow (ps) — "د دوام لپاره ننوځئ"
+PASS N01 no page renders a broken SVG icon or logs a console error — no malformed icon paths; no console errors
+
+40 passed, 0 failed, 4 observation(s); console errors: 0
