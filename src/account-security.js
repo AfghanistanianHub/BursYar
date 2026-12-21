@@ -5,6 +5,7 @@
 import {currentAccount, accountAction, signOut} from './auth.js';
 import {authText} from './auth-copy.js';
 import {emailAuthProblem} from './auth-email.js';
+import {AUTH_ACTION_TIMEOUT_MS, setAuthNotice, withTimeout} from './auth-status.js';
 
 function make(tag, props = {}, ...children) {
  const node = document.createElement(tag);
@@ -41,7 +42,7 @@ export async function mountAccountSecurity(root, {language = 'en', onChange = an
   event.preventDefault();
   nameSave.disabled = true; status.textContent = t.saving;
   try {
-   const next = await accountAction('updateDisplayName', {displayName: nameInput.value});
+   const next = await withTimeout(accountAction('updateDisplayName', {displayName: nameInput.value}), AUTH_ACTION_TIMEOUT_MS);
    nameInput.value = next?.displayName ?? '';
    status.textContent = t.displayNameSaved;
    onChange();
@@ -65,17 +66,34 @@ export async function mountAccountSecurity(root, {language = 'en', onChange = an
   parts.push(make('p', {dir: 'auto', text: t.verifyBody(account.email)}));
   const resend = make('button', {type: 'button', class: 'dashboard-action', 'data-account': 'resend-verification', text: t.resend});
   const check = make('button', {type: 'button', class: 'dashboard-action', 'data-account': 'check-verification', text: t.checkVerified});
-  resend.addEventListener('click', busy(resend, async () => { await accountAction('sendVerification'); status.textContent = t.verifySent; }));
-  check.addEventListener('click', busy(check, async () => {
-   const next = await accountAction('refreshVerification');
-   if (next?.emailVerified) {
-    // A verified address changes what the server allows: reload private data.
-    onChange();
-    document.dispatchEvent(new Event('bursyar:account-verified'));
-    await mountAccountSecurity(root, {language, onChange}); root.querySelector('.privacy-status').textContent = t.nowVerified;
-   }
-   else status.textContent = t.stillUnverified;
-  }));
+  resend.addEventListener('click', async () => {
+   resend.disabled = true; status.textContent = t.sending;
+   try {
+    await withTimeout(accountAction('sendVerification'), AUTH_ACTION_TIMEOUT_MS);
+    status.textContent = t.verifySent;
+    setAuthNotice({kind: 'verificationSent', uid: account.uid, email: account.email});
+   } catch (error) {
+    const key = emailAuthProblem(error);
+    status.textContent = t[key] ?? t.retry;
+    setAuthNotice({kind: 'verificationSendFailed', uid: account.uid, email: account.email, reason: key});
+   } finally { resend.disabled = false; }
+  });
+  check.addEventListener('click', async () => {
+   check.disabled = true; status.textContent = t.sending;
+   try {
+    const next = await withTimeout(accountAction('refreshVerification'), AUTH_ACTION_TIMEOUT_MS);
+    if (next?.emailVerified) {
+     // A verified address changes what the server allows: reload private data.
+     setAuthNotice({kind: 'emailVerified', uid: account.uid, email: next.email || account.email});
+     onChange();
+     document.dispatchEvent(new Event('bursyar:account-verified'));
+     await mountAccountSecurity(root, {language, onChange});
+     const nextStatus = root.querySelector('.privacy-status');
+     if (nextStatus) nextStatus.textContent = t.nowVerified;
+    } else status.textContent = t.stillUnverified;
+   } catch (error) { status.textContent = t[emailAuthProblem(error)] ?? t.retry; }
+   finally { check.disabled = false; }
+  });
   actions.append(resend, check);
  }
  if (account.usesPassword && !account.usesGoogle) {
@@ -91,11 +109,11 @@ export async function mountAccountSecurity(root, {language = 'en', onChange = an
  }
  if (account.usesPassword) {
   const change = make('button', {type: 'button', class: 'dashboard-action', 'data-account': 'change-password', text: t.changePassword});
-  change.addEventListener('click', busy(change, async () => { await accountAction('resetPassword', {email: account.email}); status.textContent = t.passwordLinkSent(account.email); }));
+  change.addEventListener('click', busy(change, async () => { await withTimeout(accountAction('resetPassword', {email: account.email}), AUTH_ACTION_TIMEOUT_MS); status.textContent = t.passwordLinkSent(account.email); }));
   actions.append(change);
  } else parts.push(make('p', {class: 'privacy-note', text: t.noPasswordNote}));
  const out = make('button', {type: 'button', class: 'dashboard-action', 'data-account': 'sign-out', text: t.signOut});
- out.addEventListener('click', busy(out, async () => { await signOut(); status.textContent = ''; }));
+ out.addEventListener('click', busy(out, async () => { await withTimeout(signOut(), AUTH_ACTION_TIMEOUT_MS); status.textContent = ''; }));
  actions.append(out);
  parts.push(actions, status, make('p', {class: 'privacy-note', text: t.signOutNote}));
  section.append(...parts);

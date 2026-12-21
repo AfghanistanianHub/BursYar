@@ -159,6 +159,54 @@ html[dir="rtl"] #student-dashboard #dashboard-language { padding-inline: 12px 34
 .dashboard-account #account-controls .bx-auth-badge { display: inline-block; padding: 2px 10px; border-radius: var(--r-pill); background: var(--ok-bg); color: var(--ok); font-weight: 600; }
 .dashboard-account #account-controls .bx-auth-settings { display: flex; align-items: center; min-block-size: 44px; margin-block-start: 8px; padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); color: var(--navy); font-size: var(--text-caption); font-weight: 600; text-decoration: none; }
 .dashboard-account #account-controls .bx-auth-settings:hover { background: var(--paper-2); border-color: var(--navy-2); }
+.dashboard-account #account-controls .bx-auth-outcome { display: grid; gap: 4px; margin-block-start: 8px; padding: 10px 12px; border: 1px solid var(--line); border-inline-start: 3px solid var(--navy); border-radius: var(--r-sm); background: var(--paper-2); }
+.dashboard-account #account-controls .bx-auth-outcome[data-tone="success"] { border-inline-start-color: var(--ok); background: var(--ok-bg); }
+.dashboard-account #account-controls .bx-auth-outcome[data-tone="warning"] { border-inline-start-color: var(--warn); background: var(--warn-bg); }
+.dashboard-account #account-controls .bx-auth-outcome[data-tone="error"] { border-inline-start-color: var(--bad); background: var(--bad-bg); }
+.dashboard-account #account-controls .bx-auth-outcome strong { color: var(--ink); font-size: var(--text-caption); }
+.dashboard-account #account-controls .bx-auth-outcome p { margin: 0; color: var(--ink-2); line-height: 1.55; }
+.dashboard-account #account-controls .bx-auth-outcome-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 4px; }
+.dashboard-account #account-controls .bx-auth-outcome-actions button { inline-size: auto; flex: 1 1 auto; margin-block-start: 0; }
+.dashboard-account #account-controls .bx-auth-host-note { margin-block-start: 8px; padding: 9px 11px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--paper-2); color: var(--ink); font-size: var(--text-caption); line-height: 1.55; }
+
+/* Persistent auth outcomes on the dashboard itself. Sign-in feedback used to
+   live only inside the closed account menu, so registration and sign-in looked
+   as if they had produced no result. The banner is in normal flow under the
+   page title and survives every view change and remount. */
+.auth-banner {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--navy);
+  border-radius: var(--r-md);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.auth-banner[hidden] { display: none; }
+.auth-banner[data-tone="success"] { border-inline-start-color: var(--ok); background: var(--ok-bg); }
+.auth-banner[data-tone="warning"] { border-inline-start-color: var(--warn); background: var(--warn-bg); }
+.auth-banner[data-tone="error"] { border-inline-start-color: var(--bad); background: var(--bad-bg); }
+.auth-banner-title { font-size: var(--text-small); font-weight: 700; color: var(--ink); }
+.auth-banner-body { margin: 0; font-size: var(--text-caption); line-height: 1.6; color: var(--ink-2); overflow-wrap: anywhere; }
+.auth-banner-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 4px; }
+.auth-banner-actions button {
+  min-block-size: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  font: inherit;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  cursor: pointer;
+}
+.auth-banner-primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+.auth-banner-primary:hover { background: var(--navy-2); }
+.auth-banner-secondary { background: var(--surface); color: var(--navy); }
+.auth-banner-secondary:hover { background: var(--paper-2); border-color: var(--navy-2); }
+.auth-banner-actions button:disabled { cursor: not-allowed; opacity: .7; }
+.auth-banner-actions button:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 3px; }
 
 /* ---------- Layout ---------- */
 .dashboard-layout {

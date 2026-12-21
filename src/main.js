@@ -1,7 +1,20 @@
 import {setCurrentAccountId} from './research-account.js';
-import {onAuthChange,currentAccount} from './auth.js';
-import {mountAccountPanel} from './account-panel.js';
-import {accountSummary} from './auth-email.js';
+import {onAuthChange,currentAccount,accountAction,signOut,getAccountCapability} from './auth.js';
+import {mountAccountPanel,resetAccountPanelMemory} from './account-panel.js';
+import {accountSummary,emailAuthProblem} from './auth-email.js';
+import {
+ AUTH_ACTION_TIMEOUT_MS,
+ AUTH_SLOW_MS,
+ authState,
+ clearAuthNotice,
+ resetAuthStatus,
+ setAuthActionMessage,
+ setAuthBusy,
+ setAuthCapability,
+ setAuthNotice,
+ setAuthSlow,
+ withTimeout
+} from './auth-status.js';
 import {installStaleBuildReload} from './stale-build.js';
 import {signInFeedback} from './auth-feedback.js';
 import {authHostNotice} from './auth-host.js';
@@ -166,6 +179,7 @@ function dashboardOptions(){
   ensure:name=>ensureMount(name),
   getDisplayName:()=>signedInName,
   getAccount:()=>signedInAccount,
+  onAuthAction:action=>runAuthAction(action),
   onLeave:()=>syncView(),
   getStatus:()=>({
    documents:documentStatus,
@@ -173,6 +187,7 @@ function dashboardOptions(){
   })};
 }
 let dashboard, signedIn=false, signedInUid, signedInName='', documentStatus, hasLocalAssessment=false;
+let accountPanelCleanup, capabilityRequest=0, capabilitySlowTimer;
 // The signed-in student's own sign-in facts (email, verification, linked
 // providers) for the account dialog only; the server never trusts them.
 let signedInAccount=null;
@@ -285,7 +300,7 @@ function bindPathfinderMap(language){
  void loadMap();
 }
 
-function render(){mountGeneration++;cleanupResearch?.();cleanupResearch=undefined;cleanupStory?.();cleanupApprovedStory?.();cleanupHeroInstrument?.();cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo','bx-sample-demo','pathfinder-panel','pathfinder-map','assistant','journey-more'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};if(old)old.__cleanup?.();latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
+function render(){mountGeneration++;accountPanelCleanup?.();accountPanelCleanup=null;document.querySelector('#student-dashboard')?.__dashboardCleanup?.();cleanupResearch?.();cleanupResearch=undefined;cleanupStory?.();cleanupApprovedStory?.();cleanupHeroInstrument?.();cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo','bx-sample-demo','pathfinder-panel','pathfinder-map','assistant','journey-more'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};if(old)old.__cleanup?.();latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
 const j=journeyCopy[state.language];
 const ed={
 en:{platform:"Platform",check:"Check a source",prepare:"Your profile",scholarships:"Scholarships",resources:"Resources",about:"About",headlineHtml:'Start with the <span class="by-hero-accent">documents you have.</span>',lead:"Build a profile from your transcript, review what was extracted, and check it against scholarship requirements.",explore:"Browse scholarships",pillars:[["Start with what you have","Review your information and documents when you are ready."],["Understand each requirement","See what is met, not met, or still unknown — without guessing."],["Find your next step","Turn missing evidence and unanswered questions into a practical plan."]],curated:"A place to begin.",selected:"Opportunities to explore",note:"Browse opportunities with source and verification status. Sample data is always identified.",view:"Browse scholarships",heroNote:"Explore without an account. Nothing is submitted on your behalf."},
@@ -657,11 +672,13 @@ function renderAccountControls(){
   const closeBtn=dialog.querySelector('.bx-dialog-close');
   if(closeBtn)closeBtn.setAttribute('aria-label',copy.close);
  }
- mountAccountPanel(root,{
+ accountPanelCleanup?.();
+ accountPanelCleanup=mountAccountPanel(root,{
   language:state.language,signedIn,account:signedInAccount,displayName:signedInName,
   hostNotice:authHostNotice(state.language),dialog,
   onIdentity:()=>{void refreshAccount({identity:true});},
   onAccountChanged:()=>{void refreshAccount();},
+  onAuthAction:action=>runAuthAction(action),
   onError:recordClientError
  });
  if(dialog?.open&&hadDialogFocus&&!dialog.contains(document.activeElement))firstDialogFocus()?.focus({preventScroll:true});
@@ -685,7 +702,90 @@ async function refreshAccount({identity=false}={}){
  }catch{/* keep the last known account */}
  renderAccountControls();
  if(nameChanged)dashboard?.update();
- if(identity)document.dispatchEvent(new Event('bursyar:identity'));
+ if(identity){document.dispatchEvent(new Event('bursyar:identity'));if(signedIn)void refreshPilotAccess();}
+}
+// Ask the server, not the sign-in screen, whether this account is enrolled.
+// Firebase authentication only proves who is signed in; private features stay
+// closed until /api/me answers enrolled:true for this exact session.
+async function refreshPilotAccess(){
+ if(!signedIn){setAuthCapability(null);setAuthBusy(null);setAuthSlow(false);return;}
+ const request=++capabilityRequest;
+ clearTimeout(capabilitySlowTimer);
+ setAuthSlow(false);
+ setAuthBusy('capability');
+ setAuthCapability({state:'checking',enrollment:'checking'});
+ capabilitySlowTimer=setTimeout(()=>{if(request===capabilityRequest&&signedIn)setAuthSlow(true);},AUTH_SLOW_MS);
+ let result;
+ try{
+  const capability=await getAccountCapability();
+  if(!capability?.authenticated){result={state:'session_expired',enrollment:'unknown'};}
+  else if(capability.enrolled===true){result={state:'enrolled',enrollment:capability.enrollment??'enrolled'};}
+  else if(capability.enrollment==='email_unverified'){
+   // If Firebase says the address is verified but the server still sees an
+   // unverified token, the session needs a fresh sign-in rather than showing
+   // "verify your email" to someone who already did.
+   const verifiedInClient=!!signedInAccount&&!signedInAccount.usesPassword||!!signedInAccount?.emailVerified;
+   result={state:verifiedInClient?'session_expired':'unverified',enrollment:'email_unverified'};
+  }else if(capability.reason==='unauthorized'||capability.status===401){result={state:'session_expired',enrollment:'unknown'};}
+  else if(capability.enrollment==='closed_pilot'||capability.enrollment==='not_enrolled'){result={state:'not_enrolled',enrollment:capability.enrollment};}
+  else{result={state:'error',enrollment:capability.enrollment??'unknown'};}
+ }catch(error){
+  result={state:'error',enrollment:'unknown'};
+  recordClientError('capability_probe',error);
+ }
+ if(request!==capabilityRequest||!signedIn)return;
+ clearTimeout(capabilitySlowTimer);
+ setAuthSlow(false);
+ setAuthCapability(result);
+ setAuthBusy(null);
+}
+// One handler for the persistent notice actions in the account panel and the
+// dashboard banner. State lives in auth-status.js, so remounting either surface
+// (dashboard routing, language change, another auth event) never loses it.
+async function runAuthAction(action){
+ if(!action)return;
+ if(action==='dismiss'){clearAuthNotice();setAuthActionMessage(null);return;}
+ if(action==='signOut'){
+  try{await withTimeout(signOut(),AUTH_ACTION_TIMEOUT_MS);}
+  catch(error){const key=emailAuthProblem(error);setAuthActionMessage({key});if(key!=='timeout')recordClientError('account_action',error);}
+  return;
+ }
+ if(action==='checkEnrollment'||action==='retryCapability'){await refreshPilotAccess();return;}
+ if(!signedInUid)return;
+ const email=signedInAccount?.email??'';
+ if(action==='resendVerification'){
+  setAuthBusy('verificationSend');setAuthActionMessage(null);
+  try{
+   await withTimeout(accountAction('sendVerification'),AUTH_ACTION_TIMEOUT_MS);
+   setAuthNotice({kind:'verificationSent',uid:signedInUid,email});
+  }catch(error){
+   const key=emailAuthProblem(error);
+   setAuthNotice({kind:'verificationSendFailed',uid:signedInUid,email,reason:key});
+   if(!['tooMany','network','timeout'].includes(key))recordClientError('verification_send',error);
+  }finally{setAuthBusy(null);}
+  return;
+ }
+ if(action==='checkVerification'){
+  setAuthBusy('verificationCheck');setAuthActionMessage(null);
+  let verified=false;
+  try{
+   const next=await withTimeout(accountAction('refreshVerification'),AUTH_ACTION_TIMEOUT_MS);
+   if(next?.emailVerified){
+    verified=true;
+    signedInAccount=next;signedInName=next.displayName;
+    setAuthNotice({kind:'emailVerified',uid:signedInUid,email:next.email||email});
+   }else setAuthActionMessage({key:'stillUnverified'});
+  }catch(error){
+   const key=emailAuthProblem(error);
+   setAuthActionMessage({key});
+   if(!['network','timeout','tooMany'].includes(key))recordClientError('verification_refresh',error);
+  }finally{setAuthBusy(null);}
+  if(verified){
+   renderAccountControls();
+   document.dispatchEvent(new Event('bursyar:identity'));
+   void refreshPilotAccess();
+  }
+ }
 }
 document.addEventListener('bursyar:account-updated',()=>{void refreshAccount();});
 document.addEventListener('bursyar:account-verified',()=>{void refreshAccount({identity:true});});
@@ -738,6 +838,7 @@ window.addEventListener('unhandledrejection',event=>recordClientError('unhandled
 try{render();renderAccountControls();syncPublicRoute({focus:false});revealHashTarget();}catch(error){recordClientError('render',error);showRecoveryCard();}
 onAuthChange(user=>{
  const wasSignedIn=signedIn;
+ const first=!authResolved;
  signedIn=!!user;
  signedInName=typeof user?.displayName==='string'?user.displayName.trim():'';
  signedInAccount=accountSummary(user);
@@ -746,6 +847,23 @@ onAuthChange(user=>{
  signedInUid=user?.uid;
  setCurrentAccountId(signedInUid);
  if(researchScopeChanged)document.dispatchEvent(new Event('bursyar:research-scope'));
+ if(signedIn){
+  if(first){
+   // A restored session is not a fresh sign-in: let the capability probe
+   // explain the state instead of claiming success.
+   clearAuthNotice();
+  }else{
+   const pending=authState().notice;
+   if(!pending||pending.uid!==user.uid){
+    setAuthNotice({kind:'signedIn',uid:user.uid,email:signedInAccount?.email??''});
+   }
+  }
+ }else{
+  capabilityRequest++;
+  clearTimeout(capabilitySlowTimer);
+  resetAuthStatus();
+  resetAccountPanelMemory();
+ }
  renderAccountControls();
  // Signing in must not throw away the work in progress: only send the user to
  // the dashboard from the landing page, not from a section they are using.
@@ -754,7 +872,7 @@ onAuthChange(user=>{
  if(!signedIn&&wasSignedIn&&isDashboardRoute(location.hash))history.replaceState(null,'','#top');
  dashboard?.sync(signedIn,true);
  dashboard?.update();
- if(signedIn)ensureMount('dashboard');
+ if(signedIn){void refreshPilotAccess();ensureMount('dashboard');}
  if(!authResolved){authResolved=true;promptDashboardSignIn();}
 }).catch(error=>{
  // Sign-in could not start (offline, blocked script, or not configured). The

@@ -306,6 +306,18 @@ html:has(.account-dialog[open]) {overflow:hidden}
 .site .account-dialog .bx-auth-secondary{background:var(--surface); color:var(--navy)}
 .site .account-dialog .bx-auth-badge{justify-self:start; margin:0; padding:2px 10px; border-radius:var(--r-pill); background:var(--ok-bg); color:var(--ok); font-weight:600; font-size:var(--text-caption)}
 .site .account-dialog .bx-auth-settings{display:inline-flex; align-items:center; justify-content:center; color:var(--navy); text-decoration:none; font-weight:600}
+.site .account-dialog .bx-auth-host-note{margin:0; padding:10px 12px; border:1px solid var(--line); border-radius:var(--r-sm); background:var(--paper-2); color:var(--ink); font-size:var(--text-caption); line-height:1.55}
+/* Persistent outcome block: an action result belongs beside the form, not in a
+   transient toast. Tones reuse the approved status palette. */
+.site .account-dialog .bx-auth-outcome{display:grid; gap:4px; padding:var(--s3); border:1px solid var(--line); border-inline-start:3px solid var(--navy); border-radius:var(--r-sm); background:var(--paper-2)}
+.site .account-dialog .bx-auth-outcome[hidden]{display:none}
+.site .account-dialog .bx-auth-outcome[data-tone="success"]{border-inline-start-color:var(--ok); background:var(--ok-bg)}
+.site .account-dialog .bx-auth-outcome[data-tone="warning"]{border-inline-start-color:var(--warn); background:var(--warn-bg)}
+.site .account-dialog .bx-auth-outcome[data-tone="error"]{border-inline-start-color:var(--bad); background:var(--bad-bg)}
+.site .account-dialog .bx-auth-outcome strong{color:var(--ink); font-size:var(--text-caption)}
+.site .account-dialog .bx-auth-outcome p{margin:0; color:var(--ink-2); font-size:var(--text-caption); line-height:1.55}
+.site .account-dialog .bx-auth-outcome-actions{display:flex; flex-wrap:wrap; gap:var(--s2); margin-block-start:var(--s1)}
+.site .account-dialog .bx-auth-outcome-actions button{inline-size:auto; min-block-size:44px; margin:0; padding:8px 12px; font-size:var(--text-caption); font-weight:600}
 .site .account-dialog .bx-auth-after:empty{display:none}
 @media(max-width:640px){
  .site .account-dialog {

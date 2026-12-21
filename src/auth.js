@@ -170,16 +170,23 @@ export async function getInferenceToken(){
 export async function getAccountCapability(){
  const {auth}=await getSession();
  if(!auth.currentUser)return {authenticated:false,enrolled:false,enrollment:'closed_pilot'};
- const token=await auth.currentUser.getIdToken();
+ let token;
+ try{token=await auth.currentUser.getIdToken();}
+ catch{return {authenticated:true,enrolled:false,enrollment:'unreachable',reason:'token'};
+ }
  try{
   // The free-tier backend can take most of a minute to answer its first request
   // after it idles out (BY-05). This probe is often that first request, so it
   // shares the document client's cold-start budget instead of reporting an
-  // enrolled account as unreachable after 20 seconds.
+  // enrolled account as unreachable after 20 seconds. The result keeps the HTTP
+  // status and failure kind so the UI can tell a backend outage from a closed
+  // pilot account without guessing.
   const response=await fetch('/api/me',{credentials:apiCredentials(),headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(FIRST_REQUEST_TIMEOUT_MS)});
-  if(!response.ok)return {authenticated:true,enrolled:false,enrollment:'unknown'};
-  return await response.json();
- }catch{
-  return {authenticated:true,enrolled:false,enrollment:'unreachable'};
+  if(!response.ok)return {authenticated:true,enrolled:false,enrollment:response.status===401?'unknown':'unreachable',reason:response.status===401?'unauthorized':'backend',status:response.status};
+  const body=await response.json();
+  if(!body||typeof body!=='object'||typeof body.enrolled!=='boolean')return {authenticated:true,enrolled:false,enrollment:'unreachable',reason:'backend',status:response.status};
+  return {...body,status:response.status};
+ }catch(error){
+  return {authenticated:true,enrolled:false,enrollment:'unreachable',reason:['TimeoutError','AbortError'].includes(error?.name)?'timeout':'network'};
  }
 }

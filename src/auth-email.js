@@ -75,6 +75,8 @@ export function emailAuthProblem(error) {
   case 'auth/invalid-action-code': return 'linkExpired';
   case 'auth/popup-closed-by-user':
   case 'auth/cancelled-popup-request': return 'cancelled';
+  case 'timeout':
+  case 'auth/timeout': return 'timeout';
   default: return error?.message === 'Firebase sign-in is not configured' ? 'configuration' : 'retry';
  }
 }

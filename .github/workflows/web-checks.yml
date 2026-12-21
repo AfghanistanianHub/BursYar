@@ -125,6 +125,11 @@ jobs:
       # The browser auth suite signs in, verifies and switches accounts through
       # the Auth emulator with the real SDK in English, Dari and Pashto.
       - run: npm run test:auth-browser
+      # Mission 22: persistent visible auth outcomes with delayed responses,
+      # remounts, failed verification-email delivery and server-authoritative
+      # pilot access, in EN/FA/PS (including registration -> verification ->
+      # sign-in -> dashboard -> sign-out).
+      - run: npm run test:auth-mission22-browser
       # The workspace inspection signs in through the Auth emulator with the real
       # SDK, renders every authenticated screen and scans it with axe.
       - run: npm run test:workspace

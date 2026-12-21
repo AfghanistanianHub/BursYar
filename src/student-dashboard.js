@@ -10,6 +10,7 @@ import {researchScholarships, researchSourceUrl} from './research-catalog.js';
 import {getSavedResearchIds,clearSavedResearch,syncResearchSaved} from './research-explorer.js';
 import {mountVerifications} from './verifications.js';
 import {getInferenceToken} from './auth.js';
+import {actionLabel,authState,describeAuthOutcome,subscribeAuthStatus} from './auth-status.js';
 import {documentRequest} from './document-request.js';
 import {accountId, awaitAccount, onAccountChange} from './account-scope.js';
 import {buildAssessmentPlan, planProgress, reassess, requirementState, SOURCE_PLAN_PREFIX } from './assessment-plan.js';
@@ -82,7 +83,7 @@ document.addEventListener('bursyar:reassess', () => {
  const button = document.querySelector('[data-plan-recheck]');
  if (button && !button.disabled) button.click();
 });
-export function mountStudentDashboard(root, {language, brand, languageLabel, skipLabel, getStatus, ensure = () => Promise.resolve(), getDisplayName = () => '', getAccount = () => null, onLeave = () => {}}) {
+export function mountStudentDashboard(root, {language, brand, languageLabel, skipLabel, getStatus, ensure = () => Promise.resolve(), getDisplayName = () => '', getAccount = () => null, onAuthAction = () => {}, onLeave = () => {}}) {
  const t = dashboardCopy[language] ?? dashboardCopy.en;
  const evidenceCopy = requirementStateCopy[language] ?? requirementStateCopy.en;
  const site = root.previousElementSibling;
@@ -118,6 +119,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    <nav class="dashboard-nav" aria-label="${t.navLabel ?? t.home}">${navigation}</nav>
    <main class="dashboard-main">
     <h1 id="dashboard-title" tabindex="-1"></h1>
+    <div id="auth-banner" class="auth-banner" role="status" aria-live="polite" hidden></div>
     <div class="dashboard-panel"></div>
    </main>
   </div>`;
@@ -132,8 +134,50 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  });
  const panel = root.querySelector('.dashboard-panel');
  const title = root.querySelector('h1');
+ const authBanner = root.querySelector('#auth-banner');
  // A single, always-present view title: an empty <h1> is a semantics defect.
  title.textContent = t.title;
+ // Sign-in outcomes must not hide inside the closed account menu. The banner
+ // sits in the page flow below the title and redraws from the shared store on
+ // every state change or remount.
+ function renderAuthBanner() {
+  if (!authBanner) return;
+  const account = getAccount();
+  const view = describeAuthOutcome(authState(), language, account);
+  if (!view) {
+   authBanner.hidden = true;
+   authBanner.replaceChildren();
+   return;
+  }
+  authBanner.hidden = false;
+  authBanner.dataset.tone = view.tone;
+  authBanner.dataset.kind = view.kind;
+  authBanner.setAttribute('role', view.tone === 'error' ? 'alert' : 'status');
+  authBanner.setAttribute('aria-busy', String(!!view.busy));
+  const titleNode = document.createElement('strong');
+  titleNode.className = 'auth-banner-title';
+  titleNode.textContent = view.title;
+  const bodyNode = document.createElement('p');
+  bodyNode.className = 'auth-banner-body';
+  bodyNode.dir = 'auto';
+  bodyNode.textContent = view.body;
+  authBanner.replaceChildren(titleNode, bodyNode);
+  if (view.actions?.length) {
+   const actions = document.createElement('div');
+   actions.className = 'auth-banner-actions';
+   for (const action of view.actions) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.authAction = action;
+    button.className = action === 'signOut' ? 'auth-banner-secondary' : 'auth-banner-primary';
+    button.textContent = actionLabel(language, action);
+    button.disabled = !!view.busy;
+    button.addEventListener('click', () => { void onAuthAction(action); });
+    actions.append(button);
+   }
+   authBanner.append(actions);
+  }
+ }
  const parked = new Map();
  let view;
  let reviewRequested = false;
@@ -1030,6 +1074,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   });
  }
  function sync(signedIn, focus = false) {
+  renderAuthBanner();
   if (journeyReviewRoute !== null && location.hash === journeyReviewRoute) {
    restoreTools();
    view = 'review';
@@ -1059,6 +1104,10 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   panel.replaceChildren();
   if (!view) {
    document.title = siteTitle;
+   // Leaving the dashboard (sign-out or a public route) must not keep the
+   // account menu open over the public page or over the next sign-in's banner.
+   // <details> has no close() method: clear its open state directly.
+   account.open = false;
    // Re-inserting an already attached control would remove it and drop focus
    // from the open account dialog; only bring it back from the dashboard.
    if (accountControls.parentElement !== originalAccount) originalAccount.insertBefore(accountControls, accountFooter);
@@ -1147,8 +1196,12 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   }
  };
  root.__dashboardCleanup?.();
+ const unsubscribeAuthStatus = subscribeAuthStatus(() => { if (root.isConnected) renderAuthBanner(); });
  root.addEventListener('click', onClick);
- root.__dashboardCleanup = () => root.removeEventListener('click', onClick);
+ root.__dashboardCleanup = () => {
+  root.removeEventListener('click', onClick);
+  unsubscribeAuthStatus();
+ };
  subscribeProfile(() => {
   // A detached dashboard (language switch rebuilt the shell) must not paint
   // into the removed document.
@@ -1181,6 +1234,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   refreshAccountViews();
  });
  return {sync, update() {
+  renderAuthBanner();
   // The provider name can arrive after the page was drawn.
   if (view === 'account' && getDisplayName() !== displayedName) refreshPersonalDetails();
   displayedName = getDisplayName();
