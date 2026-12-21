@@ -35,14 +35,14 @@ Shipped and verified:
 - Trilingual reader with RTL layout, language persistence and a skip link.
 - Evidence-first analysis: source excerpt → criterion → three-valued verdict (`met` / `not_met` / `unknown`), with signed source receipts and per-criterion provenance.
 - Deterministic reviewed-scholarship assessment that needs no model provider.
-- Private document and profile workflow (TXT only in production), with review history, export and erase.
+- Private document and profile workflow with local browser PDF/image extraction in the review deployment (TXT and reviewed extracted text; page-level provenance, progress and cancellation), review history, export and erase.
 - Credential-verification **requests** for 14 issuers, status tracking and withdrawal. No issuer connection exists; nothing is auto-verified.
-- Durable quotas and private storage through SQLite (local) or Supabase (hosted).
+- Durable quotas and private storage through SQLite (local) or Supabase (hosted). The live review backend still stores its SQLite file under ephemeral `/tmp`; Mission 24 prepares the isolated review-scoped migration in `docs/mission24/PERSISTENT-STORAGE.md` for owner-approved application.
 
 Deliberately not claimed:
 
 - No reviewed production scholarship catalog — listings are sample data and labelled as such.
-- No production PDF/image OCR; binary intake is rejected client-side, TXT is the supported path.
+- No server-side production PDF/image OCR and no binary upload to the backend; document originals stay in the browser and only reviewed extracted text is uploaded. The live production backend still enforces the pre-Mission-24 12 KB text cap.
 - No issuer-authenticated credential verification.
 - Dari/Persian and Pashto strings have **not** had fluent human review.
 - No general claim of successful live model inference. One owner-approved Meta request is recorded; startup reports `inferenceVerified: false` by design.

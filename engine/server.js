@@ -82,7 +82,7 @@ const verify=createFirebaseVerifier({
 });
 const buildCommit=resolveBuildCommit(env);
 const groqConsent=describeConsentSetup(config,{familyGrants:!!env.BURSYAR_FAMILY_GRANTS,documents:!!documents});
-const capabilities=Object.freeze({...describeCapabilities({build:{commit:buildCommit},providerConfigPresent:!!(env.BURSYAR_PROVIDER_CONFIG||env.BURSYAR_PROVIDER_JSON),providerEnabled:config.meta?.enabled===true,familyGrantsPresent:!!env.BURSYAR_FAMILY_GRANTS,metaAvailable:providers.meta?.available===true,spendingConfirmed:isSpendingConfirmed(env),spendingApproved:config.meta?.spendingApproved===true,policyRecordsConfigured:!!(env.BURSYAR_POLICY_RECORDS||env.BURSYAR_POLICY_RECORDS_JSON),documentsAvailable:!!documents,catalogAvailable:!!catalog}),groqConsent});
+const capabilities=Object.freeze({...describeCapabilities({build:{commit:buildCommit},providerConfigPresent:!!(env.BURSYAR_PROVIDER_CONFIG||env.BURSYAR_PROVIDER_JSON),providerEnabled:config.meta?.enabled===true,familyGrantsPresent:!!env.BURSYAR_FAMILY_GRANTS,metaAvailable:providers.meta?.available===true,spendingConfirmed:isSpendingConfirmed(env),spendingApproved:config.meta?.spendingApproved===true,policyRecordsConfigured:!!(env.BURSYAR_POLICY_RECORDS||env.BURSYAR_POLICY_RECORDS_JSON),documentsAvailable:!!documents,documentStoragePersistence:documents?.persistence,storageScope:documents?(isIsolatedReview?'review':(env.BURSYAR_STORAGE_SCOPE??'production')):undefined,catalogAvailable:!!catalog}),groqConsent});
 // Only an explicitly configured local scanner can authorize third-party analysis.
 // Missing or invalid configuration leaves deterministic features available and the gateway fail-closed.
 let privacyGuard,privacyConfigurationInvalid=false;

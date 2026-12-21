@@ -269,8 +269,8 @@ try {
   const full = textPdf([['x']]);
   await neg('08-corrupt', 'c.pdf', 'application/pdf', full.subarray(0, Math.floor(full.length / 2)), 'Invalid or unsupported PDF');
   await neg('09-encrypted', 'enc.pdf', 'application/pdf', encryptedPdf(), 'Invalid or unsupported PDF');
-  await neg('10-oversize', 'big.pdf', 'application/pdf', Buffer.concat([Buffer.from('%PDF-'), Buffer.alloc(6 * 1024 * 1024, 65)]), '5 MB');
-  await neg('11-six-pages', 'six.pdf', 'application/pdf', textPdf([['1'], ['2'], ['3'], ['4'], ['5'], ['6']]), '1 to 5 pages');
+  await neg('10-oversize', 'big.pdf', 'application/pdf', Buffer.concat([Buffer.from('%PDF-'), Buffer.alloc(21 * 1024 * 1024, 65)]), '20 MB');
+  await neg('11-over-page-limit', 'many.pdf', 'application/pdf', textPdf(Array.from({length:51},(_,i)=>[String(i+1)])), '1 to 50 pages');
   await neg('12-bad-sig', 'fake.png', 'image/png', Buffer.from('not-an-image-bytes!!'), 'Invalid image');
   await neg('13-bad-ext', 'run.exe', 'application/octet-stream', Buffer.from('MZ fake'), 'TXT, PDF, PNG, or JPEG');
   check('neg-writes', writes === writesBeforeNeg && !(await preview.isVisible()), `writes=${writes}`);

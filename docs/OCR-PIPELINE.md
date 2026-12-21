@@ -2,8 +2,10 @@
 
 BursYar reads PDF, PNG and JPEG documents in the student's browser. No document
 byte, image or scan is sent to the API, to a model provider or to a third party.
-Only the reviewed extracted text (12 KB maximum) is stored after explicit
-consent.
+Original file bytes stay local; only the reviewed extracted text (12 KB for TXT,
+up to 48 KB for locally extracted PDF/image text) is stored after explicit
+consent. Mission 24 limits and evidence are in
+`docs/mission24/PDF-PIPELINE-REMEDIATION.md`.
 
 This document records how the pipeline is built, what it provably does, and what
 it does not do.
@@ -47,12 +49,15 @@ Enforced in `src/document-extraction.js` before anything is stored:
 | Limit | Value |
 | --- | --- |
 | TXT | 12 KB, strict UTF-8, control characters rejected |
-| PDF / PNG / JPEG | 5 MB |
-| PDF pages | 1–5, else `pdfPageLimit` |
+| PDF / PNG / JPEG | 20 MiB (`20,971,520` bytes) |
+| PDF pages | 1–50, else `pdfPageLimit`; optional page selection (for example `2-4, 8` or Persian digits) |
+| PDF processing | bounded batches of 4 pages; per-page text layer or local OCR; cancellation via AbortSignal |
 | Image dimensions | ≤ 4500 px per side and ≤ 12,000,000 pixels (`imageDimensions`) |
-| Extracted text | 12 KB (`extractedTextTooLarge`) |
-| Wall-clock budget | one 30 s deadline covers read, decode, PDF parse, render and OCR |
+| Extracted text | 12 KB for TXT; 48 KB for PDF/image text (`extractedTextTooLarge`, never truncated) |
+| Wall-clock budget | one shared deadline covers read, decode, PDF parse, render and OCR (PDF default 300 s, max 900 s; image 60 s) |
 | OCR languages | `eng`, `fas`, `pus` only (`unsupportedOcrLanguage`) |
+| Upload request | backend accepts up to 48 KB extracted text and 160 KB JSON document body; TXT stays 12 KB |
+| Provenance | per-page method/chars/start/end ranges saved with the record; pending claims carry `sourcePage`; partial page selection is explicit |
 
 Failure handling: malformed or truncated PDFs fail with `invalidPdf`, encrypted
 PDFs are rejected by PDF.js rather than parsed as text, wrong signatures fail

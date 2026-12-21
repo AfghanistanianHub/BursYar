@@ -60,7 +60,10 @@
     "predev": "node scripts/prepare-ocr-assets.mjs",
     "prebuild": "node scripts/prepare-ocr-assets.mjs",
     "pretest": "node scripts/prepare-ocr-assets.mjs",
-    "test:auth-mission22-browser": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/mission22-auth-regression-browser.mjs\""
+    "test:auth-mission22-browser": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/mission22-auth-regression-browser.mjs\"",
+    "test:mission24-journey": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/mission24-student-journey.mjs\"",
+    "test:mission24-browser": "node verification/mission24-remediation-browser.mjs",
+    "test:mission24-widths": "node verification/mission24-widths-browser.mjs"
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "^5.3.0",

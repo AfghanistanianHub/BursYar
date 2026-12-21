@@ -3,14 +3,32 @@ import {DocumentStore,DocumentError} from './documents.js';
 import {createPrivateSupabaseRpc} from './private-supabase-rpc.js';
 const MAX_STATE=1024*1024;
 const unavailable=()=>new DocumentError(503);
+const RPC_NAMES=Object.freeze({
+ production:Object.freeze({read:'bursyar_document_read',compare:'bursyar_document_compare'}),
+ review:Object.freeze({read:'bursyar_review_document_read',compare:'bursyar_review_document_compare'})
+});
+// Review data must use its own RPC namespace so review snapshots can never be
+// read or written through the production functions.
+export function rpcNamesForScope(scope='production'){
+ if(scope!=='production'&&scope!=='review')throw Error('Invalid storage scope');
+ return RPC_NAMES[scope];
+}
 // Per-owner in-memory working copy backed by durable revision CAS. No cache/disk fallback.
 export class RemoteDocumentStore {
- constructor(config){Object.defineProperty(this,'rpc',{value:createPrivateSupabaseRpc(config,unavailable)});}
+ constructor(config){
+  const scope=config?.scope??'production';
+  const names=rpcNamesForScope(scope);
+  Object.defineProperty(this,'rpc',{value:createPrivateSupabaseRpc(config,unavailable)});
+  Object.defineProperty(this,'readRpcName',{value:names.read});
+  Object.defineProperty(this,'compareRpcName',{value:names.compare});
+  Object.defineProperty(this,'persistence',{value:scope==='review'?'supabase_review':'supabase',enumerable:true});
+  Object.defineProperty(this,'isolatedReview',{value:scope==='review',enumerable:true});
+ }
  owner(uid){if(typeof uid!=='string'||!uid||uid.length>128)throw new DocumentError(400);if(uid.startsWith('family:'))throw new DocumentError(403);return createHash('sha256').update(uid).digest('hex');}
  async run(uid,method,args,write=false){
   const owner=this.owner(uid);
   for(let attempt=0;attempt<(write?3:1);attempt++){
-   const row=await this.rpc('bursyar_document_read',{p_owner:owner});
+   const row=await this.rpc(this.readRpcName,{p_owner:owner});
    if(!row||!Number.isSafeInteger(row.revision)||row.revision<0||row.revision>=Number.MAX_SAFE_INTEGER||!Object.hasOwn(row,'state')||(row.revision===0)!==(row.state===null)||Buffer.byteLength(JSON.stringify(row.state))>MAX_STATE)throw unavailable();
    const working=DocumentStore.memory();let result,state;
    try{
@@ -25,7 +43,7 @@ export class RemoteDocumentStore {
    }finally{working.close();}
    if(!write)return result;
    if(Buffer.byteLength(JSON.stringify(state))>MAX_STATE)throw new DocumentError(413);
-   const committed=await this.rpc('bursyar_document_compare',{p_owner:owner,p_revision:row.revision,p_state:state});
+   const committed=await this.rpc(this.compareRpcName,{p_owner:owner,p_revision:row.revision,p_state:state});
    if(committed===true)return result;
    if(committed!==false)throw unavailable();
   }
