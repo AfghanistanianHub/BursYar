@@ -1,0 +1,121 @@
+{
+  "mode": "LOCAL_REAL_AUTH_EMULATOR_REAL_ENGINE_PERSISTENT_SQLITE_SYNTHETIC_DATA",
+  "hostedPreviewTested": false,
+  "liveGoogleSignInVerified": false,
+  "generatedAt": "2026-12-21T23:55:51.808Z",
+  "reportPath": "docs/mission24/evidence/raw/mission24-student-journey.json",
+  "screenshotDir": "docs/mission24/evidence/screenshots",
+  "steps": [
+    {
+      "step": "01-open-protected-preview",
+      "status": "pass",
+      "detail": "public student entry rendered"
+    },
+    {
+      "step": "02-register-email-account",
+      "status": "pass",
+      "detail": "Firebase synthetic account created; uid=AwHc9iBa…; emailVerified=false"
+    },
+    {
+      "step": "03-verify-email-and-enable-synthetic-pilot-access",
+      "status": "pass",
+      "detail": "verification email applied via emulator OOB link; /api/me confirms verified synthetic enrolled account"
+    },
+    {
+      "step": "05-upload-six-page-academic-pdf",
+      "status": "pass",
+      "detail": "6-page PDF extracted locally (not 1–5 limited); preview provenance=\"Extracted 6 of 6 pages (6 text layer, 0 OCR).\""
+    },
+    {
+      "step": "06-extract-and-review-document-information",
+      "status": "pass",
+      "detail": "2 claims with page-level provenance: Degree@Page 1, GPA (value, scale)@Page 4"
+    },
+    {
+      "step": "07-correct-uncertain-extracted-field",
+      "status": "pass",
+      "detail": "GPA corrected 3.1→3.6 before save; server fact gpa=3.6/4 user_declared/not_verified; review history source pages 1 and 4"
+    },
+    {
+      "step": "08-save-student-profile",
+      "status": "pass",
+      "detail": "profile saved; server targetDegree={\"value\":\"master\",\"origin\":\"user_declared\",\"verificationStatus\":\"not_verified\",\"reviewStatus\":\"confirmed_by_user\",\"claimIds\":[]}; document GPA retained"
+    },
+    {
+      "step": "09-find-scholarship",
+      "status": "pass",
+      "detail": "13 scholarship reference(s) rendered; 13 official source link(s) available"
+    },
+    {
+      "step": "10-evaluate-eligibility",
+      "status": "pass",
+      "detail": "deterministic eligibility result shown: \"1. Choose a reviewed scholarshipReviewed scholarshipsynthetic-local-testOpen source for independent verificationSource w\"; next step=\"Next: verify current policy and submit documents through the institution’s official channe\""
+    },
+    {
+      "step": "11-inspect-official-sources-and-evidence",
+      "status": "pass",
+      "detail": "document reader shows 6-page evidence provenance; public reference cross-check=\"The issuer name appears on this public page. This does not authenticate your individual document. https://example.edu/aw\"; 13 official source link(s)"
+    },
+    {
+      "step": "12-save-scholarship",
+      "status": "pass",
+      "detail": "saved scholarship reference \"chevening-2027\" with aria-pressed=true; queued for account sync"
+    },
+    {
+      "step": "13-generate-preparation-plan",
+      "status": "pass",
+      "detail": "saved scholarship synced to account (1 id); preparation plan card rendered for synthetic-local-test; 0 generated barrier step(s)"
+    },
+    {
+      "step": "14-add-and-complete-personal-task",
+      "status": "pass",
+      "detail": "personal task \"Portfolio PDF\" completed (done) and synced to the account; taskId=task-a39b0344-0140-4846-8ddf-a49a3b5c1bc8"
+    },
+    {
+      "step": "15-reload-browser",
+      "status": "pass",
+      "detail": "full browser reload restored the signed-in session, preparation plan and completed task"
+    },
+    {
+      "step": "16a-signed-out",
+      "status": "pass",
+      "detail": "dashboard hidden, public site restored"
+    },
+    {
+      "step": "16b-backend-restarted",
+      "status": "pass",
+      "detail": "new API process and DocumentStore opened from the same SQLite file"
+    },
+    {
+      "step": "16-sign-out-restart-backend-and-sign-in-again",
+      "status": "pass",
+      "detail": "signed out through the UI; backend restarted on the same database; signed in again with email/password in a fresh browser context"
+    },
+    {
+      "step": "17-confirm-authorized-data-preserved",
+      "status": "pass",
+      "detail": "after fresh-context sign-in + backend restart: profile targetDegree=master, GPA=3.6/4; 1 document(s); 1 saved scholarship(s); plan task Portfolio PDF=done"
+    },
+    {
+      "step": "18-delete-synthetic-document",
+      "status": "pass",
+      "detail": "synthetic document deleted after explicit second confirmation; GET returns 404; derived GPA removed; user-owned target degree retained"
+    },
+    {
+      "step": "19-verify-deletion-and-account-isolation",
+      "status": "pass",
+      "detail": "second synthetic account (student.journey.other@example.test) sees no documents, empty profile and no saved scholarships; direct fetch of first account's document returns 404"
+    },
+    {
+      "step": "20-accessibility-and-no-console-errors",
+      "status": "pass",
+      "detail": "0 axe WCAG A/AA violations on final dashboard view; 0 page/console errors across journey"
+    },
+    {
+      "step": "result",
+      "status": "pass",
+      "detail": "21 journey checks completed"
+    }
+  ],
+  "consoleErrors": []
+}

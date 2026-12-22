@@ -36,7 +36,7 @@ test('PDF readable text remains bounded and does not require OCR or contact infe
  assert.equal(ocrCalls,0);assert.equal(destroyed,true);
 });
 test('PDF page limits and malformed PDF fail before saving',async()=>{
- await assert.rejects(()=>extractDocumentText(pdf(),{pdfLoader:async()=>({GlobalWorkerOptions:{},getDocument:()=>({promise:Promise.resolve({numPages:6,destroy:async()=>{}})})})}),e=>e.code==='pdfPageLimit');
+ await assert.rejects(()=>extractDocumentText(pdf(),{pdfLoader:async()=>({GlobalWorkerOptions:{},getDocument:()=>({promise:Promise.resolve({numPages:51,destroy:async()=>{}})})})}),e=>e.code==='pdfPageLimit');
  await assert.rejects(()=>extractDocumentText(pdf(),{pdfLoader:async()=>{throw Error('offline')}}),e=>e.code==='extractionUnavailable');
 });
 test('OCR is local-only, bounded, worker is terminated on success and failure',async()=>{
@@ -79,7 +79,15 @@ test('scanned PDF pages use bounded local OCR in the selected language and alway
  }});
  try{
   const result=await extractDocumentText(pdf('synthetic'),{pdfLoader,ocrLoader,ocrLanguage:'pus'});
-  assert.deepEqual(result,{text:'Degree: master\nGPA: 4.2/5',method:'local_pdf_text_or_ocr'});
+  assert.equal(result.text,'Degree: master\nGPA: 4.2/5');
+  assert.equal(result.method,'local_pdf_text_or_ocr');
+  assert.deepEqual(result.pageProvenance,{
+   pageCount:2,selectedPages:[1,2],partial:false,
+   pages:[
+    {page:1,method:'text',chars:'Degree: master'.length,start:0,end:'Degree: master'.length},
+    {page:2,method:'ocr',chars:'GPA: 4.2/5'.length,start:'Degree: master'.length+1,end:'Degree: master'.length+1+'GPA: 4.2/5'.length}
+   ]
+  });
   assert.equal(ocrLanguage,'pus');
   assert.ok(ocrInput);
   assert.equal(terminated,1);
@@ -312,8 +320,15 @@ test('scanned Pashto PDF retries only the empty page on the same worker',async()
   terminate(){terminated++;}
  })});
  try{
-  assert.deepEqual(await extractDocumentText(pdf(),{ocrLanguage:'pus',pdfLoader,ocrLoader}),{
-   text:'لېسانس\nد زده کړو سند',method:'local_pdf_text_or_ocr'
+  const scanned=await extractDocumentText(pdf(),{ocrLanguage:'pus',pdfLoader,ocrLoader});
+  assert.equal(scanned.text,'لېسانس\nد زده کړو سند');
+  assert.equal(scanned.method,'local_pdf_text_or_ocr');
+  assert.deepEqual(scanned.pageProvenance,{
+   pageCount:2,selectedPages:[1,2],partial:false,
+   pages:[
+    {page:1,method:'ocr',chars:'لېسانس'.length,start:0,end:'لېسانس'.length},
+    {page:2,method:'ocr',chars:'د زده کړو سند'.length,start:'لېسانس'.length+1,end:'لېسانس'.length+1+'د زده کړو سند'.length}
+   ]
   });
   assert.deepEqual(calls.map(x=>x.options),[undefined,{tessedit_pageseg_mode:'11'},undefined]);
   assert.equal(calls[0].input,calls[1].input);

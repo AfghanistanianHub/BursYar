@@ -1,0 +1,34 @@
+npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> bursyar-web@1.0.0 test:mission24-journey
+> firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth "node verification/mission24-student-journey.mjs"
+
+i  emulators: Starting emulators: auth
+i  emulators: Detected demo project ID "demo-bursyar", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  Running script: node verification/mission24-student-journey.mjs
+PASS 01-open-protected-preview — public student entry rendered
+i  To verify the email address student.journey@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=ymMxGSOm_3SVUQXpg5WO7if8VxFqLGBeWUQhF71RoeI1xTiPytf5zn&apiKey=fake-api-key&continueUrl=http%3A%2F%2F127.0.0.1%3A5173%2F%23dashboard%2Faccount
+PASS 02-register-email-account — Firebase synthetic account created; uid=0AZHdlvD…; emailVerified=false
+PASS 03-verify-email-and-enable-synthetic-pilot-access — verification email applied via emulator OOB link; /api/me confirms verified synthetic enrolled account
+PASS 05-upload-six-page-academic-pdf — 6-page PDF extracted locally (not 1–5 limited); preview provenance="Extracted 6 of 6 pages (6 text layer, 0 OCR)."
+PASS 06-extract-and-review-document-information — 2 claims with page-level provenance: Degree@Page 1, GPA (value, scale)@Page 4
+PASS 07-correct-uncertain-extracted-field — GPA corrected 3.1→3.6 before save; server fact gpa=3.6/4 user_declared/not_verified; review history source pages 1 and 4
+PASS 08-save-student-profile — profile saved; server targetDegree={"value":"master","origin":"user_declared","verificationStatus":"not_verified","reviewStatus":"confirmed_
+PASS 09-find-scholarship — 13 scholarship reference(s) rendered; 13 official source link(s) available
+PASS 10-evaluate-eligibility — deterministic eligibility result shown: "1. Choose a reviewed scholarshipReviewed scholarshipsynthetic-local-testOpen source for independent
+PASS 11-inspect-official-sources-and-evidence — document reader shows 6-page evidence provenance; public reference cross-check="The issuer name appears on this public page. This does not a
+PASS 12-save-scholarship — saved scholarship reference "chevening-2027" with aria-pressed=true; queued for account sync
+PASS 13-generate-preparation-plan — saved scholarship synced to account (1 id); preparation plan card rendered for synthetic-local-test; 0 generated barrier step(s)
+PASS 14-add-and-complete-personal-task — personal task "Portfolio PDF" completed (done) and synced to the account; taskId=task-f9efadf3-d186-4eed-b1f3-a669f0c7ecd3
+PASS 15-reload-browser — full browser reload restored the signed-in session, preparation plan and completed task
+PASS 16-sign-out-restart-backend-and-sign-in-again — signed out through the UI; backend restarted on the same database; signed in again with email/password in a fresh browser context
+PASS 17-confirm-authorized-data-preserved — after fresh-context sign-in + backend restart: profile targetDegree=master, GPA=3.6/4; 1 document(s); 1 saved scholarship(s); plan task Port
+PASS 18-delete-synthetic-document — synthetic document deleted after explicit second confirmation; GET returns 404; derived GPA removed; user-owned target degree retained
+PASS 19-verify-deletion-and-account-isolation — second synthetic account (student.journey.other@example.test) sees no documents, empty profile and no saved scholarships; direct fetch of fi
+PASS 20-accessibility-and-no-console-errors — 0 axe WCAG A/AA violations on final dashboard view; 0 page/console errors across journey
+MISSION 24 STUDENT JOURNEY PASSED
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

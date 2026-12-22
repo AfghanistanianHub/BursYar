@@ -34,42 +34,42 @@ try{for(const language of ['en','fa','ps']){
  const form=page.locator('#documents > form'),file=form.locator('input[type=file]'),consent=form.locator('input[type=checkbox]'),status=page.locator('#documents > [role=status]');
  await consent.check();
  for(const [name,buffer]of [['scan.pdf',Buffer.from('pdf')],['large.txt',Buffer.alloc(12001,65)],['empty.txt',Buffer.from(' \n')],['invalid.txt',Buffer.from([0xc3,0x28])]]){
-  await file.setInputFiles({name,mimeType:'text/plain',buffer});await form.locator('button').click();await expect(status).not.toBeEmpty();expect(uploads).toBe(0);
+  await file.setInputFiles({name,mimeType:'text/plain',buffer});await form.locator('button[type="submit"]').click();await expect(status).not.toBeEmpty();expect(uploads).toBe(0);
  }
  await file.setInputFiles({name:'synthetic.txt',mimeType:'text/plain',buffer:Buffer.from('SYNTHETIC TEST ONLY\nDegree: bachelor\nGPA: 3.4/4\nTOEFL iBT: overall=100; listening=25; reading=25; writing=25; speaking=25')});
  let finish;releaseUpload=new Promise(resolve=>finish=resolve);
- await form.locator('button').click();await expect(page.locator('#documents')).toHaveAttribute('aria-busy','true');await expect(form.locator('button')).toBeDisabled();finish();releaseUpload=null;
+ await form.locator('button[type="submit"]').click();await expect(page.locator('#documents')).toHaveAttribute('aria-busy','true');await expect(form.locator('button[type="submit"]')).toBeDisabled();finish();releaseUpload=null;
  await expect(page.locator('.document-claim')).toHaveCount(3);expect(uploads).toBe(1);
- const review=page.locator('#documents > div > form');await review.locator('button').click();expect(reviews).toBe(0);expect(documents.profile(uid)).toEqual({});
- const choices=page.locator('.document-claim select');await choices.nth(0).selectOption('correct');await page.locator('.document-claim').nth(0).locator('input').fill('master');await choices.nth(1).selectOption('reject');await choices.nth(2).selectOption('accept');await review.locator('button').click();
+ const review=page.locator('#documents > div > form');await review.locator('button[type="submit"]').click();expect(reviews).toBe(0);expect(documents.profile(uid)).toEqual({});
+ const choices=page.locator('.document-claim select');await choices.nth(0).selectOption('correct');await page.locator('.document-claim').nth(0).locator('input').fill('master');await choices.nth(1).selectOption('reject');await choices.nth(2).selectOption('accept');await review.locator('button[type="submit"]').click();
  await expect(page.locator('.document-claim')).toHaveCount(0);
  const profile=documents.profile(uid);expect(profile.degree.value).toBe('master');expect(profile.degree.origin).toBe('user_declared');expect(profile.gpa).toBeUndefined();expect(profile.languageTest.value.test).toBe('TOEFL iBT');expect(profile.languageTest.verificationStatus).toBe('not_verified');
  await expect(page).toHaveURL(/#documents-mount$/);await page.reload();await expect(page.locator('html[data-view="tools"]')).toBeAttached();await expect(page.locator('#documents > form')).toBeVisible();await page.locator('#documents [data-action="refresh-library"]').click();await expect.poll(async()=>page.locator('#documents > fieldset select option').count(),{timeout:20000}).toBeGreaterThanOrEqual(1);await page.locator('#documents [data-action="open-document"]').click();await expect(page.locator('.document-source')).toContainText('SYNTHETIC TEST ONLY');
  await confirmDelete();await expect(page.locator('.document-source')).toHaveCount(0);expect(documents.list(uid)).toHaveLength(0);expect(documents.profile(uid)).toEqual({});
  // A GPA correction must support changing BOTH the score and its scale.
  const secondForm=page.locator('#documents > form');await secondForm.locator('input[type=checkbox]').check();
- await secondForm.locator('.document-paste summary').click();await secondForm.locator('textarea').fill('SYNTHETIC TEST ONLY\nGPA: 3.4/4');await expect(secondForm.locator('input[type=file]')).toBeDisabled();await secondForm.locator('button').click();
+ await secondForm.locator('.document-paste summary').click();await secondForm.locator('textarea').fill('SYNTHETIC TEST ONLY\nGPA: 3.4/4');await expect(secondForm.locator('input[type=file]')).toBeDisabled();await secondForm.locator('button[type="submit"]').click();
  await expect(page.locator('.document-claim')).toHaveCount(1);
  // Closing the paste box after a save must not move the steps back to upload.
  await page.evaluate(()=>new Promise(resolve=>setTimeout(resolve,100)));await expect(page.locator('#documents')).toHaveAttribute('data-document-stage','review');
  await page.locator('.document-claim select').selectOption('correct');
  await page.locator('.document-claim input').nth(1).fill('5');await page.locator('.document-claim input').nth(0).fill('4.5');
  expect(await page.locator('.document-claim input').nth(0).evaluate(el=>el.validity.valid)).toBe(true);
- await page.locator('#documents > div > form button').click();await expect(page.locator('.document-claim')).toHaveCount(0);
+ await page.locator('#documents > div > form button[type="submit"]').click();await expect(page.locator('.document-claim')).toHaveCount(0);
  expect(documents.profile(uid).gpa.value).toEqual({gpa:4.5,scale:5});
  await confirmDelete();await expect(page.locator('.document-source')).toHaveCount(0);
  // A save also closes the paste box, so the next upload goes through the file control.
  await expect(secondForm.locator('.document-paste')).not.toHaveAttribute('open','');await expect(secondForm.locator('textarea')).toBeDisabled();
  // Each save clears consent; this upload is consented to again.
  await secondForm.locator('input[type=checkbox]').check();
- await secondForm.locator('input[type=file]').setInputFiles({name:'synthetic-conflict.txt',mimeType:'text/plain',buffer:Buffer.from('SYNTHETIC TEST ONLY\nDegree: bachelor\nDegree: master')});await secondForm.locator('button').click();
+ await secondForm.locator('input[type=file]').setInputFiles({name:'synthetic-conflict.txt',mimeType:'text/plain',buffer:Buffer.from('SYNTHETIC TEST ONLY\nDegree: bachelor\nDegree: master')});await secondForm.locator('button[type="submit"]').click();
  await expect(page.locator('#documents > div > .document-conflict')).toContainText({en:'Conflicting values',fa:'مقادیر متعارض',ps:'متضاد ارزښتونه'}[language]);
  await expect(page.locator('.document-claim')).toHaveCount(0);expect(documents.profile(uid)).toEqual({});
  await confirmDelete();await expect(page.locator('.document-source')).toHaveCount(0);
  // The server commits but the response is lost: never silently re-submit.
  const uploadsBeforeLoss=uploads;dropNextUpload=true;
  await secondForm.locator('input[type=checkbox]').check();
- await secondForm.locator('.document-paste summary').click();await secondForm.locator('textarea').fill('SYNTHETIC LOST RESPONSE TEST ONLY\nDegree: bachelor');await secondForm.locator('button').click();
+ await secondForm.locator('.document-paste summary').click();await secondForm.locator('textarea').fill('SYNTHETIC LOST RESPONSE TEST ONLY\nDegree: bachelor');await secondForm.locator('button[type="submit"]').click();
  await expect(status).toContainText({en:'Your change may already be saved',fa:'ممکن است تغییر شما ذخیره شده باشد',ps:'ښايي بدلون خوندي شوی وي'}[language]);
  expect(documents.list(uid)).toHaveLength(1);expect(uploads).toBe(uploadsBeforeLoss+1);
  await page.locator('#documents [data-action="refresh-library"]').click();await expect.poll(async()=>page.locator('#documents > fieldset select option').count(),{timeout:20000}).toBeGreaterThanOrEqual(1);await page.locator('#documents [data-action="open-document"]').click();await expect(page.locator('.document-source')).toContainText('SYNTHETIC LOST RESPONSE TEST ONLY');

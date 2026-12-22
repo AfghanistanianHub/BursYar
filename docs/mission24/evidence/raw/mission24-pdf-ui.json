@@ -1,0 +1,38 @@
+{
+  "mode": "BROWSER_REAL_PDFJS_REAL_LOCAL_API_MOCK_IDENTITY",
+  "liveBackendVerified": false,
+  "passed": true,
+  "generatedAt": "2026-12-22T00:00:24.029Z",
+  "cases": [
+    {
+      "id": "page-selection-partial-provenance",
+      "status": "pass",
+      "detail": "4 of 10 pages saved with explicit partial notice; claims mapped to pages 2 and 4; stored provenance selectedPages=[2,3,4,8]"
+    },
+    {
+      "id": "invalid-page-selection",
+      "status": "pass",
+      "detail": "out-of-range page 11 rejected with localized guidance; zero writes"
+    },
+    {
+      "id": "fifty-page-pdf-ui",
+      "status": "pass",
+      "detail": "50-page PDF extracted through the real UI/PDF.js; preview shows 50 of 50 pages and no partial notice; discarded without write"
+    },
+    {
+      "id": "progress-and-cancellation",
+      "status": "pass",
+      "detail": "sparse selection 2, 8, 9 reported document pages 2 and 8 of 10; progress bar max/value matched; cancel button stayed enabled; cancellation stopped extraction, hid controls and wrote nothing"
+    },
+    {
+      "id": "legacy-backend-guidance",
+      "status": "pass",
+      "detail": "21440-byte extraction rejected by simulated old 12 KB backend; localized guidance shown; selecting pages 1-3 saved successfully with explicit partial provenance"
+    },
+    {
+      "id": "edited-preview-provenance",
+      "status": "pass",
+      "detail": "length-changing preview edit saved successfully with explicit provenance-cleared notice; stored document has no stale pageProvenance or page-number claims"
+    }
+  ]
+}

@@ -978,12 +978,28 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   const actions = document.createElement('div');
   actions.className = 'dashboard-saved-actions';
   actions.append(browse,syncButton,clear);
+  // Re-renders happen after async sync work (and on clear) while the student
+  // may still have focus on a control in this panel. Restore it instead of
+  // dropping keyboard focus to the document body.
+  const focused = panel.contains(document.activeElement) ? document.activeElement : null;
+  const focusKey = focused?.matches('.dashboard-saved-empty a') ? '.dashboard-saved-empty a'
+   : focused?.matches('[data-saved-clear]') ? '[data-saved-clear]' : null;
+  const focusedLink = focusKey ? null : focused?.tagName === 'A' ? focused : null;
+  const focusLinks = focusedLink ? [...panel.querySelectorAll('a')] : [];
+  const focusIndex = focusedLink ? focusLinks.indexOf(focusedLink) : -1;
+  const focusHref = focusedLink?.getAttribute('href') ?? null;
   if (!rows.length) {
    const empty = document.createElement('section');
    empty.className = 'dashboard-saved-empty';
    empty.append(list,note,actions);
    panel.replaceChildren(empty,status);
   } else panel.replaceChildren(list,note,actions,status);
+  if (focusKey) panel.querySelector(focusKey)?.focus({preventScroll:true});
+  else if (focusIndex >= 0) {
+   const nextLinks = [...panel.querySelectorAll('a')];
+   const matching = focusHref ? nextLinks.find(link => link.getAttribute('href') === focusHref) : null;
+   (matching ?? nextLinks[Math.min(focusIndex,nextLinks.length - 1)])?.focus({preventScroll:true});
+  }
   if (account && !autoSavedSync.has(account)) {
    autoSavedSync.add(account);
    void runSavedSync();
@@ -1244,18 +1260,8 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    renderHome();
    if (index >= 0) panel.querySelectorAll('a')[index]?.focus({preventScroll:true});
   } else if (view === 'saved') {
-   // Saved research updates may arrive while keyboard users are browsing this panel.
-   // Preserve focus on the matching source or browse link across DOM replacement.
-   const focused = panel.contains(document.activeElement) ? document.activeElement : null;
-   const links = [...panel.querySelectorAll('a')];
-   const index = links.indexOf(focused);
-   const href = focused?.getAttribute('href');
+   // renderSaved() preserves focus on the matching source/browse link itself.
    renderSaved();
-   if (index >= 0) {
-    const nextLinks = [...panel.querySelectorAll('a')];
-    const matching = href ? nextLinks.find(link => link.getAttribute('href') === href) : null;
-    (matching ?? nextLinks[Math.min(index,nextLinks.length - 1)])?.focus({preventScroll:true});
-   }
   }
  }};
 }

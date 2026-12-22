@@ -2094,6 +2094,214 @@
       "fa": "بورسیه‌های ذخیره‌شده با حساب شما همگام شدند.",
       "ps": "ساتل شوي بورسونه ستاسو له حساب سره همغږي شول.",
       "status": "PENDING"
+    },
+    {
+      "key": "note",
+      "en": "TXT up to 12 KB · PDF up to 50 pages and 20 MB · PNG/JPEG up to 20 MB",
+      "fa": "TXT تا ۱۲ کیلوبایت · PDF تا ۵۰ صفحه و ۲۰ مگابایت · PNG/JPEG تا ۲۰ مگابایت",
+      "ps": "TXT تر ۱۲ کیلوبایټو · PDF تر ۵۰ پاڼو او ۲۰ مېګابایټو · PNG/JPEG تر ۲۰ مېګابایټو",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "privacyNote",
+      "en": "Your browser extracts text locally. Only reviewed text (up to 48 KB for PDFs and images; 12 KB for TXT) is saved with your consent. Check OCR for errors, especially in Dari and Pashto. This review cannot verify authenticity.",
+      "fa": "مرورگر شما متن را استخراج می‌کند. فقط متن بازبینی‌شده (تا ۴۸ کیلوبایت برای PDF و تصویر؛ تا ۱۲ کیلوبایت برای TXT) با رضایت شما ذخیره می‌شود. متن را به‌ویژه در دری و پشتو برای خطاهای OCR بررسی کنید. این بررسی اصالت سند را تأیید نمی‌کند.",
+      "ps": "ستاسو براوزر متن په ځايي ډول راباسي. یوازې بیاکتل شوی متن (تر ۴۸ کیلوبایټو د PDF او انځور لپاره؛ تر ۱۲ کیلوبایټو د TXT لپاره) ستاسو په اجازه ساتل کېږي. د OCR تېروتنې په ځانګړي ډول په دري او پښتو کې وګورئ. دا کتنه د سند اصالت نه ثابتوي.",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "pdfPageLimit",
+      "en": "PDFs must have 1 to 50 pages.",
+      "fa": "فایل PDF باید بین ۱ تا ۵۰ صفحه باشد.",
+      "ps": "PDF باید له ۱ څخه تر ۵۰ پاڼو پورې وي.",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "extractedTextTooLarge",
+      "en": "Extracted text exceeds 48 KB. Select fewer pages, then try again.",
+      "fa": "متن استخراج‌شده بیشتر از ۴۸ کیلوبایت است. صفحات کمتری انتخاب کنید و دوباره تلاش کنید.",
+      "ps": "ایستل شوی متن له ۴۸ کیلوبایټو ډېر دی. لږې پاڼې وټاکئ او بیا هڅه وکړئ.",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "extractionUnavailable",
+      "en": "Local PDF/OCR extraction is unavailable or took too long. Check your connection, select fewer pages, or paste document text.",
+      "fa": "ابزار محلی خواندن PDF/OCR در دسترس نیست یا زمان آن تمام شد. اتصال را بررسی کنید، صفحات کمتری انتخاب کنید یا متن سند را وارد کنید.",
+      "ps": "د PDF/OCR ځايي لوستونکی نشته یا وخت یې پای ته ورسېد. اړیکه وڅېړئ، لږې پاڼې وټاکئ یا متن ولیکئ.",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "fileTooLarge",
+      "en": "TXT is limited to 12 KB; PDFs and images to 20 MB.",
+      "fa": "حداکثر TXT دوازده کیلوبایت و PDF/تصویر بیست مگابایت است.",
+      "ps": "د TXT حد ۱۲ KB او د PDF/انځور حد ۲۰ MB دی.",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "pagesLabel",
+      "en": "Pages to extract (PDF only)",
+      "fa": "صفحات برای استخراج (فقط PDF)",
+      "ps": "د ایستلو پاڼې (یوازې PDF)",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "pagesHint",
+      "en": "Leave empty for all pages. Example: 1-10, 12",
+      "fa": "برای همهٔ صفحات خالی بگذارید. نمونه: ۱-۱۰، ۱۲",
+      "ps": "د ټولو پاڼو لپاره یې خالي پرېږدئ. بېلګه: ۱-۱۰، ۱۲",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "pagesPlaceholder",
+      "en": "All pages",
+      "fa": "همهٔ صفحات",
+      "ps": "ټولې پاڼې",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "invalidPageSelection",
+      "en": "Enter page numbers within the document, for example 1-10, 12.",
+      "fa": "شمارهٔ صفحات را در محدودهٔ سند وارد کنید؛ برای نمونه ۱-۱۰، ۱۲.",
+      "ps": "د سند په حد کې د پاڼو شمېرې ولیکئ؛ بېلګه ۱-۱۰، ۱۲.",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "preparingPdf",
+      "en": "Opening PDF and reading page count…",
+      "fa": "باز کردن PDF و خواندن شمار صفحات…",
+      "ps": "PDF پرانیستل کېږي او د پاڼو شمېر لوستل کېږي…",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "extractProgress",
+      "en": "Extracting page {page} of {total}…",
+      "fa": "استخراج صفحهٔ {page} از {total}…",
+      "ps": "د {total} پاڼو له {page} پاڼه ایستل کېږي…",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "extractOcrProgress",
+      "en": "Reading scan page {page} of {total}…",
+      "fa": "خواندن صفحهٔ اسکن‌شدهٔ {page} از {total}…",
+      "ps": "د {total} سکن پاڼو له {page} پاڼه لوستل کېږي…",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "cancelExtraction",
+      "en": "Cancel extraction",
+      "fa": "لغو استخراج",
+      "ps": "ایستل لغوه کول",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "extractionCancelled",
+      "en": "Extraction cancelled. Nothing was saved.",
+      "fa": "استخراج لغو شد. چیزی ذخیره نشد.",
+      "ps": "ایستل لغوه شو. هېڅ شی نه دی ساتل شوی.",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "extractedSummary",
+      "en": "Extracted {pages} of {total} pages ({text} text layer, {ocr} OCR).",
+      "fa": "صفحه‌های {pages} از {total} استخراج شد ({text} از لایهٔ متن، {ocr} با OCR).",
+      "ps": "د {total} پاڼو له {pages} پاڼې ایستل شوې ({text} د متن پرت، {ocr} په OCR).",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "emptyPagesNote",
+      "en": "{count} selected page(s) returned no text and are left blank.",
+      "fa": "{count} صفحهٔ انتخاب‌شده متنی نداشت و خالی مانده است.",
+      "ps": "{count} ټاکل شوې پاڼې متن ونه لرل او خالي پاتې شوې.",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "partialExtraction",
+      "en": "Partial extraction: only pages {pages} of {total} were extracted. Other pages are not included.",
+      "fa": "استخراج جزئی: فقط صفحه‌های {pages} از {total} استخراج شد. صفحه‌های دیگر شامل نیست.",
+      "ps": "جزوي ایستل: یوازې د {total} پاڼو له {pages} پاڼې ایستل شوې. نورې پاڼې نه دي شاملې.",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "pageProvenance",
+      "en": "PDF: {total} pages · extracted {selected} ({mode})",
+      "fa": "PDF: {total} صفحه · استخراج‌شده: {selected} ({mode})",
+      "ps": "PDF: {total} پاڼې · ایستل شوې: {selected} ({mode})",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "pageModeText",
+      "en": "text layer",
+      "fa": "لایهٔ متن",
+      "ps": "د متن پرت",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "pageModeOcr",
+      "en": "OCR",
+      "fa": "OCR (خوانش تصویر)",
+      "ps": "OCR (د انځور لوستل)",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "pageModeMixed",
+      "en": "text layer + OCR",
+      "fa": "لایهٔ متن + OCR",
+      "ps": "د متن پرت + OCR",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "sourcePage",
+      "en": "Page {page}",
+      "fa": "صفحهٔ {page}",
+      "ps": "پاڼه {page}",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "key": "backendTextLimit",
+      "en": "The review server still refused this text size (it may run the 12 KB limit). Select fewer pages and try again.",
+      "fa": "سرور بازبینی هنوز این حجم متن را نپذیرفت (ممکن است حد ۱۲ کیلوبایتی فعال باشد). صفحه‌های کمتری انتخاب کنید و دوباره تلاش کنید.",
+      "ps": "د بیاکتنې سرور لا هم دا اندازه متن رد کړ (ښايي د ۱۲ کیلوبایټو حد ولري). لږې پاڼې وټاکئ او بیا هڅه وکړئ.",
+      "source": "src/documents.js",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/documents.js",
+      "key": "provenanceClearedAfterEdit",
+      "en": "Page provenance will not be saved because the text length changed after extraction. Check the corrected text carefully; saved claims will not carry page numbers.",
+      "fa": "چون طول متن پس از استخراج تغییر کرد، وابستگی صفحه‌ها ذخیره نمی‌شود. متن اصلاح‌شده را با دقت بررسی کنید؛ ادعاهای ذخیره‌شده شمارهٔ صفحه نخواهند داشت.",
+      "ps": "ځکه چې د متن اوږدوالی له ایستلو وروسته بدل شو، د پاڼو معلومات به ونه ساتل شي. سم شوی متن په دقت وګورئ؛ ساتل شوې ادعاوې به د پاڼې شمېره ونه لري.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/documents.js",
+      "key": "storageLimitError",
+      "en": "This change could not be saved because your account storage is full. Delete a document or plan you no longer need, then try again.",
+      "fa": "این تغییر ذخیره نشد چون ظرفیت ذخیره‌سازی حساب شما پر شده است. سند یا پلانی را که دیگر لازم ندارید حذف کنید و دوباره تلاش کنید.",
+      "ps": "دا بدلون ونه ساتل شو ځکه ستاسو د حساب د ساتلو ځای ډک دی. هغه سند یا پلان چې نور یې نه غواړئ ړنګ کړئ او بیا هڅه وکړئ.",
+      "status": "PENDING"
     }
   ],
   "checks": [
@@ -2113,7 +2321,9 @@
     "Review credential-verification request, status and privacy export/deletion wording in English, Dari and Pashto; never imply issuer confirmation without an issuer record",
     "Review the research check-date provenance strings (Last checked, automated source read warning, human source check) in Dari and Pashto; they stay UNREVIEWED until a fluent reviewer signs them off",
     "Review the BY-12 guided field-mapping strings (title, explanation, source-line labels, degree/GPA/test/date labels, refusals and errors) in Dari and Pashto; they stay UNREVIEWED until a fluent reviewer signs them off",
-    "Review every pendingStrings row: the consent-required sentence must name the exact action being refused, and the status legend must describe the issuer's decision rather than BursYar's own check"
+    "Review every pendingStrings row: the consent-required sentence must name the exact action being refused, and the status legend must describe the issuer's decision rather than BursYar's own check",
+    "Review Mission 24 PDF page-selection, partial-extraction, progress, cancellation, page-provenance and legacy-backend-limit strings in English, Dari and Pashto; they stay PENDING fluent human review",
+    "Review Mission 24 preview-edit provenance-cleared notice in English, Dari and Pashto; it stays PENDING fluent human review"
   ],
   "approvalRule": "An authorized fluent human must supply reviewer identity, timestamp and specific output digest before marking reviewed. Automated tests never approve translations."
 }

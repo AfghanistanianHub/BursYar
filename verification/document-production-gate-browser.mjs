@@ -284,8 +284,8 @@ try {
   };
   const valid = textPdf([['x']]);
   await negative('PROD-CORRUPT-PDF', 'corrupt.pdf', 'application/pdf', valid.subarray(0, Math.floor(valid.length / 2)), 'Invalid or unsupported PDF');
-  await negative('PROD-PAGE-LIMIT', 'six.pdf', 'application/pdf', textPdf([['1'], ['2'], ['3'], ['4'], ['5'], ['6']]), '1 to 5 pages');
-  await negative('PROD-OVERSIZE', 'big.pdf', 'application/pdf', Buffer.concat([Buffer.from('%PDF-'), Buffer.alloc(6 * 1024 * 1024, 65)]), '5 MB');
+  await negative('PROD-PAGE-LIMIT', 'many.pdf', 'application/pdf', textPdf(Array.from({length:51},(_,i)=>[String(i+1)])), '1 to 50 pages');
+  await negative('PROD-OVERSIZE', 'big.pdf', 'application/pdf', Buffer.concat([Buffer.from('%PDF-'), Buffer.alloc(21 * 1024 * 1024, 65)]), '20 MB');
   await negative('PROD-BAD-IMAGE', 'fake.png', 'image/png', Buffer.from('not-an-image-bytes!!'), 'Invalid image');
   await negative('PROD-BAD-EXT', 'run.exe', 'application/octet-stream', Buffer.from('MZ fake'), 'TXT, PDF, PNG, or JPEG');
   check('PROD-NEGATIVE-NO-WRITE', writes === writesBeforeNegatives && !(await preview.isVisible()), `writes=${writes}`);

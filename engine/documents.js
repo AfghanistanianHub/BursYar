@@ -20,6 +20,40 @@ const MAX_HISTORY_BYTES=64*1024;
 const RESTORE_HISTORY_BYTES=256*1024;
 const DOCUMENT_SCHEMA=`PRAGMA busy_timeout=5000; PRAGMA secure_delete=ON; CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY, owner TEXT NOT NULL, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS profiles(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS personal_details(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS profile_history(owner TEXT NOT NULL,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS majority_transfers(source_owner TEXT PRIMARY KEY,target_owner TEXT NOT NULL, transferred_at TEXT NOT NULL); CREATE TABLE IF NOT EXISTS ai_consent(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS plans(owner TEXT NOT NULL,id TEXT NOT NULL,version INTEGER NOT NULL,updated_at TEXT NOT NULL,deleted INTEGER NOT NULL DEFAULT 0,request_id TEXT,data TEXT,PRIMARY KEY(owner,id)); CREATE TABLE IF NOT EXISTS plan_meta(owner TEXT PRIMARY KEY, pruned_through TEXT, erased_at TEXT); CREATE TABLE IF NOT EXISTS saved_scholarships(owner TEXT PRIMARY KEY,version INTEGER NOT NULL,updated_at TEXT NOT NULL,request_id TEXT,data TEXT NOT NULL);`;
 const MAX_SAVED_SCHOLARSHIPS=100;
+// TXT stays at the original 12 KB cap. Locally extracted PDF/image text is
+// bounded separately so multi-page academic documents can be reviewed without
+// silent truncation; anything over the limit fails clearly.
+const MAX_TXT_BYTES=12000,MAX_EXTRACTED_TEXT_BYTES=48000,MAX_PDF_PAGES=50;
+function normalizePageProvenance(input,textLength){
+ if(input===undefined||input===null)return null;
+ if(typeof input!=='object'||Array.isArray(input))throw new DocumentError(400);
+ if(Object.keys(input).some(key=>!['pageCount','selectedPages','partial','pages'].includes(key)))throw new DocumentError(400);
+ const {pageCount,selectedPages,partial,pages}=input;
+ if(!Number.isInteger(pageCount)||pageCount<1||pageCount>MAX_PDF_PAGES)throw new DocumentError(400);
+ if(!Array.isArray(selectedPages)||!selectedPages.length||selectedPages.length>pageCount)throw new DocumentError(400);
+ if(!selectedPages.every((page,index)=>Number.isInteger(page)&&page>=1&&page<=pageCount&&(index===0||page>selectedPages[index-1])))throw new DocumentError(400);
+ if(typeof partial!=='boolean'||partial!==(selectedPages.length<pageCount))throw new DocumentError(400);
+ if(!Array.isArray(pages)||pages.length!==selectedPages.length)throw new DocumentError(400);
+ let previousEnd=0;const normalized=[];
+ for(const [index,entry] of pages.entries()){
+  if(!entry||typeof entry!=='object'||Array.isArray(entry))throw new DocumentError(400);
+  if(Object.keys(entry).some(key=>!['page','method','chars','start','end'].includes(key)))throw new DocumentError(400);
+  if(entry.page!==selectedPages[index]||!['text','ocr'].includes(entry.method))throw new DocumentError(400);
+  if(!Number.isInteger(entry.chars)||entry.chars<0||entry.chars>MAX_EXTRACTED_TEXT_BYTES)throw new DocumentError(400);
+  if(!Number.isInteger(entry.start)||!Number.isInteger(entry.end)||entry.start<previousEnd||entry.end!==entry.start+entry.chars||entry.end>textLength)throw new DocumentError(400);
+  if(index>0&&entry.start!==previousEnd+1)throw new DocumentError(400);
+  previousEnd=entry.end;
+  normalized.push({page:entry.page,method:entry.method,chars:entry.chars,start:entry.start,end:entry.end});
+ }
+ if(normalized.length&&(normalized[0].start!==0||previousEnd!==textLength))throw new DocumentError(400);
+ if(JSON.stringify({pageCount,selectedPages,partial,pages:normalized}).length>8192)throw new DocumentError(400);
+ return {pageCount,selectedPages:[...selectedPages],partial,pages:normalized};
+}
+function sourcePageAt(pageProvenance,offset){
+ if(!pageProvenance)return undefined;
+ const page=pageProvenance.pages.find(entry=>offset>=entry.start&&offset<entry.end);
+ return page?.page;
+}
 const isScholarshipId=id=>typeof id==='string'&&/^[a-z0-9][a-z0-9-]{0,79}$/.test(id);
 function parseSavedIds(ids){
  if(!Array.isArray(ids))throw new DocumentError(400);
@@ -59,6 +93,7 @@ export class DocumentStore {
     if(!row||typeof row.id!=='string'||!/^[a-f0-9-]{36}$/.test(row.id)||typeof row.data!=='string'||Buffer.byteLength(row.data)>131072)throw Error('Invalid document');
     const value=JSON.parse(row.data);
     if(!value||typeof value!=='object'||Array.isArray(value)||value.id!==row.id||typeof value.text!=='string'||typeof value.sha256!=='string'||!Array.isArray(value.pending)||createHash('sha256').update(value.text).digest('hex')!==value.sha256)throw Error('Invalid document');
+    if(value.pageProvenance!==undefined)normalizePageProvenance(value.pageProvenance,value.text.length);
     return row;
    });
    if(new Set(documents.map(row=>row.id)).size!==documents.length)throw Error('Duplicate document');
@@ -113,11 +148,14 @@ export class DocumentStore {
  upload(uid,input){
   this.assertWritable(uid);
   const owner=this.owner(uid);
-  if(input?.consent!==true||input?.mime!=='text/plain'||typeof input.text!=='string'||!input.text.trim()||Buffer.byteLength(input.text)>12000||/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffd]/u.test(input.text))throw new DocumentError(400);
+  if(input?.consent!==true||input?.mime!=='text/plain'||typeof input.text!=='string'||!input.text.trim()||/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffd]/u.test(input.text))throw new DocumentError(400);
   // Extraction provenance is caller-reported, not an authenticity credential.
   // Reject unknown methods instead of allowing an untrusted 'verified' status.
   const extractionMethod=input.extractionMethod??'utf8_text';
   if(!['utf8_text','local_pdf_text_or_ocr','local_image_ocr','manual_transcription_from_image','manual_transcription_from_pdf'].includes(extractionMethod))throw new DocumentError(400);
+  const maxTextBytes=extractionMethod==='utf8_text'?MAX_TXT_BYTES:MAX_EXTRACTED_TEXT_BYTES;
+  if(Buffer.byteLength(input.text)>maxTextBytes)throw new DocumentError(400);
+  const pageProvenance=normalizePageProvenance(input.pageProvenance,input.text.length);
   // A client-generated request identifier makes lost-response retries safe.
   // Legacy callers may omit it; malformed identifiers cannot bypass validation.
   if(input.requestId!==undefined&&(typeof input.requestId!=='string'||!/^[a-f0-9-]{36}$/.test(input.requestId)))throw new DocumentError(400);
@@ -125,28 +163,33 @@ export class DocumentStore {
   // Deliberately narrow extraction; preserve full original and exact line evidence.
   // A document must use these explicit field labels: Degree, IELTS Academic,
   // GPA and TOEFL iBT. Other text is retained for review, never parsed.
+  let searchFrom=0;
   for(const line of input.text.split(/\r?\n/)){
+   const found=input.text.indexOf(line,searchFrom),lineStart=found<0?searchFrom:found;
+   searchFrom=lineStart+line.length+1;
+   const sourcePage=sourcePageAt(pageProvenance,lineStart);
+   const addClaim=claim=>claims.push(sourcePage===undefined?claim:{...claim,sourcePage});
    let m=/^Degree: (secondary|bachelor|master|doctorate)$/.exec(line);
-   if(m)claims.push({field:'degree',value:m[1],sourceExcerpt:line});
+   if(m)addClaim({field:'degree',value:m[1],sourceExcerpt:line});
    // Conservative exact-label translations for Afghan academic records.
    // Never infer degree equivalency from layout or an LLM guess.
    const localDegree=/^(?:مدرک تحصیلی|مقطع تحصیلی|درجه تحصیلی|تحصیلي کچه|تحصیلي درجه)\s*[:：]\s*(لیسانس|لېسانس|کارشناسی|ماستری|ماسټري|کارشناسی ارشد|دکترا|دوکتورا|دیپلم|دیپلوم|بکلوریا)$/u.exec(line.trim());
    if(localDegree){
     const degrees={'لیسانس':'bachelor','لېسانس':'bachelor','کارشناسی':'bachelor','ماستری':'master','ماسټري':'master','کارشناسی ارشد':'master','دکترا':'doctorate','دوکتورا':'doctorate','دیپلم':'secondary','دیپلوم':'secondary','بکلوریا':'secondary'};
-    claims.push({field:'degree',value:degrees[localDegree[1]],sourceExcerpt:line});
+    addClaim({field:'degree',value:degrees[localDegree[1]],sourceExcerpt:line});
    }
    m=/^IELTS Academic: overall=(\d(?:\.\d)?); listening=(\d(?:\.\d)?); reading=(\d(?:\.\d)?); writing=(\d(?:\.\d)?); speaking=(\d(?:\.\d)?)$/.exec(line);
-   if(m&&m.slice(1).every(v=>Number(v)<=9&&Number.isInteger(Number(v)*2)))claims.push({field:'languageTest',value:{test:'IELTS Academic',overall:Number(m[1]),bands:Object.fromEntries(['listening','reading','writing','speaking'].map((n,i)=>[n,Number(m[i+2])]))},sourceExcerpt:line});
+   if(m&&m.slice(1).every(v=>Number(v)<=9&&Number.isInteger(Number(v)*2)))addClaim({field:'languageTest',value:{test:'IELTS Academic',overall:Number(m[1]),bands:Object.fromEntries(['listening','reading','writing','speaking'].map((n,i)=>[n,Number(m[i+2])]))},sourceExcerpt:line});
    m=/^GPA: (\d(?:\.\d{1,2})?)\/(4(?:\.0)?|5(?:\.0)?)$/.exec(line);
-   if(m){const gpa=Number(m[1]),scale=Number(m[2]);if(gpa<=scale)claims.push({field:'gpa',value:{gpa,scale},sourceExcerpt:line});}
+   if(m){const gpa=Number(m[1]),scale=Number(m[2]);if(gpa<=scale)addClaim({field:'gpa',value:{gpa,scale},sourceExcerpt:line});}
    const digits=line.replace(/[۰-۹]/gu,ch=>String(ch.charCodeAt(0)-0x06f0)).replace(/[٠-٩]/gu,ch=>String(ch.charCodeAt(0)-0x0660));
    const localGpa=/^(?:معدل|اوسط نمرات|د نمرو اوسط)\s*[:：]\s*(\d(?:\.\d{1,2})?)\s*\/\s*(4(?:\.0)?|5(?:\.0)?)$/u.exec(digits.trim());
-   if(localGpa){const gpa=Number(localGpa[1]),scale=Number(localGpa[2]);if(gpa<=scale)claims.push({field:'gpa',value:{gpa,scale},sourceExcerpt:line});}
+   if(localGpa){const gpa=Number(localGpa[1]),scale=Number(localGpa[2]);if(gpa<=scale)addClaim({field:'gpa',value:{gpa,scale},sourceExcerpt:line});}
    m=/^TOEFL iBT: overall=(\d{1,3}); listening=(\d{1,2}); reading=(\d{1,2}); writing=(\d{1,2}); speaking=(\d{1,2})$/.exec(line);
-   if(m){const n=m.slice(1).map(Number);if(n[0]<=120&&n.slice(1).every(v=>v<=30))claims.push({field:'languageTest',value:{test:'TOEFL iBT',overall:n[0],sections:Object.fromEntries(['listening','reading','writing','speaking'].map((k,i)=>[k,n[i+1]]))},sourceExcerpt:line});}
+   if(m){const n=m.slice(1).map(Number);if(n[0]<=120&&n.slice(1).every(v=>v<=30))addClaim({field:'languageTest',value:{test:'TOEFL iBT',overall:n[0],sections:Object.fromEntries(['listening','reading','writing','speaking'].map((k,i)=>[k,n[i+1]]))},sourceExcerpt:line});}
   }
   const duplicate=claims.some((c,i)=>claims.findIndex(x=>x.field===c.field)!==i);
-  const record={id,text:input.text,requestId:input.requestId??null,sha256:createHash('sha256').update(input.text).digest('hex'),uploadedAt:new Date().toISOString(),consentVersion:1,extractionMethod,claimParser:'bounded_text_parser',authenticity:'not_verified',translationStatus:'not_assessed',consistency:duplicate?'discrepancy_requires_review':'not_assessed',pending:duplicate?[]:prepareClaims(id,claims)};
+  const record={id,text:input.text,requestId:input.requestId??null,sha256:createHash('sha256').update(input.text).digest('hex'),uploadedAt:new Date().toISOString(),consentVersion:1,extractionMethod,claimParser:'bounded_text_parser',authenticity:'not_verified',translationStatus:'not_assessed',consistency:duplicate?'discrepancy_requires_review':'not_assessed',...(pageProvenance?{pageProvenance}:{}),pending:duplicate?[]:prepareClaims(id,claims)};
   this.db.exec('BEGIN IMMEDIATE');
   try{this.assertWritable(uid);
    if(input.requestId){
@@ -263,7 +306,7 @@ export class DocumentStore {
     // Store the decision as the action string plus its value, not the request
     // envelope, so the saved history reads the same forever.
     const action=decision&&typeof decision==='object'?decision.action:decision;
-    return {claimId:c.id,field:c.field,decision:action,decisionValue:decision&&typeof decision==='object'&&'value'in decision?decision.value:null,previousFact:current[c.field]??null};
+    return {claimId:c.id,field:c.field,sourcePage:c.sourcePage??null,decision:action,decisionValue:decision&&typeof decision==='object'&&'value'in decision?decision.value:null,previousFact:current[c.field]??null};
    });
    let profile;try{profile=mergeProfile(current,updates);}catch{throw new DocumentError(409);}
    record.reviewedAt=new Date().toISOString();record.reviewHistory=history;

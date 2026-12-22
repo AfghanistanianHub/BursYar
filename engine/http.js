@@ -18,6 +18,9 @@ import {authenticate,identify} from './auth.js';
 import {QuotaExceeded} from './quota.js';
 import {validateEvidenceRequest,normalizeEvidence,evidencePrompt,EvidenceFailure} from './evidence.js';
 const MAX_BODY=56*1024;
+// Reviewed extracted text for PDFs/images is up to 48 KB; JSON escaping can
+// expand newlines and Unicode, and page provenance adds a few KB on top.
+const MAX_DOCUMENT_BODY=160*1024;
 function send(res,status,body,headers={}){res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','content-security-policy':"default-src 'none'; frame-ancestors 'none'",...headers});res.end(JSON.stringify(body));}
 async function readInput(req,validate=validateEvidenceRequest,maxBody=MAX_BODY){
  if(!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']??''))throw Object.assign(Error(),{status:415});
@@ -263,7 +266,7 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
      if(req.method==='DELETE'&&route==='/api/profile')return send(res,200,await documents.deleteProfile(storageOwner));
      if(req.method==='GET'&&route==='/api/documents')return send(res,200,await documents.list(storageOwner));
      if(req.method==='GET'&&route==='/api/profile')return send(res,200,await documents.profile(storageOwner));
-     if(req.method==='POST'&&route==='/api/documents')return send(res,201,await documents.upload(storageOwner,await readInput(req,x=>x)));
+     if(req.method==='POST'&&route==='/api/documents')return send(res,201,await documents.upload(storageOwner,await readInput(req,x=>x,MAX_DOCUMENT_BODY)));
      if(req.method==='GET'&&id)return send(res,200,await documents.get(storageOwner,id));
      if(req.method==='DELETE'&&id)return send(res,200,await documents.delete(storageOwner,id));
      if(req.method==='POST'&&id&&route.endsWith('/review'))return send(res,200,await documents.review(storageOwner,id,(await readInput(req,x=>x))?.decisions));
