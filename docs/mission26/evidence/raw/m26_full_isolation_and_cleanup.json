@@ -1,0 +1,25 @@
+{
+  "timestamp_utc": "2026-12-22T20:17:31.868116+00:00",
+  "checks": [
+    {
+      "id": "iso-01-both-accounts-write-all-4-types",
+      "status": "PASS",
+      "detail": "A=(prof:200,doc:201,saved:200,plan:200) B=(prof:200,doc:201,saved:200,plan:200)"
+    },
+    {
+      "id": "iso-02-strict-bidirectional-isolation",
+      "status": "PASS",
+      "detail": "cross_doc_read=(404,404), cross_doc_del=(404,404), a_plans=['oxford-clarendon-exclusions'], b_plans=['sfu-communication-phd-2027']"
+    },
+    {
+      "id": "iso-03-erase-b-leaves-a-intact",
+      "status": "PASS",
+      "detail": "erasing B emptied B while preserving all 4 record types of A"
+    },
+    {
+      "id": "iso-04-final-cleanup-both-accounts-verified-empty",
+      "status": "PASS",
+      "detail": "clean={'a': True, 'b': True}"
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "timestamp_utc": "2026-12-22T18:47:06.507816+00:00",
+  "checks": [
+    {
+      "name": "review_health_after_pr191",
+      "http_status": 200,
+      "detail": {
+        "body": {
+          "ok": true,
+          "capabilities": {
+            "build": {
+              "commit": "72d32c62caaceaf8d2a4ab7d202a22bf1d349f42"
+            },
+            "localAssessment": {
+              "available": true,
+              "externalInference": false
+            },
+            "sourceRetrieval": {
+              "available": true,
+              "trust": "public_web_unverified"
+            },
+            "documentStorage": {
+              "available": true,
+              "persistence": "sqlite",
+              "scope": "review"
+            },
+            "planStorage": {
+              "available": true
+            },
+            "meta": {
+              "state": "disabled",
+              "reason": "provider_config_missing",
+              "actionable": "Provision an owner-only provider config file and set BURSYAR_PROVIDER_CONFIG. Deterministic features remain available.",
+              "inferenceVerified": false
+            },
+            "deterministicOnly": true,
+            "inferenceVerified": false,
+            "groqConsent": {
+              "offered": false,
+              "reason": "provider_not_enabled"
+            }
+          }
+        },
+        "ms": 381
+      }
+    },
+    {
+      "name": "prod_health_isolation",
+      "http_status": 200,
+      "detail": {
+        "body": {
+          "ok": true,
+          "capabilities": {
+            "build": {
+              "commit": "c0b52e954389ab2ba1b6a1fee7a994497a1d5254"
+            },
+            "localAssessment": {
+              "available": true,
+              "externalInference": false
+            },
+            "sourceRetrieval": {
+              "available": true,
+              "trust": "public_web_unverified"
+            },
+            "documentStorage": {
+              "available": true
+            },
+            "planStorage": {
+              "available": true
+            },
+            "meta": {
+              "state": "disabled",
+              "reason": "meta_credentials_missing",
+              "actionable": "Meta API key not configured for the enabled provider. Deterministic features remain available.",
+              "inferenceVerified": false
+            },
+            "deterministicOnly": true,
+            "inferenceVerified": false,
+            "groqConsent": {
+              "offered": true,
+              "provider": "bedrock",
+              "regions": [
+                "AF",
+                "CA"
+              ],
+              "version": 1
+            }
+          }
+        },
+        "ms": 376
+      }
+    },
+    {
+      "name": "fresh_signin_a",
+      "http_status": 200,
+      "detail": {
+        "uid": "X6gYmcFGbRNl3nBK39QrprAsE2w1",
+        "email": "landetava+bursyar-m26-a@gmail.com",
+        "emailVerified": true,
+        "customAttributes": null,
+        "ms": 75
+      }
+    },
+    {
+      "name": "fresh_signin_b",
+      "http_status": 200,
+      "detail": {
+        "uid": "tgNpXKlbkgMdUGtxeN7zrBE83Zr1",
+        "email": "landetava+bursyar-m26-b@gmail.com",
+        "emailVerified": true,
+        "customAttributes": null,
+        "ms": 52
+      }
+    },
+    {
+      "name": "account_a_review_me",
+      "http_status": 200,
+      "detail": {
+        "body": {
+          "authenticated": true,
+          "enrolled": true,
+          "enrollment": "closed_pilot",
+          "capabilities": {
+            "documents": true,
+            "profile": true,
+            "plans": true,
+            "savedScholarships": true,
+            "qualification": true,
+            "verifications": false,
+            "analysis": true
+          }
+        },
+        "ms": 520
+      }
+    },
+    {
+      "name": "account_a_review_documents_get",
+      "http_status": 200,
+      "detail": {
+        "body": [],
+        "ms": 224
+      }
+    },
+    {
+      "name": "account_a_review_scholarships_get",
+      "http_status": 200,
+      "detail": {
+        "count": 2,
+        "externalInference": false,
+        "ms": 216
+      }
+    },
+    {
+      "name": "account_b_review_me",
+      "http_status": 200,
+      "detail": {
+        "body": {
+          "authenticated": true,
+          "enrolled": false,
+          "enrollment": "closed_pilot",
+          "capabilities": {
+            "documents": false,
+            "profile": false,
+            "plans": false,
+            "savedScholarships": false,
+            "qualification": false,
+            "verifications": false,
+            "analysis": false
+          }
+        },
+        "ms": 215
+      }
+    },
+    {
+      "name": "account_b_review_profile_put",
+      "http_status": 403,
+      "detail": {
+        "body": {
+          "error": "Sign in with an approved account",
+          "code": "account_not_enrolled"
+        },
+        "ms": 210
+      }
+    },
+    {
+      "name": "account_b_review_documents_get",
+      "http_status": 403,
+      "detail": {
+        "body": {
+          "error": "Sign in with an approved account",
+          "code": "account_not_enrolled"
+        },
+        "ms": 207
+      }
+    },
+    {
+      "name": "account_b_review_documents_post",
+      "http_status": 403,
+      "detail": {
+        "body": {
+          "error": "Sign in with an approved account",
+          "code": "account_not_enrolled"
+        },
+        "ms": 183
+      }
+    },
+    {
+      "name": "account_b_review_export",
+      "http_status": 403,
+      "detail": {
+        "body": {
+          "error": "Sign in with an approved account",
+          "code": "account_not_enrolled"
+        },
+        "ms": 192
+      }
+    },
+    {
+      "name": "account_b_review_erase",
+      "http_status": 403,
+      "detail": {
+        "body": {
+          "error": "Sign in with an approved account",
+          "code": "account_not_enrolled"
+        },
+        "ms": 213
+      }
+    },
+    {
+      "name": "account_b_review_plans",
+      "http_status": 403,
+      "detail": {
+        "body": {
+          "error": "Sign in with an approved account",
+          "code": "account_not_enrolled"
+        },
+        "ms": 454
+      }
+    },
+    {
+      "name": "account_b_review_saved",
+      "http_status": 403,
+      "detail": {
+        "body": {
+          "error": "Sign in with an approved account",
+          "code": "account_not_enrolled"
+        },
+        "ms": 213
+      }
+    },
+    {
+      "name": "account_a_prod_me_readonly",
+      "http_status": 200,
+      "detail": {
+        "body": {
+          "authenticated": true,
+          "enrolled": false,
+          "enrollment": "closed_pilot",
+          "capabilities": {
+            "documents": false,
+            "profile": false,
+            "plans": false,
+            "verifications": false,
+            "analysis": false
+          }
+        },
+        "ms": 303
+      }
+    },
+    {
+      "name": "account_a_prod_me_preview_origin_denied",
+      "http_status": 403,
+      "detail": {
+        "body": {
+          "error": "Origin denied"
+        },
+        "ms": 360
+      }
+    },
+    {
+      "name": "account_a_review_evil_origin",
+      "http_status": 403,
+      "detail": {
+        "body": {
+          "error": "Origin denied"
+        },
+        "ms": 182
+      }
+    },
+    {
+      "name": "account_a_review_prod_origin",
+      "http_status": 403,
+      "detail": {
+        "body": {
+          "error": "Origin denied"
+        },
+        "ms": 138
+      }
+    },
+    {
+      "name": "account_a_review_deploy_origin",
+      "http_status": 403,
+      "detail": {
+        "body": {
+          "error": "Origin denied"
+        },
+        "ms": 136
+      }
+    },
+    {
+      "name": "review_invalid_token_me",
+      "http_status": 401,
+      "detail": {
+        "body": {
+          "error": "Sign in required",
+          "code": "unauthorized"
+        },
+        "ms": 301
+      }
+    },
+    {
+      "name": "review_invalid_token_documents",
+      "http_status": 401,
+      "detail": {
+        "body": {
+          "error": "Sign in with an approved account",
+          "code": "unauthorized"
+        },
+        "ms": 140
+      }
+    }
+  ]
+}

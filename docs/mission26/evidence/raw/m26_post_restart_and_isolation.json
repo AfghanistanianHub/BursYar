@@ -1,0 +1,109 @@
+{
+  "timestamp_utc": "2026-12-22T20:13:52.704371+00:00",
+  "render_deployment": "dep-dcldfel9fdbs73f0csig",
+  "expected_commit": "72d32c62caaceaf8d2a4ab7d202a22bf1d349f42",
+  "expected_pre_restart": {
+    "timestamp_utc": "2026-12-22T19:04:21.095877+00:00",
+    "account_a_uid": "X6gYmcFGbRNl3nBK39QrprAsE2w1",
+    "document_id": "c1a5b09b-0fe5-4bed-86a5-c5b156d9bdb6",
+    "document_text_sha256": "90a10fc35ee5dbc55ebb3e155bfc0e25b5ff85c939962d3e9688f06aa72aa354",
+    "profile_degree": "bachelor",
+    "profile_gpa": {
+      "gpa": 3.6,
+      "scale": 4
+    },
+    "profile_target_degree": "master",
+    "saved_scholarship_ids": [
+      "chevening-2027"
+    ],
+    "plan_ids": [
+      "oxford-clarendon-exclusions"
+    ],
+    "completed_task_id": "task-b57ecd1b-6d66-4cd5-99c8-12b97182d359",
+    "completed_task_title": "M26 Synthetic Transcript Verification Task"
+  },
+  "checks": [
+    {
+      "id": "01-review-health-post-restart",
+      "status": "PASS",
+      "detail": "status=200, ms=191, commit=72d32c62caaceaf8d2a4ab7d202a22bf1d349f42, storage={'available': True, 'persistence': 'sqlite', 'scope': 'review'}"
+    },
+    {
+      "id": "02-fresh-enrollment-account-a",
+      "status": "PASS",
+      "detail": "uid=X6gYmcFGbRNl3nBK39QrprAsE2w1, emailVerified=True, customAttributes=None, review_me_enrolled=True, ms=871"
+    },
+    {
+      "id": "02-fresh-enrollment-account-b",
+      "status": "PASS",
+      "detail": "uid=tgNpXKlbkgMdUGtxeN7zrBE83Zr1, emailVerified=True, customAttributes=None, review_me_enrolled=True, ms=205"
+    },
+    {
+      "id": "03a-post-restart-document-survived",
+      "status": "PASS",
+      "detail": "doc_id=c1a5b09b-0fe5-4bed-86a5-c5b156d9bdb6, sha256_match=True, sha256=90a10fc35ee5dbc55ebb3e155bfc0e25b5ff85c939962d3e9688f06aa72aa354, pageCount=6"
+    },
+    {
+      "id": "03b-post-restart-profile-survived",
+      "status": "PASS",
+      "detail": "degree=bachelor, gpa={'gpa': 3.6, 'scale': 4}, targetDegree=master"
+    },
+    {
+      "id": "03c-post-restart-saved-scholarship-survived",
+      "status": "PASS",
+      "detail": "saved_ids=['chevening-2027'], version=1"
+    },
+    {
+      "id": "03d-post-restart-plan-and-task-survived",
+      "status": "PASS",
+      "detail": "plan_ids=['oxford-clarendon-exclusions'], completed_task_survived=True"
+    },
+    {
+      "id": "03e-post-restart-export-complete",
+      "status": "PASS",
+      "detail": "export_keys=['profile', 'documents', 'plans', 'savedScholarships', 'issuerAuthenticated']"
+    },
+    {
+      "id": "03f-post-restart-browser-ui-recovery",
+      "status": "PASS",
+      "detail": "ui_task=done, ui_saved=1, ui_doc_prov='PDF: 6 pages \u00b7 extracted 6 (text layer)', ui_target='master'"
+    },
+    {
+      "id": "06-direct-preview-sso-protection-intact",
+      "status": "PASS",
+      "detail": "direct_preview_redirected_to='https://vercel.com/login?next=%2Fsso-api%3Furl%3Dhttps%253A%252F%252Fbursyar-git-mission24-functiona', title='Login \u2013 Vercel'"
+    },
+    {
+      "id": "04a-isolation-b-cannot-see-or-touch-a",
+      "status": "PASS",
+      "detail": "b_docs=[], b_get_a=404, b_rev_a=404, b_del_a=404, b_prof={}, b_sv=[], b_pl=[]"
+    },
+    {
+      "id": "04b-isolation-b-writes-own-state",
+      "status": "FAIL",
+      "detail": "b_doc_up=201 id=d40adbe7-ee34-4677-bb22-7321de6e8914, b_prof=400, b_saved=200, b_plan=400, b_eval=200 summary=unknown"
+    },
+    {
+      "id": "04c-isolation-a-cannot-see-b-and-a-unchanged",
+      "status": "PASS",
+      "detail": "a_get_b=404, a_del_b=404, a_docs=1, a_saved=['chevening-2027'], a_plans=['oxford-clarendon-exclusions']"
+    },
+    {
+      "id": "04d-isolation-erase-b-preserves-a",
+      "status": "PASS",
+      "detail": "b_erased={'deleted': True}, b_after_docs=0, a_still_docs=1, a_still_saved=['chevening-2027']"
+    },
+    {
+      "id": "05-production-isolation-both-accounts-denied",
+      "status": "PASS",
+      "detail": "prod_commit=c0b52e954389ab2ba1b6a1fee7a994497a1d5254, prod_a_enrolled=False, prod_b_enrolled=False, preview_origin_status=(403,403)"
+    },
+    {
+      "id": "07-08-synthetic-cleanup-verified-both-accounts",
+      "status": "PASS",
+      "detail": "a_erase={'deleted': True}, summary={'a': {'clean': True, 'docs': 0, 'plans': 0, 'saved': [], 'profile_keys': []}, 'b': {'clean': True, 'docs': 0, 'plans': 0, 'saved': [], 'profile_keys': []}}"
+    }
+  ],
+  "console_errors": [],
+  "page_errors": []
+}

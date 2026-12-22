@@ -1,0 +1,30 @@
+{
+  "timestamp_utc": "2026-12-22T18:59:16.449076+00:00",
+  "checks": [
+    {
+      "id": "auth-password-reset-ui-b",
+      "status": "FAIL",
+      "detail": "status='That did not finish. Please try again.'"
+    },
+    {
+      "id": "08c-pdf-over48kb-true-rejected",
+      "status": "PASS",
+      "detail": "status='Extracted text exceeds 48 KB. Select fewer pages, then try again.'"
+    },
+    {
+      "id": "14a-storage-10doc-limit-429",
+      "status": "FAIL",
+      "detail": "api_11th=429 {'error': 'Document request unavailable'}, cap='10 document slots remaining of 10.', status='Working on your document\u2026', upload_disabled=True"
+    },
+    {
+      "id": "14b-document-two-step-delete",
+      "status": "PASS",
+      "detail": "confirm='Click again to delete this document and its linked profile facts', remaining=9, status='Document and linked facts deleted.'"
+    },
+    {
+      "id": "cleanup-targeted",
+      "status": "PASS",
+      "detail": "erase=200"
+    }
+  ]
+}

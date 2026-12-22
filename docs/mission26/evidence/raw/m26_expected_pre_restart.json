@@ -1,0 +1,20 @@
+{
+  "timestamp_utc": "2026-12-22T19:04:21.095877+00:00",
+  "account_a_uid": "X6gYmcFGbRNl3nBK39QrprAsE2w1",
+  "document_id": "c1a5b09b-0fe5-4bed-86a5-c5b156d9bdb6",
+  "document_text_sha256": "90a10fc35ee5dbc55ebb3e155bfc0e25b5ff85c939962d3e9688f06aa72aa354",
+  "profile_degree": "bachelor",
+  "profile_gpa": {
+    "gpa": 3.6,
+    "scale": 4
+  },
+  "profile_target_degree": "master",
+  "saved_scholarship_ids": [
+    "chevening-2027"
+  ],
+  "plan_ids": [
+    "oxford-clarendon-exclusions"
+  ],
+  "completed_task_id": "task-b57ecd1b-6d66-4cd5-99c8-12b97182d359",
+  "completed_task_title": "M26 Synthetic Transcript Verification Task"
+}

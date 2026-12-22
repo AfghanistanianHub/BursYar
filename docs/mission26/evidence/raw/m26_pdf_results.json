@@ -1,0 +1,563 @@
+{
+  "timestamp_utc": "2026-12-22T18:57:35.023172+00:00",
+  "backend": "https://bursyar-release-review.onrender.com",
+  "origin_forwarded": "https://bursyar-git-mission24-functional-r-1df0fc-afghan-hub-s-projects.vercel.app",
+  "checks": [
+    {
+      "id": "00-ui-signin-account-a",
+      "status": "PASS",
+      "detail": "signed in via live Firebase; auth-banner='Sign-in successfulYour sign-in was accepted. Pilot access is checked separately by the BursYar server. The BursYar server confirmed this acc'"
+    },
+    {
+      "id": "01-explicit-consent-required",
+      "status": "PASS",
+      "detail": "status='Tick the consent box before uploading or saving a document.', writes=0"
+    },
+    {
+      "id": "02-pdf-1page-extract",
+      "status": "PASS",
+      "detail": "prov='Extracted 1 of 1 pages (1 text layer, 0 OCR).'"
+    },
+    {
+      "id": "02b-pdf-1page-saved-render",
+      "status": "PASS",
+      "detail": "reader_prov='PDF: 1 pages \u00b7 extracted 1 (text layer)', posts=1"
+    },
+    {
+      "id": "03-pdf-5page-drag-drop",
+      "status": "PASS",
+      "detail": "drop={'targetTag': 'FORM', 'activeClass': 'drop-active', 'filesCount': 1, 'fileName': 'synthetic-5p-drop.pdf', 'uiLabel': 'synthetic-5p-drop.pdf'}, prov='Extracted 5 of 5 pages (5 text layer, 0 OCR).'"
+    },
+    {
+      "id": "04-pdf-6page-no-5page-limit",
+      "status": "PASS",
+      "detail": "prov='Extracted 6 of 6 pages (6 text layer, 0 OCR).'"
+    },
+    {
+      "id": "04b-pdf-6page-saved-provenance",
+      "status": "PASS",
+      "detail": "claims=[{'legend': 'Degree', 'prov': 'Page 1 \u00b7 Original source excerpt \u00b7 not verified'}, {'legend': 'GPA (value, scale)', 'prov': 'Page 4 \u00b7 Original source excerpt \u00b7 not verified'}]"
+    },
+    {
+      "id": "05a-pdf-10page-invalid-selection",
+      "status": "PASS",
+      "detail": "status='Enter page numbers within the document, for example 1-10, 12.'"
+    },
+    {
+      "id": "05b-pdf-10page-partial-selection",
+      "status": "PASS",
+      "detail": "prov='Extracted 4 of 10 pages (4 text layer, 0 OCR). Partial extraction: only pages 2\u20134, 8 of 10 were extracted. Other pages are not included.'"
+    },
+    {
+      "id": "05c-pdf-10page-persian-digits-and-edit",
+      "status": "PASS",
+      "detail": "fa_prov='Extracted 4 of 10 pages (4 text layer, 0 OCR). Partial extraction: only pages 2\u20134, 8 of 10 were extracted. Other pages are not included.', same='Extracted 4 of 10 pages (4 text layer, 0 OCR). Partial extra', len_changed='Page provenance will not be saved because the text length changed after extraction. Check the corrected text carefully; saved claims will not carry page numbers.'"
+    },
+    {
+      "id": "05d-pdf-10page-edited-save",
+      "status": "PASS",
+      "detail": "edited doc saved to Render review backend"
+    },
+    {
+      "id": "06-pdf-25page-extract",
+      "status": "PASS",
+      "detail": "prov='Extracted 25 of 25 pages (25 text layer, 0 OCR).'"
+    },
+    {
+      "id": "07a-pdf-50page-extract",
+      "status": "PASS",
+      "detail": "prov='Extracted 50 of 50 pages (50 text layer, 0 OCR).', chars=2422"
+    },
+    {
+      "id": "07b-pdf-50page-saved-provenance",
+      "status": "PASS",
+      "detail": "reader='PDF: 50 pages \u00b7 extracted 50 (text layer)', claims=[{'legend': 'Degree', 'prov': 'Page 1 \u00b7 Original source excerpt \u00b7 not verified'}, {'legend': 'GPA (value, scale)', 'prov': 'Page 50 \u00b7 Original source excerpt \u00b7 not verified'}]"
+    },
+    {
+      "id": "07c-pdf-50page-api-exact-text",
+      "status": "PASS",
+      "detail": "api_status=200, len_match=True, pageCount=50"
+    },
+    {
+      "id": "07d-pdf-50page-reload-reopen",
+      "status": "PASS",
+      "detail": "reopen_prov='PDF: 50 pages \u00b7 extracted 50 (text layer)'"
+    },
+    {
+      "id": "08a-pdf-51page-rejected",
+      "status": "PASS",
+      "detail": "status='PDFs must have 1 to 50 pages.', writes=0"
+    },
+    {
+      "id": "08b-pdf-over20mb-rejected",
+      "status": "PASS",
+      "detail": "status='TXT is limited to 12 KB; PDFs and images to 20 MB.', writes=0"
+    },
+    {
+      "id": "08c-pdf-over48kb-text-rejected",
+      "status": "FAIL",
+      "detail": "status='The PDF or image was processed locally. Nothing has been saved yet. Check names, dates, qualifications and scores carefully; OCR may be inaccurate.', writes=0"
+    },
+    {
+      "id": "08d-pdf-password-protected-rejected",
+      "status": "PASS",
+      "detail": "status='Invalid or unsupported PDF file.', writes=0"
+    },
+    {
+      "id": "08e-pdf-corrupted-rejected",
+      "status": "PASS",
+      "detail": "status='Invalid or unsupported PDF file.', writes=0"
+    },
+    {
+      "id": "09-pdf-scanned-en-ocr",
+      "status": "PASS",
+      "detail": "mid_progress='Working on your document\u2026', prov='Extracted 1 of 1 pages (0 text layer, 1 OCR).', ocr_excerpt='SYNTHETIC SCANNED TRANSCRIPT Degree: bachelor GPA: 3.5/4'"
+    },
+    {
+      "id": "10a-pdf-mixed-text-and-scan",
+      "status": "PASS",
+      "detail": "prov='Extracted 3 of 3 pages (2 text layer, 1 OCR).'"
+    },
+    {
+      "id": "10b-pdf-mixed-saved",
+      "status": "PASS",
+      "detail": "reader='PDF: 3 pages \u00b7 extracted 3 (text layer + OCR)'"
+    },
+    {
+      "id": "11-pdf-illegible-manual-fallback",
+      "status": "PASS",
+      "detail": "initial_ocr='', method='manual_transcription_from_pdf', note='The PDF or image was processed locally. Nothing has been saved yet. Check names, dates, qu'"
+    },
+    {
+      "id": "12a-pdf-progress-and-cancel",
+      "status": "PASS",
+      "detail": "progress='Opening PDF and reading page count\u2026', status='Extraction cancelled. Nothing was saved.'"
+    },
+    {
+      "id": "12b-pdf-retry-after-cancel",
+      "status": "PASS",
+      "detail": "retry succeeded cleanly after cancellation"
+    },
+    {
+      "id": "13a-pdf-dari-ocr-rtl",
+      "status": "PASS",
+      "detail": "dir=rtl, lang=fa, ocr_default=fas, ocr_sample='\u0645\u062f\u0631\u06a9 \u062a\u062d\u0635\u06cc\u0644\u06cc \u0646\u0645\u0648\u0646\u0647 \u062f\u0627\u0646\u0634\u06af\u0627\u0647 \u06a9\u0627\u0628\u0644 \u0648 \u0627\u062a \u0648 \u062a\u0633\u062a \u0627\u062a\u06f8'"
+    },
+    {
+      "id": "13b-pdf-pashto-ocr-rtl",
+      "status": "PASS",
+      "detail": "dir=rtl, lang=ps, ocr_default=pus, ocr_sample='\u062f \u06a9\u0627\u0628\u0644 \u067e\u0648\u0647\u0646\u062a\u0648\u0646 \u06f37 :060/6'"
+    },
+    {
+      "id": "14a-storage-10doc-limit",
+      "status": "FAIL",
+      "detail": "api_11th=400 {'error': 'Document request unavailable'}, cap='4 document slots remaining of 10.', status='', upload_disabled=False"
+    },
+    {
+      "id": "14b-document-two-step-delete",
+      "status": "FAIL",
+      "detail": "confirm='Delete document and linked profile facts', remaining=6, status=''"
+    },
+    {
+      "id": "15-cleanup-script1",
+      "status": "PASS",
+      "detail": "erase=200 {'deleted': True}"
+    }
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "api_log": [
+    {
+      "method": "GET",
+      "path": "/api/me",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 212
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/qualification",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 55
+    },
+    {
+      "method": "GET",
+      "path": "/api/language?policy=ubc-undergraduate",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2951
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/me",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 212
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/qualification",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 55
+    },
+    {
+      "method": "GET",
+      "path": "/api/language?policy=ubc-undergraduate",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2951
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-consent",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 19
+    },
+    {
+      "method": "POST",
+      "path": "/api/documents",
+      "status": 201,
+      "req_bytes": 369,
+      "resp_bytes": 1151
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 182
+    },
+    {
+      "method": "POST",
+      "path": "/api/documents",
+      "status": 201,
+      "req_bytes": 853,
+      "resp_bytes": 1635
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 363
+    },
+    {
+      "method": "POST",
+      "path": "/api/documents",
+      "status": 201,
+      "req_bytes": 383,
+      "resp_bytes": 1135
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 544
+    },
+    {
+      "method": "POST",
+      "path": "/api/documents",
+      "status": 201,
+      "req_bytes": 5974,
+      "resp_bytes": 6757
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 725
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/qualification",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 55
+    },
+    {
+      "method": "GET",
+      "path": "/api/me",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 212
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-consent",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 19
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 725
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/language?policy=ubc-undergraduate",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2951
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents/e4e1b1b1-929f-43c4-8cc9-46bda562f7b4",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 6757
+    },
+    {
+      "method": "POST",
+      "path": "/api/documents",
+      "status": 201,
+      "req_bytes": 549,
+      "resp_bytes": 1331
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 906
+    },
+    {
+      "method": "POST",
+      "path": "/api/documents",
+      "status": 201,
+      "req_bytes": 223,
+      "resp_bytes": 975
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 1087
+    },
+    {
+      "method": "GET",
+      "path": "/api/language?policy=ubc-undergraduate",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2951
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/qualification",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 55
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-consent",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 19
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 1087
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/qualification",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 55
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-consent",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 19
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 1087
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/language?policy=ubc-undergraduate",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2951
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 1087
+    },
+    {
+      "method": "GET",
+      "path": "/api/qualification",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 55
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-consent",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 19
+    },
+    {
+      "method": "GET",
+      "path": "/api/language?policy=ubc-undergraduate",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2951
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 1087
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents/5d32dfee-b222-4e83-aa6d-9356f3aba49a",
+      "status": 200,
+      "req_bytes": 0,
+      "resp_bytes": 1151
+    }
+  ]
+}

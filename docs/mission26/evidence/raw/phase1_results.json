@@ -1,0 +1,235 @@
+{
+  "timestamp_utc": "2026-12-22T06:45:18.828759+00:00",
+  "preview_origin": "https://bursyar-git-mission24-functional-r-1df0fc-afghan-hub-s-projects.vercel.app",
+  "review_base": "https://bursyar-release-review.onrender.com",
+  "accounts": {
+    "a": {
+      "email": "landetava+bursyar-m26-a@gmail.com",
+      "uid": "X6gYmcFGbRNl3nBK39QrprAsE2w1"
+    },
+    "b": {
+      "email": "landetava+bursyar-m26-b@gmail.com",
+      "uid": "tgNpXKlbkgMdUGtxeN7zrBE83Zr1"
+    }
+  },
+  "checks": [
+    {
+      "name": "register_a",
+      "http_status": 200,
+      "detail": {
+        "uid": "X6gYmcFGbRNl3nBK39QrprAsE2w1",
+        "email": "landetava+bursyar-m26-a@gmail.com",
+        "ms": 544,
+        "created": true
+      }
+    },
+    {
+      "name": "update_display_name_a",
+      "http_status": 200,
+      "detail": {
+        "uid": "X6gYmcFGbRNl3nBK39QrprAsE2w1",
+        "displayName": "M26 Synthetic Student A",
+        "ms": 97
+      }
+    },
+    {
+      "name": "register_b",
+      "http_status": 200,
+      "detail": {
+        "uid": "tgNpXKlbkgMdUGtxeN7zrBE83Zr1",
+        "email": "landetava+bursyar-m26-b@gmail.com",
+        "ms": 535,
+        "created": true
+      }
+    },
+    {
+      "name": "update_display_name_b",
+      "http_status": 200,
+      "detail": {
+        "uid": "tgNpXKlbkgMdUGtxeN7zrBE83Zr1",
+        "displayName": "M26 Synthetic Student B",
+        "ms": 98
+      }
+    },
+    {
+      "name": "send_verification_a_with_continue_url",
+      "http_status": 200,
+      "detail": {
+        "email": "landetava+bursyar-m26-a@gmail.com",
+        "ms": 282,
+        "continueUrl_used": "https://bursyar-git-mission24-functional-r-1df0fc-afghan-hub-s-projects.vercel.app/#dashboard/account"
+      }
+    },
+    {
+      "name": "send_verification_b_with_continue_url",
+      "http_status": 200,
+      "detail": {
+        "email": "landetava+bursyar-m26-b@gmail.com",
+        "ms": 263,
+        "continueUrl_used": "https://bursyar-git-mission24-functional-r-1df0fc-afghan-hub-s-projects.vercel.app/#dashboard/account"
+      }
+    },
+    {
+      "name": "resend_verification_a",
+      "http_status": 400,
+      "detail": {
+        "error": "TOO_MANY_ATTEMPTS_TRY_LATER",
+        "ms": 36
+      }
+    },
+    {
+      "name": "signin_wrong_password_a",
+      "http_status": 400,
+      "detail": {
+        "error": "INVALID_LOGIN_CREDENTIALS",
+        "ms": 53
+      }
+    },
+    {
+      "name": "signin_unknown_email",
+      "http_status": 400,
+      "detail": {
+        "error": "INVALID_LOGIN_CREDENTIALS",
+        "ms": 50
+      }
+    },
+    {
+      "name": "signin_correct_password_unverified_a",
+      "http_status": 200,
+      "detail": {
+        "uid": "X6gYmcFGbRNl3nBK39QrprAsE2w1",
+        "emailVerified": false,
+        "displayName": "M26 Synthetic Student A",
+        "ms": 104
+      }
+    },
+    {
+      "name": "register_duplicate_email_a",
+      "http_status": 400,
+      "detail": {
+        "error": "EMAIL_EXISTS",
+        "ms": 193
+      }
+    },
+    {
+      "name": "unverified_api_me",
+      "http_status": 200,
+      "detail": {
+        "body": {
+          "authenticated": true,
+          "enrolled": false,
+          "enrollment": "email_unverified",
+          "capabilities": {
+            "documents": false,
+            "profile": false,
+            "plans": false,
+            "savedScholarships": false,
+            "qualification": false,
+            "verifications": false,
+            "analysis": false
+          }
+        },
+        "ms": 379
+      }
+    },
+    {
+      "name": "unverified_api_profile_put",
+      "http_status": 403,
+      "detail": {
+        "body": {
+          "error": "Sign in with an approved account",
+          "code": "email_not_verified"
+        },
+        "ms": 204
+      }
+    },
+    {
+      "name": "unverified_api_documents_get",
+      "http_status": 403,
+      "detail": {
+        "body": {
+          "error": "Sign in with an approved account",
+          "code": "email_not_verified"
+        },
+        "ms": 367
+      }
+    },
+    {
+      "name": "unverified_api_documents_post",
+      "http_status": 403,
+      "detail": {
+        "body": {
+          "error": "Sign in with an approved account",
+          "code": "email_not_verified"
+        },
+        "ms": 207
+      }
+    },
+    {
+      "name": "unverified_api_export",
+      "http_status": 403,
+      "detail": {
+        "body": {
+          "error": "Sign in with an approved account",
+          "code": "email_not_verified"
+        },
+        "ms": 202
+      }
+    },
+    {
+      "name": "unverified_api_erase",
+      "http_status": 403,
+      "detail": {
+        "body": {
+          "error": "Sign in with an approved account",
+          "code": "email_not_verified"
+        },
+        "ms": 425
+      }
+    },
+    {
+      "name": "unverified_api_saved_scholarships",
+      "http_status": 403,
+      "detail": {
+        "body": {
+          "error": "Sign in with an approved account",
+          "code": "email_not_verified"
+        },
+        "ms": 418
+      }
+    },
+    {
+      "name": "unverified_api_plans",
+      "http_status": 403,
+      "detail": {
+        "body": {
+          "error": "Sign in with an approved account",
+          "code": "email_not_verified"
+        },
+        "ms": 224
+      }
+    },
+    {
+      "name": "invalid_token_api_me",
+      "http_status": 401,
+      "detail": {
+        "body": {
+          "error": "Sign in required",
+          "code": "unauthorized"
+        },
+        "ms": 132
+      }
+    },
+    {
+      "name": "invalid_token_api_documents",
+      "http_status": 401,
+      "detail": {
+        "body": {
+          "error": "Sign in with an approved account",
+          "code": "unauthorized"
+        },
+        "ms": 289
+      }
+    }
+  ]
+}

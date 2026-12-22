@@ -1,0 +1,57 @@
+{
+  "timestamp_utc": "2026-12-22T19:04:25.595040+00:00",
+  "checks": [
+    {
+      "id": "repro-defect-saved-sync-hidden-before-assessments",
+      "status": "PASS",
+      "detail": "sync_button_visible_without_visiting_assessments=False (reproduces P1 bug in renderSaved)"
+    },
+    {
+      "id": "confirm-sync-visible-after-assessments",
+      "status": "PASS",
+      "detail": "sync_button_visible_after_assessments=True"
+    },
+    {
+      "id": "saved-scholarship-synced-to-render",
+      "status": "PASS",
+      "detail": "server_saved={'ids': ['chevening-2027'], 'version': 1, 'updatedAt': '2026-12-22T19:04:19.106Z', 'erasedAt': '2026-12-22T18:59:15.965Z'}"
+    },
+    {
+      "id": "export-includes-all-four-records",
+      "status": "PASS",
+      "detail": "export_keys=['profile', 'documents', 'plans', 'savedScholarships', 'issuerAuthenticated'], docs=1, saved=['chevening-2027'], plans=1"
+    },
+    {
+      "id": "persist-01-browser-close-reopen-keep-signed-in",
+      "status": "PASS",
+      "detail": "reopen_saved=1, reopen_task=done"
+    },
+    {
+      "id": "persist-02-fresh-browser-signin-full-recovery",
+      "status": "PASS",
+      "detail": "fresh_saved=1, fresh_task=done, doc_prov='PDF: 6 pages \u00b7 extracted 6 (text layer)', profile_target='master'"
+    }
+  ],
+  "manifest": {
+    "timestamp_utc": "2026-12-22T19:04:21.095877+00:00",
+    "account_a_uid": "X6gYmcFGbRNl3nBK39QrprAsE2w1",
+    "document_id": "c1a5b09b-0fe5-4bed-86a5-c5b156d9bdb6",
+    "document_text_sha256": "90a10fc35ee5dbc55ebb3e155bfc0e25b5ff85c939962d3e9688f06aa72aa354",
+    "profile_degree": "bachelor",
+    "profile_gpa": {
+      "gpa": 3.6,
+      "scale": 4
+    },
+    "profile_target_degree": "master",
+    "saved_scholarship_ids": [
+      "chevening-2027"
+    ],
+    "plan_ids": [
+      "oxford-clarendon-exclusions"
+    ],
+    "completed_task_id": "task-b57ecd1b-6d66-4cd5-99c8-12b97182d359",
+    "completed_task_title": "M26 Synthetic Transcript Verification Task"
+  },
+  "console_errors": [],
+  "page_errors": []
+}
