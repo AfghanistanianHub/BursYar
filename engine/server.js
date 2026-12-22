@@ -4,6 +4,7 @@ import {createDocumentStorage} from './document-storage.js';
 import {createVerificationService,VerificationStore} from './verification.js';
 import {isSpendingConfirmed} from './spending.js';
 import {createFirebaseVerifier} from './auth.js';
+import {createPilotEnrollmentPolicy,REVIEW_EXTERNAL_URL} from './pilot-enrollment.js';
 import {createQuotaStorage} from './remote-quota.js';
 import {createProvider} from './providers.js';
 import {createTrustedPolicyResolver} from './trusted-policy.js';
@@ -14,6 +15,7 @@ import {describeCapabilities,formatCapabilities,resolveBuildCommit} from './capa
 import {createInferenceServer} from './http.js';
 import {createPresidioGuard,describePresidioReadiness} from './presidio.js';
 const env=process.env;
+const pilotEnrollment=createPilotEnrollmentPolicy(env);
 const port=Number(env.PORT||8080);
 if(!Number.isInteger(port)||port<1||port>65535)throw Error('Invalid PORT');
 if(!env.BURSYAR_ORIGIN||!['http:','https:'].includes(new URL(env.BURSYAR_ORIGIN).protocol)||new URL(env.BURSYAR_ORIGIN).origin!==env.BURSYAR_ORIGIN)throw Error('Exact BURSYAR_ORIGIN required');
@@ -74,7 +76,7 @@ const policyContextForRequest=createTrustedPolicyResolver({providers:config,load
 // Credential verification requires both the private document store (ownership
 // checks) and its own private database. Otherwise the workflow is unavailable.
 const verifications=env.BURSYAR_VERIFICATION_DB&&documents?createVerificationService({store:new VerificationStore(env.BURSYAR_VERIFICATION_DB),documents}):null;
-const isIsolatedReview=env.RENDER_EXTERNAL_URL==='https://bursyar-release-review.onrender.com';
+const isIsolatedReview=env.RENDER_EXTERNAL_URL===REVIEW_EXTERNAL_URL;
 const verify=createFirebaseVerifier({
  projectId:env.FIREBASE_PROJECT_ID,
  webApiKey:env.FIREBASE_WEB_API_KEY?.trim()||undefined,
@@ -89,7 +91,7 @@ let privacyGuard,privacyConfigurationInvalid=false;
 try{privacyGuard=createPresidioGuard(env.BURSYAR_PRESIDIO_PYTHON);}
 catch{privacyConfigurationInvalid=true;console.error('Privacy scanner configuration invalid; third-party inference remains blocked.');}
 const privacyReadiness=()=>describePresidioReadiness(privacyGuard,{configured:Boolean(env.BURSYAR_PRESIDIO_PYTHON),configurationInvalid:privacyConfigurationInvalid});
-const server=createInferenceServer({privacyGuard,privacyReadiness,documents,verifications,verify,projectId:env.FIREBASE_PROJECT_ID,quota:{reserve(){throw Error('Provider unavailable');}},providers,catalog,loadFamilyGrant,origin:env.BURSYAR_ORIGIN,canInfer:provider=>isSpendingConfirmed(env)&&config[provider]?.spendingApproved===true,policyContextForRequest,aiConsentPolicy,capabilities});
+const server=createInferenceServer({privacyGuard,privacyReadiness,documents,verifications,verify,pilotEnrollment,projectId:env.FIREBASE_PROJECT_ID,quota:{reserve(){throw Error('Provider unavailable');}},providers,catalog,loadFamilyGrant,origin:env.BURSYAR_ORIGIN,canInfer:provider=>isSpendingConfirmed(env)&&config[provider]?.spendingApproved===true,policyContextForRequest,aiConsentPolicy,capabilities});
 // Limit operational diagnostics to the isolated review service and fixed routes.
 if(isIsolatedReview){
  const observedPaths=new Set(['/health','/api/me','/api/profile','/api/documents','/api/plans','/api/privacy/scanner']);

@@ -38,7 +38,7 @@ function serverEvaluationNow(clock){
   return date&&Number.isFinite(date.getTime())?date.toISOString().replace(/\.\d{3}Z$/,'Z'):null;
  }catch{return null;}
 }
-export function createInferenceServer({verify,projectId,quota,infer,origin,maxConcurrent=2,canInfer=()=>true,providers=null,catalog=null,loadFamilyGrant=null,policyContextForRequest=async()=>{throw Error('Provider policy unavailable');},aiConsentPolicy=null,documents=null,verifications=null,sources=createSourceFetcher(),capabilities=null,privacyGuard=createPresidioGuard(),privacyReadiness=null,evaluationClock=()=>new Date(),diagnose=record=>console.error(JSON.stringify(record))}){
+export function createInferenceServer({verify,projectId,pilotEnrollment,quota,infer,origin,maxConcurrent=2,canInfer=()=>true,providers=null,catalog=null,loadFamilyGrant=null,policyContextForRequest=async()=>{throw Error('Provider policy unavailable');},aiConsentPolicy=null,documents=null,verifications=null,sources=createSourceFetcher(),capabilities=null,privacyGuard=createPresidioGuard(),privacyReadiness=null,evaluationClock=()=>new Date(),diagnose=record=>console.error(JSON.stringify(record))}){
  if(!verify || !projectId || !quota || (!infer&&!providers) || !origin || !Number.isSafeInteger(maxConcurrent) || maxConcurrent<1)throw Error('Missing gateway configuration');
  // Per-class capacity (BY-11): documents, verification, sources and local
  // evaluation must not compete with each other or with model analysis. A short
@@ -92,7 +92,7 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
    // closed pilot before a form is filled; it never authorises a private route.
    if(req.method!=='GET')return send(res,405,{error:'Method unavailable'});
    try{
-    const identity=await identify(req.headers.authorization,verify,projectId);
+    const identity=await identify(req.headers.authorization,verify,projectId,pilotEnrollment);
     return send(res,200,{authenticated:true,enrolled:identity.enrolled,enrollment:identity.emailUnverified?'email_unverified':'closed_pilot',capabilities:{documents:identity.enrolled,profile:identity.enrolled,plans:identity.enrolled&&Boolean(documents),savedScholarships:identity.enrolled&&Boolean(documents),qualification:identity.enrolled&&Boolean(documents),verifications:identity.enrolled&&Boolean(verifications),analysis:identity.enrolled}});
    }catch{return send(res,401,{error:'Sign in required',code:'unauthorized'});}
   }
@@ -106,7 +106,7 @@ export function createInferenceServer({verify,projectId,quota,infer,origin,maxCo
   const disconnected=()=>{if(!res.writableEnded)pending.abort();};
   res.once('close',disconnected);
   try {
-   let uid;try{uid=await authenticate(req.headers.authorization,verify,projectId);}catch(error){const status=error?.status===403?403:401;if(routeClass==='analysis'){try{diagnose({event:'analysis_refused',requestId:randomUUID(),stage:'auth',reason:status===403?(error?.code??'account_not_enrolled'):'unauthorized',status});}catch{/* logging must not change the response */}}return send(res,status,{error:'Sign in with an approved account',code:error?.code??'unauthorized'});}
+   let uid;try{uid=await authenticate(req.headers.authorization,verify,projectId,pilotEnrollment);}catch(error){const status=error?.status===403?403:401;if(routeClass==='analysis'){try{diagnose({event:'analysis_refused',requestId:randomUUID(),stage:'auth',reason:status===403?(error?.code??'account_not_enrolled'):'unauthorized',status});}catch{/* logging must not change the response */}}return send(res,status,{error:'Sign in with an approved account',code:error?.code??'unauthorized'});}
    if(privacyScannerRoute){
     if(req.method!=='GET')return send(res,405,{error:'Method unavailable'});
     try{

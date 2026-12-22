@@ -82,12 +82,39 @@ export function emailAuthProblem(error) {
 }
 
 // Where Firebase's verification and reset emails send the student back. Only a
-// registered address can be a continue URL; anything else would make Firebase
-// refuse to send the email, so an unregistered preview simply omits it.
-export function actionCodeSettings({origin, authorized}) {
+// registered HTTPS origin (or a loopback HTTP origin for local development) can
+// be a continue URL. The caller's `authorized` flag is not trusted on its own:
+// the origin host is checked again against the registered host list, the URL
+// may not carry credentials, and an unregistered preview omits the continue URL
+// instead of inviting Firebase to reject the email or redirect somewhere unsafe.
+const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', '::1']);
+// Firebase can reject a continue URL when the local host is not an Authorized
+// Domain for the live project. Retry the same email action without custom
+// settings so Firebase's default action handler still delivers the mail.
+const CONTINUE_FALLBACK_CODES = new Set(['auth/unauthorized-continue-uri', 'auth/unauthorized-domain']);
+export async function sendWithContinueFallback(send, settings) {
+ if (typeof send !== 'function') throw TypeError('Email sender is required');
  try {
+  return settings === undefined ? await send() : await send(settings);
+ } catch (error) {
+  if (!settings || !CONTINUE_FALLBACK_CODES.has(error?.code)) throw error;
+  return send();
+ }
+}
+
+export function actionCodeSettings({origin, authorized, hosts = []}) {
+ try {
+  if (!authorized) return undefined;
   const url = new URL(String(origin ?? ''));
-  if (!authorized || !/^https?:$/.test(url.protocol)) return undefined;
+  if (url.username || url.password) return undefined;
+  const host = url.hostname.toLowerCase();
+  if (!host) return undefined;
+  const allowedHosts = new Set((Array.isArray(hosts) ? hosts : []).map(value => String(value).toLowerCase()).filter(Boolean));
+  if (!allowedHosts.has(host)) return undefined;
+  const loopback = LOOPBACK_HOSTS.has(host);
+  if (url.protocol === 'http:') {
+   if (!loopback) return undefined;
+  } else if (url.protocol !== 'https:') return undefined;
   return {url: `${url.origin}/#dashboard/account`};
  } catch {
   return undefined;

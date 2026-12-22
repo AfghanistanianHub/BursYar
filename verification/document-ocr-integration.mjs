@@ -268,7 +268,7 @@ try {
   };
   const full = textPdf([['x']]);
   await neg('08-corrupt', 'c.pdf', 'application/pdf', full.subarray(0, Math.floor(full.length / 2)), 'Invalid or unsupported PDF');
-  await neg('09-encrypted', 'enc.pdf', 'application/pdf', encryptedPdf(), 'Invalid or unsupported PDF');
+  await neg('09-encrypted', 'enc.pdf', 'application/pdf', encryptedPdf(), 'password-protected');
   await neg('10-oversize', 'big.pdf', 'application/pdf', Buffer.concat([Buffer.from('%PDF-'), Buffer.alloc(21 * 1024 * 1024, 65)]), '20 MB');
   await neg('11-over-page-limit', 'many.pdf', 'application/pdf', textPdf(Array.from({length:51},(_,i)=>[String(i+1)])), '1 to 50 pages');
   await neg('12-bad-sig', 'fake.png', 'image/png', Buffer.from('not-an-image-bytes!!'), 'Invalid image');
@@ -374,10 +374,8 @@ try {
     });
     await form2.locator('input[type=file]').setInputFiles({name: 'off.png', mimeType: 'image/png', buffer: Buffer.from(probe)});
     await form2.locator('button[type=submit]').click();
-    await page2.waitForFunction(() => {
-      const el = document.querySelector('#documents > [role=status]');
-      return el && el.textContent && !/Working on your document/.test(el.textContent);
-    }, null, {timeout: 120000});
+    // The preview notice lives inside the review panel now, not in the status
+    // line, so wait for the preview itself as the completion signal.
     const preview2 = page2.locator('.document-extraction-preview');
     await expect(preview2).toBeVisible({timeout: 180000});
     const offlineText = await preview2.locator('textarea').inputValue();

@@ -4,7 +4,7 @@ import {checkedPrograms,currentCheckedPrograms,programWindow,verifiedProgramCopy
 import {researchScholarships,researchCountries,filterResearch,researchLabel,researchDeadlineState,researchDeadlineOn,researchCheckedOn,researchCheckedBy,researchFreshness,researchApplicantEligibility,researchSourceUrl,loadResearchSaved,saveResearchIds,exportResearchSaved} from './research-catalog.js';
 import {researchCopy} from './research-copy.js';
 import {searchByMeaning,semanticCopy} from './research-semantic.js';
-import {clearSavedSyncMeta,markSavedDirty,syncSavedScholarships} from './saved-sync.js';
+import {clearSavedSyncMeta,recordSavedLocalChange,syncSavedScholarships} from './saved-sync.js';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Discovery state contains no profile or document data. Keep it across shell
 // language rerenders without remounting any analysis/auth workflows on search.
@@ -57,16 +57,17 @@ export function clearSavedResearch({clearSyncMeta=false,accountId=getCurrentAcco
   return {cleared:false,saved:[]};
  }
  syncSavedScope();
+ const previous=[...saved];
  saved=[];storageFailed=!saveResearchIds(storage(),saved);
  const uid=getCurrentAccountId();
  if(uid){
   if(clearSyncMeta)clearSavedSyncMeta(rawStorage(),uid);
-  else markSavedDirty(rawStorage(),uid);
+  else recordSavedLocalChange(rawStorage(),uid,{removed:previous});
  }
  notifySaved();
  return {cleared:!storageFailed,saved:getSavedResearchIds()};
 }
-export async function syncResearchSaved({accountId=getCurrentAccountId(),request}={}){
+export async function syncResearchSaved({accountId=getCurrentAccountId(),request,reconcile=null}={}){
  syncSavedScope();
  const epoch=savedScopeEpoch;
  const allowedIds=researchScholarships.map(row=>row.id);
@@ -74,6 +75,7 @@ export async function syncResearchSaved({accountId=getCurrentAccountId(),request
   storage:rawStorage(),
   accountId,
   request,
+  reconcile,
   allowedIds,
   isCurrent:()=>getCurrentAccountId()===accountId&&epoch===savedScopeEpoch,
   readLocal:()=>getSavedResearchIds(),
@@ -204,9 +206,9 @@ export function mountResearchExplorer(root,language='en') {
   for(const [id,key] of [['no-fee','noFee'],['no-ielts','noIelts'],['hide-past','hidePast'],['saved-only','savedOnly']])root.querySelector('#research-'+id)?.addEventListener('change',event=>{resetSemantic();state[key]=event.target.checked;render('research-'+id);});
   root.querySelectorAll('[data-research-save]').forEach(button=>button.addEventListener('click',()=>{
    syncSavedScope();
-   const id=button.dataset.researchSave;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
+   const id=button.dataset.researchSave,wasSaved=saved.includes(id);saved=wasSaved?saved.filter(x=>x!==id):[...saved,id];
    storageFailed=!saveResearchIds(storage(),saved);
-   const uid=getCurrentAccountId();if(uid)markSavedDirty(rawStorage(),uid);
+   const uid=getCurrentAccountId();if(uid)recordSavedLocalChange(rawStorage(),uid,wasSaved?{removed:[id]}:{added:[id]});
    render();notifySaved();
    (root.querySelector(`[data-research-save="${id}"]`)??root.querySelector('#research-saved-only')??root.querySelector('#research-search')).focus();
   }));
@@ -217,8 +219,9 @@ export function mountResearchExplorer(root,language='en') {
   }));
   root.querySelector('#research-clear').addEventListener('click',()=>{
    syncSavedScope();
+   const previous=[...saved];
    saved=[];storageFailed=!saveResearchIds(storage(),saved);
-   const uid=getCurrentAccountId();if(uid)markSavedDirty(rawStorage(),uid);
+   const uid=getCurrentAccountId();if(uid)recordSavedLocalChange(rawStorage(),uid,{removed:previous});
    render(root.querySelector('#research-filter-drawer')?.open?'research-saved-only':'research-search');notifySaved();
   });
   root.querySelector('#research-export').addEventListener('click',()=>{

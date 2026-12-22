@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {extractDocumentText} from '../src/document-extraction.js';
+import {extractDocumentText,progressSummary} from '../src/document-extraction.js';
 const file=(name,bytes,advertisedSize)=>({name,size:advertisedSize??bytes.length,arrayBuffer:async()=>Uint8Array.from(bytes).buffer});
 const txt=(name,text)=>file(name,new TextEncoder().encode(text));
 const pdf=(text='hello')=>file('transcript.pdf',new TextEncoder().encode('%PDF-'+text));
@@ -136,11 +136,40 @@ test('M20 scanned-page render/OCR failures report unavailable, never invalid PDF
   if(priorDocument===undefined)delete globalThis.document;else globalThis.document=priorDocument;
  }
 });
-test('M20 vendor exceptions with numeric codes map to honest failures, never raw rethrow',async()=>{
- // pdf.js PasswordException carries numeric code=1; rethrowing it raw
- // showed a misleading generic error instead of invalidPdf.
- const passwordLoader=async()=>({GlobalWorkerOptions:{},getDocument:()=>({promise:Promise.reject(Object.assign(Error('No password given'),{code:1,name:'PasswordException'}))})});
- await assert.rejects(()=>extractDocumentText(pdf('x'),{pdfLoader:passwordLoader}),e=>e.code==='invalidPdf');
+test('M27-05 password-protected PDFs map to a distinct actionable error, never invalidPdf',async()=>{
+ // pdf.js PasswordException carries numeric code=1 or 2. It must reach the
+ // reader as a password-specific message while corrupted files stay invalidPdf.
+ let destroyed=0;
+ const loaderWith=(error)=>async()=>({GlobalWorkerOptions:{},getDocument:()=>({promise:Promise.reject(error),destroy:async()=>{destroyed++;}})});
+ for(const code of [1,2]){
+  await assert.rejects(()=>extractDocumentText(pdf('x'),{pdfLoader:loaderWith(Object.assign(Error('No password given'),{code,name:'PasswordException'}))}),e=>e.code==='pdfPasswordProtected');
+ }
+ await assert.rejects(()=>extractDocumentText(pdf('x'),{pdfLoader:loaderWith(Object.assign(Error('Invalid PDF structure'),{name:'InvalidPDFException'}))}),e=>e.code==='invalidPdf');
+ assert.equal(destroyed,3);
+});
+test('M27-04 progress reports opening, rendering and OCR stages without invented percentages',async()=>{
+ const prior=globalThis.document;
+ globalThis.document={createElement:()=>({width:0,height:0,getContext:()=>({})})};
+ let releaseRender;
+ const renderGate=new Promise(resolve=>{releaseRender=resolve;});
+ const pdfLoader=async()=>({GlobalWorkerOptions:{},getDocument:()=>({promise:Promise.resolve({
+  numPages:1,
+  getPage:async()=>({getTextContent:async()=>({items:[]}),getViewport:()=>({width:500,height:700}),render:()=>({promise:renderGate}),cleanup(){}}),
+  destroy:async()=>{}
+ })})});
+ const ocrLoader=async()=>({createWorker:async()=>({recognize:async()=>({data:{text:'Degree: bachelor'}}),terminate:async()=>{}})});
+ const events=[];
+ try{
+  const job=extractDocumentText(pdf('x'),{pdfLoader,ocrLoader,onProgress:event=>{events.push(event);if(event.stage==='render'&&event.working===true)setTimeout(releaseRender,0);}});
+  await job;
+ }finally{if(prior===undefined)delete globalThis.document;else globalThis.document=prior;}
+ assert.ok(events.some(event=>event.stage==='open'));
+ assert.ok(events.some(event=>event.stage==='page'&&event.page===1&&event.working===true));
+ assert.ok(events.some(event=>event.stage==='render'&&event.page===1&&event.working===true));
+ assert.ok(events.some(event=>event.stage==='ocr'&&event.page===1&&event.working===true));
+ assert.ok(events.some(event=>event.stage==='ocr'&&event.page===1&&event.completed===1&&event.working===undefined));
+ const ocrWorking=progressSummary(events.find(event=>event.stage==='ocr'&&event.working===true));
+ assert.deepEqual(ocrWorking,{stage:'ocr',page:1,total:1,value:0});
 });
 test('unsupported OCR locale and malformed binary fail without loading third-party code',async()=>{
  let imported=0;

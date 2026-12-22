@@ -10,7 +10,7 @@ import {researchScholarships, researchSourceUrl} from './research-catalog.js';
 import {getSavedResearchIds,clearSavedResearch,syncResearchSaved} from './research-explorer.js';
 import {mountVerifications} from './verifications.js';
 import {getInferenceToken} from './auth.js';
-import {actionLabel,authState,describeAuthOutcome,subscribeAuthStatus} from './auth-status.js';
+import {actionLabel,authState,capabilityOutcome,describeAuthOutcome,subscribeAuthStatus} from './auth-status.js';
 import {documentRequest} from './document-request.js';
 import {accountId, awaitAccount, onAccountChange} from './account-scope.js';
 import {buildAssessmentPlan, planProgress, reassess, requirementState, SOURCE_PLAN_PREFIX } from './assessment-plan.js';
@@ -179,12 +179,90 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   }
  }
  const parked = new Map();
+ const mountEpoch = Symbol('dashboard');
+ root.__dashboardMountEpoch = mountEpoch;
  let view;
  let reviewRequested = false;
  let savedNotice = '';
+ let savedRenderToken = 0;
+ let renderedAccess = null;
+ let renderedAccount = null;
+ const alive = () => root.isConnected && root.__dashboardMountEpoch === mountEpoch;
+ const currentAccountUid = () => getAccount()?.uid ?? null;
+ // The auth capability belongs to the account that was signed in when the
+ // probe answered. After an account switch, the old account's enrolled answer
+ // is never reused for the new account until a new probe starts for it.
+ let capabilityAccount = currentAccountUid();
+ let lastCapability = authState().capability;
+ const currentAccess = () => {
+  if (capabilityAccount !== currentAccountUid()) return 'checking';
+  return capabilityOutcome(authState().capability, getAccount());
+ };
+ // A capability re-check for the SAME already confirmed account must not tear
+ // down a mounted private view (or its in-flight plan sync). Defer to the
+ // confirmed state while that refresh is in flight; a different account never
+ // inherits the previous account's confirmed access, and any settled
+ // non-enrolled answer still replaces the view immediately.
+ const visibleAccess = () => {
+  const access = currentAccess();
+  const account = currentAccountUid();
+  if (access === 'checking' && renderedAccess === 'enrolled' && account !== null && account === renderedAccount && capabilityAccount === account) return 'enrolled';
+  return access;
+ };
  function restoreTools() {
   for (const [node, placeholder] of parked) placeholder.replaceWith(node);
   parked.clear();
+ }
+ // Private routes and primary actions open only after the server confirms
+ // pilot enrolment. Email verification and enrolment stay separate: an
+ // unverified address gets its own message and never an "enrol" claim.
+ function updateNav(access) {
+  const privateAccess = access === 'enrolled';
+  for (const link of root.querySelectorAll('.dashboard-nav-link')) {
+   const href = link.getAttribute('href');
+   link.hidden = !privateAccess && href !== routes.home && href !== routes.account;
+  }
+ }
+ function renderAccessPanel(access = visibleAccess()) {
+  const key = access === 'unverified' ? 'Unverified' : access === 'not_enrolled' ? 'NotEnrolled' : access === 'checking' ? 'Checking' : 'Unavailable';
+  const accessTitle = t[`access${key}Title`] ?? t.accessUnavailableTitle;
+  const accessBody = t[`access${key}Body`] ?? t.accessUnavailableBody;
+  panel.innerHTML = `<section class="dashboard-access" data-access-state="${access}" aria-labelledby="dashboard-access-title">
+   <h2 id="dashboard-access-title">${escapeHtml(accessTitle)}</h2>
+   <p class="dashboard-note">${escapeHtml(accessBody)}</p>
+   <div class="dashboard-access-actions"><a class="dashboard-action" href="#research-explorer-mount">${escapeHtml(t.browse)}</a></div>
+  </section>`;
+ }
+ function renderCurrentView() {
+  if (!alive()) return;
+  const access = visibleAccess();
+  renderedAccess = access;
+  renderedAccount = currentAccountUid();
+  updateNav(access);
+  panel.replaceChildren();
+  if (view === 'review') return;
+  if (view !== 'account' && access !== 'enrolled') {
+   restoreTools();
+   renderAccessPanel(access);
+   return;
+  }
+  if (view === 'home') {
+   renderHome();
+   // The home summary reports document status, so the private workspace has to
+   // exist even when the reader never opened it on the public site.
+   void ensure('workspace');
+  }
+  else if (view === 'saved') void renderSaved();
+  else if (view === 'verifications') mountVerifications(panel, language);
+  else if (view === 'account') renderAccount(access);
+  else attachTools(access);
+ }
+ function syncAccessFromStatus() {
+  if (!alive() || !view || view === 'review') return;
+  const access = visibleAccess();
+  if (access === renderedAccess) return;
+  if (access !== 'enrolled') restoreTools();
+  renderCurrentView();
  }
  let pendingLeadSource = null;
  let pendingTool = null;
@@ -235,7 +313,8 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   bar.append(text, link);
   panel.append(bar);
  }
- function attachTools() {
+ function attachTools(access = visibleAccess()) {
+  if (access !== 'enrolled') { renderAccessPanel(access); return; }
   // The plan comes before the assessment tool. A student returning to this route
   // should see what they already assessed, and what it asks of them, before the
   // form that produces another assessment.
@@ -879,40 +958,52 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   section.replaceChildren(head, note, toolbar, status, body, device);
   if (kept) restorePlanState(section, kept);
  }
- function runSavedSync({announce = false} = {}) {
+ function runSavedSync({announce = false, reconcile = null} = {}) {
   return (async () => {
    const account = await awaitAccount();
    if (!account) return;
+   if (visibleAccess() !== 'enrolled') return;
    const token = await getInferenceToken();
    if(accountId()!==account)return;
    const result = await syncResearchSaved({
     accountId: account,
-    request: (path, init) => documentRequest(path, {token, ...init})
+    request: (path, init) => documentRequest(path, {token, ...init}),
+    reconcile
    });
    if(accountId()!==account)return;
    lastSavedSync.set(account, result);
    if (announce) {
     savedNotice = result.status === 'synced' ? t.savedSyncDone
+     : result.status === 'needsConfirmation' ? ''
      : result.status === 'offline' ? t.savedSyncOffline
      : result.status === 'unsupported' ? t.savedSyncUnsupported
      : t.savedSyncFailed;
    }
-   if (view === 'saved' && root.isConnected) renderSaved();
+   if (view === 'saved' && alive()) void renderSaved();
   })().catch(() => {
    if (announce) {
     savedNotice = t.savedSyncFailed;
-    if (view === 'saved' && root.isConnected) renderSaved();
+    if (view === 'saved' && alive()) void renderSaved();
    }
   });
  }
- function renderSaved() {
-  const saved = new Set(getSavedResearchIds());
-  const rows = researchScholarships.filter(row => saved.has(row.id));
-  const account = accountId();
+ async function renderSaved() {
+  const request = ++savedRenderToken;
+  let saved = new Set(getSavedResearchIds());
+  let rows = researchScholarships.filter(row => saved.has(row.id));
+  // Account resolution must finish before deciding whether synchronization is
+  // available. Starting on Saved used to leave the account scope unstarted, so
+  // the sync control stayed hidden and the list never reached the account.
+  const account = await awaitAccount();
+  if (request !== savedRenderToken || view !== 'saved' || !alive() || visibleAccess() !== 'enrolled') return;
+  saved = new Set(getSavedResearchIds());
+  rows = researchScholarships.filter(row => saved.has(row.id));
   const syncState = account ? lastSavedSync.get(account) : null;
+  const reconcile = syncState?.status === 'needsConfirmation' && typeof syncState.erasedAt === 'string' ? syncState : null;
   const listIsSynced=syncState?.status==='synced'&&JSON.stringify([...saved])===JSON.stringify(syncState.ids);
   const note = document.createElement('p');
   note.textContent = listIsSynced ? t.savedSyncSynced
+   : reconcile || syncState?.status === 'needsConfirmation' ? t.savedSyncLocal
    : syncState?.status === 'offline' ? t.savedSyncOffline
    : syncState?.status === 'unsupported' ? t.savedSyncUnsupported
    : account ? t.savedSyncLocal : t.savedNote;
@@ -925,7 +1016,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   syncButton.className = 'dashboard-action';
   syncButton.dataset.savedSync = '';
   syncButton.textContent = t.planSyncNow;
-  syncButton.hidden = !account;
+  syncButton.hidden = !account || !!reconcile;
   syncButton.addEventListener('click', () => {
    syncButton.disabled = true;
    savedNotice = t.planSyncing;
@@ -942,13 +1033,71 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   clear.className = 'dashboard-action';
   clear.dataset.savedClear = '';
   clear.textContent = t.clearSaved;
-  clear.hidden = !rows.length;
+  clear.hidden = !rows.length || !!reconcile;
   clear.addEventListener('click', () => {
    savedNotice = clearSavedResearch().cleared ? t.clearedSaved : t.privacyError;
-   renderSaved();
-   panel.querySelector(savedNotice===t.clearedSaved ? '.dashboard-saved-empty a' : '[data-saved-clear]')?.focus();
+   void renderSaved().then(() => {
+    if (view === 'saved' && alive()) panel.querySelector(savedNotice===t.clearedSaved ? '.dashboard-saved-empty a' : '[data-saved-clear]')?.focus();
+   });
    if (account) void runSavedSync();
   });
+  let reconcileBox = null;
+  if (reconcile) {
+   reconcileBox = document.createElement('section');
+   reconcileBox.className = 'dashboard-saved-reconcile';
+   reconcileBox.dataset.savedReconcile = '';
+   reconcileBox.setAttribute('aria-labelledby', 'dashboard-saved-reconcile-title');
+   reconcileBox.setAttribute('aria-live', 'polite');
+   const heading = document.createElement('h3');
+   heading.id = 'dashboard-saved-reconcile-title';
+   heading.textContent = t.savedReconcileTitle;
+   const formatErased = value => {
+    try {
+     const date = new Date(value);
+     if (!Number.isFinite(date.getTime())) return value;
+     return new Intl.DateTimeFormat(language, {dateStyle: 'medium', timeStyle: 'short'}).format(date);
+    } catch { return value; }
+   };
+   const body = document.createElement('p');
+   body.dir = 'auto';
+   body.textContent = t.savedReconcileBody.replace('{date}', formatErased(reconcile.erasedAt));
+   const keepNote = document.createElement('p');
+   keepNote.textContent = t.savedReconcileKeepNote;
+   const keep = document.createElement('button');
+   keep.type = 'button';
+   keep.className = 'dashboard-action';
+   keep.dataset.savedReconcileKeep = '';
+   keep.textContent = t.savedReconcileKeep;
+   const discardNote = document.createElement('p');
+   discardNote.textContent = t.savedReconcileDiscardNote;
+   const discard = document.createElement('button');
+   discard.type = 'button';
+   discard.className = 'dashboard-action';
+   discard.dataset.savedReconcileDiscard = '';
+   discard.textContent = t.savedReconcileDiscard;
+   const resolve = choice => {
+    keep.disabled = true;
+    discard.disabled = true;
+    savedNotice = t.planSyncing;
+    status.textContent = savedNotice;
+    void runSavedSync({announce: true, reconcile: {choice, erasedAt: reconcile.erasedAt, ids: [...reconcile.ids]}}).finally(() => {
+     keep.disabled = false;
+     discard.disabled = false;
+    });
+   };
+   keep.addEventListener('click', () => resolve('keep'));
+   discard.addEventListener('click', () => resolve('discard'));
+   const options = document.createElement('div');
+   options.className = 'dashboard-saved-reconcile-choices';
+   const keepOption = document.createElement('div');
+   keepOption.className = 'dashboard-saved-reconcile-option';
+   keepOption.append(keepNote, keep);
+   const discardOption = document.createElement('div');
+   discardOption.className = 'dashboard-saved-reconcile-option';
+   discardOption.append(discardNote, discard);
+   options.append(keepOption, discardOption);
+   reconcileBox.append(heading, body, options);
+  }
   const list = document.createElement(rows.length ? 'ul' : 'h2');
   if (!rows.length) list.textContent = t.noSaved;
   else {
@@ -983,6 +1132,8 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   // dropping keyboard focus to the document body.
   const focused = panel.contains(document.activeElement) ? document.activeElement : null;
   const focusKey = focused?.matches('.dashboard-saved-empty a') ? '.dashboard-saved-empty a'
+   : focused?.matches('[data-saved-reconcile-keep]') ? '[data-saved-reconcile-keep]'
+   : focused?.matches('[data-saved-reconcile-discard]') ? '[data-saved-reconcile-discard]'
    : focused?.matches('[data-saved-clear]') ? '[data-saved-clear]' : null;
   const focusedLink = focusKey ? null : focused?.tagName === 'A' ? focused : null;
   const focusLinks = focusedLink ? [...panel.querySelectorAll('a')] : [];
@@ -992,15 +1143,15 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    const empty = document.createElement('section');
    empty.className = 'dashboard-saved-empty';
    empty.append(list,note,actions);
-   panel.replaceChildren(empty,status);
-  } else panel.replaceChildren(list,note,actions,status);
+   panel.replaceChildren(...(reconcileBox ? [reconcileBox] : []), empty, status);
+  } else panel.replaceChildren(...(reconcileBox ? [reconcileBox] : []), list, note, actions, status);
   if (focusKey) panel.querySelector(focusKey)?.focus({preventScroll:true});
   else if (focusIndex >= 0) {
    const nextLinks = [...panel.querySelectorAll('a')];
    const matching = focusHref ? nextLinks.find(link => link.getAttribute('href') === focusHref) : null;
    (matching ?? nextLinks[Math.min(focusIndex,nextLinks.length - 1)])?.focus({preventScroll:true});
   }
-  if (account && !autoSavedSync.has(account)) {
+  if (account && currentAccess() === 'enrolled' && !autoSavedSync.has(account)) {
    autoSavedSync.add(account);
    void runSavedSync();
   }
@@ -1012,7 +1163,15 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   current.replaceWith(next);
   mountPersonalDetails(next, {language, signIn: t.signInRequired, displayName: getDisplayName(), account: getAccount()});
  }
- function renderAccount() {
+ function renderAccount(access = visibleAccess()) {
+  if (access !== 'enrolled') {
+   // Sign-in settings (providers, verification, sign-out) belong to Firebase
+   // and stay available. Private profile data, export and deletion require
+   // confirmed pilot access and would only fail, so they are not offered here.
+   panel.innerHTML = `<div data-account-security></div><p class="dashboard-note dashboard-access-account" data-access-state="${access}">${escapeHtml(t.accessAccountNote)}</p>`;
+   void mountAccountSecurity(panel.querySelector('[data-account-security]'), {language});
+   return;
+  }
   // Settings, then the student's own details, then their data. Download and
   // deletion are separate blocks with their own explanation, so a student
   // reaching for a copy never lands on the destructive action.
@@ -1152,16 +1311,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    if (link.hash === routes[view]) link.setAttribute('aria-current','page');
    else link.removeAttribute('aria-current');
   }
-  if (view === 'home') {
-   renderHome();
-   // The home summary reports document status, so the private workspace has to
-   // exist even when the reader never opened it on the public site.
-   void ensure('workspace');
-  }
-  else if (view === 'saved') renderSaved();
-  else if (view === 'verifications') mountVerifications(panel, language);
-  else if (view === 'account') renderAccount();
-  else attachTools();
+  renderCurrentView();
   if (focus) {
    // Mark this focus as part of the route change so the heading is announced
    // without painting a ring that looks like a validation error.
@@ -1212,7 +1362,16 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   }
  };
  root.__dashboardCleanup?.();
- const unsubscribeAuthStatus = subscribeAuthStatus(() => { if (root.isConnected) renderAuthBanner(); });
+ const unsubscribeAuthStatus = subscribeAuthStatus(() => {
+  if (!root.isConnected) return;
+  const nextCapability = authState().capability;
+  if (nextCapability !== lastCapability) {
+   lastCapability = nextCapability;
+   capabilityAccount = currentAccountUid();
+  }
+  renderAuthBanner();
+  syncAccessFromStatus();
+ });
  root.addEventListener('click', onClick);
  root.__dashboardCleanup = () => {
   root.removeEventListener('click', onClick);
@@ -1220,12 +1379,19 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  };
  subscribeProfile(() => {
   // A detached dashboard (language switch rebuilt the shell) must not paint
-  // into the removed document.
-  if (view === 'home' && root.isConnected) renderHome();
+  // into the removed document, and a profile refresh must never replace the
+  // access panel with private home controls for an unenrolled/unverified account.
+  if (!alive() || view !== 'home') return;
+  if (visibleAccess() !== 'enrolled') { renderCurrentView(); return; }
+  renderHome();
  });
  const refreshAccountViews = () => {
-  if (!root.isConnected) return;
+  if (!alive() || !view) return;
+  const access = visibleAccess();
+  if (access !== renderedAccess) { renderCurrentView(); return; }
+  if (access !== 'enrolled') return;
   if (view === 'home') renderHome();
+  else if (view === 'saved') void renderSaved();
   else if (view === 'assessments') {
    const section = panel.querySelector('#dashboard-plan');
    if (section) void renderPlanSection(section);
@@ -1240,28 +1406,40 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  });
  // A newly verified address keeps the same account id but changes what the
  // server allows, so an open settings page reloads its personal details.
- document.addEventListener('bursyar:identity', () => { if (root.isConnected && view === 'account') refreshPersonalDetails(); });
+ document.addEventListener('bursyar:identity', () => {
+  if (!root.isConnected || view !== 'account') return;
+  if (visibleAccess() !== 'enrolled') renderCurrentView();
+  else refreshPersonalDetails();
+ });
  let displayedAccount = accountId();
  let displayedName = getDisplayName();
  onAccountChange(() => {
   const currentAccount = accountId();
-  if (view === 'account' && currentAccount !== displayedAccount) refreshPersonalDetails();
+  if (view === 'account' && currentAccount !== displayedAccount) {
+   if (visibleAccess() !== 'enrolled') renderCurrentView();
+   else refreshPersonalDetails();
+  }
   displayedAccount = currentAccount;
   refreshAccountViews();
  });
  return {sync, update() {
   renderAuthBanner();
   // The provider name can arrive after the page was drawn.
-  if (view === 'account' && getDisplayName() !== displayedName) refreshPersonalDetails();
+  if (view === 'account' && getDisplayName() !== displayedName) {
+   if (visibleAccess() !== 'enrolled') { renderCurrentView(); return; }
+   refreshPersonalDetails();
+  }
   displayedName = getDisplayName();
   if (view === 'home') {
+   if (visibleAccess() !== 'enrolled') { renderCurrentView(); return; }
    const focused = panel.contains(document.activeElement) ? document.activeElement : null;
    const index = [...panel.querySelectorAll('a')].indexOf(focused);
    renderHome();
    if (index >= 0) panel.querySelectorAll('a')[index]?.focus({preventScroll:true});
   } else if (view === 'saved') {
    // renderSaved() preserves focus on the matching source/browse link itself.
-   renderSaved();
+   if (visibleAccess() !== 'enrolled') renderCurrentView();
+   else void renderSaved();
   }
  }};
 }
