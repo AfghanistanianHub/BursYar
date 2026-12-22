@@ -1,5 +1,13 @@
 # PDF/image document intake — release gates (2026-11-03)
 
+> Historical milestone notes. Current limits and behavior live in
+> `docs/OCR-PIPELINE.md` and `docs/mission24/PDF-PIPELINE-REMEDIATION.md`.
+> Later milestones (self-hosted first-party PDF.js/Tesseract assets, production
+> CSP, editable preview) and Mission 24 superseded the earlier TXT-only,
+> 5-page/5 MB/12 KB statements below. Current limits: TXT 12 KB; PDF 20 MiB,
+> 1–50 pages; PNG/JPEG 20 MiB; extracted PDF/image text up to 48 KB, TXT stays
+> 12 KB; raw document bytes are never uploaded.
+
 ## Post-merge hardening (Issues #91, #88)
 - **#91 library reload:** the private document library now populates on mount, so saved records survive reload without a manual refresh (signed-out visitors skip silently). `verification/document-ocr-integration.mjs` case `20-library-lists` and the review suite wait deterministically for the asynchronous refresh instead of reading the selector in the same tick. New hermetic regression `verification/document-library-browser.mjs` (CI browser job) covers reload auto-load, list population, record selection by id, owner isolation (empty library + 404 on direct id), deletion with profile cleanup, and no off-origin writes.
 - **#88 production binary gate:** production builds accept TXT only (UI notice + input accept filter + extractor refusal). New `verification/document-production-gate-browser.mjs` (CI browser job, runs against `npm run build` output) proves PDF/PNG are rejected with zero writes, TXT still saves, and zero requests reach the pinned vendor CDN. `tests/document-extraction.test.js` pins the exact third-party code allowlist (pdfjs-dist 4.10.38, tesseract.js 5.1.1) and requires `enableScripting:false` + `isEvalSupported:false` on every PDF.js open.
@@ -8,10 +16,10 @@
 
 ## Implemented in PR #86
 - TXT: UTF-8, 12 KB.
-- PDF: 5 MB, max 5 pages. Browser-only PDF.js text extraction; fallback to local Tesseract OCR for pages without a text layer.
-- PNG/JPEG: 5 MB; magic bytes and decoded image limits; browser-only Tesseract OCR.
+- PDF: 20 MiB, 1–50 pages. Browser-only PDF.js text extraction; fallback to local first-party Tesseract OCR for pages without a text layer (Mission 24).
+- PNG/JPEG: 20 MiB; magic bytes and decoded image limits; browser-only first-party Tesseract OCR.
 - English/Farsi/Pashto OCR language selection (eng/fas/pus).
-- Only extracted text (12 KB cap) enters existing authenticated, consent-gated document API; raw PDF/image bytes are not stored in the remote database and are not sent to Meta.
+- Only reviewed extracted text (12 KB for TXT; up to 48 KB for PDF/image text) enters the authenticated, consent-gated document API; raw PDF/image bytes are not stored in the remote database and are not sent to Meta.
 - For PDF/image, extraction now opens an editable, locally staged text preview. No binary-derived text is uploaded until the user explicitly clicks **Save reviewed extracted text**. Cancel discards the preview; changing file or OCR language invalidates it. Dedicated browser regression `verification/document-preview-browser.mjs` covers cancel/confirm/storage and en/fa/ps (mocked extractor, not a claim of real OCR accuracy).
 - **OCR zero-text policy:** If OCR returns no readable characters (observed on a synthetic Pashto image), the UI opens an explicitly labelled manual-transcription preview. No text is invented and no write happens without user entry and consent. Private record provenance is `manual_transcription_from_image` or `manual_transcription_from_pdf` rather than an OCR-success claim. Mocked browser regression covers this fallback, cancellation and consent withdrawal. This does not imply Pashto OCR accuracy is solved.
 - Explicit English/Farsi/Pashto degree and GPA labels are staged for human review; they never get issuer-verified status.

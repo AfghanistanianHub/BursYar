@@ -97,26 +97,28 @@ locally by serving the production build with these exact headers (see below).
 
 Browser: Chromium 141.0.7390.37 (Playwright 1.56). Synthetic fixtures only.
 
-`verification/document-production-gate-browser.mjs` — **21/21 PASS** against the
-built bundle (`dist/`, PROD=true) with the deployment's headers:
+`verification/document-production-gate-browser.mjs` — **21 PASS checks** plus
+`PRODUCTION GATE PASSED` against the built bundle (`dist/`, PROD=true) with the
+deployment's headers:
 
 - TXT saves directly; a text-layer PDF is parsed by the same-origin PDF.js worker
   and saved; a scanned (image-only) PDF is OCRed; a PNG is OCRed.
 - 6 requests to `/ocr/` and the PDF worker, **zero off-origin requests**, zero
   CSP violations.
-- Corrupt PDF, 6-page PDF, >5 MB PDF, fake PNG and `.exe` all rejected with no
-  write and no preview.
+- Corrupt PDF, 51-page PDF (over the 50-page limit), >20 MiB PDF, fake PNG and
+  `.exe` all rejected with no write and no preview.
 
-`verification/document-ocr-integration.mjs` — **20 cases PASS** (dev server, real
-assets, mocked identity):
+`verification/document-ocr-integration.mjs` — **OCR REAL-INTEGRATION PASSED**
+(dev server, real assets, mocked identity):
 
 - English text PDF and scanned PDF, PNG and JPEG OCR, Dari OCR
   (`مدرک تحصیلی: لیسانس` read correctly, RTL preserved in the editor).
 - Pashto: the shipped `best_int` model returned no characters for the synthetic
   rendering, and the app offered manual transcription instead — recorded as a
   limitation, not a pass for Pashto OCR.
-- Corrupt/encrypted PDF, oversize, 6 pages, bad signature, bad extension →
-  rejected; consent withdrawal, replacement, cancel, lost-response retry,
+- Corrupt/encrypted PDF, oversize, 51 pages (over the 50-page limit), bad
+  signature, bad extension → rejected; consent withdrawal, replacement, cancel,
+  lost-response retry,
   idempotent retry, 409 conflict, reload persistence, and a second context that
   blocks `cdn.jsdelivr.net`/`unpkg.com` while OCR still works from `/ocr/`.
 
@@ -132,10 +134,10 @@ zoom and halved-layout zoom without horizontal overflow, 0 axe
 `verification/artifacts/`. It exercises the real local document API with mocked
 identity and mocked Meta; live Google sign-in remains unverified there.
 
-Unit suite: `npm test` **419 pass / 0 fail**, including 6 new tests that assert
-the manifest hashes, the asset list, the absence of any absolute URL in
-`src/ocr-runtime.js` and `src/document-extraction.js`, and that the generated
-directory stays untracked.
+Unit suite: `npm test` passes on the Mission 24 branch (**1216 pass / 0 fail /
+5 skipped**), including hash/asset-list/absolute-URL regression tests and the
+Mission 24 pipeline and storage tests. The generated OCR directory stays
+untracked.
 
 ## 5. Honest limitations
 

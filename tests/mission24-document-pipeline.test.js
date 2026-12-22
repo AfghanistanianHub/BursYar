@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {extractDocumentText,parsePageSelection} from '../src/document-extraction.js';
+import {extractDocumentText,parsePageSelection,progressSummary} from '../src/document-extraction.js';
 import {DocumentStore} from '../engine/documents.js';
 import {createInferenceServer} from '../engine/http.js';
 
@@ -64,6 +64,23 @@ test('parsePageSelection supports lists, ranges, Persian digits and rejects inva
   assert.throws(()=>parsePageSelection(bad,5),error=>error.code==='invalidPageSelection',`input ${JSON.stringify(bad)}`);
  }
  assert.throws(()=>parsePageSelection('',51),error=>error.code==='pdfPageLimit');
+});
+
+test('sparse page selection progress reports document pages against total document pages',async()=>{
+ const pages=Array.from({length:10},(_,index)=>textPage(`PAGE ${index+1} SYNTHETIC ONLY`));
+ const {pdfLoader}=makePdfLoader(pages);
+ const views=[];
+ await extractDocumentText(pdfFile(),{pdfLoader,pages:'2-4, 8',onProgress:detail=>views.push(progressSummary(detail))});
+ assert.deepEqual(views.filter(Boolean),[
+  {stage:'parse',page:0,total:10,value:0},
+  {stage:'text',page:2,total:10,value:2},
+  {stage:'text',page:3,total:10,value:3},
+  {stage:'text',page:4,total:10,value:4},
+  {stage:'text',page:8,total:10,value:8},
+  {stage:'done',page:null,total:null,value:null}
+ ]);
+ assert.deepEqual(progressSummary({stage:'ocr',page:1,completed:0,total:1,pageCount:1}),{stage:'ocr',page:1,total:1,value:1});
+ assert.equal(progressSummary(null),null);
 });
 
 test('extracts 1, 5, 6, 10, 20 and 50 page PDFs with exact page provenance',async()=>{

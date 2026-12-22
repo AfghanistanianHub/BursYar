@@ -1,6 +1,6 @@
 import {localizeFileInput} from './file-control.js';
 import {documentRequest} from './document-request.js';
-import {extractDocumentText} from './document-extraction.js';
+import {extractDocumentText,progressSummary} from './document-extraction.js';
 import {publicDocumentReferenceAudit,issuerFromText} from './document-public-evidence.js';
 import {getInferenceToken} from './auth.js';
 import {accountId} from './account-scope.js';
@@ -30,9 +30,9 @@ export const documentsCopy={
 // newer main translations above are not overwritten.
 Object.assign(documentsCopy.en,{readerHistoryTitle:'Correction and review history',readerHistoryNote:'Every decision is kept beside the original line it came from. The document text itself is never rewritten.',readerDecision:{accept:'Accepted',correct:'Corrected',reject:'Rejected'},readerReassess:'Recheck my saved plans with this correction',readerReassessNote:'Uses the profile saved now. Nothing is submitted and no plan is deleted.',readerMissing:'Not stated in this document',readerUncertain:'Extracted text can be wrong. Compare it with the original before accepting a value.'});
 Object.assign(documentsCopy.fa,{readerHistoryTitle:'تاریخچهٔ اصلاح و بازبینی',readerHistoryNote:'هر تصمیم در کنار همان سطر اصلی که از آن آمده نگه داشته می‌شود. متن سند هرگز بازنویسی نمی‌شود.',readerDecision:{accept:'پذیرفته شد',correct:'اصلاح شد',reject:'رد شد'},readerReassess:'پلان‌های ذخیره‌شده را با این اصلاح دوباره بررسی کن',readerReassessNote:'از پروفایلی که اکنون ذخیره است استفاده می‌کند. چیزی ارسال یا حذف نمی‌شود.',readerMissing:'در این سند نیامده است',readerUncertain:'متن استخراج‌شده ممکن است اشتباه باشد. پیش از پذیرش مقدار، آن را با اصل مقایسه کنید.'});
-Object.assign(documentsCopy.ps,{readerHistoryTitle:'د سمون او بیاکتنې تاریخ',readerHistoryNote:'هره پرېکړه د هغې اصلي کرښې تر څنګ ساتل کېږي چې له هغې راغلې. د سند متن هېڅکله نه بیا لیکل کېږي.',readerDecision:{accept:'ومنل شو',correct:'سم شو',reject:'رد شو'},readerReassess:'زما ساتل شوي پلانونه له دې سمون سره بیا وګوره',readerReassessNote:'اوس خوندي شوی پروفایل کاروي. هېڅ شی نه لېږل کېږي او هېڅ پلان نه ړنګېږي.',readerMissing:'په دې سند کې نه دی راغلی',readerUncertain:'ایستل شوی متن کېدای شي ناسم وي. تر ارزښت منلو مخکې له اصلي سره یې پرتله کړئ.'});Object.assign(documentsCopy.en,{pagesLabel:'Pages to extract (PDF only)',pagesHint:'Leave empty for all pages. Example: 1-10, 12',pagesPlaceholder:'All pages',invalidPageSelection:'Enter page numbers within the document, for example 1-10, 12.',preparingPdf:'Opening PDF and reading page count…',extractProgress:'Extracting page {page} of {total}…',extractOcrProgress:'Reading scan page {page} of {total}…',cancelExtraction:'Cancel extraction',extractionCancelled:'Extraction cancelled. Nothing was saved.',extractedSummary:'Extracted {pages} of {total} pages ({text} text layer, {ocr} OCR).',emptyPagesNote:'{count} selected page(s) returned no text and are left blank.',partialExtraction:'Partial extraction: only pages {pages} of {total} were extracted. Other pages are not included.',pageProvenance:'PDF: {total} pages · extracted {selected} ({mode})',pageModeText:'text layer',pageModeOcr:'OCR',pageModeMixed:'text layer + OCR',sourcePage:'Page {page}',backendTextLimit:'The review server still refused this text size (it may run the 12 KB limit). Select fewer pages and try again.'});
-Object.assign(documentsCopy.fa,{pagesLabel:'صفحات برای استخراج (فقط PDF)',pagesHint:'برای همهٔ صفحات خالی بگذارید. نمونه: ۱-۱۰، ۱۲',pagesPlaceholder:'همهٔ صفحات',invalidPageSelection:'شمارهٔ صفحات را در محدودهٔ سند وارد کنید؛ برای نمونه ۱-۱۰، ۱۲.',preparingPdf:'باز کردن PDF و خواندن شمار صفحات…',extractProgress:'استخراج صفحهٔ {page} از {total}…',extractOcrProgress:'خواندن صفحهٔ اسکن‌شدهٔ {page} از {total}…',cancelExtraction:'لغو استخراج',extractionCancelled:'استخراج لغو شد. چیزی ذخیره نشد.',extractedSummary:'صفحه‌های {pages} از {total} استخراج شد ({text} از لایهٔ متن، {ocr} با OCR).',emptyPagesNote:'{count} صفحهٔ انتخاب‌شده متنی نداشت و خالی مانده است.',partialExtraction:'استخراج جزئی: فقط صفحه‌های {pages} از {total} استخراج شد. صفحه‌های دیگر شامل نیست.',pageProvenance:'PDF: {total} صفحه · استخراج‌شده: {selected} ({mode})',pageModeText:'لایهٔ متن',pageModeOcr:'OCR (خوانش تصویر)',pageModeMixed:'لایهٔ متن + OCR',sourcePage:'صفحهٔ {page}',backendTextLimit:'سرور بازبینی هنوز این حجم متن را نپذیرفت (ممکن است حد ۱۲ کیلوبایتی فعال باشد). صفحه‌های کمتری انتخاب کنید و دوباره تلاش کنید.'});
-Object.assign(documentsCopy.ps,{pagesLabel:'د ایستلو پاڼې (یوازې PDF)',pagesHint:'د ټولو پاڼو لپاره یې خالي پرېږدئ. بېلګه: ۱-۱۰، ۱۲',pagesPlaceholder:'ټولې پاڼې',invalidPageSelection:'د سند په حد کې د پاڼو شمېرې ولیکئ؛ بېلګه ۱-۱۰، ۱۲.',preparingPdf:'PDF پرانیستل کېږي او د پاڼو شمېر لوستل کېږي…',extractProgress:'د {total} پاڼو له {page} پاڼه ایستل کېږي…',extractOcrProgress:'د {total} سکن پاڼو له {page} پاڼه لوستل کېږي…',cancelExtraction:'ایستل لغوه کول',extractionCancelled:'ایستل لغوه شو. هېڅ شی نه دی ساتل شوی.',extractedSummary:'د {total} پاڼو له {pages} پاڼې ایستل شوې ({text} د متن پرت، {ocr} په OCR).',emptyPagesNote:'{count} ټاکل شوې پاڼې متن ونه لرل او خالي پاتې شوې.',partialExtraction:'جزوي ایستل: یوازې د {total} پاڼو له {pages} پاڼې ایستل شوې. نورې پاڼې نه دي شاملې.',pageProvenance:'PDF: {total} پاڼې · ایستل شوې: {selected} ({mode})',pageModeText:'د متن پرت',pageModeOcr:'OCR (د انځور لوستل)',pageModeMixed:'د متن پرت + OCR',sourcePage:'پاڼه {page}',backendTextLimit:'د بیاکتنې سرور لا هم دا اندازه متن رد کړ (ښايي د ۱۲ کیلوبایټو حد ولري). لږې پاڼې وټاکئ او بیا هڅه وکړئ.'});
+Object.assign(documentsCopy.ps,{readerHistoryTitle:'د سمون او بیاکتنې تاریخ',readerHistoryNote:'هره پرېکړه د هغې اصلي کرښې تر څنګ ساتل کېږي چې له هغې راغلې. د سند متن هېڅکله نه بیا لیکل کېږي.',readerDecision:{accept:'ومنل شو',correct:'سم شو',reject:'رد شو'},readerReassess:'زما ساتل شوي پلانونه له دې سمون سره بیا وګوره',readerReassessNote:'اوس خوندي شوی پروفایل کاروي. هېڅ شی نه لېږل کېږي او هېڅ پلان نه ړنګېږي.',readerMissing:'په دې سند کې نه دی راغلی',readerUncertain:'ایستل شوی متن کېدای شي ناسم وي. تر ارزښت منلو مخکې له اصلي سره یې پرتله کړئ.'});Object.assign(documentsCopy.en,{pagesLabel:'Pages to extract (PDF only)',pagesHint:'Leave empty for all pages. Example: 1-10, 12',pagesPlaceholder:'All pages',invalidPageSelection:'Enter page numbers within the document, for example 1-10, 12.',preparingPdf:'Opening PDF and reading page count…',extractProgress:'Extracting page {page} of {total}…',extractOcrProgress:'Reading scan page {page} of {total}…',cancelExtraction:'Cancel extraction',extractionCancelled:'Extraction cancelled. Nothing was saved.',extractedSummary:'Extracted {pages} of {total} pages ({text} text layer, {ocr} OCR).',emptyPagesNote:'{count} selected page(s) returned no text and are left blank.',partialExtraction:'Partial extraction: only pages {pages} of {total} were extracted. Other pages are not included.',pageProvenance:'PDF: {total} pages · extracted {selected} ({mode})',pageModeText:'text layer',pageModeOcr:'OCR',pageModeMixed:'text layer + OCR',sourcePage:'Page {page}',backendTextLimit:'The review server still refused this text size (it may run the 12 KB limit). Select fewer pages and try again.',provenanceClearedAfterEdit:'Page provenance will not be saved because the text length changed after extraction. Check the corrected text carefully; saved claims will not carry page numbers.'});
+Object.assign(documentsCopy.fa,{pagesLabel:'صفحات برای استخراج (فقط PDF)',pagesHint:'برای همهٔ صفحات خالی بگذارید. نمونه: ۱-۱۰، ۱۲',pagesPlaceholder:'همهٔ صفحات',invalidPageSelection:'شمارهٔ صفحات را در محدودهٔ سند وارد کنید؛ برای نمونه ۱-۱۰، ۱۲.',preparingPdf:'باز کردن PDF و خواندن شمار صفحات…',extractProgress:'استخراج صفحهٔ {page} از {total}…',extractOcrProgress:'خواندن صفحهٔ اسکن‌شدهٔ {page} از {total}…',cancelExtraction:'لغو استخراج',extractionCancelled:'استخراج لغو شد. چیزی ذخیره نشد.',extractedSummary:'صفحه‌های {pages} از {total} استخراج شد ({text} از لایهٔ متن، {ocr} با OCR).',emptyPagesNote:'{count} صفحهٔ انتخاب‌شده متنی نداشت و خالی مانده است.',partialExtraction:'استخراج جزئی: فقط صفحه‌های {pages} از {total} استخراج شد. صفحه‌های دیگر شامل نیست.',pageProvenance:'PDF: {total} صفحه · استخراج‌شده: {selected} ({mode})',pageModeText:'لایهٔ متن',pageModeOcr:'OCR (خوانش تصویر)',pageModeMixed:'لایهٔ متن + OCR',sourcePage:'صفحهٔ {page}',backendTextLimit:'سرور بازبینی هنوز این حجم متن را نپذیرفت (ممکن است حد ۱۲ کیلوبایتی فعال باشد). صفحه‌های کمتری انتخاب کنید و دوباره تلاش کنید.',provenanceClearedAfterEdit:'چون طول متن پس از استخراج تغییر کرد، وابستگی صفحه‌ها ذخیره نمی‌شود. متن اصلاح‌شده را با دقت بررسی کنید؛ ادعاهای ذخیره‌شده شمارهٔ صفحه نخواهند داشت.'});
+Object.assign(documentsCopy.ps,{pagesLabel:'د ایستلو پاڼې (یوازې PDF)',pagesHint:'د ټولو پاڼو لپاره یې خالي پرېږدئ. بېلګه: ۱-۱۰، ۱۲',pagesPlaceholder:'ټولې پاڼې',invalidPageSelection:'د سند په حد کې د پاڼو شمېرې ولیکئ؛ بېلګه ۱-۱۰، ۱۲.',preparingPdf:'PDF پرانیستل کېږي او د پاڼو شمېر لوستل کېږي…',extractProgress:'د {total} پاڼو له {page} پاڼه ایستل کېږي…',extractOcrProgress:'د {total} سکن پاڼو له {page} پاڼه لوستل کېږي…',cancelExtraction:'ایستل لغوه کول',extractionCancelled:'ایستل لغوه شو. هېڅ شی نه دی ساتل شوی.',extractedSummary:'د {total} پاڼو له {pages} پاڼې ایستل شوې ({text} د متن پرت، {ocr} په OCR).',emptyPagesNote:'{count} ټاکل شوې پاڼې متن ونه لرل او خالي پاتې شوې.',partialExtraction:'جزوي ایستل: یوازې د {total} پاڼو له {pages} پاڼې ایستل شوې. نورې پاڼې نه دي شاملې.',pageProvenance:'PDF: {total} پاڼې · ایستل شوې: {selected} ({mode})',pageModeText:'د متن پرت',pageModeOcr:'OCR (د انځور لوستل)',pageModeMixed:'د متن پرت + OCR',sourcePage:'پاڼه {page}',backendTextLimit:'د بیاکتنې سرور لا هم دا اندازه متن رد کړ (ښايي د ۱۲ کیلوبایټو حد ولري). لږې پاڼې وټاکئ او بیا هڅه وکړئ.',provenanceClearedAfterEdit:'ځکه چې د متن اوږدوالی له ایستلو وروسته بدل شو، د پاڼو معلومات به ونه ساتل شي. سم شوی متن په دقت وګورئ؛ ساتل شوې ادعاوې به د پاڼې شمېره ونه لري.'});
 
 export const documentSteps={
  en:['Upload','Extract or enter text','Review before use','Save'],
@@ -255,8 +255,8 @@ export function mountDocuments(root,language='en'){
  const help=element('details');help.className='document-format';element('summary',t.formatTitle,help);element('p',t.formatNote,help);
  element('p',t.loader,help);
  const example=element('pre','Degree: bachelor\nGPA: 3.4/4\nTOEFL iBT: overall=100; listening=25; reading=25; writing=25; speaking=25',help);example.dir='ltr';example.lang='en';
- let pendingMethod=null,pendingProvenance=null,selectionRevision=0,extractionController=null;
- const clearPreview=()=>{selectionRevision++;pendingMethod=null;pendingProvenance=null;previewText.value='';preview.hidden=true;previewProvenance.hidden=true;previewProvenance.textContent='';setDocumentStage('upload');extractionController?.abort();};
+ let pendingMethod=null,pendingProvenance=null,pendingOriginalText=null,selectionRevision=0,extractionController=null;
+ const clearPreview=()=>{selectionRevision++;pendingMethod=null;pendingProvenance=null;pendingOriginalText=null;previewText.value='';preview.hidden=true;previewProvenance.hidden=true;previewProvenance.textContent='';setDocumentStage('upload');extractionController?.abort();};
    previewCancel.addEventListener('click',clearPreview);
   cancelExtraction.addEventListener('click',()=>extractionController?.abort());
 
@@ -347,6 +347,21 @@ export function mountDocuments(root,language='en'){
   if(empty)parts.push(replaceCopyTokens(t.emptyPagesNote,{count:number.format(empty)}));
   return parts.join(' ');
  };
+  // Page provenance offsets point into the original extracted text. Keep it for
+ // exact or same-length text corrections; drop it explicitly when an edit
+ // changes the text length instead of sending invalid offsets or rejecting save.
+ const previewProvenanceValue=()=>{
+  if(!pendingProvenance)return null;
+  if(previewText.value===pendingOriginalText)return pendingProvenance;
+  return pendingOriginalText!==null&&previewText.value.length===pendingOriginalText.length?pendingProvenance:null;
+ };
+ const renderPreviewProvenance=()=>{
+  if(!pendingProvenance){previewProvenance.hidden=true;previewProvenance.textContent='';return;}
+  const provenance=previewProvenanceValue();
+  previewProvenance.textContent=provenance?describeProvenance(provenance):t.provenanceClearedAfterEdit;
+  previewProvenance.hidden=false;
+ };
+ previewText.addEventListener('input',renderPreviewProvenance);
  function show(doc){setDocumentStage('review');
   content.replaceChildren();
   content.setAttribute('role','region');
@@ -487,7 +502,7 @@ export function mountDocuments(root,language='en'){
   file.value='';pasted.value='';pagesInput.value='';if(paste.open){closingAfterSave=true;paste.open=false;}consent.checked=false;
   await refreshLibrary();
  }
- previewConfirm.addEventListener('click',()=>{if(!pendingMethod)return;if(!requireConsent())return;busy(async()=>{await saveExtractedText(previewText.value,pendingMethod,pendingProvenance);});});
+ previewConfirm.addEventListener('click',()=>{if(!pendingMethod)return;if(!requireConsent())return;const text=previewText.value,method=pendingMethod,provenance=previewProvenanceValue();busy(async()=>{await saveExtractedText(text,method,provenance);});});
  function requireConsent(){
   consent.removeAttribute('aria-invalid');
   if(consent.checked)return true;
@@ -507,11 +522,13 @@ export function mountDocuments(root,language='en'){
   extractionController=new AbortController();cancelExtraction.hidden=false;progressWrap.hidden=false;progressBar.max=100;progressBar.value=0;progressText.textContent=isPdf?t.preparingPdf:t.busy;
   const onProgress=detail=>{
    if(!section.isConnected||revision!==selectionRevision)return;
-   if(detail?.stage==='parse'){progressBar.max=Math.max(1,detail.total??1);progressBar.value=0;progressText.textContent=t.preparingPdf;return;}
-   if(detail?.stage==='text'||detail?.stage==='ocr'){
-    progressBar.max=Math.max(1,detail.total??1);progressBar.value=detail.completed??detail.page??0;
-    progressText.textContent=replaceCopyTokens(detail.stage==='ocr'?t.extractOcrProgress:t.extractProgress,{page:number.format(detail.page??0),total:number.format(detail.total??0)});
-   }else if(detail?.stage==='done'){progressBar.value=progressBar.max;progressText.textContent=t.busy;}
+   const view=progressSummary(detail);
+   if(!view)return;
+   if(view.stage==='parse'){progressBar.max=view.total;progressBar.value=0;progressText.textContent=t.preparingPdf;return;}
+   if(view.stage==='text'||view.stage==='ocr'){
+    progressBar.max=view.total;progressBar.value=view.value;
+    progressText.textContent=replaceCopyTokens(view.stage==='ocr'?t.extractOcrProgress:t.extractProgress,{page:number.format(view.page),total:number.format(view.total)});
+   }else if(view.stage==='done'){progressBar.value=progressBar.max;progressText.textContent=t.busy;}
   };
   let extracted;
   try{extracted=await extractDocumentText(selected,{ocrLanguage:ocrSelect.value,pages:isPdf?pageSpec:undefined,onProgress,signal:extractionController.signal});}
@@ -521,7 +538,7 @@ export function mountDocuments(root,language='en'){
    // An OCR model may return no characters, particularly on Pashto records.
    // Offer explicit manual transcription instead of inventing content.
    if(error?.code==='emptyFile'&&!paste.open&&/\.(pdf|png|jpe?g)$/i.test(selected?.name??'')){
-    pendingMethod=/\.pdf$/i.test(selected.name)?'manual_transcription_from_pdf':'manual_transcription_from_image';pendingProvenance=null;
+    pendingMethod=/\.pdf$/i.test(selected.name)?'manual_transcription_from_pdf':'manual_transcription_from_image';pendingProvenance=null;pendingOriginalText='';
     previewText.value='';previewProvenance.hidden=true;previewProvenance.textContent='';preview.hidden=false;setDocumentStage('extract');previewText.focus();status.textContent=t.manualFallback;return;
    }
    throw error;
@@ -529,8 +546,8 @@ export function mountDocuments(root,language='en'){
   finally{extractionController=null;cancelExtraction.hidden=true;progressWrap.hidden=true;}
   if(!selectionIsCurrent())return;
   if(extracted.method!=='utf8_text'){
-   pendingMethod=extracted.method;pendingProvenance=extracted.pageProvenance??null;previewText.value=extracted.text;preview.hidden=false;setDocumentStage('extract');
-   previewProvenance.textContent=describeProvenance(pendingProvenance);previewProvenance.hidden=!previewProvenance.textContent;
+   pendingMethod=extracted.method;pendingProvenance=extracted.pageProvenance??null;pendingOriginalText=extracted.text;previewText.value=extracted.text;preview.hidden=false;setDocumentStage('extract');
+   renderPreviewProvenance();
    previewText.focus();status.textContent=t.previewNote;return;
   }
   clearPreview();await saveExtractedText(extracted.text,extracted.method);

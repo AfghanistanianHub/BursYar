@@ -198,7 +198,9 @@ try{
     const doc={promise:Promise.resolve({
      numPages:10,
      getPage:async number=>{
-      await new Promise(resolve=>setTimeout(resolve,120));
+      // Keep the final selected page pending long enough that the progress
+      // screenshot and cancel click cannot race a completed extraction.
+      await new Promise(resolve=>setTimeout(resolve,number===9?5000:400));
       return {getTextContent:async()=>({items:[{str:'SYNTHETIC SLOW PAGE '+number,hasEOL:false}]}),cleanup(){}};
      },
      destroy:async()=>{}
@@ -209,12 +211,16 @@ try{
   const form=await openDocuments(page);
   await page.locator('#document-consent').check();
   await form.locator('input[type=file]').setInputFiles({name:'synthetic-slow.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4 synthetic slow')});
+  await page.locator('#document-pages').fill('2, 8, 9');
   const writesBefore=writes;
   await form.locator('button[type=submit]').click();
   const progress=page.locator('#documents .document-progress');
   await expect(progress).toBeVisible({timeout:10000});
-  await expect(page.locator('#documents .document-progress-text')).toContainText(/Extracting page [1-3] of 10/,{timeout:10000});
-  await expect.poll(()=>page.locator('#document-progress').evaluate(el=>Number(el.value)),{timeout:10000}).toBeGreaterThan(0);
+  // Sparse selection: progress must report document pages (2 and 8) out of the
+  // 10-page document, never "page 2 of 2" or "page 8 of 2".
+  await expect(page.locator('#documents .document-progress-text')).toContainText(/Extracting page 2 of 10/,{timeout:10000});
+  await expect(page.locator('#documents .document-progress-text')).toContainText(/Extracting page 8 of 10/,{timeout:10000});
+  await expect.poll(()=>page.locator('#document-progress').evaluate(el=>({value:Number(el.value),max:Number(el.max)})),{timeout:10000}).toEqual({value:8,max:10});
   const cancel=page.locator('#documents [data-action="cancel-extraction"]');
   await expect(cancel).toBeVisible();
   await expect(cancel).toBeEnabled();
@@ -227,7 +233,7 @@ try{
   await expect(page.locator('#documents')).not.toHaveAttribute('aria-busy','true');
   assert.equal(writes,writesBefore,'cancelled extraction wrote nothing');
   await shot(page,'m24-pdf-cancelled');
-  ok('progress-and-cancellation','progress bar/text advanced with real page progress; cancel button stayed enabled; cancellation stopped extraction, hid controls and wrote nothing');
+  ok('progress-and-cancellation','sparse selection 2, 8, 9 reported document pages 2 and 8 of 10; progress bar max/value matched; cancel button stayed enabled; cancellation stopped extraction, hid controls and wrote nothing');
  }
 
  // E. Honest guidance when the live backend still enforces the old 12 KB limit.
@@ -269,7 +275,39 @@ try{
   ok('legacy-backend-guidance',`${bigBytes}-byte extraction rejected by simulated old 12 KB backend; localized guidance shown; selecting pages 1-3 saved successfully with explicit partial provenance`);
  }
 
- writeFileSync(reportPath,JSON.stringify({mode:'BROWSER_REAL_PDFJS_REAL_LOCAL_API_MOCK_IDENTITY',liveBackendVerified:false,generatedAt:new Date().toISOString(),cases},null,2));
+ // F. Length-changing edit in the editable preview preserves saveability and
+ // clears page provenance explicitly instead of sending invalid offsets.
+ {
+  const page=await newPage('m24-pdf-ui-edited');
+  const form=await openDocuments(page);
+  await page.locator('#document-consent').check();
+  const pages=[['SYNTHETIC PAGE 1','Degree: bachelor'],['SYNTHETIC PAGE 2','GPA: 3.1/4'],['SYNTHETIC PAGE 3']];
+  await form.locator('input[type=file]').setInputFiles({name:'synthetic-edited.pdf',mimeType:'application/pdf',buffer:textPdf(pages)});
+  const writesBefore=writes;
+  await form.locator('button[type=submit]').click();
+  const preview=page.locator('.document-extraction-preview');
+  await expect(preview).toBeVisible({timeout:30000});
+  const original=await preview.locator('textarea').inputValue();
+  await expect(page.locator('#documents .document-preview-provenance')).toContainText(/Extracted 3 of 3 pages/);
+  await preview.locator('textarea').fill(`${original}\nAdditional reviewed correction`);
+  await expect(page.locator('#documents .document-preview-provenance')).toContainText('Page provenance will not be saved because the text length changed after extraction');
+  await shot(page,'m24-pdf-edited-provenance');
+  await preview.locator('button').first().click();
+  await expect(page.locator('#documents .document-claim')).toHaveCount(2,{timeout:20000});
+  await expect(page.locator('#documents .document-page-provenance')).toHaveCount(0);
+  const claimProvenance=await page.locator('#documents .document-claim .document-provenance').allTextContents();
+  assert.ok(claimProvenance.every(text=>!/Page \d/.test(text)),JSON.stringify(claimProvenance));
+  const all=documents.list('m24-pdf-ui-edited');
+  assert.equal(all.length,1);
+  const stored=documents.get('m24-pdf-ui-edited',all[0].id);
+  assert.equal(stored.pageProvenance??null,null);
+  assert.match(stored.text,/Additional reviewed correction/);
+  assert.ok(stored.pending.every(claim=>claim.sourcePage===undefined),JSON.stringify(stored.pending.map(claim=>claim.sourcePage)));
+  assert.equal(writes,writesBefore+1);
+  ok('edited-preview-provenance','length-changing preview edit saved successfully with explicit provenance-cleared notice; stored document has no stale pageProvenance or page-number claims');
+ }
+
+ writeFileSync(reportPath,JSON.stringify({mode:'BROWSER_REAL_PDFJS_REAL_LOCAL_API_MOCK_IDENTITY',liveBackendVerified:false,passed:true,generatedAt:new Date().toISOString(),cases},null,2));
  console.log('MISSION 24 PDF UI CHECKS PASSED');
 }catch(error){
  writeFileSync(reportPath,JSON.stringify({mode:'BROWSER_REAL_PDFJS_REAL_LOCAL_API_MOCK_IDENTITY',generatedAt:new Date().toISOString(),cases,error:String(error?.stack??error)},null,2));

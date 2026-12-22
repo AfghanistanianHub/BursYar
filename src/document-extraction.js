@@ -173,6 +173,20 @@ async function readPdf(bytes,pdfLoader,ocrLoader,language,wait,{pages,onProgress
  }catch(error){if(typeof error?.code==='string')throw error;fail('invalidPdf');}
  finally{await Promise.all([release(activePage,'cleanup'),release(worker,'terminate'),release(pdf??task,'destroy')]);}
 }
+// Single contract for progress events rendered by the UI. For PDF page events
+// the message reports the document page number out of total document pages,
+// never the selected subset (for example page 8 of 10 for selection "2-4, 8").
+export function progressSummary(detail){
+ if(!detail||typeof detail!=='object')return null;
+ if(detail.stage==='parse')return {stage:'parse',page:0,total:Math.max(1,Number.isInteger(detail.pageCount)?detail.pageCount:(detail.total||1)),value:0};
+ if(detail.stage==='text'||detail.stage==='ocr'){
+  const page=Number.isInteger(detail.page)?detail.page:(Number.isInteger(detail.completed)?detail.completed:0);
+  const total=Number.isInteger(detail.pageCount)&&detail.pageCount>0?detail.pageCount:Math.max(1,Number.isInteger(detail.total)?detail.total:1);
+  return {stage:detail.stage,page,total,value:page};
+ }
+ if(detail.stage==='done')return {stage:'done',page:null,total:null,value:null};
+ return null;
+}
 export async function extractDocumentText(file,{pdfLoader=()=>import('./pdf-runtime.js').then(module=>module.pdfRuntime()),ocrLoader=()=>import('./ocr-runtime.js').then(module=>module.ocrRuntime()),ocrLanguage='eng',timeoutMs,pages,onProgress,signal}={}){
  if(!['eng','fas','pus'].includes(ocrLanguage))fail('unsupportedOcrLanguage');
  if(!file)fail('missingFile');

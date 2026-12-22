@@ -107,17 +107,17 @@ try{
     await page.locator('#documents .document-claim').first().scrollIntoViewIfNeeded();
     await page.screenshot({path:join(screenshotDir,`${language}-${width}.png`)});
     assert.deepEqual(errors,[]);
-    cases.push({language,width,homeOverflow,docsOverflow,readerOverflow,axeViolations:0,pagesFieldDirection:'ltr',documentsDirection:docsDirection,claims:2});
+    cases.push({language,width,passed:true,homeOverflow,docsOverflow,readerOverflow,axeViolations:0,pagesFieldDirection:'ltr',documentsDirection:docsDirection,claims:2});
     console.log(`PASS ${language} ${width}px — no overflow, axe 0, RTL/LTR ok, page input LTR`);
    }finally{
     await context.close();
    }
   }
  }
- writeFileSync(reportPath,JSON.stringify({mode:'BROWSER_REAL_LOCAL_API_MOCK_IDENTITY_SYNTHETIC_DOCUMENT',widths:WIDTHS,languages:LANGUAGES,generatedAt:new Date().toISOString(),cases},null,2));
+ writeFileSync(reportPath,JSON.stringify({mode:'BROWSER_REAL_LOCAL_API_MOCK_IDENTITY_SYNTHETIC_DOCUMENT',passed:true,widths:WIDTHS,languages:LANGUAGES,generatedAt:new Date().toISOString(),cases},null,2));
  console.log('MISSION 24 WIDTHS AND ACCESSIBILITY PASSED');
 }catch(error){
- writeFileSync(reportPath,JSON.stringify({mode:'BROWSER_REAL_LOCAL_API_MOCK_IDENTITY_SYNTHETIC_DOCUMENT',widths:WIDTHS,languages:LANGUAGES,generatedAt:new Date().toISOString(),cases,error:String(error?.stack??error)},null,2));
+ writeFileSync(reportPath,JSON.stringify({mode:'BROWSER_REAL_LOCAL_API_MOCK_IDENTITY_SYNTHETIC_DOCUMENT',passed:false,widths:WIDTHS,languages:LANGUAGES,generatedAt:new Date().toISOString(),cases,error:String(error?.stack??error)},null,2));
  console.error(error);
  process.exitCode=1;
 }finally{

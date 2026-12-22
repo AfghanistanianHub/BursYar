@@ -2286,6 +2286,14 @@
       "ps": "د بیاکتنې سرور لا هم دا اندازه متن رد کړ (ښايي د ۱۲ کیلوبایټو حد ولري). لږې پاڼې وټاکئ او بیا هڅه وکړئ.",
       "source": "src/documents.js",
       "status": "PENDING"
+    },
+    {
+      "source": "src/documents.js",
+      "key": "provenanceClearedAfterEdit",
+      "en": "Page provenance will not be saved because the text length changed after extraction. Check the corrected text carefully; saved claims will not carry page numbers.",
+      "fa": "چون طول متن پس از استخراج تغییر کرد، وابستگی صفحه‌ها ذخیره نمی‌شود. متن اصلاح‌شده را با دقت بررسی کنید؛ ادعاهای ذخیره‌شده شمارهٔ صفحه نخواهند داشت.",
+      "ps": "ځکه چې د متن اوږدوالی له ایستلو وروسته بدل شو، د پاڼو معلومات به ونه ساتل شي. سم شوی متن په دقت وګورئ؛ ساتل شوې ادعاوې به د پاڼې شمېره ونه لري.",
+      "status": "PENDING"
     }
   ],
   "checks": [
@@ -2306,7 +2314,8 @@
     "Review the research check-date provenance strings (Last checked, automated source read warning, human source check) in Dari and Pashto; they stay UNREVIEWED until a fluent reviewer signs them off",
     "Review the BY-12 guided field-mapping strings (title, explanation, source-line labels, degree/GPA/test/date labels, refusals and errors) in Dari and Pashto; they stay UNREVIEWED until a fluent reviewer signs them off",
     "Review every pendingStrings row: the consent-required sentence must name the exact action being refused, and the status legend must describe the issuer's decision rather than BursYar's own check",
-    "Review Mission 24 PDF page-selection, partial-extraction, progress, cancellation, page-provenance and legacy-backend-limit strings in English, Dari and Pashto; they stay PENDING fluent human review"
+    "Review Mission 24 PDF page-selection, partial-extraction, progress, cancellation, page-provenance and legacy-backend-limit strings in English, Dari and Pashto; they stay PENDING fluent human review",
+    "Review Mission 24 preview-edit provenance-cleared notice in English, Dari and Pashto; it stays PENDING fluent human review"
   ],
   "approvalRule": "An authorized fluent human must supply reviewer identity, timestamp and specific output digest before marking reviewed. Automated tests never approve translations."
 }
