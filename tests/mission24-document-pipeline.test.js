@@ -72,14 +72,21 @@ test('sparse page selection progress reports document pages against total docume
  const views=[];
  await extractDocumentText(pdfFile(),{pdfLoader,pages:'2-4, 8',onProgress:detail=>views.push(progressSummary(detail))});
  assert.deepEqual(views.filter(Boolean),[
+  {stage:'open',page:null,total:null,value:null},
   {stage:'parse',page:0,total:10,value:0},
+  {stage:'text',page:2,total:10,value:1},
   {stage:'text',page:2,total:10,value:2},
+  {stage:'text',page:3,total:10,value:2},
   {stage:'text',page:3,total:10,value:3},
+  {stage:'text',page:4,total:10,value:3},
   {stage:'text',page:4,total:10,value:4},
+  {stage:'text',page:8,total:10,value:7},
   {stage:'text',page:8,total:10,value:8},
   {stage:'done',page:null,total:null,value:null}
  ]);
  assert.deepEqual(progressSummary({stage:'ocr',page:1,completed:0,total:1,pageCount:1}),{stage:'ocr',page:1,total:1,value:1});
+ assert.deepEqual(progressSummary({stage:'ocr',page:1,completed:0,total:1,pageCount:1,working:true}),{stage:'ocr',page:1,total:1,value:0});
+ assert.deepEqual(progressSummary({stage:'render',page:1,completed:0,total:1,pageCount:1,working:true}),{stage:'render',page:1,total:1,value:0});
  assert.equal(progressSummary(null),null);
 });
 
@@ -110,7 +117,9 @@ test('extracts 1, 5, 6, 10, 20 and 50 page PDFs with exact page provenance',asyn
   assert.equal(stats.destroyed,1);
   assert.equal(events[0].stage,'read');
   assert.equal(events.find(event=>event.stage==='parse').pageCount,count);
-  assert.deepEqual(events.filter(event=>event.stage==='text').map(event=>event.page),Array.from({length:count},(_,index)=>index+1));
+  assert.deepEqual(events.filter(event=>event.stage==='text'&&event.working!==true).map(event=>event.page),Array.from({length:count},(_,index)=>index+1));
+  assert.equal(events.filter(event=>(event.stage==='page'||event.stage==='text')&&event.working===true).length,count);
+  assert.equal(events.filter(event=>event.stage==='ocr'||event.stage==='render').length,0);
   assert.equal(events.at(-1).stage,'done');
  }
 });
@@ -131,7 +140,9 @@ test('mixed scanned and selectable pages keep per-page method and include empty 
    {page:3,method:'ocr',chars:0,start:first.length+1+second.length+1,end:first.length+1+second.length+1}
   ]
  });
- assert.equal(events.filter(event=>event.stage==='ocr').length,2);
+ assert.equal(events.filter(event=>event.stage==='ocr'&&event.working!==true).length,2);
+ assert.equal(events.filter(event=>event.stage==='ocr'&&event.working===true).length,2);
+ assert.equal(events.filter(event=>event.stage==='render'&&event.working===true).length,2);
  assert.equal(ocr.terminated,1);
  assert.equal(stats.cleanup,3);
  assert.equal(stats.destroyed,1);

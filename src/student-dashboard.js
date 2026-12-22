@@ -10,7 +10,7 @@ import {researchScholarships, researchSourceUrl} from './research-catalog.js';
 import {getSavedResearchIds,clearSavedResearch,syncResearchSaved} from './research-explorer.js';
 import {mountVerifications} from './verifications.js';
 import {getInferenceToken} from './auth.js';
-import {actionLabel,authState,describeAuthOutcome,subscribeAuthStatus} from './auth-status.js';
+import {actionLabel,authState,capabilityOutcome,describeAuthOutcome,subscribeAuthStatus} from './auth-status.js';
 import {documentRequest} from './document-request.js';
 import {accountId, awaitAccount, onAccountChange} from './account-scope.js';
 import {buildAssessmentPlan, planProgress, reassess, requirementState, SOURCE_PLAN_PREFIX } from './assessment-plan.js';
@@ -179,12 +179,77 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   }
  }
  const parked = new Map();
+ const mountEpoch = Symbol('dashboard');
+ root.__dashboardMountEpoch = mountEpoch;
  let view;
  let reviewRequested = false;
  let savedNotice = '';
+ let savedRenderToken = 0;
+ let renderedAccess = null;
+ const alive = () => root.isConnected && root.__dashboardMountEpoch === mountEpoch;
+ const currentAccess = () => capabilityOutcome(authState().capability, getAccount());
+ // A capability re-check after an already confirmed enrolment must not tear
+ // down a mounted private view (or its in-flight plan sync). Defer to the
+ // confirmed state while the refresh is in flight; any settled non-enrolled
+ // answer still replaces the view immediately.
+ const visibleAccess = () => {
+  const access = currentAccess();
+  return access === 'checking' && renderedAccess === 'enrolled' ? 'enrolled' : access;
+ };
  function restoreTools() {
   for (const [node, placeholder] of parked) placeholder.replaceWith(node);
   parked.clear();
+ }
+ // Private routes and primary actions open only after the server confirms
+ // pilot enrolment. Email verification and enrolment stay separate: an
+ // unverified address gets its own message and never an "enrol" claim.
+ function updateNav(access) {
+  const privateAccess = access === 'enrolled';
+  for (const link of root.querySelectorAll('.dashboard-nav-link')) {
+   const href = link.getAttribute('href');
+   link.hidden = !privateAccess && href !== routes.home && href !== routes.account;
+  }
+ }
+ function renderAccessPanel() {
+  const access = currentAccess();
+  const key = access === 'unverified' ? 'Unverified' : access === 'not_enrolled' ? 'NotEnrolled' : access === 'checking' ? 'Checking' : 'Unavailable';
+  const accessTitle = t[`access${key}Title`] ?? t.accessUnavailableTitle;
+  const accessBody = t[`access${key}Body`] ?? t.accessUnavailableBody;
+  panel.innerHTML = `<section class="dashboard-access" data-access-state="${access}" aria-labelledby="dashboard-access-title">
+   <h2 id="dashboard-access-title">${escapeHtml(accessTitle)}</h2>
+   <p class="dashboard-note">${escapeHtml(accessBody)}</p>
+   <div class="dashboard-access-actions"><a class="dashboard-action" href="#research-explorer-mount">${escapeHtml(t.browse)}</a></div>
+  </section>`;
+ }
+ function renderCurrentView() {
+  if (!alive()) return;
+  const access = visibleAccess();
+  renderedAccess = access;
+  updateNav(access);
+  panel.replaceChildren();
+  if (view === 'review') return;
+  if (view !== 'account' && access !== 'enrolled') {
+   restoreTools();
+   renderAccessPanel();
+   return;
+  }
+  if (view === 'home') {
+   renderHome();
+   // The home summary reports document status, so the private workspace has to
+   // exist even when the reader never opened it on the public site.
+   void ensure('workspace');
+  }
+  else if (view === 'saved') void renderSaved();
+  else if (view === 'verifications') mountVerifications(panel, language);
+  else if (view === 'account') renderAccount();
+  else attachTools();
+ }
+ function syncAccessFromStatus() {
+  if (!alive() || !view || view === 'review') return;
+  const access = visibleAccess();
+  if (access === renderedAccess) return;
+  if (access !== 'enrolled') restoreTools();
+  renderCurrentView();
  }
  let pendingLeadSource = null;
  let pendingTool = null;
@@ -236,6 +301,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   panel.append(bar);
  }
  function attachTools() {
+  if (visibleAccess() !== 'enrolled') { renderAccessPanel(); return; }
   // The plan comes before the assessment tool. A student returning to this route
   // should see what they already assessed, and what it asks of them, before the
   // form that produces another assessment.
@@ -883,6 +949,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   return (async () => {
    const account = await awaitAccount();
    if (!account) return;
+   if (visibleAccess() !== 'enrolled') return;
    const token = await getInferenceToken();
    if(accountId()!==account)return;
    const result = await syncResearchSaved({
@@ -897,18 +964,25 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
      : result.status === 'unsupported' ? t.savedSyncUnsupported
      : t.savedSyncFailed;
    }
-   if (view === 'saved' && root.isConnected) renderSaved();
+   if (view === 'saved' && alive()) void renderSaved();
   })().catch(() => {
    if (announce) {
     savedNotice = t.savedSyncFailed;
-    if (view === 'saved' && root.isConnected) renderSaved();
+    if (view === 'saved' && alive()) void renderSaved();
    }
   });
  }
- function renderSaved() {
-  const saved = new Set(getSavedResearchIds());
-  const rows = researchScholarships.filter(row => saved.has(row.id));
-  const account = accountId();
+ async function renderSaved() {
+  const request = ++savedRenderToken;
+  let saved = new Set(getSavedResearchIds());
+  let rows = researchScholarships.filter(row => saved.has(row.id));
+  // Account resolution must finish before deciding whether synchronization is
+  // available. Starting on Saved used to leave the account scope unstarted, so
+  // the sync control stayed hidden and the list never reached the account.
+  const account = await awaitAccount();
+  if (request !== savedRenderToken || view !== 'saved' || !alive()) return;
+  saved = new Set(getSavedResearchIds());
+  rows = researchScholarships.filter(row => saved.has(row.id));
   const syncState = account ? lastSavedSync.get(account) : null;
   const listIsSynced=syncState?.status==='synced'&&JSON.stringify([...saved])===JSON.stringify(syncState.ids);
   const note = document.createElement('p');
@@ -945,8 +1019,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   clear.hidden = !rows.length;
   clear.addEventListener('click', () => {
    savedNotice = clearSavedResearch().cleared ? t.clearedSaved : t.privacyError;
-   renderSaved();
-   panel.querySelector(savedNotice===t.clearedSaved ? '.dashboard-saved-empty a' : '[data-saved-clear]')?.focus();
+   void renderSaved().then(() => {
+    if (view === 'saved' && alive()) panel.querySelector(savedNotice===t.clearedSaved ? '.dashboard-saved-empty a' : '[data-saved-clear]')?.focus();
+   });
    if (account) void runSavedSync();
   });
   const list = document.createElement(rows.length ? 'ul' : 'h2');
@@ -1000,7 +1075,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    const matching = focusHref ? nextLinks.find(link => link.getAttribute('href') === focusHref) : null;
    (matching ?? nextLinks[Math.min(focusIndex,nextLinks.length - 1)])?.focus({preventScroll:true});
   }
-  if (account && !autoSavedSync.has(account)) {
+  if (account && currentAccess() === 'enrolled' && !autoSavedSync.has(account)) {
    autoSavedSync.add(account);
    void runSavedSync();
   }
@@ -1013,6 +1088,15 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   mountPersonalDetails(next, {language, signIn: t.signInRequired, displayName: getDisplayName(), account: getAccount()});
  }
  function renderAccount() {
+  const access = visibleAccess();
+  if (access !== 'enrolled') {
+   // Sign-in settings (providers, verification, sign-out) belong to Firebase
+   // and stay available. Private profile data, export and deletion require
+   // confirmed pilot access and would only fail, so they are not offered here.
+   panel.innerHTML = `<div data-account-security></div><p class="dashboard-note dashboard-access-account" data-access-state="${access}">${escapeHtml(t.accessAccountNote)}</p>`;
+   void mountAccountSecurity(panel.querySelector('[data-account-security]'), {language});
+   return;
+  }
   // Settings, then the student's own details, then their data. Download and
   // deletion are separate blocks with their own explanation, so a student
   // reaching for a copy never lands on the destructive action.
@@ -1152,16 +1236,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    if (link.hash === routes[view]) link.setAttribute('aria-current','page');
    else link.removeAttribute('aria-current');
   }
-  if (view === 'home') {
-   renderHome();
-   // The home summary reports document status, so the private workspace has to
-   // exist even when the reader never opened it on the public site.
-   void ensure('workspace');
-  }
-  else if (view === 'saved') renderSaved();
-  else if (view === 'verifications') mountVerifications(panel, language);
-  else if (view === 'account') renderAccount();
-  else attachTools();
+  renderCurrentView();
   if (focus) {
    // Mark this focus as part of the route change so the heading is announced
    // without painting a ring that looks like a validation error.
@@ -1212,7 +1287,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   }
  };
  root.__dashboardCleanup?.();
- const unsubscribeAuthStatus = subscribeAuthStatus(() => { if (root.isConnected) renderAuthBanner(); });
+ const unsubscribeAuthStatus = subscribeAuthStatus(() => { if (root.isConnected) { renderAuthBanner(); syncAccessFromStatus(); } });
  root.addEventListener('click', onClick);
  root.__dashboardCleanup = () => {
   root.removeEventListener('click', onClick);
@@ -1224,8 +1299,12 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   if (view === 'home' && root.isConnected) renderHome();
  });
  const refreshAccountViews = () => {
-  if (!root.isConnected) return;
+  if (!alive() || !view) return;
+  const access = visibleAccess();
+  if (access !== renderedAccess) { renderCurrentView(); return; }
+  if (access !== 'enrolled') return;
   if (view === 'home') renderHome();
+  else if (view === 'saved') void renderSaved();
   else if (view === 'assessments') {
    const section = panel.querySelector('#dashboard-plan');
    if (section) void renderPlanSection(section);
@@ -1255,13 +1334,15 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   if (view === 'account' && getDisplayName() !== displayedName) refreshPersonalDetails();
   displayedName = getDisplayName();
   if (view === 'home') {
+   if (visibleAccess() !== 'enrolled') { renderAccessPanel(); return; }
    const focused = panel.contains(document.activeElement) ? document.activeElement : null;
    const index = [...panel.querySelectorAll('a')].indexOf(focused);
    renderHome();
    if (index >= 0) panel.querySelectorAll('a')[index]?.focus({preventScroll:true});
   } else if (view === 'saved') {
    // renderSaved() preserves focus on the matching source/browse link itself.
-   renderSaved();
+   if (visibleAccess() !== 'enrolled') renderAccessPanel();
+   else void renderSaved();
   }
  }};
 }

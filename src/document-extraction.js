@@ -101,7 +101,7 @@ async function recognizeImage(bytes,mime,ocrLoader,language,wait,onProgress){
   const blob=new Blob([bytes],{type:mime});
   image=await wait(()=>createImageBitmap(blob),bitmap=>release(bitmap,'close'));
   if(!validDimensions(image.width,image.height))fail('imageDimensions');
-  onProgress?.({stage:'ocr',page:1,completed:0,total:1,pageCount:1});
+  onProgress?.({stage:'ocr',page:1,completed:0,total:1,pageCount:1,working:true});
   worker=await createOcrWorker(ocrLoader,language,wait);
   const text=await recognizeOcrText(worker,blob,language,wait);
   onProgress?.({stage:'ocr',page:1,completed:1,total:1,pageCount:1});
@@ -112,10 +112,15 @@ async function recognizeImage(bytes,mime,ocrLoader,language,wait,onProgress){
 async function readPdf(bytes,pdfLoader,ocrLoader,language,wait,{pages,onProgress}={}){
  let pdf,worker,task,activePage=null;
  try{
+  onProgress?.({stage:'open',completed:0,total:0});
   let lib;try{lib=await wait(()=>pdfLoader());}catch(error){if(error?.code)throw error;fail('extractionUnavailable');}
   if(!lib?.getDocument||!lib?.GlobalWorkerOptions)fail('extractionUnavailable');
   task=lib.getDocument({data:bytes.slice(),isEvalSupported:false,enableScripting:false,useSystemFonts:false,stopAtErrors:true});
-  pdf=await wait(()=>task.promise,latePdf=>release(latePdf,'destroy'));
+  try{pdf=await wait(()=>task.promise,latePdf=>release(latePdf,'destroy'));}
+  catch(error){
+   if(error?.name==='PasswordException'||error?.constructor?.name==='PasswordException')fail('pdfPasswordProtected');
+   throw error;
+  }
   if(!Number.isInteger(pdf.numPages)||pdf.numPages<1||pdf.numPages>MAX_PAGES)fail('pdfPageLimit');
   const selected=parsePageSelection(pages,pdf.numPages);
   const pageCount=pdf.numPages,total=selected.length,partial=total<pageCount;
@@ -130,6 +135,7 @@ async function readPdf(bytes,pdfLoader,ocrLoader,language,wait,{pages,onProgress
     const page=await wait(()=>pdf.getPage(pageNumber),latePage=>release(latePage,'cleanup'));
     activePage=page;
     try{
+     onProgress?.({stage:'page',page:pageNumber,completed:pagesWithText.length,total,pageCount,working:true});
      const content=await wait(()=>page.getTextContent());
      let text=content.items.map(x=>(x.str??'')+(x.hasEOL?'\n':' ')).join('').trim();
      let method='text';
@@ -143,8 +149,10 @@ async function readPdf(bytes,pdfLoader,ocrLoader,language,wait,{pages,onProgress
       try{
        const context=canvas.getContext('2d');
        if(!context)fail('extractionUnavailable');
+       onProgress?.({stage:'render',page:pageNumber,completed:pagesWithText.length,total,pageCount,working:true});
        try{await wait(()=>page.render({canvasContext:context,viewport}).promise);}
        catch(error){if(error?.code)throw error;fail('extractionUnavailable');}
+       onProgress?.({stage:'ocr',page:pageNumber,completed:pagesWithText.length,total,pageCount,working:true});
        worker??=await createOcrWorker(ocrLoader,language,wait);
        try{text=(await recognizeOcrText(worker,canvas,language,wait)).trim();}catch(error){if(error?.code)throw error;fail('extractionUnavailable');}
        method='ocr';
@@ -178,11 +186,17 @@ async function readPdf(bytes,pdfLoader,ocrLoader,language,wait,{pages,onProgress
 // never the selected subset (for example page 8 of 10 for selection "2-4, 8").
 export function progressSummary(detail){
  if(!detail||typeof detail!=='object')return null;
+ if(detail.stage==='open')return {stage:'open',page:null,total:null,value:null};
  if(detail.stage==='parse')return {stage:'parse',page:0,total:Math.max(1,Number.isInteger(detail.pageCount)?detail.pageCount:(detail.total||1)),value:0};
- if(detail.stage==='text'||detail.stage==='ocr'){
+ if(detail.stage==='page'||detail.stage==='render'||detail.stage==='ocr'||detail.stage==='text'){
   const page=Number.isInteger(detail.page)?detail.page:(Number.isInteger(detail.completed)?detail.completed:0);
   const total=Number.isInteger(detail.pageCount)&&detail.pageCount>0?detail.pageCount:Math.max(1,Number.isInteger(detail.total)?detail.total:1);
-  return {stage:detail.stage,page,total,value:page};
+  // While a page is loading, rendering or being read, the bar counts only
+  // completed pages before this one; a finished page advances it by one. This
+  // stays an honest page count, never an invented percentage.
+  const value=detail.working===true?Math.max(0,page-1):page;
+  if(detail.stage==='page')return {stage:'text',page,total,value};
+  return {stage:detail.stage,page,total,value};
  }
  if(detail.stage==='done')return {stage:'done',page:null,total:null,value:null};
  return null;

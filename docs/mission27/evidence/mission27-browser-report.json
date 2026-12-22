@@ -1,0 +1,264 @@
+{
+  "mode": "REAL_VITE_REAL_ENGINE_REAL_PDFJS_MOCKED_AUTH_SYNTHETIC_FIXTURES",
+  "generatedAt": "2026-12-22T21:40:13.919Z",
+  "base": "mission24/functional-remediation",
+  "checks": [
+    {
+      "id": "M27-01-saved-before-dashboard",
+      "pass": true,
+      "detail": "server starts empty before any dashboard work"
+    },
+    {
+      "id": "M27-01-account-scope-not-started",
+      "pass": true,
+      "detail": "account scope not initialized before Saved"
+    },
+    {
+      "id": "M27-01-saved-first-route-syncs",
+      "pass": true,
+      "detail": "ids=[\"chevening-2027\"]"
+    },
+    {
+      "id": "M27-01-no-assessments-visit",
+      "pass": true,
+      "detail": "identity resolved for Saved"
+    },
+    {
+      "id": "M27-01-no-errors",
+      "pass": true,
+      "detail": " "
+    },
+    {
+      "id": "M27-02-setup-two-saved",
+      "pass": true,
+      "detail": "[\"chevening-2027\",\"gates-cambridge-2027\"]"
+    },
+    {
+      "id": "M27-02-erase-accepted",
+      "pass": true,
+      "detail": "status=200 erasedAt=2026-12-22T21:39:58.850Z"
+    },
+    {
+      "id": "M27-02-post-erasure-new-survives",
+      "pass": true,
+      "detail": "ids=[\"nyuad-2027\"]"
+    },
+    {
+      "id": "M27-02-erased-not-resurrected",
+      "pass": true,
+      "detail": "ids=[\"nyuad-2027\"]"
+    },
+    {
+      "id": "M27-02-later-sync-still-clean",
+      "pass": true,
+      "detail": "[\"nyuad-2027\"]"
+    },
+    {
+      "id": "M27-02-fresh-device-no-erased",
+      "pass": true,
+      "detail": "NYU Abu Dhabi — Undergraduate Admission 2027 (need-based aid)"
+    },
+    {
+      "id": "M27-02-no-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "M27-03-en-cooldown",
+      "pass": true,
+      "detail": "status=Too many attempts. Wait a few minutes, then try again."
+    },
+    {
+      "id": "M27-03-en-direction",
+      "pass": true,
+      "detail": "en"
+    },
+    {
+      "id": "M27-03-en-no-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "M27-03-fa-cooldown",
+      "pass": true,
+      "detail": "status=تلاش‌ها زیاد بود. چند دقیقه صبر کنید و دوباره تلاش کنید."
+    },
+    {
+      "id": "M27-03-fa-direction",
+      "pass": true,
+      "detail": "fa"
+    },
+    {
+      "id": "M27-03-fa-no-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "M27-03-ps-cooldown",
+      "pass": true,
+      "detail": "status=هڅې ډېرې شوې. څو دقیقې صبر وکړئ، بیا هڅه وکړئ."
+    },
+    {
+      "id": "M27-03-ps-direction",
+      "pass": true,
+      "detail": "ps"
+    },
+    {
+      "id": "M27-03-ps-no-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "M27-06-unverified-no-private-actions",
+      "pass": true,
+      "detail": "no private writes"
+    },
+    {
+      "id": "M27-06-unverified-distinct-copy",
+      "pass": true,
+      "detail": "unverified"
+    },
+    {
+      "id": "M27-06-unverified-no-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "M27-06-not_enrolled-no-private-actions",
+      "pass": true,
+      "detail": "no private writes"
+    },
+    {
+      "id": "M27-06-not_enrolled-distinct-copy",
+      "pass": true,
+      "detail": "not_enrolled"
+    },
+    {
+      "id": "M27-06-not_enrolled-no-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "M27-04-render-progress",
+      "pass": true,
+      "detail": "Rendering scan page 1 of 1…"
+    },
+    {
+      "id": "M27-04-render-cancel-cleanup",
+      "pass": true,
+      "detail": "{\"getPage\":1,\"render\":1,\"cleanup\":1,\"destroy\":1}"
+    },
+    {
+      "id": "M27-04-ocr-progress-and-cancel",
+      "pass": true,
+      "detail": "Reading scan page 1 of 1… trace={\"getPage\":1,\"render\":1,\"worker\":1,\"ocr\":1,\"cleanup\":1,\"terminated\":1,\"destroy\":1}"
+    },
+    {
+      "id": "M27-04-no-writes-on-cancel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "M27-07-preview-notice-once",
+      "pass": true,
+      "detail": "count=1"
+    },
+    {
+      "id": "M27-07-preview-actions-wrapper",
+      "pass": true,
+      "detail": "two actions in shared flex row"
+    },
+    {
+      "id": "M27-04-ocr-success-cleanup",
+      "pass": true,
+      "detail": "{\"getPage\":1,\"render\":1,\"worker\":1,\"ocr\":1,\"cleanup\":1,\"terminated\":1,\"destroy\":1}"
+    },
+    {
+      "id": "M27-07-plural-pages",
+      "pass": true,
+      "detail": "\"Extracted 2 of 2 pages (2 text layer, 0 OCR).\""
+    },
+    {
+      "id": "M27-07-fa-rtl-spacing",
+      "pass": true,
+      "detail": "dir=rtl gap=8.0"
+    },
+    {
+      "id": "M27-07-fa-localized-singular",
+      "pass": true,
+      "detail": "\"۱ از ۱ صفحه استخراج شد (۰ از لایهٔ متن، ۱ با OCR).\""
+    },
+    {
+      "id": "M27-07-ps-rtl-spacing",
+      "pass": true,
+      "detail": "dir=rtl gap=8.0"
+    },
+    {
+      "id": "M27-07-ps-localized-singular",
+      "pass": true,
+      "detail": "\"له 1 پاڼې څخه 1 پاڼه ایستل شوې (0 د متن پرت، 1 په OCR).\""
+    },
+    {
+      "id": "M27-04/07-no-errors",
+      "pass": true,
+      "detail": " writes="
+    },
+    {
+      "id": "M27-05-en-password-message",
+      "pass": true,
+      "detail": "\"This PDF is password-protected. Remove the password or export an unlocked copy, \""
+    },
+    {
+      "id": "M27-05-corrupt-not-password",
+      "pass": true,
+      "detail": "\"Invalid or unsupported PDF file.\""
+    },
+    {
+      "id": "M27-07-verified-return-url",
+      "pass": true,
+      "detail": "{\"registered\":{\"url\":\"http://127.0.0.1:5173/#dashboard/account\"}}"
+    },
+    {
+      "id": "M27-05-en-no-writes",
+      "pass": true,
+      "detail": " "
+    },
+    {
+      "id": "M27-05-fa-password-message",
+      "pass": true,
+      "detail": "\"این PDF با گذرواژه محافظت می‌شود. گذرواژه را حذف کنید یا نسخهٔ بدون قفل صادر کنی\""
+    },
+    {
+      "id": "M27-05-fa-no-writes",
+      "pass": true,
+      "detail": " "
+    },
+    {
+      "id": "M27-05-ps-password-message",
+      "pass": true,
+      "detail": "\"دا PDF په تېرنوسه خوندي دی. تېرنوسه لرې کړئ یا بې قفلې کاپي جوړه کړئ، بیا بیا هڅ\""
+    },
+    {
+      "id": "M27-05-ps-no-writes",
+      "pass": true,
+      "detail": " "
+    }
+  ],
+  "failures": 0,
+  "screenshots": [
+    "docs/mission27/evidence/screenshots/01-saved-first-route-sync.png",
+    "docs/mission27/evidence/screenshots/02-post-erasure-new-saved.png",
+    "docs/mission27/evidence/screenshots/03-fresh-device-after-erasure.png",
+    "docs/mission27/evidence/screenshots/04-toomany-en.png",
+    "docs/mission27/evidence/screenshots/04-toomany-fa.png",
+    "docs/mission27/evidence/screenshots/04-toomany-ps.png",
+    "docs/mission27/evidence/screenshots/05-unverified-account.png",
+    "docs/mission27/evidence/screenshots/05-not_enrolled-account.png",
+    "docs/mission27/evidence/screenshots/06-ocr-render-progress.png",
+    "docs/mission27/evidence/screenshots/07-preview-fa-rtl.png",
+    "docs/mission27/evidence/screenshots/07-preview-ps-rtl.png",
+    "docs/mission27/evidence/screenshots/08-password-en.png",
+    "docs/mission27/evidence/screenshots/08-password-fa.png",
+    "docs/mission27/evidence/screenshots/08-password-ps.png"
+  ]
+}

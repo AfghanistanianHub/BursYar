@@ -1060,6 +1060,11 @@ html[dir="rtl"] #student-dashboard #dashboard-language { background-position: le
 #student-dashboard .dashboard-saved-empty { display: grid; justify-items: start; gap: var(--s3); max-inline-size: var(--dashboard-section-measure); padding: clamp(18px, 3vw, 28px); background: var(--v0-soft); border: 1px solid var(--v0-line); border-radius: var(--r-card); }
 #student-dashboard .dashboard-saved-empty h2 { margin: 0; font-size: var(--text-h3); }
 #student-dashboard .dashboard-saved-empty p { margin: 0; font-size: var(--text-small); color: var(--ink-2); }
+#student-dashboard .dashboard-access { display: grid; justify-items: start; gap: var(--s3); max-inline-size: var(--dashboard-section-measure); padding: clamp(18px, 3vw, 28px); background: var(--v0-soft); border: 1px solid var(--v0-line); border-radius: var(--r-card); }
+#student-dashboard .dashboard-access h2 { margin: 0; font-size: var(--text-h3); }
+#student-dashboard .dashboard-access .dashboard-note { margin: 0; font-size: var(--text-small); color: var(--ink-2); }
+#student-dashboard .dashboard-access-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+#student-dashboard .dashboard-access-account { max-inline-size: var(--dashboard-section-measure); }
 #student-dashboard .dashboard-saved-list { display: grid; gap: var(--s3); max-inline-size: var(--dashboard-section-measure); border: 0; margin-block-end: var(--s4); }
 #student-dashboard .dashboard-saved-list li { min-inline-size: 0; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; overflow-wrap: anywhere; }
 #student-dashboard .dashboard-saved-actions { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; margin-block-start: var(--s4); }

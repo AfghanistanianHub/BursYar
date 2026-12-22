@@ -82,7 +82,7 @@ export async function signIn(){
 }
 function settingsForEmail(){
  const status=authHostStatus();
- return actionCodeSettings({origin:typeof location!=='undefined'?location.origin:'',authorized:status.available});
+ return actionCodeSettings({origin:typeof location!=='undefined'?location.origin:'',authorized:status.available,hosts:status.hosts});
 }
 // The signed-in student's own account, for their own screens only.
 export async function currentAccount(){const {auth}=await getSession();return summary(auth.currentUser);}

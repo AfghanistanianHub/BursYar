@@ -82,12 +82,26 @@ export function emailAuthProblem(error) {
 }
 
 // Where Firebase's verification and reset emails send the student back. Only a
-// registered address can be a continue URL; anything else would make Firebase
-// refuse to send the email, so an unregistered preview simply omits it.
-export function actionCodeSettings({origin, authorized}) {
+// registered HTTPS origin (or a loopback HTTP origin for local development) can
+// be a continue URL. The caller's `authorized` flag is not trusted on its own:
+// the origin host is checked again against the registered host list, the URL
+// may not carry credentials, and an unregistered preview omits the continue URL
+// instead of inviting Firebase to reject the email or redirect somewhere unsafe.
+const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', '::1']);
+export function actionCodeSettings({origin, authorized, hosts = []}) {
  try {
+  if (!authorized) return undefined;
   const url = new URL(String(origin ?? ''));
-  if (!authorized || !/^https?:$/.test(url.protocol)) return undefined;
+  if (url.username || url.password) return undefined;
+  const host = url.hostname.toLowerCase();
+  if (!host) return undefined;
+  const allowedHosts = new Set((Array.isArray(hosts) ? hosts : []).map(value => String(value).toLowerCase()).filter(Boolean));
+  const loopback = LOOPBACK_HOSTS.has(host);
+  if (url.protocol === 'https:') {
+   if (!allowedHosts.has(host) && !loopback) return undefined;
+  } else if (url.protocol === 'http:') {
+   if (!loopback || !allowedHosts.has(host)) return undefined;
+  } else return undefined;
   return {url: `${url.origin}/#dashboard/account`};
  } catch {
   return undefined;

@@ -184,6 +184,11 @@ jobs:
       # Mission 25: real PDF.js + Tesseract mixed/encrypted/low-quality scans
       # and a full 50-page save, retrieval and reopen.
       - run: npm run test:mission25-pdf
+      # Mission 27 hosted functional regressions: Saved sync before any other
+      # dashboard route, post-erasure reconciliation, cooldown copy, OCR
+      # progress/cancel, password PDF copy, unenrolled gating, RTL spacing,
+      # page pluralization, preview notice and return URL validation.
+      - run: npm run test:mission27-browser
       - run: node verification/document-preview-browser.mjs
       - run: npm run build
       # Every public route at six widths in EN/FA/PS, including axe WCAG 2.2 AA,

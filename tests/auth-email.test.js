@@ -71,10 +71,19 @@ test('a Google collision carries only a deliverable address', () => {
 });
 
 test('verification and reset emails return only to a registered address', () => {
- assert.deepEqual(actionCodeSettings({origin: 'https://bursyar.vercel.app', authorized: true}), {url: 'https://bursyar.vercel.app/#dashboard/account'});
- assert.equal(actionCodeSettings({origin: 'https://bursyar-git-x.vercel.app', authorized: false}), undefined);
- assert.equal(actionCodeSettings({origin: 'javascript:alert(1)', authorized: true}), undefined);
- assert.equal(actionCodeSettings({origin: '', authorized: true}), undefined);
+ const hosts = ['bursyar.vercel.app', 'bursyar.firebaseapp.com', 'localhost', '127.0.0.1'];
+ assert.deepEqual(actionCodeSettings({origin: 'https://bursyar.vercel.app', authorized: true, hosts}), {url: 'https://bursyar.vercel.app/#dashboard/account'});
+ assert.deepEqual(actionCodeSettings({origin: 'http://localhost:5173', authorized: true, hosts}), {url: 'http://localhost:5173/#dashboard/account'});
+ assert.deepEqual(actionCodeSettings({origin: 'http://127.0.0.1:4173', authorized: true, hosts}), {url: 'http://127.0.0.1:4173/#dashboard/account'});
+ assert.equal(actionCodeSettings({origin: 'https://bursyar-git-x.vercel.app', authorized: false, hosts}), undefined);
+ // An authorized flag alone never authorizes a host outside the registered list.
+ assert.equal(actionCodeSettings({origin: 'https://bursyar-git-x.vercel.app', authorized: true, hosts}), undefined);
+ assert.equal(actionCodeSettings({origin: 'https://bursyar.vercel.app', authorized: true}), undefined);
+ assert.equal(actionCodeSettings({origin: 'https://user:pass@bursyar.vercel.app', authorized: true, hosts}), undefined);
+ assert.equal(actionCodeSettings({origin: 'http://bursyar.vercel.app', authorized: true, hosts}), undefined);
+ assert.equal(actionCodeSettings({origin: 'https://evil.example', authorized: true, hosts}), undefined);
+ assert.equal(actionCodeSettings({origin: 'javascript:alert(1)', authorized: true, hosts}), undefined);
+ assert.equal(actionCodeSettings({origin: '', authorized: true, hosts}), undefined);
 });
 
 test('account summary reports linked providers and verification without trusting shape', () => {
