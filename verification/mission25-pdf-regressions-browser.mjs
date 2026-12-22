@@ -271,8 +271,12 @@ try {
   await expect.poll(async () => page.locator(`#documents > fieldset select option[value="${fiftyStored.id}"]`).count(), {timeout: 30000}).toBeGreaterThan(0);
   await page.locator('#documents > fieldset select').selectOption(fiftyStored.id);
   await page.locator('#documents [data-action="open-document"]').click();
+  // After reload the library may reopen its first document while the requested
+  // open-document GET is still in flight. Wait for the selected 50-page reader
+  // itself, not just any visible reader (CI race found on 18fc5df).
+  await expect(page.locator('#documents .document-page-provenance')).toContainText('PDF: 50 pages · extracted 50 (text layer)', {timeout: 30000});
+  await expect(page.locator('#documents .document-source')).toContainText('SYNTHETIC END OF RECORD', {timeout: 15000});
   await expect(page.locator('#documents')).not.toHaveAttribute('aria-busy', 'true', {timeout: 30000});
-  await expect(page.locator('#documents .document-source')).toBeVisible({timeout: 15000});
   const reopenedProvenance = await page.locator('#documents .document-page-provenance').textContent();
   const reopenedText = await page.locator('#documents .document-source').textContent();
   check('11-fifty-page-reload-reopen', /PDF: 50 pages · extracted 50 \(text layer\)/.test(reopenedProvenance || '') && reopenedText.includes('SYNTHETIC FIFTY PAGE RECORD - NOT A CERTIFICATE') && reopenedText.includes('SYNTHETIC END OF RECORD'), `provenance=${JSON.stringify(reopenedProvenance)}`);

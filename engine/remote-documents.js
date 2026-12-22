@@ -1,16 +1,16 @@
 import {createHash} from 'node:crypto';
 import {DocumentStore,DocumentError} from './documents.js';
 import {createPrivateSupabaseRpc} from './private-supabase-rpc.js';
-// The SQL CHECK measures jsonb::text (which adds spaces after ':' and ',');
-// the adapter measures compact JSON. Keep a safety margin on writes so a state
-// the adapter accepts can never be rejected by the table constraint, while
-// reads still accept legacy rows up to the full hard ceiling.
+// The SQL CHECK measures jsonb::text (which adds spaces after ':' and ',').
+// Writes therefore check both a compact JSON ceiling with a 16 KiB reserve and
+// the computed jsonb text size, while reads still accept stored rows up to the
+// full compact hard ceiling.
 export const MAX_STATE_BYTES=1024*1024;
 export const MAX_WRITE_STATE_BYTES=MAX_STATE_BYTES-16*1024;
 const MAX_STATE=MAX_STATE_BYTES;
 // Postgres jsonb::text inserts one space after every structural ':' and ','
-// (never inside strings). Measure that exact serialization so a write accepted
-// by the adapter can never be rejected later by the table CHECK constraint.
+// (never inside strings). Measure that spacing for validated state shapes so
+// writes stay inside the table CHECK alongside the compact write ceiling.
 export function jsonbTextBytes(value){
  const compact=JSON.stringify(value);
  let extra=0,inString=false,escaped=false;
