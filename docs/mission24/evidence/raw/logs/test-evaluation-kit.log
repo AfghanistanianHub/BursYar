@@ -3,8 +3,8 @@ npm warn Unknown project config "onnxruntime-node-install". This will stop worki
 > bursyar-web@1.0.0 test:evaluation:kit
 > node --test tests/evaluation-kit.test.js
 
-✔ the 19 evaluation fixtures satisfy their Draft 2020-12 schema (5.9593ms)
-✔ all canonical English fixtures run against deterministic assessment and plan code (8.88621ms)
+✔ the 19 evaluation fixtures satisfy their Draft 2020-12 schema (9.567729ms)
+✔ all canonical English fixtures run against deterministic assessment and plan code (13.634589ms)
 ℹ Evaluation matrix (locale metadata is not interpreted by this structured evaluator):
 BY-EVAL-001 | expected met | actual met | status matches
 BY-EVAL-002 | expected not_met | actual not_met | status matches
@@ -26,9 +26,9 @@ BY-EVAL-017 | expected not_met | actual unknown | mismatch / unsupported rule
 BY-EVAL-018 | expected met | actual unknown | mismatch / unsupported rule
 BY-EVAL-019 | expected not_met | actual unknown | mismatch / unsupported rule
 ℹ Known unsupported-status cases: BY-EVAL-008, BY-EVAL-012, BY-EVAL-013, BY-EVAL-017, BY-EVAL-018, BY-EVAL-019
-✔ each unsupported-status mismatch is diagnosed and decides only what the engine supports (0.56667ms)
-✔ the adapter consumes the same canonical input for every locale (3.495029ms)
-✔ each reassessment pair runs before/after through BursYar plan code (4.06674ms)
+✔ each unsupported-status mismatch is diagnosed and decides only what the engine supports (0.73484ms)
+✔ the adapter consumes the same canonical input for every locale (4.19147ms)
+✔ each reassessment pair runs before/after through BursYar plan code (4.98804ms)
 ℹ Reassessment pairs:
 PAIR-01 BY-EVAL-003 -> BY-EVAL-004 | expected unknown -> met | actual unknown -> met | improved english | unrelated task IDs in actual plan 2/2
 PAIR-02 BY-EVAL-007 -> BY-EVAL-008 | expected unknown -> met | actual unknown -> unknown | improved degree,gpa | unrelated task IDs in actual plan 2/2
@@ -40,4 +40,4 @@ PAIR-03 BY-EVAL-014 -> BY-EVAL-015 | expected unknown -> met | actual unknown ->
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 211.702237
+ℹ duration_ms 218.307577

@@ -1,13 +1,20 @@
-npm_test_exit=0
-build_exit=0
-eval_exit=0
-evalkit_exit=0
-research_exit=0
-mission24_journey_exit=0
-mission24_browser_exit=0
-mission24_widths_exit=0
-journey_audit_exit=0
-production_gate_exit=0
-ocr_exit=0
-browser_exit=0
-FINAL_BATCH_DONE
+Final post-audit verification rerun (2026-12-21 UTC), all commands exited 0:
+npm test: 1221 tests, 1216 pass, 0 fail, 5 skipped
+npm run build: 0
+npm run test:evaluation: 0 (60 checks, passed true)
+npm run test:evaluation:kit: 0 (5 pass)
+npm run check:research: 0
+npm run test:emulator: 0
+npm run test:auth-emulator: 0
+npm run test:auth-browser: 0
+npm run test:auth-mission22-browser: 0
+npm run test:ai-consent-browser: 0
+npm run test:browser: 0 (15/15 cases)
+npm run test:ocr: 0 (OCR REAL-INTEGRATION PASSED)
+npm run test:journey: 0 (40 passed, 0 failed, 4 observations)
+node verification/auth-linking-browser.mjs: 0 (36 checks)
+node verification/local-pdf-browser.mjs: 0
+node verification/document-production-gate-browser.mjs: 0 (21 PASS lines + PRODUCTION GATE PASSED)
+npm run test:mission24-journey: 0 (21 journey checks)
+npm run test:mission24-browser: 0 (6 cases; rerun after 5s page-9 fixture delay)
+npm run test:mission24-widths: 0 (27/27 cases; passed:true)

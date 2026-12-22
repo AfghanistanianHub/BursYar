@@ -3,7 +3,7 @@
 Date: 2026-12-21 (UTC)
 Baseline: `c4eced64252a003a3484b71758d015b28d2d4562`
 Branch: `mission24/functional-remediation`
-Implementation commit: `f53b23d60b69d6215dc8711e5ad566ab39bea01e`
+Implementation commit: `63e9addd039366ae9a53d259fa089b97cdeb9bde` (post-audit fixes; earlier Mission 24 implementation `f53b23d60b69d6215dc8711e5ad566ab39bea01e`)
 
 ## Current state audit
 
@@ -40,6 +40,7 @@ Existing storage architecture audited:
 5. **Restart and provenance integrity tests** (`tests/mission24-document-pipeline.test.js`, `verification/mission24-student-journey.mjs`):
    - Backend accepts 48 KB extracted PDF text with page provenance, restores it from the same SQLite file in a new store, and preserves claim `sourcePage`.
    - Malformed page provenance is rejected instead of trusted.
+   - Editable-preview length changes clear page provenance in the browser test so saved state contains no inconsistent offsets (see [PDF-PIPELINE-REMEDIATION.md](PDF-PIPELINE-REMEDIATION.md)).
    - Full journey restarts the API process and `DocumentStore` from the same database file mid-session, then confirms profile, document, saved scholarship and plan task survive.
 
 ## Requirement coverage
@@ -91,7 +92,7 @@ The live review backend is **not yet persistent**. Nothing in this branch applie
 
 ## Evidence
 
-- `tests/mission24-review-storage.test.js` (5 tests, included in `npm test` final run: 1215 pass / 0 fail / 5 existing skips).
+- `tests/mission24-review-storage.test.js` (5 tests, included in `npm test` final run: 1216 pass / 0 fail / 5 existing skips).
 - `tests/mission24-document-pipeline.test.js` backend 48 KB/provenance/restart and malformed-provenance tests.
 - `tests/documents.test.js` existing isolation, idempotency, duplicate detection, export/erase and bounds tests.
 - `verification/mission24-student-journey.mjs` steps 08, 12–19; raw report [evidence/raw/mission24-student-journey.json](evidence/raw/mission24-student-journey.json); log `evidence/raw/logs/mission24-student-journey.log`.

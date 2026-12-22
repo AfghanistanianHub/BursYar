@@ -42,27 +42,27 @@
     {
       "language": "en",
       "width": 320,
-      "ms": 24500
+      "ms": 28017
     },
     {
       "language": "en",
       "width": 390,
-      "ms": 44335
+      "ms": 44482
     },
     {
       "language": "en",
       "width": 768,
-      "ms": 26179
+      "ms": 24770
     },
     {
       "language": "en",
       "width": 1280,
-      "ms": 33282
+      "ms": 29943
     },
     {
       "language": "en",
       "width": 1440,
-      "ms": 31548
+      "ms": 29170
     }
   ]
 }

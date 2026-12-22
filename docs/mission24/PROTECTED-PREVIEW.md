@@ -3,7 +3,7 @@
 Date: 2026-12-21 (UTC)
 Baseline: `c4eced64252a003a3484b71758d015b28d2d4562`
 Branch: `mission24/functional-remediation`
-Implementation commit: `f53b23d60b69d6215dc8711e5ad566ab39bea01e`
+Implementation commit: `63e9addd039366ae9a53d259fa089b97cdeb9bde` (post-audit fixes; earlier Mission 24 implementation `f53b23d60b69d6215dc8711e5ad566ab39bea01e`)
 Draft PR: https://github.com/AfghanistanianHub/BursYar/pull/190 (base `security/mission22-hosted-auth-remediation`, draft; **not merged**)
 Vercel project `bursyar` (`prj_doNm7kwcWaHXg66t1bJOfEo3XRTQ`), team `team_Y05xe0lqP2ATXkB4JLUNycKQ`
 
@@ -11,16 +11,16 @@ Vercel project `bursyar` (`prj_doNm7kwcWaHXg66t1bJOfEo3XRTQ`), team `team_Y05xe0
 
 | Item | Value |
 | --- | --- |
-| Deployment ID | `dpl_puHc7aeZnAVZ8ssug7hsi847zRPu` |
-| Deployment URL | https://bursyar-et90srvph-afghan-hub-s-projects.vercel.app |
+| Deployment ID | `dpl_4fnntPsW4pNG4YXgQu5jScniK3bi` |
+| Deployment URL | https://bursyar-9xwy3sjtq-afghan-hub-s-projects.vercel.app |
 | Stable branch alias | https://bursyar-git-mission24-functional-r-1df0fc-afghan-hub-s-projects.vercel.app |
-| Protection probe | Both URLs returned `302` to `https://vercel.com/sso-api` on `/` and `/health` at 2026-12-21T23:32:02Z (Vercel Authentication; no bypass used) |
-| Draft PR state | Open, draft (PR #190); implementation commit pushed; documentation commit added after verification |
+| Protection probe | Both URLs returned `302` to `https://vercel.com/sso-api` on `/` and `/health` at 2026-12-22T00:09:19Z (Vercel Authentication; no bypass used) |
+| Draft PR state | Open, draft (PR #190); post-audit implementation commit pushed; final documentation commit added after verification |
 | Production deploy / merge to `main` | **Not performed** (prohibited) |
 
-Deployment details from Vercel: state `READY`, target `null` (Preview), created 2026-12-21T23:31:17Z, ready 2026-12-21T23:31:45Z, build time 26.1s, first branch deployment, Node 24.x / Vite; inspector `https://vercel.com/afghan-hub-s-projects/bursyar/puHc7aeZnAVZ8ssug7hsi847zRPu`. Raw probe: [evidence/raw/preview-probe.json](evidence/raw/preview-probe.json).
+Deployment details from Vercel: state `READY`, target `null` (Preview), created 2026-12-22T00:07:38.450Z, ready 2026-12-22T00:08:17.637Z, build time 38.0s, branch deployment for implementation commit `63e9addd039366ae9a53d259fa089b97cdeb9bde`, Node 24.x / Vite; inspector `https://vercel.com/afghan-hub-s-projects/bursyar/4fnntPsW4pNG4YXgQu5jScniK3bi`. Raw probe: [evidence/raw/preview-probe.json](evidence/raw/preview-probe.json).
 
-Protection was preserved. Unauthenticated requests to both the deployment URL and the branch alias return `302` to `https://vercel.com/sso-api` (Vercel Authentication) on `/` and `/health`; no protection bypass was generated, used or committed, and Vercel protection settings were not changed. The preview is isolated from production; `main` was not modified, merged or publicly deployed. A documentation-only commit on this branch creates a newer Preview deployment with the same application tree; the branch alias serves the newest deployment and the implementation commit above is the verified code SHA.
+Protection was preserved. Unauthenticated requests to both the deployment URL and the branch alias return `302` to `https://vercel.com/sso-api` (Vercel Authentication) on `/` and `/health`; no protection bypass was generated, used or committed, and Vercel protection settings were not changed. The preview is isolated from production; `main` was not modified, merged or publicly deployed. A documentation-only commit on this branch creates a newer Preview deployment with the same application tree; the branch alias serves the newest deployment and the implementation commit above is the verified code SHA. The earlier pre-audit deployment was `dpl_puHc7aeZnAVZ8ssug7hsi847zRPu` (`f53b23d60b69d6215dc8711e5ad566ab39bea01e`).
 
 The production host rewrites `/api/*` and `/health` to `https://bursyar-api.onrender.com`; all **preview** hosts rewrite them to the isolated review backend `https://bursyar-release-review.onrender.com` (`vercel.json`). No backend service, environment variable or deployment was changed in Mission 24.
 
@@ -35,14 +35,15 @@ The production host rewrites `/api/*` and `/health` to `https://bursyar-api.onre
 | Approved `BURSYAR_ORIGIN` | `https://bursyar-git-security-mission22-hos-dea21f-afghan-hub-s-projects.vercel.app` |
 | No token, approved origin | `GET /api/me` → `401`; `PUT /api/profile` → `401` |
 | Unauthorized origin (`https://evil.example`) | `GET /api/me` → `403 {"error":"Origin denied"}` |
+| Mission 24 preview origins (deployment + branch alias) | `GET /api/me` → `403 Origin denied`; `PUT /api/profile` → `403 Origin denied`; `GET /health` → `200` |
 | Production backend `bursyar-api` | Untouched, `200`, commit `c0b52e954389ab2ba1b6a1fee7a994497a1d5254` |
 
-Raw recon: [evidence/raw/live-recon.json](evidence/raw/live-recon.json).
+Raw recon: [evidence/raw/live-recon.json](evidence/raw/live-recon.json); Mission 24 origin probe: [evidence/raw/origin-probe.json](evidence/raw/origin-probe.json).
 
 **Backend limitations that block hosted Mission 24 verification:**
 
 1. The live backend still runs commit `fbf4ab6` with the old 12 KB/56 KB limits and `/tmp` SQLite. Mission 24's 48 KB extracted-text support, 160 KiB document body cap, review-scope storage guard and provenance changes are only on this branch; they are not deployed.
-2. `BURSYAR_ORIGIN` accepts a single origin pinned to the Mission 22 preview host. State-changing calls from the Mission 24 preview origin will receive `403 Origin denied` until the owner updates the origin and redeploys `bursyar-release-review`.
+2. `BURSYAR_ORIGIN` accepts a single origin pinned to the Mission 22 preview host. Requests from the Mission 24 preview origins — including `GET /api/me` capability reads and state-changing calls such as `PUT /api/profile` — receive `403 Origin denied` until the owner updates the origin and redeploys `bursyar-release-review`.
 3. No Render API credentials/connector are available in this task and backend production changes were out of scope; no Render deployment was attempted.
 4. Persistent review storage requires owner approval to apply `database/durable-review-documents.sql` to an isolated review Supabase project/schema and configure `BURSYAR_STORAGE_SCOPE=review` plus server-only credentials. Do **not** apply it to production or connect review to live student records. See [PERSISTENT-STORAGE.md](PERSISTENT-STORAGE.md).
 

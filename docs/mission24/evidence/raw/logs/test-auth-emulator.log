@@ -6,9 +6,9 @@ npm warn Unknown project config "onnxruntime-node-install". This will stop worki
 i  emulators: Starting emulators: auth
 i  emulators: Detected demo project ID "demo-bursyar", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
 i  Running script: node verification/auth-email-emulator.mjs
-i  To verify the email address email.student@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=4UE1Zl-t8K0175fR4riNpFp7vOCFu_66ZTywdEHsIvcoatOMoRg7T0&apiKey=fake-api-key
-i  To reset the password for email.student@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=resetPassword&lang=en&oobCode=jmKJO44HU2NULuZaOJLr5CS7fxjENhVz0sccFh5HCDctCm5eLzljrv&apiKey=fake-api-key&newPassword=NEW_PASSWORD_HERE
-i  To verify the email address link.student@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=WeWA6z57U542SnfYgOUwbc1Xm_J8Sf33BPNR8b3Om4cWxfkumYSRhw&apiKey=fake-api-key
+i  To verify the email address email.student@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=VbGd9gIp6qfhGCfld0wGbWt9mg_ZrCjK8YTd2U4wagCuWE1EFR1pgK&apiKey=fake-api-key
+i  To reset the password for email.student@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=resetPassword&lang=en&oobCode=5eNd6H5-P4VlqkoYHsctYKTjdSqiaO_IghKBPm142i5wcCSORX_Mtf&apiKey=fake-api-key&newPassword=NEW_PASSWORD_HERE
+i  To verify the email address link.student@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=uQyZYVVp0qJD6dcKA_iJBnSrV3Hxbei27rrf6dt-VzC6pFJtLUR1Rv&apiKey=fake-api-key
 {"mode":"LOCAL_AUTH_EMULATOR_SYNTHETIC_ACCOUNTS","checks":40,"linking":"merged_by_firebase","passed":true,"liveFirebaseVerified":false}
 ✔  Script exited successfully (code 0)
 i  emulators: Shutting down emulators.

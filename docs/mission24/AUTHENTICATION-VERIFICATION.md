@@ -3,7 +3,7 @@
 Date: 2026-12-21 (UTC)
 Baseline: `c4eced64252a003a3484b71758d015b28d2d4562`
 Branch: `mission24/functional-remediation`
-Implementation commit: `f53b23d60b69d6215dc8711e5ad566ab39bea01e`
+Implementation commit: `63e9addd039366ae9a53d259fa089b97cdeb9bde` (post-audit fixes; earlier Mission 24 implementation `f53b23d60b69d6215dc8711e5ad566ab39bea01e`)
 
 ## Security posture preserved
 
@@ -19,10 +19,11 @@ Raw evidence: [evidence/raw/live-recon.json](evidence/raw/live-recon.json).
 | `GET /api/me` with approved Mission 22 origin, no token | `401` `{"error":"Sign in required","code":"unauthorized"}` |
 | `PUT /api/profile` with approved Mission 22 origin, no token | `401` `{"error":"Sign in with an approved account","code":"unauthorized"}` |
 | `GET /api/me` from `https://evil.example` | `403` `{"error":"Origin denied"}` |
+| Mission 24 preview origins (deployment and branch alias) | `GET /api/me` → `403 Origin denied` for both; `PUT /api/profile` → `403 Origin denied`; `GET /health` → `200` (origin middleware covers capability reads as well as writes). Raw probe: [evidence/raw/origin-probe.json](evidence/raw/origin-probe.json) |
 | Mission 22 preview alias `/` (unauthenticated) | `302` to `https://vercel.com/sso-api` (Vercel Authentication) |
 | Production `GET https://bursyar-api.onrender.com/health` | `200`, commit `c0b52e954389ab2ba1b6a1fee7a994497a1d5254` (unchanged, not deployed) |
 
-The review backend accepts a single `BURSYAR_ORIGIN`, still pinned to the Mission 22 preview origin. The Mission 24 protected preview URL is in [PROTECTED-PREVIEW.md](PROTECTED-PREVIEW.md). Until the owner updates the origin and redeploys the review backend, state-changing requests from the Mission 24 preview origin are expected to receive `403 Origin denied`.
+The review backend accepts a single `BURSYAR_ORIGIN`, still pinned to the Mission 22 preview origin. The Mission 24 protected preview URL is in [PROTECTED-PREVIEW.md](PROTECTED-PREVIEW.md). Until the owner updates the origin and redeploys the review backend, requests from the Mission 24 preview origins — including `GET /api/me` capability reads and `PUT /api/profile` — receive `403 Origin denied`; `/health` remains `200`.
 
 ## Hosted preview verification status
 
@@ -40,11 +41,11 @@ Prior Mission 22 hosted evidence remains valid for Mission 22 scope only: 18/18 
 
 ## Automated authentication coverage on this branch
 
-All suites below ran against the real Firebase Auth emulator, real frontend/API code and synthetic accounts unless noted.
+The emulator and browser suites below ran against the real Firebase Auth emulator, real frontend/API code and synthetic accounts unless noted. `npm test` is Node-only (no emulator), and `auth-linking-browser.mjs` uses simulated Firebase outcomes while the real linking semantics are proven in `test:auth-emulator`.
 
 | Suite | Result | What it proves |
 | --- | --- | --- |
-| `npm test` | 1220 tests: 1215 pass, 0 fail, 5 skipped (existing skips) | Includes `tests/mission22-auth-status.test.js` (9 tests): outcome copy keys in EN/FA/PS, bounded timeouts, shared store persistence across subscribers, registration outcomes, sign-in never implying pilot access before server answer, slow capability wait/retry, email verification state precedence, surface contracts |
+| `npm test` | 1221 tests: 1216 pass, 0 fail, 5 skipped (existing skips) | Includes `tests/mission22-auth-status.test.js` (9 tests): outcome copy keys in EN/FA/PS, bounded timeouts, shared store persistence across subscribers, registration outcomes, sign-in never implying pilot access before server answer, slow capability wait/retry, email verification state precedence, surface contracts |
 | `npm run test:emulator` | 58 checks passed (`LOCAL_EMULATORS_WITH_FAKE_MODEL`) | Auth + Firestore emulator baseline flows with fake model; no live Firebase claim |
 | `npm run test:auth-emulator` | 40 checks passed (`LOCAL_AUTH_EMULATOR_SYNTHETIC_ACCOUNTS`) | Real Firebase Auth emulator flows: Google credential account is verified/Google-only and not enrolled until server claim; unverified account refused private writes (`403 email_not_verified`); verification email sent and OOB link verifies; pilot claim enrols only verified account; personal details read/write and cross-account isolation; duplicate email, wrong password, unknown address same outcome, weak password; password reset email, old password stops working, new password opens same UID, used reset link rejected, unknown reset address not distinguished; Google/password collision keeps one UID and no duplicate user; data erase succeeds while sign-in account remains; revoked session token refused with `401` on `/api/profile` and `/api/me`; fresh sign-in after session expiry works |
 | `npm run test:auth-browser` | 102 checks, 39 screenshots, 24 axe scans, EN/FA/PS phone + desktop, passed | Browser auth experience: register/sign-in/out, reset dialog, account panel, language switching, dashboard reload after verification, editable display name persist after reload, keep-signed-in opt-in preference stored and used across reload, Google credential simulated through the emulator path, account switching without cross-account contamination, 0 page errors |
@@ -68,7 +69,7 @@ Raw logs: [evidence/raw/logs/](evidence/raw/logs/) (`test-emulator.log`, `test-a
 | Incorrect credentials | Verified in Auth emulator (wrong password and unknown address same outcome) and UI outcome tests | **Blocked** |
 | Expired sessions and token refresh | Emulator revokes session token → `/api/profile` and `/api/me` return `401`; fresh sign-in after expiry works; verification check forces fresh ID token (`refreshVerification`). Hosted automatic token refresh not independently probed in Mission 24 | **Blocked** |
 | Account linking | Verified in Auth emulator (Google/password collision, one UID, no duplicate record, linked Google opens same account) and linking browser screens EN/FA | **Blocked** (needs hosted Google configuration and account) |
-| Session persistence after refresh / browser reopening | Browser suite verifies reload/remount persistence and `bursyar:keep-signed-in` opt-in across reload; Mission 24 journey verifies fresh browser context sign-in sees prior data | **Blocked** (not exercised on actual hosted preview) |
+| Session persistence after refresh / browser reopening | Browser suite verifies reload/remount persistence and `bursyar:keep-signed-in` opt-in across reload; Mission 24 journey verifies fresh browser context sign-in sees prior data. A full browser-process close/reopen persistent-profile test was not separately automated locally | **Blocked** (not exercised on actual hosted preview) |
 | Sign-out | Verified in browser suites and Mission 24 journey (dashboard hidden, public site restored, fresh context required) | **Blocked** |
 | Clear pilot enrollment status | Verified: new accounts report `closed_pilot` / `email_unverified`; server-granted verified claim reports `enrolled: true`; UI never implies enrollment before server answer; unenrolled private writes refused | Live prerequisite blocked: no authorized hosted synthetic enrollment claims granted |
 | Recovery from network errors/backend cold starts + visible feedback | Verified via Mission 22 auth status tests + auto-consent state tests: bounded timeouts, explicit outcomes, retry actions, `auth-email-delivery-failed`, `auth-verification-required`, sign-in/wrong credentials/not enrolled/network messages in EN/FA/PS | **Blocked** for live cold-start browser verification on the preview; backend health itself returned 200 after cold start |

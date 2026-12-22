@@ -6,9 +6,9 @@ npm warn Unknown project config "onnxruntime-node-install". This will stop worki
 i  emulators: Starting emulators: auth
 i  emulators: Detected demo project ID "demo-bursyar", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
 i  Running script: node verification/mission22-auth-regression-browser.mjs
-i  To verify the email address mission22.en@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=sOK3W1CgcfXCpsPFRyDFC5Oe9UOQLOphbEBGCdGrP4YZBYoBNj1O4I&apiKey=fake-api-key&continueUrl=http%3A%2F%2F127.0.0.1%3A5173%2F%23dashboard%2Faccount
-i  To reset the password for mission22.en@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=resetPassword&lang=en&oobCode=wsiz2gi66dR8TvJQiM59A8xcEC8rLSc08FIYtPaBSUuM1jDZbcZ28h&apiKey=fake-api-key&continueUrl=http%3A%2F%2F127.0.0.1%3A5173%2F%23dashboard%2Faccount&newPassword=NEW_PASSWORD_HERE
-i  To verify the email address mission22.ps@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=EYaFE6-MwBg8MsWMzxYuHitDZDEEZqHzbswuZ1Fgcmy_IEIogvcY75&apiKey=fake-api-key&continueUrl=http%3A%2F%2F127.0.0.1%3A5173%2F%23dashboard%2Faccount
+i  To verify the email address mission22.en@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=BqNmpJ3iXQPeWTP3AAs-8JSfneGOOWMbWRCcVcmrgn_uQi3u7uH8fM&apiKey=fake-api-key&continueUrl=http%3A%2F%2F127.0.0.1%3A5173%2F%23dashboard%2Faccount
+i  To reset the password for mission22.en@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=resetPassword&lang=en&oobCode=Kh02p2aVwXB2_SZ15ZFznilBFTFoW1OC5mBGn5Z2pu9ZMwygsRaYRQ&apiKey=fake-api-key&continueUrl=http%3A%2F%2F127.0.0.1%3A5173%2F%23dashboard%2Faccount&newPassword=NEW_PASSWORD_HERE
+i  To verify the email address mission22.ps@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=BciWEQnhBgorRq7Z7CnFEBHLoY4kErsWgBEVM2W6ThbjW9u35dvEeQ&apiKey=fake-api-key&continueUrl=http%3A%2F%2F127.0.0.1%3A5173%2F%23dashboard%2Faccount
 {"mode":"MISSION22_AUTH_REGRESSION_BROWSER","languages":["en","fa","ps"],"scenarios":["registration-banner-remount-verification-signin","failed-verification-email-resend","server-authoritative-pilot-access","preview-host-inline-note"],"checks":37,"screenshots":20,"passed":true}
 ✔  Script exited successfully (code 0)
 i  emulators: Shutting down emulators.

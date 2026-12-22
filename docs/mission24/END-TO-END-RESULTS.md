@@ -3,7 +3,7 @@
 Date: 2026-12-21 (UTC)
 Baseline: `c4eced64252a003a3484b71758d015b28d2d4562`
 Branch: `mission24/functional-remediation`
-Implementation commit: `f53b23d60b69d6215dc8711e5ad566ab39bea01e`
+Implementation commit: `63e9addd039366ae9a53d259fa089b97cdeb9bde` (post-audit fixes; earlier Mission 24 implementation `f53b23d60b69d6215dc8711e5ad566ab39bea01e`)
 
 ## What was actually executed
 
@@ -18,7 +18,7 @@ The mode recorded in raw evidence is `LOCAL_REAL_AUTH_EMULATOR_REAL_ENGINE_PERSI
 
 ## Full student journey (`npm run test:mission24-journey`)
 
-Result: **21 journey checks passed**, 0 page/console errors, 0 axe WCAG A/AA violations on the final dashboard view. Raw report: [evidence/raw/mission24-student-journey.json](evidence/raw/mission24-student-journey.json); log: [evidence/raw/logs/mission24-student-journey.log](evidence/raw/logs/mission24-student-journey.log); journey screenshots (22 PNGs, plus 8 PDF UI PNGs at the same level and auth screenshots in `evidence/screenshots/auth/`): [evidence/screenshots/](evidence/screenshots/).
+Result: **21 journey checks passed**, 0 page/console errors, 0 axe WCAG A/AA violations on the final dashboard view. Raw report: [evidence/raw/mission24-student-journey.json](evidence/raw/mission24-student-journey.json); log: [evidence/raw/logs/mission24-student-journey.log](evidence/raw/logs/mission24-student-journey.log); journey screenshots (22 PNGs, plus 9 PDF UI PNGs at the same level and auth screenshots in `evidence/screenshots/auth/`): [evidence/screenshots/](evidence/screenshots/).
 
 | Step | Result (from raw report) | Screenshot |
 | --- | --- | --- |
@@ -46,13 +46,14 @@ Result: **21 journey checks passed**, 0 page/console errors, 0 axe WCAG A/AA vio
 
 ### PDF page selection, 50-page limit, progress/cancellation and legacy backend (`npm run test:mission24-browser`)
 
-Result: **5/5 cases passed**; raw report [evidence/raw/mission24-pdf-ui.json](evidence/raw/mission24-pdf-ui.json); log [evidence/raw/logs/mission24-pdf-ui.log](evidence/raw/logs/mission24-pdf-ui.log).
+Result: **6/6 cases passed**; raw report [evidence/raw/mission24-pdf-ui.json](evidence/raw/mission24-pdf-ui.json); log [evidence/raw/logs/mission24-pdf-ui.log](evidence/raw/logs/mission24-pdf-ui.log).
 
 - `page-selection-partial-provenance` — 10-page PDF, selection `2-4, 8`; 4 of 10 pages saved with explicit partial notice; claims mapped to pages 2 and 4; stored `selectedPages=[2,3,4,8]`. Screenshots: [m24-pdf-partial-preview.png](evidence/screenshots/m24-pdf-partial-preview.png), [m24-pdf-partial-reader.png](evidence/screenshots/m24-pdf-partial-reader.png).
 - `invalid-page-selection` — out-of-range page 11 rejected with localized guidance; zero writes. Screenshot: [m24-pdf-invalid-selection.png](evidence/screenshots/m24-pdf-invalid-selection.png).
 - `fifty-page-pdf-ui` — real 50-page PDF extracted through UI/PDF.js; preview shows 50 of 50 pages, no partial notice; discarded without write. Screenshot: [m24-pdf-50-pages-preview.png](evidence/screenshots/m24-pdf-50-pages-preview.png).
-- `progress-and-cancellation` — real page progress advanced; cancel stayed enabled; cancellation stopped extraction, hid controls and wrote nothing. Screenshots: [m24-pdf-progress-cancel.png](evidence/screenshots/m24-pdf-progress-cancel.png), [m24-pdf-cancelled.png](evidence/screenshots/m24-pdf-cancelled.png).
+- `progress-and-cancellation` — sparse selection `2, 8, 9` showed the document page against the 10-page total (page 2 then page 8 of 10); progress bar max/value matched; cancel stayed enabled; cancellation stopped extraction, hid controls and wrote nothing. Screenshots: [m24-pdf-progress-cancel.png](evidence/screenshots/m24-pdf-progress-cancel.png), [m24-pdf-cancelled.png](evidence/screenshots/m24-pdf-cancelled.png).
 - `legacy-backend-guidance` — 21,440-byte extraction rejected by simulated legacy 12 KB backend; localized hint shown; selecting pages 1–3 saved with explicit partial provenance. Screenshots: [m24-pdf-backend-limit.png](evidence/screenshots/m24-pdf-backend-limit.png), [m24-pdf-fewer-pages-saved.png](evidence/screenshots/m24-pdf-fewer-pages-saved.png).
+- `edited-preview-provenance` — length-changing correction in the editable preview showed the localized provenance-cleared notice, saved successfully, and stored no stale `pageProvenance` or page-number claims. Screenshot: [m24-pdf-edited-provenance.png](evidence/screenshots/m24-pdf-edited-provenance.png).
 
 ### Responsive and accessibility matrix (`npm run test:mission24-widths`)
 
@@ -64,7 +65,7 @@ Final runs on the implementation branch; raw logs are under [evidence/raw/logs/]
 
 | Command / check | Result | Raw evidence |
 | --- | --- | --- |
-| `npm test` | 1220 tests: **1215 pass, 0 fail**, 5 skipped (pre-existing platform/feature skips) | `logs/npm-test.log` |
+| `npm test` | 1221 tests: **1216 pass, 0 fail**, 5 skipped (pre-existing platform/feature skips) | `logs/npm-test.log` |
 | `npm run build` | Passed (`dist/` built) | `logs/build.log` |
 | `npm run test:evaluation` | 60 checks, `passed: true` (offline fixtures; no live Meta claim) | `logs/test-evaluation.log` |
 | `npm run test:evaluation:kit` | 5 pass, 0 fail | `logs/test-evaluation-kit.log` |
@@ -74,14 +75,14 @@ Final runs on the implementation branch; raw logs are under [evidence/raw/logs/]
 | `npm run test:auth-browser` | 102 checks, 39 screenshots, 24 axe scans, passed (EN/FA/PS phone/desktop) | `logs/test-auth-browser.log` |
 | `npm run test:auth-mission22-browser` | 37 checks, 20 screenshots, passed (4 scenarios × EN/FA/PS) | `logs/test-auth-mission22-browser.log` |
 | `npm run test:ai-consent-browser` | 48 checks, 11 screenshots, passed (consent states, no external provider) | `logs/test-ai-consent-browser.log` |
-| `npm run test:browser` | 15/15 cases passed (EN/FA/PS × 5 widths; 0 page errors) | `logs/test-browser.log` |
+| `npm run test:browser` | 15/15 cases passed (EN/FA/PS × 5 widths; harness-side Vite proxy `ECONNREFUSED` warnings for unintercepted `/api/qualification` and `/api/language` are documented in [FUNCTIONAL-AUDIT.md](FUNCTIONAL-AUDIT.md), not failed cases) | `logs/test-browser.log` |
 | `npm run test:ocr` | **OCR REAL-INTEGRATION PASSED** (scanned/text PDFs, PNG/JPEG, Dari/Pashto OCR, corrupt/encrypted/oversize/51-page rejection, lost-response retry, 409 conflict, reload persistence, no third-party requests) | `logs/test-ocr.log` |
 | `npm run test:journey` | 40 passed, 0 failed, 4 observations; 0 console errors | `logs/test-journey-audit.log` |
 | `node verification/auth-linking-browser.mjs` | 36 checks passed (EN/FA simulated linking outcomes) | `logs/auth-linking.log` |
 | `node verification/local-pdf-browser.mjs` | Passed: real PDF.js 1/5/6/10/20/50 pages, EN/FA/PS, selection/provenance, rotated pages, >48 KB rejection, 50-page cap/51 rejection, zero external requests | `logs/local-pdf-browser.log` |
 | `node verification/document-production-gate-browser.mjs` | **PRODUCTION GATE PASSED**: built bundle under deployment CSP, TXT + text PDF + scanned PDF OCR + image OCR, first-party OCR assets, zero third-party requests, CSP clean, corrupt/oversize/51-page/wrong-type rejected without writes | `logs/production-gate.log` |
 | `npm run test:mission24-journey` | 21 journey checks passed | `logs/mission24-student-journey.log` |
-| `npm run test:mission24-browser` | 5 cases passed | `logs/mission24-pdf-ui.log` |
+| `npm run test:mission24-browser` | 6 cases passed | `logs/mission24-pdf-ui.log` |
 | `npm run test:mission24-widths` | 27 cases passed | `logs/mission24-widths.log` |
 | `node verification/auth-experience-browser.mjs` / Mission 22 suites | See rows above; Mission 24 did not weaken auth | — |
 

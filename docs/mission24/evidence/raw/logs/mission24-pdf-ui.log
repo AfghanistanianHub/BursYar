@@ -6,6 +6,7 @@ npm warn Unknown project config "onnxruntime-node-install". This will stop worki
 PASS page-selection-partial-provenance — 4 of 10 pages saved with explicit partial notice; claims mapped to pages 2 and 4; stored provenance selectedPages=[2,3,4,8]
 PASS invalid-page-selection — out-of-range page 11 rejected with localized guidance; zero writes
 PASS fifty-page-pdf-ui — 50-page PDF extracted through the real UI/PDF.js; preview shows 50 of 50 pages and no partial notice; discarded without write
-PASS progress-and-cancellation — progress bar/text advanced with real page progress; cancel button stayed enabled; cancellation stopped extraction, hid controls and wrote nothing
+PASS progress-and-cancellation — sparse selection 2, 8, 9 reported document pages 2 and 8 of 10; progress bar max/value matched; cancel button stayed enabled; cancellation stopped extraction, hid controls and wrote nothing
 PASS legacy-backend-guidance — 21440-byte extraction rejected by simulated old 12 KB backend; localized guidance shown; selecting pages 1-3 saved successfully with explicit partial provenance
+PASS edited-preview-provenance — length-changing preview edit saved successfully with explicit provenance-cleared notice; stored document has no stale pageProvenance or page-number claims
 MISSION 24 PDF UI CHECKS PASSED

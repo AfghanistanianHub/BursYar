@@ -1,3 +1,8 @@
+npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> bursyar-web@1.0.0 test:ocr
+> node verification/document-ocr-integration.mjs
+
 PASS 01-text-pdf "SYNTHETIC OCR TEST ONLY\nDegree: bachelor\nGPA: 3.4/4"
 PASS 01-saved writes=1
 PASS 07-txt writes=2

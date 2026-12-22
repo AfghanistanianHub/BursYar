@@ -5,49 +5,47 @@ npm warn Unknown project config "onnxruntime-node-install". This will stop worki
 
 i  emulators: Starting emulators: auth, firestore
 i  emulators: Detected demo project ID "demo-bursyar", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
-i  firestore: downloading cloud-firestore-emulator-v1.22.0.jar...
-
 i  firestore: Firestore Emulator logging to firestore-debug.log
 ✔  firestore: Firestore Emulator was started in standard edition.
 ✔  firestore: Firestore Emulator UI websocket is running on 9150.
 i  Running script: node verification/emulator.mjs
-[2026-12-21T22:50:48.938Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x1924da9e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-12-21T23:54:38.059Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x75181bce error. Code: 7 Message: 7 PERMISSION_DENIED: 
 false for 'create' @ L7, false for 'create' @ L21, false for 'update' @ L7, false for 'update' @ L21
-[2026-12-21T22:50:48.973Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x1924da9f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-12-21T23:54:38.083Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x75181bcf error. Code: 7 Message: 7 PERMISSION_DENIED: 
 false for 'update' @ L7, false for 'update' @ L21
-[2026-12-21T22:50:48.984Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x1924daa0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-12-21T23:54:38.098Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x75181bd0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
 false for 'delete' @ L7, false for 'delete' @ L21
-[2026-12-21T22:50:49.006Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x1924daa1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-12-21T23:54:38.120Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x75181bd1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
 false for 'create' @ L21, false for 'update' @ L21
-[2026-12-21T22:50:49.029Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x1924daa2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-12-21T23:54:38.144Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x75181bd2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
 false for 'create' @ L21, false for 'update' @ L21
-[2026-12-21T22:50:49.199Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x1924daa4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-12-21T23:54:38.323Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x75181bd4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
 false for 'create' @ L7, false for 'create' @ L21, false for 'update' @ L7, false for 'update' @ L21
-[2026-12-21T22:50:49.211Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x1924daa5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-12-21T23:54:38.345Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x75181bd5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
 false for 'update' @ L7, false for 'update' @ L21
-[2026-12-21T22:50:49.227Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x1924daa6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-12-21T23:54:38.359Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x75181bd6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
 false for 'delete' @ L7, false for 'delete' @ L21
-[2026-12-21T22:50:49.246Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x1924daa7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-12-21T23:54:38.376Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x75181bd7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
 false for 'create' @ L21, false for 'update' @ L21
-[2026-12-21T22:50:49.266Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x1924daa8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-12-21T23:54:38.388Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x75181bd8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
 false for 'create' @ L21, false for 'update' @ L21
-[2026-12-21T22:50:49.354Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x1924daaa error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-12-21T23:54:38.498Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x75181bda error. Code: 7 Message: 7 PERMISSION_DENIED: 
 false for 'create' @ L7, false for 'create' @ L21, false for 'update' @ L7, false for 'update' @ L21
-[2026-12-21T22:50:49.363Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x1924daab error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-12-21T23:54:38.514Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x75181bdb error. Code: 7 Message: 7 PERMISSION_DENIED: 
 false for 'update' @ L7, false for 'update' @ L21
-[2026-12-21T22:50:49.376Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x1924daac error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-12-21T23:54:38.528Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x75181bdc error. Code: 7 Message: 7 PERMISSION_DENIED: 
 false for 'delete' @ L7, false for 'delete' @ L21
-[2026-12-21T22:50:49.388Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x1924daad error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-12-21T23:54:38.544Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x75181bdd error. Code: 7 Message: 7 PERMISSION_DENIED: 
 false for 'create' @ L21, false for 'update' @ L21
-[2026-12-21T22:50:49.400Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x1924daae error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-12-21T23:54:38.559Z]  @firebase/firestore: Firestore (13.1.0): GrpcConnection RPC 'Write' stream 0x75181bde error. Code: 7 Message: 7 PERMISSION_DENIED: 
 false for 'create' @ L21, false for 'update' @ L21
-{"event":"analysis_refused","requestId":"891791d6-510a-4e18-bac3-ac294c60b50f","stage":"auth","reason":"unauthorized","status":401}
-{"event":"analysis_refused","requestId":"1ba08986-a803-48b1-80d5-b8f4007effa2","stage":"auth","reason":"account_not_enrolled","status":403}
-{"event":"analysis_validated","requestId":"aacda8bb-f8ca-462a-9214-8f7303ca32d6","stage":"evidence","elapsedMs":2,"criteriaCount":1,"fundingCount":1,"requiresHumanReview":true,"coverageComplete":false}
-{"event":"analysis_refused","requestId":"7ec713d7-2dd5-4ff2-97da-b2bfa6177562","stage":"quota","reason":"quota_exhausted","status":429,"provider":"meta"}
-{"event":"analysis_refused","requestId":"ff1cece7-0990-42f5-9f73-112f4677da55","stage":"quota","reason":"quota_exhausted","status":429,"provider":"meta"}
-{"event":"analysis_validated","requestId":"5590c0c8-3a4c-413f-84ee-7bca136f259a","stage":"evidence","elapsedMs":1,"criteriaCount":1,"fundingCount":1,"requiresHumanReview":true,"coverageComplete":false}
-{"event":"analysis_refused","requestId":"2adae51c-a6af-41d6-b2bd-711232890869","stage":"auth","reason":"unauthorized","status":401}
+{"event":"analysis_refused","requestId":"ba34758c-e9c2-47a2-b03b-222c439ca323","stage":"auth","reason":"unauthorized","status":401}
+{"event":"analysis_refused","requestId":"f6403496-9022-47a8-a3bf-387e90100472","stage":"auth","reason":"account_not_enrolled","status":403}
+{"event":"analysis_validated","requestId":"ccbbdd4f-2f02-4a35-8498-0c4ddf09ed51","stage":"evidence","elapsedMs":3,"criteriaCount":1,"fundingCount":1,"requiresHumanReview":true,"coverageComplete":false}
+{"event":"analysis_refused","requestId":"90a27c79-e1d7-414f-9945-5d15522a94c7","stage":"quota","reason":"quota_exhausted","status":429,"provider":"meta"}
+{"event":"analysis_refused","requestId":"c5bd2e4f-858b-4739-99e2-525b335fb24a","stage":"quota","reason":"quota_exhausted","status":429,"provider":"meta"}
+{"event":"analysis_validated","requestId":"2985a08a-9033-4920-a6f9-a482064139f9","stage":"evidence","elapsedMs":1,"criteriaCount":1,"fundingCount":1,"requiresHumanReview":true,"coverageComplete":false}
+{"event":"analysis_refused","requestId":"9c826f23-a57e-4086-90ac-cab0ed080483","stage":"auth","reason":"unauthorized","status":401}
 {"mode":"LOCAL_EMULATORS_WITH_FAKE_MODEL","checks":58,"passed":true,"liveFirebaseVerified":false,"liveMetaVerified":false}
 ✔  Script exited successfully (code 0)
 i  emulators: Shutting down emulators.
