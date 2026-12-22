@@ -958,7 +958,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   section.replaceChildren(head, note, toolbar, status, body, device);
   if (kept) restorePlanState(section, kept);
  }
- function runSavedSync({announce = false} = {}) {
+ function runSavedSync({announce = false, reconcile = null} = {}) {
   return (async () => {
    const account = await awaitAccount();
    if (!account) return;
@@ -967,12 +967,14 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    if(accountId()!==account)return;
    const result = await syncResearchSaved({
     accountId: account,
-    request: (path, init) => documentRequest(path, {token, ...init})
+    request: (path, init) => documentRequest(path, {token, ...init}),
+    reconcile
    });
    if(accountId()!==account)return;
    lastSavedSync.set(account, result);
    if (announce) {
     savedNotice = result.status === 'synced' ? t.savedSyncDone
+     : result.status === 'needsConfirmation' ? ''
      : result.status === 'offline' ? t.savedSyncOffline
      : result.status === 'unsupported' ? t.savedSyncUnsupported
      : t.savedSyncFailed;
@@ -997,9 +999,11 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   saved = new Set(getSavedResearchIds());
   rows = researchScholarships.filter(row => saved.has(row.id));
   const syncState = account ? lastSavedSync.get(account) : null;
+  const reconcile = syncState?.status === 'needsConfirmation' && typeof syncState.erasedAt === 'string' ? syncState : null;
   const listIsSynced=syncState?.status==='synced'&&JSON.stringify([...saved])===JSON.stringify(syncState.ids);
   const note = document.createElement('p');
   note.textContent = listIsSynced ? t.savedSyncSynced
+   : reconcile || syncState?.status === 'needsConfirmation' ? t.savedSyncLocal
    : syncState?.status === 'offline' ? t.savedSyncOffline
    : syncState?.status === 'unsupported' ? t.savedSyncUnsupported
    : account ? t.savedSyncLocal : t.savedNote;
@@ -1012,7 +1016,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   syncButton.className = 'dashboard-action';
   syncButton.dataset.savedSync = '';
   syncButton.textContent = t.planSyncNow;
-  syncButton.hidden = !account;
+  syncButton.hidden = !account || !!reconcile;
   syncButton.addEventListener('click', () => {
    syncButton.disabled = true;
    savedNotice = t.planSyncing;
@@ -1029,7 +1033,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   clear.className = 'dashboard-action';
   clear.dataset.savedClear = '';
   clear.textContent = t.clearSaved;
-  clear.hidden = !rows.length;
+  clear.hidden = !rows.length || !!reconcile;
   clear.addEventListener('click', () => {
    savedNotice = clearSavedResearch().cleared ? t.clearedSaved : t.privacyError;
    void renderSaved().then(() => {
@@ -1037,6 +1041,63 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    });
    if (account) void runSavedSync();
   });
+  let reconcileBox = null;
+  if (reconcile) {
+   reconcileBox = document.createElement('section');
+   reconcileBox.className = 'dashboard-saved-reconcile';
+   reconcileBox.dataset.savedReconcile = '';
+   reconcileBox.setAttribute('aria-labelledby', 'dashboard-saved-reconcile-title');
+   reconcileBox.setAttribute('aria-live', 'polite');
+   const heading = document.createElement('h3');
+   heading.id = 'dashboard-saved-reconcile-title';
+   heading.textContent = t.savedReconcileTitle;
+   const formatErased = value => {
+    try {
+     const date = new Date(value);
+     if (!Number.isFinite(date.getTime())) return value;
+     return new Intl.DateTimeFormat(language, {dateStyle: 'medium', timeStyle: 'short'}).format(date);
+    } catch { return value; }
+   };
+   const body = document.createElement('p');
+   body.dir = 'auto';
+   body.textContent = t.savedReconcileBody.replace('{date}', formatErased(reconcile.erasedAt));
+   const keepNote = document.createElement('p');
+   keepNote.textContent = t.savedReconcileKeepNote;
+   const keep = document.createElement('button');
+   keep.type = 'button';
+   keep.className = 'dashboard-action';
+   keep.dataset.savedReconcileKeep = '';
+   keep.textContent = t.savedReconcileKeep;
+   const discardNote = document.createElement('p');
+   discardNote.textContent = t.savedReconcileDiscardNote;
+   const discard = document.createElement('button');
+   discard.type = 'button';
+   discard.className = 'dashboard-action';
+   discard.dataset.savedReconcileDiscard = '';
+   discard.textContent = t.savedReconcileDiscard;
+   const resolve = choice => {
+    keep.disabled = true;
+    discard.disabled = true;
+    savedNotice = t.planSyncing;
+    status.textContent = savedNotice;
+    void runSavedSync({announce: true, reconcile: {choice, erasedAt: reconcile.erasedAt}}).finally(() => {
+     keep.disabled = false;
+     discard.disabled = false;
+    });
+   };
+   keep.addEventListener('click', () => resolve('keep'));
+   discard.addEventListener('click', () => resolve('discard'));
+   const options = document.createElement('div');
+   options.className = 'dashboard-saved-reconcile-choices';
+   const keepOption = document.createElement('div');
+   keepOption.className = 'dashboard-saved-reconcile-option';
+   keepOption.append(keepNote, keep);
+   const discardOption = document.createElement('div');
+   discardOption.className = 'dashboard-saved-reconcile-option';
+   discardOption.append(discardNote, discard);
+   options.append(keepOption, discardOption);
+   reconcileBox.append(heading, body, options);
+  }
   const list = document.createElement(rows.length ? 'ul' : 'h2');
   if (!rows.length) list.textContent = t.noSaved;
   else {
@@ -1071,6 +1132,8 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   // dropping keyboard focus to the document body.
   const focused = panel.contains(document.activeElement) ? document.activeElement : null;
   const focusKey = focused?.matches('.dashboard-saved-empty a') ? '.dashboard-saved-empty a'
+   : focused?.matches('[data-saved-reconcile-keep]') ? '[data-saved-reconcile-keep]'
+   : focused?.matches('[data-saved-reconcile-discard]') ? '[data-saved-reconcile-discard]'
    : focused?.matches('[data-saved-clear]') ? '[data-saved-clear]' : null;
   const focusedLink = focusKey ? null : focused?.tagName === 'A' ? focused : null;
   const focusLinks = focusedLink ? [...panel.querySelectorAll('a')] : [];
@@ -1080,8 +1143,8 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    const empty = document.createElement('section');
    empty.className = 'dashboard-saved-empty';
    empty.append(list,note,actions);
-   panel.replaceChildren(empty,status);
-  } else panel.replaceChildren(list,note,actions,status);
+   panel.replaceChildren(...(reconcileBox ? [reconcileBox] : []), empty, status);
+  } else panel.replaceChildren(...(reconcileBox ? [reconcileBox] : []), list, note, actions, status);
   if (focusKey) panel.querySelector(focusKey)?.focus({preventScroll:true});
   else if (focusIndex >= 0) {
    const nextLinks = [...panel.querySelectorAll('a')];
@@ -1316,8 +1379,11 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  };
  subscribeProfile(() => {
   // A detached dashboard (language switch rebuilt the shell) must not paint
-  // into the removed document.
-  if (view === 'home' && root.isConnected) renderHome();
+  // into the removed document, and a profile refresh must never replace the
+  // access panel with private home controls for an unenrolled/unverified account.
+  if (!alive() || view !== 'home') return;
+  if (visibleAccess() !== 'enrolled') { renderCurrentView(); return; }
+  renderHome();
  });
  const refreshAccountViews = () => {
   if (!alive() || !view) return;

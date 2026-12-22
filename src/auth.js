@@ -1,7 +1,7 @@
 import {apiCredentials} from './api-credentials.js';
 import {persistenceFor} from './auth-persistence.js';
 import {FIRST_REQUEST_TIMEOUT_MS} from './document-request.js';
-import {normalizeEmail,cleanName,displayNameFrom,actionCodeSettings,accountSummary as summary,collisionEmail} from './auth-email.js';
+import {normalizeEmail,cleanName,displayNameFrom,actionCodeSettings,sendWithContinueFallback,accountSummary as summary,collisionEmail} from './auth-email.js';
 import {authHostStatus} from './auth-host.js';
 let session;
 // A Google sign-in that found an existing password account for the same
@@ -116,13 +116,13 @@ export async function accountAction(action,input={}){
    // Google name. It is not copied into BursYar's private personal details.
    if(displayName)await sdk.updateProfile(result.user,{displayName});
    let verificationSent=true;
-   try{await sdk.sendEmailVerification(result.user,settingsForEmail());}catch{verificationSent=false;}
+   try{await sendWithContinueFallback(settings=>settings?sdk.sendEmailVerification(result.user,settings):sdk.sendEmailVerification(result.user),settingsForEmail());}catch{verificationSent=false;}
    pendingGoogleLink=null;
    return {verificationSent,account:summary(result.user)};
   }
   case 'sendVerification':{
    if(!auth.currentUser)throw Object.assign(Error('Sign in required'),{code:'signInRequired'});
-   await sdk.sendEmailVerification(auth.currentUser,settingsForEmail());return true;
+   await sendWithContinueFallback(settings=>settings?sdk.sendEmailVerification(auth.currentUser,settings):sdk.sendEmailVerification(auth.currentUser),settingsForEmail());return true;
   }
   case 'refreshVerification':{
    if(!auth.currentUser)throw Object.assign(Error('Sign in required'),{code:'signInRequired'});
@@ -142,7 +142,7 @@ export async function accountAction(action,input={}){
   case 'resetPassword':
    // Firebase answers the same way whether or not the address has an account
    // when enumeration protection is on; the screen says the same in both cases.
-   await sdk.sendPasswordResetEmail(auth,normalizeEmail(input.email),settingsForEmail());return true;
+   await sendWithContinueFallback(settings=>settings?sdk.sendPasswordResetEmail(auth,normalizeEmail(input.email),settings):sdk.sendPasswordResetEmail(auth,normalizeEmail(input.email)),settingsForEmail());return true;
   case 'linkGoogle':{
    if(!auth.currentUser)throw Object.assign(Error('Sign in required'),{code:'signInRequired'});
    const provider=new sdk.GoogleAuthProvider();

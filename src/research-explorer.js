@@ -67,7 +67,7 @@ export function clearSavedResearch({clearSyncMeta=false,accountId=getCurrentAcco
  notifySaved();
  return {cleared:!storageFailed,saved:getSavedResearchIds()};
 }
-export async function syncResearchSaved({accountId=getCurrentAccountId(),request}={}){
+export async function syncResearchSaved({accountId=getCurrentAccountId(),request,reconcile=null}={}){
  syncSavedScope();
  const epoch=savedScopeEpoch;
  const allowedIds=researchScholarships.map(row=>row.id);
@@ -75,6 +75,7 @@ export async function syncResearchSaved({accountId=getCurrentAccountId(),request
   storage:rawStorage(),
   accountId,
   request,
+  reconcile,
   allowedIds,
   isCurrent:()=>getCurrentAccountId()===accountId&&epoch===savedScopeEpoch,
   readLocal:()=>getSavedResearchIds(),

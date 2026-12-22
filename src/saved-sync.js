@@ -4,6 +4,14 @@
 // ancestor, this device, the account), then push with optimistic version CAS
 // and a stable requestId. Network or storage outages leave local edits queued
 // rather than dropping them or claiming they synced.
+//
+// Account erasure is a server-authoritative generation watermark (`erasedAt`).
+// This client never uses device wall-clock timestamps to decide whether a
+// local save came before or after an erasure. When a device sees an erasure it
+// has not acknowledged and still holds saved ids that are not on the server,
+// automatic synchronization stops and asks the student to keep/sync those
+// saves or discard them from this device. An explicit "keep" decision is
+// remembered only for that exact server watermark; a newer erasure asks again.
 
 const SYNC_KEY_PREFIX = 'bursyar:research-saved-sync:v1:account:';
 const MAX_SAVED_IDS = 100;
@@ -46,7 +54,7 @@ function sameList(a, b) {
 
 // Three-way set merge preserving ordering:
 // - Without an ancestor (`base === null`), union remote + local so nothing
-//   saved on either device is lost on first sync.
+//   saved on either side is lost on first sync.
 // - With an ancestor, an addition on either side is kept, and a removal on one
 //   side removes the item unless it was newly added on the other side.
 export function mergeSavedIds(base, local, remote, allowedIds = null) {
@@ -74,30 +82,23 @@ export function mergeSavedIds(base, local, remote, allowedIds = null) {
  return cleanSavedIds(merged, allowedIds, Infinity);
 }
 
-function cleanAddedAt(value) {
- const out = {};
- if (!value || typeof value !== 'object' || Array.isArray(value)) return out;
- for (const [id, at] of Object.entries(value)) {
-  if (typeof id === 'string' && SCHOLARSHIP_ID.test(id) && typeof at === 'string' && Number.isFinite(Date.parse(at))) out[id] = at;
- }
- return out;
-}
-
-function keepAddedAt(addedAt, ids) {
- const keep = new Set(ids);
- const out = {};
- for (const [id, at] of Object.entries(cleanAddedAt(addedAt))) if (keep.has(id)) out[id] = at;
- return out;
+function cleanReconcile(value) {
+ if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+ if (value.action !== 'keep') return null;
+ if (typeof value.erasedAt !== 'string' || !Number.isFinite(Date.parse(value.erasedAt))) return null;
+ return {action: 'keep', erasedAt: value.erasedAt};
 }
 
 export function loadSavedSyncMeta(storage, accountId) {
- const fallback = {base: null, version: 0, updatedAt: null, dirty: false, requestId: null, erasedAt: null, addedAt: {}};
+ const fallback = {base: null, version: 0, updatedAt: null, dirty: false, requestId: null, erasedAt: null, reconcile: null};
  if (!storage || typeof accountId !== 'string' || !accountId) return fallback;
  try {
   const raw = storage.getItem(syncKey(accountId));
   if (!raw) return fallback;
   const parsed = JSON.parse(raw);
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return fallback;
+  // Older metadata may contain device-clock timestamps. They are ignored:
+  // only the server erasure acknowledgement and explicit user choice are used.
   return {
    base: Array.isArray(parsed.base) ? cleanSavedIds(parsed.base) : null,
    version: Number.isSafeInteger(parsed.version) && parsed.version >= 0 ? parsed.version : 0,
@@ -105,7 +106,7 @@ export function loadSavedSyncMeta(storage, accountId) {
    erasedAt: typeof parsed.erasedAt === 'string' ? parsed.erasedAt : null,
    dirty: parsed.dirty === true,
    requestId: typeof parsed.requestId === 'string' && parsed.requestId ? parsed.requestId : null,
-   addedAt: cleanAddedAt(parsed.addedAt)
+   reconcile: cleanReconcile(parsed.reconcile)
   };
  } catch {
   return fallback;
@@ -125,24 +126,20 @@ function saveSyncMeta(storage, accountId, meta) {
 export function markSavedDirty(storage, accountId) {
  if (!storage || typeof accountId !== 'string' || !accountId) return null;
  const meta = loadSavedSyncMeta(storage, accountId);
- const next = {...meta, dirty: true, requestId: makeRequestId(), addedAt: {...meta.addedAt}};
+ const next = {...meta, dirty: true, requestId: makeRequestId()};
  saveSyncMeta(storage, accountId, next);
  return next;
 }
 
-// Record when individual saves and removals happened on this device. A stale
-// device that has not yet observed an account erasure needs this local
-// attribution to separate pre-erasure records (which must never be restored)
-// from legitimate saves made after the erasure. `now` is injectable for tests.
-export function recordSavedLocalChange(storage, accountId, {added = [], removed = [], now = new Date().toISOString()} = {}) {
+// Record local saves/removals as dirty. This intentionally stores no device
+// timestamp: whether a record predates an erasure is decided from the server
+// erasure watermark plus an explicit student decision when it is ambiguous.
+export function recordSavedLocalChange(storage, accountId, {added: _added = [], removed: _removed = []} = {}) {
  if (!storage || typeof accountId !== 'string' || !accountId) return null;
  const meta = loadSavedSyncMeta(storage, accountId);
- const parsedNow = typeof now === 'string' ? Date.parse(now) : NaN;
- const stamp = new Date(Number.isFinite(parsedNow) ? parsedNow : Date.now()).toISOString();
- const addedAt = {...meta.addedAt};
- for (const id of cleanSavedIds(added)) addedAt[id] = stamp;
- for (const id of cleanSavedIds(removed)) delete addedAt[id];
- const next = {...meta, dirty: true, requestId: makeRequestId(), addedAt};
+ // `added`/`removed` are accepted for caller compatibility; the local list
+ // itself is the source of truth and is passed in through readLocal.
+ const next = {...meta, dirty: true, requestId: makeRequestId()};
  saveSyncMeta(storage, accountId, next);
  return next;
 }
@@ -166,7 +163,7 @@ export function syncSavedScholarships(options = {}) {
  active.set(uid,task);
  return task.finally(()=>{if(active.get(uid)===task)active.delete(uid);});
 }
-async function syncOnce({storage,accountId,request,allowedIds=null,readLocal,writeLocal,isCurrent=()=>true},epoch) {
+async function syncOnce({storage,accountId,request,allowedIds=null,readLocal,writeLocal,isCurrent=()=>true,reconcile:confirmation=null},epoch) {
  const current=()=>isCurrent()&&(epochs.get(accountId)??0)===epoch;
  const local=()=>cleanSavedIds(readLocal?.()??[],allowedIds);
  const stopped=()=>({status:'signedOut',ids:[],pushed:false,pulled:false});
@@ -177,10 +174,10 @@ async function syncOnce({storage,accountId,request,allowedIds=null,readLocal,wri
   if(!x||!Array.isArray(x.ids)||!Number.isSafeInteger(x.version)||x.version<0)throw Object.assign(Error('Invalid response'),{code:'unsupported'});
   return {...x,ids:cleanSavedIds(x.ids),erasedAt:x.erasedAt??null};
  };
- const settle=(remote,ids,dirty=false,requestId=null,addedAt={})=>{
+ const settle=(remote,ids,dirty=false,requestId=null)=>{
   if(!current())return stopped();
   if(!sameList(local(),ids)&&writeLocal?.(ids)===false)return {status:'partial',ids:local(),pushed:false,pulled:true};
-  const saved=saveSyncMeta(storage,accountId,{base:cleanSavedIds(remote.ids,allowedIds),version:remote.version,updatedAt:remote.updatedAt??null,erasedAt:remote.erasedAt??null,dirty,requestId,addedAt:dirty?keepAddedAt(addedAt,ids):{}});
+  const saved=saveSyncMeta(storage,accountId,{base:cleanSavedIds(remote.ids,allowedIds),version:remote.version,updatedAt:remote.updatedAt??null,erasedAt:remote.erasedAt??null,dirty,requestId,reconcile:null});
   return {status:dirty||!saved?'partial':'synced',ids,pushed:false,pulled:true,version:remote.version};
  };
  for(let attempt=0;attempt<2;attempt++){
@@ -189,25 +186,31 @@ async function syncOnce({storage,accountId,request,allowedIds=null,readLocal,wri
    if(!current())return stopped();
    // Re-read local changes and their marker AFTER the network response.
    let ids=local();
-   const meta=loadSavedSyncMeta(storage,accountId),visible=cleanSavedIds(remote.ids,allowedIds);
-   // An erase is authoritative. A device that has not acknowledged this
-   // erasure may keep only saves attributed after the erasure watermark; older
-   // records were deleted by the student and must never be restored or pushed.
-   // Once this device has acknowledged the watermark, later local saves are
-   // legitimate new records and merge normally.
+   let meta=loadSavedSyncMeta(storage,accountId),visible=cleanSavedIds(remote.ids,allowedIds);
+   // The server erasure watermark is authoritative. A device that has not
+   // acknowledged this exact erasure generation cannot automatically push or
+   // delete local records that are not already visible on the server.
    const unacknowledgedErase=!!remote.erasedAt&&meta.erasedAt!==remote.erasedAt;
    if(unacknowledgedErase){
-    const erasedAtMs=Date.parse(remote.erasedAt);
-    const kept=ids.filter(id=>{
-     if(!Number.isFinite(erasedAtMs))return false;
-     const added=Date.parse(meta.addedAt?.[id]??'');
-     return Number.isFinite(added)&&added>erasedAtMs;
-    });
-    if(!sameList(kept,ids)){
-     if(writeLocal?.(kept)===false)return {status:'partial',ids:local(),pushed:false,pulled:true};
-     ids=writeLocal?local():kept;
+    // Explicit choices are valid only for the exact server watermark the
+    // student saw; if a newer erasure arrived, ask again.
+    const requested=confirmation&&confirmation.erasedAt===remote.erasedAt?confirmation:null;
+    if(requested?.choice==='discard')return settle(remote,visible);
+    const ambiguous=ids.filter(id=>!visible.includes(id));
+    if(ambiguous.length){
+     const confirmedKeep=requested?.choice==='keep'||(meta.reconcile?.action==='keep'&&meta.reconcile.erasedAt===remote.erasedAt);
+     if(!confirmedKeep){
+      return {status:'needsConfirmation',reason:'erasure',ids,erasedAt:remote.erasedAt,remoteIds:visible,pushed:false,pulled:false};
+     }
+     if(meta.reconcile?.action!=='keep'||meta.reconcile.erasedAt!==remote.erasedAt){
+      meta={...meta,reconcile:{action:'keep',erasedAt:remote.erasedAt}};
+      if(!saveSyncMeta(storage,accountId,meta))return {status:'partial',ids,pushed:false,pulled:true};
+     }
+    } else {
+     // Nothing local is missing from the server, so settling cannot discard a
+     // local-only save or resurrect an erased record.
+     return settle(remote,visible);
     }
-    if(!kept.length)return settle(remote,visible);
    }
    if(!unacknowledgedErase&&!meta.dirty&&meta.base!==null)return settle(remote,visible);
    const mergeBase=unacknowledgedErase?null:meta.base;
@@ -217,9 +220,9 @@ async function syncOnce({storage,accountId,request,allowedIds=null,readLocal,wri
    if(target.length>MAX_SAVED_IDS)return {status:'partial',ids,pushed:false,pulled:true,error:'limitError'};
    if(sameList(target,remote.ids))return settle(remote,visible);
    const requestId=makeRequestId();
-   // Keep the old erasedAt acknowledgement in storage until the server accepts
-   // the write: a retry must re-check attribution, never treat pre-erasure
-   // records as acknowledged new saves.
+   // Keep the erasure acknowledgement and any explicit keep choice in storage
+   // until the server accepts the write. A retry then either re-checks the same
+   // generation, or asks again when the watermark changed.
    if(!saveSyncMeta(storage,accountId,{...meta,dirty:true,requestId}))return {status:'partial',ids,pushed:false,pulled:true};
    const result=await request('/api/saved-scholarships',{method:'PUT',body:{version:remote.version,requestId,ids:target,...(remote.erasedAt?{erasedAt:remote.erasedAt}:{})}});
    if(!current())return stopped();
@@ -228,7 +231,7 @@ async function syncOnce({storage,accountId,request,allowedIds=null,readLocal,wri
    const committed=cleanSavedIds(result.ids,allowedIds);
    const changed=marker.requestId!==requestId||!sameList(fresh,ids);
    const next=changed?mergeSavedIds(ids,fresh,committed,allowedIds):committed;
-   const outcome=settle({...result,erasedAt:result.erasedAt??remote.erasedAt??null},next,changed,changed?(marker.requestId??makeRequestId()):null,marker.addedAt);
+   const outcome=settle({...result,erasedAt:result.erasedAt??remote.erasedAt??null},next,changed,changed?(marker.requestId??makeRequestId()):null);
    return {...outcome,pushed:true};
   }catch(error){
    if(!current())return stopped();

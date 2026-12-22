@@ -104,10 +104,44 @@ test('M27-06 dashboard access copy exists in all languages and gates private vie
  const accessPanel = dashboard.slice(dashboard.indexOf('function renderAccessPanel('), dashboard.indexOf('function renderCurrentView()'));
  assert.match(accessPanel, /href="#research-explorer-mount"/);
  assert.doesNotMatch(accessPanel, /#documents-mount|#profile-mount|#local-assessment|#verification|#saved/);
+ const profileRefresh = dashboard.slice(dashboard.indexOf('subscribeProfile('), dashboard.indexOf('const refreshAccountViews'));
+ assert.match(profileRefresh, /if \(!alive\(\) \|\| view !== 'home'\) return;/);
+ assert.match(profileRefresh, /if \(visibleAccess\(\) !== 'enrolled'\) \{ renderCurrentView\(\); return; \}/);
  // Persian/Dari copy uses دانشگاه for university; پوهنتون stays Pashto-only.
  for (const [name, copy] of [['dashboard', dashboardCopy], ['auth-status', authStatusCopy]]) {
   for (const text of flatten(copy.fa)) assert.doesNotMatch(text, /پوهنتون/, `${name}.fa must not use the Pashto university word`);
  }
+});
+
+test('M27-02 erasure reconciliation copy, explicit choice UI, and timestamp independence are pinned', () => {
+ const keys = ['savedReconcileTitle', 'savedReconcileBody', 'savedReconcileKeep', 'savedReconcileKeepNote', 'savedReconcileDiscard', 'savedReconcileDiscardNote'];
+ for (const key of keys) {
+  for (const language of ['en', 'fa', 'ps']) {
+   const value = dashboardCopy[language][key];
+   assert.equal(typeof value, 'string', `${language}.${key}`);
+   assert.ok(value.trim().length > 15, `${language}.${key}`);
+   if (language !== 'en') assert.match(value, /[\u0600-\u06ff]/, `${language}.${key} is localized`);
+  }
+  assert.equal(typeof dashboardCopy.fa[key], 'string');
+  assert.equal(typeof dashboardCopy.ps[key], 'string');
+ }
+ for (const language of ['en', 'fa', 'ps']) assert.ok(dashboardCopy[language].savedReconcileBody.includes('{date}'), `${language} shows the server erasure date`);
+ assert.doesNotMatch(dashboardCopy.en.savedReconcileKeepNote, /automatically/i);
+ for (const text of flatten(dashboardCopy.fa)) assert.doesNotMatch(text, /پوهنتون/, 'dashboard.fa must not use the Pashto university word');
+ const dashboard = read('src/student-dashboard.js');
+ assert.match(dashboard, /data-saved-reconcile-keep/);
+ assert.match(dashboard, /data-saved-reconcile-discard/);
+ assert.match(dashboard, /syncButton\.hidden = !account \|\| !!reconcile/);
+ assert.match(dashboard, /reconcile: \{choice, erasedAt: reconcile\.erasedAt\}/);
+ assert.match(dashboard, /result\.status === 'needsConfirmation'/);
+ const savedSync = read('src/saved-sync.js');
+ assert.doesNotMatch(savedSync, /addedAt/);
+ assert.doesNotMatch(savedSync, /Date\.now\(\)|new Date\(/, 'wall-clock time is not used as erasure proof');
+ assert.match(savedSync, /status:'needsConfirmation'/);
+ assert.match(savedSync, /confirmation&&confirmation\.erasedAt===remote\.erasedAt/);
+ assert.match(savedSync, /meta\.reconcile\?\.action==='keep'&&meta\.reconcile\.erasedAt===remote\.erasedAt/);
+ assert.match(savedSync, /if\(requested\?\.choice==='discard'\)return settle\(remote,visible\)/);
+ assert.match(dashboard, /\.\.\.\(reconcileBox \? \[reconcileBox\] : \[\]\)/);
 });
 
 test('M27-04/M27-07 progress, page wording, preview actions and password copy are pinned in all languages', () => {

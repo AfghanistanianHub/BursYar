@@ -172,7 +172,7 @@ try {
   check('M27-01-no-errors', errors.length === 0 && externalWrites.length === 0, `${errors.join(' | ')} ${externalWrites.join(';')}`);
  }
 
- // ---- M27-02: Post-erasure saves survive; erased records never resurrect ----
+ // ---- M27-02: Erasure needs explicit confirmation; no silent loss or resurrection ----
  {
   const uid = 'm27-erasure';
   const auth = {current: enrolledUser(uid), capability: {authenticated: true, enrolled: true, enrollment: 'enrolled'}, authDelay: 0, capabilityDelay: 0};
@@ -192,7 +192,7 @@ try {
   const eraseResponse = await fetch(apiBase + '/api/erase', {method: 'DELETE', headers: {authorization: `Bearer ${uid}`, origin, 'content-type': 'application/json'}});
   check('M27-02-erase-accepted', eraseResponse.status === 200 && !!documents.savedScholarships(uid).erasedAt, `status=${eraseResponse.status} erasedAt=${documents.savedScholarships(uid).erasedAt}`);
   await page.waitForTimeout(120);
-  // Save a new legitimate record after the erasure on the stale device.
+  // Save a new record after the erasure on the stale device as well.
   await openResearch(page);
   const newButton = page.locator('[data-research-save="nyuad-2027"]');
   await newButton.click();
@@ -201,27 +201,89 @@ try {
   // Reopen the stale browser on Saved: this restarts the mount and auto-sync.
   await page.reload();
   await expect(page.locator('#student-dashboard')).toBeVisible({timeout: 15000});
-  await expect(page.locator('#student-dashboard .dashboard-saved-list')).toBeVisible({timeout: 15000});
-  await expect.poll(() => documents.savedScholarships(uid).ids.join(','), {timeout: 15000}).toBe('nyuad-2027');
-  await expect(page.locator('#student-dashboard .dashboard-saved-list li')).toHaveCount(1, {timeout: 10000});
-  const savedText = await page.locator('#student-dashboard .dashboard-saved-list').innerText();
-  check('M27-02-post-erasure-new-survives', documents.savedScholarships(uid).ids.includes('nyuad-2027') && savedText.includes('NYU Abu Dhabi'), `ids=${JSON.stringify(documents.savedScholarships(uid).ids)}`);
-  check('M27-02-erased-not-resurrected', !documents.savedScholarships(uid).ids.includes('chevening-2027') && !documents.savedScholarships(uid).ids.includes('gates-cambridge-2027') && !/Chevening|Gates Cambridge/.test(savedText), `ids=${JSON.stringify(documents.savedScholarships(uid).ids)}`);
-  await shot(page, '02-post-erasure-new-saved');
-  // A later sync from the same stale device must not bring the erased ids back.
-  await page.locator('[data-saved-sync]').click();
-  await expect(page.locator('#student-dashboard [role=status]').last()).toContainText(dashboardCopy.en.savedSyncDone, {timeout: 15000});
-  check('M27-02-later-sync-still-clean', documents.savedScholarships(uid).ids.join(',') === 'nyuad-2027', JSON.stringify(documents.savedScholarships(uid).ids));
-  // A fresh device with empty storage sees only the new record, never erased data.
-  const fresh = await newContext({auth: {current: enrolledUser(uid), capability: auth.capability, authDelay: 300, capabilityDelay: 20}});
+  const prompt = page.locator('#student-dashboard [data-saved-reconcile]');
+  await expect(prompt).toBeVisible({timeout: 15000});
+  await expect(prompt).toContainText(dashboardCopy.en.savedReconcileTitle);
+  await expect(prompt).toContainText('Your account data was erased on the server');
+  await expect(prompt.locator('[data-saved-reconcile-keep]')).toHaveText(dashboardCopy.en.savedReconcileKeep);
+  await expect(prompt.locator('[data-saved-reconcile-discard]')).toHaveText(dashboardCopy.en.savedReconcileDiscard);
+  await expect(page.locator('[data-saved-sync]')).toBeHidden();
+  await expect(page.locator('#student-dashboard .dashboard-saved-list li')).toHaveCount(3, {timeout: 10000});
+  check('M27-02-prompt-before-any-write', documents.savedScholarships(uid).ids.length === 0, `server=${JSON.stringify(documents.savedScholarships(uid).ids)}`);
+  const promptListText = await page.locator('#student-dashboard .dashboard-saved-list').innerText();
+  check('M27-02-local-list-preserved-for-choice', /Chevening/.test(promptListText) && /Gates Cambridge/.test(promptListText) && /NYU Abu Dhabi/.test(promptListText), promptListText.slice(0, 120));
+  await shot(page, '02-erasure-confirmation');
+  // Explicit keep syncs the local list as new saves for the current erasure generation.
+  await prompt.locator('[data-saved-reconcile-keep]').click();
+  await expect.poll(() => documents.savedScholarships(uid).ids.length, {timeout: 15000}).toBe(3);
+  await expect(prompt).toHaveCount(0, {timeout: 15000});
+  const keptIds = documents.savedScholarships(uid).ids;
+  check('M27-02-explicit-keep-syncs-local-list', ['chevening-2027', 'gates-cambridge-2027', 'nyuad-2027'].every(id => keptIds.includes(id)), JSON.stringify(keptIds));
+  await expect(page.locator('#student-dashboard .dashboard-saved-list li')).toHaveCount(3);
+  await shot(page, '02b-explicit-keep-synced');
+  // A fresh device with empty storage acknowledges erasure automatically and a new save syncs normally.
+  const freshUid = 'm27-erasure-fresh';
+  const freshErase = await fetch(apiBase + '/api/erase', {method: 'DELETE', headers: {authorization: `Bearer ${freshUid}`, origin, 'content-type': 'application/json'}});
+  check('M27-02-fresh-erase-setup', freshErase.status === 200 && !!documents.savedScholarships(freshUid).erasedAt, `status=${freshErase.status}`);
+  const fresh = await newContext({auth: {current: enrolledUser(freshUid), capability: auth.capability, authDelay: 300, capabilityDelay: 20}});
   await fresh.page.goto(origin + '/#dashboard/saved');
-  await expect(fresh.page.locator('#student-dashboard .dashboard-saved-list')).toContainText('NYU Abu Dhabi', {timeout: 15000});
+  await expect(fresh.page.locator('#student-dashboard')).toBeVisible({timeout: 15000});
+  await expect(fresh.page.locator('[data-saved-sync]')).toBeVisible({timeout: 15000});
+  await expect(fresh.page.locator('#student-dashboard [data-saved-reconcile]')).toHaveCount(0);
+  await openResearch(fresh.page);
+  const freshSave = fresh.page.locator('[data-research-save="nyuad-2027"]');
+  await freshSave.click();
+  await expect(freshSave).toHaveAttribute('aria-pressed', 'true');
+  await fresh.page.evaluate(() => { location.hash = '#dashboard/saved'; });
+  const freshSync = fresh.page.locator('[data-saved-sync]');
+  await expect(freshSync).toBeVisible({timeout: 15000});
+  await expect(fresh.page.locator('#student-dashboard [data-saved-reconcile]')).toHaveCount(0);
+  await freshSync.click();
+  await expect.poll(() => documents.savedScholarships(freshUid).ids.join(','), {timeout: 15000}).toBe('nyuad-2027');
   const freshText = await fresh.page.locator('#student-dashboard .dashboard-saved-list').innerText();
-  check('M27-02-fresh-device-no-erased', !/Chevening|Gates Cambridge/.test(freshText) && (await fresh.page.locator('#student-dashboard .dashboard-saved-list li').count()) === 1, freshText.slice(0, 80));
-  await expect(fresh.page.locator('[data-saved-sync]')).toBeVisible({timeout: 10000});
+  check('M27-02-fresh-post-erasure-save-syncs', documents.savedScholarships(freshUid).ids.join(',') === 'nyuad-2027' && freshText.includes('NYU Abu Dhabi') && !/Chevening|Gates Cambridge/.test(freshText), freshText.slice(0, 100));
+  await expect(freshSync).toBeVisible({timeout: 10000});
   await shot(fresh.page, '03-fresh-device-after-erasure');
   check('M27-02-no-errors', errors.length === 0 && fresh.errors.length === 0 && externalWrites.length === 0 && fresh.externalWrites.length === 0, [...errors, ...fresh.errors].join(' | '));
   await fresh.context.close();
+ }
+ // Explicit discard in Persian RTL: local list clears only after confirmation; server stays erased.
+ {
+  const uid = 'm27-erasure-discard';
+  const auth = {current: enrolledUser(uid), capability: {authenticated: true, enrolled: true, enrollment: 'enrolled'}, authDelay: 0, capabilityDelay: 0};
+  const {page, errors} = await newContext({language: 'fa', auth});
+  await page.goto(origin + '/#top');
+  await openResearch(page);
+  for (const id of ['chevening-2027', 'gates-cambridge-2027']) {
+   const button = page.locator(`[data-research-save="${id}"]`);
+   await button.click();
+   await expect(button).toHaveAttribute('aria-pressed', 'true');
+  }
+  await page.evaluate(() => { location.hash = '#dashboard/saved'; });
+  await expect(page.locator('[data-saved-sync]')).toBeVisible({timeout: 10000});
+  await expect.poll(() => documents.savedScholarships(uid).ids.length, {timeout: 15000}).toBe(2);
+  const eraseResponse = await fetch(apiBase + '/api/erase', {method: 'DELETE', headers: {authorization: `Bearer ${uid}`, origin, 'content-type': 'application/json'}});
+  check('M27-02-discard-erase-accepted', eraseResponse.status === 200 && !!documents.savedScholarships(uid).erasedAt, `status=${eraseResponse.status}`);
+  await page.waitForTimeout(120);
+  await page.reload();
+  const prompt = page.locator('#student-dashboard [data-saved-reconcile]');
+  await expect(prompt).toBeVisible({timeout: 15000});
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(prompt).toContainText(dashboardCopy.fa.savedReconcileTitle);
+  await expect(prompt.locator('[data-saved-reconcile-keep]')).toHaveText(dashboardCopy.fa.savedReconcileKeep);
+  await expect(prompt.locator('[data-saved-reconcile-discard]')).toHaveText(dashboardCopy.fa.savedReconcileDiscard);
+  const gap = await prompt.locator('.dashboard-saved-reconcile-choices').evaluate(el => getComputedStyle(el).gap);
+  check('M27-02-prompt-fa-rtl', parseFloat(gap) >= 6, `gap=${gap}`);
+  await shot(page, '02c-erasure-confirmation-fa');
+  check('M27-02-discard-not-written-before-choice', documents.savedScholarships(uid).ids.length === 0 && (await page.locator('#student-dashboard .dashboard-saved-list li').count()) === 2, `server=${JSON.stringify(documents.savedScholarships(uid).ids)}`);
+  await prompt.locator('[data-saved-reconcile-discard]').click();
+  await expect(prompt).toHaveCount(0, {timeout: 15000});
+  await expect(page.locator('#student-dashboard .dashboard-saved-empty')).toBeVisible({timeout: 15000});
+  await expect.poll(() => documents.savedScholarships(uid).ids.length, {timeout: 15000}).toBe(0);
+  const localAfterDiscard = await page.evaluate(account => JSON.parse(localStorage.getItem('bursyar:research-saved:v1:account:' + encodeURIComponent(account)) ?? '[]').length, uid);
+  check('M27-02-explicit-discard-clears-local-only', documents.savedScholarships(uid).ids.length === 0 && localAfterDiscard === 0, `local=${localAfterDiscard} server=${documents.savedScholarships(uid).ids.length}`);
+  check('M27-02-discard-no-errors', errors.length === 0, errors.join(' | '));
+  await page.context().close();
  }
 
  // ---- M27-03: tooMany cooldown is localized and never invites immediate retry ----

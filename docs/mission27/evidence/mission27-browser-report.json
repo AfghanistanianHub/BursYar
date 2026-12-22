@@ -1,6 +1,6 @@
 {
   "mode": "REAL_VITE_REAL_ENGINE_REAL_PDFJS_MOCKED_AUTH_SYNTHETIC_FIXTURES",
-  "generatedAt": "2026-12-22T22:10:38.691Z",
+  "generatedAt": "2026-12-22T23:06:37.682Z",
   "base": "mission24/functional-remediation",
   "checks": [
     {
@@ -36,30 +36,60 @@
     {
       "id": "M27-02-erase-accepted",
       "pass": true,
-      "detail": "status=200 erasedAt=2026-12-22T22:10:23.123Z"
+      "detail": "status=200 erasedAt=2026-12-22T23:06:22.219Z"
     },
     {
-      "id": "M27-02-post-erasure-new-survives",
+      "id": "M27-02-prompt-before-any-write",
       "pass": true,
-      "detail": "ids=[\"nyuad-2027\"]"
+      "detail": "server=[]"
     },
     {
-      "id": "M27-02-erased-not-resurrected",
+      "id": "M27-02-local-list-preserved-for-choice",
       "pass": true,
-      "detail": "ids=[\"nyuad-2027\"]"
+      "detail": "Chevening Scholarship 2027/28 — UK government fully-funded master's\n\nApplications for 2027/28 opened in August 2026 and "
     },
     {
-      "id": "M27-02-later-sync-still-clean",
+      "id": "M27-02-explicit-keep-syncs-local-list",
       "pass": true,
-      "detail": "[\"nyuad-2027\"]"
+      "detail": "[\"chevening-2027\",\"gates-cambridge-2027\",\"nyuad-2027\"]"
     },
     {
-      "id": "M27-02-fresh-device-no-erased",
+      "id": "M27-02-fresh-erase-setup",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "M27-02-fresh-post-erasure-save-syncs",
       "pass": true,
       "detail": "NYU Abu Dhabi — Undergraduate Admission 2027 (need-based aid)"
     },
     {
       "id": "M27-02-no-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "M27-02-discard-erase-accepted",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "M27-02-prompt-fa-rtl",
+      "pass": true,
+      "detail": "gap=16px"
+    },
+    {
+      "id": "M27-02-discard-not-written-before-choice",
+      "pass": true,
+      "detail": "server=[]"
+    },
+    {
+      "id": "M27-02-explicit-discard-clears-local-only",
+      "pass": true,
+      "detail": "local=0 server=0"
+    },
+    {
+      "id": "M27-02-discard-no-errors",
       "pass": true,
       "detail": ""
     },
@@ -282,8 +312,10 @@
   "failures": 0,
   "screenshots": [
     "docs/mission27/evidence/screenshots/01-saved-first-route-sync.png",
-    "docs/mission27/evidence/screenshots/02-post-erasure-new-saved.png",
+    "docs/mission27/evidence/screenshots/02-erasure-confirmation.png",
+    "docs/mission27/evidence/screenshots/02b-explicit-keep-synced.png",
     "docs/mission27/evidence/screenshots/03-fresh-device-after-erasure.png",
+    "docs/mission27/evidence/screenshots/02c-erasure-confirmation-fa.png",
     "docs/mission27/evidence/screenshots/04-toomany-en.png",
     "docs/mission27/evidence/screenshots/04-toomany-fa.png",
     "docs/mission27/evidence/screenshots/04-toomany-ps.png",

@@ -88,6 +88,20 @@ export function emailAuthProblem(error) {
 // may not carry credentials, and an unregistered preview omits the continue URL
 // instead of inviting Firebase to reject the email or redirect somewhere unsafe.
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', '::1']);
+// Firebase can reject a continue URL when the local host is not an Authorized
+// Domain for the live project. Retry the same email action without custom
+// settings so Firebase's default action handler still delivers the mail.
+const CONTINUE_FALLBACK_CODES = new Set(['auth/unauthorized-continue-uri', 'auth/unauthorized-domain']);
+export async function sendWithContinueFallback(send, settings) {
+ if (typeof send !== 'function') throw TypeError('Email sender is required');
+ try {
+  return settings === undefined ? await send() : await send(settings);
+ } catch (error) {
+  if (!settings || !CONTINUE_FALLBACK_CODES.has(error?.code)) throw error;
+  return send();
+ }
+}
+
 export function actionCodeSettings({origin, authorized, hosts = []}) {
  try {
   if (!authorized) return undefined;
