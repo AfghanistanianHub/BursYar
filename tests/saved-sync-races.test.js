@@ -202,7 +202,7 @@ test('unacknowledged erasure pauses automatic sync and never resurrects stale lo
  // A choice for a different erasure watermark is not reused.
  result = await syncSavedScholarships({
   storage, accountId: 'a', readLocal: () => [...list], writeLocal: ids => { list.splice(0, list.length, ...ids); }, request,
-  reconcile: {choice: 'discard', erasedAt: ERASE_2}
+  reconcile: {choice: 'discard', erasedAt: ERASE_2, ids: ['alpha']}
  });
  assert.equal(result.status, 'needsConfirmation');
  assert.equal(result.erasedAt, ERASE_1);
@@ -212,7 +212,7 @@ test('unacknowledged erasure pauses automatic sync and never resurrects stale lo
  // Explicit discard for the server watermark clears local state without any write.
  result = await syncSavedScholarships({
   storage, accountId: 'a', readLocal: () => [...list], writeLocal: ids => { list.splice(0, list.length, ...ids); }, request,
-  reconcile: {choice: 'discard', erasedAt: ERASE_1}
+  reconcile: {choice: 'discard', erasedAt: ERASE_1, ids: ['alpha']}
  });
  assert.equal(result.status, 'synced');
  assert.deepEqual(list, []);
@@ -297,11 +297,11 @@ test('fresh device with an offline post-erasure save waits for explicit keep bef
  assert.deepEqual(list, ['beta']);
 
  // Stale consent for another erasure is ignored.
- result = await syncSavedScholarships({...io, reconcile: {choice: 'keep', erasedAt: ERASE_2}});
+ result = await syncSavedScholarships({...io, reconcile: {choice: 'keep', erasedAt: ERASE_2, ids: ['beta']}});
  assert.equal(result.status, 'needsConfirmation');
  assert.equal(server.puts.length, 0);
 
- result = await syncSavedScholarships({...io, reconcile: {choice: 'keep', erasedAt: ERASE_1}});
+ result = await syncSavedScholarships({...io, reconcile: {choice: 'keep', erasedAt: ERASE_1, ids: ['beta']}});
  assert.equal(result.status, 'synced');
  assert.equal(server.puts.length, 1);
  assert.deepEqual(server.puts[0].ids, ['beta']);
@@ -327,7 +327,7 @@ test('multiple devices converge after erasure: no silent loss, no automatic resu
  let result = await syncSavedScholarships(listIo(storageA, 'a', listA, server.request));
  assert.equal(result.status, 'needsConfirmation');
  assert.equal(server.puts.length, 0);
- result = await syncSavedScholarships({...listIo(storageA, 'a', listA, server.request), reconcile: {choice: 'discard', erasedAt: ERASE_1}});
+ result = await syncSavedScholarships({...listIo(storageA, 'a', listA, server.request), reconcile: {choice: 'discard', erasedAt: ERASE_1, ids: ['alpha']}});
  assert.equal(result.status, 'synced');
  assert.deepEqual(listA, []);
 
@@ -352,7 +352,7 @@ test('multiple devices converge after erasure: no silent loss, no automatic resu
  assert.deepEqual(listB, ['alpha', 'beta'], 'new offline beta is not silently discarded');
 
  // Explicit discard drops local ambiguity and pulls the server generation.
- result = await syncSavedScholarships({...listIo(storageB, 'b', listB, server.request), reconcile: {choice: 'discard', erasedAt: ERASE_1}});
+ result = await syncSavedScholarships({...listIo(storageB, 'b', listB, server.request), reconcile: {choice: 'discard', erasedAt: ERASE_1, ids: ['alpha', 'beta']}});
  assert.equal(result.status, 'synced');
  assert.deepEqual(listB, ['gamma']);
  assert.deepEqual(server.state.ids, ['gamma']);
@@ -364,7 +364,7 @@ test('multiple devices converge after erasure: no silent loss, no automatic resu
  result = await syncSavedScholarships(listIo(storageC, 'c', listC, server.request));
  assert.equal(result.status, 'needsConfirmation');
  assert.equal(server.puts.length, putsBefore);
- result = await syncSavedScholarships({...listIo(storageC, 'c', listC, server.request), reconcile: {choice: 'keep', erasedAt: ERASE_1}});
+ result = await syncSavedScholarships({...listIo(storageC, 'c', listC, server.request), reconcile: {choice: 'keep', erasedAt: ERASE_1, ids: ['alpha', 'beta']}});
  assert.equal(result.status, 'synced');
  assert.deepEqual(new Set(server.state.ids), new Set(['gamma', 'alpha', 'beta']));
  assert.equal(server.puts.at(-1).erasedAt, ERASE_1);
@@ -375,10 +375,10 @@ test('multiple devices converge after erasure: no silent loss, no automatic resu
  assert.deepEqual(new Set(listA), new Set(['gamma', 'alpha', 'beta']));
 });
 
-test('failed keep request keeps explicit intent for the same watermark and retries safely', async () => {
- const storage = memoryStorage();
- const list = ['beta'];
- recordSavedLocalChange(storage, 'retry', {added: ['beta']});
+test('failed keep retry reuses the exact snapshot marker and re-prompts after a new local save', async () => {
+ const unchangedStorage = memoryStorage();
+ const unchangedList = ['beta'];
+ recordSavedLocalChange(unchangedStorage, 'retry', {added: ['beta']});
  let failPut = true;
  let puts = 0;
  const serverState = {ids: [], version: 0, erasedAt: ERASE_1};
@@ -389,29 +389,64 @@ test('failed keep request keeps explicit intent for the same watermark and retri
    failPut = false;
    throw Object.assign(Error('network lost'), {code: 'requestNetworkError'});
   }
-  assert.deepEqual(body.ids, ['beta', 'delta']);
+  assert.deepEqual(body.ids, ['beta']);
   serverState.ids = [...body.ids];
   serverState.version += 1;
   return {ok: true, ids: [...serverState.ids], version: serverState.version};
  };
- const io = listIo(storage, 'retry', list, request);
- let result = await syncSavedScholarships({...io, reconcile: {choice: 'keep', erasedAt: ERASE_1}});
+ const io = listIo(unchangedStorage, 'retry', unchangedList, request);
+ let result = await syncSavedScholarships({...io, reconcile: {choice: 'keep', erasedAt: ERASE_1, ids: ['beta']}});
  assert.equal(result.status, 'offline');
  assert.equal(puts, 1);
- assert.deepEqual(list, ['beta']);
- assert.equal(loadSavedSyncMeta(storage, 'retry').erasedAt, null);
- assert.deepEqual(loadSavedSyncMeta(storage, 'retry').reconcile, {action: 'keep', erasedAt: ERASE_1});
+ assert.deepEqual(unchangedList, ['beta']);
+ assert.equal(loadSavedSyncMeta(unchangedStorage, 'retry').erasedAt, null);
+ assert.deepEqual(loadSavedSyncMeta(unchangedStorage, 'retry').reconcile, {action: 'keep', erasedAt: ERASE_1, ids: ['beta']});
 
- // A local save made before the retry keeps the same explicit decision.
- recordSavedLocalChange(storage, 'retry', {added: ['delta']});
- list.push('delta');
+ // Retrying with the same list reuses the exact snapshot marker safely.
  result = await syncSavedScholarships(io);
  assert.equal(result.status, 'synced');
  assert.equal(puts, 2);
- assert.deepEqual(serverState.ids, ['beta', 'delta']);
- assert.deepEqual(list, ['beta', 'delta']);
- assert.equal(loadSavedSyncMeta(storage, 'retry').erasedAt, ERASE_1);
- assert.equal(loadSavedSyncMeta(storage, 'retry').reconcile, null);
+ assert.deepEqual(serverState.ids, ['beta']);
+ assert.deepEqual(unchangedList, ['beta']);
+ assert.equal(loadSavedSyncMeta(unchangedStorage, 'retry').erasedAt, ERASE_1);
+ assert.equal(loadSavedSyncMeta(unchangedStorage, 'retry').reconcile, null);
+
+ // A new offline record after the failed request was not part of the shown
+ // snapshot, so it requires fresh confirmation before any keep write.
+ const changedStorage = memoryStorage();
+ const changedList = ['beta'];
+ recordSavedLocalChange(changedStorage, 'retry-changed', {added: ['beta']});
+ let changedFails = true;
+ let changedPuts = 0;
+ const changedState = {ids: [], version: 0, erasedAt: ERASE_1};
+ const changedRequest = async (_, {method, body} = {}) => {
+  if (method === 'GET') return structuredClone(changedState);
+  changedPuts++;
+  if (changedFails) {
+   changedFails = false;
+   throw Object.assign(Error('network lost'), {code: 'requestNetworkError'});
+  }
+  changedState.ids = [...body.ids];
+  changedState.version += 1;
+  return {ok: true, ids: [...changedState.ids], version: changedState.version};
+ };
+ const changedIo = listIo(changedStorage, 'retry-changed', changedList, changedRequest);
+ result = await syncSavedScholarships({...changedIo, reconcile: {choice: 'keep', erasedAt: ERASE_1, ids: ['beta']}});
+ assert.equal(result.status, 'offline');
+ assert.equal(changedPuts, 1);
+ recordSavedLocalChange(changedStorage, 'retry-changed', {added: ['delta']});
+ changedList.push('delta');
+ result = await syncSavedScholarships(changedIo);
+ assert.equal(result.status, 'needsConfirmation');
+ assert.deepEqual(result.ids, ['beta', 'delta']);
+ assert.equal(changedPuts, 1, 'stale marker snapshot is not pushed automatically');
+ assert.deepEqual(changedList, ['beta', 'delta']);
+ result = await syncSavedScholarships({...changedIo, reconcile: {choice: 'keep', erasedAt: ERASE_1, ids: ['beta', 'delta']}});
+ assert.equal(result.status, 'synced');
+ assert.equal(changedPuts, 2);
+ assert.deepEqual(changedState.ids, ['beta', 'delta']);
+ assert.equal(loadSavedSyncMeta(changedStorage, 'retry-changed').erasedAt, ERASE_1);
+ assert.equal(loadSavedSyncMeta(changedStorage, 'retry-changed').reconcile, null);
 });
 
 test('failed GET and failed discard write leave local state untouched and ask again', async () => {
@@ -433,8 +468,9 @@ test('failed GET and failed discard write leave local state untouched and ask ag
   writeLocal: () => false,
   request: server.request
  };
- result = await syncSavedScholarships({...io, reconcile: {choice: 'discard', erasedAt: ERASE_1}});
- assert.equal(result.status, 'partial');
+ result = await syncSavedScholarships({...io, reconcile: {choice: 'discard', erasedAt: ERASE_1, ids: ['beta']}});
+ assert.equal(result.status, 'needsConfirmation');
+ assert.deepEqual(result.ids, ['beta']);
  assert.deepEqual(list, ['beta']);
  assert.equal(loadSavedSyncMeta(storage, 'fail').erasedAt, null);
 
@@ -460,7 +496,7 @@ test('a newer erasure during a confirmed keep PUT requires new confirmation and 
   throw Object.assign(Error('conflict'), {code: 'conflictError'});
  };
  const io = listIo(storage, 'conflict', list, request);
- let result = await syncSavedScholarships({...io, reconcile: {choice: 'keep', erasedAt: ERASE_1}});
+ let result = await syncSavedScholarships({...io, reconcile: {choice: 'keep', erasedAt: ERASE_1, ids: ['beta']}});
  assert.equal(result.status, 'needsConfirmation');
  assert.equal(result.erasedAt, ERASE_2);
  assert.equal(puts, 1, 'only the stale PUT was attempted');
@@ -468,7 +504,7 @@ test('a newer erasure during a confirmed keep PUT requires new confirmation and 
  assert.equal(loadSavedSyncMeta(storage, 'conflict').erasedAt, null);
 
  // Confirming the old watermark is not consent for the newer erasure.
- result = await syncSavedScholarships({...io, reconcile: {choice: 'keep', erasedAt: ERASE_1}});
+ result = await syncSavedScholarships({...io, reconcile: {choice: 'keep', erasedAt: ERASE_1, ids: ['beta']}});
  assert.equal(result.status, 'needsConfirmation');
  assert.equal(result.erasedAt, ERASE_2);
  assert.equal(puts, 1);
@@ -510,7 +546,7 @@ test('account switching and per-account metadata isolate explicit decisions', as
  recordSavedLocalChange(storage, 'account-a', {added: ['alpha']});
  recordSavedLocalChange(storage, 'account-b', {added: ['beta']});
  const server = savedServer({ids: [], version: 0, erasedAt: ERASE_1});
- let result = await syncSavedScholarships({...listIo(storage, 'account-a', listA, server.request), reconcile: {choice: 'keep', erasedAt: ERASE_1}});
+ let result = await syncSavedScholarships({...listIo(storage, 'account-a', listA, server.request), reconcile: {choice: 'keep', erasedAt: ERASE_1, ids: ['alpha']}});
  assert.equal(result.status, 'synced');
  assert.deepEqual(server.state.ids, ['alpha']);
  assert.equal(loadSavedSyncMeta(storage, 'account-a').reconcile, null);
@@ -534,7 +570,7 @@ test('account switching and per-account metadata isolate explicit decisions', as
  const task = syncSavedScholarships({
   storage: switchStorage, accountId: 'switch', isCurrent: () => active,
   readLocal: () => [...switchList], writeLocal: () => { writes++; },
-  reconcile: {choice: 'keep', erasedAt: ERASE_1},
+  reconcile: {choice: 'keep', erasedAt: ERASE_1, ids: ['gamma']},
   request: async (_, {method, body} = {}) => {
    if (method === 'GET') return {ids: [], version: 0, erasedAt: ERASE_1};
    assert.deepEqual(body.ids, ['gamma']);
@@ -558,7 +594,7 @@ test('legacy metadata is handled without trusting addedAt or unknown markers', a
  legacy.setItem(SYNC_KEY('legacy'), JSON.stringify({
   base: ['alpha'], version: 1, updatedAt: '2026-12-18T00:00:00.000Z', dirty: false,
   requestId: null, erasedAt: null, addedAt: {alpha: '2099-01-01T00:00:00.000Z'},
-  reconcile: {action: 'discard', erasedAt: ERASE_1}
+  reconcile: {action: 'discard', erasedAt: ERASE_1, ids: ['alpha']}
  }));
  const list = ['alpha'];
  const server = savedServer({ids: [], version: 0, erasedAt: ERASE_1});
@@ -569,6 +605,8 @@ test('legacy metadata is handled without trusting addedAt or unknown markers', a
  const meta = loadSavedSyncMeta(legacy, 'legacy');
  assert.equal(meta.reconcile, null, 'unknown marker actions are ignored');
  assert.equal(Object.hasOwn(meta, 'addedAt'), false);
+ legacy.setItem(SYNC_KEY('legacy-missing-ids'), JSON.stringify({reconcile: {action: 'keep', erasedAt: ERASE_1}}));
+ assert.equal(loadSavedSyncMeta(legacy, 'legacy-missing-ids').reconcile, null, 'keep marker without a confirmed id snapshot is ignored');
 
  // Legacy metadata that already acknowledged the current erasure keeps working.
  const acknowledged = memoryStorage();
@@ -614,7 +652,7 @@ test('a local save during an explicit keep PUT survives and commits on the next 
   }
   return server.request(path, init);
  };
- const first = syncSavedScholarships(listIo(storage, uid, list, request, {reconcile: {choice: 'keep', erasedAt: ERASE_1}}));
+ const first = syncSavedScholarships(listIo(storage, uid, list, request, {reconcile: {choice: 'keep', erasedAt: ERASE_1, ids: ['alpha']}}));
  await startedPromise;
  release();
  const result = await first;
@@ -635,6 +673,76 @@ test('a local save during an explicit keep PUT survives and commits on the next 
  meta = loadSavedSyncMeta(storage, uid);
  assert.equal(meta.dirty, false);
  assert.equal(meta.erasedAt, ERASE_1);
+});
+
+test('a local save during a discard GET is preserved and requires fresh confirmation', async () => {
+ const uid = 'discard-during-get';
+ const storage = memoryStorage();
+ const list = ['alpha'];
+ markSavedDirty(storage, uid);
+ const server = savedServer({ids: [], version: 0, erasedAt: ERASE_1});
+ let release, started;
+ const hold = new Promise(resolve => { release = resolve; });
+ const entered = new Promise(resolve => { started = resolve; });
+ let held = false;
+ const request = async (path, init) => {
+  if (init.method === 'GET' && !held) {
+   held = true;
+   started();
+   await hold;
+   list.push('gamma');
+   recordSavedLocalChange(storage, uid, {added: ['gamma']});
+  }
+  return server.request(path, init);
+ };
+ const task = syncSavedScholarships(listIo(storage, uid, list, request, {reconcile: {choice: 'discard', erasedAt: ERASE_1, ids: ['alpha']}}));
+ await entered;
+ release();
+ let result = await task;
+ assert.equal(result.status, 'needsConfirmation');
+ assert.equal(result.erasedAt, ERASE_1);
+ assert.deepEqual(result.ids, ['alpha', 'gamma']);
+ assert.deepEqual(list, ['alpha', 'gamma'], 'the record saved during discard is not deleted');
+ assert.equal(server.puts.length, 0);
+ assert.equal(loadSavedSyncMeta(storage, uid).erasedAt, null);
+ // Only a fresh choice for the updated snapshot clears the list.
+ result = await syncSavedScholarships({...listIo(storage, uid, list, server.request), reconcile: {choice: 'discard', erasedAt: ERASE_1, ids: ['alpha', 'gamma']}});
+ assert.equal(result.status, 'synced');
+ assert.deepEqual(list, []);
+ assert.equal(server.puts.length, 0);
+ assert.equal(loadSavedSyncMeta(storage, uid).erasedAt, ERASE_1);
+});
+
+test('a local change after the prompt requires fresh confirmation before keep or discard', async () => {
+ for (const choice of ['discard', 'keep']) {
+  const uid = 'post-prompt-' + choice;
+  const storage = memoryStorage();
+  const list = ['alpha'];
+  markSavedDirty(storage, uid);
+  const server = savedServer({ids: [], version: 0, erasedAt: ERASE_1});
+  // The student was shown ['alpha']; another save happens before they click.
+  list.push('beta');
+  recordSavedLocalChange(storage, uid, {added: ['beta']});
+  const io = listIo(storage, uid, list, server.request);
+  let result = await syncSavedScholarships({...io, reconcile: {choice, erasedAt: ERASE_1, ids: ['alpha']}});
+  assert.equal(result.status, 'needsConfirmation', choice + ' with stale snapshot is rejected');
+  assert.deepEqual(result.ids, ['alpha', 'beta']);
+  assert.deepEqual(list, ['alpha', 'beta']);
+  assert.equal(server.puts.length, 0);
+  result = await syncSavedScholarships({...io, reconcile: {choice, erasedAt: ERASE_1, ids: ['alpha', 'beta']}});
+  assert.equal(result.status, 'synced', choice + ' with current snapshot succeeds');
+  if (choice === 'discard') {
+   assert.deepEqual(list, []);
+   assert.deepEqual(server.state.ids, []);
+   assert.equal(server.puts.length, 0);
+  } else {
+   assert.deepEqual(list, ['alpha', 'beta']);
+   assert.deepEqual(server.state.ids, ['alpha', 'beta']);
+   assert.equal(server.puts.length, 1);
+   assert.deepEqual(server.puts[0].ids, ['alpha', 'beta']);
+   assert.equal(server.puts[0].erasedAt, ERASE_1);
+  }
+ }
 });
 
 test('a local list already contained in remote visible ids settles without asking', async () => {

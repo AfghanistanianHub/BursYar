@@ -132,15 +132,16 @@ test('M27-02 erasure reconciliation copy, explicit choice UI, and timestamp inde
  assert.match(dashboard, /data-saved-reconcile-keep/);
  assert.match(dashboard, /data-saved-reconcile-discard/);
  assert.match(dashboard, /syncButton\.hidden = !account \|\| !!reconcile/);
- assert.match(dashboard, /reconcile: \{choice, erasedAt: reconcile\.erasedAt\}/);
+ assert.match(dashboard, /reconcile: \{choice, erasedAt: reconcile\.erasedAt, ids: \[\.\.\.reconcile\.ids\]\}/);
  assert.match(dashboard, /result\.status === 'needsConfirmation'/);
  const savedSync = read('src/saved-sync.js');
  assert.doesNotMatch(savedSync, /addedAt/);
  assert.doesNotMatch(savedSync, /Date\.now\(\)|new Date\(/, 'wall-clock time is not used as erasure proof');
  assert.match(savedSync, /status:'needsConfirmation'/);
- assert.match(savedSync, /confirmation&&confirmation\.erasedAt===remote\.erasedAt/);
- assert.match(savedSync, /meta\.reconcile\?\.action==='keep'&&meta\.reconcile\.erasedAt===remote\.erasedAt/);
- assert.match(savedSync, /if\(requested\?\.choice==='discard'\)return settle\(remote,visible\)/);
+ assert.match(savedSync, /confirmation\.erasedAt===remote\.erasedAt/);
+ assert.match(savedSync, /Array\.isArray\(confirmation\.ids\)&&sameList\(cleanSavedIds\(confirmation\.ids,allowedIds\),ids\)/);
+ assert.match(savedSync, /meta\.reconcile\?\.action==='keep'&&meta\.reconcile\.erasedAt===remote\.erasedAt&&sameList\(meta\.reconcile\.ids,ids\)/);
+ assert.match(savedSync, /if\(requested\?\.choice==='discard'\)\{/);
  assert.match(dashboard, /\.\.\.\(reconcileBox \? \[reconcileBox\] : \[\]\)/);
 });
 

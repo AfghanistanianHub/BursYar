@@ -1,6 +1,6 @@
 {
   "mode": "REAL_VITE_REAL_ENGINE_REAL_PDFJS_MOCKED_AUTH_SYNTHETIC_FIXTURES",
-  "generatedAt": "2026-12-22T23:06:37.682Z",
+  "generatedAt": "2026-12-22T23:18:37.777Z",
   "base": "mission24/functional-remediation",
   "checks": [
     {
@@ -36,7 +36,7 @@
     {
       "id": "M27-02-erase-accepted",
       "pass": true,
-      "detail": "status=200 erasedAt=2026-12-22T23:06:22.219Z"
+      "detail": "status=200 erasedAt=2026-12-22T23:18:21.638Z"
     },
     {
       "id": "M27-02-prompt-before-any-write",

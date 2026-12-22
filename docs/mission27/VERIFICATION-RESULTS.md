@@ -10,7 +10,8 @@
 | Documentation commit (initial verification results and handoff) | `a811866938574e5a21217392071c41dca1d07242` |
 | Hardening commit (account-switch isolation, rate-limited check cooldown, localized page verbs, registered-loopback allowlist) | `53ab8cca019c14a7273eb4c0d3dfd5e6ce8dbb5b` |
 | Documentation follow-up commit (previous verified HEAD; all seven CI jobs passed) | `19b82fed95a28d3d782e18dc6b5892670b9b92f8` |
-| M27-02 server-authoritative reconciliation + Mission 26 reconciliation commit | Committed after `19b82fe`; adds the clock-independent erasure confirmation flow, D09 continue-URL fallback, access/profile-refresh race fix, expanded tests, browser evidence, and report updates. Exact branch HEAD and CI run IDs are reported on draft PR #192 and in the final handoff message. |
+| M27-02 server-authoritative reconciliation + Mission 26 reconciliation commit | `5207c9ca011e21e36309bc6f5c1c3ad6a2a2d82c` (clock-independent erasure confirmation flow, D09 continue-URL fallback, access/profile-refresh race fix, expanded tests, browser evidence, and report updates) |
+| Snapshot-binding hardening + final docs commit | Follows `5207c9c`; binds keep/discard to the exact local-id snapshot, re-prompts on list changes/races, keeps the prompt after failed discard writes, and adds the corresponding tests/report updates. Exact final HEAD and CI run IDs are reported on draft PR #192 and in the final handoff message. |
 
 Branch: `work/mission27-hosted-functional-fixes`. Draft PR #192 target: `mission24/functional-remediation`.
 
@@ -23,12 +24,12 @@ Branch: `work/mission27-hosted-functional-fixes`. Draft PR #192 target: `mission
 
 ## Current-head verification (M27-02 redesign + Mission 26 reconciliation)
 
-All commands below were rerun on the final source state of this update (before the documentation-only commit):
+`npm test`, `npm run build` and `npm run test:mission27-browser` were rerun after the final snapshot-binding source fix. The other current-head suites in this table were rerun earlier in this update before that focused erasure-prompt fix; they do not exercise erasure confirmation and are revalidated by the branch CI matrix.
 
 | Command | Result | Evidence summary |
 | --- | --- | --- |
-| `npm test` | PASS | **1253 tests: 1248 passed, 0 failed, 5 skipped**; research freshness gate: **13 shipped rows, 0 overdue** as of 2026-12-22. Includes 17 `tests/saved-sync-races.test.js` M27-02/race cases, HTTP saved-sync route test, expanded `tests/auth-email.test.js`, and updated `tests/mission27-regressions.test.js`. |
-| `npm run build` | PASS | Vite production build completed in 5.34s; all assets emitted. |
+| `npm test` | PASS | **1255 tests: 1250 passed, 0 failed, 5 skipped**; research freshness gate: **13 shipped rows, 0 overdue** as of 2026-12-22. Includes 19 `tests/saved-sync-races.test.js` M27-02/race cases (including changed-list snapshot races), HTTP saved-sync route test, expanded `tests/auth-email.test.js`, and updated `tests/mission27-regressions.test.js`. |
+| `npm run build` | PASS | Vite production build completed in 4.97s; all assets emitted. |
 | `npm run test:mission27-browser` | PASS | **61 checks, 0 failures, 16 screenshots**; mode `REAL_VITE_REAL_ENGINE_REAL_PDFJS_MOCKED_AUTH_SYNTHETIC_FIXTURES`; report `docs/mission27/evidence/mission27-browser-report.json`. |
 | `npm run test:auth-browser` | PASS | `LOCAL_AUTH_EMULATOR_BROWSER`: **102 checks, 39 screenshots, 24 axe scans**, EN/FA/PS phone/desktop, passed. Rerun after fixing the profile-refresh access race; emulator continue URLs use registered `http://127.0.0.1:5173/#dashboard/account`. |
 | `node verification/dashboard-browser.mjs` | PASS | `Dashboard browser checks passed` (dashboard data, saved list account scope, cross-device plan sync/tombstone, privacy flows). |
@@ -104,7 +105,7 @@ These suites were run and passed on earlier Mission 27 commits (`3df660a` / `53a
 
 These existing tests encoded old or defective behavior and were updated to the Mission 27 contract:
 
-- `tests/saved-sync-races.test.js`: rewritten around server-authoritative erasure acknowledgement and explicit keep/discard confirmation; 17 cases cover clocks ahead/behind, stale/fresh devices, offline saves, multiple devices, concurrent erase/PUT/GET, failed requests and retries, account switching during GET/PUT, legacy metadata, local edits during confirmed keep PUT, and prevention of deleted-data resurrection.
+- `tests/saved-sync-races.test.js`: rewritten around server-authoritative erasure acknowledgement and explicit keep/discard confirmation; 19 cases cover clocks ahead/behind, stale/fresh devices, offline saves, multiple devices, concurrent erase/PUT/GET, changed local lists between prompt/click or during discard GET, failed requests and retries, account switching during GET/PUT, legacy metadata, local edits during confirmed keep PUT, and prevention of deleted-data resurrection.
 - `tests/auth-email.test.js`: expects `actionCodeSettings` to require registered `hosts` (including loopback hosts), rejects credentialed/foreign/insecure origins; loopback HTTP allowed only when registered; new `sendWithContinueFallback` matrix covers both Firebase unauthorized continue/domain codes, single retry without settings, accepted/no-settings single calls, non-fallback error propagation, and source pins on create/resend/reset send paths.
 - `tests/document-extraction.test.js`: expects `pdfPasswordProtected` for a `PasswordException` and covers progress stages.
 - `tests/mission24-document-pipeline.test.js`: expects new open/render/ocr progress events and working page counts.
@@ -116,12 +117,14 @@ These existing tests encoded old or defective behavior and were updated to the M
 ## Observed and fixed during verification
 
 - **M27-06 profile-refresh race:** `npm run test:auth-browser` failed during the Persian unverified-account scenario because a late `subscribeProfile()` callback called `renderHome()` for `view === 'home'` without an access check, overwriting the unverified access panel with private home content. `subscribeProfile` now checks `alive()` and `visibleAccess() !== 'enrolled'` and re-runs `renderCurrentView()` when not enrolled; unit source pins were added in `tests/mission27-regressions.test.js`. `npm run test:auth-browser` was rerun and passed (102 checks, 39 screenshots, 24 axe scans).
-- **M27-02 explicit-confirmation browser flow:** the gate was updated from the old automatic post-erasure save behavior to the new explicit keep/discard flow, including the stale-device zero-write prompt check, fresh-device acknowledged-generation save check, and Persian RTL discard check. The final rerun passed all 61 checks and wrote 16 screenshots.
+- **M27-02 explicit-confirmation browser flow:** the gate was updated from the old automatic post-erasure save behavior to the new explicit keep/discard flow, including the stale-device zero-write prompt check, fresh-device acknowledged-generation save check, and Persian RTL discard check. The final rerun after the snapshot-binding fix passed all 61 checks and wrote 16 screenshots.
+- **M27-02 concurrent discard snapshot race:** final review found that a save arriving after the prompt or during a discard GET could be cleared by the previously unbound discard choice. Keep/discard now require the exact local-id snapshot the student saw; changed lists, failed discard writes, stale keep markers and newer watermarks all re-prompt without writing. Added unit cases for discard-during-GET, a local change between prompt and click (both choices), stale marker snapshots, and failed discard write; all 19 saved-sync race cases pass.
 - **Earlier fixes retained:** `verification/dashboard-browser.mjs` capability re-check plan-sync detach fixed via `visibleAccess()`; hardening narrowed deferral to the same account. Auth-browser and Mission 24 journey reruns after the current changes passed.
 
 ## CI status and not-run items
 
 - **Verified starting HEAD `19b82fed95a28d3d782e18dc6b5892670b9b92f8`:** push run `51184230582` and pull_request run `51184242709` both completed **success** across all seven jobs.
-- **M27-02 redesign/Mission 26 reconciliation update:** push/PR runs are triggered on the new commit after this document is committed and pushed; exact run IDs/status are added here if available and are visible on PR #192. `.github/workflows/web-checks.yml` includes `npm run test:mission27-browser` after the Mission 25 PDF step and before `document-preview-browser.mjs`, inside the chromium browser job, and triggers on push and pull_request.
+- **M27-02 redesign + Mission 26 reconciliation commit `5207c9ca011e21e36309bc6f5c1c3ad6a2a2d82c`:** push run `51194181974` and pull_request run `51194193021` both completed **success** across all seven jobs.
+- **Snapshot-binding hardening + final docs commit:** CI is triggered on this follow-up head after push; its exact run IDs/status are reported on PR #192 and in the final handoff message. `.github/workflows/web-checks.yml` includes `npm run test:mission27-browser` after the Mission 25 PDF step and before `document-preview-browser.mjs`, inside the chromium browser job, and triggers on push and pull_request.
 - **Not run locally in this environment:** optional Python-extractor workflows (`trafilatura-source-integration.mjs`, `tests/research-pdf-snapshot.test.js` with Docling, `tests/presidio.test.js`/`provider-gateway.test.js` with Presidio venv), macOS helper compilation/self-test, live hosted smoke (`test:live`, `verify:live-verification`), `release:check`/rehearsal against stamped build, `performance-regression.mjs`, `motion-bundle-budget.mjs`, `motion-story-smoke.mjs`, `full-page-cls.mjs`; the broader browser suites listed above under prior commits were not all repeated locally after this update and rely on GitHub CI. These need optional external toolchains, live services, or clean-tree release pre-flight after push. No result is claimed for them.
 - No public release, merge, redeploy, or review-backend mutation was performed.

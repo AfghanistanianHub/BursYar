@@ -86,7 +86,8 @@ function cleanReconcile(value) {
  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
  if (value.action !== 'keep') return null;
  if (typeof value.erasedAt !== 'string' || !Number.isFinite(Date.parse(value.erasedAt))) return null;
- return {action: 'keep', erasedAt: value.erasedAt};
+ if (!Array.isArray(value.ids)) return null;
+ return {action: 'keep', erasedAt: value.erasedAt, ids: cleanSavedIds(value.ids)};
 }
 
 export function loadSavedSyncMeta(storage, accountId) {
@@ -192,18 +193,29 @@ async function syncOnce({storage,accountId,request,allowedIds=null,readLocal,wri
    // delete local records that are not already visible on the server.
    const unacknowledgedErase=!!remote.erasedAt&&meta.erasedAt!==remote.erasedAt;
    if(unacknowledgedErase){
-    // Explicit choices are valid only for the exact server watermark the
-    // student saw; if a newer erasure arrived, ask again.
-    const requested=confirmation&&confirmation.erasedAt===remote.erasedAt?confirmation:null;
-    if(requested?.choice==='discard')return settle(remote,visible);
+    const prompt=()=>({status:'needsConfirmation',reason:'erasure',ids:local(),erasedAt:remote.erasedAt,remoteIds:visible,pushed:false,pulled:false});
+    // Explicit choices are valid only for the exact server watermark and the
+    // exact local list the student was shown. A local save made between the
+    // prompt and the click, or while the request is in flight, re-prompts with
+    // the new list instead of being silently discarded or pushed unreviewed.
+    const requested=confirmation&&confirmation.erasedAt===remote.erasedAt
+     &&(confirmation.choice==='keep'||confirmation.choice==='discard')
+     &&Array.isArray(confirmation.ids)&&sameList(cleanSavedIds(confirmation.ids,allowedIds),ids)
+     ?confirmation:null;
+    if(requested?.choice==='discard'){
+     const settled=settle(remote,visible);
+     // If local storage rejected the write, keep the prompt and the pending
+     // local records instead of showing a generic partial state.
+     if(settled.status==='partial'&&!sameList(local(),visible))return prompt();
+     return settled;
+    }
     const ambiguous=ids.filter(id=>!visible.includes(id));
     if(ambiguous.length){
-     const confirmedKeep=requested?.choice==='keep'||(meta.reconcile?.action==='keep'&&meta.reconcile.erasedAt===remote.erasedAt);
-     if(!confirmedKeep){
-      return {status:'needsConfirmation',reason:'erasure',ids,erasedAt:remote.erasedAt,remoteIds:visible,pushed:false,pulled:false};
-     }
-     if(meta.reconcile?.action!=='keep'||meta.reconcile.erasedAt!==remote.erasedAt){
-      meta={...meta,reconcile:{action:'keep',erasedAt:remote.erasedAt}};
+     const keepMarker=meta.reconcile?.action==='keep'&&meta.reconcile.erasedAt===remote.erasedAt&&sameList(meta.reconcile.ids,ids);
+     const confirmedKeep=requested?.choice==='keep'||keepMarker;
+     if(!confirmedKeep)return prompt();
+     if(!keepMarker){
+      meta={...meta,reconcile:{action:'keep',erasedAt:remote.erasedAt,ids:[...ids]}};
       if(!saveSyncMeta(storage,accountId,meta))return {status:'partial',ids,pushed:false,pulled:true};
      }
     } else {

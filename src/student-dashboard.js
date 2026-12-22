@@ -1080,7 +1080,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     discard.disabled = true;
     savedNotice = t.planSyncing;
     status.textContent = savedNotice;
-    void runSavedSync({announce: true, reconcile: {choice, erasedAt: reconcile.erasedAt}}).finally(() => {
+    void runSavedSync({announce: true, reconcile: {choice, erasedAt: reconcile.erasedAt, ids: [...reconcile.ids]}}).finally(() => {
      keep.disabled = false;
      discard.disabled = false;
     });
