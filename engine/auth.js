@@ -1,3 +1,4 @@
+import {productionPilotEnrollment} from './pilot-enrollment.js';
 import {createFirebaseAccountCheck} from './firebase-account-check.js';
 import {initializeApp, applicationDefault, getApp} from 'firebase-admin/app';
 import {getAuth} from 'firebase-admin/auth';
@@ -37,7 +38,7 @@ export class AuthError extends Error {
 const DISALLOWED_PROVIDERS = new Set(['anonymous', 'phone']);
 
 /** Verify identity only. Used by the capability probe, never to authorise data. */
-export async function identify(header, verify, projectId) {
+export async function identify(header, verify, projectId, pilotEnrollment=productionPilotEnrollment) {
   if (typeof header !== 'string' || header.length > 8192 || !/^Bearer [^\s]+$/.test(header)) throw new AuthError(401, 'unauthorized');
   let user;
   try { user = await verify(header.slice(7)); } catch { throw new AuthError(401, 'unauthorized'); }
@@ -48,11 +49,11 @@ export async function identify(header, verify, projectId) {
   // a password account created for someone else's address cannot reach their
   // private storage, AI or plans.
   const emailUnverified = user.firebase?.sign_in_provider === 'password' && user.email_verified !== true;
-  return { uid: user.uid, enrolled: user.bursyarDemo === true && !emailUnverified, emailUnverified };
+  return { uid: user.uid, enrolled: !emailUnverified && pilotEnrollment(user) === true, emailUnverified };
 }
 
-export async function authenticate(header, verify, projectId) {
-  const identity = await identify(header, verify, projectId);
+export async function authenticate(header, verify, projectId, pilotEnrollment=productionPilotEnrollment) {
+  const identity = await identify(header, verify, projectId, pilotEnrollment);
   // Verification is checked first so the client can ask for it instead of an
   // enrolment that would not help yet.
   if (identity.emailUnverified) throw new AuthError(403, 'email_not_verified');
