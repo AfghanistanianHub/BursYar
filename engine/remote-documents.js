@@ -1,7 +1,30 @@
 import {createHash} from 'node:crypto';
 import {DocumentStore,DocumentError} from './documents.js';
 import {createPrivateSupabaseRpc} from './private-supabase-rpc.js';
-const MAX_STATE=1024*1024;
+// The SQL CHECK measures jsonb::text (which adds spaces after ':' and ',');
+// the adapter measures compact JSON. Keep a safety margin on writes so a state
+// the adapter accepts can never be rejected by the table constraint, while
+// reads still accept legacy rows up to the full hard ceiling.
+export const MAX_STATE_BYTES=1024*1024;
+export const MAX_WRITE_STATE_BYTES=MAX_STATE_BYTES-16*1024;
+const MAX_STATE=MAX_STATE_BYTES;
+// Postgres jsonb::text inserts one space after every structural ':' and ','
+// (never inside strings). Measure that exact serialization so a write accepted
+// by the adapter can never be rejected later by the table CHECK constraint.
+export function jsonbTextBytes(value){
+ const compact=JSON.stringify(value);
+ let extra=0,inString=false,escaped=false;
+ for(let index=0;index<compact.length;index++){
+  const ch=compact[index];
+  if(inString){
+   if(escaped)escaped=false;
+   else if(ch==='\\')escaped=true;
+   else if(ch==='"')inString=false;
+  }else if(ch==='"')inString=true;
+  else if(ch===':'||ch===',')extra++;
+ }
+ return Buffer.byteLength(compact)+extra;
+}
 const unavailable=()=>new DocumentError(503);
 const RPC_NAMES=Object.freeze({
  production:Object.freeze({read:'bursyar_document_read',compare:'bursyar_document_compare'}),
@@ -42,7 +65,7 @@ export class RemoteDocumentStore {
     if(write)state=working.snapshot(uid);
    }finally{working.close();}
    if(!write)return result;
-   if(Buffer.byteLength(JSON.stringify(state))>MAX_STATE)throw new DocumentError(413);
+   if(Buffer.byteLength(JSON.stringify(state))>MAX_WRITE_STATE_BYTES||jsonbTextBytes(state)>MAX_STATE_BYTES)throw new DocumentError(413);
    const committed=await this.rpc(this.compareRpcName,{p_owner:owner,p_revision:row.revision,p_state:state});
    if(committed===true)return result;
    if(committed!==false)throw unavailable();

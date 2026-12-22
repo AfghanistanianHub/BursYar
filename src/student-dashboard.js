@@ -978,12 +978,19 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   const actions = document.createElement('div');
   actions.className = 'dashboard-saved-actions';
   actions.append(browse,syncButton,clear);
+  // Re-renders happen after async sync work (and on clear) while the student
+  // may still have focus on a control in this panel. Restore it instead of
+  // dropping keyboard focus to the document body.
+  const focused = panel.contains(document.activeElement) ? document.activeElement : null;
+  const focusKey = focused?.matches('.dashboard-saved-empty a') ? '.dashboard-saved-empty a'
+   : focused?.matches('[data-saved-clear]') ? '[data-saved-clear]' : null;
   if (!rows.length) {
    const empty = document.createElement('section');
    empty.className = 'dashboard-saved-empty';
    empty.append(list,note,actions);
    panel.replaceChildren(empty,status);
   } else panel.replaceChildren(list,note,actions,status);
+  if (focusKey) panel.querySelector(focusKey)?.focus({preventScroll:true});
   if (account && !autoSavedSync.has(account)) {
    autoSavedSync.add(account);
    void runSavedSync();

@@ -303,15 +303,22 @@ try{
   assert.ok(optionValues.includes(documentId),'saved document appears in library');
   await chooser.selectOption(documentId);
   await page.locator('#documents [data-action="open-document"]').click();
+  // The previous reader stays on screen until the selected document GET ends.
+  // Wait for the shared busy lock to release before typing in the reader, or
+  // the new reader can replace an input that was just filled (CI flake M25-03).
+  await expect(page.locator('#documents')).not.toHaveAttribute('aria-busy','true',{timeout:15000});
   await expect(page.locator('#documents .document-source')).toBeVisible({timeout:15000});
   assert.match(await page.locator('#documents .document-page-provenance').textContent(),/PDF: 6 pages/);
   const publicCheck=page.locator('.document-public-check');
   await publicCheck.locator('input[type="url"]').fill('https://example.edu/award');
+  await expect(publicCheck.locator('input[type="url"]')).toHaveValue('https://example.edu/award');
   await publicCheck.locator('button[type="submit"]').click();
-  await expect(publicCheck.locator('[role="status"]')).not.toHaveText('',{timeout:15000});
+  // Assert the expected evidence outcome, not merely any non-empty status.
+  await expect(publicCheck.locator('[role="status"]')).toContainText(/appears on this public page/i,{timeout:15000});
   const evidence=await publicCheck.locator('[role="status"]').textContent();
   assert.match(evidence??'',/example\.edu\/award/);
   assert.match(evidence??'',/appears on this public page/i);
+  assert.match(evidence??'',/does not authenticate your individual document/i);
   const sourceLinks=await page.locator('details.resources a[href^="https://"][target="_blank"]').count();
   await shot(page,'m24-journey-11-sources-evidence',true);
   return `document reader shows 6-page evidence provenance; public reference cross-check="${evidence.trim().slice(0,120)}"; ${sourceLinks} official source link(s)`;

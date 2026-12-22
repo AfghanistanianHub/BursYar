@@ -133,6 +133,9 @@ jobs:
       # Mission 24: full synthetic student journey (Auth emulator, real local
       # engine, persistent SQLite, backend restart, fresh-context sign-in).
       - run: npm run test:mission24-journey
+      # Mission 25: browser-process close/reopen persistence across an API
+      # restart on the same SQLite file with a persistent Chromium profile.
+      - run: npm run test:mission25-persistence
       # The workspace inspection signs in through the Auth emulator with the real
       # SDK, renders every authenticated screen and scans it with axe.
       - run: npm run test:workspace
@@ -178,6 +181,9 @@ jobs:
       - run: npm run test:mission24-browser
       - run: npm run test:mission24-widths
       - run: node verification/document-ocr-integration.mjs
+      # Mission 25: real PDF.js + Tesseract mixed/encrypted/low-quality scans
+      # and a full 50-page save, retrieval and reopen.
+      - run: npm run test:mission25-pdf
       - run: node verification/document-preview-browser.mjs
       - run: npm run build
       # Every public route at six widths in EN/FA/PS, including axe WCAG 2.2 AA,

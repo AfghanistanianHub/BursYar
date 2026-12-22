@@ -88,14 +88,14 @@ await scene('07-documents', async page => {
   await page.locator('#documents textarea').fill('SYNTHETIC DEMONSTRATION ONLY - NOT A REAL CERTIFICATE\nDegree: bachelor\nGPA: 3.4/4');
   await page.locator('#documents form input[type=checkbox]').first().check();
   await page.waitForTimeout(800);
-  await page.locator('#documents > form button').click();
+  await page.locator('#documents > form button[type="submit"]').click();
   await page.locator('.document-claim').first().waitFor({timeout: 15000});
   await page.waitForTimeout(3000);
   const choices = page.locator('.document-claim select');
   await choices.nth(0).selectOption('reject');
   if (await choices.count() > 1) await choices.nth(1).selectOption('accept');
   await page.waitForTimeout(1500);
-  await page.locator('#documents > div > form button').click();
+  await page.locator('#documents > div > form button[type="submit"]').click();
   await page.waitForTimeout(2500);
 });
 await scene('08-source', async page => {
