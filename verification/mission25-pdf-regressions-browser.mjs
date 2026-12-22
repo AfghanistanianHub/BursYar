@@ -267,13 +267,16 @@ try {
   await page.reload();
   await expect(page.locator('html[data-view="tools"]')).toBeAttached({timeout: 15000});
   await expect(page.locator('#documents > form')).toBeVisible({timeout: 15000});
-  await page.locator('#documents [data-action="refresh-library"]').click();
-  await expect.poll(async () => page.locator(`#documents > fieldset select option[value="${fiftyStored.id}"]`).count(), {timeout: 30000}).toBeGreaterThan(0);
-  await page.locator('#documents > fieldset select').selectOption(fiftyStored.id);
+  // The library populates itself on mount (#91). Do not click refresh here: a
+  // refresh in flight during selection replaces the options and resets the
+  // chooser to the first document, so Open reopens the 3-page file instead.
+  const chooser = page.locator('#documents > fieldset select');
+  await expect.poll(async () => chooser.locator(`option[value="${fiftyStored.id}"]`).count(), {timeout: 30000}).toBeGreaterThan(0);
+  await expect(page.locator('#documents')).not.toHaveAttribute('aria-busy', 'true', {timeout: 30000});
+  await chooser.selectOption(fiftyStored.id);
+  await expect(chooser).toHaveValue(fiftyStored.id);
   await page.locator('#documents [data-action="open-document"]').click();
-  // After reload the library may reopen its first document while the requested
-  // open-document GET is still in flight. Wait for the selected 50-page reader
-  // itself, not just any visible reader (CI race found on 18fc5df).
+  // Wait for the selected 50-page reader itself, not just any visible reader.
   await expect(page.locator('#documents .document-page-provenance')).toContainText('PDF: 50 pages · extracted 50 (text layer)', {timeout: 30000});
   await expect(page.locator('#documents .document-source')).toContainText('SYNTHETIC END OF RECORD', {timeout: 15000});
   await expect(page.locator('#documents')).not.toHaveAttribute('aria-busy', 'true', {timeout: 30000});
@@ -284,6 +287,9 @@ try {
   check('privacy-no-exfil', externalPosts.length === 0, externalPosts.join(';') || 'no off-origin writes');
   check('no-console-errors', consoleErrors.length === 0, consoleErrors.join(' | ') || 'no page or console errors');
   await context.close();
+} catch (error) {
+  check('suite-error', false, String(error?.message ?? error).slice(0, 500));
+  throw error;
 } finally {
   await browser?.close();
   await vite.close();
