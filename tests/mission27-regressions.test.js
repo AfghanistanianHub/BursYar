@@ -63,6 +63,18 @@ test('M27-03 tooMany verification notice shows localized cooldown guidance and w
  assert.ok(cooldown.body.includes(authStatusCopy.en.verificationTooManyBody(unverified.email)));
  assert.ok(cooldown.body.includes(authCopy.en.stillUnverified));
  assert.deepEqual(cooldown.actions, ['checkVerification']);
+ // A rate-limited verification check uses the same cooldown guidance/actions.
+ for (const language of ['en', 'fa', 'ps']) {
+  resetAuthStatus();
+  setAuthCapability({state: 'unverified'});
+  setAuthActionMessage({key: 'tooMany'});
+  const limited = describeAuthOutcome(authState(), language, unverified);
+  assert.equal(limited.tone, 'warning');
+  assert.equal(limited.title, authStatusCopy[language].verificationTooManyTitle);
+  assert.equal(limited.body, authStatusCopy[language].verificationTooManyBody(unverified.email));
+  assert.equal(limited.statusText, authCopy[language].tooMany);
+  assert.deepEqual(limited.actions, ['checkVerification'], `${language} resend withheld after rate-limited check`);
+ }
 });
 
 test('M27-06 dashboard access copy exists in all languages and gates private views before enrolment', () => {
@@ -89,7 +101,7 @@ test('M27-06 dashboard access copy exists in all languages and gates private vie
  assert.match(dashboard, /t\.accessAccountNote/);
  assert.match(dashboard, /link\.hidden = !privateAccess && href !== routes\.home && href !== routes\.account/);
  // The access panel offers only the public scholarship browser, never a private tool.
- const accessPanel = dashboard.slice(dashboard.indexOf('function renderAccessPanel()'), dashboard.indexOf('function renderCurrentView()'));
+ const accessPanel = dashboard.slice(dashboard.indexOf('function renderAccessPanel('), dashboard.indexOf('function renderCurrentView()'));
  assert.match(accessPanel, /href="#research-explorer-mount"/);
  assert.doesNotMatch(accessPanel, /#documents-mount|#profile-mount|#local-assessment|#verification|#saved/);
  // Persian/Dari copy uses دانشگاه for university; پوهنتون stays Pashto-only.
@@ -107,7 +119,13 @@ test('M27-04/M27-07 progress, page wording, preview actions and password copy ar
   assert.ok(copy.extractedSummary.includes('{totalWord}'), `${language} total page word`);
   assert.ok(copy.partialExtraction.includes('{pageWord}'), `${language} partial page word`);
   assert.ok(copy.emptyPagesNote.includes('{pageWord}'), `${language} empty page word`);
-  if (language !== 'fa') assert.ok(copy.emptyPagesNote.includes('{be}'), `${language} empty page verb`);
+  if (language === 'en') {
+   assert.ok(copy.emptyPagesNote.includes('{be}'), 'en empty page verb');
+   assert.ok(copy.partialExtraction.includes('{aux}'), 'en partial page verb');
+  } else {
+   assert.doesNotMatch(copy.emptyPagesNote, /\{(?:be|aux)\}/, `${language} has no English verb token`);
+   assert.doesNotMatch(copy.partialExtraction, /\{aux\}/, `${language} has no English aux token`);
+  }
   assert.ok(copy.pageProvenance.includes('{pageWord}'), `${language} provenance page word`);
   assert.notEqual(copy.pdfPasswordProtected, copy.invalidPdf);
   assert.ok(copy.pdfPasswordProtected.length > 60);
@@ -117,6 +135,13 @@ test('M27-04/M27-07 progress, page wording, preview actions and password copy ar
  assert.match(documentsCopy.en.pdfPasswordProtected, /password-protected.*unlocked.*cannot open encrypted PDFs/);
  assert.match(documentsCopy.fa.pdfPasswordProtected, /گذرواژه/);
  assert.match(documentsCopy.ps.pdfPasswordProtected, /تېرنوسه/);
+ const renderTokens = (template, tokens) => template.replace(/\{(\w+)\}/g, (match, key) => tokens[key] ?? match);
+ const psEmptyPages = renderTokens(documentsCopy.ps.emptyPagesNote, {count: '2', pageWord: 'پاڼې', be: ''});
+ assert.ok(psEmptyPages.includes('پاڼې'), 'Pashto empty-page sentence uses the Pashto page noun');
+ assert.doesNotMatch(psEmptyPages, /\b(?:is|are|was|were)\b/, 'Pashto empty-page sentence never renders English verbs');
+ const faEmptyPages = renderTokens(documentsCopy.fa.emptyPagesNote, {count: '2', pageWord: 'صفحه', be: ''});
+ assert.ok(faEmptyPages.includes('صفحه'));
+ assert.doesNotMatch(faEmptyPages, /\b(?:is|are|was|were)\b/);
  for (const text of flatten(documentsCopy.fa)) assert.doesNotMatch(text, /پوهنتون/, 'documents.fa must not use the Pashto university word');
  const documents = read('src/documents.js');
  assert.doesNotMatch(documents, /selected page\(s\)/, 'plural page placeholder is gone');
@@ -126,6 +151,8 @@ test('M27-04/M27-07 progress, page wording, preview actions and password copy ar
  assert.match(documents, /previewActions\.className='document-preview-actions'/);
  assert.match(documents, /status\.textContent=t\.pdfPasswordProtected|t\[error\.code\]/, 'password error code reaches localized copy');
  assert.match(read('src/style.css'), /#documents \.document-preview-actions\{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-block-start:8px\}/);
+ assert.match(documents, /be:language==='en'\?\(empty===1\?'is':'are'\):''/);
+ assert.match(documents, /aux:language==='en'\?\(selectedPages\.length===1\?'was':'were'\):''/);
  const extraction = read('src/document-extraction.js');
  assert.match(extraction, /stage:'open'/);
  assert.match(extraction, /stage:'render'/);

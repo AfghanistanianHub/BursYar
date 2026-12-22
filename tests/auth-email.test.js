@@ -79,6 +79,8 @@ test('verification and reset emails return only to a registered address', () => 
  // An authorized flag alone never authorizes a host outside the registered list.
  assert.equal(actionCodeSettings({origin: 'https://bursyar-git-x.vercel.app', authorized: true, hosts}), undefined);
  assert.equal(actionCodeSettings({origin: 'https://bursyar.vercel.app', authorized: true}), undefined);
+ assert.equal(actionCodeSettings({origin: 'https://localhost', authorized: true, hosts: ['bursyar.vercel.app']}), undefined);
+ assert.equal(actionCodeSettings({origin: 'http://127.0.0.1:5173', authorized: true, hosts: ['bursyar.vercel.app']}), undefined);
  assert.equal(actionCodeSettings({origin: 'https://user:pass@bursyar.vercel.app', authorized: true, hosts}), undefined);
  assert.equal(actionCodeSettings({origin: 'http://bursyar.vercel.app', authorized: true, hosts}), undefined);
  assert.equal(actionCodeSettings({origin: 'https://evil.example', authorized: true, hosts}), undefined);

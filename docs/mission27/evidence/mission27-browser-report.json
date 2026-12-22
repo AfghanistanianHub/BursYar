@@ -1,6 +1,6 @@
 {
   "mode": "REAL_VITE_REAL_ENGINE_REAL_PDFJS_MOCKED_AUTH_SYNTHETIC_FIXTURES",
-  "generatedAt": "2026-12-22T21:40:13.919Z",
+  "generatedAt": "2026-12-22T22:10:38.691Z",
   "base": "mission24/functional-remediation",
   "checks": [
     {
@@ -36,7 +36,7 @@
     {
       "id": "M27-02-erase-accepted",
       "pass": true,
-      "detail": "status=200 erasedAt=2026-12-22T21:39:58.850Z"
+      "detail": "status=200 erasedAt=2026-12-22T22:10:23.123Z"
     },
     {
       "id": "M27-02-post-erasure-new-survives",
@@ -74,6 +74,11 @@
       "detail": "en"
     },
     {
+      "id": "M27-03-en-check-cooldown",
+      "pass": true,
+      "detail": "status=Too many attempts. Wait a few minutes, then try again."
+    },
+    {
       "id": "M27-03-en-no-errors",
       "pass": true,
       "detail": ""
@@ -89,6 +94,11 @@
       "detail": "fa"
     },
     {
+      "id": "M27-03-fa-check-cooldown",
+      "pass": true,
+      "detail": "status=تلاش‌ها زیاد بود. چند دقیقه صبر کنید و دوباره تلاش کنید."
+    },
+    {
       "id": "M27-03-fa-no-errors",
       "pass": true,
       "detail": ""
@@ -102,6 +112,11 @@
       "id": "M27-03-ps-direction",
       "pass": true,
       "detail": "ps"
+    },
+    {
+      "id": "M27-03-ps-check-cooldown",
+      "pass": true,
+      "detail": "status=هڅې ډېرې شوې. څو دقیقې صبر وکړئ، بیا هڅه وکړئ."
     },
     {
       "id": "M27-03-ps-no-errors",
@@ -137,6 +152,26 @@
       "id": "M27-06-not_enrolled-no-errors",
       "pass": true,
       "detail": ""
+    },
+    {
+      "id": "M27-06-account-switch-checking-hides-private",
+      "pass": true,
+      "detail": "writes=0"
+    },
+    {
+      "id": "M27-06-account-switch-settled-closed",
+      "pass": true,
+      "detail": " "
+    },
+    {
+      "id": "M27-06-account-switch-account-route-checking",
+      "pass": true,
+      "detail": "writes=0"
+    },
+    {
+      "id": "M27-06-account-switch-account-route-settled",
+      "pass": true,
+      "detail": " "
     },
     {
       "id": "M27-04-render-progress",

@@ -260,7 +260,7 @@ export function describeAuthOutcome(current, language, account) {
   }
 }
  const parts = noticeParts();
- const cooldown = notice?.kind === 'verificationSendFailed' && notice?.reason === 'tooMany';
+ const cooldown = (notice?.kind === 'verificationSendFailed' && notice?.reason === 'tooMany') || current?.actionMessage?.key === 'tooMany';
 
  // Unverified password account: verification is always the next step.
  if (outcome === 'unverified') {
@@ -335,6 +335,12 @@ export function describeAuthOutcome(current, language, account) {
   }
   if (messageKey) {
    const message = t[messageKey] ?? copy.actions.retryCapability;
+   // A verification check can itself be rate-limited; show the same cooldown
+   // guidance and withhold resend instead of offering an immediate retry.
+   if (messageKey === 'tooMany') {
+    const base = view.kind === 'unverified' ? view : {...view, kind: 'unverified'};
+    return {...base, busy: false, tone: 'warning', title: copy.verificationTooManyTitle, body: copy.verificationTooManyBody(email), statusText: message, actions: ['checkVerification'], dismissible: false};
+   }
    if (messageKey === 'stillUnverified') {
     const base = view.kind === 'unverified' ? view : {...view, kind: 'unverified'};
     const actions = cooldown ? ['checkVerification'] : ['resendVerification', 'checkVerification'];

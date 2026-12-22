@@ -44,6 +44,7 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 export function keepSignedIn(){return false;}
 export function setKeepSignedIn(){}
 export async function signIn(){}
+export function __m27Switch(next){const c=config();Object.assign(c,next);for(const listener of listeners)listener(c.current);}
 export async function signOut(){const c=config();if(c.current){c.current=null;for(const listener of listeners)listener(null);}}
 export async function onAuthChange(callback){const c=config();listeners.add(callback);setTimeout(()=>callback(c.current),c.authDelay??0);return ()=>listeners.delete(callback);}
 export async function getInferenceToken(){const c=config();if(!c.current)throw Object.assign(Error('Sign in required'),{code:'signInRequired'});return c.current.uid;}
@@ -137,6 +138,9 @@ const uploadPdf = async (page, form, name, buffer) => {
 };
 const expectAccessPanel = async (page, state) => {
  await expect(page.locator(`#student-dashboard .dashboard-access[data-access-state="${state}"]`)).toBeVisible({timeout: 15000});
+};
+const expectAccessPanelAccount = async (page, state, timeout = 15000) => {
+ await expect(page.locator(`#student-dashboard .dashboard-access-account[data-access-state="${state}"]`)).toBeVisible({timeout});
 };
 
 try {
@@ -243,6 +247,19 @@ try {
   check(`M27-03-${language}-cooldown`, copy.includes(authStatusCopy[language].verificationTooManyTitle) && copy.includes(authStatusCopy[language].verificationTooManyBody(user.email)) && !/\bFirebase\b/.test(copy), `status=${authCopy[language].tooMany}`);
   check(`M27-03-${language}-direction`, (await page.evaluate(() => document.documentElement.dir)) === (language === 'en' ? 'ltr' : 'rtl'), language);
   await shot(page, `04-toomany-${language}`);
+  // A rate-limited verification check (actionMessage tooMany) must show the
+  // same cooldown and also withhold resend.
+  await page.evaluate(async () => {
+   const status = await import('/src/auth-status.js');
+   status.resetAuthStatus();
+   status.setAuthCapability({state: 'unverified'});
+   status.setAuthActionMessage({key: 'tooMany'});
+  });
+  await expect(banner).toContainText(authStatusCopy[language].verificationTooManyTitle);
+  await expect(banner.locator('[data-auth-action="resendVerification"]')).toHaveCount(0);
+  await expect(banner.locator('[data-auth-action="checkVerification"]')).toHaveCount(1);
+  const checkCopy = await banner.innerText();
+  check(`M27-03-${language}-check-cooldown`, checkCopy.includes(authStatusCopy[language].verificationTooManyTitle) && checkCopy.includes(authStatusCopy[language].verificationTooManyBody(user.email)) && !/\bFirebase\b/.test(checkCopy), `status=${authCopy[language].tooMany}`);
   check(`M27-03-${language}-no-errors`, errors.length === 0, errors.join(' | '));
   await context.close();
  }
@@ -284,6 +301,53 @@ try {
   check(`M27-06-${variant.state}-distinct-copy`, dashboardCopy.en.accessUnverifiedBody !== dashboardCopy.en.accessNotEnrolledBody && dashboardCopy.en.accessUnverifiedTitle !== dashboardCopy.en.accessNotEnrolledTitle, variant.state);
   await shot(page, `05-${variant.state}-account`);
   check(`M27-06-${variant.state}-no-errors`, errors.length === 0, errors.join(' | '));
+  await page.context().close();
+ }
+
+ // ---- M27-06: switching accounts never carries confirmed access to the next account ----
+ {
+  const first = enrolledUser('m27-switch-enrolled');
+  const closed = {uid: 'm27-switch-closed', email: 'switch-closed@example.test', displayName: 'Closed Student', emailVerified: true, providerData: [{providerId: 'google.com'}]};
+  const {page, errors, privateWrites} = await newContext({auth: {current: first, capability: {authenticated: true, enrolled: true, enrollment: 'enrolled'}, authDelay: 0, capabilityDelay: 0}});
+  await page.goto(origin + '/#dashboard/saved');
+  const savedSync = page.locator('#student-dashboard [data-saved-sync]');
+  await expect(savedSync).toBeVisible({timeout: 15000});
+  await expect(page.locator('#student-dashboard .dashboard-nav-link[href="#dashboard/documents"]')).toBeVisible();
+  const writesBefore = privateWrites.length;
+  await page.evaluate(async next => {
+   const auth = await import('/src/auth.js');
+   auth.__m27Switch(next);
+  }, {current: closed, capability: {authenticated: true, enrolled: false, enrollment: 'closed_pilot'}, capabilityDelay: 800});
+  await expectAccessPanel(page, 'checking');
+  await expect(page.locator('#student-dashboard .dashboard-panel [data-saved-sync], #student-dashboard .dashboard-panel [data-saved-clear], #student-dashboard .dashboard-panel .dashboard-saved-list, #student-dashboard .dashboard-panel #documents-mount')).toHaveCount(0);
+  await expect(page.locator('#student-dashboard .dashboard-nav-link[href="#dashboard/saved"]')).toBeHidden();
+  check('M27-06-account-switch-checking-hides-private', privateWrites.length === writesBefore, `writes=${privateWrites.length}`);
+  await expectAccessPanel(page, 'not_enrolled', 20000);
+  await expect(page.locator('#student-dashboard .dashboard-access')).toContainText(dashboardCopy.en.accessNotEnrolledTitle);
+  await expect(page.locator('#student-dashboard .dashboard-panel [data-saved-sync], #student-dashboard .dashboard-panel .dashboard-saved-list, #student-dashboard .dashboard-panel #documents-mount')).toHaveCount(0);
+  check('M27-06-account-switch-settled-closed', privateWrites.length === writesBefore && errors.length === 0, `${privateWrites.join(';')} ${errors.join(' | ')}`);
+  await page.context().close();
+ }
+ {
+  const first = enrolledUser('m27-switch-account-open');
+  const closed = {uid: 'm27-switch-account-closed', email: 'switch-account-closed@example.test', displayName: '', emailVerified: true, providerData: [{providerId: 'google.com'}]};
+  const {page, errors, privateWrites} = await newContext({auth: {current: first, capability: {authenticated: true, enrolled: true, enrollment: 'enrolled'}, authDelay: 0, capabilityDelay: 0}});
+  await page.goto(origin + '/#dashboard/account');
+  await expect(page.locator('#student-dashboard .dashboard-personal-details')).toBeVisible({timeout: 15000});
+  await expect(page.locator('#student-dashboard .privacy-block').first()).toBeVisible();
+  const writesBefore = privateWrites.length;
+  await page.evaluate(async next => {
+   const auth = await import('/src/auth.js');
+   auth.__m27Switch(next);
+  }, {current: closed, capability: {authenticated: true, enrolled: false, enrollment: 'closed_pilot'}, capabilityDelay: 800});
+  await expectAccessPanelAccount(page, 'checking');
+  await expect(page.locator('#student-dashboard .dashboard-personal-details, #student-dashboard .privacy-block')).toHaveCount(0);
+  await expect(page.locator('#student-dashboard .dashboard-access-account')).toHaveAttribute('data-access-state', 'checking');
+  check('M27-06-account-switch-account-route-checking', privateWrites.length === writesBefore, `writes=${privateWrites.length}`);
+  await expectAccessPanelAccount(page, 'not_enrolled', 20000);
+  await expect(page.locator('#student-dashboard .dashboard-access-account')).toContainText(dashboardCopy.en.accessAccountNote);
+  await expect(page.locator('#student-dashboard .dashboard-personal-details, #student-dashboard .privacy-block')).toHaveCount(0);
+  check('M27-06-account-switch-account-route-settled', privateWrites.length === writesBefore && errors.length === 0, `${privateWrites.join(';')} ${errors.join(' | ')}`);
   await page.context().close();
  }
 
@@ -419,10 +483,12 @@ try {
      registered: actionCodeSettings({origin, authorized: true, hosts: new URL(origin).hostname === '127.0.0.1' ? ['127.0.0.1'] : []}),
      foreign: actionCodeSettings({origin: 'https://evil.example', authorized: true, hosts: ['127.0.0.1']}),
      credentials: actionCodeSettings({origin: 'https://user:pass@127.0.0.1', authorized: true, hosts: ['127.0.0.1']}),
+     unregisteredHttpsLoopback: actionCodeSettings({origin: 'https://localhost', authorized: true, hosts: ['bursyar.vercel.app']}),
+     unregisteredHttpLoopback: actionCodeSettings({origin: 'http://127.0.0.1:5173', authorized: true, hosts: ['bursyar.vercel.app']}),
      insecureRemote: actionCodeSettings({origin: 'http://bursyar.vercel.app', authorized: true, hosts: ['bursyar.vercel.app']})
     };
    }, origin);
-   check('M27-07-verified-return-url', returnUrl.registered?.url === `${origin}/#dashboard/account` && !returnUrl.foreign && !returnUrl.credentials && !returnUrl.insecureRemote, JSON.stringify(returnUrl));
+   check('M27-07-verified-return-url', returnUrl.registered?.url === `${origin}/#dashboard/account` && !returnUrl.foreign && !returnUrl.credentials && !returnUrl.unregisteredHttpsLoopback && !returnUrl.unregisteredHttpLoopback && !returnUrl.insecureRemote, JSON.stringify(returnUrl));
   }
   check(`M27-05-${language}-no-writes`, privateWrites.length === 0 && errors.length === 0, `${privateWrites.join(';')} ${errors.join(' | ')}`);
   await shot(page, `08-password-${language}`);

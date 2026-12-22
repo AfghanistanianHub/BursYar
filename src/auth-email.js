@@ -96,12 +96,11 @@ export function actionCodeSettings({origin, authorized, hosts = []}) {
   const host = url.hostname.toLowerCase();
   if (!host) return undefined;
   const allowedHosts = new Set((Array.isArray(hosts) ? hosts : []).map(value => String(value).toLowerCase()).filter(Boolean));
+  if (!allowedHosts.has(host)) return undefined;
   const loopback = LOOPBACK_HOSTS.has(host);
-  if (url.protocol === 'https:') {
-   if (!allowedHosts.has(host) && !loopback) return undefined;
-  } else if (url.protocol === 'http:') {
-   if (!loopback || !allowedHosts.has(host)) return undefined;
-  } else return undefined;
+  if (url.protocol === 'http:') {
+   if (!loopback) return undefined;
+  } else if (url.protocol !== 'https:') return undefined;
   return {url: `${url.origin}/#dashboard/account`};
  } catch {
   return undefined;
