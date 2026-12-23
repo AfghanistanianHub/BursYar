@@ -107,8 +107,8 @@
       "source": "src/research-copy.js",
       "key": "eligibilityEligible",
       "en": "Applicant eligibility for Afghan applicants was reviewed at the source; confirm it again before applying.",
-      "fa": "شرایط پذیرش متقاضیان افغان در منبع بررسی شده است؛ پیش از درخواست دوباره آن را تأیید کنید.",
-      "ps": "د افغان غوښتونکو وړتوب په سرچینه کې کتل شوې ده؛ تر غوښتنلیک مخکې یې بیا تایید کړئ.",
+      "fa": "واجد شرایط بودن متقاضیان افغان در منبع بررسی شده است؛ پیش از درخواست دوباره آن را تأیید کنید.",
+      "ps": "د افغان غوښتونکو وړتوب په سرچینه کې کتل شوی دی؛ تر غوښتنلیک مخکې یې بیا تایید کړئ.",
       "status": "PENDING"
     },
     {
@@ -203,7 +203,7 @@
       "source": "src/dashboard-copy.js",
       "key": "planSupply",
       "en": "Add or correct this evidence",
-      "fa": "افزودن یا اصلاح این مدرک",
+      "fa": "افزودن یا اصلاح این شواهد",
       "ps": "دا سند زیات یا سم کړئ",
       "status": "PENDING"
     },
@@ -219,7 +219,7 @@
       "source": "src/dashboard-copy.js",
       "key": "planReturnNote",
       "en": "You are adding evidence for",
-      "fa": "در حال افزودن مدرک برای",
+      "fa": "در حال افزودن شواهد برای",
       "ps": "تاسو د دې لپاره سند زیاتوئ:",
       "status": "PENDING"
     },
@@ -236,7 +236,7 @@
       "key": "planStatusAdmission",
       "en": "Admission confirmed by you",
       "fa": "به‌گفتهٔ شما پذیرش تأیید شد",
-      "ps": "ستاسو په وینا منل تایید شول",
+      "ps": "ستاسو په وینا شمولیت تایید شو",
       "status": "PENDING"
     },
     {
@@ -244,7 +244,7 @@
       "key": "planStatusNote",
       "en": "Your own record. BursYar does not submit applications or confirm admission.",
       "fa": "این سابقهٔ خود شماست. بورس‌یار درخواستی ارسال نمی‌کند و پذیرشی را تأیید نمی‌کند.",
-      "ps": "دا ستاسو خپل ریکارډ دی. بورس‌یار غوښتنلیک نه لېږي او منل نه تاییدوي.",
+      "ps": "دا ستاسو خپل ریکارډ دی. بورس‌یار غوښتنلیک نه لېږي او شمولیت نه تاییدوي.",
       "status": "PENDING"
     },
     {
@@ -828,7 +828,7 @@
       "key": "planStatusSubmitted",
       "en": "Submitted by you",
       "fa": "به‌گفتهٔ شما ارسال شد",
-      "ps": "ستاسو په وینا ولېږل شو",
+      "ps": "ستاسو په وینا وسپارل شو",
       "status": "PENDING"
     },
     {
@@ -971,7 +971,7 @@
       "source": "src/gap-actions.js",
       "key": "check_stated_minimum",
       "en": "Your record is below the minimum this source states. Confirm the exact minimum and any officially documented alternative with the institution before relying on this plan.",
-      "fa": "مدرک شما پایین‌تر از حداقل اعلام‌شده در این منبع است. پیش از تکیه بر این پلان، حداقل دقیق و هر جایگزین رسمی مستند را با مؤسسه تأیید کنید.",
+      "fa": "سابقهٔ تحصیلی شما پایین‌تر از حداقل اعلام‌شده در این منبع است. پیش از تکیه بر این پلان، حداقل دقیق و هر جایگزین رسمی مستند را با مؤسسه تأیید کنید.",
       "ps": "ستاسو سند له دې سرچینې اعلان شوې لږ تر لږې کچې څخه ټیټ دی. پر دې پلان تکیه کولو دمخه دقیقه کچه او هر رسمي مستند بدیل له ادارې سره تایید کړئ.",
       "status": "PENDING"
     },
@@ -2453,6 +2453,96 @@
       "en": "The verification service received too many requests for ${email}. Wait a few minutes before requesting another link. If an earlier email arrived, open its link and select “I have verified it”.",
       "fa": "سرویس تأیید درخواست‌های بیش از حد برای ${email} دریافت کرد. چند دقیقه صبر کنید و سپس پیوند تازه بخواهید. اگر ایمیل قبلی رسیده است، پیوند آن را باز کنید و «تأیید کرده‌ام» را بزنید.",
       "ps": "د تایید خدمت د ${email} لپاره ډېرې غوښتنې ترلاسه کړې. څو دقیقې صبر وکړئ، بیا بل لینک وغواړئ. که مخکینی برېښنالیک در رسېدلی وي، لینک یې پرانیزئ او «ما تایید کړی» وټاکئ.",
+      "status": "PENDING",
+      "addedInMission31": true
+    },
+    {
+      "source": "src/verifications.js",
+      "key": "referenceHint",
+      "en": "Only if the issuer needs it. It is stored with this request so you do not have to enter it again.",
+      "fa": "فقط اگر فرایند تأیید صادرکننده به آن نیاز دارد. همراه درخواست ذخیره می‌شود تا دوباره وارد نکنید.",
+      "ps": "یوازې که د صادرونکي تایید بهیر ورته اړتیا ولري. له غوښتنې سره ساتل کېږي تر څو بیا یې ونه لیکئ.",
+      "status": "PENDING",
+      "addedInMission31": true
+    },
+    {
+      "source": "src/verifications.js",
+      "key": "verifiedLocked",
+      "en": "A result confirmed by the issuer cannot be withdrawn.",
+      "fa": "نتیجهٔ تأییدشده توسط صادرکننده قابل لغو نیست.",
+      "ps": "د صادرونکي تایید شوې پایله لغوه کېدای نه شي.",
+      "status": "PENDING",
+      "addedInMission31": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planTaskMarkDone",
+      "en": "Mark task complete",
+      "fa": "علامت‌گذاری کار به‌عنوان انجام‌شده",
+      "ps": "کار بشپړ وښایئ",
+      "status": "PENDING",
+      "addedInMission31": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planTaskMarkOpen",
+      "en": "Mark task incomplete",
+      "fa": "علامت‌گذاری کار به‌عنوان انجام‌نشده",
+      "ps": "کار نابشپړ وښایئ",
+      "status": "PENDING",
+      "addedInMission31": true
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "createdEmailFailed",
+      "en": "Your account was created, but we could not send the verification link. Press “Send the link again” to retry.",
+      "fa": "حساب شما ساخته شد، اما نتوانستیم پیوند تأیید را بفرستیم. برای تلاش دوباره «فرستادن دوبارهٔ پیوند» را بزنید.",
+      "ps": "ستاسو حساب جوړ شو، خو د تایید لینک مو ونه شو لېږلی. د بیا هڅې لپاره «لینک بیا ولېږئ» وټاکئ.",
+      "status": "PENDING",
+      "addedInMission31": true
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "signedIn",
+      "en": "Sign-in successful.",
+      "fa": "ورود موفق بود.",
+      "ps": "ننوتل بریالی شو.",
+      "status": "PENDING",
+      "addedInMission31": true
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "verifySendFailed",
+      "en": "The verification email could not be sent. Press “Send the link again” to retry.",
+      "fa": "ایمیل تأیید فرستاده نشد. برای تلاش دوباره «فرستادن دوبارهٔ پیوند» را بزنید.",
+      "ps": "د تایید برېښنالیک ونه لېږل شو. د بیا هڅې لپاره «لینک بیا ولېږئ» وټاکئ.",
+      "status": "PENDING",
+      "addedInMission31": true
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "timeout",
+      "en": "This is taking longer than expected. Check your connection, then try again.",
+      "fa": "این کار بیشتر از حد معمول طول کشید. اتصال خود را بررسی و دوباره تلاش کنید.",
+      "ps": "دا کار له معمول څخه ډېر وخت ونیو. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission31": true
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "hostNote",
+      "en": "Google sign-in is unavailable at this site address. Email sign-in works here.",
+      "fa": "ورود با گوگل در این نشانی در دسترس نیست. ورود با ایمیل اینجا کار می‌کند.",
+      "ps": "په دې پته د ګوګل له لارې ننوتل ممکن نه دي. دلته له برېښنالیک سره ننوتل کار کوي.",
+      "status": "PENDING",
+      "addedInMission31": true
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "retryAction",
+      "en": "Try again",
+      "fa": "تلاش دوباره",
+      "ps": "بیا هڅه وکړئ",
       "status": "PENDING",
       "addedInMission31": true
     }

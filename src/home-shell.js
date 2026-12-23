@@ -271,7 +271,7 @@ export function homeShell({state, translations, ed, dashboardCopy, journeyCopy, 
  const closeDialogLabel = state.language === 'fa' ? 'بستن' : state.language === 'ps' ? 'تړل' : 'Close';
  // One link per task route, so no two header links open the same panel.
  const navTasks = [['find', ed.scholarships], ['check', ed.check], ['prepare', ed.prepare]];
- const navLabel = state.language === 'fa' ? 'ناوبری اصلی' : state.language === 'ps' ? 'اصلي تګلاره' : 'Main navigation';
+ const navLabel = state.language === 'fa' ? 'ناوبری اصلی' : state.language === 'ps' ? 'اصلي لارښود' : 'Main navigation';
  const localizedWelcome = {
   ...welcome,
   demoNote: welcome.demoNote,

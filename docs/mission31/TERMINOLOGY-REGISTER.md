@@ -1,6 +1,8 @@
 # Mission 31 — Terminology Register
 
-Scope: the owner-approved terminology carried into the trilingual release candidate, with the counts that show where the shipped copy agrees and where it does not. Counts are taken over the **304 registered strings** in `docs/TRANSLATION-REVIEW.json` by `npm run localization:audit`; they are a map of the copy, not a verdict on it.
+Scope: the owner-approved terminology carried into the trilingual release candidate, with the counts that show where the shipped copy agrees and where it does not. Counts are taken over the **314 registered strings** in `docs/TRANSLATION-REVIEW.json` by `npm run localization:audit`; they are a map of the copy, not a verdict on it.
+
+**Owner decision applied after the Mission 29 audit was reconciled:** Persian/Dari uses **دانشگاه** and Pashto uses **پوهنتون**. Mission 29 rows that proposed `پوهنتون` for Persian are adjusted to `دانشگاه`; the accepted corrections of this mission use the same rule. `tests/mission31-localization.test.js` and `tests/mission27-regressions.test.js` pin it in both directions.
 
 Status of every row: **PENDING_HUMAN_REVIEW**. No row below is approved, and no AI pass in this branch claims native-speaker review.
 

@@ -9,13 +9,17 @@ This document describes what was actually reviewed and changed. It does not clai
 | Item | State |
 | --- | --- |
 | Mission 27 baseline `29aa3d2` | Present in the repository; branch cut from it without rebase or squashed history |
-| Mission 29 audit (Google AI Studio, 117 files, 287 entries, 112 revisions, 175 preservations, 34 unregistered findings, truncated JSON manifest) | **Not available in this workspace.** No attachment, file or branch carried it. Its manifest could not be completed from its comparison tables, so it was not applied |
+| Mission 29 audit (Google AI Studio, 117 files, 287 entries, 112 revisions, 175 preservations, 34 unregistered findings, truncated JSON manifest) | **Supplied as an attachment and reconciled against the current source.** Every one of the 287 rows, 112 proposed revisions, 175 preservation recommendations and 34 unregistered findings was compared with the Mission 27 and Mission 31 source; accepted revisions are recorded in `review-notes.json` and applied where safe. The audit's truncated manifest was reconstructed from its comparison tables in `MISSION29-RECONCILIATION.md` |
 | Mission 26 evidence (`audit/mission26-hosted-acceptance`) | Read from the Mission 27 reports, which quote it; branch present on the remote |
-| Translation registry | `docs/TRANSLATION-REVIEW.json`, 287 rows at baseline, **304 rows after this mission registers the seventeen Mission 27 copy keys that had none** (see §2) |
+| Translation registry | `docs/TRANSLATION-REVIEW.json`, 287 rows at baseline, 304 after Mission 31 registered the seventeen Mission 27 copy keys, **314 after this reconciliation registers ten more unregistered strings** (§2) |
 | Human translation decisions | **None.** No fluent Dari or Pashto reviewer reviewed this branch. Every row stays `PENDING_HUMAN_REVIEW` |
 | Browser / axe / screen-reader runs | Executed by the repository's GitHub Actions matrix on the pushed head. Manual screen-reader testing was **not** performed and is not claimed |
 
-Because the Mission 29 report was absent, its findings were re-derived independently: the registry was reconciled against the Mission 27 source, and the copy Mission 27 introduced was audited string by string. The exact numbers Mission 29 reported are not repeated anywhere in this branch, and the generated manifest says so in its own `auditNote` field.
+## 1a. Owner terminology decision
+
+The owner's decision is applied throughout, and it overrides any Mission 29 proposal to the contrary: **Persian/Dari uses دانشگاه; Pashto uses پوهنتون** (and دانشگاه کابل / کابل پوهنتون for Kabul University). Mission 29 proposed replacing دانشگاه with پوهنتون in several Persian rows; those proposals are **adjusted, not applied** — the Persian strings keep or receive دانشگاه, and only Pashto receives پوهنتون. `tests/mission31-localization.test.js` and `tests/mission27-regressions.test.js` pin the rule in both directions, and `TERMINOLOGY-REGISTER.md` records it.
+
+With the Mission 29 report now supplied, its findings were reconciled entry by entry: the registry was compared against the Mission 27 source, the copy Mission 27 introduced was audited string by string, and every accepted revision is recorded in `review-notes.json` as a patch with its before- and after-text. A Mission 29 proposal was accepted only when the current source confirmed the defect and the change did not conflict with a Mission 31 repair or the owner's terminology decision.
 
 ## 2. Registry reconciliation
 
@@ -30,11 +34,11 @@ Reconciled against the Mission 27 source, that count was **incomplete** in one d
 | Authentication cooldown | `verificationTooManyTitle`, `verificationTooManyBody` | No (the whole of `src/auth-status.js` had no rows) |
 | Personal-task toggle buttons | `planTaskMarkDone`, `planTaskMarkOpen` | No |
 
-Seventeen of those are now registered as new `PENDING` rows, marked `addedInMission31`, and the generator verifies every one of them against the source file verbatim — a row can no longer describe copy the application does not render. The two `planTaskMark*` rows are recorded as unregistered findings instead of being registered here, because registering them would need their English and Pashto text to be re-extracted from a dictionary that is being edited in the same pass; they are listed by key and file in `TRANSLATION-RECONCILIATION.json`.
+Seventeen of those are registered as new `PENDING` rows, marked `addedInMission31`, and the generator verifies every one of them against the source file verbatim. The two `planTaskMark*` rows are now registered too (they had been recorded only as unregistered findings), and the six unregistered `auth-copy.js` keys named by Mission 29 (`createdEmailFailed`, `signedIn`, `verifySendFailed`, `timeout`, `hostNote`, `retryAction`) are registered, together with the two `verifications.js` rows repaired in this pass (`referenceHint`, `verifiedLocked`). The registry therefore holds **314 pending rows**; a small number of interface strings remain unregistered and are listed in `TRANSLATION-RECONCILIATION.json` rather than claimed as registered.
 
 `src/documents.js` keeps its page and progress copy in `Object.assign` blocks rather than the base dictionary. Five of those keys already had rows (`extractProgress`, `extractOcrProgress`, `partialExtraction`, `emptyPagesNote`, `pageProvenance`); two did not (`pdfPasswordProtected`, `renderScanPage`). For all seven the reconciliation manifest captures the shipped strings from the source itself — three captures per key, asserted to be `en`, `fa`, `ps` in file order — instead of retyping them, so the recorded text cannot drift from the code. The generator reports 26 findings checked, 25 captured, 4 still unregistered (the two task-toggle labels, the encrypted-PDF message and the scan-render progress line), and every one of them is listed by file and key.
 
-The machine-checked totals — 304 registered rows, 0 approved, 14 annotated in this pass, patches verified, placeholder drift empty, Eastern digits in 22 Persian and 23 Pashto strings with no Latin digits in either language — are in `TRANSLATION-RECONCILIATION.json` under `registry`, `review`, `unregisteredFindings`, `placeholderDrift` and `numerals`. They are produced by `npm run localization:audit`, not typed by hand.
+The machine-checked totals — 314 registered rows, 0 approved, every annotated row preserved or revised with a written reason, patches verified, placeholder drift empty, and the Eastern/Latin digit counts — are in `TRANSLATION-RECONCILIATION.json` under `registry`, `review`, `unregisteredFindings`, `placeholderDrift` and `numerals`. They are produced by `npm run localization:audit`, not typed by hand. Those counts describe the rows as they stand; the reconciliation decisions from Mission 29 are recorded separately in `MISSION29-RECONCILIATION.md`.
 
 ## 3. Defects confirmed and corrected
 

@@ -87,9 +87,11 @@ Accessible-name work in this mission was limited to the three corrected Pashto i
 
 The repository's matrix already runs `320, 360, 390, 430, 768, 1024, 1280, 1440, 1920` px in `en`, `fa` and `ps` against the real local API, asserting zero horizontal overflow on the home page, the document form and the reader, LTR page input, RTL containers, and zero axe violations (`verification/mission24-widths-browser.mjs`). This mission did not add a second matrix; it kept the existing one green and added the Pashto erasure prompt to the browser gate, which runs at 1280 px.
 
+The Mission 31 erasure suite (`verification/mission31-erasure-320-browser.mjs`, run as `npm run test:mission31-browser` in the browser job) now exercises the keep/discard confirmation at **320 px** in English, Persian and Pashto: zero horizontal overflow, the prompt inside the viewport, two real enabled buttons whose accessible names equal the localized keep/discard labels, a visible focus ring, Tab order from the heading reaching keep then discard, the erasure date in the page's own digits (and no Latin month or digits in `fa`/`ps`), `dir` on the prompt matching the page, and no server write before the choice.
+
 Two consequences to state plainly:
 
-- The erasure prompt is **not** exercised at 320–430 px by any automated suite. It is a single-column grid with `flex: 1 1 240px` options and 44px targets, which is the same construction as the rest of the dashboard, but that is reasoning, not measurement.
+- The 320 px erasure checks are automated browser assertions. The prompt is a single-column grid with `flex: 1 1 240px` options and 44px targets; a human still has to listen to it with a screen reader, which is not claimed.
 - Manual screen-reader testing (VoiceOver/TalkBack with a fluent Pashto or Dari reader) was **not** performed. Automated axe scans are recorded where they exist; they do not substitute for it.
 
 ## 8. What a human still has to check

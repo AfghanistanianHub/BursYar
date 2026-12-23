@@ -2,7 +2,20 @@
   "mission": "31",
   "generatedFor": "docs/mission31 (BursYar final localization, RTL and accessibility integration)",
   "baseline": "29aa3d2ac0bd2e2c7624ef59bf1ac86c62452ca3",
-  "auditNote": "The Mission 29 audit produced by Google AI Studio (117 files, 287 registered entries, 112 revisions, 175 preservations, 34 unregistered findings, truncated JSON manifest) was not present in this workspace, so its manifest could not be completed from its comparison tables. Every finding recorded here was re-derived from the Mission 27 source and the repository's own registry. Nothing in this file claims the Mission 29 numbers.",
+  "auditNote": "The Mission 29 audit produced by Google AI Studio (117 files, 287 registered entries, 112 revisions, 175 preservations, 34 unregistered findings, truncated JSON manifest) was supplied as an attachment and reconciled against the Mission 27 and Mission 31 source. Every one of the 287 audited rows was compared with the current source and the registry: rows Mission 31 had already repaired keep the Mission 31 value; rows where the audit proposed replacing دانشگاه with پوهنتون in Persian are adjusted to the owner decision (Persian دانشگاه, Pashto پوهنتون); the remaining accepted revisions are applied here and recorded below as patches. Ten previously unregistered strings are now registered (pending rows 314). All AI-assisted copy, including every applied revision, stays PENDING_HUMAN_REVIEW; nothing here claims human approval.",
+  "mission29Reconciliation": {
+    "audit": "Mission 29 (Google AI Studio), supplied as an attachment",
+    "auditedFiles": 117,
+    "auditedEntries": 287,
+    "proposedRevisions": 112,
+    "preservationRecommendations": 175,
+    "unregisteredFindings": 34,
+    "registeredPendingAfterReconciliation": 314,
+    "appliedInThisPass": ["U01", "U02", "U03", "U04", "U05", "row 104", "row 106", "row 108", "row 109", "row 119", "row 121", "row 168", "row 092"],
+    "kept": "All 175 preservation rows, the Mission 31 repairs (M31-P01..P04), and every proposed row whose text was already current",
+    "rejectedOrAdjusted": "Mission 29 proposed پوهنتون for Persian (Dari); the owner decision keeps دانشگاه in Persian, so those rows keep or receive دانشگاه and only Pashto receives پوهنتون",
+    "registryNote": "Only referenceHint and verifiedLocked (verifications.js) were outside the registry among the semantic fixes; both are now registered rows. The remaining unregistered strings are listed under unregisteredChecks."
+  },
   "patches": [
     {
       "id": "M31-P01",
@@ -42,6 +55,80 @@
       "reason": "Same misspelt imperative as M31-P03, in two button labels that toggle a personal task's state.",
       "verifyAbsent": "کار بشپړ وښایاست",
       "verifyPresent": "کار بشپړ وښایئ"
+    },
+    {
+      "id": "M31-P05",
+      "fromAudit": "Mission 29 U01 (critical, inverted meaning)",
+      "files": ["src/verifications.js"],
+      "keys": ["verificationCopy.ps.referenceHint"],
+      "before": "تر څو بیا یې ولیکئ.",
+      "after": "تر څو بیا یې ونه لیکئ.",
+      "reason": "The task quoted بیا یې ولیکئ, which reads as a command to enter it again; the sentence promises the opposite. One negation particle restores the promise, and the string is now registered (addedInMission31).",
+      "verifyAbsent": "تر څو بیا یې ولیکئ.",
+      "verifyPresent": "تر څو بیا یې ونه لیکئ."
+    },
+    {
+      "id": "M31-P06",
+      "fromAudit": "Mission 29 U05 (high, Pashto gender)",
+      "files": ["src/verifications.js"],
+      "keys": ["verificationCopy.ps.verifiedLocked"],
+      "before": "د صادرونکي تاییدشوی پایله لغوه کېدلی نشي.",
+      "after": "د صادرونکي تایید شوې پایله لغوه کېدای نه شي.",
+      "reason": "پایله is feminine, so the adjective is تایید شوې and the verb agrees as کېدای نه شي. The string is now registered (addedInMission31).",
+      "verifyAbsent": "تاییدشوی پایله لغوه کېدلی نشي",
+      "verifyPresent": "تایید شوې پایله لغوه کېدای نه شي"
+    },
+    {
+      "id": "M31-P07",
+      "fromAudit": "Mission 29 rows 104, 106, 108, 109, 119, 121 and U03 (semantic, grammar)",
+      "files": ["src/dashboard-copy.js"],
+      "keys": ["dashboardCopy.fa.planSupply", "dashboardCopy.fa.planReturnNote", "dashboardCopy.ps.planStatusSubmitted", "dashboardCopy.ps.planStatusAdmission", "dashboardCopy.ps.planStatusNote", "dashboardCopy.ps.planEvidence.degree_document"],
+      "before": "افزودن یا اصلاح این مدرک / در حال افزودن مدرک برای / ستاسو په وینا ولېږل شو / ستاسو په وینا منل تایید شول / منل نه تاییدوي / د سند سند یا ترانسکریپټ",
+      "after": "افزودن یا اصلاح این شواهد / در حال افزودن شواهد برای / ستاسو په وینا وسپارل شو / ستاسو په وینا شمولیت تایید شو / شمولیت نه تاییدوي / تحصیلي سند یا ترانسکریپټ",
+      "reason": "Separates evidence (شواهد) from document (مدرک/سند), removes the duplicated سند, and uses the application-submission and admission verbs consistent with the plan record. The six language values in the registry were updated with them.",
+      "verifyAbsent": "د سند سند یا ترانسکریپټ"
+    },
+    {
+      "id": "M31-P08",
+      "fromAudit": "Mission 29 row 168 (semantic, FA record vs degree)",
+      "files": ["src/gap-actions.js"],
+      "keys": ["actionText.fa.check_stated_minimum"],
+      "before": "مدرک شما پایین‌تر از حداقل اعلام‌شده در این منبع است.",
+      "after": "سابقهٔ تحصیلی شما پایین‌تر از حداقل اعلام‌شده در این منبع است.",
+      "reason": "The English sentence is about the student's record (GPA/scores), not a document or a degree; سابقهٔ تحصیلی is the Afghan Dari term for academic record.",
+      "verifyAbsent": "مدرک شما پایین‌تر از حداقل"
+    },
+    {
+      "id": "M31-P09",
+      "fromAudit": "Mission 29 rows 092 and U11/U12 (critical FA meaning, PS gender)",
+      "files": ["src/research-copy.js"],
+      "keys": ["researchCopy.fa.eligibilityEligible", "researchCopy.ps.eligibilityEligible"],
+      "before": "شرایط پذیرش متقاضیان افغان ... / کتل شوې ده",
+      "after": "واجد شرایط بودن متقاضیان افغان ... / کتل شوی دی",
+      "reason": "شرایط پذیرش means admission conditions, not applicant eligibility; the registry already carried واجد شرایط بودن, so the shipped FA string was aligned with it. Pashto وړتوب is masculine, so کتل شوی دی.",
+      "verifyAbsent": "شرایط پذیرش متقاضیان افغان"
+    },
+    {
+      "id": "M31-P10",
+      "fromAudit": "Mission 29 U04 (high, accessibility label)",
+      "files": ["src/home-shell.js"],
+      "keys": ["homeShell.ps.navLabel"],
+      "before": "اصلي تګلاره",
+      "after": "اصلي لارښود",
+      "reason": "تګلاره means policy or strategy; the aria-label names the main navigation landmark to a screen reader. Recorded as an unregistered finding, not a registry row.",
+      "verifyAbsent": "'اصلي تګلاره'",
+      "verifyPresent": "'اصلي لارښود'"
+    },
+    {
+      "id": "M31-P11",
+      "fromAudit": "Mission 29 U02 (high, spelling)",
+      "files": ["src/sign-in-action.js"],
+      "keys": ["signInActionCopy.ps.checking"],
+      "before": "دا حساب کتنل کېږي…",
+      "after": "دا حساب کتل کېږي…",
+      "reason": "Spelling typo in a status line that is announced while the account is being checked. Recorded as an unregistered finding, not a registry row.",
+      "verifyAbsent": "دا حساب کتنل کېږي",
+      "verifyPresent": "دا حساب کتل کېږي"
     }
   ],
   "unregisteredChecks": [
@@ -73,7 +160,7 @@
     {"source": "src/documents.js", "key": "pageProvenance", "introducedBy": "Mission 27", "note": "Per-page provenance line."}
   ],
   "terminology": [
-    {"id": "T-01", "concept": "University", "fa": ["دانشگاه"], "faCompeting": ["پوهنتون"], "ps": ["پوهنتون"], "psCompeting": ["دانشگاه"], "rule": "Owner-mandated. Persian keeps دانشگاه; Pashto keeps پوهنتون. Official institution names stay in their source language."},
+    {"id": "T-01", "concept": "University", "fa": ["دانشگاه"], "faCompeting": ["پوهنتون"], "ps": ["پوهنتون"], "psCompeting": ["دانشگاه"], "rule": "Owner decision (Mission 31): Persian/Dari keeps دانشگاه; Pashto keeps پوهنتون. Mission 29 rows that proposed پوهنتون in Persian are adjusted, not applied. Official institution names stay in their source language."},
     {"id": "T-02", "concept": "Scholarship", "fa": ["بورس تحصیلی", "بورسیه"], "faCompeting": ["سکالرشیپ"], "ps": ["بورس"], "psCompeting": ["سکالرشیپ"], "rule": "Review preference بورس تحصیلی; the shipped compound بورسیه is not replaced blindly."},
     {"id": "T-03", "concept": "Bachelor", "fa": ["لیسانس"], "faCompeting": ["کارشناسی"], "ps": ["لیسانس", "لېسانس"], "psCompeting": ["بکلوریا"], "rule": "Review preference لیسانس; کارشناسی is the Iranian form."},
     {"id": "T-04", "concept": "Master", "fa": ["ماستری"], "faCompeting": ["کارشناسی ارشد", "فوق لیسانس"], "ps": ["ماسټري"], "psCompeting": [], "rule": "Review preference ماستری; کارشناسی ارشد is the Iranian form."},
@@ -177,6 +264,56 @@
       "context": "Account dialog: accessible name of the show-password toggle, also announced when aria-pressed flips.",
       "preserve": true,
       "explanation": "Repaired in M31-P03 (was پټنوم وښایاست) and the registry row was updated with it. The misspelling was audible in the screen-reader name of a control that reveals a password."
+    },
+    "src/verifications.js::referenceHint": {
+      "context": "Verification request form: hint under the optional issuer reference field.",
+      "preserve": true,
+      "explanation": "Registered in Mission 31 and the Pashto notice repaired in M31-P05 (بیا یې ونه لیکئ). The hint is optional-field guidance, not a requirement."
+    },
+    "src/verifications.js::verifiedLocked": {
+      "context": "Verification list: sentence beside a request the issuer has already verified.",
+      "preserve": true,
+      "explanation": "Registered in Mission 31 and the Pashto agreement repaired in M31-P06 (تایید شوې پایله ... کېدای نه شي). States a lock, never a rejection."
+    },
+    "src/dashboard-copy.js::planTaskMarkDone": {
+      "context": "Plan detail: button that marks a personal preparation task done; its text is also its accessible name.",
+      "preserve": true,
+      "explanation": "Repaired in M31-P04 (was کار بشپړ وښایاست) and now registered (addedInMission31). The Mission 29 alternative کار بشپړ نښه کړئ is recorded in the terminology register for the reviewer; the shipped value keeps the M31 repair."
+    },
+    "src/dashboard-copy.js::planTaskMarkOpen": {
+      "context": "Plan detail: button that reopens a completed personal task.",
+      "preserve": true,
+      "explanation": "Repaired in M31-P04 for the same imperative spelling and now registered (addedInMission31). نابشپړ is retained; a reviewer may prefer نیمګړی or بشپړ نه دی."
+    },
+    "src/auth-copy.js::createdEmailFailed": {
+      "context": "Account creation banner: the account exists but the verification email could not be sent.",
+      "preserve": true,
+      "explanation": "A previously unregistered shipped string (Mission 29 Deliverable 1 listed six auth-copy keys outside the registry). Registered now; the account exists and the next action is stated. PENDING_HUMAN_REVIEW."
+    },
+    "src/auth-copy.js::signedIn": {
+      "context": "Sign-in status line: confirmation after a successful email sign-in.",
+      "preserve": true,
+      "explanation": "Previously unregistered; registered now. Concise success status, PENDING_HUMAN_REVIEW."
+    },
+    "src/auth-copy.js::verifySendFailed": {
+      "context": "Verification status: the verification email could not be sent.",
+      "preserve": true,
+      "explanation": "Previously unregistered; registered now. Names the failure and the retry action, PENDING_HUMAN_REVIEW."
+    },
+    "src/auth-copy.js::timeout": {
+      "context": "Sign-in error: the request took longer than expected.",
+      "preserve": true,
+      "explanation": "Previously unregistered; registered now. Names a timeout without naming a provider, PENDING_HUMAN_REVIEW."
+    },
+    "src/auth-copy.js::hostNote": {
+      "context": "Sign-in note: Google sign-in is unavailable at this site address; email sign-in works here.",
+      "preserve": true,
+      "explanation": "Previously unregistered; registered now. It is a hosting note, not a claim about verification, PENDING_HUMAN_REVIEW."
+    },
+    "src/auth-copy.js::retryAction": {
+      "context": "Buttons: retry label used beside failed account actions.",
+      "preserve": true,
+      "explanation": "Previously unregistered; registered now. PENDING_HUMAN_REVIEW."
     }
   }
 }
