@@ -9,6 +9,7 @@
 | Baseline SHA | `29aa3d2ac0bd2e2c7624ef59bf1ac86c62452ca3` (Mission 27 snapshot-binding hardening + final docs) |
 | Integration branch | `work/mission31-localization-integration` |
 | Branch base | Cut directly from the baseline SHA; no rebase, no squash, no history rewrite |
+| Verification head (all jobs green) | `1c7b4af` |
 | Draft pull request | #193, into `work/mission27-hosted-functional-fixes`: https://github.com/AfghanistanianHub/BursYar/pull/193 |
 | Mission 29 audited snapshot | `691bc002e412ad19a5eba8ce337f627cccdd4911` — present in history; the Mission 29 audit file itself was **not** available in this workspace |
 | Mission 26 evidence | `audit/mission26-hosted-acceptance` at `9e831f03c937c578bb612c9c826aa3dd368a393d`, read through the Mission 27 reports that quote it |
@@ -21,7 +22,7 @@ Final branch SHA, CI run identifiers and check results are recorded in `VERIFICA
 
 | File | Change |
 | --- | --- |
-| `src/localized-number.js` | New. One numeral formatter per language; Pashto names `ps-AF-u-nu-arabext` |
+| `src/localized-number.js` | New. One numeral formatter per language; Pashto digits are shaped in code because Chromium ignores the numbering-system extension |
 | `src/student-dashboard.js` | Erasure-confirmation date from `formatLocalizedDate`; dashboard counts from the shared formatter |
 | `src/documents.js` | Page counts, progress, provenance, claim pages and stage numbers from the shared formatter |
 | `src/verifications.js` | Document ordinal from the shared formatter (the `fa-AF` shortcut for Pashto is gone) |
@@ -67,16 +68,16 @@ No server, engine, schema, rule, claim, hosting or configuration file changed. `
 
 ## Rollback
 
-The branch is client-side code, tests, generated docs and one temporary workflow. It changes no data format, no protocol, no schema and no hosting configuration, so no data repair is implied by a rollback.
+The branch is client-side code, tests, generated docs and one workflow that regenerates those docs. It changes no data format, no protocol, no schema and no hosting configuration, so no data repair is implied by a rollback.
 
 1. **Before merge:** close pull request #193 and leave `work/mission31-localization-integration` unmerged. Nothing outside the branch changed.
 2. **After merge, before any deploy:** revert the Mission 31 commits in reverse order on the target branch, or `git revert -m 1 <merge-commit>` for a merge commit. The commits are:
-   - the source, registry, test, verification and docs commit (the Mission 31 integration commit);
-   - the follow-up that removes `.github/workflows/mission31-audit.yml`;
-   - any generated-artifact refresh commit.
+   - the three source and test commits (`3320dfc`, `ca59358`, `1c7b4af`);
+   - the documentation commits (`76b912a`, `2835ea8`, and this one);
+   - the generated-artifact commits, which touch only `docs/mission31/`.
 3. **After a deploy, if one is separately approved:** redeploy the previously approved build. Because `docs/TRANSLATION-REVIEW.json` is data-only and the app reads no copy from it, reverting it has no runtime effect; the registry rows simply disappear from the review queue.
 4. **Behaviour that reverting restores:** Pashto counts return to Latin digits and the Pashto erasure date returns to the browser's English fallback. Both are visible regressions, not silent ones. No saved list, erasure watermark, plan, document or profile is affected by either direction.
-5. **Verification of a rollback:** `git diff 29aa3d2..HEAD -- engine/ firestore.rules firebase* render.yaml vercel.json .github/workflows/web-checks.yml` should be empty except `.github/workflows/mission31-audit.yml`, and `npm test`, `npm run build` and the browser matrix should pass as they did at `29aa3d2`.
+5. **Verification of a rollback:** `git diff 29aa3d2..HEAD -- engine/ firestore.rules firebase* render.yaml vercel.json .github/workflows/web-checks.yml` should be empty, and `npm test`, `npm run build` and the browser matrix should pass as they did at `29aa3d2`.
 
 ## Notes for the reviewer
 

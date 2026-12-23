@@ -54,7 +54,7 @@ The English, Persian and Pashto prompts now come from the same code path, with t
 | Email addresses and passwords | `dir="ltr"`, `autocapitalize=off`, `spellcheck=false`, `aria-describedby` to the error | Account panel inputs |
 | URLs | `dir="ltr"` and LTR-forced inputs; hostname rendered in a `dir="ltr"` paragraph | Source preview, plan deadline, research source |
 | Dates | localized text, wrapped in `<time>` inside the plan and activity lists | Dashboard |
-| Numbers and counts | one formatter per language (`src/localized-number.js`); Pashto uses Eastern Arabic-Indic digits | Documents, dashboard, research, analysis, verifications |
+| Numbers and counts | one formatter per language (`src/localized-number.js`); Pashto digits are shaped in code because Chromium ignores the numbering-system extension | Documents, dashboard, research, analysis, verifications |
 | File names and extensions | shown in the file control and reader, `dir="auto"` on the enclosing text | Documents |
 | Numeric ranges (`1-10, 12`) | kept in a LTR-forced input with an example in the current language's digits | Page selection |
 | SHA-256 digests | `<bdi dir="ltr">` / monospace block | Analyzer inventory, source preview |
@@ -67,7 +67,7 @@ The last row is an honest gap: the phrase is legible and does not reverse, but a
 - Font stacks are unchanged: Vazirmatn for Persian, Noto Naskh Arabic for Pashto, Newsreader/Inter for Latin.
 - `html[lang=ps]` keeps `letter-spacing: 0` and no `text-transform`, so the connected forms of `ښ ځ څ ڼ ډ ټ ګ ې ۍ` are never broken apart.
 - Pashto dates are composed rather than taken from the browser, because `ps-AF` has no date pattern; the composition keeps the day, month name and year in that order and appends the local time after a Pashto comma.
-- Pashto counts now use the same digits as Pashto dates. This is a rendering change, not a copy change: the strings still contain `{page}` and `{total}`.
+- Pashto counts now use the same digits as Pashto dates. This is a rendering change, not a copy change: the strings still contain `{page}` and `{total}`. The digits are produced by mapping, not by an ICU extension, after the workspace suite showed Chromium keeping a Latin `1` in the Pashto verification list beside a Pashto date.
 
 ## 6. Keyboard, focus and accessible names
 
