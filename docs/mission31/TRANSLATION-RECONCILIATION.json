@@ -2,15 +2,15 @@
   "status": "PENDING_HUMAN_REVIEW",
   "generatedBy": "scripts/mission31-localization-audit.mjs",
   "baseline": "29aa3d2ac0bd2e2c7624ef59bf1ac86c62452ca3",
-  "auditNote": "The Mission 29 audit produced by Google AI Studio (117 files, 287 registered entries, 112 revisions, 175 preservations, 34 unregistered findings, truncated JSON manifest) was supplied as an attachment and reconciled against the Mission 27 and Mission 31 source. Every one of the 287 audited rows was compared with the current source and the registry: rows Mission 31 had already repaired keep the Mission 31 value; rows where the audit proposed replacing دانشگاه with پوهنتون in Persian are adjusted to the owner decision (Persian دانشگاه, Pashto پوهنتون); the remaining accepted revisions are applied here and recorded below as patches. Ten previously unregistered strings are now registered (pending rows 314). All AI-assisted copy, including every applied revision, stays PENDING_HUMAN_REVIEW; nothing here claims human approval.",
+  "auditNote": "The Mission 29 audit produced by Google AI Studio (117 files, 287 registered entries, 112 revisions, 175 preservations, 34 unregistered findings, truncated JSON manifest) was supplied as an attachment and reconciled against the Mission 27 and Mission 31 source. Every one of the 287 audited rows was compared with the current source and the registry: rows Mission 31 had already repaired keep the Mission 31 value; rows where the audit proposed replacing دانشگاه with پوهنتون in Persian are adjusted to the owner decision (Persian دانشگاه, Pashto پوهنتون); the remaining accepted revisions are applied here and recorded below as patches. Twelve previously unregistered strings are now registered: ten in the reconciliation pass and the last two (pdfPasswordProtected, renderScanPage) in the final closure, giving 316 pending rows. The hero-instrument screen-reader label is now localized in EN, FA and PS (M31-P12) and recorded as an unregistered finding. All AI-assisted copy stays PENDING_HUMAN_REVIEW; nothing here claims human approval.",
   "registry": {
     "file": "docs/TRANSLATION-REVIEW.json",
-    "registeredPending": 314,
+    "registeredPending": 316,
     "registryDeclaredStatus": "PENDING_HUMAN_REVIEW",
     "reviewers": [],
     "approved": 0,
     "bySource": {
-      "src/documents.js": 32,
+      "src/documents.js": 34,
       "src/profile-form.js": 3,
       "src/academic-evidence-form.js": 4,
       "src/local-workflow.js": 45,
@@ -34,9 +34,9 @@
     }
   },
   "review": {
-    "workbookRows": 314,
-    "annotatedInThisPass": 24,
-    "preserved": 24,
+    "workbookRows": 316,
+    "annotatedInThisPass": 26,
+    "preserved": 26,
     "proposedRevisions": 0,
     "humanDecisions": 0
   },
@@ -239,13 +239,32 @@
       "verifyPresent": "دا حساب کتل کېږي",
       "verified": true,
       "problems": []
+    },
+    {
+      "id": "M31-P12",
+      "fromAudit": "Mission 29 U14 (high, hardcoded English accessible name)",
+      "files": [
+        "src/hero-instrument.js"
+      ],
+      "keys": [
+        "homeCopy.en.instrument.paperAria",
+        "homeCopy.fa.instrument.paperAria",
+        "homeCopy.ps.instrument.paperAria"
+      ],
+      "before": "aria-label=\"Sample academic transcript from Kabul University\" (English in every locale); the copy lived in hero-instrument.js, not in home-copy.js",
+      "after": "aria-label=\"${esc(t.paperAria)}\" in src/hero-instrument.js, reading instrument.paperAria from src/home-copy.js in en, fa and ps",
+      "reason": "The SVG figure on the hero is an image with role=img; its accessible name was hardcoded English, so a Persian or Pashto screen reader announced the document in English. The label now comes from the instrument dictionary in the page's own language, using دانشگاه in Persian and پوهنتون in Pashto. Copy only; no layout or visual change. Recounted: 316 pending rows; the new key is recorded as an unregistered finding.",
+      "verifyAbsent": "aria-label=\"Sample academic transcript from Kabul University\"",
+      "verifyPresent": "aria-label=\"${esc(t.paperAria)}\"",
+      "verified": true,
+      "problems": []
     }
   ],
   "patchesVerified": true,
   "unregisteredFindings": {
-    "checked": 26,
-    "unregistered": 2,
-    "captured": 26,
+    "checked": 27,
+    "unregistered": 1,
+    "captured": 27,
     "items": [
       {
         "source": "src/dashboard-copy.js",
@@ -499,7 +518,7 @@
         "key": "pdfPasswordProtected",
         "introducedBy": "Mission 27",
         "note": "Distinct error for an encrypted PDF.",
-        "registered": false,
+        "registered": true,
         "captured": {
           "en": "This PDF is password-protected. Remove the password or export an unlocked copy, then try again. BursYar cannot open encrypted PDFs.",
           "fa": "این PDF با گذرواژه محافظت می‌شود. گذرواژه را حذف کنید یا نسخهٔ بدون قفل صادر کنید و دوباره تلاش کنید. بورس‌یار نمی‌تواند PDFهای رمزگذاری‌شده را باز کند.",
@@ -512,7 +531,7 @@
         "key": "renderScanPage",
         "introducedBy": "Mission 27",
         "note": "OCR rendering progress with {page} and {total} numerals.",
-        "registered": false,
+        "registered": true,
         "captured": {
           "en": "Rendering scan page {page} of {total}…",
           "fa": "آماده‌سازی صفحهٔ اسکن‌شدهٔ {page} از {total}…",
@@ -584,6 +603,19 @@
           "ps": "PDF: {total} {pageWord} · ایستل شوې: {selected} ({mode})"
         },
         "captureProblem": null
+      },
+      {
+        "source": "src/home-copy.js",
+        "key": "paperAria",
+        "introducedBy": "Mission 31",
+        "note": "Accessible name of the hero instrument's sample-transcript image, localized in EN, FA and PS (M31-P12).",
+        "registered": false,
+        "captured": {
+          "en": "Sample academic transcript from Kabul University",
+          "fa": "نمونهٔ ترانسکریپت تحصیلی از دانشگاه کابل",
+          "ps": "د کابل پوهنتون د تحصیلي کارنامې بېلګه"
+        },
+        "captureProblem": null
       }
     ]
   },
@@ -592,12 +624,12 @@
   "placeholderDrift": [],
   "numerals": {
     "fa": {
-      "strings": 314,
+      "strings": 316,
       "withEasternDigits": 22,
       "withLatinDigits": 0
     },
     "ps": {
-      "strings": 314,
+      "strings": 316,
       "withEasternDigits": 23,
       "withLatinDigits": 0
     }
@@ -647,7 +679,7 @@
         "approved": [
           "بورس"
         ],
-        "approvedCount": 40,
+        "approvedCount": 41,
         "competing": [
           "سکالرشیپ"
         ],
