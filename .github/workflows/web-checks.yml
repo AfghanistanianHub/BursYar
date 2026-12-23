@@ -189,6 +189,10 @@ jobs:
       # progress/cancel, password PDF copy, unenrolled gating, RTL spacing,
       # page pluralization, preview notice and return URL validation.
       - run: npm run test:mission27-browser
+      # Mission 31: the explicit keep/discard erasure confirmation at 320px in
+      # English, Dari and Pashto: overflow, button names and focus order, date
+      # digits and RTL/LTR direction, with no server write before the choice.
+      - run: npm run test:mission31-browser
       - run: node verification/document-preview-browser.mjs
       - run: npm run build
       # Every public route at six widths in EN/FA/PS, including axe WCAG 2.2 AA,

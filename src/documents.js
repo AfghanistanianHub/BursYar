@@ -7,6 +7,7 @@ import {accountId} from './account-scope.js';
 import {clearUploadRequestId,resolveUploadRequestId} from './document-recovery.js';
 import {mountSignInAction,signInActionCopy} from './sign-in-action.js';
 import {formatLocalizedDate} from './localized-date.js';
+import {localizedNumber, localizedNumberFormat} from './localized-number.js';
 import {homeCopy} from './home-copy.js';
 // PDF and image intake is enabled in production too: the OCR worker, the WASM
 // core and the EN/FA/PS language data are served from this application's own
@@ -16,7 +17,7 @@ export const binaryDocumentsEnabled=true;
 // fa/ps strings are UNREVIEWED pending fluent human review (see docs/TRANSLATION-REVIEW.json).
 const replaceCopyTokens=(template,values)=>String(template??'').replace(/\{(\w+)\}/g,(match,key)=>String(values[key]??match));
 const localizedPageList=(pages,language)=>{
- const number=new Intl.NumberFormat(language);
+ const number=localizedNumberFormat(language);
  const sorted=[...new Set(pages)].sort((a,b)=>a-b);const groups=[];
  for(const page of sorted){const last=groups.at(-1);if(last&&page===last[1]+1)last[1]=page;else groups.push([page,page]);}
  return groups.map(([a,b])=>a===b?number.format(a):`${number.format(a)}–${number.format(b)}`).join(', ');
@@ -222,7 +223,7 @@ export function mountDocuments(root,language='en'){
  // No official verification is implied by the stages.
  const stepCopy=documentSteps[language]??documentSteps.en;
  const stageList=element('ol','',section);stageList.className='document-stage-list';stageList.setAttribute('aria-label',t.title);
- stepCopy.forEach((name,index)=>{const item=element('li','',stageList);item.dataset.stage=documentStageKeys[index];const number=element('span',new Intl.NumberFormat(language).format(index+1),item);number.setAttribute('aria-hidden','true');element('span',name,item);});
+ stepCopy.forEach((name,index)=>{const item=element('li','',stageList);item.dataset.stage=documentStageKeys[index];const number=element('span',localizedNumber(language,index+1),item);number.setAttribute('aria-hidden','true');element('span',name,item);});
  const setDocumentStage=name=>{section.dataset.documentStage=name;for(const item of stageList.children){if(item.dataset.stage===name)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');}};
  setDocumentStage('upload');
  const form=element('form'),label=element('label',t.file,form),file=element('input','',label);form.id='document-upload-form';file.type='file';file.accept='.txt,.pdf,.png,.jpg,.jpeg,text/plain,application/pdf,image/png,image/jpeg';file.required=true;
@@ -319,7 +320,7 @@ export function mountDocuments(root,language='en'){
       signInAction=null;
    librarySnapshot={items:Array.isArray(items)?items.map(({id,uploadedAt,reviewed,duplicateOf})=>({id,uploadedAt,reviewed,duplicateOf})):[],total:Array.isArray(items)?items.length:0,pending:Array.isArray(items)?items.filter(item=>!item.reviewed).length:0,known:true};
    chooser.replaceChildren();
-   const number=new Intl.NumberFormat(language);
+   const number=localizedNumberFormat(language);
    for(const [i,item] of items.entries()){
     const option=element('option',`${number.format(i+1)} · ${formatLocalizedDate(item.uploadedAt,language,{time:true})} · ${item.reviewed?l.reviewed:l.pending}${item.duplicateOf?` · ${l.duplicate}`:''}`,chooser);
     option.value=item.id;
@@ -362,12 +363,12 @@ export function mountDocuments(root,language='en'){
  const provenancePageWord=count=>selectedPageWord(language,count);
  const provenanceTotalWord=total=>totalPageWord(language,total);
  const provenanceCounts=(provenance,count=provenance.pages.length)=>{
-  const number=new Intl.NumberFormat(language);
+  const number=localizedNumberFormat(language);
   return {pages:number.format(count),total:number.format(provenance.pageCount),pageWord:provenancePageWord(count),totalWord:provenanceTotalWord(provenance.pageCount),text:number.format(provenance.pages.filter(p=>p.method==='text').length),ocr:number.format(provenance.pages.filter(p=>p.method==='ocr').length),aux:language==='en'?(count===1?'was':'were'):'',be:language==='en'?(count===1?'is':'are'):''};
  };
  const describeProvenance=provenance=>{
   if(!provenance||!Array.isArray(provenance.pages))return '';
-  const number=new Intl.NumberFormat(language);
+  const number=localizedNumberFormat(language);
   const parts=[replaceCopyTokens(t.extractedSummary,provenanceCounts(provenance))];
   const selectedPages=provenance.selectedPages??provenance.pages.map(p=>p.page);
   if(provenance.partial)parts.push(replaceCopyTokens(t.partialExtraction,{pages:localizedPageList(selectedPages,language),total:number.format(provenance.pageCount),pageWord:provenancePageWord(selectedPages.length),totalWord:provenanceTotalWord(provenance.pageCount),aux:language==='en'?(selectedPages.length===1?'was':'were'):''}));
@@ -403,7 +404,7 @@ export function mountDocuments(root,language='en'){
   if(doc.duplicateOf)element('p',t.duplicateNote,content).className='document-duplicate-note';
   const provenance=doc.pageProvenance;
   if(provenance&&Array.isArray(provenance.pages)&&provenance.pages.length){
-   const number=new Intl.NumberFormat(language);
+   const number=localizedNumberFormat(language);
    const textPages=provenance.pages.filter(p=>p.method==='text').length,ocrPages=provenance.pages.filter(p=>p.method==='ocr').length;
    const mode=ocrPages===0?t.pageModeText:textPages===0?t.pageModeOcr:t.pageModeMixed;
    element('p',replaceCopyTokens(t.pageProvenance,{total:number.format(provenance.pageCount),pageWord:provenancePageWord(provenance.pageCount),selected:number.format(provenance.pages.length),mode}),content).className='document-page-provenance';
@@ -433,7 +434,7 @@ export function mountDocuments(root,language='en'){
   if(!doc.pending.length)element('p',doc.reviewedAt?t.done:t.empty,review);
   for(const claim of doc.reviewedAt?[]:doc.pending){
    const kind=claim.field==='degree'?'degree':claim.field==='gpa'?'gpa':claim.value?.test==='TOEFL iBT'?'toefl':'ielts';
-   const field=element('fieldset','',review);field.className='document-claim';element('legend',kind==='toefl'?t.toeflTest:t[claim.field],field);element('p',claim.sourcePage?`${replaceCopyTokens(t.sourcePage,{page:new Intl.NumberFormat(language).format(claim.sourcePage)})} · ${t.sourceExcerpt}`:t.sourceExcerpt,field).className='document-provenance';element('blockquote',claim.sourceExcerpt,field).dir='auto';
+   const field=element('fieldset','',review);field.className='document-claim';element('legend',kind==='toefl'?t.toeflTest:t[claim.field],field);element('p',claim.sourcePage?`${replaceCopyTokens(t.sourcePage,{page:localizedNumber(language,claim.sourcePage)})} · ${t.sourceExcerpt}`:t.sourceExcerpt,field).className='document-provenance';element('blockquote',claim.sourceExcerpt,field).dir='auto';
    const methodKey=doc.extractionMethod==='bounded_text_parser'?'utf8_text':doc.extractionMethod;
    element('p',t.methodFrom[methodKey]??t.methodFrom.other,field).className='document-method';
    const decisionLabel=element('label',t.review,field),decision=element('select','',decisionLabel);
@@ -545,7 +546,7 @@ export function mountDocuments(root,language='en'){
   // File, OCR language, and paste controls stay usable while local OCR runs.
   // A result belonging to a replaced selection must never re-open its preview.
   const selectionIsCurrent=()=>revision===selectionRevision&&section.isConnected&&mountEpoch===identityEpoch&&consent.checked;
-  const number=new Intl.NumberFormat(language);
+  const number=localizedNumberFormat(language);
   const isPdf=!paste.open&&/\.pdf$/i.test(selected?.name??'');
   const pageSpec=isPdf?pagesInput.value.trim():'';
   extractionController=new AbortController();cancelExtraction.hidden=false;progressWrap.hidden=false;progressBar.max=100;progressBar.removeAttribute('value');progressText.textContent=isPdf?t.preparingPdf:t.busy;

@@ -52,6 +52,7 @@
     "rehearsal:smoke": "node verification/rehearsal-smoke.mjs",
     "release:check": "node scripts/release-check.mjs",
     "check:research": "node scripts/check-research.mjs",
+    "localization:audit": "node scripts/mission31-localization-audit.mjs",
     "research:recheck": "node scripts/research-recheck.mjs",
     "research:monitor": "node scripts/research-monitor.mjs",
     "diagnose:meta-network": "node verification/meta-network.mjs",
@@ -66,6 +67,7 @@
     "test:mission24-widths": "node verification/mission24-widths-browser.mjs",
     "test:mission25-pdf": "node verification/mission25-pdf-regressions-browser.mjs",
     "test:mission27-browser": "node verification/mission27-hosted-functional-browser.mjs",
+    "test:mission31-browser": "node verification/mission31-erasure-320-browser.mjs",
     "test:mission25-persistence": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/mission25-persistence-browser.mjs\""
   },
   "dependencies": {

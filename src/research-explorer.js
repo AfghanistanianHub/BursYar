@@ -5,6 +5,7 @@ import {researchScholarships,researchCountries,filterResearch,researchLabel,rese
 import {researchCopy} from './research-copy.js';
 import {searchByMeaning,semanticCopy} from './research-semantic.js';
 import {clearSavedSyncMeta,recordSavedLocalChange,syncSavedScholarships} from './saved-sync.js';
+import {localizedNumberFormat} from './localized-number.js';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Discovery state contains no profile or document data. Keep it across shell
 // language rerenders without remounting any analysis/auth workflows on search.
@@ -97,7 +98,7 @@ export function mountResearchExplorer(root,language='en') {
  repaint=null;
  const lang=researchCopy[language]?language:'en';const t=researchCopy[lang],v=verifiedProgramCopy[lang];
  syncSavedScope();
- const number=new Intl.NumberFormat(lang);
+ const number=localizedNumberFormat(lang);
  const countries=researchCountries();
  const semanticEnabled=import.meta.env?.VITE_BURSYAR_SEMANTIC_SEARCH==='1';
  const [semanticLabel,semanticLoading,semanticDone,semanticUnavailable]=semanticCopy(lang);

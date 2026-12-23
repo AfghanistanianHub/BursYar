@@ -286,6 +286,50 @@ try {
   await page.context().close();
  }
 
+ // Explicit discard in Pashto RTL: the same prompt, and the erasure date in
+ // Pashto digits instead of the browser's English date fallback.
+ {
+  const uid = 'm27-erasure-discard-ps';
+  const auth = {current: enrolledUser(uid), capability: {authenticated: true, enrolled: true, enrollment: 'enrolled'}, authDelay: 0, capabilityDelay: 0};
+  const {page, errors} = await newContext({language: 'ps', auth});
+  await page.goto(origin + '/#top');
+  await openResearch(page);
+  for (const id of ['chevening-2027', 'gates-cambridge-2027']) {
+   const button = page.locator(`[data-research-save="${id}"]`);
+   await button.click();
+   await expect(button).toHaveAttribute('aria-pressed', 'true');
+  }
+  await page.evaluate(() => { location.hash = '#dashboard/saved'; });
+  await expect(page.locator('[data-saved-sync]')).toBeVisible({timeout: 10000});
+  await expect.poll(() => documents.savedScholarships(uid).ids.length, {timeout: 15000}).toBe(2);
+  const eraseResponse = await fetch(apiBase + '/api/erase', {method: 'DELETE', headers: {authorization: `Bearer ${uid}`, origin, 'content-type': 'application/json'}});
+  check('M27-02-ps-erase-accepted', eraseResponse.status === 200 && !!documents.savedScholarships(uid).erasedAt, `status=${eraseResponse.status}`);
+  await page.waitForTimeout(120);
+  await page.reload();
+  const prompt = page.locator('#student-dashboard [data-saved-reconcile]');
+  await expect(prompt).toBeVisible({timeout: 15000});
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ps');
+  await expect(prompt).toContainText(dashboardCopy.ps.savedReconcileTitle);
+  await expect(prompt.locator('[data-saved-reconcile-keep]')).toHaveText(dashboardCopy.ps.savedReconcileKeep);
+  await expect(prompt.locator('[data-saved-reconcile-discard]')).toHaveText(dashboardCopy.ps.savedReconcileDiscard);
+  // Chromium ships no ps-AF date pattern: without the shared formatter this
+  // paragraph says "Dec 22, 2026" while the rest of the prompt is Pashto.
+  const reconcileBody = await prompt.locator('p').first().innerText();
+  check('M27-02-ps-erasure-date-is-pashto', /[\u06F0-\u06F9]/.test(reconcileBody) && !/[A-Z][a-z]{2} \d{1,2}, \d{4}/.test(reconcileBody), reconcileBody.slice(0, 160));
+  const gap = await prompt.locator('.dashboard-saved-reconcile-choices').evaluate(el => getComputedStyle(el).gap);
+  check('M27-02-ps-prompt-rtl', parseFloat(gap) >= 6, `gap=${gap}`);
+  await shot(page, '02d-erasure-confirmation-ps');
+  check('M27-02-ps-discard-not-written-before-choice', documents.savedScholarships(uid).ids.length === 0 && (await page.locator('#student-dashboard .dashboard-saved-list li').count()) === 2, `server=${JSON.stringify(documents.savedScholarships(uid).ids)}`);
+  await prompt.locator('[data-saved-reconcile-discard]').click();
+  await expect(prompt).toHaveCount(0, {timeout: 15000});
+  await expect(page.locator('#student-dashboard .dashboard-saved-empty')).toBeVisible({timeout: 15000});
+  await expect.poll(() => documents.savedScholarships(uid).ids.length, {timeout: 15000}).toBe(0);
+  check('M27-02-ps-discard-clears-local-only', documents.savedScholarships(uid).ids.length === 0, `server=${documents.savedScholarships(uid).ids.length}`);
+  check('M27-02-ps-discard-no-errors', errors.length === 0, errors.join(' | '));
+  await page.context().close();
+ }
+
  // ---- M27-03: tooMany cooldown is localized and never invites immediate retry ----
  for (const language of ['en', 'fa', 'ps']) {
   const uid = `m27-toomany-${language}`;

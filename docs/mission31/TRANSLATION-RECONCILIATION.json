@@ -1,0 +1,969 @@
+{
+  "status": "PENDING_HUMAN_REVIEW",
+  "generatedBy": "scripts/mission31-localization-audit.mjs",
+  "baseline": "29aa3d2ac0bd2e2c7624ef59bf1ac86c62452ca3",
+  "auditNote": "The Mission 29 audit produced by Google AI Studio (117 files, 287 registered entries, 112 revisions, 175 preservations, 34 unregistered findings, truncated JSON manifest) was supplied as an attachment and reconciled against the Mission 27 and Mission 31 source. Every one of the 287 audited rows was compared with the current source and the registry: rows Mission 31 had already repaired keep the Mission 31 value; rows where the audit proposed replacing دانشگاه with پوهنتون in Persian are adjusted to the owner decision (Persian دانشگاه, Pashto پوهنتون); the remaining accepted revisions are applied here and recorded below as patches. Twelve previously unregistered strings are now registered: ten in the reconciliation pass and the last two (pdfPasswordProtected, renderScanPage) in the final closure, giving 316 pending rows. The hero-instrument screen-reader label is now localized in EN, FA and PS (M31-P12) and recorded as an unregistered finding. All AI-assisted copy stays PENDING_HUMAN_REVIEW; nothing here claims human approval.",
+  "registry": {
+    "file": "docs/TRANSLATION-REVIEW.json",
+    "registeredPending": 316,
+    "registryDeclaredStatus": "PENDING_HUMAN_REVIEW",
+    "reviewers": [],
+    "approved": 0,
+    "bySource": {
+      "src/documents.js": 34,
+      "src/profile-form.js": 3,
+      "src/academic-evidence-form.js": 4,
+      "src/local-workflow.js": 45,
+      "src/verifications.js": 8,
+      "src/research-copy.js": 4,
+      "src/dashboard-copy.js": 61,
+      "src/plan-action.js": 9,
+      "src/research-notes.js": 5,
+      "src/personal-details.js": 12,
+      "src/analysis-workspace-copy.js": 2,
+      "src/gap-actions.js": 8,
+      "src/main.js": 2,
+      "src/eligibility-demo.js": 3,
+      "src/i18n.js": 1,
+      "src/source-preview.js": 1,
+      "src/analysis-errors.js": 10,
+      "src/auth-copy.js": 98,
+      "src/sign-in-action.js": 2,
+      "src/file-control.js": 2,
+      "src/auth-status.js": 2
+    }
+  },
+  "review": {
+    "workbookRows": 316,
+    "annotatedInThisPass": 26,
+    "preserved": 26,
+    "proposedRevisions": 0,
+    "humanDecisions": 0
+  },
+  "patches": [
+    {
+      "id": "M31-P01",
+      "files": [
+        "src/student-dashboard.js"
+      ],
+      "keys": [
+        "dashboardCopy.savedReconcileBody"
+      ],
+      "before": "return new Intl.DateTimeFormat(language, {dateStyle: 'medium', timeStyle: 'short'}).format(date);",
+      "after": "return formatLocalizedDate(date, language, {time: true});",
+      "reason": "Chromium ships no ps-AF date pattern, so Intl.DateTimeFormat('ps') falls back to English. The erasure confirmation printed an English date inside the Pashto keep-or-discard prompt, which is the one screen where that date is the evidence for the choice.",
+      "verifyAbsent": "Intl.DateTimeFormat(",
+      "verifyPresent": "formatLocalizedDate(date, language, {time: true})",
+      "verified": true,
+      "problems": []
+    },
+    {
+      "id": "M31-P02",
+      "files": [
+        "src/localized-number.js",
+        "src/documents.js",
+        "src/student-dashboard.js",
+        "src/verifications.js",
+        "src/analysis-workspace.js",
+        "src/analyzer.js",
+        "src/source-preview.js",
+        "src/research-explorer.js",
+        "src/main.js"
+      ],
+      "keys": [
+        "documentsCopy.extractProgress",
+        "documentsCopy.extractedSummary",
+        "documentsCopy.partialExtraction",
+        "documentsCopy.emptyPagesNote",
+        "documentsCopy.pageProvenance",
+        "dashboardCopy.*Count"
+      ],
+      "before": "new Intl.NumberFormat(language)",
+      "after": "localizedNumberFormat(language)",
+      "reason": "Pashto counts printed Latin digits beside Eastern Arabic-Indic dates and Pashto copy numerals (Mission 26 defect M26-D08, observed as 'له 1 پاڼې څخه 1 پاڼه'). One formatter names the numbering system for ps so no surface can disagree with another.",
+      "verifyAbsentModuleScope": "new Intl.NumberFormat(",
+      "verified": true,
+      "problems": []
+    },
+    {
+      "id": "M31-P03",
+      "files": [
+        "src/auth-copy.js"
+      ],
+      "keys": [
+        "authCopy.ps.showLabel"
+      ],
+      "before": "پټنوم وښایاست",
+      "after": "پټنوم وښایئ",
+      "reason": "Misspelt Pashto imperative in an accessible name; the standard polite imperative ends in ئ, as the repository worksheet already proposed. A screen reader reads this label aloud.",
+      "verifyAbsent": "پټنوم وښایاست",
+      "verifyPresent": "پټنوم وښایئ",
+      "verified": true,
+      "problems": []
+    },
+    {
+      "id": "M31-P04",
+      "files": [
+        "src/dashboard-copy.js"
+      ],
+      "keys": [
+        "dashboardCopy.ps.planTaskMarkDone",
+        "dashboardCopy.ps.planTaskMarkOpen"
+      ],
+      "before": "کار بشپړ وښایاست / کار نابشپړ وښایاست",
+      "after": "کار بشپړ وښایئ / کار نابشپړ وښایئ",
+      "reason": "Same misspelt imperative as M31-P03, in two button labels that toggle a personal task's state.",
+      "verifyAbsent": "کار بشپړ وښایاست",
+      "verifyPresent": "کار بشپړ وښایئ",
+      "verified": true,
+      "problems": []
+    },
+    {
+      "id": "M31-P05",
+      "fromAudit": "Mission 29 U01 (critical, inverted meaning)",
+      "files": [
+        "src/verifications.js"
+      ],
+      "keys": [
+        "verificationCopy.ps.referenceHint"
+      ],
+      "before": "تر څو بیا یې ولیکئ.",
+      "after": "تر څو بیا یې ونه لیکئ.",
+      "reason": "The task quoted بیا یې ولیکئ, which reads as a command to enter it again; the sentence promises the opposite. One negation particle restores the promise, and the string is now registered (addedInMission31).",
+      "verifyAbsent": "تر څو بیا یې ولیکئ.",
+      "verifyPresent": "تر څو بیا یې ونه لیکئ.",
+      "verified": true,
+      "problems": []
+    },
+    {
+      "id": "M31-P06",
+      "fromAudit": "Mission 29 U05 (high, Pashto gender)",
+      "files": [
+        "src/verifications.js"
+      ],
+      "keys": [
+        "verificationCopy.ps.verifiedLocked"
+      ],
+      "before": "د صادرونکي تاییدشوی پایله لغوه کېدلی نشي.",
+      "after": "د صادرونکي تایید شوې پایله لغوه کېدای نه شي.",
+      "reason": "پایله is feminine, so the adjective is تایید شوې and the verb agrees as کېدای نه شي. The string is now registered (addedInMission31).",
+      "verifyAbsent": "تاییدشوی پایله لغوه کېدلی نشي",
+      "verifyPresent": "تایید شوې پایله لغوه کېدای نه شي",
+      "verified": true,
+      "problems": []
+    },
+    {
+      "id": "M31-P07",
+      "fromAudit": "Mission 29 rows 104, 106, 108, 109, 119, 121 and U03 (semantic, grammar)",
+      "files": [
+        "src/dashboard-copy.js"
+      ],
+      "keys": [
+        "dashboardCopy.fa.planSupply",
+        "dashboardCopy.fa.planReturnNote",
+        "dashboardCopy.ps.planStatusSubmitted",
+        "dashboardCopy.ps.planStatusAdmission",
+        "dashboardCopy.ps.planStatusNote",
+        "dashboardCopy.ps.planEvidence.degree_document"
+      ],
+      "before": "افزودن یا اصلاح این مدرک / در حال افزودن مدرک برای / ستاسو په وینا ولېږل شو / ستاسو په وینا منل تایید شول / منل نه تاییدوي / د سند سند یا ترانسکریپټ",
+      "after": "افزودن یا اصلاح این شواهد / در حال افزودن شواهد برای / ستاسو په وینا وسپارل شو / ستاسو په وینا شمولیت تایید شو / شمولیت نه تاییدوي / تحصیلي سند یا ترانسکریپټ",
+      "reason": "Separates evidence (شواهد) from document (مدرک/سند), removes the duplicated سند, and uses the application-submission and admission verbs consistent with the plan record. The six language values in the registry were updated with them.",
+      "verifyAbsent": "د سند سند یا ترانسکریپټ",
+      "verified": true,
+      "problems": []
+    },
+    {
+      "id": "M31-P08",
+      "fromAudit": "Mission 29 row 168 (semantic, FA record vs degree)",
+      "files": [
+        "src/gap-actions.js"
+      ],
+      "keys": [
+        "actionText.fa.check_stated_minimum"
+      ],
+      "before": "مدرک شما پایین‌تر از حداقل اعلام‌شده در این منبع است.",
+      "after": "سابقهٔ تحصیلی شما پایین‌تر از حداقل اعلام‌شده در این منبع است.",
+      "reason": "The English sentence is about the student's record (GPA/scores), not a document or a degree; سابقهٔ تحصیلی is the Afghan Dari term for academic record.",
+      "verifyAbsent": "مدرک شما پایین‌تر از حداقل",
+      "verified": true,
+      "problems": []
+    },
+    {
+      "id": "M31-P09",
+      "fromAudit": "Mission 29 rows 092 and U11/U12 (critical FA meaning, PS gender)",
+      "files": [
+        "src/research-copy.js"
+      ],
+      "keys": [
+        "researchCopy.fa.eligibilityEligible",
+        "researchCopy.ps.eligibilityEligible"
+      ],
+      "before": "شرایط پذیرش متقاضیان افغان ... / کتل شوې ده",
+      "after": "واجد شرایط بودن متقاضیان افغان ... / کتل شوی دی",
+      "reason": "شرایط پذیرش means admission conditions, not applicant eligibility; the registry already carried واجد شرایط بودن, so the shipped FA string was aligned with it. Pashto وړتوب is masculine, so کتل شوی دی.",
+      "verifyAbsent": "شرایط پذیرش متقاضیان افغان",
+      "verified": true,
+      "problems": []
+    },
+    {
+      "id": "M31-P10",
+      "fromAudit": "Mission 29 U04 (high, accessibility label)",
+      "files": [
+        "src/home-shell.js"
+      ],
+      "keys": [
+        "homeShell.ps.navLabel"
+      ],
+      "before": "اصلي تګلاره",
+      "after": "اصلي لارښود",
+      "reason": "تګلاره means policy or strategy; the aria-label names the main navigation landmark to a screen reader. Recorded as an unregistered finding, not a registry row.",
+      "verifyAbsent": "'اصلي تګلاره'",
+      "verifyPresent": "'اصلي لارښود'",
+      "verified": true,
+      "problems": []
+    },
+    {
+      "id": "M31-P11",
+      "fromAudit": "Mission 29 U02 (high, spelling)",
+      "files": [
+        "src/sign-in-action.js"
+      ],
+      "keys": [
+        "signInActionCopy.ps.checking"
+      ],
+      "before": "دا حساب کتنل کېږي…",
+      "after": "دا حساب کتل کېږي…",
+      "reason": "Spelling typo in a status line that is announced while the account is being checked. Recorded as an unregistered finding, not a registry row.",
+      "verifyAbsent": "دا حساب کتنل کېږي",
+      "verifyPresent": "دا حساب کتل کېږي",
+      "verified": true,
+      "problems": []
+    },
+    {
+      "id": "M31-P12",
+      "fromAudit": "Mission 29 U14 (high, hardcoded English accessible name)",
+      "files": [
+        "src/hero-instrument.js"
+      ],
+      "keys": [
+        "homeCopy.en.instrument.paperAria",
+        "homeCopy.fa.instrument.paperAria",
+        "homeCopy.ps.instrument.paperAria"
+      ],
+      "before": "aria-label=\"Sample academic transcript from Kabul University\" (English in every locale); the copy lived in hero-instrument.js, not in home-copy.js",
+      "after": "aria-label=\"${esc(t.paperAria)}\" in src/hero-instrument.js, reading instrument.paperAria from src/home-copy.js in en, fa and ps",
+      "reason": "The SVG figure on the hero is an image with role=img; its accessible name was hardcoded English, so a Persian or Pashto screen reader announced the document in English. The label now comes from the instrument dictionary in the page's own language, using دانشگاه in Persian and پوهنتون in Pashto. Copy only; no layout or visual change. Recounted: 316 pending rows; the new key is recorded as an unregistered finding.",
+      "verifyAbsent": "aria-label=\"Sample academic transcript from Kabul University\"",
+      "verifyPresent": "aria-label=\"${esc(t.paperAria)}\"",
+      "verified": true,
+      "problems": []
+    }
+  ],
+  "patchesVerified": true,
+  "unregisteredFindings": {
+    "checked": 27,
+    "unregistered": 1,
+    "captured": 27,
+    "items": [
+      {
+        "source": "src/dashboard-copy.js",
+        "key": "savedReconcileTitle",
+        "introducedBy": "Mission 27",
+        "note": "Erasure confirmation heading; the one screen that asks for a choice that can restore or discard records.",
+        "registered": true,
+        "captured": {
+          "en": "Saved scholarships need your choice",
+          "fa": "بورسیه‌های ذخیره‌شده به انتخاب شما نیاز دارند",
+          "ps": "ساتل شوي بورسونه ستاسو انتخاب ته اړتیا لري"
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/dashboard-copy.js",
+        "key": "savedReconcileBody",
+        "introducedBy": "Mission 27",
+        "note": "Explains which server erasure the local records may predate; carries the {date} placeholder.",
+        "registered": true,
+        "captured": {
+          "en": "Your account data was erased on the server on {date}. This device still has saved scholarships that are not on the server. We cannot tell whether they were saved before or after that erasure. Choose whether to keep them and sync them to your account, or remove them from this device.",
+          "fa": "اطلاعات حساب شما در تاریخ {date} در سرور حذف شد. این دستگاه هنوز بورسیه‌های ذخیره‌شده‌ای دارد که در سرور نیستند. نمی‌توانیم تشخیص دهیم که پیش از آن حذف ذخیره شده‌اند یا پس از آن. انتخاب کنید که آن‌ها را نگه دارید و با حساب شما همگام کنید یا از این دستگاه حذف کنید.",
+          "ps": "ستاسو د حساب معلومات په سرور کې په {date} نېټه ړنګ شول. په دې وسیله کې لا هغه ساتل شوي بورسونه شته چې په سرور کې نشته. موږ نشو کولی وپېژنو چې دوی له هغه ړنګېدو مخکې ساتل شوي یا وروسته. وټاکئ چې دوی وساتئ او له خپل حساب سره یې همغږي کړئ، که یې له دې وسیلې څخه ړنګ کړئ."
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/dashboard-copy.js",
+        "key": "savedReconcileKeep",
+        "introducedBy": "Mission 27",
+        "note": "Positive choice button.",
+        "registered": true,
+        "captured": {
+          "en": "Keep and sync to my account",
+          "fa": "نگه داشتن و همگام‌سازی با حساب من",
+          "ps": "ساتل او له حساب سره همغږي کول"
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/dashboard-copy.js",
+        "key": "savedReconcileKeepNote",
+        "introducedBy": "Mission 27",
+        "note": "States that kept records may return to the account.",
+        "registered": true,
+        "captured": {
+          "en": "This syncs your local saved scholarships to your account as new saves. Records from before the erasure may return to your account.",
+          "fa": "با این کار بورسیه‌های ذخیره‌شدهٔ محلی به‌عنوان ذخیره‌های تازه با حساب شما همگام می‌شوند. ممکن است موارد مربوط به پیش از حذف دوباره در حساب شما ظاهر شوند.",
+          "ps": "د دې په کولو سره ستاسو محلي ساتل شوي بورسونه د نویو ساتلو په توګه له حساب سره همغږي کېږي. ښايي له ړنګېدو مخکې موارد بیرته ستاسو حساب ته راشي."
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/dashboard-copy.js",
+        "key": "savedReconcileDiscard",
+        "introducedBy": "Mission 27",
+        "note": "Destructive-looking choice button.",
+        "registered": true,
+        "captured": {
+          "en": "Discard local saved scholarships",
+          "fa": "حذف بورسیه‌های ذخیره‌شدهٔ محلی",
+          "ps": "محلي ساتل شوي بورسونه ړنګول"
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/dashboard-copy.js",
+        "key": "savedReconcileDiscardNote",
+        "introducedBy": "Mission 27",
+        "note": "States that discarding never changes the server account.",
+        "registered": true,
+        "captured": {
+          "en": "This removes the saved scholarships from this device only. Your account on the server is not changed.",
+          "fa": "این کار فقط فهرست ذخیره‌شده‌ها را از این دستگاه حذف می‌کند. حساب شما در سرور تغییر نمی‌کند.",
+          "ps": "دا یوازې له دې وسیلې څخه ساتل شوي بورسونه ړنګوي. په سرور کې ستاسو حساب نه بدلېږي."
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/dashboard-copy.js",
+        "key": "accessUnverifiedTitle",
+        "introducedBy": "Mission 27",
+        "note": "Restricted dashboard notice for an unverified email.",
+        "registered": true,
+        "captured": {
+          "en": "Verify your email to continue",
+          "fa": "برای ادامه نشانی ایمیل را تأیید کنید",
+          "ps": "د دوام لپاره خپل برېښنالیک تایید کړئ"
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/dashboard-copy.js",
+        "key": "accessUnverifiedBody",
+        "introducedBy": "Mission 27",
+        "note": "Separates email verification from pilot enrolment.",
+        "registered": true,
+        "captured": {
+          "en": "Your sign-in worked, but your email address is not verified yet. Open the verification link sent to your email, then select “I have verified it”. Dashboard tools open only after email verification and pilot enrolment.",
+          "fa": "ورود شما موفق بود، اما نشانی ایمیل هنوز تأیید نشده است. پیوند تأییدی را که به ایمیل شما فرستادیم باز کنید و سپس «تأیید کرده‌ام» را بزنید. ابزارهای داشبورد فقط پس از تأیید ایمیل و ثبت در برنامهٔ آزمایشی باز می‌شوند.",
+          "ps": "ننوتل بریالي شو، خو ستاسو برېښنالیک پته لا نه ده تایید شوې. هغه تاییدي لینک پرانیزئ چې ستاسو برېښنالیک ته لېږل شوی، بیا «ما تایید کړی» وټاکئ. د ډشبورډ وسایل یوازې له برېښنالیک تایید او ازمېښتي پروګرام کې له ثبت وروسته خلاصېږي."
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/dashboard-copy.js",
+        "key": "accessNotEnrolledTitle",
+        "introducedBy": "Mission 27",
+        "note": "Restricted dashboard notice for a verified but unenrolled account.",
+        "registered": true,
+        "captured": {
+          "en": "This account is not enrolled in the pilot",
+          "fa": "این حساب در برنامهٔ آزمایشی ثبت نشده است",
+          "ps": "دا حساب په ازمېښتي پروګرام کې نه دی ثبت شوی"
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/dashboard-copy.js",
+        "key": "accessNotEnrolledBody",
+        "introducedBy": "Mission 27",
+        "note": "Names the private tools that stay closed.",
+        "registered": true,
+        "captured": {
+          "en": "Your email is verified, but this account is not enrolled in the invitation-only pilot. Private tools, saved account sync and documents stay off. Ask the person who invited you to enrol this exact address, then select “Check pilot access”.",
+          "fa": "ایمیل شما تأیید شده است، اما این حساب در برنامهٔ آزمایشی دعوتی ثبت نشده است. ابزارهای خصوصی، همگام‌سازی حساب و اسناد خاموش می‌مانند. از کسی که شما را دعوت کرده بخواهید همین نشانی را ثبت کند و سپس «بررسی دوبارهٔ دسترسی آزمایشی» را بزنید.",
+          "ps": "ستاسو برېښنالیک تایید شوی، خو دا حساب په بلنې ازمېښتي پروګرام کې نه دی ثبت شوی. شخصي وسایل، د حساب همغږي او اسناد بندې پاتې کېږي. له هغه چا وغواړئ چې تاسو یې بللي دي همدا پته ثبت کړي، بیا «د ازمېښتي لاسرسي بیا کتنه» وټاکئ."
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/dashboard-copy.js",
+        "key": "accessCheckingTitle",
+        "introducedBy": "Mission 27",
+        "note": "Transient capability-check notice.",
+        "registered": true,
+        "captured": {
+          "en": "Checking pilot access…",
+          "fa": "در حال بررسی دسترسی آزمایشی…",
+          "ps": "ازمېښتي لاسرسی کتل کېږي…"
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/dashboard-copy.js",
+        "key": "accessCheckingBody",
+        "introducedBy": "Mission 27",
+        "note": "Transient capability-check explanation.",
+        "registered": true,
+        "captured": {
+          "en": "Waiting for the BursYar server to confirm whether this account is enrolled in the pilot. If the server does not answer, check your connection and try again.",
+          "fa": "در انتظار پاسخ سرور بورس‌یار برای تأیید ثبت این حساب در برنامهٔ آزمایشی. اگر سرور پاسخ نداد، اتصال خود را بررسی کنید و دوباره تلاش کنید.",
+          "ps": "د بورس‌یار سرور ځواب ته انتظار کېږي چې دا حساب په ازمېښتي پروګرام کې ثبت دی که نه. که سرور ځواب ورنه کړ، خپله اړیکه وګورئ او بیا هڅه وکړئ."
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/dashboard-copy.js",
+        "key": "accessUnavailableTitle",
+        "introducedBy": "Mission 27",
+        "note": "Server did not confirm pilot enrolment.",
+        "registered": true,
+        "captured": {
+          "en": "Pilot access could not be confirmed",
+          "fa": "دسترسی آزمایشی تأیید نشد",
+          "ps": "ازمېښتي لاسرسی تایید نه شو"
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/dashboard-copy.js",
+        "key": "accessUnavailableBody",
+        "introducedBy": "Mission 27",
+        "note": "Retry guidance for an unconfirmed capability check.",
+        "registered": true,
+        "captured": {
+          "en": "The dashboard could not check whether this account is enrolled in the pilot. Check your connection, then try again.",
+          "fa": "داشبورد نتوانست بررسی کند که این حساب در برنامهٔ آزمایشی ثبت شده است یا نه. اتصال خود را بررسی کنید و دوباره تلاش کنید.",
+          "ps": "ډشبورډ ونه کولی وګوري چې دا حساب په ازمېښتي پروګرام کې ثبت دی که نه. خپله اړیکه وګورئ، بیا هڅه وکړئ."
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/dashboard-copy.js",
+        "key": "accessAccountNote",
+        "introducedBy": "Mission 27",
+        "note": "Says what stays available while private tools are closed.",
+        "registered": true,
+        "captured": {
+          "en": "Private profile details, data download and deletion open only after the server confirms pilot enrolment. Your sign-in and verification settings stay available here.",
+          "fa": "جزئیات خصوصی پروفایل، دانلود داده‌ها و حذف اطلاعات فقط پس از تأیید ثبت در برنامهٔ آزمایشی توسط سرور باز می‌شوند. تنظیمات ورود و تأیید شما همین‌جا در دسترس است.",
+          "ps": "د پروفایل شخصي توضیحات، د معلوماتو ډاونلوډ او حذف یوازې هغه وخت خلاصېږي چې سرور په ازمېښتي پروګرام کې ثبت تایید کړي. ستاسو د ننوتلو او تایید تنظیمات دلته لاسرسی وړ پاتې کېږي."
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/dashboard-copy.js",
+        "key": "planTaskMarkDone",
+        "introducedBy": "pre-Mission 27",
+        "note": "Task-state button label; unregistered and misspelt until M31-P04.",
+        "registered": true,
+        "captured": {
+          "en": "Mark task complete",
+          "fa": "علامت‌گذاری کار به‌عنوان انجام‌شده",
+          "ps": "کار بشپړ وښایئ"
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/dashboard-copy.js",
+        "key": "planTaskMarkOpen",
+        "introducedBy": "pre-Mission 27",
+        "note": "Task-state button label; unregistered and misspelt until M31-P04.",
+        "registered": true,
+        "captured": {
+          "en": "Mark task incomplete",
+          "fa": "علامت‌گذاری کار به‌عنوان انجام‌نشده",
+          "ps": "کار نابشپړ وښایئ"
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/auth-status.js",
+        "key": "verificationTooManyTitle",
+        "introducedBy": "Mission 27",
+        "note": "Authentication cooldown heading.",
+        "registered": true,
+        "captured": {
+          "en": "Please wait before requesting another verification email",
+          "fa": "پیش از درخواست دوبارهٔ ایمیل تأیید کمی صبر کنید",
+          "ps": "د بل تایید برېښنالیک غوښتنې دمخه لږ صبر وکړئ"
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/auth-status.js",
+        "key": "verificationTooManyBody",
+        "introducedBy": "Mission 27",
+        "note": "Cooldown guidance; must not invite an immediate retry.",
+        "registered": true,
+        "captured": {
+          "en": "The verification service received too many requests for ${email}. Wait a few minutes before requesting another link. If an earlier email arrived, open its link and select “I have verified it”.",
+          "fa": "سرویس تأیید درخواست‌های بیش از حد برای ${email} دریافت کرد. چند دقیقه صبر کنید و سپس پیوند تازه بخواهید. اگر ایمیل قبلی رسیده است، پیوند آن را باز کنید و «تأیید کرده‌ام» را بزنید.",
+          "ps": "د تایید خدمت د ${email} لپاره ډېرې غوښتنې ترلاسه کړې. څو دقیقې صبر وکړئ، بیا بل لینک وغواړئ. که مخکینی برېښنالیک در رسېدلی وي، لینک یې پرانیزئ او «ما تایید کړی» وټاکئ."
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/documents.js",
+        "key": "pdfPasswordProtected",
+        "introducedBy": "Mission 27",
+        "note": "Distinct error for an encrypted PDF.",
+        "registered": true,
+        "captured": {
+          "en": "This PDF is password-protected. Remove the password or export an unlocked copy, then try again. BursYar cannot open encrypted PDFs.",
+          "fa": "این PDF با گذرواژه محافظت می‌شود. گذرواژه را حذف کنید یا نسخهٔ بدون قفل صادر کنید و دوباره تلاش کنید. بورس‌یار نمی‌تواند PDFهای رمزگذاری‌شده را باز کند.",
+          "ps": "دا PDF په تېرنوسه خوندي دی. تېرنوسه لرې کړئ یا بې قفلې کاپي جوړه کړئ، بیا بیا هڅه وکړئ. بورس‌یار د رمز شویو PDFونو خلاصول نشي کولی."
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/documents.js",
+        "key": "renderScanPage",
+        "introducedBy": "Mission 27",
+        "note": "OCR rendering progress with {page} and {total} numerals.",
+        "registered": true,
+        "captured": {
+          "en": "Rendering scan page {page} of {total}…",
+          "fa": "آماده‌سازی صفحهٔ اسکن‌شدهٔ {page} از {total}…",
+          "ps": "د {total} سکن پاڼو له {page} پاڼه انځور کول کېږي…"
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/documents.js",
+        "key": "extractOcrProgress",
+        "introducedBy": "Mission 27",
+        "note": "OCR reading progress with {page} and {total} numerals.",
+        "registered": true,
+        "captured": {
+          "en": "Reading scan page {page} of {total}…",
+          "fa": "خواندن صفحهٔ اسکن‌شدهٔ {page} از {total}…",
+          "ps": "د {total} سکن پاڼو له {page} پاڼه لوستل کېږي…"
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/documents.js",
+        "key": "extractProgress",
+        "introducedBy": "pre-Mission 27",
+        "note": "Text extraction progress; the page-count surface the Pashto numeral finding was observed on.",
+        "registered": true,
+        "captured": {
+          "en": "Extracting page {page} of {total}…",
+          "fa": "استخراج صفحهٔ {page} از {total}…",
+          "ps": "د {total} پاڼو له {page} پاڼه ایستل کېږي…"
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/documents.js",
+        "key": "partialExtraction",
+        "introducedBy": "Mission 27",
+        "note": "Partial-extraction notice with page words.",
+        "registered": true,
+        "captured": {
+          "en": "Partial extraction: only {pageWord} {pages} of {total} {aux} extracted. Other pages are not included.",
+          "fa": "استخراج جزئی: فقط {pageWord} {pages} از {total} استخراج شد. صفحه‌های دیگر شامل نیست.",
+          "ps": "جزوي ایستل: یوازې {pageWord} {pages} له {total} {totalWord} ایستل شوې. نورې پاڼې نه دي شاملې."
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/documents.js",
+        "key": "emptyPagesNote",
+        "introducedBy": "Mission 27",
+        "note": "Blank-page count notice.",
+        "registered": true,
+        "captured": {
+          "en": "{count} selected {pageWord} returned no text and {be} left blank.",
+          "fa": "{count} {pageWord} انتخاب‌شده متنی نداشت و خالی مانده است.",
+          "ps": "{count} ټاکل شوې {pageWord} متن ونه لرل او خالي پاتې شوې."
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/documents.js",
+        "key": "pageProvenance",
+        "introducedBy": "Mission 27",
+        "note": "Per-page provenance line.",
+        "registered": true,
+        "captured": {
+          "en": "PDF: {total} {pageWord} · extracted {selected} ({mode})",
+          "fa": "PDF: {total} {pageWord} · استخراج‌شده: {selected} ({mode})",
+          "ps": "PDF: {total} {pageWord} · ایستل شوې: {selected} ({mode})"
+        },
+        "captureProblem": null
+      },
+      {
+        "source": "src/home-copy.js",
+        "key": "paperAria",
+        "introducedBy": "Mission 31",
+        "note": "Accessible name of the hero instrument's sample-transcript image, localized in EN, FA and PS (M31-P12).",
+        "registered": false,
+        "captured": {
+          "en": "Sample academic transcript from Kabul University",
+          "fa": "نمونهٔ ترانسکریپت تحصیلی از دانشگاه کابل",
+          "ps": "د کابل پوهنتون د تحصیلي کارنامې بېلګه"
+        },
+        "captureProblem": null
+      }
+    ]
+  },
+  "registeredRowsVerified": true,
+  "registeredRowProblems": [],
+  "placeholderDrift": [],
+  "numerals": {
+    "fa": {
+      "strings": 316,
+      "withEasternDigits": 22,
+      "withLatinDigits": 0
+    },
+    "ps": {
+      "strings": 316,
+      "withEasternDigits": 23,
+      "withLatinDigits": 0
+    }
+  },
+  "terminology": [
+    {
+      "id": "T-01",
+      "concept": "University",
+      "rule": "Owner decision (Mission 31): Persian/Dari keeps دانشگاه; Pashto keeps پوهنتون. Mission 29 rows that proposed پوهنتون in Persian are adjusted, not applied. Official institution names stay in their source language.",
+      "fa": {
+        "approved": [
+          "دانشگاه"
+        ],
+        "approvedCount": 1,
+        "competing": [
+          "پوهنتون"
+        ],
+        "competingCount": 0
+      },
+      "ps": {
+        "approved": [
+          "پوهنتون"
+        ],
+        "approvedCount": 1,
+        "competing": [
+          "دانشگاه"
+        ],
+        "competingCount": 0
+      }
+    },
+    {
+      "id": "T-02",
+      "concept": "Scholarship",
+      "rule": "Review preference بورس تحصیلی; the shipped compound بورسیه is not replaced blindly.",
+      "fa": {
+        "approved": [
+          "بورس تحصیلی",
+          "بورسیه"
+        ],
+        "approvedCount": 25,
+        "competing": [
+          "سکالرشیپ"
+        ],
+        "competingCount": 0
+      },
+      "ps": {
+        "approved": [
+          "بورس"
+        ],
+        "approvedCount": 41,
+        "competing": [
+          "سکالرشیپ"
+        ],
+        "competingCount": 1
+      }
+    },
+    {
+      "id": "T-03",
+      "concept": "Bachelor",
+      "rule": "Review preference لیسانس; کارشناسی is the Iranian form.",
+      "fa": {
+        "approved": [
+          "لیسانس"
+        ],
+        "approvedCount": 1,
+        "competing": [
+          "کارشناسی"
+        ],
+        "competingCount": 0
+      },
+      "ps": {
+        "approved": [
+          "لیسانس",
+          "لېسانس"
+        ],
+        "approvedCount": 1,
+        "competing": [
+          "بکلوریا"
+        ],
+        "competingCount": 0
+      }
+    },
+    {
+      "id": "T-04",
+      "concept": "Master",
+      "rule": "Review preference ماستری; کارشناسی ارشد is the Iranian form.",
+      "fa": {
+        "approved": [
+          "ماستری"
+        ],
+        "approvedCount": 1,
+        "competing": [
+          "کارشناسی ارشد",
+          "فوق لیسانس"
+        ],
+        "competingCount": 0
+      },
+      "ps": {
+        "approved": [
+          "ماسټري"
+        ],
+        "approvedCount": 1,
+        "competing": [],
+        "competingCount": 0
+      }
+    },
+    {
+      "id": "T-05",
+      "concept": "Doctorate",
+      "rule": "Review preference دوکتورا.",
+      "fa": {
+        "approved": [
+          "دوکتورا"
+        ],
+        "approvedCount": 2,
+        "competing": [
+          "دکتری"
+        ],
+        "competingCount": 0
+      },
+      "ps": {
+        "approved": [
+          "دوکتورا"
+        ],
+        "approvedCount": 2,
+        "competing": [
+          "ډاکټري"
+        ],
+        "competingCount": 0
+      }
+    },
+    {
+      "id": "T-06",
+      "concept": "Dashboard",
+      "rule": "Review preference داشبورد. Pashto uses both ډشبورډ and کاري پاڼه; flagged, not substituted.",
+      "fa": {
+        "approved": [
+          "داشبورد"
+        ],
+        "approvedCount": 2,
+        "competing": [
+          "پیشخوان"
+        ],
+        "competingCount": 4
+      },
+      "ps": {
+        "approved": [
+          "ډشبورډ"
+        ],
+        "approvedCount": 2,
+        "competing": [
+          "کاري پاڼه"
+        ],
+        "competingCount": 2
+      }
+    },
+    {
+      "id": "T-07",
+      "concept": "GPA",
+      "rule": "Review preference اوسط نمرات (GPA); معدل stays where the shipped copy and glossary use it.",
+      "fa": {
+        "approved": [
+          "اوسط نمرات",
+          "معدل"
+        ],
+        "approvedCount": 1,
+        "competing": [
+          "ریزنمرات"
+        ],
+        "competingCount": 0
+      },
+      "ps": {
+        "approved": [
+          "اوسط نمره",
+          "اوسط نمرات"
+        ],
+        "approvedCount": 0,
+        "competing": [],
+        "competingCount": 0
+      }
+    },
+    {
+      "id": "T-08",
+      "concept": "Tuition fee",
+      "rule": "Review preference فیس تحصیلی; شهریه is the Iranian form.",
+      "fa": {
+        "approved": [
+          "فیس تحصیلی"
+        ],
+        "approvedCount": 0,
+        "competing": [
+          "شهریه"
+        ],
+        "competingCount": 1
+      },
+      "ps": {
+        "approved": [
+          "د زده‌کړې فیس"
+        ],
+        "approvedCount": 0,
+        "competing": [],
+        "competingCount": 0
+      }
+    },
+    {
+      "id": "T-09",
+      "concept": "Transcript",
+      "rule": "Review preference ترانسکریپت نمرات; ریزنمرات is the Iranian form.",
+      "fa": {
+        "approved": [
+          "ترانسکریپت نمرات",
+          "ترانسکریپت"
+        ],
+        "approvedCount": 0,
+        "competing": [
+          "ریزنمرات"
+        ],
+        "competingCount": 0
+      },
+      "ps": {
+        "approved": [
+          "ترانسکریپټ"
+        ],
+        "approvedCount": 0,
+        "competing": [],
+        "competingCount": 0
+      }
+    },
+    {
+      "id": "T-10",
+      "concept": "Email address",
+      "rule": "Review preference آدرس ایمیل. The shipped copy mostly says ایمیل; flagged for the reviewer instead of a global substitution.",
+      "fa": {
+        "approved": [
+          "ایمیل",
+          "نشانی ایمیل"
+        ],
+        "approvedCount": 33,
+        "competing": [
+          "آدرس ایمیل"
+        ],
+        "competingCount": 0
+      },
+      "ps": {
+        "approved": [
+          "برېښنالیک"
+        ],
+        "approvedCount": 25,
+        "competing": [
+          "ایمیل"
+        ],
+        "competingCount": 0
+      }
+    },
+    {
+      "id": "T-11",
+      "concept": "Link",
+      "rule": "Review preference لینک. Persian ships پیوند everywhere; changing it is a copy decision, not a defect.",
+      "fa": {
+        "approved": [
+          "پیوند"
+        ],
+        "approvedCount": 19,
+        "competing": [
+          "لینک"
+        ],
+        "competingCount": 0
+      },
+      "ps": {
+        "approved": [
+          "لینک"
+        ],
+        "approvedCount": 19,
+        "competing": [
+          "تړونی"
+        ],
+        "competingCount": 0
+      }
+    },
+    {
+      "id": "T-12",
+      "concept": "Password",
+      "rule": "Review preference رمز عبور; Pashto keeps پټنوم.",
+      "fa": {
+        "approved": [
+          "رمز عبور"
+        ],
+        "approvedCount": 20,
+        "competing": [
+          "پاسورد"
+        ],
+        "competingCount": 0
+      },
+      "ps": {
+        "approved": [
+          "پټنوم"
+        ],
+        "approvedCount": 20,
+        "competing": [
+          "پاسورډ"
+        ],
+        "competingCount": 0
+      }
+    },
+    {
+      "id": "T-13",
+      "concept": "National ID",
+      "rule": "Review preference تذکره, the document Afghan applicants hold.",
+      "fa": {
+        "approved": [
+          "تذکره"
+        ],
+        "approvedCount": 0,
+        "competing": [
+          "کارت هویت",
+          "شناسه ملی"
+        ],
+        "competingCount": 0
+      },
+      "ps": {
+        "approved": [
+          "تذکره"
+        ],
+        "approvedCount": 0,
+        "competing": [
+          "د هویت کارت"
+        ],
+        "competingCount": 0
+      }
+    }
+  ],
+  "worksheets": [
+    "docs/mission31/DARI-HUMAN-REVIEW.tsv",
+    "docs/mission31/PASHTO-HUMAN-REVIEW.tsv"
+  ],
+  "approvalRule": "An authorized fluent human must supply reviewer identity and timestamp per row. No automated pass, including this one, approves a translation."
+}
