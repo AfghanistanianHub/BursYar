@@ -18,7 +18,7 @@ To: Mission 28 hosted acceptance (Google Antigravity)
 
 ## 2. Protected preview and review backend
 
-The candidate branch triggers the existing Vercel preview build. The exact preview URL, deployment ID and deployment SHA are recorded in `PROTECTED-PREVIEW-RUNBOOK.md` and `RELEASE-CANDIDATE.md`. The project keeps Vercel Authentication enabled on all deployments; do not bypass, disable or share protection credentials.
+The candidate branch triggers the existing Vercel preview build when pushed. The exact preview URL, deployment ID and deployment SHA are recorded in `PROTECTED-PREVIEW-RUNBOOK.md`, `RELEASE-CANDIDATE.md` and `evidence/raw/preview-deployment.md` in the delivery docs commit. The project keeps Vercel Authentication enabled on all deployments; do not bypass, disable or share protection credentials.
 
 - Vercel project `bursyar` (`prj_doNm7kwcWaHXg66t1bJOfEo3XRTQ`), team `team_Y05xe0lqP2ATXkB4JLUNycKQ`.
 - `vercel.json` routes every non-production host's `/api/*` and `/health` to the isolated review backend `https://bursyar-release-review.onrender.com`; production `bursyar.vercel.app` keeps `https://bursyar-api.onrender.com` and is out of scope.

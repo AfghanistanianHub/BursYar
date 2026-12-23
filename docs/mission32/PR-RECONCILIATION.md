@@ -75,7 +75,7 @@ No historical commit was duplicated. No older or superseded pull request was mer
 | #191 | Its single commit is already in the candidate. Superseded by the consolidated draft PR; do not merge separately. |
 | #192 | All seven commits are already in the candidate. Superseded by the consolidated draft PR; do not merge separately. |
 | #193 | All twenty-four commits are already in the candidate. Superseded by the consolidated draft PR; do not merge separately. |
-| Mission 32 consolidated draft | Opened against `mission24/functional-remediation` (the release-candidate branch named in the Mission 27 handoff). It contains #190's branch plus #191, #192, #193 and the Mission 32 closure; keep draft, do not merge to `main`, do not publish. |
+| Mission 32 consolidated draft | To be opened against `mission24/functional-remediation` (the release-candidate branch named in the Mission 27 handoff) when the branch is pushed; PR number/link and live head are recorded here and in the final handoff once created. It contains #190's branch plus #191, #192, #193 and the Mission 32 closure; keep draft, do not merge to `main`, do not publish. |
 
 The Mission 32 draft PR number, link and live head SHA are on the PR page and in the final handoff message. No existing PR was closed, edited, merged or force-pushed by Mission 32.
 

@@ -78,7 +78,7 @@ Follow `VERIFICATION-RESULTS.md` for the emulator/browser commands and exact env
 Do not treat these as verified:
 
 1. **Hosted acceptance not performed in Mission 32.** Vercel SSO and interactive Google OAuth are human/owner gates; the candidate preview was not exercised. Mission 28 performs hosted acceptance separately.
-2. **Human translation approval is 0 rows.** All 317 rows are `PENDING_HUMAN_REVIEW`; Mission 29 reconciliation was applied by hand from an attachment and the truncated manifest was reconstructed in `docs/mission29/MISSION29-PATCH-MANIFEST.json` — verify the recorded accepted patches against source rather than assuming an automated audit rerun.
+2. **Human translation approval is 0 rows.** The registry file declares `status: PENDING_HUMAN_REVIEW` and all 317 rows keep row-level `status: PENDING` (both worksheets render `PENDING_HUMAN_REVIEW`); Mission 29 reconciliation was applied by hand from an attachment and the truncated manifest was reconstructed in `docs/mission29/MISSION29-PATCH-MANIFEST.json` — verify the recorded accepted patches against source rather than assuming an automated audit rerun.
 3. **Manual screen-reader testing not performed** (M26-B04).
 4. **Review backend state not re-probed.** Last observed state is from Mission 26 (`dep-dcldfel9fdbs73f0csig`, commit `72d32c6`, persistent SQLite review storage). The candidate backend tree equals `72d32c6`; the review origin/storage/Firebase-domain prerequisites for the candidate preview are owner actions documented in `PROTECTED-PREVIEW-RUNBOOK.md`.
 5. **Optional unit-test skips (5):** real Presidio (2), Crawl4AI (1), Docling (2) require optional toolchains; GitHub CI installs them in separate jobs. Docs/PDF/OCR coverage outside those optional toolchains was run locally.
