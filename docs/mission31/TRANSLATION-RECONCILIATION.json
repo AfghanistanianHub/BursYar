@@ -2,10 +2,10 @@
   "status": "PENDING_HUMAN_REVIEW",
   "generatedBy": "scripts/mission31-localization-audit.mjs",
   "baseline": "29aa3d2ac0bd2e2c7624ef59bf1ac86c62452ca3",
-  "auditNote": "The Mission 29 audit produced by Google AI Studio (117 files, 287 registered entries, 112 revisions, 175 preservations, 34 unregistered findings, truncated JSON manifest) was not present in this workspace, so its manifest could not be completed from its comparison tables. Every finding recorded here was re-derived from the Mission 27 source and the repository's own registry. Nothing in this file claims the Mission 29 numbers.",
+  "auditNote": "The Mission 29 audit produced by Google AI Studio (117 files, 287 registered entries, 112 revisions, 175 preservations, 34 unregistered findings, truncated JSON manifest) was supplied as an attachment and reconciled against the Mission 27 and Mission 31 source. Every one of the 287 audited rows was compared with the current source and the registry: rows Mission 31 had already repaired keep the Mission 31 value; rows where the audit proposed replacing دانشگاه with پوهنتون in Persian are adjusted to the owner decision (Persian دانشگاه, Pashto پوهنتون); the remaining accepted revisions are applied here and recorded below as patches. Ten previously unregistered strings are now registered (pending rows 314). All AI-assisted copy, including every applied revision, stays PENDING_HUMAN_REVIEW; nothing here claims human approval.",
   "registry": {
     "file": "docs/TRANSLATION-REVIEW.json",
-    "registeredPending": 304,
+    "registeredPending": 314,
     "registryDeclaredStatus": "PENDING_HUMAN_REVIEW",
     "reviewers": [],
     "approved": 0,
@@ -14,9 +14,9 @@
       "src/profile-form.js": 3,
       "src/academic-evidence-form.js": 4,
       "src/local-workflow.js": 45,
-      "src/verifications.js": 6,
+      "src/verifications.js": 8,
       "src/research-copy.js": 4,
-      "src/dashboard-copy.js": 59,
+      "src/dashboard-copy.js": 61,
       "src/plan-action.js": 9,
       "src/research-notes.js": 5,
       "src/personal-details.js": 12,
@@ -27,16 +27,16 @@
       "src/i18n.js": 1,
       "src/source-preview.js": 1,
       "src/analysis-errors.js": 10,
-      "src/auth-copy.js": 92,
+      "src/auth-copy.js": 98,
       "src/sign-in-action.js": 2,
       "src/file-control.js": 2,
       "src/auth-status.js": 2
     }
   },
   "review": {
-    "workbookRows": 304,
-    "annotatedInThisPass": 14,
-    "preserved": 14,
+    "workbookRows": 314,
+    "annotatedInThisPass": 24,
+    "preserved": 24,
     "proposedRevisions": 0,
     "humanDecisions": 0
   },
@@ -117,12 +117,134 @@
       "verifyPresent": "کار بشپړ وښایئ",
       "verified": true,
       "problems": []
+    },
+    {
+      "id": "M31-P05",
+      "fromAudit": "Mission 29 U01 (critical, inverted meaning)",
+      "files": [
+        "src/verifications.js"
+      ],
+      "keys": [
+        "verificationCopy.ps.referenceHint"
+      ],
+      "before": "تر څو بیا یې ولیکئ.",
+      "after": "تر څو بیا یې ونه لیکئ.",
+      "reason": "The task quoted بیا یې ولیکئ, which reads as a command to enter it again; the sentence promises the opposite. One negation particle restores the promise, and the string is now registered (addedInMission31).",
+      "verifyAbsent": "تر څو بیا یې ولیکئ.",
+      "verifyPresent": "تر څو بیا یې ونه لیکئ.",
+      "verified": true,
+      "problems": []
+    },
+    {
+      "id": "M31-P06",
+      "fromAudit": "Mission 29 U05 (high, Pashto gender)",
+      "files": [
+        "src/verifications.js"
+      ],
+      "keys": [
+        "verificationCopy.ps.verifiedLocked"
+      ],
+      "before": "د صادرونکي تاییدشوی پایله لغوه کېدلی نشي.",
+      "after": "د صادرونکي تایید شوې پایله لغوه کېدای نه شي.",
+      "reason": "پایله is feminine, so the adjective is تایید شوې and the verb agrees as کېدای نه شي. The string is now registered (addedInMission31).",
+      "verifyAbsent": "تاییدشوی پایله لغوه کېدلی نشي",
+      "verifyPresent": "تایید شوې پایله لغوه کېدای نه شي",
+      "verified": true,
+      "problems": []
+    },
+    {
+      "id": "M31-P07",
+      "fromAudit": "Mission 29 rows 104, 106, 108, 109, 119, 121 and U03 (semantic, grammar)",
+      "files": [
+        "src/dashboard-copy.js"
+      ],
+      "keys": [
+        "dashboardCopy.fa.planSupply",
+        "dashboardCopy.fa.planReturnNote",
+        "dashboardCopy.ps.planStatusSubmitted",
+        "dashboardCopy.ps.planStatusAdmission",
+        "dashboardCopy.ps.planStatusNote",
+        "dashboardCopy.ps.planEvidence.degree_document"
+      ],
+      "before": "افزودن یا اصلاح این مدرک / در حال افزودن مدرک برای / ستاسو په وینا ولېږل شو / ستاسو په وینا منل تایید شول / منل نه تاییدوي / د سند سند یا ترانسکریپټ",
+      "after": "افزودن یا اصلاح این شواهد / در حال افزودن شواهد برای / ستاسو په وینا وسپارل شو / ستاسو په وینا شمولیت تایید شو / شمولیت نه تاییدوي / تحصیلي سند یا ترانسکریپټ",
+      "reason": "Separates evidence (شواهد) from document (مدرک/سند), removes the duplicated سند, and uses the application-submission and admission verbs consistent with the plan record. The six language values in the registry were updated with them.",
+      "verifyAbsent": "د سند سند یا ترانسکریپټ",
+      "verified": true,
+      "problems": []
+    },
+    {
+      "id": "M31-P08",
+      "fromAudit": "Mission 29 row 168 (semantic, FA record vs degree)",
+      "files": [
+        "src/gap-actions.js"
+      ],
+      "keys": [
+        "actionText.fa.check_stated_minimum"
+      ],
+      "before": "مدرک شما پایین‌تر از حداقل اعلام‌شده در این منبع است.",
+      "after": "سابقهٔ تحصیلی شما پایین‌تر از حداقل اعلام‌شده در این منبع است.",
+      "reason": "The English sentence is about the student's record (GPA/scores), not a document or a degree; سابقهٔ تحصیلی is the Afghan Dari term for academic record.",
+      "verifyAbsent": "مدرک شما پایین‌تر از حداقل",
+      "verified": true,
+      "problems": []
+    },
+    {
+      "id": "M31-P09",
+      "fromAudit": "Mission 29 rows 092 and U11/U12 (critical FA meaning, PS gender)",
+      "files": [
+        "src/research-copy.js"
+      ],
+      "keys": [
+        "researchCopy.fa.eligibilityEligible",
+        "researchCopy.ps.eligibilityEligible"
+      ],
+      "before": "شرایط پذیرش متقاضیان افغان ... / کتل شوې ده",
+      "after": "واجد شرایط بودن متقاضیان افغان ... / کتل شوی دی",
+      "reason": "شرایط پذیرش means admission conditions, not applicant eligibility; the registry already carried واجد شرایط بودن, so the shipped FA string was aligned with it. Pashto وړتوب is masculine, so کتل شوی دی.",
+      "verifyAbsent": "شرایط پذیرش متقاضیان افغان",
+      "verified": true,
+      "problems": []
+    },
+    {
+      "id": "M31-P10",
+      "fromAudit": "Mission 29 U04 (high, accessibility label)",
+      "files": [
+        "src/home-shell.js"
+      ],
+      "keys": [
+        "homeShell.ps.navLabel"
+      ],
+      "before": "اصلي تګلاره",
+      "after": "اصلي لارښود",
+      "reason": "تګلاره means policy or strategy; the aria-label names the main navigation landmark to a screen reader. Recorded as an unregistered finding, not a registry row.",
+      "verifyAbsent": "'اصلي تګلاره'",
+      "verifyPresent": "'اصلي لارښود'",
+      "verified": true,
+      "problems": []
+    },
+    {
+      "id": "M31-P11",
+      "fromAudit": "Mission 29 U02 (high, spelling)",
+      "files": [
+        "src/sign-in-action.js"
+      ],
+      "keys": [
+        "signInActionCopy.ps.checking"
+      ],
+      "before": "دا حساب کتنل کېږي…",
+      "after": "دا حساب کتل کېږي…",
+      "reason": "Spelling typo in a status line that is announced while the account is being checked. Recorded as an unregistered finding, not a registry row.",
+      "verifyAbsent": "دا حساب کتنل کېږي",
+      "verifyPresent": "دا حساب کتل کېږي",
+      "verified": true,
+      "problems": []
     }
   ],
   "patchesVerified": true,
   "unregisteredFindings": {
     "checked": 26,
-    "unregistered": 4,
+    "unregistered": 2,
     "captured": 26,
     "items": [
       {
@@ -325,7 +447,7 @@
         "key": "planTaskMarkDone",
         "introducedBy": "pre-Mission 27",
         "note": "Task-state button label; unregistered and misspelt until M31-P04.",
-        "registered": false,
+        "registered": true,
         "captured": {
           "en": "Mark task complete",
           "fa": "علامت‌گذاری کار به‌عنوان انجام‌شده",
@@ -338,7 +460,7 @@
         "key": "planTaskMarkOpen",
         "introducedBy": "pre-Mission 27",
         "note": "Task-state button label; unregistered and misspelt until M31-P04.",
-        "registered": false,
+        "registered": true,
         "captured": {
           "en": "Mark task incomplete",
           "fa": "علامت‌گذاری کار به‌عنوان انجام‌نشده",
@@ -470,12 +592,12 @@
   "placeholderDrift": [],
   "numerals": {
     "fa": {
-      "strings": 304,
+      "strings": 314,
       "withEasternDigits": 22,
       "withLatinDigits": 0
     },
     "ps": {
-      "strings": 304,
+      "strings": 314,
       "withEasternDigits": 23,
       "withLatinDigits": 0
     }
@@ -484,7 +606,7 @@
     {
       "id": "T-01",
       "concept": "University",
-      "rule": "Owner-mandated. Persian keeps دانشگاه; Pashto keeps پوهنتون. Official institution names stay in their source language.",
+      "rule": "Owner decision (Mission 31): Persian/Dari keeps دانشگاه; Pashto keeps پوهنتون. Mission 29 rows that proposed پوهنتون in Persian are adjusted, not applied. Official institution names stay in their source language.",
       "fa": {
         "approved": [
           "دانشگاه"
@@ -713,7 +835,7 @@
           "ایمیل",
           "نشانی ایمیل"
         ],
-        "approvedCount": 31,
+        "approvedCount": 33,
         "competing": [
           "آدرس ایمیل"
         ],
@@ -723,7 +845,7 @@
         "approved": [
           "برېښنالیک"
         ],
-        "approvedCount": 23,
+        "approvedCount": 25,
         "competing": [
           "ایمیل"
         ],
@@ -738,7 +860,7 @@
         "approved": [
           "پیوند"
         ],
-        "approvedCount": 16,
+        "approvedCount": 19,
         "competing": [
           "لینک"
         ],
@@ -748,7 +870,7 @@
         "approved": [
           "لینک"
         ],
-        "approvedCount": 16,
+        "approvedCount": 19,
         "competing": [
           "تړونی"
         ],
