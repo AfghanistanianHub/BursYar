@@ -9,9 +9,9 @@
 | Integration branch | `work/mission31-localization-integration` |
 | Integration commit (source, registry, tests, verification, docs) | `3320dfc` |
 | Test fix commit (assertion window) | `ca59358` — test-only; no file under `src/` differs from the heads before it |
-| **Verified heads (all jobs green)** | **`1c7b4af`** (last code commit) and **`f7bbcf6`** (documentation commit; same code) — Pashto digits shaped in code after the workspace suite caught the browser divergence |
+| Verified head (all jobs green) | **`1c7b4af`** (last code commit) and **`f7bbcf6`** (documentation commit after it) and **`f591fb0`** (this documentation correction) — all three have every job green; the `f591fb0` runs report **17 passed, 1 skipped** (Amplify branch limit) on both events |
 | Draft pull request | #193 → `work/mission27-hosted-functional-fixes`, https://github.com/AfghanistanianHub/BursYar/pull/193 |
-| Tip after this document | Generated-artifacts commit only (`SHA256SUMS` and the machine-written manifest). The audit workflow commits those with `GITHUB_TOKEN`, which starts no further run, so the green heads are `1c7b4af` and `f7bbcf6` |
+| Tip at the time of writing | `6a06ac8` — the generated-artifacts commit regenerated from `f591fb0`. Any commit after this record edits only `docs/mission31/` and the generated artifacts the audit workflow writes, with `src/` and `tests/` unchanged |
 
 Runs referenced below (from the GitHub Actions API):
 
@@ -27,6 +27,7 @@ Runs referenced below (from the GitHub Actions API):
 | `51227749177` | `f7bbcf6` | pull_request | **success** | All jobs (documentation commit) |
 | `51227804925` | `0a488ff` | pull_request | action_required | Generated-artifacts commit; the event reported `action_required` and no jobs ran |
 | `51218943075`, `51219730032`, `51220145088`, `51220536278`, `51227740391` | first five heads | push | **success** | Mission 31 reconciliation generator (`mission31-audit.yml`) |
+| the push and pull-request runs of `f591fb0` | `f591fb0` | push and pull_request | **success** | 17 passed, 1 skipped on each; jobs 158240435400 and 158240465897 are the two browser runs (10 m 6 s and 12 m 25 s); jobs 158240436099 and 158240465970 are the two emulator runs (3 m 27 s and 3 m 56 s) |
 
 ## What ran, and what it reported
 
