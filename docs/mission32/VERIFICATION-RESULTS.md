@@ -5,12 +5,12 @@ Repository: `AfghanistanianHub/BursYar`
 Candidate branch: `work/mission32-final-release-candidate`
 Integration base: `9e85380f027d2b862bfc622f6564771c23a45700`
 Implementation commits: `6148818cc448a50ef5e72517227d6cb0952d57bd` (localization closure, generator, tests), `d0fcdb631be8dd233d48211b73e617a9e8aadb73` (erasure confirmation heading focus target)
-Documentation/evidence head and CI run IDs: recorded in section 7 and on the draft PR page.
+Documentation/evidence commits: `32ac1b78cdc545c935fb5762cce6a082dd94629a`, `757c935c09bd469c11840a4ca0e9f1cc6b669a49`, plus a docs-only delivery commit (application tree stays `d0fcdb6`). Consolidated draft PR: **#194** — https://github.com/AfghanistanianHub/BursYar/pull/194. CI results for `757c935` are in section 7; the docs-only delivery commit triggers its own runs, reported on PR #194/final handoff.
 
 Status categories used here:
 
 - **Verified locally** — run in this workspace against the candidate tree with synthetic accounts/fixtures, local emulators/engine and Playwright Chromium.
-- **Verified in GitHub CI** — executed by GitHub Actions on the pushed candidate head (section 7; read the live PR checks for the final head).
+- **Verified in GitHub CI** — executed by GitHub Actions on pushed head `757c935` (section 7; push run `51256413131` and pull_request run `51256460838`, all jobs green). The docs-only delivery commit after that run triggers its own checks; read the live PR #194 checks for the exact final head.
 - **Verified in hosted environment** — **not performed by Mission 32** (Vercel SSO and interactive Google OAuth are owner/Mission 28 gates).
 - **Human approval required** — open; see `HUMAN-ACCEPTANCE-CHECKLIST.md` and `RELEASE-BLOCKERS.md`.
 
@@ -117,7 +117,7 @@ Coverage notes by requirement:
 - 8 rows checked `2026-12-16` (`automated_source_read`, 14-day window) are due `2026-12-30`: chevening-2027, gates-cambridge-2027, nyuad-2027, auaf-online, mespom-2027, kaust-2027, yenching-2027, mmeg-us-canada.
 - 5 rows checked `2026-12-20` are due `2027-01-03`: auw-bachelor, uts-twente-2027, adb-jsp, radboud-2027, sfu-communication-phd-2027.
 
-No record was changed and no timestamp was altered. A fresh official-source re-read remains a release-day gate (section 7 of `RELEASE-BLOCKERS.md`); the earlier `docs/RESEARCH-RECHECK-2026-12-20.md` remains the dated record for the five rows checked then.
+No record was changed and no timestamp was altered. A fresh official-source re-read remains a release-day gate (item 8 of `RELEASE-BLOCKERS.md`); the earlier `docs/RESEARCH-RECHECK-2026-12-20.md` remains the dated record for the five rows checked then.
 
 ## 6. Resolved failures and re-runs (no green-washing)
 
@@ -127,7 +127,19 @@ No record was changed and no timestamp was altered. A fresh official-source re-r
 
 ## 7. GitHub CI results (verified in GitHub CI)
 
-**Not yet run at this pre-push evidence snapshot.** Actual workflow/job IDs, conclusions and any skipped/infrastructure checks (including Amplify `BRANCH_LIMIT_EXCEEDED`, distinguished from application failures) are recorded after the push in `docs/mission32/evidence/raw/ci-results.md` and on the consolidated draft PR page, and this section is replaced with those results in the delivery docs commit. Hosted verification is not claimed from CI.
+**Verified on candidate head `757c935c09bd469c11840a4ca0e9f1cc6b669a49`** (docs/evidence commit; application tree equals `d0fcdb6`). Raw record: `docs/mission32/evidence/raw/ci-results.md`. All GitHub Actions jobs below completed **success**; none was cancelled or skipped.
+
+| Workflow | Event | Run ID | Conclusion | Jobs (job ID → conclusion) |
+| --- | --- | ---: | --- | --- |
+| BursYar web checks | push | `51256413131` | **success** | `verify` `158327823087` → success; `emulator` `158327822723` → success; `browser` `158327823185` → success; `trafilatura-integration` `158327823426` → success; `docling-integration` `158327823207` → success; `presidio-integration` `158327823140` → success; `macos-helper` `158327823129` → success |
+| BursYar web checks | pull_request | `51256460838` | **success** | `verify` `158327982439` → success; `emulator` `158327982312` → success; `browser` `158327981966` → success; `trafilatura-integration` `158327982445` → success; `docling-integration` `158327982591` → success; `presidio-integration` `158327982287` → success; `macos-helper` `158327982574` → success |
+| Mission 31 localization audit | push | `51256413153` | **success** | `reconcile` `158327822630` → success; no bot commit (remote head stayed `757c935`) |
+
+The `verify` job includes `npm audit --omit=dev`, `npm test`, `test:evaluation` and `release:check`; the `browser` job runs the full browser/PDF/OCR/width/accessibility matrix (incl. build and public-route matrix); the `emulator` job runs the emulator/auth/workspace suites; the three real-toolchain jobs run the optional Presidio/Docling/Trafilatura checks skipped in unit tests.
+
+**Other checks on `757c935`:** Vercel commit status **success** (status `62356580931`, deployment completed 05:28:19Z); Vercel Preview Comments check `158328064682` **success**. Amplify Gen 3 preview check `158328035833` was still `in_progress` at 05:42Z (15 minutes after start) and is an AWS infrastructure check, not an application-test job. Known repository state is that Amplify Gen 3 previews hit the AWS account preview-branch limit (`BRANCH_LIMIT_EXCEEDED`); that is an infrastructure limit, not an application failure. It does not affect the Vercel protected preview. Final state is on the PR #194 checks.
+
+**Final docs-only head:** after these runs, a docs-only delivery commit records PR #194, CI IDs and the preview deployment; it triggers fresh `web-checks` runs on the new head without changing application source. Its run/job IDs are reported on PR #194/final handoff. Hosted verification is not claimed from CI.
 
 **CI scope note.** `.github/workflows/web-checks.yml` runs on all pushes/PRs with jobs `verify`, `emulator`, `browser`, `trafilatura-integration`, `docling-integration`, `presidio-integration` and `macos-helper`. The following brief-required checks are **not wired into `web-checks.yml`** and are therefore local-only for this candidate unless another workflow triggers on this branch: `test:ai-consent-browser` (48 checks/11 screenshots), `account-dialog-focus`, `journey-audit` (`npm run test:journey`), `plan-tasks` and `empty-plan` (present only in the branch-specific `functional-coherence-release.yml`, which triggers only on `work/release-coherence-functional-2026-12-16` or manual dispatch), independent-evidence tests (run locally, 41 tests), and Mission 17 layout-sweep/consent-contrast (run read-only from extracted audit-branch scripts; not in CI). `test:evaluation:kit` also runs locally; its test file is included in `npm test`.
 

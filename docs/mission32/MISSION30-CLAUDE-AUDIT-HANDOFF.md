@@ -12,8 +12,9 @@ To: Mission 30 independent audit
 | Candidate branch | `work/mission32-final-release-candidate` |
 | Integration base | `work/mission31-localization-integration` at `9e85380f027d2b862bfc622f6564771c23a45700` |
 | Implementation commits | `6148818cc448a50ef5e72517227d6cb0952d57bd` (registry/generator/tests); `d0fcdb631be8dd233d48211b73e617a9e8aadb73` (erasure heading focus fix) |
-| Documentation/evidence | This directory (`docs/mission32/`) and `docs/mission32/evidence/`; exact branch head and CI runs are on the draft PR page |
-| Consolidated draft PR | See PR page / final handoff message; target `mission24/functional-remediation` |
+| Documentation/evidence | This directory (`docs/mission32/`) and `docs/mission32/evidence/`; docs commits `32ac1b7`, `757c935` plus a docs-only delivery commit (live head on PR #194) |
+| Consolidated draft PR | **#194** — https://github.com/AfghanistanianHub/BursYar/pull/194 (open draft; target `mission24/functional-remediation`) |
+| GitHub CI on `757c935` | Push run `51256413131` and pull_request run `51256460838` **success** (all seven jobs green); Mission 31 audit run `51256413153` success (`reconcile`, no bot commit); Vercel status success. See `VERIFICATION-RESULTS.md` section 7 and `evidence/raw/ci-results.md`; a docs-only delivery commit triggers its own runs on the final head. |
 | Production baseline | `main` unchanged at `c0b52e954389ab2ba1b6a1fee7a994497a1d5254`; no production deploy or release authorized |
 
 Mission 32 is an integration and stabilization mission, not a feature mission. Audit the whole candidate tree and the attestations in this directory, not only the last commit.

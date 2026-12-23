@@ -2,6 +2,7 @@
 
 Date: 2026-12-23 (UTC)
 Candidate: `work/mission32-final-release-candidate` (implementation commits `6148818cc448a50ef5e72517227d6cb0952d57bd` and `d0fcdb631be8dd233d48211b73e617a9e8aadb73`, based on `9e85380f027d2b862bfc622f6564771c23a45700`)
+Consolidated draft PR: **#194** — https://github.com/AfghanistanianHub/BursYar/pull/194. Candidate protected preview built from `757c935`: `https://bursyar-git-work-mission32-final-r-840162-afghan-hub-s-projects.vercel.app` (Vercel SSO required; a docs-only delivery commit rebuilds the same branch alias with unchanged source).
 Status: **not yet approved**. Every box below is open. No reviewer identity, timestamp, digest or approval is invented in this mission.
 
 ## 1. Fluent Dari and Pashto translation review (M26-B03)

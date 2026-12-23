@@ -11,14 +11,16 @@ Status: **preparation only**. Mission 32 did not apply hosting, access-control, 
 | Candidate branch | `work/mission32-final-release-candidate` |
 | Integration base | `work/mission31-localization-integration` `9e85380f027d2b862bfc622f6564771c23a45700` |
 | Implementation commits | `6148818cc448a50ef5e72517227d6cb0952d57bd` (registry/generator/tests); `d0fcdb631be8dd233d48211b73e617a9e8aadb73` (erasure confirmation heading focus target) |
-| Documentation/evidence head | See `RELEASE-CANDIDATE.md` / the draft PR page (application tree equals `d0fcdb6`) |
+| Documentation/evidence head | `757c935c09bd469c11840a4ca0e9f1cc6b669a49` plus a docs-only delivery commit (live head on PR #194); application tree equals `d0fcdb6` |
 | Vercel project / team | `bursyar` (`prj_doNm7kwcWaHXg66t1bJOfEo3XRTQ`) / `team_Y05xe0lqP2ATXkB4JLUNycKQ` |
-| Candidate preview deployment | **Recorded in `RELEASE-CANDIDATE.md` and `docs/mission32/evidence/raw/preview-deployment.md` after the branch is pushed and Vercel builds.** |
-| Candidate preview hostname (exact origin) | The branch alias / deployment hostname recorded with the deployment; use the exact origin without trailing slash for `BURSYAR_ORIGIN` and the authorized-hosts list. |
+| Candidate preview deployment | Branch preview `https://bursyar-git-work-mission32-final-r-840162-afghan-hub-s-projects.vercel.app`; deployment path `CfUUTgrp8qmYdUH53PndV1bBU9AE` (`dpl_CfUUTgrp8qmYdUH53PndV1bBU9AE`); dashboard `https://vercel.com/afghan-hub-s-projects/bursyar/CfUUTgrp8qmYdUH53PndV1bBU9AE`; built from `757c935c09bd469c11840a4ca0e9f1cc6b669a49` (reflected in `RELEASE-CANDIDATE.md` and `evidence/raw/preview-deployment.md`). A docs-only delivery commit rebuilds the same branch alias with unchanged source; match the deploy SHA to the PR head. |
+| Candidate preview hostname (exact origin) | `https://bursyar-git-work-mission32-final-r-840162-afghan-hub-s-projects.vercel.app` (use this exact origin without trailing slash for `BURSYAR_ORIGIN` and the authorized-hosts list). Unauthenticated `/` and `/health` returned `302` to Vercel SSO at 05:29Z, confirming protection is active; no bypass used. |
 | Protection | Existing Vercel Authentication stays enabled on all deployments. Do not disable, weaken or bypass it; no share/bypass link is created by Mission 32. |
 | Production host | `https://bursyar.vercel.app` — out of scope and untouched. |
 
 `vercel.json` is unchanged: only the exact production host name rewrites `/api/*` and `/health` to `https://bursyar-api.onrender.com`; every other host, including the candidate preview and per-deployment URLs, rewrites to the isolated review backend `https://bursyar-release-review.onrender.com`. No production student data is reachable from a preview host.
+
+**Observed on the candidate preview (`757c935`):** Vercel commit status **success** (deployment completed 2026-12-23T05:28:19Z); Vercel Preview Comments check **success** (0 unresolved). Unauthenticated `HEAD /` and `HEAD /health` both returned `HTTP/2 302` with `location: https://vercel.com/sso-api?...`; protection is intact. Behind-SSO behavior (`/health`, review origin, rewrites) was not exercised by Mission 32 (M26-B01).
 
 ## 2. Review-only backend configuration (`bursyar-release-review`)
 

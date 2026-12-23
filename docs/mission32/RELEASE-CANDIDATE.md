@@ -12,8 +12,9 @@ Status: **CONDITIONAL GO for protected testing only. NO-GO for public release.**
 | Integration base (Mission 31 head / PR #193) | `work/mission31-localization-integration` at `9e85380f027d2b862bfc622f6564771c23a45700` |
 | Baseline release-candidate branch | `mission24/functional-remediation` at `691bc002e412ad19a5eba8ce337f627cccdd4911` (PR #190 head) |
 | Implementation commits | `6148818cc448a50ef5e72517227d6cb0952d57bd` (localization closure, generator, tests); `d0fcdb631be8dd233d48211b73e617a9e8aadb73` (erasure confirmation heading focus target, `src/student-dashboard.js`) |
-| Documentation/evidence commit(s) | `docs/mission32/` on this branch; see the draft PR page for the live branch head and CI run IDs |
-| Consolidated draft PR | See PR page / final handoff message; draft, target `mission24/functional-remediation`, not merged |
+| Documentation/evidence commits | `32ac1b78cdc545c935fb5762cce6a082dd94629a`, `757c935c09bd469c11840a4ca0e9f1cc6b669a49`; a docs-only delivery commit adds PR #194/CI/preview records (see PR #194 for the live head) |
+| Consolidated draft PR | **#194** — https://github.com/AfghanistanianHub/BursYar/pull/194 (open draft, target `mission24/functional-remediation`, not merged) |
+| Protected candidate preview | `https://bursyar-git-work-mission32-final-r-840162-afghan-hub-s-projects.vercel.app` — Vercel deployment path `CfUUTgrp8qmYdUH53PndV1bBU9AE` built from `757c935`; Vercel status success; unauthenticated `/` and `/health` return `302` to Vercel SSO (no bypass used). See `evidence/raw/preview-deployment.md`. |
 | Production baseline `main` | `c0b52e954389ab2ba1b6a1fee7a994497a1d5254` — unchanged |
 | Public release | **Not authorized** |
 
@@ -42,7 +43,7 @@ Mission 32 changes application source only in `src/student-dashboard.js` (2 line
 | Category | State |
 | --- | --- |
 | **Verified locally** | `npm test` (1,266 tests: 1,261 passed, 0 failed, 5 optional-tool skips); build; evaluation 60/60; evaluation kit 5/5; research gate 13 rows/0 overdue (2026-12-23); production dependency audit 0 vulnerabilities; all emulator/auth/workspace suites; browser, PDF/OCR, widths, accessibility, public-route, dashboard, account-focus, plan-task, journey and Mission 17 audit regression checks. See `VERIFICATION-RESULTS.md` for the command table and evidence paths. |
-| **Verified in GitHub CI** | Not yet run at this pre-push docs snapshot. Actual workflow/job IDs and conclusions for the pushed head are recorded in `VERIFICATION-RESULTS.md` section 7, `evidence/raw/ci-results.md` and on the draft PR page once checks complete. Read the exact PR head's checks before hosted testing. |
+| **Verified in GitHub CI** | Verified on `757c935` (application tree `d0fcdb6`): push run `51256413131` and pull_request run `51256460838` both completed **success** with all seven jobs green (`verify`, `emulator`, `browser`, `trafilatura-integration`, `docling-integration`, `presidio-integration`, `macos-helper`); Mission 31 audit run `51256413153` success (`reconcile`, no bot commit); Vercel commit status success. Job IDs and details: `VERIFICATION-RESULTS.md` section 7, `evidence/raw/ci-results.md`. A docs-only delivery commit follows CI; its run IDs are reported on PR #194/final handoff. |
 | **Verified in the hosted environment** | **Not performed by Mission 32.** Vercel SSO and interactive Google OAuth are owner/Mission 28 gates; the candidate preview was not exercised. Review-backend live state is last observed from Mission 26 and is not re-claimed here. |
 | **Not yet verified / human approval required** | Hosted acceptance (Mission 28); independent release audit (Mission 30); fluent Dari/Pashto review of all 317 rows (0 approved; worksheets updated); manual screen-reader testing; interactive Google sign-in/linking; owner visual acceptance; release-day research recheck; separate production release approval. See `RELEASE-BLOCKERS.md` and `HUMAN-ACCEPTANCE-CHECKLIST.md`. |
 
@@ -50,7 +51,7 @@ Mission 32 changes application source only in `src/student-dashboard.js` (2 line
 
 - Included: #190 (base branch), #191, #192, #193, Mission 31/Mission 29 reconciliation, Mission 16/19/21 visual baseline, Mission 18 server clock and Mission 22 authentication protections (all ancestors).
 - Superseded by the consolidated draft: #191, #192, #193 (their commits are already in this branch; do not merge them separately). #190 remains the target branch's own draft record; do not duplicate its commits. Mission 26 audit branch was read, not merged.
-- Mission 32 creates one consolidated draft PR only; no existing PR was closed, merged or force-pushed.
+- Mission 32 creates one consolidated draft PR only (#194); no existing PR was closed, merged or force-pushed.
 
 ## 5. Final verdict
 

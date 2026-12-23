@@ -1,9 +1,9 @@
 # Mission 32 evidence index
 
 Date: 2026-12-23 (UTC)
-Candidate: `work/mission32-final-release-candidate` (base `9e85380`; implementation `6148818`, `d0fcdb6`; docs `32ac1b7` plus delivery follow-ups)
+Candidate: `work/mission32-final-release-candidate` (base `9e85380`; implementation `6148818`, `d0fcdb6`; docs `32ac1b7`, `757c935` plus the delivery docs commit; draft PR #194 https://github.com/AfghanistanianHub/BursYar/pull/194)
 
-This directory holds the raw evidence behind `docs/mission32/VERIFICATION-RESULTS.md`. All runs are local synthetic-fixture/emulator/engine runs unless explicitly marked CI or hosted. CI and preview records are added by the delivery docs commit after the branch is pushed.
+This directory holds the raw evidence behind `docs/mission32/VERIFICATION-RESULTS.md`. All runs are local synthetic-fixture/emulator/engine runs unless explicitly marked CI or hosted. GitHub CI for `757c935` is recorded in `raw/ci-results.md`; the protected preview deployment is recorded in `raw/preview-deployment.md`. The delivery docs commit after that CI run triggers fresh checks on the final head; those run/job IDs are reported on PR #194/final handoff.
 
 ## Where each claim comes from
 
@@ -22,8 +22,8 @@ This directory holds the raw evidence behind `docs/mission32/VERIFICATION-RESULT
 | Mission 17 audit regressions (extracted read-only from `227c87e:audit/mission17/evidence/scripts/`) | `raw/m17-independent-regressions.log`, `raw/m17-final-regressions.log`, `raw/m17-auth-probe.log`, `raw/m17-pr184-probes.log`, `raw/m17-layout-sweep.log`, `raw/m17-consent-contrast.log`, `raw/mission17-audit-provenance.txt` |
 | Resolved failures and re-runs | `raw/rerun-outcomes.txt`; `raw/browser-group.log` (superseded first run), final per-suite logs |
 | Ancestry, engine equality and Mission 32 diff | `raw/git-ancestry-and-diff.txt` |
-| GitHub Actions workflow/job IDs and conclusions | `raw/ci-results.md` (added in delivery docs commit) |
-| Candidate preview deployment and read-only health/origin observations | `raw/preview-deployment.md` (added in delivery docs commit) |
+| GitHub Actions workflow/job IDs and conclusions for `757c935` | `raw/ci-results.md` |
+| Candidate preview deployment and read-only health/origin observations | `raw/preview-deployment.md` |
 | Screenshots (16 fresh) | `screenshots/` (index in `VERIFICATION-RESULTS.md` section 8) |
 
 ## Important reading notes

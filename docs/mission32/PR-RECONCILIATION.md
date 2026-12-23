@@ -5,6 +5,7 @@ Repository: `AfghanistanianHub/BursYar`
 Candidate branch: `work/mission32-final-release-candidate`
 Integration base: `work/mission31-localization-integration` at `9e85380f027d2b862bfc622f6564771c23a45700`
 Implementation commits: `6148818cc448a50ef5e72517227d6cb0952d57bd` (localization closure, generator, tests), `d0fcdb631be8dd233d48211b73e617a9e8aadb73` (erasure confirmation heading focus target)
+Consolidated draft PR: **#194** — https://github.com/AfghanistanianHub/BursYar/pull/194 (open, draft, base `mission24/functional-remediation`, created 2026-12-23; head at creation `757c935c09bd469c11840a4ca0e9f1cc6b669a49`; docs-only delivery commit follows, application tree stays `d0fcdb6`)
 
 All references below were fetched from GitHub and resolved in Git on 2026-12-23 before any change. No SHA was taken from the mission brief without checking it.
 
@@ -63,7 +64,9 @@ The candidate branch was cut directly from `9e85380` with no rebase, squash or c
 | `29aa3d2..9e85380` | 24 | Mission 31 localization, numerals, RTL and accessibility integration (PR #193) |
 | `9e85380..6148818` | 1 | Mission 32 localization closure (register `homeCopy.instrument.paperAria`; 317 pending rows) |
 | `6148818..d0fcdb6` | 1 | Mission 32 focus fix: erasure confirmation heading becomes programmatically focusable (`tabIndex = -1`), fixing the failing `test:mission31-browser` focus-order check in EN/FA/PS |
-| after `d0fcdb6` | docs | Mission 32 handoff documents and evidence under `docs/mission32/` |
+| `d0fcdb6..32ac1b7` | 1 | Mission 32 handoff documents and evidence under `docs/mission32/` (ten deliverables, raw logs, reports, 16 screenshots) |
+| `32ac1b7..757c935` | 1 | Mission 32 accuracy pass: dashboard-visual re-run, evidence index, corrected counts and pending-state wording |
+| after `757c935` | docs | Mission 32 delivery docs update: PR #194, CI run/job IDs (push `51256413131`, pull_request `51256460838`, reconcile `51256413153`), preview URL/deployment SHA; application source still `d0fcdb6` |
 
 No historical commit was duplicated. No older or superseded pull request was merged.
 
@@ -75,9 +78,9 @@ No historical commit was duplicated. No older or superseded pull request was mer
 | #191 | Its single commit is already in the candidate. Superseded by the consolidated draft PR; do not merge separately. |
 | #192 | All seven commits are already in the candidate. Superseded by the consolidated draft PR; do not merge separately. |
 | #193 | All twenty-four commits are already in the candidate. Superseded by the consolidated draft PR; do not merge separately. |
-| Mission 32 consolidated draft | To be opened against `mission24/functional-remediation` (the release-candidate branch named in the Mission 27 handoff) when the branch is pushed; PR number/link and live head are recorded here and in the final handoff once created. It contains #190's branch plus #191, #192, #193 and the Mission 32 closure; keep draft, do not merge to `main`, do not publish. |
+| **#194** — https://github.com/AfghanistanianHub/BursYar/pull/194 | Open **draft**, created 2026-12-23 against `mission24/functional-remediation` (the release-candidate branch named in the Mission 27 handoff). Head at creation `757c935c09bd469c11840a4ca0e9f1cc6b669a49`; a docs-only delivery commit updates these docs/evidence afterwards. It contains #190's branch plus #191, #192, #193 and the Mission 32 closure; keep draft, do not merge to `main`, do not publish. |
 
-The Mission 32 draft PR number, link and live head SHA are on the PR page and in the final handoff message. No existing PR was closed, edited, merged or force-pushed by Mission 32.
+The consolidated draft PR is #194 at https://github.com/AfghanistanianHub/BursYar/pull/194; its live head SHA and final docs-only CI run IDs are reported on the PR page and in the final handoff message. No existing PR (#190, #191, #192, #193) was closed, edited, merged or force-pushed by Mission 32.
 
 ## 5. Mission 26 / 29 reconciliation references
 

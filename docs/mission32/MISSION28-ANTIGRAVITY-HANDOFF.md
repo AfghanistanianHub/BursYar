@@ -12,13 +12,14 @@ To: Mission 28 hosted acceptance (Google Antigravity)
 | Candidate branch | `work/mission32-final-release-candidate` |
 | Integration base | `work/mission31-localization-integration` at `9e85380f027d2b862bfc622f6564771c23a45700` |
 | Implementation commits | `6148818cc448a50ef5e72517227d6cb0952d57bd` (registry, generator, tests); `d0fcdb631be8dd233d48211b73e617a9e8aadb73` (erasure confirmation heading focus target, 2 lines in `src/student-dashboard.js`) |
-| Documentation/evidence commit | See `RELEASE-CANDIDATE.md` and the draft PR page for the exact head; application source is identical to `d0fcdb6` |
-| Consolidated draft PR | See PR page / final handoff message; target `mission24/functional-remediation` (draft, unmerged) |
+| Documentation/evidence commits | `32ac1b78cdc545c935fb5762cce6a082dd94629a`, `757c935c09bd469c11840a4ca0e9f1cc6b669a49`, plus a docs-only delivery commit (see PR #194 for exact head); application source is identical to `d0fcdb6` |
+| Consolidated draft PR | **#194** — https://github.com/AfghanistanianHub/BursYar/pull/194 (open draft; target `mission24/functional-remediation`; unmerged) |
+| Candidate preview (built from `757c935`) | `https://bursyar-git-work-mission32-final-r-840162-afghan-hub-s-projects.vercel.app`; Vercel deployment path `CfUUTgrp8qmYdUH53PndV1bBU9AE` (`dpl_CfUUTgrp8qmYdUH53PndV1bBU9AE`); Vercel status success; unauthenticated `/` and `/health` → `302` to Vercel SSO |
 | Release scope | Candidate for protected testing only. **No public release, merge to `main`, production deploy or production setting change is authorized.** |
 
 ## 2. Protected preview and review backend
 
-The candidate branch triggers the existing Vercel preview build when pushed. The exact preview URL, deployment ID and deployment SHA are recorded in `PROTECTED-PREVIEW-RUNBOOK.md`, `RELEASE-CANDIDATE.md` and `evidence/raw/preview-deployment.md` in the delivery docs commit. The project keeps Vercel Authentication enabled on all deployments; do not bypass, disable or share protection credentials.
+The Vercel build for `757c935` completed successfully: branch preview `https://bursyar-git-work-mission32-final-r-840162-afghan-hub-s-projects.vercel.app` (dashboard deployment `CfUUTgrp8qmYdUH53PndV1bBU9AE` / `dpl_CfUUTgrp8qmYdUH53PndV1bBU9AE`; deployment SHA `757c935c09bd469c11840a4ca0e9f1cc6b669a49`, application tree `d0fcdb6`). Details are in `PROTECTED-PREVIEW-RUNBOOK.md`, `RELEASE-CANDIDATE.md` and `evidence/raw/preview-deployment.md`. Unauthenticated requests to `/` and `/health` returned `302` to Vercel SSO; no bypass was used. A docs-only delivery commit follows and rebuilds the same branch alias with unchanged source; match the deployment SHA to the PR head before hosted testing. The project keeps Vercel Authentication enabled on all deployments; do not bypass, disable or share protection credentials.
 
 - Vercel project `bursyar` (`prj_doNm7kwcWaHXg66t1bJOfEo3XRTQ`), team `team_Y05xe0lqP2ATXkB4JLUNycKQ`.
 - `vercel.json` routes every non-production host's `/api/*` and `/health` to the isolated review backend `https://bursyar-release-review.onrender.com`; production `bursyar.vercel.app` keeps `https://bursyar-api.onrender.com` and is out of scope.
@@ -30,7 +31,7 @@ The candidate branch triggers the existing Vercel preview build when pushed. The
 
 **Verified locally on this candidate (synthetic fixtures, local emulators/engine):** `npm test` (1,266 tests: 1,261 passed, 0 failed, 5 optional-tool skips), `npm run build`, evaluation (60 checks), evaluation kit (5), research freshness (13 rows, 0 overdue as of 2026-12-23), production dependency audit (0 vulnerabilities), all emulator/auth/workspace suites, and the browser/PDF/OCR/width/accessibility matrix. Exact commands, totals, exit codes and evidence are in `VERIFICATION-RESULTS.md` and `docs/mission32/evidence/`.
 
-**Verified in GitHub CI:** recorded in `VERIFICATION-RESULTS.md` and on the draft PR page for the pushed candidate. Read the exact head's checks before starting hosted testing.
+**Verified in GitHub CI on `757c935`:** push run `51256413131` and pull_request run `51256460838` both completed **success** with all seven jobs green (`verify`, `emulator`, `browser`, `trafilatura-integration`, `docling-integration`, `presidio-integration`, `macos-helper`); Mission 31 audit run `51256413153` success (`reconcile`, no bot commit); Vercel commit status success. Job IDs: `VERIFICATION-RESULTS.md` section 7 and `evidence/raw/ci-results.md`. The docs-only delivery commit triggers its own runs; read the exact head's checks on PR #194 before starting hosted testing.
 
 **Not verified by Mission 32 (do not claim as passed):**
 
