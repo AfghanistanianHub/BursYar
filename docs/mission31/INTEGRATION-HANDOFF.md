@@ -42,7 +42,7 @@ No server, engine, schema, rule, claim, hosting or configuration file changed. `
 | `tests/mission31-localization.test.js` | Numeral, shared-formatter, Pashto-date, university-word and imperative gates |
 | `tests/frontend-i18n.test.js` | The main-shell pin now expects the shared formatter |
 | `verification/mission27-hosted-functional-browser.mjs` | Pashto erasure-confirmation scenario (7 checks) |
-| `.github/workflows/mission31-audit.yml` | Temporary scaffolding that ran the generator once; removed in a follow-up commit |
+| `.github/workflows/mission31-audit.yml` | Keeps the generated deliverables current: runs the generator when the registry, a deliverable or the generator itself changes, and commits only `docs/mission31/` |
 
 ### Deliverables in `docs/mission31/`
 
