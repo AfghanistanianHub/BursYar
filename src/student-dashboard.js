@@ -1051,6 +1051,8 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    reconcileBox.setAttribute('aria-live', 'polite');
    const heading = document.createElement('h3');
    heading.id = 'dashboard-saved-reconcile-title';
+   // Programmatic focus target for the confirmation prompt; not in the Tab order.
+   heading.tabIndex = -1;
    heading.textContent = t.savedReconcileTitle;
    const formatErased = value => {
     try {
