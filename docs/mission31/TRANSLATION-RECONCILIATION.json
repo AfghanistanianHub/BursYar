@@ -123,7 +123,7 @@
   "unregisteredFindings": {
     "checked": 26,
     "unregistered": 4,
-    "captured": 25,
+    "captured": 26,
     "items": [
       {
         "source": "src/dashboard-copy.js",
@@ -365,8 +365,12 @@
         "introducedBy": "Mission 27",
         "note": "Cooldown guidance; must not invite an immediate retry.",
         "registered": true,
-        "captured": null,
-        "captureProblem": "expected three single-quoted strings in en/fa/ps order, found 0"
+        "captured": {
+          "en": "The verification service received too many requests for ${email}. Wait a few minutes before requesting another link. If an earlier email arrived, open its link and select “I have verified it”.",
+          "fa": "سرویس تأیید درخواست‌های بیش از حد برای ${email} دریافت کرد. چند دقیقه صبر کنید و سپس پیوند تازه بخواهید. اگر ایمیل قبلی رسیده است، پیوند آن را باز کنید و «تأیید کرده‌ام» را بزنید.",
+          "ps": "د تایید خدمت د ${email} لپاره ډېرې غوښتنې ترلاسه کړې. څو دقیقې صبر وکړئ، بیا بل لینک وغواړئ. که مخکینی برېښنالیک در رسېدلی وي، لینک یې پرانیزئ او «ما تایید کړی» وټاکئ."
+        },
+        "captureProblem": null
       },
       {
         "source": "src/documents.js",
