@@ -33,6 +33,30 @@ Runs referenced below (from the GitHub Actions API):
 | `51240276143` | `c2ec4d2` | push | **success** | Reconciliation generator on this pass (10 s); produced `97e9649` with 314 rows, 24 annotated, patches verified, registered rows verified |
 | `51240314342` | `97e9649` | pull_request | action_required | Generated-artifacts commit; the event reported `action_required` |
 
+## Final closure pass (`5d66ec6`, generated artifacts `da3aabe`)
+
+| Item | Value |
+| --- | --- |
+| Commit | `5d66ec6` (registry, hero aria-label, tests, docs) — generated artifacts `da3aabe` |
+| Registered pending rows | **316** (287 baseline + 17 Mission 27 keys + 10 reconciliation + 2 closure: `pdfPasswordProtected`, `renderScanPage`) |
+| Approved rows | 0 |
+| Rows annotated | 26 (all kept as shipped; every row `PENDING`) |
+| Patches recorded / verified against source | 12 / 12 (`patchesVerified: true`) |
+| Registered rows verified verbatim against source | `registeredRowsVerified: true`; 29 `addedInMission31` rows verified |
+| Unregistered findings checked | 27 (27 captured, 1 still unregistered: `homeCopy.instrument.paperAria`, localized in M31-P12) |
+| Placeholder drift | 0 rows |
+| Persian / Pashto strings with Eastern digits / Latin digits | 22 / 0 and 23 / 0 |
+| `verify` (push job 158283542448, 1 m 3 s; pull-request job 158283523685, 51 s) | **PASS** on both |
+| `reconcile` (job 158283345260, 9 s) | **PASS**; wrote the 316-row manifest and regenerated `da3aabe` |
+| `trafilatura-integration`, `docling-integration`, `presidio-integration`, `macos-helper` | **PASS** |
+| Emulator (job 158283542313) and browser (job 158283542047) for `5d66ec6` | still running when this record was written — see PR #193 checks; the browser job carries the new `test:mission31-browser` step |
+| First closure head (`f24bea6`) | `reconcile` failed: `patch M31-P12 not verified: src/home-copy.js: missing after-text`; the pin was scoped to `src/hero-instrument.js`, the file the patch edits |
+
+### Cancelled and `action_required` runs (investigated, not application failures)
+
+- **`51240276075` (push) and `51240283097` (pull_request), head `c2ec4d2`:** both concluded **cancelled** at 03:47 UTC. They were still running when the next commit (`f7dddfd`, docs) was pushed. `web-checks.yml` sets `concurrency.group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}` with `cancel-in-progress: true`, so the newer push cancelled the older runs in the same group — the emulator jobs (`158274790577`, `158274766119`) and browser jobs (`158274790553`, `158274766169`) were cancelled mid-run. `verify` had already passed on both events before cancellation. This is supersession, not failure; the browser suite results for `c2ec4d2`, including the new 320 px test, are therefore not recorded from that head, and the final closure head `5d66ec6` runs them again.
+- **`51240876826` (pull_request, head `bed9d5e`):** concluded **action_required**. The head is the bot's generated-artifacts commit (`github-actions[bot]`), and GitHub holds pull-request-triggered workflows from bot pushes for approval; no jobs run, so there is no result either way. The same applies to `51240314342` (`97e9649`) and the earlier `0a488ff` pull-request run. It is a repository-approval gate, not an application failure, and it is distinct from the Amplify `BRANCH_LIMIT_EXCEEDED` skip, which is an AWS account limit.
+
 ## What ran, and what it reported
 
 The repository's GitHub Actions matrix is the only executor available to this workspace. There is no shell here: nothing below was run on a local machine, and no result is estimated.
@@ -75,7 +99,7 @@ Both were introduced by this mission and both were caught by suites that already
 ## What was not run, and is not claimed
 
 - **Screenshots.** No screenshot was captured in this workspace: there is no shell and no local browser session, and driving the deployed preview was out of scope. The browser job writes its screenshots (including the new Pashto erasure-confirmation frame) into its own workspace, where they document the run but are not committed. The committed visual evidence for the erasure prompt remains the Mission 27 frames in `docs/mission27/evidence/screenshots/`.
-- **Manual screen-reader testing.** No VoiceOver, TalkBack or NVDA session was performed by a human on the erasure confirmation, the account dialog or the document reader. The automated axe scans inside the browser jobs are recorded where they exist; they are not a substitute.
+- **Manual screen-reader testing.** No VoiceOver, TalkBack or NVDA session was performed by a human on the erasure confirmation, the account dialog, the document reader or the localized hero transcript label. The automated axe scans inside the browser jobs are recorded where they exist; they are not a substitute.
 - **Hosted verification.** No test against the live Render review backend, the Vercel production alias, live Firebase Auth, live OAuth/account linking, or the Meta provider. No deploy, no redeploy, no hosted configuration change.
 - **Mission 29 reconciliation is a documented pass, not a hosted check.** The attached audit was reconciled against the Mission 27 and Mission 31 source by hand and its accepted patches are recorded in `docs/mission29/MISSION29-PATCH-MANIFEST.json` and `MISSION29-RECONCILIATION.md`. The GitHub Actions matrix proves the resulting source and registry still pass the repository's suites; it does not re-run Google AI Studio's audit.
 - **Erasure confirmation at 320 px.** `verification/mission31-erasure-320-browser.mjs` (`npm run test:mission31-browser`, wired into the browser job) covers the keep/discard prompt at 320 px in EN, FA and PS: no horizontal overflow, the prompt inside the viewport, two accessible enabled buttons, a visible focus ring, Tab order keep → discard, the erasure date in the page's language and digits, direction RTL/LTR and no server write before the choice. It is a browser check with mocked auth and synthetic fixtures; it does not replace the human screen-reader pass below.
