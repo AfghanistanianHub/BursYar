@@ -54,6 +54,7 @@ The repository's GitHub Actions matrix is the only executor available to this wo
 
 ## What was not run, and is not claimed
 
+- **Screenshots.** No screenshot was captured in this workspace: there is no shell and no local browser session, and publishing or driving the deployed preview was out of scope. The browser job writes its screenshots (including the new Pashto erasure-confirmation frame) into its own workspace, where they document the run but are not committed. The committed visual evidence for the erasure prompt remains the Mission 27 frames in `docs/mission27/evidence/screenshots/`.
 - **Manual screen-reader testing.** No VoiceOver, TalkBack or NVDA session was performed by a human on the erasure confirmation, the account dialog or the document reader. Automated axe scans inside the browser jobs are recorded where they exist; they are not a substitute.
 - **Hosted verification.** No test against the live Render review backend, the Vercel production alias, live Firebase Auth, live OAuth/account linking, or the Meta provider. No deploy, no redeploy, no hosted configuration change.
 - **Mission 29 reconciliation against the real audit file.** The file was not in this workspace, so its 287/112/175/34 breakdown could not be confirmed, continued or completed.

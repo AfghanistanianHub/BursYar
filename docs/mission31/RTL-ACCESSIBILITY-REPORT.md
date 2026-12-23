@@ -43,7 +43,7 @@ Before this mission the browser gate covered it in English and Persian only, and
 Two changes:
 
 1. `src/student-dashboard.js` builds the date with the shared `formatLocalizedDate`, which composes Pashto dates from Persian-calendar parts and Afghan Pashto month names with Eastern Arabic-Indic digits.
-2. `verification/mission27-hosted-functional-browser.mjs` gained a Pashto block mirroring the Persian one: `dir=rtl` and `lang=ps`, the localized title and both button labels, the RTL choice gap, the date-not-English assertion, no server write before the choice, explicit discard clearing only local records, and zero page errors. It writes `docs/mission27/evidence/screenshots/02d-erasure-confirmation-ps.png`.
+2. `verification/mission27-hosted-functional-browser.mjs` gained a Pashto block mirroring the Persian one: `dir=rtl` and `lang=ps`, the localized title and both button labels, the RTL choice gap, the date-not-English assertion, no server write before the choice, explicit discard clearing only local records, and zero page errors. The job writes `docs/mission27/evidence/screenshots/02d-erasure-confirmation-ps.png` inside its own workspace, so the picture is evidence of that run rather than a file committed to the branch; no local capture was possible in this workspace.
 
 The English, Persian and Pashto prompts now come from the same code path, with the same watermark binding. Nothing about the choice semantics changed.
 
