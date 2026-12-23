@@ -1,0 +1,991 @@
+{
+  "widths": [
+    320,
+    390,
+    768,
+    1024,
+    1280,
+    1440
+  ],
+  "languages": [
+    "en",
+    "fa",
+    "ps"
+  ],
+  "shots": [
+    {
+      "file": "home-en-320.png",
+      "language": "en",
+      "width": 320,
+      "route": "home",
+      "overflow": 0,
+      "panelHeight": 2162.375,
+      "title": "My dashboard"
+    },
+    {
+      "file": "documents-en-320.png",
+      "language": "en",
+      "width": 320,
+      "route": "documents",
+      "overflow": 0,
+      "panelHeight": 4660.1875,
+      "title": "Documents & profile"
+    },
+    {
+      "file": "saved-en-320.png",
+      "language": "en",
+      "width": 320,
+      "route": "saved",
+      "overflow": 0,
+      "panelHeight": 605.03125,
+      "title": "Saved scholarships"
+    },
+    {
+      "file": "assessments-en-320.png",
+      "language": "en",
+      "width": 320,
+      "route": "assessments",
+      "overflow": 0,
+      "panelHeight": 6931.328125,
+      "title": "Assessments"
+    },
+    {
+      "file": "verifications-en-320.png",
+      "language": "en",
+      "width": 320,
+      "route": "verifications",
+      "overflow": 0,
+      "panelHeight": 1258.234375,
+      "title": "Verification"
+    },
+    {
+      "file": "account-en-320.png",
+      "language": "en",
+      "width": 320,
+      "route": "account",
+      "overflow": 0,
+      "panelHeight": 1752,
+      "title": "Account"
+    },
+    {
+      "file": "home-en-390.png",
+      "language": "en",
+      "width": 390,
+      "route": "home",
+      "overflow": 0,
+      "panelHeight": 1951.4375,
+      "title": "My dashboard"
+    },
+    {
+      "file": "documents-en-390.png",
+      "language": "en",
+      "width": 390,
+      "route": "documents",
+      "overflow": 0,
+      "panelHeight": 4201.53125,
+      "title": "Documents & profile"
+    },
+    {
+      "file": "saved-en-390.png",
+      "language": "en",
+      "width": 390,
+      "route": "saved",
+      "overflow": 0,
+      "panelHeight": 457.8125,
+      "title": "Saved scholarships"
+    },
+    {
+      "file": "assessments-en-390.png",
+      "language": "en",
+      "width": 390,
+      "route": "assessments",
+      "overflow": 0,
+      "panelHeight": 6244.421875,
+      "title": "Assessments"
+    },
+    {
+      "file": "verifications-en-390.png",
+      "language": "en",
+      "width": 390,
+      "route": "verifications",
+      "overflow": 0,
+      "panelHeight": 1172.125,
+      "title": "Verification"
+    },
+    {
+      "file": "account-en-390.png",
+      "language": "en",
+      "width": 390,
+      "route": "account",
+      "overflow": 0,
+      "panelHeight": 1634.875,
+      "title": "Account"
+    },
+    {
+      "file": "home-en-768.png",
+      "language": "en",
+      "width": 768,
+      "route": "home",
+      "overflow": 0,
+      "panelHeight": 1933.3125,
+      "title": "My dashboard"
+    },
+    {
+      "file": "documents-en-768.png",
+      "language": "en",
+      "width": 768,
+      "route": "documents",
+      "overflow": 0,
+      "panelHeight": 3841.1875,
+      "title": "Documents & profile"
+    },
+    {
+      "file": "saved-en-768.png",
+      "language": "en",
+      "width": 768,
+      "route": "saved",
+      "overflow": 0,
+      "panelHeight": 437.671875,
+      "title": "Saved scholarships"
+    },
+    {
+      "file": "assessments-en-768.png",
+      "language": "en",
+      "width": 768,
+      "route": "assessments",
+      "overflow": 0,
+      "panelHeight": 5682.109375,
+      "title": "Assessments"
+    },
+    {
+      "file": "verifications-en-768.png",
+      "language": "en",
+      "width": 768,
+      "route": "verifications",
+      "overflow": 0,
+      "panelHeight": 1126.40625,
+      "title": "Verification"
+    },
+    {
+      "file": "account-en-768.png",
+      "language": "en",
+      "width": 768,
+      "route": "account",
+      "overflow": 0,
+      "panelHeight": 1518.03125,
+      "title": "Account"
+    },
+    {
+      "file": "home-en-1024.png",
+      "language": "en",
+      "width": 1024,
+      "route": "home",
+      "overflow": 0,
+      "panelHeight": 1537.6875,
+      "title": "My dashboard"
+    },
+    {
+      "file": "documents-en-1024.png",
+      "language": "en",
+      "width": 1024,
+      "route": "documents",
+      "overflow": 0,
+      "panelHeight": 3362.3125,
+      "title": "Documents & profile"
+    },
+    {
+      "file": "saved-en-1024.png",
+      "language": "en",
+      "width": 1024,
+      "route": "saved",
+      "overflow": 0,
+      "panelHeight": 310.59375,
+      "title": "Saved scholarships"
+    },
+    {
+      "file": "assessments-en-1024.png",
+      "language": "en",
+      "width": 1024,
+      "route": "assessments",
+      "overflow": 0,
+      "panelHeight": 5133.546875,
+      "title": "Assessments"
+    },
+    {
+      "file": "verifications-en-1024.png",
+      "language": "en",
+      "width": 1024,
+      "route": "verifications",
+      "overflow": 0,
+      "panelHeight": 1019.140625,
+      "title": "Verification"
+    },
+    {
+      "file": "account-en-1024.png",
+      "language": "en",
+      "width": 1024,
+      "route": "account",
+      "overflow": 0,
+      "panelHeight": 1163.65625,
+      "title": "Account"
+    },
+    {
+      "file": "home-en-1280.png",
+      "language": "en",
+      "width": 1280,
+      "route": "home",
+      "overflow": 0,
+      "panelHeight": 1403.671875,
+      "title": "My dashboard"
+    },
+    {
+      "file": "documents-en-1280.png",
+      "language": "en",
+      "width": 1280,
+      "route": "documents",
+      "overflow": 0,
+      "panelHeight": 3293.53125,
+      "title": "Documents & profile"
+    },
+    {
+      "file": "saved-en-1280.png",
+      "language": "en",
+      "width": 1280,
+      "route": "saved",
+      "overflow": 0,
+      "panelHeight": 310.59375,
+      "title": "Saved scholarships"
+    },
+    {
+      "file": "assessments-en-1280.png",
+      "language": "en",
+      "width": 1280,
+      "route": "assessments",
+      "overflow": 0,
+      "panelHeight": 4831.34375,
+      "title": "Assessments"
+    },
+    {
+      "file": "verifications-en-1280.png",
+      "language": "en",
+      "width": 1280,
+      "route": "verifications",
+      "overflow": 0,
+      "panelHeight": 984,
+      "title": "Verification"
+    },
+    {
+      "file": "account-en-1280.png",
+      "language": "en",
+      "width": 1280,
+      "route": "account",
+      "overflow": 0,
+      "panelHeight": 1177.78125,
+      "title": "Account"
+    },
+    {
+      "file": "home-en-1440.png",
+      "language": "en",
+      "width": 1440,
+      "route": "home",
+      "overflow": 0,
+      "panelHeight": 1420.828125,
+      "title": "My dashboard"
+    },
+    {
+      "file": "documents-en-1440.png",
+      "language": "en",
+      "width": 1440,
+      "route": "documents",
+      "overflow": 0,
+      "panelHeight": 3307.875,
+      "title": "Documents & profile"
+    },
+    {
+      "file": "saved-en-1440.png",
+      "language": "en",
+      "width": 1440,
+      "route": "saved",
+      "overflow": 0,
+      "panelHeight": 310.59375,
+      "title": "Saved scholarships"
+    },
+    {
+      "file": "assessments-en-1440.png",
+      "language": "en",
+      "width": 1440,
+      "route": "assessments",
+      "overflow": 0,
+      "panelHeight": 4815.171875,
+      "title": "Assessments"
+    },
+    {
+      "file": "verifications-en-1440.png",
+      "language": "en",
+      "width": 1440,
+      "route": "verifications",
+      "overflow": 0,
+      "panelHeight": 963.71875,
+      "title": "Verification"
+    },
+    {
+      "file": "account-en-1440.png",
+      "language": "en",
+      "width": 1440,
+      "route": "account",
+      "overflow": 0,
+      "panelHeight": 1189.90625,
+      "title": "Account"
+    },
+    {
+      "file": "home-fa-320.png",
+      "language": "fa",
+      "width": 320,
+      "route": "home",
+      "overflow": 0,
+      "panelHeight": 2210.703125,
+      "title": "پیشخوان من"
+    },
+    {
+      "file": "documents-fa-320.png",
+      "language": "fa",
+      "width": 320,
+      "route": "documents",
+      "overflow": 0,
+      "panelHeight": 4493.46875,
+      "title": "مدارک و پروفایل"
+    },
+    {
+      "file": "saved-fa-320.png",
+      "language": "fa",
+      "width": 320,
+      "route": "saved",
+      "overflow": 0,
+      "panelHeight": 594.046875,
+      "title": "بورسیه‌های ذخیره‌شده"
+    },
+    {
+      "file": "assessments-fa-320.png",
+      "language": "fa",
+      "width": 320,
+      "route": "assessments",
+      "overflow": 0,
+      "panelHeight": 5076.984375,
+      "title": "ارزیابی‌ها"
+    },
+    {
+      "file": "verifications-fa-320.png",
+      "language": "fa",
+      "width": 320,
+      "route": "verifications",
+      "overflow": 0,
+      "panelHeight": 1244.5625,
+      "title": "تأیید مدارک"
+    },
+    {
+      "file": "account-fa-320.png",
+      "language": "fa",
+      "width": 320,
+      "route": "account",
+      "overflow": 0,
+      "panelHeight": 1757.53125,
+      "title": "حساب کاربری"
+    },
+    {
+      "file": "home-fa-390.png",
+      "language": "fa",
+      "width": 390,
+      "route": "home",
+      "overflow": 0,
+      "panelHeight": 2012.515625,
+      "title": "پیشخوان من"
+    },
+    {
+      "file": "documents-fa-390.png",
+      "language": "fa",
+      "width": 390,
+      "route": "documents",
+      "overflow": 0,
+      "panelHeight": 4226.03125,
+      "title": "مدارک و پروفایل"
+    },
+    {
+      "file": "saved-fa-390.png",
+      "language": "fa",
+      "width": 390,
+      "route": "saved",
+      "overflow": 0,
+      "panelHeight": 482.8125,
+      "title": "بورسیه‌های ذخیره‌شده"
+    },
+    {
+      "file": "assessments-fa-390.png",
+      "language": "fa",
+      "width": 390,
+      "route": "assessments",
+      "overflow": 0,
+      "panelHeight": 4566.375,
+      "title": "ارزیابی‌ها"
+    },
+    {
+      "file": "verifications-fa-390.png",
+      "language": "fa",
+      "width": 390,
+      "route": "verifications",
+      "overflow": 0,
+      "panelHeight": 1180.234375,
+      "title": "تأیید مدارک"
+    },
+    {
+      "file": "account-fa-390.png",
+      "language": "fa",
+      "width": 390,
+      "route": "account",
+      "overflow": 0,
+      "panelHeight": 1696.4375,
+      "title": "حساب کاربری"
+    },
+    {
+      "file": "home-fa-768.png",
+      "language": "fa",
+      "width": 768,
+      "route": "home",
+      "overflow": 0,
+      "panelHeight": 1804.421875,
+      "title": "پیشخوان من"
+    },
+    {
+      "file": "documents-fa-768.png",
+      "language": "fa",
+      "width": 768,
+      "route": "documents",
+      "overflow": 0,
+      "panelHeight": 3807,
+      "title": "مدارک و پروفایل"
+    },
+    {
+      "file": "saved-fa-768.png",
+      "language": "fa",
+      "width": 768,
+      "route": "saved",
+      "overflow": 0,
+      "panelHeight": 442.53125,
+      "title": "بورسیه‌های ذخیره‌شده"
+    },
+    {
+      "file": "assessments-fa-768.png",
+      "language": "fa",
+      "width": 768,
+      "route": "assessments",
+      "overflow": 0,
+      "panelHeight": 4383.5,
+      "title": "ارزیابی‌ها"
+    },
+    {
+      "file": "verifications-fa-768.png",
+      "language": "fa",
+      "width": 768,
+      "route": "verifications",
+      "overflow": 0,
+      "panelHeight": 1076.140625,
+      "title": "تأیید مدارک"
+    },
+    {
+      "file": "account-fa-768.png",
+      "language": "fa",
+      "width": 768,
+      "route": "account",
+      "overflow": 0,
+      "panelHeight": 1573.6875,
+      "title": "حساب کاربری"
+    },
+    {
+      "file": "home-fa-1024.png",
+      "language": "fa",
+      "width": 1024,
+      "route": "home",
+      "overflow": 0,
+      "panelHeight": 1478.984375,
+      "title": "پیشخوان من"
+    },
+    {
+      "file": "documents-fa-1024.png",
+      "language": "fa",
+      "width": 1024,
+      "route": "documents",
+      "overflow": 0,
+      "panelHeight": 3394.5,
+      "title": "مدارک و پروفایل"
+    },
+    {
+      "file": "saved-fa-1024.png",
+      "language": "fa",
+      "width": 1024,
+      "route": "saved",
+      "overflow": 0,
+      "panelHeight": 324.84375,
+      "title": "بورسیه‌های ذخیره‌شده"
+    },
+    {
+      "file": "assessments-fa-1024.png",
+      "language": "fa",
+      "width": 1024,
+      "route": "assessments",
+      "overflow": 0,
+      "panelHeight": 4093.84375,
+      "title": "ارزیابی‌ها"
+    },
+    {
+      "file": "verifications-fa-1024.png",
+      "language": "fa",
+      "width": 1024,
+      "route": "verifications",
+      "overflow": 0,
+      "panelHeight": 1038.390625,
+      "title": "تأیید مدارک"
+    },
+    {
+      "file": "account-fa-1024.png",
+      "language": "fa",
+      "width": 1024,
+      "route": "account",
+      "overflow": 0,
+      "panelHeight": 1187.46875,
+      "title": "حساب کاربری"
+    },
+    {
+      "file": "home-fa-1280.png",
+      "language": "fa",
+      "width": 1280,
+      "route": "home",
+      "overflow": 0,
+      "panelHeight": 1409.3125,
+      "title": "پیشخوان من"
+    },
+    {
+      "file": "documents-fa-1280.png",
+      "language": "fa",
+      "width": 1280,
+      "route": "documents",
+      "overflow": 0,
+      "panelHeight": 3367.65625,
+      "title": "مدارک و پروفایل"
+    },
+    {
+      "file": "saved-fa-1280.png",
+      "language": "fa",
+      "width": 1280,
+      "route": "saved",
+      "overflow": 0,
+      "panelHeight": 324.84375,
+      "title": "بورسیه‌های ذخیره‌شده"
+    },
+    {
+      "file": "assessments-fa-1280.png",
+      "language": "fa",
+      "width": 1280,
+      "route": "assessments",
+      "overflow": 0,
+      "panelHeight": 4022.953125,
+      "title": "ارزیابی‌ها"
+    },
+    {
+      "file": "verifications-fa-1280.png",
+      "language": "fa",
+      "width": 1280,
+      "route": "verifications",
+      "overflow": 0,
+      "panelHeight": 971.515625,
+      "title": "تأیید مدارک"
+    },
+    {
+      "file": "account-fa-1280.png",
+      "language": "fa",
+      "width": 1280,
+      "route": "account",
+      "overflow": 0,
+      "panelHeight": 1175,
+      "title": "حساب کاربری"
+    },
+    {
+      "file": "home-fa-1440.png",
+      "language": "fa",
+      "width": 1440,
+      "route": "home",
+      "overflow": 0,
+      "panelHeight": 1429.375,
+      "title": "پیشخوان من"
+    },
+    {
+      "file": "documents-fa-1440.png",
+      "language": "fa",
+      "width": 1440,
+      "route": "documents",
+      "overflow": 0,
+      "panelHeight": 3382.609375,
+      "title": "مدارک و پروفایل"
+    },
+    {
+      "file": "saved-fa-1440.png",
+      "language": "fa",
+      "width": 1440,
+      "route": "saved",
+      "overflow": 0,
+      "panelHeight": 324.84375,
+      "title": "بورسیه‌های ذخیره‌شده"
+    },
+    {
+      "file": "assessments-fa-1440.png",
+      "language": "fa",
+      "width": 1440,
+      "route": "assessments",
+      "overflow": 0,
+      "panelHeight": 4028.671875,
+      "title": "ارزیابی‌ها"
+    },
+    {
+      "file": "verifications-fa-1440.png",
+      "language": "fa",
+      "width": 1440,
+      "route": "verifications",
+      "overflow": 0,
+      "panelHeight": 974.328125,
+      "title": "تأیید مدارک"
+    },
+    {
+      "file": "account-fa-1440.png",
+      "language": "fa",
+      "width": 1440,
+      "route": "account",
+      "overflow": 0,
+      "panelHeight": 1187.125,
+      "title": "حساب کاربری"
+    },
+    {
+      "file": "home-ps-320.png",
+      "language": "ps",
+      "width": 320,
+      "route": "home",
+      "overflow": 0,
+      "panelHeight": 2332.28125,
+      "title": "زما کاري پاڼه"
+    },
+    {
+      "file": "documents-ps-320.png",
+      "language": "ps",
+      "width": 320,
+      "route": "documents",
+      "overflow": 0,
+      "panelHeight": 4521.5,
+      "title": "اسناد او پروفایل"
+    },
+    {
+      "file": "saved-ps-320.png",
+      "language": "ps",
+      "width": 320,
+      "route": "saved",
+      "overflow": 0,
+      "panelHeight": 650.453125,
+      "title": "ساتل شوي بورسونه"
+    },
+    {
+      "file": "assessments-ps-320.png",
+      "language": "ps",
+      "width": 320,
+      "route": "assessments",
+      "overflow": 0,
+      "panelHeight": 5201.734375,
+      "title": "ارزونې"
+    },
+    {
+      "file": "verifications-ps-320.png",
+      "language": "ps",
+      "width": 320,
+      "route": "verifications",
+      "overflow": 0,
+      "panelHeight": 1285.71875,
+      "title": "د سند تایید"
+    },
+    {
+      "file": "account-ps-320.png",
+      "language": "ps",
+      "width": 320,
+      "route": "account",
+      "overflow": 0,
+      "panelHeight": 1830.09375,
+      "title": "حساب"
+    },
+    {
+      "file": "home-ps-390.png",
+      "language": "ps",
+      "width": 390,
+      "route": "home",
+      "overflow": 0,
+      "panelHeight": 2146.390625,
+      "title": "زما کاري پاڼه"
+    },
+    {
+      "file": "documents-ps-390.png",
+      "language": "ps",
+      "width": 390,
+      "route": "documents",
+      "overflow": 0,
+      "panelHeight": 4089.265625,
+      "title": "اسناد او پروفایل"
+    },
+    {
+      "file": "saved-ps-390.png",
+      "language": "ps",
+      "width": 390,
+      "route": "saved",
+      "overflow": 0,
+      "panelHeight": 509.0625,
+      "title": "ساتل شوي بورسونه"
+    },
+    {
+      "file": "assessments-ps-390.png",
+      "language": "ps",
+      "width": 390,
+      "route": "assessments",
+      "overflow": 0,
+      "panelHeight": 4736.171875,
+      "title": "ارزونې"
+    },
+    {
+      "file": "verifications-ps-390.png",
+      "language": "ps",
+      "width": 390,
+      "route": "verifications",
+      "overflow": 0,
+      "panelHeight": 1216.71875,
+      "title": "د سند تایید"
+    },
+    {
+      "file": "account-ps-390.png",
+      "language": "ps",
+      "width": 390,
+      "route": "account",
+      "overflow": 0,
+      "panelHeight": 1696.34375,
+      "title": "حساب"
+    },
+    {
+      "file": "home-ps-768.png",
+      "language": "ps",
+      "width": 768,
+      "route": "home",
+      "overflow": 0,
+      "panelHeight": 1956.65625,
+      "title": "زما کاري پاڼه"
+    },
+    {
+      "file": "documents-ps-768.png",
+      "language": "ps",
+      "width": 768,
+      "route": "documents",
+      "overflow": 0,
+      "panelHeight": 3843.984375,
+      "title": "اسناد او پروفایل"
+    },
+    {
+      "file": "saved-ps-768.png",
+      "language": "ps",
+      "width": 768,
+      "route": "saved",
+      "overflow": 0,
+      "panelHeight": 485.8125,
+      "title": "ساتل شوي بورسونه"
+    },
+    {
+      "file": "assessments-ps-768.png",
+      "language": "ps",
+      "width": 768,
+      "route": "assessments",
+      "overflow": 0,
+      "panelHeight": 4594.46875,
+      "title": "ارزونې"
+    },
+    {
+      "file": "verifications-ps-768.png",
+      "language": "ps",
+      "width": 768,
+      "route": "verifications",
+      "overflow": 0,
+      "panelHeight": 1154.34375,
+      "title": "د سند تایید"
+    },
+    {
+      "file": "account-ps-768.png",
+      "language": "ps",
+      "width": 768,
+      "route": "account",
+      "overflow": 0,
+      "panelHeight": 1592.5625,
+      "title": "حساب"
+    },
+    {
+      "file": "home-ps-1024.png",
+      "language": "ps",
+      "width": 1024,
+      "route": "home",
+      "overflow": 0,
+      "panelHeight": 1610.375,
+      "title": "زما کاري پاڼه"
+    },
+    {
+      "file": "documents-ps-1024.png",
+      "language": "ps",
+      "width": 1024,
+      "route": "documents",
+      "overflow": 0,
+      "panelHeight": 3436.59375,
+      "title": "اسناد او پروفایل"
+    },
+    {
+      "file": "saved-ps-1024.png",
+      "language": "ps",
+      "width": 1024,
+      "route": "saved",
+      "overflow": 0,
+      "panelHeight": 341.078125,
+      "title": "ساتل شوي بورسونه"
+    },
+    {
+      "file": "assessments-ps-1024.png",
+      "language": "ps",
+      "width": 1024,
+      "route": "assessments",
+      "overflow": 0,
+      "panelHeight": 4188.046875,
+      "title": "ارزونې"
+    },
+    {
+      "file": "verifications-ps-1024.png",
+      "language": "ps",
+      "width": 1024,
+      "route": "verifications",
+      "overflow": 0,
+      "panelHeight": 1058.84375,
+      "title": "د سند تایید"
+    },
+    {
+      "file": "account-ps-1024.png",
+      "language": "ps",
+      "width": 1024,
+      "route": "account",
+      "overflow": 0,
+      "panelHeight": 1183.609375,
+      "title": "حساب"
+    },
+    {
+      "file": "home-ps-1280.png",
+      "language": "ps",
+      "width": 1280,
+      "route": "home",
+      "overflow": 0,
+      "panelHeight": 1524.28125,
+      "title": "زما کاري پاڼه"
+    },
+    {
+      "file": "documents-ps-1280.png",
+      "language": "ps",
+      "width": 1280,
+      "route": "documents",
+      "overflow": 0,
+      "panelHeight": 3398.640625,
+      "title": "اسناد او پروفایل"
+    },
+    {
+      "file": "saved-ps-1280.png",
+      "language": "ps",
+      "width": 1280,
+      "route": "saved",
+      "overflow": 0,
+      "panelHeight": 341.078125,
+      "title": "ساتل شوي بورسونه"
+    },
+    {
+      "file": "assessments-ps-1280.png",
+      "language": "ps",
+      "width": 1280,
+      "route": "assessments",
+      "overflow": 0,
+      "panelHeight": 4140.015625,
+      "title": "ارزونې"
+    },
+    {
+      "file": "verifications-ps-1280.png",
+      "language": "ps",
+      "width": 1280,
+      "route": "verifications",
+      "overflow": 0,
+      "panelHeight": 1009,
+      "title": "د سند تایید"
+    },
+    {
+      "file": "account-ps-1280.png",
+      "language": "ps",
+      "width": 1280,
+      "route": "account",
+      "overflow": 0,
+      "panelHeight": 1197.734375,
+      "title": "حساب"
+    },
+    {
+      "file": "home-ps-1440.png",
+      "language": "ps",
+      "width": 1440,
+      "route": "home",
+      "overflow": 0,
+      "panelHeight": 1520.640625,
+      "title": "زما کاري پاڼه"
+    },
+    {
+      "file": "documents-ps-1440.png",
+      "language": "ps",
+      "width": 1440,
+      "route": "documents",
+      "overflow": 0,
+      "panelHeight": 3414.203125,
+      "title": "اسناد او پروفایل"
+    },
+    {
+      "file": "saved-ps-1440.png",
+      "language": "ps",
+      "width": 1440,
+      "route": "saved",
+      "overflow": 0,
+      "panelHeight": 341.078125,
+      "title": "ساتل شوي بورسونه"
+    },
+    {
+      "file": "assessments-ps-1440.png",
+      "language": "ps",
+      "width": 1440,
+      "route": "assessments",
+      "overflow": 0,
+      "panelHeight": 4145.734375,
+      "title": "ارزونې"
+    },
+    {
+      "file": "verifications-ps-1440.png",
+      "language": "ps",
+      "width": 1440,
+      "route": "verifications",
+      "overflow": 0,
+      "panelHeight": 1011.8125,
+      "title": "د سند تایید"
+    },
+    {
+      "file": "account-ps-1440.png",
+      "language": "ps",
+      "width": 1440,
+      "route": "account",
+      "overflow": 0,
+      "panelHeight": 1209.859375,
+      "title": "حساب"
+    }
+  ],
+  "failures": [],
+  "errors": []
+}

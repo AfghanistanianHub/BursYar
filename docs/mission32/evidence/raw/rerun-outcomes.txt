@@ -1,0 +1,23 @@
+Mission 32 re-run outcomes after fixes/environment collisions (all run against final application source d0fcdb631be8dd233d48211b73e617a9e8aadb73 unless noted)
+
+browser-group.log (first run) retained original failures:
+  test-mission31-browser EXIT=1 (3 focus-order failures, EN/FA/PS)
+  public-route-matrix EXIT=1 (concurrent npm run build replaced dist mid-run)
+  m17-layout-sweep EXIT=1 and m17-consent-contrast EXIT=1 (module resolution from /tmp/m17audit)
+  all other browser-group suites EXIT=0
+
+First failure logs (kept for transparency):
+  docs/mission32/evidence/raw/browser-group.log (full first run)
+  /tmp logs were overwritten by passing reruns except browser-group.log; see VERIFICATION-RESULTS.md section 6
+
+Re-runs:
+  test-mission31-browser -> EXIT=0, 39 checks, 0 failures (test-mission31-browser.log; reports/mission31-erasure-320.json)
+  test-mission27-browser -> EXIT=0, 67 checks, 17 screenshots (test-mission27-browser.log; reports/mission27-browser-report.json)
+  dashboard-browser -> EXIT=0 (dashboard-browser.log)
+  npm test (post-fix) -> EXIT=0, tests 1266, pass 1261, fail 0, skipped 5; research 13 rows 0 overdue (npm-test.log)
+  npm run build (post-fix) -> EXIT=0, built in 10.54s (build.log)
+  public-route-matrix (clean, no concurrent build) -> EXIT=0, entries 114, screenshots 108, failures 0, axe violations 0 (public-route-matrix.log; reports/public-route-matrix-report.json)
+  m17 layout-sweep.mjs dist m32 --axe -> EXIT=0, 18 locale/width cases, 0 failed checks (m17-layout-sweep.log)
+  m17 consent-contrast-repro.mjs dist m32 -> EXIT=0, 0 of 6 locale/width cases with a contrast violation (m17-consent-contrast.log)
+
+Note: the Mission 17 scripts run from /tmp/m17audit with a temporary symlink to the workspace node_modules; the workspace package files were not changed. Script provenance and SHA-256 hashes are in mission17-audit-provenance.txt.
