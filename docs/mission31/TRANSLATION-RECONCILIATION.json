@@ -2,10 +2,10 @@
   "status": "PENDING_HUMAN_REVIEW",
   "generatedBy": "scripts/mission31-localization-audit.mjs",
   "baseline": "29aa3d2ac0bd2e2c7624ef59bf1ac86c62452ca3",
-  "auditNote": "The Mission 29 audit produced by Google AI Studio (117 files, 287 registered entries, 112 revisions, 175 preservations, 34 unregistered findings, truncated JSON manifest) was supplied as an attachment and reconciled against the Mission 27 and Mission 31 source. Every one of the 287 audited rows was compared with the current source and the registry: rows Mission 31 had already repaired keep the Mission 31 value; rows where the audit proposed replacing دانشگاه with پوهنتون in Persian are adjusted to the owner decision (Persian دانشگاه, Pashto پوهنتون); the remaining accepted revisions are applied here and recorded below as patches. Twelve previously unregistered strings are now registered: ten in the reconciliation pass and the last two (pdfPasswordProtected, renderScanPage) in the final closure, giving 316 pending rows. The hero-instrument screen-reader label is now localized in EN, FA and PS (M31-P12) and recorded as an unregistered finding. All AI-assisted copy stays PENDING_HUMAN_REVIEW; nothing here claims human approval.",
+  "auditNote": "The Mission 29 audit produced by Google AI Studio (117 files, 287 registered entries, 112 revisions, 175 preservations, 34 unregistered findings, truncated JSON manifest) was supplied as an attachment and reconciled against the Mission 27 and Mission 31 source. Every one of the 287 audited rows was compared with the current source and the registry: rows Mission 31 had already repaired keep the Mission 31 value; rows where the audit proposed replacing دانشگاه with پوهنتون in Persian are adjusted to the owner decision (Persian دانشگاه, Pashto پوهنتون); the remaining accepted revisions are applied here and recorded below as patches. Twelve previously unregistered strings are now registered: ten in the reconciliation pass and the last two (pdfPasswordProtected, renderScanPage) in the final closure, giving 316 pending rows. The hero-instrument screen-reader label is now localized in EN, FA and PS (M31-P12); Mission 32 registers it as src/home-copy.js::instrument.paperAria, bringing the registry to 317 pending rows. All AI-assisted copy stays PENDING_HUMAN_REVIEW; nothing here claims human approval.",
   "registry": {
     "file": "docs/TRANSLATION-REVIEW.json",
-    "registeredPending": 316,
+    "registeredPending": 317,
     "registryDeclaredStatus": "PENDING_HUMAN_REVIEW",
     "reviewers": [],
     "approved": 0,
@@ -30,13 +30,14 @@
       "src/auth-copy.js": 98,
       "src/sign-in-action.js": 2,
       "src/file-control.js": 2,
-      "src/auth-status.js": 2
+      "src/auth-status.js": 2,
+      "src/home-copy.js": 1
     }
   },
   "review": {
-    "workbookRows": 316,
-    "annotatedInThisPass": 26,
-    "preserved": 26,
+    "workbookRows": 317,
+    "annotatedInThisPass": 27,
+    "preserved": 27,
     "proposedRevisions": 0,
     "humanDecisions": 0
   },
@@ -263,7 +264,7 @@
   "patchesVerified": true,
   "unregisteredFindings": {
     "checked": 27,
-    "unregistered": 1,
+    "unregistered": 0,
     "captured": 27,
     "items": [
       {
@@ -607,9 +608,10 @@
       {
         "source": "src/home-copy.js",
         "key": "paperAria",
+        "registeredAs": "instrument.paperAria",
         "introducedBy": "Mission 31",
-        "note": "Accessible name of the hero instrument's sample-transcript image, localized in EN, FA and PS (M31-P12).",
-        "registered": false,
+        "note": "Accessible name of the hero instrument's sample-transcript image, localized in EN, FA and PS (M31-P12); registered in Mission 32 as instrument.paperAria.",
+        "registered": true,
         "captured": {
           "en": "Sample academic transcript from Kabul University",
           "fa": "نمونهٔ ترانسکریپت تحصیلی از دانشگاه کابل",
@@ -624,12 +626,12 @@
   "placeholderDrift": [],
   "numerals": {
     "fa": {
-      "strings": 316,
+      "strings": 317,
       "withEasternDigits": 22,
       "withLatinDigits": 0
     },
     "ps": {
-      "strings": 316,
+      "strings": 317,
       "withEasternDigits": 23,
       "withLatinDigits": 0
     }
@@ -643,7 +645,7 @@
         "approved": [
           "دانشگاه"
         ],
-        "approvedCount": 1,
+        "approvedCount": 2,
         "competing": [
           "پوهنتون"
         ],
@@ -653,7 +655,7 @@
         "approved": [
           "پوهنتون"
         ],
-        "approvedCount": 1,
+        "approvedCount": 2,
         "competing": [
           "دانشگاه"
         ],
@@ -843,7 +845,7 @@
           "ترانسکریپت نمرات",
           "ترانسکریپت"
         ],
-        "approvedCount": 0,
+        "approvedCount": 1,
         "competing": [
           "ریزنمرات"
         ],

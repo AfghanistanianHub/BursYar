@@ -2563,6 +2563,15 @@
       "ps": "د {total} سکن پاڼو له {page} پاڼه انځور کول کېږي…",
       "status": "PENDING",
       "addedInMission31": true
+    },
+    {
+      "source": "src/home-copy.js",
+      "key": "instrument.paperAria",
+      "en": "Sample academic transcript from Kabul University",
+      "fa": "نمونهٔ ترانسکریپت تحصیلی از دانشگاه کابل",
+      "ps": "د کابل پوهنتون د تحصیلي کارنامې بېلګه",
+      "status": "PENDING",
+      "addedInMission32": true
     }
   ],
   "checks": [
@@ -2585,7 +2594,8 @@
     "Review every pendingStrings row: the consent-required sentence must name the exact action being refused, and the status legend must describe the issuer's decision rather than BursYar's own check",
     "Review Mission 24 PDF page-selection, partial-extraction, progress, cancellation, page-provenance and legacy-backend-limit strings in English, Dari and Pashto; they stay PENDING fluent human review",
     "Review Mission 24 preview-edit provenance-cleared notice in English, Dari and Pashto; it stays PENDING fluent human review",
-    "Mission 31 registered the Mission 27 erasure-confirmation, restricted-dashboard and authentication-cooldown copy that had shipped without a registry row; each new row carries addedInMission31 and is verified against its source file"
+    "Mission 31 registered the Mission 27 erasure-confirmation, restricted-dashboard and authentication-cooldown copy that had shipped without a registry row; each new row carries addedInMission31 and is verified against its source file",
+    "Mission 32 registered homeCopy.instrument.paperAria, the hero sample-transcript image's accessible name, as instrument.paperAria in src/home-copy.js; each new row carries addedInMission32 and is verified against its source file"
   ],
   "approvalRule": "An authorized fluent human must supply reviewer identity, timestamp and specific output digest before marking reviewed. Automated tests never approve translations."
 }
