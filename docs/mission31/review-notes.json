@@ -1,0 +1,182 @@
+{
+  "mission": "31",
+  "generatedFor": "docs/mission31 (BursYar final localization, RTL and accessibility integration)",
+  "baseline": "29aa3d2ac0bd2e2c7624ef59bf1ac86c62452ca3",
+  "auditNote": "The Mission 29 audit produced by Google AI Studio (117 files, 287 registered entries, 112 revisions, 175 preservations, 34 unregistered findings, truncated JSON manifest) was not present in this workspace, so its manifest could not be completed from its comparison tables. Every finding recorded here was re-derived from the Mission 27 source and the repository's own registry. Nothing in this file claims the Mission 29 numbers.",
+  "patches": [
+    {
+      "id": "M31-P01",
+      "files": ["src/student-dashboard.js"],
+      "keys": ["dashboardCopy.savedReconcileBody"],
+      "before": "return new Intl.DateTimeFormat(language, {dateStyle: 'medium', timeStyle: 'short'}).format(date);",
+      "after": "return formatLocalizedDate(date, language, {time: true});",
+      "reason": "Chromium ships no ps-AF date pattern, so Intl.DateTimeFormat('ps') falls back to English. The erasure confirmation printed an English date inside the Pashto keep-or-discard prompt, which is the one screen where that date is the evidence for the choice.",
+      "verifyAbsent": "Intl.DateTimeFormat(",
+      "verifyPresent": "formatLocalizedDate(date, language, {time: true})"
+    },
+    {
+      "id": "M31-P02",
+      "files": ["src/localized-number.js", "src/documents.js", "src/student-dashboard.js", "src/verifications.js", "src/analysis-workspace.js", "src/analyzer.js", "src/source-preview.js", "src/research-explorer.js", "src/main.js"],
+      "keys": ["documentsCopy.extractProgress", "documentsCopy.extractedSummary", "documentsCopy.partialExtraction", "documentsCopy.emptyPagesNote", "documentsCopy.pageProvenance", "dashboardCopy.*Count"],
+      "before": "new Intl.NumberFormat(language)",
+      "after": "localizedNumberFormat(language)",
+      "reason": "Pashto counts printed Latin digits beside Eastern Arabic-Indic dates and Pashto copy numerals (Mission 26 defect M26-D08, observed as 'له 1 پاڼې څخه 1 پاڼه'). One formatter names the numbering system for ps so no surface can disagree with another.",
+      "verifyAbsentModuleScope": "new Intl.NumberFormat("
+    },
+    {
+      "id": "M31-P03",
+      "files": ["src/auth-copy.js"],
+      "keys": ["authCopy.ps.showLabel"],
+      "before": "پټنوم وښایاست",
+      "after": "پټنوم وښایئ",
+      "reason": "Misspelt Pashto imperative in an accessible name; the standard polite imperative ends in ئ, as the repository worksheet already proposed. A screen reader reads this label aloud.",
+      "verifyAbsent": "پټنوم وښایاست",
+      "verifyPresent": "پټنوم وښایئ"
+    },
+    {
+      "id": "M31-P04",
+      "files": ["src/dashboard-copy.js"],
+      "keys": ["dashboardCopy.ps.planTaskMarkDone", "dashboardCopy.ps.planTaskMarkOpen"],
+      "before": "کار بشپړ وښایاست / کار نابشپړ وښایاست",
+      "after": "کار بشپړ وښایئ / کار نابشپړ وښایئ",
+      "reason": "Same misspelt imperative as M31-P03, in two button labels that toggle a personal task's state.",
+      "verifyAbsent": "کار بشپړ وښایاست",
+      "verifyPresent": "کار بشپړ وښایئ"
+    }
+  ],
+  "unregisteredChecks": [
+    {"source": "src/dashboard-copy.js", "key": "savedReconcileTitle", "introducedBy": "Mission 27", "note": "Erasure confirmation heading; the one screen that asks for a choice that can restore or discard records."},
+    {"source": "src/dashboard-copy.js", "key": "savedReconcileBody", "introducedBy": "Mission 27", "note": "Explains which server erasure the local records may predate; carries the {date} placeholder."},
+    {"source": "src/dashboard-copy.js", "key": "savedReconcileKeep", "introducedBy": "Mission 27", "note": "Positive choice button."},
+    {"source": "src/dashboard-copy.js", "key": "savedReconcileKeepNote", "introducedBy": "Mission 27", "note": "States that kept records may return to the account."},
+    {"source": "src/dashboard-copy.js", "key": "savedReconcileDiscard", "introducedBy": "Mission 27", "note": "Destructive-looking choice button."},
+    {"source": "src/dashboard-copy.js", "key": "savedReconcileDiscardNote", "introducedBy": "Mission 27", "note": "States that discarding never changes the server account."},
+    {"source": "src/dashboard-copy.js", "key": "accessUnverifiedTitle", "introducedBy": "Mission 27", "note": "Restricted dashboard notice for an unverified email."},
+    {"source": "src/dashboard-copy.js", "key": "accessUnverifiedBody", "introducedBy": "Mission 27", "note": "Separates email verification from pilot enrolment."},
+    {"source": "src/dashboard-copy.js", "key": "accessNotEnrolledTitle", "introducedBy": "Mission 27", "note": "Restricted dashboard notice for a verified but unenrolled account."},
+    {"source": "src/dashboard-copy.js", "key": "accessNotEnrolledBody", "introducedBy": "Mission 27", "note": "Names the private tools that stay closed."},
+    {"source": "src/dashboard-copy.js", "key": "accessCheckingTitle", "introducedBy": "Mission 27", "note": "Transient capability-check notice."},
+    {"source": "src/dashboard-copy.js", "key": "accessCheckingBody", "introducedBy": "Mission 27", "note": "Transient capability-check explanation."},
+    {"source": "src/dashboard-copy.js", "key": "accessUnavailableTitle", "introducedBy": "Mission 27", "note": "Server did not confirm pilot enrolment."},
+    {"source": "src/dashboard-copy.js", "key": "accessUnavailableBody", "introducedBy": "Mission 27", "note": "Retry guidance for an unconfirmed capability check."},
+    {"source": "src/dashboard-copy.js", "key": "accessAccountNote", "introducedBy": "Mission 27", "note": "Says what stays available while private tools are closed."},
+    {"source": "src/dashboard-copy.js", "key": "planTaskMarkDone", "introducedBy": "pre-Mission 27", "note": "Task-state button label; unregistered and misspelt until M31-P04."},
+    {"source": "src/dashboard-copy.js", "key": "planTaskMarkOpen", "introducedBy": "pre-Mission 27", "note": "Task-state button label; unregistered and misspelt until M31-P04."},
+    {"source": "src/auth-status.js", "key": "verificationTooManyTitle", "introducedBy": "Mission 27", "note": "Authentication cooldown heading."},
+    {"source": "src/auth-status.js", "key": "verificationTooManyBody", "introducedBy": "Mission 27", "note": "Cooldown guidance; must not invite an immediate retry."},
+    {"source": "src/documents.js", "key": "pdfPasswordProtected", "introducedBy": "Mission 27", "note": "Distinct error for an encrypted PDF."},
+    {"source": "src/documents.js", "key": "renderScanPage", "introducedBy": "Mission 27", "note": "OCR rendering progress with {page} and {total} numerals."},
+    {"source": "src/documents.js", "key": "extractOcrProgress", "introducedBy": "Mission 27", "note": "OCR reading progress with {page} and {total} numerals."},
+    {"source": "src/documents.js", "key": "extractProgress", "introducedBy": "pre-Mission 27", "note": "Text extraction progress; the page-count surface the Pashto numeral finding was observed on."},
+    {"source": "src/documents.js", "key": "partialExtraction", "introducedBy": "Mission 27", "note": "Partial-extraction notice with page words."},
+    {"source": "src/documents.js", "key": "emptyPagesNote", "introducedBy": "Mission 27", "note": "Blank-page count notice."},
+    {"source": "src/documents.js", "key": "pageProvenance", "introducedBy": "Mission 27", "note": "Per-page provenance line."}
+  ],
+  "terminology": [
+    {"id": "T-01", "concept": "University", "fa": ["دانشگاه"], "faCompeting": ["پوهنتون"], "ps": ["پوهنتون"], "psCompeting": ["دانشگاه"], "rule": "Owner-mandated. Persian keeps دانشگاه; Pashto keeps پوهنتون. Official institution names stay in their source language."},
+    {"id": "T-02", "concept": "Scholarship", "fa": ["بورس تحصیلی", "بورسیه"], "faCompeting": ["سکالرشیپ"], "ps": ["بورس"], "psCompeting": ["سکالرشیپ"], "rule": "Review preference بورس تحصیلی; the shipped compound بورسیه is not replaced blindly."},
+    {"id": "T-03", "concept": "Bachelor", "fa": ["لیسانس"], "faCompeting": ["کارشناسی"], "ps": ["لیسانس", "لېسانس"], "psCompeting": ["بکلوریا"], "rule": "Review preference لیسانس; کارشناسی is the Iranian form."},
+    {"id": "T-04", "concept": "Master", "fa": ["ماستری"], "faCompeting": ["کارشناسی ارشد", "فوق لیسانس"], "ps": ["ماسټري"], "psCompeting": [], "rule": "Review preference ماستری; کارشناسی ارشد is the Iranian form."},
+    {"id": "T-05", "concept": "Doctorate", "fa": ["دوکتورا"], "faCompeting": ["دکتری"], "ps": ["دوکتورا"], "psCompeting": ["ډاکټري"], "rule": "Review preference دوکتورا."},
+    {"id": "T-06", "concept": "Dashboard", "fa": ["داشبورد"], "faCompeting": ["پیشخوان"], "ps": ["ډشبورډ"], "psCompeting": ["کاري پاڼه"], "rule": "Review preference داشبورد. Pashto uses both ډشبورډ and کاري پاڼه; flagged, not substituted."},
+    {"id": "T-07", "concept": "GPA", "fa": ["اوسط نمرات", "معدل"], "faCompeting": ["ریزنمرات"], "ps": ["اوسط نمره", "اوسط نمرات"], "psCompeting": [], "rule": "Review preference اوسط نمرات (GPA); معدل stays where the shipped copy and glossary use it."},
+    {"id": "T-08", "concept": "Tuition fee", "fa": ["فیس تحصیلی"], "faCompeting": ["شهریه"], "ps": ["د زده‌کړې فیس"], "psCompeting": [], "rule": "Review preference فیس تحصیلی; شهریه is the Iranian form."},
+    {"id": "T-09", "concept": "Transcript", "fa": ["ترانسکریپت نمرات", "ترانسکریپت"], "faCompeting": ["ریزنمرات"], "ps": ["ترانسکریپټ"], "psCompeting": [], "rule": "Review preference ترانسکریپت نمرات; ریزنمرات is the Iranian form."},
+    {"id": "T-10", "concept": "Email address", "fa": ["ایمیل", "نشانی ایمیل"], "faCompeting": ["آدرس ایمیل"], "ps": ["برېښنالیک"], "psCompeting": ["ایمیل"], "rule": "Review preference آدرس ایمیل. The shipped copy mostly says ایمیل; flagged for the reviewer instead of a global substitution."},
+    {"id": "T-11", "concept": "Link", "fa": ["پیوند"], "faCompeting": ["لینک"], "ps": ["لینک"], "psCompeting": ["تړونی"], "rule": "Review preference لینک. Persian ships پیوند everywhere; changing it is a copy decision, not a defect."},
+    {"id": "T-12", "concept": "Password", "fa": ["رمز عبور"], "faCompeting": ["پاسورد"], "ps": ["پټنوم"], "psCompeting": ["پاسورډ"], "rule": "Review preference رمز عبور; Pashto keeps پټنوم."},
+    {"id": "T-13", "concept": "National ID", "fa": ["تذکره"], "faCompeting": ["کارت هویت", "شناسه ملی"], "ps": ["تذکره"], "psCompeting": ["د هویت کارت"], "rule": "Review preference تذکره, the document Afghan applicants hold."}
+  ],
+  "entries": {
+    "src/dashboard-copy.js::savedReconcileTitle": {
+      "context": "Saved scholarships view: heading of the erasure confirmation, announced through aria-labelledby on a section with aria-live=polite.",
+      "preserve": true,
+      "explanation": "Preserved. Names the records and the need for a choice without implying loss; the polite register matches the rest of the dashboard."
+    },
+    "src/dashboard-copy.js::savedReconcileBody": {
+      "context": "Erasure confirmation: the paragraph that carries the server erasure date and says what cannot be known.",
+      "preserve": true,
+      "explanation": "Preserved; the {date} placeholder is unchanged. Repaired outside the string by M31-P01: the date now comes from the shared formatter, so Pashto no longer receives an English date on this screen."
+    },
+    "src/dashboard-copy.js::savedReconcileKeep": {
+      "context": "Erasure confirmation: the positive choice button.",
+      "preserve": true,
+      "explanation": "Preserved. Names the destination (my account) so keeping is not read as a local-only action."
+    },
+    "src/dashboard-copy.js::savedReconcileKeepNote": {
+      "context": "Erasure confirmation: the sentence under the keep button that warns what keeping can restore.",
+      "preserve": true,
+      "explanation": "Preserved. The warning is explicit and does not read as an approval; it sits above the button rather than in a tooltip."
+    },
+    "src/dashboard-copy.js::savedReconcileDiscard": {
+      "context": "Erasure confirmation: the discard choice button.",
+      "preserve": true,
+      "explanation": "Preserved. Says local, which is the whole scope of the action."
+    },
+    "src/dashboard-copy.js::savedReconcileDiscardNote": {
+      "context": "Erasure confirmation: the sentence under the discard button.",
+      "preserve": true,
+      "explanation": "Preserved. Scope (this device only) and the unchanged server account are both stated, and no claim is made that the erased data returns."
+    },
+    "src/auth-status.js::verificationTooManyTitle": {
+      "context": "Account banner: heading when the verification service rate-limits a resend.",
+      "preserve": true,
+      "explanation": "Preserved. Asks for a wait instead of naming a countdown BursYar cannot observe, and offers no immediate-retry instruction."
+    },
+    "src/auth-status.js::verificationTooManyBody": {
+      "context": "Account banner: body with the address that hit the limit; offers the earlier-email path.",
+      "preserve": true,
+      "explanation": "Preserved. No provider name and no promise about delivery. {email} stays an interpolation token and is rendered with textContent."
+    },
+    "src/documents.js::pdfPasswordProtected": {
+      "context": "Document review: error shown when an uploaded PDF is encrypted.",
+      "preserve": true,
+      "explanation": "Preserved. Names the actual cause and one next action, and stays distinct from the generic invalid-PDF message so it is never read as a corrupt file."
+    },
+    "src/documents.js::renderScanPage": {
+      "context": "Document review: progress line while a scanned page is rendered; {page} and {total} are counts.",
+      "preserve": true,
+      "explanation": "Preserved. The count digits now come from M31-P02, so the progress line uses the same numerals as the date above it."
+    },
+    "src/documents.js::extractOcrProgress": {
+      "context": "Document review: progress line while OCR reads a scanned page.",
+      "preserve": true,
+      "explanation": "Preserved; numerals supplied by M31-P02. The Pashto oblique page form matches renderScanPage."
+    },
+    "src/documents.js::extractProgress": {
+      "context": "Document review: progress line while a text layer is extracted.",
+      "preserve": true,
+      "explanation": "Preserved. This is the surface where the browser run showed 'له 1 پاڼې څخه 1 پاڼه' (M26-D08); the repair is M31-P02, in the formatter rather than in the string."
+    },
+    "src/dashboard-copy.js::accessUnverifiedBody": {
+      "context": "Restricted dashboard: explains that sign-in worked but email verification is still missing.",
+      "preserve": true,
+      "explanation": "Preserved. Keeps email verification and pilot enrolment as two separate gates, which is the distinction this mission protects."
+    },
+    "src/dashboard-copy.js::accessNotEnrolledBody": {
+      "context": "Restricted dashboard: verified address, account outside the invite-only pilot.",
+      "preserve": true,
+      "explanation": "Preserved. Names which tools stay closed instead of a generic refusal, and asks for the exact address to be enrolled."
+    },
+    "src/dashboard-copy.js::accessAccountNote": {
+      "context": "Restricted dashboard: closing note on what stays available.",
+      "preserve": true,
+      "explanation": "Preserved. Does not imply that sign-in alone opens private storage."
+    },
+    "src/dashboard-copy.js::planTaskMarkDone": {
+      "context": "Plan detail: button that marks a personal preparation task done; its text is also its accessible name.",
+      "preserve": true,
+      "explanation": "Repaired in M31-P04 (was کار بشپړ وښایاست): the standard polite imperative is وښایئ. The string stays unregistered in the review registry, so no row decides it."
+    },
+    "src/dashboard-copy.js::planTaskMarkOpen": {
+      "context": "Plan detail: button that reopens a completed personal task.",
+      "preserve": true,
+      "explanation": "Repaired in M31-P04 for the same imperative spelling. نابشپړ is retained; a reviewer may prefer نیمګړی or بشپړ نه دی."
+    },
+    "src/auth-copy.js::showLabel": {
+      "context": "Account dialog: accessible name of the show-password toggle, also announced when aria-pressed flips.",
+      "preserve": true,
+      "explanation": "Repaired in M31-P03 (was پټنوم وښایاست) and the registry row was updated with it. The misspelling was audible in the screen-reader name of a control that reveals a password."
+    }
+  }
+}

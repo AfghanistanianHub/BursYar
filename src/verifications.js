@@ -2,6 +2,7 @@ import {documentRequest} from './document-request.js';
 import {getInferenceToken} from './auth.js';
 import {mountSignInAction} from './sign-in-action.js';
 import {formatLocalizedDate} from './localized-date.js';
+import {localizedNumberFormat} from './localized-number.js';
 // fa/ps strings are UNREVIEWED pending fluent human review (docs/TRANSLATION-REVIEW.json).
 // A request is never a verification: only the issuing organisation can confirm a
 // credential, and this UI never shows a verified result it did not receive.
@@ -359,8 +360,9 @@ export async function mountVerifications(root, language = 'en') {
    return;
   }
   const format = {format: value => formatLocalizedDate(value, language, {time: true})};
-  // The list number matches the date's digits (Persian digits for fa and ps).
-  const ordinal = new Intl.NumberFormat(language === 'en' ? 'en' : 'fa-AF');
+  // The list number matches the date's digits: Persian digits for fa, Eastern
+  // Arabic-Indic digits for ps (one convention per language).
+  const ordinal = localizedNumberFormat(language);
   documents.forEach((item, index) => {
    const option = document.createElement('option');
    option.value = item.id;

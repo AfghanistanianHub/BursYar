@@ -3,6 +3,7 @@ import {mountPersonalDetails} from './personal-details.js';
 import {mountAccountSecurity} from './account-security.js';
 import {authText} from './auth-copy.js';
 import {formatLocalizedDate} from './localized-date.js';
+import {localizedNumberFormat} from './localized-number.js';
 import {documentLibrarySnapshot, mountDocuments, openPendingDocument} from './documents.js';
 import {buildReadiness, recommendLeads} from './dashboard-progress.js';
 import {loadProfile, profileSnapshot, subscribeProfile} from './profile-cache.js';
@@ -92,7 +93,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  const originalAccount = accountControls.parentElement;
  const accountFooter = accountControls.nextElementSibling;
  const originalLanguage = site.querySelector('#language');
- const number = new Intl.NumberFormat(language);
+ const number = localizedNumberFormat(language);
  const count = (value, forms) => `${number.format(value)} ${forms[value === 1 ? 0 : 1]}`;
  // Device-scoped plan storage. A blocked partition is a supported state, not a
  // crash: the panel says it cannot show plans instead of failing the route.
@@ -1055,7 +1056,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     try {
      const date = new Date(value);
      if (!Number.isFinite(date.getTime())) return value;
-     return new Intl.DateTimeFormat(language, {dateStyle: 'medium', timeStyle: 'short'}).format(date);
+     // Pashto ships no browser date pattern, so the shared formatter builds the
+     // date instead of letting the confirmation print an English one.
+     return formatLocalizedDate(date, language, {time: true});
     } catch { return value; }
    };
    const body = document.createElement('p');

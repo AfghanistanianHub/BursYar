@@ -52,6 +52,7 @@
     "rehearsal:smoke": "node verification/rehearsal-smoke.mjs",
     "release:check": "node scripts/release-check.mjs",
     "check:research": "node scripts/check-research.mjs",
+    "localization:audit": "node scripts/mission31-localization-audit.mjs",
     "research:recheck": "node scripts/research-recheck.mjs",
     "research:monitor": "node scripts/research-monitor.mjs",
     "diagnose:meta-network": "node verification/meta-network.mjs",

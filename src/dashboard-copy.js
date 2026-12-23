@@ -550,7 +550,7 @@ export const dashboardCopy = {
   planTaskEmpty: 'لا شخصي کار نشته.', planTaskName: 'د کار نوم', planTaskProgress: 'د پرمختګ یادښت (اختیاري)', planTaskStatus: 'د کار حالت',
   planTaskStateOpen: 'بشپړه نه ده', planTaskStateProgress: 'روانه ده', planTaskStateDone: 'دنده بشپړه شوه',
   planTaskAdd: 'کار ورزیات کړئ', planTaskEdit: 'کار سم کړئ', planTaskSave: 'کار وساتئ',
-  planTaskMarkDone: 'کار بشپړ وښایاست', planTaskMarkOpen: 'کار نابشپړ وښایاست',
+  planTaskMarkDone: 'کار بشپړ وښایئ', planTaskMarkOpen: 'کار نابشپړ وښایئ',
   planTaskNameRequired: 'د کار نوم ولیکئ.', planTaskLimit: 'هر غوښتنلیک لپاره ۲۰ کارونه ساتئ.',
   planTaskAdded: 'کار ورزیات شو. په دې وسیله وساتل شو؛ لا همغږی شوی نه دی', planTaskSaved: 'کار وساتل شو. په دې وسیله وساتل شو؛ لا همغږی شوی نه دی',
   planHistoryLabel: 'تاریخ', planHistoryAssessed: 'ارزونه خوندي شوه', planHistoryReassessed: 'له سرچینې سره بیا وکتل شو',

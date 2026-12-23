@@ -1,0 +1,40 @@
+name: Mission 31 localization audit
+# Temporary scaffolding: the reconciliation manifest and the two review
+# worksheets are generated from the registry by scripts/mission31-localization-audit.mjs.
+# This workspace has no shell, so the run happens here and commits only the
+# generated deliverables back to the same branch. It is removed from the branch
+# once the artifacts are committed; the script itself stays for local use.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - docs/TRANSLATION-REVIEW.json
+      - docs/mission31/review-notes.json
+      - scripts/mission31-localization-audit.mjs
+permissions:
+  contents: write
+concurrency:
+  group: mission31-audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Reconcile the registry against the source
+        run: node scripts/mission31-localization-audit.mjs
+      - name: Commit the generated deliverables
+        run: |
+          git config user.name "BursYar localization audit"
+          git config user.email "audit@users.noreply.github.com"
+          git add docs/mission31
+          if git diff --cached --quiet; then
+            echo "No generated change."
+          else
+            git commit -m "Mission 31: regenerate reconciliation manifest and review worksheets"
+            git push
+          fi
