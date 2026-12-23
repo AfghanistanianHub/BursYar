@@ -87,8 +87,9 @@ const unregistered = (notes.unregisteredChecks ?? []).map(check => {
   // The string is captured from the source instead of being retyped, so the
   // manifest can never describe copy the repository does not contain. A copy
   // entry appears once per language in file order: en, fa, ps. Dictionary
-  // entries are written with single quotes, double quotes or template literals.
-  const pattern = new RegExp(`${check.key}\\s*:\\s*['"\`]([^'"\`]*)['"\`]`, 'g');
+  // entries are written with single quotes, double quotes or template literals,
+  // sometimes behind a small `email =>` helper.
+  const pattern = new RegExp(`${check.key}\\s*:\\s*(?:[\\w$]*\\s*=>\\s*)?['"\`]([^'"\`]*)['"\`]`, 'g');
   let captures = [];
   try { captures = [...source(check.source).matchAll(pattern)].map(match => match[1]); } catch { captures = []; }
   const shaped = captures.length === 3

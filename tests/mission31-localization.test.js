@@ -43,7 +43,7 @@ test('the erasure confirmation builds its date from the shared date formatter', 
   // Chromium has no Pashto date pattern, so Intl.DateTimeFormat('ps') prints an
   // English date inside the Persian/Pashto keep-or-discard prompt.
   assert.doesNotMatch(dashboard, /Intl\.DateTimeFormat\(/);
-  assert.match(dashboard, /formatErased[\s\S]{0,200}formatLocalizedDate\(date, language, \{time: true\}\)/);
+  assert.match(dashboard, /formatErased\s*=\s*value\s*=>\s*\{[\s\S]*?formatLocalizedDate\(date, language, \{time: true\}\)/);
 });
 
 test('university reads دانشگاه in Persian and پوهنتون in Pashto', () => {

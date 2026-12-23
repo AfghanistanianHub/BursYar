@@ -1,15 +1,14 @@
 name: Mission 31 localization audit
-# Temporary scaffolding: the reconciliation manifest and the two review
-# worksheets are generated from the registry by scripts/mission31-localization-audit.mjs.
-# This workspace has no shell, so the run happens here and commits only the
-# generated deliverables back to the same branch. It is removed from the branch
-# once the artifacts are committed; the script itself stays for local use.
+# Keeps the reconciliation manifest, the two reviewer worksheets and SHA256SUMS
+# in step with the registry. The artifacts are generated, so they are never
+# edited by hand: this job runs the generator and commits only docs/mission31.
+# A push made with GITHUB_TOKEN does not start another run, so it cannot loop.
 on:
   workflow_dispatch:
   push:
     paths:
       - docs/TRANSLATION-REVIEW.json
-      - docs/mission31/review-notes.json
+      - docs/mission31/**
       - scripts/mission31-localization-audit.mjs
 permissions:
   contents: write
