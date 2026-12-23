@@ -9,9 +9,10 @@
 | Integration branch | `work/mission31-localization-integration` |
 | Integration commit (source, registry, tests, verification, docs) | `3320dfc` |
 | Test fix commit (assertion window) | `ca59358` — test-only; no file under `src/` differs from the heads before it |
-| Verified head (all jobs green) | **`1c7b4af`** (last code commit) and **`f7bbcf6`** (documentation commit after it) and **`f591fb0`** (this documentation correction) — all three have every job green; the `f591fb0` runs report **17 passed, 1 skipped** (Amplify branch limit) on both events |
+| Verified head (all jobs green) | **`1c7b4af`** (code), **`f7bbcf6`** (docs after it), **`f591fb0`** (run-ID correction) — all jobs green (`f591fb0`: 17 passed, 1 skipped, Amplify branch limit, on both events) |
+| Mission 29 reconciliation head | **`c2ec4d2`** — source fixes M31-P05–M31-P11, 314 pending rows, 320 px erasure suite. `verify` passed on both the push and pull-request events (jobs 158274790088, 158274766000); `reconcile` passed and produced `97e9649`. At the time of this record the emulator jobs 158274790577 / 158274766119 and browser jobs 158274790553 / 158274766169 for `c2ec4d2` were still running; the new `test:mission31-browser` step runs inside the browser job |
 | Draft pull request | #193 → `work/mission27-hosted-functional-fixes`, https://github.com/AfghanistanianHub/BursYar/pull/193 |
-| Tip at the time of writing | `6a06ac8` — the generated-artifacts commit regenerated from `f591fb0`. Any commit after this record edits only `docs/mission31/` and the generated artifacts the audit workflow writes, with `src/` and `tests/` unchanged |
+| Tip at the time of writing | the generated-artifacts commit `97e9649` (or its successor from the next audit run). Any commit after this record edits only `docs/mission31/`, `docs/mission29/` and the generated artifacts the audit workflow writes |
 
 Runs referenced below (from the GitHub Actions API):
 
@@ -28,6 +29,9 @@ Runs referenced below (from the GitHub Actions API):
 | `51227804925` | `0a488ff` | pull_request | action_required | Generated-artifacts commit; the event reported `action_required` and no jobs ran |
 | `51218943075`, `51219730032`, `51220145088`, `51220536278`, `51227740391` | first five heads | push | **success** | Mission 31 reconciliation generator (`mission31-audit.yml`) |
 | the push and pull-request runs of `f591fb0` | `f591fb0` | push and pull_request | **success** | 17 passed, 1 skipped on each; jobs 158240435400 and 158240465897 are the two browser runs (10 m 6 s and 12 m 25 s); jobs 158240436099 and 158240465970 are the two emulator runs (3 m 27 s and 3 m 56 s) |
+| `51240276075` (push) and `51240283097` (pull_request) | `c2ec4d2` | push and pull_request | verify **PASS** on both (jobs 158274790088 and 158274766000, 50 s and 54 s) | This pass: Mission 29 reconciliation (M31-P05–P11), 314 pending rows, the 320 px erasure suite. At the time of this record the emulator (jobs 158274790577 / 158274766119) and browser (jobs 158274790553 / 158274766169) jobs for `c2ec4d2` were still running — see the pull request checks for their outcome; the new `test:mission31-browser` step runs inside the browser job |
+| `51240276143` | `c2ec4d2` | push | **success** | Reconciliation generator on this pass (10 s); produced `97e9649` with 314 rows, 24 annotated, patches verified, registered rows verified |
+| `51240314342` | `97e9649` | pull_request | action_required | Generated-artifacts commit; the event reported `action_required` |
 
 ## What ran, and what it reported
 
@@ -53,16 +57,16 @@ Both were introduced by this mission and both were caught by suites that already
 1. **A test that failed on its own prose (`ca59358`).** The new source pin looked for the Pashto-aware date call within 200 characters of the function using it; the explanatory comment between them pushed it past that window. `verify` failed on `3320dfc` and on the artifacts commit. The assertion now anchors on the assignment and allows any distance.
 2. **Chromium ignoring the numbering-system extension (`1c7b4af`).** `ps-AF-u-nu-arabext` is honoured by Node and ignored by Chromium for `ps-AF`, so the Pashto document ordinal kept a Latin `1` while the date beside it used Pashto digits. The unit test passed; `test:workspace` failed with `Latin letters or digits in a Pashto date: 1 · ۲ مرغومی ۱۴۰۵، ۰۱:۴۳`. The formatter now shapes the digits in code through the Persian forms, and the unit test asserts the shaped output instead of trusting ICU. That is the version in `1c7b4af`, and both the browser and the emulator suites pass on it.
 
-## Generator output (machine-checked)
+## Generator output after the Mission 29 reconciliation (machine-checked, `97e9649`)
 
 | Measure | Value |
 | --- | --- |
-| Registered pending rows | 304 (287 at baseline + 17 mission-registered) |
+| Registered pending rows | 314 (287 at baseline + 17 mission-registered + 10 from this pass) |
 | Approved rows | 0 |
-| Rows annotated in this pass | 14 (all preserved with a written reason) |
-| Patches recorded / verified against source | 4 / 4 |
-| Newly registered rows verified verbatim against source | 17 / 17 |
-| Unregistered findings checked | 26 (25 captured from source, 4 still unregistered) |
+| Rows annotated in this pass | 24 (all kept as shipped; every one `PENDING`) |
+| Patches recorded / verified against source | 11 / 11 (`patchesVerified: true`) |
+| Registered rows verified verbatim against source | `registeredRowsVerified: true`, no problems |
+| Unregistered findings checked | 26 (26 captured, 2 still unregistered: `pdfPasswordProtected`, `renderScanPage`) |
 | Placeholder drift across the registry | 0 rows |
 | Persian strings containing Eastern digits / Latin digits | 22 / 0 |
 | Pashto strings containing Eastern digits / Latin digits | 23 / 0 |
