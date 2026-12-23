@@ -134,10 +134,10 @@
     {
       "id": "M31-P12",
       "fromAudit": "Mission 29 U14 (high, hardcoded English accessible name)",
-      "files": ["src/hero-instrument.js", "src/home-copy.js"],
+      "files": ["src/hero-instrument.js"],
       "keys": ["homeCopy.en.instrument.paperAria", "homeCopy.fa.instrument.paperAria", "homeCopy.ps.instrument.paperAria"],
-      "before": "aria-label=\"Sample academic transcript from Kabul University\" (English in every locale)",
-      "after": "aria-label=\"${esc(t.paperAria)}\" with paperAria in homeCopy.en/fa/ps",
+      "before": "aria-label=\"Sample academic transcript from Kabul University\" (English in every locale); the copy lived in hero-instrument.js, not in home-copy.js",
+      "after": "aria-label=\"${esc(t.paperAria)}\" in src/hero-instrument.js, reading instrument.paperAria from src/home-copy.js in en, fa and ps",
       "reason": "The SVG figure on the hero is an image with role=img; its accessible name was hardcoded English, so a Persian or Pashto screen reader announced the document in English. The label now comes from the instrument dictionary in the page's own language, using دانشگاه in Persian and پوهنتون in Pashto. Copy only; no layout or visual change. Recounted: 316 pending rows; the new key is recorded as an unregistered finding.",
       "verifyAbsent": "aria-label=\"Sample academic transcript from Kabul University\"",
       "verifyPresent": "aria-label=\"${esc(t.paperAria)}\""
