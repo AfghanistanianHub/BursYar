@@ -34,6 +34,7 @@ Final branch SHA, CI run identifiers and check results are recorded in `VERIFICA
 | `src/research-copy.js` | Mission 29 accepted fix: FA `eligibilityEligible` says `واجد شرایط بودن` (eligibility), not `شرایط پذیرش` (admission); Pashto agreement `کتل شوی دی` |
 | `src/home-shell.js` | Mission 29 accepted accessibility fix: Pashto `navLabel` `اصلي لارښود` (was `اصلي تګلاره`) |
 | `src/sign-in-action.js` | Mission 29 accepted spelling fix: Pashto `checking` `کتل` (was `کتنل`) |
+| `src/hero-instrument.js`, `src/home-copy.js` | Mission 29 U14: the sample-transcript SVG's `aria-label` is localized (EN/FA/PS `instrument.paperAria`) instead of hardcoded English; copy only |
 
 No server, engine, schema, rule, claim, hosting or configuration file changed. `src/saved-sync.js`, `engine/`, `firestore.rules`, `render.yaml`, `vercel.json` and `firebase*` are untouched, and `git diff 29aa3d2..HEAD` over them is empty.
 
@@ -41,7 +42,7 @@ No server, engine, schema, rule, claim, hosting or configuration file changed. `
 
 | File | Change |
 | --- | --- |
-| `docs/TRANSLATION-REVIEW.json` | 287 → 314 rows: seventeen Mission 27 keys registered with `addedInMission31`, then ten more from the Mission 29 reconciliation (`referenceHint`, `verifiedLocked`, `planTaskMarkDone`, `planTaskMarkOpen`, `createdEmailFailed`, `signedIn`, `verifySendFailed`, `timeout`, `hostNote`, `retryAction`); accepted Mission 29 revisions updated in the rows; the `showLabel` row updated to the corrected string |
+| `docs/TRANSLATION-REVIEW.json` | 287 → 316 rows: seventeen Mission 27 keys registered with `addedInMission31`, ten from the Mission 29 reconciliation (`referenceHint`, `verifiedLocked`, `planTaskMarkDone`, `planTaskMarkOpen`, `createdEmailFailed`, `signedIn`, `verifySendFailed`, `timeout`, `hostNote`, `retryAction`), and the last two (`pdfPasswordProtected`, `renderScanPage`) in the closure; accepted Mission 29 revisions updated in the rows; the `showLabel` row updated to the corrected string |
 | `docs/mission31/review-notes.json` | Machine-readable input: patch manifest, unregistered-finding list, terminology list, per-key review annotations |
 | `scripts/mission31-localization-audit.mjs` | Generator: writes the manifest, both worksheets and SHA256SUMS; verifies every recorded patch and every newly registered row against source |
 | `package.json` | `localization:audit` script |
@@ -71,7 +72,7 @@ No server, engine, schema, rule, claim, hosting or configuration file changed. `
 4. **Hosted and live verification not performed.** No redeploy, no active review-backend change, no live Firebase or Meta check, no OAuth round-trip. Mission 26 `M26-B01` and `M26-B02` stay open.
 5. **Erasure confirmation at phone widths.** Now covered at 320 px in EN, FA and PS by `test:mission31-browser` (overflow, button accessibility, focus order, date digits, RTL/LTR); the 320–1920 px document matrix and 1280 px Mission 27 gate remain as before.
 6. **Terminology decisions left to the reviewer.** Dashboard, link, email address, GPA and step wording differ between shipped copy and the owner preference; `TERMINOLOGY-REGISTER.md` §3 lists each with the reason it was not substituted.
-7. **Hardcoded English label.** `src/hero-instrument.js` line 25 still carries an English `aria-label` in all locales; it is logged as an unregistered accessibility finding and was not changed in this pass.
+7. **Hero transcript image label now localized.** `src/hero-instrument.js` no longer hardcodes the English `aria-label`; it uses `homeCopy[language].instrument.paperAria` (M31-P12), with دانشگاه in Persian and پوهنتون in Pashto. The key is recorded as an unregistered finding; `tests/mission31-localization.test.js` pins the localized label. Manual screen-reader confirmation is still open.
 
 ## Rollback
 

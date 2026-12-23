@@ -22,14 +22,14 @@ The Mission 29 Google AI Studio audit was supplied as an attachment to Mission 3
 
 ## Registry after reconciliation
 
-- Pending rows: **314** (287 baseline + 17 registered by Mission 31 for Mission 27 copy + 10 registered in this pass: `referenceHint`, `verifiedLocked`, `planTaskMarkDone`, `planTaskMarkOpen`, `createdEmailFailed`, `signedIn`, `verifySendFailed`, `timeout`, `hostNote`, `retryAction`).
+- Pending rows: **316** (287 baseline + 17 registered by Mission 31 for Mission 27 copy + 10 from the reconciliation pass + 2 in the closure: `pdfPasswordProtected`, `renderScanPage`).
 - Approved rows: **0**.
 - Every row stays `PENDING`; no human reviewer has signed any row.
 
 ## What remains open
 
-1. Fluent Dari and Pashto review of all 314 rows, including every string applied in this pass.
+1. Fluent Dari and Pashto review of all 316 rows, including every string applied in this pass.
 2. Mission 29 proposals that change a settled terminology choice: dashboard (داشبورد / پیشخوان / کاري پاڼه), link (پیوند / لینک), email address (ایمیل / آدرس ایمیل), step (گام / قدم), GPA words, country spellings — held for the owner/reviewer, not substituted.
-3. The hardcoded English screen-reader label in `src/hero-instrument.js` (line 25) is still English in all locales and logged as an unregistered accessibility finding, not silently rewritten.
+3. The hero transcript image's screen-reader label is now localized in EN, FA and PS (M31-P12 contribution `instrument.paperAria`), replacing the hardcoded English label; it is recorded as an unregistered finding and still needs a human screen-reader pass.
 4. Remaining unregistered copy in files outside the original registry is listed in `review-notes.json` and is not claimed as registered.
 5. The erasure-confirmation flow is now checked at 320 px in EN, FA and PS by `verification/mission31-erasure-320-browser.mjs` (`npm run test:mission31-browser`, wired into the browser job). Manual screen-reader testing is still not performed and is not claimed.

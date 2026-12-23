@@ -2,7 +2,7 @@
   "mission": "31",
   "generatedFor": "docs/mission31 (BursYar final localization, RTL and accessibility integration)",
   "baseline": "29aa3d2ac0bd2e2c7624ef59bf1ac86c62452ca3",
-  "auditNote": "The Mission 29 audit produced by Google AI Studio (117 files, 287 registered entries, 112 revisions, 175 preservations, 34 unregistered findings, truncated JSON manifest) was supplied as an attachment and reconciled against the Mission 27 and Mission 31 source. Every one of the 287 audited rows was compared with the current source and the registry: rows Mission 31 had already repaired keep the Mission 31 value; rows where the audit proposed replacing دانشگاه with پوهنتون in Persian are adjusted to the owner decision (Persian دانشگاه, Pashto پوهنتون); the remaining accepted revisions are applied here and recorded below as patches. Ten previously unregistered strings are now registered (pending rows 314). All AI-assisted copy, including every applied revision, stays PENDING_HUMAN_REVIEW; nothing here claims human approval.",
+  "auditNote": "The Mission 29 audit produced by Google AI Studio (117 files, 287 registered entries, 112 revisions, 175 preservations, 34 unregistered findings, truncated JSON manifest) was supplied as an attachment and reconciled against the Mission 27 and Mission 31 source. Every one of the 287 audited rows was compared with the current source and the registry: rows Mission 31 had already repaired keep the Mission 31 value; rows where the audit proposed replacing دانشگاه with پوهنتون in Persian are adjusted to the owner decision (Persian دانشگاه, Pashto پوهنتون); the remaining accepted revisions are applied here and recorded below as patches. Twelve previously unregistered strings are now registered: ten in the reconciliation pass and the last two (pdfPasswordProtected, renderScanPage) in the final closure, giving 316 pending rows. The hero-instrument screen-reader label is now localized in EN, FA and PS (M31-P12) and recorded as an unregistered finding. All AI-assisted copy stays PENDING_HUMAN_REVIEW; nothing here claims human approval.",
   "mission29Reconciliation": {
     "audit": "Mission 29 (Google AI Studio), supplied as an attachment",
     "auditedFiles": 117,
@@ -10,7 +10,8 @@
     "proposedRevisions": 112,
     "preservationRecommendations": 175,
     "unregisteredFindings": 34,
-    "registeredPendingAfterReconciliation": 314,
+    "registeredPendingAfterReconciliation": 316,
+    "registeredInClosure": ["pdfPasswordProtected", "renderScanPage"],
     "appliedInThisPass": ["U01", "U02", "U03", "U04", "U05", "row 104", "row 106", "row 108", "row 109", "row 119", "row 121", "row 168", "row 092"],
     "kept": "All 175 preservation rows, the Mission 31 repairs (M31-P01..P04), and every proposed row whose text was already current",
     "rejectedOrAdjusted": "Mission 29 proposed پوهنتون for Persian (Dari); the owner decision keeps دانشگاه in Persian, so those rows keep or receive دانشگاه and only Pashto receives پوهنتون",
@@ -129,6 +130,17 @@
       "reason": "Spelling typo in a status line that is announced while the account is being checked. Recorded as an unregistered finding, not a registry row.",
       "verifyAbsent": "دا حساب کتنل کېږي",
       "verifyPresent": "دا حساب کتل کېږي"
+    },
+    {
+      "id": "M31-P12",
+      "fromAudit": "Mission 29 U14 (high, hardcoded English accessible name)",
+      "files": ["src/hero-instrument.js", "src/home-copy.js"],
+      "keys": ["homeCopy.en.instrument.paperAria", "homeCopy.fa.instrument.paperAria", "homeCopy.ps.instrument.paperAria"],
+      "before": "aria-label=\"Sample academic transcript from Kabul University\" (English in every locale)",
+      "after": "aria-label=\"${esc(t.paperAria)}\" with paperAria in homeCopy.en/fa/ps",
+      "reason": "The SVG figure on the hero is an image with role=img; its accessible name was hardcoded English, so a Persian or Pashto screen reader announced the document in English. The label now comes from the instrument dictionary in the page's own language, using دانشگاه in Persian and پوهنتون in Pashto. Copy only; no layout or visual change. Recounted: 316 pending rows; the new key is recorded as an unregistered finding.",
+      "verifyAbsent": "aria-label=\"Sample academic transcript from Kabul University\"",
+      "verifyPresent": "aria-label=\"${esc(t.paperAria)}\""
     }
   ],
   "unregisteredChecks": [
@@ -157,7 +169,8 @@
     {"source": "src/documents.js", "key": "extractProgress", "introducedBy": "pre-Mission 27", "note": "Text extraction progress; the page-count surface the Pashto numeral finding was observed on."},
     {"source": "src/documents.js", "key": "partialExtraction", "introducedBy": "Mission 27", "note": "Partial-extraction notice with page words."},
     {"source": "src/documents.js", "key": "emptyPagesNote", "introducedBy": "Mission 27", "note": "Blank-page count notice."},
-    {"source": "src/documents.js", "key": "pageProvenance", "introducedBy": "Mission 27", "note": "Per-page provenance line."}
+    {"source": "src/documents.js", "key": "pageProvenance", "introducedBy": "Mission 27", "note": "Per-page provenance line."},
+    {"source": "src/home-copy.js", "key": "paperAria", "introducedBy": "Mission 31", "note": "Accessible name of the hero instrument's sample-transcript image, localized in EN, FA and PS (M31-P12)."}
   ],
   "terminology": [
     {"id": "T-01", "concept": "University", "fa": ["دانشگاه"], "faCompeting": ["پوهنتون"], "ps": ["پوهنتون"], "psCompeting": ["دانشگاه"], "rule": "Owner decision (Mission 31): Persian/Dari keeps دانشگاه; Pashto keeps پوهنتون. Mission 29 rows that proposed پوهنتون in Persian are adjusted, not applied. Official institution names stay in their source language."},
@@ -314,6 +327,21 @@
       "context": "Buttons: retry label used beside failed account actions.",
       "preserve": true,
       "explanation": "Previously unregistered; registered now. PENDING_HUMAN_REVIEW."
+    },
+    "src/documents.js::pdfPasswordProtected": {
+      "context": "Document review: error shown when a selected PDF is encrypted.",
+      "preserve": true,
+      "explanation": "Registered in the final closure (was an unregistered finding). Names the cause and the one next action and stays distinct from the generic extraction error, so an encrypted PDF is never read as a corrupt one. PENDING_HUMAN_REVIEW."
+    },
+    "src/documents.js::renderScanPage": {
+      "context": "Document review: progress line while a scanned page is rendered; {page} and {total} are counts.",
+      "preserve": true,
+      "explanation": "Registered in the final closure (was an unregistered finding). The count digits come from the shared formatter (M31-P02), so the progress line matches the Pashto date above it. PENDING_HUMAN_REVIEW."
+    },
+    "src/home-copy.js::paperAria": {
+      "context": "Hero instrument: accessible name of the sample-transcript image (role=img).",
+      "preserve": true,
+      "explanation": "Localized in M31-P12; no longer hardcoded English. Recorded as an unregistered finding, not a registry row. Persian uses دانشگاه, Pashto uses پوهنتون. PENDING_HUMAN_REVIEW."
     }
   }
 }

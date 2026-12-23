@@ -2545,6 +2545,24 @@
       "ps": "بیا هڅه وکړئ",
       "status": "PENDING",
       "addedInMission31": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "pdfPasswordProtected",
+      "en": "This PDF is password-protected. Remove the password or export an unlocked copy, then try again. BursYar cannot open encrypted PDFs.",
+      "fa": "این PDF با گذرواژه محافظت می‌شود. گذرواژه را حذف کنید یا نسخهٔ بدون قفل صادر کنید و دوباره تلاش کنید. بورس‌یار نمی‌تواند PDFهای رمزگذاری‌شده را باز کند.",
+      "ps": "دا PDF په تېرنوسه خوندي دی. تېرنوسه لرې کړئ یا بې قفلې کاپي جوړه کړئ، بیا بیا هڅه وکړئ. بورس‌یار د رمز شویو PDFونو خلاصول نشي کولی.",
+      "status": "PENDING",
+      "addedInMission31": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "renderScanPage",
+      "en": "Rendering scan page {page} of {total}…",
+      "fa": "آماده‌سازی صفحهٔ اسکن‌شدهٔ {page} از {total}…",
+      "ps": "د {total} سکن پاڼو له {page} پاڼه انځور کول کېږي…",
+      "status": "PENDING",
+      "addedInMission31": true
     }
   ],
   "checks": [

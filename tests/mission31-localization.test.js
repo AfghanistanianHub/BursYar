@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {translations} from '../src/i18n.js';
 import {dashboardCopy} from '../src/dashboard-copy.js';
+import {homeCopy} from '../src/home-copy.js';
 import {authCopy} from '../src/auth-copy.js';
 import {localizedNumber, localizedNumberFormat} from '../src/localized-number.js';
 
@@ -67,4 +68,20 @@ test('the Pashto show/toggle labels use the standard imperative', () => {
   assert.equal(authCopy.ps.showLabel, 'پټنوم وښایئ');
   assert.doesNotMatch(dashboardCopy.ps.planTaskMarkDone, /وښایاست/);
   assert.doesNotMatch(dashboardCopy.ps.planTaskMarkOpen, /وښایاست/);
+});
+
+test('the hero transcript image is named in the page language, not hardcoded English', () => {
+  // Mission 29 U14: the sample-transcript SVG carried an English aria-label in
+  // every locale, so a Persian or Pashto screen reader announced it in English.
+  const instrument = read('src/hero-instrument.js');
+  assert.doesNotMatch(instrument, /aria-label="Sample academic transcript from Kabul University"/);
+  assert.match(instrument, /aria-label="\$\{esc\(t\.paperAria\)\}"/);
+  for (const language of ['fa', 'ps']) {
+    assert.match(homeCopy[language].instrument.paperAria, /[\u0600-\u06ff]/, `${language} paperAria is localized`);
+  }
+  // The owner's rule holds in the new label too.
+  assert.match(homeCopy.fa.instrument.paperAria, /دانشگاه/);
+  assert.doesNotMatch(homeCopy.fa.instrument.paperAria, /پوهنتون/);
+  assert.match(homeCopy.ps.instrument.paperAria, /پوهنتون/);
+  assert.doesNotMatch(homeCopy.ps.instrument.paperAria, /دانشگاه/);
 });

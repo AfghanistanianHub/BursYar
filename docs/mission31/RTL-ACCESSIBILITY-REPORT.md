@@ -76,7 +76,8 @@ The last row is an honest gap: the phrase is legible and does not reverse, but a
 | Skip link | Focuses the workbench or page top, not a hidden node | `src/main.js` route focus; public-route matrix |
 | Account dialog | Focus enters the dialog, Escape restores the previous focus, the title is the accessible name | Existing auth-browser suite (24 axe scans), unchanged |
 | Show-password toggle | `aria-pressed` flips with the label; Pashto label corrected in this mission | `tests/mission31-localization.test.js` |
-| Erasure confirmation | `aria-labelledby` to its heading, `aria-live="polite"`, buttons disabled while the chosen request runs, focus preserved across re-render | Mission 27 gate, extended to Pashto here |
+| Erasure confirmation | `aria-labelledby` to its heading, `aria-live="polite"`, buttons disabled while the chosen request runs, focus preserved across re-render | Mission 27 gate, extended to Pashto here; 320 px suite |
+| Hero sample-transcript image | `role="img"` with an `aria-label` from `homeCopy[language].instrument.paperAria` (دانشگاه in FA, پوهنتون in PS) instead of hardcoded English | `tests/mission31-localization.test.js` (M31-P12) |
 | Saved list | Sync and Clear are hidden while a choice is pending, so keyboard order cannot reach a control that would write | Mission 27 gate |
 | Document form | Stage list has `aria-current="step"`, the page-count input is labelled, the status region is `role="status"` | Widths matrix, document review suite |
 | Charts and decorative glyphs | `aria-hidden` on decorative numbers and illustration | Spot-checked in source |
