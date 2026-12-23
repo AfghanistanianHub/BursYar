@@ -11,17 +11,19 @@ import {authCopy} from '../src/auth-copy.js';
 import {localizedNumber, localizedNumberFormat} from '../src/localized-number.js';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const EASTERN_DIGITS = /[۰-۹]/;
 const LATIN_DIGIT = /[0-9]/;
 
 test('Pashto counts use Eastern Arabic-Indic digits like the rest of the copy', () => {
-  // Chromium answers Intl.NumberFormat('ps') in Latin digits; the shared
-  // formatter names the numbering system so a page count cannot print
-  // "له 1 پاڼې څخه" beside a ۱۴۰۵ date (Mission 26 M26-D08).
-  assert.match(localizedNumber('ps', 3), EASTERN_DIGITS);
+  // Chromium answers Intl.NumberFormat('ps') in Latin digits and ignores the
+  // -u-nu-arabext extension, so the digits are shaped in code; a page count must
+  // never print "له 1 پاڼې څخه" beside a ۱۴۰۵ date (Mission 26 M26-D08).
+  assert.equal(localizedNumber('ps', 3), '۳');
   assert.doesNotMatch(localizedNumber('ps', 3), LATIN_DIGIT);
-  assert.match(localizedNumberFormat('ps').format(12), EASTERN_DIGITS);
-  assert.equal(localizedNumber('ps', 12), localizedNumberFormat('ps-AF-u-nu-arabext').format(12));
+  assert.equal(localizedNumberFormat('ps').format(12), '۱۲');
+  assert.doesNotMatch(localizedNumber('ps', 1234), LATIN_DIGIT);
+  assert.doesNotMatch(localizedNumber('ps', 1234, {useGrouping: false}), LATIN_DIGIT);
+  // The Pashto and Persian digit ranges are the same code points.
+  assert.equal(localizedNumber('ps', 2027), localizedNumber('fa', 2027));
 });
 
 test('Persian and English counts keep their own conventions', () => {
