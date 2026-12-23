@@ -9,18 +9,24 @@
 | Integration branch | `work/mission31-localization-integration` |
 | Integration commit (source, registry, tests, verification, docs) | `3320dfc` |
 | Test fix commit (assertion window) | `ca59358` — test-only; no file under `src/` differs from the heads before it |
-| **Verified head (all jobs green)** | **`1c7b4af`** — Pashto digits shaped in code after the workspace suite caught the browser divergence |
+| **Verified heads (all jobs green)** | **`1c7b4af`** (last code commit) and **`f7bbcf6`** (documentation commit; same code) — Pashto digits shaped in code after the workspace suite caught the browser divergence |
 | Draft pull request | #193 → `work/mission27-hosted-functional-fixes`, https://github.com/AfghanistanianHub/BursYar/pull/193 |
-| Tip after this document | Generated-artifacts commit only (`SHA256SUMS` and the machine-written manifest). The audit workflow commits those with `GITHUB_TOKEN`, which starts no further run, so the green head is `1c7b4af` |
+| Tip after this document | Generated-artifacts commit only (`SHA256SUMS` and the machine-written manifest). The audit workflow commits those with `GITHUB_TOKEN`, which starts no further run, so the green heads are `1c7b4af` and `f7bbcf6` |
 
-Runs referenced below:
+Runs referenced below (from the GitHub Actions API):
 
-| Run | Head | What it covers |
-| --- | --- | --- |
-| `51218942848` | `3320dfc` | First head; `verify` red on one new assertion |
-| `51219035853` | `86e2096` | Artifacts commit of the same source; same assertion red |
-| `51220543082` | `2835ea8` | Browser green, `emulator` red: Latin `1` in a Pashto date |
-| push and pull-request runs of `1c7b4af` | `1c7b4af` | **All jobs green** (jobs 158225970821, 158225946636, 158225970369, 158225946052 among them) |
+| Run | Head | Event | Conclusion | What it covers |
+| --- | --- | --- | --- | --- |
+| `51218942848` | `3320dfc` | push | cancelled after `verify` failed | First head; `verify` red on one new assertion, then superseded by the next push |
+| `51219730019` | `ca59358` | push | cancelled after `verify` passed | Assertion widened; remaining jobs superseded by the next push |
+| `51220145183` | `76b912a` | push | cancelled after `verify` passed | Documentation correction |
+| `51220536117` | `2835ea8` | push | **failure** | Browser passed; `emulator` failed: Latin `1` in a Pashto date |
+| `51225567074` | `1c7b4af` | push | **success** | All jobs |
+| `51227742224` | `f7bbcf6` | push | **success** | All jobs (documentation commit) |
+| `51225574384` | `1c7b4af` | pull_request | **success** | All jobs |
+| `51227749177` | `f7bbcf6` | pull_request | **success** | All jobs (documentation commit) |
+| `51227804925` | `0a488ff` | pull_request | action_required | Generated-artifacts commit; the event reported `action_required` and no jobs ran |
+| `51218943075`, `51219730032`, `51220145088`, `51220536278`, `51227740391` | first five heads | push | **success** | Mission 31 reconciliation generator (`mission31-audit.yml`) |
 
 ## What ran, and what it reported
 
