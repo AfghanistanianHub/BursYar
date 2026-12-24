@@ -24,6 +24,8 @@ Reference: draft PR #194, `2155bf5d822421fb51ae90271925c981f10d651c`. Production
 3. Render: deploy the previous commit. Vercel: promote the previous production deployment. Do both, so page and server match.
 4. Check `/health` for the commit, then sign in with a pilot account and open documents and plans.
 
+Never go back further than `c0b52e9`: older versions lack the email-verification fix (PR #183).
+
 There is no database change to undo. `2155bf5` reads and writes the same SQLite file (rehearsed). Settings that start with `BURSYAR_LIMIT_` are ignored by older code. Going back to `c0b52e9` with current data was not rehearsed.
 
 ## 3. Restore data
@@ -35,7 +37,7 @@ Only for lost or damaged data: [STORAGE-BACKUP-RESTORE.md](STORAGE-BACKUP-RESTOR
 1. Every item in [PUBLIC-BETA-RELEASE-BLOCKERS.md](PUBLIC-BETA-RELEASE-BLOCKERS.md) is closed and the owner approves in writing.
 2. Backup, and a restore test.
 3. Deploy the server **without** the enrollment settings. Check `/health`: closed pilot.
-4. Deploy the website. Check with a pilot account.
+4. Merge the approved pull request into `main`. **The merge itself publishes the website**: Vercel deploys `main` to `bursyar.vercel.app`, and the Render static site `bursyar-web-preview` follows `main` too. Check with a pilot account.
 5. Set the two enrollment settings and deploy the same commit. `/health` must show `public_beta`, `configured`.
 6. Check with one new verified account, one unverified account, and two accounts that must not see each other's records.
 7. Watch closely for the first 24 hours. If in doubt, section 1.

@@ -18,7 +18,7 @@ This file cannot contain the ID of its own commit. The pull request description 
 | `npm run test:ai-consent-browser` | Passed (not part of CI) |
 | `npm run test:mission33-email` | Passed |
 
-The skipped tests need the Presidio or Docling Python tools; the CI jobs of those names run them.
+The five skipped tests need optional Python tools (Presidio, Docling, Crawl4AI). CI jobs run the Presidio and Docling ones; the single Crawl4AI test runs nowhere, as before.
 
 ## GitHub CI
 
@@ -47,4 +47,7 @@ No test was removed. The clock in `tests/research-monitor.test.js` moved to 2026
 
 - Anything hosted: public-beta mode, real Google sign-in, real email, load, Supabase backup, Render restart.
 - A real screen reader, and fluent review of Dari and Pashto (317 earlier and 80 new rows pending, 0 approved).
-- Three files of the Mission 30 archive were not read in full: eligibility verification, final independent audit and final release checklist. The archive's SHA-256 matched and its 15 inner files passed their checksums. Commit `c5d06c2` is not on GitHub.
+
+## Mission 30 evidence
+
+The archive's SHA-256 matched the expected value, its 15 inner files passed their checksums, and all 11 reports were read. Its audit commit `c5d06c2` is not on GitHub, so only the archive copy was checked.
