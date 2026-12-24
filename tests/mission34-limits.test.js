@@ -128,3 +128,21 @@ test('the page tells a short-term limit apart from a full account and never retr
  assert.equal((await classifyAnalysisFailure(json(429,{code:'busy'}))).kind,'rateLimited');
  assert.equal((await classifyAnalysisFailure(json(429,{error:'Quota exhausted'}))).kind,'legacy');
 });
+
+test('all request bodies share one memory budget, and it is given back',async()=>{
+ await withServer({BURSYAR_LIMIT_BODY_BYTES:String(1024*1024)},async({call,server,logs})=>{
+  const stalled=[];
+  for(let i=0;i<10;i++){
+   const req=request({host:'127.0.0.1',port:server.address().port,path:'/api/documents',method:'POST',headers:{authorization:`Bearer up${i}`,'content-type':'application/json','content-length':150*1024}});
+   req.on('error',()=>{});req.write('x'.repeat(102*1024));stalled.push(req);
+  }
+  await new Promise(resolve=>setTimeout(resolve,200));
+  const refused=await call('late','/api/documents',{method:'POST',body:{text:'x'.repeat(60*1024)}});
+  assert.equal(refused.status,429);assert.equal((await refused.json()).code,'busy');assert.equal(refused.headers.get('retry-after'),'2');
+  assert.equal((await call('reader','/api/profile')).status,200,'reading is not affected');
+  assert.ok(logs.some(record=>record.scope==='memory'));
+  for(const req of stalled)req.destroy();
+  await new Promise(resolve=>setTimeout(resolve,200));
+  assert.notEqual((await call('late','/api/documents',{method:'POST',body:{text:'x'.repeat(60*1024)}})).status,429,'the budget was released');
+ });
+});

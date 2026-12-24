@@ -28,13 +28,19 @@ const isJson=req=>/^application\/json(?:\s*;|$)/i.test(req.headers['content-type
 // The body is received before a work slot is taken. A slow or stalled upload
 // then costs its own sender time, not the shared capacity of a route class.
 const bodies=new WeakMap();
-async function receiveBody(req,maxBody){
+async function receiveBody(req,maxBody,budget){
  if(!isJson(req))return;
  let size=0;const chunks=[];
  try{
-  for await(const chunk of req){size+=chunk.length;if(size>maxBody)throw Object.assign(Error(),{status:413});chunks.push(chunk);}
+  for await(const chunk of req){
+   size+=chunk.length;if(size>maxBody)throw Object.assign(Error(),{status:413});
+   // All bodies held at once share one budget, so many large uploads cannot
+   // use up the memory of the process.
+   if(budget){if(budget.used+chunk.length>budget.max)throw Object.assign(Error(),{status:429});budget.used+=chunk.length;budget.held+=chunk.length;}
+   chunks.push(chunk);
+  }
   bodies.set(req,{data:Buffer.concat(chunks)});
- }catch(error){bodies.set(req,{status:error?.status===413?413:400});}
+ }catch(error){bodies.set(req,{status:[413,429].includes(error?.status)?error.status:400});}
 }
 async function readInput(req,validate=validateEvidenceRequest,maxBody=MAX_BODY){
  if(!isJson(req))throw Object.assign(Error(),{status:415});
@@ -68,7 +74,7 @@ export function createInferenceServer({verify,projectId,pilotEnrollment,quota,in
   return slotsByClass.get(key);
  };
  const buckets=Object.fromEntries([['user',limits.userPerMinute],['write',limits.writePerMinute],['assess',limits.assessPerMinute],['heavy',limits.heavyPerMinute],['anonymous',limits.anonymousPerMinute],['address',limits.addressFailuresPerMinute]].map(([scope,perMinute])=>[scope,createBuckets({perMinute,now:limitClock})]));
- const inFlight=new Map();
+ const inFlight=new Map();let bufferedBytes=0;
  const report=createLimitReporter(diagnose,limitClock);
  const tooMany=(res,scope,retryAfter)=>{report(scope);return send(res,429,{error:'Too many requests; retry later',code:'rate_limited',retryAfterSeconds:retryAfter},{'retry-after':String(retryAfter)});};
  const busy=(res,scope)=>{report(scope);return send(res,429,{error:'Busy; retry later',code:'busy',retryAfterSeconds:2},{'retry-after':'2'});};
@@ -143,7 +149,7 @@ export function createInferenceServer({verify,projectId,pilotEnrollment,quota,in
   const pending=new AbortController();
   const disconnected=()=>{if(!res.writableEnded)pending.abort();};
   res.once('close',disconnected);
-  let counted=null,slot=null;
+  let counted=null,slot=null,body=null;
   try {
    const admitted=await admitIdentity(req,res,pending.signal,()=>authenticate(req.headers.authorization,verify,projectId,pilotEnrollment));
    if(!admitted)return;
@@ -157,7 +163,11 @@ export function createInferenceServer({verify,projectId,pilotEnrollment,quota,in
    if(over)return tooMany(res,over.scope,over.retryAfter);
    if((inFlight.get(uid)??0)>=limits.userInFlight)return busy(res,'user_in_flight');
    inFlight.set(uid,(inFlight.get(uid)??0)+1);counted=uid;
-   if(write)await receiveBody(req,importRoute?400*1024:route==='/api/documents'?MAX_DOCUMENT_BODY:MAX_BODY);
+   if(write){
+    body={max:limits.bodyBytes,held:0,get used(){return bufferedBytes;},set used(value){bufferedBytes=value;}};
+    await receiveBody(req,importRoute?400*1024:route==='/api/documents'?MAX_DOCUMENT_BODY:MAX_BODY,body);
+    if(bodies.get(req)?.status===429)return busy(res,'memory');
+   }
    if(!(await slotsFor(routeClass).acquire(uid,{signal:pending.signal})))return busy(res,routeClass);
    slot=uid;
    if(privacyScannerRoute){
@@ -402,6 +412,7 @@ export function createInferenceServer({verify,projectId,pilotEnrollment,quota,in
   }catch(error){return send(res,[400,413,415].includes(error.status)?error.status:500,{error:'Invalid analysis request'});}
   finally{
    if(slot!==null)slotsFor(routeClass).release(slot);
+   if(body){bufferedBytes-=body.held;body.held=0;bodies.delete(req);}
    if(counted!==null){const left=inFlight.get(counted)-1;if(left>0)inFlight.set(counted,left);else inFlight.delete(counted);}
    res.off('close',disconnected);
   }

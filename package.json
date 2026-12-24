@@ -70,6 +70,9 @@
     "test:mission31-browser": "node verification/mission31-erasure-320-browser.mjs",
     "test:mission33-two-tab": "node verification/mission33-two-tab-browser.mjs",
     "test:mission33-email": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/mission33-email-delivery-browser.mjs\"",
+    "test:mission34-public-beta": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/mission34-public-beta-browser.mjs\"",
+    "test:mission34-capacity": "node verification/mission34-capacity.mjs",
+    "test:mission34-storage": "node verification/mission34-storage-rehearsal.mjs",
     "test:mission25-persistence": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/mission25-persistence-browser.mjs\""
   },
   "dependencies": {

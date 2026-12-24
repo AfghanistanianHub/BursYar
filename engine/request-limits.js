@@ -13,7 +13,9 @@ const BOUNDS={
  addressFailuresPerMinute:['BURSYAR_LIMIT_ADDRESS_FAILURES_PER_MINUTE',60,10,6000],
  authConcurrency:['BURSYAR_LIMIT_AUTH_CONCURRENCY',16,2,128],
  queue:['BURSYAR_LIMIT_QUEUE',32,4,512],
- connections:['BURSYAR_LIMIT_CONNECTIONS',512,32,10000],
+ connections:['BURSYAR_LIMIT_CONNECTIONS',2048,32,10000],
+ // Request bodies held in memory at the same time, over all accounts.
+ bodyBytes:['BURSYAR_LIMIT_BODY_BYTES',48*1024*1024,1024*1024,1024*1024*1024],
  // 0 = the address is not known, so no per-address decision is made. Counting
  // the proxy's own address would put every student in one bucket.
  trustedProxyHops:['BURSYAR_TRUSTED_PROXY_HOPS',0,0,5]
