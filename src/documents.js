@@ -1,6 +1,7 @@
 import {localizeFileInput} from './file-control.js';
 import {documentRequest} from './document-request.js';
 import {extractDocumentText,progressSummary} from './document-extraction.js';
+import {replacePageText,reviewPageStatus} from './document-intelligence.js';
 import {publicDocumentReferenceAudit,issuerFromText} from './document-public-evidence.js';
 import {getInferenceToken} from './auth.js';
 import {accountId} from './account-scope.js';
@@ -57,6 +58,11 @@ Object.assign(documentsCopy.ps,{pagesLabel:'د ایستلو پاڼې (یوازې
 Object.assign(documentsCopy.en,{storageLimitError:'This change could not be saved because your account storage is full. Delete a document or plan you no longer need, then try again.'});
 Object.assign(documentsCopy.fa,{storageLimitError:'این تغییر ذخیره نشد چون ظرفیت ذخیره‌سازی حساب شما پر شده است. سند یا پلانی را که دیگر لازم ندارید حذف کنید و دوباره تلاش کنید.'});
 Object.assign(documentsCopy.ps,{storageLimitError:'دا بدلون ونه ساتل شو ځکه ستاسو د حساب د ساتلو ځای ډک دی. هغه سند یا پلان چې نور یې نه غواړئ ړنګ کړئ او بیا هڅه وکړئ.'});
+// Mission 38: extraction mode, side-by-side review, per-page reprocessing and
+// uncertainty hints. fa/ps strings are UNREVIEWED pending fluent human review.
+Object.assign(documentsCopy.en,{extractionModeLegend:'Extraction mode',extractionModeStandard:'Standard (faster)',extractionModeHigh:'High accuracy (slower, extra OCR checks)',extractionModeNote:'High accuracy renders PDF pages at a higher density and checks alternative OCR layouts. Extraction stays in your browser.',invalidExtractionMode:'Choose a supported extraction mode.',reviewOriginal:'Original page',reviewOriginalAlt:'Original page {page} preview',reviewPage:'Page {page}',reviewConfidence:'OCR confidence {percent}%',reviewTextLayer:'Text layer',reviewNeedsCheck:'Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers.',reviewLowConfidenceTitle:'Uncertain OCR lines on this page:',reviewUncertainSummary:'Some pages need a careful check. Compare the extracted text with the original before saving.',reviewPreprocessLabel:'Local page checks: {list}.',reviewPreprocess:{contrast:'contrast',denoise:'noise reduction',deskew:'deskew',orientation:'orientation correction'},reviewReprocess:'Reprocess this page (high accuracy)',reviewReprocessing:'Reprocessing page {page} with high accuracy…',reviewReprocessed:'Page {page} was reprocessed. Compare it with the original page before saving.',reviewReprocessEdited:'This page was edited. The reprocessed text was not applied so your edits are kept.',reviewReprocessFailed:'The page could not be reprocessed. Check its values manually.',reviewWarnings:{poor_text_layer_ocr_retry:'The embedded text layer was incomplete; local OCR was retried and used.',poor_text_layer_retained:'The embedded text layer looked incomplete; the original text was kept because OCR did not improve it.'},readerOcrPage:'This value came from OCR on its page. Compare it with the original page before accepting.',readerTolerant:'This value needed text normalization. Check the decimal point, digits and scale before accepting.'});
+Object.assign(documentsCopy.fa,{extractionModeLegend:'روش استخراج',extractionModeStandard:'معمولی (سریع‌تر)',extractionModeHigh:'دقت بالا (کندتر، بررسی‌های بیشتر OCR)',extractionModeNote:'حالت دقت بالا صفحه‌های PDF را با تراکم بالاتر پردازش می‌کند و چیدمان‌های جایگزین OCR را می‌آزماید. استخراج در مرورگر شما انجام می‌شود.',invalidExtractionMode:'روش استخراج پشتیبانی‌نشده را انتخاب کردید.',reviewOriginal:'صفحهٔ اصلی',reviewOriginalAlt:'پیش‌نمایش صفحهٔ اصلی {page}',reviewPage:'صفحهٔ {page}',reviewConfidence:'اعتماد OCR: {percent}٪',reviewTextLayer:'لایهٔ متن',reviewNeedsCheck:'این صفحه را با دقت بررسی کنید. ممکن است OCR اعداد، ممیز، تاریخ‌ها یا شناسه‌ها را نادرست خوانده باشد.',reviewLowConfidenceTitle:'سطرهای نامطمئن OCR در این صفحه:',reviewUncertainSummary:'برخی صفحه‌ها به بررسی دقیق نیاز دارند. پیش از ذخیره، متن استخراج‌شده را با صفحهٔ اصلی مقایسه کنید.',reviewPreprocessLabel:'بررسی‌های محلی صفحه: {list}.',reviewPreprocess:{contrast:'کنتراست',denoise:'کاهش نویز',deskew:'راست‌سازی کجی',orientation:'اصلاح جهت'},reviewReprocess:'پردازش دوبارهٔ این صفحه (دقت بالا)',reviewReprocessing:'پردازش دوبارهٔ صفحهٔ {page} با دقت بالا…',reviewReprocessed:'صفحهٔ {page} دوباره پردازش شد. پیش از ذخیره، آن را با صفحهٔ اصلی مقایسه کنید.',reviewReprocessEdited:'این صفحه ویرایش شده بود. متن پردازش‌شدهٔ تازه اعمال نشد تا ویرایش‌های شما حفظ شود.',reviewReprocessFailed:'پردازش دوبارهٔ صفحه ممکن نشد. مقادیر آن را دستی بررسی کنید.',reviewWarnings:{poor_text_layer_ocr_retry:'لایهٔ متن جاسازی‌شده ناقص بود؛ OCR محلی دوباره آزمایش و استفاده شد.',poor_text_layer_retained:'لایهٔ متن جاسازی‌شده ناقص به نظر می‌رسید؛ متن اصلی نگه داشته شد چون OCR آن را بهتر نکرد.'},readerOcrPage:'این مقدار از OCR همین صفحه آمده است. پیش از پذیرش، آن را با صفحهٔ اصلی مقایسه کنید.',readerTolerant:'این مقدار به یکسان‌سازی متن نیاز داشت. پیش از پذیرش، ممیز، ارقام و مقیاس را بررسی کنید.'});
+Object.assign(documentsCopy.ps,{extractionModeLegend:'د استخراج طریقه',extractionModeStandard:'معمولي (چټک‌تر)',extractionModeHigh:'لوړ دقت (ورو، اضافي OCR کتنې)',extractionModeNote:'لوړ دقت د PDF پاڼې په لوړ کثافت انځوروي او د OCR بدیله چیدمانونه ازمویي. استخراج ستاسو په براوزر کې ترسره کېږي.',invalidExtractionMode:'د استخراج ملاتړ شوې طریقه وټاکئ.',reviewOriginal:'اصلي پاڼه',reviewOriginalAlt:'د اصلي پاڼې {page} مخکتنه',reviewPage:'پاڼه {page}',reviewConfidence:'د OCR باور: {percent}٪',reviewTextLayer:'د متن پرت',reviewNeedsCheck:'دا پاڼه په ځیر وګورئ. کېدای شي OCR شمېرې، اعشاریه ټکي، نېټې یا پېژندښوونکي ناسم لوستلي وي.',reviewLowConfidenceTitle:'په دې پاڼه کې ناڅرګندې OCR کرښې:',reviewUncertainSummary:'ځینې پاڼې ځیرکې کتنې ته اړتیا لري. تر ساتلو مخکې ایستل شوی متن له اصلي پاڼې سره پرتله کړئ.',reviewPreprocessLabel:'د پاڼې ځايي کتنې: {list}.',reviewPreprocess:{contrast:'کنټراسټ',denoise:'د شور کمول',deskew:'د کږوالي سمون',orientation:'د لوري سمون'},reviewReprocess:'دا پاڼه بیا پروسس کړه (لوړ دقت)',reviewReprocessing:'پاڼه {page} په لوړ دقت بیا پروسس کېږي…',reviewReprocessed:'پاڼه {page} بیا پروسس شوه. تر ساتلو مخکې له اصلي پاڼې سره یې پرتله کړئ.',reviewReprocessEdited:'دا پاڼه سمه شوې وه. نوی پروسس شوی متن پلي نه شو څو ستاسو سمونونه وساتل شي.',reviewReprocessFailed:'پاڼه بیا پروسس نه شوه. ارزښتونه یې په لاس وګورئ.',reviewWarnings:{poor_text_layer_ocr_retry:'د متن پرت نیمګړی و؛ ځايي OCR بیا وازمویل شو او وکارول شو.',poor_text_layer_retained:'د متن پرت نیمګړی ښکارېده؛ اصلي متن وساتل شو ځکه OCR یې ښه نه کړ.'},readerOcrPage:'دا ارزښت د همدې پاڼې له OCR څخه راغلی. تر منلو مخکې یې له اصلي پاڼې سره پرتله کړئ.',readerTolerant:'دا ارزښت د متن د یووالي سمون ته اړتیا درلوده. تر منلو مخکې اعشاریه ټکی، شمېرې او مقیاس وګورئ.'});
 
 export const documentSteps={
  en:['Upload','Extract or enter text','Review before use','Save'],
@@ -239,6 +245,14 @@ export function mountDocuments(root,language='en'){
   const pagesLabel=element('label',t.pagesLabel,pagesField);pagesLabel.htmlFor='document-pages';
   const pagesInput=element('input','',pagesField);pagesInput.id='document-pages';pagesInput.name='pages';pagesInput.type='text';pagesInput.autocomplete='off';pagesInput.dir='ltr';pagesInput.maxLength=120;pagesInput.placeholder=t.pagesPlaceholder;pagesInput.setAttribute('aria-describedby','document-pages-hint');
   const pagesHint=element('p',t.pagesHint,pagesField);pagesHint.id='document-pages-hint';pagesHint.className='field-hint';
+  // User-controlled extraction mode. Radio inputs keep the consent checkbox and
+  // OCR language select selectors used by existing browser journeys unchanged.
+  const modeField=element('fieldset','',form);modeField.className='document-mode-field';
+  element('legend',t.extractionModeLegend,modeField);
+  const modeOption=(value,labelText,checked)=>{const label=element('label','',modeField);label.className='document-mode-option';const input=element('input','',label);input.type='radio';input.name='extractionMode';input.value=value;input.id='document-mode-'+value;input.checked=checked;label.htmlFor=input.id;label.append(document.createTextNode(' '+labelText));return input;};
+  const standardRadio=modeOption('standard',t.extractionModeStandard,true);
+  const highRadio=modeOption('high',t.extractionModeHigh,false);
+  element('p',t.extractionModeNote,modeField).className='field-hint';
 
  const hasFiles=e=>[...(e.dataTransfer?.types??[])].includes('Files');
  let dragDepth=0;
@@ -252,7 +266,7 @@ export function mountDocuments(root,language='en'){
  ocrSelect.value=language==='fa'?'fas':language==='ps'?'pus':'eng';
  const paste=element('details','',form);paste.className='document-paste';element('summary',t.pasteTitle,paste);element('p',t.pasteNote,paste);
  const pasteLabel=element('label',t.pasteLabel,paste),pasted=element('textarea','',pasteLabel);pasted.rows=7;pasted.maxLength=12000;pasted.dir='auto';pasted.disabled=true;pasted.autocomplete='off';
- paste.addEventListener('toggle',()=>{dropReset();file.disabled=paste.open;file.required=!paste.open;pasted.disabled=!paste.open;pasted.required=paste.open;pagesInput.disabled=paste.open;});
+ paste.addEventListener('toggle',()=>{dropReset();file.disabled=paste.open;file.required=!paste.open;pasted.disabled=!paste.open;pasted.required=paste.open;pagesInput.disabled=paste.open;modeField.disabled=paste.open;});
  // Keep essential privacy disclosure directly at the upload/consent decision point.
  const privacyNote=element('p',t.privacyNote,form);privacyNote.className='document-privacy-note';
  const consentWrap=element('div','',form);consentWrap.className='consent-field';
@@ -270,18 +284,34 @@ export function mountDocuments(root,language='en'){
  const preview=element('section','',section);preview.className='document-extraction-preview';preview.hidden=true;
    element('h3',t.previewTitle,preview);element('p',t.previewNote,preview);
   const previewProvenance=element('p','',preview);previewProvenance.className='document-preview-provenance';previewProvenance.hidden=true;
-  const previewLabel=element('label',t.previewLabel,preview),previewText=element('textarea','',previewLabel);
+  // Side-by-side review: original page image (local preview only) next to the
+  // single editable extracted-text field. No second textarea is added so older
+  // journeys that target `.document-extraction-preview textarea` keep working.
+  const reviewGrid=element('div','',preview);reviewGrid.className='document-review-grid';
+  const reviewOriginal=element('figure','',reviewGrid);reviewOriginal.className='document-review-original';reviewOriginal.hidden=true;
+  const reviewImage=element('img','',reviewOriginal);reviewImage.className='document-review-image';reviewImage.alt='';reviewImage.hidden=true;
+  const reviewCaption=element('figcaption','',reviewOriginal);reviewCaption.className='document-review-caption';
+  const reviewTextPane=element('div','',reviewGrid);reviewTextPane.className='document-review-text';
+  const previewLabel=element('label',t.previewLabel,reviewTextPane),previewText=element('textarea','',previewLabel);
   previewText.rows=10;previewText.maxLength=48000;previewText.dir='auto';previewText.autocomplete='off';
+  const reviewNote=element('p','',reviewTextPane);reviewNote.className='document-review-note';reviewNote.hidden=true;
+  const reviewLowList=element('ul','',reviewTextPane);reviewLowList.className='document-review-low-lines';reviewLowList.hidden=true;
   const previewActions=element('div','',preview);previewActions.className='document-preview-actions';
  const previewConfirm=element('button',t.previewConfirm,previewActions);previewConfirm.type='button';previewConfirm.className='primary-link';
  const previewCancel=element('button',t.previewCancel,previewActions);previewCancel.type='button';previewCancel.className='text-button';
+  const reviewPagesBar=element('div','',preview);reviewPagesBar.className='document-review-pages';reviewPagesBar.hidden=true;reviewPagesBar.setAttribute('role','group');reviewPagesBar.setAttribute('aria-label',t.pagesLabel);
+  const reviewPagesTabs=element('div','',reviewPagesBar);reviewPagesTabs.className='document-review-tabs';
+  const reviewActions=element('div','',reviewPagesBar);reviewActions.className='document-review-actions';
+  const reviewReprocess=element('button',t.reviewReprocess,reviewActions);reviewReprocess.type='button';reviewReprocess.className='primary-link secondary';reviewReprocess.dataset.action='reprocess-page';reviewReprocess.disabled=true;
+  const reviewReprocessStatus=element('p','',reviewActions);reviewReprocessStatus.className='field-hint document-review-reprocess-status';reviewReprocessStatus.setAttribute('role','status');reviewReprocessStatus.setAttribute('aria-live','polite');reviewReprocessStatus.setAttribute('aria-atomic','true');
  // Progressive disclosure for supplementary format and local-reader notes stays
  // below the primary upload workflow so mobile users reach the input immediately.
  const help=element('details');help.className='document-format';element('summary',t.formatTitle,help);element('p',t.formatNote,help);
  element('p',t.loader,help);
  const example=element('pre','Degree: bachelor\nGPA: 3.4/4\nTOEFL iBT: overall=100; listening=25; reading=25; writing=25; speaking=25',help);example.dir='ltr';example.lang='en';
- let pendingMethod=null,pendingProvenance=null,pendingOriginalText=null,selectionRevision=0,extractionController=null;
- const clearPreview=()=>{selectionRevision++;pendingMethod=null;pendingProvenance=null;pendingOriginalText=null;previewText.value='';preview.hidden=true;previewProvenance.hidden=true;previewProvenance.textContent='';setDocumentStage('upload');extractionController?.abort();};
+ let pendingMethod=null,pendingProvenance=null,pendingOriginalText=null,pendingReview=null,reviewPages=[],reviewPageIndex=0,selectionRevision=0,extractionController=null;
+ const extractionMode=()=>highRadio.checked?'high':'standard';
+ const clearPreview=()=>{selectionRevision++;pendingMethod=null;pendingProvenance=null;pendingOriginalText=null;pendingReview=null;reviewPages=[];reviewPageIndex=0;previewText.value='';preview.hidden=true;previewProvenance.hidden=true;previewProvenance.textContent='';reviewReprocessStatus.textContent='';renderReview();setDocumentStage('upload');extractionController?.abort();};
    previewCancel.addEventListener('click',clearPreview);
   cancelExtraction.addEventListener('click',()=>extractionController?.abort());
 
@@ -293,6 +323,9 @@ export function mountDocuments(root,language='en'){
  paste.addEventListener('toggle',()=>{if(closingAfterSave&&!paste.open){closingAfterSave=false;return;}clearPreview();});
  pasted.addEventListener('input',clearPreview);
  ocrSelect.addEventListener('change',clearPreview);
+ standardRadio.addEventListener('change',clearPreview);
+ highRadio.addEventListener('change',clearPreview);
+ reviewReprocess.addEventListener('click',()=>{reprocessSelectedPage();});
  const l=libraryCopy[language]??libraryCopy.en;const library=element('fieldset');element('legend',l.title,library);
  const chooserField=element('div','',library);chooserField.className='field';
  const chooserLabel=element('label',l.choose,chooserField);chooserLabel.htmlFor='document-chooser';
@@ -393,6 +426,125 @@ export function mountDocuments(root,language='en'){
   previewProvenance.hidden=false;
  };
  previewText.addEventListener('input',renderPreviewProvenance);
+ // ---- Mission 38 review helpers -----------------------------------------
+ function buildReviewPages(extracted){
+  const provenance=Array.isArray(extracted?.pageProvenance?.pages)?extracted.pageProvenance.pages:[];
+  const rich=Array.isArray(extracted?.review?.pages)?extracted.review.pages:[];
+  if(!rich.length&&!provenance.length&&!extracted?.review)return [];
+  const source=provenance.length?provenance:(rich.length?rich:[{page:1,method:extracted?.method==='local_image_ocr'?'ocr':'text'}]);
+  return source.map(entry=>{
+   const match=rich.find(item=>item.page===entry.page);
+   const base=match??{page:entry.page,method:entry.method,confidence:null,lowConfidenceLines:[],warnings:[],preprocessing:[],orientationDegrees:0};
+   const method=entry.method??base.method;
+   const merged={...base,method,page:entry.page};
+   if(!merged.status)merged.status=reviewPageStatus(merged);
+   return merged;
+  });
+ }
+ function renderReview(){
+  const reviewable=pendingMethod==='local_pdf_text_or_ocr'||pendingMethod==='local_image_ocr';
+  if(!reviewable||!reviewPages.length){
+   reviewOriginal.hidden=true;reviewImage.hidden=true;reviewImage.removeAttribute('src');reviewPagesBar.hidden=true;
+   reviewNote.hidden=true;reviewNote.textContent='';reviewLowList.hidden=true;reviewLowList.replaceChildren();reviewReprocess.disabled=true;
+   return;
+  }
+  const index=Math.min(Math.max(0,reviewPageIndex),reviewPages.length-1);
+  reviewPageIndex=index;
+  const current=reviewPages[index];
+  const number=localizedNumberFormat(language);
+  const pageLabel=replaceCopyTokens(t.reviewPage,{page:number.format(current.page)});
+  const mode=current.method==='ocr'?t.pageModeOcr:t.pageModeText;
+  const confidence=typeof current.confidence==='number'&&Number.isFinite(current.confidence)?` · ${replaceCopyTokens(t.reviewConfidence,{percent:number.format(Math.round(current.confidence))})}`:'';
+  if(current.preview){
+   reviewOriginal.hidden=false;reviewImage.hidden=false;reviewImage.src=current.preview;
+   reviewImage.alt=replaceCopyTokens(t.reviewOriginalAlt,{page:number.format(current.page)});
+   reviewCaption.textContent=`${t.reviewOriginal} · ${pageLabel} · ${mode}${confidence}${current.status==='review'?` · ${t.reviewNeedsCheck}`:''}`;
+  }else{
+   reviewOriginal.hidden=true;reviewImage.hidden=true;reviewImage.removeAttribute('src');
+  }
+  reviewPagesBar.hidden=false;
+  reviewPagesTabs.replaceChildren();
+  for(const [i,entry] of reviewPages.entries()){
+   const label=replaceCopyTokens(t.reviewPage,{page:number.format(entry.page)});
+   const confidenceText=typeof entry.confidence==='number'&&Number.isFinite(entry.confidence)?` · ${number.format(Math.round(entry.confidence))}%`:'';
+   const button=element('button',`${label}${confidenceText}${entry.status==='review'?' ⚠':''}`,reviewPagesTabs);
+   button.type='button';button.className='document-review-tab';button.dataset.page=String(entry.page);
+   button.setAttribute('aria-pressed',i===index?'true':'false');
+   button.setAttribute('aria-label',`${t.reviewOriginal} · ${label}${entry.status==='review'?` · ${t.reviewNeedsCheck}`:''}`);
+   button.addEventListener('click',()=>{reviewPageIndex=i;reviewReprocessStatus.textContent='';renderReview();});
+  }
+  const warnings=[...new Set(Array.isArray(current.warnings)?current.warnings:[])];
+  const lowLines=Array.isArray(current.lowConfidenceLines)?current.lowConfidenceLines:[];
+  const hasReview=reviewPages.some(entry=>entry.status==='review');
+  const notes=[];
+  for(const code of warnings)if(t.reviewWarnings?.[code])notes.push(t.reviewWarnings[code]);
+  if(hasReview||warnings.length||lowLines.length)notes.unshift(t.reviewUncertainSummary);
+  if(current.status==='review')notes.push(t.reviewNeedsCheck);
+  const applied=Array.isArray(current.preprocessing)?current.preprocessing.filter(code=>t.reviewPreprocess?.[code]).map(code=>t.reviewPreprocess[code]):[];
+  if(current.orientationDegrees)applied.push(t.reviewPreprocess?.orientation??'');
+  const preprocess=[...new Set(applied.filter(Boolean))];
+  if(preprocess.length&&!hasReview&&!warnings.length&&!lowLines.length&&current.status!=='review'){
+   notes.push(replaceCopyTokens(t.reviewPreprocessLabel,{list:preprocess.join(', ')}));
+  }
+  reviewNote.textContent=[...new Set(notes)].join(' ');
+  reviewNote.hidden=!reviewNote.textContent;
+  reviewLowList.replaceChildren();
+  if(lowLines.length){
+   const title=element('li',t.reviewLowConfidenceTitle,reviewLowList);title.className='document-review-low-title';
+   for(const line of lowLines.slice(0,8)){
+    const text=String(line?.text??'').trim();if(!text)continue;
+    const item=element('li',`“${text}”${typeof line.confidence==='number'?' ('+number.format(Math.round(line.confidence))+'%)':''}`,reviewLowList);
+    item.dir='auto';item.className='document-review-low-line';
+   }
+   reviewLowList.hidden=!reviewLowList.children.length;
+  }else reviewLowList.hidden=true;
+  reviewReprocess.hidden=!reviewable;
+  reviewReprocess.disabled=!reviewable||section.getAttribute('aria-busy')==='true';
+ }
+ async function reprocessSelectedPage(){
+  if(!pendingMethod||(pendingMethod!=='local_pdf_text_or_ocr'&&pendingMethod!=='local_image_ocr'))return;
+  if(section.getAttribute('aria-busy')==='true')return;
+  const target=reviewPages[reviewPageIndex];
+  const selected=file.files?.[0];
+  if(!target||!selected)return;
+  const pageNumber=target.page,isPdf=/\.pdf$/i.test(selected.name??'');
+  const number=localizedNumberFormat(language);
+  reviewReprocessStatus.textContent=replaceCopyTokens(t.reviewReprocessing,{page:number.format(pageNumber)});
+  reviewReprocess.disabled=true;
+  await busy(async()=>{
+   try{
+    const result=await extractDocumentText(selected,{ocrLanguage:ocrSelect.value,mode:'high',pages:isPdf?String(pageNumber):undefined});
+    const newEntry=result.review?.pages?.find(entry=>entry.page===pageNumber)??result.review?.pages?.[0];
+    const newMethod=newEntry?.method??'ocr';
+    const newPage={page:pageNumber,method:newMethod,confidence:newEntry?.confidence??null,lowConfidenceLines:newEntry?.lowConfidenceLines??[],warnings:newEntry?.warnings??[],preprocessing:newEntry?.preprocessing??[],orientationDegrees:newEntry?.orientationDegrees??0,preview:target.preview??newEntry?.preview??null};
+    newPage.status=newEntry?.status??reviewPageStatus(newPage);
+    const provenancePage=pendingProvenance?.pages?.find(entry=>entry.page===pageNumber);
+    const oldText=provenancePage&&pendingOriginalText!==null?pendingOriginalText.slice(provenancePage.start,provenancePage.end):'';
+    const start=provenancePage?.start??0;
+    const unchanged=previewText.value===pendingOriginalText;
+    const replaced=replacePageText(previewText.value,{oldText,newText:result.text,start,originalUnchanged:unchanged});
+    if(!replaced.applied){reviewReprocessStatus.textContent=t.reviewReprocessEdited;renderReview();return;}
+    previewText.value=replaced.text;
+    reviewPages[reviewPageIndex]=newPage;
+    if(unchanged&&pendingProvenance&&pendingOriginalText!==null){
+     let rebuilt='',cursor=0;const pages=[];
+     for(const [i,entry] of pendingProvenance.pages.entries()){
+      if(i>0){rebuilt+='\n';cursor+=1;}
+      const pageText=entry.page===pageNumber?result.text:pendingOriginalText.slice(entry.start,entry.end);
+      const pageStart=cursor;rebuilt+=pageText;cursor+=pageText.length;
+      pages.push({...entry,method:entry.page===pageNumber?newPage.method:entry.method,chars:pageText.length,start:pageStart,end:cursor});
+     }
+     if(rebuilt===replaced.text){pendingOriginalText=rebuilt;pendingProvenance={...pendingProvenance,pages};}
+     else pendingOriginalText=null;
+    }else pendingOriginalText=null;
+    renderPreviewProvenance();renderReview();
+    reviewReprocessStatus.textContent=replaceCopyTokens(t.reviewReprocessed,{page:number.format(pageNumber)});
+   }catch(error){
+    reviewReprocessStatus.textContent=error?.code==='extractionCancelled'?t.extractionCancelled:t.reviewReprocessFailed;
+    renderReview();
+   }
+  });
+ }
  function show(doc){setDocumentStage('review');
   content.replaceChildren();
   content.setAttribute('role','region');
@@ -439,6 +591,9 @@ export function mountDocuments(root,language='en'){
    const field=element('fieldset','',review);field.className='document-claim';element('legend',kind==='toefl'?t.toeflTest:t[claim.field],field);element('p',claim.sourcePage?`${replaceCopyTokens(t.sourcePage,{page:localizedNumber(language,claim.sourcePage)})} · ${t.sourceExcerpt}`:t.sourceExcerpt,field).className='document-provenance';element('blockquote',claim.sourceExcerpt,field).dir='auto';
    const methodKey=doc.extractionMethod==='bounded_text_parser'?'utf8_text':doc.extractionMethod;
    element('p',t.methodFrom[methodKey]??t.methodFrom.other,field).className='document-method';
+   const sourceMethod=doc.pageProvenance?.pages?.find(page=>page.page===claim.sourcePage)?.method;
+   if(sourceMethod==='ocr')element('p',t.readerOcrPage,field).className='document-claim-warning';
+   if(claim.uncertain)element('p',t.readerTolerant,field).className='document-claim-warning';
    const decisionLabel=element('label',t.review,field),decision=element('select','',decisionLabel);
    decision.required=true;const undecided=element('option',t.chooseDecision,decision);undecided.value='';
    for(const [value,key]of [['accept','accept'],['correct','correct'],['reject','reject']]){const option=element('option',t[key],decision);option.value=value;}
@@ -565,23 +720,25 @@ export function mountDocuments(root,language='en'){
    }else if(view.stage==='done'){progressBar.value=progressBar.max;progressText.textContent=t.busy;}
   };
   let extracted;
-  try{extracted=await extractDocumentText(selected,{ocrLanguage:ocrSelect.value,pages:isPdf?pageSpec:undefined,onProgress,signal:extractionController.signal});}
+  try{extracted=await extractDocumentText(selected,{ocrLanguage:ocrSelect.value,mode:extractionMode(),pages:isPdf?pageSpec:undefined,onProgress,signal:extractionController.signal});}
   catch(error){
    if(!selectionIsCurrent())return;
    if(error?.code==='extractionCancelled'){status.textContent=t.extractionCancelled;return;}
    // An OCR model may return no characters, particularly on Pashto records.
    // Offer explicit manual transcription instead of inventing content.
    if(error?.code==='emptyFile'&&!paste.open&&/\.(pdf|png|jpe?g)$/i.test(selected?.name??'')){
-    pendingMethod=/\.pdf$/i.test(selected.name)?'manual_transcription_from_pdf':'manual_transcription_from_image';pendingProvenance=null;pendingOriginalText='';
-    previewText.value='';previewProvenance.hidden=true;previewProvenance.textContent='';preview.hidden=false;setDocumentStage('extract');previewText.focus();status.textContent=t.manualFallback;return;
+    pendingMethod=/\.pdf$/i.test(selected.name)?'manual_transcription_from_pdf':'manual_transcription_from_image';pendingProvenance=null;pendingOriginalText='';pendingReview=null;reviewPages=[];reviewPageIndex=0;reviewReprocessStatus.textContent='';
+    previewText.value='';previewProvenance.hidden=true;previewProvenance.textContent='';renderReview();preview.hidden=false;setDocumentStage('extract');previewText.focus();status.textContent=t.manualFallback;return;
    }
    throw error;
   }
   finally{extractionController=null;cancelExtraction.hidden=true;progressWrap.hidden=true;}
   if(!selectionIsCurrent())return;
   if(extracted.method!=='utf8_text'){
-   pendingMethod=extracted.method;pendingProvenance=extracted.pageProvenance??null;pendingOriginalText=extracted.text;previewText.value=extracted.text;preview.hidden=false;setDocumentStage('extract');
-   renderPreviewProvenance();
+   pendingMethod=extracted.method;pendingProvenance=extracted.pageProvenance??null;pendingOriginalText=extracted.text;pendingReview=extracted.review??null;
+   reviewPages=buildReviewPages(extracted);reviewPageIndex=0;reviewReprocessStatus.textContent='';
+   previewText.value=extracted.text;preview.hidden=false;setDocumentStage('extract');
+   renderReview();renderPreviewProvenance();
    previewText.focus();return;
   }
   clearPreview();await saveExtractedText(extracted.text,extracted.method);

@@ -23,13 +23,15 @@ const coreFiles=[
  'tesseract-core-lstm.wasm.js',
  'tesseract-core-lstm.wasm'
 ];
-// The "best_int" traineddata keeps the assets small enough to ship; accuracy is
-// lower than the full models and langdata is never fetched at runtime.
+// Mission 38: ship the full-accuracy LSTM models (4.0.0), not the compressed
+// best_int subset. They are local first-party assets (about 12.9 MiB compressed
+// for eng+fas+pus) and stay under the 40 MiB self-hosted asset gate. Accuracy
+// is benchmarked in docs/mission38/ACCURACY-BENCHMARKS.md.
 const assets=[
  {from:'node_modules/tesseract.js/dist/tesseract.esm.min.js',to:'tesseract.esm.min.js'},
  {from:'node_modules/tesseract.js/dist/worker.min.js',to:'worker.min.js'},
  ...coreFiles.map(file=>({from:`node_modules/tesseract.js-core/${file}`,to:file})),
- ...languages.map(language=>({from:`node_modules/@tesseract.js-data/${language}/4.0.0_best_int/${language}.traineddata.gz`,to:`lang/${language}.traineddata.gz`}))
+ ...languages.map(language=>({from:`node_modules/@tesseract.js-data/${language}/4.0.0/${language}.traineddata.gz`,to:`lang/${language}.traineddata.gz`}))
 ];
 
 const missing=assets.filter(asset=>!existsSync(join(root,asset.from)));
@@ -40,7 +42,7 @@ if(missing.length){
 
 // Validate the exact models before replacing any previously prepared assets.
 for(const asset of assets.filter(asset=>asset.to.endsWith('.traineddata.gz'))){
- const model=gunzipSync(readFileSync(join(root,asset.from)),{maxOutputLength:32*1024*1024});
+ const model=gunzipSync(readFileSync(join(root,asset.from)),{maxOutputLength:64*1024*1024});
  if(model.length===0)throw new Error(`Empty OCR model: ${asset.from}`);
 }
 
@@ -56,7 +58,7 @@ function publish(target,contents){
 }
 
 mkdirSync(join(outDir,'lang'),{recursive:true});
-const manifest={generatedBy:'scripts/prepare-ocr-assets.mjs',servedFrom:'/ocr/',packages:{},files:[]};
+const manifest={generatedBy:'scripts/prepare-ocr-assets.mjs',servedFrom:'/ocr/',modelSet:'4.0.0',packages:{},files:[]};
 for(const asset of assets){
  const contents=readFileSync(join(root,asset.from));
  publish(join(outDir,asset.to),contents);

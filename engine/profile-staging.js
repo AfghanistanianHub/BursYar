@@ -13,7 +13,7 @@ export function prepareClaims(documentId,claims){
   if(seen.has(claim.field))throw new Error('Duplicate claim requires review');
   seen.add(claim.field);
   if(claim.sourcePage!==undefined&&(!Number.isInteger(claim.sourcePage)||claim.sourcePage<1||claim.sourcePage>50))throw new TypeError('Invalid source page');
-  return Object.freeze({id:`${documentId}-${index}`,documentId,field:claim.field,value:structuredClone(claim.value),sourceExcerpt:claim.sourceExcerpt,reviewStatus:'pending',verificationStatus:'not_verified',...(claim.sourcePage===undefined?{}:{sourcePage:claim.sourcePage})});
+  return Object.freeze({id:`${documentId}-${index}`,documentId,field:claim.field,value:structuredClone(claim.value),sourceExcerpt:claim.sourceExcerpt,reviewStatus:'pending',verificationStatus:'not_verified',...(claim.sourcePage===undefined?{}:{sourcePage:claim.sourcePage}),...(claim.uncertain===true?{uncertain:true}:{})});
  });
 }
 export function reviewClaims(pending,decisions){

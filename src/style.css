@@ -242,6 +242,30 @@ fieldset label{display:block; margin-block:6px}
 #documents button,#profile button,#academic-evidence button{margin-block:4px; justify-self:start}
 #documents .document-preview-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-block-start:8px}
 #documents .document-preview-actions button{margin-block:0}
+/* Mission 38: extraction mode, side-by-side review and per-page uncertainty. */
+#documents .document-extraction-preview [hidden]{display:none}
+#documents .document-mode-field{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border:1px solid var(--line-soft);border-radius:var(--r-sm);padding:8px 10px;margin-block:8px}
+#documents .document-mode-field legend{font-weight:800;padding-inline:6px}
+#documents .document-mode-option{display:inline-flex;align-items:center;gap:6px;min-block-size:24px;min-inline-size:24px}
+#documents .document-mode-option input[type=radio]{inline-size:24px;block-size:24px;min-inline-size:24px;min-block-size:24px;margin:0;flex:0 0 auto}
+#documents .document-mode-field .field-hint{flex-basis:100%;margin:0}
+#documents .document-review-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;margin-block-start:8px}
+#documents .document-review-text{min-inline-size:0}
+#documents .document-review-original{margin:0;min-inline-size:0;display:flex;flex-direction:column;gap:6px}
+#documents .document-review-image{display:block;inline-size:100%;block-size:auto;max-block-size:560px;object-fit:contain;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:var(--r-sm)}
+#documents .document-review-caption{color:var(--muted);font-size:var(--text-micro, .78rem);overflow-wrap:anywhere}
+#documents .document-review-note{margin:8px 0 0;padding:8px 10px;border-inline-start:3px solid var(--danger, #92400e);background:var(--surface-2);border-radius:var(--r-sm);overflow-wrap:anywhere}
+#documents .document-review-low-lines{margin:8px 0 0;padding-inline-start:20px;overflow-wrap:anywhere}
+#documents .document-review-low-title{font-weight:700;list-style:none;margin-inline-start:-20px}
+#documents .document-review-low-line{margin-block:3px}
+#documents .document-review-pages{margin-block-start:10px;display:flex;flex-direction:column;gap:8px}
+#documents .document-review-tabs{display:flex;flex-wrap:wrap;gap:6px}
+#documents .document-review-tab{min-block-size:28px;padding:4px 10px;border:1px solid var(--line-soft);border-radius:999px;background:var(--surface-2);color:inherit;font:inherit;cursor:pointer}
+#documents .document-review-tab[aria-pressed=true]{outline:2px solid currentColor;font-weight:700}
+#documents .document-review-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#documents .document-review-reprocess-status{margin:0}
+#documents .document-claim-warning{margin:4px 0 0;color:var(--danger, #92400e);font-weight:600;overflow-wrap:anywhere}
+@media (max-width:760px){#documents .document-review-grid{grid-template-columns:minmax(0,1fr)}}
 #documents select,#profile select{width:100%}
 #profile form>button{justify-self:start}
 

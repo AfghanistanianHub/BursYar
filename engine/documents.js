@@ -7,6 +7,7 @@ import {isAbsolute,dirname} from 'node:path';
 import {guardDatabase,rollBack} from './sqlite-guard.js';
 import {lstatSync,openSync,closeSync,constants} from 'node:fs';
 import {prepareClaims,reviewClaims,mergeProfile} from './profile-staging.js';
+import {extractAcademicClaims} from './academic-parser.js';
 import {isPlanRecord,isPlanId,isRequestId,planRecordBytes,MAX_ACTIVE_PLANS,MAX_PLANS_BYTES,TOMBSTONE_RETENTION_MS,MAX_TOMBSTONES} from './plan-record.js';
 export class DocumentError extends Error {constructor(status){super('Document request unavailable');this.status=status;}}
 // Local-only UTF-8 text document workflow. No external inference or authenticity check.
@@ -162,32 +163,13 @@ export class DocumentStore {
   if(input.requestId!==undefined&&(typeof input.requestId!=='string'||!/^[a-f0-9-]{36}$/.test(input.requestId)))throw new DocumentError(400);
   const id=randomUUID(),claims=[];
   // Deliberately narrow extraction; preserve full original and exact line evidence.
-  // A document must use these explicit field labels: Degree, IELTS Academic,
-  // GPA and TOEFL iBT. Other text is retained for review, never parsed.
-  let searchFrom=0;
-  for(const line of input.text.split(/\r?\n/)){
-   const found=input.text.indexOf(line,searchFrom),lineStart=found<0?searchFrom:found;
-   searchFrom=lineStart+line.length+1;
-   const sourcePage=sourcePageAt(pageProvenance,lineStart);
-   const addClaim=claim=>claims.push(sourcePage===undefined?claim:{...claim,sourcePage});
-   let m=/^Degree: (secondary|bachelor|master|doctorate)$/.exec(line);
-   if(m)addClaim({field:'degree',value:m[1],sourceExcerpt:line});
-   // Conservative exact-label translations for Afghan academic records.
-   // Never infer degree equivalency from layout or an LLM guess.
-   const localDegree=/^(?:مدرک تحصیلی|مقطع تحصیلی|درجه تحصیلی|تحصیلي کچه|تحصیلي درجه)\s*[:：]\s*(لیسانس|لېسانس|کارشناسی|ماستری|ماسټري|کارشناسی ارشد|دکترا|دوکتورا|دیپلم|دیپلوم|بکلوریا)$/u.exec(line.trim());
-   if(localDegree){
-    const degrees={'لیسانس':'bachelor','لېسانس':'bachelor','کارشناسی':'bachelor','ماستری':'master','ماسټري':'master','کارشناسی ارشد':'master','دکترا':'doctorate','دوکتورا':'doctorate','دیپلم':'secondary','دیپلوم':'secondary','بکلوریا':'secondary'};
-    addClaim({field:'degree',value:degrees[localDegree[1]],sourceExcerpt:line});
-   }
-   m=/^IELTS Academic: overall=(\d(?:\.\d)?); listening=(\d(?:\.\d)?); reading=(\d(?:\.\d)?); writing=(\d(?:\.\d)?); speaking=(\d(?:\.\d)?)$/.exec(line);
-   if(m&&m.slice(1).every(v=>Number(v)<=9&&Number.isInteger(Number(v)*2)))addClaim({field:'languageTest',value:{test:'IELTS Academic',overall:Number(m[1]),bands:Object.fromEntries(['listening','reading','writing','speaking'].map((n,i)=>[n,Number(m[i+2])]))},sourceExcerpt:line});
-   m=/^GPA: (\d(?:\.\d{1,2})?)\/(4(?:\.0)?|5(?:\.0)?)$/.exec(line);
-   if(m){const gpa=Number(m[1]),scale=Number(m[2]);if(gpa<=scale)addClaim({field:'gpa',value:{gpa,scale},sourceExcerpt:line});}
-   const digits=line.replace(/[۰-۹]/gu,ch=>String(ch.charCodeAt(0)-0x06f0)).replace(/[٠-٩]/gu,ch=>String(ch.charCodeAt(0)-0x0660));
-   const localGpa=/^(?:معدل|اوسط نمرات|د نمرو اوسط)\s*[:：]\s*(\d(?:\.\d{1,2})?)\s*\/\s*(4(?:\.0)?|5(?:\.0)?)$/u.exec(digits.trim());
-   if(localGpa){const gpa=Number(localGpa[1]),scale=Number(localGpa[2]);if(gpa<=scale)addClaim({field:'gpa',value:{gpa,scale},sourceExcerpt:line});}
-   m=/^TOEFL iBT: overall=(\d{1,3}); listening=(\d{1,2}); reading=(\d{1,2}); writing=(\d{1,2}); speaking=(\d{1,2})$/.exec(line);
-   if(m){const n=m.slice(1).map(Number);if(n[0]<=120&&n.slice(1).every(v=>v<=30))addClaim({field:'languageTest',value:{test:'TOEFL iBT',overall:n[0],sections:Object.fromEntries(['listening','reading','writing','speaking'].map((k,i)=>[k,n[i+1]]))},sourceExcerpt:line});}
+  // The bounded parser (Mission 38) recognises explicit labels: Degree,
+  // IELTS Academic, GPA and TOEFL iBT. Other text is retained for review,
+  // never parsed. Tolerant forms are flagged uncertain for human review.
+  for(const claim of extractAcademicClaims(input.text)){
+   const sourcePage=sourcePageAt(pageProvenance,claim.start);
+   const {start,...rest}=claim;
+   claims.push(sourcePage===undefined?rest:{...rest,sourcePage});
   }
   const duplicate=claims.some((c,i)=>claims.findIndex(x=>x.field===c.field)!==i);
   const record={id,text:input.text,requestId:input.requestId??null,sha256:createHash('sha256').update(input.text).digest('hex'),uploadedAt:new Date().toISOString(),consentVersion:1,extractionMethod,claimParser:'bounded_text_parser',authenticity:'not_verified',translationStatus:'not_assessed',consistency:duplicate?'discrepancy_requires_review':'not_assessed',...(pageProvenance?{pageProvenance}:{}),pending:duplicate?[]:prepareClaims(id,claims)};

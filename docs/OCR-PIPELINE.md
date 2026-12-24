@@ -1,20 +1,20 @@
-# Local PDF and OCR pipeline (Mission 43)
+# Local PDF and OCR pipeline (Mission 43; Mission 38 accuracy update)
 
 BursYar reads PDF, PNG and JPEG documents in the student's browser. No document
 byte, image or scan is sent to the API, to a model provider or to a third party.
 Original file bytes stay local; only the reviewed extracted text (12 KB for TXT,
 up to 48 KB for locally extracted PDF/image text) is stored after explicit
 consent. Mission 24 limits and evidence are in
-`docs/mission24/PDF-PIPELINE-REMEDIATION.md`.
+`docs/mission24/PDF-PIPELINE-REMEDIATION.md`; the Mission 38 accuracy work,
+benchmark and protected-staging instructions are in `docs/mission38/`.
 
 This document records how the pipeline is built, what it provably does, and what
 it does not do.
 
 ## 1. Self-hosted assets, no CDN
 
-The runtime used to import Tesseract from `cdn.jsdelivr.net`. That dependency is
-gone: `src/document-extraction.js` resolves OCR through `src/ocr-runtime.js`,
-which loads every asset from this application's own origin under `/ocr/`.
+The runtime resolves OCR through `src/ocr-runtime.js`, which loads every asset
+from this application's own origin under `/ocr/` (`workerBlobURL:false`).
 
 `scripts/prepare-ocr-assets.mjs` copies the pinned files out of `node_modules`
 and writes `public/ocr/manifest.json` with the size and SHA-256 of each one:
@@ -23,24 +23,23 @@ and writes `public/ocr/manifest.json` with the size and SHA-256 of each one:
 | --- | --- | --- |
 | `tesseract.js` | 5.1.1 | `tesseract.esm.min.js`, `worker.min.js` |
 | `tesseract.js-core` | 5.1.1 | `tesseract-core-simd-lstm.wasm{,.js}`, `tesseract-core-lstm.wasm{,.js}` |
-| `@tesseract.js-data/eng` | 1.0.0 | `4.0.0_best_int/eng.traineddata.gz` |
-| `@tesseract.js-data/fas` | 1.0.0 | `4.0.0_best_int/fas.traineddata.gz` |
-| `@tesseract.js-data/pus` | 1.0.0 | `4.0.0_best_int/pus.traineddata.gz` |
+| `@tesseract.js-data/eng` | 1.0.0 | full `4.0.0/eng.traineddata.gz` |
+| `@tesseract.js-data/fas` | 1.0.0 | full `4.0.0/fas.traineddata.gz` |
+| `@tesseract.js-data/pus` | 1.0.0 | full `4.0.0/pus.traineddata.gz` |
 
-Total: 9 files, 17.7 MiB, loaded lazily on first PDF-with-no-text-layer or image
-upload and cached by the browser afterwards. `public/ocr/` is generated and
-therefore not committed (`.gitignore`); `package-lock.json` pins the bytes and
-the manifest pins the hashes.
-
-The script runs automatically through npm pre-scripts (`predev`, `prebuild`,
-`pretest`) and manually via `npm run prepare:ocr`.
+Mission 38 replaced the compressed `4.0.0_best_int` models with the full 4.0.0
+LSTM models after a synthetic before/after benchmark. Total: **9 files, 25.3
+MiB**, still below the 40 MiB self-hosted asset gate and loaded lazily on first
+OCR use, then cached by the browser. `public/ocr/` remains generated and
+untracked; `package-lock.json` pins bytes and the manifest records `modelSet:
+"4.0.0"` plus hashes. When deploying, invalidate `/ocr/` caches because the
+traineddata paths keep stable filenames (see
+`docs/mission38/PROTECTED-STAGING-INTEGRATION.md`).
 
 PDF parsing keeps the existing self-hosted PDF.js 4.10.38 worker
-(`src/pdf-runtime.js`, `pdf.worker.min-*.mjs` emitted by Vite).
-
-`workerBlobURL` is false, so the OCR worker is created from a same-origin script
-rather than a `blob:` URL, and `corePath`/`langPath` are pinned to `/ocr/` and
-`/ocr/lang/`.
+(`src/pdf-runtime.js`, `pdf.worker.min-*.mjs` emitted by Vite) with
+`isEvalSupported:false`, `enableScripting:false`, `useSystemFonts:false`,
+`stopAtErrors:true`.
 
 ## 2. Intake rules and limits
 
@@ -51,10 +50,11 @@ Enforced in `src/document-extraction.js` before anything is stored:
 | TXT | 12 KB, strict UTF-8, control characters rejected |
 | PDF / PNG / JPEG | 20 MiB (`20,971,520` bytes) |
 | PDF pages | 1–50, else `pdfPageLimit`; optional page selection (for example `2-4, 8` or Persian digits) |
-| PDF processing | bounded batches of 4 pages; per-page text layer or local OCR; cancellation via AbortSignal |
-| Image dimensions | ≤ 4500 px per side and ≤ 12,000,000 pixels (`imageDimensions`) |
+| PDF processing | bounded batches of 4 pages; per-page text-layer or local OCR; cancellation via AbortSignal |
+| Rasterization | standard mode targets ~300 DPI, capped at 3600 px side / 9 MP; high accuracy targets ~400 DPI, capped at 4500 px side / 12 MP (Letter high caps near 358 DPI); the legacy 1.3-scale dimension check still runs before allocation |
+| Image dimensions | ≤ 4500 px per side and ≤ 12,000,000 pixels (`imageDimensions`); small low-resolution images upscale only within those bounds and wide 900px+ images keep native glyph size |
 | Extracted text | 12 KB for TXT; 48 KB for PDF/image text (`extractedTextTooLarge`, never truncated) |
-| Wall-clock budget | one shared deadline covers read, decode, PDF parse, render and OCR (PDF default 300 s, max 900 s; image 60 s) |
+| Wall-clock budget | one shared deadline covers read, decode, PDF parse, render, preprocessing and OCR: PDF 300 s standard / 600 s high; image 60 s standard / 120 s high; hard cap 900 s |
 | OCR languages | `eng`, `fas`, `pus` only (`unsupportedOcrLanguage`) |
 | Upload request | backend accepts up to 48 KB extracted text and 160 KB JSON document body; TXT stays 12 KB |
 | Provenance | per-page method/chars/start/end ranges saved with the record; pending claims carry `sourcePage`; partial page selection is explicit |
@@ -63,17 +63,85 @@ Failure handling: malformed or truncated PDFs fail with `invalidPdf`, encrypted
 PDFs are rejected by PDF.js rather than parsed as text, wrong signatures fail
 with `invalidImage`, unsupported extensions with `unsupportedFile`. Every path
 terminates the worker, closes the bitmap and destroys the PDF task/canvas.
-Text-layer PDFs never start OCR. A scan that yields no characters opens an
-explicit manual-transcription editor instead of inventing content.
+Text-layer PDFs normally never start OCR. A scan that yields no characters opens
+an explicit manual-transcription editor and never invents content.
 
-PDF.js runs with `isEvalSupported:false`, `enableScripting:false`,
-`useSystemFonts:false`, `stopAtErrors:true`.
+## 3. Reading order, text-layer assessment and OCR retries
 
-## 3. Content Security Policy
+- **Text layer reconstruction**: PDF.js items are grouped into rows by transform
+  geometry, ordered left-to-right for Latin rows or right-to-left for
+  Arabic-script rows, and large horizontal gaps become tabs to preserve table
+  columns. Items without transforms keep the historical stream-order fallback.
+- **Poor embedded text layers**: assessment flags garbled characters or an
+  incomplete text layer over an image-backed page. The page gets a local OCR
+  retry; OCR text replaces the embedded text only when it is clearly better,
+  otherwise the original is kept. Review warnings record
+  `poor_text_layer_ocr_retry` or `poor_text_layer_retained`.
+- **Conservative preprocessing** (`src/image-preprocess.js`): contrast stretch
+  only when dynamic range is narrow (0.5%/99.5% percentiles; clean documents stay
+  untouched), median denoise only above a noise threshold, small-angle deskew
+  that keeps original canvas dimensions to respect pixel caps, and bounded
+  rotation for orientation probes.
+- **Confidence-aware OCR**: full Tesseract word/line data drives page-type
+  classification (table, transcript, certificate, language test, paragraph),
+  PSM candidate ordering and ranking. Standard mode allows one confidence-aware
+  retry, plus extra bounded passes for empty/very weak results; high mode
+  compares additional layout passes. Orientation probes require meaningful text
+  before rotating. Weak short single-line crops receive a tight-crop PSM 13 raw
+  line retry; weak large certificate renders compare one bounded downscaled pass
+  (1200 px standard / 1400 px high).
+- **Review metadata**: OCR pages carry confidence, low-confidence lines, chosen
+  PSM, attempts, preprocessing hints, orientation, page type and a bounded
+  original-page preview captured from the rendered canvas before preprocessing.
+  Previews stay in memory and are never uploaded.
+- **No automatic verification**: OCR never proves issuer authenticity. Review
+  status is `review` when confidence is missing, below 80 or any low-confidence
+  line exists; every OCR-derived reader value remains `verificationStatus:
+  "not_verified"`.
 
-`vercel.json` now declares one global header set for `/(.*)`:
+## 4. Academic claim parsing
 
-```
+`engine/academic-parser.js` parses only explicit academic labels, line by line,
+with exact original excerpts and character offsets; `engine/documents.js` keeps
+the existing duplicate-field rule (`discrepancy_requires_review` with pending
+claims cleared) and never applies claims without student review.
+
+- Exact legacy English forms (`Degree: bachelor`, `GPA: 3.48/4.0`, exact IELTS
+  Academic and TOEFL iBT rows) keep their historical values and are not marked
+  uncertain.
+- Tolerant English degree names (`Bachelor of Science`, `Master of Arts`,
+  `Ph.D.`, etc.) and tolerant GPA forms (`Cumulative GPA: 3.48 / 4.00`, `CGPA`,
+  `Grade Point Average`, 4/5 scales) are mapped conservatively and marked
+  `uncertain: true`.
+- Localized Persian/Pashto degree and GPA lines accept Arabic/Persian yeh/kaf
+  variants, ZWNJ/diacritics, colon/semicolon OCR variants, Persian/Arabic digits
+  and Persian decimal separators.
+- Language-test rows accept reordered sections and OCR-replaced separators but
+  reject missing/duplicate keys, out-of-range scores or trailing text; non-exact
+  order/spacing is marked uncertain.
+- Dates, names, student IDs and other identifiers are **not** auto-extracted;
+  missing fields are never fabricated.
+
+## 5. Review UI and user controls
+
+- Extraction mode radios: standard (default, faster) and high accuracy (higher
+  density and extra OCR checks). The choice is sent to extraction; invalid modes
+  fail with `invalidExtractionMode`.
+- Side-by-side review: original page image (when available) beside the single
+  editable extracted-text textarea, with page/mode/confidence caption, page tabs,
+  low-confidence line list, uncertainty notes, preprocessing hints and warnings.
+  EN is LTR and FA/PS RTL; the grid flows in reading order per language.
+- Per-page reprocess: the selected page can be reprocessed in high accuracy;
+  only that page's text range is replaced. If the student already edited that
+  page, the replacement is refused with a clear warning so edits are kept.
+- Confirm/cancel remain the first two buttons in `.document-preview-actions`;
+  saving still requires consent and preserves existing validation.
+
+## 6. Content Security Policy
+
+`vercel.json` declares one global header set for `/(.*)`:
+
+```text
 default-src 'self';
 script-src 'self' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com;
 worker-src 'self' blob:; child-src 'self' blob:;
@@ -85,75 +153,59 @@ object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
 ```
 
 `'wasm-unsafe-eval'` is required for the Tesseract WebAssembly core. The Firebase
-Auth origins (`apis.google.com`, `www.gstatic.com`, `accounts.google.com`,
-`*.firebaseapp.com`, `identitytoolkit`/`securetoken`) keep Google popup sign-in
-working; no `unsafe-inline` script or `unsafe-eval` is allowed. `X-Content-Type-Options:
-nosniff` and `Referrer-Policy: strict-origin-when-cross-origin` ship with it.
+Auth origins keep Google popup sign-in working; no `unsafe-inline` script or
+`unsafe-eval` is allowed. `X-Content-Type-Options: nosniff`,
+`Referrer-Policy: strict-origin-when-cross-origin`, HSTS and a restrictive
+permissions policy ship with it. Mission 38 adds no origin and needs no policy
+change.
 
-The policy takes effect on the next authorized deployment. It was exercised
-locally by serving the production build with these exact headers (see below).
+## 7. Verified behaviour
 
-## 4. Verified behaviour
+See `docs/mission38/VERIFICATION-RESULTS.md` for the full Mission 38 evidence
+(unit, parser, benchmark, browser and asset results). Key historical checks:
 
-Browser: Chromium 141.0.7390.37 (Playwright 1.56). Synthetic fixtures only.
+- `verification/document-ocr-integration.mjs` — **OCR REAL-INTEGRATION PASSED**
+  (dev server, real assets, mocked identity): text/scanned PDF, PNG/JPEG OCR,
+  Dari and Pashto OCR (full `pus` model now reads the synthetic Pashto certificate
+  line via the tight-crop PSM 13 retry), corrupt/encrypted/oversize/page-limit
+  rejection, consent withdrawal, replacement, cancel, lost-response retry,
+  idempotent retry, 409 conflict, reload persistence, and offline OCR with a
+  second context blocking `cdn.jsdelivr.net`/`unpkg.com`.
+- `verification/mission25-pdf-regressions-browser.mjs` — **MISSION 25 PDF
+  REGRESSIONS PASSED**, including mixed scanned/selectable PDFs, page selection,
+  provenance, rotated pages, >48 KB rejection, 50-page cap/51-page rejection,
+  signature limits, low-quality readable scan, faint manual fallback, zero
+  off-origin requests and no console errors.
+- `verification/mission27-hosted-functional-browser.mjs` — **MISSION 27 HOSTED
+  FUNCTIONAL BROWSER PASSED (67 checks, 17 screenshots)**.
+- `verification/mission38-document-intelligence-browser.mjs` — **passed in
+  en/fa/ps**: high-accuracy radio, 24px target, original preview image,
+  confidence/uncertainty, page tabs, per-page reprocess, edit protection, RTL
+  grid order, pending uncertain claims and unverified record semantics.
+- `verification/document-preview-browser.mjs`, `verification/local-pdf-browser.mjs`
+  — passed. `verification/document-production-gate-browser.mjs` — run after
+  `npm run build`; results are recorded in the Mission 38 verification report.
+- Unit suite: `npm test` and the Mission 38 test file are recorded in
+  `docs/mission38/VERIFICATION-RESULTS.md`.
 
-`verification/document-production-gate-browser.mjs` — **21 PASS checks** plus
-`PRODUCTION GATE PASSED` against the built bundle (`dist/`, PROD=true) with the
-deployment's headers:
+## 8. Honest limitations
 
-- TXT saves directly; a text-layer PDF is parsed by the same-origin PDF.js worker
-  and saved; a scanned (image-only) PDF is OCRed; a PNG is OCRed.
-- 6 requests to `/ocr/` and the PDF worker, **zero off-origin requests**, zero
-  CSP violations.
-- Corrupt PDF, 51-page PDF (over the 50-page limit), >20 MiB PDF, fake PNG and
-  `.exe` all rejected with no write and no preview.
-
-`verification/document-ocr-integration.mjs` — **OCR REAL-INTEGRATION PASSED**
-(dev server, real assets, mocked identity):
-
-- English text PDF and scanned PDF, PNG and JPEG OCR, Dari OCR
-  (`مدرک تحصیلی: لیسانس` read correctly, RTL preserved in the editor).
-- Pashto: the shipped `best_int` model returned no characters for the synthetic
-  rendering, and the app offered manual transcription instead — recorded as a
-  limitation, not a pass for Pashto OCR.
-- Corrupt/encrypted PDF, oversize, 51 pages (over the 50-page limit), bad
-  signature, bad extension → rejected; consent withdrawal, replacement, cancel,
-  lost-response retry,
-  idempotent retry, 409 conflict, reload persistence, and a second context that
-  blocks `cdn.jsdelivr.net`/`unpkg.com` while OCR still works from `/ocr/`.
-
-`verification/document-library-browser.mjs` and
-`verification/document-preview-browser.mjs` pass as well, including per-owner
-isolation (a second identity sees an empty library and gets 404 on a direct
-fetch) and the PDF/image consent gate in en/fa/ps.
-
-`verification/browser.mjs` — **15/15 cases PASS**: English, Dari and Pashto at
-320, 390, 768, 1280 and 1440 px, RTL direction asserted per language, 200 % text
-zoom and halved-layout zoom without horizontal overflow, 0 axe
-`wcag2a/wcag2aa/wcag21aa` violations, 66 screenshots under
-`verification/artifacts/`. It exercises the real local document API with mocked
-identity and mocked Meta; live Google sign-in remains unverified there.
-
-Unit suite: `npm test` passes on the Mission 24 branch (**1216 pass / 0 fail /
-5 skipped**), including hash/asset-list/absolute-URL regression tests and the
-Mission 24 pipeline and storage tests. The generated OCR directory stays
-untracked.
-
-## 5. Honest limitations
-
-- Accuracy is **not** benchmarked against real certificates. The `best_int`
-  models trade accuracy for size; a trailing letter can be missed (observed:
-  "ONLY" → "ONLI" in a JPEG-in-PDF). Users must review extracted text before
-  saving; the UI says so.
-- **Pashto OCR is not established.** With the shipped model and synthetic input
-  it produced nothing, so the manual-transcription fallback is the supported
-  path. Do not claim Pashto OCR support beyond "attempted, may be empty".
-- Persian OCR worked on the synthetic fixture; no claim is made about
-  handwritten, stamped or low-resolution scans.
-- No OCR output is treated as issuer verification. See
+- Accuracy is benchmarked only on synthetic EN/FA/PS documents, not real
+  certificates. Users must review extracted text before saving; the UI says so,
+  shows the original page and flags uncertain pages/lines.
+- Full models improve accuracy substantially on blurry, low-resolution, rotated
+  and poor-text-layer fixtures, but OCR remains probabilistic. In particular,
+  some Pashto labels, handwritten or stamped documents, and badly degraded scans
+  may still be misread or empty and need high accuracy, per-page reprocess or
+  manual transcription.
+- High accuracy mode is opt-in and slower/heavier than standard; on a few clean
+  synthetic pages its ~358 DPI Letter render was slightly less accurate than
+  standard 300 DPI, though numeric-field counts were equal or better. Users can
+  choose standard or reprocess individual pages.
+- No OCR output or public-page reference is treated as issuer verification. See
   `docs/TRANSLATION-REVIEW-WORKSHEET.md` and the verification centre copy.
 
-## 6. Reproducing the browser checks
+## 9. Reproducing the browser checks
 
 The Cloud runner has no system fonts and no root, so Chromium needs a local font
 configuration and library prefix. Both helpers are sandbox-only and not part of
@@ -167,6 +219,9 @@ source /tmp/chrome-fonts.env
 npm run build
 node verification/document-production-gate-browser.mjs
 node verification/document-ocr-integration.mjs
+node verification/mission25-pdf-regressions-browser.mjs
+node verification/mission27-hosted-functional-browser.mjs
+node verification/mission38-document-intelligence-browser.mjs
 ```
 
 Without a font configuration, headless Chromium aborts with
