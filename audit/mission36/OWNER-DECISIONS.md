@@ -7,9 +7,9 @@ Each line needs the owner. A recommendation is not an approval, and silence is n
 | # | Decision | Recommendation | Why |
 | ---: | --- | --- | --- |
 | 1 | First public address | `borsiyeh.com`, everything else redirects | The server accepts one exact address; changing it after launch disrupts students |
-| 2 | Infrastructure option | B, about $40.12 USD (57.56 CAD) a month before tax | Two needed upgrades plus an independent backup and alerts |
+| 2 | Infrastructure option | B on Cloudflare, about $33.00 USD (47.35 CAD) a month before tax | Two needed upgrades plus an independent backup and alerts. The owner chose Cloudflare over AWS on 2026-12-24; the spending itself is not yet approved |
 | 3 | Separate database for BursYar production | Yes, in its own Supabase Pro organization | One record owner today; harder and riskier with many students |
-| 4 | Copy encrypted student backups to AWS in Canada | Yes, after a test with synthetic data | Protects against losing the Supabase account. **Requires explicit approval** |
+| 4 | Copy encrypted student backups to Cloudflare R2, stored in the EU | Yes, after a test with synthetic data | Protects against losing the Supabase account. Cloudflare cannot guarantee Canada; if that matters, choose AWS in Canada for about $1.40 more. **Requires explicit approval** |
 
 ## Privacy and Terms
 
@@ -43,8 +43,7 @@ Each line needs the owner. A recommendation is not an approval, and silence is n
 
 ## Access that would complete the audit
 
-- Sign in to the AWS connector again, and confirm in Billing whether the account is on the paid plan and has credits.
-- Connect Cloudflare, or send screenshots of registrar, renewal dates and DNS records.
+- Only if AWS will be used: sign in to its connector again, and confirm in Billing whether the account is on the paid plan and has credits.
 - Send screenshots from Firebase: authorized domains, sign-in providers, plan.
 
 ## Approval record

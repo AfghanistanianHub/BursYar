@@ -33,7 +33,7 @@ Full list and classification: [REMAINING-BLOCKERS.md](REMAINING-BLOCKERS.md).
 | Supabase | Read | Plan, projects, schema, aggregate counts, advisor. No student record was opened |
 | Vercel | Read | Project, protection, domains, setting names, deployments, billing |
 | AWS | **Not available** | The connector's sign-in has expired; retried 2026-12-24 about 11:00 UTC. Account, plan, credits and resources are **unverified** |
-| Cloudflare | **Not available** | Not connected. Registrar, DNS records, renewal dates **unverified** (DNS state below was read through Vercel) |
+| Cloudflare | Read | Connected and read 2026-12-24 about 19:30 UTC. Both domains are registered there until 2027-12-24. One DNS record exists, for `staging`. R2 is off, no Workers. The price paid is **unverified** |
 | Firebase | **Not available** | No connector. Authorized domains, plan, providers and email templates **unverified** |
 | Live web pages | **Not reachable** | The audit environment blocks these hosts, and a second fetch route also failed. Live behaviour below is inferred from settings and server logs |
 

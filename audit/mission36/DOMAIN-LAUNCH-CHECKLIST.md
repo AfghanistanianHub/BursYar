@@ -11,7 +11,18 @@ Nothing here has been carried out. Every hosted step needs the owner's approval.
 | `borsiyeh.org` | Cloudflare name servers, **no web record** | Not in the team | No |
 | `bursyar.vercel.app` | Vercel | Production, behind the Vercel login by setting | Only for the team |
 
-DNS was read through Vercel. Cloudflare itself, and the pages themselves, could not be opened from the audit.
+Read directly in Cloudflare on 2026-12-24:
+
+| | `borsiyeh.com` | `borsiyeh.org` |
+| --- | --- | --- |
+| Registrar | Cloudflare | Cloudflare |
+| Registered / expires | 2026-12-24 / 2027-12-24 | 2026-12-24 / 2027-12-24 |
+| Automatic renewal, transfer lock, hidden owner details | On, on, on | On, on, on |
+| DNS records | One: `staging`, CNAME to Vercel, "DNS only" | None |
+| DNSSEC | Off | Off |
+| CAA and mail records (MX, SPF, DMARC) | None | None |
+
+The pages themselves could not be opened from the audit.
 
 ## Recommended design
 
@@ -32,10 +43,13 @@ One address is required, not just tidy: the server accepts exactly one `BURSYAR_
 
 ## 2. DNS and TLS
 
-- [ ] Confirm registrar, renewal dates, auto-renewal and two-step sign-in for both domains.
+- [x] Registrar, renewal dates and automatic renewal: confirmed, see above.
+- [ ] Turn on two-step sign-in for the Cloudflare account and store the recovery codes offline. Check that the payment card will still be valid in December 2027.
+- [ ] Turn on DNSSEC for both. Free, and Cloudflare is also the registrar.
+- [ ] Neither domain sends mail, and nothing says so, so a stranger could send mail in BursYar's name. Add SPF `v=spf1 -all` and DMARC `p=reject` on both. If alert or sign-in email will later use `borsiyeh.com`, set that sender up first and adjust SPF.
 - [ ] Attach the domains to the Vercel project and copy the exact records Vercel shows. Vercel's general values today: apex A `76.76.21.21`, or CNAME `cname.vercel-dns.com`.
 - [ ] In Cloudflare, use "DNS only" for these records, so that Vercel can issue certificates and see the real visitor address.
-- [ ] If CAA records exist, allow the certificate authority Vercel uses.
+- [ ] No CAA records exist, so nothing blocks Vercel certificates. If you add CAA later, allow the authority Vercel uses.
 - [ ] Do not change the existing `staging` record.
 - [ ] Wait for valid certificates on all addresses before announcing.
 
