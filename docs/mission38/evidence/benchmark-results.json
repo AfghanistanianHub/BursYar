@@ -2,7 +2,7 @@
   "meta": {
     "mission": "Mission 38",
     "baselineCommit": "4bfdd761c0202d7e303b0feface4032357cce73b",
-    "generatedAt": "2026-12-24T21:36:36.255Z",
+    "generatedAt": "2026-12-24T22:05:41.083Z",
     "environment": {
       "node": "v24.22.1",
       "platform": "linux x64",
@@ -11,9 +11,10 @@
     "labels": {
       "baseline": "Baseline (4bfdd76, best_int, fixed 1.3 scale)",
       "standard": "Mission 38 standard (300 DPI, full models, conservative preprocessing)",
-      "high": "Mission 38 high accuracy (400 DPI target, extra PSM/orientation checks)"
+      "high": "Mission 38 high accuracy (400 DPI target, extra PSM/orientation checks)",
+      "standard_best": "Ablation: Mission 38 standard pipeline with compressed best_int models"
     },
-    "method": "Synthetic browser-rendered academic documents; local Tesseract.js OCR in Chromium; CER/WER use Levenshtein after light Unicode/digit normalization; peak JS heap from performance.memory (--enable-precise-memory-info); peak renderer RSS sampled from /proc/<renderer-pid>/status during extraction.",
+    "method": "Synthetic browser-rendered academic documents; local Tesseract.js OCR in Chromium; CER/WER use Levenshtein after light Unicode/digit normalization; peak JS heap from performance.memory (--enable-precise-memory-info); peak renderer RSS sampled from /proc/<renderer-pid>/status during extraction. standard_best is a controlled model ablation on identical current source/pipeline/rasterization/retries, differing only by serving compressed best_int traineddata assets.",
     "phases": [
       "accuracy",
       "pages"
@@ -30,14 +31,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2154,
-      "wallMs": 2260,
-      "peakJsHeapMiB": 4.47,
-      "peakRssMiB": 287.24,
-      "rssStartMiB": 89.23,
+      "durationMs": 2244,
+      "wallMs": 2335,
+      "peakJsHeapMiB": 6.19,
+      "peakRssMiB": 286.55,
+      "rssStartMiB": 90.12,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 22856 VmRSS sampled"
+        "rss": "renderer pid 31727 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -118,14 +119,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 1172,
-      "wallMs": 1196,
-      "peakJsHeapMiB": 9.47,
-      "peakRssMiB": 252.05,
-      "rssStartMiB": 139.91,
+      "durationMs": 1264,
+      "wallMs": 1282,
+      "peakJsHeapMiB": 9.3,
+      "peakRssMiB": 251.95,
+      "rssStartMiB": 142.32,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 22856 VmRSS sampled"
+        "rss": "renderer pid 31727 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -184,14 +185,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 1372,
-      "wallMs": 1416,
-      "peakJsHeapMiB": 13.38,
-      "peakRssMiB": 306.05,
-      "rssStartMiB": 157.94,
+      "durationMs": 2135,
+      "wallMs": 2172,
+      "peakJsHeapMiB": 15.1,
+      "peakRssMiB": 306.44,
+      "rssStartMiB": 159.59,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 22856 VmRSS sampled"
+        "rss": "renderer pid 31727 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -268,14 +269,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 1188,
-      "wallMs": 1209,
-      "peakJsHeapMiB": 14.63,
-      "peakRssMiB": 310.25,
-      "rssStartMiB": 172.64,
+      "durationMs": 1442,
+      "wallMs": 1461,
+      "peakJsHeapMiB": 16.23,
+      "peakRssMiB": 310.28,
+      "rssStartMiB": 171.98,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 22856 VmRSS sampled"
+        "rss": "renderer pid 31727 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -336,14 +337,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 1437,
-      "wallMs": 1457,
-      "peakJsHeapMiB": 14.04,
-      "peakRssMiB": 326.93,
-      "rssStartMiB": 185.61,
+      "durationMs": 1801,
+      "wallMs": 1897,
+      "peakJsHeapMiB": 15.65,
+      "peakRssMiB": 320.06,
+      "rssStartMiB": 184.22,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 22856 VmRSS sampled"
+        "rss": "renderer pid 31727 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -408,14 +409,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 1324,
-      "wallMs": 1354,
-      "peakJsHeapMiB": 20.83,
-      "peakRssMiB": 340.48,
-      "rssStartMiB": 193.91,
+      "durationMs": 1562,
+      "wallMs": 1602,
+      "peakJsHeapMiB": 17.9,
+      "peakRssMiB": 336.63,
+      "rssStartMiB": 191.21,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 22856 VmRSS sampled"
+        "rss": "renderer pid 31727 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -483,14 +484,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 1006,
-      "wallMs": 1015,
-      "peakJsHeapMiB": 18.09,
-      "peakRssMiB": 303.43,
-      "rssStartMiB": 204.48,
+      "durationMs": 1183,
+      "wallMs": 1191,
+      "peakJsHeapMiB": 21.12,
+      "peakRssMiB": 298.02,
+      "rssStartMiB": 207.52,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 22856 VmRSS sampled"
+        "rss": "renderer pid 31727 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -561,14 +562,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 1184,
-      "wallMs": 1194,
-      "peakJsHeapMiB": 20.84,
-      "peakRssMiB": 311.8,
-      "rssStartMiB": 212.64,
+      "durationMs": 1383,
+      "wallMs": 1396,
+      "peakJsHeapMiB": 19.56,
+      "peakRssMiB": 311.83,
+      "rssStartMiB": 212.44,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 22856 VmRSS sampled"
+        "rss": "renderer pid 31727 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -639,14 +640,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 432,
-      "wallMs": 443,
-      "peakJsHeapMiB": 21.64,
-      "peakRssMiB": 274.07,
-      "rssStartMiB": 221.25,
+      "durationMs": 343,
+      "wallMs": 355,
+      "peakJsHeapMiB": 19.68,
+      "peakRssMiB": 251.11,
+      "rssStartMiB": 221.59,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 22856 VmRSS sampled"
+        "rss": "renderer pid 31727 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -701,14 +702,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 1445,
-      "wallMs": 1498,
-      "peakJsHeapMiB": 34.18,
-      "peakRssMiB": 390.32,
-      "rssStartMiB": 226.01,
+      "durationMs": 1466,
+      "wallMs": 1522,
+      "peakJsHeapMiB": 35.92,
+      "peakRssMiB": 390.89,
+      "rssStartMiB": 224.27,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 22856 VmRSS sampled"
+        "rss": "renderer pid 31727 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -789,14 +790,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 982,
-      "wallMs": 1007,
-      "peakJsHeapMiB": 31.66,
-      "peakRssMiB": 362.32,
-      "rssStartMiB": 302.01,
+      "durationMs": 1116,
+      "wallMs": 1155,
+      "peakJsHeapMiB": 34.05,
+      "peakRssMiB": 358.86,
+      "rssStartMiB": 297.33,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 22856 VmRSS sampled"
+        "rss": "renderer pid 31727 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -881,14 +882,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2992,
-      "wallMs": 3043,
-      "peakJsHeapMiB": 78.94,
-      "peakRssMiB": 472.02,
-      "rssStartMiB": 90.66,
+      "durationMs": 3364,
+      "wallMs": 3418,
+      "peakJsHeapMiB": 77.78,
+      "peakRssMiB": 472.93,
+      "rssStartMiB": 90.63,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23017 VmRSS sampled"
+        "rss": "renderer pid 31833 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -1001,14 +1002,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2274,
-      "wallMs": 2289,
-      "peakJsHeapMiB": 120.72,
-      "peakRssMiB": 497.69,
-      "rssStartMiB": 183.77,
+      "durationMs": 2552,
+      "wallMs": 2575,
+      "peakJsHeapMiB": 121.38,
+      "peakRssMiB": 499.45,
+      "rssStartMiB": 186.01,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23017 VmRSS sampled"
+        "rss": "renderer pid 31833 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -1109,14 +1110,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2967,
-      "wallMs": 2996,
-      "peakJsHeapMiB": 114.69,
-      "peakRssMiB": 524.09,
-      "rssStartMiB": 250.52,
+      "durationMs": 3281,
+      "wallMs": 3308,
+      "peakJsHeapMiB": 78.26,
+      "peakRssMiB": 529.02,
+      "rssStartMiB": 200.7,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23017 VmRSS sampled"
+        "rss": "renderer pid 31833 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -1231,14 +1232,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2439,
-      "wallMs": 2457,
-      "peakJsHeapMiB": 89.06,
-      "peakRssMiB": 563.67,
-      "rssStartMiB": 181.81,
+      "durationMs": 2750,
+      "wallMs": 2771,
+      "peakJsHeapMiB": 88.04,
+      "peakRssMiB": 569.06,
+      "rssStartMiB": 234.34,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23017 VmRSS sampled"
+        "rss": "renderer pid 31833 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -1353,14 +1354,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2719,
-      "wallMs": 2735,
-      "peakJsHeapMiB": 92.44,
-      "peakRssMiB": 557.43,
-      "rssStartMiB": 313.61,
+      "durationMs": 3019,
+      "wallMs": 3037,
+      "peakJsHeapMiB": 92.54,
+      "peakRssMiB": 556.64,
+      "rssStartMiB": 267.95,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23017 VmRSS sampled"
+        "rss": "renderer pid 31833 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -1447,14 +1448,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2994,
-      "wallMs": 3023,
-      "peakJsHeapMiB": 89.33,
-      "peakRssMiB": 512.26,
-      "rssStartMiB": 265.39,
+      "durationMs": 2768,
+      "wallMs": 2831,
+      "peakJsHeapMiB": 89.32,
+      "peakRssMiB": 510.74,
+      "rssStartMiB": 265.61,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23017 VmRSS sampled"
+        "rss": "renderer pid 31833 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -1547,14 +1548,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 3183,
-      "wallMs": 3194,
-      "peakJsHeapMiB": 89.47,
-      "peakRssMiB": 554.38,
-      "rssStartMiB": 209.97,
+      "durationMs": 3317,
+      "wallMs": 3335,
+      "peakJsHeapMiB": 86.03,
+      "peakRssMiB": 516.13,
+      "rssStartMiB": 210.26,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23017 VmRSS sampled"
+        "rss": "renderer pid 31833 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -1655,14 +1656,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 4358,
-      "wallMs": 4380,
-      "peakJsHeapMiB": 80.5,
-      "peakRssMiB": 570.57,
-      "rssStartMiB": 335.52,
+      "durationMs": 3994,
+      "wallMs": 4008,
+      "peakJsHeapMiB": 115.39,
+      "peakRssMiB": 494.75,
+      "rssStartMiB": 254.31,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23017 VmRSS sampled"
+        "rss": "renderer pid 31833 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -1768,14 +1769,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2800,
-      "wallMs": 2828,
-      "peakJsHeapMiB": 85.69,
-      "peakRssMiB": 528.8,
-      "rssStartMiB": 297.7,
+      "durationMs": 3035,
+      "wallMs": 3051,
+      "peakJsHeapMiB": 85.81,
+      "peakRssMiB": 559.02,
+      "rssStartMiB": 227.42,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23017 VmRSS sampled"
+        "rss": "renderer pid 31833 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -1890,14 +1891,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 3728,
-      "wallMs": 3791,
-      "peakJsHeapMiB": 116.5,
-      "peakRssMiB": 655.67,
-      "rssStartMiB": 236.64,
+      "durationMs": 3916,
+      "wallMs": 3993,
+      "peakJsHeapMiB": 120.71,
+      "peakRssMiB": 655.71,
+      "rssStartMiB": 269.24,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23017 VmRSS sampled"
+        "rss": "renderer pid 31833 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -2022,14 +2023,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2508,
-      "wallMs": 2534,
-      "peakJsHeapMiB": 92.06,
-      "peakRssMiB": 605.72,
-      "rssStartMiB": 261.14,
+      "durationMs": 3511,
+      "wallMs": 3554,
+      "peakJsHeapMiB": 86.71,
+      "peakRssMiB": 577.32,
+      "rssStartMiB": 260.59,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23017 VmRSS sampled"
+        "rss": "renderer pid 31833 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -2171,14 +2172,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 7076,
-      "wallMs": 7114,
-      "peakJsHeapMiB": 109.33,
-      "peakRssMiB": 627.48,
-      "rssStartMiB": 90.22,
+      "durationMs": 8010,
+      "wallMs": 8058,
+      "peakJsHeapMiB": 110.15,
+      "peakRssMiB": 628.25,
+      "rssStartMiB": 90.27,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23183 VmRSS sampled"
+        "rss": "renderer pid 31962 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -2301,14 +2302,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 6258,
-      "wallMs": 6279,
-      "peakJsHeapMiB": 120.86,
-      "peakRssMiB": 617.32,
-      "rssStartMiB": 152.85,
+      "durationMs": 7035,
+      "wallMs": 7064,
+      "peakJsHeapMiB": 61.78,
+      "peakRssMiB": 616.49,
+      "rssStartMiB": 153,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23183 VmRSS sampled"
+        "rss": "renderer pid 31962 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -2419,14 +2420,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 9269,
-      "wallMs": 9316,
-      "peakJsHeapMiB": 75.58,
-      "peakRssMiB": 723.84,
-      "rssStartMiB": 371.05,
+      "durationMs": 9003,
+      "wallMs": 9045,
+      "peakJsHeapMiB": 110.41,
+      "peakRssMiB": 677.38,
+      "rssStartMiB": 336.04,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23183 VmRSS sampled"
+        "rss": "renderer pid 31962 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -2551,14 +2552,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 7090,
-      "wallMs": 7112,
-      "peakJsHeapMiB": 127.75,
-      "peakRssMiB": 585.45,
-      "rssStartMiB": 247.03,
+      "durationMs": 7430,
+      "wallMs": 7489,
+      "peakJsHeapMiB": 122.67,
+      "peakRssMiB": 629.41,
+      "rssStartMiB": 428.23,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23183 VmRSS sampled"
+        "rss": "renderer pid 31962 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -2683,14 +2684,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 7565,
-      "wallMs": 7576,
-      "peakJsHeapMiB": 67.32,
-      "peakRssMiB": 637.51,
-      "rssStartMiB": 195.52,
+      "durationMs": 6577,
+      "wallMs": 6604,
+      "peakJsHeapMiB": 111.43,
+      "peakRssMiB": 668.3,
+      "rssStartMiB": 291.6,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23183 VmRSS sampled"
+        "rss": "renderer pid 31962 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -2787,14 +2788,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 6362,
-      "wallMs": 6393,
-      "peakJsHeapMiB": 110.86,
-      "peakRssMiB": 670.83,
-      "rssStartMiB": 309.24,
+      "durationMs": 7258,
+      "wallMs": 7288,
+      "peakJsHeapMiB": 113.42,
+      "peakRssMiB": 609.11,
+      "rssStartMiB": 216.02,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23183 VmRSS sampled"
+        "rss": "renderer pid 31962 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -2897,14 +2898,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 5066,
-      "wallMs": 5088,
-      "peakJsHeapMiB": 166.28,
-      "peakRssMiB": 615.31,
-      "rssStartMiB": 471.58,
+      "durationMs": 6258,
+      "wallMs": 6271,
+      "peakJsHeapMiB": 116.46,
+      "peakRssMiB": 668.2,
+      "rssStartMiB": 210.9,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23183 VmRSS sampled"
+        "rss": "renderer pid 31962 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -3015,14 +3016,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 5427,
-      "wallMs": 5445,
-      "peakJsHeapMiB": 161.34,
-      "peakRssMiB": 627.23,
-      "rssStartMiB": 351.2,
+      "durationMs": 6403,
+      "wallMs": 6420,
+      "peakJsHeapMiB": 218.05,
+      "peakRssMiB": 679.05,
+      "rssStartMiB": 406.7,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23183 VmRSS sampled"
+        "rss": "renderer pid 31962 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -3133,14 +3134,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 6000,
-      "wallMs": 6017,
-      "peakJsHeapMiB": 112.4,
-      "peakRssMiB": 657.12,
-      "rssStartMiB": 315.59,
+      "durationMs": 6792,
+      "wallMs": 6817,
+      "peakJsHeapMiB": 117.44,
+      "peakRssMiB": 640.55,
+      "rssStartMiB": 485.3,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23183 VmRSS sampled"
+        "rss": "renderer pid 31962 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -3265,14 +3266,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 10283,
-      "wallMs": 10340,
-      "peakJsHeapMiB": 119.34,
-      "peakRssMiB": 777.45,
-      "rssStartMiB": 515.23,
+      "durationMs": 10304,
+      "wallMs": 10383,
+      "peakJsHeapMiB": 114.19,
+      "peakRssMiB": 800.19,
+      "rssStartMiB": 324.32,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23183 VmRSS sampled"
+        "rss": "renderer pid 31962 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -3417,14 +3418,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 5663,
-      "wallMs": 5690,
-      "peakJsHeapMiB": 40.95,
-      "peakRssMiB": 777.93,
-      "rssStartMiB": 276.09,
+      "durationMs": 6061,
+      "wallMs": 6102,
+      "peakJsHeapMiB": 81.97,
+      "peakRssMiB": 806.11,
+      "rssStartMiB": 474.04,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23183 VmRSS sampled"
+        "rss": "renderer pid 31962 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -3576,14 +3577,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2621,
-      "wallMs": 2734,
+      "durationMs": 2699,
+      "wallMs": 2832,
       "peakJsHeapMiB": 24.1,
-      "peakRssMiB": 316.36,
-      "rssStartMiB": 90.14,
+      "peakRssMiB": 309.58,
+      "rssStartMiB": 90.49,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23513 VmRSS sampled"
+        "rss": "renderer pid 32277 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -3649,14 +3650,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 5839,
-      "wallMs": 6136,
-      "peakJsHeapMiB": 84.47,
-      "peakRssMiB": 445.32,
-      "rssStartMiB": 186.3,
+      "durationMs": 5988,
+      "wallMs": 6244,
+      "peakJsHeapMiB": 83.28,
+      "peakRssMiB": 438.02,
+      "rssStartMiB": 188.57,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23513 VmRSS sampled"
+        "rss": "renderer pid 32277 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -3718,14 +3719,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 13813,
-      "wallMs": 14559,
-      "peakJsHeapMiB": 155.61,
-      "peakRssMiB": 761.53,
-      "rssStartMiB": 299.21,
+      "durationMs": 14121,
+      "wallMs": 14843,
+      "peakJsHeapMiB": 156.35,
+      "peakRssMiB": 771,
+      "rssStartMiB": 300.7,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23513 VmRSS sampled"
+        "rss": "renderer pid 32277 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -3793,14 +3794,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 7333,
-      "wallMs": 7444,
-      "peakJsHeapMiB": 228.79,
-      "peakRssMiB": 739.42,
-      "rssStartMiB": 89.8,
+      "durationMs": 7800,
+      "wallMs": 7908,
+      "peakJsHeapMiB": 156.01,
+      "peakRssMiB": 675.11,
+      "rssStartMiB": 90.32,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23717 VmRSS sampled"
+        "rss": "renderer pid 32365 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -3984,14 +3985,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 18292,
-      "wallMs": 18576,
-      "peakJsHeapMiB": 189.43,
-      "peakRssMiB": 811.3,
-      "rssStartMiB": 254.65,
+      "durationMs": 20433,
+      "wallMs": 20682,
+      "peakJsHeapMiB": 193.88,
+      "peakRssMiB": 820.53,
+      "rssStartMiB": 182.92,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23717 VmRSS sampled"
+        "rss": "renderer pid 32365 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -4465,14 +4466,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 47997,
-      "wallMs": 48743,
-      "peakJsHeapMiB": 212.83,
-      "peakRssMiB": 1122.31,
-      "rssStartMiB": 415.81,
+      "durationMs": 52877,
+      "wallMs": 53745,
+      "peakJsHeapMiB": 212.81,
+      "peakRssMiB": 1108.91,
+      "rssStartMiB": 336.47,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 23717 VmRSS sampled"
+        "rss": "renderer pid 32365 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -5588,6 +5589,1296 @@
           ]
         }
       }
+    },
+    "standard_best::en_transcript_clear": {
+      "variant": "standard_best",
+      "fixture": "en_transcript_clear",
+      "phase": "accuracy",
+      "category": "transcript",
+      "language": "eng",
+      "pages": 1,
+      "ok": true,
+      "errorCode": null,
+      "method": "local_pdf_text_or_ocr",
+      "durationMs": 4125,
+      "wallMs": 4220,
+      "peakJsHeapMiB": 78.7,
+      "peakRssMiB": 461.74,
+      "rssStartMiB": 90.09,
+      "memorySource": {
+        "jsHeap": "performance.memory (precise)",
+        "rss": "renderer pid 32654 VmRSS sampled"
+      },
+      "metrics": {
+        "cer": {
+          "value": 0,
+          "refChars": 393,
+          "edits": 0
+        },
+        "wer": {
+          "value": 0,
+          "refWords": 53,
+          "edits": 0
+        },
+        "numericFields": {
+          "matched": 10,
+          "total": 10,
+          "accuracy": 1,
+          "missing": []
+        },
+        "orderPreserved": null,
+        "claims": {
+          "found": [
+            {
+              "field": "degree",
+              "value": "bachelor",
+              "uncertain": true
+            },
+            {
+              "field": "gpa",
+              "value": {
+                "gpa": 3.48,
+                "scale": 4
+              },
+              "uncertain": true
+            },
+            {
+              "field": "languageTest",
+              "value": {
+                "test": "TOEFL iBT",
+                "overall": 90,
+                "sections": {
+                  "listening": 21,
+                  "reading": 24,
+                  "writing": 23,
+                  "speaking": 22
+                }
+              },
+              "uncertain": false
+            }
+          ],
+          "expected": 3,
+          "matched": 3,
+          "accuracy": 1
+        },
+        "server": {
+          "ok": true,
+          "consistency": "not_assessed",
+          "pendingCount": 3,
+          "pendingFields": [
+            "degree",
+            "gpa",
+            "languageTest"
+          ],
+          "pendingUncertain": [
+            "degree",
+            "gpa"
+          ],
+          "pageMapped": true,
+          "sourcePages": [
+            1,
+            1,
+            1
+          ]
+        },
+        "review": {
+          "pagesWithPreview": 1,
+          "pages": [
+            {
+              "page": 1,
+              "method": "ocr",
+              "confidence": 93,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 93,
+                  "chars": 393
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 53543
+            }
+          ]
+        }
+      },
+      "outputText": "SYNTHETIC TRANSCRIPT ONLY - NOT A CERTIFICATE\nKabul Synthetic University\nOffice of the Registrar\nStudent ID: STU-2026-00184\nProgram: Computer Science\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nTOEFL iBT: overall=90; listening=21; reading=24; writing=23; speaking=22\nAward Date: 2026-07-15\nCredits Earned: 132; Credits Required: 132\nThis synthetic document is for OCR testing only."
+    },
+    "standard_best::en_transcript_blurry": {
+      "variant": "standard_best",
+      "fixture": "en_transcript_blurry",
+      "phase": "accuracy",
+      "category": "transcript",
+      "language": "eng",
+      "pages": 1,
+      "ok": true,
+      "errorCode": null,
+      "method": "local_pdf_text_or_ocr",
+      "durationMs": 2785,
+      "wallMs": 2822,
+      "peakJsHeapMiB": 121.52,
+      "peakRssMiB": 482.39,
+      "rssStartMiB": 184.17,
+      "memorySource": {
+        "jsHeap": "performance.memory (precise)",
+        "rss": "renderer pid 32654 VmRSS sampled"
+      },
+      "metrics": {
+        "cer": {
+          "value": 0.03816793893129771,
+          "refChars": 393,
+          "edits": 15
+        },
+        "wer": {
+          "value": 0.22641509433962265,
+          "refWords": 53,
+          "edits": 12
+        },
+        "numericFields": {
+          "matched": 9,
+          "total": 10,
+          "accuracy": 0.9,
+          "missing": [
+            "22"
+          ]
+        },
+        "orderPreserved": null,
+        "claims": {
+          "found": [
+            {
+              "field": "degree",
+              "value": "bachelor",
+              "uncertain": true
+            },
+            {
+              "field": "gpa",
+              "value": {
+                "gpa": 3.48,
+                "scale": 4
+              },
+              "uncertain": true
+            }
+          ],
+          "expected": 3,
+          "matched": 2,
+          "accuracy": 0.6666666666666666
+        },
+        "server": {
+          "ok": true,
+          "consistency": "not_assessed",
+          "pendingCount": 2,
+          "pendingFields": [
+            "degree",
+            "gpa"
+          ],
+          "pendingUncertain": [
+            "degree",
+            "gpa"
+          ],
+          "pageMapped": true,
+          "sourcePages": [
+            1,
+            1
+          ]
+        },
+        "review": {
+          "pagesWithPreview": 1,
+          "pages": [
+            {
+              "page": 1,
+              "method": "ocr",
+              "confidence": 74,
+              "status": "review",
+              "warnings": [],
+              "preprocessing": [
+                "contrast"
+              ],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 74,
+                  "chars": 393
+                }
+              ],
+              "lowConfidenceLines": 3,
+              "hasPreview": true,
+              "previewBytes": 50467
+            }
+          ]
+        }
+      },
+      "outputText": "SYNTHETIC TRANSCRIPT ONLY - NOT A CERTIFICATE\nKabul Synthetic University\nOffice of the Regrstrar\nStudent ID: STU-2026-00184\nProgram: Computer Science\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nTOEFL iBT: overalis 90; istening=21; readings 24; writings 23; speakings22\nAward Date: 2026-07-15\nCredits Eamed: 132; Credits Required: 132\nThis synthetic document i3 for OCR testing onty"
+    },
+    "standard_best::en_transcript_rotated": {
+      "variant": "standard_best",
+      "fixture": "en_transcript_rotated",
+      "phase": "accuracy",
+      "category": "transcript",
+      "language": "eng",
+      "pages": 1,
+      "ok": true,
+      "errorCode": null,
+      "method": "local_pdf_text_or_ocr",
+      "durationMs": 3028,
+      "wallMs": 3054,
+      "peakJsHeapMiB": 78.48,
+      "peakRssMiB": 505.88,
+      "rssStartMiB": 198.23,
+      "memorySource": {
+        "jsHeap": "performance.memory (precise)",
+        "rss": "renderer pid 32654 VmRSS sampled"
+      },
+      "metrics": {
+        "cer": {
+          "value": 0,
+          "refChars": 393,
+          "edits": 0
+        },
+        "wer": {
+          "value": 0,
+          "refWords": 53,
+          "edits": 0
+        },
+        "numericFields": {
+          "matched": 10,
+          "total": 10,
+          "accuracy": 1,
+          "missing": []
+        },
+        "orderPreserved": null,
+        "claims": {
+          "found": [
+            {
+              "field": "degree",
+              "value": "bachelor",
+              "uncertain": true
+            },
+            {
+              "field": "gpa",
+              "value": {
+                "gpa": 3.48,
+                "scale": 4
+              },
+              "uncertain": true
+            },
+            {
+              "field": "languageTest",
+              "value": {
+                "test": "TOEFL iBT",
+                "overall": 90,
+                "sections": {
+                  "listening": 21,
+                  "reading": 24,
+                  "writing": 23,
+                  "speaking": 22
+                }
+              },
+              "uncertain": false
+            }
+          ],
+          "expected": 3,
+          "matched": 3,
+          "accuracy": 1
+        },
+        "server": {
+          "ok": true,
+          "consistency": "not_assessed",
+          "pendingCount": 3,
+          "pendingFields": [
+            "degree",
+            "gpa",
+            "languageTest"
+          ],
+          "pendingUncertain": [
+            "degree",
+            "gpa"
+          ],
+          "pageMapped": true,
+          "sourcePages": [
+            1,
+            1,
+            1
+          ]
+        },
+        "review": {
+          "pagesWithPreview": 1,
+          "pages": [
+            {
+              "page": 1,
+              "method": "ocr",
+              "confidence": 94,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [
+                "deskew"
+              ],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 94,
+                  "chars": 393
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 78947
+            }
+          ]
+        }
+      },
+      "outputText": "SYNTHETIC TRANSCRIPT ONLY - NOT A CERTIFICATE\nKabul Synthetic University\nOffice of the Registrar\nStudent ID: STU-2026-00184\nProgram: Computer Science\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nTOEFL iBT: overall=90; listening=21; reading=24; writing=23; speaking=22\nAward Date: 2026-07-15\nCredits Earned: 132; Credits Required: 132\nThis synthetic document is for OCR testing only."
+    },
+    "standard_best::en_transcript_lowres": {
+      "variant": "standard_best",
+      "fixture": "en_transcript_lowres",
+      "phase": "accuracy",
+      "category": "transcript",
+      "language": "eng",
+      "pages": 1,
+      "ok": true,
+      "errorCode": null,
+      "method": "local_pdf_text_or_ocr",
+      "durationMs": 2712,
+      "wallMs": 2730,
+      "peakJsHeapMiB": 88.2,
+      "peakRssMiB": 462.74,
+      "rssStartMiB": 180.66,
+      "memorySource": {
+        "jsHeap": "performance.memory (precise)",
+        "rss": "renderer pid 32654 VmRSS sampled"
+      },
+      "metrics": {
+        "cer": {
+          "value": 0,
+          "refChars": 393,
+          "edits": 0
+        },
+        "wer": {
+          "value": 0,
+          "refWords": 53,
+          "edits": 0
+        },
+        "numericFields": {
+          "matched": 10,
+          "total": 10,
+          "accuracy": 1,
+          "missing": []
+        },
+        "orderPreserved": null,
+        "claims": {
+          "found": [
+            {
+              "field": "degree",
+              "value": "bachelor",
+              "uncertain": true
+            },
+            {
+              "field": "gpa",
+              "value": {
+                "gpa": 3.48,
+                "scale": 4
+              },
+              "uncertain": true
+            },
+            {
+              "field": "languageTest",
+              "value": {
+                "test": "TOEFL iBT",
+                "overall": 90,
+                "sections": {
+                  "listening": 21,
+                  "reading": 24,
+                  "writing": 23,
+                  "speaking": 22
+                }
+              },
+              "uncertain": false
+            }
+          ],
+          "expected": 3,
+          "matched": 3,
+          "accuracy": 1
+        },
+        "server": {
+          "ok": true,
+          "consistency": "not_assessed",
+          "pendingCount": 3,
+          "pendingFields": [
+            "degree",
+            "gpa",
+            "languageTest"
+          ],
+          "pendingUncertain": [
+            "degree",
+            "gpa"
+          ],
+          "pageMapped": true,
+          "sourcePages": [
+            1,
+            1,
+            1
+          ]
+        },
+        "review": {
+          "pagesWithPreview": 1,
+          "pages": [
+            {
+              "page": 1,
+              "method": "ocr",
+              "confidence": 93,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [
+                "contrast"
+              ],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 93,
+                  "chars": 393
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 36571
+            }
+          ]
+        }
+      },
+      "outputText": "SYNTHETIC TRANSCRIPT ONLY - NOT A CERTIFICATE\nKabul Synthetic University\nOffice of the Registrar\nStudent ID: STU-2026-00184\nProgram: Computer Science\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nTOEFL iBT: overall=90; listening=21; reading=24; writing=23; speaking=22\nAward Date: 2026-07-15\nCredits Earned: 132; Credits Required: 132\nThis synthetic document is for OCR testing only."
+    },
+    "standard_best::en_table_transcript": {
+      "variant": "standard_best",
+      "fixture": "en_table_transcript",
+      "phase": "accuracy",
+      "category": "transcript",
+      "language": "eng",
+      "pages": 1,
+      "ok": true,
+      "errorCode": null,
+      "method": "local_pdf_text_or_ocr",
+      "durationMs": 2358,
+      "wallMs": 2371,
+      "peakJsHeapMiB": 86.52,
+      "peakRssMiB": 505.96,
+      "rssStartMiB": 182.89,
+      "memorySource": {
+        "jsHeap": "performance.memory (precise)",
+        "rss": "renderer pid 32654 VmRSS sampled"
+      },
+      "metrics": {
+        "cer": {
+          "value": 0.002544529262086514,
+          "refChars": 393,
+          "edits": 1
+        },
+        "wer": {
+          "value": 0.016129032258064516,
+          "refWords": 62,
+          "edits": 1
+        },
+        "numericFields": {
+          "matched": 9,
+          "total": 9,
+          "accuracy": 1,
+          "missing": []
+        },
+        "orderPreserved": true,
+        "claims": {
+          "found": [
+            {
+              "field": "gpa",
+              "value": {
+                "gpa": 3.62,
+                "scale": 4
+              },
+              "uncertain": false
+            }
+          ],
+          "expected": 1,
+          "matched": 1,
+          "accuracy": 1
+        },
+        "server": {
+          "ok": true,
+          "consistency": "not_assessed",
+          "pendingCount": 1,
+          "pendingFields": [
+            "gpa"
+          ],
+          "pendingUncertain": [],
+          "pageMapped": true,
+          "sourcePages": [
+            1
+          ]
+        },
+        "review": {
+          "pagesWithPreview": 1,
+          "pages": [
+            {
+              "page": 1,
+              "method": "ocr",
+              "confidence": 93,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "table",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 93,
+                  "chars": 393
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 44687
+            }
+          ]
+        }
+      },
+      "outputText": "SYNTHETIC ACADEMIC RECORD - NOT A CERTIFICATE\nKabul Synthetic University - Course Grades\nStudent ID: STU-2026-00291\nCode\tCourse Title\tCredits\tGrade\nCS-101\tIntroduction to Programming\t4\tA\nMATH-201\tCalculus lI\t4\tB+\nCS-240\tData Structures\t3\tA-\nPHY-120\tGeneral Physics\t4\tB\nENG-110\tAcademic Writing\t3\tA\nSTAT-210\tApplied Statistics\t3\tA-\nGPA: 3.62/4.0\nThis synthetic document is for OCR testing only."
+    },
+    "standard_best::en_language_test": {
+      "variant": "standard_best",
+      "fixture": "en_language_test",
+      "phase": "accuracy",
+      "category": "language_test",
+      "language": "eng",
+      "pages": 1,
+      "ok": true,
+      "errorCode": null,
+      "method": "local_pdf_text_or_ocr",
+      "durationMs": 2310,
+      "wallMs": 2341,
+      "peakJsHeapMiB": 121.95,
+      "peakRssMiB": 593.23,
+      "rssStartMiB": 233.24,
+      "memorySource": {
+        "jsHeap": "performance.memory (precise)",
+        "rss": "renderer pid 32654 VmRSS sampled"
+      },
+      "metrics": {
+        "cer": {
+          "value": 0,
+          "refChars": 326,
+          "edits": 0
+        },
+        "wer": {
+          "value": 0,
+          "refWords": 41,
+          "edits": 0
+        },
+        "numericFields": {
+          "matched": 7,
+          "total": 7,
+          "accuracy": 1,
+          "missing": []
+        },
+        "orderPreserved": null,
+        "claims": {
+          "found": [
+            {
+              "field": "languageTest",
+              "value": {
+                "test": "IELTS Academic",
+                "overall": 7,
+                "bands": {
+                  "listening": 7.5,
+                  "reading": 6.5,
+                  "writing": 7,
+                  "speaking": 8
+                }
+              },
+              "uncertain": false
+            }
+          ],
+          "expected": 1,
+          "matched": 1,
+          "accuracy": 1
+        },
+        "server": {
+          "ok": true,
+          "consistency": "not_assessed",
+          "pendingCount": 1,
+          "pendingFields": [
+            "languageTest"
+          ],
+          "pendingUncertain": [],
+          "pageMapped": true,
+          "sourcePages": [
+            1
+          ]
+        },
+        "review": {
+          "pagesWithPreview": 1,
+          "pages": [
+            {
+              "page": 1,
+              "method": "ocr",
+              "confidence": 93,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "table",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 93,
+                  "chars": 326
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 56847
+            }
+          ]
+        }
+      },
+      "outputText": "SYNTHETIC LANGUAGE TEST REPORT - NOT AN OFFICIAL SCORE\nInternational Synthetic Testing Board\nTest Taker: Amina Synthetic\nCandidate ID: LTR-2026-0457\nIELTS Academic: overall=7.0; listening=7.5; reading=6.5; writing=7.0; speaking=8.0\nTest Date: 2026-03-21\nValid Until: 2028-03-20\nThis synthetic document is for OCR testing only."
+    },
+    "standard_best::fa_certificate_clear": {
+      "variant": "standard_best",
+      "fixture": "fa_certificate_clear",
+      "phase": "accuracy",
+      "category": "certificate",
+      "language": "fas",
+      "pages": 1,
+      "ok": true,
+      "errorCode": null,
+      "method": "local_pdf_text_or_ocr",
+      "durationMs": 2983,
+      "wallMs": 2994,
+      "peakJsHeapMiB": 107.5,
+      "peakRssMiB": 558.97,
+      "rssStartMiB": 310.31,
+      "memorySource": {
+        "jsHeap": "performance.memory (precise)",
+        "rss": "renderer pid 32654 VmRSS sampled"
+      },
+      "metrics": {
+        "cer": {
+          "value": 0.04,
+          "refChars": 200,
+          "edits": 8
+        },
+        "wer": {
+          "value": 0.029411764705882353,
+          "refWords": 34,
+          "edits": 1
+        },
+        "numericFields": {
+          "matched": 3,
+          "total": 4,
+          "accuracy": 0.75,
+          "missing": [
+            "1405-0042"
+          ]
+        },
+        "orderPreserved": null,
+        "claims": {
+          "found": [
+            {
+              "field": "degree",
+              "value": "bachelor",
+              "uncertain": false
+            },
+            {
+              "field": "gpa",
+              "value": {
+                "gpa": 3.6,
+                "scale": 4
+              },
+              "uncertain": false
+            }
+          ],
+          "expected": 2,
+          "matched": 2,
+          "accuracy": 1
+        },
+        "server": {
+          "ok": true,
+          "consistency": "not_assessed",
+          "pendingCount": 2,
+          "pendingFields": [
+            "degree",
+            "gpa"
+          ],
+          "pendingUncertain": [],
+          "pageMapped": true,
+          "sourcePages": [
+            1,
+            1
+          ]
+        },
+        "review": {
+          "pagesWithPreview": 1,
+          "pages": [
+            {
+              "page": 1,
+              "method": "ocr",
+              "confidence": 86,
+              "status": "review",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "certificate",
+              "chosenPsm": "11",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 85,
+                  "chars": 202
+                },
+                {
+                  "psm": "11",
+                  "confidence": 86,
+                  "chars": 201
+                }
+              ],
+              "lowConfidenceLines": 2,
+              "hasPreview": true,
+              "previewBytes": 24783
+            }
+          ]
+        }
+      },
+      "outputText": "سند موقت تحصیلی - نمونه آزمایشی\nدانشگاه نمونه کابل\nبه این سند می‌گوید که\nنام: مریم نمونه\nشماره دانشجویی: 0042-1405\nمدرک تحصیلی: لیسانس\nمعدل: 3.60/4.0\nتاریخ فراغت: 1405/04/12\nاین سند فقط برای آزمایش است"
+    },
+    "standard_best::ps_certificate_clear": {
+      "variant": "standard_best",
+      "fixture": "ps_certificate_clear",
+      "phase": "accuracy",
+      "category": "certificate",
+      "language": "pus",
+      "pages": 1,
+      "ok": true,
+      "errorCode": null,
+      "method": "local_pdf_text_or_ocr",
+      "durationMs": 3557,
+      "wallMs": 3569,
+      "peakJsHeapMiB": 82.57,
+      "peakRssMiB": 496.76,
+      "rssStartMiB": 295.34,
+      "memorySource": {
+        "jsHeap": "performance.memory (precise)",
+        "rss": "renderer pid 32654 VmRSS sampled"
+      },
+      "metrics": {
+        "cer": {
+          "value": 0.05150214592274678,
+          "refChars": 233,
+          "edits": 12
+        },
+        "wer": {
+          "value": 0.09090909090909091,
+          "refWords": 44,
+          "edits": 4
+        },
+        "numericFields": {
+          "matched": 3,
+          "total": 4,
+          "accuracy": 0.75,
+          "missing": [
+            "1405-0077"
+          ]
+        },
+        "orderPreserved": null,
+        "claims": {
+          "found": [
+            {
+              "field": "degree",
+              "value": "bachelor",
+              "uncertain": false
+            },
+            {
+              "field": "gpa",
+              "value": {
+                "gpa": 3.4,
+                "scale": 4
+              },
+              "uncertain": false
+            }
+          ],
+          "expected": 2,
+          "matched": 2,
+          "accuracy": 1
+        },
+        "server": {
+          "ok": true,
+          "consistency": "not_assessed",
+          "pendingCount": 2,
+          "pendingFields": [
+            "degree",
+            "gpa"
+          ],
+          "pendingUncertain": [],
+          "pageMapped": true,
+          "sourcePages": [
+            1,
+            1
+          ]
+        },
+        "review": {
+          "pagesWithPreview": 1,
+          "pages": [
+            {
+              "page": 1,
+              "method": "ocr",
+              "confidence": 84,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "certificate",
+              "chosenPsm": "11",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 83,
+                  "chars": 234
+                },
+                {
+                  "psm": "11",
+                  "confidence": 83,
+                  "chars": 233
+                },
+                {
+                  "psm": "11",
+                  "confidence": 84,
+                  "chars": 233
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 26735
+            }
+          ]
+        }
+      },
+      "outputText": "د تحصیلي سند نمونه - یوازې د ازموینې لپاره\nنمونه پوهنتون کابل\nدې ته د لبسانس سند ورګوي\nنوم: زرغونه نمونه\nد زده کوونکي شیړنه: 0077-1405\nدرجه تحصیلی: لېسانس\nد نمرو اوسط: 3.40/4.0\nد فراغت نېټه: 1405/05/20\nدا سند يوازې د ازموینې لپاره دی"
+    },
+    "standard_best::en_poor_text_layer": {
+      "variant": "standard_best",
+      "fixture": "en_poor_text_layer",
+      "phase": "accuracy",
+      "category": "mixed_text_layer",
+      "language": "eng",
+      "pages": 1,
+      "ok": true,
+      "errorCode": null,
+      "method": "local_pdf_text_or_ocr",
+      "durationMs": 2608,
+      "wallMs": 2622,
+      "peakJsHeapMiB": 86.62,
+      "peakRssMiB": 543.02,
+      "rssStartMiB": 225.24,
+      "memorySource": {
+        "jsHeap": "performance.memory (precise)",
+        "rss": "renderer pid 32654 VmRSS sampled"
+      },
+      "metrics": {
+        "cer": {
+          "value": 0,
+          "refChars": 393,
+          "edits": 0
+        },
+        "wer": {
+          "value": 0,
+          "refWords": 53,
+          "edits": 0
+        },
+        "numericFields": {
+          "matched": 5,
+          "total": 5,
+          "accuracy": 1,
+          "missing": []
+        },
+        "orderPreserved": null,
+        "claims": {
+          "found": [
+            {
+              "field": "degree",
+              "value": "bachelor",
+              "uncertain": true
+            },
+            {
+              "field": "gpa",
+              "value": {
+                "gpa": 3.48,
+                "scale": 4
+              },
+              "uncertain": true
+            },
+            {
+              "field": "languageTest",
+              "value": {
+                "test": "TOEFL iBT",
+                "overall": 90,
+                "sections": {
+                  "listening": 21,
+                  "reading": 24,
+                  "writing": 23,
+                  "speaking": 22
+                }
+              },
+              "uncertain": false
+            }
+          ],
+          "expected": 2,
+          "matched": 2,
+          "accuracy": 1
+        },
+        "server": {
+          "ok": true,
+          "consistency": "not_assessed",
+          "pendingCount": 3,
+          "pendingFields": [
+            "degree",
+            "gpa",
+            "languageTest"
+          ],
+          "pendingUncertain": [
+            "degree",
+            "gpa"
+          ],
+          "pageMapped": true,
+          "sourcePages": [
+            1,
+            1,
+            1
+          ]
+        },
+        "review": {
+          "pagesWithPreview": 1,
+          "pages": [
+            {
+              "page": 1,
+              "method": "ocr",
+              "confidence": 93,
+              "status": "review",
+              "warnings": [
+                "poor_text_layer_ocr_retry"
+              ],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 93,
+                  "chars": 393
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 53543
+            }
+          ]
+        }
+      },
+      "outputText": "SYNTHETIC TRANSCRIPT ONLY - NOT A CERTIFICATE\nKabul Synthetic University\nOffice of the Registrar\nStudent ID: STU-2026-00184\nProgram: Computer Science\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nTOEFL iBT: overall=90; listening=21; reading=24; writing=23; speaking=22\nAward Date: 2026-07-15\nCredits Earned: 132; Credits Required: 132\nThis synthetic document is for OCR testing only."
+    },
+    "standard_best::en_conflict_two_pages": {
+      "variant": "standard_best",
+      "fixture": "en_conflict_two_pages",
+      "phase": "accuracy",
+      "category": "conflict",
+      "language": "eng",
+      "pages": 2,
+      "ok": true,
+      "errorCode": null,
+      "method": "local_pdf_text_or_ocr",
+      "durationMs": 3534,
+      "wallMs": 3597,
+      "peakJsHeapMiB": 122.32,
+      "peakRssMiB": 663,
+      "rssStartMiB": 268.26,
+      "memorySource": {
+        "jsHeap": "performance.memory (precise)",
+        "rss": "renderer pid 32654 VmRSS sampled"
+      },
+      "metrics": {
+        "cer": {
+          "value": 0.0034482758620689655,
+          "refChars": 290,
+          "edits": 1
+        },
+        "wer": {
+          "value": 0.046511627906976744,
+          "refWords": 43,
+          "edits": 2
+        },
+        "numericFields": {
+          "matched": 4,
+          "total": 4,
+          "accuracy": 1,
+          "missing": []
+        },
+        "orderPreserved": null,
+        "claims": {
+          "found": [
+            {
+              "field": "degree",
+              "value": "bachelor",
+              "uncertain": true
+            },
+            {
+              "field": "gpa",
+              "value": {
+                "gpa": 3.2,
+                "scale": 4
+              },
+              "uncertain": false
+            },
+            {
+              "field": "degree",
+              "value": "master",
+              "uncertain": true
+            },
+            {
+              "field": "gpa",
+              "value": {
+                "gpa": 3.7,
+                "scale": 4
+              },
+              "uncertain": true
+            }
+          ],
+          "expected": 4,
+          "matched": 4,
+          "accuracy": 1
+        },
+        "server": {
+          "ok": true,
+          "consistency": "discrepancy_requires_review",
+          "pendingCount": 0,
+          "pendingFields": [],
+          "pendingUncertain": [],
+          "pageMapped": true,
+          "sourcePages": []
+        },
+        "review": {
+          "pagesWithPreview": 2,
+          "pages": [
+            {
+              "page": 1,
+              "method": "ocr",
+              "confidence": 94,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "certificate",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 94,
+                  "chars": 138
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 56355
+            },
+            {
+              "page": 2,
+              "method": "ocr",
+              "confidence": 94,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [
+                "deskew"
+              ],
+              "orientationDegrees": 0,
+              "pageType": "certificate",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 94,
+                  "chars": 150
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 56323
+            }
+          ]
+        },
+        "conflictDetected": true
+      },
+      "outputText": "SYNTHETIC RECORD PAGE 1- NOT A CERTIFICATE\nKabul Synthetic University\nStudent ID: STU-2026-03301\nDegree: Bachelor of Science\nGPA: 3.20/4.0\nSYNTHETIC RECORD PAGE 2 - NOT A CERTIFICATE\nKabul Synthetic University\nStudent ID: STU-2026-03301\nDegree: Master of Science\nCumulative GPA: 3.70 / 4.0"
+    },
+    "standard_best::mixed_three_page": {
+      "variant": "standard_best",
+      "fixture": "mixed_three_page",
+      "phase": "accuracy",
+      "category": "mixed_pdf",
+      "language": "eng",
+      "pages": 3,
+      "ok": true,
+      "errorCode": null,
+      "method": "local_pdf_text_or_ocr",
+      "durationMs": 2283,
+      "wallMs": 2334,
+      "peakJsHeapMiB": 126.98,
+      "peakRssMiB": 587.25,
+      "rssStartMiB": 303.12,
+      "memorySource": {
+        "jsHeap": "performance.memory (precise)",
+        "rss": "renderer pid 32654 VmRSS sampled"
+      },
+      "metrics": {
+        "cer": {
+          "value": 0,
+          "refChars": 344,
+          "edits": 0
+        },
+        "wer": {
+          "value": 0,
+          "refWords": 47,
+          "edits": 0
+        },
+        "numericFields": {
+          "matched": 8,
+          "total": 8,
+          "accuracy": 1,
+          "missing": []
+        },
+        "orderPreserved": null,
+        "claims": {
+          "found": [
+            {
+              "field": "degree",
+              "value": "bachelor",
+              "uncertain": false
+            },
+            {
+              "field": "languageTest",
+              "value": {
+                "test": "IELTS Academic",
+                "overall": 6.5,
+                "bands": {
+                  "listening": 6.5,
+                  "reading": 6,
+                  "writing": 6.5,
+                  "speaking": 7
+                }
+              },
+              "uncertain": false
+            },
+            {
+              "field": "gpa",
+              "value": {
+                "gpa": 3.1,
+                "scale": 4
+              },
+              "uncertain": false
+            }
+          ],
+          "expected": 3,
+          "matched": 3,
+          "accuracy": 1
+        },
+        "server": {
+          "ok": true,
+          "consistency": "not_assessed",
+          "pendingCount": 3,
+          "pendingFields": [
+            "degree",
+            "languageTest",
+            "gpa"
+          ],
+          "pendingUncertain": [],
+          "pageMapped": true,
+          "sourcePages": [
+            1,
+            2,
+            3
+          ]
+        },
+        "review": {
+          "pagesWithPreview": 3,
+          "pages": [
+            {
+              "page": 1,
+              "method": "text",
+              "confidence": null,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": null,
+              "chosenPsm": null,
+              "attempts": [],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 19283
+            },
+            {
+              "page": 2,
+              "method": "ocr",
+              "confidence": 93,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [
+                "deskew"
+              ],
+              "orientationDegrees": 0,
+              "pageType": "table",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 93,
+                  "chars": 143
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 54051
+            },
+            {
+              "page": 3,
+              "method": "text",
+              "confidence": null,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": null,
+              "chosenPsm": null,
+              "attempts": [],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 15439
+            }
+          ]
+        }
+      },
+      "outputText": "SYNTHETIC MIXED PDF PAGE ONE - NOT A CERTIFICATE\nKabul Synthetic University\nStudent ID: STU-2026-04001\nDegree: bachelor\nSYNTHETIC MIXED PDF PAGE TWO - SCANNED\nIELTS Academic: overall=6.5; listening=6.5; reading=6.0; writing=6.5; speaking=7.0\nTest Date: 2026-04-12\nSYNTHETIC MIXED PDF PAGE THREE - TEXT LAYER\nGPA: 3.10/4.0\nAward Date: 2026-07-30"
     }
   }
 }

@@ -13,7 +13,6 @@ export const MAX_IMAGE_SIDE = 4500;
 export const MAX_IMAGE_PIXELS = 12_000_000;
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-const round1 = value => Math.round(value * 10) / 10;
 const isPositiveFinite = value => Number.isFinite(value) && value > 0;
 
 // Choose a bounded render scale for a PDF page whose size is given at scale 1
@@ -25,9 +24,12 @@ export function chooseRasterScale(widthPt, heightPt, {mode = 'standard'} = {}) {
   if (!limits) throw new TypeError('Unknown extraction mode');
   if (!isPositiveFinite(widthPt) || !isPositiveFinite(heightPt)) throw new TypeError('Invalid page dimensions');
   const target = Math.min(limits.targetDpi / 72, limits.maxScale);
-  const maxSide = Math.max(1, limits.maxSide / Math.max(widthPt, heightPt));
+  const maxSide = limits.maxSide / Math.max(widthPt, heightPt);
   const maxArea = Math.sqrt(limits.maxPixels / (widthPt * heightPt));
-  let scale = Math.max(0.05, Math.min(target, maxSide, maxArea));
+  // Do not apply a minimum scale here: extreme aspect ratios or huge pages must
+  // shrink until both the side and pixel caps fit rather than exceeding them.
+  let scale = Math.min(target, maxSide, maxArea);
+  if (!isPositiveFinite(scale)) throw new TypeError('Invalid page dimensions');
   // Account for the caller's Math.ceil() canvas allocation so the real raster
   // never exceeds the side/pixel caps (e.g. 3045 x 3941 > 12 MP).
   const fits = value => {
@@ -175,9 +177,13 @@ export function assessTextLayer(text, {width = 0, height = 0, hasImages = false}
   if (!raw.trim()) return {quality: 'empty', score: 0, reasons: ['empty'], alnum: 0, words: 0, garbageRatio: 0};
   let alnum = 0, suspicious = 0, letters = 0;
   for (const char of raw) {
+    // Detecting corruption (controls/replacement/private-use) is safer than
+    // treating every non-punctuation character as garbage: vocalized Arabic /
+    // Dari / Pashto text has combining marks, and normal records use Unicode
+    // punctuation, symbols, ZWNJ and directional format characters.
+    if (SUSPICIOUS.test(char)) { suspicious++; continue; }
     if (/\p{L}/u.test(char)) { letters++; alnum++; }
     else if (/\p{N}/u.test(char)) alnum++;
-    else if (!COMMON_PUNCTUATION.test(char)) suspicious++;
   }
   const garbageRatio = suspicious / Math.max(1, raw.length);
   const words = raw.trim().split(/\s+/u).filter(Boolean);

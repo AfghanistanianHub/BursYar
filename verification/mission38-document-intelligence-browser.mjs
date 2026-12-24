@@ -68,20 +68,6 @@ async function wirePage(page, user) {
   return () => writes;
 }
 
-async function openReview(page, language, user, {high = false} = {}) {
-  await page.addInitScript(lang => localStorage.setItem('bursyar-language', lang), language);
-  const writes = await wirePage(page, user);
-  await page.goto(origin);
-  await page.locator('.bx-hero a[href="#documents-mount"]').click();
-  const form = page.locator('#documents > form');
-  if (high) await page.locator('#document-mode-high').check();
-  await form.locator('input[type=checkbox]').check();
-  await form.locator('input[type=file]').setInputFiles({name: 'synthetic.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 synthetic fixture')});
-  await form.locator('button[type=submit]').click();
-  const preview = page.locator('.document-extraction-preview');
-  await expect(preview).toBeVisible();
-  return {form, preview, writes};
-}
 
 let browser;
 try {

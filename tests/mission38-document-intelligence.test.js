@@ -40,6 +40,13 @@ test('M38 raster choices are adaptive, mode-aware and respect side/pixel caps', 
   const huge = chooseRasterScale(3000, 4000);
   assert.ok(huge.width <= 3600 && huge.height <= 3600 && huge.width * huge.height <= 9_000_000);
   assert.equal(huge.limited, true);
+  for (const [w, h] of [[5000, 1000], [90000, 1000], [80000, 80000]]) {
+    const edge = chooseRasterScale(w, h);
+    assert.ok(edge.width >= 1 && edge.height >= 1, `positive raster for ${w}x${h}`);
+    assert.ok(edge.width <= 3600 && edge.height <= 3600, `side cap for ${w}x${h}: ${edge.width}x${edge.height}`);
+    assert.ok(edge.width * edge.height <= 9_000_000, `area cap for ${w}x${h}: ${edge.width * edge.height}`);
+    assert.equal(edge.limited, true);
+  }
   assert.throws(() => chooseRasterScale(612, 792, {mode: 'turbo'}), /Unknown extraction mode/);
   assert.throws(() => chooseRasterScale(0, 792), /Invalid page dimensions/);
 });
@@ -87,6 +94,9 @@ test('M38 embedded text-layer assessment detects garbage and incomplete image-ba
   assert.equal(incomplete.quality, 'poor');
   assert.deepEqual(incomplete.reasons, ['incomplete_text_layer']);
   assert.ok(incomplete.score <= 0.35);
+  const vocalized = assessTextLayer('اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ', {width: 612, height: 792, hasImages: false});
+  assert.equal(vocalized.quality, 'good', 'Arabic combining marks are valid text, not garbage');
+  assert.equal(vocalized.garbageRatio, 0);
   const garbageText = 'A' + '\uFFFD'.repeat(12) + 'B' + '\uE000'.repeat(4);
   const garbage = assessTextLayer(garbageText, {width: 612, height: 792, hasImages: false});
   assert.equal(garbage.quality, 'poor');
@@ -315,8 +325,15 @@ test('M38 academic parser accepts conservative and tolerant forms without fabric
   assert.equal(tolerant.value, 'bachelor');
   assert.equal(tolerant.uncertain, true);
   assert.equal(parseOne('Degree: Doctor of Philosophy').value, 'doctorate');
+  assert.equal(parseOne('Degree: Bachelor of Science (Hons)').value, 'bachelor');
+  assert.equal(parseOne('Degree: M.Sc.').value, 'master');
   assert.equal(parseOne('Degree:'), null);
   assert.equal(parseOne('Degree: maybe'), null);
+  assert.equal(parseOne('Degree: Bachelor of Science (incomplete)'), null);
+  assert.equal(parseOne('Degree: Master of Science expected 2027'), null);
+  assert.equal(parseOne('Degree: doctor of'), null);
+  assert.equal(parseOne('Degree: PhD candidate'), null);
+  assert.equal(parseOne('Degree: Bachelor of Science not awarded'), null);
   const gpaTolerant = parseOne('Cumulative GPA: 3.48 / 4.00');
   assert.deepEqual(gpaTolerant.value, {gpa: 3.48, scale: 4});
   assert.equal(gpaTolerant.uncertain, true);

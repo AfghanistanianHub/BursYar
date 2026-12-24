@@ -11,7 +11,7 @@ Status: local implementation and verification complete; draft PR only. No merge 
 | --- | --- |
 | [ROOT-CAUSE-ANALYSIS.md](ROOT-CAUSE-ANALYSIS.md) | Code audit and reproduced causes of the 19-page OCR / zero-claim defect |
 | [IMPLEMENTATION-REPORT.md](IMPLEMENTATION-REPORT.md) | What changed, why, security/privacy boundaries and trade-offs |
-| [ACCURACY-BENCHMARKS.md](ACCURACY-BENCHMARKS.md) | Synthetic EN/FA/PS benchmark method, before/after CER/WER, numeric fields, time and memory |
+| [ACCURACY-BENCHMARKS.md](ACCURACY-BENCHMARKS.md) | Synthetic EN/FA/PS benchmark method, before/after CER/WER, controlled `best_int` vs full-model ablation, numeric fields, time and memory |
 | [VERIFICATION-RESULTS.md](VERIFICATION-RESULTS.md) | Unit, parser, browser, regression and model-asset verification results |
 | [PROTECTED-STAGING-INTEGRATION.md](PROTECTED-STAGING-INTEGRATION.md) | Safe, reversible protected-staging rollout and rollback instructions |
 | `evidence/benchmark-results.json` | Raw canonical benchmark runs used by the tables |

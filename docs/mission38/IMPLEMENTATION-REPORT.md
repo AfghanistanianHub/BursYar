@@ -13,7 +13,7 @@ Local-only modules added or extended:
 | Staging claims | `engine/profile-staging.js` | carries `uncertain: true` through pending claims; review/acceptance security unchanged |
 | Review UI | `src/documents.js`, `src/style.css` | extraction-mode radios, side-by-side original page + single editable textarea, page tabs, confidence/low-line/uncertainty notes, per-page reprocess, original preview kept in memory only, EN LTR and FA/PS RTL |
 | OCR assets | `scripts/prepare-ocr-assets.mjs` | full-accuracy `4.0.0` LSTM models for `eng`, `fas`, `pus`; 9 files, 25.3 MiB total under the 40 MiB self-hosted gate |
-| Benchmark | `verification/mission38-benchmark.mjs`, `verification/fixtures/synthetic-pdf.mjs` | synthetic EN/FA/PS corpus, baseline vs standard vs high, CER/WER/numeric/order/claims/server checks, renderer RSS + JS heap, 5/19/50-page booklets |
+| Benchmark | `verification/mission38-benchmark.mjs`, `verification/fixtures/synthetic-pdf.mjs` | synthetic EN/FA/PS corpus, baseline vs standard vs high, controlled `standard_best` model ablation on the same pipeline, CER/WER/numeric/order/claims/server checks, renderer RSS + JS heap, 5/19/50-page booklets |
 | Tests | `tests/mission38-document-intelligence.test.js`, `verification/mission38-document-intelligence-browser.mjs` | pure helper, parser, store, extraction-mock and real browser review tests |
 
 ## Objective-by-objective mapping
@@ -22,14 +22,22 @@ Local-only modules added or extended:
    [ROOT-CAUSE-ANALYSIS.md](ROOT-CAUSE-ANALYSIS.md).
 2. **Model comparison** — benchmark compares the baseline worktree (compressed
    `best_int` plus old extraction) against full `4.0.0` models with the new
-   pipeline. Results and limitations are in
-   [ACCURACY-BENCHMARKS.md](ACCURACY-BENCHMARKS.md).
+   pipeline, and adds a controlled `standard_best` ablation that serves the
+   compressed assets through the identical Mission 38 source/pipeline. Ablation
+   mean CER 1.23% / WER 3.72% vs full-model standard 1.12% / 3.31% (same 78/81
+   numeric, 26/27 claims); the isolated model gain is concentrated in the Pashto
+   certificate (CER 5.15% → 3.86%), while most of the before/after gain comes
+   from rasterization, preprocessing, retries, reading order and tolerant
+   parsing. Full results are in [ACCURACY-BENCHMARKS.md](ACCURACY-BENCHMARKS.md).
 3. **Adaptive rasterization** — `chooseRasterScale` targets ~300 DPI standard
    with caps of 3600 px side / 9 MP; high mode targets ~400 DPI with caps of
    4500 px side / 12 MP. Allocation uses `Math.ceil`, so the fit loop
    guarantees the actual canvas never exceeds the caps (for example Letter high
-   is capped near 358 DPI by the pixel budget). The legacy 1.3-scale dimension
-   guard is still checked before allocation. Direct images upscale only small
+   is capped near 358 DPI by the pixel budget). `chooseRasterScale` applies no
+   artificial minimum scale, so extreme aspect ratios or very large page boxes
+   shrink until both side and area caps are met; unit tests cover 5000×1000,
+   90000×1000 and 80000×80000 pt pages. The legacy 1.3-scale dimension guard is
+   still checked before allocation. Direct images upscale only small
    rasters (both sides below the useful scan width) and cap at 4500 px / 12 MP,
    avoiding oversized glyphs on wide screenshots.
 4. **Conservative preprocessing** — contrast stretch only when the dynamic range
@@ -39,7 +47,11 @@ Local-only modules added or extended:
    near-limit high-mode page stays within budget, and right-angle rotations are
    supported for orientation probes.
 5. **Poor embedded text layers** — text layer is reconstructed with geometry and
-   assessed for garbled characters or incomplete text on image-backed pages. A
+   assessed for corruption or incomplete text on image-backed pages. Only
+   control/replacement/private-use corruption counts as garbled; Unicode
+   combining marks (vocalized Arabic/Dari/Pashto), ZWNJ, directional format
+   characters, punctuation and symbols are valid, so clean RTL PDFs are not sent
+   to unnecessary OCR. A
    poor layer triggers a local OCR retry; OCR is used only when it is clearly
    better (longer/valid/confident), otherwise the original is kept. Review
    warnings record `poor_text_layer_ocr_retry` or `poor_text_layer_retained`.
@@ -79,7 +91,11 @@ Local-only modules added or extended:
     values and are not marked uncertain. Tolerant English degree names (`Bachelor
     of Science`, `Master of Arts`, `Ph.D.`, etc.) and tolerant GPA forms
     (`Cumulative GPA: 3.48 / 4.00`, `CGPA`, `Grade Point Average`, 4/5 scales)
-    are mapped conservatively and marked `uncertain: true`. Localized Persian and
+    are mapped conservatively and marked `uncertain: true`. Degree matching uses
+    bounded program-name patterns and full-string checks, rejects non-awarded or
+    unfinished qualifiers (`incomplete`, `not completed`, `expected`, `pending`,
+    `candidate`, `not awarded`, `withdrawn`, etc.), rejects truncated phrases such
+    as `doctor of`, and strips only an explicit honours suffix. Localized Persian and
     Pashto degree/GPA lines accept Arabic/Persian yeh and kaf variants, ZWNJ and
     diacritic removal, colon/semicolon variants, Persian/Arabic digits and
     Persian decimal separators. Language-test rows accept reordered sections and
@@ -123,7 +139,13 @@ Local-only modules added or extended:
   page: the 400 DPI target caps to ~358 DPI on Letter, and Tesseract can be
   slightly less accurate at that density on a few clean fixtures. Numeric-field
   counts remained equal or improved; the detailed table reports the exact
-  differences.
+  differences. In the fresh canonical run high mode used mean 7.4 s and peaked
+  at 806 MiB renderer RSS / 218 MiB heap vs standard 3.3 s / 656 MiB / 121 MiB.
+- The controlled `standard_best` ablation shows the model upgrade alone has a
+  modest aggregate effect (CER 1.23% → 1.12%, WER 3.72% → 3.31%, same numeric
+  and claim counts) and is concentrated in Pashto on this synthetic corpus.
+  Pipeline changes account for most of the before/after gain; the benchmark does
+  not claim full models alone solve OCR accuracy.
 - The full Pashto model still struggles with some isolated short labels; the
   tight-crop PSM 13 retry recovers the tested synthetic certificate, but
   handwritten, stamped or heavily degraded Pashto scans remain unverified and

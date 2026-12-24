@@ -153,7 +153,7 @@ async function runOcrOnInput(worker,input,language,wait,{mode='standard'}={}){
    }
   }
  }
- const pageType=classifyPageText(best.text);
+ let pageType=classifyPageText(best.text);
  const weak=outcome=>!outcome||outcome.empty||outcome.text.replace(/\s/gu,'').length<8||(outcome.confidence!==null&&outcome.confidence<55);
  if(shouldRetryOcr(best,{mode,pageType})){
   // A very weak/empty first pass gets more bounded layout attempts even in
@@ -168,6 +168,7 @@ async function runOcrOnInput(worker,input,language,wait,{mode='standard'}={}){
    if(mode!=='high'&&!weak(best)&&best.confidence!==null&&best.confidence>=88)break;
   }
  }
+ pageType=classifyPageText(best.text);
  // Tight single-line retry for empty/weak crops (common for Pashto/Dari
  // certificates and short language-test scans with large blank margins).
  if(weak(best)){
@@ -193,6 +194,7 @@ async function runOcrOnInput(worker,input,language,wait,{mode='standard'}={}){
    }finally{clearCanvas(downscaled);}
   }
  }
+ pageType=classifyPageText(best.text);
  return {
   rich:true,text:best.text,rawText:best.rawText,confidence:best.confidence,
   lowConfidenceLines:best.lowConfidenceLines,lines:best.lines,words:best.words,empty:best.empty,
@@ -252,7 +254,7 @@ async function renderPagePreview(page,dims,wait){
 
 async function recognizeImage(bytes,mime,ocrLoader,language,wait,onProgress,mode){
  if(typeof createImageBitmap!=='function'||typeof Blob==='undefined')fail('extractionUnavailable');
- let image,worker,canvas=null,rotatedCanvas=null;
+ let image,worker;const ownedCanvases=new Set();
  try{
   const blob=new Blob([bytes],{type:mime});
   image=await wait(()=>createImageBitmap(blob),bitmap=>release(bitmap,'close'));
@@ -265,24 +267,25 @@ async function recognizeImage(bytes,mime,ocrLoader,language,wait,onProgress,mode
   // mocks without a canvas fall back to the original Blob (legacy contract).
   if(previewCapable()){
    const raster=chooseImageScale(image.width,image.height,{mode});
-   canvas=drawBitmapToCanvas(image,raster.width,raster.height);
+   const canvas=drawBitmapToCanvas(image,raster.width,raster.height);
    if(canvas){
+    ownedCanvases.add(canvas);
     preview=canvasPreviewDataUrl(canvas,{maxWidth:1000});
     const processed=preprocessCanvas(canvas,{mode});
-    if(processed.canvas&&processed.canvas!==canvas){rotatedCanvas=processed.canvas;}
+    if(processed.canvas&&processed.canvas!==canvas)ownedCanvases.add(processed.canvas);
     preprocessing={applied:processed.applied,metrics:processed.metrics};
     outcome=await runOcrOnInput(worker,processed.canvas,language,wait,{mode});
    }
   }
   if(!outcome)outcome=await runOcrOnInput(worker,blob,language,wait,{mode});
-  if(outcome.rotatedCanvas)rotatedCanvas=outcome.rotatedCanvas;
+  if(outcome.rotatedCanvas)ownedCanvases.add(outcome.rotatedCanvas);
   const text=String(outcome.text??'');
   onProgress?.({stage:'ocr',page:1,completed:1,total:1,pageCount:1});
   return {text,outcome,preview,preprocessing};
  }catch(error){if(typeof error?.code==='string')throw error;fail('extractionUnavailable');}
  finally{
   await Promise.all([release(image,'close'),release(worker,'terminate')]);
-  clearCanvas(canvas);if(rotatedCanvas&&rotatedCanvas!==canvas)clearCanvas(rotatedCanvas);
+  for(const item of ownedCanvases)clearCanvas(item);
  }
 }
 

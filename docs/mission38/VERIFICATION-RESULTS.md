@@ -11,7 +11,7 @@ browser; identity and API routes were mocked for verification only.
 | --- | --- | --- |
 | Full unit/parser/store/integration suite | `npm test` | **PASS** — OCR assets `9 files, 25.3 MiB`; `tests 1342`, `pass 1337`, `fail 0`, `skipped 5`; `check:research` OK |
 | Mission 38 unit tests (included above) | `node --test tests/mission38-document-intelligence.test.js` | **PASS** — 18/18 |
-| Production build | `npm run build` | **PASS** — Vite build completed (7.27 s) |
+| Production build | `npm run build` | **PASS** — Vite build completed (6.76 s) |
 | Production bundle gate | `node verification/document-production-gate-browser.mjs` | **PASS** — 21 PASS checks, `PRODUCTION GATE PASSED` (built `dist/`, PROD headers, zero off-origin OCR/PDF requests) |
 | Real local OCR integration | `node verification/document-ocr-integration.mjs` | **PASS** — `OCR REAL-INTEGRATION PASSED` (EN/FA/PS OCR, real assets, rejection/consent/retry/conflict/offline checks) |
 | Mission 25 PDF regressions | `node verification/mission25-pdf-regressions-browser.mjs` | **PASS** — `MISSION 25 PDF REGRESSIONS PASSED` (mixed PDFs, page selection, provenance, rotated pages, >48 KB, 50/51-page, bad signatures, low-quality readable scan, faint manual fallback, zero off-origin/console errors) |
@@ -25,7 +25,19 @@ browser; identity and API routes were mocked for verification only.
 | Localization audit | `npm run localization:audit` | **PASS** — 27 unregistered findings checked, 0 unregistered, 0 placeholder drift, 0 Pashto strings with Latin digits |
 | Public route visual matrix | `node verification/public-route-matrix.mjs` | **PASS** — 4 routes × 3 locales × 9 widths, 200% zoom, 108 screenshots, automated WCAG 2.2 AA axe/keyboard/labels/targets/reflow checks |
 | Mission 38 benchmark accuracy phase | `node verification/mission38-benchmark.mjs --phase=accuracy --baseline=/tmp/m38-baseline` | **PASS** — 33 runs; standard mean CER 1.12% vs baseline 12.72%, numeric 78/81 vs 64/81, claims 26/27 vs 21/27 |
-| Mission 38 benchmark pages phase | `node verification/mission38-benchmark.mjs --phase=pages --variants=baseline,standard --baseline=/tmp/m38-baseline` | **PASS** — 6 runs (5/19/50 pages); 39 total runs in canonical JSON |
+| Mission 38 benchmark pages phase | `node verification/mission38-benchmark.mjs --phase=pages --variants=baseline,standard --baseline=/tmp/m38-baseline` | **PASS** — 6 runs (5/19/50 pages) |
+| Mission 38 controlled model ablation | `node verification/mission38-benchmark.mjs --phase=accuracy --variants=standard_best --baseline=/tmp/m38-baseline` | **PASS** — 11 runs; standard pipeline + `best_int` mean CER 1.23% / WER 3.72% vs full models 1.12% / 3.31%; 50 total runs in canonical JSON |
+
+After the final hardening pass (Arabic combining marks in text-layer checks,
+bounded degree qualifier rejection, exact extreme-page raster caps, stale page
+type/reprocess metadata fixes and controlled model ablation), the full `npm test`
+suite, `npm run build`, localization audit, production gate, real OCR
+integration, Mission 38 browser test, Mission 25 PDF regressions and Mission 27
+hosted functional browser checks were re-run; all exited 0 with the results in
+the table above. Earlier preview/local-PDF/library/review/widths/route-matrix runs
+were not repeated after that hardening pass because those files were not changed
+beyond the reviewed extraction/parser/UI metadata edits now covered by the
+re-run suites.
 
 Note: browser regression scripts regenerate tracked evidence screenshots/reports
 (under `docs/mission24/evidence` and `docs/mission27/evidence`) with run
@@ -35,23 +47,29 @@ runs so this branch contains only Mission 38 code, docs, scripts and tests.
 ## What the tests explicitly cover
 
 - **Unit/helper coverage (18 Mission 38 tests)**: adaptive raster scales and
-  ceil-allocation caps, bounded image upscale with wide-screenshot guard,
-  geometry reading order/tabs/RTL, text-layer assessment, OCR word/line/tab
-  reconstruction, page classification and PSM candidates, confidence-aware
-  retry/orientation/ranking, review status, safe page-text replacement, contrast
-  percentile behavior (clean docs untouched), noise/denoise, skew estimate (+3°
-  fixture), bounded deskew/rotation sizes, vertical whitespace crop, tolerant and
-  rejected parser forms, offsets/no fabrication, pending uncertainty + conflict
-  in `DocumentStore`, rich OCR retry/review metadata/release, poor text-layer OCR
-  retry warning, high-mode legacy compatibility, full-model manifest/budget.
+  ceil-allocation caps including extreme aspect ratios/large page boxes,
+  bounded image upscale with wide-screenshot guard, geometry reading
+  order/tabs/RTL, text-layer corruption assessment including vocalized Arabic
+  combining marks, OCR word/line/tab reconstruction, page classification and PSM
+  candidates, confidence-aware retry/orientation/ranking, review status, safe
+  page-text replacement, contrast percentile behavior (clean docs untouched),
+  noise/denoise, skew estimate (+3° fixture), bounded deskew/rotation sizes,
+  vertical whitespace crop, tolerant and rejected parser forms (including
+  incomplete/expected/candidate/not-awarded/truncated degrees), offsets/no
+  fabrication, pending uncertainty + conflict in `DocumentStore`, rich OCR
+  retry/review metadata/release, poor text-layer OCR retry warning, high-mode
+  legacy compatibility, full-model manifest/budget.
 - **Parser/store behavior**: tolerant degree/GPA/IELTS/TOEFL forms, localized
-  Arabic/Persian yeh/kaf/colon/ZWNJ/Persian digits, out-of-range/duplicate/missing
-  rejection, exact offsets, `uncertain: true` carried into pending claims,
-  duplicate conflicts setting `discrepancy_requires_review` and applying nothing.
+  Arabic/Persian yeh/kaf/colon/ZWNJ/Persian digits, bounded degree names with
+  explicit rejection of unfinished/non-awarded qualifiers, honours suffix
+  handling, out-of-range/duplicate/missing rejection, exact offsets,
+  `uncertain: true` carried into pending claims, duplicate conflicts setting
+  `discrepancy_requires_review` and applying nothing.
 - **Browser review behavior**: high mode sent to extraction; original page preview
   in memory; single textarea; confirm/cancel remain first two buttons; page tabs
   and low-confidence lines; per-page reprocess uses `mode:'high'` and the selected
-  page; editing the page refuses replacement and keeps edits; RTL review order in
+  page, preserving rich page metadata (`pageType`, `chosenPsm`, `attempts`);
+  editing the page refuses replacement and keeps edits; RTL review order in
   fa/ps; save keeps `authenticity: "not_verified"`, pending tolerant degree/GPA,
   and no preview image in the upload body.
 - **Regression constraints**: Mission 25 degraded/faint scans, Mission 27 mocked

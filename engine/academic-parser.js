@@ -27,22 +27,40 @@ function normalizeCollapsed(line) {
   return line.trim().replace(/\t+/gu, ' ').replace(/ {2,}/gu, ' ');
 }
 
+// Qualifiers that describe a non-awarded, unfinished, expected or honorary
+// degree must never become an awarded-degree claim from a tolerant match.
+const DEGREE_DISQUALIFIED = /\b(?:incomplete|not\s+completed|unfinished|in\s+progress|ongoing|expected|pending|pursuing|pursued|candidate|candidacy|enrolled|studying|student|failed|withdrawn|dropped|not\s+awarded|anticipat\w*|honorary)\b/iu;
+const BACHELOR_PROGRAM = /^(?:science|arts|engineering|commerce|education|technology|business(?:\s+administration)?|computer\s+science|law|nursing|medicine|pharmacy|economics|finance|management|information\s+technology|fine\s+arts|architecture|public\s+health|public\s+administration)$/u;
+const MASTER_PROGRAM = BACHELOR_PROGRAM;
+const DOCTORATE_PROGRAM = /^(?:philosophy|medicine|education|science|engineering|laws?|business(?:\s+administration)?|public\s+health)$/u;
+
 function normalizeDegreeValue(raw) {
-  const value = raw.trim().replace(/\s+/gu, ' ').replace(/[.;]+$/u, '').trim();
+  // Strip an explicit honours suffix, then reject any other parenthetical or
+  // status qualifier (for example "(incomplete)" or "expected 2027"). Keep
+  // the full-string match so truncated phrases such as "doctor of" fail.
+  const value = raw.trim().replace(/\s+/gu, ' ').replace(/[.;]+$/u, '').trim()
+    .replace(/\s*\(\s*(?:hons?|honours?|honors?)\s*\)\s*$/iu, '').trim();
   const lower = value.toLowerCase();
   if (['secondary', 'bachelor', 'master', 'doctorate'].includes(value)) return {value, uncertain: false};
-  if (/^(secondary|high school(?: diploma)?|secondary school(?: diploma)?)$/u.test(lower)) {
+  if (!lower || /[()]/u.test(lower) || DEGREE_DISQUALIFIED.test(lower)) return null;
+  if (/^(?:secondary|secondary\s+school(?:\s+diploma)?|high\s+school(?:\s+diploma)?)$/u.test(lower)) {
     return {value: 'secondary', uncertain: true};
   }
-  if (/^(bachelor(?:'s)?|bachelors)\b/u.test(lower) || /^b\.?\s?(?:sc|a|eng|com|ed|tech)\b/u.test(lower) || /^ll\.?b\.?$/u.test(lower)) {
+  if (/^(?:bachelor(?:'s|s)?(?:\s+degree)?|b\.?\s?(?:sc|a|eng|com|ed|tech)|ll\.?b)\.?$/u.test(lower)) {
     return {value: 'bachelor', uncertain: true};
   }
-  if (/^(master(?:'s)?|masters)\b/u.test(lower) || /^m\.?\s?(?:sc|a|eng|ed|tech|ba|phil)\b/u.test(lower) || /^ll\.?m\.?$/u.test(lower)) {
+  const bachelorOf = /^bachelor\s+of\s+(.+)$/u.exec(lower);
+  if (bachelorOf && BACHELOR_PROGRAM.test(bachelorOf[1])) return {value: 'bachelor', uncertain: true};
+  if (/^(?:master(?:'s|s)?(?:\s+degree)?|m\.?\s?(?:sc|a|eng|ed|tech|ba|phil)|ll\.?m)\.?$/u.test(lower)) {
     return {value: 'master', uncertain: true};
   }
-  if (/^(doctorate|doctoral|doctor of philosophy|ph\.?\s?d\.?|d\.?phil\.?)\b/u.test(lower) || /^doctor of\b/u.test(lower)) {
+  const masterOf = /^master\s+of\s+(.+)$/u.exec(lower);
+  if (masterOf && MASTER_PROGRAM.test(masterOf[1])) return {value: 'master', uncertain: true};
+  if (/^(?:doctorate|doctoral(?:\s+degree)?|ph\.?\s?d|d\.?phil)\.?$/u.test(lower)) {
     return {value: 'doctorate', uncertain: true};
   }
+  const doctorOf = /^doctor\s+of\s+(.+)$/u.exec(lower);
+  if (doctorOf && DOCTORATE_PROGRAM.test(doctorOf[1])) return {value: 'doctorate', uncertain: true};
   return null;
 }
 

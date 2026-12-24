@@ -11,7 +11,9 @@
 //   node verification/mission38-benchmark.mjs --phase=accuracy
 //   node verification/mission38-benchmark.mjs --phase=pages
 //   node verification/mission38-benchmark.mjs --phase=all --baseline=/tmp/m38-baseline
-// Variants: baseline,standard,high (default baseline,standard,high).
+// Variants: baseline,standard,high,standard_best (default baseline,standard,high).
+// standard_best is a controlled model ablation: the current standard pipeline
+// with the compressed best_int models instead of full models.
 import {chromium} from '@playwright/test';
 import {createServer} from 'vite';
 import {readFileSync, writeFileSync, mkdirSync, existsSync, mkdtempSync} from 'node:fs';
@@ -34,7 +36,8 @@ const VARIANTS = String(args.variants || 'baseline,standard,high').split(',').ma
 const LABELS = {
   baseline: 'Baseline (4bfdd76, best_int, fixed 1.3 scale)',
   standard: 'Mission 38 standard (300 DPI, full models, conservative preprocessing)',
-  high: 'Mission 38 high accuracy (400 DPI target, extra PSM/orientation checks)'
+  high: 'Mission 38 high accuracy (400 DPI target, extra PSM/orientation checks)',
+  standard_best: 'Ablation: Mission 38 standard pipeline with compressed best_int models'
 };
 
 // ---------------------------------------------------------------------------
@@ -451,9 +454,30 @@ for (const [kind, total, fields, claims] of [
 // ---------------------------------------------------------------------------
 // Browser orchestration
 // ---------------------------------------------------------------------------
-async function startServer(root) {
+async function startServer(root, {modelSet = null} = {}) {
+  // For the controlled model ablation, serve the compressed best_int assets
+  // from node_modules on the same current source/pipeline server. Everything
+  // except the traineddata files stays identical to the standard variant.
+  const modelOverride = modelSet ? {
+    name: 'm38-model-ablation',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const match = /^\/ocr\/lang\/(eng|fas|pus)\.traineddata\.gz(?:\?.*)?$/.exec(req.url || '');
+        if (!match) return next();
+        try {
+          const file = join(root, 'node_modules/@tesseract.js-data', match[1], modelSet, `${match[1]}.traineddata.gz`);
+          const body = readFileSync(file);
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'application/gzip');
+          res.setHeader('Content-Length', String(body.length));
+          res.setHeader('Cache-Control', 'no-store');
+          res.end(body);
+        } catch (error) { next(error); }
+      });
+    }
+  } : null;
   const server = await createServer({
-    root, configFile: false, logLevel: 'error',
+    root, configFile: false, logLevel: 'error', plugins: modelOverride ? [modelOverride] : [],
     server: {host: '127.0.0.1', port: 0, hmr: false, ws: false}
   });
   await server.listen();
@@ -592,7 +616,6 @@ function createStore(dbFile, StoreClass = DocumentStore) {
 function evaluateFixtureResult(def, variant, outcome, rawPage, serverCheck) {
   const text = outcome.text ?? '';
   const ref = def.reference;
-  const isPages = def.pages > 1;
   const claims = summarizeClaims(text);
   const expectedClaims = def.expectedClaims || [];
   let claimsMatched = 0;
@@ -647,9 +670,10 @@ if (VARIANTS.includes('baseline') && !existsSync(join(BASELINE_ROOT, 'src/docume
 
 const servers = {
   current: await startServer(ROOT),
-  ...(VARIANTS.includes('baseline') ? {baseline: await startServer(BASELINE_ROOT)} : {})
+  ...(VARIANTS.includes('baseline') ? {baseline: await startServer(BASELINE_ROOT)} : {}),
+  ...(VARIANTS.includes('standard_best') ? {best: await startServer(ROOT, {modelSet: '4.0.0_best_int'})} : {})
 };
-console.log(`[m38-benchmark] phase=${PHASE} fixtures=${selectedDefs.length} variants=${VARIANTS.join(',')} baselineServer=${servers.baseline ? BASELINE_ROOT : 'none'}`);
+console.log(`[m38-benchmark] phase=${PHASE} fixtures=${selectedDefs.length} variants=${VARIANTS.join(',')} baselineServer=${servers.baseline ? BASELINE_ROOT : 'none'} modelAblationServer=${servers.best ? 'node_modules/@tesseract.js-data/*/4.0.0_best_int' : 'none'}`);
 
 let fixturesBuilt;
 try {
@@ -711,6 +735,7 @@ try {
     console.log('[m38-benchmark] dumpOnly complete');
     await servers.current.server.close();
     if (servers.baseline) await servers.baseline.server.close();
+    if (servers.best) await servers.best.server.close();
     process.exit(0);
   }
 
@@ -740,7 +765,7 @@ try {
       chromium: (() => { try { return readFileSync(join(ROOT, 'node_modules/playwright-core/browsers.json'), 'utf8').match(/"revision":\s*"(\d+)"/)?.[1] ?? 'unknown'; } catch { return 'unknown'; } })()
     },
     labels: LABELS,
-    method: 'Synthetic browser-rendered academic documents; local Tesseract.js OCR in Chromium; CER/WER use Levenshtein after light Unicode/digit normalization; peak JS heap from performance.memory (--enable-precise-memory-info); peak renderer RSS sampled from /proc/<renderer-pid>/status during extraction.',
+    method: 'Synthetic browser-rendered academic documents; local Tesseract.js OCR in Chromium; CER/WER use Levenshtein after light Unicode/digit normalization; peak JS heap from performance.memory (--enable-precise-memory-info); peak renderer RSS sampled from /proc/<renderer-pid>/status during extraction. standard_best is a controlled model ablation on identical current source/pipeline/rasterization/retries, differing only by serving compressed best_int traineddata assets.',
     ...merged.meta
   };
   const phases = new Set(Array.isArray(merged.meta.phases) ? merged.meta.phases : []);
@@ -750,7 +775,7 @@ try {
     for (const variant of VARIANTS) {
       if (variant === 'high' && !VARIANTS.includes('standard')) { /* still allowed */ }
       if (variant === 'baseline' && !servers.baseline) continue;
-      const origin = variant === 'baseline' ? servers.baseline.origin : servers.current.origin;
+      const origin = variant === 'baseline' ? servers.baseline.origin : variant === 'standard_best' ? servers.best.origin : servers.current.origin;
       const browser = await chromium.launch({headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage', '--enable-precise-memory-info']});
       let rendererPid = null;
       try {
@@ -819,4 +844,5 @@ try {
 } finally {
   await servers.current.server.close();
   if (servers.baseline) await servers.baseline.server.close();
+  if (servers.best) await servers.best.server.close();
 }
