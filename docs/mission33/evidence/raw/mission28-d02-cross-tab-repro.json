@@ -1,0 +1,12 @@
+{
+  "capturedAtUtc": "2026-12-24T01:24:19Z",
+  "lsBeforeDiscard": [
+    "chevening-2027",
+    "gates-cambridge-2027",
+    "kaust-2027"
+  ],
+  "lsAfterDiscard": [],
+  "kaustSavedInTab2": true,
+  "kaustSilentlyLostAfterTab1Discard": true,
+  "tab1Reprompted": false
+}
