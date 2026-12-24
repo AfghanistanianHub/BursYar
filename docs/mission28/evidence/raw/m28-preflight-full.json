@@ -1,0 +1,502 @@
+{
+  "capturedAtUtc": "2026-12-23T09:02:21Z",
+  "git": {
+    "head": "7269ecca44bbe1adf7513447f9b508fc5468906b",
+    "branch": "work/mission32-final-release-candidate",
+    "originMain": "c0b52e954389ab2ba1b6a1fee7a994497a1d5254",
+    "engineDiffFrom72d32c6": "",
+    "d0fcdb6ToHeadNonDocs": ""
+  },
+  "localization": {
+    "topLevelStatus": "PENDING_HUMAN_REVIEW",
+    "pendingStringsTotal": 317,
+    "nonPendingCount": 0,
+    "reviewersCount": 0,
+    "reconciliation": {
+      "registeredPending": null,
+      "approved": null,
+      "workbookRows": null,
+      "unregisteredFindings": {
+        "checked": 27,
+        "unregistered": 0,
+        "captured": 27,
+        "items": [
+          {
+            "source": "src/dashboard-copy.js",
+            "key": "savedReconcileTitle",
+            "introducedBy": "Mission 27",
+            "note": "Erasure confirmation heading; the one screen that asks for a choice that can restore or discard records.",
+            "registered": true,
+            "captured": {
+              "en": "Saved scholarships need your choice",
+              "fa": "\u0628\u0648\u0631\u0633\u06cc\u0647\u200c\u0647\u0627\u06cc \u0630\u062e\u06cc\u0631\u0647\u200c\u0634\u062f\u0647 \u0628\u0647 \u0627\u0646\u062a\u062e\u0627\u0628 \u0634\u0645\u0627 \u0646\u06cc\u0627\u0632 \u062f\u0627\u0631\u0646\u062f",
+              "ps": "\u0633\u0627\u062a\u0644 \u0634\u0648\u064a \u0628\u0648\u0631\u0633\u0648\u0646\u0647 \u0633\u062a\u0627\u0633\u0648 \u0627\u0646\u062a\u062e\u0627\u0628 \u062a\u0647 \u0627\u0693\u062a\u06cc\u0627 \u0644\u0631\u064a"
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/dashboard-copy.js",
+            "key": "savedReconcileBody",
+            "introducedBy": "Mission 27",
+            "note": "Explains which server erasure the local records may predate; carries the {date} placeholder.",
+            "registered": true,
+            "captured": {
+              "en": "Your account data was erased on the server on {date}. This device still has saved scholarships that are not on the server. We cannot tell whether they were saved before or after that erasure. Choose whether to keep them and sync them to your account, or remove them from this device.",
+              "fa": "\u0627\u0637\u0644\u0627\u0639\u0627\u062a \u062d\u0633\u0627\u0628 \u0634\u0645\u0627 \u062f\u0631 \u062a\u0627\u0631\u06cc\u062e {date} \u062f\u0631 \u0633\u0631\u0648\u0631 \u062d\u0630\u0641 \u0634\u062f. \u0627\u06cc\u0646 \u062f\u0633\u062a\u06af\u0627\u0647 \u0647\u0646\u0648\u0632 \u0628\u0648\u0631\u0633\u06cc\u0647\u200c\u0647\u0627\u06cc \u0630\u062e\u06cc\u0631\u0647\u200c\u0634\u062f\u0647\u200c\u0627\u06cc \u062f\u0627\u0631\u062f \u06a9\u0647 \u062f\u0631 \u0633\u0631\u0648\u0631 \u0646\u06cc\u0633\u062a\u0646\u062f. \u0646\u0645\u06cc\u200c\u062a\u0648\u0627\u0646\u06cc\u0645 \u062a\u0634\u062e\u06cc\u0635 \u062f\u0647\u06cc\u0645 \u06a9\u0647 \u067e\u06cc\u0634 \u0627\u0632 \u0622\u0646 \u062d\u0630\u0641 \u0630\u062e\u06cc\u0631\u0647 \u0634\u062f\u0647\u200c\u0627\u0646\u062f \u06cc\u0627 \u067e\u0633 \u0627\u0632 \u0622\u0646. \u0627\u0646\u062a\u062e\u0627\u0628 \u06a9\u0646\u06cc\u062f \u06a9\u0647 \u0622\u0646\u200c\u0647\u0627 \u0631\u0627 \u0646\u06af\u0647 \u062f\u0627\u0631\u06cc\u062f \u0648 \u0628\u0627 \u062d\u0633\u0627\u0628 \u0634\u0645\u0627 \u0647\u0645\u06af\u0627\u0645 \u06a9\u0646\u06cc\u062f \u06cc\u0627 \u0627\u0632 \u0627\u06cc\u0646 \u062f\u0633\u062a\u06af\u0627\u0647 \u062d\u0630\u0641 \u06a9\u0646\u06cc\u062f.",
+              "ps": "\u0633\u062a\u0627\u0633\u0648 \u062f \u062d\u0633\u0627\u0628 \u0645\u0639\u0644\u0648\u0645\u0627\u062a \u067e\u0647 \u0633\u0631\u0648\u0631 \u06a9\u06d0 \u067e\u0647 {date} \u0646\u06d0\u067c\u0647 \u0693\u0646\u06ab \u0634\u0648\u0644. \u067e\u0647 \u062f\u06d0 \u0648\u0633\u06cc\u0644\u0647 \u06a9\u06d0 \u0644\u0627 \u0647\u063a\u0647 \u0633\u0627\u062a\u0644 \u0634\u0648\u064a \u0628\u0648\u0631\u0633\u0648\u0646\u0647 \u0634\u062a\u0647 \u0686\u06d0 \u067e\u0647 \u0633\u0631\u0648\u0631 \u06a9\u06d0 \u0646\u0634\u062a\u0647. \u0645\u0648\u0696 \u0646\u0634\u0648 \u06a9\u0648\u0644\u06cc \u0648\u067e\u06d0\u0698\u0646\u0648 \u0686\u06d0 \u062f\u0648\u06cc \u0644\u0647 \u0647\u063a\u0647 \u0693\u0646\u06ab\u06d0\u062f\u0648 \u0645\u062e\u06a9\u06d0 \u0633\u0627\u062a\u0644 \u0634\u0648\u064a \u06cc\u0627 \u0648\u0631\u0648\u0633\u062a\u0647. \u0648\u067c\u0627\u06a9\u0626 \u0686\u06d0 \u062f\u0648\u06cc \u0648\u0633\u0627\u062a\u0626 \u0627\u0648 \u0644\u0647 \u062e\u067e\u0644 \u062d\u0633\u0627\u0628 \u0633\u0631\u0647 \u06cc\u06d0 \u0647\u0645\u063a\u0696\u064a \u06a9\u0693\u0626\u060c \u06a9\u0647 \u06cc\u06d0 \u0644\u0647 \u062f\u06d0 \u0648\u0633\u06cc\u0644\u06d0 \u0685\u062e\u0647 \u0693\u0646\u06ab \u06a9\u0693\u0626."
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/dashboard-copy.js",
+            "key": "savedReconcileKeep",
+            "introducedBy": "Mission 27",
+            "note": "Positive choice button.",
+            "registered": true,
+            "captured": {
+              "en": "Keep and sync to my account",
+              "fa": "\u0646\u06af\u0647 \u062f\u0627\u0634\u062a\u0646 \u0648 \u0647\u0645\u06af\u0627\u0645\u200c\u0633\u0627\u0632\u06cc \u0628\u0627 \u062d\u0633\u0627\u0628 \u0645\u0646",
+              "ps": "\u0633\u0627\u062a\u0644 \u0627\u0648 \u0644\u0647 \u062d\u0633\u0627\u0628 \u0633\u0631\u0647 \u0647\u0645\u063a\u0696\u064a \u06a9\u0648\u0644"
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/dashboard-copy.js",
+            "key": "savedReconcileKeepNote",
+            "introducedBy": "Mission 27",
+            "note": "States that kept records may return to the account.",
+            "registered": true,
+            "captured": {
+              "en": "This syncs your local saved scholarships to your account as new saves. Records from before the erasure may return to your account.",
+              "fa": "\u0628\u0627 \u0627\u06cc\u0646 \u06a9\u0627\u0631 \u0628\u0648\u0631\u0633\u06cc\u0647\u200c\u0647\u0627\u06cc \u0630\u062e\u06cc\u0631\u0647\u200c\u0634\u062f\u0647\u0654 \u0645\u062d\u0644\u06cc \u0628\u0647\u200c\u0639\u0646\u0648\u0627\u0646 \u0630\u062e\u06cc\u0631\u0647\u200c\u0647\u0627\u06cc \u062a\u0627\u0632\u0647 \u0628\u0627 \u062d\u0633\u0627\u0628 \u0634\u0645\u0627 \u0647\u0645\u06af\u0627\u0645 \u0645\u06cc\u200c\u0634\u0648\u0646\u062f. \u0645\u0645\u06a9\u0646 \u0627\u0633\u062a \u0645\u0648\u0627\u0631\u062f \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u067e\u06cc\u0634 \u0627\u0632 \u062d\u0630\u0641 \u062f\u0648\u0628\u0627\u0631\u0647 \u062f\u0631 \u062d\u0633\u0627\u0628 \u0634\u0645\u0627 \u0638\u0627\u0647\u0631 \u0634\u0648\u0646\u062f.",
+              "ps": "\u062f \u062f\u06d0 \u067e\u0647 \u06a9\u0648\u0644\u0648 \u0633\u0631\u0647 \u0633\u062a\u0627\u0633\u0648 \u0645\u062d\u0644\u064a \u0633\u0627\u062a\u0644 \u0634\u0648\u064a \u0628\u0648\u0631\u0633\u0648\u0646\u0647 \u062f \u0646\u0648\u06cc\u0648 \u0633\u0627\u062a\u0644\u0648 \u067e\u0647 \u062a\u0648\u06ab\u0647 \u0644\u0647 \u062d\u0633\u0627\u0628 \u0633\u0631\u0647 \u0647\u0645\u063a\u0696\u064a \u06a9\u06d0\u0696\u064a. \u069a\u0627\u064a\u064a \u0644\u0647 \u0693\u0646\u06ab\u06d0\u062f\u0648 \u0645\u062e\u06a9\u06d0 \u0645\u0648\u0627\u0631\u062f \u0628\u06cc\u0631\u062a\u0647 \u0633\u062a\u0627\u0633\u0648 \u062d\u0633\u0627\u0628 \u062a\u0647 \u0631\u0627\u0634\u064a."
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/dashboard-copy.js",
+            "key": "savedReconcileDiscard",
+            "introducedBy": "Mission 27",
+            "note": "Destructive-looking choice button.",
+            "registered": true,
+            "captured": {
+              "en": "Discard local saved scholarships",
+              "fa": "\u062d\u0630\u0641 \u0628\u0648\u0631\u0633\u06cc\u0647\u200c\u0647\u0627\u06cc \u0630\u062e\u06cc\u0631\u0647\u200c\u0634\u062f\u0647\u0654 \u0645\u062d\u0644\u06cc",
+              "ps": "\u0645\u062d\u0644\u064a \u0633\u0627\u062a\u0644 \u0634\u0648\u064a \u0628\u0648\u0631\u0633\u0648\u0646\u0647 \u0693\u0646\u06ab\u0648\u0644"
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/dashboard-copy.js",
+            "key": "savedReconcileDiscardNote",
+            "introducedBy": "Mission 27",
+            "note": "States that discarding never changes the server account.",
+            "registered": true,
+            "captured": {
+              "en": "This removes the saved scholarships from this device only. Your account on the server is not changed.",
+              "fa": "\u0627\u06cc\u0646 \u06a9\u0627\u0631 \u0641\u0642\u0637 \u0641\u0647\u0631\u0633\u062a \u0630\u062e\u06cc\u0631\u0647\u200c\u0634\u062f\u0647\u200c\u0647\u0627 \u0631\u0627 \u0627\u0632 \u0627\u06cc\u0646 \u062f\u0633\u062a\u06af\u0627\u0647 \u062d\u0630\u0641 \u0645\u06cc\u200c\u06a9\u0646\u062f. \u062d\u0633\u0627\u0628 \u0634\u0645\u0627 \u062f\u0631 \u0633\u0631\u0648\u0631 \u062a\u063a\u06cc\u06cc\u0631 \u0646\u0645\u06cc\u200c\u06a9\u0646\u062f.",
+              "ps": "\u062f\u0627 \u06cc\u0648\u0627\u0632\u06d0 \u0644\u0647 \u062f\u06d0 \u0648\u0633\u06cc\u0644\u06d0 \u0685\u062e\u0647 \u0633\u0627\u062a\u0644 \u0634\u0648\u064a \u0628\u0648\u0631\u0633\u0648\u0646\u0647 \u0693\u0646\u06ab\u0648\u064a. \u067e\u0647 \u0633\u0631\u0648\u0631 \u06a9\u06d0 \u0633\u062a\u0627\u0633\u0648 \u062d\u0633\u0627\u0628 \u0646\u0647 \u0628\u062f\u0644\u06d0\u0696\u064a."
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/dashboard-copy.js",
+            "key": "accessUnverifiedTitle",
+            "introducedBy": "Mission 27",
+            "note": "Restricted dashboard notice for an unverified email.",
+            "registered": true,
+            "captured": {
+              "en": "Verify your email to continue",
+              "fa": "\u0628\u0631\u0627\u06cc \u0627\u062f\u0627\u0645\u0647 \u0646\u0634\u0627\u0646\u06cc \u0627\u06cc\u0645\u06cc\u0644 \u0631\u0627 \u062a\u0623\u06cc\u06cc\u062f \u06a9\u0646\u06cc\u062f",
+              "ps": "\u062f \u062f\u0648\u0627\u0645 \u0644\u067e\u0627\u0631\u0647 \u062e\u067e\u0644 \u0628\u0631\u06d0\u069a\u0646\u0627\u0644\u06cc\u06a9 \u062a\u0627\u06cc\u06cc\u062f \u06a9\u0693\u0626"
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/dashboard-copy.js",
+            "key": "accessUnverifiedBody",
+            "introducedBy": "Mission 27",
+            "note": "Separates email verification from pilot enrolment.",
+            "registered": true,
+            "captured": {
+              "en": "Your sign-in worked, but your email address is not verified yet. Open the verification link sent to your email, then select \u201cI have verified it\u201d. Dashboard tools open only after email verification and pilot enrolment.",
+              "fa": "\u0648\u0631\u0648\u062f \u0634\u0645\u0627 \u0645\u0648\u0641\u0642 \u0628\u0648\u062f\u060c \u0627\u0645\u0627 \u0646\u0634\u0627\u0646\u06cc \u0627\u06cc\u0645\u06cc\u0644 \u0647\u0646\u0648\u0632 \u062a\u0623\u06cc\u06cc\u062f \u0646\u0634\u062f\u0647 \u0627\u0633\u062a. \u067e\u06cc\u0648\u0646\u062f \u062a\u0623\u06cc\u06cc\u062f\u06cc \u0631\u0627 \u06a9\u0647 \u0628\u0647 \u0627\u06cc\u0645\u06cc\u0644 \u0634\u0645\u0627 \u0641\u0631\u0633\u062a\u0627\u062f\u06cc\u0645 \u0628\u0627\u0632 \u06a9\u0646\u06cc\u062f \u0648 \u0633\u067e\u0633 \u00ab\u062a\u0623\u06cc\u06cc\u062f \u06a9\u0631\u062f\u0647\u200c\u0627\u0645\u00bb \u0631\u0627 \u0628\u0632\u0646\u06cc\u062f. \u0627\u0628\u0632\u0627\u0631\u0647\u0627\u06cc \u062f\u0627\u0634\u0628\u0648\u0631\u062f \u0641\u0642\u0637 \u067e\u0633 \u0627\u0632 \u062a\u0623\u06cc\u06cc\u062f \u0627\u06cc\u0645\u06cc\u0644 \u0648 \u062b\u0628\u062a \u062f\u0631 \u0628\u0631\u0646\u0627\u0645\u0647\u0654 \u0622\u0632\u0645\u0627\u06cc\u0634\u06cc \u0628\u0627\u0632 \u0645\u06cc\u200c\u0634\u0648\u0646\u062f.",
+              "ps": "\u0646\u0646\u0648\u062a\u0644 \u0628\u0631\u06cc\u0627\u0644\u064a \u0634\u0648\u060c \u062e\u0648 \u0633\u062a\u0627\u0633\u0648 \u0628\u0631\u06d0\u069a\u0646\u0627\u0644\u06cc\u06a9 \u067e\u062a\u0647 \u0644\u0627 \u0646\u0647 \u062f\u0647 \u062a\u0627\u06cc\u06cc\u062f \u0634\u0648\u06d0. \u0647\u063a\u0647 \u062a\u0627\u06cc\u06cc\u062f\u064a \u0644\u06cc\u0646\u06a9 \u067e\u0631\u0627\u0646\u06cc\u0632\u0626 \u0686\u06d0 \u0633\u062a\u0627\u0633\u0648 \u0628\u0631\u06d0\u069a\u0646\u0627\u0644\u06cc\u06a9 \u062a\u0647 \u0644\u06d0\u0696\u0644 \u0634\u0648\u06cc\u060c \u0628\u06cc\u0627 \u00ab\u0645\u0627 \u062a\u0627\u06cc\u06cc\u062f \u06a9\u0693\u06cc\u00bb \u0648\u067c\u0627\u06a9\u0626. \u062f \u0689\u0634\u0628\u0648\u0631\u0689 \u0648\u0633\u0627\u06cc\u0644 \u06cc\u0648\u0627\u0632\u06d0 \u0644\u0647 \u0628\u0631\u06d0\u069a\u0646\u0627\u0644\u06cc\u06a9 \u062a\u0627\u06cc\u06cc\u062f \u0627\u0648 \u0627\u0632\u0645\u06d0\u069a\u062a\u064a \u067e\u0631\u0648\u06ab\u0631\u0627\u0645 \u06a9\u06d0 \u0644\u0647 \u062b\u0628\u062a \u0648\u0631\u0648\u0633\u062a\u0647 \u062e\u0644\u0627\u0635\u06d0\u0696\u064a."
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/dashboard-copy.js",
+            "key": "accessNotEnrolledTitle",
+            "introducedBy": "Mission 27",
+            "note": "Restricted dashboard notice for a verified but unenrolled account.",
+            "registered": true,
+            "captured": {
+              "en": "This account is not enrolled in the pilot",
+              "fa": "\u0627\u06cc\u0646 \u062d\u0633\u0627\u0628 \u062f\u0631 \u0628\u0631\u0646\u0627\u0645\u0647\u0654 \u0622\u0632\u0645\u0627\u06cc\u0634\u06cc \u062b\u0628\u062a \u0646\u0634\u062f\u0647 \u0627\u0633\u062a",
+              "ps": "\u062f\u0627 \u062d\u0633\u0627\u0628 \u067e\u0647 \u0627\u0632\u0645\u06d0\u069a\u062a\u064a \u067e\u0631\u0648\u06ab\u0631\u0627\u0645 \u06a9\u06d0 \u0646\u0647 \u062f\u06cc \u062b\u0628\u062a \u0634\u0648\u06cc"
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/dashboard-copy.js",
+            "key": "accessNotEnrolledBody",
+            "introducedBy": "Mission 27",
+            "note": "Names the private tools that stay closed.",
+            "registered": true,
+            "captured": {
+              "en": "Your email is verified, but this account is not enrolled in the invitation-only pilot. Private tools, saved account sync and documents stay off. Ask the person who invited you to enrol this exact address, then select \u201cCheck pilot access\u201d.",
+              "fa": "\u0627\u06cc\u0645\u06cc\u0644 \u0634\u0645\u0627 \u062a\u0623\u06cc\u06cc\u062f \u0634\u062f\u0647 \u0627\u0633\u062a\u060c \u0627\u0645\u0627 \u0627\u06cc\u0646 \u062d\u0633\u0627\u0628 \u062f\u0631 \u0628\u0631\u0646\u0627\u0645\u0647\u0654 \u0622\u0632\u0645\u0627\u06cc\u0634\u06cc \u062f\u0639\u0648\u062a\u06cc \u062b\u0628\u062a \u0646\u0634\u062f\u0647 \u0627\u0633\u062a. \u0627\u0628\u0632\u0627\u0631\u0647\u0627\u06cc \u062e\u0635\u0648\u0635\u06cc\u060c \u0647\u0645\u06af\u0627\u0645\u200c\u0633\u0627\u0632\u06cc \u062d\u0633\u0627\u0628 \u0648 \u0627\u0633\u0646\u0627\u062f \u062e\u0627\u0645\u0648\u0634 \u0645\u06cc\u200c\u0645\u0627\u0646\u0646\u062f. \u0627\u0632 \u06a9\u0633\u06cc \u06a9\u0647 \u0634\u0645\u0627 \u0631\u0627 \u062f\u0639\u0648\u062a \u06a9\u0631\u062f\u0647 \u0628\u062e\u0648\u0627\u0647\u06cc\u062f \u0647\u0645\u06cc\u0646 \u0646\u0634\u0627\u0646\u06cc \u0631\u0627 \u062b\u0628\u062a \u06a9\u0646\u062f \u0648 \u0633\u067e\u0633 \u00ab\u0628\u0631\u0631\u0633\u06cc \u062f\u0648\u0628\u0627\u0631\u0647\u0654 \u062f\u0633\u062a\u0631\u0633\u06cc \u0622\u0632\u0645\u0627\u06cc\u0634\u06cc\u00bb \u0631\u0627 \u0628\u0632\u0646\u06cc\u062f.",
+              "ps": "\u0633\u062a\u0627\u0633\u0648 \u0628\u0631\u06d0\u069a\u0646\u0627\u0644\u06cc\u06a9 \u062a\u0627\u06cc\u06cc\u062f \u0634\u0648\u06cc\u060c \u062e\u0648 \u062f\u0627 \u062d\u0633\u0627\u0628 \u067e\u0647 \u0628\u0644\u0646\u06d0 \u0627\u0632\u0645\u06d0\u069a\u062a\u064a \u067e\u0631\u0648\u06ab\u0631\u0627\u0645 \u06a9\u06d0 \u0646\u0647 \u062f\u06cc \u062b\u0628\u062a \u0634\u0648\u06cc. \u0634\u062e\u0635\u064a \u0648\u0633\u0627\u06cc\u0644\u060c \u062f \u062d\u0633\u0627\u0628 \u0647\u0645\u063a\u0696\u064a \u0627\u0648 \u0627\u0633\u0646\u0627\u062f \u0628\u0646\u062f\u06d0 \u067e\u0627\u062a\u06d0 \u06a9\u06d0\u0696\u064a. \u0644\u0647 \u0647\u063a\u0647 \u0686\u0627 \u0648\u063a\u0648\u0627\u0693\u0626 \u0686\u06d0 \u062a\u0627\u0633\u0648 \u06cc\u06d0 \u0628\u0644\u0644\u064a \u062f\u064a \u0647\u0645\u062f\u0627 \u067e\u062a\u0647 \u062b\u0628\u062a \u06a9\u0693\u064a\u060c \u0628\u06cc\u0627 \u00ab\u062f \u0627\u0632\u0645\u06d0\u069a\u062a\u064a \u0644\u0627\u0633\u0631\u0633\u064a \u0628\u06cc\u0627 \u06a9\u062a\u0646\u0647\u00bb \u0648\u067c\u0627\u06a9\u0626."
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/dashboard-copy.js",
+            "key": "accessCheckingTitle",
+            "introducedBy": "Mission 27",
+            "note": "Transient capability-check notice.",
+            "registered": true,
+            "captured": {
+              "en": "Checking pilot access\u2026",
+              "fa": "\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633\u06cc \u062f\u0633\u062a\u0631\u0633\u06cc \u0622\u0632\u0645\u0627\u06cc\u0634\u06cc\u2026",
+              "ps": "\u0627\u0632\u0645\u06d0\u069a\u062a\u064a \u0644\u0627\u0633\u0631\u0633\u06cc \u06a9\u062a\u0644 \u06a9\u06d0\u0696\u064a\u2026"
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/dashboard-copy.js",
+            "key": "accessCheckingBody",
+            "introducedBy": "Mission 27",
+            "note": "Transient capability-check explanation.",
+            "registered": true,
+            "captured": {
+              "en": "Waiting for the BursYar server to confirm whether this account is enrolled in the pilot. If the server does not answer, check your connection and try again.",
+              "fa": "\u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u067e\u0627\u0633\u062e \u0633\u0631\u0648\u0631 \u0628\u0648\u0631\u0633\u200c\u06cc\u0627\u0631 \u0628\u0631\u0627\u06cc \u062a\u0623\u06cc\u06cc\u062f \u062b\u0628\u062a \u0627\u06cc\u0646 \u062d\u0633\u0627\u0628 \u062f\u0631 \u0628\u0631\u0646\u0627\u0645\u0647\u0654 \u0622\u0632\u0645\u0627\u06cc\u0634\u06cc. \u0627\u06af\u0631 \u0633\u0631\u0648\u0631 \u067e\u0627\u0633\u062e \u0646\u062f\u0627\u062f\u060c \u0627\u062a\u0635\u0627\u0644 \u062e\u0648\u062f \u0631\u0627 \u0628\u0631\u0631\u0633\u06cc \u06a9\u0646\u06cc\u062f \u0648 \u062f\u0648\u0628\u0627\u0631\u0647 \u062a\u0644\u0627\u0634 \u06a9\u0646\u06cc\u062f.",
+              "ps": "\u062f \u0628\u0648\u0631\u0633\u200c\u06cc\u0627\u0631 \u0633\u0631\u0648\u0631 \u0681\u0648\u0627\u0628 \u062a\u0647 \u0627\u0646\u062a\u0638\u0627\u0631 \u06a9\u06d0\u0696\u064a \u0686\u06d0 \u062f\u0627 \u062d\u0633\u0627\u0628 \u067e\u0647 \u0627\u0632\u0645\u06d0\u069a\u062a\u064a \u067e\u0631\u0648\u06ab\u0631\u0627\u0645 \u06a9\u06d0 \u062b\u0628\u062a \u062f\u06cc \u06a9\u0647 \u0646\u0647. \u06a9\u0647 \u0633\u0631\u0648\u0631 \u0681\u0648\u0627\u0628 \u0648\u0631\u0646\u0647 \u06a9\u0693\u060c \u062e\u067e\u0644\u0647 \u0627\u0693\u06cc\u06a9\u0647 \u0648\u06ab\u0648\u0631\u0626 \u0627\u0648 \u0628\u06cc\u0627 \u0647\u0685\u0647 \u0648\u06a9\u0693\u0626."
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/dashboard-copy.js",
+            "key": "accessUnavailableTitle",
+            "introducedBy": "Mission 27",
+            "note": "Server did not confirm pilot enrolment.",
+            "registered": true,
+            "captured": {
+              "en": "Pilot access could not be confirmed",
+              "fa": "\u062f\u0633\u062a\u0631\u0633\u06cc \u0622\u0632\u0645\u0627\u06cc\u0634\u06cc \u062a\u0623\u06cc\u06cc\u062f \u0646\u0634\u062f",
+              "ps": "\u0627\u0632\u0645\u06d0\u069a\u062a\u064a \u0644\u0627\u0633\u0631\u0633\u06cc \u062a\u0627\u06cc\u06cc\u062f \u0646\u0647 \u0634\u0648"
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/dashboard-copy.js",
+            "key": "accessUnavailableBody",
+            "introducedBy": "Mission 27",
+            "note": "Retry guidance for an unconfirmed capability check.",
+            "registered": true,
+            "captured": {
+              "en": "The dashboard could not check whether this account is enrolled in the pilot. Check your connection, then try again.",
+              "fa": "\u062f\u0627\u0634\u0628\u0648\u0631\u062f \u0646\u062a\u0648\u0627\u0646\u0633\u062a \u0628\u0631\u0631\u0633\u06cc \u06a9\u0646\u062f \u06a9\u0647 \u0627\u06cc\u0646 \u062d\u0633\u0627\u0628 \u062f\u0631 \u0628\u0631\u0646\u0627\u0645\u0647\u0654 \u0622\u0632\u0645\u0627\u06cc\u0634\u06cc \u062b\u0628\u062a \u0634\u062f\u0647 \u0627\u0633\u062a \u06cc\u0627 \u0646\u0647. \u0627\u062a\u0635\u0627\u0644 \u062e\u0648\u062f \u0631\u0627 \u0628\u0631\u0631\u0633\u06cc \u06a9\u0646\u06cc\u062f \u0648 \u062f\u0648\u0628\u0627\u0631\u0647 \u062a\u0644\u0627\u0634 \u06a9\u0646\u06cc\u062f.",
+              "ps": "\u0689\u0634\u0628\u0648\u0631\u0689 \u0648\u0646\u0647 \u06a9\u0648\u0644\u06cc \u0648\u06ab\u0648\u0631\u064a \u0686\u06d0 \u062f\u0627 \u062d\u0633\u0627\u0628 \u067e\u0647 \u0627\u0632\u0645\u06d0\u069a\u062a\u064a \u067e\u0631\u0648\u06ab\u0631\u0627\u0645 \u06a9\u06d0 \u062b\u0628\u062a \u062f\u06cc \u06a9\u0647 \u0646\u0647. \u062e\u067e\u0644\u0647 \u0627\u0693\u06cc\u06a9\u0647 \u0648\u06ab\u0648\u0631\u0626\u060c \u0628\u06cc\u0627 \u0647\u0685\u0647 \u0648\u06a9\u0693\u0626."
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/dashboard-copy.js",
+            "key": "accessAccountNote",
+            "introducedBy": "Mission 27",
+            "note": "Says what stays available while private tools are closed.",
+            "registered": true,
+            "captured": {
+              "en": "Private profile details, data download and deletion open only after the server confirms pilot enrolment. Your sign-in and verification settings stay available here.",
+              "fa": "\u062c\u0632\u0626\u06cc\u0627\u062a \u062e\u0635\u0648\u0635\u06cc \u067e\u0631\u0648\u0641\u0627\u06cc\u0644\u060c \u062f\u0627\u0646\u0644\u0648\u062f \u062f\u0627\u062f\u0647\u200c\u0647\u0627 \u0648 \u062d\u0630\u0641 \u0627\u0637\u0644\u0627\u0639\u0627\u062a \u0641\u0642\u0637 \u067e\u0633 \u0627\u0632 \u062a\u0623\u06cc\u06cc\u062f \u062b\u0628\u062a \u062f\u0631 \u0628\u0631\u0646\u0627\u0645\u0647\u0654 \u0622\u0632\u0645\u0627\u06cc\u0634\u06cc \u062a\u0648\u0633\u0637 \u0633\u0631\u0648\u0631 \u0628\u0627\u0632 \u0645\u06cc\u200c\u0634\u0648\u0646\u062f. \u062a\u0646\u0638\u06cc\u0645\u0627\u062a \u0648\u0631\u0648\u062f \u0648 \u062a\u0623\u06cc\u06cc\u062f \u0634\u0645\u0627 \u0647\u0645\u06cc\u0646\u200c\u062c\u0627 \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0627\u0633\u062a.",
+              "ps": "\u062f \u067e\u0631\u0648\u0641\u0627\u06cc\u0644 \u0634\u062e\u0635\u064a \u062a\u0648\u0636\u06cc\u062d\u0627\u062a\u060c \u062f \u0645\u0639\u0644\u0648\u0645\u0627\u062a\u0648 \u0689\u0627\u0648\u0646\u0644\u0648\u0689 \u0627\u0648 \u062d\u0630\u0641 \u06cc\u0648\u0627\u0632\u06d0 \u0647\u063a\u0647 \u0648\u062e\u062a \u062e\u0644\u0627\u0635\u06d0\u0696\u064a \u0686\u06d0 \u0633\u0631\u0648\u0631 \u067e\u0647 \u0627\u0632\u0645\u06d0\u069a\u062a\u064a \u067e\u0631\u0648\u06ab\u0631\u0627\u0645 \u06a9\u06d0 \u062b\u0628\u062a \u062a\u0627\u06cc\u06cc\u062f \u06a9\u0693\u064a. \u0633\u062a\u0627\u0633\u0648 \u062f \u0646\u0646\u0648\u062a\u0644\u0648 \u0627\u0648 \u062a\u0627\u06cc\u06cc\u062f \u062a\u0646\u0638\u06cc\u0645\u0627\u062a \u062f\u0644\u062a\u0647 \u0644\u0627\u0633\u0631\u0633\u06cc \u0648\u0693 \u067e\u0627\u062a\u06d0 \u06a9\u06d0\u0696\u064a."
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/dashboard-copy.js",
+            "key": "planTaskMarkDone",
+            "introducedBy": "pre-Mission 27",
+            "note": "Task-state button label; unregistered and misspelt until M31-P04.",
+            "registered": true,
+            "captured": {
+              "en": "Mark task complete",
+              "fa": "\u0639\u0644\u0627\u0645\u062a\u200c\u06af\u0630\u0627\u0631\u06cc \u06a9\u0627\u0631 \u0628\u0647\u200c\u0639\u0646\u0648\u0627\u0646 \u0627\u0646\u062c\u0627\u0645\u200c\u0634\u062f\u0647",
+              "ps": "\u06a9\u0627\u0631 \u0628\u0634\u067e\u0693 \u0648\u069a\u0627\u06cc\u0626"
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/dashboard-copy.js",
+            "key": "planTaskMarkOpen",
+            "introducedBy": "pre-Mission 27",
+            "note": "Task-state button label; unregistered and misspelt until M31-P04.",
+            "registered": true,
+            "captured": {
+              "en": "Mark task incomplete",
+              "fa": "\u0639\u0644\u0627\u0645\u062a\u200c\u06af\u0630\u0627\u0631\u06cc \u06a9\u0627\u0631 \u0628\u0647\u200c\u0639\u0646\u0648\u0627\u0646 \u0627\u0646\u062c\u0627\u0645\u200c\u0646\u0634\u062f\u0647",
+              "ps": "\u06a9\u0627\u0631 \u0646\u0627\u0628\u0634\u067e\u0693 \u0648\u069a\u0627\u06cc\u0626"
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/auth-status.js",
+            "key": "verificationTooManyTitle",
+            "introducedBy": "Mission 27",
+            "note": "Authentication cooldown heading.",
+            "registered": true,
+            "captured": {
+              "en": "Please wait before requesting another verification email",
+              "fa": "\u067e\u06cc\u0634 \u0627\u0632 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u062f\u0648\u0628\u0627\u0631\u0647\u0654 \u0627\u06cc\u0645\u06cc\u0644 \u062a\u0623\u06cc\u06cc\u062f \u06a9\u0645\u06cc \u0635\u0628\u0631 \u06a9\u0646\u06cc\u062f",
+              "ps": "\u062f \u0628\u0644 \u062a\u0627\u06cc\u06cc\u062f \u0628\u0631\u06d0\u069a\u0646\u0627\u0644\u06cc\u06a9 \u063a\u0648\u069a\u062a\u0646\u06d0 \u062f\u0645\u062e\u0647 \u0644\u0696 \u0635\u0628\u0631 \u0648\u06a9\u0693\u0626"
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/auth-status.js",
+            "key": "verificationTooManyBody",
+            "introducedBy": "Mission 27",
+            "note": "Cooldown guidance; must not invite an immediate retry.",
+            "registered": true,
+            "captured": {
+              "en": "The verification service received too many requests for ${email}. Wait a few minutes before requesting another link. If an earlier email arrived, open its link and select \u201cI have verified it\u201d.",
+              "fa": "\u0633\u0631\u0648\u06cc\u0633 \u062a\u0623\u06cc\u06cc\u062f \u062f\u0631\u062e\u0648\u0627\u0633\u062a\u200c\u0647\u0627\u06cc \u0628\u06cc\u0634 \u0627\u0632 \u062d\u062f \u0628\u0631\u0627\u06cc ${email} \u062f\u0631\u06cc\u0627\u0641\u062a \u06a9\u0631\u062f. \u0686\u0646\u062f \u062f\u0642\u06cc\u0642\u0647 \u0635\u0628\u0631 \u06a9\u0646\u06cc\u062f \u0648 \u0633\u067e\u0633 \u067e\u06cc\u0648\u0646\u062f \u062a\u0627\u0632\u0647 \u0628\u062e\u0648\u0627\u0647\u06cc\u062f. \u0627\u06af\u0631 \u0627\u06cc\u0645\u06cc\u0644 \u0642\u0628\u0644\u06cc \u0631\u0633\u06cc\u062f\u0647 \u0627\u0633\u062a\u060c \u067e\u06cc\u0648\u0646\u062f \u0622\u0646 \u0631\u0627 \u0628\u0627\u0632 \u06a9\u0646\u06cc\u062f \u0648 \u00ab\u062a\u0623\u06cc\u06cc\u062f \u06a9\u0631\u062f\u0647\u200c\u0627\u0645\u00bb \u0631\u0627 \u0628\u0632\u0646\u06cc\u062f.",
+              "ps": "\u062f \u062a\u0627\u06cc\u06cc\u062f \u062e\u062f\u0645\u062a \u062f ${email} \u0644\u067e\u0627\u0631\u0647 \u0689\u06d0\u0631\u06d0 \u063a\u0648\u069a\u062a\u0646\u06d0 \u062a\u0631\u0644\u0627\u0633\u0647 \u06a9\u0693\u06d0. \u0685\u0648 \u062f\u0642\u06cc\u0642\u06d0 \u0635\u0628\u0631 \u0648\u06a9\u0693\u0626\u060c \u0628\u06cc\u0627 \u0628\u0644 \u0644\u06cc\u0646\u06a9 \u0648\u063a\u0648\u0627\u0693\u0626. \u06a9\u0647 \u0645\u062e\u06a9\u06cc\u0646\u06cc \u0628\u0631\u06d0\u069a\u0646\u0627\u0644\u06cc\u06a9 \u062f\u0631 \u0631\u0633\u06d0\u062f\u0644\u06cc \u0648\u064a\u060c \u0644\u06cc\u0646\u06a9 \u06cc\u06d0 \u067e\u0631\u0627\u0646\u06cc\u0632\u0626 \u0627\u0648 \u00ab\u0645\u0627 \u062a\u0627\u06cc\u06cc\u062f \u06a9\u0693\u06cc\u00bb \u0648\u067c\u0627\u06a9\u0626."
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/documents.js",
+            "key": "pdfPasswordProtected",
+            "introducedBy": "Mission 27",
+            "note": "Distinct error for an encrypted PDF.",
+            "registered": true,
+            "captured": {
+              "en": "This PDF is password-protected. Remove the password or export an unlocked copy, then try again. BursYar cannot open encrypted PDFs.",
+              "fa": "\u0627\u06cc\u0646 PDF \u0628\u0627 \u06af\u0630\u0631\u0648\u0627\u0698\u0647 \u0645\u062d\u0627\u0641\u0638\u062a \u0645\u06cc\u200c\u0634\u0648\u062f. \u06af\u0630\u0631\u0648\u0627\u0698\u0647 \u0631\u0627 \u062d\u0630\u0641 \u06a9\u0646\u06cc\u062f \u06cc\u0627 \u0646\u0633\u062e\u0647\u0654 \u0628\u062f\u0648\u0646 \u0642\u0641\u0644 \u0635\u0627\u062f\u0631 \u06a9\u0646\u06cc\u062f \u0648 \u062f\u0648\u0628\u0627\u0631\u0647 \u062a\u0644\u0627\u0634 \u06a9\u0646\u06cc\u062f. \u0628\u0648\u0631\u0633\u200c\u06cc\u0627\u0631 \u0646\u0645\u06cc\u200c\u062a\u0648\u0627\u0646\u062f PDF\u0647\u0627\u06cc \u0631\u0645\u0632\u06af\u0630\u0627\u0631\u06cc\u200c\u0634\u062f\u0647 \u0631\u0627 \u0628\u0627\u0632 \u06a9\u0646\u062f.",
+              "ps": "\u062f\u0627 PDF \u067e\u0647 \u062a\u06d0\u0631\u0646\u0648\u0633\u0647 \u062e\u0648\u0646\u062f\u064a \u062f\u06cc. \u062a\u06d0\u0631\u0646\u0648\u0633\u0647 \u0644\u0631\u06d0 \u06a9\u0693\u0626 \u06cc\u0627 \u0628\u06d0 \u0642\u0641\u0644\u06d0 \u06a9\u0627\u067e\u064a \u062c\u0648\u0693\u0647 \u06a9\u0693\u0626\u060c \u0628\u06cc\u0627 \u0628\u06cc\u0627 \u0647\u0685\u0647 \u0648\u06a9\u0693\u0626. \u0628\u0648\u0631\u0633\u200c\u06cc\u0627\u0631 \u062f \u0631\u0645\u0632 \u0634\u0648\u06cc\u0648 PDF\u0648\u0646\u0648 \u062e\u0644\u0627\u0635\u0648\u0644 \u0646\u0634\u064a \u06a9\u0648\u0644\u06cc."
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/documents.js",
+            "key": "renderScanPage",
+            "introducedBy": "Mission 27",
+            "note": "OCR rendering progress with {page} and {total} numerals.",
+            "registered": true,
+            "captured": {
+              "en": "Rendering scan page {page} of {total}\u2026",
+              "fa": "\u0622\u0645\u0627\u062f\u0647\u200c\u0633\u0627\u0632\u06cc \u0635\u0641\u062d\u0647\u0654 \u0627\u0633\u06a9\u0646\u200c\u0634\u062f\u0647\u0654 {page} \u0627\u0632 {total}\u2026",
+              "ps": "\u062f {total} \u0633\u06a9\u0646 \u067e\u0627\u06bc\u0648 \u0644\u0647 {page} \u067e\u0627\u06bc\u0647 \u0627\u0646\u0681\u0648\u0631 \u06a9\u0648\u0644 \u06a9\u06d0\u0696\u064a\u2026"
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/documents.js",
+            "key": "extractOcrProgress",
+            "introducedBy": "Mission 27",
+            "note": "OCR reading progress with {page} and {total} numerals.",
+            "registered": true,
+            "captured": {
+              "en": "Reading scan page {page} of {total}\u2026",
+              "fa": "\u062e\u0648\u0627\u0646\u062f\u0646 \u0635\u0641\u062d\u0647\u0654 \u0627\u0633\u06a9\u0646\u200c\u0634\u062f\u0647\u0654 {page} \u0627\u0632 {total}\u2026",
+              "ps": "\u062f {total} \u0633\u06a9\u0646 \u067e\u0627\u06bc\u0648 \u0644\u0647 {page} \u067e\u0627\u06bc\u0647 \u0644\u0648\u0633\u062a\u0644 \u06a9\u06d0\u0696\u064a\u2026"
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/documents.js",
+            "key": "extractProgress",
+            "introducedBy": "pre-Mission 27",
+            "note": "Text extraction progress; the page-count surface the Pashto numeral finding was observed on.",
+            "registered": true,
+            "captured": {
+              "en": "Extracting page {page} of {total}\u2026",
+              "fa": "\u0627\u0633\u062a\u062e\u0631\u0627\u062c \u0635\u0641\u062d\u0647\u0654 {page} \u0627\u0632 {total}\u2026",
+              "ps": "\u062f {total} \u067e\u0627\u06bc\u0648 \u0644\u0647 {page} \u067e\u0627\u06bc\u0647 \u0627\u06cc\u0633\u062a\u0644 \u06a9\u06d0\u0696\u064a\u2026"
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/documents.js",
+            "key": "partialExtraction",
+            "introducedBy": "Mission 27",
+            "note": "Partial-extraction notice with page words.",
+            "registered": true,
+            "captured": {
+              "en": "Partial extraction: only {pageWord} {pages} of {total} {aux} extracted. Other pages are not included.",
+              "fa": "\u0627\u0633\u062a\u062e\u0631\u0627\u062c \u062c\u0632\u0626\u06cc: \u0641\u0642\u0637 {pageWord} {pages} \u0627\u0632 {total} \u0627\u0633\u062a\u062e\u0631\u0627\u062c \u0634\u062f. \u0635\u0641\u062d\u0647\u200c\u0647\u0627\u06cc \u062f\u06cc\u06af\u0631 \u0634\u0627\u0645\u0644 \u0646\u06cc\u0633\u062a.",
+              "ps": "\u062c\u0632\u0648\u064a \u0627\u06cc\u0633\u062a\u0644: \u06cc\u0648\u0627\u0632\u06d0 {pageWord} {pages} \u0644\u0647 {total} {totalWord} \u0627\u06cc\u0633\u062a\u0644 \u0634\u0648\u06d0. \u0646\u0648\u0631\u06d0 \u067e\u0627\u06bc\u06d0 \u0646\u0647 \u062f\u064a \u0634\u0627\u0645\u0644\u06d0."
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/documents.js",
+            "key": "emptyPagesNote",
+            "introducedBy": "Mission 27",
+            "note": "Blank-page count notice.",
+            "registered": true,
+            "captured": {
+              "en": "{count} selected {pageWord} returned no text and {be} left blank.",
+              "fa": "{count} {pageWord} \u0627\u0646\u062a\u062e\u0627\u0628\u200c\u0634\u062f\u0647 \u0645\u062a\u0646\u06cc \u0646\u062f\u0627\u0634\u062a \u0648 \u062e\u0627\u0644\u06cc \u0645\u0627\u0646\u062f\u0647 \u0627\u0633\u062a.",
+              "ps": "{count} \u067c\u0627\u06a9\u0644 \u0634\u0648\u06d0 {pageWord} \u0645\u062a\u0646 \u0648\u0646\u0647 \u0644\u0631\u0644 \u0627\u0648 \u062e\u0627\u0644\u064a \u067e\u0627\u062a\u06d0 \u0634\u0648\u06d0."
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/documents.js",
+            "key": "pageProvenance",
+            "introducedBy": "Mission 27",
+            "note": "Per-page provenance line.",
+            "registered": true,
+            "captured": {
+              "en": "PDF: {total} {pageWord} \u00b7 extracted {selected} ({mode})",
+              "fa": "PDF: {total} {pageWord} \u00b7 \u0627\u0633\u062a\u062e\u0631\u0627\u062c\u200c\u0634\u062f\u0647: {selected} ({mode})",
+              "ps": "PDF: {total} {pageWord} \u00b7 \u0627\u06cc\u0633\u062a\u0644 \u0634\u0648\u06d0: {selected} ({mode})"
+            },
+            "captureProblem": null
+          },
+          {
+            "source": "src/home-copy.js",
+            "key": "paperAria",
+            "registeredAs": "instrument.paperAria",
+            "introducedBy": "Mission 31",
+            "note": "Accessible name of the hero instrument's sample-transcript image, localized in EN, FA and PS (M31-P12); registered in Mission 32 as instrument.paperAria.",
+            "registered": true,
+            "captured": {
+              "en": "Sample academic transcript from Kabul University",
+              "fa": "\u0646\u0645\u0648\u0646\u0647\u0654 \u062a\u0631\u0627\u0646\u0633\u06a9\u0631\u06cc\u067e\u062a \u062a\u062d\u0635\u06cc\u0644\u06cc \u0627\u0632 \u062f\u0627\u0646\u0634\u06af\u0627\u0647 \u06a9\u0627\u0628\u0644",
+              "ps": "\u062f \u06a9\u0627\u0628\u0644 \u067e\u0648\u0647\u0646\u062a\u0648\u0646 \u062f \u062a\u062d\u0635\u06cc\u0644\u064a \u06a9\u0627\u0631\u0646\u0627\u0645\u06d0 \u0628\u06d0\u0644\u06ab\u0647"
+            },
+            "captureProblem": null
+          }
+        ]
+      }
+    }
+  },
+  "devAuditAdvisories": {
+    "info": 0,
+    "low": 0,
+    "moderate": 14,
+    "high": 2,
+    "critical": 1,
+    "total": 17
+  },
+  "vercelSsoProbes": {
+    "GET /": {
+      "status": 302,
+      "ms": 261.5,
+      "location": "https://vercel.com/sso-api?url=https%3A%2F%2Fbursyar-git-work-mission32-final-r-840162-afghan-hub-s-projects.vercel.app%2F&nonce=<REDACTED>",
+      "body": "Protected by Vercel Authentication\nTo access this deployment with an authenticated Vercel CLI, run: vercel curl <deployment-url>\nWith an authorized Vercel MCP connection (https://mcp.vercel.com), call web_fetch_vercel_url with url set to the full deployment URL.\n"
+    },
+    "GET /health": {
+      "status": 302,
+      "ms": 137.7,
+      "location": "https://vercel.com/sso-api?url=https%3A%2F%2Fbursyar-git-work-mission32-final-r-840162-afghan-hub-s-projects.vercel.app%2Fhealth&nonce=<REDACTED>",
+      "body": "Protected by Vercel Authentication\nTo access this deployment with an authenticated Vercel CLI, run: vercel curl <deployment-url>\nWith an authorized Vercel MCP connection (https://mcp.vercel.com), call web_fetch_vercel_url with url set to the full deployment URL.\n"
+    },
+    "GET /api/me": {
+      "status": 302,
+      "ms": 77.3,
+      "location": "https://vercel.com/sso-api?url=https%3A%2F%2Fbursyar-git-work-mission32-final-r-840162-afghan-hub-s-projects.vercel.app%2Fapi%2Fme&nonce=<REDACTED>",
+      "body": "Protected by Vercel Authentication\nTo access this deployment with an authenticated Vercel CLI, run: vercel curl <deployment-url>\nWith an authorized Vercel MCP connection (https://mcp.vercel.com), call web_fetch_vercel_url with url set to the full deployment URL.\n"
+    }
+  },
+  "reviewHealth": {
+    "status": 200,
+    "ms": 310.8,
+    "location": null,
+    "body": "{\"ok\":true,\"capabilities\":{\"build\":{\"commit\":\"72d32c62caaceaf8d2a4ab7d202a22bf1d349f42\"},\"localAssessment\":{\"available\":true,\"externalInference\":false},\"sourceRetrieval\":{\"available\":true,\"trust\":\"public_web_unverified\"},\"documentStorage\":{\"available\":true,\"persistence\":\"sqlite\",\"scope\":\"review\"},\"p"
+  },
+  "originProbes": {
+    "candidate_origin_GET_me": {
+      "status": 403,
+      "ms": 140.5,
+      "location": null,
+      "body": "{\"error\":\"Origin denied\"}"
+    },
+    "candidate_origin_GET_documents": {
+      "status": 403,
+      "ms": 292.7,
+      "location": null,
+      "body": "{\"error\":\"Origin denied\"}"
+    },
+    "evil_origin_GET_me": {
+      "status": 403,
+      "ms": 120.3,
+      "location": null,
+      "body": "{\"error\":\"Origin denied\"}"
+    },
+    "prod_origin_GET_me": {
+      "status": 403,
+      "ms": 316.1,
+      "location": null,
+      "body": "{\"error\":\"Origin denied\"}"
+    },
+    "immutable_deploy_origin_GET_me": {
+      "status": 403,
+      "ms": 348.6,
+      "location": null,
+      "body": "{\"error\":\"Origin denied\"}"
+    }
+  },
+  "unauthPrivateRouteProbes_currentAllowedOrigin": {
+    "GET /api/me (no token)": {
+      "status": 401,
+      "ms": 137.2,
+      "location": null,
+      "body": "{\"error\":\"Sign in required\",\"code\":\"unauthorized\"}"
+    },
+    "GET /api/me (invalid bearer)": {
+      "status": 401,
+      "ms": 146.3,
+      "location": null,
+      "body": "{\"error\":\"Sign in required\",\"code\":\"unauthorized\"}"
+    },
+    "PUT /api/profile (no token)": {
+      "status": 401,
+      "ms": 132.5,
+      "location": null,
+      "body": "{\"error\":\"Sign in with an approved account\",\"code\":\"unauthorized\"}"
+    },
+    "GET /api/documents (no token)": {
+      "status": 401,
+      "ms": 291.2,
+      "location": null,
+      "body": "{\"error\":\"Sign in with an approved account\",\"code\":\"unauthorized\"}"
+    },
+    "GET /api/saved-scholarships (no token)": {
+      "status": 401,
+      "ms": 116.5,
+      "location": null,
+      "body": "{\"error\":\"Sign in with an approved account\",\"code\":\"unauthorized\"}"
+    },
+    "GET /api/plans (no token)": {
+      "status": 401,
+      "ms": 117.2,
+      "location": null,
+      "body": "{\"error\":\"Sign in with an approved account\",\"code\":\"unauthorized\"}"
+    },
+    "POST /api/evaluate (no token)": {
+      "status": 401,
+      "ms": 114.7,
+      "location": null,
+      "body": "{\"error\":\"Sign in with an approved account\",\"code\":\"unauthorized\"}"
+    },
+    "POST /api/analyze (no token)": {
+      "status": 401,
+      "ms": 124.7,
+      "location": null,
+      "body": "{\"error\":\"Sign in with an approved account\",\"code\":\"unauthorized\"}"
+    },
+    "DELETE /api/erase (no token)": {
+      "status": 401,
+      "ms": 114.4,
+      "location": null,
+      "body": "{\"error\":\"Sign in with an approved account\",\"code\":\"unauthorized\"}"
+    }
+  }
+}

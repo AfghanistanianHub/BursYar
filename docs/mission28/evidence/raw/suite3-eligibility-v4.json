@@ -1,0 +1,1826 @@
+{
+  "capturedAtUtc": "2026-12-24T01:19:02Z",
+  "scenarios": {
+    "missing_evidence": {
+      "scholarshipId": "sfu-communication-phd-2027",
+      "body": {
+        "languageEvidence": {
+          "state": "missing",
+          "usable": false
+        },
+        "summary": "unknown",
+        "enumeratedSummary": "unknown",
+        "results": [
+          {
+            "requirementId": "sfu-communication-degree-equivalency",
+            "type": "manual_review",
+            "document": null,
+            "status": "unknown",
+            "source": {
+              "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+              "excerpt": "a master\u2019s degree in communication or an equivalent degree in a social sciences or humanities program.",
+              "digest": "0cad2186cadc61f76b2cd2ae4023ad67891e0ddebd86cde288f1b18e21a21e2b"
+            },
+            "reason": "reviewed_rule_comparison",
+            "issuerAuthenticated": false
+          },
+          {
+            "requirementId": "sfu-communication-application-deadline",
+            "type": "manual_review",
+            "document": null,
+            "status": "unknown",
+            "source": {
+              "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+              "excerpt": "January 15, 2027",
+              "digest": "0cad2186cadc61f76b2cd2ae4023ad67891e0ddebd86cde288f1b18e21a21e2b"
+            },
+            "reason": "reviewed_rule_comparison",
+            "issuerAuthenticated": false
+          },
+          {
+            "requirementId": "sfu-communication-writing-samples",
+            "type": "manual_review",
+            "document": null,
+            "status": "unknown",
+            "source": {
+              "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+              "excerpt": "Two samples of scholarly writing.",
+              "digest": "0cad2186cadc61f76b2cd2ae4023ad67891e0ddebd86cde288f1b18e21a21e2b"
+            },
+            "reason": "reviewed_rule_comparison",
+            "issuerAuthenticated": false
+          }
+        ],
+        "externalInference": false,
+        "awardGuaranteed": false,
+        "coverage": "reviewed_enumerated_requirements_only",
+        "catalogueReadiness": "partially_reviewed",
+        "requiresHumanReview": true,
+        "sourceReview": {
+          "status": "approved",
+          "sourceVerification": "official_source_reviewed",
+          "reviewer": "engineering_source_check_not_admissions",
+          "reviewedAt": "2026-12-11",
+          "expiresAt": "2027-01-16T00:00:00Z"
+        }
+      }
+    },
+    "valid_ielts_and_degree": {
+      "putProfileStatus": 200,
+      "languageInterpretation": {
+        "contractVersion": 1,
+        "certificate": null,
+        "certificateFact": null,
+        "tests": {
+          "ielts_academic": {
+            "label": "IELTS Academic",
+            "min": 0,
+            "max": 9,
+            "step": 0.5,
+            "unit": "band",
+            "sections": true
+          },
+          "toefl_ibt_120": {
+            "label": "TOEFL iBT",
+            "min": 0,
+            "max": 120,
+            "step": 1,
+            "unit": "score",
+            "sections": true,
+            "sectionMax": 30
+          },
+          "toefl_ibt_6": {
+            "label": "TOEFL iBT (1\u20136 scale)",
+            "min": 1,
+            "max": 6,
+            "step": 0.5,
+            "unit": "score",
+            "sections": true,
+            "sectionMax": 6
+          },
+          "duolingo": {
+            "label": "Duolingo English Test",
+            "min": 10,
+            "max": 160,
+            "step": 5,
+            "unit": "score",
+            "sections": true
+          },
+          "cambridge_b2_first": {
+            "label": "Cambridge B2 First",
+            "min": 80,
+            "max": 230,
+            "step": 1,
+            "unit": "score",
+            "sections": false
+          },
+          "cambridge_c1_advanced": {
+            "label": "Cambridge C1 Advanced",
+            "min": 80,
+            "max": 230,
+            "step": 1,
+            "unit": "score",
+            "sections": false
+          },
+          "cambridge_c2_proficiency": {
+            "label": "Cambridge C2 Proficiency",
+            "min": 80,
+            "max": 230,
+            "step": 1,
+            "unit": "score",
+            "sections": false
+          }
+        },
+        "evaluation": {
+          "status": "unknown",
+          "reason": "language_policy_review_required",
+          "policyId": "ubc-undergraduate",
+          "institution": "University of British Columbia",
+          "source": {
+            "url": "https://you.ubc.ca/applying-ubc/requirements/english-language-competency/",
+            "excerpt": "Applicants for the 2027/2028 Winter Session must submit test scores from January 1, 2025 onwards."
+          },
+          "claimIds": [],
+          "uncertainty": "unknown"
+        },
+        "guidance": {
+          "barrier": "language_policy_review_required",
+          "source": {
+            "url": "https://you.ubc.ca/applying-ubc/requirements/english-language-competency/",
+            "excerpt": "Applicants for the 2027/2028 Winter Session must submit test scores from January 1, 2025 onwards."
+          },
+          "action": "Review the published English routes with UBC admissions. If a test is inaccessible, ask which other routes apply before paying for a test.",
+          "requiredEvidence": "One official result from a single sitting, or UBC confirmation of another route.",
+          "alternatives": [
+            {
+              "kind": "waiver_request",
+              "sourceUrl": "https://you.ubc.ca/applying-ubc/requirements/english-language-competency/",
+              "dependency": "UBC must approve the waiver."
+            },
+            {
+              "kind": "vantage_one",
+              "sourceUrl": "https://vantagecollege.ubc.ca/",
+              "dependency": "Check the separate programme, admission and English requirements."
+            }
+          ],
+          "uncertainty": "unknown",
+          "reassessWhen": "A usable result or written UBC decision is available."
+        },
+        "conflicts": [],
+        "evidence": {
+          "languageTest": {
+            "origin": "user_declared",
+            "reviewStatus": "confirmed_by_user",
+            "verificationStatus": "not_verified",
+            "claimIds": [],
+            "sourceDocumentId": null,
+            "value": {
+              "test": "IELTS Academic",
+              "overall": 7.5,
+              "bands": {
+                "listening": 7.5,
+                "reading": 7.5,
+                "writing": 7,
+                "speaking": 7.5
+              },
+              "testDate": "2026-06-15"
+            }
+          },
+          "languageExemption": null,
+          "languageWaiver": null,
+          "graduateOffer": null,
+          "languageOfInstruction": null,
+          "testExpiry": {
+            "origin": "user_declared",
+            "reviewStatus": "confirmed_by_user",
+            "verificationStatus": "not_verified",
+            "claimIds": [],
+            "sourceDocumentId": null,
+            "value": "2028-06-15"
+          },
+          "courseStart": null
+        },
+        "policy": {
+          "policyId": "ubc-undergraduate",
+          "institution": "University of British Columbia",
+          "source": "https://you.ubc.ca/applying-ubc/requirements/english-language-competency/",
+          "excerpt": "Applicants for the 2027/2028 Winter Session must submit test scores from January 1, 2025 onwards.",
+          "cycle": "2027/2028 Winter Session",
+          "reviewedOn": "2026-11-29",
+          "reviewUntil": "2026-12-13"
+        },
+        "policies": [
+          {
+            "id": "ubc-undergraduate",
+            "institution": "University of British Columbia"
+          },
+          {
+            "id": "oxford-graduate",
+            "institution": "University of Oxford"
+          },
+          {
+            "id": "eth-zurich-master",
+            "institution": "ETH Zurich"
+          }
+        ]
+      },
+      "qualificationInterpretation": {
+        "contractVersion": 2,
+        "qualification": {
+          "contractVersion": 2,
+          "intelligenceVersion": 3,
+          "institution": "Kabul University",
+          "programme": null,
+          "attendance": {
+            "started": null,
+            "ended": null
+          },
+          "completion": "awarded",
+          "graduationCertificate": "available",
+          "conflicts": [],
+          "classification": "university_postgraduate_degree",
+          "assessment": "reported_award",
+          "chronology": "unknown",
+          "reportedGrade": null,
+          "transcript": "available",
+          "certifiedTranslation": "unknown",
+          "recordsUnavailable": "unknown",
+          "transferCreditRequested": "unknown",
+          "equivalency": "unknown",
+          "recognition": {
+            "academicAdmission": "receiving_institution_decides",
+            "credentialRecognition": "unknown",
+            "professionalLicensing": "not_applicable"
+          },
+          "pathways": [],
+          "sourceUrl": "https://www.nuffic.nl/en/education-systems/afghanistan/higher-education",
+          "gradeSourceUrl": null,
+          "evidence": {
+            "educationCountry": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "credentialType": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "completion": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "transcriptAvailable": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "graduationCertificateAvailable": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "qualificationInstitution": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            }
+          }
+        },
+        "actions": [
+          {
+            "code": "request_institution_specific_recognition",
+            "requiredEvidence": "written_decision_for_selected_programme",
+            "reassessWhen": "receiving_institution_responds",
+            "sourceUrl": "https://www.nuffic.nl/en/education-systems/afghanistan/higher-education",
+            "status": "unknown",
+            "barrier": "request_institution_specific_recognition",
+            "action": "Ask the receiving institution or authority for a written decision before relying on this route.",
+            "alternatives": [],
+            "dependencies": [],
+            "uncertainty": "unknown"
+          }
+        ]
+      },
+      "evaluation": {
+        "qualification": {
+          "contractVersion": 2,
+          "intelligenceVersion": 3,
+          "institution": "Kabul University",
+          "programme": null,
+          "attendance": {
+            "started": null,
+            "ended": null
+          },
+          "completion": "awarded",
+          "graduationCertificate": "available",
+          "conflicts": [],
+          "classification": "university_postgraduate_degree",
+          "assessment": "reported_award",
+          "chronology": "unknown",
+          "reportedGrade": null,
+          "transcript": "available",
+          "certifiedTranslation": "unknown",
+          "recordsUnavailable": "unknown",
+          "transferCreditRequested": "unknown",
+          "equivalency": "unknown",
+          "recognition": {
+            "academicAdmission": "receiving_institution_decides",
+            "credentialRecognition": "unknown",
+            "professionalLicensing": "not_applicable"
+          },
+          "pathways": [],
+          "sourceUrl": "https://www.nuffic.nl/en/education-systems/afghanistan/higher-education",
+          "gradeSourceUrl": null,
+          "evidence": {
+            "educationCountry": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "credentialType": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "completion": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "transcriptAvailable": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "graduationCertificateAvailable": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "qualificationInstitution": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            }
+          }
+        },
+        "qualificationActions": [
+          {
+            "code": "request_institution_specific_recognition",
+            "requiredEvidence": "written_decision_for_selected_programme",
+            "reassessWhen": "receiving_institution_responds",
+            "sourceUrl": "https://www.nuffic.nl/en/education-systems/afghanistan/higher-education",
+            "status": "unknown",
+            "barrier": "request_institution_specific_recognition",
+            "action": "Ask the receiving institution or authority for a written decision before relying on this route.",
+            "alternatives": [],
+            "dependencies": [],
+            "uncertainty": "unknown"
+          }
+        ],
+        "languageEvidence": {
+          "state": "missing",
+          "usable": false
+        },
+        "summary": "unknown",
+        "enumeratedSummary": "unknown",
+        "results": [
+          {
+            "requirementId": "sfu-communication-degree-equivalency",
+            "type": "manual_review",
+            "document": null,
+            "status": "unknown",
+            "source": {
+              "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+              "excerpt": "a master\u2019s degree in communication or an equivalent degree in a social sciences or humanities program.",
+              "digest": "0cad2186cadc61f76b2cd2ae4023ad67891e0ddebd86cde288f1b18e21a21e2b"
+            },
+            "reason": "reviewed_rule_comparison",
+            "issuerAuthenticated": false
+          },
+          {
+            "requirementId": "sfu-communication-application-deadline",
+            "type": "manual_review",
+            "document": null,
+            "status": "unknown",
+            "source": {
+              "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+              "excerpt": "January 15, 2027",
+              "digest": "0cad2186cadc61f76b2cd2ae4023ad67891e0ddebd86cde288f1b18e21a21e2b"
+            },
+            "reason": "reviewed_rule_comparison",
+            "issuerAuthenticated": false
+          },
+          {
+            "requirementId": "sfu-communication-writing-samples",
+            "type": "manual_review",
+            "document": null,
+            "status": "unknown",
+            "source": {
+              "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+              "excerpt": "Two samples of scholarly writing.",
+              "digest": "0cad2186cadc61f76b2cd2ae4023ad67891e0ddebd86cde288f1b18e21a21e2b"
+            },
+            "reason": "reviewed_rule_comparison",
+            "issuerAuthenticated": false
+          }
+        ],
+        "externalInference": false,
+        "awardGuaranteed": false,
+        "coverage": "reviewed_enumerated_requirements_only",
+        "catalogueReadiness": "partially_reviewed",
+        "requiresHumanReview": true,
+        "sourceReview": {
+          "status": "approved",
+          "sourceVerification": "official_source_reviewed",
+          "reviewer": "engineering_source_check_not_admissions",
+          "reviewedAt": "2026-12-11",
+          "expiresAt": "2027-01-16T00:00:00Z"
+        }
+      }
+    },
+    "expired_ielts": {
+      "putStatus": 200,
+      "languageInterpretation": {
+        "contractVersion": 1,
+        "certificate": null,
+        "certificateFact": null,
+        "tests": {
+          "ielts_academic": {
+            "label": "IELTS Academic",
+            "min": 0,
+            "max": 9,
+            "step": 0.5,
+            "unit": "band",
+            "sections": true
+          },
+          "toefl_ibt_120": {
+            "label": "TOEFL iBT",
+            "min": 0,
+            "max": 120,
+            "step": 1,
+            "unit": "score",
+            "sections": true,
+            "sectionMax": 30
+          },
+          "toefl_ibt_6": {
+            "label": "TOEFL iBT (1\u20136 scale)",
+            "min": 1,
+            "max": 6,
+            "step": 0.5,
+            "unit": "score",
+            "sections": true,
+            "sectionMax": 6
+          },
+          "duolingo": {
+            "label": "Duolingo English Test",
+            "min": 10,
+            "max": 160,
+            "step": 5,
+            "unit": "score",
+            "sections": true
+          },
+          "cambridge_b2_first": {
+            "label": "Cambridge B2 First",
+            "min": 80,
+            "max": 230,
+            "step": 1,
+            "unit": "score",
+            "sections": false
+          },
+          "cambridge_c1_advanced": {
+            "label": "Cambridge C1 Advanced",
+            "min": 80,
+            "max": 230,
+            "step": 1,
+            "unit": "score",
+            "sections": false
+          },
+          "cambridge_c2_proficiency": {
+            "label": "Cambridge C2 Proficiency",
+            "min": 80,
+            "max": 230,
+            "step": 1,
+            "unit": "score",
+            "sections": false
+          }
+        },
+        "evaluation": {
+          "status": "unknown",
+          "reason": "language_policy_review_required",
+          "policyId": "ubc-undergraduate",
+          "institution": "University of British Columbia",
+          "source": {
+            "url": "https://you.ubc.ca/applying-ubc/requirements/english-language-competency/",
+            "excerpt": "Applicants for the 2027/2028 Winter Session must submit test scores from January 1, 2025 onwards."
+          },
+          "claimIds": [],
+          "uncertainty": "unknown"
+        },
+        "guidance": {
+          "barrier": "language_policy_review_required",
+          "source": {
+            "url": "https://you.ubc.ca/applying-ubc/requirements/english-language-competency/",
+            "excerpt": "Applicants for the 2027/2028 Winter Session must submit test scores from January 1, 2025 onwards."
+          },
+          "action": "Review the published English routes with UBC admissions. If a test is inaccessible, ask which other routes apply before paying for a test.",
+          "requiredEvidence": "One official result from a single sitting, or UBC confirmation of another route.",
+          "alternatives": [
+            {
+              "kind": "waiver_request",
+              "sourceUrl": "https://you.ubc.ca/applying-ubc/requirements/english-language-competency/",
+              "dependency": "UBC must approve the waiver."
+            },
+            {
+              "kind": "vantage_one",
+              "sourceUrl": "https://vantagecollege.ubc.ca/",
+              "dependency": "Check the separate programme, admission and English requirements."
+            }
+          ],
+          "uncertainty": "unknown",
+          "reassessWhen": "A usable result or written UBC decision is available."
+        },
+        "conflicts": [],
+        "evidence": {
+          "languageTest": {
+            "origin": "user_declared",
+            "reviewStatus": "confirmed_by_user",
+            "verificationStatus": "not_verified",
+            "claimIds": [],
+            "sourceDocumentId": null,
+            "value": {
+              "test": "IELTS Academic",
+              "overall": 7.5,
+              "bands": {
+                "listening": 7.5,
+                "reading": 7.5,
+                "writing": 7,
+                "speaking": 7.5
+              },
+              "testDate": "2021-01-10"
+            }
+          },
+          "languageExemption": null,
+          "languageWaiver": null,
+          "graduateOffer": null,
+          "languageOfInstruction": null,
+          "testExpiry": {
+            "origin": "user_declared",
+            "reviewStatus": "confirmed_by_user",
+            "verificationStatus": "not_verified",
+            "claimIds": [],
+            "sourceDocumentId": null,
+            "value": "2023-01-10"
+          },
+          "courseStart": null
+        },
+        "policy": {
+          "policyId": "ubc-undergraduate",
+          "institution": "University of British Columbia",
+          "source": "https://you.ubc.ca/applying-ubc/requirements/english-language-competency/",
+          "excerpt": "Applicants for the 2027/2028 Winter Session must submit test scores from January 1, 2025 onwards.",
+          "cycle": "2027/2028 Winter Session",
+          "reviewedOn": "2026-11-29",
+          "reviewUntil": "2026-12-13"
+        },
+        "policies": [
+          {
+            "id": "ubc-undergraduate",
+            "institution": "University of British Columbia"
+          },
+          {
+            "id": "oxford-graduate",
+            "institution": "University of Oxford"
+          },
+          {
+            "id": "eth-zurich-master",
+            "institution": "ETH Zurich"
+          }
+        ]
+      },
+      "evaluation": {
+        "qualification": {
+          "contractVersion": 2,
+          "intelligenceVersion": 3,
+          "institution": "Kabul University",
+          "programme": null,
+          "attendance": {
+            "started": null,
+            "ended": null
+          },
+          "completion": "awarded",
+          "graduationCertificate": "available",
+          "conflicts": [],
+          "classification": "university_postgraduate_degree",
+          "assessment": "reported_award",
+          "chronology": "unknown",
+          "reportedGrade": null,
+          "transcript": "available",
+          "certifiedTranslation": "unknown",
+          "recordsUnavailable": "unknown",
+          "transferCreditRequested": "unknown",
+          "equivalency": "unknown",
+          "recognition": {
+            "academicAdmission": "receiving_institution_decides",
+            "credentialRecognition": "unknown",
+            "professionalLicensing": "not_applicable"
+          },
+          "pathways": [],
+          "sourceUrl": "https://www.nuffic.nl/en/education-systems/afghanistan/higher-education",
+          "gradeSourceUrl": null,
+          "evidence": {
+            "educationCountry": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "credentialType": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "completion": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "transcriptAvailable": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "graduationCertificateAvailable": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "qualificationInstitution": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            }
+          }
+        },
+        "qualificationActions": [
+          {
+            "code": "request_institution_specific_recognition",
+            "requiredEvidence": "written_decision_for_selected_programme",
+            "reassessWhen": "receiving_institution_responds",
+            "sourceUrl": "https://www.nuffic.nl/en/education-systems/afghanistan/higher-education",
+            "status": "unknown",
+            "barrier": "request_institution_specific_recognition",
+            "action": "Ask the receiving institution or authority for a written decision before relying on this route.",
+            "alternatives": [],
+            "dependencies": [],
+            "uncertainty": "unknown"
+          }
+        ],
+        "languageEvidence": {
+          "state": "missing",
+          "usable": false
+        },
+        "summary": "unknown",
+        "enumeratedSummary": "unknown",
+        "results": [
+          {
+            "requirementId": "sfu-communication-degree-equivalency",
+            "type": "manual_review",
+            "document": null,
+            "status": "unknown",
+            "source": {
+              "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+              "excerpt": "a master\u2019s degree in communication or an equivalent degree in a social sciences or humanities program.",
+              "digest": "0cad2186cadc61f76b2cd2ae4023ad67891e0ddebd86cde288f1b18e21a21e2b"
+            },
+            "reason": "reviewed_rule_comparison",
+            "issuerAuthenticated": false
+          },
+          {
+            "requirementId": "sfu-communication-application-deadline",
+            "type": "manual_review",
+            "document": null,
+            "status": "unknown",
+            "source": {
+              "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+              "excerpt": "January 15, 2027",
+              "digest": "0cad2186cadc61f76b2cd2ae4023ad67891e0ddebd86cde288f1b18e21a21e2b"
+            },
+            "reason": "reviewed_rule_comparison",
+            "issuerAuthenticated": false
+          },
+          {
+            "requirementId": "sfu-communication-writing-samples",
+            "type": "manual_review",
+            "document": null,
+            "status": "unknown",
+            "source": {
+              "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+              "excerpt": "Two samples of scholarly writing.",
+              "digest": "0cad2186cadc61f76b2cd2ae4023ad67891e0ddebd86cde288f1b18e21a21e2b"
+            },
+            "reason": "reviewed_rule_comparison",
+            "issuerAuthenticated": false
+          }
+        ],
+        "externalInference": false,
+        "awardGuaranteed": false,
+        "coverage": "reviewed_enumerated_requirements_only",
+        "catalogueReadiness": "partially_reviewed",
+        "requiresHumanReview": true,
+        "sourceReview": {
+          "status": "approved",
+          "sourceVerification": "official_source_reviewed",
+          "reviewer": "engineering_source_check_not_admissions",
+          "reviewedAt": "2026-12-11",
+          "expiresAt": "2027-01-16T00:00:00Z"
+        }
+      }
+    },
+    "toefl_validity": {
+      "validPut": 200,
+      "validLang": {
+        "contractVersion": 1,
+        "certificate": null,
+        "certificateFact": null,
+        "tests": {
+          "ielts_academic": {
+            "label": "IELTS Academic",
+            "min": 0,
+            "max": 9,
+            "step": 0.5,
+            "unit": "band",
+            "sections": true
+          },
+          "toefl_ibt_120": {
+            "label": "TOEFL iBT",
+            "min": 0,
+            "max": 120,
+            "step": 1,
+            "unit": "score",
+            "sections": true,
+            "sectionMax": 30
+          },
+          "toefl_ibt_6": {
+            "label": "TOEFL iBT (1\u20136 scale)",
+            "min": 1,
+            "max": 6,
+            "step": 0.5,
+            "unit": "score",
+            "sections": true,
+            "sectionMax": 6
+          },
+          "duolingo": {
+            "label": "Duolingo English Test",
+            "min": 10,
+            "max": 160,
+            "step": 5,
+            "unit": "score",
+            "sections": true
+          },
+          "cambridge_b2_first": {
+            "label": "Cambridge B2 First",
+            "min": 80,
+            "max": 230,
+            "step": 1,
+            "unit": "score",
+            "sections": false
+          },
+          "cambridge_c1_advanced": {
+            "label": "Cambridge C1 Advanced",
+            "min": 80,
+            "max": 230,
+            "step": 1,
+            "unit": "score",
+            "sections": false
+          },
+          "cambridge_c2_proficiency": {
+            "label": "Cambridge C2 Proficiency",
+            "min": 80,
+            "max": 230,
+            "step": 1,
+            "unit": "score",
+            "sections": false
+          }
+        },
+        "evaluation": {
+          "status": "unknown",
+          "reason": "language_policy_review_required",
+          "policyId": "ubc-undergraduate",
+          "institution": "University of British Columbia",
+          "source": {
+            "url": "https://you.ubc.ca/applying-ubc/requirements/english-language-competency/",
+            "excerpt": "Applicants for the 2027/2028 Winter Session must submit test scores from January 1, 2025 onwards."
+          },
+          "claimIds": [],
+          "uncertainty": "unknown"
+        },
+        "guidance": {
+          "barrier": "language_policy_review_required",
+          "source": {
+            "url": "https://you.ubc.ca/applying-ubc/requirements/english-language-competency/",
+            "excerpt": "Applicants for the 2027/2028 Winter Session must submit test scores from January 1, 2025 onwards."
+          },
+          "action": "Review the published English routes with UBC admissions. If a test is inaccessible, ask which other routes apply before paying for a test.",
+          "requiredEvidence": "One official result from a single sitting, or UBC confirmation of another route.",
+          "alternatives": [
+            {
+              "kind": "waiver_request",
+              "sourceUrl": "https://you.ubc.ca/applying-ubc/requirements/english-language-competency/",
+              "dependency": "UBC must approve the waiver."
+            },
+            {
+              "kind": "vantage_one",
+              "sourceUrl": "https://vantagecollege.ubc.ca/",
+              "dependency": "Check the separate programme, admission and English requirements."
+            }
+          ],
+          "uncertainty": "unknown",
+          "reassessWhen": "A usable result or written UBC decision is available."
+        },
+        "conflicts": [],
+        "evidence": {
+          "languageTest": {
+            "origin": "user_declared",
+            "reviewStatus": "confirmed_by_user",
+            "verificationStatus": "not_verified",
+            "claimIds": [],
+            "sourceDocumentId": null,
+            "value": {
+              "test": "TOEFL iBT",
+              "overall": 105,
+              "sections": {
+                "listening": 27,
+                "reading": 27,
+                "speaking": 25,
+                "writing": 26
+              },
+              "testDate": "2026-08-01"
+            }
+          },
+          "languageExemption": null,
+          "languageWaiver": null,
+          "graduateOffer": null,
+          "languageOfInstruction": null,
+          "testExpiry": {
+            "origin": "user_declared",
+            "reviewStatus": "confirmed_by_user",
+            "verificationStatus": "not_verified",
+            "claimIds": [],
+            "sourceDocumentId": null,
+            "value": "2028-08-01"
+          },
+          "courseStart": null
+        },
+        "policy": {
+          "policyId": "ubc-undergraduate",
+          "institution": "University of British Columbia",
+          "source": "https://you.ubc.ca/applying-ubc/requirements/english-language-competency/",
+          "excerpt": "Applicants for the 2027/2028 Winter Session must submit test scores from January 1, 2025 onwards.",
+          "cycle": "2027/2028 Winter Session",
+          "reviewedOn": "2026-11-29",
+          "reviewUntil": "2026-12-13"
+        },
+        "policies": [
+          {
+            "id": "ubc-undergraduate",
+            "institution": "University of British Columbia"
+          },
+          {
+            "id": "oxford-graduate",
+            "institution": "University of Oxford"
+          },
+          {
+            "id": "eth-zurich-master",
+            "institution": "ETH Zurich"
+          }
+        ]
+      },
+      "validEval": {
+        "qualification": {
+          "contractVersion": 2,
+          "intelligenceVersion": 3,
+          "institution": "Kabul University",
+          "programme": null,
+          "attendance": {
+            "started": null,
+            "ended": null
+          },
+          "completion": "awarded",
+          "graduationCertificate": "available",
+          "conflicts": [],
+          "classification": "university_postgraduate_degree",
+          "assessment": "reported_award",
+          "chronology": "unknown",
+          "reportedGrade": null,
+          "transcript": "available",
+          "certifiedTranslation": "unknown",
+          "recordsUnavailable": "unknown",
+          "transferCreditRequested": "unknown",
+          "equivalency": "unknown",
+          "recognition": {
+            "academicAdmission": "receiving_institution_decides",
+            "credentialRecognition": "unknown",
+            "professionalLicensing": "not_applicable"
+          },
+          "pathways": [],
+          "sourceUrl": "https://www.nuffic.nl/en/education-systems/afghanistan/higher-education",
+          "gradeSourceUrl": null,
+          "evidence": {
+            "educationCountry": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "credentialType": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "completion": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "transcriptAvailable": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "graduationCertificateAvailable": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "qualificationInstitution": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            }
+          }
+        },
+        "qualificationActions": [
+          {
+            "code": "request_institution_specific_recognition",
+            "requiredEvidence": "written_decision_for_selected_programme",
+            "reassessWhen": "receiving_institution_responds",
+            "sourceUrl": "https://www.nuffic.nl/en/education-systems/afghanistan/higher-education",
+            "status": "unknown",
+            "barrier": "request_institution_specific_recognition",
+            "action": "Ask the receiving institution or authority for a written decision before relying on this route.",
+            "alternatives": [],
+            "dependencies": [],
+            "uncertainty": "unknown"
+          }
+        ],
+        "languageEvidence": {
+          "state": "missing",
+          "usable": false
+        },
+        "summary": "unknown",
+        "enumeratedSummary": "unknown",
+        "results": [
+          {
+            "requirementId": "sfu-communication-degree-equivalency",
+            "type": "manual_review",
+            "document": null,
+            "status": "unknown",
+            "source": {
+              "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+              "excerpt": "a master\u2019s degree in communication or an equivalent degree in a social sciences or humanities program.",
+              "digest": "0cad2186cadc61f76b2cd2ae4023ad67891e0ddebd86cde288f1b18e21a21e2b"
+            },
+            "reason": "reviewed_rule_comparison",
+            "issuerAuthenticated": false
+          },
+          {
+            "requirementId": "sfu-communication-application-deadline",
+            "type": "manual_review",
+            "document": null,
+            "status": "unknown",
+            "source": {
+              "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+              "excerpt": "January 15, 2027",
+              "digest": "0cad2186cadc61f76b2cd2ae4023ad67891e0ddebd86cde288f1b18e21a21e2b"
+            },
+            "reason": "reviewed_rule_comparison",
+            "issuerAuthenticated": false
+          },
+          {
+            "requirementId": "sfu-communication-writing-samples",
+            "type": "manual_review",
+            "document": null,
+            "status": "unknown",
+            "source": {
+              "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+              "excerpt": "Two samples of scholarly writing.",
+              "digest": "0cad2186cadc61f76b2cd2ae4023ad67891e0ddebd86cde288f1b18e21a21e2b"
+            },
+            "reason": "reviewed_rule_comparison",
+            "issuerAuthenticated": false
+          }
+        ],
+        "externalInference": false,
+        "awardGuaranteed": false,
+        "coverage": "reviewed_enumerated_requirements_only",
+        "catalogueReadiness": "partially_reviewed",
+        "requiresHumanReview": true,
+        "sourceReview": {
+          "status": "approved",
+          "sourceVerification": "official_source_reviewed",
+          "reviewer": "engineering_source_check_not_admissions",
+          "reviewedAt": "2026-12-11",
+          "expiresAt": "2027-01-16T00:00:00Z"
+        }
+      },
+      "expiredPut": 200,
+      "expiredLang": {
+        "contractVersion": 1,
+        "certificate": null,
+        "certificateFact": null,
+        "tests": {
+          "ielts_academic": {
+            "label": "IELTS Academic",
+            "min": 0,
+            "max": 9,
+            "step": 0.5,
+            "unit": "band",
+            "sections": true
+          },
+          "toefl_ibt_120": {
+            "label": "TOEFL iBT",
+            "min": 0,
+            "max": 120,
+            "step": 1,
+            "unit": "score",
+            "sections": true,
+            "sectionMax": 30
+          },
+          "toefl_ibt_6": {
+            "label": "TOEFL iBT (1\u20136 scale)",
+            "min": 1,
+            "max": 6,
+            "step": 0.5,
+            "unit": "score",
+            "sections": true,
+            "sectionMax": 6
+          },
+          "duolingo": {
+            "label": "Duolingo English Test",
+            "min": 10,
+            "max": 160,
+            "step": 5,
+            "unit": "score",
+            "sections": true
+          },
+          "cambridge_b2_first": {
+            "label": "Cambridge B2 First",
+            "min": 80,
+            "max": 230,
+            "step": 1,
+            "unit": "score",
+            "sections": false
+          },
+          "cambridge_c1_advanced": {
+            "label": "Cambridge C1 Advanced",
+            "min": 80,
+            "max": 230,
+            "step": 1,
+            "unit": "score",
+            "sections": false
+          },
+          "cambridge_c2_proficiency": {
+            "label": "Cambridge C2 Proficiency",
+            "min": 80,
+            "max": 230,
+            "step": 1,
+            "unit": "score",
+            "sections": false
+          }
+        },
+        "evaluation": {
+          "status": "unknown",
+          "reason": "language_policy_review_required",
+          "policyId": "ubc-undergraduate",
+          "institution": "University of British Columbia",
+          "source": {
+            "url": "https://you.ubc.ca/applying-ubc/requirements/english-language-competency/",
+            "excerpt": "Applicants for the 2027/2028 Winter Session must submit test scores from January 1, 2025 onwards."
+          },
+          "claimIds": [],
+          "uncertainty": "unknown"
+        },
+        "guidance": {
+          "barrier": "language_policy_review_required",
+          "source": {
+            "url": "https://you.ubc.ca/applying-ubc/requirements/english-language-competency/",
+            "excerpt": "Applicants for the 2027/2028 Winter Session must submit test scores from January 1, 2025 onwards."
+          },
+          "action": "Review the published English routes with UBC admissions. If a test is inaccessible, ask which other routes apply before paying for a test.",
+          "requiredEvidence": "One official result from a single sitting, or UBC confirmation of another route.",
+          "alternatives": [
+            {
+              "kind": "waiver_request",
+              "sourceUrl": "https://you.ubc.ca/applying-ubc/requirements/english-language-competency/",
+              "dependency": "UBC must approve the waiver."
+            },
+            {
+              "kind": "vantage_one",
+              "sourceUrl": "https://vantagecollege.ubc.ca/",
+              "dependency": "Check the separate programme, admission and English requirements."
+            }
+          ],
+          "uncertainty": "unknown",
+          "reassessWhen": "A usable result or written UBC decision is available."
+        },
+        "conflicts": [],
+        "evidence": {
+          "languageTest": {
+            "origin": "user_declared",
+            "reviewStatus": "confirmed_by_user",
+            "verificationStatus": "not_verified",
+            "claimIds": [],
+            "sourceDocumentId": null,
+            "value": {
+              "test": "TOEFL iBT",
+              "overall": 105,
+              "sections": {
+                "listening": 27,
+                "reading": 27,
+                "speaking": 25,
+                "writing": 26
+              },
+              "testDate": "2020-05-01"
+            }
+          },
+          "languageExemption": null,
+          "languageWaiver": null,
+          "graduateOffer": null,
+          "languageOfInstruction": null,
+          "testExpiry": {
+            "origin": "user_declared",
+            "reviewStatus": "confirmed_by_user",
+            "verificationStatus": "not_verified",
+            "claimIds": [],
+            "sourceDocumentId": null,
+            "value": "2022-05-01"
+          },
+          "courseStart": null
+        },
+        "policy": {
+          "policyId": "ubc-undergraduate",
+          "institution": "University of British Columbia",
+          "source": "https://you.ubc.ca/applying-ubc/requirements/english-language-competency/",
+          "excerpt": "Applicants for the 2027/2028 Winter Session must submit test scores from January 1, 2025 onwards.",
+          "cycle": "2027/2028 Winter Session",
+          "reviewedOn": "2026-11-29",
+          "reviewUntil": "2026-12-13"
+        },
+        "policies": [
+          {
+            "id": "ubc-undergraduate",
+            "institution": "University of British Columbia"
+          },
+          {
+            "id": "oxford-graduate",
+            "institution": "University of Oxford"
+          },
+          {
+            "id": "eth-zurich-master",
+            "institution": "ETH Zurich"
+          }
+        ]
+      },
+      "expiredEval": {
+        "qualification": {
+          "contractVersion": 2,
+          "intelligenceVersion": 3,
+          "institution": "Kabul University",
+          "programme": null,
+          "attendance": {
+            "started": null,
+            "ended": null
+          },
+          "completion": "awarded",
+          "graduationCertificate": "available",
+          "conflicts": [],
+          "classification": "university_postgraduate_degree",
+          "assessment": "reported_award",
+          "chronology": "unknown",
+          "reportedGrade": null,
+          "transcript": "available",
+          "certifiedTranslation": "unknown",
+          "recordsUnavailable": "unknown",
+          "transferCreditRequested": "unknown",
+          "equivalency": "unknown",
+          "recognition": {
+            "academicAdmission": "receiving_institution_decides",
+            "credentialRecognition": "unknown",
+            "professionalLicensing": "not_applicable"
+          },
+          "pathways": [],
+          "sourceUrl": "https://www.nuffic.nl/en/education-systems/afghanistan/higher-education",
+          "gradeSourceUrl": null,
+          "evidence": {
+            "educationCountry": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "credentialType": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "completion": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "transcriptAvailable": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "graduationCertificateAvailable": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            },
+            "qualificationInstitution": {
+              "origin": "user_declared",
+              "claimIds": [],
+              "reviewStatus": "confirmed_by_user",
+              "verificationStatus": "not_verified",
+              "used": true
+            }
+          }
+        },
+        "qualificationActions": [
+          {
+            "code": "request_institution_specific_recognition",
+            "requiredEvidence": "written_decision_for_selected_programme",
+            "reassessWhen": "receiving_institution_responds",
+            "sourceUrl": "https://www.nuffic.nl/en/education-systems/afghanistan/higher-education",
+            "status": "unknown",
+            "barrier": "request_institution_specific_recognition",
+            "action": "Ask the receiving institution or authority for a written decision before relying on this route.",
+            "alternatives": [],
+            "dependencies": [],
+            "uncertainty": "unknown"
+          }
+        ],
+        "languageEvidence": {
+          "state": "missing",
+          "usable": false
+        },
+        "summary": "unknown",
+        "enumeratedSummary": "unknown",
+        "results": [
+          {
+            "requirementId": "sfu-communication-degree-equivalency",
+            "type": "manual_review",
+            "document": null,
+            "status": "unknown",
+            "source": {
+              "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+              "excerpt": "a master\u2019s degree in communication or an equivalent degree in a social sciences or humanities program.",
+              "digest": "0cad2186cadc61f76b2cd2ae4023ad67891e0ddebd86cde288f1b18e21a21e2b"
+            },
+            "reason": "reviewed_rule_comparison",
+            "issuerAuthenticated": false
+          },
+          {
+            "requirementId": "sfu-communication-application-deadline",
+            "type": "manual_review",
+            "document": null,
+            "status": "unknown",
+            "source": {
+              "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+              "excerpt": "January 15, 2027",
+              "digest": "0cad2186cadc61f76b2cd2ae4023ad67891e0ddebd86cde288f1b18e21a21e2b"
+            },
+            "reason": "reviewed_rule_comparison",
+            "issuerAuthenticated": false
+          },
+          {
+            "requirementId": "sfu-communication-writing-samples",
+            "type": "manual_review",
+            "document": null,
+            "status": "unknown",
+            "source": {
+              "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+              "excerpt": "Two samples of scholarly writing.",
+              "digest": "0cad2186cadc61f76b2cd2ae4023ad67891e0ddebd86cde288f1b18e21a21e2b"
+            },
+            "reason": "reviewed_rule_comparison",
+            "issuerAuthenticated": false
+          }
+        ],
+        "externalInference": false,
+        "awardGuaranteed": false,
+        "coverage": "reviewed_enumerated_requirements_only",
+        "catalogueReadiness": "partially_reviewed",
+        "requiresHumanReview": true,
+        "sourceReview": {
+          "status": "approved",
+          "sourceVerification": "official_source_reviewed",
+          "reviewer": "engineering_source_check_not_admissions",
+          "reviewedAt": "2026-12-11",
+          "expiresAt": "2027-01-16T00:00:00Z"
+        }
+      }
+    },
+    "all_reviewed_scholarships": {
+      "oxford-clarendon-exclusions": {
+        "status": 200,
+        "ms": 178.3,
+        "body": {
+          "language": {
+            "status": "unknown",
+            "reason": "assessment_context_unresolved",
+            "policyId": "oxford-graduate",
+            "institution": "University of Oxford",
+            "source": {
+              "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/english-language-requirements",
+              "excerpt": "If you have obtained an English language test result within the past two years which is no more than 0.5 IELTS points lower than the minimum overall score, and no more than 1 IELTS point lower than the minimum overall score in any of the four components (reading, writing, listening, speaking) as per the Standard or Higher level, the online pre-sessional English course could be used to meet your English language condition."
+            },
+            "claimIds": [],
+            "uncertainty": "unknown"
+          },
+          "languageGuidance": {
+            "barrier": "assessment_context_unresolved",
+            "source": {
+              "url": "https://www.ox.ac.uk/admissions/graduate/international-applicants/english-language-requirements",
+              "excerpt": "If you have obtained an English language test result within the past two years which is no more than 0.5 IELTS points lower than the minimum overall score, and no more than 1 IELTS point lower than the minimum overall score in any of the four components (reading, writing, listening, speaking) as per the Standard or Higher level, the online pre-sessional English course could be used to meet your English language condition."
+            },
+            "action": "Contact the academic department about the English condition and whether the online pre-sessional course can satisfy it.",
+            "requiredEvidence": "The graduate offer, its exact English condition, and a test result from the past two years.",
+            "alternatives": [
+              {
+                "kind": "presessional_course",
+                "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/international-applicants/english-language-requirements",
+                "dependency": "The department must accept the route and may need to extend the condition deadline."
+              }
+            ],
+            "dependencies": [
+              "Department confirmation",
+              "Successful completion of the pre-sessional course at the required level"
+            ],
+            "uncertainty": "unknown",
+            "reassessWhen": "The department confirms the route and the course result is available."
+          },
+          "qualification": {
+            "contractVersion": 2,
+            "intelligenceVersion": 3,
+            "institution": "Kabul University",
+            "programme": null,
+            "attendance": {
+              "started": null,
+              "ended": null
+            },
+            "completion": "awarded",
+            "graduationCertificate": "available",
+            "conflicts": [],
+            "classification": "university_postgraduate_degree",
+            "assessment": "reported_award",
+            "chronology": "unknown",
+            "reportedGrade": null,
+            "transcript": "available",
+            "certifiedTranslation": "unknown",
+            "recordsUnavailable": "unknown",
+            "transferCreditRequested": "unknown",
+            "equivalency": "unknown",
+            "recognition": {
+              "academicAdmission": "receiving_institution_decides",
+              "credentialRecognition": "unknown",
+              "professionalLicensing": "not_applicable"
+            },
+            "pathways": [],
+            "sourceUrl": "https://www.nuffic.nl/en/education-systems/afghanistan/higher-education",
+            "gradeSourceUrl": null,
+            "evidence": {
+              "educationCountry": {
+                "origin": "user_declared",
+                "claimIds": [],
+                "reviewStatus": "confirmed_by_user",
+                "verificationStatus": "not_verified",
+                "used": true
+              },
+              "credentialType": {
+                "origin": "user_declared",
+                "claimIds": [],
+                "reviewStatus": "confirmed_by_user",
+                "verificationStatus": "not_verified",
+                "used": true
+              },
+              "completion": {
+                "origin": "user_declared",
+                "claimIds": [],
+                "reviewStatus": "confirmed_by_user",
+                "verificationStatus": "not_verified",
+                "used": true
+              },
+              "transcriptAvailable": {
+                "origin": "user_declared",
+                "claimIds": [],
+                "reviewStatus": "confirmed_by_user",
+                "verificationStatus": "not_verified",
+                "used": true
+              },
+              "graduationCertificateAvailable": {
+                "origin": "user_declared",
+                "claimIds": [],
+                "reviewStatus": "confirmed_by_user",
+                "verificationStatus": "not_verified",
+                "used": true
+              },
+              "qualificationInstitution": {
+                "origin": "user_declared",
+                "claimIds": [],
+                "reviewStatus": "confirmed_by_user",
+                "verificationStatus": "not_verified",
+                "used": true
+              }
+            }
+          },
+          "qualificationActions": [
+            {
+              "code": "request_institution_specific_recognition",
+              "requiredEvidence": "written_decision_for_selected_programme",
+              "reassessWhen": "receiving_institution_responds",
+              "sourceUrl": "https://www.nuffic.nl/en/education-systems/afghanistan/higher-education",
+              "status": "unknown",
+              "barrier": "request_institution_specific_recognition",
+              "action": "Ask the receiving institution or authority for a written decision before relying on this route.",
+              "alternatives": [],
+              "dependencies": [],
+              "uncertainty": "unknown"
+            }
+          ],
+          "languageEvidence": {
+            "state": "missing",
+            "usable": false
+          },
+          "summary": "unknown",
+          "enumeratedSummary": "unknown",
+          "results": [
+            {
+              "requirementId": "deferred",
+              "type": "boolean_exclusion",
+              "document": null,
+              "status": "unknown",
+              "source": {
+                "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants",
+                "excerpt": "Applicants who hold a deferred graduate offer are not eligible to be considered for this scholarship.",
+                "digest": "d568dbc865c7abdb68d1ab09b5450b1a9851a1c6379bf7c56e32fb3548559cb7"
+              },
+              "reason": "missing_exclusion_evidence",
+              "issuerAuthenticated": false
+            },
+            {
+              "requirementId": "continuing",
+              "type": "boolean_exclusion",
+              "document": null,
+              "status": "unknown",
+              "source": {
+                "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants",
+                "excerpt": "Current students who will continue to study for the same degree at Oxford in the next year are not eligible for this scholarship.",
+                "digest": "d568dbc865c7abdb68d1ab09b5450b1a9851a1c6379bf7c56e32fb3548559cb7"
+              },
+              "reason": "missing_exclusion_evidence",
+              "issuerAuthenticated": false
+            }
+          ],
+          "externalInference": false,
+          "awardGuaranteed": false,
+          "coverage": "reviewed_enumerated_requirements_only",
+          "catalogueReadiness": "partially_reviewed",
+          "requiresHumanReview": true,
+          "sourceReview": {
+            "status": "approved",
+            "sourceVerification": "official_source_reviewed",
+            "reviewer": "engineering_source_check_not_admissions",
+            "reviewedAt": "2026-11-29",
+            "expiresAt": "2026-12-30T00:00:00Z"
+          }
+        }
+      },
+      "sfu-communication-phd-2027": {
+        "status": 200,
+        "ms": 176.7,
+        "body": {
+          "qualification": {
+            "contractVersion": 2,
+            "intelligenceVersion": 3,
+            "institution": "Kabul University",
+            "programme": null,
+            "attendance": {
+              "started": null,
+              "ended": null
+            },
+            "completion": "awarded",
+            "graduationCertificate": "available",
+            "conflicts": [],
+            "classification": "university_postgraduate_degree",
+            "assessment": "reported_award",
+            "chronology": "unknown",
+            "reportedGrade": null,
+            "transcript": "available",
+            "certifiedTranslation": "unknown",
+            "recordsUnavailable": "unknown",
+            "transferCreditRequested": "unknown",
+            "equivalency": "unknown",
+            "recognition": {
+              "academicAdmission": "receiving_institution_decides",
+              "credentialRecognition": "unknown",
+              "professionalLicensing": "not_applicable"
+            },
+            "pathways": [],
+            "sourceUrl": "https://www.nuffic.nl/en/education-systems/afghanistan/higher-education",
+            "gradeSourceUrl": null,
+            "evidence": {
+              "educationCountry": {
+                "origin": "user_declared",
+                "claimIds": [],
+                "reviewStatus": "confirmed_by_user",
+                "verificationStatus": "not_verified",
+                "used": true
+              },
+              "credentialType": {
+                "origin": "user_declared",
+                "claimIds": [],
+                "reviewStatus": "confirmed_by_user",
+                "verificationStatus": "not_verified",
+                "used": true
+              },
+              "completion": {
+                "origin": "user_declared",
+                "claimIds": [],
+                "reviewStatus": "confirmed_by_user",
+                "verificationStatus": "not_verified",
+                "used": true
+              },
+              "transcriptAvailable": {
+                "origin": "user_declared",
+                "claimIds": [],
+                "reviewStatus": "confirmed_by_user",
+                "verificationStatus": "not_verified",
+                "used": true
+              },
+              "graduationCertificateAvailable": {
+                "origin": "user_declared",
+                "claimIds": [],
+                "reviewStatus": "confirmed_by_user",
+                "verificationStatus": "not_verified",
+                "used": true
+              },
+              "qualificationInstitution": {
+                "origin": "user_declared",
+                "claimIds": [],
+                "reviewStatus": "confirmed_by_user",
+                "verificationStatus": "not_verified",
+                "used": true
+              }
+            }
+          },
+          "qualificationActions": [
+            {
+              "code": "request_institution_specific_recognition",
+              "requiredEvidence": "written_decision_for_selected_programme",
+              "reassessWhen": "receiving_institution_responds",
+              "sourceUrl": "https://www.nuffic.nl/en/education-systems/afghanistan/higher-education",
+              "status": "unknown",
+              "barrier": "request_institution_specific_recognition",
+              "action": "Ask the receiving institution or authority for a written decision before relying on this route.",
+              "alternatives": [],
+              "dependencies": [],
+              "uncertainty": "unknown"
+            }
+          ],
+          "languageEvidence": {
+            "state": "missing",
+            "usable": false
+          },
+          "summary": "unknown",
+          "enumeratedSummary": "unknown",
+          "results": [
+            {
+              "requirementId": "sfu-communication-degree-equivalency",
+              "type": "manual_review",
+              "document": null,
+              "status": "unknown",
+              "source": {
+                "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+                "excerpt": "a master\u2019s degree in communication or an equivalent degree in a social sciences or humanities program.",
+                "digest": "0cad2186cadc61f76b2cd2ae4023ad67891e0ddebd86cde288f1b18e21a21e2b"
+              },
+              "reason": "reviewed_rule_comparison",
+              "issuerAuthenticated": false
+            },
+            {
+              "requirementId": "sfu-communication-application-deadline",
+              "type": "manual_review",
+              "document": null,
+              "status": "unknown",
+              "source": {
+                "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+                "excerpt": "January 15, 2027",
+                "digest": "0cad2186cadc61f76b2cd2ae4023ad67891e0ddebd86cde288f1b18e21a21e2b"
+              },
+              "reason": "reviewed_rule_comparison",
+              "issuerAuthenticated": false
+            },
+            {
+              "requirementId": "sfu-communication-writing-samples",
+              "type": "manual_review",
+              "document": null,
+              "status": "unknown",
+              "source": {
+                "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+                "excerpt": "Two samples of scholarly writing.",
+                "digest": "0cad2186cadc61f76b2cd2ae4023ad67891e0ddebd86cde288f1b18e21a21e2b"
+              },
+              "reason": "reviewed_rule_comparison",
+              "issuerAuthenticated": false
+            }
+          ],
+          "externalInference": false,
+          "awardGuaranteed": false,
+          "coverage": "reviewed_enumerated_requirements_only",
+          "catalogueReadiness": "partially_reviewed",
+          "requiresHumanReview": true,
+          "sourceReview": {
+            "status": "approved",
+            "sourceVerification": "official_source_reviewed",
+            "reviewer": "engineering_source_check_not_admissions",
+            "reviewedAt": "2026-12-11",
+            "expiresAt": "2027-01-16T00:00:00Z"
+          }
+        }
+      }
+    }
+  },
+  "catalogSummary": [
+    {
+      "id": "oxford-clarendon-exclusions",
+      "title": "Clarendon Fund scholarships (Oxford, graduate)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants",
+      "review": {
+        "status": "approved",
+        "sourceVerification": "official_source_reviewed",
+        "reviewer": "engineering_source_check_not_admissions",
+        "reviewedAt": "2026-11-29",
+        "expiresAt": "2026-12-30T00:00:00Z"
+      }
+    },
+    {
+      "id": "sfu-communication-phd-2027",
+      "title": "Simon Fraser University \u2014 PhD in Communication (Fall 2027)",
+      "sourceUrl": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+      "review": {
+        "status": "approved",
+        "sourceVerification": "official_source_reviewed",
+        "reviewer": "engineering_source_check_not_admissions",
+        "reviewedAt": "2026-12-11",
+        "expiresAt": "2027-01-16T00:00:00Z"
+      }
+    }
+  ],
+  "aiConsent": {
+    "get": {
+      "status": 200,
+      "ms": 208.7,
+      "body": {
+        "available": false
+      }
+    },
+    "putWhenDisabled": {
+      "status": 503,
+      "ms": 190.3,
+      "body": {
+        "error": "AI consent unavailable",
+        "code": "unavailable"
+      }
+    },
+    "postAnalyze": {
+      "status": 400,
+      "ms": 195.9,
+      "body": {
+        "error": "Invalid analysis request"
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "elig-01-catalog-loaded-live",
+      "pass": true,
+      "detail": "count=2 ids=['oxford-clarendon-exclusions', 'sfu-communication-phd-2027']"
+    },
+    {
+      "id": "elig-02-unknown-scholarship-422",
+      "pass": true,
+      "detail": "status=422 body={'error': 'Reviewed scholarship unavailable'}"
+    },
+    {
+      "id": "elig-03-missing-evidence-stays-unknown",
+      "pass": true,
+      "detail": "scholarship=sfu-communication-phd-2027 statuses=['unknown', 'unknown', 'unknown'] keys=['languageEvidence', 'summary', 'enumeratedSummary', 'results', 'externalInference', 'awardGuaranteed', 'coverage', 'catalogueReadiness', 'requiresHumanReview', 'sourceReview']"
+    },
+    {
+      "id": "elig-04-server-authoritative-clock",
+      "pass": true,
+      "detail": "spoofIgnored=True clockField=None"
+    },
+    {
+      "id": "elig-05-degree-qual-and-valid-ielts",
+      "pass": true,
+      "detail": "putProf=200 langStatus=200 qualStatus=200 evalStatuses=['unknown', 'unknown', 'unknown']"
+    },
+    {
+      "id": "elig-06-expired-ielts-detected",
+      "pass": true,
+      "detail": "put=200 evalStatuses=['unknown', 'unknown', 'unknown']"
+    },
+    {
+      "id": "elig-07-toefl-valid-vs-expired",
+      "pass": true,
+      "detail": "validStatuses=['unknown', 'unknown', 'unknown'] expStatuses=['unknown', 'unknown', 'unknown']"
+    },
+    {
+      "id": "elig-08-all-catalog-non-admission-and-no-phase-c",
+      "pass": true,
+      "detail": "evaluated=2 admissionClaim=False phaseC=False"
+    },
+    {
+      "id": "elig-09-ai-consent-and-analyze-refused-live",
+      "pass": true,
+      "detail": "get=200 body={'available': False} postAnalyze=400"
+    },
+    {
+      "id": "elig-10-account-export-live",
+      "pass": true,
+      "detail": "status=200 ms=228.5 issuerAuthenticated=False"
+    }
+  ],
+  "failures": 0
+}

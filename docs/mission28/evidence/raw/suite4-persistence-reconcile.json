@@ -1,0 +1,72 @@
+{
+  "capturedAtUtc": "2026-12-24T01:22:33Z",
+  "executionMode": "CANDIDATE_DIST_7269ECC_LIVE_RENDER_SQLITE",
+  "checks": [
+    {
+      "id": "rec-00-initial-erase",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "rec-01-fresh-empty-device-auto-acknowledges",
+      "pass": true,
+      "detail": "empty device auto-acknowledged initial server erasedAt without prompting"
+    },
+    {
+      "id": "rec-02-cross-device-sync-converged",
+      "pass": true,
+      "detail": "Device 2 received chevening-2027 + gates-cambridge-2027 from live Render"
+    },
+    {
+      "id": "rec-03-server-erasure-watermark-created",
+      "pass": true,
+      "detail": "erasedAt=2026-12-24T01:22:10.690Z"
+    },
+    {
+      "id": "rec-04-prompt-shown-zero-write-clock-independent",
+      "pass": true,
+      "detail": "putsDelta=0 serverIds=[] syncHidden=True localRows=3"
+    },
+    {
+      "id": "rec-05-reconcile-localized-fa",
+      "pass": true,
+      "detail": "dir=rtl textSample='\u0628\u0648\u0631\u0633\u06cc\u0647\\u200c\u0647\u0627\u06cc \u0630\u062e\u06cc\u0631\u0647\\u200c\u0634\u062f\u0647 \u0628\u0647 \u0627\u0646\u062a\u062e\u0627\u0628 \u0634\u0645\u0627 \u0646\u06cc\u0627\u0632 \u062f\u0627\u0631\u0646\u062f\u0627\u0637\u0644\u0627\u0639\u0627\u062a \u062d\u0633\u0627\u0628 \u0634\u0645\u0627 \u062f\u0631 \u062a\u0627\u0631\u06cc\u062e \u06f3 \u062c\u062f\u06cc \u06f1\u06f4\u06f0\u06f5\u060c \u06f1:\u06f2\u06f2 \u062f\u0631'"
+    },
+    {
+      "id": "rec-05-reconcile-localized-ps",
+      "pass": true,
+      "detail": "dir=rtl textSample='\u0633\u0627\u062a\u0644 \u0634\u0648\u064a \u0628\u0648\u0631\u0633\u0648\u0646\u0647 \u0633\u062a\u0627\u0633\u0648 \u0627\u0646\u062a\u062e\u0627\u0628 \u062a\u0647 \u0627\u0693\u062a\u06cc\u0627 \u0644\u0631\u064a\u0633\u062a\u0627\u0633\u0648 \u062f \u062d\u0633\u0627\u0628 \u0645\u0639\u0644\u0648\u0645\u0627\u062a \u067e\u0647 \u0633\u0631\u0648\u0631 \u06a9\u06d0 \u067e\u0647 \u06f3 \u0645\u0631\u063a\u0648\u0645\u06cc \u06f1\u06f4\u06f0\u06f5'"
+    },
+    {
+      "id": "rec-06-cross-tab-new-save-during-prompt-M28-D02",
+      "pass": false,
+      "detail": "lsBeforeDiscard=['chevening-2027', 'gates-cambridge-2027', 'nyuad-2027'] lsAfterDiscard=[] reprompted=False"
+    },
+    {
+      "id": "rec-07-explicit-discard-local-only-no-resurrection",
+      "pass": true,
+      "detail": "putsDelta=0 serverIds=[]"
+    },
+    {
+      "id": "rec-08-transient-503-no-silent-data-loss",
+      "pass": true,
+      "detail": "localRowsPreserved=2 serverIdsAfter503=[] promptStillVisible=False"
+    },
+    {
+      "id": "rec-09-retry-after-503-succeeds",
+      "pass": true,
+      "detail": "serverIds=['chevening-2027', 'gates-cambridge-2027']"
+    },
+    {
+      "id": "rec-10-newer-erasure-during-prompt-blocks-resurrection",
+      "pass": true,
+      "detail": "reprompted=True serverIds=[]"
+    },
+    {
+      "id": "rec-11-pre-restart-records-seeded",
+      "pass": true,
+      "detail": "docId=5fc2b3cb-6861-4f92-8edc-88740d72e7b8 sha256=84ace37da56d375d... saved=['chevening-2027', 'gates-cambridge-2027'] taskId=task-4441169e-5dea-4a95-917f-cad9072e44be"
+    }
+  ],
+  "failures": 1
+}

@@ -1,0 +1,209 @@
+{
+  "capturedAtUtc": "2026-12-24T01:02:24Z",
+  "reviewHealth": {
+    "status": 200,
+    "ms": 223.4,
+    "body": {
+      "ok": true,
+      "capabilities": {
+        "build": {
+          "commit": "72d32c62caaceaf8d2a4ab7d202a22bf1d349f42"
+        },
+        "localAssessment": {
+          "available": true,
+          "externalInference": false
+        },
+        "sourceRetrieval": {
+          "available": true,
+          "trust": "public_web_unverified"
+        },
+        "documentStorage": {
+          "available": true,
+          "persistence": "sqlite",
+          "scope": "review"
+        },
+        "planStorage": {
+          "available": true
+        },
+        "meta": {
+          "state": "disabled",
+          "reason": "provider_config_missing",
+          "actionable": "Provision an owner-only provider config file and set BURSYAR_PROVIDER_CONFIG. Deterministic features remain available.",
+          "inferenceVerified": false
+        },
+        "deterministicOnly": true,
+        "inferenceVerified": false,
+        "groqConsent": {
+          "offered": false,
+          "reason": "provider_not_enabled"
+        }
+      }
+    }
+  },
+  "originChecks": {
+    "candidate_origin_no_token": {
+      "status": 401,
+      "ms": 138.6,
+      "body": {
+        "error": "Sign in required",
+        "code": "unauthorized"
+      }
+    },
+    "old_m24_origin_no_token": {
+      "status": 403,
+      "ms": 140.6,
+      "body": {
+        "error": "Origin denied"
+      }
+    },
+    "evil_origin_no_token": {
+      "status": 403,
+      "ms": 339.0,
+      "body": {
+        "error": "Origin denied"
+      }
+    },
+    "prod_origin_no_token": {
+      "status": 403,
+      "ms": 118.6,
+      "body": {
+        "error": "Origin denied"
+      }
+    }
+  },
+  "accounts": {
+    "accountA": {
+      "email": "landetava+bursyar-m28-a@gmail.com",
+      "uid": "5ba3ISR8SAOGxtC7Qix5Y1er1e33",
+      "signInStatus": 200,
+      "signInMs": 133.7,
+      "emailVerified": true,
+      "jwtClaims": {
+        "email_verified": true,
+        "has_bursyarDemo_claim": false,
+        "bursyarDemo_value": null,
+        "aud": "afghanistanian-scholarships",
+        "sub": "5ba3ISR8SAOGxtC7Qix5Y1er1e33"
+      },
+      "reviewApiMe": {
+        "status": 200,
+        "ms": 326.7,
+        "body": {
+          "authenticated": true,
+          "enrolled": true,
+          "enrollment": "closed_pilot",
+          "capabilities": {
+            "documents": true,
+            "profile": true,
+            "plans": true,
+            "savedScholarships": true,
+            "qualification": true,
+            "verifications": false,
+            "analysis": true
+          }
+        }
+      }
+    },
+    "accountB": {
+      "email": "landetava+bursyar-m28-b@gmail.com",
+      "uid": "kz9fuoHsmJUDiq6HJQbjeQCgrAq1",
+      "signInStatus": 200,
+      "signInMs": 60.1,
+      "emailVerified": true,
+      "jwtClaims": {
+        "email_verified": true,
+        "has_bursyarDemo_claim": false,
+        "bursyarDemo_value": null,
+        "aud": "afghanistanian-scholarships",
+        "sub": "kz9fuoHsmJUDiq6HJQbjeQCgrAq1"
+      },
+      "reviewApiMe": {
+        "status": 200,
+        "ms": 200.3,
+        "body": {
+          "authenticated": true,
+          "enrolled": false,
+          "enrollment": "closed_pilot",
+          "capabilities": {
+            "documents": false,
+            "profile": false,
+            "plans": false,
+            "savedScholarships": false,
+            "qualification": false,
+            "verifications": false,
+            "analysis": false
+          }
+        }
+      }
+    }
+  },
+  "firebaseAuthorizedDomainCheck": {
+    "requestType": "PASSWORD_RESET",
+    "continueUrl": "https://bursyar-git-work-mission32-final-r-840162-afghan-hub-s-projects.vercel.app/#dashboard/account",
+    "status": 200,
+    "ms": 322.7,
+    "error": null
+  },
+  "accountBPrivateRefusal": {
+    "GET /api/profile": {
+      "status": 403,
+      "ms": 210.4,
+      "body": {
+        "error": "Sign in with an approved account",
+        "code": "account_not_enrolled"
+      }
+    },
+    "PUT /api/profile": {
+      "status": 403,
+      "ms": 218.2,
+      "body": {
+        "error": "Sign in with an approved account",
+        "code": "account_not_enrolled"
+      }
+    },
+    "GET /api/documents": {
+      "status": 403,
+      "ms": 215.2,
+      "body": {
+        "error": "Sign in with an approved account",
+        "code": "account_not_enrolled"
+      }
+    },
+    "GET /api/saved-scholarships": {
+      "status": 403,
+      "ms": 380.6,
+      "body": {
+        "error": "Sign in with an approved account",
+        "code": "account_not_enrolled"
+      }
+    },
+    "GET /api/plans": {
+      "status": 403,
+      "ms": 232.1,
+      "body": {
+        "error": "Sign in with an approved account",
+        "code": "account_not_enrolled"
+      }
+    },
+    "POST /api/evaluate": {
+      "status": 403,
+      "ms": 429.8,
+      "body": {
+        "error": "Sign in with an approved account",
+        "code": "account_not_enrolled"
+      }
+    },
+    "POST /api/analyze": {
+      "status": 403,
+      "ms": 408.7,
+      "body": {
+        "error": "Sign in with an approved account",
+        "code": "account_not_enrolled"
+      }
+    }
+  },
+  "productionApiMeCheckAccountA": {
+    "error": "The read operation timed out",
+    "ms": 25071.7
+  }
+}

@@ -1,0 +1,469 @@
+{
+  "capturedAtUtc": "2026-12-24T01:13:29Z",
+  "executionMode": "CANDIDATE_DIST_7269ECC_PROXIED_TO_LIVE_RENDER_AND_LIVE_FIREBASE",
+  "accountAUid": "5ba3ISR8SAOGxtC7Qix5Y1er1e33",
+  "accountBUid": "kz9fuoHsmJUDiq6HJQbjeQCgrAq1",
+  "savedArtifacts": {
+    "documentId": "c27fd67d-4be2-42d6-bb91-bf9493db5ee9",
+    "docSha256": "c1a1d1e03a69781d4eb78426fd1936a621474e2e6568821991247f5f6dfd404c",
+    "assessedScholarship": "oxford-clarendon-exclusions",
+    "taskId": "task-d2dbc617-c43b-4251-92f3-d9f6b76564a2",
+    "taskTitle": "Verify Kabul University transcript attestation",
+    "savedIds": [
+      "chevening-2027",
+      "gates-cambridge-2027"
+    ]
+  },
+  "timings": {
+    "homepageLoadMs": 842.0,
+    "wrongPasswordMs": 158.2,
+    "signInAccountBMs": 1013.6,
+    "signInAccountAMs": 1003.9,
+    "scholarshipFilterMs": 156.4,
+    "pdf6PagePreviewMs": 308.0,
+    "documentSaveMs": 270.0,
+    "profileSaveMs": 871.3,
+    "eligibilityAndPlanMs": 281.3,
+    "dashboardReloadMs": 1537.5,
+    "documentReopenMs": 287.1
+  },
+  "checks": [
+    {
+      "id": "00-preclean-accountA",
+      "pass": true,
+      "detail": "status=200 ms=293.2"
+    },
+    {
+      "id": "01-homepage-load",
+      "pass": true,
+      "detail": "ms=842.0"
+    },
+    {
+      "id": "02-wrong-password-en",
+      "pass": true,
+      "detail": "dir=ltr ms=158.2 msg='The email or password is not right. Check both, or reset your password.'"
+    },
+    {
+      "id": "02-wrong-password-fa",
+      "pass": true,
+      "detail": "dir=rtl ms=120.7 msg='\u0627\u06cc\u0645\u06cc\u0644 \u06cc\u0627 \u0631\u0645\u0632 \u0639\u0628\u0648\u0631 \u062f\u0631\u0633\u062a \u0646\u06cc\u0633\u062a. \u0647\u0631 \u062f\u0648 \u0631\u0627 \u0628\u0631\u0631\u0633\u06cc \u06a9\u0646\u06cc\u062f \u06cc\u0627 \u0631\u0645\u0632 \u0639\u0628\u0648\u0631 \u0631\u0627 \u0628\u0627\u0632\u06cc\u0627\u0628\u06cc \u06a9\u0646\u06cc\u062f.'"
+    },
+    {
+      "id": "02-wrong-password-ps",
+      "pass": true,
+      "detail": "dir=rtl ms=146.7 msg='\u0628\u0631\u06d0\u069a\u0646\u0627\u0644\u06cc\u06a9 \u06cc\u0627 \u067e\u067c\u0646\u0648\u0645 \u0633\u0645 \u0646\u0647 \u062f\u06cc. \u062f\u0648\u0627\u0693\u0647 \u0648\u06ab\u0648\u0631\u0626 \u06cc\u0627 \u067e\u067c\u0646\u0648\u0645 \u0628\u06cc\u0627 \u062c\u0648\u0693 \u06a9\u0693\u0626.'"
+    },
+    {
+      "id": "03-accountB-not-enrolled-dashboard",
+      "pass": true,
+      "detail": "ms=1013.6 privateNavVisible=0 writes=0"
+    },
+    {
+      "id": "04-accountB-account-route-restricted",
+      "pass": true,
+      "detail": "privacyButtons=0"
+    },
+    {
+      "id": "05-accountB-sign-out",
+      "pass": true,
+      "detail": "signed out cleanly to public site"
+    },
+    {
+      "id": "06-accountA-switch-enrolled",
+      "pass": true,
+      "detail": "ms=1003.9 blockedPanels=0"
+    },
+    {
+      "id": "07-research-search-and-filters",
+      "pass": true,
+      "detail": "master=9 all=13 ms=156.4"
+    },
+    {
+      "id": "08-M27-01-saved-first-sync",
+      "pass": true,
+      "detail": "reconcilePrompted=True serverIds=['chevening-2027', 'gates-cambridge-2027'] version=1"
+    },
+    {
+      "id": "09-pdf-6page-extract-and-edit",
+      "pass": true,
+      "detail": "ms=308.0 prov='Extracted 6 of 6 pages (6 text layer, 0 OCR).'"
+    },
+    {
+      "id": "10-document-saved-live-render",
+      "pass": true,
+      "detail": "id=c27fd67d-4be2-42d6-bb91-bf9493db5ee9 ms=270.0 sha256=c1a1d1e03a69781d... authenticity=not_verified"
+    },
+    {
+      "id": "11-claims-corrected-and-saved",
+      "pass": true,
+      "detail": "gpa={'value': {'gpa': 3.82, 'scale': 4}, 'origin': 'user_declared', 'claimIds': [], 'verificationStatus': 'not_verified', 'sourceDocumentId': 'c27fd67d-4be2-42d6-bb91-bf9493db5ee9', 'reviewStatus': 'corrected_by_user'} degree={'value': 'bachelor', 'origin': 'document_extracted', 'claimIds': ['c27fd67d-4be2-42d6-bb91-bf9493db5ee9-0'], 'verificationStatus': 'not_verified', 'sourceDocumentId': 'c27fd67d-4be2-42d6-bb91-bf9493db5ee9', 'reviewStatus': 'accepted_by_user'}"
+    },
+    {
+      "id": "12-profile-saved-live-render",
+      "pass": true,
+      "detail": "ms=871.3 targetDegree={'value': 'master', 'origin': 'user_declared', 'verificationStatus': 'not_verified', 'reviewStatus': 'confirmed_by_user', 'claimIds': []}"
+    },
+    {
+      "id": "13-eligibility-and-plan-generated",
+      "pass": true,
+      "detail": "scholarship=oxford-clarendon-exclusions ms=281.3"
+    },
+    {
+      "id": "14-student-task-created-completed-synced",
+      "pass": true,
+      "detail": "taskId=task-d2dbc617-c43b-4251-92f3-d9f6b76564a2 title='Verify Kabul University transcript attestation'"
+    },
+    {
+      "id": "15-reassessment-preserves-student-task",
+      "pass": true,
+      "detail": "taskId=task-d2dbc617-c43b-4251-92f3-d9f6b76564a2 preserved as done after reassessment"
+    },
+    {
+      "id": "16-ai-consent-disabled-and-zero-external-ai",
+      "pass": true,
+      "detail": "analyzeCalls=0 unapprovedExternal=0 aiTextLen=0"
+    },
+    {
+      "id": "17-reload-persists-session-and-plan",
+      "pass": true,
+      "detail": "ms=1537.5"
+    },
+    {
+      "id": "18-browser-process-closed",
+      "pass": true,
+      "detail": "Chromium process 1 terminated completely"
+    },
+    {
+      "id": "19-new-browser-process-full-recovery",
+      "pass": true,
+      "detail": "docId=c27fd67d-4be2-42d6-bb91-bf9493db5ee9 reopenMs=287.1 editedTextPreserved=True provenanceClearedAfterEdit=True saved=2 task=done targetDegree=master"
+    },
+    {
+      "id": "20-zero-unexpected-console-or-page-errors",
+      "pass": true,
+      "detail": "consoleErrors=0 pageErrors=0 unapprovedExt=0"
+    }
+  ],
+  "failures": 0,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "unapprovedExternal": [],
+  "proxiedApiCallCount": 66,
+  "proxiedApiSample": [
+    {
+      "ts": "2026-12-24T01:13:07Z",
+      "method": "GET",
+      "path": "/api/documents",
+      "status": 403,
+      "ms": 206.2
+    },
+    {
+      "ts": "2026-12-24T01:13:07Z",
+      "method": "GET",
+      "path": "/api/me",
+      "status": 200,
+      "ms": 215.0
+    },
+    {
+      "ts": "2026-12-24T01:13:07Z",
+      "method": "GET",
+      "path": "/api/me",
+      "status": 200,
+      "ms": 199.1
+    },
+    {
+      "ts": "2026-12-24T01:13:09Z",
+      "method": "GET",
+      "path": "/api/documents",
+      "status": 200,
+      "ms": 202.0
+    },
+    {
+      "ts": "2026-12-24T01:13:09Z",
+      "method": "GET",
+      "path": "/api/me",
+      "status": 200,
+      "ms": 215.1
+    },
+    {
+      "ts": "2026-12-24T01:13:09Z",
+      "method": "GET",
+      "path": "/api/me",
+      "status": 200,
+      "ms": 425.1
+    },
+    {
+      "ts": "2026-12-24T01:13:10Z",
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "ms": 170.5
+    },
+    {
+      "ts": "2026-12-24T01:13:10Z",
+      "method": "GET",
+      "path": "/api/language?policy=ubc-undergraduate",
+      "status": 200,
+      "ms": 185.8
+    },
+    {
+      "ts": "2026-12-24T01:13:10Z",
+      "method": "GET",
+      "path": "/api/documents",
+      "status": 200,
+      "ms": 201.3
+    },
+    {
+      "ts": "2026-12-24T01:13:10Z",
+      "method": "GET",
+      "path": "/api/qualification",
+      "status": 200,
+      "ms": 335.0
+    },
+    {
+      "ts": "2026-12-24T01:13:10Z",
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "ms": 198.4
+    },
+    {
+      "ts": "2026-12-24T01:13:10Z",
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "ms": 201.6
+    },
+    {
+      "ts": "2026-12-24T01:13:10Z",
+      "method": "GET",
+      "path": "/api/ai-consent",
+      "status": 200,
+      "ms": 191.0
+    },
+    {
+      "ts": "2026-12-24T01:13:10Z",
+      "method": "GET",
+      "path": "/api/language?policy=ubc-undergraduate",
+      "status": 200,
+      "ms": 341.6
+    },
+    {
+      "ts": "2026-12-24T01:13:10Z",
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "ms": 179.3
+    },
+    {
+      "ts": "2026-12-24T01:13:11Z",
+      "method": "GET",
+      "path": "/api/qualification",
+      "status": 200,
+      "ms": 686.5
+    },
+    {
+      "ts": "2026-12-24T01:13:11Z",
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "ms": 362.3
+    },
+    {
+      "ts": "2026-12-24T01:13:11Z",
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "ms": 200.8
+    },
+    {
+      "ts": "2026-12-24T01:13:11Z",
+      "method": "GET",
+      "path": "/api/saved-scholarships",
+      "status": 200,
+      "ms": 199.1
+    },
+    {
+      "ts": "2026-12-24T01:13:13Z",
+      "method": "GET",
+      "path": "/api/saved-scholarships",
+      "status": 200,
+      "ms": 173.9
+    },
+    {
+      "ts": "2026-12-24T01:13:13Z",
+      "method": "PUT",
+      "path": "/api/saved-scholarships",
+      "status": 200,
+      "ms": 185.2
+    },
+    {
+      "ts": "2026-12-24T01:13:15Z",
+      "method": "POST",
+      "path": "/api/documents",
+      "status": 201,
+      "ms": 202.5
+    },
+    {
+      "ts": "2026-12-24T01:13:15Z",
+      "method": "GET",
+      "path": "/api/documents",
+      "status": 200,
+      "ms": 165.1
+    },
+    {
+      "ts": "2026-12-24T01:13:17Z",
+      "method": "POST",
+      "path": "/api/documents/c27fd67d-4be2-42d6-bb91-bf9493db5ee9/review",
+      "status": 200,
+      "ms": 183.5
+    },
+    {
+      "ts": "2026-12-24T01:13:17Z",
+      "method": "GET",
+      "path": "/api/language?policy=ubc-undergraduate",
+      "status": 200,
+      "ms": 174.0
+    },
+    {
+      "ts": "2026-12-24T01:13:17Z",
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "ms": 175.6
+    },
+    {
+      "ts": "2026-12-24T01:13:17Z",
+      "method": "GET",
+      "path": "/api/qualification",
+      "status": 200,
+      "ms": 226.9
+    },
+    {
+      "ts": "2026-12-24T01:13:17Z",
+      "method": "GET",
+      "path": "/api/documents",
+      "status": 200,
+      "ms": 256.2
+    },
+    {
+      "ts": "2026-12-24T01:13:17Z",
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "ms": 172.1
+    },
+    {
+      "ts": "2026-12-24T01:13:18Z",
+      "method": "PUT",
+      "path": "/api/profile",
+      "status": 200,
+      "ms": 420.2
+    },
+    {
+      "ts": "2026-12-24T01:13:18Z",
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "ms": 173.6
+    },
+    {
+      "ts": "2026-12-24T01:13:18Z",
+      "method": "GET",
+      "path": "/api/language?policy=ubc-undergraduate",
+      "status": 200,
+      "ms": 175.3
+    },
+    {
+      "ts": "2026-12-24T01:13:18Z",
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 200,
+      "ms": 175.0
+    },
+    {
+      "ts": "2026-12-24T01:13:18Z",
+      "method": "GET",
+      "path": "/api/qualification",
+      "status": 200,
+      "ms": 405.4
+    },
+    {
+      "ts": "2026-12-24T01:13:19Z",
+      "method": "GET",
+      "path": "/api/plans",
+      "status": 200,
+      "ms": 342.9
+    },
+    {
+      "ts": "2026-12-24T01:13:19Z",
+      "method": "GET",
+      "path": "/api/scholarships",
+      "status": 200,
+      "ms": 381.6
+    },
+    {
+      "ts": "2026-12-24T01:13:19Z",
+      "method": "GET",
+      "path": "/api/scholarships",
+      "status": 200,
+      "ms": 194.5
+    },
+    {
+      "ts": "2026-12-24T01:13:20Z",
+      "method": "POST",
+      "path": "/api/evaluate",
+      "status": 200,
+      "ms": 201.8
+    },
+    {
+      "ts": "2026-12-24T01:13:21Z",
+      "method": "GET",
+      "path": "/api/plans",
+      "status": 200,
+      "ms": 210.9
+    },
+    {
+      "ts": "2026-12-24T01:13:22Z",
+      "method": "PUT",
+      "path": "/api/plans/oxford-clarendon-exclusions",
+      "status": 200,
+      "ms": 183.2
+    },
+    {
+      "ts": "2026-12-24T01:13:22Z",
+      "method": "POST",
+      "path": "/api/evaluate",
+      "status": 200,
+      "ms": 188.0
+    },
+    {
+      "ts": "2026-12-24T01:13:24Z",
+      "method": "GET",
+      "path": "/api/me",
+      "status": 200,
+      "ms": 192.5
+    },
+    {
+      "ts": "2026-12-24T01:13:24Z",
+      "method": "GET",
+      "path": "/api/ai-consent",
+      "status": 200,
+      "ms": 195.2
+    },
+    {
+      "ts": "2026-12-24T01:13:25Z",
+      "method": "GET",
+      "path": "/api/plans",
+      "status": 200,
+      "ms": 337.5
+    },
+    {
+      "ts": "2026-12-24T01:13:25Z",
+      "method": "GET",
+      "path": "/api/scholarships",
+      "status": 200,
+      "ms": 340.7
+    }
+  ]
+}

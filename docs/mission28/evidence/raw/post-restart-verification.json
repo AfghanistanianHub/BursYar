@@ -1,0 +1,75 @@
+{
+  "capturedAtUtc": "2026-12-24T02:58:12Z",
+  "reviewHealthPostRestart": {
+    "status": 200,
+    "ms": 186.4,
+    "body": {
+      "ok": true,
+      "capabilities": {
+        "build": {
+          "commit": "72d32c62caaceaf8d2a4ab7d202a22bf1d349f42"
+        },
+        "localAssessment": {
+          "available": true,
+          "externalInference": false
+        },
+        "sourceRetrieval": {
+          "available": true,
+          "trust": "public_web_unverified"
+        },
+        "documentStorage": {
+          "available": true,
+          "persistence": "sqlite",
+          "scope": "review"
+        },
+        "planStorage": {
+          "available": true
+        },
+        "meta": {
+          "state": "disabled",
+          "reason": "provider_config_missing",
+          "actionable": "Provision an owner-only provider config file and set BURSYAR_PROVIDER_CONFIG. Deterministic features remain available.",
+          "inferenceVerified": false
+        },
+        "deterministicOnly": true,
+        "inferenceVerified": false,
+        "groqConsent": {
+          "offered": false,
+          "reason": "provider_not_enabled"
+        }
+      }
+    }
+  },
+  "byteForByteChecks": {
+    "documentIdMatch": true,
+    "documentSha256Pre": "84ace37da56d375d5d27163ff0df861d443afc90499f6d1a1fd49c80e7cd7217",
+    "documentSha256Post": "84ace37da56d375d5d27163ff0df861d443afc90499f6d1a1fd49c80e7cd7217",
+    "documentSha256ExactMatch": true,
+    "profileTargetDegreeMatch": true,
+    "savedScholarshipsExactMatch": true,
+    "savedScholarshipsPost": {
+      "ids": [
+        "chevening-2027",
+        "gates-cambridge-2027"
+      ],
+      "version": 1,
+      "updatedAt": "2026-12-24T01:24:20.688Z",
+      "erasedAt": "2026-12-24T01:24:13.886Z"
+    },
+    "taskExactMatch": true,
+    "taskPost": {
+      "id": "task-b8eca46e-d303-4ebc-9f04-831afbdf1e29",
+      "title": "Mission 28 Pre-Restart Persistence Task",
+      "state": "done",
+      "note": "",
+      "createdAt": "2026-12-24T01:24:25.007Z",
+      "updatedAt": "2026-12-24T01:24:25.072Z"
+    },
+    "accountBStillUnauthorizedPostRestart": true
+  },
+  "uiRecoveryPostRestart": {
+    "savedCount": 2,
+    "taskState": "done",
+    "targetDegree": "master"
+  }
+}

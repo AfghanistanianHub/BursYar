@@ -1,0 +1,56 @@
+{
+  "capturedAtUtc": "2026-12-23T08:03:00Z",
+  "mission": "Mission 28 — Final Hosted Acceptance",
+  "repository": "AfghanistanianHub/BursYar",
+  "pr": 194,
+  "branch": "work/mission32-final-release-candidate",
+  "headSha": "7269ecca44bbe1adf7513447f9b508fc5468906b",
+  "implementationSha": "d0fcdb631be8dd233d48211b73e617a9e8aadb73",
+  "mission26AuditBranch": "audit/mission26-hosted-acceptance",
+  "mission26AuditSha": "9e831f03c937c578bb612c9c826aa3dd368a393d",
+  "engineDiffFrom72d32c6": "empty (0 files changed)",
+  "vercel": {
+    "projectId": "prj_doNm7kwcWaHXg66t1bJOfEo3XRTQ",
+    "teamId": "team_Y05xe0lqP2ATXkB4JLUNycKQ",
+    "candidateDeploymentId": "dpl_J1Ms6P1aqMoFnb1thcYoKH3YnEcV",
+    "candidateDeploymentState": "READY",
+    "candidateAlias": "bursyar-git-work-mission32-final-r-840162-afghan-hub-s-projects.vercel.app",
+    "candidateDeploymentUrl": "bursyar-g8z2huh6e-afghan-hub-s-projects.vercel.app",
+    "ssoProtection": {
+      "enabled": true,
+      "deploymentType": "all"
+    },
+    "unauthRootStatus": 302,
+    "unauthHealthStatus": 302,
+    "branchScopedViteAuthAuthorizedHostsPresent": false,
+    "productionDeploymentId": "dpl_5mSC5FKCYFHeu7Wcs4AM3jNAmPXT",
+    "productionCommitSha": "c0b52e954389ab2ba1b6a1fee7a994497a1d5254",
+    "productionBranch": "main"
+  },
+  "reviewBackend": {
+    "service": "bursyar-release-review",
+    "url": "https://bursyar-release-review.onrender.com",
+    "healthStatus": 200,
+    "ok": true,
+    "buildCommit": "72d32c62caaceaf8d2a4ab7d202a22bf1d349f42",
+    "documentStorage": {
+      "available": true,
+      "persistence": "sqlite",
+      "scope": "review"
+    },
+    "planStorageAvailable": true,
+    "localAssessmentAvailable": true,
+    "metaState": "disabled",
+    "deterministicOnly": true,
+    "candidateOriginApiMeStatus": 403,
+    "candidateOriginApiMeBody": "{\"error\":\"Origin denied\"}",
+    "mission24OriginApiMeStatus": 401,
+    "evilOriginApiMeStatus": 403,
+    "productionOriginApiMeStatus": 403
+  },
+  "productionBackend": {
+    "service": "bursyar-api",
+    "url": "https://bursyar-api.onrender.com",
+    "probeObservation": "HTTP 429 Cloudflare challenge ('Just a moment...') — not bypassed or retried aggressively"
+  }
+}
