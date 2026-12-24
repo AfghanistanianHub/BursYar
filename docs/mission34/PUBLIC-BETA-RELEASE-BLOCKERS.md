@@ -10,7 +10,7 @@
 | B34-01 | Production records have **no backup**: Supabase is on the Free plan | Owner (plan), then operator |
 | B34-02 | `bursyar-api` runs on a free plan that sleeps | Owner (plan) |
 | B34-03 | No uptime alert and no named person who reacts | Owner |
-| B34-04 | Proxy count for per-address limits not measured on the hosted review service | Operator, with owner approval |
+| B34-04 | Trustworthy client-address source for per-address limits not selected or measured on the hosted review service. Mission 37 retired the proxy count; see [docs/mission37/HOSTED-VALIDATION-PROCEDURE.md](../mission37/HOSTED-VALIDATION-PROCEDURE.md) | Operator, with owner approval |
 | B34-05 | No load test on hosted hardware | Operator, with owner approval |
 | B34-06 | Only three open reviewed scholarships, none after 16 January; no person assigned to read sources | Owner |
 | M26-B01 | Protected preview not yet checked by a person through Vercel sign-in | Owner |
@@ -50,7 +50,7 @@ None is set now. All on `bursyar-api`, only after approval:
 | `engine/legal-status.js` (in code, by reviewed pull request) | `approved: true`, a version without the word "draft", `approvedBy`, `approvedAt`, together with the approved text |
 | `BURSYAR_PUBLIC_BETA_POLICY_VERSION` | Exactly that version |
 | `BURSYAR_ENROLLMENT_MODE` | `public_beta` |
-| `BURSYAR_TRUSTED_PROXY_HOPS` | The measured number |
+| `BURSYAR_CLIENT_ADDRESS_MODE` (with its CIDR or ingress settings) | The source approved after the Mission 37 measurement; `off` until then |
 | `BURSYAR_LIMIT_*`, `BURSYAR_ROUTE_CONCURRENCY` | Only if the hosted load test shows a need |
 
 Firebase needs no new claim. Keep email/password and Google as the only providers.

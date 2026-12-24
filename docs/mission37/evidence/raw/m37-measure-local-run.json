@@ -1,0 +1,71 @@
+{
+  "tool": "mission37-proxy-measure",
+  "generatedAt": "2026-12-24T12:01:26.472Z",
+  "label": "operator-client",
+  "notice": "No raw client or peer IP addresses, IP-literal host values, tokens, cookies or bypass secrets are included. Bucket comparisons were made in memory and are reported as booleans only.",
+  "paths": [
+    {
+      "label": "direct",
+      "host": "loopback",
+      "probes": {
+        "clean": {
+          "status": 200,
+          "mode": "off",
+          "client": {
+            "resolved": false
+          },
+          "peer": {
+            "present": true,
+            "family": "ipv4",
+            "scope": "loopback",
+            "trustedProxy": false
+          },
+          "forwardedFor": {
+            "present": false,
+            "malformed": false,
+            "truncated": false,
+            "entries": []
+          }
+        },
+        "spoof": {
+          "status": 200,
+          "mode": "off",
+          "client": {
+            "resolved": false
+          },
+          "peer": {
+            "present": true,
+            "family": "ipv4",
+            "scope": "loopback",
+            "trustedProxy": false
+          },
+          "forwardedFor": {
+            "present": true,
+            "malformed": false,
+            "truncated": false,
+            "entries": [
+              {
+                "valid": true,
+                "family": "ipv4",
+                "scope": "reserved",
+                "trustedProxy": false
+              }
+            ]
+          }
+        }
+      },
+      "comparisons": {
+        "spoofKeepsCleanRightmost": true,
+        "spoofAddedLeftEntries": 1
+      }
+    }
+  ],
+  "crossPath": null,
+  "checks": {
+    "allProbesOk": true,
+    "spoofChecksOk": true,
+    "resolvedClientsOk": true,
+    "crossPathOk": true,
+    "passed": true
+  }
+}

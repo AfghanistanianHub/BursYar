@@ -47,12 +47,15 @@ test('waiting slots are bounded, fair, cancellable and time out',async()=>{
  controller.abort();assert.equal(await waiting,false);assert.equal(slots.waiting,0);
  assert.equal(await slots.acquire('c',{waitMs:10}),false);
 });
-test('the address is read only at the position the trusted proxies write',()=>{
+test('the legacy hop count is retired and never selects an X-Forwarded-For entry',()=>{
  const req=value=>({headers:value===undefined?{}:{'x-forwarded-for':value}});
  assert.equal(clientAddress(req('198.51.100.7'),0),null);
- assert.equal(clientAddress(req('6.6.6.6, 198.51.100.7, 10.0.0.1'),2),'198.51.100.7');
- assert.equal(clientAddress(req('198.51.100.7'),2),null,'a shorter chain is not trusted');
+ assert.equal(clientAddress(req('6.6.6.6, 198.51.100.7, 10.0.0.1'),2),null,'a numeric hop count is rejected, not interpreted');
+ assert.equal(clientAddress(req('198.51.100.7'),2),null);
  assert.equal(clientAddress(req('not an address'),1),null);
+ const legacy=createRequestLimits({BURSYAR_TRUSTED_PROXY_HOPS:'2'});
+ assert.equal(legacy.clientAddress.mode,'off');
+ assert.deepEqual(legacy.invalid,['BURSYAR_TRUSTED_PROXY_HOPS']);
 });
 test('a flood writes one log line a minute without account or address',()=>{
  let now=0;const lines=[];const report=createLimitReporter(line=>lines.push(line),()=>now);
@@ -91,7 +94,7 @@ test('unauthenticated requests are bounded, and signed-in students are not affec
   assert.equal(statuses[0],401);assert.equal(statuses.at(-1),429);
   assert.equal((await call('alice','/api/documents')).status,200);
  });
- await withServer({BURSYAR_LIMIT_ADDRESS_FAILURES_PER_MINUTE:'10',BURSYAR_TRUSTED_PROXY_HOPS:'1'},async({call})=>{
+ await withServer({BURSYAR_LIMIT_ADDRESS_FAILURES_PER_MINUTE:'10',BURSYAR_CLIENT_ADDRESS_MODE:'proxied',BURSYAR_TRUSTED_PROXY_CIDRS:'127.0.0.1/32'},async({call})=>{
   const from=address=>({headers:{'x-forwarded-for':address}});
   const statuses=await repeat(11,i=>call('bad'+i,'/api/documents',from(`10.9.9.${i}, 198.51.100.7`)));
   assert.equal(statuses[9],401);assert.equal(statuses[10],429,'a forged first entry does not buy a new allowance');

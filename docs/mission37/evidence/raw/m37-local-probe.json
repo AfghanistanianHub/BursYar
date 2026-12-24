@@ -1,0 +1,114 @@
+{
+  "notice": "Synthetic RFC 5737 and private addresses only. The real client is 198.51.100.23; 203.0.113.250 is a forged prefix; 10.25.100.135 and 192.0.2.44 stand in for proxy or edge hops. Not a hosted measurement.",
+  "baseline": {
+    "static_hop_table": {
+      "hops_0": {
+        "direct_forged_prefix": null,
+        "vercel_rewritten_short": null,
+        "vercel_rewritten_with_edge": null
+      },
+      "hops_1": {
+        "direct_forged_prefix": "10.25.100.135",
+        "vercel_rewritten_short": "10.25.100.135",
+        "vercel_rewritten_with_edge": "10.25.100.135"
+      },
+      "hops_2": {
+        "direct_forged_prefix": "198.51.100.23",
+        "vercel_rewritten_short": "198.51.100.23",
+        "vercel_rewritten_with_edge": "192.0.2.44"
+      },
+      "hops_3": {
+        "direct_forged_prefix": "203.0.113.250",
+        "vercel_rewritten_short": null,
+        "vercel_rewritten_with_edge": "198.51.100.23"
+      },
+      "hops_4": {
+        "direct_forged_prefix": null,
+        "vercel_rewritten_short": null,
+        "vercel_rewritten_with_edge": null
+      },
+      "hops_5": {
+        "direct_forged_prefix": null,
+        "vercel_rewritten_short": null,
+        "vercel_rewritten_with_edge": null
+      }
+    }
+  },
+  "fixed": {
+    "proxied": {
+      "policy": {
+        "mode": "proxied",
+        "invalid": []
+      },
+      "results": {
+        "direct_forged_prefix": "198.51.100.23",
+        "vercel_rewritten_short": "198.51.100.23",
+        "vercel_rewritten_with_edge": "198.51.100.23"
+      },
+      "untrustedPeer": null,
+      "trustedOnlyChain": null,
+      "malformedSuffix": null,
+      "missingHeader": null,
+      "ipv6Chain": "2001:db8::10",
+      "mappedAlias": "198.51.100.23",
+      "ipv6TrustedProxySkipped": "2001:db8::10"
+    },
+    "off": {
+      "policy": "off",
+      "resultWithForwarded": null
+    },
+    "retired_hops": {
+      "policy": "off",
+      "invalid": [
+        "BURSYAR_TRUSTED_PROXY_HOPS"
+      ],
+      "result": null
+    },
+    "render_socket": {
+      "policy": "off",
+      "invalid": [
+        "BURSYAR_CLIENT_ADDRESS_MODE"
+      ],
+      "result": null
+    },
+    "socket": {
+      "policy": "socket",
+      "resultWithForwarded": "198.51.100.23"
+    },
+    "ingress": {
+      "policy": "ingress",
+      "explicit": "198.51.100.23",
+      "noExplicitUsesLeftmostOverwrittenXff": "198.51.100.23",
+      "missingSecret": null,
+      "wrongSecret": null
+    },
+    "invalid_bad_mode": {
+      "policy": "off",
+      "invalid": [
+        "BURSYAR_CLIENT_ADDRESS_MODE"
+      ],
+      "result": null
+    },
+    "invalid_bad_cidr": {
+      "policy": "off",
+      "invalid": [
+        "BURSYAR_TRUSTED_PROXY_CIDRS"
+      ],
+      "result": null
+    },
+    "invalid_trailing_comma": {
+      "policy": "off",
+      "invalid": [
+        "BURSYAR_TRUSTED_PROXY_CIDRS"
+      ],
+      "result": null
+    },
+    "invalid_short_secret": {
+      "policy": "off",
+      "invalid": [
+        "BURSYAR_INGRESS_SECRET"
+      ],
+      "result": null
+    }
+  }
+}
