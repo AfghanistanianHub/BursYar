@@ -1,0 +1,13 @@
+{
+ // Set ALERT_FROM and ALERT_TO in the Cloudflare dashboard, not here: this
+ // repository is public. UPLOAD_TOKEN is a secret.
+ "name": "bursyar-backup",
+ "main": "worker.js",
+ "compatibility_date": "2026-12-17",
+ "workers_dev": true,
+ "preview_urls": false,
+ "keep_vars": true,
+ "triggers": { "crons": ["*/5 * * * *"] },
+ "r2_buckets": [{ "binding": "BACKUPS", "bucket_name": "bursyar-backups", "jurisdiction": "eu" }],
+ "send_email": [{ "name": "EMAIL" }]
+}

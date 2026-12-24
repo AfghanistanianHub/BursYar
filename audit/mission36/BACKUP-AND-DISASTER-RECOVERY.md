@@ -101,6 +101,8 @@ Record date, operator, commit, checksums and times.
 
 Layer 1: $25 a month. Layers 2 and 3 with alerts, on Cloudflare: about $1 a month. Details: [INFRASTRUCTURE-COST-COMPARISON.md](INFRASTRUCTURE-COST-COMPARISON.md).
 
-## Work still needed in code
+## Code, added after the audit
 
-A PostgreSQL dump job, the hourly deletion-list export, the upload Worker, the alert Worker, and a test for each. None exists today, and none was written in this audit.
+On 2026-12-24 the owner chose Cloudflare with EU storage and approved building and testing with made-up data. The job, Worker, restore command, tests and steps are in [`ops/backup`](../../ops/backup/README.md). A full loss and restore passed locally with 2,000 made-up accounts: records identical, and an account deleted after the backup stayed deleted.
+
+**The blocker stays open.** Nothing is deployed, no real record is backed up, and the hosted restore test above has not been done.

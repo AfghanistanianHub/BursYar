@@ -1,6 +1,6 @@
 # Owner decisions
 
-Each line needs the owner. A recommendation is not an approval, and silence is not consent. **None of these is recorded as decided.**
+Each line needs the owner. A recommendation is not an approval, and silence is not consent. Decisions made so far are in the approval record at the end.
 
 ## Decide first
 
@@ -50,4 +50,5 @@ Each line needs the owner. A recommendation is not an approval, and silence is n
 
 | Decision | Choice | Name | Date |
 | --- | --- | --- | --- |
+| 4, in part | Cloudflare, stored in the EU. Build and test with made-up data only. **Copying real student data is not approved** | Owner, on a decision card | 2026-12-24 |
 | | | | |
