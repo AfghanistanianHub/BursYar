@@ -31,6 +31,10 @@ jobs:
       - run: npm audit --omit=dev
       - run: npm test
       - run: npm run test:evaluation
+      # Mission 34: backup, restore, restart and rollback on synthetic databases
+      # (SQLite and the runner's own PostgreSQL), then local capacity.
+      - run: npm run test:mission34-storage
+      - run: npm run test:mission34-capacity
       # The release pre-flight, in the packet's order: clean tree, RELEASE.md
       # rows, hostname agreement, research freshness, a build stamped with HEAD,
       # then the rehearsal against that build. A red pre-flight fails this run
@@ -134,6 +138,9 @@ jobs:
       # mail make one bounded attempt, keep cooldown guidance localized, omit a
       # rejected continue URL on the safe retry and never claim sent otherwise.
       - run: npm run test:mission33-email
+      # Mission 34: verified accounts without a claim in public beta, isolation,
+      # refusals, policy pages and the return to the closed pilot, EN/FA/PS.
+      - run: npm run test:mission34-public-beta
       # Mission 24: full synthetic student journey (Auth emulator, real local
       # engine, persistent SQLite, backend restart, fresh-context sign-in).
       - run: npm run test:mission24-journey

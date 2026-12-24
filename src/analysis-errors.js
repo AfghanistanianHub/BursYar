@@ -71,6 +71,7 @@ export async function classifyAnalysisFailure(response, error) {
   if (response.ok || status === 502 || status === 503 || status === 504) return {kind: 'waking', reference: String(status)};
  }
  if (status === 403) return {kind: body?.code === 'account_not_enrolled' || body?.code === 'not_enrolled' || body?.code === 'email_not_verified' ? 'notEnrolled' : 'refused', reference: '403'};
+ if (status === 429 && (body?.code === 'rate_limited' || body?.code === 'busy')) return {kind: 'rateLimited', reference: '429'};
  if (status === 400) return {kind: 'invalid', reference: '400'};
  if (status === 413) return {kind: 'tooLarge', reference: '413'};
  if (status === 502 || status === 504) return {kind: 'provider', reference: String(status)};

@@ -4,6 +4,8 @@
 // action. Renderers localize the current state at draw time.
 // fa/ps strings are UNREVIEWED pending fluent human review (see docs/TRANSLATION-REVIEW.json).
 import {authCopy} from './auth-copy.js';
+import {betaText} from './public-beta-copy.js';
+import {rateLimitText} from './rate-limit-copy.js';
 
 // Firebase Auth should answer well within this budget. The capability probe
 // keeps the document client's longer cold-start budget (document-request.js), so
@@ -152,6 +154,16 @@ export const authStatusCopy = {
  }
 };
 
+// Closed-pilot wording, with the public-beta wording laid over it only while the
+// server reports that mode.
+function statusCopy(language) {
+ const copy = authStatusCopy[language] ?? authStatusCopy.en;
+ const beta = betaText(language, 'status');
+ if (!beta) return copy;
+ const {checkEnrollment, ...rest} = beta;
+ return {...copy, ...rest, actions: {...copy.actions, checkEnrollment}};
+}
+
 let state = {notice: null, capability: null, busy: null, actionMessage: null, slow: false};
 let cooldownTimer = null;
 const listeners = new Set();
@@ -254,7 +266,7 @@ export function capabilityOutcome(capability, account) {
  */
 export function describeAuthOutcome(current, language, account) {
  if (!account) return null;
- const copy = authStatusCopy[language] ?? authStatusCopy.en;
+ const copy = statusCopy(language);
  const t = authCopy[language] ?? authCopy.en;
  const notice = current?.notice ?? null;
  const busy = current?.busy ?? null;
@@ -349,9 +361,10 @@ export function describeAuthOutcome(current, language, account) {
  }
  // Backend or network failure while checking pilot access.
  {
+  const backendErrorBody = current?.capability?.reason === 'rate_limited' ? rateLimitText(language) : copy.backendErrorBody;
   const view = parts
-   ? {kind: 'error', tone: 'error', title: parts.title, body: `${parts.body} ${copy.backendErrorBody}`, statusText: parts.status}
-   : {kind: 'error', tone: 'error', title: copy.backendErrorTitle, body: copy.backendErrorBody, statusText: copy.backendErrorTitle};
+   ? {kind: 'error', tone: 'error', title: parts.title, body: `${parts.body} ${backendErrorBody}`, statusText: parts.status}
+   : {kind: 'error', tone: 'error', title: copy.backendErrorTitle, body: backendErrorBody, statusText: copy.backendErrorTitle};
   view.actions = ['retryCapability', 'signOut'];
   view.dismissible = false;
   return finish(view);
@@ -390,6 +403,6 @@ export function describeAuthOutcome(current, language, account) {
 }
 
 export function actionLabel(language, action) {
- const copy = authStatusCopy[language] ?? authStatusCopy.en;
+ const copy = statusCopy(language);
  return copy.actions[action] ?? action;
 }

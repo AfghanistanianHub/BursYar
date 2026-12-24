@@ -4,6 +4,7 @@ import {validateAiConsentRecord} from './ai-consent.js';
 import {DatabaseSync} from 'node:sqlite';
 import {randomUUID,createHash} from 'node:crypto';
 import {isAbsolute,dirname} from 'node:path';
+import {guardDatabase,rollBack} from './sqlite-guard.js';
 import {lstatSync,openSync,closeSync,constants} from 'node:fs';
 import {prepareClaims,reviewClaims,mergeProfile} from './profile-staging.js';
 import {isPlanRecord,isPlanId,isRequestId,planRecordBytes,MAX_ACTIVE_PLANS,MAX_PLANS_BYTES,TOMBSTONE_RETENTION_MS,MAX_TOMBSTONES} from './plan-record.js';
@@ -66,14 +67,14 @@ function parseSavedIds(ids){
  return out;
 }
 export class DocumentStore {
- constructor(path){
+ constructor(path,{maxBytes}={}){
   if(!isAbsolute(path))throw Error('Absolute document database path required');
   const parent=lstatSync(dirname(path));
   if(parent.uid!==process.getuid()||!parent.isDirectory()||parent.isSymbolicLink()||(parent.mode&0o077))throw Error('Private document directory required');
   const fd=openSync(path,constants.O_CREAT|constants.O_RDWR|constants.O_NOFOLLOW,0o600);closeSync(fd);
   const file=lstatSync(path);if(file.uid!==process.getuid()||!file.isFile()||(file.mode&0o077))throw Error('Private document file required');
   this.db=new DatabaseSync(path);
-  this.db.exec(DOCUMENT_SCHEMA);
+  try{this.db.exec(DOCUMENT_SCHEMA);guardDatabase(this.db,{maxBytes});}catch(error){this.db.close();throw error;}
  }
  // A request-scoped working copy; never a persistence fallback.
  static memory(){const store=Object.create(DocumentStore.prototype);store.db=new DatabaseSync(':memory:');store.db.exec(DOCUMENT_SCHEMA);return store;}
@@ -135,7 +136,7 @@ export class DocumentStore {
    if(savedScholarships)this.db.prepare('INSERT INTO saved_scholarships VALUES(?,?,?,?,?)').run(owner,savedScholarships.version,savedScholarships.updated_at,savedScholarships.request_id,savedScholarships.data);
    this.db.exec('COMMIT');
   }catch{
-   this.db.exec('ROLLBACK');
+   rollBack(this.db);
    throw new DocumentError(503);
   }
  }
@@ -211,7 +212,7 @@ export class DocumentStore {
     const existingMethod=existing.extractionMethod==='bounded_text_parser'?'utf8_text':existing.extractionMethod;
     if(existing.sha256===record.sha256&&existingMethod===record.extractionMethod){record.duplicateOf=existing.id;break;}
    }
-   if(this.db.prepare('SELECT count(*) AS n FROM documents WHERE owner=?').get(owner).n>=10)throw new DocumentError(429);this.db.prepare('INSERT INTO documents VALUES(?,?,?)').run(id,owner,JSON.stringify(record));this.db.exec('COMMIT');}catch(e){this.db.exec('ROLLBACK');throw e;}
+   if(this.db.prepare('SELECT count(*) AS n FROM documents WHERE owner=?').get(owner).n>=10)throw new DocumentError(429);this.db.prepare('INSERT INTO documents VALUES(?,?,?)').run(id,owner,JSON.stringify(record));this.db.exec('COMMIT');}catch(e){rollBack(this.db);throw e;}
   return record;
  }
  get(uid,id){
@@ -235,13 +236,13 @@ export class DocumentStore {
   const owner=this.owner(uid);
   this.db.exec('BEGIN IMMEDIATE');
   try{this.assertWritable(uid);this.db.prepare('INSERT INTO ai_consent VALUES(?,?) ON CONFLICT(owner) DO UPDATE SET data=excluded.data').run(owner,JSON.stringify(value));this.db.exec('COMMIT');return value;}
-  catch(error){this.db.exec('ROLLBACK');throw error;}
+  catch(error){rollBack(this.db);throw error;}
  }
  withdrawAiConsent(uid){
   const owner=this.owner(uid);
   this.db.exec('BEGIN IMMEDIATE');
   try{this.assertWritable(uid);this.db.prepare('DELETE FROM ai_consent WHERE owner=?').run(owner);this.db.exec('COMMIT');return {withdrawn:true};}
-  catch(error){this.db.exec('ROLLBACK');throw error;}
+  catch(error){rollBack(this.db);throw error;}
  }
  updatePersonalDetails(uid,input){
   if(input?.consent!==true)throw new DocumentError(400);
@@ -259,7 +260,7 @@ export class DocumentStore {
    else this.db.prepare('DELETE FROM personal_details WHERE owner=?').run(owner);
    this.db.exec('COMMIT');
    return next;
-  }catch(error){this.db.exec('ROLLBACK');throw error;}
+  }catch(error){rollBack(this.db);throw error;}
  }
  list(uid){return this.db.prepare('SELECT data FROM documents WHERE owner=?').all(this.owner(uid)).map(row=>{const r=JSON.parse(row.data);return {id:r.id,uploadedAt:r.uploadedAt,reviewed:!!r.reviewedAt,consistency:r.consistency,authenticity:r.authenticity,duplicateOf:r.duplicateOf??null};});}
  updateProfile(uid,input){
@@ -278,10 +279,10 @@ export class DocumentStore {
    this.trimProfileHistory(owner);
    this.db.prepare('INSERT INTO profiles VALUES(?,?) ON CONFLICT(owner) DO UPDATE SET data=excluded.data').run(owner,JSON.stringify(next));
    this.db.exec('COMMIT');return next;
-  }catch(e){this.db.exec('ROLLBACK');throw e;}
+  }catch(e){rollBack(this.db);throw e;}
  }
  deleteProfile(uid){
-  this.assertWritable(uid);const owner=this.owner(uid);this.db.exec('BEGIN IMMEDIATE');try{this.assertWritable(uid);this.db.prepare('DELETE FROM profiles WHERE owner=?').run(owner);this.db.prepare('DELETE FROM profile_history WHERE owner=?').run(owner);for(const row of this.db.prepare('SELECT id,data FROM documents WHERE owner=?').all(owner)){const doc=JSON.parse(row.data);for(const entry of doc.reviewHistory??[])entry.previousFact=null;this.db.prepare('UPDATE documents SET data=? WHERE id=? AND owner=?').run(JSON.stringify(doc),row.id,owner);}this.db.exec('COMMIT');return {deleted:true};}catch(e){this.db.exec('ROLLBACK');throw e;}}
+  this.assertWritable(uid);const owner=this.owner(uid);this.db.exec('BEGIN IMMEDIATE');try{this.assertWritable(uid);this.db.prepare('DELETE FROM profiles WHERE owner=?').run(owner);this.db.prepare('DELETE FROM profile_history WHERE owner=?').run(owner);for(const row of this.db.prepare('SELECT id,data FROM documents WHERE owner=?').all(owner)){const doc=JSON.parse(row.data);for(const entry of doc.reviewHistory??[])entry.previousFact=null;this.db.prepare('UPDATE documents SET data=? WHERE id=? AND owner=?').run(JSON.stringify(doc),row.id,owner);}this.db.exec('COMMIT');return {deleted:true};}catch(e){rollBack(this.db);throw e;}}
  review(uid,id,decisions){
   this.assertWritable(uid);
   this.db.exec('BEGIN IMMEDIATE');
@@ -313,7 +314,7 @@ export class DocumentStore {
    this.db.prepare('INSERT INTO profiles VALUES(?,?) ON CONFLICT(owner) DO UPDATE SET data=excluded.data').run(this.owner(uid),JSON.stringify(profile));
    this.db.prepare('UPDATE documents SET data=? WHERE id=? AND owner=?').run(JSON.stringify(record),id,this.owner(uid));
    this.db.exec('COMMIT');return profile;
-  }catch(e){this.db.exec('ROLLBACK');throw e;}
+  }catch(e){rollBack(this.db);throw e;}
  }
  // Guided field mapping (BY-12). The bounded parser recognises only exact
  // labels, so a real transcript may produce no claims at all. The student may
@@ -359,7 +360,7 @@ export class DocumentStore {
    this.db.prepare('INSERT INTO profiles VALUES(?,?) ON CONFLICT(owner) DO UPDATE SET data=excluded.data').run(this.owner(uid),JSON.stringify(profile));
    this.db.prepare('UPDATE documents SET data=? WHERE id=? AND owner=?').run(JSON.stringify(record),id,this.owner(uid));
    this.db.exec('COMMIT');return profile;
-  }catch(e){this.db.exec('ROLLBACK');throw e;}
+  }catch(e){rollBack(this.db);throw e;}
  }
  delete(uid,id){
   this.assertWritable(uid);
@@ -371,7 +372,7 @@ export class DocumentStore {
    for(const row of this.db.prepare('SELECT id,data FROM documents WHERE owner=?').all(owner)){const other=JSON.parse(row.data);if(other.reviewHistory){for(const h of other.reviewHistory)if(h.previousFact?.sourceDocumentId===id)h.previousFact=null;this.db.prepare('UPDATE documents SET data=? WHERE id=? AND owner=?').run(JSON.stringify(other),row.id,owner);}}
    this.db.prepare('INSERT INTO profiles VALUES(?,?) ON CONFLICT(owner) DO UPDATE SET data=excluded.data').run(owner,JSON.stringify(profile));
    this.db.exec('COMMIT');return {deleted:true};
-  }catch(e){this.db.exec('ROLLBACK');throw e;}
+  }catch(e){rollBack(this.db);throw e;}
  }
  // Application plans. Per-plan rows inside the owner snapshot give each plan
  // its own version, so two devices editing different plans converge instead of
@@ -446,24 +447,24 @@ export class DocumentStore {
     // same record. Reusing the key for another payload is not a replay, and
     // answering it with the old row would hide a lost write.
     const replay=!existing.deleted&&existing.version===input.version+1&&JSON.stringify(view.record)===JSON.stringify(input.record);
-    this.db.exec('ROLLBACK');
+    rollBack(this.db);
     return replay?{ok:true,replayed:true,...view}:{ok:false,code:'conflict',current:view};
    }
-   if(!existing&&input.version!==0){this.db.exec('ROLLBACK');return {ok:false,code:'conflict',current:null};}
-   if(existing&&existing.version!==input.version){const view=this.planView(existing);this.db.exec('ROLLBACK');return {ok:false,code:'conflict',current:view};}
+   if(!existing&&input.version!==0){rollBack(this.db);return {ok:false,code:'conflict',current:null};}
+   if(existing&&existing.version!==input.version){const view=this.planView(existing);rollBack(this.db);return {ok:false,code:'conflict',current:view};}
    const creating=!existing||existing.deleted;
    if(creating){
     // An observed tombstone is not a licence to recreate the record. Only the
     // student's explicit confirmation turns a deletion back into a plan.
-    if(existing?.deleted&&input.confirmNew!==true){this.db.exec('ROLLBACK');return {ok:false,code:'stale',current:this.planView(existing)};}
+    if(existing?.deleted&&input.confirmNew!==true){rollBack(this.db);return {ok:false,code:'stale',current:this.planView(existing)};}
     const active=this.db.prepare('SELECT count(*) AS n FROM plans WHERE owner=? AND deleted=0').get(owner).n;
-    if(active>=MAX_ACTIVE_PLANS){this.db.exec('ROLLBACK');return {ok:false,code:'limit'};}
+    if(active>=MAX_ACTIVE_PLANS){rollBack(this.db);return {ok:false,code:'limit'};}
     // A tombstone is only pruned once it is old enough that a device which has
     // not synced for that long is already outside the retention promise. The
     // pruning advances the watermark, so the same stale device is still refused
     // after the row is gone.
     this.prunePlanTombstones(owner);
-    if(input.confirmNew!==true&&this.staleCreate(owner,input.record)){this.db.exec('ROLLBACK');return {ok:false,code:'stale',current:null};}
+    if(input.confirmNew!==true&&this.staleCreate(owner,input.record)){rollBack(this.db);return {ok:false,code:'stale',current:null};}
    }
    // Refuse a write that would push the shared owner snapshot over its budget.
    // Failing here (before the row changes) is recoverable; failing at the
@@ -471,7 +472,7 @@ export class DocumentStore {
    // Every other live plan counts, on creation as well as on update; the row
    // being written is excluded so an edit is measured against its new size.
    const existingBytes=Number(this.db.prepare('SELECT COALESCE(SUM(LENGTH(CAST(data AS BLOB))),0) AS b FROM plans WHERE owner=? AND deleted=0 AND id<>?').get(owner,id).b);
-   if(existingBytes+planRecordBytes(input.record)>MAX_PLANS_BYTES){this.db.exec('ROLLBACK');return {ok:false,code:'limit'};}
+   if(existingBytes+planRecordBytes(input.record)>MAX_PLANS_BYTES){rollBack(this.db);return {ok:false,code:'limit'};}
    // A record without a `tasks` field comes from a client that predates
    // personal tasks. The account's tasks are the student's work, so an older
    // copy keeps them; an explicit empty list is how a client removes them.
@@ -490,7 +491,7 @@ export class DocumentStore {
    this.db.prepare('INSERT INTO plans VALUES(?,?,?,?,?,?,?) ON CONFLICT(owner,id) DO UPDATE SET version=excluded.version,updated_at=excluded.updated_at,deleted=excluded.deleted,request_id=excluded.request_id,data=excluded.data').run(owner,id,version,now,0,input.requestId,JSON.stringify(record));
    this.db.exec('COMMIT');
    return {ok:true,id,version,updatedAt:now,deleted:false,record};
-  }catch(error){this.db.exec('ROLLBACK');throw error;}
+  }catch(error){rollBack(this.db);throw error;}
  }
  deletePlan(uid,id,input){
   this.assertWritable(uid);
@@ -501,21 +502,21 @@ export class DocumentStore {
   try{
    this.assertWritable(uid);
    const existing=this.planRow(owner,id);
-   if(!existing){this.db.exec('ROLLBACK');return {ok:true,id,version:0,updatedAt:null,deleted:false,record:null};}
+   if(!existing){rollBack(this.db);return {ok:true,id,version:0,updatedAt:null,deleted:false,record:null};}
    if(existing.request_id===input.requestId){
     const view=this.planView(existing);
     // Only the same completed deletion replays. A key reused after a put must
     // not report that a still-live plan was deleted.
     const replay=!!existing.deleted&&existing.version===input.version+1;
-    this.db.exec('ROLLBACK');
+    rollBack(this.db);
     return replay?{ok:true,replayed:true,...view}:{ok:false,code:'conflict',current:view};
    }
-   if(existing.version!==input.version){const view=this.planView(existing);this.db.exec('ROLLBACK');return {ok:false,code:'conflict',current:view};}
+   if(existing.version!==input.version){const view=this.planView(existing);rollBack(this.db);return {ok:false,code:'conflict',current:view};}
    const version=existing.version+1;
    this.db.prepare('UPDATE plans SET version=?,updated_at=?,deleted=1,request_id=?,data=NULL WHERE owner=? AND id=?').run(version,now,input.requestId,owner,id);
    this.db.exec('COMMIT');
    return {ok:true,id,version,updatedAt:now,deleted:true,record:null};
-  }catch(error){this.db.exec('ROLLBACK');throw error;}
+  }catch(error){rollBack(this.db);throw error;}
  }
  savedRow(owner){return this.db.prepare('SELECT version,updated_at,request_id,data FROM saved_scholarships WHERE owner=?').get(owner)??null;}
  savedScholarships(uid){
@@ -532,26 +533,26 @@ export class DocumentStore {
    this.assertWritable(uid);
    const existing=this.savedRow(owner);
    const erasedAt=this.planMeta(owner).erasedAt??null;
-   if((input.erasedAt??null)!==erasedAt){const current=this.savedScholarships(uid);this.db.exec('ROLLBACK');return {ok:false,code:'conflict',current};}
+   if((input.erasedAt??null)!==erasedAt){const current=this.savedScholarships(uid);rollBack(this.db);return {ok:false,code:'conflict',current};}
    if(existing&&existing.request_id===input.requestId){
     const current={ids:JSON.parse(existing.data),version:existing.version,updatedAt:existing.updated_at};
-    this.db.exec('ROLLBACK');
+    rollBack(this.db);
     return existing.version===input.version+1&&JSON.stringify(ids)===existing.data?{ok:true,replayed:true,...current}:{ok:false,code:'conflict',current};
    }
    if(!existing&&input.version!==0){
-    this.db.exec('ROLLBACK');
+    rollBack(this.db);
     return {ok:false,code:'conflict',current:{ids:[],version:0,updatedAt:null}};
    }
    if(existing&&existing.version!==input.version){
     const current={ids:JSON.parse(existing.data),version:existing.version,updatedAt:existing.updated_at};
-    this.db.exec('ROLLBACK');
+    rollBack(this.db);
     return {ok:false,code:'conflict',current};
    }
    const version=(existing?.version??0)+1;
    this.db.prepare('INSERT INTO saved_scholarships VALUES(?,?,?,?,?) ON CONFLICT(owner) DO UPDATE SET version=excluded.version,updated_at=excluded.updated_at,request_id=excluded.request_id,data=excluded.data').run(owner,version,now,input.requestId,JSON.stringify(ids));
    this.db.exec('COMMIT');
    return {ok:true,ids,version,updatedAt:now};
-  }catch(error){this.db.exec('ROLLBACK');throw error;}
+  }catch(error){rollBack(this.db);throw error;}
  }
  eraseOwner(uid){
   this.assertWritable(uid);
@@ -565,7 +566,7 @@ export class DocumentStore {
    this.setPlanMeta(owner,{prunedThrough:now,erasedAt:now});
    this.db.exec('COMMIT');
    return {deleted:true};
-  }catch(error){this.db.exec('ROLLBACK');throw error;}
+  }catch(error){rollBack(this.db);throw error;}
  }
  close(){this.db.close();}
 }

@@ -48,7 +48,10 @@ export async function identify(header, verify, projectId, pilotEnrollment=produc
   // if an administrator has already granted the pilot claim to this account, so
   // a password account created for someone else's address cannot reach their
   // private storage, AI or plans.
-  const emailUnverified = user.firebase?.sign_in_provider === 'password' && user.email_verified !== true;
+  // Public beta has no administrator in the loop, so it asks every provider for
+  // a verified address and never assumes one.
+  const verificationRequired = user.firebase?.sign_in_provider === 'password' || pilotEnrollment.mode === 'public_beta';
+  const emailUnverified = verificationRequired && user.email_verified !== true;
   return { uid: user.uid, enrolled: !emailUnverified && pilotEnrollment(user) === true, emailUnverified };
 }
 
@@ -57,7 +60,8 @@ export async function authenticate(header, verify, projectId, pilotEnrollment=pr
   // Verification is checked first so the client can ask for it instead of an
   // enrolment that would not help yet.
   if (identity.emailUnverified) throw new AuthError(403, 'email_not_verified');
-  // Closed pilot: the demo claim is still required for every private route.
+  // The server's enrollment policy decides every private route: the closed pilot
+  // requires its claim or allowlist, public beta an approved verified account.
   if (!identity.enrolled) throw new AuthError(403, 'account_not_enrolled');
   return identity.uid;
 }

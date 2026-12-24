@@ -6,6 +6,8 @@ import {getInferenceToken} from './auth.js';
 import {accountId} from './account-scope.js';
 import {clearUploadRequestId,resolveUploadRequestId} from './document-recovery.js';
 import {mountSignInAction,signInActionCopy} from './sign-in-action.js';
+import {betaText} from './public-beta-copy.js';
+import {rateLimitText} from './rate-limit-copy.js';
 import {formatLocalizedDate} from './localized-date.js';
 import {localizedNumber, localizedNumberFormat} from './localized-number.js';
 import {homeCopy} from './home-copy.js';
@@ -306,7 +308,7 @@ export function mountDocuments(root,language='en'){
  let inFlight=false;
  // Preserve the request key across uncertain responses without automatic retries.
  let lastUploadText=null,lastUploadMethod=null,lastUploadRequestId=null;
- async function busy(action){if(inFlight)return;inFlight=true;section.setAttribute('aria-busy','true');status.textContent=t.busy;for(const button of section.querySelectorAll('button'))button.disabled=!button.hasAttribute('data-keep-enabled');try{await action();}catch(error){if(error?.code==='notFoundError'&&mountEpoch===identityEpoch&&section.isConnected){current=null;content.replaceChildren();setDocumentStage('upload');try{await refreshLibrary();}catch{/* ignore secondary refresh error */}}status.textContent=(error.code==='accountNotEnrolled'?signInActionCopy[language]?.notEnrolled:undefined)??t[error.code]??t.error;}finally{if(status.textContent===t.busy)status.textContent='';inFlight=false;section.removeAttribute('aria-busy');for(const button of section.querySelectorAll('button'))button.disabled=false;open.disabled=!chooser.value;upload.disabled=atCapacity||requiresSignIn;if(cancelExtraction)cancelExtraction.hidden=true;if(progressWrap)progressWrap.hidden=true;}}
+ async function busy(action){if(inFlight)return;inFlight=true;section.setAttribute('aria-busy','true');status.textContent=t.busy;for(const button of section.querySelectorAll('button'))button.disabled=!button.hasAttribute('data-keep-enabled');try{await action();}catch(error){if(error?.code==='notFoundError'&&mountEpoch===identityEpoch&&section.isConnected){current=null;content.replaceChildren();setDocumentStage('upload');try{await refreshLibrary();}catch{/* ignore secondary refresh error */}}status.textContent=(error.code==='rateLimitError'?rateLimitText(language):error.code==='accountNotEnrolled'?(betaText(language,'signIn')??signInActionCopy[language])?.notEnrolled:undefined)??t[error.code]??t.error;}finally{if(status.textContent===t.busy)status.textContent='';inFlight=false;section.removeAttribute('aria-busy');for(const button of section.querySelectorAll('button'))button.disabled=false;open.disabled=!chooser.value;upload.disabled=atCapacity||requiresSignIn;if(cancelExtraction)cancelExtraction.hidden=true;if(progressWrap)progressWrap.hidden=true;}}
  let pendingId,remaining=documentLimit,atCapacity=false;
  const publishStatus=detail=>{
   if(section.isConnected&&mountEpoch===identityEpoch)

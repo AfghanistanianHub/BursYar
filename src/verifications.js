@@ -1,6 +1,7 @@
 import {documentRequest} from './document-request.js';
 import {getInferenceToken} from './auth.js';
 import {mountSignInAction} from './sign-in-action.js';
+import {rateLimitText} from './rate-limit-copy.js';
 import {formatLocalizedDate} from './localized-date.js';
 import {localizedNumberFormat} from './localized-number.js';
 // fa/ps strings are UNREVIEWED pending fluent human review (docs/TRANSLATION-REVIEW.json).
@@ -379,7 +380,7 @@ export async function mountVerifications(root, language = 'en') {
   try { await action(); }
   catch (error) {
    if (error.code === 'mutationUncertain') mutationUncertain = true;
-   status.textContent = error.code === 'mutationUncertain' ? t.uncertain : (t[error.code] ?? t.error);
+   status.textContent = error.code === 'mutationUncertain' ? t.uncertain : error.code === 'rateLimitError' ? rateLimitText(language) : (t[error.code] ?? t.error);
   }
   finally {
    inFlight = false;

@@ -11,6 +11,10 @@ import {researchScholarships, researchSourceUrl} from './research-catalog.js';
 import {getSavedResearchIds,clearSavedResearch,syncResearchSaved} from './research-explorer.js';
 import {mountVerifications} from './verifications.js';
 import {getInferenceToken} from './auth.js';
+import {betaText} from './public-beta-copy.js';
+import {rateLimitText} from './rate-limit-copy.js';
+import {legalRoutes,legalLinkCopy} from './legal-routes.js';
+import {isLegalTextApproved} from '../engine/legal-status.js';
 import {actionLabel,authState,capabilityOutcome,describeAuthOutcome,subscribeAuthStatus} from './auth-status.js';
 import {documentRequest} from './document-request.js';
 import {accountId, awaitAccount, onAccountChange} from './account-scope.js';
@@ -227,8 +231,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  }
  function renderAccessPanel(access = visibleAccess()) {
   const key = access === 'unverified' ? 'Unverified' : access === 'not_enrolled' ? 'NotEnrolled' : access === 'checking' ? 'Checking' : 'Unavailable';
-  const accessTitle = t[`access${key}Title`] ?? t.accessUnavailableTitle;
-  const accessBody = t[`access${key}Body`] ?? t.accessUnavailableBody;
+  const text = {...t, ...betaText(language, 'dashboard')};
+  const accessTitle = text[`access${key}Title`] ?? text.accessUnavailableTitle;
+  const accessBody = text[`access${key}Body`] ?? text.accessUnavailableBody;
   panel.innerHTML = `<section class="dashboard-access" data-access-state="${access}" aria-labelledby="dashboard-access-title">
    <h2 id="dashboard-access-title">${escapeHtml(accessTitle)}</h2>
    <p class="dashboard-note">${escapeHtml(accessBody)}</p>
@@ -380,7 +385,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   const library = documentLibrarySnapshot();
   const stepLabels = {profile:t.stepProfile, documents:t.stepDocuments, assessment:t.stepAssessment, shortlist:t.stepShortlist};
   const stepDetails = {
-   profile: () => readiness.steps[0].state === 'unavailable' ? (profileState === 'unavailable' ? t.profileNotEnrolled : t.profileTemporary) :
+   profile: () => readiness.steps[0].state === 'unavailable' ? (profileState === 'unavailable' ? (betaText(language, 'dashboard')?.profileNotEnrolled ?? t.profileNotEnrolled) : t.profileTemporary) :
     readiness.steps[0].state === 'unknown' ? t.stateUnknown :
     readiness.steps[0].count ? count(readiness.steps[0].count,t.factCount) : t.stateTodo,
    documents: () => documents === undefined ? t.stateUnknown :
@@ -415,7 +420,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    </li>`;
   }).join('');
   let leadsBody;
-  if (profileState !== 'ready') leadsBody = `<p class="dashboard-note">${profileState === 'idle' || profileState === 'loading' ? t.stateUnknown : profileState === 'unavailable' ? t.profileNotEnrolled : t.profileTemporary}</p>`;
+  if (profileState !== 'ready') leadsBody = `<p class="dashboard-note">${profileState === 'idle' || profileState === 'loading' ? t.stateUnknown : profileState === 'unavailable' ? (betaText(language, 'dashboard')?.profileNotEnrolled ?? t.profileNotEnrolled) : t.profileTemporary}</p>`;
   else if (!leads.level) leadsBody = `<p class="dashboard-note">${t.leadsNoLevel}</p>`;
   else if (!leads.rows.length) leadsBody = `<p class="dashboard-note">${t.leadsNoMatch}</p>`;
   else leadsBody = `<ul class="dashboard-leads">${leadItems}</ul><a class="dashboard-text-link" href="#research-explorer-mount">${t.leadsBrowse}</a>`;
@@ -1176,12 +1181,17 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   current.replaceWith(next);
   mountPersonalDetails(next, {language, signIn: t.signInRequired, displayName: getDisplayName(), account: getAccount()});
  }
+ function legalLinks() {
+  const legal = legalLinkCopy[language] ?? legalLinkCopy.en;
+  const draft = isLegalTextApproved() ? '' : ` (${legal.draft})`;
+  return `<nav class="dashboard-legal" aria-labelledby="dashboard-legal-title"><h2 id="dashboard-legal-title">${escapeHtml(legal.settings)}</h2><ul><li><a href="${legalRoutes.privacy}">${escapeHtml(legal.privacy + draft)}</a></li><li><a href="${legalRoutes.terms}">${escapeHtml(legal.terms + draft)}</a></li></ul></nav>`;
+ }
  function renderAccount(access = visibleAccess()) {
   if (access !== 'enrolled') {
    // Sign-in settings (providers, verification, sign-out) belong to Firebase
    // and stay available. Private profile data, export and deletion require
    // confirmed pilot access and would only fail, so they are not offered here.
-   panel.innerHTML = `<div data-account-security></div><p class="dashboard-note dashboard-access-account" data-access-state="${access}">${escapeHtml(t.accessAccountNote)}</p>`;
+   panel.innerHTML = `<div data-account-security></div><p class="dashboard-note dashboard-access-account" data-access-state="${access}">${escapeHtml(betaText(language, 'dashboard')?.accessAccountNote ?? t.accessAccountNote)}</p>${legalLinks()}`;
    void mountAccountSecurity(panel.querySelector('[data-account-security]'), {language});
    return;
   }
@@ -1205,7 +1215,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     </section>
    </div>
    <p class="privacy-status" role="status"></p>
-   <p class="privacy-note">${t.deleteLocalNote}</p></section>`;
+   <p class="privacy-note">${t.deleteLocalNote}</p></section>${legalLinks()}`;
   void mountAccountSecurity(panel.querySelector('[data-account-security]'), {language});
   refreshPersonalDetails();
   const status = panel.querySelector('.privacy-status');
@@ -1223,7 +1233,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     try { link.click(); }
     finally { link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
     status.textContent = t.exported;
-   } catch (error) { status.textContent = t[error.code] ?? t.privacyError; }
+   } catch (error) { status.textContent = error.code === 'rateLimitError' ? rateLimitText(language) : t[error.code] ?? t.privacyError; }
    finally { exportButton.disabled = false; }
   });
   deleteButton.addEventListener('click', async () => {
@@ -1254,7 +1264,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     // Documents and verifications now belong to an empty account: remount them
     // so no stale record stays visible after deletion.
     document.dispatchEvent(new CustomEvent('bursyar:identity'));
-   } catch (error) { status.textContent = error.code === 'mutationUncertain' ? t.deleteUncertain : error.code === 'unavailableError' ? t.deleteRetry : (t[error.code] ?? t.privacyError); }
+   } catch (error) { status.textContent = error.code === 'mutationUncertain' ? t.deleteUncertain : error.code === 'unavailableError' ? t.deleteRetry : error.code === 'rateLimitError' ? rateLimitText(language) : (t[error.code] ?? t.privacyError); }
    finally {
     deleteButton.textContent = t.deleteData;
     exportButton.disabled = deleteButton.disabled = false;

@@ -27,11 +27,17 @@ export async function documentRequest(path,{token,method='GET',body,fetchImpl=fe
     // dialog and settings ask for the verification itself.
     if(payload?.code==='account_not_enrolled'||payload?.code==='email_not_verified')code='accountNotEnrolled';
    }
+   // Refused before any work started, so repeating it is safe. This is not the
+   // 'limitError' of a full account or a spent quota.
+   if(response.status===429&&typeof response.json==='function'){
+    const payload=await response.json().catch(()=>null);
+    if(payload?.code==='rate_limited'||payload?.code==='busy'){code='rateLimitError';}
+   }
    throw failure(code);
   }
   return await response.json();
  }catch(error){
-  if(error.code&&['signInRequired','accountNotEnrolled','emailNotVerified','notFoundError','conflictError','storageLimitError','limitError','unavailableError','error'].includes(error.code))throw error;
+  if(error.code&&['signInRequired','accountNotEnrolled','emailNotVerified','notFoundError','conflictError','storageLimitError','limitError','rateLimitError','unavailableError','error'].includes(error.code))throw error;
   throw failure(write?'mutationUncertain':['TimeoutError','AbortError'].includes(error.name)?'requestTimedOut':'requestNetworkError');
  }
 }

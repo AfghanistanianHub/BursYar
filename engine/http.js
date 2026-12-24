@@ -16,17 +16,38 @@ import {randomUUID} from 'node:crypto';
 import {MetaFailure} from './meta.js';
 import {authenticate,identify} from './auth.js';
 import {QuotaExceeded} from './quota.js';
+import {storageProblem} from './sqlite-guard.js';
+import {createRequestLimits,createBuckets,createSlots,clientAddress,createLimitReporter} from './request-limits.js';
 import {validateEvidenceRequest,normalizeEvidence,evidencePrompt,EvidenceFailure} from './evidence.js';
 const MAX_BODY=56*1024;
 // Reviewed extracted text for PDFs/images is up to 48 KB; JSON escaping can
 // expand newlines and Unicode, and page provenance adds a few KB on top.
 const MAX_DOCUMENT_BODY=160*1024;
 function send(res,status,body,headers={}){res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','content-security-policy':"default-src 'none'; frame-ancestors 'none'",...headers});res.end(JSON.stringify(body));}
-async function readInput(req,validate=validateEvidenceRequest,maxBody=MAX_BODY){
- if(!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']??''))throw Object.assign(Error(),{status:415});
+const isJson=req=>/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']??'');
+// The body is received before a work slot is taken. A slow or stalled upload
+// then costs its own sender time, not the shared capacity of a route class.
+const bodies=new WeakMap();
+async function receiveBody(req,maxBody,budget){
+ if(!isJson(req))return;
  let size=0;const chunks=[];
- for await(const chunk of req){size+=chunk.length;if(size>maxBody)throw Object.assign(Error(),{status:413});chunks.push(chunk);}
- try{return validate(JSON.parse(Buffer.concat(chunks).toString('utf8')));}catch{throw Object.assign(Error(),{status:400});}
+ try{
+  for await(const chunk of req){
+   size+=chunk.length;if(size>maxBody)throw Object.assign(Error(),{status:413});
+   // All bodies held at once share one budget, so many large uploads cannot
+   // use up the memory of the process.
+   if(budget){if(budget.used+chunk.length>budget.max)throw Object.assign(Error(),{status:429});budget.used+=chunk.length;budget.held+=chunk.length;}
+   chunks.push(chunk);
+  }
+  bodies.set(req,{data:Buffer.concat(chunks)});
+ }catch(error){bodies.set(req,{status:[413,429].includes(error?.status)?error.status:400});}
+}
+async function readInput(req,validate=validateEvidenceRequest,maxBody=MAX_BODY){
+ if(!isJson(req))throw Object.assign(Error(),{status:415});
+ if(!bodies.has(req))await receiveBody(req,maxBody);
+ const {data,status}=bodies.get(req);
+ if(status||data.length>maxBody)throw Object.assign(Error(),{status:status??413});
+ try{return validate(JSON.parse(data.toString('utf8')));}catch{throw Object.assign(Error(),{status:400});}
 }
 // D-10a: the server is the only evaluation clock. The deterministic engine
 // accepts explicit second-precision UTC only, so the server timestamp is
@@ -38,25 +59,44 @@ function serverEvaluationNow(clock){
   return date&&Number.isFinite(date.getTime())?date.toISOString().replace(/\.\d{3}Z$/,'Z'):null;
  }catch{return null;}
 }
-export function createInferenceServer({verify,projectId,pilotEnrollment,quota,infer,origin,maxConcurrent=2,canInfer=()=>true,providers=null,catalog=null,loadFamilyGrant=null,policyContextForRequest=async()=>{throw Error('Provider policy unavailable');},aiConsentPolicy=null,documents=null,verifications=null,sources=createSourceFetcher(),capabilities=null,privacyGuard=createPresidioGuard(),privacyReadiness=null,evaluationClock=()=>new Date(),diagnose=record=>console.error(JSON.stringify(record))}){
+export function createInferenceServer({verify,projectId,pilotEnrollment,quota,infer,origin,maxConcurrent=2,canInfer=()=>true,providers=null,catalog=null,loadFamilyGrant=null,policyContextForRequest=async()=>{throw Error('Provider policy unavailable');},aiConsentPolicy=null,documents=null,verifications=null,sources=createSourceFetcher(),capabilities=null,privacyGuard=createPresidioGuard(),privacyReadiness=null,evaluationClock=()=>new Date(),limits=createRequestLimits(),limitClock=()=>performance.now(),diagnose=record=>console.error(JSON.stringify(record))}){
  if(!verify || !projectId || !quota || (!infer&&!providers) || !origin || !Number.isSafeInteger(maxConcurrent) || maxConcurrent<1)throw Error('Missing gateway configuration');
  // Per-class capacity (BY-11): documents, verification, sources and local
  // evaluation must not compete with each other or with model analysis. A short
  // queue absorbs a burst instead of failing the third concurrent student.
- const activeByClass=new Map();
- const configuredRouteLimit=Number(process.env.BURSyar_ROUTE_CONCURRENCY??4);
+ // The first release read a misspelled name; it still works, but the documented
+ // spelling wins (M30-OBS-02).
+ const configuredRouteLimit=Number(process.env.BURSYAR_ROUTE_CONCURRENCY??process.env.BURSyar_ROUTE_CONCURRENCY??4);
  const routeLimit=Number.isSafeInteger(configuredRouteLimit)&&configuredRouteLimit>=2&&configuredRouteLimit<=64?configuredRouteLimit:4;
- const classLimit=key=>key==='analysis'?maxConcurrent:routeLimit;
- async function acquire(key,waitMs=2000){
-  const started=Date.now();
-  while((activeByClass.get(key)??0)>=classLimit(key)){
-   if(Date.now()-started>=waitMs)return false;
-   await new Promise(resolve=>setTimeout(resolve,40));
+ const slotsByClass=new Map();
+ const slotsFor=key=>{
+  if(!slotsByClass.has(key))slotsByClass.set(key,createSlots({limit:key==='analysis'?maxConcurrent:key==='auth'?limits.authConcurrency:routeLimit,queue:limits.queue}));
+  return slotsByClass.get(key);
+ };
+ const buckets=Object.fromEntries([['user',limits.userPerMinute],['write',limits.writePerMinute],['assess',limits.assessPerMinute],['heavy',limits.heavyPerMinute],['anonymous',limits.anonymousPerMinute],['address',limits.addressFailuresPerMinute]].map(([scope,perMinute])=>[scope,createBuckets({perMinute,now:limitClock})]));
+ const inFlight=new Map();let bufferedBytes=0;
+ const report=createLimitReporter(diagnose,limitClock);
+ const tooMany=(res,scope,retryAfter)=>{report(scope);return send(res,429,{error:'Too many requests; retry later',code:'rate_limited',retryAfterSeconds:retryAfter},{'retry-after':String(retryAfter)});};
+ const busy=(res,scope)=>{report(scope);return send(res,429,{error:'Busy; retry later',code:'busy',retryAfterSeconds:2},{'retry-after':'2'});};
+ // Token verification is the only work an unauthenticated caller can cause, so
+ // it has its own bounded pool and a per-address count of failures.
+ async function admitIdentity(req,res,signal,check){
+  if(typeof req.headers.authorization!=='string'){
+   const anonymous=buckets.anonymous.take('all');
+   if(!anonymous.ok){tooMany(res,'anonymous',anonymous.retryAfter);return null;}
   }
-  activeByClass.set(key,(activeByClass.get(key)??0)+1);
-  return true;
+  const address=clientAddress(req,limits.trustedProxyHops);
+  if(address){const failures=buckets.address.peek(address);if(!failures.ok){tooMany(res,'address',failures.retryAfter);return null;}}
+  const slots=slotsFor('auth');
+  if(!(await slots.acquire('auth',{signal}))){busy(res,'auth');return null;}
+  try{return {identity:await check()};}
+  catch(error){if(address&&error?.status!==403)buckets.address.take(address);return {error};}
+  finally{slots.release('auth');}
  }
- const release=key=>activeByClass.set(key,Math.max(0,(activeByClass.get(key)??1)-1));
+ function overUserLimit(uid,scopes){
+  for(const scope of scopes){const result=buckets[scope].take(uid);if(!result.ok)return {scope,retryAfter:result.retryAfter};}
+  return null;
+ }
  const server=createServer(async(req,res)=>{
   if(req.method==='GET' && req.url?.split('?',1)[0]==='/health')return send(res,200,capabilities?{ok:true,capabilities}: {ok:true});
   let route=req.url;
@@ -92,21 +132,44 @@ export function createInferenceServer({verify,projectId,pilotEnrollment,quota,in
    // closed pilot before a form is filled; it never authorises a private route.
    if(req.method!=='GET')return send(res,405,{error:'Method unavailable'});
    try{
-    const identity=await identify(req.headers.authorization,verify,projectId,pilotEnrollment);
-    return send(res,200,{authenticated:true,enrolled:identity.enrolled,enrollment:identity.emailUnverified?'email_unverified':'closed_pilot',capabilities:{documents:identity.enrolled,profile:identity.enrolled,plans:identity.enrolled&&Boolean(documents),savedScholarships:identity.enrolled&&Boolean(documents),qualification:identity.enrolled&&Boolean(documents),verifications:identity.enrolled&&Boolean(verifications),analysis:identity.enrolled}});
+    const admitted=await admitIdentity(req,res,undefined,()=>identify(req.headers.authorization,verify,projectId,pilotEnrollment));
+    if(!admitted)return;
+    if(admitted.error)throw admitted.error;
+    const {identity}=admitted;
+    const over=overUserLimit(identity.uid,['user']);
+    if(over)return tooMany(res,over.scope,over.retryAfter);
+    return send(res,200,{authenticated:true,...(pilotEnrollment?.mode==='public_beta'?{enrollmentMode:'public_beta'}:{}),enrolled:identity.enrolled,enrollment:identity.emailUnverified?'email_unverified':pilotEnrollment?.mode==='public_beta'?'public_beta':'closed_pilot',capabilities:{documents:identity.enrolled,profile:identity.enrolled,plans:identity.enrolled&&Boolean(documents),savedScholarships:identity.enrolled&&Boolean(documents),qualification:identity.enrolled&&Boolean(documents),verifications:identity.enrolled&&Boolean(verifications),analysis:identity.enrolled}});
    }catch{return send(res,401,{error:'Sign in required',code:'unauthorized'});}
   }
   // Signed-out visitors may learn only whether AI consent is offered (and for which provider), so the
   // page can ask them to sign in; regions and stored consent need an account.
-  if(aiConsentRoute&&req.method==='GET'&&!req.headers.authorization)return send(res,200,{available:Boolean(aiConsentPolicy&&documents),...(aiConsentPolicy&&documents?{provider:aiConsentPolicy.provider}:{}),signedIn:false});
+  if(aiConsentRoute&&req.method==='GET'&&!req.headers.authorization){const anonymous=buckets.anonymous.take('all');if(!anonymous.ok)return tooMany(res,'anonymous',anonymous.retryAfter);return send(res,200,{available:Boolean(aiConsentPolicy&&documents),...(aiConsentPolicy&&documents?{provider:aiConsentPolicy.provider}:{}),signedIn:false});}
   // No CORS headers; proxy same-origin /api to this service. No cookie authentication.
   const routeClass=localRoute?'local':documentRoute||aiConsentRoute?'documents':(planRoute||savedRoute)?'plans':verificationRoute||verificationProviderRoute?'verifications':sourceRoute?'sources':privacyScannerRoute?'privacy':'analysis';
-  if(!(await acquire(routeClass)))return send(res,429,{error:'Busy; retry later'},{'retry-after':'2'});
   const pending=new AbortController();
   const disconnected=()=>{if(!res.writableEnded)pending.abort();};
   res.once('close',disconnected);
+  let counted=null,slot=null,body=null;
   try {
-   let uid;try{uid=await authenticate(req.headers.authorization,verify,projectId,pilotEnrollment);}catch(error){const status=error?.status===403?403:401;if(routeClass==='analysis'){try{diagnose({event:'analysis_refused',requestId:randomUUID(),stage:'auth',reason:status===403?(error?.code??'account_not_enrolled'):'unauthorized',status});}catch{/* logging must not change the response */}}return send(res,status,{error:'Sign in with an approved account',code:error?.code??'unauthorized'});}
+   const admitted=await admitIdentity(req,res,pending.signal,()=>authenticate(req.headers.authorization,verify,projectId,pilotEnrollment));
+   if(!admitted)return;
+   if(admitted.error){const error=admitted.error;const status=error?.status===403?403:401;if(routeClass==='analysis'){try{diagnose({event:'analysis_refused',requestId:randomUUID(),stage:'auth',reason:status===403?(error?.code??'account_not_enrolled'):'unauthorized',status});}catch{/* logging must not change the response */}}return send(res,status,{error:'Sign in with an approved account',code:error?.code??'unauthorized'});}
+   const uid=admitted.identity;
+   const write=!['GET','HEAD'].includes(req.method);
+   // Heavy work reads or writes the whole account, fetches a page or runs a
+   // model. Evaluation is cheap but is the endpoint a script would hammer.
+   const heavy=sourceRoute||routeClass==='analysis'||route==='/api/export'||route==='/api/erase'||(req.method==='POST'&&route==='/api/documents');
+   const over=overUserLimit(uid,['user',...(route==='/api/evaluate'?['assess']:heavy?['heavy']:write?['write']:[])]);
+   if(over)return tooMany(res,over.scope,over.retryAfter);
+   if((inFlight.get(uid)??0)>=limits.userInFlight)return busy(res,'user_in_flight');
+   inFlight.set(uid,(inFlight.get(uid)??0)+1);counted=uid;
+   if(write){
+    body={max:limits.bodyBytes,held:0,get used(){return bufferedBytes;},set used(value){bufferedBytes=value;}};
+    await receiveBody(req,importRoute?400*1024:route==='/api/documents'?MAX_DOCUMENT_BODY:MAX_BODY,body);
+    if(bodies.get(req)?.status===429)return busy(res,'memory');
+   }
+   if(!(await slotsFor(routeClass).acquire(uid,{signal:pending.signal})))return busy(res,routeClass);
+   slot=uid;
    if(privacyScannerRoute){
     if(req.method!=='GET')return send(res,405,{error:'Method unavailable'});
     try{
@@ -135,7 +198,7 @@ export function createInferenceServer({verify,projectId,pilotEnrollment,quota,in
      return send(res,405,{error:'Method unavailable'});
     }catch(error){
      const status=error instanceof DocumentError?error.status:[400,413,415].includes(error.status)?error.status:503;
-     try{diagnose({event:'saved_route_failed',requestId:randomUUID(),route,status,code:error?.code??error?.name??'unknown'});}catch{/* logging must not change the response */}
+     try{diagnose({event:'saved_route_failed',requestId:randomUUID(),route,status,code:storageProblem(error)??error?.code??error?.name??'unknown'});}catch{/* logging must not change the response */}
      return send(res,status,{error:'Saved scholarship storage unavailable'});
     }
    }
@@ -176,13 +239,13 @@ export function createInferenceServer({verify,projectId,pilotEnrollment,quota,in
      return send(res,404,{error:'Not found'});
     }catch(error){
      const status=error instanceof DocumentError?error.status:[400,413,415].includes(error.status)?error.status:503;
-     try{diagnose({event:'plan_route_failed',requestId:randomUUID(),route,status,code:error?.code??error?.name??'unknown'});}catch{/* logging must not change the response */}
+     try{diagnose({event:'plan_route_failed',requestId:randomUUID(),route,status,code:storageProblem(error)??error?.code??error?.name??'unknown'});}catch{/* logging must not change the response */}
      return send(res,status,{error:'Application plan storage unavailable'});
     }
    }
    if(localRoute){
     try{
-     if(route==='/api/scholarships'&&req.method==='GET')return send(res,200,{scholarships:catalog?.list()??[],externalInference:false});
+     if(route==='/api/scholarships'&&req.method==='GET')return send(res,200,{scholarships:catalog?.list()??[],unavailable:catalog?.history?.()??[],externalInference:false});
      if(!documents)return send(res,503,{error:'Local processing unavailable'});
      if(route==='/api/evaluate'&&req.method==='POST'){
       const body=await readInput(req,x=>x);
@@ -213,7 +276,7 @@ export function createInferenceServer({verify,projectId,pilotEnrollment,quota,in
      // Client-shape errors keep their own status; anything else is a retryable
      // service fault. Bodies stay generic so no storage detail leaks.
      const status=Number.isInteger(error?.status)?error.status:503;
-     try{diagnose({event:'local_route_failed',requestId:randomUUID(),route,status,code:error?.code??error?.name??'unknown'});}catch{/* logging must not change the response */}
+     try{diagnose({event:'local_route_failed',requestId:randomUUID(),route,status,code:storageProblem(error)??error?.code??error?.name??'unknown'});}catch{/* logging must not change the response */}
      return send(res,status,{error:'Local processing unavailable'});
     }
    }
@@ -272,7 +335,11 @@ export function createInferenceServer({verify,projectId,pilotEnrollment,quota,in
      if(req.method==='POST'&&id&&route.endsWith('/review'))return send(res,200,await documents.review(storageOwner,id,(await readInput(req,x=>x))?.decisions));
      if(req.method==='POST'&&id&&route.endsWith('/map'))return send(res,200,await documents.map(storageOwner,id,await readInput(req,x=>x)));
      return send(res,405,{error:'Method unavailable'});
-    }catch(error){return send(res,error instanceof DocumentError?error.status:[400,413,415].includes(error.status)?error.status:503,{error:'Document request unavailable'});}
+    }catch(error){
+     const problem=storageProblem(error);
+     if(problem)try{diagnose({event:'document_route_failed',requestId:randomUUID(),status:503,code:problem});}catch{/* logging must not change the response */}
+     return send(res,error instanceof DocumentError?error.status:[400,413,415].includes(error.status)?error.status:503,{error:'Document request unavailable'});
+    }
    }
    const rawInput=await readInput(req,x=>x);
    // A refused analysis logs only which gate refused it, never the uid, text or record.
@@ -343,9 +410,14 @@ export function createInferenceServer({verify,projectId,pilotEnrollment,quota,in
     return send(res,known?error.status:502,{error:'Analysis unavailable'});
    }
   }catch(error){return send(res,[400,413,415].includes(error.status)?error.status:500,{error:'Invalid analysis request'});}
-  finally{release(routeClass);res.off('close',disconnected);}
+  finally{
+   if(slot!==null)slotsFor(routeClass).release(slot);
+   if(body){bufferedBytes-=body.held;body.held=0;bodies.delete(req);}
+   if(counted!==null){const left=inFlight.get(counted)-1;if(left>0)inFlight.set(counted,left);else inFlight.delete(counted);}
+   res.off('close',disconnected);
+  }
  });
- server.requestTimeout=15000;server.headersTimeout=10000;server.timeout=MAX_META_TIMEOUT_MS+10000;
+ server.requestTimeout=15000;server.headersTimeout=10000;server.timeout=MAX_META_TIMEOUT_MS+10000;server.maxConnections=limits.connections;
  return server;
 }
 

@@ -1,0 +1,81 @@
+source	key	english	translation	status	reviewer	correction
+src/public-beta-copy.js	registration	BursYar is in open beta. Anyone can create an account. Private tools open after you verify your email address.	بورس‌یار په پرانیستې ازمېښتي بڼه کې دی. هر څوک حساب جوړولی شي. شخصي وسیلې ستاسو د برېښنالیک پتې له تایید وروسته پرانیستل کېږي.	PENDING		
+src/public-beta-copy.js	status.checkEnrollment	Check access again	لاسرسی بیا وګورئ	PENDING		
+src/public-beta-copy.js	status.checkingPilot	Checking access for this account…	د دې حساب لاسرسی کتل کېږي…	PENDING		
+src/public-beta-copy.js	status.signedInBody	Your sign-in was accepted. The BursYar server checks access separately.	ستاسو ننوتل ومنل شو. د بورس‌یار سرور لاسرسی بېل ګوري.	PENDING		
+src/public-beta-copy.js	status.linkedBody	Sign-in successful. The BursYar server checks access separately.	ننوتل بریالی شو. د بورس‌یار سرور لاسرسی بېل ګوري.	PENDING		
+src/public-beta-copy.js	status.enrolledTitle	You are signed in	تاسو ننوتلي یاست	PENDING		
+src/public-beta-copy.js	status.enrolledBody	Your private tools are ready to use.	ستاسو شخصي وسیلې د کارولو لپاره چمتو دي.	PENDING		
+src/public-beta-copy.js	status.notEnrolledTitle	This account cannot open private tools	دا حساب شخصي وسیلې نشي پرانیستلای	PENDING		
+src/public-beta-copy.js	status.notEnrolledBody	BursYar accepts Google accounts and email accounts with a verified address. Sign out and use one of those, or select “Check access again”.	بورس‌یار د ګوګل حساب او د تایید شوې پتې برېښنالیکي حساب مني. ووځئ او له یوه سره یې ننوځئ، یا «لاسرسی بیا وګورئ» وټاکئ.	PENDING		
+src/public-beta-copy.js	status.backendErrorTitle	Could not check access	لاسرسی ونه کتل شو	PENDING		
+src/public-beta-copy.js	dashboard.accessUnverifiedBody	Your sign-in worked, but your email address is not verified yet. Open the verification link sent to your email, then select “I have verified it”. Your private tools open after that.	ستاسو ننوتل بریالی شو، خو ستاسو د برېښنالیک پته لا نه ده تایید شوې. خپل برېښنالیک ته لېږل شوی د تایید لینک پرانیزئ، بیا «ما تایید کړی» وټاکئ. له هغې وروسته شخصي وسیلې پرانیستل کېږي.	PENDING		
+src/public-beta-copy.js	dashboard.accessNotEnrolledTitle	This account cannot open private tools	دا حساب شخصي وسیلې نشي پرانیستلای	PENDING		
+src/public-beta-copy.js	dashboard.accessNotEnrolledBody	BursYar accepts Google accounts and email accounts with a verified address. Sign out and use one of those, or select “Check access again”.	بورس‌یار د ګوګل حساب او د تایید شوې پتې برېښنالیکي حساب مني. ووځئ او له یوه سره یې ننوځئ، یا «لاسرسی بیا وګورئ» وټاکئ.	PENDING		
+src/public-beta-copy.js	dashboard.accessCheckingTitle	Checking access…	لاسرسی کتل کېږي…	PENDING		
+src/public-beta-copy.js	dashboard.accessCheckingBody	Waiting for the BursYar server to confirm access for this account. If it does not answer, check your connection and try again.	د بورس‌یار سرور ته انتظار کوو چې د دې حساب لاسرسی تایید کړي. که ځواب ورنه کړي، خپله اړیکه وګورئ او بیا هڅه وکړئ.	PENDING		
+src/public-beta-copy.js	dashboard.accessUnavailableTitle	Access could not be confirmed	لاسرسی تایید نه شو	PENDING		
+src/public-beta-copy.js	dashboard.accessUnavailableBody	The dashboard could not check access for this account. Check your connection, then try again.	ډشبورډ د دې حساب لاسرسی ونه شو کتلای. خپله اړیکه وګورئ او بیا هڅه وکړئ.	PENDING		
+src/public-beta-copy.js	dashboard.accessAccountNote	Private profile details, data download and deletion open after the server confirms access. Your sign-in and verification settings stay available here.	د پروفایل شخصي جزئیات، د معلوماتو ډاونلوډ او ړنګول هغه وخت پرانیستل کېږي چې سرور لاسرسی تایید کړي. د ننوتلو او تایید تنظیمات دلته شته.	PENDING		
+src/public-beta-copy.js	dashboard.profileNotEnrolled	This account cannot open private tools, so no profile is stored for it.	دا حساب شخصي وسیلې نشي پرانیستلای، نو هېڅ پروفایل ورته نه ساتل کېږي.	PENDING		
+src/public-beta-copy.js	signIn.closedPilot	This account cannot open private tools	دا حساب شخصي وسیلې نشي پرانیستلای	PENDING		
+src/public-beta-copy.js	signIn.notEnrolled	BursYar accepts Google accounts and email accounts with a verified address. Sign in with one of those, then press “Check again”.	بورس‌یار د ګوګل حساب او د تایید شوې پتې برېښنالیکي حساب مني. له یوه سره یې ننوځئ، بیا «بیا کتنه» وټاکئ.	PENDING		
+src/rate-limit-copy.js	text	Too many requests arrived in a short time, so this one was not carried out. Your saved information is unchanged. Wait a few seconds, then try again.	په لنډ وخت کې ډېرې غوښتنې راغلې، نو دا غوښتنه ترسره نه شوه. ستاسو ساتل شوي معلومات نه دي بدل شوي. څو ثانیې انتظار وکړئ او بیا هڅه وکړئ.	PENDING		
+src/legal-routes.js	privacy	Privacy Policy	د محرمیت تګلاره	PENDING		
+src/legal-routes.js	terms	Terms of Service	د کارولو شرطونه	PENDING		
+src/legal-routes.js	draft	draft	مسوده	PENDING		
+src/legal-routes.js	before	Before you create an account, read:	د حساب له جوړولو مخکې دا ولولئ:	PENDING		
+src/legal-routes.js	settings	Privacy and terms	محرمیت او شرطونه	PENDING		
+src/legal-copy.js	draftTitle	Draft for review only	مسوده، یوازې د بیاکتنې لپاره	PENDING		
+src/legal-copy.js	draftBody	This text has not been approved and is not a legal agreement. The project owner will publish the final version before BursYar opens to the public.	دا متن نه دی تایید شوی او حقوقي تړون نه دی. د پروژې مسوول به وروستۍ بڼه خلکو ته د بورس‌یار له پرانیستلو مخکې خپره کړي.	PENDING		
+src/legal-copy.js	version	Draft version	د مسودې نسخه	PENDING		
+src/legal-copy.js	pendingTitle	Still to be decided by the project owner	هغه څه چې د پروژې مسوول یې باید لا وټاکي	PENDING		
+src/legal-copy.js	privacy.title	Privacy Policy	د محرمیت تګلاره	PENDING		
+src/legal-copy.js	privacy.intro	This page describes how the current BursYar software handles your information.	دا پاڼه تشریح کوي چې د بورس‌یار اوسنی سافټویر ستاسو له معلوماتو سره څه کوي.	PENDING		
+src/legal-copy.js	privacy.sections.0.0	Your account	ستاسو حساب	PENDING		
+src/legal-copy.js	privacy.sections.0.1.0	Google Firebase handles sign-in. It holds your email address, your name if you give one, and whether your address is verified. BursYar never sees your password.	ننوتل د Google Firebase له لارې ترسره کېږي. دا خدمت ستاسو د برېښنالیک پته، ستاسو نوم که یې ورکړئ، او دا ساتي چې پته تایید شوې که نه. بورس‌یار هېڅکله ستاسو پټنوم نه ویني.	PENDING		
+src/legal-copy.js	privacy.sections.1.0	What is stored when you use private tools	د شخصي وسیلو د کارولو پر مهال څه ساتل کېږي	PENDING		
+src/legal-copy.js	privacy.sections.1.1.0	Your education profile and any personal details you add.	ستاسو تعلیمي پروفایل او هر شخصي جزئیات چې ور زیات یې کړئ.	PENDING		
+src/legal-copy.js	privacy.sections.1.1.1	The text of documents you choose to save, up to 10. PDF files and images are read in your browser, and the original file is not uploaded.	د هغو اسنادو متن چې تاسو یې پخپله ساتئ، تر ۱۰ پورې. د PDF فایلونه او انځورونه ستاسو په براوزر کې لوستل کېږي او اصلي فایل نه لېږل کېږي.	PENDING		
+src/legal-copy.js	privacy.sections.1.1.2	Your application plans, notes, tasks and saved scholarships.	ستاسو د غوښتنلیک پلانونه، یادښتونه، کارونه او ساتل شوي بورسونه.	PENDING		
+src/legal-copy.js	privacy.sections.1.1.3	Requests you make to have a document verified.	هغه غوښتنې چې د سند د تایید لپاره یې کوئ.	PENDING		
+src/legal-copy.js	privacy.sections.2.0	What stays in this browser	څه په دې براوزر کې پاتې کېږي	PENDING		
+src/legal-copy.js	privacy.sections.2.1.0	Your language choice, saved scholarships, and a copy of your plans so they work without a connection. Clearing your browser data removes them from this device.	ستاسو د ژبې انتخاب، ساتل شوي بورسونه او ستاسو د پلانونو کاپي، څو له اړیکې پرته هم کار وکړي. د براوزر د معلوماتو پاکول یې له دې وسیلې لرې کوي.	PENDING		
+src/legal-copy.js	privacy.sections.3.0	Scholarship pages you ask BursYar to read	د بورسونو هغه پاڼې چې له بورس‌یار یې لوستل غواړئ	PENDING		
+src/legal-copy.js	privacy.sections.3.1.0	The BursYar server opens the public web address you enter and returns its text to you. Your documents are not sent to that website.	د بورس‌یار سرور هغه عامه پته پرانیزي چې تاسو یې لیکئ او متن یې تاسو ته ښيي. ستاسو اسناد هغه وېب‌پاڼې ته نه لېږل کېږي.	PENDING		
+src/legal-copy.js	privacy.sections.4.0	Services that run BursYar	هغه خدمتونه چې بورس‌یار چلوي	PENDING		
+src/legal-copy.js	privacy.sections.4.1.0	Google Firebase provides sign-in. Vercel serves the website, Render runs the server, and private records are kept in a database on Supabase or on the server’s own disk. These services can process technical data such as your network address.	Google Firebase ننوتل برابروي. Vercel وېب‌پاڼه وړاندې کوي، Render سرور چلوي او شخصي ریکارډونه د Supabase په ډېټابېس یا د سرور پر خپل ډیسک ساتل کېږي. دا خدمتونه ښايي تخنیکي معلومات لکه ستاسو د شبکې پته پروسس کړي.	PENDING		
+src/legal-copy.js	privacy.sections.5.0	Your choices	ستاسو انتخابونه	PENDING		
+src/legal-copy.js	privacy.sections.5.1.0	In Account settings you can download a copy of your data or delete it. Deletion removes your profile, documents, plans, saved scholarships and verification requests from the BursYar database. It does not delete your sign-in account.	د حساب په تنظیماتو کې د خپلو معلوماتو کاپي ډاونلوډ کولی یا یې ړنګولی شئ. ړنګول ستاسو پروفایل، اسناد، پلانونه، ساتل شوي بورسونه او د تایید غوښتنې د بورس‌یار له ډېټابېس لرې کوي، خو ستاسو د ننوتلو حساب نه ړنګوي.	PENDING		
+src/legal-copy.js	privacy.pending.0	Who is responsible for BursYar, and how to contact them	د بورس‌یار مسوول څوک دی او اړیکه ورسره څنګه نیول کېږي	PENDING		
+src/legal-copy.js	privacy.pending.1	How long information and backups are kept	معلومات او ملاتړي کاپي تر څه مودې ساتل کېږي	PENDING		
+src/legal-copy.js	privacy.pending.2	The legal basis for using your information, and the rules for students under 18	ستاسو د معلوماتو د کارولو حقوقي بنسټ او له ۱۸ کلونو کم عمره زده‌کوونکو لپاره قواعد	PENDING		
+src/legal-copy.js	privacy.pending.3	Which countries your information is processed in	ستاسو معلومات په کومو هېوادونو کې پروسس کېږي	PENDING		
+src/legal-copy.js	privacy.pending.4	How to delete the sign-in account itself	پخپله د ننوتلو حساب څنګه ړنګېدلی شي	PENDING		
+src/legal-copy.js	terms.title	Terms of Service	د کارولو شرطونه	PENDING		
+src/legal-copy.js	terms.intro	This page describes what BursYar does and does not do.	دا پاڼه تشریح کوي چې بورس‌یار څه کوي او څه نه کوي.	PENDING		
+src/legal-copy.js	terms.sections.0.0	What BursYar is	بورس‌یار څه دی	PENDING		
+src/legal-copy.js	terms.sections.0.1.0	BursYar helps you read scholarship requirements and compare them with information you provide. It does not award scholarships, submit applications or decide admission.	بورس‌یار مرسته کوي چې د بورس شرطونه ولولئ او له هغو معلوماتو سره یې پرتله کړئ چې تاسو یې ورکوئ. بورس‌یار بورس نه ورکوي، غوښتنلیک نه لېږي او د منلو پرېکړه نه کوي.	PENDING		
+src/legal-copy.js	terms.sections.1.0	Check the official source	رسمي سرچینه وګورئ	PENDING		
+src/legal-copy.js	terms.sections.1.1.0	Deadlines and requirements can change. Always confirm them on the official website before you apply. A result marked unknown means that BursYar does not have enough evidence.	نېټې او شرطونه بدلېدلی شي. له غوښتنې مخکې یې تل په رسمي وېب‌پاڼه کې تایید کړئ. د «نامعلوم» پایله دا مانا لري چې بورس‌یار کافي شواهد نه لري.	PENDING		
+src/legal-copy.js	terms.sections.2.0	Your information	ستاسو معلومات	PENDING		
+src/legal-copy.js	terms.sections.2.1.0	Add only information about yourself, or that you are allowed to use. You are responsible for checking text that was read from a document.	یوازې خپل معلومات یا هغه معلومات ور زیات کړئ چې د کارولو اجازه یې لرئ. له سند څخه د لوستل شوي متن کتل ستاسو مسوولیت دی.	PENDING		
+src/legal-copy.js	terms.sections.3.0	Fair use	منصفانه کارونه	PENDING		
+src/legal-copy.js	terms.sections.3.1.0	BursYar limits how many requests an account can make in a short time, so the service stays available to everyone. Do not try to open another person’s records or disrupt the service.	بورس‌یار په لنډ وخت کې د هر حساب د غوښتنو شمېر محدودوي، څو خدمت ټولو ته پاتې شي. د بل چا د ریکارډونو د پرانیستلو یا د خدمت د ګډوډولو هڅه مه کوئ.	PENDING		
+src/legal-copy.js	terms.sections.4.0	Beta service	ازمېښتي خدمت	PENDING		
+src/legal-copy.js	terms.sections.4.1.0	The service can be changed, paused or returned to invitation-only access. Download a copy of anything you need to keep.	دا خدمت بدلېدلی، درېدلی یا بېرته یوازې د بلنې له مخې کېدلی شي. د هر هغه څه کاپي ډاونلوډ کړئ چې ورته اړتیا لرئ.	PENDING		
+src/legal-copy.js	terms.pending.0	The name and address of the operator	د چلوونکي نوم او پته	PENDING		
+src/legal-copy.js	terms.pending.1	The law that applies, and how disputes are handled	پلي کېدونکی قانون او د شخړو د حل لاره	PENDING		
+src/legal-copy.js	terms.pending.2	Limits of responsibility	د مسوولیت حدونه	PENDING		
+src/legal-copy.js	terms.pending.3	Minimum age and guardian consent	لږ تر لږه عمر او د سرپرست رضایت	PENDING		
+src/legal-copy.js	terms.pending.4	How accounts can be suspended or closed	حسابونه څنګه ځنډول یا تړل کېږي	PENDING		
+src/research-status.js	copy.roundClosed	This round is closed. The record is kept for reference; it is not an open opportunity.	دا پړاو بند شوی دی. دا یوازې د معلوماتو لپاره ساتل شوی او پرانیستی فرصت نه دی.	PENDING		
+src/research-status.js	copy.unavailableTitle	Not available for assessment now	اوس د ارزونې لپاره نشته	PENDING		
+src/research-status.js	copy.opportunityClosed	The application deadline has passed.	د غوښتنلیک وروستۍ نېټه تېره شوې ده.	PENDING		
+src/research-status.js	copy.evidenceDue	Our reading of the official page is out of date. This does not mean the scholarship has closed; check the official page.	د رسمي پاڼې زموږ کتنه زړه شوې ده. دا د بورس د بندېدو معنا نه لري؛ رسمي پاڼه وګورئ.	PENDING		
+src/research-status.js	notes.chevening-2027	The Afghanistan country page opened as “not found” on 24 December 2026. When it was last readable, on 16 December 2026, it said the programme in Afghanistan was closed.	د افغانستان پاڼه د ۲۰۲۶ کال د ډسمبر په ۲۴ ونه موندل شوه. وروستی ځل چې دا پاڼه خلاصه شوه، د ۲۰۲۶ کال د ډسمبر په ۱۶، لیکلي یې وو چې په افغانستان کې پروګرام بند دی.	PENDING		
+src/research-status.js	notes.yenching-2027	The deadline for international applicants was extended to 12:00 noon on 1 December 2026 and has passed.	د نړیوالو غوښتونکو وروستۍ نېټه د ۲۰۲۶ کال د ډسمبر د ۱ د غرمې تر ۱۲ بجو وغځول شوه او تېره شوې ده.	PENDING		
+src/research-status.js	notes.sfu-communication-phd-2027	The page prints 15 January 2027, but its search description still says 3 January. Confirm the date with the school, or apply before 3 January.	په پاڼه کې د ۲۰۲۷ کال د جنوري ۱۵ لیکل شوې، خو د لټون تشریح یې لا هم د جنوري ۳ ښيي. نېټه له پوهنتون سره تایید کړئ، یا د جنوري تر ۳ مخکې غوښتنلیک ورکړئ.	PENDING		
+src/research-status.js	notes.mmeg-us-canada	The page says applications are taken between 15 September and 15 January, 11:59pm Eastern Standard Time. It prints no year.	پاڼه وايي غوښتنلیکونه د سپټمبر له ۱۵ څخه د جنوري تر ۱۵، د امریکا د ختیځ په وخت د شپې تر ۱۱:۵۹ پورې منل کېږي. کال نه دی لیکل شوی.	PENDING		
+src/research-status.js	notes.nyuad-2027	The page lists 1 January (Early Decision II) and 5 January (Regular Decision), 11:59pm EST. It prints no year.	پاڼه د جنوري ۱ (Early Decision II) او د جنوري ۵ (Regular Decision)، د امریکا د ختیځ په وخت د شپې ۱۱:۵۹ ښيي. کال نه دی لیکل شوی.	PENDING		
+src/research-status.js	notes.auaf-online	The page says the Fall 2027 application is not yet available. The Spring 2027 MBA priority deadline was 1 October 2026; later applications may still be considered until the group is full.	پاڼه وايي د ۲۰۲۷ مني غوښتنلیک لا نشته. د ۲۰۲۷ پسرلي د MBA د لومړیتوب نېټه د ۲۰۲۶ کال د اکتوبر ۱ وه؛ وروستي غوښتنلیکونه ښايي د ډلې تر ډکېدو پورې وکتل شي.	PENDING		

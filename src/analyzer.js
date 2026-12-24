@@ -10,6 +10,7 @@ import {findBarriers,barrierText,barrierLabels} from './pathfinder.js';
 import {analysisFailureCopy,classifyAnalysisFailure} from './analysis-errors.js';
 import {localizedNumber, localizedNumberFormat} from './localized-number.js';
 import {waitForServer} from './server-wake.js';
+import {rateLimitText} from './rate-limit-copy.js';
 if(!globalThis.__bursyarAccountDismiss){globalThis.__bursyarAccountDismiss=true;
  // The site header and the dashboard each render a details.account; dismiss
  // whichever one is actually visible instead of only the hidden site header.
@@ -118,7 +119,7 @@ export function mountAnalyzer(form,language,esc,initial={}){
     if(current.signal.aborted||!form.isConnected)return;
     const copy=analysisFailureCopy[language]??analysisFailureCopy.en;
     result.dataset.state='error';result.dataset.failure=failure.kind;
-    result.textContent=failure.kind!=='legacy'?copy[failure.kind]:error.status===422?(privacyNote[language]??privacyNote.en):error.status===401?t.unauthorized:error.status===429?t.quota:error.status===503?t.gateway:t.error;
+    result.textContent=failure.kind==='rateLimited'?rateLimitText(language):failure.kind!=='legacy'?copy[failure.kind]:error.status===422?(privacyNote[language]??privacyNote.en):error.status===401?t.unauthorized:error.status===429?t.quota:error.status===503?t.gateway:t.error;
     const reference=document.createElement('small');reference.className='analysis-failure-reference';reference.dir='ltr';reference.textContent=`${copy.reference}: ${failure.reference}`;result.append(document.createElement('br'),reference);
     // No fabricated model result or automatic retry; the offline workflow uses a separate authenticated deterministic API.
     const fallback=document.createElement('button');fallback.type='button';fallback.textContent=t.offline;

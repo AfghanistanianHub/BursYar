@@ -1,6 +1,7 @@
 import {DatabaseSync} from 'node:sqlite';
 import {createHash,randomUUID} from 'node:crypto';
 import {isAbsolute,dirname} from 'node:path';
+import {guardDatabase,rollBack} from './sqlite-guard.js';
 import {lstatSync,openSync,closeSync,constants} from 'node:fs';
 import {
   VERIFICATION_STATUSES,getVerificationProvider,isIssuerEvidenceAllowed,listVerificationProviders
@@ -36,7 +37,7 @@ function openPrivateDatabase(path) {
   const file = lstatSync(path);
   if (file.uid !== process.getuid() || !file.isFile() || (file.mode & 0o077)) throw Error('Private verification file required');
   const db = new DatabaseSync(path);
-  db.exec(SCHEMA);
+  try { db.exec(SCHEMA); guardDatabase(db, {maxBytes: 64 * 1024 * 1024}); } catch (error) { db.close(); throw error; }
   return db;
 }
 
@@ -85,7 +86,7 @@ export class VerificationStore {
       this.db.exec('COMMIT');
       return result;
     } catch (error) {
-      this.db.exec('ROLLBACK');
+      rollBack(this.db);
       throw error;
     }
   }
@@ -96,7 +97,7 @@ export class VerificationStore {
       this.db.prepare('DELETE FROM verification_requests WHERE owner=?').run(owner);
       this.db.prepare('DELETE FROM verification_events WHERE owner=?').run(owner);
       this.db.exec('COMMIT');
-    } catch (error) { this.db.exec('ROLLBACK'); throw error; }
+    } catch (error) { rollBack(this.db); throw error; }
   }
   close() { this.db.close(); }
 }

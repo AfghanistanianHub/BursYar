@@ -4,6 +4,8 @@ import {homeCopy} from './home-copy.js';
 import {approvedStoryCopy} from './approved-story-copy.js';
 import {researchScholarships, researchLabel, researchSourceUrl, researchFreshness, researchDeadlineState, researchDeadlineOn} from './research-catalog.js';
 import {taskRouteHref} from './task-routes.js';
+import {legalRoutes,legalLinkCopy} from './legal-routes.js';
+import {isLegalTextApproved} from '../engine/legal-status.js';
 
 // The homepage shell: one narrative from document to decision. It receives the
 // localized tables render() already owns so a language switch rebuilds the same
@@ -163,6 +165,12 @@ export function featuredResearchScholarships(rows = researchScholarships, now = 
   .map(({row}) => row);
 }
 
+// The homepage offers places to begin, so a closed round is never one of them,
+// even when that leaves fewer than three.
+export function openFeaturedScholarships(rows = researchScholarships, now = new Date(), count = 3) {
+ return featuredResearchScholarships(rows, now, count).filter((row) => researchDeadlineState(row, now) !== 'past');
+}
+
 // The single discovery section: three catalogue leads across the page and one
 // link to the full explorer, which lives in the tools view (#/find).
 function opportunitySection({copy, state}) {
@@ -175,7 +183,7 @@ function opportunitySection({copy, state}) {
   <a class="editorial-browse-all" href="${taskRouteHref('find')}" data-task-route="find">${esc(copy.opportunities.browse)} ${arrow}</a>
  </div>
  <div class="editorial-opportunities">
- ${featuredResearchScholarships().map((row) => {
+ ${openFeaturedScholarships().map((row) => {
   const source = researchSourceUrl(row.sourceUrl);
   return `<article class="editorial-opportunity">
     <p class="editorial-opportunity-meta">${esc(researchLabel(row.country, state.language))} · ${esc(row.degrees.map((degree) => researchLabel(degree, state.language)).join(' / '))}</p>
@@ -254,11 +262,13 @@ function pathfinderPanel({copy, pathUI, fmt, j, legend, language}) {
 </details>`;
 }
 
-function footer({copy, t, ed}) {
+function footer({copy, t, ed, language}) {
+ const legal = legalLinkCopy[language] ?? legalLinkCopy.en;
+ const draft = isLegalTextApproved() ? '' : ` (${legal.draft})`;
  return `<footer class="bx-footer"><div class="bx-footer-grid">
   <div class="bx-footer-brand"><strong>${esc(t.brand)}</strong><p>${esc(copy.footer.tagline)}</p><p class="bx-note">${esc(copy.footer.privacyNote)}</p></div>
   <div><h2>${esc(copy.footer.explore)}</h2><ul><li><a href="${taskRouteHref('find')}">${esc(ed.scholarships)}</a></li><li><a href="${taskRouteHref('check')}">${esc(ed.check)}</a></li><li><a href="#getting-started">${esc(copy.chain.start)}</a></li></ul></div>
-  <div><h2>${esc(copy.footer.trust)}</h2><ul><li><a href="#trust-explainer">${esc(copy.footer.howItWorks)}</a></li><li><a href="#editorial-selected">${esc(copy.footer.sources)}</a></li><li><a href="#about" data-open=".resources">${esc(copy.footer.privacy)}</a></li></ul></div>
+  <div><h2>${esc(copy.footer.trust)}</h2><ul><li><a href="#trust-explainer">${esc(copy.footer.howItWorks)}</a></li><li><a href="#editorial-selected">${esc(copy.footer.sources)}</a></li><li><a href="#about" data-open=".resources">${esc(copy.footer.privacy)}</a></li><li><a href="${legalRoutes.privacy}">${esc(legal.privacy + draft)}</a></li><li><a href="${legalRoutes.terms}">${esc(legal.terms + draft)}</a></li></ul></div>
   <div><h2>${esc(copy.footer.account)}</h2><ul><li><a href="${taskRouteHref('prepare')}">${esc(copy.footer.signIn)}</a></li><li><a href="#dashboard">${esc(copy.footer.dashboard)}</a></li></ul></div>
  </div><div class="bx-footer-base"><span dir="auto">${esc(copy.footer.rights)}</span><span dir="auto">${esc(t.footnote)}</span></div></footer>`;
 }
@@ -313,8 +323,9 @@ export function homeShell({state, translations, ed, dashboardCopy, journeyCopy, 
  ${opportunitySection({copy, state})}
  ${closingSection({language: state.language})}
  ${workbenchSection({copy, ed, welcome: localizedWelcome, trustCopy, analysisWorkspaceCopy, state, j, t, fmt, library: researchLibrary({copy, state, t, ed}), pathfinder: pathfinderPanel({copy, pathUI, fmt, j, language:state.language, legend: {met: trustCopy.met, notMet: trustCopy.notMet, unknown: trustCopy.unknown}})})}
+ <section id="legal" aria-labelledby="legal-title"></section>
 </main>
-${footer({copy, t, ed})}
+${footer({copy, t, ed, language: state.language})}
 </div>
 <div id="student-dashboard" hidden></div>`;
 }
