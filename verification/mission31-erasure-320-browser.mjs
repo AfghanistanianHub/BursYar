@@ -151,6 +151,14 @@ try {
     && controls.every(control => !control.disabled && control.tabIndex >= 0), JSON.stringify(controls));
    check(language, 'buttons-fit-320', controls.every(control => control.width > 0 && control.height >= 24), JSON.stringify(controls.map(c => [c.width, c.height])));
 
+   // 3b. A dynamically shown prompt moves focus to its heading so keyboard and
+   // screen-reader users arrive at the explanation before the two choices.
+   const arrivalFocus = await page.evaluate(() => {
+    const el = document.activeElement;
+    return {id: el?.id ?? '', tag: el?.tagName ?? '', text: el?.textContent ?? ''};
+   });
+   check(language, 'prompt-auto-focus-heading', arrivalFocus.id === 'dashboard-saved-reconcile-title' && arrivalFocus.tag === 'H3' && arrivalFocus.text === dashboardCopy[language].savedReconcileTitle, JSON.stringify({...arrivalFocus, text: arrivalFocus.text.slice(0, 60)}));
+
    // 4. Focus order: from the heading, Tab reaches keep, then discard, in DOM order.
    await prompt.locator('h3, h2').first().focus();
    const order = [];

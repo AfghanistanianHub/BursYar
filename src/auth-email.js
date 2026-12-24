@@ -63,7 +63,11 @@ export function emailAuthProblem(error) {
   case 'auth/email-already-in-use': return 'emailInUse';
   case 'auth/weak-password':
   case 'auth/password-does-not-meet-requirements': return 'weakPassword';
-  case 'auth/too-many-requests': return 'tooMany';
+  case 'auth/too-many-requests':
+  case 'auth/email-cooldown':
+  case 'auth/email-continue-unsupported':
+  case 'auth/unauthorized-continue-uri':
+  case 'auth/unauthorized-domain': return 'tooMany';
   case 'auth/network-request-failed': return 'network';
   case 'auth/user-disabled': return 'disabled';
   case 'auth/operation-not-allowed':
@@ -102,7 +106,7 @@ export async function sendWithContinueFallback(send, settings) {
  }
 }
 
-export function actionCodeSettings({origin, authorized, hosts = []}) {
+export function actionCodeSettings({origin, authorized, hosts = [], allowLoopback = true}) {
  try {
   if (!authorized) return undefined;
   const url = new URL(String(origin ?? ''));
@@ -112,6 +116,10 @@ export function actionCodeSettings({origin, authorized, hosts = []}) {
   const allowedHosts = new Set((Array.isArray(hosts) ? hosts : []).map(value => String(value).toLowerCase()).filter(Boolean));
   if (!allowedHosts.has(host)) return undefined;
   const loopback = LOOPBACK_HOSTS.has(host);
+  // Loopback continue URLs are for the Auth emulator. Live Firebase projects
+  // reject unregistered localhost domains and consume sendOobCode quota even
+  // on the rejected call, so live builds omit the continue URL entirely.
+  if (loopback && allowLoopback === false) return undefined;
   if (url.protocol === 'http:') {
    if (!loopback) return undefined;
   } else if (url.protocol !== 'https:') return undefined;
@@ -119,6 +127,136 @@ export function actionCodeSettings({origin, authorized, hosts = []}) {
  } catch {
   return undefined;
  }
+}
+
+export const EMAIL_DELIVERY_KEY = 'bursyar:email-delivery:v1';
+export const EMAIL_COOLDOWN_MS = 60_000;
+// localStorage is shared by every tab of this origin, so a rejected continue
+// URL or an active cooldown in one tab also protects the others. Fall back to
+// sessionStorage and then memory when browser storage is unavailable.
+const browserStore = () => {
+ try { if (globalThis.localStorage) return globalThis.localStorage; } catch { /* blocked storage */ }
+ try { return globalThis.sessionStorage ?? null; } catch { return null; }
+};
+
+// One guard per browser origin for Firebase verification and password-reset mail.
+// - Remembers an origin whose continue URL Firebase rejected, so later requests
+//   omit actionCodeSettings on the first try instead of burning quota again.
+// - Enforces a per-action/per-address cooldown after throttling or a rejected
+//   continue URL, and coalesces an in-flight duplicate request.
+// - Has no automatic retry loop: the next attempt is the student's explicit
+//   resend after the cooldown.
+export function createEmailDeliveryGuard({storage = browserStore, now = () => Date.now(), cooldownMs = EMAIL_COOLDOWN_MS} = {}) {
+ let fallback = {unsupportedOrigins: {}, cooldowns: {}};
+ let storageFailed = false;
+ const store = () => { try { return typeof storage === 'function' ? storage() : storage; } catch { return null; } };
+ const read = () => {
+  const target = store();
+  if (!target) { storageFailed = true; return fallback; }
+  // Once this tab's storage rejects a write, keep using its in-memory copy
+  // instead of reading back the stale/empty value the store still exposes.
+  if (storageFailed) return fallback;
+  try {
+   const raw = target.getItem(EMAIL_DELIVERY_KEY);
+   if (raw == null) {
+    fallback = {unsupportedOrigins: {}, cooldowns: {}};
+    return fallback;
+   }
+   const parsed = JSON.parse(raw);
+   if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+    fallback = {
+     unsupportedOrigins: parsed.unsupportedOrigins && typeof parsed.unsupportedOrigins === 'object' && !Array.isArray(parsed.unsupportedOrigins) ? parsed.unsupportedOrigins : {},
+     cooldowns: parsed.cooldowns && typeof parsed.cooldowns === 'object' && !Array.isArray(parsed.cooldowns) ? parsed.cooldowns : {}
+    };
+   }
+  } catch { storageFailed = true; /* blocked or corrupt storage uses the in-memory copy */ }
+  return fallback;
+ };
+ const write = state => {
+  fallback = state;
+  const target = store();
+  if (!target) { storageFailed = true; return; }
+  try { target.setItem(EMAIL_DELIVERY_KEY, JSON.stringify(state)); storageFailed = false; } catch { storageFailed = true; /* keep the in-memory copy */ }
+ };
+ const cleanOrigin = value => {
+  try { const url = new URL(String(value ?? '')); return url.origin && url.origin !== 'null' ? url.origin : null; } catch { return null; }
+ };
+ const keyOf = (action, email) => `${action}:${normalizeEmail(email).toLowerCase()}`;
+ const cooldownUntil = (action, email) => {
+  const key = keyOf(action, email);
+  const state = read();
+  const until = Number(state.cooldowns[key]);
+  if (!Number.isFinite(until) || until <= now()) {
+   if (Object.hasOwn(state.cooldowns, key)) {
+    const cooldowns = {...state.cooldowns};
+    delete cooldowns[key];
+    write({...state, cooldowns});
+   }
+   return 0;
+  }
+  return until;
+ };
+ const rememberUnsupported = origin => {
+  const value = cleanOrigin(origin);
+  if (!value) return;
+  const state = read();
+  if (state.unsupportedOrigins[value]) return;
+  const unsupportedOrigins = {...state.unsupportedOrigins, [value]: true};
+  const origins = Object.keys(unsupportedOrigins);
+  if (origins.length > 8) delete unsupportedOrigins[origins[0]];
+  write({...state, unsupportedOrigins});
+ };
+ const setCooldown = (action, email, ms) => {
+  const key = keyOf(action, email);
+  const state = read();
+  const wait = Math.max(0, Math.min(Number.isFinite(Number(ms)) ? Number(ms) : cooldownMs, 10 * 60_000));
+  const retryAfter = now() + wait;
+  const cooldowns = {...state.cooldowns};
+  for (const [entry, until] of Object.entries(cooldowns)) if (!Number.isFinite(Number(until)) || Number(until) <= now()) delete cooldowns[entry];
+  cooldowns[key] = retryAfter;
+  const entries = Object.keys(cooldowns);
+  if (entries.length > 20) delete cooldowns[entries[0]];
+  write({...state, cooldowns});
+  return retryAfter;
+ };
+ const inflight = new Map();
+ async function send({action, email, settings, dispatch} = {}) {
+  if (typeof dispatch !== 'function') throw TypeError('Email dispatch is required');
+  const key = keyOf(action, email);
+  const pending = inflight.get(key);
+  if (pending) return pending;
+  const cooling = cooldownUntil(action, email);
+  if (cooling > now()) {
+   throw Object.assign(Error('Email request is cooling down'), {code: 'auth/email-cooldown', retryAfter: cooling, retryAfterMs: Math.max(0, cooling - now())});
+  }
+  const task = Promise.resolve().then(async () => {
+   try {
+    return settings === undefined ? await dispatch() : await dispatch(settings);
+   } catch (error) {
+    const code = error?.code;
+    if (CONTINUE_FALLBACK_CODES.has(code)) {
+     if (settings?.url) rememberUnsupported(settings.url);
+     const retryAfter = setCooldown(action, email, cooldownMs);
+     throw Object.assign(Error('Email continue URL was rejected'), {code: 'auth/email-continue-unsupported', causeCode: code, retryAfter, retryAfterMs: Math.max(0, retryAfter - now())});
+    }
+    if (code === 'auth/too-many-requests') {
+     const requested = Number(error?.retryAfter ?? error?.customData?.retryAfter);
+     const wait = Number.isFinite(requested) && requested > now() && requested - now() <= 10 * 60_000 ? requested - now() : cooldownMs;
+     const retryAfter = setCooldown(action, email, wait);
+     throw Object.assign(error, {retryAfter, retryAfterMs: Math.max(0, retryAfter - now())});
+    }
+    throw error;
+   } finally {
+    if (inflight.get(key) === task) inflight.delete(key);
+   }
+  });
+  inflight.set(key, task);
+  return task;
+ }
+ return {
+  send,
+  isUnsupportedOrigin: origin => { const value = cleanOrigin(origin); return Boolean(value && read().unsupportedOrigins[value]); }
+ };
 }
 
 // The signed-in student's own sign-in facts for their own screens. Built from a

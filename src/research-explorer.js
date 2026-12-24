@@ -14,7 +14,11 @@ let saved=null;
 let storageFailed=false;
 let savedAccountId;
 let savedScopeEpoch=0;
-if(typeof document!=='undefined')document.addEventListener('bursyar:identity',()=>{if(getCurrentAccountId()!==savedAccountId){savedScopeEpoch++;syncSavedScope();}});
+const SAVED_KEY='bursyar:research-saved:v1';
+const SYNC_KEY_PREFIX='bursyar:research-saved-sync:v1:account:';
+const scopedSavedKey=uid=>uid?`${SAVED_KEY}:account:${encodeURIComponent(uid)}`:SAVED_KEY;
+const scopedSyncKey=uid=>uid?`${SYNC_KEY_PREFIX}${encodeURIComponent(uid)}`:null;
+if(typeof document!=='undefined')document.addEventListener('bursyar:identity',()=>{syncSavedScope();});
 const rawStorage=()=>{try{return globalThis.localStorage??null;}catch{return null;}};
 function storage(){
  try{
@@ -30,10 +34,13 @@ function storage(){
 }
 function syncSavedScope(){
  const uid=getCurrentAccountId();
- if(saved!==null&&uid===savedAccountId)return;
- savedAccountId=uid;
+ if(uid!==savedAccountId){savedAccountId=uid;savedScopeEpoch++;}
+ // localStorage is the shared authoritative copy for this account. Another
+ // tab may have saved, removed or discarded records since this module looked,
+ // so every read is fresh, including reads before destructive operations.
  saved=loadResearchSaved(storage());
  storageFailed=false;
+ return saved;
 }
 export function getSavedResearchIds(){syncSavedScope();return [...saved];}
 // Apply an already-synced account list without marking it as an unsynced local edit.
@@ -84,6 +91,28 @@ export async function syncResearchSaved({accountId=getCurrentAccountId(),request
  });
 }
 const notifySaved=()=>{if(typeof document!=='undefined')document.dispatchEvent(new Event('bursyar:research-saved'));};
+const notifySavedExternal=(accountId,key)=>{if(typeof document!=='undefined')document.dispatchEvent(new CustomEvent('bursyar:research-saved-external',{detail:{accountId,key}}));};
+function onSavedStorage(event){
+ const uid=getCurrentAccountId();
+ const savedKey=scopedSavedKey(uid),syncKey=scopedSyncKey(uid);
+ if(event.key!==null&&event.key!==savedKey&&event.key!==syncKey)return;
+ const before=saved===null?null:saved.join('|');
+ syncSavedScope();
+ if(event.key===savedKey||event.key===null){
+  const changed=before===null||before!==saved.join('|');
+  if(changed)notifySavedExternal(uid,event.key);
+  // The local repaint listener only redraws when the list actually changed.
+  notifySaved();
+ }else if(event.key===syncKey){
+  notifySavedExternal(uid,event.key);
+ }
+}
+const savedStorageHost=typeof window!=='undefined'?window:globalThis;
+if(typeof savedStorageHost.addEventListener==='function'){
+ if(savedStorageHost.__bursyarSavedStorageBound)savedStorageHost.removeEventListener?.('storage',savedStorageHost.__bursyarSavedStorageBound);
+ savedStorageHost.__bursyarSavedStorageBound=onSavedStorage;
+ savedStorageHost.addEventListener('storage',onSavedStorage);
+}
 // Another view (the dashboard saved page) can clear the list while this library
 // is already mounted. Repaint only when its module copy actually changed, so a
 // save click does not lose focus to a redundant re-render.

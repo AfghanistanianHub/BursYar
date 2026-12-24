@@ -186,6 +186,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  let reviewRequested = false;
  let savedNotice = '';
  let savedRenderToken = 0;
+ let shownReconcileKey = '';
  let renderedAccess = null;
  let renderedAccount = null;
  const alive = () => root.isConnected && root.__dashboardMountEpoch === mountEpoch;
@@ -1001,6 +1002,12 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   rows = researchScholarships.filter(row => saved.has(row.id));
   const syncState = account ? lastSavedSync.get(account) : null;
   const reconcile = syncState?.status === 'needsConfirmation' && typeof syncState.erasedAt === 'string' ? syncState : null;
+  // A prompt is new whenever it appears or its exact snapshot/watermark changes.
+  // An unchanged re-render (for example after a language switch) keeps the
+  // student's current focus instead of moving it back to the heading.
+  const reconcileKey = reconcile ? `${account ?? ''}|${reconcile.erasedAt}|${reconcile.ids.join('|')}` : '';
+  const reconcileAppeared = Boolean(reconcileKey) && reconcileKey !== shownReconcileKey;
+  shownReconcileKey = reconcileKey;
   const listIsSynced=syncState?.status==='synced'&&JSON.stringify([...saved])===JSON.stringify(syncState.ids);
   const note = document.createElement('p');
   note.textContent = listIsSynced ? t.savedSyncSynced
@@ -1150,7 +1157,8 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    empty.append(list,note,actions);
    panel.replaceChildren(...(reconcileBox ? [reconcileBox] : []), empty, status);
   } else panel.replaceChildren(...(reconcileBox ? [reconcileBox] : []), list, note, actions, status);
-  if (focusKey) panel.querySelector(focusKey)?.focus({preventScroll:true});
+  if (reconcileAppeared) panel.querySelector('#dashboard-saved-reconcile-title')?.focus({preventScroll:true});
+  else if (focusKey) panel.querySelector(focusKey)?.focus({preventScroll:true});
   else if (focusIndex >= 0) {
    const nextLinks = [...panel.querySelectorAll('a')];
    const matching = focusHref ? nextLinks.find(link => link.getAttribute('href') === focusHref) : null;
@@ -1273,6 +1281,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   const entry = site.querySelector('#dashboard-entry');
   if (entry) entry.hidden = !signedIn;
   if (view === next) return;
+  if (next !== 'saved') shownReconcileKey = '';
   const wasOpen = !!view;
   restoreTools();
   view = next;
@@ -1377,8 +1386,20 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   renderAuthBanner();
   syncAccessFromStatus();
  });
+ const onExternalSavedChange = event => {
+  if (!alive() || view !== 'saved' || visibleAccess() !== 'enrolled') return;
+  const detail = event.detail ?? {};
+  const current = accountId();
+  if (detail.accountId && detail.accountId !== current) return;
+  // Another tab changed this account's local saved state. Re-run sync so an
+  // open erasure prompt is rebound to the new snapshot and watermark instead
+  // of remaining a clickable decision for an older list.
+  void runSavedSync({announce: false});
+ };
+ document.addEventListener('bursyar:research-saved-external', onExternalSavedChange);
  root.addEventListener('click', onClick);
  root.__dashboardCleanup = () => {
+  document.removeEventListener('bursyar:research-saved-external', onExternalSavedChange);
   root.removeEventListener('click', onClick);
   unsubscribeAuthStatus();
  };
@@ -1420,6 +1441,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  let displayedName = getDisplayName();
  onAccountChange(() => {
   const currentAccount = accountId();
+  shownReconcileKey = '';
   if (view === 'account' && currentAccount !== displayedAccount) {
    if (visibleAccess() !== 'enrolled') renderCurrentView();
    else refreshPersonalDetails();

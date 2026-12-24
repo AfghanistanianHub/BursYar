@@ -761,7 +761,7 @@ async function runAuthAction(action){
    setAuthNotice({kind:'verificationSent',uid:signedInUid,email});
   }catch(error){
    const key=emailAuthProblem(error);
-   setAuthNotice({kind:'verificationSendFailed',uid:signedInUid,email,reason:key});
+   setAuthNotice({kind:'verificationSendFailed',uid:signedInUid,email,reason:key,...(Number.isFinite(error?.retryAfter)?{retryAfter:error.retryAfter}:{})});
    if(!['tooMany','network','timeout'].includes(key))recordClientError('verification_send',error);
   }finally{setAuthBusy(null);}
   return;
@@ -778,7 +778,7 @@ async function runAuthAction(action){
    }else setAuthActionMessage({key:'stillUnverified'});
   }catch(error){
    const key=emailAuthProblem(error);
-   setAuthActionMessage({key});
+   setAuthActionMessage({key,...(Number.isFinite(error?.retryAfter)?{retryAfter:error.retryAfter}:{})});
    if(!['network','timeout','tooMany'].includes(key))recordClientError('verification_refresh',error);
   }finally{setAuthBusy(null);}
   if(verified){

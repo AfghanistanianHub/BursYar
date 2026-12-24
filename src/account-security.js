@@ -66,8 +66,10 @@ export async function mountAccountSecurity(root, {language = 'en', onChange = an
   parts.push(make('p', {dir: 'auto', text: t.verifyBody(account.email)}));
   const resend = make('button', {type: 'button', class: 'dashboard-action', 'data-account': 'resend-verification', text: t.resend});
   const check = make('button', {type: 'button', class: 'dashboard-action', 'data-account': 'check-verification', text: t.checkVerified});
+  let resendTimer = null;
   resend.addEventListener('click', async () => {
    resend.disabled = true; status.textContent = t.sending;
+   let cooling = false;
    try {
     await withTimeout(accountAction('sendVerification'), AUTH_ACTION_TIMEOUT_MS);
     status.textContent = t.verifySent;
@@ -75,8 +77,17 @@ export async function mountAccountSecurity(root, {language = 'en', onChange = an
    } catch (error) {
     const key = emailAuthProblem(error);
     status.textContent = t[key] ?? t.retry;
-    setAuthNotice({kind: 'verificationSendFailed', uid: account.uid, email: account.email, reason: key});
-   } finally { resend.disabled = false; }
+    const retryAfter = Number(error?.retryAfter);
+    setAuthNotice({kind: 'verificationSendFailed', uid: account.uid, email: account.email, reason: key, ...(Number.isFinite(retryAfter) ? {retryAfter} : {})});
+    if (Number.isFinite(retryAfter) && retryAfter > Date.now()) {
+     cooling = true;
+     clearTimeout(resendTimer);
+     resendTimer = setTimeout(() => {
+      resendTimer = null;
+      if (resend.isConnected) resend.disabled = false;
+     }, Math.min(retryAfter - Date.now() + 10, 2_147_483_647));
+    }
+   } finally { if (!cooling) resend.disabled = false; }
   });
   check.addEventListener('click', async () => {
    check.disabled = true; status.textContent = t.sending;

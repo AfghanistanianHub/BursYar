@@ -153,7 +153,27 @@ export const authStatusCopy = {
 };
 
 let state = {notice: null, capability: null, busy: null, actionMessage: null, slow: false};
+let cooldownTimer = null;
 const listeners = new Set();
+
+function clearCooldownTimer() {
+ if (cooldownTimer) { clearTimeout(cooldownTimer); cooldownTimer = null; }
+}
+// Re-emit when a rate-limit cooldown ends so the resend action returns without
+// a reload, polling or a blocking wait. One bounded timer, never a retry loop.
+function scheduleCooldown(entry) {
+ clearCooldownTimer();
+ const retryAt = Number(entry?.retryAfter);
+ if (!Number.isFinite(retryAt) || retryAt <= Date.now()) return;
+ const delay = Math.min(Math.max(0, retryAt - Date.now() + 10), 2_147_483_647);
+ cooldownTimer = setTimeout(() => {
+  cooldownTimer = null;
+  // A clock adjustment can make the timer fire while the cooldown is still
+  // active; re-arm once instead of leaving the resend action withheld forever.
+  if (Number(entry?.retryAfter) > Date.now()) { scheduleCooldown(entry); return; }
+  emit();
+ }, delay);
+}
 
 function emit() {
  for (const listener of [...listeners]) {
@@ -168,7 +188,9 @@ export function subscribeAuthStatus(listener) {
  return () => listeners.delete(listener);
 }
 export function setAuthNotice(notice) {
+ clearCooldownTimer();
  state = {...state, notice: notice ? {...notice} : null, actionMessage: null};
+ scheduleCooldown(notice);
  emit();
 }
 export function clearAuthNotice() { setAuthNotice(null); }
@@ -182,7 +204,9 @@ export function setAuthBusy(busy) {
  emit();
 }
 export function setAuthActionMessage(message) {
+ clearCooldownTimer();
  state = {...state, actionMessage: message ? {...message} : null};
+ scheduleCooldown(message);
  emit();
 }
 export function setAuthSlow(slow) {
@@ -191,6 +215,7 @@ export function setAuthSlow(slow) {
  emit();
 }
 export function resetAuthStatus() {
+ clearCooldownTimer();
  state = {notice: null, capability: null, busy: null, actionMessage: null, slow: false};
  emit();
 }
@@ -237,17 +262,25 @@ export function describeAuthOutcome(current, language, account) {
  const email = notice?.email || account.email || '';
  const slow = current?.slow === true;
  const busyVerification = busy === 'verificationSend' || busy === 'verificationCheck';
+ const retryPending = entry => {
+  const retryAt = Number(entry?.retryAfter);
+  return Number.isFinite(retryAt) ? retryAt > Date.now() : null;
+ };
+ const noticeTooMany = (notice?.kind === 'createdEmailFailed' || notice?.kind === 'verificationSendFailed') && notice?.reason === 'tooMany';
+ const noticeCooling = noticeTooMany && (retryPending(notice) ?? true);
+ const actionCooling = current?.actionMessage?.key === 'tooMany' && (retryPending(current.actionMessage) ?? true);
 
  function noticeParts() {
   switch (notice?.kind) {
    case 'createdSent':
     return {title: copy.createdSentTitle, body: copy.createdSentBody(email), status: t.created, tone: 'success'};
    case 'createdEmailFailed':
+    if (noticeCooling) return {title: copy.createdEmailFailedTitle, body: copy.verificationTooManyBody(email), status: t.tooMany, tone: 'warning'};
     return {title: copy.createdEmailFailedTitle, body: copy.createdEmailFailedBody(email), status: t.createdEmailFailed, tone: 'warning'};
    case 'verificationSent':
     return {title: copy.verificationSentTitle, body: copy.verificationSentBody(email), status: t.verifySent, tone: 'success'};
    case 'verificationSendFailed':
-    if (notice?.reason === 'tooMany') return {title: copy.verificationTooManyTitle, body: copy.verificationTooManyBody(email), status: t.tooMany, tone: 'warning'};
+    if (noticeCooling) return {title: copy.verificationTooManyTitle, body: copy.verificationTooManyBody(email), status: t.tooMany, tone: 'warning'};
     return {title: copy.verificationSendFailedTitle, body: copy.verificationSendFailedBody(email), status: t.verifySendFailed, tone: 'error'};
    case 'signedIn':
     return {title: copy.signedInTitle, body: copy.signedInBody, status: t.signedIn, tone: 'info'};
@@ -260,7 +293,7 @@ export function describeAuthOutcome(current, language, account) {
   }
 }
  const parts = noticeParts();
- const cooldown = (notice?.kind === 'verificationSendFailed' && notice?.reason === 'tooMany') || current?.actionMessage?.key === 'tooMany';
+ const cooldown = noticeCooling || actionCooling;
 
  // Unverified password account: verification is always the next step.
  if (outcome === 'unverified') {
@@ -339,7 +372,10 @@ export function describeAuthOutcome(current, language, account) {
    // guidance and withhold resend instead of offering an immediate retry.
    if (messageKey === 'tooMany') {
     const base = view.kind === 'unverified' ? view : {...view, kind: 'unverified'};
-    return {...base, busy: false, tone: 'warning', title: copy.verificationTooManyTitle, body: copy.verificationTooManyBody(email), statusText: message, actions: ['checkVerification'], dismissible: false};
+    if (actionCooling) {
+     return {...base, busy: false, tone: 'warning', title: copy.verificationTooManyTitle, body: copy.verificationTooManyBody(email), statusText: message, actions: ['checkVerification'], dismissible: false};
+    }
+    return {...base, busy: false, tone: 'error', title: copy.verificationRequiredTitle, body: `${copy.verificationRequiredBody(email)} ${message}`, statusText: message, actions: cooldown ? ['checkVerification'] : ['resendVerification', 'checkVerification'], dismissible: false};
    }
    if (messageKey === 'stillUnverified') {
     const base = view.kind === 'unverified' ? view : {...view, kind: 'unverified'};

@@ -130,6 +130,10 @@ jobs:
       # pilot access, in EN/FA/PS (including registration -> verification ->
       # sign-in -> dashboard -> sign-out).
       - run: npm run test:auth-mission22-browser
+      # Mission 33 M28-D01: unauthorized-domain and throttled verification/reset
+      # mail make one bounded attempt, keep cooldown guidance localized, omit a
+      # rejected continue URL on the safe retry and never claim sent otherwise.
+      - run: npm run test:mission33-email
       # Mission 24: full synthetic student journey (Auth emulator, real local
       # engine, persistent SQLite, backend restart, fresh-context sign-in).
       - run: npm run test:mission24-journey
@@ -193,6 +197,11 @@ jobs:
       # English, Dari and Pashto: overflow, button names and focus order, date
       # digits and RTL/LTR direction, with no server write before the choice.
       - run: npm run test:mission31-browser
+      # Mission 33 M28-D02: two real tabs share one account's localStorage;
+      # Tab 2 saves/removes while Tab 1 holds an erasure prompt. Stale Keep and
+      # Discard are rejected, the prompt re-binds, erased data never resurrects,
+      # and EN/FA/PS users keep their newly saved records.
+      - run: npm run test:mission33-two-tab
       - run: node verification/document-preview-browser.mjs
       - run: npm run build
       # Every public route at six widths in EN/FA/PS, including axe WCAG 2.2 AA,

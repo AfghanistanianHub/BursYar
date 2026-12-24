@@ -120,7 +120,8 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
    const current = authState();
    const view = describeAuthOutcome(current, language, account);
    const busy = current.busy === 'verificationSend' || current.busy === 'verificationCheck' || current.busy === 'capability';
-   if (resend) resend.disabled = busy;
+   const resendCooling = view?.kind === 'unverified' && Array.isArray(view.actions) && !view.actions.includes('resendVerification');
+   if (resend) resend.disabled = busy || resendCooling;
    if (check) check.disabled = busy;
    out.disabled = busy;
    identity.textContent = name ? `${t.signedInAs}: ${name}` : '';
@@ -250,7 +251,7 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
      const key = emailAuthProblem(error);
      // An unknown address is not revealed: it reads exactly like success.
      say(key === 'wrongCredentials' ? t.resetSent : (t[key] ?? t.retry));
-     if (key !== 'wrongCredentials' && key !== 'timeout') onError('password_reset', error);
+     if (!['wrongCredentials', 'timeout', 'tooMany'].includes(key)) onError('password_reset', error);
      if (['network', 'timeout', 'retry'].includes(key)) showRetry();
     } finally {
      if (form.isConnected) { submit.disabled = false; form.removeAttribute('aria-busy'); }
@@ -311,7 +312,7 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
     if (creating) {
      const result = await withTimeout(accountAction('create', {email: email.value, password: password.input.value, givenName: names[0].value, familyName: names[1].value}), AUTH_ACTION_TIMEOUT_MS);
      const sent = result?.verificationSent !== false;
-     setAuthNotice({kind: sent ? 'createdSent' : 'createdEmailFailed', uid: result?.account?.uid, email: result?.account?.email || email.value});
+     setAuthNotice({kind: sent ? 'createdSent' : 'createdEmailFailed', uid: result?.account?.uid, email: result?.account?.email || email.value, ...(sent ? {} : {reason: result?.verificationReason === 'tooMany' ? 'tooMany' : 'delivery', ...(Number.isFinite(result?.verificationRetryAfter) ? {retryAfter: result.verificationRetryAfter} : {})})});
     } else {
      const result = await withTimeout(accountAction('signIn', {email: email.value, password: password.input.value}), AUTH_ACTION_TIMEOUT_MS);
      setAuthNotice({kind: result?.linked ? 'linked' : 'signedIn', uid: result?.account?.uid, email: result?.account?.email || email.value});
