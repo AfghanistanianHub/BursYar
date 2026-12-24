@@ -1,0 +1,33 @@
+npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> bursyar-web@1.0.0 test:mission24-widths
+> node verification/mission24-widths-browser.mjs
+
+PASS en 320px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS en 360px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS en 390px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS en 430px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS en 768px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS en 1024px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS en 1280px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS en 1440px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS en 1920px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS fa 320px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS fa 360px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS fa 390px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS fa 430px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS fa 768px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS fa 1024px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS fa 1280px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS fa 1440px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS fa 1920px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS ps 320px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS ps 360px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS ps 390px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS ps 430px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS ps 768px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS ps 1024px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS ps 1280px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS ps 1440px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS ps 1920px — no overflow, axe 0, RTL/LTR ok, page input LTR
+MISSION 24 WIDTHS AND ACCESSIBILITY PASSED

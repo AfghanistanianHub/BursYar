@@ -130,6 +130,10 @@ jobs:
       # pilot access, in EN/FA/PS (including registration -> verification ->
       # sign-in -> dashboard -> sign-out).
       - run: npm run test:auth-mission22-browser
+      # Mission 33 M28-D01: unauthorized-domain and throttled verification/reset
+      # mail make one bounded attempt, keep cooldown guidance localized, omit a
+      # rejected continue URL on the safe retry and never claim sent otherwise.
+      - run: npm run test:mission33-email
       # Mission 24: full synthetic student journey (Auth emulator, real local
       # engine, persistent SQLite, backend restart, fresh-context sign-in).
       - run: npm run test:mission24-journey
@@ -184,6 +188,20 @@ jobs:
       # Mission 25: real PDF.js + Tesseract mixed/encrypted/low-quality scans
       # and a full 50-page save, retrieval and reopen.
       - run: npm run test:mission25-pdf
+      # Mission 27 hosted functional regressions: Saved sync before any other
+      # dashboard route, post-erasure reconciliation, cooldown copy, OCR
+      # progress/cancel, password PDF copy, unenrolled gating, RTL spacing,
+      # page pluralization, preview notice and return URL validation.
+      - run: npm run test:mission27-browser
+      # Mission 31: the explicit keep/discard erasure confirmation at 320px in
+      # English, Dari and Pashto: overflow, button names and focus order, date
+      # digits and RTL/LTR direction, with no server write before the choice.
+      - run: npm run test:mission31-browser
+      # Mission 33 M28-D02: two real tabs share one account's localStorage;
+      # Tab 2 saves/removes while Tab 1 holds an erasure prompt. Stale Keep and
+      # Discard are rejected, the prompt re-binds, erased data never resurrects,
+      # and EN/FA/PS users keep their newly saved records.
+      - run: npm run test:mission33-two-tab
       - run: node verification/document-preview-browser.mjs
       - run: npm run build
       # Every public route at six widths in EN/FA/PS, including axe WCAG 2.2 AA,

@@ -170,7 +170,7 @@ try {
   await adminAuth.setCustomUserClaims(user.uid, {bursyarDemo: true});
   await controls.locator('[data-action="check-verification"]').click();
   await expect(controls.getByRole('status')).toHaveText(t.stillUnverified);
-  await expect(page.locator('#student-dashboard .dashboard-steps')).toContainText(dashboardCopy[language].profileNotEnrolled, {timeout: 15000});
+  await expect(page.locator('#student-dashboard .dashboard-access[data-access-state="unverified"]')).toContainText(dashboardCopy[language].accessUnverifiedBody, {timeout: 15000});
   const meBefore = await page.evaluate(async () => (await import('/src/auth.js')).getAccountCapability());
   ok(meBefore.enrolled === false && meBefore.enrollment === 'email_unverified', `${language}: server reports email_unverified`);
   await applyCode(await oob(email, 'VERIFY_EMAIL'));
@@ -179,7 +179,8 @@ try {
   await expect(controls.getByRole('status')).toHaveText(t.nowVerified);
   // The dashboard that was open before verification must not keep saying the
   // account is not enrolled once the address is verified.
-  await expect(page.locator('#student-dashboard .dashboard-steps')).not.toContainText(dashboardCopy[language].profileNotEnrolled, {timeout: 15000});
+  await expect(page.locator('#student-dashboard .dashboard-access')).toHaveCount(0, {timeout: 15000});
+  await expect(page.locator('#student-dashboard .dashboard-steps')).toBeVisible({timeout: 15000});
   ok(true, `${language}: dashboard reloads private data after verification`);
   const meAfter = await page.evaluate(async () => (await import('/src/auth.js')).getAccountCapability());
   ok(meAfter.enrolled === true, `${language}: verified + server claim = enrolled, without signing in again`);
@@ -293,7 +294,9 @@ try {
   // must explain the refusal instead of looking empty or broken.
   await page.evaluate(() => { location.hash = 'dashboard/documents'; });
   await expect(page.locator('#student-dashboard')).toBeVisible({timeout: 15000});
-  await expect(page.locator('#documents-mount').getByText(signInActionCopy.en.notEnrolled).first()).toBeVisible({timeout: 15000});
+  await expect(page.locator('#student-dashboard .dashboard-access[data-access-state="not_enrolled"]')).toContainText(dashboardCopy.en.accessNotEnrolledBody, {timeout: 15000});
+  await expect(page.locator('#student-dashboard .dashboard-access a[href="#documents-mount"], #student-dashboard .dashboard-access button')).toHaveCount(0);
+  await expect(page.locator('#student-dashboard .dashboard-access a[href="#research-explorer-mount"]')).toBeVisible();
   await shot(page, 'en-desktop-9b-google-not-enrolled');
   await page.evaluate(() => { location.hash = 'dashboard/account'; });
   const security = page.locator('#student-dashboard .dashboard-security');

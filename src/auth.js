@@ -1,7 +1,7 @@
 import {apiCredentials} from './api-credentials.js';
 import {persistenceFor} from './auth-persistence.js';
 import {FIRST_REQUEST_TIMEOUT_MS} from './document-request.js';
-import {normalizeEmail,cleanName,displayNameFrom,actionCodeSettings,accountSummary as summary,collisionEmail} from './auth-email.js';
+import {normalizeEmail,cleanName,displayNameFrom,actionCodeSettings,sendWithContinueFallback,createEmailDeliveryGuard,emailAuthProblem,accountSummary as summary,collisionEmail} from './auth-email.js';
 import {authHostStatus} from './auth-host.js';
 let session;
 // A Google sign-in that found an existing password account for the same
@@ -12,6 +12,8 @@ let pendingGoogleLink=null;
 // panel mounts. Keep the reason in memory for that one page so the panel can
 // explain it or open the collision password prompt.
 let redirectIssue=null;
+let emailGuard=null;
+const getEmailGuard=()=>emailGuard??(emailGuard=createEmailDeliveryGuard());
 const KEEP_KEY='bursyar:keep-signed-in';
 // A build without Firebase configuration is a supported state: deterministic and
 // local features keep working and only sign-in is unavailable. Callers must be
@@ -54,7 +56,16 @@ async function getSession(){
    else if(error?.message!=='Firebase sign-in is not configured')redirectIssue='auth/unexpected';
   }
   await auth.authStateReady();
-  return {auth,sdk};
+  // Every verification/reset mail goes through the same bounded recovery guard:
+  // one network attempt per explicit request, no immediate continue-URL retry,
+  // a cached unsupported origin, a per-address cooldown after throttling, and
+  // in-flight duplicate coalescing. The SDK surface stays unchanged for callers.
+  const guardedSdk=new Proxy(sdk,{get(target,prop){
+   if(prop==='sendEmailVerification')return (user,settings)=>getEmailGuard().send({action:'verification',email:user?.email,settings,dispatch:value=>value===undefined?target.sendEmailVerification(user):target.sendEmailVerification(user,value)});
+   if(prop==='sendPasswordResetEmail')return (auth,email,settings)=>getEmailGuard().send({action:'resetPassword',email,settings,dispatch:value=>value===undefined?target.sendPasswordResetEmail(auth,email):target.sendPasswordResetEmail(auth,email,value)});
+   return target[prop];
+  }});
+  return {auth,sdk:guardedSdk};
  })().catch(error=>{session=undefined;throw error;});
  return session;
 }
@@ -82,7 +93,12 @@ export async function signIn(){
 }
 function settingsForEmail(){
  const status=authHostStatus();
- return actionCodeSettings({origin:typeof location!=='undefined'?location.origin:'',authorized:status.available});
+ const origin=typeof location!=='undefined'?location.origin:'';
+ // Once Firebase rejects this origin's continue URL, stop sending it for the
+ // rest of the browser session; the default action handler still delivers mail.
+ if(getEmailGuard().isUnsupportedOrigin(origin))return undefined;
+ const emulator=Boolean(import.meta.env.DEV&&import.meta.env.VITE_FIREBASE_AUTH_EMULATOR);
+ return actionCodeSettings({origin,authorized:status.available,hosts:status.hosts,allowLoopback:emulator});
 }
 // The signed-in student's own account, for their own screens only.
 export async function currentAccount(){const {auth}=await getSession();return summary(auth.currentUser);}
@@ -115,14 +131,20 @@ export async function accountAction(action,input={}){
    // The name goes only on the student's own Firebase sign-in profile, like a
    // Google name. It is not copied into BursYar's private personal details.
    if(displayName)await sdk.updateProfile(result.user,{displayName});
-   let verificationSent=true;
-   try{await sdk.sendEmailVerification(result.user,settingsForEmail());}catch{verificationSent=false;}
+   let verificationSent=true,verificationReason=null,verificationRetryAfter=null;
+   try{await sendWithContinueFallback(settings=>settings?sdk.sendEmailVerification(result.user,settings):sdk.sendEmailVerification(result.user),settingsForEmail());}catch(error){
+    verificationSent=false;
+    verificationReason=emailAuthProblem(error);
+    verificationRetryAfter=Number.isFinite(error?.retryAfter)?error.retryAfter:null;
+   }
    pendingGoogleLink=null;
-   return {verificationSent,account:summary(result.user)};
+   // The account exists now. Report the exact delivery outcome so the screen
+   // never says "sent" unless Firebase accepted the verification request.
+   return {verificationSent,verificationReason,verificationRetryAfter,account:summary(result.user)};
   }
   case 'sendVerification':{
    if(!auth.currentUser)throw Object.assign(Error('Sign in required'),{code:'signInRequired'});
-   await sdk.sendEmailVerification(auth.currentUser,settingsForEmail());return true;
+   await sendWithContinueFallback(settings=>settings?sdk.sendEmailVerification(auth.currentUser,settings):sdk.sendEmailVerification(auth.currentUser),settingsForEmail());return true;
   }
   case 'refreshVerification':{
    if(!auth.currentUser)throw Object.assign(Error('Sign in required'),{code:'signInRequired'});
@@ -142,7 +164,7 @@ export async function accountAction(action,input={}){
   case 'resetPassword':
    // Firebase answers the same way whether or not the address has an account
    // when enumeration protection is on; the screen says the same in both cases.
-   await sdk.sendPasswordResetEmail(auth,normalizeEmail(input.email),settingsForEmail());return true;
+   await sendWithContinueFallback(settings=>settings?sdk.sendPasswordResetEmail(auth,normalizeEmail(input.email),settings):sdk.sendPasswordResetEmail(auth,normalizeEmail(input.email)),settingsForEmail());return true;
   case 'linkGoogle':{
    if(!auth.currentUser)throw Object.assign(Error('Sign in required'),{code:'signInRequired'});
    const provider=new sdk.GoogleAuthProvider();

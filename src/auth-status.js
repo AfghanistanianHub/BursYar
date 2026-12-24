@@ -47,6 +47,8 @@ export const authStatusCopy = {
   verificationSentBody: email => `A new verification link is on its way to ${email}.`,
   verificationSendFailedTitle: 'Verification email delivery failed',
   verificationSendFailedBody: email => `The verification email to ${email} could not be sent. Select “Send the link again” to retry.`,
+  verificationTooManyTitle: 'Please wait before requesting another verification email',
+  verificationTooManyBody: email => `The verification service received too many requests for ${email}. Wait a few minutes before requesting another link. If an earlier email arrived, open its link and select “I have verified it”.`,
   enrolledTitle: 'Signed in and enrolled in the pilot',
   enrolledBody: 'The BursYar server confirmed this account is enrolled in the pilot.',
   notEnrolledTitle: 'This account is not enrolled in the pilot',
@@ -91,6 +93,8 @@ export const authStatusCopy = {
   verificationSentBody: email => `پیوند تأیید تازه به ${email} در راه است.`,
   verificationSendFailedTitle: 'فرستادن ایمیل تأیید ناموفق بود',
   verificationSendFailedBody: email => `فرستادن ایمیل تأیید به ${email} ممکن نشد. برای تلاش دوباره «فرستادن دوبارهٔ پیوند» را بزنید.`,
+  verificationTooManyTitle: 'پیش از درخواست دوبارهٔ ایمیل تأیید کمی صبر کنید',
+  verificationTooManyBody: email => `سرویس تأیید درخواست‌های بیش از حد برای ${email} دریافت کرد. چند دقیقه صبر کنید و سپس پیوند تازه بخواهید. اگر ایمیل قبلی رسیده است، پیوند آن را باز کنید و «تأیید کرده‌ام» را بزنید.`,
   enrolledTitle: 'وارد شدید و در برنامهٔ آزمایشی ثبت شده‌اید',
   enrolledBody: 'سرور بورس‌یار تأیید کرد که این حساب در برنامهٔ آزمایشی ثبت شده است.',
   notEnrolledTitle: 'این حساب در برنامهٔ آزمایشی ثبت نشده است',
@@ -135,6 +139,8 @@ export const authStatusCopy = {
   verificationSentBody: email => `د تایید نوی لینک ${email} ته په لاره دی.`,
   verificationSendFailedTitle: 'د تایید برېښنالیک لېږل ناکام شو',
   verificationSendFailedBody: email => `د تایید برېښنالیک ${email} ته ونه لېږل شو. د بیا هڅې لپاره «لینک بیا ولېږئ» وټاکئ.`,
+  verificationTooManyTitle: 'د بل تایید برېښنالیک غوښتنې دمخه لږ صبر وکړئ',
+  verificationTooManyBody: email => `د تایید خدمت د ${email} لپاره ډېرې غوښتنې ترلاسه کړې. څو دقیقې صبر وکړئ، بیا بل لینک وغواړئ. که مخکینی برېښنالیک در رسېدلی وي، لینک یې پرانیزئ او «ما تایید کړی» وټاکئ.`,
   enrolledTitle: 'ننوتلی او په ازمېښتي پروګرام کې ثبت شوی',
   enrolledBody: 'د بورس‌یار سرور تایید کړ چې دا حساب په ازمېښتي پروګرام کې ثبت شوی دی.',
   notEnrolledTitle: 'دا حساب په ازمېښتي پروګرام کې نه دی ثبت شوی',
@@ -147,7 +153,27 @@ export const authStatusCopy = {
 };
 
 let state = {notice: null, capability: null, busy: null, actionMessage: null, slow: false};
+let cooldownTimer = null;
 const listeners = new Set();
+
+function clearCooldownTimer() {
+ if (cooldownTimer) { clearTimeout(cooldownTimer); cooldownTimer = null; }
+}
+// Re-emit when a rate-limit cooldown ends so the resend action returns without
+// a reload, polling or a blocking wait. One bounded timer, never a retry loop.
+function scheduleCooldown(entry) {
+ clearCooldownTimer();
+ const retryAt = Number(entry?.retryAfter);
+ if (!Number.isFinite(retryAt) || retryAt <= Date.now()) return;
+ const delay = Math.min(Math.max(0, retryAt - Date.now() + 10), 2_147_483_647);
+ cooldownTimer = setTimeout(() => {
+  cooldownTimer = null;
+  // A clock adjustment can make the timer fire while the cooldown is still
+  // active; re-arm once instead of leaving the resend action withheld forever.
+  if (Number(entry?.retryAfter) > Date.now()) { scheduleCooldown(entry); return; }
+  emit();
+ }, delay);
+}
 
 function emit() {
  for (const listener of [...listeners]) {
@@ -162,7 +188,9 @@ export function subscribeAuthStatus(listener) {
  return () => listeners.delete(listener);
 }
 export function setAuthNotice(notice) {
+ clearCooldownTimer();
  state = {...state, notice: notice ? {...notice} : null, actionMessage: null};
+ scheduleCooldown(notice);
  emit();
 }
 export function clearAuthNotice() { setAuthNotice(null); }
@@ -176,7 +204,9 @@ export function setAuthBusy(busy) {
  emit();
 }
 export function setAuthActionMessage(message) {
+ clearCooldownTimer();
  state = {...state, actionMessage: message ? {...message} : null};
+ scheduleCooldown(message);
  emit();
 }
 export function setAuthSlow(slow) {
@@ -185,6 +215,7 @@ export function setAuthSlow(slow) {
  emit();
 }
 export function resetAuthStatus() {
+ clearCooldownTimer();
  state = {notice: null, capability: null, busy: null, actionMessage: null, slow: false};
  emit();
 }
@@ -231,16 +262,25 @@ export function describeAuthOutcome(current, language, account) {
  const email = notice?.email || account.email || '';
  const slow = current?.slow === true;
  const busyVerification = busy === 'verificationSend' || busy === 'verificationCheck';
+ const retryPending = entry => {
+  const retryAt = Number(entry?.retryAfter);
+  return Number.isFinite(retryAt) ? retryAt > Date.now() : null;
+ };
+ const noticeTooMany = (notice?.kind === 'createdEmailFailed' || notice?.kind === 'verificationSendFailed') && notice?.reason === 'tooMany';
+ const noticeCooling = noticeTooMany && (retryPending(notice) ?? true);
+ const actionCooling = current?.actionMessage?.key === 'tooMany' && (retryPending(current.actionMessage) ?? true);
 
  function noticeParts() {
   switch (notice?.kind) {
    case 'createdSent':
     return {title: copy.createdSentTitle, body: copy.createdSentBody(email), status: t.created, tone: 'success'};
    case 'createdEmailFailed':
+    if (noticeCooling) return {title: copy.createdEmailFailedTitle, body: copy.verificationTooManyBody(email), status: t.tooMany, tone: 'warning'};
     return {title: copy.createdEmailFailedTitle, body: copy.createdEmailFailedBody(email), status: t.createdEmailFailed, tone: 'warning'};
    case 'verificationSent':
     return {title: copy.verificationSentTitle, body: copy.verificationSentBody(email), status: t.verifySent, tone: 'success'};
    case 'verificationSendFailed':
+    if (noticeCooling) return {title: copy.verificationTooManyTitle, body: copy.verificationTooManyBody(email), status: t.tooMany, tone: 'warning'};
     return {title: copy.verificationSendFailedTitle, body: copy.verificationSendFailedBody(email), status: t.verifySendFailed, tone: 'error'};
    case 'signedIn':
     return {title: copy.signedInTitle, body: copy.signedInBody, status: t.signedIn, tone: 'info'};
@@ -253,6 +293,7 @@ export function describeAuthOutcome(current, language, account) {
   }
 }
  const parts = noticeParts();
+ const cooldown = noticeCooling || actionCooling;
 
  // Unverified password account: verification is always the next step.
  if (outcome === 'unverified') {
@@ -265,7 +306,9 @@ export function describeAuthOutcome(current, language, account) {
     : `${parts.body} ${copy.verificationRequiredBody(email)}`;
    view = {kind: 'unverified', tone: parts.tone, title: parts.title, body, statusText: parts.status};
   }
-  view.actions = ['resendVerification', 'checkVerification'];
+  // During a rate-limit cooldown the resend action is withheld so the banner
+  // never invites an immediate retry Firebase will reject.
+  view.actions = cooldown ? ['checkVerification'] : ['resendVerification', 'checkVerification'];
   view.dismissible = false;
   return finish(view);
  }
@@ -325,9 +368,20 @@ export function describeAuthOutcome(current, language, account) {
   }
   if (messageKey) {
    const message = t[messageKey] ?? copy.actions.retryCapability;
+   // A verification check can itself be rate-limited; show the same cooldown
+   // guidance and withhold resend instead of offering an immediate retry.
+   if (messageKey === 'tooMany') {
+    const base = view.kind === 'unverified' ? view : {...view, kind: 'unverified'};
+    if (actionCooling) {
+     return {...base, busy: false, tone: 'warning', title: copy.verificationTooManyTitle, body: copy.verificationTooManyBody(email), statusText: message, actions: ['checkVerification'], dismissible: false};
+    }
+    return {...base, busy: false, tone: 'error', title: copy.verificationRequiredTitle, body: `${copy.verificationRequiredBody(email)} ${message}`, statusText: message, actions: cooldown ? ['checkVerification'] : ['resendVerification', 'checkVerification'], dismissible: false};
+   }
    if (messageKey === 'stillUnverified') {
-    const base = view.kind === 'unverified' ? view : {...view, kind: 'unverified', actions: ['resendVerification', 'checkVerification']};
-    return {...base, busy: false, tone: 'warning', title: copy.verificationRequiredTitle, body: `${copy.verificationRequiredBody(email)} ${message}`, statusText: message};
+    const base = view.kind === 'unverified' ? view : {...view, kind: 'unverified'};
+    const actions = cooldown ? ['checkVerification'] : ['resendVerification', 'checkVerification'];
+    const bodyText = cooldown ? copy.verificationTooManyBody(email) : copy.verificationRequiredBody(email);
+    return {...base, busy: false, tone: 'warning', title: cooldown ? copy.verificationTooManyTitle : copy.verificationRequiredTitle, body: `${bodyText} ${message}`, statusText: message, actions};
    }
    return {...view, busy: false, tone: 'error', body: `${view.body} ${message}`, statusText: message};
   }

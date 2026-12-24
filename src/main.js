@@ -1,4 +1,5 @@
 import {setCurrentAccountId} from './research-account.js';
+import {localizedNumberFormat} from './localized-number.js';
 import {onAuthChange,currentAccount,accountAction,signOut,getAccountCapability} from './auth.js';
 import {mountAccountPanel,resetAccountPanelMemory} from './account-panel.js';
 import {accountSummary,emailAuthProblem} from './auth-email.js';
@@ -232,7 +233,7 @@ function bindApprovedStory(site){
    else link.removeAttribute('aria-current');
   }
   if(progress)progress.style.setProperty('--v0-progress',`${((index+1)/scenes.length)*100}%`);
-  const number=new Intl.NumberFormat(state.language,{minimumIntegerDigits:2,useGrouping:false});
+  const number=localizedNumberFormat(state.language,{minimumIntegerDigits:2,useGrouping:false});
   if(count)count.textContent=`${number.format(index+1)} / ${number.format(scenes.length)}`;
  };
  let observer;
@@ -300,7 +301,7 @@ function bindPathfinderMap(language){
  void loadMap();
 }
 
-function render(){mountGeneration++;accountPanelCleanup?.();accountPanelCleanup=null;document.querySelector('#student-dashboard')?.__dashboardCleanup?.();cleanupResearch?.();cleanupResearch=undefined;cleanupStory?.();cleanupApprovedStory?.();cleanupHeroInstrument?.();cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo','bx-sample-demo','pathfinder-panel','pathfinder-map','assistant','journey-more'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};if(old)old.__cleanup?.();latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
+function render(){mountGeneration++;accountPanelCleanup?.();accountPanelCleanup=null;document.querySelector('#student-dashboard')?.__dashboardCleanup?.();cleanupResearch?.();cleanupResearch=undefined;cleanupStory?.();cleanupApprovedStory?.();cleanupHeroInstrument?.();cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo','bx-sample-demo','pathfinder-panel','pathfinder-map','assistant','journey-more'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};if(old)old.__cleanup?.();latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=localizedNumberFormat(state.language);
 const j=journeyCopy[state.language];
 const ed={
 en:{platform:"Platform",check:"Check a source",prepare:"Your profile",scholarships:"Scholarships",resources:"Resources",about:"About",headlineHtml:'Start with the <span class="by-hero-accent">documents you have.</span>',lead:"Build a profile from your transcript, review what was extracted, and check it against scholarship requirements.",explore:"Browse scholarships",pillars:[["Start with what you have","Review your information and documents when you are ready."],["Understand each requirement","See what is met, not met, or still unknown — without guessing."],["Find your next step","Turn missing evidence and unanswered questions into a practical plan."]],curated:"A place to begin.",selected:"Opportunities to explore",note:"Browse opportunities with source and verification status. Sample data is always identified.",view:"Browse scholarships",heroNote:"Explore without an account. Nothing is submitted on your behalf."},
@@ -760,7 +761,7 @@ async function runAuthAction(action){
    setAuthNotice({kind:'verificationSent',uid:signedInUid,email});
   }catch(error){
    const key=emailAuthProblem(error);
-   setAuthNotice({kind:'verificationSendFailed',uid:signedInUid,email,reason:key});
+   setAuthNotice({kind:'verificationSendFailed',uid:signedInUid,email,reason:key,...(Number.isFinite(error?.retryAfter)?{retryAfter:error.retryAfter}:{})});
    if(!['tooMany','network','timeout'].includes(key))recordClientError('verification_send',error);
   }finally{setAuthBusy(null);}
   return;
@@ -777,7 +778,7 @@ async function runAuthAction(action){
    }else setAuthActionMessage({key:'stillUnverified'});
   }catch(error){
    const key=emailAuthProblem(error);
-   setAuthActionMessage({key});
+   setAuthActionMessage({key,...(Number.isFinite(error?.retryAfter)?{retryAfter:error.retryAfter}:{})});
    if(!['network','timeout','tooMany'].includes(key))recordClientError('verification_refresh',error);
   }finally{setAuthBusy(null);}
   if(verified){

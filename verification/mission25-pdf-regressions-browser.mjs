@@ -195,7 +195,7 @@ try {
   const countBeforeEncrypted = documents.list(user).length;
   await setFile('synthetic-password-protected.pdf', encryptedPdf);
   await submit();
-  await expect(status).toContainText('Invalid or unsupported PDF file.', {timeout: 60000});
+  await expect(status).toContainText('This PDF is password-protected. Remove the password or export an unlocked copy, then try again. BursYar cannot open encrypted PDFs.', {timeout: 60000});
   await expect(page.locator('#documents')).not.toHaveAttribute('aria-busy', 'true', {timeout: 30000});
   check('04-encrypted-pdf-rejected-safely', !(await preview.isVisible()) && writes === writesBeforeEncrypted && documents.list(user).length === countBeforeEncrypted, `status=${JSON.stringify((await status.textContent() || '').slice(0, 70))} writes=${writes}`);
 
@@ -209,7 +209,7 @@ try {
   const degradedText = await previewText();
   const degradedProvenance = await previewProvenance.textContent();
   check('05-low-quality-scan-readable', /SYNTHETIC\s+LOW\s+QUALITY\s+SCAN/i.test(degradedText) && /Degree:?\s*master/i.test(degradedText), JSON.stringify(degradedText.replace(/\s+/g, ' ').slice(0, 120)));
-  check('05-low-quality-scan-provenance', /Extracted 1 of 1 pages \(0 text layer, 1 OCR\)\./.test(degradedProvenance || '') && writes === writesBeforeDegraded, JSON.stringify(degradedProvenance));
+  check('05-low-quality-scan-provenance', /Extracted 1 of 1 page \(0 text layer, 1 OCR\)\./.test(degradedProvenance || '') && writes === writesBeforeDegraded, JSON.stringify(degradedProvenance));
   await confirmPreview();
   const degradedStored = lastRecord();
   check('06-low-quality-scan-saved-unverified', degradedStored.authenticity === 'not_verified' && degradedStored.pageProvenance.pages[0].method === 'ocr' && degradedStored.pending.some(claim => claim.field === 'degree' && claim.sourcePage === 1), JSON.stringify(degradedStored.pending.map(claim => [claim.field, claim.sourcePage])));
