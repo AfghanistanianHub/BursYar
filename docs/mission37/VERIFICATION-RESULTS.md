@@ -8,15 +8,38 @@ sandbox. No live service was contacted.
 
 ## 1. Commit and CI record
 
-- Baseline commit: `4bfdd761c0202d7e303b0feface4032357cce73b`.
-- Source commit (code, tests, evidence and documents): recorded in the
-  verification update commit and the draft PR body after the source commit is
-  pushed. The GitHub Actions workflow is "BursYar web checks" and runs on both
-  `push` and `pull_request`.
-- GitHub Actions results for the source commit, and the final documentation
-  head, are recorded in the verification update commit / PR body after CI
-  finishes. Results are not claimed as passed until the jobs are observed
-  green.
+- Baseline commit: `4bfdd761c0202d7e303b0feface4032357cce73b`
+  (`work/mission34-public-beta-readiness`).
+- Source commit: `177be2299eddc363be43de09ca48229a132fea1b` ("Harden trusted
+  proxy resolution and rate-limit address trust (Mission 37)").
+- Draft PR: #197, targeting `work/mission34-public-beta-readiness` from
+  `security/mission37-trusted-proxy-hardening`.
+- Final documentation head: the verification update commit that adds this CI
+  record. Its own SHA and its GitHub Actions results are recorded in PR #197
+  and the final report, because a commit cannot contain its own SHA.
+
+### GitHub Actions ("BursYar web checks") for source commit `177be22`
+
+Both runs completed with conclusion `success`:
+
+| Event | Run number | Run ID | URL | Result |
+| --- | --- | --- | --- | --- |
+| `push` | 1311 | 51581429247 | https://github.com/AfghanistanianHub/BursYar/actions/runs/51581429247 | success (all 7 jobs) |
+| `pull_request` | 1312 | 51581479778 | https://github.com/AfghanistanianHub/BursYar/actions/runs/51581479778 | success (all 7 jobs) |
+
+| Job | Push run 51581429247 | PR run 51581479778 |
+| --- | --- | --- |
+| `verify` | success (job 159424158278) | success (job 159424327096) |
+| `emulator` | success (job 159424157934) | success (job 159424327231) |
+| `browser` | success (job 159424158071) | success (job 159424327460) |
+| `trafilatura-integration` | success (job 159424157737) | success (job 159424326777) |
+| `docling-integration` | success (job 159424158153) | success (job 159424327348) |
+| `presidio-integration` | success (job 159424158225) | success (job 159424327081) |
+| `macos-helper` | success (job 159424157547) | success (job 159424327183) |
+
+The `verify` job ran the full unit suite, build pre-flight, evaluation, storage
+and capacity rehearsals and release pre-flight on the runner; the emulator and
+browser jobs ran the JavaScript/UI suites locally unavailable in the sandbox.
 
 ## 2. Local checks
 
@@ -34,10 +57,10 @@ sandbox. No live service was contacted.
 | `npm audit` (all dependencies) | **Exit 1**, 12 advisories reported | 11 moderate, 1 high. All are in the development-only `firebase-tools@15.40.0` transitive tree (`glob`, `minimatch`, `tar`, and their dependants). Not fixed here: `npm audit fix --force` proposes a breaking downgrade of `firebase-tools`; no production dependency is affected. |
 | `node verification/mission37-local-probe.mjs --baseline=/tmp/m37-baseline --out=docs/mission37/evidence/raw/m37-local-probe.json` | **Pass**, exit 0 | Synthetic local probe; output in `docs/mission37/evidence/raw/m37-local-probe.json`. |
 | Local measurement script against a synthetic loopback diagnostic server | **Pass**, exit 0 | `scripts/mission37-proxy-measure.mjs` produced `checks.passed: true` with startup mode `off`; `host` is reported as `loopback`, and grep for `127.0.0.1`, the synthetic spoof address and the token in stdout and the `--out` file returned 0 hits. Output: `docs/mission37/evidence/raw/m37-measure-local-run.json`. This is a loopback test of the script, not a hosted measurement. |
-| `npm run test:mission34-capacity` | **Fail locally**, exit 1 | ECONNRESET (`fetch failed`) during the 100-student burst after the 25-student batch passed. The unmodified baseline extraction (`4bfdd76`) fails the same way in this sandbox. Not attributed to Mission 37; CI verify job result is recorded in the PR body/update commit. |
-| `npm run test:mission34-storage` | **Not passed locally** | The full rehearsal did not finish in this sandbox in about 8 minutes (slow disk fsync during the initial SQLite fill) and was cut short by a runner restart. A reduced `REHEARSAL_ACCOUNTS=30` retry failed with `database is locked` during SQLite backup in this sandbox. Neither is counted as passed or attributed to Mission 37. The CI verify job runs the full rehearsal, including the runner's PostgreSQL. |
-| `npm run release:check` | **Not run locally** | It requires a clean tree and owns the build stamp/rehearsal flow; the CI verify job runs it. |
-| Firebase emulator and browser suites | **Not run locally** | This sandbox has no Java runtime and no installed Playwright browser cache (and non-root home restrictions). The CI `emulator` and `browser` jobs run these suites; outcomes are recorded in the PR body/update commit. |
+| `npm run test:mission34-capacity` | **Fail locally**, exit 1 | ECONNRESET (`fetch failed`) during the 100-student burst after the 25-student batch passed. The unmodified baseline extraction (`4bfdd76`) fails the same way in this sandbox. Not attributed to Mission 37; the CI `verify` job passed in both source runs, including this step. |
+| `npm run test:mission34-storage` | **Not passed locally** | The full rehearsal did not finish in this sandbox in about 8 minutes (slow disk fsync during the initial SQLite fill) and was cut short by a runner restart. A reduced `REHEARSAL_ACCOUNTS=30` retry failed with `database is locked` during SQLite backup in this sandbox. Neither is counted as passed or attributed to Mission 37. The CI `verify` job passed in both source runs, including the full storage rehearsal with the runner's PostgreSQL. |
+| `npm run release:check` | **Not run locally** | It requires a clean tree and owns the build stamp/rehearsal flow; the CI `verify` job passed in both source runs, including this check. |
+| Firebase emulator and browser suites | **Not run locally** | This sandbox has no Java runtime and no installed Playwright browser cache (and non-root home restrictions). The CI `emulator` and `browser` jobs passed in both source runs; see section 1. |
 
 ## 3. Requirements traceability
 
@@ -69,11 +92,11 @@ Each required test area maps to executable tests in
   configuration was changed.
 - No production per-address limit was enabled; the default remains
   `BURSYAR_CLIENT_ADDRESS_MODE=off`.
-- Local browser and emulator suites were not run in this sandbox; see the CI
-  record.
+- Local browser and emulator suites were not run in this sandbox; both CI
+  jobs passed for the source commit (section 1).
 - The local capacity failure is an observed sandbox limitation reproduced on
-  the unmodified baseline, not a pass. CI provides the authoritative capacity
-  result.
+  the unmodified baseline, not a pass. The CI `verify` job passed for the
+  source commit, including the capacity step.
 - No claim is made that M35-DEF-01 was exploited on the hosted service, nor
   that the synthetic chain shapes equal the hosted chain.
 
