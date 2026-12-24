@@ -1,6 +1,8 @@
 import {getInferenceToken} from './auth.js';
 import {documentRequest,FIRST_REQUEST_TIMEOUT_MS} from './document-request.js';
 import {mountSignInAction,signInActionCopy} from './sign-in-action.js';
+import {betaText} from './public-beta-copy.js';
+import {rateLimitText} from './rate-limit-copy.js';
 // Cold-start and access copy (BY-05, BY-02). fa/ps strings are UNREVIEWED
 // pending fluent human review (see docs/TRANSLATION-REVIEW.json).
 export const profileStatusCopy={
@@ -70,7 +72,7 @@ export function mountProfile(root,language='en'){
  const statusCopy=profileStatusCopy[language]??profileStatusCopy.en;
  // A timeout or an unenrolled account must never be reported as an account or
  // storage problem: each has its own next step.
- const failureCopy=error=>error?.code==='accountNotEnrolled'?(signInActionCopy[language]??signInActionCopy.en).notEnrolled:statusCopy[error?.code]??t.error;
+ const failureCopy=error=>error?.code==='rateLimitError'?rateLimitText(language):error?.code==='accountNotEnrolled'?(betaText(language,'signIn')??signInActionCopy[language]??signInActionCopy.en).notEnrolled:statusCopy[error?.code]??t.error;
  const publish=(data,message='saved')=>{notice=message;cached=data;document.dispatchEvent(new CustomEvent('bursyar:profile',{detail:data}));};
  let requiresSignIn=false;
  async function run(action){if(requiresSignIn){status.textContent=statusCopy.signInRequired;return;}section.setAttribute('aria-busy','true');for(const b of section.querySelectorAll('button'))b.disabled=true;status.textContent=t.loading;try{await action();if(status.isConnected)status.textContent=t.saved;}catch(error){if(status.isConnected)status.textContent=failureCopy(error);}finally{section.removeAttribute('aria-busy');for(const b of section.querySelectorAll('button'))b.disabled=false;}}

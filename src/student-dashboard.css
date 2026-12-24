@@ -1105,3 +1105,8 @@ html[dir="rtl"] #student-dashboard #dashboard-language { background-position: le
   #student-dashboard .dashboard-leads { grid-template-columns: minmax(0, 1fr); }
   #student-dashboard .dashboard-privacy .privacy-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Policy links in account settings */
+#student-dashboard .dashboard-legal h2 { margin: 0 0 var(--s2); font-size: var(--text-h3); }
+#student-dashboard .dashboard-legal ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 var(--s5); }
+#student-dashboard .dashboard-legal a { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--navy-2); font-size: var(--text-small); text-underline-offset: 4px; }

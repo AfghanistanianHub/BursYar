@@ -25,7 +25,7 @@ import {
 
 const cli=fileURLToPath(new URL('../scripts/research-monitor.mjs',import.meta.url));
 const ledger=JSON.parse(readFileSync(new URL('../data/research-verifications.json',import.meta.url),'utf8'));
-const ledgerNow=new Date('2026-12-20T00:00:00.000Z');
+const ledgerNow=new Date('2026-12-23T00:00:00.000Z');
 const row=(patch={})=>({
   id:'demo-2027',
   title:'Demo Scholarship 2027',

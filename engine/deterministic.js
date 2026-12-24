@@ -18,9 +18,23 @@ export function createScholarshipCatalog(programs,{now=Date.now}={}){
   const ids=new Set();
   for(const r of p.rules){if(!/^[a-zA-Z0-9_-]{1,80}$/.test(r.id)||ids.has(r.id)||typeof r.sourceExcerpt!=='string'||!r.sourceExcerpt.trim()||!p.sourceText.includes(r.sourceExcerpt))throw Error('Invalid reviewed rule');ids.add(r.id);}
   if(p.title!==undefined&&(typeof p.title!=='string'||!p.title.trim()||p.title.length>200))throw Error('Invalid catalog title');
+  if(p.opportunityEndsAt!==undefined&&!date(p.opportunityEndsAt))throw Error('Invalid opportunity end');
+  if(p.review.reconfirmedAt!==undefined&&!(Date.parse(p.review.reconfirmedAt)>=Date.parse(p.review.reviewedAt)))throw Error('Invalid reconfirmation date');
   entries.set(p.id,p);
  }
- return Object.freeze({list:()=>[...entries.values()].filter(p=>Date.parse(p.review.expiresAt)>now()&&Date.parse(p.review.reviewedAt)<=now()).map(p=>({id:p.id,title:p.title??null,sourceUrl:p.sourceUrl,review:structuredClone(p.review)})),get:id=>{
+ // Two different facts end a listing. The opportunity itself can be over, or
+ // only our reading of its page can be out of date. Neither is shown as open,
+ // but a student is told which one it is.
+ const endsAt=p=>{
+  const own=p.rules.filter(r=>r.type==='deadline'&&r.submissionProgrammeId===p.id&&date(r.deadline)).map(r=>r.deadline);
+  return [p.opportunityEndsAt,...own].filter(Boolean).sort().at(-1)??null;
+ };
+ const unavailableReason=p=>{
+  const end=endsAt(p);
+  if(end&&Date.parse(end)<=now())return 'opportunity_closed';
+  return Date.parse(p.review.expiresAt)>now()&&Date.parse(p.review.reviewedAt)<=now()?null:'evidence_review_due';
+ };
+ return Object.freeze({history:()=>[...entries.values()].map(p=>({p,reason:unavailableReason(p)})).filter(x=>x.reason).map(({p,reason})=>({id:p.id,title:p.title??null,sourceUrl:p.sourceUrl,reason,closedAt:reason==='opportunity_closed'?endsAt(p):null,lastReviewedAt:p.review.reconfirmedAt??p.review.reviewedAt})),list:()=>[...entries.values()].filter(p=>unavailableReason(p)===null).map(p=>({id:p.id,title:p.title??null,sourceUrl:p.sourceUrl,review:structuredClone(p.review)})),get:id=>{
   const p=entries.get(id);if(!p||Date.parse(p.review.expiresAt)<=now()||Date.parse(p.review.reviewedAt)>now())throw Error('Scholarship unavailable');return structuredClone(p);
  }});
 }

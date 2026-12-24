@@ -1,4 +1,6 @@
 import {signIn,setKeepSignedIn,keepSignedIn,getAccountCapability} from './auth.js';
+import {betaText} from './public-beta-copy.js';
+import {rateLimitText} from './rate-limit-copy.js';
 // A visible, in-place sign-in recovery action for panels whose data is private.
 // The panel is responsible for remounting after 'bursyar:identity'; this control
 // never renders or stores any account detail.
@@ -61,9 +63,10 @@ export function mountSignInAction(language='en',noteText){
    enrolment.hidden=false;enrolmentTitle.textContent=t.emailUnverifiedTitle;enrolmentText.textContent=t.emailUnverified;status.textContent='';
   }else if(['unreachable','unknown'].includes(capability?.enrollment)||capability?.authenticated===false){
    // A server outage or rejected session is not a closed pilot; keep retry visible.
-   enrolment.hidden=false;enrolmentTitle.textContent=t.unavailable;enrolmentText.textContent=t.backendError;status.textContent='';
+   enrolment.hidden=false;enrolmentTitle.textContent=t.unavailable;enrolmentText.textContent=capability?.reason==='rate_limited'?rateLimitText(language):t.backendError;status.textContent='';
   }else{
-   enrolment.hidden=false;enrolmentTitle.textContent=t.closedPilot;enrolmentText.textContent=t.notEnrolled;status.textContent='';
+   const refused={...t,...betaText(language,'signIn')};
+   enrolment.hidden=false;enrolmentTitle.textContent=refused.closedPilot;enrolmentText.textContent=refused.notEnrolled;status.textContent='';
   }
  }
  again.addEventListener('click',()=>{again.disabled=true;verify().catch(()=>{status.textContent=t.failed;}).finally(()=>{again.disabled=false;});});

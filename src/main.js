@@ -23,6 +23,7 @@ import {dashboardCopy} from './dashboard-copy.js';
 import {isDashboardRoute} from './dashboard-route.js';
 import {mountJourney} from './journey-navigation.js';
 import {applyTaskRoute,resolveTaskRoute,taskRouteHref} from './task-routes.js';
+import {resolveLegalRoute} from './legal-routes.js';
 import {analysisWorkspaceCopy} from './analysis-workspace-copy.js';
 import {approvedStoryCopy} from './approved-story-copy.js';
 import './fonts.css';
@@ -537,6 +538,7 @@ function syncView(){
  const hash=location.hash;
  let view='home',target=null;
  if(resolveTaskRoute(hash))view='tools';
+ else if(resolveLegalRoute(hash))view='legal';
  else if(hash.length>1&&!isDashboardRoute(hash)){
   let id=hash.slice(1);
   try{id=decodeURIComponent(id);}catch{}
@@ -555,6 +557,8 @@ function syncView(){
 function syncPublicRoute({focus=true,scroll=true}={}){
  syncView();
  const route=applyTaskRoute(location.hash,{focus,scroll});
+ const legalPage=resolveLegalRoute(location.hash);
+ if(legalPage)void showLegal(legalPage,{focus,scroll});
  if(route)void ensureMount({find:'research',check:'analysis',prepare:'workspace'}[route.name]);
  const heading=document.querySelector('#bx-workbench-title');
  const isTools=document.documentElement.dataset.view==='tools';
@@ -563,6 +567,17 @@ function syncPublicRoute({focus=true,scroll=true}={}){
   document.title=isTools&&heading?`${heading.textContent} · ${t.brand}`:`${t.brand} | ${t.missionTitle}`;
  }
  return route;
+}
+// The policy text is a separate download, fetched when one of its pages opens.
+async function showLegal(page,{focus,scroll}){
+ const generation=mountGeneration,hash=location.hash;
+ const {renderLegal}=await import('./legal-view.js');
+ const root=document.querySelector('#legal');
+ if(!root||generation!==mountGeneration||location.hash!==hash)return;
+ const heading=renderLegal(root,page,state.language);
+ document.title=`${heading.textContent} · ${translations[state.language].brand}`;
+ if(scroll)window.scrollTo({top:0,behavior:'instant'});
+ if(focus)heading.focus({preventScroll:true});
 }
 window.addEventListener('hashchange',()=>{
  sourceSelection++;
@@ -578,7 +593,8 @@ document.addEventListener('click',event=>{
  const href=link?.getAttribute('href');
  if(link?.matches('.site > .skip-link')){
   event.preventDefault();
-  const target=document.querySelector(document.documentElement.dataset.view==='tools'?'#bx-workbench-title':'#top');
+  const view=document.documentElement.dataset.view;
+  const target=document.querySelector(view==='tools'?'#bx-workbench-title':view==='legal'?'#legal-title':'#top');
   target?.classList.remove('is-route-focus');
   target?.focus({preventScroll:true});
   target?.scrollIntoView({behavior:'instant',block:'start'});
@@ -728,8 +744,8 @@ async function refreshPilotAccess(){
    const verifiedInClient=!!signedInAccount&&!signedInAccount.usesPassword||!!signedInAccount?.emailVerified;
    result={state:verifiedInClient?'session_expired':'unverified',enrollment:'email_unverified'};
   }else if(capability.reason==='unauthorized'||capability.status===401){result={state:'session_expired',enrollment:'unknown'};}
-  else if(capability.enrollment==='closed_pilot'||capability.enrollment==='not_enrolled'){result={state:'not_enrolled',enrollment:capability.enrollment};}
-  else{result={state:'error',enrollment:capability.enrollment??'unknown'};}
+  else if(capability.enrollment==='closed_pilot'||capability.enrollment==='public_beta'||capability.enrollment==='not_enrolled'){result={state:'not_enrolled',enrollment:capability.enrollment};}
+  else{result={state:'error',enrollment:capability.enrollment??'unknown',...(capability.reason==='rate_limited'?{reason:'rate_limited'}:{})};}
  }catch(error){
   result={state:'error',enrollment:'unknown'};
   recordClientError('capability_probe',error);

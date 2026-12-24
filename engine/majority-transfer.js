@@ -1,4 +1,5 @@
 import {DocumentError} from './documents.js';
+import {rollBack} from './sqlite-guard.js';
 
 // Trusted administrative handoff only. No HTTP entry point exists.
 // verifyAuthority must independently validate legal majority, identity,
@@ -42,6 +43,6 @@ export function createMajorityTransferService({documents,verifyAuthority,now=()=
    db.prepare('INSERT INTO majority_transfers(source_owner,target_owner,transferred_at) VALUES(?,?,?)').run(from,to,now());
    db.exec('COMMIT');
    return {transferred:true,alreadyTransferred:false};
-  }catch(error){db.exec('ROLLBACK');throw error;}
+  }catch(error){rollBack(db);throw error;}
  }});
 }

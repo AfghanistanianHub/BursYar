@@ -10,6 +10,10 @@
 // dashboard or remounting this panel cannot hide the confirmation. A password
 // is never kept outside its input.
 import {signIn,keepSignedIn,setKeepSignedIn,accountAction} from './auth.js';
+import {betaText} from './public-beta-copy.js';
+import {learnEnrollmentMode} from './enrollment-mode.js';
+import {legalRoutes,legalLinkCopy} from './legal-routes.js';
+import {isLegalTextApproved} from '../engine/legal-status.js';
 import {signInFailureMessage} from './auth-feedback.js';
 import {authText} from './auth-copy.js';
 import {emailProblem,passwordProblem,emailAuthProblem} from './auth-email.js';
@@ -217,6 +221,18 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
  tabSignIn.addEventListener('click', () => setMode('signIn'));
  tabCreate.addEventListener('click', () => setMode('create'));
 
+ function legalNote() {
+  const legal = legalLinkCopy[language] ?? legalLinkCopy.en;
+  const draft = isLegalTextApproved() ? '' : ` (${legal.draft})`;
+  const links = ['privacy', 'terms'].map(page => {
+   const link = element('a', {href: legalRoutes[page], text: legal[page] + draft});
+   // The page opens behind the dialog, so the dialog steps aside.
+   link.addEventListener('click', () => { if (dialog?.open) dialog.close(); });
+   return element('li', {}, link);
+  });
+  return element('div', {class: 'bx-auth-legal'}, element('p', {id: `${id}-legal`, text: legal.before}), element('ul', {'aria-labelledby': `${id}-legal`}, ...links));
+ }
+
  async function render({focus} = {}) {
   const mode = memory.mode;
   tabs.hidden = mode === 'reset';
@@ -291,7 +307,13 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
    const forgot = element('button', {type: 'button', class: 'bx-auth-text', 'data-action': 'forgot', text: t.forgot});
    forgot.addEventListener('click', () => setMode('reset', {focus: 'email'}));
    parts.push(forgot);
-  } else parts.push(element('p', {class: 'bx-auth-hint', text: t.access}));
+  } else {
+   const access = element('p', {class: 'bx-auth-hint', text: betaText(language, 'registration') ?? t.access});
+   // Only the server knows whether registration is open; until it answers, the
+   // form keeps the invitation-only wording.
+   void learnEnrollmentMode().then(() => { if (access.isConnected) access.textContent = betaText(language, 'registration') ?? t.access; });
+   parts.push(access, legalNote());
+  }
   body.append(...parts);
   if (!hostNotice.available) showUnavailable(false);
 

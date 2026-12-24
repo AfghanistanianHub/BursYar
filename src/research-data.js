@@ -1,10 +1,11 @@
 // Historical CTO discovery metadata. Not a reviewed eligibility catalog.
 // Funding labels summarize the historical export titles, not confirmed coverage.
 // Check dates record the source read logged in
-// docs/RESEARCH-RECHECK-2026-11-22.md and lastCheckedBy names its provenance,
+// docs/RESEARCH-RECHECK-<lastCheckedAt>.md and lastCheckedBy names its provenance,
 // so an automated read is never displayed as a human check. They are still not
 // a live verification: every row stays needs_reverification and ages out of the
-// freshness window.
+// freshness window. cycleClosed records a round the source itself says is over
+// when it prints no exact day; it is never inferred from the calendar.
 export const researchData = [
   {
     "id": "chevening-2027",
@@ -16,7 +17,11 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://www.chevening.org/scholarships/application-timeline/",
-    "lastCheckedAt": "2026-12-16",
+    "cycleClosed": {
+      "recordedOn": "2026-12-23",
+      "sourceExcerpt": "You will not be able to access the online application system after this date."
+    },
+    "lastCheckedAt": "2026-12-23",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -34,7 +39,7 @@ export const researchData = [
       "phd"
     ],
     "sourceUrl": "https://www.gatescambridge.org/apply/timeline/",
-    "lastCheckedAt": "2026-12-16",
+    "lastCheckedAt": "2026-12-23",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -50,7 +55,7 @@ export const researchData = [
       "bachelor"
     ],
     "sourceUrl": "https://nyuad.nyu.edu/en/apply/undergraduate/apply.html",
-    "lastCheckedAt": "2026-12-16",
+    "lastCheckedAt": "2026-12-23",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -67,7 +72,7 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://www.auaf.edu.af/admissions",
-    "lastCheckedAt": "2026-12-16",
+    "lastCheckedAt": "2026-12-23",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -83,7 +88,7 @@ export const researchData = [
       "bachelor"
     ],
     "sourceUrl": "https://asian-university.org/admissions/",
-    "lastCheckedAt": "2026-12-20",
+    "lastCheckedAt": "2026-12-23",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -99,7 +104,7 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://mespom.eu/application-deadlines-and-admissions-calendar",
-    "lastCheckedAt": "2026-12-16",
+    "lastCheckedAt": "2026-12-23",
     "lastCheckedBy": "automated_source_read",
     "deadline": "2027-01-07",
     "reviewStatus": "needs_reverification",
@@ -117,7 +122,7 @@ export const researchData = [
       "phd"
     ],
     "sourceUrl": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines",
-    "lastCheckedAt": "2026-12-16",
+    "lastCheckedAt": "2026-12-23",
     "lastCheckedBy": "automated_source_read",
     "deadline": "2027-01-03",
     "reviewStatus": "needs_reverification",
@@ -133,7 +138,7 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
-    "lastCheckedAt": "2026-12-16",
+    "lastCheckedAt": "2026-12-23",
     "lastCheckedBy": "automated_source_read",
     "deadline": "2026-12-01",
     "reviewStatus": "needs_reverification",
@@ -147,7 +152,7 @@ export const researchData = [
     "country": "United States or Canada",
     "degrees": [],
     "sourceUrl": "https://www.mmeg.org/apply/",
-    "lastCheckedAt": "2026-12-16",
+    "lastCheckedAt": "2026-12-23",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -164,7 +169,7 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
-    "lastCheckedAt": "2026-12-20",
+    "lastCheckedAt": "2026-12-23",
     "lastCheckedBy": "automated_source_read",
     "deadline": "2027-04-01",
     "reviewStatus": "needs_reverification",
@@ -181,7 +186,7 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
-    "lastCheckedAt": "2026-12-20",
+    "lastCheckedAt": "2026-12-23",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -198,7 +203,7 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
-    "lastCheckedAt": "2026-12-20",
+    "lastCheckedAt": "2026-12-23",
     "lastCheckedBy": "automated_source_read",
     "deadline": "2027-01-31",
     "reviewStatus": "needs_reverification",
@@ -215,7 +220,7 @@ export const researchData = [
       "phd"
     ],
     "sourceUrl": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
-    "lastCheckedAt": "2026-12-20",
+    "lastCheckedAt": "2026-12-23",
     "lastCheckedBy": "automated_source_read",
     "deadline": "2027-01-15",
     "reviewStatus": "needs_reverification",
