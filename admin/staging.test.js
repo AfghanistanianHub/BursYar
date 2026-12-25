@@ -379,19 +379,20 @@ test('staging HTTP gate enforces invitation, MFA, role and strict headers', asyn
   const call = (user, { host = new URL(APPROVED.origin).host, originHeader = APPROVED.origin } = {}) =>
     new Promise((resolve, reject) => {
       const body = JSON.stringify({ action: 'session' })
+      const headers = {
+        host,
+        origin: originHeader,
+        'content-type': 'application/json',
+        'content-length': Buffer.byteLength(body),
+      }
+      if (user) headers.authorization = 'Bearer ' + user
       const req = http.request(
         {
           host: '127.0.0.1',
           port: listener.address().port,
           path: '/api/studio',
           method: 'POST',
-          headers: {
-            host,
-            origin: originHeader,
-            'content-type': 'application/json',
-            authorization: 'Bearer ' + user,
-            'content-length': Buffer.byteLength(body),
-          },
+          headers,
         },
         (res) => {
           const chunks = []
@@ -407,6 +408,31 @@ test('staging HTTP gate enforces invitation, MFA, role and strict headers', asyn
       )
       req.on('error', reject)
       req.end(body)
+    })
+  const get = (path, host) =>
+    new Promise((resolve, reject) => {
+      const req = http.request(
+        {
+          host: '127.0.0.1',
+          port: listener.address().port,
+          path,
+          method: 'GET',
+          headers: { host },
+        },
+        (res) => {
+          const chunks = []
+          res.on('data', (chunk) => chunks.push(chunk))
+          res.on('end', () =>
+            resolve({
+              status: res.statusCode,
+              headers: res.headers,
+              body: Buffer.concat(chunks).toString(),
+            }),
+          )
+        },
+      )
+      req.on('error', reject)
+      req.end()
     })
   try {
     const owner = await call('owner')
@@ -424,7 +450,8 @@ test('staging HTTP gate enforces invitation, MFA, role and strict headers', asyn
     assert.equal(researcher.body.research, 'researcher')
     assert.ok(researcher.body.researchCapabilities.includes('draft.create'))
 
-    // Not invited, no second factor, or no research role: denied.
+    // Not invited, no token, no second factor, or no research role: denied.
+    assert.equal((await call(null)).status, 401)
     assert.equal((await call('guest')).status, 403)
     assert.equal((await call('noMfa')).status, 403)
     assert.equal((await call('content')).status, 403)
@@ -434,6 +461,12 @@ test('staging HTTP gate enforces invitation, MFA, role and strict headers', asyn
       (await call('owner', { originHeader: 'http://studio-staging.bursyar.app' })).status,
       403,
     )
+    // Static GET is also behind the exact-Host and security-header gate. Real
+    // staging serves only the SPA shell/assets here; private network access is
+    // enforced by the provisioning-time proxy, not this unit test.
+    const deniedGet = await get('/', 'evil.example')
+    assert.equal(deniedGet.status, 403)
+    assert.ok(deniedGet.headers['content-security-policy'].includes("default-src 'none'"))
   } finally {
     listener.close()
     store.close()

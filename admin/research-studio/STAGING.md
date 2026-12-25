@@ -42,7 +42,8 @@ Runtime behavior:
 
 - `admin/runtime.js`: `checkRuntime` returns null for local `demo-bursyar`; in staging mode it returns the validated configuration or throws.
 - `admin/server.js`: uses the approved HTTPS origin, enables staging mode and passes invited emails to the HTTP gate. It refuses to start when approval or any value is missing.
-- `admin/http.js`: in staging, every request must have a verified invited email, a second factor (`firebase.sign_in_second_factor`) and a research role (`super` → owner, `lead`, `researcher`). Other Admin Studio-only roles are denied in staging. The token is also checked for non-blocked UID, session age < 30 minutes and recent auth for writes.
+- `admin/http.js`: in staging, every **`/api/studio` request** must have a verified invited email, a second factor (`firebase.sign_in_second_factor`) and a research role (`super` → owner, `lead`, `researcher`). Other Admin Studio-only roles are denied in staging. The token is also checked for non-blocked UID, session age < 30 minutes and recent auth for writes. Static GET requests are limited to `/index.html` and `/assets/*`, require the exact `Host`, and serve only the SPA shell/assets (no Studio data or secrets); every data/API operation requires the authenticated staging token.
+- **Private network enforcement is external:** the Node app does not authenticate the proxy or network itself. Cloudflare Access/Tailscale must sit in front of the loopback server and deny non-allowlisted networks/identities before any request reaches it. This is a provisioning-time prerequisite and is **not verified** by local tests (see section 7 item 5).
 - `admin/web/app.js`: Firebase Auth initializes only when the manifest is approved and the build's `VITE_FIREBASE_PROJECT_ID` equals the approved staging project. The bundle cannot initialize against an unapproved project.
 - `admin/ops.mjs` and `admin/staging-seed.mjs`: accept `STUDIO_MODE=staging` only with the approved manifest; both exit 1 while unapproved.
 - `npm run studio:staging:check`: exits 1 with `Staging configuration rejected: Staging not approved` in the current commit. This is verified in `admin/staging.test.js`.
@@ -111,7 +112,8 @@ Firebase Auth (Email/Password + TOTP) for a handful of test identities is estima
 
 - Bind the Node server to loopback only.
 - Put Cloudflare Access (or Tailscale ACL) in front; allow only named staging test identities or the owner. No anonymous route, no shared password, no public link.
-- The server checks exact `Host` and `Origin` headers against the approved origin; the proxy must preserve them and must not add a wildcard route.
+- The server checks exact `Host` (all requests, including static GET) and `Host` + `Origin` + bearer token (API) against the approved origin; the proxy must preserve them and must not add a wildcard route. Static assets contain no Studio data; unauthenticated callers cannot call the API or read stored records.
+- The Node app does not itself verify the proxy/network identity. Private access depends on loopback binding plus Cloudflare Access/Tailscale; the hosted network-deny test (section 7 item 5) is mandatory and currently NOT RUN.
 - IP/account rate limits stay active (`admin/http.js`); sessions expire after 30 minutes; writes require recent auth.
 
 ## 6. Backup, restore and rollback procedures

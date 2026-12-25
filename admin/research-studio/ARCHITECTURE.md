@@ -24,7 +24,7 @@ Research Studio is a second workspace inside the existing Admin Studio. It does 
 | `admin/fixture.js` | Disposable test fixture; maps synthetic `researcher`, `researcher2`, `researcher3` to researcher, `lead`/`leadweak` to lead, `super`/`weak` to owner |
 | `admin/ops.mjs` | Backup integrity checks include the research tables |
 | `admin/web/research-copy.js` | EN/FA/PS copy, check-code messages and notification texts |
-| `admin/web/research-ui.js` | Research workspace SPA: navigation and all 10 views, editor, workbench, messages, reports, guidelines; gates controls from server-issued capabilities, never decides access |
+| `admin/web/research-ui.js` | Research workspace SPA: navigation and all 10 views, editor, workbench, messages, reports, guidelines; gates controls only from server-issued capabilities (no client fallback; missing list grants no controls) and never decides access |
 | `admin/web/research-presentation.js` | UI presentation helpers: localized copy lookup, labels, DOM helpers and alert reuse extracted from `research-ui.js` |
 | `admin/web/ui.js` | Mounts the research workspace after sign-in, adds header workspace switch for the owner, keeps admin modules unchanged for other roles, propagates HTTP status on API errors |
 | `admin/web/index.html`, `admin/web/style.css` | Workspace name/switch in the header and research CSS using the brand palette |
@@ -55,11 +55,11 @@ All tables are created in the existing Studio SQLite file by `createResearch()`:
 - `research_members`: observed research roles.
 - `research_progress`: onboarding checklist state per user.
 
-The existing `events` audit table receives every research action through `log(uid, 'research:<action>', '<resource>/<id>/<owner>')`; HTTP 401/403 denials are already logged by `http.js`.
+The central `events` audit table receives every research action through `createResearchAudit().event(...)` (`log(uid, 'research:<action>', '<resource>/<id>/<owner>')`), which also appends to `research_events`; draft transitions additionally append `research_draft_events`. Onboarding and assistant actions use the same writer. HTTP 401/403 denials are logged by `http.js`.
 
 ## API
 
-All calls are `POST /api/studio` with same-origin JSON, a verified Firebase bearer token, strict exact-key validation and no server-side URL fetching. The session response includes `research` (`owner` for `super`, `lead` for `lead`, `researcher` for `researcher`, otherwise null). Roles other than `super`, `lead` and `researcher` receive 403 for any `kind: 'research'` call. `super` and `lead` tokens must carry `firebase.sign_in_second_factor` on every request. Legacy `kind: 'scholarship'` is closed for all roles at HTTP and in `store.change()`.
+All calls are `POST /api/studio` with same-origin JSON, a verified Firebase bearer token, strict exact-key validation and no server-side URL fetching. The session response includes `research` (`owner` for `super`, `lead` for `lead`, `researcher` for `researcher`, otherwise null) and the additive `researchCapabilities` list for UI presentation only. Roles other than `super`, `lead` and `researcher` receive 403 for any `kind: 'research'` call. `super` and `lead` tokens must carry `firebase.sign_in_second_factor` on every request. Legacy `kind: 'scholarship'` is closed for all roles at HTTP and in `store.change()`.
 
 | Action | Extra keys | Who | Notes |
 | --- | --- | --- | --- |
@@ -90,7 +90,7 @@ All calls are `POST /api/studio` with same-origin JSON, a verified Firebase bear
 | `task_transition` | `id`, `version`, `transition`, `note`, `draftId` | researcher: `start`/`submit`; owner/lead: `approve`/`request_changes`/`complete` | Optimistic version check; `request_changes` note becomes correction message |
 | `onboarding` | `item`, `done` | researcher | Checklist item from allowlist |
 
-Common errors: 400 schema/validation/gate, 401 identity, 403 role/MFA/recent-auth/scope, 404 missing or not visible, 409 stale version or state conflict, 413 size, 429 throttling. All research writes require recent authentication (within 300 seconds). `super` and `lead` sessions require a second factor globally (`firebase.sign_in_second_factor`). Owner approval, publishing, archive and reverification are owner-only (`role === 'super'`). Legacy `kind: 'scholarship'` returns 403 for all roles at HTTP and in `store.change()`.
+Common errors: 400 schema/validation/gate, 401 identity, 403 role/MFA/recent-auth/scope, 404 missing or not visible, 409 stale version or state conflict, 413 size, 429 throttling. All research writes require recent authentication (within 300 seconds). `super` and `lead` sessions require a second factor globally (`firebase.sign_in_second_factor`). Owner approval, publishing, archive and reverification are enforced by `draft.approve`, `draft.publish`, `draft.archive` and `draft.reverify`; only `super` holds those capabilities. Legacy `kind: 'scholarship'` returns 403 for all roles at HTTP and in `store.change()`.
 
 ## Publication integration
 
@@ -100,7 +100,7 @@ Common errors: 400 schema/validation/gate, 401 identity, 403 role/MFA/recent-aut
 
 ## UI integration
 
-`ui.js` replaces the old inline title with a workspace label (`Admin Studio` or `Research Studio`) and a header button visible only to `super` that switches between workspaces. Researchers and leads see and use only the research navigation (`data-research` buttons) and have no Admin Studio kinds. The owner Admin Studio has 10 modules (`scholarship` removed). The Audit view renders its log inside a focusable, named region (`role="region"`, `aria-label`, `tabIndex=0`) so Tab focus stays in the page. Switching workspaces or signing out cancels an in-flight research render. Language changes re-render the current view in EN, FA or PS; `html[dir]` is `ltr` for English and `rtl` for Dari/Pashto. All content is rendered with `textContent`; links are external `https` links with `rel="noopener noreferrer"`.
+`ui.js` replaces the old inline title with a workspace label (`Admin Studio` or `Research Studio`) and a header button visible only to `super` that switches between workspaces. Researchers and leads see and use only the research navigation (`data-research` buttons) and have no Admin Studio kinds. Research controls are gated only from the server-issued session capability list (no client-side policy fallback; a missing list grants no controls). The owner Admin Studio has 10 modules (`scholarship` removed). The Audit view renders its log inside a focusable, named region (`role="region"`, `aria-label`, `tabIndex=0`) so Tab focus stays in the page. Switching workspaces or signing out cancels an in-flight research render. Language changes re-render the current view in EN, FA or PS; `html[dir]` is `ltr` for English and `rtl` for Dari/Pashto. All content is rendered with `textContent`; links are external `https` links with `rel="noopener noreferrer"`.
 
 ## AI boundary
 

@@ -1759,7 +1759,7 @@ export function createResearch({
         ctx.uid,
         body.item,
       )
-    log(ctx.uid, 'research:onboarding', ctx.uid)
+    event(ctx, 'onboarding', 'progress', ctx.uid, ctx.uid)
     const done = all('SELECT item FROM research_progress WHERE uid=?', ctx.uid).map(
       (row) => row.item,
     )
@@ -1772,7 +1772,7 @@ export function createResearch({
   function assistant(ctx, body) {
     requireExact(body, ['kind', 'action', 'task'])
     requireThat(ASSISTANT_TASKS.includes(body.task), 400)
-    log(ctx.uid, 'research:assistant', 'unavailable')
+    event(ctx, 'assistant', 'assistant', 'unavailable', ctx.uid)
     return { ...assistantStatus(), task: body.task }
   }
 

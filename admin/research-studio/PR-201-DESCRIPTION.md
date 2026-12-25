@@ -18,7 +18,7 @@ This PR delivers the trilingual Research Studio V1.0 (Mission 02) and Mission 03
 - `admin/research-access.js`: central policy with 28 capabilities, 29 allowed actions, MFA-required capabilities, recent-auth flags and task-transition capabilities. Unknown action → 400; unknown role/capability → 403; deny by default. Session returns additive `researchCapabilities` for UI presentation only.
 - `admin/research-workflow.js`: pure draft/task state-transition predicates.
 - `admin/research-audit.js` + `admin/research-schema.js`: single audit writer; research DDL moved out; append-only UPDATE/DELETE triggers on `research_events`, `research_draft_events` and Studio `events`.
-- `admin/web/research-presentation.js`: localized copy/label/DOM/alert helpers extracted from `research-ui.js`; UI derives control visibility from server-issued capabilities, never authorization.
+- `admin/web/research-presentation.js`: localized copy/label/DOM/alert helpers extracted from `research-ui.js`; UI derives control visibility only from the server-issued `researchCapabilities` list (no client-side policy fallback; a missing list grants no controls) and never authorizes requests.
 - `admin/research.js` and `admin/store.js`: use the modules; removed dead legacy-scholarship branches in `store.change()` so publication has one path through `publishScholarship` / `validate('scholarship')`.
 - Preserved: public request/response contracts, SQLite schema compatibility, existing `revisions`/`live` publication projection, exact-version approval + hash binding, EN/FA/PS behavior. No unnecessary rewrite.
 - Regression tests added before/with the refactor: `admin/research-architecture.test.js` (4 tests) and `admin/staging.test.js` (6 tests); existing `admin/research.test.js`, `studio.test.js`, rules tests still pass.
@@ -29,7 +29,7 @@ This PR delivers the trilingual Research Studio V1.0 (Mission 02) and Mission 03
 | --- | --- | --- | --- |
 | `super` | owner | 10 modules (no `scholarship`) | MFA globally; exact-version approve/publish/archive/reverify; account ops dual-control emulator-only |
 | `lead` | Verification Lead supervisor | none | MFA globally; source approve/retire, request changes, notes, tasks; **no GitHub/Firebase/Render/Vercel/Cloudflare credentials, no student data, no owner actions** |
-| `researcher` | own drafts/tasks/links/reports | none | Research actions only; staging additionally requires MFA |
+| `researcher` | own drafts/tasks/links/reports | none | Research actions only; staging additionally requires invited verified email + MFA |
 | `reviewer`/unknown | none (403) | none | Read-only reviewer role deliberately **not implemented**; default deny |
 | other inherited Admin roles | none (403 for research/scholarship) | existing PR #199 kinds | Legacy `scholarship` kind/route closed for every role |
 
@@ -79,7 +79,7 @@ Failures/skips: all 5 skips are pre-existing optional-runtime tests. The first A
 
 ## Independent audit
 
-An independent `freebuff-auditor` review was run once after the Mission 03 code and docs changes. Scores for specification compliance, architecture, correctness, security and maintainability, plus fixed gaps, are recorded in [MISSION-03.md](MISSION-03.md) (final section after audit) and the final mission report.
+One independent `freebuff-auditor` review ran after the Mission 03 code and docs changes. Scores: **specification compliance 82/100, architecture 55/100, correctness 84/100, security 84/100, maintainability 58/100** (four-dimension report: SPEC 8/10, DESIGN 5/10, CORRECTNESS 8/10, QUALITY 6/10). It found no runtime failure in the exercised local surface. Fixed after the audit: onboarding/assistant route through the single audit writer; removed the client-side capability fallback (UI uses only server-issued capabilities, fail closed); corrected staging private-access wording and added no-token/ wrong-Host GET tests; corrected stale authorization descriptions in SECURITY-REVIEW/ARCHITECTURE. Accepted follow-up (documented in LIMITATIONS-AND-COST.md): persistence/validation remain mostly in `admin/research.js` and views remain in `admin/web/research-ui.js`; repository/per-view extraction was deferred to avoid a destabilizing rewrite. Full record in [MISSION-03.md](MISSION-03.md).
 
 ## Release restrictions and GO/NO-GO
 

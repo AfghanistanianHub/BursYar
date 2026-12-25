@@ -1,6 +1,6 @@
 # Test results and evidence
 
-Date: 2026-12-25. Branch: `work/bursyar-research-studio` (draft PR #201, stacked on draft PR #199). Code state verified: commit `47f1887` (parent `a7e5836` parse5 fix, base `0bf4431`). Documentation changes after that commit are docs-only unless noted. All evidence below is local or local-emulator evidence; it is not hosted staging, live authentication or production evidence.
+Date: 2026-12-25. Branch: `work/bursyar-research-studio` (draft PR #201, stacked on draft PR #199). Primary code state tested: commit `47f1887` (parent `a7e5836` parse5 fix, base `0bf4431`), followed by the post-audit fixes (single audit writer for onboarding/assistant, no client capability fallback, staging docs/tests). The post-audit state was rechecked with focused 41/41, full `npm test` (955 tests, 950 pass, 5 pre-existing skips, 0 fail), `studio:build` exit 0 and Research browser exit 0 (61 axe runs); see the audit-fix section near the end. Docs-only commits after those code states do not change this evidence. All evidence below is local or local-emulator evidence; it is not hosted staging, live authentication or production evidence.
 
 ## Summary
 
@@ -61,6 +61,17 @@ Static rule tests are in `tests/firebase-rules.test.js` (5 tests passed in the f
 | **Hosted staging verification** | **NOT RUN** | No owner approval, no Firebase staging project, no hostname, no credentials, no budget authorization, nothing provisioned. Manifest is `approved: false`. |
 | **Live authentication verification** | **NOT RUN** | No live Firebase project. TOTP enrollment/challenge, sign-up disabled setting, live token revocation, Identity Toolkit and hosted session headers are unverified. |
 | **Production verification** | **NOT RUN / NO-GO** | No production deploy, hosting activation, DNS/Cloudflare/Render/Vercel change, production account or real collaborator account. |
+
+## Post-audit fixes (independent audit)
+
+The single independent audit scored specification compliance 82/100, architecture 55/100, correctness 84/100, security 84/100, maintainability 58/100. Named gaps fixed and rechecked:
+
+- **Audit writer:** `onboarding` and `assistant` now call `createResearchAudit().event(...)`; no direct `log()` calls remain in `admin/research.js`.
+- **UI capability fallback removed:** `admin/web/research-ui.js` uses only `session.researchCapabilities`; a missing list grants no controls.
+- **Staging test/docs:** no-token `/api/studio` now asserted 401; wrong-Host GET asserted 403 with strict CSP; `STAGING.md`/`SECURITY-REVIEW.md` clarify that `/api/studio` needs invite+MFA+role while static GET serves only the SPA shell/assets after exact Host, and that private network/proxy enforcement (Cloudflare Access/Tailscale) is an unverified provisioning prerequisite.
+- **Docs corrected:** capability policy replaces stale literal role-check wording in `SECURITY-REVIEW.md` and `ARCHITECTURE.md`.
+- **Recheck:** focused tests 41/41 pass; `npm test` exit 0 (955 tests, 950 pass, 5 pre-existing skips, 0 fail); `npm run studio:build` exit 0; `node admin/research-browser.mjs` exit 0 with 61 axe runs; `RESEARCH_BROWSER_OK`.
+- **Accepted follow-up (documented):** persistence/validation remain mostly in `admin/research.js` and all views remain in `admin/web/research-ui.js`; repository/per-view extraction deferred to avoid an unnecessary destabilizing rewrite. The auditor classified this as a non-runtime-blocker follow-up.
 
 ## Failures observed during this mission and resolution
 

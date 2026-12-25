@@ -28,10 +28,24 @@ Preserved: public request/response contracts, SQLite schema compatibility, exist
 
 ### Independent audit
 
-An independent audit is run once after the Mission 03 changes. Scores and findings are recorded below after it completes (scores: specification compliance, architecture, correctness, security, maintainability).
+One independent `freebuff-auditor` review was run after the Mission 03 changes (HEAD `6829665` at audit time; no files changed by the auditor). It exercised the focused tests, full `npm test`, Research browser, staging preflight, production audit and integration merge-trees; it found no runtime failure in the exercised local surface.
 
-- Status at time of writing: **pending** (run after docs commit `docs: record Mission 03...`).
-- Audit report/scores: _to be appended after the single `freebuff-auditor` call; named gaps fixed and rechecked._
+| Requested category | Score | Auditor's four-dimension score |
+| --- | --- | --- |
+| Specification compliance | **82 / 100** | SPEC 8/10 |
+| Architecture | **55 / 100** | DESIGN 5/10 |
+| Correctness | **84 / 100** | CORRECTNESS 8/10 |
+| Security | **84 / 100** | QUALITY 6/10 |
+| Maintainability | **58 / 100** | — |
+
+Named gaps fixed after the audit (rechecked with focused 41/41, `npm test` 955/950 pass/5 pre-existing skips, `studio:build` exit 0 and Research browser exit 0 with 61 axe runs):
+
+1. **Audit writer leak:** `onboarding` and `assistant` called `log()` directly; both now go through `createResearchAudit().event(...)`, so `research_events` + `events` are written by one writer for every research action. No direct `log()` calls remain in `admin/research.js`.
+2. **Client capability fallback:** `research-ui.js` imported `capabilitiesForSessionRole` and derived capabilities locally when the session list was absent. The fallback was removed; the UI now uses only the server-issued `researchCapabilities` list (missing list grants no controls, fail closed).
+3. **Staging private-access wording:** `STAGING.md`/`SECURITY-REVIEW.md` no longer claim every HTTP request is token-authenticated. Every `/api/studio` request requires verified invited email + MFA + research role; static GET serves only the SPA shell/assets after exact `Host` and has no Studio data. The Node app does not authenticate the private proxy; Cloudflare Access/Tailscale in front of loopback is documented as a provisioning-time prerequisite and unverified. Staging HTTP test now also asserts no-token API → 401 and wrong-Host GET → 403.
+4. **Stale authorization descriptions:** `SECURITY-REVIEW.md` and `ARCHITECTURE.md` now describe the central capability policy (including `super`-only `draft.approve/publish/archive/reverify`) and the single audit writer instead of literal role checks/direct `log()`.
+
+Accepted follow-up (not hidden): the audit rated architecture 55/100 and maintainability 58/100 because `admin/research.js` (~1,900 lines) still owns most validation/persistence/resource scoping in one closure and `admin/web/research-ui.js` (~1,700 lines) still renders all views in one SPA module. Persistence/repository extraction and per-view modules are scoped follow-up refactoring; they were not done here because the audit classified them as a non-runtime-blocker follow-up and Mission 03 says to avoid unnecessary rewrites. This limitation is recorded in LIMITATIONS-AND-COST.md. Remaining pre-staging/production requirements: hosted staging verification, live auth verification, external immutable audit export, CSP inline-style cleanup, human reviews, integration/CI closure.
 
 ## 3. Single-owner account administration — evaluated, not enabled
 

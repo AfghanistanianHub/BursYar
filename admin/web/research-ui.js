@@ -1,5 +1,4 @@
 import { createResearchPresentation } from './research-presentation.js'
-import { capabilitiesForSessionRole } from '../research-access.js'
 import {
   REQUIREMENT_FIELDS,
   ACADEMIC_LEVELS,
@@ -26,12 +25,11 @@ const VIEWS = [
 ]
 
 export function createResearch({ api, session, main, nav, language, alert, logout }) {
-  // Capability flags are derived from the server-issued capability list. They
+  // Capability flags come only from the server-issued capability list. They
   // decide which controls to render only; the server re-checks every request.
+  // If the server omits the list, no research controls are granted (fail closed).
   const granted = new Set(
-    Array.isArray(session.researchCapabilities)
-      ? session.researchCapabilities
-      : capabilitiesForSessionRole(session.research),
+    Array.isArray(session.researchCapabilities) ? session.researchCapabilities : [],
   )
   const can = (capability) => granted.has(capability)
   const isOwner = can('draft.approve')
