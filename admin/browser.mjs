@@ -41,7 +41,8 @@ try {
     const modules = await page
       .locator('nav [data-kind]')
       .evaluateAll((nodes) => nodes.map((n) => n.dataset.kind))
-    assert.equal(modules.length, 11)
+    assert.equal(modules.length, 10)
+    assert.ok(!modules.includes('scholarship'))
     for (const kind of modules) {
       await page.locator('[data-kind="' + kind + '"]').click()
       await page.locator('main[data-loaded="' + kind + '"]').waitFor()

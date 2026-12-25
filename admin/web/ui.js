@@ -1,6 +1,7 @@
 import { terms } from './terms.js'
 import { fields, languages } from '../schema.js'
 import { edition } from './edition.js'
+import { createResearch } from './research-ui.js'
 function download(data) {
   const link = el('a', '', {
     download: 'studio.json',
@@ -30,6 +31,7 @@ const copy = {
   scholarship: ['Scholarships', 'بورسیه‌ها', 'بورسونه'],
   audit: ['Activity', 'فعالیت‌ها', 'فعالیتونه'],
   account: ['Accounts', 'حساب‌ها', 'حسابونه'],
+  lead: ['Research Lead', 'سرپرست تحقیق', 'څېړنیز مشر'],
   save: ['Save draft', 'ذخیره پیش‌نویس', 'مسوده خوندي کړئ'],
   submit: ['Request review', 'درخواست بررسی', 'د بیاکتنې غوښتنه'],
   approve: ['Approve', 'تأیید', 'تایید'],
@@ -63,12 +65,26 @@ const copy = {
   en: ['English', 'انگلیسی', 'انګلیسي'],
   fa: ['Dari', 'دری', 'دري'],
   ps: ['Pashto', 'پشتو', 'پښتو'],
+  researchStudio: ['Research Studio', 'استودیوی تحقیق', 'څېړنیز سټوډیو'],
+  adminStudio: ['Admin Studio', 'استودیوی مدیریت', 'اداري سټوډیو'],
+  switchToResearch: [
+    'Open Research Studio',
+    'باز کردن استودیوی تحقیق',
+    'څېړنیز سټوډیو خلاصول',
+  ],
+  switchToStudio: [
+    'Back to Admin Studio',
+    'بازگشت به استودیوی مدیریت',
+    'اداري سټوډیو ته بېرته تګ',
+  ],
 }
 const $ = (s) => document.querySelector(s)
 const main = $('main'),
   nav = $('nav'),
   language = $('#language'),
-  alert = $('[role=alert]')
+  alert = $('[role=alert]'),
+  workspaceName = $('#workspace-name'),
+  workspaceSwitch = $('#workspace-switch')
 const t = (k) => copy[k]?.[languages.indexOf(language.value)] ?? k
 function el(tag, text = '', props = {}) {
   const node = document.createElement(tag)
@@ -96,7 +112,29 @@ export function mount(login, token, logout) {
   let expiry,
     session,
     kind,
+    research = null,
+    workspace = 'studio',
     epoch = 0
+  function applyWorkspace() {
+    if (!session) {
+      workspaceName.textContent = 'Admin Studio'
+      workspaceSwitch.hidden = true
+      document.title = 'BursYar · Admin Studio'
+      return
+    }
+    const isResearch = workspace === 'research' && !!research
+    workspaceName.textContent = t(isResearch ? 'researchStudio' : 'adminStudio')
+    document.title = 'BursYar · ' + workspaceName.textContent
+    if (session.research === 'owner' && research) {
+      workspaceSwitch.hidden = false
+      workspaceSwitch.textContent = t(
+        isResearch ? 'switchToStudio' : 'switchToResearch',
+      )
+    } else {
+      workspaceSwitch.hidden = true
+      workspaceSwitch.textContent = ''
+    }
+  }
   async function api(body) {
     const r = await fetch('/api/studio', {
       method: 'POST',
@@ -107,21 +145,33 @@ export function mount(login, token, logout) {
       body: JSON.stringify(body),
     })
     if (r.status === 401 && session) await expire()
-    if (!r.ok) throw Error()
+    if (!r.ok) {
+      const error = Error()
+      error.status = r.status
+      throw error
+    }
     return r.json()
   }
   async function expire() {
     clearTimeout(expiry)
     ++epoch
+    if (research) research.cancel()
     session = null
+    research = null
+    workspace = 'studio'
     nav.replaceChildren()
+    applyWorkspace()
     start()
     await logout()
   }
   function start() {
     document.documentElement.lang = language.value
     document.documentElement.dir = language.value === 'en' ? 'ltr' : 'rtl'
-    if (session) return show(kind)
+    applyWorkspace()
+    if (session)
+      return workspace === 'research' && research
+        ? research.show(research.current())
+        : show(kind === undefined ? session.kinds[0] : kind)
     main.replaceChildren(el('h1', t('login')))
     const email = label(
       main,
@@ -144,15 +194,44 @@ export function mount(login, token, logout) {
           run(expire),
           Math.max(0, session.expires - Date.now()),
         )
+        research = session.research
+          ? createResearch({ api, session, main, nav, language, alert, logout: expire })
+          : null
+        workspace =
+          session.research && session.research !== 'owner'
+            ? 'research'
+            : 'studio'
+        applyWorkspace()
         await show(
-          session.kinds.includes('report') ? 'report' : session.kinds[0],
+          workspace === 'research'
+            ? 'dashboard'
+            : session.kinds.includes('report')
+              ? 'report'
+              : session.kinds[0],
         )
       }),
     )
   }
+  async function switchWorkspace() {
+    if (!research || session.research !== 'owner') return
+    workspace = workspace === 'research' ? 'studio' : 'research'
+    ++epoch
+    if (workspace === 'studio' && research) research.cancel()
+    applyWorkspace()
+    if (workspace === 'research') await research.show(research.current())
+    else
+      await show(
+        session.kinds.includes('report') ? 'report' : session.kinds[0],
+      )
+  }
+  workspaceSwitch.onclick = run(switchWorkspace)
   language.onchange = run(start)
   start()
   async function show(next) {
+    if (workspace === 'research' && research) {
+      ++epoch
+      return research.show(next)
+    }
     const generation = ++epoch
     delete main.dataset.loaded
     kind = next
@@ -213,6 +292,7 @@ export function mount(login, token, logout) {
                 'student',
                 'translator',
                 'researcher',
+                'lead',
                 'support',
                 'analyst',
                 'content',
@@ -297,10 +377,16 @@ export function mount(login, token, logout) {
       return
     }
     if (kind === 'audit') {
+      // The activity log has no other controls. A named focusable region keeps
+      // Tab navigation inside main and lets keyboard users scroll long logs.
+      const log = el('section', '', { tabIndex: 0, className: 'audit-log' })
+      log.setAttribute('role', 'region')
+      log.setAttribute('aria-label', t('audit'))
       for (const e of result)
-        main.append(
+        log.append(
           el('article', [e.time, e.actor, e.action, e.resource].join(' · ')),
         )
+      main.append(log)
       return
     }
     if (kind === 'report') {

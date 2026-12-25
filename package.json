@@ -84,7 +84,12 @@
     "studio:start": "node admin/server.js",
     "studio:edition": "node admin/public-server.mjs",
     "studio:browser": "node admin/browser.mjs",
-    "studio:auth": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node admin/emulator.mjs\""
+    "studio:auth": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node admin/emulator.mjs\"",
+    "studio:research-browser": "node admin/research-browser.mjs",
+    "studio:firestore": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only firestore \"node admin/firestore-emulator.mjs\"",
+    "studio:storage": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth,storage \"node admin/storage-emulator.mjs\"",
+    "studio:staging:check": "node admin/staging-check.mjs",
+    "studio:staging:seed": "node admin/staging-seed.mjs"
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "^5.3.0",

@@ -2,8 +2,16 @@ import { identityMetrics } from './accounts.js'
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { identify } from '../engine/auth.js'
-import { groups } from './schema.js'
+import { groups, kindsForRole } from './schema.js'
 import { requireThat } from './store.js'
+import {
+  researchRoleForTokenRole,
+  capabilitiesForRole,
+} from './research-access.js'
+import {
+  checkStagingToken,
+  contentSecurityPolicy,
+} from './staging.js'
 
 const types = {
   html: 'text/html',
@@ -19,6 +27,8 @@ export function studioServer({
   verify,
   lookup,
   directory,
+  staging = false,
+  allowedEmails = [],
 }) {
   const limits = new Map()
   function limit(key, max) {
@@ -38,12 +48,21 @@ export function studioServer({
     res.setHeader('Referrer-Policy', 'no-referrer')
     res.setHeader(
       'Content-Security-Policy',
-      "default-src 'self'; frame-ancestors 'none'; frame-src http://127.0.0.1:4191; base-uri 'none'; object-src 'none'; img-src 'self' data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com" +
-        (directory && projectId === 'demo-bursyar'
-          ? ' http://127.0.0.1:9099'
-          : '') +
-        "; style-src 'self' 'unsafe-inline'; form-action 'none'",
+      contentSecurityPolicy({ demo: !staging, origin, projectId, directory }),
     )
+    if (staging) {
+      res.setHeader(
+        'Strict-Transport-Security',
+        'max-age=31536000; includeSubDomains',
+      )
+      res.setHeader('X-Frame-Options', 'DENY')
+      res.setHeader('Cross-Origin-Opener-Policy', 'same-origin')
+      res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
+      res.setHeader(
+        'Permissions-Policy',
+        'camera=(), microphone=(), geolocation=(), payment=()',
+      )
+    }
     res.setHeader('Content-Type', 'application/json')
     let actor = 'anonymous'
     try {
@@ -85,16 +104,21 @@ export function studioServer({
         401,
       )
       const role = token.studioRole
+      const secondFactor = !!token.firebase?.sign_in_second_factor
+      const researchRole = researchRoleForTokenRole(role)
+      // Privileged roles (owner and verification lead) must sign in with a
+      // second factor. Staging is stricter: every staging session must be an
+      // invited, verified email with a second factor and a research role.
       requireThat(
         token.email_verified === true &&
           typeof role === 'string' &&
-          (role === 'super' || Object.hasOwn(groups, role)),
+          (role === 'super' || Object.hasOwn(groups, role)) &&
+          ((role !== 'super' && role !== 'lead') || secondFactor) &&
+          (!staging ||
+            (!!researchRole && checkStagingToken(token, allowedEmails))),
         403,
       )
-      const kinds =
-        role === 'super'
-          ? ['edition', 'services', ...Object.values(groups).flat()]
-          : groups[role]
+      const kinds = kindsForRole(role)
       let size = 0
       const chunks = []
       for await (const chunk of req) {
@@ -124,52 +148,74 @@ export function studioServer({
           kinds,
           expires: (token.auth_time + 1800) * 1000,
           directory: !!directory,
+          research: researchRole,
+          // Presentation hints only. The server re-checks every capability on
+          // every request.
+          researchCapabilities: researchRole ? capabilitiesForRole(role) : [],
         }
       else {
-        requireThat(kinds.includes(kind), 403)
         const recent =
           Number.isInteger(token.auth_time) &&
           Math.abs(Date.now() / 1000 - token.auth_time) <= 300
-        if (kind === 'scholarship' && action === 'search' && count === 6) {
-          store.log(uid, 'search', 'scholarship')
-          result = store.search(body)
-        } else if (kind === 'account' && action !== 'lookup') {
-          requireThat(recent && token.firebase?.sign_in_second_factor, 403)
-          result = await store.operate({ uid, role }, body, directory)
-        } else if (kind === 'account') {
-          requireThat(
-            action === 'lookup' &&
-              count === 3 &&
-              typeof id === 'string' &&
-              /^[\w-]{1,128}$/.test(id),
+        if (kind === 'research') {
+          // Research Studio is a separate least-privilege workspace on the same
+          // session, store, audit and publication pipeline. Owner, verification
+          // lead and researcher use only the structured research API. Admin
+          // Studio capabilities are denied for those roles by the role table.
+          requireThat(researchRole, 403)
+          result = await store.research(
+            {
+              uid,
+              role,
+              recent,
+              mfa: secondFactor,
+            },
+            body,
           )
-          requireThat(recent && token.firebase?.sign_in_second_factor, 403)
-          store.log(uid, 'lookup', id)
-          requireThat(lookup, 503)
-          const u = await lookup(id).catch(() => null)
-          requireThat(u, 404)
-          result = {
-            verified: u.emailVerified,
-            disabled: u.disabled,
-            created: u.metadata.creationTime,
-          }
-        } else if (action === 'read' && count === 2) {
-          result = store.read({ uid }, kind)
-          if (kind === 'report')
-            result.identities = await identityMetrics(directory)
-        } else if (
-          action === 'history' &&
-          count === 3 &&
-          typeof id === 'string' &&
-          /^[\w.-]{1,80}$/.test(id)
-        ) {
-          store.log(uid, 'history', kind + '/' + id)
-          result = store.history(kind, id)
         } else {
-          requireThat(recent, 403)
-          if (['publish', 'approve', 'archive'].includes(action))
-            requireThat(token.firebase?.sign_in_second_factor, 403)
-          result = await store.change({ uid, role }, body)
+          // The legacy unstructured scholarship kind is closed for every role.
+          // Scholarship publication is possible only through the research
+          // approval and publication workflow.
+          requireThat(kind !== 'scholarship', 403)
+          requireThat(kinds.includes(kind), 403)
+          if (kind === 'account' && action !== 'lookup') {
+            requireThat(recent && secondFactor, 403)
+            result = await store.operate({ uid, role }, body, directory)
+          } else if (kind === 'account') {
+            requireThat(
+              action === 'lookup' &&
+                count === 3 &&
+                typeof id === 'string' &&
+                /^[\w-]{1,128}$/.test(id),
+            )
+            requireThat(recent && secondFactor, 403)
+            store.log(uid, 'lookup', id)
+            requireThat(lookup, 503)
+            const u = await lookup(id).catch(() => null)
+            requireThat(u, 404)
+            result = {
+              verified: u.emailVerified,
+              disabled: u.disabled,
+              created: u.metadata.creationTime,
+            }
+          } else if (action === 'read' && count === 2) {
+            result = store.read({ uid }, kind)
+            if (kind === 'report')
+              result.identities = await identityMetrics(directory)
+          } else if (
+            action === 'history' &&
+            count === 3 &&
+            typeof id === 'string' &&
+            /^[\w.-]{1,80}$/.test(id)
+          ) {
+            store.log(uid, 'history', kind + '/' + id)
+            result = store.history(kind, id)
+          } else {
+            requireThat(recent, 403)
+            if (['publish', 'approve', 'archive'].includes(action))
+              requireThat(secondFactor, 403)
+            result = await store.change({ uid, role }, body)
+          }
         }
       }
       res.end(JSON.stringify(result))
