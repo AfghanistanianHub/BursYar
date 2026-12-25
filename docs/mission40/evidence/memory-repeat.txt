@@ -1,0 +1,12 @@
+da1ad32 standard pages=19 cpu=0% mem=500MB: 12.9s; pages in text 19; status ""; start RSS 138, peak 489, 3s after 263 MB
+da1ad32 high pages=19 cpu=0% mem=500MB: 28.3s; pages in text 19; status ""; start RSS 138, peak 540, 3s after 249 MB
+da1ad32 standard pages=50 cpu=0% mem=500MB: 31.7s; pages in text 50; status ""; start RSS 138, peak 527, 3s after 265 MB
+da1ad32 low pages=19 cpu=0% mem=500MB: 10.3s; pages in text 19; status ""; start RSS 137, peak 454, 3s after 265 MB
+da1ad32 standard pages=19 cpu=0% mem=500MB: 12.4s; pages in text 19; status ""; start RSS 138, peak 482, 3s after 235 MB
+da1ad32 high pages=19 cpu=0% mem=500MB: 29.8s; pages in text 19; status ""; start RSS 139, peak 542, 3s after 266 MB
+da1ad32 standard pages=50 cpu=0% mem=500MB: 32.0s; pages in text 50; status ""; start RSS 137, peak 502, 3s after 303 MB
+da1ad32 low pages=19 cpu=0% mem=500MB: 10.9s; pages in text 19; status ""; start RSS 138, peak 443, 3s after 271 MB
+da1ad32 standard pages=19 cpu=0% mem=500MB: 12.8s; pages in text 19; status ""; start RSS 137, peak 483, 3s after 240 MB
+da1ad32 high pages=19 cpu=0% mem=500MB: 29.2s; pages in text 19; status ""; start RSS 133, peak 524, 3s after 305 MB
+da1ad32 standard pages=50 cpu=0% mem=500MB: 31.8s; pages in text 50; status ""; start RSS 136, peak 492, 3s after 303 MB
+da1ad32 low pages=19 cpu=0% mem=500MB: 11.2s; pages in text 19; status ""; start RSS 137, peak 458, 3s after 253 MB

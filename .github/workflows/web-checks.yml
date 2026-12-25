@@ -195,6 +195,13 @@ jobs:
       # Mission 25: real PDF.js + Tesseract mixed/encrypted/low-quality scans
       # and a full 50-page save, retrieval and reopen.
       - run: npm run test:mission25-pdf
+      # Mission 38 review screen, and the Mission 39 scan fixes with real OCR:
+      # photo reprocessing, unreadable scans and interrupted long scans.
+      - run: npm run test:mission38-browser
+      - run: npm run test:mission39-browser
+      # Mission 40: low memory, partial results, recovery and the review pane in
+      # EN/FA/PS with real OCR.
+      - run: npm run test:mission40-browser
       # Mission 27 hosted functional regressions: Saved sync before any other
       # dashboard route, post-erasure reconciliation, cooldown copy, OCR
       # progress/cancel, password PDF copy, unenrolled gating, RTL spacing,
@@ -226,6 +233,25 @@ jobs:
           name: browser-evidence
           path: verification/artifacts/
           retention-days: 7
+  # Scan reading in the Safari engine. This is desktop WebKit on Linux, not an
+  # iPhone: it checks behaviour, never memory limits or speed on a phone.
+  scan-webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --global npm@11.9.0 --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+      - run: npm run prepare:ocr
+      - run: npx playwright install --with-deps webkit
+      - run: npm run test:mission40-browser
+        env:
+          BROWSER: webkit
   macos-helper:
     runs-on: macos-15
     timeout-minutes: 10

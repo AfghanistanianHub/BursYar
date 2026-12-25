@@ -3,6 +3,7 @@ import {documentRequest,FIRST_REQUEST_TIMEOUT_MS} from './document-request.js';
 import {mountSignInAction,signInActionCopy} from './sign-in-action.js';
 import {betaText} from './public-beta-copy.js';
 import {rateLimitText} from './rate-limit-copy.js';
+import {scanRecoveryCopy} from './scan-recovery-copy.js';
 // Cold-start and access copy (BY-05, BY-02). fa/ps strings are UNREVIEWED
 // pending fluent human review (see docs/TRANSLATION-REVIEW.json).
 export const profileStatusCopy={
@@ -43,7 +44,7 @@ export function mountProfile(root,language='en'){
   }else if(['courseStart','testExpiry'].includes(key)){control=document.createElement('input');control.type='date';control.dir='ltr';}
   else{control=document.createElement('textarea');control.rows=2;control.maxLength=key==='languages'?300:1000;control.dir='auto';}
   control.id=`profile-${key}`;control.name=key;group.append(control);controls[key]=control;control.value=Object.prototype.hasOwnProperty.call(draft,key)?draft[key]:cached[key]?.value===undefined?'':String(cached[key].value);
-  const origin=cached[key]?.origin;if(origin){const hint=document.createElement('small');hint.id=`profile-${key}-origin`;hint.textContent=origin==='issuer_verified'?t.verified:origin==='document_extracted'?t.document:t.declared;group.append(hint);control.setAttribute('aria-describedby',hint.id);if(origin==='issuer_verified')control.disabled=true;}
+  const origin=cached[key]?.origin;if(origin){const hint=document.createElement('small');hint.id=`profile-${key}-origin`;hint.textContent=origin==='issuer_verified'?t.verified:origin==='document_extracted'?t.document:t.declared;if(cached[key].uncertain===true)hint.textContent+=' '+(scanRecoveryCopy[language]??scanRecoveryCopy.en).factUncertain;group.append(hint);control.setAttribute('aria-describedby',hint.id);if(origin==='issuer_verified')control.disabled=true;}
  };
  for(const key of coreFields)makeField(key,form);
  const hasSaved=(keys)=>keys.some(k=>cached[k]?.value!==undefined&&cached[k]?.value!==null);
