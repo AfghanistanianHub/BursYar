@@ -2,16 +2,13 @@ import { identityMetrics } from './accounts.js'
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { identify } from '../engine/auth.js'
-import { groups, kindsForRole } from './schema.js'
 import { requireThat } from './store.js'
+import { capabilitiesForRole } from './research-access.js'
 import {
-  researchRoleForTokenRole,
-  capabilitiesForRole,
-} from './research-access.js'
-import {
-  checkStagingToken,
-  contentSecurityPolicy,
-} from './staging.js'
+  evaluateStudioSession,
+  isStudioSessionCurrent,
+} from './session-policy.js'
+import { contentSecurityPolicy } from './staging.js'
 
 const types = {
   html: 'text/html',
@@ -95,30 +92,17 @@ export function studioServer({
       )
       actor = uid
       limit('uid:' + uid, 90)
-      const age = Date.now() / 1000 - token.auth_time
-      requireThat(
-        Number.isInteger(token.auth_time) &&
-          age >= -30 &&
-          age < 1800 &&
-          !store.blocked(uid),
-        401,
-      )
-      const role = token.studioRole
-      const secondFactor = !!token.firebase?.sign_in_second_factor
-      const researchRole = researchRoleForTokenRole(role)
-      // Privileged roles (owner and verification lead) must sign in with a
-      // second factor. Staging is stricter: every staging session must be an
-      // invited, verified email with a second factor and a research role.
-      requireThat(
-        token.email_verified === true &&
-          typeof role === 'string' &&
-          (role === 'super' || Object.hasOwn(groups, role)) &&
-          ((role !== 'super' && role !== 'lead') || secondFactor) &&
-          (!staging ||
-            (!!researchRole && checkStagingToken(token, allowedEmails))),
-        403,
-      )
-      const kinds = kindsForRole(role)
+      // Session lifetime, recent-auth, role/MFA and staging invitation rules
+      // are centralized in session-policy.js.
+      const session = evaluateStudioSession({
+        uid,
+        token,
+        staging,
+        allowedEmails,
+        blocked: store.blocked(uid),
+      })
+      requireThat(session.ok, session.status)
+      const { role, kinds, secondFactor, researchRole, recent } = session
       let size = 0
       const chunks = []
       for await (const chunk of req) {
@@ -138,7 +122,10 @@ export function studioServer({
       const count = Object.keys(body).length
       let result
       requireThat(
-        !store.blocked(uid) && Date.now() / 1000 - token.auth_time < 1800,
+        isStudioSessionCurrent(session, {
+          now: Date.now(),
+          blocked: store.blocked(uid),
+        }),
         401,
       )
       if (action === 'session' && count === 1)
@@ -146,7 +133,7 @@ export function studioServer({
           uid,
           role,
           kinds,
-          expires: (token.auth_time + 1800) * 1000,
+          expires: session.expires,
           directory: !!directory,
           research: researchRole,
           // Presentation hints only. The server re-checks every capability on
@@ -154,9 +141,6 @@ export function studioServer({
           researchCapabilities: researchRole ? capabilitiesForRole(role) : [],
         }
       else {
-        const recent =
-          Number.isInteger(token.auth_time) &&
-          Math.abs(Date.now() / 1000 - token.auth_time) <= 300
         if (kind === 'research') {
           // Research Studio is a separate least-privilege workspace on the same
           // session, store, audit and publication pipeline. Owner, verification

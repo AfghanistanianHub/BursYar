@@ -8,11 +8,11 @@ Mission 03 replaces the plan-only gate from Mission 02 with an executable, fail-
 
 | Item | Proposed value | Notes |
 | --- | --- | --- |
-| Firebase project ID | `bursyar-studio-staging-m03` | Dedicated non-production project. Must be globally unique; owner confirms availability. The validator rejects `demo-bursyar`, names containing `prod`, and any ID outside `bursyar-studio-staging-<id>`. |
-| Exact HTTPS origin | `https://studio-staging.bursyar.app` | Exact match only: no wildcard, trailing slash, path, query, fragment or custom port. Requires owner control of `bursyar.app` DNS in Cloudflare (or the owner supplies another exact HTTPS hostname before approval). |
-| Hostname | `studio-staging.bursyar.app` | Public DNS name in front of the private staging server through Cloudflare Tunnel + Cloudflare Access (or Tailscale HTTPS; see options). No public unauthenticated route. |
+| Firebase project ID | `bursyar-studio-staging-m04` | Dedicated non-production project. Must be globally unique; owner confirms availability. The validator rejects `demo-bursyar`, names containing `prod`, and any ID outside `bursyar-studio-staging-<id>`. |
+| Exact HTTPS origin | `https://studio-staging.borsiyeh.com` | Exact match only: no wildcard, trailing slash, path, query, fragment or custom port. Requires owner control of `bursyar.app` DNS in Cloudflare (or the owner supplies another exact HTTPS hostname before approval). |
+| Hostname | `studio-staging.borsiyeh.com` | Public DNS name in front of the private staging server through Cloudflare Tunnel + Cloudflare Access (or Tailscale HTTPS; see options). No public unauthenticated route. |
 | Server bind | `127.0.0.1:4190` | Loopback only. The access proxy terminates TLS and forwards the original Host/Origin. |
-| Staging storage | `/var/lib/bursyar-studio-staging` | Absolute path outside the repository; SQLite at `.bursyar-studio/bursyar-studio-staging-m03/editorial.sqlite`; directory mode `0700`. |
+| Staging storage | `/var/lib/bursyar-studio-staging` | Absolute path outside the repository; SQLite at `.bursyar-studio/bursyar-studio-staging-m04/editorial.sqlite`; directory mode `0700`. |
 | Service credentials | `/run/secrets/bursyar-studio-staging.json` | Separate staging service account key or managed ADC outside the repository, mode `0600`. Never commit. |
 | Proposed test identities | `test-owner@example.invalid`, `test-lead@example.invalid`, `test-researcher@example.invalid` | Validator accepts only unique `test-*@*.invalid` or `test-*@*.test` addresses (manual owner fill in the approval manifest). |
 | Backup directory | `/var/backups/bursyar-studio-staging/` | Owner-encrypted private storage outside the repository; mode `0700`. |
@@ -95,7 +95,7 @@ These are estimates, not quotes or purchases.
 
 | Option | Setup | Estimated monthly cost | Assessment |
 | --- | --- | --- | --- |
-| **A. Private host/VPS + Cloudflare Tunnel + Cloudflare Access (recommended)** | Loopback Node server on an owner-controlled machine or smallest VPS; Cloudflare Tunnel publishes only `studio-staging.bursyar.app`; Cloudflare Access (Zero Trust free tier, up to 50 users) allows only named emails; TLS at Cloudflare. | VPS $0–$6 (or $0 on an existing machine) + Cloudflare $0 + Firebase $0–$4 + backup $0 = **$0–$10** | Fits the ceiling and gives exact origin, private access, HSTS/TLS and no inbound ports. Keep the SQLite volume on local encrypted disk. |
+| **A. Private host/VPS + Cloudflare Tunnel + Cloudflare Access (recommended)** | Loopback Node server on an owner-controlled machine or smallest VPS; Cloudflare Tunnel publishes only `studio-staging.borsiyeh.com`; Cloudflare Access (Zero Trust free tier, up to 50 users) allows only named emails; TLS at Cloudflare. | VPS $0–$6 (or $0 on an existing machine) + Cloudflare $0 + Firebase $0–$4 + backup $0 = **$0–$10** | Fits the ceiling and gives exact origin, private access, HSTS/TLS and no inbound ports. Keep the SQLite volume on local encrypted disk. |
 | **B. Existing private machine + Tailscale** | Server on loopback; Tailscale HTTPS hostname such as `https://<device>.<tailnet>.ts.net`; Tailscale ACL restricts the small team. Owner sets that exact hostname in the manifest before approval (not the proposed hostname above). | $0 (Tailscale free tier) + Firebase $0–$4 = **$0–$4** | Free and private, but availability depends on the owner's machine and the exact hostname differs from the primary proposal. |
 | **C. Managed container (Cloud Run/Fly/Render) + IAP/proxy** | Needs persistent disk for SQLite, always-on behavior and identity-aware proxy; some free tiers lack persistent disk or private access. | **$5–$15+** | Likely exceeds the ceiling or needs extra services; not recommended. Do not modify production Render/Vercel settings. |
 
@@ -122,14 +122,14 @@ Run on the staging host with the approved manifest and non-secret runtime variab
 
 1. **Backup (stop the server first or accept a consistent snapshot):**
    ```sh
-   STUDIO_MODE=staging FIREBASE_PROJECT_ID=bursyar-studio-staging-m03 \
+   STUDIO_MODE=staging FIREBASE_PROJECT_ID=bursyar-studio-staging-m04 \
    STUDIO_HOME=/var/lib/bursyar-studio-staging \
    node admin/ops.mjs backup /var/backups/bursyar-studio-staging/staging-<date>.sqlite
    ```
    The destination is created exclusively with mode `0600`; the tool checks SQLite integrity and required tables.
 2. **Restore drill (never overwrite the active database):**
    ```sh
-   STUDIO_MODE=staging FIREBASE_PROJECT_ID=bursyar-studio-staging-m03 \
+   STUDIO_MODE=staging FIREBASE_PROJECT_ID=bursyar-studio-staging-m04 \
    STUDIO_HOME=/var/lib/bursyar-studio-staging \
    node admin/ops.mjs restore /var/backups/bursyar-studio-staging/staging-<date>.sqlite
    ```
@@ -162,8 +162,8 @@ Until these checks pass on a hosted deployment, the status is **hosted staging v
 
 Staging stays **NO-GO** until the owner provides written approval for:
 
-1. the exact staging Firebase project ID (`bursyar-studio-staging-m03` or an owner-selected variant) and confirmation it is separate from production;
-2. the exact HTTPS origin (`https://studio-staging.bursyar.app` or an owner-selected exact hostname) and who controls DNS/Cloudflare Access;
+1. the exact staging Firebase project ID (`bursyar-studio-staging-m04` or an owner-selected variant) and confirmation it is separate from production;
+2. the exact HTTPS origin (`https://studio-staging.borsiyeh.com` or an owner-selected exact hostname) and who controls DNS/Cloudflare Access;
 3. the hosting option (A, B or C) and cost owner, within the USD 10/month planning ceiling;
 4. the named invited test identities (`allowedEmails`) and `ownerApprovalRef`;
 5. the reviewed manifest commit (`approved: true`) and build credentials for the staging project;

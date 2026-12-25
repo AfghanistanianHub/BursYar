@@ -33,7 +33,7 @@
 
 ## Remaining blockers
 
-1. **Owner authorization for staging:** exact dedicated non-production Firebase project ID (`bursyar-studio-staging-m03` proposed), exact HTTPS origin (`https://studio-staging.bursyar.app` proposed), hosting option/access-control owner, service credentials outside the repo, named invited test identities (`allowedEmails`), budget within USD 10/month and a reviewed commit setting `approved: true` with `ownerApprovalRef`. Staging stops at this boundary.
+1. **Owner authorization for staging:** exact dedicated non-production Firebase project ID (`bursyar-studio-staging-m04` proposed), exact HTTPS origin (`https://studio-staging.borsiyeh.com` proposed), hosting option/access-control owner, service credentials outside the repo, named invited test identities (`allowedEmails`), budget within USD 10/month and a reviewed commit setting `approved: true` with `ownerApprovalRef`. Staging stops at this boundary.
 2. **Hosted staging verification:** all checks in STAGING.md section 7 are NOT RUN until staging is provisioned.
 3. **Live Firebase verification:** live TOTP enrollment/challenge, public sign-up disabled setting, live token revocation, Identity Toolkit and hosted session/header behavior are unverified.
 4. **Real account lifecycle / single-owner administration:** dual-control code remains emulator-only; the single-owner alternative needs independent security review, an external immutable audit sink, a rehearsed recovery/break-glass runbook and explicit owner approval before any separate code change.

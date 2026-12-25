@@ -17,15 +17,15 @@ import { studioServer } from './http.js'
 
 const APPROVED = {
   approved: true,
-  projectId: 'bursyar-studio-staging-m03',
-  origin: 'https://studio-staging.bursyar.app',
+  projectId: 'bursyar-studio-staging-m04',
+  origin: 'https://studio-staging.borsiyeh.com',
   allowedEmails: [
     'test-owner@example.invalid',
     'test-lead@example.invalid',
     'test-researcher@example.invalid',
   ],
   studioHome: '/var/lib/bursyar-studio-staging',
-  ownerApprovalRef: 'owner-approval-m03',
+  ownerApprovalRef: 'owner-approval-m04',
 }
 
 function stagingEnv(overrides = {}) {
@@ -47,6 +47,9 @@ test('staging is fail-closed until the owner approves the manifest', () => {
   assert.equal(stagingApproval.approved, false)
   assert.equal(stagingProject, null)
   assert.equal(stagingApproval.allowedEmails.length, 0)
+  assert.equal(stagingApproval.projectId, 'bursyar-studio-staging-m04')
+  assert.equal(stagingApproval.origin, 'https://studio-staging.borsiyeh.com')
+  assert.equal(stagingApproval.ownerApprovalRef, '')
   assert.match(stagingApproval.projectId, APPROVED_STAGING_PROJECT_PATTERN)
   rejects(stagingApproval, stagingEnv(), /Staging not approved/)
   assert.throws(
@@ -134,7 +137,7 @@ test('approved staging configuration validates exact values', () => {
   assert.equal(config.origin, APPROVED.origin)
   assert.deepEqual(config.allowedEmails, APPROVED.allowedEmails)
   assert.equal(config.studioHome, APPROVED.studioHome)
-  assert.equal(config.ownerApprovalRef, 'owner-approval-m03')
+  assert.equal(config.ownerApprovalRef, 'owner-approval-m04')
   assert.equal(
     config.credentialsFile,
     '/run/secrets/bursyar-studio-staging.json',
@@ -146,6 +149,12 @@ test('approved staging configuration validates exact values', () => {
     { requireCredentials: false },
   )
   assert.equal(configWithoutCredentials.credentialsFile, null)
+  // Both owner domains are accepted when the manifest names them exactly.
+  const orgOrigin = validateStagingConfig(
+    { ...APPROVED, origin: 'https://studio-staging.borsiyeh.org' },
+    stagingEnv(),
+  )
+  assert.equal(orgOrigin.origin, 'https://studio-staging.borsiyeh.org')
 
   const testEmails = validateStagingEmails(['test-a@example.test', 'test-b@example.invalid'])
   assert.deepEqual(testEmails, ['test-a@example.test', 'test-b@example.invalid'])
@@ -175,17 +184,28 @@ test('staging configuration rejects unsafe or mismatched values', () => {
     /project ID mismatch/,
   )
   for (const origin of [
-    'http://studio-staging.bursyar.app',
-    'https://studio-staging.bursyar.app/',
-    'https://studio-staging.bursyar.app/path',
-    'https://studio-staging.bursyar.app?x=1',
-    'https://studio-staging.bursyar.app#x',
-    'https://studio-staging.bursyar.app:8443',
+    'http://studio-staging.borsiyeh.com',
+    'https://studio-staging.borsiyeh.com/',
+    'https://studio-staging.borsiyeh.com/path',
+    'https://studio-staging.borsiyeh.com?x=1',
+    'https://studio-staging.borsiyeh.com#x',
+    'https://studio-staging.borsiyeh.com:8443',
     'https://127.0.0.1',
     'https://localhost',
     'https://studio-staging.local',
   ])
     rejects({ ...APPROVED, origin }, stagingEnv(), /origin/)
+  // Only the owner's purchased domains are allowed for staging origins.
+  rejects(
+    { ...APPROVED, origin: 'https://studio-staging.bursyar.app' },
+    stagingEnv(),
+    /owner domain/,
+  )
+  rejects(
+    { ...APPROVED, origin: 'https://borsiyeh.com.evil.org' },
+    stagingEnv(),
+    /owner domain/,
+  )
   rejects({ ...APPROVED, allowedEmails: [] }, stagingEnv(), /identities/)
   rejects(
     { ...APPROVED, allowedEmails: ['real.person@example.com'] },
@@ -280,7 +300,7 @@ test('staging CSP is strict and demo CSP stays loopback-only', () => {
     () =>
       contentSecurityPolicy({
         demo: false,
-        origin: 'http://studio-staging.bursyar.app',
+        origin: 'http://studio-staging.borsiyeh.com',
       }),
     /https origin/,
   )
@@ -458,7 +478,7 @@ test('staging HTTP gate enforces invitation, MFA, role and strict headers', asyn
     // Wrong host or wrong origin: denied.
     assert.equal((await call('owner', { host: 'evil.example' })).status, 403)
     assert.equal(
-      (await call('owner', { originHeader: 'http://studio-staging.bursyar.app' })).status,
+      (await call('owner', { originHeader: 'http://studio-staging.borsiyeh.com' })).status,
       403,
     )
     // Static GET is also behind the exact-Host and security-header gate. Real

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
@@ -390,4 +390,60 @@ test('audit tables reject update and delete', () => {
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
+})
+
+test('research modules keep persistence, validation, workflow and views separated', () => {
+  const read = (file) => readFileSync(new URL(file, import.meta.url), 'utf8')
+  const sqlPattern =
+    /SELECT \* FROM|SELECT DISTINCT|INSERT INTO research_|UPDATE research_|DELETE FROM research_|BEGIN IMMEDIATE/
+  const controller = read('./research.js')
+  const drafts = read('./research-drafts.js')
+  const repository = read('./research-repository.js')
+  const validation = read('./research-validation.js')
+  const readModels = read('./research-read.js')
+  const sessionPolicy = read('./session-policy.js')
+
+  // The handler/composition root no longer contains SQL or schema setup.
+  assert.match(repository, sqlPattern, 'repository owns SQL')
+  assert.match(repository, /RESEARCH_SCHEMA_SQL/, 'repository owns schema init')
+  assert.doesNotMatch(controller, sqlPattern, 'controller must not contain SQL')
+  assert.doesNotMatch(controller, /db\.(exec|prepare)/, 'controller must not touch SQLite')
+  assert.doesNotMatch(drafts, sqlPattern, 'draft workflow must not contain SQL')
+  assert.doesNotMatch(validation, sqlPattern, 'validation must not contain SQL')
+  assert.doesNotMatch(readModels, sqlPattern, 'read models must not contain SQL')
+
+  // Workflow predicates and validation gates stay in their own modules.
+  assert.match(drafts, /from '\.\/research-workflow\.js'/, 'drafts use workflow predicates')
+  assert.match(drafts, /validation\.gate\(/, 'drafts use the validation gate')
+  assert.match(validation, /evaluateDraft\(/, 'validation owns the publication gate')
+  assert.match(readModels, /createResearchReadModels/, 'read models are a separate unit')
+  assert.ok(
+    controller.split('\n').length < 1000,
+    'composition root stays below 1000 lines',
+  )
+  assert.ok(repository.split('\n').length < 700, 'repository stays bounded')
+
+  // One session policy decides lifetime, recent auth, role/MFA and staging
+  // invitation checks instead of duplicating them in the HTTP handler.
+  assert.match(sessionPolicy, /evaluateStudioSession/)
+  assert.match(sessionPolicy, /isStudioSessionCurrent/)
+  const http = read('./http.js')
+  assert.match(http, /evaluateStudioSession\(/, 'HTTP uses the central session policy')
+  assert.doesNotMatch(http, /auth_time/, 'HTTP does not re-derive auth_time rules')
+  assert.doesNotMatch(http, /sign_in_second_factor/, 'HTTP does not re-derive MFA rules')
+
+  // The Research UI is split into view modules; capability checks come only
+  // from the server-issued list, never a local role-to-capability fallback.
+  const ui = read('./web/research-ui.js')
+  const views = [
+    './web/research-views-main.js',
+    './web/research-views-drafts.js',
+    './web/research-views-queue.js',
+    './web/research-views-more.js',
+  ].map(read)
+  assert.ok(ui.split('\n').length < 300, 'UI shell stays small')
+  for (const view of views)
+    assert.ok(view.split('\n').length < 600, 'each view module stays bounded')
+  assert.doesNotMatch(ui, /capabilitiesForSessionRole/, 'no client capability fallback')
+  assert.match(ui, /session\.researchCapabilities/, 'UI uses server-issued capabilities')
 })

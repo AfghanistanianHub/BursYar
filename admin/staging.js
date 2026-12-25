@@ -11,6 +11,10 @@ export const STAGING_TEST_EMAIL_PATTERN =
   /^test-[a-z0-9][a-z0-9._+-]{0,62}@[a-z0-9][a-z0-9.-]*\.(?:invalid|test)$/i
 
 const LOCAL_HOST_SUFFIXES = ['.localhost', '.local', '.internal', '.invalid', '.test', '.example', '.home.arpa', '.lan']
+// Mission 04: staging uses only the Project Owner's purchased domains
+// (borsiyeh.com and borsiyeh.org). A different domain needs a reviewed code
+// change, not just a manifest edit.
+export const OWNER_DOMAINS = Object.freeze(['borsiyeh.com', 'borsiyeh.org'])
 
 function isAbsolutePath(value) {
   return typeof value === 'string' && /^(?:\/|[A-Za-z]:[\\/])/.test(value)
@@ -58,6 +62,12 @@ function validateOrigin(origin) {
     )
   )
     throw Error('Staging origin hostname is invalid')
+  if (
+    !OWNER_DOMAINS.some(
+      (domain) => hostname === domain || hostname.endsWith('.' + domain),
+    )
+  )
+    throw Error('Staging origin is not on an owner domain')
   return origin
 }
 

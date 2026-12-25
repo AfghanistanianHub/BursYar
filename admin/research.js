@@ -1,37 +1,28 @@
-import { createHash, randomUUID } from 'node:crypto'
+import { randomUUID } from 'node:crypto'
 import {
   researchScholarships,
   researchSourceUrl,
   researchFreshness,
   researchCheckedOn,
   researchCheckedBy,
-  researchCountries,
   researchDeadlineState,
   researchApplicantEligibility,
   filterResearch,
 } from '../src/research-catalog.js'
 import {
-  guidelineTopics,
   guidelineProgress,
   onboardingChecklist,
 } from './research-guidelines.js'
 import {
-  LANGUAGES,
   TASK_PRIORITIES,
   TASK_TYPES,
   SOURCE_TYPES,
   ACADEMIC_LEVELS,
-  REQUIREMENT_FIELDS,
   cleanText,
   isoDay,
-  addDays,
-  dayDifference,
   officialSourceUrl,
   normalizeId,
   uidPattern,
-  parseDraftData,
-  evaluateDraft,
-  toScholarshipRecord,
 } from './research-policy.js'
 import {
   ACTION_POLICY,
@@ -41,44 +32,15 @@ import {
   requireTaskTransition,
 } from './research-access.js'
 import {
-  draftAllowsSave,
-  savedDraftState,
-  draftAllowsVerify,
-  draftAllowsSubmit,
-  draftAllowsRequestChanges,
-  draftAllowsApprove,
-  draftAllowsPublish,
-  draftAllowsArchive,
-  draftAllowsReverify,
   taskNextState,
   TASK_TRANSITIONS,
 } from './research-workflow.js'
 import { createResearchAudit } from './research-audit.js'
-import { RESEARCH_SCHEMA_SQL } from './research-schema.js'
-
-const ASSISTANT_TASKS = [
-  'summary',
-  'extract',
-  'compare',
-  'translate',
-  'missing',
-  'conflicts',
-  'questions',
-]
-const NOTIFY_CODES = [
-  'draft_submitted',
-  'draft_approved',
-  'draft_published',
-  'draft_archived',
-  'reverify_requested',
-  'task_assigned',
-  'task_submitted',
-  'task_approved',
-  'task_completed',
-]
-
-const digest = (data) =>
-  createHash('sha256').update(JSON.stringify(data)).digest('hex')
+import { createResearchRepository } from './research-repository.js'
+import { createDraftValidation } from './research-validation.js'
+import { createResearchReadModels } from './research-read.js'
+import { createDraftHandlers } from './research-drafts.js'
+import { ASSISTANT_TASKS, NOTIFY_CODES } from './research-constants.js'
 
 export function createResearch({
   db,
@@ -89,13 +51,11 @@ export function createResearch({
   publishScholarship,
   archiveScholarship,
 }) {
-  db.exec(RESEARCH_SCHEMA_SQL)
+  const repository = createResearchRepository({ db })
+  repository.init()
 
   const stamp = () => now().toISOString()
   const today = () => stamp().slice(0, 10)
-  const all = (sql, ...args) => db.prepare(sql).all(...args)
-  const one = (sql, ...args) => db.prepare(sql).get(...args)
-  const run = (sql, ...args) => db.prepare(sql).run(...args)
   const exactKeys = (body, keys) =>
     Object.keys(body).length === keys.length &&
     keys.every((key) => Object.hasOwn(body, key))
@@ -110,10 +70,7 @@ export function createResearch({
   // ---------- sources ----------
 
   function lastCheck(sourceId) {
-    return one(
-      'SELECT * FROM research_source_checks WHERE source_id=? ORDER BY checked_on DESC, id DESC LIMIT 1',
-      sourceId,
-    )
+    return repository.lastSourceCheck(sourceId)
   }
 
   function catalogSourceView(row, date) {
@@ -199,7 +156,7 @@ export function createResearch({
       const row = findCatalogRow(id)
       return row ? catalogSourceView(row, date) : null
     }
-    const row = one('SELECT * FROM research_sources WHERE id=?', id)
+    const row = repository.getSource(id)
     if (!row || !customSourceVisible(ctx, row)) return null
     return customSourceView(row, date, ctx.uid)
   }
@@ -209,7 +166,7 @@ export function createResearch({
       const view = catalogSourceView(row, date)
       return view
     })
-    for (const row of all('SELECT * FROM research_sources ORDER BY created_at, id')) {
+    for (const row of repository.listSources()) {
       if (!customSourceVisible(ctx, row)) continue
       output.push(customSourceView(row, date, ctx.uid))
     }
@@ -219,15 +176,11 @@ export function createResearch({
   // ---------- drafts ----------
 
   function draftRow(id) {
-    return one('SELECT * FROM research_drafts WHERE id=?', id)
+    return repository.getDraft(id)
   }
 
   function draftVersion(draftId, version) {
-    const row = one(
-      'SELECT * FROM research_draft_versions WHERE draft_id=? AND version=?',
-      draftId,
-      version,
-    )
+    const row = repository.getDraftVersion(draftId, version)
     return row ? { ...row, data: JSON.parse(row.data) } : null
   }
 
@@ -270,97 +223,19 @@ export function createResearch({
   }
 
   function visibleDrafts(ctx) {
-    const rows = isSupervisor(ctx)
-      ? all('SELECT * FROM research_drafts ORDER BY updated_at DESC, id')
-      : all(
-          'SELECT * FROM research_drafts WHERE owner=? ORDER BY updated_at DESC, id',
-          ctx.uid,
-        )
-    return rows
+    return isSupervisor(ctx)
+      ? repository.listDrafts()
+      : repository.listDraftsByOwner(ctx.uid)
   }
 
-  function draftGate(ctx, draft, data, mode) {
-    const date = now()
-    const day = today()
-    const sourceCache = new Map()
-    const getSource = (id) => {
-      if (!sourceCache.has(id)) sourceCache.set(id, visibleSource(ctx, id, date))
-      return sourceCache.get(id)
-    }
-    const allDraftRows = all('SELECT * FROM research_drafts')
-    const duplicates = (candidate) => {
-      const found = new Map()
-      const url =
-        candidate.officialUrl ||
-        (candidate.sourceId ? getSource(candidate.sourceId)?.url : null)
-      if (!url) return []
-      const catalogRow = researchScholarships.find(
-        (row) => researchSourceUrl(row.sourceUrl) === url,
-      )
-      if (catalogRow && candidate.sourceId !== 'catalog:' + catalogRow.id)
-        found.set('catalog', { type: 'catalog', id: catalogRow.id })
-      for (const other of allDraftRows) {
-        if (other.id === draft.id || other.state === 'archived') continue
-        const otherData = draftData(other)
-        let otherUrl = otherData.officialUrl
-        if (!otherUrl && otherData.sourceId) {
-          if (otherData.sourceId.startsWith('catalog:')) {
-            const cat = findCatalogRow(otherData.sourceId)
-            otherUrl = cat ? researchSourceUrl(cat.sourceUrl) : ''
-          } else {
-            const row = one(
-              'SELECT url FROM research_sources WHERE id=?',
-              otherData.sourceId,
-            )
-            otherUrl = row?.url || ''
-          }
-        }
-        if (otherUrl === url || otherData.sourceId === candidate.sourceId)
-          found.set('draft', { type: 'draft', id: other.id })
-      }
-      const liveRows = all(
-        "SELECT id FROM live WHERE kind='scholarship' AND id<>? AND json_extract(data,'$.source')=?",
-        draft.id,
-        url,
-      )
-      for (const row of liveRows)
-        found.set('published', { type: 'published', id: row.id })
-      const existingRows = all(
-        "SELECT DISTINCT id, state FROM latest WHERE kind='scholarship' AND id<>? AND state!='archived' AND json_extract(data,'$.source')=?",
-        draft.id,
-        url,
-      )
-      for (const row of existingRows) {
-        if (row.state === 'published') continue
-        found.set('existing', { type: 'existing', id: row.id })
-      }
-      return [...found.values()]
-    }
-    const result = evaluateDraft(data, {
-      today: day,
-      mode,
-      getSource,
-      duplicates,
-      published:
-        draft.published_version !== null &&
-        draft.current_version > draft.published_version,
-    })
-    if (mode === 'publish' && result.errors.length === 0) {
-      try {
-        if (typeof validateScholarship === 'function')
-          validateScholarship(toScholarshipRecord(data))
-      } catch {
-        const finding = {
-          code: 'record_invalid',
-          severity: 'error',
-          field: 'applicantRestrictions',
-        }
-        result.findings.push(finding)
-        result.errors.push(finding)
-      }
-    }
-    return result
-  }
+  const validation = createDraftValidation({
+    repository,
+    visibleSource,
+    draftData,
+    now,
+    today,
+    validateScholarship,
+  })
 
   // ---------- messages and unread ----------
 
@@ -372,18 +247,15 @@ export function createResearch({
     body,
     { author = ctx.uid, authorRole = ctx.role } = {},
   ) {
-    const time = stamp()
-    const result = run(
-      'INSERT INTO research_messages(thread_type,thread_id,author,author_role,kind,body,created_at) VALUES(?,?,?,?,?,?,?)',
+    return repository.insertMessage({
       threadType,
       threadId,
       author,
       authorRole,
       kind,
       body,
-      time,
-    )
-    return Number(result.lastInsertRowid)
+      createdAt: stamp(),
+    })
   }
 
   function notify(ctx, threadType, threadId, code, { author = ctx.uid, authorRole = ctx.role } = {}) {
@@ -395,19 +267,13 @@ export function createResearch({
   }
 
   function unreadCount(uid, threadType, threadId) {
-    const cursor = one(
-      'SELECT last_read FROM research_reads WHERE uid=? AND thread_type=? AND thread_id=?',
+    const cursor = repository.getReadCursor(uid, threadType, threadId)
+    return repository.countUnread({
       uid,
       threadType,
       threadId,
-    )
-    return one(
-      'SELECT count(*) n FROM research_messages WHERE thread_type=? AND thread_id=? AND id>? AND author!=?',
-      threadType,
-      threadId,
-      cursor?.last_read ?? 0,
-      uid,
-    ).n
+      after: cursor?.last_read ?? 0,
+    })
   }
 
   function messageView(ctx, row) {
@@ -448,7 +314,7 @@ export function createResearch({
         owner: row.owner,
       }
     }
-    const task = one('SELECT * FROM research_tasks WHERE id=?', threadId)
+    const task = repository.getTask(threadId)
     requireThat(
       task && (isSupervisor(ctx) || task.assignee === ctx.uid),
       404,
@@ -457,26 +323,20 @@ export function createResearch({
   }
 
   function threadMessages(ctx, threadType, threadId) {
-    return all(
-      'SELECT * FROM research_messages WHERE thread_type=? AND thread_id=? ORDER BY id',
-      threadType,
-      threadId,
-    ).map((row) => messageView(ctx, row))
+    return repository
+      .listThreadMessages(threadType, threadId)
+      .map((row) => messageView(ctx, row))
   }
 
   function lastMessage(threadType, threadId) {
-    return one(
-      'SELECT * FROM research_messages WHERE thread_type=? AND thread_id=? ORDER BY id DESC LIMIT 1',
-      threadType,
-      threadId,
-    )
+    return repository.getLastMessage(threadType, threadId)
   }
 
   function accessibleThreads(ctx) {
     const threads = []
     const drafts = isSupervisor(ctx)
-      ? all('SELECT * FROM research_drafts')
-      : all('SELECT * FROM research_drafts WHERE owner=?', ctx.uid)
+      ? repository.listAllDraftRows()
+      : repository.listDraftsByOwner(ctx.uid)
     for (const draft of drafts) {
       const last = lastMessage('draft', draft.id)
       if (!last) continue
@@ -498,8 +358,8 @@ export function createResearch({
       })
     }
     const tasks = isSupervisor(ctx)
-      ? all('SELECT * FROM research_tasks')
-      : all('SELECT * FROM research_tasks WHERE assignee=?', ctx.uid)
+      ? repository.listTasks()
+      : repository.listTasksByAssignee(ctx.uid)
     for (const task of tasks) {
       const last = lastMessage('task', task.id)
       if (!last) continue
@@ -531,7 +391,7 @@ export function createResearch({
   function taskView(ctx, row) {
     let draft = null
     if (row.draft_id) {
-      const d = draftRow(row.draft_id)
+      const d = repository.getDraft(row.draft_id)
       if (d && draftVisible(ctx, d))
         draft = {
           id: d.id,
@@ -565,831 +425,68 @@ export function createResearch({
   function visibleTasks(ctx) {
     return (
       isSupervisor(ctx)
-        ? all('SELECT * FROM research_tasks ORDER BY updated_at DESC, id')
-        : all(
-            'SELECT * FROM research_tasks WHERE assignee=? ORDER BY updated_at DESC, id',
-            ctx.uid,
-          )
+        ? repository.listTasks()
+        : repository.listTasksByAssignee(ctx.uid)
     ).map((row) => taskView(ctx, row))
   }
 
   function researcherMembers() {
-    const set = new Set()
-    for (const row of all("SELECT uid FROM research_members WHERE role='researcher'"))
-      set.add(row.uid)
-    for (const row of all('SELECT DISTINCT assignee FROM research_tasks'))
-      set.add(row.assignee)
-    for (const row of all('SELECT DISTINCT owner FROM research_drafts'))
-      set.add(row.owner)
-    return [...set].filter((uid) => uid !== 'system').sort()
+    return repository.researcherMembers()
   }
 
-  // ---------- reports ----------
+  // ---------- read models and reports ----------
 
-  function metricsFor(from, to, ownerFilter) {
-    const events = all(
-      "SELECT * FROM research_events WHERE day>=? AND day<=? AND (?='' OR owner=?)",
-      from,
-      to,
-      ownerFilter,
-      ownerFilter,
-    )
-    const opportunities = new Set()
-    const days = new Map()
-    const dayRow = (day) => {
-      if (!days.has(day))
-        days.set(day, {
-          day,
-          draftsCreated: 0,
-          submissionsReviewed: 0,
-          approved: 0,
-          returned: 0,
-          published: 0,
-          sourcesVerified: 0,
-        })
-      return days.get(day)
-    }
-    const totals = {
-      opportunitiesResearched: 0,
-      draftsCreated: 0,
-      submissionsReviewed: 0,
-      approvedResearch: 0,
-      returnedSubmissions: 0,
-      sourcesVerified: 0,
-      publishedRecordsContributed: 0,
-    }
-    for (const item of events) {
-      if (item.resource_type === 'draft') {
-        if (['create', 'discover', 'save', 'verify', 'submit'].includes(item.action))
-          opportunities.add(item.resource_id)
-        if (['create', 'discover'].includes(item.action)) {
-          totals.draftsCreated++
-          dayRow(item.day).draftsCreated++
-        }
-        if (['approve', 'request_changes'].includes(item.action)) {
-          totals.submissionsReviewed++
-          dayRow(item.day).submissionsReviewed++
-        }
-        if (item.action === 'approve') {
-          totals.approvedResearch++
-          dayRow(item.day).approved++
-        }
-        if (item.action === 'request_changes') {
-          totals.returnedSubmissions++
-          dayRow(item.day).returned++
-        }
-        if (item.action === 'publish') {
-          totals.publishedRecordsContributed++
-          dayRow(item.day).published++
-        }
-      }
-      if (item.action === 'source_check' && item.actor === item.owner) {
-        totals.sourcesVerified++
-        dayRow(item.day).sourcesVerified++
-      }
-    }
-    totals.opportunitiesResearched = opportunities.size
-    return {
-      metrics: totals,
-      activity: [...days.values()].sort((a, b) => a.day.localeCompare(b.day)),
-    }
-  }
-
-  function buildReport(ctx, body) {
-    requireExact(body, ['kind', 'action', 'from', 'to', 'researcher'])
-    requireThat(typeof body.from === 'string' && typeof body.to === 'string', 400)
-    requireThat(typeof body.researcher === 'string', 400)
-    const day = today()
-    const from = body.from === '' ? addDays(day, -29) : isoDay(body.from)
-    const to = body.to === '' ? day : isoDay(body.to)
-    requireThat(from && to && from <= to, 400)
-    requireThat(dayDifference(from, to) <= 366, 400)
-    const supervisor = isSupervisor(ctx)
-    let target = ''
-    if (!supervisor) {
-      requireThat(!body.researcher || body.researcher === ctx.uid, 403)
-      target = ctx.uid
-    } else {
-      requireThat(body.researcher === '' || uidPattern(body.researcher), 400)
-      target = body.researcher
-    }
-    const range = metricsFor(from, to, target)
-    const drafts = all('SELECT * FROM research_drafts').filter(
-      (row) => !target || row.owner === target,
-    )
-    const expired = []
-    let stated = 0
-    let linked = 0
-    let unknown = 0
-    let evidenceDrafts = 0
-    for (const row of drafts) {
-      const data = draftData(row)
-      if (
-        row.state !== 'archived' &&
-        data.applicationCloses.status === 'stated' &&
-        data.applicationCloses.value < day
-      )
-        expired.push({
-          id: row.id,
-          title: data.name.en || row.id,
-          deadline: data.applicationCloses.value,
-          state: row.state,
-          ...(supervisor ? { owner: row.owner } : {}),
-        })
-      if (row.updated_at.slice(0, 10) >= from && row.updated_at.slice(0, 10) <= to) {
-        evidenceDrafts++
-        for (const field of REQUIREMENT_FIELDS) {
-          const requirement = data[field]
-          if (requirement.status === 'unknown') unknown++
-          else {
-            stated++
-            if (requirement.sourceId && requirement.evidence.trim().length >= 8)
-              linked++
-          }
-        }
-      }
-    }
-    const tasks = all('SELECT * FROM research_tasks').filter(
-      (row) => row.state !== 'completed' && (!target || row.assignee === target),
-    )
-    const outstandingTasks = {
-      total: tasks.length,
-      overdue: tasks.filter((row) => row.due && row.due < day).length,
-      byState: Object.fromEntries(
-        ['assigned', 'in_progress', 'submitted', 'changes_requested', 'approved'].map(
-          (state) => [state, tasks.filter((row) => row.state === state).length],
-        ),
-      ),
-    }
-    const weekDay = new Date(day + 'T00:00:00Z').getUTCDay()
-    const weekStart = addDays(day, -((weekDay + 6) % 7))
-    const monthStart = day.slice(0, 8) + '01'
-    return {
-      from,
-      to,
-      researcher: target,
-      weekly: { from: weekStart, to: day, ...metricsFor(weekStart, day, target) },
-      monthly: { from: monthStart, to: day, ...metricsFor(monthStart, day, target) },
-      range: { from, to, ...range },
-      expired,
-      outstandingTasks,
-      quality: {
-        drafts: evidenceDrafts,
-        statedRequirements: stated,
-        linkedEvidence: linked,
-        unknownRequirements: unknown,
-        evidenceCoverage: stated ? Math.round((linked / stated) * 100) : 0,
-      },
-      ...(supervisor ? { researchers: researcherMembers() } : {}),
-    }
-  }
-
-  // ---------- reads ----------
-
-  function readView(ctx, view) {
-    const date = now()
-    const day = today()
-    if (view === 'dashboard') return dashboard(ctx, date, day)
-    if (view === 'tasks') {
-      return {
-        tasks: visibleTasks(ctx),
-        members: isSupervisor(ctx) ? researcherMembers() : [],
-      }
-    }
-    if (view === 'discover') {
-      return {
-        countries: researchCountries(),
-        levels: ACADEMIC_LEVELS,
-        funding: ['full', 'partial', 'unknown'],
-        catalogCount: researchScholarships.length,
-        sources: visibleSources(ctx, date).filter(
-          (source) => source.status === 'approved',
-        ),
-        savedLinks: all(
-          'SELECT id,url,label,note,created_at createdAt FROM research_links WHERE owner=? ORDER BY created_at DESC',
-          ctx.uid,
-        ),
-        drafts: visibleDrafts(ctx)
-          .filter((row) => draftVisible(ctx, row))
-          .map((row) => draftSummary(ctx, row)),
-      }
-    }
-    if (view === 'database') {
-      const published = all(
-        "SELECT id,version,time,data FROM live WHERE kind='scholarship' ORDER BY time DESC, id",
-      ).map((row) => {
-        const data = JSON.parse(row.data)
-        return {
-          id: row.id,
-          version: row.version,
-          time: row.time,
-          en: data.en,
-          fa: data.fa,
-          ps: data.ps,
-          provider: data.provider,
-          source: data.source,
-          deadline: data.deadline,
-        }
-      })
-      return {
-        drafts: visibleDrafts(ctx).map((row) => draftSummary(ctx, row)),
-        published,
-      }
-    }
-    if (view === 'queue') {
-      const drafts = visibleDrafts(ctx)
-      const byState = (state) =>
-        drafts.filter((row) => row.state === state).map((row) => draftSummary(ctx, row))
-      const sources = visibleSources(ctx, date)
-      const pendingSources = sources.filter(
-        (source) =>
-          !source.catalog &&
-          source.status === 'pending' &&
-          (isSupervisor(ctx) || source.owner === ctx.uid),
-      )
-      const staleSources = sources.filter(
-        (source) =>
-          source.status === 'approved' && source.freshness !== 'fresh',
-      )
-      const reverification = drafts
-        .filter((row) => {
-          if (row.state === 'reverification') return true
-          if (row.state !== 'published') return false
-          const data = draftData(row)
-          const verificationStale =
-            !data.lastVerificationDate ||
-            dayDifference(data.lastVerificationDate, day) > 30
-          const source = visibleSource(ctx, data.sourceId, date)
-          const sourceStale =
-            !source || (source.status === 'approved' && source.freshness !== 'fresh')
-          return verificationStale || sourceStale
-        })
-        .map((row) => draftSummary(ctx, row))
-      return {
-        verification: byState('verification'),
-        submitted: byState('submitted'),
-        approved: byState('approved'),
-        changesRequested: byState('changes_requested'),
-        reverification,
-        pendingSources,
-        staleSources,
-      }
-    }
-    if (view === 'sources') {
-      const sources = visibleSources(ctx, date)
-      return {
-        sources,
-        links: all(
-          'SELECT id,url,label,note,created_at createdAt FROM research_links WHERE owner=? ORDER BY created_at DESC',
-          ctx.uid,
-        ),
-        sourceTypes: SOURCE_TYPES,
-        canApprove: isSupervisor(ctx),
-      }
-    }
-    if (view === 'messages') {
-      const threads = accessibleThreads(ctx)
-      return {
-        threads,
-        unread: threads.reduce((total, thread) => total + thread.unread, 0),
-      }
-    }
-    if (view === 'guidelines') {
-      const done = all(
-        'SELECT item FROM research_progress WHERE uid=?',
-        ctx.uid,
-      ).map((row) => row.item)
-      return {
-        topics: guidelineTopics,
-        checklist: guidelineProgress(done),
-        humanReviewNotice: true,
-        onboardingComplete: done.length === onboardingChecklist.length,
-      }
-    }
-    if (view === 'assistant') return assistantStatus()
-    requireThat(false, 400)
-  }
-
-  function assistantStatus() {
-    return {
-      available: false,
-      reason: 'provider_not_configured',
-      manualWorkflow: true,
-      provider: null,
-      capabilities: ASSISTANT_TASKS,
-      dataPolicy:
-        'No provider is configured. No draft, source text, student data or secret leaves the Studio.',
-    }
-  }
-
-  function dashboard(ctx, date, day) {
-    const sources = visibleSources(ctx, date)
-    const staleSources = sources.filter(
-      (source) => source.status === 'approved' && source.freshness !== 'fresh',
-    )
-    const threads = accessibleThreads(ctx)
-    if (hasCapability(ctx.role, 'research.own')) {
-      const drafts = visibleDrafts(ctx)
-      const data = drafts.map((row) => ({ row, data: draftData(row) }))
-      const upcoming = data
-        .filter(
-          ({ row, data: d }) =>
-            row.state !== 'archived' &&
-            d.applicationCloses.status === 'stated' &&
-            d.applicationCloses.value >= day,
-        )
-        .sort((a, b) =>
-          a.data.applicationCloses.value.localeCompare(
-            b.data.applicationCloses.value,
-          ),
-        )
-      const tasks = visibleTasks(ctx)
-      const feedback = []
-      const draftThreads = data.map(({ row }) => row.id)
-      for (const draftId of draftThreads) {
-        for (const item of threadMessages(ctx, 'draft', draftId)) {
-          if (!item.mine && ['super', 'lead'].includes(item.authorRole))
-            feedback.push({
-              ...item,
-              threadTitle: drafts.find((row) => row.id === draftId)?.id,
-            })
-        }
-      }
-      for (const task of tasks) {
-        for (const item of threadMessages(ctx, 'task', task.id)) {
-          if (!item.mine && ['super', 'lead'].includes(item.authorRole))
-            feedback.push({ ...item, threadTitle: task.title })
-        }
-      }
-      feedback.sort((a, b) => b.id - a.id)
-      const done = all(
-        'SELECT item FROM research_progress WHERE uid=?',
-        ctx.uid,
-      ).length
-      return {
-        role: 'researcher',
-        counts: {
-          assignedTasks: tasks.filter((task) => task.state !== 'completed').length,
-          completedResearch: data.filter(({ row }) =>
-            ['approved', 'published'].includes(row.state),
-          ).length,
-          drafts: data.filter(({ row }) =>
-            ['discovered', 'draft', 'verification', 'changes_requested', 'reverification'].includes(
-              row.state,
-            ),
-          ).length,
-          awaitingReview: data.filter(({ row }) => row.state === 'submitted').length,
-          returned: data.filter(({ row }) => row.state === 'changes_requested').length,
-          published: data.filter(({ row }) => row.state === 'published').length,
-          upcomingDeadlines: upcoming.length,
-          sourcesNeedReverification: staleSources.length,
-          unreadFeedback: threads.reduce(
-            (total, thread) => total + thread.unread,
-            0,
-          ),
-        },
-        tasks: tasks
-          .filter((task) => task.state !== 'completed')
-          .slice(0, 5),
-        drafts: drafts.slice(0, 5).map((row) => draftSummary(ctx, row)),
-        upcomingDeadlines: upcoming.slice(0, 5).map(({ row, data: d }) => ({
-          id: row.id,
-          title: d.name.en || row.id,
-          deadline: d.applicationCloses.value,
-        })),
-        sourcesNeedReverification: staleSources.slice(0, 5),
-        recentFeedback: feedback.slice(0, 5),
-        onboarding: {
-          done,
-          total: onboardingChecklist.length,
-        },
-      }
-    }
-    const drafts = all('SELECT * FROM research_drafts')
-    const custom = all('SELECT * FROM research_sources')
-    const tasks = all('SELECT * FROM research_tasks')
-    const recentActivity = all(
-      'SELECT time,actor,role,action,resource_type,resource_id,owner FROM research_events ORDER BY id DESC LIMIT 10',
-    )
-    return {
-      role: ctx.role === 'super' ? 'owner' : 'lead',
-      counts: {
-        openTasks: tasks.filter((task) => task.state !== 'completed').length,
-        awaitingReview: drafts.filter((row) => row.state === 'submitted').length,
-        readyToPublish: drafts.filter((row) => row.state === 'approved').length,
-        drafts: drafts.filter((row) =>
-          ['discovered', 'draft', 'verification', 'changes_requested', 'reverification'].includes(
-            row.state,
-          ),
-        ).length,
-        published: drafts.filter((row) => row.state === 'published').length,
-        pendingSources: custom.filter((row) => row.status === 'pending').length,
-        sourcesNeedReverification: staleSources.length,
-        unreadFeedback: threads.reduce((total, thread) => total + thread.unread, 0),
-      },
-      awaitingReview: drafts
-        .filter((row) => row.state === 'submitted')
-        .map((row) => draftSummary(ctx, row)),
-      readyToPublish: drafts
-        .filter((row) => row.state === 'approved')
-        .map((row) => draftSummary(ctx, row)),
-      pendingSources: visibleSources(ctx, date)
-        .filter((source) => !source.catalog && source.status === 'pending')
-        .slice(0, 5),
-      sourcesNeedReverification: staleSources.slice(0, 5),
-      recentActivity,
-      researchers: researcherMembers(),
-    }
-  }
+  const readModels = createResearchReadModels({
+    repository,
+    now,
+    today,
+    requireExact,
+    requireThat,
+    isSupervisor,
+    draftData,
+    draftSummary,
+    visibleDrafts,
+    visibleSource,
+    visibleSources,
+    visibleTasks,
+    researcherMembers,
+    accessibleThreads,
+    threadMessages,
+  })
 
   // ---------- action handlers ----------
 
-  function createDraft(ctx, body, discovered) {
-    requireExact(body, ['kind', 'action', 'id', 'data'])
-    requireThat(typeof body.id === 'string', 400)
-    const id =
-      body.id === '' ? 'res-' + randomUUID().slice(0, 8) : normalizeId(body.id)
-    requireThat(id && id.length >= 3, 400)
-    requireThat(!draftRow(id), 409)
-    requireThat(
-      !one("SELECT 1 FROM revisions WHERE kind='scholarship' AND id=?", id),
-      409,
-    )
-    const data = parseDraftData(body.data)
-    const state = discovered ? 'discovered' : 'draft'
-    const time = stamp()
-    run(
-      'INSERT INTO research_drafts(id,owner,state,current_version,created_at,updated_at) VALUES(?,?,?,?,?,?)',
-      id,
-      ctx.uid,
-      state,
-      1,
-      time,
-      time,
-    )
-    run(
-      'INSERT INTO research_draft_versions(draft_id,version,data,hash,author,time,source) VALUES(?,?,?,?,?,?,?)',
-      id,
-      1,
-      JSON.stringify(data),
-      digest(data),
-      ctx.uid,
-      time,
-      'human',
-    )
-    recordDraftEvent(id, 1, discovered ? 'discover' : 'create', ctx, null, state)
-    event(ctx, discovered ? 'discover' : 'create', 'draft', id, ctx.uid)
-    return { id, version: 1, state }
-  }
-
-  function saveDraft(ctx, body) {
-    requireExact(body, ['kind', 'action', 'id', 'version', 'data'])
-    requireThat(Number.isSafeInteger(body.version) && body.version >= 0, 400)
-    const draft = requireDraft(ctx, body.id)
-    requireThat(draft.owner === ctx.uid, 403)
-    requireThat(draft.current_version === body.version, 409)
-    requireThat(draftAllowsSave(draft.state), 409)
-    const data = parseDraftData(body.data)
-    const nextVersion = draft.current_version + 1
-    const nextState = savedDraftState(draft.state)
-    const time = stamp()
-    db.exec('BEGIN IMMEDIATE')
-    try {
-      const fresh = draftRow(draft.id)
-      requireThat(fresh.current_version === body.version, 409)
-      requireThat(draftAllowsSave(fresh.state), 409)
-      run(
-        'INSERT INTO research_draft_versions(draft_id,version,data,hash,author,time,source) VALUES(?,?,?,?,?,?,?)',
-        draft.id,
-        nextVersion,
-        JSON.stringify(data),
-        digest(data),
-        ctx.uid,
-        time,
-        'human',
-      )
-      run(
-        'UPDATE research_drafts SET state=?, current_version=?, updated_at=?, submitted_version=NULL, submitted_at=NULL, approved_version=NULL, approved_hash=NULL, approved_by=NULL, approved_at=NULL WHERE id=?',
-        nextState,
-        nextVersion,
-        time,
-        draft.id,
-      )
-      recordDraftEvent(
-        draft.id,
-        nextVersion,
-        draft.state === 'changes_requested' ? 'revise' : 'save',
-        ctx,
-        draft.state,
-        nextState,
-      )
-      event(
-        ctx,
-        draft.state === 'changes_requested' ? 'revise' : 'save',
-        'draft',
-        draft.id,
-        draft.owner,
-      )
-      db.exec('COMMIT')
-    } catch (error) {
-      db.exec('ROLLBACK')
-      throw error
-    }
-    return { id: draft.id, version: nextVersion, state: nextState }
-  }
-
-  function checksFor(ctx, draft) {
-    const data = draftData(draft)
-    const verify = draftGate(ctx, draft, data, 'verify')
-    const publish = draftGate(ctx, draft, data, 'publish')
-    return { verify, publish }
-  }
-
-  function draftChecks(ctx, body) {
-    requireExact(body, ['kind', 'action', 'id', 'version'])
-    requireThat(Number.isSafeInteger(body.version) && body.version >= 1, 400)
-    const draft = requireDraft(ctx, body.id)
-    requireThat(draft.current_version === body.version, 409)
-    const { verify, publish } = checksFor(ctx, draft)
-    const versions = all(
-      'SELECT * FROM research_draft_versions WHERE draft_id=? ORDER BY version DESC LIMIT 50',
-      draft.id,
-    ).map((row) => ({
-      version: row.version,
-      hash: row.hash,
-      author: row.author,
-      time: row.time,
-      source: row.source,
-      data: JSON.parse(row.data),
-      current: row.version === draft.current_version,
-    }))
-    return {
-      id: draft.id,
-      state: draft.state,
-      version: draft.current_version,
-      owner: draft.owner,
-      approvedVersion: draft.approved_version,
-      publishedVersion: draft.published_version,
-      source: draftData(draft).sourceId
-        ? visibleSource(ctx, draftData(draft).sourceId, now())
-        : null,
-      checks: verify,
-      publishChecks: publish,
-      notes: all(
-        'SELECT * FROM research_notes WHERE draft_id=? ORDER BY id DESC LIMIT 50',
-        draft.id,
-      ),
-      events: all(
-        'SELECT * FROM research_draft_events WHERE draft_id=? ORDER BY id DESC LIMIT 100',
-        draft.id,
-      ),
-      versions,
-    }
-  }
-
-  function verifyDraft(ctx, body) {
-    requireExact(body, ['kind', 'action', 'id', 'version'])
-    const draft = requireDraft(ctx, body.id)
-    requireThat(draft.owner === ctx.uid, 403)
-    requireThat(Number.isSafeInteger(body.version), 400)
-    requireThat(draft.current_version === body.version, 409)
-    requireThat(draftAllowsVerify(draft.state), 409)
-    const data = draftData(draft)
-    const gate = draftGate(ctx, draft, data, 'verify')
-    requireThat(gate.errors.length === 0, 400)
-    if (draft.state === 'verification') return { id: draft.id, version: body.version, state: 'verification' }
-    run(
-      'UPDATE research_drafts SET state=?, updated_at=? WHERE id=? AND current_version=?',
-      'verification',
-      stamp(),
-      draft.id,
-      body.version,
-    )
-    recordDraftEvent(draft.id, body.version, 'verify', ctx, draft.state, 'verification')
-    event(ctx, 'verify', 'draft', draft.id, draft.owner)
-    return { id: draft.id, version: body.version, state: 'verification' }
-  }
-
-  function submitDraft(ctx, body) {
-    requireExact(body, ['kind', 'action', 'id', 'version'])
-    const draft = requireDraft(ctx, body.id)
-    requireThat(draft.owner === ctx.uid, 403)
-    requireThat(Number.isSafeInteger(body.version), 400)
-    requireThat(draft.current_version === body.version, 409)
-    requireThat(draftAllowsSubmit(draft.state), 409)
-    const data = draftData(draft)
-    const gate = draftGate(ctx, draft, data, 'verify')
-    requireThat(gate.errors.length === 0, 400)
-    const time = stamp()
-    run(
-      'UPDATE research_drafts SET state=?, submitted_version=?, submitted_at=?, updated_at=? WHERE id=? AND current_version=?',
-      'submitted',
-      body.version,
-      time,
-      time,
-      draft.id,
-      body.version,
-    )
-    recordDraftEvent(draft.id, body.version, 'submit', ctx, 'verification', 'submitted')
-    event(ctx, 'submit', 'draft', draft.id, draft.owner)
-    notify(ctx, 'draft', draft.id, 'draft_submitted')
-    return { id: draft.id, version: body.version, state: 'submitted' }
-  }
-
-  function requestChanges(ctx, body) {
-    requireExact(body, ['kind', 'action', 'id', 'version', 'note'])
-    requireThat(Number.isSafeInteger(body.version), 400)
-    const draft = requireDraft(ctx, body.id)
-    requireThat(draft.owner !== ctx.uid, 403)
-    requireThat(draft.current_version === body.version, 409)
-    requireThat(draftAllowsRequestChanges(draft.state), 409)
-    if (draft.state === 'submitted')
-      requireThat(draft.submitted_version === body.version, 409)
-    const note = cleanText(body.note, 2000, { required: true })
-    requireThat(note && note.length >= 5, 400)
-    const time = stamp()
-    db.exec('BEGIN IMMEDIATE')
-    try {
-      run(
-        "UPDATE research_drafts SET state='changes_requested', approved_version=NULL, approved_hash=NULL, approved_by=NULL, approved_at=NULL, updated_at=? WHERE id=? AND current_version=?",
-        time,
-        draft.id,
-        body.version,
-      )
-      recordDraftEvent(
-        draft.id,
-        body.version,
-        'request_changes',
-        ctx,
-        draft.state,
-        'changes_requested',
-        note,
-      )
-      event(ctx, 'request_changes', 'draft', draft.id, draft.owner, note)
-      message(ctx, 'draft', draft.id, 'correction', note)
-      db.exec('COMMIT')
-    } catch (error) {
-      db.exec('ROLLBACK')
-      throw error
-    }
-    return { id: draft.id, version: body.version, state: 'changes_requested' }
-  }
-
-  function approveDraft(ctx, body) {
-    requireExact(body, [
-      'kind',
-      'action',
-      'id',
-      'version',
-      'confirmSource',
-      'confirmLanguages',
-    ])
-    requireThat(Number.isSafeInteger(body.version), 400)
-    requireThat(body.confirmSource === true && body.confirmLanguages === true, 400)
-    const draft = requireDraft(ctx, body.id)
-    requireThat(draft.owner !== ctx.uid, 403)
-    requireThat(draft.current_version === body.version, 409)
-    requireThat(draftAllowsApprove(draft.state), 409)
-    requireThat(draft.submitted_version === body.version, 409)
-    const version = draftVersion(draft.id, body.version)
-    const gate = draftGate(ctx, draft, version.data, 'publish')
-    requireThat(gate.errors.length === 0, 400)
-    const time = stamp()
-    run(
-      "UPDATE research_drafts SET state='approved', approved_version=?, approved_hash=?, approved_by=?, approved_at=?, updated_at=? WHERE id=? AND current_version=?",
-      body.version,
-      version.hash,
-      ctx.uid,
-      time,
-      time,
-      draft.id,
-      body.version,
-    )
-    recordDraftEvent(draft.id, body.version, 'approve', ctx, 'submitted', 'approved')
-    event(ctx, 'approve', 'draft', draft.id, draft.owner)
-    notify(ctx, 'draft', draft.id, 'draft_approved')
-    return { id: draft.id, version: body.version, state: 'approved' }
-  }
-
-  function publishDraft(ctx, body) {
-    requireExact(body, ['kind', 'action', 'id', 'version'])
-    requireThat(Number.isSafeInteger(body.version), 400)
-    const draft = requireDraft(ctx, body.id)
-    requireThat(draft.owner !== ctx.uid, 403)
-    requireThat(draft.current_version === body.version, 409)
-    requireThat(draftAllowsPublish(draft.state), 409)
-    requireThat(draft.approved_version === body.version, 409)
-    requireThat(typeof draft.approved_by === 'string' && !!draft.approved_by, 409)
-    const version = draftVersion(draft.id, body.version)
-    requireThat(version && version.hash === draft.approved_hash, 409)
-    const data = version.data
-    const gate = draftGate(ctx, draft, data, 'publish')
-    requireThat(gate.errors.length === 0, 400)
-    const time = stamp()
-    db.exec('BEGIN IMMEDIATE')
-    try {
-      const fresh = draftRow(draft.id)
-      requireThat(
-        fresh.state === 'approved' &&
-          fresh.current_version === body.version &&
-          fresh.approved_version === body.version &&
-          fresh.approved_hash === version.hash,
-        409,
-      )
-      const publication = publishScholarship({
-        id: draft.id,
-        data: toScholarshipRecord(data),
-        author: draft.owner,
-        actor: ctx.uid,
-        time,
-      })
-      run(
-        "UPDATE research_drafts SET state='published', published_version=?, published_time=?, updated_at=? WHERE id=? AND current_version=?",
-        body.version,
-        time,
-        time,
-        draft.id,
-        body.version,
-      )
-      recordDraftEvent(
-        draft.id,
-        body.version,
-        'publish',
-        ctx,
-        'approved',
-        'published',
-        'revision:' + publication.version,
-      )
-      event(ctx, 'publish', 'draft', draft.id, draft.owner, 'revision:' + publication.version)
-      notify(ctx, 'draft', draft.id, 'draft_published')
-      db.exec('COMMIT')
-      return {
-        id: draft.id,
-        version: body.version,
-        revision: publication.version,
-        state: 'published',
-      }
-    } catch (error) {
-      db.exec('ROLLBACK')
-      throw error
-    }
-  }
-
-  function archiveDraft(ctx, body) {
-    requireExact(body, ['kind', 'action', 'id', 'version'])
-    requireThat(Number.isSafeInteger(body.version), 400)
-    const draft = requireDraft(ctx, body.id)
-    requireThat(draft.owner !== ctx.uid, 403)
-    requireThat(draft.current_version === body.version, 409)
-    requireThat(draftAllowsArchive(draft.state), 409)
-    const time = stamp()
-    db.exec('BEGIN IMMEDIATE')
-    try {
-      const fresh = draftRow(draft.id)
-      requireThat(
-        fresh.current_version === body.version &&
-          draftAllowsArchive(fresh.state),
-        409,
-      )
-      archiveScholarship(draft.id, ctx.uid, time)
-      run(
-        "UPDATE research_drafts SET state='archived', updated_at=? WHERE id=? AND current_version=?",
-        time,
-        draft.id,
-        body.version,
-      )
-      recordDraftEvent(draft.id, body.version, 'archive', ctx, draft.state, 'archived')
-      event(ctx, 'archive', 'draft', draft.id, draft.owner)
-      notify(ctx, 'draft', draft.id, 'draft_archived')
-      db.exec('COMMIT')
-    } catch (error) {
-      db.exec('ROLLBACK')
-      throw error
-    }
-    return { id: draft.id, version: body.version, state: 'archived' }
-  }
-
-  function reverifyDraft(ctx, body) {
-    requireExact(body, ['kind', 'action', 'id', 'version', 'note'])
-    requireThat(Number.isSafeInteger(body.version), 400)
-    const draft = requireDraft(ctx, body.id)
-    requireThat(draft.current_version === body.version, 409)
-    requireThat(draftAllowsReverify(draft.state), 409)
-    const note = body.note === '' ? '' : cleanText(body.note, 2000, { required: true })
-    requireThat(note !== null && (note === '' || note.length >= 5), 400)
-    const time = stamp()
-    run(
-      "UPDATE research_drafts SET state='reverification', updated_at=? WHERE id=? AND current_version=?",
-      time,
-      draft.id,
-      body.version,
-    )
-    recordDraftEvent(draft.id, body.version, 'reverify', ctx, 'published', 'reverification', note)
-    event(ctx, 'reverify', 'draft', draft.id, draft.owner, note)
-    if (note) message(ctx, 'draft', draft.id, 'feedback', note)
-    else notify(ctx, 'draft', draft.id, 'reverify_requested')
-    return { id: draft.id, version: body.version, state: 'reverification' }
-  }
+  const {
+    createDraft,
+    saveDraft,
+    draftChecks,
+    verifyDraft,
+    submitDraft,
+    requestChanges,
+    approveDraft,
+    publishDraft,
+    archiveDraft,
+    reverifyDraft,
+    noteAdd,
+  } = createDraftHandlers({
+    repository,
+    validation,
+    requireThat,
+    requireExact,
+    stamp,
+    now,
+    draftRow,
+    draftData,
+    draftVersion,
+    requireDraft,
+    visibleSource,
+    recordDraftEvent,
+    event,
+    notify,
+    message,
+    publishScholarship,
+    archiveScholarship,
+  })
 
   function sourceSubmit(ctx, body) {
     requireExact(body, [
@@ -1412,28 +509,26 @@ export function createResearch({
       !researchScholarships.some((row) => researchSourceUrl(row.sourceUrl) === url),
       409,
     )
-    requireThat(!one('SELECT 1 FROM research_sources WHERE url=?', url), 409)
+    requireThat(!repository.sourceUrlExists(url), 409)
     const id = 'src-' + randomUUID().slice(0, 8)
-    const time = stamp()
-    run(
-      'INSERT INTO research_sources(id,url,provider,title,kind,notes,status,owner,created_at) VALUES(?,?,?,?,?,?,?,?,?)',
+    repository.insertSource({
       id,
       url,
       provider,
       title,
-      body.sourceType,
+      kind: body.sourceType,
       notes,
-      'pending',
-      ctx.uid,
-      time,
-    )
+      status: 'pending',
+      owner: ctx.uid,
+      createdAt: stamp(),
+    })
     event(ctx, 'source_submit', 'source', id, ctx.uid)
     return { id, status: 'pending' }
   }
 
   function customSourceForOwner(ctx, id) {
     requireThat(typeof id === 'string' && normalizeId(id) && !id.startsWith('catalog:'), 400)
-    const row = one('SELECT * FROM research_sources WHERE id=?', id)
+    const row = repository.getSource(id)
     requireThat(row, 404)
     return row
   }
@@ -1444,12 +539,7 @@ export function createResearch({
     const row = customSourceForOwner(ctx, body.id)
     requireThat(row.status === 'pending', 409)
     const time = stamp()
-    run(
-      "UPDATE research_sources SET status='approved', approved_by=?, approved_at=? WHERE id=? AND status='pending'",
-      ctx.uid,
-      time,
-      row.id,
-    )
+    repository.approveSource(row.id, ctx.uid, time)
     event(ctx, 'source_approve', 'source', row.id, row.owner)
     return { source: customSourceView({ ...row, status: 'approved', approved_by: ctx.uid, approved_at: time }, now(), ctx.uid) }
   }
@@ -1460,12 +550,7 @@ export function createResearch({
     const row = customSourceForOwner(ctx, body.id)
     requireThat(row.status === 'approved', 409)
     const time = stamp()
-    run(
-      "UPDATE research_sources SET status='retired', retired_by=?, retired_at=? WHERE id=? AND status='approved'",
-      ctx.uid,
-      time,
-      row.id,
-    )
+    repository.retireSource(row.id, ctx.uid, time)
     event(ctx, 'source_retire', 'source', row.id, row.owner)
     return {
       source: customSourceView({ ...row, status: 'retired', retired_by: ctx.uid, retired_at: time }, now(), ctx.uid),
@@ -1481,14 +566,13 @@ export function createResearch({
     requireThat(source, 404)
     requireThat(source.status === 'approved', 409)
     const time = stamp()
-    run(
-      'INSERT INTO research_source_checks(source_id,checked_by,checked_on,note,time) VALUES(?,?,?,?,?)',
-      source.id,
-      ctx.uid,
-      time.slice(0, 10),
+    repository.insertSourceCheck({
+      sourceId: source.id,
+      checkedBy: ctx.uid,
+      checkedOn: time.slice(0, 10),
       note,
       time,
-    )
+    })
     event(ctx, 'source_check', 'source', source.id, ctx.uid)
     return {
       id: source.id,
@@ -1506,20 +590,16 @@ export function createResearch({
     const label = cleanText(body.label, 200, { required: true, multiline: false })
     const note = cleanText(body.note, 1000)
     requireThat(url && label && note !== null, 400)
-    requireThat(!one('SELECT 1 FROM research_links WHERE id=?', id), 409)
-    requireThat(
-      !one('SELECT 1 FROM research_links WHERE owner=? AND url=?', ctx.uid, url),
-      409,
-    )
-    run(
-      'INSERT INTO research_links(id,owner,url,label,note,created_at) VALUES(?,?,?,?,?,?)',
+    requireThat(!repository.linkIdExists(id), 409)
+    requireThat(!repository.linkOwnerUrlExists(ctx.uid, url), 409)
+    repository.insertLink({
       id,
-      ctx.uid,
+      owner: ctx.uid,
       url,
       label,
       note,
-      stamp(),
-    )
+      createdAt: stamp(),
+    })
     event(ctx, 'link_save', 'link', id, ctx.uid)
     return { id, url, label, note }
   }
@@ -1527,9 +607,9 @@ export function createResearch({
   function linkDelete(ctx, body) {
     requireExact(body, ['kind', 'action', 'id'])
     requireThat(typeof body.id === 'string' && normalizeId(body.id), 400)
-    const row = one('SELECT * FROM research_links WHERE id=?', body.id)
+    const row = repository.getLink(body.id)
     requireThat(row && row.owner === ctx.uid, 404)
-    run('DELETE FROM research_links WHERE id=? AND owner=?', body.id, ctx.uid)
+    repository.deleteLink(body.id, ctx.uid)
     event(ctx, 'link_delete', 'link', body.id, ctx.uid)
     return { ok: true }
   }
@@ -1547,7 +627,7 @@ export function createResearch({
   function acknowledge(ctx, body) {
     requireExact(body, ['kind', 'action', 'id'])
     requireThat(Number.isSafeInteger(body.id) && body.id > 0, 400)
-    const row = one('SELECT * FROM research_messages WHERE id=?', body.id)
+    const row = repository.getMessage(body.id)
     requireThat(row, 404)
     requireThat(['feedback', 'correction'].includes(row.kind), 400)
     const access = threadAccess(ctx, row.thread_type, row.thread_id)
@@ -1559,12 +639,7 @@ export function createResearch({
       return { id: row.id, acknowledgedBy: ctx.uid, acknowledgedAt: row.acknowledged_at }
     requireThat(!row.acknowledged_by, 409)
     const time = stamp()
-    run(
-      'UPDATE research_messages SET acknowledged_by=?, acknowledged_at=? WHERE id=? AND acknowledged_by IS NULL',
-      ctx.uid,
-      time,
-      row.id,
-    )
+    repository.acknowledgeMessage(row.id, ctx.uid, time)
     event(ctx, 'acknowledge', row.thread_type, row.thread_id, access.owner)
     return { id: row.id, acknowledgedBy: ctx.uid, acknowledgedAt: time }
   }
@@ -1572,13 +647,8 @@ export function createResearch({
   function markRead(ctx, body) {
     requireExact(body, ['kind', 'action', 'threadType', 'threadId'])
     const access = threadAccess(ctx, body.threadType, body.threadId)
-    const last = one(
-      'SELECT coalesce(max(id),0) id FROM research_messages WHERE thread_type=? AND thread_id=?',
-      body.threadType,
-      body.threadId,
-    ).id
-    run(
-      'INSERT INTO research_reads(uid,thread_type,thread_id,last_read) VALUES(?,?,?,?) ON CONFLICT(uid,thread_type,thread_id) DO UPDATE SET last_read=excluded.last_read',
+    const last = repository.latestMessageId(body.threadType, body.threadId)
+    repository.markThreadRead(
       ctx.uid,
       body.threadType,
       body.threadId,
@@ -1586,28 +656,6 @@ export function createResearch({
     )
     event(ctx, 'mark_read', body.threadType, body.threadId, access.owner)
     return { lastRead: last }
-  }
-
-  function noteAdd(ctx, body) {
-    requireExact(body, ['kind', 'action', 'id', 'version', 'note'])
-    requireThat(Number.isSafeInteger(body.version) && body.version >= 1, 400)
-    const draft = requireDraft(ctx, body.id)
-    requireThat(draft.current_version === body.version, 409)
-    const note = cleanText(body.note, 2000, { required: true })
-    requireThat(note && note.length >= 5, 400)
-    const time = stamp()
-    const result = run(
-      'INSERT INTO research_notes(draft_id,version,author,role,note,time) VALUES(?,?,?,?,?,?)',
-      draft.id,
-      body.version,
-      ctx.uid,
-      ctx.role,
-      note,
-      time,
-    )
-    recordDraftEvent(draft.id, body.version, 'note', ctx, draft.state, draft.state, note)
-    event(ctx, 'note', 'draft', draft.id, draft.owner, note)
-    return { id: Number(result.lastInsertRowid) }
   }
 
   function taskCreate(ctx, body) {
@@ -1628,7 +676,7 @@ export function createResearch({
     const id =
       body.id === '' ? 'task-' + randomUUID().slice(0, 8) : normalizeId(body.id)
     requireThat(id && id.length >= 3, 400)
-    requireThat(!one('SELECT 1 FROM research_tasks WHERE id=?', id), 409)
+    requireThat(!repository.taskIdExists(id), 409)
     const title = cleanText(body.title, 200, { required: true, multiline: false })
     requireThat(title && title.length >= 3, 400)
     const description = cleanText(body.description, 2000)
@@ -1650,22 +698,21 @@ export function createResearch({
       body.sourceUrl === '' ? '' : officialSourceUrl(body.sourceUrl)
     requireThat(body.sourceUrl === '' || sourceUrl, 400)
     const time = stamp()
-    run(
-      'INSERT INTO research_tasks(id,title,description,type,assignee,priority,due,state,created_by,created_at,updated_at,draft_id,source_url,version) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,1)',
+    repository.insertTask({
       id,
       title,
       description,
-      body.type,
-      body.assignee,
-      body.priority,
+      type: body.type,
+      assignee: body.assignee,
+      priority: body.priority,
       due,
-      'assigned',
-      ctx.uid,
-      time,
-      time,
-      draftId || null,
-      sourceUrl || null,
-    )
+      state: 'assigned',
+      createdBy: ctx.uid,
+      createdAt: time,
+      updatedAt: time,
+      draftId,
+      sourceUrl,
+    })
     event(ctx, 'task_create', 'task', id, body.assignee, body.type)
     notify(ctx, 'task', id, 'task_assigned')
     return { id, version: 1, state: 'assigned' }
@@ -1684,7 +731,7 @@ export function createResearch({
     requireThat(typeof body.id === 'string' && normalizeId(body.id), 400)
     requireThat(Number.isSafeInteger(body.version) && body.version >= 1, 400)
     requireThat(TASK_TRANSITIONS.includes(body.transition), 400)
-    const task = one('SELECT * FROM research_tasks WHERE id=?', body.id)
+    const task = repository.getTask(body.id)
     requireThat(
       task && (isSupervisor(ctx) || task.assignee === ctx.uid),
       404,
@@ -1715,16 +762,15 @@ export function createResearch({
     const time = stamp()
     const feedback =
       body.transition === 'request_changes' ? note : task.feedback || ''
-    run(
-      'UPDATE research_tasks SET state=?, version=?, updated_at=?, draft_id=?, feedback=? WHERE id=? AND version=?',
-      nextState,
-      task.version + 1,
-      time,
-      draftId || null,
+    repository.updateTask({
+      id: task.id,
+      expectedVersion: body.version,
+      state: nextState,
+      version: task.version + 1,
+      updatedAt: time,
+      draftId,
       feedback,
-      task.id,
-      body.version,
-    )
+    })
     event(
       ctx,
       'task_' + body.transition,
@@ -1746,23 +792,10 @@ export function createResearch({
     requireThat(typeof body.item === 'string', 400)
     requireThat(onboardingChecklist.some((entry) => entry.id === body.item), 400)
     requireThat(typeof body.done === 'boolean', 400)
-    if (body.done)
-      run(
-        'INSERT INTO research_progress(uid,item,done_at) VALUES(?,?,?) ON CONFLICT(uid,item) DO UPDATE SET done_at=excluded.done_at',
-        ctx.uid,
-        body.item,
-        stamp(),
-      )
-    else
-      run(
-        'DELETE FROM research_progress WHERE uid=? AND item=?',
-        ctx.uid,
-        body.item,
-      )
+    if (body.done) repository.setProgress(ctx.uid, body.item, stamp())
+    else repository.deleteProgress(ctx.uid, body.item)
     event(ctx, 'onboarding', 'progress', ctx.uid, ctx.uid)
-    const done = all('SELECT item FROM research_progress WHERE uid=?', ctx.uid).map(
-      (row) => row.item,
-    )
+    const done = repository.listProgress(ctx.uid)
     return {
       checklist: guidelineProgress(done),
       onboardingComplete: done.length === onboardingChecklist.length,
@@ -1773,7 +806,7 @@ export function createResearch({
     requireExact(body, ['kind', 'action', 'task'])
     requireThat(ASSISTANT_TASKS.includes(body.task), 400)
     event(ctx, 'assistant', 'assistant', 'unavailable', ctx.uid)
-    return { ...assistantStatus(), task: body.task }
+    return { ...readModels.assistantStatus(), task: body.task }
   }
 
   function catalog(ctx, body) {
@@ -1844,21 +877,14 @@ export function createResearch({
     requireThat(body.kind === 'research', 400)
     requireThat(typeof body.action === 'string', 400)
     requireCapability(ctx, 'research.access')
-    const time = stamp()
-    run(
-      'INSERT INTO research_members(uid,role,first_seen,last_seen) VALUES(?,?,?,?) ON CONFLICT(uid) DO UPDATE SET role=excluded.role,last_seen=excluded.last_seen',
-      ctx.uid,
-      ctx.role,
-      time,
-      time,
-    )
+    repository.touchMember(ctx.uid, ctx.role, stamp())
     const action = body.action
     if (!Object.hasOwn(ACTION_POLICY, action)) requireThat(false, 400)
     authorizeAction(ctx, action)
     if (action === 'read') {
       requireExact(body, ['kind', 'action', 'view'])
       requireThat(typeof body.view === 'string', 400)
-      return readView(ctx, body.view)
+      return readModels.readView(ctx, body.view)
     }
     if (action === 'catalog') return catalog(ctx, body)
     if (action === 'checks') return draftChecks(ctx, body)
@@ -1876,7 +902,7 @@ export function createResearch({
         unread: unreadCount(ctx.uid, body.threadType, body.threadId),
       }
     }
-    if (action === 'report') return buildReport(ctx, body)
+    if (action === 'report') return readModels.buildReport(ctx, body)
     if (action === 'assistant') return assistant(ctx, body)
     if (action === 'create') return createDraft(ctx, body, false)
     if (action === 'discover') return createDraft(ctx, body, true)
