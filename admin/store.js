@@ -1,5 +1,6 @@
 import { inspectPolicy } from './services.js'
 import { accounts } from './accounts.js'
+import { createResearch } from './research.js'
 import { DatabaseSync } from 'node:sqlite'
 import { execFile } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
@@ -73,7 +74,7 @@ async function sanitizeImage(value) {
   return 'data:image/png;base64,' + clean.toString('base64')
 }
 
-function validate(kind, key, data, complete) {
+function validate(kind, key, data, complete, approvedSources = []) {
   if (kind === 'theme' && data && !Object.hasOwn(data, 'surface'))
     data.surface = '#ffffff'
   if (kind === 'image')
@@ -133,10 +134,13 @@ function validate(kind, key, data, complete) {
   }
   if (kind === 'scholarship' && complete) {
     requireThat(
-      researchScholarships.some(
+      (researchScholarships.some(
         (row) =>
           row.sourceUrl === data.source && row.provider === data.provider,
-      ) &&
+      ) ||
+        approvedSources.some(
+          (row) => row.url === data.source && row.provider === data.provider,
+        )) &&
         data.evidence.trim().length >= 20 &&
         data.decision === 'source checked' &&
         data.deadline >= today() &&
@@ -148,7 +152,8 @@ function validate(kind, key, data, complete) {
   }
 }
 
-export function openStudio(path) {
+export function openStudio(path, options = {}) {
+  const now = options.now ?? (() => new Date())
   const db = new DatabaseSync(path)
   db.exec(`CREATE TABLE IF NOT EXISTS daily(day TEXT,action TEXT,n INTEGER,PRIMARY KEY(day,action));
  CREATE TABLE IF NOT EXISTS revisions(
@@ -170,7 +175,19 @@ export function openStudio(path) {
       .map((r) => ({ ...r, data: JSON.parse(r.data) }))
   function projected(r) {
     try {
-      validate(r.kind, r.id, r.data, true)
+      validate(
+        r.kind,
+        r.id,
+        r.data,
+        true,
+        r.kind === 'scholarship'
+          ? db
+              .prepare(
+                "SELECT url,provider FROM research_sources WHERE status IN ('approved','retired')",
+              )
+              .all()
+          : [],
+      )
     } catch {
       return false
     }
@@ -450,10 +467,95 @@ export function openStudio(path) {
       throw error
     }
   }
+  const research = createResearch({
+    db,
+    log,
+    requireThat,
+    now,
+    // Publishing a research record reuses the existing Admin Studio revision
+    // store and scholarship validation. The caller owns the transaction.
+    publishScholarship({ id, data, author, actor, time }) {
+      validate(
+        'scholarship',
+        id,
+        data,
+        true,
+        db
+          .prepare("SELECT url,provider FROM research_sources WHERE status='approved'")
+          .all(),
+      )
+      requireThat(
+        !db
+          .prepare(
+            "SELECT 1 FROM (SELECT * FROM latest WHERE state!='archived' UNION ALL SELECT * FROM live) WHERE kind='scholarship' AND id!=? AND json_extract(data,'$.source')=?",
+          )
+          .get(id, data.source),
+        409,
+      )
+      const live = db
+        .prepare("SELECT * FROM live WHERE kind='scholarship' AND id=?")
+        .get(id)
+      let version = db
+        .prepare(
+          "SELECT coalesce(max(version),0) v FROM revisions WHERE kind='scholarship' AND id=?",
+        )
+        .get(id).v
+      if (live) {
+        version += 1
+        db.prepare('INSERT INTO revisions VALUES(?,?,?,?,?,?,?,?)').run(
+          'scholarship',
+          id,
+          version,
+          'archived',
+          live.author,
+          actor,
+          time,
+          JSON.stringify(live.data),
+        )
+        log(actor, 'replaced', id)
+      }
+      version += 1
+      db.prepare('INSERT INTO revisions VALUES(?,?,?,?,?,?,?,?)').run(
+        'scholarship',
+        id,
+        version,
+        'published',
+        author,
+        actor,
+        time,
+        JSON.stringify(data),
+      )
+      return { version }
+    },
+    archiveScholarship(id, actor, time) {
+      const live = db
+        .prepare("SELECT * FROM live WHERE kind='scholarship' AND id=?")
+        .get(id)
+      if (!live) return null
+      const version =
+        db
+          .prepare(
+            "SELECT coalesce(max(version),0) v FROM revisions WHERE kind='scholarship' AND id=?",
+          )
+          .get(id).v + 1
+      db.prepare('INSERT INTO revisions VALUES(?,?,?,?,?,?,?,?)').run(
+        'scholarship',
+        id,
+        version,
+        'archived',
+        live.author,
+        actor,
+        time,
+        JSON.stringify(live.data),
+      )
+      return { version }
+    },
+  })
   return {
     count,
     snapshot,
     search,
+    research: research.handle,
     ...accounts(db, log, requireThat),
     read,
     change,

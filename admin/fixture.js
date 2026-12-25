@@ -1,7 +1,7 @@
 import { openStudio } from './store.js'
 import { studioServer } from './http.js'
 import { once } from 'node:events'
-export async function fixture(port = 0) {
+export async function fixture(port = 0, storeOptions = {}) {
   if (
     process.env.NODE_ENV === 'production' ||
     process.env.RENDER ||
@@ -9,7 +9,7 @@ export async function fixture(port = 0) {
   )
     throw Error('Local tests only')
   const projectId = 'demo-bursyar'
-  const store = openStudio(':memory:')
+  const store = openStudio(':memory:', storeOptions)
   let origin
   const verify = async (uid) => {
     if (['invalid', 'revoked'].includes(uid)) throw Error()
@@ -22,7 +22,9 @@ export async function fixture(port = 0) {
         uid,
       )
         ? 'super'
-        : uid,
+        : ['researcher2', 'researcher3'].includes(uid)
+          ? 'researcher'
+          : uid,
       auth_time:
         Math.floor(Date.now() / 1000) -
         (uid === 'stale' ? 600 : uid === 'expired' ? 1801 : 0),
@@ -55,6 +57,7 @@ export async function fixture(port = 0) {
   listener.on('request', handler.listeners('request')[0])
   return {
     origin,
+    store,
     close() {
       listener.close()
       store.close()

@@ -18,7 +18,18 @@ export async function copyVerified(source, destination) {
         check.prepare('PRAGMA integrity_check').get().integrity_check !== 'ok'
       )
         throw Error('Backup integrity')
-      for (const table of ['events', 'revisions', 'blocked', 'requests'])
+      for (const table of [
+        'events',
+        'revisions',
+        'blocked',
+        'requests',
+        'research_drafts',
+        'research_draft_versions',
+        'research_sources',
+        'research_tasks',
+        'research_messages',
+        'research_events',
+      ])
         check.prepare('SELECT 1 FROM ' + table + ' LIMIT 1').get()
     } finally {
       check.close()

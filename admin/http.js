@@ -91,6 +91,8 @@ export function studioServer({
           (role === 'super' || Object.hasOwn(groups, role)),
         403,
       )
+      const researchRole =
+        role === 'super' ? 'owner' : role === 'researcher' ? 'researcher' : null
       const kinds =
         role === 'super'
           ? ['edition', 'services', ...Object.values(groups).flat()]
@@ -124,12 +126,28 @@ export function studioServer({
           kinds,
           expires: (token.auth_time + 1800) * 1000,
           directory: !!directory,
+          research: researchRole,
         }
       else {
-        requireThat(kinds.includes(kind), 403)
         const recent =
           Number.isInteger(token.auth_time) &&
           Math.abs(Date.now() / 1000 - token.auth_time) <= 300
+        if (kind === 'research') {
+          // Research Studio is a separate least-privilege workspace on the same
+          // session, store, audit and publication pipeline. Researchers never
+          // receive Admin Studio content kinds.
+          requireThat(researchRole, 403)
+          result = await store.research(
+            {
+              uid,
+              role,
+              recent,
+              mfa: !!token.firebase?.sign_in_second_factor,
+            },
+            body,
+          )
+        } else {
+        requireThat(kinds.includes(kind), 403)
         if (kind === 'scholarship' && action === 'search' && count === 6) {
           store.log(uid, 'search', 'scholarship')
           result = store.search(body)
@@ -170,6 +188,7 @@ export function studioServer({
           if (['publish', 'approve', 'archive'].includes(action))
             requireThat(token.firebase?.sign_in_second_factor, 403)
           result = await store.change({ uid, role }, body)
+        }
         }
       }
       res.end(JSON.stringify(result))

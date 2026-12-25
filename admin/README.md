@@ -2,6 +2,8 @@
 
 **Current release decision — no-go for hosting.** See [Mission 02](MISSION-02.md) for current setup commands, capability matrix, API additions, security review, test results and recovery steps. It supersedes the historical baseline below.
 
+The research workspace added on branch `work/bursyar-research-studio` is documented in [Research Studio](research-studio/README.md). It is an isolated local milestone and is not part of a production release.
+
 ## Mission 01 • implementation proposal and acceptance gates
 
 Baseline main c0b52e9 (#183). Owner selected main over the historical hero branch and #194. Reviewed the 29 open PR summaries and file lists. Avoid coupling to #198 OCR, #197 proxy trust, #195/#191 admission, #193 language integration, #166 research maintenance and #178 Firebase changes. No AGENTS.md. Vite serves the browser modules on Vercel. Render hosts the Node gateway. Firestore denies client writes, and the private server stores are separate. Reuse engine/auth.js, research freshness functions, approved fonts and EN/FA/PS directions.
