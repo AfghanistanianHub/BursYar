@@ -22,7 +22,7 @@ Research Studio is a second workspace inside the existing Admin Studio. It does 
 | `admin/web/ui.js` | Mounts the research workspace after sign-in, adds header workspace switch for the owner, keeps admin modules unchanged for other roles, propagates HTTP status on API errors |
 | `admin/web/index.html`, `admin/web/style.css` | Workspace name/switch in the header and research CSS using the brand palette |
 | `admin/research.test.js` | Server/API tests (authorization, lead matrix, legacy/Admin denials, workflow, backup, integrity) |
-| `admin/emulator.mjs` | Auth emulator lifecycle test (invitation-only, MFA, roles, suspension, revocation, dual control, lead review) |
+| `admin/emulator.mjs` | Auth emulator lifecycle test (role-claim gate, phone second-factor MFA, roles, suspension, revocation, dual control, lead review) |
 | `admin/firestore-emulator.mjs` | Firestore rules emulator test (publication read rule, deny private/writes) |
 | `admin/storage-emulator.mjs` | Storage rules emulator test (deny-all media/student docs) |
 | `admin/runtime.js` | Fail-closed runtime gate; `stagingProject = null` until owner approval |

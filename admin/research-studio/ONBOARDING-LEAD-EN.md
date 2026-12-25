@@ -159,7 +159,7 @@ The Reports view uses recorded research events only. It does not guess activity.
 - **Submissions reviewed:** approve and request_changes actions.
 - **Approved research:** owner approvals.
 - **Returned submissions:** request_changes actions.
-- **Sources verified:** source_check actions recorded by the source owner's researcher account.
+- **Sources verified:** human source_check actions logged by that account (researcher, Verification Lead or owner).
 - **Published records contributed:** publication events.
 - **Quality panel:** stated vs linked requirements, unknown requirement count, evidence coverage and active drafts.
 - **Outstanding tasks:** total, overdue and counts by task state.

@@ -11,7 +11,7 @@
 - Audited research, scholarship, admin, publication, backup and account endpoints; closed legacy authorization exposure; enforced deny-by-default server-side authorization.
 - Implemented final role matrix: Project Owner (`super`), Verification Lead (`lead`), Researcher (`researcher`); unknown/read-only reviewer roles default-denied. Added lead API/UI support, supervisor review flow and trilingual role label.
 - Removed legacy Admin Studio `scholarship` kind for every role, removed legacy scholarship search route, added HTTP and store denials, and updated tests to assert the corrected model.
-- Enforced verified email, global MFA for `super`/`lead`, server-side role/token validation, session age (30 min), recent auth (5 min), suspension, role removal/grant, refresh-token revocation, existing-session invalidation, emergency deny and cross-workspace isolation.
+- Enforced verified email, global MFA presence for `super`/`lead` (emulator verifies phone second factor and denies no-factor tokens), server-side role/token validation, session age (30 min), recent auth (5 min), suspension, role removal/grant, refresh-token revocation, existing-session invalidation, emergency deny and cross-workspace isolation.
 - Added and ran Auth emulator lifecycle test, Firestore rules emulator test, Storage rules emulator test, static rules tests, expanded API/unit authorization tests and backup compatibility tests.
 - Resolved Audit view keyboard-navigation regression by rendering the read-only log in a focusable named region; both browser suites pass without weakening assertions.
 - Updated Research browser checks for lead read-only boundary, expired session and logout during in-flight request.
@@ -25,9 +25,9 @@
 1. **Legacy researcher scholarship API exposure (release blocker):** inherited `researcher` role held legacy `kind: 'scholarship'` and could call legacy search/mutation routes directly. Fixed: removed kind from every role, removed search route, denied at HTTP and `store.change()`, rewrote legacy tests to assert 403.
 2. **Incomplete privileged MFA enforcement:** MFA was checked only on selected actions. Fixed: `super` and `lead` tokens require `firebase.sign_in_second_factor` globally; `weak`/`leadweak` tokens denied at session.
 3. **Missing supervisor role / ambiguous reviewer boundary:** added `lead` with supervisor-only capabilities and no authoring/owner powers; read-only reviewer explicitly not implemented and returns 403.
-4. **Firestore/Storage verification blocker:** local Java 21 JRE enabled emulators; added Firestore rules emulator (252 checks) and Storage deny-all rules/emulator (5 checks); static rule tests added.
+4. **Firestore/Storage verification blocker:** local Java 21 JRE enabled emulators; added Firestore rules emulator (252 checks) and Storage deny-all rules/emulator (10 checks: anonymous and authenticated contexts, each rejected with `storage/unauthorized`); static rule tests added.
 5. **Audit view Tab failure:** focusable named `role="region"` wrapper fixed keyboard focus; existing assertion retained and passes.
-6. **Lifecycle coverage gaps:** Auth emulator script now covers invitation-only sign-up denial, unverified email denial, MFA, role matrix, forged fields, dual-control lifecycle, token revocation, fresh sign-in, lead review and isolation.
+6. **Lifecycle coverage gaps:** Auth emulator script now covers role-claim-gated access (direct Auth emulator sign-up succeeds but a no-claim account gets 403 from Studio), unverified email denial, second-factor MFA (phone factor in emulator), role matrix, forged fields, dual-control lifecycle, token revocation, fresh sign-in, lead review and isolation. Public sign-up disabling in the Firebase project is not testable in the emulator and remains a staging setting.
 7. **Direct API/workflow bypass tests:** added forged-field, legacy/Admin role denial, lead boundary, material-change approval invalidation and backup partial-table rejection tests.
 
 Open/unverified boundaries: no live Firebase check, no hosted staging check, real account operations emulator-only, no human penetration test, no native-language review.
@@ -71,32 +71,35 @@ Environment: Node v24.22.1, npm 11.19.1, Linux container, 2026-12-25. Chromium H
 | Deterministic evaluation | `npm run test:evaluation` | Exit 0; 60 checks passed; offline fixture mode; `liveMetaVerified: false` |
 | Studio build | `npm run studio:build` | Exit 0 |
 | Main build | `npm run build` | Exit 0 |
-| Auth emulator | `npm run studio:auth` | Exit 0; browser SDK PASS + lifecycle PASS |
+| Auth emulator | `npm run studio:auth` | Exit 0; browser SDK PASS + role-claim-gated lifecycle PASS (phone second factor; direct sign-up no-claim account denied by Studio) |
 | Firestore rules emulator | `npm run studio:firestore` | Exit 0; 252 checks passed |
-| Storage rules emulator | `npm run studio:storage` | Exit 0; 5 checks passed |
+| Storage rules emulator | `npm run studio:storage` | Exit 0; 10 checks passed (anonymous + authenticated, `storage/unauthorized`) |
 | Rules static tests | `node --test tests/firebase-rules.test.js` | 5/5 passed |
 | Existing Auth+Firestore emulator suite | `npm run test:emulator` | Exit 0; 58 checks passed |
 | Admin browser regression | `node admin/browser.mjs` (public test edition 4191) | Exit 0; 10 modules × 6 widths × EN/FA/PS; edition iframe; Audit Tab held; mobile draft/review passed |
 | Research browser + axe | `node admin/research-browser.mjs` | Exit 0; `RESEARCH_BROWSER_OK`; 61 axe runs; 30 view/language width groups; lead, expired-session and in-flight logout checks passed |
+| GitHub Actions `verify` job | PR #201 CI | **FAIL (inherited)**: `npm audit --omit=dev` exits 1 on `parse5@8.0.1` high advisory GHSA-wp8c-jm64-5g84; reproduced locally. Not suppressed or silently upgraded. See TEST-RESULTS.md |
 
-Skipped (5, pre-existing in this environment; not claimed passed): two Presidio tests, one Crawl4AI test, two Docling tests (real optional runtimes/fixtures absent).
+Skipped (5, pre-existing in this environment; not claimed passed): two Presidio tests, one Crawl4AI test, two Docling tests (real optional runtimes/fixtures absent). The independent Mission 02 audit reviewed commit `8ca84ee`; findings were fixed in the follow-up commit (lead feedback dashboard regression + test, Storage emulator specificity/authenticated context, truthful emulator wording, `app.js` non-TOTP guard, source-check doc wording, closure-state cleanup). Remaining design debt (large closures, duplicated capability checks, CI `parse5` advisory) is recorded below.
 
 Evidence files: [TEST-RESULTS.md](TEST-RESULTS.md), [SECURITY-REVIEW.md](SECURITY-REVIEW.md), [screenshots/](screenshots/). Logs were kept in ignored `.work/` during verification.
 
 ## 5. Remaining blockers
 
 1. No owner-approved non-production Firebase project, staging origin, credentials, access path or budget; staging is not deployed. `admin/runtime.js` keeps `stagingProject = null`; server origin is loopback-only.
-2. Real Firebase/staging verification not possible without that project: live TOTP enrollment/challenge, live token revocation, live Identity Toolkit and hosted staging checks remain unverified.
+2. Real Firebase/staging verification not possible without that project: live TOTP enrollment/challenge (emulator covers phone second factor only), live public-sign-up disabled setting, live token revocation, live Identity Toolkit and hosted staging checks remain unverified.
 3. Real account lifecycle (`admin/accounts.js`) is emulator-only and returns 503 elsewhere. Real collaborator onboarding/offboarding needs an owner-approved Auth Admin runbook or separately reviewed change.
 4. Independent human security review, native Dari/Pashto review (including `ONBOARDING-LEAD-FA.md`), assistive-technology/WCAG audit and owner sign-off are outstanding.
 5. PR #199 is not merged; this branch is stacked on it.
 6. Five optional runtime tests are skipped in this environment.
+7. GitHub Actions `verify` fails at `npm audit --omit=dev` on the inherited production dependency `parse5@8.0.1` (high advisory GHSA-wp8c-jm64-5g84); remediation requires an owner-approved dependency update.
+8. The GitHub integration token returned HTTP 403 when updating the PR #201 body; all Mission 02 evidence is in the pushed commit, `admin/research-studio/MISSION-02.md` and (if write scope allows) a PR comment. The PR body still shows the old pre-Mission-02 text.
 
 ## 6. Staging configuration and estimated costs
 
 Plan and exact gate: [STAGING.md](STAGING.md) and [staging.env.example](staging.env.example). Summary:
 
-- Dedicated non-production Firebase project; Auth Email/Password only, public sign-up off, verified email, TOTP MFA for `super`/`lead`; Firestore `firestore.rules`; Storage disabled or deny-all `storage.rules`.
+- Dedicated non-production Firebase project; Auth Email/Password only, public sign-up off (Console setting, not emulator-verified), verified email, MFA required for `super`/`lead` with **TOTP as the staging enrollment policy** (server enforces presence of `firebase.sign_in_second_factor`; browser login supports TOTP and rejects a phone-only hint); Firestore `firestore.rules`; Storage disabled or deny-all `storage.rules`.
 - Server on loopback behind owner-approved TLS reverse proxy/VPN/allowlist; separate `STUDIO_HOME`; `STUDIO_MODE=staging`; no `FIREBASE_AUTH_EMULATOR_HOST`, no Vercel/Render, no `NODE_ENV=production`; service credentials only in host secret store.
 - Synthetic records and named test identities only; no production student data.
 - Required code gate before staging: set `stagingProject` in `admin/runtime.js` and exact approved HTTPS `origin` in `admin/server.js` (plus origin/CSP allowlist updates) in a reviewed change. Do not enable by env alone.

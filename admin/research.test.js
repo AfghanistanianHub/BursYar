@@ -221,7 +221,7 @@ test('researcher authorization, role separation and session boundaries', async (
 })
 
 test('source URL security, safe onboarding, duplicate detection and freshness', async (t) => {
-  const { call, f } = await client(t)
+  const { call } = await client(t)
   const unsafe = [
     'http://example.edu/apply',
     'https://user:pass@example.edu/apply',
@@ -342,8 +342,6 @@ test('source URL security, safe onboarding, duplicate detection and freshness', 
   const refreshed = await timed.call('researcher', { kind: 'research', action: 'read', view: 'sources' })
   assert.equal(refreshed.sources.find((s) => s.id === oldSource.id).freshness, 'fresh')
   assert.ok(refreshed.sources.some((s) => s.catalog && s.freshness !== 'fresh'))
-  // Unused store reference keeps the fixture contract explicit.
-  assert.ok(f)
 })
 
 test('draft validation, unknown semantics, conflicts and evidence links', async (t) => {
@@ -647,6 +645,18 @@ test('verification lead reviews and verifies sources without owner-only powers',
     await call('lead', { kind: 'research', action, id: 'lead-review', version: 1 }, 403)
   // Lead asks for changes; researcher revises and resubmits; lead still cannot approve.
   await call('lead', { kind: 'research', action: 'request_changes', id: 'lead-review', version: 1, note: 'Add the missing residency evidence.' })
+  // Lead corrections and comments must appear in the researcher dashboard and
+  // be acknowledgeable, just like owner feedback.
+  const leadFeedback = await call('researcher', { kind: 'research', action: 'read', view: 'dashboard' })
+  const leadCorrection = leadFeedback.recentFeedback.find((m) => m.kind === 'correction' && m.threadTitle === 'lead-review')
+  assert.equal(leadCorrection?.authorRole, 'lead')
+  assert.ok(leadFeedback.recentFeedback.some((m) => m.kind === 'comment' && m.authorRole === 'lead' && m.threadTitle === 'lead-review'))
+  const leadThread = await call('researcher', { kind: 'research', action: 'thread', threadType: 'draft', threadId: 'lead-review' })
+  const leadCorrectionMessage = leadThread.messages.find((m) => m.kind === 'correction' && m.authorRole === 'lead')
+  assert.equal(leadCorrectionMessage?.canAcknowledge, true)
+  await call('researcher', { kind: 'research', action: 'acknowledge', id: leadCorrectionMessage.id })
+  const leadThreadAfter = await call('researcher', { kind: 'research', action: 'thread', threadType: 'draft', threadId: 'lead-review' })
+  assert.equal(leadThreadAfter.messages.find((m) => m.id === leadCorrectionMessage.id).acknowledgedBy, 'researcher')
   await call('researcher', {
     kind: 'research',
     action: 'save',

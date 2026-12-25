@@ -3,7 +3,7 @@
 **Status: NOT DEPLOYED. Awaiting owner authorization.**
 Research Studio is not connected to any live Firebase project, public host, domain or production service. `admin/runtime.js` keeps `stagingProject = null`, so the server fails closed for every project except the local disposable `demo-bursyar` edition.
 
-This document defines the staging configuration to apply only after the Project Owner approves the exact project, host and access path. No production data, production Firebase settings, DNS or public hosting are changed by this plan.
+This document defines the staging configuration to apply only after the Project Owner approves the exact project, host and access path. **This PR supplies only the plan and placeholder environment template, not an executable staging configuration:** the reviewed code changes for `stagingProject`, the exact API `origin`, and CSP/origin allowlists are intentionally left to the owner-approved staging change. No production data, production Firebase settings, DNS or public hosting are changed by this plan.
 
 ## 1. Isolation rules
 
@@ -66,7 +66,7 @@ Build with `npm run studio:build` (after the owner-approved origin change). Serv
 
 ### Firebase project settings
 
-- Authentication: Email/Password provider only, public sign-up disabled. Require verified email. Require TOTP second factor for `super` and `lead` accounts (the server rejects tokens without `firebase.sign_in_second_factor` for those roles).
+- Authentication: Email/Password provider only, public sign-up **disabled** (this is a Firebase Console project setting; the local emulator cannot prove it). Require verified email. Require an MFA second factor for `super` and `lead` accounts: the server rejects tokens without `firebase.sign_in_second_factor` for those roles. **TOTP is the required staging enrollment policy and browser login currently supports TOTP**; the server accepts any configured second factor, so a phone-only privileged account would fail Studio browser login. Do not use phone-only MFA for Studio accounts.
 - Firestore: deploy `firestore.rules`. The rules allow only public reads of `scholarships` rows with `status == 'published'`; all writes and all other collections are denied. The server uses SQLite, not client Firestore, for Research Studio.
 - Storage: deploy `storage.rules` (deny all client reads and writes). Do not use Firebase Storage buckets for student documents or research evidence.
 - Do not enable production SMS/phone billing unless the owner approves a separate phone-MFA policy. TOTP is the recommended second factor.
@@ -86,7 +86,7 @@ Copy [staging.env.example](staging.env.example) to the host secret/config store 
 ## 4. Verification required after staging starts
 
 1. `checkRuntime` accepts only the approved staging project and rejects `demo-bursyar` if policy requires; confirm production project IDs are rejected.
-2. Sign-in with a staging test owner works only after TOTP. A token without the second factor returns 403.
+2. Sign-in with a staging test owner works only after TOTP enrollment/challenge. A token without the second factor returns 403. Confirm public sign-up is disabled in the staging Firebase project console.
 3. A staging researcher session cannot call Admin Studio kinds, legacy scholarship actions or any account endpoint (expect 403/404).
 4. Direct Firestore reads/writes and Storage reads/writes with staging test accounts fail per rules. Confirm published-only rule and no write access.
 5. Network test from a non-allowlisted address fails at the proxy.

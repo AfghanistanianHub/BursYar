@@ -33,6 +33,7 @@ async function login(email, password) {
     if (e.code !== 'auth/multi-factor-auth-required') throw e
     const resolver = getMultiFactorResolver(auth, e)
     const factor = resolver.hints.find((h) => h.factorId === 'totp')
+    if (!factor) throw Error('TOTP factor required')
     await resolver.resolveSignIn(
       TotpMultiFactorGenerator.assertionForSignIn(factor.uid, prompt('TOTP')),
     )

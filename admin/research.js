@@ -153,9 +153,9 @@ export function createResearch({
     requireThat(isSupervisor(ctx), 403)
     if (mfa) requireThat(ctx.mfa === true, 403)
   }
-  // Final decisions (approval, publication, archive, reverification, task
-  // finalization) remain owner-only. The verification lead can verify sources,
-  // review submissions, request changes, add notes and manage tasks.
+  // Final decisions (approval, publication, archive, reverification) remain
+  // owner-only. The verification lead can verify sources, review submissions,
+  // request changes, add notes, create tasks and decide submitted tasks.
   const needOwner = (ctx, mfa = false) => {
     requireThat(ctx.role === 'super', 403)
     if (mfa) requireThat(ctx.mfa === true, 403)
@@ -227,7 +227,7 @@ export function createResearch({
     }
   }
 
-  function customSourceView(row, date) {
+  function customSourceView(row, date, viewerUid) {
     const human = lastCheck(row.id)
     const freshness =
       row.status === 'approved'
@@ -250,16 +250,13 @@ export function createResearch({
       lastCheckedAt: human?.checked_on ?? null,
       lastCheckedBy: human ? 'human_source_check' : null,
       notes: row.notes,
-      mine: !!row.owner && row.owner === currentUid,
+      mine: !!row.owner && row.owner === viewerUid,
       owner: row.owner,
       createdAt: row.created_at,
       approvedAt: row.approved_at ?? null,
       retiredAt: row.retired_at ?? null,
     }
   }
-  // Set for the duration of one request so view helpers know the viewer.
-  let currentUid = ''
-
   function customSourceVisible(ctx, row) {
     if (isSupervisor(ctx)) return true
     return row.owner === ctx.uid || ['approved', 'retired'].includes(row.status)
@@ -279,9 +276,7 @@ export function createResearch({
     }
     const row = one('SELECT * FROM research_sources WHERE id=?', id)
     if (!row || !customSourceVisible(ctx, row)) return null
-    const view = customSourceView(row, date)
-    view.mine = row.owner === ctx.uid
-    return view
+    return customSourceView(row, date, ctx.uid)
   }
 
   function visibleSources(ctx, date = now()) {
@@ -291,9 +286,7 @@ export function createResearch({
     })
     for (const row of all('SELECT * FROM research_sources ORDER BY created_at, id')) {
       if (!customSourceVisible(ctx, row)) continue
-      const view = customSourceView(row, date)
-      view.mine = row.owner === ctx.uid
-      output.push(view)
+      output.push(customSourceView(row, date, ctx.uid))
     }
     return output
   }
@@ -1013,7 +1006,7 @@ export function createResearch({
       const draftThreads = data.map(({ row }) => row.id)
       for (const draftId of draftThreads) {
         for (const item of threadMessages(ctx, 'draft', draftId)) {
-          if (!item.mine && item.authorRole === 'super')
+          if (!item.mine && ['super', 'lead'].includes(item.authorRole))
             feedback.push({
               ...item,
               threadTitle: drafts.find((row) => row.id === draftId)?.id,
@@ -1022,7 +1015,7 @@ export function createResearch({
       }
       for (const task of tasks) {
         for (const item of threadMessages(ctx, 'task', task.id)) {
-          if (!item.mine && item.authorRole === 'super')
+          if (!item.mine && ['super', 'lead'].includes(item.authorRole))
             feedback.push({ ...item, threadTitle: task.title })
         }
       }
@@ -1585,8 +1578,7 @@ export function createResearch({
       row.id,
     )
     event(ctx, 'source_approve', 'source', row.id, row.owner)
-    currentUid = ctx.uid
-    return { source: customSourceView({ ...row, status: 'approved', approved_by: ctx.uid, approved_at: time }, now()) }
+    return { source: customSourceView({ ...row, status: 'approved', approved_by: ctx.uid, approved_at: time }, now(), ctx.uid) }
   }
 
   function sourceRetire(ctx, body) {
@@ -1604,9 +1596,8 @@ export function createResearch({
       row.id,
     )
     event(ctx, 'source_retire', 'source', row.id, row.owner)
-    currentUid = ctx.uid
     return {
-      source: customSourceView({ ...row, status: 'retired', retired_by: ctx.uid, retired_at: time }, now()),
+      source: customSourceView({ ...row, status: 'retired', retired_by: ctx.uid, retired_at: time }, now(), ctx.uid),
     }
   }
 
@@ -2010,7 +2001,6 @@ export function createResearch({
   }
 
   async function handle(ctx, body) {
-    currentUid = ctx.uid
     requireThat(body && typeof body === 'object' && !Array.isArray(body), 400)
     requireThat(body.kind === 'research', 400)
     requireThat(typeof body.action === 'string', 400)

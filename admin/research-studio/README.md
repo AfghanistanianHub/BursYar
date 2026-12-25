@@ -11,7 +11,7 @@ The work is on branch `work/bursyar-research-studio` and targets `work/bursyar-a
 - Closed legacy `kind: 'scholarship'` Admin Studio access for every role, including owner; removed the legacy search route; added HTTP and store denials and updated tests to assert denial.
 - Added `studioRole: 'lead'` (Verification Lead) with server-enforced supervisor scope: reads all research work, approves/retires sources, requests changes, adds notes, creates and transitions tasks, but cannot author drafts, approve, publish, archive or reverify. Read-only reviewer is not implemented and returns 403.
 - Enforced MFA globally for `super` and `lead` sessions. Researchers have no Admin Studio kinds.
-- Verified Auth lifecycle, Firestore rules and Storage rules in local Firebase emulators (invitation-only signup, verified email, MFA, suspension, role removal/grant, token revocation, existing-session invalidation, cross-workspace isolation, published-only public reads, deny-all private writes/storage).
+- Verified Auth lifecycle, Firestore rules and Storage rules in local Firebase emulators (role-claim-gated access, direct emulator sign-up without claim denied by Studio, verified email, phone second-factor MFA, suspension, role removal/grant, token revocation, existing-session invalidation, cross-workspace isolation, published-only public reads, deny-all private writes/storage; public sign-up disabling and TOTP enrollment are staging-only checks).
 - Fixed the inherited Audit view Tab regression with a focusable named region; both Admin Studio and Research Studio browser suites pass.
 - Added protected staging configuration template and owner-approval gate; not deployed.
 - Added English and Dari Verification Lead onboarding packages (Dari requires native review).

@@ -134,7 +134,6 @@ try {
   const student = await identity()
   const unverified = await identity('researcher', false)
   const unverifiedOwner = await identity('super', false, false, '+16505550119')
-  const uninvitedResearcher = await identity('researcher', true, false, '+16505550118')
   assert.equal(await student.session(), 403)
   assert.equal(await unverified.session(), 403)
   assert.equal(await unverifiedOwner.session(), 403)
@@ -142,9 +141,11 @@ try {
   const unknown = await identity('unknown')
   assert.equal(await unknown.session(), 403)
 
-  // Direct Auth emulator sign-up creates an account with no Studio role. The
-  // Studio has no sign-up endpoint, so an account without an owner-issued
-  // studioRole claim is denied everywhere (invitation-only access).
+  // Direct Auth emulator sign-up succeeds because the emulator permits it, but
+  // the new account has no owner-issued studioRole claim, so the Studio denies
+  // every session and research request (role-claim-gated access). Public
+  // sign-up must also be disabled in the Firebase project; that console
+  // setting is not verifiable by this emulator script.
   const signUpEmail = 'test-uninvited-' + randomUUID() + '@example.invalid'
   const signUp = await fetch(
     'http://' +
@@ -453,9 +454,8 @@ try {
   // Other staff roles retain their own scope and cannot reach research.
   assert.equal((await (await identity('content')).post(dashboard)).status, 403)
   assert.equal((await (await identity('auditor')).post(dashboard)).status, 403)
-  assert.ok(uninvitedResearcher) // created to prove no special path exists
   console.log(
-    'PASS Firebase Auth emulator invitation-only access, verified email, privileged MFA, role matrix, suspension, role removal, revocation, lead source review and dual-control account lifecycle',
+    'PASS Firebase Auth emulator role-claim-gated access, verified email, privileged second-factor MFA, role matrix, suspension, role removal, revocation, lead source review and dual-control account lifecycle',
   )
 } finally {
   server.close()
