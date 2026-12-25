@@ -2,8 +2,16 @@ import { identityMetrics } from './accounts.js'
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { identify } from '../engine/auth.js'
-import { groups } from './schema.js'
+import { groups, kindsForRole } from './schema.js'
 import { requireThat } from './store.js'
+import {
+  researchRoleForTokenRole,
+  capabilitiesForRole,
+} from './research-access.js'
+import {
+  checkStagingToken,
+  contentSecurityPolicy,
+} from './staging.js'
 
 const types = {
   html: 'text/html',
@@ -19,6 +27,8 @@ export function studioServer({
   verify,
   lookup,
   directory,
+  staging = false,
+  allowedEmails = [],
 }) {
   const limits = new Map()
   function limit(key, max) {
@@ -38,12 +48,21 @@ export function studioServer({
     res.setHeader('Referrer-Policy', 'no-referrer')
     res.setHeader(
       'Content-Security-Policy',
-      "default-src 'self'; frame-ancestors 'none'; frame-src http://127.0.0.1:4191; base-uri 'none'; object-src 'none'; img-src 'self' data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com" +
-        (directory && projectId === 'demo-bursyar'
-          ? ' http://127.0.0.1:9099'
-          : '') +
-        "; style-src 'self' 'unsafe-inline'; form-action 'none'",
+      contentSecurityPolicy({ demo: !staging, origin, projectId, directory }),
     )
+    if (staging) {
+      res.setHeader(
+        'Strict-Transport-Security',
+        'max-age=31536000; includeSubDomains',
+      )
+      res.setHeader('X-Frame-Options', 'DENY')
+      res.setHeader('Cross-Origin-Opener-Policy', 'same-origin')
+      res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
+      res.setHeader(
+        'Permissions-Policy',
+        'camera=(), microphone=(), geolocation=(), payment=()',
+      )
+    }
     res.setHeader('Content-Type', 'application/json')
     let actor = 'anonymous'
     try {
@@ -86,28 +105,20 @@ export function studioServer({
       )
       const role = token.studioRole
       const secondFactor = !!token.firebase?.sign_in_second_factor
+      const researchRole = researchRoleForTokenRole(role)
       // Privileged roles (owner and verification lead) must sign in with a
-      // second factor. Other roles that perform MFA-gated actions check it at
-      // the action boundary below.
+      // second factor. Staging is stricter: every staging session must be an
+      // invited, verified email with a second factor and a research role.
       requireThat(
         token.email_verified === true &&
           typeof role === 'string' &&
           (role === 'super' || Object.hasOwn(groups, role)) &&
-          ((role !== 'super' && role !== 'lead') || secondFactor),
+          ((role !== 'super' && role !== 'lead') || secondFactor) &&
+          (!staging ||
+            (!!researchRole && checkStagingToken(token, allowedEmails))),
         403,
       )
-      const researchRole =
-        role === 'super'
-          ? 'owner'
-          : role === 'researcher'
-            ? 'researcher'
-            : role === 'lead'
-              ? 'lead'
-              : null
-      const kinds =
-        role === 'super'
-          ? ['edition', 'services', ...Object.values(groups).flat()]
-          : groups[role]
+      const kinds = kindsForRole(role)
       let size = 0
       const chunks = []
       for await (const chunk of req) {
@@ -138,6 +149,9 @@ export function studioServer({
           expires: (token.auth_time + 1800) * 1000,
           directory: !!directory,
           research: researchRole,
+          // Presentation hints only. The server re-checks every capability on
+          // every request.
+          researchCapabilities: researchRole ? capabilitiesForRole(role) : [],
         }
       else {
         const recent =

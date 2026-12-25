@@ -13,6 +13,13 @@ export const groups = {
   analyst: ['report'],
   auditor: ['audit'],
 }
+// Single source of truth for Admin Studio kinds by role. `super` also owns the
+// workspace-level edition and services kinds. Unknown roles get no kinds.
+export function kindsForRole(role) {
+  if (role === 'super')
+    return ['edition', 'services', ...Object.values(groups).flat()]
+  return Object.hasOwn(groups, role) ? groups[role] : []
+}
 export const fields = {
   page: {
     section: [

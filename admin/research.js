@@ -33,74 +33,28 @@ import {
   evaluateDraft,
   toScholarshipRecord,
 } from './research-policy.js'
-
-const DRAFT_TABLE_SQL = `
-CREATE TABLE IF NOT EXISTS research_sources(
- id TEXT PRIMARY KEY, url TEXT NOT NULL UNIQUE, provider TEXT NOT NULL, title TEXT NOT NULL,
- kind TEXT NOT NULL, notes TEXT NOT NULL DEFAULT '', status TEXT NOT NULL,
- owner TEXT NOT NULL, created_at TEXT NOT NULL, approved_by TEXT, approved_at TEXT,
- retired_by TEXT, retired_at TEXT
-);
-CREATE TABLE IF NOT EXISTS research_source_checks(
- id INTEGER PRIMARY KEY AUTOINCREMENT, source_id TEXT NOT NULL, checked_by TEXT NOT NULL,
- checked_on TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', time TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS research_links(
- id TEXT PRIMARY KEY, owner TEXT NOT NULL, url TEXT NOT NULL, label TEXT NOT NULL,
- note TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL,
- UNIQUE(owner, url)
-);
-CREATE TABLE IF NOT EXISTS research_drafts(
- id TEXT PRIMARY KEY, owner TEXT NOT NULL, state TEXT NOT NULL,
- current_version INTEGER NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
- submitted_version INTEGER, submitted_at TEXT, approved_version INTEGER,
- approved_hash TEXT, approved_by TEXT, approved_at TEXT,
- published_version INTEGER, published_time TEXT, task_id TEXT
-);
-CREATE TABLE IF NOT EXISTS research_draft_versions(
- draft_id TEXT NOT NULL, version INTEGER NOT NULL, data TEXT NOT NULL,
- hash TEXT NOT NULL, author TEXT NOT NULL, time TEXT NOT NULL,
- source TEXT NOT NULL DEFAULT 'human', PRIMARY KEY(draft_id, version)
-);
-CREATE TABLE IF NOT EXISTS research_draft_events(
- id INTEGER PRIMARY KEY AUTOINCREMENT, draft_id TEXT NOT NULL, version INTEGER NOT NULL,
- action TEXT NOT NULL, actor TEXT NOT NULL, role TEXT NOT NULL,
- from_state TEXT, to_state TEXT, note TEXT NOT NULL DEFAULT '', time TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS research_notes(
- id INTEGER PRIMARY KEY AUTOINCREMENT, draft_id TEXT NOT NULL, version INTEGER NOT NULL,
- author TEXT NOT NULL, role TEXT NOT NULL, note TEXT NOT NULL, time TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS research_tasks(
- id TEXT PRIMARY KEY, title TEXT NOT NULL, description TEXT NOT NULL,
- type TEXT NOT NULL, assignee TEXT NOT NULL, priority TEXT NOT NULL, due TEXT,
- state TEXT NOT NULL, created_by TEXT NOT NULL, created_at TEXT NOT NULL,
- updated_at TEXT NOT NULL, draft_id TEXT, source_url TEXT,
- version INTEGER NOT NULL DEFAULT 1, feedback TEXT NOT NULL DEFAULT ''
-);
-CREATE TABLE IF NOT EXISTS research_messages(
- id INTEGER PRIMARY KEY AUTOINCREMENT, thread_type TEXT NOT NULL, thread_id TEXT NOT NULL,
- author TEXT NOT NULL, author_role TEXT NOT NULL, kind TEXT NOT NULL,
- body TEXT NOT NULL, created_at TEXT NOT NULL,
- acknowledged_by TEXT, acknowledged_at TEXT
-);
-CREATE TABLE IF NOT EXISTS research_reads(
- uid TEXT NOT NULL, thread_type TEXT NOT NULL, thread_id TEXT NOT NULL,
- last_read INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(uid, thread_type, thread_id)
-);
-CREATE TABLE IF NOT EXISTS research_events(
- id INTEGER PRIMARY KEY AUTOINCREMENT, time TEXT NOT NULL, day TEXT NOT NULL,
- actor TEXT NOT NULL, role TEXT NOT NULL, action TEXT NOT NULL,
- resource_type TEXT NOT NULL, resource_id TEXT NOT NULL,
- owner TEXT NOT NULL DEFAULT '', detail TEXT NOT NULL DEFAULT ''
-);
-CREATE TABLE IF NOT EXISTS research_members(
- uid TEXT PRIMARY KEY, role TEXT NOT NULL, first_seen TEXT NOT NULL, last_seen TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS research_progress(
- uid TEXT NOT NULL, item TEXT NOT NULL, done_at TEXT NOT NULL,
- PRIMARY KEY(uid, item)
-);`
+import {
+  ACTION_POLICY,
+  authorizeAction,
+  hasCapability,
+  requireCapability,
+  requireTaskTransition,
+} from './research-access.js'
+import {
+  draftAllowsSave,
+  savedDraftState,
+  draftAllowsVerify,
+  draftAllowsSubmit,
+  draftAllowsRequestChanges,
+  draftAllowsApprove,
+  draftAllowsPublish,
+  draftAllowsArchive,
+  draftAllowsReverify,
+  taskNextState,
+  TASK_TRANSITIONS,
+} from './research-workflow.js'
+import { createResearchAudit } from './research-audit.js'
+import { RESEARCH_SCHEMA_SQL } from './research-schema.js'
 
 const ASSISTANT_TASKS = [
   'summary',
@@ -135,7 +89,7 @@ export function createResearch({
   publishScholarship,
   archiveScholarship,
 }) {
-  db.exec(DRAFT_TABLE_SQL)
+  db.exec(RESEARCH_SCHEMA_SQL)
 
   const stamp = () => now().toISOString()
   const today = () => stamp().slice(0, 10)
@@ -146,41 +100,12 @@ export function createResearch({
     Object.keys(body).length === keys.length &&
     keys.every((key) => Object.hasOwn(body, key))
   const requireExact = (body, keys) => requireThat(exactKeys(body, keys), 400)
-  const needRecent = (ctx) => requireThat(ctx.recent === true, 403)
-  const needResearcher = (ctx) => requireThat(ctx.role === 'researcher', 403)
-  const isSupervisor = (ctx) => ctx.role === 'super' || ctx.role === 'lead'
-  const needSupervisor = (ctx, mfa = false) => {
-    requireThat(isSupervisor(ctx), 403)
-    if (mfa) requireThat(ctx.mfa === true, 403)
-  }
-  // Final decisions (approval, publication, archive, reverification) remain
-  // owner-only. The verification lead can verify sources, review submissions,
-  // request changes, add notes, create tasks and decide submitted tasks.
-  const needOwner = (ctx, mfa = false) => {
-    requireThat(ctx.role === 'super', 403)
-    if (mfa) requireThat(ctx.mfa === true, 403)
-  }
+  // Authorization is centralized in research-access.js. Handlers keep only
+  // resource-level checks (draft owner, thread visibility, task assignee).
+  const isSupervisor = (ctx) => hasCapability(ctx.role, 'research.supervise')
 
-  function event(ctx, action, resourceType, resourceId, owner, detail = '') {
-    const time = stamp()
-    run(
-      'INSERT INTO research_events(time,day,actor,role,action,resource_type,resource_id,owner,detail) VALUES(?,?,?,?,?,?,?,?,?)',
-      time,
-      time.slice(0, 10),
-      ctx.uid,
-      ctx.role,
-      action,
-      resourceType,
-      resourceId,
-      owner || '',
-      String(detail).slice(0, 2000),
-    )
-    log(
-      ctx.uid,
-      'research:' + action,
-      resourceType + '/' + resourceId + (owner ? '/' + owner : ''),
-    )
-  }
+  // Audit writes are centralized in research-audit.js.
+  const { event, recordDraftEvent } = createResearchAudit({ db, log, now })
 
   // ---------- sources ----------
 
@@ -437,29 +362,6 @@ export function createResearch({
     return result
   }
 
-  function recordDraftEvent(
-    draftId,
-    version,
-    action,
-    ctx,
-    fromState,
-    toState,
-    note = '',
-  ) {
-    run(
-      'INSERT INTO research_draft_events(draft_id,version,action,actor,role,from_state,to_state,note,time) VALUES(?,?,?,?,?,?,?,?,?)',
-      draftId,
-      version,
-      action,
-      ctx.uid,
-      ctx.role,
-      fromState ?? null,
-      toState ?? null,
-      note,
-      stamp(),
-    )
-  }
-
   // ---------- messages and unread ----------
 
   function message(
@@ -526,7 +428,7 @@ export function createResearch({
       acknowledgedAt: row.acknowledged_at ?? null,
       mine: row.author === ctx.uid,
       canAcknowledge:
-        ctx.role === 'researcher' &&
+        hasCapability(ctx.role, 'feedback.acknowledge') &&
         row.author !== ctx.uid &&
         ['feedback', 'correction'].includes(row.kind) &&
         !row.acknowledged_by,
@@ -986,7 +888,7 @@ export function createResearch({
       (source) => source.status === 'approved' && source.freshness !== 'fresh',
     )
     const threads = accessibleThreads(ctx)
-    if (ctx.role === 'researcher') {
+    if (hasCapability(ctx.role, 'research.own')) {
       const drafts = visibleDrafts(ctx)
       const data = drafts.map((row) => ({ row, data: draftData(row) }))
       const upcoming = data
@@ -1103,8 +1005,6 @@ export function createResearch({
   // ---------- action handlers ----------
 
   function createDraft(ctx, body, discovered) {
-    needResearcher(ctx)
-    needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id', 'data'])
     requireThat(typeof body.id === 'string', 400)
     const id =
@@ -1143,31 +1043,21 @@ export function createResearch({
   }
 
   function saveDraft(ctx, body) {
-    needResearcher(ctx)
-    needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id', 'version', 'data'])
     requireThat(Number.isSafeInteger(body.version) && body.version >= 0, 400)
     const draft = requireDraft(ctx, body.id)
     requireThat(draft.owner === ctx.uid, 403)
     requireThat(draft.current_version === body.version, 409)
-    requireThat(
-      ['discovered', 'draft', 'verification', 'changes_requested', 'published', 'reverification'].includes(
-        draft.state,
-      ),
-      409,
-    )
+    requireThat(draftAllowsSave(draft.state), 409)
     const data = parseDraftData(body.data)
     const nextVersion = draft.current_version + 1
-    const nextState = draft.state === 'published' ? 'reverification' : 'draft'
+    const nextState = savedDraftState(draft.state)
     const time = stamp()
     db.exec('BEGIN IMMEDIATE')
     try {
       const fresh = draftRow(draft.id)
       requireThat(fresh.current_version === body.version, 409)
-      requireThat(
-        !['submitted', 'approved', 'archived'].includes(fresh.state),
-        409,
-      )
+      requireThat(draftAllowsSave(fresh.state), 409)
       run(
         'INSERT INTO research_draft_versions(draft_id,version,data,hash,author,time,source) VALUES(?,?,?,?,?,?,?)',
         draft.id,
@@ -1258,14 +1148,12 @@ export function createResearch({
   }
 
   function verifyDraft(ctx, body) {
-    needResearcher(ctx)
-    needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id', 'version'])
     const draft = requireDraft(ctx, body.id)
     requireThat(draft.owner === ctx.uid, 403)
     requireThat(Number.isSafeInteger(body.version), 400)
     requireThat(draft.current_version === body.version, 409)
-    requireThat(['draft', 'verification', 'reverification'].includes(draft.state), 409)
+    requireThat(draftAllowsVerify(draft.state), 409)
     const data = draftData(draft)
     const gate = draftGate(ctx, draft, data, 'verify')
     requireThat(gate.errors.length === 0, 400)
@@ -1283,14 +1171,12 @@ export function createResearch({
   }
 
   function submitDraft(ctx, body) {
-    needResearcher(ctx)
-    needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id', 'version'])
     const draft = requireDraft(ctx, body.id)
     requireThat(draft.owner === ctx.uid, 403)
     requireThat(Number.isSafeInteger(body.version), 400)
     requireThat(draft.current_version === body.version, 409)
-    requireThat(draft.state === 'verification', 409)
+    requireThat(draftAllowsSubmit(draft.state), 409)
     const data = draftData(draft)
     const gate = draftGate(ctx, draft, data, 'verify')
     requireThat(gate.errors.length === 0, 400)
@@ -1311,14 +1197,12 @@ export function createResearch({
   }
 
   function requestChanges(ctx, body) {
-    needSupervisor(ctx, true)
-    needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id', 'version', 'note'])
     requireThat(Number.isSafeInteger(body.version), 400)
     const draft = requireDraft(ctx, body.id)
     requireThat(draft.owner !== ctx.uid, 403)
     requireThat(draft.current_version === body.version, 409)
-    requireThat(['submitted', 'approved'].includes(draft.state), 409)
+    requireThat(draftAllowsRequestChanges(draft.state), 409)
     if (draft.state === 'submitted')
       requireThat(draft.submitted_version === body.version, 409)
     const note = cleanText(body.note, 2000, { required: true })
@@ -1352,8 +1236,6 @@ export function createResearch({
   }
 
   function approveDraft(ctx, body) {
-    needOwner(ctx, true)
-    needRecent(ctx)
     requireExact(body, [
       'kind',
       'action',
@@ -1367,7 +1249,7 @@ export function createResearch({
     const draft = requireDraft(ctx, body.id)
     requireThat(draft.owner !== ctx.uid, 403)
     requireThat(draft.current_version === body.version, 409)
-    requireThat(draft.state === 'submitted', 409)
+    requireThat(draftAllowsApprove(draft.state), 409)
     requireThat(draft.submitted_version === body.version, 409)
     const version = draftVersion(draft.id, body.version)
     const gate = draftGate(ctx, draft, version.data, 'publish')
@@ -1390,14 +1272,12 @@ export function createResearch({
   }
 
   function publishDraft(ctx, body) {
-    needOwner(ctx, true)
-    needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id', 'version'])
     requireThat(Number.isSafeInteger(body.version), 400)
     const draft = requireDraft(ctx, body.id)
     requireThat(draft.owner !== ctx.uid, 403)
     requireThat(draft.current_version === body.version, 409)
-    requireThat(draft.state === 'approved', 409)
+    requireThat(draftAllowsPublish(draft.state), 409)
     requireThat(draft.approved_version === body.version, 409)
     requireThat(typeof draft.approved_by === 'string' && !!draft.approved_by, 409)
     const version = draftVersion(draft.id, body.version)
@@ -1456,21 +1336,19 @@ export function createResearch({
   }
 
   function archiveDraft(ctx, body) {
-    needOwner(ctx, true)
-    needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id', 'version'])
     requireThat(Number.isSafeInteger(body.version), 400)
     const draft = requireDraft(ctx, body.id)
     requireThat(draft.owner !== ctx.uid, 403)
     requireThat(draft.current_version === body.version, 409)
-    requireThat(['published', 'reverification'].includes(draft.state), 409)
+    requireThat(draftAllowsArchive(draft.state), 409)
     const time = stamp()
     db.exec('BEGIN IMMEDIATE')
     try {
       const fresh = draftRow(draft.id)
       requireThat(
         fresh.current_version === body.version &&
-          ['published', 'reverification'].includes(fresh.state),
+          draftAllowsArchive(fresh.state),
         409,
       )
       archiveScholarship(draft.id, ctx.uid, time)
@@ -1492,13 +1370,11 @@ export function createResearch({
   }
 
   function reverifyDraft(ctx, body) {
-    needOwner(ctx, true)
-    needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id', 'version', 'note'])
     requireThat(Number.isSafeInteger(body.version), 400)
     const draft = requireDraft(ctx, body.id)
     requireThat(draft.current_version === body.version, 409)
-    requireThat(draft.state === 'published', 409)
+    requireThat(draftAllowsReverify(draft.state), 409)
     const note = body.note === '' ? '' : cleanText(body.note, 2000, { required: true })
     requireThat(note !== null && (note === '' || note.length >= 5), 400)
     const time = stamp()
@@ -1516,7 +1392,6 @@ export function createResearch({
   }
 
   function sourceSubmit(ctx, body) {
-    needRecent(ctx)
     requireExact(body, [
       'kind',
       'action',
@@ -1564,8 +1439,6 @@ export function createResearch({
   }
 
   function sourceApprove(ctx, body) {
-    needSupervisor(ctx, true)
-    needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id', 'confirm'])
     requireThat(body.confirm === true, 400)
     const row = customSourceForOwner(ctx, body.id)
@@ -1582,8 +1455,6 @@ export function createResearch({
   }
 
   function sourceRetire(ctx, body) {
-    needSupervisor(ctx, true)
-    needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id', 'confirm'])
     requireThat(body.confirm === true, 400)
     const row = customSourceForOwner(ctx, body.id)
@@ -1602,7 +1473,6 @@ export function createResearch({
   }
 
   function sourceCheck(ctx, body) {
-    needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id', 'note'])
     requireThat(typeof body.id === 'string' && normalizeId(body.id), 400)
     const note = cleanText(body.note, 500)
@@ -1628,8 +1498,6 @@ export function createResearch({
   }
 
   function linkSave(ctx, body) {
-    needResearcher(ctx)
-    needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id', 'url', 'label', 'note'])
     requireThat(typeof body.id === 'string', 400)
     const id = body.id === '' ? 'link-' + randomUUID().slice(0, 8) : normalizeId(body.id)
@@ -1657,8 +1525,6 @@ export function createResearch({
   }
 
   function linkDelete(ctx, body) {
-    needResearcher(ctx)
-    needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id'])
     requireThat(typeof body.id === 'string' && normalizeId(body.id), 400)
     const row = one('SELECT * FROM research_links WHERE id=?', body.id)
@@ -1669,7 +1535,6 @@ export function createResearch({
   }
 
   function comment(ctx, body) {
-    needRecent(ctx)
     requireExact(body, ['kind', 'action', 'threadType', 'threadId', 'body'])
     const access = threadAccess(ctx, body.threadType, body.threadId)
     const text = cleanText(body.body, 4000, { required: true })
@@ -1680,14 +1545,16 @@ export function createResearch({
   }
 
   function acknowledge(ctx, body) {
-    needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id'])
     requireThat(Number.isSafeInteger(body.id) && body.id > 0, 400)
     const row = one('SELECT * FROM research_messages WHERE id=?', body.id)
     requireThat(row, 404)
     requireThat(['feedback', 'correction'].includes(row.kind), 400)
     const access = threadAccess(ctx, row.thread_type, row.thread_id)
-    requireThat(ctx.role === 'researcher' && row.author !== ctx.uid, 403)
+    requireThat(
+      hasCapability(ctx.role, 'feedback.acknowledge') && row.author !== ctx.uid,
+      403,
+    )
     if (row.acknowledged_by === ctx.uid)
       return { id: row.id, acknowledgedBy: ctx.uid, acknowledgedAt: row.acknowledged_at }
     requireThat(!row.acknowledged_by, 409)
@@ -1703,7 +1570,6 @@ export function createResearch({
   }
 
   function markRead(ctx, body) {
-    needRecent(ctx)
     requireExact(body, ['kind', 'action', 'threadType', 'threadId'])
     const access = threadAccess(ctx, body.threadType, body.threadId)
     const last = one(
@@ -1723,8 +1589,6 @@ export function createResearch({
   }
 
   function noteAdd(ctx, body) {
-    needSupervisor(ctx)
-    needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id', 'version', 'note'])
     requireThat(Number.isSafeInteger(body.version) && body.version >= 1, 400)
     const draft = requireDraft(ctx, body.id)
@@ -1747,8 +1611,6 @@ export function createResearch({
   }
 
   function taskCreate(ctx, body) {
-    needSupervisor(ctx, true)
-    needRecent(ctx)
     requireExact(body, [
       'kind',
       'action',
@@ -1810,7 +1672,6 @@ export function createResearch({
   }
 
   function taskTransition(ctx, body) {
-    needRecent(ctx)
     requireExact(body, [
       'kind',
       'action',
@@ -1822,12 +1683,7 @@ export function createResearch({
     ])
     requireThat(typeof body.id === 'string' && normalizeId(body.id), 400)
     requireThat(Number.isSafeInteger(body.version) && body.version >= 1, 400)
-    requireThat(
-      ['start', 'submit', 'approve', 'request_changes', 'complete'].includes(
-        body.transition,
-      ),
-      400,
-    )
+    requireThat(TASK_TRANSITIONS.includes(body.transition), 400)
     const task = one('SELECT * FROM research_tasks WHERE id=?', body.id)
     requireThat(
       task && (isSupervisor(ctx) || task.assignee === ctx.uid),
@@ -1838,19 +1694,13 @@ export function createResearch({
     const ownerAction = ['approve', 'request_changes', 'complete'].includes(
       body.transition,
     )
-    if (ownerAction) needSupervisor(ctx, true)
-    else {
-      needResearcher(ctx)
-      requireThat(task.assignee === ctx.uid, 403)
-    }
+    requireTaskTransition(ctx, body.transition)
+    if (!ownerAction) requireThat(task.assignee === ctx.uid, 403)
     requireThat(task.version === body.version, 409)
-    let nextState
+    const nextState = taskNextState(task.state, body.transition)
+    requireThat(nextState, 409)
     let draftId = task.draft_id || ''
-    if (body.transition === 'start') {
-      requireThat(['assigned', 'changes_requested'].includes(task.state), 409)
-      nextState = 'in_progress'
-    } else if (body.transition === 'submit') {
-      requireThat(task.state === 'in_progress', 409)
+    if (body.transition === 'submit') {
       if (body.draftId !== '') {
         draftId = normalizeId(body.draftId)
         requireThat(draftId, 400)
@@ -1859,17 +1709,8 @@ export function createResearch({
         requireThat(draft.owner === ctx.uid, 403)
         requireThat(draft.state !== 'archived', 409)
       }
-      nextState = 'submitted'
     } else if (body.transition === 'request_changes') {
-      requireThat(task.state === 'submitted', 409)
       requireThat(note && note.length >= 5, 400)
-      nextState = 'changes_requested'
-    } else if (body.transition === 'approve') {
-      requireThat(task.state === 'submitted', 409)
-      nextState = 'approved'
-    } else {
-      requireThat(task.state === 'approved', 409)
-      nextState = 'completed'
     }
     const time = stamp()
     const feedback =
@@ -1901,8 +1742,6 @@ export function createResearch({
   }
 
   function onboarding(ctx, body) {
-    needResearcher(ctx)
-    needRecent(ctx)
     requireExact(body, ['kind', 'action', 'item', 'done'])
     requireThat(typeof body.item === 'string', 400)
     requireThat(onboardingChecklist.some((entry) => entry.id === body.item), 400)
@@ -2004,10 +1843,7 @@ export function createResearch({
     requireThat(body && typeof body === 'object' && !Array.isArray(body), 400)
     requireThat(body.kind === 'research', 400)
     requireThat(typeof body.action === 'string', 400)
-    requireThat(
-      ctx.role === 'super' || ctx.role === 'researcher' || ctx.role === 'lead',
-      403,
-    )
+    requireCapability(ctx, 'research.access')
     const time = stamp()
     run(
       'INSERT INTO research_members(uid,role,first_seen,last_seen) VALUES(?,?,?,?) ON CONFLICT(uid) DO UPDATE SET role=excluded.role,last_seen=excluded.last_seen',
@@ -2017,6 +1853,8 @@ export function createResearch({
       time,
     )
     const action = body.action
+    if (!Object.hasOwn(ACTION_POLICY, action)) requireThat(false, 400)
+    authorizeAction(ctx, action)
     if (action === 'read') {
       requireExact(body, ['kind', 'action', 'view'])
       requireThat(typeof body.view === 'string', 400)

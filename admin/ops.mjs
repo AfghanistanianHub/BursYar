@@ -3,7 +3,9 @@ import { openStudio } from './store.js'
 import { openSync, closeSync } from 'node:fs'
 import { join } from 'node:path'
 import { homedir } from 'node:os'
-import { pathToFileURL } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import stagingApproval from './staging.approval.json' with { type: 'json' }
+import { validateStagingConfig } from './staging.js'
 
 // Reserve the destination exclusively. Never restore over an active database.
 export async function copyVerified(source, destination) {
@@ -52,10 +54,23 @@ if (
   pathToFileURL(process.argv[1]).href === import.meta.url
 ) {
   const [, , command, target] = process.argv
+  const repoRoot = fileURLToPath(new URL('..', import.meta.url))
+  const staging =
+    process.env.STUDIO_MODE === 'staging'
+      ? validateStagingConfig(stagingApproval, process.env, {
+          repoRoot,
+          requireCredentials: false,
+        })
+      : null
+  if (
+    !staging &&
+    (process.env.FIREBASE_PROJECT_ID ?? 'demo-bursyar') !== 'demo-bursyar'
+  )
+    throw Error('Project not approved')
   const dir = join(
     process.env.STUDIO_HOME || homedir(),
     '.bursyar-studio',
-    'demo-bursyar',
+    staging ? staging.projectId : 'demo-bursyar',
   )
   const db = join(dir, 'editorial.sqlite')
   if (command === 'deny' && /^[\w-]{1,128}$/.test(target || '')) {

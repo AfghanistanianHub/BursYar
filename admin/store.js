@@ -12,7 +12,7 @@ import {
   researchDeadlineOn,
 } from '../src/research-catalog.js'
 import { translations } from './resources.js'
-import { fields, groups, languages, contrast } from './schema.js'
+import { fields, kindsForRole, languages, contrast } from './schema.js'
 
 export function requireThat(ok, status = 400) {
   if (!ok) throw Object.assign(Error('Rejected'), { status })
@@ -160,6 +160,10 @@ export function openStudio(path, options = {}) {
  kind TEXT, id TEXT, version INTEGER, state TEXT, author TEXT, actor TEXT,
  time TEXT, data TEXT, PRIMARY KEY(kind,id,version));
  CREATE TABLE IF NOT EXISTS events(time TEXT, actor TEXT, action TEXT, resource TEXT);
+ CREATE TRIGGER IF NOT EXISTS studio_events_append_only_update BEFORE UPDATE ON events
+ BEGIN SELECT RAISE(ABORT, 'events is append-only'); END;
+ CREATE TRIGGER IF NOT EXISTS studio_events_append_only_delete BEFORE DELETE ON events
+ BEGIN SELECT RAISE(ABORT, 'events is append-only'); END;
  CREATE VIEW IF NOT EXISTS latest AS SELECT * FROM revisions r WHERE version=(
  SELECT max(version) FROM revisions WHERE kind=r.kind AND id=r.id);
  CREATE VIEW IF NOT EXISTS live AS SELECT * FROM revisions r WHERE state='published' AND version=(
@@ -326,12 +330,7 @@ export function openStudio(path, options = {}) {
     const extras = {
       save: ['data'],
       submit: [],
-      approve:
-        kind === 'scholarship'
-          ? ['confirmSource']
-          : kind === 'translation'
-            ? ['confirmLanguages']
-            : [],
+      approve: kind === 'translation' ? ['confirmLanguages'] : [],
       publish: [],
       archive: [],
       rollback: ['from'],
@@ -343,10 +342,7 @@ export function openStudio(path, options = {}) {
     // Defense in depth: the generic revision endpoint never accepts the legacy
     // unstructured scholarship kind, and it enforces the role's kind table
     // even if an internal caller skips the HTTP layer.
-    const allowedKinds =
-      role === 'super'
-        ? ['edition', 'services', ...Object.values(groups).flat()]
-        : (groups[role] ?? [])
+    const allowedKinds = kindsForRole(role)
     requireThat(kind !== 'scholarship' && allowedKinds.includes(kind), 403)
     if (action === 'save' && kind === 'image') {
       requireThat(typeof body.data?.png === 'string')
@@ -363,8 +359,6 @@ export function openStudio(path, options = {}) {
           409,
         )
       if (kind === 'theme') requireThat(id === 'brand')
-      if (action === 'approve' && kind === 'scholarship')
-        requireThat(body.confirmSource === true)
       if (action === 'approve' && kind === 'translation')
         requireThat(body.confirmLanguages === true)
       const states = {
@@ -402,16 +396,6 @@ export function openStudio(path, options = {}) {
         requireThat(old && old.state !== 'archived', 409)
       if (action !== 'archive')
         validate(kind, id, data, !['save', 'rollback'].includes(action))
-      if (kind === 'scholarship' && action !== 'archive') {
-        requireThat(
-          !db
-            .prepare(
-              "SELECT 1 FROM (SELECT * FROM latest WHERE state!='archived' UNION ALL SELECT * FROM live) WHERE kind=? AND id!=? AND json_extract(data,'$.source')=?",
-            )
-            .get(kind, id, data.source),
-          409,
-        )
-      }
       if (kind === 'services' && ['approve', 'publish'].includes(action))
         requireThat(!Object.values(inspectPolicy(data)).includes('error'), 409)
       if (kind === 'image') {

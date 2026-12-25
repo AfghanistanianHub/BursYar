@@ -176,6 +176,15 @@ test('researcher authorization, role separation and session boundaries', async (
   assert.equal(owner.kinds.length, 10)
   assert.ok(!owner.kinds.includes('research'))
   assert.ok(!owner.kinds.includes('scholarship'))
+  // Session capabilities are presentation hints derived from the central policy.
+  assert.ok(researcher.researchCapabilities.includes('draft.create'))
+  assert.ok(!researcher.researchCapabilities.includes('draft.approve'))
+  assert.ok(lead.researchCapabilities.includes('draft.review'))
+  assert.ok(lead.researchCapabilities.includes('source.approve'))
+  assert.ok(!lead.researchCapabilities.includes('draft.approve'))
+  assert.ok(!lead.researchCapabilities.includes('draft.create'))
+  assert.ok(owner.researchCapabilities.includes('draft.approve'))
+  assert.ok(!owner.researchCapabilities.includes('draft.create'))
   assert.equal(
     (await call('researcher', body)).role,
     'researcher',

@@ -7,10 +7,13 @@ import { openStudio } from './store.js'
 import { mkdirSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 process.umask(0o077)
 const projectId = process.env.FIREBASE_PROJECT_ID
-checkRuntime(process.env)
+const repoRoot = fileURLToPath(new URL('..', import.meta.url))
+// Demo mode returns null; approved staging returns its validated config.
+const stagingConfig = checkRuntime(process.env, { repoRoot })
 const verify = createFirebaseVerifier({ projectId })
 const dir = join(
   process.env.STUDIO_HOME || homedir(),
@@ -23,6 +26,10 @@ studioServer({
   store,
   projectId,
   verify,
-  origin: 'http://127.0.0.1:4190',
+  origin: stagingConfig
+    ? stagingConfig.origin
+    : 'http://127.0.0.1:4190',
   lookup: (id) => getAuth(getApp('bursyar-inference')).getUser(id),
+  staging: !!stagingConfig,
+  allowedEmails: stagingConfig ? stagingConfig.allowedEmails : [],
 }).listen(4190, '127.0.0.1')
