@@ -208,7 +208,9 @@ test('scanned PDF OCR failure clears canvas memory and cleans the page',async()=
  })})});
  try{
   await assert.rejects(()=>extractDocumentText(pdf(),{pdfLoader,ocrLoader:async()=>({createWorker:async()=>({recognize:async()=>{throw Error('OCR failure')},terminate:async()=>{}})})}),e=>e.code==='extractionUnavailable');
-  assert.equal(canvas.width,0);assert.equal(canvas.height,0);assert.equal(cleaned,1);
+  assert.equal(canvas.width,0);assert.equal(canvas.height,0);
+  // Two attempts (the second with less memory), each dropping the page once.
+  assert.equal(cleaned,2);
  }finally{if(prior===undefined)delete globalThis.document;else globalThis.document=prior;}
 });
 
