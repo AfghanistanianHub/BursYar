@@ -46,7 +46,9 @@ function extractionDeadline(timeoutMs,signal,loadTimeoutMs){
  const abortError=()=>Object.assign(new Error('extractionCancelled'),{code:'extractionCancelled'});
  if(signal?.aborted)throw abortError();
  let expires=Date.now()+timeoutMs;
- const bounded=(operation,onLate,remaining)=>{
+ // A timer can fire just before the clock reaches the deadline, so a budget that
+ // ran out is recorded as spent. Otherwise a pointless second try could start.
+ const bounded=(operation,onLate,remaining,onExpired)=>{
   if(signal?.aborted)return Promise.reject(abortError());
   if(remaining<=0)return Promise.reject(Object.assign(new Error('extractionUnavailable'),{code:'extractionUnavailable'}));
   return new Promise((resolve,reject)=>{
@@ -58,7 +60,7 @@ function extractionDeadline(timeoutMs,signal,loadTimeoutMs){
     fn(value);
    };
    const onAbort=()=>finish(reject,abortError());
-   timer=setTimeout(()=>finish(reject,Object.assign(new Error('extractionUnavailable'),{code:'extractionUnavailable'})),remaining);
+   timer=setTimeout(()=>{if(!settled)onExpired?.();finish(reject,Object.assign(new Error('extractionUnavailable'),{code:'extractionUnavailable'}));},remaining);
    signal?.addEventListener?.('abort',onAbort,{once:true});
    Promise.resolve().then(operation).then(value=>{
     if(settled){Promise.resolve().then(()=>onLate?.(value)).catch(()=>{});return;}
@@ -66,9 +68,10 @@ function extractionDeadline(timeoutMs,signal,loadTimeoutMs){
    },error=>{finish(reject,error);});
   });
  };
- const wait=(operation,onLate)=>bounded(operation,onLate,expires-Date.now());
+ const spent=()=>{expires=Math.min(expires,Date.now());};
+ const wait=(operation,onLate)=>bounded(operation,onLate,expires-Date.now(),spent);
  // One step with a limit of its own inside the shared budget.
- wait.step=(operation,limitMs)=>bounded(operation,undefined,Math.min(limitMs,expires-Date.now()));
+ wait.step=(operation,limitMs)=>{const left=expires-Date.now();return bounded(operation,undefined,Math.min(limitMs,left),left<=limitMs?spent:undefined);};
  wait.timeLeft=()=>signal?.aborted?0:expires-Date.now();
  // Runs a download under its own limit and gives the time back to the reading
  // budget. An already spent reading budget still stops here.

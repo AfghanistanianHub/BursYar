@@ -232,3 +232,21 @@ test('M40 every new Dari and Pashto message is on the list for human review', ()
     for (const text of strings(scanRecoveryCopy[language])) assert.ok(review.includes(text), `${language}: ${text}`);
   }
 });
+
+test('M40 a spent time budget never starts a second try, even when its timer fires early', async () => {
+  // A timer may fire about a millisecond before the clock reaches the deadline.
+  const priorNow = Date.now, priorBitmap = globalThis.createImageBitmap;
+  const frozen = priorNow();
+  let workers = 0;
+  Date.now = () => frozen;
+  globalThis.createImageBitmap = async () => ({width: 100, height: 100, close() {}});
+  try {
+    const png = {name: 'scan.png', size: 8, arrayBuffer: async () => new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]).buffer};
+    const ocrLoader = async () => ({createWorker: async () => { workers++; return {recognize: () => new Promise(() => {}), terminate: async () => {}}; }});
+    await assert.rejects(extractDocumentText(png, {ocrLoader, timeoutMs: 10}), error => error.code === 'extractionUnavailable');
+    assert.equal(workers, 1);
+  } finally {
+    Date.now = priorNow;
+    if (priorBitmap === undefined) delete globalThis.createImageBitmap; else globalThis.createImageBitmap = priorBitmap;
+  }
+});
