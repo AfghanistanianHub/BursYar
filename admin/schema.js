@@ -53,6 +53,7 @@ export const fields = {
     secondary: '#49384a',
     accent: '#855319',
     background: '#fefdfb',
+    surface: '#ffffff',
     text: '#1a1a1a',
     border: '#776e66',
     success: '#20613a',
@@ -74,13 +75,19 @@ export const fields = {
     card: ['plain', 'outlined'],
     buttons: ['square', 'rounded'],
   },
+  services: {
+    model: ['disabled', 'deterministic'],
+    ocr: ['disabled', 'local'],
+    extraction: ['disabled', 'local'],
+  },
   image: {
     usage: ['logo', 'hero', 'icon', 'illustration', 'favicon', 'social'],
     png: 'file',
   },
 }
 for (const [name, schema] of Object.entries(fields)) {
-  if (name !== 'theme') for (const lang of languages) schema[lang] = 'textarea'
+  if (!['theme', 'services'].includes(name))
+    for (const lang of languages) schema[lang] = 'textarea'
 }
 export function contrast(a, b) {
   function light(color) {

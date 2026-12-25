@@ -1,3 +1,4 @@
+import { stagingProject } from '../runtime.js'
 import './style.css'
 import { initializeApp } from 'firebase/app'
 import {
@@ -10,10 +11,15 @@ import {
 } from 'firebase/auth'
 import { mount } from './ui.js'
 
-const env = import.meta.env
+const env = {
+  VITE_FIREBASE_PROJECT_ID: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  VITE_FIREBASE_API_KEY: import.meta.env.VITE_FIREBASE_API_KEY,
+}
 const projectId = env.VITE_FIREBASE_PROJECT_ID
 const auth =
-  projectId?.startsWith('demo-') && env.VITE_FIREBASE_API_KEY
+  (projectId === 'demo-bursyar' ||
+    (stagingProject && projectId === stagingProject)) &&
+  env.VITE_FIREBASE_API_KEY
     ? initializeAuth(
         initializeApp({ projectId, apiKey: env.VITE_FIREBASE_API_KEY }),
         { persistence: inMemoryPersistence },

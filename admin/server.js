@@ -1,3 +1,4 @@
+import { checkRuntime } from './runtime.js'
 import { getAuth } from 'firebase-admin/auth'
 import { getApp } from 'firebase-admin/app'
 import { createFirebaseVerifier } from '../engine/auth.js'
@@ -9,8 +10,7 @@ import { join } from 'node:path'
 
 process.umask(0o077)
 const projectId = process.env.FIREBASE_PROJECT_ID
-if (!projectId?.startsWith('demo-'))
-  throw Error('Only isolated demo projects permitted')
+checkRuntime(process.env)
 const verify = createFirebaseVerifier({ projectId })
 const dir = join(
   process.env.STUDIO_HOME || homedir(),

@@ -219,3 +219,209 @@ test('published PNG is re-encoded, scheduled notices stay embargoed and writes a
   for (let i = 0; i < 90; i++) await call('translator', { action: 'session' })
   await call('translator', { action: 'session' }, 429)
 })
+
+test('expired and revoked sessions never reach Studio data', async (t) => {
+  const call = await client(t)
+  for (const id of ['expired', 'revoked'])
+    await call(id, { action: 'read', kind: 'edition' }, 401)
+  await call('researcher', {
+    action: 'search',
+    kind: 'scholarship',
+    state: '',
+    query: '',
+    sort: 'deadline',
+    page: 0,
+  })
+  await call(
+    'content',
+    {
+      action: 'search',
+      kind: 'scholarship',
+      state: '',
+      query: '',
+      sort: 'deadline',
+      page: 0,
+    },
+    403,
+  )
+  await call(
+    'researcher',
+    {
+      action: 'search',
+      kind: 'scholarship',
+      state: '',
+      query: '',
+      sort: 'invalid',
+      page: 0,
+    },
+    400,
+  )
+  await call(
+    'content',
+    {
+      action: 'save',
+      kind: 'services',
+      id: 'policy',
+      version: 0,
+      data: { model: 'disabled', ocr: 'disabled', extraction: 'disabled' },
+    },
+    403,
+  )
+})
+
+test('hosting and Firebase emulator settings fail closed in normal runtime', async () => {
+  const { checkRuntime } = await import('./runtime.js')
+  for (const options of [
+    { NODE_ENV: 'production' },
+    { VERCEL: '1' },
+    { RENDER: 'true' },
+    { FIREBASE_AUTH_EMULATOR_HOST: 'localhost:9099' },
+    { FIREBASE_PROJECT_ID: 'unapproved' },
+  ])
+    assert.throws(() =>
+      checkRuntime({ FIREBASE_PROJECT_ID: 'demo-bursyar', ...options }),
+    )
+})
+
+test('concurrent edits, daily allowlist, exclusive backup and restore preserve audit and emergency denial', async (t) => {
+  const { mkdtempSync, statSync } = await import('node:fs')
+  const { tmpdir } = await import('node:os')
+  const { join } = await import('node:path')
+  const { copyVerified } = await import('./ops.mjs')
+  const { openStudio } = await import('./store.js')
+  const dir = mkdtempSync(join(tmpdir(), 'by-restore-')),
+    source = join(dir, 'source'),
+    backup = join(dir, 'copy'),
+    restored = join(dir, 'restored')
+  const a = openStudio(source),
+    b = openStudio(source)
+  t.after(() => {
+    a.close()
+    b.close()
+  })
+  const user = { uid: 'writer', role: 'content' }
+  const results = await Promise.allSettled([
+    a.change(user, save),
+    b.change(user, save),
+  ])
+  assert.equal(results.filter((x) => x.status === 'fulfilled').length, 1)
+  assert.equal(results.find((x) => x.status === 'rejected').reason.status, 409)
+  a.deny('former', 'operator')
+  assert.ok(b.blocked('former'))
+  a.count('visit-en')
+  assert.throws(() => a.count('arbitrary student input'))
+  await copyVerified(source, backup)
+  await assert.rejects(copyVerified(source, backup))
+  assert.equal(statSync(backup).mode & 0o077, 0)
+  await copyVerified(backup, restored)
+  const recovered = openStudio(restored)
+  t.after(() => recovered.close())
+  assert.deepEqual(
+    recovered.history('page', 'intro'),
+    a.history('page', 'intro'),
+  )
+  assert.ok(recovered.blocked('former'))
+  assert.equal(recovered.read(user, 'report').testActivity[0].n, 1)
+  assert.ok(recovered.read(user, 'audit').some((e) => e.action === 'deny'))
+})
+
+test('public projection removes evidence, internal controls, student-only notices and authors', async () => {
+  const { publicEdition } = await import('./projection.js')
+  const records = publicEdition([
+    { kind: 'services', data: {} },
+    { kind: 'notice', data: { audience: 'students' } },
+    {
+      kind: 'scholarship',
+      version: 7,
+      author: 'internal',
+      data: { en: 'Award', evidence: 'private' },
+    },
+  ])
+  assert.equal(records.length, 1)
+  assert.equal(records[0].version, 7)
+  assert.equal(records[0].data.en, 'Award')
+  assert.ok(
+    !JSON.stringify(records).includes('private') &&
+      !Object.hasOwn(records[0], 'author'),
+  )
+})
+
+test('only reviewed catalog sources enter the test edition and source expiry is enforced', async (t) => {
+  const { researchScholarships } = await import('../src/research-catalog.js')
+  const call = await client(t)
+  const { provider, sourceUrl: source } = researchScholarships[0]
+  const row = Object.fromEntries(
+    Object.keys(fields.scholarship).map((k) => [k, 'unknown']),
+  )
+  Object.assign(row, {
+    provider,
+    source,
+    decision: 'source checked',
+    evidence: 'Synthetic test evidence for a reviewed listing.',
+    checked: '2000-01-01',
+    deadline: '2099-01-01',
+  })
+  const base = { kind: 'scholarship', id: 'research' }
+  await call('researcher', { ...base, data: row, action: 'save', version: 0 })
+  await call('researcher', { ...base, action: 'submit', version: 1 }, 400)
+  row.checked = new Date().toISOString().slice(0, 10)
+  await call('researcher', { ...base, data: row, action: 'save', version: 1 })
+  await call('researcher', { ...base, action: 'submit', version: 2 })
+  await call(
+    'super',
+    { ...base, action: 'approve', version: 3, confirmSource: false },
+    400,
+  )
+  await call('super', {
+    ...base,
+    action: 'approve',
+    version: 3,
+    confirmSource: true,
+  })
+  await call('super', { ...base, action: 'publish', version: 4 })
+  const found = await call('researcher', {
+    kind: 'scholarship',
+    action: 'search',
+    query: provider,
+    state: 'published',
+    sort: 'deadline',
+    page: 0,
+  })
+  assert.equal(found.records[0].id, 'research')
+  assert.equal(found.more, false)
+})
+test('active logo cannot be withdrawn, moved or replaced without approval', async (t) => {
+  const call = await client(t)
+  const { createCanvas } = await import('@napi-rs/canvas')
+  const data = {
+    usage: 'logo',
+    png:
+      'data:image/png;base64,' +
+      createCanvas(3, 3).toBuffer('image/png').toString('base64'),
+    en: 'Logo',
+    fa: 'نشان',
+    ps: 'نښان',
+  }
+  const kind = 'image'
+  for (const id of ['first', 'second']) {
+    await call('content', { kind, id, data, action: 'save', version: 0 })
+    await call('content', { kind, id, action: 'submit', version: 1 })
+    await call('super', { kind, id, action: 'approve', version: 2 })
+    await call('super', { kind, id, action: 'publish', version: 3 })
+    await call('super', { kind, id, action: 'archive', version: 4 }, 409)
+    await call(
+      'content',
+      {
+        kind,
+        id,
+        data: { ...data, usage: 'icon' },
+        action: 'save',
+        version: 4,
+      },
+      409,
+    )
+  }
+  const result = await call('content', { kind, action: 'read' })
+  assert.deepEqual(result.usage, [{ id: 'second', slot: 'logo' }])
+  assert.equal(result.records[0].state, 'archived')
+})

@@ -4,12 +4,12 @@ import { fixture } from './fixture.js'
 import { build } from 'esbuild'
 import assert from 'node:assert/strict'
 
-const { origin, close } = await fixture()
+const { origin, close } = await fixture(4192)
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM })
 try {
   const context = await browser.newContext()
   const page = await context.newPage()
-  page.setDefaultTimeout(5000)
+  page.setDefaultTimeout(15000)
   page.on('pageerror', (e) => console.error(e.message))
   await page.goto(origin)
   await page.getByText('Sign in', { exact: true }).first().waitFor()
@@ -23,7 +23,7 @@ try {
     bundle: true,
     write: false,
   })
-  await page.route('**/assets/*.js', (route) =>
+  await page.route(origin + '/assets/*.js', (route) =>
     route.fulfill({
       contentType: 'text/javascript',
       body: bundle.outputFiles[0].text,
@@ -38,27 +38,58 @@ try {
       await page.locator('html').getAttribute('dir'),
       lang === 'en' ? 'ltr' : 'rtl',
     )
-    for (const width of [1440, 768, 375]) {
-      await page.setViewportSize({ width, height: 900 })
+    const modules = await page
+      .locator('nav [data-kind]')
+      .evaluateAll((nodes) => nodes.map((n) => n.dataset.kind))
+    assert.equal(modules.length, 11)
+    for (const kind of modules) {
+      await page.locator('[data-kind="' + kind + '"]').click()
+      await page.locator('main[data-loaded="' + kind + '"]').waitFor()
+      if (kind === 'edition') {
+        const frame = page.frameLocator('iframe')
+        await frame.locator('#bx-hero-title').waitFor()
+        assert.equal(
+          (await frame.locator('html').getAttribute('lang')).split('-')[0],
+          lang,
+        )
+      }
+      assert.equal(
+        await page.evaluate(() => document.activeElement.tagName),
+        'MAIN',
+      )
+      await page.keyboard.press('Tab')
       assert.ok(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
+        await page.evaluate(() => document.activeElement !== document.body),
       )
-      await page.screenshot({
-        path: '.work/screens/' + lang + '-' + width + '.png',
-        fullPage: true,
-      })
-      const { violations } = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-        .analyze()
-      assert.deepEqual(
-        violations.map((v) => v.id),
-        [],
-      )
-      console.log(lang, width, 'passed')
+      for (const width of [320, 375, 390, 768, 1024, 1440]) {
+        await page.setViewportSize({ width, height: 900 })
+        assert.ok(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+          lang + kind + width,
+        )
+        await page.screenshot({
+          path: '.work/matrix/' + lang + '-' + kind + '-' + width + '.png',
+          fullPage: true,
+        })
+        if (width === 375 || width === 1440) {
+          const { violations } = await new AxeBuilder({ page })
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+            .analyze()
+          assert.deepEqual(
+            violations.map((v) => v.id),
+            [],
+            lang + kind + width,
+          )
+        }
+      }
+      console.log(lang, kind, '6 widths passed')
     }
+    await page.locator('[data-kind="report"]').click()
+    await page.getByText('chevening-2027', { exact: false }).waitFor()
   }
+  await page.setViewportSize({ width: 375, height: 900 })
   await page.locator('#language').selectOption('en')
   await page.getByRole('button', { name: 'Pages' }).click()
   await page.getByText('New entry').click()
@@ -72,7 +103,7 @@ try {
   await page.getByText('Save draft').click()
   await page.getByText('intro', { exact: true }).click()
   await page.getByText('Request review').click()
-  await page.getByText(/· review/).waitFor()
+  await page.getByText(/· In review/).waitFor()
   console.log('mobile draft and review passed')
 } finally {
   await browser.close()

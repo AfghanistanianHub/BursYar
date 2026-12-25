@@ -1,12 +1,16 @@
+import { inspectPolicy } from './services.js'
+import { accounts } from './accounts.js'
 import { DatabaseSync } from 'node:sqlite'
-import { createCanvas, loadImage } from '@napi-rs/canvas'
+import { execFile } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+let activeDecoders = 0
 import {
   researchScholarships,
   researchFreshness,
   researchSourceUrl,
   researchDeadlineOn,
 } from '../src/research-catalog.js'
-import { translations } from '../src/i18n.js'
+import { translations } from './resources.js'
 import { fields, languages, contrast } from './schema.js'
 
 export function requireThat(ok, status = 400) {
@@ -36,16 +40,48 @@ async function sanitizeImage(value) {
   requireThat(
     w > 0 && h > 0 && w <= 2048 && h <= 2048 && !bytes.includes('acTL'),
   )
-  const image = await loadImage(bytes).catch(() => null)
-  requireThat(image?.width === w && image.height === h)
-  const canvas = createCanvas(w, h)
-  canvas.getContext('2d').drawImage(image, 0, 0)
-  const clean = canvas.toBuffer('image/png')
+  requireThat(activeDecoders < 2, 429)
+  activeDecoders++
+  let clean
+  try {
+    clean = await new Promise((resolve, reject) => {
+      const child = execFile(
+        process.execPath,
+        [
+          '--max-old-space-size=64',
+          fileURLToPath(new URL('./decode.mjs', import.meta.url)),
+        ],
+        {
+          env: {},
+          encoding: 'buffer',
+          timeout: 5000,
+          killSignal: 'SIGKILL',
+          maxBuffer: 500000,
+        },
+        (err, stdout) =>
+          err
+            ? reject(Object.assign(Error('Invalid image'), { status: 400 }))
+            : resolve(stdout),
+      )
+      child.stdin.on('error', () => {})
+      child.stdin.end(bytes)
+    })
+  } finally {
+    activeDecoders--
+  }
   requireThat(clean.length <= 500000)
   return 'data:image/png;base64,' + clean.toString('base64')
 }
 
 function validate(kind, key, data, complete) {
+  if (kind === 'theme' && data && !Object.hasOwn(data, 'surface'))
+    data.surface = '#ffffff'
+  if (kind === 'image')
+    requireThat(
+      typeof data?.png === 'string' &&
+        /^data:image\/png;base64,[\w+/=]+$/.test(data.png) &&
+        data.png.length <= 666700,
+    )
   const schema = fields[kind]
   requireThat(exact(data, Object.keys(schema)))
   for (const [name, type] of Object.entries(schema)) {
@@ -73,7 +109,10 @@ function validate(kind, key, data, complete) {
       'success',
       'error',
     ])
-      requireThat(contrast(data[k], data.background) >= 4.5)
+      requireThat(
+        contrast(data[k], data.background) >= 4.5 &&
+          contrast(data[k], data.surface) >= 4.5,
+      )
     requireThat(
       contrast(data.border, data.background) >= 3 &&
         contrast(data.button, '#ffffff') >= 4.5,
@@ -94,7 +133,12 @@ function validate(kind, key, data, complete) {
   }
   if (kind === 'scholarship' && complete) {
     requireThat(
-      data.decision === 'source checked' &&
+      researchScholarships.some(
+        (row) =>
+          row.sourceUrl === data.source && row.provider === data.provider,
+      ) &&
+        data.evidence.trim().length >= 20 &&
+        data.decision === 'source checked' &&
         data.deadline >= today() &&
         researchFreshness({
           lastCheckedAt: data.checked,
@@ -106,7 +150,8 @@ function validate(kind, key, data, complete) {
 
 export function openStudio(path) {
   const db = new DatabaseSync(path)
-  db.exec(`CREATE TABLE IF NOT EXISTS revisions(
+  db.exec(`CREATE TABLE IF NOT EXISTS daily(day TEXT,action TEXT,n INTEGER,PRIMARY KEY(day,action));
+ CREATE TABLE IF NOT EXISTS revisions(
  kind TEXT, id TEXT, version INTEGER, state TEXT, author TEXT, actor TEXT,
  time TEXT, data TEXT, PRIMARY KEY(kind,id,version));
  CREATE TABLE IF NOT EXISTS events(time TEXT, actor TEXT, action TEXT, resource TEXT);
@@ -131,12 +176,57 @@ export function openStudio(path) {
     }
     return r.kind !== 'notice' || r.data.start <= today()
   }
+  function count(action) {
+    const valid = [
+      'visit-en',
+      'visit-fa',
+      'visit-ps',
+      'catalog-search',
+      'file-selected',
+      'prepare',
+      'page-error',
+      'edition-ready',
+    ]
+    requireThat(
+      valid.includes(action) ||
+        researchScholarships.some((r) => 'open-' + r.id === action),
+    )
+    db.prepare(
+      'INSERT INTO daily VALUES(?,?,1) ON CONFLICT(day,action) DO UPDATE SET n=n+1',
+    ).run(today(), action)
+  }
+  function snapshot() {
+    return rows("SELECT * FROM live WHERE kind!='services' ORDER BY time DESC")
+      .filter(projected)
+      .map(({ kind, id, data, version }) => ({ kind, id, data, version }))
+  }
+  function search({ query, state, sort, page }) {
+    requireThat(
+      typeof query === 'string' &&
+        query.length <= 120 &&
+        typeof state === 'string' &&
+        state.length <= 20 &&
+        ['id', 'state', 'deadline'].includes(sort) &&
+        Number.isInteger(page) &&
+        page >= 0 &&
+        page <= 10000,
+    )
+    const order =
+      sort === 'deadline' ? "json_extract(data,'$.deadline'),id" : sort + ',id'
+    const records = rows(
+      `SELECT * FROM latest WHERE kind='scholarship' AND (?='' OR state=?) AND (instr(lower(data),lower(?)) OR instr(lower(id),lower(?))) ORDER BY ${order} LIMIT 13 OFFSET ?`,
+      state,
+      state,
+      query,
+      query,
+      page * 12,
+    )
+    return { records: records.slice(0, 12), more: records.length > 12 }
+  }
   function read(user, kind) {
     if (kind === 'edition') {
       log(user.uid, 'read', 'edition')
-      return rows('SELECT * FROM live ORDER BY time DESC')
-        .filter(projected)
-        .map(({ kind, id, data }) => ({ kind, id, data }))
+      return snapshot()
     }
     log(user.uid, 'read', kind)
     if (kind === 'audit')
@@ -166,6 +256,9 @@ export function openStudio(path) {
           status: r.reviewStatus,
           deadline: r.deadline,
         })),
+        testActivity: db
+          .prepare('SELECT * FROM daily ORDER BY day DESC LIMIT 1000')
+          .all(),
         activity: db
           .prepare(
             'SELECT substr(time,1,10) day,action,count(*) n FROM events GROUP BY day,action ORDER BY day DESC LIMIT 1000',
@@ -175,7 +268,28 @@ export function openStudio(path) {
       }
     }
     return {
-      records: rows('SELECT * FROM latest WHERE kind=? ORDER BY id', kind),
+      records: rows(
+        'SELECT * FROM latest WHERE kind=? ORDER BY id LIMIT 500',
+        kind,
+      ),
+      health:
+        kind === 'services'
+          ? inspectPolicy(
+              rows("SELECT * FROM live WHERE kind='services'")[0]?.data ?? {
+                model: 'disabled',
+                ocr: 'disabled',
+                extraction: 'disabled',
+              },
+            )
+          : undefined,
+      usage:
+        kind === 'image'
+          ? db
+              .prepare(
+                "SELECT id,json_extract(data,'$.usage') slot FROM live WHERE kind='image'",
+              )
+              .all()
+          : undefined,
       published: rows('SELECT * FROM live WHERE kind=?', kind).filter(
         projected,
       ),
@@ -217,6 +331,12 @@ export function openStudio(path) {
     try {
       const [old] = rows('SELECT * FROM latest WHERE kind=? AND id=?', kind, id)
       requireThat((old?.version ?? 0) === version, 409)
+      if (kind === 'services') requireThat(id === 'policy')
+      if (kind === 'image' && action === 'archive')
+        requireThat(
+          !db.prepare("SELECT 1 FROM live WHERE kind='image' AND id=?").get(id),
+          409,
+        )
       if (kind === 'theme') requireThat(id === 'brand')
       if (action === 'approve' && kind === 'scholarship')
         requireThat(body.confirmSource === true)
@@ -267,6 +387,51 @@ export function openStudio(path) {
           409,
         )
       }
+      if (kind === 'services' && ['approve', 'publish'].includes(action))
+        requireThat(!Object.values(inspectPolicy(data)).includes('error'), 409)
+      if (kind === 'image') {
+        const total = db
+          .prepare(
+            "SELECT coalesce(sum(length(CAST(data AS BLOB))),0) n FROM revisions WHERE kind='image'",
+          )
+          .get().n
+        const size = total + Buffer.byteLength(JSON.stringify(data))
+        requireThat(size <= 32000000, 413)
+        const current = db
+          .prepare(
+            "SELECT json_extract(data,'$.usage') slot FROM live WHERE kind='image' AND id=?",
+          )
+          .get(id)
+        requireThat(!current || current.slot === data.usage, 409)
+        if (action === 'publish') {
+          const previous = db
+            .prepare(
+              "SELECT * FROM live WHERE kind='image' AND id<>? AND json_extract(data,'$.usage')=?",
+            )
+            .get(id, data.usage)
+          if (previous) {
+            requireThat(
+              size + Buffer.byteLength(previous.data) <= 32000000,
+              413,
+            )
+            const last = db
+              .prepare("SELECT version FROM latest WHERE kind='image' AND id=?")
+              .get(previous.id)
+            requireThat(last.version === previous.version, 409)
+            db.prepare(
+              "INSERT INTO revisions VALUES('image',?,?,'archived',?,?,?,?)",
+            ).run(
+              previous.id,
+              last.version + 1,
+              previous.author,
+              uid,
+              new Date().toISOString(),
+              previous.data,
+            )
+            log(uid, 'replaced', previous.id)
+          }
+        }
+      }
       db.prepare('INSERT INTO revisions VALUES(?,?,?,?,?,?,?,?)').run(
         kind,
         id,
@@ -286,13 +451,17 @@ export function openStudio(path) {
     }
   }
   return {
+    count,
+    snapshot,
+    search,
+    ...accounts(db, log, requireThat),
     read,
     change,
     log,
     close: () => db.close(),
     history: (kind, id) =>
       rows(
-        'SELECT * FROM revisions WHERE kind=? AND id=? ORDER BY version DESC',
+        'SELECT * FROM revisions WHERE kind=? AND id=? ORDER BY version DESC LIMIT 20',
         kind,
         id,
       ),

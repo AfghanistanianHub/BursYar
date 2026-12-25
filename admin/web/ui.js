@@ -1,3 +1,4 @@
+import { terms } from './terms.js'
 import { fields, languages } from '../schema.js'
 import { edition } from './edition.js'
 function download(data) {
@@ -11,6 +12,7 @@ function download(data) {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000)
 }
 const copy = {
+  ...terms,
   edition: ['Local edition', 'نسخه محلی', 'ځایي نسخه'],
   export: ['Export', 'صادر کردن', 'صادرول'],
   import: ['Import drafts', 'ورود پیش‌نویس‌ها', 'مسودې واردول'],
@@ -91,7 +93,8 @@ function label(parent, key, input) {
   return input
 }
 export function mount(login, token, logout) {
-  let session,
+  let expiry,
+    session,
     kind,
     epoch = 0
   async function api(body) {
@@ -103,8 +106,17 @@ export function mount(login, token, logout) {
       },
       body: JSON.stringify(body),
     })
+    if (r.status === 401 && session) await expire()
     if (!r.ok) throw Error()
     return r.json()
+  }
+  async function expire() {
+    clearTimeout(expiry)
+    ++epoch
+    session = null
+    nav.replaceChildren()
+    start()
+    await logout()
   }
   function start() {
     document.documentElement.lang = language.value
@@ -127,6 +139,11 @@ export function mount(login, token, logout) {
         password.value = ''
         await login(email.value, secret)
         session = await api({ action: 'session' })
+        clearTimeout(expiry)
+        expiry = setTimeout(
+          run(expire),
+          Math.max(0, session.expires - Date.now()),
+        )
         await show(
           session.kinds.includes('report') ? 'report' : session.kinds[0],
         )
@@ -137,23 +154,101 @@ export function mount(login, token, logout) {
   start()
   async function show(next) {
     const generation = ++epoch
+    delete main.dataset.loaded
     kind = next
     nav.replaceChildren()
     for (const name of session.kinds) {
       const b = btn(name, () => show(name))
       if (name === kind) b.setAttribute('aria-current', 'page')
+      b.dataset.kind = name
       nav.append(b)
     }
-    nav.append(
-      btn('logout', async () => {
-        ++epoch
-        session = null
-        nav.replaceChildren()
-        start()
-        await logout()
-      }),
-    )
+    nav.append(btn('reauth', expire), btn('logout', expire))
+    main.tabIndex = -1
+    main.focus()
     main.replaceChildren(el('h1', t(kind)))
+    if (kind === 'account') main.dataset.loaded = kind
+    if (kind === 'account' && session.directory) {
+      const query = label(main, 'UID', el('input')),
+        list = el('div')
+      async function users(cursor = '') {
+        const page = await api({
+          kind,
+          action: 'directory',
+          query: query.value,
+          cursor,
+        })
+        if (epoch !== generation) return
+        list.replaceChildren()
+        for (const u of page.users) {
+          const row = el(
+            'article',
+            [
+              u.uid,
+              u.created,
+              u.role,
+              u.disabled ? t('disabled') : '',
+              u.verified ? t('approved') : '',
+              u.consent ?? t('unavailable'),
+            ].join(' · '),
+          )
+          const request = async (operation, assignment = '') => {
+            if (confirm(t(operation) + ' ' + u.uid + ' ' + assignment + '?')) {
+              await api({
+                kind,
+                action: 'request',
+                id: u.uid,
+                operation,
+                assignment,
+              })
+              await users()
+            }
+          }
+          if (u.uid !== session.uid && u.role !== 'super') {
+            for (const op of [u.disabled ? 'restore' : 'suspend', 'delete'])
+              row.append(btn(op, () => request(op)))
+            if (session.role === 'super') {
+              const select = el('select')
+              for (const role of [
+                'student',
+                'translator',
+                'researcher',
+                'support',
+                'analyst',
+                'content',
+                'auditor',
+              ])
+                select.add(new Option(t(role), role))
+              label(row, 'role', select)
+              row.append(btn('role', () => request('role', select.value)))
+            }
+          }
+          list.append(row)
+        }
+        if (page.cursor) list.append(btn('→', () => users(page.cursor)))
+        for (const pending of page.pending) {
+          const row = el(
+            'article',
+            [pending.target, t(pending.operation), pending.assignment].join(
+              ' · ',
+            ),
+          )
+          if (session.role === 'super')
+            row.append(
+              btn('execute', async () => {
+                await api({ kind, action: 'execute', id: pending.id })
+                await users()
+              }),
+            )
+          list.append(row)
+        }
+      }
+      main.append(
+        btn('directory', () => users()),
+        list,
+      )
+      return
+    }
     if (kind === 'account') {
       const id = label(main, 'UID', el('input')),
         out = el('article')
@@ -170,10 +265,30 @@ export function mount(login, token, logout) {
     }
     const result = await api({ kind, action: 'read' })
     if (generation !== epoch) return
+    main.dataset.loaded = kind
+    if (kind === 'services') main.append(el('p', t('policyNote')))
+    for (const [key, value] of Object.entries(result.health || {}))
+      main.append(el('article', t(key) + ' · ' + t(value)))
+    for (const asset of result.usage || [])
+      main.append(el('article', asset.id + ' · ' + t(asset.slot)))
     if (kind === 'edition') {
+      const viewport = el('section'),
+        site = el('iframe', '', {
+          title: t('test'),
+          height: '680',
+          src: 'http://127.0.0.1:4191/?lang=' + language.value,
+        })
+      viewport.style.overflow = 'auto'
+      viewport.tabIndex = 0
+      viewport.setAttribute('aria-label', t('test'))
+      viewport.append(site)
+      site.width = '375'
+      for (const width of [320, 375, 390, 768, 1024, 1440])
+        main.append(btn(String(width), () => (site.width = String(width))))
+      main.append(viewport)
       const audience = el('select'),
         frame = el('section')
-      for (const k of fields.notice.audience) audience.add(new Option(k, k))
+      for (const k of fields.notice.audience) audience.add(new Option(t(k), k))
       label(main, 'Audience', audience)
       main.append(frame)
       audience.onchange = () =>
@@ -195,16 +310,27 @@ export function mount(login, token, logout) {
         item.append(el('h2', result[k]))
         stats.append(item)
       }
+      if (result.identities) {
+        for (const key of ['registered', 'verified', 'recent']) {
+          const item = el('section', t(key))
+          item.append(el('h2', result.identities[key]))
+          stats.append(item)
+        }
+      }
       main.append(stats)
       if (result.deadlines.length)
         main.append(el('article', result.deadlines.join(' · ')))
-      main.append(el('h2', t('audit')))
+      main.append(el('h2', t('audit') + ' · ' + t('test')))
       const dates = el('div', '', { className: 'grid' }),
         totals = el('article')
       const from = label(dates, 'from', el('input', '', { type: 'date' })),
         until = label(dates, 'to', el('input', '', { type: 'date' }))
       const filtered = () =>
-        result.activity.filter(
+        [
+          ...result.activity,
+          ...result.testActivity,
+          ...(result.identities?.days ?? []),
+        ].filter(
           (r) =>
             (!from.value || r.day >= from.value) &&
             (!until.value || r.day <= until.value),
@@ -233,14 +359,18 @@ export function mount(login, token, logout) {
       for (const { kind: k, n } of result.pending)
         main.append(el('article', t(k) + ' · ' + n))
       main.append(
-        el('p', 'Firebase totals / AI / OCR / traffic — ' + t('unavailable')),
+        el(
+          'p',
+          (result.identities ? 'AI / OCR — ' : 'Firebase / AI / OCR — ') +
+            t('unavailable'),
+        ),
         el('h2', t('sources')),
       )
       for (const r of result.sources)
         main.append(
           el(
             'article',
-            [r.id, r.freshness, r.status, r.deadline]
+            [r.id, t(r.freshness), t(r.status), r.deadline]
               .filter(Boolean)
               .join(' · '),
           ),
@@ -270,8 +400,8 @@ export function mount(login, token, logout) {
       'archived',
       'source',
     ])
-      status.add(new Option(v || 'All', v))
-    for (const v of ['id', 'deadline', 'state']) sort.add(new Option(v, v))
+      status.add(new Option(t(v || 'All'), v))
+    for (const v of ['id', 'deadline', 'state']) sort.add(new Option(t(v), v))
     label(main, 'Status', status)
     label(main, 'Sort', sort)
     const search = label(main, 'search', el('input', '', { type: 'search' })),
@@ -291,7 +421,15 @@ export function mount(login, token, logout) {
     }
     if (!originals)
       main.append(
-        btn('create', () => edit(kind === 'theme' ? { id: 'brand' } : {})),
+        btn('create', () =>
+          edit(
+            kind === 'services'
+              ? { id: 'policy' }
+              : kind === 'theme'
+                ? { id: 'brand' }
+                : {},
+          ),
+        ),
       )
     if (originals || kind === 'scholarship') {
       const importer = el('input', '', {
@@ -310,14 +448,7 @@ export function mount(login, token, logout) {
         const batch = JSON.parse(await file.text())
         if (!Array.isArray(batch) || batch.length > 25 || !batch.length)
           throw Error()
-        if (
-          !confirm(
-            'Create up to ' +
-              batch.length +
-              ' new drafts? Stops at first error.',
-          )
-        )
-          return
+        if (!confirm(t('batch') + ' ' + batch.length)) return
         for (const { id, data } of batch) {
           if (epoch !== generation) return
           await api({ action: 'save', kind, id, data, version: 0 })
@@ -326,7 +457,21 @@ export function mount(login, token, logout) {
       })
     }
     main.append(list)
-    function draw(page = 0) {
+    let request = 0
+    async function draw(page = 0) {
+      const seq = ++request
+      let remote
+      if (kind === 'scholarship') {
+        remote = await api({
+          action: 'search',
+          kind,
+          query: search.value,
+          state: status.value,
+          sort: sort.value,
+          page,
+        })
+        if (seq !== request || epoch !== generation) return
+      }
       list.replaceChildren()
       const filtered = records
         .filter(
@@ -342,26 +487,28 @@ export function mount(login, token, logout) {
             String(b[sort.value] ?? b.data[sort.value]),
           ),
         )
-      for (const r of filtered.slice(page * 12, page * 12 + 12)) {
+      for (const r of remote?.records ??
+        filtered.slice(page * 12, page * 12 + 12)) {
         const row = el('article')
         row.append(
           el('button', r.id, { onclick: () => edit(r) }),
           ' · ' +
-            r.state +
+            t(r.state) +
             ' · ' +
             languages.filter((l) => r.data[l] === '').join(', '),
         )
         list.append(row)
       }
       if (page) list.append(btn('←', () => draw(page - 1)))
-      if (filtered.length > (page + 1) * 12)
+      if (remote ? remote.more : filtered.length > (page + 1) * 12)
         list.append(btn('→', () => draw(page + 1)))
     }
-    status.onchange = sort.onchange = search.oninput = () => draw()
-    draw()
+    status.onchange = sort.onchange = search.oninput = run(() => draw())
+    await draw()
     function edit(record) {
       const { id = '', version = 0, data = {}, state } = record
       main.replaceChildren(el('h1', t(kind)))
+      main.focus()
       const key = label(
         main,
         'ID',
@@ -376,7 +523,7 @@ export function mount(login, token, logout) {
         let input
         if (Array.isArray(type)) {
           input = el('select')
-          for (const option of type) input.add(new Option(option, option))
+          for (const option of type) input.add(new Option(t(option), option))
         } else if (type === 'textarea')
           input = el('textarea', '', {
             lang: name,
@@ -395,7 +542,7 @@ export function mount(login, token, logout) {
             const image = await createImageBitmap(file)
             const canvas = el('canvas'),
               side = Math.min(image.width, image.height)
-            const square = confirm('Crop to center square?')
+            const square = confirm(t('crop'))
             canvas.width = square ? side : image.width
             canvas.height = square ? side : image.height
             if (Math.max(canvas.width, canvas.height) > 2048) throw Error()
@@ -425,7 +572,9 @@ export function mount(login, token, logout) {
       function paint() {
         const d = values()
         preview.replaceChildren()
-        if (kind === 'theme') {
+        if (kind === 'services') {
+          preview.textContent = Object.values(d).map(t).join(' · ')
+        } else if (kind === 'theme') {
           const lang = language.value
           Object.assign(preview.style, {
             color: d.text,
@@ -480,18 +629,10 @@ export function mount(login, token, logout) {
             main.append(
               btn('approve', () => {
                 if (kind === 'scholarship') {
-                  if (
-                    confirm(
-                      'Have you checked the official source, restrictions, evidence and deadline?',
-                    )
-                  )
+                  if (confirm(t('checkSource')))
                     return change('approve', { confirmSource: true })
                 } else if (kind === 'translation') {
-                  if (
-                    confirm(
-                      'Has a human reviewed English, Dari and Pashto independently?',
-                    )
-                  )
+                  if (confirm(t('checkLanguages')))
                     return change('approve', { confirmLanguages: true })
                 } else return change('approve')
               }),

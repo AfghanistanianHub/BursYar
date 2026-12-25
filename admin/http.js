@@ -1,3 +1,4 @@
+import { identityMetrics } from './accounts.js'
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { identify } from '../engine/auth.js'
@@ -11,7 +12,14 @@ const types = {
   woff: 'font/woff',
   woff2: 'font/woff2',
 }
-export function studioServer({ store, origin, projectId, verify, lookup }) {
+export function studioServer({
+  store,
+  origin,
+  projectId,
+  verify,
+  lookup,
+  directory,
+}) {
   const limits = new Map()
   function limit(key, max) {
     const now = Date.now()
@@ -30,7 +38,11 @@ export function studioServer({ store, origin, projectId, verify, lookup }) {
     res.setHeader('Referrer-Policy', 'no-referrer')
     res.setHeader(
       'Content-Security-Policy',
-      "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; img-src 'self' data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; style-src 'self' 'unsafe-inline'; form-action 'none'",
+      "default-src 'self'; frame-ancestors 'none'; frame-src http://127.0.0.1:4191; base-uri 'none'; object-src 'none'; img-src 'self' data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com" +
+        (directory && projectId === 'demo-bursyar'
+          ? ' http://127.0.0.1:9099'
+          : '') +
+        "; style-src 'self' 'unsafe-inline'; form-action 'none'",
     )
     res.setHeader('Content-Type', 'application/json')
     let actor = 'anonymous'
@@ -64,6 +76,14 @@ export function studioServer({ store, origin, projectId, verify, lookup }) {
       )
       actor = uid
       limit('uid:' + uid, 90)
+      const age = Date.now() / 1000 - token.auth_time
+      requireThat(
+        Number.isInteger(token.auth_time) &&
+          age >= -30 &&
+          age < 1800 &&
+          !store.blocked(uid),
+        401,
+      )
       const role = token.studioRole
       requireThat(
         token.email_verified === true &&
@@ -73,7 +93,7 @@ export function studioServer({ store, origin, projectId, verify, lookup }) {
       )
       const kinds =
         role === 'super'
-          ? ['edition', ...Object.values(groups).flat()]
+          ? ['edition', 'services', ...Object.values(groups).flat()]
           : groups[role]
       let size = 0
       const chunks = []
@@ -93,13 +113,30 @@ export function studioServer({ store, origin, projectId, verify, lookup }) {
       requireThat(typeof action === 'string')
       const count = Object.keys(body).length
       let result
-      if (action === 'session' && count === 1) result = { uid, role, kinds }
+      requireThat(
+        !store.blocked(uid) && Date.now() / 1000 - token.auth_time < 1800,
+        401,
+      )
+      if (action === 'session' && count === 1)
+        result = {
+          uid,
+          role,
+          kinds,
+          expires: (token.auth_time + 1800) * 1000,
+          directory: !!directory,
+        }
       else {
         requireThat(kinds.includes(kind), 403)
         const recent =
           Number.isInteger(token.auth_time) &&
           Math.abs(Date.now() / 1000 - token.auth_time) <= 300
-        if (kind === 'account') {
+        if (kind === 'scholarship' && action === 'search' && count === 6) {
+          store.log(uid, 'search', 'scholarship')
+          result = store.search(body)
+        } else if (kind === 'account' && action !== 'lookup') {
+          requireThat(recent && token.firebase?.sign_in_second_factor, 403)
+          result = await store.operate({ uid, role }, body, directory)
+        } else if (kind === 'account') {
           requireThat(
             action === 'lookup' &&
               count === 3 &&
@@ -116,9 +153,11 @@ export function studioServer({ store, origin, projectId, verify, lookup }) {
             disabled: u.disabled,
             created: u.metadata.creationTime,
           }
-        } else if (action === 'read' && count === 2)
+        } else if (action === 'read' && count === 2) {
           result = store.read({ uid }, kind)
-        else if (
+          if (kind === 'report')
+            result.identities = await identityMetrics(directory)
+        } else if (
           action === 'history' &&
           count === 3 &&
           typeof id === 'string' &&
