@@ -1,6 +1,6 @@
 # PR #201 — BursYar Research Studio: Mission 02 Security Hardening + Mission 03 Security Closure, Architecture Refinement and Integration Readiness
 
-> Complete replacement description for draft PR #201 (`work/bursyar-research-studio` → base `work/bursyar-admin-studio`, stacked on draft PR #199). This file is the fallback if GitHub blocks the PR body update; the actual update/CI results are recorded in `TEST-RESULTS.md`, `MISSION-03.md` and the final mission report. Do not claim the PR body was updated unless the GitHub API confirms it.
+> Complete replacement description for draft PR #201 (`work/bursyar-research-studio` → base `work/bursyar-admin-studio`, stacked on draft PR #199). **GitHub PR body update was attempted on 2026-12-25 after push and failed with HTTP 403** (`Resource not accessible by personal access token`). The PR body was **not updated**; this file is the complete replacement and the results are recorded in `TEST-RESULTS.md`, `MISSION-03.md` and the final mission report.
 
 ## Summary
 
@@ -65,7 +65,7 @@ Updated/added under `admin/research-studio/`: `README.md`, `MISSION-03.md`, `ARC
 
 ## Verification evidence (boundary separated)
 
-Code state verified: `47f1887` (parent `a7e5836`; base `0bf4431`); later doc/audit fixes are listed in the final report/commit history.
+Code state verified: `47f1887` (parent `a7e5836`; base `0bf4431`), plus post-audit fixes in `7ef570edbde232771033a8b440c359647b6a2c38` rechecked with focused 41/41, `npm test` 955/950 pass/5 skip, `studio:build` and Research browser (61 axe runs). Later docs-only commits do not change these code paths.
 
 | Boundary | Result | Evidence |
 | --- | --- | --- |
@@ -75,7 +75,13 @@ Code state verified: `47f1887` (parent `a7e5836`; base `0bf4431`); later doc/aud
 | **Live authentication** | **NOT RUN** | No live project; TOTP enrollment/challenge, Console sign-up disabled, live token revocation/Identity Toolkit unverified |
 | **Production** | **NOT RUN / NO-GO** | No deploy, hosting, DNS/Cloudflare/Render/Vercel change or real account |
 
-Failures/skips: all 5 skips are pre-existing optional-runtime tests. The first Auth emulator attempt failed on missing Chromium `libglib-2.0.so.0` due to container library path, not application code; rerun with the local ignored `.work` browser environment passed. Full audit dev advisories: 17 pre-existing (not suppressed). CI and PR #201 body update results after push are recorded in `TEST-RESULTS.md`/`MISSION-03.md` and the final report; no green CI or GitHub update is claimed before confirmation.
+Failures/skips: all 5 skips are pre-existing optional-runtime tests. The first Auth emulator attempt failed on missing Chromium `libglib-2.0.so.0` due to container library path, not application code; rerun with the local ignored `.work` browser environment passed. Full audit dev advisories: 17 pre-existing (not suppressed).
+
+**GitHub CI on `7ef570e` is GREEN:** `BursYar web checks` run [51858036437](https://github.com/AfghanistanianHub/BursYar/actions/runs/51858036437) (`pull_request`) and run [51858032626](https://github.com/AfghanistanianHub/BursYar/actions/runs/51858032626) (`push`) both completed **success**, with all 7 jobs successful in each (`verify`, `emulator`, `browser`, `docling-integration`, `presidio-integration`, `trafilatura-integration`, `macos-helper`). The final docs-only commit triggers a fresh run recorded in the final mission report.
+
+**External checks on `7ef570e`:** Vercel Preview Comments and Vercel commit status succeeded; `Amplify Gen 3: bursyar (preview)` **failed** (external preview deployment check, not part of the workflow; no production settings changed by this mission). Repository-configured integrations ran automatically on push.
+
+**PR #201 body update:** retried after push via GitHub MCP and **failed with HTTP 403** (`Resource not accessible by personal access token`). The PR body was not updated; this file is the complete replacement description.
 
 ## Independent audit
 
@@ -85,7 +91,7 @@ One independent `freebuff-auditor` review ran after the Mission 03 code and docs
 
 - Draft/isolated branch only; no merge into main; no production deploy; no public hosting; no real collaborator accounts; no paid AI; no weakened controls; no billable infrastructure. PR #197/#198/#199 untouched.
 - **Local review: GO** (local/emulator evidence only).
-- **CI / dependency security: GO after push confirmation** (prod audit clean; watch GitHub Actions).
+- **CI / dependency security: GO** — production audit clean and `BursYar web checks` runs 51858036437/51858032626 on `7ef570e` passed all 7 jobs; external Amplify Gen 3 preview check failed (non-workflow integration, recorded).
 - **Protected staging: NO-GO** until owner approves project, origin, test identities, hosting option and ≤ USD 10/month budget, provisions the isolated project and completes hosted staging checks.
 - **Real collaborator onboarding: NO-GO** until staging verification, reviewed single-owner/dual-control decision, runbook, external audit sink, native review and owner approval.
 - **Production release: NO-GO** until staging/live verification, human security/accessibility/native reviews, integrated PR stack, migration/backup/rollback and owner sign-off.

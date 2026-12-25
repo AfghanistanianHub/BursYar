@@ -12,7 +12,7 @@ Date: 2026-12-25. Branch: `work/bursyar-research-studio` (draft PR #201, base dr
 | Verification | `npm audit --omit=dev` exit 0, **0 vulnerabilities**; installed `parse5 8.1.1` / `entities 9.0.0`; `npm test` passes `engine/source-fetch` and 955-test suite |
 | Remaining advisories | Full `npm audit` exits 1 with **17 pre-existing dev-only advisories** in the `firebase-tools` toolchain tree (14 moderate, 2 high, 1 critical), recorded in ignored `.work/m03-audit-all.json`; not hidden; separate toolchain upgrade needed |
 
-CI status is recorded in section 9 after the push. The Mission 02 red `verify` job was caused by this advisory; no green claim is made before observing the GitHub Actions run.
+**CI confirmed:** GitHub Actions `BursYar web checks` runs **51858036437** (`pull_request`) and **51858032626** (`push`) both completed **success** on pushed commit `7ef570edbde232771033a8b440c359647b6a2c38`; all 7 workflow jobs succeeded in both runs, including `verify`, `emulator`, `browser`, `docling-integration`, `presidio-integration` and `trafilatura-integration`. The Mission 02 red `verify` job was caused by this advisory and is now green. External repository integrations also ran on push: Vercel Preview Comments and Vercel commit status succeeded; `Amplify Gen 3: bursyar (preview)` failed (external preview deployment check, not part of the workflow; no production settings changed). See section 9.
 
 ## 2. Architecture refinement — completed and tested
 
@@ -92,13 +92,13 @@ Firebase Auth + TOTP is estimated $0–$4 for a handful of test identities; conf
 
 Updated/created in `admin/research-studio/`: `README.md`, `MISSION-03.md`, `ARCHITECTURE.md`, `PERMISSIONS.md`, `SECURITY-REVIEW.md`, `STAGING.md`, `staging.env.example`, `SINGLE-OWNER-ADMIN.md`, `INTEGRATION-READINESS.md`, `ONBOARDING-LEAD-EN.md`, `ONBOARDING-LEAD-FA.md`, `ONBOARDING-AND-ADMIN.md`, `LIMITATIONS-AND-COST.md`, `TEST-RESULTS.md`, `PR-201-DESCRIPTION.md`. `MISSION-02.md` remains the earlier report.
 
-**PR #201 description:** complete Mission 02 + Mission 03 replacement is [PR-201-DESCRIPTION.md](PR-201-DESCRIPTION.md). Mission 02's GitHub update attempt failed with HTTP 403. Mission 03 retried after push; **actual status is recorded in the final report and updated in TEST-RESULTS.md** — no successful update is claimed unless the GitHub API confirms it.
+**PR #201 description:** the complete Mission 02 + Mission 03 replacement is [PR-201-DESCRIPTION.md](PR-201-DESCRIPTION.md). Mission 03 retried the GitHub MCP `update_pull_request` after push; it **failed again with HTTP 403** (`Resource not accessible by personal access token`). The PR body was **not updated**; the replacement description remains in the repository and the technical results are recorded here and in TEST-RESULTS.md. GitHub write access for the token is required from the owner to apply it.
 
 ## 8. Final verification (boundary separated)
 
 | Boundary | Result | Details |
 | --- | --- | --- |
-| **Local** | **PASS** | `npm test` exit 0: 955 tests, 950 pass, **5 pre-existing skips** (2 Presidio, 1 Crawl4AI, 2 Docling optional runtimes), 0 fail; research freshness 13 rows 0 overdue; focused tests 41/41; `test:evaluation` exit 0 (60 checks); `npm run build` exit 0; `studio:build` exit 0; Research browser exit 0 (30 view/language checks × 6 widths, **61 axe runs**); Admin browser exit 0 (10 modules × 3 languages × 6 widths, edition iframe, mobile draft/review); backup/restore tests pass; staging preflight exits 1 as designed |
+| **Local** | **PASS** | `npm test` exit 0: 955 tests, 950 pass, **5 pre-existing skips** (2 Presidio, 1 Crawl4AI, 2 Docling optional runtimes), 0 fail; research freshness 13 rows 0 overdue; focused tests 41/41; `test:evaluation` exit 0 (60 checks); `npm run build` exit 0; `studio:build` exit 0; Research browser exit 0 (30 view/language checks × 6 widths, **61 axe runs**); Admin browser exit 0 (10 modules × 3 languages × 6 widths, edition iframe, mobile draft/review); backup/restore tests pass; staging preflight exits 1 as designed. Post-audit fixes (`7ef570e`) rechecked: focused 41/41, `npm test` 955/950 pass/5 skip/0 fail, `studio:build` exit 0, Research browser exit 0 (61 axe runs) |
 | **Emulator** | **PASS (local disposable only)** | Auth emulator exit 0 (`PASS` SDK sign-in/sign-out + role/MFA/suspension/revocation/dual-control lifecycle); Firestore rules exit 0 (252 checks); Storage rules exit 0 (10 checks); full emulator suite exit 0 (58 checks); all `liveFirebaseVerified: false` |
 | **Hosted staging** | **NOT RUN** | No approval/provisioning; staging manifest `approved: false`; STAGING.md section 7 checks pending |
 | **Live authentication** | **NOT RUN** | No live project; TOTP enrollment/challenge, Console sign-up disabled, live token revocation/Identity Toolkit unverified |
@@ -113,19 +113,22 @@ Failures: the first Auth emulator attempt failed only because Chromium system li
 | Baseline Mission 02 HEAD | `0bf4431b6fc642816d61e5582914bc78bc944840` |
 | Dependency fix | `a7e5836b295f3b8efac5ee11f734b611ad344d53` (`fix(deps): update parse5 to 8.1.1 for GHSA-wp8c-jm64-5g84`) |
 | Architecture/staging code | `47f18874cd5545129076a5b409700e401b9d2e9e` (`Refactor research authorization and add fail-closed staging gate`) |
-| Docs/evidence commit(s) | To be added after audit/CI |
-| Push | Pending at time of writing; final branch push recorded in final report |
-| CI | Pending push; exact GitHub Actions run/job results recorded after pushing (update to be appended) |
-| PR #201 description update | Pending retry; use PR-201-DESCRIPTION.md if blocked; no claim without confirmation |
+| Initial Mission 03 docs | `6829665e5612fd74dff7861be485d0baca131ce9` (`Document Mission 03 security closure, staging design and integration readiness`) |
+| Post-audit fixes + evidence | `7ef570edbde232771033a8b440c359647b6a2c38` (`Fix Mission 03 audit gaps and record independent audit evidence`) |
+| Branch push | `0bf4431..7ef570e` pushed to `origin/work/bursyar-research-studio` (fast-forward) |
+| CI on `7ef570e` | **GREEN** — run [51858036437](https://github.com/AfghanistanianHub/BursYar/actions/runs/51858036437) (`pull_request`) and run [51858032626](https://github.com/AfghanistanianHub/BursYar/actions/runs/51858032626) (`push`): both `completed / success`, 7/7 jobs success each (`verify`, `emulator`, `browser`, `docling-integration`, `presidio-integration`, `trafilatura-integration`, `macos-helper`) |
+| External checks on `7ef570e` | Vercel Preview Comments: success; Vercel commit status: success; `Amplify Gen 3: bursyar (preview)`: **failure** (external preview deployment automation, not in the workflow; no production settings changed) |
+| PR #201 description update | Retried after push; **HTTP 403** `Resource not accessible by personal access token` — PR body not updated. Complete replacement in [PR-201-DESCRIPTION.md](PR-201-DESCRIPTION.md) |
+| Final docs/CI evidence commit | Docs-only commit at branch HEAD after this update; full SHA in final mission report |
 
 ## 10. Release restrictions compliance
 
-Draft/isolated branch only (`work/bursyar-research-studio`); no merge to main; no production deploy; no public hosting activation; no real collaborator accounts; no paid AI; no weakened controls; no billable infrastructure provisioned. No production Firebase, DNS, Cloudflare, Render or Vercel settings changed. PR #197/#198/#199 untouched.
+Draft/isolated branch only (`work/bursyar-research-studio`); no merge to main; no production deploy; no public hosting activation; no real collaborator accounts; no paid AI; no weakened controls; no billable infrastructure provisioned. No production Firebase, DNS, Cloudflare, Render or Vercel settings changed. PR #197/#198/#199 untouched. Repository-configured external preview integrations ran automatically on push: Vercel preview checks/status succeeded and the Amplify Gen 3 preview deployment failed; Mission 03 did not configure or modify these integrations and did not activate production hosting.
 
 ## 11. GO / NO-GO (separate decisions)
 
 - **Local review: GO** — local/emulator/browser verification passed with pre-existing optional-runtime skips disclosed.
-- **CI / dependency security: GO after push confirmation** — `npm audit --omit=dev` clean and parse5 8.1.1; watch the pushed GitHub Actions run; dev-only advisories remain recorded.
+- **CI / dependency security: GO** — `npm audit --omit=dev` clean and parse5 8.1.1; GitHub Actions `BursYar web checks` runs 51858036437 (`pull_request`) and 51858032626 (`push`) on `7ef570e` both completed **success** with all 7 jobs green; dev-only advisories remain recorded; external Amplify Gen 3 preview check failed (non-workflow integration).
 - **Protected staging: NO-GO** — waiting for owner approval of project/origin/test identities/hosting option/budget and provisioning; executable gate is ready and rejects today.
 - **Real collaborator onboarding: NO-GO** — needs staging verification, reviewed single-owner or dual-control decision, account lifecycle runbook, external audit sink, native review and owner approval.
 - **Production release: NO-GO** — needs staging/live verification, human security and accessibility/native reviews, integrated PR stack, migration/backup/rollback and owner sign-off.
@@ -138,4 +141,4 @@ Draft/isolated branch only (`work/bursyar-research-studio`); no merge to main; n
 4. Approve integration sequence and confirm PR #198's merged PR #200/#202 scope; separately authorize merges/rebase of #197/#198/#199/#201.
 5. Commission human security review, native Dari/Pashto review, accessibility/assistive-technology audit and production readiness plan.
 6. Decide whether to update the 17 dev-only toolchain advisories in a separate dependency mission.
-7. Confirm PR #201 body update outcome (API 403 fallback file) and CI results on the final pushed commit.
+7. Apply [PR-201-DESCRIPTION.md](PR-201-DESCRIPTION.md) once the owner has GitHub PR write access (Mission 03 retry confirmed HTTP 403; PR body not updated). CI on `7ef570e` is green; final docs-only commit CI is recorded in the final report.
