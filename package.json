@@ -79,7 +79,12 @@
     "test:mission34-public-beta": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/mission34-public-beta-browser.mjs\"",
     "test:mission34-capacity": "node verification/mission34-capacity.mjs",
     "test:mission34-storage": "node verification/mission34-storage-rehearsal.mjs",
-    "test:mission25-persistence": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/mission25-persistence-browser.mjs\""
+    "test:mission25-persistence": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/mission25-persistence-browser.mjs\"",
+    "studio:build": "vite build admin/web --outDir ../../.work/studio",
+    "studio:start": "node admin/server.js",
+    "studio:edition": "node admin/public-server.mjs",
+    "studio:browser": "node admin/browser.mjs",
+    "studio:auth": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node admin/emulator.mjs\""
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "^5.3.0",
@@ -102,7 +107,8 @@
     "react-dom": "18.3.1",
     "tesseract.js": "5.1.1",
     "tesseract.js-core": "5.1.1",
-    "vite": "^6.4.6"
+    "vite": "^6.4.6",
+    "@napi-rs/canvas": "0.1.100"
   },
   "engines": {
     "node": ">=24.12 <25"
@@ -124,7 +130,9 @@
     "@firebase/rules-unit-testing": "^6.0.0",
     "@playwright/test": "^1.65.2",
     "ajv": "^8.20.0",
-    "firebase-tools": "^15.34.1"
+    "firebase-tools": "^15.34.1",
+    "playwright": "1.65.2",
+    "esbuild": "0.25.12"
   },
   "packageManager": "npm@11.9.0"
 }

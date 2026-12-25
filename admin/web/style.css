@@ -1,0 +1,161 @@
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/vazirmatn/arabic-400.css';
+@import '@fontsource/noto-naskh-arabic/arabic-400.css';
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fefdfb;
+  color: #1a1a1a;
+  font:
+    1rem/1.6 Inter,
+    sans-serif;
+}
+:lang(fa) {
+  font-family: Vazirmatn, sans-serif;
+}
+:lang(ps) {
+  font-family: 'Noto Naskh Arabic', serif;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 4%;
+  border-bottom: 1px solid #d8d0c8;
+}
+strong,
+h1,
+h2 {
+  font-family: Georgia, serif;
+  color: #1e3a5f;
+  font-weight: 400;
+}
+strong {
+  font-size: 1.7rem;
+}
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0.3em 0;
+}
+header select {
+  margin-inline-start: auto;
+  width: auto;
+}
+#shell {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  max-width: 1500px;
+  margin: auto;
+}
+nav,
+main {
+  padding: clamp(1rem, 3vw, 3rem);
+}
+nav {
+  border-inline-end: 1px solid #d8d0c8;
+  min-height: 90vh;
+  padding-inline: 1rem;
+}
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #786d60;
+  border-radius: 5px;
+  padding: 0.55rem 0.8rem;
+  max-width: 100%;
+}
+input,
+select,
+textarea {
+  width: 100%;
+}
+input[type='color'] {
+  height: 3.2rem;
+}
+textarea {
+  min-height: 8rem;
+}
+button {
+  cursor: pointer;
+  margin: 0.25rem;
+  background: #1e3a5f;
+  color: white;
+  border-color: #1e3a5f;
+}
+nav button,
+article button {
+  background: transparent;
+  color: #1e3a5f;
+  border: 0;
+  text-align: start;
+  margin: 0;
+}
+nav button {
+  display: block;
+  width: 100%;
+}
+button:hover,
+button[aria-current] {
+  background: #eae5dd;
+  color: #1a1a1a;
+}
+:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 2px;
+}
+article {
+  padding: 0.9rem 0;
+  border-top: 1px solid #d8d0c8;
+  overflow-wrap: anywhere;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+section {
+  border: 1px solid #d8d0c8;
+  padding: 1rem;
+  margin: 1rem 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+img {
+  max-width: 100%;
+}
+[role='alert']:not(:empty) {
+  position: sticky;
+  bottom: 0;
+  padding: 1rem;
+  background: #78231e;
+  color: white;
+}
+@media (max-width: 760px) {
+  #shell {
+    display: block;
+  }
+  nav {
+    display: flex;
+    overflow: auto;
+    min-height: 0;
+    border-bottom: 1px solid #d8d0c8;
+  }
+  nav button {
+    width: auto;
+    white-space: nowrap;
+  }
+  header {
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+  header select {
+    max-width: 7rem;
+  }
+}
