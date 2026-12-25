@@ -1,0 +1,101 @@
+export const languages = ['en', 'fa', 'ps']
+export const groups = {
+  content: ['page', 'notice', 'theme', 'image'],
+  translator: ['translation'],
+  researcher: ['scholarship'],
+  support: ['account'],
+  analyst: ['report'],
+  auditor: ['audit'],
+}
+export const fields = {
+  page: {
+    section: [
+      'home',
+      'hero',
+      'about',
+      'faq',
+      'contact',
+      'footer',
+      'navigation',
+      'resources',
+      'help',
+      'seo',
+      'privacy',
+      'legal',
+    ],
+    order: [1, 2, 3, 4, 5],
+    visible: ['yes', 'no'],
+  },
+  notice: {
+    category: ['information', 'alert', 'maintenance', 'deadline'],
+    audience: ['everyone', 'students', 'visitors'],
+    start: 'date',
+    end: 'date',
+  },
+  translation: {},
+  scholarship: {
+    provider: 'text',
+    source: 'url',
+    deadline: 'date',
+    checked: 'date',
+    decision: ['unreviewed', 'conflict', 'source checked'],
+    evidence: 'text',
+    level: 'text',
+    funding: 'text',
+    nationality: 'text',
+    residence: 'text',
+    language: 'text',
+    documents: 'text',
+    eligibility: 'text',
+  },
+  theme: {
+    primary: '#1e3a5f',
+    secondary: '#49384a',
+    accent: '#855319',
+    background: '#fefdfb',
+    text: '#1a1a1a',
+    border: '#776e66',
+    success: '#20613a',
+    error: '#992222',
+    button: '#1e3a5f',
+    english: ['Inter', 'Georgia'],
+    dari: ['Vazirmatn', 'Noto Naskh Arabic'],
+    pashto: ['Noto Naskh Arabic', 'Vazirmatn'],
+    body: [16, 18, 20],
+    heading: [28, 32, 40],
+    weight: [500, 600, 700],
+    leading: [1.5, 1.8, 2],
+    spacing: [12, 16, 24],
+    radius: [0, 8, 16],
+    width: [960, 1080, 1200],
+    layout: ['stack', 'columns'],
+    header: ['plain', 'ruled'],
+    footer: ['plain', 'ruled'],
+    card: ['plain', 'outlined'],
+    buttons: ['square', 'rounded'],
+  },
+  image: {
+    usage: ['logo', 'hero', 'icon', 'illustration', 'favicon', 'social'],
+    png: 'file',
+  },
+}
+for (const [name, schema] of Object.entries(fields)) {
+  if (name !== 'theme') for (const lang of languages) schema[lang] = 'textarea'
+}
+export function contrast(a, b) {
+  function light(color) {
+    return color
+      .slice(1)
+      .match(/../g)
+      .reduce((total, x, i) => {
+        const n = parseInt(x, 16) / 255
+        return (
+          total +
+          [0.2126, 0.7152, 0.0722][i] *
+            (n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4)
+        )
+      }, 0.05)
+  }
+  const ratio = light(a) / light(b)
+  return Math.max(ratio, 1 / ratio)
+}
