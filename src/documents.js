@@ -1,7 +1,7 @@
 import {localizeFileInput} from './file-control.js';
 import {documentRequest} from './document-request.js';
 import {extractDocumentText,progressSummary} from './document-extraction.js';
-import {replacePageText,reviewPageStatus} from './document-intelligence.js';
+import {isRewrittenText,replacePageText,reviewPageStatus} from './document-intelligence.js';
 import {publicDocumentReferenceAudit,issuerFromText} from './document-public-evidence.js';
 import {getInferenceToken} from './auth.js';
 import {accountId} from './account-scope.js';
@@ -63,6 +63,10 @@ Object.assign(documentsCopy.ps,{storageLimitError:'دا بدلون ونه سات
 Object.assign(documentsCopy.en,{extractionModeLegend:'Extraction mode',extractionModeStandard:'Standard (faster)',extractionModeHigh:'High accuracy (slower, extra OCR checks)',extractionModeNote:'High accuracy renders PDF pages at a higher density and checks alternative OCR layouts. Extraction stays in your browser.',invalidExtractionMode:'Choose a supported extraction mode.',reviewOriginal:'Original page',reviewOriginalAlt:'Original page {page} preview',reviewPage:'Page {page}',reviewConfidence:'OCR confidence {percent}%',reviewNeedsCheck:'Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers.',reviewLowConfidenceTitle:'Uncertain OCR lines on this page:',reviewUncertainSummary:'Some pages need a careful check. Compare the extracted text with the original before saving.',reviewPreprocessLabel:'Local page checks: {list}.',reviewPreprocess:{contrast:'contrast',denoise:'noise reduction',deskew:'deskew',orientation:'orientation correction'},reviewReprocess:'Reprocess this page (high accuracy)',reviewReprocessing:'Reprocessing page {page} with high accuracy…',reviewReprocessed:'Page {page} was reprocessed. Compare it with the original page before saving.',reviewReprocessEdited:'This page was edited. The reprocessed text was not applied so your edits are kept.',reviewReprocessFailed:'The page could not be reprocessed. Check its values manually.',reviewWarnings:{poor_text_layer_ocr_retry:'The embedded text layer was incomplete; local OCR was retried and used.',poor_text_layer_retained:'The embedded text layer looked incomplete; the original text was kept because OCR did not improve it.'},readerOcrPage:'This value came from OCR on its page. Compare it with the original page before accepting.',readerTolerant:'This value needed text normalization. Check the decimal point, digits and scale before accepting.'});
 Object.assign(documentsCopy.fa,{extractionModeLegend:'روش استخراج',extractionModeStandard:'معمولی (سریع‌تر)',extractionModeHigh:'دقت بالا (کندتر، بررسی‌های بیشتر OCR)',extractionModeNote:'حالت دقت بالا صفحه‌های PDF را با تراکم بالاتر پردازش می‌کند و چیدمان‌های جایگزین OCR را می‌آزماید. استخراج در مرورگر شما انجام می‌شود.',invalidExtractionMode:'روش استخراج پشتیبانی‌نشده را انتخاب کردید.',reviewOriginal:'صفحهٔ اصلی',reviewOriginalAlt:'پیش‌نمایش صفحهٔ اصلی {page}',reviewPage:'صفحهٔ {page}',reviewConfidence:'اعتماد OCR: {percent}٪',reviewNeedsCheck:'این صفحه را با دقت بررسی کنید. ممکن است OCR اعداد، ممیز، تاریخ‌ها یا شناسه‌ها را نادرست خوانده باشد.',reviewLowConfidenceTitle:'سطرهای نامطمئن OCR در این صفحه:',reviewUncertainSummary:'برخی صفحه‌ها به بررسی دقیق نیاز دارند. پیش از ذخیره، متن استخراج‌شده را با صفحهٔ اصلی مقایسه کنید.',reviewPreprocessLabel:'بررسی‌های محلی صفحه: {list}.',reviewPreprocess:{contrast:'کنتراست',denoise:'کاهش نویز',deskew:'راست‌سازی کجی',orientation:'اصلاح جهت'},reviewReprocess:'پردازش دوبارهٔ این صفحه (دقت بالا)',reviewReprocessing:'پردازش دوبارهٔ صفحهٔ {page} با دقت بالا…',reviewReprocessed:'صفحهٔ {page} دوباره پردازش شد. پیش از ذخیره، آن را با صفحهٔ اصلی مقایسه کنید.',reviewReprocessEdited:'این صفحه ویرایش شده بود. متن پردازش‌شدهٔ تازه اعمال نشد تا ویرایش‌های شما حفظ شود.',reviewReprocessFailed:'پردازش دوبارهٔ صفحه ممکن نشد. مقادیر آن را دستی بررسی کنید.',reviewWarnings:{poor_text_layer_ocr_retry:'لایهٔ متن جاسازی‌شده ناقص بود؛ OCR محلی دوباره آزمایش و استفاده شد.',poor_text_layer_retained:'لایهٔ متن جاسازی‌شده ناقص به نظر می‌رسید؛ متن اصلی نگه داشته شد چون OCR آن را بهتر نکرد.'},readerOcrPage:'این مقدار از OCR همین صفحه آمده است. پیش از پذیرش، آن را با صفحهٔ اصلی مقایسه کنید.',readerTolerant:'این مقدار به یکسان‌سازی متن نیاز داشت. پیش از پذیرش، ممیز، ارقام و مقیاس را بررسی کنید.'});
 Object.assign(documentsCopy.ps,{extractionModeLegend:'د استخراج طریقه',extractionModeStandard:'معمولي (چټک‌تر)',extractionModeHigh:'لوړ دقت (ورو، اضافي OCR کتنې)',extractionModeNote:'لوړ دقت د PDF پاڼې په لوړ کثافت انځوروي او د OCR بدیله چیدمانونه ازمویي. استخراج ستاسو په براوزر کې ترسره کېږي.',invalidExtractionMode:'د استخراج ملاتړ شوې طریقه وټاکئ.',reviewOriginal:'اصلي پاڼه',reviewOriginalAlt:'د اصلي پاڼې {page} مخکتنه',reviewPage:'پاڼه {page}',reviewConfidence:'د OCR باور: {percent}٪',reviewNeedsCheck:'دا پاڼه په ځیر وګورئ. کېدای شي OCR شمېرې، اعشاریه ټکي، نېټې یا پېژندښوونکي ناسم لوستلي وي.',reviewLowConfidenceTitle:'په دې پاڼه کې ناڅرګندې OCR کرښې:',reviewUncertainSummary:'ځینې پاڼې ځیرکې کتنې ته اړتیا لري. تر ساتلو مخکې ایستل شوی متن له اصلي پاڼې سره پرتله کړئ.',reviewPreprocessLabel:'د پاڼې ځايي کتنې: {list}.',reviewPreprocess:{contrast:'کنټراسټ',denoise:'د شور کمول',deskew:'د کږوالي سمون',orientation:'د لوري سمون'},reviewReprocess:'دا پاڼه بیا پروسس کړه (لوړ دقت)',reviewReprocessing:'پاڼه {page} په لوړ دقت بیا پروسس کېږي…',reviewReprocessed:'پاڼه {page} بیا پروسس شوه. تر ساتلو مخکې له اصلي پاڼې سره یې پرتله کړئ.',reviewReprocessEdited:'دا پاڼه سمه شوې وه. نوی پروسس شوی متن پلي نه شو څو ستاسو سمونونه وساتل شي.',reviewReprocessFailed:'پاڼه بیا پروسس نه شوه. ارزښتونه یې په لاس وګورئ.',reviewWarnings:{poor_text_layer_ocr_retry:'د متن پرت نیمګړی و؛ ځايي OCR بیا وازمویل شو او وکارول شو.',poor_text_layer_retained:'د متن پرت نیمګړی ښکارېده؛ اصلي متن وساتل شو ځکه OCR یې ښه نه کړ.'},readerOcrPage:'دا ارزښت د همدې پاڼې له OCR څخه راغلی. تر منلو مخکې یې له اصلي پاڼې سره پرتله کړئ.',readerTolerant:'دا ارزښت د متن د یووالي سمون ته اړتیا درلوده. تر منلو مخکې اعشاریه ټکی، شمېرې او مقیاس وګورئ.'});
+// fa/ps strings are UNREVIEWED pending fluent human review.
+Object.assign(documentsCopy.en,{loadingReader:'Loading the text reader… On a slow connection this can take a few minutes.',extractionInterrupted:'Reading stopped before the whole document was finished. Pages not read: {pages}. The finished pages are below. Save them first, then enter the missing page numbers to read the rest.'});
+Object.assign(documentsCopy.fa,{loadingReader:'ابزار متن‌خوانی در حال بارگذاری است… با اینترنت کند ممکن است چند دقیقه طول بکشد.',extractionInterrupted:'خواندن پیش از پایان سند متوقف شد. صفحه‌های خوانده‌نشده: {pages}. صفحه‌های تمام‌شده در پایین آمده‌اند. نخست آن‌ها را ذخیره کنید، سپس شمارهٔ صفحه‌های باقی‌مانده را وارد کنید.'});
+Object.assign(documentsCopy.ps,{loadingReader:'متن لوستونکی راځي… په ورو انټرنېټ کې ښايي څو دقیقې ونیسي.',extractionInterrupted:'لوستل د سند له پای ته رسېدو مخکې ودرېدل. نالوستل شوې پاڼې: {pages}. لوستل شوې پاڼې لاندې دي. لومړی هغه وساتئ، بیا د پاتې پاڼو شمېرې ولیکئ.'});
 
 export const documentSteps={
  en:['Upload','Extract or enter text','Review before use','Save'],
@@ -309,9 +313,9 @@ export function mountDocuments(root,language='en'){
  const help=element('details');help.className='document-format';element('summary',t.formatTitle,help);element('p',t.formatNote,help);
  element('p',t.loader,help);
  const example=element('pre','Degree: bachelor\nGPA: 3.4/4\nTOEFL iBT: overall=100; listening=25; reading=25; writing=25; speaking=25',help);example.dir='ltr';example.lang='en';
- let pendingMethod=null,pendingProvenance=null,pendingOriginalText=null,reviewPages=[],reviewPageIndex=0,selectionRevision=0,extractionController=null;
+ let pendingMethod=null,pendingProvenance=null,pendingOriginalText=null,extractedText=null,reviewPages=[],reviewPageIndex=0,selectionRevision=0,extractionController=null;
  const extractionMode=()=>highRadio.checked?'high':'standard';
- const clearPreview=()=>{selectionRevision++;pendingMethod=null;pendingProvenance=null;pendingOriginalText=null;reviewPages=[];reviewPageIndex=0;previewText.value='';preview.hidden=true;previewProvenance.hidden=true;previewProvenance.textContent='';reviewReprocessStatus.textContent='';renderReview();setDocumentStage('upload');extractionController?.abort();};
+ const clearPreview=()=>{selectionRevision++;pendingMethod=null;pendingProvenance=null;pendingOriginalText=null;extractedText=null;reviewPages=[];reviewPageIndex=0;previewText.value='';preview.hidden=true;previewProvenance.hidden=true;previewProvenance.textContent='';reviewReprocessStatus.textContent='';renderReview();setDocumentStage('upload');extractionController?.abort();};
    previewCancel.addEventListener('click',clearPreview);
   cancelExtraction.addEventListener('click',()=>extractionController?.abort());
 
@@ -518,15 +522,18 @@ export function mountDocuments(root,language='en'){
     const newMethod=newEntry?.method??'ocr';
     const newPage={page:pageNumber,method:newMethod,confidence:newEntry?.confidence??null,lowConfidenceLines:newEntry?.lowConfidenceLines??[],warnings:newEntry?.warnings??[],preprocessing:newEntry?.preprocessing??[],orientationDegrees:newEntry?.orientationDegrees??0,...(newEntry?.pageType?{pageType:newEntry.pageType}:{}),...(newEntry?.chosenPsm?{chosenPsm:newEntry.chosenPsm}:{}),...(Array.isArray(newEntry?.attempts)?{attempts:newEntry.attempts}:{}),preview:target.preview??newEntry?.preview??null};
     newPage.status=newEntry?.status??reviewPageStatus(newPage);
-    const provenancePage=pendingProvenance?.pages?.find(entry=>entry.page===pageNumber);
+    // A photo is one page that spans the whole text; it has no saved provenance.
+    const photo=pendingMethod==='local_image_ocr'&&pendingOriginalText!==null;
+    const provenancePage=photo?{start:0,end:pendingOriginalText.length}:pendingProvenance?.pages?.find(entry=>entry.page===pageNumber);
     const oldText=provenancePage&&pendingOriginalText!==null?pendingOriginalText.slice(provenancePage.start,provenancePage.end):'';
-    const start=provenancePage?.start??0;
+    const start=provenancePage?.start??null;
     const unchanged=previewText.value===pendingOriginalText;
     const replaced=replacePageText(previewText.value,{oldText,newText:result.text,start,originalUnchanged:unchanged});
     if(!replaced.applied){reviewReprocessStatus.textContent=t.reviewReprocessEdited;renderReview();return;}
-    previewText.value=replaced.text;
+    previewText.value=replaced.text;extractedText+='\n'+result.text;
     reviewPages[reviewPageIndex]=newPage;
-    if(unchanged&&pendingProvenance&&pendingOriginalText!==null){
+    if(photo)pendingOriginalText=unchanged?result.text:null;
+    else if(unchanged&&pendingProvenance&&pendingOriginalText!==null){
      let rebuilt='',cursor=0;const pages=[];
      for(const [i,entry] of pendingProvenance.pages.entries()){
       if(i>0){rebuilt+='\n';cursor+=1;}
@@ -689,7 +696,12 @@ export function mountDocuments(root,language='en'){
   file.value='';pasted.value='';pagesInput.value='';if(paste.open){closingAfterSave=true;paste.open=false;}consent.checked=false;
   await refreshLibrary();
  }
- previewConfirm.addEventListener('click',()=>{if(!pendingMethod)return;if(!requireConsent())return;const text=previewText.value,method=pendingMethod,provenance=previewProvenanceValue();busy(async()=>{await saveExtractedText(text,method,provenance);});});
+ previewConfirm.addEventListener('click',()=>{if(!pendingMethod)return;if(!requireConsent())return;const text=previewText.value;
+  // Text the student typed in place of the extraction is their own statement,
+  // not something the reader found in the document.
+  const rewritten=extractedText!==null&&isRewrittenText(extractedText,text);
+  const method=rewritten?(pendingMethod==='local_image_ocr'?'manual_transcription_from_image':'manual_transcription_from_pdf'):pendingMethod;
+  const provenance=rewritten?null:previewProvenanceValue();busy(async()=>{await saveExtractedText(text,method,provenance);});});
  function requireConsent(){
   consent.removeAttribute('aria-invalid');
   if(consent.checked)return true;
@@ -712,6 +724,7 @@ export function mountDocuments(root,language='en'){
    const view=progressSummary(detail);
    if(!view)return;
    if(view.stage==='open'){progressBar.removeAttribute('value');progressText.textContent=t.preparingPdf;return;}
+   if(view.stage==='load'){progressBar.removeAttribute('value');progressText.textContent=t.loadingReader;return;}
    if(view.stage==='parse'){progressBar.max=view.total;progressBar.value=0;progressText.textContent=t.preparingPdf;return;}
    if(view.stage==='text'||view.stage==='render'||view.stage==='ocr'){
     progressBar.max=view.total;progressBar.value=view.value;
@@ -727,7 +740,7 @@ export function mountDocuments(root,language='en'){
    // An OCR model may return no characters, particularly on Pashto records.
    // Offer explicit manual transcription instead of inventing content.
    if(error?.code==='emptyFile'&&!paste.open&&/\.(pdf|png|jpe?g)$/i.test(selected?.name??'')){
-    pendingMethod=/\.pdf$/i.test(selected.name)?'manual_transcription_from_pdf':'manual_transcription_from_image';pendingProvenance=null;pendingOriginalText='';reviewPages=[];reviewPageIndex=0;reviewReprocessStatus.textContent='';
+    pendingMethod=/\.pdf$/i.test(selected.name)?'manual_transcription_from_pdf':'manual_transcription_from_image';pendingProvenance=null;pendingOriginalText='';extractedText=null;reviewPages=[];reviewPageIndex=0;reviewReprocessStatus.textContent='';
     previewText.value='';previewProvenance.hidden=true;previewProvenance.textContent='';renderReview();preview.hidden=false;setDocumentStage('extract');previewText.focus();status.textContent=t.manualFallback;return;
    }
    throw error;
@@ -735,10 +748,11 @@ export function mountDocuments(root,language='en'){
   finally{extractionController=null;cancelExtraction.hidden=true;progressWrap.hidden=true;}
   if(!selectionIsCurrent())return;
   if(extracted.method!=='utf8_text'){
-   pendingMethod=extracted.method;pendingProvenance=extracted.pageProvenance??null;pendingOriginalText=extracted.text;
+   pendingMethod=extracted.method;pendingProvenance=extracted.pageProvenance??null;pendingOriginalText=extracted.text;extractedText=extracted.text;
    reviewPages=buildReviewPages(extracted);reviewPageIndex=0;reviewReprocessStatus.textContent='';
    previewText.value=extracted.text;preview.hidden=false;setDocumentStage('extract');
    renderReview();renderPreviewProvenance();
+   if(extracted.unfinishedPages?.length)status.textContent=replaceCopyTokens(t.extractionInterrupted,{pages:localizedPageList(extracted.unfinishedPages,language)});
    previewText.focus();return;
   }
   clearPreview();await saveExtractedText(extracted.text,extracted.method);

@@ -53,12 +53,13 @@ export function contrastStretch(gray, width, height) {
   if (!gray || gray.length !== width * height) return {gray, applied: false, low: 0, high: 255, gain: 1};
   const histogram = new Uint32Array(256);
   for (let i = 0; i < gray.length; i++) histogram[gray[i]]++;
-  // 0.5%/99.5% percentiles ignore dense antialiased glyph edges on clean,
-  // high-contrast pages while still detecting faded/low-contrast scans.
-  const low = percentileFromHistogram(histogram, gray.length, 0.005);
+  // The dark end is the darkest 0.05% of the page. Ink covers less than 0.5% of
+  // a page with a few lines, so a larger share would measure soft glyph edges,
+  // mistake dark print for a faded scan and turn paper specks into black marks.
+  const low = percentileFromHistogram(histogram, gray.length, 0.0005);
   const high = percentileFromHistogram(histogram, gray.length, 0.995);
   const range = high - low;
-  if (range < 12 || range >= 190) return {gray, applied: false, low, high, gain: 1};
+  if (range < 12 || range >= 150) return {gray, applied: false, low, high, gain: 1};
   const gain = 255 / range;
   if (gain < 1.05) return {gray, applied: false, low, high, gain: 1};
   const output = new Uint8Array(gray.length);

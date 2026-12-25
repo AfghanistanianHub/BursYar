@@ -26,8 +26,7 @@ merge into `main`, publish publicly, or deploy automatically.
    node -e "const m=require('./public/ocr/manifest.json'); console.log(m.modelSet, m.files.length, m.files.reduce((s,f)=>s+f.bytes,0))"
    ```
 
-   Expected: `4.0.0 9 26517...` bytes (25.3 MiB) and all language models under
-   `lang/` come from `4.0.0`, not `4.0.0_best_int`. `public/ocr/` remains
+   Expected: `4.0.0_best_int 9 18584710` (17.7 MiB). `public/ocr/` remains
    generated and untracked.
 4. Run the verification gates in [VERIFICATION-RESULTS.md](VERIFICATION-RESULTS.md):
    `npm test`, `npm run build`, Mission 38 unit/browser tests, OCR integration,
@@ -43,12 +42,9 @@ merge into `main`, publish publicly, or deploy automatically.
    `'wasm-unsafe-eval'`, `X-Content-Type-Options`, `Referrer-Policy`,
    `Strict-Transport-Security`, permissions policy). No CSP relaxation or new
    third-party origin is needed.
-3. Invalidate any CDN/Vercel edge cache and browser cache for `/ocr/` before the
-   first staging upload. The traineddata filenames keep the stable paths
-   `/ocr/lang/{eng,fas,pus}.traineddata.gz`; without cache invalidation a client
-   could still hold the old `best_int` bytes while the manifest says `4.0.0`.
-   Verify the served asset hashes against `public/ocr/manifest.json` (or check
-   the manifest response and force-reload a staging browser).
+3. The OCR models are the same bytes the baseline already serves, so no `/ocr/`
+   cache needs clearing. Verify the served asset hashes against
+   `public/ocr/manifest.json`.
 4. Keep the build reproducible: `package-lock.json` pins the npm packages and
    `scripts/prepare-ocr-assets.mjs` validates non-empty gzip models and writes
    SHA-256 hashes into `public/ocr/manifest.json`.
@@ -82,8 +78,7 @@ Use a synthetic multi-page English PDF and a short Dari/Pashto certificate first
 - Roll back staging to `4bfdd761c0202d7e303b0feface4032357cce73b` (or the
   previously recorded staging deployment) using the normal protected-staging
   deployment mechanism.
-- Invalidate `/ocr/` caches and ensure the old `best_int` model bytes are served
-  with the old bundle; restore the database backup only if a data migration is
+- The OCR models are unchanged; restore the database backup only if a data migration is
   needed (this branch adds no schema migration, so a code rollback is normally
   sufficient).
 - Existing saved documents remain readable: no claim fields were removed and

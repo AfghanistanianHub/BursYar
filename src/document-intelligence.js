@@ -8,6 +8,12 @@ export const RASTER_LIMITS = {
   standard: {targetDpi: 300, maxScale: 4.2, maxSide: 3600, maxPixels: 9_000_000},
   high: {targetDpi: 400, maxScale: 5.6, maxSide: 4500, maxPixels: 12_000_000}
 };
+// A standard scan is drawn at its own density within this range: more pixels
+// than the scan holds add no detail, but cost memory and time on every page.
+const MIN_SCAN_DPI = 200;
+// Documents longer than this use the lower density throughout, so a phone can
+// finish them.
+export const LONG_SCAN_PAGES = 10;
 // Existing image hard limits (kept for compatibility with validDimensions).
 export const MAX_IMAGE_SIDE = 4500;
 export const MAX_IMAGE_PIXELS = 12_000_000;
@@ -19,11 +25,16 @@ const isPositiveFinite = value => Number.isFinite(value) && value > 0;
 // (PDF points). Standard mode targets ~300 DPI, high accuracy mode ~400 DPI,
 // then caps by side and total pixel budget. The caller still checks the legacy
 // minimum dimensions before allocating a canvas.
-export function chooseRasterScale(widthPt, heightPt, {mode = 'standard'} = {}) {
+export function chooseRasterScale(widthPt, heightPt, {mode = 'standard', scanDpi = null, longScan = false} = {}) {
   const limits = RASTER_LIMITS[mode];
   if (!limits) throw new TypeError('Unknown extraction mode');
   if (!isPositiveFinite(widthPt) || !isPositiveFinite(heightPt)) throw new TypeError('Invalid page dimensions');
-  const target = Math.min(limits.targetDpi / 72, limits.maxScale);
+  let targetDpi = limits.targetDpi;
+  if (mode === 'standard') {
+    if (longScan) targetDpi = MIN_SCAN_DPI;
+    else if (isPositiveFinite(scanDpi)) targetDpi = clamp(scanDpi, MIN_SCAN_DPI, limits.targetDpi);
+  }
+  const target = Math.min(targetDpi / 72, limits.maxScale);
   const maxSide = limits.maxSide / Math.max(widthPt, heightPt);
   const maxArea = Math.sqrt(limits.maxPixels / (widthPt * heightPt));
   // Do not apply a minimum scale here: extreme aspect ratios or huge pages must
@@ -41,6 +52,25 @@ export function chooseRasterScale(widthPt, heightPt, {mode = 'standard'} = {}) {
   const height = Math.max(1, Math.ceil(heightPt * scale));
   const limited = scale < target - 1e-9;
   return {scale, dpi: Math.round(scale * 72), width, height, mode, limited};
+}
+
+// Density of a scanned page: one image with the page's own proportions. Returns
+// null when the images do not look like a full-page scan.
+export function scanDpiFromOperators(operators, paintImage, dims) {
+  if (paintImage === undefined || !isPositiveFinite(dims?.width) || !isPositiveFinite(dims?.height)) return null;
+  let largest = null;
+  for (const [index, fn] of operators.fnArray.entries()) {
+    const args = fn === paintImage ? operators.argsArray?.[index] : null;
+    if (!Array.isArray(args)) continue;
+    const [, width, height] = args;
+    if (isPositiveFinite(width) && isPositiveFinite(height) && width * height > (largest ? largest.width * largest.height : 0)) largest = {width, height};
+  }
+  if (!largest) return null;
+  // A rotated page stores its image on its side.
+  const long = Math.max(largest.width, largest.height), short = Math.min(largest.width, largest.height);
+  const pageLong = Math.max(dims.width, dims.height), pageShort = Math.min(dims.width, dims.height);
+  if (Math.abs((long / short) / (pageLong / pageShort) - 1) > 0.1) return null;
+  return Math.round(long / pageLong * 72);
 }
 
 // Upscale only small raster images (low-resolution scans) to a bounded size.
@@ -249,6 +279,25 @@ export function collectOcrLines(data) {
     .filter(line => line.text.length > 0);
 }
 
+// Tesseract turns specks and shadows into stray marks and one- or two-letter
+// scraps. A page counts as read only if it holds a word the reader believes or,
+// when the reader is confident overall, at least one number or short word.
+const WORD = /\p{L}{3,}/u;
+const SHORT_TOKEN = /[\p{L}\p{N}]{2}|\p{N}[.٫/]\p{N}/u;
+function hasReadableText(data, text, confidence, lines) {
+  if (!SHORT_TOKEN.test(text)) return false;
+  if (confidence === null || confidence >= 60) return true;
+  const words = [];
+  const add = line => { for (const word of Array.isArray(line?.words) ? line.words : []) words.push(word); };
+  for (const block of Array.isArray(data?.blocks) ? data.blocks : []) {
+    for (const paragraph of Array.isArray(block?.paragraphs) ? block.paragraphs : []) {
+      for (const line of Array.isArray(paragraph?.lines) ? paragraph.lines : []) add(line);
+    }
+  }
+  if (!words.length) for (const line of Array.isArray(data?.lines) ? data.lines : []) add(line);
+  return (words.length ? words : lines).some(item => WORD.test(String(item.text ?? '')) && (item.confidence ?? 0) >= 50);
+}
+
 export function buildOcrOutcome(data, {lowConfidenceThreshold = 75} = {}) {
   const rawText = typeof data?.text === 'string' ? data.text : '';
   const confidence = typeof data?.confidence === 'number' && Number.isFinite(data.confidence) ? data.confidence : null;
@@ -267,6 +316,7 @@ export function buildOcrOutcome(data, {lowConfidenceThreshold = 75} = {}) {
     lines,
     lowConfidenceLines,
     empty: !text.trim(),
+    readable: rich ? hasReadableText(data, text, confidence, lines) : !!text.trim(),
     words: text.trim() ? text.trim().split(/\s+/u).filter(Boolean).length : 0
   };
 }
@@ -374,8 +424,9 @@ export function reviewPageStatus({method, confidence, lowConfidenceLines = [], w
 // Replace one page's text inside the editable document text. When the text is
 // still the original extraction, offsets are exact. When the student edited
 // other pages, replace the page's original text only if it can be found
-// unambiguously; never overwrite an edited page silently.
-export function replacePageText(currentText, {oldText = '', newText = '', start = 0, originalUnchanged = false}) {
+// unambiguously; never overwrite an edited page silently. A page without old text
+// or a known position is refused, because inserting it would duplicate content.
+export function replacePageText(currentText, {oldText = '', newText = '', start = null, originalUnchanged = false}) {
   if (typeof currentText !== 'string') return {text: currentText, applied: false};
   if (originalUnchanged && Number.isInteger(start) && start >= 0 && start + oldText.length <= currentText.length) {
     const candidate = currentText.slice(start, start + oldText.length) === oldText
@@ -400,4 +451,14 @@ export function replacePageText(currentText, {oldText = '', newText = '', start 
     index = best;
   }
   return {text: currentText.slice(0, index) + newText + currentText.slice(index + oldText.length), applied: true};
+}
+
+// True when the student replaced the extracted text with their own instead of
+// correcting it: almost none of the final words come from the extraction.
+export function isRewrittenText(extractedText, finalText) {
+  const words = value => String(value ?? '').normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  const final = words(finalText);
+  if (!final.length) return false;
+  const extracted = new Set(words(extractedText));
+  return final.filter(word => extracted.has(word)).length / final.length < 0.2;
 }

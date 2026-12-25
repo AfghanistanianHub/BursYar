@@ -195,6 +195,10 @@ jobs:
       # Mission 25: real PDF.js + Tesseract mixed/encrypted/low-quality scans
       # and a full 50-page save, retrieval and reopen.
       - run: npm run test:mission25-pdf
+      # Mission 38 review screen, and the Mission 39 scan fixes with real OCR:
+      # photo reprocessing, unreadable scans and interrupted long scans.
+      - run: npm run test:mission38-browser
+      - run: npm run test:mission39-browser
       # Mission 27 hosted functional regressions: Saved sync before any other
       # dashboard route, post-erasure reconciliation, cooldown copy, OCR
       # progress/cancel, password PDF copy, unenrolled gating, RTL spacing,

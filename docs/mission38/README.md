@@ -1,5 +1,9 @@
 # Mission 38 — High-accuracy PDF, OCR and academic document intelligence
 
+> Superseded in part by [Mission 39 scan fixes](../mission39/SCAN-FIXES.md): the
+> compact `4.0.0_best_int` models are shipped again, and rendering density,
+> contrast handling and time limits changed.
+
 Branch: `security/mission38-academic-document-intelligence`
 Base: `4bfdd761c0202d7e303b0feface4032357cce73b`
 Status: local implementation and verification complete; draft PR only. No merge to

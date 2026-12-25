@@ -23,18 +23,16 @@ and writes `public/ocr/manifest.json` with the size and SHA-256 of each one:
 | --- | --- | --- |
 | `tesseract.js` | 5.1.1 | `tesseract.esm.min.js`, `worker.min.js` |
 | `tesseract.js-core` | 5.1.1 | `tesseract-core-simd-lstm.wasm{,.js}`, `tesseract-core-lstm.wasm{,.js}` |
-| `@tesseract.js-data/eng` | 1.0.0 | full `4.0.0/eng.traineddata.gz` |
-| `@tesseract.js-data/fas` | 1.0.0 | full `4.0.0/fas.traineddata.gz` |
-| `@tesseract.js-data/pus` | 1.0.0 | full `4.0.0/pus.traineddata.gz` |
+| `@tesseract.js-data/eng` | 1.0.0 | `4.0.0_best_int/eng.traineddata.gz` |
+| `@tesseract.js-data/fas` | 1.0.0 | `4.0.0_best_int/fas.traineddata.gz` |
+| `@tesseract.js-data/pus` | 1.0.0 | `4.0.0_best_int/pus.traineddata.gz` |
 
-Mission 38 replaced the compressed `4.0.0_best_int` models with the full 4.0.0
-LSTM models after a synthetic before/after benchmark. Total: **9 files, 25.3
-MiB**, still below the 40 MiB self-hosted asset gate and loaded lazily on first
-OCR use, then cached by the browser. `public/ocr/` remains generated and
-untracked; `package-lock.json` pins bytes and the manifest records `modelSet:
-"4.0.0"` plus hashes. When deploying, invalidate `/ocr/` caches because the
-traineddata paths keep stable filenames (see
-`docs/mission38/PROTECTED-STAGING-INTEGRATION.md`).
+The compact `4.0.0_best_int` models are shipped. Mission 38 briefly used the full
+4.0.0 set, but it scored the same on every benchmark field at twice the download
+and made a first photo time out on slow connections (Mission 39, D-04). Total:
+**9 files, 17.7 MiB**, loaded lazily on first OCR use, then cached by the browser.
+`public/ocr/` remains generated and untracked; `package-lock.json` pins bytes and
+the manifest records `modelSet: "4.0.0_best_int"` plus hashes.
 
 PDF parsing keeps the existing self-hosted PDF.js 4.10.38 worker
 (`src/pdf-runtime.js`, `pdf.worker.min-*.mjs` emitted by Vite) with
@@ -51,10 +49,13 @@ Enforced in `src/document-extraction.js` before anything is stored:
 | PDF / PNG / JPEG | 20 MiB (`20,971,520` bytes) |
 | PDF pages | 1–50, else `pdfPageLimit`; optional page selection (for example `2-4, 8` or Persian digits) |
 | PDF processing | bounded batches of 4 pages; per-page text-layer or local OCR; cancellation via AbortSignal |
-| Rasterization | standard mode targets ~300 DPI, capped at 3600 px side / 9 MP; high accuracy targets ~400 DPI, capped at 4500 px side / 12 MP (Letter high caps near 358 DPI); the legacy 1.3-scale dimension check still runs before allocation |
+| Rasterization | standard mode uses the scan's own density between 200 and 300 DPI, and 200 DPI when more than 10 pages are read, capped at 3600 px side / 9 MP; high accuracy targets ~400 DPI, capped at 4500 px side / 12 MP (Letter high caps near 358 DPI); the legacy 1.3-scale dimension check still runs before allocation |
 | Image dimensions | ≤ 4500 px per side and ≤ 12,000,000 pixels (`imageDimensions`); small low-resolution images upscale only within those bounds and wide 900px+ images keep native glyph size |
 | Extracted text | 12 KB for TXT; 48 KB for PDF/image text (`extractedTextTooLarge`, never truncated) |
 | Wall-clock budget | one shared deadline covers read, decode, PDF parse, render, preprocessing and OCR: PDF 300 s standard / 600 s high; image 60 s standard / 120 s high; hard cap 900 s |
+| Loading the OCR engine and model | separate 300 s limit, not counted in the reading budget |
+| Interrupted PDF | finished pages are kept and labelled partial, and the unread pages are listed; cancelling discards everything |
+| Unreadable scan | a page with only marks or scraps counts as empty; if no page has text, manual typing is offered |
 | OCR languages | `eng`, `fas`, `pus` only (`unsupportedOcrLanguage`) |
 | Upload request | backend accepts up to 48 KB extracted text and 160 KB JSON document body; TXT stays 12 KB |
 | Provenance | per-page method/chars/start/end ranges saved with the record; pending claims carry `sourcePage`; partial page selection is explicit |
