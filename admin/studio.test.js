@@ -52,6 +52,10 @@ test('verified role, origin, MFA, resource and freshness boundaries', async (t) 
   }
   await call('super', save, 403, 'https://foreign.invalid')
   await call('stale', save, 403)
+  await call('weak', { action: 'session' }, 403)
+  const ownerSession = await call('super', { action: 'session' })
+  assert.equal(ownerSession.kinds.length, 10)
+  assert.ok(!ownerSession.kinds.includes('scholarship'))
   await call('translator', save, 403)
   await call('analyst', { action: 'history', kind: 'page', id: 'intro' }, 403)
   await call('content', { action: 'read', kind: 'audit' }, 403)
@@ -107,7 +111,7 @@ test('independent review, atomic versions, active projection, rollback and archi
   await call('super', transition('archive', 6))
   assert.deepEqual(await active(), [])
 })
-test('translation, image, contrast, stale scholarship and duplicate validation', async (t) => {
+test('translation, image, contrast and closed legacy scholarship validation', async (t) => {
   const call = await client(t)
   const theme = Object.fromEntries(
     Object.entries(fields.theme).map(([k, v]) => [
@@ -157,6 +161,9 @@ test('translation, image, contrast, stale scholarship and duplicate validation',
     },
     400,
   )
+  // Defense in depth: the legacy unstructured scholarship API is closed for
+  // every role, including researcher, content, analyst and owner. Scholarship
+  // publication belongs only to the research workflow in research.test.js.
   const row = Object.fromEntries(
     Object.keys(fields.scholarship).map((k) => [k, 'unknown']),
   )
@@ -166,17 +173,17 @@ test('translation, image, contrast, stale scholarship and duplicate validation',
     checked: '2000-01-01',
     deadline: '2099-01-01',
   })
-  await call('researcher', { ...save, kind: 'scholarship', data: row })
-  await call(
-    'researcher',
-    { ...save, kind: 'scholarship', id: 'other', data: row },
-    409,
-  )
-  await call(
-    'researcher',
-    { kind: 'scholarship', id: 'intro', action: 'submit', version: 1 },
-    400,
-  )
+  for (const user of ['researcher', 'content', 'analyst', 'super']) {
+    await call(user, { ...save, kind: 'scholarship', id: 'intro', data: row }, 403)
+    await call(user, { kind: 'scholarship', action: 'read' }, 403)
+  }
+  for (const action of ['search', 'history']) {
+    for (const user of ['researcher', 'super', 'analyst']) {
+      const extra = action === 'search' ? { query: '', state: '', sort: 'deadline', page: 0 } : { id: 'intro' }
+      await call(user, { kind: 'scholarship', action, ...extra }, 403)
+    }
+  }
+  await call('super', { kind: 'scholarship', id: 'intro', action: 'submit', version: 1 }, 403)
 })
 
 test('published PNG is re-encoded, scheduled notices stay embargoed and writes are throttled', async (t) => {
@@ -224,38 +231,18 @@ test('expired and revoked sessions never reach Studio data', async (t) => {
   const call = await client(t)
   for (const id of ['expired', 'revoked'])
     await call(id, { action: 'read', kind: 'edition' }, 401)
-  await call('researcher', {
+  const legacySearch = {
     action: 'search',
     kind: 'scholarship',
     state: '',
     query: '',
     sort: 'deadline',
     page: 0,
-  })
-  await call(
-    'content',
-    {
-      action: 'search',
-      kind: 'scholarship',
-      state: '',
-      query: '',
-      sort: 'deadline',
-      page: 0,
-    },
-    403,
-  )
-  await call(
-    'researcher',
-    {
-      action: 'search',
-      kind: 'scholarship',
-      state: '',
-      query: '',
-      sort: 'invalid',
-      page: 0,
-    },
-    400,
-  )
+  }
+  for (const user of ['researcher', 'content', 'super']) {
+    await call(user, legacySearch, 403)
+    await call(user, { ...legacySearch, sort: 'invalid' }, 403)
+  }
   await call(
     'content',
     {
@@ -346,7 +333,7 @@ test('public projection removes evidence, internal controls, student-only notice
   )
 })
 
-test('only reviewed catalog sources enter the test edition and source expiry is enforced', async (t) => {
+test('legacy unstructured scholarship mutation paths are closed for every role', async (t) => {
   const { researchScholarships } = await import('../src/research-catalog.js')
   const call = await client(t)
   const { provider, sourceUrl: source } = researchScholarships[0]
@@ -358,37 +345,69 @@ test('only reviewed catalog sources enter the test edition and source expiry is 
     source,
     decision: 'source checked',
     evidence: 'Synthetic test evidence for a reviewed listing.',
-    checked: '2000-01-01',
+    checked: new Date().toISOString().slice(0, 10),
     deadline: '2099-01-01',
   })
-  const base = { kind: 'scholarship', id: 'research' }
-  await call('researcher', { ...base, data: row, action: 'save', version: 0 })
-  await call('researcher', { ...base, action: 'submit', version: 1 }, 400)
-  row.checked = new Date().toISOString().slice(0, 10)
-  await call('researcher', { ...base, data: row, action: 'save', version: 1 })
-  await call('researcher', { ...base, action: 'submit', version: 2 })
-  await call(
-    'super',
-    { ...base, action: 'approve', version: 3, confirmSource: false },
-    400,
+  const base = { kind: 'scholarship', id: 'legacy-research' }
+  for (const user of ['researcher', 'lead', 'super', 'analyst']) {
+    await call(user, { ...base, data: row, action: 'save', version: 0 }, 403)
+    await call(user, { ...base, action: 'submit', version: 1 }, 403)
+    await call(user, { ...base, action: 'approve', version: 2, confirmSource: true }, 403)
+    await call(user, { ...base, action: 'publish', version: 3 }, 403)
+    await call(user, { ...base, action: 'archive', version: 4 }, 403)
+    await call(user, { ...base, action: 'rollback', version: 5, from: 1 }, 403)
+    await call(user, { kind: 'scholarship', action: 'search', query: provider, state: 'published', sort: 'deadline', page: 0 }, 403)
+  }
+  const edition = await call('super', { action: 'read', kind: 'edition' })
+  assert.deepEqual(edition.filter((record) => record.kind === 'scholarship'), [])
+})
+
+test('backup compatibility accepts pre-research backups and rejects partial research schemas', async (t) => {
+  const { DatabaseSync } = await import('node:sqlite')
+  const { mkdtempSync, rmSync } = await import('node:fs')
+  const { tmpdir } = await import('node:os')
+  const { join } = await import('node:path')
+  const { copyVerified } = await import('./ops.mjs')
+  const { openStudio } = await import('./store.js')
+  const dir = mkdtempSync(join(tmpdir(), 'by-ops-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const core = `
+    CREATE TABLE events(time TEXT, actor TEXT, action TEXT, resource TEXT);
+    CREATE TABLE revisions(kind TEXT, id TEXT, version INTEGER, state TEXT, author TEXT, actor TEXT, time TEXT, data TEXT, PRIMARY KEY(kind,id,version));
+    CREATE TABLE blocked(uid TEXT PRIMARY KEY);
+    CREATE TABLE requests(id TEXT PRIMARY KEY, target TEXT, actor TEXT, operation TEXT, assignment TEXT, created INTEGER, state TEXT, snapshot TEXT);
+    INSERT INTO events VALUES('2026-01-01T00:00:00.000Z','operator','backup','test');`
+  const make = (name, extra = '') => {
+    const file = join(dir, name)
+    const db = new DatabaseSync(file)
+    db.exec(core + extra)
+    db.close()
+    return file
+  }
+  // A backup made before the research tables existed remains restorable.
+  await copyVerified(make('old.sqlite'), join(dir, 'restored-old.sqlite'))
+  const oldStore = openStudio(join(dir, 'restored-old.sqlite'))
+  try {
+    assert.ok(oldStore.read({ uid: 'operator' }, 'audit').some((e) => e.action === 'backup'))
+  } finally {
+    oldStore.close()
+  }
+  // A partial set of research tables is rejected.
+  await assert.rejects(
+    copyVerified(make('partial.sqlite', ' CREATE TABLE research_drafts(id TEXT PRIMARY KEY);'), join(dir, 'restored-partial.sqlite')),
   )
-  await call('super', {
-    ...base,
-    action: 'approve',
-    version: 3,
-    confirmSource: true,
-  })
-  await call('super', { ...base, action: 'publish', version: 4 })
-  const found = await call('researcher', {
-    kind: 'scholarship',
-    action: 'search',
-    query: provider,
-    state: 'published',
-    sort: 'deadline',
-    page: 0,
-  })
-  assert.equal(found.records[0].id, 'research')
-  assert.equal(found.more, false)
+  // A full current database with research tables and data restores.
+  const full = join(dir, 'full.sqlite')
+  const store = openStudio(full)
+  store.log('writer', 'create', 'draft/sample')
+  store.close()
+  await copyVerified(full, join(dir, 'restored-full.sqlite'))
+  const restored = openStudio(join(dir, 'restored-full.sqlite'))
+  try {
+    assert.ok(restored.read({ uid: 'writer' }, 'audit').some((e) => e.resource === 'draft/sample'))
+  } finally {
+    restored.close()
+  }
 })
 test('active logo cannot be withdrawn, moved or replaced without approval', async (t) => {
   const call = await client(t)

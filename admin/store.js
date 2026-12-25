@@ -12,7 +12,7 @@ import {
   researchDeadlineOn,
 } from '../src/research-catalog.js'
 import { translations } from './resources.js'
-import { fields, languages, contrast } from './schema.js'
+import { fields, groups, languages, contrast } from './schema.js'
 
 export function requireThat(ok, status = 400) {
   if (!ok) throw Object.assign(Error('Rejected'), { status })
@@ -340,6 +340,14 @@ export function openStudio(path, options = {}) {
       Object.hasOwn(extras, action) &&
         exact(body, ['kind', 'id', 'version', 'action', ...extras[action]]),
     )
+    // Defense in depth: the generic revision endpoint never accepts the legacy
+    // unstructured scholarship kind, and it enforces the role's kind table
+    // even if an internal caller skips the HTTP layer.
+    const allowedKinds =
+      role === 'super'
+        ? ['edition', 'services', ...Object.values(groups).flat()]
+        : (groups[role] ?? [])
+    requireThat(kind !== 'scholarship' && allowedKinds.includes(kind), 403)
     if (action === 'save' && kind === 'image') {
       requireThat(typeof body.data?.png === 'string')
       body.data.png = await sanitizeImage(body.data.png)

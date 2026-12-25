@@ -1,6 +1,6 @@
 # Onboarding and administration guide
 
-This guide is for the isolated local Studio. No real accounts are created and no production or hosting settings are changed.
+This guide is for the isolated local Studio. No real accounts are created and no production or hosting settings are changed. The **Verification Lead** onboarding package is separate: [ONBOARDING-LEAD-EN.md](ONBOARDING-LEAD-EN.md) (English) and [ONBOARDING-LEAD-FA.md](ONBOARDING-LEAD-FA.md) (Dari, native review required). The legacy Admin Studio `scholarship` module and legacy scholarship search route are closed for all roles; scholarship publication uses only the Research Studio workflow.
 
 ## Researcher onboarding
 
@@ -11,7 +11,7 @@ This guide is for the isolated local Studio. No real accounts are created and no
 5. Go to **Discover Scholarships**:
    - Filter the approved catalog by search text, destination country, academic level, funding and deadline.
    - Select **Start research record** on a catalog row to prefill source, URL, provider, country, levels and a stated deadline when the catalog row has one.
-   - Or submit a new official source under **Add an official source manually**. Use the official https page only. The source stays pending until the owner approves it, and it needs a human source check before it can support a verification or publication.
+   - Or submit a new official source under **Add an official source manually**. Use the official https page only. The source stays pending until the Project Owner or Verification Lead approves it, and it needs a human source check before it can support a verification or publication.
    - Save useful official pages under **Saved research links** (private to you).
 6. In **Scholarship Database**, open your draft. For every requirement:
    - Choose **Stated on source** and write the requirement value, select the linked source and paste the exact evidence excerpt (at least 8 characters).
@@ -35,29 +35,30 @@ This guide is for the isolated local Studio. No real accounts are created and no
 
 ### Workspace switch
 
-Sign in as `super` with MFA. Admin Studio opens first, with all existing modules. A header button **Open Research Studio** switches to the research workspace; **Back to Admin Studio** returns. The session, store and audit trail are shared, but researcher navigation and data remain separate.
+Sign in as `super` with MFA. Admin Studio opens first with 10 modules (`edition`, `services`, `page`, `notice`, `theme`, `image`, `translation`, `account`, `report`, `audit`; legacy `scholarship` is removed). A header button **Open Research Studio** switches to the research workspace; **Back to Admin Studio** returns. The session, store and audit trail are shared, but researcher navigation and data remain separate. The Verification Lead (`studioRole: 'lead'`) opens Research Studio directly with supervisor review scope and no Admin Studio modules; the Lead cannot approve, publish, archive, reverify or author drafts. Read-only reviewer is not implemented (unknown `reviewer` role 403).
 
 ### Daily review
 
 1. Open Research Dashboard: cards show awaiting review, ready to publish, open tasks, pending sources, stale sources needing a fresh check, published records, active drafts and unread feedback/messages. Recent activity lists the last research events.
 2. Go to **Verification Queue**:
    - `Verification`, `Submitted for review`, `Approved`, `Changes requested` and `Reverification` lists show relevant drafts.
-   - Pending custom sources can be approved (MFA required) or left for discussion.
+   - Pending custom sources can be approved by the owner or Verification Lead (MFA/session rules required) or left for discussion.
    - Approved sources with stale or unknown freshness are listed; select **Log human source check** after reading the official page.
 3. Open **Verification workbench** for a submitted draft. Review the draft title, provider, closing date, source freshness, verification checks, publication checks, version history, review history and messages.
 4. Decide:
-   - **Request changes** with a note (at least 5 characters). The note is sent as a correction message; the draft moves to Changes requested.
-   - **Approve exact version**: tick both confirmations (you checked the official source/languages; a human reviewed Dari and Pashto) and select Approve. Approval is bound to the current version and hash.
+   - **Request changes** with a note (at least 5 characters). The owner or Verification Lead can do this; the note is sent as a correction message and the draft moves to Changes requested.
+   - **Approve exact version** (owner only): tick both confirmations (you checked the official source/languages; a human reviewed Dari and Pashto) and select Approve. Approval is bound to the current version and hash. Any material change invalidates a previous approval and needs a new owner decision.
 5. For an approved draft: tick the publish confirmation and select **Publish to test edition**. The record is written through the existing scholarship revision/live pipeline and appears in the local test edition on reload. The researcher is notified.
 6. For a published draft: select **Request reverification** with an optional note, or **Archive record** (confirm dialog). Archive withdraws the local live record and keeps all history, versions and audit events.
-7. Add manual verification notes with **Add verification note** when you need to record reviewer reasoning. Notes are version-checked and owner-only.
+7. Add manual verification notes with **Add verification note** when you need to record reviewer reasoning. Notes are version-checked and available to the owner and Verification Lead.
 8. Use the workbench **Messages** section to post comments. Reply to researcher questions in the thread.
 
 ### Tasks and sources
 
-- **My Tasks** as owner shows all tasks and a **New task** form: title, description, type (`scholarship_research`, `source_recheck`, `general`), assignee UID, priority, due date, optional draft ID and optional official source URL. Create sends a notification to the assignee.
-- Task owner actions: Approve, Return for changes (note required), Complete.
-- **Research Sources** lists custom sources first, then catalog sources, with status, freshness and last check date. Approve pending custom sources and retire approved custom sources (retired sources stay visible for existing published records).
+- **My Tasks** as owner or Verification Lead shows all tasks and a **New task** form: title, description, type (`scholarship_research`, `source_recheck`, `general`), assignee UID, priority, due date, optional draft ID and optional official source URL. Create sends a notification to the assignee.
+- Supervisor task actions (owner or lead): Approve, Return for changes (note required), Complete. Only the assigned researcher can start or submit a task.
+- **Research Sources** lists custom sources first, then catalog sources, with status, freshness and last check date. Owner or Verification Lead can approve pending custom sources and retire approved custom sources (retired sources stay visible for existing published records). Researchers can submit sources and log checks on visible approved sources.
+- **Account management:** the dual-control account operations in this local Studio are available only against the disposable Auth emulator project `demo-bursyar`. Real staging/production account operations are disabled by code and require an owner-approved runbook (see STAGING.md).
 
 ### Reports
 

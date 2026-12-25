@@ -28,6 +28,9 @@ const VIEWS = [
 
 export function createResearch({ api, session, main, nav, language, alert, logout }) {
   const isOwner = session.research === 'owner'
+  const isLead = session.research === 'lead'
+  const isSupervisor = isOwner || isLead
+  const isResearcher = session.research === 'researcher'
   const copy = { ...terms, ...researchCopy }
   const t = (key) => {
     const values = copy[key]
@@ -78,6 +81,8 @@ export function createResearch({ api, session, main, nav, language, alert, logou
     return state
   }
   const messageText = (message) => (message.code ? t('notify_' + message.code) : message.body)
+  const roleLabel = (role) =>
+    role === 'super' ? t('role_owner') : role === 'lead' ? t('role_lead') : t('role_researcher')
   const today = () => new Date().toISOString().slice(0, 10)
   const freshLabel = (freshness) =>
     freshness === 'fresh'
@@ -174,7 +179,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
       if (view === 'queue') queueId = null
       return show(view)
     }
-    if (isOwner) {
+    if (isSupervisor) {
       card('dash_awaitingReview', data.counts.awaitingReview, 'queue')
       card('dash_readyToPublish', data.counts.readyToPublish, 'queue')
       card('dash_openTasks', data.counts.openTasks, 'tasks')
@@ -196,7 +201,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
     }
     main.append(cards)
 
-    if (isOwner) {
+    if (isSupervisor) {
       const review = el('section')
       review.append(el('h2', t('dash_awaitingReview')))
       addList(
@@ -357,7 +362,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
   async function tasksView(token) {
     const { tasks, members } = await api({ kind: 'research', action: 'read', view: 'tasks' })
     if (token !== generation) return
-    if (isOwner) {
+    if (isSupervisor) {
       const form = el('section')
       form.append(el('h2', t('btn_new_task')))
       const grid = el('div', '', { className: 'research-grid' })
@@ -425,13 +430,13 @@ export function createResearch({ api, session, main, nav, language, alert, logou
       row.append(head)
       if (task.description) row.append(el('p', task.description))
       const meta = []
-      if (isOwner) meta.push(t('f_task_assignee') + ': ' + task.assignee)
+      if (isSupervisor) meta.push(t('f_task_assignee') + ': ' + task.assignee)
       meta.push(t('f_task_due') + ': ' + (task.due || t('label_unknown')))
       if (task.draft) meta.push(task.draft.id)
       row.append(el('p', meta.join(' · '), { className: 'meta' }))
       if (task.feedback) row.append(el('p', t('msg_feedback') + ': ' + task.feedback))
       const actions = el('div', '', { className: 'research-actions' })
-      if (!isOwner && ['assigned', 'changes_requested'].includes(task.state)) {
+      if (isResearcher && ['assigned', 'changes_requested'].includes(task.state)) {
         actions.append(
           button(t('btn_start_task'), async () => {
             await api({
@@ -447,7 +452,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
           }),
         )
       }
-      if (!isOwner && task.state === 'in_progress') {
+      if (isResearcher && task.state === 'in_progress') {
         const draftInput = el('input', '', {
           type: 'text',
           placeholder: t('f_draft_id'),
@@ -470,7 +475,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
           }),
         )
       }
-      if (isOwner && task.state === 'submitted') {
+      if (isSupervisor && task.state === 'submitted') {
         const note = el('textarea', '', { rows: 2, placeholder: t('f_note'), 'aria-label': t('f_note'), maxLength: 2000 })
         actions.append(
           note,
@@ -500,7 +505,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
           }),
         )
       }
-      if (isOwner && task.state === 'approved') {
+      if (isSupervisor && task.state === 'approved') {
         actions.append(
           button(t('btn_complete_task'), async () => {
             await api({
@@ -722,7 +727,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
           item.append(meta)
           const actions = el('div', '', { className: 'research-actions' })
           actions.append(link(row.sourceUrl, row.sourceUrl))
-          if (!isOwner)
+          if (isResearcher)
             actions.append(button(t('btn_start_research'), () => startFromCatalog(row)))
           item.append(actions)
           return item
@@ -735,7 +740,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
     main.append(search)
     await runSearch()
     main.append(sourceForm())
-    main.append(linkSection(meta.savedLinks))
+    if (isResearcher) main.append(linkSection(meta.savedLinks))
   }
 
   // ---------- database and editor ----------
@@ -746,8 +751,8 @@ export function createResearch({ api, session, main, nav, language, alert, logou
     if (token !== generation) return
     const draftsSection = el('section')
     const head = el('div', '', { className: 'research-row' })
-    head.append(el('h2', t(isOwner ? 'label_all_drafts' : 'label_my_drafts')))
-    if (!isOwner)
+    head.append(el('h2', t(isSupervisor ? 'label_all_drafts' : 'label_my_drafts')))
+    if (isResearcher)
       head.append(
         button(t('btn_new_draft'), () => {
           editorId = 'new'
@@ -762,7 +767,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
         const row = el('article', '', { className: 'research-item' })
         const title = el('div', '', { className: 'research-row' })
         title.append(el('strong', localized(draft.name) || draft.name?.en || draft.id), badge(statusLabel(draft.state)))
-        if (isOwner) title.append(badge(draft.owner, 'muted'))
+        if (isSupervisor) title.append(badge(draft.owner, 'muted'))
         row.append(title)
         const meta = el('p', '', { className: 'meta' })
         meta.append(
@@ -771,8 +776,8 @@ export function createResearch({ api, session, main, nav, language, alert, logou
         )
         row.append(meta)
         row.append(
-          button(t(isOwner ? 'label_workbench' : 'btn_open'), () => {
-            if (isOwner) {
+          button(t(isSupervisor ? 'label_workbench' : 'btn_open'), () => {
+            if (isSupervisor) {
               queueId = draft.id
               return show('queue')
             }
@@ -921,7 +926,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
     if (!isNew) header.append(badge(statusLabel(state)), badge('v' + version, 'muted'))
     main.append(header)
     main.append(button(t('btn_back'), () => { editorId = null; return show('database') }))
-    const editable = !isOwner && (isNew || ['discovered', 'draft', 'verification', 'changes_requested', 'published', 'reverification'].includes(state))
+    const editable = isResearcher && (isNew || ['discovered', 'draft', 'verification', 'changes_requested', 'published', 'reverification'].includes(state))
     if (!editable) {
       main.append(renderDraftDetails(data, sourcesRes.sources))
       if (!isNew)
@@ -1133,9 +1138,9 @@ export function createResearch({ api, session, main, nav, language, alert, logou
           await after()
         }),
       )
-      if (!isOwner) actions.append(button(t('btn_start_research'), () => startFromSource(source)))
+      if (isResearcher) actions.append(button(t('btn_start_research'), () => startFromSource(source)))
     }
-    if (isOwner && !source.catalog && source.status === 'pending')
+    if (isSupervisor && !source.catalog && source.status === 'pending')
       actions.append(
         button(t('btn_approve_source'), async () => {
           if (!window.confirm(t('status_confirm_approve_source'))) return
@@ -1143,7 +1148,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
           await after()
         }),
       )
-    if (isOwner && !source.catalog && source.status === 'approved')
+    if (isSupervisor && !source.catalog && source.status === 'approved')
       actions.append(
         button(t('btn_retire_source'), async () => {
           if (!window.confirm(t('status_confirm_archive'))) return
@@ -1181,7 +1186,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
           head.append(
             el('strong', localized(draft.name) || draft.id),
             badge(statusLabel(draft.state)),
-            isOwner ? badge(draft.owner, 'muted') : '',
+            isSupervisor ? badge(draft.owner, 'muted') : '',
           )
           row.append(head)
           const meta = el('p', '', { className: 'meta' })
@@ -1233,7 +1238,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
     head.append(
       el('strong', message.author),
       badge(t(kindKey), message.kind === 'correction' ? 'warn' : 'muted'),
-      badge(message.authorRole === 'super' ? t('role_owner') : t('role_researcher'), 'muted'),
+      badge(roleLabel(message.authorRole), 'muted'),
     )
     row.append(head)
     row.append(el('p', messageText(message)))
@@ -1268,7 +1273,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
       badge(statusLabel(bundle.state)),
       badge('v' + bundle.version, 'muted'),
     )
-    if (isOwner) header.append(badge(bundle.owner, 'muted'))
+    if (isSupervisor) header.append(badge(bundle.owner, 'muted'))
     main.append(header)
     const summary = el('p', '', { className: 'meta' })
     summary.append(
@@ -1308,7 +1313,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
     const actionsSection = el('section')
     actionsSection.append(el('h2', t('label_workbench')))
     const actions = el('div', '', { className: 'research-actions' })
-    if (!isOwner) {
+    if (isResearcher) {
       if (['discovered', 'draft', 'verification', 'changes_requested', 'published', 'reverification'].includes(bundle.state))
         actions.append(button(t('label_edit_draft'), () => { editorId = queueId; return show('database') }))
       if (['draft', 'verification', 'reverification'].includes(bundle.state))
@@ -1325,19 +1330,22 @@ export function createResearch({ api, session, main, nav, language, alert, logou
             await after()
           }),
         )
-    } else {
-      if (bundle.state === 'submitted') {
-        const note = el('textarea', '', { rows: 2, maxLength: 2000, placeholder: t('f_note'), 'aria-label': t('f_note') })
+    }
+    if (isSupervisor && bundle.state === 'submitted') {
+      const note = el('textarea', '', { rows: 2, maxLength: 2000, placeholder: t('f_note'), 'aria-label': t('f_note') })
+      actions.append(
+        note,
+        button(t('btn_request_changes'), async () => {
+          await api({ kind: 'research', action: 'request_changes', id: queueId, version: bundle.version, note: note.value })
+          await after()
+        }),
+      )
+      if (isOwner) {
         const confirmSource = el('input', '', { type: 'checkbox' })
         const confirmLanguages = el('input', '', { type: 'checkbox' })
         const sourceLabel = el('label'); sourceLabel.append(confirmSource, ' ' + t('status_confirm_approve'))
         const languageLabel = el('label'); languageLabel.append(confirmLanguages, ' ' + t('status_confirm_languages'))
         actions.append(
-          note,
-          button(t('btn_request_changes'), async () => {
-            await api({ kind: 'research', action: 'request_changes', id: queueId, version: bundle.version, note: note.value })
-            await after()
-          }),
           sourceLabel,
           languageLabel,
           button(t('btn_approve'), async () => {
@@ -1353,41 +1361,41 @@ export function createResearch({ api, session, main, nav, language, alert, logou
           }),
         )
       }
-      if (bundle.state === 'approved') {
-        const confirmPublish = el('input', '', { type: 'checkbox' })
-        const publishLabel = el('label'); publishLabel.append(confirmPublish, ' ' + t('status_confirm_publish'))
-        actions.append(
-          publishLabel,
-          button(t('btn_publish'), async () => {
-            if (!confirmPublish.checked) {
-              alert.textContent = t('status_confirm_publish')
-              return
-            }
-            await api({ kind: 'research', action: 'publish', id: queueId, version: bundle.version })
-            alert.textContent = t('status_saved')
-            await after()
-          }),
-        )
-      }
-      if (bundle.state === 'published') {
-        const note = el('textarea', '', { rows: 2, maxLength: 2000, placeholder: t('f_note'), 'aria-label': t('f_note') })
-        actions.append(
-          note,
-          button(t('btn_reverify'), async () => {
-            await api({ kind: 'research', action: 'reverify', id: queueId, version: bundle.version, note: note.value })
-            await after()
-          }),
-        )
-      }
-      if (['published', 'reverification'].includes(bundle.state))
-        actions.append(
-          button(t('btn_archive'), async () => {
-            if (!window.confirm(t('status_confirm_archive'))) return
-            await api({ kind: 'research', action: 'archive', id: queueId, version: bundle.version })
-            await after()
-          }),
-        )
     }
+    if (isOwner && bundle.state === 'approved') {
+      const confirmPublish = el('input', '', { type: 'checkbox' })
+      const publishLabel = el('label'); publishLabel.append(confirmPublish, ' ' + t('status_confirm_publish'))
+      actions.append(
+        publishLabel,
+        button(t('btn_publish'), async () => {
+          if (!confirmPublish.checked) {
+            alert.textContent = t('status_confirm_publish')
+            return
+          }
+          await api({ kind: 'research', action: 'publish', id: queueId, version: bundle.version })
+          alert.textContent = t('status_saved')
+          await after()
+        }),
+      )
+    }
+    if (isOwner && bundle.state === 'published') {
+      const note = el('textarea', '', { rows: 2, maxLength: 2000, placeholder: t('f_note'), 'aria-label': t('f_note') })
+      actions.append(
+        note,
+        button(t('btn_reverify'), async () => {
+          await api({ kind: 'research', action: 'reverify', id: queueId, version: bundle.version, note: note.value })
+          await after()
+        }),
+      )
+    }
+    if (isOwner && ['published', 'reverification'].includes(bundle.state))
+      actions.append(
+        button(t('btn_archive'), async () => {
+          if (!window.confirm(t('status_confirm_archive'))) return
+          await api({ kind: 'research', action: 'archive', id: queueId, version: bundle.version })
+          await after()
+        }),
+      )
     actionsSection.append(actions)
     main.append(actionsSection)
 
@@ -1396,7 +1404,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
     if (!bundle.notes.length) notesSection.append(el('p', t('label_no_notes'), { className: 'empty' }))
     for (const noteItem of bundle.notes)
       notesSection.append(el('article', noteItem.note + ' · ' + noteItem.author + ' · v' + noteItem.version + ' · ' + noteItem.time))
-    if (isOwner) {
+    if (isSupervisor) {
       const noteInput = el('textarea', '', { rows: 2, maxLength: 2000, placeholder: t('f_note'), 'aria-label': t('f_note') })
       notesSection.append(
         noteInput,
@@ -1445,7 +1453,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
       const actionLabel = copy['act_' + item.action] ? t('act_' + item.action) : item.action
       const stateLine = statusLabel(item.from_state) + ' → ' + statusLabel(item.to_state)
       eventsSection.append(
-        el('article', [item.time, item.role === 'super' ? t('role_owner') : t('role_researcher'), actionLabel, stateLine, item.note].filter(Boolean).join(' · ')),
+        el('article', [item.time, roleLabel(item.role), actionLabel, stateLine, item.note].filter(Boolean).join(' · ')),
       )
     }
     main.append(eventsSection)
@@ -1463,7 +1471,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
     addList(registry, ordered, (source) => sourceItem(source, after), 'label_no_sources')
     main.append(registry)
     main.append(sourceForm('sources'))
-    main.append(linkSection(res.links))
+    if (isResearcher) main.append(linkSection(res.links))
   }
 
   async function assistantView(token) {
@@ -1556,7 +1564,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
     let data = null
     let reportError = false
     let researchers = []
-    if (isOwner) {
+    if (isSupervisor) {
       const tasksData = await api({ kind: 'research', action: 'read', view: 'tasks' })
       if (token !== generation) return
       researchers = tasksData.members
@@ -1567,14 +1575,14 @@ export function createResearch({ api, session, main, nav, language, alert, logou
         action: 'report',
         from: reportFilters.from,
         to: reportFilters.to,
-        researcher: isOwner ? reportFilters.researcher : '',
+        researcher: isSupervisor ? reportFilters.researcher : '',
       })
     } catch {
       reportError = true
       alert.textContent = t('report_date_error')
     }
     if (token !== generation) return
-    if (isOwner) {
+    if (isSupervisor) {
       const controls = el('section')
       controls.append(el('h2', t('label_apply')))
       const grid = el('div', '', { className: 'research-grid' })
@@ -1693,7 +1701,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
       topics.append(details)
     }
     main.append(topics)
-    if (!isOwner) {
+    if (isResearcher) {
       const onboarding = el('section')
       onboarding.append(el('h2', t('guidelines_onboarding')))
       const done = data.checklist.filter((item) => item.done).length

@@ -1,0 +1,11 @@
+rules_version = '2';
+// Research Studio media and student documents are never served from Firebase
+// Storage. All client reads and writes are denied; the private server keeps
+// media in its own local store and serves only through authenticated endpoints.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

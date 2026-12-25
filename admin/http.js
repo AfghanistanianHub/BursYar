@@ -85,14 +85,25 @@ export function studioServer({
         401,
       )
       const role = token.studioRole
+      const secondFactor = !!token.firebase?.sign_in_second_factor
+      // Privileged roles (owner and verification lead) must sign in with a
+      // second factor. Other roles that perform MFA-gated actions check it at
+      // the action boundary below.
       requireThat(
         token.email_verified === true &&
           typeof role === 'string' &&
-          (role === 'super' || Object.hasOwn(groups, role)),
+          (role === 'super' || Object.hasOwn(groups, role)) &&
+          ((role !== 'super' && role !== 'lead') || secondFactor),
         403,
       )
       const researchRole =
-        role === 'super' ? 'owner' : role === 'researcher' ? 'researcher' : null
+        role === 'super'
+          ? 'owner'
+          : role === 'researcher'
+            ? 'researcher'
+            : role === 'lead'
+              ? 'lead'
+              : null
       const kinds =
         role === 'super'
           ? ['edition', 'services', ...Object.values(groups).flat()]
@@ -134,63 +145,63 @@ export function studioServer({
           Math.abs(Date.now() / 1000 - token.auth_time) <= 300
         if (kind === 'research') {
           // Research Studio is a separate least-privilege workspace on the same
-          // session, store, audit and publication pipeline. The researcher UI
-          // exposes only research views. The legacy unstructured `scholarship`
-          // kind from PR #199 remains available to the researcher role for
-          // backward compatibility and still needs owner approval to publish.
+          // session, store, audit and publication pipeline. Owner, verification
+          // lead and researcher use only the structured research API. Admin
+          // Studio capabilities are denied for those roles by the role table.
           requireThat(researchRole, 403)
           result = await store.research(
             {
               uid,
               role,
               recent,
-              mfa: !!token.firebase?.sign_in_second_factor,
+              mfa: secondFactor,
             },
             body,
           )
         } else {
-        requireThat(kinds.includes(kind), 403)
-        if (kind === 'scholarship' && action === 'search' && count === 6) {
-          store.log(uid, 'search', 'scholarship')
-          result = store.search(body)
-        } else if (kind === 'account' && action !== 'lookup') {
-          requireThat(recent && token.firebase?.sign_in_second_factor, 403)
-          result = await store.operate({ uid, role }, body, directory)
-        } else if (kind === 'account') {
-          requireThat(
-            action === 'lookup' &&
-              count === 3 &&
-              typeof id === 'string' &&
-              /^[\w-]{1,128}$/.test(id),
-          )
-          requireThat(recent && token.firebase?.sign_in_second_factor, 403)
-          store.log(uid, 'lookup', id)
-          requireThat(lookup, 503)
-          const u = await lookup(id).catch(() => null)
-          requireThat(u, 404)
-          result = {
-            verified: u.emailVerified,
-            disabled: u.disabled,
-            created: u.metadata.creationTime,
+          // The legacy unstructured scholarship kind is closed for every role.
+          // Scholarship publication is possible only through the research
+          // approval and publication workflow.
+          requireThat(kind !== 'scholarship', 403)
+          requireThat(kinds.includes(kind), 403)
+          if (kind === 'account' && action !== 'lookup') {
+            requireThat(recent && secondFactor, 403)
+            result = await store.operate({ uid, role }, body, directory)
+          } else if (kind === 'account') {
+            requireThat(
+              action === 'lookup' &&
+                count === 3 &&
+                typeof id === 'string' &&
+                /^[\w-]{1,128}$/.test(id),
+            )
+            requireThat(recent && secondFactor, 403)
+            store.log(uid, 'lookup', id)
+            requireThat(lookup, 503)
+            const u = await lookup(id).catch(() => null)
+            requireThat(u, 404)
+            result = {
+              verified: u.emailVerified,
+              disabled: u.disabled,
+              created: u.metadata.creationTime,
+            }
+          } else if (action === 'read' && count === 2) {
+            result = store.read({ uid }, kind)
+            if (kind === 'report')
+              result.identities = await identityMetrics(directory)
+          } else if (
+            action === 'history' &&
+            count === 3 &&
+            typeof id === 'string' &&
+            /^[\w.-]{1,80}$/.test(id)
+          ) {
+            store.log(uid, 'history', kind + '/' + id)
+            result = store.history(kind, id)
+          } else {
+            requireThat(recent, 403)
+            if (['publish', 'approve', 'archive'].includes(action))
+              requireThat(secondFactor, 403)
+            result = await store.change({ uid, role }, body)
           }
-        } else if (action === 'read' && count === 2) {
-          result = store.read({ uid }, kind)
-          if (kind === 'report')
-            result.identities = await identityMetrics(directory)
-        } else if (
-          action === 'history' &&
-          count === 3 &&
-          typeof id === 'string' &&
-          /^[\w.-]{1,80}$/.test(id)
-        ) {
-          store.log(uid, 'history', kind + '/' + id)
-          result = store.history(kind, id)
-        } else {
-          requireThat(recent, 403)
-          if (['publish', 'approve', 'archive'].includes(action))
-            requireThat(token.firebase?.sign_in_second_factor, 403)
-          result = await store.change({ uid, role }, body)
-        }
         }
       }
       res.end(JSON.stringify(result))

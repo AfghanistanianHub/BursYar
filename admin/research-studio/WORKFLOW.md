@@ -22,8 +22,8 @@ Discovered ──save──▶ Draft ──verify──▶ Verification ──su
 | published | `save` | researcher owner | `reverification` | Creates a new version; live published record is not changed |
 | draft, verification, reverification | `verify` | researcher owner | `verification` | Verify gate must have 0 errors (warnings allowed) |
 | verification | `submit` | researcher owner | `submitted` | Rechecks verify gate; records `submitted_version`; notifies owner |
-| submitted, approved | `request_changes` | owner (MFA) | `changes_requested` | Note required (≥ 5 chars); stored as correction message; clears approval |
-| submitted | `approve` | owner (MFA) | `approved` | Version equals `submitted_version`; both confirmations true; publish-mode gate has 0 errors; stores `approved_version` and SHA-256 `approved_hash` |
+| submitted, approved | `request_changes` | owner or lead (supervisor) | `changes_requested` | Note required (≥ 5 chars); stored as correction message; clears approval |
+| submitted | `approve` | owner only | `approved` | Version equals `submitted_version`; both confirmations true; publish-mode gate has 0 errors; stores `approved_version` and SHA-256 `approved_hash` |
 | approved | `publish` | owner (MFA) | `published` | Version equals `approved_version`; current version hash equals `approved_hash`; publish gate passes; writes live `scholarship` revision |
 | published | `reverify` | owner (MFA) | `reverification` | Optional note (≥ 5 chars) is sent as feedback, otherwise a notification |
 | published, reverification | `archive` | owner (MFA) | `archived` | Withdraws the live scholarship revision; history remains |
@@ -67,14 +67,14 @@ Reverification is owner-initiated (for example a stale source, a changed deadlin
 ## Sources and freshness
 
 - Shipped catalog sources are approved and their freshness comes from the existing catalog check metadata.
-- A researcher can submit a custom official source (https only, no credentials, hashes, ports, IP literals, localhost/private hosts, single-label hosts or reserved characters; max 2000 characters; unique URL). It stays `pending` until the owner approves it with MFA.
-- A newly approved custom source has unknown freshness until a human logs `source_check` (owner or researcher). Checks record checker UID, UTC date and optional note.
+- A researcher, lead or owner can submit a custom official source (https only, no credentials, hashes, ports, IP literals, localhost/private hosts, single-label hosts or reserved characters; max 2000 characters; unique URL). It stays `pending` until an owner or Verification Lead approves it with confirmation and MFA.
+- A newly approved custom source has unknown freshness until a human logs `source_check` (owner, lead or researcher with visibility). Checks record checker UID, UTC date and optional note.
 - Retiring a source keeps it visible for existing published records; it no longer appears as an approved option for new work.
 - Saved research links are private bookmarks and do not count as sources.
 
 ## Tasks
 
-States: `assigned` → `in_progress` (researcher `start`) → `submitted` (researcher `submit`, optional linked draft) → `approved` or `changes_requested` (owner decision; note required for changes) → `completed` (owner). From `changes_requested` the researcher can `start` again. Each task has a conversation thread; task notifications are localized in the UI.
+States: `assigned` → `in_progress` (researcher `start`) → `submitted` (researcher `submit`, optional linked draft) → `approved` or `changes_requested` (owner or Verification Lead supervisor decision; note required for changes) → `completed` (owner or Verification Lead). From `changes_requested` the researcher can `start` again. The Verification Lead and owner can create tasks and transition submitted tasks; only the assigned researcher can `start`/`submit` a task. Each task has a conversation thread; task notifications are localized in the UI.
 
 ## Messages, feedback and unread
 
@@ -86,4 +86,4 @@ States: `assigned` → `in_progress` (researcher `start`) → `submitted` (resea
 
 ## Reports
 
-Reports are computed from recorded events, drafts, tasks and source checks — never fabricated. Three blocks are returned: this week (Monday → today, UTC), this month (first day → today, UTC) and a custom range (defaults to last 30 days; maximum 366 days). Metrics: opportunities researched, drafts created, submissions reviewed, approved research, returned submissions, sources verified, published records contributed; plus evidence-quality coverage, unknown requirement count, expired deadlines for active drafts, outstanding/overdue tasks and daily activity. Owners can filter by researcher; researchers only see their own data. "No recorded activity in this range" is shown when everything is zero. JSON export downloads the current report.
+Reports are computed from recorded events, drafts, tasks and source checks — never fabricated. Three blocks are returned: this week (Monday → today, UTC), this month (first day → today, UTC) and a custom range (defaults to last 30 days; maximum 366 days). Metrics: opportunities researched, drafts created, submissions reviewed, approved research, returned submissions, sources verified, published records contributed; plus evidence-quality coverage, unknown requirement count, expired deadlines for active drafts, outstanding/overdue tasks and daily activity. Owners and Verification Leads can filter by researcher; researchers only see their own data. "No recorded activity in this range" is shown when everything is zero. JSON export downloads the current report.

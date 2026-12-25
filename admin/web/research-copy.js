@@ -7,6 +7,7 @@ workspace_research|Research Studio|استودیوی تحقیق|څېړنیز سټ
 workspace_admin|Admin Studio|استودیوی مدیریت|د مدیریت سټوډیو
 role_owner|Owner|مالک|مالک
 role_researcher|Researcher|پژوهشگر|څېړونکی
+role_lead|Verification Lead|سرپرست تصدیق|د تصدیق مشر
 nav_dashboard|Dashboard|داشبورد|ډشبورډ
 nav_tasks|My Tasks|وظایف من|زما دندې
 nav_discover|Discover Scholarships|کشف بورسیه‌ها|د بورسونو موندنه

@@ -1,77 +1,103 @@
 # Test results and evidence
 
-Environment: Node v24.22.1, npm 11.19.1, Linux container, VM date 2026-12-25. Browser tests used Chromium Headless Shell 159.0.8154.6 through Playwright 1.65.2 against the existing disposable in-memory Admin Studio fixture with synthetic identities (`researcher`, `super`). No real or staging accounts were used.
+Environment: Node v24.22.1, npm 11.19.1, Linux container, VM date 2026-12-25. Browser tests used Chromium Headless Shell 159.0.8154.6 through Playwright 1.65.2. Firebase emulators used a locally installed Java 21 JRE (`.work/jre/jdk-21.0.13.1+2-jre`, ignored, not committed) and firebase-tools 15.34.1. No real or staging accounts, projects or data were used.
 
-## Summary
+Test edition: **LOCAL FIXTURES + LOCAL FIREBASE EMULATORS ONLY**. Live Firebase/staging/production were not verified.
+
+## Summary (final worktree state before commit)
 
 | Check | Command | Observed result |
 | --- | --- | --- |
-| Research + Studio API tests | `node --test admin/research.test.js admin/studio.test.js` | 23 tests: 23 passed, 0 failed (13 research, 10 existing Studio) |
-| Full Node suite + research freshness | `umask 022; npm test` | 940 tests: 935 passed, 5 skipped, 0 failed, exit 0. `check-research` passed: every catalog row was inside its freshness window as of 2026-12-25 |
-| Studio build | `npm run studio:build` | Exit 0; Vite built 25 modules into `.work/studio` |
+| Full Node suite + research freshness | `umask 022; npm test` | Exit 0. 945 tests: 940 passed, 5 skipped, 0 failed. `check-research` passed: every shipped catalog row was inside its freshness window as of 2026-12-25 |
+| Research + Studio API tests | `node --test admin/research.test.js admin/studio.test.js` | 26 tests: 26 passed, 0 failed (run before final docs; also included in full suite) |
+| Deterministic eligibility evaluation | `npm run test:evaluation` | Exit 0. 60 checks passed; mode `OFFLINE_EXCERPT_FIXTURES_NOT_LIVE_META`; `liveMetaVerified: false`, `semanticModelAccuracyEvaluated: false` |
+| Studio build | `npm run studio:build` | Exit 0; Vite built admin bundle into `.work/studio` |
 | Main site build | `npm run build` | Exit 0; Vite build completed |
-| Research browser verification | `npm run studio:research-browser` (with Chromium) | Exit 0; see details below |
-| Existing Admin Studio browser regression | `node admin/browser.mjs` (with Chromium + local test edition) | EN 10 of 11 modules × 6 widths and the edition iframe passed, then stopped at the unchanged `audit` view Tab assertion. The unmodified baseline commit `1e91743` fails at the same assertion in this headless Chromium environment (see below) |
+| Auth emulator lifecycle | `npm run studio:auth` | Exit 0. PASS browser Firebase SDK sign-in/sign-out; PASS invitation-only access, verified email, privileged MFA, role matrix, suspension, role removal, revocation, lead source review and dual-control account lifecycle |
+| Firestore rules emulator | `npm run studio:firestore` | Exit 0. 252 rule checks passed across 6 contexts |
+| Storage rules emulator | `npm run studio:storage` | Exit 0. 5 checks passed (download, URL, upload ×2, delete denied) |
+| Firestore/Storage static rule checks | `node --test tests/firebase-rules.test.js` | 5 tests passed |
+| Existing Auth+Firestore emulator suite | `npm run test:emulator` | Exit 0. 58 checks passed; mode `LOCAL_EMULATORS_WITH_FAKE_MODEL`; `liveFirebaseVerified: false`, `liveMetaVerified: false` |
+| Research Studio browser + accessibility | `node admin/research-browser.mjs` (with Chromium env) | Exit 0. `RESEARCH_BROWSER_OK`; 61 axe runs; 30 view × language × 6-width groups passed; lead/expired/logout checks passed |
+| Admin Studio browser regression | `node admin/browser.mjs` (public test edition on 4191) | Exit 0. EN/FA/PS × 10 modules × 6 widths, edition iframe and mobile draft/review passed; Audit view Tab assertion passed with the focusable-region fix |
 
-## Research server and API tests (`admin/research.test.js`)
+Skipped tests in `npm test` (5, pre-existing in this environment because external optional runtimes/fixtures are absent):
 
-Thirteen tests passed:
+1. `real Presidio guards the analysis route before quota and inference`
+2. `real Presidio patterns detect synthetic English, Dari and Pashto details`
+3. `Crawl4AI reads saved HTML and cross-checks visible English, Dari and Pashto text`
+4. `Docling reads real synthetic PDF text and rejects unsupported snapshots`
+5. `research recheck uses real PDF text without updating source evidence`
 
-1. Authorization boundaries: researcher/owner allowed actions, non-research roles 403, unauthenticated 401, cross-role rejection; stale owner token rejected on `mark_read` (403); HTTP fixture boundary.
-2. Source URL security: rejects http, credentials, hashes, ports, IP literals, localhost/private hosts, single-label hosts, reserved characters and >2000 chars; custom source submit/pending/approve/retire; human freshness checks with injected clock; unknown requirement with a non-empty source rejected (400).
-3. Validation: required EN/FA/PS names, stated requirements need source + evidence, unknown stays unknown with empty value/source/evidence, conflicts and duplicate warnings, data parsing bounds.
-4. Cross-researcher isolation: draft/thread/report/links/tasks visibility scoped to owner; other researcher gets 404/403.
-5. Full workflow: discover → save → verify → submit → request changes → revise → verify → submit → approve exact version → publish → live projection → reverify → archive; stale versions rejected; live record withdrawn on archive.
-6. Feedback, unread indicators and acknowledgements stay scoped; acknowledgement once, owner feedback/correction only, localized notification codes.
-7. Tasks: create, assign, transitions, version checks, feedback note required for changes, role restrictions.
-8. AI assistant unavailable; suggestion/apply actions rejected; unknown task names 400; nothing stored as evidence.
-9. Reports: weekly/monthly/range metrics from recorded events, researcher filter, scope escape 403, invalid range rejected, expired deadlines and outstanding tasks.
-10. Access revocation: revoked identity loses research access while approved/published history remains for the owner.
-11. Localization, guidelines and onboarding checklist in English, Dari and Pashto; copy completeness checks.
-12. Catalog discovery: filters (search, country, level, funding, deadline) use approved catalog data only.
-13. Publish gate record validation: a draft with a 1,995-character `applicantRestrictions` value (composed `eligibility` over 2,000 characters) passes verify and submit, shows `record_invalid` in publish checks, and cannot be approved (400); after a change request and a shorter value, the gate clears and approval succeeds.
+These skipped tests are not claimed as passed.
 
-The existing `admin/studio.test.js` (10 tests) covers role/session/MFA/origin/freshness boundaries, independent review, atomic versions, projection, images, notices, throttling, backup/restore, emergency denial and related Admin Studio behaviour. All passed unchanged.
+## Auth emulator coverage (`admin/emulator.mjs`, 383 lines)
 
-The independent agent audit findings and their fixes are listed in [SECURITY-REVIEW.md](SECURITY-REVIEW.md). The results above were recorded after those fixes. Backup compatibility was checked with a one-off `copyVerified` run: a core-only database without research tables was accepted, and a database with only one research table was rejected.
+Runs only against `demo-bursyar` Auth emulator with synthetic identities. Verified:
 
-## Browser verification (`admin/research-browser.mjs`)
+- Uninvited account sign-up is denied; invitation-only invited test identities work.
+- Unverified email owner session is denied.
+- Privileged MFA: `super` and `lead` with TOTP succeed; `weak` and `leadweak` (no second factor) are denied at session.
+- Role matrix and legacy closure: researcher cannot call Admin Studio kinds, legacy `scholarship`, account or audit endpoints; unknown `reviewer` role 403; forged body keys rejected; cross-workspace isolation enforced.
+- Lead can approve/retire sources; lead cannot approve/publish/archive/reverify or author drafts/links/onboarding.
+- Dual-control account lifecycle: suspend, restore, role change, role removal, role grant and delete; requester ≠ approver; requester cannot approve own request; token revocation and existing-session invalidation; fresh sign-in after restore/role change gets new permissions; delete revokes access.
+- Emergency denial (`deny`) blocks sessions and cannot be undone by normal restore.
+- Browser Firebase SDK sign-in/sign-out check uses a synthetic analyst identity (no MFA required by policy); privileged identities use TOTP.
 
-Observed output: `RESEARCH_BROWSER_OK`, exit 0; 61 axe runs; 69 screenshots written to `.work/research-shots` (curated copies in [screenshots/](screenshots/)).
+Live TOTP enrollment/challenge against a real Firebase project, live Identity Toolkit token revocation and production auth settings remain **unverified** (external project not authorized).
 
-Researcher workspace:
+## Firestore rules emulator coverage (`admin/firestore-emulator.mjs`)
 
-- Opened as synthetic `researcher`; landed on `research-dashboard`; header reads `Research Studio`; workspace switch hidden; zero `nav [data-kind]` Admin Studio modules; `nav [data-research]` equals the 10 views plus Sign out.
-- For each of EN, FA, PS and each of the 10 views (dashboard, tasks, discover, database, queue, sources, assistant, messages, reports, guidelines):
-  - Document `dir` is `ltr` for EN and `rtl` for FA/PS.
-  - Clicking the nav button loads the view (`main[data-loaded="research-<view>"]`).
-  - Focus moves to `MAIN`; Tab moves focus when the view has focusable controls.
-  - At widths 320, 375, 390, 768, 1024 and 1440 px there is no horizontal page overflow (180 width checks).
-  - At 375 and 1440 px a full-page screenshot is taken and axe runs with tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`: 60 runs, 0 violations.
-- End-to-end UI flow for the seeded catalog draft (Radboud 2027):
-  - Researcher opens the draft in the editor. The populated editor is also checked in Dari: RTL direction, no horizontal overflow at 1440 px, and one additional axe run (0 violations), then the language returns to English.
-  - Researcher opens the Verification workbench, sends to verification, then submits for review; state badge shows `Submitted for review`.
+Uses `@firebase/rules-unit-testing` against local Firestore emulator port 8088 with `firestore.rules`. Contexts: anonymous, student, researcher, lead, owner, and forged-claims (`studioRole: 'super'`, `admin: true`, `role: 'owner'`).
 
-Owner workspace:
+For every context (252 checks total):
 
-- Opened as synthetic `super`; Admin Studio overview loaded with all 11 `nav [data-kind]` modules; header reads `Admin Studio`.
-- Clicked `Open Research Studio`; dashboard loaded in research workspace; zero Admin Studio modules shown.
-- Reports recovery: entered an invalid range (`2026-12-31` to `2026-12-01`), applied it, saw the localized error and confirmed both date inputs stayed rendered; then applied `2026-12-01` to `2026-12-25` and confirmed the weekly report heading returned without the error.
-- Queue → workbench → both confirmation checkboxes → `Approve exact version` → `Publish to test edition` with confirmation → state `Published`.
-- Scholarship Database published section shows the catalog record title; screenshot captured.
-- Opened the published draft workbench from the database; requested reverification → state `Reverification`; archived with confirm dialog → state `Archived`; published section no longer contains the title.
+- Allowed: `get` of a published `scholarships/public` doc; query of `scholarships` with `status == 'published'`.
+- Denied: read of `scholarships/draft`; unconstrained list of `scholarships`; create/update/delete of scholarships; read of private research draft/version/source/event/message/task/note/link, user, profile, document, student document, assessment, eligibility, role, audit, review log, quota, service policy and daily docs; list of all research drafts and all documents; writes to research drafts, draft versions, events, audit, roles, users and documents.
 
-Researcher messages:
+Rules static tests (`tests/firebase-rules.test.js`) also confirm no client allow rule exists beyond published scholarship reads and false, and that `storage.rules` has only `allow read, write: if false;`. Storage emulator test (`admin/storage-emulator.mjs`) confirms read, download URL, upload to research drafts, upload to student documents and delete are denied.
 
-- After publication/reverification/archive, messages view shows the archived notification; opening the thread shows published/reverification/archive notifications; unread state present; `Mark as read` removes the unread action and badge.
+Not verified: live Firebase project rules deployment/settings.
 
-Screenshots in [screenshots/](screenshots/): 33 view captures (10 views per language for EN/FA/PS; Dashboard at both 375 and 1440 px, all other selected views at 375 or 1440 px) and 9 flow captures (`flow-en-*`: editor, researcher workbench, owner dashboard, owner workbench, published owner, published database, researcher messages, reverification owner; plus `flow-fa-editor-1440.png` for the populated Dari editor).
+## Unit/API/security tests
 
-## Not run in this environment
+`admin/research.test.js` + `admin/studio.test.js`: 26 tests passed (included in the 945-test full suite). Added/updated coverage in Mission 02:
 
-- `npm run studio:auth` (Firebase Auth emulator: requires Java 21, not installed here). Real Firebase sign-in, live TOTP enrolment/challenge, live revocation against Identity Toolkit and hosted deployment remain unverified.
-- `npm run test:emulator` and Firestore rules emulator (also require Java).
-- `npm run test:evaluation` was not rerun after the last edits; the public site code it evaluates was not changed by this work.
-- Existing `npm run studio:browser` did not complete in this container. Before stopping it produced 60 screenshots (EN, 10 of 11 modules at six widths; the embedded edition iframe check passed) and failed at the `assert.ok(document.activeElement !== document.body)` check after pressing Tab on the `audit` module. That module renders only read-only articles with no focusable descendants, so focus leaves the page in this headless Chromium build. The same failure was reproduced on an unmodified checkout of baseline commit `1e91743` (60 screenshots, same assertion), so it is not caused by the Research Studio changes. No research-related Admin Studio assertion failed.
+- Legacy `scholarship` kind denied for all roles at HTTP and store; legacy search route removed; Admin Studio denials for researcher/lead; forged `role`/`studioRole`/extra keys rejected; cross-workspace and cross-account isolation; unknown role 403; `leadweak` 403.
+- Lead supervisor test: source approve/retire, request changes, notes, task creation/transition, full team read visibility; denied approver/publisher/archiver/reverify roles, draft authoring, links, onboarding.
+- Material change invalidates approval and requires a new owner decision.
+- Backup compatibility: pre-research DB accepted, partial research table set rejected, full DB restored and verified; backup tool table checks retained.
+- Existing workflow, validation, URL security, freshness, XSS/browser, AI unavailable, reports, revocation, localization tests.
 
-Container note: Chromium system libraries and fonts were absent from the review container. Playwright's headless Chromium was downloaded to the user cache and required Ubuntu packages were extracted under ignored `.work/apt/` and passed through `LD_LIBRARY_PATH`/`FONTCONFIG_FILE`; a shell wrapper added `--no-sandbox --disable-dev-shm-usage --disable-gpu`. Nothing from that workaround is committed or needed on a normal review machine with Chromium installed.
+## Browser verification
+
+### Research Studio (`admin/research-browser.mjs`)
+
+Observed output: `RESEARCH_BROWSER_OK`, exit 0; 61 axe runs; 30 view×language×6-width groups; screenshots refreshed in `.work/research-shots` and curated copies in [screenshots/](screenshots/).
+
+- Researcher workspace: lands on research dashboard; 10 views EN/FA/PS; `dir` ltr/rtl; no horizontal overflow at 320/375/390/768/1024/1440 px (180 width checks); axe tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa` at 375/1440 px → 0 violations; populated FA editor check → 0 violations.
+- End-to-end researcher flow (Radboud 2027): open editor, verify, submit for review.
+- **New Lead browser check:** synthetic `lead` opens Research Studio, no Admin Studio nav, no workspace switch, sees workbench Request changes button, and has zero Approve, Publish, Archive and Reverify buttons. Passed.
+- **New expired-session check:** researcher session token switched to expired identity; clicking a view triggers 401/expiry, returns to login screen and clears research nav. Passed.
+- **New in-flight logout check:** delayed queue request; sign-out during request leaves the Sign in screen visible and clears research nav after the delayed response. Passed.
+- Owner workspace: starts in Admin Studio with 10 modules (no `scholarship`); opens Research Studio; invalid report range keeps filters usable; approve exact version, publish to test edition, published database view, reverify, archive with dialog; researcher unread/mark-read flow.
+- 69 screenshots regenerated locally; committed curated set kept aligned (see `screenshots/`).
+
+### Admin Studio regression (`admin/browser.mjs`)
+
+Observed exit 0: EN/FA/PS × 10 modules × 6 widths passed, including `audit` view; edition iframe check passed; mobile draft and review passed. The inherited Audit Tab assertion was **not modified**; the UI now renders the read-only audit log inside a focusable named region (`role="region"`, `aria-label`, `tabIndex=0`), so the existing assertion passes. The module count assertion was updated from 11 to 10 and now also asserts `scholarship` is absent, because Mission 02 intentionally removed the legacy Admin Studio scholarship module.
+
+## Builds and evaluation
+
+- `npm run studio:build`: exit 0.
+- `npm run build`: exit 0 (Vite production build of the public reader site; no public deployment).
+- `npm run test:evaluation`: exit 0, 60 checks passed in offline fixture mode, 6 source-derived fixtures, 6 synthetic uncertainty fixtures and 8 synthetic Oxford policy scenarios in en/fa/ps; mocked interpretations; no semantic-model accuracy claim and no live Meta verification.
+
+## Commands not run / external blockers
+
+- No live Firebase or hosted staging checks: no owner-approved staging project, credentials, origin or budget. See [STAGING.md](STAGING.md).
+- No real collaborator account creation or production authentication changes.
+- No human penetration test, native-language review or assistive-technology session audit. Automated axe checks do not certify WCAG 2.2.
+- Existing emulator suite (`npm run test:emulator`) and evaluation intentionally print `liveFirebaseVerified: false` / `liveMetaVerified: false`; these modes are local-only evidence.
+
+Container note: Chromium system libraries and fonts were absent. Playwright Chromium was downloaded to the user cache; Ubuntu libraries/fonts were extracted under ignored `.work/apt/` and passed with `LD_LIBRARY_PATH`/`FONTCONFIG_FILE`; a wrapper added `--no-sandbox --disable-dev-shm-usage --disable-gpu`. Nothing from that workaround is committed or needed on a normal review machine. Java 21 JRE was also placed under ignored `.work/jre/`.

@@ -162,22 +162,52 @@ test('researcher authorization, role separation and session boundaries', async (
     ['support', 403],
     ['analyst', 403],
     ['auditor', 403],
+    ['reviewer', 403],
   ])
     await call(user, body, status)
   const researcher = await call('researcher', { action: 'session' })
   assert.equal(researcher.research, 'researcher')
-  assert.deepEqual(researcher.kinds, ['scholarship'])
+  assert.deepEqual(researcher.kinds, [])
+  const lead = await call('lead', { action: 'session' })
+  assert.equal(lead.research, 'lead')
+  assert.deepEqual(lead.kinds, [])
   const owner = await call('super', { action: 'session' })
   assert.equal(owner.research, 'owner')
-  assert.equal(owner.kinds.length, 11)
+  assert.equal(owner.kinds.length, 10)
   assert.ok(!owner.kinds.includes('research'))
+  assert.ok(!owner.kinds.includes('scholarship'))
   assert.equal(
     (await call('researcher', body)).role,
     'researcher',
   )
   assert.equal((await call('super', body)).role, 'owner')
+  assert.equal((await call('lead', body)).role, 'lead')
+  // Privileged roles require a second factor for every request, including
+  // session creation and read-only calls.
+  await call('weak', { action: 'session' }, 403)
+  await call('leadweak', { action: 'session' }, 403)
+  await call('leadweak', body, 403)
+  // Neither researcher nor lead receives any Admin Studio kind. Researcher and
+  // lead privacy is enforced at the HTTP edge, not by UI visibility.
+  for (const user of ['researcher', 'lead']) {
+    for (const adminBody of [
+      { kind: 'page', action: 'read' },
+      { kind: 'report', action: 'read' },
+      { kind: 'audit', action: 'read' },
+      { kind: 'account', action: 'lookup', id: 'someone' },
+      { kind: 'scholarship', action: 'search', query: '', state: '', sort: 'id', page: 0 },
+      { kind: 'scholarship', action: 'save', id: 'legacy', version: 0, data: {} },
+    ])
+      await call(user, adminBody, 403)
+  }
+  for (const user of ['researcher', 'super', 'analyst', 'content']) {
+    await call(user, { kind: 'scholarship', action: 'search', query: '', state: '', sort: 'id', page: 0 }, 403)
+    await call(user, { kind: 'scholarship', id: 'legacy', action: 'save', version: 0, data: {} }, 403)
+  }
   await call('researcher', { kind: 'page', action: 'read' }, 403)
   await call('researcher', { ...body, role: 'super' }, 400)
+  await call('researcher', { ...body, uid: 'super' }, 400)
+  await call('researcher', { ...body, mfa: true }, 400)
   await call('researcher', { ...body, view: 'not-a-view' }, 400)
   await call('stale', { kind: 'research', action: 'source_submit', url: 'https://example.edu/', provider: 'X', title: 'Y', sourceType: 'university', notes: '' }, 403)
   await call('stale', { kind: 'research', action: 'mark_read', threadType: 'draft', threadId: 'any-draft' }, 403)
@@ -584,6 +614,123 @@ test('cross-researcher isolation, draft ownership and reviewer separation', asyn
   assert.equal(withNotes.notes[0].version, 1)
   // Optimistic locking: stale version is rejected.
   await call('researcher', { kind: 'research', action: 'save', id: 'private-draft', version: 0, data: completeData(source) }, 409)
+})
+
+test('verification lead reviews and verifies sources without owner-only powers', async (t) => {
+  const { call } = await client(t)
+  // Lead can submit and check sources, approve/retire custom sources, review
+  // submissions, request changes, add notes and manage tasks.
+  const pending = await officialSource(call, { pending: true })
+  const sources = await call('lead', { kind: 'research', action: 'read', view: 'sources' })
+  assert.equal(sources.canApprove, true)
+  await call('lead', { kind: 'research', action: 'source_approve', id: pending.id, confirm: true })
+  await call('lead', { kind: 'research', action: 'source_check', id: pending.id, note: 'Checked official page today.' })
+  const approved = await call('lead', { kind: 'research', action: 'read', view: 'sources' })
+  assert.ok(approved.sources.some((s) => s.id === pending.id && s.status === 'approved' && s.freshness === 'fresh'))
+  const source = await officialSource(call)
+  await submitDraft(call, source, 'lead-review')
+  const queue = await call('lead', { kind: 'research', action: 'read', view: 'queue' })
+  assert.ok(queue.submitted.some((d) => d.id === 'lead-review'))
+  const checks = await call('lead', { kind: 'research', action: 'checks', id: 'lead-review', version: 1 })
+  assert.equal(checks.checks.errors.length, 0)
+  await call('lead', { kind: 'research', action: 'note_add', id: 'lead-review', version: 1, note: 'Lead checked the source wording.' })
+  await call('lead', { kind: 'research', action: 'comment', threadType: 'draft', threadId: 'lead-review', body: 'Lead review comment.' })
+  await call('lead', { kind: 'research', action: 'mark_read', threadType: 'draft', threadId: 'lead-review' })
+  // Lead cannot author, verify, submit, manage personal researcher tools or
+  // take final owner decisions.
+  await call('lead', { kind: 'research', action: 'create', id: 'lead-draft', data: completeData(source) }, 403)
+  for (const action of ['save', 'verify', 'submit'])
+    await call('lead', { kind: 'research', action, id: 'lead-review', version: 1, ...(action === 'save' ? { data: completeData(source) } : {}) }, 403)
+  await call('lead', { kind: 'research', action: 'onboarding', item: 'privacy', done: true }, 403)
+  await call('lead', { kind: 'research', action: 'link_save', id: '', url: 'https://example.edu/', label: 'Link', note: '' }, 403)
+  for (const action of ['approve', 'publish', 'archive', 'reverify'])
+    await call('lead', { kind: 'research', action, id: 'lead-review', version: 1 }, 403)
+  // Lead asks for changes; researcher revises and resubmits; lead still cannot approve.
+  await call('lead', { kind: 'research', action: 'request_changes', id: 'lead-review', version: 1, note: 'Add the missing residency evidence.' })
+  await call('researcher', {
+    kind: 'research',
+    action: 'save',
+    id: 'lead-review',
+    version: 1,
+    data: completeData(source, { researchNotes: 'Revised after lead review.' }),
+  })
+  await call('researcher', { kind: 'research', action: 'verify', id: 'lead-review', version: 2 })
+  await call('researcher', { kind: 'research', action: 'submit', id: 'lead-review', version: 2 })
+  await call('lead', { kind: 'research', action: 'approve', id: 'lead-review', version: 2, confirmSource: true, confirmLanguages: true }, 403)
+  // Lead task management: assign, approve and complete; only researchers start and submit.
+  const task = await call('lead', {
+    kind: 'research',
+    action: 'task_create',
+    id: 'lead-task',
+    title: 'Check source again',
+    description: '',
+    type: 'source_recheck',
+    assignee: 'researcher',
+    priority: 'normal',
+    due: '',
+    draftId: 'lead-review',
+    sourceUrl: '',
+  })
+  assert.equal(task.state, 'assigned')
+  await call('lead', { kind: 'research', action: 'task_transition', id: 'lead-task', version: 1, transition: 'start', note: '', draftId: '' }, 403)
+  await call('researcher', { kind: 'research', action: 'task_transition', id: 'lead-task', version: 1, transition: 'start', note: '', draftId: '' })
+  await call('researcher', { kind: 'research', action: 'task_transition', id: 'lead-task', version: 2, transition: 'submit', note: '', draftId: '' })
+  await call('lead', { kind: 'research', action: 'task_transition', id: 'lead-task', version: 3, transition: 'approve', note: '', draftId: '' })
+  await call('lead', { kind: 'research', action: 'task_transition', id: 'lead-task', version: 4, transition: 'complete', note: '', draftId: '' })
+  // Owner approves and publishes the exact version; lead still cannot publish or archive.
+  await call('super', { kind: 'research', action: 'approve', id: 'lead-review', version: 2, confirmSource: true, confirmLanguages: true })
+  await call('lead', { kind: 'research', action: 'publish', id: 'lead-review', version: 2 }, 403)
+  await call('super', { kind: 'research', action: 'publish', id: 'lead-review', version: 2 })
+  await call('lead', { kind: 'research', action: 'reverify', id: 'lead-review', version: 2, note: '' }, 403)
+  await call('lead', { kind: 'research', action: 'archive', id: 'lead-review', version: 2 }, 403)
+  await call('lead', { kind: 'research', action: 'source_retire', id: pending.id, confirm: true })
+  // Lead dashboard and team report are supervisor views with no Admin Studio access.
+  const dash = await call('lead', { kind: 'research', action: 'read', view: 'dashboard' })
+  assert.equal(dash.role, 'lead')
+  assert.ok(dash.counts && Array.isArray(dash.awaitingReview))
+  const report = await call('lead', { kind: 'research', action: 'report', from: '', to: '', researcher: '' })
+  assert.ok(report.researchers.includes('researcher'))
+  await call('lead', { kind: 'research', action: 'report', from: '', to: '', researcher: 'not a uid' }, 400)
+})
+
+test('material changes invalidate approval and require a new owner decision', async (t) => {
+  const { call } = await client(t)
+  const source = await officialSource(call)
+  await submitDraft(call, source, 'approval-bound')
+  await call('super', { kind: 'research', action: 'request_changes', id: 'approval-bound', version: 1, note: 'Adjust before approval.' })
+  await call('researcher', { kind: 'research', action: 'save', id: 'approval-bound', version: 1, data: completeData(source, { researchNotes: 'Changed before approval.' }) })
+  await call('researcher', { kind: 'research', action: 'verify', id: 'approval-bound', version: 2 })
+  await call('researcher', { kind: 'research', action: 'submit', id: 'approval-bound', version: 2 })
+  await call('super', { kind: 'research', action: 'approve', id: 'approval-bound', version: 2, confirmSource: true, confirmLanguages: true })
+  // An approved version is immutable. A material change needs a new owner decision.
+  await call('researcher', { kind: 'research', action: 'save', id: 'approval-bound', version: 2, data: completeData(source, { researchNotes: 'Edit while approved.' }) }, 409)
+  await call('super', { kind: 'research', action: 'request_changes', id: 'approval-bound', version: 2, note: 'Material update needed after approval.' })
+  const cleared = await call('researcher', { kind: 'research', action: 'checks', id: 'approval-bound', version: 2 })
+  assert.equal(cleared.approvedVersion, null)
+  await call('researcher', { kind: 'research', action: 'save', id: 'approval-bound', version: 2, data: completeData(source, { researchNotes: 'Material change after approval.' }) })
+  const next = await call('researcher', { kind: 'research', action: 'checks', id: 'approval-bound', version: 3 })
+  assert.equal(next.approvedVersion, null)
+  assert.equal(next.state, 'draft')
+  await call('researcher', { kind: 'research', action: 'verify', id: 'approval-bound', version: 3 })
+  await call('researcher', { kind: 'research', action: 'submit', id: 'approval-bound', version: 3 })
+  await call('super', { kind: 'research', action: 'approve', id: 'approval-bound', version: 2, confirmSource: true, confirmLanguages: true }, 409)
+  await call('super', { kind: 'research', action: 'approve', id: 'approval-bound', version: 3, confirmSource: true, confirmLanguages: true })
+  await call('super', { kind: 'research', action: 'publish', id: 'approval-bound', version: 3 })
+  // A material change to a published draft keeps the old publication live but
+  // clears approval and requires verification, submission and a new approval.
+  await call('researcher', { kind: 'research', action: 'save', id: 'approval-bound', version: 3, data: completeData(source, { researchNotes: 'Changed after publication.' }) })
+  const revision = await call('researcher', { kind: 'research', action: 'checks', id: 'approval-bound', version: 4 })
+  assert.equal(revision.state, 'reverification')
+  assert.equal(revision.approvedVersion, null)
+  assert.equal(revision.publishedVersion, 3)
+  await call('researcher', { kind: 'research', action: 'verify', id: 'approval-bound', version: 4 })
+  await call('researcher', { kind: 'research', action: 'submit', id: 'approval-bound', version: 4 })
+  await call('super', { kind: 'research', action: 'publish', id: 'approval-bound', version: 4 }, 409)
+  await call('super', { kind: 'research', action: 'approve', id: 'approval-bound', version: 4, confirmSource: true, confirmLanguages: true })
+  const republished = await call('super', { kind: 'research', action: 'publish', id: 'approval-bound', version: 4 })
+  assert.equal(republished.state, 'published')
+  const history = await call('researcher', { kind: 'research', action: 'checks', id: 'approval-bound', version: 4 })
+  assert.equal(history.versions.length, 4)
 })
 
 test('publish gate rejects converted records that the scholarship validator cannot store', async (t) => {

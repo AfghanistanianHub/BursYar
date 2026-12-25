@@ -148,6 +148,14 @@ export function createResearch({
   const requireExact = (body, keys) => requireThat(exactKeys(body, keys), 400)
   const needRecent = (ctx) => requireThat(ctx.recent === true, 403)
   const needResearcher = (ctx) => requireThat(ctx.role === 'researcher', 403)
+  const isSupervisor = (ctx) => ctx.role === 'super' || ctx.role === 'lead'
+  const needSupervisor = (ctx, mfa = false) => {
+    requireThat(isSupervisor(ctx), 403)
+    if (mfa) requireThat(ctx.mfa === true, 403)
+  }
+  // Final decisions (approval, publication, archive, reverification, task
+  // finalization) remain owner-only. The verification lead can verify sources,
+  // review submissions, request changes, add notes and manage tasks.
   const needOwner = (ctx, mfa = false) => {
     requireThat(ctx.role === 'super', 403)
     if (mfa) requireThat(ctx.mfa === true, 403)
@@ -253,7 +261,7 @@ export function createResearch({
   let currentUid = ''
 
   function customSourceVisible(ctx, row) {
-    if (ctx.role === 'super') return true
+    if (isSupervisor(ctx)) return true
     return row.owner === ctx.uid || ['approved', 'retired'].includes(row.status)
   }
 
@@ -310,7 +318,7 @@ export function createResearch({
   }
 
   function draftVisible(ctx, row) {
-    return ctx.role === 'super' || row.owner === ctx.uid
+    return isSupervisor(ctx) || row.owner === ctx.uid
   }
 
   function requireDraft(ctx, id) {
@@ -337,20 +345,19 @@ export function createResearch({
       publishedVersion: row.published_version,
       submittedVersion: row.submitted_version,
       mine: row.owner === ctx.uid,
-      ...(ctx.role === 'super' || row.owner === ctx.uid
+      ...(isSupervisor(ctx) || row.owner === ctx.uid
         ? { owner: row.owner }
         : {}),
     }
   }
 
   function visibleDrafts(ctx) {
-    const rows =
-      ctx.role === 'super'
-        ? all('SELECT * FROM research_drafts ORDER BY updated_at DESC, id')
-        : all(
-            'SELECT * FROM research_drafts WHERE owner=? ORDER BY updated_at DESC, id',
-            ctx.uid,
-          )
+    const rows = isSupervisor(ctx)
+      ? all('SELECT * FROM research_drafts ORDER BY updated_at DESC, id')
+      : all(
+          'SELECT * FROM research_drafts WHERE owner=? ORDER BY updated_at DESC, id',
+          ctx.uid,
+        )
     return rows
   }
 
@@ -548,7 +555,7 @@ export function createResearch({
     }
     const task = one('SELECT * FROM research_tasks WHERE id=?', threadId)
     requireThat(
-      task && (ctx.role === 'super' || task.assignee === ctx.uid),
+      task && (isSupervisor(ctx) || task.assignee === ctx.uid),
       404,
     )
     return { ok: true, title: task.title, state: task.state, owner: task.assignee }
@@ -572,10 +579,9 @@ export function createResearch({
 
   function accessibleThreads(ctx) {
     const threads = []
-    const drafts =
-      ctx.role === 'super'
-        ? all('SELECT * FROM research_drafts')
-        : all('SELECT * FROM research_drafts WHERE owner=?', ctx.uid)
+    const drafts = isSupervisor(ctx)
+      ? all('SELECT * FROM research_drafts')
+      : all('SELECT * FROM research_drafts WHERE owner=?', ctx.uid)
     for (const draft of drafts) {
       const last = lastMessage('draft', draft.id)
       if (!last) continue
@@ -596,10 +602,9 @@ export function createResearch({
         },
       })
     }
-    const tasks =
-      ctx.role === 'super'
-        ? all('SELECT * FROM research_tasks')
-        : all('SELECT * FROM research_tasks WHERE assignee=?', ctx.uid)
+    const tasks = isSupervisor(ctx)
+      ? all('SELECT * FROM research_tasks')
+      : all('SELECT * FROM research_tasks WHERE assignee=?', ctx.uid)
     for (const task of tasks) {
       const last = lastMessage('task', task.id)
       if (!last) continue
@@ -664,7 +669,7 @@ export function createResearch({
 
   function visibleTasks(ctx) {
     return (
-      ctx.role === 'super'
+      isSupervisor(ctx)
         ? all('SELECT * FROM research_tasks ORDER BY updated_at DESC, id')
         : all(
             'SELECT * FROM research_tasks WHERE assignee=? ORDER BY updated_at DESC, id',
@@ -764,8 +769,9 @@ export function createResearch({
     const to = body.to === '' ? day : isoDay(body.to)
     requireThat(from && to && from <= to, 400)
     requireThat(dayDifference(from, to) <= 366, 400)
+    const supervisor = isSupervisor(ctx)
     let target = ''
-    if (ctx.role !== 'super') {
+    if (!supervisor) {
       requireThat(!body.researcher || body.researcher === ctx.uid, 403)
       target = ctx.uid
     } else {
@@ -793,7 +799,7 @@ export function createResearch({
           title: data.name.en || row.id,
           deadline: data.applicationCloses.value,
           state: row.state,
-          ...(ctx.role === 'super' ? { owner: row.owner } : {}),
+          ...(supervisor ? { owner: row.owner } : {}),
         })
       if (row.updated_at.slice(0, 10) >= from && row.updated_at.slice(0, 10) <= to) {
         evidenceDrafts++
@@ -839,7 +845,7 @@ export function createResearch({
         unknownRequirements: unknown,
         evidenceCoverage: stated ? Math.round((linked / stated) * 100) : 0,
       },
-      ...(ctx.role === 'super' ? { researchers: researcherMembers() } : {}),
+      ...(supervisor ? { researchers: researcherMembers() } : {}),
     }
   }
 
@@ -852,7 +858,7 @@ export function createResearch({
     if (view === 'tasks') {
       return {
         tasks: visibleTasks(ctx),
-        members: ctx.role === 'super' ? researcherMembers() : [],
+        members: isSupervisor(ctx) ? researcherMembers() : [],
       }
     }
     if (view === 'discover') {
@@ -904,7 +910,7 @@ export function createResearch({
         (source) =>
           !source.catalog &&
           source.status === 'pending' &&
-          (ctx.role === 'super' || source.owner === ctx.uid),
+          (isSupervisor(ctx) || source.owner === ctx.uid),
       )
       const staleSources = sources.filter(
         (source) =>
@@ -943,7 +949,7 @@ export function createResearch({
           ctx.uid,
         ),
         sourceTypes: SOURCE_TYPES,
-        canApprove: ctx.role === 'super',
+        canApprove: isSupervisor(ctx),
       }
     }
     if (view === 'messages') {
@@ -1071,7 +1077,7 @@ export function createResearch({
       'SELECT time,actor,role,action,resource_type,resource_id,owner FROM research_events ORDER BY id DESC LIMIT 10',
     )
     return {
-      role: 'owner',
+      role: ctx.role === 'super' ? 'owner' : 'lead',
       counts: {
         openTasks: tasks.filter((task) => task.state !== 'completed').length,
         awaitingReview: drafts.filter((row) => row.state === 'submitted').length,
@@ -1312,7 +1318,7 @@ export function createResearch({
   }
 
   function requestChanges(ctx, body) {
-    needOwner(ctx, true)
+    needSupervisor(ctx, true)
     needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id', 'version', 'note'])
     requireThat(Number.isSafeInteger(body.version), 400)
@@ -1565,7 +1571,7 @@ export function createResearch({
   }
 
   function sourceApprove(ctx, body) {
-    needOwner(ctx, true)
+    needSupervisor(ctx, true)
     needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id', 'confirm'])
     requireThat(body.confirm === true, 400)
@@ -1584,7 +1590,7 @@ export function createResearch({
   }
 
   function sourceRetire(ctx, body) {
-    needOwner(ctx, true)
+    needSupervisor(ctx, true)
     needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id', 'confirm'])
     requireThat(body.confirm === true, 400)
@@ -1631,6 +1637,7 @@ export function createResearch({
   }
 
   function linkSave(ctx, body) {
+    needResearcher(ctx)
     needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id', 'url', 'label', 'note'])
     requireThat(typeof body.id === 'string', 400)
@@ -1659,6 +1666,7 @@ export function createResearch({
   }
 
   function linkDelete(ctx, body) {
+    needResearcher(ctx)
     needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id'])
     requireThat(typeof body.id === 'string' && normalizeId(body.id), 400)
@@ -1724,7 +1732,7 @@ export function createResearch({
   }
 
   function noteAdd(ctx, body) {
-    needOwner(ctx)
+    needSupervisor(ctx)
     needRecent(ctx)
     requireExact(body, ['kind', 'action', 'id', 'version', 'note'])
     requireThat(Number.isSafeInteger(body.version) && body.version >= 1, 400)
@@ -1748,7 +1756,7 @@ export function createResearch({
   }
 
   function taskCreate(ctx, body) {
-    needOwner(ctx, true)
+    needSupervisor(ctx, true)
     needRecent(ctx)
     requireExact(body, [
       'kind',
@@ -1831,7 +1839,7 @@ export function createResearch({
     )
     const task = one('SELECT * FROM research_tasks WHERE id=?', body.id)
     requireThat(
-      task && (ctx.role === 'super' || task.assignee === ctx.uid),
+      task && (isSupervisor(ctx) || task.assignee === ctx.uid),
       404,
     )
     const note = cleanText(body.note, 2000)
@@ -1839,7 +1847,7 @@ export function createResearch({
     const ownerAction = ['approve', 'request_changes', 'complete'].includes(
       body.transition,
     )
-    if (ownerAction) needOwner(ctx, true)
+    if (ownerAction) needSupervisor(ctx, true)
     else {
       needResearcher(ctx)
       requireThat(task.assignee === ctx.uid, 403)
@@ -2006,7 +2014,10 @@ export function createResearch({
     requireThat(body && typeof body === 'object' && !Array.isArray(body), 400)
     requireThat(body.kind === 'research', 400)
     requireThat(typeof body.action === 'string', 400)
-    requireThat(ctx.role === 'super' || ctx.role === 'researcher', 403)
+    requireThat(
+      ctx.role === 'super' || ctx.role === 'researcher' || ctx.role === 'lead',
+      403,
+    )
     const time = stamp()
     run(
       'INSERT INTO research_members(uid,role,first_seen,last_seen) VALUES(?,?,?,?) ON CONFLICT(uid) DO UPDATE SET role=excluded.role,last_seen=excluded.last_seen',

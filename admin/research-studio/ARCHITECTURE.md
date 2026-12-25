@@ -11,16 +11,22 @@ Research Studio is a second workspace inside the existing Admin Studio. It does 
 | `admin/research-policy.js` | Framework-free rules: field constants, strict `parseDraftData`, `evaluateDraft` verification/publication gate, `toScholarshipRecord`, duplicate/conflict warnings, URL security validator (`officialSourceUrl`) |
 | `admin/research-guidelines.js` | Nine trilingual guideline topics and six onboarding checklist items |
 | `admin/research.js` | `createResearch(...)`: SQLite tables, reads, actions, gates, notifications, reports, audit events, publish/archive callbacks |
-| `admin/store.js` | `openStudio(path, options)` creates the research handler; `validate()` accepts an optional approved-source list; `projected()` keeps approved and retired custom sources; publish/archive callbacks write the existing `revisions`/`live` tables |
-| `admin/http.js` | Session adds `research: 'owner' \| 'researcher' \| null`; dispatches `kind: 'research'` for roles `super` and `researcher` only, then calls `store.research(ctx, body)` |
-| `admin/fixture.js` | Disposable test fixture; maps synthetic `researcher`, `researcher2`, `researcher3` identities to the researcher role, `super` to owner |
+| `admin/schema.js` | Role-to-Admin-Studio kind table: `researcher` and `lead` have no Admin Studio kinds; legacy `scholarship` kind is removed from every role |
+| `admin/store.js` | `openStudio(path, options)` creates the research handler; denies legacy `scholarship` and non-allowed kinds in `change()`; `validate()` accepts an optional approved-source list; `projected()` keeps approved and retired custom sources; publish/archive callbacks write the existing `revisions`/`live` tables |
+| `admin/http.js` | Session adds `research: 'owner' \| 'lead' \| 'researcher' \| null`; global MFA check for `super`/`lead`; dispatches `kind: 'research'` for roles `super`, `lead` and `researcher` only; denies legacy `scholarship` at HTTP and removes its search route; calls `store.research(ctx, body)` |
+| `admin/accounts.js` | Emulator-only dual-control account lifecycle (suspend, restore, role, delete) with refresh-token revocation; returns 503 outside `demo-bursyar` Auth emulator |
+| `admin/fixture.js` | Disposable test fixture; maps synthetic `researcher`, `researcher2`, `researcher3` to researcher, `lead`/`leadweak` to lead, `super`/`weak` to owner |
 | `admin/ops.mjs` | Backup integrity checks include the research tables |
 | `admin/web/research-copy.js` | EN/FA/PS copy, check-code messages and notification texts |
 | `admin/web/research-ui.js` | Research workspace SPA: navigation and all 10 views, editor, workbench, messages, reports, guidelines |
 | `admin/web/ui.js` | Mounts the research workspace after sign-in, adds header workspace switch for the owner, keeps admin modules unchanged for other roles, propagates HTTP status on API errors |
 | `admin/web/index.html`, `admin/web/style.css` | Workspace name/switch in the header and research CSS using the brand palette |
-| `admin/research.test.js` | 12 server/API tests |
-| `admin/research-browser.mjs` | Playwright + axe browser verification and screenshots |
+| `admin/research.test.js` | Server/API tests (authorization, lead matrix, legacy/Admin denials, workflow, backup, integrity) |
+| `admin/emulator.mjs` | Auth emulator lifecycle test (invitation-only, MFA, roles, suspension, revocation, dual control, lead review) |
+| `admin/firestore-emulator.mjs` | Firestore rules emulator test (publication read rule, deny private/writes) |
+| `admin/storage-emulator.mjs` | Storage rules emulator test (deny-all media/student docs) |
+| `admin/runtime.js` | Fail-closed runtime gate; `stagingProject = null` until owner approval |
+| `admin/research-browser.mjs` | Playwright + axe browser verification and screenshots (researcher, lead, expiry/logout, owner flow) |
 
 ## Storage model
 
@@ -32,7 +38,7 @@ All tables are created in the existing Studio SQLite file by `createResearch()`:
 - `research_drafts`: owner, state, current/submitted/approved/published versions, approval hash, timestamps.
 - `research_draft_versions`: immutable version data, SHA-256 hash, author, time, source (`human`).
 - `research_draft_events`: per-draft state transition and note history.
-- `research_notes`: owner-only manual verification notes.
+- `research_notes`: supervisor (owner/Verification Lead) manual verification notes.
 - `research_tasks`: assignment, type, priority, due date, state, version, feedback.
 - `research_messages`: draft and task threads; notifications store `notify:<code>` and render localized text.
 - `research_reads`: per-user, per-thread unread cursors.
@@ -44,38 +50,38 @@ The existing `events` audit table receives every research action through `log(ui
 
 ## API
 
-All calls are `POST /api/studio` with same-origin JSON, a verified Firebase bearer token, strict exact-key validation and no server-side URL fetching. The session response includes `research` (`owner` for `super`, `researcher` for `researcher`, otherwise null). Roles other than `super` and `researcher` receive 403 for any `kind: 'research'` call.
+All calls are `POST /api/studio` with same-origin JSON, a verified Firebase bearer token, strict exact-key validation and no server-side URL fetching. The session response includes `research` (`owner` for `super`, `lead` for `lead`, `researcher` for `researcher`, otherwise null). Roles other than `super`, `lead` and `researcher` receive 403 for any `kind: 'research'` call. `super` and `lead` tokens must carry `firebase.sign_in_second_factor` on every request. Legacy `kind: 'scholarship'` is closed for all roles at HTTP and in `store.change()`.
 
 | Action | Extra keys | Who | Notes |
 | --- | --- | --- | --- |
-| `read` | `view` | owner, researcher | Views: `dashboard`, `tasks`, `discover`, `database`, `queue`, `sources`, `messages`, `guidelines`, `assistant` |
-| `catalog` | `q`, `country`, `level`, `funding`, `deadline` | owner, researcher | Filters approved catalog rows only |
-| `checks` | `id`, `version` | owner, researcher | Draft bundle: current data, verify/publish findings, notes, events, versions (max 50) |
-| `thread` | `threadType`, `threadId` | owner, researcher | Draft thread needs visibility; task thread needs ownership or owner role |
-| `report` | `from`, `to`, `researcher` | owner, researcher | Researcher is forced to own scope; owner may filter by researcher |
-| `assistant` | `task` | owner, researcher | Fixed task allowlist; logs the request and returns `available: false`, `reason: 'provider_not_configured'`; no provider call and no suggestion is stored |
+| `read` | `view` | owner, lead, researcher | Views: `dashboard`, `tasks`, `discover`, `database`, `queue`, `sources`, `messages`, `guidelines`, `assistant`; researcher scoped to own data, lead/owner see team scope |
+| `catalog` | `q`, `country`, `level`, `funding`, `deadline` | owner, lead, researcher | Filters approved catalog rows only |
+| `checks` | `id`, `version` | owner, lead, researcher | Draft bundle: current data, verify/publish findings, notes, events, versions (max 50); visibility scoped |
+| `thread` | `threadType`, `threadId` | owner, lead, researcher | Draft/thread visibility checked; lead/owner see all, researcher own/assigned |
+| `report` | `from`, `to`, `researcher` | owner, lead, researcher | Researcher is forced to own scope; lead/owner may filter by researcher |
+| `assistant` | `task` | owner, lead, researcher | Fixed task allowlist; logs the request and returns `available: false`, `reason: 'provider_not_configured'`; no provider call and no suggestion is stored |
 | `create`, `discover` | `id`, `data` | researcher | New draft from scratch or from catalog/source |
 | `save` | `id`, `version`, `data` | researcher (own draft) | Creates a new immutable version; saving a published draft moves it to `reverification` without touching live data |
 | `verify` | `id`, `version` | researcher (own draft) | Moves `draft`/`reverification` to `verification` if verify gate has zero errors |
 | `submit` | `id`, `version` | researcher (own draft) | `verification` → `submitted`, rechecks the verify gate, notifies owner |
-| `request_changes` | `id`, `version`, `note` | owner + MFA | `submitted`/`approved` → `changes_requested`, note becomes correction message |
-| `approve` | `id`, `version`, `confirmSource`, `confirmLanguages` | owner + MFA | Exact submitted version; publish-mode gate must have zero errors |
-| `publish` | `id`, `version` | owner + MFA | Exact approved version and hash; writes live scholarship revision |
-| `archive` | `id`, `version` | owner + MFA | From `published`/`reverification`; withdraws live record, keeps history |
-| `reverify` | `id`, `version`, `note` | owner + MFA | `published` → `reverification`; optional note becomes feedback |
-| `source_submit` | `url`, `provider`, `title`, `sourceType`, `notes` | owner, researcher | Custom source becomes `pending`; URL must pass official-source validator |
-| `source_approve`, `source_retire` | `id`, `confirm: true` | owner + MFA | Pending → approved; approved → retired; history retained |
-| `source_check` | `id`, `note` | owner, researcher | Records a human freshness check for an approved source |
-| `link_save`, `link_delete` | `id`, `url`, `label`, `note` / `id` | owner, researcher | User-scoped private links |
-| `comment` | `threadType`, `threadId`, `body` | owner, researcher | Access checked through thread visibility |
-| `acknowledge` | `id` | researcher | Only on feedback/correction authored by someone else; records acknowledger and time |
-| `mark_read` | `threadType`, `threadId` | owner, researcher | Recent auth and thread visibility required; updates unread cursor and writes an audit/research event |
-| `note_add` | `id`, `version`, `note` | owner + MFA | Version-checked manual verification note (min 5 characters) |
-| `task_create` | `id`, `title`, `description`, `type`, `assignee`, `priority`, `due`, `draftId`, `sourceUrl` | owner + MFA | Validates assignee pattern, draft visibility, source URL |
-| `task_transition` | `id`, `version`, `transition`, `note`, `draftId` | researcher: `start`/`submit`; owner + MFA: `approve`/`request_changes`/`complete` | Optimistic version check; `request_changes` note becomes correction message |
+| `request_changes` | `id`, `version`, `note` | owner, lead | `submitted`/`approved` → `changes_requested`, note becomes correction message |
+| `approve` | `id`, `version`, `confirmSource`, `confirmLanguages` | owner only | Exact submitted version; publish-mode gate must have zero errors |
+| `publish` | `id`, `version` | owner only | Exact approved version and hash; writes live scholarship revision |
+| `archive` | `id`, `version` | owner only | From `published`/`reverification`; withdraws live record, keeps history |
+| `reverify` | `id`, `version`, `note` | owner only | `published` → `reverification`; optional note becomes feedback |
+| `source_submit` | `url`, `provider`, `title`, `sourceType`, `notes` | owner, lead, researcher | Custom source becomes `pending`; URL must pass official-source validator |
+| `source_approve`, `source_retire` | `id`, `confirm: true` | owner, lead | Pending → approved; approved → retired; history retained |
+| `source_check` | `id`, `note` | owner, lead, researcher | Records a human freshness check for an approved source visible to the caller |
+| `link_save`, `link_delete` | `id`, `url`, `label`, `note` / `id` | researcher only | User-scoped private links |
+| `comment` | `threadType`, `threadId`, `body` | owner, lead, researcher | Access checked through thread visibility |
+| `acknowledge` | `id` | researcher only | Only on feedback/correction authored by someone else; records acknowledger and time |
+| `mark_read` | `threadType`, `threadId` | owner, lead, researcher | Recent auth and thread visibility required; updates unread cursor and writes an audit/research event |
+| `note_add` | `id`, `version`, `note` | owner, lead | Version-checked manual verification note (min 5 characters) |
+| `task_create` | `id`, `title`, `description`, `type`, `assignee`, `priority`, `due`, `draftId`, `sourceUrl` | owner, lead | Validates assignee pattern, draft visibility, source URL |
+| `task_transition` | `id`, `version`, `transition`, `note`, `draftId` | researcher: `start`/`submit`; owner/lead: `approve`/`request_changes`/`complete` | Optimistic version check; `request_changes` note becomes correction message |
 | `onboarding` | `item`, `done` | researcher | Checklist item from allowlist |
 
-Common errors: 400 schema/validation/gate, 401 identity, 403 role/MFA/recent-auth/scope, 404 missing or not visible, 409 stale version or state conflict, 413 size, 429 throttling. All research writes require recent authentication (within 300 seconds). Owner approval, publishing, archive, reverification, source approval/retirement, notes and task owner transitions also require a second factor (`firebase.sign_in_second_factor`).
+Common errors: 400 schema/validation/gate, 401 identity, 403 role/MFA/recent-auth/scope, 404 missing or not visible, 409 stale version or state conflict, 413 size, 429 throttling. All research writes require recent authentication (within 300 seconds). `super` and `lead` sessions require a second factor globally (`firebase.sign_in_second_factor`). Owner approval, publishing, archive and reverification are owner-only (`role === 'super'`). Legacy `kind: 'scholarship'` returns 403 for all roles at HTTP and in `store.change()`.
 
 ## Publication integration
 
@@ -85,7 +91,7 @@ Common errors: 400 schema/validation/gate, 401 identity, 403 role/MFA/recent-aut
 
 ## UI integration
 
-`ui.js` replaces the old inline title with a workspace label (`Admin Studio` or `Research Studio`) and a header button visible only to `super` that switches between workspaces. Researchers see and use only the research navigation (`data-research` buttons); the legacy `scholarship` kind stays on the researcher session for PR #199 compatibility but the researcher UI does not expose it. Switching workspaces or signing out cancels an in-flight research render. The existing admin navigation (`data-kind`) and its 11 modules are unchanged for all other roles, so existing browser tests keep passing. Language changes re-render the current view in EN, FA or PS; `html[dir]` is `ltr` for English and `rtl` for Dari/Pashto. All content is rendered with `textContent`; links are external `https` links with `rel="noopener noreferrer"`.
+`ui.js` replaces the old inline title with a workspace label (`Admin Studio` or `Research Studio`) and a header button visible only to `super` that switches between workspaces. Researchers and leads see and use only the research navigation (`data-research` buttons) and have no Admin Studio kinds. The owner Admin Studio has 10 modules (`scholarship` removed). The Audit view renders its log inside a focusable, named region (`role="region"`, `aria-label`, `tabIndex=0`) so Tab focus stays in the page. Switching workspaces or signing out cancels an in-flight research render. Language changes re-render the current view in EN, FA or PS; `html[dir]` is `ltr` for English and `rtl` for Dari/Pashto. All content is rendered with `textContent`; links are external `https` links with `rel="noopener noreferrer"`.
 
 ## AI boundary
 

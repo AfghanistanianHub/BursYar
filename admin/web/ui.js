@@ -31,6 +31,7 @@ const copy = {
   scholarship: ['Scholarships', 'بورسیه‌ها', 'بورسونه'],
   audit: ['Activity', 'فعالیت‌ها', 'فعالیتونه'],
   account: ['Accounts', 'حساب‌ها', 'حسابونه'],
+  lead: ['Research Lead', 'سرپرست تحقیق', 'څېړنیز مشر'],
   save: ['Save draft', 'ذخیره پیش‌نویس', 'مسوده خوندي کړئ'],
   submit: ['Request review', 'درخواست بررسی', 'د بیاکتنې غوښتنه'],
   approve: ['Approve', 'تأیید', 'تایید'],
@@ -196,7 +197,10 @@ export function mount(login, token, logout) {
         research = session.research
           ? createResearch({ api, session, main, nav, language, alert, logout: expire })
           : null
-        workspace = session.research === 'researcher' ? 'research' : 'studio'
+        workspace =
+          session.research && session.research !== 'owner'
+            ? 'research'
+            : 'studio'
         applyWorkspace()
         await show(
           workspace === 'research'
@@ -288,6 +292,7 @@ export function mount(login, token, logout) {
                 'student',
                 'translator',
                 'researcher',
+                'lead',
                 'support',
                 'analyst',
                 'content',
@@ -372,10 +377,16 @@ export function mount(login, token, logout) {
       return
     }
     if (kind === 'audit') {
+      // The activity log has no other controls. A named focusable region keeps
+      // Tab navigation inside main and lets keyboard users scroll long logs.
+      const log = el('section', '', { tabIndex: 0, className: 'audit-log' })
+      log.setAttribute('role', 'region')
+      log.setAttribute('aria-label', t('audit'))
       for (const e of result)
-        main.append(
+        log.append(
           el('article', [e.time, e.actor, e.action, e.resource].join(' · ')),
         )
+      main.append(log)
       return
     }
     if (kind === 'report') {

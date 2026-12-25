@@ -1,65 +1,89 @@
 # Permissions matrix
 
-## Roles
+This is the Mission 02 (security hardening) model. Enforcement is server-side in `admin/http.js`, `admin/store.js`, `admin/research.js` and `admin/accounts.js`. The UI only hides or shows controls to match the server policy.
 
-| Role | `session.research` | Research Studio access |
-| --- | --- | --- |
-| `super` | `owner` | Full owner workspace plus existing Admin Studio modules; publishes, approves, archives, manages sources and tasks |
-| `researcher` | `researcher` | Research workspace only; works on own drafts, sources, links, reports and onboarding |
-| `student`, `content`, `translator`, `support`, `analyst`, `auditor` | `null` | 403 for every `kind: 'research'` request; existing Admin Studio permissions unchanged |
-| unverified, stale, expired, revoked, unknown | none | Rejected by existing HTTP identity gate before any research dispatch |
+## Roles and workspaces
 
-Enforcement is server-side in `admin/http.js` and `admin/research.js`. The UI only hides or shows controls to match the server policy.
-
-Legacy note: the `researcher` role still has the legacy `kind: 'scholarship'` Admin Studio kind from PR #199 (covered by existing `studio.test.js` tests). The researcher workspace does not show that UI, and legacy drafts still need independent owner approval and publication under Admin Studio gates. Re-scoping that legacy path should be done together with PR #199 role changes; see SECURITY-REVIEW.md and LIMITATIONS-AND-COST.md.
-
-## Action matrix
-
-Legend: yes = allowed; own = only resources owned by or visible to that researcher; no = rejected with 403 (or 404 for invisible resources).
-
-| Action / view | researcher | owner (`super`) | Additional server checks |
+| Firebase `studioRole` | Research role (`session.research`) | Admin Studio kinds | Global session rules |
 | --- | --- | --- | --- |
-| Read dashboard, discover, database, queue, sources, messages, guidelines, assistant | yes (own scope) | yes (all scope) | Researcher draft lists, threads, tasks, links and reports are filtered to own UID |
-| Catalog search | yes | yes | Approved shipped catalog rows only |
-| Submit custom source | yes | yes | Official https URL validator; unique URL; pending status |
-| Approve / retire source | no | yes | MFA + recent auth + confirm flag; approve pending → approved; retire approved → retired; history retained |
-| Log source check | yes | yes | Approved source only; records human checker UID and UTC date |
-| Save / add links | own | own | Owner-scoped per UID |
-| Create / discover / save / verify / submit draft | own | no | Recent auth; owner sees drafts read-only; owner approval requires a different UID than draft owner; unknown requirements must have empty value, source and evidence |
-| Request changes | no | yes | MFA + recent auth; note ≥ 5 characters; only `submitted`/`approved` |
-| Approve exact version | no | yes | MFA + recent auth; `confirmSource=true` and `confirmLanguages=true`; version must equal submitted version |
-| Publish | no | yes | MFA + recent auth; state approved; version equals approved version; hash matches stored approval hash; publish gate passes |
-| Reverify | no | yes | MFA + recent auth; state published; optional note ≥ 5 characters |
-| Archive | no | yes | MFA + recent auth; state published or reverification; live scholarship record withdrawn |
-| Add verification note | no | yes | MFA + recent auth; version must equal current version |
-| Comment in draft thread | own draft | any draft | Thread visibility checked; recent auth |
-| Comment in task thread | assigned task | any task | Thread visibility checked; recent auth |
-| Acknowledge feedback/correction | yes | no | Only researcher, only messages authored by another user, only once |
-| Mark thread read | visible threads | visible threads | Thread visibility checked; recent auth; writes audit/research event |
-| Create task | no | yes | MFA + recent auth; assignee pattern; draft visibility; URL validation |
-| Task `start` / `submit` | assigned task | no | Recent auth; optimistic version |
-| Task `approve` / `request_changes` / `complete` | no | yes | MFA + recent auth; `request_changes` note ≥ 5 chars |
-| Reports | own metrics only; requesting another researcher is 403 | all researchers, optional filter | Date range ≤ 366 days, valid ISO dates |
-| AI suggestion | unavailable | unavailable | No provider; nothing accepted as evidence |
-| Onboarding checklist | own progress | no | Researcher only; allowlisted item IDs |
+| `super` | `owner` | `edition`, `services`, `page`, `notice`, `theme`, `image`, `translation`, `account`, `report`, `audit` (10; no `scholarship`) | Verified email, MFA (`firebase.sign_in_second_factor`) required globally, recent auth for writes |
+| `lead` | `lead` | none (`[]`) | Verified email, MFA required globally, recent auth for writes |
+| `researcher` | `researcher` | none (`[]`) | Verified email, recent auth for writes; no Admin Studio access |
+| `reviewer` (or any unknown role) | none | none | Rejected with 403. A read-only reviewer role is **not implemented**; default deny |
+| `student` / no claim | none | none | Rejected with 403 for Research Studio; existing non-research behaviours unchanged |
+| `content`, `translator`, `support`, `analyst`, `auditor` | none | their existing Admin Studio kinds only | 403 for every `kind: 'research'` and `kind: 'scholarship'` request |
+| Unverified, stale (>30 min), expired, revoked, blocked | none | none | Rejected by the HTTP identity gate (401/403) before dispatch |
+
+`super` and `lead` must carry a second factor on every session request. Tokens without it (for example fixture `weak`, `leadweak`) get 403 at the session gate.
+
+## Legacy scholarship closure
+
+The unstructured legacy `kind: 'scholarship'` Admin Studio kind is **closed for every role, including owner**. It is not in `groups`, is removed from the owner session kinds, and is denied in both `admin/http.js` (HTTP 403) and `admin/store.js` `change()` (defense in depth, 403). The legacy scholarship search route is removed. Scholarship records can be created or changed only through the structured Research Studio workflow with exact-version owner approval and publication.
+
+Researchers never receive any Admin Studio kind: `groups.researcher = []`. Requests with `kind` values such as `page`, `notice`, `theme`, `image`, `translation`, `account`, `report`, `audit`, `edition`, `services` or `scholarship` from a researcher token return 403 before store access.
+
+## Research action matrix
+
+Legend: yes = allowed; own = only resources owned by or visible to that identity; no = rejected with 403 (or 404 for invisible resources). "Supervisor" means `super` or `lead`.
+
+| Action / view | researcher | lead | owner (`super`) | Additional server checks |
+| --- | --- | --- | --- | --- |
+| Read dashboard, discover, database, queue, sources, messages, guidelines, assistant | yes (own scope) | yes (all scope) | yes (all scope) | Draft lists, threads, tasks, links and non-owner reports are filtered by identity; lead sees all drafts/team report/dashboard; lead's own links/onboarding remain scoped |
+| Catalog search | yes | yes | yes | Approved shipped catalog rows only |
+| Submit custom source (`source_submit`) | yes | yes | yes | Official https URL validator; unique URL; pending status; recent auth |
+| Approve / retire source (`source_approve`, `source_retire`) | no | yes | yes | Supervisor + MFA at session + recent auth + `confirm: true`; pending → approved; approved → retired; history retained |
+| Log source check (`source_check`) | own/visible approved source | all approved sources | all approved sources | Approved source only; records human checker UID and UTC date; recent auth |
+| Save / add links (`link_save`, `link_delete`) | own | no | no | Researcher only; owner-scoped per UID; recent auth |
+| Create / discover / save / verify / submit draft | own | no | no | Researcher only; recent auth; owner and lead see drafts read-only |
+| Request changes (`request_changes`) | no | yes | yes | Supervisor + recent auth; note ≥ 5 characters; only `submitted`/`approved` |
+| Approve exact version (`approve`) | no | no | yes | Owner + MFA + recent auth; `confirmSource=true` and `confirmLanguages=true`; version equals submitted version; publishing gate zero errors |
+| Publish (`publish`) | no | no | yes | Owner + MFA + recent auth; state approved; version equals approved version; hash matches stored approval hash; publish gate passes |
+| Reverify (`reverify`) | no | no | yes | Owner + MFA + recent auth; state published; optional note ≥ 5 characters |
+| Archive (`archive`) | no | no | yes | Owner + MFA + recent auth; state published or reverification; live scholarship record withdrawn |
+| Add verification note (`note_add`) | no | yes | yes | Supervisor + recent auth; version must equal current version |
+| Comment in draft thread | own draft | any draft | any draft | Thread visibility checked; recent auth |
+| Comment in task thread | assigned task | any task | any task | Thread visibility checked; recent auth |
+| Acknowledge feedback/correction | yes | no | no | Researcher only; only messages authored by another user; only once; recent auth |
+| Mark thread read | visible threads | visible threads | visible threads | Thread visibility checked; recent auth; writes audit/research event |
+| Create task (`task_create`) | no | yes | yes | Supervisor + recent auth; assignee pattern; draft visibility; URL validation |
+| Task `start` / `submit` | assigned task | no | no | Researcher only; assignee; recent auth; optimistic version |
+| Task `approve` / `request_changes` / `complete` | no | yes | yes | Supervisor + recent auth; `request_changes` note ≥ 5 characters |
+| Reports | own metrics only; requesting another researcher is 403 | all researchers, optional filter | all researchers, optional filter | Date range ≤ 366 days, valid ISO dates |
+| AI suggestion | unavailable | unavailable | unavailable | No provider; nothing accepted as evidence |
+| Onboarding checklist | own progress | no | no | Researcher only; allowlisted item IDs |
+| Admin Studio kinds (`page`, `notice`, `theme`, `image`, `translation`, `account`, `report`, `audit`, `edition`, `services`) | no | no | allowed by kind | Owner kinds only; account create/update/execute are additionally MFA + recent auth + emulator-only guard |
+| Legacy `scholarship` kind or route | no | no | no | Closed for all roles (403 at HTTP and store) |
+| Account suspension, restore, role change, delete | no | no | dual-control only | Requires two distinct active owners; requester ≠ approver; recent auth; emulator harness only (`demo-bursyar`); revokes refresh tokens |
 
 ## Resource visibility rules
 
 - Researcher sees and edits only drafts where `owner = uid`.
-- Owner sees all drafts, versions, notes, events, tasks and threads.
-- Draft threads are visible to the draft owner and the owner. Task threads are visible to the assignee and the owner.
-- Custom sources are visible to their submitter, the owner, and to all research roles once approved or retired (so published records remain explainable).
-- Saved links are private to the creating user.
-- Reports compute `owner` scope from the authenticated UID for researchers; a researcher cannot pass another researcher's UID.
+- Lead sees all drafts, versions, notes, events, tasks, threads, sources and reports (team scope), but has no draft authoring actions.
+- Owner sees all drafts, versions, notes, events, tasks, threads and sources.
+- Draft threads are visible to the draft owner and supervisors. Task threads are visible to the assignee and supervisors.
+- Custom sources are visible to their submitter, supervisors, and to all research roles once approved or retired (so published records remain explainable).
+- Saved links are private to the creating user; only researchers create links.
+- Reports compute `owner` scope from the authenticated UID for researchers; a researcher cannot pass another researcher's UID. Supervisors may filter by researcher.
+- Onboarding progress is per researcher UID; supervisors view team progress through reports/members, not by editing another user's checklist.
 
-## Session and MFA rules
+## Session, MFA and recent-auth rules
 
 - All requests need a verified Firebase identity with an allowed role and a non-blocked UID.
-- Session maximum is 30 minutes of token age, enforced by the existing HTTP layer.
-- All research writes require recent authentication (≤ 300 seconds since `auth_time`), including comments, acknowledgements, onboarding, links, source checks and read markers. `mark_read` also writes an audit/research event.
-- Owner actions that change trust or publication (`approve`, `publish`, `archive`, `reverify`, `request_changes`, `source_approve`, `source_retire`, `note_add`, `task_create`, and owner task transitions) require MFA (`firebase.sign_in_second_factor`).
-- HTTP 401/403 responses are logged as `denied` events in the existing audit trail.
+- Session maximum is 30 minutes of token age, enforced by the HTTP layer.
+- Privileged roles (`super`, `lead`) must present MFA (`firebase.sign_in_second_factor`) on every request. This is enforced globally at the HTTP gate, not only on selected actions.
+- All research writes require recent authentication (≤ 300 seconds since `auth_time`), including comments, acknowledgements, onboarding, links, source checks, read markers, notes and task transitions. `mark_read` also writes an audit/research event.
+- Owner-only trust and publication actions (`approve`, `publish`, `archive`, `reverify`), supervisor source approval/retirement, task creation and supervisor task decisions require MFA (globally enforced for `super`/`lead`) and recent auth.
+- Legacy Admin Studio publish/approve/archive and account mutations require MFA + recent auth.
+- HTTP 401/403 responses are logged as `denied` events in the audit trail.
 
 ## Revocation and history
 
-Removing or changing the Firebase role (or blocking the UID through `admin/ops.mjs deny`) ends researcher access on the next request. Owned drafts, versions, source checks, published revisions and audit events remain stored. A revoked researcher's published records stay on the test edition until the owner archives or replaces them. The existing role-revocation tests in `admin/studio.test.js` still pass. A dedicated research test verifies that revoked/researcher access fails while approved history remains visible to the owner.
+Removing or changing the Firebase role (or blocking the UID through `admin/ops.mjs deny` or emergency account denial) ends access on the next request. Owned drafts, versions, source checks, published revisions and audit events remain stored. Account suspension and role changes revoke refresh tokens; existing sessions are invalidated by the server checks and blocked flag, and a fresh sign-in receives only the new permissions (verified in the Auth emulator test).
+
+## Verification references
+
+- API/unit: `admin/research.test.js`, `admin/studio.test.js` (legacy denial, lead matrix, forged fields, escalation, approval invalidation, dual control).
+- Auth emulator lifecycle: `admin/emulator.mjs` (`npm run studio:auth`).
+- Firestore rules: `admin/firestore-emulator.mjs` (`npm run studio:firestore`), static checks in `tests/firebase-rules.test.js`.
+- Storage rules: `storage.rules`, `admin/storage-emulator.mjs` (`npm run studio:storage`).
+- Browser: `admin/research-browser.mjs`, `admin/browser.mjs`.

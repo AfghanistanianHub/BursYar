@@ -13,24 +13,29 @@ export async function fixture(port = 0, storeOptions = {}) {
   let origin
   const verify = async (uid) => {
     if (['invalid', 'revoked'].includes(uid)) throw Error()
+    const studioRole = ['unverified', 'stale', 'expired', 'weak', 'second'].includes(
+      uid,
+    )
+      ? 'super'
+      : uid.startsWith('lead')
+        ? 'lead'
+        : ['researcher', 'researcher2', 'researcher3'].includes(uid)
+          ? 'researcher'
+          : uid
     return {
       uid,
       aud: projectId,
       iss: 'https://securetoken.google.com/' + projectId,
       email_verified: uid !== 'unverified',
-      studioRole: ['unverified', 'stale', 'expired', 'weak', 'second'].includes(
-        uid,
-      )
-        ? 'super'
-        : ['researcher2', 'researcher3'].includes(uid)
-          ? 'researcher'
-          : uid,
+      studioRole,
       auth_time:
         Math.floor(Date.now() / 1000) -
         (uid === 'stale' ? 600 : uid === 'expired' ? 1801 : 0),
       firebase: {
         sign_in_provider: 'password',
-        sign_in_second_factor: uid === 'weak' ? undefined : 'totp',
+        sign_in_second_factor: ['weak', 'leadweak'].includes(uid)
+          ? undefined
+          : 'totp',
       },
     }
   }

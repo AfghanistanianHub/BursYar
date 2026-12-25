@@ -241,10 +241,60 @@ try {
     .waitFor()
   console.log('researcher UI verify and submit passed')
 
+  // ---------- verification lead: read/review only, no owner decision ----------
+  const lead = await openAs('lead')
+  await waitView(lead, 'dashboard')
+  assert.equal(await lead.locator('#workspace-name').textContent(), 'Research Studio')
+  assert.equal(await lead.locator('#workspace-switch').isVisible(), false)
+  assert.equal(await lead.locator('nav [data-kind]').count(), 0)
+  await lead.locator('nav [data-research="queue"]').click()
+  await waitView(lead, 'queue')
+  await lead.locator('main').getByRole('button', { name: L('label_workbench') }).first().click()
+  await lead.getByRole('button', { name: L('btn_request_changes') }).waitFor()
+  assert.equal(await lead.getByRole('button', { name: L('btn_approve') }).count(), 0)
+  assert.equal(await lead.getByRole('button', { name: L('btn_publish') }).count(), 0)
+  assert.equal(await lead.getByRole('button', { name: L('btn_archive') }).count(), 0)
+  assert.equal(await lead.getByRole('button', { name: L('btn_reverify') }).count(), 0)
+  await lead.context().close()
+  console.log('verification lead read-only review boundary passed')
+
+  // ---------- expired session and logout during an in-flight request ----------
+  {
+    const expiring = await openAs('researcher')
+    await waitView(expiring, 'dashboard')
+    await expiring.evaluate(() => {
+      window.__studioUid = 'expired'
+    })
+    await expiring.locator('nav [data-research="tasks"]').click()
+    await expiring.getByRole('button', { name: 'Sign in' }).waitFor()
+    assert.equal(await expiring.locator('nav [data-research]').count(), 0)
+    await expiring.context().close()
+    const slow = await openAs('researcher')
+    await waitView(slow, 'dashboard')
+    let delayed = false
+    await slow.route(origin + '/api/studio', async (route) => {
+      const posted = route.request().postData() || ''
+      if (!delayed && posted.includes('"view":"queue"')) {
+        delayed = true
+        await new Promise((resolve) => setTimeout(resolve, 1200))
+      }
+      await route.continue()
+    })
+    await slow.locator('nav [data-research="queue"]').click()
+    await slow.locator('nav [data-research="logout"]').click()
+    await slow.getByRole('button', { name: 'Sign in' }).waitFor()
+    await slow.waitForTimeout(1500)
+    assert.ok(await slow.getByRole('button', { name: 'Sign in' }).isVisible())
+    assert.equal(await slow.locator('nav [data-research]').count(), 0)
+    await slow.context().close()
+  }
+  console.log('expired session and in-flight logout passed')
+
   // ---------- owner: studio default, workspace switch, approve, publish ----------
   const owner = await openAs('super')
   await owner.locator('main[data-loaded="report"]').waitFor()
-  assert.equal(await owner.locator('nav [data-kind]').count(), 11)
+  assert.equal(await owner.locator('nav [data-kind]').count(), 10)
+  assert.equal(await owner.locator('nav [data-kind="scholarship"]').count(), 0)
   assert.equal(await owner.locator('#workspace-name').textContent(), 'Admin Studio')
   await owner.getByRole('button', { name: 'Open Research Studio' }).click()
   await waitView(owner, 'dashboard')
