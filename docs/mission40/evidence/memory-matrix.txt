@@ -1,0 +1,88 @@
+base standard pages=1 cpu=0% mem=0MB: 1.0s; pages in text 1; start RSS 135, peak 297, 3s after 208 MB; last progress "Reading scan page 1 of 1…"
+base standard pages=1 cpu=0% mem=500MB: 0.9s; pages in text 1; start RSS 138, peak 309, 3s after 208 MB; last progress "Reading scan page 1 of 1…"
+base standard pages=1 cpu=0% mem=600MB: 0.9s; pages in text 1; start RSS 137, peak 297, 3s after 204 MB; last progress "Reading scan page 1 of 1…"
+base standard pages=1 cpu=0% mem=700MB: 0.9s; pages in text 1; start RSS 137, peak 312, 3s after 209 MB; last progress "Reading scan page 1 of 1…"
+m40 standard pages=1 cpu=0% mem=0MB: 1.3s; pages in text 1; start RSS 137, peak 407, 3s after 218 MB; last progress "Reading scan page 1 of 1…"
+m40 standard pages=1 cpu=0% mem=500MB: 1.4s; pages in text 1; start RSS 143, peak 376, 3s after 197 MB; last progress "Reading scan page 1 of 1…"
+m40 standard pages=1 cpu=0% mem=600MB: 1.3s; pages in text 1; start RSS 137, peak 401, 3s after 211 MB; last progress "Reading scan page 1 of 1…"
+m40 standard pages=1 cpu=0% mem=700MB: 1.3s; pages in text 1; start RSS 137, peak 365, 3s after 196 MB; last progress "Reading scan page 1 of 1…"
+pr198 standard pages=1 cpu=0% mem=0MB: 2.8s; pages in text 1; start RSS 136, peak 558, 3s after 276 MB; last progress "Reading scan page 1 of 1…"
+pr198 standard pages=1 cpu=0% mem=500MB: 2.3s; pages in text 1; start RSS 137, peak 556, 3s after 274 MB; last progress "Reading scan page 1 of 1…"
+pr198 standard pages=1 cpu=0% mem=600MB: 2.3s; pages in text 1; start RSS 136, peak 558, 3s after 276 MB; last progress "Reading scan page 1 of 1…"
+pr198 standard pages=1 cpu=0% mem=700MB: 2.3s; pages in text 1; start RSS 137, peak 546, 3s after 275 MB; last progress "Reading scan page 1 of 1…"
+pr200 standard pages=1 cpu=0% mem=0MB: 1.4s; pages in text 1; start RSS 137, peak 386, 3s after 222 MB; last progress "Reading scan page 1 of 1…"
+pr200 standard pages=1 cpu=0% mem=500MB: 1.5s; pages in text 1; start RSS 137, peak 403, 3s after 235 MB; last progress "Reading scan page 1 of 1…"
+pr200 standard pages=1 cpu=0% mem=600MB: 1.4s; pages in text 1; start RSS 136, peak 377, 3s after 219 MB; last progress "Reading scan page 1 of 1…"
+pr200 standard pages=1 cpu=0% mem=700MB: 1.4s; pages in text 1; start RSS 138, peak 399, 3s after 235 MB; last progress "Reading scan page 1 of 1…"
+base standard pages=5 cpu=0% mem=0MB: 2.3s; pages in text 5; start RSS 138, peak 358, 3s after 284 MB; last progress "Rendering scan page 5 of 5…"
+base standard pages=5 cpu=0% mem=500MB: 2.5s; pages in text 5; start RSS 137, peak 366, 3s after 299 MB; last progress "Reading scan page 5 of 5…"
+base standard pages=5 cpu=0% mem=600MB: 2.4s; pages in text 5; start RSS 136, peak 366, 3s after 297 MB; last progress "Reading scan page 5 of 5…"
+base standard pages=5 cpu=0% mem=700MB: 2.3s; pages in text 5; start RSS 137, peak 364, 3s after 297 MB; last progress "Reading scan page 5 of 5…"
+m40 standard pages=5 cpu=0% mem=0MB: 4.0s; pages in text 5; start RSS 138, peak 442, 3s after 243 MB
+m40 standard pages=5 cpu=0% mem=500MB: 4.2s; pages in text 5; start RSS 138, peak 427, 3s after 265 MB; last progress "Reading scan page 5 of 5…"
+m40 standard pages=5 cpu=0% mem=600MB: 4.6s; pages in text 5; start RSS 139, peak 411, 3s after 244 MB; last progress "Reading scan page 5 of 5…"
+m40 standard pages=5 cpu=0% mem=700MB: 4.8s; pages in text 5; start RSS 138, peak 469, 3s after 248 MB; last progress "Reading scan page 5 of 5…"
+pr198 standard pages=5 cpu=0% mem=0MB: 6.6s; pages in text 5; start RSS 137, peak 729, 3s after 423 MB; last progress "Reading scan page 5 of 5…"
+pr198 standard pages=5 cpu=0% mem=500MB: TAB CRASHED after 4.7s; last progress "Reading scan page 3 of 5…"; peak RSS 645 MB
+pr198 standard pages=5 cpu=0% mem=600MB: 6.5s; pages in text 5; start RSS 139, peak 705, 3s after 379 MB; last progress "Reading scan page 5 of 5…"
+pr198 standard pages=5 cpu=0% mem=700MB: 6.8s; pages in text 5; start RSS 138, peak 688, 3s after 382 MB; last progress "Reading scan page 5 of 5…"
+pr200 standard pages=5 cpu=0% mem=0MB: 4.1s; pages in text 5; start RSS 136, peak 496, 3s after 339 MB; last progress "Reading scan page 5 of 5…"
+pr200 standard pages=5 cpu=0% mem=500MB: 4.6s; pages in text 5; start RSS 136, peak 497, 3s after 285 MB; last progress "Reading scan page 5 of 5…"
+pr200 standard pages=5 cpu=0% mem=600MB: 4.2s; pages in text 5; start RSS 135, peak 493, 3s after 283 MB; last progress "Reading scan page 5 of 5…"
+pr200 standard pages=5 cpu=0% mem=700MB: 4.4s; pages in text 5; start RSS 137, peak 508, 3s after 352 MB; last progress "Reading scan page 5 of 5…"
+base standard pages=19 cpu=0% mem=0MB: 6.7s; pages in text 19; start RSS 136, peak 631, 3s after 564 MB; last progress "Reading scan page 19 of 19…"
+base standard pages=19 cpu=0% mem=500MB: 6.7s; pages in text 19; start RSS 137, peak 629, 3s after 566 MB; last progress "Rendering scan page 19 of 19…"
+base standard pages=19 cpu=0% mem=600MB: 7.1s; pages in text 19; start RSS 138, peak 632, 3s after 560 MB; last progress "Rendering scan page 19 of 19…"
+base standard pages=19 cpu=0% mem=700MB: 7.3s; pages in text 19; start RSS 137, peak 631, 3s after 563 MB; last progress "Reading scan page 19 of 19…"
+base standard pages=19 cpu=25% mem=500MB: 34.0s; pages in text 19; start RSS 137, peak 625, 3s after 566 MB; last progress "Reading scan page 19 of 19…"
+base standard pages=19 cpu=50% mem=500MB: 16.4s; pages in text 19; start RSS 138, peak 629, 3s after 563 MB; last progress "Reading scan page 19 of 19…"
+m40 high pages=19 cpu=0% mem=0MB: 35.7s; pages in text 19; start RSS 137, peak 522, 3s after 286 MB; last progress "Reading scan page 19 of 19…"
+m40 standard pages=19 cpu=0% mem=0MB: 13.0s; pages in text 19; start RSS 136, peak 509, 3s after 242 MB; last progress "Reading scan page 19 of 19…"
+m40 low pages=19 cpu=0% mem=350MB: 12.9s; pages in text 19; start RSS 138, peak 451, 3s after 287 MB; last progress "Reading scan page 19 of 19…"
+m40 low pages=19 cpu=0% mem=400MB: 13.8s; pages in text 19; start RSS 137, peak 431, 3s after 251 MB; last progress "Reading scan page 19 of 19…"
+m40 standard pages=19 cpu=0% mem=400MB: 14.6s; pages in text 19; start RSS 137, peak 432, 3s after 236 MB; last progress "Reading scan page 19 of 19…"
+m40 high pages=19 cpu=0% mem=500MB: 38.9s; pages in text 19; start RSS 137, peak 516, 3s after 247 MB; last progress "Reading scan page 19 of 19…"
+m40 low pages=19 cpu=0% mem=500MB: 13.7s; pages in text 19; start RSS 140, peak 475, 3s after 267 MB; last progress "Reading scan page 19 of 19…"
+m40 standard pages=19 cpu=0% mem=500MB: 12.9s; pages in text 19; start RSS 141, peak 479, 3s after 262 MB; last progress "Reading scan page 19 of 19…"
+m40 standard pages=19 cpu=0% mem=600MB: 12.7s; pages in text 19; start RSS 138, peak 418, 3s after 233 MB; last progress "Reading scan page 19 of 19…"
+m40 standard pages=19 cpu=0% mem=700MB: 13.4s; pages in text 19; start RSS 136, peak 460, 3s after 240 MB; last progress "Reading scan page 19 of 19…"
+m40 low pages=19 cpu=25% mem=500MB: 59.3s; pages in text 19; start RSS 138, peak 420, 3s after 212 MB
+m40 standard pages=19 cpu=25% mem=500MB: 66.1s; pages in text 19; start RSS 138, peak 453, 3s after 218 MB
+m40 low pages=19 cpu=50% mem=500MB: 28.5s; pages in text 19; start RSS 138, peak 425, 3s after 265 MB
+m40 standard pages=19 cpu=50% mem=500MB: 29.8s; pages in text 19; start RSS 140, peak 442, 3s after 257 MB; last progress "Reading scan page 19 of 19…"
+pr198 standard pages=19 cpu=0% mem=0MB: 21.6s; pages in text 19; start RSS 136, peak 931, 3s after 610 MB
+pr198 standard pages=19 cpu=0% mem=500MB: TAB CRASHED after 4.5s; last progress "Rendering scan page 4 of 19…"; peak RSS 612 MB
+pr198 standard pages=19 cpu=0% mem=600MB: TAB CRASHED after 5.6s; last progress "Reading scan page 4 of 19…"; peak RSS 710 MB
+pr198 standard pages=19 cpu=0% mem=700MB: TAB CRASHED after 11.9s; last progress "Reading scan page 9 of 19…"; peak RSS 843 MB
+pr200 high pages=19 cpu=0% mem=0MB: 76.4s; pages in text 19; start RSS 141, peak 1076, 3s after 579 MB; last progress "Reading scan page 19 of 19…"
+pr200 standard pages=19 cpu=0% mem=0MB: 14.2s; pages in text 19; start RSS 136, peak 698, 3s after 544 MB; last progress "Reading scan page 19 of 19…"
+pr200 high pages=19 cpu=0% mem=500MB: TAB CRASHED after 3.3s; last progress "Reading scan page 1 of 19…"; peak RSS 648 MB
+pr200 standard pages=19 cpu=0% mem=500MB: TAB CRASHED after 9.6s; last progress "Reading scan page 13 of 19…"; peak RSS 639 MB
+pr200 standard pages=19 cpu=0% mem=600MB: TAB CRASHED after 12.3s; last progress "Reading scan page 17 of 19…"; peak RSS 746 MB
+pr200 standard pages=19 cpu=0% mem=700MB: 14.8s; pages in text 19; start RSS 138, peak 709, 3s after 498 MB
+pr200 standard pages=19 cpu=25% mem=500MB: TAB CRASHED after 52.2s; last progress "Reading scan page 15 of 19…"; peak RSS 629 MB
+pr200 standard pages=19 cpu=50% mem=500MB: TAB CRASHED after 22.8s; last progress "Reading scan page 13 of 19…"; peak RSS 650 MB
+base standard pages=50 cpu=0% mem=0MB: 18.6s; pages in text 50; start RSS 136, peak 828, 3s after 754 MB; last progress "Reading scan page 50 of 50…"
+base standard pages=50 cpu=0% mem=500MB: TAB CRASHED after 6.4s; last progress "Reading scan page 16 of 50…"; peak RSS 639 MB
+base standard pages=50 cpu=0% mem=600MB: TAB CRASHED after 8.8s; last progress "Reading scan page 21 of 50…"; peak RSS 731 MB
+base standard pages=50 cpu=0% mem=700MB: 18.7s; pages in text 50; start RSS 139, peak 831, 3s after 756 MB; last progress "Reading scan page 50 of 50…"
+m40 high pages=50 cpu=0% mem=0MB: 92.9s; pages in text 50; start RSS 137, peak 549, 3s after 320 MB; last progress "Reading scan page 50 of 50…"
+m40 standard pages=50 cpu=0% mem=0MB: 36.7s; pages in text 50; start RSS 137, peak 538, 3s after 297 MB; last progress "Reading scan page 50 of 50…"
+m40 low pages=50 cpu=0% mem=350MB: TAB CRASHED after 1.7s; last progress "Reading scan page 1 of 50…"; peak RSS 487 MB
+m40 low pages=50 cpu=0% mem=400MB: 31.8s; pages in text 50; start RSS 137, peak 513, 3s after 321 MB; last progress "Reading scan page 50 of 50…"
+m40 standard pages=50 cpu=0% mem=400MB: 35.5s; pages in text 50; start RSS 138, peak 502, 3s after 301 MB; last progress "Reading scan page 50 of 50…"
+m40 high pages=50 cpu=0% mem=500MB: 85.0s; pages in text 50; start RSS 139, peak 601, 3s after 265 MB; last progress "Reading scan page 50 of 50…"
+m40 low pages=50 cpu=0% mem=500MB: 32.8s; pages in text 50; start RSS 140, peak 506, 3s after 329 MB
+m40 standard pages=50 cpu=0% mem=500MB: 37.6s; pages in text 50; start RSS 139, peak 556, 3s after 326 MB; last progress "Reading scan page 50 of 50…"
+m40 standard pages=50 cpu=0% mem=600MB: 33.6s; pages in text 50; start RSS 137, peak 510, 3s after 305 MB; last progress "Reading scan page 50 of 50…"
+m40 standard pages=50 cpu=0% mem=700MB: 36.1s; pages in text 50; start RSS 137, peak 539, 3s after 273 MB; last progress "Reading scan page 50 of 50…"
+pr198 standard pages=50 cpu=0% mem=0MB: 61.3s; pages in text 50; start RSS 141, peak 1232, 3s after 851 MB
+pr198 standard pages=50 cpu=0% mem=500MB: TAB CRASHED after 3.1s; last progress "Reading scan page 1 of 50…"; peak RSS 628 MB
+pr198 standard pages=50 cpu=0% mem=600MB: TAB CRASHED after 6.0s; last progress "Reading scan page 4 of 50…"; peak RSS 747 MB
+pr198 standard pages=50 cpu=0% mem=700MB: TAB CRASHED after 12.5s; last progress "Reading scan page 9 of 50…"; peak RSS 821 MB
+pr200 high pages=50 cpu=0% mem=0MB: 203.7s; pages in text 50; start RSS 141, peak 1409, 3s after 811 MB; last progress "Reading scan page 50 of 50…"
+pr200 standard pages=50 cpu=0% mem=0MB: 40.9s; pages in text 50; start RSS 136, peak 1005, 3s after 798 MB; last progress "Reading scan page 50 of 50…"
+pr200 high pages=50 cpu=0% mem=500MB: TAB CRASHED after 5.7s; last progress "Rendering scan page 2 of 50…"; peak RSS 649 MB
+pr200 standard pages=50 cpu=0% mem=500MB: TAB CRASHED after 8.0s; last progress "Reading scan page 9 of 50…"; peak RSS 635 MB
+pr200 standard pages=50 cpu=0% mem=600MB: TAB CRASHED after 12.2s; last progress "Reading scan page 17 of 50…"; peak RSS 728 MB
+pr200 standard pages=50 cpu=0% mem=700MB: TAB CRASHED after 18.9s; last progress "Rendering scan page 24 of 50…"; peak RSS 830 MB
