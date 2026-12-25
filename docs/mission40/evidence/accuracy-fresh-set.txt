@@ -1,0 +1,11 @@
+base-baseline.json    CER 7.65 WER 13.78 fields 133/174 claims right 27 missing 39 WRONG 0 flagged 0 | imperfect pages 11 of which marked ok  | s/page 1.0
+m40-high.json         CER 0.56 WER 1.63 fields 166/174 claims right 59 missing 7 WRONG 0 flagged 11 | imperfect pages 7 of which marked ok  | s/page 2.2
+m40-low.json          CER 0.27 WER 1.31 fields 169/174 claims right 61 missing 5 WRONG 0 flagged 7 | imperfect pages 5 of which marked ok en_interSmall170_1 | s/page 1.1
+m40-standard.json     CER 0.59 WER 1.86 fields 164/174 claims right 57 missing 8 WRONG 1 flagged 11 | imperfect pages 8 of which marked ok  | s/page 1.3
+pr198-high.json       CER 9.88 WER 11.90 fields 143/174 claims right 51 missing 15 WRONG 0 flagged 7 | imperfect pages 10 of which marked ok en_dejavuSerif150_0,en_phoneShadowLeft_0,en_phoneShadowLeft_1,en_phoneShadowLeft_2,fas_1 | s/page 4.6
+pr198-standard.json   CER 7.69 WER 13.25 fields 152/174 claims right 51 missing 14 WRONG 1 flagged 7 | imperfect pages 11 of which marked ok en_freeSerif100dpi_0,en_freeSerif100dpi_2,en_phoneShadowLeft_0,en_phoneShadowLeft_1,en_phoneShadowLeft_2,fas_1 | s/page 2.3
+pr200-high.json       CER 8.37 WER 11.65 fields 142/174 claims right 52 missing 14 WRONG 0 flagged 7 | imperfect pages 10 of which marked ok en_dejavuSerif150_0,en_phoneShadowLeft_0,en_phoneShadowLeft_1,en_phoneShadowLeft_2,fas_1 | s/page 4.5
+pr200-standard.json   CER 6.78 WER 9.03 fields 151/174 claims right 52 missing 14 WRONG 0 flagged 5 | imperfect pages 9 of which marked ok en_dejavuSerif150_0,en_dejavuSerif150_1,en_dejavuSerif150_2,en_phoneShadowLeft_0,en_phoneShadowLeft_1,fas_1 | s/page 1.6
+final-high.json              CER 0.56 WER 1.63 fields 166/174 claims right 59 missing 7 WRONG 0 flagged 11 | imperfect pages 7 of which marked ok  | s/page 2.3
+final-low.json               CER 0.27 WER 1.31 fields 169/174 claims right 61 missing 5 WRONG 0 flagged 7 | imperfect pages 5 of which marked ok en_interSmall170_1 | s/page 1.4
+final-standard.json          CER 0.59 WER 1.86 fields 164/174 claims right 57 missing 8 WRONG 1 flagged 11 | imperfect pages 8 of which marked ok  | s/page 1.6

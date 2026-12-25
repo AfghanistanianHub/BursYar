@@ -169,7 +169,9 @@ export class DocumentStore {
   for(const claim of extractAcademicClaims(input.text)){
    const sourcePage=sourcePageAt(pageProvenance,claim.start);
    const {start,...rest}=claim;
-   claims.push(sourcePage===undefined?rest:{...rest,sourcePage});
+   // Values read from a picture can hold a wrong digit that looks right.
+   const readFromImage=extractionMethod==='local_image_ocr'||(sourcePage!==undefined&&pageProvenance.pages.find(page=>page.page===sourcePage)?.method==='ocr');
+   claims.push({...rest,...(sourcePage===undefined?{}:{sourcePage}),...(readFromImage?{readFromImage:true}:{})});
   }
   const duplicate=claims.some((c,i)=>claims.findIndex(x=>x.field===c.field)!==i);
   const record={id,text:input.text,requestId:input.requestId??null,sha256:createHash('sha256').update(input.text).digest('hex'),uploadedAt:new Date().toISOString(),consentVersion:1,extractionMethod,claimParser:'bounded_text_parser',authenticity:'not_verified',translationStatus:'not_assessed',consistency:duplicate?'discrepancy_requires_review':'not_assessed',...(pageProvenance?{pageProvenance}:{}),pending:duplicate?[]:prepareClaims(id,claims)};

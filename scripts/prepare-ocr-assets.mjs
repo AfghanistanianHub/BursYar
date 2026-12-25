@@ -10,6 +10,7 @@ import {existsSync,mkdirSync,readFileSync,renameSync,rmSync,writeFileSync} from 
 import {dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {gunzipSync} from 'node:zlib';
+import {OCR_MODEL_SET as modelSet} from '../src/ocr-model.js';
 
 const root=dirname(dirname(fileURLToPath(import.meta.url)));
 const outDir=join(root,'public','ocr');
@@ -23,15 +24,15 @@ const coreFiles=[
  'tesseract-core-lstm.wasm.js',
  'tesseract-core-lstm.wasm'
 ];
-// Mission 38: ship the full-accuracy LSTM models (4.0.0), not the compressed
-// best_int subset. They are local first-party assets (about 12.9 MiB compressed
-// for eng+fas+pus) and stay under the 40 MiB self-hosted asset gate. Accuracy
-// is benchmarked in docs/mission38/ACCURACY-BENCHMARKS.md.
+// The compact best_int models scored the same as the full 4.0.0 set on every
+// Mission 38 benchmark field, at half the download. The larger set made a first
+// photo time out on slow connections (audit/mission39, D-04).
+// The set is named in src/ocr-model.js, which also names the browser's copy.
 const assets=[
  {from:'node_modules/tesseract.js/dist/tesseract.esm.min.js',to:'tesseract.esm.min.js'},
  {from:'node_modules/tesseract.js/dist/worker.min.js',to:'worker.min.js'},
  ...coreFiles.map(file=>({from:`node_modules/tesseract.js-core/${file}`,to:file})),
- ...languages.map(language=>({from:`node_modules/@tesseract.js-data/${language}/4.0.0/${language}.traineddata.gz`,to:`lang/${language}.traineddata.gz`}))
+ ...languages.map(language=>({from:`node_modules/@tesseract.js-data/${language}/${modelSet}/${language}.traineddata.gz`,to:`lang/${language}.traineddata.gz`}))
 ];
 
 const missing=assets.filter(asset=>!existsSync(join(root,asset.from)));
@@ -58,7 +59,7 @@ function publish(target,contents){
 }
 
 mkdirSync(join(outDir,'lang'),{recursive:true});
-const manifest={generatedBy:'scripts/prepare-ocr-assets.mjs',servedFrom:'/ocr/',modelSet:'4.0.0',packages:{},files:[]};
+const manifest={generatedBy:'scripts/prepare-ocr-assets.mjs',servedFrom:'/ocr/',modelSet,packages:{},files:[]};
 for(const asset of assets){
  const contents=readFileSync(join(root,asset.from));
  publish(join(outDir,asset.to),contents);

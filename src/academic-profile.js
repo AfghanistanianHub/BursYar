@@ -9,6 +9,7 @@
 import {getInferenceToken} from './auth.js';
 import {documentRequest} from './document-request.js';
 import {validProfileValue} from '../engine/profile-schema.js';
+import {scanRecoveryCopy} from './scan-recovery-copy.js';
 
 export const academicProfileCopy = {
  en:{
@@ -230,6 +231,7 @@ export function mountAcademicProfile(root, language = 'en') {
     if (item.reviewStatus) badge(title, t.reviewStatus[item.reviewStatus] ?? String(item.reviewStatus), item.reviewStatus);
     const count = Array.isArray(item.claimIds) ? item.claimIds.length : 0;
     el('p', li, count ? t.claimCount[count === 1 ? 0 : 1].replace('{n}', String(count)) : t.noEvidence).className = 'academic-evidence-note';
+    if (item.uncertain === true) el('p', li, (scanRecoveryCopy[language] ?? scanRecoveryCopy.en).factUncertain).className = 'academic-evidence-note';
     el('p', li, item.used === false ? t.excludedFromAssessment : t.usedInAssessment).className = 'academic-evidence-use';
    }
   }

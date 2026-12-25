@@ -547,13 +547,9 @@ test('M38 scanned image accepts high mode without changing legacy result shape',
   }
 });
 
-test('M38 ships full-accuracy OCR models under the existing asset budget', () => {
+test('M38 OCR models stay under the existing asset budget', () => {
   const manifest = JSON.parse(readFileSync(new URL('../public/ocr/manifest.json', import.meta.url), 'utf8'));
-  assert.equal(manifest.modelSet, '4.0.0');
   assert.deepEqual(manifest.packages['@tesseract.js-data/eng'], '1.0.0');
   const total = manifest.files.reduce((sum, entry) => sum + entry.bytes, 0);
   assert.ok(total < 40 * 1024 * 1024);
-  const script = readFileSync(new URL('../scripts/prepare-ocr-assets.mjs', import.meta.url), 'utf8');
-  assert.match(script, /4\.0\.0/);
-  assert.doesNotMatch(script, /_best_int/);
 });

@@ -1,5 +1,11 @@
 # Mission 38 verification results
 
+> **Correction (2026-12-25).** The Mission 25 PDF result below was recorded as
+> PASS, but the check failed on GitHub and in the independent Mission 39 audit at
+> `e8376a0`. The cause and fix are in
+> [the scan fixes note](../mission39/SCAN-FIXES.md), which also returns to the
+> compact OCR models. Statements here about full 4.0.0 models describe `e8376a0`.
+
 Environment: Linux x64 cloud VM, Node `v24.22.1`, Chromium from Playwright with
 sandbox font/library helpers, Vite dev server for browser suites and the built
 `dist/` bundle for the production gate. All OCR and PDF work ran locally in the

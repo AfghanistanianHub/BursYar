@@ -74,7 +74,7 @@ export function interpretAfghanQualification(profile) {
   gradeSourceUrl: reportedGrade?.scale === 100 ? ROOT + 'grades-and-study-results' : null,
   evidence: Object.fromEntries(fields.flatMap(field => {
    const fact = get(field) ?? (conflicts.includes(field) ? profile[field] : null);
-   return fact ? [[field,{origin:fact.origin,claimIds:Array.isArray(fact.claimIds) ? [...fact.claimIds] : [],reviewStatus:fact.reviewStatus ?? null,verificationStatus:fact.verificationStatus ?? null,used:!!get(field)}]] : [];
+   return fact ? [[field,{origin:fact.origin,claimIds:Array.isArray(fact.claimIds) ? [...fact.claimIds] : [],reviewStatus:fact.reviewStatus ?? null,verificationStatus:fact.verificationStatus ?? null,used:!!get(field),...(fact.uncertain===true?{uncertain:true}:{})}]] : [];
   }))
  };
 }
