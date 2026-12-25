@@ -11,12 +11,21 @@ export const RASTER_LIMITS = {
 // A standard scan is drawn at its own density within this range: more pixels
 // than the scan holds add no detail, but cost memory and time on every page.
 const MIN_SCAN_DPI = 200;
+// Low-memory reading: about half the pixels of a 200 DPI page. The detail pass
+// of high accuracy mode is held to the normal scan density.
+const LOW_MEMORY_DPI = 150;
+const LOW_MEMORY_IMAGE_PIXELS = 4_000_000;
 // Documents longer than this use the lower density throughout, so a phone can
 // finish them.
 export const LONG_SCAN_PAGES = 10;
 // Existing image hard limits (kept for compatibility with validDimensions).
 export const MAX_IMAGE_SIDE = 4500;
 export const MAX_IMAGE_PIXELS = 12_000_000;
+// A phone's own photos may be larger than any image that is processed: the
+// default is 4032 x 3024 on many iPhones and 5712 x 4284 on recent ones. They
+// are accepted up to this size and drawn within the limits above.
+export const MAX_PHOTO_SIDE = 6000;
+export const MAX_PHOTO_PIXELS = 25_000_000;
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const isPositiveFinite = value => Number.isFinite(value) && value > 0;
@@ -25,7 +34,7 @@ const isPositiveFinite = value => Number.isFinite(value) && value > 0;
 // (PDF points). Standard mode targets ~300 DPI, high accuracy mode ~400 DPI,
 // then caps by side and total pixel budget. The caller still checks the legacy
 // minimum dimensions before allocating a canvas.
-export function chooseRasterScale(widthPt, heightPt, {mode = 'standard', scanDpi = null, longScan = false} = {}) {
+export function chooseRasterScale(widthPt, heightPt, {mode = 'standard', scanDpi = null, longScan = false, lowMemory = false} = {}) {
   const limits = RASTER_LIMITS[mode];
   if (!limits) throw new TypeError('Unknown extraction mode');
   if (!isPositiveFinite(widthPt) || !isPositiveFinite(heightPt)) throw new TypeError('Invalid page dimensions');
@@ -34,6 +43,10 @@ export function chooseRasterScale(widthPt, heightPt, {mode = 'standard', scanDpi
     if (longScan) targetDpi = MIN_SCAN_DPI;
     else if (isPositiveFinite(scanDpi)) targetDpi = clamp(scanDpi, MIN_SCAN_DPI, limits.targetDpi);
   }
+  // Drawing a scan above its own density adds no detail, only larger blurred
+  // edges that make the reader confuse digits.
+  if (mode === 'high' && isPositiveFinite(scanDpi)) targetDpi = clamp(scanDpi, MIN_SCAN_DPI, limits.targetDpi);
+  if (lowMemory) targetDpi = mode === 'high' ? MIN_SCAN_DPI : LOW_MEMORY_DPI;
   const target = Math.min(targetDpi / 72, limits.maxScale);
   const maxSide = limits.maxSide / Math.max(widthPt, heightPt);
   const maxArea = Math.sqrt(limits.maxPixels / (widthPt * heightPt));
@@ -75,7 +88,7 @@ export function scanDpiFromOperators(operators, paintImage, dims) {
 
 // Upscale only small raster images (low-resolution scans) to a bounded size.
 // This never invents detail; it gives Tesseract a more usable x-height.
-export function chooseImageScale(width, height, {mode = 'standard'} = {}) {
+export function chooseImageScale(width, height, {mode = 'standard', lowMemory = false} = {}) {
   const limits = RASTER_LIMITS[mode];
   if (!limits) throw new TypeError('Unknown extraction mode');
   if (!isPositiveFinite(width) || !isPositiveFinite(height)) throw new TypeError('Invalid image dimensions');
@@ -89,7 +102,8 @@ export function chooseImageScale(width, height, {mode = 'standard'} = {}) {
   let scale = shortSide >= targetShort || longSide >= 900 ? 1 : clamp(targetShort / shortSide, 1, maxFactor);
   const sideCap = limits.maxSide / Math.max(width, height);
   const areaCap = Math.sqrt(limits.maxPixels / (width * height));
-  scale = Math.max(1, Math.min(scale, sideCap, areaCap));
+  scale = Math.min(scale, sideCap, areaCap);
+  if (lowMemory) scale = Math.min(scale, Math.sqrt(LOW_MEMORY_IMAGE_PIXELS / (width * height)));
   return {
     scale,
     width: Math.max(1, Math.floor(width * scale)),
@@ -270,6 +284,7 @@ export function collectOcrLines(data) {
   if (lines.length) {
     return lines.map(line => ({
       text: lineFromWords(line),
+      ...(line.bbox ? {bbox: line.bbox} : {}),
       confidence: typeof line.confidence === 'number' && Number.isFinite(line.confidence) ? line.confidence : null
     })).filter(line => line.text.trim().length > 0);
   }
@@ -412,6 +427,73 @@ export function shouldProbeOrientation(outcome, {mode = 'standard'} = {}) {
 // Review helpers
 // ---------------------------------------------------------------------------
 
+const asciiDigits = text => text.replace(/[۰-۹]/gu, ch => String(ch.charCodeAt(0) - 0x06f0)).replace(/[٠-٩]/gu, ch => String(ch.charCodeAt(0) - 0x0660)).replace(/٫/gu, '.');
+const reviewLine = line => ({text: line.text.trim().slice(0, 200), confidence: line.confidence === null ? null : Math.round(line.confidence)});
+const numbersIn = text => asciiDigits(String(text ?? '')).match(/\d+(?:[.,/:-]\d+)*/gu) ?? [];
+
+// Lines where a mark sits inside or right in front of a number, as in "2.8%/4.0"
+// or "writing=>5.5": usually a misread digit or a speck taken for a sign.
+const GARBLED_NUMBER = /\d[%§$&*"'’]+[\/.,]?\d|[=:]\s?[>"'“”<|]+\s?\d/u;
+export function garbledNumberLines(lines) {
+  return (lines ?? []).filter(line => GARBLED_NUMBER.test(asciiDigits(line.text)))
+    .slice(0, 20).map(reviewLine);
+}
+
+// Lines of the chosen text holding a number that another believable attempt at
+// the same page read differently. A misread digit often has a high confidence,
+// so disagreement is the only signal the reader gives.
+export function disputedNumberLines(best, others) {
+  const believable = others.filter(other => other && !other.empty && (other.confidence ?? 0) >= 60
+    && numbersIn(other.text).length >= numbersIn(best?.text).length * 0.6);
+  if (!believable.length) return [];
+  const seen = believable.map(other => new Set(numbersIn(other.text)));
+  return (best.lines ?? []).filter(line => numbersIn(line.text).some(number => seen.some(set => !set.has(number))))
+    .slice(0, 20).map(reviewLine);
+}
+
+// Count stretches of print that no recognised line covers: whole lines left out
+// and lines cut short. `map` counts the sharp dark/light changes in each cell of
+// the image that was read, `columns` cells for every pixel row.
+export function countMissedLines(map, lines) {
+  if (!map?.cells?.length || !Array.isArray(lines)) return 0;
+  const boxes = lines.map(line => line.bbox).filter(box => Number.isFinite(box?.y0) && Number.isFinite(box?.y1) && box.y1 > box.y0);
+  if (!boxes.length) return 0;
+  const {cells, columns, width, height} = map;
+  const cellWidth = width / columns;
+  const heights = boxes.map(box => box.y1 - box.y0).sort((a, b) => a - b);
+  const typical = heights[Math.floor(heights.length / 2)];
+  let missed = 0, start = -1, peak = 0;
+  // Whole lines. Rules, specks and stamps are thinner or have few changes; a
+  // line of print is about as tall as its neighbours and changes many times.
+  for (let y = 0; y <= height; y++) {
+    let count = 0;
+    if (y < height) for (let c = 0; c < columns; c++) count += cells[y * columns + c];
+    if (count >= 12) { if (start < 0) start = y; peak = Math.max(peak, count); continue; }
+    if (start >= 0) {
+      const size = y - start;
+      const covered = boxes.some(box => Math.min(box.y1, y) - Math.max(box.y0, start) > size * 0.3);
+      if (size >= typical * 0.4 && size <= typical * 3 && peak >= 24 && !covered) missed++;
+      start = -1; peak = 0;
+    }
+  }
+  // Lines cut short: print level with a recognised line but beyond its end.
+  for (const box of boxes) {
+    if (!Number.isFinite(box.x0) || !Number.isFinite(box.x1)) continue;
+    const size = box.y1 - box.y0, y0 = Math.round(box.y0 + size * 0.25), y1 = Math.min(height, Math.round(box.y1 - size * 0.25));
+    const level = boxes.filter(other => Math.min(other.y1, box.y1) - Math.max(other.y0, box.y0) > size * 0.3);
+    let run = 0, longest = 0;
+    for (let c = 0; c < columns; c++) {
+      const x0 = c * cellWidth, x1 = x0 + cellWidth;
+      const read = level.some(other => x1 > other.x0 - size && x0 < other.x1 + size * 0.5);
+      let changes = 0;
+      if (!read) for (let y = y0; y < y1; y++) changes += cells[y * columns + c];
+      run = !read && changes >= (y1 - y0) * 1.5 ? run + 1 : 0;
+      longest = Math.max(longest, run);
+    }
+    if (longest >= 2) missed++;
+  }
+  return missed;
+}
 export function reviewPageStatus({method, confidence, lowConfidenceLines = [], warnings = []}) {
   if (warnings.length) return 'review';
   if (method === 'ocr') {

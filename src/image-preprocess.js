@@ -16,9 +16,114 @@ export function createCanvas(width, height) {
   return null;
 }
 
+// Grayscale pixels of a corrected page, kept until its canvas is cleared, so the
+// page is not read back from the canvas again for each later step.
+const grayPixels = new WeakMap();
+const grayOf = (canvas, context, width, height) => {
+  const known = grayPixels.get(canvas);
+  return known?.length === width * height ? known : readGray(context, width, height);
+};
+
 export function clearCanvas(canvas) {
   if (!canvas) return;
+  grayPixels.delete(canvas);
   try { canvas.width = 0; canvas.height = 0; } catch { /* mocks may be read-only */ }
+}
+
+// Pixels are read and written in bands of rows, so a page never needs a second
+// full-size RGBA copy next to its canvas.
+const BAND_PIXELS = 1_000_000;
+function readGray(context, width, height) {
+  const rows = Math.max(1, Math.floor(BAND_PIXELS / width));
+  let gray = null;
+  try {
+    for (let y = 0; y < height; y += rows) {
+      const count = Math.min(rows, height - y);
+      const imageData = context.getImageData(0, y, width, count);
+      const band = toGrayscale(imageData?.width ? imageData : {data: imageData?.data, width, height: count});
+      if (!band) return null;
+      if (count === height) return band;
+      gray ??= new Uint8Array(width * height);
+      gray.set(band, y * width);
+    }
+  } catch { return null; }
+  return gray;
+}
+
+// An 8-bit grayscale PGM file of a canvas. The text reader decodes it into one
+// byte per pixel instead of four, and no PNG has to be built and unpacked.
+export function canvasToPgm(canvas) {
+  const width = Math.floor(canvas?.width), height = Math.floor(canvas?.height);
+  if (!(width > 0 && height > 0) || typeof canvas.getContext !== 'function') return null;
+  const context = canvas.getContext('2d', {willReadFrequently: true});
+  if (typeof context?.getImageData !== 'function') return null;
+  const gray = grayOf(canvas, context, width, height);
+  if (!gray) return null;
+  const header = new TextEncoder().encode(`P5\n${width} ${height}\n255\n`);
+  const file = new Uint8Array(header.length + gray.length);
+  file.set(header); file.set(gray, header.length);
+  return file;
+}
+
+// Sharp dark/light changes in each cell of a grid of pixel rows and columns:
+// many in print, few in margins and shadows, whatever the background brightness.
+export const PRINT_COLUMNS = 32;
+export function printMap(canvas, {threshold = 45} = {}) {
+  const width = Math.floor(canvas?.width), height = Math.floor(canvas?.height);
+  if (!(width > 0 && height > 0) || typeof canvas.getContext !== 'function') return null;
+  let context;
+  try { context = canvas.getContext('2d', {willReadFrequently: true}); } catch { return null; }
+  if (typeof context?.getImageData !== 'function') return null;
+  const gray = grayOf(canvas, context, width, height);
+  if (!gray) return null;
+  const cells = new Uint16Array(height * PRINT_COLUMNS);
+  for (let y = 0; y < height; y++) {
+    const row = y * width;
+    for (let x = 2; x < width; x++) {
+      if (Math.abs(gray[row + x] - gray[row + x - 2]) >= threshold) { cells[y * PRINT_COLUMNS + Math.floor(x * PRINT_COLUMNS / width)]++; x++; }
+    }
+  }
+  return {cells, columns: PRINT_COLUMNS, width, height};
+}
+
+// Even out a shadow across a photographed page. The paper's brightness is
+// measured in tiles and each pixel is scaled as if its tile were white. Pages
+// with an even background are returned as they are.
+export function flattenBackground(gray, width, height, {tile = 64} = {}) {
+  const columns = Math.floor(width / tile), rows = Math.floor(height / tile);
+  if (!gray || gray.length !== width * height || columns < 3 || rows < 3) return {gray, applied: false};
+  const paper = new Float32Array(columns * rows);
+  const histogram = new Uint32Array(256);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < columns; c++) {
+    histogram.fill(0);
+    let count = 0;
+    for (let y = r * tile; y < (r + 1) * tile; y += 2) for (let x = c * tile; x < (c + 1) * tile; x += 2) { histogram[gray[y * width + x]]++; count++; }
+    paper[r * columns + c] = percentileFromHistogram(histogram, count, 0.8);
+  }
+  // A tile inside a dark photo or a filled box is not paper: take the brightest
+  // neighbour, so solid dark areas stay dark.
+  const smooth = new Float32Array(paper.length);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < columns; c++) {
+    let best = 0;
+    for (let y = Math.max(0, r - 1); y <= Math.min(rows - 1, r + 1); y++) for (let x = Math.max(0, c - 1); x <= Math.min(columns - 1, c + 1); x++) best = Math.max(best, paper[y * columns + x]);
+    smooth[r * columns + c] = best;
+  }
+  const sorted = Float32Array.from(smooth).sort();
+  const dark = sorted[Math.floor(sorted.length * 0.05)], bright = sorted[Math.floor(sorted.length * 0.95)];
+  if (bright - dark < 40 || dark < 50) return {gray, applied: false};
+  const output = new Uint8Array(gray.length);
+  for (let y = 0; y < height; y++) {
+    const fy = Math.min(rows - 1, Math.max(0, (y + 0.5) / tile - 0.5)), r0 = Math.floor(fy), r1 = Math.min(rows - 1, r0 + 1), wy = fy - r0;
+    for (let x = 0; x < width; x++) {
+      const fx = Math.min(columns - 1, Math.max(0, (x + 0.5) / tile - 0.5)), c0 = Math.floor(fx), c1 = Math.min(columns - 1, c0 + 1), wx = fx - c0;
+      const top = smooth[r0 * columns + c0] * (1 - wx) + smooth[r0 * columns + c1] * wx;
+      const bottom = smooth[r1 * columns + c0] * (1 - wx) + smooth[r1 * columns + c1] * wx;
+      const level = top * (1 - wy) + bottom * wy;
+      const value = gray[y * width + x] * 250 / Math.max(1, level);
+      output[y * width + x] = value > 255 ? 255 : value;
+    }
+  }
+  return {gray: output, applied: true};
 }
 
 // Flatten an RGBA buffer onto white and compute luminance (0..255).
@@ -184,7 +289,9 @@ export function preprocessGray(gray, width, height, {mode = 'standard'} = {}) {
   if (!gray || gray.length !== width * height) return {gray, applied: [], metrics: {}};
   const applied = [];
   const metrics = {};
-  const contrast = contrastStretch(gray, width, height);
+  const flat = flattenBackground(gray, width, height);
+  if (flat.applied) applied.push('shadow');
+  const contrast = contrastStretch(flat.gray, width, height);
   let current = contrast.gray;
   metrics.contrast = {applied: contrast.applied, low: contrast.low, high: contrast.high, gain: Math.round(contrast.gain * 100) / 100};
   if (contrast.applied) applied.push('contrast');
@@ -200,17 +307,22 @@ export function preprocessGray(gray, width, height, {mode = 'standard'} = {}) {
   return {gray: current, applied, metrics};
 }
 
-function writeGray(context, canvas, gray, width, height) {
+function writeGray(context, gray, width, height) {
+  if (!context || typeof context.putImageData !== 'function' || typeof context.createImageData !== 'function') return false;
+  const rows = Math.min(height, Math.max(1, Math.floor(BAND_PIXELS / width)));
   try {
-    if (!context || typeof context.putImageData !== 'function' || typeof context.createImageData !== 'function') return false;
-    const imageData = context.createImageData(width, height);
-    if (!imageData || !imageData.data || imageData.data.length < width * height * 4) return false;
-    const data = imageData.data;
-    for (let i = 0, p = 0; i < gray.length; i++, p += 4) {
-      const value = gray[i];
-      data[p] = value; data[p + 1] = value; data[p + 2] = value; data[p + 3] = 255;
+    const imageData = context.createImageData(width, rows);
+    const data = imageData?.data;
+    if (!data || data.length < width * rows * 4) return false;
+    for (let y = 0; y < height; y += rows) {
+      const count = Math.min(rows, height - y);
+      for (let i = y * width, p = 0; i < (y + count) * width; i++, p += 4) {
+        const value = gray[i];
+        data[p] = value; data[p + 1] = value; data[p + 2] = value; data[p + 3] = 255;
+      }
+      // The last band can be shorter than the buffer; only its rows are drawn.
+      context.putImageData(imageData, 0, y, 0, 0, width, count);
     }
-    context.putImageData(imageData, 0, 0);
     return true;
   } catch { return false; }
 }
@@ -227,12 +339,11 @@ export function preprocessCanvas(canvas, {mode = 'standard'} = {}) {
   if (!(width > 0 && height > 0 && width <= MAX_IMAGE_SIDE && height <= MAX_IMAGE_SIDE && width * height <= MAX_IMAGE_PIXELS)) {
     return {canvas, applied: [], metrics: {}, skipped: true};
   }
-  let imageData;
-  try { imageData = context.getImageData(0, 0, width, height); } catch { imageData = null; }
-  const gray = toGrayscale(imageData);
+  const gray = readGray(context, width, height);
   if (!gray) return {canvas, applied: [], metrics: {}, skipped: true};
   const processed = preprocessGray(gray, width, height, {mode});
-  if (!writeGray(context, canvas, processed.gray, width, height)) return {canvas, applied: [], metrics: {}, skipped: true};
+  if (!writeGray(context, processed.gray, width, height)) return {canvas, applied: [], metrics: {}, skipped: true};
+  grayPixels.set(canvas, processed.gray);
   const applied = [...processed.applied];
   const metrics = {...processed.metrics};
   let working = canvas;
@@ -333,21 +444,13 @@ export function cropVerticalWhitespaceCanvas(source, {padding = 10, threshold = 
   let context;
   try { context = source.getContext('2d', {willReadFrequently: true}); } catch { context = null; }
   if (!context || typeof context.getImageData !== 'function') return source;
-  let imageData;
-  try { imageData = context.getImageData(0, 0, width, height); } catch { return source; }
-  if (!imageData?.data || imageData.data.length < width * height * 4) return source;
-  const data = imageData.data;
+  const gray = grayOf(source, context, width, height);
+  if (!gray) return source;
   let top = -1, bottom = -1;
   for (let y = 0; y < height; y++) {
+    const row = y * width;
     let dark = false;
-    const row = y * width * 4;
-    for (let x = 0; x < width; x++) {
-      const p = row + x * 4;
-      const alpha = data[p + 3];
-      if (alpha < 32) continue;
-      const gray = (data[p] * 299 + data[p + 1] * 587 + data[p + 2] * 114) / 1000;
-      if (gray < threshold) { dark = true; break; }
-    }
+    for (let x = 0; x < width && !dark; x++) dark = gray[row + x] < threshold;
     if (dark) { if (top < 0) top = y; bottom = y; }
   }
   if (top < 0) return source;

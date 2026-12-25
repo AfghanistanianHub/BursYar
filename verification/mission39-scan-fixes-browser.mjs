@@ -23,10 +23,12 @@ const api = createInferenceServer({
 await new Promise(resolve => api.listen(0, '127.0.0.1', resolve));
 const apiBase = 'http://127.0.0.1:' + api.address().port;
 const authMock = user => `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{}};export async function getInferenceToken(){return ${JSON.stringify(user)};}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:"pilot"};}`;
-// The real reader, which stops working at the third page: every page is drawn
-// from its own canvas, so the third new default-layout input is page three.
+// The real reader, which stops working at the third page and stays broken when it
+// is started again: every page is drawn from its own canvas, so the third new
+// default-layout input is page three.
 const failingReader = `import {ocrRuntime as real} from '/src/ocr-runtime.js?real';
-export async function ocrRuntime(){const runtime=await real();return {createWorker:async language=>{const worker=await runtime.createWorker(language);let pages=0;
+let pages=0;
+export async function ocrRuntime(){const runtime=await real();return {createWorker:async language=>{const worker=await runtime.createWorker(language);
  return {recognize:async(input,options)=>{if(!options&&++pages>2)throw Error('reader lost');return worker.recognize(input,options);},terminate:()=>worker.terminate()};}};}`;
 
 const browser = await chromium.launch({headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage']});

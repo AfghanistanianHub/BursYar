@@ -7,7 +7,7 @@
 const DEGREE_EXACT = /^Degree: (secondary|bachelor|master|doctorate)$/;
 const DEGREE_TOLERANT = /^Degree\s*:\s*(.+)$/;
 const GPA_EXACT = /^GPA: (\d(?:\.\d{1,2})?)\/(4(?:\.0)?|5(?:\.0)?)$/;
-const GPA_TOLERANT = /^(?:(?:Cumulative|Overall|Total)\s+)?(?:GPA|CGPA|Grade Point Average)\s*:\s*(\d{1,2}(?:[.,]\d{1,2})?)\s*\/\s*(\d(?:[.,]0{1,2})?)\s*(\([^()]{1,40}\))?$/;
+const GPA_TOLERANT = /^(?:(?:Cumulative|Overall|Total)\s+)?(?:GPA|CGPA|Grade Point Average)\s*:\s*(\d(?:[.,]\d{1,2})?)\s*\/\s*(\d(?:[.,]0{1,2})?)\s*(\([^()]{1,40}\))?$/;
 const LOCALIZED_GPA = /^(?:معدل|اوسط نمرات|د نمرو اوسط)\s*[:：]\s*(\d(?:\.\d{1,2})?)\s*\/\s*(4(?:\.0)?|5(?:\.0)?)$/u;
 const LOCALIZED_DEGREE = /^(?:مدرک تحصیلی|مقطع تحصیلی|درجه تحصیلی|تحصیلی کچه|تحصیلی درجه)\s*[:：]\s*(لیسانس|لېسانس|کارشناسی|ماستری|ماسټری|ماسټري|کارشناسی ارشد|دکترا|دوکتورا|دیپلم|دیپلوم|بکلوریا)$/u;
 const IELTS_EXACT = /^IELTS Academic: overall=(\d(?:\.\d)?); listening=(\d(?:\.\d)?); reading=(\d(?:\.\d)?); writing=(\d(?:\.\d)?); speaking=(\d(?:\.\d)?)$/;
@@ -15,6 +15,33 @@ const TOEFL_EXACT = /^TOEFL iBT: overall=(\d{1,3}); listening=(\d{1,2}); reading
 const LANGUAGE_PREFIX = /^(IELTS Academic|TOEFL iBT)\s*:\s*(.+)$/;
 const LANGUAGE_KEYS = ['overall', 'listening', 'reading', 'writing', 'speaking'];
 const LANGUAGE_SEGMENT = /^(overall|listening|reading|writing|speaking)\s*(?:[:=]\s*|\s+)(\d+(?:\.\d)?)$/i;
+
+// The only notes after a GPA that still describe the student's own final value.
+// "(minimum required)", "(projected)" or "(class average)" do not.
+const GPA_NOTE = /^\((?:(?:wes|ece|ses|enic|naric)(?:\s+(?:evaluation|evaluated|equivalent|converted))?|cumulative|overall|final|unweighted|converted|(?:on\s+a\s+)?[45](?:\.0{1,2})?\s+scale)\)$/iu;
+
+// ---- Context lines (Mission 39 D-05) --------------------------------------
+// A value can be undone by the line after it ("Status: NOT COMPLETED") or
+// belong to someone or something else ("Admission requirements"). Such a value
+// is left out: the student can still enter it, and nothing is assumed.
+const NOT_AWARDED = /\b(?:incomplete|unfinished|in\s+progress|ongoing|expected|anticipated|pending|withdrawn|withdrew|dropped|failed|revoked|discontinued|suspended|enrolled|candidate|not\s+(?:yet\s+)?(?:completed?|awarded|conferred|finished|graduated))\b/iu;
+const STATUS_LABEL = /^(?:(?:degree|award|completion|graduation|programme|program|study|enrol?ment|academic)\s+)?(?:status|completion|result)\s*[:\-]/iu;
+const FUTURE_DATE = /^(?:expected|anticipated|projected)\s+(?:date\s+of\s+)?(?:completion|graduation|award|conferral|end)\b/iu;
+const BARE_STATUS = /^\(?\s*(?:incomplete|unfinished|in\s+progress|withdrawn|revoked|discontinued|not\s+(?:yet\s+)?(?:completed?|awarded|conferred|finished))\s*[).]*$/iu;
+const LOCAL_STATUS = /^\(?\s*(?:(?:وضعیت|حالت|نتیجه|پایله)[^:]{0,20}:\s*)?(?:ناتمام|ناقص|تکمیل نشده|تکمیل نا ?شده|در حال تحصیل|در جریان|انصراف|انصرافی|لغو شده|نیمګړی|نیمګړې|نابشپړ|نا بشپړ|بشپړ شوی نه دی)\s*[).]*$/u;
+const REQUIREMENT_HEADING = /\b(?:requirements?|eligibility|entry\s+criteria|admission\s+criteria|selection\s+criteria|prerequisites?|minimum\s+(?:scores?|grades?|standards?))\b/iu;
+const LOCAL_REQUIREMENT_HEADING = /^(?:شرایط|حداقل|الزامات|معیارهای پذیرش|د منلو شرایط|د شاملېدو شرایط|لږ تر لږه)/u;
+const OTHER_PERSON_HEADING = /^(?:(?:my\s+)?(?:father|mother|parent|guardian|spouse|husband|wife|brother|sister|sibling|sponsor)(?:'s|\u2019s|s')?\s+(?:academic\s+|education(?:al)?\s+)?(?:records?|education|qualifications?|details|background|degree)|supervisors?|advis[eo]rs?|referees?|examiners?|instructors?|(?:about|details\s+of)\s+the\s+(?:supervisor|referee|examiner))\s*$/iu;
+const OTHER_PERSON_LABEL = /^(?:(?:thesis|academic|research)\s+)?(?:supervisor|advis[eo]r|referee|examiner|instructor)\s*:/iu;
+// A short line with no value on it separates one part of a document from the
+// next, so it ends the reach of the heading above it.
+const isHeading = line => line.length <= 80 && !/\d/u.test(line) && !/[:=]\s*\S/u.test(line) && /\p{L}/u.test(line);
+const HEADING_REACH = 20;
+// "Admission requirements" is a heading; "All degree requirements were met" is a
+// sentence about the student.
+const isRequirementHeading = title => title.split(/\s+/u).length <= 6 && !/[.!?\u06D4]$/u.test(title)
+  && !/\b(?:met|meets|fulfil\w*|satisf\w*|completed|passed|has|have|was|were)\b/iu.test(title)
+  && (REQUIREMENT_HEADING.test(title) || LOCAL_REQUIREMENT_HEADING.test(title));
 
 const LOCAL_DEGREES = {
   'لیسانس': 'bachelor', 'لېسانس': 'bachelor', 'کارشناسی': 'bachelor',
@@ -86,12 +113,15 @@ function parseLanguageTest(line, exactLine) {
   }
   if (!LANGUAGE_KEYS.every(key => Object.prototype.hasOwnProperty.call(values, key))) return null;
   const exact = test === 'IELTS Academic' ? IELTS_EXACT.test(exactLine) : TOEFL_EXACT.test(exactLine);
+  const parts = [values.listening, values.reading, values.writing, values.speaking];
+  const sum = parts.reduce((total, value) => total + value, 0);
   if (test === 'IELTS Academic') {
     if (!LANGUAGE_KEYS.every(key => values[key] >= 0 && values[key] <= 9 && Number.isInteger(values[key] * 2))) return null;
     return {
       field: 'languageTest',
       value: {test: 'IELTS Academic', overall: values.overall, bands: {listening: values.listening, reading: values.reading, writing: values.writing, speaking: values.speaking}},
-      uncertain: !exact
+      // IELTS rounds the mean of the four bands to the nearest half band.
+      uncertain: !exact || Math.abs(values.overall - sum / 4) > 0.25
     };
   }
   if (!LANGUAGE_KEYS.every(key => Number.isInteger(values[key]))) return null;
@@ -99,7 +129,8 @@ function parseLanguageTest(line, exactLine) {
   return {
     field: 'languageTest',
     value: {test: 'TOEFL iBT', overall: values.overall, sections: {listening: values.listening, reading: values.reading, writing: values.writing, speaking: values.speaking}},
-    uncertain: !exact
+    // A TOEFL iBT total is the sum of its four sections.
+    uncertain: !exact || values.overall !== sum
   };
 }
 
@@ -112,13 +143,14 @@ function parseGpa(line) {
   }
   const tolerant = GPA_TOLERANT.exec(line);
   if (tolerant) {
+    if (tolerant[3] && !GPA_NOTE.test(tolerant[3].replace(/\(\s+/u, '(').replace(/\s+\)/u, ')'))) return null;
     const gpaText = tolerant[1].replace(',', '.');
     const scaleText = tolerant[2].replace(',', '.');
     const gpa = Number(gpaText), scaleValue = Number(scaleText);
     if (!Number.isFinite(gpa) || !Number.isFinite(scaleValue) || !Number.isInteger(scaleValue) || ![4, 5].includes(scaleValue)) return null;
     if (!(gpa >= 0 && gpa <= scaleValue)) return null;
     // Reject more than two decimal places even if the regex stopped early.
-    if (!/^\d{1,2}(?:\.\d{1,2})?$/u.test(gpaText)) return null;
+    if (!/^\d(?:\.\d{1,2})?$/u.test(gpaText)) return null;
     return {field: 'gpa', value: {gpa, scale: scaleValue}, uncertain: true};
   }
   return null;
@@ -160,8 +192,10 @@ export function parseAcademicLine(rawLine) {
     .replace(/[\u064A\u0649]/gu, '\u06CC').replace(/\u0643/gu, '\u06A9')
     .replace(/\s*[:\uFF1A\u061B]+\s*/gu, ': ')
     .replace(/[\u064B-\u065F\u0640\u200C\u200D]/gu, '');
+  // A match that needed letters swapped (often an OCR artefact) is flagged.
+  const respelled = localizedLine !== exactLine.replace(/\s*[:\uFF1A]+\s*/gu, ': ');
   const localDegree = LOCALIZED_DEGREE.exec(localizedLine);
-  if (localDegree) add({field: 'degree', value: LOCAL_DEGREES[localDegree[1]], uncertain: false});
+  if (localDegree) add({field: 'degree', value: LOCAL_DEGREES[localDegree[1]], uncertain: respelled});
 
   add(parseGpa(line));
 
@@ -172,24 +206,73 @@ export function parseAcademicLine(rawLine) {
   const localGpa = LOCALIZED_GPA.exec(normalizedDigits);
   if (localGpa) {
     const gpa = Number(localGpa[1]), scale = Number(localGpa[2]);
-    if (gpa <= scale) add({field: 'gpa', value: {gpa, scale}, uncertain: false});
+    if (gpa <= scale) add({field: 'gpa', value: {gpa, scale}, uncertain: respelled});
   }
 
   add(parseLanguageTest(line, exactLine));
   return claims;
 }
 
+const DEGREE_LABEL = /^(?:Degree\s*:|(?:مدرک تحصیلی|مقطع تحصیلی|درجه تحصیلی|تحصیلی کچه|تحصیلی درجه)\s*:)/u;
+const GPA_LABEL = /^(?:(?:Cumulative|Overall|Total)\s+)?(?:GPA|CGPA|Grade Point Average)\s*:\s*\S/u;
+const canonical = line => line.replace(/[\u064A\u0649]/gu, '\u06CC').replace(/\u0643/gu, '\u06A9')
+  .replace(/[\u064B-\u065F\u0640\u200C\u200D]/gu, '').replace(/\uFF1A/gu, ':').replace(/\s+/gu, ' ').trim();
+
+// Does a line after the degree say that it was not awarded? Looks at the next
+// three lines and stops at another degree.
+function undoneBelow(lines, index) {
+  for (let i = index + 1, seen = 0; i < lines.length && seen < 3; i += 1) {
+    const line = lines[i];
+    if (!line) continue;
+    seen += 1;
+    if (DEGREE_LABEL.test(line)) return false;
+    if (FUTURE_DATE.test(line) || BARE_STATUS.test(line) || LOCAL_STATUS.test(line)) return true;
+    if (STATUS_LABEL.test(line) && NOT_AWARDED.test(line)) return true;
+  }
+  return false;
+}
+
+// Is the line under a heading about requirements or about another person?
+function belongsElsewhere(lines, index) {
+  for (let i = index - 1, seen = 0; i >= 0 && seen < HEADING_REACH; i -= 1) {
+    const line = lines[i];
+    if (!line) continue;
+    if (seen === 0 && OTHER_PERSON_LABEL.test(line)) return true;
+    seen += 1;
+    const title = line.replace(/\s*:$/u, '');
+    if (!isHeading(title)) continue;
+    return isRequirementHeading(title) || OTHER_PERSON_HEADING.test(title);
+  }
+  return false;
+}
+
 // Extract claims from extracted text with exact character offsets in the text.
 export function extractAcademicClaims(text) {
   if (typeof text !== 'string' || !text) return [];
-  const claims = [];
+  const rows = [];
   const linePattern = /([^\r\n]*)(?:\r?\n|$)/gu;
   let match;
   while ((match = linePattern.exec(text)) !== null) {
     if (match[0].length === 0) break;
-    const lineClaims = parseAcademicLine(match[1]);
-    for (const claim of lineClaims) claims.push({...claim, start: match.index});
+    rows.push({raw: match[1], start: match.index});
     if (linePattern.lastIndex >= text.length) break;
   }
-  return claims;
+  const lines = rows.map(row => canonical(row.raw));
+  const claims = [], unreadable = new Set();
+  for (const [index, row] of rows.entries()) {
+    const found = parseAcademicLine(row.raw);
+    if (!found.length) {
+      if (DEGREE_LABEL.test(lines[index])) unreadable.add('degree');
+      else if (GPA_LABEL.test(lines[index])) unreadable.add('gpa');
+      continue;
+    }
+    if (belongsElsewhere(lines, index)) continue;
+    for (const claim of found) {
+      if (claim.field === 'degree' && undoneBelow(lines, index)) continue;
+      claims.push({...claim, start: row.start});
+    }
+  }
+  // Another line carries the same label but could not be read. It may disagree,
+  // so the value that was read needs a careful look.
+  return claims.map(claim => unreadable.has(claim.field) ? {...claim, uncertain: true} : claim);
 }

@@ -76,7 +76,8 @@ const factView = fact => (fact && typeof fact === 'object'
   verificationStatus: fact.verificationStatus ?? null,
   claimIds: Array.isArray(fact.claimIds) ? [...fact.claimIds] : [],
   sourceDocumentId: fact.sourceDocumentId ?? null,
-  value: fact.value ?? null
+  value: fact.value ?? null,
+  ...(fact.uncertain === true ? {uncertain: true} : {})
  }
  : null);
 

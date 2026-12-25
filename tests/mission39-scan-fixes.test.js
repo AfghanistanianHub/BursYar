@@ -105,7 +105,10 @@ test('M39 D-03 scans are drawn at their own density, and long ones at 200 DPI', 
   const dpi = options => chooseRasterScale(612, 792, options).dpi;
   assert.deepEqual([dpi({}), dpi({scanDpi: 100}), dpi({scanDpi: 240}), dpi({scanDpi: 600})], [300, 200, 240, 300]);
   assert.equal(dpi({longScan: true}), 200);
-  assert.ok(dpi({mode: 'high', scanDpi: 100, longScan: true}) > 300, 'high accuracy is the student\'s explicit choice');
+  assert.ok(dpi({mode: 'high', scanDpi: 400, longScan: true}) > 300, 'high accuracy is the student\'s explicit choice');
+  // Mission 40: a 100 DPI scan drawn at 400 DPI holds no more detail and gave
+  // more wrong digits (docs/mission40/BENCHMARKS.md), so it stops at 200.
+  assert.equal(dpi({mode: 'high', scanDpi: 100, longScan: true}), 200);
   const page = {width: 612, height: 792};
   assert.equal(scanDpiFromOperators({fnArray: [1, 85], argsArray: [null, ['img', 1700, 2200]]}, 85, page), 200);
   assert.equal(scanDpiFromOperators({fnArray: [85], argsArray: [['img', 2200, 1700]]}, 85, page), 200, 'sideways scan');

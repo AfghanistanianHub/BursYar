@@ -10,6 +10,7 @@ import {existsSync,mkdirSync,readFileSync,renameSync,rmSync,writeFileSync} from 
 import {dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {gunzipSync} from 'node:zlib';
+import {OCR_MODEL_SET as modelSet} from '../src/ocr-model.js';
 
 const root=dirname(dirname(fileURLToPath(import.meta.url)));
 const outDir=join(root,'public','ocr');
@@ -26,7 +27,7 @@ const coreFiles=[
 // The compact best_int models scored the same as the full 4.0.0 set on every
 // Mission 38 benchmark field, at half the download. The larger set made a first
 // photo time out on slow connections (audit/mission39, D-04).
-const modelSet='4.0.0_best_int';
+// The set is named in src/ocr-model.js, which also names the browser's copy.
 const assets=[
  {from:'node_modules/tesseract.js/dist/tesseract.esm.min.js',to:'tesseract.esm.min.js'},
  {from:'node_modules/tesseract.js/dist/worker.min.js',to:'worker.min.js'},
