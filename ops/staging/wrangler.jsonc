@@ -1,0 +1,28 @@
+{
+ // Phone-testing staging. Read README.md before changing anything here.
+ // This repository is public: tester addresses and the gate secret are Worker
+ // secrets, never values in this file.
+ "name": "bursyar-phone-staging",
+ "main": "worker.js",
+ "compatibility_date": "2026-12-17",
+ // Deployed with no public address. The hostname is attached separately, in the
+ // Cloudflare dashboard or API, after the owner approves the DNS change.
+ "workers_dev": false,
+ "preview_urls": false,
+ "keep_vars": true,
+ "assets": {
+  "directory": "../../dist",
+  "binding": "ASSETS",
+  "not_found_handling": "none",
+  // Every file, including /ocr/, passes the check in worker.js.
+  "run_worker_first": true
+ },
+ "vars": {
+  "TEAM_DOMAIN": "https://empty-mouse-ce3c.cloudflareaccess.com",
+  "BACKEND": "https://bursyar-phone-staging.onrender.com"
+ }
+ // Set outside this file:
+ //   ACCESS_AUD     variable  the Access application's audience tag
+ //   TESTERS_JSON   secret    {"person@example.org":"2027-01-08T00:00:00Z"}
+ //   GATE_SECRET    secret    same value as on the Render service
+}
