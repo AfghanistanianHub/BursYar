@@ -1,11 +1,24 @@
 export const languages = ['en', 'fa', 'ps']
+// Admin Studio capabilities by Firebase studioRole. Researcher and lead roles
+// have no Admin Studio content kinds: they use only the structured Research
+// Studio API. The legacy unstructured `scholarship` Admin Studio kind is not
+// granted to any role; scholarship publication is reachable only through the
+// Research Studio workflow (owner approval of the exact submitted version).
 export const groups = {
   content: ['page', 'notice', 'theme', 'image'],
   translator: ['translation'],
-  researcher: ['scholarship'],
+  researcher: [],
+  lead: [],
   support: ['account'],
   analyst: ['report'],
   auditor: ['audit'],
+}
+// Single source of truth for Admin Studio kinds by role. `super` also owns the
+// workspace-level edition and services kinds. Unknown roles get no kinds.
+export function kindsForRole(role) {
+  if (role === 'super')
+    return ['edition', 'services', ...Object.values(groups).flat()]
+  return Object.hasOwn(groups, role) ? groups[role] : []
 }
 export const fields = {
   page: {

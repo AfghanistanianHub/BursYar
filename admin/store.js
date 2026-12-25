@@ -1,5 +1,6 @@
 import { inspectPolicy } from './services.js'
 import { accounts } from './accounts.js'
+import { createResearch } from './research.js'
 import { DatabaseSync } from 'node:sqlite'
 import { execFile } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
@@ -11,7 +12,7 @@ import {
   researchDeadlineOn,
 } from '../src/research-catalog.js'
 import { translations } from './resources.js'
-import { fields, languages, contrast } from './schema.js'
+import { fields, kindsForRole, languages, contrast } from './schema.js'
 
 export function requireThat(ok, status = 400) {
   if (!ok) throw Object.assign(Error('Rejected'), { status })
@@ -73,7 +74,7 @@ async function sanitizeImage(value) {
   return 'data:image/png;base64,' + clean.toString('base64')
 }
 
-function validate(kind, key, data, complete) {
+function validate(kind, key, data, complete, approvedSources = []) {
   if (kind === 'theme' && data && !Object.hasOwn(data, 'surface'))
     data.surface = '#ffffff'
   if (kind === 'image')
@@ -133,10 +134,13 @@ function validate(kind, key, data, complete) {
   }
   if (kind === 'scholarship' && complete) {
     requireThat(
-      researchScholarships.some(
+      (researchScholarships.some(
         (row) =>
           row.sourceUrl === data.source && row.provider === data.provider,
-      ) &&
+      ) ||
+        approvedSources.some(
+          (row) => row.url === data.source && row.provider === data.provider,
+        )) &&
         data.evidence.trim().length >= 20 &&
         data.decision === 'source checked' &&
         data.deadline >= today() &&
@@ -148,13 +152,18 @@ function validate(kind, key, data, complete) {
   }
 }
 
-export function openStudio(path) {
+export function openStudio(path, options = {}) {
+  const now = options.now ?? (() => new Date())
   const db = new DatabaseSync(path)
   db.exec(`CREATE TABLE IF NOT EXISTS daily(day TEXT,action TEXT,n INTEGER,PRIMARY KEY(day,action));
  CREATE TABLE IF NOT EXISTS revisions(
  kind TEXT, id TEXT, version INTEGER, state TEXT, author TEXT, actor TEXT,
  time TEXT, data TEXT, PRIMARY KEY(kind,id,version));
  CREATE TABLE IF NOT EXISTS events(time TEXT, actor TEXT, action TEXT, resource TEXT);
+ CREATE TRIGGER IF NOT EXISTS studio_events_append_only_update BEFORE UPDATE ON events
+ BEGIN SELECT RAISE(ABORT, 'events is append-only'); END;
+ CREATE TRIGGER IF NOT EXISTS studio_events_append_only_delete BEFORE DELETE ON events
+ BEGIN SELECT RAISE(ABORT, 'events is append-only'); END;
  CREATE VIEW IF NOT EXISTS latest AS SELECT * FROM revisions r WHERE version=(
  SELECT max(version) FROM revisions WHERE kind=r.kind AND id=r.id);
  CREATE VIEW IF NOT EXISTS live AS SELECT * FROM revisions r WHERE state='published' AND version=(
@@ -170,7 +179,19 @@ export function openStudio(path) {
       .map((r) => ({ ...r, data: JSON.parse(r.data) }))
   function projected(r) {
     try {
-      validate(r.kind, r.id, r.data, true)
+      validate(
+        r.kind,
+        r.id,
+        r.data,
+        true,
+        r.kind === 'scholarship'
+          ? db
+              .prepare(
+                "SELECT url,provider FROM research_sources WHERE status IN ('approved','retired')",
+              )
+              .all()
+          : [],
+      )
     } catch {
       return false
     }
@@ -309,12 +330,7 @@ export function openStudio(path) {
     const extras = {
       save: ['data'],
       submit: [],
-      approve:
-        kind === 'scholarship'
-          ? ['confirmSource']
-          : kind === 'translation'
-            ? ['confirmLanguages']
-            : [],
+      approve: kind === 'translation' ? ['confirmLanguages'] : [],
       publish: [],
       archive: [],
       rollback: ['from'],
@@ -323,6 +339,11 @@ export function openStudio(path) {
       Object.hasOwn(extras, action) &&
         exact(body, ['kind', 'id', 'version', 'action', ...extras[action]]),
     )
+    // Defense in depth: the generic revision endpoint never accepts the legacy
+    // unstructured scholarship kind, and it enforces the role's kind table
+    // even if an internal caller skips the HTTP layer.
+    const allowedKinds = kindsForRole(role)
+    requireThat(kind !== 'scholarship' && allowedKinds.includes(kind), 403)
     if (action === 'save' && kind === 'image') {
       requireThat(typeof body.data?.png === 'string')
       body.data.png = await sanitizeImage(body.data.png)
@@ -338,8 +359,6 @@ export function openStudio(path) {
           409,
         )
       if (kind === 'theme') requireThat(id === 'brand')
-      if (action === 'approve' && kind === 'scholarship')
-        requireThat(body.confirmSource === true)
       if (action === 'approve' && kind === 'translation')
         requireThat(body.confirmLanguages === true)
       const states = {
@@ -377,16 +396,6 @@ export function openStudio(path) {
         requireThat(old && old.state !== 'archived', 409)
       if (action !== 'archive')
         validate(kind, id, data, !['save', 'rollback'].includes(action))
-      if (kind === 'scholarship' && action !== 'archive') {
-        requireThat(
-          !db
-            .prepare(
-              "SELECT 1 FROM (SELECT * FROM latest WHERE state!='archived' UNION ALL SELECT * FROM live) WHERE kind=? AND id!=? AND json_extract(data,'$.source')=?",
-            )
-            .get(kind, id, data.source),
-          409,
-        )
-      }
       if (kind === 'services' && ['approve', 'publish'].includes(action))
         requireThat(!Object.values(inspectPolicy(data)).includes('error'), 409)
       if (kind === 'image') {
@@ -450,10 +459,109 @@ export function openStudio(path) {
       throw error
     }
   }
+  const research = createResearch({
+    db,
+    log,
+    requireThat,
+    now,
+    // The publish-mode gate checks the converted record with the same
+    // validator that publication will use, so approval cannot pass for a
+    // record that publication would later reject.
+    validateScholarship(record) {
+      validate(
+        'scholarship',
+        'gate',
+        record,
+        true,
+        db
+          .prepare("SELECT url,provider FROM research_sources WHERE status='approved'")
+          .all(),
+      )
+    },
+    // Publishing a research record reuses the existing Admin Studio revision
+    // store and scholarship validation. The caller owns the transaction.
+    publishScholarship({ id, data, author, actor, time }) {
+      validate(
+        'scholarship',
+        id,
+        data,
+        true,
+        db
+          .prepare("SELECT url,provider FROM research_sources WHERE status='approved'")
+          .all(),
+      )
+      requireThat(
+        !db
+          .prepare(
+            "SELECT 1 FROM (SELECT * FROM latest WHERE state!='archived' UNION ALL SELECT * FROM live) WHERE kind='scholarship' AND id!=? AND json_extract(data,'$.source')=?",
+          )
+          .get(id, data.source),
+        409,
+      )
+      const live = db
+        .prepare("SELECT * FROM live WHERE kind='scholarship' AND id=?")
+        .get(id)
+      let version = db
+        .prepare(
+          "SELECT coalesce(max(version),0) v FROM revisions WHERE kind='scholarship' AND id=?",
+        )
+        .get(id).v
+      if (live) {
+        version += 1
+        db.prepare('INSERT INTO revisions VALUES(?,?,?,?,?,?,?,?)').run(
+          'scholarship',
+          id,
+          version,
+          'archived',
+          live.author,
+          actor,
+          time,
+          JSON.stringify(live.data),
+        )
+        log(actor, 'replaced', id)
+      }
+      version += 1
+      db.prepare('INSERT INTO revisions VALUES(?,?,?,?,?,?,?,?)').run(
+        'scholarship',
+        id,
+        version,
+        'published',
+        author,
+        actor,
+        time,
+        JSON.stringify(data),
+      )
+      return { version }
+    },
+    archiveScholarship(id, actor, time) {
+      const live = db
+        .prepare("SELECT * FROM live WHERE kind='scholarship' AND id=?")
+        .get(id)
+      if (!live) return null
+      const version =
+        db
+          .prepare(
+            "SELECT coalesce(max(version),0) v FROM revisions WHERE kind='scholarship' AND id=?",
+          )
+          .get(id).v + 1
+      db.prepare('INSERT INTO revisions VALUES(?,?,?,?,?,?,?,?)').run(
+        'scholarship',
+        id,
+        version,
+        'archived',
+        live.author,
+        actor,
+        time,
+        JSON.stringify(live.data),
+      )
+      return { version }
+    },
+  })
   return {
     count,
     snapshot,
     search,
+    research: research.handle,
     ...accounts(db, log, requireThat),
     read,
     change,

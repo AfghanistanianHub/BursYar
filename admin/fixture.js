@@ -1,7 +1,7 @@
 import { openStudio } from './store.js'
 import { studioServer } from './http.js'
 import { once } from 'node:events'
-export async function fixture(port = 0) {
+export async function fixture(port = 0, storeOptions = {}) {
   if (
     process.env.NODE_ENV === 'production' ||
     process.env.RENDER ||
@@ -9,26 +9,33 @@ export async function fixture(port = 0) {
   )
     throw Error('Local tests only')
   const projectId = 'demo-bursyar'
-  const store = openStudio(':memory:')
+  const store = openStudio(':memory:', storeOptions)
   let origin
   const verify = async (uid) => {
     if (['invalid', 'revoked'].includes(uid)) throw Error()
+    const studioRole = ['unverified', 'stale', 'expired', 'weak', 'second'].includes(
+      uid,
+    )
+      ? 'super'
+      : uid.startsWith('lead')
+        ? 'lead'
+        : ['researcher', 'researcher2', 'researcher3'].includes(uid)
+          ? 'researcher'
+          : uid
     return {
       uid,
       aud: projectId,
       iss: 'https://securetoken.google.com/' + projectId,
       email_verified: uid !== 'unverified',
-      studioRole: ['unverified', 'stale', 'expired', 'weak', 'second'].includes(
-        uid,
-      )
-        ? 'super'
-        : uid,
+      studioRole,
       auth_time:
         Math.floor(Date.now() / 1000) -
         (uid === 'stale' ? 600 : uid === 'expired' ? 1801 : 0),
       firebase: {
         sign_in_provider: 'password',
-        sign_in_second_factor: uid === 'weak' ? undefined : 'totp',
+        sign_in_second_factor: ['weak', 'leadweak'].includes(uid)
+          ? undefined
+          : 'totp',
       },
     }
   }
@@ -55,6 +62,7 @@ export async function fixture(port = 0) {
   listener.on('request', handler.listeners('request')[0])
   return {
     origin,
+    store,
     close() {
       listener.close()
       store.close()
