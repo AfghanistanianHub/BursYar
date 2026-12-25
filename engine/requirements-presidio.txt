@@ -1,1 +1,2 @@
+# Presidio 2.2.360 supports Python >=3.9,<3.14; the review build pins 3.12.16.
 presidio-analyzer==2.2.360

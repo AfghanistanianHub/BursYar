@@ -1,0 +1,4 @@
+PASS 14-offline-txt TXT saves without CDN
+PASS 14-model-first-party /ocr/lang/eng.traineddata.gz
+PASS 14-offline-txt TXT saves without CDN
+OCR REAL-INTEGRATION PASSED

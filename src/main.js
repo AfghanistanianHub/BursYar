@@ -1,12 +1,29 @@
 import {setCurrentAccountId} from './research-account.js';
-import {onAuthChange,signIn,signOut} from './auth.js';
+import {localizedNumberFormat} from './localized-number.js';
+import {onAuthChange,currentAccount,accountAction,signOut,getAccountCapability} from './auth.js';
+import {mountAccountPanel,resetAccountPanelMemory} from './account-panel.js';
+import {accountSummary,emailAuthProblem} from './auth-email.js';
+import {
+ AUTH_ACTION_TIMEOUT_MS,
+ AUTH_SLOW_MS,
+ authState,
+ clearAuthNotice,
+ resetAuthStatus,
+ setAuthActionMessage,
+ setAuthBusy,
+ setAuthCapability,
+ setAuthNotice,
+ setAuthSlow,
+ withTimeout
+} from './auth-status.js';
 import {installStaleBuildReload} from './stale-build.js';
-import {signInFeedback,signInFailureMessage} from './auth-feedback.js';
+import {signInFeedback} from './auth-feedback.js';
 import {authHostNotice} from './auth-host.js';
 import {dashboardCopy} from './dashboard-copy.js';
 import {isDashboardRoute} from './dashboard-route.js';
 import {mountJourney} from './journey-navigation.js';
 import {applyTaskRoute,resolveTaskRoute,taskRouteHref} from './task-routes.js';
+import {resolveLegalRoute} from './legal-routes.js';
 import {analysisWorkspaceCopy} from './analysis-workspace-copy.js';
 import {approvedStoryCopy} from './approved-story-copy.js';
 import './fonts.css';
@@ -23,6 +40,7 @@ import './homepage-flow.css';
 import './v0-integration.css';
 import './student-dashboard.css';
 import './design-system.css';
+import './workspace-refinements.css';
 import {homeShell} from './home-shell.js';
 import {mountHeroInstrument} from './hero-instrument.js';
 import {journeyCopy} from './journey-copy.js';
@@ -65,11 +83,13 @@ const lazyMounts={
   mountLocalWorkflow(document.querySelector('#local-workflow-mount'),state.language);
  },
  async workspace(gen){
-  const [{mountProfile},{mountAcademicEvidence},{mountDocuments}]=await Promise.all([import('./profile-form.js'),import('./academic-evidence-form.js'),import('./documents.js')]);
+  const [{mountProfile},{mountAcademicEvidence},{mountDocuments},{mountAcademicProfile},{mountLanguageProfile}]=await Promise.all([import('./profile-form.js'),import('./academic-evidence-form.js'),import('./documents.js'),import('./academic-profile.js'),import('./language-profile.js')]);
   if(gen!==mountGeneration)return;
   mountProfile(document.querySelector('#profile-mount'),state.language);
   mountAcademicEvidence(document.querySelector('#academic-evidence-mount'),state.language);
   mountDocuments(document.querySelector('#documents-mount'),state.language);
+  mountAcademicProfile(document.querySelector('#academic-profile-mount'),state.language);
+  mountLanguageProfile(document.querySelector('#language-profile-mount'),state.language);
  },
  eligibility(){return mountEligibilityNow();},
  async dashboard(gen){
@@ -160,6 +180,8 @@ function dashboardOptions(){
  return {language:state.language,brand:t.brand,languageLabel:t.language,skipLabel:t.skipToContent,
   ensure:name=>ensureMount(name),
   getDisplayName:()=>signedInName,
+  getAccount:()=>signedInAccount,
+  onAuthAction:action=>runAuthAction(action),
   onLeave:()=>syncView(),
   getStatus:()=>({
    documents:documentStatus,
@@ -167,6 +189,10 @@ function dashboardOptions(){
   })};
 }
 let dashboard, signedIn=false, signedInUid, signedInName='', documentStatus, hasLocalAssessment=false;
+let accountPanelCleanup, capabilityRequest=0, capabilitySlowTimer;
+// The signed-in student's own sign-in facts (email, verification, linked
+// providers) for the account dialog only; the server never trusts them.
+let signedInAccount=null;
 let lastLocalNextAction=null;
 // Set by local-workflow.js when its chunk loads; opens the form and focuses it.
 let openLocalWorkflow=null;
@@ -208,7 +234,7 @@ function bindApprovedStory(site){
    else link.removeAttribute('aria-current');
   }
   if(progress)progress.style.setProperty('--v0-progress',`${((index+1)/scenes.length)*100}%`);
-  const number=new Intl.NumberFormat(state.language,{minimumIntegerDigits:2,useGrouping:false});
+  const number=localizedNumberFormat(state.language,{minimumIntegerDigits:2,useGrouping:false});
   if(count)count.textContent=`${number.format(index+1)} / ${number.format(scenes.length)}`;
  };
  let observer;
@@ -276,7 +302,7 @@ function bindPathfinderMap(language){
  void loadMap();
 }
 
-function render(){mountGeneration++;cleanupResearch?.();cleanupResearch=undefined;cleanupStory?.();cleanupApprovedStory?.();cleanupHeroInstrument?.();cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo','bx-sample-demo','pathfinder-panel','pathfinder-map','assistant','journey-more'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};if(old)old.__cleanup?.();latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=new Intl.NumberFormat(state.language);
+function render(){mountGeneration++;accountPanelCleanup?.();accountPanelCleanup=null;document.querySelector('#student-dashboard')?.__dashboardCleanup?.();cleanupResearch?.();cleanupResearch=undefined;cleanupStory?.();cleanupApprovedStory?.();cleanupHeroInstrument?.();cleanupPathfinderMap?.();cleanupPathfinderMap=undefined;const disclosures=Object.fromEntries(['workspace','resources','scenarios','guided-demo','bx-sample-demo','pathfinder-panel','pathfinder-map','assistant','journey-more'].map(key=>[key,document.querySelector('.'+key)?.open]));const old=document.querySelector('#analyze-form');if(old)analyzerInput={text:old.querySelector('textarea').value,sourceUrl:old.querySelector('[name=sourceUrl]')?.value||'',analysis:old.analysis,receipt:old.sourceReceipt,sourceApproved:old.sourceApproved,preview:old.sourcePreview,barrierAnswers:old.barrierAnswers,manualMode:old.manualMode,sourceFailure:old.sourceFailure};if(old)old.__cleanup?.();latestCompilation=analyzerInput.analysis?.data?.compilation;const t=translations[state.language],rtl=state.language!=='en';document.documentElement.lang=state.language;document.documentElement.dir=rtl?'rtl':'ltr';document.title=`${t.brand} | ${t.missionTitle}`;document.querySelector('meta[name="description"]')?.setAttribute('content',t.description);const fmt=localizedNumberFormat(state.language);
 const j=journeyCopy[state.language];
 const ed={
 en:{platform:"Platform",check:"Check a source",prepare:"Your profile",scholarships:"Scholarships",resources:"Resources",about:"About",headlineHtml:'Start with the <span class="by-hero-accent">documents you have.</span>',lead:"Build a profile from your transcript, review what was extracted, and check it against scholarship requirements.",explore:"Browse scholarships",pillars:[["Start with what you have","Review your information and documents when you are ready."],["Understand each requirement","See what is met, not met, or still unknown — without guessing."],["Find your next step","Turn missing evidence and unanswered questions into a practical plan."]],curated:"A place to begin.",selected:"Opportunities to explore",note:"Browse opportunities with source and verification status. Sample data is always identified.",view:"Browse scholarships",heroNote:"Explore without an account. Nothing is submitted on your behalf."},
@@ -435,7 +461,7 @@ function revealHashTarget(){
  if(!target)return;
  // Shortcuts may land on a currently empty lazy-mount node. Populate it
  // before scrolling so a visually hidden placeholder never becomes a dead end.
- const lazyShortcut={ 'local-workflow-mount':'offline', 'research-explorer-mount':'research', 'workspace-overview':'overview', 'profile-mount':'workspace', 'documents-mount':'workspace', 'academic-evidence-mount':'workspace' }[mountId];
+ const lazyShortcut={ 'local-workflow-mount':'offline', 'research-explorer-mount':'research', 'workspace-overview':'overview', 'profile-mount':'workspace', 'documents-mount':'workspace', 'academic-evidence-mount':'workspace', 'academic-profile-mount':'workspace', 'language-profile-mount':'workspace' }[mountId];
  if(lazyShortcut){
   // Reveal a closed parent before mounting; otherwise its descendants cannot
   // intersect the viewport and the browser scrolls to an invisible anchor.
@@ -512,6 +538,7 @@ function syncView(){
  const hash=location.hash;
  let view='home',target=null;
  if(resolveTaskRoute(hash))view='tools';
+ else if(resolveLegalRoute(hash))view='legal';
  else if(hash.length>1&&!isDashboardRoute(hash)){
   let id=hash.slice(1);
   try{id=decodeURIComponent(id);}catch{}
@@ -530,6 +557,8 @@ function syncView(){
 function syncPublicRoute({focus=true,scroll=true}={}){
  syncView();
  const route=applyTaskRoute(location.hash,{focus,scroll});
+ const legalPage=resolveLegalRoute(location.hash);
+ if(legalPage)void showLegal(legalPage,{focus,scroll});
  if(route)void ensureMount({find:'research',check:'analysis',prepare:'workspace'}[route.name]);
  const heading=document.querySelector('#bx-workbench-title');
  const isTools=document.documentElement.dataset.view==='tools';
@@ -538,6 +567,17 @@ function syncPublicRoute({focus=true,scroll=true}={}){
   document.title=isTools&&heading?`${heading.textContent} · ${t.brand}`:`${t.brand} | ${t.missionTitle}`;
  }
  return route;
+}
+// The policy text is a separate download, fetched when one of its pages opens.
+async function showLegal(page,{focus,scroll}){
+ const generation=mountGeneration,hash=location.hash;
+ const {renderLegal}=await import('./legal-view.js');
+ const root=document.querySelector('#legal');
+ if(!root||generation!==mountGeneration||location.hash!==hash)return;
+ const heading=renderLegal(root,page,state.language);
+ document.title=`${heading.textContent} · ${translations[state.language].brand}`;
+ if(scroll)window.scrollTo({top:0,behavior:'instant'});
+ if(focus)heading.focus({preventScroll:true});
 }
 window.addEventListener('hashchange',()=>{
  sourceSelection++;
@@ -553,7 +593,9 @@ document.addEventListener('click',event=>{
  const href=link?.getAttribute('href');
  if(link?.matches('.site > .skip-link')){
   event.preventDefault();
-  const target=document.querySelector(document.documentElement.dataset.view==='tools'?'#bx-workbench-title':'#top');
+  const view=document.documentElement.dataset.view;
+  const target=document.querySelector(view==='tools'?'#bx-workbench-title':view==='legal'?'#legal-title':'#top');
+  target?.classList.remove('is-route-focus');
   target?.focus({preventScroll:true});
   target?.scrollIntoView({behavior:'instant',block:'start'});
  }else if(href&&href===location.hash){
@@ -594,13 +636,31 @@ function renderAccountControls(){
  const account=root.closest('details');
  const dialog=account?.querySelector('.account-dialog');
  const trigger=account?.querySelector('summary');
+ // Select the intentional primary control inside #account-controls in explicit
+ // priority order rather than a single comma-separated querySelector (which
+ // follows DOM order and would match the header close button first).
+ const firstDialogFocus=()=>{
+  if(!dialog)return null;
+  const controls=dialog.querySelector('#account-controls');
+  return controls?.querySelector('.bx-auth-primary:not([hidden]):not(:disabled)')
+   ??controls?.querySelector('input[type="email"]:not([hidden]):not(:disabled)')
+   ??controls?.querySelector('input[autocomplete="current-password"]:not([hidden]):not(:disabled)')
+   ??controls?.querySelector('button:not([hidden]):not(:disabled), a[href], input:not([hidden]):not(:disabled)')
+   ??dialog.querySelector('.bx-auth-browse:not([hidden]):not(:disabled)')
+   ??dialog.querySelector('.bx-dialog-close:not([hidden]):not(:disabled)');
+ };
  if(dialog&&!trigger.hasAttribute('aria-haspopup')){
   trigger.setAttribute('aria-haspopup','dialog');
   account.addEventListener('toggle',()=>{
    if(account.open&&!dialog.open){
     dialog.showModal();
+    firstDialogFocus()?.focus({preventScroll:true});
     requestAnimationFrame(()=>{
-     if(dialog.open&&!dialog.contains(document.activeElement))dialog.querySelector('button:not([hidden]):not(:disabled),a[href]')?.focus({preventScroll:true});
+     if(!dialog.open)return;
+     const active=document.activeElement;
+     if(!dialog.contains(active)||active===dialog||active?.classList?.contains('bx-dialog-close')){
+      firstDialogFocus()?.focus({preventScroll:true});
+     }
     });
    }
    else if(!account.open&&dialog.open)dialog.close();
@@ -618,61 +678,134 @@ function renderAccountControls(){
  // A late auth result can rebuild these controls while the dialog is open:
  // replacing the focused button would drop focus out of the modal dialog.
  const hadDialogFocus=!!dialog?.open&&(root.contains(document.activeElement)||document.activeElement===dialog);
- root.replaceChildren();
  const copy=({
-  en:{title:'Your workspace',browse:'Continue browsing',close:'Close',login:'Sign in with Google',logout:'Sign out',name:'Signed in as'},
-  fa:{title:'فضای کاری شما',browse:'ادامهٔ مرور سایت',close:'بستن',login:'ورود با گوگل',logout:'خروج از حساب',name:'نام حساب'},
-  ps:{title:'ستاسې کاري ځای',browse:'د سایټ کتلو ته دوام ورکړئ',close:'تړل',login:'له ګوګل سره ننوتل',logout:'له حسابه وتل',name:'د حساب نوم'}
+  en:{title:'Your account',browse:'Continue browsing',close:'Close'},
+  fa:{title:'حساب شما',browse:'ادامهٔ مرور سایت',close:'بستن'},
+  ps:{title:'ستاسو حساب',browse:'د سایټ کتلو ته دوام ورکړئ',close:'تړل'}
  })[state.language];
- const hostNotice=authHostNotice(state.language);
- const feedback=signInFeedback[state.language];
- const identity=document.createElement('p');
- identity.className='bx-account-identity';
- identity.dir='auto';
- identity.textContent=signedInName?`${copy.name}: ${signedInName}`:'';
- const status=document.createElement('p');
- status.setAttribute('role','status');
- const button=document.createElement('button');
- button.className='bx-auth-primary';
- button.type='button';
- button.textContent=signedIn?copy.logout:copy.login;
-
- function showUnavailable(){
-  button.hidden=true;
-  status.textContent=feedback.host;
-  const link=document.createElement('a');
-  link.className='primary-link bx-auth-main-site';
-  link.href=hostNotice.productionUrl+(location.hash.startsWith('#dashboard')&&isDashboardRoute(location.hash)?location.hash:'');
-  link.textContent=hostNotice.action;
-  if(location.origin!==link.origin)status.after(link);
- }
-
  if(dialog){
   dialog.querySelector('h2').textContent=copy.title;
   dialog.querySelector('.bx-auth-browse').textContent=signedIn?copy.close:copy.browse;
+  const closeBtn=dialog.querySelector('.bx-dialog-close');
+  if(closeBtn)closeBtn.setAttribute('aria-label',copy.close);
  }
- root.append(identity,button,status);
- if(!signedIn&&!hostNotice.available)showUnavailable();
- if(dialog?.open&&hadDialogFocus&&!dialog.contains(document.activeElement))dialog.querySelector('button:not([hidden]):not(:disabled),a[href]')?.focus({preventScroll:true});
- button.addEventListener('click',async()=>{
-  button.disabled=true;
-  status.textContent='';
-  try{
-   if(signedIn)await signOut();
-   else await signIn();
-   document.dispatchEvent(new Event('bursyar:identity'));
-  }catch(error){
-   if(error?.code==='auth/unauthorized-domain'){
-    showUnavailable();
-    dialog?.querySelector('.bx-auth-browse').focus();
-   }else{
-    status.textContent=signInFailureMessage(error,state.language);
-    if(error?.message!=='Firebase sign-in is not configured')recordClientError('account_action',error);
-   }
-  }finally{button.disabled=false;}
+ accountPanelCleanup?.();
+ accountPanelCleanup=mountAccountPanel(root,{
+  language:state.language,signedIn,account:signedInAccount,displayName:signedInName,
+  hostNotice:authHostNotice(state.language),dialog,
+  onIdentity:()=>{void refreshAccount({identity:true});},
+  onAccountChanged:()=>{void refreshAccount();},
+  onAuthAction:action=>runAuthAction(action),
+  onError:recordClientError
  });
-
+ if(dialog?.open&&hadDialogFocus&&!dialog.contains(document.activeElement))firstDialogFocus()?.focus({preventScroll:true});
 }
+// A verification check or a link changes the account without a new sign-in, so
+// Firebase sends no auth-state event: read the account again and redraw.
+// After a sign-in or sign-out the private panels remount for whoever is here
+// now. A newly linked provider keeps the same person, so their drafts stay and
+// only the account controls are redrawn. A verified address is the same person
+// too, but the server now allows private routes it refused before, so private
+// panels reload as for a new identity (nothing could be drafted in them yet).
+async function refreshAccount({identity=false}={}){
+ let nameChanged=false;
+ try{
+  const next=await currentAccount();
+  if(next&&next.uid===signedInUid){
+   nameChanged=next.displayName!==signedInName;
+   signedInAccount=next;
+   signedInName=next.displayName;
+  }
+ }catch{/* keep the last known account */}
+ renderAccountControls();
+ if(nameChanged)dashboard?.update();
+ if(identity){document.dispatchEvent(new Event('bursyar:identity'));if(signedIn)void refreshPilotAccess();}
+}
+// Ask the server, not the sign-in screen, whether this account is enrolled.
+// Firebase authentication only proves who is signed in; private features stay
+// closed until /api/me answers enrolled:true for this exact session.
+async function refreshPilotAccess(){
+ if(!signedIn){setAuthCapability(null);setAuthBusy(null);setAuthSlow(false);return;}
+ const request=++capabilityRequest;
+ clearTimeout(capabilitySlowTimer);
+ setAuthSlow(false);
+ setAuthBusy('capability');
+ setAuthCapability({state:'checking',enrollment:'checking'});
+ capabilitySlowTimer=setTimeout(()=>{if(request===capabilityRequest&&signedIn)setAuthSlow(true);},AUTH_SLOW_MS);
+ let result;
+ try{
+  const capability=await getAccountCapability();
+  if(!capability?.authenticated){result={state:'session_expired',enrollment:'unknown'};}
+  else if(capability.enrolled===true){result={state:'enrolled',enrollment:capability.enrollment??'enrolled'};}
+  else if(capability.enrollment==='email_unverified'){
+   // If Firebase says the address is verified but the server still sees an
+   // unverified token, the session needs a fresh sign-in rather than showing
+   // "verify your email" to someone who already did.
+   const verifiedInClient=!!signedInAccount&&!signedInAccount.usesPassword||!!signedInAccount?.emailVerified;
+   result={state:verifiedInClient?'session_expired':'unverified',enrollment:'email_unverified'};
+  }else if(capability.reason==='unauthorized'||capability.status===401){result={state:'session_expired',enrollment:'unknown'};}
+  else if(capability.enrollment==='closed_pilot'||capability.enrollment==='public_beta'||capability.enrollment==='not_enrolled'){result={state:'not_enrolled',enrollment:capability.enrollment};}
+  else{result={state:'error',enrollment:capability.enrollment??'unknown',...(capability.reason==='rate_limited'?{reason:'rate_limited'}:{})};}
+ }catch(error){
+  result={state:'error',enrollment:'unknown'};
+  recordClientError('capability_probe',error);
+ }
+ if(request!==capabilityRequest||!signedIn)return;
+ clearTimeout(capabilitySlowTimer);
+ setAuthSlow(false);
+ setAuthCapability(result);
+ setAuthBusy(null);
+}
+// One handler for the persistent notice actions in the account panel and the
+// dashboard banner. State lives in auth-status.js, so remounting either surface
+// (dashboard routing, language change, another auth event) never loses it.
+async function runAuthAction(action){
+ if(!action)return;
+ if(action==='dismiss'){clearAuthNotice();setAuthActionMessage(null);return;}
+ if(action==='signOut'){
+  try{await withTimeout(signOut(),AUTH_ACTION_TIMEOUT_MS);}
+  catch(error){const key=emailAuthProblem(error);setAuthActionMessage({key});if(key!=='timeout')recordClientError('account_action',error);}
+  return;
+ }
+ if(action==='checkEnrollment'||action==='retryCapability'){await refreshPilotAccess();return;}
+ if(!signedInUid)return;
+ const email=signedInAccount?.email??'';
+ if(action==='resendVerification'){
+  setAuthBusy('verificationSend');setAuthActionMessage(null);
+  try{
+   await withTimeout(accountAction('sendVerification'),AUTH_ACTION_TIMEOUT_MS);
+   setAuthNotice({kind:'verificationSent',uid:signedInUid,email});
+  }catch(error){
+   const key=emailAuthProblem(error);
+   setAuthNotice({kind:'verificationSendFailed',uid:signedInUid,email,reason:key,...(Number.isFinite(error?.retryAfter)?{retryAfter:error.retryAfter}:{})});
+   if(!['tooMany','network','timeout'].includes(key))recordClientError('verification_send',error);
+  }finally{setAuthBusy(null);}
+  return;
+ }
+ if(action==='checkVerification'){
+  setAuthBusy('verificationCheck');setAuthActionMessage(null);
+  let verified=false;
+  try{
+   const next=await withTimeout(accountAction('refreshVerification'),AUTH_ACTION_TIMEOUT_MS);
+   if(next?.emailVerified){
+    verified=true;
+    signedInAccount=next;signedInName=next.displayName;
+    setAuthNotice({kind:'emailVerified',uid:signedInUid,email:next.email||email});
+   }else setAuthActionMessage({key:'stillUnverified'});
+  }catch(error){
+   const key=emailAuthProblem(error);
+   setAuthActionMessage({key,...(Number.isFinite(error?.retryAfter)?{retryAfter:error.retryAfter}:{})});
+   if(!['network','timeout','tooMany'].includes(key))recordClientError('verification_refresh',error);
+  }finally{setAuthBusy(null);}
+  if(verified){
+   renderAccountControls();
+   document.dispatchEvent(new Event('bursyar:identity'));
+   void refreshPilotAccess();
+  }
+ }
+}
+document.addEventListener('bursyar:account-updated',()=>{void refreshAccount();});
+document.addEventListener('bursyar:account-verified',()=>{void refreshAccount({identity:true});});
 // A dashboard address is private. Signed out, it opens the account dialog with
 // a reason instead of silently showing the homepage under a #dashboard URL;
 // signing in from there keeps the address, so the requested view opens.
@@ -722,13 +855,32 @@ window.addEventListener('unhandledrejection',event=>recordClientError('unhandled
 try{render();renderAccountControls();syncPublicRoute({focus:false});revealHashTarget();}catch(error){recordClientError('render',error);showRecoveryCard();}
 onAuthChange(user=>{
  const wasSignedIn=signedIn;
+ const first=!authResolved;
  signedIn=!!user;
  signedInName=typeof user?.displayName==='string'?user.displayName.trim():'';
+ signedInAccount=accountSummary(user);
  if(wasSignedIn&&user?.uid!==signedInUid)document.dispatchEvent(new Event('bursyar:identity'));
  const researchScopeChanged=user?.uid!==signedInUid;
  signedInUid=user?.uid;
  setCurrentAccountId(signedInUid);
  if(researchScopeChanged)document.dispatchEvent(new Event('bursyar:research-scope'));
+ if(signedIn){
+  if(first){
+   // A restored session is not a fresh sign-in: let the capability probe
+   // explain the state instead of claiming success.
+   clearAuthNotice();
+  }else{
+   const pending=authState().notice;
+   if(!pending||pending.uid!==user.uid){
+    setAuthNotice({kind:'signedIn',uid:user.uid,email:signedInAccount?.email??''});
+   }
+  }
+ }else{
+  capabilityRequest++;
+  clearTimeout(capabilitySlowTimer);
+  resetAuthStatus();
+  resetAccountPanelMemory();
+ }
  renderAccountControls();
  // Signing in must not throw away the work in progress: only send the user to
  // the dashboard from the landing page, not from a section they are using.
@@ -737,7 +889,7 @@ onAuthChange(user=>{
  if(!signedIn&&wasSignedIn&&isDashboardRoute(location.hash))history.replaceState(null,'','#top');
  dashboard?.sync(signedIn,true);
  dashboard?.update();
- if(signedIn)ensureMount('dashboard');
+ if(signedIn){void refreshPilotAccess();ensureMount('dashboard');}
  if(!authResolved){authResolved=true;promptDashboardSignIn();}
 }).catch(error=>{
  // Sign-in could not start (offline, blocked script, or not configured). The

@@ -1,0 +1,81 @@
+source	key	english	translation	status	reviewer	correction
+src/public-beta-copy.js	registration	BursYar is in open beta. Anyone can create an account. Private tools open after you verify your email address.	بورس‌یار در مرحلهٔ آزمایشی همگانی است. هر کس می‌تواند حساب بسازد. ابزارهای خصوصی پس از تأیید نشانی ایمیل باز می‌شوند.	PENDING		
+src/public-beta-copy.js	status.checkEnrollment	Check access again	بررسی دوبارهٔ دسترسی	PENDING		
+src/public-beta-copy.js	status.checkingPilot	Checking access for this account…	در حال بررسی دسترسی این حساب…	PENDING		
+src/public-beta-copy.js	status.signedInBody	Your sign-in was accepted. The BursYar server checks access separately.	ورود شما پذیرفته شد. سرور بورس‌یار دسترسی را جداگانه بررسی می‌کند.	PENDING		
+src/public-beta-copy.js	status.linkedBody	Sign-in successful. The BursYar server checks access separately.	ورود موفق بود. سرور بورس‌یار دسترسی را جداگانه بررسی می‌کند.	PENDING		
+src/public-beta-copy.js	status.enrolledTitle	You are signed in	وارد شده‌اید	PENDING		
+src/public-beta-copy.js	status.enrolledBody	Your private tools are ready to use.	ابزارهای خصوصی شما آمادهٔ استفاده است.	PENDING		
+src/public-beta-copy.js	status.notEnrolledTitle	This account cannot open private tools	این حساب نمی‌تواند ابزارهای خصوصی را باز کند	PENDING		
+src/public-beta-copy.js	status.notEnrolledBody	BursYar accepts Google accounts and email accounts with a verified address. Sign out and use one of those, or select “Check access again”.	بورس‌یار حساب گوگل و حساب ایمیلی با نشانی تأییدشده را می‌پذیرد. خارج شوید و با یکی از آن‌ها وارد شوید، یا «بررسی دوبارهٔ دسترسی» را بزنید.	PENDING		
+src/public-beta-copy.js	status.backendErrorTitle	Could not check access	بررسی دسترسی ممکن نشد	PENDING		
+src/public-beta-copy.js	dashboard.accessUnverifiedBody	Your sign-in worked, but your email address is not verified yet. Open the verification link sent to your email, then select “I have verified it”. Your private tools open after that.	ورود شما موفق بود، اما نشانی ایمیل شما هنوز تأیید نشده است. پیوند تأییدی را که به ایمیل شما فرستاده شده باز کنید و سپس «تأیید کرده‌ام» را بزنید. پس از آن ابزارهای خصوصی باز می‌شوند.	PENDING		
+src/public-beta-copy.js	dashboard.accessNotEnrolledTitle	This account cannot open private tools	این حساب نمی‌تواند ابزارهای خصوصی را باز کند	PENDING		
+src/public-beta-copy.js	dashboard.accessNotEnrolledBody	BursYar accepts Google accounts and email accounts with a verified address. Sign out and use one of those, or select “Check access again”.	بورس‌یار حساب گوگل و حساب ایمیلی با نشانی تأییدشده را می‌پذیرد. خارج شوید و با یکی از آن‌ها وارد شوید، یا «بررسی دوبارهٔ دسترسی» را بزنید.	PENDING		
+src/public-beta-copy.js	dashboard.accessCheckingTitle	Checking access…	در حال بررسی دسترسی…	PENDING		
+src/public-beta-copy.js	dashboard.accessCheckingBody	Waiting for the BursYar server to confirm access for this account. If it does not answer, check your connection and try again.	منتظر تأیید دسترسی این حساب از سرور بورس‌یار هستیم. اگر پاسخی نرسید، اتصال خود را بررسی کنید و دوباره تلاش کنید.	PENDING		
+src/public-beta-copy.js	dashboard.accessUnavailableTitle	Access could not be confirmed	دسترسی تأیید نشد	PENDING		
+src/public-beta-copy.js	dashboard.accessUnavailableBody	The dashboard could not check access for this account. Check your connection, then try again.	پیشخوان نتوانست دسترسی این حساب را بررسی کند. اتصال خود را بررسی کنید و دوباره تلاش کنید.	PENDING		
+src/public-beta-copy.js	dashboard.accessAccountNote	Private profile details, data download and deletion open after the server confirms access. Your sign-in and verification settings stay available here.	جزئیات خصوصی پروفایل، دانلود و حذف داده‌ها پس از تأیید دسترسی از سوی سرور باز می‌شوند. تنظیمات ورود و تأیید ایمیل همین‌جا در دسترس است.	PENDING		
+src/public-beta-copy.js	dashboard.profileNotEnrolled	This account cannot open private tools, so no profile is stored for it.	این حساب نمی‌تواند ابزارهای خصوصی را باز کند، پس پروفایلی برای آن ذخیره نمی‌شود.	PENDING		
+src/public-beta-copy.js	signIn.closedPilot	This account cannot open private tools	این حساب نمی‌تواند ابزارهای خصوصی را باز کند	PENDING		
+src/public-beta-copy.js	signIn.notEnrolled	BursYar accepts Google accounts and email accounts with a verified address. Sign in with one of those, then press “Check again”.	بورس‌یار حساب گوگل و حساب ایمیلی با نشانی تأییدشده را می‌پذیرد. با یکی از آن‌ها وارد شوید و سپس «بررسی دوباره» را بزنید.	PENDING		
+src/rate-limit-copy.js	text	Too many requests arrived in a short time, so this one was not carried out. Your saved information is unchanged. Wait a few seconds, then try again.	در زمان کوتاه درخواست‌های زیادی رسید، پس این درخواست انجام نشد. معلومات ذخیره‌شدهٔ شما تغییری نکرده است. چند ثانیه صبر کنید و دوباره تلاش کنید.	PENDING		
+src/legal-routes.js	privacy	Privacy Policy	سیاست حریم خصوصی	PENDING		
+src/legal-routes.js	terms	Terms of Service	شرایط استفاده	PENDING		
+src/legal-routes.js	draft	draft	پیش‌نویس	PENDING		
+src/legal-routes.js	before	Before you create an account, read:	پیش از ساختن حساب، این‌ها را بخوانید:	PENDING		
+src/legal-routes.js	settings	Privacy and terms	حریم خصوصی و شرایط	PENDING		
+src/legal-copy.js	draftTitle	Draft for review only	پیش‌نویس، فقط برای بازبینی	PENDING		
+src/legal-copy.js	draftBody	This text has not been approved and is not a legal agreement. The project owner will publish the final version before BursYar opens to the public.	این متن تأیید نشده است و توافق‌نامهٔ حقوقی نیست. مسئول پروژه نسخهٔ نهایی را پیش از باز شدن بورس‌یار برای همگان منتشر می‌کند.	PENDING		
+src/legal-copy.js	version	Draft version	نسخهٔ پیش‌نویس	PENDING		
+src/legal-copy.js	pendingTitle	Still to be decided by the project owner	مواردی که مسئول پروژه هنوز باید تعیین کند	PENDING		
+src/legal-copy.js	privacy.title	Privacy Policy	سیاست حریم خصوصی	PENDING		
+src/legal-copy.js	privacy.intro	This page describes how the current BursYar software handles your information.	این صفحه توضیح می‌دهد که نرم‌افزار کنونی بورس‌یار با معلومات شما چه می‌کند.	PENDING		
+src/legal-copy.js	privacy.sections.0.0	Your account	حساب شما	PENDING		
+src/legal-copy.js	privacy.sections.0.1.0	Google Firebase handles sign-in. It holds your email address, your name if you give one, and whether your address is verified. BursYar never sees your password.	ورود به حساب را Google Firebase انجام می‌دهد. این سرویس نشانی ایمیل، نام شما در صورت وارد کردن، و وضعیت تأیید نشانی را نگه می‌دارد. بورس‌یار هرگز رمز عبور شما را نمی‌بیند.	PENDING		
+src/legal-copy.js	privacy.sections.1.0	What is stored when you use private tools	آنچه هنگام استفاده از ابزارهای خصوصی ذخیره می‌شود	PENDING		
+src/legal-copy.js	privacy.sections.1.1.0	Your education profile and any personal details you add.	پروفایل تحصیلی و هر مشخصات شخصی که اضافه کنید.	PENDING		
+src/legal-copy.js	privacy.sections.1.1.1	The text of documents you choose to save, up to 10. PDF files and images are read in your browser, and the original file is not uploaded.	متن سندهایی که خودتان ذخیره می‌کنید، حداکثر ۱۰ سند. فایل‌های PDF و تصویر در مرورگر شما خوانده می‌شوند و فایل اصلی فرستاده نمی‌شود.	PENDING		
+src/legal-copy.js	privacy.sections.1.1.2	Your application plans, notes, tasks and saved scholarships.	پلان‌های درخواست، یادداشت‌ها، کارها و بورسیه‌های ذخیره‌شدهٔ شما.	PENDING		
+src/legal-copy.js	privacy.sections.1.1.3	Requests you make to have a document verified.	درخواست‌هایی که برای تأیید یک سند ثبت می‌کنید.	PENDING		
+src/legal-copy.js	privacy.sections.2.0	What stays in this browser	آنچه در این مرورگر می‌ماند	PENDING		
+src/legal-copy.js	privacy.sections.2.1.0	Your language choice, saved scholarships, and a copy of your plans so they work without a connection. Clearing your browser data removes them from this device.	انتخاب زبان، بورسیه‌های ذخیره‌شده و نسخه‌ای از پلان‌های شما تا بدون اتصال هم کار کنند. پاک کردن داده‌های مرورگر آن‌ها را از این دستگاه حذف می‌کند.	PENDING		
+src/legal-copy.js	privacy.sections.3.0	Scholarship pages you ask BursYar to read	صفحه‌های بورسیه که از بورس‌یار می‌خواهید بخواند	PENDING		
+src/legal-copy.js	privacy.sections.3.1.0	The BursYar server opens the public web address you enter and returns its text to you. Your documents are not sent to that website.	سرور بورس‌یار نشانی عمومی را که وارد می‌کنید باز می‌کند و متن آن را به شما نشان می‌دهد. سندهای شما به آن وب‌سایت فرستاده نمی‌شود.	PENDING		
+src/legal-copy.js	privacy.sections.4.0	Services that run BursYar	سرویس‌هایی که بورس‌یار را اجرا می‌کنند	PENDING		
+src/legal-copy.js	privacy.sections.4.1.0	Google Firebase provides sign-in. Vercel serves the website, Render runs the server, and private records are kept in a database on Supabase or on the server’s own disk. These services can process technical data such as your network address.	Google Firebase ورود را فراهم می‌کند. Vercel وب‌سایت را ارائه می‌کند، Render سرور را اجرا می‌کند و سوابق خصوصی در پایگاه دادهٔ Supabase یا روی دیسک خود سرور نگه‌داری می‌شود. این سرویس‌ها ممکن است داده‌های فنی مانند نشانی شبکهٔ شما را پردازش کنند.	PENDING		
+src/legal-copy.js	privacy.sections.5.0	Your choices	انتخاب‌های شما	PENDING		
+src/legal-copy.js	privacy.sections.5.1.0	In Account settings you can download a copy of your data or delete it. Deletion removes your profile, documents, plans, saved scholarships and verification requests from the BursYar database. It does not delete your sign-in account.	در تنظیمات حساب می‌توانید نسخه‌ای از داده‌های خود را دانلود یا آن‌ها را حذف کنید. حذف، پروفایل، سندها، پلان‌ها، بورسیه‌های ذخیره‌شده و درخواست‌های تأیید را از پایگاه دادهٔ بورس‌یار پاک می‌کند، اما حساب ورود شما را حذف نمی‌کند.	PENDING		
+src/legal-copy.js	privacy.pending.0	Who is responsible for BursYar, and how to contact them	چه کسی مسئول بورس‌یار است و چگونه می‌توان با او تماس گرفت	PENDING		
+src/legal-copy.js	privacy.pending.1	How long information and backups are kept	معلومات و نسخه‌های پشتیبان چه مدت نگه‌داری می‌شوند	PENDING		
+src/legal-copy.js	privacy.pending.2	The legal basis for using your information, and the rules for students under 18	مبنای حقوقی استفاده از معلومات شما و قواعد مربوط به دانشجویان زیر ۱۸ سال	PENDING		
+src/legal-copy.js	privacy.pending.3	Which countries your information is processed in	معلومات شما در کدام کشورها پردازش می‌شود	PENDING		
+src/legal-copy.js	privacy.pending.4	How to delete the sign-in account itself	چگونه می‌توان خود حساب ورود را حذف کرد	PENDING		
+src/legal-copy.js	terms.title	Terms of Service	شرایط استفاده	PENDING		
+src/legal-copy.js	terms.intro	This page describes what BursYar does and does not do.	این صفحه توضیح می‌دهد که بورس‌یار چه کاری می‌کند و چه کاری نمی‌کند.	PENDING		
+src/legal-copy.js	terms.sections.0.0	What BursYar is	بورس‌یار چیست	PENDING		
+src/legal-copy.js	terms.sections.0.1.0	BursYar helps you read scholarship requirements and compare them with information you provide. It does not award scholarships, submit applications or decide admission.	بورس‌یار کمک می‌کند شرایط بورسیه را بخوانید و با معلوماتی که خودتان می‌دهید مقایسه کنید. بورس‌یار بورسیه نمی‌دهد، درخواست ارسال نمی‌کند و دربارهٔ پذیرش تصمیم نمی‌گیرد.	PENDING		
+src/legal-copy.js	terms.sections.1.0	Check the official source	منبع رسمی را بررسی کنید	PENDING		
+src/legal-copy.js	terms.sections.1.1.0	Deadlines and requirements can change. Always confirm them on the official website before you apply. A result marked unknown means that BursYar does not have enough evidence.	مهلت‌ها و شرایط ممکن است تغییر کنند. پیش از درخواست، همیشه آن‌ها را در وب‌سایت رسمی تأیید کنید. نتیجهٔ «نامشخص» یعنی بورس‌یار شواهد کافی ندارد.	PENDING		
+src/legal-copy.js	terms.sections.2.0	Your information	معلومات شما	PENDING		
+src/legal-copy.js	terms.sections.2.1.0	Add only information about yourself, or that you are allowed to use. You are responsible for checking text that was read from a document.	فقط معلومات خودتان یا معلوماتی را که اجازهٔ استفاده از آن را دارید وارد کنید. بررسی متنی که از سند خوانده شده بر عهدهٔ شماست.	PENDING		
+src/legal-copy.js	terms.sections.3.0	Fair use	استفادهٔ منصفانه	PENDING		
+src/legal-copy.js	terms.sections.3.1.0	BursYar limits how many requests an account can make in a short time, so the service stays available to everyone. Do not try to open another person’s records or disrupt the service.	بورس‌یار شمار درخواست‌های هر حساب در زمان کوتاه را محدود می‌کند تا سرویس برای همه در دسترس بماند. برای باز کردن سوابق دیگران یا مختل کردن سرویس تلاش نکنید.	PENDING		
+src/legal-copy.js	terms.sections.4.0	Beta service	سرویس آزمایشی	PENDING		
+src/legal-copy.js	terms.sections.4.1.0	The service can be changed, paused or returned to invitation-only access. Download a copy of anything you need to keep.	این سرویس ممکن است تغییر کند، متوقف شود یا دوباره فقط با دعوت در دسترس باشد. از هر چیزی که لازم دارید نسخه‌ای دانلود کنید.	PENDING		
+src/legal-copy.js	terms.pending.0	The name and address of the operator	نام و نشانی گردانندهٔ سرویس	PENDING		
+src/legal-copy.js	terms.pending.1	The law that applies, and how disputes are handled	قانون حاکم و شیوهٔ رسیدگی به اختلاف	PENDING		
+src/legal-copy.js	terms.pending.2	Limits of responsibility	حدود مسئولیت	PENDING		
+src/legal-copy.js	terms.pending.3	Minimum age and guardian consent	حداقل سن و رضایت سرپرست	PENDING		
+src/legal-copy.js	terms.pending.4	How accounts can be suspended or closed	شیوهٔ تعلیق یا بستن حساب‌ها	PENDING		
+src/research-status.js	copy.roundClosed	This round is closed. The record is kept for reference; it is not an open opportunity.	این دور بسته شده است. این مورد فقط برای مراجعه نگه داشته شده و فرصت باز نیست.	PENDING		
+src/research-status.js	copy.unavailableTitle	Not available for assessment now	اکنون برای ارزیابی در دسترس نیست	PENDING		
+src/research-status.js	copy.opportunityClosed	The application deadline has passed.	مهلت درخواست گذشته است.	PENDING		
+src/research-status.js	copy.evidenceDue	Our reading of the official page is out of date. This does not mean the scholarship has closed; check the official page.	بازبینی ما از صفحهٔ رسمی کهنه شده است. این به معنی بسته شدن بورسیه نیست؛ صفحهٔ رسمی را ببینید.	PENDING		
+src/research-status.js	notes.chevening-2027	The Afghanistan country page opened as “not found” on 24 December 2026. When it was last readable, on 16 December 2026, it said the programme in Afghanistan was closed.	صفحهٔ افغانستان در ۲۴ دسمبر ۲۰۲۶ پیدا نشد. آخرین بار که این صفحه باز شد، در ۱۶ دسمبر ۲۰۲۶، نوشته بود که برنامه در افغانستان بسته است.	PENDING		
+src/research-status.js	notes.yenching-2027	The deadline for international applicants was extended to 12:00 noon on 1 December 2026 and has passed.	مهلت متقاضیان بین‌المللی تا ساعت ۱۲ ظهر ۱ دسمبر ۲۰۲۶ تمدید شد و گذشته است.	PENDING		
+src/research-status.js	notes.sfu-communication-phd-2027	The page prints 15 January 2027, but its search description still says 3 January. Confirm the date with the school, or apply before 3 January.	در صفحه ۱۵ جنوری ۲۰۲۷ نوشته شده، اما توضیح جستجوی آن هنوز ۳ جنوری را نشان می‌دهد. تاریخ را از دانشگاه بپرسید یا پیش از ۳ جنوری درخواست دهید.	PENDING		
+src/research-status.js	notes.mmeg-us-canada	The page says applications are taken between 15 September and 15 January, 11:59pm Eastern Standard Time. It prints no year.	صفحه می‌گوید درخواست‌ها از ۱۵ سپتمبر تا ۱۵ جنوری، ساعت ۱۱:۵۹ شب به وقت شرق امریکا، پذیرفته می‌شود. سال نوشته نشده است.	PENDING		
+src/research-status.js	notes.nyuad-2027	The page lists 1 January (Early Decision II) and 5 January (Regular Decision), 11:59pm EST. It prints no year.	صفحه ۱ جنوری (Early Decision II) و ۵ جنوری (Regular Decision)، ساعت ۱۱:۵۹ شب به وقت شرق امریکا، را نشان می‌دهد. سال نوشته نشده است.	PENDING		
+src/research-status.js	notes.auaf-online	The page says the Fall 2027 application is not yet available. The Spring 2027 MBA priority deadline was 1 October 2026; later applications may still be considered until the group is full.	صفحه می‌گوید فورم خزان ۲۰۲۷ هنوز در دسترس نیست. مهلت اولویت MBA بهار ۲۰۲۷ در ۱ اکتوبر ۲۰۲۶ بود؛ درخواست‌های بعدی شاید تا پر شدن گروه بررسی شوند.	PENDING		

@@ -1,0 +1,113 @@
+{
+  "mission": "Mission 29 — reconciled during Mission 31",
+  "repository": "AfghanistanianHub/BursYar",
+  "auditedSnapshot": "691bc002e412ad19a5eba8ce337f627cccdd4911",
+  "auditSource": "Google AI Studio localization audit, supplied as an attachment to Mission 31",
+  "status": "PENDING_HUMAN_REVIEW",
+  "humanApprovalClaimed": false,
+  "reconstructedManifest": true,
+  "note": "The attached audit's patch manifest was truncated inside its last records. This manifest is reconstructed from the audit's complete 287-row comparison table: every accepted revision below was confirmed against the Mission 27 and Mission 31 source before it was applied. Rows Mission 31 had already repaired keep the Mission 31 text; rows where the audit proposed پوهنتون for Persian are adjusted to the owner decision (Persian دانشگاه, Pashto پوهنتون).",
+  "counts": {
+    "auditedFiles": 117,
+    "auditedEntries": 287,
+    "proposedRevisions": 112,
+    "preservationRecommendations": 175,
+    "unregisteredFindings": 34,
+    "registeredPendingBefore": 304,
+    "registeredPendingAfter": 314
+  },
+  "patches": [
+    {
+      "id": "M31-P05",
+      "fromAudit": "U01",
+      "severity": "critical",
+      "file": "src/verifications.js",
+      "key": "verificationCopy.ps.referenceHint",
+      "before": "یوازې که د صادرونکي تایید بهیر ورته اړتیا ولري. له غوښتنې سره ساتل کېږي تر څو بیا یې ولیکئ.",
+      "after": "یوازې که د صادرونکي تایید بهیر ورته اړتیا ولري. له غوښتنې سره ساتل کېږي تر څو بیا یې ونه لیکئ.",
+      "reason": "بیا یې ولیکئ reads as a command to enter it again, the opposite of the English promise."
+    },
+    {
+      "id": "M31-P06",
+      "fromAudit": "U05",
+      "severity": "high",
+      "file": "src/verifications.js",
+      "key": "verificationCopy.ps.verifiedLocked",
+      "before": "د صادرونکي تاییدشوی پایله لغوه کېدلی نشي.",
+      "after": "د صادرونکي تایید شوې پایله لغوه کېدای نه شي.",
+      "reason": "پایله is feminine; the adjective and the verb agree with it."
+    },
+    {
+      "id": "M31-P07",
+      "fromAudit": "rows 104, 106, 108, 109, 119, 121 and U03",
+      "severity": "high",
+      "file": "src/dashboard-copy.js",
+      "keys": [
+        "dashboardCopy.fa.planSupply",
+        "dashboardCopy.fa.planReturnNote",
+        "dashboardCopy.ps.planStatusSubmitted",
+        "dashboardCopy.ps.planStatusAdmission",
+        "dashboardCopy.ps.planStatusNote",
+        "dashboardCopy.ps.planEvidence.degree_document"
+      ],
+      "before": "افزودن یا اصلاح این مدرک / در حال افزودن مدرک برای / ستاسو په وینا ولېږل شو / ستاسو په وینا منل تایید شول / منل نه تاییدوي / د سند سند یا ترانسکریپټ",
+      "after": "افزودن یا اصلاح این شواهد / در حال افزودن شواهد برای / ستاسو په وینا وسپارل شو / ستاسو په وینا شمولیت تایید شو / شمولیت نه تاییدوي / تحصیلي سند یا ترانسکریپټ",
+      "reason": "Evidence is not a document; the duplicated سند is removed; submission and admission use the plan-record verbs."
+    },
+    {
+      "id": "M31-P08",
+      "fromAudit": "row 168",
+      "severity": "medium",
+      "file": "src/gap-actions.js",
+      "key": "actionText.fa.check_stated_minimum",
+      "before": "مدرک شما پایین‌تر از حداقل اعلام‌شده در این منبع است.",
+      "after": "سابقهٔ تحصیلی شما پایین‌تر از حداقل اعلام‌شده در این منبع است.",
+      "reason": "The English sentence addresses the student's record, not a document."
+    },
+    {
+      "id": "M31-P09",
+      "fromAudit": "rows 092, U11, U12",
+      "severity": "critical",
+      "file": "src/research-copy.js",
+      "keys": ["researchCopy.fa.eligibilityEligible", "researchCopy.ps.eligibilityEligible"],
+      "before": "شرایط پذیرش متقاضیان افغان ... / کتل شوې ده",
+      "after": "واجد شرایط بودن متقاضیان افغان ... / کتل شوی دی",
+      "reason": "شرایط پذیرش means admission conditions; واجد شرایط بودن is applicant eligibility and matches the registry. وړتوب is masculine, so کتل شوی دی."
+    },
+    {
+      "id": "M31-P10",
+      "fromAudit": "U04",
+      "severity": "high",
+      "file": "src/home-shell.js",
+      "key": "homeShell.navLabel (ps)",
+      "before": "اصلي تګلاره",
+      "after": "اصلي لارښود",
+      "reason": "تګلاره means policy or strategy; the aria-label names the main navigation landmark."
+    },
+    {
+      "id": "M31-P11",
+      "fromAudit": "U02",
+      "severity": "high",
+      "file": "src/sign-in-action.js",
+      "key": "signInActionCopy.ps.checking",
+      "before": "دا حساب کتنل کېږي…",
+      "after": "دا حساب کتل کېږي…",
+      "reason": "Spelling typo in a status line."
+    }
+  ],
+  "preserved": {
+    "rows": 175,
+    "note": "Every preservation recommendation keeps the shipped translation. None was edited. Every row remains PENDING_HUMAN_REVIEW."
+  },
+  "terminologyDecision": {
+    "persianUniversity": "دانشگاه",
+    "pashtoUniversity": "پوهنتون",
+    "kabulUniversityPersian": "دانشگاه کابل",
+    "kabulUniversityPashto": "کابل پوهنتون",
+    "adjustedAuditRows": "Mission 29 rows that proposed پوهنتون in Persian keep دانشگاه, e.g. radboud-2027: فیس تحصیلی ۲٬۷۷۱ یورو موقت است: دانشگاه می‌گوید این مبلغ هنوز باید تأیید شود."
+  },
+  "remaining": {
+    "deferred": "Mission 29 proposals that rewrite settled terminology listed in TERMINOLOGY-REGISTER.md (داشبورد/پیشخوان, پیوند/لینک, ایمیل/آدرس ایمیل, پلان/گام, GPA words, کشور spellings) stay reviewer decisions and were not substituted globally.",
+    "unregistered": "Strings outside the registry that were not part of the semantic fixes remain listed under unregisteredChecks in docs/mission31/review-notes.json; they are not claimed as registered."
+  }
+}

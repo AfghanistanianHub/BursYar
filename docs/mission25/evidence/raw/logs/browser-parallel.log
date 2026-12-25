@@ -1,0 +1,18 @@
+Port 5173 is in use, trying another one...
+case fa 320px
+case en 320px
+case fa 390px
+case en 390px
+case fa 768px
+case en 768px
+case fa 1280px
+case en 1280px
+case en 1440px
+case fa 1440px
+Port 5173 is in use, trying another one...
+case ps 320px
+case ps 390px
+case ps 768px
+case ps 1280px
+case ps 1440px
+{"event":"browser_parallel","passed":true,"cases":15,"wallSeconds":276,"slowest":[{"language":"en","width":390,"ms":46167},{"language":"fa","width":390,"ms":44250},{"language":"ps","width":390,"ms":33726}]}

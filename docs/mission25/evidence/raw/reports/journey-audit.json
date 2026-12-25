@@ -1,0 +1,273 @@
+{
+  "mode": "BROWSER_WITH_MOCK_IDENTITY_AND_REAL_LOCAL_API",
+  "liveInference": false,
+  "liveGoogleSignIn": false,
+  "generatedAt": "2026-12-22T02:05:27.789Z",
+  "consoleErrors": [],
+  "cases": [
+    {
+      "id": "D01",
+      "step": "sign-in lands on dashboard instead of the work in progress",
+      "status": "observation",
+      "detail": "hash=#dashboard; site visible=false; dashboard visible=true"
+    },
+    {
+      "id": "D02",
+      "step": "dashboard has a working route back to the site",
+      "status": "pass",
+      "detail": "back to #top with site visible; open disclosures=none"
+    },
+    {
+      "id": "J01",
+      "step": "homepage renders a headline and its two start actions",
+      "status": "pass",
+      "detail": "2 actions; h1=\"Start with the documents you have.\""
+    },
+    {
+      "id": "A01",
+      "step": "the account dialog shows the signed-in Google display name",
+      "status": "pass",
+      "detail": "Signed in as: Synthetic Student"
+    },
+    {
+      "id": "J02",
+      "step": "\"Get started\" entry is reachable and the link resolves",
+      "status": "pass",
+      "detail": "#documents-mount target present; header CTA hidden while signed in (Dashboard replaces it)"
+    },
+    {
+      "id": "J02b",
+      "step": "\"Assess eligibility\" reveals the assessment instead of a collapsed summary",
+      "status": "pass",
+      "detail": "lazy illustration mounted and its disclosure opened"
+    },
+    {
+      "id": "J02c",
+      "step": "re-selecting the same eligibility link reopens its disclosure",
+      "status": "pass",
+      "detail": "same-hash click reopened the disclosure"
+    },
+    {
+      "id": "J03",
+      "step": "every in-page link resolves to an element that exists",
+      "status": "pass",
+      "detail": "all anchors resolve"
+    },
+    {
+      "id": "J04",
+      "step": "every [data-open] disclosure target exists",
+      "status": "pass",
+      "detail": "all disclosure targets resolve"
+    },
+    {
+      "id": "J05",
+      "step": "guided \"prepare my profile\" opens the workspace it points at",
+      "status": "pass",
+      "detail": "workspace disclosure opened and profile target is visible"
+    },
+    {
+      "id": "J06",
+      "step": "hero document CTA opens the document workflow",
+      "status": "pass",
+      "detail": "documents section visible"
+    },
+    {
+      "id": "J07",
+      "step": "signed-in document upload reaches a review step",
+      "status": "pass",
+      "detail": "2 claim(s); status=\"\""
+    },
+    {
+      "id": "J08",
+      "step": "evidence review applies accepted claims and updates the profile",
+      "status": "pass",
+      "detail": "degree field=\"bachelor\"; status=\"Profile updated. Claims remain unverified.\""
+    },
+    {
+      "id": "J07b",
+      "step": "a PDF with a text layer opens the review-and-correct preview before anything is saved",
+      "status": "pass",
+      "detail": "stage=extract; preview has the PDF text; library unchanged (1)"
+    },
+    {
+      "id": "J07c",
+      "step": "the corrected preview text is what gets saved, not the raw extraction",
+      "status": "pass",
+      "detail": "claim GPA 3.6/4; provenance \"Text read locally from a PDF\"; library 1→2"
+    },
+    {
+      "id": "J07d",
+      "step": "approving the PDF claim saves a declared, unverified GPA fact",
+      "status": "pass",
+      "detail": "stage=save; panel 3.6/4; server fact document_extracted, not_verified"
+    },
+    {
+      "id": "J07e",
+      "step": "a PDF with no readable text offers manual transcription instead of inventing content",
+      "status": "pass",
+      "detail": "stage=extract; empty editable preview; status=\"OCR could not read this scan. Type or paste the visible text below. Th\""
+    },
+    {
+      "id": "J07f",
+      "step": "manual transcription is saved and recorded as a transcription, not OCR",
+      "status": "pass",
+      "detail": "provenance \"Your manual transcription of a PDF\"; stored method manual_transcription_from_pdf; GPA fact 3.2"
+    },
+    {
+      "id": "J09",
+      "step": "profile save persists approved declarations",
+      "status": "pass",
+      "detail": "Profile saved. Your declarations are not issuer verification."
+    },
+    {
+      "id": "J10",
+      "step": "eligibility assessment is reachable and computes a verdict",
+      "status": "pass",
+      "detail": "\"Listed requirements met (not verified)\" · 2 requirement row(s)"
+    },
+    {
+      "id": "J11",
+      "step": "hypothetical score comparison produces a scenario result",
+      "status": "pass",
+      "detail": "Hypothetical result — not your verified profile: Listed requirements met (not verified)"
+    },
+    {
+      "id": "J12",
+      "step": "deterministic Barrier PathFinder evaluates a reviewed scholarship",
+      "status": "pass",
+      "detail": "status=\"Meets reviewed requirements only\"; next=\"Next: verify current policy and submit documents through the instituti\""
+    },
+    {
+      "id": "J13",
+      "step": "saving a scholarship from discovery is reflected in saved results",
+      "status": "pass",
+      "detail": "save toggled locally"
+    },
+    {
+      "id": "J14",
+      "step": "dashboard entry opens the signed-in dashboard",
+      "status": "pass",
+      "detail": "next step=\"Every saved step is complete\""
+    },
+    {
+      "id": "J15",
+      "step": "dashboard documents route shows the saved document",
+      "status": "pass",
+      "detail": "31 library option(s)"
+    },
+    {
+      "id": "J16",
+      "step": "dashboard saved route lists the saved scholarship",
+      "status": "pass",
+      "detail": "1 saved item(s)"
+    },
+    {
+      "id": "J16b",
+      "step": "the saved page offers the clear action its privacy note promises",
+      "status": "pass",
+      "detail": "cleared 1 item(s); status=\"Saved scholarships were cleared from this browser.\""
+    },
+    {
+      "id": "J17",
+      "step": "dashboard assessments route carries the assessment tools",
+      "status": "pass",
+      "detail": "assistant and PathFinder mounted"
+    },
+    {
+      "id": "J18",
+      "step": "dashboard account route offers privacy actions",
+      "status": "pass",
+      "detail": "export and delete present"
+    },
+    {
+      "id": "J19",
+      "step": "a dashboard deep link survives a reload",
+      "status": "pass",
+      "detail": "deep link rendered documents view"
+    },
+    {
+      "id": "J20",
+      "step": "signing out restores the public site and clears the dashboard route",
+      "status": "pass",
+      "detail": "hash=#top"
+    },
+    {
+      "id": "J21",
+      "step": "returning to the site restores the document workflow in place",
+      "status": "pass",
+      "detail": "documents workflow restored"
+    },
+    {
+      "id": "J22",
+      "step": "analysis failure shows an honest error and a deterministic recovery path",
+      "status": "pass",
+      "detail": "error=\"Sign in with an approved demo account.Reference: 401Open det\"; fallback opened"
+    },
+    {
+      "id": "G01",
+      "step": "guest stays on the site instead of an empty dashboard",
+      "status": "pass",
+      "detail": "public site shown, dashboard entry hidden"
+    },
+    {
+      "id": "G02",
+      "step": "guest document upload: what the user is told and offered",
+      "status": "observation",
+      "detail": "upload disabled=true; status=\"Sign in with an approved demo account before accessing private documents.\"; in-panel sign-in actions=2"
+    },
+    {
+      "id": "G03",
+      "step": "guest profile save: what the user is told and offered",
+      "status": "observation",
+      "detail": "status=\"save disabled for guest; \"; in-panel sign-in actions=2"
+    },
+    {
+      "id": "G04",
+      "step": "guest can still use the offline eligibility illustration",
+      "status": "pass",
+      "detail": "Cannot determine: information missing or unsupported"
+    },
+    {
+      "id": "G05",
+      "step": "guest saving a scholarship: where the saved result can be found",
+      "status": "observation",
+      "detail": "saved locally; dashboard entry reachable=false"
+    },
+    {
+      "id": "G06",
+      "step": "guest visiting a private dashboard route sees the public site, not a blank page",
+      "status": "pass",
+      "detail": "site shown; pending route kept=#dashboard/documents"
+    },
+    {
+      "id": "G06b",
+      "step": "signing in from a private dashboard deep link opens that dashboard view",
+      "status": "pass",
+      "detail": "dashboard documents view opened at #dashboard/documents"
+    },
+    {
+      "id": "G07",
+      "step": "a signed-out visitor can sign in from the document panel without losing the workflow",
+      "status": "pass",
+      "detail": "2 claim(s) after in-place sign-in at #documents-mount"
+    },
+    {
+      "id": "L-fa",
+      "step": "the in-panel sign-in recovery is localized and does not overflow (fa)",
+      "status": "pass",
+      "detail": "\"برای ادامه وارد شوید\""
+    },
+    {
+      "id": "L-ps",
+      "step": "the in-panel sign-in recovery is localized and does not overflow (ps)",
+      "status": "pass",
+      "detail": "\"د دوام لپاره ننوځئ\""
+    },
+    {
+      "id": "N01",
+      "step": "no page renders a broken SVG icon or logs a console error",
+      "status": "pass",
+      "detail": "no malformed icon paths; no console errors"
+    }
+  ]
+}

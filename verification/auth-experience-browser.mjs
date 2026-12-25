@@ -17,6 +17,7 @@ import {getAuth} from 'firebase-admin/auth';
 import {DocumentStore} from '../engine/documents.js';
 import {createInferenceServer} from '../engine/http.js';
 import {authCopy} from '../src/auth-copy.js';
+import {signInActionCopy} from '../src/sign-in-action.js';
 import {dashboardCopy} from '../src/dashboard-copy.js';
 
 const projectId = 'demo-bursyar';
@@ -169,7 +170,7 @@ try {
   await adminAuth.setCustomUserClaims(user.uid, {bursyarDemo: true});
   await controls.locator('[data-action="check-verification"]').click();
   await expect(controls.getByRole('status')).toHaveText(t.stillUnverified);
-  await expect(page.locator('#student-dashboard .dashboard-steps')).toContainText(dashboardCopy[language].profileNotEnrolled, {timeout: 15000});
+  await expect(page.locator('#student-dashboard .dashboard-access[data-access-state="unverified"]')).toContainText(dashboardCopy[language].accessUnverifiedBody, {timeout: 15000});
   const meBefore = await page.evaluate(async () => (await import('/src/auth.js')).getAccountCapability());
   ok(meBefore.enrolled === false && meBefore.enrollment === 'email_unverified', `${language}: server reports email_unverified`);
   await applyCode(await oob(email, 'VERIFY_EMAIL'));
@@ -178,7 +179,8 @@ try {
   await expect(controls.getByRole('status')).toHaveText(t.nowVerified);
   // The dashboard that was open before verification must not keep saying the
   // account is not enrolled once the address is verified.
-  await expect(page.locator('#student-dashboard .dashboard-steps')).not.toContainText(dashboardCopy[language].profileNotEnrolled, {timeout: 15000});
+  await expect(page.locator('#student-dashboard .dashboard-access')).toHaveCount(0, {timeout: 15000});
+  await expect(page.locator('#student-dashboard .dashboard-steps')).toBeVisible({timeout: 15000});
   ok(true, `${language}: dashboard reloads private data after verification`);
   const meAfter = await page.evaluate(async () => (await import('/src/auth.js')).getAccountCapability());
   ok(meAfter.enrolled === true, `${language}: verified + server claim = enrolled, without signing in again`);
@@ -195,6 +197,9 @@ try {
   await expect(page.locator('#student-dashboard .privacy-block')).toHaveCount(2);
   await expect(page.locator('#account-delete-title')).toHaveText(t.deleteTitle);
   await expect(page.locator('.dashboard-personal-details input[autocomplete="given-name"]')).toBeVisible();
+  await noOverflow(security, `${language}/phone account settings`);
+  const accountNameLabel = await page.locator('[data-account-name-label]').textContent();
+  ok(!/Google|گوگل|ګوګل/.test(accountNameLabel), `${language}: a password account is not labelled as a Google account`);
   await page.waitForTimeout(800);
   await shot(page, `${language}-phone-7-account-settings`);
   await page.setViewportSize(viewports.desktop);
@@ -203,6 +208,25 @@ try {
   await page.setViewportSize(viewports.phone);
   const axeSettings = await new AxeBuilder({page}).include('#student-dashboard .dashboard-panel').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   assert.deepEqual(axeSettings.violations.map(v => `${v.id}:${v.nodes.length}`), [], `axe ${language} settings`); axeScans++;
+  // Display name is editable in account settings. Save it, reload, and prove
+  // the session and the new name are restored from Firebase.
+  const editedName = language === 'en' ? 'Mariam Ahmadi Edited' : language === 'fa' ? 'مریم احمدی ویرایش' : 'مریم احمدی سمون';
+  const nameInput = security.locator('[data-account="display-name"]');
+  await expect(nameInput).toHaveValue(language === 'en' ? 'Mariam Ahmadi' : 'مریم احمدی');
+  await nameInput.fill(editedName);
+  await security.locator('[data-account="save-display-name"]').click();
+  await expect(security.getByRole('status')).toHaveText(t.displayNameSaved);
+  ok((await adminAuth.getUserByEmail(email)).displayName === editedName, `${language}: display name is saved on the account`);
+  ok(await page.evaluate(() => localStorage.getItem('bursyar:keep-signed-in')) === null, `${language}: default session is browser-session only`);
+  await expect(controls.locator('.bx-account-identity')).toContainText(editedName);
+  await expect(page.locator('[data-account-google]')).toHaveText(editedName);
+  await page.reload();
+  await expect(page.locator('#student-dashboard')).toBeVisible({timeout: 20000});
+  await expect(security).toBeVisible({timeout: 15000});
+  await expect(security.locator('[data-account="display-name"]')).toHaveValue(editedName);
+  ok(new URL(page.url()).hash === '#dashboard/account', `${language}: reload restores the private account route`);
+  await expect(controls.locator('.bx-account-identity')).toContainText(editedName);
+  ok(errors.length === 0, `${language}: no page errors after reload (${errors.join(' | ')})`);
   // Change-password link from settings.
   await security.locator('[data-account="change-password"]').click();
   await expect(security.getByRole('status')).toHaveText(t.passwordLinkSent(email));
@@ -266,12 +290,20 @@ try {
   const googleMe = await page.evaluate(async () => (await import('/src/auth.js')).getAccountCapability());
   ok(googleMe.authenticated && googleMe.enrolled === false && googleMe.enrollment === 'closed_pilot', 'a Firebase Google account alone is not enrolled');
   await shot(page, 'en-desktop-9-google-signed-in');
-  await controls.locator('.bx-auth-settings').click();
+  // Denied pilot enrolment: the dashboard is reachable, but private storage
+  // must explain the refusal instead of looking empty or broken.
+  await page.evaluate(() => { location.hash = 'dashboard/documents'; });
+  await expect(page.locator('#student-dashboard')).toBeVisible({timeout: 15000});
+  await expect(page.locator('#student-dashboard .dashboard-access[data-access-state="not_enrolled"]')).toContainText(dashboardCopy.en.accessNotEnrolledBody, {timeout: 15000});
+  await expect(page.locator('#student-dashboard .dashboard-access a[href="#documents-mount"], #student-dashboard .dashboard-access button')).toHaveCount(0);
+  await expect(page.locator('#student-dashboard .dashboard-access a[href="#research-explorer-mount"]')).toBeVisible();
+  await shot(page, 'en-desktop-9b-google-not-enrolled');
+  await page.evaluate(() => { location.hash = 'dashboard/account'; });
   const security = page.locator('#student-dashboard .dashboard-security');
   await expect(security).toBeVisible({timeout: 15000});
   await expect(security.locator('dd').nth(0)).toHaveText(t.connected);
   await expect(security.locator('dd').nth(1)).toHaveText(t.notConnected);
-  await expect(security.locator('.privacy-note').first()).toHaveText(t.noPasswordNote);
+  await expect(security.locator('p.privacy-note', {hasText: t.noPasswordNote})).toBeVisible();
   await expect(security.locator('[data-account="change-password"]')).toHaveCount(0);
   await page.waitForTimeout(600);
   await shot(page, 'en-desktop-10-google-account-settings');
@@ -279,7 +311,47 @@ try {
   await expect(page.locator('#student-dashboard')).toBeHidden({timeout: 15000});
   const after = await page.evaluate(async () => (await import('/src/auth.js')).getAccountCapability());
   ok(after.authenticated === false, 'signing out ends the session');
+  // Switch to a different account in the same tab: the verified email account
+  // from the English flow signs in without any Google state carrying over.
+  const switchDialog = await openDialog(page);
+  await switchDialog.locator('input[type="email"]').fill('student.en@example.test');
+  await switchDialog.locator('input[autocomplete="current-password"]').fill('long pass phrase en 2027');
+  await switchDialog.locator('.bx-auth-submit').click();
+  await expect(page.locator('#student-dashboard')).toBeVisible({timeout: 15000});
+  const switchedAccount = page.locator('#student-dashboard .dashboard-account');
+  if (!(await switchedAccount.evaluate(el => el.open))) await switchedAccount.locator('summary').click();
+  const switched = page.locator('#account-controls');
+  await expect(switched.locator('.bx-account-identity')).toContainText('Mariam Ahmadi Edited');
+  const switchedMe = await page.evaluate(async () => (await import('/src/auth.js')).getAccountCapability());
+  ok(switchedMe.authenticated === true && switchedMe.enrolled === true, 'switching to the email account uses that account, not the Google one');
+  await switched.locator('button.bx-auth-primary').click();
+  await expect(page.locator('#student-dashboard')).toBeHidden({timeout: 15000});
   ok(errors.length === 0, `no page errors in the Google flow (${errors.join(' | ')})`);
+  await context.close();
+ }
+
+ // ---------- Keep me signed in, session restore and sign-out ----------
+ {
+  const {page, context, errors} = await newPage('en', viewports.phone);
+  const dialog = await openDialog(page);
+  const keep = dialog.locator('input[type="checkbox"]');
+  await expect(keep).not.toBeChecked();
+  await keep.check();
+  await dialog.locator('input[type="email"]').fill('student.en@example.test');
+  await dialog.locator('input[autocomplete="current-password"]').fill('long pass phrase en 2027');
+  await dialog.locator('.bx-auth-submit').click();
+  await expect(page.locator('#student-dashboard')).toBeVisible({timeout: 15000});
+  ok(await page.evaluate(() => localStorage.getItem('bursyar:keep-signed-in')) === 'true', 'the opt-in preference is stored for local persistence');
+  await page.reload();
+  await expect(page.locator('#student-dashboard')).toBeVisible({timeout: 20000});
+  const keepAccount = page.locator('#student-dashboard .dashboard-account');
+  if (!(await keepAccount.evaluate(el => el.open))) await keepAccount.locator('summary').click();
+  const controls = page.locator('#account-controls');
+  await expect(controls.locator('.bx-account-identity')).toContainText('Mariam Ahmadi Edited');
+  await controls.locator('button.bx-auth-primary').click();
+  await expect(page.locator('#student-dashboard')).toBeHidden({timeout: 15000});
+  ok(await page.evaluate(() => localStorage.getItem('bursyar:keep-signed-in')) === null, 'sign-out clears the keep-signed-in preference');
+  ok(errors.length === 0, `no page errors in the keep-signed-in flow (${errors.join(' | ')})`);
   await context.close();
  }
  console.log(JSON.stringify({mode: 'LOCAL_AUTH_EMULATOR_BROWSER', languages: ['en', 'fa', 'ps'], viewports: Object.keys(viewports), checks, screenshots: shots, axeScans, passed: true}));

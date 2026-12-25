@@ -1,0 +1,23 @@
+{
+  "capturedAtUtc": "2026-12-24T00:04:51Z",
+  "results": {
+    "accountA": {
+      "email": "landetava+bursyar-m28-a@gmail.com",
+      "uid": "5ba3ISR8SAOGxtC7Qix5Y1er1e33",
+      "signInStatus": 200,
+      "signInMs": 130.2,
+      "sendVerifyStatus": 200,
+      "sendVerifyMs": 537.9,
+      "deliveredEmail": "landetava+bursyar-m28-a@gmail.com"
+    },
+    "accountB": {
+      "email": "landetava+bursyar-m28-b@gmail.com",
+      "uid": "kz9fuoHsmJUDiq6HJQbjeQCgrAq1",
+      "signInStatus": 200,
+      "signInMs": 107.6,
+      "sendVerifyStatus": 200,
+      "sendVerifyMs": 381.4,
+      "deliveredEmail": "landetava+bursyar-m28-b@gmail.com"
+    }
+  }
+}

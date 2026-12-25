@@ -1,8 +1,9 @@
 # BursYar backend blueprint.
 #
 # Topology (see docs/HOSTED-BACKEND.md):
-#   - frontend: Vercel static build of this repository, which rewrites /api and
-#     /health to the service below (vercel.json)
+#   - frontend: Vercel static build of this repository. vercel.json rewrites /api
+#     and /health from https://bursyar.vercel.app to the service below; every
+#     other hostname (all previews) goes to the isolated review backend
 #   - backend:  this Render Node service, bursyar-api.onrender.com
 #
 # The frontend is not deployed from Render, so no static site is declared here.
@@ -42,6 +43,9 @@ services:
       # from BURSYAR_PROVIDER_JSON so it can be added on its own.
       - key: BURSYAR_BEDROCK_JSON
         sync: false
+      # Enrollment stays closed while BURSYAR_ENROLLMENT_MODE is absent. Opening the
+      # public beta is a separate owner decision with its own checklist:
+      # docs/mission34/OWNER-ACCEPTANCE-CHECKLIST.md. Do not add it here first.
       # Durable storage for documents, profiles and quota reservations.
       - key: BURSYAR_QUOTA_STORAGE
         value: supabase

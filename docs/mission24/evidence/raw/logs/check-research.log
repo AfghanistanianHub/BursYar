@@ -1,0 +1,23 @@
+npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> bursyar-web@1.0.0 check:research
+> node scripts/check-research.mjs
+
+Research freshness gate: every shipped check date must still be inside the recheck window its provenance earns (RELEASE.md step 2).
+Research check as of 2026-12-21: 13 shipped rows, 0 overdue
+
+OK   chevening-2027                 2026-12-16  automated_source_read 14d
+OK   gates-cambridge-2027           2026-12-16  automated_source_read 14d
+OK   nyuad-2027                     2026-12-16  automated_source_read 14d
+OK   auaf-online                    2026-12-16  automated_source_read 14d
+OK   auw-bachelor                   2026-12-20  automated_source_read 14d
+OK   mespom-2027                    2026-12-16  automated_source_read 14d
+OK   kaust-2027                     2026-12-16  automated_source_read 14d
+OK   yenching-2027                  2026-12-16  automated_source_read 14d
+OK   mmeg-us-canada                 2026-12-16  automated_source_read 14d
+OK   uts-twente-2027                2026-12-20  automated_source_read 14d
+OK   adb-jsp                        2026-12-20  automated_source_read 14d
+OK   radboud-2027                   2026-12-20  automated_source_read 14d
+OK   sfu-communication-phd-2027     2026-12-20  automated_source_read 14d
+
+Every shipped row is inside the window its provenance earns; nothing to re-read as of 2026-12-21.

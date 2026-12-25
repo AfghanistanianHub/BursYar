@@ -38,6 +38,7 @@ export function authHostStatus(context = {}) {
  return {
   host: hostname,
   available: isAuthorizedHost(hostname, hosts),
+  hosts: [...hosts],
   productionUrl
  };
 }
