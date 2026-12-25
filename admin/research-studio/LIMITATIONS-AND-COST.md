@@ -2,69 +2,64 @@
 
 ## Known limitations
 
-- **Isolated local milestone.** No production, staging, hosting, DNS, Firebase project, real accounts or public-site routing were touched. PR #199 is untouched; this branch has its own draft PR. `admin/runtime.js` keeps `stagingProject = null`.
-- **Emulator evidence only.** Firebase Auth, Firestore rules and Storage rules passed local disposable emulators. Auth emulator evidence uses role-claim gating and the emulator's phone second-factor challenge; public sign-up disabling and TOTP enrollment/challenge are not verified by the emulator. Live Firebase project settings, live token revocation, hosted deployment and staging checks are not verified because no staging project or owner authorization exists.
-- **Real account lifecycle disabled outside emulator.** `admin/accounts.js` only operates against `demo-bursyar` with the local Auth emulator (`FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099`); it returns 503 otherwise. Real collaborator onboarding/offboarding needs an owner-approved Auth Admin runbook or a separately reviewed feature.
-- **Read-only reviewer not implemented.** A read-only reviewer role was not required and is not implemented. Unknown role `reviewer` is rejected with 403 (default deny). If the owner wants a read-only reviewer, that is a separate scoped change and test set.
-- **Legacy legacy/Admin closure works, other Admin roles unchanged.** `content`, `translator`, `support`, `analyst`, `auditor` keep their PR #199 Admin Studio kinds; they have no research or scholarship access. All roles, including owner, are denied the legacy unstructured `kind: 'scholarship'` Admin Studio kind and legacy search route.
-- **AI assistant unavailable.** No approved AI provider is configured. The assistant view explains this and accepts no content. Planned capabilities (`summary`, `extract`, `compare`, `translate`, `missing`, `conflicts`, `questions`) are not implemented. Deterministic checks are not AI.
-- **No automatic ingestion.** Research Studio never fetches URLs or documents. All source evidence is entered by a human who read the official page. There is no OCR, crawler, scraper or automatic deadline extraction in this workspace.
-- **Source trust is human.** The URL validator blocks unsafe schemes/hosts, but it cannot prove a website is official. Supervisor/owner approval and human source checks are the trust boundary. There is one owner role; no two-person source approval rule.
-- **Single-instance SQLite.** Same process, same private file and same limitations as Admin Studio: no distributed quota, no immutable external audit sink, no retention policy, no media/history purge. History lists in the workbench are capped (versions 50, events 100, notes 50) and the database is not bounded overall.
-- **Large single-file closures.** `admin/research.js` and `admin/web/research-ui.js` are large closures; splitting them into modules and sharing one publication helper between `store.change()` and research callbacks is recommended before hosted use.
-- **Local test edition only.** Publishing writes the existing `scholarship` live revision, which is visible through the local test-edition server when configured. The public site, SEO, analytics and production pipeline are unchanged.
-- **Language and accessibility review pending.** Interface strings are authored separately in English, Dari and Pashto and RTL layout is supported. Native review is required, including for the new Dari Verification Lead onboarding package. Automated checks cover view rendering, keyboard focus/Tab, horizontal overflow at six widths and axe A/AA tags, plus browser workflows; they do not prove full WCAG 2.2 conformance or cover every deep editing state.
-- **Reports are event-based.** Counts reflect recorded research events and state, with default ranges of this week/month/last 30 days (max 366 days). There is no cross-workspace analytics, billing or time tracking.
-- **Skipped tests.** Five pre-existing tests that require optional local Presidio, Crawl4AI or Docling runtimes are skipped in this environment. They are listed in TEST-RESULTS.md and are not claimed as passed.
-- **No migration or backup of real data.** Backup compatibility checks cover pre-research backups, partial research table rejection and full restore with synthetic data. No production migration, cutover, load test or restore drill was performed on real data.
+- **Isolated development branch only.** No production, staging, hosting, DNS, Cloudflare, Render, Vercel, Firebase project, real accounts or public-site deployment were touched. PR #199 is untouched; PR #201 remains a draft stacked on PR #199. Staging is an executable fail-closed gate with a checked-in **unapproved** manifest (`admin/staging.approval.json`, `approved: false`); no staging project or infrastructure exists.
+- **Hosted staging and live authentication are not verified.** Auth, Firestore rules and Storage rules passed local disposable emulators. Auth emulator evidence uses role-claim gating and the emulator's phone second-factor challenge; live TOTP enrollment/challenge, public sign-up disabled in the Console, live token revocation, Identity Toolkit and hosted staging behavior are not verified because no staging project or owner authorization exists.
+- **Real account lifecycle disabled outside emulator.** `admin/accounts.js` only operates against `demo-bursyar` with the local Auth emulator (`FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099`); it returns 503 otherwise. Real collaborator onboarding/offboarding needs an owner-approved Auth Admin runbook or a separately reviewed feature. The single-owner alternative is design-only in [SINGLE-OWNER-ADMIN.md](SINGLE-OWNER-ADMIN.md); dual control stays in place until independent review and explicit owner approval.
+- **Read-only reviewer not implemented.** Unknown role `reviewer` is rejected with 403 (default deny). A read-only reviewer role is not required or implemented; any future reviewer role is a separate scoped change with tests.
+- **Legacy/Admin closure works; other Admin roles unchanged.** `content`, `translator`, `support`, `analyst` and `auditor` keep their PR #199 Admin Studio kinds and have no research or scholarship access. The unstructured legacy `scholarship` kind and search route are closed for every role; scholarship records change only through exact-version Research Studio approval and publication.
+- **Append-only audit is local-file protection only.** SQLite triggers reject UPDATE and DELETE on `research_events`, `research_draft_events` and Studio `events` (tested), but someone with filesystem control can still tamper with the SQLite file. An external immutable audit export (hash chain, owner-controlled storage) and retention policy are required before real accounts/production.
+- **Domain boundaries remain mostly in one handler closure.** Mission 03 extracted capability policy, workflow predicates, audit writing, schema and UI presentation into small modules, but `admin/research.js` still owns validation, persistence and resource scope checks in one closure. It is smaller and policy checks are centralized; splitting persistence into repositories is optional further refactoring, not a release blocker for local review.
+- **Residual staging CSP exception.** Staging CSP is strict and has no loopback/emulator/`http:`/`unsafe-eval` sources; `style-src 'self' 'unsafe-inline'` remains for existing UI styles and must be reviewed before production.
+- **Dev dependency advisories remain.** `npm audit --omit=dev` is clean (0 vulnerabilities) after `parse5 8.1.1`. Full `npm audit` still reports 17 pre-existing dev-only advisories in the `firebase-tools` toolchain tree (14 moderate, 2 high, 1 critical). They are recorded, not suppressed; fixing them would be an unrelated dependency upgrade.
+- **Single-instance SQLite.** Local and staging use a single SQLite file; no distributed lock, rate limiter or external immutable audit sink. The existing Studio threat notes on hosting still apply.
+- **No human certification.** No native-speaker review (Dari/Pashto), no assistive-technology session audit, no human penetration test. Automated axe checks (61 runs) do not certify full WCAG 2.2.
+- **PR stack and integration unresolved.** PR #197/#198 are based on `work/mission34-public-beta-readiness`; PR #199/#201 are based on `main`. `package.json` conflicts are expected on integration; see [INTEGRATION-READINESS.md](INTEGRATION-READINESS.md). PR #198 also contains merged PR #200/#202 commits whose scope needs confirmation. No merge was performed.
+- **GitHub PR body update and CI:** Mission 02's PR body update failed with HTTP 403. Mission 03 provides the complete replacement in [PR-201-DESCRIPTION.md](PR-201-DESCRIPTION.md) and retries the GitHub update; the actual result is recorded in the final report and MISSION-03. CI must be observed green after push; no green claim is made before that.
 
 ## Cost and dependency report
 
-| Item | Cost / dependency impact |
+| Item | Status / estimate |
 | --- | --- |
-| npm packages | None added or upgraded. `package.json` dependencies, `package-lock.json` and `node_modules` baseline are unchanged except scripts `studio:firestore`, `studio:storage`; existing `parse5@8.0.1` advisory remains an owner/CI blocker. |
-| Runtime | Existing Node.js 24 built-ins and existing Admin Studio SQLite database. No new service, container or background worker. |
-| AI / OCR / paid APIs | None. AI assistant is unavailable; no outbound calls. |
-| Firebase / Google Cloud | No new project, credentials, rules deployment, billing or quota. Uses existing bearer token verification and role claims. Local emulators use demo project only. |
-| Production dependency audit | Inherited `parse5@8.0.1` high advisory GHSA-wp8c-jm64-5g84 makes `npm audit --omit=dev` and GitHub `verify` fail. Suggested `parse5@8.1.1` is outside the pinned range; not upgraded without owner approval. Owner security/dependency decision required. |
-| Hosting / infrastructure | Not configured or changed. No deployment performed. |
-| New environment variables | None active. Staging template variables are documented in STAGING.md and are placeholders only; `stagingProject = null`. |
-| New files | `admin/firestore-emulator.mjs`, `admin/storage-emulator.mjs`, `storage.rules`, staging template, onboarding packages and docs. |
-| Repository size | About 7 MB of curated verification screenshots under `admin/research-studio/screenshots/` (unchanged set; refreshed local run output is in ignored `.work/`). |
-| Local verification tooling | Java 21 JRE and Playwright Chromium/libraries were placed under ignored `.work/` or the user cache only; nothing is committed. |
-| Staging estimate | $5–$45/month for a private staging setup using free-tier Firebase and a small private compute/proxy; see STAGING.md. Non-binding estimate, owner budget approval required. |
-| Operational effort | Owner review of submitted drafts, source approvals/checks and decisions; Verification Lead supervision of sources, review feedback and tasks; researcher evidence entry. |
-
-Browser access during verification used the existing Playwright dev dependency. The local system-package workaround is not part of the project dependency graph and is not needed for normal CI or developer machines.
+| npm production dependency audit | `npm audit --omit=dev` exit 0, **0 vulnerabilities**; `parse5` `8.1.1` (from `8.0.1`), `entities` `9.0.0` (required by parse5 8.1.1) |
+| npm packages | No new runtime package added in Mission 03; only the targeted parse5/entities security update and two script entries (`studio:staging:check`, `studio:staging:seed`) |
+| npm dev advisories | 17 pre-existing advisories in the `firebase-tools` tree (14 moderate, 2 high, 1 critical); out of scope for this mission, not suppressed |
+| AI provider | $0; no provider configured, `assistant` returns `provider_not_configured`; no paid AI |
+| Firebase / Firestore / Storage | $0 locally (emulator). Staging: Firestore/Storage unused or minimal ($0); Firebase Auth + TOTP estimated **$0–$4/month** for a handful of test identities. Confirm Spark vs Blaze/Identity Platform requirement before enabling billing |
+| Protected staging (planning ceiling **USD 10/month**) | **Option A (recommended):** existing private host $0 or smallest VPS $5–$6 + Cloudflare Tunnel/Access free tier + backups $0 + Firebase $0–$4 = **$0–$10/month**. **Option B:** existing machine + Tailscale free + Firebase $0–$4 = **$0–$4/month** (exact `*.ts.net` hostname must be owner-approved). **Option C:** managed container with persistent disk + IAP = **$5–$15+**, likely exceeds ceiling; not recommended. Estimates only; no purchase or provisioning authorized |
+| Production | **Not costed or approved.** Requires separate sizing, monitoring, incident response, backup retention, external audit sink and Firebase/Google Cloud budget approval |
+| Operational effort | Owner review of exact-version approval/publication, source approvals, account governance; Verification Lead supervision of sources, review feedback and tasks; researcher evidence entry |
 
 ## Remaining blockers
 
-1. **Owner authorization for staging:** dedicated non-production Firebase project ID, exact staging HTTPS origin, ingress/access-control owner, service credentials, budget ceiling and named test identities. Staging deployment stops at this boundary.
-2. **Staging code gate:** `stagingProject` in `admin/runtime.js` and `origin` in `admin/server.js` are intentionally fixed to local values. They require an owner-approved reviewed change; do not enable by env alone.
-3. **Real account lifecycle:** account operations are emulator-only by code. Real collaborator onboarding/offboarding needs owner-authored Auth Admin runbook or separately reviewed feature.
-4. **Live Firebase verification:** live TOTP enrollment/challenge, public sign-up disabled setting, live token revocation, live Identity Toolkit and hosted staging behavior are unverified until staging exists.
-5. **Human review:** independent human security review, native Dari/Pashto review, assistive-technology/WCAG 2.2 audit and owner sign-off are outstanding.
-6. **PR stack:** PR #199 (Admin Studio) is not merged or hosted; this branch is stacked on it. Merge order and conflict points are documented in MISSION-02.md.
-7. **CI `verify` red:** inherited `parse5@8.0.1` audit advisory; also the PR #201 body could not be updated through the GitHub integration (HTTP 403 token scope), so evidence lives in the pushed commit and MISSION-02.md.
-8. **Code quality follow-up:** `admin/research.js` and `admin/web/research-ui.js` remain large closures with duplicated capability checks; splitting and centralizing the capability table is recommended before hosted expansion.
+1. **Owner authorization for staging:** exact dedicated non-production Firebase project ID (`bursyar-studio-staging-m03` proposed), exact HTTPS origin (`https://studio-staging.bursyar.app` proposed), hosting option/access-control owner, service credentials outside the repo, named invited test identities (`allowedEmails`), budget within USD 10/month and a reviewed commit setting `approved: true` with `ownerApprovalRef`. Staging stops at this boundary.
+2. **Hosted staging verification:** all checks in STAGING.md section 7 are NOT RUN until staging is provisioned.
+3. **Live Firebase verification:** live TOTP enrollment/challenge, public sign-up disabled setting, live token revocation, Identity Toolkit and hosted session/header behavior are unverified.
+4. **Real account lifecycle / single-owner administration:** dual-control code remains emulator-only; the single-owner alternative needs independent security review, an external immutable audit sink, a rehearsed recovery/break-glass runbook and explicit owner approval before any separate code change.
+5. **Human review:** independent human security review, native Dari/Pashto review (including `ONBOARDING-LEAD-FA.md`), assistive-technology/WCAG 2.2 audit and owner sign-off are outstanding.
+6. **PR stack integration:** separate authorization required for PR #197/#198 into mission34, promotion of mission34 to main, then rebase/integration of PR #199 and PR #201 with `package.json`/lockfile resolution and full CI; confirm PR #198's merged PR #200/#202 scope first.
+7. **Dev toolchain advisories:** 17 pre-existing advisories in `firebase-tools` dev tree need a separate dependency update and regression pass.
+8. **External audit sink and CSP inline-style cleanup:** required before real accounts/production.
+9. **GitHub evidence and CI confirmation:** final push/CI result and PR #201 description update status are recorded after the final verification run; if the token still returns 403, the replacement description stays in the repository.
 
 ## GO / NO-GO
 
-- **Local review: GO.** Local fixture tests, builds, browser suites, accessibility checks, Auth emulator, Firestore rules emulator, Storage rules emulator and existing emulator suite passed. Evidence is local/emulator only.
-- **Protected staging: NO-GO until owner authorization.** Configuration is prepared and fail-closed, but no owner-approved project, origin, credentials or budget exist. Do not deploy.
-- **Real collaborator onboarding: NO-GO.** Requires staging verification, real account lifecycle runbook, native-language review, owner approval and named collaborators.
-- **Production release: NO-GO.** Requires staging verification, live Firebase verification, human security review, native-language/accessibility review, production migration/backup/rollback rehearsal, budget/monitoring plan, merged PR #199 base and owner sign-off.
+- **Local review: GO.** Local unit/API/security tests (955 total, 950 pass, 5 pre-existing optional-runtime skips), focused Mission 03 tests (41/41), evaluation (60 checks), public build, admin build, browser suites (61 axe runs + Admin regression), Auth/Firestore/Storage/full emulator suites and backup/restore tests passed. Evidence is local/emulator only.
+- **CI / dependency security: GO for the `verify` gate after push confirmation.** `npm audit --omit=dev` exits 0 and parse5 is patched; GitHub Actions result must be observed on the pushed commit (see final report/MISSION-03 for exact run/job status). Full `npm audit` dev toolchain advisories remain recorded.
+- **Protected staging: NO-GO until owner approval and provisioning.** Executable fail-closed configuration is ready and tested (`approved: false`), but no owner-approved project, origin, credentials, access path or budget exist. Do not deploy.
+- **Real collaborator onboarding: NO-GO.** Requires staging verification, owner-approved single-owner or dual-control decision, real account lifecycle runbook, external audit sink, native-language review and owner approval.
+- **Production release: NO-GO.** Requires staging verification, live Firebase verification, human security review, native-language/accessibility review, production migration/backup/rollback rehearsal, budget/monitoring plan, integrated PR stack and owner sign-off.
 
 Conditions before requesting a later staging decision:
 
-- [ ] Owner authorizes the dedicated non-production Firebase project, exact staging origin, access path, budget and named test identities per STAGING.md.
-- [ ] Reviewed code change sets `stagingProject` and the exact `origin`; staging starts only with `STUDIO_MODE=staging`, no emulator host and no production data.
-- [ ] Run staging sign-in/MFA/revocation/role-change checks and staged browser checks; record exit codes and date.
-- [ ] Approve a real collaborator onboarding/offboarding runbook (dual control, verified email, MFA enrollment, token revocation, fresh sign-in check).
-- [ ] Independent security review of the combined Admin + Research Studio change set; address findings.
-- [ ] Native Dari/Pashto copy review (including ONBOARDING-LEAD-FA.md) and assistive-technology audit.
-- [ ] Backup/restore drill on staging with synthetic data and a migration plan off single-instance SQLite for any hosted multi-user use.
-- [ ] Written source-verification policy naming who may approve sources and how officialness is checked; decide whether a two-person rule is required.
-- [ ] Decide whether a read-only reviewer role is needed; if yes, specify read scope and tests before implementation.
+- [ ] Owner approves the exact staging project ID, exact HTTPS origin/hostname, hosting option and cost within the USD 10/month planning ceiling.
+- [ ] Owner fills `allowedEmails` with named test-only identities and `ownerApprovalRef`, and merges a reviewed manifest commit with `approved: true`.
+- [ ] Provision the separate Firebase project with Email/Password only, public sign-up disabled, verified test emails, TOTP MFA enrolment, exact authorized domain/API key restriction, published-only Firestore rules and Storage deny-all.
+- [ ] Put Cloudflare Access/Tailscale in front of loopback, verify no anonymous route and verify strict headers/CSP.
+- [ ] Run all STAGING.md section 7 checks (invite/MFA/role denial, network denial, headers, expiry/reauth, backup/restore, no production data) and record commands/exit codes/date/commit.
+- [ ] Approve a real collaborator onboarding/offboarding runbook and decide dual-control vs reviewed single-owner alternative (with external immutable audit export and recovery drill).
+- [ ] Independent human security review of the integrated Admin + Research Studio change set; address findings.
+- [ ] Native Dari/Pashto copy review (including `ONBOARDING-LEAD-FA.md`) and assistive-technology audit.
+- [ ] Integrate PR #197/#198/#199/#201 in the documented safe sequence with full CI, lockfile/package resolution and separate merge approval.
+- [ ] Review whether the read-only reviewer role is needed later; if yes, specify read scope and tests before implementation.
 - [ ] If AI assistance is ever desired, approve a provider, data-processing terms, budget and suggestion-only workflow that never turns AI output into evidence.
-- [ ] Re-run full tests, builds, browser verification and evaluation on the final merged base, then obtain owner sign-off.
+- [ ] Re-run full tests, builds, browser verification and evaluation on the final integrated base, then obtain owner sign-off.

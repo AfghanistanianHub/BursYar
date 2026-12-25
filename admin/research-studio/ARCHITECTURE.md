@@ -10,7 +10,13 @@ Research Studio is a second workspace inside the existing Admin Studio. It does 
 | --- | --- |
 | `admin/research-policy.js` | Framework-free rules: field constants, strict `parseDraftData`, `evaluateDraft` verification/publication gate, `toScholarshipRecord`, duplicate/conflict warnings, URL security validator (`officialSourceUrl`) |
 | `admin/research-guidelines.js` | Nine trilingual guideline topics and six onboarding checklist items |
-| `admin/research.js` | `createResearch(...)`: SQLite tables, reads, actions, gates, notifications, reports, audit events, publish/archive callbacks |
+| `admin/research.js` | `createResearch(...)`: action handler, validation and gates, resource ownership/visibility checks, SQLite persistence, notifications, reports, publish/archive callbacks. Authorization delegates to `research-access.js`, workflow predicates to `research-workflow.js`, audit writes to `research-audit.js` and schema/triggers to `research-schema.js` |
+| `admin/research-access.js` | Framework-free central capability policy: token-role mapping, capability grants, 29-action `ACTION_POLICY`, MFA-required capabilities, task-transition capabilities and server enforcement (`authorizeAction`, `requireCapability`, `requireTaskTransition`) |
+| `admin/research-workflow.js` | Pure draft/task state-transition predicates (no I/O); unknown states and transitions deny |
+| `admin/research-audit.js` | Single research audit writer (`research_events` + central `events` audit table) used by the handler |
+| `admin/research-schema.js` | Research DDL plus append-only SQLite triggers on `research_events` and `research_draft_events` |
+| `admin/staging.js`, `admin/staging.approval.json` | Fail-closed staging manifest validation, token/email/CSP helpers; checked-in proposal with `approved: false` |
+| `admin/staging-check.mjs`, `admin/staging-seed.mjs` | Executable preflight (exits 1 until approved) and guarded synthetic draft seed |
 | `admin/schema.js` | Role-to-Admin-Studio kind table: `researcher` and `lead` have no Admin Studio kinds; legacy `scholarship` kind is removed from every role |
 | `admin/store.js` | `openStudio(path, options)` creates the research handler; denies legacy `scholarship` and non-allowed kinds in `change()`; `validate()` accepts an optional approved-source list; `projected()` keeps approved and retired custom sources; publish/archive callbacks write the existing `revisions`/`live` tables |
 | `admin/http.js` | Session adds `research: 'owner' \| 'lead' \| 'researcher' \| null`; global MFA check for `super`/`lead`; dispatches `kind: 'research'` for roles `super`, `lead` and `researcher` only; denies legacy `scholarship` at HTTP and removes its search route; calls `store.research(ctx, body)` |
@@ -18,15 +24,18 @@ Research Studio is a second workspace inside the existing Admin Studio. It does 
 | `admin/fixture.js` | Disposable test fixture; maps synthetic `researcher`, `researcher2`, `researcher3` to researcher, `lead`/`leadweak` to lead, `super`/`weak` to owner |
 | `admin/ops.mjs` | Backup integrity checks include the research tables |
 | `admin/web/research-copy.js` | EN/FA/PS copy, check-code messages and notification texts |
-| `admin/web/research-ui.js` | Research workspace SPA: navigation and all 10 views, editor, workbench, messages, reports, guidelines |
+| `admin/web/research-ui.js` | Research workspace SPA: navigation and all 10 views, editor, workbench, messages, reports, guidelines; gates controls from server-issued capabilities, never decides access |
+| `admin/web/research-presentation.js` | UI presentation helpers: localized copy lookup, labels, DOM helpers and alert reuse extracted from `research-ui.js` |
 | `admin/web/ui.js` | Mounts the research workspace after sign-in, adds header workspace switch for the owner, keeps admin modules unchanged for other roles, propagates HTTP status on API errors |
 | `admin/web/index.html`, `admin/web/style.css` | Workspace name/switch in the header and research CSS using the brand palette |
 | `admin/research.test.js` | Server/API tests (authorization, lead matrix, legacy/Admin denials, workflow, backup, integrity) |
 | `admin/emulator.mjs` | Auth emulator lifecycle test (role-claim gate, phone second-factor MFA, roles, suspension, revocation, dual control, lead review) |
 | `admin/firestore-emulator.mjs` | Firestore rules emulator test (publication read rule, deny private/writes) |
 | `admin/storage-emulator.mjs` | Storage rules emulator test (deny-all media/student docs) |
-| `admin/runtime.js` | Fail-closed runtime gate; `stagingProject = null` until owner approval |
+| `admin/runtime.js` | Fail-closed runtime gate; reads `staging.approval.json`; `stagingProject` is non-null only after an approved manifest, otherwise staging throws. Local demo behavior is unchanged |
 | `admin/research-browser.mjs` | Playwright + axe browser verification and screenshots (researcher, lead, expiry/logout, owner flow) |
+| `admin/research-architecture.test.js` | Regression tests for the capability/action matrix, MFA/stale/deny enforcement, workflow transitions and append-only audit triggers |
+| `admin/staging.test.js` | Regression tests for fail-closed staging manifest/check/seed/ops, approved configuration, rejection matrix, token gate, strict CSP and staging HTTP gate |
 
 ## Storage model
 
@@ -96,6 +105,17 @@ Common errors: 400 schema/validation/gate, 401 identity, 403 role/MFA/recent-aut
 ## AI boundary
 
 No AI provider is configured. The assistant view states that assistance is unavailable, lists the planned capabilities, and shows `provider_not_configured`. The `assistant` action accepts a fixed task name for future use but never calls a network service and never returns a suggestion that can become evidence. Deterministic rule-based findings are labelled as verification checks, not AI.
+
+## Mission 03 module boundaries
+
+| Responsibility | Owner module | Notes |
+| --- | --- | --- |
+| Authorization | `admin/research-access.js` (+ HTTP gate in `admin/http.js`) | One capability table and action policy; the handler calls `authorizeAction` before dispatch and `requireTaskTransition` for task work. Unknown action = 400; unknown role/capability = 403. MFA and recent-auth requirements live in the policy, not scattered checks. The session response adds `researchCapabilities` for UI presentation only. |
+| Validation | `admin/research-policy.js` + handler input checks in `admin/research.js` | Strict field parsing, official URL validation, verification/publication gates and exact-key request validation remain in one server path; publish approval and gate share `validateScholarship`. |
+| Workflow transitions | `admin/research-workflow.js` | Pure predicate functions for draft save/verify/submit/review/approve/publish/archive/reverify and task transitions; `research.js` handles ownership, versions and persistence. |
+| Persistence | `admin/research.js` in the Studio SQLite transaction | Existing tables and schema compatibility are preserved; `admin/research-schema.js` creates the same research tables and append-only triggers. `store.js` owns the existing `revisions`/`live` publication tables. |
+| Audit logging | `admin/research-audit.js` + `admin/research-schema.js` | One writer records `research_events` and `events`; append-only triggers reject UPDATE/DELETE on `research_events`, `research_draft_events` and Studio `events`. |
+| Presentation | `admin/web/research-presentation.js` + `admin/web/research-ui.js` | Localized copy, labels and DOM/alert helpers; the UI shows or hides controls from server-issued capabilities and never enforces authorization. EN/FA/PS behavior is unchanged. |
 
 ## Gate consistency with publication
 

@@ -1,6 +1,6 @@
 # Permissions matrix
 
-This is the Mission 02 (security hardening) model. Enforcement is server-side in `admin/http.js`, `admin/store.js`, `admin/research.js` and `admin/accounts.js`. The UI only hides or shows controls to match the server policy.
+This is the Mission 02 + Mission 03 model. Enforcement is server-side in `admin/http.js`, `admin/store.js`, `admin/research-access.js`, `admin/research.js` and `admin/accounts.js`. The UI only hides or shows controls to match the server policy; the Mission 03 session adds `researchCapabilities` for presentation only.
 
 ## Roles and workspaces
 
@@ -75,6 +75,42 @@ Legend: yes = allowed; own = only resources owned by or visible to that identity
 - Owner-only trust and publication actions (`approve`, `publish`, `archive`, `reverify`), supervisor source approval/retirement, task creation and supervisor task decisions require MFA (globally enforced for `super`/`lead`) and recent auth.
 - Legacy Admin Studio publish/approve/archive and account mutations require MFA + recent auth.
 - HTTP 401/403 responses are logged as `denied` events in the audit trail.
+
+## Mission 03 central capability policy
+
+`admin/research-access.js` is the single server-enforced action policy. `ACTION_POLICY` lists all 29 allowed research actions; an action not in the table is rejected as unknown, and a role not holding the required capability is denied with 403. Unknown token roles and unknown capabilities deny by default. The UI derives `isOwner`/`isSupervisor`/`isResearcher` from the server-issued session capability list; it does not grant access.
+
+| Capability | Token roles allowed | Used by |
+| --- | --- | --- |
+| `research.access` | `super`, `lead`, `researcher` | Entry gate, task transitions |
+| `research.read` | `super`, `lead`, `researcher` | `read`, `catalog`, `checks`, `report` |
+| `research.supervise` | `super`, `lead` | Supervisor scope/visibility |
+| `research.own` | `researcher` | Own-draft/own-task scope |
+| `draft.create` | `researcher` | `create`, `discover` |
+| `draft.edit` | `researcher` | `save` |
+| `draft.verify` | `researcher` | `verify` |
+| `draft.submit` | `researcher` | `submit` |
+| `draft.review` | `super`, `lead` | `request_changes` |
+| `draft.note` | `super`, `lead` | `note_add` |
+| `draft.approve` | `super` only | `approve` |
+| `draft.publish` | `super` only | `publish` |
+| `draft.archive` | `super` only | `archive` |
+| `draft.reverify` | `super` only | `reverify` |
+| `source.submit` | `super`, `lead`, `researcher` | `source_submit` |
+| `source.approve` / `source.retire` | `super`, `lead` | `source_approve`, `source_retire` |
+| `source.check` | `super`, `lead`, `researcher` | `source_check` |
+| `link.manage` | `researcher` | `link_save`, `link_delete` |
+| `thread.comment`, `thread.read`, `thread.mark_read` | `super`, `lead`, `researcher` | `comment`, `thread`, `mark_read` |
+| `feedback.acknowledge` | `researcher` | `acknowledge` |
+| `task.create` | `super`, `lead` | `task_create` |
+| `task.work` | `researcher` | Task transitions `start`, `submit` (own assigned task) |
+| `task.decide` | `super`, `lead` | Task transitions `approve`, `request_changes`, `complete` |
+| `onboarding.manage` | `researcher` | `onboarding` |
+| `assistant.use` | `super`, `lead`, `researcher` | `assistant` (no provider configured) |
+
+MFA is additionally required by policy for `draft.review`, `draft.note`, `draft.approve`, `draft.publish`, `draft.archive`, `draft.reverify`, `source.approve`, `source.retire`, `task.create` and `task.decide`; the HTTP gate also requires it globally for `super`/`lead`. Every listed write action has `recent: true` (300-second window). Task transition capability depends on the transition, not only on the role.
+
+Staging is stricter than local: every staging session (owner, lead **and** researcher) must be an invited verified email, carry MFA and have a research role. Other Admin Studio roles are denied in staging. Account administration stays dual-control and emulator-only; the single-owner alternative is design-only in [SINGLE-OWNER-ADMIN.md](SINGLE-OWNER-ADMIN.md).
 
 ## Revocation and history
 

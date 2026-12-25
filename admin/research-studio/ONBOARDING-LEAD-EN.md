@@ -114,7 +114,7 @@ Before approving a custom source or logging a freshness check, confirm:
 
 ## 10. Security and confidentiality
 
-- Use only your own account. Enable the second factor on a privileged account; requests without it are denied.
+- Use only your own account. Enable the second factor on a privileged account; requests without it are denied. In protected staging, every role (including researchers) must use an invited verified account with MFA.
 - Sessions expire after 30 minutes and writes need sign-in within the last 5 minutes. Sign in again if a write is rejected.
 - Treat draft contents, review comments, source notes and reports as confidential BursYar work.
 - Do not copy Research Studio data into personal drives, public chats or external AI tools.
@@ -122,6 +122,7 @@ Before approving a custom source or logging a freshness check, confirm:
 - Report lost devices, suspected account misuse or accidental data exposure immediately.
 - Never ask a researcher for their password or sign-in code. Account recovery goes through the Owner.
 - Do not use browser developer tools to bypass interface limits; server checks are the control.
+- **Least privilege:** you do not need and must not request GitHub, Firebase Console, Render, Vercel, Cloudflare, infrastructure credentials or student information. If a task appears to need them, stop and ask the Owner. Owner-only operations (exact-version approval, publication, archive, reverification, account administration) stay with the Owner in the server-enforced capability policy.
 
 ## 11. Incident reporting
 
@@ -134,7 +135,9 @@ Before approving a custom source or logging a freshness check, confirm:
 
 ## 12. Account onboarding and offboarding
 
-**Onboarding (Owner and a second Owner/reviewer):**
+**Onboarding (Owner with dual control; staging is invitation-only):**
+
+_Current rule: account administration needs two distinct active owners and is available only in the local disposable Auth emulator harness. A design-only single-owner alternative is in [SINGLE-OWNER-ADMIN.md](SINGLE-OWNER-ADMIN.md); it is not enabled. Protected staging accepts only named test identities with verified email and MFA until real onboarding is separately approved._
 
 1. Record the volunteer's name, verified email, role (`researcher` or `lead`), named owner approval, start date and end date in the private approval record.
 2. Create the account outside the Studio with the Auth Admin SDK. Do not use public sign-up.
@@ -178,5 +181,12 @@ Use these numbers for coaching and workload planning. Never use them to rank vol
 | Draft needs a correction | Request changes with a specific reason; the researcher revises |
 | Draft is ready for publication | Leave it submitted; the Owner approves and publishes |
 | Suspected account misuse | Stop, preserve the record, report to the Owner immediately |
+
+## 15. Mission 03 update (server-enforced permissions and staging)
+
+- Permissions are enforced on the server from one capability policy (`admin/research-access.js`); the interface only hides or shows controls. Do not rely on a hidden button as a security boundary.
+- The Verification Lead has no GitHub, Firebase Console, Render, Vercel, Cloudflare, infrastructure credential or student-data access. Source approval, review comments, notes and tasks remain supervisor actions; exact-version approval, publication, archive and reverification remain Owner-only.
+- Protected staging is fail-closed and requires Owner approval of the project, exact HTTPS origin and budget (planned ceiling USD 10/month). When it starts, only named invited test identities with verified email and MFA are allowed; researchers also need MFA there.
+- Account administration remains dual-control and emulator-only. Do not create real collaborator accounts. See [SINGLE-OWNER-ADMIN.md](SINGLE-OWNER-ADMIN.md) and [STAGING.md](STAGING.md).
 
 _This package is a draft. The Owner must approve it and a native Dari reviewer must check the Dari version before use._

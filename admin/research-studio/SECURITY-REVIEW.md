@@ -121,3 +121,36 @@ Scope: Research Studio on `work/bursyar-research-studio` against the Admin Studi
 | Full suite, builds, evaluation, emulator suite | see TEST-RESULTS.md | Recorded after final edits |
 
 The earlier independent audit reviewed commit `0a63149`; a second independent audit reviewed Mission 02 commit `8ca84ee`. Its verified findings were fixed: lead-authored feedback now appears in the researcher dashboard and can be acknowledged (with regression test); Storage emulator checks now require `storage/unauthorized` in anonymous and authenticated contexts; Auth emulator evidence wording was corrected (direct emulator sign-up succeeds but no-claim accounts are denied; public sign-up must be disabled in the Firebase project; phone factor tested, TOTP not exercised); `app.js` handles non-TOTP MFA hints without crashing; source-check metric wording was corrected; unused test scaffolding and mutable request state were removed; CI `verify` failure (inherited `parse5` advisory) and the failed PR-body update (HTTP 403 token scope) are recorded in TEST-RESULTS.md and MISSION-02.md. Remaining audit design items (large closures, duplicated capability checks) are recorded as follow-up, not silently claimed as fixed. This is not human security sign-off.
+
+## Mission 03 security closure
+
+### Dependency advisory resolved
+
+- **Advisory:** GHSA-wp8c-jm64-5g84 / CVE-2026-133245, "parse5 has denial of service through incorrect low-surrogate pairing", CVSS v4 8.7 (high), affected `>= 7.0.0 < 8.1.1`, patched `8.1.1`.
+- **Dependency path:** `parse5` is a **direct production dependency** pinned in `package.json` (`8.0.1` before this mission) and imported by `engine/source-fetch.js` (`import {parse} from 'parse5'`). It is not transitive and not a dev-only package.
+- **Remediation:** exact version update `parse5` `8.0.1` → `8.1.1` in `package.json` and lockfile; `entities` moves `8.1.0` → `9.0.0` because parse5 8.1.1 requires it. Commit `a7e5836b295f3b8efac5ee11f734b611ad344d53` changes only `package.json` and `package-lock.json`. No suppression, no audit-level change and no unrelated upgrade.
+- **Audit result:** `npm audit --omit=dev` exits 0 with 0 vulnerabilities. Full `npm audit` exits 1 with 17 pre-existing dev-only advisories in the `firebase-tools` toolchain tree (14 moderate, 2 high, 1 critical: `cross-spawn`, `tar`, `ws`, `minimatch`, `rimraf`, `semver`, `hono`, `@hono/node-server`, `archiver`, `archiver-utils`, `zip-stream`, `exegesis`, `firebase-tools`, `gaxios`, `gcp-metadata`, `glob`, `google-gax`). These are not hidden and were not fixed here because that would be an unrelated dependency upgrade; they are recorded for a separate toolchain update.
+
+### Architecture and authorization
+
+- `admin/research-access.js` is the single server-enforced capability policy: 28 capabilities and 29 allowed actions. Any unknown action is rejected (400); any unknown role, unknown capability or capacity mismatch is denied (403). Authorization cannot be granted by the browser: session `researchCapabilities` is additive presentation data only.
+- MFA-required capabilities and recent-auth flags are part of the policy table. The HTTP gate still enforces MFA globally for `super`/`lead`, verified email, role allowlist, non-blocked UID and 30-minute session age. Task transitions carry their own capabilities (`task.work` for start/submit, `task.decide` for approve/request_changes/complete).
+- `admin/research-workflow.js` isolates pure draft/task transition predicates; `admin/research-audit.js` centralizes audit writes; `admin/research-schema.js` holds the research DDL and append-only triggers; `admin/web/research-presentation.js` holds UI copy/DOM helpers. `admin/research.js` retains validation, persistence and resource scope checks; `admin/web/research-ui.js` derives only UI gating from session capabilities.
+- Public request/response contracts, SQLite table compatibility and EN/FA/PS behavior are unchanged. The dead legacy-scholarship branches inside `store.change()` were removed so publication has one path through `publishScholarship` / `validate('scholarship')` and exact-version approval is never reimplemented in the store.
+- Regression tests: `admin/research-architecture.test.js` covers the capability/action matrix, MFA/stale/deny enforcement, workflow transitions and append-only audit triggers.
+
+### Tamper-resistant audit
+
+Append-only SQLite triggers now reject `UPDATE` and `DELETE` on `research_events`, `research_draft_events` and the Studio `events` table (`admin/store.js`). The architecture test asserts that both update and delete fail with a trigger error. Limit: a local SQLite file can still be altered by someone with filesystem control. An external immutable audit export (hash chain + owner-controlled storage) is required before real accounts/production and is recorded under open risks.
+
+### Protected staging fail-closed gate
+
+- `admin/staging.approval.json` is checked in with `"approved": false`; `admin/staging.js` validates approval reference, exact staging project pattern, exact HTTPS origin (`https://studio-staging.bursyar.app` proposed), test-only invited emails, storage/credentials outside the repo and absence of production/Render/Vercel/emulator flags. `admin/staging-check.mjs` exits 1 today with `Staging configuration rejected: Staging not approved`.
+- Staging HTTP mode requires invited verified email + MFA + research role for **every** role (including researcher), exact Host/Origin, and adds strict CSP with no loopback/emulator/`http:`/`unsafe-eval` sources plus HSTS, frame denial, COOP/CORP, nosniff, no-referrer and Permissions-Policy. Tests cover the rejection matrix, token gate and headers. Residual: `style-src 'unsafe-inline'` remains for existing UI styles; hosted staging headers are not yet verified because staging is not provisioned.
+- `admin/staging-seed.mjs` refuses to run while unapproved and seeds one synthetic draft only. `admin/ops.mjs` validates the staging manifest and path. Unit tests exercise approved-manifest validation, backup/restore gating and staging HTTP behavior using disposable temporary files only.
+
+### Least privilege and single-owner review
+
+- Verification Lead (`lead`) receives no Admin Studio kinds, no GitHub/Firebase/Render/Vercel/Cloudflare credentials and no student data; server policy restricts supervisor actions to source approval/retirement, review feedback, notes and tasks. Owner-only exact-version `approve`, `publish`, `archive` and `reverify` remain enforced. No read-only reviewer role exists; unknown `reviewer` is default-denied.
+- Single-owner account administration is evaluated in [SINGLE-OWNER-ADMIN.md](SINGLE-OWNER-ADMIN.md) (mandatory MFA, fresh reauth, server nonce/explicit confirmation, invitation-only, verified email, immediate suspension/token revocation, append-only audit, recovery/emergency access). It is design-only. `admin/accounts.js` dual control and the emulator-only 503 boundary are unchanged; real account provisioning stays disabled.
+- Staging proposal, hosting options (recommended Option A within the USD 10/month planning ceiling) and owner approval gate are in [STAGING.md](STAGING.md). No production Firebase/DNS/Cloudflare/Render/Vercel setting was modified.

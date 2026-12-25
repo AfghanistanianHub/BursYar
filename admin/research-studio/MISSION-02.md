@@ -1,5 +1,7 @@
 # BursYar Research Studio — Mission 02 Readiness Report
 
+> **Follow-up:** Mission 03 ([MISSION-03.md](MISSION-03.md)) resolves the parse5 advisory (`a7e5836`), refines the architecture (`47f1887`) and replaces the staging plan with an executable fail-closed gate. Mission 02 statements below about the open parse5 blocker, the plan-only staging gate and remaining capability-check duplication are superseded by Mission 03; the rest of this report remains the Mission 02 baseline record.
+
 **Date:** 2026-12-25
 **Branch:** `work/bursyar-research-studio`
 **Draft PR:** #201 (base `work/bursyar-admin-studio`, parent PR #199)

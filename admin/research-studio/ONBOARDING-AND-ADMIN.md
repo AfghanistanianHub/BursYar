@@ -58,7 +58,14 @@ Sign in as `super` with MFA. Admin Studio opens first with 10 modules (`edition`
 - **My Tasks** as owner or Verification Lead shows all tasks and a **New task** form: title, description, type (`scholarship_research`, `source_recheck`, `general`), assignee UID, priority, due date, optional draft ID and optional official source URL. Create sends a notification to the assignee.
 - Supervisor task actions (owner or lead): Approve, Return for changes (note required), Complete. Only the assigned researcher can start or submit a task.
 - **Research Sources** lists custom sources first, then catalog sources, with status, freshness and last check date. Owner or Verification Lead can approve pending custom sources and retire approved custom sources (retired sources stay visible for existing published records). Researchers can submit sources and log checks on visible approved sources.
-- **Account management:** the dual-control account operations in this local Studio are available only against the disposable Auth emulator project `demo-bursyar`. Real staging/production account operations are disabled by code and require an owner-approved runbook (see STAGING.md).
+- **Account management:** the dual-control account operations in this local Studio are available only against the disposable Auth emulator project `demo-bursyar`. Real staging/production account operations are disabled by code and require an owner-approved runbook (see STAGING.md). The Mission 03 single-owner design is evaluation only; dual control is preserved until independent review and explicit owner approval (see SINGLE-OWNER-ADMIN.md).
+
+### Mission 03 staging and permission notes
+
+- Permissions are enforced by the centralized server capability policy (`admin/research-access.js`); the UI only reflects the capabilities returned in the session. If a control is hidden or an action is denied, do not try to bypass it; ask the Owner.
+- `admin/staging.approval.json` is checked in as `approved: false`. `npm run studio:staging:check` fails until the Owner approves the exact project, HTTPS origin, invited test identities and budget in a reviewed commit. Do not edit the manifest locally to bypass this gate.
+- After approval, `node admin/staging-seed.mjs --researcher-uid <test-uid>` creates one synthetic draft (`staging-synthetic-001`) only in the separate staging database. Never import production data or create real collaborator accounts.
+- Staging requires invited verified email plus MFA for every role, exact Host/Origin and strict CSP. See STAGING.md for the owner approval checklist and hosting options.
 
 ### Reports
 

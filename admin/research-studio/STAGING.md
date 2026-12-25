@@ -1,141 +1,169 @@
-# Protected Staging Environment and Rollback Plan
+# Protected staging environment (executable, fail-closed)
 
-**Status: NOT DEPLOYED. Awaiting owner authorization.**
-Research Studio is not connected to any live Firebase project, public host, domain or production service. `admin/runtime.js` keeps `stagingProject = null`, so the server fails closed for every project except the local disposable `demo-bursyar` edition.
+Status: **NO-GO for provisioning and use until the Project Owner approves the exact project, hostname, invited test identities and budget.** Nothing in this mission provisioned infrastructure, created Firebase projects, changed DNS/Cloudflare/Render/Vercel, or deployed any build.
 
-This document defines the staging configuration to apply only after the Project Owner approves the exact project, host and access path. **This PR supplies only the plan and placeholder environment template, not an executable staging configuration:** the reviewed code changes for `stagingProject`, the exact API `origin`, and CSP/origin allowlists are intentionally left to the owner-approved staging change. No production data, production Firebase settings, DNS or public hosting are changed by this plan.
+Mission 03 replaces the plan-only gate from Mission 02 with an executable, fail-closed configuration. `admin/staging.approval.json` is checked in with `"approved": false`; `admin/runtime.js`, `admin/staging.js`, `admin/http.js`, `admin/ops.mjs` and `admin/staging-seed.mjs` reject staging until a reviewed commit sets the approval values.
 
-## 1. Isolation rules
+## 1. Proposed approval values (exact; owner must confirm)
 
-- Use a **dedicated non-production Firebase project** (for example a project the owner names `bursyar-studio-staging-<id>`). Never reuse the production project.
-- Do not connect Research Studio to production student data, student documents, student assessments, production Firestore or production Storage.
-- Use only synthetic scholarship records and named test identities. Do not create real collaborator accounts without owner approval.
-- Do not enable public registration in Firebase Authentication. Accounts are created by an approved owner procedure only.
-- Do not enable Firebase Storage for Research Studio. The private SQLite media store is used; `storage.rules` denies all client access as defense in depth.
-- Use a separate `STUDIO_HOME` directory on a private host with `0700` permissions. The process sets `umask 077`.
-- Keep the API server on loopback (`127.0.0.1:4190`). Expose it only through an owner-approved TLS reverse proxy or private network (VPN / WireGuard / IP allowlist / identity-aware proxy). Do not bind it to a public interface.
-- Do not deploy the public reader edition, Vercel previews, Amplify previews or any public URL for this workspace.
-- Do not enable any AI provider. Research Studio has no AI network calls; the status endpoint must stay `provider_not_configured`.
-
-## 2. Required configuration (fail-closed)
-
-### Runtime constants that require owner approval and a code change
-
-| Setting | Current value | Required before staging can start |
+| Item | Proposed value | Notes |
 | --- | --- | --- |
-| `stagingProject` in `admin/runtime.js` | `null` | Set to the owner-approved staging Firebase project ID |
-| API `origin` in `admin/server.js` | `http://127.0.0.1:4190` | Set to the exact approved HTTPS staging origin; host and Origin checks depend on it |
-| CSP `frame-ancestors` and edition origin | local loopback only | Update only for the approved staging origin, never wildcard |
-| Real account lifecycle | `admin/accounts.js` only runs against `demo-bursyar` + Auth emulator `127.0.0.1:9099` | Real collaborator onboarding stays manual/owner-approved or needs a separately reviewed runbook |
+| Firebase project ID | `bursyar-studio-staging-m03` | Dedicated non-production project. Must be globally unique; owner confirms availability. The validator rejects `demo-bursyar`, names containing `prod`, and any ID outside `bursyar-studio-staging-<id>`. |
+| Exact HTTPS origin | `https://studio-staging.bursyar.app` | Exact match only: no wildcard, trailing slash, path, query, fragment or custom port. Requires owner control of `bursyar.app` DNS in Cloudflare (or the owner supplies another exact HTTPS hostname before approval). |
+| Hostname | `studio-staging.bursyar.app` | Public DNS name in front of the private staging server through Cloudflare Tunnel + Cloudflare Access (or Tailscale HTTPS; see options). No public unauthenticated route. |
+| Server bind | `127.0.0.1:4190` | Loopback only. The access proxy terminates TLS and forwards the original Host/Origin. |
+| Staging storage | `/var/lib/bursyar-studio-staging` | Absolute path outside the repository; SQLite at `.bursyar-studio/bursyar-studio-staging-m03/editorial.sqlite`; directory mode `0700`. |
+| Service credentials | `/run/secrets/bursyar-studio-staging.json` | Separate staging service account key or managed ADC outside the repository, mode `0600`. Never commit. |
+| Proposed test identities | `test-owner@example.invalid`, `test-lead@example.invalid`, `test-researcher@example.invalid` | Validator accepts only unique `test-*@*.invalid` or `test-*@*.test` addresses (manual owner fill in the approval manifest). |
+| Backup directory | `/var/backups/bursyar-studio-staging/` | Owner-encrypted private storage outside the repository; mode `0700`. |
+| Owner approval reference | Set only at approval | A short decision ID/date recorded in `ownerApprovalRef`. |
 
-These values are intentionally fixed. Do not enable staging by environment variable alone.
+Production Firebase project, production DNS, Cloudflare, Render and Vercel settings are untouched. Do not reuse a production project or import production data.
 
-### Server environment variables
+## 2. Executable fail-closed gate
 
-| Variable | Value | Secret? | Notes |
+`admin/staging.approval.json` currently has `approved: false`. The checked-in values are proposals only. Staging cannot start until a reviewed commit:
+
+1. sets `"approved": true`;
+2. keeps the exact approved `projectId` and `origin`;
+3. lists the named invited test emails in `allowedEmails`;
+4. confirms `studioHome` and sets `ownerApprovalRef`.
+
+`validateStagingConfig()` in `admin/staging.js` rejects:
+
+- an unapproved manifest or missing owner reference;
+- `STUDIO_MODE !== 'staging'`, `NODE_ENV=production`, `VERCEL`, `RENDER` or `FIREBASE_AUTH_EMULATOR_HOST`;
+- unapproved project names or a project/`FIREBASE_PROJECT_ID` mismatch;
+- non-HTTPS, non-exact, local, IP-literal, path/query/port origins;
+- missing or non-test invited emails;
+- a storage path or credentials path inside the repository, a mismatched `STUDIO_HOME`, or missing credentials (server mode).
+
+Runtime behavior:
+
+- `admin/runtime.js`: `checkRuntime` returns null for local `demo-bursyar`; in staging mode it returns the validated configuration or throws.
+- `admin/server.js`: uses the approved HTTPS origin, enables staging mode and passes invited emails to the HTTP gate. It refuses to start when approval or any value is missing.
+- `admin/http.js`: in staging, every request must have a verified invited email, a second factor (`firebase.sign_in_second_factor`) and a research role (`super` → owner, `lead`, `researcher`). Other Admin Studio-only roles are denied in staging. The token is also checked for non-blocked UID, session age < 30 minutes and recent auth for writes.
+- `admin/web/app.js`: Firebase Auth initializes only when the manifest is approved and the build's `VITE_FIREBASE_PROJECT_ID` equals the approved staging project. The bundle cannot initialize against an unapproved project.
+- `admin/ops.mjs` and `admin/staging-seed.mjs`: accept `STUDIO_MODE=staging` only with the approved manifest; both exit 1 while unapproved.
+- `npm run studio:staging:check`: exits 1 with `Staging configuration rejected: Staging not approved` in the current commit. This is verified in `admin/staging.test.js`.
+
+### Staging environment variables
+
+Copy [staging.env.example](staging.env.example) to the host secret/config store and fill it there. Never commit a filled file.
+
+| Variable | Required value |
+| --- | --- |
+| `STUDIO_MODE` | `staging` |
+| `NODE_ENV` | unset or `staging` (never `production`) |
+| `FIREBASE_PROJECT_ID` | approved staging project ID |
+| `STUDIO_HOME` | approved staging storage path |
+| `GOOGLE_APPLICATION_CREDENTIALS` | path outside the repository to staging service credentials |
+| `VITE_FIREBASE_PROJECT_ID` | same staging project ID at build time |
+| `VITE_FIREBASE_API_KEY` | staging web API key (public identifier; restrict to the exact staging origin and auth domain) |
+| `FIREBASE_AUTH_EMULATOR_HOST`, `VERCEL`, `RENDER` | must be unset |
+
+### Strict security headers and CSP (staging)
+
+`admin/http.js` sends:
+
+- `Content-Security-Policy`: `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; worker-src 'self'`
+- `Strict-Transport-Security: max-age=31536000; includeSubDomains`
+- `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Cache-Control: no-store`
+- `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`
+- `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()`
+
+The only CSP relaxation is `style-src 'self' 'unsafe-inline'` for the existing UI; it is documented as residual debt to remove before production. Staging CSP has no `127.0.0.1`, emulator, `http:` or `unsafe-eval` source. The local demo CSP is unchanged.
+
+### Firebase project settings (manual, at provisioning)
+
+Provisioning is **not authorized** yet. After owner approval, the owner or named operator creates the project and confirms in the Firebase/Google Cloud Console:
+
+1. Authentication: Email/Password provider only. Disable public sign-up/self-registration; accounts are invitation-only.
+2. Require verified email for every test account and enable email verification.
+3. Enforce MFA. Enroll TOTP for all staging test owners, leads and researchers. The Studio rejects tokens without a second factor; browser login supports TOTP only.
+4. Authorized domains: only the exact staging hostname. Restrict the web API key to that origin and the Identity Toolkit API.
+5. Deploy `firestore.rules`; verify published-only client reads and deny all writes/private collections. Do not put production data in Firestore.
+6. Disable Firebase Storage or deploy `storage.rules` deny-all; keep the bucket empty.
+7. Create the three named test identities only. Do not invite real volunteers.
+8. Set a billing budget/alert at USD 10 if Blaze or Identity Platform is required for MFA; do not purchase anything before owner approval. If the free plan supports TOTP MFA and the tiny test user set, keep it on the free tier.
+9. Enable audit logging or record operator actions in the owner approval record. No production project keys or data.
+
+## 3. Hosting options and expected cost (planning ceiling: USD 10/month)
+
+These are estimates, not quotes or purchases.
+
+| Option | Setup | Estimated monthly cost | Assessment |
 | --- | --- | --- | --- |
-| `FIREBASE_PROJECT_ID` | Owner-approved staging project ID | No | Must equal `stagingProject` |
-| `STUDIO_MODE` | `staging` | No | Required by `checkRuntime` |
-| `STUDIO_HOME` | Private persistent directory, e.g. `/var/lib/bursyar-studio-staging` | No | SQLite database lives under `.bursyar-studio/<project>/editorial.sqlite` |
-| `GOOGLE_APPLICATION_CREDENTIALS` or platform ADC | Path to a least-privilege staging service account key JSON outside the repo | **Yes** | Never commit. Use workload identity/managed ADC when possible |
-| `NODE_ENV` | Leave unset or `staging` | No | `production` is rejected by `checkRuntime` |
-| `FIREBASE_AUTH_EMULATOR_HOST` | **Unset** | No | Setting it is rejected and would bypass real token checks |
-| `VERCEL`, `RENDER` | **Unset** | No | Server rejects these hosts |
+| **A. Private host/VPS + Cloudflare Tunnel + Cloudflare Access (recommended)** | Loopback Node server on an owner-controlled machine or smallest VPS; Cloudflare Tunnel publishes only `studio-staging.bursyar.app`; Cloudflare Access (Zero Trust free tier, up to 50 users) allows only named emails; TLS at Cloudflare. | VPS $0–$6 (or $0 on an existing machine) + Cloudflare $0 + Firebase $0–$4 + backup $0 = **$0–$10** | Fits the ceiling and gives exact origin, private access, HSTS/TLS and no inbound ports. Keep the SQLite volume on local encrypted disk. |
+| **B. Existing private machine + Tailscale** | Server on loopback; Tailscale HTTPS hostname such as `https://<device>.<tailnet>.ts.net`; Tailscale ACL restricts the small team. Owner sets that exact hostname in the manifest before approval (not the proposed hostname above). | $0 (Tailscale free tier) + Firebase $0–$4 = **$0–$4** | Free and private, but availability depends on the owner's machine and the exact hostname differs from the primary proposal. |
+| **C. Managed container (Cloud Run/Fly/Render) + IAP/proxy** | Needs persistent disk for SQLite, always-on behavior and identity-aware proxy; some free tiers lack persistent disk or private access. | **$5–$15+** | Likely exceeds the ceiling or needs extra services; not recommended. Do not modify production Render/Vercel settings. |
 
-Staging service account permissions: Firebase Authentication Admin (`firebaseauth.users.get`, `firebaseauth.users.update`, `firebaseauth.users.delete`, `firebaseauth.customclaims.update`) is only needed if an owner-approved account runbook runs. For read/review only, the server still verifies ID tokens and checks revocation; use Application Default Credentials with the smallest role set Firebase requires. Keep the key in the host secret store, not in `.env` files in the repository.
+Firebase Auth (Email/Password + TOTP) for a handful of test identities is estimated at **$0–$4/month**; exact plan requirements (Spark vs Blaze/Identity Platform) must be confirmed in the Console before enabling billing. Firestore reads are minimal (server uses SQLite); Storage is unused ($0); AI provider is not configured ($0); backups are local encrypted disk ($0). **Proposed total ceiling: USD 10/month. This is a planning ceiling, not authorization to spend.**
 
-### Build-time environment variables for the admin web bundle
+## 4. Synthetic data and isolation
 
-The admin bundle uses Vite build-time values in `admin/web/app.js`:
+- No production data, production backups, student records, real applicant documents, OCR output or live scholarship submissions.
+- `admin/staging-seed.mjs --researcher-uid <staging-test-uid>` creates one clearly synthetic draft (`staging-synthetic-001`, "not a real scholarship") only after approval. It never publishes it. Use the built-in catalog for synthetic discovery; do not copy production records.
+- Separate Firebase project, separate Auth user set, separate service credentials, separate web API key, separate `STUDIO_HOME` and SQLite file, separate backup directory.
+- The staging SQLite file must be a new file; never restore production data into it.
 
-| Variable | Value | Secret? | Notes |
-| --- | --- | --- | --- |
-| `VITE_FIREBASE_PROJECT_ID` | Same staging project ID | No | Must not be a production project |
-| `VITE_FIREBASE_API_KEY` | Staging Firebase web API key | No (public identifier) | Restrict the key to the staging auth domain and approved origins in Firebase Console |
+## 5. Private access controls
 
-Build with `npm run studio:build` (after the owner-approved origin change). Serve the built static assets only from the access-controlled staging origin. Do not use `admin/public-server.mjs` (local demo only; it rejects non-demo projects).
+- Bind the Node server to loopback only.
+- Put Cloudflare Access (or Tailscale ACL) in front; allow only named staging test identities or the owner. No anonymous route, no shared password, no public link.
+- The server checks exact `Host` and `Origin` headers against the approved origin; the proxy must preserve them and must not add a wildcard route.
+- IP/account rate limits stay active (`admin/http.js`); sessions expire after 30 minutes; writes require recent auth.
 
-### Access-control requirements
+## 6. Backup, restore and rollback procedures
 
-- TLS 1.2+ only. HSTS enabled at the proxy.
-- Deny public ingress. Allow only named owner/researcher IPs or the private VPN/identity-aware proxy group.
-- Require the owner-approved sign-in flow; no anonymous access to `/api/studio`.
-- Limit request bodies at the proxy to 1 MB or less. The app independently caps bodies at 750 KB.
-- Keep logs free of tokens, passwords, TOTP codes and student data. Request logs at the proxy should omit bodies and query strings.
-- Firewall blocks outbound access except Firebase/Google identity endpoints and the OS update channel.
+Run on the staging host with the approved manifest and non-secret runtime variables. `admin/ops.mjs` validates the staging manifest and path; it exits 1 while unapproved.
 
-### Firebase project settings
+1. **Backup (stop the server first or accept a consistent snapshot):**
+   ```sh
+   STUDIO_MODE=staging FIREBASE_PROJECT_ID=bursyar-studio-staging-m03 \
+   STUDIO_HOME=/var/lib/bursyar-studio-staging \
+   node admin/ops.mjs backup /var/backups/bursyar-studio-staging/staging-<date>.sqlite
+   ```
+   The destination is created exclusively with mode `0600`; the tool checks SQLite integrity and required tables.
+2. **Restore drill (never overwrite the active database):**
+   ```sh
+   STUDIO_MODE=staging FIREBASE_PROJECT_ID=bursyar-studio-staging-m03 \
+   STUDIO_HOME=/var/lib/bursyar-studio-staging \
+   node admin/ops.mjs restore /var/backups/bursyar-studio-staging/staging-<date>.sqlite
+   ```
+   This creates `<active>.sqlite.restored`; verify it, then swap it in after stopping the server and keeping the old file.
+3. **Rollback/shutdown:**
+   - Disable the Cloudflare Tunnel/Access route (or remove the Tailscale ACL); keep loopback only.
+   - Stop the Node process. Do not delete the SQLite file or audit records.
+   - In the staging Firebase project, disable test accounts, revoke refresh tokens and remove `studioRole` claims with owner-approved operator credentials.
+   - Preserve the SQLite file and backup in private encrypted storage; rotate the staging service account key and, if exposed, the web API key.
+   - Delete the staging Firebase project only with explicit owner approval after evidence retention. Never touch production Firebase, DNS, Cloudflare, Render or Vercel during rollback.
 
-- Authentication: Email/Password provider only, public sign-up **disabled** (this is a Firebase Console project setting; the local emulator cannot prove it). Require verified email. Require an MFA second factor for `super` and `lead` accounts: the server rejects tokens without `firebase.sign_in_second_factor` for those roles. **TOTP is the required staging enrollment policy and browser login currently supports TOTP**; the server accepts any configured second factor, so a phone-only privileged account would fail Studio browser login. Do not use phone-only MFA for Studio accounts.
-- Firestore: deploy `firestore.rules`. The rules allow only public reads of `scholarships` rows with `status == 'published'`; all writes and all other collections are denied. The server uses SQLite, not client Firestore, for Research Studio.
-- Storage: deploy `storage.rules` (deny all client reads and writes). Do not use Firebase Storage buckets for student documents or research evidence.
-- Do not enable production SMS/phone billing unless the owner approves a separate phone-MFA policy. TOTP is the recommended second factor.
-- Do not add any custom claim beyond `studioRole` (`super`, `lead`, `researcher`, or another approved Admin Studio role). Never give `researcher` any Admin Studio role or legacy scholarship access.
+## 7. Hosted staging verification (NOT RUN — requires approval and provisioning)
 
-### Environment template
+After owner approval and provisioning, run and record each check in `TEST-RESULTS.md` (commands, exit codes, date, commit SHA; no secrets):
 
-Copy [staging.env.example](staging.env.example) to the host secret/config store and fill placeholders there. Never commit the filled file. It contains no real secrets.
+1. `npm run studio:staging:check` exits 0 only with the approved manifest and environment; confirm production/demo project IDs are rejected.
+2. Test owner/lead/researcher sign-in works only with TOTP and a verified invited email; a token without MFA, an uninvited email, an unverified email or a non-research Admin Studio role returns 403. Confirm public sign-up is disabled in the Console.
+3. Staging researcher cannot call Admin Studio kinds, legacy scholarship actions or account endpoints (403/404); staging lead cannot approve/publish/archive/reverify.
+4. Direct Firestore/Storage client reads/writes with staging test accounts fail per rules; confirm published-only read and deny-all Storage.
+5. Request from a non-allowlisted network fails at Cloudflare Access/Tailscale; direct loopback port is not reachable from outside.
+6. Headers are present (`Strict-Transport-Security`, strict CSP without loopback/emulator, `X-Frame-Options: DENY`).
+7. Logout, 30-minute expiry and 5-minute recent-auth rejection work in the hosted UI.
+8. Backup and restore drill passes; audit history and draft versions survive.
+9. `npm audit --omit=dev` is clean on the staging commit; full test, evaluation and browser evidence recorded.
+10. No production data, real student data or production credentials appear in staging logs/storage.
 
-## 3. Synthetic data
+Until these checks pass on a hosted deployment, the status is **hosted staging verification: NOT VERIFIED** and staging remains **NO-GO**.
 
-- Seed a small synthetic catalog (for example the fixture titles `chevening-2027` and `radboud-2027`) and synthetic drafts/versions.
-- Use only fictitious applicants and test email addresses owned by the project (for example `test-*@example.invalid` style identities in the staging Firebase project).
-- Do not import production backups, student records, real applicant documents, OCR output or live scholarship submissions.
-- Before staging starts, verify `demo-bursyar` only in local tests and confirm the staging SQLite file is new and empty except for synthetic seed data.
-
-## 4. Verification required after staging starts
-
-1. `checkRuntime` accepts only the approved staging project and rejects `demo-bursyar` if policy requires; confirm production project IDs are rejected.
-2. Sign-in with a staging test owner works only after TOTP enrollment/challenge. A token without the second factor returns 403. Confirm public sign-up is disabled in the staging Firebase project console.
-3. A staging researcher session cannot call Admin Studio kinds, legacy scholarship actions or any account endpoint (expect 403/404).
-4. Direct Firestore reads/writes and Storage reads/writes with staging test accounts fail per rules. Confirm published-only rule and no write access.
-5. Network test from a non-allowlisted address fails at the proxy.
-6. Logout, 30-minute session age and 5-minute write freshness are checked in the staging UI.
-7. Backup and restore drill:
-   - Stop the staging server.
-   - `STUDIO_HOME=/var/lib/bursyar-studio-staging node admin/ops.mjs backup /secure/backup/staging-<date>.sqlite`
-   - Restore to a new file with `node admin/ops.mjs restore /secure/backup/staging-<date>.sqlite`; the target is created with `0600` and an exclusive create; the running database is never overwritten.
-   - Start the server against the restored copy and verify audit history and draft versions.
-8. Open the staging page only from the allowlisted network. Confirm no public URL is reachable.
-9. Record commands, exit codes, test identities (not secrets), date, commit SHA and any blocker in `TEST-RESULTS.md`.
-
-## 5. Estimated operating costs (USD, non-binding)
-
-These are planning estimates, not quotes. Actual prices depend on the owner's cloud account, region and traffic.
-
-| Item | Staging estimate / month | Notes |
-| --- | --- | --- |
-| Dedicated Firebase project (Auth + Firestore rules) | $0–$5 | Small synthetic user set fits free tiers; TOTP MFA does not need SMS. Firestore client reads are minimal; server uses SQLite |
-| Firebase Storage | $0 | Not used; rules deny all. Keep bucket absent or empty |
-| Private compute / container for API + static admin bundle | $5–$20 | Small VM or private container; loopback behind TLS proxy |
-| Access control (VPN / identity-aware proxy / IP allowlist) | $0–$15 | Depends on existing infrastructure; WireGuard on the VM can be $0 extra |
-| TLS certificate / domain | $0 | Use existing owner-managed DNS only after approval; staging can use a private hostname |
-| Backups (private object storage or encrypted disk) | $0–$5 | Small SQLite files |
-| AI provider | $0 | Not configured; endpoint returns `provider_not_configured` |
-| **Estimated staging total** | **$5–$45 / month** | Excludes owner time and any existing cloud commitments |
-
-Production and real collaborator operation are **not costed or approved** here. Production would need separate sizing, monitoring, incident response, backup retention and Firebase/Google Cloud budget approval.
-
-## 6. Rollback and shutdown
-
-1. **Stop ingress:** remove/disable the proxy route or firewall rule; keep the API bound to loopback.
-2. **Stop the server process.** Do not delete the SQLite file or audit records.
-3. **Revoke access:** in the staging Firebase project, disable test accounts, revoke refresh tokens, remove `studioRole` claims. Use only owner-approved operator accounts.
-4. **Preserve evidence:** copy the staging SQLite file and backup to private encrypted storage before any cleanup.
-5. **Rotate secrets:** delete the staging service account key, issue a new one only if staging restarts, rotate the staging web API key if exposed, review proxy logs.
-6. **Restore (if needed):** use the verified backup procedure in section 4. Never restore over an active database.
-7. **Cleanup:** delete the staging Firebase project only after owner approval and evidence retention. Never touch the production project, DNS or hosting during rollback.
-
-## 7. Owner approval gate
+## 8. Owner approval gate
 
 Staging stays **NO-GO** until the owner provides written approval for:
 
-1. The exact staging Firebase project ID and proof it is separate from production.
-2. The exact staging origin and access path (VPN/proxy/allowlist owner).
-3. The change to `stagingProject` and the API `origin` allowlist in code.
-4. The budget ceiling and cost owner.
-5. Named test identities and who may access staging.
-6. A separate runbook for real account provisioning if real collaborators will ever use it.
-7. Confirmation that public hosting, production auth settings, DNS and production data remain untouched.
-
-Until then, all verification is limited to **local fixture tests and local Firebase emulators**.
+1. the exact staging Firebase project ID (`bursyar-studio-staging-m03` or an owner-selected variant) and confirmation it is separate from production;
+2. the exact HTTPS origin (`https://studio-staging.bursyar.app` or an owner-selected exact hostname) and who controls DNS/Cloudflare Access;
+3. the hosting option (A, B or C) and cost owner, within the USD 10/month planning ceiling;
+4. the named invited test identities (`allowedEmails`) and `ownerApprovalRef`;
+5. the reviewed manifest commit (`approved: true`) and build credentials for the staging project;
+6. a separate runbook for real account provisioning if real collaborators will ever use it;
+7. confirmation that public hosting, production auth settings, DNS, Cloudflare, Render, Vercel and production data remain untouched.
