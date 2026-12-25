@@ -1,0 +1,12 @@
+✔ issuer links require HTTPS without embedded credentials (0.65397ms)
+✔ invalid dates cannot crash verification rendering (0.252155ms)
+✔ invalid API response shapes are rejected before rendering (0.712313ms)
+ℹ tests 1324
+ℹ suites 0
+ℹ pass 1319
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 5
+ℹ todo 0
+ℹ duration_ms 14800.267865
+exit 0

@@ -1,0 +1,5 @@
+const j=JSON.parse(require("fs").readFileSync(process.argv[2]));
+const all=Object.entries(j.runs);
+for(const [k,r] of all){const m=r.metrics;if(k.startsWith("baseline"))continue;if(m.numericFields.missing.length||m.claims.matched<m.claims.expected){console.log("##",k,"missing",JSON.stringify(m.numericFields.missing),"claims",m.claims.matched+"/"+m.claims.expected,JSON.stringify(m.claims.found.map(c=>[c.field,c.value,c.uncertain])));console.log("  lines:",r.outputText.split("\n").filter(l=>/[0-9۰-۹٠-٩]/.test(l)).join(" | "));console.log("  review:",(JSON.stringify(r.review)??"none").slice(0,600));}}
+const vs=[...new Set(all.map(([k])=>k.split("::")[0]))];
+for(const v of vs){const f=all.filter(([k])=>k.startsWith(v+"::")).map(([k,r])=>[k.split("::")[1],r.metrics.cer.value,r.metrics.numericFields,r.metrics.claims]);const mean=a=>(a.reduce((s,x)=>s+x[1],0)/a.length).toFixed(4);const sum=(i,a,b)=>f.reduce((s,x)=>[s[0]+x[i][a],s[1]+x[i][b]],[0,0]).join("/");console.log(v,"mean CER",mean(f),"without poor layer",mean(f.filter(x=>x[0]!="en_poor_text_layer")),"num",sum(2,"matched","total"),"claims",sum(3,"matched","expected"));}

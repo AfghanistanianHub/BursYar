@@ -1,0 +1,18 @@
+en 1280px preview axe: ["label-content-name-mismatch[serious]x2 button[data-page=\"1\"]"] {"dir":"ltr","overflow":0,"original":[97,607,537],"text":[646,607,537],"smallTargets":0,"alt":"Original page 1 preview","natural":"772x1000","areaDir":"ltr"}
+   caption: Original page · Page 1 · OCR · OCR confidence 89% · Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers.
+   tabs: [["Page 1 · 89% ⚠","Original page · Page 1 · Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers.","true"],["Page 2 · 93%","Original page · Page 2","false"]]
+   note: Some pages need a careful check. Compare the extracted text with the original before saving. Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers.
+   after Enter on tab 2 focus is on: |BODY
+   reader axe: [] console [] csp [] off []
+en 360px preview axe: ["label-content-name-mismatch[serious]x2 button[data-page=\"1\"]"] {"dir":"ltr","overflow":0,"original":[34,800,292],"text":[34,1250,292],"smallTargets":0,"alt":"Original page 1 preview","natural":"772x1000","areaDir":"ltr"}
+   caption: Original page · Page 1 · OCR · OCR confidence 89% · Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers.
+   tabs: [["Page 1 · 89% ⚠","Original page · Page 1 · Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers.","true"],["Page 2 · 93%","Original page · Page 2","false"]]
+   note: Some pages need a careful check. Compare the extracted text with the original before saving. Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers.
+   after Enter on tab 2 focus is on: |BODY
+   reader axe: [] console [] csp [] off []
+en 320px preview axe: ["label-content-name-mismatch[serious]x2 button[data-page=\"1\"]"] {"dir":"ltr","overflow":0,"original":[34,484,252],"text":[34,900,252],"smallTargets":0,"alt":"Original page 1 preview","natural":"772x1000","areaDir":"ltr"}
+   caption: Original page · Page 1 · OCR · OCR confidence 89% · Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers.
+   tabs: [["Page 1 · 89% ⚠","Original page · Page 1 · Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers.","true"],["Page 2 · 93%","Original page · Page 2","false"]]
+   note: Some pages need a careful check. Compare the extracted text with the original before saving. Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers.
+   after Enter on tab 2 focus is on: |BODY
+   reader axe: [] console [] csp [] off []

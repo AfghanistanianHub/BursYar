@@ -1,0 +1,10 @@
+typography exit=0 22s
+browser exit=0 374s
+dashboard-browser exit=0 40s
+dashboard-visual exit=0 53s
+auth-feedback-browser exit=0 5s
+auth-linking-browser exit=0 4s
+signed-out-browser exit=0 6s
+research-browser exit=0 20s
+semantic-search-cancellation exit=0 2s
+DONE

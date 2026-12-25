@@ -1,0 +1,4 @@
+CANCEL 1: idle after 445ms; status "Extraction cancelled. Nothing was saved."; preview visible=false; workers just after 0, 1.5s later 0; canvases in DOM 0
+CANCEL 2: idle after 420ms; status "Extraction cancelled. Nothing was saved."; preview visible=false; workers just after 0, 1.5s later 0; canvases in DOM 0
+CANCEL 3: idle after 354ms; status "Extraction cancelled. Nothing was saved."; preview visible=false; workers just after 1, 1.5s later 0; canvases in DOM 0
+  extraction after three cancels works, chars 273 workers left 0

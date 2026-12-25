@@ -1,0 +1,13 @@
+javascript, launch and remote-link actions (977B): 485ms; preview=true; status ""; all-process memory +35 MB; script ran=false
+remote image and remote font references (856B): 238ms; preview=true; status ""; all-process memory +10 MB; script ran=false
+font matrix code injection (CVE-2024-4367 style) (706B): 249ms; preview=true; status ""; all-process memory +12 MB; script ran=false
+14400pt page (511B): 208ms; preview=false; status "Image dimensions are unsupported."; all-process memory +1 MB; script ran=false
+claims 5000 pages (30656B): 222ms; preview=false; status "PDFs must have 1 to 50 pages."; all-process memory +11 MB; script ran=false
+page tree loop (662B): 220ms; preview=false; status "Invalid or unsupported PDF file."; all-process memory +8 MB; script ran=false
+truncated (60B): 238ms; preview=false; status "Invalid or unsupported PDF file."; all-process memory +7 MB; script ran=false
+html renamed to pdf (46B): 206ms; preview=false; status "Invalid or unsupported PDF file."; all-process memory +0 MB; script ran=false
+svg renamed to png (67B): 223ms; preview=false; status "Invalid image file."; all-process memory +0 MB; script ran=false
+png 12000x12000 (17582B): 524ms; preview=false; status "Image dimensions are unsupported."; all-process memory +550 MB; script ran=false
+png 30000x30000 (109445B): 217ms; preview=false; status "Local PDF/OCR extraction is unavailable or took too long. Check your connection, select fewer pages, or paste document text."; all-process memory +3 MB; script ran=false
+jpeg cut short (20002B): 1450ms; preview=true; status ""; all-process memory +222 MB; script ran=false
+off-origin [] csp [] console [] uploads 0

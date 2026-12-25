@@ -1,0 +1,8 @@
+IMAGE caption: Original page · Page 1 · OCR · OCR confidence 94%
+  cancel button visible while reprocessing: false | progress visible: false
+  status: Page 1 was reprocessed. Compare it with the original page before saving.
+  "GPA:" lines before 1 after one reprocess 2 | chars 281 -> 562
+  saved consistency: discrepancy_requires_review pending: []
+  claim warnings shown for an image scan: []
+  method text: []
+  upload keys: text,mime,consent,extractionMethod,requestId 710B hasDataUrl=false | off-origin [] | CSP [] | console []

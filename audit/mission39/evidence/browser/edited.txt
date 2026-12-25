@@ -1,0 +1,6 @@
+PDF 3 pages; tabs [ 'Page 1 · 93%', 'Page 2 · 93%', 'Page 3 · 92%' ]
+  edited page 1 only
+  reprocess page 2: "Page 2 was reprocessed. Compare it with the original page before saving." edit kept=true GPA lines=3
+  reprocess page 3: "This page was edited. The reprocessed text was not applied so your edits are kept." edit kept=true GPA lines=3
+  provenance text: Page provenance will not be saved because the text length changed after extraction. Check the corrected text carefully; saved claims will not carry page numbers.
+  off-origin [] CSP [] console []

@@ -1,0 +1,24 @@
+## standard::en_transcript_blurry missing [] claims 2/3 [["degree","bachelor",true],["gpa",{"gpa":3.48,"scale":4},true]]
+  lines: Student 1D: STU-2026-00184 | Cumulative GPA: 3.48 / 4.00 | TOEFL iBT: overali=90; istenings=21, readings 24, writing= 23; spesking«22 | Award Date: 2026-07-15 | Credits Earned: 132; Credits Required: 132
+  review: none
+## standard::en_transcript_lowres missing ["90"] claims 2/3 [["degree","bachelor",true],["gpa",{"gpa":3.48,"scale":4},true]]
+  lines: Student ID: STU-2026-00184 | Cumulative GPA: 3.48 / 4.00 | TOEFL iBT: overall=280; listening=21; reading=24; writing=23; speaking=22 | Award Date: 2026-07-15 | Credits Earned: 132; Credits Required: 132
+  review: none
+## standard::fa_certificate_clear missing ["1405-0042"] claims 2/2 [["degree","bachelor",false],["gpa",{"gpa":3.6,"scale":4},false]]
+  lines: شماره دانشجویی: 0042-1405 | معدل: 3.60/4.0 | تاریخ فراخت: 1405/04/12
+  review: none
+## standard::ps_certificate_clear missing ["1405-0077"] claims 2/2 [["degree","bachelor",false],["gpa",{"gpa":3.4,"scale":4},false]]
+  lines: د زده کوونکي شپږړنه: 0077-1405 | د نمرو اوسط: 3.40/4.0 | د فراغت نېټه: 1405/05/20
+  review: none
+## high::en_transcript_blurry missing ["21"] claims 2/3 [["degree","bachelor",true],["gpa",{"gpa":3.48,"scale":4},true]]
+  lines: Student 1D: STU-2026-00184 | Cumulative GPA: 3.48 / 4.00 | TOEFL iBT: overali=90; Iistenings21, readings 24; writings 23; speaking 22 | Award Date: 2026-07-15 | Credgts Earned: 132, Credits Required: 132
+  review: none
+## high::fa_certificate_clear missing ["1405-0042"] claims 2/2 [["degree","bachelor",false],["gpa",{"gpa":3.6,"scale":4},false]]
+  lines: شماره دانشجویی: 0042-1405 | معدل: 3.60/4.0 | تاریخ فراغت: 1405/04/12
+  review: none
+## high::ps_certificate_clear missing ["1405-0077","3.40"] claims 1/2 [["degree","bachelor",false]]
+  lines: د زده کوونکي شپږړنه: 0077-1405 | د نمرو اوسط: 3.,40/4.0 | د فراغت نېټه: 1405/05/20
+  review: none
+baseline mean CER 0.1232 without poor layer 0.0411 num 69/81 claims 21/27
+standard mean CER 0.0118 without poor layer 0.0130 num 78/81 claims 25/27
+high mean CER 0.0122 without poor layer 0.0134 num 77/81 claims 25/27

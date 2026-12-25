@@ -1,0 +1,24 @@
+baseline en_serif200_0  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 6513ms  
+baseline en_serif200_1  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 2793ms  
+baseline en_serif200_2  CER 0.4 fields 8/9 {"degree":"right","gpa":"WRONG 3.4 (true 3.44) uncertain=false pageStatus=undefined lowLine=false","languageTest":"right"} 3373ms  
+baseline en_carlito100dpi_0  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 3832ms  
+baseline en_carlito100dpi_1  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 3285ms  
+baseline en_carlito100dpi_2  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 3619ms  
+baseline en_mono150small_0  CER 3.2 fields 6/9 {"degree":"right","gpa":"missing","languageTest":"missing"} 2816ms  
+baseline en_mono150small_1  CER 2.9 fields 5/9 {"degree":"right","gpa":"missing","languageTest":"missing"} 3106ms  
+baseline en_mono150small_2  CER 3.2 fields 5/9 {"degree":"right","gpa":"missing","languageTest":"missing"} 2876ms  
+baseline en_phoneShadow_0  CER 45.4 fields 2/9 {"degree":"right","gpa":"missing","languageTest":"missing"} 2968ms  
+baseline en_phoneShadow_1  CER 31.8 fields 4/9 {"degree":"right","gpa":"missing","languageTest":"missing"} 2756ms  
+baseline en_phoneShadow_2  CER 31.4 fields 4/9 {"degree":"right","gpa":"missing","languageTest":"missing"} 2422ms  
+baseline en_fax_0  CER 0.4 fields 8/9 {"degree":"right","gpa":"missing","languageTest":"right"} 2855ms  
+baseline en_fax_1  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 2737ms  
+baseline en_fax_2  CER 0.4 fields 8/9 {"degree":"right","gpa":"right","languageTest":"right"} 2871ms  
+baseline en_jpeg25_0  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 3562ms  
+baseline en_jpeg25_1  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 4375ms  
+baseline en_jpeg25_2  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 3278ms  
+baseline fas_0  CER 1.1 fields 2/2 {"degree":"right","gpa":"right"} 2421ms  
+baseline fas_1  CER 5.4 fields 1/2 {"degree":"right","gpa":"missing"} 2609ms  
+baseline fas_2  CER 1.1 fields 2/2 {"degree":"missing","gpa":"right"} 2777ms  
+baseline pus_0  CER 1.0 fields 2/2 {"degree":"missing","gpa":"right"} 2633ms  
+baseline pus_1  CER 2.9 fields 1/2 {"degree":"missing","gpa":"missing"} 2460ms  
+baseline pus_2  CER 14.4 fields 1/2 {"degree":"missing","gpa":"missing"} 2545ms  

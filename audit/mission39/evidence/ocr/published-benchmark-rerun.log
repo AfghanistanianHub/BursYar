@@ -1,0 +1,51 @@
+[m38-benchmark] phase=accuracy fixtures=11 variants=baseline,standard,high baselineServer=/home/user/wt/base modelAblationServer=none
+[m38-benchmark] fonts {"BenchLatin:400":true,"BenchLatin:700":true,"BenchArabic:400":true,"BenchArabic:700":true,"BenchNaskh:400":true,"BenchNaskh:700":true}
+[m38-benchmark] fixture en_transcript_clear pages=1 pdfBytes=95721
+[m38-benchmark] fixture en_transcript_blurry pages=1 pdfBytes=111403
+[m38-benchmark] fixture en_transcript_rotated pages=1 pdfBytes=232991
+[m38-benchmark] fixture en_transcript_lowres pages=1 pdfBytes=114958
+[m38-benchmark] fixture en_table_transcript pages=1 pdfBytes=77147
+[m38-benchmark] fixture en_language_test pages=1 pdfBytes=228729
+[m38-benchmark] fixture fa_certificate_clear pages=1 pdfBytes=43115
+[m38-benchmark] fixture ps_certificate_clear pages=1 pdfBytes=47206
+[m38-benchmark] fixture en_poor_text_layer pages=1 pdfBytes=95807
+[m38-benchmark] fixture en_conflict_two_pages pages=2 pdfBytes=434482
+[m38-benchmark] fixture mixed_three_page pages=3 pdfBytes=214792
+[m38-benchmark] variant=baseline rendererPid=32650
+[m38-benchmark] baseline en_transcript_clear ok=true CER=0.00% WER=0.00% num=10/10 parser=3/3 serverPending=1 time=1.9s rss=284.25MiB heap=4.97MiB
+[m38-benchmark] baseline en_transcript_blurry ok=true CER=10.94% WER=37.74% num=10/10 parser=1/3 serverPending=0 time=1.1s rss=242.05MiB heap=9.56MiB
+[m38-benchmark] baseline en_transcript_rotated ok=true CER=1.53% WER=9.43% num=10/10 parser=3/3 serverPending=0 time=1.4s rss=301.2MiB heap=13.73MiB
+[m38-benchmark] baseline en_transcript_lowres ok=true CER=17.81% WER=33.96% num=8/10 parser=2/3 serverPending=0 time=1.3s rss=307.11MiB heap=15.28MiB
+[m38-benchmark] baseline en_table_transcript ok=true CER=1.78% WER=8.06% num=7/9 parser=1/1 serverPending=1 time=1.4s rss=317.43MiB heap=14.5MiB
+[m38-benchmark] baseline en_language_test ok=true CER=0.00% WER=0.00% num=7/7 parser=1/1 serverPending=1 time=1.4s rss=335.5MiB heap=20.08MiB
+[m38-benchmark] baseline fa_certificate_clear ok=true CER=4.00% WER=2.94% num=3/4 parser=2/2 serverPending=2 time=0.9s rss=298.02MiB heap=18.15MiB
+[m38-benchmark] baseline ps_certificate_clear ok=true CER=4.72% WER=6.82% num=2/4 parser=1/2 serverPending=1 time=1.1s rss=312.24MiB heap=20.81MiB
+[m38-benchmark] baseline en_poor_text_layer ok=true CER=94.40% WER=98.11% num=0/5 parser=0/2 serverPending=0 time=0.3s rss=248.11MiB heap=21.05MiB
+[m38-benchmark] baseline en_conflict_two_pages ok=true CER=0.34% WER=4.65% num=4/4 parser=4/4 serverPending=1 conflict=false time=1.5s rss=385.1MiB heap=33.64MiB
+[m38-benchmark] baseline mixed_three_page ok=true CER=0.00% WER=0.00% num=8/8 parser=3/3 serverPending=3 time=1.0s rss=359.71MiB heap=30.81MiB
+[m38-benchmark] variant=standard rendererPid=32752
+[m38-benchmark] standard en_transcript_clear ok=true CER=0.00% WER=0.00% num=10/10 parser=3/3 serverPending=3 time=3.3s rss=468.5MiB heap=78.99MiB
+[m38-benchmark] standard en_transcript_blurry ok=true CER=3.31% WER=16.98% num=10/10 parser=2/3 serverPending=2 time=2.6s rss=501.51MiB heap=121.6MiB
+[m38-benchmark] standard en_transcript_rotated ok=true CER=0.00% WER=0.00% num=10/10 parser=3/3 serverPending=3 time=3.0s rss=521.41MiB heap=114.63MiB
+[m38-benchmark] standard en_transcript_lowres ok=true CER=0.51% WER=1.89% num=9/10 parser=2/3 serverPending=2 time=2.6s rss=562.18MiB heap=90.41MiB
+[m38-benchmark] standard en_table_transcript ok=true CER=0.00% WER=0.00% num=9/9 parser=1/1 serverPending=1 time=3.0s rss=519.03MiB heap=91.38MiB
+[m38-benchmark] standard en_language_test ok=true CER=0.00% WER=0.00% num=7/7 parser=1/1 serverPending=1 time=2.5s rss=607.61MiB heap=121.82MiB
+[m38-benchmark] standard fa_certificate_clear ok=true CER=4.50% WER=5.88% num=3/4 parser=2/2 serverPending=2 time=3.5s rss=561.02MiB heap=107.48MiB
+[m38-benchmark] standard ps_certificate_clear ok=true CER=4.29% WER=6.82% num=3/4 parser=2/2 serverPending=2 time=3.5s rss=531.16MiB heap=174.63MiB
+[m38-benchmark] standard en_poor_text_layer ok=true CER=0.00% WER=0.00% num=5/5 parser=2/2 serverPending=3 time=2.5s rss=523.74MiB heap=118.34MiB
+[m38-benchmark] standard en_conflict_two_pages ok=true CER=0.34% WER=4.65% num=4/4 parser=4/4 serverPending=0 conflict=true time=3.6s rss=650.23MiB heap=116.52MiB
+[m38-benchmark] standard mixed_three_page ok=true CER=0.00% WER=0.00% num=8/8 parser=3/3 serverPending=3 time=2.3s rss=603.24MiB heap=89.18MiB
+[m38-benchmark] variant=high rendererPid=472
+[m38-benchmark] high en_transcript_clear ok=true CER=0.00% WER=0.00% num=10/10 parser=3/3 serverPending=3 time=6.1s rss=622.87MiB heap=110.21MiB
+[m38-benchmark] high en_transcript_blurry ok=true CER=3.31% WER=22.64% num=9/10 parser=2/3 serverPending=2 time=5.8s rss=649.04MiB heap=124.11MiB
+[m38-benchmark] high en_transcript_rotated ok=true CER=0.25% WER=1.89% num=10/10 parser=3/3 serverPending=3 time=7.6s rss=669.07MiB heap=110.09MiB
+[m38-benchmark] high en_transcript_lowres ok=true CER=0.00% WER=0.00% num=10/10 parser=3/3 serverPending=3 time=6.5s rss=580.44MiB heap=120.04MiB
+[m38-benchmark] high en_table_transcript ok=true CER=0.76% WER=4.84% num=9/9 parser=1/1 serverPending=1 time=6.6s rss=623.23MiB heap=67.37MiB
+[m38-benchmark] high en_language_test ok=true CER=0.00% WER=0.00% num=7/7 parser=1/1 serverPending=1 time=6.8s rss=665.64MiB heap=113.87MiB
+[m38-benchmark] high fa_certificate_clear ok=true CER=4.00% WER=2.94% num=3/4 parser=2/2 serverPending=2 time=5.0s rss=562.64MiB heap=121.78MiB
+[m38-benchmark] high ps_certificate_clear ok=true CER=4.72% WER=9.09% num=2/4 parser=1/2 serverPending=1 time=5.9s rss=618.96MiB heap=125.23MiB
+[m38-benchmark] high en_poor_text_layer ok=true CER=0.00% WER=0.00% num=5/5 parser=2/2 serverPending=3 time=6.1s rss=653.98MiB heap=160.3MiB
+[m38-benchmark] high en_conflict_two_pages ok=true CER=0.34% WER=4.65% num=4/4 parser=4/4 serverPending=0 conflict=true time=10.2s rss=862.71MiB heap=134.3MiB
+[m38-benchmark] high mixed_three_page ok=true CER=0.00% WER=0.00% num=8/8 parser=3/3 serverPending=3 time=6.1s rss=764.84MiB heap=144.11MiB
+[m38-benchmark] wrote /tmp/ev/bench-accuracy.json (33 runs)
+exit 0

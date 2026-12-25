@@ -1,0 +1,22 @@
+LIBRARY REGRESSION PASSED
+MISSION 24 PDF UI CHECKS PASSED
+MISSION 24 WIDTHS AND ACCESSIBILITY PASSED
+OCR REAL-INTEGRATION PASSED
+FAIL 05-low-quality-scan-readable "SYNTH ETIC Low QUALITY SCAN | Degree: 1 master"
+FAIL 06-low-quality-scan-saved-unverified []
+FAIL 07-illegible-scan-no-invented-text ocr="5\tJ\t|\t.\ti\t-\t=\t.\tJ\tTn\t;\ni\to\tA\tJL\tLs\tLs\tH\t=\t:\t:\t5\n[4\ta\tHE.\t-" writes=2
+FAIL 07-illegible-scan-manual-fallback ""
+FAIL 08-manual-transcription-recorded method=local_pdf_text_or_ocr
+FAIL 08-manual-transcription-user-declared {"value":"master","origin":"document_extracted","verificationStatus":"not_verified","claimIds":["c18b81e2-3bd1-4336-a55a-356e552a0842-0"]}
+MISSION 25 PDF REGRESSION FAILURES: 6
+LIBRARY REGRESSION PASSED
+MISSION 24 PDF UI CHECKS PASSED
+MISSION 24 WIDTHS AND ACCESSIBILITY PASSED
+OCR REAL-INTEGRATION PASSED
+FAIL 05-low-quality-scan-readable "SYNTH ETIC Low QUALITY SCAN | Degree: 1 master"
+FAIL 06-low-quality-scan-saved-unverified []
+FAIL 07-illegible-scan-no-invented-text ocr="5\tJ\t|\t.\ti\t-\t=\t.\tJ\tTn\t;\ni\to\tA\tJL\tLs\tLs\tH\t=\t:\t:\t5\n[4\ta\tHE.\t-" writes=2
+FAIL 07-illegible-scan-manual-fallback ""
+FAIL 08-manual-transcription-recorded method=local_pdf_text_or_ocr
+FAIL 08-manual-transcription-user-declared {"value":"master","origin":"document_extracted","verificationStatus":"not_verified","claimIds":["4a0675fd-5a01-467a-9012-8613b0282357-0"]}
+MISSION 25 PDF REGRESSION FAILURES: 6

@@ -1,0 +1,30 @@
+baseline ALL CER 6.0 fields 140/174 3.1s
+   serif200 CER 0.1 fields 26/27 4.2s
+   carlito100dpi CER 0.0 fields 27/27 3.6s
+   mono150small CER 3.1 fields 16/27 2.9s
+   phoneShadow CER 36.2 fields 10/27 2.7s
+   fax CER 0.2 fields 25/27 2.8s
+   jpeg25 CER 0.0 fields 27/27 3.7s
+   fas CER 2.5 fields 5/6 2.6s
+   pus CER 6.1 fields 4/6 2.5s
+  claims { right: 45, missing: 20, wrong: 1 }
+standard ALL CER 5.8 fields 151/174 6.1s
+   serif200 CER 0.1 fields 26/27 7.0s
+   carlito100dpi CER 0.0 fields 27/27 6.4s
+   mono150small CER 1.2 fields 18/27 6.1s
+   phoneShadow CER 20.2 fields 20/27 6.4s
+   fax CER 0.6 fields 24/27 6.3s
+   jpeg25 CER 0.2 fields 27/27 5.0s
+   fas CER 18.8 fields 5/6 5.4s
+   pus CER 4.8 fields 4/6 6.1s
+  claims { right: 50, missing: 16, wrong: 0 }
+high ALL CER 3.7 fields 147/174 9.2s
+   serif200 CER 0.5 fields 24/27 13.9s
+   carlito100dpi CER 0.0 fields 27/27 12.5s
+   mono150small CER 1.1 fields 19/27 10.5s
+   phoneShadow CER 24.8 fields 18/27 9.4s
+   fax CER 0.6 fields 22/27 8.7s
+   jpeg25 CER 0.2 fields 27/27 7.6s
+   fas CER 1.8 fields 5/6 5.1s
+   pus CER 1.0 fields 5/6 5.8s
+  claims { right: 50, missing: 14, wrong: 2 }

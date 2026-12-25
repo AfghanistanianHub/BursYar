@@ -1,0 +1,8 @@
+// Lists the components inside each tesseract traineddata file and compares hashes between model sets.
+import {readFileSync} from 'node:fs';import {gunzipSync} from 'node:zlib';import {createHash} from 'node:crypto';import {join,resolve} from 'node:path';
+const root=resolve(process.argv[2]);
+const N=['config','unicharset','ambigs','inttemp','pffmtable','normproto','punc-dawg','word-dawg','number-dawg','freq-dawg','fixed-length-dawgs(old)','cube-unicharset(old)','cube-word-dawg(old)','shapetable','bigram-dawg','unambig-dawg','params-model','lstm','lstm-punc-dawg','lstm-word-dawg','lstm-number-dawg','lstm-unicharset','lstm-recoder','version'];
+function parts(f){const b=gunzipSync(readFileSync(f));const n=b.readInt32LE(0);const off=[...Array(n)].map((_,i)=>Number(b.readBigInt64LE(4+8*i)));const o={};off.forEach((s,i)=>{if(s<0)return;const e=off.slice(i+1).find(x=>x>=0)??b.length;o[N[i]]={bytes:e-s,sha:createHash('sha256').update(b.subarray(s,e)).digest('hex').slice(0,16)};});return {gz:readFileSync(f).length,raw:b.length,o};}
+for(const l of ['eng','fas','pus']){const a=parts(join(root,'node_modules/@tesseract.js-data',l,'4.0.0_best_int',l+'.traineddata.gz')),c=parts(join(root,'node_modules/@tesseract.js-data',l,'4.0.0',l+'.traineddata.gz'));
+ console.log(`\n${l}: best_int gz=${a.gz} raw=${a.raw} | 4.0.0 gz=${c.gz} raw=${c.raw}`);
+ for(const k of N){if(!a.o[k]&&!c.o[k])continue;console.log(`  ${k.padEnd(18)} best_int=${a.o[k]?a.o[k].bytes+' '+a.o[k].sha:'-'}  4.0.0=${c.o[k]?c.o[k].bytes+' '+c.o[k].sha:'-'}  ${a.o[k]&&c.o[k]?(a.o[k].sha===c.o[k].sha?'IDENTICAL':'different'):''}`);}}

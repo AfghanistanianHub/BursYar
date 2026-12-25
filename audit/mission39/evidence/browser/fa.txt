@@ -1,0 +1,18 @@
+fa 1280px preview axe: [] {"dir":"rtl","overflow":0,"original":[646,213,537],"text":[97,213,537],"smallTargets":0,"alt":"پیش‌نمایش صفحهٔ اصلی ۱","natural":"772x1000","areaDir":"rtl"}
+   caption: صفحهٔ اصلی · صفحهٔ ۱ · OCR (خوانش تصویر) · اعتماد OCR: ۸۲٪
+   tabs: [["صفحهٔ ۱ · ۸۲%","صفحهٔ اصلی · صفحهٔ ۱","true"],["صفحهٔ ۲ · ۸۸%","صفحهٔ اصلی · صفحهٔ ۲","false"]]
+   note: 
+   after Enter on tab 2 focus is on: |BODY
+   reader axe: [] console [] csp [] off []
+fa 360px preview axe: [] {"dir":"rtl","overflow":0,"original":[34,219,292],"text":[34,635,292],"smallTargets":0,"alt":"پیش‌نمایش صفحهٔ اصلی ۱","natural":"772x1000","areaDir":"rtl"}
+   caption: صفحهٔ اصلی · صفحهٔ ۱ · OCR (خوانش تصویر) · اعتماد OCR: ۸۲٪
+   tabs: [["صفحهٔ ۱ · ۸۲%","صفحهٔ اصلی · صفحهٔ ۱","true"],["صفحهٔ ۲ · ۸۸%","صفحهٔ اصلی · صفحهٔ ۲","false"]]
+   note: 
+   after Enter on tab 2 focus is on: |BODY
+   reader axe: [] console [] csp [] off []
+fa 320px preview axe: [] {"dir":"rtl","overflow":0,"original":[34,699,252],"text":[34,1085,252],"smallTargets":0,"alt":"پیش‌نمایش صفحهٔ اصلی ۱","natural":"772x1000","areaDir":"rtl"}
+   caption: صفحهٔ اصلی · صفحهٔ ۱ · OCR (خوانش تصویر) · اعتماد OCR: ۸۲٪
+   tabs: [["صفحهٔ ۱ · ۸۲%","صفحهٔ اصلی · صفحهٔ ۱","true"],["صفحهٔ ۲ · ۸۸%","صفحهٔ اصلی · صفحهٔ ۲","false"]]
+   note: 
+   after Enter on tab 2 focus is on: |BODY
+   reader axe: [] console [] csp [] off []

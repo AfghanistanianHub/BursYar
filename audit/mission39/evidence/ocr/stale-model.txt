@@ -1,0 +1,2 @@
+after a run with the old release model: ["keyval-store/keyval/./eng.traineddata: 5199098 bytes"] downloads old
+after the new release is deployed: ["keyval-store/keyval/./eng.traineddata: 5199098 bytes"] downloads old

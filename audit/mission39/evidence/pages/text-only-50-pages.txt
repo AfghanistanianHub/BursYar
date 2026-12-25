@@ -1,0 +1,2 @@
+baseline 50 text pages: 0.5s, RSS 156 -> peak 201 MB, preview true 
+combined 50 text pages: 1.7s, RSS 159 -> peak 224 MB, preview true 

@@ -1,0 +1,10 @@
+test-emulator exit=0 15s
+test-auth-emulator exit=0 7s
+test-auth-browser exit=0 76s
+test-auth-mission22-browser exit=0 51s
+test-mission33-email exit=0 30s
+test-mission34-public-beta exit=0 76s
+test-mission24-journey exit=0 32s
+test-mission25-persistence exit=0 12s
+test-workspace exit=0 66s
+DONE

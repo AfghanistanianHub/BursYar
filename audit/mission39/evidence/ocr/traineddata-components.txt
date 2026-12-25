@@ -1,0 +1,40 @@
+
+eng: best_int gz=2952873 raw=5199098 | 4.0.0 gz=10923060 raw=23466654
+  unicharset         best_int=-  4.0.0=7477 c55602aa6fcff846  
+  ambigs             best_int=-  4.0.0=1047 b04528554af633a1  
+  inttemp            best_int=-  4.0.0=976552 7e2c15773947ab47  
+  pffmtable          best_int=-  4.0.0=844 df24ec0427bde082  
+  normproto          best_int=-  4.0.0=13408 ae59b6c6a504295e  
+  punc-dawg          best_int=-  4.0.0=4322 e48aec85f2c269a3  
+  word-dawg          best_int=-  4.0.0=1082890 3df1e86fe74b3895  
+  number-dawg        best_int=-  4.0.0=6426 8724569cac8373ae  
+  freq-dawg          best_int=-  4.0.0=1410 52275ef5ff076ad8  
+  shapetable         best_int=-  4.0.0=63346 0380a63f6cba88ac  
+  bigram-dawg        best_int=-  4.0.0=16109842 681a4fc77f674354  
+  lstm               best_int=1487596 98174ddb48d3c181  4.0.0=1487588 6edfcdad64131a85  different
+  lstm-punc-dawg     best_int=4322 c3e90e22c6bfc253  4.0.0=4322 c3e90e22c6bfc253  IDENTICAL
+  lstm-word-dawg     best_int=3694794 a5dabb1725487e85  4.0.0=3694794 a5dabb1725487e85  IDENTICAL
+  lstm-number-dawg   best_int=4738 7104fc60ebd9093f  4.0.0=4738 7104fc60ebd9093f  IDENTICAL
+  lstm-unicharset    best_int=6360 3a18fb4e5d2df0ff  4.0.0=6360 3a18fb4e5d2df0ff  IDENTICAL
+  lstm-recoder       best_int=1012 a481e4cb27c2b832  4.0.0=1012 a481e4cb27c2b832  IDENTICAL
+  version            best_int=80 ed5d7a9fb300e22e  4.0.0=80 ed5d7a9fb300e22e  IDENTICAL
+
+fas: best_int gz=424507 raw=561300 | 4.0.0 gz=431902 raw=561272
+  config             best_int=-  4.0.0=27 527f25b23b1cca97  
+  lstm               best_int=413340 6397c602f5d49a1d  4.0.0=413332 76fa9b03186a8a90  different
+  lstm-punc-dawg     best_int=1362 72c12379bb5c7353  4.0.0=1362 72c12379bb5c7353  IDENTICAL
+  lstm-word-dawg     best_int=128986 79a999c45e21cb9d  4.0.0=128986 79a999c45e21cb9d  IDENTICAL
+  lstm-number-dawg   best_int=10810 0220ad78ba258174  4.0.0=10810 0220ad78ba258174  IDENTICAL
+  lstm-unicharset    best_int=5667 28ca1b0e1599bcd6  4.0.0=5667 28ca1b0e1599bcd6  IDENTICAL
+  lstm-recoder       best_int=859 da908d5f65abfbd3  4.0.0=859 da908d5f65abfbd3  IDENTICAL
+  version            best_int=80 836ebae819af2a7e  4.0.0=33 992c9dba955fb323  different
+
+pus: best_int gz=1420364 raw=1772127 | 4.0.0 gz=1430861 raw=1772117
+  config             best_int=-  4.0.0=27 527f25b23b1cca97  
+  lstm               best_int=1489712 fe9d2677dc7091bb  4.0.0=1489672 53b8d43377d07aea  different
+  lstm-punc-dawg     best_int=1266 83868a35bfefcdd9  4.0.0=1266 83868a35bfefcdd9  IDENTICAL
+  lstm-word-dawg     best_int=247562 26376e1051a0662c  4.0.0=247562 26376e1051a0662c  IDENTICAL
+  lstm-number-dawg   best_int=25378 f596b8e523f930d8  4.0.0=25378 f596b8e523f930d8  IDENTICAL
+  lstm-unicharset    best_int=6944 be5654abfc799f8b  4.0.0=6944 be5654abfc799f8b  IDENTICAL
+  lstm-recoder       best_int=1039 5279da1ca1ef6d7a  4.0.0=1039 5279da1ca1ef6d7a  IDENTICAL
+  version            best_int=30 66a059dab31abd98  4.0.0=33 a71c82906a27014f  different

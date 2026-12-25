@@ -1,0 +1,9 @@
+WARN image: GPA line read "GPA: 3.83/40" (page shows 3.93/4.0) | caption "Original page · Page 1 · OCR · OCR confidence 89% · Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers." | note "Some pages need a careful check. Compare the extracted text with the original before saving. Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers." | low lines ["“GPA: 3.83/40” (23%)"]
+  claim: Degree | warnings ["This value needed text normalization. Check the decimal point, digits and scale before accepting."] | method Text read locally from an image; OCR may be wrong
+  claim: IELTS Academic (overall, listening, reading, writing, speaking) | warnings [] | method Text read locally from an image; OCR may be wrong
+  original page still visible at the claim decision: false
+WARN pdf: GPA line read "GPA: 3.83/4.0" (page shows 3.93/4.0) | caption "Original page · Page 1 · OCR · OCR confidence 89%" | note "" | low lines []
+  claim: Degree | warnings ["This value came from OCR on its page. Compare it with the original page before accepting.","This value needed text normalization. Check the decimal point, digits and scale before accepting."] | method Text read locally from a PDF
+  claim: GPA (value, scale) | warnings ["This value came from OCR on its page. Compare it with the original page before accepting."] | method Text read locally from a PDF
+  claim: IELTS Academic (overall, listening, reading, writing, speaking) | warnings ["This value came from OCR on its page. Compare it with the original page before accepting."] | method Text read locally from a PDF
+  original page still visible at the claim decision: false

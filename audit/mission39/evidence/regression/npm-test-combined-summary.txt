@@ -1,0 +1,30 @@
+{"event":"analysis_refused","requestId":"1c5ef6a9-8278-4cc8-9c55-44f1c4dcbfa8","stage":"adapter","reason":"spending_not_approved","status":503,"provider":"meta"}
+{"event":"local_route_failed","requestId":"ab46f640-929f-4cfa-ae1d-f66380cc7ff3","route":"/api/erase","status":503,"code":"Error"}
+{"event":"local_route_failed","requestId":"e98c2352-90ab-40b9-ac68-892c4133017d","route":"/api/erase","status":503,"code":"Error"}
+ℹ tests 1363
+ℹ suites 0
+ℹ pass 1358
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 5
+ℹ todo 0
+ℹ duration_ms 15564.159222
+Research freshness gate: every shipped check date must still be inside the recheck window its provenance earns (RELEASE.md step 2).
+Research check as of 2026-12-25: 13 shipped rows, 0 overdue
+
+OK   chevening-2027                 2026-12-23  automated_source_read 14d
+OK   gates-cambridge-2027           2026-12-23  automated_source_read 14d
+OK   nyuad-2027                     2026-12-23  automated_source_read 14d
+OK   auaf-online                    2026-12-23  automated_source_read 14d
+OK   auw-bachelor                   2026-12-23  automated_source_read 14d
+OK   mespom-2027                    2026-12-23  automated_source_read 14d
+OK   kaust-2027                     2026-12-23  automated_source_read 14d
+OK   yenching-2027                  2026-12-23  automated_source_read 14d
+OK   mmeg-us-canada                 2026-12-23  automated_source_read 14d
+OK   uts-twente-2027                2026-12-23  automated_source_read 14d
+OK   adb-jsp                        2026-12-23  automated_source_read 14d
+OK   radboud-2027                   2026-12-23  automated_source_read 14d
+OK   sfu-communication-phd-2027     2026-12-23  automated_source_read 14d
+
+Every shipped row is inside the window its provenance earns; nothing to re-read as of 2026-12-25.
+exit 0

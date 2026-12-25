@@ -1,0 +1,8 @@
+baseline jpg at 1 Mbit/s: 57.8s, preview=true, status "", OCR files sent 7.0 MB; progress text while waiting was "Working on your document…"
+baseline jpg at 1.5 Mbit/s: 39.6s, preview=true, status "", OCR files sent 7.0 MB; progress text while waiting was "Working on your document…"
+baseline jpg at 3 Mbit/s: 20.6s, preview=true, status "", OCR files sent 7.0 MB; progress text while waiting was "Working on your document…"
+combined jpg at 1 Mbit/s: 60.6s, preview=false, status "Local PDF/OCR extraction is unavailable or took too long. Check your connection, select fewer pages, or paste document text.", OCR files sent 7.5 MB; progress text while waiting was "Reading scan page 1 of 1…"
+  downloading continued after the failure: true
+combined jpg at 1.5 Mbit/s: 60.8s, preview=false, status "Local PDF/OCR extraction is unavailable or took too long. Check your connection, select fewer pages, or paste document text.", OCR files sent 11.1 MB; progress text while waiting was "Reading scan page 1 of 1…"
+  downloading continued after the failure: true
+combined jpg at 3 Mbit/s: 42.3s, preview=true, status "", OCR files sent 15.0 MB; progress text while waiting was "Working on your document…"

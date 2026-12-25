@@ -1,0 +1,28 @@
+PASS 01-mixed-pdf-text "SYNTHETIC TEXT PAGE ONE\nDegree: bachelor\nSCANNED SYNTHETIC PAGE TWO\nGPA: 3.2/4\nSYNTHETIC TEXT PAGE T"
+PASS 01-mixed-pdf-ocr-page "SYNTHETIC TEXT PAGE ONE Degree: bachelor SCANNED SYNTHETIC PAGE TWO GPA: 3.2/4 SYNTHETIC TEXT PAGE THREE"
+PASS 01-mixed-pdf-provenance "Extracted 3 of 3 pages (2 text layer, 1 OCR)."
+PASS 01-mixed-pdf-no-write-before-confirm writes=0
+PASS 02-mixed-pdf-saved-provenance [[1,"text"],[2,"ocr"],[3,"text"]]
+PASS 02-mixed-pdf-claims [["degree",1],["gpa",2]]
+PASS 02-mixed-pdf-reader provenance="PDF: 3 pages · extracted 3 (text layer + OCR)" claims=["Page 1 · Original source excerpt · not verified","Page 2 · Original source excerpt · not verified"]
+PASS 02-mixed-pdf-http-retrieval status=200
+PASS 03-encrypted-pdf-real-probe {"missing":{"opened":false,"name":"PasswordException","code":1},"withPassword":{"opened":true,"pages":1,"text":"SYNTHETIC ENCRYPTED SECRET Degree: master"}}
+PASS 04-encrypted-pdf-rejected-safely status="This PDF is password-protected. Remove the password or export an unloc" writes=1
+PASS 05-low-quality-scan-readable "SYNTHETIC LOW QUALITY SCAN Degree: master"
+PASS 05-low-quality-scan-provenance "Extracted 1 of 1 page (0 text layer, 1 OCR)."
+PASS 06-low-quality-scan-saved-unverified [["degree",1]]
+PASS 07-illegible-scan-no-invented-text ocr="" writes=2
+PASS 07-illegible-scan-manual-fallback "OCR could not read this scan. Type or paste the visible text below. This will be recorded "
+PASS 08-manual-transcription-recorded method=manual_transcription_from_pdf
+PASS 08-manual-transcription-user-declared {"value":"master","origin":"user_declared","verificationStatus":"not_verified","claimIds":[]}
+PASS 09-fifty-page-extracted chars=1483
+PASS 09-fifty-page-provenance "Extracted 50 of 50 pages (50 text layer, 0 OCR)."
+PASS 10-fifty-page-saved chars=1483 writes=4
+PASS 10-fifty-page-claims-pages [["degree",1],["gpa",50]]
+PASS 10-fifty-page-http-retrieval status=200 chars=1483
+PASS 10-fifty-page-reader-provenance "PDF: 50 pages · extracted 50 (text layer)"
+PASS 11-fifty-page-reload-reopen provenance="PDF: 50 pages · extracted 50 (text layer)"
+PASS privacy-no-exfil no off-origin writes
+PASS no-console-errors no page or console errors
+MISSION 25 PDF REGRESSIONS PASSED
+exit 0

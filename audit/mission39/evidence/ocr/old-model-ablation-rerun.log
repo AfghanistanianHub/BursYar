@@ -1,0 +1,27 @@
+[m38-benchmark] phase=accuracy fixtures=11 variants=standard_best baselineServer=none modelAblationServer=node_modules/@tesseract.js-data/*/4.0.0_best_int
+[m38-benchmark] fonts {"BenchLatin:400":true,"BenchLatin:700":true,"BenchArabic:400":true,"BenchArabic:700":true,"BenchNaskh:400":true,"BenchNaskh:700":true}
+[m38-benchmark] fixture en_transcript_clear pages=1 pdfBytes=95721
+[m38-benchmark] fixture en_transcript_blurry pages=1 pdfBytes=111403
+[m38-benchmark] fixture en_transcript_rotated pages=1 pdfBytes=232991
+[m38-benchmark] fixture en_transcript_lowres pages=1 pdfBytes=114958
+[m38-benchmark] fixture en_table_transcript pages=1 pdfBytes=77147
+[m38-benchmark] fixture en_language_test pages=1 pdfBytes=228729
+[m38-benchmark] fixture fa_certificate_clear pages=1 pdfBytes=43115
+[m38-benchmark] fixture ps_certificate_clear pages=1 pdfBytes=47206
+[m38-benchmark] fixture en_poor_text_layer pages=1 pdfBytes=95807
+[m38-benchmark] fixture en_conflict_two_pages pages=2 pdfBytes=434482
+[m38-benchmark] fixture mixed_three_page pages=3 pdfBytes=214792
+[m38-benchmark] variant=standard_best rendererPid=32585
+[m38-benchmark] standard_best en_transcript_clear ok=true CER=0.00% WER=0.00% num=10/10 parser=3/3 serverPending=3 time=3.2s rss=455.14MiB heap=78.37MiB
+[m38-benchmark] standard_best en_transcript_blurry ok=true CER=3.31% WER=16.98% num=10/10 parser=2/3 serverPending=2 time=2.6s rss=476.94MiB heap=119.56MiB
+[m38-benchmark] standard_best en_transcript_rotated ok=true CER=0.00% WER=0.00% num=10/10 parser=3/3 serverPending=3 time=3.4s rss=503.25MiB heap=116.63MiB
+[m38-benchmark] standard_best en_transcript_lowres ok=true CER=0.51% WER=1.89% num=9/10 parser=2/3 serverPending=2 time=2.6s rss=500.77MiB heap=39.4MiB
+[m38-benchmark] standard_best en_table_transcript ok=true CER=0.00% WER=0.00% num=9/9 parser=1/1 serverPending=1 time=2.9s rss=469.22MiB heap=116.92MiB
+[m38-benchmark] standard_best en_language_test ok=true CER=0.00% WER=0.00% num=7/7 parser=1/1 serverPending=1 time=2.4s rss=522.72MiB heap=87.17MiB
+[m38-benchmark] standard_best fa_certificate_clear ok=true CER=4.50% WER=5.88% num=3/4 parser=2/2 serverPending=2 time=3.3s rss=518.84MiB heap=124.64MiB
+[m38-benchmark] standard_best ps_certificate_clear ok=true CER=4.29% WER=6.82% num=3/4 parser=2/2 serverPending=2 time=3.7s rss=526.79MiB heap=121.02MiB
+[m38-benchmark] standard_best en_poor_text_layer ok=true CER=0.00% WER=0.00% num=5/5 parser=2/2 serverPending=3 time=2.6s rss=538.52MiB heap=114.04MiB
+[m38-benchmark] standard_best en_conflict_two_pages ok=true CER=0.34% WER=4.65% num=4/4 parser=4/4 serverPending=0 conflict=true time=3.6s rss=658.25MiB heap=122.26MiB
+[m38-benchmark] standard_best mixed_three_page ok=true CER=0.00% WER=0.00% num=8/8 parser=3/3 serverPending=3 time=2.5s rss=582.11MiB heap=125.27MiB
+[m38-benchmark] wrote /tmp/ev/bench-ablation.json (11 runs)
+exit 0

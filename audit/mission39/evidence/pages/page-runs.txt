@@ -1,0 +1,14 @@
+baseline standard pages=19 cpu=100% mem=0MB: 9.1s; pages in text 19; status ""; start RSS 139, peak 629, 3s after 563 MB; workers left 0; last progress "Reading scan page 19 of 19…"; console []
+baseline standard pages=19 cpu=25% mem=0MB: 49.0s; pages in text 19; status ""; start RSS 148, peak 602, 3s after 544 MB; workers left 0; last progress "Reading scan page 19 of 19…"; console []
+baseline standard pages=19 cpu=100% mem=500MB: 12.9s; pages in text 19; status ""; start RSS 143, peak 632, 3s after 568 MB; workers left 0; last progress "Reading scan page 19 of 19…"; console []
+baseline standard pages=19 cpu=100% mem=700MB: 12.6s; pages in text 19; status ""; start RSS 142, peak 627, 3s after 560 MB; workers left 0; last progress "Reading scan page 19 of 19…"; console []
+baseline standard pages=5 cpu=100% mem=0MB: 3.7s; pages in text 5; status ""; start RSS 135, peak 365, 3s after 298 MB; workers left 0; last progress "Reading scan page 5 of 5…"; console []
+baseline standard pages=50 cpu=100% mem=0MB: 25.9s; pages in text 50; status ""; start RSS 146, peak 880, 3s after 758 MB; workers left 0; last progress "Reading scan page 50 of 50…"; console []
+baseline standard pages=50 cpu=25% mem=0MB: 111.4s; pages in text 50; status ""; start RSS 147, peak 775, 3s after 702 MB; workers left 0; last progress "Working on your document…"; console []
+combined standard pages=19 cpu=100% mem=0MB: 32.1s; pages in text 19; status ""; start RSS 147, peak 1005, 3s after 548 MB; workers left 0; last progress "Reading scan page 19 of 19…"; console []
+combined standard pages=19 cpu=25% mem=0MB: 136.7s; pages in text 19; status ""; start RSS 147, peak 922, 3s after 502 MB; workers left 0; last progress "Working on your document…"; console []
+combined standard pages=19 cpu=100% mem=500MB: TAB CRASHED after 8.6s; last progress "Reading scan page 3 of 19…"; peak RSS 647 MB
+combined standard pages=19 cpu=100% mem=700MB: TAB CRASHED after 21.8s; last progress "Reading scan page 11 of 19…"; peak RSS 847 MB
+combined standard pages=5 cpu=100% mem=0MB: 8.7s; pages in text 5; status ""; start RSS 137, peak 737, 3s after 378 MB; workers left 0; last progress "Reading scan page 5 of 5…"; console []
+combined standard pages=50 cpu=100% mem=0MB: 78.0s; pages in text 50; status ""; start RSS 150, peak 1253, 3s after 756 MB; workers left 0; last progress "Reading scan page 50 of 50…"; console []
+combined standard pages=50 cpu=25% mem=0MB: 302.9s; pages in text 0; status "Local PDF/OCR extraction is unavailable or took too long. Check your connection, select fewer pages, or paste document text."; start RSS 152, peak 1179, 3s after 729 MB; workers left 0; last progress "Reading scan page 45 of 50…"; console []

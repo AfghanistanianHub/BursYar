@@ -1,0 +1,24 @@
+high en_serif200_0  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 15681ms ok 93
+high en_serif200_1  CER 1.1 fields 7/9 {"degree":"right","gpa":"right","languageTest":"missing"} 12862ms ok 93
+high en_serif200_2  CER 0.4 fields 8/9 {"degree":"right","gpa":"right","languageTest":"missing"} 13099ms ok 93
+high en_carlito100dpi_0  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 11960ms ok 92
+high en_carlito100dpi_1  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 12635ms ok 92
+high en_carlito100dpi_2  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 12820ms ok 91
+high en_mono150small_0  CER 2.1 fields 4/9 {"degree":"right","gpa":"missing","languageTest":"missing"} 11501ms ok 91
+high en_mono150small_1  CER 0.4 fields 8/9 {"degree":"right","gpa":"missing","languageTest":"right"} 10878ms ok 90
+high en_mono150small_2  CER 0.7 fields 7/9 {"degree":"right","gpa":"missing","languageTest":"right"} 9262ms ok 89
+high en_phoneShadow_0  CER 30.8 fields 4/9 {"degree":"right","gpa":"right","languageTest":"missing"} 9160ms ok 94
+high en_phoneShadow_1  CER 17.1 fields 8/9 {"degree":"right","gpa":"right","languageTest":"missing"} 9475ms review 89
+high en_phoneShadow_2  CER 26.4 fields 6/9 {"degree":"right","gpa":"right","languageTest":"missing"} 9549ms ok 93
+high en_fax_0  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 9267ms ok 88
+high en_fax_1  CER 1.1 fields 6/9 {"degree":"right","gpa":"WRONG 2.85 (true 2.89) uncertain=false pageStatus=review lowLine=false","languageTest":"missing"} 8584ms review 87
+high en_fax_2  CER 0.7 fields 7/9 {"degree":"right","gpa":"WRONG 3.83 (true 3.93) uncertain=false pageStatus=ok lowLine=false","languageTest":"right"} 8193ms ok 89
+high en_jpeg25_0  CER 0.4 fields 9/9 {"degree":"right","gpa":"right","languageTest":"missing"} 7694ms ok 92
+high en_jpeg25_1  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 7851ms ok 92
+high en_jpeg25_2  CER 0.4 fields 9/9 {"degree":"right","gpa":"right","languageTest":"missing"} 7199ms ok 91
+high fas_0  CER 0.0 fields 2/2 {"degree":"right","gpa":"right"} 5258ms ok 88
+high fas_1  CER 5.4 fields 1/2 {"degree":"right","gpa":"missing"} 5393ms ok 83
+high fas_2  CER 0.0 fields 2/2 {"degree":"right","gpa":"right"} 4542ms ok 87
+high pus_0  CER 0.0 fields 2/2 {"degree":"right","gpa":"right"} 5592ms review 80
+high pus_1  CER 1.9 fields 1/2 {"degree":"right","gpa":"missing"} 5303ms review 78
+high pus_2  CER 1.0 fields 2/2 {"degree":"right","gpa":"right"} 6452ms review 78

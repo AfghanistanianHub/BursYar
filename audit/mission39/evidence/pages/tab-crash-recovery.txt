@@ -1,0 +1,3 @@
+tab killed at page 5+ of 19; documents on server 1
+after reopening: any resumed text false ; saved library option: 1 · Dec 25, 2026, 2:29 AM · Pending review
+new extraction works, chars 280
