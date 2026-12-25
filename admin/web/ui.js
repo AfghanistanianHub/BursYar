@@ -154,6 +154,7 @@ export function mount(login, token, logout) {
   async function expire() {
     clearTimeout(expiry)
     ++epoch
+    if (research) research.cancel()
     session = null
     research = null
     workspace = 'studio'
@@ -211,6 +212,7 @@ export function mount(login, token, logout) {
     if (!research || session.research !== 'owner') return
     workspace = workspace === 'research' ? 'studio' : 'research'
     ++epoch
+    if (workspace === 'studio' && research) research.cancel()
     applyWorkspace()
     if (workspace === 'research') await research.show(research.current())
     else

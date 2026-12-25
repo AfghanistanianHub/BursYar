@@ -255,7 +255,8 @@ header {
   gap: 0.4rem;
 }
 .research-actions input[type='checkbox'],
-.research-req input[type='checkbox'] {
+.research-req input[type='checkbox'],
+fieldset input[type='checkbox'] {
   width: auto;
   flex: none;
   min-height: 1.2rem;

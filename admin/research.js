@@ -131,6 +131,7 @@ export function createResearch({
   log,
   requireThat,
   now = () => new Date(),
+  validateScholarship,
   publishScholarship,
   archiveScholarship,
 }) {
@@ -410,7 +411,7 @@ export function createResearch({
       }
       return [...found.values()]
     }
-    return evaluateDraft(data, {
+    const result = evaluateDraft(data, {
       today: day,
       mode,
       getSource,
@@ -419,6 +420,21 @@ export function createResearch({
         draft.published_version !== null &&
         draft.current_version > draft.published_version,
     })
+    if (mode === 'publish' && result.errors.length === 0) {
+      try {
+        if (typeof validateScholarship === 'function')
+          validateScholarship(toScholarshipRecord(data))
+      } catch {
+        const finding = {
+          code: 'record_invalid',
+          severity: 'error',
+          field: 'applicantRestrictions',
+        }
+        result.findings.push(finding)
+        result.errors.push(finding)
+      }
+    }
+    return result
   }
 
   function recordDraftEvent(
@@ -1688,8 +1704,9 @@ export function createResearch({
   }
 
   function markRead(ctx, body) {
+    needRecent(ctx)
     requireExact(body, ['kind', 'action', 'threadType', 'threadId'])
-    threadAccess(ctx, body.threadType, body.threadId)
+    const access = threadAccess(ctx, body.threadType, body.threadId)
     const last = one(
       'SELECT coalesce(max(id),0) id FROM research_messages WHERE thread_type=? AND thread_id=?',
       body.threadType,
@@ -1702,6 +1719,7 @@ export function createResearch({
       body.threadId,
       last,
     )
+    event(ctx, 'mark_read', body.threadType, body.threadId, access.owner)
     return { lastRead: last }
   }
 

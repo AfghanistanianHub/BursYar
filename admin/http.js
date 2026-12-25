@@ -134,8 +134,10 @@ export function studioServer({
           Math.abs(Date.now() / 1000 - token.auth_time) <= 300
         if (kind === 'research') {
           // Research Studio is a separate least-privilege workspace on the same
-          // session, store, audit and publication pipeline. Researchers never
-          // receive Admin Studio content kinds.
+          // session, store, audit and publication pipeline. The researcher UI
+          // exposes only research views. The legacy unstructured `scholarship`
+          // kind from PR #199 remains available to the researcher role for
+          // backward compatibility and still needs owner approval to publish.
           requireThat(researchRole, 403)
           result = await store.research(
             {

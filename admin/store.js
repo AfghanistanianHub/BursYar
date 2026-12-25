@@ -472,6 +472,20 @@ export function openStudio(path, options = {}) {
     log,
     requireThat,
     now,
+    // The publish-mode gate checks the converted record with the same
+    // validator that publication will use, so approval cannot pass for a
+    // record that publication would later reject.
+    validateScholarship(record) {
+      validate(
+        'scholarship',
+        'gate',
+        record,
+        true,
+        db
+          .prepare("SELECT url,provider FROM research_sources WHERE status='approved'")
+          .all(),
+      )
+    },
     // Publishing a research record reuses the existing Admin Studio revision
     // store and scholarship validation. The caller owns the transaction.
     publishScholarship({ id, data, author, actor, time }) {

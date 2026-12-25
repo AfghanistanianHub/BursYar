@@ -180,6 +180,7 @@ test('researcher authorization, role separation and session boundaries', async (
   await call('researcher', { ...body, role: 'super' }, 400)
   await call('researcher', { ...body, view: 'not-a-view' }, 400)
   await call('stale', { kind: 'research', action: 'source_submit', url: 'https://example.edu/', provider: 'X', title: 'Y', sourceType: 'university', notes: '' }, 403)
+  await call('stale', { kind: 'research', action: 'mark_read', threadType: 'draft', threadId: 'any-draft' }, 403)
   assert.equal((await call('stale', body)).role, 'owner')
   await call('expired', body, 401)
   await call('revoked', body, 401)
@@ -242,6 +243,7 @@ test('source URL security, safe onboarding, duplicate detection and freshness', 
   const draft = completeData(source)
   await call('researcher', { kind: 'research', action: 'create', id: 'bad-data', data: { ...draft, provider: '<b>Bad</b>' } }, 400)
   await call('researcher', { kind: 'research', action: 'create', id: 'bad-unknown', data: { ...draft, ageRestriction: { status: 'unknown', value: 'Under 25', sourceId: '', evidence: '' } } }, 400)
+  await call('researcher', { kind: 'research', action: 'create', id: 'bad-unknown-source', data: { ...draft, ageRestriction: { status: 'unknown', value: '', sourceId: source.id, evidence: '' } } }, 400)
   await call('researcher', { kind: 'research', action: 'create', id: 'bad-date', data: { ...draft, applicationCloses: { status: 'stated', value: '2026-02-30' } } }, 400)
   await call('researcher', { kind: 'research', action: 'create', id: 'bad-url', data: { ...draft, officialUrl: 'http://example.edu/' } }, 400)
   await call('researcher', { kind: 'research', action: 'create', id: 'bad-level', data: { ...draft, academicLevel: ['diploma'] } }, 400)
@@ -582,6 +584,36 @@ test('cross-researcher isolation, draft ownership and reviewer separation', asyn
   assert.equal(withNotes.notes[0].version, 1)
   // Optimistic locking: stale version is rejected.
   await call('researcher', { kind: 'research', action: 'save', id: 'private-draft', version: 0, data: completeData(source) }, 409)
+})
+
+test('publish gate rejects converted records that the scholarship validator cannot store', async (t) => {
+  const { call } = await client(t)
+  const source = await officialSource(call)
+  // Eligibility in the legacy record is applicantRestrictions + a suffix, so a
+  // near-limit restriction value exceeds the 2,000-character record bound.
+  await submitDraft(call, source, 'long-restrictions', {
+    applicantRestrictions: requirement('a'.repeat(1995), 'Official page lists restrictions.', source.id),
+  })
+  const checks = await call('super', { kind: 'research', action: 'checks', id: 'long-restrictions', version: 1 })
+  assert.equal(checks.checks.errors.length, 0)
+  assert.ok(checks.publishChecks.errors.some((e) => e.code === 'record_invalid'))
+  await call('super', { kind: 'research', action: 'approve', id: 'long-restrictions', version: 1, confirmSource: true, confirmLanguages: true }, 400)
+  // After a change request and a shorter value, the gate clears and approval succeeds.
+  await call('super', { kind: 'research', action: 'request_changes', id: 'long-restrictions', version: 1, note: 'Shorten the applicant restrictions text.' })
+  await call('researcher', {
+    kind: 'research',
+    action: 'save',
+    id: 'long-restrictions',
+    version: 1,
+    data: completeData(source, {
+      applicantRestrictions: requirement('Open to all nationalities', 'Applicants of all nationalities may apply.', source.id),
+    }),
+  })
+  await call('researcher', { kind: 'research', action: 'verify', id: 'long-restrictions', version: 2 })
+  await call('researcher', { kind: 'research', action: 'submit', id: 'long-restrictions', version: 2 })
+  const fixed = await call('super', { kind: 'research', action: 'checks', id: 'long-restrictions', version: 2 })
+  assert.ok(!fixed.publishChecks.errors.some((e) => e.code === 'record_invalid'))
+  await call('super', { kind: 'research', action: 'approve', id: 'long-restrictions', version: 2, confirmSource: true, confirmLanguages: true })
 })
 
 test('complete editorial workflow, exact-version approval, publication and reverification', async (t) => {

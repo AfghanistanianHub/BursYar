@@ -71,8 +71,12 @@ export function createResearch({ api, session, main, nav, language, alert, logou
   const link = (href, text) =>
     el('a', text, { href, target: '_blank', rel: 'noopener noreferrer', dir: 'ltr' })
   const ltr = (text) => el('span', text, { dir: 'ltr' })
-  const statusLabel = (state, prefix = 'state_') =>
-    copy[prefix + state] ? t(prefix + state) : t('task_' + state)
+  const statusLabel = (state, prefix = 'state_') => {
+    if (!state) return '—'
+    if (copy[prefix + state]) return t(prefix + state)
+    if (copy['task_' + state]) return t('task_' + state)
+    return state
+  }
   const messageText = (message) => (message.code ? t('notify_' + message.code) : message.body)
   const today = () => new Date().toISOString().slice(0, 10)
   const freshLabel = (freshness) =>
@@ -251,7 +255,12 @@ export function createResearch({ api, session, main, nav, language, alert, logou
         activity,
         data.recentActivity,
         (entry) =>
-          el('article', [entry.time, entry.actor, entry.action, entry.resource_type + '/' + entry.resource_id].join(' · ')),
+          el('article', [
+            entry.time,
+            entry.actor,
+            copy['act_' + entry.action] ? t('act_' + entry.action) : entry.action,
+            entry.resource_type + '/' + entry.resource_id,
+          ].join(' · ')),
         'label_no_report_data',
       )
       main.append(activity)
@@ -982,9 +991,11 @@ export function createResearch({ api, session, main, nav, language, alert, logou
         const unknown = reqStatus.value === 'unknown'
         value.disabled = unknown
         evidence.disabled = unknown
+        source.disabled = unknown
         if (unknown) {
           value.value = ''
           evidence.value = ''
+          source.value = ''
         }
       }
       reqStatus.addEventListener('change', toggle)
@@ -1050,7 +1061,7 @@ export function createResearch({ api, session, main, nav, language, alert, logou
         output[name] = {
           status: entry.status.value,
           value: unknown ? '' : entry.value.value,
-          sourceId: entry.source.value,
+          sourceId: unknown ? '' : entry.source.value,
           evidence: unknown ? '' : entry.evidence.value,
         }
       }
@@ -1430,10 +1441,13 @@ export function createResearch({ api, session, main, nav, language, alert, logou
     const eventsSection = el('section')
     eventsSection.append(el('h2', t('label_review_history')))
     if (!bundle.events.length) eventsSection.append(el('p', t('label_no_notes'), { className: 'empty' }))
-    for (const item of bundle.events)
+    for (const item of bundle.events) {
+      const actionLabel = copy['act_' + item.action] ? t('act_' + item.action) : item.action
+      const stateLine = statusLabel(item.from_state) + ' → ' + statusLabel(item.to_state)
       eventsSection.append(
-        el('article', [item.time, item.role === 'super' ? t('role_owner') : t('role_researcher'), item.action, (item.from_state || '-') + ' → ' + (item.to_state || '-'), item.note].filter(Boolean).join(' · ')),
+        el('article', [item.time, item.role === 'super' ? t('role_owner') : t('role_researcher'), actionLabel, stateLine, item.note].filter(Boolean).join(' · ')),
       )
+    }
     main.append(eventsSection)
   }
 
@@ -1464,7 +1478,8 @@ export function createResearch({ api, session, main, nav, language, alert, logou
     )
     const list = el('ul')
     for (const capability of data.capabilities) list.append(el('li', t('ai_' + capability)))
-    section.append(list, el('p', t('disabled') + ' · ' + data.reason, { className: 'meta' }))
+    const reasonLabel = copy['reason_' + data.reason] ? t('reason_' + data.reason) : data.reason
+    section.append(list, el('p', t('disabled') + ' · ' + reasonLabel, { className: 'meta' }))
     main.append(section)
   }
 
@@ -1538,7 +1553,14 @@ export function createResearch({ api, session, main, nav, language, alert, logou
   }
 
   async function reportsView(token) {
-    let data
+    let data = null
+    let reportError = false
+    let researchers = []
+    if (isOwner) {
+      const tasksData = await api({ kind: 'research', action: 'read', view: 'tasks' })
+      if (token !== generation) return
+      researchers = tasksData.members
+    }
     try {
       data = await api({
         kind: 'research',
@@ -1548,18 +1570,16 @@ export function createResearch({ api, session, main, nav, language, alert, logou
         researcher: isOwner ? reportFilters.researcher : '',
       })
     } catch {
-      if (token === generation) {
-        alert.textContent = t('report_date_error')
-        main.append(el('p', t('report_date_error'), { className: 'empty' }))
-      }
-      return
+      reportError = true
+      alert.textContent = t('report_date_error')
     }
     if (token !== generation) return
     if (isOwner) {
       const controls = el('section')
       controls.append(el('h2', t('label_apply')))
       const grid = el('div', '', { className: 'research-grid' })
-      const researcher = select([['', t('label_all_researchers')], ...data.researchers.map((uid) => [uid, uid])], reportFilters.researcher)
+      const options = data ? data.researchers : researchers
+      const researcher = select([['', t('label_all_researchers')], ...options.map((uid) => [uid, uid])], reportFilters.researcher)
       const from = el('input', '', { type: 'date', value: reportFilters.from })
       const to = el('input', '', { type: 'date', value: reportFilters.to })
       grid.append(field(t('f_researcher_filter'), researcher), field(t('f_from'), from), field(t('f_to'), to))
@@ -1572,6 +1592,10 @@ export function createResearch({ api, session, main, nav, language, alert, logou
       )
       main.append(controls)
     } else main.append(el('p', t('label_own_report_only'), { className: 'meta' }))
+    if (reportError || !data) {
+      main.append(el('p', t('report_date_error'), { className: 'empty' }))
+      return
+    }
     const metrics = [
       ['opportunitiesResearched', 'report_opportunities'],
       ['draftsCreated', 'report_drafts'],
@@ -1697,5 +1721,11 @@ export function createResearch({ api, session, main, nav, language, alert, logou
     }
   }
 
-  return { show, current: () => current }
+  return {
+    show,
+    current: () => current,
+    cancel: () => {
+      generation++
+    },
+  }
 }

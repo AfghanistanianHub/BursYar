@@ -188,10 +188,11 @@ function parseRequirement(input) {
       typeof input.value !== 'string' ||
       input.value.trim() !== '' ||
       typeof input.evidence !== 'string' ||
-      input.evidence.trim() !== ''
+      input.evidence.trim() !== '' ||
+      sourceId !== ''
     )
       fail()
-    return { status: 'unknown', value: '', sourceId, evidence: '' }
+    return { status: 'unknown', value: '', sourceId: '', evidence: '' }
   }
   const value = cleanText(input.value, 2000, { required: true })
   const evidence = cleanText(input.evidence, 1000)

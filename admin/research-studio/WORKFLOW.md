@@ -55,6 +55,7 @@ Everything above plus:
 - Closing date must be stated and in the future (an unknown deadline cannot be published).
 - Source must be fresh (catalog shipped freshness or human source check; custom sources require a check).
 - `lastVerificationDate` is required and within 30 days of the current UTC date.
+- The converted legacy scholarship record (`toScholarshipRecord`) must pass the existing Admin Studio `validate('scholarship', ...)` check. If it does not (for example `applicantRestrictions` is so long that the composed `eligibility` text exceeds 2,000 characters), the gate adds a blocking `record_invalid` error with a localized message asking to shorten requirement text. Approval and publication use the same validator, so an approvable draft is publishable.
 - Conflicts, duplicates against live/review records, and language/evidence warnings are shown to the owner in the workbench before approval.
 
 ## Exact-version approval and publication
@@ -80,7 +81,7 @@ States: `assigned` → `in_progress` (researcher `start`) → `submitted` (resea
 - Draft threads carry comments, correction messages (request changes / reverify notes) and notifications (`draft_submitted`, `draft_approved`, `draft_published`, `draft_archived`, `reverify_requested`).
 - Task threads carry comments, correction messages and notifications (`task_assigned`, `task_submitted`, `task_approved`, `task_completed`).
 - Notifications are stored as codes and rendered in the current interface language.
-- Unread counts use per-user read cursors. Opening a thread does not mark it read; the reader uses "Mark as read".
+- Unread counts use per-user read cursors. Opening a thread does not mark it read; the reader uses "Mark as read". Marking read requires recent authentication and writes an audit/research event.
 - Researchers see feedback/corrections from the owner in Dashboard "Unread feedback and messages" and must acknowledge them; acknowledgement stores the researcher UID and timestamp, and is only possible once.
 
 ## Reports

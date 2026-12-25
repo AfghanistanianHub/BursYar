@@ -202,6 +202,28 @@ try {
     path: SHOTS + '/flow-en-editor-1440.png',
     fullPage: true,
   })
+  // Deep view in Dari: RTL, no overflow and axe on the populated editor.
+  await researcher.locator('#language').selectOption('fa')
+  await researcher.getByRole('button', { name: researchCopy.btn_save_draft[1] }).waitFor()
+  assert.equal(await researcher.locator('html').getAttribute('dir'), 'rtl')
+  await noOverflow(researcher, 'fa-editor-1440')
+  await researcher.screenshot({
+    path: SHOTS + '/flow-fa-editor-1440.png',
+    fullPage: true,
+  })
+  {
+    const { violations } = await new AxeBuilder({ page: researcher })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze()
+    axeRuns++
+    assert.deepEqual(
+      violations.map((v) => v.id + ':' + (v.nodes[0]?.target || '')),
+      [],
+      'fa-editor-1440',
+    )
+  }
+  await researcher.locator('#language').selectOption('en')
+  await researcher.getByRole('button', { name: L('btn_save_draft') }).waitFor()
   await researcher.getByRole('button', { name: L('label_workbench') }).click()
   await researcher
     .getByRole('heading', { name: L('label_checks') })
@@ -235,6 +257,19 @@ try {
     path: SHOTS + '/flow-en-owner-dashboard-1440.png',
     fullPage: true,
   })
+  // Invalid report range keeps the filter controls usable for recovery.
+  await owner.locator('nav [data-research="reports"]').click()
+  await waitView(owner, 'reports')
+  await owner.locator('main input[type="date"]').nth(0).fill('2026-12-31')
+  await owner.locator('main input[type="date"]').nth(1).fill('2026-12-01')
+  await owner.locator('main').getByRole('button', { name: L('label_apply') }).click()
+  await owner.locator('main').getByText(L('report_date_error')).waitFor()
+  assert.equal(await owner.locator('main input[type="date"]').count(), 2)
+  await owner.locator('main input[type="date"]').nth(0).fill('2026-12-01')
+  await owner.locator('main input[type="date"]').nth(1).fill('2026-12-25')
+  await owner.locator('main').getByRole('button', { name: L('label_apply') }).click()
+  await owner.getByRole('heading', { name: new RegExp(L('label_weekly')) }).waitFor()
+  assert.equal(await owner.locator('main').getByText(L('report_date_error')).count(), 0)
   await owner.locator('nav [data-research="queue"]').click()
   await waitView(owner, 'queue')
   await owner

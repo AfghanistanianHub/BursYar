@@ -18,19 +18,28 @@ export async function copyVerified(source, destination) {
         check.prepare('PRAGMA integrity_check').get().integrity_check !== 'ok'
       )
         throw Error('Backup integrity')
-      for (const table of [
-        'events',
-        'revisions',
-        'blocked',
-        'requests',
+      for (const table of ['events', 'revisions', 'blocked', 'requests'])
+        check.prepare('SELECT 1 FROM ' + table + ' LIMIT 1').get()
+      // Research tables were added after the original Admin Studio schema.
+      // Backups made before that addition must stay restorable; if any
+      // research table is present, require the full research set.
+      const researchTables = [
         'research_drafts',
         'research_draft_versions',
         'research_sources',
         'research_tasks',
         'research_messages',
         'research_events',
-      ])
-        check.prepare('SELECT 1 FROM ' + table + ' LIMIT 1').get()
+      ]
+      const names = new Set(
+        check
+          .prepare("SELECT name FROM sqlite_master WHERE type='table'")
+          .all()
+          .map((row) => row.name),
+      )
+      if (researchTables.some((table) => names.has(table)))
+        for (const table of researchTables)
+          check.prepare('SELECT 1 FROM ' + table + ' LIMIT 1').get()
     } finally {
       check.close()
     }

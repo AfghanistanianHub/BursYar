@@ -69,7 +69,7 @@ All calls are `POST /api/studio` with same-origin JSON, a verified Firebase bear
 | `link_save`, `link_delete` | `id`, `url`, `label`, `note` / `id` | owner, researcher | User-scoped private links |
 | `comment` | `threadType`, `threadId`, `body` | owner, researcher | Access checked through thread visibility |
 | `acknowledge` | `id` | researcher | Only on feedback/correction authored by someone else; records acknowledger and time |
-| `mark_read` | `threadType`, `threadId` | owner, researcher | Updates unread cursor |
+| `mark_read` | `threadType`, `threadId` | owner, researcher | Recent auth and thread visibility required; updates unread cursor and writes an audit/research event |
 | `note_add` | `id`, `version`, `note` | owner + MFA | Version-checked manual verification note (min 5 characters) |
 | `task_create` | `id`, `title`, `description`, `type`, `assignee`, `priority`, `due`, `draftId`, `sourceUrl` | owner + MFA | Validates assignee pattern, draft visibility, source URL |
 | `task_transition` | `id`, `version`, `transition`, `note`, `draftId` | researcher: `start`/`submit`; owner + MFA: `approve`/`request_changes`/`complete` | Optimistic version check; `request_changes` note becomes correction message |
@@ -85,8 +85,12 @@ Common errors: 400 schema/validation/gate, 401 identity, 403 role/MFA/recent-aut
 
 ## UI integration
 
-`ui.js` replaces the old inline title with a workspace label (`Admin Studio` or `Research Studio`) and a header button visible only to `super` that switches between workspaces. Researchers see only the research navigation (`data-research` buttons), never Admin Studio kinds. The existing admin navigation (`data-kind`) and its 11 modules are unchanged for all other roles, so existing browser tests keep passing. Language changes re-render the current view in EN, FA or PS; `html[dir]` is `ltr` for English and `rtl` for Dari/Pashto. All content is rendered with `textContent`; links are external `https` links with `rel="noopener noreferrer"`.
+`ui.js` replaces the old inline title with a workspace label (`Admin Studio` or `Research Studio`) and a header button visible only to `super` that switches between workspaces. Researchers see and use only the research navigation (`data-research` buttons); the legacy `scholarship` kind stays on the researcher session for PR #199 compatibility but the researcher UI does not expose it. Switching workspaces or signing out cancels an in-flight research render. The existing admin navigation (`data-kind`) and its 11 modules are unchanged for all other roles, so existing browser tests keep passing. Language changes re-render the current view in EN, FA or PS; `html[dir]` is `ltr` for English and `rtl` for Dari/Pashto. All content is rendered with `textContent`; links are external `https` links with `rel="noopener noreferrer"`.
 
 ## AI boundary
 
 No AI provider is configured. The assistant view states that assistance is unavailable, lists the planned capabilities, and shows `provider_not_configured`. The `assistant` action accepts a fixed task name for future use but never calls a network service and never returns a suggestion that can become evidence. Deterministic rule-based findings are labelled as verification checks, not AI.
+
+## Gate consistency with publication
+
+The publish-mode gate (`draftGate(..., 'publish')`) converts the draft with `toScholarshipRecord` and calls the `validateScholarship` callback supplied by `store.js`. That callback runs the same `validate('scholarship', ...)` function used by `publishScholarship`. If the converted record would fail publication validation (for example the composed `eligibility` text exceeds 2,000 characters), the gate adds a blocking `record_invalid` finding. Approval and publication therefore use the same acceptance rule.

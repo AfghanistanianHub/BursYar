@@ -333,6 +333,35 @@ dash_returned|Returned for changes|بازگردانده‌شده برای اصل
 dash_upcomingDeadlines|Upcoming deadlines|مهلت‌های پیش‌رو|راتلونکې وروستنۍ نېټې
 dash_recentActivity|Recent activity|فعالیت‌های اخیر|وروستي فعالیتونه
 dash_onboarding|Onboarding checklist|فهرست آغاز به کار|د پیل چک لیست
+record_invalid|The publication validator rejected the converted record. Shorten requirement values so the record stays within 2,000 characters.|بازبین نشر سند تبدیل‌شده را رد کرد. متن شرایط را کوتاه کنید تا سند در حد ۲۰۰۰ حرف بماند.|د خپرېدو تصدیق کوونکي بدل شوی ریکارډ رد کړ. د شرایطو متن لنډ کړئ تر څو ریکارډ په ۲۰۰۰ تورو کې پاتې شي.
+reason_provider_not_configured|No approved AI provider is configured.|هیچ ارائه‌کنندهٔ تأییدشدهٔ هوش مصنوعی تنظیم نشده است.|هیڅ تصویب شوی د مصنوعي ځیرکتیا برابرونکی نه دی ټاکل شوی.
+act_create|Created|ایجاد شد|جوړ شو
+act_discover|Discovered|کشف شد|و موندل شو
+act_save|Saved|ذخیره شد|خوندي شو
+act_revise|Revised|اصلاح شد|سم شو
+act_verify|Sent to verification|به بررسی فرستاده شد|تایید ته واستول شو
+act_submit|Submitted for review|برای بازبینی ثبت شد|د بیاکتنې لپاره وسپارل شو
+act_request_changes|Changes requested|تغییرات خواسته شد|بدلونونه وغوښتل شول
+act_approve|Approved|تأیید شد|تصویب شو
+act_publish|Published|منتشر شد|خپور شو
+act_reverify|Reverification requested|بررسی مجدد خواسته شد|بیا تایید وغوښتل شو
+act_archive|Archived|بایگانی شد|آرشیف شو
+act_note|Note added|یادداشت افزوده شد|یادښت زیات شو
+act_source_submit|Source submitted|منبع ثبت شد|سرچینه وسپارل شوه
+act_source_approve|Source approved|منبع تأیید شد|سرچینه تصویب شوه
+act_source_retire|Source retired|منبع بازنشسته شد|سرچینه تقاعد شوه
+act_source_check|Source checked|منبع بررسی شد|سرچینه وکتل شوه
+act_link_save|Link saved|پیوند ذخیره شد|لینک خوندي شو
+act_link_delete|Link deleted|پیوند حذف شد|لینک ړنګ شو
+act_comment|Comment added|نظر افزوده شد|تبصره زیاته شوه
+act_acknowledge|Feedback acknowledged|بازخورد تأیید شد|نظر ومنل شو
+act_mark_read|Thread marked as read|گفتگو خوانده شد|خبرې اترې لوستل شوې
+act_task_create|Task created|وظیفه ایجاد شد|دنده جوړه شوه
+act_task_start|Task started|وظیفه آغاز شد|دنده پیل شوه
+act_task_submit|Task submitted|وظیفه ثبت شد|دنده وسپارل شوه
+act_task_approve|Task approved|وظیفه تأیید شد|دنده تصویب شوه
+act_task_request_changes|Task returned for changes|وظیفه برای اصلاح بازگردانده شد|دنده د بدلون لپاره بېرته راستانه شوه
+act_task_complete|Task completed|وظیفه تکمیل شد|دنده بشپړه شوه
 `
 
 export const researchCopy = Object.fromEntries(
