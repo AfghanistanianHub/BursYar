@@ -18,6 +18,7 @@ import {authenticate,identify} from './auth.js';
 import {QuotaExceeded} from './quota.js';
 import {storageProblem} from './sqlite-guard.js';
 import {createRequestLimits,createBuckets,createSlots,clientAddress,createLimitReporter} from './request-limits.js';
+import {PROXY_DIAGNOSTIC_PATH,diagnosticAuthorized,describeRequestTopology} from './proxy-diagnostic.js';
 import {validateEvidenceRequest,normalizeEvidence,evidencePrompt,EvidenceFailure} from './evidence.js';
 const MAX_BODY=56*1024;
 // Reviewed extracted text for PDFs/images is up to 48 KB; JSON escaping can
@@ -59,7 +60,7 @@ function serverEvaluationNow(clock){
   return date&&Number.isFinite(date.getTime())?date.toISOString().replace(/\.\d{3}Z$/,'Z'):null;
  }catch{return null;}
 }
-export function createInferenceServer({verify,projectId,pilotEnrollment,quota,infer,origin,maxConcurrent=2,canInfer=()=>true,providers=null,catalog=null,loadFamilyGrant=null,policyContextForRequest=async()=>{throw Error('Provider policy unavailable');},aiConsentPolicy=null,documents=null,verifications=null,sources=createSourceFetcher(),capabilities=null,privacyGuard=createPresidioGuard(),privacyReadiness=null,evaluationClock=()=>new Date(),limits=createRequestLimits(),limitClock=()=>performance.now(),diagnose=record=>console.error(JSON.stringify(record))}){
+export function createInferenceServer({verify,projectId,pilotEnrollment,quota,infer,origin,maxConcurrent=2,canInfer=()=>true,providers=null,catalog=null,loadFamilyGrant=null,policyContextForRequest=async()=>{throw Error('Provider policy unavailable');},aiConsentPolicy=null,documents=null,verifications=null,sources=createSourceFetcher(),capabilities=null,privacyGuard=createPresidioGuard(),privacyReadiness=null,evaluationClock=()=>new Date(),limits=createRequestLimits(),limitClock=()=>performance.now(),proxyDiagnostic=null,diagnose=record=>console.error(JSON.stringify(record))}){
  if(!verify || !projectId || !quota || (!infer&&!providers) || !origin || !Number.isSafeInteger(maxConcurrent) || maxConcurrent<1)throw Error('Missing gateway configuration');
  // Per-class capacity (BY-11): documents, verification, sources and local
  // evaluation must not compete with each other or with model analysis. A short
@@ -85,7 +86,7 @@ export function createInferenceServer({verify,projectId,pilotEnrollment,quota,in
    const anonymous=buckets.anonymous.take('all');
    if(!anonymous.ok){tooMany(res,'anonymous',anonymous.retryAfter);return null;}
   }
-  const address=clientAddress(req,limits.trustedProxyHops);
+  const address=clientAddress(req,limits.clientAddress);
   if(address){const failures=buckets.address.peek(address);if(!failures.ok){tooMany(res,'address',failures.retryAfter);return null;}}
   const slots=slotsFor('auth');
   if(!(await slots.acquire('auth',{signal}))){busy(res,'auth');return null;}
@@ -106,6 +107,14 @@ export function createInferenceServer({verify,projectId,pilotEnrollment,quota,in
   // it must never change which route runs.
   const query=new URL(req.url,'http://localhost').searchParams;
   route=route.split('?')[0];
+  // Review-only topology measurement (Mission 37). Without the operator token
+  // this route is a plain 404; production never constructs the option.
+  if(proxyDiagnostic&&route===PROXY_DIAGNOSTIC_PATH){
+   const anonymous=buckets.anonymous.take('all');
+   if(!anonymous.ok)return tooMany(res,'anonymous',anonymous.retryAfter);
+   if(req.method!=='GET'||!diagnosticAuthorized(req.headers['x-bursyar-diagnostic-token'],proxyDiagnostic))return send(res,404,{error:'Not found'});
+   return send(res,200,describeRequestTopology(req,limits,proxyDiagnostic));
+  }
   const localRoute=['/api/evaluate','/api/scholarships','/api/export','/api/erase'].includes(route);
   const sourceRoute=!family&&req.method==='POST'&&['/api/source','/api/source/import'].includes(route);
   const importRoute=route==='/api/source/import';

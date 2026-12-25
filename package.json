@@ -57,6 +57,7 @@
     "research:monitor": "node scripts/research-monitor.mjs",
     "diagnose:meta-network": "node verification/meta-network.mjs",
     "diagnose:meta-size": "node verification/meta-request-size.mjs",
+    "proxy:measure": "node scripts/mission37-proxy-measure.mjs",
     "prepare:ocr": "node scripts/prepare-ocr-assets.mjs",
     "predev": "node scripts/prepare-ocr-assets.mjs",
     "prebuild": "node scripts/prepare-ocr-assets.mjs",
