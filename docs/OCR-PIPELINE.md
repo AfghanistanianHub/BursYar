@@ -48,13 +48,13 @@ Enforced in `src/document-extraction.js` before anything is stored:
 | TXT | 12 KB, strict UTF-8, control characters rejected |
 | PDF / PNG / JPEG | 20 MiB (`20,971,520` bytes) |
 | PDF pages | 1–50, else `pdfPageLimit`; optional page selection (for example `2-4, 8` or Persian digits) |
-| PDF processing | bounded batches of 4 pages; per-page text-layer or local OCR; cancellation via AbortSignal |
-| Rasterization | standard mode uses the scan's own density between 200 and 300 DPI, and 200 DPI when more than 10 pages are read, capped at 3600 px side / 9 MP; high accuracy targets ~400 DPI, capped at 4500 px side / 12 MP (Letter high caps near 358 DPI); the legacy 1.3-scale dimension check still runs before allocation |
-| Image dimensions | ≤ 4500 px per side and ≤ 12,000,000 pixels (`imageDimensions`); small low-resolution images upscale only within those bounds and wide 900px+ images keep native glyph size |
+| PDF processing | scanned pages are drawn, read and released one at a time; a failed page is tried once more with less memory and a new reader; see `docs/mission40/LOW-MEMORY.md` |
+| Rasterization | standard mode uses the scan's own density between 200 and 300 DPI, and 200 DPI when more than 10 pages are read, capped at 3600 px side / 9 MP; high accuracy first reads the page the same way and re-reads it at up to ~400 DPI (4500 px side / 12 MP) only when the reading is doubtful and the scan holds more detail; "Use less memory" draws at 150 DPI and re-reads at up to 200 DPI; the legacy 1.3-scale dimension check still runs before allocation |
+| Image dimensions | PDF pages ≤ 4500 px per side and ≤ 12,000,000 pixels; photos ≤ 6000 px per side and ≤ 25,000,000 pixels, drawn within the rasterization limits (`imageDimensions`); small low-resolution images upscale only within those bounds and wide 900px+ images keep native glyph size |
 | Extracted text | 12 KB for TXT; 48 KB for PDF/image text (`extractedTextTooLarge`, never truncated) |
 | Wall-clock budget | one shared deadline covers read, decode, PDF parse, render, preprocessing and OCR: PDF 300 s standard / 600 s high; image 60 s standard / 120 s high; hard cap 900 s |
 | Loading the OCR engine and model | separate 300 s limit, not counted in the reading budget |
-| Interrupted PDF | finished pages are kept and labelled partial, and the unread pages are listed; cancelling discards everything |
+| Interrupted PDF | finished pages are kept and labelled partial, and the unread pages are listed; cancelling keeps the finished pages too, and nothing is saved until the student saves it |
 | Unreadable scan | a page with only marks or scraps counts as empty; if no page has text, manual typing is offered |
 | OCR languages | `eng`, `fas`, `pus` only (`unsupportedOcrLanguage`) |
 | Upload request | backend accepts up to 48 KB extracted text and 160 KB JSON document body; TXT stays 12 KB |

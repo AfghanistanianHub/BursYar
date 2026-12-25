@@ -28,6 +28,8 @@ single runs. "Before" is `e8376a0`; `n/a` was not measured in this run.
 
 ## Limits
 
+Mission 40 has since addressed the first two; see `docs/mission40/`.
+
 - With 500 MB allowed, a 19-page scan still crashes the tab (at page 11 or 12).
   The audit's baseline finished. It finishes with 600 MB.
 - High accuracy mode still draws at about 360 to 400 DPI for every page.
