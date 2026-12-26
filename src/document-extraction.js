@@ -138,8 +138,21 @@ const languageFit=(language,text)=>{
  if(!letters)return 0;
  return language==='eng'?(latin-arabic)/letters:(arabic-latin)/letters;
 };
+// Noise can make a fallback model emit isolated glyphs, punctuation and digits
+// with a misleadingly ordinary confidence. Automatic selection only accepts a
+// reading with at least one real word and a reasonable share of word tokens;
+// a manual language choice is left untouched for the student to inspect.
+const plausibleAutoText=outcome=>{
+ if(!outcome||outcome.empty)return false;
+ if(!outcome.rich||outcome.confidence===null)return true;
+ const text=String(outcome.text??'');
+ if(!/\p{L}{3,}/u.test(text))return false;
+ const tokens=text.split(/\s+/u).filter(Boolean);
+ const words=tokens.filter(token=>/\p{L}{2,}/u.test(token)).length;
+ return words>0&&words/tokens.length>=0.4;
+};
 const autoCandidateScore=(outcome,language)=>{
- if(!outcome||outcome.empty)return -1000;
+ if(!outcome||outcome.empty||!plausibleAutoText(outcome))return -1000;
  const base=rankOcrCandidate(outcome,'paragraph');
  return base+(language?languageFit(language,outcome.text??'')*60:0);
 };
@@ -240,6 +253,7 @@ async function runLanguageAwareOcr(getWorker,input,language,wait,{mode='standard
   await attempt(AUTO_COMBINED_LANGUAGES);
   best=ranked()[0];
  }
+ if(best.score<=-1000)return {outcome:{...first,text:'',rawText:'',confidence:null,lines:[],lowConfidenceLines:[],words:0,empty:true,readable:false},language:'eng'};
  const used=Array.isArray(best.language)?best.language.join('+'):best.language;
  return {outcome:best.outcome,language:used};
 }

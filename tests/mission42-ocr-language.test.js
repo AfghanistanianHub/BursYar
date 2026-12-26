@@ -236,6 +236,18 @@ test('M42-OCR an unreadable scan is refused with emptyFile after bounded local f
   assert.equal(ocr.requested.includes('eng+fas+pus'), false);
 })));
 
+test('M42-OCR fallback noise with misleading confidence stays empty instead of invented text', () => withCanvas(() => withBitmap(async () => {
+  const noise = '٠\t1\t١\t.\t1\t.\t‏د اوت\t.\t.\t۴ اا‎\t١\n1\t‏أ!‎\t‌\tٍ\t١\t1:\t۱\tَ\t‏ان‎\tِ\t:';
+  const ocr = ocrMock({
+    eng: {text: '', confidence: 0},
+    fas: {text: noise, confidence: 62},
+    pus: {text: noise, confidence: 61}
+  });
+  await assert.rejects(extractDocumentText(imageFile('illegible.png', PNG), {ocrLanguage: 'auto', ocrLoader: ocr.loader}), error => error.code === 'emptyFile');
+  assert.deepEqual(ocr.requested, ['eng', 'fas', 'pus']);
+  assert.equal(ocr.requested.includes('eng+fas+pus'), false);
+})));
+
 test('M42-OCR 19-page and 50-page scans auto-read every page with one bounded English pass each', () => withCanvas(async () => {
   for (const count of [19, 50]) {
     const ocr = ocrMock({eng: (index, input) => ({text: `SYNTHETIC SCAN PAGE ${input?.pageNumber ?? index + 1} WITH ENOUGH INVENTED WORDS FOR A STABLE READING`, confidence: 95})});
