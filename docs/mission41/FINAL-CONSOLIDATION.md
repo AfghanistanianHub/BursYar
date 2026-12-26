@@ -27,8 +27,9 @@ review. **Not merged, not deployed, not promoted.**
 | Remote tip before final merge | `0eb0b92046be0259a0326d2cb61bbf24735c6166` (parallel-branch docs head; its CI 51901739778 passed verify/emulator/WebKit/integration and failed only the Mission 25 faint-scan noise check) |
 | Intermediate green code candidate | `36f499d2101105caeb9d530f5831cc97c7184ce9` (merge of both lines + automatic wordless-noise gate); CI push [51903103451](https://github.com/AfghanistanianHub/BursYar/actions/runs/51903103451) and pull_request [51903108868](https://github.com/AfghanistanianHub/BursYar/actions/runs/51903108868) both **success** |
 | Readability and test/docs commits | `7327813a95fbe145c4e83c6dbca0314f38e84fb7` (medium-confidence stray-mark readability guard), `754492d` (benchmark/verification docs), `189205ad1f03fe3dda027fb6f0b571437f13c7cc` (19/50-page unit test and five handoff docs) |
-| **Final code head** | `9d598294020f3bf468ea9bb62d7f86984aaa8a67` (merge of `189205a`, `7327813`, `754492d`; both illegible-scan guards, 1,436 tests) |
-| Final code CI | Local full `npm test` 1,436 tests / 1,431 pass / 0 fail / 5 skipped, build, benchmark, OCR integration and browser suites passed; GitHub Actions results for final code head `9d59829` and the documentation tip are recorded on PR #203 and in `FINAL-REGRESSION-RESULTS.md` |
+| Merge code head | `9d598294020f3bf468ea9bb62d7f86984aaa8a67` (merge of `189205a`, `7327813`, `754492d`; both illegible-scan guards) |
+| **Final code head** | `6cf3b896d28f678a2ced187de2e73723ecd1e6ab` (keeps manual medium-confidence OCR readable for review and flags unmarked Arabic under manual mixed/combined choice as ambiguous; 1,437 tests) |
+| Final code CI | Local full `npm test` 1,437 tests / 1,432 pass / 0 fail / 5 skipped, build, benchmark, OCR integration and browser suites passed; GitHub Actions results for final code head `6cf3b89` and the documentation tip are recorded on PR #203 and in `FINAL-REGRESSION-RESULTS.md` |
 
 ## 2. How the work was reconciled
 
@@ -63,6 +64,9 @@ review. **Not merged, not deployed, not promoted.**
    in `hasReadableText` (below 80 overall confidence, require a word confidence
    >=60), `189205a` added the 19/50-page regression and handoff docs, and
    `9d59829` merged those lines with refreshed evidence from `754492d`.
+   `6cf3b89` fixed the review finding that manual choices must keep the legacy
+   medium-confidence readability threshold and that manual mixed choices over
+   unmarked Arabic stay ambiguous.
 7. Copied `audit/mission42/` from `claude/gracious-cori-kdbnoy` unchanged as
    review evidence. The reports there describe the separate branch; their
    claims are reconciled against this candidate in `MISSION42-RECONCILIATION.md`
@@ -85,7 +89,7 @@ review. **Not merged, not deployed, not promoted.**
   the low-memory path; header-only over-limit probe still reports the size
   limit.
 - M42-06 owner export includes `profileHistory`; family export excludes it.
-- OCR language-selection fix (`5906c42`, merged in `36f499d` and `9d59829`):
+- OCR language-selection fix (`5906c42`, merged in `36f499d`, `9d59829` and `6cf3b89`):
   - `auto` is the default in every interface and never follows the interface
     language; manual English, Dari, Pashto and mixed choices remain.
   - `src/ocr-language.js` parses selections, maps `auto`/`mixed` to the pinned
@@ -97,10 +101,11 @@ review. **Not merged, not deployed, not promoted.**
     offers a per-page language override that reprocesses only that page and
     keeps edit protection.
   - Automatic wordless noise is refused as empty (`plausibleAutoText` word/
-    token gate) and medium-confidence stray marks below 80 overall need a
-    credible word (>=60) in `hasReadableText`; unreadable/faint scans keep the
-    existing manual-transcription path instead of showing garbage (manual
-    language choices stay unfiltered).
+    token gate) and auto-mode stray marks below 80 overall need a credible
+    word (>=60) in `hasReadableText`; unreadable/faint scans keep the existing
+    manual-transcription path instead of showing garbage. Manual language
+    choices keep the legacy readability threshold and bypass the noise gate,
+    while manual mixed choices over unmarked Arabic stay in review.
   - All OCR runs locally from self-hosted `public/ocr` assets; no external AI
     service or document upload is added. Previews/detection are never uploaded
     and OCR documents stay `not_verified` with pending claims.
@@ -147,8 +152,9 @@ limits. Remaining blockers:
 - Mission 41 owner gates (legal review, public-beta enablement, deployment and
   production configuration approvals) are unchanged and still closed.
 - Independent review of this consolidated candidate has not yet happened.
-- Sandbox could not run browser binaries (missing system libraries); browser
-  and WebKit evidence comes from GitHub Actions on the candidate SHA.
+- Chromium 159 ran locally for Mission 25/38/39/40/41/42 and local-PDF suites;
+  WebKit, emulator and physical-device evidence comes from GitHub Actions or
+  remains owner work.
 
 ## 6. Rollback
 
@@ -160,7 +166,7 @@ This candidate is not deployed. If it is later merged and deployed:
    Never unpublish the hostname or weaken Vercel Authentication.
 2. Backend rollback follows the same document: Render → `bursyar-api` → deploy
    the previously accepted commit SHA and confirm `/health`.
-3. Code rollback before deployment: revert final merge `9d59829` and the
+3. Code rollback before deployment: revert `6cf3b89`, merge `9d59829` and the
    documentation commits (or return the branch to
    `4e03bf39876e2b00b8dbac585ce033dedb3f953a`) and do not merge. No schema
    migration was added by this candidate; records saved before these fixes are

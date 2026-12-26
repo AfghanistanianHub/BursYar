@@ -63,8 +63,9 @@ This branch also carries Mission 42 (implementation commit
 `5906c4290f383cfdc7425240a9a6c20ff75c4b44`, reconciliation merge commit
 `25b8c8f2401837c702e70a9730870d3c091034db`, merge
 `dff3bbbaf7fbe9b3cfc1e4576ea7326499c471c4`, readability fix
-`7327813a95fbe145c4e83c6dbca0314f38e84fb7`, final code head
-`9d598294020f3bf468ea9bb62d7f86984aaa8a67`), which closes the remaining OCR
+`7327813a95fbe145c4e83c6dbca0314f38e84fb7`, merge
+`9d598294020f3bf468ea9bb62d7f86984aaa8a67`, final code head
+`6cf3b896d28f678a2ced187de2e73723ecd1e6ab`), which closes the remaining OCR
 language-selection defect found by the independent Mission 42 audit: OCR
 document language is decoupled from the interface language, English/Dari/
 Pashto/mixed documents are recognised with auto detection and a manual

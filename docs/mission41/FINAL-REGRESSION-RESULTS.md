@@ -1,10 +1,12 @@
 # Final regression results
 
 Date: 2026-12-26. Final code head:
-`9d598294020f3bf468ea9bb62d7f86984aaa8a67` (merge of `36f499d`'s M42 audit
-fixes and combined-model OCR-language work with automatic wordless-noise gate,
-`7327813`'s medium-confidence stray-mark readability guard, `189205a`'s
-19/50-page regression and handoff docs, and refreshed `754492d` docs/evidence).
+`6cf3b896d28f678a2ced187de2e73723ecd1e6ab` (on top of merge `9d59829`, which
+merged `36f499d`'s M42 audit fixes and combined-model OCR-language work with
+automatic wordless-noise gate, `7327813`'s medium-confidence stray-mark
+readability guard, `189205a`'s 19/50-page regression and handoff docs, and
+refreshed `754492d` docs/evidence; `6cf3b89` keeps manual medium-confidence OCR
+for review and flags unmarked Arabic under manual mixed choices).
 Baselines: `work/mission41-final-closure`
 `4e03bf39876e2b00b8dbac585ce033dedb3f953a`; `claude/gracious-cori-kdbnoy`
 `a9fc223b877e5fefe59c852298cb921efeca180e`. The documentation tip is recorded
@@ -14,13 +16,13 @@ on PR #203 with its final CI result.
 
 | Command | Exit | Observed result |
 | --- | --- | --- |
-| `npm test` | 0 | `node --test`: **1,436 tests, 1,431 pass, 0 fail, 5 skipped**; includes research freshness and `tests/mission42-ocr-language.test.js` (10, including 19/50-page scans, wordless noise and medium-confidence stray marks), `tests/mission42-defects.test.js` (15), `tests/mission42-localization.test.js` (5). One earlier full run hit the existing `tests/mission34-enrollment.test.js` startup `ECONNREFUSED` flake; the full rerun passed 0 failures. |
-| `npm run build` | 0 | Vite production build succeeded (`built in 16.06s`). |
+| `npm test` | 0 | `node --test`: **1,437 tests, 1,432 pass, 0 fail, 5 skipped** (70.9 s); includes research freshness and `tests/mission42-ocr-language.test.js` (11, including manual medium-confidence numeric review, manual mixed unmarked-Arabic ambiguity, 19/50-page scans, wordless noise and medium-confidence stray marks), `tests/mission42-defects.test.js` (15), `tests/mission42-localization.test.js` (5). One earlier full run hit the existing `tests/mission34-enrollment.test.js` startup `ECONNREFUSED` flake; the final full run passed 0 failures. |
+| `npm run build` | 0 | Vite production build succeeded (`built in 8.47s`). |
 | `npm run test:ocr` | 0 | OCR integration passed with real PDF.js/Tesseract; auto worker loads all three models; cached Pashto fetch-race check passes. |
 | `npm run test:mission25-pdf` | 0 | Real browser PDF/Tesseract regressions passed, including `07-illegible-scan-no-invented-text` and `07-illegible-scan-manual-fallback` (faded scan empty + manual transcription fallback). |
 | `verification/mission42-ocr-language-browser.mjs` | 0 | 3 interfaces × 5 documents real-OCR matrix, uncertain override, low-memory save, axe and edit protection passed. |
 | Mission 38 / 39 / 40 / 41 and local-PDF browser suites | 0 | Chromium 159 local reruns passed after the merge (Mission 40 extra phone-data/damaged-image checks, Mission 39 interrupted scans, Mission 41 retained previews, local PDF 50-page cap/limits). |
-| Benchmark (`verification/mission42-ocr-language-benchmark.mjs`) | 0 | Re-run on final code head: `generatedAt 2026-12-26T05:55:50.572Z`; 38/75 -> 75/75 fields, 6/15 -> 15/15 detections, mean confidence 79.56 -> 91.80, duration 4,930 -> 2,404 ms. |
+| Benchmark (`verification/mission42-ocr-language-benchmark.mjs`) | 0 | Re-run on final code head: `generatedAt 2026-12-26T06:18:35.484Z`; 38/75 -> 75/75 fields, 6/15 -> 15/15 detections, mean confidence 79.56 -> 91.80, duration 3,137 -> 1,322 ms. |
 | `npm run test:evaluation` | 0 | 60 checks passed; offline excerpt fixtures mode (`OFFLINE_EXCERPT_FIXTURES_NOT_LIVE_META`), mocked interpretations, no semantic accuracy claim. |
 | `npm run test:evaluation:kit` | 0 | 5 pass, 0 fail. |
 | `npm run localization:audit` | 0 | 382 registered pending entries; 95 added in Mission 31/32/41/42 verified against source; 382 worksheet rows; 27 annotated; 12/12 patches verified; 0 unregistered findings; 0 placeholder drift; 0 Pashto Latin digits; 0 approvals. |
@@ -48,7 +50,7 @@ checks remain covered by GitHub Actions; `public/ocr` is prepared locally
 | BursYar web checks push/PR: [51900594671](https://github.com/AfghanistanianHub/BursYar/actions/runs/51900594671) / [51900602048](https://github.com/AfghanistanianHub/BursYar/actions/runs/51900602048) | `e0267b246a339715c02e11d1eed6b8e9cfe9b7db` | `verify`, `emulator`, `scan-webkit` passed; `browser` failed only Mission 25 faint-scan noise |
 | BursYar web checks: [51901739778](https://github.com/AfghanistanianHub/BursYar/actions/runs/51901739778) | `0eb0b92046be0259a0326d2cb61bbf24735c6166` | parallel OCR line: `verify`, `emulator`, `scan-webkit`, integration jobs passed; `browser` failed the same Mission 25 faint-scan noise |
 | BursYar web checks push/PR: [51903103451](https://github.com/AfghanistanianHub/BursYar/actions/runs/51903103451) / [51903108868](https://github.com/AfghanistanianHub/BursYar/actions/runs/51903108868) | `36f499d2101105caeb9d530f5831cc97c7184ce9` | **success** on both push and PR runs: full workflow completed, including the browser job with real OCR, Mission 25 faint-scan noise check, Mission 42 browser matrix and WebKit |
-| BursYar web checks on final code head `9d598294020f3bf468ea9bb62d7f86984aaa8a67` and docs tip | `9d598294020f3bf468ea9bb62d7f86984aaa8a67` | Run IDs and job conclusions are recorded on PR #203 and in the final report; a commit cannot contain its own CI result. Local pre-push checks are in section 1. |
+| BursYar web checks on final code head `6cf3b896d28f678a2ced187de2e73723ecd1e6ab` and docs tip | `6cf3b896d28f678a2ced187de2e73723ecd1e6ab` | Run IDs and job conclusions are recorded on PR #203 and in the final report; a commit cannot contain its own CI result. Local pre-push checks are in section 1. |
 
 ### BursYar web checks job results (`36f499d`)
 
@@ -73,6 +75,7 @@ checks remain covered by GitHub Actions; `public/ocr` is prepared locally
 | Mixed-language documents | `tests/mission42-ocr-language.test.js` detection/mixed; browser matrix mixed English+Dari; benchmark mixed fixtures |
 | Persian/Pashto docs | Unit detection tests; browser matrix Dari/Pashto; benchmark; `verification/document-ocr-integration.mjs` manual Dari/Pashto; CI |
 | Low-confidence/unreadable scans | Unit uncertainty reasons + wordless-noise + medium-confidence stray-mark tests; Mission 25 faint/illegible manual fallback; Mission 39 unreadable/manual fallback; Mission 42 browser uncertain short-scan override; CI |
+| Manual selection and uncertain detection | `tests/mission42-ocr-language.test.js` manual `eng`/`fas`/`mixed` choices, manual medium-confidence numeric review, manual mixed unmarked-Arabic ambiguity, automatic uncertainty reasons; `verification/mission42-ocr-language-browser.mjs` manual `eng` load and real/mock override controls | Manual choice uses only the chosen model, keeps medium-confidence readings inspectable, bypasses automatic noise filtering, and never verifies a page; manual mixed unmarked Arabic stays in review. |
 | Numeric values/IDs | Unit English transcript GPA/date; browser saved claims; parser tests in `npm test` |
 | Original-page provenance after editing | M42-01/04 unit tests; Mission 39 edited photo; Mission 40 edited scanned PDF; Mission 41 closure browser previews; CI |
 | 19/50 pages | New `tests/mission42-ocr-language.test.js` 19/50-page scan test + 51 cap; Mission 24/25 and local PDF 50-page tests; CI |

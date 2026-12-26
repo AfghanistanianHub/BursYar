@@ -1,10 +1,12 @@
 # OCR language validation
 
 Date: 2026-12-26. Final code head:
-`9d598294020f3bf468ea9bb62d7f86984aaa8a67` (merge of the M42 audit fixes and
-combined-model OCR-language implementation with automatic wordless-noise gate
-`36f499d`/`17f5829`, readability guard `7327813`, 19/50-page test and docs
-`189205a`, and refreshed evidence `754492d`). OCR implementation source:
+`6cf3b896d28f678a2ced187de2e73723ecd1e6ab` (on top of merge
+`9d598294020f3bf468ea9bb62d7f86984aaa8a67`, which merged the M42 audit fixes
+and combined-model OCR-language implementation with automatic wordless-noise
+gate `36f499d`/`17f5829`, readability guard `7327813`, 19/50-page test and
+docs `189205a`, and refreshed evidence `754492d`; `6cf3b89` keeps manual
+medium-confidence readings and flags manual mixed unmarked Arabic). OCR implementation source:
 `5906c4290f383cfdc7425240a9a6c20ff75c4b44`; detailed companion report:
 `docs/mission42/OCR-LANGUAGE-CLOSURE.md` and
 `docs/mission42/ACCURACY-BENCHMARKS.md`.
@@ -60,8 +62,11 @@ language must not choose the document's recognition language.
 - **Manual selection preserved.** A manual `eng`, `fas`, `pus` or `mixed`
   choice uses that model selection directly. A manual mismatch is flagged, not
   silently replaced. Manual choices are not subject to the automatic
-  wordless-noise gate, so a student can still inspect and correct a doubtful
-  manual reading.
+  wordless-noise gate and keep the legacy medium-confidence readability
+  threshold, so a student can still inspect and correct a doubtful manual
+  reading. Manual `mixed`/`fas+pus` over unmarked Arabic stays
+  `ambiguous_language` in review; a manual single language remains the
+  explicit override.
 - **Automatic wordless-noise gate (`17f5829`, merged in `9d59829`).** Noise can
   make the combined automatic model emit isolated glyphs, punctuation and
   digits with an ordinary confidence. In `auto` mode the chosen reading must
@@ -69,9 +74,10 @@ language must not choose the document's recognition language.
   whitespace-separated tokens must contain two or more letters. Otherwise the
   page is treated as empty, so faint/unreadable scans keep the existing
   manual-transcription path instead of showing invented garbage. Manual
-  language choices bypass this gate. In `hasReadableText`, a medium-confidence
-  reading (below 80 overall) also needs a word with confidence >=60, so stray
-  glyphs do not become OCR text before the gate runs.
+  language choices bypass this gate. In `hasReadableText`, auto-mode
+  medium-confidence readings (below 80 overall) also need a word with
+  confidence >=60, so stray glyphs do not become OCR text before the gate
+  runs; manual choices keep the legacy >=60 overall / word >=50 thresholds.
 - **No external service.** All OCR runs locally from self-hosted `public/ocr`
   assets (`4.0.0_best_int` models); no document or preview is sent to an AI
   service. Previews and `languageDetection` are never uploaded, and OCR
@@ -99,28 +105,28 @@ All fixtures are synthetic and local.
 
 ## 4. Validation results
 
-- `node --test tests/mission42-ocr-language.test.js`: 10/10 pass, including
-  the automatic wordless-noise case, the medium-confidence stray-marks/manual
-  fallback case and the 19-page/50-page scan case.
+- `node --test tests/mission42-ocr-language.test.js`: 11/11 pass, including
+  manual medium-confidence numeric review, manual mixed unmarked-Arabic
+  ambiguity, automatic wordless noise, medium-confidence stray-marks/manual
+  fallback and the 19-page/50-page scan case.
 - `node --test tests/mission42-defects.test.js`: 15/15 pass.
 - `node --test tests/mission42-localization.test.js`: 5/5 pass.
-- Full `npm test` on final code head `9d59829`: **1,436 tests, 1,431 passed,
+- Full `npm test` on final code head `6cf3b89`: **1,437 tests, 1,432 passed,
   5 skipped, 0 failed** (recorded in `FINAL-REGRESSION-RESULTS.md`).
 - `npm run localization:audit`: 382 pending rows, 95 verified against source,
   0 unregistered findings, 0 placeholder drift, 0 pashto Latin digits, 0
   approvals.
-- Benchmark on final code head `9d59829`
+- Benchmark on final code head `6cf3b89`
   (`verification/mission42-ocr-language-benchmark.mjs`, evidence
   `docs/mission42/evidence/ocr-language-benchmark.json`, `generatedAt
-  2026-12-26T05:55:50.572Z`): before 38/75 fields (50.7%), 6/15 correct
+  2026-12-26T06:18:35.484Z`): before 38/75 fields (50.7%), 6/15 correct
   detections, 6/15 failed runs, mean confidence 79.56; after `auto` 75/75
   fields (100.0%), 15/15 correct detections, 0 failed, mean confidence 91.80;
-  English under Dari/Pashto moved 0% to 100%; mean duration 4,930 ms before /
-  2,404 ms after. Synthetic fixtures only; not a claim about real certificates.
+  English under Dari/Pashto moved 0% to 100%; mean duration 3,137 ms before /
+  1,322 ms after. Synthetic fixtures only; not a claim about real certificates.
 - Real browser suites ran locally with Playwright Chromium 159 and local
-  library/font paths on final code head `9d59829`: Mission 25 PDF (including
-  the faint-scan manual fallback), Mission 38, 39, 40, 41, 42 and local-PDF
-  suites all passed. WebKit, emulator and physical-device checks remain GitHub
+  library/font paths on final code: Mission 25 PDF (including the faint-scan
+  manual fallback), Mission 38, 39, 40, 41, 42 and local-PDF suites all passed. WebKit, emulator and physical-device checks remain GitHub
   Actions/physical-device evidence (`FINAL-REGRESSION-RESULTS.md`).
 
 ## 5. Limits and review notes

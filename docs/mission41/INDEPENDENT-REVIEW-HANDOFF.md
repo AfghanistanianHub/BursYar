@@ -23,7 +23,8 @@ Single authoritative student-facing candidate on PR #203
 | `36f499d2101105caeb9d530f5831cc97c7184ce9` | Merge of both lines + automatic wordless-noise gate (Mission 25 faint-scan fix); both CI runs [51903103451](https://github.com/AfghanistanianHub/BursYar/actions/runs/51903103451) and [51903108868](https://github.com/AfghanistanianHub/BursYar/actions/runs/51903108868) completed **success** |
 | `189205ad1f03fe3dda027fb6f0b571437f13c7cc` | Adds the 19/50-page unit regression and these five `docs/mission41/` handoff documents |
 | `7327813a95fbe145c4e83c6dbca0314f38e84fb7` / `754492d` | Medium-confidence stray-mark readability guard and refreshed Mission 42 benchmark/verification docs |
-| **`9d598294020f3bf468ea9bb62d7f86984aaa8a67`** | **Final code head:** merge of `189205a`, `7327813` and `754492d`; keeps both illegible-scan guards and all 1,436 tests. GitHub Actions results for this head and the documentation tip are recorded on PR #203 |
+| `9d598294020f3bf468ea9bb62d7f86984aaa8a67` | Merge of `189205a`, `7327813` and `754492d`; keeps both illegible-scan guards |
+| **`6cf3b896d28f678a2ced187de2e73723ecd1e6ab`** | **Final code head:** keeps manual medium-confidence OCR for student inspection and flags unmarked Arabic under manual mixed/combined choice as ambiguous; all 1,437 tests. GitHub Actions results for this head and the documentation tip are recorded on PR #203 |
 
 Merge base: `cfc90982e7e46ff92872bc9a3eab9c52853b9591`.
 
@@ -80,18 +81,19 @@ in CI `verify`, not in a shallow sandbox without `main`.
   `macos-helper` (job detail in `FINAL-REGRESSION-RESULTS.md`). Mission 31
   localization audit [51901734975](https://github.com/AfghanistanianHub/BursYar/actions/runs/51901734975)
   also passed on the 382-row registry.
-- Final code head `9d598294020f3bf468ea9bb62d7f86984aaa8a67` adds the readability
-  guard, handoff/test commit and refreshed docs on top of the green `36f499d`
-  tree. Local full `npm test` passed 1,436 tests (1,431 pass, 5 skipped, 0
-  fail), plus build, benchmark, Mission 25 PDF, Mission 42/38/39/40/41 browser,
-  local PDF, OCR integration, evaluation, localization audit and audit checks.
-  The GitHub Actions runs on this final head and the documentation tip are
-  recorded on PR #203 and in `FINAL-REGRESSION-RESULTS.md`.
+- Final code head `6cf3b896d28f678a2ced187de2e73723ecd1e6ab` adds the manual
+  OCR readability/mixed-Arabic fix on top of merge `9d59829`, which carries
+  the readability guard, handoff/test commit and refreshed docs above the green
+  `36f499d` tree. Local full `npm test` passed 1,437 tests (1,432 pass, 5
+  skipped, 0 fail), plus build, benchmark, Mission 25 PDF, Mission 42/38/39/40/41
+  browser, local PDF, OCR integration, evaluation, localization audit and audit
+  checks. The GitHub Actions runs on this final head and the documentation tip
+  are recorded on PR #203 and in `FINAL-REGRESSION-RESULTS.md`.
 
 ## 4a. Focused re-audit request to Claude
 
 Please run a focused independent re-audit of final code head
-`9d598294020f3bf468ea9bb62d7f86984aaa8a67` on PR #203 **before any staging
+`6cf3b896d28f678a2ced187de2e73723ecd1e6ab` on PR #203 **before any staging
 deployment**. Cover: interface/document OCR language decoupling and all 3 × 5
 language combinations; English certificates/transcripts under Dari/Pashto;
 detection, uncertainty and manual override; no conversion of uncertain OCR to
@@ -139,7 +141,7 @@ Not deployed, so no production action is needed now. If later deployed, use
 `docs/RELEASE-TOPOLOGY-AND-ROLLBACK.md` section 7: Vercel project `bursyar` →
 promote the previously recorded production deployment after verification;
 Render `bursyar-api` → deploy the previously accepted SHA; re-read both
-`/health` endpoints. Code-level rollback is reverting the final merge
+`/health` endpoints. Code-level rollback is reverting `6cf3b89`, merge
 `9d59829` and documentation commits (or returning the branch to
 `4e03bf39876e2b00b8dbac585ce033dedb3f953a`). Never unpublish the hostname,
 weaken Vercel Authentication or force-push over protected work.

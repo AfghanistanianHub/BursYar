@@ -13,10 +13,12 @@ and uncached Pashto OCR race test commits `33e90e8` and `e0267b2`) and
 readability guard), `17f5829112de69ce6219f046605201a2e556488d` (automatic
 wordless-noise gate), `189205ad1f03fe3dda027fb6f0b571437f13c7cc` (19/50-page
 scan test and Mission 41 handoff documents) and
-`9d598294020f3bf468ea9bb62d7f86984aaa8a67` (final code head; merges both
-illegible-scan guards so the faded Mission 25 scan keeps the empty manual
-fallback). The final documentation head commit that adds this text is recorded
-on PR #203 with its CI result.
+`9d598294020f3bf468ea9bb62d7f86984aaa8a67` (merges both illegible-scan
+guards) and `6cf3b896d28f678a2ced187de2e73723ecd1e6ab` (final code head; keeps
+manual medium-confidence numeric/short OCR readable for student inspection and
+flags unmarked Arabic under manual mixed/combined choice as ambiguous). The
+final documentation head commit that adds this text is recorded on PR #203 with
+its CI result.
 
 This document closes the remaining OCR language-selection defect reported by
 the independent Mission 42 audit: OCR document language was coupled to the
@@ -68,13 +70,15 @@ These fixes are covered by `tests/mission42-defects.test.js` (15 tests) and new
 real-browser checks in `verification/mission40-scan-recovery-browser.mjs`. No
 new translation row was needed for these fixes; the registry remains 382
 pending rows, 0 approved. The OCR language benchmark was re-run on final code
-head `9d59829` (`2026-12-26T05:55:50.572Z`) with the same recall and detection
+head `6cf3b89` (`2026-12-26T06:18:35.484Z`) with the same recall and detection
 results.
 
 ## Implementation summary
 
 - `src/ocr-language.js` (new): `OCR_LANGUAGES`, `DEFAULT_OCR_LANGUAGE`,
-  `parseOcrLanguage`, `detectOcrLanguage`, `suggestedOcrLanguage`.
+  `parseOcrLanguage`, `detectOcrLanguage`, `suggestedOcrLanguage`; manual
+  `mixed`/`fas+pus` with unmarked Arabic stays `ambiguous_language` in review,
+  while a manual single language remains the explicit override.
 - `src/document-extraction.js`: default `ocrLanguage` is `auto`; worker
   creation parses the selection; Pashto sparse retry runs when the selection
   includes `pus`; rich outcomes compute `languageDetection` and add
@@ -89,10 +93,12 @@ results.
   carried into a reprocessed page.
 - `src/document-intelligence.js`: `reviewPageStatus` accepts optional
   `languageDetection` and returns `review` when `uncertain`; `hasReadableText`
-  requires overall confidence >=80 or a word with confidence >=60 below that,
-  so the combined auto model's medium-confidence stray marks on a faded
-  illegible scan still produce empty text and the manual fallback (guarded by
-  the `mission25-pdf` regression and a new Mission 42 unit test).
+  requires overall confidence >=80 or a word with confidence >=60 in auto mode
+  (manual choices keep the legacy >=60 / word >=50 thresholds), so the combined
+  auto model's medium-confidence stray marks on a faded illegible scan still
+  produce empty text and the manual fallback while manual readings stay
+  inspectable (guarded by the `mission25-pdf` regression and Mission 42 unit
+  tests).
 - `src/style.css`: `.document-language`, `.document-review-language`,
   `.document-review-language-uncertain`, `.document-review-language-note`,
   `.document-language-override` and title/select/button wrapping styles.

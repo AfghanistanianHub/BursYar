@@ -1,7 +1,7 @@
 # Mission 42 — Before/after OCR language benchmarks
 
 Evidence file: [`docs/mission42/evidence/ocr-language-benchmark.json`](evidence/ocr-language-benchmark.json)
-(re-generated `2026-12-26T05:55:50.572Z` on final code head `9d59829`).
+(re-generated `2026-12-26T06:18:35.484Z` on final code head `6cf3b89`).
 
 Script: `verification/mission42-ocr-language-benchmark.mjs`
 (`node verification/mission42-ocr-language-benchmark.mjs`).
@@ -51,7 +51,7 @@ used. All fixtures are synthetic browser-rendered scans.
 Pair comparison: **10 improved, 5 equal (already matching UI/document language),
 0 regressed**.
 
-Mean per-page duration in this synthetic run was 4,930 ms before and 2,404 ms
+Mean per-page duration in this synthetic run was 3,137 ms before and 1,322 ms
 after; auto avoided failed or retried wrong-model passes here. This is a
 synthetic measurement, not a general speed guarantee.
 
