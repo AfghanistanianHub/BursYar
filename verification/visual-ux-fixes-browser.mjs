@@ -92,6 +92,11 @@ try {
     return {scrollbar: getComputedStyle(chapters).scrollbarWidth, background: getComputedStyle(thread).backgroundColor};
    });
    check(lang, width, 'M8 chapter bar has no visible scrollbar and a solid background', bar.scrollbar === 'none' && !/rgba\(.*, 0\.\d+\)/.test(bar.background), JSON.stringify(bar));
+   // A chapter jump lands the section just below the bar, not under it (M8).
+   await page.locator('[data-story-target=clarity]').click();
+   await page.waitForTimeout(400);
+   const landing = await page.evaluate(() => Math.round(document.querySelector('#clarity').getBoundingClientRect().top - document.querySelector('.v0-story-thread').getBoundingClientRect().bottom));
+   check(lang, width, 'M8 chapter jump lands below the bar', landing >= -2 && landing <= 55, landing);
    // The gap after "See a guided example" (M9).
    const gap = await page.evaluate(() => {
     const foot = document.querySelector('.v0-documents-scene .bx-walk-foot');
