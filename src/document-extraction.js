@@ -10,6 +10,7 @@ import {
  preprocessCanvas,rotateCanvas,scaleCanvas,drawBitmapToCanvas,canvasPreviewDataUrl,cropVerticalWhitespaceCanvas,clearCanvas,createCanvas,printMap,
  imageDimensionsFromHeader
 } from './image-preprocess.js';
+import {detectOcrLanguage,parseOcrLanguage,DEFAULT_OCR_LANGUAGE} from './ocr-language.js';
 const MAX_TXT_BYTES=12000, MAX_TEXT_BYTES=48000, MAX_BINARY_BYTES=20*1024*1024, MAX_PAGES=50, BATCH_PAGES=4;
 const DEFAULT_TIMEOUT_MS=30000, PDF_TIMEOUT_MS=300000, IMAGE_TIMEOUT_MS=60000, MAX_TIMEOUT_MS=900000;
 // High-accuracy mode renders at a higher density and tries bounded extra OCR
@@ -119,43 +120,6 @@ function extractionDeadline(timeoutMs,signal,loadTimeoutMs){
 }
 const validPhoto=(width,height)=>width>0&&height>0&&Math.max(width,height)<=MAX_PHOTO_SIDE&&width*height<=MAX_PHOTO_PIXELS;
 const validDimensions=(width,height)=>Number.isFinite(width)&&Number.isFinite(height)&&width>0&&height>0&&Math.ceil(width)<=4500&&Math.ceil(height)<=4500&&Math.ceil(width)*Math.ceil(height)<=12000000;
-// Mission 42 OCR language selection: the interface language never chooses the
-// recognition model. 'auto' uses only the installed local models in a bounded
-// order, keeps the best real reading, and leaves every value for human review.
-const OCR_LANGUAGES=['eng','fas','pus'];
-const OCR_LANGUAGE_VALUES=[...OCR_LANGUAGES,'auto'];
-const AUTO_COMBINED_LANGUAGES=[...OCR_LANGUAGES];
-const scriptProfile=text=>{
- let latin=0,arabic=0;
- for(const char of String(text??'')){
-  if(/[A-Za-z]/.test(char))latin++;
-  else if(/[\u0600-\u06FF]/u.test(char))arabic++;
- }
- return {latin,arabic};
-};
-const languageFit=(language,text)=>{
- const {latin,arabic}=scriptProfile(text);const letters=latin+arabic;
- if(!letters)return 0;
- return language==='eng'?(latin-arabic)/letters:(arabic-latin)/letters;
-};
-// Noise can make a fallback model emit isolated glyphs, punctuation and digits
-// with a misleadingly ordinary confidence. Automatic selection only accepts a
-// reading with at least one real word and a reasonable share of word tokens;
-// a manual language choice is left untouched for the student to inspect.
-const plausibleAutoText=outcome=>{
- if(!outcome||outcome.empty)return false;
- if(!outcome.rich||outcome.confidence===null)return true;
- const text=String(outcome.text??'');
- if(!/\p{L}{3,}/u.test(text))return false;
- const tokens=text.split(/\s+/u).filter(Boolean);
- const words=tokens.filter(token=>/\p{L}{2,}/u.test(token)).length;
- return words>0&&words/tokens.length>=0.4;
-};
-const autoCandidateScore=(outcome,language)=>{
- if(!outcome||outcome.empty||!plausibleAutoText(outcome))return -1000;
- const base=rankOcrCandidate(outcome,'paragraph');
- return base+(language?languageFit(language,outcome.text??'')*60:0);
-};
 const normalizeDigits=text=>text.replace(/[۰-۹]/gu,ch=>String(ch.charCodeAt(0)-0x06f0)).replace(/[٠-٩]/gu,ch=>String(ch.charCodeAt(0)-0x0660));
 // Page selection accepts numbers, ranges (1-5) and comma/space separated lists,
 // including Persian and Arabic-Indic digits. Empty input means every page.
@@ -190,14 +154,14 @@ const loadFailed=error=>{
  throw Object.assign(new Error('extractionUnavailable'),{code:'extractionUnavailable',download:true});
 };
 const canRetrySmaller=(error,lowMemory,wait)=>error?.code==='extractionUnavailable'&&!error.download&&!lowMemory&&wait.timeLeft()>0;
-async function createOcrWorker(ocrLoader=()=>import('./ocr-runtime.js').then(module=>module.ocrRuntime()),language='eng',wait){
- const requested=Array.isArray(language)?language:[language];
- if(!requested.length||requested.length>OCR_LANGUAGES.length||!requested.every(item=>OCR_LANGUAGES.includes(item)))fail('unsupportedOcrLanguage');
+async function createOcrWorker(ocrLoader=()=>import('./ocr-runtime.js').then(module=>module.ocrRuntime()),language=DEFAULT_OCR_LANGUAGE,wait){
+ const selection=typeof language==='string'?parseOcrLanguage(language):parseOcrLanguage(language?.tesseract);
+ if(!selection)fail('unsupportedOcrLanguage');
  let mod;
  try{mod=await wait.load(()=>ocrLoader());}catch(error){loadFailed(error);}
  const ocrApi=mod.default??mod;
  if(typeof ocrApi.createWorker!=='function')fail('extractionUnavailable');
- try{return await wait.load(()=>ocrApi.createWorker(language),worker=>release(worker,'terminate'));}catch(error){loadFailed(error);}
+ try{return await wait.load(()=>ocrApi.createWorker(selection.tesseract),worker=>release(worker,'terminate'));}catch(error){loadFailed(error);}
 }
 
 // Run OCR on one already-rendered/preprocessed input.
@@ -205,59 +169,12 @@ async function createOcrWorker(ocrLoader=()=>import('./ocr-runtime.js').then(mod
 // call sequence (default PSM, then one sparse PSM 11 retry for empty Pashto).
 // Real Tesseract results include numeric confidence and line boxes, which
 // enable confidence-aware orientation probes and bounded PSM retries.
-async function runOcrOnInput(worker,input,language,wait,options={}){
+async function runOcrOnInput(worker,input,selection,wait,options={}){
  const owned=new Set();
- try{return await recognizeBest(worker,input,language,wait,options,owned);}
+ try{return await recognizeBest(worker,input,selection,wait,options,owned);}
  finally{for(const canvas of owned)clearCanvas(canvas);}
 }
-// Automatic document language: try English first (the common academic-record
-// language), then the two Arabic-script models, all on the same prepared page.
-// A page that reads well as English stops after one pass. A page that looks
-// mixed (or where an English pass found Arabic-script text) also compares one
-// bounded combined-language pass so mixed English/Dari/Pashto pages keep both
-// scripts. The chosen text is always a real OCR result; nothing is invented.
-async function runLanguageAwareOcr(getWorker,input,language,wait,{mode='standard',probeMixed=true}={}){
- if(language!=='auto'){
-  const outcome=await runOcrOnInput(await getWorker(language),input,language,wait,{mode});
-  return {outcome,language};
- }
- const candidates=[];
- const attempt=async requested=>{
-  const outcome=await runOcrOnInput(await getWorker(requested),input,requested,wait,{mode});
-  const score=autoCandidateScore(outcome,Array.isArray(requested)?null:requested);
-  candidates.push({language:requested,outcome,score});
-  return outcome;
- };
- const first=await attempt('eng');
- const firstProfile=scriptProfile(first?.text);
- const firstStrong=!first?.empty&&firstProfile.latin>=2&&firstProfile.arabic<=1&&(first.confidence===null||first.confidence>=60);
- if(firstStrong){
-  // A clear English page usually stops here. One bounded combined pass still
-  // checks a mixed page that also holds Dari/Pashto lines the English model
-  // could not see; long scans skip that extra probe to stay within budget.
-  if(!probeMixed)return {outcome:first,language:'eng'};
-  const combined=await attempt(AUTO_COMBINED_LANGUAGES);
-  const combinedProfile=scriptProfile(combined?.text);
-  const combinedRank=rankOcrCandidate(combined,'paragraph');
-  const firstRank=rankOcrCandidate(first,'paragraph');
-  if(!combined?.empty&&combinedProfile.latin>=2&&combinedProfile.arabic>=2&&combinedRank>=firstRank-15)
-   return {outcome:combined,language:AUTO_COMBINED_LANGUAGES.join('+')};
-  return {outcome:first,language:'eng'};
- }
- await attempt('fas');
- await attempt('pus');
- const ranked=()=>candidates.slice().sort((a,b)=>b.score-a.score||String(a.language).localeCompare(String(b.language)));
- let best=ranked()[0];
- const looksMixed=firstProfile.arabic>=2||candidates.some(item=>{const profile=scriptProfile(item.outcome?.text);return profile.latin>=2&&profile.arabic>=2;});
- if(looksMixed){
-  await attempt(AUTO_COMBINED_LANGUAGES);
-  best=ranked()[0];
- }
- if(best.score<=-1000)return {outcome:{...first,text:'',rawText:'',confidence:null,lines:[],lowConfidenceLines:[],words:0,empty:true,readable:false},language:'eng'};
- const used=Array.isArray(best.language)?best.language.join('+'):best.language;
- return {outcome:best.outcome,language:used};
-}
-async function recognizeBest(worker,input,language,wait,{mode='standard'},owned){
+async function recognizeBest(worker,input,selection,wait,{mode='standard'},owned){
  const recognize=async(psm,target=input)=>{
   const result=await wait.step(()=>psm?worker.recognize(target,{tessedit_pageseg_mode:psm}):worker.recognize(target),STALLED_READ_MS);
   const outcome=buildOcrOutcome(result?.data??{});
@@ -274,7 +191,7 @@ async function recognizeBest(worker,input,language,wait,{mode='standard'},owned)
  const rank=(outcome,type)=>rankOcrCandidate(outcome,type)-missed(outcome)*MISSED_LINE_COST;
  const first=await recognize(undefined,input);
  if(!first.rich){
-  if(language==='pus'&&!first.rawText.trim()){
+  if(selection.languages.includes('pus')&&!first.rawText.trim()){
    const result=await wait(()=>worker.recognize(input,{tessedit_pageseg_mode:'11'}));
    const text=result?.data?.text??'';
    return {rich:false,text,confidence:null,lowConfidenceLines:[],attempts:[{psm:'default',chars:first.rawText.length},{psm:'11',chars:String(text).length}],pageType:'paragraph',orientationDegrees:0,chosenPsm:'11'};
@@ -360,7 +277,19 @@ async function recognizeBest(worker,input,language,wait,{mode='standard'},owned)
   }
  }
  // Marks and specks are not text. Report the page as empty so the student is
- // offered manual typing instead of noise to correct.
+ // offered manual typing instead of noise to correct. Noise can make a
+ // combined automatic model emit isolated glyphs, punctuation and digits with
+ // a misleadingly ordinary confidence, so automatic readings also need at
+ // least one real word and a reasonable share of word tokens. A manual
+ // language choice is left untouched for the student to inspect.
+ const plausibleAutoText=text=>{
+  const value=String(text??'');
+  if(!/\p{L}{3,}/u.test(value))return false;
+  const tokens=value.split(/\s+/u).filter(Boolean);
+  const words=tokens.filter(token=>/\p{L}{2,}/u.test(token)).length;
+  return words>0&&words/tokens.length>=0.4;
+ };
+ if(!best.readable||(selection.mode==='auto'&&!plausibleAutoText(best.text)))best={...best,text:'',rawText:'',confidence:null,lines:[],lowConfidenceLines:[],words:0,empty:true};
  const warnings=[];
  let disputed=[];
  if(best.readable){
@@ -370,13 +299,14 @@ async function recognizeBest(worker,input,language,wait,{mode='standard'},owned)
   if(garbled.length){warnings.push('numbers_unclear');disputed.push(...garbled);}
   if(missed(best)>0)warnings.push('missed_lines');
  }
- if(!best.readable)best={...best,text:'',rawText:'',confidence:null,lines:[],lowConfidenceLines:[],words:0,empty:true};
  pageType=classifyPageText(best.text);
+ const languageDetection=detectOcrLanguage(best.text,{selection,confidence:best.confidence});
+ if(best.text.trim()&&languageDetection.uncertain)warnings.push('language_uncertain');
  return {
   rich:true,text:best.text,rawText:best.rawText,confidence:best.confidence,
   lowConfidenceLines:[...disputed,...best.lowConfidenceLines.filter(line=>!disputed.some(other=>other.text===line.text))],
   warnings,lines:best.lines,words:best.words,empty:best.empty,
-  pageType,attempts,orientationDegrees,chosenPsm:bestPsm
+  pageType,attempts,orientationDegrees,chosenPsm:bestPsm,languageDetection
  };
 }
 const degreesLabel=degrees=>`${degrees}deg`;
@@ -435,22 +365,17 @@ async function renderPagePreview(page,dims,wait,maxSide=900){
  finally{clearCanvas(canvas);}
 }
 
-async function recognizeImage(bytes,mime,ocrLoader,language,wait,onProgress,mode,lowMemory){
+async function recognizeImage(bytes,mime,ocrLoader,selection,wait,onProgress,mode,lowMemory){
  if(typeof createImageBitmap!=='function'||typeof Blob==='undefined')fail('extractionUnavailable');
- let image;const ownedCanvases=new Set(),workers=new Map();
- const getWorker=async requested=>{
-  const key=Array.isArray(requested)?requested.join('+'):requested;
-  if(!workers.has(key)){onProgress?.({stage:'load'});workers.set(key,await createOcrWorker(ocrLoader,requested,wait));}
-  return workers.get(key);
- };
+ let image,worker;const ownedCanvases=new Set();
  try{
   // D-16: reject an over-limit image from its header before createImageBitmap
   // can allocate the decoded pixels.
   const declared=imageDimensionsFromHeader(bytes,mime);
   if(declared&&!validPhoto(declared.width,declared.height)){
-   // A damaged/truncated PNG can expose arbitrary header bytes as huge
-   // dimensions; report the file as invalid rather than as an unsupported size.
-   // A header-only probe (no complete IHDR chunk) still reports the size limit.
+   // A PNG with a complete but overwritten IHDR chunk may expose garbage
+   // dimensions; call it invalid when its chunks fail CRC. A minimal header-only
+   // probe stays on the historical imageDimensions path before any decode.
    if(mime==='image/png'&&bytes.length>=33&&!pngIntact(bytes))fail('invalidImage');
    fail('imageDimensions');
   }
@@ -463,10 +388,10 @@ async function recognizeImage(bytes,mime,ocrLoader,language,wait,onProgress,mode
    throw error;
   }
   if(!validPhoto(image.width,image.height))fail('imageDimensions');
-  // Load the first worker before announcing OCR so download progress comes before reading progress.
-  await getWorker(language==='auto'?'eng':language);
+  onProgress?.({stage:'load'});
+  worker=await createOcrWorker(ocrLoader,selection,wait);
   onProgress?.({stage:'ocr',page:1,completed:0,total:1,pageCount:1,working:true});
-  let preview=null,preprocessing=null,outcome=null,detectedLanguage=null;
+  let preview=null,preprocessing=null,outcome=null;
   // Real browsers draw the bitmap onto a bounded canvas so small scans can be
   // upscaled slightly and processed conservatively before OCR. Headless unit
   // mocks without a canvas fall back to the original Blob (legacy contract).
@@ -481,24 +406,23 @@ async function recognizeImage(bytes,mime,ocrLoader,language,wait,onProgress,mode
     const processed=preprocessCanvas(canvas,{mode});
     if(processed.canvas&&processed.canvas!==canvas){ownedCanvases.add(processed.canvas);clearCanvas(canvas);}
     preprocessing={applied:processed.applied,metrics:processed.metrics};
-    const autoResult=await runLanguageAwareOcr(getWorker,processed.canvas,language,wait,{mode});
-    outcome=autoResult.outcome;detectedLanguage=autoResult.language;
+    outcome=await runOcrOnInput(worker,processed.canvas,selection,wait,{mode});
    }
   }
-  if(!outcome){const autoResult=await runLanguageAwareOcr(getWorker,blob,language,wait,{mode});outcome=autoResult.outcome;detectedLanguage=autoResult.language;}
+  if(!outcome)outcome=await runOcrOnInput(worker,blob,selection,wait,{mode});
   const text=String(outcome.text??'');
   onProgress?.({stage:'ocr',page:1,completed:1,total:1,pageCount:1});
-  return {text,outcome,preview,preprocessing,ocrLanguage:detectedLanguage};
+  return {text,outcome,preview,preprocessing};
  }catch(error){if(typeof error?.code==='string')throw error;fail('extractionUnavailable');}
  finally{
-  await Promise.all([release(image,'close'),...[...workers.values()].map(item=>release(item,'terminate'))]);
+  await Promise.all([release(image,'close'),release(worker,'terminate')]);
   for(const item of ownedCanvases)clearCanvas(item);
  }
 }
 
 // Draw one page, free the decoded scan, and read it. Every canvas is released
 // before this returns, so at most one page image exists at a time.
-async function readPageImage(page,raster,getWorker,language,wait,{mode,previewWidth,dropPage,probeMixed=true}){
+async function readPageImage(page,raster,worker,selection,wait,{mode,previewWidth,dropPage}){
  const viewport=page.getViewport({scale:raster.scale});
  if(!validDimensions(viewport.width,viewport.height))fail('imageDimensions');
  const canvas=createCanvas(Math.ceil(viewport.width),Math.ceil(viewport.height));
@@ -518,8 +442,8 @@ async function readPageImage(page,raster,getWorker,language,wait,{mode,previewWi
   const preview=previewWidth?canvasPreviewDataUrl(canvas,{maxWidth:previewWidth}):null;
   const processed=preprocessCanvas(canvas,{mode});
   if(processed.canvas&&processed.canvas!==canvas){canvases.add(processed.canvas);clearCanvas(canvas);}
-  const {outcome,language:usedLanguage}=await runLanguageAwareOcr(getWorker,processed.canvas,language,wait,{mode,probeMixed});
-  return {outcome,preview,preprocessing:{applied:processed.applied,metrics:processed.metrics},ocrLanguage:usedLanguage};
+  const outcome=await runOcrOnInput(await worker(),processed.canvas,selection,wait,{mode});
+  return {outcome,preview,preprocessing:{applied:processed.applied,metrics:processed.metrics}};
  }catch(error){if(typeof error?.code==='string')throw error;fail('extractionUnavailable');}
  finally{for(const item of canvases)clearCanvas(item);}
 }
@@ -541,8 +465,8 @@ function combineReadings(first,closer){
  return {...best,outcome,preview:first.preview};
 }
 
-async function readPdf(bytes,pdfLoader,ocrLoader,language,wait,{pages,onProgress,mode='standard',lowMemory=false,keepOnCancel=false}={}){
- let pdf,task,activePage=null,saveMemory=lowMemory,workers=new Map();
+async function readPdf(bytes,pdfLoader,ocrLoader,selection,wait,{pages,onProgress,mode='standard',lowMemory=false,keepOnCancel=false}={}){
+ let pdf,worker,task,activePage=null,saveMemory=lowMemory;
  try{
   onProgress?.({stage:'open',completed:0,total:0});
   let lib;try{lib=await wait(()=>pdfLoader());}catch(error){if(error?.code)throw error;fail('extractionUnavailable');}
@@ -573,7 +497,7 @@ async function readPdf(bytes,pdfLoader,ocrLoader,language,wait,{pages,onProgress
      const content=await wait(()=>page.getTextContent());
      let text=reconstructTextLayer(content.items);
      let method='text';
-     let ocrOutcome=null,preview=null,preprocessing=null,ocrLanguageUsed=null;
+     let ocrOutcome=null,preview=null,preprocessing=null;
      const warnings=[];
      const dims=pageDimensions(page);
      // Listing the images decodes them a second time, so skip it on pages where
@@ -591,14 +515,8 @@ async function readPdf(bytes,pdfLoader,ocrLoader,language,wait,{pages,onProgress
       // allocation, then choose the bounded raster for this page.
       const legacyViewport=page.getViewport({scale:1.3});
       if(!validDimensions(legacyViewport.width,legacyViewport.height))fail('imageDimensions');
-      const getWorker=async requested=>{
-       const key=Array.isArray(requested)?requested.join('+'):requested;
-       if(!workers.has(key)){onProgress?.({stage:'load'});workers.set(key,await createOcrWorker(ocrLoader,requested,wait));}
-       return workers.get(key);
-      };
-      const resetWorkers=async()=>{const old=[...workers.values()];workers=new Map();await Promise.all(old.map(item=>release(item,'terminate')));};
-      const reader=async requested=>{
-       const worker=await getWorker(requested);
+      const reader=async()=>{
+       if(!worker){onProgress?.({stage:'load'});worker=await createOcrWorker(ocrLoader,selection,wait);}
        onProgress?.({stage:'ocr',page:pageNumber,completed:pagesWithText.length,total,pageCount,working:true});
        return worker;
       };
@@ -606,7 +524,7 @@ async function readPdf(bytes,pdfLoader,ocrLoader,language,wait,{pages,onProgress
       const read=(raster,withPreview)=>{
        onProgress?.({stage:'render',page:pageNumber,completed:pagesWithText.length,total,pageCount,working:true});
        dropped=false;
-       return readPageImage(page,raster,reader,language,wait,{mode,dropPage,probeMixed:!longScan,previewWidth:withPreview?(saveMemory?LOW_MEMORY_PREVIEW_WIDTH:PREVIEW_WIDTH):0});
+       return readPageImage(page,raster,reader,selection,wait,{mode,dropPage,previewWidth:withPreview?(saveMemory?LOW_MEMORY_PREVIEW_WIDTH:PREVIEW_WIDTH):0});
       };
       // Every page starts at the density of a normal scan, in both modes.
       const firstRaster=()=>dims?chooseRasterScale(dims.width,dims.height,{scanDpi,longScan,lowMemory:saveMemory}):{scale:1.3};
@@ -616,7 +534,7 @@ async function readPdf(bytes,pdfLoader,ocrLoader,language,wait,{pages,onProgress
        // The reader ran out of memory, crashed or stalled. Replace it and try
        // this page once more with half the memory, as for the pages after it.
        if(!canRetrySmaller(error,saveMemory,wait))throw error;
-       await resetWorkers();saveMemory=true;
+       await release(worker,'terminate');worker=null;saveMemory=true;
        result=await read(firstRaster(),true);
       }
       // High accuracy draws a page again at up to 400 DPI only when the first
@@ -631,12 +549,12 @@ async function readPdf(bytes,pdfLoader,ocrLoader,language,wait,{pages,onProgress
         catch(error){
          // The first reading stands if the larger one does not fit in memory.
          if(!canRetrySmaller(error,false,wait))throw error;
-         await resetWorkers();saveMemory=true;
+         await release(worker,'terminate');worker=null;saveMemory=true;
         }
         if(closer)result=combineReadings(result,closer);
        }
       }
-      ({outcome:ocrOutcome,preview,preprocessing,ocrLanguage:ocrLanguageUsed}=result);
+      ({outcome:ocrOutcome,preview,preprocessing}=result);
       const recognized=String(ocrOutcome.text??'').trim();
       if(embeddedText.trim()&&textLayer.quality==='poor'){
        const ocrAssess=assessTextLayer(recognized,{width:dims?.width,height:dims?.height,hasImages:false});
@@ -657,7 +575,7 @@ async function readPdf(bytes,pdfLoader,ocrLoader,language,wait,{pages,onProgress
      const reviewEntry={page:pageNumber,method,confidence,lowConfidenceLines,warnings,
       preprocessing:preprocessing?.applied??[],orientationDegrees:ocrForMethod?.orientationDegrees??0,
       ...(ocrForMethod?.rich?{pageType:ocrForMethod.pageType,chosenPsm:ocrForMethod.chosenPsm,attempts:ocrForMethod.attempts}:{}),
-      ...(language==='auto'&&ocrLanguageUsed?{ocrLanguage:ocrLanguageUsed}:{}),
+      ...(ocrForMethod?.languageDetection?{languageDetection:ocrForMethod.languageDetection}:{}),
       ...(preview?{preview}:{})};
      // Rich OCR metadata and previews appear for real browser runs; legacy
      // headless unit mocks keep the historical result shape exactly.
@@ -704,7 +622,7 @@ async function readPdf(bytes,pdfLoader,ocrLoader,language,wait,{pages,onProgress
   const unfinishedPages=selected.filter(page=>!finished.includes(page));
   return {text:safe,pageCount,selectedPages:finished,partial:finished.length<pageCount,provenance,unfinishedPages,unfinishedReason,cancelled,...(review?{review}:{})};
  }catch(error){if(typeof error?.code==='string')throw error;fail('invalidPdf');}
- finally{await Promise.all([release(activePage,'cleanup'),...[...workers.values()].map(item=>release(item,'terminate')),release(pdf??task,'destroy')]);}
+ finally{await Promise.all([release(activePage,'cleanup'),release(worker,'terminate'),release(pdf??task,'destroy')]);}
 }
 // Single contract for progress events rendered by the UI. For PDF page events
 // the message reports the document page number out of total document pages,
@@ -727,9 +645,10 @@ export function progressSummary(detail){
  if(detail.stage==='done')return {stage:'done',page:null,total:null,value:null};
  return null;
 }
-export async function extractDocumentText(file,{pdfLoader=()=>import('./pdf-runtime.js').then(module=>module.pdfRuntime()),ocrLoader=()=>import('./ocr-runtime.js').then(module=>module.ocrRuntime()),ocrLanguage='eng',mode='standard',lowMemory=false,keepOnCancel=false,timeoutMs,loadTimeoutMs=timeoutMs??OCR_LOAD_TIMEOUT_MS,pages,onProgress,signal}={}){
+export async function extractDocumentText(file,{pdfLoader=()=>import('./pdf-runtime.js').then(module=>module.pdfRuntime()),ocrLoader=()=>import('./ocr-runtime.js').then(module=>module.ocrRuntime()),ocrLanguage=DEFAULT_OCR_LANGUAGE,mode='standard',lowMemory=false,keepOnCancel=false,timeoutMs,loadTimeoutMs=timeoutMs??OCR_LOAD_TIMEOUT_MS,pages,onProgress,signal}={}){
  if(!EXTRACTION_MODES.includes(mode))fail('invalidExtractionMode');
- if(!OCR_LANGUAGE_VALUES.includes(ocrLanguage))fail('unsupportedOcrLanguage');
+ const selection=parseOcrLanguage(ocrLanguage);
+ if(!selection)fail('unsupportedOcrLanguage');
  if(!file)fail('missingFile');
  const name=(file.name??'').toLowerCase();
  const kind=name.endsWith('.txt')?'txt':name.endsWith('.pdf')?'pdf':/\.(png|jpe?g)$/.test(name)?'image':null;
@@ -749,7 +668,7 @@ export async function extractDocumentText(file,{pdfLoader=()=>import('./pdf-runt
  }
  if(kind==='pdf'){
   if(!isPdf(bytes))fail('invalidPdf');
-  const result=await readPdf(bytes,pdfLoader,ocrLoader,ocrLanguage,wait,{pages,onProgress:progress,mode,lowMemory,keepOnCancel});
+  const result=await readPdf(bytes,pdfLoader,ocrLoader,selection,wait,{pages,onProgress:progress,mode,lowMemory,keepOnCancel});
   progress({stage:'done',completed:result.provenance.length,total:result.provenance.length,pageCount:result.pageCount});
   return {
    text:result.text,
@@ -761,17 +680,17 @@ export async function extractDocumentText(file,{pdfLoader=()=>import('./pdf-runt
    ...(result.review?{review:result.review}:{})
   };
  }
- const readImage=saveMemory=>recognizeImage(bytes,mime,ocrLoader,ocrLanguage,wait,progress,mode,saveMemory);
+ const readImage=saveMemory=>recognizeImage(bytes,mime,ocrLoader,selection,wait,progress,mode,saveMemory);
  const mime=isPng(bytes)?'image/png':isJpeg(bytes)?'image/jpeg':null;
  if(!mime)fail('invalidImage');
- const {text:recognized,outcome,preview,preprocessing,ocrLanguage:detectedLanguage}=await readImage(lowMemory).catch(error=>{
+ const {text:recognized,outcome,preview,preprocessing}=await readImage(lowMemory).catch(error=>{
   if(!canRetrySmaller(error,lowMemory,wait))throw error;
   return readImage(true);
  });
  const safe=safeText(recognized.trim(),MAX_TEXT_BYTES);
  progress({stage:'done',completed:1,total:1});
  if(outcome?.rich||preview){
-  const page={page:1,method:'ocr',confidence:outcome?.confidence??null,lowConfidenceLines:outcome?.lowConfidenceLines??[],warnings:outcome?.warnings??[],preprocessing:preprocessing?.applied??[],orientationDegrees:outcome?.orientationDegrees??0,...(outcome?.rich?{pageType:outcome.pageType,chosenPsm:outcome.chosenPsm,attempts:outcome.attempts}:{}),...(ocrLanguage==='auto'&&detectedLanguage?{ocrLanguage:detectedLanguage}:{}),...(preview?{preview}:{})};
+  const page={page:1,method:'ocr',confidence:outcome?.confidence??null,lowConfidenceLines:outcome?.lowConfidenceLines??[],warnings:outcome?.warnings??[],preprocessing:preprocessing?.applied??[],orientationDegrees:outcome?.orientationDegrees??0,...(outcome?.rich?{pageType:outcome.pageType,chosenPsm:outcome.chosenPsm,attempts:outcome.attempts}:{}),...(outcome?.languageDetection?{languageDetection:outcome.languageDetection}:{}),...(preview?{preview}:{})};
   page.status=reviewPageStatus(page);
   return {text:safe,method:'local_image_ocr',review:{mode,pages:[page],warnings:page.warnings}};
  }

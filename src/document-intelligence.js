@@ -494,8 +494,9 @@ export function countMissedLines(map, lines) {
   }
   return missed;
 }
-export function reviewPageStatus({method, confidence, lowConfidenceLines = [], warnings = []}) {
+export function reviewPageStatus({method, confidence, lowConfidenceLines = [], warnings = [], languageDetection = null}) {
   if (warnings.length) return 'review';
+  if (languageDetection?.uncertain) return 'review';
   if (method === 'ocr') {
     if (confidence === null || confidence === undefined) return 'review';
     if (confidence < 80 || lowConfidenceLines.length > 0) return 'review';

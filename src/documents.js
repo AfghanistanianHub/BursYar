@@ -1,6 +1,7 @@
 import {localizeFileInput} from './file-control.js';
 import {documentRequest} from './document-request.js';
 import {extractDocumentText,progressSummary} from './document-extraction.js';
+import {DEFAULT_OCR_LANGUAGE,suggestedOcrLanguage} from './ocr-language.js';
 import {editedLineNumbers,isRewrittenText,replacePageText,reviewPageStatus} from './document-intelligence.js';
 import {publicDocumentReferenceAudit,issuerFromText} from './document-public-evidence.js';
 import {getInferenceToken} from './auth.js';
@@ -70,10 +71,6 @@ Object.assign(documentsCopy.ps,{extractionModeLegend:'د استخراج طریق
 Object.assign(documentsCopy.en,{yourDeclaration:'Your declaration'});
 Object.assign(documentsCopy.fa,{yourDeclaration:'اعلام شما'});
 Object.assign(documentsCopy.ps,{yourDeclaration:'ستاسو اعلان'});
-// Mission 42: document recognition language is independent of the interface.
-Object.assign(documentsCopy.en,{ocrLanguageAuto:'Detect automatically'});
-Object.assign(documentsCopy.fa,{ocrLanguageAuto:'تشخیص خودکار'});
-Object.assign(documentsCopy.ps,{ocrLanguageAuto:'اتوماتیک تشخیص'});
 Object.assign(documentsCopy.en,{loadingReader:'Loading the text reader… On a slow connection this can take a few minutes.',extractionInterrupted:'Reading stopped before the whole document was finished. Pages not read: {pages}. The finished pages are below. Save them first, then enter the missing page numbers to read the rest.'});
 Object.assign(documentsCopy.fa,{loadingReader:'ابزار متن‌خوانی در حال بارگذاری است… با اینترنت کند ممکن است چند دقیقه طول بکشد.',extractionInterrupted:'خواندن پیش از پایان سند متوقف شد. صفحه‌های خوانده‌نشده: {pages}. صفحه‌های تمام‌شده در پایین آمده‌اند. نخست آن‌ها را ذخیره کنید، سپس شمارهٔ صفحه‌های باقی‌مانده را وارد کنید.'});
 Object.assign(documentsCopy.ps,{loadingReader:'متن لوستونکی راځي… په ورو انټرنېټ کې ښايي څو دقیقې ونیسي.',extractionInterrupted:'لوستل د سند له پای ته رسېدو مخکې ودرېدل. نالوستل شوې پاڼې: {pages}. لوستل شوې پاڼې لاندې دي. لومړی هغه وساتئ، بیا د پاتې پاڼو شمېرې ولیکئ.'});
@@ -83,6 +80,12 @@ Object.assign(documentsCopy.ps,{loadingReader:'متن لوستونکی راځي�
 Object.assign(documentsCopy.en,{reviewEnlarge:'Enlarge original page',reviewEnlargeTitle:'Original page enlarged',reviewClose:'Close enlarged page',reviewViewPage:'View original page {page}',reviewTabReview:'Needs check',reviewPreviewNote:'Original page preview stays in this browser tab only. It is not uploaded or saved.'});
 Object.assign(documentsCopy.fa,{reviewEnlarge:'بزرگ‌کردن صفحهٔ اصلی',reviewEnlargeTitle:'صفحهٔ اصلی بزرگ‌شده',reviewClose:'بستن صفحهٔ بزرگ‌شده',reviewViewPage:'دیدن صفحهٔ اصلی {page}',reviewTabReview:'نیاز به بررسی',reviewPreviewNote:'پیش‌نمایش صفحهٔ اصلی فقط در همین زبانهٔ مرورگر می‌ماند و بارگذاری یا ذخیره نمی‌شود.'});
 Object.assign(documentsCopy.ps,{reviewEnlarge:'اصلي پاڼه لویول',reviewEnlargeTitle:'اصلي پاڼه لویه شوې',reviewClose:'لویه شوې پاڼه بندول',reviewViewPage:'اصلي پاڼه {page} وګورئ',reviewTabReview:'بیاکتنې ته اړتیا لري',reviewPreviewNote:'د اصلي پاڼې مخکتنه یوازې په همدې براوزر کړکۍ کې پاتې کېږي؛ نه پورته کېږي او نه ساتل کېږي.'});
+// Mission 42: OCR document language is independent of the interface language.
+// fa/ps strings are UNREVIEWED pending fluent human review (see
+// docs/TRANSLATION-REVIEW.json).
+Object.assign(documentsCopy.en,{ocrLanguageAuto:'Detect automatically (English, Dari, Pashto)',ocrLanguageMixed:'Mixed language (English + Dari + Pashto)',languageNameEnglish:'English',languageNameDari:'Dari',languageNamePashto:'Pashto',languageDetected:'Detected document language: {language}',languageDetectedUncertain:'Document language is uncertain: {language}',languageUncertainNote:'The document language could not be confirmed. Check the extracted text or choose the document language and reprocess this page.',languageOverrideLegend:'Document language',languageOverrideAction:'Reprocess this page in the chosen language',languageOverridePlaceholder:'Choose a language'});
+Object.assign(documentsCopy.fa,{ocrLanguageAuto:'تشخیص خودکار (انگلیسی، دری، پښتو)',ocrLanguageMixed:'زبان ترکیبی (انگلیسی + دری + پښتو)',languageNameEnglish:'انگلیسی',languageNameDari:'دری',languageNamePashto:'پښتو',languageDetected:'زبان تشخیص‌داده‌شدهٔ سند: {language}',languageDetectedUncertain:'زبان سند نامطمئن است: {language}',languageUncertainNote:'زبان سند تأیید نشد. متن استخراج‌شده را بررسی کنید یا زبان سند را انتخاب کنید و این صفحه را دوباره پردازش کنید.',languageOverrideLegend:'زبان سند',languageOverrideAction:'پردازش دوبارهٔ این صفحه به زبان انتخاب‌شده',languageOverridePlaceholder:'یک زبان انتخاب کنید'});
+Object.assign(documentsCopy.ps,{ocrLanguageAuto:'اتوماتیک تشخیص (انګلیسي، دري، پښتو)',ocrLanguageMixed:'ګډه ژبه (انګلیسي + دري + پښتو)',languageNameEnglish:'انګلیسي',languageNameDari:'دري',languageNamePashto:'پښتو',languageDetected:'د سند تشخیص شوې ژبه: {language}',languageDetectedUncertain:'د سند ژبه ناڅرګنده ده: {language}',languageUncertainNote:'د سند ژبه تایید نه شوه. ایستل شوی متن وګورئ یا د سند ژبه وټاکئ او دا پاڼه بیا پروسس کړئ.',languageOverrideLegend:'د سند ژبه',languageOverrideAction:'دا پاڼه په ټاکل شوې ژبه بیا پروسس کړه',languageOverridePlaceholder:'یوه ژبه وټاکئ'});
 
 export const documentSteps={
  en:['Upload','Extract or enter text','Review before use','Save'],
@@ -295,10 +298,8 @@ export function mountDocuments(root,language='en'){
  form.addEventListener('dragleave',e=>{if(!form.classList.contains('drop-active'))return;e.preventDefault();if(--dragDepth<=0)dropReset();});
  form.addEventListener('drop',e=>{e.preventDefault();dropReset();if(!e.dataTransfer?.files?.length)return;if(file.disabled){status.textContent=t.dropDisabled;return;}const dt=new DataTransfer();dt.items.add(e.dataTransfer.files[0]);file.files=dt.files;clearPreview();file.focus();});
  const langLabel=element('label',t.ocrLanguage,form),ocrSelect=element('select','',langLabel);
- for(const [value,name] of [['auto',t.ocrLanguageAuto],['eng','English'],['fas','دری'],['pus','پښتو']]){const option=element('option',name,ocrSelect);option.value=value;}
- // Recognition language is chosen for the document, not from the interface
- // language. Manual English/Dari/Pashto selection stays available.
- ocrSelect.value='auto';
+ for(const [value,name] of [[DEFAULT_OCR_LANGUAGE,t.ocrLanguageAuto],['eng',t.languageNameEnglish],['fas',t.languageNameDari],['pus',t.languageNamePashto],['mixed',t.ocrLanguageMixed]]){const option=element('option',name,ocrSelect);option.value=value;}
+ ocrSelect.value=DEFAULT_OCR_LANGUAGE;
  const paste=element('details','',form);paste.className='document-paste';element('summary',t.pasteTitle,paste);element('p',t.pasteNote,paste);
  const pasteLabel=element('label',t.pasteLabel,paste),pasted=element('textarea','',pasteLabel);pasted.rows=7;pasted.maxLength=12000;pasted.dir='auto';pasted.disabled=true;pasted.autocomplete='off';
  paste.addEventListener('toggle',()=>{dropReset();file.disabled=paste.open;file.required=!paste.open;pasted.disabled=!paste.open;pasted.required=paste.open;pagesInput.disabled=paste.open;modeField.disabled=paste.open;memoryField.disabled=paste.open;});
@@ -342,6 +343,17 @@ export function mountDocuments(root,language='en'){
   const previewActions=element('div','',preview);previewActions.className='document-preview-actions';
  const previewConfirm=element('button',t.previewConfirm,previewActions);previewConfirm.type='button';previewConfirm.className='primary-link';
  const previewCancel=element('button',t.previewCancel,previewActions);previewCancel.type='button';previewCancel.className='text-button';
+ // Mission 42: document-language detection and the manual override shown when
+ // detection is uncertain. Placed after Save/Discard so existing preview button
+ // order and actions stay unchanged; the override reprocesses only this page.
+ const languageInfo=element('div','',preview);languageInfo.className='document-language';
+ const languageStatus=element('p','',languageInfo);languageStatus.className='document-review-language';languageStatus.hidden=true;
+ const languageNote=element('p','',languageInfo);languageNote.className='document-review-language-note';languageNote.hidden=true;
+ const languageOverride=element('div','',languageInfo);languageOverride.className='document-language-override';languageOverride.hidden=true;languageOverride.setAttribute('role','group');languageOverride.setAttribute('aria-label',t.languageOverrideLegend);
+ element('p',t.languageOverrideLegend,languageOverride).className='document-language-override-title';
+ const overrideSelect=element('select','',languageOverride);overrideSelect.setAttribute('aria-label',t.languageOverrideLegend);
+ for(const [value,name] of [['',t.languageOverridePlaceholder],['eng',t.languageNameEnglish],['fas',t.languageNameDari],['pus',t.languageNamePashto],['mixed',t.ocrLanguageMixed]]){const option=element('option',name,overrideSelect);option.value=value;}
+ const overrideButton=element('button',t.languageOverrideAction,languageOverride);overrideButton.type='button';overrideButton.className='primary-link secondary';overrideButton.dataset.action='reprocess-language';overrideButton.disabled=true;
  // Keep the original Save/Discard buttons as the first two preview buttons for
  // existing journeys; the enlarge control follows them in DOM order.
  const reviewEnlarge=element('button',t.reviewEnlarge,preview);reviewEnlarge.type='button';reviewEnlarge.className='primary-link secondary document-review-enlarge';reviewEnlarge.dataset.action='enlarge-page';reviewEnlarge.hidden=true;
@@ -369,9 +381,9 @@ export function mountDocuments(root,language='en'){
  const help=element('details');help.className='document-format';element('summary',t.formatTitle,help);element('p',t.formatNote,help);
  element('p',t.loader,help);
  const example=element('pre','Degree: bachelor\nGPA: 3.4/4\nTOEFL iBT: overall=100; listening=25; reading=25; writing=25; speaking=25',help);example.dir='ltr';example.lang='en';
- let pendingMethod=null,pendingProvenance=null,pendingOriginalText=null,extractedText=null,reviewPages=[],reviewPageIndex=0,selectionRevision=0,extractionController=null,retainedPreview=null;
+ let pendingMethod=null,pendingProvenance=null,pendingOriginalText=null,extractedText=null,reviewPages=[],reviewPageIndex=0,selectionRevision=0,extractionController=null,retainedPreview=null,overridePage=null;
  const extractionMode=()=>highRadio.checked?'high':'standard';
- const clearPreview=()=>{hideRecovery();selectionRevision++;pendingMethod=null;pendingProvenance=null;pendingOriginalText=null;extractedText=null;reviewPages=[];reviewPageIndex=0;retainedPreview=null;previewText.value='';preview.hidden=true;previewProvenance.hidden=true;previewProvenance.textContent='';reviewReprocessStatus.textContent='';closeEnlarge();renderReview();setDocumentStage('upload');extractionController?.abort();};
+ const clearPreview=()=>{hideRecovery();selectionRevision++;pendingMethod=null;pendingProvenance=null;pendingOriginalText=null;extractedText=null;reviewPages=[];reviewPageIndex=0;retainedPreview=null;overridePage=null;overrideSelect.value='';overrideButton.disabled=true;previewText.value='';preview.hidden=true;previewProvenance.hidden=true;previewProvenance.textContent='';reviewReprocessStatus.textContent='';closeEnlarge();renderReview();setDocumentStage('upload');extractionController?.abort();};
    previewCancel.addEventListener('click',clearPreview);
   cancelExtraction.addEventListener('click',()=>extractionController?.abort());
 
@@ -397,6 +409,8 @@ export function mountDocuments(root,language='en'){
  });
  if(wasInterrupted)showRecovery(scanCopy.interrupted,false);
  reviewReprocess.addEventListener('click',()=>{reprocessSelectedPage();});
+ overrideSelect.addEventListener('change',()=>{overrideButton.disabled=!overrideSelect.value||section.getAttribute('aria-busy')==='true';});
+ overrideButton.addEventListener('click',()=>{const language=overrideSelect.value;if(!language)return;reprocessSelectedPage({language,mode:'high',focusTarget:overrideButton});});
  reviewEnlarge.addEventListener('click',()=>{const entry=reviewPages[reviewPageIndex];if(!entry?.preview)return;const info=reviewPageInfo(entry);openEnlarge({src:entry.preview,alt:info.alt,caption:info.caption});});
  const l=libraryCopy[language]??libraryCopy.en;const library=element('fieldset');element('legend',l.title,library);
  const chooserField=element('div','',library);chooserField.className='field';
@@ -516,6 +530,8 @@ export function mountDocuments(root,language='en'){
    return merged;
   });
  }
+ const languageNames={eng:t.languageNameEnglish,fas:t.languageNameDari,pus:t.languageNamePashto};
+ const hideLanguagePanel=()=>{languageStatus.hidden=true;languageStatus.textContent='';languageStatus.classList.remove('document-review-language-uncertain');languageNote.hidden=true;languageNote.textContent='';languageOverride.hidden=true;overrideSelect.value='';overrideButton.disabled=true;overridePage=null;};
  const reviewPageInfo=entry=>{
   const number=localizedNumberFormat(language);
   const pageLabel=replaceCopyTokens(t.reviewPage,{page:number.format(entry.page)});
@@ -527,7 +543,7 @@ export function mountDocuments(root,language='en'){
   const reviewable=pendingMethod==='local_pdf_text_or_ocr'||pendingMethod==='local_image_ocr';
   if(!reviewable||!reviewPages.length){
    reviewOriginal.hidden=true;reviewImage.hidden=true;reviewImage.removeAttribute('src');reviewEnlarge.hidden=true;reviewPagesBar.hidden=true;
-   reviewNote.hidden=true;reviewNote.textContent='';reviewLowList.hidden=true;reviewLowList.replaceChildren();reviewReprocess.disabled=true;closeEnlarge();
+   reviewNote.hidden=true;reviewNote.textContent='';reviewLowList.hidden=true;reviewLowList.replaceChildren();reviewReprocess.disabled=true;hideLanguagePanel();closeEnlarge();
    return;
   }
   const number=localizedNumberFormat(language);
@@ -577,6 +593,21 @@ export function mountDocuments(root,language='en'){
   if(preprocess.length&&!hasReview&&!warnings.length&&!lowLines.length&&current.status!=='review'){
    notes.push(replaceCopyTokens(t.reviewPreprocessLabel,{list:preprocess.join(', ')}));
   }
+  const detection=current.languageDetection;
+  if(detection&&current.method==='ocr'){
+   const names=(Array.isArray(detection.languages)?detection.languages:[]).map(code=>languageNames[code]).filter(Boolean);
+   const uncertain=detection.uncertain===true||warnings.includes('language_uncertain');
+   languageStatus.hidden=false;
+   languageStatus.classList.toggle('document-review-language-uncertain',uncertain);
+   languageStatus.textContent=replaceCopyTokens(uncertain?t.languageDetectedUncertain:t.languageDetected,{language:names.length?names.join(' + '):t.languageOverridePlaceholder});
+   languageNote.hidden=!uncertain;languageNote.textContent=uncertain?t.languageUncertainNote:'';
+   languageOverride.hidden=!uncertain;
+   if(uncertain){
+    if(overridePage!==current.page){overridePage=current.page;overrideSelect.value='';}
+    if(!overrideSelect.value)overrideSelect.value=suggestedOcrLanguage(detection);
+    overrideButton.disabled=!overrideSelect.value||section.getAttribute('aria-busy')==='true';
+   }else{overridePage=null;overrideSelect.value='';overrideButton.disabled=true;}
+  }else hideLanguagePanel();
   reviewNote.textContent=[...new Set(notes)].join(' ');
   reviewNote.hidden=!reviewNote.textContent;
   reviewLowList.replaceChildren();
@@ -592,7 +623,7 @@ export function mountDocuments(root,language='en'){
   reviewReprocess.hidden=!reviewable;
   reviewReprocess.disabled=!reviewable||section.getAttribute('aria-busy')==='true';
  }
- async function reprocessSelectedPage(){
+ async function reprocessSelectedPage(options={}){
   if(!pendingMethod||(pendingMethod!=='local_pdf_text_or_ocr'&&pendingMethod!=='local_image_ocr'))return;
   if(section.getAttribute('aria-busy')==='true')return;
   const target=reviewPages[reviewPageIndex];
@@ -612,11 +643,11 @@ export function mountDocuments(root,language='en'){
   };
   await busy(async()=>{
    try{
-    const result=await extractDocumentText(selected,{ocrLanguage:ocrSelect.value,mode:'high',lowMemory:lowMemoryRadio.checked,pages:isPdf?String(pageNumber):undefined,onProgress,signal:controller.signal});
+    const result=await extractDocumentText(selected,{ocrLanguage:options.language??ocrSelect.value,mode:options.mode??'high',lowMemory:lowMemoryRadio.checked,pages:isPdf?String(pageNumber):undefined,onProgress,signal:controller.signal});
     if(revision!==selectionRevision)return;
     const newEntry=result.review?.pages?.find(entry=>entry.page===pageNumber)??result.review?.pages?.[0];
     const newMethod=newEntry?.method??'ocr';
-    const newPage={page:pageNumber,method:newMethod,confidence:newEntry?.confidence??null,lowConfidenceLines:newEntry?.lowConfidenceLines??[],warnings:newEntry?.warnings??[],preprocessing:newEntry?.preprocessing??[],orientationDegrees:newEntry?.orientationDegrees??0,...(newEntry?.pageType?{pageType:newEntry.pageType}:{}),...(newEntry?.chosenPsm?{chosenPsm:newEntry.chosenPsm}:{}),...(Array.isArray(newEntry?.attempts)?{attempts:newEntry.attempts}:{}),preview:target.preview??newEntry?.preview??null};
+    const newPage={page:pageNumber,method:newMethod,confidence:newEntry?.confidence??null,lowConfidenceLines:newEntry?.lowConfidenceLines??[],warnings:newEntry?.warnings??[],preprocessing:newEntry?.preprocessing??[],orientationDegrees:newEntry?.orientationDegrees??0,...(newEntry?.pageType?{pageType:newEntry.pageType}:{}),...(newEntry?.chosenPsm?{chosenPsm:newEntry.chosenPsm}:{}),...(Array.isArray(newEntry?.attempts)?{attempts:newEntry.attempts}:{}),...(newEntry?.languageDetection?{languageDetection:newEntry.languageDetection}:{}),preview:target.preview??newEntry?.preview??null};
     newPage.status=newEntry?.status??reviewPageStatus(newPage);newPage.text=result.text;
     // A photo is one page that spans the whole text; it has no saved provenance.
     const photo=pendingMethod==='local_image_ocr'&&pendingOriginalText!==null;
@@ -640,6 +671,7 @@ export function mountDocuments(root,language='en'){
      if(rebuilt===replaced.text){pendingOriginalText=rebuilt;pendingProvenance={...pendingProvenance,pages};}
      else pendingOriginalText=null;
     }else pendingOriginalText=null;
+    if(options.language)overrideSelect.value='';
     renderPreviewProvenance();renderReview();
     reviewReprocessStatus.textContent=replaceCopyTokens(t.reviewReprocessed,{page:number.format(pageNumber)});
    }catch(error){
@@ -650,7 +682,9 @@ export function mountDocuments(root,language='en'){
    finally{readingEnded();if(extractionController===controller)extractionController=null;reviewCancel.hidden=true;reviewProgress.hidden=true;}
   });
   // The button was disabled while the page was read, which drops its focus.
-  if(section.isConnected&&!preview.hidden&&(document.activeElement===document.body||document.activeElement===reviewCancel))reviewReprocess.focus({preventScroll:true});
+  const focusTarget=options.focusTarget??reviewReprocess;
+  const active=document.activeElement;
+  if(section.isConnected&&!preview.hidden&&(active===document.body||active===reviewCancel||active===overrideSelect||active===overrideButton))focusTarget?.focus?.({preventScroll:true});
  }
  function show(doc){setDocumentStage('review');
   content.replaceChildren();
@@ -834,9 +868,9 @@ export function mountDocuments(root,language='en'){
    lastUploadText=text;lastUploadMethod=method;
    lastUploadRequestId=await resolveUploadRequestId({storage:sessionStorageSafe(),accountId:uid,text,method});
   }
-  const body={text,mime:'text/plain',consent:true,extractionMethod:method,requestId:lastUploadRequestId};
-  if(provenance&&Array.isArray(provenance.pages)&&provenance.pages.length)body.pageProvenance=provenance;
-  Object.assign(body,facts);
+     const body={text,mime:'text/plain',consent:true,extractionMethod:method,requestId:lastUploadRequestId};
+   if(provenance&&Array.isArray(provenance.pages)&&provenance.pages.length)body.pageProvenance=provenance;
+   Object.assign(body,facts);
   try{current=await api('/api/documents','POST',body);}
   catch(error){if(method!=='utf8_text'&&error?.code==='error'&&new TextEncoder().encode(text).length>12000)throw Object.assign(Error('Server text limit'),{code:'backendTextLimit'});throw error;}
   lastUploadText=null;lastUploadMethod=null;lastUploadRequestId=null;
@@ -857,16 +891,16 @@ export function mountDocuments(root,language='en'){
   // not something the reader found in the document.
   const rewritten=extractedText!==null&&isRewrittenText(extractedText,text);
   const method=rewritten?(pendingMethod==='local_image_ocr'?'manual_transcription_from_image':'manual_transcription_from_pdf'):pendingMethod;
-  const provenance=rewritten?null:previewProvenanceValue();
-  // An edit can drop the page positions, but not the fact that a page was read
-  // from a picture, nor which lines the student changed.
-  const facts={};
-  if(!rewritten&&extractedText!==null){
-   const editedLines=editedLineNumbers(extractedText,text);
-   if(editedLines.length)facts.editedLines=editedLines;
-   if(pendingProvenance&&!provenance)facts.readFromImage=pendingProvenance.pages.some(page=>page.method==='ocr');
-  }
-  busy(async()=>{await saveExtractedText(text,method,provenance,facts);});});
+     const provenance=rewritten?null:previewProvenanceValue();
+   // An edit can drop the page positions, but not the fact that a page was read
+   // from a picture, nor which lines the student changed.
+   const facts={};
+   if(!rewritten&&extractedText!==null){
+    const editedLines=editedLineNumbers(extractedText,text);
+    if(editedLines.length)facts.editedLines=editedLines;
+    if(pendingProvenance&&!provenance)facts.readFromImage=pendingProvenance.pages.some(page=>page.method==='ocr');
+   }
+   busy(async()=>{await saveExtractedText(text,method,provenance,facts);});});
  function requireConsent(){
   consent.removeAttribute('aria-invalid');
   if(consent.checked)return true;

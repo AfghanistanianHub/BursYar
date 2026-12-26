@@ -205,8 +205,9 @@ jobs:
       # Mission 41 D-15: accessible page tabs, page enlargement at desktop and
       # phone widths, and retained source pages while claims are decided.
       - run: npm run test:mission41-browser
-      # Mission 42: an English certificate read with automatic OCR language in
-      # the English, Dari and Pashto interfaces, with real local OCR assets.
+      # Mission 42: OCR document language is independent of the interface
+      # language; real OCR across every en/fa/ps interface x document language
+      # combination, uncertain-detection override, model loading and 320px RTL.
       - run: npm run test:mission42-browser
       # Mission 27 hosted functional regressions: Saved sync before any other
       # dashboard route, post-erasure reconciliation, cooldown copy, OCR

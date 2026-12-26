@@ -1,4 +1,4 @@
-# Local PDF and OCR pipeline (Mission 43; Mission 38 accuracy update)
+# Local PDF and OCR pipeline (Mission 43; Mission 38 accuracy update; Mission 42 language decoupling)
 
 BursYar reads PDF, PNG and JPEG documents in the student's browser. No document
 byte, image or scan is sent to the API, to a model provider or to a third party.
@@ -34,6 +34,13 @@ and made a first photo time out on slow connections (Mission 39, D-04). Total:
 `public/ocr/` remains generated and untracked; `package-lock.json` pins bytes and
 the manifest records `modelSet: "4.0.0_best_int"` plus hashes.
 
+Mission 42: the default OCR document language is `auto`, which loads the three
+compact language models together (`eng+fas+pus`) so English, Dari, Pashto and
+mixed academic documents are recognised regardless of the interface language.
+A manual single language (`eng`, `fas`, `pus`) still loads only that model;
+`mixed` loads all three. Model choice is never derived from the interface
+language. See `docs/mission42/OCR-LANGUAGE-CLOSURE.md`.
+
 PDF parsing keeps the existing self-hosted PDF.js 4.10.38 worker
 (`src/pdf-runtime.js`, `pdf.worker.min-*.mjs` emitted by Vite) with
 `isEvalSupported:false`, `enableScripting:false`, `useSystemFonts:false`,
@@ -56,7 +63,7 @@ Enforced in `src/document-extraction.js` before anything is stored:
 | Loading the OCR engine and model | separate 300 s limit, not counted in the reading budget |
 | Interrupted PDF | finished pages are kept and labelled partial, and the unread pages are listed; cancelling keeps the finished pages too, and nothing is saved until the student saves it |
 | Unreadable scan | a page with only marks or scraps counts as empty; if no page has text, manual typing is offered |
-| OCR languages | `eng`, `fas`, `pus` only (`unsupportedOcrLanguage`) |
+| OCR languages | Decoupled from interface language and resolved by `src/ocr-language.js`: default `auto` (loads `eng+fas+pus`), manual `eng`, `fas`, `pus`, `mixed` (alias for all three) or any valid `+` combination; unknown/duplicate values fail with `unsupportedOcrLanguage` |
 | Upload request | backend accepts up to 48 KB extracted text and 160 KB JSON document body; TXT stays 12 KB |
 | Provenance | per-page method/chars/start/end ranges saved with the record; pending claims carry `sourcePage`; partial page selection is explicit |
 
@@ -92,13 +99,38 @@ an explicit manual-transcription editor and never invents content.
   line retry; weak large certificate renders compare one bounded downscaled pass
   (1200 px standard / 1400 px high).
 - **Review metadata**: OCR pages carry confidence, low-confidence lines, chosen
-  PSM, attempts, preprocessing hints, orientation, page type and a bounded
-  original-page preview captured from the rendered canvas before preprocessing.
-  Previews stay in memory and are never uploaded.
+  PSM, attempts, preprocessing hints, orientation, page type, document-language
+  detection and a bounded original-page preview captured from the rendered
+  canvas before preprocessing. Previews stay in memory and are never uploaded.
+- **Document-language detection (Mission 42)**: `src/ocr-language.js` classifies
+  the recognised text by script and lexical markers (Pashto-specific letters
+  and words vs Dari words, with Arabic/Persian yeh/kaf normalization and
+  ZWNJ/diacritic removal for matching). Each rich OCR page records
+  `languageDetection` (`mode`, `requested`, `languages`, `detected`,
+  `uncertain`, `reason`, `scripts`, `confidence`). Detection is uncertain for
+  `no_text`, `ambiguous_language` (auto Arabic without markers),
+  `script_mismatch` (manual choice contradicts the text), `low_confidence`
+  (<70 page confidence) and `short_text` (auto text with <8 letters). An
+  uncertain page adds warning `language_uncertain` and stays in `review`.
 - **No automatic verification**: OCR never proves issuer authenticity. Review
-  status is `review` when confidence is missing, below 80 or any low-confidence
-  line exists; every OCR-derived reader value remains `verificationStatus:
-  "not_verified"`.
+  status is `review` when confidence is missing, below 80, any low-confidence
+  line exists, any review warning (including `language_uncertain`) is present or
+  `languageDetection.uncertain` is true; every OCR-derived reader value remains
+  `verificationStatus: "not_verified"`. A manual language override never
+  verifies a page.
+- **Reconciled audit fixes (M42-01 to M42-06)**: `src/document-extraction.js`
+  accepts JPEG trailing phone bytes by walking segments (M42-02), validates PNG
+  chunk CRCs to call damaged files invalid while keeping the imageDimensions
+  path before decode (M42-05), skips a too-large PDF page while keeping finished
+  pages, and keeps whole pages that fit the 48 KB text limit while reporting
+  `unfinishedReason` and unread pages (M42-03). `engine/documents.js`,
+  `src/document-intelligence.js` and `src/documents.js` preserve
+  `readFromImage` for edited scanned PDFs and missing page data (M42-01), mark
+  student-edited lines as `studentEdited` / "Your declaration"
+  (`user_declared`, `corrected_by_user`) without removing uncertainty (M42-04),
+  and include earlier profile versions as `profileHistory` only in the owner's
+  download (M42-06). M42-07 (real-device Pashto layout jump) remains open.
+  Evidence: `audit/mission42/FIXES.md` and `tests/mission42-defects.test.js`.
 
 ## 4. Academic claim parsing
 
@@ -132,11 +164,23 @@ claims cleared) and never applies claims without student review.
   editable extracted-text textarea, with page/mode/confidence caption, page tabs,
   low-confidence line list, uncertainty notes, preprocessing hints and warnings.
   EN is LTR and FA/PS RTL; the grid flows in reading order per language.
+- OCR document language (`src/documents.js`): selector defaults to `auto` for
+  every interface language (English, Dari, Pashto interfaces alike) and offers
+  `auto`, English, Dari, Pashto and `mixed` with localized labels. Detection is
+  shown per page in `.document-review-language`; uncertain detection adds the
+  localized `.document-review-language-note` and the override group
+  `.document-language-override` (select + `data-action="reprocess-language"`).
+  The override reprocesses only the selected page in high accuracy with the
+  chosen document language, reuses the same edit protection and focus handling
+  as per-page reprocess, and clears uncertainty only when the new reading
+  supports it; it never converts uncertain output into verified evidence.
 - Per-page reprocess: the selected page can be reprocessed in high accuracy;
   only that page's text range is replaced. If the student already edited that
   page, the replacement is refused with a clear warning so edits are kept.
 - Confirm/cancel remain the first two buttons in `.document-preview-actions`;
-  saving still requires consent and preserves existing validation.
+  the language panel follows them in DOM order, so existing preview button
+  contracts stay unchanged; saving still requires consent and preserves
+  existing validation.
 
 ## 6. Content Security Policy
 
@@ -186,14 +230,36 @@ See `docs/mission38/VERIFICATION-RESULTS.md` for the full Mission 38 evidence
 - `verification/document-preview-browser.mjs`, `verification/local-pdf-browser.mjs`
   — passed. `verification/document-production-gate-browser.mjs` — run after
   `npm run build`; results are recorded in the Mission 38 verification report.
+- Mission 42: `verification/mission42-ocr-language-browser.mjs` — **passed**
+  with real OCR across all 15 interface × document combinations (en/fa/ps ×
+  English transcript, English certificate, Dari, Pashto, mixed), manual single
+  model loading, uncertain detection override under the Dari interface,
+  low-memory 320 px unverified save, 320 px RTL/LTR axe and edit protection.
+  `verification/mission42-ocr-language-benchmark.mjs` — **passed**: 15
+  before/after pairs, field recall 50.7% → 100%, detection correct 6/15 →
+  15/15, uncertain pages 11/15 → 0/15; evidence in
+  `docs/mission42/evidence/ocr-language-benchmark.json` (re-run after the
+  reconciliation merge) and `docs/mission42/ACCURACY-BENCHMARKS.md`.
+  `verification/document-ocr-integration.mjs` confirmed auto mode requests all
+  three first-party models. `tests/mission42-defects.test.js` (15 tests) and the
+  updated Mission 40 browser/local PDF checks cover audit fixes M42-01 to
+  M42-06. Full results are in `docs/mission42/VERIFICATION-RESULTS.md`.
 - Unit suite: `npm test` and the Mission 38 test file are recorded in
-  `docs/mission38/VERIFICATION-RESULTS.md`.
+  `docs/mission38/VERIFICATION-RESULTS.md`; Mission 42 tests and counts are in
+  `docs/mission42/VERIFICATION-RESULTS.md`.
 
 ## 8. Honest limitations
 
 - Accuracy is benchmarked only on synthetic EN/FA/PS documents, not real
   certificates. Users must review extracted text before saving; the UI says so,
   shows the original page and flags uncertain pages/lines.
+- Document-language detection is heuristic (script + word/letter markers) and
+  runs on OCR text, so heavily garbled, very short, mostly numeric or unusual
+  mixed pages can be flagged uncertain; the manual override or mixed model
+  resolves them. Auto mode downloads the three compact models together; users
+  on constrained connections can choose one manual language or use the
+  low-memory option. Mission 42 benchmarks are synthetic before/after
+  comparisons, not a real-document accuracy guarantee.
 - Full models improve accuracy substantially on blurry, low-resolution, rotated
   and poor-text-layer fixtures, but OCR remains probabilistic. In particular,
   some Pashto labels, handwritten or stamped documents, and badly degraded scans
@@ -223,6 +289,8 @@ node verification/document-ocr-integration.mjs
 node verification/mission25-pdf-regressions-browser.mjs
 node verification/mission27-hosted-functional-browser.mjs
 node verification/mission38-document-intelligence-browser.mjs
+node verification/mission42-ocr-language-browser.mjs
+node verification/mission42-ocr-language-benchmark.mjs
 ```
 
 Without a font configuration, headless Chromium aborts with

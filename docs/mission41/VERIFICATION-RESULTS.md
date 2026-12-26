@@ -51,6 +51,18 @@ own run result).
 - No real screen reader, real mobile device or hosted ingress measurement was
   performed.
 
+## Mission 42 addendum
+
+Mission 42 (implementation commit `5906c4290f383cfdc7425240a9a6c20ff75c4b44`,
+reconciliation merge commit `25b8c8f2401837c702e70a9730870d3c091034db`, final
+code head merge `dff3bbbaf7fbe9b3cfc1e4576ea7326499c471c4`)
+adds the OCR document-language decoupling and integrates the independent Mission
+42 audit fixes M42-01 to M42-06, 11 pending translation rows (registry now
+**382** pending, 0 approved), updated audit output and the Mission 42
+unit/browser/benchmark checks. Its current verification results are in
+[docs/mission42/VERIFICATION-RESULTS.md](../mission42/VERIFICATION-RESULTS.md);
+the 371-row counts above remain the Mission 41 historical record.
+
 ## 2. GitHub Actions
 
 The repository workflow `BursYar web checks` runs on the final branch head:

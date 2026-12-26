@@ -3062,9 +3062,99 @@
     {
       "source": "src/documents.js",
       "key": "ocrLanguageAuto",
-      "en": "Detect automatically",
-      "fa": "تشخیص خودکار",
-      "ps": "اتوماتیک تشخیص",
+      "en": "Detect automatically (English, Dari, Pashto)",
+      "fa": "تشخیص خودکار (انگلیسی، دری، پښتو)",
+      "ps": "اتوماتیک تشخیص (انګلیسي، دري، پښتو)",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "ocrLanguageMixed",
+      "en": "Mixed language (English + Dari + Pashto)",
+      "fa": "زبان ترکیبی (انگلیسی + دری + پښتو)",
+      "ps": "ګډه ژبه (انګلیسي + دري + پښتو)",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "languageNameEnglish",
+      "en": "English",
+      "fa": "انگلیسی",
+      "ps": "انګلیسي",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "languageNameDari",
+      "en": "Dari",
+      "fa": "دری",
+      "ps": "دري",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "languageNamePashto",
+      "en": "Pashto",
+      "fa": "پښتو",
+      "ps": "پښتو",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "languageDetected",
+      "en": "Detected document language: {language}",
+      "fa": "زبان تشخیص‌داده‌شدهٔ سند: {language}",
+      "ps": "د سند تشخیص شوې ژبه: {language}",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "languageDetectedUncertain",
+      "en": "Document language is uncertain: {language}",
+      "fa": "زبان سند نامطمئن است: {language}",
+      "ps": "د سند ژبه ناڅرګنده ده: {language}",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "languageUncertainNote",
+      "en": "The document language could not be confirmed. Check the extracted text or choose the document language and reprocess this page.",
+      "fa": "زبان سند تأیید نشد. متن استخراج‌شده را بررسی کنید یا زبان سند را انتخاب کنید و این صفحه را دوباره پردازش کنید.",
+      "ps": "د سند ژبه تایید نه شوه. ایستل شوی متن وګورئ یا د سند ژبه وټاکئ او دا پاڼه بیا پروسس کړئ.",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "languageOverrideLegend",
+      "en": "Document language",
+      "fa": "زبان سند",
+      "ps": "د سند ژبه",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "languageOverrideAction",
+      "en": "Reprocess this page in the chosen language",
+      "fa": "پردازش دوبارهٔ این صفحه به زبان انتخاب‌شده",
+      "ps": "دا پاڼه په ټاکل شوې ژبه بیا پروسس کړه",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "languageOverridePlaceholder",
+      "en": "Choose a language",
+      "fa": "یک زبان انتخاب کنید",
+      "ps": "یوه ژبه وټاکئ",
       "status": "PENDING",
       "addedInMission42": true
     }
@@ -3091,7 +3181,7 @@
     "Review Mission 24 preview-edit provenance-cleared notice in English, Dari and Pashto; it stays PENDING fluent human review",
     "Mission 31 registered the Mission 27 erasure-confirmation, restricted-dashboard and authentication-cooldown copy that had shipped without a registry row; each new row carries addedInMission31 and is verified against its source file",
     "Mission 32 registered homeCopy.instrument.paperAria, the hero sample-transcript image's accessible name, as instrument.paperAria in src/home-copy.js; each new row carries addedInMission32 and is verified against its source file",
-    "Mission 42 registered ocrLanguageAuto, the automatic document-language choice, in src/documents.js; the row carries addedInMission42 and is verified against its source file"
+    "Mission 42 registered the OCR document-language selector, detection and override copy (auto, mixed, language names, detection, uncertainty and override controls) in src/documents.js; each new row carries addedInMission42 and is verified against its source file"
   ],
   "approvalRule": "An authorized fluent human must supply reviewer identity, timestamp and specific output digest before marking reviewed. Automated tests never approve translations."
 }

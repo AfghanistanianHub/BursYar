@@ -370,4 +370,14 @@ src/scan-recovery-copy.js	warnings.numbers_disagree	Not recorded in the registry
 src/scan-recovery-copy.js	warnings.numbers_unclear	Not recorded in the registry	Some numbers on this page were hard to read. Check the lines listed below first.	خواندن برخی عددهای این صفحه دشوار بود. نخست سطرهای فهرست‌شده در پایین را بررسی کنید.			standard	PENDING_HUMAN_REVIEW		
 src/scan-recovery-copy.js	warnings.missed_lines	Not recorded in the registry	Some printed lines may be missing from this text. Compare it with the original page and add what is missing.	ممکن است برخی سطرهای چاپ‌شده در این متن نیامده باشند. آن را با صفحهٔ اصلی مقایسه کنید و بخش‌های جاافتاده را بیفزایید.			standard	PENDING_HUMAN_REVIEW		
 src/scan-recovery-copy.js	shadow	Not recorded in the registry	shadow removal	حذف سایه			standard	PENDING_HUMAN_REVIEW		
-src/documents.js	ocrLanguageAuto	Not recorded in the registry	Detect automatically	تشخیص خودکار			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	ocrLanguageAuto	Not recorded in the registry	Detect automatically (English, Dari, Pashto)	تشخیص خودکار (انگلیسی، دری، پښتو)			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	ocrLanguageMixed	Not recorded in the registry	Mixed language (English + Dari + Pashto)	زبان ترکیبی (انگلیسی + دری + پښتو)			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	languageNameEnglish	Not recorded in the registry	English	انگلیسی			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	languageNameDari	Not recorded in the registry	Dari	دری			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	languageNamePashto	Not recorded in the registry	Pashto	پښتو			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	languageDetected	Not recorded in the registry	Detected document language: {language}	زبان تشخیص‌داده‌شدهٔ سند: {language}			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	languageDetectedUncertain	Not recorded in the registry	Document language is uncertain: {language}	زبان سند نامطمئن است: {language}			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	languageUncertainNote	Not recorded in the registry	The document language could not be confirmed. Check the extracted text or choose the document language and reprocess this page.	زبان سند تأیید نشد. متن استخراج‌شده را بررسی کنید یا زبان سند را انتخاب کنید و این صفحه را دوباره پردازش کنید.			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	languageOverrideLegend	Not recorded in the registry	Document language	زبان سند			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	languageOverrideAction	Not recorded in the registry	Reprocess this page in the chosen language	پردازش دوبارهٔ این صفحه به زبان انتخاب‌شده			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	languageOverridePlaceholder	Not recorded in the registry	Choose a language	یک زبان انتخاب کنید			standard	PENDING_HUMAN_REVIEW		
