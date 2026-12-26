@@ -128,7 +128,8 @@ test('M40 D-05 ordinary records are still read', () => {
   assert.deepEqual(fields('Admission requirements\nIELTS 6.5\nStudent record\nGPA: 3.4/4'), ['gpa'], 'a new heading ends the reach of the one above');
   assert.deepEqual(fields('GPA: 3.2/4.0 (WES)'), ['gpa?']);
   assert.deepEqual(fields('Degree: bachelor\nDegree: master\nStatus: withdrawn'), ['degree'], 'a status belongs to the degree above it');
-  assert.deepEqual(fields('مدرک تحصیلی: لیسانس\nمعدل: ۳٫۸/۴'), ['degree', 'gpa']);
+  // D-21: localized GPA with Persian digits/decimal separator is flagged, not dropped.
+  assert.deepEqual(fields('مدرک تحصیلی: لیسانس\nمعدل: ۳٫۸/۴'), ['degree', 'gpa?']);
 });
 
 test('M40 D-05 doubtful values are flagged', () => {

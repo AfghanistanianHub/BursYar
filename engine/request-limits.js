@@ -49,6 +49,27 @@ export function normalizeClientAddress(value){
  const parsed=parseClientAddress(value);
  return parsed?parsed.toString().toLowerCase():null;
 }
+// Limiter bucket key for one resolved address. IPv4 uses the address itself;
+// IPv6 uses its /64 network, because one subscriber is commonly given a whole
+// /64 and could otherwise rotate addresses to get a fresh allowance (D-18).
+// Exact addresses stay available to diagnostics through clientAddress().
+export function clientBucketKey(value){
+ const parsed=parseClientAddress(value);
+ if(!parsed)return null;
+ if(parsed.kind()==='ipv4')return parsed.toString().toLowerCase();
+ const prefix=parsed.parts.slice(0,4).map(part=>part.toString(16).padStart(4,'0')).join(':');
+ return `${prefix}::/64`;
+}
+function validIngressSecret(req,policy){
+ const secret=req?.headers?.[INGRESS_SECRET_HEADER];
+ if(!Buffer.isBuffer(policy?.secretDigest)||policy.secretDigest.length!==32||typeof secret!=='string'||secret.length>INGRESS_SECRET_MAX_LENGTH)return false;
+ return timingSafeEqual(createHash('sha256').update(secret,'utf8').digest(),policy.secretDigest);
+}
+// True only when the request carries the configured ingress secret. The HTTP
+// handler uses this to refuse every direct request in ingress mode (D-14).
+export function ingressAuthorized(req,policy){
+ return policy?.mode==='ingress'&&validIngressSecret(req,policy);
+}
 function trustedProxy(ip,proxies){
  for(const range of proxies){if(range.kind===ip.kind()&&ip.match(range.network,range.prefix))return true;}
  return false;
@@ -193,9 +214,9 @@ export function createSlots({limit,queue}){
 //            untrusted entry is the client and entries to its left are never read.
 //            A missing, malformed or all-trusted suffix returns null.
 //   ingress  a valid shared secret from an authenticated ingress is required. The
-//            explicit client header wins when present; otherwise the leftmost
-//            X-Forwarded-For entry is used, because the authenticated ingress is
-//            required to overwrite that header with the client address.
+//            explicit client header is required; X-Forwarded-For is never used
+//            as a fallback (D-17). Without the explicit header no address is
+//            resolved.
 // A legacy numeric hop count, an unknown mode or an invalid policy returns null.
 export function clientAddress(req,policy){
  if(!policy||typeof policy!=='object')return null;
@@ -221,15 +242,10 @@ export function clientAddress(req,policy){
   return null;
  }
  if(policy.mode==='ingress'){
-  const secret=req?.headers?.[INGRESS_SECRET_HEADER];
-  if(!Buffer.isBuffer(policy.secretDigest)||policy.secretDigest.length!==32||typeof secret!=='string'||secret.length>INGRESS_SECRET_MAX_LENGTH)return null;
-  if(!timingSafeEqual(createHash('sha256').update(secret,'utf8').digest(),policy.secretDigest))return null;
+  if(!validIngressSecret(req,policy))return null;
   const explicit=req?.headers?.[INGRESS_CLIENT_HEADER];
-  if(explicit!==undefined)return normalizeClientAddress(explicit);
-  const raw=req?.headers?.['x-forwarded-for'];
-  if(typeof raw!=='string')return null;
-  const comma=raw.indexOf(',');
-  return normalizeClientAddress(comma<0?raw:raw.slice(0,comma));
+  if(explicit===undefined)return null;
+  return normalizeClientAddress(explicit);
  }
  return null;
 }

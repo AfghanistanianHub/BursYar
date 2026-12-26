@@ -202,6 +202,9 @@ jobs:
       # Mission 40: low memory, partial results, recovery and the review pane in
       # EN/FA/PS with real OCR.
       - run: npm run test:mission40-browser
+      # Mission 41 D-15: accessible page tabs, page enlargement at desktop and
+      # phone widths, and retained source pages while claims are decided.
+      - run: npm run test:mission41-browser
       # Mission 27 hosted functional regressions: Saved sync before any other
       # dashboard route, post-erasure reconciliation, cooldown copy, OCR
       # progress/cancel, password PDF copy, unenrolled gating, RTL spacing,

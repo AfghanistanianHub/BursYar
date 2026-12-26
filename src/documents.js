@@ -69,6 +69,12 @@ Object.assign(documentsCopy.ps,{extractionModeLegend:'د استخراج طریق
 Object.assign(documentsCopy.en,{loadingReader:'Loading the text reader… On a slow connection this can take a few minutes.',extractionInterrupted:'Reading stopped before the whole document was finished. Pages not read: {pages}. The finished pages are below. Save them first, then enter the missing page numbers to read the rest.'});
 Object.assign(documentsCopy.fa,{loadingReader:'ابزار متن‌خوانی در حال بارگذاری است… با اینترنت کند ممکن است چند دقیقه طول بکشد.',extractionInterrupted:'خواندن پیش از پایان سند متوقف شد. صفحه‌های خوانده‌نشده: {pages}. صفحه‌های تمام‌شده در پایین آمده‌اند. نخست آن‌ها را ذخیره کنید، سپس شمارهٔ صفحه‌های باقی‌مانده را وارد کنید.'});
 Object.assign(documentsCopy.ps,{loadingReader:'متن لوستونکی راځي… په ورو انټرنېټ کې ښايي څو دقیقې ونیسي.',extractionInterrupted:'لوستل د سند له پای ته رسېدو مخکې ودرېدل. نالوستل شوې پاڼې: {pages}. لوستل شوې پاڼې لاندې دي. لومړی هغه وساتئ، بیا د پاتې پاڼو شمېرې ولیکئ.'});
+// Mission 41: enlarge dialog, accessible page-tab names and retained source
+// preview while claims are decided. fa/ps strings are UNREVIEWED pending human
+// review (see docs/TRANSLATION-REVIEW.json).
+Object.assign(documentsCopy.en,{reviewEnlarge:'Enlarge original page',reviewEnlargeTitle:'Original page enlarged',reviewClose:'Close enlarged page',reviewViewPage:'View original page {page}',reviewTabReview:'Needs check',reviewPreviewNote:'Original page preview stays in this browser tab only. It is not uploaded or saved.'});
+Object.assign(documentsCopy.fa,{reviewEnlarge:'بزرگ‌کردن صفحهٔ اصلی',reviewEnlargeTitle:'صفحهٔ اصلی بزرگ‌شده',reviewClose:'بستن صفحهٔ بزرگ‌شده',reviewViewPage:'دیدن صفحهٔ اصلی {page}',reviewTabReview:'نیاز به بررسی',reviewPreviewNote:'پیش‌نمایش صفحهٔ اصلی فقط در همین زبانهٔ مرورگر می‌ماند و بارگذاری یا ذخیره نمی‌شود.'});
+Object.assign(documentsCopy.ps,{reviewEnlarge:'اصلي پاڼه لویول',reviewEnlargeTitle:'اصلي پاڼه لویه شوې',reviewClose:'لویه شوې پاڼه بندول',reviewViewPage:'اصلي پاڼه {page} وګورئ',reviewTabReview:'بیاکتنې ته اړتیا لري',reviewPreviewNote:'د اصلي پاڼې مخکتنه یوازې په همدې براوزر کړکۍ کې پاتې کېږي؛ نه پورته کېږي او نه ساتل کېږي.'});
 
 export const documentSteps={
  en:['Upload','Extract or enter text','Review before use','Save'],
@@ -326,6 +332,9 @@ export function mountDocuments(root,language='en'){
   const previewActions=element('div','',preview);previewActions.className='document-preview-actions';
  const previewConfirm=element('button',t.previewConfirm,previewActions);previewConfirm.type='button';previewConfirm.className='primary-link';
  const previewCancel=element('button',t.previewCancel,previewActions);previewCancel.type='button';previewCancel.className='text-button';
+ // Keep the original Save/Discard buttons as the first two preview buttons for
+ // existing journeys; the enlarge control follows them in DOM order.
+ const reviewEnlarge=element('button',t.reviewEnlarge,preview);reviewEnlarge.type='button';reviewEnlarge.className='primary-link secondary document-review-enlarge';reviewEnlarge.dataset.action='enlarge-page';reviewEnlarge.hidden=true;
   const reviewPagesBar=element('div','',preview);reviewPagesBar.className='document-review-pages';reviewPagesBar.hidden=true;reviewPagesBar.setAttribute('role','group');reviewPagesBar.setAttribute('aria-label',t.pagesLabel);
   const reviewPagesTabs=element('div','',reviewPagesBar);reviewPagesTabs.className='document-review-tabs';
   const reviewActions=element('div','',reviewPagesBar);reviewActions.className='document-review-actions';
@@ -333,14 +342,26 @@ export function mountDocuments(root,language='en'){
   const reviewCancel=element('button',scanCopy.cancelReprocess,reviewActions);reviewCancel.type='button';reviewCancel.className='text-button';reviewCancel.dataset.action='cancel-reprocess';reviewCancel.dataset.keepEnabled='true';reviewCancel.hidden=true;
   const reviewProgress=element('progress','',reviewActions);reviewProgress.className='document-review-progress';reviewProgress.setAttribute('aria-hidden','true');reviewProgress.hidden=true;
   const reviewReprocessStatus=element('p','',reviewActions);reviewReprocessStatus.className='field-hint document-review-reprocess-status';reviewReprocessStatus.setAttribute('role','status');reviewReprocessStatus.setAttribute('aria-live','polite');reviewReprocessStatus.setAttribute('aria-atomic','true');
+  // One enlarged view serves the extraction review and the saved claim reader.
+  const enlargeDialog=element('dialog','',section);enlargeDialog.className='document-original-dialog';enlargeDialog.setAttribute('aria-labelledby','document-enlarge-title');
+  const enlargeHead=element('div','',enlargeDialog);enlargeHead.className='document-original-dialog-head';
+  const enlargeTitle=element('h3',t.reviewEnlargeTitle,enlargeHead);enlargeTitle.id='document-enlarge-title';
+  const enlargeClose=element('button',t.reviewClose,enlargeHead);enlargeClose.type='button';enlargeClose.className='text-button';enlargeClose.dataset.action='close-enlarged-page';
+  const enlargeImage=element('img','',enlargeDialog);enlargeImage.className='document-original-dialog-image';enlargeImage.alt='';enlargeImage.hidden=true;
+  const enlargeCaption=element('p','',enlargeDialog);enlargeCaption.className='document-review-caption';enlargeCaption.hidden=true;
+  const closeEnlarge=()=>{if(typeof enlargeDialog.close==='function'&&enlargeDialog.open)enlargeDialog.close();else enlargeDialog.removeAttribute('open');enlargeImage.removeAttribute('src');enlargeImage.alt='';enlargeImage.hidden=true;enlargeCaption.textContent='';enlargeCaption.hidden=true;};
+  const openEnlarge=({src,alt:imageAlt,caption}={})=>{if(!src)return;enlargeImage.src=src;enlargeImage.alt=imageAlt??'';enlargeImage.hidden=false;enlargeCaption.textContent=caption??'';enlargeCaption.hidden=!enlargeCaption.textContent;if(typeof enlargeDialog.showModal==='function'){try{enlargeDialog.showModal();}catch{enlargeDialog.setAttribute('open','');}}else enlargeDialog.setAttribute('open','');};
+  enlargeClose.addEventListener('click',closeEnlarge);
+  enlargeDialog.addEventListener('close',()=>{enlargeImage.removeAttribute('src');enlargeImage.alt='';enlargeImage.hidden=true;enlargeCaption.textContent='';enlargeCaption.hidden=true;});
+  enlargeDialog.addEventListener('click',event=>{if(event.target===enlargeDialog)closeEnlarge();});
  // Progressive disclosure for supplementary format and local-reader notes stays
  // below the primary upload workflow so mobile users reach the input immediately.
  const help=element('details');help.className='document-format';element('summary',t.formatTitle,help);element('p',t.formatNote,help);
  element('p',t.loader,help);
  const example=element('pre','Degree: bachelor\nGPA: 3.4/4\nTOEFL iBT: overall=100; listening=25; reading=25; writing=25; speaking=25',help);example.dir='ltr';example.lang='en';
- let pendingMethod=null,pendingProvenance=null,pendingOriginalText=null,extractedText=null,reviewPages=[],reviewPageIndex=0,selectionRevision=0,extractionController=null;
+ let pendingMethod=null,pendingProvenance=null,pendingOriginalText=null,extractedText=null,reviewPages=[],reviewPageIndex=0,selectionRevision=0,extractionController=null,retainedPreview=null;
  const extractionMode=()=>highRadio.checked?'high':'standard';
- const clearPreview=()=>{hideRecovery();selectionRevision++;pendingMethod=null;pendingProvenance=null;pendingOriginalText=null;extractedText=null;reviewPages=[];reviewPageIndex=0;previewText.value='';preview.hidden=true;previewProvenance.hidden=true;previewProvenance.textContent='';reviewReprocessStatus.textContent='';renderReview();setDocumentStage('upload');extractionController?.abort();};
+ const clearPreview=()=>{hideRecovery();selectionRevision++;pendingMethod=null;pendingProvenance=null;pendingOriginalText=null;extractedText=null;reviewPages=[];reviewPageIndex=0;retainedPreview=null;previewText.value='';preview.hidden=true;previewProvenance.hidden=true;previewProvenance.textContent='';reviewReprocessStatus.textContent='';closeEnlarge();renderReview();setDocumentStage('upload');extractionController?.abort();};
    previewCancel.addEventListener('click',clearPreview);
   cancelExtraction.addEventListener('click',()=>extractionController?.abort());
 
@@ -366,6 +387,7 @@ export function mountDocuments(root,language='en'){
  });
  if(wasInterrupted)showRecovery(scanCopy.interrupted,false);
  reviewReprocess.addEventListener('click',()=>{reprocessSelectedPage();});
+ reviewEnlarge.addEventListener('click',()=>{const entry=reviewPages[reviewPageIndex];if(!entry?.preview)return;const info=reviewPageInfo(entry);openEnlarge({src:entry.preview,alt:info.alt,caption:info.caption});});
  const l=libraryCopy[language]??libraryCopy.en;const library=element('fieldset');element('legend',l.title,library);
  const chooserField=element('div','',library);chooserField.className='field';
  const chooserLabel=element('label',l.choose,chooserField);chooserLabel.htmlFor='document-chooser';
@@ -484,26 +506,30 @@ export function mountDocuments(root,language='en'){
    return merged;
   });
  }
+ const reviewPageInfo=entry=>{
+  const number=localizedNumberFormat(language);
+  const pageLabel=replaceCopyTokens(t.reviewPage,{page:number.format(entry.page)});
+  const mode=entry.method==='ocr'?t.pageModeOcr:t.pageModeText;
+  const confidence=typeof entry.confidence==='number'&&Number.isFinite(entry.confidence)?` · ${replaceCopyTokens(t.reviewConfidence,{percent:number.format(Math.round(entry.confidence))})}`:'';
+  return {pageLabel,mode,confidence,alt:replaceCopyTokens(t.reviewOriginalAlt,{page:number.format(entry.page)}),caption:`${t.reviewOriginal} · ${pageLabel} · ${mode}${confidence}${entry.status==='review'?` · ${t.reviewNeedsCheck}`:''}`};
+ };
  function renderReview(){
   const reviewable=pendingMethod==='local_pdf_text_or_ocr'||pendingMethod==='local_image_ocr';
   if(!reviewable||!reviewPages.length){
-   reviewOriginal.hidden=true;reviewImage.hidden=true;reviewImage.removeAttribute('src');reviewPagesBar.hidden=true;
-   reviewNote.hidden=true;reviewNote.textContent='';reviewLowList.hidden=true;reviewLowList.replaceChildren();reviewReprocess.disabled=true;
+   reviewOriginal.hidden=true;reviewImage.hidden=true;reviewImage.removeAttribute('src');reviewEnlarge.hidden=true;reviewPagesBar.hidden=true;
+   reviewNote.hidden=true;reviewNote.textContent='';reviewLowList.hidden=true;reviewLowList.replaceChildren();reviewReprocess.disabled=true;closeEnlarge();
    return;
   }
+  const number=localizedNumberFormat(language);
   const index=Math.min(Math.max(0,reviewPageIndex),reviewPages.length-1);
   reviewPageIndex=index;
   const current=reviewPages[index];
-  const number=localizedNumberFormat(language);
-  const pageLabel=replaceCopyTokens(t.reviewPage,{page:number.format(current.page)});
-  const mode=current.method==='ocr'?t.pageModeOcr:t.pageModeText;
-  const confidence=typeof current.confidence==='number'&&Number.isFinite(current.confidence)?` · ${replaceCopyTokens(t.reviewConfidence,{percent:number.format(Math.round(current.confidence))})}`:'';
+  const info=reviewPageInfo(current);
   if(current.preview){
    reviewOriginal.hidden=false;reviewImage.hidden=false;reviewImage.src=current.preview;
-   reviewImage.alt=replaceCopyTokens(t.reviewOriginalAlt,{page:number.format(current.page)});
-   reviewCaption.textContent=`${t.reviewOriginal} · ${pageLabel} · ${mode}${confidence}${current.status==='review'?` · ${t.reviewNeedsCheck}`:''}`;
+   reviewImage.alt=info.alt;reviewCaption.textContent=info.caption;reviewEnlarge.hidden=false;reviewEnlarge.disabled=false;
   }else{
-   reviewOriginal.hidden=true;reviewImage.hidden=true;reviewImage.removeAttribute('src');
+   reviewOriginal.hidden=true;reviewImage.hidden=true;reviewImage.removeAttribute('src');reviewEnlarge.hidden=true;reviewEnlarge.disabled=true;
   }
   reviewPagesBar.hidden=false;
   // Keep the same buttons while the pages are the same: rebuilding them would
@@ -515,10 +541,15 @@ export function mountDocuments(root,language='en'){
    const confidenceText=typeof entry.confidence==='number'&&Number.isFinite(entry.confidence)?` · ${number.format(Math.round(entry.confidence))}%`:'';
    const button=samePages?reviewPagesTabs.children[i]:element('button','',reviewPagesTabs);
    button.textContent=label+confidenceText;
-   if(entry.status==='review')element('span',' ⚠',button).setAttribute('aria-hidden','true');
+   if(entry.status==='review'){
+    element('span',' ⚠',button);
+    element('span',` · ${t.reviewTabReview}`,button).className='sr-only';
+   }
    button.type='button';button.className='document-review-tab';button.dataset.page=String(entry.page);
    button.setAttribute('aria-pressed',i===index?'true':'false');
-   button.setAttribute('aria-label',`${label}${confidenceText} · ${t.reviewOriginal}${entry.status==='review'?` · ${t.reviewNeedsCheck}`:''}`);
+   // No aria-label: the visible text (page, confidence, warning sign) is the
+   // accessible name, extended only by hidden descriptive text. This satisfies
+   // WCAG 2.5.3 label-in-name (D-15).
    if(!samePages)button.addEventListener('click',()=>{reviewPageIndex=i;reviewReprocessStatus.textContent='';renderReview();});
   }
   const warnings=[...new Set(Array.isArray(current.warnings)?current.warnings:[])];
@@ -650,11 +681,58 @@ export function mountDocuments(root,language='en'){
     evidenceResult.textContent=(audit.publicReferenceStatus==='issuer_name_mentioned'?t.publicCheckFound:audit.publicReferenceStatus==='issuer_name_not_found'?t.publicCheckMissing:t.publicCheckUnknown)+' '+(audit.publicPageUrl??'');
    });
   });
+  // D-15: while unverified claims are decided, keep the original page from this
+  // session visible beside them. It lives in memory only and is never saved or
+  // uploaded; reload, identity change, deletion or a new preview clears it.
+  let readerPreview=null,readerPreviewNote=null,renderReaderPreview=null;
+  if(!doc.reviewedAt&&Array.isArray(doc.pending)&&doc.pending.length&&retainedPreview?.docId===doc.id&&retainedPreview.pages.length){
+   const number=localizedNumberFormat(language);
+   const pages=retainedPreview.pages.filter(entry=>entry?.preview).sort((a,b)=>a.page-b.page);
+   if(pages.length){
+    const captionFor=entry=>{const label=replaceCopyTokens(t.reviewPage,{page:number.format(entry.page)});const mode=entry.method==='ocr'?t.pageModeOcr:t.pageModeText;const confidence=typeof entry.confidence==='number'&&Number.isFinite(entry.confidence)?` · ${replaceCopyTokens(t.reviewConfidence,{percent:number.format(Math.round(entry.confidence))})}`:'';return `${t.reviewOriginal} · ${label} · ${mode}${confidence}${entry.status==='review'?` · ${t.reviewNeedsCheck}`:''}`;};
+    let shownPage=pages[0].page;
+    for(const claim of doc.pending){if(pages.some(entry=>entry.page===claim.sourcePage)){shownPage=claim.sourcePage;break;}}
+    readerPreview=element('figure','',content);readerPreview.className='document-review-original document-reader-original';
+    if(pages.length>1){const tabs=element('div','',readerPreview);tabs.className='document-review-tabs';}
+    const readerImage=element('img','',readerPreview);readerImage.className='document-review-image';readerImage.alt='';
+    const readerActions=element('div','',readerPreview);readerActions.className='document-review-actions';
+    const readerEnlarge=element('button',t.reviewEnlarge,readerActions);readerEnlarge.type='button';readerEnlarge.className='primary-link secondary';readerEnlarge.dataset.action='enlarge-reader-page';
+    const readerCaption=element('figcaption','',readerPreview);readerCaption.className='document-review-caption';
+    const tabs=readerPreview.querySelector('.document-review-tabs');
+    const setReaderPage=pageNumber=>{
+     const entry=pages.find(item=>item.page===pageNumber)??pages[0];if(!entry)return;shownPage=entry.page;
+     readerImage.src=entry.preview;readerImage.alt=replaceCopyTokens(t.reviewOriginalAlt,{page:number.format(entry.page)});readerCaption.textContent=captionFor(entry);
+     if(tabs)for(const [i,item] of pages.entries())tabs.children[i]?.setAttribute('aria-pressed',item.page===shownPage?'true':'false');
+    };
+    renderReaderPreview=setReaderPage;
+    if(tabs){
+     for(const entry of pages){
+      const label=replaceCopyTokens(t.reviewPage,{page:number.format(entry.page)});
+      const button=element('button',label,tabs);button.type='button';button.className='document-review-tab';button.dataset.page=String(entry.page);
+      if(entry.status==='review'){element('span',' ⚠',button);element('span',` · ${t.reviewTabReview}`,button).className='sr-only';}
+      button.addEventListener('click',()=>setReaderPage(entry.page));
+     }
+    }
+    setReaderPage(shownPage);
+    readerEnlarge.addEventListener('click',()=>{const entry=pages.find(item=>item.page===shownPage)??pages[0];if(entry)openEnlarge({src:entry.preview,alt:replaceCopyTokens(t.reviewOriginalAlt,{page:number.format(entry.page)}),caption:captionFor(entry)});});
+    readerPreviewNote=element('p',t.reviewPreviewNote,content);readerPreviewNote.className='document-review-caption document-reader-preview-note';
+   }
+  }
   const review=element('form','',content),editors=[];
   if(!doc.pending.length)element('p',doc.reviewedAt?t.done:t.empty,review);
   for(const claim of doc.reviewedAt?[]:doc.pending){
    const kind=claim.field==='degree'?'degree':claim.field==='gpa'?'gpa':claim.value?.test==='TOEFL iBT'?'toefl':'ielts';
-   const field=element('fieldset','',review);field.className='document-claim';element('legend',kind==='toefl'?t.toeflTest:t[claim.field],field);element('p',claim.sourcePage?`${replaceCopyTokens(t.sourcePage,{page:localizedNumber(language,claim.sourcePage)})} · ${t.sourceExcerpt}`:t.sourceExcerpt,field).className='document-provenance';element('blockquote',claim.sourceExcerpt,field).dir='auto';
+   const field=element('fieldset','',review);field.className='document-claim';element('legend',kind==='toefl'?t.toeflTest:t[claim.field],field);element('p',claim.sourcePage?`${replaceCopyTokens(t.sourcePage,{page:localizedNumber(language,claim.sourcePage)})} · ${t.sourceExcerpt}`:t.sourceExcerpt,field).className='document-provenance';
+   const sourceQuote=element('blockquote',claim.sourceExcerpt,field);sourceQuote.dir='auto';
+   const claimPreview=retainedPreview?.docId===doc.id?retainedPreview.pages.find(entry=>entry.page===claim.sourcePage&&entry.preview):null;
+   if(claimPreview){
+    const viewSource=element('button',replaceCopyTokens(t.reviewViewPage,{page:localizedNumber(language,claimPreview.page)}),field);viewSource.type='button';viewSource.className='primary-link secondary document-claim-source';viewSource.dataset.action='view-claim-page';
+    viewSource.addEventListener('click',()=>{
+     renderReaderPreview?.(claimPreview.page);
+     const label=replaceCopyTokens(t.reviewPage,{page:localizedNumber(language,claimPreview.page)});const mode=claimPreview.method==='ocr'?t.pageModeOcr:t.pageModeText;const confidence=typeof claimPreview.confidence==='number'&&Number.isFinite(claimPreview.confidence)?` · ${replaceCopyTokens(t.reviewConfidence,{percent:localizedNumber(language,Math.round(claimPreview.confidence))})}`:'';
+     openEnlarge({src:claimPreview.preview,alt:replaceCopyTokens(t.reviewOriginalAlt,{page:localizedNumber(language,claimPreview.page)}),caption:`${t.reviewOriginal} · ${label} · ${mode}${confidence}${claimPreview.status==='review'?` · ${t.reviewNeedsCheck}`:''}`});
+    });
+   }
    const methodKey=doc.extractionMethod==='bounded_text_parser'?'utf8_text':doc.extractionMethod;
    element('p',t.methodFrom[methodKey]??t.methodFrom.other,field).className='document-method';
    const sourceMethod=doc.pageProvenance?.pages?.find(page=>page.page===claim.sourcePage)?.method;
@@ -674,7 +752,7 @@ export function mountDocuments(root,language='en'){
   else if(doc.reviewedAt)setDocumentStage('save');
   review.addEventListener('submit',event=>{event.preventDefault();if(!review.reportValidity())return;busy(async()=>{
    const decisions=Object.fromEntries(editors.map(({claim,decision,inputs})=>{const values=inputs.map(input=>input.type==='number'?Number(input.value):input.value);const kind=claim.field==='degree'?'degree':claim.field==='gpa'?'gpa':claim.value?.test==='TOEFL iBT'?'toefl':'ielts';const value=kind==='degree'?values[0]:kind==='gpa'?{gpa:values[0],scale:values[1]}:kind==='toefl'?{test:'TOEFL iBT',overall:values[0],sections:Object.fromEntries(['listening','reading','writing','speaking'].map((key,i)=>[key,values[i+1]]))}:{test:'IELTS Academic',overall:values[0],bands:Object.fromEntries(['listening','reading','writing','speaking'].map((key,i)=>[key,values[i+1]]))};return [claim.id,{action:decision.value,...(decision.value==='correct'?{value}:{})}];}));
-   publish(await api(`/api/documents/${doc.id}/review`,'POST',{decisions}));doc.reviewedAt=true;doc.pending=[];current=doc;status.textContent=t.done;documentNotice.textContent=t.done;review.remove();setDocumentStage('save');await refreshLibrary();
+   publish(await api(`/api/documents/${doc.id}/review`,'POST',{decisions}));doc.reviewedAt=true;doc.pending=[];current=doc;status.textContent=t.done;documentNotice.textContent=t.done;review.remove();readerPreview?.remove();readerPreviewNote?.remove();retainedPreview=null;closeEnlarge();setDocumentStage('save');await refreshLibrary();
   });});
   // Missing information is stated, never implied: a document that does not
   // mention a degree, a GPA or a test does not disprove any of them.
@@ -725,7 +803,7 @@ export function mountDocuments(root,language='en'){
   remove.addEventListener('click',()=>{
    if(!removeConfirming){removeConfirming=true;remove.textContent=t.removeConfirm;removeTimer=setTimeout(()=>{removeConfirming=false;remove.textContent=t.remove;},8000);return;}
    clearTimeout(removeTimer);removeConfirming=false;remove.textContent=t.remove;
-   busy(async()=>{await api(`/api/documents/${doc.id}`,'DELETE');current=null;content.replaceChildren();publish(await api('/api/profile'));status.textContent=t.deleted;/* An empty reader must not keep claiming the review stage is current. */setDocumentStage('upload');await refreshLibrary();});
+   busy(async()=>{await api(`/api/documents/${doc.id}`,'DELETE');current=null;retainedPreview=null;closeEnlarge();content.replaceChildren();publish(await api('/api/profile'));status.textContent=t.deleted;/* An empty reader must not keep claiming the review stage is current. */setDocumentStage('upload');await refreshLibrary();});
   });
   // The reader can render while the enclosing save/open operation still refreshes
   // the library. Keep its controls disabled until that operation releases the
@@ -749,7 +827,12 @@ export function mountDocuments(root,language='en'){
   catch(error){if(method!=='utf8_text'&&error?.code==='error'&&new TextEncoder().encode(text).length>12000)throw Object.assign(Error('Server text limit'),{code:'backendTextLimit'});throw error;}
   lastUploadText=null;lastUploadMethod=null;lastUploadRequestId=null;
   if(uid)clearUploadRequestId({storage:sessionStorageSafe(),accountId:uid});
-  clearPreview();show(current);
+  // Keep the original pages in memory for the claim decision, then clear the
+  // extraction preview itself. Nothing about these images is sent or saved.
+  const retainedPages=reviewPages.filter(entry=>entry?.preview).map(({page,preview,method,confidence,status})=>({page,preview,method,confidence,status}));
+  clearPreview();
+  if(retainedPages.length)retainedPreview={docId:current.id,pages:retainedPages};
+  show(current);
   // A successful save consumes the chosen file, pasted text and consent. Leaving
   // them selected let a second click create a duplicate record.
   file.value='';pasted.value='';pagesInput.value='';if(paste.open){closingAfterSave=true;paste.open=false;}consent.checked=false;
@@ -768,13 +851,13 @@ export function mountDocuments(root,language='en'){
  }
  // Open the review box empty, for the student's own transcription of a file.
  function startTyping(name,message){
-  pendingMethod=/\.pdf$/i.test(name)?'manual_transcription_from_pdf':'manual_transcription_from_image';pendingProvenance=null;pendingOriginalText='';extractedText=null;reviewPages=[];reviewPageIndex=0;reviewReprocessStatus.textContent='';
+  pendingMethod=/\.pdf$/i.test(name)?'manual_transcription_from_pdf':'manual_transcription_from_image';pendingProvenance=null;pendingOriginalText='';extractedText=null;reviewPages=[];reviewPageIndex=0;retainedPreview=null;closeEnlarge();reviewReprocessStatus.textContent='';
   previewText.value='';previewProvenance.hidden=true;previewProvenance.textContent='';renderReview();preview.hidden=false;setDocumentStage('extract');previewText.focus();status.textContent=message;
  }
  form.addEventListener('submit',event=>{event.preventDefault();dropReset();hideRecovery();if(atCapacity){status.textContent=(capacityCopy[language]??capacityCopy.en).full;return;}if(!requireConsent())return;busy(async()=>{
   // Signed-out visitors get the in-place sign-in action instead of local OCR
   // work whose result could never be saved.
-  if(requiresSignIn){status.textContent=t.signInRequired;return;}  const selected=paste.open?new File([pasted.value],'pasted-education.txt',{type:'text/plain'}):file.files[0];
+  if(requiresSignIn){status.textContent=t.signInRequired;return;}  retainedPreview=null;closeEnlarge();const selected=paste.open?new File([pasted.value],'pasted-education.txt',{type:'text/plain'}):file.files[0];
   const revision=selectionRevision;
   // File, OCR language, and paste controls stay usable while local OCR runs.
   // A result belonging to a replaced selection must never re-open its preview.

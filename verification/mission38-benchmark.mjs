@@ -23,6 +23,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {multiPagePdf} from './fixtures/synthetic-pdf.mjs';
 import {DocumentStore} from '../engine/documents.js';
 import {extractAcademicClaims} from '../engine/academic-parser.js';
+import {mapDigits,normalizeText,faCertificateLines,psCertificateLines,mergeBenchmarkMeta} from './mission38-benchmark-lib.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = Object.fromEntries(process.argv.slice(2).map(arg => {
@@ -43,15 +44,8 @@ const LABELS = {
 // ---------------------------------------------------------------------------
 // Scoring helpers (Unicode-tolerant for Persian/Pashto OCR)
 // ---------------------------------------------------------------------------
-const mapDigits = value => String(value ?? '')
-  .replace(/[\u06F0-\u06F9]/gu, ch => String(ch.codePointAt(0) - 0x06F0))
-  .replace(/[\u0660-\u0669]/gu, ch => String(ch.codePointAt(0) - 0x0660));
-const normalizeText = value => mapDigits(String(value ?? '').normalize('NFC'))
-  .replace(/[\u064B-\u065F\u0640\u200C\u200D\u200E\u200F\u202A-\u202E]/gu, '')
-  .replace(/\u064A/gu, '\u06CC').replace(/\u0643/gu, '\u06A9')
-  .replace(/\u066B/gu, '.').replace(/\u066C/gu, '')
-  .replace(/[\u00A0\u2000-\u200A]/gu, ' ')
-  .replace(/\s+/gu, ' ').trim();
+// mapDigits and normalized text comparison live in mission38-benchmark-lib.mjs
+// so regressions can pin bidi-safe fixture identifiers without running OCR.
 
 function levenshtein(a, b) {
   const left = Array.from(a), right = Array.from(b);
@@ -176,32 +170,8 @@ function transcriptSpec(lines, {width = 1275, height = 1650, fontScale = 1, degr
   };
 }
 
-function faCertificateLines() {
-  return [
-    'سند موقت تحصیلی - نمونه آزمایشی',
-    'دانشگاه نمونه کابل',
-    'به این سند می‌گوید که',
-    'نام: مریم نمونه',
-    'شماره دانشجویی: 1405-0042',
-    'مدرک تحصیلی: لیسانس',
-    'معدل: 3.60/4.0',
-    'تاریخ فراغت: 1405/04/12',
-    'این سند فقط برای آزمایش است'
-  ];
-}
-function psCertificateLines() {
-  return [
-    'د تحصیلي سند نمونه - یوازې د ازموینې لپاره',
-    'نمونه پوهنتون کابل',
-    'دې ته د لېسانس سند ورکوي',
-    'نوم: زرغونه نمونه',
-    'د زده کوونکي شپږنه: 1405-0077',
-    'درجه تحصیلی: لېسانس',
-    'د نمرو اوسط: 3.40/4.0',
-    'د فراغت نېټه: 1405/05/20',
-    'دا سند یوازې د ازموینې لپاره دی'
-  ];
-}
+// faCertificateLines and psCertificateLines live in mission38-benchmark-lib.mjs
+// so their bidi-safe identifiers stay testable.
 function rtlCertificateSpec(lines, {width = 1275, height = 1650, font = fontArabic, weight = 700, degrade = {}} = {}) {
   const sizes = [28, 32, 24, 27, 27, 32, 28, 28, 22];
   const ys = [150, 245, 330, 430, 510, 610, 690, 780, 1480];
@@ -756,18 +726,15 @@ try {
       if (existing && typeof existing === 'object') merged = {meta: existing.meta || {}, runs: existing.runs || {}};
     } catch {}
   }
-  merged.meta = {
-    mission: 'Mission 38',
-    baselineCommit: '4bfdd761c0202d7e303b0feface4032357cce73b',
+  merged.meta = mergeBenchmarkMeta(merged.meta, {
     generatedAt: new Date().toISOString(),
     environment: {
       node: process.version, platform: `${process.platform} ${process.arch}`,
       chromium: (() => { try { return readFileSync(join(ROOT, 'node_modules/playwright-core/browsers.json'), 'utf8').match(/"revision":\s*"(\d+)"/)?.[1] ?? 'unknown'; } catch { return 'unknown'; } })()
     },
     labels: LABELS,
-    method: 'Synthetic browser-rendered academic documents; local Tesseract.js OCR in Chromium; CER/WER use Levenshtein after light Unicode/digit normalization; peak JS heap from performance.memory (--enable-precise-memory-info); peak renderer RSS sampled from /proc/<renderer-pid>/status during extraction. standard_best is a controlled model ablation on identical current source/pipeline/rasterization/retries, differing only by serving compressed best_int traineddata assets.',
-    ...merged.meta
-  };
+    method: 'Synthetic browser-rendered academic documents; local Tesseract.js OCR in Chromium; CER/WER use Levenshtein after light Unicode/digit normalization; peak JS heap from performance.memory (--enable-precise-memory-info); peak renderer RSS sampled from /proc/<renderer-pid>/status during extraction. standard_best is a controlled model ablation on identical current source/pipeline/rasterization/retries, differing only by serving compressed best_int traineddata assets.'
+  });
   const phases = new Set(Array.isArray(merged.meta.phases) ? merged.meta.phases : []);
   phases.add(PHASE); merged.meta.phases = [...phases];
 

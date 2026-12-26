@@ -30,6 +30,45 @@ export function clearCanvas(canvas) {
   try { canvas.width = 0; canvas.height = 0; } catch { /* mocks may be read-only */ }
 }
 
+// Read pixel dimensions from the PNG IHDR or JPEG SOF header before any
+// browser decoder allocates the image. Returns null when the header is absent
+// or incomplete; malformed files are still rejected by the decoder (D-16).
+const readU16 = (bytes, offset) => (bytes[offset] << 8) | bytes[offset + 1];
+const readU32 = (bytes, offset) => ((bytes[offset] << 24) | (bytes[offset + 1] << 16) | (bytes[offset + 2] << 8) | bytes[offset + 3]) >>> 0;
+export function imageDimensionsFromHeader(bytes, mime) {
+  if (!bytes || typeof bytes.length !== 'number') return null;
+  if (mime === 'image/png') {
+    if (bytes.length < 24) return null;
+    if (![137, 80, 78, 71, 13, 10, 26, 10].every((value, index) => bytes[index] === value)) return null;
+    if (bytes[12] !== 73 || bytes[13] !== 72 || bytes[14] !== 68 || bytes[15] !== 82) return null;
+    const width = readU32(bytes, 16), height = readU32(bytes, 20);
+    return width > 0 && height > 0 ? {width, height} : null;
+  }
+  if (mime === 'image/jpeg') {
+    if (bytes.length < 4 || bytes[0] !== 255 || bytes[1] !== 216) return null;
+    let offset = 2;
+    while (offset + 3 < bytes.length) {
+      if (bytes[offset] !== 255) return null;
+      while (offset < bytes.length && bytes[offset] === 255) offset += 1;
+      if (offset >= bytes.length) return null;
+      const marker = bytes[offset++];
+      if (marker === 0xd9 || marker === 0xda) return null;
+      if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) continue;
+      if (offset + 1 >= bytes.length) return null;
+      const length = readU16(bytes, offset);
+      if (length < 2 || offset + length > bytes.length) return null;
+      if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+        if (length < 7) return null;
+        const height = readU16(bytes, offset + 3), width = readU16(bytes, offset + 5);
+        return width > 0 && height > 0 ? {width, height} : null;
+      }
+      offset += length;
+    }
+    return null;
+  }
+  return null;
+}
+
 // Pixels are read and written in bands of rows, so a page never needs a second
 // full-size RGBA copy next to its canvas.
 const BAND_PIXELS = 1_000_000;

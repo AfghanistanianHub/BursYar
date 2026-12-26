@@ -155,8 +155,8 @@ Record the redacted JSON and the deployment commit. Use these observations:
 | Observation | Meaning | Consequence |
 | --- | --- | --- |
 | `peer.scope` is `private` on the direct path | The TCP peer is a Render-internal proxy, not the student. | `socket` is not a valid mode on Render (the code refuses it there). |
-| Clean `forwardedFor.entries` ends with private entries and contains the caller on the left | A proxy appends internal hops on the right. | These rightmost hops must be skipped by identity (`proxied` CIDRs) or the chain must be authenticated (`ingress`). |
-| Spoof probe adds entries on the left and `spoofKeepsCleanRightmost` is true | Spoof headers appear left of the real chain suffix. | A right-to-left trusted walk or authenticated-ingress leftmost overwrite can ignore them. `off` must remain the safe default until verified. |
+| Clean `forwardedFor.entries` ends with private entries and contains the caller on the left | A proxy appends internal hops on the right. | These rightmost hops must be skipped by identity (`proxied` CIDRs). `ingress` ignores `X-Forwarded-For` completely and requires the explicit `x-bursyar-client-ip` header plus the shared secret. |
+| Spoof probe adds entries on the left and `spoofKeepsCleanRightmost` is true | Spoof headers appear left of the real chain suffix. | A right-to-left trusted walk ignores them. In `ingress`, any `X-Forwarded-For` value is ignored; only the explicit client header after secret authentication is used. `off` must remain the safe default until verified. |
 | `spoofKeepsCleanRightmost` is false or `resolvedBucketStable` is false | A spoof header changed the rightmost chain or the resolved client. | Do not enable the tested mode. Investigate the proxy overwrite behaviour first. |
 | `forwardedFor.truncated` is true | More than 32 chain entries were present (or a very large chain was sent by a proxy). | Treat as suspicious; do not rely on the chain without another measurement. |
 | Direct and rewritten `commonRightmostEntries` differ, or their entry counts differ | Direct-to-Render and rewritten requests have different chain shapes. | A static hop count is unsafe. Use a rule based on trusted CIDRs or authenticated ingress. |
@@ -178,10 +178,12 @@ Only after the discovery run and owner approval:
    `BURSYAR_CLIENT_ADDRESS_MODE=proxied` with candidate CIDRs derived from the
    discovery output, or prepare an authenticated ingress for `ingress`.
    - Do not use `socket` on Render.
-   - For `ingress`, the ingress must overwrite `x-bursyar-client-ip` and the
-     leftmost `X-Forwarded-For` entry on every request; a preview rewrite that
-     does not send the secret cannot validate `ingress` until the ingress is
-     configured. That ingress setup is a separate infrastructure decision.
+   - For `ingress`, the ingress must send `x-bursyar-ingress-secret` and
+     overwrite `x-bursyar-client-ip` on every request, including health checks;
+     every request without the valid secret receives `403 ingress_required` and
+     `X-Forwarded-For` is never a fallback. A preview rewrite that does not send
+     the secret cannot validate `ingress` until the ingress is configured. That
+     ingress setup is a separate infrastructure decision.
 2. Restart the review service; read the startup log. The mode must match the
    candidate; no `Invalid request limits...` line may name the setting. If
    invalid, the code falls back to `off`.
@@ -230,8 +232,9 @@ The measurement informs, but does not itself make, the infrastructure choice:
 - `proxied` requires an exclusive, complete list of trusted proxy/egress CIDRs
   covering every path (including direct Render access if reachable). Vercel
   currently publishes no egress ranges for this plan.
-- `ingress` requires an authenticated ingress that overwrites the client
-  header on every path and a backend that is not reachable without the secret.
+- `ingress` requires an authenticated ingress that sends the shared secret and
+  overwrites `x-bursyar-client-ip` on every path, including health checks;
+  direct requests without the secret receive `403 ingress_required` in code.
 - `off` remains the correct choice if neither can be guaranteed.
 
 Nothing in this procedure authorizes enabling per-address limits in

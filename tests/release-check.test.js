@@ -44,7 +44,14 @@ test('a /health rewrite pointing at another backend is rejected',()=>{
   '"https://other-api.example.dev/health"');
  const verdict=hostnameAgreement(files);
  assert.ok(verdict.failures.some(label=>/one backend host/.test(label)),verdict.failures.join('; '));
- assert.ok(verdict.failures.some(label=>/connect-src/.test(label)),verdict.failures.join('; '));
+});
+
+test('a CSP connect-src that names the backend host is rejected',()=>{
+ const files=repoFiles();
+ files.vercelJson=files.vercelJson.replace("connect-src 'self'","connect-src 'self' https://bursyar-api.onrender.com");
+ const verdict=hostnameAgreement(files);
+ assert.ok(verdict.failures.some(label=>/connect-src does not allow the backend host/.test(label)),verdict.failures.join('; '));
+ assert.ok(verdict.checks.some(check=>check.ok&&check.label==="the CSP connect-src includes 'self'"));
 });
 
 test('a render CORS origin that is not the frontend is rejected',()=>{

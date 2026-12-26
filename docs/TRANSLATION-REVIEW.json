@@ -2572,6 +2572,492 @@
       "ps": "د کابل پوهنتون د تحصیلي کارنامې بېلګه",
       "status": "PENDING",
       "addedInMission32": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "extractionModeLegend",
+      "en": "Extraction mode",
+      "fa": "روش استخراج",
+      "ps": "د استخراج طریقه",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "extractionModeStandard",
+      "en": "Standard (faster)",
+      "fa": "معمولی (سریع‌تر)",
+      "ps": "معمولي (چټک‌تر)",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "extractionModeHigh",
+      "en": "High accuracy (slower, extra OCR checks)",
+      "fa": "دقت بالا (کندتر، بررسی‌های بیشتر OCR)",
+      "ps": "لوړ دقت (ورو، اضافي OCR کتنې)",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "extractionModeNote",
+      "en": "High accuracy renders PDF pages at a higher density and checks alternative OCR layouts. Extraction stays in your browser.",
+      "fa": "حالت دقت بالا صفحه‌های PDF را با تراکم بالاتر پردازش می‌کند و چیدمان‌های جایگزین OCR را می‌آزماید. استخراج در مرورگر شما انجام می‌شود.",
+      "ps": "لوړ دقت د PDF پاڼې په لوړ کثافت انځوروي او د OCR بدیله چیدمانونه ازمویي. استخراج ستاسو په براوزر کې ترسره کېږي.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "invalidExtractionMode",
+      "en": "Choose a supported extraction mode.",
+      "fa": "روش استخراج پشتیبانی‌نشده را انتخاب کردید.",
+      "ps": "د استخراج ملاتړ شوې طریقه وټاکئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewOriginal",
+      "en": "Original page",
+      "fa": "صفحهٔ اصلی",
+      "ps": "اصلي پاڼه",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewOriginalAlt",
+      "en": "Original page {page} preview",
+      "fa": "پیش‌نمایش صفحهٔ اصلی {page}",
+      "ps": "د اصلي پاڼې {page} مخکتنه",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewPage",
+      "en": "Page {page}",
+      "fa": "صفحهٔ {page}",
+      "ps": "پاڼه {page}",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewConfidence",
+      "en": "OCR confidence {percent}%",
+      "fa": "اعتماد OCR: {percent}٪",
+      "ps": "د OCR باور: {percent}٪",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewNeedsCheck",
+      "en": "Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers.",
+      "fa": "این صفحه را با دقت بررسی کنید. ممکن است OCR اعداد، ممیز، تاریخ‌ها یا شناسه‌ها را نادرست خوانده باشد.",
+      "ps": "دا پاڼه په ځیر وګورئ. کېدای شي OCR شمېرې، اعشاریه ټکي، نېټې یا پېژندښوونکي ناسم لوستلي وي.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewLowConfidenceTitle",
+      "en": "Uncertain OCR lines on this page:",
+      "fa": "سطرهای نامطمئن OCR در این صفحه:",
+      "ps": "په دې پاڼه کې ناڅرګندې OCR کرښې:",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewUncertainSummary",
+      "en": "Some pages need a careful check. Compare the extracted text with the original before saving.",
+      "fa": "برخی صفحه‌ها به بررسی دقیق نیاز دارند. پیش از ذخیره، متن استخراج‌شده را با صفحهٔ اصلی مقایسه کنید.",
+      "ps": "ځینې پاڼې ځیرکې کتنې ته اړتیا لري. تر ساتلو مخکې ایستل شوی متن له اصلي پاڼې سره پرتله کړئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewPreprocessLabel",
+      "en": "Local page checks: {list}.",
+      "fa": "بررسی‌های محلی صفحه: {list}.",
+      "ps": "د پاڼې ځايي کتنې: {list}.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewPreprocess.contrast",
+      "en": "contrast",
+      "fa": "کنتراست",
+      "ps": "کنټراسټ",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewPreprocess.denoise",
+      "en": "noise reduction",
+      "fa": "کاهش نویز",
+      "ps": "د شور کمول",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewPreprocess.deskew",
+      "en": "deskew",
+      "fa": "راست‌سازی کجی",
+      "ps": "د کږوالي سمون",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewPreprocess.orientation",
+      "en": "orientation correction",
+      "fa": "اصلاح جهت",
+      "ps": "د لوري سمون",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewReprocess",
+      "en": "Reprocess this page (high accuracy)",
+      "fa": "پردازش دوبارهٔ این صفحه (دقت بالا)",
+      "ps": "دا پاڼه بیا پروسس کړه (لوړ دقت)",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewReprocessing",
+      "en": "Reprocessing page {page} with high accuracy…",
+      "fa": "پردازش دوبارهٔ صفحهٔ {page} با دقت بالا…",
+      "ps": "پاڼه {page} په لوړ دقت بیا پروسس کېږي…",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewReprocessed",
+      "en": "Page {page} was reprocessed. Compare it with the original page before saving.",
+      "fa": "صفحهٔ {page} دوباره پردازش شد. پیش از ذخیره، آن را با صفحهٔ اصلی مقایسه کنید.",
+      "ps": "پاڼه {page} بیا پروسس شوه. تر ساتلو مخکې له اصلي پاڼې سره یې پرتله کړئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewReprocessEdited",
+      "en": "This page was edited. The reprocessed text was not applied so your edits are kept.",
+      "fa": "این صفحه ویرایش شده بود. متن پردازش‌شدهٔ تازه اعمال نشد تا ویرایش‌های شما حفظ شود.",
+      "ps": "دا پاڼه سمه شوې وه. نوی پروسس شوی متن پلي نه شو څو ستاسو سمونونه وساتل شي.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewReprocessFailed",
+      "en": "The page could not be reprocessed. Check its values manually.",
+      "fa": "پردازش دوبارهٔ صفحه ممکن نشد. مقادیر آن را دستی بررسی کنید.",
+      "ps": "پاڼه بیا پروسس نه شوه. ارزښتونه یې په لاس وګورئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewWarnings.poor_text_layer_ocr_retry",
+      "en": "The embedded text layer was incomplete; local OCR was retried and used.",
+      "fa": "لایهٔ متن جاسازی‌شده ناقص بود؛ OCR محلی دوباره آزمایش و استفاده شد.",
+      "ps": "د متن پرت نیمګړی و؛ ځايي OCR بیا وازمویل شو او وکارول شو.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewWarnings.poor_text_layer_retained",
+      "en": "The embedded text layer looked incomplete; the original text was kept because OCR did not improve it.",
+      "fa": "لایهٔ متن جاسازی‌شده ناقص به نظر می‌رسید؛ متن اصلی نگه داشته شد چون OCR آن را بهتر نکرد.",
+      "ps": "د متن پرت نیمګړی ښکارېده؛ اصلي متن وساتل شو ځکه OCR یې ښه نه کړ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerOcrPage",
+      "en": "This value came from OCR on its page. Compare it with the original page before accepting.",
+      "fa": "این مقدار از OCR همین صفحه آمده است. پیش از پذیرش، آن را با صفحهٔ اصلی مقایسه کنید.",
+      "ps": "دا ارزښت د همدې پاڼې له OCR څخه راغلی. تر منلو مخکې یې له اصلي پاڼې سره پرتله کړئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerTolerant",
+      "en": "This value needed text normalization. Check the decimal point, digits and scale before accepting.",
+      "fa": "این مقدار به یکسان‌سازی متن نیاز داشت. پیش از پذیرش، ممیز، ارقام و مقیاس را بررسی کنید.",
+      "ps": "دا ارزښت د متن د یووالي سمون ته اړتیا درلوده. تر منلو مخکې اعشاریه ټکی، شمېرې او مقیاس وګورئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "loadingReader",
+      "en": "Loading the text reader… On a slow connection this can take a few minutes.",
+      "fa": "ابزار متن‌خوانی در حال بارگذاری است… با اینترنت کند ممکن است چند دقیقه طول بکشد.",
+      "ps": "متن لوستونکی راځي… په ورو انټرنېټ کې ښايي څو دقیقې ونیسي.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "extractionInterrupted",
+      "en": "Reading stopped before the whole document was finished. Pages not read: {pages}. The finished pages are below. Save them first, then enter the missing page numbers to read the rest.",
+      "fa": "خواندن پیش از پایان سند متوقف شد. صفحه‌های خوانده‌نشده: {pages}. صفحه‌های تمام‌شده در پایین آمده‌اند. نخست آن‌ها را ذخیره کنید، سپس شمارهٔ صفحه‌های باقی‌مانده را وارد کنید.",
+      "ps": "لوستل د سند له پای ته رسېدو مخکې ودرېدل. نالوستل شوې پاڼې: {pages}. لوستل شوې پاڼې لاندې دي. لومړی هغه وساتئ، بیا د پاتې پاڼو شمېرې ولیکئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewEnlarge",
+      "en": "Enlarge original page",
+      "fa": "بزرگ‌کردن صفحهٔ اصلی",
+      "ps": "اصلي پاڼه لویول",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewEnlargeTitle",
+      "en": "Original page enlarged",
+      "fa": "صفحهٔ اصلی بزرگ‌شده",
+      "ps": "اصلي پاڼه لویه شوې",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewClose",
+      "en": "Close enlarged page",
+      "fa": "بستن صفحهٔ بزرگ‌شده",
+      "ps": "لویه شوې پاڼه بندول",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewViewPage",
+      "en": "View original page {page}",
+      "fa": "دیدن صفحهٔ اصلی {page}",
+      "ps": "اصلي پاڼه {page} وګورئ",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewTabReview",
+      "en": "Needs check",
+      "fa": "نیاز به بررسی",
+      "ps": "بیاکتنې ته اړتیا لري",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewPreviewNote",
+      "en": "Original page preview stays in this browser tab only. It is not uploaded or saved.",
+      "fa": "پیش‌نمایش صفحهٔ اصلی فقط در همین زبانهٔ مرورگر می‌ماند و بارگذاری یا ذخیره نمی‌شود.",
+      "ps": "د اصلي پاڼې مخکتنه یوازې په همدې براوزر کړکۍ کې پاتې کېږي؛ نه پورته کېږي او نه ساتل کېږي.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "memoryLegend",
+      "en": "Memory use",
+      "fa": "مصرف حافظه",
+      "ps": "د حافظې کارول",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "memoryAuto",
+      "en": "Automatic",
+      "fa": "خودکار",
+      "ps": "خپلکار",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "memoryLow",
+      "en": "Use less memory (older phones, long scans)",
+      "fa": "حافظهٔ کمتر (تلفن‌های قدیمی، اسکن‌های طولانی)",
+      "ps": "لږه حافظه (زاړه ټلیفونونه، اوږده سکنونه)",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "memoryNote",
+      "en": "Pages are drawn smaller to save memory. Very small print may be read less well.",
+      "fa": "برای صرفه‌جویی در حافظه، صفحه‌ها کوچک‌تر پردازش می‌شوند. نوشته‌های بسیار ریز ممکن است ضعیف‌تر خوانده شوند.",
+      "ps": "د حافظې د سپما لپاره پاڼې په کوچنۍ کچه پروسس کېږي. ډېرې وړې لیکنې ښايي کمزورې ولوستل شي.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "interrupted",
+      "en": "The last reading stopped before it finished. This device may have run out of memory. Nothing was saved or sent. Choose the file again: “Use less memory” is now selected. You can also read a few pages at a time, or type the text yourself.",
+      "fa": "خواندن پیشین پیش از پایان متوقف شد. شاید حافظهٔ این دستگاه پر شده باشد. چیزی ذخیره یا فرستاده نشد. فایل را دوباره انتخاب کنید؛ گزینهٔ «حافظهٔ کمتر» اکنون انتخاب شده است. همچنین می‌توانید هر بار چند صفحه را بخوانید یا متن را خودتان بنویسید.",
+      "ps": "مخکینی لوستل له پای ته رسېدو مخکې ودرېدل. ښايي د دې وسیلې حافظه ډکه شوې وي. هېڅ شی نه دی ساتل شوی او نه لېږل شوی. فایل بیا وټاکئ؛ د «لږه حافظه» ټاکنه اوس فعاله ده. همداراز کولی شئ هر ځل څو پاڼې ولولئ یا متن پخپله ولیکئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "failed",
+      "en": "This device could not finish reading the document. You can try again with less memory, read a few pages at a time, or type the text yourself.",
+      "fa": "این دستگاه نتوانست خواندن سند را تمام کند. می‌توانید با حافظهٔ کمتر دوباره تلاش کنید، هر بار چند صفحه را بخوانید یا متن را خودتان بنویسید.",
+      "ps": "دې وسیلې د سند لوستل پای ته ونه رسول. کولی شئ په لږه حافظه بیا هڅه وکړئ، هر ځل څو پاڼې ولولئ یا متن پخپله ولیکئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "failedLow",
+      "en": "This device could not finish reading the document, even with less memory. Read a few pages at a time, or type the text yourself.",
+      "fa": "این دستگاه حتی با حافظهٔ کمتر نتوانست خواندن سند را تمام کند. هر بار چند صفحه را بخوانید یا متن را خودتان بنویسید.",
+      "ps": "دې وسیلې حتی په لږه حافظه هم د سند لوستل پای ته ونه رسول. هر ځل څو پاڼې ولولئ یا متن پخپله ولیکئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "downloadFailed",
+      "en": "The text reader could not be downloaded. Check your connection and try again, or type the text yourself.",
+      "fa": "ابزار خواندن متن دانلود نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید، یا متن را خودتان بنویسید.",
+      "ps": "د متن لوستونکی ډاونلوډ نه شو. انټرنېټ وګورئ او بیا هڅه وکړئ، یا متن پخپله ولیکئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "retryLow",
+      "en": "Try again using less memory",
+      "fa": "تلاش دوباره با حافظهٔ کمتر",
+      "ps": "په لږه حافظه بیا هڅه وکړئ",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "typeMyself",
+      "en": "Type the text myself",
+      "fa": "متن را خودم می‌نویسم",
+      "ps": "متن پخپله لیکم",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "typeHere",
+      "en": "Look at your document and type or paste its text below. It is recorded as your own transcription, not as text read from the file.",
+      "fa": "به سند خود نگاه کنید و متن آن را در کادر زیر بنویسید یا بچسبانید. این متن به‌عنوان رونویسی خودتان ثبت می‌شود، نه متنی که از فایل خوانده شده است.",
+      "ps": "خپل سند ته وګورئ او متن یې په لاندې ځای کې ولیکئ یا ونښلوئ. دا ستاسو د لاس لیکنې په توګه ثبتېږي، نه له فایله د لوستل شوي متن په توګه.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "cancelledKept",
+      "en": "Reading stopped. The pages already read are below, and nothing is saved yet. Pages not read: {pages}.",
+      "fa": "خواندن متوقف شد. صفحه‌های خوانده‌شده در پایین آمده‌اند و هنوز چیزی ذخیره نشده است. صفحه‌های خوانده‌نشده: {pages}.",
+      "ps": "لوستل ودرول شول. لوستل شوې پاڼې لاندې دي او لا هېڅ شی نه دی ساتل شوی. نالوستل شوې پاڼې: {pages}.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "cancelReprocess",
+      "en": "Stop reprocessing",
+      "fa": "توقف پردازش دوباره",
+      "ps": "بیا پروسس ودروئ",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "reprocessStopped",
+      "en": "Reprocessing stopped. The earlier text of this page is unchanged.",
+      "fa": "پردازش دوباره متوقف شد. متن پیشین این صفحه تغییر نکرده است.",
+      "ps": "بیا پروسس ودرول شو. د دې پاڼې مخکینی متن نه دی بدل شوی.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "compareNumbers",
+      "en": "This text was read from a picture. A wrong digit can look right, so compare every number with the original page.",
+      "fa": "این متن از روی تصویر خوانده شده است. رقم نادرست ممکن است درست به نظر برسد؛ پس هر عدد را با صفحهٔ اصلی مقایسه کنید.",
+      "ps": "دا متن له انځوره لوستل شوی دی. ناسمه شمېره ښايي سمه ښکاره شي؛ نو هره شمېره له اصلي پاڼې سره پرتله کړئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "factUncertain",
+      "en": "Read from a picture or an unclear line. Compare it with your document.",
+      "fa": "از روی تصویر یا سطری ناواضح خوانده شده است. آن را با سند خود مقایسه کنید.",
+      "ps": "له انځوره یا ناڅرګندې کرښې لوستل شوی. له خپل سند سره یې پرتله کړئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "warnings.numbers_disagree",
+      "en": "Two readings of this page gave different numbers. Check the lines listed below first.",
+      "fa": "دو بار خواندن این صفحه عددهای متفاوتی داد. نخست سطرهای فهرست‌شده در پایین را بررسی کنید.",
+      "ps": "د دې پاڼې دوو لوستنو بېلابېلې شمېرې ورکړې. لومړی لاندې لیست شوې کرښې وګورئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "warnings.numbers_unclear",
+      "en": "Some numbers on this page were hard to read. Check the lines listed below first.",
+      "fa": "خواندن برخی عددهای این صفحه دشوار بود. نخست سطرهای فهرست‌شده در پایین را بررسی کنید.",
+      "ps": "د دې پاڼې د ځینو شمېرو لوستل ستونزمن وو. لومړی لاندې لیست شوې کرښې وګورئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "warnings.missed_lines",
+      "en": "Some printed lines may be missing from this text. Compare it with the original page and add what is missing.",
+      "fa": "ممکن است برخی سطرهای چاپ‌شده در این متن نیامده باشند. آن را با صفحهٔ اصلی مقایسه کنید و بخش‌های جاافتاده را بیفزایید.",
+      "ps": "ښايي ځینې چاپ شوې کرښې په دې متن کې نه وي. له اصلي پاڼې سره یې پرتله کړئ او پاتې برخې ورزیاتې کړئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "shadow",
+      "en": "shadow removal",
+      "fa": "حذف سایه",
+      "ps": "د سیوري لرې کول",
+      "status": "PENDING",
+      "addedInMission41": true
     }
   ],
   "checks": [

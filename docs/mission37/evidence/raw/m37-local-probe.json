@@ -78,9 +78,19 @@
     "ingress": {
       "policy": "ingress",
       "explicit": "198.51.100.23",
-      "noExplicitUsesLeftmostOverwrittenXff": "198.51.100.23",
+      "xffOnlyRejected": null,
       "missingSecret": null,
-      "wrongSecret": null
+      "wrongSecret": null,
+      "authorized": {
+        "withSecret": true,
+        "withoutSecret": false
+      }
+    },
+    "bucket_keys": {
+      "ipv4": "198.51.100.23",
+      "ipv6": "2001:0db8:0001:0002::/64",
+      "ipv6Same64": "2001:0db8:0001:0002::/64",
+      "ipv6Other64": "2001:0db8:0001:0003::/64"
     },
     "invalid_bad_mode": {
       "policy": "off",

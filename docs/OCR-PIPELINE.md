@@ -148,7 +148,7 @@ script-src 'self' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic
 worker-src 'self' blob:; child-src 'self' blob:;
 style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:;
 connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com
-  https://www.googleapis.com https://bursyar-api.onrender.com;
+  https://www.googleapis.com;
 frame-src 'self' https://accounts.google.com https://*.firebaseapp.com;
 object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
 ```

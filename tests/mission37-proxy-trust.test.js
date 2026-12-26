@@ -9,7 +9,7 @@ import {
  createInferenceServer
 } from '../engine/http.js';
 import {
- createRequestLimits,clientAddress,normalizeClientAddress,CLIENT_ADDRESS_MODES,
+ createRequestLimits,clientAddress,clientBucketKey,normalizeClientAddress,ingressAuthorized,CLIENT_ADDRESS_MODES,
  INGRESS_CLIENT_HEADER,INGRESS_SECRET_HEADER
 } from '../engine/request-limits.js';
 import {
@@ -187,9 +187,12 @@ test('ingress mode trusts an address only with the shared secret and rejects spo
  const policy=policyFor({BURSYAR_CLIENT_ADDRESS_MODE:'ingress',BURSYAR_INGRESS_SECRET:SECRET});
  const headers=(extra={})=>({[INGRESS_SECRET_HEADER]:SECRET,...extra});
  assert.equal(clientAddress(req(undefined,headers({[INGRESS_CLIENT_HEADER]:'198.51.100.7'})),policy),'198.51.100.7');
- assert.equal(clientAddress(req('198.51.100.10, 192.0.2.44, 104.23.160.178, 10.25.100.135',headers()),policy),'198.51.100.10','an authenticated Vercel rewrite overwrites XFF with the client entry; Render appends its hops on the right');
- assert.equal(clientAddress(req(' 2001:0DB8:0:0:0:0:0:10 , 10.25.100.135',headers()),policy),'2001:db8::10');
+ assert.equal(clientAddress(req('198.51.100.10, 192.0.2.44, 104.23.160.178, 10.25.100.135',headers()),policy),null,'X-Forwarded-For alone is never a fallback (D-17)');
+ assert.equal(clientAddress(req(' 2001:0DB8:0:0:0:0:0:10 , 10.25.100.135',headers()),policy),null);
  assert.equal(clientAddress(req(undefined,headers({[INGRESS_CLIENT_HEADER]:'::ffff:198.51.100.7'})),policy),'198.51.100.7');
+ assert.equal(clientAddress(req(undefined,headers({[INGRESS_CLIENT_HEADER]:'2001:0DB8:0:0:0:0:0:10'})),policy),'2001:db8::10');
+ assert.equal(ingressAuthorized(req(undefined,headers()),policy),true);
+ assert.equal(ingressAuthorized(req(undefined,{[INGRESS_SECRET_HEADER]:'wrong-secret-0123456789abcdef0123456789'}),policy),false);
  assert.equal(clientAddress(req('198.51.100.10, 10.25.100.135',headers({[INGRESS_CLIENT_HEADER]:'198.51.100.7'})),policy),'198.51.100.7','an explicit client header wins when valid');
  assert.equal(clientAddress(req('198.51.100.10, 10.25.100.135',headers({[INGRESS_CLIENT_HEADER]:'198.51.100.7, 10.0.0.1'})),policy),null,'an invalid explicit header is not silently replaced by another source');
  assert.equal(clientAddress(req('198.51.100.10',headers({[INGRESS_CLIENT_HEADER]:'not-an-ip'})),policy),null);
@@ -212,6 +215,12 @@ test('addresses normalize to one canonical bucket key per real address',()=>{
  assert.equal(normalizeClientAddress(' 2001:db8::1 '),'2001:db8::1');
  assert.equal(normalizeClientAddress('::FFFF:198.51.100.7'),'198.51.100.7');
  assert.equal(normalizeClientAddress('198.51.100.7'),'198.51.100.7');
+ assert.equal(clientBucketKey('198.51.100.7'),'198.51.100.7');
+ assert.equal(clientBucketKey('::ffff:198.51.100.7'),'198.51.100.7');
+ assert.equal(clientBucketKey('2001:db8:1:2::1'),'2001:0db8:0001:0002::/64');
+ assert.equal(clientBucketKey('2001:db8:1:2:ffff:ffff:ffff:ffff'),'2001:0db8:0001:0002::/64');
+ assert.equal(clientBucketKey('2001:db8:1:3::1'),'2001:0db8:0001:0003::/64');
+ assert.equal(clientBucketKey('not-an-address'),null);
  for(const bad of ['', ' ', 'unknown', '198.51.100.7:80', '[2001:db8::1]', 'fe80::1%eth0', '0.0.0.0', '::', '224.0.0.1', '255.255.255.255', '198.51.100.7, 198.51.100.8', null, 123, 'a'.repeat(65)]) assert.equal(normalizeClientAddress(bad),null,JSON.stringify(bad));
 });
 
@@ -239,6 +248,7 @@ test('proxied mode separates students behind one proxy and applies the address b
   assert.equal((await limited.json()).code,'rate_limited');
   assert.ok(logs.some(record=>record.scope==='address'));
   assert.equal((await call('bob','/api/documents',{headers:{'x-forwarded-for':chain(OTHER_CLIENT)}})).status,200,'a different student behind the same proxies is not collapsed');
+  assert.equal((await call('carol','/api/documents',{headers:{'x-forwarded-for':chain(CLIENT)}})).status,200,'a valid student behind the exhausted shared address is still admitted (D-19)');
   assert.equal((await call('alice','/api/documents',{headers:{'x-forwarded-for':chain('198.51.100.12')}})).status,200);
  });
  await withServer({...env,BURSYAR_LIMIT_ANONYMOUS_PER_MINUTE:'60'},async({call,logs})=>{
@@ -263,12 +273,19 @@ test('proxied mode separates students behind one proxy and applies the address b
  });
 });
 
-test('ingress mode applies the address bucket only with the shared secret',async()=>{
+test('ingress mode refuses direct requests without the secret and requires the explicit client header',async()=>{
  const env={BURSYAR_CLIENT_ADDRESS_MODE:'ingress',BURSYAR_INGRESS_SECRET:SECRET,BURSYAR_LIMIT_ADDRESS_FAILURES_PER_MINUTE:'10',BURSYAR_LIMIT_ANONYMOUS_PER_MINUTE:'600'};
  await withServer(env,async({call,logs})=>{
+  // D-14: every direct request without the ingress secret is refused, before
+  // authentication, address-bucket work or health disclosure.
+  const direct=await call('alice','/api/documents');
+  assert.equal(direct.status,403,'a valid student direct request is refused without the secret');
+  assert.equal((await direct.json()).code,'ingress_required');
+  assert.equal((await call('bad0','/api/documents')).status,403);
+  assert.equal((await call(null,'/health')).status,403,'health is also behind the ingress in this mode');
   for(let i=0;i<11;i++){
    const response=await call(`bad${i}`,'/api/documents',{headers:{'x-forwarded-for':'198.51.100.10, 192.0.2.44',[INGRESS_CLIENT_HEADER]:'203.0.113.220',[INGRESS_SECRET_HEADER]:'wrong-secret-0123456789abcdef0123456789'}});
-   assert.equal(response.status,401,'a wrong secret cannot create or hit an address bucket');
+   assert.equal(response.status,403,'a wrong secret cannot create or hit an address bucket');
   }
   assert.ok(!logs.some(record=>record.scope==='address'));
   const secure=client=>({headers:{[INGRESS_SECRET_HEADER]:SECRET,[INGRESS_CLIENT_HEADER]:client}});
@@ -276,9 +293,24 @@ test('ingress mode applies the address bucket only with the shared secret',async
   const limited=await call('bad10','/api/documents',secure('198.51.100.10'));
   assert.equal(limited.status,429);
   assert.equal((await call('bob','/api/documents',secure('198.51.100.11'))).status,200);
-  const viaVercel=client=>({headers:{[INGRESS_SECRET_HEADER]:SECRET,'x-forwarded-for':`${client}, 192.0.2.44, 104.23.160.178, 10.25.100.135`}});
-  assert.equal((await call('bad0','/api/documents',viaVercel('198.51.100.10'))).status,429,'the explicit header and the Vercel rewrite resolve to the same client bucket');
-  assert.equal((await call('bad','/api/documents',viaVercel('198.51.100.12'))).status,401,'a new client gets a fresh bucket');
+  assert.equal((await call('carol','/api/documents',secure('198.51.100.10'))).status,200,'a valid student behind the exhausted shared address is still admitted (D-19)');
+  // D-17: X-Forwarded-For without the explicit client header resolves no
+  // address, so it can neither create nor hit the shared bucket.
+  const viaXff=client=>({headers:{[INGRESS_SECRET_HEADER]:SECRET,'x-forwarded-for':`${client}, 192.0.2.44, 104.23.160.178, 10.25.100.135`}});
+  for(let i=0;i<11;i++)assert.equal((await call(`badxff${i}`,'/api/documents',viaXff('198.51.100.10'))).status,401,'XFF without the explicit header never reaches the address bucket');
+  assert.equal((await call('bad','/api/documents',secure('198.51.100.12'))).status,401,'a new client gets a fresh bucket');
+ });
+});
+
+test('IPv6 failures share one bucket per /64 and keep separate /64 networks apart',async()=>{
+ const env={BURSYAR_CLIENT_ADDRESS_MODE:'ingress',BURSYAR_INGRESS_SECRET:SECRET,BURSYAR_LIMIT_ADDRESS_FAILURES_PER_MINUTE:'10',BURSYAR_LIMIT_ANONYMOUS_PER_MINUTE:'600'};
+ const secure=client=>({headers:{[INGRESS_SECRET_HEADER]:SECRET,[INGRESS_CLIENT_HEADER]:client}});
+ await withServer(env,async({call,logs})=>{
+  for(let i=0;i<10;i++)assert.equal((await call(`bad${i}`,'/api/documents',secure(`2001:db8:1:2::${i+1}`))).status,401);
+  assert.equal((await call('bad10','/api/documents',secure('2001:db8:1:2::ffff'))).status,429,'another address in the same /64 is limited (D-18)');
+  assert.equal((await call('bad11','/api/documents',secure('2001:db8:1:3::1'))).status,401,'a different /64 has its own bucket');
+  assert.equal((await call('carol','/api/documents',secure('2001:db8:1:2::200'))).status,200,'a valid student in the limited /64 is still admitted (D-19)');
+  assert.ok(logs.some(record=>record.scope==='address'));
  });
 });
 

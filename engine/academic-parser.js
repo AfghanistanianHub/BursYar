@@ -206,7 +206,10 @@ export function parseAcademicLine(rawLine) {
   const localGpa = LOCALIZED_GPA.exec(normalizedDigits);
   if (localGpa) {
     const gpa = Number(localGpa[1]), scale = Number(localGpa[2]);
-    if (gpa <= scale) add({field: 'gpa', value: {gpa, scale}, uncertain: respelled});
+    // A value that needed digit or decimal-separator normalisation is a
+    // tolerant match and must stay flagged for human review (D-21). The exact
+    // localized form keeps the non-uncertain result.
+    if (gpa <= scale) add({field: 'gpa', value: {gpa, scale}, uncertain: respelled || normalizedDigits !== localizedLine});
   }
 
   add(parseLanguageTest(line, exactLine));
