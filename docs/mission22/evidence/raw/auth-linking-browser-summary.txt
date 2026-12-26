@@ -1,0 +1,1 @@
+36 linking and collision recovery checks passed in English and Dari with simulated Firebase outcomes.

@@ -1,0 +1,75 @@
+npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> bursyar-web@1.0.0 test:mission27-browser
+> node verification/mission27-hosted-functional-browser.mjs
+
+PASS M27-01-saved-before-dashboard server starts empty before any dashboard work
+PASS M27-01-account-scope-not-started account scope not initialized before Saved
+PASS M27-01-saved-first-route-syncs ids=["chevening-2027"]
+PASS M27-01-no-assessments-visit identity resolved for Saved
+PASS M27-01-no-errors  
+PASS M27-02-setup-two-saved ["chevening-2027","gates-cambridge-2027"]
+PASS M27-02-erase-accepted status=200 erasedAt=2026-12-23T05:05:33.212Z
+PASS M27-02-prompt-before-any-write server=[]
+PASS M27-02-local-list-preserved-for-choice Chevening Scholarship 2027/28 — UK government fully-funded master's
+
+Applications for 2027/28 opened in August 2026 and 
+PASS M27-02-explicit-keep-syncs-local-list ["chevening-2027","gates-cambridge-2027","nyuad-2027"]
+PASS M27-02-fresh-erase-setup status=200
+PASS M27-02-fresh-post-erasure-save-syncs NYU Abu Dhabi — Undergraduate Admission 2027 (need-based aid)
+PASS M27-02-no-errors 
+PASS M27-02-discard-erase-accepted status=200
+PASS M27-02-prompt-fa-rtl gap=16px
+PASS M27-02-discard-not-written-before-choice server=[]
+PASS M27-02-explicit-discard-clears-local-only local=0 server=0
+PASS M27-02-discard-no-errors 
+PASS M27-02-ps-erase-accepted status=200
+PASS M27-02-ps-erasure-date-is-pashto ستاسو د حساب معلومات په سرور کې په ۲ مرغومی ۱۴۰۵، ۰۵:۰۵ نېټه ړنګ شول. په دې وسیله کې لا هغه ساتل شوي بورسونه شته چې په سرور کې نشته. موږ نشو کولی وپېژنو چې دوی 
+PASS M27-02-ps-prompt-rtl gap=16px
+PASS M27-02-ps-discard-not-written-before-choice server=[]
+PASS M27-02-ps-discard-clears-local-only server=0
+PASS M27-02-ps-discard-no-errors 
+PASS M27-03-en-cooldown status=Too many attempts. Wait a few minutes, then try again.
+PASS M27-03-en-direction en
+PASS M27-03-en-check-cooldown status=Too many attempts. Wait a few minutes, then try again.
+PASS M27-03-en-no-errors 
+PASS M27-03-fa-cooldown status=تلاش‌ها زیاد بود. چند دقیقه صبر کنید و دوباره تلاش کنید.
+PASS M27-03-fa-direction fa
+PASS M27-03-fa-check-cooldown status=تلاش‌ها زیاد بود. چند دقیقه صبر کنید و دوباره تلاش کنید.
+PASS M27-03-fa-no-errors 
+PASS M27-03-ps-cooldown status=هڅې ډېرې شوې. څو دقیقې صبر وکړئ، بیا هڅه وکړئ.
+PASS M27-03-ps-direction ps
+PASS M27-03-ps-check-cooldown status=هڅې ډېرې شوې. څو دقیقې صبر وکړئ، بیا هڅه وکړئ.
+PASS M27-03-ps-no-errors 
+PASS M27-06-unverified-no-private-actions no private writes
+PASS M27-06-unverified-distinct-copy unverified
+PASS M27-06-unverified-no-errors 
+PASS M27-06-not_enrolled-no-private-actions no private writes
+PASS M27-06-not_enrolled-distinct-copy not_enrolled
+PASS M27-06-not_enrolled-no-errors 
+PASS M27-06-account-switch-checking-hides-private writes=0
+PASS M27-06-account-switch-settled-closed  
+PASS M27-06-account-switch-account-route-checking writes=0
+PASS M27-06-account-switch-account-route-settled  
+PASS M27-04-render-progress Rendering scan page 1 of 1…
+PASS M27-04-render-cancel-cleanup {"getPage":1,"render":1,"cleanup":1,"destroy":1}
+PASS M27-04-ocr-progress-and-cancel Reading scan page 1 of 1… trace={"getPage":1,"render":1,"worker":1,"ocr":1,"cleanup":1,"terminated":1,"destroy":1}
+PASS M27-04-no-writes-on-cancel 
+PASS M27-07-preview-notice-once count=1
+PASS M27-07-preview-actions-wrapper two actions in shared flex row
+PASS M27-04-ocr-success-cleanup {"getPage":1,"render":1,"worker":1,"ocr":1,"cleanup":1,"terminated":1,"destroy":1}
+PASS M27-07-plural-pages "Extracted 2 of 2 pages (2 text layer, 0 OCR)."
+PASS M27-07-fa-rtl-spacing dir=rtl gap=8.0
+PASS M27-07-fa-localized-singular "۱ از ۱ صفحه استخراج شد (۰ از لایهٔ متن، ۱ با OCR)."
+PASS M27-07-ps-rtl-spacing dir=rtl gap=8.0
+PASS M27-07-ps-localized-singular "له ۱ پاڼې څخه ۱ پاڼه ایستل شوې (۰ د متن پرت، ۱ په OCR)."
+PASS M27-04/07-no-errors  writes=
+PASS M27-05-en-password-message "This PDF is password-protected. Remove the password or export an unlocked copy, "
+PASS M27-05-corrupt-not-password "Invalid or unsupported PDF file."
+PASS M27-07-verified-return-url {"registered":{"url":"http://127.0.0.1:5173/#dashboard/account"}}
+PASS M27-05-en-no-writes  
+PASS M27-05-fa-password-message "این PDF با گذرواژه محافظت می‌شود. گذرواژه را حذف کنید یا نسخهٔ بدون قفل صادر کنی"
+PASS M27-05-fa-no-writes  
+PASS M27-05-ps-password-message "دا PDF په تېرنوسه خوندي دی. تېرنوسه لرې کړئ یا بې قفلې کاپي جوړه کړئ، بیا بیا هڅ"
+PASS M27-05-ps-no-writes  
+MISSION 27 HOSTED FUNCTIONAL BROWSER PASSED (67 checks, 17 screenshots)

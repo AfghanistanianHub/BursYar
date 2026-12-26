@@ -52,7 +52,9 @@ test('main shell wires localized copy and page metadata', () => {
   const main = shellSource();
   assert.match(main, /welcome\.understandNote/);
   assert.match(main, /const welcome=\{/);
-  assert.match(main, /new Intl\.NumberFormat\(state\.language\)/);
+  // Counts go through the shared number formatter so Pashto never falls back to
+  // Latin digits (Mission 26 defect M26-D08).
+  assert.match(main, /localizedNumberFormat\(state\.language/);
   assert.match(main, /class="empty-note"/);
   assert.match(main, /document\.title=/);
   assert.match(main, /meta\[name="description"\]/);

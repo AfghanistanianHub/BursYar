@@ -1,0 +1,135 @@
+[document-review-browser] m25-review-browser.log (3 lines)
+en: invalid files blocked before network; explicit correction/rejection/acceptance, provenance, reload, deletion, duplicate guard, errors and axe passed; no inference
+fa: invalid files blocked before network; explicit correction/rejection/acceptance, provenance, reload, deletion, duplicate guard, errors and axe passed; no inference
+ps: invalid files blocked before network; explicit correction/rejection/acceptance, provenance, reload, deletion, duplicate guard, errors and axe passed; no inference
+
+[document-library-browser] m25-library-browser.log (20 lines)
+PASS LIB-DELETE-GONE status=404
+PASS LIB-PRIVACY-NO-EXFIL no off-origin writes
+LIBRARY REGRESSION PASSED
+
+[local-pdf-browser] m25-local-pdf.log (13 lines)
+PASS rotated PDF pages
+PASS >48 KB extracted text rejected without truncation
+PASS 50-page cap / 51-page rejection / signature limits; zero external requests
+
+[document-ocr-integration] m25-ocr.log (67 lines)
+PASS 14-model-first-party /ocr/lang/eng.traineddata.gz
+PASS 14-offline-txt TXT saves without CDN
+OCR REAL-INTEGRATION PASSED
+
+[document-preview-browser] m25-document-preview-browser-fix.log (1 lines)
+PDF/image preview consent gate passed across en/fa/ps
+
+[dashboard-browser] m25-dashboard-browser-fix.log (1 lines)
+Dashboard browser checks passed
+
+[dashboard-visual] m25-dashboard-visual.log (7 lines)
+1:52:46 AM [vite] (client) page reload verification/artifacts/dashboard-matrix/sheet-home-ps.html
+1:52:46 AM [vite] (client) page reload verification/artifacts/dashboard-matrix/sheet-routes-ps.html
+{"event":"dashboard_visual_matrix","shots":108,"failures":[],"errors":[],"files":122}
+
+[mission24-remediation-browser] m25-mission24-remediation-browser.log (7 lines)
+PASS legacy-backend-guidance — 21440-byte extraction rejected by simulated old 12 KB backend; localized guidance shown; selecting pages 1-3 saved successfully with explicit partial provenance
+PASS edited-preview-provenance — length-changing preview edit saved successfully with explicit provenance-cleared notice; stored document has no stale pageProvenance or page-number claims
+MISSION 24 PDF UI CHECKS PASSED
+
+[mission24-widths-browser] m25-mission24-widths-browser.log (28 lines)
+PASS ps 1440px — no overflow, axe 0, RTL/LTR ok, page input LTR
+PASS ps 1920px — no overflow, axe 0, RTL/LTR ok, page input LTR
+MISSION 24 WIDTHS AND ACCESSIBILITY PASSED
+
+[animation-accessibility] m25-animation-accessibility.log (1 lines)
+{"event":"animation_accessibility","passed":true,"cases":6}
+
+[responsive-probe] m25-responsive-probe.log (35 lines)
+PASS ps 1920×1080 lang=ps dir=rtl docOver=0 bodyOver=0 navGaps=30,30,30 extras=none errors=none transcript=fits navigation=present
+All viewport and locale combinations passed.
+
+[public-route-matrix] m25-public-route-matrix.log (1 lines)
+{"event":"public_route_visual_matrix","routes":4,"locales":3,"widths":9,"zoom200":"1024/1440","screenshots":108,"wcag":"2.2 AA automated axe; keyboard, labels, targets, reflow, reduced motion, heading wrapping, filter labels, manual-profile Back and dialog focus checked; no assistive technology test"}
+
+[document-production-gate-browser] m25-document-production-gate-browser.log (22 lines)
+PASS PROD-BAD-EXT "Use a UTF-8 TXT, PDF, PNG, or JPEG document."
+PASS PROD-NEGATIVE-NO-WRITE writes=2
+PRODUCTION GATE PASSED
+
+[audit-remediation-browser] m25-audit-remediation-browser.log (1 lines)
+{"event":"audit_remediation_browser","passed":true,"base":"http://127.0.0.1:3006"}
+
+[pathfinder-map-browser] m25-pathfinder-map-browser.log (3 lines)
+en 5 nodes, lazy loading, linked disclosure
+fa 5 nodes, lazy loading, linked disclosure
+ps 5 nodes, lazy loading, linked disclosure
+
+[typography-probe] m25-typography-probe.log (5 lines)
+  "cases": 6,
+  "externalFontRequests": []
+}
+
+[auth-feedback-browser] m25-auth-feedback-browser.log (1 lines)
+24 localized sign-in feedback cases passed with simulated Firebase outcomes.
+
+[auth-linking-browser] m25-auth-linking-browser.log (1 lines)
+36 linking and collision recovery checks passed in English and Dari with simulated Firebase outcomes.
+
+[signed-out-browser] m25-signed-out-browser.log (4 lines)
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+{"event":"signed_out_browser","passed":true,"modes":["signedOut","notConfigured","offline"],"languages":["en","fa","ps"],"disabledTextButtons":3}
+
+[research-browser] m25-research-browser.log (3 lines)
+en: search, save, reload, export, clear, strict filters, mobile layout, axe passed; zero POST requests
+fa: search, save, reload, export, clear, strict filters, mobile layout, axe passed; zero POST requests
+ps: search, save, reload, export, clear, strict filters, mobile layout, axe passed; zero POST requests
+
+[semantic-search-cancellation] m25-semantic-search-cancellation.log (1 lines)
+Semantic cancellation on query, filter and language changes; immediate retry and keyword fallback passed.
+
+[plan-tasks-browser] m25-plan-tasks-browser.log (7 lines)
+PASS ps desktop
+PASS ps mobile
+Plan task browser checks passed
+
+[empty-plan-browser] m25-empty-plan-browser.log (11 lines)
+PASS ps 320
+PASS typing during sync
+Empty plan browser checks passed
+
+[test-journey-audit] m25-journey-audit-final.log (51 lines)
+PASS N01 no page renders a broken SVG icon or logs a console error — no malformed icon paths; no console errors
+40 passed, 0 failed, 4 observation(s); console errors: 0
+
+[test-evaluation] m25-evaluation.log (6 lines)
+> node verification/evaluate.mjs
+{"mode":"OFFLINE_EXCERPT_FIXTURES_NOT_LIVE_META","liveMetaVerified":false,"semanticModelAccuracyEvaluated":false,"coverage":"six source-derived fixtures, six synthetic uncertainty fixtures, plus eight synthetic Oxford policy scenarios, each in en/fa/ps; mocked interpretations; no semantic model accuracy claim","checks":60,"passed":true,"results":[{"case":"oxford-current-student-exclusion","language":"en","status":"unknown","sourceDigest":"dc4d8d7c0abff227e34fc14d1b7e007dea723c7338496a06fcac049674d131ca","passed":true},{"case":"oxford-current-student-exclusion","language":"fa","status":"unknown","sourceDigest":"dc4d8d7c0abff227e34fc14d1b7e007dea723c7338496a06fcac049674d131ca","passed":true},{"case":"oxford-current-student-exclusion","language":"ps","status":"unknown","sourceDigest":"dc4d8d7c0abff227e34fc14d1b7e007dea723c7338496a06fcac049674d131ca","passed":true},{"case":"chevening-post-degree-work","language":"en","status":"unknown","sourceDigest":"b34dda3f9442f3474ebc6b1823b70c2d76e940512c2b055c878abfe94a791820","passed":true},{"case":"chevening-post-degree-work","language":"fa","status":"unknown","sourceDigest":"b34dda3f9442f3474ebc6b1823b70c2d76e940512c2b055c878abfe94a791820","passed":true},{"case":"chevening-post-degree-work","language":"ps","status":"unknown","sourceDigest":"b34dda3f9442f3474ebc6b1823b70c2d76e940512c2b055c878abfe94a791820","passed":true},{"case":"toronto-pearson-nomination","language":"en","status":"unknown","sourceDigest":"b9e3aa694ce321534206a32e448d1b9096cacd71c88f5b49190dc153b8744285","passed":true},{"case":"toronto-pearson-nomination","language":"fa","status":"unknown","sourceDigest":"b9e3aa694ce321534206a32e448d1b9096cacd71c88f5b49190dc153b8744285","passed":true},{"case":"toronto-pearson-nomination","language":"ps","status":"unknown","sourceDigest":"b9e3aa694ce321534206a32e448d1b9096cacd71c88f5b49190dc153b8744285","passed":true},{"case":"eth-esop-top-ten-percent","language":"en","status":"unknown","sourceDigest":"d88f83422ee4ba9b3dedabb791d79880df46143bc40629ba37456868e2c608dd","passed":true},{"case":"eth-esop-top-ten-percent","language":"fa","status":"unknown","sourceDigest":"d88f83422ee4ba9b3dedabb791d79880df46143bc40629ba37456868e2c608dd","passed":true},{"case":"eth-esop-top-ten-percent","language":"ps","status":"unknown","sourceDigest":"d88f83422ee4ba9b3dedabb791d79880df46143bc40629ba37456868e2c608dd","passed":true},{"case":"melbourne-graduate-research-entry","language":"en","status":"unknown","sourceDigest":"5a841783e6351e52f3528028c0c09463132f92d8a6d6b96c79aa93d91c6b453d","passed":true},{"case":"melbourne-graduate-research-entry","language":"fa","status":"unknown","sourceDigest":"5a841783e6351e52f3528028c0c09463132f92d8a6d6b96c79aa93d91c6b453d","passed":true},{"case":"melbourne-graduate-research-entry","language":"ps","status":"unknown","sourceDigest":"5a841783e6351e52f3528028c0c09463132f92d8a6d6b96c79aa93d91c6b453d","passed":true},{"case":"cambridge-nationality-and-enrolment","language":"en","status":"unknown","sourceDigest":"1058fe87f9c371ed70d6a6c6681c1ed5c34d49f70d216aa76b08d92e565f24b3","passed":true},{"case":"cambridge-nationality-and-enrolment","language":"fa","status":"unknown","sourceDigest":"1058fe87f9c371ed70d6a6c6681c1ed5c34d49f70d216aa76b08d92e565f24b3","passed":true},{"case":"cambridge-nationality-and-enrolment","language":"ps","status":"unknown","sourceDigest":"1058fe87f9c371ed70d6a6c6681c1ed5c34d49f70d216aa76b08d92e565f24b3","passed":true},{"case":"synthetic-conditional-degree","language":"en","status":"unknown","sourceDigest":"34f09a32d697649b84f901e448e16266c24193c5de03f002a4adeed5018ce734","passed":true},{"case":"synthetic-conditional-degree","language":"fa","status":"unknown","sourceDigest":"34f09a32d697649b84f901e448e16266c24193c5de03f002a4adeed5018ce734","passed":true},{"case":"synthetic-conditional-degree","language":"ps","status":"unknown","sourceDigest":"34f09a32d697649b84f901e448e16266c24193c5de03f002a4adeed5018ce734","passed":true},{"case":"synthetic-vague-gpa","language":"en","status":"unknown","sourceDigest":"7f8cd832e617e122e8ac106ee6b97063724f78b0fb2a604de365170e54471f41","passed":true},{"case":"synthetic-vague-gpa","language":"fa","status":"unknown","sourceDigest":"7f8cd832e617e122e8ac106ee6b97063724f78b0fb2a604de365170e54471f41","passed":true},{"case":"synthetic-vague-gpa","language":"ps","status":"unknown","sourceDigest":"7f8cd832e617e122e8ac106ee6b97063724f78b0fb2a604de365170e54471f41","passed":true},{"case":"synthetic-work-exemption","language":"en","status":"unknown","sourceDigest":"653b7e341273ff87a05f73d192c94d77eac6319a121b94ce7bb5ae6754ce09c8","passed":true},{"case":"synthetic-work-exemption","language":"fa","status":"unknown","sourceDigest":"653b7e341273ff87a05f73d192c94d77eac6319a121b94ce7bb5ae6754ce09c8","passed":true},{"case":"synthetic-work-exemption","language":"ps","status":"unknown","sourceDigest":"653b7e341273ff87a05f73d192c94d77eac6319a121b94ce7bb5ae6754ce09c8","passed":true},{"case":"synthetic-full-time-study","language":"en","status":"unknown","sourceDigest":"a92a927aeade789411ae854d23f54414eb3d8eed8f3af825ad3a7d6d85168aa8","passed":true},{"case":"synthetic-full-time-study","language":"fa","status":"unknown","sourceDigest":"a92a927aeade789411ae854d23f54414eb3d8eed8f3af825ad3a7d6d85168aa8","passed":true},{"case":"synthetic-full-time-study","language":"ps","status":"unknown","sourceDigest":"a92a927aeade789411ae854d23f54414eb3d8eed8f3af825ad3a7d6d85168aa8","passed":true},{"case":"synthetic-residency","language":"en","status":"unknown","sourceDigest":"f755b9e9d4c54c3dd9b9442127a131b0d3986cce21008bbc7cf3284c7cd3c41a","passed":true},{"case":"synthetic-residency","language":"fa","status":"unknown","sourceDigest":"f755b9e9d4c54c3dd9b9442127a131b0d3986cce21008bbc7cf3284c7cd3c41a","passed":true},{"case":"synthetic-residency","language":"ps","status":"unknown","sourceDigest":"f755b9e9d4c54c3dd9b9442127a131b0d3986cce21008bbc7cf3284c7cd3c41a","passed":true},{"case":"synthetic-course-deadline","language":"en","status":"unknown","sourceDigest":"b124c2194836fad248bd25157055363b37c2bb57082bd15dd14e91a45d685aac","passed":true},{"case":"synthetic-course-deadline","language":"fa","status":"unknown","sourceDigest":"b124c2194836fad248bd25157055363b37c2bb57082bd15dd14e91a45d685aac","passed":true},{"case":"synthetic-course-deadline","language":"ps","status":"unknown","sourceDigest":"b124c2194836fad248bd25157055363b37c2bb57082bd15dd14e91a45d685aac","passed":true},{"case":"oxford-deferred-offer","language":"en","status":"not_met","sourceDigest":"d568dbc865c7abdb68d1ab09b5450b1a9851a1c6379bf7c56e32fb3548559cb7","syntheticComposition":true,"passed":true},{"case":"oxford-deferred-offer","language":"fa","status":"not_met","sourceDigest":"d568dbc865c7abdb68d1ab09b5450b1a9851a1c6379bf7c56e32fb3548559cb7","syntheticComposition":true,"passed":true},{"case":"oxford-deferred-offer","language":"ps","status":"not_met","sourceDigest":"d568dbc865c7abdb68d1ab09b5450b1a9851a1c6379bf7c56e32fb3548559cb7","syntheticComposition":true,"passed":true},{"case":"oxford-continuing-degree","language":"en","status":"not_met","sourceDigest":"d568dbc865c7abdb68d1ab09b5450b1a9851a1c6379bf7c56e32fb3548559cb7","syntheticComposition":true,"passed":true},{"case":"oxford-continuing-degree","language":"fa","status":"not_met","sourceDigest":"d568dbc865c7abdb68d1ab09b5450b1a9851a1c6379bf7c56e32fb3548559cb7","syntheticComposition":true,"passed":true},{"case":"oxford-continuing-degree","language":"ps","status":"not_met","sourceDigest":"d568dbc865c7abdb68d1ab09b5450b1a9851a1c6379bf7c56e32fb3548559cb7","syntheticComposition":true,"passed":true},{"case":"oxford-enumerated-exclusions-not-reported","language":"en","status":"met","sourceDigest":"d568dbc865c7abdb68d1ab09b5450b1a9851a1c6379bf7c56e32fb3548559cb7","syntheticComposition":true,"passed":true},{"case":"oxford-enumerated-exclusions-not-reported","language":"fa","status":"met","sourceDigest":"d568dbc865c7abdb68d1ab09b5450b1a9851a1c6379bf7c56e32fb3548559cb7","syntheticComposition":true,"passed":true},{"case":"oxford-enumerated-exclusions-not-reported","language":"ps","status":"met","sourceDigest":"d568dbc865c7abdb68d1ab09b5450b1a9851a1c6379bf7c56e32fb3548559cb7","syntheticComposition":true,"passed":true},{"case":"oxford-status-missing","language":"en","status":"unknown","sourceDigest":"d568dbc865c7abdb68d1ab09b5450b1a9851a1c6379bf7c56e32fb3548559cb7","syntheticComposition":true,"passed":true},{"case":"oxford-status-missing","language":"fa","status":"unknown","sourceDigest":"d568dbc865c7abdb68d1ab09b5450b1a9851a1c6379bf7c56e32fb3548559cb7","syntheticComposition":true,"passed":true},{"case":"oxford-status-missing","language":"ps","status":"unknown","sourceDigest":"d568dbc865c7abdb68d1ab09b5450b1a9851a1c6379bf7c56e32fb3548559cb7","syntheticComposition":true,"passed":true},{"case":"oxford-course-deadline-unclear","language":"en","status":"unknown","sourceDigest":"56ec432a4ed193b67c9d821ea803e093ac9edbbc3c9e5b4112e9f368130e8cc2","syntheticComposition":true,"passed":true},{"case":"oxford-course-deadline-unclear","language":"fa","status":"unknown","sourceDigest":"56ec432a4ed193b67c9d821ea803e093ac9edbbc3c9e5b4112e9f368130e8cc2","syntheticComposition":true,"passed":true},{"case":"oxford-course-deadline-unclear","language":"ps","status":"unknown","sourceDigest":"56ec432a4ed193b67c9d821ea803e093ac9edbbc3c9e5b4112e9f368130e8cc2","syntheticComposition":true,"passed":true},{"case":"oxford-guideline-is-not-hard-threshold","language":"en","status":"unknown","sourceDigest":"71b8e21a11a784ba9b811b037d6086c934063bad8f58946fe2377ad8bef6bc77","syntheticComposition":true,"passed":true},{"case":"oxford-guideline-is-not-hard-threshold","language":"fa","status":"unknown","sourceDigest":"71b8e21a11a784ba9b811b037d6086c934063bad8f58946fe2377ad8bef6bc77","syntheticComposition":true,"passed":true},{"case":"oxford-guideline-is-not-hard-threshold","language":"ps","status":"unknown","sourceDigest":"71b8e21a11a784ba9b811b037d6086c934063bad8f58946fe2377ad8bef6bc77","syntheticComposition":true,"passed":true},{"case":"oxford-contradictory-exclusion","language":"en","status":"unknown","sourceDigest":"344580a78137a2f393e592508d928ac14e33fc73dc6508a18cc9b951ffafcff8","syntheticComposition":true,"passed":true},{"case":"oxford-contradictory-exclusion","language":"fa","status":"unknown","sourceDigest":"344580a78137a2f393e592508d928ac14e33fc73dc6508a18cc9b951ffafcff8","syntheticComposition":true,"passed":true},{"case":"oxford-contradictory-exclusion","language":"ps","status":"unknown","sourceDigest":"344580a78137a2f393e592508d928ac14e33fc73dc6508a18cc9b951ffafcff8","syntheticComposition":true,"passed":true},{"case":"oxford-immutable-counterfactual","language":"en","status":"not_met","sourceDigest":"d568dbc865c7abdb68d1ab09b5450b1a9851a1c6379bf7c56e32fb3548559cb7","syntheticComposition":true,"passed":true},{"case":"oxford-immutable-counterfactual","language":"fa","status":"not_met","sourceDigest":"d568dbc865c7abdb68d1ab09b5450b1a9851a1c6379bf7c56e32fb3548559cb7","syntheticComposition":true,"passed":true},{"case":"oxford-immutable-counterfactual","language":"ps","status":"not_met","sourceDigest":"d568dbc865c7abdb68d1ab09b5450b1a9851a1c6379bf7c56e32fb3548559cb7","syntheticComposition":true,"passed":true}]}
+
+[test-emulator] m25-test-emulator.log (55 lines)
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+[test-auth-emulator] m25-auth-emulator.log (17 lines)
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+[test-auth-browser] m25-auth-browser.log (23 lines)
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+[test-auth-mission22-browser] m25-auth-mission22.log (17 lines)
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+[test-ai-consent-browser] m25-ai-consent.log (14 lines)
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+[test-workspace] m25-workspace.log (231 lines)
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

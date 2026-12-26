@@ -1,13 +1,21 @@
 import {dashboardCopy, requirementStateCopy} from './dashboard-copy.js';
 import {mountPersonalDetails} from './personal-details.js';
+import {mountAccountSecurity} from './account-security.js';
+import {authText} from './auth-copy.js';
 import {formatLocalizedDate} from './localized-date.js';
+import {localizedNumberFormat} from './localized-number.js';
 import {documentLibrarySnapshot, mountDocuments, openPendingDocument} from './documents.js';
 import {buildReadiness, recommendLeads} from './dashboard-progress.js';
 import {loadProfile, profileSnapshot, subscribeProfile} from './profile-cache.js';
 import {researchScholarships, researchSourceUrl} from './research-catalog.js';
-import {getSavedResearchIds,clearSavedResearch} from './research-explorer.js';
+import {getSavedResearchIds,clearSavedResearch,syncResearchSaved} from './research-explorer.js';
 import {mountVerifications} from './verifications.js';
 import {getInferenceToken} from './auth.js';
+import {betaText} from './public-beta-copy.js';
+import {rateLimitText} from './rate-limit-copy.js';
+import {legalRoutes,legalLinkCopy} from './legal-routes.js';
+import {isLegalTextApproved} from '../engine/legal-status.js';
+import {actionLabel,authState,capabilityOutcome,describeAuthOutcome,subscribeAuthStatus} from './auth-status.js';
 import {documentRequest} from './document-request.js';
 import {accountId, awaitAccount, onAccountChange} from './account-scope.js';
 import {buildAssessmentPlan, planProgress, reassess, requirementState, SOURCE_PLAN_PREFIX } from './assessment-plan.js';
@@ -45,6 +53,8 @@ import {dashboardRoutes as routes, isDashboardRoute, journeyReviewRoute} from '.
 export {isDashboardRoute};
 const lastPlanSync = new Map();
 const autoPlanSync = new Set();
+const lastSavedSync = new Map();
+const autoSavedSync = new Set();
 // Links written for the public tools page, resolved to the dashboard view that
 // holds the same tool. `mount` is the lazy module that fills it.
 const toolLinks = {
@@ -57,6 +67,8 @@ const toolLinks = {
  '#documents-mount': {route:'documents', target:'#documents-mount', mount:'workspace'},
  '#profile-mount': {route:'documents', target:'#profile-mount', mount:'workspace'},
  '#academic-evidence-mount': {route:'documents', target:'#academic-evidence-mount', mount:'workspace'},
+ '#academic-profile-mount': {route:'documents', target:'#academic-profile-mount', mount:'workspace'},
+ '#language-profile-mount': {route:'documents', target:'#language-profile-mount', mount:'workspace'},
  '#/prepare': {route:'documents', target:'#profile-mount', mount:'workspace'}
 };
 // Evidence a student can supply themselves, and the tool that records it. The
@@ -66,10 +78,17 @@ const evidenceTool = {
  academic_record:'#documents-mount', status_document:'#profile-mount'
 };
 const toolsByRoute = {
- documents:['#documents-mount','#profile-mount','#academic-evidence-mount'],
+ documents:['#documents-mount','#profile-mount','#academic-evidence-mount','#academic-profile-mount','#language-profile-mount'],
  assessments:['#assistant','#local-workflow-mount','#eligibility-mount','#next-steps']
 };
-export function mountStudentDashboard(root, {language, brand, languageLabel, skipLabel, getStatus, ensure = () => Promise.resolve(), getDisplayName = () => '', onLeave = () => {}}) {
+// A document correction changes the profile the plans were assessed against.
+// The reader emits one event; the plan list's own recheck button performs the
+// re-evaluation, so there is exactly one implementation of that request.
+document.addEventListener('bursyar:reassess', () => {
+ const button = document.querySelector('[data-plan-recheck]');
+ if (button && !button.disabled) button.click();
+});
+export function mountStudentDashboard(root, {language, brand, languageLabel, skipLabel, getStatus, ensure = () => Promise.resolve(), getDisplayName = () => '', getAccount = () => null, onAuthAction = () => {}, onLeave = () => {}}) {
  const t = dashboardCopy[language] ?? dashboardCopy.en;
  const evidenceCopy = requirementStateCopy[language] ?? requirementStateCopy.en;
  const site = root.previousElementSibling;
@@ -78,7 +97,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  const originalAccount = accountControls.parentElement;
  const accountFooter = accountControls.nextElementSibling;
  const originalLanguage = site.querySelector('#language');
- const number = new Intl.NumberFormat(language);
+ const number = localizedNumberFormat(language);
  const count = (value, forms) => `${number.format(value)} ${forms[value === 1 ? 0 : 1]}`;
  // Device-scoped plan storage. A blocked partition is a supported state, not a
  // crash: the panel says it cannot show plans instead of failing the route.
@@ -105,6 +124,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    <nav class="dashboard-nav" aria-label="${t.navLabel ?? t.home}">${navigation}</nav>
    <main class="dashboard-main">
     <h1 id="dashboard-title" tabindex="-1"></h1>
+    <div id="auth-banner" class="auth-banner" role="status" aria-live="polite" hidden></div>
     <div class="dashboard-panel"></div>
    </main>
   </div>`;
@@ -119,15 +139,137 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
  });
  const panel = root.querySelector('.dashboard-panel');
  const title = root.querySelector('h1');
+ const authBanner = root.querySelector('#auth-banner');
  // A single, always-present view title: an empty <h1> is a semantics defect.
  title.textContent = t.title;
+ // Sign-in outcomes must not hide inside the closed account menu. The banner
+ // sits in the page flow below the title and redraws from the shared store on
+ // every state change or remount.
+ function renderAuthBanner() {
+  if (!authBanner) return;
+  const account = getAccount();
+  const view = describeAuthOutcome(authState(), language, account);
+  if (!view) {
+   authBanner.hidden = true;
+   authBanner.replaceChildren();
+   return;
+  }
+  authBanner.hidden = false;
+  authBanner.dataset.tone = view.tone;
+  authBanner.dataset.kind = view.kind;
+  authBanner.setAttribute('role', view.tone === 'error' ? 'alert' : 'status');
+  authBanner.setAttribute('aria-busy', String(!!view.busy));
+  const titleNode = document.createElement('strong');
+  titleNode.className = 'auth-banner-title';
+  titleNode.textContent = view.title;
+  const bodyNode = document.createElement('p');
+  bodyNode.className = 'auth-banner-body';
+  bodyNode.dir = 'auto';
+  bodyNode.textContent = view.body;
+  authBanner.replaceChildren(titleNode, bodyNode);
+  if (view.actions?.length) {
+   const actions = document.createElement('div');
+   actions.className = 'auth-banner-actions';
+   for (const action of view.actions) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.authAction = action;
+    button.className = action === 'signOut' ? 'auth-banner-secondary' : 'auth-banner-primary';
+    button.textContent = actionLabel(language, action);
+    button.disabled = !!view.busy;
+    button.addEventListener('click', () => { void onAuthAction(action); });
+    actions.append(button);
+   }
+   authBanner.append(actions);
+  }
+ }
  const parked = new Map();
+ const mountEpoch = Symbol('dashboard');
+ root.__dashboardMountEpoch = mountEpoch;
  let view;
  let reviewRequested = false;
  let savedNotice = '';
+ let savedRenderToken = 0;
+ let shownReconcileKey = '';
+ let renderedAccess = null;
+ let renderedAccount = null;
+ const alive = () => root.isConnected && root.__dashboardMountEpoch === mountEpoch;
+ const currentAccountUid = () => getAccount()?.uid ?? null;
+ // The auth capability belongs to the account that was signed in when the
+ // probe answered. After an account switch, the old account's enrolled answer
+ // is never reused for the new account until a new probe starts for it.
+ let capabilityAccount = currentAccountUid();
+ let lastCapability = authState().capability;
+ const currentAccess = () => {
+  if (capabilityAccount !== currentAccountUid()) return 'checking';
+  return capabilityOutcome(authState().capability, getAccount());
+ };
+ // A capability re-check for the SAME already confirmed account must not tear
+ // down a mounted private view (or its in-flight plan sync). Defer to the
+ // confirmed state while that refresh is in flight; a different account never
+ // inherits the previous account's confirmed access, and any settled
+ // non-enrolled answer still replaces the view immediately.
+ const visibleAccess = () => {
+  const access = currentAccess();
+  const account = currentAccountUid();
+  if (access === 'checking' && renderedAccess === 'enrolled' && account !== null && account === renderedAccount && capabilityAccount === account) return 'enrolled';
+  return access;
+ };
  function restoreTools() {
   for (const [node, placeholder] of parked) placeholder.replaceWith(node);
   parked.clear();
+ }
+ // Private routes and primary actions open only after the server confirms
+ // pilot enrolment. Email verification and enrolment stay separate: an
+ // unverified address gets its own message and never an "enrol" claim.
+ function updateNav(access) {
+  const privateAccess = access === 'enrolled';
+  for (const link of root.querySelectorAll('.dashboard-nav-link')) {
+   const href = link.getAttribute('href');
+   link.hidden = !privateAccess && href !== routes.home && href !== routes.account;
+  }
+ }
+ function renderAccessPanel(access = visibleAccess()) {
+  const key = access === 'unverified' ? 'Unverified' : access === 'not_enrolled' ? 'NotEnrolled' : access === 'checking' ? 'Checking' : 'Unavailable';
+  const text = {...t, ...betaText(language, 'dashboard')};
+  const accessTitle = text[`access${key}Title`] ?? text.accessUnavailableTitle;
+  const accessBody = text[`access${key}Body`] ?? text.accessUnavailableBody;
+  panel.innerHTML = `<section class="dashboard-access" data-access-state="${access}" aria-labelledby="dashboard-access-title">
+   <h2 id="dashboard-access-title">${escapeHtml(accessTitle)}</h2>
+   <p class="dashboard-note">${escapeHtml(accessBody)}</p>
+   <div class="dashboard-access-actions"><a class="dashboard-action" href="#research-explorer-mount">${escapeHtml(t.browse)}</a></div>
+  </section>`;
+ }
+ function renderCurrentView() {
+  if (!alive()) return;
+  const access = visibleAccess();
+  renderedAccess = access;
+  renderedAccount = currentAccountUid();
+  updateNav(access);
+  panel.replaceChildren();
+  if (view === 'review') return;
+  if (view !== 'account' && access !== 'enrolled') {
+   restoreTools();
+   renderAccessPanel(access);
+   return;
+  }
+  if (view === 'home') {
+   renderHome();
+   // The home summary reports document status, so the private workspace has to
+   // exist even when the reader never opened it on the public site.
+   void ensure('workspace');
+  }
+  else if (view === 'saved') void renderSaved();
+  else if (view === 'verifications') mountVerifications(panel, language);
+  else if (view === 'account') renderAccount(access);
+  else attachTools(access);
+ }
+ function syncAccessFromStatus() {
+  if (!alive() || !view || view === 'review') return;
+  const access = visibleAccess();
+  if (access === renderedAccess) return;
+  if (access !== 'enrolled') restoreTools();
+  renderCurrentView();
  }
  let pendingLeadSource = null;
  let pendingTool = null;
@@ -178,7 +320,8 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   bar.append(text, link);
   panel.append(bar);
  }
- function attachTools() {
+ function attachTools(access = visibleAccess()) {
+  if (access !== 'enrolled') { renderAccessPanel(access); return; }
   // The plan comes before the assessment tool. A student returning to this route
   // should see what they already assessed, and what it asks of them, before the
   // form that produces another assessment.
@@ -242,7 +385,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   const library = documentLibrarySnapshot();
   const stepLabels = {profile:t.stepProfile, documents:t.stepDocuments, assessment:t.stepAssessment, shortlist:t.stepShortlist};
   const stepDetails = {
-   profile: () => readiness.steps[0].state === 'unavailable' ? (profileState === 'unavailable' ? t.profileNotEnrolled : t.profileTemporary) :
+   profile: () => readiness.steps[0].state === 'unavailable' ? (profileState === 'unavailable' ? (betaText(language, 'dashboard')?.profileNotEnrolled ?? t.profileNotEnrolled) : t.profileTemporary) :
     readiness.steps[0].state === 'unknown' ? t.stateUnknown :
     readiness.steps[0].count ? count(readiness.steps[0].count,t.factCount) : t.stateTodo,
    documents: () => documents === undefined ? t.stateUnknown :
@@ -269,15 +412,15 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    const source = researchSourceUrl(row.sourceUrl);
    const deadline = row.deadline ? `<time datetime="${escapeHtml(row.deadline)}">${escapeHtml(formatLocalizedDate(row.deadline, language))}</time> · ${t.leadsRecordedDeadline}` : t.leadsUnknownDeadline;
    return `<li class="dashboard-lead">
-    <h3 dir="ltr">${escapeHtml(row.title)}</h3>
-    <p class="dashboard-lead-meta">${escapeHtml([row.provider,row.country].filter(Boolean).join(' · '))}</p>
+    <h3 lang="en" dir="ltr">${escapeHtml(row.title)}</h3>
+    <p class="dashboard-lead-meta" lang="en" dir="ltr">${escapeHtml([row.provider,row.country].filter(Boolean).join(' · '))}</p>
     ${researchNote(row.id, language) ? `<p class="dashboard-lead-note">${escapeHtml(researchNote(row.id, language))}</p>` : ''}
     <p class="dashboard-lead-tags"><span class="dashboard-tag">${deadline}</span>${row.freshness === 'fresh' ? '' : `<span class="dashboard-tag warn">${t.leadsStale}</span>`}</p>
-    ${source ? `<a class="dashboard-lead-source" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${t.leadsSource}</a> <a class="dashboard-text-link" href="${routes.assessments}" data-dashboard-lead-source="${escapeHtml(source)}">${t.leadsReview}</a>` : `<span class="dashboard-lead-source">${t.noSource}</span>`}
+    <div class="dashboard-lead-actions">${source ? `<a class="dashboard-lead-source" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${t.leadsSource}</a> <a class="dashboard-text-link" href="${routes.assessments}" data-dashboard-lead-source="${escapeHtml(source)}">${t.leadsReview}</a>` : `<span class="dashboard-lead-source">${t.noSource}</span>`}</div>
    </li>`;
   }).join('');
   let leadsBody;
-  if (profileState !== 'ready') leadsBody = `<p class="dashboard-note">${profileState === 'idle' || profileState === 'loading' ? t.stateUnknown : profileState === 'unavailable' ? t.profileNotEnrolled : t.profileTemporary}</p>`;
+  if (profileState !== 'ready') leadsBody = `<p class="dashboard-note">${profileState === 'idle' || profileState === 'loading' ? t.stateUnknown : profileState === 'unavailable' ? (betaText(language, 'dashboard')?.profileNotEnrolled ?? t.profileNotEnrolled) : t.profileTemporary}</p>`;
   else if (!leads.level) leadsBody = `<p class="dashboard-note">${t.leadsNoLevel}</p>`;
   else if (!leads.rows.length) leadsBody = `<p class="dashboard-note">${t.leadsNoMatch}</p>`;
   else leadsBody = `<ul class="dashboard-leads">${leadItems}</ul><a class="dashboard-text-link" href="#research-explorer-mount">${t.leadsBrowse}</a>`;
@@ -307,7 +450,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
       <div><h3>${stepLabels[step.key]}</h3><p>${stepDetails[step.key]()}</p></div>
       <span class="dashboard-step-state">${stateLabels[step.state]}</span></li>`).join('')}
     </ol>
-    ${readiness.unavailable ? `<p class="dashboard-note dashboard-retry"><span role="status">${t.statusTemporary}</span> <button type="button" class="dashboard-text-link" data-dashboard-retry>${t.retryStatus}</button></p>` : ''}
+    ${readiness.unavailable && profileState !== 'unavailable' ? `<p class="dashboard-note dashboard-retry"><span role="status">${t.statusTemporary}</span> <button type="button" class="dashboard-text-link" data-dashboard-retry>${t.retryStatus}</button></p>` : ''}
    </section>
    <section class="dashboard-leads-section" aria-labelledby="dashboard-leads-title">
     <h2 id="dashboard-leads-title">${t.leadsTitle}</h2>
@@ -378,6 +521,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
       const recheck = document.createElement('button');
    recheck.type = 'button';
    recheck.className = 'dashboard-plan-recheck';
+   recheck.dataset.planRecheck = 'true';
    recheck.textContent = t.planRecheck;
    recheck.addEventListener('click', async () => {
     recheck.disabled = true;
@@ -396,7 +540,10 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
        const plan = buildAssessmentPlan({
         scholarshipId: entry.record.plan.scholarshipId, title: entry.record.plan.title, sourceUrl: entry.record.plan.sourceUrl,
         sourceDigest: result.results?.[0]?.source?.digest ?? null, results: result.results,
-        summary: result.summary, coverage: result.coverage, evaluatedAt: new Date().toISOString()
+        summary: result.summary, coverage: result.coverage, evaluatedAt: new Date().toISOString(),
+        // The reviewed guidance becomes durable preparation steps with stable
+        // ids, so a recheck updates them instead of duplicating them.
+        qualificationActions: result.qualificationActions, languageGuidance: result.languageGuidance
        });
        if (!plan) { failed += 1; continue; }
        savePlan(storage(), started, plan);
@@ -436,7 +583,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    sync.className = 'dashboard-plan-sync';
    sync.dataset.state = syncState?.status ?? 'idle';
    sync.textContent = syncState
-    ? (syncState.status === 'synced' ? t.planSyncSynced : syncState.status === 'offline' ? t.planSyncOffline : syncState.status === 'unsupported' ? t.planSyncUnsupported : syncState.status === 'partial' ? t.planSyncFailed : t.planSyncLocal)
+    ? (syncState.status === 'synced' ? t.planSyncSynced : syncState.status === 'offline' ? t.planSyncOffline : syncState.status === 'unsupported' ? t.planSyncUnsupported : syncState.status === 'storageFull' ? t.planSyncStorageFull : syncState.status === 'partial' ? t.planSyncFailed : t.planSyncLocal)
     : t.planSyncLocal;
    const now = document.createElement('button');
    now.type = 'button';
@@ -451,7 +598,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
      const result = await syncPlans({storage: storage(), accountId: account, request: (path, init) => documentRequest(path, {token, ...init})});
      lastPlanSync.set(account, result);
      if (await awaitAccount() !== account) return;
-     await renderPlanSection(section, result.status === 'synced' ? (result.conflicts ? t.planSyncConflict : t.planSyncDone) : result.status === 'unsupported' ? t.planSyncUnsupported : t.planSyncFailed);
+     await renderPlanSection(section, result.status === 'synced' ? (result.conflicts ? t.planSyncConflict : t.planSyncDone) : result.status === 'unsupported' ? t.planSyncUnsupported : result.status === 'storageFull' ? t.planSyncStorageFull : t.planSyncFailed);
     } catch {
      status.textContent = t.planSyncFailed;
     } finally {
@@ -681,6 +828,71 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   }
   scope.append(requirements);
    card.append(meta, scope);
+   // Qualification and language guidance are preparation steps too. They are
+   // rendered from the stored plan, so they survive reloads and devices, and a
+   // tick is the student's own note that the evidence is in hand.
+   const guidance = plan.steps.filter(step => step.kind === 'qualification' || step.kind === 'language');
+   if (guidance.length) {
+    const block = document.createElement('div');
+    block.className = 'dashboard-plan-guidance';
+    const heading = document.createElement('p');
+    heading.className = 'dashboard-plan-guidance-title';
+    heading.textContent = t.planGuidanceTitle;
+    const note = document.createElement('p');
+    note.className = 'dashboard-note';
+    note.textContent = t.planGuidanceNote;
+    const list = document.createElement('ul');
+    list.className = 'dashboard-plan-guidance-list';
+    for (const step of guidance) {
+     const item = document.createElement('li');
+     item.dataset.kind = step.kind;
+     const label = document.createElement('label');
+     label.className = 'dashboard-plan-step';
+     const box = document.createElement('input');
+     box.type = 'checkbox';
+     box.checked = entry.record.done.includes(step.id);
+     box.addEventListener('change', async () => {
+      if (await awaitAccount() !== account) return;
+      setPlanStep(storage(), account, plan.scholarshipId, step.id, box.checked);
+      const done = new Set(entry.record.done);
+      if (box.checked) done.add(step.id); else done.delete(step.id);
+      entry.record.done = [...done];
+     });
+     const text = document.createElement('span');
+     text.textContent = t.planGuidanceLabels[step.actionCode] ?? step.actionCode.replace(/_/g, ' ');
+     label.append(box, text);
+     item.append(label);
+     // A language step's evidence and trigger are the engine's English prose;
+     // the plan card shows the localized equivalent instead of that sentence.
+     const languageStep = step.kind === 'language';
+     if (step.requiredEvidence) {
+      const need = document.createElement('p');
+      need.className = 'dashboard-plan-guidance-need';
+      const evidence = languageStep ? t.planGuidanceLanguageNeed : (t.planGuidanceEvidence[step.requiredEvidence] ?? step.requiredEvidence);
+      need.textContent = `${t.planGuidanceEvidenceLabel} ${evidence}`;
+      item.append(need);
+     }
+     if (step.reassessWhen) {
+      const when = document.createElement('p');
+      when.className = 'dashboard-plan-field-note';
+      const trigger = languageStep ? t.planGuidanceLanguageReassess : (t.planGuidanceReassess[step.reassessWhen] ?? step.reassessWhen);
+      when.textContent = `${t.planGuidanceReassessLabel} ${trigger}`;
+      item.append(when);
+     }
+     if (step.sourceUrl) {
+      const link = document.createElement('a');
+      link.className = 'dashboard-plan-source';
+      link.href = step.sourceUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = t.leadsSource;
+      item.append(link);
+     }
+     list.append(item);
+    }
+    block.append(heading, note, list);
+    card.append(block);
+   }
    // A recheck may have replaced the reviewed source itself. That is not the
    // same as "your evidence changed", so it is reported on its own.
    if (entry.record.previous?.statuses) {
@@ -753,15 +965,77 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   section.replaceChildren(head, note, toolbar, status, body, device);
   if (kept) restorePlanState(section, kept);
  }
- function renderSaved() {
-  const saved = new Set(getSavedResearchIds());
-  const rows = researchScholarships.filter(row => saved.has(row.id));
+ function runSavedSync({announce = false, reconcile = null} = {}) {
+  return (async () => {
+   const account = await awaitAccount();
+   if (!account) return;
+   if (visibleAccess() !== 'enrolled') return;
+   const token = await getInferenceToken();
+   if(accountId()!==account)return;
+   const result = await syncResearchSaved({
+    accountId: account,
+    request: (path, init) => documentRequest(path, {token, ...init}),
+    reconcile
+   });
+   if(accountId()!==account)return;
+   lastSavedSync.set(account, result);
+   if (announce) {
+    savedNotice = result.status === 'synced' ? t.savedSyncDone
+     : result.status === 'needsConfirmation' ? ''
+     : result.status === 'offline' ? t.savedSyncOffline
+     : result.status === 'unsupported' ? t.savedSyncUnsupported
+     : t.savedSyncFailed;
+   }
+   if (view === 'saved' && alive()) void renderSaved();
+  })().catch(() => {
+   if (announce) {
+    savedNotice = t.savedSyncFailed;
+    if (view === 'saved' && alive()) void renderSaved();
+   }
+  });
+ }
+ async function renderSaved() {
+  const request = ++savedRenderToken;
+  let saved = new Set(getSavedResearchIds());
+  let rows = researchScholarships.filter(row => saved.has(row.id));
+  // Account resolution must finish before deciding whether synchronization is
+  // available. Starting on Saved used to leave the account scope unstarted, so
+  // the sync control stayed hidden and the list never reached the account.
+  const account = await awaitAccount();
+  if (request !== savedRenderToken || view !== 'saved' || !alive() || visibleAccess() !== 'enrolled') return;
+  saved = new Set(getSavedResearchIds());
+  rows = researchScholarships.filter(row => saved.has(row.id));
+  const syncState = account ? lastSavedSync.get(account) : null;
+  const reconcile = syncState?.status === 'needsConfirmation' && typeof syncState.erasedAt === 'string' ? syncState : null;
+  // A prompt is new whenever it appears or its exact snapshot/watermark changes.
+  // An unchanged re-render (for example after a language switch) keeps the
+  // student's current focus instead of moving it back to the heading.
+  const reconcileKey = reconcile ? `${account ?? ''}|${reconcile.erasedAt}|${reconcile.ids.join('|')}` : '';
+  const reconcileAppeared = Boolean(reconcileKey) && reconcileKey !== shownReconcileKey;
+  shownReconcileKey = reconcileKey;
+  const listIsSynced=syncState?.status==='synced'&&JSON.stringify([...saved])===JSON.stringify(syncState.ids);
   const note = document.createElement('p');
-  note.textContent = t.savedNote;
+  note.textContent = listIsSynced ? t.savedSyncSynced
+   : reconcile || syncState?.status === 'needsConfirmation' ? t.savedSyncLocal
+   : syncState?.status === 'offline' ? t.savedSyncOffline
+   : syncState?.status === 'unsupported' ? t.savedSyncUnsupported
+   : account ? t.savedSyncLocal : t.savedNote;
   const browse = document.createElement('a');
   browse.className = 'dashboard-action';
   browse.href = '#research-explorer-mount';
   browse.textContent = t.browse;
+  const syncButton = document.createElement('button');
+  syncButton.type = 'button';
+  syncButton.className = 'dashboard-action';
+  syncButton.dataset.savedSync = '';
+  syncButton.textContent = t.planSyncNow;
+  syncButton.hidden = !account || !!reconcile;
+  syncButton.addEventListener('click', () => {
+   syncButton.disabled = true;
+   savedNotice = t.planSyncing;
+   status.textContent = savedNotice;
+   void runSavedSync({announce: true}).finally(() => { syncButton.disabled = false; });
+  });
   const status = document.createElement('p');
   status.setAttribute('role','status');
   status.textContent = savedNotice;
@@ -772,13 +1046,76 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   clear.className = 'dashboard-action';
   clear.dataset.savedClear = '';
   clear.textContent = t.clearSaved;
-  clear.hidden = !rows.length;
+  clear.hidden = !rows.length || !!reconcile;
   clear.addEventListener('click', () => {
    savedNotice = clearSavedResearch().cleared ? t.clearedSaved : t.privacyError;
-   renderSaved();
-   panel.querySelector(rows.length ? '[data-saved-clear]' : 'a')?.focus();
+   void renderSaved().then(() => {
+    if (view === 'saved' && alive()) panel.querySelector(savedNotice===t.clearedSaved ? '.dashboard-saved-empty a' : '[data-saved-clear]')?.focus();
+   });
+   if (account) void runSavedSync();
   });
-  const list = document.createElement(rows.length ? 'ul' : 'p');
+  let reconcileBox = null;
+  if (reconcile) {
+   reconcileBox = document.createElement('section');
+   reconcileBox.className = 'dashboard-saved-reconcile';
+   reconcileBox.dataset.savedReconcile = '';
+   reconcileBox.setAttribute('aria-labelledby', 'dashboard-saved-reconcile-title');
+   reconcileBox.setAttribute('aria-live', 'polite');
+   const heading = document.createElement('h3');
+   heading.id = 'dashboard-saved-reconcile-title';
+   // Programmatic focus target for the confirmation prompt; not in the Tab order.
+   heading.tabIndex = -1;
+   heading.textContent = t.savedReconcileTitle;
+   const formatErased = value => {
+    try {
+     const date = new Date(value);
+     if (!Number.isFinite(date.getTime())) return value;
+     // Pashto ships no browser date pattern, so the shared formatter builds the
+     // date instead of letting the confirmation print an English one.
+     return formatLocalizedDate(date, language, {time: true});
+    } catch { return value; }
+   };
+   const body = document.createElement('p');
+   body.dir = 'auto';
+   body.textContent = t.savedReconcileBody.replace('{date}', formatErased(reconcile.erasedAt));
+   const keepNote = document.createElement('p');
+   keepNote.textContent = t.savedReconcileKeepNote;
+   const keep = document.createElement('button');
+   keep.type = 'button';
+   keep.className = 'dashboard-action';
+   keep.dataset.savedReconcileKeep = '';
+   keep.textContent = t.savedReconcileKeep;
+   const discardNote = document.createElement('p');
+   discardNote.textContent = t.savedReconcileDiscardNote;
+   const discard = document.createElement('button');
+   discard.type = 'button';
+   discard.className = 'dashboard-action';
+   discard.dataset.savedReconcileDiscard = '';
+   discard.textContent = t.savedReconcileDiscard;
+   const resolve = choice => {
+    keep.disabled = true;
+    discard.disabled = true;
+    savedNotice = t.planSyncing;
+    status.textContent = savedNotice;
+    void runSavedSync({announce: true, reconcile: {choice, erasedAt: reconcile.erasedAt, ids: [...reconcile.ids]}}).finally(() => {
+     keep.disabled = false;
+     discard.disabled = false;
+    });
+   };
+   keep.addEventListener('click', () => resolve('keep'));
+   discard.addEventListener('click', () => resolve('discard'));
+   const options = document.createElement('div');
+   options.className = 'dashboard-saved-reconcile-choices';
+   const keepOption = document.createElement('div');
+   keepOption.className = 'dashboard-saved-reconcile-option';
+   keepOption.append(keepNote, keep);
+   const discardOption = document.createElement('div');
+   discardOption.className = 'dashboard-saved-reconcile-option';
+   discardOption.append(discardNote, discard);
+   options.append(keepOption, discardOption);
+   reconcileBox.append(heading, body, options);
+  }
+  const list = document.createElement(rows.length ? 'ul' : 'h2');
   if (!rows.length) list.textContent = t.noSaved;
   else {
    list.className = 'dashboard-saved-list';
@@ -804,25 +1141,82 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     list.append(item);
    }
   }
-  panel.replaceChildren(list,note,browse,clear,status);
+  const actions = document.createElement('div');
+  actions.className = 'dashboard-saved-actions';
+  actions.append(browse,syncButton,clear);
+  // Re-renders happen after async sync work (and on clear) while the student
+  // may still have focus on a control in this panel. Restore it instead of
+  // dropping keyboard focus to the document body.
+  const focused = panel.contains(document.activeElement) ? document.activeElement : null;
+  const focusKey = focused?.matches('.dashboard-saved-empty a') ? '.dashboard-saved-empty a'
+   : focused?.matches('[data-saved-reconcile-keep]') ? '[data-saved-reconcile-keep]'
+   : focused?.matches('[data-saved-reconcile-discard]') ? '[data-saved-reconcile-discard]'
+   : focused?.matches('[data-saved-clear]') ? '[data-saved-clear]' : null;
+  const focusedLink = focusKey ? null : focused?.tagName === 'A' ? focused : null;
+  const focusLinks = focusedLink ? [...panel.querySelectorAll('a')] : [];
+  const focusIndex = focusedLink ? focusLinks.indexOf(focusedLink) : -1;
+  const focusHref = focusedLink?.getAttribute('href') ?? null;
+  if (!rows.length) {
+   const empty = document.createElement('section');
+   empty.className = 'dashboard-saved-empty';
+   empty.append(list,note,actions);
+   panel.replaceChildren(...(reconcileBox ? [reconcileBox] : []), empty, status);
+  } else panel.replaceChildren(...(reconcileBox ? [reconcileBox] : []), list, note, actions, status);
+  if (reconcileAppeared) panel.querySelector('#dashboard-saved-reconcile-title')?.focus({preventScroll:true});
+  else if (focusKey) panel.querySelector(focusKey)?.focus({preventScroll:true});
+  else if (focusIndex >= 0) {
+   const nextLinks = [...panel.querySelectorAll('a')];
+   const matching = focusHref ? nextLinks.find(link => link.getAttribute('href') === focusHref) : null;
+   (matching ?? nextLinks[Math.min(focusIndex,nextLinks.length - 1)])?.focus({preventScroll:true});
+  }
+  if (account && currentAccess() === 'enrolled' && !autoSavedSync.has(account)) {
+   autoSavedSync.add(account);
+   void runSavedSync();
+  }
  }
  function refreshPersonalDetails() {
   const current = panel.querySelector('[data-personal-details]');
   if (!current) return;
   const next = current.cloneNode(false);
   current.replaceWith(next);
-  mountPersonalDetails(next, {language, signIn: t.signInRequired, displayName: getDisplayName()});
+  mountPersonalDetails(next, {language, signIn: t.signInRequired, displayName: getDisplayName(), account: getAccount()});
  }
- function renderAccount() {
-  panel.innerHTML = `<div data-personal-details></div><section class="dashboard-privacy">
-   <h2>${t.privacy}</h2>
+ function legalLinks() {
+  const legal = legalLinkCopy[language] ?? legalLinkCopy.en;
+  const draft = isLegalTextApproved() ? '' : ` (${legal.draft})`;
+  return `<nav class="dashboard-legal" aria-labelledby="dashboard-legal-title"><h2 id="dashboard-legal-title">${escapeHtml(legal.settings)}</h2><ul><li><a href="${legalRoutes.privacy}">${escapeHtml(legal.privacy + draft)}</a></li><li><a href="${legalRoutes.terms}">${escapeHtml(legal.terms + draft)}</a></li></ul></nav>`;
+ }
+ function renderAccount(access = visibleAccess()) {
+  if (access !== 'enrolled') {
+   // Sign-in settings (providers, verification, sign-out) belong to Firebase
+   // and stay available. Private profile data, export and deletion require
+   // confirmed pilot access and would only fail, so they are not offered here.
+   panel.innerHTML = `<div data-account-security></div><p class="dashboard-note dashboard-access-account" data-access-state="${access}">${escapeHtml(betaText(language, 'dashboard')?.accessAccountNote ?? t.accessAccountNote)}</p>${legalLinks()}`;
+   void mountAccountSecurity(panel.querySelector('[data-account-security]'), {language});
+   return;
+  }
+  // Settings, then the student's own details, then their data. Download and
+  // deletion are separate blocks with their own explanation, so a student
+  // reaching for a copy never lands on the destructive action.
+  const a = authText(language);
+  panel.innerHTML = `<div data-account-security></div><div data-personal-details></div><section class="dashboard-privacy" aria-labelledby="account-data-title">
+   <h2 id="account-data-title">${t.privacy}</h2>
    <p>${t.privacyNote}</p>
-   <div class="privacy-actions">
-    <button type="button" class="dashboard-action" data-privacy="export">${t.exportData}</button>
-    <button type="button" class="dashboard-action danger" data-privacy="delete">${t.deleteData}</button>
+   <div class="privacy-split">
+    <section class="privacy-block" aria-labelledby="account-export-title">
+     <h3 id="account-export-title">${escapeHtml(a.exportTitle)}</h3>
+     <p>${escapeHtml(a.exportNote)}</p>
+     <button type="button" class="dashboard-action" data-privacy="export">${t.exportData}</button>
+    </section>
+    <section class="privacy-block privacy-block-danger" aria-labelledby="account-delete-title">
+     <h3 id="account-delete-title">${escapeHtml(a.deleteTitle)}</h3>
+     <p>${escapeHtml(a.deleteNote)}</p>
+     <button type="button" class="dashboard-action danger" data-privacy="delete">${t.deleteData}</button>
+    </section>
    </div>
    <p class="privacy-status" role="status"></p>
-   <p class="privacy-note">${t.deleteLocalNote}</p></section>`;
+   <p class="privacy-note">${t.deleteLocalNote}</p></section>${legalLinks()}`;
+  void mountAccountSecurity(panel.querySelector('[data-account-security]'), {language});
   refreshPersonalDetails();
   const status = panel.querySelector('.privacy-status');
   const [exportButton, deleteButton] = panel.querySelectorAll('[data-privacy]');
@@ -839,7 +1233,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     try { link.click(); }
     finally { link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
     status.textContent = t.exported;
-   } catch (error) { status.textContent = t[error.code] ?? t.privacyError; }
+   } catch (error) { status.textContent = error.code === 'rateLimitError' ? rateLimitText(language) : t[error.code] ?? t.privacyError; }
    finally { exportButton.disabled = false; }
   });
   deleteButton.addEventListener('click', async () => {
@@ -852,19 +1246,25 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    exportButton.disabled = deleteButton.disabled = true; status.textContent = t.privacyBusy;
    try {
     // The erase applies to the account signed in when the student confirmed.
-    // Its device plans are the ones cleared, even if the account changes while
-    // the request is in flight.
+    // Its device plans and synced saved scholarships are the ones cleared,
+    // even if the account changes while the request is in flight.
     const erased = await awaitAccount();
     const token = await getInferenceToken();
+    if(!erased||accountId()!==erased)throw Error('Account changed');
     await documentRequest('/api/erase', {token, method: 'DELETE'});
-    // "Delete all my data" must include the device-only plans for this account.
-    if (erased) clearPlans(storage(), erased);
+    // "Delete all my data" must include device-only plans and synced saved list.
+    if (erased) {
+     clearPlans(storage(), erased);
+     clearSavedResearch({clearSyncMeta: true,accountId:erased});
+     lastSavedSync.delete(erased);
+     autoSavedSync.delete(erased);
+    }
     status.textContent = t.deleted;
     refreshPersonalDetails();
     // Documents and verifications now belong to an empty account: remount them
     // so no stale record stays visible after deletion.
     document.dispatchEvent(new CustomEvent('bursyar:identity'));
-   } catch (error) { status.textContent = error.code === 'mutationUncertain' ? t.deleteUncertain : error.code === 'unavailableError' ? t.deleteRetry : (t[error.code] ?? t.privacyError); }
+   } catch (error) { status.textContent = error.code === 'mutationUncertain' ? t.deleteUncertain : error.code === 'unavailableError' ? t.deleteRetry : error.code === 'rateLimitError' ? rateLimitText(language) : (t[error.code] ?? t.privacyError); }
    finally {
     deleteButton.textContent = t.deleteData;
     exportButton.disabled = deleteButton.disabled = false;
@@ -872,6 +1272,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   });
  }
  function sync(signedIn, focus = false) {
+  renderAuthBanner();
   if (journeyReviewRoute !== null && location.hash === journeyReviewRoute) {
    restoreTools();
    view = 'review';
@@ -890,6 +1291,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   const entry = site.querySelector('#dashboard-entry');
   if (entry) entry.hidden = !signedIn;
   if (view === next) return;
+  if (next !== 'saved') shownReconcileKey = '';
   const wasOpen = !!view;
   restoreTools();
   view = next;
@@ -901,6 +1303,10 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   panel.replaceChildren();
   if (!view) {
    document.title = siteTitle;
+   // Leaving the dashboard (sign-out or a public route) must not keep the
+   // account menu open over the public page or over the next sign-in's banner.
+   // <details> has no close() method: clear its open state directly.
+   account.open = false;
    // Re-inserting an already attached control would remove it and drop focus
    // from the open account dialog; only bring it back from the dashboard.
    if (accountControls.parentElement !== originalAccount) originalAccount.insertBefore(accountControls, accountFooter);
@@ -929,16 +1335,7 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    if (link.hash === routes[view]) link.setAttribute('aria-current','page');
    else link.removeAttribute('aria-current');
   }
-  if (view === 'home') {
-   renderHome();
-   // The home summary reports document status, so the private workspace has to
-   // exist even when the reader never opened it on the public site.
-   void ensure('workspace');
-  }
-  else if (view === 'saved') renderSaved();
-  else if (view === 'verifications') mountVerifications(panel, language);
-  else if (view === 'account') renderAccount();
-  else attachTools();
+  renderCurrentView();
   if (focus) {
    // Mark this focus as part of the route change so the heading is announced
    // without painting a ring that looks like a validation error.
@@ -989,16 +1386,48 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   }
  };
  root.__dashboardCleanup?.();
+ const unsubscribeAuthStatus = subscribeAuthStatus(() => {
+  if (!root.isConnected) return;
+  const nextCapability = authState().capability;
+  if (nextCapability !== lastCapability) {
+   lastCapability = nextCapability;
+   capabilityAccount = currentAccountUid();
+  }
+  renderAuthBanner();
+  syncAccessFromStatus();
+ });
+ const onExternalSavedChange = event => {
+  if (!alive() || view !== 'saved' || visibleAccess() !== 'enrolled') return;
+  const detail = event.detail ?? {};
+  const current = accountId();
+  if (detail.accountId && detail.accountId !== current) return;
+  // Another tab changed this account's local saved state. Re-run sync so an
+  // open erasure prompt is rebound to the new snapshot and watermark instead
+  // of remaining a clickable decision for an older list.
+  void runSavedSync({announce: false});
+ };
+ document.addEventListener('bursyar:research-saved-external', onExternalSavedChange);
  root.addEventListener('click', onClick);
- root.__dashboardCleanup = () => root.removeEventListener('click', onClick);
+ root.__dashboardCleanup = () => {
+  document.removeEventListener('bursyar:research-saved-external', onExternalSavedChange);
+  root.removeEventListener('click', onClick);
+  unsubscribeAuthStatus();
+ };
  subscribeProfile(() => {
   // A detached dashboard (language switch rebuilt the shell) must not paint
-  // into the removed document.
-  if (view === 'home' && root.isConnected) renderHome();
+  // into the removed document, and a profile refresh must never replace the
+  // access panel with private home controls for an unenrolled/unverified account.
+  if (!alive() || view !== 'home') return;
+  if (visibleAccess() !== 'enrolled') { renderCurrentView(); return; }
+  renderHome();
  });
  const refreshAccountViews = () => {
-  if (!root.isConnected) return;
+  if (!alive() || !view) return;
+  const access = visibleAccess();
+  if (access !== renderedAccess) { renderCurrentView(); return; }
+  if (access !== 'enrolled') return;
   if (view === 'home') renderHome();
+  else if (view === 'saved') void renderSaved();
   else if (view === 'assessments') {
    const section = panel.querySelector('#dashboard-plan');
    if (section) void renderPlanSection(section);
@@ -1011,36 +1440,43 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   if (view === 'assessments') focusPlan(event.detail);
   else pendingPlan = event.detail;
  });
+ // A newly verified address keeps the same account id but changes what the
+ // server allows, so an open settings page reloads its personal details.
+ document.addEventListener('bursyar:identity', () => {
+  if (!root.isConnected || view !== 'account') return;
+  if (visibleAccess() !== 'enrolled') renderCurrentView();
+  else refreshPersonalDetails();
+ });
  let displayedAccount = accountId();
  let displayedName = getDisplayName();
  onAccountChange(() => {
   const currentAccount = accountId();
-  if (view === 'account' && currentAccount !== displayedAccount) refreshPersonalDetails();
+  shownReconcileKey = '';
+  if (view === 'account' && currentAccount !== displayedAccount) {
+   if (visibleAccess() !== 'enrolled') renderCurrentView();
+   else refreshPersonalDetails();
+  }
   displayedAccount = currentAccount;
   refreshAccountViews();
  });
  return {sync, update() {
+  renderAuthBanner();
   // The provider name can arrive after the page was drawn.
-  if (view === 'account' && getDisplayName() !== displayedName) refreshPersonalDetails();
+  if (view === 'account' && getDisplayName() !== displayedName) {
+   if (visibleAccess() !== 'enrolled') { renderCurrentView(); return; }
+   refreshPersonalDetails();
+  }
   displayedName = getDisplayName();
   if (view === 'home') {
+   if (visibleAccess() !== 'enrolled') { renderCurrentView(); return; }
    const focused = panel.contains(document.activeElement) ? document.activeElement : null;
    const index = [...panel.querySelectorAll('a')].indexOf(focused);
    renderHome();
    if (index >= 0) panel.querySelectorAll('a')[index]?.focus({preventScroll:true});
   } else if (view === 'saved') {
-   // Saved research updates may arrive while keyboard users are browsing this panel.
-   // Preserve focus on the matching source or browse link across DOM replacement.
-   const focused = panel.contains(document.activeElement) ? document.activeElement : null;
-   const links = [...panel.querySelectorAll('a')];
-   const index = links.indexOf(focused);
-   const href = focused?.getAttribute('href');
-   renderSaved();
-   if (index >= 0) {
-    const nextLinks = [...panel.querySelectorAll('a')];
-    const matching = href ? nextLinks.find(link => link.getAttribute('href') === href) : null;
-    (matching ?? nextLinks[Math.min(index,nextLinks.length - 1)])?.focus({preventScroll:true});
-   }
+   // renderSaved() preserves focus on the matching source/browse link itself.
+   if (visibleAccess() !== 'enrolled') renderCurrentView();
+   else void renderSaved();
   }
  }};
 }

@@ -1,0 +1,7 @@
+{
+  "mode": "OFFLINE_EXCERPT_FIXTURES_NOT_LIVE_META",
+  "liveMetaVerified": false,
+  "semanticModelAccuracyEvaluated": false,
+  "checks": 60,
+  "passed": true
+}

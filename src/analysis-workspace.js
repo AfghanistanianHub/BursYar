@@ -8,6 +8,7 @@ import {assessScholarship} from '../engine/eligibility.js';
 import {assessBarriers,barrierText} from './pathfinder.js';
 import {planGaps,actionText} from './gap-actions.js';
 import {analysisWorkspaceCopy} from './analysis-workspace-copy.js';
+import {localizedNumber,localizedNumberFormat} from './localized-number.js';
 export {analysisWorkspaceCopy};
 
 const SOURCE_URL='https://example.org/synthetic-meridian-scholarship';
@@ -82,7 +83,7 @@ export function mountAnalysisWorkspace(root,language='en'){
  t.stages.forEach((label,i)=>{
   const li=el('li',null,'aw-node',spine);
   li.dataset.done=String(i===0||i<decided+1&&i>0?true:i===0);
-  el('span',new Intl.NumberFormat(language).format(i+1),'aw-node-num',li).setAttribute('aria-hidden','true');
+  el('span',localizedNumber(language,i+1),'aw-node-num',li).setAttribute('aria-hidden','true');
   el('span',label,'aw-node-label',li);
  });
  const flow=el('div',null,'aw-flow',shell);
@@ -178,7 +179,7 @@ export function mountAnalysisWorkspace(root,language='en'){
  const C=2*Math.PI*30;fg.style.strokeDasharray=String(C);
  fg.style.strokeDashoffset=String(C*(1-decided/assessment.results.length));
  svg.append(bg,fg);ringWrap.append(svg);
- const fmt=new Intl.NumberFormat(language);
+ const fmt=localizedNumberFormat(language);
  el('p',`${fmt.format(decided)}/${fmt.format(assessment.results.length)} ${t.decided}`,'aw-ring-label',ringWrap);
  for(const r of assessment.results){
   const row=el('div',null,'aw-reason',s4);row.dataset.req=r.requirementId;row.dataset.status=r.status;

@@ -1,0 +1,6 @@
+ℹ tests 1204
+ℹ pass 1199
+ℹ fail 0
+ℹ skipped 5
+
+Every shipped row is inside the window its provenance earns; nothing to re-read as of 2026-12-21.

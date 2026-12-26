@@ -31,6 +31,10 @@ jobs:
       - run: npm audit --omit=dev
       - run: npm test
       - run: npm run test:evaluation
+      # Mission 34: backup, restore, restart and rollback on synthetic databases
+      # (SQLite and the runner's own PostgreSQL), then local capacity.
+      - run: npm run test:mission34-storage
+      - run: npm run test:mission34-capacity
       # The release pre-flight, in the packet's order: clean tree, RELEASE.md
       # rows, hostname agreement, research freshness, a build stamped with HEAD,
       # then the rehearsal against that build. A red pre-flight fails this run
@@ -93,11 +97,12 @@ jobs:
           python-version: '3.12'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Install the optional privacy scanner in an isolated virtual environment
-        run: |
-          python -m venv "$RUNNER_TEMP/bursyar-presidio"
-          "$RUNNER_TEMP/bursyar-presidio/bin/python" -m pip install --only-binary=:all: -r engine/requirements-presidio.txt
+        env:
+          BURSYAR_PRESIDIO_VENV: ${{ runner.temp }}/bursyar-presidio
+        run: node scripts/install-presidio.mjs
       - name: Verify real privacy scanner and its gateway boundary
         env:
+          BURSYAR_PRESIDIO_PYTHON: ${{ runner.temp }}/bursyar-presidio/bin/python
           BURSYAR_TEST_PRESIDIO_PYTHON: ${{ runner.temp }}/bursyar-presidio/bin/python
         run: node --test engine/tests/presidio.test.js engine/provider-gateway.test.js
   emulator:
@@ -117,9 +122,33 @@ jobs:
       - run: npm install --global npm@11.9.0 --no-audit --no-fund
       - run: npm ci --no-audit --no-fund
       - run: npm run test:emulator
+      # Email/password, verification, recovery, linking, session expiry and
+      # cross-account isolation run against the Auth emulator (Node + real SDK).
+      - run: npm run test:auth-emulator
+      - run: npx playwright install chromium
+      # The browser auth suite signs in, verifies and switches accounts through
+      # the Auth emulator with the real SDK in English, Dari and Pashto.
+      - run: npm run test:auth-browser
+      # Mission 22: persistent visible auth outcomes with delayed responses,
+      # remounts, failed verification-email delivery and server-authoritative
+      # pilot access, in EN/FA/PS (including registration -> verification ->
+      # sign-in -> dashboard -> sign-out).
+      - run: npm run test:auth-mission22-browser
+      # Mission 33 M28-D01: unauthorized-domain and throttled verification/reset
+      # mail make one bounded attempt, keep cooldown guidance localized, omit a
+      # rejected continue URL on the safe retry and never claim sent otherwise.
+      - run: npm run test:mission33-email
+      # Mission 34: verified accounts without a claim in public beta, isolation,
+      # refusals, policy pages and the return to the closed pilot, EN/FA/PS.
+      - run: npm run test:mission34-public-beta
+      # Mission 24: full synthetic student journey (Auth emulator, real local
+      # engine, persistent SQLite, backend restart, fresh-context sign-in).
+      - run: npm run test:mission24-journey
+      # Mission 25: browser-process close/reopen persistence across an API
+      # restart on the same SQLite file with a persistent Chromium profile.
+      - run: npm run test:mission25-persistence
       # The workspace inspection signs in through the Auth emulator with the real
       # SDK, renders every authenticated screen and scans it with axe.
-      - run: npx playwright install chromium
       - run: npm run test:workspace
   browser:
     runs-on: ubuntu-24.04
@@ -151,15 +180,48 @@ jobs:
       # the job workspace as evidence and ignored by git.
       - run: node verification/dashboard-visual.mjs
       - run: node verification/auth-feedback-browser.mjs
+      - run: node verification/auth-linking-browser.mjs
       - run: node verification/signed-out-browser.mjs
       - run: node verification/research-browser.mjs
       - run: node verification/semantic-search-cancellation.mjs
       - run: node verification/document-review-browser.mjs
       - run: node verification/document-library-browser.mjs
       - run: node verification/local-pdf-browser.mjs
+      # Mission 24 PDF UI selection/50-page/progress/cancel/legacy-limit checks
+      # and the 9-width x EN/FA/PS responsive + axe matrix.
+      - run: npm run test:mission24-browser
+      - run: npm run test:mission24-widths
       - run: node verification/document-ocr-integration.mjs
+      # Mission 25: real PDF.js + Tesseract mixed/encrypted/low-quality scans
+      # and a full 50-page save, retrieval and reopen.
+      - run: npm run test:mission25-pdf
+      # Mission 38 review screen, and the Mission 39 scan fixes with real OCR:
+      # photo reprocessing, unreadable scans and interrupted long scans.
+      - run: npm run test:mission38-browser
+      - run: npm run test:mission39-browser
+      # Mission 40: low memory, partial results, recovery and the review pane in
+      # EN/FA/PS with real OCR.
+      - run: npm run test:mission40-browser
+      # Mission 27 hosted functional regressions: Saved sync before any other
+      # dashboard route, post-erasure reconciliation, cooldown copy, OCR
+      # progress/cancel, password PDF copy, unenrolled gating, RTL spacing,
+      # page pluralization, preview notice and return URL validation.
+      - run: npm run test:mission27-browser
+      # Mission 31: the explicit keep/discard erasure confirmation at 320px in
+      # English, Dari and Pashto: overflow, button names and focus order, date
+      # digits and RTL/LTR direction, with no server write before the choice.
+      - run: npm run test:mission31-browser
+      # Mission 33 M28-D02: two real tabs share one account's localStorage;
+      # Tab 2 saves/removes while Tab 1 holds an erasure prompt. Stale Keep and
+      # Discard are rejected, the prompt re-binds, erased data never resurrects,
+      # and EN/FA/PS users keep their newly saved records.
+      - run: npm run test:mission33-two-tab
       - run: node verification/document-preview-browser.mjs
       - run: npm run build
+      # Every public route at six widths in EN/FA/PS, including axe WCAG 2.2 AA,
+      # keyboard, focus, label and RTL geometry checks. Replaces the separate
+      # review-only visual workflow without dropping coverage.
+      - run: node verification/public-route-matrix.mjs
       - run: node verification/animation-accessibility.mjs
       - run: node verification/responsive-probe.mjs
       - run: node verification/document-production-gate-browser.mjs
@@ -171,6 +233,25 @@ jobs:
           name: browser-evidence
           path: verification/artifacts/
           retention-days: 7
+  # Scan reading in the Safari engine. This is desktop WebKit on Linux, not an
+  # iPhone: it checks behaviour, never memory limits or speed on a phone.
+  scan-webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --global npm@11.9.0 --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+      - run: npm run prepare:ocr
+      - run: npx playwright install --with-deps webkit
+      - run: npm run test:mission40-browser
+        env:
+          BROWSER: webkit
   macos-helper:
     runs-on: macos-15
     timeout-minutes: 10

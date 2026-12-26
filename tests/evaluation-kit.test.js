@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
-import {createPlanRecord, withReassessment} from '../src/plan-record.js';
+import {addTask, tasksOf, createPlanRecord, withReassessment} from '../src/plan-record.js';
 import {reassess} from '../src/assessment-plan.js';
-import {loadPlans, savePlan} from '../src/plan-store.js';
+import {loadPlans, saveRecord, savePlan} from '../src/plan-store.js';
 import {
  evaluateFixture, KNOWN_STATUS_MISMATCHES, MISMATCH_DIAGNOSIS, UNVERIFIED_BY_CASE
 } from './helpers/evaluation-adapter.js';
@@ -108,7 +108,12 @@ test('each reassessment pair runs before/after through BursYar plan code', t => 
   assert.ok(delta.improved.length > 0, afterCase.reassessment.pairId);
 
   const now = new Date(before.plan.evaluatedAt);
-  const record = createPlanRecord(before.plan, {now});
+  let record = createPlanRecord(before.plan, {now});
+  for (const task of beforeCase.existingPrepPlan.filter(t => t.relatedToRequirement === false)) {
+   const state = task.status === 'completed' ? 'done' : task.status === 'in_progress' ? 'in_progress' : 'open';
+   record = addTask(record, {title: task.title, state}, {now, id: task.taskId});
+  }
+  const seeded = structuredClone(tasksOf(record));
   const updated = withReassessment(record, after.plan, {now: new Date(after.plan.evaluatedAt)});
   assert.deepEqual(
    updated.previous.statuses,
@@ -116,7 +121,9 @@ test('each reassessment pair runs before/after through BursYar plan code', t => 
   );
 
   const expectedTaskIds = afterCase.expected.preservedPlanTaskIds;
-  const visibleTaskIds = new Set(updated.plan.steps.map(step => step.id));
+  assert.deepEqual(tasksOf(updated), seeded);
+  const visibleTaskIds = new Set(tasksOf(updated).map(task => task.id));
+  assert.deepEqual(visibleTaskIds, new Set(expectedTaskIds));
   const preservedTaskIds = expectedTaskIds.filter(id => visibleTaskIds.has(id));
   const values = new Map();
   const storage = {
@@ -125,10 +132,11 @@ test('each reassessment pair runs before/after through BursYar plan code', t => 
    removeItem: key => values.delete(key)
   };
   const accountId = `fixture-${afterCase.id}`;
-  assert.equal(savePlan(storage, accountId, before.plan, {now}).ok, true);
+  assert.equal(saveRecord(storage, accountId, record).ok, true);
   assert.equal(savePlan(storage, accountId, after.plan, {now: new Date(after.plan.evaluatedAt)}).ok, true);
   const reopened = loadPlans(storage, accountId).entries[0]?.record;
   assert.ok(reopened, `${afterCase.id} saved plan reopens`);
+  assert.deepEqual(tasksOf(reopened), seeded);
   assert.equal(reopened.plan.summary, after.plan.summary, `${afterCase.id} reopened assessment`);
   assert.deepEqual(reopened.previous.statuses, Object.fromEntries(
    before.plan.requirements.map(item => [item.id, item.status])

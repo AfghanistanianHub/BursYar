@@ -8,7 +8,9 @@ import {getInferenceToken} from './auth.js';
 import {mountAiConsent} from './ai-consent.js';
 import {findBarriers,barrierText,barrierLabels} from './pathfinder.js';
 import {analysisFailureCopy,classifyAnalysisFailure} from './analysis-errors.js';
+import {localizedNumber, localizedNumberFormat} from './localized-number.js';
 import {waitForServer} from './server-wake.js';
+import {rateLimitText} from './rate-limit-copy.js';
 if(!globalThis.__bursyarAccountDismiss){globalThis.__bursyarAccountDismiss=true;
  // The site header and the dashboard each render a details.account; dismiss
  // whichever one is actually visible instead of only the hidden site header.
@@ -46,8 +48,9 @@ export function mountAnalyzer(form,language,esc,initial={}){
  const approved=mountSourcePreview(form,url,textarea,submit,language,initial);
  // The source preview keeps a document-level identity listener; release it
  // when the shell replaces this form on the next render.
- // AI reading consent sits just above the analyzer; the server decides whether it is offered.
- const aiConsent=mountAiConsent(form,language);
+ // Read/fetch the public source first. AI consent remains before the analysis
+ // submit control in DOM order; the server still decides whether it is offered.
+ const aiConsent=mountAiConsent(form.querySelector('#analysis-consent'),language);
  form.__cleanup=()=>{controller?.abort();form.__sourceCleanup?.();aiConsent.cleanup();};
  // Standalone opt-in Puter Q&A; never receives form, source text, identity or documents.
  // The optional Puter assistant loads a third-party script that the deployed
@@ -70,7 +73,7 @@ export function mountAnalyzer(form,language,esc,initial={}){
    if(a.compilation?.inventory){
     const labels=analyzerInventoryLabels[language];
     const details=document.createElement('details');details.className='source-inventory';
-    details.innerHTML=`<summary>${esc(labels.title)} · ${new Intl.NumberFormat(language).format(a.compilation.inventory.items.length)}</summary><p>${esc(labels.note)}</p><ol>${a.compilation.inventory.items.map(item=>`<li><bdi dir="ltr">${esc(item.id)}</bdi> · ${item.tags.map(tag=>esc(labels[tag]??labels.unknown)).join(' · ')}<blockquote dir="auto">${esc(item.excerpt)}</blockquote></li>`).join('')}</ol>`;
+    details.innerHTML=`<summary>${esc(labels.title)} · ${localizedNumber(language,a.compilation.inventory.items.length)}</summary><p>${esc(labels.note)}</p><ol>${a.compilation.inventory.items.map(item=>`<li><bdi dir="ltr">${esc(item.id)}</bdi> · ${item.tags.map(tag=>esc(labels[tag]??labels.unknown)).join(' · ')}<blockquote dir="auto">${esc(item.excerpt)}</blockquote></li>`).join('')}</ol>`;
     result.append(details);
    }
    if(submittedSource.href==='https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants'){
@@ -78,7 +81,7 @@ export function mountAnalyzer(form,language,esc,initial={}){
    }
    const fields=document.createElement('fieldset');const legend=document.createElement('legend');legend.textContent=t.barriers;fields.append(legend);
    const answers=form.barrierAnswers,guidance=document.createElement('div');guidance.setAttribute('aria-live','polite');guidance.id='barrier-guidance';
-   const update=()=>{guidance.replaceChildren();const rows=findBarriers(a.criteria,answers);const labels=barrierLabels[language]||barrierLabels.en;const fmt=new Intl.NumberFormat(language);const mismatched=rows.filter(r=>r.status==='potential mismatch').length;const head=document.createElement('p');head.className='barrier-summary';head.textContent=`${fmt.format(mismatched)} × ${labels.mismatch} · ${fmt.format(rows.length-mismatched)} × ${labels.unknown}`;guidance.append(head);for(const r of rows){const p=document.createElement('p'),content=barrierText(r,language);p.textContent=`${content.status} — ${content.action}`;p.dataset.criterion=r.criterionId;p.dataset.status=r.status==='potential mismatch'?'mismatch':'unknown';guidance.append(p);}};
+   const update=()=>{guidance.replaceChildren();const rows=findBarriers(a.criteria,answers);const labels=barrierLabels[language]||barrierLabels.en;const fmt=localizedNumberFormat(language);const mismatched=rows.filter(r=>r.status==='potential mismatch').length;const head=document.createElement('p');head.className='barrier-summary';head.textContent=`${fmt.format(mismatched)} × ${labels.mismatch} · ${fmt.format(rows.length-mismatched)} × ${labels.unknown}`;guidance.append(head);for(const r of rows){const p=document.createElement('p'),content=barrierText(r,language);p.textContent=`${content.status} — ${content.action}`;p.dataset.criterion=r.criterionId;p.dataset.status=r.status==='potential mismatch'?'mismatch':'unknown';guidance.append(p);}};
    for(const kind of ['transcripts','language_test','travel_document']){const label=document.createElement('label');label.textContent=t[kind];const select=document.createElement('select');select.name=kind;for(const [value,key]of [['unknown','skip'],['available','available'],['unavailable','unavailable']]){const option=document.createElement('option');option.value=value;option.textContent=t[key];select.append(option);}select.value=answers[kind]??'unknown';select.addEventListener('change',()=>{answers[kind]=select.value;update();});label.append(select);fields.append(label);}
    result.append(fields,guidance);update();
  }
@@ -116,7 +119,7 @@ export function mountAnalyzer(form,language,esc,initial={}){
     if(current.signal.aborted||!form.isConnected)return;
     const copy=analysisFailureCopy[language]??analysisFailureCopy.en;
     result.dataset.state='error';result.dataset.failure=failure.kind;
-    result.textContent=failure.kind!=='legacy'?copy[failure.kind]:error.status===422?(privacyNote[language]??privacyNote.en):error.status===401?t.unauthorized:error.status===429?t.quota:error.status===503?t.gateway:t.error;
+    result.textContent=failure.kind==='rateLimited'?rateLimitText(language):failure.kind!=='legacy'?copy[failure.kind]:error.status===422?(privacyNote[language]??privacyNote.en):error.status===401?t.unauthorized:error.status===429?t.quota:error.status===503?t.gateway:t.error;
     const reference=document.createElement('small');reference.className='analysis-failure-reference';reference.dir='ltr';reference.textContent=`${copy.reference}: ${failure.reference}`;result.append(document.createElement('br'),reference);
     // No fabricated model result or automatic retry; the offline workflow uses a separate authenticated deterministic API.
     const fallback=document.createElement('button');fallback.type='button';fallback.textContent=t.offline;

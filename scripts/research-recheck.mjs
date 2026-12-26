@@ -14,7 +14,7 @@
 // human makes after reading; this script only removes the typing.
 import {existsSync,writeFileSync} from 'node:fs';
 import {researchScholarships,researchDeadlineOn,researchCheckedOn} from '../src/research-catalog.js';
-import {extractArticle,sourceURL,SourceFailure} from '../engine/source-fetch.js';
+import {readResearchPage} from './research-page.mjs';
 import {readPdfSnapshot} from './research-pdf-snapshot.mjs';
 import {readHtmlSnapshot} from './research-html-snapshot.mjs';
 import {assessRow,renderDraft,draftPath,isIsoDay,isDraftPath} from './research-recheck-lib.mjs';
@@ -61,29 +61,12 @@ if(snapshot){
  process.exit(['deadline_found','no_recorded_deadline'].includes(assessment.status)?0:1);
 }
 
-const UA='BursYar-ResearchRecheck/1.0 (+https://github.com/AfghanistanianHub/BursYar)';
-async function readPage(value){
- let url;
- try{url=sourceURL(value).href;}catch(error){return {error:`blocked source URL (${error.code??'invalid'})`};}
- try{
-  const response=await fetch(url,{redirect:'follow',headers:{accept:'text/html, text/plain;q=0.8','user-agent':UA},signal:AbortSignal.timeout(20000)});
-  if(response.status!==200)return {error:`HTTP ${response.status}`};
-  const type=response.headers.get('content-type')??'';
-  if(!/^(text\/html|text\/plain)(?:;|$)/i.test(type))return {error:`content-type ${type||'unknown'}`};
-  const body=await response.text();
-  const extracted=/^text\/plain/i.test(type)?{text:body.trim()}:extractArticle(body,response.url||url,{maxLength:200000});
-  return {text:extracted.text,finalUrl:response.url||url};
- }catch(error){
-  return {error:error instanceof SourceFailure?`page unavailable (${error.code})`:`fetch failed (${error.name??'error'})`};
- }
-}
-
 const results=[];
 let cursor=0;
 async function worker(){
  while(cursor<rows.length){
   const row=rows[cursor++];
-  const page=await readPage(row.sourceUrl);
+  const page=await readResearchPage(row.sourceUrl);
   const assessed=assessRow(row,page);
   results.push({id:row.id,recordedDeadline:researchDeadlineOn(row)??'none',currentCheckedAt:researchCheckedOn(row)??'none',...assessed});
   const mark=['deadline_found','no_recorded_deadline'].includes(assessed.status)?'OK ':'!! ';

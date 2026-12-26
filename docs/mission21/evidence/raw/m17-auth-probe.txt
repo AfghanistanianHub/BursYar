@@ -1,0 +1,10 @@
+password, unverified, claim          identify: enrolled=false emailUnverified=true  authenticate: 403 email_not_verified
+password, verified, claim            identify: enrolled=true emailUnverified=false  authenticate: ALLOW
+password, verified, no claim         identify: enrolled=false emailUnverified=false authenticate: 403 account_not_enrolled
+google.com, verified, claim          identify: enrolled=true emailUnverified=false  authenticate: ALLOW
+google.com, UNVERIFIED, claim        identify: enrolled=true emailUnverified=false  authenticate: ALLOW
+github.com, unverified, claim        identify: enrolled=true emailUnverified=false  authenticate: ALLOW
+custom token (no provider), claim    identify: enrolled=true emailUnverified=false  authenticate: ALLOW
+anonymous, claim                     identify: 401 unauthorized                     authenticate: 401 unauthorized
+phone, claim                         identify: 401 unauthorized                     authenticate: 401 unauthorized
+wrong audience                       identify: 401 unauthorized                     authenticate: 401 unauthorized

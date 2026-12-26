@@ -1,0 +1,313 @@
+{
+  "mode": "LOCAL_AUTH_EMULATOR_BROWSER_REAL_AUTH_MODULE_SYNTHETIC_ACCOUNTS",
+  "languages": [
+    "en",
+    "fa",
+    "ps"
+  ],
+  "checks": [
+    {
+      "id": "M33-D01-en-create-single-request",
+      "pass": true,
+      "detail": "[{\"requestType\":\"VERIFY_EMAIL\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":null}]"
+    },
+    {
+      "id": "M33-D01-en-create-request-had-continue-url",
+      "pass": true,
+      "detail": "{\"requestType\":\"VERIFY_EMAIL\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":null}"
+    },
+    {
+      "id": "M33-D01-en-create-localized-cooldown",
+      "pass": true,
+      "detail": "Your account was created, but the verification email was not sent\n\nThe verification service received too many requests for m33.create.en.my132eed@example.test. Wait a few minutes b"
+    },
+    {
+      "id": "M33-D01-en-create-never-claims-sent",
+      "pass": true,
+      "detail": "Your account was created, but the verification email was not sent | The verification service received too many requests for m33.create.en.my132eed@example.test. Wait a few minutes "
+    },
+    {
+      "id": "M33-D01-en-duplicate-during-cooldown-blocked",
+      "pass": true,
+      "detail": "requests=1"
+    },
+    {
+      "id": "M33-D01-en-resend-after-cooldown-omits-unsupported-continue-url",
+      "pass": true,
+      "detail": "[{\"requestType\":\"VERIFY_EMAIL\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":null},{\"requestType\":\"VERIFY_EMAIL\",\"continueUrl\":null,\"email\":null}]"
+    },
+    {
+      "id": "M33-D01-en-resend-inflight-duplicate-coalesced",
+      "pass": true,
+      "detail": "requests=2"
+    },
+    {
+      "id": "M33-D01-en-verification-success-localized",
+      "pass": true,
+      "detail": "Verification email sent\n\nA new verification link is on its way to m33.create.en.my132eed@example.test.\n\nSend the link again\nI have verified it"
+    },
+    {
+      "id": "M33-D01-en-verification-no-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "M33-D01-en-reset-throttle-localized",
+      "pass": true,
+      "detail": "Too many attempts. Wait a few minutes, then try again."
+    },
+    {
+      "id": "M33-D01-en-reset-single-request",
+      "pass": true,
+      "detail": "[{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.en.my132eed@example.test\"}]"
+    },
+    {
+      "id": "M33-D01-en-reset-duplicate-during-cooldown-blocked",
+      "pass": true,
+      "detail": "requests=1"
+    },
+    {
+      "id": "M33-D01-en-reset-success-after-cooldown",
+      "pass": true,
+      "detail": "[{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.en.my132eed@example.test\"},{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.en.my132eed@example.test\"}]"
+    },
+    {
+      "id": "M33-D01-en-reset-unauthorized-localized",
+      "pass": true,
+      "detail": "Too many attempts. Wait a few minutes, then try again."
+    },
+    {
+      "id": "M33-D01-en-reset-unauthorized-single-request",
+      "pass": true,
+      "detail": "[{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.en.my132eed@example.test\"},{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.en.my132eed@example.test\"},{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset2.en.my132eed@example.test\"}]"
+    },
+    {
+      "id": "M33-D01-en-reset-unauthorized-duplicate-blocked",
+      "pass": true,
+      "detail": "requests=3"
+    },
+    {
+      "id": "M33-D01-en-reset-unauthorized-retry-omits-continue-url",
+      "pass": true,
+      "detail": "[{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.en.my132eed@example.test\"},{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.en.my132eed@example.test\"},{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset2.en.my132eed@example.test\"},{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":null,\"email\":\"m33.reset2.en.my132eed@example.test\"}]"
+    },
+    {
+      "id": "M33-D01-en-reset-no-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "M33-D01-fa-create-single-request",
+      "pass": true,
+      "detail": "[{\"requestType\":\"VERIFY_EMAIL\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":null}]"
+    },
+    {
+      "id": "M33-D01-fa-create-request-had-continue-url",
+      "pass": true,
+      "detail": "{\"requestType\":\"VERIFY_EMAIL\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":null}"
+    },
+    {
+      "id": "M33-D01-fa-create-localized-cooldown",
+      "pass": true,
+      "detail": "حساب شما ساخته شد، اما ایمیل تأیید فرستاده نشد\n\nسرویس تأیید درخواست‌های بیش از حد برای m33.create.fa.my132eed@example.test دریافت کرد. چند دقیقه صبر کنید و سپس پیوند تازه بخواهید. "
+    },
+    {
+      "id": "M33-D01-fa-create-never-claims-sent",
+      "pass": true,
+      "detail": "حساب شما ساخته شد، اما ایمیل تأیید فرستاده نشد | سرویس تأیید درخواست‌های بیش از حد برای m33.create.fa.my132eed@example.test دریافت کرد. چند دقیقه صبر کنید و سپس پیوند تازه بخواهید."
+    },
+    {
+      "id": "M33-D01-fa-cooldown-is-localized",
+      "pass": true,
+      "detail": "تلاش‌ها زیاد بود. چند دقیقه صبر کنید و دوباره تلاش کنید."
+    },
+    {
+      "id": "M33-D01-fa-duplicate-during-cooldown-blocked",
+      "pass": true,
+      "detail": "requests=1"
+    },
+    {
+      "id": "M33-D01-fa-resend-after-cooldown-omits-unsupported-continue-url",
+      "pass": true,
+      "detail": "[{\"requestType\":\"VERIFY_EMAIL\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":null},{\"requestType\":\"VERIFY_EMAIL\",\"continueUrl\":null,\"email\":null}]"
+    },
+    {
+      "id": "M33-D01-fa-resend-inflight-duplicate-coalesced",
+      "pass": true,
+      "detail": "requests=2"
+    },
+    {
+      "id": "M33-D01-fa-verification-success-localized",
+      "pass": true,
+      "detail": "ایمیل تأیید فرستاده شد\n\nپیوند تأیید تازه به m33.create.fa.my132eed@example.test در راه است.\n\nفرستادن دوبارهٔ پیوند\nتأیید کرده‌ام"
+    },
+    {
+      "id": "M33-D01-fa-verification-no-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "M33-D01-fa-reset-throttle-localized",
+      "pass": true,
+      "detail": "تلاش‌ها زیاد بود. چند دقیقه صبر کنید و دوباره تلاش کنید."
+    },
+    {
+      "id": "M33-D01-fa-reset-throttle-not-english",
+      "pass": true,
+      "detail": "تلاش‌ها زیاد بود. چند دقیقه صبر کنید و دوباره تلاش کنید."
+    },
+    {
+      "id": "M33-D01-fa-reset-single-request",
+      "pass": true,
+      "detail": "[{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.fa.my132eed@example.test\"}]"
+    },
+    {
+      "id": "M33-D01-fa-reset-duplicate-during-cooldown-blocked",
+      "pass": true,
+      "detail": "requests=1"
+    },
+    {
+      "id": "M33-D01-fa-reset-success-after-cooldown",
+      "pass": true,
+      "detail": "[{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.fa.my132eed@example.test\"},{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.fa.my132eed@example.test\"}]"
+    },
+    {
+      "id": "M33-D01-fa-reset-unauthorized-localized",
+      "pass": true,
+      "detail": "تلاش‌ها زیاد بود. چند دقیقه صبر کنید و دوباره تلاش کنید."
+    },
+    {
+      "id": "M33-D01-fa-reset-unauthorized-single-request",
+      "pass": true,
+      "detail": "[{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.fa.my132eed@example.test\"},{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.fa.my132eed@example.test\"},{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset2.fa.my132eed@example.test\"}]"
+    },
+    {
+      "id": "M33-D01-fa-reset-unauthorized-duplicate-blocked",
+      "pass": true,
+      "detail": "requests=3"
+    },
+    {
+      "id": "M33-D01-fa-reset-unauthorized-retry-omits-continue-url",
+      "pass": true,
+      "detail": "[{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.fa.my132eed@example.test\"},{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.fa.my132eed@example.test\"},{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset2.fa.my132eed@example.test\"},{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":null,\"email\":\"m33.reset2.fa.my132eed@example.test\"}]"
+    },
+    {
+      "id": "M33-D01-fa-reset-no-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "M33-D01-ps-create-single-request",
+      "pass": true,
+      "detail": "[{\"requestType\":\"VERIFY_EMAIL\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":null}]"
+    },
+    {
+      "id": "M33-D01-ps-create-request-had-continue-url",
+      "pass": true,
+      "detail": "{\"requestType\":\"VERIFY_EMAIL\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":null}"
+    },
+    {
+      "id": "M33-D01-ps-create-localized-cooldown",
+      "pass": true,
+      "detail": "ستاسو حساب جوړ شو، خو د تایید برېښنالیک ونه لېږل شو\n\nد تایید خدمت د m33.create.ps.my132eed@example.test لپاره ډېرې غوښتنې ترلاسه کړې. څو دقیقې صبر وکړئ، بیا بل لینک وغواړئ. که مخکی"
+    },
+    {
+      "id": "M33-D01-ps-create-never-claims-sent",
+      "pass": true,
+      "detail": "ستاسو حساب جوړ شو، خو د تایید برېښنالیک ونه لېږل شو | د تایید خدمت د m33.create.ps.my132eed@example.test لپاره ډېرې غوښتنې ترلاسه کړې. څو دقیقې صبر وکړئ، بیا بل لینک وغواړئ. که مخک"
+    },
+    {
+      "id": "M33-D01-ps-cooldown-is-localized",
+      "pass": true,
+      "detail": "هڅې ډېرې شوې. څو دقیقې صبر وکړئ، بیا هڅه وکړئ."
+    },
+    {
+      "id": "M33-D01-ps-duplicate-during-cooldown-blocked",
+      "pass": true,
+      "detail": "requests=1"
+    },
+    {
+      "id": "M33-D01-ps-resend-after-cooldown-omits-unsupported-continue-url",
+      "pass": true,
+      "detail": "[{\"requestType\":\"VERIFY_EMAIL\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":null},{\"requestType\":\"VERIFY_EMAIL\",\"continueUrl\":null,\"email\":null}]"
+    },
+    {
+      "id": "M33-D01-ps-resend-inflight-duplicate-coalesced",
+      "pass": true,
+      "detail": "requests=2"
+    },
+    {
+      "id": "M33-D01-ps-verification-success-localized",
+      "pass": true,
+      "detail": "د تایید برېښنالیک ولېږل شو\n\nد تایید نوی لینک m33.create.ps.my132eed@example.test ته په لاره دی.\n\nلینک بیا ولېږئ\nما تایید کړی"
+    },
+    {
+      "id": "M33-D01-ps-verification-no-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "M33-D01-ps-reset-throttle-localized",
+      "pass": true,
+      "detail": "هڅې ډېرې شوې. څو دقیقې صبر وکړئ، بیا هڅه وکړئ."
+    },
+    {
+      "id": "M33-D01-ps-reset-throttle-not-english",
+      "pass": true,
+      "detail": "هڅې ډېرې شوې. څو دقیقې صبر وکړئ، بیا هڅه وکړئ."
+    },
+    {
+      "id": "M33-D01-ps-reset-single-request",
+      "pass": true,
+      "detail": "[{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.ps.my132eed@example.test\"}]"
+    },
+    {
+      "id": "M33-D01-ps-reset-duplicate-during-cooldown-blocked",
+      "pass": true,
+      "detail": "requests=1"
+    },
+    {
+      "id": "M33-D01-ps-reset-success-after-cooldown",
+      "pass": true,
+      "detail": "[{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.ps.my132eed@example.test\"},{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.ps.my132eed@example.test\"}]"
+    },
+    {
+      "id": "M33-D01-ps-reset-unauthorized-localized",
+      "pass": true,
+      "detail": "هڅې ډېرې شوې. څو دقیقې صبر وکړئ، بیا هڅه وکړئ."
+    },
+    {
+      "id": "M33-D01-ps-reset-unauthorized-single-request",
+      "pass": true,
+      "detail": "[{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.ps.my132eed@example.test\"},{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.ps.my132eed@example.test\"},{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset2.ps.my132eed@example.test\"}]"
+    },
+    {
+      "id": "M33-D01-ps-reset-unauthorized-duplicate-blocked",
+      "pass": true,
+      "detail": "requests=3"
+    },
+    {
+      "id": "M33-D01-ps-reset-unauthorized-retry-omits-continue-url",
+      "pass": true,
+      "detail": "[{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.ps.my132eed@example.test\"},{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset1.ps.my132eed@example.test\"},{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":\"m33.reset2.ps.my132eed@example.test\"},{\"requestType\":\"PASSWORD_RESET\",\"continueUrl\":null,\"email\":\"m33.reset2.ps.my132eed@example.test\"}]"
+    },
+    {
+      "id": "M33-D01-ps-reset-no-errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "failures": 0,
+  "shots": [
+    "verification/artifacts/mission33-email-shots/m33-en-verification-unauthorized-cooldown.png",
+    "verification/artifacts/mission33-email-shots/m33-en-verification-resend-sent.png",
+    "verification/artifacts/mission33-email-shots/m33-en-reset-after-cooldown.png",
+    "verification/artifacts/mission33-email-shots/m33-fa-verification-unauthorized-cooldown.png",
+    "verification/artifacts/mission33-email-shots/m33-fa-verification-resend-sent.png",
+    "verification/artifacts/mission33-email-shots/m33-fa-reset-after-cooldown.png",
+    "verification/artifacts/mission33-email-shots/m33-ps-verification-unauthorized-cooldown.png",
+    "verification/artifacts/mission33-email-shots/m33-ps-verification-resend-sent.png",
+    "verification/artifacts/mission33-email-shots/m33-ps-reset-after-cooldown.png"
+  ],
+  "passed": true
+}

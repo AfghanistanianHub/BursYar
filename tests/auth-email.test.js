@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {emailProblem, passwordProblem, emailAuthProblem, displayNameFrom, actionCodeSettings, accountSummary, PASSWORD_MIN} from '../src/auth-email.js';
+import {emailProblem, passwordProblem, emailAuthProblem, displayNameFrom, collisionEmail, actionCodeSettings, sendWithContinueFallback, accountSummary, PASSWORD_MIN} from '../src/auth-email.js';
 import {authCopy} from '../src/auth-copy.js';
 import {readFileSync} from 'node:fs';
 
@@ -61,11 +61,58 @@ test('optional names are trimmed and joined; empty names stay empty', () => {
  assert.equal(displayNameFrom('x'.repeat(200), '').length, 120);
 });
 
+test('a Google collision carries only a deliverable address', () => {
+ const error = (code, email) => ({code, customData: {email}});
+ assert.equal(collisionEmail(error('auth/account-exists-with-different-credential', ' student@example.test ')), 'student@example.test');
+ assert.equal(collisionEmail(error('auth/account-exists-with-different-credential', 'not-an-email')), null);
+ assert.equal(collisionEmail(error('auth/account-exists-with-different-credential', '')), null);
+ assert.equal(collisionEmail(error('auth/other', 'student@example.test')), null);
+ assert.equal(collisionEmail({}), null);
+});
+
 test('verification and reset emails return only to a registered address', () => {
- assert.deepEqual(actionCodeSettings({origin: 'https://bursyar.vercel.app', authorized: true}), {url: 'https://bursyar.vercel.app/#dashboard/account'});
- assert.equal(actionCodeSettings({origin: 'https://bursyar-git-x.vercel.app', authorized: false}), undefined);
- assert.equal(actionCodeSettings({origin: 'javascript:alert(1)', authorized: true}), undefined);
- assert.equal(actionCodeSettings({origin: '', authorized: true}), undefined);
+ const hosts = ['bursyar.vercel.app', 'bursyar.firebaseapp.com', 'localhost', '127.0.0.1'];
+ assert.deepEqual(actionCodeSettings({origin: 'https://bursyar.vercel.app', authorized: true, hosts}), {url: 'https://bursyar.vercel.app/#dashboard/account'});
+ assert.deepEqual(actionCodeSettings({origin: 'http://localhost:5173', authorized: true, hosts}), {url: 'http://localhost:5173/#dashboard/account'});
+ assert.deepEqual(actionCodeSettings({origin: 'http://127.0.0.1:4173', authorized: true, hosts}), {url: 'http://127.0.0.1:4173/#dashboard/account'});
+ assert.equal(actionCodeSettings({origin: 'https://bursyar-git-x.vercel.app', authorized: false, hosts}), undefined);
+ // An authorized flag alone never authorizes a host outside the registered list.
+ assert.equal(actionCodeSettings({origin: 'https://bursyar-git-x.vercel.app', authorized: true, hosts}), undefined);
+ assert.equal(actionCodeSettings({origin: 'https://bursyar.vercel.app', authorized: true}), undefined);
+ assert.equal(actionCodeSettings({origin: 'https://localhost', authorized: true, hosts: ['bursyar.vercel.app']}), undefined);
+ assert.equal(actionCodeSettings({origin: 'http://127.0.0.1:5173', authorized: true, hosts: ['bursyar.vercel.app']}), undefined);
+ assert.equal(actionCodeSettings({origin: 'https://user:pass@bursyar.vercel.app', authorized: true, hosts}), undefined);
+ assert.equal(actionCodeSettings({origin: 'http://bursyar.vercel.app', authorized: true, hosts}), undefined);
+ assert.equal(actionCodeSettings({origin: 'https://evil.example', authorized: true, hosts}), undefined);
+ assert.equal(actionCodeSettings({origin: 'javascript:alert(1)', authorized: true, hosts}), undefined);
+ assert.equal(actionCodeSettings({origin: '', authorized: true, hosts}), undefined);
+});
+
+test('email actions fall back to Firebase default handling when a continue URL is rejected', async () => {
+ for (const code of ['auth/unauthorized-continue-uri', 'auth/unauthorized-domain']) {
+  const calls = [];
+  const delivered = await sendWithContinueFallback(async settings => {
+   calls.push(settings);
+   if (calls.length === 1) throw Object.assign(Error('rejected'), {code});
+   return 'sent-default';
+  }, {url: 'http://127.0.0.1:4173/#dashboard/account'});
+  assert.equal(delivered, 'sent-default');
+  assert.equal(calls.length, 2);
+  assert.deepEqual(calls[0], {url: 'http://127.0.0.1:4173/#dashboard/account'});
+  assert.equal(calls[1], undefined);
+ }
+ let deliveredCalls = 0;
+ assert.equal(await sendWithContinueFallback(async settings => { deliveredCalls++; return settings ? 'custom' : 'default'; }, {url: 'https://bursyar.vercel.app/#dashboard/account'}), 'custom');
+ assert.equal(deliveredCalls, 1);
+ let noSettingsCalls = 0;
+ assert.equal(await sendWithContinueFallback(async () => { noSettingsCalls++; return 'default'; }, undefined), 'default');
+ assert.equal(noSettingsCalls, 1);
+ await assert.rejects(() => sendWithContinueFallback(async () => {
+  throw Object.assign(Error('network'), {code: 'auth/network-request-failed'});
+ }, {url: 'https://bursyar.vercel.app/#dashboard/account'}), error => error.code === 'auth/network-request-failed');
+ const authSource = readFileSync(new URL('../src/auth.js', import.meta.url), 'utf8');
+ assert.equal((authSource.match(/sendWithContinueFallback\(/g) ?? []).length, 3, 'create, resend verification and password reset use the fallback helper');
+ assert.match(authSource, /sendWithContinueFallback\(settings=>settings\?sdk\.sendPasswordResetEmail\(auth,normalizeEmail\(input\.email\),settings\):sdk\.sendPasswordResetEmail\(auth,normalizeEmail\(input\.email\)\),settingsForEmail\(\)\)/);
 });
 
 test('account summary reports linked providers and verification without trusting shape', () => {
