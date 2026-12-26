@@ -10,6 +10,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {DocumentStore} from '../engine/documents.js';
 import {createInferenceServer} from '../engine/http.js';
+import {OCR_MODEL_CACHE} from '../src/ocr-model.js';
 
 // ---- synthetic PDF builders (no dependency) ----
 function textPdf(linesPerPage) {
@@ -208,25 +209,37 @@ try {
   await ocrSelect.selectOption('pus');
   const psImg = await render(['تحصیلي کچه: لېسانس'], true);
 
-  // Pause the reader worker startup so we can replace the file while real
+  // Pause the first Pashto model fetch so we can replace the file while real
   // local OCR is in progress, then ensure the stale preview never appears.
-  // Mission 42: auto mode may already have cached the three language models,
-  // so the gate holds the worker script instead of a model file.
   const writesBeforeRace = writes;
-  const readerPattern = '**/ocr/worker.min.js';
-  const readerGate = Promise.withResolvers();
-  await page.route(readerPattern, async route => {
-    await readerGate.promise;
+  const modelPattern = '**/ocr/lang/pus.traineddata.gz';
+  // Automatic English OCR already warmed the combined eng+fas+pus worker, so
+  // the Pashto model is cached. Remove it to exercise an in-progress fetch.
+  await page.evaluate(key => new Promise((resolve, reject) => {
+    const request = indexedDB.open('keyval-store');
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const database = request.result;
+      if (!database.objectStoreNames.contains('keyval')) { database.close(); resolve(); return; }
+      const change = database.transaction('keyval', 'readwrite');
+      change.objectStore('keyval').delete(key);
+      change.oncomplete = () => { database.close(); resolve(); };
+      change.onerror = () => reject(change.error);
+    };
+  }), `${OCR_MODEL_CACHE}/pus.traineddata`);
+  const modelGate = Promise.withResolvers();
+  await page.route(modelPattern, async route => {
+    await modelGate.promise;
     await route.continue();
   }, {times: 1});
-  const readerStarted = page.waitForRequest(readerPattern, {timeout: 15000});
+  const modelStarted = page.waitForRequest(modelPattern, {timeout: 15000});
   try {
     await setFile('ps-old.png', 'image/png', Buffer.from(psImg));
     await submit();
-    await readerStarted;
+    await modelStarted;
     await setFile('ps-replacement.png', 'image/png', Buffer.from(await render([], true)));
   } finally {
-    readerGate.resolve();
+    modelGate.resolve();
   }
   await expect(page.locator('#documents')).not.toHaveAttribute('aria-busy', 'true', {timeout: 35000});
   check('06-stale-ocr', !(await preview.isVisible()) && writes === writesBeforeRace, 'old OCR never opens Preview or writes after replacing the file');
