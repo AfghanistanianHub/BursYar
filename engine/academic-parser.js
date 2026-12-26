@@ -50,8 +50,14 @@ const LOCAL_DEGREES = {
   'دیپلم': 'secondary', 'دیپلوم': 'secondary', 'بکلوریا': 'secondary'
 };
 
+// Invisible bidi controls can wrap OCR lines without changing the words.
+// Remove them only inside the parser's matching copy: sourceExcerpt and the
+// character offsets still point at the untouched OCR text.
+const BIDI_CONTROLS = /[\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/gu;
+const withoutBidiControls = line => String(line ?? '').replace(BIDI_CONTROLS, '');
+
 function normalizeCollapsed(line) {
-  return line.trim().replace(/\t+/gu, ' ').replace(/ {2,}/gu, ' ');
+  return withoutBidiControls(line).trim().replace(/\t+/gu, ' ').replace(/ {2,}/gu, ' ');
 }
 
 // Qualifiers that describe a non-awarded, unfinished, expected or honorary
@@ -172,10 +178,11 @@ function parseDegree(line, exactLine) {
 // carry start offsets yet; extractAcademicClaims adds them.
 export function parseAcademicLine(rawLine) {
   if (typeof rawLine !== 'string') return [];
-  const exactLine = rawLine.trim();
-  if (!exactLine) return [];
+  const rawTrimmed = rawLine.trim();
+  if (!rawTrimmed) return [];
+  const exactLine = withoutBidiControls(rawTrimmed);
   const line = normalizeCollapsed(rawLine);
-  const excerpt = exactLine.length <= 500 ? exactLine : exactLine.slice(0, 500);
+  const excerpt = rawTrimmed.length <= 500 ? rawTrimmed : rawTrimmed.slice(0, 500);
   const claims = [];
   const add = claim => {
     if (!claim) return;
@@ -192,7 +199,8 @@ export function parseAcademicLine(rawLine) {
     .replace(/[\u064A\u0649]/gu, '\u06CC').replace(/\u0643/gu, '\u06A9')
     .replace(/\s*[:\uFF1A\u061B]+\s*/gu, ': ')
     .replace(/[\u064B-\u065F\u0640\u200C\u200D]/gu, '');
-  // A match that needed letters swapped (often an OCR artefact) is flagged.
+  // A match that needed letters swapped or combining marks removed (often an
+  // OCR artefact) is flagged. Bidi controls alone do not make a value respelled.
   const respelled = localizedLine !== exactLine.replace(/\s*[:\uFF1A]+\s*/gu, ': ');
   const localDegree = LOCALIZED_DEGREE.exec(localizedLine);
   if (localDegree) add({field: 'degree', value: LOCAL_DEGREES[localDegree[1]], uncertain: respelled});
@@ -218,7 +226,7 @@ export function parseAcademicLine(rawLine) {
 
 const DEGREE_LABEL = /^(?:Degree\s*:|(?:مدرک تحصیلی|مقطع تحصیلی|درجه تحصیلی|تحصیلی کچه|تحصیلی درجه)\s*:)/u;
 const GPA_LABEL = /^(?:(?:Cumulative|Overall|Total)\s+)?(?:GPA|CGPA|Grade Point Average)\s*:\s*\S/u;
-const canonical = line => line.replace(/[\u064A\u0649]/gu, '\u06CC').replace(/\u0643/gu, '\u06A9')
+const canonical = line => withoutBidiControls(line).replace(/[\u064A\u0649]/gu, '\u06CC').replace(/\u0643/gu, '\u06A9')
   .replace(/[\u064B-\u065F\u0640\u200C\u200D]/gu, '').replace(/\uFF1A/gu, ':').replace(/\s+/gu, ' ').trim();
 
 // Does a line after the degree say that it was not awarded? Looks at the next

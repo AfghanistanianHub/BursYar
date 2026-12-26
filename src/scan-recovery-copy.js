@@ -19,10 +19,13 @@ export const scanRecoveryCopy={
   reprocessStopped:'Reprocessing stopped. The earlier text of this page is unchanged.',
   compareNumbers:'This text was read from a picture. A wrong digit can look right, so compare every number with the original page.',
   factUncertain:'Read from a picture or an unclear line. Compare it with your document.',
+  rejectedManual:'OCR found text on this scan, but it was rejected because it did not look like readable text. Choose another OCR language above and try again, or type the visible text below.',
   warnings:{
    numbers_disagree:'Two readings of this page gave different numbers. Check the lines listed below first.',
    numbers_unclear:'Some numbers on this page were hard to read. Check the lines listed below first.',
-   missed_lines:'Some printed lines may be missing from this text. Compare it with the original page and add what is missing.'
+   missed_lines:'Some printed lines may be missing from this text. Compare it with the original page and add what is missing.',
+   ocr_content_rejected:'Page {page}: OCR found text, but it was rejected because it did not look like readable text. Type the page text yourself, or choose a language for this page and reprocess it.',
+   ocr_unreadable:'Page {page}: OCR could not read legible text. Type the page text yourself, or choose a language for this page and reprocess it.'
   },
   shadow:'shadow removal'
  },
@@ -43,10 +46,13 @@ export const scanRecoveryCopy={
   reprocessStopped:'پردازش دوباره متوقف شد. متن پیشین این صفحه تغییر نکرده است.',
   compareNumbers:'این متن از روی تصویر خوانده شده است. رقم نادرست ممکن است درست به نظر برسد؛ پس هر عدد را با صفحهٔ اصلی مقایسه کنید.',
   factUncertain:'از روی تصویر یا سطری ناواضح خوانده شده است. آن را با سند خود مقایسه کنید.',
+  rejectedManual:'OCR در این اسکن متنی یافت، اما چون متن خوانا به نظر نمی‌رسید رد شد. زبان OCR دیگری را در بالا انتخاب کنید و دوباره تلاش کنید، یا متن قابل‌دیدن را در پایین بنویسید.',
   warnings:{
    numbers_disagree:'دو بار خواندن این صفحه عددهای متفاوتی داد. نخست سطرهای فهرست‌شده در پایین را بررسی کنید.',
    numbers_unclear:'خواندن برخی عددهای این صفحه دشوار بود. نخست سطرهای فهرست‌شده در پایین را بررسی کنید.',
-   missed_lines:'ممکن است برخی سطرهای چاپ‌شده در این متن نیامده باشند. آن را با صفحهٔ اصلی مقایسه کنید و بخش‌های جاافتاده را بیفزایید.'
+   missed_lines:'ممکن است برخی سطرهای چاپ‌شده در این متن نیامده باشند. آن را با صفحهٔ اصلی مقایسه کنید و بخش‌های جاافتاده را بیفزایید.',
+   ocr_content_rejected:'صفحهٔ {page}: OCR متن را خواند، اما چون متن خوانا به نظر نمی‌رسید رد شد. متن این صفحه را خودتان بنویسید یا زبان این صفحه را انتخاب کنید و آن را دوباره پردازش کنید.',
+   ocr_unreadable:'صفحهٔ {page}: OCR نتوانست متن خوانا بخواند. متن این صفحه را خودتان بنویسید یا زبان این صفحه را انتخاب کنید و آن را دوباره پردازش کنید.'
   },
   shadow:'حذف سایه'
  },
@@ -67,10 +73,13 @@ export const scanRecoveryCopy={
   reprocessStopped:'بیا پروسس ودرول شو. د دې پاڼې مخکینی متن نه دی بدل شوی.',
   compareNumbers:'دا متن له انځوره لوستل شوی دی. ناسمه شمېره ښايي سمه ښکاره شي؛ نو هره شمېره له اصلي پاڼې سره پرتله کړئ.',
   factUncertain:'له انځوره یا ناڅرګندې کرښې لوستل شوی. له خپل سند سره یې پرتله کړئ.',
+  rejectedManual:'OCR په دې سکن کې متن وموند، خو ځکه چې لوستنی متن نه ښکارېده رد شو. پورته بله د OCR ژبه وټاکئ او بیا هڅه وکړئ، یا لاندې لیدل کېدونکی متن ولیکئ.',
   warnings:{
    numbers_disagree:'د دې پاڼې دوو لوستنو بېلابېلې شمېرې ورکړې. لومړی لاندې لیست شوې کرښې وګورئ.',
    numbers_unclear:'د دې پاڼې د ځینو شمېرو لوستل ستونزمن وو. لومړی لاندې لیست شوې کرښې وګورئ.',
-   missed_lines:'ښايي ځینې چاپ شوې کرښې په دې متن کې نه وي. له اصلي پاڼې سره یې پرتله کړئ او پاتې برخې ورزیاتې کړئ.'
+   missed_lines:'ښايي ځینې چاپ شوې کرښې په دې متن کې نه وي. له اصلي پاڼې سره یې پرتله کړئ او پاتې برخې ورزیاتې کړئ.',
+   ocr_content_rejected:'پاڼه {page}: OCR متن ولوست، خو ځکه چې لوستنی متن نه ښکارېده رد شو. د دې پاڼې متن پخپله ولیکئ یا د دې پاڼې ژبه وټاکئ او بیا یې پروسس کړئ.',
+   ocr_unreadable:'پاڼه {page}: OCR ونه توانید چې لوستنی متن ولولي. د دې پاڼې متن پخپله ولیکئ یا د دې پاڼې ژبه وټاکئ او بیا یې پروسس کړئ.'
   },
   shadow:'د سیوري لرې کول'
  }

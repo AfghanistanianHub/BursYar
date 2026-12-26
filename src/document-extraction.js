@@ -31,9 +31,12 @@ const isPng=b=>b.length>=8&&[137,80,78,71,13,10,26,10].every((n,i)=>b[i]===n);
 // walking the segments. A photo that was cut off has none; browsers would draw it
 // with a blank area, so it is refused.
 const jpegEnds=b=>{
- let i=2;
+ let i=2,stray=0;
  while(i+1<b.length){
-  if(b[i]!==255)return false;
+  // A bounded run of non-marker bytes between segments does not hide the end
+  // marker; a cut-off or malformed file still has no end marker and is refused.
+  if(b[i]!==255){if(++stray>16)return false;i++;continue;}
+  stray=0;
   const marker=b[i+1];
   if(marker===217)return true;
   if(marker===255){i++;continue;}
@@ -279,18 +282,49 @@ async function recognizeBest(worker,input,selection,wait,{mode='standard'},owned
  // Marks and specks are not text. Report the page as empty so the student is
  // offered manual typing instead of noise to correct. Noise can make a
  // combined automatic model emit isolated glyphs, punctuation and digits with
- // a misleadingly ordinary confidence, so automatic readings also need at
- // least one real word and a reasonable share of word tokens. A manual
- // language choice is left untouched for the student to inspect.
+ // a misleadingly ordinary confidence, so automatic readings also need
+ // evidence of real text: either ordinary words, or a numeric/tabular
+ // academic record with consistent rows, numeric columns and academic labels,
+ // course codes or grades. A manual language choice is left untouched for the
+ // student to inspect.
+ const NUMBER_CELL=/^[+\-]?[\p{N}]+(?:[.,٫/:-][\p{N}]+)*[%]?$/u;
+ const COURSE_CODE=/\b[A-Za-z]{2,5}\s?\d{2,4}\b/u;
+ const ACADEMIC_LABEL=/(?:\b(?:gpa|cgpa|grade|grades|credits?|points?|marks?|total|subject|course|transcript|academic|university|student|semester|term|id)\b|معدل|نمره|نمرې|کارنامه|رونوشت|دانشگاه|پوهنتون|اوسط|لیسانس|لېسانس|مدرک|تحصیلي|علمي)/iu;
+ const tabularAcademicText=value=>{
+  if(!/\p{L}{3,}/u.test(value))return false;
+  const lines=value.split(/\r?\n/u).map(line=>line.trim()).filter(Boolean);
+  if(lines.length<3)return false;
+  let rows=0,tokens=0,codeRows=0;
+  for(const line of lines){
+   const cells=line.split(/\t+|\s+/u).filter(Boolean);
+   if(cells.length<3||cells.length>16)continue;
+   const numbers=cells.filter(cell=>NUMBER_CELL.test(cell)).length;
+   if(numbers<2)continue;
+   const meaningful=cells.filter(cell=>/[\p{L}\p{N}]/u.test(cell)).length;
+   if(meaningful/cells.length<0.75)continue;
+   if(!cells.some(cell=>/\p{L}/u.test(cell)))continue;
+   rows+=1;tokens+=numbers;
+   if(COURSE_CODE.test(line)||cells.some(cell=>/^[A-Za-z]{2,5}\d{2,4}$/u.test(cell)))codeRows+=1;
+  }
+  if(rows<3||tokens<8||rows/lines.length<0.4)return false;
+  // A random grid of single letters and digits is not an academic record.
+  // Require a real academic label/header or at least two course-code rows.
+  return ACADEMIC_LABEL.test(value)||codeRows>=2;
+ };
  const plausibleAutoText=text=>{
   const value=String(text??'');
   if(!/\p{L}{3,}/u.test(value))return false;
   const tokens=value.split(/\s+/u).filter(Boolean);
   const words=tokens.filter(token=>/\p{L}{2,}/u.test(token)).length;
-  return words>0&&words/tokens.length>=0.4;
+  if(words>0&&words/tokens.length>=0.4)return true;
+  return tabularAcademicText(value);
  };
- if(!best.readable||(selection.mode==='auto'&&!plausibleAutoText(best.text)))best={...best,text:'',rawText:'',confidence:null,lines:[],lowConfidenceLines:[],words:0,empty:true};
+ let rejection=null;
+ if(!best.readable)rejection='ocr_unreadable';
+ else if(selection.mode==='auto'&&!plausibleAutoText(best.text))rejection='ocr_content_rejected';
+ if(rejection)best={...best,text:'',rawText:'',confidence:null,lines:[],lowConfidenceLines:[],words:0,empty:true,readable:false,rejection};
  const warnings=[];
+ if(rejection)warnings.push(rejection);
  let disputed=[];
  if(best.readable){
   disputed=disputedNumberLines(best,outcomes.filter(outcome=>outcome!==best));
@@ -306,7 +340,8 @@ async function recognizeBest(worker,input,selection,wait,{mode='standard'},owned
   rich:true,text:best.text,rawText:best.rawText,confidence:best.confidence,
   lowConfidenceLines:[...disputed,...best.lowConfidenceLines.filter(line=>!disputed.some(other=>other.text===line.text))],
   warnings,lines:best.lines,words:best.words,empty:best.empty,
-  pageType,attempts,orientationDegrees,chosenPsm:bestPsm,languageDetection
+  pageType,attempts,orientationDegrees,chosenPsm:bestPsm,languageDetection,
+  ...(rejection?{rejection}:{})
  };
 }
 const degreesLabel=degrees=>`${degrees}deg`;
@@ -687,6 +722,10 @@ export async function extractDocumentText(file,{pdfLoader=()=>import('./pdf-runt
   if(!canRetrySmaller(error,lowMemory,wait))throw error;
   return readImage(true);
  });
+ if(!recognized.trim()&&outcome?.rejection){
+  progress({stage:'done',completed:1,total:1});
+  throw Object.assign(new Error('emptyFile'),{code:'emptyFile',rejection:outcome.rejection});
+ }
  const safe=safeText(recognized.trim(),MAX_TEXT_BYTES);
  progress({stage:'done',completed:1,total:1});
  if(outcome?.rich||preview){

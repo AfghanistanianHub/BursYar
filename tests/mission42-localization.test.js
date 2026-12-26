@@ -18,7 +18,7 @@ const KEYS = [
 test('M42 new message rows are registered pending human review with no duplicate', () => {
   assert.equal(registry.status, 'PENDING_HUMAN_REVIEW');
   assert.deepEqual(registry.reviewers, []);
-  assert.equal(rows.length, 382);
+  assert.equal(rows.length, 387);
   assert.equal(added.length, 11);
   assert.deepEqual(added.map(row => row.key).sort(), [...KEYS].sort());
   assert.equal(new Set(rows.map(row => `${row.source}::${row.key}`)).size, rows.length);
@@ -51,18 +51,18 @@ test('M42 every new row exists verbatim in its source file with placeholder pari
   }
 });
 
-test('M42 generated reconciliation and worksheets match the 382-row registry', () => {
+test('M42 generated reconciliation and worksheets match the 387-row registry', () => {
   const manifest = JSON.parse(read('docs/mission31/TRANSLATION-RECONCILIATION.json'));
-  assert.equal(manifest.registry.registeredPending, 382);
+  assert.equal(manifest.registry.registeredPending, 387);
   assert.equal(manifest.registry.approved, 0);
   assert.equal(manifest.registry.bySource['src/documents.js'], 79);
-  assert.equal(manifest.review.workbookRows, 382);
+  assert.equal(manifest.review.workbookRows, 387);
   assert.equal(manifest.review.humanDecisions, 0);
   assert.equal(manifest.registeredRowsVerified, true);
   assert.deepEqual(manifest.registeredRowProblems, []);
   for (const file of ['docs/mission31/DARI-HUMAN-REVIEW.tsv', 'docs/mission31/PASHTO-HUMAN-REVIEW.tsv']) {
     const lines = read(file).replace(/\n$/, '').split('\n');
-    assert.equal(lines.length, 383, file);
+    assert.equal(lines.length, 388, file);
     for (const line of lines.slice(1)) assert.equal(line.split('\t').at(-3), 'PENDING_HUMAN_REVIEW', file);
   }
 });
@@ -71,6 +71,37 @@ test('M42 the new OCR language copy is listed in the Mission 42 reviewer workshe
   const review = read('docs/mission42/TRANSLATION-REVIEW.md');
   for (const row of added) {
     for (const language of ['en', 'fa', 'ps']) assert.ok(review.includes(row[language]), `${row.key} ${language}`);
+  }
+});
+
+test('M42 remediation messages are registered pending, verbatim and listed for review', () => {
+  const remediation = rows.filter(row => row.addedInMission42Remediation);
+  assert.equal(remediation.length, 5);
+  assert.deepEqual(remediation.map(row => `${row.source}::${row.key}`).sort(), [
+    'src/analysis-workspace-copy.js::reasons.uncertain_evidence_requires_confirmation',
+    'src/language-profile.js::reason.uncertain_evidence_requires_confirmation',
+    'src/scan-recovery-copy.js::rejectedManual',
+    'src/scan-recovery-copy.js::warnings.ocr_content_rejected',
+    'src/scan-recovery-copy.js::warnings.ocr_unreadable'
+  ]);
+  const tokens = value => [...String(value ?? '').matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort().join(',');
+  const review42 = read('docs/mission42/TRANSLATION-REVIEW.md');
+  const review40 = read('docs/mission40/TRANSLATION-REVIEW.md');
+  for (const row of remediation) {
+    assert.equal(row.status, 'PENDING');
+    const source = read(row.source);
+    for (const language of ['en', 'fa', 'ps']) {
+      assert.ok(source.includes(row[language]), `${row.source}::${row.key} ${language} verbatim`);
+      assert.equal(tokens(row[language]), tokens(row.en), `${row.key} ${language} placeholders`);
+      assert.ok(review42.includes(row[language]), `${row.key} ${language} listed in Mission 42 review`);
+      if (row.source === 'src/scan-recovery-copy.js') assert.ok(review40.includes(row[language]), `${row.key} ${language} listed in Mission 40 review`);
+    }
+    assert.match(row.fa, /\p{Script=Arabic}/u);
+    assert.match(row.ps, /\p{Script=Arabic}/u);
+    assert.doesNotMatch(row.ps, /[0-9]/);
+  }
+  for (const key of ['warnings.ocr_content_rejected', 'warnings.ocr_unreadable']) {
+    assert.equal(tokens(remediation.find(row => row.key === key).en), 'page');
   }
 });
 

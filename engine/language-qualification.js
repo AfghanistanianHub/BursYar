@@ -1,4 +1,4 @@
-import {usableProfileFact} from './eligibility.js';
+import {usableProfileFact, UNCERTAIN_FACT_REASON} from './eligibility.js';
 
 const sections = ['reading','listening','writing','speaking'];
 const minimums = (...scores) => Object.fromEntries(sections.map((name, index) => [name, scores[index]]));
@@ -109,7 +109,7 @@ function validAssessmentContext(context, institution) {
 
 function trustedWaiver(profile, institution, asOf, context) {
  const fact=usableProfileFact(profile,'languageWaiver');
- if (!fact || fact.origin!=='issuer_verified' || !isLanguageWaiver(fact.value)) return null;
+ if (!fact || fact.uncertain===true || fact.origin!=='issuer_verified' || !isLanguageWaiver(fact.value)) return null;
  const value=fact.value;
  if (value.institution!==institution || value.scope!=='english' || !validDate(value.approvedOn,asOf)
   || !matchingAssessmentContext(value,institution,context)) return null;
@@ -118,7 +118,7 @@ function trustedWaiver(profile, institution, asOf, context) {
 
 function trustedOffer(profile, institution, asOf, context) {
  const fact=usableProfileFact(profile,'graduateOffer');
- if (!fact || fact.origin!=='issuer_verified' || !isGraduateOffer(fact.value)) return null;
+ if (!fact || fact.uncertain===true || fact.origin!=='issuer_verified' || !isGraduateOffer(fact.value)) return null;
  const value=fact.value;
  if (value.institution!==institution || value.level!=='postgraduate' || !validDate(value.issuedOn,asOf)
   || !matchingAssessmentContext(value,institution,context)
@@ -129,12 +129,13 @@ function trustedOffer(profile, institution, asOf, context) {
 const NO_CONFIRMATION_COUNTRIES = new Set(['Australia','Ireland','New Zealand','United Kingdom','United States']);
 function trustedInstruction(profile) {
  const fact=usableProfileFact(profile,'languageOfInstruction');
- if (!fact || fact.origin!=='issuer_verified' || !isLanguageOfInstruction(fact.value)) return null;
+ if (!fact || fact.uncertain===true || fact.origin!=='issuer_verified' || !isLanguageOfInstruction(fact.value)) return null;
  const value=fact.value;
  if (value.language!=='English' || value.level!=='bachelor' || value.entireProgramme!==true) return null;
  const credential=usableProfileFact(profile,'credentialType');
  const completion=usableProfileFact(profile,'completion');
  const qualificationInstitution=usableProfileFact(profile,'qualificationInstitution');
+ if ([credential,completion,qualificationInstitution].some(item=>item?.uncertain===true)) return null;
  if (!credential || credential.origin!=='issuer_verified' || credential.value!=='bachelor') return null;
  if (!completion || completion.origin!=='issuer_verified' || completion.value!=='awarded') return null;
  if (!qualificationInstitution || qualificationInstitution.origin!=='issuer_verified' || qualificationInstitution.value!==value.institution) return null;
@@ -149,6 +150,7 @@ function trustedInstruction(profile) {
 export function languageCertificateState(profile,{asOf=new Date().toISOString().slice(0,10)}={}) {
  const raw=profile?.languageCertificate;
  if (!raw) return {state:'missing',usable:false};
+ if (raw.uncertain===true) return {state:'unresolved',usable:false,uncertain:true,reason:UNCERTAIN_FACT_REASON};
  if (hasFlags(raw)) return {state:'unresolved',usable:false};
  const fact=usableProfileFact(profile,'languageCertificate');
  if (!fact) return {state:'unresolved',usable:false};
@@ -167,6 +169,7 @@ export function evaluateUbcLanguage(profile, {asOf=new Date().toISOString().slic
  const certificate=fact?.value;
  const result=(status,reason,extra={})=>baseResult('ubc-undergraduate',status,reason,fact,extra);
  if (!fact) return result('unknown',profile?.languageCertificate?'language_evidence_unresolved':'language_certificate_missing');
+ if (fact.uncertain===true) return result('unknown',UNCERTAIN_FACT_REASON);
  if (!isLanguageCertificate(certificate)||certificate.takenOn>asOf) return result('unknown','language_certificate_invalid');
  if (certificate.takenOn<'2025-01-01') return result('not_met','language_certificate_outside_cycle',{reported:clone(certificate)});
  const rule=kinds.get(certificate.kind);
@@ -182,6 +185,7 @@ export function evaluateEthLanguage(profile, {asOf=new Date().toISOString().slic
  if (instruction) return baseResult('eth-zurich-master','met','eth_english_instruction_exemption_confirmed',instruction,{uncertainty:'exemption_scope_requires_programme_review',reported:clone(instruction.value)});
  const fact=usableProfileFact(profile,'languageCertificate');
  if (!fact) return baseResult('eth-zurich-master','unknown',profile?.languageCertificate?'eth_language_evidence_unresolved':'eth_language_evidence_missing');
+ if (fact.uncertain===true) return baseResult('eth-zurich-master','unknown',UNCERTAIN_FACT_REASON,fact);
  const certificate=fact.value;
  if (!isLanguageCertificate(certificate) || certificate.takenOn>asOf) return baseResult('eth-zurich-master','unknown','eth_language_certificate_invalid',fact);
  const recognised=new Set(['ielts_academic','toefl_ibt_120','toefl_ibt_6','cambridge_c1_advanced','cambridge_c2_proficiency']);
@@ -204,6 +208,7 @@ export function evaluateOxfordLanguage(profile, {asOf=new Date().toISOString().s
  if (waiver) return baseResult('oxford-graduate','met','institution_language_waiver_approved',waiver,{uncertainty:'institution_decision_recorded'});
  const fact=usableProfileFact(profile,'languageCertificate');
  if (!fact) return baseResult('oxford-graduate','unknown',profile?.languageCertificate?'language_evidence_unresolved':'presessional_test_evidence_missing',offer);
+ if (fact.uncertain===true) return baseResult('oxford-graduate','unknown',UNCERTAIN_FACT_REASON,fact);
  const certificate=fact.value;
  if (!isLanguageCertificate(certificate) || certificate.takenOn>asOf) return baseResult('oxford-graduate','unknown','language_certificate_invalid',fact);
  if (certificate.kind!=='ielts_academic') return baseResult('oxford-graduate','unknown','presessional_route_requires_ielts_or_equivalent_review',fact,{reported:clone(certificate)});
@@ -290,7 +295,9 @@ export function oxfordPresessionalGuidance(profile,{asOf,assessmentContext}={}) 
  const effectiveLevel=offer?.value?.englishLevel;
  if (!offer || !offer.value.englishCondition || offer.value.status!=='conditional'
   || !['standard','higher'].includes(effectiveLevel) || !date(asOf) || !date(assessmentContext?.courseStartDate)) return null;
- const certificate=usableProfileFact(profile,'languageCertificate')?.value;
+ const certificateFact=usableProfileFact(profile,'languageCertificate');
+ if (certificateFact?.uncertain===true) return null;
+ const certificate=certificateFact?.value;
  if (!isLanguageCertificate(certificate) || certificate.kind!=='ielts_academic'
   || certificate.takenOn<addYears(assessmentContext.courseStartDate,-2)
   || certificate.takenOn>assessmentContext.courseStartDate) return null;

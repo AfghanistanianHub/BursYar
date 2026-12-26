@@ -355,6 +355,7 @@ export function mountDocuments(root,language='en'){
   previewText.rows=10;previewText.maxLength=48000;previewText.dir='auto';previewText.autocomplete='off';
   const reviewNote=element('p','',reviewTextPane);reviewNote.className='document-review-note';reviewNote.hidden=true;
   const reviewLowList=element('ul','',reviewTextPane);reviewLowList.className='document-review-low-lines';reviewLowList.hidden=true;
+  const reviewMissing=element('div','',reviewTextPane);reviewMissing.className='document-review-missing';reviewMissing.hidden=true;
   const previewActions=element('div','',preview);previewActions.className='document-preview-actions';
  const previewConfirm=element('button',t.previewConfirm,previewActions);previewConfirm.type='button';previewConfirm.className='primary-link';
  const previewCancel=element('button',t.previewCancel,previewActions);previewCancel.type='button';previewCancel.className='text-button';
@@ -558,7 +559,7 @@ export function mountDocuments(root,language='en'){
   const reviewable=pendingMethod==='local_pdf_text_or_ocr'||pendingMethod==='local_image_ocr';
   if(!reviewable||!reviewPages.length){
    reviewOriginal.hidden=true;reviewImage.hidden=true;reviewImage.removeAttribute('src');reviewEnlarge.hidden=true;reviewPagesBar.hidden=true;
-   reviewNote.hidden=true;reviewNote.textContent='';reviewLowList.hidden=true;reviewLowList.replaceChildren();reviewReprocess.disabled=true;hideLanguagePanel();closeEnlarge();
+   reviewNote.hidden=true;reviewNote.textContent='';reviewLowList.hidden=true;reviewLowList.replaceChildren();reviewMissing.hidden=true;reviewMissing.replaceChildren();reviewReprocess.disabled=true;hideLanguagePanel();closeEnlarge();
    return;
   }
   const number=localizedNumberFormat(language);
@@ -597,7 +598,7 @@ export function mountDocuments(root,language='en'){
   const lowLines=Array.isArray(current.lowConfidenceLines)?current.lowConfidenceLines:[];
   const hasReview=reviewPages.some(entry=>entry.status==='review');
   const notes=[];
-  for(const code of warnings)if(t.reviewWarnings?.[code])notes.push(t.reviewWarnings[code]);
+  for(const code of warnings)if(t.reviewWarnings?.[code])notes.push(replaceCopyTokens(t.reviewWarnings[code],{page:number.format(current.page)}));
   if(hasReview||warnings.length||lowLines.length)notes.unshift(t.reviewUncertainSummary);
   if(current.status==='review')notes.push(t.reviewNeedsCheck);
   // Any number read from a picture can be wrong, however sure the reader was.
@@ -623,6 +624,17 @@ export function mountDocuments(root,language='en'){
     overrideButton.disabled=!overrideSelect.value||section.getAttribute('aria-busy')==='true';
    }else{overridePage=null;overrideSelect.value='';overrideButton.disabled=true;}
   }else hideLanguagePanel();
+  // Rejected or unreadable pages are listed together with their page number,
+  // reason and recovery actions, so a student does not have to guess why a
+  // page inside a multi-page PDF is empty. Successful pages stay untouched.
+  const rejectionCodes=new Set(['ocr_content_rejected','ocr_unreadable']);
+  const rejectedPages=reviewPages.filter(entry=>(entry.warnings??[]).some(code=>rejectionCodes.has(code)&&t.reviewWarnings?.[code]));
+  reviewMissing.replaceChildren();
+  reviewMissing.hidden=!rejectedPages.length;
+  for(const entry of rejectedPages)for(const code of new Set(entry.warnings)){
+   if(!rejectionCodes.has(code)||!t.reviewWarnings?.[code])continue;
+   element('p',replaceCopyTokens(t.reviewWarnings[code],{page:number.format(entry.page)}),reviewMissing);
+  }
   reviewNote.textContent=[...new Set(notes)].join(' ');
   reviewNote.hidden=!reviewNote.textContent;
   reviewLowList.replaceChildren();
@@ -960,7 +972,7 @@ export function mountDocuments(root,language='en'){
    // An OCR model may return no characters, particularly on Pashto records.
    // Offer explicit manual transcription instead of inventing content.
    if(error?.code==='emptyFile'&&!paste.open&&/\.(pdf|png|jpe?g)$/i.test(selected?.name??'')){
-    startTyping(selected.name,t.manualFallback);return;
+    startTyping(selected.name,error.rejection==='ocr_content_rejected'&&scanCopy.rejectedManual?scanCopy.rejectedManual:t.manualFallback);return;
    }
    if(error?.code==='extractionUnavailable'&&readsPicture)showRecovery(error.download?scanCopy.downloadFailed:lowMemory?scanCopy.failedLow:scanCopy.failed,!error.download&&!lowMemory);
    throw error;

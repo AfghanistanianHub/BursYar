@@ -3157,6 +3157,51 @@
       "ps": "یوه ژبه وټاکئ",
       "status": "PENDING",
       "addedInMission42": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "rejectedManual",
+      "en": "OCR found text on this scan, but it was rejected because it did not look like readable text. Choose another OCR language above and try again, or type the visible text below.",
+      "fa": "OCR در این اسکن متنی یافت، اما چون متن خوانا به نظر نمی‌رسید رد شد. زبان OCR دیگری را در بالا انتخاب کنید و دوباره تلاش کنید، یا متن قابل‌دیدن را در پایین بنویسید.",
+      "ps": "OCR په دې سکن کې متن وموند، خو ځکه چې لوستنی متن نه ښکارېده رد شو. پورته بله د OCR ژبه وټاکئ او بیا هڅه وکړئ، یا لاندې لیدل کېدونکی متن ولیکئ.",
+      "status": "PENDING",
+      "addedInMission42Remediation": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "warnings.ocr_content_rejected",
+      "en": "Page {page}: OCR found text, but it was rejected because it did not look like readable text. Type the page text yourself, or choose a language for this page and reprocess it.",
+      "fa": "صفحهٔ {page}: OCR متن را خواند، اما چون متن خوانا به نظر نمی‌رسید رد شد. متن این صفحه را خودتان بنویسید یا زبان این صفحه را انتخاب کنید و آن را دوباره پردازش کنید.",
+      "ps": "پاڼه {page}: OCR متن ولوست، خو ځکه چې لوستنی متن نه ښکارېده رد شو. د دې پاڼې متن پخپله ولیکئ یا د دې پاڼې ژبه وټاکئ او بیا یې پروسس کړئ.",
+      "status": "PENDING",
+      "addedInMission42Remediation": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "warnings.ocr_unreadable",
+      "en": "Page {page}: OCR could not read legible text. Type the page text yourself, or choose a language for this page and reprocess it.",
+      "fa": "صفحهٔ {page}: OCR نتوانست متن خوانا بخواند. متن این صفحه را خودتان بنویسید یا زبان این صفحه را انتخاب کنید و آن را دوباره پردازش کنید.",
+      "ps": "پاڼه {page}: OCR ونه توانید چې لوستنی متن ولولي. د دې پاڼې متن پخپله ولیکئ یا د دې پاڼې ژبه وټاکئ او بیا یې پروسس کړئ.",
+      "status": "PENDING",
+      "addedInMission42Remediation": true
+    },
+    {
+      "source": "src/analysis-workspace-copy.js",
+      "key": "reasons.uncertain_evidence_requires_confirmation",
+      "en": "The evidence for this requirement is marked uncertain. Confirm the document value before relying on this result.",
+      "fa": "شواهد این شرط نامطمئن علامت‌گذاری شده است. پیش از تکیه بر این نتیجه، مقدار سند را تأیید کنید.",
+      "ps": "د دې شرط شواهد ناڅرګند په نښه شوي دي. له دې پایلې څخه د تکیه کولو مخکې د سند ارزښت تایید کړئ.",
+      "status": "PENDING",
+      "addedInMission42Remediation": true
+    },
+    {
+      "source": "src/language-profile.js",
+      "key": "reason.uncertain_evidence_requires_confirmation",
+      "en": "The recorded language evidence is marked uncertain. Confirm it before this policy can decide.",
+      "fa": "شواهد زبانی ثبت‌شده نامطمئن علامت‌گذاری شده است. پیش از تصمیم این سیاست، آن را تأیید کنید.",
+      "ps": "ثبت شوي ژبني شواهد ناڅرګند په نښه شوي دي. له دې تګلارې د پرېکړې مخکې یې تایید کړئ.",
+      "status": "PENDING",
+      "addedInMission42Remediation": true
     }
   ],
   "checks": [

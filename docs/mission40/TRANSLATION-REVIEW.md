@@ -320,3 +320,36 @@ Note under the original-page preview in the saved reader
 | Dari | پیش‌نمایش صفحهٔ اصلی فقط در همین زبانهٔ مرورگر می‌ماند و بارگذاری یا ذخیره نمی‌شود. |
 | Pashto | د اصلي پاڼې مخکتنه یوازې په همدې براوزر کړکۍ کې پاتې کېږي؛ نه پورته کېږي او نه ساتل کېږي. |
 | Reviewer decision | |
+
+
+## Mission 42 remediation additions
+
+The following OCR rejection messages were added in Mission 42 remediation and
+remain **PENDING_HUMAN_REVIEW**.
+
+### `rejectedManual`
+
+| | |
+| --- | --- |
+| English | OCR found text on this scan, but it was rejected because it did not look like readable text. Choose another OCR language above and try again, or type the visible text below. |
+| Dari | OCR در این اسکن متنی یافت، اما چون متن خوانا به نظر نمی‌رسید رد شد. زبان OCR دیگری را در بالا انتخاب کنید و دوباره تلاش کنید، یا متن قابل‌دیدن را در پایین بنویسید. |
+| Pashto | OCR په دې سکن کې متن وموند، خو ځکه چې لوستنی متن نه ښکارېده رد شو. پورته بله د OCR ژبه وټاکئ او بیا هڅه وکړئ، یا لاندې لیدل کېدونکی متن ولیکئ. |
+| Reviewer decision | |
+
+### `warnings.ocr_content_rejected`
+
+| | |
+| --- | --- |
+| English | Page {page}: OCR found text, but it was rejected because it did not look like readable text. Type the page text yourself, or choose a language for this page and reprocess it. |
+| Dari | صفحهٔ {page}: OCR متن را خواند، اما چون متن خوانا به نظر نمی‌رسید رد شد. متن این صفحه را خودتان بنویسید یا زبان این صفحه را انتخاب کنید و آن را دوباره پردازش کنید. |
+| Pashto | پاڼه {page}: OCR متن ولوست، خو ځکه چې لوستنی متن نه ښکارېده رد شو. د دې پاڼې متن پخپله ولیکئ یا د دې پاڼې ژبه وټاکئ او بیا یې پروسس کړئ. |
+| Reviewer decision | |
+
+### `warnings.ocr_unreadable`
+
+| | |
+| --- | --- |
+| English | Page {page}: OCR could not read legible text. Type the page text yourself, or choose a language for this page and reprocess it. |
+| Dari | صفحهٔ {page}: OCR نتوانست متن خوانا بخواند. متن این صفحه را خودتان بنویسید یا زبان این صفحه را انتخاب کنید و آن را دوباره پردازش کنید. |
+| Pashto | پاڼه {page}: OCR ونه توانید چې لوستنی متن ولولي. د دې پاڼې متن پخپله ولیکئ یا د دې پاڼې ژبه وټاکئ او بیا یې پروسس کړئ. |
+| Reviewer decision | |

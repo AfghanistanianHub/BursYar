@@ -23,7 +23,7 @@ export function requirementState(requirement) {
  if (requirement?.status === 'met') return 'match';
  if (requirement?.reason === 'conflicting_or_ambiguous') return 'ask_provider';
  if (requirement?.type === 'document_available' || requirement?.reason === 'missing_language_test') return 'need_document';
- if (/^(missing_|unsupported_gpa_scale|unsupported_or_incomplete_test|inconsistent_test_scores)/.test(requirement?.reason ?? '')) return 'needs_review';
+ if (/^(missing_|unsupported_gpa_scale|unsupported_or_incomplete_test|inconsistent_test_scores|uncertain_evidence_requires_confirmation)/.test(requirement?.reason ?? '')) return 'needs_review';
  return 'not_assessed';
 }
 
