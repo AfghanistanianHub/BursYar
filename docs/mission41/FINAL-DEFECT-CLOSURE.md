@@ -56,3 +56,17 @@ and are preserved; no Admin Studio or Research Studio code was changed.
 - `tests/mission41-localization.test.js`, `tests/mission32-release-candidate.test.js`
   and `tests/mission34-copy.test.js` pin the 371-row, zero-approval state.
   Fluent Dari/Pashto review is still an owner/reviewer gate.
+
+## Mission 42 addendum
+
+This branch also carries Mission 42 (implementation commit
+`5906c4290f383cfdc7425240a9a6c20ff75c4b44`), which closes the remaining OCR
+language-selection defect found by the independent Mission 42 audit: OCR
+document language is decoupled from the interface language, English/Dari/
+Pashto/mixed documents are recognised with auto detection and a manual
+override for uncertain detection. Mission 42 adds 11 pending copy rows
+(`addedInMission42`), bringing `docs/TRANSLATION-REVIEW.json` to **382** pending
+rows with **0 approved**; Mission 41 historical counts above remain as recorded
+for that mission. Current counts, benchmark and verification results are in
+`docs/mission42/OCR-LANGUAGE-CLOSURE.md`, `ACCURACY-BENCHMARKS.md` and
+`VERIFICATION-RESULTS.md`.

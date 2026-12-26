@@ -16,7 +16,7 @@
 | M26-B01 | Protected preview not yet checked by a person through Vercel sign-in | Owner |
 | M26-B02 | Real Google sign-in and account linking not tested | Owner |
 | M28-D01 | Real verification and reset emails not tested; daily Firebase quotas | Owner |
-| M26-B03 | 371 registered translation rows (317 earlier plus 54 Mission 38–41 rows) wait for a fluent reviewer; **0 approved** | Dari and Pashto reviewers |
+| M26-B03 | 382 registered translation rows (317 earlier plus 54 Mission 38–41 rows plus 11 Mission 42 OCR-language rows) wait for a fluent reviewer; **0 approved** | Dari and Pashto reviewers |
 | M26-B04 | No test with a real screen reader | Tester |
 | Mission 28 cleanup | Review UID list back to `[]`; delete two synthetic Firebase accounts, the temporary authorized domain and the branch setting `VITE_AUTH_AUTHORIZED_HOSTS` | Owner |
 | — | Independent verification, then written launch approval | Auditor, owner |

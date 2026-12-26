@@ -55,3 +55,15 @@ the rest of the Mission 40 regression coverage is unchanged and passing.
   existing `browser` job in `.github/workflows/web-checks.yml`.
 - No generated Mission 27 screenshots or unrelated artifacts are included in
   the commit.
+
+## Mission 42 addendum
+
+This branch also carries Mission 42 (implementation commit
+`5906c4290f383cfdc7425240a9a6c20ff75c4b44`): `src/ocr-language.js`,
+`src/document-extraction.js`, `src/documents.js`, `src/document-intelligence.js`,
+`src/style.css`, the 11 new `addedInMission42` copy rows (registry now **382**
+pending, 0 approved), `scripts/mission31-localization-audit.mjs`, refreshed
+`docs/mission31/*` outputs, unit tests, the real OCR browser matrix/benchmark
+and Mission 42 documentation under `docs/mission42/`. The Mission 41 file list
+and 371-row count above remain the Mission 41 historical record. No Admin Studio
+or Research Studio code changed.

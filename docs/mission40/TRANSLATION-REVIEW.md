@@ -244,8 +244,9 @@ List of corrections made to a page
 
 These six messages were added for accessible page tabs, page enlargement and
 the retained original-page preview. They are also rows in
-`docs/TRANSLATION-REVIEW.json` (371-row pending registry) and the Mission 31
-worksheets, with **no approval**.
+`docs/TRANSLATION-REVIEW.json` (382-row pending registry after Mission 42) and
+the Mission 31 worksheets, with **no approval**. Mission 42's 11 OCR-language
+messages are listed separately in `docs/mission42/TRANSLATION-REVIEW.md`.
 
 ### `reviewEnlarge`
 

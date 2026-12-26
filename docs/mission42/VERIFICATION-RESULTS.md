@@ -1,0 +1,63 @@
+# Mission 42 — Verification results
+
+Date: 2026-12-25/26 (UTC). Environment: Node v24.22.1, npm 11.19.1, Linux cloud
+sandbox, Playwright Chromium headless shell 159.0.8154.6 with local
+library/font paths. No hosted service, live API, paid service, production
+configuration or deployment was contacted. Admin Studio and Research Studio
+were not changed.
+
+Implementation commit: `5906c4290f383cfdc7425240a9a6c20ff75c4b44`.
+Audited baseline: `4e03bf39876e2b00b8dbac585ce033dedb3f953a`.
+Final documentation head: the commit that adds this file; its GitHub Actions
+run is recorded on PR #203 and in the final report (a commit cannot contain its
+own run result).
+
+## 1. Local checks
+
+| Check | Result | Details / notes |
+| --- | --- | --- |
+| `npm test` (final code) | **Pass**, exit 0 | 1,417 tests: **1,412 passed, 0 failed, 5 skipped**; duration 76.9 s. Includes `scripts/check-research.mjs` (13 shipped rows, 0 overdue). One earlier full run had one unrelated flaky timing failure in `tests/mission33-remediation.test.js` (cooldown timer); that file passed 15/15 individually and the second full run had 0 failures. |
+| `node --test tests/mission42-ocr-language.test.js tests/mission42-localization.test.js` | **Pass**, exit 0 | Included in the full run; 12 Mission 42 tests cover language parsing, detection and uncertainty reasons, suggestion, review status, rich extraction metadata/warnings/legacy shape, copy registry/source parity, reviewer worksheet and 382-row counts. |
+| `npm run build` | **Pass**, exit 0 | Vite production build completed in 9.69 s after the final UI change. |
+| `npm run test:evaluation` | **Pass**, exit 0 | 60 checks, `passed: true`; offline excerpt fixtures mode; no live meta or model accuracy claim. |
+| `npm run test:evaluation:kit` | **Pass**, exit 0 | 5/5 tests pass. |
+| `npm run localization:audit` | **Pass**, exit 0 | 382 pending rows; 95 added in Mission 31/32/41/42 verified against source; 27 annotated/preserved; 12/12 patches verified; 0 unregistered findings; 0 placeholder drift; 0 Pashto strings with Latin digits; regenerated Mission 31 worksheets/manifest/SHA256SUMS. |
+| `npm audit --omit=dev` | **Pass**, exit 0 | 0 production vulnerabilities. |
+| `npm run test:ocr` (`verification/document-ocr-integration.mjs`) | **Pass**, exit 0 | **OCR REAL-INTEGRATION PASSED**: real PDF.js and Tesseract, mocked identity and local engine only. Auto default loads all three first-party models (`/ocr/lang/eng.traineddata.gz`, `/ocr/lang/fas.traineddata.gz`, `/ocr/lang/pus.traineddata.gz`); text/scanned PDF, PNG/JPEG, Dari and Pashto OCR, corrupt/encrypted/oversize/page-limit rejection, consent withdrawal, replacement, cancel, lost-response retry, idempotent retry, 409 conflict, reload persistence and offline no-CDN run all pass. The stale-race check now gates the first-party `worker.min.js` request because auto mode may already cache the models. |
+| `npm run test:mission42-browser` (`verification/mission42-ocr-language-browser.mjs`) | **Pass**, exit 0 | Real OCR and real extractor (synthetic fixtures, mocked sign-in only): **3 interfaces × 5 documents = 15 combinations** — en/fa/ps interface × English transcript, English certificate, Dari document, Pashto document, mixed English+Dari document. All 15 produced expected text and localized detected-language labels (`eng`, `fas`, `pus`, `eng+fas`); selector defaults to `auto` in every language; no uncertain page in the correct auto combinations; axe WCAG 2.0/2.1/2.2 A/AA clean on the preview; no pre-save writes. Manual `eng` loads only the `eng` model (`['eng']`) while auto loaded `['eng','fas','pus']`. Real uncertain short English scan under the Dari interface showed localized uncertain note and override; selecting `eng` and reprocessing cleared uncertainty, produced the expected English detection label and text, and returned focus. Low-memory 320 px auto OCR saved only reviewed text (upload body has no `data:image`, `"preview"` or `languageDetection`), saved record is `not_verified`, `reviewedAt` falsy and all tolerant OCR claims remain `uncertain: true` pending. Mocked 320 px uncertain/override UI in en/fa/ps passed axe, no horizontal overflow, correct `dir`/computed direction, accessible group/select/button names, override language passed (`ocrLanguage: 'eng'`, `mode: 'high'`) and edited-page protection (`reviewReprocessEdited`, edit kept). Zero off-origin requests. |
+| `verification/mission42-ocr-language-benchmark.mjs` | **Pass**, exit 0 | 30 real OCR runs (15 before/after pairs); evidence: `docs/mission42/evidence/ocr-language-benchmark.json` (`generatedAt 2026-12-26T04:35:12.751Z`). Before UI-language model map: 50.7% field recall (38/75), 6/15 correct detections, 11/15 uncertain, 6/15 failed runs, mean confidence 79.56 over 9 readable pages. After `auto`: 100% field recall (75/75), 15/15 correct detections, 0/15 uncertain, 0/15 failed, mean confidence 91.80 over 15 pages. 10 improved, 5 equal, 0 regressed. English scans under Dari/Pashto moved 0% → 100%. Details in [ACCURACY-BENCHMARKS.md](ACCURACY-BENCHMARKS.md). |
+| `verification/mission38-document-intelligence-browser.mjs` | **Pass**, exit 0 | Final rerun after the preview DOM change: high accuracy mode, review grid, per-page reprocess, edit protection and RTL layout in en/fa/ps. |
+| `verification/mission39-scan-fixes-browser.mjs` | **Pass**, exit 0 | Final rerun: real OCR reprocess twice, edited photo kept, unreadable scans manual fallback, typed-over text saved as manual, interrupted long scan pages kept in en/fa/ps. |
+| `verification/mission40-scan-recovery-browser.mjs` | **Pass**, exit 0 | Final rerun (Chromium 159.0.8154.6): low memory, recovery, cancel/partial keep, keyboard focus, edited page protection, reprocess stop/focus, missed lines en/fa/ps, 3024×4032 and 4284×5712 phone photos, stale model replacement, no pre-save storage/send, uncertain photo warnings retained. |
+| `verification/mission41-closure-browser.mjs` | **Pass**, exit 0 | Final rerun after the preview DOM change: accessible tab names, enlargement, mobile 320 px, retained source previews for PDF and single-photo OCR, upload body clean, reload clear. |
+| `verification/document-preview-browser.mjs` | **Pass**, exit 0 | PDF/image preview consent gate in en/fa/ps. |
+| `verification/local-pdf-browser.mjs` | **Pass**, exit 0 | Real PDF.js 6/10/20/50-page extraction, page selection/provenance, rotated pages, >48 KB rejection, 50-page cap/51-page rejection, signature limits, zero external requests. |
+
+### Not passed locally / not run locally
+
+- `verification/mission27-hosted-functional-browser.mjs` was not re-run
+  locally (previous Mission 41 local attempt hit the command time limit in
+  account-switch checks); CI `browser` covers it.
+- Broad browser suites (`test:browser`, Mission 24 widths, public-route
+  matrix, Mission 25 PDF regressions, etc.) and the WebKit `scan-webkit` job
+  were not run locally; CI covers them.
+- Firebase emulator jobs (`test:emulator`, auth/workspace suites) cannot run
+  locally because the sandbox has no Java runtime; CI `emulator`/`verify`
+  cover them.
+- `npm run test:mission34-capacity` and `test:mission34-storage` were not run
+  locally (known sandbox limitations recorded in Mission 37); CI `verify`
+  covers them.
+- `npm run release:check` was not run locally in this pass; CI `verify` runs
+  it on GitHub (this local clone has no `origin/main` reference).
+- No real screen reader, real mobile device, real certificate set or hosted
+  ingress measurement was performed.
+
+## 2. GitHub Actions
+
+Workflow `BursYar web checks` runs on the pushed branch: `verify`, `emulator`,
+`browser`, `scan-webkit`, `trafilatura-integration`, `docling-integration`,
+`presidio-integration` and `macos-helper`. The `browser` job now includes
+`npm run test:mission42-browser` and `npm run prepare:ocr`. The run ID, head
+commit and per-job conclusions for the exact final commit are recorded on PR
+#203 and in the Mission 42 final report. No production deployment, `main`
+merge or public-beta change is part of this run.
