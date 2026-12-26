@@ -433,7 +433,12 @@ async function recognizeImage(bytes,mime,ocrLoader,language,wait,onProgress,mode
   // D-16: reject an over-limit image from its header before createImageBitmap
   // can allocate the decoded pixels.
   const declared=imageDimensionsFromHeader(bytes,mime);
-  if(declared&&!validPhoto(declared.width,declared.height))fail('imageDimensions');
+  if(declared&&!validPhoto(declared.width,declared.height)){
+   // A damaged/truncated PNG can expose arbitrary header bytes as huge
+   // dimensions; report the file as invalid rather than as an unsupported size.
+   if(mime==='image/png'&&!pngIntact(bytes))fail('invalidImage');
+   fail('imageDimensions');
+  }
   const blob=new Blob([bytes],{type:mime});
   try{image=await wait(()=>createImageBitmap(blob),bitmap=>release(bitmap,'close'));}
   catch(error){
