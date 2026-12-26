@@ -4,10 +4,13 @@ Audited baseline: `4e03bf39876e2b00b8dbac585ce033dedb3f953a` (PR #203 branch
 `work/mission41-final-closure`).
 
 Implementation commit: `5906c4290f383cfdc7425240a9a6c20ff75c4b44`.
-Reconciliation merge commit (integrates the independent Mission 42 audit fixes
-M42-01 to M42-06 from `5555377` without dropping this OCR language work):
-`25b8c8f2401837c702e70a9730870d3c091034db`. The final documentation head
-commit that adds this text is recorded on PR #203 with its CI result.
+Reconciliation merge commits: `25b8c8f2401837c702e70a9730870d3c091034db`
+(integrates the independent Mission 42 audit fixes M42-01 to M42-06 from
+`5555377` without dropping this OCR language work) and
+`dff3bbbaf7fbe9b3cfc1e4576ea7326499c471c4` (final code head; includes the PNG
+header/CRC guard and uncached Pashto OCR race test commits `33e90e8` and
+`e0267b2`). The final documentation head commit that adds this text is recorded
+on PR #203 with its CI result.
 
 This document closes the remaining OCR language-selection defect reported by
 the independent Mission 42 audit: OCR document language was coupled to the
@@ -84,9 +87,10 @@ pending rows, 0 approved. The OCR language benchmark was re-run after the merge
   verified rows and the summary; `docs/mission31/*` regenerated.
 - `package.json` and `.github/workflows/web-checks.yml`: add
   `test:mission42-browser` to the browser job.
-- `verification/document-ocr-integration.mjs`: stale-race gate now holds the
-  first-party `worker.min.js` request because auto mode may already cache the
-  three models; the rest of the integration checks are unchanged.
+- `verification/document-ocr-integration.mjs`: the stale-race check clears the
+  cached `pus.traineddata` entry and gates the first-party Pashto model fetch,
+  so the race still exercises an in-progress fetch after auto mode cached the
+  combined worker; the rest of the integration checks are unchanged.
 - `src/document-extraction.js` reconciliation: JPEG segment walk for trailing
   bytes (M42-02), PNG chunk CRC validation (M42-05), per-page `imageDimensions`
   skip and whole-page 48 KB text-limit retention (M42-03).

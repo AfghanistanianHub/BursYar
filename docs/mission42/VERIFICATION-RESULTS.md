@@ -7,8 +7,10 @@ configuration or deployment was contacted. Admin Studio and Research Studio
 were not changed.
 
 Implementation commit: `5906c4290f383cfdc7425240a9a6c20ff75c4b44`.
-Reconciliation merge commit: `25b8c8f2401837c702e70a9730870d3c091034db`
-(integrates independent audit fixes M42-01 to M42-06 from `5555377`).
+Reconciliation merge commits: `25b8c8f2401837c702e70a9730870d3c091034db`
+(integrates independent audit fixes M42-01 to M42-06 from `5555377`) and
+`dff3bbbaf7fbe9b3cfc1e4576ea7326499c471c4` (final code head, adding PNG
+header/CRC guard and uncached Pashto OCR race test fixes).
 Audited baseline: `4e03bf39876e2b00b8dbac585ce033dedb3f953a`.
 Final documentation head: the commit that adds this file; its GitHub Actions
 run is recorded on PR #203 and in the final report (a commit cannot contain its
@@ -25,7 +27,7 @@ own run result).
 | `npm run test:evaluation:kit` | **Pass**, exit 0 | 5/5 tests pass. |
 | `npm run localization:audit` | **Pass**, exit 0 | 382 pending rows; 95 added in Mission 31/32/41/42 verified against source; 27 annotated/preserved; 12/12 patches verified; 0 unregistered findings; 0 placeholder drift; 0 Pashto strings with Latin digits; regenerated Mission 31 worksheets/manifest/SHA256SUMS. |
 | `npm audit --omit=dev` | **Pass**, exit 0 | 0 production vulnerabilities. |
-| `npm run test:ocr` (`verification/document-ocr-integration.mjs`) | **Pass**, exit 0 | **OCR REAL-INTEGRATION PASSED**: real PDF.js and Tesseract, mocked identity and local engine only. Auto default loads all three first-party models (`/ocr/lang/eng.traineddata.gz`, `/ocr/lang/fas.traineddata.gz`, `/ocr/lang/pus.traineddata.gz`); text/scanned PDF, PNG/JPEG, Dari and Pashto OCR, corrupt/encrypted/oversize/page-limit rejection, consent withdrawal, replacement, cancel, lost-response retry, idempotent retry, 409 conflict, reload persistence and offline no-CDN run all pass. The stale-race check now gates the first-party `worker.min.js` request because auto mode may already cache the models. |
+| `npm run test:ocr` (`verification/document-ocr-integration.mjs`) | **Pass**, exit 0 | **OCR REAL-INTEGRATION PASSED**: real PDF.js and Tesseract, mocked identity and local engine only. Auto default loads all three first-party models (`/ocr/lang/eng.traineddata.gz`, `/ocr/lang/fas.traineddata.gz`, `/ocr/lang/pus.traineddata.gz`); text/scanned PDF, PNG/JPEG, Dari and Pashto OCR, corrupt/encrypted/oversize/page-limit rejection, consent withdrawal, replacement, cancel, lost-response retry, idempotent retry, 409 conflict, reload persistence and offline no-CDN run all pass. The stale-race check clears the cached `pus.traineddata` entry and gates the first-party Pashto model fetch; this exercises an in-progress fetch even though auto mode already warmed the combined worker. |
 | `npm run test:mission42-browser` (`verification/mission42-ocr-language-browser.mjs`) | **Pass**, exit 0 | Real OCR and real extractor (synthetic fixtures, mocked sign-in only): **3 interfaces × 5 documents = 15 combinations** — en/fa/ps interface × English transcript, English certificate, Dari document, Pashto document, mixed English+Dari document. All 15 produced expected text and localized detected-language labels (`eng`, `fas`, `pus`, `eng+fas`); selector defaults to `auto` in every language; no uncertain page in the correct auto combinations; axe WCAG 2.0/2.1/2.2 A/AA clean on the preview; no pre-save writes. Manual `eng` loads only the `eng` model (`['eng']`) while auto loaded `['eng','fas','pus']`. Real uncertain short English scan under the Dari interface showed localized uncertain note and override; selecting `eng` and reprocessing cleared uncertainty, produced the expected English detection label and text, and returned focus. Low-memory 320 px auto OCR saved only reviewed text (upload body has no `data:image`, `"preview"` or `languageDetection`), saved record is `not_verified`, `reviewedAt` falsy and all tolerant OCR claims remain `uncertain: true` pending. Mocked 320 px uncertain/override UI in en/fa/ps passed axe, no horizontal overflow, correct `dir`/computed direction, accessible group/select/button names, override language passed (`ocrLanguage: 'eng'`, `mode: 'high'`) and edited-page protection (`reviewReprocessEdited`, edit kept). Zero off-origin requests. |
 | `verification/mission42-ocr-language-benchmark.mjs` | **Pass**, exit 0 | 30 real OCR runs (15 before/after pairs); evidence: `docs/mission42/evidence/ocr-language-benchmark.json` (`generatedAt 2026-12-26T05:02:46.070Z`, re-run on the merged tree; mean per-page duration 3,254 ms before / 1,435 ms after). Before UI-language model map: 50.7% field recall (38/75), 6/15 correct detections, 11/15 uncertain, 6/15 failed runs, mean confidence 79.56 over 9 readable pages. After `auto`: 100% field recall (75/75), 15/15 correct detections, 0/15 uncertain, 0/15 failed, mean confidence 91.80 over 15 pages. 10 improved, 5 equal, 0 regressed. English scans under Dari/Pashto moved 0% → 100%. Details in [ACCURACY-BENCHMARKS.md](ACCURACY-BENCHMARKS.md). |
 | `verification/mission38-document-intelligence-browser.mjs` | **Pass**, exit 0 | Final rerun after the preview DOM change: high accuracy mode, review grid, per-page reprocess, edit protection and RTL layout in en/fa/ps. |
@@ -62,7 +64,8 @@ Workflow `BursYar web checks` runs on the pushed branch: `verify`, `emulator`,
 `npm run test:mission42-browser` and `npm run prepare:ocr`. The run ID, head
 commit and per-job conclusions for the exact final commit are recorded on PR
 #203 and in the Mission 42 final report. The code head tested here is merge
-commit `25b8c8f2401837c702e70a9730870d3c091034db` (implementation `5906c42`
-plus reconciled audit fixes from `5555377`); the documentation head that adds
-this file is recorded on PR #203 with its CI result. No production deployment,
-`main` merge or public-beta change is part of this run.
+commit `dff3bbbaf7fbe9b3cfc1e4576ea7326499c471c4` (implementation `5906c42`,
+reconciled audit fixes from `5555377` via merge `25b8c8f`, plus PNG/race test
+commits `33e90e8` and `e0267b2`); the documentation head that adds this file is
+recorded on PR #203 with its CI result. No production deployment, `main` merge
+or public-beta change is part of this run.

@@ -6,9 +6,11 @@ M42-06 are closed, while M42-07 (real-device Pashto layout jump) remains open.
 The branch is ready for focused independent re-audit and CI confirmation. NOT
 ready for staging deployment, merge or public beta launch.**
 
-Exact code head: merge commit `25b8c8f2401837c702e70a9730870d3c091034db`
-(contains implementation commit `5906c4290f383cfdc7425240a9a6c20ff75c4b44` and
-the reconciled audit fixes from `5555377`).
+Exact code head: merge commit `dff3bbbaf7fbe9b3cfc1e4576ea7326499c471c4`
+(contains implementation commit `5906c4290f383cfdc7425240a9a6c20ff75c4b44`, the
+reconciled audit fixes from `5555377` via merge
+`25b8c8f2401837c702e70a9730870d3c091034db`, and PNG/race test fixes `33e90e8`
+and `e0267b2`).
 
 No merge, deployment, public-beta enablement, production infrastructure change,
 Admin Studio change or Research Studio change was performed. The Mission 41
@@ -16,7 +18,7 @@ release gates remain in force, with these Mission 42 updates:
 
 | Gate | State after Mission 42 | Owner / next action |
 | --- | --- | --- |
-| Independent re-audit of the OCR language fix | **Requested** from Claude as a focused re-audit on merge commit `25b8c8f2401837c702e70a9730870d3c091034db` (see PR #203 comment / final report). | Independent auditor; do not stage until the re-audit is reviewed. |
+| Independent re-audit of the OCR language fix | **Requested** from Claude as a focused re-audit on merge commit `dff3bbbaf7fbe9b3cfc1e4576ea7326499c471c4` (see PR #203 comment / final report). | Independent auditor; do not stage until the re-audit is reviewed. |
 | Independent audit fixes M42-01 to M42-06 | **Closed** on this branch and covered by `tests/mission42-defects.test.js` and the Mission 40 browser checks; full evidence in `audit/mission42/`. | Independent reviewer verification during re-audit. |
 | M42-07 — Pashto font layout jump | **Open**: needs measurement on a real Android phone and iPhone before any tuning; deliberately unchanged. | Real-device QA before staging/public beta. |
 | Staging deployment | **Not performed**. | Owner/operator only after focused re-audit and green CI on the exact commit. |
