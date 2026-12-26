@@ -1,0 +1,19 @@
+audit exit=0
+build exit=0
+cap exit=0
+eval exit=0
+evalkit exit=0
+l10n exit=0
+release:check exit=1 (first run: earlier suites had rewritten tracked evidence; rerun on a clean tree exit=0)
+store exit=0
+test:mission24-widths exit=0
+test:mission25-pdf exit=0
+test:mission27-browser exit=0
+test:mission31-browser exit=0
+test:mission38-browser exit=0
+test:mission39-browser exit=0
+test:mission40-browser exit=0
+test:mission41-browser exit=0
+test:mission42-browser exit=0
+test:ocr exit=0
+unit exit=0

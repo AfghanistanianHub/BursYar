@@ -1,5 +1,7 @@
 # Staging decision
 
+> **Replaced on 2026-12-26** by [STAGING-CLEARANCE.md](STAGING-CLEARANCE.md): NO-GO for the consolidated candidate `3b34a6a`.
+
 > **Update:** the fixes in [FIXES.md](FIXES.md) change the tree. A staging commit that includes them will not match the tree in condition 1 and needs its own CI run and review.
 
 ## CONDITIONAL GO for protected staging integration

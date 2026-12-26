@@ -1,0 +1,24 @@
+pdf edit=yes: preview=true chars=189 status=""
+  method local_pdf_text_or_ocr provenance false pending [["degree",true,true],["gpa",false,true],["languageTest",true,true]]
+  after acceptance, marked for checking: {"degree":true,"gpa":true,"languageTest":true}
+jpg edit=yes: preview=true chars=189 status=""
+  method local_image_ocr provenance false pending [["degree",true,true],["gpa",false,true],["languageTest",true,true]]
+  after acceptance, marked for checking: {"degree":true,"gpa":true,"languageTest":true}
+new: preview=true chars=189 status=""
+  screen: ["Text read locally from a PDF","This value came from OCR on its page. Compare it with the original page before accepting.","This value needed text normalization. Check the decimal point, digits and scale before accepting.","Your declaration","Extracted text can be wrong. Compare it with the original before accepting a value."]
+  method local_pdf_text_or_ocr provenance kept true stored gpa {"value":{"gpa":3.98,"scale":4},"origin":"user_declared","claimIds":[],"verificationStatus":"not_verified","sourceDocumentId":"a41263f2-a1b9-4c73-a7ff-6467a9380362","reviewStatus":"corrected_by_user","uncertain":true}
+c203 trailer: preview=true chars=189 status=""
+  GPA lines in text: 1 | console []
+c203 truncated: preview=false chars=0 status="Invalid image file."
+  GPA lines in text: 0 | console []
+c203 fakepng: preview=false chars=0 status="Invalid image file."
+  GPA lines in text: 0 | console []
+c203 mid_big: preview=true chars=379 status="Reading stopped before the whole document was finished. Pages not read: 3. The finished pages are below. Save them first, then enter the missing page numbers to read the rest. Image dimensions are uns"
+  GPA lines in text: 2 | console []
+c203 toolong: preview=true chars=46770 status="Reading stopped before the whole document was finished. Pages not read: 26–30. The finished pages are below. Save them first, then enter the missing page numbers to read the rest. Extracted text excee"
+  GPA lines: 0
+  notes:  | prov Extracted 25 of 30 pages (25 text layer, 0 OCR). Partial extraction: only pages 1–25 of 30 were extracted. Other pages are not included.
+noise40: preview=false chars=0 status="Local PDF/OCR extraction is unavailable or took too long. Check your connection, select fewer pages, or paste document text."
+  editable text begins ""
+noise05: preview=true chars=0 status="OCR could not read this scan. Type or paste the visible text below. This will be recorded as your manual transcription, not OCR or issuer verification."
+  editable text begins ""

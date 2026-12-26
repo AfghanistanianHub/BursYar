@@ -1,0 +1,29 @@
+en auto | A code credits grade points | chars=314 gpaLines=1 wordShare=0.33 | 
+    tab 1 Page 1 · 91% null
+    notes This text was read from a picture. A wrong digit can look right, so compare every number with the original page.
+en eng | A code credits grade points | chars=315 gpaLines=1 wordShare=0.32 | 
+    tab 1 Page 1 · 91% null
+    notes This text was read from a picture. A wrong digit can look right, so compare every number with the original page.
+en auto | B code TITLE credits grade points | chars=500 gpaLines=1 wordShare=0.47 | 
+    tab 1 Page 1 · 93% null
+    notes This text was read from a picture. A wrong digit can look right, so compare every number with the original page.
+en eng | B code TITLE credits grade points | chars=500 gpaLines=1 wordShare=0.47 | 
+    tab 1 Page 1 · 93% null
+    notes This text was read from a picture. A wrong digit can look right, so compare every number with the original page.
+en auto | C TITLE credits grade (no code) | chars=351 gpaLines=1 wordShare=0.55 | 
+    tab 1 Page 1 · 91% ⚠ · Needs check null
+    notes Some pages need a careful check. Compare the extracted text with the original before saving. Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers. This text was read from a picture. A wrong digit can look right, so compare every number with the original page.
+en eng | C TITLE credits grade (no code) | chars=351 gpaLines=1 wordShare=0.55 | 
+    tab 1 Page 1 · 91% ⚠ · Needs check null
+    notes Some pages need a careful check. Compare the extracted text with the original before saving. Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers. This text was read from a picture. A wrong digit can look right, so compare every number with the original page.
+en auto | D TITLE marks max credits | chars=461 gpaLines=1 wordShare=0.35 | 
+    tab 1 Page 1 · 94% null
+    notes This text was read from a picture. A wrong digit can look right, so compare every number with the original page.
+en eng | D TITLE marks max credits | chars=461 gpaLines=1 wordShare=0.35 | 
+    tab 1 Page 1 · 94% null
+    notes This text was read from a picture. A wrong digit can look right, so compare every number with the original page.
+en auto | 3-page PDF: certificate, table A, certificate | chars=586 gpaLines=1 wordShare=0.53 | 
+    tab 1 Page 1 · 95% null
+    tab 2 Page 2 · 91% null
+    tab 3 Page 3 · 95% null
+    notes This text was read from a picture. A wrong digit can look right, so compare every number with the original page.
