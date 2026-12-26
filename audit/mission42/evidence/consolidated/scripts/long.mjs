@@ -1,0 +1,11 @@
+
+import {start,draw,pg,multiPagePdf,report} from './lib.mjs';import {execSync} from 'node:child_process';import {readFileSync,readdirSync} from 'node:fs';
+const [n,mode,vp]=[+process.argv[2],process.argv[3],process.argv[4]];const h=await start(vp==='phone'?{viewport:{width:360,height:740}}:{});h.page.setDefaultTimeout(60000);const {ui,page}=h;
+const b=[];for(let i=0;i<n;i++)b.push(pg(await draw(h,{lines:[`PAGE NUMBER ${i+1} OF ${n}`,'Degree: Bachelor of Science','Subject history grade 85','Prepared for testing only']})));
+const me=process.pid;const kids=()=>{const p={};for(const d of readdirSync('/proc'))if(/^\d+$/.test(d))try{const s=readFileSync(`/proc/${d}/stat`,'utf8');p[d]=+s.slice(s.lastIndexOf(')')+2).split(' ')[1];}catch{}const mine=x=>{while(x>1){if(x===me)return true;x=p[x];}return false;};let ren=0,all=0;for(const d in p)if(+d!==me&&mine(+d))try{const r=+/VmRSS:\s+(\d+)/.exec(readFileSync(`/proc/${d}/status`,'utf8'))?.[1]/1024||0;all+=r;if(readFileSync(`/proc/${d}/cmdline`,'utf8').includes('--type=renderer'))ren=Math.max(ren,r);}catch{}return[ren,all];};
+const idle=kids();let peak=[0,0];const iv=setInterval(()=>{const k=kids();peak=peak.map((v,i)=>Math.max(v,k[i]));},250);const t0=Date.now();
+await ui.load({name:'l.pdf',mimeType:'application/pdf',buffer:multiPagePdf(b)},{ocr:mode});await page.waitForTimeout(500);await page.waitForFunction(()=>document.querySelector('#documents')?.getAttribute('aria-busy')!=='true',null,{timeout:270000});const ms=Date.now()-t0;clearInterval(iv);
+const t=await report(h,`${n} pages ${mode} ${vp}`);const found=[];for(let i=1;i<=n;i++)if(new RegExp(`PAGE NUMBER ${i} OF ${n}`).test(t))found.push(i);
+console.log(`pages with own marker ${found.length}/${n}; tabs ${await ui.tabs.count()}; seconds ${(ms/1000).toFixed(0)}; renderer RSS idle ${idle[0].toFixed(0)}MB peak ${peak[0].toFixed(0)}MB; missing ${Array.from({length:n},(_,i)=>i+1).filter(i=>!found.includes(i))}`);
+await page.locator('.document-extraction-preview .document-preview-actions button').first().click();await page.waitForTimeout(1500);await ui.idle();const a=h.documents.list('audit-user');const d=a.length&&h.documents.get('audit-user',a.at(-1).id);console.log('saved',!!d,'provenance entries',JSON.stringify(d.pageProvenance).length,'pages',(d.pageProvenance?.pages??d.pageProvenance??[]).length);
+await h.stop();process.exit(0);

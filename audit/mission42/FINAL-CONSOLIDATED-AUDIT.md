@@ -1,5 +1,7 @@
 # Mission 42: final consolidated candidate audit
 
+> The final decision, with further OCR checks on the same commit, is in [FINAL-INDEPENDENT-CLEARANCE.md](FINAL-INDEPENDENT-CLEARANCE.md).
+
 Date: 2026-12-26. Audited: draft [PR #203](https://github.com/AfghanistanianHub/BursYar/pull/203), `work/mission41-final-closure`.
 
 | Item | Exact value |

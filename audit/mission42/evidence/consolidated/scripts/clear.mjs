@@ -1,0 +1,11 @@
+import {start} from './ui-harness.mjs';import {render,DOCS} from './docs.mjs';
+const lang=process.argv[2];const h=await start({lang});const {ui,page}=h;const box=page.locator('.document-extraction-preview .document-preview-actions button');
+const num={lines:['Student ID 20419','Subject 1   85','Subject 2   78','Subject 3   91','Total 254','GPA: 3.41 / 4.00']};
+const run=async(k,d,o,m)=>{await ui.load({name:'t.jpg',mimeType:'image/jpeg',buffer:await render(h,d,o)},{ocr:m});await page.waitForTimeout(300);await ui.idle(90000);const v=await ui.preview.isVisible();const t=v?await ui.area.inputValue():'';let doc=null;const label=v?await page.locator('.document-review-language').first().textContent({timeout:1000}).catch(()=>''):'';const st=(await page.locator('#documents > [role=status]').first().textContent()).slice(0,140);
+ const editable=v?await ui.area.isEditable():false;
+ if(v&&t.trim()){const n=h.documents.list('audit-user').length;await box.first().click();await page.waitForTimeout(700);await ui.idle();const a=h.documents.list('audit-user');if(a.length>n)doc=h.documents.get('audit-user',a.at(-1).id);}else if(v)await box.nth(1).click();
+ console.log(JSON.stringify({lang,k,m,chars:t.length,text:t.slice(0,220),label,st,editable,auth:doc?.authenticity,claims:(doc?.pending??[]).map(c=>[c.field,c.value,c.uncertain,c.verificationStatus])}));};
+for(const b of [2.5,3.5,4.5])for(const m of ['auto','eng'])await run('numeric blur'+b,num,{blur:b},m);
+for(const m of ['auto','eng'])await run('illegible blur12',num,{blur:12},m);
+for(const m of ['auto','mixed','fas'])await run('arabic-unmarked',DOCS['arabic-unmarked'],{},m);
+console.log('off',h.log.offOrigin.length,'csp',h.log.csp.length);await h.stop();process.exit(0);

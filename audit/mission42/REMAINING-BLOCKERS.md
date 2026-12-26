@@ -7,13 +7,14 @@ Candidate `3b34a6ab72afc7568a93eb554722b86d8ec77605`, 2026-12-26.
 | Item | Owner | Needed |
 | --- | --- | --- |
 | C42-01 (P1): transcript tables discarded in automatic mode | Freebuff | Remove or redesign the 40% check |
+| C42-06 (P2): invisible direction marks stop a correctly read GPA from being offered | Freebuff | Ignore U+200E and U+200F when reading lines, with a test |
 | C42-03: no test for it | Freebuff | Table transcripts in EN, FA and PS, and inside a multi-page PDF |
 | Independent review of the M42-01 to M42-06 fixes | A reviewer who did not write them | Written review of the exact new commit |
 | Sign-in for staging: shared or separate Firebase project | Project owner | Written decision, see STAGING-CLEARANCE.md |
 | Use of `staging.borsiyeh.com` | Project owner | This candidate or the phone-testing plan |
 | C42-05: Amplify previews | Project owner | Check what is published and who can open it |
 | Staging server settings | Project owner | Confirm the list in STAGING-CLEARANCE.md |
-| Mission 43 approval | Project owner | In writing, naming the commit |
+| Mission 43 approval | Project owner | Given on condition of independent OCR clearance. That condition is not met yet. |
 
 ## Before public beta
 

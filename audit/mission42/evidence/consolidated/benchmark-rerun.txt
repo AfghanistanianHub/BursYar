@@ -1,0 +1,18 @@
+Mission 42 OCR language benchmark -> /tmp/claude-0/s/510023099885/scratchpad/p203/bench.json
+Before (UI-language model): recall 49.3% (37/75), detected correct 6/15, uncertain 11/15, failed 6/15, mean confidence 79.5556 over 9 pages
+After  (auto combined):     recall 96.0% (72/75), detected correct 15/15, uncertain 0/15, failed 0/15, mean confidence 91.6 over 15 pages
+  en UI x en-transcript: 100% eng -> 100% eng (+0 pts)
+  en UI x en-certificate: 100% eng -> 100% eng (+0 pts)
+  en UI x fa-document: 0% eng -> 100% fas (+100 pts)
+  en UI x ps-document: 0% eng -> 80% pus (+80 pts)
+  en UI x mixed-document: 50% eng -> 100% eng+fas (+50 pts)
+  fa UI x en-transcript: 0% fas -> 100% eng (+100 pts)
+  fa UI x en-certificate: 0% fas -> 100% eng (+100 pts)
+  fa UI x fa-document: 100% fas -> 100% fas (+0 pts)
+  fa UI x ps-document: 60% fas -> 80% pus (+20 pts)
+  fa UI x mixed-document: 50% fas -> 100% eng+fas (+50 pts)
+  ps UI x en-transcript: 0% pus -> 100% eng (+100 pts)
+  ps UI x en-certificate: 0% pus -> 100% eng (+100 pts)
+  ps UI x fa-document: 100% pus -> 100% fas (+0 pts)
+  ps UI x ps-document: 100% pus -> 80% pus (-20 pts)
+  ps UI x mixed-document: 50% pus -> 100% eng+fas (+50 pts)

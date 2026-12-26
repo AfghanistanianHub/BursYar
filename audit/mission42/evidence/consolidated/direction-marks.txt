@@ -1,0 +1,5 @@
+plain | claims degree,gpa | consistency not_assessed | unreadable []
+marks at both ends | claims degree | consistency not_assessed | unreadable []
+damaged number, plain | claims degree | consistency not_assessed | unreadable []
+Dari with marks | claims degree | consistency not_assessed | unreadable []
+Dari plain | claims degree,gpa | consistency not_assessed | unreadable []
