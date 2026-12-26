@@ -1,9 +1,10 @@
 # OCR language validation
 
-Date: 2026-12-26. Candidate code commit:
-`36f499d2101105caeb9d530f5831cc97c7184ce9` (merge of the M42 audit fixes and
-the combined-model OCR-language implementation, plus the automatic
-wordless-noise gate). OCR implementation source:
+Date: 2026-12-26. Final code head:
+`9d598294020f3bf468ea9bb62d7f86984aaa8a67` (merge of the M42 audit fixes and
+combined-model OCR-language implementation with automatic wordless-noise gate
+`36f499d`/`17f5829`, readability guard `7327813`, 19/50-page test and docs
+`189205a`, and refreshed evidence `754492d`). OCR implementation source:
 `5906c4290f383cfdc7425240a9a6c20ff75c4b44`; detailed companion report:
 `docs/mission42/OCR-LANGUAGE-CLOSURE.md` and
 `docs/mission42/ACCURACY-BENCHMARKS.md`.
@@ -61,14 +62,16 @@ language must not choose the document's recognition language.
   silently replaced. Manual choices are not subject to the automatic
   wordless-noise gate, so a student can still inspect and correct a doubtful
   manual reading.
-- **Automatic wordless-noise gate (`36f499d`).** Noise can make the combined
-  automatic model emit isolated glyphs, punctuation and digits with an
-  ordinary confidence. In `auto` mode the chosen reading must contain at least
-  one word of three or more letters and at least 40% of whitespace-separated
-  tokens must contain two or more letters. Otherwise the page is treated as
-  empty, so faint/unreadable scans keep the existing manual-transcription path
-  instead of showing invented garbage. Manual language choices bypass this
-  gate.
+- **Automatic wordless-noise gate (`17f5829`, merged in `9d59829`).** Noise can
+  make the combined automatic model emit isolated glyphs, punctuation and
+  digits with an ordinary confidence. In `auto` mode the chosen reading must
+  contain at least one word of three or more letters and at least 40% of
+  whitespace-separated tokens must contain two or more letters. Otherwise the
+  page is treated as empty, so faint/unreadable scans keep the existing
+  manual-transcription path instead of showing invented garbage. Manual
+  language choices bypass this gate. In `hasReadableText`, a medium-confidence
+  reading (below 80 overall) also needs a word with confidence >=60, so stray
+  glyphs do not become OCR text before the gate runs.
 - **No external service.** All OCR runs locally from self-hosted `public/ocr`
   assets (`4.0.0_best_int` models); no document or preview is sent to an AI
   service. Previews and `languageDetection` are never uploaded, and OCR
@@ -96,26 +99,29 @@ All fixtures are synthetic and local.
 
 ## 4. Validation results
 
-- `node --test tests/mission42-ocr-language.test.js`: 9/9 pass, including the
-  automatic wordless-noise case and the 19-page/50-page scan case.
+- `node --test tests/mission42-ocr-language.test.js`: 10/10 pass, including
+  the automatic wordless-noise case, the medium-confidence stray-marks/manual
+  fallback case and the 19-page/50-page scan case.
 - `node --test tests/mission42-defects.test.js`: 15/15 pass.
 - `node --test tests/mission42-localization.test.js`: 5/5 pass.
-- Full `npm test` on the merged tree: 1435 tests, 1430 passed, 5 skipped,
-  0 failed (run after the 19/50-page test addition; recorded in
-  `FINAL-REGRESSION-RESULTS.md`).
+- Full `npm test` on final code head `9d59829`: **1,436 tests, 1,431 passed,
+  5 skipped, 0 failed** (recorded in `FINAL-REGRESSION-RESULTS.md`).
 - `npm run localization:audit`: 382 pending rows, 95 verified against source,
   0 unregistered findings, 0 placeholder drift, 0 pashto Latin digits, 0
   approvals.
-- Benchmark on merged tree (`verification/mission42-ocr-language-benchmark.mjs`,
-  evidence `docs/mission42/evidence/ocr-language-benchmark.json`): before
-  38/75 fields (50.7%), 6/15 correct detections, 6/15 failed runs, mean
-  confidence 79.56; after `auto` 75/75 fields (100.0%), 15/15 correct
-  detections, 0 failed, mean confidence 91.80; English under Dari/Pashto moved
-  0% to 100%. Synthetic fixtures only; not a claim about real certificates.
-- Real browser and WebKit OCR suites run in GitHub Actions (`FINAL-REGRESSION-
-  RESULTS.md` records run IDs and job results). The sandbox used for this
-  integration could not launch Chromium because system libraries
-  (`libglib-2.0.so.0`) are absent, so local browser execution was not possible.
+- Benchmark on final code head `9d59829`
+  (`verification/mission42-ocr-language-benchmark.mjs`, evidence
+  `docs/mission42/evidence/ocr-language-benchmark.json`, `generatedAt
+  2026-12-26T05:55:50.572Z`): before 38/75 fields (50.7%), 6/15 correct
+  detections, 6/15 failed runs, mean confidence 79.56; after `auto` 75/75
+  fields (100.0%), 15/15 correct detections, 0 failed, mean confidence 91.80;
+  English under Dari/Pashto moved 0% to 100%; mean duration 4,930 ms before /
+  2,404 ms after. Synthetic fixtures only; not a claim about real certificates.
+- Real browser suites ran locally with Playwright Chromium 159 and local
+  library/font paths on final code head `9d59829`: Mission 25 PDF (including
+  the faint-scan manual fallback), Mission 38, 39, 40, 41, 42 and local-PDF
+  suites all passed. WebKit, emulator and physical-device checks remain GitHub
+  Actions/physical-device evidence (`FINAL-REGRESSION-RESULTS.md`).
 
 ## 5. Limits and review notes
 

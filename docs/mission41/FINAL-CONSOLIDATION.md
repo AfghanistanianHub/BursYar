@@ -25,9 +25,10 @@ review. **Not merged, not deployed, not promoted.**
 | WebKit PNG/D-16 fix | `33e90e89b2bbd034a05349cf70aaabd6798a9049` (`Report a damaged PNG as invalid before the dimension guard`) |
 | PNG header + Pashto race test fix | `e0267b246a339715c02e11d1eed6b8e9cfe9b7db` (`Keep oversize headerless PNGs and uncached Pashto OCR race tests working`) |
 | Remote tip before final merge | `0eb0b92046be0259a0326d2cb61bbf24735c6166` (parallel-branch docs head; its CI 51901739778 passed verify/emulator/WebKit/integration and failed only the Mission 25 faint-scan noise check) |
-| **Final code candidate** | `36f499d2101105caeb9d530f5831cc97c7184ce9` (merge of both lines + automatic wordless-noise gate) |
-| Final code CI | web checks push [51903103451](https://github.com/AfghanistanianHub/BursYar/actions/runs/51903103451) and pull_request [51903108868](https://github.com/AfghanistanianHub/BursYar/actions/runs/51903108868): both **success** across verify, integration jobs, emulator, browser (incl. Mission 42 real OCR) and scan-webkit |
-| Follow-up commit | Adds the 19/50-page unit regression and these five `docs/mission41/` handoff documents on top of `36f499d`; its SHA is the PR #203 branch tip and runs the final CI |
+| Intermediate green code candidate | `36f499d2101105caeb9d530f5831cc97c7184ce9` (merge of both lines + automatic wordless-noise gate); CI push [51903103451](https://github.com/AfghanistanianHub/BursYar/actions/runs/51903103451) and pull_request [51903108868](https://github.com/AfghanistanianHub/BursYar/actions/runs/51903108868) both **success** |
+| Readability and test/docs commits | `7327813a95fbe145c4e83c6dbca0314f38e84fb7` (medium-confidence stray-mark readability guard), `754492d` (benchmark/verification docs), `189205ad1f03fe3dda027fb6f0b571437f13c7cc` (19/50-page unit test and five handoff docs) |
+| **Final code head** | `9d598294020f3bf468ea9bb62d7f86984aaa8a67` (merge of `189205a`, `7327813`, `754492d`; both illegible-scan guards, 1,436 tests) |
+| Final code CI | Local full `npm test` 1,436 tests / 1,431 pass / 0 fail / 5 skipped, build, benchmark, OCR integration and browser suites passed; GitHub Actions results for final code head `9d59829` and the documentation tip are recorded on PR #203 and in `FINAL-REGRESSION-RESULTS.md` |
 
 ## 2. How the work was reconciled
 
@@ -58,8 +59,10 @@ review. **Not merged, not deployed, not promoted.**
    confidence instead of manual transcription. `36f499d` merged the parallel
    combined-worker implementation and added the automatic wordless-noise gate
    (at least one 3+ letter word and >=40% word-like tokens; manual choices are
-   left untouched). The follow-up commit adds a unit regression for the same
-   noise case and for 19-page/50-page scans.
+   left untouched); CI on `36f499d` was green. `7327813` added a second guard
+   in `hasReadableText` (below 80 overall confidence, require a word confidence
+   >=60), `189205a` added the 19/50-page regression and handoff docs, and
+   `9d59829` merged those lines with refreshed evidence from `754492d`.
 7. Copied `audit/mission42/` from `claude/gracious-cori-kdbnoy` unchanged as
    review evidence. The reports there describe the separate branch; their
    claims are reconciled against this candidate in `MISSION42-RECONCILIATION.md`
@@ -82,7 +85,7 @@ review. **Not merged, not deployed, not promoted.**
   the low-memory path; header-only over-limit probe still reports the size
   limit.
 - M42-06 owner export includes `profileHistory`; family export excludes it.
-- OCR language-selection fix (`5906c42`, carried in `36f499d`):
+- OCR language-selection fix (`5906c42`, merged in `36f499d` and `9d59829`):
   - `auto` is the default in every interface and never follows the interface
     language; manual English, Dari, Pashto and mixed choices remain.
   - `src/ocr-language.js` parses selections, maps `auto`/`mixed` to the pinned
@@ -93,8 +96,11 @@ review. **Not merged, not deployed, not promoted.**
     with `language_uncertain`; the review pane shows the detected language and
     offers a per-page language override that reprocesses only that page and
     keeps edit protection.
-  - Automatic wordless noise is refused as empty so unreadable/faint scans
-    keep the existing manual-transcription path instead of showing garbage.
+  - Automatic wordless noise is refused as empty (`plausibleAutoText` word/
+    token gate) and medium-confidence stray marks below 80 overall need a
+    credible word (>=60) in `hasReadableText`; unreadable/faint scans keep the
+    existing manual-transcription path instead of showing garbage (manual
+    language choices stay unfiltered).
   - All OCR runs locally from self-hosted `public/ocr` assets; no external AI
     service or document upload is added. Previews/detection are never uploaded
     and OCR documents stay `not_verified` with pending claims.
@@ -154,8 +160,8 @@ This candidate is not deployed. If it is later merged and deployed:
    Never unpublish the hostname or weaken Vercel Authentication.
 2. Backend rollback follows the same document: Render → `bursyar-api` → deploy
    the previously accepted commit SHA and confirm `/health`.
-3. Code rollback before deployment: revert the final follow-up commit and
-   `36f499d` (or return the branch to
+3. Code rollback before deployment: revert final merge `9d59829` and the
+   documentation commits (or return the branch to
    `4e03bf39876e2b00b8dbac585ce033dedb3f953a`) and do not merge. No schema
    migration was added by this candidate; records saved before these fixes are
    not rewritten.

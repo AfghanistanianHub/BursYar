@@ -20,8 +20,10 @@ Single authoritative student-facing candidate on PR #203
 | `33e90e89b2bbd034a05349cf70aaabd6798a9049` | Damaged PNG reported invalid before the D-16 dimension guard |
 | `e0267b246a339715c02e11d1eed6b8e9cfe9b7db` | Header-only over-limit PNG keeps `imageDimensions`; Pashto race test clears cached model before pausing fetch |
 | `dff3bbb` / `0eb0b92` | Remote merge of the PNG/race fixes and its docs (CI 51901739778 failed only the Mission 25 faint-scan noise check) |
-| **`36f499d2101105caeb9d530f5831cc97c7184ce9`** | **Final code candidate:** merge of both lines + automatic wordless-noise gate (Mission 25 faint-scan fix) |
-| Follow-up | Adds the 19/50-page unit regression and these five `docs/mission41/` handoff documents; SHA is the PR #203 branch tip and runs the final CI |
+| `36f499d2101105caeb9d530f5831cc97c7184ce9` | Merge of both lines + automatic wordless-noise gate (Mission 25 faint-scan fix); both CI runs [51903103451](https://github.com/AfghanistanianHub/BursYar/actions/runs/51903103451) and [51903108868](https://github.com/AfghanistanianHub/BursYar/actions/runs/51903108868) completed **success** |
+| `189205ad1f03fe3dda027fb6f0b571437f13c7cc` | Adds the 19/50-page unit regression and these five `docs/mission41/` handoff documents |
+| `7327813a95fbe145c4e83c6dbca0314f38e84fb7` / `754492d` | Medium-confidence stray-mark readability guard and refreshed Mission 42 benchmark/verification docs |
+| **`9d598294020f3bf468ea9bb62d7f86984aaa8a67`** | **Final code head:** merge of `189205a`, `7327813` and `754492d`; keeps both illegible-scan guards and all 1,436 tests. GitHub Actions results for this head and the documentation tip are recorded on PR #203 |
 
 Merge base: `cfc90982e7e46ff92872bc9a3eab9c52853b9591`.
 
@@ -78,10 +80,26 @@ in CI `verify`, not in a shallow sandbox without `main`.
   `macos-helper` (job detail in `FINAL-REGRESSION-RESULTS.md`). Mission 31
   localization audit [51901734975](https://github.com/AfghanistanianHub/BursYar/actions/runs/51901734975)
   also passed on the 382-row registry.
-- The follow-up commit that adds the 19/50-page unit test and these five
-  documents does not change product code or configuration; its workflow run is
-  the latest check on the final branch tip and is listed in
-  `FINAL-REGRESSION-RESULTS.md`.
+- Final code head `9d598294020f3bf468ea9bb62d7f86984aaa8a67` adds the readability
+  guard, handoff/test commit and refreshed docs on top of the green `36f499d`
+  tree. Local full `npm test` passed 1,436 tests (1,431 pass, 5 skipped, 0
+  fail), plus build, benchmark, Mission 25 PDF, Mission 42/38/39/40/41 browser,
+  local PDF, OCR integration, evaluation, localization audit and audit checks.
+  The GitHub Actions runs on this final head and the documentation tip are
+  recorded on PR #203 and in `FINAL-REGRESSION-RESULTS.md`.
+
+## 4a. Focused re-audit request to Claude
+
+Please run a focused independent re-audit of final code head
+`9d598294020f3bf468ea9bb62d7f86984aaa8a67` on PR #203 **before any staging
+deployment**. Cover: interface/document OCR language decoupling and all 3 × 5
+language combinations; English certificates/transcripts under Dari/Pashto;
+detection, uncertainty and manual override; no conversion of uncertain OCR to
+verified evidence; both illegible-scan guards (`hasReadableText` and the
+automatic wordless-noise gate) and the Mission 25 faint-scan manual fallback;
+provenance/page-selection/edit protection; mobile memory and RTL/LTR; and
+M42-01..M42-06 regressions. Do not stage, merge or deploy until this re-audit
+and the owner gates are complete.
 
 ## 5. Deployment safety (verified before push)
 
@@ -110,8 +128,10 @@ Research Studio change was made.
 - **Mission 41 owner gates:** legal review, public-beta enablement and
   production/deployment approvals remain closed per
   `REMAINING-RELEASE-GATES.md` and `docs/mission42/REMAINING-RELEASE-GATES.md`.
-- **Local browser limitation:** the integration sandbox lacked system
-  libraries to launch Chromium/WebKit; browser evidence is from CI.
+- **Local browser note:** Chromium 159 ran locally with local library/font
+  paths for Mission 25 PDF, Mission 42, 38, 39, 40, 41 and local PDF suites;
+  WebKit, emulator and physical-device checks remain CI/physical-device
+  evidence.
 
 ## 7. Rollback
 
@@ -119,8 +139,8 @@ Not deployed, so no production action is needed now. If later deployed, use
 `docs/RELEASE-TOPOLOGY-AND-ROLLBACK.md` section 7: Vercel project `bursyar` →
 promote the previously recorded production deployment after verification;
 Render `bursyar-api` → deploy the previously accepted SHA; re-read both
-`/health` endpoints. Code-level rollback is reverting the follow-up commit and
-`36f499d` (or returning the branch to
+`/health` endpoints. Code-level rollback is reverting the final merge
+`9d59829` and documentation commits (or returning the branch to
 `4e03bf39876e2b00b8dbac585ce033dedb3f953a`). Never unpublish the hostname,
 weaken Vercel Authentication or force-push over protected work.
 

@@ -61,8 +61,9 @@ the rest of the Mission 40 regression coverage is unchanged and passing.
 This branch also carries Mission 42 (implementation commit
 `5906c4290f383cfdc7425240a9a6c20ff75c4b44`, reconciliation merge commit
 `25b8c8f2401837c702e70a9730870d3c091034db`, merge
-`dff3bbbaf7fbe9b3cfc1e4576ea7326499c471c4`, final code head
-`7327813a95fbe145c4e83c6dbca0314f38e84fb7`, which also integrates independent
+`dff3bbbaf7fbe9b3cfc1e4576ea7326499c471c4`, readability fix
+`7327813a95fbe145c4e83c6dbca0314f38e84fb7`, final code head
+`9d598294020f3bf468ea9bb62d7f86984aaa8a67`, which also integrates independent
 audit fixes M42-01 to M42-06 under `audit/mission42/`): `src/ocr-language.js`,
 `src/document-extraction.js`, `src/documents.js`, `src/document-intelligence.js`,
 `src/style.css`, the 11 new `addedInMission42` copy rows (registry now **382**

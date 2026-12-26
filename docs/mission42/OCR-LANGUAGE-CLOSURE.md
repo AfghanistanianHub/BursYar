@@ -9,10 +9,14 @@ Reconciliation merge commits: `25b8c8f2401837c702e70a9730870d3c091034db`
 `5555377` without dropping this OCR language work) and
 `dff3bbbaf7fbe9b3cfc1e4576ea7326499c471c4` (includes the PNG header/CRC guard
 and uncached Pashto OCR race test commits `33e90e8` and `e0267b2`) and
-`7327813a95fbe145c4e83c6dbca0314f38e84fb7` (final code head; keeps an illegible
-faded scan on the empty manual-transcription fallback in auto OCR mode after
-CI found the `mission25-pdf` regression). The final documentation head commit
-that adds this text is recorded on PR #203 with its CI result.
+`7327813a95fbe145c4e83c6dbca0314f38e84fb7` (medium-confidence stray-mark
+readability guard), `17f5829112de69ce6219f046605201a2e556488d` (automatic
+wordless-noise gate), `189205ad1f03fe3dda027fb6f0b571437f13c7cc` (19/50-page
+scan test and Mission 41 handoff documents) and
+`9d598294020f3bf468ea9bb62d7f86984aaa8a67` (final code head; merges both
+illegible-scan guards so the faded Mission 25 scan keeps the empty manual
+fallback). The final documentation head commit that adds this text is recorded
+on PR #203 with its CI result.
 
 This document closes the remaining OCR language-selection defect reported by
 the independent Mission 42 audit: OCR document language was coupled to the
@@ -63,8 +67,9 @@ complete record and evidence are preserved there, including `FIXES.md` and
 These fixes are covered by `tests/mission42-defects.test.js` (15 tests) and new
 real-browser checks in `verification/mission40-scan-recovery-browser.mjs`. No
 new translation row was needed for these fixes; the registry remains 382
-pending rows, 0 approved. The OCR language benchmark was re-run after the merge
-(`2026-12-26T05:39:39.275Z`) with the same recall and detection results.
+pending rows, 0 approved. The OCR language benchmark was re-run on final code
+head `9d59829` (`2026-12-26T05:55:50.572Z`) with the same recall and detection
+results.
 
 ## Implementation summary
 
@@ -75,7 +80,9 @@ pending rows, 0 approved. The OCR language benchmark was re-run after the merge
   includes `pus`; rich outcomes compute `languageDetection` and add
   `language_uncertain` when text is present and detection is uncertain; PDF and
   image review entries include `languageDetection` only for rich OCR; legacy
-  non-rich result objects are unchanged.
+  non-rich result objects are unchanged; automatic readings need a 3+ letter
+  word and at least 40% word-like tokens, otherwise they become empty for
+  manual transcription (manual choices are not filtered).
 - `src/documents.js`: selector options/default, detection label and localized
   uncertain note, override group and per-page reprocess with chosen language,
   edit-protection reuse, state cleanup on clearPreview/startTyping, detection
