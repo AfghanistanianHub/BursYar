@@ -5,7 +5,7 @@
   "auditNote": "The Mission 29 audit produced by Google AI Studio (117 files, 287 registered entries, 112 revisions, 175 preservations, 34 unregistered findings, truncated JSON manifest) was supplied as an attachment and reconciled against the Mission 27 and Mission 31 source. Every one of the 287 audited rows was compared with the current source and the registry: rows Mission 31 had already repaired keep the Mission 31 value; rows where the audit proposed replacing دانشگاه with پوهنتون in Persian are adjusted to the owner decision (Persian دانشگاه, Pashto پوهنتون); the remaining accepted revisions are applied here and recorded below as patches. Twelve previously unregistered strings are now registered: ten in the reconciliation pass and the last two (pdfPasswordProtected, renderScanPage) in the final closure, giving 316 pending rows. The hero-instrument screen-reader label is now localized in EN, FA and PS (M31-P12); Mission 32 registers it as src/home-copy.js::instrument.paperAria, bringing the registry to 317 pending rows. All AI-assisted copy stays PENDING_HUMAN_REVIEW; nothing here claims human approval.",
   "registry": {
     "file": "docs/TRANSLATION-REVIEW.json",
-    "registeredPending": 382,
+    "registeredPending": 387,
     "registryDeclaredStatus": "PENDING_HUMAN_REVIEW",
     "reviewers": [],
     "approved": 0,
@@ -20,7 +20,7 @@
       "src/plan-action.js": 9,
       "src/research-notes.js": 5,
       "src/personal-details.js": 12,
-      "src/analysis-workspace-copy.js": 2,
+      "src/analysis-workspace-copy.js": 3,
       "src/gap-actions.js": 8,
       "src/main.js": 2,
       "src/eligibility-demo.js": 3,
@@ -32,11 +32,12 @@
       "src/file-control.js": 2,
       "src/auth-status.js": 2,
       "src/home-copy.js": 1,
-      "src/scan-recovery-copy.js": 20
+      "src/scan-recovery-copy.js": 23,
+      "src/language-profile.js": 1
     }
   },
   "review": {
-    "workbookRows": 382,
+    "workbookRows": 387,
     "annotatedInThisPass": 27,
     "preserved": 27,
     "proposedRevisions": 0,
@@ -627,12 +628,12 @@
   "placeholderDrift": [],
   "numerals": {
     "fa": {
-      "strings": 382,
+      "strings": 387,
       "withEasternDigits": 22,
       "withLatinDigits": 0
     },
     "ps": {
-      "strings": 382,
+      "strings": 387,
       "withEasternDigits": 23,
       "withLatinDigits": 0
     }

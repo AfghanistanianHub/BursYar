@@ -1,0 +1,1168 @@
+{
+  "meta": {
+    "mission": "Mission 42 final remediation",
+    "generatedAt": "2026-12-26T22:36:11.039Z",
+    "commit": "3b34a6ab72afc7568a93eb554722b86d8ec77605",
+    "browser": {
+      "name": "Chromium (Playwright)",
+      "version": "159.0.8154.6",
+      "headless": true,
+      "platform": "linux",
+      "node": "v24.22.1"
+    },
+    "fonts": [
+      {
+        "family": "BenchLatin",
+        "weight": 400,
+        "file": "node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2",
+        "bytes": 23664,
+        "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+      },
+      {
+        "family": "BenchLatin",
+        "weight": 700,
+        "file": "node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2",
+        "bytes": 24356,
+        "sha256": "6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491"
+      },
+      {
+        "family": "BenchArabic",
+        "weight": 400,
+        "file": "node_modules/@fontsource/vazirmatn/files/vazirmatn-arabic-400-normal.woff2",
+        "bytes": 21088,
+        "sha256": "e31830d3a52e0259b176326385d82bc469581a9898046300de46e5c00f6b7064"
+      },
+      {
+        "family": "BenchArabic",
+        "weight": 700,
+        "file": "node_modules/@fontsource/vazirmatn/files/vazirmatn-arabic-700-normal.woff2",
+        "bytes": 21728,
+        "sha256": "aa79f9419fa0f5efcf301158b7405d188c4d434c86c32efad1e8669752feb344"
+      },
+      {
+        "family": "BenchNaskh",
+        "weight": 400,
+        "file": "node_modules/@fontsource/noto-naskh-arabic/files/noto-naskh-arabic-arabic-400-normal.woff2",
+        "bytes": 52668,
+        "sha256": "9cc2d2e90f7b51904468558b4ed529de8a8206497c8edb5e33122bd077e0158c"
+      },
+      {
+        "family": "BenchNaskh",
+        "weight": 700,
+        "file": "node_modules/@fontsource/noto-naskh-arabic/files/noto-naskh-arabic-arabic-700-normal.woff2",
+        "bytes": 53024,
+        "sha256": "d2d8e6b155248d6706e2e9c6019e88d435873801efe3d5a3ed6f0ab69aa1511e"
+      }
+    ],
+    "ocrModels": {
+      "generatedBy": "scripts/prepare-ocr-assets.mjs",
+      "servedFrom": "/ocr/",
+      "modelSet": "4.0.0_best_int",
+      "packages": {
+        "tesseract.js": "5.1.1",
+        "tesseract.js-core": "5.1.1",
+        "@tesseract.js-data/eng": "1.0.0",
+        "@tesseract.js-data/fas": "1.0.0",
+        "@tesseract.js-data/pus": "1.0.0"
+      },
+      "files": [
+        {
+          "path": "tesseract.esm.min.js",
+          "bytes": 67175,
+          "sha256": "2537be686335e4b2637e933cdc85a52dd80267a592689c1bd63235c8591540ae",
+          "actualSha256": "2537be686335e4b2637e933cdc85a52dd80267a592689c1bd63235c8591540ae",
+          "matchesManifest": true
+        },
+        {
+          "path": "worker.min.js",
+          "bytes": 123724,
+          "sha256": "aca1229639fc9907d86f96e825955a2b7c5716d17f3bc3acd71f9c7ab66181fc",
+          "actualSha256": "aca1229639fc9907d86f96e825955a2b7c5716d17f3bc3acd71f9c7ab66181fc",
+          "matchesManifest": true
+        },
+        {
+          "path": "tesseract-core-simd-lstm.wasm.js",
+          "bytes": 3938657,
+          "sha256": "ce20eda9533cbed1e6c2b4276fbae1e0adc61b6754b5513084be601787b457cf",
+          "actualSha256": "ce20eda9533cbed1e6c2b4276fbae1e0adc61b6754b5513084be601787b457cf",
+          "matchesManifest": true
+        },
+        {
+          "path": "tesseract-core-simd-lstm.wasm",
+          "bytes": 2859709,
+          "sha256": "66b601224a0c4a8977bc9d92dd39841189f9ca22cc4122fcd7208cdb0961eeef",
+          "actualSha256": "66b601224a0c4a8977bc9d92dd39841189f9ca22cc4122fcd7208cdb0961eeef",
+          "matchesManifest": true
+        },
+        {
+          "path": "tesseract-core-lstm.wasm.js",
+          "bytes": 3938277,
+          "sha256": "8f04aa0cc81e7bde33f80e92fa01a7a665f0b4884d098acf5de9c7104a11dfaa",
+          "actualSha256": "8f04aa0cc81e7bde33f80e92fa01a7a665f0b4884d098acf5de9c7104a11dfaa",
+          "matchesManifest": true
+        },
+        {
+          "path": "tesseract-core-lstm.wasm",
+          "bytes": 2859424,
+          "sha256": "5db58ea4d1bd4256be81e8ae3b4fa226c4625dfba1850b1b3308dbf3700e9929",
+          "actualSha256": "5db58ea4d1bd4256be81e8ae3b4fa226c4625dfba1850b1b3308dbf3700e9929",
+          "matchesManifest": true
+        },
+        {
+          "path": "lang/eng.traineddata.gz",
+          "bytes": 2952873,
+          "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+          "actualSha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+          "matchesManifest": true
+        },
+        {
+          "path": "lang/fas.traineddata.gz",
+          "bytes": 424507,
+          "sha256": "b5847360e25f646c55449f1fe93eee57d53e406a265ead2374e7320bf0b82025",
+          "actualSha256": "b5847360e25f646c55449f1fe93eee57d53e406a265ead2374e7320bf0b82025",
+          "matchesManifest": true
+        },
+        {
+          "path": "lang/pus.traineddata.gz",
+          "bytes": 1420364,
+          "sha256": "689b369c109107c4df1cd133446b9de0b10b79706a070d4c35dc885a52764105",
+          "actualSha256": "689b369c109107c4df1cd133446b9de0b10b79706a070d4c35dc885a52764105",
+          "matchesManifest": true
+        }
+      ],
+      "allManifestHashesMatch": true
+    },
+    "fixtures": {
+      "layout-a-code-credits-grade-points": {
+        "name": "layout-a-code-credits-grade-points.jpg",
+        "mime": "image/jpeg",
+        "width": 1275,
+        "height": 1650,
+        "bytes": 90047,
+        "sha256": "9bf76be8a2ebed3790b871c293b56f167f27ab0a14e797b43c56b6c08e5ee954",
+        "kind": "transcript-layout"
+      },
+      "layout-b-code-title-credits-grade-points": {
+        "name": "layout-b-code-title-credits-grade-points.jpg",
+        "mime": "image/jpeg",
+        "width": 1275,
+        "height": 1650,
+        "bytes": 120375,
+        "sha256": "ea8bc7e23a6d4d3c748730c6643ba380fe126a7709696278c7f54fadc0e87349",
+        "kind": "transcript-layout"
+      },
+      "layout-c-title-credits-grade": {
+        "name": "layout-c-title-credits-grade.jpg",
+        "mime": "image/jpeg",
+        "width": 1275,
+        "height": 1650,
+        "bytes": 95172,
+        "sha256": "859d4a3c8914bfbe8c8061b48bd90d2a3d42b3096fd1b0430642e3e8b97d2cb9",
+        "kind": "transcript-layout"
+      },
+      "layout-d-title-marks-max-credits-grade": {
+        "name": "layout-d-title-marks-max-credits-grade.jpg",
+        "mime": "image/jpeg",
+        "width": 1275,
+        "height": 1650,
+        "bytes": 112164,
+        "sha256": "b0261157c922522c6cceffc59e50bde2ce83030ce4f91bfcd3c435fb7e64bd4f",
+        "kind": "transcript-layout"
+      },
+      "marks-sheet": {
+        "name": "marks-sheet.jpg",
+        "mime": "image/jpeg",
+        "width": 1275,
+        "height": 1000,
+        "bytes": 27453,
+        "sha256": "c0705fc7d91892becc4c03fc5daec2b51630b2454d814dea55f88482564d52cc",
+        "kind": "numeric-transcript"
+      },
+      "mixed-en-fa-ps": {
+        "name": "mixed-en-fa-ps.jpg",
+        "mime": "image/jpeg",
+        "width": 1275,
+        "height": 1650,
+        "bytes": 72780,
+        "sha256": "94fce8afd3958bc3ad17d9253e56be88bd8ce0ac9d5e13e190705b43671ae3c9",
+        "kind": "mixed-language"
+      },
+      "bidi-gpa-mixed": {
+        "name": "bidi-gpa-mixed.jpg",
+        "mime": "image/jpeg",
+        "width": 1275,
+        "height": 1650,
+        "bytes": 74568,
+        "sha256": "6cc4d2fe2d670c7152c433a37d36cb8c212e10808bc42b66f5a55aea1d237ea0",
+        "kind": "bidi-gpa"
+      },
+      "stray-latin-dari": {
+        "name": "stray-latin-dari.jpg",
+        "mime": "image/jpeg",
+        "width": 1275,
+        "height": 1650,
+        "bytes": 41580,
+        "sha256": "186b16823aa64b687ecbe046a29d340fab7997a58b2428f5d6195de37575b67e",
+        "kind": "stray-latin"
+      },
+      "faint-readable": {
+        "name": "faint-readable.jpg",
+        "mime": "image/jpeg",
+        "width": 1275,
+        "height": 1650,
+        "bytes": 53864,
+        "sha256": "c95f904778b89093c14e71970cad2d06fcf764930978e3aad1d77cd1d158bd67",
+        "kind": "faint-readable"
+      },
+      "faint-unreadable": {
+        "name": "faint-unreadable.jpg",
+        "mime": "image/jpeg",
+        "width": 900,
+        "height": 420,
+        "bytes": 3066,
+        "sha256": "f201a49c03a026186b9c0f619a520ec5e1d3b0270f3c178d9178749e93422502",
+        "kind": "faint-unreadable"
+      },
+      "random-noise": {
+        "name": "random-noise.jpg",
+        "mime": "image/jpeg",
+        "width": 1000,
+        "height": 1200,
+        "bytes": 7845,
+        "sha256": "b0e0afecf16b691bf584c968787e438a0ea206d8d2e99e6b9a8678ccda406c13",
+        "kind": "random-noise"
+      },
+      "garbage-grid": {
+        "name": "garbage-grid.jpg",
+        "mime": "image/jpeg",
+        "width": 1275,
+        "height": 1400,
+        "bytes": 28195,
+        "sha256": "60452e9d6573eb6f1cf5fbd01931f99ce0b70ba1196ab2ddbb29d0f9c12f0cb0",
+        "kind": "content-rejected"
+      },
+      "table-pdf-pages": {
+        "kind": "table-pdf",
+        "pages": 3,
+        "bytes": 157944,
+        "sha256": "fc116fb40cca4b879c696564db606670276643e526395826ec47de0cefd0695e",
+        "pageImages": [
+          {
+            "name": "table-pdf-pages-page-1.jpg",
+            "width": 1000,
+            "height": 1300,
+            "bytes": 30772,
+            "sha256": "a08fac28ad24f96058024474d4b8f53b32b9b9389ca5a72ad5de8bf8da9b7fab"
+          },
+          {
+            "name": "table-pdf-pages-page-2.jpg",
+            "width": 1275,
+            "height": 1650,
+            "bytes": 90047,
+            "sha256": "9bf76be8a2ebed3790b871c293b56f167f27ab0a14e797b43c56b6c08e5ee954"
+          },
+          {
+            "name": "table-pdf-pages-page-3.jpg",
+            "width": 1000,
+            "height": 1300,
+            "bytes": 35452,
+            "sha256": "777743f410b1f64c02573157c332c03c5e99f55df7aaa7dc2d003a3ddae5628f"
+          }
+        ]
+      },
+      "booklet-19": {
+        "kind": "booklet-19",
+        "pages": 19,
+        "bytes": 800981,
+        "sha256": "327aace1bb2544786109ebf5d07439fca525705c99a64cea158f70a658930993",
+        "pageImages": [
+          {
+            "name": "booklet-19-page-1.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 46249,
+            "sha256": "0356c0959caf47f72a8a6e7b18a00544c17b9e7e8c41bceb43ffebefb03f61cf"
+          },
+          {
+            "name": "booklet-19-page-2.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 41994,
+            "sha256": "8cec78e6189480e4351caca161a15fbcba389c8dc6005d3595fe37a4ad7a2b1e"
+          },
+          {
+            "name": "booklet-19-page-3.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42034,
+            "sha256": "01b6adea19c4fb54375efa6a670edcce6011abb534f52a870efbca7c4a33e8c3"
+          },
+          {
+            "name": "booklet-19-page-4.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 41890,
+            "sha256": "2cdbe3f8f2a9585c112fe801db6a2cccfea7f96bbfc53af6f54b1b1b5c8999f1"
+          },
+          {
+            "name": "booklet-19-page-5.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42056,
+            "sha256": "44a55b5eab0033a01e6f3905e06f784114b35fbe4b6c25f3beb86cc2eb36ce5d"
+          },
+          {
+            "name": "booklet-19-page-6.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42079,
+            "sha256": "85d3b3bc3b335581c1ba8f580ed30ded61dd0e6860fbd724999aeee676887514"
+          },
+          {
+            "name": "booklet-19-page-7.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 41772,
+            "sha256": "82969e4ca606e835d632b0b9e8d8982cff275c370ca64bb8329bec2137921a6d"
+          },
+          {
+            "name": "booklet-19-page-8.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42039,
+            "sha256": "11033ab1f6005815a34321082f2b9278aa4bfc5973ebf39fa66baf9d3447d86d"
+          },
+          {
+            "name": "booklet-19-page-9.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42055,
+            "sha256": "b271a41477b46c5bf53fd9d01f3e8d70be67ce025bec6ad5cd4e3dbf1a15edef"
+          },
+          {
+            "name": "booklet-19-page-10.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42210,
+            "sha256": "e8e69a1ef517ce4985139b3e8d7b3d6b3a1ecd97ca585e7759cb111c4bd5245b"
+          },
+          {
+            "name": "booklet-19-page-11.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 41767,
+            "sha256": "66a588be06f147642c5ddda0c2cd9c104508297c18b3e93dc1b4002f6635bd1f"
+          },
+          {
+            "name": "booklet-19-page-12.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42235,
+            "sha256": "e1c7e73060e5f750b7c0157f40de9d5b22bba5864724100c7b0c140a32d4003b"
+          },
+          {
+            "name": "booklet-19-page-13.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42269,
+            "sha256": "5687ac07ebfb6219acabcefc33bb7221c442b55d6d2507b5bdadb7d1efb92a5b"
+          },
+          {
+            "name": "booklet-19-page-14.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42136,
+            "sha256": "a7467d058479ba49cdf4d799bb09fec563642ba63534a2fe7f682cbd908aa504"
+          },
+          {
+            "name": "booklet-19-page-15.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42253,
+            "sha256": "15f9525c97937b386466c4c8656d421104976e457e1878cf53df5d56af68d95e"
+          },
+          {
+            "name": "booklet-19-page-16.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42316,
+            "sha256": "7d14255788a5e8d2070db56461d682ad9e95194b27922ae5f223e0bb3985e6ef"
+          },
+          {
+            "name": "booklet-19-page-17.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42010,
+            "sha256": "d92ad5dcd511819398448de177d89ac4d7728f152ba40212ad8909a6ccf120e3"
+          },
+          {
+            "name": "booklet-19-page-18.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42301,
+            "sha256": "6ab4bfc37beed56a8b140f385b4af58652de6de025ca01a9ff316164ef77e9bd"
+          },
+          {
+            "name": "booklet-19-page-19.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 30413,
+            "sha256": "dc8c401d18fc67ad5f0b482955ffefc1a9e49e5c695565bb91b8323aed8ca8b6"
+          }
+        ]
+      },
+      "booklet-50": {
+        "kind": "booklet-50",
+        "pages": 50,
+        "bytes": 2140593,
+        "sha256": "f717813ee24214575b8382217f160c9d6037c702473fb4c38664ddeaa96e4f8b",
+        "pageImages": [
+          {
+            "name": "booklet-50-page-1.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 45361,
+            "sha256": "d15d8207d08e9ad90cb202f96009e9a861774f300f549edb563fcf542e6acceb"
+          },
+          {
+            "name": "booklet-50-page-2.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42153,
+            "sha256": "a3659ee9bb419f9071c3ebbac9f7fed0e61796f20ca2cfbbd0e925b7f0e19c90"
+          },
+          {
+            "name": "booklet-50-page-3.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42202,
+            "sha256": "e7d52fd4b2c631728ad87656c4d397e575cefef1968d8240a331d4dc7f1b0d7e"
+          },
+          {
+            "name": "booklet-50-page-4.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42017,
+            "sha256": "c1a350d60d33c5a8f8e1c495775cb266b6a3bc6f410e3125b3bb1d5d7d1e9502"
+          },
+          {
+            "name": "booklet-50-page-5.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42293,
+            "sha256": "b8c4e52e3d95dd1b37578096893810ca6f64554fd3a6880351b92b0364931507"
+          },
+          {
+            "name": "booklet-50-page-6.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42242,
+            "sha256": "9111d5ab91aad09d52771508183d9db698e9829c99e1481e57ba0a2ae55f5b66"
+          },
+          {
+            "name": "booklet-50-page-7.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 41969,
+            "sha256": "ff89e6654a2617ce8a5d7387b187eabef0ec1a9d37dcd86d314756bf766ee3fc"
+          },
+          {
+            "name": "booklet-50-page-8.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42212,
+            "sha256": "8c0c45f465f4b9640f674434174b1a9544f79fbd79a0cbef2454aef8d9ed2454"
+          },
+          {
+            "name": "booklet-50-page-9.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42228,
+            "sha256": "7afa85a24130755cb34b0ff507a8386515b5619e35b7576e8674fd7ac7971023"
+          },
+          {
+            "name": "booklet-50-page-10.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42387,
+            "sha256": "5bca3738c99e688b2edbb6597e2c0e315ad2a742b10870adf1048130d935b726"
+          },
+          {
+            "name": "booklet-50-page-11.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 41939,
+            "sha256": "3fc482242c34c2cbac28b7365b13a8e1daed296eb347263db617674ce4d39c1d"
+          },
+          {
+            "name": "booklet-50-page-12.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42417,
+            "sha256": "9b189a765b7b93ddd42087699f69af3775e94432e5307871a65c26910b716197"
+          },
+          {
+            "name": "booklet-50-page-13.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42461,
+            "sha256": "922220511c20670f494d00557df3e2a4ac1c3d609f6b066fa80b92f6ef524274"
+          },
+          {
+            "name": "booklet-50-page-14.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42278,
+            "sha256": "3b4ec30efc5e2c4f5430faa867df2b84d8d68c0ad4ea320c78587631835a7f5f"
+          },
+          {
+            "name": "booklet-50-page-15.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42444,
+            "sha256": "83ce8ef45b6721a4115e18b7ef51bde259d9e6e2950c20b1d6839e4a1050869e"
+          },
+          {
+            "name": "booklet-50-page-16.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42505,
+            "sha256": "f7b351d7f044d519c4ca9e5aa3c3e02a799703d3c68b109703a9521706888368"
+          },
+          {
+            "name": "booklet-50-page-17.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42143,
+            "sha256": "01ba13c8dcfc3958d720bbb7db25642788b529aa14d7ec5e5d4e5f79ab1cdfc3"
+          },
+          {
+            "name": "booklet-50-page-18.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42512,
+            "sha256": "58ec6a2249b2db6696e9b0a3c854b669534770bf59833d92596da95bf87cfc74"
+          },
+          {
+            "name": "booklet-50-page-19.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42465,
+            "sha256": "516bdef1abfc315f1986eaf635d0943714f2ae2e7d38701d4c5a697c40df5aa9"
+          },
+          {
+            "name": "booklet-50-page-20.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42762,
+            "sha256": "f8c9e4cccfeebfda62ad39fa319ca2a5391bce245a9920d25f789463f578de2b"
+          },
+          {
+            "name": "booklet-50-page-21.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42379,
+            "sha256": "e0182899b74f2fea242d4c117d014908bfeccfd2261bab006a3f4cf16d57e2c4"
+          },
+          {
+            "name": "booklet-50-page-22.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42692,
+            "sha256": "e05931a84df5475825c3bd70824ec72408100f64f1333d9db559889ba83287b1"
+          },
+          {
+            "name": "booklet-50-page-23.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42785,
+            "sha256": "6065a5666cd7bbb681f3cd58687e67338e82b9339491496256c848b20b843ece"
+          },
+          {
+            "name": "booklet-50-page-24.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42671,
+            "sha256": "baec6be46ab4e355302a4444a213ca0d38c281e7113556d4a5ae5038b09eccac"
+          },
+          {
+            "name": "booklet-50-page-25.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42795,
+            "sha256": "818a1eef1bad7d56c9736004290137606145d07cb7846f06e353a70e4f6d5cb9"
+          },
+          {
+            "name": "booklet-50-page-26.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42852,
+            "sha256": "d7490cd01ec76d13d79070358a5df466a717d1058e94f584966a8d8854e9d925"
+          },
+          {
+            "name": "booklet-50-page-27.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42590,
+            "sha256": "6286ff1bfd5ea12b504c5f62f3c089b7b861b3fbcc12dbf52350d0c524f2c850"
+          },
+          {
+            "name": "booklet-50-page-28.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42815,
+            "sha256": "e64115719cf4504ab50656aeb1d9c568c6e8e1829439d88ddacd5af721e67415"
+          },
+          {
+            "name": "booklet-50-page-29.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42816,
+            "sha256": "408af7aaf985273b1d6802b1984beb7762cf8e3c471b48ec8f5d4266e3318c46"
+          },
+          {
+            "name": "booklet-50-page-30.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42811,
+            "sha256": "f07890fde9fa8c7c84c88327ff0dd97f8f7705dc60485f591b962629ad4c3865"
+          },
+          {
+            "name": "booklet-50-page-31.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42438,
+            "sha256": "c29283c637929a3dcf8f5eec7df2f4500112db9129ad975407c0431a1907dac2"
+          },
+          {
+            "name": "booklet-50-page-32.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42730,
+            "sha256": "6dcaec34fb48e1b43126c2e7b14efb913980e7889db1ba8d9a7cf7fd1429040b"
+          },
+          {
+            "name": "booklet-50-page-33.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42823,
+            "sha256": "34c1c42f27bd600e7820fe4824202604a149e854acefeab993f3f36cadb4df87"
+          },
+          {
+            "name": "booklet-50-page-34.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42692,
+            "sha256": "a0b2deb7f93bca24c1d614928e07051d39dec34bd5c23b2e5a0d4e7cdec8c25b"
+          },
+          {
+            "name": "booklet-50-page-35.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42839,
+            "sha256": "f017dc45bb92af358e606135f2fa2328da31cb73822414d15d57a10e8d60c49f"
+          },
+          {
+            "name": "booklet-50-page-36.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42896,
+            "sha256": "3e9a0624d9eb3e77e2cb906472b29441b693c08884fef5482ee09d18d400e7e1"
+          },
+          {
+            "name": "booklet-50-page-37.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42648,
+            "sha256": "35e24529fd16ed203a288a80575e934a60bd0189b93e0c339a8cd610ecc87ffb"
+          },
+          {
+            "name": "booklet-50-page-38.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42848,
+            "sha256": "d7781c80775361d86f7e1a2361f96d376d75c86c9d1850f065fb6f6d60530718"
+          },
+          {
+            "name": "booklet-50-page-39.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42857,
+            "sha256": "16c6a4b4da6f87e4c01b23eaeb78e8caf4f49035dfebf794e8bf38a9e2665245"
+          },
+          {
+            "name": "booklet-50-page-40.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42718,
+            "sha256": "826485d39d4c3b1a8450b7cc19c7cd9bc0868374b6783c8ea3ab709b5694237b"
+          },
+          {
+            "name": "booklet-50-page-41.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42243,
+            "sha256": "c3809c75d573f0e06967d0106ceefac0a27f2d6feb1833271ed80b69e8684172"
+          },
+          {
+            "name": "booklet-50-page-42.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42638,
+            "sha256": "98a5cefc458b4ce950f558707e521e30e0fe387ed1e2a68e321702aa7a486907"
+          },
+          {
+            "name": "booklet-50-page-43.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42727,
+            "sha256": "bc7fd3979ea2cbbe829719f7b2aafce0dcc12ea00276d8c71bf6588c063ef303"
+          },
+          {
+            "name": "booklet-50-page-44.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42515,
+            "sha256": "597745b1e3eb47012ffb39d47ed384f952367a357fb71368eb669dbcc7b3b593"
+          },
+          {
+            "name": "booklet-50-page-45.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42642,
+            "sha256": "4a59417bd1626f241e1b091a10ad87d7305928376c17963e448af7b55ea93f77"
+          },
+          {
+            "name": "booklet-50-page-46.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42799,
+            "sha256": "c38acf1606e354e94bbe5255f4d62ce2cd1b83585722bb1f8f3819c16c46cf8f"
+          },
+          {
+            "name": "booklet-50-page-47.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42396,
+            "sha256": "f5aa889416436590d56595d29977c74e8269e10fcec718438a75507531277ca0"
+          },
+          {
+            "name": "booklet-50-page-48.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42778,
+            "sha256": "6d2d29f6221055e528593c7575dde4ec7c1e2c1b64464cec4fbaef078101f392"
+          },
+          {
+            "name": "booklet-50-page-49.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 42740,
+            "sha256": "5f494a66bf10f5271e1eed72d0e57e0b49ad65f2c419746bf5a20c2567277725"
+          },
+          {
+            "name": "booklet-50-page-50.jpg",
+            "width": 900,
+            "height": 1160,
+            "bytes": 30404,
+            "sha256": "e60ea13560b1df3c3dc751f011fed2e013c8a5f3ae67ab2c4de6826618751aae"
+          }
+        ]
+      },
+      "pdf-rejected-page": {
+        "kind": "pdf-rejected-page",
+        "pages": 3,
+        "bytes": 70959,
+        "sha256": "d28439a6ce02f221e165dcff8c49b089fbe35612252ff8558876655c0082ed37",
+        "pageImages": [
+          {
+            "name": "pdf-rejected-page-1.jpg",
+            "width": 1000,
+            "height": 1300,
+            "bytes": 30772,
+            "sha256": "a08fac28ad24f96058024474d4b8f53b32b9b9389ca5a72ad5de8bf8da9b7fab"
+          },
+          {
+            "name": "pdf-rejected-page-2.jpg",
+            "width": 900,
+            "height": 420,
+            "bytes": 3066,
+            "sha256": "f201a49c03a026186b9c0f619a520ec5e1d3b0270f3c178d9178749e93422502"
+          },
+          {
+            "name": "pdf-rejected-page-3.jpg",
+            "width": 1000,
+            "height": 1300,
+            "bytes": 35452,
+            "sha256": "777743f410b1f64c02573157c332c03c5e99f55df7aaa7dc2d003a3ddae5628f"
+          }
+        ]
+      }
+    },
+    "fontsLoaded": {
+      "BenchLatin:400": {
+        "loaded": true,
+        "check": true
+      },
+      "BenchLatin:700": {
+        "loaded": true,
+        "check": true
+      },
+      "BenchArabic:400": {
+        "loaded": true,
+        "check": true
+      },
+      "BenchArabic:700": {
+        "loaded": true,
+        "check": true
+      },
+      "BenchNaskh:400": {
+        "loaded": true,
+        "check": true
+      },
+      "BenchNaskh:700": {
+        "loaded": true,
+        "check": true
+      }
+    },
+    "fixtureCount": 16,
+    "environment": {
+      "platform": "linux",
+      "node": "v24.22.1"
+    },
+    "method": "Real Chromium browser extractor, real PDF.js and self-hosted Tesseract.js 5.1.1 with 4.0.0_best_int models; synthetic canvas images/PDFs; pinned Inter, Vazirmatn and Noto Naskh Arabic fonts; sign-in mocked only.",
+    "notes": "Field and claim checks are synthetic and browser-specific. OCR is probabilistic; these results do not claim universal 100% accuracy on real certificates or phone photos."
+  },
+  "summary": {
+    "cases": 23,
+    "passed": 23,
+    "failed": 0,
+    "fixtureCount": 16,
+    "transcriptLayouts": 4,
+    "pageCountsCovered": [
+      19,
+      50
+    ],
+    "interfaces": [
+      "en",
+      "fa",
+      "ps"
+    ]
+  },
+  "cases": [
+    {
+      "id": "C42-01 A: code, credits, grade, points",
+      "pass": true,
+      "fixture": "layout-a-code-credits-grade-points",
+      "sha256": "9bf76be8a2ebed3790b871c293b56f167f27ab0a14e797b43c56b6c08e5ee954",
+      "durationMs": 1254,
+      "confidence": 91,
+      "gpa": {
+        "gpa": 3.52,
+        "scale": 4
+      },
+      "textLength": 356
+    },
+    {
+      "id": "C42-01 B: code, title, credits, grade, points",
+      "pass": true,
+      "fixture": "layout-b-code-title-credits-grade-points",
+      "sha256": "ea8bc7e23a6d4d3c748730c6643ba380fe126a7709696278c7f54fadc0e87349",
+      "durationMs": 1554,
+      "confidence": 93,
+      "gpa": {
+        "gpa": 3.52,
+        "scale": 4
+      },
+      "textLength": 551
+    },
+    {
+      "id": "C42-01 C: title, credits, grade (no course code)",
+      "pass": true,
+      "fixture": "layout-c-title-credits-grade",
+      "sha256": "859d4a3c8914bfbe8c8061b48bd90d2a3d42b3096fd1b0430642e3e8b97d2cb9",
+      "durationMs": 1199,
+      "confidence": 92,
+      "gpa": {
+        "gpa": 3.52,
+        "scale": 4
+      },
+      "textLength": 399
+    },
+    {
+      "id": "C42-01 D: number, title, marks, maximum, credits, grade",
+      "pass": true,
+      "fixture": "layout-d-title-marks-max-credits-grade",
+      "sha256": "b0261157c922522c6cceffc59e50bde2ce83030ce4f91bfcd3c435fb7e64bd4f",
+      "durationMs": 1273,
+      "confidence": 94,
+      "gpa": {
+        "gpa": 3.52,
+        "scale": 4
+      },
+      "textLength": 511
+    },
+    {
+      "id": "C42-01 numeric-heavy marks sheet preserved",
+      "pass": true,
+      "fixture": "marks-sheet",
+      "sha256": "c0705fc7d91892becc4c03fc5daec2b51630b2454d814dea55f88482564d52cc",
+      "durationMs": 521,
+      "confidence": 94,
+      "rows": 6,
+      "text": "101\t3\t78\tB\n102\t4\t85\tA\n103\t3\t91\t۸\n104\t2\t66\t0\n105\t3\t74\tB\nTotal\t15\t394"
+    },
+    {
+      "id": "C42-03 mixed English/Dari/Pashto document",
+      "pass": true,
+      "fixture": "mixed-en-fa-ps",
+      "sha256": "94fce8afd3958bc3ad17d9253e56be88bd8ce0ac9d5e13e190705b43671ae3c9",
+      "durationMs": 1441,
+      "detection": {
+        "mode": "auto",
+        "requested": "auto",
+        "languages": [
+          "eng",
+          "fas"
+        ],
+        "detected": "eng+fas",
+        "uncertain": false,
+        "reason": "clear",
+        "scripts": {
+          "latin": 88,
+          "arabic": 118
+        },
+        "confidence": 91
+      },
+      "claims": [
+        [
+          "degree",
+          true
+        ],
+        [
+          "gpa",
+          true
+        ],
+        [
+          "degree",
+          false
+        ],
+        [
+          "degree",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "C42-06 mixed page GPA and direction-marked GPA offered with raw marks preserved",
+      "pass": true,
+      "fixture": "bidi-gpa-mixed",
+      "sha256": "6cc4d2fe2d670c7152c433a37d36cb8c212e10808bc42b66f5a55aea1d237ea0",
+      "durationMs": 1214,
+      "ocrGpaLine": "‏Cumulative GPA: 3.27 / 4.00‎",
+      "rawLine": {
+        "field": "gpa",
+        "value": {
+          "gpa": 3.27,
+          "scale": 4
+        },
+        "uncertain": true,
+        "sourceExcerpt": "‏Cumulative GPA: 3.27 / 4.00‎"
+      },
+      "claimCount": 1,
+      "ocrHasBidiMarks": true
+    },
+    {
+      "id": "C42-08 stray Latin inside Dari line is flagged uncertain, not rewritten",
+      "pass": true,
+      "fixture": "stray-latin-dari",
+      "sha256": "186b16823aa64b687ecbe046a29d340fab7997a58b2428f5d6195de37575b67e",
+      "durationMs": 1017,
+      "detection": {
+        "mode": "auto",
+        "requested": "auto",
+        "languages": [
+          "fas"
+        ],
+        "detected": "fas",
+        "uncertain": true,
+        "reason": "stray_latin_in_arabic_text",
+        "scripts": {
+          "latin": 4,
+          "arabic": 95
+        },
+        "confidence": 88,
+        "strayLatin": [
+          "pole"
+        ]
+      },
+      "text": "سند موقت تحصیلی = نمونه آزمایشی\nدانشگاه نمونه کابل\nنام: مریم نمونه\nمدرک تحصیلی: لیسانس\t‎pole‏\nمعدل: 3.60/4.0\nاین سند فقط برای آزمایش است"
+    },
+    {
+      "id": "C42-03 faint readable scan keeps text and offers GPA",
+      "pass": true,
+      "fixture": "faint-readable",
+      "sha256": "c95f904778b89093c14e71970cad2d06fcf764930978e3aad1d77cd1d158bd67",
+      "durationMs": 713,
+      "confidence": 94
+    },
+    {
+      "id": "C42-01/C42-02 faint-unreadable rejected without invented text",
+      "pass": true,
+      "fixture": "faint-unreadable",
+      "sha256": "f201a49c03a026186b9c0f619a520ec5e1d3b0270f3c178d9178749e93422502",
+      "durationMs": 424,
+      "error": "emptyFile",
+      "rejection": "ocr_unreadable"
+    },
+    {
+      "id": "C42-01/C42-02 random-noise rejected without invented text",
+      "pass": true,
+      "fixture": "random-noise",
+      "sha256": "b0e0afecf16b691bf584c968787e438a0ea206d8d2e99e6b9a8678ccda406c13",
+      "durationMs": 539,
+      "error": "emptyFile",
+      "rejection": "ocr_unreadable"
+    },
+    {
+      "id": "C42-01/C42-02 garbage-grid rejected without invented text",
+      "pass": true,
+      "fixture": "garbage-grid",
+      "sha256": "60452e9d6573eb6f1cf5fbd01931f99ce0b70ba1196ab2ddbb29d0f9c12f0cb0",
+      "durationMs": 620,
+      "error": "emptyFile",
+      "rejection": "ocr_content_rejected"
+    },
+    {
+      "id": "C42-01/C42-03 transcript table embedded in a 3-page PDF",
+      "pass": true,
+      "fixture": "table-pdf-pages",
+      "sha256": "fc116fb40cca4b879c696564db606670276643e526395826ec47de0cefd0695e",
+      "durationMs": 3010,
+      "selectedPages": [
+        1,
+        2,
+        3
+      ],
+      "pageWarnings": [
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "id": "C42-03 real OCR 19-page scanned PDF",
+      "pass": true,
+      "fixture": "booklet-19",
+      "sha256": "327aace1bb2544786109ebf5d07439fca525705c99a64cea158f70a658930993",
+      "durationMs": 9557,
+      "pages": 19,
+      "textLength": 3410,
+      "claims": [
+        [
+          "degree",
+          "bachelor",
+          true
+        ],
+        [
+          "gpa",
+          {
+            "gpa": 3.25,
+            "scale": 4
+          },
+          true
+        ],
+        [
+          "gpa",
+          {
+            "gpa": 3.25,
+            "scale": 4
+          },
+          false
+        ]
+      ]
+    },
+    {
+      "id": "C42-03 real OCR 50-page scanned PDF",
+      "pass": true,
+      "fixture": "booklet-50",
+      "sha256": "f717813ee24214575b8382217f160c9d6037c702473fb4c38664ddeaa96e4f8b",
+      "durationMs": 26866,
+      "pages": 50,
+      "textLength": 9140,
+      "claims": [
+        [
+          "degree",
+          "bachelor",
+          true
+        ],
+        [
+          "gpa",
+          {
+            "gpa": 3.5,
+            "scale": 4
+          },
+          false
+        ]
+      ]
+    },
+    {
+      "id": "C42-03 English transcript table under EN interface",
+      "pass": true,
+      "fixture": "layout-a-code-credits-grade-points",
+      "interface": "en",
+      "textLength": 356,
+      "savedPending": true
+    },
+    {
+      "id": "C42-03 English transcript table under FA interface",
+      "pass": true,
+      "fixture": "layout-a-code-credits-grade-points",
+      "interface": "fa",
+      "textLength": 356,
+      "savedPending": false
+    },
+    {
+      "id": "C42-03 English transcript table under PS interface",
+      "pass": true,
+      "fixture": "layout-a-code-credits-grade-points",
+      "interface": "ps",
+      "textLength": 356,
+      "savedPending": false
+    },
+    {
+      "id": "C42-06 mixed-page GPA offered as a student-owned pending claim",
+      "pass": true,
+      "fixture": "bidi-gpa-mixed",
+      "savedPending": 2
+    },
+    {
+      "id": "C42-02 rejected single photo explains the rejection and accepts manual transcription",
+      "pass": true,
+      "fixture": "garbage-grid",
+      "extractionMethod": "manual_transcription_from_image"
+    },
+    {
+      "id": "C42-02 multi-page PDF rejected-page warning and per-page controls (en)",
+      "pass": true,
+      "language": "en",
+      "warning": "Page 2: OCR could not read legible text. Type the page text yourself, or choose a language for this page and reprocess it.",
+      "pageTabs": 3,
+      "preservedSuccessfulPages": true
+    },
+    {
+      "id": "C42-02 multi-page PDF rejected-page warning and per-page controls (fa)",
+      "pass": true,
+      "language": "fa",
+      "warning": "صفحهٔ ۲: OCR نتوانست متن خوانا بخواند. متن این صفحه را خودتان بنویسید یا زبان این صفحه را انتخاب کنید و آن را دوباره پردازش کنید.",
+      "pageTabs": 3,
+      "preservedSuccessfulPages": true
+    },
+    {
+      "id": "C42-02 per-page OCR override reprocesses a rejected page and preserves the others",
+      "pass": true,
+      "beforeLength": 175,
+      "afterLength": 175
+    }
+  ]
+}

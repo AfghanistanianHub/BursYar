@@ -89,8 +89,24 @@ export function detectOcrLanguage(text, {selection = DEFAULT_OCR_LANGUAGE, confi
     };
   };
   if (!letters) return result([], true, 'no_text');
-  const latinPresent = latin >= 3 && latin >= letters * 0.05;
   const arabicPresent = arabic >= 3 && arabic >= letters * 0.05;
+  // Short lowercase Latin words inside an Arabic-script line are often stray
+  // OCR contamination (for example "pole" or "aly"). Keep the recognised
+  // text unchanged, but flag the page for review instead of calling it clear
+  // or reporting a minority English language it may not contain.
+  const strayLatin = [];
+  if (arabicPresent && latin > 0 && latin < letters * 0.25) {
+    for (const line of raw.split(/\r?\n/u)) {
+      if (!/\p{Script=Arabic}/u.test(line) || !/[A-Za-z]/.test(line)) continue;
+      for (const token of line.match(/[A-Za-z]+/g) ?? []) {
+        if (/^[a-z]{2,4}$/.test(token) && !strayLatin.includes(token)) strayLatin.push(token);
+        if (strayLatin.length >= 10) break;
+      }
+      if (strayLatin.length >= 10) break;
+    }
+  }
+  const suppressMinorityLatin = strayLatin.length > 0 && latin < letters * 0.2;
+  const latinPresent = !suppressMinorityLatin && latin >= 3 && latin >= letters * 0.05;
 
   let arabicLanguages = [];
   let arabicAmbiguous = false;
@@ -136,8 +152,11 @@ export function detectOcrLanguage(text, {selection = DEFAULT_OCR_LANGUAGE, confi
   const lowConfidence = typeof confidence === 'number' && Number.isFinite(confidence) && confidence < 70;
   const ambiguous = arabicPresent && arabicAmbiguous && (selected.mode === 'auto' || manualMixedArabic);
   const shortText = selected.mode === 'auto' && letters < 8;
+  const strayLatinUncertain = strayLatin.length > 0 && (selected.mode === 'auto' ||
+    ((selected.languages.includes('fas') || selected.languages.includes('pus')) && !selected.languages.includes('eng')));
   if (mismatch) return result(languages, true, 'script_mismatch');
   if (ambiguous) return result(languages, true, 'ambiguous_language');
+  if (strayLatinUncertain) return result(languages, true, 'stray_latin_in_arabic_text', {strayLatin});
   if (lowConfidence) return result(languages, true, 'low_confidence');
   if (shortText) return result(languages, true, 'short_text');
   return result(languages, false, 'clear');

@@ -209,6 +209,12 @@ jobs:
       # language; real OCR across every en/fa/ps interface x document language
       # combination, uncertain-detection override, model loading and 320px RTL.
       - run: npm run test:mission42-browser
+      # Mission 42 final remediation: four transcript table layouts, numeric
+      # marks sheet, mixed languages, bidi GPA, table in a multi-page PDF,
+      # faint/noise, 19/50-page scans and rejected-page warnings with real OCR.
+      - name: Mission 42 transcript/table OCR regressions
+        timeout-minutes: 20
+        run: npm run test:mission42-tables
       # Mission 27 hosted functional regressions: Saved sync before any other
       # dashboard route, post-erasure reconciliation, cooldown copy, OCR
       # progress/cancel, password PDF copy, unenrolled gating, RTL spacing,

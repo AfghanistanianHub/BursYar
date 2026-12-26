@@ -46,9 +46,18 @@ export function imageDimensionsFromHeader(bytes, mime) {
   }
   if (mime === 'image/jpeg') {
     if (bytes.length < 4 || bytes[0] !== 255 || bytes[1] !== 216) return null;
-    let offset = 2;
+    let offset = 2, stray = 0;
     while (offset + 3 < bytes.length) {
-      if (bytes[offset] !== 255) return null;
+      // Some phone writers leave a few non-marker bytes between segments. Skip
+      // a bounded run so the SOF size is still checked before decoding; a
+      // truncated or malformed file simply finds no valid SOF here and is
+      // still refused by the JPEG integrity check and decoder.
+      if (bytes[offset] !== 255) {
+        if (++stray > 16) return null;
+        offset += 1;
+        continue;
+      }
+      stray = 0;
       while (offset < bytes.length && bytes[offset] === 255) offset += 1;
       if (offset >= bytes.length) return null;
       const marker = bytes[offset++];
