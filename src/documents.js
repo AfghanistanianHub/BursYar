@@ -724,7 +724,10 @@ export function mountDocuments(root,language='en'){
    const kind=claim.field==='degree'?'degree':claim.field==='gpa'?'gpa':claim.value?.test==='TOEFL iBT'?'toefl':'ielts';
    const field=element('fieldset','',review);field.className='document-claim';element('legend',kind==='toefl'?t.toeflTest:t[claim.field],field);element('p',claim.sourcePage?`${replaceCopyTokens(t.sourcePage,{page:localizedNumber(language,claim.sourcePage)})} · ${t.sourceExcerpt}`:t.sourceExcerpt,field).className='document-provenance';
    const sourceQuote=element('blockquote',claim.sourceExcerpt,field);sourceQuote.dir='auto';
-   const claimPreview=retainedPreview?.docId===doc.id?retainedPreview.pages.find(entry=>entry.page===claim.sourcePage&&entry.preview):null;
+   // A single-image scan has no saved page provenance, so every claim on it
+   // belongs to the one retained page 1. PDFs still match their own page.
+   const singleImage=doc.extractionMethod==='local_image_ocr'&&retainedPreview?.docId===doc.id&&retainedPreview.pages.length===1;
+   const claimPreview=retainedPreview?.docId===doc.id?retainedPreview.pages.find(entry=>entry.preview&&(entry.page===claim.sourcePage||(claim.sourcePage===undefined&&singleImage))):null;
    if(claimPreview){
     const viewSource=element('button',replaceCopyTokens(t.reviewViewPage,{page:localizedNumber(language,claimPreview.page)}),field);viewSource.type='button';viewSource.className='primary-link secondary document-claim-source';viewSource.dataset.action='view-claim-page';
     viewSource.addEventListener('click',()=>{

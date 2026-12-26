@@ -62,6 +62,9 @@ export function progressSummary(){return null;}
 export async function extractDocumentText(file,options={}){
  window.__m41Calls=window.__m41Calls||[];
  window.__m41Calls.push({name:file.name,mode:options.mode||'standard',pages:options.pages});
+ if(file.name.endsWith('.png')||file.name.endsWith('.jpg')||file.name.endsWith('.jpeg')){
+  return {text:p1,method:'local_image_ocr',review:{mode:options.mode||'standard',pages:[{page:1,method:'ocr',confidence:72,lowConfidenceLines:[],warnings:[],preprocessing:[],orientationDegrees:0,status:'review',preview:png}],warnings:[],retries:0}};
+ }
  const text=p1+'\\n'+p2;
  return {text,method:'local_pdf_text_or_ocr',
   pageProvenance:{pageCount:2,selectedPages:[1,2],partial:false,pages:[{page:1,method:'ocr',chars:p1.length,start:0,end:p1.length},{page:2,method:'ocr',chars:p2.length,start:p1.length+1,end:text.length}]},
@@ -102,7 +105,7 @@ async function wirePage(page, user) {
   });
   return writes;
 }
-async function openPreview(page, user, language) {
+async function openPreview(page, user, language, {image = false} = {}) {
   page.on('pageerror', error => console.error('PAGEERROR', error.message));
   await page.addInitScript(lang => localStorage.setItem('bursyar-language', lang), language);
   const writes = await wirePage(page, user);
@@ -110,7 +113,9 @@ async function openPreview(page, user, language) {
   await page.locator('.bx-hero a[href="#documents-mount"]').click();
   const form = page.locator('#documents > form');
   await form.locator('input[type=checkbox]').check();
-  await form.locator('input[type=file]').setInputFiles({name: 'synthetic.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 synthetic fixture')});
+  await form.locator('input[type=file]').setInputFiles(image
+    ? {name: 'synthetic-photo.png', mimeType: 'image/png', buffer: Buffer.from('synthetic image fixture')}
+    : {name: 'synthetic.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 synthetic fixture')});
   await form.locator('button[type=submit]').click();
   const preview = page.locator('.document-extraction-preview');
   await expect(preview).toBeVisible();
@@ -269,7 +274,50 @@ try {
     await closeDialog(dialog);
     await context.close();
   }
-  console.log('Mission 41 D-15 tab names, enlargement, mobile dialog and retained source preview passed in en/fa/ps');
+  {
+    // A saved single-photo OCR result has no saved page provenance. Its claims
+    // still offer the retained original page 1 while they are decided.
+    const context = await browser.newContext({viewport: {width: 1280, height: 900}});
+    const page = await context.newPage();
+    const user = 'm41-image';
+    const {preview, writes} = await openPreview(page, user, 'en', {image: true});
+    const tabs = preview.locator('.document-review-tabs .document-review-tab');
+    await expect(tabs).toHaveCount(1);
+    await expect(tabs.first()).not.toHaveAttribute('aria-label', /.*/);
+    await preview.locator('.document-preview-actions button').first().click();
+    await expect(page.locator('.document-source')).toBeVisible({timeout: 30000});
+    await expect(page.locator('#documents')).not.toHaveAttribute('aria-busy', 'true');
+    const savedList = documents.list(user);
+    expect(savedList).toHaveLength(1);
+    const saved = documents.get(user, savedList[0].id);
+    expect(saved.extractionMethod).toBe('local_image_ocr');
+    if (!saved.pending.length) throw Error('Saved photo OCR result did not keep pending claims');
+    const uploads = writes.filter(entry => entry.method === 'POST' && entry.path === '/api/documents');
+    expect(uploads).toHaveLength(1);
+    expect(uploads[0].body).not.toContain('data:image');
+    expect(uploads[0].body).not.toContain('"preview"');
+    const readerOriginal = page.locator('.document-reader-original');
+    await expect(readerOriginal).toBeVisible();
+    await expect(readerOriginal.locator('img')).toHaveAttribute('src', /^data:image\/png;base64,/);
+    const claimButtons = page.locator('.document-claim-source');
+    await expect(claimButtons).toHaveCount(saved.pending.length);
+    await expect(claimButtons.first()).toContainText('View original page 1');
+    await claimButtons.first().click();
+    const dialog = page.locator('dialog.document-original-dialog');
+    await expect(dialog).toBeVisible();
+    expect(await dialog.locator('img').getAttribute('src')).toMatch(/^data:image\/png;base64,/);
+    await expect(dialog.locator('.document-review-caption')).toContainText('Page 1');
+    await closeDialog(dialog);
+    const decisions = page.locator('.document-claim select');
+    const decisionCount = await decisions.count();
+    for (let index = 0; index < decisionCount; index++) await decisions.nth(index).selectOption('accept');
+    await page.locator('#documents form').filter({has: page.locator('.document-claim')}).locator('button[type=submit]').click();
+    await expect(page.locator('.document-claim')).toHaveCount(0);
+    await expect(page.locator('.document-reader-original')).toHaveCount(0);
+    await expect(page.locator('.document-claim-source')).toHaveCount(0);
+    await context.close();
+  }
+  console.log('Mission 41 D-15 tab names, enlargement, mobile dialog, retained PDF and single-photo source previews passed in en/fa/ps');
 } finally {
   await browser?.close();
   await vite.close();

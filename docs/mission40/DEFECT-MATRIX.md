@@ -37,8 +37,11 @@ a result.
 ## Not addressed here
 
 - D-13 (per-address limits, PR #197) stays off until the hosted proxy chain is
-  measured, as instructed.
-- D-14 and later findings in the audit register are not addressed.
+  measured, as instructed; Mission 41 keeps the default `off` and dispositioned
+  it pending owner gate B34-04.
+- D-14 and later findings in the audit register are addressed in Mission 41
+  (fixed or dispositioned); see
+  [Mission 41 final defect closure](../mission41/FINAL-DEFECT-CLOSURE.md).
 
 ## Found during this work
 
