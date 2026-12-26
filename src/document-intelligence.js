@@ -536,6 +536,14 @@ export function replacePageText(currentText, {oldText = '', newText = '', start 
   return {text: currentText.slice(0, index) + newText + currentText.slice(index + oldText.length), applied: true};
 }
 
+// Numbers (from 0) of the lines in the final text that the reader did not
+// produce. Spacing alone does not count as a change.
+export function editedLineNumbers(extractedText, finalText) {
+  const lines = value => String(value ?? '').split('\n').map(line => line.replace(/\s+/gu, ' ').trim());
+  const extracted = new Set(lines(extractedText));
+  return lines(finalText).flatMap((line, index) => line && !extracted.has(line) ? [index] : []);
+}
+
 // True when the student replaced the extracted text with their own instead of
 // correcting it: almost none of the final words come from the extraction.
 export function isRewrittenText(extractedText, finalText) {

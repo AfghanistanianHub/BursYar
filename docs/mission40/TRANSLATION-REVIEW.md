@@ -240,6 +240,13 @@ List of corrections made to a page
 | Pashto | د سیوري لرې کول |
 | Reviewer decision | |
 
+## Messages added in Mission 42 (document OCR language)
+
+The automatic OCR language option (`ocrLanguageAuto`), detection labels and the
+manual override controls add 11 rows in `docs/TRANSLATION-REVIEW.json`. They are
+listed with their English, Dari and Pashto text in
+`docs/mission42/TRANSLATION-REVIEW.md`; all remain pending human review.
+
 ## Messages added in Mission 41 (D-15 original-page access)
 
 These six messages were added for accessible page tabs, page enlargement and

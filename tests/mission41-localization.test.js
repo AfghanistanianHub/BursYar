@@ -56,6 +56,15 @@ test('M41 Mission 38/40 document and recovery copy is covered and the worksheets
   }
 });
 
+test('M42 the automatic OCR language row is pending review and listed for reviewers', () => {
+  const row = rows.find(item => item.source === 'src/documents.js' && item.key === 'ocrLanguageAuto');
+  assert.ok(row);
+  assert.equal(row.addedInMission42, true);
+  assert.equal(row.status, 'PENDING');
+  const review = read('docs/mission42/TRANSLATION-REVIEW.md');
+  for (const language of ['en', 'fa', 'ps']) assert.ok(review.includes(row[language]), `ocrLanguageAuto ${language}`);
+});
+
 test('M41 the six new Mission 41 review messages are in the Mission 40 reviewer list', () => {
   const review = read('docs/mission40/TRANSLATION-REVIEW.md');
   for (const key of ['reviewEnlarge', 'reviewEnlargeTitle', 'reviewClose', 'reviewViewPage', 'reviewTabReview', 'reviewPreviewNote']) {

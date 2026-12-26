@@ -111,6 +111,8 @@ async function longScan(ui, count) {
   for (let number = 1; number <= count; number++) pages.push({image: {bytes: await drawScan(ui.page, [`SYNTHETIC SCAN NUMBER ${number}`, ...record.slice(1)]), width: 1275, height: 1650}, rect: {x: 0, y: 0, width: 612, height: 792}});
   return ['long.pdf', 'application/pdf', multiPagePdf(pages)];
 }
+// A PNG whose picture data was overwritten.
+const cutPng = () => Buffer.concat([Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex'), Buffer.alloc(200, 7)]);
 const focused = page => page.evaluate(() => document.activeElement?.dataset?.page ?? document.activeElement?.dataset?.action ?? document.activeElement?.tagName);
 const pass = message => console.log(`PASS [${engine}] ${message}`);
 
@@ -275,6 +277,57 @@ try {
     await expect(ui.page.locator('#profile-degree-origin')).toContainText(scanRecoveryCopy.en.factUncertain, {timeout: 20000});
     await ui.context.close();
     pass('values read from a photo keep their warning after they are accepted');
+  }
+  {
+    // Mission 42: editing a scanned PDF must not lose the warnings, and a value
+    // the student changed is their own statement.
+    const user = 'm42-edited', ui = await open(user);
+    await ui.read(...await longScan(ui, 1));
+    const read = await ui.text.inputValue();
+    expect(read).toContain('GPA: 3.4/4');
+    await ui.text.fill(read.replace('GPA: 3.4/4', 'GPA: 3.98/4') + '\nchecked');
+    const saved = await ui.save();
+    expect(saved.pageProvenance, 'page positions no longer fit').toBeUndefined();
+    expect(saved.pending.map(claim => [claim.field, claim.readFromImage, claim.studentEdited])).toEqual([['degree', true, undefined], ['gpa', true, true]]);
+    await expect(ui.page.locator('.document-claim-warning')).toHaveCount(2);
+    await expect(ui.page.locator('.document-claim').nth(1).locator('.document-method')).toHaveText('Your declaration');
+    for (const select of await ui.page.locator('.document-claim select').all()) await select.selectOption('accept');
+    await ui.page.locator('.document-claim').first().locator('xpath=..').locator('button[type=submit]').click();
+    await expect.poll(() => documents.profile(user).gpa?.origin, {timeout: 20000}).toBe('user_declared');
+    const profile = documents.profile(user);
+    expect([profile.degree.origin, profile.degree.uncertain, profile.gpa.uncertain]).toEqual(['document_extracted', true, true]);
+    await ui.context.close();
+    pass('an edited scanned PDF keeps its warnings, and a changed value is the student\'s own');
+  }
+  {
+    const ui = await open('m42-too-large');
+    const scan = {image: {bytes: await drawScan(ui.page, record), width: 1275, height: 1650}, rect: {x: 0, y: 0, width: 612, height: 792}};
+    await ui.read('mixed.pdf', 'application/pdf', multiPagePdf([scan, {...scan, mediaBox: [0, 0, 4000, 5000]}, scan]));
+    expect((await ui.text.inputValue()).split('GPA: 3.4/4').length - 1, 'both normal pages are kept').toBe(2);
+    await expect(ui.status).toContainText('Pages not read: 2.');
+    await expect(ui.status).toContainText('Image dimensions are unsupported.');
+    const saved = await ui.save();
+    expect(saved.pageProvenance.selectedPages).toEqual([1, 3]);
+    await ui.context.close();
+    pass('a page that is too large is named and the other pages are kept');
+  }
+  {
+    // Some phones add their own data after the photo.
+    const ui = await open('m42-photo-trailer');
+    const [name, type, bytes] = await photo(ui);
+    await ui.read(name, type, Buffer.concat([bytes, Buffer.from('SEFHj\0\0\0SEFT')]));
+    await expect(ui.text).toHaveValue(/GPA: 3\.4\/4/);
+    await ui.context.close();
+    const cut = await open('m42-photo-cut');
+    await cut.submit(name, type, bytes.subarray(0, bytes.length >> 1));
+    await expect(cut.status).toHaveText('Invalid image file.', {timeout: 60000});
+    await cut.context.close();
+    const png = cutPng();
+    const damaged = await open('m42-png-damaged');
+    await damaged.submit('scan.png', 'image/png', png);
+    await expect(damaged.status).toHaveText('Invalid image file.', {timeout: 60000});
+    await damaged.context.close();
+    pass('photos with extra phone data are read, and cut or damaged images are called invalid');
   }
   expect(offOrigin, 'requests outside the application').toEqual([]);
   console.log(`MISSION 40 SCAN RECOVERY PASSED [${engine} ${browser.version()}]`);
