@@ -173,6 +173,11 @@ async function extractWith(lines, {ocrLanguage, confidence = 92, legacy = false}
   }
 }
 
+test('M42 automatic mode refuses wordless noise instead of showing it as OCR text', async () => {
+  const noise = '٠ 1 ١ . 1 . د اوت . . ۴ اا ١ 1 أ! ٍ ١ 1: ۱ َ ان ِ :';
+  await assert.rejects(extractWith([noise], {confidence: 62}), error => error.code === 'emptyFile');
+});
+
 test('M42 extraction loads the combined models in auto mode and reports detection with the page', async () => {
   const english = await extractWith(ENGLISH_TRANSCRIPT);
   assert.deepEqual(english.workers, ['eng+fas+pus']);
@@ -253,6 +258,67 @@ test('M42 medium-confidence stray marks stay unreadable so manual fallback is of
     lines: [{confidence: 90, bbox: {y0: 0, y1: 20}, words: [{text: '3.4/4', confidence: 90, bbox: {x0: 0, x1: 80}}]}]
   });
   assert.equal(confidentNumber.readable, true, 'a confident page keeps numbers');
+});
+
+test('M42 19-page and 50-page scans auto-read every page with one bounded combined worker', async () => {
+  const prior = globalThis.document;
+  globalThis.document = {createElement: () => {
+    const canvas = {width: 0, height: 0};
+    const context = {canvas, fillRect() {}};
+    canvas.getContext = () => context;
+    return canvas;
+  }};
+  const pdfFile = {name: 'long-scan.pdf', size: 8, arrayBuffer: async () => new TextEncoder().encode('%PDF-1.4').buffer};
+  const scannedPdf = count => {
+    const cleaned = [];
+    return {
+      cleaned,
+      loader: async () => ({GlobalWorkerOptions: {}, getDocument: () => ({promise: Promise.resolve({
+        numPages: count,
+        getPage: async number => ({
+          getViewport: ({scale = 1} = {}) => ({width: 612 * scale, height: 792 * scale, scale}),
+          getTextContent: async () => ({items: []}),
+          render: ({canvasContext} = {}) => { if (canvasContext?.canvas) canvasContext.canvas.pageNumber = number; return {promise: Promise.resolve()}; },
+          cleanup: () => { cleaned.push(number); }
+        }),
+        destroy: async () => {}
+      })})})
+    };
+  };
+  try {
+    for (const count of [19, 50]) {
+      const workers = [];
+      const pdf = scannedPdf(count);
+      let calls = 0;
+      const ocrLoader = async () => ({createWorker: async language => {
+        workers.push(language);
+        return {
+          recognize: async input => {
+            const page = input?.pageNumber ?? ++calls;
+            return {data: richText([`SYNTHETIC SCAN PAGE ${page} WITH ENOUGH INVENTED WORDS FOR A STABLE READING`], 95)};
+          },
+          terminate: async () => {}
+        };
+      }});
+      const result = await extractDocumentText(pdfFile, {pdfLoader: pdf.loader, ocrLoader, ocrLanguage: 'auto'});
+      const lines = result.text.split('\n');
+      assert.equal(lines.length, count, `${count} pages kept`);
+      assert.ok(lines[0].includes('PAGE 1 '));
+      assert.ok(lines.at(-1).includes(`PAGE ${count} `));
+      assert.equal(result.pageProvenance.pageCount, count);
+      assert.deepEqual(result.pageProvenance.selectedPages, Array.from({length: count}, (_, index) => index + 1));
+      assert.equal(result.pageProvenance.pages.every(page => page.method === 'ocr'), true);
+      assert.equal(result.review.pages.length, count);
+      assert.equal(result.review.pages.every(page => page.languageDetection.requested === 'auto' && page.languageDetection.detected === 'eng'), true);
+      assert.deepEqual(workers, ['eng+fas+pus']);
+      assert.deepEqual(pdf.cleaned, Array.from({length: count}, (_, index) => index + 1));
+    }
+    const over = scannedPdf(51);
+    await assert.rejects(extractDocumentText(pdfFile, {pdfLoader: over.loader, ocrLoader: async () => { throw Error('must not start OCR'); }, ocrLanguage: 'auto'}), error => error.code === 'pdfPageLimit');
+  } finally {
+    if (prior === undefined) delete globalThis.document;
+    else globalThis.document = prior;
+  }
 });
 
 test('M42 the interface language no longer selects the OCR model', () => {

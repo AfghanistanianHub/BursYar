@@ -277,7 +277,19 @@ async function recognizeBest(worker,input,selection,wait,{mode='standard'},owned
   }
  }
  // Marks and specks are not text. Report the page as empty so the student is
- // offered manual typing instead of noise to correct.
+ // offered manual typing instead of noise to correct. Noise can make a
+ // combined automatic model emit isolated glyphs, punctuation and digits with
+ // a misleadingly ordinary confidence, so automatic readings also need at
+ // least one real word and a reasonable share of word tokens. A manual
+ // language choice is left untouched for the student to inspect.
+ const plausibleAutoText=text=>{
+  const value=String(text??'');
+  if(!/\p{L}{3,}/u.test(value))return false;
+  const tokens=value.split(/\s+/u).filter(Boolean);
+  const words=tokens.filter(token=>/\p{L}{2,}/u.test(token)).length;
+  return words>0&&words/tokens.length>=0.4;
+ };
+ if(!best.readable||(selection.mode==='auto'&&!plausibleAutoText(best.text)))best={...best,text:'',rawText:'',confidence:null,lines:[],lowConfidenceLines:[],words:0,empty:true};
  const warnings=[];
  let disputed=[];
  if(best.readable){
@@ -287,7 +299,6 @@ async function recognizeBest(worker,input,selection,wait,{mode='standard'},owned
   if(garbled.length){warnings.push('numbers_unclear');disputed.push(...garbled);}
   if(missed(best)>0)warnings.push('missed_lines');
  }
- if(!best.readable)best={...best,text:'',rawText:'',confidence:null,lines:[],lowConfidenceLines:[],words:0,empty:true};
  pageType=classifyPageText(best.text);
  const languageDetection=detectOcrLanguage(best.text,{selection,confidence:best.confidence});
  if(best.text.trim()&&languageDetection.uncertain)warnings.push('language_uncertain');
