@@ -49,7 +49,16 @@ async function open(lang, width, height, hash = '') {
  await page.waitForTimeout(300);
  return page;
 }
-const shot = (page, name, options = {}) => page.screenshot({path: join(OUT, `${name}.png`), ...options});
+const shot = async (page, name, options = {}) => {
+ await page.screenshot({path: join(OUT, `${name}.png`), ...options});
+ // Reviewers without artifact access can rebuild each picture from the log:
+ // a small JPEG, base64, split into numbered lines.
+ if (process.env.VISUAL_SHOTS_TO_LOG === '1') {
+  const data = (await page.screenshot({type: 'jpeg', quality: 55, ...options})).toString('base64');
+  const size = 6000, parts = Math.ceil(data.length / size);
+  for (let i = 0; i < parts; i++) console.log(`SHOT ${name} ${i + 1}/${parts} ${data.slice(i * size, (i + 1) * size)}`);
+ }
+};
 
 try {
  for (const lang of LANGS) {
@@ -91,6 +100,21 @@ try {
     return {afterFoot: Math.round(scene.getBoundingClientRect().bottom - foot.getBoundingClientRect().bottom), toNext: Math.round(next.getBoundingClientRect().top - foot.getBoundingClientRect().bottom)};
    });
    check(lang, width, 'M9 no large empty gap after the guided example link', gap.toNext <= 80, JSON.stringify(gap));
+   if (width <= 390) {
+    const moving = await browser.newPage({viewport: {width: 500, height: 900}, reducedMotion: 'no-preference'});
+    await moving.addInitScript(l => localStorage.setItem('bursyar-language', l), lang);
+    await moving.goto(base, {waitUntil: 'networkidle'});
+    await moving.locator('.v0-documents-scene .bx-walk-foot').scrollIntoViewIfNeeded();
+    await moving.waitForTimeout(1200);
+    const movingGap = await moving.evaluate(() => {
+     const foot = document.querySelector('.v0-documents-scene .bx-walk-foot');
+     const next = document.querySelector('.v0-requirements-scene');
+     return Math.round(next.getBoundingClientRect().top - foot.getBoundingClientRect().bottom);
+    });
+    check(lang, 500, 'M9 no large gap with animations on', movingGap <= 80, movingGap);
+    if (width === 320) await shot(moving, `${lang}-500-03b-guided-example-gap-motion`);
+    await moving.close();
+   }
    await page.locator('.v0-documents-scene .bx-walk-foot').scrollIntoViewIfNeeded();
    await shot(page, `${tag}-03-guided-example-gap`);
    // Header height while scrolling (L11).
