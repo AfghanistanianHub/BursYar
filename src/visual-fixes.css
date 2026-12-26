@@ -71,8 +71,8 @@ html[dir=rtl] .site :is(.research-card,.scholarship,.editorial-opportunity) :is(
 /* Solid, so section text never shows through it; scenes land below it; on a
    phone the chapters scroll without a visible scrollbar, with soft edges. */
 .site .v0-story-thread{background:var(--paper,#fcfcfa); backdrop-filter:none}
-/* The root already reserves the header; leave room for the chapter bar itself. */
-.site :is(.v0-scene,.v0-support-section,.v0-integrity-section){scroll-margin-block-start:64px}
+/* Landing offsets stay with the existing scroll-padding + scroll-margin pair,
+   which the route matrix and the visual check both measure. */
 .site .v0-story-chapters{scrollbar-width:none; overscroll-behavior-x:contain}
 .site .v0-story-chapters::-webkit-scrollbar{display:none}
 @media (max-width:900px){
