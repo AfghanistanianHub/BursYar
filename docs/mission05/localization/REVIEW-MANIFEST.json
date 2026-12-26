@@ -9290,7 +9290,7 @@
       "ps": "دا پړاو بند شوی دی. دا یوازې د معلوماتو لپاره ساتل شوی او پرانیستی فرصت نه دی.",
       "proposed": "",
       "explanation": "",
-      "policyOwnerRequired": "NO",
+      "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
       "current": {
         "fa": "این دور بسته شده است. این مورد فقط برای مراجعه نگه داشته شده و فرصت باز نیست.",
@@ -9311,7 +9311,7 @@
       "ps": "اوس د ارزونې لپاره نشته",
       "proposed": "",
       "explanation": "",
-      "policyOwnerRequired": "NO",
+      "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
       "current": {
         "fa": "اکنون برای ارزیابی در دسترس نیست",
@@ -9332,7 +9332,7 @@
       "ps": "د غوښتنلیک وروستۍ نېټه تېره شوې ده.",
       "proposed": "",
       "explanation": "",
-      "policyOwnerRequired": "NO",
+      "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
       "current": {
         "fa": "مهلت درخواست گذشته است.",
@@ -9353,7 +9353,7 @@
       "ps": "د رسمي پاڼې زموږ کتنه زړه شوې ده. دا د بورس د بندېدو معنا نه لري؛ رسمي پاڼه وګورئ.",
       "proposed": "",
       "explanation": "",
-      "policyOwnerRequired": "NO",
+      "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
       "current": {
         "fa": "بازبینی ما از صفحهٔ رسمی کهنه شده است. این به معنی بسته شدن بورسیه نیست؛ صفحهٔ رسمی را ببینید.",
@@ -9374,7 +9374,7 @@
       "ps": "د افغانستان پاڼه د ۲۰۲۶ کال د ډسمبر په ۲۴ ونه موندل شوه. وروستی ځل چې دا پاڼه خلاصه شوه، د ۲۰۲۶ کال د ډسمبر په ۱۶، لیکلي یې وو چې په افغانستان کې پروګرام بند دی.",
       "proposed": "",
       "explanation": "",
-      "policyOwnerRequired": "NO",
+      "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
       "current": {
         "fa": "صفحهٔ افغانستان در ۲۴ دسمبر ۲۰۲۶ پیدا نشد. آخرین بار که این صفحه باز شد، در ۱۶ دسمبر ۲۰۲۶، نوشته بود که برنامه در افغانستان بسته است.",
@@ -9395,7 +9395,7 @@
       "ps": "د نړیوالو غوښتونکو وروستۍ نېټه د ۲۰۲۶ کال د ډسمبر د ۱ د غرمې تر ۱۲ بجو وغځول شوه او تېره شوې ده.",
       "proposed": "",
       "explanation": "",
-      "policyOwnerRequired": "NO",
+      "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
       "current": {
         "fa": "مهلت متقاضیان بین‌المللی تا ساعت ۱۲ ظهر ۱ دسمبر ۲۰۲۶ تمدید شد و گذشته است.",
@@ -9416,7 +9416,7 @@
       "ps": "په پاڼه کې د ۲۰۲۷ کال د جنوري ۱۵ لیکل شوې، خو د لټون تشریح یې لا هم د جنوري ۳ ښيي. نېټه له پوهنتون سره تایید کړئ، یا د جنوري تر ۳ مخکې غوښتنلیک ورکړئ.",
       "proposed": "",
       "explanation": "",
-      "policyOwnerRequired": "NO",
+      "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
       "current": {
         "fa": "در صفحه ۱۵ جنوری ۲۰۲۷ نوشته شده، اما توضیح جستجوی آن هنوز ۳ جنوری را نشان می‌دهد. تاریخ را از دانشگاه بپرسید یا پیش از ۳ جنوری درخواست دهید.",
@@ -9437,7 +9437,7 @@
       "ps": "پاڼه وايي غوښتنلیکونه د سپټمبر له ۱۵ څخه د جنوري تر ۱۵، د امریکا د ختیځ په وخت د شپې تر ۱۱:۵۹ پورې منل کېږي. کال نه دی لیکل شوی.",
       "proposed": "",
       "explanation": "",
-      "policyOwnerRequired": "NO",
+      "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
       "current": {
         "fa": "صفحه می‌گوید درخواست‌ها از ۱۵ سپتمبر تا ۱۵ جنوری، ساعت ۱۱:۵۹ شب به وقت شرق امریکا، پذیرفته می‌شود. سال نوشته نشده است.",
@@ -9458,7 +9458,7 @@
       "ps": "پاڼه د جنوري ۱ (Early Decision II) او د جنوري ۵ (Regular Decision)، د امریکا د ختیځ په وخت د شپې ۱۱:۵۹ ښيي. کال نه دی لیکل شوی.",
       "proposed": "",
       "explanation": "",
-      "policyOwnerRequired": "NO",
+      "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
       "current": {
         "fa": "صفحه ۱ جنوری (Early Decision II) و ۵ جنوری (Regular Decision)، ساعت ۱۱:۵۹ شب به وقت شرق امریکا، را نشان می‌دهد. سال نوشته نشده است.",
@@ -9479,7 +9479,7 @@
       "ps": "پاڼه وايي د ۲۰۲۷ مني غوښتنلیک لا نشته. د ۲۰۲۷ پسرلي د MBA د لومړیتوب نېټه د ۲۰۲۶ کال د اکتوبر ۱ وه؛ وروستي غوښتنلیکونه ښايي د ډلې تر ډکېدو پورې وکتل شي.",
       "proposed": "",
       "explanation": "",
-      "policyOwnerRequired": "NO",
+      "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
       "current": {
         "fa": "صفحه می‌گوید فورم خزان ۲۰۲۷ هنوز در دسترس نیست. مهلت اولویت MBA بهار ۲۰۲۷ در ۱ اکتوبر ۲۰۲۶ بود؛ درخواست‌های بعدی شاید تا پر شدن گروه بررسی شوند.",

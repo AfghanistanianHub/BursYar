@@ -32,6 +32,7 @@ const POLICY_SOURCES = new Set([
   'src/legal-routes.js',
   'src/public-beta-copy.js',
   'src/rate-limit-copy.js',
+  'src/research-status.js',
 ]);
 const DECISIONS = new Set(['APPROVE', 'APPROVE_WITH_CORRECTION', 'RETURN_FOR_REVISION']);
 const ATTESTATION = 'I_CONFIRM_FLUENT_HUMAN_REVIEW';

@@ -20,6 +20,9 @@ test('workflow covers all 371 canonical pending rows plus the 80 supplementary r
     assert.ok(row.row_sha256.length === 64);
     assert.ok(row.batch);
     assert.ok(row.priority === 'safety-critical' || row.priority === 'standard');
+    // Policy copy needs an owner approval reference: legal, public-beta,
+    // rate-limit and research-status rows (all 80 supplementary rows).
+    assert.equal(row.policyOwnerRequired, row.kind === 'supplement' ? 'YES' : 'NO');
   }
   const {files} = exportPackets({check: true});
   const fa = parseTsv(files['REVIEW-PACKET-DARI.tsv']);
