@@ -10,7 +10,11 @@ Research Studio is a second workspace inside the existing Admin Studio. It does 
 | --- | --- |
 | `admin/research-policy.js` | Framework-free rules: field constants, strict `parseDraftData`, `evaluateDraft` verification/publication gate, `toScholarshipRecord`, duplicate/conflict warnings, URL security validator (`officialSourceUrl`) |
 | `admin/research-guidelines.js` | Nine trilingual guideline topics and six onboarding checklist items |
-| `admin/research.js` | `createResearch(...)`: action handler, validation and gates, resource ownership/visibility checks, SQLite persistence, notifications, reports, publish/archive callbacks. Authorization delegates to `research-access.js`, workflow predicates to `research-workflow.js`, audit writes to `research-audit.js` and schema/triggers to `research-schema.js` |
+| `admin/research.js` | `createResearch(...)`: composition root and dispatcher: resource visibility helpers, source/link/comment/task/onboarding/catalog handlers, publish/archive callbacks, read-model wiring. Delegates draft actions to `research-drafts.js`, gates to `research-validation.js`, read models to `research-read.js`, authorization to `research-access.js`, workflow predicates to `research-workflow.js`, SQL to `research-repository.js`, audit writes to `research-audit.js` and schema/triggers to `research-schema.js` |
+| `admin/research-drafts.js` | Draft lifecycle handlers (create, save, checks, verify, submit, request changes, approve, publish, archive, reverify, notes) using workflow predicates, validation gates and repository operations |
+| `admin/research-validation.js` | Verification/publication gate: converts draft data to a scholarship record, runs `evaluateDraft`, duplicate/source conflict checks and the shared `validateScholarship` callback |
+| `admin/research-read.js` | Read models and reports: dashboard metrics, reviewer queue, sources, messages, guidelines, assistant status and report building |
+| `admin/research-repository.js` | Named SQLite operations for research sources, drafts, versions, notes, messages, tasks, links, members and activity metrics; transaction wrapper; initializes `research-schema.js` |
 | `admin/research-access.js` | Framework-free central capability policy: token-role mapping, capability grants, 29-action `ACTION_POLICY`, MFA-required capabilities, task-transition capabilities and server enforcement (`authorizeAction`, `requireCapability`, `requireTaskTransition`) |
 | `admin/research-workflow.js` | Pure draft/task state-transition predicates (no I/O); unknown states and transitions deny |
 | `admin/research-audit.js` | Single research audit writer (`research_events` + central `events` audit table) used by the handler |
@@ -24,8 +28,9 @@ Research Studio is a second workspace inside the existing Admin Studio. It does 
 | `admin/fixture.js` | Disposable test fixture; maps synthetic `researcher`, `researcher2`, `researcher3` to researcher, `lead`/`leadweak` to lead, `super`/`weak` to owner |
 | `admin/ops.mjs` | Backup integrity checks include the research tables |
 | `admin/web/research-copy.js` | EN/FA/PS copy, check-code messages and notification texts |
-| `admin/web/research-ui.js` | Research workspace SPA: navigation and all 10 views, editor, workbench, messages, reports, guidelines; gates controls only from server-issued capabilities (no client fallback; missing list grants no controls) and never decides access |
-| `admin/web/research-presentation.js` | UI presentation helpers: localized copy lookup, labels, DOM helpers and alert reuse extracted from `research-ui.js` |
+| `admin/web/research-ui.js` | Research workspace SPA shell and navigation; builds the view context from server-issued capabilities (no client fallback; missing list grants no controls), never decides access |
+| `admin/web/research-presentation.js` | UI presentation helpers: localized copy lookup, labels, DOM helpers and alert reuse |
+| `admin/web/research-views-*.js` | Split view modules: drafts/editor, queue/workbench/discovery, tasks/messages/guidelines/reports, dashboard/main views. The view context is assembled in dependency order in `research-ui.js` |
 | `admin/web/ui.js` | Mounts the research workspace after sign-in, adds header workspace switch for the owner, keeps admin modules unchanged for other roles, propagates HTTP status on API errors |
 | `admin/web/index.html`, `admin/web/style.css` | Workspace name/switch in the header and research CSS using the brand palette |
 | `admin/research.test.js` | Server/API tests (authorization, lead matrix, legacy/Admin denials, workflow, backup, integrity) |
@@ -111,11 +116,11 @@ No AI provider is configured. The assistant view states that assistance is unava
 | Responsibility | Owner module | Notes |
 | --- | --- | --- |
 | Authorization | `admin/research-access.js` (+ HTTP gate in `admin/http.js`) | One capability table and action policy; the handler calls `authorizeAction` before dispatch and `requireTaskTransition` for task work. Unknown action = 400; unknown role/capability = 403. MFA and recent-auth requirements live in the policy, not scattered checks. The session response adds `researchCapabilities` for UI presentation only. |
-| Validation | `admin/research-policy.js` + handler input checks in `admin/research.js` | Strict field parsing, official URL validation, verification/publication gates and exact-key request validation remain in one server path; publish approval and gate share `validateScholarship`. |
-| Workflow transitions | `admin/research-workflow.js` | Pure predicate functions for draft save/verify/submit/review/approve/publish/archive/reverify and task transitions; `research.js` handles ownership, versions and persistence. |
-| Persistence | `admin/research.js` in the Studio SQLite transaction | Existing tables and schema compatibility are preserved; `admin/research-schema.js` creates the same research tables and append-only triggers. `store.js` owns the existing `revisions`/`live` publication tables. |
+| Validation | `admin/research-policy.js` + `admin/research-validation.js` + handler input checks in `admin/research.js` | Strict field parsing, official URL validation, verification/publication gates and exact-key request validation remain in one server path; publish approval and gate share `validateScholarship`. |
+| Workflow transitions | `admin/research-workflow.js` | Pure predicate functions for draft save/verify/submit/review/approve/publish/archive/reverify and task transitions; `research-drafts.js` handles draft ownership, versions and persistence calls. |
+| Persistence | `admin/research-repository.js` + `admin/research-audit.js` + `admin/research-schema.js` | Named repository operations use the Studio SQLite transaction; `research-audit.js` is the only writer for append-only `research_events`/`research_draft_events`; `research-schema.js` creates the same research tables and triggers. `store.js` owns the existing `revisions`/`live` publication tables. |
 | Audit logging | `admin/research-audit.js` + `admin/research-schema.js` | One writer records `research_events` and `events`; append-only triggers reject UPDATE/DELETE on `research_events`, `research_draft_events` and Studio `events`. |
-| Presentation | `admin/web/research-presentation.js` + `admin/web/research-ui.js` | Localized copy, labels and DOM/alert helpers; the UI shows or hides controls from server-issued capabilities and never enforces authorization. EN/FA/PS behavior is unchanged. |
+| Presentation | `admin/web/research-presentation.js` + `admin/web/research-ui.js` + `admin/web/research-views-*.js` | Localized copy, labels and DOM/alert helpers; the UI shows or hides controls from server-issued capabilities and never enforces authorization. EN/FA/PS behavior is unchanged. |
 
 ## Gate consistency with publication
 

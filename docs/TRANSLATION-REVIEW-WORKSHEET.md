@@ -67,9 +67,10 @@ CDN) and the two Asian-language versions remain unreviewed by a fluent speaker.
 | manualFallback | OCR could not read this scan. Type or paste the visible text below. This will be recorded as your manual transcription, not OCR or issuer verification. | متن این تصویر با OCR خوانده نشد… این کار رونویسی دستی است و اصالت مدرک را تأیید نمی‌کند. | OCR د دې سند متن ونه لوست… دا لاسي لیکنه ده، رسمي تصدیق نه دی. | PENDING (fa/ps) |
 | extractionUnavailable | Local PDF/OCR extraction is unavailable. Check your connection or paste document text. | ابزار محلی خواندن PDF/OCR در دسترس نیست… | د PDF/OCR ځايي لوستونکی نشته… | PENDING (fa/ps) |
 
-Pashto OCR itself is not established: with the shipped `best_int` model it
-returned no characters for synthetic input, so the app offers manual
-transcription. Do not advertise Pashto OCR accuracy until a fluent reviewer and a
+Pashto OCR remains probabilistic and unbenchmarked on real documents. The
+shipped `pus` model can read clean synthetic input, but Mission 05 observed a
+clean synthetic Pashto line misread in a browser pass (`لېسانس` → `لبسانس`).
+Do not advertise Pashto OCR accuracy until a fluent reviewer and a
 real-document benchmark exist.
 
 ## Credential-verification strings (added with the verification release)

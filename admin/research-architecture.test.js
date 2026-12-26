@@ -394,23 +394,70 @@ test('audit tables reject update and delete', () => {
 
 test('research modules keep persistence, validation, workflow and views separated', () => {
   const read = (file) => readFileSync(new URL(file, import.meta.url), 'utf8')
-  const sqlPattern =
-    /SELECT \* FROM|SELECT DISTINCT|INSERT INTO research_|UPDATE research_|DELETE FROM research_|BEGIN IMMEDIATE/
+  const sqlStatement =
+    /\b(?:SELECT\s+(?:\*|DISTINCT|count|1)\b|INSERT\s+INTO\s+\w+|UPDATE\s+\w+\s+SET\b|DELETE\s+FROM\s+\w+|CREATE\s+(?:TABLE|TRIGGER|INDEX)\b|DROP\s+TABLE\b|ALTER\s+TABLE\b|PRAGMA\s+\w+|BEGIN\s+IMMEDIATE\b)/i
+  const rawSqlite = /db\.(?:exec|prepare)/
   const controller = read('./research.js')
   const drafts = read('./research-drafts.js')
   const repository = read('./research-repository.js')
   const validation = read('./research-validation.js')
   const readModels = read('./research-read.js')
+  const workflow = read('./research-workflow.js')
+  const policy = read('./research-policy.js')
+  const access = read('./research-access.js')
+  const constants = read('./research-constants.js')
+  const guidelines = read('./research-guidelines.js')
+  const audit = read('./research-audit.js')
+  const schema = read('./research-schema.js')
   const sessionPolicy = read('./session-policy.js')
 
-  // The handler/composition root no longer contains SQL or schema setup.
-  assert.match(repository, sqlPattern, 'repository owns SQL')
+  // Persistence boundary: the repository owns data SQL and schema init, the
+  // schema module owns DDL/triggers, and the audit writer is confined to
+  // append-only audit INSERTs. No other research server module contains SQL
+  // statements or touches SQLite directly. The earlier regex-only check was
+  // widened beyond a handful of SELECT/INSERT spellings and now covers every
+  // server module, DDL ownership and audit SQL scope.
+  assert.match(repository, sqlStatement, 'repository owns SQL')
   assert.match(repository, /RESEARCH_SCHEMA_SQL/, 'repository owns schema init')
-  assert.doesNotMatch(controller, sqlPattern, 'controller must not contain SQL')
-  assert.doesNotMatch(controller, /db\.(exec|prepare)/, 'controller must not touch SQLite')
-  assert.doesNotMatch(drafts, sqlPattern, 'draft workflow must not contain SQL')
-  assert.doesNotMatch(validation, sqlPattern, 'validation must not contain SQL')
-  assert.doesNotMatch(readModels, sqlPattern, 'read models must not contain SQL')
+  assert.doesNotMatch(
+    repository,
+    /CREATE\s+(?:TABLE|TRIGGER|INDEX)\b/i,
+    'schema module owns DDL, repository must not create schema objects',
+  )
+  assert.match(schema, /CREATE TABLE IF NOT EXISTS research_drafts/i)
+  assert.match(schema, /append-only/i)
+  assert.doesNotMatch(
+    schema,
+    /\b(?:INSERT\s+INTO|UPDATE\s+research_|DELETE\s+FROM)\b/i,
+    'schema module must not contain data DML',
+  )
+  const auditSql =
+    audit.match(
+      /'[^']*(?:SELECT|INSERT|UPDATE|DELETE|CREATE|DROP|ALTER|PRAGMA|BEGIN)[^']*'/gi,
+    ) ?? []
+  assert.ok(auditSql.length >= 2, 'audit writer owns audit INSERT statements')
+  for (const statement of auditSql) {
+    assert.match(
+      statement,
+      /^'INSERT INTO research_(?:events|draft_events)\b/,
+      'audit SQL only appends audit rows',
+    )
+    assert.doesNotMatch(statement, /\b(?:UPDATE|DELETE|DROP|ALTER|CREATE)\b/i)
+  }
+  for (const [name, source] of [
+    ['controller', controller],
+    ['draft workflow', drafts],
+    ['validation', validation],
+    ['read models', readModels],
+    ['workflow', workflow],
+    ['policy', policy],
+    ['access policy', access],
+    ['constants', constants],
+    ['guidelines', guidelines],
+  ]) {
+    assert.doesNotMatch(source, sqlStatement, `${name} must not contain SQL`)
+    assert.doesNotMatch(source, rawSqlite, `${name} must not touch SQLite`)
+  }
 
   // Workflow predicates and validation gates stay in their own modules.
   assert.match(drafts, /from '\.\/research-workflow\.js'/, 'drafts use workflow predicates')

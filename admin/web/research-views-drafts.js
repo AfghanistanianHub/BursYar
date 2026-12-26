@@ -14,7 +14,7 @@ import { researchLabel } from '../../src/research-catalog.js'
 // Presentation only: authorization decisions remain on the server, and the
 // browser only hides or shows controls from the server-issued capability list.
 export function createDraftViews(ctx) {
-  const { api, main, language, alert, state, isSupervisor, isResearcher, t, localized, dirFor, el, button, select, field, badge, link, ltr, statusLabel, addList, show, sourceItem } = ctx
+  const { api, main, language, alert, state, isSupervisor, isResearcher, t, localized, dirFor, el, button, select, field, badge, link, ltr, statusLabel, addList, show } = ctx
 
   // ---------- shared source options ----------
 
