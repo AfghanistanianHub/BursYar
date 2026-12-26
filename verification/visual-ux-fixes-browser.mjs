@@ -124,6 +124,13 @@ try {
    await page.waitForTimeout(150);
    const afterSettled = await page.evaluate(() => document.querySelector('.site .header').getBoundingClientRect().height);
    check(lang, width, 'L11 header keeps one height on scroll', Math.abs(before - after) < 1 && Math.abs(before - afterSettled) < 1, `${before} -> ${after} -> ${afterSettled}`);
+   // One container edge for the hero and the opportunity cards (M10).
+   const edges = await page.evaluate(() => {
+    const rtl = document.documentElement.dir === 'rtl';
+    const edge = selector => { const r = document.querySelector(selector)?.getBoundingClientRect(); return r ? Math.round(rtl ? innerWidth - r.right : r.left) : null; };
+    return {hero: edge('.bx-hero-copy'), cards: edge('.editorial-opportunities'), heading: edge('.editorial-selected-heading')};
+   });
+   check(lang, width, 'M10 opportunity cards share the hero container edge', edges.cards !== null && edges.cards >= 8 && Math.abs(edges.cards - edges.hero) <= 2, JSON.stringify(edges));
    // Footer (H3 / L8).
    await page.locator('.bx-footer').scrollIntoViewIfNeeded();
    await shot(page, `${tag}-04-footer`);
