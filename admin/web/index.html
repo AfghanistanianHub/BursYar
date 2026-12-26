@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BursYar · Admin Studio</title>
+  </head>
+  <body>
+    <header>
+      <strong>BursYar</strong> <span id="workspace-name">Admin Studio</span>
+      <select aria-label="Language" id="language">
+        <option value="en">English</option>
+        <option value="fa">دری</option>
+        <option value="ps">پښتو</option>
+      </select>
+      <button id="workspace-switch" type="button" hidden></button>
+    </header>
+    <div id="shell">
+      <nav></nav>
+      <main></main>
+    </div>
+    <p role="alert"></p>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

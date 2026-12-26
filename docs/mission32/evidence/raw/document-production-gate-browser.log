@@ -1,0 +1,22 @@
+PASS PROD-IDENTITY-STUBBED synthetic identity installed at the bundle boundary
+PASS PROD-CSP-HEADER default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://apis.google.com https://w
+PASS PROD-NOTICE "TXT up to 12 KB · PDF up to 50 pages and 20 MB · PNG/JPEG up"
+PASS PROD-ACCEPT .txt,.pdf,.png,.jpg,.jpeg,text/plain,application/pdf,image/png,image/jpeg
+PASS PROD-TXT writes=1
+PASS PROD-TEXT-PDF "SYNTHETIC PROD PDF ONLY\nDegree: bachelor\nGPA: 3.4/4"
+PASS PROD-PDF-WORKER PDF.js worker loaded from the application origin
+PASS PROD-TEXT-PDF-SAVED writes=2
+PASS PROD-SCAN-PDF-OCR 4/4 tokens "SCANNED PROD SYNTHETIC ONLI\nDegree: master"
+PASS PROD-IMAGE-OCR "IMAGE PROD SYNTHETIC ONLY\nDegree: doctorate\n"
+PASS PROD-OCR-WORKER 6 first-party OCR asset requests
+PASS PROD-OCR-CORE /ocr/tesseract-core-simd-lstm.wasm.js;/ocr/tesseract-core-simd-lstm.wasm.js
+PASS PROD-OCR-MODEL /ocr/lang/eng.traineddata.gz
+PASS PROD-NO-THIRD-PARTY zero off-origin requests
+PASS PROD-CSP-CLEAN no CSP violations
+PASS PROD-CORRUPT-PDF "Invalid or unsupported PDF file."
+PASS PROD-PAGE-LIMIT "PDFs must have 1 to 50 pages."
+PASS PROD-OVERSIZE "TXT is limited to 12 KB; PDFs and images to 20 MB."
+PASS PROD-BAD-IMAGE "Invalid image file."
+PASS PROD-BAD-EXT "Use a UTF-8 TXT, PDF, PNG, or JPEG document."
+PASS PROD-NEGATIVE-NO-WRITE writes=2
+PRODUCTION GATE PASSED

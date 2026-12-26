@@ -63,13 +63,14 @@ CDN) and the two Asian-language versions remain unreviewed by a fluent speaker.
 
 | Key | English (reviewed) | Farsi/Dari (current) | Pashto (current) | Status |
 |---|---|---|---|---|
-| note | TXT (12 KB), PDF (up to 5 pages / 5 MB), or PNG/JPEG (5 MB). … The text reader loads from BursYar itself only when a PDF or image needs it. OCR may be wrong, especially for Dari and Pashto. Neither review nor OCR proves authenticity. No document goes to Meta. | متن تغییر کرده: ابزار متن‌خوانی فقط در صورت نیاز و از خود بورس‌یار بارگذاری می‌شود؛ خطای OCR به‌ویژه در دری و پشتو ممکن است. | متن بدل شوی: متن لوستونکی یوازې د اړتیا پر مهال له بورس‌یار څخه راځي؛ د OCR پایله، په ځانګړي ډول په دري او پښتو کې، ممکن ناسمه وي. | PENDING (fa/ps) |
+| note | TXT (up to 12 KB), PDF (up to 50 pages / 20 MB), or PNG/JPEG (up to 20 MB); reviewed extracted text up to 48 KB for PDF/image. OCR may be wrong, especially for Dari and Pashto; neither review nor OCR proves authenticity. Current pending strings are tracked in `docs/TRANSLATION-REVIEW.json`. | متن تغییر کرده: ابزار متن‌خوانی فقط در صورت نیاز و از خود بورس‌یار بارگذاری می‌شود؛ خطای OCR به‌ویژه در دری و پشتو ممکن است. | متن بدل شوی: متن لوستونکی یوازې د اړتیا پر مهال له بورس‌یار څخه راځي؛ د OCR پایله، په ځانګړي ډول په دري او پښتو کې، ممکن ناسمه وي. | PENDING (fa/ps) |
 | manualFallback | OCR could not read this scan. Type or paste the visible text below. This will be recorded as your manual transcription, not OCR or issuer verification. | متن این تصویر با OCR خوانده نشد… این کار رونویسی دستی است و اصالت مدرک را تأیید نمی‌کند. | OCR د دې سند متن ونه لوست… دا لاسي لیکنه ده، رسمي تصدیق نه دی. | PENDING (fa/ps) |
 | extractionUnavailable | Local PDF/OCR extraction is unavailable. Check your connection or paste document text. | ابزار محلی خواندن PDF/OCR در دسترس نیست… | د PDF/OCR ځايي لوستونکی نشته… | PENDING (fa/ps) |
 
-Pashto OCR itself is not established: with the shipped `best_int` model it
-returned no characters for synthetic input, so the app offers manual
-transcription. Do not advertise Pashto OCR accuracy until a fluent reviewer and a
+Pashto OCR remains probabilistic and unbenchmarked on real documents. The
+shipped `pus` model can read clean synthetic input, but Mission 05 observed a
+clean synthetic Pashto line misread in a browser pass (`لېسانس` → `لبسانس`).
+Do not advertise Pashto OCR accuracy until a fluent reviewer and a
 real-document benchmark exist.
 
 ## Credential-verification strings (added with the verification release)
@@ -91,3 +92,16 @@ Scope: `src/verifications.js` (`verificationCopy`) — the request form, the sta
 | official | Open the issuer's official verification page | باز کردن صفحهٔ رسمی تأیید صادرکننده | د صادرونکي رسمي تایید پاڼه پرانیزئ |  | PENDING |
 
 Reviewer rule for this section: a translation passes only if it makes clear that BursYar records a request and cannot itself confirm authenticity. Any wording that reads as an approval, a stamp or a guarantee must be corrected before release marketing mentions verification.
+
+## Sign-in and account (`src/auth-copy.js`)
+
+All 92 sign-in strings are PENDING in `docs/TRANSLATION-REVIEW.json`. The rows below are the ones a reviewer should settle first. A "Correction" here is a proposal from a non-native review; it is not applied to the live strings and is not an approval.
+
+| Key | English (source) | Farsi/Dari (current) | Pashto (current) | Correction | Status |
+|---|---|---|---|---|---|
+| signedInAs | Signed in as | وارد شده به‌عنوان | ننوتلی په توګه | Pashto: «په توګه» needs «د … په توګه» around the name, but here it stands before «: name». Proposed: «ننوتلی حساب». | PENDING |
+| signingIn | Signing in… | در حال ورود… | ننوتل روان دی… | Pashto: infinitive nouns usually take plural agreement. Proposed: «ننوتل روان دي…» (the wording before be64181). | PENDING |
+| showLabel | Show password | نمایش رمز عبور | پټنوم وښایاست | Pashto: the standard polite imperative is «وښایئ». Proposed: «پټنوم وښایئ». | PENDING |
+| (Dari terminology) | password | رمز عبور | پټنوم | Dari now uses «رمز عبور» in every password string (resetIntro, wrongCredentials, emailInUse, weakPassword, linkTitle, linkBody, changePassword). Confirm that the full term reads naturally where it repeats. | PENDING |
+
+Reviewer rule for this section: one term per concept in each language (Dari «رمز عبور», «ایمیل», «ورود»; Pashto «پټنوم», «برېښنالیک», «ننوتل»), and no wording that suggests creating an account grants private storage or AI.

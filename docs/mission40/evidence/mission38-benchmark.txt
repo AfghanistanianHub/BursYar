@@ -1,0 +1,39 @@
+[m38-benchmark] phase=accuracy fixtures=11 variants=standard,high baselineServer=none modelAblationServer=none
+[m38-benchmark] fonts {"BenchLatin:400":true,"BenchLatin:700":true,"BenchArabic:400":true,"BenchArabic:700":true,"BenchNaskh:400":true,"BenchNaskh:700":true}
+[m38-benchmark] fixture en_transcript_clear pages=1 pdfBytes=95721
+[m38-benchmark] fixture en_transcript_blurry pages=1 pdfBytes=111403
+[m38-benchmark] fixture en_transcript_rotated pages=1 pdfBytes=232991
+[m38-benchmark] fixture en_transcript_lowres pages=1 pdfBytes=114958
+[m38-benchmark] fixture en_table_transcript pages=1 pdfBytes=77147
+[m38-benchmark] fixture en_language_test pages=1 pdfBytes=228729
+[m38-benchmark] fixture fa_certificate_clear pages=1 pdfBytes=43115
+[m38-benchmark] fixture ps_certificate_clear pages=1 pdfBytes=47206
+[m38-benchmark] fixture en_poor_text_layer pages=1 pdfBytes=95807
+[m38-benchmark] fixture en_conflict_two_pages pages=2 pdfBytes=434482
+[m38-benchmark] fixture mixed_three_page pages=3 pdfBytes=214792
+[m38-benchmark] variant=standard rendererPid=19763
+[m38-benchmark] standard en_transcript_clear ok=true CER=0.00% WER=0.00% num=10/10 parser=3/3 serverPending=3 time=1.7s rss=334.98MiB heap=35.58MiB
+[m38-benchmark] standard en_transcript_blurry ok=true CER=3.05% WER=15.09% num=9/10 parser=2/3 serverPending=2 time=1.3s rss=356.75MiB heap=62.79MiB
+[m38-benchmark] standard en_transcript_rotated ok=true CER=0.00% WER=0.00% num=10/10 parser=3/3 serverPending=3 time=1.5s rss=346.15MiB heap=86.28MiB
+[m38-benchmark] standard en_transcript_lowres ok=true CER=0.00% WER=0.00% num=10/10 parser=3/3 serverPending=3 time=1.3s rss=375.09MiB heap=73.97MiB
+[m38-benchmark] standard en_table_transcript ok=true CER=0.25% WER=1.61% num=9/9 parser=1/1 serverPending=1 time=1.3s rss=314.45MiB heap=93.68MiB
+[m38-benchmark] standard en_language_test ok=true CER=0.00% WER=0.00% num=7/7 parser=1/1 serverPending=1 time=1.3s rss=315.03MiB heap=40.96MiB
+[m38-benchmark] standard fa_certificate_clear ok=true CER=4.00% WER=2.94% num=3/4 parser=2/2 serverPending=2 time=1.4s rss=339.53MiB heap=34.72MiB
+[m38-benchmark] standard ps_certificate_clear ok=true CER=3.86% WER=4.55% num=3/4 parser=2/2 serverPending=2 time=1.8s rss=333.69MiB heap=41.73MiB
+[m38-benchmark] standard en_poor_text_layer ok=true CER=0.00% WER=0.00% num=5/5 parser=2/2 serverPending=3 time=1.3s rss=335.31MiB heap=72.74MiB
+[m38-benchmark] standard en_conflict_two_pages ok=true CER=0.34% WER=4.65% num=4/4 parser=4/4 serverPending=0 conflict=true time=1.6s rss=367.78MiB heap=66.54MiB
+[m38-benchmark] standard mixed_three_page ok=true CER=0.00% WER=0.00% num=8/8 parser=3/3 serverPending=3 time=1.1s rss=364.24MiB heap=97.24MiB
+[m38-benchmark] variant=high rendererPid=19888
+[m38-benchmark] high en_transcript_clear ok=true CER=0.00% WER=0.00% num=10/10 parser=3/3 serverPending=3 time=2.7s rss=340.46MiB heap=42.75MiB
+[m38-benchmark] high en_transcript_blurry ok=true CER=3.05% WER=15.09% num=9/10 parser=2/3 serverPending=2 time=2.2s rss=349.15MiB heap=63.91MiB
+[m38-benchmark] high en_transcript_rotated ok=true CER=0.00% WER=0.00% num=10/10 parser=3/3 serverPending=3 time=2.8s rss=355.21MiB heap=78.78MiB
+[m38-benchmark] high en_transcript_lowres ok=true CER=0.00% WER=0.00% num=10/10 parser=3/3 serverPending=3 time=2.3s rss=333.01MiB heap=71.09MiB
+[m38-benchmark] high en_table_transcript ok=true CER=0.25% WER=1.61% num=9/9 parser=1/1 serverPending=1 time=2.6s rss=343.45MiB heap=51.44MiB
+[m38-benchmark] high en_language_test ok=true CER=0.00% WER=0.00% num=7/7 parser=1/1 serverPending=1 time=2.4s rss=320.83MiB heap=39.34MiB
+[m38-benchmark] high fa_certificate_clear ok=true CER=4.00% WER=2.94% num=3/4 parser=2/2 serverPending=2 time=1.8s rss=368.48MiB heap=55.14MiB
+[m38-benchmark] high ps_certificate_clear ok=true CER=3.86% WER=4.55% num=3/4 parser=2/2 serverPending=2 time=2.3s rss=333.75MiB heap=44.87MiB
+[m38-benchmark] high en_poor_text_layer ok=true CER=0.00% WER=0.00% num=5/5 parser=2/2 serverPending=3 time=2.6s rss=326.65MiB heap=37.2MiB
+[m38-benchmark] high en_conflict_two_pages ok=true CER=0.34% WER=4.65% num=4/4 parser=4/4 serverPending=0 conflict=true time=2.9s rss=383MiB heap=93.32MiB
+[m38-benchmark] high mixed_three_page ok=true CER=0.00% WER=0.00% num=8/8 parser=3/3 serverPending=3 time=1.8s rss=373.2MiB heap=128.08MiB
+[m38-benchmark] wrote /tmp/m40/ev/bm.json (22 runs)
+done

@@ -6,6 +6,7 @@ import {planGaps,actionText} from './gap-actions.js';
 import {buildAssessmentPlan,requirementState} from './assessment-plan.js';
 import {savePlan} from './plan-store.js';
 import {awaitAccount} from './account-scope.js';
+import {researchStatusText} from './research-status.js';
 // fa/ps strings are UNREVIEWED pending fluent human review (see docs/TRANSLATION-REVIEW.json).
 export const localWorkflowCopy={
  en:{title:'Assessment without an AI provider',note:'Use reviewed scholarship criteria and your saved profile. Unknown evidence stays unknown. This is not an award or issuer authentication.',student:'Student scope ID (needs a guardian grant; leave empty for yourself)',refresh:'Load reviewed scholarships',program:'Reviewed scholarship',degree:'Highest degree',unknown:'Unknown',bachelor:'Bachelor',master:'Master',doctorate:'Doctorate',secondary:'Secondary',consent:'I confirm this degree and agree to save it in my private profile.',consentRequired:'Tick the consent box before saving this degree.',save:'Save degree',evaluate:'Assess saved profile',empty:'No current reviewed scholarships are available.',error:'Unavailable. Sign in and check the reviewed catalog or guardian grant.',saved:'Degree saved in the selected profile.',met:'Meets reviewed requirements only',not_met:'A reviewed requirement is not met',unknownResult:'Missing, conflicting or unsupported evidence',nextMet:'Next: verify current policy and submit documents through the institution’s official channel.',nextNotMet:'Next: inspect the cited condition and ask the institution whether an official exception or accepted alternative exists.',nextUnknown:'Next: obtain missing documents or ask admissions to clarify the cited requirement. Unknown is not a rejection.',official:'Open source for independent verification',sourceNote:'Source was reviewed for this local rule set; confirm its current conditions directly with the institution.',stepChoose:'1. Choose a reviewed scholarship',stepEvidence:'2. Check your evidence',stepResult:'3. See the result',loading:'Loading reviewed scholarships…',choosePrompt:'Reviewed scholarships have not been loaded yet.',evidenceNote:'The assessment reads only what is saved in your profile. Save your highest degree here, or add grades, language results and documents in your profile.',openProfile:'Open documents & profile',resultNote:'You will see each reviewed requirement, what your evidence shows, and the next step.',guardian:'Assess for a student you support',emptyNext:'A reviewed scholarship is removed when its review expires, so an old rule is never used. You can check again later, or browse research leads and read the official source yourself.',loadFailed:'The reviewed list could not be loaded. Nothing was changed.',signInFirst:'Sign in to load reviewed scholarships.',retry:'Try again',browse:'Browse scholarships',planSaved:'Result saved to your application plan on this device; not synced yet.',planFull:'The result is shown here, but this device already holds 12 saved plans. Remove one in your dashboard to save this result.',planNotSaved:'The result is shown here, but it could not be saved as a plan on this device.',planGuardian:'A result for another student is shown here only. It is not saved to your plan.',openPlan:'Open your application plan'},
@@ -54,6 +55,7 @@ export function mountLocalWorkflow(root,language='en'){
  const choose=step(t.stepChoose);
  const select=label(t.program,'select','local-program',choose);select.required=true;
  const sourceInfo=add('div',null,choose);sourceInfo.id='local-source-info';
+ const history=add('details',null,choose);history.id='local-history';history.className='local-history';history.hidden=true;
  const empty=add('div',null,choose);empty.className='local-empty';empty.hidden=true;
  const refresh=add('button',t.refresh,choose);refresh.type='button';refresh.id='local-refresh';
  // Guardian access is a rarer task: it stays available without being the first
@@ -92,13 +94,16 @@ export function mountLocalWorkflow(root,language='en'){
  // An empty or unreachable catalog is stated as such, with actions that work
  // without it: ask again, or read the research leads, which need no server.
  const showUnavailable=message=>{placeholderOption(t.empty);sourceInfo.replaceChildren();clearEmpty();empty.hidden=false;add('p',message,empty);const actions=add('div',null,empty);actions.className='local-actions';const again=add('button',t.retry,actions);again.type='button';again.addEventListener('click',()=>void loadCatalog());const browse=add('a',t.browse,actions);browse.href='#research-explorer-mount';browse.className='local-link';};
+ // Listings that left the reviewed set stay visible as history. A passed
+ // deadline and an out-of-date reading are different facts and say so.
+ const showHistory=items=>{history.replaceChildren();const rows=(Array.isArray(items)?items:[]).filter(p=>['opportunity_closed','evidence_review_due'].includes(p?.reason));history.hidden=!rows.length;if(!rows.length)return;add('summary',researchStatusText('unavailableTitle',language),history);const list=add('ul',null,history);for(const p of rows){const item=add('li',null,list);item.dataset.reason=p.reason;const name=add('bdi',p.title??p.id,item);name.lang='en';add('span',' — '+researchStatusText(p.reason==='opportunity_closed'?'opportunityClosed':'evidenceDue',language),item);}};
  async function loadCatalog({quiet=false}={}){
   // An automatic load never clears a result or the next step it did not create.
   if(!quiet){output.replaceChildren();publish(null);}
   status.textContent=t.loading;
   await busy(async()=>{
    const data=await api('/scholarships');
-   loaded=true;clearEmpty();
+   loaded=true;clearEmpty();showHistory(data.unavailable);
    sourceMap=new Map(data.scholarships.map(p=>[p.id,p.sourceUrl]));titleMap=new Map(data.scholarships.map(p=>[p.id,p.title??null]));
    if(!data.scholarships.length){showUnavailable(t.emptyNext);status.textContent=t.empty;return;}
    select.replaceChildren();for(const p of data.scholarships){const o=add('option',p.title??p.id,select);o.value=p.id;o.dir='auto';}
@@ -129,7 +134,7 @@ export function mountLocalWorkflow(root,language='en'){
   if(!scope.value){
    try{
     const owner=await awaitAccount(1000);
-    const plan=buildAssessmentPlan({scholarshipId,title:titleMap.get(scholarshipId)??null,sourceUrl:sourceMap.get(scholarshipId)??null,sourceDigest:result.results?.[0]?.source?.digest??null,results:result.results,summary:result.summary,coverage:result.coverage,evaluatedAt:new Date().toISOString()});
+    const plan=buildAssessmentPlan({scholarshipId,title:titleMap.get(scholarshipId)??null,sourceUrl:sourceMap.get(scholarshipId)??null,sourceDigest:result.results?.[0]?.source?.digest??null,results:result.results,summary:result.summary,coverage:result.coverage,evaluatedAt:new Date().toISOString(),qualificationActions:result.qualificationActions,languageGuidance:result.languageGuidance});
     if(owner&&plan){const saved=savePlan(deviceStorage(),owner,plan);stored=saved.ok===true;full=saved.reason==='capacity';}
    }catch{/* storage is optional; the assessment still renders */}
    document.dispatchEvent(new CustomEvent('bursyar:plan',{detail:{scholarshipId:stored?scholarshipId:null}}));

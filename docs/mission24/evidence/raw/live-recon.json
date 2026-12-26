@@ -1,0 +1,50 @@
+{
+  "checkedAt": "2026-12-21T23:13:08.389Z",
+  "reviewBackend": "https://bursyar-release-review.onrender.com",
+  "productionBackend": "https://bursyar-api.onrender.com",
+  "mission22Origin": "https://bursyar-git-security-mission22-hos-dea21f-afghan-hub-s-projects.vercel.app",
+  "checks": {
+    "health": {
+      "status": 200,
+      "location": null,
+      "contentType": "application/json; charset=utf-8",
+      "ms": 12373,
+      "body": "{\"ok\":true,\"capabilities\":{\"build\":{\"commit\":\"fbf4ab6582ecb22d24f03a9de7ff1a484cad8a1d\"},\"localAssessment\":{\"available\":true,\"externalInference\":false},\"sourceRetrieval\":{\"available\":true,\"trust\":\"public_web_unverified\"},\"documentStorage\":{\"available\":true},\"planStorage\":{\"available\":true},\"meta\":{\"state\":\"disabled\",\"reason\":\"provider_config_missing\",\"actionable\":\"Provision an owner-only provider config file and set BURSYAR_PROVIDER_CONFIG. Deterministic features remain available.\",\"inferenceVerified\":false},\"deterministicOnly\":true,\"inferenceVerified\":false,\"groqConsent\":{\"offered\":false,\"reason\":\"provider_not_enabled\"}}}"
+    },
+    "meNoToken": {
+      "status": 401,
+      "location": null,
+      "contentType": "application/json; charset=utf-8",
+      "ms": 91,
+      "body": "{\"error\":\"Sign in required\",\"code\":\"unauthorized\"}"
+    },
+    "profilePutNoToken": {
+      "status": 401,
+      "location": null,
+      "contentType": "application/json; charset=utf-8",
+      "ms": 49,
+      "body": "{\"error\":\"Sign in with an approved account\",\"code\":\"unauthorized\"}"
+    },
+    "evilOrigin": {
+      "status": 403,
+      "location": null,
+      "contentType": "application/json; charset=utf-8",
+      "ms": 65,
+      "body": "{\"error\":\"Origin denied\"}"
+    },
+    "previewAlias": {
+      "status": 302,
+      "location": "https://vercel.com/sso-api?url=https%3A%2F%2Fbursyar-git-security-mission22-hos-dea21f-afghan-hub-s-projects.vercel.app%2F&nonce=dafe7d3ba31f28843898e0b00442a723be1c131b6d647b2e9cfa523578e376f4",
+      "contentType": "text/plain",
+      "ms": 61,
+      "body": "Protected by Vercel Authentication\nTo access this deployment with an authenticated Vercel CLI, run: vercel curl <deployment-url>\nWith an authorized Vercel MCP connection (https://mcp.vercel.com), call web_fetch_vercel_url with url set to the full deployment URL.\n"
+    },
+    "productionHealth": {
+      "status": 200,
+      "location": null,
+      "contentType": "application/json; charset=utf-8",
+      "ms": 12229,
+      "body": "{\"ok\":true,\"capabilities\":{\"build\":{\"commit\":\"c0b52e954389ab2ba1b6a1fee7a994497a1d5254\"},\"localAssessment\":{\"available\":true,\"externalInference\":false},\"sourceRetrieval\":{\"available\":true,\"trust\":\"public_web_unverified\"},\"documentStorage\":{\"available\":true},\"planStorage\":{\"available\":true},\"meta\":{\"state\":\"disabled\",\"reason\":\"meta_credentials_missing\",\"actionable\":\"Meta API key not configured for the enabled provider. Deterministic features remain available.\",\"inferenceVerified\":false},\"deterministicOnly\":true,\"inferenceVerified\":false,\"groqConsent\":{\"offered\":true,\"provider\":\"bedrock\",\"regions\":[\"AF\",\"CA\"],\"version\":1}}}"
+    }
+  }
+}

@@ -14,7 +14,7 @@ const report=[];
 let browser;
 try{
  browser=await chromium.launch({headless:true});
- for(const language of ['en','fa','ps'])for(const width of [320,390,768,1024,1280,1440]){
+ for(const language of ['en','fa','ps'])for(const width of [320,360,390,430,768,1024,1280,1440,1920]){
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
   try{
    await context.addInitScript(value=>localStorage.setItem('bursyar-language',value),language);
@@ -45,11 +45,77 @@ try{
      const header=await page.locator('.site .header').boundingBox();
      expect(bounds.y).toBeGreaterThanOrEqual(header.height-1);
      expect(bounds.y+bounds.height).toBeLessThan(450);
+     const back=await page.locator('#tools .bx-tools-back').boundingBox();
+     expect(back.y,`${name}/${language}/${width} back-link clipping`).toBeGreaterThanOrEqual(header.height-1);
+     if(name==='find'){
+      await page.evaluate(()=>document.fonts.ready);
+      const cols=await page.locator('#research-explorer .research-filters').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+      if(width<640)expect(cols,`find/${language}/${width} single-column filters below 640px`).toBe(1);
+      if(width>=1024)expect(cols,`find/${language}/${width} three filter columns on desktop`).toBe(3);
+      // M20-06: rendered check that every selected filter label fits inside its select.
+      const labels=await page.locator('#research-explorer .research-filters select').evaluateAll(selects=>selects.map(sel=>{
+       const cs=getComputedStyle(sel),value=sel.selectedOptions[0]?.textContent??'';
+       const ctx=document.createElement('canvas').getContext('2d');ctx.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+       return {id:sel.id,value,needed:ctx.measureText(value).width,available:sel.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)};
+      }));
+      for(const label of labels)expect(label.needed,`find/${language}/${width} ${label.id} selected label "${label.value}" must be fully readable (${label.needed.toFixed(1)}px in ${label.available.toFixed(1)}px)`).toBeLessThanOrEqual(label.available+0.5);
+     }
+     if(name==='check'){
+      const order=await page.locator('#analyze-form').evaluate(el=>({entryBeforeConsent:!!(el.querySelector('#source-entry').compareDocumentPosition(el.querySelector('.ai-consent'))&Node.DOCUMENT_POSITION_FOLLOWING),consentBeforeSubmit:!!(el.querySelector('.ai-consent').compareDocumentPosition(el.querySelector('#analysis-consent'))&Node.DOCUMENT_POSITION_FOLLOWING),shadow:getComputedStyle(el).boxShadow}));
+      expect(order.entryBeforeConsent&&order.consentBeforeSubmit).toBe(true);
+      expect(order.shadow).toBe('none');
+      expect(await page.locator('.ai-consent :is(input,select,button)').evaluateAll(controls=>controls.every(control=>control.form===null))).toBe(true);
+      if(width<=900)expect(await page.locator('.v0-analysis-aside').evaluate(el=>el.getBoundingClientRect().top>=el.parentElement.querySelector('.v0-assessment-main').getBoundingClientRect().bottom-1)).toBe(true);
+     }
     }else await expect(page.locator('.v0-card')).not.toContainText('87%');
     if(labelled[name])expect(await page.locator(labelled[name]).evaluate(el=>el.labels?.length??0),`${name}/${language}/label`).toBeGreaterThan(0);
     if(status[name])await expect(page.locator(status[name]).first()).toBeAttached();
-    if(language!=='en'&&name==='check')await expect(page.locator('#source-url')).toHaveAttribute('dir','ltr');
+    if(language!=='en'&&name==='check'){
+     await expect(page.locator('#source-url')).toHaveAttribute('dir','ltr');
+     expect(await page.locator('#source-url').evaluate(el=>getComputedStyle(el).textAlign),`check/${language}/${width} LTR URL field alignment`).toBe('left');
+    }
     await page.evaluate(()=>document.fonts.ready);
+    if(name==='home'){
+     // M20-06: rendered Dari and Pashto headings wrap into natural two-line phrases.
+     if(language!=='en'){
+      const headings=await page.evaluate(()=>{
+       const firstLine=s=>{const h=document.querySelector(s);if(!h)return null;const walker=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);let top=null,words=[];const range=document.createRange();let node;while((node=walker.nextNode())){for(const match of node.data.matchAll(/\S+/g)){range.setStart(node,match.index);range.setEnd(node,match.index+match[0].length);const rect=range.getClientRects()[0];if(!rect)continue;if(top===null)top=rect.top;if(Math.abs(rect.top-top)<4)words.push(match[0]);}}return words.join(' ');};
+       const h=document.querySelector('#approved-documents-heading'),style=h&&getComputedStyle(h);
+       return {documents:firstLine('#approved-documents-heading'),closing:firstLine('#v0-closing-heading'),lines:h&&style?Math.round(h.getBoundingClientRect().height/parseFloat(style.lineHeight)):0};
+      });
+      const expected=language==='fa'?'با آنچه دارید':'له هغه څه پیل کړئ';
+      expect(headings.documents,`home/${language}/${width} documents heading natural wrap`).toBe(expected);
+      expect(headings.closing,`home/${language}/${width} closing heading natural wrap`).toBe(expected);
+      expect(headings.lines,`home/${language}/${width} documents heading line count`).toBeGreaterThanOrEqual(2);
+     }
+     // Exercise normal motion as well as reduced motion: the old animation
+     // rule added 150vh scroll tracks, invisible to reduced-motion-only tests.
+     await page.emulateMedia({reducedMotion:'no-preference'});
+     const story=await page.locator('.v0-approved-story').evaluate(el=>{
+      const scenes=[...el.querySelectorAll('[data-story-scene]')];
+      const evidence=el.querySelector('.v0-evidence-flow');
+      return {scenes:scenes.map(scene=>({id:scene.id,min:getComputedStyle(scene).minHeight,innerPosition:getComputedStyle(scene.querySelector('.v0-story-inner')).position})),evidenceWidth:evidence.clientWidth,availableWidth:evidence.parentElement.clientWidth,captionSize:parseFloat(getComputedStyle(evidence.querySelector('small')).fontSize),chapterSize:parseFloat(getComputedStyle(el.querySelector('.v0-story-chapters a')).fontSize)};
+     });
+     expect(story.scenes).toHaveLength(6);
+     for(const scene of story.scenes){
+      expect(parseFloat(scene.min)||0,`home/${language}/${width}/${scene.id} artificial scroll height`).toBeLessThan(900);
+      expect(scene.innerPosition).not.toBe('sticky');
+     }
+     expect(story.evidenceWidth).toBeGreaterThanOrEqual(Math.min(story.availableWidth,850)-2);
+     expect(story.captionSize).toBeGreaterThanOrEqual(language==='ps'?15:13);
+     expect(story.chapterSize).toBeGreaterThanOrEqual(language==='ps'?15:13);
+     await page.emulateMedia({reducedMotion:'reduce'});
+     if(width===390||width===1440){
+      await page.locator('[data-story-target=evidence]').click();
+      await expect.poll(()=>page.locator('#evidence').evaluate(el=>Math.round(el.getBoundingClientRect().top-document.querySelector('.v0-story-thread').getBoundingClientRect().bottom)),{message:`home/${language}/${width} evidence anchor alignment`}).toBeLessThanOrEqual(55);
+      expect(await page.locator('#evidence h2').evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('.v0-story-thread').getBoundingClientRect().bottom)).toBe(true);
+      for(const chapter of ['#evidence','#evidence-support']){
+       await page.locator(chapter).screenshot({path:`${output}/home-${language}-${width}-${chapter.slice(1)}.png`});
+      }
+      await page.goto(`${origin}/?view=home`);
+      await expect(page.locator('#bx-hero-title')).toBeVisible();
+     }
+    }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),`${name}/${language}/${width} reflow`).toBeLessThanOrEqual(1);
     const motion=await page.evaluate(()=>({reduce:matchMedia('(prefers-reduced-motion: reduce)').matches,scroll:getComputedStyle(document.documentElement).scrollBehavior}));
     expect(motion.reduce).toBe(true);
@@ -65,6 +131,20 @@ try{
     await page.screenshot({path:`${output}/${file}`});
     report.push({name,language,width,file,axeViolations:axe.violations.length});
    }
+   // M20-06: rendered manual-profile navigation, focus and Back behaviour.
+   await page.goto(`${origin}/?view=prepare#/prepare`);
+   await expect(page.locator('#document-upload-form')).toBeVisible();
+   const quickAlt=page.locator('.document-quick-alt a');
+   await expect(quickAlt).toBeVisible();
+   await quickAlt.click();
+   await expect.poll(()=>page.evaluate(()=>location.hash),{message:`prepare/${language}/${width} quick-profile hash`}).toBe('#profile-mount');
+   await expect(page.locator('#profile-mount')).toBeVisible();
+   await expect.poll(()=>page.evaluate(()=>document.activeElement?.id),{message:`prepare/${language}/${width} profile focus`}).toBe('profile-mount');
+   expect(await page.evaluate(()=>document.documentElement.dataset.view),`prepare/${language}/${width} stays in tools`).toBe('tools');
+   await page.goBack();
+   await expect.poll(()=>page.evaluate(()=>location.hash),{message:`prepare/${language}/${width} Back returns to prepare`}).toBe('#/prepare');
+   await expect(page.locator('#document-upload-form')).toBeVisible();
+   expect(await page.evaluate(()=>document.documentElement.dataset.view),`prepare/${language}/${width} Back stays in tools`).toBe('tools');
    await page.goto(origin+'/?keyboard=1#/find');
    await page.keyboard.press('Tab');
    const skip=page.locator('.site > .skip-link');
@@ -116,7 +196,31 @@ try{
    expect(errors).toEqual([]);
   }finally{await context.close();}
  }
- console.log(JSON.stringify({event:'public_route_visual_matrix',routes:4,locales:3,widths:6,screenshots:report.length,wcag:'2.2 AA automated axe; keyboard, labels, targets, reflow, reduced motion and dialog focus checked; no assistive technology test'}));
+ // M20-06: 200% root text at 1024px and 1440px must not overflow horizontally.
+ for(const language of ['en','fa','ps'])for(const width of [1024,1440]){
+  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
+  try{
+   await context.addInitScript(value=>localStorage.setItem('bursyar-language',value),language);
+   await context.route('**/*',route=>{
+    const url=new URL(route.request().url());
+    if(url.origin!==origin)return route.abort();
+    if(url.pathname==='/health'||url.pathname.startsWith('/api/'))return route.fulfill({status:503,json:{}});
+    return route.continue();
+   });
+   const page=await context.newPage();
+   const errors=[];
+   page.on('pageerror',error=>errors.push(error.message));
+   await page.goto(`${origin}/?view=home`);
+   await expect(page.locator('#bx-hero-title')).toBeVisible();
+   await page.evaluate(()=>document.fonts.ready);
+   await page.addStyleTag({content:'html{font-size:200% !important}'});
+   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),{message:`home-zoom200/${language}/${width} reflow at 200% text`}).toBeLessThanOrEqual(1);
+   await expect(page.getByRole('heading',{level:1})).toHaveCount(1);
+   expect(errors,`home-zoom200/${language}/${width} page errors`).toEqual([]);
+   report.push({name:'home-zoom200',language,width,axeViolations:null});
+  }finally{await context.close();}
+ }
+ console.log(JSON.stringify({event:'public_route_visual_matrix',routes:4,locales:3,widths:9,zoom200:'1024/1440',screenshots:report.filter(row=>row.file).length,wcag:'2.2 AA automated axe; keyboard, labels, targets, reflow, reduced motion, heading wrapping, filter labels, manual-profile Back and dialog focus checked; no assistive technology test'}));
 }finally{
  writeFileSync(`${output}/report.json`,JSON.stringify(report,null,2));
  await browser?.close();

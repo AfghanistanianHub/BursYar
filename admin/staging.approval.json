@@ -1,0 +1,8 @@
+{
+  "approved": false,
+  "projectId": "bursyar-studio-staging-m04",
+  "origin": "https://studio-staging.borsiyeh.com",
+  "allowedEmails": [],
+  "studioHome": "/var/lib/bursyar-studio-staging",
+  "ownerApprovalRef": ""
+}

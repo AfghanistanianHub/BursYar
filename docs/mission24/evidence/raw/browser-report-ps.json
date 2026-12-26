@@ -1,0 +1,68 @@
+{
+  "mode": "BROWSER_WITH_MOCK_AUTH_AND_API",
+  "liveMetaVerified": false,
+  "liveGoogleSignInVerified": false,
+  "browserEngine": "chromium",
+  "cases": [
+    {
+      "language": "ps",
+      "width": 320,
+      "overflow": false,
+      "accessibilityViolations": []
+    },
+    {
+      "language": "ps",
+      "width": 390,
+      "overflow": false,
+      "accessibilityViolations": []
+    },
+    {
+      "language": "ps",
+      "width": 768,
+      "overflow": false,
+      "accessibilityViolations": []
+    },
+    {
+      "language": "ps",
+      "width": 1280,
+      "overflow": false,
+      "accessibilityViolations": []
+    },
+    {
+      "language": "ps",
+      "width": 1440,
+      "overflow": false,
+      "accessibilityViolations": []
+    }
+  ],
+  "recoveryCases": 5,
+  "sourcePreviewCases": 5,
+  "localCases": 5,
+  "caseTimings": [
+    {
+      "language": "ps",
+      "width": 320,
+      "ms": 22446
+    },
+    {
+      "language": "ps",
+      "width": 390,
+      "ms": 36884
+    },
+    {
+      "language": "ps",
+      "width": 768,
+      "ms": 21526
+    },
+    {
+      "language": "ps",
+      "width": 1280,
+      "ms": 22562
+    },
+    {
+      "language": "ps",
+      "width": 1440,
+      "ms": 21724
+    }
+  ]
+}

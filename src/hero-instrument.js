@@ -27,7 +27,7 @@ export function heroInstrument(language = 'en') {
     <span class="bx-plane-sheet bx-plane-sheet-mid" aria-hidden="true"></span>
     <figure class="bx-paper">
      <span class="bx-scan" aria-hidden="true"></span>
-     <svg viewBox="0 0 300 210" role="img" aria-label="Sample academic transcript from Kabul University">
+     <svg viewBox="0 0 300 210" role="img" aria-label="${esc(t.paperAria)}">
       <rect x="0" y="0" width="300" height="210" fill="#fff"/>
       <text x="22" y="24" font-family="Inter, sans-serif" font-size="7" letter-spacing="1.4" fill="#828b94">OFFICIAL TRANSCRIPT · SAMPLE</text>
       <text x="22" y="44" font-family="Newsreader, Georgia, serif" font-size="15" fill="#15202b">Kabul University</text>

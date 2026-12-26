@@ -1,0 +1,19 @@
+Mission 17 audit scripts provenance (read-only, not committed to candidate)
+source_commit=227c87e (audit/mission17)
+date_utc=2026-12-23T05:15:44Z
+workspace_head=d0fcdb631be8dd233d48211b73e617a9e8aadb73
+extraction_path=/tmp/m17audit (symlinked node_modules to workspace for module resolution)
+--- sha256 of run scripts
+2324c08417d3d5588910a719d8761aee4b087c8d990ac5eb74fa05135cd5f1dd  /tmp/m17audit/auth-probe.mjs
+fec2ad32ffb8c7be33480504a03bf742f5b00b39550bb40025ebb8f0b6dd7026  /tmp/m17audit/consent-contrast-repro.mjs
+7a6978112eb5c30c86cef7fe946ad81896af1bfe79f926a5e390876a5accc39d  /tmp/m17audit/final-regressions.audit.mjs
+47e5f41e69364abbdf9f59095e5edb3ace0e4d5de2d62f1ddaa5f2ae93a84f21  /tmp/m17audit/independent-regressions.audit.mjs
+51c8f979edb5c40f4404d6041dfeb58ebe7529a34088bfa8bf1020e7b53eef8f  /tmp/m17audit/layout-sweep.mjs
+6185b43e5331b5aeb7e6392a85b6594a619309594b5097f2743134acddc2cdf0  /tmp/m17audit/pr184-probes.mjs
+--- commands and outcomes
+node independent-regressions.audit.mjs  -> tests 21, pass 21, fail 0
+node final-regressions.audit.mjs -> tests 7, pass 7, fail 0
+node auth-probe.mjs <workspace> -> exit 0; byte-identical to docs/mission21/evidence/raw/m17-auth-probe.txt (cmp=0)
+node pr184-probes.mjs <workspace> -> exit 0; byte-identical to docs/mission21/evidence/raw/m17-pr184-probes.txt (cmp=0)
+node layout-sweep.mjs dist m32 --axe -> 18 locale/width cases, 0 failed checks
+node consent-contrast-repro.mjs dist m32 -> 0 of 6 locale/width cases show a contrast violation

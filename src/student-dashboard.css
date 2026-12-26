@@ -27,7 +27,7 @@ html[lang="ps"] #student-dashboard { --font-ui: var(--font-ps); }
   min-block-size: 46px;
   padding: 11px 14px;
   color: var(--ink);
-  background: var(--surface);
+  background-color: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-sm);
   font: inherit;
@@ -37,7 +37,7 @@ html[lang="ps"] #student-dashboard { --font-ui: var(--font-ps); }
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
 }
 #student-dashboard textarea { min-block-size: 120px; resize: vertical; line-height: 1.6; }
-#student-dashboard select {
+#student-dashboard select:not([multiple]) {
   appearance: none;
   -webkit-appearance: none;
   cursor: pointer;
@@ -47,7 +47,7 @@ html[lang="ps"] #student-dashboard { --font-ui: var(--font-ps); }
   background-position: right 14px center;
   background-size: 14px;
 }
-html[dir="rtl"] #student-dashboard select { background-position: left 14px center; padding-inline: 14px 40px; }
+html[dir="rtl"] #student-dashboard select:not([multiple]) { background-position: left 14px center; padding-inline: 14px 40px; }
 #student-dashboard :is(input, textarea)::placeholder { color: var(--faint); opacity: 1; }
 #student-dashboard :is(input, select, textarea):hover { border-color: var(--faint); }
 #student-dashboard :is(input, select, textarea):focus-visible,
@@ -55,7 +55,7 @@ html[dir="rtl"] #student-dashboard select { background-position: left 14px cente
   outline: none;
   border-color: var(--navy-2);
   box-shadow: 0 0 0 3px rgba(29, 58, 87, .14);
-  background: #fff;
+  background-color: #fff;
 }
 #student-dashboard label { font-size: var(--text-caption); font-weight: 600; color: var(--ink-2); }
 #student-dashboard label:has(> input[type="checkbox"], > input[type="radio"]) { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; color: var(--muted); line-height: 1.5; }
@@ -91,7 +91,7 @@ html[lang="fa"] #student-dashboard :is(h1, h2, h3, h4), html[lang="ps"] #student
 html[lang="fa"] .dashboard-brand, html[lang="ps"] .dashboard-brand { font-family: var(--font-ui); }
 .dashboard-brand .logo-mark { display: inline-flex; inline-size: 30px; border: 0; color: var(--navy); }
 .dashboard-brand svg { inline-size: 30px; block-size: 30px; }
-#dashboard-language {
+#student-dashboard #dashboard-language {
   max-inline-size: 118px;
   min-block-size: 40px;
   padding: 7px 34px 7px 12px;
@@ -102,7 +102,7 @@ html[lang="fa"] .dashboard-brand, html[lang="ps"] .dashboard-brand { font-family
   font-size: var(--text-caption);
   font-weight: 600;
 }
-html[dir="rtl"] #dashboard-language { padding-inline: 12px 34px; }
+html[dir="rtl"] #student-dashboard #dashboard-language { padding-inline: 12px 34px; }
 .dashboard-account { position: relative; border: 0; padding: 0; background: transparent; }
 .dashboard-account summary {
   display: grid;
@@ -152,6 +152,61 @@ html[dir="rtl"] #dashboard-language { padding-inline: 12px 34px; }
 }
 .dashboard-account #account-controls button:hover { background: var(--paper-2); border-color: var(--navy-2); }
 .dashboard-account #account-controls p { margin: 10px 0 0; font-size: var(--text-caption); color: var(--muted); line-height: 1.55; }
+.dashboard-account #account-controls .bx-account-identity { color: var(--ink); font-weight: 600; }
+.dashboard-account #account-controls .bx-auth-verify { display: grid; gap: 4px; margin-block-start: 10px; padding: 10px 12px; border: 1px solid var(--warn); border-radius: var(--r-sm); background: var(--warn-bg); }
+.dashboard-account #account-controls .bx-auth-verify strong { color: var(--warn); font-size: var(--text-caption); }
+.dashboard-account #account-controls .bx-auth-verify p { margin: 0; color: var(--ink-2); }
+.dashboard-account #account-controls .bx-auth-badge { display: inline-block; padding: 2px 10px; border-radius: var(--r-pill); background: var(--ok-bg); color: var(--ok); font-weight: 600; }
+.dashboard-account #account-controls .bx-auth-settings { display: flex; align-items: center; min-block-size: 44px; margin-block-start: 8px; padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); color: var(--navy); font-size: var(--text-caption); font-weight: 600; text-decoration: none; }
+.dashboard-account #account-controls .bx-auth-settings:hover { background: var(--paper-2); border-color: var(--navy-2); }
+.dashboard-account #account-controls .bx-auth-outcome { display: grid; gap: 4px; margin-block-start: 8px; padding: 10px 12px; border: 1px solid var(--line); border-inline-start: 3px solid var(--navy); border-radius: var(--r-sm); background: var(--paper-2); }
+.dashboard-account #account-controls .bx-auth-outcome[data-tone="success"] { border-inline-start-color: var(--ok); background: var(--ok-bg); }
+.dashboard-account #account-controls .bx-auth-outcome[data-tone="warning"] { border-inline-start-color: var(--warn); background: var(--warn-bg); }
+.dashboard-account #account-controls .bx-auth-outcome[data-tone="error"] { border-inline-start-color: var(--bad); background: var(--bad-bg); }
+.dashboard-account #account-controls .bx-auth-outcome strong { color: var(--ink); font-size: var(--text-caption); }
+.dashboard-account #account-controls .bx-auth-outcome p { margin: 0; color: var(--ink-2); line-height: 1.55; }
+.dashboard-account #account-controls .bx-auth-outcome-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 4px; }
+.dashboard-account #account-controls .bx-auth-outcome-actions button { inline-size: auto; flex: 1 1 auto; margin-block-start: 0; }
+.dashboard-account #account-controls .bx-auth-host-note { margin-block-start: 8px; padding: 9px 11px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--paper-2); color: var(--ink); font-size: var(--text-caption); line-height: 1.55; }
+
+/* Persistent auth outcomes on the dashboard itself. Sign-in feedback used to
+   live only inside the closed account menu, so registration and sign-in looked
+   as if they had produced no result. The banner is in normal flow under the
+   page title and survives every view change and remount. */
+.auth-banner {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--navy);
+  border-radius: var(--r-md);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.auth-banner[hidden] { display: none; }
+.auth-banner[data-tone="success"] { border-inline-start-color: var(--ok); background: var(--ok-bg); }
+.auth-banner[data-tone="warning"] { border-inline-start-color: var(--warn); background: var(--warn-bg); }
+.auth-banner[data-tone="error"] { border-inline-start-color: var(--bad); background: var(--bad-bg); }
+.auth-banner-title { font-size: var(--text-small); font-weight: 700; color: var(--ink); }
+.auth-banner-body { margin: 0; font-size: var(--text-caption); line-height: 1.6; color: var(--ink-2); overflow-wrap: anywhere; }
+.auth-banner-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 4px; }
+.auth-banner-actions button {
+  min-block-size: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  font: inherit;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  cursor: pointer;
+}
+.auth-banner-primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+.auth-banner-primary:hover { background: var(--navy-2); }
+.auth-banner-secondary { background: var(--surface); color: var(--navy); }
+.auth-banner-secondary:hover { background: var(--paper-2); border-color: var(--navy-2); }
+.auth-banner-actions button:disabled { cursor: not-allowed; opacity: .7; }
+.auth-banner-actions button:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 3px; }
 
 /* ---------- Layout ---------- */
 .dashboard-layout {
@@ -523,6 +578,27 @@ html[lang="fa"] .verification-center h3, html[lang="ps"] .verification-center h3
 .dashboard-privacy .dashboard-action.danger { border-color: var(--bad); background: transparent; color: var(--bad); }
 .dashboard-privacy .dashboard-action.danger:hover { background: var(--bad-bg); color: var(--bad); }
 .privacy-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+/* Download and delete are two separate blocks; the delete block carries the
+   danger colour on its edge as well as its button. */
+.privacy-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--s3); }
+.privacy-block { display: grid; gap: var(--s2); align-content: start; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--paper); }
+.privacy-block h3 { margin: 0; font-size: var(--text-body); }
+.privacy-block .dashboard-action { justify-self: start; }
+.privacy-block-danger { border-inline-start: 4px solid var(--bad); }
+.account-name-form { display: grid; gap: 8px; max-inline-size: 28rem; }
+.account-name-form label { font-weight: 600; }
+.account-name-form input { min-block-size: 44px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font: inherit; }
+.account-name-form .dashboard-action { justify-self: start; }
+.account-methods { display: grid; grid-template-columns: max-content 1fr; gap: 6px var(--s4); margin: 0; }
+.account-methods > div { display: contents; }
+.account-methods dt { font-weight: 600; }
+.account-methods dd { margin: 0; color: var(--muted); }
+.account-methods dd[data-connected="true"] { color: var(--ok); font-weight: 600; }
+.dashboard-security h3 { margin: 0; font-size: var(--text-small); }
+.account-email bdi { font-weight: 600; }
+.account-verify-badge { display: inline-block; padding: 2px 10px; border-radius: var(--r-pill); font-size: var(--text-caption); font-weight: 600; background: var(--warn-bg); color: var(--warn); }
+.account-verify-badge[data-verified="true"] { background: var(--ok-bg); color: var(--ok); }
+#student-dashboard .dashboard-security .dashboard-action:not(:hover) { background: var(--surface); color: var(--navy); }
 .privacy-status { font-size: var(--text-caption); min-height: 1.2rem; margin: 0; }
 .privacy-note { font-size: var(--text-micro); color: var(--muted); margin: 0; }
 html[dir="rtl"] :is(.verification-center h3, .dashboard-privacy h2) { font-family: var(--font-ui); line-height: var(--lh-head); }
@@ -572,8 +648,8 @@ html[lang="fa"] .dashboard-plan-head h3, html[lang="ps"] .dashboard-plan-head h3
 .dashboard-plan-tags .dashboard-tag[data-status="not_met"] { background: var(--bad-bg); border-color: rgba(150, 57, 43, .18); color: var(--bad); }
 .dashboard-plan-progress { color: var(--muted); font-size: var(--text-micro); }
 .dashboard-plan-source { font-size: var(--text-caption); color: var(--navy-2); text-underline-offset: 3px; }
-.dashboard-plan-barriers { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.dashboard-plan-barriers li {
+.dashboard-plan-barriers, .dashboard-plan-guidance-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.dashboard-plan-barriers li, .dashboard-plan-guidance-list li {
   display: grid;
   gap: 6px;
   padding: 16px 18px;
@@ -622,6 +698,10 @@ html[lang="fa"] .dashboard-plan-head h3, html[lang="ps"] .dashboard-plan-head h3
 .dashboard-plan-evidence { margin: 0; font-size: var(--text-micro); color: var(--muted); line-height: 1.5; }
 .dashboard-plan-step { display: flex; align-items: center; gap: 8px; min-block-size: 40px; font-size: var(--text-caption); font-weight: 500; cursor: pointer; }
 .dashboard-plan-step input { inline-size: 18px; block-size: 18px; margin: 0; flex: 0 0 auto; accent-color: var(--navy); }
+.dashboard-plan-guidance { display: grid; gap: 8px; }
+.dashboard-plan-guidance-title { margin: 0; font-size: var(--text-caption); font-weight: 650; letter-spacing: .01em; }
+.dashboard-plan-guidance .dashboard-plan-guidance-list li { background: var(--paper-2); }
+.dashboard-plan-guidance-need { margin: 0; font-size: var(--text-micro); line-height: 1.5; color: var(--muted); }
 .dashboard-plan-barriers li[data-done="true"] .dashboard-plan-action { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
 .dashboard-plan-delta { padding: 10px 12px; border-radius: var(--r-sm); background: var(--ok-bg); font-size: var(--text-caption); }
 .dashboard-plan-delta.warn { background: var(--warn-bg); color: var(--warn); }
@@ -934,3 +1014,99 @@ html[dir="rtl"] .journey-review-case { padding: 18px 0 18px 18px; }
   #student-dashboard.dashboard-review-mode *, #student-dashboard.dashboard-review-mode *::before,
   #student-dashboard.dashboard-review-mode *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Shared workspace rhythm. The homepage and public tools use the same type,
+   control and spacing tokens. Keep account and plan controls within a readable
+   measure, but let evidence and research lists use the full workspace. */
+#student-dashboard {
+  --dashboard-control-measure: 42rem;
+  --dashboard-section-measure: 52rem;
+  /* Workspace micro text carries status (met, not met, unknown), provenance
+     and evidence notes, so it is read, not glanced at: 13px in every
+     language, as Pashto already had. Homepage art keeps the 11px token. */
+  --text-micro: .8125rem;
+}
+html[lang="ps"] #student-dashboard {
+  --text-caption: .9375rem;
+  --text-micro: .8125rem;
+  --text-small: 1.0625rem;
+  --text-body: 1.1875rem;
+}
+#student-dashboard #dashboard-language {
+  min-block-size: 44px;
+  padding-block: 7px;
+  padding-inline: 12px 32px;
+  background-color: var(--paper-2);
+  background-position: right 10px center;
+  font-size: var(--text-caption);
+  line-height: 1.5;
+}
+html[dir="rtl"] #student-dashboard #dashboard-language { background-position: left 10px center; padding-inline: 12px 32px; }
+/* The disclosure must be as wide as its 44px button. Shrunk by the header
+   flex row it measured the button's content box (28px), so the button spilt
+   16px out of it and 2px past a 320-390px screen in either direction. */
+#student-dashboard .dashboard-account { flex: none; inline-size: 44px; }
+#student-dashboard .dashboard-account summary { inline-size: 44px; block-size: 44px; }
+#student-dashboard :is(input[type="checkbox"],input[type="radio"]) { inline-size: 24px; block-size: 24px; min-block-size: 24px; }
+#student-dashboard .dashboard-progress-count { direction: ltr; unicode-bidi: isolate; }
+#student-dashboard .dashboard-step h3 { font-family: var(--font-ui); font-size: var(--text-small); }
+#student-dashboard .dashboard-step-state { font-size: var(--text-caption); line-height: 1.45; }
+#student-dashboard .dashboard-leads { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--s3); border: 0; margin-block-start: var(--s3); }
+#student-dashboard .dashboard-lead { display: flex; flex-direction: column; gap: var(--s2); min-inline-size: 0; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--r-card); background: #fff; }
+#student-dashboard .dashboard-lead h3[lang="en"] { font-family: var(--font-display); font-size: var(--text-h3); font-weight: 400; text-align: start; }
+#student-dashboard .dashboard-lead-meta { overflow-wrap: anywhere; }
+#student-dashboard .dashboard-lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin-block-start: auto; padding-block-start: var(--s2); border-block-start: 1px solid var(--line); }
+#student-dashboard .dashboard-lead-actions a { display: inline-flex; align-items: center; min-block-size: 44px; }
+#student-dashboard .dashboard-saved-empty { display: grid; justify-items: start; gap: var(--s3); max-inline-size: var(--dashboard-section-measure); padding: clamp(18px, 3vw, 28px); background: var(--v0-soft); border: 1px solid var(--v0-line); border-radius: var(--r-card); }
+#student-dashboard .dashboard-saved-empty h2 { margin: 0; font-size: var(--text-h3); }
+#student-dashboard .dashboard-saved-empty p { margin: 0; font-size: var(--text-small); color: var(--ink-2); }
+#student-dashboard .dashboard-access { display: grid; justify-items: start; gap: var(--s3); max-inline-size: var(--dashboard-section-measure); padding: clamp(18px, 3vw, 28px); background: var(--v0-soft); border: 1px solid var(--v0-line); border-radius: var(--r-card); }
+#student-dashboard .dashboard-access h2 { margin: 0; font-size: var(--text-h3); }
+#student-dashboard .dashboard-access .dashboard-note { margin: 0; font-size: var(--text-small); color: var(--ink-2); }
+#student-dashboard .dashboard-access-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+#student-dashboard .dashboard-access-account { max-inline-size: var(--dashboard-section-measure); }
+#student-dashboard .dashboard-saved-list { display: grid; gap: var(--s3); max-inline-size: var(--dashboard-section-measure); border: 0; margin-block-end: var(--s4); }
+#student-dashboard .dashboard-saved-list li { min-inline-size: 0; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; overflow-wrap: anywhere; }
+#student-dashboard .dashboard-saved-actions { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; margin-block-start: var(--s4); }
+#student-dashboard .dashboard-saved-reconcile { display: grid; gap: var(--s3); justify-items: start; max-inline-size: var(--dashboard-section-measure); padding: clamp(18px, 3vw, 28px); margin-block-end: var(--s4); background: var(--v0-soft); border: 1px solid var(--v0-line); border-radius: var(--r-card); }
+#student-dashboard .dashboard-saved-reconcile h3 { margin: 0; font-size: var(--text-h3); line-height: 1.4; }
+#student-dashboard .dashboard-saved-reconcile p { margin: 0; font-size: var(--text-small); color: var(--ink-2); }
+#student-dashboard .dashboard-saved-reconcile-choices { display: flex; flex-wrap: wrap; gap: var(--s4); align-items: flex-start; inline-size: 100%; }
+#student-dashboard .dashboard-saved-reconcile-option { display: grid; gap: var(--s2); justify-items: start; flex: 1 1 240px; max-inline-size: 42ch; }
+#student-dashboard .dashboard-saved-reconcile .dashboard-action { min-block-size: 44px; }
+#student-dashboard .dashboard-privacy { max-inline-size: var(--dashboard-section-measure); gap: var(--s3); }
+#student-dashboard .dashboard-privacy h2 { margin: 0; font-size: var(--text-h3); line-height: 1.4; }
+#student-dashboard .dashboard-privacy p { margin: 0; max-inline-size: 72ch; }
+#student-dashboard .dashboard-identity, #student-dashboard .dashboard-personal-details { margin-block-end: var(--s6); }
+#student-dashboard .dashboard-personal-details form { margin: 0; }
+#student-dashboard .personal-details-fields { gap: var(--s4); }
+#student-dashboard .dashboard-privacy:not(.dashboard-identity,.dashboard-personal-details) { padding: clamp(16px, 2vw, 24px); border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+#student-dashboard .privacy-status:empty { display: none; }
+#student-dashboard .dashboard-privacy .dashboard-action { min-block-size: 44px; font-size: var(--text-small); }
+#student-dashboard .dashboard-identity button { min-block-size: 44px; }
+#student-dashboard :is(.dashboard-plan-deadline-form,.dashboard-plan-task-form,.dashboard-plan-note-form) { inline-size: 100%; max-inline-size: var(--dashboard-control-measure); }
+#student-dashboard :is(.dashboard-plan-deadline-form,.dashboard-plan-task-form,.dashboard-plan-note-form) :is(input,textarea) { inline-size: 100%; }
+#student-dashboard .dashboard-plan-field > select { max-inline-size: var(--dashboard-control-measure); }
+#student-dashboard .dashboard-plan-manage > * + * { padding-block-start: var(--s4); border-block-start: 1px solid var(--line); }
+#student-dashboard :is(.dashboard-plan-recheck,.dashboard-plan-note-remove) { min-block-size: 44px; }
+#student-dashboard .verification-center form { max-inline-size: var(--dashboard-section-measure); }
+#student-dashboard .verification-center form > label:not(:last-of-type) { inline-size: min(100%, var(--dashboard-control-measure)); }
+@media (max-width: 760px) {
+  html:has(#student-dashboard:not([hidden])) { scroll-padding-block-end: calc(126px + env(safe-area-inset-bottom)); }
+  #student-dashboard:not(.dashboard-review-mode) .dashboard-main { padding-block-end: calc(132px + env(safe-area-inset-bottom)); }
+  #student-dashboard .dashboard-nav { padding-block: 4px calc(4px + env(safe-area-inset-bottom)); }
+  #student-dashboard .dashboard-nav-link { min-block-size: 48px; padding: 4px 2px; gap: 3px; line-height: 1.25; font-size: .75rem; }
+  html[lang="ps"] #student-dashboard .dashboard-nav-link { font-size: .875rem; }
+  #student-dashboard .dashboard-next { grid-template-columns: minmax(0, 1fr) 64px; align-items: start; gap: var(--s3); }
+  #student-dashboard .dashboard-next-copy { min-inline-size: 0; }
+  #student-dashboard .dashboard-illustration { grid-row: auto; max-inline-size: 64px; justify-self: end; }
+  #student-dashboard .dashboard-next h2 { margin-block-end: var(--s3); line-height: 1.45; }
+  #student-dashboard .dashboard-next .dashboard-action { inline-size: auto; padding-inline: var(--s3); overflow-wrap: anywhere; }
+  #student-dashboard .dashboard-leads { grid-template-columns: minmax(0, 1fr); }
+  #student-dashboard .dashboard-privacy .privacy-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Policy links in account settings */
+#student-dashboard .dashboard-legal h2 { margin: 0 0 var(--s2); font-size: var(--text-h3); }
+#student-dashboard .dashboard-legal ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 var(--s5); }
+#student-dashboard .dashboard-legal a { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--navy-2); font-size: var(--text-small); text-underline-offset: 4px; }

@@ -55,7 +55,18 @@ export function researchApplicantEligibility(row) {
  return review.status==='applicant_eligible'||review.status==='applicant_restricted'?review.status:'unreviewed';
 }
 export function researchDeadlineOn(row){return isoDay(row?.deadline);}
+// A source can say that a round is over without printing the exact day. Such a
+// row has no deadline to compare, so without this it would read as 'unknown' and
+// could be offered as if it were open. It needs a dated record and the source
+// line it rests on; anything malformed is ignored.
+export function researchCycleClosed(row,now=new Date()) {
+ const record=row?.cycleClosed;
+ if(!record||typeof record!=='object'||Array.isArray(record))return false;
+ const day=isoDay(record.recordedOn);
+ return !!day&&typeof record.sourceExcerpt==='string'&&!!record.sourceExcerpt.trim()&&Number.isFinite(now?.getTime?.())&&day<=now.toISOString().slice(0,10);
+}
 export function researchDeadlineState(row,now=new Date()) {
+ if(researchCycleClosed(row,now))return 'past';
  const value=researchDeadlineOn(row);
  if(!value||!Number.isFinite(now?.getTime?.()))return 'unknown';
  return value<now.toISOString().slice(0,10)?'past':'unconfirmed';
