@@ -8,7 +8,7 @@ import {
   OCR_LANGUAGES, DEFAULT_OCR_LANGUAGE, parseOcrLanguage, detectOcrLanguage, suggestedOcrLanguage
 } from '../src/ocr-language.js';
 import {extractDocumentText} from '../src/document-extraction.js';
-import {reviewPageStatus} from '../src/document-intelligence.js';
+import {buildOcrOutcome, reviewPageStatus} from '../src/document-intelligence.js';
 import {faCertificateLines, psCertificateLines} from '../verification/mission38-benchmark-lib.mjs';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -232,6 +232,27 @@ test('M42 uncertain detection adds a review warning, keeps legacy results unchan
   const legacy = await extractWith(['Degree: master'], {legacy: true});
   assert.deepEqual(legacy.result, {text: 'Degree: master', method: 'local_image_ocr'});
   assert.deepEqual(legacy.workers, ['eng+fas+pus']);
+});
+
+test('M42 medium-confidence stray marks stay unreadable so manual fallback is offered', () => {
+  const stray = buildOcrOutcome({
+    confidence: 64,
+    lines: [
+      {confidence: 48, bbox: {y0: 0, y1: 20}, words: [{text: '1', confidence: 48, bbox: {x0: 0, x1: 20}}, {text: 'دوت', confidence: 47, bbox: {x0: 30, x1: 90}}, {text: 'په', confidence: 78, bbox: {x0: 100, x1: 140}}, {text: 'NIE', confidence: 53, bbox: {x0: 150, x1: 200}}, {text: 'اس', confidence: 72, bbox: {x0: 210, x1: 250}}]},
+      {confidence: 44, bbox: {y0: 20, y1: 40}, words: [{text: '۸', confidence: 44, bbox: {x0: 0, x1: 20}}, {text: 'اه', confidence: 62, bbox: {x0: 30, x1: 70}}, {text: 'ال', confidence: 64, bbox: {x0: 80, x1: 120}}]}
+    ]
+  });
+  assert.equal(stray.readable, false, 'no weakly believed word means the scan is illegible');
+  const credible = buildOcrOutcome({
+    confidence: 64,
+    lines: [{confidence: 64, bbox: {y0: 0, y1: 20}, words: [{text: 'Degree:', confidence: 82, bbox: {x0: 0, x1: 100}}, {text: 'master', confidence: 70, bbox: {x0: 110, x1: 200}}]}]
+  });
+  assert.equal(credible.readable, true, 'a clearly believed word stays readable at medium confidence');
+  const confidentNumber = buildOcrOutcome({
+    confidence: 90,
+    lines: [{confidence: 90, bbox: {y0: 0, y1: 20}, words: [{text: '3.4/4', confidence: 90, bbox: {x0: 0, x1: 80}}]}]
+  });
+  assert.equal(confidentNumber.readable, true, 'a confident page keeps numbers');
 });
 
 test('M42 the interface language no longer selects the OCR model', () => {

@@ -301,7 +301,10 @@ const WORD = /\p{L}{3,}/u;
 const SHORT_TOKEN = /[\p{L}\p{N}]{2}|\p{N}[.٫/]\p{N}/u;
 function hasReadableText(data, text, confidence, lines) {
   if (!SHORT_TOKEN.test(text)) return false;
-  if (confidence === null || confidence >= 60) return true;
+  // A confident page, or a confident number/short token, is readable. Below
+  // that, require a believable word: auto mode's combined models can turn a
+  // faded illegible scan into a mix of stray marks and low-confidence scraps.
+  if (confidence === null || confidence >= 80) return true;
   const words = [];
   const add = line => { for (const word of Array.isArray(line?.words) ? line.words : []) words.push(word); };
   for (const block of Array.isArray(data?.blocks) ? data.blocks : []) {
@@ -310,7 +313,7 @@ function hasReadableText(data, text, confidence, lines) {
     }
   }
   if (!words.length) for (const line of Array.isArray(data?.lines) ? data.lines : []) add(line);
-  return (words.length ? words : lines).some(item => WORD.test(String(item.text ?? '')) && (item.confidence ?? 0) >= 50);
+  return (words.length ? words : lines).some(item => WORD.test(String(item.text ?? '')) && (item.confidence ?? 0) >= 60);
 }
 
 export function buildOcrOutcome(data, {lowConfidenceThreshold = 75} = {}) {
