@@ -1,0 +1,2174 @@
+{
+ "label": "m21",
+ "cases": [
+  {
+   "language": "en",
+   "width": 320,
+   "homeOverflow": false,
+   "homeHeight": 8833,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 320,
+    "h": 62
+   },
+   "heroVisual": {
+    "x": 20,
+    "y": 519,
+    "w": 280,
+    "h": 542
+   },
+   "docHeadingLine1": "It starts with",
+   "closingHeadingLine1": "Start with",
+   "docHeadingText": "It starts with what you have.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 20,
+    "y": 523,
+    "w": 280,
+    "h": 506
+   },
+   "h1": 1,
+   "dir": "ltr",
+   "findOverflow": false,
+   "filterCols": 1,
+   "countryW": 204,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 909,
+   "findAxe": "0",
+   "urlAlign": "start",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "Optional AI reading with Amazon Bedrock",
+   "aiNoteVisible": false,
+   "aiBody": "Optional AI reading with Amazon BedrockFor an AI reading of a scholarship page, the text you paste is sent to Amazon Bedrock, a service of the US company Amazon Web Services (AWS). AWS says Bedrock does not keep this text or use it to train models. Do not paste personal details. You can withdraw at ",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 759,
+   "fileY": 888,
+   "quickAltY": 348,
+   "noDocSkipY": 2071,
+   "privacyY": 1189,
+   "consentY": 1343,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 128,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "en",
+   "width": 360,
+   "homeOverflow": false,
+   "homeHeight": 8404,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 62
+   },
+   "heroVisual": {
+    "x": 20,
+    "y": 494,
+    "w": 320,
+    "h": 473
+   },
+   "docHeadingLine1": "It starts with",
+   "closingHeadingLine1": "Start with",
+   "docHeadingText": "It starts with what you have.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 20,
+    "y": 498,
+    "w": 320,
+    "h": 437
+   },
+   "h1": 1,
+   "dir": "ltr",
+   "findOverflow": false,
+   "filterCols": 1,
+   "countryW": 244,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 834,
+   "findAxe": "0",
+   "urlAlign": "start",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "Optional AI reading with Amazon Bedrock",
+   "aiNoteVisible": false,
+   "aiBody": "Optional AI reading with Amazon BedrockFor an AI reading of a scholarship page, the text you paste is sent to Amazon Bedrock, a service of the US company Amazon Web Services (AWS). AWS says Bedrock does not keep this text or use it to train models. Do not paste personal details. You can withdraw at ",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 759,
+   "fileY": 895,
+   "quickAltY": 348,
+   "noDocSkipY": 2017,
+   "privacyY": 1196,
+   "consentY": 1331,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 128,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "en",
+   "width": 390,
+   "homeOverflow": false,
+   "homeHeight": 7981,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 62
+   },
+   "heroVisual": {
+    "x": 20,
+    "y": 498,
+    "w": 350,
+    "h": 453
+   },
+   "docHeadingLine1": "It starts with",
+   "closingHeadingLine1": "Start with",
+   "docHeadingText": "It starts with what you have.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 20,
+    "y": 502,
+    "w": 350,
+    "h": 417
+   },
+   "h1": 1,
+   "dir": "ltr",
+   "findOverflow": false,
+   "filterCols": 1,
+   "countryW": 274,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 837,
+   "findAxe": "0",
+   "urlAlign": "start",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "Optional AI reading with Amazon Bedrock",
+   "aiNoteVisible": false,
+   "aiBody": "Optional AI reading with Amazon BedrockFor an AI reading of a scholarship page, the text you paste is sent to Amazon Bedrock, a service of the US company Amazon Web Services (AWS). AWS says Bedrock does not keep this text or use it to train models. Do not paste personal details. You can withdraw at ",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 728,
+   "fileY": 869,
+   "quickAltY": 350,
+   "noDocSkipY": 1917,
+   "privacyY": 1116,
+   "consentY": 1231,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 128,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "en",
+   "width": 430,
+   "homeOverflow": false,
+   "homeHeight": 7729,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 430,
+    "h": 62
+   },
+   "heroVisual": {
+    "x": 20,
+    "y": 505,
+    "w": 390,
+    "h": 453
+   },
+   "docHeadingLine1": "It starts with",
+   "closingHeadingLine1": "Start with",
+   "docHeadingText": "It starts with what you have.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 31,
+    "y": 509,
+    "w": 368,
+    "h": 417
+   },
+   "h1": 1,
+   "dir": "ltr",
+   "findOverflow": false,
+   "filterCols": 1,
+   "countryW": 314,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 840,
+   "findAxe": "0",
+   "urlAlign": "start",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "Optional AI reading with Amazon Bedrock",
+   "aiNoteVisible": false,
+   "aiBody": "Optional AI reading with Amazon BedrockFor an AI reading of a scholarship page, the text you paste is sent to Amazon Bedrock, a service of the US company Amazon Web Services (AWS). AWS says Bedrock does not keep this text or use it to train models. Do not paste personal details. You can withdraw at ",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 731,
+   "fileY": 824,
+   "quickAltY": 353,
+   "noDocSkipY": 1832,
+   "privacyY": 1071,
+   "consentY": 1186,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 128,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "en",
+   "width": 768,
+   "homeOverflow": false,
+   "homeHeight": 7693,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 70
+   },
+   "heroVisual": {
+    "x": 74,
+    "y": 492,
+    "w": 620,
+    "h": 473
+   },
+   "docHeadingLine1": "It starts with",
+   "closingHeadingLine1": "Start with",
+   "docHeadingText": "It starts with what you have.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 208,
+    "y": 506,
+    "w": 352,
+    "h": 417
+   },
+   "h1": 1,
+   "dir": "ltr",
+   "findOverflow": false,
+   "filterCols": 2,
+   "countryW": 308,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 766,
+   "findAxe": "0",
+   "urlAlign": "start",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "Optional AI reading with Amazon Bedrock",
+   "aiNoteVisible": false,
+   "aiBody": "Optional AI reading with Amazon BedrockFor an AI reading of a scholarship page, the text you paste is sent to Amazon Bedrock, a service of the US company Amazon Web Services (AWS). AWS says Bedrock does not keep this text or use it to train models. Do not paste personal details. You can withdraw at ",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 744,
+   "fileY": 815,
+   "quickAltY": 383,
+   "noDocSkipY": 1716,
+   "privacyY": 1050,
+   "consentY": 1126,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 128,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "en",
+   "width": 1024,
+   "homeOverflow": false,
+   "homeHeight": 5177,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 70
+   },
+   "heroVisual": {
+    "x": 469,
+    "y": 133,
+    "w": 514,
+    "h": 500
+   },
+   "docHeadingLine1": "It starts with",
+   "closingHeadingLine1": "Start with",
+   "docHeadingText": "It starts with what you have.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 550,
+    "y": 160,
+    "w": 352,
+    "h": 417
+   },
+   "h1": 1,
+   "dir": "ltr",
+   "findOverflow": false,
+   "filterCols": 3,
+   "countryW": 279,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 695,
+   "findAxe": "0",
+   "urlAlign": "start",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "Optional AI reading with Amazon Bedrock",
+   "aiNoteVisible": false,
+   "aiBody": "Optional AI reading with Amazon BedrockFor an AI reading of a scholarship page, the text you paste is sent to Amazon Bedrock, a service of the US company Amazon Web Services (AWS). AWS says Bedrock does not keep this text or use it to train models. Do not paste personal details. You can withdraw at ",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 749,
+   "fileY": 824,
+   "quickAltY": 395,
+   "noDocSkipY": 1681,
+   "privacyY": 1059,
+   "consentY": 1135,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 108,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "en",
+   "width": 1280,
+   "homeOverflow": false,
+   "homeHeight": 5093,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 70
+   },
+   "heroVisual": {
+    "x": 587,
+    "y": 138,
+    "w": 642,
+    "h": 500
+   },
+   "docHeadingLine1": "It starts with",
+   "closingHeadingLine1": "Start with",
+   "docHeadingText": "It starts with what you have.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 732,
+    "y": 166,
+    "w": 352,
+    "h": 417
+   },
+   "h1": 1,
+   "dir": "ltr",
+   "findOverflow": false,
+   "filterCols": 3,
+   "countryW": 345,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 710,
+   "findAxe": "0",
+   "urlAlign": "start",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "Optional AI reading with Amazon Bedrock",
+   "aiNoteVisible": false,
+   "aiBody": "Optional AI reading with Amazon BedrockFor an AI reading of a scholarship page, the text you paste is sent to Amazon Bedrock, a service of the US company Amazon Web Services (AWS). AWS says Bedrock does not keep this text or use it to train models. Do not paste personal details. You can withdraw at ",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 764,
+   "fileY": 839,
+   "quickAltY": 410,
+   "noDocSkipY": 1696,
+   "privacyY": 1074,
+   "consentY": 1150,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 108,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "en",
+   "width": 1440,
+   "homeOverflow": false,
+   "homeHeight": 5176,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 70
+   },
+   "heroVisual": {
+    "x": 666,
+    "y": 138,
+    "w": 674,
+    "h": 500
+   },
+   "docHeadingLine1": "It starts with",
+   "closingHeadingLine1": "Start with",
+   "docHeadingText": "It starts with what you have.",
+   "floatA": {
+    "x": 1170,
+    "y": 148,
+    "w": 180,
+    "h": 54
+   },
+   "floatC": {
+    "x": 654,
+    "y": 292,
+    "w": 172,
+    "h": 54
+   },
+   "card": {
+    "x": 827,
+    "y": 166,
+    "w": 352,
+    "h": 417
+   },
+   "h1": 1,
+   "dir": "ltr",
+   "findOverflow": false,
+   "filterCols": 3,
+   "countryW": 341,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 712,
+   "findAxe": "0",
+   "urlAlign": "start",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "Optional AI reading with Amazon Bedrock",
+   "aiNoteVisible": false,
+   "aiBody": "Optional AI reading with Amazon BedrockFor an AI reading of a scholarship page, the text you paste is sent to Amazon Bedrock, a service of the US company Amazon Web Services (AWS). AWS says Bedrock does not keep this text or use it to train models. Do not paste personal details. You can withdraw at ",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 769,
+   "fileY": 845,
+   "quickAltY": 415,
+   "noDocSkipY": 1701,
+   "privacyY": 1080,
+   "consentY": 1155,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 108,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "en",
+   "width": 1920,
+   "homeOverflow": false,
+   "homeHeight": 5180,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1920,
+    "h": 70
+   },
+   "heroVisual": {
+    "x": 910,
+    "y": 138,
+    "w": 670,
+    "h": 500
+   },
+   "docHeadingLine1": "It starts with",
+   "closingHeadingLine1": "Start with",
+   "docHeadingText": "It starts with what you have.",
+   "floatA": {
+    "x": 1410,
+    "y": 148,
+    "w": 180,
+    "h": 54
+   },
+   "floatC": {
+    "x": 898,
+    "y": 292,
+    "w": 172,
+    "h": 54
+   },
+   "card": {
+    "x": 1069,
+    "y": 166,
+    "w": 352,
+    "h": 417
+   },
+   "h1": 1,
+   "dir": "ltr",
+   "findOverflow": false,
+   "filterCols": 3,
+   "countryW": 341,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 712,
+   "findAxe": "0",
+   "urlAlign": "start",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "Optional AI reading with Amazon Bedrock",
+   "aiNoteVisible": false,
+   "aiBody": "Optional AI reading with Amazon BedrockFor an AI reading of a scholarship page, the text you paste is sent to Amazon Bedrock, a service of the US company Amazon Web Services (AWS). AWS says Bedrock does not keep this text or use it to train models. Do not paste personal details. You can withdraw at ",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 770,
+   "fileY": 845,
+   "quickAltY": 416,
+   "noDocSkipY": 1702,
+   "privacyY": 1081,
+   "consentY": 1156,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 108,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "fa",
+   "width": 320,
+   "homeOverflow": false,
+   "homeHeight": 8416,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 320,
+    "h": 62
+   },
+   "heroVisual": {
+    "x": 20,
+    "y": 491,
+    "w": 280,
+    "h": 492
+   },
+   "docHeadingLine1": "با آنچه دارید",
+   "closingHeadingLine1": "با آنچه دارید",
+   "docHeadingText": "با آنچه دارید شروع کنید.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 20,
+    "y": 495,
+    "w": 280,
+    "h": 456
+   },
+   "h1": 1,
+   "dir": "rtl",
+   "findOverflow": false,
+   "filterCols": 1,
+   "countryW": 204,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 875,
+   "findAxe": "0",
+   "urlAlign": "left",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "خوانش اختیاری با هوش مصنوعی Amazon Bedrock",
+   "aiNoteVisible": false,
+   "aiBody": "خوانش اختیاری با هوش مصنوعی Amazon Bedrockبرای خوانش هوش مصنوعی از صفحهٔ بورسیه، متنی که می‌چسپانید به Amazon Bedrock، یک سرویس شرکت امریکایی Amazon Web Services (AWS)، فرستاده می‌شود. AWS می‌گوید Bedrock این متن را نگه نمی‌دارد و از آن برای آموزش مدل‌ها استفاده نمی‌کند. اطلاعات شخصی خود را نچسپانید",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 768,
+   "fileY": 905,
+   "quickAltY": 356,
+   "noDocSkipY": 2058,
+   "privacyY": 1220,
+   "consentY": 1355,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 128,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "fa",
+   "width": 360,
+   "homeOverflow": false,
+   "homeHeight": 7968,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 62
+   },
+   "heroVisual": {
+    "x": 20,
+    "y": 491,
+    "w": 320,
+    "h": 492
+   },
+   "docHeadingLine1": "با آنچه دارید",
+   "closingHeadingLine1": "با آنچه دارید",
+   "docHeadingText": "با آنچه دارید شروع کنید.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 20,
+    "y": 495,
+    "w": 320,
+    "h": 456
+   },
+   "h1": 1,
+   "dir": "rtl",
+   "findOverflow": false,
+   "filterCols": 1,
+   "countryW": 244,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 860,
+   "findAxe": "0",
+   "urlAlign": "left",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "خوانش اختیاری با هوش مصنوعی Amazon Bedrock",
+   "aiNoteVisible": false,
+   "aiBody": "خوانش اختیاری با هوش مصنوعی Amazon Bedrockبرای خوانش هوش مصنوعی از صفحهٔ بورسیه، متنی که می‌چسپانید به Amazon Bedrock، یک سرویس شرکت امریکایی Amazon Web Services (AWS)، فرستاده می‌شود. AWS می‌گوید Bedrock این متن را نگه نمی‌دارد و از آن برای آموزش مدل‌ها استفاده نمی‌کند. اطلاعات شخصی خود را نچسپانید",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 760,
+   "fileY": 905,
+   "quickAltY": 356,
+   "noDocSkipY": 1966,
+   "privacyY": 1168,
+   "consentY": 1283,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 128,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "fa",
+   "width": 390,
+   "homeOverflow": false,
+   "homeHeight": 7852,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 62
+   },
+   "heroVisual": {
+    "x": 20,
+    "y": 496,
+    "w": 350,
+    "h": 492
+   },
+   "docHeadingLine1": "با آنچه دارید",
+   "closingHeadingLine1": "با آنچه دارید",
+   "docHeadingText": "با آنچه دارید شروع کنید.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 20,
+    "y": 500,
+    "w": 350,
+    "h": 456
+   },
+   "h1": 1,
+   "dir": "rtl",
+   "findOverflow": false,
+   "filterCols": 1,
+   "countryW": 274,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 862,
+   "findAxe": "0",
+   "urlAlign": "left",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "خوانش اختیاری با هوش مصنوعی Amazon Bedrock",
+   "aiNoteVisible": false,
+   "aiBody": "خوانش اختیاری با هوش مصنوعی Amazon Bedrockبرای خوانش هوش مصنوعی از صفحهٔ بورسیه، متنی که می‌چسپانید به Amazon Bedrock، یک سرویس شرکت امریکایی Amazon Web Services (AWS)، فرستاده می‌شود. AWS می‌گوید Bedrock این متن را نگه نمی‌دارد و از آن برای آموزش مدل‌ها استفاده نمی‌کند. اطلاعات شخصی خود را نچسپانید",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 737,
+   "fileY": 888,
+   "quickAltY": 358,
+   "noDocSkipY": 1949,
+   "privacyY": 1151,
+   "consentY": 1266,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 128,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "fa",
+   "width": 430,
+   "homeOverflow": false,
+   "homeHeight": 7566,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 430,
+    "h": 62
+   },
+   "heroVisual": {
+    "x": 20,
+    "y": 479,
+    "w": 390,
+    "h": 492
+   },
+   "docHeadingLine1": "با آنچه دارید",
+   "closingHeadingLine1": "با آنچه دارید",
+   "docHeadingText": "با آنچه دارید شروع کنید.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 31,
+    "y": 483,
+    "w": 368,
+    "h": 456
+   },
+   "h1": 1,
+   "dir": "rtl",
+   "findOverflow": false,
+   "filterCols": 1,
+   "countryW": 314,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 846,
+   "findAxe": "0",
+   "urlAlign": "left",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "خوانش اختیاری با هوش مصنوعی Amazon Bedrock",
+   "aiNoteVisible": false,
+   "aiBody": "خوانش اختیاری با هوش مصنوعی Amazon Bedrockبرای خوانش هوش مصنوعی از صفحهٔ بورسیه، متنی که می‌چسپانید به Amazon Bedrock، یک سرویس شرکت امریکایی Amazon Web Services (AWS)، فرستاده می‌شود. AWS می‌گوید Bedrock این متن را نگه نمی‌دارد و از آن برای آموزش مدل‌ها استفاده نمی‌کند. اطلاعات شخصی خود را نچسپانید",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 720,
+   "fileY": 803,
+   "quickAltY": 341,
+   "noDocSkipY": 1777,
+   "privacyY": 1060,
+   "consentY": 1155,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 128,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "fa",
+   "width": 768,
+   "homeOverflow": false,
+   "homeHeight": 7921,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 70
+   },
+   "heroVisual": {
+    "x": 74,
+    "y": 527,
+    "w": 620,
+    "h": 512
+   },
+   "docHeadingLine1": "با آنچه دارید",
+   "closingHeadingLine1": "با آنچه دارید",
+   "docHeadingText": "با آنچه دارید شروع کنید.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 208,
+    "y": 541,
+    "w": 352,
+    "h": 456
+   },
+   "h1": 1,
+   "dir": "rtl",
+   "findOverflow": false,
+   "filterCols": 2,
+   "countryW": 308,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 785,
+   "findAxe": "0",
+   "urlAlign": "left",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "خوانش اختیاری با هوش مصنوعی Amazon Bedrock",
+   "aiNoteVisible": false,
+   "aiBody": "خوانش اختیاری با هوش مصنوعی Amazon Bedrockبرای خوانش هوش مصنوعی از صفحهٔ بورسیه، متنی که می‌چسپانید به Amazon Bedrock، یک سرویس شرکت امریکایی Amazon Web Services (AWS)، فرستاده می‌شود. AWS می‌گوید Bedrock این متن را نگه نمی‌دارد و از آن برای آموزش مدل‌ها استفاده نمی‌کند. اطلاعات شخصی خود را نچسپانید",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 749,
+   "fileY": 823,
+   "quickAltY": 387,
+   "noDocSkipY": 1746,
+   "privacyY": 1069,
+   "consentY": 1144,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 128,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "fa",
+   "width": 1024,
+   "homeOverflow": false,
+   "homeHeight": 5221,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 70
+   },
+   "heroVisual": {
+    "x": 41,
+    "y": 133,
+    "w": 514,
+    "h": 512
+   },
+   "docHeadingLine1": "با آنچه دارید",
+   "closingHeadingLine1": "با آنچه دارید",
+   "docHeadingText": "با آنچه دارید شروع کنید.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 122,
+    "y": 147,
+    "w": 352,
+    "h": 456
+   },
+   "h1": 1,
+   "dir": "rtl",
+   "findOverflow": false,
+   "filterCols": 3,
+   "countryW": 279,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 710,
+   "findAxe": "0",
+   "urlAlign": "left",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "خوانش اختیاری با هوش مصنوعی Amazon Bedrock",
+   "aiNoteVisible": false,
+   "aiBody": "خوانش اختیاری با هوش مصنوعی Amazon Bedrockبرای خوانش هوش مصنوعی از صفحهٔ بورسیه، متنی که می‌چسپانید به Amazon Bedrock، یک سرویس شرکت امریکایی Amazon Web Services (AWS)، فرستاده می‌شود. AWS می‌گوید Bedrock این متن را نگه نمی‌دارد و از آن برای آموزش مدل‌ها استفاده نمی‌کند. اطلاعات شخصی خود را نچسپانید",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 754,
+   "fileY": 833,
+   "quickAltY": 399,
+   "noDocSkipY": 1710,
+   "privacyY": 1078,
+   "consentY": 1153,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 108,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "fa",
+   "width": 1280,
+   "homeOverflow": false,
+   "homeHeight": 5244,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 70
+   },
+   "heroVisual": {
+    "x": 51,
+    "y": 138,
+    "w": 642,
+    "h": 512
+   },
+   "docHeadingLine1": "با آنچه دارید",
+   "closingHeadingLine1": "با آنچه دارید",
+   "docHeadingText": "با آنچه دارید شروع کنید.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 196,
+    "y": 152,
+    "w": 352,
+    "h": 456
+   },
+   "h1": 1,
+   "dir": "rtl",
+   "findOverflow": false,
+   "filterCols": 3,
+   "countryW": 345,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 706,
+   "findAxe": "0",
+   "urlAlign": "left",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "خوانش اختیاری با هوش مصنوعی Amazon Bedrock",
+   "aiNoteVisible": false,
+   "aiBody": "خوانش اختیاری با هوش مصنوعی Amazon Bedrockبرای خوانش هوش مصنوعی از صفحهٔ بورسیه، متنی که می‌چسپانید به Amazon Bedrock، یک سرویس شرکت امریکایی Amazon Web Services (AWS)، فرستاده می‌شود. AWS می‌گوید Bedrock این متن را نگه نمی‌دارد و از آن برای آموزش مدل‌ها استفاده نمی‌کند. اطلاعات شخصی خود را نچسپانید",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 769,
+   "fileY": 847,
+   "quickAltY": 414,
+   "noDocSkipY": 1706,
+   "privacyY": 1093,
+   "consentY": 1148,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 108,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "fa",
+   "width": 1440,
+   "homeOverflow": false,
+   "homeHeight": 5333,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 70
+   },
+   "heroVisual": {
+    "x": 100,
+    "y": 138,
+    "w": 674,
+    "h": 512
+   },
+   "docHeadingLine1": "با آنچه دارید",
+   "closingHeadingLine1": "با آنچه دارید",
+   "docHeadingText": "با آنچه دارید شروع کنید.",
+   "floatA": {
+    "x": 628,
+    "y": 148,
+    "w": 146,
+    "h": 54
+   },
+   "floatC": {
+    "x": 88,
+    "y": 292,
+    "w": 146,
+    "h": 54
+   },
+   "card": {
+    "x": 261,
+    "y": 152,
+    "w": 352,
+    "h": 456
+   },
+   "h1": 1,
+   "dir": "rtl",
+   "findOverflow": false,
+   "filterCols": 3,
+   "countryW": 341,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 708,
+   "findAxe": "0",
+   "urlAlign": "left",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "خوانش اختیاری با هوش مصنوعی Amazon Bedrock",
+   "aiNoteVisible": false,
+   "aiBody": "خوانش اختیاری با هوش مصنوعی Amazon Bedrockبرای خوانش هوش مصنوعی از صفحهٔ بورسیه، متنی که می‌چسپانید به Amazon Bedrock، یک سرویس شرکت امریکایی Amazon Web Services (AWS)، فرستاده می‌شود. AWS می‌گوید Bedrock این متن را نگه نمی‌دارد و از آن برای آموزش مدل‌ها استفاده نمی‌کند. اطلاعات شخصی خود را نچسپانید",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 774,
+   "fileY": 853,
+   "quickAltY": 420,
+   "noDocSkipY": 1711,
+   "privacyY": 1098,
+   "consentY": 1154,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 108,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "fa",
+   "width": 1920,
+   "homeOverflow": false,
+   "homeHeight": 5338,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1920,
+    "h": 70
+   },
+   "heroVisual": {
+    "x": 340,
+    "y": 138,
+    "w": 670,
+    "h": 512
+   },
+   "docHeadingLine1": "با آنچه دارید",
+   "closingHeadingLine1": "با آنچه دارید",
+   "docHeadingText": "با آنچه دارید شروع کنید.",
+   "floatA": {
+    "x": 864,
+    "y": 148,
+    "w": 146,
+    "h": 54
+   },
+   "floatC": {
+    "x": 328,
+    "y": 292,
+    "w": 146,
+    "h": 54
+   },
+   "card": {
+    "x": 499,
+    "y": 152,
+    "w": 352,
+    "h": 456
+   },
+   "h1": 1,
+   "dir": "rtl",
+   "findOverflow": false,
+   "filterCols": 3,
+   "countryW": 341,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 708,
+   "findAxe": "0",
+   "urlAlign": "left",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "خوانش اختیاری با هوش مصنوعی Amazon Bedrock",
+   "aiNoteVisible": false,
+   "aiBody": "خوانش اختیاری با هوش مصنوعی Amazon Bedrockبرای خوانش هوش مصنوعی از صفحهٔ بورسیه، متنی که می‌چسپانید به Amazon Bedrock، یک سرویس شرکت امریکایی Amazon Web Services (AWS)، فرستاده می‌شود. AWS می‌گوید Bedrock این متن را نگه نمی‌دارد و از آن برای آموزش مدل‌ها استفاده نمی‌کند. اطلاعات شخصی خود را نچسپانید",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 775,
+   "fileY": 854,
+   "quickAltY": 420,
+   "noDocSkipY": 1712,
+   "privacyY": 1099,
+   "consentY": 1155,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 108,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "ps",
+   "width": 320,
+   "homeOverflow": false,
+   "homeHeight": 8715,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 320,
+    "h": 62
+   },
+   "heroVisual": {
+    "x": 20,
+    "y": 482,
+    "w": 280,
+    "h": 490
+   },
+   "docHeadingLine1": "له هغه څه پیل کړئ",
+   "closingHeadingLine1": "له هغه څه پیل کړئ",
+   "docHeadingText": "له هغه څه پیل کړئ چې لرئ.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 20,
+    "y": 486,
+    "w": 280,
+    "h": 454
+   },
+   "h1": 1,
+   "dir": "rtl",
+   "findOverflow": false,
+   "filterCols": 1,
+   "countryW": 204,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 869,
+   "findAxe": "0",
+   "urlAlign": "left",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "د Amazon Bedrock مصنوعي ځیرکتیا اختیاري لوستنه",
+   "aiNoteVisible": false,
+   "aiBody": "د Amazon Bedrock مصنوعي ځیرکتیا اختیاري لوستنهد بورس د پاڼې د مصنوعي ځیرکتیا لوستنې لپاره، هغه متن چې تاسو یې ورکوئ Amazon Bedrock ته لېږل کېږي، چې د امریکايي شرکت Amazon Web Services (AWS) یو خدمت دی. AWS وايي چې Bedrock دا متن نه ساتي او د ماډلونو د روزنې لپاره یې نه کاروي. شخصي معلومات مه ورکوئ. ",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 756,
+   "fileY": 893,
+   "quickAltY": 353,
+   "noDocSkipY": 2009,
+   "privacyY": 1188,
+   "consentY": 1303,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 128,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "ps",
+   "width": 360,
+   "homeOverflow": false,
+   "homeHeight": 8304,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 62
+   },
+   "heroVisual": {
+    "x": 20,
+    "y": 482,
+    "w": 320,
+    "h": 490
+   },
+   "docHeadingLine1": "له هغه څه پیل کړئ",
+   "closingHeadingLine1": "له هغه څه پیل کړئ",
+   "docHeadingText": "له هغه څه پیل کړئ چې لرئ.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 20,
+    "y": 486,
+    "w": 320,
+    "h": 454
+   },
+   "h1": 1,
+   "dir": "rtl",
+   "findOverflow": false,
+   "filterCols": 1,
+   "countryW": 244,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 835,
+   "findAxe": "0",
+   "urlAlign": "left",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "د Amazon Bedrock مصنوعي ځیرکتیا اختیاري لوستنه",
+   "aiNoteVisible": false,
+   "aiBody": "د Amazon Bedrock مصنوعي ځیرکتیا اختیاري لوستنهد بورس د پاڼې د مصنوعي ځیرکتیا لوستنې لپاره، هغه متن چې تاسو یې ورکوئ Amazon Bedrock ته لېږل کېږي، چې د امریکايي شرکت Amazon Web Services (AWS) یو خدمت دی. AWS وايي چې Bedrock دا متن نه ساتي او د ماډلونو د روزنې لپاره یې نه کاروي. شخصي معلومات مه ورکوئ. ",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 731,
+   "fileY": 876,
+   "quickAltY": 353,
+   "noDocSkipY": 1897,
+   "privacyY": 1136,
+   "consentY": 1251,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 128,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "ps",
+   "width": 390,
+   "homeOverflow": false,
+   "homeHeight": 8165,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 62
+   },
+   "heroVisual": {
+    "x": 20,
+    "y": 487,
+    "w": 350,
+    "h": 490
+   },
+   "docHeadingLine1": "له هغه څه پیل کړئ",
+   "closingHeadingLine1": "له هغه څه پیل کړئ",
+   "docHeadingText": "له هغه څه پیل کړئ چې لرئ.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 20,
+    "y": 491,
+    "w": 350,
+    "h": 454
+   },
+   "h1": 1,
+   "dir": "rtl",
+   "findOverflow": false,
+   "filterCols": 1,
+   "countryW": 274,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 837,
+   "findAxe": "0",
+   "urlAlign": "left",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "د Amazon Bedrock مصنوعي ځیرکتیا اختیاري لوستنه",
+   "aiNoteVisible": false,
+   "aiBody": "د Amazon Bedrock مصنوعي ځیرکتیا اختیاري لوستنهد بورس د پاڼې د مصنوعي ځیرکتیا لوستنې لپاره، هغه متن چې تاسو یې ورکوئ Amazon Bedrock ته لېږل کېږي، چې د امریکايي شرکت Amazon Web Services (AWS) یو خدمت دی. AWS وايي چې Bedrock دا متن نه ساتي او د ماډلونو د روزنې لپاره یې نه کاروي. شخصي معلومات مه ورکوئ. ",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 733,
+   "fileY": 871,
+   "quickAltY": 355,
+   "noDocSkipY": 1872,
+   "privacyY": 1131,
+   "consentY": 1226,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 128,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "ps",
+   "width": 430,
+   "homeOverflow": false,
+   "homeHeight": 7959,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 430,
+    "h": 62
+   },
+   "heroVisual": {
+    "x": 20,
+    "y": 473,
+    "w": 390,
+    "h": 490
+   },
+   "docHeadingLine1": "له هغه څه پیل کړئ",
+   "closingHeadingLine1": "له هغه څه پیل کړئ",
+   "docHeadingText": "له هغه څه پیل کړئ چې لرئ.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 31,
+    "y": 477,
+    "w": 368,
+    "h": 454
+   },
+   "h1": 1,
+   "dir": "rtl",
+   "findOverflow": false,
+   "filterCols": 1,
+   "countryW": 314,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 840,
+   "findAxe": "0",
+   "urlAlign": "left",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "د Amazon Bedrock مصنوعي ځیرکتیا اختیاري لوستنه",
+   "aiNoteVisible": false,
+   "aiBody": "د Amazon Bedrock مصنوعي ځیرکتیا اختیاري لوستنهد بورس د پاڼې د مصنوعي ځیرکتیا لوستنې لپاره، هغه متن چې تاسو یې ورکوئ Amazon Bedrock ته لېږل کېږي، چې د امریکايي شرکت Amazon Web Services (AWS) یو خدمت دی. AWS وايي چې Bedrock دا متن نه ساتي او د ماډلونو د روزنې لپاره یې نه کاروي. شخصي معلومات مه ورکوئ. ",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 716,
+   "fileY": 799,
+   "quickAltY": 339,
+   "noDocSkipY": 1780,
+   "privacyY": 1059,
+   "consentY": 1155,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 128,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "ps",
+   "width": 768,
+   "homeOverflow": false,
+   "homeHeight": 8143,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 70
+   },
+   "heroVisual": {
+    "x": 74,
+    "y": 521,
+    "w": 620,
+    "h": 510
+   },
+   "docHeadingLine1": "له هغه څه پیل کړئ",
+   "closingHeadingLine1": "له هغه څه پیل کړئ",
+   "docHeadingText": "له هغه څه پیل کړئ چې لرئ.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 208,
+    "y": 535,
+    "w": 352,
+    "h": 454
+   },
+   "h1": 1,
+   "dir": "rtl",
+   "findOverflow": false,
+   "filterCols": 2,
+   "countryW": 308,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 779,
+   "findAxe": "0",
+   "urlAlign": "left",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "د Amazon Bedrock مصنوعي ځیرکتیا اختیاري لوستنه",
+   "aiNoteVisible": false,
+   "aiBody": "د Amazon Bedrock مصنوعي ځیرکتیا اختیاري لوستنهد بورس د پاڼې د مصنوعي ځیرکتیا لوستنې لپاره، هغه متن چې تاسو یې ورکوئ Amazon Bedrock ته لېږل کېږي، چې د امریکايي شرکت Amazon Web Services (AWS) یو خدمت دی. AWS وايي چې Bedrock دا متن نه ساتي او د ماډلونو د روزنې لپاره یې نه کاروي. شخصي معلومات مه ورکوئ. ",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 740,
+   "fileY": 814,
+   "quickAltY": 384,
+   "noDocSkipY": 1722,
+   "privacyY": 1062,
+   "consentY": 1138,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 128,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "ps",
+   "width": 1024,
+   "homeOverflow": false,
+   "homeHeight": 5495,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 70
+   },
+   "heroVisual": {
+    "x": 41,
+    "y": 133,
+    "w": 514,
+    "h": 510
+   },
+   "docHeadingLine1": "له هغه څه پیل کړئ",
+   "closingHeadingLine1": "له هغه څه پیل کړئ",
+   "docHeadingText": "له هغه څه پیل کړئ چې لرئ.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 122,
+    "y": 147,
+    "w": 352,
+    "h": 454
+   },
+   "h1": 1,
+   "dir": "rtl",
+   "findOverflow": false,
+   "filterCols": 3,
+   "countryW": 279,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 685,
+   "findAxe": "0",
+   "urlAlign": "left",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "د Amazon Bedrock مصنوعي ځیرکتیا اختیاري لوستنه",
+   "aiNoteVisible": false,
+   "aiBody": "د Amazon Bedrock مصنوعي ځیرکتیا اختیاري لوستنهد بورس د پاڼې د مصنوعي ځیرکتیا لوستنې لپاره، هغه متن چې تاسو یې ورکوئ Amazon Bedrock ته لېږل کېږي، چې د امریکايي شرکت Amazon Web Services (AWS) یو خدمت دی. AWS وايي چې Bedrock دا متن نه ساتي او د ماډلونو د روزنې لپاره یې نه کاروي. شخصي معلومات مه ورکوئ. ",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 752,
+   "fileY": 830,
+   "quickAltY": 396,
+   "noDocSkipY": 1695,
+   "privacyY": 1079,
+   "consentY": 1134,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 108,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "ps",
+   "width": 1280,
+   "homeOverflow": false,
+   "homeHeight": 5402,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 70
+   },
+   "heroVisual": {
+    "x": 51,
+    "y": 138,
+    "w": 642,
+    "h": 510
+   },
+   "docHeadingLine1": "له هغه څه پیل کړئ",
+   "closingHeadingLine1": "له هغه څه پیل کړئ",
+   "docHeadingText": "له هغه څه پیل کړئ چې لرئ.",
+   "floatA": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "floatC": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "card": {
+    "x": 196,
+    "y": 152,
+    "w": 352,
+    "h": 454
+   },
+   "h1": 1,
+   "dir": "rtl",
+   "findOverflow": false,
+   "filterCols": 3,
+   "countryW": 345,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 700,
+   "findAxe": "0",
+   "urlAlign": "left",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "د Amazon Bedrock مصنوعي ځیرکتیا اختیاري لوستنه",
+   "aiNoteVisible": false,
+   "aiBody": "د Amazon Bedrock مصنوعي ځیرکتیا اختیاري لوستنهد بورس د پاڼې د مصنوعي ځیرکتیا لوستنې لپاره، هغه متن چې تاسو یې ورکوئ Amazon Bedrock ته لېږل کېږي، چې د امریکايي شرکت Amazon Web Services (AWS) یو خدمت دی. AWS وايي چې Bedrock دا متن نه ساتي او د ماډلونو د روزنې لپاره یې نه کاروي. شخصي معلومات مه ورکوئ. ",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 767,
+   "fileY": 845,
+   "quickAltY": 411,
+   "noDocSkipY": 1710,
+   "privacyY": 1094,
+   "consentY": 1149,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 108,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "ps",
+   "width": 1440,
+   "homeOverflow": false,
+   "homeHeight": 5448,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 70
+   },
+   "heroVisual": {
+    "x": 100,
+    "y": 138,
+    "w": 674,
+    "h": 510
+   },
+   "docHeadingLine1": "له هغه څه پیل کړئ",
+   "closingHeadingLine1": "له هغه څه پیل کړئ",
+   "docHeadingText": "له هغه څه پیل کړئ چې لرئ.",
+   "floatA": {
+    "x": 628,
+    "y": 148,
+    "w": 146,
+    "h": 54
+   },
+   "floatC": {
+    "x": 88,
+    "y": 292,
+    "w": 146,
+    "h": 54
+   },
+   "card": {
+    "x": 261,
+    "y": 152,
+    "w": 352,
+    "h": 454
+   },
+   "h1": 1,
+   "dir": "rtl",
+   "findOverflow": false,
+   "filterCols": 3,
+   "countryW": 341,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 702,
+   "findAxe": "0",
+   "urlAlign": "left",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "د Amazon Bedrock مصنوعي ځیرکتیا اختیاري لوستنه",
+   "aiNoteVisible": false,
+   "aiBody": "د Amazon Bedrock مصنوعي ځیرکتیا اختیاري لوستنهد بورس د پاڼې د مصنوعي ځیرکتیا لوستنې لپاره، هغه متن چې تاسو یې ورکوئ Amazon Bedrock ته لېږل کېږي، چې د امریکايي شرکت Amazon Web Services (AWS) یو خدمت دی. AWS وايي چې Bedrock دا متن نه ساتي او د ماډلونو د روزنې لپاره یې نه کاروي. شخصي معلومات مه ورکوئ. ",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 772,
+   "fileY": 851,
+   "quickAltY": 417,
+   "noDocSkipY": 1715,
+   "privacyY": 1099,
+   "consentY": 1155,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 108,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "language": "ps",
+   "width": 1920,
+   "homeOverflow": false,
+   "homeHeight": 5453,
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1920,
+    "h": 70
+   },
+   "heroVisual": {
+    "x": 340,
+    "y": 138,
+    "w": 670,
+    "h": 510
+   },
+   "docHeadingLine1": "له هغه څه پیل کړئ",
+   "closingHeadingLine1": "له هغه څه پیل کړئ",
+   "docHeadingText": "له هغه څه پیل کړئ چې لرئ.",
+   "floatA": {
+    "x": 864,
+    "y": 148,
+    "w": 146,
+    "h": 54
+   },
+   "floatC": {
+    "x": 328,
+    "y": 292,
+    "w": 146,
+    "h": 54
+   },
+   "card": {
+    "x": 499,
+    "y": 152,
+    "w": 352,
+    "h": 454
+   },
+   "h1": 1,
+   "dir": "rtl",
+   "findOverflow": false,
+   "filterCols": 3,
+   "countryW": 341,
+   "countryTruncated": false,
+   "selectsTruncated": "",
+   "firstCardTopWithDrawer": 702,
+   "findAxe": "0",
+   "urlAlign": "left",
+   "urlDir": "ltr",
+   "aiState": "hidden",
+   "aiHidden": true,
+   "aiTitle": "د Amazon Bedrock مصنوعي ځیرکتیا اختیاري لوستنه",
+   "aiNoteVisible": false,
+   "aiBody": "د Amazon Bedrock مصنوعي ځیرکتیا اختیاري لوستنهد بورس د پاڼې د مصنوعي ځیرکتیا لوستنې لپاره، هغه متن چې تاسو یې ورکوئ Amazon Bedrock ته لېږل کېږي، چې د امریکايي شرکت Amazon Web Services (AWS) یو خدمت دی. AWS وايي چې Bedrock دا متن نه ساتي او د ماډلونو د روزنې لپاره یې نه کاروي. شخصي معلومات مه ورکوئ. ",
+   "checkOverflow": false,
+   "checkAxe": "0",
+   "formY": 773,
+   "fileY": 852,
+   "quickAltY": 418,
+   "noDocSkipY": 1716,
+   "privacyY": 1100,
+   "consentY": 1156,
+   "prepareOverflow": false,
+   "prepareAxe": "0",
+   "quickAlt": {
+    "hash": "#profile-mount",
+    "view": "tools",
+    "profileVisible": true,
+    "profileTop": 108,
+    "focus": "profile-mount"
+   },
+   "quickAltBack": {
+    "hash": "#/prepare",
+    "view": "tools"
+   },
+   "pageErrors": 0
+  },
+  {
+   "zoom200": true,
+   "language": "en",
+   "width": 1024,
+   "overflow": 0
+  },
+  {
+   "zoom200": true,
+   "language": "en",
+   "width": 1440,
+   "overflow": 0
+  },
+  {
+   "zoom200": true,
+   "language": "fa",
+   "width": 1024,
+   "overflow": 0
+  },
+  {
+   "zoom200": true,
+   "language": "fa",
+   "width": 1440,
+   "overflow": 0
+  },
+  {
+   "zoom200": true,
+   "language": "ps",
+   "width": 1024,
+   "overflow": 0
+  },
+  {
+   "zoom200": true,
+   "language": "ps",
+   "width": 1440,
+   "overflow": 0
+  },
+  {
+   "nav": {
+    "left": 14,
+    "right": 14,
+    "w": 292
+   },
+   "language": "en",
+   "width": 320
+  },
+  {
+   "nav": {
+    "left": 14,
+    "right": 14,
+    "w": 362
+   },
+   "language": "en",
+   "width": 390
+  },
+  {
+   "nav": {
+    "left": 14,
+    "right": 14,
+    "w": 292
+   },
+   "language": "fa",
+   "width": 320
+  },
+  {
+   "nav": {
+    "left": 14,
+    "right": 14,
+    "w": 362
+   },
+   "language": "fa",
+   "width": 390
+  },
+  {
+   "nav": {
+    "left": 14,
+    "right": 14,
+    "w": 292
+   },
+   "language": "ps",
+   "width": 320
+  },
+  {
+   "nav": {
+    "left": 14,
+    "right": 14,
+    "w": 362
+   },
+   "language": "ps",
+   "width": 390
+  }
+ ]
+}

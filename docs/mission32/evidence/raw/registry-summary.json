@@ -1,0 +1,17 @@
+{
+  "count": 317,
+  "pending": 317,
+  "approved": 0,
+  "reviewers": 0,
+  "registryStatus": "PENDING",
+  "worksheetDecision": "PENDING_HUMAN_REVIEW",
+  "paperAria": {
+    "source": "src/home-copy.js",
+    "key": "instrument.paperAria",
+    "en": "Sample academic transcript from Kabul University",
+    "fa": "نمونهٔ ترانسکریپت تحصیلی از دانشگاه کابل",
+    "ps": "د کابل پوهنتون د تحصیلي کارنامې بېلګه",
+    "status": "PENDING",
+    "addedInMission32": true
+  }
+}

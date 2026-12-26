@@ -78,7 +78,17 @@ try {
  check(saved.status === 200, 'optional personal details save once verified and enrolled');
  const details = await (await api('/api/profile/personal', token)).json();
  check(details.givenName === 'Mariam' && details.residenceCountry === 'PK', 'personal details read back');
- check((await (await api('/api/profile/personal', await (await signInWithCredential(auth, googleCredential('google.student@example.test'))).user.getIdToken())).json()).givenName === undefined, 'another account cannot see these details');
+ const other = await signInWithCredential(auth, googleCredential('google.student@example.test'));
+ check((await (await api('/api/profile/personal', await other.user.getIdToken())).json()).givenName === undefined, 'another account cannot see these details');
+ await signOut(auth);
+
+ // ---------- Account switching ----------
+ // The browser tab changes from one account to another; returning to the
+ // first account must find its own private data still intact.
+ const backToEmail = await signInWithEmailAndPassword(auth, email, password);
+ const backToEmailToken = await backToEmail.user.getIdToken();
+ check((await (await api('/api/profile/personal', backToEmailToken)).json()).givenName === 'Mariam', 'switching back restores the first account details');
+ check((await (await api('/api/me', backToEmailToken)).json()).enrolled === true, 'switching accounts keeps the first account enrolled');
  await signOut(auth);
 
  // ---------- Duplicates, wrong passwords, unknown addresses ----------
@@ -138,6 +148,22 @@ try {
  check((await api('/api/erase', token, {method: 'DELETE'})).status === 200, 'data erase succeeds');
  check(Object.keys(await (await api('/api/profile/personal', token)).json()).length === 0, 'erase removes personal details');
  check((await adminAuth.getUser(back.user.uid)).email === email, 'erasing data does not delete the sign-in account');
+
+ // ---------- Expired or revoked session ----------
+ // An old session token must stop working, and the student must be able to
+ // recover by signing in again on the same account.
+ const beforeRevoke = token;
+ // Emulator token timestamps have one-second resolution; make sure the token
+ // was issued before the revocation time.
+ await new Promise(resolve => setTimeout(resolve, 1100));
+ await adminAuth.revokeRefreshTokens(back.user.uid);
+ check((await api('/api/profile/personal', beforeRevoke)).status === 401, 'a revoked session token is refused');
+ check((await api('/api/me', beforeRevoke)).status === 401, 'the capability probe refuses a revoked session');
+ await signOut(auth);
+ const recovered = await signInWithEmailAndPassword(auth, email, 'a brand new pass phrase');
+ const recoveredToken = await recovered.user.getIdToken(true);
+ check((await api('/api/me', recoveredToken)).status === 200, 'a fresh sign-in after session expiry works');
+ check((await (await api('/api/me', recoveredToken)).json()).enrolled === true, 'the recovered session is enrolled again');
  await signOut(auth);
 
  // ---------- Disabled and anonymous accounts never pass ----------

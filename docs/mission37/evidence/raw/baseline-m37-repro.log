@@ -1,0 +1,70 @@
+✖ M35-DEF-01: no static hop count identifies the same real client in both chain shapes (1.078924ms)
+✖ M35-DEF-01: the retired hop setting cannot activate a spoofable or collapsing per-address bucket (0.623677ms)
+✖ M37: an explicit trusted-proxy policy resolves the same real client across mixed chain lengths and ignores forged prefixes (40.28989ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 231.873428
+
+✖ failing tests:
+
+test at tests/mission37-baseline-repro.test.js:44:1
+✖ M35-DEF-01: no static hop count identifies the same real client in both chain shapes (1.078924ms)
+  AssertionError [ERR_ASSERTION]: hops=1: a direct chain resolved "10.25.100.135" instead of 198.51.100.10 or null
+      at TestContext.<anonymous> (file:///tmp/m37-baseline/tests/mission37-baseline-repro.test.js:48:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/mission37-baseline-repro.test.js:53:1
+✖ M35-DEF-01: the retired hop setting cannot activate a spoofable or collapsing per-address bucket (0.623677ms)
+  AssertionError [ERR_ASSERTION]: the retired hop setting is reported
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///tmp/m37-baseline/tests/mission37-baseline-repro.test.js:55:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mission37-baseline-repro.test.js:68:1
+✖ M37: an explicit trusted-proxy policy resolves the same real client across mixed chain lengths and ignores forged prefixes (40.28989ms)
+  AssertionError [ERR_ASSERTION]: the eleventh failure for the same real client is refused even with a new forged prefix
+  
+  401 !== 429
+  
+      at file:///tmp/m37-baseline/tests/mission37-baseline-repro.test.js:81:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async withServer (file:///tmp/m37-baseline/tests/mission37-baseline-repro.test.js:40:6)
+      at async TestContext.<anonymous> (file:///tmp/m37-baseline/tests/mission37-baseline-repro.test.js:74:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 401,
+    expected: 429,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

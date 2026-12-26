@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-12-22T00:09:19.008Z",
+  "deployment": {
+    "id": "dpl_4fnntPsW4pNG4YXgQu5jScniK3bi",
+    "commit": "63e9addd039366ae9a53d259fa089b97cdeb9bde",
+    "state": "READY",
+    "target": null,
+    "url": "https://bursyar-9xwy3sjtq-afghan-hub-s-projects.vercel.app",
+    "branchAlias": "https://bursyar-git-mission24-functional-r-1df0fc-afghan-hub-s-projects.vercel.app",
+    "inspector": "https://vercel.com/afghan-hub-s-projects/bursyar/4fnntPsW4pNG4YXgQu5jScniK3bi",
+    "createdAt": "2026-12-22T00:07:38.450Z",
+    "readyAt": "2026-12-22T00:08:17.637Z",
+    "buildTimeSeconds": 38
+  },
+  "probes": {
+    "deployment": {
+      "root": {
+        "status": 302,
+        "location": "https://vercel.com/sso-api?url=https%3A%2F%2Fbursyar-9xwy3sjtq-afghan-hub-s-projects.vercel.app%2F&nonce=d6746ca22e4dbbbb3ee732df77829f495406953cb02d577ef801973be2168907",
+        "server": "Vercel",
+        "body": "Protected by Vercel Authentication\nTo access this deployment with an authenticated Vercel CLI, run: vercel curl <deployment-url>\nWith an authorized Vercel MCP connection (https://mcp.vercel.com), call web_fetch_vercel_url with url set to the full deployment URL.\n"
+      },
+      "health": {
+        "status": 302,
+        "location": "https://vercel.com/sso-api?url=https%3A%2F%2Fbursyar-9xwy3sjtq-afghan-hub-s-projects.vercel.app%2Fhealth&nonce=8a9507141acdbdd0d169abe4956c049e47d1d12db127435b509605ab3beee628",
+        "server": "Vercel",
+        "body": "Protected by Vercel Authentication\nTo access this deployment with an authenticated Vercel CLI, run: vercel curl <deployment-url>\nWith an authorized Vercel MCP connection (https://mcp.vercel.com), call web_fetch_vercel_url with url set to the full deployment URL.\n"
+      }
+    },
+    "branchAlias": {
+      "root": {
+        "status": 302,
+        "location": "https://vercel.com/sso-api?url=https%3A%2F%2Fbursyar-git-mission24-functional-r-1df0fc-afghan-hub-s-projects.vercel.app%2F&nonce=dd3dadedcffd4742561f5810c0adbbeb547971e052081fb04a4fe1a624cb46a1",
+        "server": "Vercel",
+        "body": "Protected by Vercel Authentication\nTo access this deployment with an authenticated Vercel CLI, run: vercel curl <deployment-url>\nWith an authorized Vercel MCP connection (https://mcp.vercel.com), call web_fetch_vercel_url with url set to the full deployment URL.\n"
+      },
+      "health": {
+        "status": 302,
+        "location": "https://vercel.com/sso-api?url=https%3A%2F%2Fbursyar-git-mission24-functional-r-1df0fc-afghan-hub-s-projects.vercel.app%2Fhealth&nonce=716ee2ea63a5089aa5472d18b96477e6ec4abe76b2b0403b1068e3d49da6e9b3",
+        "server": "Vercel",
+        "body": "Protected by Vercel Authentication\nTo access this deployment with an authenticated Vercel CLI, run: vercel curl <deployment-url>\nWith an authorized Vercel MCP connection (https://mcp.vercel.com), call web_fetch_vercel_url with url set to the full deployment URL.\n"
+      }
+    }
+  }
+}

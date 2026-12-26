@@ -1,12 +1,13 @@
 import {createHash} from 'node:crypto';
 import {OXFORD_CLARENDON} from './source-inventory.js';
-// Limited official-source excerpts rechecked 2026-11-29. This is not a full
+// Limited official-source excerpts re-read live on 2026-12-24; both are still
+// printed word for word (docs/mission34/SCHOLARSHIP-FRESHNESS.md). This is not a full
 // scholarship specification: missing course deadlines/selection rules force an
 // unknown overall result even when both enumerated exclusions are satisfied.
 const deferred='Applicants who hold a deferred graduate offer are not eligible to be considered for this scholarship.';
 const continuing='Current students who will continue to study for the same degree at Oxford in the next year are not eligible for this scholarship.';
 const sourceText=deferred+'\n'+continuing;
-export const defaultCatalog=[{id:'oxford-clarendon-exclusions',title:'Clarendon Fund scholarships (Oxford, graduate)',sourceUrl:OXFORD_CLARENDON,sourceText,sourceDigest:createHash('sha256').update(sourceText).digest('hex'),coverageComplete:false,review:{status:'approved',sourceVerification:'official_source_reviewed',reviewer:'engineering_source_check_not_admissions',reviewedAt:'2026-11-29',expiresAt:'2026-12-30T00:00:00Z'},rules:[
+export const defaultCatalog=[{id:'oxford-clarendon-exclusions',title:'Clarendon Fund scholarships (Oxford, graduate)',languagePolicyId:'oxford-graduate',sourceUrl:OXFORD_CLARENDON,sourceText,sourceDigest:createHash('sha256').update(sourceText).digest('hex'),coverageComplete:false,review:{status:'approved',sourceVerification:'official_source_reviewed',reviewer:'engineering_source_check_not_admissions',reviewedAt:'2026-11-29',reconfirmedAt:'2026-12-24',expiresAt:'2027-01-07T00:00:00Z'},rules:[
  {id:'deferred',type:'boolean_exclusion',field:'deferredOffer',excludedValue:true,sourceExcerpt:deferred},
  {id:'continuing',type:'boolean_exclusion',field:'continuingSameDegree',excludedValue:true,sourceExcerpt:continuing}
 ]}];
@@ -22,6 +23,7 @@ const esopSourceText = [esopDeadline,esopExclusions,esopRank,esopProposal,esopRe
 export const ethEsop2027 = {
  id:'eth-zurich-esop-2027',
  title:'ETH Zurich Excellence Scholarship & Opportunity Programme (Autumn 2027)',
+ languagePolicyId:'eth-zurich-master',
  sourceUrl:'https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html',
  sourceText:esopSourceText,
  sourceDigest:createHash('sha256').update(esopSourceText).digest('hex'),
@@ -45,6 +47,7 @@ const reviewUntil = expiresAt => ({status:'approved',sourceVerification:'officia
 export const reviewedExpansion = [
  {
   id:ubcId,title:'UBC International Scholars Program (2027 undergraduate entry)',
+  languagePolicyId:'ubc-undergraduate',
   sourceUrl:'https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/',
   sourceText:ubcText,sourceDigest:createHash('sha256').update(ubcText).digest('hex'),coverageComplete:false,
   review:reviewUntil('2026-12-02T20:00:00Z'),
@@ -57,7 +60,10 @@ export const reviewedExpansion = [
   id:'cambridge-jameel-phd',title:'Jameel Education Foundation Cambridge Scholarship (PhD)',
   sourceUrl:'https://www.cambridgetrust.org/scholarship/jameel-education-foundation-cambridge-scholarship/',
   sourceText:jameelText,sourceDigest:createHash('sha256').update(jameelText).digest('hex'),coverageComplete:false,
-  review:reviewUntil('2026-12-13T00:00:00Z'),
+  // Re-read live 2026-12-24: still offered to PhD applicants from Afghanistan.
+  // The funding deadline depends on the course and the last one Cambridge prints
+  // for this round is 6 January 2027, so this reading ends with that day.
+  review:{...reviewUntil('2027-01-07T00:00:00Z'),reconfirmedAt:'2026-12-24'},
   rules:[{id:'jameel-phd-and-country',type:'manual_review',sourceExcerpt:jameelText}]
  }
 ];
@@ -68,10 +74,14 @@ const oxfordAfghanWomenExcerpt = 'receive an offer of a place on an eligible mas
 defaultCatalog.push({
  id:'oxford-basij-rasikh-masters',
  title:'Oxford Afghan women’s master’s scholarship',
+ languagePolicyId:'oxford-graduate',
  sourceUrl:oxfordAfghanWomenSource,
  sourceText:oxfordAfghanWomenExcerpt,
  sourceDigest:createHash('sha256').update(oxfordAfghanWomenExcerpt).digest('hex'),
  coverageComplete:false,
+ // Kept as history, deliberately not renewed: on 2026-12-24 the news page still
+ // printed the excerpt but gave no entry year and no deadline, so the award
+ // cannot be shown as currently open.
  review:reviewUntil('2026-12-13T00:00:00Z'),
  rules:[{id:'eligible-oxford-masters-offer',type:'manual_review',sourceExcerpt:oxfordAfghanWomenExcerpt}]
 });
@@ -89,6 +99,9 @@ defaultCatalog.push({
   sourceText: sfuPhdSource,
   sourceDigest: createHash('sha256').update(sfuPhdSource).digest('hex'),
   coverageComplete: false,
+  // The page prints a day and no time zone; by this moment 15 January 2027 is
+  // over everywhere.
+  opportunityEndsAt: '2027-01-16T12:00:00Z',
   review: {
     ...reviewUntil('2027-01-16T00:00:00Z'),
     reviewedAt: '2026-12-11',

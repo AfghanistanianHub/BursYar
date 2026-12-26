@@ -12,6 +12,15 @@ export const MAX_PLAN_BYTES = 32 * 1024;
 export const MAX_PLAN_NOTES = 20;
 export const MAX_PLAN_HISTORY = 40;
 export const MAX_ACTIVE_PLANS = 12;
+// Plans share the owner snapshot with the documents. A single plan is bounded
+// above; this bounds all live plans together so a plan write can never push the
+// snapshot past the storage layer's hard ceiling.
+export const MAX_PLANS_BYTES = 200 * 1024;
+// A deletion is a tombstone another device can still observe. Pruning by count
+// alone would let a long-offline device resurrect a plan the student deleted,
+// so tombstones are kept for a retention window and only trimmed beyond it.
+export const TOMBSTONE_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+export const MAX_TOMBSTONES = 40;
 export const MAX_PLAN_TASKS = 20;
 const TASK_STATES = ['open', 'in_progress', 'done'];
 const TASK_ID = /^task-[a-zA-Z0-9_-]{1,70}$/;

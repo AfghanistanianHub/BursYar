@@ -1,0 +1,1 @@
+{"mode":"LOCAL_AUTH_EMULATOR_SYNTHETIC_ACCOUNTS","checks":40,"linking":"merged_by_firebase","passed":true,"liveFirebaseVerified":false}

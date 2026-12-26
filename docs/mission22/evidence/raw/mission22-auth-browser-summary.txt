@@ -1,0 +1,1 @@
+{"mode":"MISSION22_AUTH_REGRESSION_BROWSER","languages":["en","fa","ps"],"scenarios":["registration-banner-remount-verification-signin","failed-verification-email-resend","server-authoritative-pilot-access","preview-host-inline-note"],"checks":37,"screenshots":20,"passed":true}

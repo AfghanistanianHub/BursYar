@@ -10,6 +10,7 @@ export function mountWorkspaceOverview(root,language='en'){
  const label=document.createElement('p');label.className='workspace-kicker';label.textContent=t.label;
  const title=document.createElement('h2');title.textContent=t.title;
  const intro=document.createElement('p');intro.className='workspace-intro';intro.textContent=t.intro;
+ const dirArrow=()=>{const icon=document.createElement('span');icon.className='bx-dir-icon';icon.setAttribute('aria-hidden','true');icon.textContent='↗';return icon;};
  const grid=document.createElement('div');grid.className='workspace-overview-grid';
  for(const [icon,heading,note,action,target,disclosure] of [
  ['01',t.profile,t.profileNote,t.profileAction,'profile-mount','workspace'],
@@ -19,7 +20,7 @@ export function mountWorkspaceOverview(root,language='en'){
   const number=document.createElement('span');number.className='workspace-card-number';number.textContent=icon;number.setAttribute('aria-hidden','true');
   const h=document.createElement('h3');h.textContent=heading;
   const p=document.createElement('p');p.textContent=note;
-  const a=document.createElement('a');a.href='#'+target;a.textContent=action+' ↗';
+  const a=document.createElement('a');a.href='#'+target;a.append(action+' ',dirArrow());
   a.addEventListener('click',()=>{
    if(disclosure){const details=document.querySelector('details.'+disclosure);if(details)details.open=true;}
    // Focus after the native hash navigation and any disclosure state change.
@@ -34,7 +35,7 @@ export function mountWorkspaceOverview(root,language='en'){
  }
  const links=document.createElement('div');links.className='workspace-shortcuts';
  for(const [text,id,selector] of [[t.discover,'research-explorer-mount','.resources'],[t.local,'local-workflow-mount',null]]){
-  const a=document.createElement('a');a.href='#'+id;a.textContent=text+' ↗';
+  const a=document.createElement('a');a.href='#'+id;a.append(text+' ',dirArrow());
   a.addEventListener('click',()=>{
    if(selector){const panel=document.querySelector(selector);if(panel)panel.open=true;}
    if(id==='local-workflow-mount')document.dispatchEvent(new Event('bursyar:open-offline-workflow'));

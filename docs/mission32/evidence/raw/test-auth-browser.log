@@ -1,0 +1,23 @@
+npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> bursyar-web@1.0.0 test:auth-browser
+> firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth "node verification/auth-experience-browser.mjs"
+
+i  emulators: Starting emulators: auth
+i  emulators: Detected demo project ID "demo-bursyar", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  Running script: node verification/auth-experience-browser.mjs
+i  To verify the email address student.en@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=-eOV63kA9hyZm5aCtMETMYwOlVSSwit0C4Yf28HZ-cTHqjDFh8FO2p&apiKey=fake-api-key&continueUrl=http%3A%2F%2F127.0.0.1%3A5173%2F%23dashboard%2Faccount
+i  To reset the password for student.en@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=resetPassword&lang=en&oobCode=jaZdOxjTGHjaFEIqgRe2enUOm0c1y7XimXVDtV0fgwdZKE4ESSJwUI&apiKey=fake-api-key&continueUrl=http%3A%2F%2F127.0.0.1%3A5173%2F%23dashboard%2Faccount&newPassword=NEW_PASSWORD_HERE
+i  To reset the password for student.en@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=resetPassword&lang=en&oobCode=NIbD1tIP90JWwy-Xv4dHh9qhfi-HrPZMB9RTkW06Uxz01u1g9Esf8n&apiKey=fake-api-key&continueUrl=http%3A%2F%2F127.0.0.1%3A5173%2F%23dashboard%2Faccount&newPassword=NEW_PASSWORD_HERE
+i  To verify the email address student.fa@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=7rQe4QjS9l-ycZeok8lxtW1ehmVs2kz0JRjKJBjpLayBpB6_DR0kEe&apiKey=fake-api-key&continueUrl=http%3A%2F%2F127.0.0.1%3A5173%2F%23dashboard%2Faccount
+i  To reset the password for student.fa@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=resetPassword&lang=en&oobCode=HRx9g2qPKEoTgrIiyNL5PzD-Mb02ZvRGTCmPhwXX2krrbPRS4GKh48&apiKey=fake-api-key&continueUrl=http%3A%2F%2F127.0.0.1%3A5173%2F%23dashboard%2Faccount&newPassword=NEW_PASSWORD_HERE
+i  To reset the password for student.fa@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=resetPassword&lang=en&oobCode=N6j0ByI_l15UWiaZx2Mc9M-rQWjIXcB_D3zRKuO5KfXSJ4WTCcY95w&apiKey=fake-api-key&continueUrl=http%3A%2F%2F127.0.0.1%3A5173%2F%23dashboard%2Faccount&newPassword=NEW_PASSWORD_HERE
+i  To verify the email address student.ps@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=G4zzzOL9gjIHfnxdwgyJDdnud1hnAjwxLWPr93nf6MQpvduajKU10j&apiKey=fake-api-key&continueUrl=http%3A%2F%2F127.0.0.1%3A5173%2F%23dashboard%2Faccount
+i  To reset the password for student.ps@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=resetPassword&lang=en&oobCode=iNWGIuUlfqIPKm_gkN1CYEoJ40i4dipOV1kl_bASs89itqjHpOHJq0&apiKey=fake-api-key&continueUrl=http%3A%2F%2F127.0.0.1%3A5173%2F%23dashboard%2Faccount&newPassword=NEW_PASSWORD_HERE
+i  To reset the password for student.ps@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=resetPassword&lang=en&oobCode=jY44JKm8-A6GGsTFEM2GFnI4mSoMrI9-spheUwsSyOh1MqSR7QOgGu&apiKey=fake-api-key&continueUrl=http%3A%2F%2F127.0.0.1%3A5173%2F%23dashboard%2Faccount&newPassword=NEW_PASSWORD_HERE
+{"mode":"LOCAL_AUTH_EMULATOR_BROWSER","languages":["en","fa","ps"],"viewports":["phone","desktop"],"checks":102,"screenshots":39,"axeScans":24,"passed":true}
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

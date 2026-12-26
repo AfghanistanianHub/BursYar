@@ -1,0 +1,350 @@
+{
+  "startedAt": "2026-12-21T06:11:36.841Z",
+  "checks": [
+    {
+      "name": "disposable inbox ready for synthetic hosted identity",
+      "pass": true,
+      "detail": {
+        "domain": "euploading.com"
+      }
+    },
+    {
+      "name": "preview-style host shows inline Google note and keeps email form",
+      "pass": true
+    },
+    {
+      "name": "preview-style host leaves global action status quiet",
+      "pass": true
+    },
+    {
+      "name": "hosted registration opens dashboard with closed account menu",
+      "pass": true
+    },
+    {
+      "name": "hosted registration shows visible confirmation banner without opening menu",
+      "pass": true,
+      "detail": {
+        "sawLoadingWhileCaptured": true
+      }
+    },
+    {
+      "name": "hosted verification email delivered",
+      "pass": true,
+      "detail": {
+        "from": "noreply@afghanistanian-scholarships.firebaseapp.com",
+        "subject": "Verify your email for BursYar"
+      }
+    },
+    {
+      "name": "hosted verification email link extracted",
+      "pass": true,
+      "detail": {
+        "linkHost": "afghanistanian-scholarships.firebaseapp.com"
+      }
+    },
+    {
+      "name": "hosted verification code accepted by Firebase",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "hosted verification shows Account verified",
+      "pass": true
+    },
+    {
+      "name": "hosted verified account is refused pilot access by the server",
+      "pass": true
+    },
+    {
+      "name": "hosted sign-out closes the dashboard",
+      "pass": true
+    },
+    {
+      "name": "hosted wrong credentials show the localized message and clear the password",
+      "pass": true
+    },
+    {
+      "name": "hosted sign-in opens dashboard with account menu closed",
+      "pass": true
+    },
+    {
+      "name": "hosted sign-in outcome is visible without opening the menu",
+      "pass": true
+    },
+    {
+      "name": "hosted sign-in does not imply pilot authorization",
+      "pass": true
+    },
+    {
+      "name": "hosted second sign-out closes the dashboard",
+      "pass": true
+    },
+    {
+      "name": "no page errors during hosted browser flow",
+      "pass": true
+    }
+  ],
+  "screenshots": [
+    "hosted-01-registration-visible-banner.png",
+    "hosted-02-account-verified-not-enrolled.png",
+    "hosted-03-account-menu-verified-not-enrolled.png",
+    "hosted-04-signed-out.png",
+    "hosted-05-wrong-credentials.png",
+    "hosted-06-sign-in-successful-not-enrolled.png",
+    "hosted-07-signed-out-after-sign-in.png"
+  ],
+  "identity": {
+    "kind": "synthetic-disposable",
+    "domain": "euploading.com"
+  },
+  "host": {
+    "kind": "local-preview-style-host",
+    "example": "http://preview.m22.test:<port>",
+    "serves": "production build",
+    "api": "same-origin proxy to Render review backend"
+  },
+  "verificationEmail": {
+    "received": true,
+    "from": "noreply@afghanistanian-scholarships.firebaseapp.com",
+    "subject": "Verify your email for BursYar",
+    "linkHost": "afghanistanian-scholarships.firebaseapp.com"
+  },
+  "pageErrors": [],
+  "proxy": [
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "ms": 231,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/profile",
+      "method": "GET",
+      "status": 403,
+      "ms": 296,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/language",
+      "method": "GET",
+      "status": 403,
+      "ms": 264,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/qualification",
+      "method": "GET",
+      "status": 403,
+      "ms": 360,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/documents",
+      "method": "GET",
+      "status": 403,
+      "ms": 359,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/profile",
+      "method": "GET",
+      "status": 403,
+      "ms": 112,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/profile",
+      "method": "GET",
+      "status": 403,
+      "ms": 109,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/language",
+      "method": "GET",
+      "status": 403,
+      "ms": 109,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/profile",
+      "method": "GET",
+      "status": 403,
+      "ms": 132,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "ms": 131,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/qualification",
+      "method": "GET",
+      "status": 403,
+      "ms": 132,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/documents",
+      "method": "GET",
+      "status": 403,
+      "ms": 135,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/profile",
+      "method": "GET",
+      "status": 403,
+      "ms": 102,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/profile",
+      "method": "GET",
+      "status": 403,
+      "ms": 127,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/profile",
+      "method": "GET",
+      "status": 403,
+      "ms": 99,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/profile",
+      "method": "GET",
+      "status": 403,
+      "ms": 94,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/profile",
+      "method": "GET",
+      "status": 403,
+      "ms": 199,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/qualification",
+      "method": "GET",
+      "status": 403,
+      "ms": 202,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "ms": 206,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/language",
+      "method": "GET",
+      "status": 403,
+      "ms": 287,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/documents",
+      "method": "GET",
+      "status": 403,
+      "ms": 287,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/profile",
+      "method": "GET",
+      "status": 403,
+      "ms": 93,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/profile",
+      "method": "GET",
+      "status": 403,
+      "ms": 101,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/profile",
+      "method": "GET",
+      "status": 403,
+      "ms": 93,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "ms": 91,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/profile",
+      "method": "GET",
+      "status": 403,
+      "ms": 107,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/qualification",
+      "method": "GET",
+      "status": 403,
+      "ms": 104,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/documents",
+      "method": "GET",
+      "status": 403,
+      "ms": 131,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/language",
+      "method": "GET",
+      "status": 403,
+      "ms": 138,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "ms": 126,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/profile",
+      "method": "GET",
+      "status": 403,
+      "ms": 121,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/profile",
+      "method": "GET",
+      "status": 403,
+      "ms": 100,
+      "originForwarded": false
+    },
+    {
+      "path": "/api/profile",
+      "method": "GET",
+      "status": 403,
+      "ms": 111,
+      "originForwarded": false
+    }
+  ],
+  "finishedAt": "2026-12-21T06:11:47.973Z",
+  "passed": true
+}

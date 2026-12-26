@@ -33,7 +33,8 @@ only after a revision compare-and-swap commits. Conflicts retry at most three
 times; network failures never automatically retry a mutation. Export reads one
 snapshot. Upstream response errors are replaced by a generic document error.
 
-The existing ten-document, 12 KB text and twenty-history limits remain. State is
+The existing ten-document, twenty-history and text limits remain (12 KB for TXT;
+up to 48 KB for locally extracted PDF/image text since Mission 24). State is
 bounded to 1 MiB; RPC responses and body reads have size/deadline limits. Keys
 are sent only in headers to HTTPS Supabase project endpoints, with redirects
 rejected. No Firebase token is forwarded to Supabase. Private state is not

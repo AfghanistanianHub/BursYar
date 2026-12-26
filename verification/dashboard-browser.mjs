@@ -9,6 +9,7 @@ import {DocumentStore} from '../engine/documents.js';
 import {createInferenceServer} from '../engine/http.js';
 import {createScholarshipCatalog} from '../engine/deterministic.js';
 import {defaultCatalog} from '../engine/default-catalog.js';
+import {researchScholarships} from '../src/research-catalog.js';
 
 const server = await createServer({server:{host:'127.0.0.1',port:0}});
 await server.listen();
@@ -79,7 +80,7 @@ try {
     export async function signIn(){update({uid:${JSON.stringify(student)}});}
     export async function signOut(){update(null);}
     export async function getInferenceToken(){if(!user)throw Error('Sign in required');return user.uid;}
-    export async function getAccountCapability(){return {authenticated:!!user,enrolled:!!user,enrollment:user?'pilot':'closed_pilot'};}
+    export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:!!user,enrolled:!!user,enrollment:user?'pilot':'closed_pilot'};}
     export function keepSignedIn(){return false;}
     export function setKeepSignedIn(){}
   `;
@@ -110,7 +111,7 @@ try {
   await expect(page.locator('#top')).toBeVisible();
   await expect(page.locator('#documents-mount')).toBeHidden();
   if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
-  await page.locator('#account-controls button').first().click();
+  await page.locator('#account-controls button.bx-auth-primary').first().click();
   const dashboard = page.locator('#student-dashboard');
   try {
     await expect(dashboard.getByRole('heading',{name:'Documents & profile',exact:true})).toBeVisible();
@@ -186,20 +187,46 @@ try {
   await expect(dashboard.getByText('1 saved document',{exact:true})).toBeVisible();
   await expect(dashboard.getByRole('link',{name:'Open assessments'})).toBeVisible();
 
+  // The saved list belongs to the account, not to the browser: a guest list in
+  // the same storage must not appear in the signed-in Saved scholarships view.
+  const guestSaved = [researchScholarships[1].id];
+  await page.evaluate(ids => localStorage.setItem('bursyar:research-saved:v1', JSON.stringify(ids)), guestSaved);
   await dashboard.getByRole('link',{name:'Saved scholarships',exact:true}).click();
   await expect(dashboard.getByText('No saved scholarships yet',{exact:true})).toBeVisible();
   await dashboard.getByRole('link',{name:'Browse scholarships'}).click();
   await expect(page.locator('#research-explorer')).toBeVisible();
-  await page.locator('[data-research-save]').first().click();
+  const saveControl = page.locator('[data-research-save]').first();
+  const savedId = await saveControl.getAttribute('data-research-save');
+  await saveControl.click();
   await page.locator('#dashboard-entry').click();
   await expect(dashboard.getByText('1 saved scholarship',{exact:true})).toBeVisible();
   await dashboard.getByRole('link',{name:'Saved scholarships',exact:true}).click();
+  await expect(dashboard.locator('.dashboard-saved-list li')).toHaveCount(1);
+  const savedState = await page.evaluate(uid => ({
+    account: JSON.parse(localStorage.getItem('bursyar:research-saved:v1:account:' + encodeURIComponent(uid)) ?? '[]'),
+    guest: JSON.parse(localStorage.getItem('bursyar:research-saved:v1') ?? '[]')
+  }), student);
+  assert.deepEqual(savedState.account, [savedId], 'the signed-in save is persisted under the account');
+  assert.deepEqual(savedState.guest, guestSaved, 'the guest list must not leak into the account list');
+  await page.reload();
+  await expect(page.locator('#top')).toBeVisible();
+  if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
+  await page.locator('#account-controls button.bx-auth-primary').first().click();
   await expect(dashboard.locator('.dashboard-saved-list li')).toHaveCount(1);
 
   await dashboard.getByRole('link',{name:'Assessments',exact:true}).click();
   await expect(dashboard.locator('#local-assessment')).toBeVisible();
   await page.goBack();
   await expect(dashboard.locator('.dashboard-saved-list li')).toHaveCount(1);
+  await dashboard.locator('[data-saved-clear]').click();
+  await expect(dashboard.getByText('No saved scholarships yet',{exact:true})).toBeVisible();
+  await expect(dashboard.locator('.dashboard-saved-empty a')).toBeFocused();
+  const clearedState = await page.evaluate(uid => ({
+    account: JSON.parse(localStorage.getItem('bursyar:research-saved:v1:account:' + encodeURIComponent(uid)) ?? '[]'),
+    guest: JSON.parse(localStorage.getItem('bursyar:research-saved:v1') ?? '[]')
+  }), student);
+  assert.deepEqual(clearedState.account, [], 'deleting the saved list clears the account copy');
+  assert.deepEqual(clearedState.guest, guestSaved, 'deleting the account list leaves the guest list unchanged');
 
   await dashboard.getByRole('link',{name:'Dashboard',exact:true}).click();
   assert.equal(await dashboard.locator('h1').evaluate(el=>getComputedStyle(el).fontWeight),'400');
@@ -233,6 +260,9 @@ try {
   // Both reviewed exclusions are unknown: the profile never stated them, and an
   // unstated exclusion is missing evidence, never an ineligibility finding.
   await expect(plan.locator('.dashboard-plan-barriers > li')).toHaveCount(2);
+  // Language guidance is a separate preparation list, never a requirement barrier.
+  await expect(plan.locator('.dashboard-plan-guidance-list > li')).toHaveCount(1);
+  await expect(plan.locator('.dashboard-plan-guidance')).toContainText('Qualification and language actions');
   await expect(plan.locator('.dashboard-plan-barriers > li').first().locator('blockquote')).toContainText('deferred graduate offer');
   await expect(plan.getByText('Evidence needed: offer or enrolment document',{exact:false}).first()).toBeVisible();
   // The card and every barrier behind it point at the same official page.
@@ -246,8 +276,8 @@ try {
   await expect(plan.getByText('The counts cover the requirements reviewed', {exact:false})).toBeVisible();
   await expect(plan.locator('.dashboard-plan-scope')).toContainText('Needs Review');
   // Recording a preparation step is a device note; it must survive a reload.
-  await plan.locator('.dashboard-plan-step input').first().check();
-  await expect(dashboard.locator('.dashboard-plan-progress')).toContainText('1 / 2');
+  await plan.locator('.dashboard-plan-barriers .dashboard-plan-step input').first().check();
+  await expect(dashboard.locator('.dashboard-plan-progress')).toContainText('1 / 3');
   await expect(planSteps.first().getByText('Your next step', {exact:true})).toBeVisible();
   await expect(planSteps.last().getByText('Your next step', {exact:true})).toBeHidden();
   // Only the recorded step may read as done; the other barrier stays open.
@@ -257,9 +287,9 @@ try {
   await page.reload();
   await expect(page.locator('#top')).toBeVisible();
   if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
-  await page.locator('#account-controls button').first().click();
+  await page.locator('#account-controls button.bx-auth-primary').first().click();
   await expect(dashboard.locator('.dashboard-plan-card')).toHaveCount(1);
-  await expect(dashboard.locator('.dashboard-plan-step input').last()).toBeChecked();
+  await expect(dashboard.locator('.dashboard-plan-barriers .dashboard-plan-step input').last()).toBeChecked();
   await expect(dashboard.locator('.dashboard-plan-barriers > li').first().getByText('Your next step', {exact:true})).toBeVisible();
   // The record is an application tracker, not only an evaluation: a recorded
   // deadline, a self-reported status and the student's own notes are persisted
@@ -277,7 +307,7 @@ try {
   await page.reload();
   await expect(page.locator('#top')).toBeVisible();
   if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
-  await page.locator('#account-controls button').first().click();
+  await page.locator('#account-controls button.bx-auth-primary').first().click();
   await expect(dashboard.locator('.dashboard-plan-field select')).toHaveValue('submitted');
   await expect(dashboard.locator('.dashboard-plan-deadline-value')).toContainText('2026');
   await expect(dashboard.locator('.dashboard-plan-note-list')).toContainText('Ask admissions about the transcript scale');
@@ -300,7 +330,7 @@ try {
   await pageB.goto(url+'/#dashboard/documents');
   await expect(pageB.locator('#top')).toBeVisible();
   if (!(await pageB.locator('.site details.account').evaluate(el => el.open))) await pageB.locator('.site .account summary').click();
-  await pageB.locator('#account-controls button').first().click();
+  await pageB.locator('#account-controls button.bx-auth-primary').first().click();
   const dashboardB = pageB.locator('#student-dashboard');
   try {
    await expect(dashboardB.getByRole('heading',{name:'Documents & profile',exact:true})).toBeVisible();
@@ -314,12 +344,12 @@ try {
   await expect(dashboardB.locator('.dashboard-plan-deadline-value')).toContainText('2026');
   await expect(dashboardB.locator('.dashboard-plan-note-list')).toContainText('Ask admissions about the transcript scale');
   // The other device records the second step; the account must keep both.
-  await dashboardB.locator('.dashboard-plan-step input').first().check();
+  await dashboardB.locator('.dashboard-plan-barriers .dashboard-plan-step input').first().check();
   await dashboardB.getByRole('button',{name:'Sync now'}).click();
   await expect(dashboardB.locator('.dashboard-plan-status')).toHaveText('Account synced.');
   await dashboard.getByRole('button',{name:'Sync now'}).click();
-  await expect(dashboard.locator('.dashboard-plan-progress')).toContainText('2 / 2');
-  assert.deepEqual(await dashboard.locator('.dashboard-plan-step input').evaluateAll(nodes => nodes.map(node => node.checked)), [true,true]);
+  await expect(dashboard.locator('.dashboard-plan-progress')).toContainText('2 / 3');
+  assert.deepEqual(await dashboard.locator('.dashboard-plan-barriers .dashboard-plan-step input').evaluateAll(nodes => nodes.map(node => node.checked)), [true,true]);
   await expect(dashboard.locator('.dashboard-plan-note-list')).toContainText('Ask admissions about the transcript scale');
   // The home ledger counts the durable plan, not only this session's analysis.
   await dashboard.getByRole('link',{name:'Dashboard',exact:true}).click();
@@ -350,7 +380,7 @@ try {
   await pageB.reload();
   await expect(pageB.locator('#top')).toBeVisible();
   if (!(await pageB.locator('.site details.account').evaluate(el => el.open))) await pageB.locator('.site .account summary').click();
-  await pageB.locator('#account-controls button').first().click();
+  await pageB.locator('#account-controls button.bx-auth-primary').first().click();
   await pulled;
   await expect.poll(async () => {
    if (await dashboardB.locator('.dashboard-plan-card').count() === 0) return 0;
@@ -393,7 +423,7 @@ try {
   await expect(page.locator('#open-source')).not.toHaveAttribute('href', /.+/);
   unavailable = false;
   if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
-  await page.locator('#account-controls button').first().click();
+  await page.locator('#account-controls button.bx-auth-primary').first().click();
   await expect(dashboard).toBeVisible();
   const reviewedUrl = 'https://example.edu/graduate/award';
   await dashboard.getByRole('link',{name:'Assessments',exact:true}).click();
@@ -418,7 +448,7 @@ try {
   await page.reload();
   await expect(page.locator('#top')).toBeVisible();
   if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
-  await page.locator('#account-controls button').first().click();
+  await page.locator('#account-controls button.bx-auth-primary').first().click();
   await expect(sourcePlan).toHaveCount(1);
   catalogNow = Date.parse('2026-12-11T12:00:00Z');
   await dashboard.getByRole('button',{name:'Load reviewed scholarships'}).click();
@@ -433,7 +463,7 @@ try {
   await page.reload();
   await expect(page.locator('#top')).toBeVisible();
   if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
-  await page.locator('#account-controls button').first().click();
+  await page.locator('#account-controls button.bx-auth-primary').first().click();
   await expect(sfuPlan.locator('.dashboard-plan-barriers > li')).toHaveCount(3);
 
   const noDocumentStudent = 'dashboard-no-document-student';
@@ -443,7 +473,7 @@ try {
   await noDocumentPage.route('**/api/**', proxy);
   await noDocumentPage.goto(url+'/#dashboard/documents');
   if (!(await noDocumentPage.locator('.site details.account').evaluate(el => el.open))) await noDocumentPage.locator('.site .account summary').click();
-  await noDocumentPage.locator('#account-controls button').first().click();
+  await noDocumentPage.locator('#account-controls button.bx-auth-primary').first().click();
   const noDocumentDashboard = noDocumentPage.locator('#student-dashboard');
   await expect(noDocumentDashboard.getByRole('heading',{name:'Documents & profile',exact:true})).toBeVisible();
   await noDocumentDashboard.locator('#profile-degree').selectOption('master');
@@ -474,7 +504,7 @@ try {
   await expect(noDocumentDashboard.locator('.dashboard-plan-status')).toHaveText('Account synced.');
   await noDocumentPage.reload();
   if (!(await noDocumentPage.locator('.site details.account').evaluate(el => el.open))) await noDocumentPage.locator('.site .account summary').click();
-  await noDocumentPage.locator('#account-controls button').first().click();
+  await noDocumentPage.locator('#account-controls button.bx-auth-primary').first().click();
   await expect(noDocumentPlan.locator('.dashboard-plan-progress')).toContainText('1 / 3');
   await expect(noDocumentPlan.locator('.dashboard-plan-step input:checked')).toHaveCount(1);
   assert.equal(documents.list(noDocumentStudent).length,0);
@@ -485,7 +515,7 @@ try {
   await freshPage.route('**/api/**', proxy);
   await freshPage.goto(url+'/#dashboard/assessments');
   if (!(await freshPage.locator('.site details.account').evaluate(el => el.open))) await freshPage.locator('.site .account summary').click();
-  await freshPage.locator('#account-controls button').first().click();
+  await freshPage.locator('#account-controls button.bx-auth-primary').first().click();
   const freshPlan = freshPage.locator('.dashboard-plan-card').filter({hasText:'Simon Fraser University'});
   await expect(freshPlan.locator('.dashboard-plan-progress')).toContainText('1 / 3');
   await expect(freshPlan.locator('.dashboard-plan-step input:checked')).toHaveCount(1);

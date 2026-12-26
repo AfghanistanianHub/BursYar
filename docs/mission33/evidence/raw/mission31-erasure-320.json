@@ -1,0 +1,307 @@
+{
+  "mode": "BROWSER_REAL_LOCAL_API_MOCK_IDENTITY_SYNTHETIC_ACCOUNT",
+  "width": 320,
+  "height": 720,
+  "languages": [
+    "en",
+    "fa",
+    "ps"
+  ],
+  "passed": true,
+  "cases": [
+    {
+      "language": "en",
+      "width": 320,
+      "id": "erase-accepted",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "id": "no-horizontal-overflow",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "id": "prompt-within-viewport",
+      "pass": true,
+      "detail": "{\"x\":16,\"y\":147.453125,\"width\":288,\"height\":761.625}"
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "id": "text-direction",
+      "pass": true,
+      "detail": "{\"html\":\"ltr\",\"prompt\":\"ltr\",\"gap\":16}"
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "id": "two-accessible-buttons",
+      "pass": true,
+      "detail": "[{\"name\":\"Keep and sync to my account\",\"tag\":\"BUTTON\",\"width\":250,\"height\":73.5,\"disabled\":false,\"tabIndex\":0,\"outlined\":\"none\"},{\"name\":\"Discard local saved scholarships\",\"tag\":\"BUTTON\",\"width\":250,\"height\":73.5,\"disabled\":false,\"tabIndex\":0,\"outlined\":\"none\"}]"
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "id": "buttons-fit-320",
+      "pass": true,
+      "detail": "[[250,73.5],[250,73.5]]"
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "id": "prompt-auto-focus-heading",
+      "pass": true,
+      "detail": "{\"id\":\"dashboard-saved-reconcile-title\",\"tag\":\"H3\",\"text\":\"Saved scholarships need your choice\"}"
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "id": "focus-order-keep-then-discard",
+      "pass": true,
+      "detail": "[\"keep\",\"discard\"]"
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "id": "focused-choice-has-visible-ring",
+      "pass": true,
+      "detail": "{\"outline\":\"solid\",\"width\":\"2px\",\"ring\":\"rgba(21, 32, 43, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "id": "erasure-date-localized",
+      "pass": true,
+      "detail": "expected \"Dec 24, 2026, 4:51 AM\" in Your account data was erased on the server on Dec 24, 2026, 4:51 AM. This device still has saved scholarships that are not on the server. We cannot tell whether"
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "id": "date-digits",
+      "pass": true,
+      "detail": "Your account data was erased on the server on Dec 24, 2026, 4:51 AM. This device still has saved scholarships that are not on the server. We cannot tell whether"
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "id": "no-write-before-choice",
+      "pass": true,
+      "detail": "server=[]"
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "id": "discard-keeps-account-erased",
+      "pass": true,
+      "detail": "ids=[]"
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "id": "no-console-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "language": "fa",
+      "width": 320,
+      "id": "erase-accepted",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "language": "fa",
+      "width": 320,
+      "id": "no-horizontal-overflow",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "language": "fa",
+      "width": 320,
+      "id": "prompt-within-viewport",
+      "pass": true,
+      "detail": "{\"x\":16,\"y\":155.078125,\"width\":288,\"height\":733.875}"
+    },
+    {
+      "language": "fa",
+      "width": 320,
+      "id": "text-direction",
+      "pass": true,
+      "detail": "{\"html\":\"rtl\",\"prompt\":\"rtl\",\"gap\":16}"
+    },
+    {
+      "language": "fa",
+      "width": 320,
+      "id": "two-accessible-buttons",
+      "pass": true,
+      "detail": "[{\"name\":\"نگه داشتن و همگام‌سازی با حساب من\",\"tag\":\"BUTTON\",\"width\":250,\"height\":81,\"disabled\":false,\"tabIndex\":0,\"outlined\":\"none\"},{\"name\":\"حذف بورسیه‌های ذخیره‌شدهٔ محلی\",\"tag\":\"BUTTON\",\"width\":247,\"height\":52.5,\"disabled\":false,\"tabIndex\":0,\"outlined\":\"none\"}]"
+    },
+    {
+      "language": "fa",
+      "width": 320,
+      "id": "buttons-fit-320",
+      "pass": true,
+      "detail": "[[250,81],[247,52.5]]"
+    },
+    {
+      "language": "fa",
+      "width": 320,
+      "id": "prompt-auto-focus-heading",
+      "pass": true,
+      "detail": "{\"id\":\"dashboard-saved-reconcile-title\",\"tag\":\"H3\",\"text\":\"بورسیه‌های ذخیره‌شده به انتخاب شما نیاز دارند\"}"
+    },
+    {
+      "language": "fa",
+      "width": 320,
+      "id": "focus-order-keep-then-discard",
+      "pass": true,
+      "detail": "[\"keep\",\"discard\"]"
+    },
+    {
+      "language": "fa",
+      "width": 320,
+      "id": "focused-choice-has-visible-ring",
+      "pass": true,
+      "detail": "{\"outline\":\"solid\",\"width\":\"2px\",\"ring\":\"rgba(21, 32, 43, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "language": "fa",
+      "width": 320,
+      "id": "erasure-date-localized",
+      "pass": true,
+      "detail": "expected \"۳ جدی ۱۴۰۵، ۴:۵۱\" in اطلاعات حساب شما در تاریخ ۳ جدی ۱۴۰۵، ۴:۵۱ در سرور حذف شد. این دستگاه هنوز بورسیه‌های ذخیره‌شده‌ای دارد که در سرور نیستند. نمی‌توانیم تشخیص دهیم که پیش از آن حذ"
+    },
+    {
+      "language": "fa",
+      "width": 320,
+      "id": "date-digits",
+      "pass": true,
+      "detail": "اطلاعات حساب شما در تاریخ ۳ جدی ۱۴۰۵، ۴:۵۱ در سرور حذف شد. این دستگاه هنوز بورسیه‌های ذخیره‌شده‌ای دارد که در سرور نیستند. نمی‌توانیم تشخیص دهیم که پیش از آن حذ"
+    },
+    {
+      "language": "fa",
+      "width": 320,
+      "id": "no-write-before-choice",
+      "pass": true,
+      "detail": "server=[]"
+    },
+    {
+      "language": "fa",
+      "width": 320,
+      "id": "discard-keeps-account-erased",
+      "pass": true,
+      "detail": "ids=[]"
+    },
+    {
+      "language": "fa",
+      "width": 320,
+      "id": "no-console-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "language": "ps",
+      "width": 320,
+      "id": "erase-accepted",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "language": "ps",
+      "width": 320,
+      "id": "no-horizontal-overflow",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "language": "ps",
+      "width": 320,
+      "id": "prompt-within-viewport",
+      "pass": true,
+      "detail": "{\"x\":16,\"y\":155.078125,\"width\":288,\"height\":838.3125}"
+    },
+    {
+      "language": "ps",
+      "width": 320,
+      "id": "text-direction",
+      "pass": true,
+      "detail": "{\"html\":\"rtl\",\"prompt\":\"rtl\",\"gap\":16}"
+    },
+    {
+      "language": "ps",
+      "width": 320,
+      "id": "two-accessible-buttons",
+      "pass": true,
+      "detail": "[{\"name\":\"ساتل او له حساب سره همغږي کول\",\"tag\":\"BUTTON\",\"width\":250,\"height\":88.59375,\"disabled\":false,\"tabIndex\":0,\"outlined\":\"none\"},{\"name\":\"محلي ساتل شوي بورسونه ړنګول\",\"tag\":\"BUTTON\",\"width\":246,\"height\":56.296875,\"disabled\":false,\"tabIndex\":0,\"outlined\":\"none\"}]"
+    },
+    {
+      "language": "ps",
+      "width": 320,
+      "id": "buttons-fit-320",
+      "pass": true,
+      "detail": "[[250,88.59375],[246,56.296875]]"
+    },
+    {
+      "language": "ps",
+      "width": 320,
+      "id": "prompt-auto-focus-heading",
+      "pass": true,
+      "detail": "{\"id\":\"dashboard-saved-reconcile-title\",\"tag\":\"H3\",\"text\":\"ساتل شوي بورسونه ستاسو انتخاب ته اړتیا لري\"}"
+    },
+    {
+      "language": "ps",
+      "width": 320,
+      "id": "focus-order-keep-then-discard",
+      "pass": true,
+      "detail": "[\"keep\",\"discard\"]"
+    },
+    {
+      "language": "ps",
+      "width": 320,
+      "id": "focused-choice-has-visible-ring",
+      "pass": true,
+      "detail": "{\"outline\":\"solid\",\"width\":\"2px\",\"ring\":\"rgba(21, 32, 43, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "language": "ps",
+      "width": 320,
+      "id": "erasure-date-localized",
+      "pass": true,
+      "detail": "expected \"۳ مرغومی ۱۴۰۵، ۰۴:۵۱\" in ستاسو د حساب معلومات په سرور کې په ۳ مرغومی ۱۴۰۵، ۰۴:۵۱ نېټه ړنګ شول. په دې وسیله کې لا هغه ساتل شوي بورسونه شته چې په سرور کې نشته. موږ نشو کولی وپېژنو چې دوی "
+    },
+    {
+      "language": "ps",
+      "width": 320,
+      "id": "date-digits",
+      "pass": true,
+      "detail": "ستاسو د حساب معلومات په سرور کې په ۳ مرغومی ۱۴۰۵، ۰۴:۵۱ نېټه ړنګ شول. په دې وسیله کې لا هغه ساتل شوي بورسونه شته چې په سرور کې نشته. موږ نشو کولی وپېژنو چې دوی "
+    },
+    {
+      "language": "ps",
+      "width": 320,
+      "id": "no-write-before-choice",
+      "pass": true,
+      "detail": "server=[]"
+    },
+    {
+      "language": "ps",
+      "width": 320,
+      "id": "discard-keeps-account-erased",
+      "pass": true,
+      "detail": "ids=[]"
+    },
+    {
+      "language": "ps",
+      "width": 320,
+      "id": "no-console-errors",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

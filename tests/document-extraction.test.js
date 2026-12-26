@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {extractDocumentText} from '../src/document-extraction.js';
+import {extractDocumentText,progressSummary} from '../src/document-extraction.js';
 const file=(name,bytes,advertisedSize)=>({name,size:advertisedSize??bytes.length,arrayBuffer:async()=>Uint8Array.from(bytes).buffer});
 const txt=(name,text)=>file(name,new TextEncoder().encode(text));
 const pdf=(text='hello')=>file('transcript.pdf',new TextEncoder().encode('%PDF-'+text));
@@ -36,7 +36,7 @@ test('PDF readable text remains bounded and does not require OCR or contact infe
  assert.equal(ocrCalls,0);assert.equal(destroyed,true);
 });
 test('PDF page limits and malformed PDF fail before saving',async()=>{
- await assert.rejects(()=>extractDocumentText(pdf(),{pdfLoader:async()=>({GlobalWorkerOptions:{},getDocument:()=>({promise:Promise.resolve({numPages:6,destroy:async()=>{}})})})}),e=>e.code==='pdfPageLimit');
+ await assert.rejects(()=>extractDocumentText(pdf(),{pdfLoader:async()=>({GlobalWorkerOptions:{},getDocument:()=>({promise:Promise.resolve({numPages:51,destroy:async()=>{}})})})}),e=>e.code==='pdfPageLimit');
  await assert.rejects(()=>extractDocumentText(pdf(),{pdfLoader:async()=>{throw Error('offline')}}),e=>e.code==='extractionUnavailable');
 });
 test('OCR is local-only, bounded, worker is terminated on success and failure',async()=>{
@@ -79,7 +79,15 @@ test('scanned PDF pages use bounded local OCR in the selected language and alway
  }});
  try{
   const result=await extractDocumentText(pdf('synthetic'),{pdfLoader,ocrLoader,ocrLanguage:'pus'});
-  assert.deepEqual(result,{text:'Degree: master\nGPA: 4.2/5',method:'local_pdf_text_or_ocr'});
+  assert.equal(result.text,'Degree: master\nGPA: 4.2/5');
+  assert.equal(result.method,'local_pdf_text_or_ocr');
+  assert.deepEqual(result.pageProvenance,{
+   pageCount:2,selectedPages:[1,2],partial:false,
+   pages:[
+    {page:1,method:'text',chars:'Degree: master'.length,start:0,end:'Degree: master'.length},
+    {page:2,method:'ocr',chars:'GPA: 4.2/5'.length,start:'Degree: master'.length+1,end:'Degree: master'.length+1+'GPA: 4.2/5'.length}
+   ]
+  });
   assert.equal(ocrLanguage,'pus');
   assert.ok(ocrInput);
   assert.equal(terminated,1);
@@ -128,11 +136,40 @@ test('M20 scanned-page render/OCR failures report unavailable, never invalid PDF
   if(priorDocument===undefined)delete globalThis.document;else globalThis.document=priorDocument;
  }
 });
-test('M20 vendor exceptions with numeric codes map to honest failures, never raw rethrow',async()=>{
- // pdf.js PasswordException carries numeric code=1; rethrowing it raw
- // showed a misleading generic error instead of invalidPdf.
- const passwordLoader=async()=>({GlobalWorkerOptions:{},getDocument:()=>({promise:Promise.reject(Object.assign(Error('No password given'),{code:1,name:'PasswordException'}))})});
- await assert.rejects(()=>extractDocumentText(pdf('x'),{pdfLoader:passwordLoader}),e=>e.code==='invalidPdf');
+test('M27-05 password-protected PDFs map to a distinct actionable error, never invalidPdf',async()=>{
+ // pdf.js PasswordException carries numeric code=1 or 2. It must reach the
+ // reader as a password-specific message while corrupted files stay invalidPdf.
+ let destroyed=0;
+ const loaderWith=(error)=>async()=>({GlobalWorkerOptions:{},getDocument:()=>({promise:Promise.reject(error),destroy:async()=>{destroyed++;}})});
+ for(const code of [1,2]){
+  await assert.rejects(()=>extractDocumentText(pdf('x'),{pdfLoader:loaderWith(Object.assign(Error('No password given'),{code,name:'PasswordException'}))}),e=>e.code==='pdfPasswordProtected');
+ }
+ await assert.rejects(()=>extractDocumentText(pdf('x'),{pdfLoader:loaderWith(Object.assign(Error('Invalid PDF structure'),{name:'InvalidPDFException'}))}),e=>e.code==='invalidPdf');
+ assert.equal(destroyed,3);
+});
+test('M27-04 progress reports opening, rendering and OCR stages without invented percentages',async()=>{
+ const prior=globalThis.document;
+ globalThis.document={createElement:()=>({width:0,height:0,getContext:()=>({})})};
+ let releaseRender;
+ const renderGate=new Promise(resolve=>{releaseRender=resolve;});
+ const pdfLoader=async()=>({GlobalWorkerOptions:{},getDocument:()=>({promise:Promise.resolve({
+  numPages:1,
+  getPage:async()=>({getTextContent:async()=>({items:[]}),getViewport:()=>({width:500,height:700}),render:()=>({promise:renderGate}),cleanup(){}}),
+  destroy:async()=>{}
+ })})});
+ const ocrLoader=async()=>({createWorker:async()=>({recognize:async()=>({data:{text:'Degree: bachelor'}}),terminate:async()=>{}})});
+ const events=[];
+ try{
+  const job=extractDocumentText(pdf('x'),{pdfLoader,ocrLoader,onProgress:event=>{events.push(event);if(event.stage==='render'&&event.working===true)setTimeout(releaseRender,0);}});
+  await job;
+ }finally{if(prior===undefined)delete globalThis.document;else globalThis.document=prior;}
+ assert.ok(events.some(event=>event.stage==='open'));
+ assert.ok(events.some(event=>event.stage==='page'&&event.page===1&&event.working===true));
+ assert.ok(events.some(event=>event.stage==='render'&&event.page===1&&event.working===true));
+ assert.ok(events.some(event=>event.stage==='ocr'&&event.page===1&&event.working===true));
+ assert.ok(events.some(event=>event.stage==='ocr'&&event.page===1&&event.completed===1&&event.working===undefined));
+ const ocrWorking=progressSummary(events.find(event=>event.stage==='ocr'&&event.working===true));
+ assert.deepEqual(ocrWorking,{stage:'ocr',page:1,total:1,value:0});
 });
 test('unsupported OCR locale and malformed binary fail without loading third-party code',async()=>{
  let imported=0;
@@ -171,7 +208,9 @@ test('scanned PDF OCR failure clears canvas memory and cleans the page',async()=
  })})});
  try{
   await assert.rejects(()=>extractDocumentText(pdf(),{pdfLoader,ocrLoader:async()=>({createWorker:async()=>({recognize:async()=>{throw Error('OCR failure')},terminate:async()=>{}})})}),e=>e.code==='extractionUnavailable');
-  assert.equal(canvas.width,0);assert.equal(canvas.height,0);assert.equal(cleaned,1);
+  assert.equal(canvas.width,0);assert.equal(canvas.height,0);
+  // Two attempts (the second with less memory), each dropping the page once.
+  assert.equal(cleaned,2);
  }finally{if(prior===undefined)delete globalThis.document;else globalThis.document=prior;}
 });
 
@@ -312,8 +351,15 @@ test('scanned Pashto PDF retries only the empty page on the same worker',async()
   terminate(){terminated++;}
  })});
  try{
-  assert.deepEqual(await extractDocumentText(pdf(),{ocrLanguage:'pus',pdfLoader,ocrLoader}),{
-   text:'لېسانس\nد زده کړو سند',method:'local_pdf_text_or_ocr'
+  const scanned=await extractDocumentText(pdf(),{ocrLanguage:'pus',pdfLoader,ocrLoader});
+  assert.equal(scanned.text,'لېسانس\nد زده کړو سند');
+  assert.equal(scanned.method,'local_pdf_text_or_ocr');
+  assert.deepEqual(scanned.pageProvenance,{
+   pageCount:2,selectedPages:[1,2],partial:false,
+   pages:[
+    {page:1,method:'ocr',chars:'لېسانس'.length,start:0,end:'لېسانس'.length},
+    {page:2,method:'ocr',chars:'د زده کړو سند'.length,start:'لېسانس'.length+1,end:'لېسانس'.length+1+'د زده کړو سند'.length}
+   ]
   });
   assert.deepEqual(calls.map(x=>x.options),[undefined,{tessedit_pageseg_mode:'11'},undefined]);
   assert.equal(calls[0].input,calls[1].input);

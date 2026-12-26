@@ -1,0 +1,652 @@
+{
+  "status": "PENDING_FLUENT_HUMAN_REVIEW",
+  "scope": "Strings added by Mission 34. Supplements docs/TRANSLATION-REVIEW.json, whose rows are unchanged.",
+  "reviewers": null,
+  "languages": [
+    "fa",
+    "ps"
+  ],
+  "approvalRule": "Only a named fluent human reviewer may approve a row. Policy text also needs the owner’s approval.",
+  "pendingStrings": [
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "registration",
+      "en": "BursYar is in open beta. Anyone can create an account. Private tools open after you verify your email address.",
+      "fa": "بورس‌یار در مرحلهٔ آزمایشی همگانی است. هر کس می‌تواند حساب بسازد. ابزارهای خصوصی پس از تأیید نشانی ایمیل باز می‌شوند.",
+      "ps": "بورس‌یار په پرانیستې ازمېښتي بڼه کې دی. هر څوک حساب جوړولی شي. شخصي وسیلې ستاسو د برېښنالیک پتې له تایید وروسته پرانیستل کېږي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "status.checkEnrollment",
+      "en": "Check access again",
+      "fa": "بررسی دوبارهٔ دسترسی",
+      "ps": "لاسرسی بیا وګورئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "status.checkingPilot",
+      "en": "Checking access for this account…",
+      "fa": "در حال بررسی دسترسی این حساب…",
+      "ps": "د دې حساب لاسرسی کتل کېږي…",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "status.signedInBody",
+      "en": "Your sign-in was accepted. The BursYar server checks access separately.",
+      "fa": "ورود شما پذیرفته شد. سرور بورس‌یار دسترسی را جداگانه بررسی می‌کند.",
+      "ps": "ستاسو ننوتل ومنل شو. د بورس‌یار سرور لاسرسی بېل ګوري.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "status.linkedBody",
+      "en": "Sign-in successful. The BursYar server checks access separately.",
+      "fa": "ورود موفق بود. سرور بورس‌یار دسترسی را جداگانه بررسی می‌کند.",
+      "ps": "ننوتل بریالی شو. د بورس‌یار سرور لاسرسی بېل ګوري.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "status.enrolledTitle",
+      "en": "You are signed in",
+      "fa": "وارد شده‌اید",
+      "ps": "تاسو ننوتلي یاست",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "status.enrolledBody",
+      "en": "Your private tools are ready to use.",
+      "fa": "ابزارهای خصوصی شما آمادهٔ استفاده است.",
+      "ps": "ستاسو شخصي وسیلې د کارولو لپاره چمتو دي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "status.notEnrolledTitle",
+      "en": "This account cannot open private tools",
+      "fa": "این حساب نمی‌تواند ابزارهای خصوصی را باز کند",
+      "ps": "دا حساب شخصي وسیلې نشي پرانیستلای",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "status.notEnrolledBody",
+      "en": "BursYar accepts Google accounts and email accounts with a verified address. Sign out and use one of those, or select “Check access again”.",
+      "fa": "بورس‌یار حساب گوگل و حساب ایمیلی با نشانی تأییدشده را می‌پذیرد. خارج شوید و با یکی از آن‌ها وارد شوید، یا «بررسی دوبارهٔ دسترسی» را بزنید.",
+      "ps": "بورس‌یار د ګوګل حساب او د تایید شوې پتې برېښنالیکي حساب مني. ووځئ او له یوه سره یې ننوځئ، یا «لاسرسی بیا وګورئ» وټاکئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "status.backendErrorTitle",
+      "en": "Could not check access",
+      "fa": "بررسی دسترسی ممکن نشد",
+      "ps": "لاسرسی ونه کتل شو",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "dashboard.accessUnverifiedBody",
+      "en": "Your sign-in worked, but your email address is not verified yet. Open the verification link sent to your email, then select “I have verified it”. Your private tools open after that.",
+      "fa": "ورود شما موفق بود، اما نشانی ایمیل شما هنوز تأیید نشده است. پیوند تأییدی را که به ایمیل شما فرستاده شده باز کنید و سپس «تأیید کرده‌ام» را بزنید. پس از آن ابزارهای خصوصی باز می‌شوند.",
+      "ps": "ستاسو ننوتل بریالی شو، خو ستاسو د برېښنالیک پته لا نه ده تایید شوې. خپل برېښنالیک ته لېږل شوی د تایید لینک پرانیزئ، بیا «ما تایید کړی» وټاکئ. له هغې وروسته شخصي وسیلې پرانیستل کېږي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "dashboard.accessNotEnrolledTitle",
+      "en": "This account cannot open private tools",
+      "fa": "این حساب نمی‌تواند ابزارهای خصوصی را باز کند",
+      "ps": "دا حساب شخصي وسیلې نشي پرانیستلای",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "dashboard.accessNotEnrolledBody",
+      "en": "BursYar accepts Google accounts and email accounts with a verified address. Sign out and use one of those, or select “Check access again”.",
+      "fa": "بورس‌یار حساب گوگل و حساب ایمیلی با نشانی تأییدشده را می‌پذیرد. خارج شوید و با یکی از آن‌ها وارد شوید، یا «بررسی دوبارهٔ دسترسی» را بزنید.",
+      "ps": "بورس‌یار د ګوګل حساب او د تایید شوې پتې برېښنالیکي حساب مني. ووځئ او له یوه سره یې ننوځئ، یا «لاسرسی بیا وګورئ» وټاکئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "dashboard.accessCheckingTitle",
+      "en": "Checking access…",
+      "fa": "در حال بررسی دسترسی…",
+      "ps": "لاسرسی کتل کېږي…",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "dashboard.accessCheckingBody",
+      "en": "Waiting for the BursYar server to confirm access for this account. If it does not answer, check your connection and try again.",
+      "fa": "منتظر تأیید دسترسی این حساب از سرور بورس‌یار هستیم. اگر پاسخی نرسید، اتصال خود را بررسی کنید و دوباره تلاش کنید.",
+      "ps": "د بورس‌یار سرور ته انتظار کوو چې د دې حساب لاسرسی تایید کړي. که ځواب ورنه کړي، خپله اړیکه وګورئ او بیا هڅه وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "dashboard.accessUnavailableTitle",
+      "en": "Access could not be confirmed",
+      "fa": "دسترسی تأیید نشد",
+      "ps": "لاسرسی تایید نه شو",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "dashboard.accessUnavailableBody",
+      "en": "The dashboard could not check access for this account. Check your connection, then try again.",
+      "fa": "پیشخوان نتوانست دسترسی این حساب را بررسی کند. اتصال خود را بررسی کنید و دوباره تلاش کنید.",
+      "ps": "ډشبورډ د دې حساب لاسرسی ونه شو کتلای. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "dashboard.accessAccountNote",
+      "en": "Private profile details, data download and deletion open after the server confirms access. Your sign-in and verification settings stay available here.",
+      "fa": "جزئیات خصوصی پروفایل، دانلود و حذف داده‌ها پس از تأیید دسترسی از سوی سرور باز می‌شوند. تنظیمات ورود و تأیید ایمیل همین‌جا در دسترس است.",
+      "ps": "د پروفایل شخصي جزئیات، د معلوماتو ډاونلوډ او ړنګول هغه وخت پرانیستل کېږي چې سرور لاسرسی تایید کړي. د ننوتلو او تایید تنظیمات دلته شته.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "dashboard.profileNotEnrolled",
+      "en": "This account cannot open private tools, so no profile is stored for it.",
+      "fa": "این حساب نمی‌تواند ابزارهای خصوصی را باز کند، پس پروفایلی برای آن ذخیره نمی‌شود.",
+      "ps": "دا حساب شخصي وسیلې نشي پرانیستلای، نو هېڅ پروفایل ورته نه ساتل کېږي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "signIn.closedPilot",
+      "en": "This account cannot open private tools",
+      "fa": "این حساب نمی‌تواند ابزارهای خصوصی را باز کند",
+      "ps": "دا حساب شخصي وسیلې نشي پرانیستلای",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "signIn.notEnrolled",
+      "en": "BursYar accepts Google accounts and email accounts with a verified address. Sign in with one of those, then press “Check again”.",
+      "fa": "بورس‌یار حساب گوگل و حساب ایمیلی با نشانی تأییدشده را می‌پذیرد. با یکی از آن‌ها وارد شوید و سپس «بررسی دوباره» را بزنید.",
+      "ps": "بورس‌یار د ګوګل حساب او د تایید شوې پتې برېښنالیکي حساب مني. له یوه سره یې ننوځئ، بیا «بیا کتنه» وټاکئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/rate-limit-copy.js",
+      "key": "text",
+      "en": "Too many requests arrived in a short time, so this one was not carried out. Your saved information is unchanged. Wait a few seconds, then try again.",
+      "fa": "در زمان کوتاه درخواست‌های زیادی رسید، پس این درخواست انجام نشد. معلومات ذخیره‌شدهٔ شما تغییری نکرده است. چند ثانیه صبر کنید و دوباره تلاش کنید.",
+      "ps": "په لنډ وخت کې ډېرې غوښتنې راغلې، نو دا غوښتنه ترسره نه شوه. ستاسو ساتل شوي معلومات نه دي بدل شوي. څو ثانیې انتظار وکړئ او بیا هڅه وکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-routes.js",
+      "key": "privacy",
+      "en": "Privacy Policy",
+      "fa": "سیاست حریم خصوصی",
+      "ps": "د محرمیت تګلاره",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-routes.js",
+      "key": "terms",
+      "en": "Terms of Service",
+      "fa": "شرایط استفاده",
+      "ps": "د کارولو شرطونه",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-routes.js",
+      "key": "draft",
+      "en": "draft",
+      "fa": "پیش‌نویس",
+      "ps": "مسوده",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-routes.js",
+      "key": "before",
+      "en": "Before you create an account, read:",
+      "fa": "پیش از ساختن حساب، این‌ها را بخوانید:",
+      "ps": "د حساب له جوړولو مخکې دا ولولئ:",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-routes.js",
+      "key": "settings",
+      "en": "Privacy and terms",
+      "fa": "حریم خصوصی و شرایط",
+      "ps": "محرمیت او شرطونه",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "draftTitle",
+      "en": "Draft for review only",
+      "fa": "پیش‌نویس، فقط برای بازبینی",
+      "ps": "مسوده، یوازې د بیاکتنې لپاره",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "draftBody",
+      "en": "This text has not been approved and is not a legal agreement. The project owner will publish the final version before BursYar opens to the public.",
+      "fa": "این متن تأیید نشده است و توافق‌نامهٔ حقوقی نیست. مسئول پروژه نسخهٔ نهایی را پیش از باز شدن بورس‌یار برای همگان منتشر می‌کند.",
+      "ps": "دا متن نه دی تایید شوی او حقوقي تړون نه دی. د پروژې مسوول به وروستۍ بڼه خلکو ته د بورس‌یار له پرانیستلو مخکې خپره کړي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "version",
+      "en": "Draft version",
+      "fa": "نسخهٔ پیش‌نویس",
+      "ps": "د مسودې نسخه",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "pendingTitle",
+      "en": "Still to be decided by the project owner",
+      "fa": "مواردی که مسئول پروژه هنوز باید تعیین کند",
+      "ps": "هغه څه چې د پروژې مسوول یې باید لا وټاکي",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.title",
+      "en": "Privacy Policy",
+      "fa": "سیاست حریم خصوصی",
+      "ps": "د محرمیت تګلاره",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.intro",
+      "en": "This page describes how the current BursYar software handles your information.",
+      "fa": "این صفحه توضیح می‌دهد که نرم‌افزار کنونی بورس‌یار با معلومات شما چه می‌کند.",
+      "ps": "دا پاڼه تشریح کوي چې د بورس‌یار اوسنی سافټویر ستاسو له معلوماتو سره څه کوي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.sections.0.0",
+      "en": "Your account",
+      "fa": "حساب شما",
+      "ps": "ستاسو حساب",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.sections.0.1.0",
+      "en": "Google Firebase handles sign-in. It holds your email address, your name if you give one, and whether your address is verified. BursYar never sees your password.",
+      "fa": "ورود به حساب را Google Firebase انجام می‌دهد. این سرویس نشانی ایمیل، نام شما در صورت وارد کردن، و وضعیت تأیید نشانی را نگه می‌دارد. بورس‌یار هرگز رمز عبور شما را نمی‌بیند.",
+      "ps": "ننوتل د Google Firebase له لارې ترسره کېږي. دا خدمت ستاسو د برېښنالیک پته، ستاسو نوم که یې ورکړئ، او دا ساتي چې پته تایید شوې که نه. بورس‌یار هېڅکله ستاسو پټنوم نه ویني.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.sections.1.0",
+      "en": "What is stored when you use private tools",
+      "fa": "آنچه هنگام استفاده از ابزارهای خصوصی ذخیره می‌شود",
+      "ps": "د شخصي وسیلو د کارولو پر مهال څه ساتل کېږي",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.sections.1.1.0",
+      "en": "Your education profile and any personal details you add.",
+      "fa": "پروفایل تحصیلی و هر مشخصات شخصی که اضافه کنید.",
+      "ps": "ستاسو تعلیمي پروفایل او هر شخصي جزئیات چې ور زیات یې کړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.sections.1.1.1",
+      "en": "The text of documents you choose to save, up to 10. PDF files and images are read in your browser, and the original file is not uploaded.",
+      "fa": "متن سندهایی که خودتان ذخیره می‌کنید، حداکثر ۱۰ سند. فایل‌های PDF و تصویر در مرورگر شما خوانده می‌شوند و فایل اصلی فرستاده نمی‌شود.",
+      "ps": "د هغو اسنادو متن چې تاسو یې پخپله ساتئ، تر ۱۰ پورې. د PDF فایلونه او انځورونه ستاسو په براوزر کې لوستل کېږي او اصلي فایل نه لېږل کېږي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.sections.1.1.2",
+      "en": "Your application plans, notes, tasks and saved scholarships.",
+      "fa": "پلان‌های درخواست، یادداشت‌ها، کارها و بورسیه‌های ذخیره‌شدهٔ شما.",
+      "ps": "ستاسو د غوښتنلیک پلانونه، یادښتونه، کارونه او ساتل شوي بورسونه.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.sections.1.1.3",
+      "en": "Requests you make to have a document verified.",
+      "fa": "درخواست‌هایی که برای تأیید یک سند ثبت می‌کنید.",
+      "ps": "هغه غوښتنې چې د سند د تایید لپاره یې کوئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.sections.2.0",
+      "en": "What stays in this browser",
+      "fa": "آنچه در این مرورگر می‌ماند",
+      "ps": "څه په دې براوزر کې پاتې کېږي",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.sections.2.1.0",
+      "en": "Your language choice, saved scholarships, and a copy of your plans so they work without a connection. Clearing your browser data removes them from this device.",
+      "fa": "انتخاب زبان، بورسیه‌های ذخیره‌شده و نسخه‌ای از پلان‌های شما تا بدون اتصال هم کار کنند. پاک کردن داده‌های مرورگر آن‌ها را از این دستگاه حذف می‌کند.",
+      "ps": "ستاسو د ژبې انتخاب، ساتل شوي بورسونه او ستاسو د پلانونو کاپي، څو له اړیکې پرته هم کار وکړي. د براوزر د معلوماتو پاکول یې له دې وسیلې لرې کوي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.sections.3.0",
+      "en": "Scholarship pages you ask BursYar to read",
+      "fa": "صفحه‌های بورسیه که از بورس‌یار می‌خواهید بخواند",
+      "ps": "د بورسونو هغه پاڼې چې له بورس‌یار یې لوستل غواړئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.sections.3.1.0",
+      "en": "The BursYar server opens the public web address you enter and returns its text to you. Your documents are not sent to that website.",
+      "fa": "سرور بورس‌یار نشانی عمومی را که وارد می‌کنید باز می‌کند و متن آن را به شما نشان می‌دهد. سندهای شما به آن وب‌سایت فرستاده نمی‌شود.",
+      "ps": "د بورس‌یار سرور هغه عامه پته پرانیزي چې تاسو یې لیکئ او متن یې تاسو ته ښيي. ستاسو اسناد هغه وېب‌پاڼې ته نه لېږل کېږي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.sections.4.0",
+      "en": "Services that run BursYar",
+      "fa": "سرویس‌هایی که بورس‌یار را اجرا می‌کنند",
+      "ps": "هغه خدمتونه چې بورس‌یار چلوي",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.sections.4.1.0",
+      "en": "Google Firebase provides sign-in. Vercel serves the website, Render runs the server, and private records are kept in a database on Supabase or on the server’s own disk. These services can process technical data such as your network address.",
+      "fa": "Google Firebase ورود را فراهم می‌کند. Vercel وب‌سایت را ارائه می‌کند، Render سرور را اجرا می‌کند و سوابق خصوصی در پایگاه دادهٔ Supabase یا روی دیسک خود سرور نگه‌داری می‌شود. این سرویس‌ها ممکن است داده‌های فنی مانند نشانی شبکهٔ شما را پردازش کنند.",
+      "ps": "Google Firebase ننوتل برابروي. Vercel وېب‌پاڼه وړاندې کوي، Render سرور چلوي او شخصي ریکارډونه د Supabase په ډېټابېس یا د سرور پر خپل ډیسک ساتل کېږي. دا خدمتونه ښايي تخنیکي معلومات لکه ستاسو د شبکې پته پروسس کړي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.sections.5.0",
+      "en": "Your choices",
+      "fa": "انتخاب‌های شما",
+      "ps": "ستاسو انتخابونه",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.sections.5.1.0",
+      "en": "In Account settings you can download a copy of your data or delete it. Deletion removes your profile, documents, plans, saved scholarships and verification requests from the BursYar database. It does not delete your sign-in account.",
+      "fa": "در تنظیمات حساب می‌توانید نسخه‌ای از داده‌های خود را دانلود یا آن‌ها را حذف کنید. حذف، پروفایل، سندها، پلان‌ها، بورسیه‌های ذخیره‌شده و درخواست‌های تأیید را از پایگاه دادهٔ بورس‌یار پاک می‌کند، اما حساب ورود شما را حذف نمی‌کند.",
+      "ps": "د حساب په تنظیماتو کې د خپلو معلوماتو کاپي ډاونلوډ کولی یا یې ړنګولی شئ. ړنګول ستاسو پروفایل، اسناد، پلانونه، ساتل شوي بورسونه او د تایید غوښتنې د بورس‌یار له ډېټابېس لرې کوي، خو ستاسو د ننوتلو حساب نه ړنګوي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.pending.0",
+      "en": "Who is responsible for BursYar, and how to contact them",
+      "fa": "چه کسی مسئول بورس‌یار است و چگونه می‌توان با او تماس گرفت",
+      "ps": "د بورس‌یار مسوول څوک دی او اړیکه ورسره څنګه نیول کېږي",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.pending.1",
+      "en": "How long information and backups are kept",
+      "fa": "معلومات و نسخه‌های پشتیبان چه مدت نگه‌داری می‌شوند",
+      "ps": "معلومات او ملاتړي کاپي تر څه مودې ساتل کېږي",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.pending.2",
+      "en": "The legal basis for using your information, and the rules for students under 18",
+      "fa": "مبنای حقوقی استفاده از معلومات شما و قواعد مربوط به دانشجویان زیر ۱۸ سال",
+      "ps": "ستاسو د معلوماتو د کارولو حقوقي بنسټ او له ۱۸ کلونو کم عمره زده‌کوونکو لپاره قواعد",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.pending.3",
+      "en": "Which countries your information is processed in",
+      "fa": "معلومات شما در کدام کشورها پردازش می‌شود",
+      "ps": "ستاسو معلومات په کومو هېوادونو کې پروسس کېږي",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "privacy.pending.4",
+      "en": "How to delete the sign-in account itself",
+      "fa": "چگونه می‌توان خود حساب ورود را حذف کرد",
+      "ps": "پخپله د ننوتلو حساب څنګه ړنګېدلی شي",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "terms.title",
+      "en": "Terms of Service",
+      "fa": "شرایط استفاده",
+      "ps": "د کارولو شرطونه",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "terms.intro",
+      "en": "This page describes what BursYar does and does not do.",
+      "fa": "این صفحه توضیح می‌دهد که بورس‌یار چه کاری می‌کند و چه کاری نمی‌کند.",
+      "ps": "دا پاڼه تشریح کوي چې بورس‌یار څه کوي او څه نه کوي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "terms.sections.0.0",
+      "en": "What BursYar is",
+      "fa": "بورس‌یار چیست",
+      "ps": "بورس‌یار څه دی",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "terms.sections.0.1.0",
+      "en": "BursYar helps you read scholarship requirements and compare them with information you provide. It does not award scholarships, submit applications or decide admission.",
+      "fa": "بورس‌یار کمک می‌کند شرایط بورسیه را بخوانید و با معلوماتی که خودتان می‌دهید مقایسه کنید. بورس‌یار بورسیه نمی‌دهد، درخواست ارسال نمی‌کند و دربارهٔ پذیرش تصمیم نمی‌گیرد.",
+      "ps": "بورس‌یار مرسته کوي چې د بورس شرطونه ولولئ او له هغو معلوماتو سره یې پرتله کړئ چې تاسو یې ورکوئ. بورس‌یار بورس نه ورکوي، غوښتنلیک نه لېږي او د منلو پرېکړه نه کوي.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "terms.sections.1.0",
+      "en": "Check the official source",
+      "fa": "منبع رسمی را بررسی کنید",
+      "ps": "رسمي سرچینه وګورئ",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "terms.sections.1.1.0",
+      "en": "Deadlines and requirements can change. Always confirm them on the official website before you apply. A result marked unknown means that BursYar does not have enough evidence.",
+      "fa": "مهلت‌ها و شرایط ممکن است تغییر کنند. پیش از درخواست، همیشه آن‌ها را در وب‌سایت رسمی تأیید کنید. نتیجهٔ «نامشخص» یعنی بورس‌یار شواهد کافی ندارد.",
+      "ps": "نېټې او شرطونه بدلېدلی شي. له غوښتنې مخکې یې تل په رسمي وېب‌پاڼه کې تایید کړئ. د «نامعلوم» پایله دا مانا لري چې بورس‌یار کافي شواهد نه لري.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "terms.sections.2.0",
+      "en": "Your information",
+      "fa": "معلومات شما",
+      "ps": "ستاسو معلومات",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "terms.sections.2.1.0",
+      "en": "Add only information about yourself, or that you are allowed to use. You are responsible for checking text that was read from a document.",
+      "fa": "فقط معلومات خودتان یا معلوماتی را که اجازهٔ استفاده از آن را دارید وارد کنید. بررسی متنی که از سند خوانده شده بر عهدهٔ شماست.",
+      "ps": "یوازې خپل معلومات یا هغه معلومات ور زیات کړئ چې د کارولو اجازه یې لرئ. له سند څخه د لوستل شوي متن کتل ستاسو مسوولیت دی.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "terms.sections.3.0",
+      "en": "Fair use",
+      "fa": "استفادهٔ منصفانه",
+      "ps": "منصفانه کارونه",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "terms.sections.3.1.0",
+      "en": "BursYar limits how many requests an account can make in a short time, so the service stays available to everyone. Do not try to open another person’s records or disrupt the service.",
+      "fa": "بورس‌یار شمار درخواست‌های هر حساب در زمان کوتاه را محدود می‌کند تا سرویس برای همه در دسترس بماند. برای باز کردن سوابق دیگران یا مختل کردن سرویس تلاش نکنید.",
+      "ps": "بورس‌یار په لنډ وخت کې د هر حساب د غوښتنو شمېر محدودوي، څو خدمت ټولو ته پاتې شي. د بل چا د ریکارډونو د پرانیستلو یا د خدمت د ګډوډولو هڅه مه کوئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "terms.sections.4.0",
+      "en": "Beta service",
+      "fa": "سرویس آزمایشی",
+      "ps": "ازمېښتي خدمت",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "terms.sections.4.1.0",
+      "en": "The service can be changed, paused or returned to invitation-only access. Download a copy of anything you need to keep.",
+      "fa": "این سرویس ممکن است تغییر کند، متوقف شود یا دوباره فقط با دعوت در دسترس باشد. از هر چیزی که لازم دارید نسخه‌ای دانلود کنید.",
+      "ps": "دا خدمت بدلېدلی، درېدلی یا بېرته یوازې د بلنې له مخې کېدلی شي. د هر هغه څه کاپي ډاونلوډ کړئ چې ورته اړتیا لرئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "terms.pending.0",
+      "en": "The name and address of the operator",
+      "fa": "نام و نشانی گردانندهٔ سرویس",
+      "ps": "د چلوونکي نوم او پته",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "terms.pending.1",
+      "en": "The law that applies, and how disputes are handled",
+      "fa": "قانون حاکم و شیوهٔ رسیدگی به اختلاف",
+      "ps": "پلي کېدونکی قانون او د شخړو د حل لاره",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "terms.pending.2",
+      "en": "Limits of responsibility",
+      "fa": "حدود مسئولیت",
+      "ps": "د مسوولیت حدونه",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "terms.pending.3",
+      "en": "Minimum age and guardian consent",
+      "fa": "حداقل سن و رضایت سرپرست",
+      "ps": "لږ تر لږه عمر او د سرپرست رضایت",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/legal-copy.js",
+      "key": "terms.pending.4",
+      "en": "How accounts can be suspended or closed",
+      "fa": "شیوهٔ تعلیق یا بستن حساب‌ها",
+      "ps": "حسابونه څنګه ځنډول یا تړل کېږي",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-status.js",
+      "key": "copy.roundClosed",
+      "en": "This round is closed. The record is kept for reference; it is not an open opportunity.",
+      "fa": "این دور بسته شده است. این مورد فقط برای مراجعه نگه داشته شده و فرصت باز نیست.",
+      "ps": "دا پړاو بند شوی دی. دا یوازې د معلوماتو لپاره ساتل شوی او پرانیستی فرصت نه دی.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-status.js",
+      "key": "copy.unavailableTitle",
+      "en": "Not available for assessment now",
+      "fa": "اکنون برای ارزیابی در دسترس نیست",
+      "ps": "اوس د ارزونې لپاره نشته",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-status.js",
+      "key": "copy.opportunityClosed",
+      "en": "The application deadline has passed.",
+      "fa": "مهلت درخواست گذشته است.",
+      "ps": "د غوښتنلیک وروستۍ نېټه تېره شوې ده.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-status.js",
+      "key": "copy.evidenceDue",
+      "en": "Our reading of the official page is out of date. This does not mean the scholarship has closed; check the official page.",
+      "fa": "بازبینی ما از صفحهٔ رسمی کهنه شده است. این به معنی بسته شدن بورسیه نیست؛ صفحهٔ رسمی را ببینید.",
+      "ps": "د رسمي پاڼې زموږ کتنه زړه شوې ده. دا د بورس د بندېدو معنا نه لري؛ رسمي پاڼه وګورئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-status.js",
+      "key": "notes.chevening-2027",
+      "en": "The Afghanistan country page opened as “not found” on 24 December 2026. When it was last readable, on 16 December 2026, it said the programme in Afghanistan was closed.",
+      "fa": "صفحهٔ افغانستان در ۲۴ دسمبر ۲۰۲۶ پیدا نشد. آخرین بار که این صفحه باز شد، در ۱۶ دسمبر ۲۰۲۶، نوشته بود که برنامه در افغانستان بسته است.",
+      "ps": "د افغانستان پاڼه د ۲۰۲۶ کال د ډسمبر په ۲۴ ونه موندل شوه. وروستی ځل چې دا پاڼه خلاصه شوه، د ۲۰۲۶ کال د ډسمبر په ۱۶، لیکلي یې وو چې په افغانستان کې پروګرام بند دی.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-status.js",
+      "key": "notes.yenching-2027",
+      "en": "The deadline for international applicants was extended to 12:00 noon on 1 December 2026 and has passed.",
+      "fa": "مهلت متقاضیان بین‌المللی تا ساعت ۱۲ ظهر ۱ دسمبر ۲۰۲۶ تمدید شد و گذشته است.",
+      "ps": "د نړیوالو غوښتونکو وروستۍ نېټه د ۲۰۲۶ کال د ډسمبر د ۱ د غرمې تر ۱۲ بجو وغځول شوه او تېره شوې ده.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-status.js",
+      "key": "notes.sfu-communication-phd-2027",
+      "en": "The page prints 15 January 2027, but its search description still says 3 January. Confirm the date with the school, or apply before 3 January.",
+      "fa": "در صفحه ۱۵ جنوری ۲۰۲۷ نوشته شده، اما توضیح جستجوی آن هنوز ۳ جنوری را نشان می‌دهد. تاریخ را از دانشگاه بپرسید یا پیش از ۳ جنوری درخواست دهید.",
+      "ps": "په پاڼه کې د ۲۰۲۷ کال د جنوري ۱۵ لیکل شوې، خو د لټون تشریح یې لا هم د جنوري ۳ ښيي. نېټه له پوهنتون سره تایید کړئ، یا د جنوري تر ۳ مخکې غوښتنلیک ورکړئ.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-status.js",
+      "key": "notes.mmeg-us-canada",
+      "en": "The page says applications are taken between 15 September and 15 January, 11:59pm Eastern Standard Time. It prints no year.",
+      "fa": "صفحه می‌گوید درخواست‌ها از ۱۵ سپتمبر تا ۱۵ جنوری، ساعت ۱۱:۵۹ شب به وقت شرق امریکا، پذیرفته می‌شود. سال نوشته نشده است.",
+      "ps": "پاڼه وايي غوښتنلیکونه د سپټمبر له ۱۵ څخه د جنوري تر ۱۵، د امریکا د ختیځ په وخت د شپې تر ۱۱:۵۹ پورې منل کېږي. کال نه دی لیکل شوی.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-status.js",
+      "key": "notes.nyuad-2027",
+      "en": "The page lists 1 January (Early Decision II) and 5 January (Regular Decision), 11:59pm EST. It prints no year.",
+      "fa": "صفحه ۱ جنوری (Early Decision II) و ۵ جنوری (Regular Decision)، ساعت ۱۱:۵۹ شب به وقت شرق امریکا، را نشان می‌دهد. سال نوشته نشده است.",
+      "ps": "پاڼه د جنوري ۱ (Early Decision II) او د جنوري ۵ (Regular Decision)، د امریکا د ختیځ په وخت د شپې ۱۱:۵۹ ښيي. کال نه دی لیکل شوی.",
+      "status": "PENDING"
+    },
+    {
+      "source": "src/research-status.js",
+      "key": "notes.auaf-online",
+      "en": "The page says the Fall 2027 application is not yet available. The Spring 2027 MBA priority deadline was 1 October 2026; later applications may still be considered until the group is full.",
+      "fa": "صفحه می‌گوید فورم خزان ۲۰۲۷ هنوز در دسترس نیست. مهلت اولویت MBA بهار ۲۰۲۷ در ۱ اکتوبر ۲۰۲۶ بود؛ درخواست‌های بعدی شاید تا پر شدن گروه بررسی شوند.",
+      "ps": "پاڼه وايي د ۲۰۲۷ مني غوښتنلیک لا نشته. د ۲۰۲۷ پسرلي د MBA د لومړیتوب نېټه د ۲۰۲۶ کال د اکتوبر ۱ وه؛ وروستي غوښتنلیکونه ښايي د ډلې تر ډکېدو پورې وکتل شي.",
+      "status": "PENDING"
+    }
+  ]
+}

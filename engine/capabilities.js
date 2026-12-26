@@ -42,6 +42,8 @@ export function describeBuild(input){
  const sha=typeof commit==='string'&&/^[0-9a-f]{40}$/i.test(commit.trim())?commit.trim().toLowerCase():'unknown';
  return Object.freeze({commit:sha});
 }
+const STORAGE_PERSISTENCE=new Set(['sqlite_ephemeral','sqlite','supabase','supabase_review']);
+const STORAGE_SCOPES=new Set(['production','review']);
 export function describeCapabilities(input={}){
  const meta=describeMeta(input);
  const documentsAvailable=input.documentsAvailable===true;
@@ -53,7 +55,11 @@ export function describeCapabilities(input={}){
    :Object.freeze({available:false,reason:'catalog_unavailable',actionable:'Reviewed catalog failed to load; restart with a valid BURSYAR_REVIEWED_CATALOG or the built-in default.'}),
   sourceRetrieval:Object.freeze({available:true,trust:'public_web_unverified'}),
   documentStorage:documentsAvailable
-   ?Object.freeze({available:true})
+   ?Object.freeze({
+    available:true,
+    ...(STORAGE_PERSISTENCE.has(input.documentStoragePersistence)?{persistence:input.documentStoragePersistence}:{}),
+    ...(STORAGE_SCOPES.has(input.storageScope)?{scope:input.storageScope}:{})
+   })
    :Object.freeze({available:false,reason:'document_database_not_configured',actionable:'Configure a durable private document store (SQLite path or server-only Supabase adapter) and restart.'}),
   // Application plans share the owner snapshot with documents, so they are
   // available exactly when that private store is; reporting them separately

@@ -1,0 +1,2 @@
+{"mode":"BROWSER_WITH_MOCK_AUTH_AND_API","cases":5,"passed":true,"liveMetaVerified":false,"liveGoogleSignInVerified":false,"slowest":[{"language":"ps","width":390,"ms":38234},{"language":"ps","width":320,"ms":22555},{"language":"ps","width":1280,"ms":22434}]}
+{"event":"browser_parallel","passed":true,"cases":15,"wallSeconds":286,"slowest":[{"language":"fa","width":390,"ms":45774},{"language":"en","width":390,"ms":45234},{"language":"ps","width":390,"ms":38234}]}

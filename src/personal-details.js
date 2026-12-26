@@ -12,6 +12,8 @@ const copy = {
   loadError: 'Could not load your details. Try again.',
   saveError: 'Could not confirm the save. You can retry or reopen Account to check.',
   account: 'Your account', google: 'Google account', noGoogle: 'Your Google account did not share a name.',
+  accountName: 'Account name', noAccountName: 'This account has no display name yet.',
+  accountNote: 'Your display name is only shown here. BursYar does not copy it into your personal details.',
   saved_name: 'Name in BursYar', noName: 'No name saved yet.', addName: 'Add your name', checking: 'Checking…', unknownName: 'Could not be checked.',
   googleNote: 'Your Google name is only shown here. BursYar does not copy it into your details.',
  },
@@ -23,6 +25,8 @@ const copy = {
   loadError: 'بارگذاری مشخصات انجام نشد. دوباره تلاش کنید.',
   saveError: 'ذخیرهٔ مشخصات تأیید نشد. دوباره تلاش کنید یا برای بررسی، بخش حساب را دوباره باز کنید.',
   account: 'حساب شما', google: 'حساب گوگل', noGoogle: 'حساب گوگل شما نامی ارائه نکرده است.',
+  accountName: 'نام حساب', noAccountName: 'این حساب هنوز نام نمایشی ندارد.',
+  accountNote: 'نام نمایشی شما فقط اینجا دیده می‌شود و در مشخصات شخصی شما کپی نمی‌شود.',
   saved_name: 'نام در بورس‌یار', noName: 'هنوز نامی ذخیره نشده است.', addName: 'نام خود را اضافه کنید', checking: 'در حال بررسی…', unknownName: 'بررسی نشد.',
   googleNote: 'نام گوگل شما فقط اینجا نمایش داده می‌شود و در مشخصات شما کپی نمی‌شود.',
  },
@@ -34,17 +38,19 @@ const copy = {
   loadError: 'معلومات پورته نه شول. بیا هڅه وکړئ.',
   saveError: 'د معلوماتو خوندي کېدل تایید نه شول. بیا هڅه وکړئ یا د کتلو لپاره خپل حساب بېرته پرانیزئ.',
   account: 'ستاسو حساب', google: 'د ګوګل حساب', noGoogle: 'ستاسو د ګوګل حساب نوم نه دی ورکړی.',
+  accountName: 'د حساب نوم', noAccountName: 'دا حساب لا تر اوسه ښکاره نوم نه لري.',
+  accountNote: 'ستاسو ښکاره نوم یوازې دلته ښکاري او ستاسو شخصي معلوماتو ته نه کاپي کېږي.',
   saved_name: 'په بورس‌یار کې نوم', noName: 'تر اوسه نوم نه دی ساتل شوی.', addName: 'خپل نوم زیات کړئ', checking: 'کتل کېږي…', unknownName: 'ونه کتل شو.',
   googleNote: 'ستاسو د ګوګل نوم یوازې دلته ښکاري او ستاسو معلوماتو ته نه کاپي کېږي.',
  },
 };
 
-export function mountPersonalDetails(root, {language, signIn, displayName = ''}) {
+export function mountPersonalDetails(root, {language, signIn, displayName = '', account = null}) {
  const t = copy[language] ?? copy.en;
  root.innerHTML = `<section class="dashboard-privacy dashboard-identity" aria-labelledby="account-identity-title">
   <h2 id="account-identity-title">${t.account}</h2>
   <dl>
-   <div><dt>${t.google}</dt><dd><bdi data-account-google></bdi></dd></div>
+   <div><dt data-account-name-label>${t.google}</dt><dd><bdi data-account-google></bdi></dd></div>
    <div><dt>${t.saved_name}</dt><dd><bdi data-account-name>${t.checking}</bdi> <button type="button" class="dashboard-text-link" data-account-add-name hidden>${t.addName}</button></dd></div>
   </dl>
   <p class="dashboard-note" data-account-note hidden>${t.googleNote}</p>
@@ -74,9 +80,16 @@ export function mountPersonalDetails(root, {language, signIn, displayName = ''})
  const savedName = root.querySelector('[data-account-name]');
  const addName = root.querySelector('[data-account-add-name]');
  // The provider name and the saved profile are two different records. Both are
- // named, so empty fields never look like a lost name.
- root.querySelector('[data-account-google]').textContent = displayName || t.noGoogle;
- root.querySelector('[data-account-note]').hidden = !displayName;
+ // named, so empty fields never look like a lost name. A password account is
+ // not labelled as a Google account; mock sessions without provider data keep
+ // the original Google copy.
+ const providers = Array.isArray(account?.providers) ? account.providers : [];
+ const showsGoogle = providers.length === 0 || providers.includes('google.com');
+ root.querySelector('[data-account-name-label]').textContent = showsGoogle ? t.google : t.accountName;
+ root.querySelector('[data-account-google]').textContent = displayName || (showsGoogle ? t.noGoogle : t.noAccountName);
+ const accountNote = root.querySelector('[data-account-note]');
+ accountNote.textContent = showsGoogle ? t.googleNote : t.accountNote;
+ accountNote.hidden = !displayName;
  addName.addEventListener('click', () => form.elements.namedItem('givenName').focus());
  let owner;
  let baseline;

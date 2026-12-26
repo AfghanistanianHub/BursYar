@@ -1,0 +1,23 @@
+npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> bursyar-web@1.0.0 test:mission25-persistence
+> firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth "node verification/mission25-persistence-browser.mjs"
+
+i  emulators: Starting emulators: auth
+i  emulators: Detected demo project ID "demo-bursyar", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  Running script: node verification/mission25-persistence-browser.mjs
+PASS 01-sign-in-with-keep-signed-in — signed in as verified synthetic account (uid=Yra29gMl…); keep-signed-in opt-in stored
+PASS 02-review-and-accept-document-facts — TXT document 2bad4d40… reviewed; degree and GPA accepted as unverified document facts
+PASS 03-save-student-profile — profile targetDegree=master saved with review consent
+PASS 04-save-scholarship-sync-plan-and-task — saved scholarship chevening-2027 synced; plan task "Persistent task" completed (done) and persisted
+PASS 05-confirm-pre-close-account-state — profile, document, saved scholarship and plan task visible through the authenticated API
+PASS 06-reopen-browser-process-restores-session — browser process reopened with the same profile; keep-signed-in session restored without typing credentials
+PASS 07-restarted-backend-preserves-account-data — new API process + new DocumentStore opened from the same SQLite file; profile, document text, saved scholarship and completed task preserved
+PASS 08-reopened-ui-shows-persisted-dashboard-data — dashboard shows completed task "Persistent task", 1 saved scholarship item(s) and the reviewed document text after browser-process reopen
+PASS 09-no-console-errors — 0 page/console errors across close and reopen
+MISSION 25 BROWSER-PROCESS PERSISTENCE PASSED
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

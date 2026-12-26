@@ -44,7 +44,14 @@ test('a /health rewrite pointing at another backend is rejected',()=>{
   '"https://other-api.example.dev/health"');
  const verdict=hostnameAgreement(files);
  assert.ok(verdict.failures.some(label=>/one backend host/.test(label)),verdict.failures.join('; '));
- assert.ok(verdict.failures.some(label=>/connect-src/.test(label)),verdict.failures.join('; '));
+});
+
+test('a CSP connect-src that names the backend host is rejected',()=>{
+ const files=repoFiles();
+ files.vercelJson=files.vercelJson.replace("connect-src 'self'","connect-src 'self' https://bursyar-api.onrender.com");
+ const verdict=hostnameAgreement(files);
+ assert.ok(verdict.failures.some(label=>/connect-src does not allow the backend host/.test(label)),verdict.failures.join('; '));
+ assert.ok(verdict.checks.some(check=>check.ok&&check.label==="the CSP connect-src includes 'self'"));
 });
 
 test('a render CORS origin that is not the frontend is rejected',()=>{
@@ -54,6 +61,47 @@ test('a render CORS origin that is not the frontend is rejected',()=>{
   'value: https://staging.example.dev');
  const verdict=hostnameAgreement(files);
  assert.ok(verdict.failures.some(label=>/CORS origin/.test(label)),verdict.failures.join('; '));
+});
+
+test('the previous catch-all-to-production routing no longer passes',()=>{
+ // The shape before this change: two preview hosts went to the review backend
+ // and every other hostname — including every new preview — reached
+ // production, so signing in on a preview could write to production data.
+ const files=repoFiles();
+ files.vercelJson=JSON.stringify({rewrites:[
+  {source:'/api/:path*',has:[{type:'host',value:'bursyar-git-work-rc-integration-20-2641a1-afghan-hub-s-projects.vercel.app'}],destination:'https://bursyar-release-review.onrender.com/api/:path*'},
+  {source:'/health',has:[{type:'host',value:'bursyar-git-work-rc-integration-20-2641a1-afghan-hub-s-projects.vercel.app'}],destination:'https://bursyar-release-review.onrender.com/health'},
+  {source:'/api/:path*',destination:'https://bursyar-api.onrender.com/api/:path*'},
+  {source:'/health',destination:'https://bursyar-api.onrender.com/health'}
+ ]});
+ const verdict=hostnameAgreement(files);
+ assert.ok(verdict.failures.some(label=>/does not reach the production backend/.test(label)),verdict.failures.join('; '));
+});
+
+// A preview row that points at the production backend is the ordinary way this
+// regresses: someone adds an alias row for one branch. The structural check
+// catches it from any alias, and the probe catches it when it is the host the
+// probe stands for.
+test('a preview host-scoped rewrite that targets production is rejected',()=>{
+ const other='bursyar-git-work-rc-integration-20-2641a1-afghan-hub-s-projects.vercel.app';
+ const probed='bursyar-git-work-new-preview-000000-afghan-hub-s-projects.vercel.app';
+ for(const [host,expects] of [
+  [other,['no preview hostname rewrite targets the production backend']],
+  [probed,['no preview hostname rewrite targets the production backend','a new preview hostname reaches one backend host']]
+ ]){
+  const files=repoFiles();
+  const config=JSON.parse(files.vercelJson);
+  config.rewrites.unshift({
+   source:'/api/:path*',
+   has:[{type:'host',value:host}],
+   destination:'https://bursyar-api.onrender.com/api/:path*'
+  });
+  files.vercelJson=JSON.stringify(config);
+  const verdict=hostnameAgreement(files);
+  for(const label of expects){
+   assert.ok(verdict.failures.some(entry=>entry.includes(label)),`${host}: ${label} not reported — ${verdict.failures.join('; ')}`);
+  }
+ }
 });
 
 test('the release-smoke command in RELEASE.md is found',()=>{

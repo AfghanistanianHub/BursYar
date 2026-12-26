@@ -12,7 +12,8 @@ export function prepareClaims(documentId,claims){
   if(!claim||typeof claim!=='object'||!allowedFields.has(claim.field)||!has(claim,'value')||claim.value===null||typeof claim.sourceExcerpt!=='string'||!claim.sourceExcerpt.trim()||claim.sourceExcerpt.length>500)throw new TypeError('Invalid extracted claim');
   if(seen.has(claim.field))throw new Error('Duplicate claim requires review');
   seen.add(claim.field);
-  return Object.freeze({id:`${documentId}-${index}`,documentId,field:claim.field,value:structuredClone(claim.value),sourceExcerpt:claim.sourceExcerpt,reviewStatus:'pending',verificationStatus:'not_verified'});
+  if(claim.sourcePage!==undefined&&(!Number.isInteger(claim.sourcePage)||claim.sourcePage<1||claim.sourcePage>50))throw new TypeError('Invalid source page');
+  return Object.freeze({id:`${documentId}-${index}`,documentId,field:claim.field,value:structuredClone(claim.value),sourceExcerpt:claim.sourceExcerpt,reviewStatus:'pending',verificationStatus:'not_verified',...(claim.sourcePage===undefined?{}:{sourcePage:claim.sourcePage}),...(claim.uncertain===true?{uncertain:true}:{}),...(claim.readFromImage===true?{readFromImage:true}:{})});
  });
 }
 export function reviewClaims(pending,decisions){
@@ -32,7 +33,10 @@ export function reviewClaims(pending,decisions){
    claimIds:corrected?[]:[claim.id],
    verificationStatus:'not_verified',
    sourceDocumentId:claim.documentId,
-   reviewStatus:corrected?'corrected_by_user':'accepted_by_user'
+   reviewStatus:corrected?'corrected_by_user':'accepted_by_user',
+   // Accepting a value does not make a hard-to-read one certain. The flag stays
+   // with the fact until the student corrects it (Mission 39 D-11).
+   ...(!corrected&&(claim.uncertain===true||claim.readFromImage===true)?{uncertain:true}:{})
   };
  }
  return accepted;

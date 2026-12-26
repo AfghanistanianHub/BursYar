@@ -1,8 +1,10 @@
+import {localizeFileInput} from './file-control.js';
 import {apiCredentials} from './api-credentials.js';
 import {journeyCopy} from './journey-copy.js';
 import {recoveryCopy} from './recovery-copy.js';
 import {getInferenceToken} from './auth.js';
 import {sourceTextMatch,sourceMatchCopy} from './source-match.js';
+import {localizedNumber} from './localized-number.js';
 // fa/ps strings are UNREVIEWED pending fluent human review (see docs/TRANSLATION-REVIEW.json).
 export const sourcePreviewCopy={
  en:{notFound:'This address now leads to a “page not found” page, so there is nothing to read. Open the scholarship’s website, find the current page and paste its address.',fetch:'Fetch scholarship page',loading:'Retrieving public page…',manual:'Manual text fallback',review:'Review the extracted source below. Web content and linked pages are unverified; course-specific conditions may remain unresolved.',approve:'I reviewed this source and approve sending this text for AI analysis.',error:'This page could not be retrieved safely. It may be blocked, too large, or unsupported. Use the manual text fallback.',auth:'Sign in with an approved account before fetching.',busy:'Retrieval limit reached. Wait a minute and try again.',status:'Retrieved',original:'Requested URL',digest:'Extracted text SHA-256',links:'Same-site links to review manually (not fetched)',changed:'Source changed. Review and approve it again.',translation:'Dari and Pashto translations await fluent human review.',steps:['Paste an official https URL','Fetch the page and review the extracted text','Approve the source to enable Prepare analysis']},
@@ -20,7 +22,7 @@ export function mountSourcePreview(form,url,textarea,submit,language,initial={})
  const summary=document.createElement('summary');summary.textContent=r.other;
  const open=document.createElement('a');open.id='open-source';open.textContent=r.open;open.target='_blank';open.rel='noopener noreferrer';
  const fileLabel=document.createElement('label');fileLabel.textContent=r.import;
- const file=document.createElement('input');file.id='source-file';file.type='file';file.accept='.html,.htm,.txt';fileLabel.append(file);
+ const file=document.createElement('input');file.id='source-file';file.type='file';file.accept='.html,.htm,.txt';fileLabel.append(file);localizeFileInput(file,language);
  const privacy=document.createElement('p');privacy.textContent=r.privacy;options.append(summary,open,fileLabel,privacy);
  const label=document.createElement('label'),approval=document.createElement('input');approval.type='checkbox';approval.id='source-approved';label.append(approval,document.createTextNode(t.approve));
  const warning=document.createElement('p');warning.textContent=t.translation;
@@ -42,7 +44,7 @@ export function mountSourcePreview(form,url,textarea,submit,language,initial={})
  };
  const invalidate=()=>{revision++;form.dispatchEvent(new Event('bursyar:sourcechanged'));controller?.abort();approval.checked=false;textarea.readOnly=false;form.sourceReceipt=null;form.sourcePreview=null;preview.hidden=true;sync();};
  const render=data=>{preview.replaceChildren();preview.hidden=false;
-  const h=document.createElement('h2');h.tabIndex=-1;h.textContent=new Intl.NumberFormat(language).format(1)+' · '+journeyCopy[language].overview;
+  const h=document.createElement('h2');h.tabIndex=-1;h.textContent=localizedNumber(language,1)+' · '+journeyCopy[language].overview;
   const host=document.createElement('p');host.textContent=new URL(data.receipt.sourceUrl).hostname;host.dir='ltr';
   const note=document.createElement('p');note.id='source-origin';note.textContent=data.receipt.kind==='server_fetched'?t.review:r.supplied;preview.append(h,host,note);
   const details=document.createElement('details'),title=document.createElement('summary');title.textContent=journeyCopy[language].evidence;details.append(title);

@@ -1,0 +1,16 @@
+npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> bursyar-web@1.0.0 test:empty-plan
+> node verification/empty-plan-browser.mjs
+
+PASS en 1440
+PASS en 390
+PASS en 320
+PASS fa 1440
+PASS fa 390
+PASS fa 320
+PASS ps 1440
+PASS ps 390
+PASS ps 320
+PASS typing during sync
+Empty plan browser checks passed

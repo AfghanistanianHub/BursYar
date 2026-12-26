@@ -100,7 +100,7 @@ try {
   const externalPosts = [];
   // Keep the mock's surface identical to src/auth.js: a missing export breaks the
   // lazy workspace chunk's module graph instead of failing the check that needs it.
-  await page.route('**/src/auth.js', route => route.fulfill({contentType: 'text/javascript', body: `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "${user}";}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}`}));
+  await page.route('**/src/auth.js', route => route.fulfill({contentType: 'text/javascript', body: `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "${user}";}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}`}));
   await page.route('**/api/**', async route => {
     const request = route.request();
     const path = new URL(request.url()).pathname;
@@ -144,7 +144,7 @@ try {
     g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
     g.fillStyle = '#111';
     if (rtl) {
-      await document.fonts.load('700 48px "Noto Naskh Arabic"');
+      await document.fonts.load('700 48px "Noto Naskh Arabic"', lines.join(' '));
       g.font = '700 48px "Noto Naskh Arabic", sans-serif';
       g.direction = 'rtl'; g.textAlign = 'right';
     } else {
@@ -268,9 +268,9 @@ try {
   };
   const full = textPdf([['x']]);
   await neg('08-corrupt', 'c.pdf', 'application/pdf', full.subarray(0, Math.floor(full.length / 2)), 'Invalid or unsupported PDF');
-  await neg('09-encrypted', 'enc.pdf', 'application/pdf', encryptedPdf(), 'Invalid or unsupported PDF');
-  await neg('10-oversize', 'big.pdf', 'application/pdf', Buffer.concat([Buffer.from('%PDF-'), Buffer.alloc(6 * 1024 * 1024, 65)]), '5 MB');
-  await neg('11-six-pages', 'six.pdf', 'application/pdf', textPdf([['1'], ['2'], ['3'], ['4'], ['5'], ['6']]), '1 to 5 pages');
+  await neg('09-encrypted', 'enc.pdf', 'application/pdf', encryptedPdf(), 'password-protected');
+  await neg('10-oversize', 'big.pdf', 'application/pdf', Buffer.concat([Buffer.from('%PDF-'), Buffer.alloc(21 * 1024 * 1024, 65)]), '20 MB');
+  await neg('11-over-page-limit', 'many.pdf', 'application/pdf', textPdf(Array.from({length:51},(_,i)=>[String(i+1)])), '1 to 50 pages');
   await neg('12-bad-sig', 'fake.png', 'image/png', Buffer.from('not-an-image-bytes!!'), 'Invalid image');
   await neg('13-bad-ext', 'run.exe', 'application/octet-stream', Buffer.from('MZ fake'), 'TXT, PDF, PNG, or JPEG');
   check('neg-writes', writes === writesBeforeNeg && !(await preview.isVisible()), `writes=${writes}`);
@@ -353,7 +353,7 @@ try {
       if (url.pathname.startsWith('/ocr/')) ocrAssetRequests.push(url.pathname);
       else if (url.origin !== origin && url.origin !== apiBase) thirdParty.push(request.url());
     });
-    await page2.route('**/src/auth.js', route => route.fulfill({contentType: 'text/javascript', body: `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "${user2}";}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}`}));
+    await page2.route('**/src/auth.js', route => route.fulfill({contentType: 'text/javascript', body: `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "${user2}";}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}`}));
     await page2.route('**/api/**', async route => {
       const request = route.request();
       const path = new URL(request.url()).pathname;
@@ -374,10 +374,8 @@ try {
     });
     await form2.locator('input[type=file]').setInputFiles({name: 'off.png', mimeType: 'image/png', buffer: Buffer.from(probe)});
     await form2.locator('button[type=submit]').click();
-    await page2.waitForFunction(() => {
-      const el = document.querySelector('#documents > [role=status]');
-      return el && el.textContent && !/Working on your document/.test(el.textContent);
-    }, null, {timeout: 120000});
+    // The preview notice lives inside the review panel now, not in the status
+    // line, so wait for the preview itself as the completion signal.
     const preview2 = page2.locator('.document-extraction-preview');
     await expect(preview2).toBeVisible({timeout: 180000});
     const offlineText = await preview2.locator('textarea').inputValue();

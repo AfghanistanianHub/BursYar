@@ -35,7 +35,7 @@ try {
           export async function getInferenceToken() { throw Error('Unexpected protected request'); }
           export function keepSignedIn() { return false; }
           export function setKeepSignedIn() {}
-          export async function getAccountCapability() { return {authenticated:false, enrolled:false, enrollment:'closed_pilot'}; }
+          export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability() { return {authenticated:false, enrolled:false, enrollment:'closed_pilot'}; }
           export async function signIn() { throw Error('Firebase sign-in is not configured'); }`
       }));
       await page.goto(base + '/#dashboard/saved');
@@ -60,7 +60,7 @@ try {
     export async function getInferenceToken() { throw Error('signed out'); }
     export function keepSignedIn() { return false; }
     export function setKeepSignedIn() {}
-    export async function getAccountCapability() { return {authenticated:false, enrolled:false, enrollment:'closed_pilot'}; }
+    export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability() { return {authenticated:false, enrolled:false, enrollment:'closed_pilot'}; }
     export async function signIn() {}`}));
   await page.goto(base + '/#/prepare');
   const links = page.locator('.workspace .text-button:disabled');
@@ -70,6 +70,12 @@ try {
     .filter(item => item.background !== 'rgba(0, 0, 0, 0)' && item.background !== 'transparent'));
   if (filled.length) throw Error('disabled text buttons drawn as filled boxes: ' + JSON.stringify(filled));
   const disabledCount = await links.count();
+  // The same activation must not be treated as an outside click on the dialog.
+  await page.locator('#documents [data-action="sign-in-email"]').press('Enter');
+  const dialog = page.locator('dialog.account-dialog[open]');
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
   await context.close();
   console.log(JSON.stringify({event:'signed_out_browser', passed:true, modes:Object.keys(authModes), languages:Object.keys(reasons), disabledTextButtons:disabledCount}));
 } finally {

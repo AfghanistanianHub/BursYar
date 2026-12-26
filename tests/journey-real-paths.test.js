@@ -109,12 +109,19 @@ test('BY-JOURNEY-002: an unreviewed extraction stays Unknown and a confirmed cor
  const record = withReassessment(createPlanRecord(unreviewed.plan, {now: NOW}), reassessed.plan, {now: NOW});
  assert.deepEqual(record.previous.statuses, {english: 'unknown'});
 
- // Gap: the product extracts no test date and no reviewed rule reads one, so a
- // confirmed 2026-04-18 cannot be what turns Unknown into Met here.
+ // Mission 15 IND-04: a mapped testExpiry is no longer ignored. Without an
+ // explicit evaluation clock it fails closed, and an unverified expiry cannot
+ // reject the score. Before the mapped expiry, the passing score stays met.
  assert.equal(doc.pending.some(claim => JSON.stringify(claim).includes('2024-04-18')), false);
  store.map('student', doc.id, {fields: [{field: 'testExpiry', value: '2026-04-18', sourceLine: 'Test date: 2024-04-18'}]});
  const withDate = assess(ielts, store.profile('student'));
- assert.deepEqual(withDate.assessment.results.map(item => item.status), reassessed.assessment.results.map(item => item.status));
+ assert.equal(statusOf(withDate.assessment, 'english').status, 'unknown');
+ assert.equal(statusOf(withDate.assessment, 'english').reason, 'evaluation_clock_unavailable');
+ const withClock = evaluateReviewedScholarship(ielts, store.profile('student'), {evaluationNow: '2026-12-13T09:00:00Z'});
+ assert.equal(withClock.results[0].status, 'unknown');
+ assert.equal(withClock.results[0].reason, 'unverified_test_expiry');
+ const beforeExpiry = evaluateReviewedScholarship(ielts, store.profile('student'), {evaluationNow: '2026-04-01T00:00:00Z'});
+ assert.equal(beforeExpiry.results[0].status, 'met');
 }));
 
 test('BY-JOURNEY-003: a reviewed letter without a GPA leaves GPA Unknown and asks for an academic record', () => withStore(store => {

@@ -1,0 +1,41 @@
+PASS en 320px erase-accepted — status=200
+PASS en 320px no-horizontal-overflow — overflow=0
+PASS en 320px prompt-within-viewport — {"x":16,"y":147.453125,"width":288,"height":761.625}
+PASS en 320px text-direction — {"html":"ltr","prompt":"ltr","gap":16}
+PASS en 320px two-accessible-buttons — [{"name":"Keep and sync to my account","tag":"BUTTON","width":250,"height":73.5,"disabled":false,"tabIndex":0,"outlined":"none"},{"name":"Discard local saved scholarships","tag":"BUTTON","width":250,"height":73.5,"disabled":false,"tabIndex":0,"outlined":"none"}]
+PASS en 320px buttons-fit-320 — [[250,73.5],[250,73.5]]
+PASS en 320px focus-order-keep-then-discard — ["keep","discard"]
+PASS en 320px focused-choice-has-visible-ring — {"outline":"solid","width":"2px","ring":"rgba(21, 32, 43, 0.05) 0px 1px 2px 0px"}
+PASS en 320px erasure-date-localized — expected "Dec 23, 2026, 5:05 AM" in Your account data was erased on the server on Dec 23, 2026, 5:05 AM. This device still has saved scholarships that are not on the server. We cannot tell whether
+PASS en 320px date-digits — Your account data was erased on the server on Dec 23, 2026, 5:05 AM. This device still has saved scholarships that are not on the server. We cannot tell whether
+PASS en 320px no-write-before-choice — server=[]
+PASS en 320px discard-keeps-account-erased — ids=[]
+PASS en 320px no-console-errors
+PASS fa 320px erase-accepted — status=200
+PASS fa 320px no-horizontal-overflow — overflow=0
+PASS fa 320px prompt-within-viewport — {"x":16,"y":155.078125,"width":288,"height":733.875}
+PASS fa 320px text-direction — {"html":"rtl","prompt":"rtl","gap":16}
+PASS fa 320px two-accessible-buttons — [{"name":"نگه داشتن و همگام‌سازی با حساب من","tag":"BUTTON","width":250,"height":81,"disabled":false,"tabIndex":0,"outlined":"none"},{"name":"حذف بورسیه‌های ذخیره‌شدهٔ محلی","tag":"BUTTON","width":247,"height":52.5,"disabled":false,"tabIndex":0,"outlined":"none"}]
+PASS fa 320px buttons-fit-320 — [[250,81],[247,52.5]]
+PASS fa 320px focus-order-keep-then-discard — ["keep","discard"]
+PASS fa 320px focused-choice-has-visible-ring — {"outline":"solid","width":"2px","ring":"rgba(21, 32, 43, 0.05) 0px 1px 2px 0px"}
+PASS fa 320px erasure-date-localized — expected "۲ جدی ۱۴۰۵، ۵:۰۵" in اطلاعات حساب شما در تاریخ ۲ جدی ۱۴۰۵، ۵:۰۵ در سرور حذف شد. این دستگاه هنوز بورسیه‌های ذخیره‌شده‌ای دارد که در سرور نیستند. نمی‌توانیم تشخیص دهیم که پیش از آن حذ
+PASS fa 320px date-digits — اطلاعات حساب شما در تاریخ ۲ جدی ۱۴۰۵، ۵:۰۵ در سرور حذف شد. این دستگاه هنوز بورسیه‌های ذخیره‌شده‌ای دارد که در سرور نیستند. نمی‌توانیم تشخیص دهیم که پیش از آن حذ
+PASS fa 320px no-write-before-choice — server=[]
+PASS fa 320px discard-keeps-account-erased — ids=[]
+PASS fa 320px no-console-errors
+PASS ps 320px erase-accepted — status=200
+PASS ps 320px no-horizontal-overflow — overflow=0
+PASS ps 320px prompt-within-viewport — {"x":16,"y":155.078125,"width":288,"height":838.3125}
+PASS ps 320px text-direction — {"html":"rtl","prompt":"rtl","gap":16}
+PASS ps 320px two-accessible-buttons — [{"name":"ساتل او له حساب سره همغږي کول","tag":"BUTTON","width":250,"height":88.59375,"disabled":false,"tabIndex":0,"outlined":"none"},{"name":"محلي ساتل شوي بورسونه ړنګول","tag":"BUTTON","width":246,"height":56.296875,"disabled":false,"tabIndex":0,"outlined":"none"}]
+PASS ps 320px buttons-fit-320 — [[250,88.59375],[246,56.296875]]
+PASS ps 320px focus-order-keep-then-discard — ["keep","discard"]
+PASS ps 320px focused-choice-has-visible-ring — {"outline":"solid","width":"2px","ring":"rgba(21, 32, 43, 0.05) 0px 1px 2px 0px"}
+PASS ps 320px erasure-date-localized — expected "۲ مرغومی ۱۴۰۵، ۰۵:۰۵" in ستاسو د حساب معلومات په سرور کې په ۲ مرغومی ۱۴۰۵، ۰۵:۰۵ نېټه ړنګ شول. په دې وسیله کې لا هغه ساتل شوي بورسونه شته چې په سرور کې نشته. موږ نشو کولی وپېژنو چې دوی 
+PASS ps 320px date-digits — ستاسو د حساب معلومات په سرور کې په ۲ مرغومی ۱۴۰۵، ۰۵:۰۵ نېټه ړنګ شول. په دې وسیله کې لا هغه ساتل شوي بورسونه شته چې په سرور کې نشته. موږ نشو کولی وپېژنو چې دوی 
+PASS ps 320px no-write-before-choice — server=[]
+PASS ps 320px discard-keeps-account-erased — ids=[]
+PASS ps 320px no-console-errors
+
+ONLY ERASURE CONFIRMATION AT 320px PASSED IN EN, FA AND PS

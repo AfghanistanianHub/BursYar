@@ -1,0 +1,59 @@
+Mission 21 CI, PR and preview record
+Read 2026-12-20T21:12:47Z (GitHub REST API, pull request API and Vercel integration)
+
+Branch: work/mission21-final-protected-preview
+Head verified (documentation commit): 64062dff0cd629ec404278d0a9b861313678e3c0
+Code commit: 6a904551a48835fbf8cfb18405193da17ceebc28
+Audited Mission 19 commit: af4df23f35872c214fad03309ae91b9d1f840821
+Baseline / Mission 18 RC: fbf4ab6582ecb22d24f03a9de7ff1a484cad8a1d
+
+Draft PR #188: open, draft=true, base=work/mission18-release-ready-2026-12-20 (fbf4ab65...),
+head=work/mission21-final-protected-preview (64062df...), merged=false, commits=3,
+mergeable_state=unstable. URL https://github.com/AfghanistanianHub/BursYar/pull/188
+PR #187 (RC -> main): open draft, head fbf4ab6..., base main c0b52e9...; untouched.
+
+Check runs on 64062df (16 returned; push + pull_request events):
+  Vercel Preview Comments: success
+  verify: success (x2)
+  emulator: success (x2)
+  browser: success (x2)
+  macos-helper: success (x2)
+  presidio-integration: success (x2)
+  trafilatura-integration: success (x2)
+  docling-integration: success (x2)
+  Amplify Gen 3: bursyar (preview): in_progress at snapshot.
+    The same check concluded failure on PR #187 baseline head fbf4ab6; it is a
+    pre-existing external Amplify job, not a required Mission 21 check.
+
+Vercel deployments (project bursyar, prj_doNm7kwcWaHXg66t1bJOfEo3XRTQ):
+  dpl_E97pkKXzMUTpM77zw4ixzzakH12q  READY  20:59:22Z  preview  sha=64062df  githubPrId=188
+    url=https://bursyar-9wk43wvup-afghan-hub-s-projects.vercel.app
+  dpl_91oVJ5XtDveeFwsdS5FXkHuLnzJR  READY  20:57:19Z  preview  sha=6a90455
+    url=https://bursyar-omrns5kmx-afghan-hub-s-projects.vercel.app
+  Branch alias for both: bursyar-git-work-mission21-final-p-696c3f-afghan-hub-s-projects.vercel.app
+  Both target=null (preview), readySubstate=STAGED; production untouched.
+
+Protection probe (unauthenticated, 2026-12-20T21:08Z):
+  branch alias / -> 302 https://vercel.com/sso-api?...
+  dpl_E97... deployment URL / -> 302
+  (Vercel SSO deployment protection unchanged; not bypassed)
+
+Backend /health (read via web-fetch tool):
+  2026-12-20T21:03Z bursyar-release-review: ok=true, build.commit=fbf4ab6582ecb22d24f03a9de7ff1a484cad8a1d
+    localAssessment available=true/externalInference=false; sourceRetrieval available=true;
+    documentStorage available=true; planStorage available=true; meta disabled (provider_config_missing);
+    groqConsent offered=false (provider_not_enabled). One earlier read at 21:03 returned a
+    transient HTTP 503 (cold start); live retry returned the JSON above.
+  2026-12-20T21:10Z bursyar-api (production): ok=true, build.commit=c0b52e954389ab2ba1b6a1fee7a994497a1d5254
+    groqConsent offered=true, provider=bedrock, regions=[AF,CA], version=1. One earlier live
+    read at 21:03 returned a transient HTTP 503 (cold start); retry returned the JSON above.
+    Production service was not modified.
+
+Remote refs at 2026-12-20T21:03Z:
+  main = c0b52e954389ab2ba1b6a1fee7a994497a1d5254
+  work/mission18-release-ready-2026-12-20 = fbf4ab6582ecb22d24f03a9de7ff1a484cad8a1d
+  work/mission21-final-protected-preview = 64062dff0cd629ec404278d0a9b861313678e3c0
+
+Note: a docs-only record commit follows 64062df on the same branch. It adds this
+file and updates the Mission 21 docs; no code, engine, API, hosting or provider
+file changes. Any later docs head is visible at PR #188 and the Vercel branch alias.
