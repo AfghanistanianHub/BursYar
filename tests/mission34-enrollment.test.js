@@ -134,7 +134,17 @@ test('the real server executable refuses public beta while the text is a draft',
   assert.match(output,/Enrollment stays closed_pilot: policy_text_not_approved/);
   assert.match(output,/Enrollment mode: closed_pilot/);
   assert.match(output,/Invalid request limits ignored, reviewed defaults kept: BURSYAR_LIMIT_USER_PER_MINUTE/);
-  const health=await (await fetch(`http://127.0.0.1:${port}/health`)).json();
+  // server.listen() is asynchronous: the startup line can arrive before the
+  // socket accepts connections. Retry until ready instead of racing it.
+  let health;
+  for(let n=0;n<100&&!health;n++){
+   try{health=await (await fetch(`http://127.0.0.1:${port}/health`)).json();}
+   catch(error){
+    if(child.exitCode!==null)throw Error('Server exited before readiness: '+output);
+    await new Promise(resolve=>setTimeout(resolve,50));
+   }
+  }
+  assert.ok(health,'server did not become ready within 5 seconds');
   assert.deepEqual(health.capabilities.enrollment,{mode:'closed_pilot',reason:'policy_text_not_approved',configurationValid:false});
  }finally{child.kill();}
 });

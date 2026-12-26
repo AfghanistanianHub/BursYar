@@ -199,8 +199,10 @@ try{
      numPages:10,
      getPage:async number=>{
       // Keep the final selected page pending long enough that the progress
-      // screenshot and cancel click cannot race a completed extraction.
-      await new Promise(resolve=>setTimeout(resolve,number===9?5000:400));
+      // screenshot and cancel click cannot race a completed extraction. Page 2
+      // must also stay visible longer than Playwright's polling interval so
+      // the transient "Extracting page 2 of 10" assertion cannot miss it.
+      await new Promise(resolve=>setTimeout(resolve,number===9?5000:number===2?1500:400));
       return {getTextContent:async()=>({items:[{str:'SYNTHETIC SLOW PAGE '+number,hasEOL:false}]}),cleanup(){}};
      },
      destroy:async()=>{}
