@@ -108,7 +108,7 @@ const unregistered = (notes.unregisteredChecks ?? []).map(check => {
 // Rows this mission registered must exist verbatim in their source file,
 // otherwise the registry would describe copy the application never renders.
 const registeredRowProblems = rows
-  .filter(row => row.addedInMission31 || row.addedInMission32)
+  .filter(row => row.addedInMission31 || row.addedInMission32 || row.addedInMission41)
   .flatMap(row => {
     let text;
     try { text = source(row.source); } catch { return [`${row.source}::${row.key}: source not readable`]; }
@@ -214,7 +214,7 @@ write('SHA256SUMS', `${deliverables.map(name => {
 
 const summary = [
   `registered pending entries: ${rows.length}`,
-  `added in Mission 31/32: ${rows.filter(row => row.addedInMission31 || row.addedInMission32).length} (verified against source: ${registeredRowProblems.length === 0})`,
+  `added in Mission 31/32/41: ${rows.filter(row => row.addedInMission31 || row.addedInMission32 || row.addedInMission41).length} (verified against source: ${registeredRowProblems.length === 0})`,
   `worksheet rows: ${workbook.length}`,
   `annotated in this pass: ${reconciliation.review.annotatedInThisPass}`,
   `patches verified: ${patchResults.filter(patch => patch.verified).length}/${patchResults.length}`,

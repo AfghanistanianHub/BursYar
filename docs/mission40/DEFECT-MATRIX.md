@@ -24,8 +24,10 @@ before it was changed. "Blocks release" is this mission's assessment.
 - A second GPA or degree line that cannot be read flags the readable one instead
   of blocking both as a conflict. The same transcript often states a GPA twice
   on different scales, and blocking it would remove a correct value.
-- A GPA in Persian digits is not flagged. The digits convert exactly; a value
-  that needed letters swapped is flagged.
+- Mission 40 did not flag a GPA in Persian digits because the digits convert
+  exactly. Mission 41 (D-21) reverses that choice: normalized localized GPA
+  lines are flagged uncertain because the audit expects any normalization to be
+  visible to the student; letter-swapped lines were already flagged.
 
 Eligibility rules are unchanged: nothing extracted is used before the student
 decides, missing values stay unknown, and two readable values that differ are

@@ -17,7 +17,7 @@ import {MetaFailure} from './meta.js';
 import {authenticate,identify} from './auth.js';
 import {QuotaExceeded} from './quota.js';
 import {storageProblem} from './sqlite-guard.js';
-import {createRequestLimits,createBuckets,createSlots,clientAddress,createLimitReporter} from './request-limits.js';
+import {createRequestLimits,createBuckets,createSlots,clientAddress,clientBucketKey,createLimitReporter,ingressAuthorized} from './request-limits.js';
 import {PROXY_DIAGNOSTIC_PATH,diagnosticAuthorized,describeRequestTopology} from './proxy-diagnostic.js';
 import {validateEvidenceRequest,normalizeEvidence,evidencePrompt,EvidenceFailure} from './evidence.js';
 const MAX_BODY=56*1024;
@@ -86,12 +86,21 @@ export function createInferenceServer({verify,projectId,pilotEnrollment,quota,in
    const anonymous=buckets.anonymous.take('all');
    if(!anonymous.ok){tooMany(res,'anonymous',anonymous.retryAfter);return null;}
   }
-  const address=clientAddress(req,limits.clientAddress);
-  if(address){const failures=buckets.address.peek(address);if(!failures.ok){tooMany(res,'address',failures.retryAfter);return null;}}
+  // D-19: never refuse before the credential check. A valid student behind a
+  // shared address must still sign in when someone else on that address failed.
+  // Only a failed check consumes the address bucket; an exhausted bucket then
+  // converts that failure into 429.
+  const addressKey=clientBucketKey(clientAddress(req,limits.clientAddress));
   const slots=slotsFor('auth');
   if(!(await slots.acquire('auth',{signal}))){busy(res,'auth');return null;}
   try{return {identity:await check()};}
-  catch(error){if(address&&error?.status!==403)buckets.address.take(address);return {error};}
+  catch(error){
+   if(addressKey&&error?.status!==403){
+    const failures=buckets.address.take(addressKey);
+    if(!failures.ok){tooMany(res,'address',failures.retryAfter);return null;}
+   }
+   return {error};
+  }
   finally{slots.release('auth');}
  }
  function overUserLimit(uid,scopes){
@@ -99,6 +108,9 @@ export function createInferenceServer({verify,projectId,pilotEnrollment,quota,in
   return null;
  }
  const server=createServer(async(req,res)=>{
+  // D-14: in ingress mode the shared secret is an origin-isolation boundary for
+  // every request, including health and direct requests without an API route.
+  if(limits.clientAddress.mode==='ingress'&&!ingressAuthorized(req,limits.clientAddress))return send(res,403,{error:'Ingress authentication required',code:'ingress_required'});
   if(req.method==='GET' && req.url?.split('?',1)[0]==='/health')return send(res,200,capabilities?{ok:true,capabilities}: {ok:true});
   let route=req.url;
   const family=/^\/api\/family\/([a-zA-Z0-9_-]{1,80})(\/.*)$/.exec(route??'');

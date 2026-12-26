@@ -52,9 +52,16 @@ const ingress=fixed.createRequestLimits({BURSYAR_CLIENT_ADDRESS_MODE:'ingress',B
 const ingressReq=headers=>req(headers['x-forwarded-for'],'10.25.100.135',headers);
 output.fixed.ingress={policy:ingress.clientAddress.mode,
  explicit:fixed.clientAddress(ingressReq({'x-bursyar-ingress-secret':secret,'x-bursyar-client-ip':'198.51.100.23','x-forwarded-for':'203.0.113.250'}),ingress.clientAddress),
- noExplicitUsesLeftmostOverwrittenXff:fixed.clientAddress(ingressReq({'x-bursyar-ingress-secret':secret,'x-forwarded-for':'198.51.100.23, 10.25.100.135'}),ingress.clientAddress),
+ xffOnlyRejected:fixed.clientAddress(ingressReq({'x-bursyar-ingress-secret':secret,'x-forwarded-for':'198.51.100.23, 10.25.100.135'}),ingress.clientAddress),
  missingSecret:fixed.clientAddress(ingressReq({'x-bursyar-client-ip':'198.51.100.23'}),ingress.clientAddress),
- wrongSecret:fixed.clientAddress(ingressReq({'x-bursyar-ingress-secret':`${secret}x`,'x-bursyar-client-ip':'198.51.100.23'}),ingress.clientAddress)};
+ wrongSecret:fixed.clientAddress(ingressReq({'x-bursyar-ingress-secret':`${secret}x`,'x-bursyar-client-ip':'198.51.100.23'}),ingress.clientAddress),
+ authorized:{withSecret:fixed.ingressAuthorized(ingressReq({'x-bursyar-ingress-secret':secret}),ingress.clientAddress),withoutSecret:fixed.ingressAuthorized(ingressReq({}),ingress.clientAddress)}};
+output.fixed.bucket_keys={
+ ipv4:fixed.clientBucketKey('198.51.100.23'),
+ ipv6:fixed.clientBucketKey('2001:db8:1:2::1'),
+ ipv6Same64:fixed.clientBucketKey('2001:db8:1:2::ffff'),
+ ipv6Other64:fixed.clientBucketKey('2001:db8:1:3::1')
+};
 for(const [name,env] of Object.entries({
  bad_mode:{BURSYAR_CLIENT_ADDRESS_MODE:'trust-all'},
  bad_cidr:{BURSYAR_CLIENT_ADDRESS_MODE:'proxied',BURSYAR_TRUSTED_PROXY_CIDRS:'0.0.0.0/0'},

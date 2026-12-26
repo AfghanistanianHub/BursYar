@@ -7,7 +7,8 @@ import {
  rankOcrCandidate,reviewPageStatus,scanDpiFromOperators,disputedNumberLines,garbledNumberLines,countMissedLines,LONG_SCAN_PAGES,MAX_PHOTO_PIXELS,MAX_PHOTO_SIDE
 } from './document-intelligence.js';
 import {
- preprocessCanvas,rotateCanvas,scaleCanvas,drawBitmapToCanvas,canvasPreviewDataUrl,cropVerticalWhitespaceCanvas,clearCanvas,createCanvas,printMap
+ preprocessCanvas,rotateCanvas,scaleCanvas,drawBitmapToCanvas,canvasPreviewDataUrl,cropVerticalWhitespaceCanvas,clearCanvas,createCanvas,printMap,
+ imageDimensionsFromHeader
 } from './image-preprocess.js';
 const MAX_TXT_BYTES=12000, MAX_TEXT_BYTES=48000, MAX_BINARY_BYTES=20*1024*1024, MAX_PAGES=50, BATCH_PAGES=4;
 const DEFAULT_TIMEOUT_MS=30000, PDF_TIMEOUT_MS=300000, IMAGE_TIMEOUT_MS=60000, MAX_TIMEOUT_MS=900000;
@@ -319,6 +320,10 @@ async function recognizeImage(bytes,mime,ocrLoader,language,wait,onProgress,mode
  if(typeof createImageBitmap!=='function'||typeof Blob==='undefined')fail('extractionUnavailable');
  let image,worker;const ownedCanvases=new Set();
  try{
+  // D-16: reject an over-limit image from its header before createImageBitmap
+  // can allocate the decoded pixels.
+  const declared=imageDimensionsFromHeader(bytes,mime);
+  if(declared&&!validPhoto(declared.width,declared.height))fail('imageDimensions');
   const blob=new Blob([bytes],{type:mime});
   image=await wait(()=>createImageBitmap(blob),bitmap=>release(bitmap,'close'));
   if(!validPhoto(image.width,image.height))fail('imageDimensions');

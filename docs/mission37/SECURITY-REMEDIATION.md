@@ -87,17 +87,25 @@ use is constant per request.
 
 1. Require `x-bursyar-ingress-secret` to be a string of at most 512 characters
    whose SHA-256 digest equals the configured digest with `timingSafeEqual`.
-   Otherwise return `null`.
-2. If `x-bursyar-client-ip` is present, it must be a valid single address; an
-   invalid explicit header returns `null` and is not silently replaced.
-3. Otherwise use the leftmost non-comma part of `X-Forwarded-For`, which the
-   authenticated ingress is required to overwrite with the real client
-   address. It must be a valid single address, else `null`.
+   Otherwise return `null`. At the HTTP handler, ingress mode refuses every
+   request without the valid secret with `403 ingress_required`, including
+   direct requests and `/health` (D-14).
+2. Require the explicit `x-bursyar-client-ip` header. It must be a valid single
+   address; an invalid or missing explicit header returns `null` and is never
+   replaced by another header (D-17). `X-Forwarded-For` is not read in ingress
+   mode.
 
 The shared secret is the trust anchor, not the TCP peer. The ingress must
-overwrite the explicit header and the leftmost `X-Forwarded-For` entry on every
-request; if it appends instead, a caller could prepend a value. This is why
-enabling `ingress` requires a verified ingress configuration.
+overwrite `x-bursyar-client-ip` with the real client address on every request.
+The HTTP handler refuses requests without the secret, so direct access cannot
+bypass the ingress header once ingress mode is configured. This is why
+enabling `ingress` requires a verified ingress configuration and a health check
+that carries the secret.
+
+IPv6 bucket keys use the /64 network (`clientBucketKey`), while IPv4 keeps the
+exact address and diagnostics keep the exact canonical address (D-18). A valid
+credential never peeks at or consumes the address-failure bucket, so students
+behind one shared address are not locked out by other failures there (D-19).
 
 A legacy numeric hop count or any missing/malformed policy object returns
 `null`.
@@ -113,7 +121,7 @@ rejected baseline.
 | Static hop count (baseline) | Cannot distinguish client from proxy by position. Either accepts forged entries or collapses students. | None. | Defect reproduced; see [DEFECT-REPRODUCTION.md](DEFECT-REPRODUCTION.md). | **Retired.** Never enable. |
 | `socket` peer | Strongest direct-connection identity; no header trust. | Only when no proxy is in front, or with proxy protocol support (not implemented). Refused on Render. | Unit and HTTP tests pass. | Safe fallback for direct self-hosted deployment; not usable behind Render as configured. |
 | `proxied` CIDR walk | Skips only explicitly trusted addresses and stops at the first untrusted entry; ignores forged prefixes; works across mixed chain lengths. | Requires the complete, exclusive list of proxy/egress CIDRs for every path to the backend. Vercel currently publishes no egress ranges for this plan; Render internal ranges are not a published contract; a direct Render path needs its peer ranges trusted too. Must include every edge in the chain (e.g. Cloudflare only if actually in use). | Tests pass with synthetic trusted ranges; hosted ranges **not measured**. | Viable after measurement if all ingress paths can be enumerated and no arbitrary caller connects from a trusted range. Do not guess CIDRs. |
-| `ingress` shared secret | Independent of proxy chain shape. Caller cannot create a trusted address without the secret. Ignores left entries when the ingress overwrites the explicit header or leftmost `X-Forwarded-For`. | An ingress that authenticates to the backend and overwrites the client header on every path. Vercel `routes` transforms can set a request header from an environment variable (candidate mechanism); Render must be unreachable except through that ingress, or direct callers still cannot set the secret. Requires secret creation, rotation and review. | Unit, HTTP and diagnostic tests pass; no hosted ingress configured. | Strongest option that does not depend on measuring dynamic egress ranges, but requires an infrastructure/secret decision and blocking direct backend access. |
+| `ingress` shared secret | Independent of proxy chain shape. Every HTTP request without the valid secret is refused with 403 (origin isolation in code). The explicit `x-bursyar-client-ip` header is required for address limits; XFF is never a fallback. | An ingress that authenticates to the backend, sets `x-bursyar-ingress-secret` and overwrites `x-bursyar-client-ip` on every path (including health checks). Vercel `routes` transforms can set request headers from environment variables (candidate mechanism); Render health checks and any direct path must also carry the secret. Requires secret creation, rotation and review. | Unit, HTTP and diagnostic tests pass; no hosted ingress configured. | Strongest option that does not depend on measuring dynamic egress ranges, and it refuses direct callers in code; still requires an infrastructure/secret decision and ingress header configuration. |
 | Provider-supported trusted headers (`True-Client-IP`, `X-Real-IP`, `X-Vercel-Forwarded-For`, `CF-Connecting-IP`) | Only safe if the provider overwrites the header on every path and strips caller values. | Provider-specific and path-specific. Vercel overwrites XFF/X-Real-IP on rewrites; Render overwrites True-Client-IP and strips X-Real-IP; Cloudflare is not in path so `CF-Connecting-IP` is forged input. A header that is merely appended or passed through is spoofable. | Not implemented as a separate mode because there is no single header verified across both direct Render and Vercel-rewritten paths. | Not sufficient alone. `proxied` or `ingress` is the reviewed mechanism. |
 | Edge rate limiting (e.g. Vercel WAF) | Coarse network-level throttling before the app; can reduce load. Vercel WAF is available on all plans with a Hobby allowance. | Plan/rule limits, configuration and alerting; rules cannot see Firebase accounts and do not replace per-account or app-level limits. | Not configured or tested; no plan verification. | Possible defence-in-depth later. Not a substitute for a trustworthy client address and out of scope for this code change. |
 | Direct Render access | If the backend is reachable directly, a Vercel-only header trust assumption is bypassable. | Hosted routing/network control not changed here. | Unknown. | Must be resolved as part of the ingress decision. |
@@ -194,8 +202,9 @@ across both paths when both are probed; mode `off` must resolve no client.
    log (`Client address mode: <mode>.`), and confirm no `Invalid request
    limits...` line names the chosen setting.
 4. If the mode is `ingress`, keep the secret in the service's environment or
-   secret store, deliver it from the authenticated ingress, and ensure the
-   backend is not reachable without it.
+   secret store, deliver it from the authenticated ingress on every path
+   (including `/health`), set the explicit `x-bursyar-client-ip` header, and
+   confirm direct requests without the secret receive `403 ingress_required`.
 5. Rotate secrets/tokens on exposure; remove the diagnostic token after
    measurement and confirm the startup log no longer says `Proxy diagnostic
    enabled on the isolated review service.`

@@ -2,7 +2,7 @@
   "meta": {
     "mission": "Mission 38",
     "baselineCommit": "4bfdd761c0202d7e303b0feface4032357cce73b",
-    "generatedAt": "2026-12-24T22:05:41.083Z",
+    "generatedAt": "2026-12-26T00:15:19.240Z",
     "environment": {
       "node": "v24.22.1",
       "platform": "linux x64",
@@ -31,14 +31,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2244,
-      "wallMs": 2335,
-      "peakJsHeapMiB": 6.19,
-      "peakRssMiB": 286.55,
-      "rssStartMiB": 90.12,
+      "durationMs": 4118,
+      "wallMs": 4199,
+      "peakJsHeapMiB": 5.12,
+      "peakRssMiB": 289.12,
+      "rssStartMiB": 91.47,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31727 VmRSS sampled"
+        "rss": "renderer pid 10756 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -119,14 +119,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 1264,
-      "wallMs": 1282,
+      "durationMs": 3305,
+      "wallMs": 3326,
       "peakJsHeapMiB": 9.3,
-      "peakRssMiB": 251.95,
-      "rssStartMiB": 142.32,
+      "peakRssMiB": 263.94,
+      "rssStartMiB": 145.01,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31727 VmRSS sampled"
+        "rss": "renderer pid 10756 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -185,14 +185,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2135,
-      "wallMs": 2172,
-      "peakJsHeapMiB": 15.1,
-      "peakRssMiB": 306.44,
-      "rssStartMiB": 159.59,
+      "durationMs": 4500,
+      "wallMs": 4752,
+      "peakJsHeapMiB": 15.09,
+      "peakRssMiB": 306.66,
+      "rssStartMiB": 158.97,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31727 VmRSS sampled"
+        "rss": "renderer pid 10756 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -269,14 +269,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 1442,
-      "wallMs": 1461,
-      "peakJsHeapMiB": 16.23,
-      "peakRssMiB": 310.28,
-      "rssStartMiB": 171.98,
+      "durationMs": 2214,
+      "wallMs": 2243,
+      "peakJsHeapMiB": 16.24,
+      "peakRssMiB": 312.09,
+      "rssStartMiB": 173.86,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31727 VmRSS sampled"
+        "rss": "renderer pid 10756 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -337,14 +337,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 1801,
-      "wallMs": 1897,
+      "durationMs": 2220,
+      "wallMs": 2253,
       "peakJsHeapMiB": 15.65,
-      "peakRssMiB": 320.06,
-      "rssStartMiB": 184.22,
+      "peakRssMiB": 322.33,
+      "rssStartMiB": 184.97,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31727 VmRSS sampled"
+        "rss": "renderer pid 10756 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -409,14 +409,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 1562,
-      "wallMs": 1602,
-      "peakJsHeapMiB": 17.9,
-      "peakRssMiB": 336.63,
-      "rssStartMiB": 191.21,
+      "durationMs": 2024,
+      "wallMs": 2075,
+      "peakJsHeapMiB": 18.71,
+      "peakRssMiB": 337.56,
+      "rssStartMiB": 192.87,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31727 VmRSS sampled"
+        "rss": "renderer pid 10756 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -484,33 +484,31 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 1183,
-      "wallMs": 1191,
-      "peakJsHeapMiB": 21.12,
-      "peakRssMiB": 298.02,
-      "rssStartMiB": 207.52,
+      "durationMs": 1932,
+      "wallMs": 1949,
+      "peakJsHeapMiB": 20.74,
+      "peakRssMiB": 302.54,
+      "rssStartMiB": 208.93,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31727 VmRSS sampled"
+        "rss": "renderer pid 10756 VmRSS sampled"
       },
       "metrics": {
         "cer": {
-          "value": 0.045,
+          "value": 0,
           "refChars": 200,
-          "edits": 9
+          "edits": 0
         },
         "wer": {
-          "value": 0.058823529411764705,
+          "value": 0,
           "refWords": 34,
-          "edits": 2
+          "edits": 0
         },
         "numericFields": {
-          "matched": 3,
+          "matched": 4,
           "total": 4,
-          "accuracy": 0.75,
-          "missing": [
-            "1405-0042"
-          ]
+          "accuracy": 1,
+          "missing": []
         },
         "orderPreserved": null,
         "claims": {
@@ -550,7 +548,7 @@
         },
         "review": null
       },
-      "outputText": "سند موقت تحصیلی - نمونه آزمایشی\nدانشگاه نمونه کابل\n\nبه این سند می‌گوید که\n\nنام: مریم نمونه\n\nشماره دانشجویی: 0042-1405\nمدرک تحصیلی: لیسانس\n\nمعدل: 3.60/4.0\n\nتاریخ فراغت: 1405/04/12\n\nاین ند فقط برای آزمایش است"
+      "outputText": "سند موقت تحصیلی - نمونه آزمایشی\nدانشگاه نمونه کابل\n\nبه این سند می‌گوید که\n\nنام: مریم نمونه\n\nشماره دانشجویی: 1405-0042\nمدرک تحصیلی: لیسانس\n\nمعدل: 3.60/4.0\n\nتاریخ فراغت: 1405/04/12\n\nاین سند فقط برای آزمایش است"
     },
     "baseline::ps_certificate_clear": {
       "variant": "baseline",
@@ -562,33 +560,31 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 1383,
-      "wallMs": 1396,
-      "peakJsHeapMiB": 19.56,
-      "peakRssMiB": 311.83,
-      "rssStartMiB": 212.44,
+      "durationMs": 1681,
+      "wallMs": 1697,
+      "peakJsHeapMiB": 19.46,
+      "peakRssMiB": 314.5,
+      "rssStartMiB": 215.04,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31727 VmRSS sampled"
+        "rss": "renderer pid 10756 VmRSS sampled"
       },
       "metrics": {
         "cer": {
-          "value": 0.04291845493562232,
+          "value": 0.004291845493562232,
           "refChars": 233,
-          "edits": 10
+          "edits": 1
         },
         "wer": {
-          "value": 0.045454545454545456,
+          "value": 0.022727272727272728,
           "refWords": 44,
-          "edits": 2
+          "edits": 1
         },
         "numericFields": {
-          "matched": 3,
+          "matched": 4,
           "total": 4,
-          "accuracy": 0.75,
-          "missing": [
-            "1405-0077"
-          ]
+          "accuracy": 1,
+          "missing": []
         },
         "orderPreserved": null,
         "claims": {
@@ -628,7 +624,7 @@
         },
         "review": null
       },
-      "outputText": "د تحصیلي سند نمونه - يوازې د ازموینې لپاره\nنمونه پوهنتون کابل\n\nدې ته د لېسانس سند ورکوي\n\nنوم: زرغونه نمونه\n\nد زده کوونکي شیړنه: 0077-1405\n\nدرجه تحصیلی: لېسانس\n\nد نمرو اوسط: 3.40/4.0\n\nد فراغت نېټه: 1405/05/20\n\nدا سند يوازې د ازموينې لپاره دی"
+      "outputText": "د تحصیلي سند نمونه - يوازې د ازموینې لپاره\nنمونه پوهنتون کابل\n\nدې ته د لېسانس سند ورکوي\n\nنوم: زرغونه نمونه\n\nد زده کوونکي شپړنه: 1405-0077\n\nدرجه تحصیلی: لېسانس\n\nد نمرو اوسط: 3.40/4.0\n\nد فراغت نېټه: 1405/05/20\n\nدا سند يوازې د ازموينې لپاره دی"
     },
     "baseline::en_poor_text_layer": {
       "variant": "baseline",
@@ -640,14 +636,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 343,
-      "wallMs": 355,
-      "peakJsHeapMiB": 19.68,
-      "peakRssMiB": 251.11,
-      "rssStartMiB": 221.59,
+      "durationMs": 626,
+      "wallMs": 644,
+      "peakJsHeapMiB": 20.27,
+      "peakRssMiB": 271.66,
+      "rssStartMiB": 224.57,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31727 VmRSS sampled"
+        "rss": "renderer pid 10756 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -702,14 +698,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 1466,
-      "wallMs": 1522,
-      "peakJsHeapMiB": 35.92,
-      "peakRssMiB": 390.89,
-      "rssStartMiB": 224.27,
+      "durationMs": 2756,
+      "wallMs": 2828,
+      "peakJsHeapMiB": 33.84,
+      "peakRssMiB": 385.44,
+      "rssStartMiB": 226.65,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31727 VmRSS sampled"
+        "rss": "renderer pid 10756 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -790,14 +786,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 1116,
-      "wallMs": 1155,
-      "peakJsHeapMiB": 34.05,
-      "peakRssMiB": 358.86,
-      "rssStartMiB": 297.33,
+      "durationMs": 1826,
+      "wallMs": 1904,
+      "peakJsHeapMiB": 34.7,
+      "peakRssMiB": 364.6,
+      "rssStartMiB": 299.29,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31727 VmRSS sampled"
+        "rss": "renderer pid 10756 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -882,14 +878,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 3364,
-      "wallMs": 3418,
-      "peakJsHeapMiB": 77.78,
-      "peakRssMiB": 472.93,
-      "rssStartMiB": 90.63,
+      "durationMs": 3452,
+      "wallMs": 3538,
+      "peakJsHeapMiB": 34.57,
+      "peakRssMiB": 343.66,
+      "rssStartMiB": 90.61,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31833 VmRSS sampled"
+        "rss": "renderer pid 10977 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -969,7 +965,7 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 93,
+              "confidence": 94,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -979,13 +975,13 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
+                  "confidence": 94,
                   "chars": 393
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 53543
+              "previewBytes": 49919
             }
           ]
         }
@@ -1002,31 +998,34 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2552,
-      "wallMs": 2575,
-      "peakJsHeapMiB": 121.38,
-      "peakRssMiB": 499.45,
-      "rssStartMiB": 186.01,
+      "durationMs": 3616,
+      "wallMs": 3684,
+      "peakJsHeapMiB": 69.71,
+      "peakRssMiB": 362.69,
+      "rssStartMiB": 163.91,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31833 VmRSS sampled"
+        "rss": "renderer pid 10977 VmRSS sampled"
       },
       "metrics": {
         "cer": {
-          "value": 0.03816793893129771,
+          "value": 0.05089058524173028,
           "refChars": 393,
-          "edits": 15
+          "edits": 20
         },
         "wer": {
-          "value": 0.22641509433962265,
+          "value": 0.20754716981132076,
           "refWords": 53,
-          "edits": 12
+          "edits": 11
         },
         "numericFields": {
-          "matched": 9,
+          "matched": 6,
           "total": 10,
-          "accuracy": 0.9,
+          "accuracy": 0.6,
           "missing": [
+            "21",
+            "24",
+            "23",
             "22"
           ]
         },
@@ -1075,7 +1074,7 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 74,
+              "confidence": 78,
               "status": "review",
               "warnings": [],
               "preprocessing": [
@@ -1083,22 +1082,27 @@
               ],
               "orientationDegrees": 0,
               "pageType": "transcript",
-              "chosenPsm": "default",
+              "chosenPsm": "4",
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 74,
-                  "chars": 393
+                  "confidence": 77,
+                  "chars": 388
+                },
+                {
+                  "psm": "4",
+                  "confidence": 78,
+                  "chars": 387
                 }
               ],
               "lowConfidenceLines": 3,
               "hasPreview": true,
-              "previewBytes": 50467
+              "previewBytes": 43855
             }
           ]
         }
       },
-      "outputText": "SYNTHETIC TRANSCRIPT ONLY - NOT A CERTIFICATE\nKabul Synthetic University\nOffice of the Regrstrar\nStudent ID: STU-2026-00184\nProgram: Computer Science\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nTOEFL iBT: overalis 90; istening=21; readings 24; writings 23; speakings22\nAward Date: 2026-07-15\nCredits Eamed: 132; Credits Required: 132\nThis synthetic document i3 for OCR testing onty"
+      "outputText": "SYNTHETIC TRANSCRIPT ONLY - NOT A CERTIFICATE\nKabul Synthetic University\nOffice of the Regstrar\nStudent ID: STU-2026-00184\nProgram: Computer Science\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nTOEFL BT overali« 90, istenings21, readings24, writings23, speakings22\nAward Date: 2026-07-15\nCredits Eamea: 132; Credits Required 132\nThis synthetic document is for OCR testing only"
     },
     "standard::en_transcript_rotated": {
       "variant": "standard",
@@ -1110,14 +1114,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 3281,
-      "wallMs": 3308,
-      "peakJsHeapMiB": 78.26,
-      "peakRssMiB": 529.02,
-      "rssStartMiB": 200.7,
+      "durationMs": 2835,
+      "wallMs": 2877,
+      "peakJsHeapMiB": 33.54,
+      "peakRssMiB": 344.84,
+      "rssStartMiB": 150.97,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31833 VmRSS sampled"
+        "rss": "renderer pid 10977 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -1215,7 +1219,7 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 78947
+              "previewBytes": 67719
             }
           ]
         }
@@ -1232,14 +1236,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2750,
-      "wallMs": 2771,
-      "peakJsHeapMiB": 88.04,
-      "peakRssMiB": 569.06,
-      "rssStartMiB": 234.34,
+      "durationMs": 2405,
+      "wallMs": 2428,
+      "peakJsHeapMiB": 38.54,
+      "peakRssMiB": 326.27,
+      "rssStartMiB": 159.67,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31833 VmRSS sampled"
+        "rss": "renderer pid 10977 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -1319,25 +1323,23 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 93,
+              "confidence": 94,
               "status": "ok",
               "warnings": [],
-              "preprocessing": [
-                "contrast"
-              ],
+              "preprocessing": [],
               "orientationDegrees": 0,
               "pageType": "transcript",
               "chosenPsm": "default",
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
+                  "confidence": 94,
                   "chars": 393
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 36571
+              "previewBytes": 32583
             }
           ]
         }
@@ -1354,25 +1356,25 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 3019,
-      "wallMs": 3037,
-      "peakJsHeapMiB": 92.54,
-      "peakRssMiB": 556.64,
-      "rssStartMiB": 267.95,
+      "durationMs": 2910,
+      "wallMs": 2929,
+      "peakJsHeapMiB": 36.42,
+      "peakRssMiB": 314.06,
+      "rssStartMiB": 162.07,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31833 VmRSS sampled"
+        "rss": "renderer pid 10977 VmRSS sampled"
       },
       "metrics": {
         "cer": {
-          "value": 0.002544529262086514,
+          "value": 0,
           "refChars": 393,
-          "edits": 1
+          "edits": 0
         },
         "wer": {
-          "value": 0.016129032258064516,
+          "value": 0,
           "refWords": 62,
-          "edits": 1
+          "edits": 0
         },
         "numericFields": {
           "matched": 9,
@@ -1431,12 +1433,12 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 44687
+              "previewBytes": 42239
             }
           ]
         }
       },
-      "outputText": "SYNTHETIC ACADEMIC RECORD - NOT A CERTIFICATE\nKabul Synthetic University - Course Grades\nStudent ID: STU-2026-00291\nCode\tCourse Title\tCredits\tGrade\nCS-101\tIntroduction to Programming\t4\tA\nMATH-201\tCalculus lI\t4\tB+\nCS-240\tData Structures\t3\tA-\nPHY-120\tGeneral Physics\t4\tB\nENG-110\tAcademic Writing\t3\tA\nSTAT-210\tApplied Statistics\t3\tA-\nGPA: 3.62/4.0\nThis synthetic document is for OCR testing only."
+      "outputText": "SYNTHETIC ACADEMIC RECORD - NOT A CERTIFICATE\nKabul Synthetic University - Course Grades\nStudent ID: STU-2026-00291\nCode\tCourse Title\tCredits\tGrade\nCS-101\tIntroduction to Programming\t4\tA\nMATH-201\tCalculus II\t4\tB+\nCS-240\tData Structures\t3\tA-\nPHY-120\tGeneral Physics\t4\tB\nENG-110\tAcademic Writing\t3\tA\nSTAT-210\tApplied Statistics\t3\tA-\nGPA: 3.62/4.0\nThis synthetic document is for OCR testing only."
     },
     "standard::en_language_test": {
       "variant": "standard",
@@ -1448,14 +1450,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2768,
-      "wallMs": 2831,
-      "peakJsHeapMiB": 89.32,
-      "peakRssMiB": 510.74,
-      "rssStartMiB": 265.61,
+      "durationMs": 3032,
+      "wallMs": 3062,
+      "peakJsHeapMiB": 40.12,
+      "peakRssMiB": 328.71,
+      "rssStartMiB": 156.65,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31833 VmRSS sampled"
+        "rss": "renderer pid 10977 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -1515,7 +1517,7 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 93,
+              "confidence": 94,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -1525,13 +1527,13 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
+                  "confidence": 94,
                   "chars": 326
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 56847
+              "previewBytes": 49031
             }
           ]
         }
@@ -1548,33 +1550,31 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 3317,
-      "wallMs": 3335,
-      "peakJsHeapMiB": 86.03,
-      "peakRssMiB": 516.13,
-      "rssStartMiB": 210.26,
+      "durationMs": 3339,
+      "wallMs": 3350,
+      "peakJsHeapMiB": 41.86,
+      "peakRssMiB": 338.45,
+      "rssStartMiB": 171.77,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31833 VmRSS sampled"
+        "rss": "renderer pid 10977 VmRSS sampled"
       },
       "metrics": {
         "cer": {
-          "value": 0.04,
+          "value": 0.005,
           "refChars": 200,
-          "edits": 8
-        },
-        "wer": {
-          "value": 0.029411764705882353,
-          "refWords": 34,
           "edits": 1
         },
+        "wer": {
+          "value": 0.058823529411764705,
+          "refWords": 34,
+          "edits": 2
+        },
         "numericFields": {
-          "matched": 3,
+          "matched": 4,
           "total": 4,
-          "accuracy": 0.75,
-          "missing": [
-            "1405-0042"
-          ]
+          "accuracy": 1,
+          "missing": []
         },
         "orderPreserved": null,
         "claims": {
@@ -1618,7 +1618,7 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 86,
+              "confidence": 85,
               "status": "review",
               "warnings": [],
               "preprocessing": [],
@@ -1628,23 +1628,23 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 85,
+                  "confidence": 84,
                   "chars": 202
                 },
                 {
                   "psm": "11",
-                  "confidence": 86,
-                  "chars": 201
+                  "confidence": 85,
+                  "chars": 202
                 }
               ],
               "lowConfidenceLines": 2,
               "hasPreview": true,
-              "previewBytes": 24783
+              "previewBytes": 22743
             }
           ]
         }
       },
-      "outputText": "سند موقت تحصیلی - نمونه آزمایشی\nدانشگاه نمونه کابل\nبه این سند می‌گوید که\nنام: مریم نمونه\nشماره دانشجویی: 0042-1405\nمدرک تحصیلی: لیسانس\nمعدل: 3.60/4.0\nتاریخ فراغت: 1405/04/12\nاین سند فقط برای آزمایش است"
+      "outputText": "سند موقت تحصیلی - نمونه آزمایشی\nدانشگاه نمونه کابل\nبه این سند می‌گوید که\nنام: مریم نمونه\nشماره دانشجویی: 1405-0042\nمدرک تحصیلی : لیسانس\nمعدل: 3.60/4.0\nتاریخ فراغت: 1405/04/12\nاین سند فقط برای آزمایش است"
     },
     "standard::ps_certificate_clear": {
       "variant": "standard",
@@ -1656,33 +1656,31 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 3994,
-      "wallMs": 4008,
-      "peakJsHeapMiB": 115.39,
-      "peakRssMiB": 494.75,
-      "rssStartMiB": 254.31,
+      "durationMs": 4122,
+      "wallMs": 4186,
+      "peakJsHeapMiB": 39.86,
+      "peakRssMiB": 333.98,
+      "rssStartMiB": 174.53,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31833 VmRSS sampled"
+        "rss": "renderer pid 10977 VmRSS sampled"
       },
       "metrics": {
         "cer": {
-          "value": 0.03862660944206009,
+          "value": 0.004291845493562232,
           "refChars": 233,
-          "edits": 9
+          "edits": 1
         },
         "wer": {
-          "value": 0.045454545454545456,
+          "value": 0.022727272727272728,
           "refWords": 44,
-          "edits": 2
+          "edits": 1
         },
         "numericFields": {
-          "matched": 3,
+          "matched": 4,
           "total": 4,
-          "accuracy": 0.75,
-          "missing": [
-            "1405-0077"
-          ]
+          "accuracy": 1,
+          "missing": []
         },
         "orderPreserved": null,
         "claims": {
@@ -1726,38 +1724,33 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 83,
+              "confidence": 85,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
               "orientationDegrees": 0,
               "pageType": "certificate",
-              "chosenPsm": "default",
+              "chosenPsm": "11",
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 83,
-                  "chars": 234
-                },
-                {
-                  "psm": "11",
-                  "confidence": 83,
+                  "confidence": 84,
                   "chars": 233
                 },
                 {
                   "psm": "11",
-                  "confidence": 83,
+                  "confidence": 85,
                   "chars": 233
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 26735
+              "previewBytes": 24479
             }
           ]
         }
       },
-      "outputText": "د تحصیلي سند نمونه - یوازې د ازموینې لپاره\nنمونه پوهنتون کابل\nدې ته د لېسانس سند ورکوي\nنوم: زرغونه نمونه\nد زده کوونکي شپږړنه: 0077-1405\nدرجه تحصیلی: لېسانس\nد نمرو اوسط: 3.40/4.0\nد فراغت نېټه: 1405/05/20\nدا سند يوازې د ازموینې لپاره دی"
+      "outputText": "د تحصیلي سند نمونه - یوازې د ازموینې لپاره\nنمونه پوهنتون کابل\nدې ته د لېسانس سند ورکوي\nنوم: زرغونه نمونه\nد زده کوونکي شپړنه: 1405-0077\nدرجه تحصیلی: لېسانس\nد نمرو اوسط: 3.40/4.0\nد فراغت نېټه: 1405/05/20\nدا سند یوازې د ازموینې لپاره دی"
     },
     "standard::en_poor_text_layer": {
       "variant": "standard",
@@ -1769,14 +1762,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 3035,
-      "wallMs": 3051,
-      "peakJsHeapMiB": 85.81,
-      "peakRssMiB": 559.02,
-      "rssStartMiB": 227.42,
+      "durationMs": 3823,
+      "wallMs": 3871,
+      "peakJsHeapMiB": 36.14,
+      "peakRssMiB": 348.45,
+      "rssStartMiB": 179.46,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31833 VmRSS sampled"
+        "rss": "renderer pid 10977 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -1856,7 +1849,7 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 93,
+              "confidence": 94,
               "status": "review",
               "warnings": [
                 "poor_text_layer_ocr_retry"
@@ -1868,13 +1861,13 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
+                  "confidence": 94,
                   "chars": 393
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 53543
+              "previewBytes": 49919
             }
           ]
         }
@@ -1891,14 +1884,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 3916,
-      "wallMs": 3993,
-      "peakJsHeapMiB": 120.71,
-      "peakRssMiB": 655.71,
-      "rssStartMiB": 269.24,
+      "durationMs": 4524,
+      "wallMs": 4662,
+      "peakJsHeapMiB": 72.54,
+      "peakRssMiB": 374.43,
+      "rssStartMiB": 187.18,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31833 VmRSS sampled"
+        "rss": "renderer pid 10977 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -1982,7 +1975,7 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 56355
+              "previewBytes": 45039
             },
             {
               "page": 2,
@@ -2005,7 +1998,7 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 56323
+              "previewBytes": 45063
             }
           ]
         },
@@ -2023,14 +2016,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 3511,
-      "wallMs": 3554,
-      "peakJsHeapMiB": 86.71,
-      "peakRssMiB": 577.32,
-      "rssStartMiB": 260.59,
+      "durationMs": 2389,
+      "wallMs": 2435,
+      "peakJsHeapMiB": 90.08,
+      "peakRssMiB": 359.24,
+      "rssStartMiB": 201.52,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31833 VmRSS sampled"
+        "rss": "renderer pid 10977 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -2117,12 +2110,12 @@
               "attempts": [],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 19283
+              "previewBytes": 19031
             },
             {
               "page": 2,
               "method": "ocr",
-              "confidence": 93,
+              "confidence": 92,
               "status": "ok",
               "warnings": [],
               "preprocessing": [
@@ -2134,13 +2127,13 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
+                  "confidence": 92,
                   "chars": 143
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 54051
+              "previewBytes": 43011
             },
             {
               "page": 3,
@@ -2155,7 +2148,7 @@
               "attempts": [],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 15439
+              "previewBytes": 15251
             }
           ]
         }
@@ -2172,14 +2165,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 8010,
-      "wallMs": 8058,
-      "peakJsHeapMiB": 110.15,
-      "peakRssMiB": 628.25,
-      "rssStartMiB": 90.27,
+      "durationMs": 5964,
+      "wallMs": 6031,
+      "peakJsHeapMiB": 42.95,
+      "peakRssMiB": 341.48,
+      "rssStartMiB": 88.91,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31962 VmRSS sampled"
+        "rss": "renderer pid 11234 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -2259,7 +2252,7 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 92,
+              "confidence": 94,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -2269,23 +2262,23 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 92,
+                  "confidence": 94,
                   "chars": 393
                 },
                 {
                   "psm": "4",
-                  "confidence": 92,
+                  "confidence": 94,
                   "chars": 393
                 },
                 {
                   "psm": "6",
-                  "confidence": 92,
+                  "confidence": 94,
                   "chars": 393
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 53523
+              "previewBytes": 49919
             }
           ]
         }
@@ -2302,32 +2295,35 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 7035,
-      "wallMs": 7064,
-      "peakJsHeapMiB": 61.78,
-      "peakRssMiB": 616.49,
-      "rssStartMiB": 153,
+      "durationMs": 5779,
+      "wallMs": 5824,
+      "peakJsHeapMiB": 44.16,
+      "peakRssMiB": 328.58,
+      "rssStartMiB": 164.07,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31962 VmRSS sampled"
+        "rss": "renderer pid 11234 VmRSS sampled"
       },
       "metrics": {
         "cer": {
-          "value": 0.058524173027989825,
+          "value": 0.05089058524173028,
           "refChars": 393,
-          "edits": 23
+          "edits": 20
         },
         "wer": {
-          "value": 0.2830188679245283,
+          "value": 0.20754716981132076,
           "refWords": 53,
-          "edits": 15
+          "edits": 11
         },
         "numericFields": {
-          "matched": 9,
+          "matched": 6,
           "total": 10,
-          "accuracy": 0.9,
+          "accuracy": 0.6,
           "missing": [
-            "21"
+            "21",
+            "24",
+            "23",
+            "22"
           ]
         },
         "orderPreserved": null,
@@ -2375,7 +2371,7 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 75,
+              "confidence": 78,
               "status": "review",
               "warnings": [],
               "preprocessing": [
@@ -2383,32 +2379,32 @@
               ],
               "orientationDegrees": 0,
               "pageType": "transcript",
-              "chosenPsm": "default",
+              "chosenPsm": "4",
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 75,
-                  "chars": 391
+                  "confidence": 77,
+                  "chars": 388
                 },
                 {
                   "psm": "4",
-                  "confidence": 75,
-                  "chars": 389
+                  "confidence": 78,
+                  "chars": 387
                 },
                 {
                   "psm": "6",
-                  "confidence": 75,
-                  "chars": 391
+                  "confidence": 77,
+                  "chars": 388
                 }
               ],
               "lowConfidenceLines": 3,
               "hasPreview": true,
-              "previewBytes": 51595
+              "previewBytes": 43855
             }
           ]
         }
       },
-      "outputText": "SYNTHETIC TRANSCRIPT ONLY - NOT A CERTIFICATE\nKabul Synthetic University\nOffice of the Registrar\nStudent ID: STU-2026-00184\nProgram: Computer Science\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nTOEFL iBT overali«90, istenings21, readings 24, writings 23; speakings 22\nAward Date: 2026-07-15\nCredits Eamed 132, Credits Required 132\nThis synthetic Joc ument is for OCR testing onty"
+      "outputText": "SYNTHETIC TRANSCRIPT ONLY - NOT A CERTIFICATE\nKabul Synthetic University\nOffice of the Regstrar\nStudent ID: STU-2026-00184\nProgram: Computer Science\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nTOEFL BT overali« 90, istenings21, readings24, writings23, speakings22\nAward Date: 2026-07-15\nCredits Eamea: 132; Credits Required 132\nThis synthetic document is for OCR testing only"
     },
     "high::en_transcript_rotated": {
       "variant": "high",
@@ -2420,14 +2416,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 9003,
-      "wallMs": 9045,
-      "peakJsHeapMiB": 110.41,
-      "peakRssMiB": 677.38,
-      "rssStartMiB": 336.04,
+      "durationMs": 7182,
+      "wallMs": 7291,
+      "peakJsHeapMiB": 80,
+      "peakRssMiB": 343.83,
+      "rssStartMiB": 163.5,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31962 VmRSS sampled"
+        "rss": "renderer pid 11234 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -2535,7 +2531,7 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 80475
+              "previewBytes": 67719
             }
           ]
         }
@@ -2552,14 +2548,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 7430,
-      "wallMs": 7489,
-      "peakJsHeapMiB": 122.67,
-      "peakRssMiB": 629.41,
-      "rssStartMiB": 428.23,
+      "durationMs": 6071,
+      "wallMs": 6113,
+      "peakJsHeapMiB": 35.36,
+      "peakRssMiB": 323.13,
+      "rssStartMiB": 176.36,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31962 VmRSS sampled"
+        "rss": "renderer pid 11234 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -2642,17 +2638,15 @@
               "confidence": 94,
               "status": "ok",
               "warnings": [],
-              "preprocessing": [
-                "contrast"
-              ],
+              "preprocessing": [],
               "orientationDegrees": 0,
               "pageType": "transcript",
-              "chosenPsm": "4",
+              "chosenPsm": "default",
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
-                  "chars": 394
+                  "confidence": 94,
+                  "chars": 393
                 },
                 {
                   "psm": "4",
@@ -2661,13 +2655,13 @@
                 },
                 {
                   "psm": "6",
-                  "confidence": 93,
-                  "chars": 394
+                  "confidence": 94,
+                  "chars": 393
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 36787
+              "previewBytes": 32583
             }
           ]
         }
@@ -2684,25 +2678,25 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 6577,
-      "wallMs": 6604,
-      "peakJsHeapMiB": 111.43,
-      "peakRssMiB": 668.3,
-      "rssStartMiB": 291.6,
+      "durationMs": 5786,
+      "wallMs": 5820,
+      "peakJsHeapMiB": 52.59,
+      "peakRssMiB": 346.11,
+      "rssStartMiB": 184.97,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31962 VmRSS sampled"
+        "rss": "renderer pid 11234 VmRSS sampled"
       },
       "metrics": {
         "cer": {
-          "value": 0.010178117048346057,
+          "value": 0,
           "refChars": 393,
-          "edits": 4
+          "edits": 0
         },
         "wer": {
-          "value": 0.04838709677419355,
+          "value": 0,
           "refWords": 62,
-          "edits": 3
+          "edits": 0
         },
         "numericFields": {
           "matched": 9,
@@ -2745,7 +2739,7 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 90,
+              "confidence": 93,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -2755,28 +2749,28 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 90,
+                  "confidence": 93,
                   "chars": 393
                 },
                 {
                   "psm": "6",
-                  "confidence": 90,
+                  "confidence": 93,
                   "chars": 393
                 },
                 {
                   "psm": "4",
-                  "confidence": 90,
+                  "confidence": 93,
                   "chars": 393
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 44987
+              "previewBytes": 42239
             }
           ]
         }
       },
-      "outputText": "SYNTHETIC ACADEMIC RECORD - NOT A CERTIFICATE\nKabul Synthetic University - Course Grades\nStudent ID: STU-2026-00291\nCode\tCourse Title\tCredits\tGrade\nCS-101\tIntroduction to Programming\t4\t2\nMATH-201\tCalculus ll\t4\tB+\nCS-240\tData Structures\ta\tA-\nPHY-120\tGeneral Physics\t4\tB\nENG-110\tAcademic Writing\t3\tA\nSTAT-210\tApplied Statistics\t3\tA-\nGPA: 3.62/4.0\nThis synthetic document is for OCR testing only."
+      "outputText": "SYNTHETIC ACADEMIC RECORD - NOT A CERTIFICATE\nKabul Synthetic University - Course Grades\nStudent ID: STU-2026-00291\nCode\tCourse Title\tCredits\tGrade\nCS-101\tIntroduction to Programming\t4\tA\nMATH-201\tCalculus II\t4\tB+\nCS-240\tData Structures\t3\tA-\nPHY-120\tGeneral Physics\t4\tB\nENG-110\tAcademic Writing\t3\tA\nSTAT-210\tApplied Statistics\t3\tA-\nGPA: 3.62/4.0\nThis synthetic document is for OCR testing only."
     },
     "high::en_language_test": {
       "variant": "high",
@@ -2788,14 +2782,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 7258,
-      "wallMs": 7288,
-      "peakJsHeapMiB": 113.42,
-      "peakRssMiB": 609.11,
-      "rssStartMiB": 216.02,
+      "durationMs": 5453,
+      "wallMs": 5495,
+      "peakJsHeapMiB": 51.05,
+      "peakRssMiB": 337.64,
+      "rssStartMiB": 194.42,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31962 VmRSS sampled"
+        "rss": "renderer pid 11234 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -2875,13 +2869,13 @@
                 },
                 {
                   "psm": "4",
-                  "confidence": 93,
+                  "confidence": 94,
                   "chars": 326
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 57983
+              "previewBytes": 49031
             }
           ]
         }
@@ -2898,33 +2892,31 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 6258,
-      "wallMs": 6271,
-      "peakJsHeapMiB": 116.46,
-      "peakRssMiB": 668.2,
-      "rssStartMiB": 210.9,
+      "durationMs": 3631,
+      "wallMs": 3649,
+      "peakJsHeapMiB": 39.8,
+      "peakRssMiB": 335.02,
+      "rssStartMiB": 194.4,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31962 VmRSS sampled"
+        "rss": "renderer pid 11234 VmRSS sampled"
       },
       "metrics": {
         "cer": {
-          "value": 0.04,
+          "value": 0.005,
           "refChars": 200,
-          "edits": 8
-        },
-        "wer": {
-          "value": 0.029411764705882353,
-          "refWords": 34,
           "edits": 1
         },
+        "wer": {
+          "value": 0.058823529411764705,
+          "refWords": 34,
+          "edits": 2
+        },
         "numericFields": {
-          "matched": 3,
+          "matched": 4,
           "total": 4,
-          "accuracy": 0.75,
-          "missing": [
-            "1405-0042"
-          ]
+          "accuracy": 1,
+          "missing": []
         },
         "orderPreserved": null,
         "claims": {
@@ -2968,7 +2960,7 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 87,
+              "confidence": 85,
               "status": "review",
               "warnings": [],
               "preprocessing": [],
@@ -2978,33 +2970,28 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 83,
-                  "chars": 202
-                },
-                {
-                  "psm": "11",
-                  "confidence": 83,
-                  "chars": 202
-                },
-                {
-                  "psm": "3",
                   "confidence": 84,
                   "chars": 202
                 },
                 {
                   "psm": "11",
-                  "confidence": 87,
-                  "chars": 201
+                  "confidence": 85,
+                  "chars": 202
+                },
+                {
+                  "psm": "3",
+                  "confidence": 85,
+                  "chars": 202
                 }
               ],
-              "lowConfidenceLines": 1,
+              "lowConfidenceLines": 2,
               "hasPreview": true,
-              "previewBytes": 24791
+              "previewBytes": 22743
             }
           ]
         }
       },
-      "outputText": "سند موقت تحصیلی - نمونه آزمایشی\nدانشگاه نمونه کابل\nبه این سند می‌گوید که\nنام: مریم نمونه\nشماره دانشجویی: 0042-1405\nمدرک تحصیلی: لیسانس\nمعدل: 3.60/4.0\nتاریخ فراغت: 1405/04/12\nاین سند فقط برای آزمایش است"
+      "outputText": "سند موقت تحصیلی - نمونه آزمایشی\nدانشگاه نمونه کابل\nبه این سند می‌گوید که\nنام: مریم نمونه\nشماره دانشجویی: 1405-0042\nمدرک تحصیلی : لیسانس\nمعدل: 3.60/4.0\nتاریخ فراغت: 1405/04/12\nاین سند فقط برای آزمایش است"
     },
     "high::ps_certificate_clear": {
       "variant": "high",
@@ -3016,33 +3003,31 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 6403,
-      "wallMs": 6420,
-      "peakJsHeapMiB": 218.05,
-      "peakRssMiB": 679.05,
-      "rssStartMiB": 406.7,
+      "durationMs": 5405,
+      "wallMs": 5427,
+      "peakJsHeapMiB": 46.55,
+      "peakRssMiB": 350.69,
+      "rssStartMiB": 178.23,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31962 VmRSS sampled"
+        "rss": "renderer pid 11234 VmRSS sampled"
       },
       "metrics": {
         "cer": {
-          "value": 0.03862660944206009,
+          "value": 0.004291845493562232,
           "refChars": 233,
-          "edits": 9
+          "edits": 1
         },
         "wer": {
-          "value": 0.045454545454545456,
+          "value": 0.022727272727272728,
           "refWords": 44,
-          "edits": 2
+          "edits": 1
         },
         "numericFields": {
-          "matched": 3,
+          "matched": 4,
           "total": 4,
-          "accuracy": 0.75,
-          "missing": [
-            "1405-0077"
-          ]
+          "accuracy": 1,
+          "missing": []
         },
         "orderPreserved": null,
         "claims": {
@@ -3086,43 +3071,38 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 80,
+              "confidence": 85,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
               "orientationDegrees": 0,
               "pageType": "certificate",
-              "chosenPsm": "default",
+              "chosenPsm": "11",
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 80,
-                  "chars": 234
+                  "confidence": 84,
+                  "chars": 233
                 },
                 {
                   "psm": "11",
-                  "confidence": 78,
-                  "chars": 231
+                  "confidence": 85,
+                  "chars": 233
                 },
                 {
                   "psm": "3",
-                  "confidence": 81,
-                  "chars": 233
-                },
-                {
-                  "psm": "11",
-                  "confidence": 79,
-                  "chars": 233
+                  "confidence": 83,
+                  "chars": 234
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 26703
+              "previewBytes": 24479
             }
           ]
         }
       },
-      "outputText": "د تحصیلي سند نمونه - يوازې د ازموینې لپاره\nنمونه پوهنتون کابل\nدې ته د لېسانس سند ورکوي\nنوم: زرغونه نمونه\nد زده کوونکي شپږړنه: 0077-1405\nدرجه تحصیلی: لېسانس\nد نمرو اوسط: 3.40/4.0\nد فراغت نېټه: 1405/05/20\nدا سند يوازې د ازموینې لپاره دی"
+      "outputText": "د تحصیلي سند نمونه - یوازې د ازموینې لپاره\nنمونه پوهنتون کابل\nدې ته د لېسانس سند ورکوي\nنوم: زرغونه نمونه\nد زده کوونکي شپړنه: 1405-0077\nدرجه تحصیلی: لېسانس\nد نمرو اوسط: 3.40/4.0\nد فراغت نېټه: 1405/05/20\nدا سند یوازې د ازموینې لپاره دی"
     },
     "high::en_poor_text_layer": {
       "variant": "high",
@@ -3134,14 +3114,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 6792,
-      "wallMs": 6817,
-      "peakJsHeapMiB": 117.44,
-      "peakRssMiB": 640.55,
-      "rssStartMiB": 485.3,
+      "durationMs": 6524,
+      "wallMs": 6554,
+      "peakJsHeapMiB": 53.87,
+      "peakRssMiB": 339.77,
+      "rssStartMiB": 179.57,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31962 VmRSS sampled"
+        "rss": "renderer pid 11234 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -3221,7 +3201,7 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 92,
+              "confidence": 94,
               "status": "review",
               "warnings": [
                 "poor_text_layer_ocr_retry"
@@ -3233,23 +3213,23 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 92,
+                  "confidence": 94,
                   "chars": 393
                 },
                 {
                   "psm": "4",
-                  "confidence": 92,
+                  "confidence": 94,
                   "chars": 393
                 },
                 {
                   "psm": "6",
-                  "confidence": 92,
+                  "confidence": 94,
                   "chars": 393
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 53523
+              "previewBytes": 49919
             }
           ]
         }
@@ -3266,14 +3246,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 10304,
-      "wallMs": 10383,
-      "peakJsHeapMiB": 114.19,
-      "peakRssMiB": 800.19,
-      "rssStartMiB": 324.32,
+      "durationMs": 8278,
+      "wallMs": 8411,
+      "peakJsHeapMiB": 68.61,
+      "peakRssMiB": 372.91,
+      "rssStartMiB": 157.71,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31962 VmRSS sampled"
+        "rss": "renderer pid 11234 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -3347,27 +3327,27 @@
               "preprocessing": [],
               "orientationDegrees": 0,
               "pageType": "certificate",
-              "chosenPsm": "11",
+              "chosenPsm": "default",
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
+                  "confidence": 94,
                   "chars": 138
                 },
                 {
                   "psm": "11",
-                  "confidence": 94,
+                  "confidence": 93,
                   "chars": 138
                 },
                 {
                   "psm": "3",
-                  "confidence": 94,
+                  "confidence": 93,
                   "chars": 138
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 58063
+              "previewBytes": 45039
             },
             {
               "page": 2,
@@ -3389,18 +3369,18 @@
                 },
                 {
                   "psm": "11",
-                  "confidence": 91,
+                  "confidence": 86,
                   "chars": 150
                 },
                 {
                   "psm": "3",
-                  "confidence": 91,
+                  "confidence": 86,
                   "chars": 150
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 58023
+              "previewBytes": 45063
             }
           ]
         },
@@ -3418,14 +3398,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 6061,
-      "wallMs": 6102,
-      "peakJsHeapMiB": 81.97,
-      "peakRssMiB": 806.11,
-      "rssStartMiB": 474.04,
+      "durationMs": 4339,
+      "wallMs": 4389,
+      "peakJsHeapMiB": 82.89,
+      "peakRssMiB": 347.82,
+      "rssStartMiB": 195.11,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 31962 VmRSS sampled"
+        "rss": "renderer pid 11234 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -3512,12 +3492,12 @@
               "attempts": [],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 19283
+              "previewBytes": 19031
             },
             {
               "page": 2,
               "method": "ocr",
-              "confidence": 93,
+              "confidence": 92,
               "status": "ok",
               "warnings": [],
               "preprocessing": [
@@ -3529,23 +3509,23 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
+                  "confidence": 92,
                   "chars": 143
                 },
                 {
                   "psm": "6",
-                  "confidence": 93,
+                  "confidence": 92,
                   "chars": 143
                 },
                 {
                   "psm": "4",
-                  "confidence": 93,
+                  "confidence": 92,
                   "chars": 143
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 55703
+              "previewBytes": 43011
             },
             {
               "page": 3,
@@ -3560,7 +3540,7 @@
               "attempts": [],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 15439
+              "previewBytes": 15251
             }
           ]
         }
@@ -3577,14 +3557,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2699,
-      "wallMs": 2832,
+      "durationMs": 5999,
+      "wallMs": 6203,
       "peakJsHeapMiB": 24.1,
-      "peakRssMiB": 309.58,
-      "rssStartMiB": 90.49,
+      "peakRssMiB": 309.35,
+      "rssStartMiB": 90.11,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 32277 VmRSS sampled"
+        "rss": "renderer pid 11685 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -3650,14 +3630,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 5988,
-      "wallMs": 6244,
-      "peakJsHeapMiB": 83.28,
-      "peakRssMiB": 438.02,
-      "rssStartMiB": 188.57,
+      "durationMs": 13644,
+      "wallMs": 14234,
+      "peakJsHeapMiB": 67.33,
+      "peakRssMiB": 415.61,
+      "rssStartMiB": 185.63,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 32277 VmRSS sampled"
+        "rss": "renderer pid 11685 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -3719,14 +3699,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 14121,
-      "wallMs": 14843,
-      "peakJsHeapMiB": 156.35,
-      "peakRssMiB": 771,
-      "rssStartMiB": 300.7,
+      "durationMs": 30268,
+      "wallMs": 31900,
+      "peakJsHeapMiB": 152.06,
+      "peakRssMiB": 714.5,
+      "rssStartMiB": 310.67,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 32277 VmRSS sampled"
+        "rss": "renderer pid 11685 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -3794,25 +3774,25 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 7800,
-      "wallMs": 7908,
-      "peakJsHeapMiB": 156.01,
-      "peakRssMiB": 675.11,
-      "rssStartMiB": 90.32,
+      "durationMs": 8974,
+      "wallMs": 9348,
+      "peakJsHeapMiB": 89.05,
+      "peakRssMiB": 394.6,
+      "rssStartMiB": 91.14,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 32365 VmRSS sampled"
+        "rss": "renderer pid 11984 VmRSS sampled"
       },
       "metrics": {
         "cer": {
-          "value": 0.0035842293906810036,
+          "value": 0.0017921146953405018,
           "refChars": 558,
-          "edits": 2
+          "edits": 1
         },
         "wer": {
-          "value": 0.03333333333333333,
+          "value": 0.022222222222222223,
           "refWords": 90,
-          "edits": 3
+          "edits": 2
         },
         "numericFields": {
           "matched": 4,
@@ -3880,10 +3860,52 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 86631
+              "previewBytes": 83791
             },
             {
               "page": 2,
+              "method": "ocr",
+              "confidence": 95,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 95,
+                  "chars": 105
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 56651
+            },
+            {
+              "page": 3,
+              "method": "ocr",
+              "confidence": 91,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 91,
+                  "chars": 105
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 56707
+            },
+            {
+              "page": 4,
               "method": "ocr",
               "confidence": 93,
               "status": "ok",
@@ -3901,49 +3923,7 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 58703
-            },
-            {
-              "page": 3,
-              "method": "ocr",
-              "confidence": 89,
-              "status": "ok",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 89,
-                  "chars": 105
-                }
-              ],
-              "lowConfidenceLines": 0,
-              "hasPreview": true,
-              "previewBytes": 58683
-            },
-            {
-              "page": 4,
-              "method": "ocr",
-              "confidence": 91,
-              "status": "review",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 91,
-                  "chars": 106
-                }
-              ],
-              "lowConfidenceLines": 1,
-              "hasPreview": true,
-              "previewBytes": 58659
+              "previewBytes": 56559
             },
             {
               "page": 5,
@@ -3969,7 +3949,7 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 49715
+              "previewBytes": 47919
             }
           ]
         }
@@ -3985,14 +3965,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 20433,
-      "wallMs": 20682,
-      "peakJsHeapMiB": 193.88,
-      "peakRssMiB": 820.53,
-      "rssStartMiB": 182.92,
+      "durationMs": 17704,
+      "wallMs": 18098,
+      "peakJsHeapMiB": 116.94,
+      "peakRssMiB": 422.47,
+      "rssStartMiB": 170.23,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 32365 VmRSS sampled"
+        "rss": "renderer pid 11984 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -4001,9 +3981,9 @@
           "edits": 1
         },
         "wer": {
-          "value": 0.002793296089385475,
+          "value": 0.00558659217877095,
           "refWords": 358,
-          "edits": 1
+          "edits": 2
         },
         "numericFields": {
           "matched": 5,
@@ -4056,258 +4036,6 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 91,
-              "status": "review",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 91,
-                  "chars": 261
-                }
-              ],
-              "lowConfidenceLines": 1,
-              "hasPreview": true,
-              "previewBytes": 80095
-            },
-            {
-              "page": 2,
-              "method": "ocr",
-              "confidence": 94,
-              "status": "ok",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 94,
-                  "chars": 106
-                }
-              ],
-              "lowConfidenceLines": 0,
-              "hasPreview": true,
-              "previewBytes": 58863
-            },
-            {
-              "page": 3,
-              "method": "ocr",
-              "confidence": 94,
-              "status": "ok",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 94,
-                  "chars": 106
-                }
-              ],
-              "lowConfidenceLines": 0,
-              "hasPreview": true,
-              "previewBytes": 58831
-            },
-            {
-              "page": 4,
-              "method": "ocr",
-              "confidence": 91,
-              "status": "review",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 91,
-                  "chars": 107
-                }
-              ],
-              "lowConfidenceLines": 1,
-              "hasPreview": true,
-              "previewBytes": 58811
-            },
-            {
-              "page": 5,
-              "method": "ocr",
-              "confidence": 94,
-              "status": "ok",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 94,
-                  "chars": 106
-                }
-              ],
-              "lowConfidenceLines": 0,
-              "hasPreview": true,
-              "previewBytes": 58847
-            },
-            {
-              "page": 6,
-              "method": "ocr",
-              "confidence": 94,
-              "status": "ok",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 94,
-                  "chars": 106
-                }
-              ],
-              "lowConfidenceLines": 0,
-              "hasPreview": true,
-              "previewBytes": 58879
-            },
-            {
-              "page": 7,
-              "method": "ocr",
-              "confidence": 94,
-              "status": "ok",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 94,
-                  "chars": 106
-                }
-              ],
-              "lowConfidenceLines": 0,
-              "hasPreview": true,
-              "previewBytes": 56203
-            },
-            {
-              "page": 8,
-              "method": "ocr",
-              "confidence": 94,
-              "status": "ok",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 94,
-                  "chars": 106
-                }
-              ],
-              "lowConfidenceLines": 0,
-              "hasPreview": true,
-              "previewBytes": 58863
-            },
-            {
-              "page": 9,
-              "method": "ocr",
-              "confidence": 94,
-              "status": "ok",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 94,
-                  "chars": 106
-                }
-              ],
-              "lowConfidenceLines": 0,
-              "hasPreview": true,
-              "previewBytes": 58843
-            },
-            {
-              "page": 10,
-              "method": "ocr",
-              "confidence": 94,
-              "status": "ok",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 94,
-                  "chars": 108
-                }
-              ],
-              "lowConfidenceLines": 0,
-              "hasPreview": true,
-              "previewBytes": 58975
-            },
-            {
-              "page": 11,
-              "method": "ocr",
-              "confidence": 94,
-              "status": "ok",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 94,
-                  "chars": 108
-                }
-              ],
-              "lowConfidenceLines": 0,
-              "hasPreview": true,
-              "previewBytes": 58771
-            },
-            {
-              "page": 12,
-              "method": "ocr",
-              "confidence": 94,
-              "status": "ok",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 94,
-                  "chars": 108
-                }
-              ],
-              "lowConfidenceLines": 0,
-              "hasPreview": true,
-              "previewBytes": 59035
-            },
-            {
-              "page": 13,
-              "method": "ocr",
               "confidence": 93,
               "status": "ok",
               "warnings": [],
@@ -4319,12 +4047,264 @@
                 {
                   "psm": "default",
                   "confidence": 93,
+                  "chars": 260
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 78535
+            },
+            {
+              "page": 2,
+              "method": "ocr",
+              "confidence": 95,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 95,
+                  "chars": 106
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 56799
+            },
+            {
+              "page": 3,
+              "method": "ocr",
+              "confidence": 95,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 95,
+                  "chars": 106
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 56847
+            },
+            {
+              "page": 4,
+              "method": "ocr",
+              "confidence": 95,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 95,
+                  "chars": 106
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 56675
+            },
+            {
+              "page": 5,
+              "method": "ocr",
+              "confidence": 95,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 95,
+                  "chars": 106
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 56819
+            },
+            {
+              "page": 6,
+              "method": "ocr",
+              "confidence": 95,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 95,
+                  "chars": 106
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 56839
+            },
+            {
+              "page": 7,
+              "method": "ocr",
+              "confidence": 95,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 95,
+                  "chars": 106
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 54515
+            },
+            {
+              "page": 8,
+              "method": "ocr",
+              "confidence": 95,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 95,
+                  "chars": 106
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 56855
+            },
+            {
+              "page": 9,
+              "method": "ocr",
+              "confidence": 95,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 95,
+                  "chars": 106
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 56815
+            },
+            {
+              "page": 10,
+              "method": "ocr",
+              "confidence": 95,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59015
+              "previewBytes": 56839
+            },
+            {
+              "page": 11,
+              "method": "ocr",
+              "confidence": 95,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 95,
+                  "chars": 108
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 56703
+            },
+            {
+              "page": 12,
+              "method": "ocr",
+              "confidence": 95,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 95,
+                  "chars": 108
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 56843
+            },
+            {
+              "page": 13,
+              "method": "ocr",
+              "confidence": 94,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 94,
+                  "chars": 108
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 56875
             },
             {
               "page": 14,
@@ -4345,7 +4325,7 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 58887
+              "previewBytes": 56791
             },
             {
               "page": 15,
@@ -4366,12 +4346,12 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 58975
+              "previewBytes": 56911
             },
             {
               "page": 16,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -4381,18 +4361,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59015
+              "previewBytes": 56883
             },
             {
               "page": 17,
               "method": "ocr",
-              "confidence": 93,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -4402,18 +4382,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 58839
+              "previewBytes": 56763
             },
             {
               "page": 18,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -4423,13 +4403,13 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59031
+              "previewBytes": 56871
             },
             {
               "page": 19,
@@ -4450,7 +4430,7 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 55575
+              "previewBytes": 53811
             }
           ]
         }
@@ -4466,25 +4446,25 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 52877,
-      "wallMs": 53745,
-      "peakJsHeapMiB": 212.81,
-      "peakRssMiB": 1108.91,
-      "rssStartMiB": 336.47,
+      "durationMs": 32559,
+      "wallMs": 33652,
+      "peakJsHeapMiB": 180.11,
+      "peakRssMiB": 582.5,
+      "rssStartMiB": 198.02,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 32365 VmRSS sampled"
+        "rss": "renderer pid 11984 VmRSS sampled"
       },
       "metrics": {
         "cer": {
-          "value": 0.0018368846436443791,
+          "value": 0.0003673769287288758,
           "refChars": 5444,
-          "edits": 10
+          "edits": 2
         },
         "wer": {
-          "value": 0.011148272017837236,
+          "value": 0.002229654403567447,
           "refWords": 897,
-          "edits": 10
+          "edits": 2
         },
         "numericFields": {
           "matched": 4,
@@ -4550,12 +4530,12 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 67979
+              "previewBytes": 65871
             },
             {
               "page": 2,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -4565,18 +4545,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 106
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59015
+              "previewBytes": 56883
             },
             {
               "page": 3,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -4586,19 +4566,19 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 106
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 58947
+              "previewBytes": 56915
             },
             {
               "page": 4,
               "method": "ocr",
-              "confidence": 91,
-              "status": "review",
+              "confidence": 95,
+              "status": "ok",
               "warnings": [],
               "preprocessing": [],
               "orientationDegrees": 0,
@@ -4607,13 +4587,13 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 91,
-                  "chars": 107
+                  "confidence": 95,
+                  "chars": 106
                 }
               ],
-              "lowConfidenceLines": 1,
+              "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 58839
+              "previewBytes": 56815
             },
             {
               "page": 5,
@@ -4634,7 +4614,7 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 58995
+              "previewBytes": 56919
             },
             {
               "page": 6,
@@ -4655,12 +4635,12 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59007
+              "previewBytes": 56939
             },
             {
               "page": 7,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -4670,18 +4650,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 106
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 58971
+              "previewBytes": 56895
             },
             {
               "page": 8,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -4691,18 +4671,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 106
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 58975
+              "previewBytes": 56931
             },
             {
               "page": 9,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -4712,18 +4692,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 106
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 58951
+              "previewBytes": 56887
             },
             {
               "page": 10,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -4733,18 +4713,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59139
+              "previewBytes": 56983
             },
             {
               "page": 11,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -4754,18 +4734,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 58959
+              "previewBytes": 56779
             },
             {
               "page": 12,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -4775,18 +4755,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59111
+              "previewBytes": 56979
             },
             {
               "page": 13,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -4796,13 +4776,13 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59151
+              "previewBytes": 56987
             },
             {
               "page": 14,
@@ -4823,7 +4803,7 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59007
+              "previewBytes": 56919
             },
             {
               "page": 15,
@@ -4844,12 +4824,12 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59091
+              "previewBytes": 57055
             },
             {
               "page": 16,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -4859,16 +4839,100 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59171
+              "previewBytes": 57011
             },
             {
               "page": 17,
+              "method": "ocr",
+              "confidence": 95,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 95,
+                  "chars": 108
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 56895
+            },
+            {
+              "page": 18,
+              "method": "ocr",
+              "confidence": 95,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 95,
+                  "chars": 108
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 57027
+            },
+            {
+              "page": 19,
+              "method": "ocr",
+              "confidence": 95,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 95,
+                  "chars": 108
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 57015
+            },
+            {
+              "page": 20,
+              "method": "ocr",
+              "confidence": 95,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 95,
+                  "chars": 108
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 57371
+            },
+            {
+              "page": 21,
               "method": "ocr",
               "confidence": 93,
               "status": "ok",
@@ -4886,91 +4950,7 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 58959
-            },
-            {
-              "page": 18,
-              "method": "ocr",
-              "confidence": 94,
-              "status": "ok",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 94,
-                  "chars": 108
-                }
-              ],
-              "lowConfidenceLines": 0,
-              "hasPreview": true,
-              "previewBytes": 59167
-            },
-            {
-              "page": 19,
-              "method": "ocr",
-              "confidence": 94,
-              "status": "ok",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 94,
-                  "chars": 108
-                }
-              ],
-              "lowConfidenceLines": 0,
-              "hasPreview": true,
-              "previewBytes": 59151
-            },
-            {
-              "page": 20,
-              "method": "ocr",
-              "confidence": 94,
-              "status": "ok",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 94,
-                  "chars": 108
-                }
-              ],
-              "lowConfidenceLines": 0,
-              "hasPreview": true,
-              "previewBytes": 59503
-            },
-            {
-              "page": 21,
-              "method": "ocr",
-              "confidence": 87,
-              "status": "ok",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 87,
-                  "chars": 108
-                }
-              ],
-              "lowConfidenceLines": 0,
-              "hasPreview": true,
-              "previewBytes": 59131
+              "previewBytes": 57047
             },
             {
               "page": 22,
@@ -4991,52 +4971,10 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59583
+              "previewBytes": 57447
             },
             {
               "page": 23,
-              "method": "ocr",
-              "confidence": 94,
-              "status": "ok",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 94,
-                  "chars": 108
-                }
-              ],
-              "lowConfidenceLines": 0,
-              "hasPreview": true,
-              "previewBytes": 59487
-            },
-            {
-              "page": 24,
-              "method": "ocr",
-              "confidence": 93,
-              "status": "ok",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 93,
-                  "chars": 108
-                }
-              ],
-              "lowConfidenceLines": 0,
-              "hasPreview": true,
-              "previewBytes": 59391
-            },
-            {
-              "page": 25,
               "method": "ocr",
               "confidence": 95,
               "status": "ok",
@@ -5054,7 +4992,49 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59627
+              "previewBytes": 57371
+            },
+            {
+              "page": 24,
+              "method": "ocr",
+              "confidence": 95,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 95,
+                  "chars": 108
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 57307
+            },
+            {
+              "page": 25,
+              "method": "ocr",
+              "confidence": 94,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 94,
+                  "chars": 108
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 57431
             },
             {
               "page": 26,
@@ -5075,12 +5055,12 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59491
+              "previewBytes": 57375
             },
             {
               "page": 27,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5090,19 +5070,19 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59427
+              "previewBytes": 57343
             },
             {
               "page": 28,
               "method": "ocr",
-              "confidence": 91,
-              "status": "review",
+              "confidence": 94,
+              "status": "ok",
               "warnings": [],
               "preprocessing": [],
               "orientationDegrees": 0,
@@ -5111,18 +5091,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 91,
-                  "chars": 109
+                  "confidence": 94,
+                  "chars": 108
                 }
               ],
-              "lowConfidenceLines": 1,
+              "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59547
+              "previewBytes": 57387
             },
             {
               "page": 29,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5132,18 +5112,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59463
+              "previewBytes": 57367
             },
             {
               "page": 30,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5153,13 +5133,13 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59459
+              "previewBytes": 57443
             },
             {
               "page": 31,
@@ -5180,12 +5160,12 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59135
+              "previewBytes": 57075
             },
             {
               "page": 32,
               "method": "ocr",
-              "confidence": 93,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5195,18 +5175,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59459
+              "previewBytes": 57367
             },
             {
               "page": 33,
               "method": "ocr",
-              "confidence": 92,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5216,18 +5196,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 92,
-                  "chars": 109
+                  "confidence": 95,
+                  "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59487
+              "previewBytes": 57419
             },
             {
               "page": 34,
               "method": "ocr",
-              "confidence": 93,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5237,18 +5217,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
-                  "chars": 109
+                  "confidence": 95,
+                  "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59407
+              "previewBytes": 57359
             },
             {
               "page": 35,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5258,18 +5238,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59511
+              "previewBytes": 57423
             },
             {
               "page": 36,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5279,18 +5259,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59491
+              "previewBytes": 57439
             },
             {
               "page": 37,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5300,18 +5280,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59491
+              "previewBytes": 57335
             },
             {
               "page": 38,
               "method": "ocr",
-              "confidence": 93,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5321,18 +5301,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
-                  "chars": 109
+                  "confidence": 95,
+                  "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59507
+              "previewBytes": 57403
             },
             {
               "page": 39,
               "method": "ocr",
-              "confidence": 93,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5342,18 +5322,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59479
+              "previewBytes": 57359
             },
             {
               "page": 40,
               "method": "ocr",
-              "confidence": 93,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5363,18 +5343,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59431
+              "previewBytes": 57323
             },
             {
               "page": 41,
               "method": "ocr",
-              "confidence": 89,
+              "confidence": 88,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5384,18 +5364,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 89,
+                  "confidence": 88,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59079
+              "previewBytes": 56915
             },
             {
               "page": 42,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5405,18 +5385,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59407
+              "previewBytes": 57211
             },
             {
               "page": 43,
               "method": "ocr",
-              "confidence": 93,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5426,18 +5406,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
-                  "chars": 109
+                  "confidence": 95,
+                  "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59419
+              "previewBytes": 57283
             },
             {
               "page": 44,
               "method": "ocr",
-              "confidence": 93,
+              "confidence": 94,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5447,18 +5427,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
+                  "confidence": 94,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59307
+              "previewBytes": 57191
             },
             {
               "page": 45,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5468,18 +5448,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59371
+              "previewBytes": 57287
             },
             {
               "page": 46,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5489,18 +5469,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59479
+              "previewBytes": 57359
             },
             {
               "page": 47,
               "method": "ocr",
-              "confidence": 94,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5510,39 +5490,18 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 94,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59307
+              "previewBytes": 57143
             },
             {
               "page": 48,
               "method": "ocr",
-              "confidence": 91,
-              "status": "review",
-              "warnings": [],
-              "preprocessing": [],
-              "orientationDegrees": 0,
-              "pageType": "transcript",
-              "chosenPsm": "default",
-              "attempts": [
-                {
-                  "psm": "default",
-                  "confidence": 91,
-                  "chars": 109
-                }
-              ],
-              "lowConfidenceLines": 1,
-              "hasPreview": true,
-              "previewBytes": 59459
-            },
-            {
-              "page": 49,
-              "method": "ocr",
-              "confidence": 92,
+              "confidence": 95,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5552,13 +5511,34 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 92,
+                  "confidence": 95,
                   "chars": 108
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 59383
+              "previewBytes": 57267
+            },
+            {
+              "page": 49,
+              "method": "ocr",
+              "confidence": 95,
+              "status": "ok",
+              "warnings": [],
+              "preprocessing": [],
+              "orientationDegrees": 0,
+              "pageType": "transcript",
+              "chosenPsm": "default",
+              "attempts": [
+                {
+                  "psm": "default",
+                  "confidence": 95,
+                  "chars": 108
+                }
+              ],
+              "lowConfidenceLines": 0,
+              "hasPreview": true,
+              "previewBytes": 57291
             },
             {
               "page": 50,
@@ -5584,7 +5564,7 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 51307
+              "previewBytes": 49595
             }
           ]
         }
@@ -5600,14 +5580,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 4125,
-      "wallMs": 4220,
-      "peakJsHeapMiB": 78.7,
-      "peakRssMiB": 461.74,
-      "rssStartMiB": 90.09,
+      "durationMs": 3557,
+      "wallMs": 3667,
+      "peakJsHeapMiB": 34.86,
+      "peakRssMiB": 335.27,
+      "rssStartMiB": 91.43,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 32654 VmRSS sampled"
+        "rss": "renderer pid 12253 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -5687,7 +5667,7 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 93,
+              "confidence": 94,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -5697,13 +5677,13 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
+                  "confidence": 94,
                   "chars": 393
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 53543
+              "previewBytes": 49919
             }
           ]
         }
@@ -5720,31 +5700,34 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2785,
-      "wallMs": 2822,
-      "peakJsHeapMiB": 121.52,
-      "peakRssMiB": 482.39,
-      "rssStartMiB": 184.17,
+      "durationMs": 3132,
+      "wallMs": 3166,
+      "peakJsHeapMiB": 70.59,
+      "peakRssMiB": 363.38,
+      "rssStartMiB": 162.21,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 32654 VmRSS sampled"
+        "rss": "renderer pid 12253 VmRSS sampled"
       },
       "metrics": {
         "cer": {
-          "value": 0.03816793893129771,
+          "value": 0.05089058524173028,
           "refChars": 393,
-          "edits": 15
+          "edits": 20
         },
         "wer": {
-          "value": 0.22641509433962265,
+          "value": 0.20754716981132076,
           "refWords": 53,
-          "edits": 12
+          "edits": 11
         },
         "numericFields": {
-          "matched": 9,
+          "matched": 6,
           "total": 10,
-          "accuracy": 0.9,
+          "accuracy": 0.6,
           "missing": [
+            "21",
+            "24",
+            "23",
             "22"
           ]
         },
@@ -5793,7 +5776,7 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 74,
+              "confidence": 78,
               "status": "review",
               "warnings": [],
               "preprocessing": [
@@ -5801,22 +5784,27 @@
               ],
               "orientationDegrees": 0,
               "pageType": "transcript",
-              "chosenPsm": "default",
+              "chosenPsm": "4",
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 74,
-                  "chars": 393
+                  "confidence": 77,
+                  "chars": 388
+                },
+                {
+                  "psm": "4",
+                  "confidence": 78,
+                  "chars": 387
                 }
               ],
               "lowConfidenceLines": 3,
               "hasPreview": true,
-              "previewBytes": 50467
+              "previewBytes": 43855
             }
           ]
         }
       },
-      "outputText": "SYNTHETIC TRANSCRIPT ONLY - NOT A CERTIFICATE\nKabul Synthetic University\nOffice of the Regrstrar\nStudent ID: STU-2026-00184\nProgram: Computer Science\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nTOEFL iBT: overalis 90; istening=21; readings 24; writings 23; speakings22\nAward Date: 2026-07-15\nCredits Eamed: 132; Credits Required: 132\nThis synthetic document i3 for OCR testing onty"
+      "outputText": "SYNTHETIC TRANSCRIPT ONLY - NOT A CERTIFICATE\nKabul Synthetic University\nOffice of the Regstrar\nStudent ID: STU-2026-00184\nProgram: Computer Science\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nTOEFL BT overali« 90, istenings21, readings24, writings23, speakings22\nAward Date: 2026-07-15\nCredits Eamea: 132; Credits Required 132\nThis synthetic document is for OCR testing only"
     },
     "standard_best::en_transcript_rotated": {
       "variant": "standard_best",
@@ -5828,14 +5816,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 3028,
-      "wallMs": 3054,
-      "peakJsHeapMiB": 78.48,
-      "peakRssMiB": 505.88,
-      "rssStartMiB": 198.23,
+      "durationMs": 3645,
+      "wallMs": 3734,
+      "peakJsHeapMiB": 37.59,
+      "peakRssMiB": 347.89,
+      "rssStartMiB": 209.6,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 32654 VmRSS sampled"
+        "rss": "renderer pid 12253 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -5933,7 +5921,7 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 78947
+              "previewBytes": 67719
             }
           ]
         }
@@ -5950,14 +5938,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2712,
-      "wallMs": 2730,
-      "peakJsHeapMiB": 88.2,
-      "peakRssMiB": 462.74,
-      "rssStartMiB": 180.66,
+      "durationMs": 3569,
+      "wallMs": 3604,
+      "peakJsHeapMiB": 30.55,
+      "peakRssMiB": 322.77,
+      "rssStartMiB": 160.39,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 32654 VmRSS sampled"
+        "rss": "renderer pid 12253 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -6037,25 +6025,23 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 93,
+              "confidence": 94,
               "status": "ok",
               "warnings": [],
-              "preprocessing": [
-                "contrast"
-              ],
+              "preprocessing": [],
               "orientationDegrees": 0,
               "pageType": "transcript",
               "chosenPsm": "default",
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
+                  "confidence": 94,
                   "chars": 393
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 36571
+              "previewBytes": 32583
             }
           ]
         }
@@ -6072,25 +6058,25 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2358,
-      "wallMs": 2371,
-      "peakJsHeapMiB": 86.52,
-      "peakRssMiB": 505.96,
-      "rssStartMiB": 182.89,
+      "durationMs": 3021,
+      "wallMs": 3050,
+      "peakJsHeapMiB": 39.99,
+      "peakRssMiB": 353.58,
+      "rssStartMiB": 162.81,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 32654 VmRSS sampled"
+        "rss": "renderer pid 12253 VmRSS sampled"
       },
       "metrics": {
         "cer": {
-          "value": 0.002544529262086514,
+          "value": 0,
           "refChars": 393,
-          "edits": 1
+          "edits": 0
         },
         "wer": {
-          "value": 0.016129032258064516,
+          "value": 0,
           "refWords": 62,
-          "edits": 1
+          "edits": 0
         },
         "numericFields": {
           "matched": 9,
@@ -6149,12 +6135,12 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 44687
+              "previewBytes": 42239
             }
           ]
         }
       },
-      "outputText": "SYNTHETIC ACADEMIC RECORD - NOT A CERTIFICATE\nKabul Synthetic University - Course Grades\nStudent ID: STU-2026-00291\nCode\tCourse Title\tCredits\tGrade\nCS-101\tIntroduction to Programming\t4\tA\nMATH-201\tCalculus lI\t4\tB+\nCS-240\tData Structures\t3\tA-\nPHY-120\tGeneral Physics\t4\tB\nENG-110\tAcademic Writing\t3\tA\nSTAT-210\tApplied Statistics\t3\tA-\nGPA: 3.62/4.0\nThis synthetic document is for OCR testing only."
+      "outputText": "SYNTHETIC ACADEMIC RECORD - NOT A CERTIFICATE\nKabul Synthetic University - Course Grades\nStudent ID: STU-2026-00291\nCode\tCourse Title\tCredits\tGrade\nCS-101\tIntroduction to Programming\t4\tA\nMATH-201\tCalculus II\t4\tB+\nCS-240\tData Structures\t3\tA-\nPHY-120\tGeneral Physics\t4\tB\nENG-110\tAcademic Writing\t3\tA\nSTAT-210\tApplied Statistics\t3\tA-\nGPA: 3.62/4.0\nThis synthetic document is for OCR testing only."
     },
     "standard_best::en_language_test": {
       "variant": "standard_best",
@@ -6166,14 +6152,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2310,
-      "wallMs": 2341,
-      "peakJsHeapMiB": 121.95,
-      "peakRssMiB": 593.23,
-      "rssStartMiB": 233.24,
+      "durationMs": 2887,
+      "wallMs": 2926,
+      "peakJsHeapMiB": 49.54,
+      "peakRssMiB": 332.97,
+      "rssStartMiB": 192.22,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 32654 VmRSS sampled"
+        "rss": "renderer pid 12253 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -6233,7 +6219,7 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 93,
+              "confidence": 94,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -6243,13 +6229,13 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
+                  "confidence": 94,
                   "chars": 326
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 56847
+              "previewBytes": 49031
             }
           ]
         }
@@ -6266,33 +6252,31 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2983,
-      "wallMs": 2994,
-      "peakJsHeapMiB": 107.5,
-      "peakRssMiB": 558.97,
-      "rssStartMiB": 310.31,
+      "durationMs": 3508,
+      "wallMs": 3553,
+      "peakJsHeapMiB": 51.27,
+      "peakRssMiB": 333.4,
+      "rssStartMiB": 173.06,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 32654 VmRSS sampled"
+        "rss": "renderer pid 12253 VmRSS sampled"
       },
       "metrics": {
         "cer": {
-          "value": 0.04,
+          "value": 0.005,
           "refChars": 200,
-          "edits": 8
-        },
-        "wer": {
-          "value": 0.029411764705882353,
-          "refWords": 34,
           "edits": 1
         },
+        "wer": {
+          "value": 0.058823529411764705,
+          "refWords": 34,
+          "edits": 2
+        },
         "numericFields": {
-          "matched": 3,
+          "matched": 4,
           "total": 4,
-          "accuracy": 0.75,
-          "missing": [
-            "1405-0042"
-          ]
+          "accuracy": 1,
+          "missing": []
         },
         "orderPreserved": null,
         "claims": {
@@ -6336,7 +6320,7 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 86,
+              "confidence": 85,
               "status": "review",
               "warnings": [],
               "preprocessing": [],
@@ -6346,23 +6330,23 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 85,
+                  "confidence": 84,
                   "chars": 202
                 },
                 {
                   "psm": "11",
-                  "confidence": 86,
-                  "chars": 201
+                  "confidence": 85,
+                  "chars": 202
                 }
               ],
               "lowConfidenceLines": 2,
               "hasPreview": true,
-              "previewBytes": 24783
+              "previewBytes": 22743
             }
           ]
         }
       },
-      "outputText": "سند موقت تحصیلی - نمونه آزمایشی\nدانشگاه نمونه کابل\nبه این سند می‌گوید که\nنام: مریم نمونه\nشماره دانشجویی: 0042-1405\nمدرک تحصیلی: لیسانس\nمعدل: 3.60/4.0\nتاریخ فراغت: 1405/04/12\nاین سند فقط برای آزمایش است"
+      "outputText": "سند موقت تحصیلی - نمونه آزمایشی\nدانشگاه نمونه کابل\nبه این سند می‌گوید که\nنام: مریم نمونه\nشماره دانشجویی: 1405-0042\nمدرک تحصیلی : لیسانس\nمعدل: 3.60/4.0\nتاریخ فراغت: 1405/04/12\nاین سند فقط برای آزمایش است"
     },
     "standard_best::ps_certificate_clear": {
       "variant": "standard_best",
@@ -6374,33 +6358,31 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 3557,
-      "wallMs": 3569,
-      "peakJsHeapMiB": 82.57,
-      "peakRssMiB": 496.76,
-      "rssStartMiB": 295.34,
+      "durationMs": 4635,
+      "wallMs": 4699,
+      "peakJsHeapMiB": 37.13,
+      "peakRssMiB": 336.96,
+      "rssStartMiB": 165.17,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 32654 VmRSS sampled"
+        "rss": "renderer pid 12253 VmRSS sampled"
       },
       "metrics": {
         "cer": {
-          "value": 0.05150214592274678,
+          "value": 0.004291845493562232,
           "refChars": 233,
-          "edits": 12
+          "edits": 1
         },
         "wer": {
-          "value": 0.09090909090909091,
+          "value": 0.022727272727272728,
           "refWords": 44,
-          "edits": 4
+          "edits": 1
         },
         "numericFields": {
-          "matched": 3,
+          "matched": 4,
           "total": 4,
-          "accuracy": 0.75,
-          "missing": [
-            "1405-0077"
-          ]
+          "accuracy": 1,
+          "missing": []
         },
         "orderPreserved": null,
         "claims": {
@@ -6444,7 +6426,7 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 84,
+              "confidence": 85,
               "status": "ok",
               "warnings": [],
               "preprocessing": [],
@@ -6454,28 +6436,23 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 83,
-                  "chars": 234
-                },
-                {
-                  "psm": "11",
-                  "confidence": 83,
+                  "confidence": 84,
                   "chars": 233
                 },
                 {
                   "psm": "11",
-                  "confidence": 84,
+                  "confidence": 85,
                   "chars": 233
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 26735
+              "previewBytes": 24479
             }
           ]
         }
       },
-      "outputText": "د تحصیلي سند نمونه - یوازې د ازموینې لپاره\nنمونه پوهنتون کابل\nدې ته د لبسانس سند ورګوي\nنوم: زرغونه نمونه\nد زده کوونکي شیړنه: 0077-1405\nدرجه تحصیلی: لېسانس\nد نمرو اوسط: 3.40/4.0\nد فراغت نېټه: 1405/05/20\nدا سند يوازې د ازموینې لپاره دی"
+      "outputText": "د تحصیلي سند نمونه - یوازې د ازموینې لپاره\nنمونه پوهنتون کابل\nدې ته د لېسانس سند ورکوي\nنوم: زرغونه نمونه\nد زده کوونکي شپړنه: 1405-0077\nدرجه تحصیلی: لېسانس\nد نمرو اوسط: 3.40/4.0\nد فراغت نېټه: 1405/05/20\nدا سند یوازې د ازموینې لپاره دی"
     },
     "standard_best::en_poor_text_layer": {
       "variant": "standard_best",
@@ -6487,14 +6464,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2608,
-      "wallMs": 2622,
-      "peakJsHeapMiB": 86.62,
-      "peakRssMiB": 543.02,
-      "rssStartMiB": 225.24,
+      "durationMs": 4535,
+      "wallMs": 4573,
+      "peakJsHeapMiB": 39.11,
+      "peakRssMiB": 354.64,
+      "rssStartMiB": 179.99,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 32654 VmRSS sampled"
+        "rss": "renderer pid 12253 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -6574,7 +6551,7 @@
             {
               "page": 1,
               "method": "ocr",
-              "confidence": 93,
+              "confidence": 94,
               "status": "review",
               "warnings": [
                 "poor_text_layer_ocr_retry"
@@ -6586,13 +6563,13 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
+                  "confidence": 94,
                   "chars": 393
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 53543
+              "previewBytes": 49919
             }
           ]
         }
@@ -6609,14 +6586,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 3534,
-      "wallMs": 3597,
-      "peakJsHeapMiB": 122.32,
-      "peakRssMiB": 663,
-      "rssStartMiB": 268.26,
+      "durationMs": 4778,
+      "wallMs": 4972,
+      "peakJsHeapMiB": 65.14,
+      "peakRssMiB": 352.21,
+      "rssStartMiB": 193.33,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 32654 VmRSS sampled"
+        "rss": "renderer pid 12253 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -6700,7 +6677,7 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 56355
+              "previewBytes": 45039
             },
             {
               "page": 2,
@@ -6723,7 +6700,7 @@
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 56323
+              "previewBytes": 45063
             }
           ]
         },
@@ -6741,14 +6718,14 @@
       "ok": true,
       "errorCode": null,
       "method": "local_pdf_text_or_ocr",
-      "durationMs": 2283,
-      "wallMs": 2334,
-      "peakJsHeapMiB": 126.98,
-      "peakRssMiB": 587.25,
-      "rssStartMiB": 303.12,
+      "durationMs": 3748,
+      "wallMs": 3819,
+      "peakJsHeapMiB": 75.71,
+      "peakRssMiB": 345.91,
+      "rssStartMiB": 186.26,
       "memorySource": {
         "jsHeap": "performance.memory (precise)",
-        "rss": "renderer pid 32654 VmRSS sampled"
+        "rss": "renderer pid 12253 VmRSS sampled"
       },
       "metrics": {
         "cer": {
@@ -6835,12 +6812,12 @@
               "attempts": [],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 19283
+              "previewBytes": 19031
             },
             {
               "page": 2,
               "method": "ocr",
-              "confidence": 93,
+              "confidence": 92,
               "status": "ok",
               "warnings": [],
               "preprocessing": [
@@ -6852,13 +6829,13 @@
               "attempts": [
                 {
                   "psm": "default",
-                  "confidence": 93,
+                  "confidence": 92,
                   "chars": 143
                 }
               ],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 54051
+              "previewBytes": 43011
             },
             {
               "page": 3,
@@ -6873,7 +6850,7 @@
               "attempts": [],
               "lowConfidenceLines": 0,
               "hasPreview": true,
-              "previewBytes": 15439
+              "previewBytes": 15251
             }
           ]
         }
