@@ -50,6 +50,10 @@ export function parseOcrLanguage(value = DEFAULT_OCR_LANGUAGE) {
 const normalizeForWords = text => String(text ?? '').normalize('NFC')
   .replace(/\u064A/gu, '\u06CC').replace(/\u0643/gu, '\u06A9')
   .replace(/[\u064B-\u065F\u0640\u200C\u200D]/gu, '');
+// Contact addresses are not evidence of the page language or stray OCR words.
+const withoutContactTokens = text => String(text ?? '')
+  .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/gu, ' ')
+  .replace(/(?:https?:\/\/|www\.)[^\s]+/giu, ' ');
 
 // Classify the recognised text. `selection` describes what the reader was
 // asked to recognise; confidence is Tesseract's 0-100 page confidence when
@@ -58,8 +62,9 @@ export function detectOcrLanguage(text, {selection = DEFAULT_OCR_LANGUAGE, confi
   const parsed = typeof selection === 'string' ? parseOcrLanguage(selection) : selection;
   const selected = parsed ?? parseOcrLanguage(DEFAULT_OCR_LANGUAGE);
   const raw = String(text ?? '').normalize('NFC');
+  const languageText = withoutContactTokens(raw);
   let latin = 0, arabic = 0;
-  for (const char of raw) {
+  for (const char of languageText) {
     if (/[A-Za-z]/.test(char)) latin += 1;
     else if (/\p{Script=Arabic}/u.test(char)) arabic += 1;
   }
@@ -96,7 +101,10 @@ export function detectOcrLanguage(text, {selection = DEFAULT_OCR_LANGUAGE, confi
   // or reporting a minority English language it may not contain.
   const strayLatin = [];
   if (arabicPresent && latin > 0 && latin < letters * 0.25) {
-    for (const line of raw.split(/\r?\n/u)) {
+    for (const rawLine of raw.split(/\r?\n/u)) {
+      // E-mail addresses and URLs are legitimate contact details, not stray
+      // English OCR words. Ignore them when looking for stray tokens.
+      const line = withoutContactTokens(rawLine);
       if (!/\p{Script=Arabic}/u.test(line) || !/[A-Za-z]/.test(line)) continue;
       for (const token of line.match(/[A-Za-z]+/g) ?? []) {
         if (/^[a-z]{2,4}$/.test(token) && !strayLatin.includes(token)) strayLatin.push(token);

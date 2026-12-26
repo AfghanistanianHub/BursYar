@@ -42,18 +42,20 @@ more consecutive letters. Course codes, single-letter grades, credits and
 points legitimately fall below that threshold.
 
 **Fix.** `src/document-extraction.js` now accepts automatic text when either
-the existing prose evidence matches (`\p{L}{3,}` plus word share ≥ 0.4) or an
-evidence-based `tabularAcademicText` check matches:
+the existing prose evidence matches (`\p{L}{3,}` plus word share ≥ 0.4) or the
+exported evidence-based `isTabularAcademicText` check matches:
 
 - at least 3 structured rows (3–16 whitespace/tab cells per row), at least 2
   numeric cells per row, at least 8 numeric cells in total, at least 75%
   meaningful cells, and structured rows covering at least 40% of non-empty
   lines;
-- academic evidence: an academic label/header (`GPA`, `CGPA`, `grade(s)`,
-  `credit(s)`, `point(s)`, `marks`, `total`, `subject`, `course`, `transcript`,
-  `academic`, `university`, `student`, `semester`, `term`, `id`, and Arabic/
-  Persian/Pashto equivalents) or at least two course-code rows
-  (`[A-Za-z]{2,5}\s?\d{2,4}`).
+- academic evidence: a strong academic label/header (`GPA`, `CGPA`, `grade(s)`,
+  `credit(s)`, `point(s)`, `marks`, `subject`, `course`, `transcript`,
+  `academic`, `university`, `student`, `semester`, and Arabic/Persian/Pashto
+  equivalents), **or** at least two course-code rows (`[A-Za-z]{2,5}\s?\d{2,4}`),
+  **or** at least three rows with a real subject word (4+ letters), **or** at
+  least three numeric rows carrying a letter grade (marks sheets). Generic
+  headers such as `ID`, `Value`, `Qty` or `Term` do not qualify by themselves.
 
 The illegible-scan guard in `hasReadableText` is **not disabled**. Readable
 numeric grids and single-letter grids without academic evidence are still
@@ -62,8 +64,9 @@ rejected (`ocr_content_rejected`); unreadable/faint/noise pages return
 per-page OCR override.
 
 **Regression evidence.** `tests/mission42-final-remediation.test.js` reproduces
-all four layouts and the marks sheet and asserts high-confidence noise/grids
-are rejected. Real OCR regression `verification/mission42-transcript-tables-browser.mjs`
+all four layouts, the marks sheet, headerless subject/marks rows, and rejects
+generic-header junk grids (`ID Value Qty`, `Term 1 2024`) plus high-confidence
+noise/grids (18 focused tests in total). Real OCR regression `verification/mission42-transcript-tables-browser.mjs`
 keeps all four layouts + marks sheet (GPA 3.52 offered), a table embedded in a
 3-page PDF, and EN/FA/PS interface uploads; report 23/23 passed. See
 `TRANSCRIPT-TABLE-REGRESSIONS.md` for fixture/layout details.
@@ -175,15 +178,17 @@ letters) on lines that also contain Arabic-script letters when Arabic dominates
 and Latin share is below 25%. When Latin share is below 20%, English is
 suppressed from the reported language set; detection returns
 `uncertain: true`, reason `stray_latin_in_arabic_text`, and `strayLatin` tokens.
-It applies to automatic mode and manual Arabic-only selections. The OCR text
-is never edited or silently rewritten. Separate legitimate English lines and
+It applies to automatic mode and manual Arabic-only selections. E-mail addresses
+and URLs are ignored as contact details, not language evidence. The OCR text is
+never edited or silently rewritten. Separate legitimate English lines and
 balanced mixed documents (for example English + Dari certificates) are not
 flagged as stray.
 
 **Regression evidence.** Unit tests reproduce the audited raw strings with
 `pole` (Dari) and `aly` (Pashto), assert `languages: ['fas']`/`['pus']`,
-`reason: 'stray_latin_in_arabic_text'`, raw text unchanged, and legitimate
-mixed English/Dari remains `clear`. Real OCR stray fixture renders `pole` on a
+`reason: 'stray_latin_in_arabic_text'`, raw text unchanged; legitimate mixed
+English/Dari remains `clear`; and an Arabic line containing `info@uni.edu` or a
+URL stays `clear` without stray tokens or a false `eng` label. Real OCR stray fixture renders `pole` on a
 Dari line; OCR preserved the token with direction marks, detection returned
 `fas` uncertain with `strayLatin: ['pole']` and warning `language_uncertain`.
 See `EVIDENCE-INTEGRITY-VALIDATION.md`.
@@ -200,19 +205,27 @@ uncertainty.
 `uncertain_evidence_requires_confirmation`; `evaluateRequirement` and
 `testExpiryCheck` return `unknown` with that reason when a primary fact
 (degree/credential/completion, GPA, language test, expiry, boolean exclusion,
-work experience) has `uncertain === true`. `assessRequirement` includes
-`uncertain: true` on `usedFacts[]`. `engine/language-qualification.js` rejects
-uncertain certificate/waiver/offer/instruction evidence as unusable and returns
-`unknown` with the same reason. Localized reason copy was added for
-EN/FA/PS (analysis workspace and language profile) and registered pending.
+work experience) has `uncertain === true`. `assessRequirement` sets
+`uncertain: true` on `usedFacts[]` when the primary fact is uncertain or a
+dependent credential/completion/test-expiry fact causes the unknown. The
+exported `uncertainFact` helper is shared with language qualification and
+Afghan qualification interpretation. `engine/language-qualification.js` returns
+`unknown` with the same `uncertain_evidence_requires_confirmation` reason for
+uncertain certificates, waivers, graduate offers and English-instruction
+facts (including when an offer is uncertain before assessment context is
+checked). `engine/afghan-qualification.js` treats uncertain credential type or
+completion as unknown, never `reported_award`. Localized reason copy was added
+for EN/FA/PS (analysis workspace and language profile) and registered pending.
 Student-confirmed values still evaluate normally; unknown/immutable semantics
 and existing policy/review workflows are preserved; no Phase C flags are
 enabled.
 
 **Regression evidence.** Focused tests assert uncertain OCR GPA/degree returns
-`unknown`, reason and `usedFacts.uncertain`, and student-confirmed GPA still
-returns `not_met`; language certificate/waiver evidence returns unknown.
-Full unit suite passes.
+`unknown`, reason and `usedFacts.uncertain`; student-confirmed GPA still returns
+`not_met`; uncertain certificate, waiver, offer and instruction facts return
+the shared reason; dependent uncertain credential/completion/test-expiry facts
+mark `usedFacts[0].uncertain`; and uncertain Afghan credential/completion never
+produces `reported_award`. Full unit suite passes.
 
 **Disposition:** fixed; independent recheck requested.
 

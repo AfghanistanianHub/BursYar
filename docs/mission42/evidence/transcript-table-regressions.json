@@ -1,8 +1,8 @@
 {
   "meta": {
     "mission": "Mission 42 final remediation",
-    "generatedAt": "2026-12-26T22:36:11.039Z",
-    "commit": "3b34a6ab72afc7568a93eb554722b86d8ec77605",
+    "generatedAt": "2026-12-26T23:19:09.388Z",
+    "commit": "4b7000b80870e786c62154cf7d05b6a9b75fdc9a",
     "browser": {
       "name": "Chromium (Playwright)",
       "version": "159.0.8154.6",
@@ -855,7 +855,7 @@
       "pass": true,
       "fixture": "layout-a-code-credits-grade-points",
       "sha256": "9bf76be8a2ebed3790b871c293b56f167f27ab0a14e797b43c56b6c08e5ee954",
-      "durationMs": 1254,
+      "durationMs": 1781,
       "confidence": 91,
       "gpa": {
         "gpa": 3.52,
@@ -868,7 +868,7 @@
       "pass": true,
       "fixture": "layout-b-code-title-credits-grade-points",
       "sha256": "ea8bc7e23a6d4d3c748730c6643ba380fe126a7709696278c7f54fadc0e87349",
-      "durationMs": 1554,
+      "durationMs": 3163,
       "confidence": 93,
       "gpa": {
         "gpa": 3.52,
@@ -881,7 +881,7 @@
       "pass": true,
       "fixture": "layout-c-title-credits-grade",
       "sha256": "859d4a3c8914bfbe8c8061b48bd90d2a3d42b3096fd1b0430642e3e8b97d2cb9",
-      "durationMs": 1199,
+      "durationMs": 2126,
       "confidence": 92,
       "gpa": {
         "gpa": 3.52,
@@ -894,7 +894,7 @@
       "pass": true,
       "fixture": "layout-d-title-marks-max-credits-grade",
       "sha256": "b0261157c922522c6cceffc59e50bde2ce83030ce4f91bfcd3c435fb7e64bd4f",
-      "durationMs": 1273,
+      "durationMs": 1999,
       "confidence": 94,
       "gpa": {
         "gpa": 3.52,
@@ -907,7 +907,7 @@
       "pass": true,
       "fixture": "marks-sheet",
       "sha256": "c0705fc7d91892becc4c03fc5daec2b51630b2454d814dea55f88482564d52cc",
-      "durationMs": 521,
+      "durationMs": 1046,
       "confidence": 94,
       "rows": 6,
       "text": "101\t3\t78\tB\n102\t4\t85\tA\n103\t3\t91\t۸\n104\t2\t66\t0\n105\t3\t74\tB\nTotal\t15\t394"
@@ -917,7 +917,7 @@
       "pass": true,
       "fixture": "mixed-en-fa-ps",
       "sha256": "94fce8afd3958bc3ad17d9253e56be88bd8ce0ac9d5e13e190705b43671ae3c9",
-      "durationMs": 1441,
+      "durationMs": 1811,
       "detection": {
         "mode": "auto",
         "requested": "auto",
@@ -958,7 +958,7 @@
       "pass": true,
       "fixture": "bidi-gpa-mixed",
       "sha256": "6cc4d2fe2d670c7152c433a37d36cb8c212e10808bc42b66f5a55aea1d237ea0",
-      "durationMs": 1214,
+      "durationMs": 1848,
       "ocrGpaLine": "‏Cumulative GPA: 3.27 / 4.00‎",
       "rawLine": {
         "field": "gpa",
@@ -977,7 +977,7 @@
       "pass": true,
       "fixture": "stray-latin-dari",
       "sha256": "186b16823aa64b687ecbe046a29d340fab7997a58b2428f5d6195de37575b67e",
-      "durationMs": 1017,
+      "durationMs": 1730,
       "detection": {
         "mode": "auto",
         "requested": "auto",
@@ -1003,7 +1003,7 @@
       "pass": true,
       "fixture": "faint-readable",
       "sha256": "c95f904778b89093c14e71970cad2d06fcf764930978e3aad1d77cd1d158bd67",
-      "durationMs": 713,
+      "durationMs": 1170,
       "confidence": 94
     },
     {
@@ -1011,7 +1011,7 @@
       "pass": true,
       "fixture": "faint-unreadable",
       "sha256": "f201a49c03a026186b9c0f619a520ec5e1d3b0270f3c178d9178749e93422502",
-      "durationMs": 424,
+      "durationMs": 759,
       "error": "emptyFile",
       "rejection": "ocr_unreadable"
     },
@@ -1020,7 +1020,7 @@
       "pass": true,
       "fixture": "random-noise",
       "sha256": "b0e0afecf16b691bf584c968787e438a0ea206d8d2e99e6b9a8678ccda406c13",
-      "durationMs": 539,
+      "durationMs": 937,
       "error": "emptyFile",
       "rejection": "ocr_unreadable"
     },
@@ -1029,7 +1029,7 @@
       "pass": true,
       "fixture": "garbage-grid",
       "sha256": "60452e9d6573eb6f1cf5fbd01931f99ce0b70ba1196ab2ddbb29d0f9c12f0cb0",
-      "durationMs": 620,
+      "durationMs": 946,
       "error": "emptyFile",
       "rejection": "ocr_content_rejected"
     },
@@ -1038,7 +1038,7 @@
       "pass": true,
       "fixture": "table-pdf-pages",
       "sha256": "fc116fb40cca4b879c696564db606670276643e526395826ec47de0cefd0695e",
-      "durationMs": 3010,
+      "durationMs": 4682,
       "selectedPages": [
         1,
         2,
@@ -1055,7 +1055,7 @@
       "pass": true,
       "fixture": "booklet-19",
       "sha256": "327aace1bb2544786109ebf5d07439fca525705c99a64cea158f70a658930993",
-      "durationMs": 9557,
+      "durationMs": 12498,
       "pages": 19,
       "textLength": 3410,
       "claims": [
@@ -1087,7 +1087,7 @@
       "pass": true,
       "fixture": "booklet-50",
       "sha256": "f717813ee24214575b8382217f160c9d6037c702473fb4c38664ddeaa96e4f8b",
-      "durationMs": 26866,
+      "durationMs": 35109,
       "pages": 50,
       "textLength": 9140,
       "claims": [

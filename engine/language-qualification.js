@@ -1,4 +1,4 @@
-import {usableProfileFact, UNCERTAIN_FACT_REASON} from './eligibility.js';
+import {usableProfileFact, uncertainFact, UNCERTAIN_FACT_REASON} from './eligibility.js';
 
 const sections = ['reading','listening','writing','speaking'];
 const minimums = (...scores) => Object.fromEntries(sections.map((name, index) => [name, scores[index]]));
@@ -109,7 +109,7 @@ function validAssessmentContext(context, institution) {
 
 function trustedWaiver(profile, institution, asOf, context) {
  const fact=usableProfileFact(profile,'languageWaiver');
- if (!fact || fact.uncertain===true || fact.origin!=='issuer_verified' || !isLanguageWaiver(fact.value)) return null;
+ if (!fact || uncertainFact(fact) || fact.origin!=='issuer_verified' || !isLanguageWaiver(fact.value)) return null;
  const value=fact.value;
  if (value.institution!==institution || value.scope!=='english' || !validDate(value.approvedOn,asOf)
   || !matchingAssessmentContext(value,institution,context)) return null;
@@ -118,7 +118,7 @@ function trustedWaiver(profile, institution, asOf, context) {
 
 function trustedOffer(profile, institution, asOf, context) {
  const fact=usableProfileFact(profile,'graduateOffer');
- if (!fact || fact.uncertain===true || fact.origin!=='issuer_verified' || !isGraduateOffer(fact.value)) return null;
+ if (!fact || uncertainFact(fact) || fact.origin!=='issuer_verified' || !isGraduateOffer(fact.value)) return null;
  const value=fact.value;
  if (value.institution!==institution || value.level!=='postgraduate' || !validDate(value.issuedOn,asOf)
   || !matchingAssessmentContext(value,institution,context)
@@ -129,13 +129,13 @@ function trustedOffer(profile, institution, asOf, context) {
 const NO_CONFIRMATION_COUNTRIES = new Set(['Australia','Ireland','New Zealand','United Kingdom','United States']);
 function trustedInstruction(profile) {
  const fact=usableProfileFact(profile,'languageOfInstruction');
- if (!fact || fact.uncertain===true || fact.origin!=='issuer_verified' || !isLanguageOfInstruction(fact.value)) return null;
+ if (!fact || uncertainFact(fact) || fact.origin!=='issuer_verified' || !isLanguageOfInstruction(fact.value)) return null;
  const value=fact.value;
  if (value.language!=='English' || value.level!=='bachelor' || value.entireProgramme!==true) return null;
  const credential=usableProfileFact(profile,'credentialType');
  const completion=usableProfileFact(profile,'completion');
  const qualificationInstitution=usableProfileFact(profile,'qualificationInstitution');
- if ([credential,completion,qualificationInstitution].some(item=>item?.uncertain===true)) return null;
+ if ([credential,completion,qualificationInstitution].some(item=>uncertainFact(item))) return null;
  if (!credential || credential.origin!=='issuer_verified' || credential.value!=='bachelor') return null;
  if (!completion || completion.origin!=='issuer_verified' || completion.value!=='awarded') return null;
  if (!qualificationInstitution || qualificationInstitution.origin!=='issuer_verified' || qualificationInstitution.value!==value.institution) return null;
@@ -163,6 +163,8 @@ export function languageCertificateState(profile,{asOf=new Date().toISOString().
 
 export function evaluateUbcLanguage(profile, {asOf=new Date().toISOString().slice(0,10),assessmentContext}={}) {
  if (!date(asOf)||asOf<'2026-11-29'||asOf>'2026-12-13') return baseResult('ubc-undergraduate','unknown','language_policy_review_required');
+ const waiverFact=usableProfileFact(profile,'languageWaiver');
+ if (uncertainFact(waiverFact)) return baseResult('ubc-undergraduate','unknown',UNCERTAIN_FACT_REASON,waiverFact);
  const waiver=trustedWaiver(profile,'University of British Columbia',asOf,assessmentContext);
  if (waiver) return baseResult('ubc-undergraduate','met','institution_language_waiver_approved',waiver,{uncertainty:'institution_decision_recorded'});
  const fact=usableProfileFact(profile,'languageCertificate');
@@ -179,6 +181,10 @@ export function evaluateUbcLanguage(profile, {asOf=new Date().toISOString().slic
 
 export function evaluateEthLanguage(profile, {asOf=new Date().toISOString().slice(0,10),assessmentContext}={}) {
  if (!date(asOf)) return baseResult('eth-zurich-master','unknown','assessment_date_invalid');
+ const waiverFact=usableProfileFact(profile,'languageWaiver');
+ if (uncertainFact(waiverFact)) return baseResult('eth-zurich-master','unknown',UNCERTAIN_FACT_REASON,waiverFact);
+ const instructionFact=usableProfileFact(profile,'languageOfInstruction');
+ if (uncertainFact(instructionFact)) return baseResult('eth-zurich-master','unknown',UNCERTAIN_FACT_REASON,instructionFact);
  const waiver=trustedWaiver(profile,'ETH Zurich',asOf,assessmentContext);
  if (waiver) return baseResult('eth-zurich-master','met','institution_language_waiver_approved',waiver,{uncertainty:'institution_decision_recorded'});
  const instruction=trustedInstruction(profile);
@@ -198,6 +204,10 @@ export function evaluateEthLanguage(profile, {asOf=new Date().toISOString().slic
 
 export function evaluateOxfordLanguage(profile, {asOf=new Date().toISOString().slice(0,10),assessmentContext}={}) {
  if (!date(asOf)) return baseResult('oxford-graduate','unknown','assessment_date_invalid');
+ const waiverFact=usableProfileFact(profile,'languageWaiver');
+ if (uncertainFact(waiverFact)) return baseResult('oxford-graduate','unknown',UNCERTAIN_FACT_REASON,waiverFact);
+ const offerFact=usableProfileFact(profile,'graduateOffer');
+ if (uncertainFact(offerFact)) return baseResult('oxford-graduate','unknown',UNCERTAIN_FACT_REASON,offerFact);
  if (!validAssessmentContext(assessmentContext,'University of Oxford')) return baseResult('oxford-graduate','unknown','assessment_context_unresolved');
  const offer=trustedOffer(profile,'University of Oxford',asOf,assessmentContext);
  if (!offer) return baseResult('oxford-graduate','unknown',profile?.graduateOffer?'graduate_offer_evidence_untrusted':'graduate_offer_evidence_missing');

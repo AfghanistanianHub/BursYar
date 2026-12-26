@@ -51,6 +51,41 @@ const jpegEnds=b=>{
  return false;
 };
 const isJpeg=b=>b.length>=4&&b[0]===255&&b[1]===216&&((b[b.length-2]===255&&b[b.length-1]===217)||jpegEnds(b));
+// Academic table evidence for automatic OCR. Ordinary prose passes the word-share
+// check; numeric-heavy transcript rows pass here only with structured numeric
+// rows and real academic evidence: a strong academic label, course codes, at
+// least three subject-word rows, or at least three grade rows (for example a
+// marks sheet with numeric scores and letter grades). Generic headers such as
+// "ID", "Value", "Qty" or "Term" do not count by themselves.
+const NUMBER_CELL=/^[+\-]?[\p{N}]+(?:[.,٫/:-][\p{N}]+)*[%]?$/u;
+const COURSE_CODE_ROW=/\b[A-Za-z]{2,5}\s?\d{2,4}\b/u;
+const COURSE_CODE_CELL=/^[A-Za-z]{2,5}\d{2,4}$/u;
+const SUBJECT_WORD_CELL=/^[\p{L}][\p{L}'-]{2,}$/u;
+const GRADE_CELL=/^[A-Fa-f][+-]?$/u;
+const STRONG_ACADEMIC_LABEL=/(?:\b(?:gpa|cgpa|grade|grades|credits?|points?|marks?|subject|subjects|course|courses|transcript|academic|university|student|semester)\b|معدل|نمره|نمرې|کارنامه|رونوشت|دانشگاه|پوهنتون|اوسط|لیسانس|لېسانس|مدرک|تحصیلي|علمي)/iu;
+export function isTabularAcademicText(text){
+ const value=String(text??'');
+ if(!/\p{L}{3,}/u.test(value))return false;
+ const lines=value.split(/\r?\n/u).map(line=>line.trim()).filter(Boolean);
+ if(lines.length<3)return false;
+ let rows=0,tokens=0,codeRows=0,subjectRows=0,gradeRows=0;
+ for(const line of lines){
+  const cells=line.split(/\t+|\s+/u).filter(Boolean);
+  if(cells.length<3||cells.length>16)continue;
+  const numbers=cells.filter(cell=>NUMBER_CELL.test(cell)).length;
+  if(numbers<2)continue;
+  const meaningful=cells.filter(cell=>/[\p{L}\p{N}]/u.test(cell)).length;
+  if(meaningful/cells.length<0.75)continue;
+  if(!cells.some(cell=>/\p{L}/u.test(cell)))continue;
+  rows+=1;tokens+=numbers;
+  if(COURSE_CODE_ROW.test(line)||cells.some(cell=>COURSE_CODE_CELL.test(cell)))codeRows+=1;
+  if(cells.some(cell=>SUBJECT_WORD_CELL.test(cell)&&cell.length>=4))subjectRows+=1;
+  if(numbers>=3&&cells.some(cell=>GRADE_CELL.test(cell)))gradeRows+=1;
+ }
+ if(rows<3||tokens<8||rows/lines.length<0.4)return false;
+ // A random grid of single letters and digits is not an academic record.
+ return STRONG_ACADEMIC_LABEL.test(value)||codeRows>=2||subjectRows>=3||gradeRows>=3;
+}
 // Checks every PNG chunk against its stored checksum, up to the end chunk.
 const pngIntact=b=>{
  const uint32=i=>((b[i]<<24)|(b[i+1]<<16)|(b[i+2]<<8)|b[i+3])>>>0;
@@ -283,41 +318,16 @@ async function recognizeBest(worker,input,selection,wait,{mode='standard'},owned
  // offered manual typing instead of noise to correct. Noise can make a
  // combined automatic model emit isolated glyphs, punctuation and digits with
  // a misleadingly ordinary confidence, so automatic readings also need
- // evidence of real text: either ordinary words, or a numeric/tabular
- // academic record with consistent rows, numeric columns and academic labels,
- // course codes or grades. A manual language choice is left untouched for the
- // student to inspect.
- const NUMBER_CELL=/^[+\-]?[\p{N}]+(?:[.,٫/:-][\p{N}]+)*[%]?$/u;
- const COURSE_CODE=/\b[A-Za-z]{2,5}\s?\d{2,4}\b/u;
- const ACADEMIC_LABEL=/(?:\b(?:gpa|cgpa|grade|grades|credits?|points?|marks?|total|subject|course|transcript|academic|university|student|semester|term|id)\b|معدل|نمره|نمرې|کارنامه|رونوشت|دانشگاه|پوهنتون|اوسط|لیسانس|لېسانس|مدرک|تحصیلي|علمي)/iu;
- const tabularAcademicText=value=>{
-  if(!/\p{L}{3,}/u.test(value))return false;
-  const lines=value.split(/\r?\n/u).map(line=>line.trim()).filter(Boolean);
-  if(lines.length<3)return false;
-  let rows=0,tokens=0,codeRows=0;
-  for(const line of lines){
-   const cells=line.split(/\t+|\s+/u).filter(Boolean);
-   if(cells.length<3||cells.length>16)continue;
-   const numbers=cells.filter(cell=>NUMBER_CELL.test(cell)).length;
-   if(numbers<2)continue;
-   const meaningful=cells.filter(cell=>/[\p{L}\p{N}]/u.test(cell)).length;
-   if(meaningful/cells.length<0.75)continue;
-   if(!cells.some(cell=>/\p{L}/u.test(cell)))continue;
-   rows+=1;tokens+=numbers;
-   if(COURSE_CODE.test(line)||cells.some(cell=>/^[A-Za-z]{2,5}\d{2,4}$/u.test(cell)))codeRows+=1;
-  }
-  if(rows<3||tokens<8||rows/lines.length<0.4)return false;
-  // A random grid of single letters and digits is not an academic record.
-  // Require a real academic label/header or at least two course-code rows.
-  return ACADEMIC_LABEL.test(value)||codeRows>=2;
- };
+ // evidence of real text: either ordinary words, or an evidence-based
+ // numeric/tabular academic record (see isTabularAcademicText). A manual
+ // language choice is left untouched for the student to inspect.
  const plausibleAutoText=text=>{
   const value=String(text??'');
   if(!/\p{L}{3,}/u.test(value))return false;
   const tokens=value.split(/\s+/u).filter(Boolean);
   const words=tokens.filter(token=>/\p{L}{2,}/u.test(token)).length;
   if(words>0&&words/tokens.length>=0.4)return true;
-  return tabularAcademicText(value);
+  return isTabularAcademicText(value);
  };
  let rejection=null;
  if(!best.readable)rejection='ocr_unreadable';

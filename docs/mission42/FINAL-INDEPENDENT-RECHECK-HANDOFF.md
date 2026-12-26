@@ -18,19 +18,19 @@ was made.
 
 | Finding | Severity | Disposition | Where recorded |
 | --- | --- | --- | --- |
-| C42-01 transcript table gate | **P1, blocking** | **Fixed** — prose OR evidence-based tabular academic gate; illegible guard kept; manual fallback preserved | [FINAL-OCR-REMEDIATION.md](FINAL-OCR-REMEDIATION.md), [TRANSCRIPT-TABLE-REGRESSIONS.md](TRANSCRIPT-TABLE-REGRESSIONS.md) |
+| C42-01 transcript table gate | **P1, blocking** | **Fixed** — prose OR exported evidence-based tabular academic gate (strong labels/course codes/subject rows/grade rows; generic headers rejected); illegible guard kept; manual fallback preserved | [FINAL-OCR-REMEDIATION.md](FINAL-OCR-REMEDIATION.md), [TRANSCRIPT-TABLE-REGRESSIONS.md](TRANSCRIPT-TABLE-REGRESSIONS.md) |
 | C42-06 bidi GPA parser | P2 | **Fixed** — 12 bidi controls stripped only for matching; raw excerpt/offsets preserved; diacritics still uncertain | [BIDI-PARSER-VALIDATION.md](BIDI-PARSER-VALIDATION.md) |
 | C42-02 missing-page feedback | P2 | **Fixed** — localized rejected-page block with page, reason, recovery; successful pages kept; per-page override | [EVIDENCE-INTEGRITY-VALIDATION.md](EVIDENCE-INTEGRITY-VALIDATION.md) |
 | C42-03 benchmark coverage | P2 | **Fixed** — four table layouts, marks, EN/FA/PS tables, mixed/bidi, PDF table, faint/noise, 19/50 pages, pinned metadata | [TRANSCRIPT-TABLE-REGRESSIONS.md](TRANSCRIPT-TABLE-REGRESSIONS.md), [ACCURACY-BENCHMARKS.md](ACCURACY-BENCHMARKS.md) |
-| C42-08 stray Latin | P3 | **Fixed** — short stray Latin on Arabic lines flags uncertainty and suppresses minority `eng`; raw text unchanged | [EVIDENCE-INTEGRITY-VALIDATION.md](EVIDENCE-INTEGRITY-VALIDATION.md) |
-| Uncertain evidence eligibility (audit M42-02) | P2 | **Fixed** — uncertain primary/credential/completion/testExpiry/language facts yield `unknown` with visible reason; unknown semantics preserved | [EVIDENCE-INTEGRITY-VALIDATION.md](EVIDENCE-INTEGRITY-VALIDATION.md) |
+| C42-08 stray Latin | P3 | **Fixed** — short stray Latin on Arabic lines flags uncertainty and suppresses minority `eng`; contact addresses/URLs ignored; raw text unchanged | [EVIDENCE-INTEGRITY-VALIDATION.md](EVIDENCE-INTEGRITY-VALIDATION.md) |
+| Uncertain evidence eligibility (audit M42-02) | P2 | **Fixed** — uncertain primary/credential/completion/testExpiry/language/waiver/offer/instruction facts yield `unknown` with visible reason; Afghan interpretation never reports an award from uncertain data; unknown semantics preserved | [EVIDENCE-INTEGRITY-VALIDATION.md](EVIDENCE-INTEGRITY-VALIDATION.md) |
 | JPEG pre-decode guard (audit M42-06) | P3 | **Fixed** — bounded stray-byte skip before SOF; malformed/truncated/oversized protections kept | [EVIDENCE-INTEGRITY-VALIDATION.md](EVIDENCE-INTEGRITY-VALIDATION.md) |
 | M42-07 Pashto home page jump | Open | **Open** — needs physical Android and iPhone tests | not changed |
 
 ## Reproduction scripts
 
 ```sh
-# focused unit regressions (13 tests, including C42-01/02/06/08, eligibility, JPEG)
+# focused unit regressions (18 tests, including C42-01/02/06/08, eligibility, JPEG)
 node --test tests/mission42-final-remediation.test.js
 
 # real OCR + UI regressions (23 cases; pinned fonts/models/hashes in JSON)
@@ -66,7 +66,7 @@ the Firebase emulators and Java 21 (CI uses `actions/setup-java` Java 21).
 
 | Check | Result |
 | --- | --- |
-| `npm test` | Pass — 1,451 tests, 1,446 pass, 0 fail, 5 skipped |
+| `npm test` | Pass — 1,456 tests, 1,451 pass, 0 fail, 5 skipped |
 | `npm run build` | Pass (production build) |
 | `npm run test:evaluation` | Pass — 60 checks |
 | `npm run test:evaluation:kit` | Pass — 5/5 |

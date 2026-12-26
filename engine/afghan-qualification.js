@@ -1,4 +1,4 @@
-import {usableProfileFact} from './eligibility.js';
+import {usableProfileFact, uncertainFact} from './eligibility.js';
 
 const ROOT = 'https://www.nuffic.nl/en/education-systems/afghanistan/';
 const credentials = new Map([
@@ -20,8 +20,12 @@ export function interpretAfghanQualification(profile) {
  const get = field => usableProfileFact(profile, field);
  const value = field => get(field)?.value;
  if (value('educationCountry') !== 'AF') return null;
- const credential = credentials.get(value('credentialType'));
- const completion = value('completion');
+ const credentialFact = get('credentialType');
+ const completionFact = get('completion');
+ // An uncertain credential type or completion status is unknown here, not a
+ // reported award; keep unconfirmed evidence out of authoritative conclusions.
+ const credential = uncertainFact(credentialFact) ? undefined : credentials.get(value('credentialType'));
+ const completion = uncertainFact(completionFact) ? undefined : value('completion');
  const from = value('started');
  const to = value('ended');
  const validYear = date => ['gregorian', 'solar_hijri'].includes(date?.calendar) && Number.isInteger(date.year) && date.year > 0;

@@ -251,9 +251,11 @@ listed with their English, Dari and Pashto text in
 
 These six messages were added for accessible page tabs, page enlargement and
 the retained original-page preview. They are also rows in
-`docs/TRANSLATION-REVIEW.json` (382-row pending registry after Mission 42) and
-the Mission 31 worksheets, with **no approval**. Mission 42's 11 OCR-language
-messages are listed separately in `docs/mission42/TRANSLATION-REVIEW.md`.
+`docs/TRANSLATION-REVIEW.json` (387-row pending registry after Mission 42
+remediation: 382 prior rows plus 5 remediation rows) and the Mission 31
+worksheets, with **no approval**. Mission 42's 11 OCR-language messages and 5
+remediation messages are listed separately in
+`docs/mission42/TRANSLATION-REVIEW.md`.
 
 ### `reviewEnlarge`
 

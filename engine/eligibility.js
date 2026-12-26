@@ -2,7 +2,7 @@
 // "met" means the supplied fact meets one stated requirement, never issuer verification.
 const UNKNOWN = 'unknown';
 export const UNCERTAIN_FACT_REASON = 'uncertain_evidence_requires_confirmation';
-const uncertainFact = fact => !!fact && fact.uncertain === true;
+export const uncertainFact = fact => !!fact && fact.uncertain === true;
 const statuses = new Set(['met','not_met',UNKNOWN]);
 const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
 function result(id,status,reason,evidence=[]) {
@@ -249,7 +249,7 @@ function credentialDegreeConflict(profile,degree,credential,completion) {
 // a self-declared flag never turns a short self-report into a rejection.
 function evaluateWorkExperience(requirement, profile, options) {
  const raw=profile?.workExperience;
- if (raw && raw.uncertain===true) return {status:UNKNOWN,reason:UNCERTAIN_FACT_REASON};
+ if (uncertainFact(raw)) return {status:UNKNOWN,reason:UNCERTAIN_FACT_REASON};
  if (raw && typeof raw==='object' && raw.verificationStatus==='unreviewed') return {status:UNKNOWN,reason:'unreviewed_employment_evidence'};
   if (typeof requirement.minimumMonths!=='number' || !Number.isFinite(requirement.minimumMonths) || requirement.minimumMonths<0 ||
       (requirement.employmentType!==undefined && requirement.employmentType!=='full_time') ||
@@ -413,7 +413,10 @@ export function assessRequirement(requirement,profile,options) {
   const evaluated=evaluateRequirement(requirement,profile,options);
   const key=requirement?.type==='minimum_degree'?'degree':['ielts_academic','toefl_ibt'].includes(requirement?.type)?'languageTest':requirement?.type==='minimum_gpa'?'gpa':requirement?.type==='work_experience'?'workExperience':requirement?.field;
   const used=key?usableProfileFact(profile,key):null;
-  return {...evaluated,usedFacts:used?[{field:key,origin:used.origin,claimIds:Array.isArray(used.claimIds)?used.claimIds:[],verificationStatus:used.verificationStatus??'not_verified',sourceDocumentId:used.sourceDocumentId??null,...(used.uncertain===true?{uncertain:true}:{})}]:[],source:{url:requirement?.sourceUrl??null,excerpt:requirement?.sourceExcerpt??null,provenance:requirement?.provenance??null}};
+  // Mark the used fact uncertain when the primary fact is uncertain or when a
+  // dependent fact (credential, completion, test expiry) caused the unknown.
+  const uncertainUsed=uncertainFact(used)||evaluated.reason===UNCERTAIN_FACT_REASON;
+  return {...evaluated,usedFacts:used?[{field:key,origin:used.origin,claimIds:Array.isArray(used.claimIds)?used.claimIds:[],verificationStatus:used.verificationStatus??'not_verified',sourceDocumentId:used.sourceDocumentId??null,...(uncertainUsed?{uncertain:true}:{})}]:[],source:{url:requirement?.sourceUrl??null,excerpt:requirement?.sourceExcerpt??null,provenance:requirement?.provenance??null}};
 }
 export function assessScholarship(requirements,profile,options) {
   if (!Array.isArray(requirements) || !profile || typeof profile!=='object') throw new TypeError('Invalid assessment input');

@@ -56,8 +56,9 @@ while manual Pashto read the line correctly. No claim resulted.
 
 - Scans raw OCR lines for lowercase Latin tokens of 2–4 letters that occur on
   a line also containing Arabic-script letters, when Arabic is present and
-  Latin is a small minority (<25% of letters). Tokens are recorded in
-  `strayLatin` (up to 10).
+  Latin is a small minority (<25% of letters). E-mail addresses and URLs are
+  stripped first as legitimate contact details and are not counted as language
+  evidence. Tokens are recorded in `strayLatin` (up to 10).
 - If Latin share is below 20%, minority `eng` is suppressed from reported
   `languages`; detection returns `uncertain: true`, reason
   `stray_latin_in_arabic_text` and warning `language_uncertain`.
@@ -68,10 +69,12 @@ while manual Pashto read the line correctly. No claim resulted.
 
 **Validation.**
 
-- Unit test uses audited raw strings with stray `pole` (Dari) and `aly`
+- Unit tests use audited raw strings with stray `pole` (Dari) and `aly`
   (Pashto), confirming `languages: ['fas']`/`['pus']`, uncertain reason,
   `strayLatin`, suggested manual language, unchanged raw text; legitimate
-  mixed English/Dari stays `clear` with `strayLatin: undefined`.
+  mixed English/Dari stays `clear` with `strayLatin: undefined`; and Arabic
+  lines with `info@uni.edu`, `https://uni.edu/about` or `www.uni.edu` stay
+  `clear` with `languages: ['fas']`.
 - Real OCR fixture `stray-latin-dari` renders `pole` on a Dari line; OCR
   preserves `pole` with direction marks; detection returns `fas`, uncertain,
   reason `stray_latin_in_arabic_text`, `strayLatin: ['pole']`; benchmark
@@ -87,18 +90,24 @@ response did not mention uncertainty.
 
 **Fix.**
 
-- `engine/eligibility.js`: exports `uncertain_evidence_requires_confirmation`.
-  `usableProfileFact` still returns facts, but `evaluateRequirement` and
-  `testExpiryCheck` now return `{status: 'unknown', reason:
-  'uncertain_evidence_requires_confirmation'}` when a primary fact is marked
-  `uncertain === true` (degree, credential type/completion, GPA, language
-  tests, test expiry, boolean exclusions, work experience). `assessRequirement`
-  includes `uncertain: true` in `usedFacts[]`. Unknown semantics and existing
-  policy workflows are preserved; student-confirmed values evaluate normally.
+- `engine/eligibility.js`: exports `uncertain_evidence_requires_confirmation`
+  and the shared `uncertainFact` helper. `usableProfileFact` still returns
+  facts, but `evaluateRequirement` and `testExpiryCheck` now return
+  `{status: 'unknown', reason: 'uncertain_evidence_requires_confirmation'}`
+  when a primary fact is marked `uncertain === true` (degree, credential
+  type/completion, GPA, language tests, test expiry, boolean exclusions, work
+  experience). `assessRequirement` sets `uncertain: true` on `usedFacts[]` when
+  the primary fact is uncertain or a dependent credential/completion/test
+  expiry fact caused the unknown.
 - `engine/language-qualification.js`: trusted waiver/offer/instruction helpers
   reject uncertain facts; `languageCertificateState` returns unusable with the
-  same reason; UBC/ETH/Oxford certificate evaluators return `unknown` with the
-  reason rather than granting or refusing.
+  same reason; UBC/ETH/Oxford evaluators return `unknown` with the shared
+  reason for uncertain certificate, waiver, graduate offer and
+  English-instruction facts rather than granting, refusing or reporting a
+  different missing-evidence reason.
+- `engine/afghan-qualification.js`: uncertain credential type or completion is
+  treated as unknown inside the interpretation, so it never yields
+  `assessment: 'reported_award'`.
 - Localized reason copy added in `src/analysis-workspace-copy.js` and
   `src/language-profile.js`; `src/assessment-plan.js` routes the reason to
   `needs_review`. No Phase C flags are enabled.
@@ -114,7 +123,10 @@ response did not mention uncertainty.
   no uncertain flag.
 - Uncertain IELTS language certificate cannot grant/refuse UBC policy:
   `languageCertificateState.usable === false`, UBC result `unknown` with the
-  reason.
+  reason; uncertain UBC waiver, ETH instruction and Oxford offer also return
+  the shared reason; dependent uncertain credential/completion/test-expiry
+  facts set `usedFacts[0].uncertain`; uncertain Afghan credential/completion
+  never yields `reported_award`.
 - Full `npm test` (including existing eligibility and language-qualification
   tests) passes.
 

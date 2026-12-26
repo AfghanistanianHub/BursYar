@@ -41,19 +41,25 @@ grades and numeric credits/points. Audit raw text is preserved in
 
 ## 2. Fix summary
 
-`src/document-extraction.js` keeps the existing prose check and adds an
-evidence-based tabular academic check:
+`src/document-extraction.js` keeps the existing prose check and exports an
+evidence-based `isTabularAcademicText` check:
 
 - Structured rows: 3–16 cells, ≥2 numeric cells per row, ≥8 numeric cells
   total, ≥75% meaningful cells, structured rows covering ≥40% of non-empty
   lines (at least 3 rows).
-- Academic evidence: GPA/CGPA/grade(s)/credit(s)/point(s)/marks/total/subject/
-  course/transcript/academic/university/student/semester/term/id or Arabic/
-  Persian/Pashto equivalents, **or** at least two course-code rows
-  (`[A-Za-z]{2,5}\s?\d{2,4}`).
+- Academic evidence (one suffices): a strong academic label/header (GPA/CGPA/
+  grade(s)/credit(s)/point(s)/marks/subject/course/transcript/academic/
+  university/student/semester or Arabic/Persian/Pashto equivalents); at least
+  two course-code rows (`[A-Za-z]{2,5}\s?\d{2,4}`); at least three data rows with
+  a real 4+ letter subject word (headerless marks continuation); or at least
+  three numeric rows carrying a letter grade (marks sheet). Generic headers
+  (`ID`, `Value`, `Qty`, `Term`) do not count as academic evidence by themselves.
 - Numeric cells accept Latin and Persian/Arabic-Indic digits, decimals,
   slash/ratio forms and percentages so GPAs, credits, marks and identifiers
   stay intact.
+- Adversarial unit checks in `tests/mission42-final-remediation.test.js` reject
+  `ID Value Qty` and `Term 1 2024` digit grids while keeping headerless
+  `Mathematics 85 100 4` subject rows and the numeric marks sheet.
 
 The `hasReadableText` guard remains active: unreadable/faint/noise inputs are
 not accepted as text. Readable but non-academic numeric or single-letter grids

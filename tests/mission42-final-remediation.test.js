@@ -9,7 +9,8 @@ import {extractDocumentText} from '../src/document-extraction.js';
 import {detectOcrLanguage, suggestedOcrLanguage} from '../src/ocr-language.js';
 import {DocumentStore} from '../engine/documents.js';
 import {assessScholarship, assessRequirement} from '../engine/eligibility.js';
-import {languageCertificateState, evaluateUbcLanguage} from '../engine/language-qualification.js';
+import {interpretAfghanQualification} from '../engine/afghan-qualification.js';
+import {languageCertificateState, evaluateUbcLanguage, evaluateEthLanguage, evaluateOxfordLanguage} from '../engine/language-qualification.js';
 import {scanRecoveryCopy} from '../src/scan-recovery-copy.js';
 
 const COURSES = [
@@ -338,4 +339,90 @@ test('Uncertain language evidence cannot grant or refuse a language policy resul
   const ubc = evaluateUbcLanguage(profile, {asOf: '2026-12-01'});
   assert.equal(ubc.status, 'unknown');
   assert.equal(ubc.reason, 'uncertain_evidence_requires_confirmation');
+});
+
+test('C42-01 adjudicated tabular gate rejects generic-header junk grids and keeps headerless marks rows', async () => {
+  const genericHeader = ['ID Value Qty', 'A1 22 33', 'A2 44 55', 'A3 66 77', 'A4 88 99'];
+  const genericTerm = ['Term 1 2024', 'A 12 33', 'B 44 55', 'C 66 77', 'D 88 99'];
+  for (const lines of [genericHeader, genericTerm]) {
+    const error = await extractWith(lines, {confidence: 92}).catch(value => value);
+    assert.equal(error.code, 'emptyFile', lines[0]);
+    assert.equal(error.rejection, 'ocr_content_rejected', lines[0]);
+  }
+  const headerless = ['Mathematics 85 100 4', 'Physics 78 100 4', 'Chemistry 90 100 4', 'Biology 88 100 4'];
+  const kept = await extractWith(headerless);
+  assert.equal(kept.text, headerless.join('\n'));
+  assert.equal(kept.review.pages[0].warnings.some(code => code === 'ocr_content_rejected' || code === 'ocr_unreadable'), false);
+});
+
+test('C42-08 contact addresses and URLs on an Arabic line are not stray Latin words', () => {
+  for (const line of ['ایمیل: info@uni.edu', 'وب‌سایت: https://uni.edu/about', 'www.uni.edu']) {
+    const detection = detectOcrLanguage(`دانشگاه نمونه هرات\nکارنامه تحصیلی\n${line}\nمدرک: لیسانس`, {selection: 'auto', confidence: 92});
+    assert.equal(detection.uncertain, false, line);
+    assert.equal(detection.reason, 'clear', line);
+    assert.deepEqual(detection.languages, ['fas'], line);
+    assert.equal(detection.strayLatin, undefined, line);
+  }
+});
+
+test('Uncertain waiver, offer and instruction facts return the shared visible uncertainty reason', () => {
+  const fact = value => ({value, origin: 'issuer_verified', claimIds: ['verified'], uncertain: true});
+  const waiver = {institution: 'University of British Columbia', programme: 'BA', intake: '2027/28', scope: 'english', approvedOn: '2026-05-01'};
+  const ubc = evaluateUbcLanguage({languageWaiver: fact(waiver)}, {
+    asOf: '2026-12-01',
+    assessmentContext: {institution: 'University of British Columbia', programme: 'BA', intake: '2027/28', courseStartDate: '2027-01-10'}
+  });
+  assert.equal(ubc.status, 'unknown');
+  assert.equal(ubc.reason, 'uncertain_evidence_requires_confirmation');
+
+  const instruction = {institution: 'ETH Zurich', country: 'Switzerland', language: 'English', level: 'bachelor', entireProgramme: true, officiallyConfirmed: true};
+  const eth = evaluateEthLanguage({languageOfInstruction: fact(instruction)}, {asOf: '2026-12-01'});
+  assert.equal(eth.status, 'unknown');
+  assert.equal(eth.reason, 'uncertain_evidence_requires_confirmation');
+
+  const offer = {institution: 'University of Oxford', programme: 'MSc Economics', intake: '2027/28', level: 'postgraduate', status: 'conditional', issuedOn: '2026-05-01', englishCondition: true, englishLevel: 'standard'};
+  const oxford = evaluateOxfordLanguage({graduateOffer: fact(offer)}, {asOf: '2026-12-01'});
+  assert.equal(oxford.status, 'unknown');
+  assert.equal(oxford.reason, 'uncertain_evidence_requires_confirmation');
+});
+
+test('Dependent uncertain credential, completion and test-expiry facts mark usedFacts uncertain', () => {
+  const documentFact = (value, extra = {}) => ({value, origin: 'document_extracted', claimIds: ['claim'], reviewStatus: 'accepted_by_user', verificationStatus: 'not_verified', ...extra});
+  const degreeRule = {id: 'degree', type: 'minimum_degree', minimum: 'bachelor', sourceUrl: 'https://example.edu', sourceExcerpt: 'fixture', ambiguous: false};
+  for (const extraField of ['credentialType', 'completion']) {
+    const profile = {
+      degree: documentFact('bachelor'),
+      credentialType: documentFact('bachelor'),
+      completion: documentFact('awarded')
+    };
+    profile[extraField] = {...profile[extraField], uncertain: true};
+    const result = assessRequirement(degreeRule, profile);
+    assert.equal(result.status, 'unknown', extraField);
+    assert.equal(result.reason, 'uncertain_evidence_requires_confirmation', extraField);
+    assert.equal(result.usedFacts[0].uncertain, true, extraField);
+  }
+  const ieltsProfile = {
+    languageTest: documentFact({test: 'IELTS Academic', overall: 7, bands: {listening: 7, reading: 7, writing: 7, speaking: 7}}),
+    testExpiry: documentFact('2027-06-01', {uncertain: true})
+  };
+  const ieltsRule = {id: 'english', type: 'ielts_academic', test: 'IELTS Academic', overallMin: 6.5, eachBandMin: 6, sourceUrl: 'https://example.edu', sourceExcerpt: 'fixture', ambiguous: false};
+  const english = assessRequirement(ieltsRule, ieltsProfile);
+  assert.equal(english.status, 'unknown');
+  assert.equal(english.reason, 'uncertain_evidence_requires_confirmation');
+  assert.equal(english.usedFacts[0].uncertain, true);
+});
+
+test('Uncertain Afghan credential or completion data never yields a reported_award assessment', () => {
+  const fact = (value, extra = {}) => ({value, origin: 'document_extracted', claimIds: ['claim'], reviewStatus: 'accepted_by_user', verificationStatus: 'not_verified', ...extra});
+  for (const uncertainField of ['credentialType', 'completion']) {
+    const profile = {
+      educationCountry: fact('AF'),
+      credentialType: fact('bachelor'),
+      completion: fact('awarded')
+    };
+    profile[uncertainField] = {...profile[uncertainField], uncertain: true};
+    const qualification = interpretAfghanQualification(profile);
+    assert.ok(qualification, uncertainField);
+    assert.equal(qualification.assessment, 'unknown', uncertainField);
+  }
 });
