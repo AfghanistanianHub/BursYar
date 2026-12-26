@@ -27,7 +27,10 @@
       "en": "Tick the consent box before uploading or saving a document.",
       "fa": "پیش از بارگذاری یا ذخیرهٔ سند، کادر رضایت را علامت بزنید.",
       "ps": "تر پورته کولو یا ساتلو مخکې د رضایت چوکاټ وټاکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -48,7 +51,10 @@
       "en": "Tick the consent box before saving your profile.",
       "fa": "پیش از ذخیرهٔ پروفایل، کادر رضایت را علامت بزنید.",
       "ps": "د پروفایل تر ساتلو مخکې د رضایت چوکاټ وټاکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -69,7 +75,10 @@
       "en": "Tick the consent box before saving these scores.",
       "fa": "پیش از ذخیرهٔ نمره‌ها، کادر رضایت را علامت بزنید.",
       "ps": "د دې نمرو تر ساتلو مخکې د رضایت چوکاټ وټاکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -90,7 +99,10 @@
       "en": "Tick the consent box before saving this degree.",
       "fa": "پیش از ذخیرهٔ این مدرک، کادر رضایت را علامت بزنید.",
       "ps": "د دې سند ساتلو مخکې د رضایت چوکاټ وټاکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -111,7 +123,10 @@
       "en": "Tick the consent box before recording a verification request.",
       "fa": "پیش از ثبت درخواست تأیید، کادر رضایت را علامت بزنید.",
       "ps": "د تایید غوښتنې ثبتولو مخکې د رضایت چوکاټ وټاکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -132,7 +147,10 @@
       "en": "What each status means",
       "fa": "معنی هر وضعیت",
       "ps": "د هر حالت مانا",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -153,7 +171,10 @@
       "en": "Document reader",
       "fa": "خوانش سند",
       "ps": "د سند لوستنه",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -174,7 +195,10 @@
       "en": "No issuing organisation is connected yet.",
       "fa": "هنوز سازمان صادرکننده‌ای متصل نشده است.",
       "ps": "تر اوسه کومه صادرونکې اداره نه ده نښلول شوې.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -195,7 +219,10 @@
       "en": "Verification details could not be loaded. Nothing was lost; try again in a moment.",
       "fa": "جزئیات تأیید بارگذاری نشد. چیزی از دست نرفت؛ لحظه‌ای بعد دوباره تلاش کنید.",
       "ps": "د تایید جزئیات ونه لوستل شول. هېڅ شی له لاسه نه دی ورک شوی؛ لږ وروسته بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -216,7 +243,10 @@
       "en": "An identical copy of this document is already saved. Delete this one if you do not need a second copy.",
       "fa": "یک نسخهٔ یکسان از این سند پیش‌تر ذخیره شده است. اگر به نسخهٔ دوم نیاز ندارید، این یکی را حذف کنید.",
       "ps": "د دې سند یوه ورته کاپي لا دمخه ساتل شوې ده. که دوهمه کاپي ته اړتیا نه لرئ، دا یوه ړنګه کړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -237,7 +267,10 @@
       "en": "duplicate",
       "fa": "تکراری",
       "ps": "تکراري",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -258,7 +291,10 @@
       "en": "Afghan applicant eligibility not yet reviewed — confirm nationality and residency rules at the source.",
       "fa": "واجد شرایط بودن متقاضیان افغان هنوز بررسی نشده است؛ قواعد تابعیت و اقامت را در منبع رسمی تأیید کنید.",
       "ps": "د افغان غوښتونکو وړتوب لا نه ده کتل شوې؛ د تابعیت او اوسېدو قواعد له رسمي سرچینې تایید کړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -279,7 +315,10 @@
       "en": "Applicant eligibility for Afghan applicants was reviewed at the source; confirm it again before applying.",
       "fa": "واجد شرایط بودن متقاضیان افغان در منبع بررسی شده است؛ پیش از درخواست دوباره آن را تأیید کنید.",
       "ps": "د افغان غوښتونکو وړتوب په سرچینه کې کتل شوی دی؛ تر غوښتنلیک مخکې یې بیا تایید کړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -300,7 +339,10 @@
       "en": "The source records a restriction that may exclude Afghan applicants; read it before applying.",
       "fa": "منبع محدودیتی را ثبت کرده که ممکن است متقاضیان افغان را مستثنی کند؛ پیش از درخواست آن را بخوانید.",
       "ps": "سرچینه یوه محدودیت لیکلي چې کېدای شي افغان غوښتونکي وباسي؛ تر غوښتنلیک مخکې یې ولولئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -321,7 +363,10 @@
       "en": "Study level not recorded — confirm with the provider",
       "fa": "مقطع تحصیلی ثبت نشده است؛ از ارائه‌دهنده تأیید کنید",
       "ps": "د زده‌کړې کچه نه ده ثبت شوې؛ له ادارې یې تایید کړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -342,7 +387,10 @@
       "en": "Review your document",
       "fa": "مدرک خود را بازبینی کنید",
       "ps": "خپل سند بیا وګورئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -363,7 +411,10 @@
       "en": "Check scholarship requirements",
       "fa": "شرایط بورسیه را بررسی کنید",
       "ps": "د بورس شرطونه وګورئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -384,7 +435,10 @@
       "en": "Saved in this browser. Check the official source for current details.",
       "fa": "این فهرست در همین مرورگر ذخیره می‌شود. جزئیات تازه را در منبع رسمی ببینید.",
       "ps": "دا لړ په همدې براوزر کې ساتل کېږي. تازه معلومات په رسمي سرچینه کې وګورئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -405,7 +459,10 @@
       "en": "Every saved step is complete",
       "fa": "همهٔ قدم‌های ذخیره‌شده کامل شده‌اند",
       "ps": "ټول ساتل شوي ګامونه بشپړ دي",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -426,7 +483,10 @@
       "en": "Save this action plan",
       "fa": "ذخیرهٔ پلان اقدام",
       "ps": "دا کاري پلان خوندي کړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -447,7 +507,10 @@
       "en": "Sign in to save your plan.",
       "fa": "برای ذخیرهٔ پلان وارد حساب شوید.",
       "ps": "د پلان خوندي کولو لپاره خپل حساب ته ننوځئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -468,7 +531,10 @@
       "en": "Action plan saved on this device.",
       "fa": "پلان اقدام در این دستگاه ذخیره شد.",
       "ps": "کاري پلان په دې وسیله کې خوندي شو.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -489,7 +555,10 @@
       "en": "Could not save this plan. Try again.",
       "fa": "ذخیرهٔ پلان ممکن نشد. دوباره تلاش کنید.",
       "ps": "پلان خوندي نه شو. بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -510,7 +579,10 @@
       "en": "The counts cover the requirements reviewed in this plan. Check the official source for any additional criteria.",
       "fa": "این شمارش مربوط به شرایط بررسی‌شده در همین پلان است. شرایط دیگر را در منبع رسمی بررسی کنید.",
       "ps": "دا شمېرې په دې پلان کې ارزول شوي شرطونه ښيي. نور شرطونه په رسمي سرچینه کې وګورئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -531,7 +603,10 @@
       "en": "Add or correct this evidence",
       "fa": "افزودن یا اصلاح این شواهد",
       "ps": "دا سند زیات یا سم کړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -552,7 +627,10 @@
       "en": "Return to your plan",
       "fa": "بازگشت به پلان",
       "ps": "خپل پلان ته ستنېدل",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -573,7 +651,10 @@
       "en": "You are adding evidence for",
       "fa": "در حال افزودن شواهد برای",
       "ps": "تاسو د دې لپاره سند زیاتوئ:",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -594,7 +675,10 @@
       "en": "Return to your plan",
       "fa": "بازگشت به پلان شما",
       "ps": "خپل پلان ته ستنېدل",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -615,7 +699,10 @@
       "en": "Admission confirmed by you",
       "fa": "به‌گفتهٔ شما پذیرش تأیید شد",
       "ps": "ستاسو په وینا شمولیت تایید شو",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -636,7 +723,10 @@
       "en": "Your own record. BursYar does not submit applications or confirm admission.",
       "fa": "این سابقهٔ خود شماست. بورس‌یار درخواستی ارسال نمی‌کند و پذیرشی را تأیید نمی‌کند.",
       "ps": "دا ستاسو خپل ریکارډ دی. بورس‌یار غوښتنلیک نه لېږي او شمولیت نه تاییدوي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -657,7 +747,10 @@
       "en": "Clear deadline",
       "fa": "پاک کردن مهلت",
       "ps": "پای نېټه پاکه کړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -678,7 +771,10 @@
       "en": "Task added. Saved on this device; not synced yet",
       "fa": "کار افزوده شد. در این دستگاه ذخیره شد؛ هنوز همگام نشده است",
       "ps": "کار ورزیات شو. په دې وسیله وساتل شو؛ لا همغږی شوی نه دی",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -699,7 +795,10 @@
       "en": "Task saved. Saved on this device; not synced yet",
       "fa": "کار ذخیره شد. در این دستگاه ذخیره شد؛ هنوز همگام نشده است",
       "ps": "کار وساتل شو. په دې وسیله وساتل شو؛ لا همغږی شوی نه دی",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -720,7 +819,10 @@
       "en": "Use the account version",
       "fa": "نسخهٔ حساب را بپذیرید",
       "ps": "د حساب نسخه ومنئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -741,7 +843,10 @@
       "en": "Assessment without an AI provider",
       "fa": "ارزیابی بدون ارائه‌دهندهٔ هوش مصنوعی",
       "ps": "له هوښیار ماډل پرته ارزونه",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -762,7 +867,10 @@
       "en": "Use reviewed scholarship criteria and your saved profile. Unknown evidence stays unknown. This is not an award or issuer authentication.",
       "fa": "از شرایط بازبینی‌شدهٔ بورسیه و پروفایل ذخیره‌شده استفاده کنید. شواهد نامشخص، نامشخص می‌مانند. این ارزیابی اعطای بورسیه یا تأیید صادرکننده نیست.",
       "ps": "د بورس بیاکتل شوي شرایط او ساتل شوی پروفایل وکاروئ. نامعلوم شواهد نامعلوم پاتې کېږي. دا د بورس ورکول یا د صادرونکي تایید نه دی.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -783,7 +891,10 @@
       "en": "Student scope ID (needs a guardian grant; leave empty for yourself)",
       "fa": "شناسهٔ دانش‌آموز (نیازمند مجوز سرپرست؛ برای خودتان خالی بگذارید)",
       "ps": "د زده کوونکي پېژند (د سرپرست اجازه غواړي؛ د ځان لپاره تش پرېږدئ)",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -804,7 +915,10 @@
       "en": "Load reviewed scholarships",
       "fa": "بارگذاری بورسیه‌های بازبینی‌شده",
       "ps": "بیاکتل شوي بورسونه راوړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -825,7 +939,10 @@
       "en": "Reviewed scholarship",
       "fa": "بورسیهٔ بازبینی‌شده",
       "ps": "بیاکتل شوی بورس",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -846,7 +963,10 @@
       "en": "Highest degree",
       "fa": "بالاترین مدرک",
       "ps": "تر ټولو لوړ تحصیلي سند",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -867,7 +987,10 @@
       "en": "Unknown",
       "fa": "نامشخص",
       "ps": "نامعلوم",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -888,7 +1011,10 @@
       "en": "Bachelor",
       "fa": "لیسانس",
       "ps": "لېسانس",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -909,7 +1035,10 @@
       "en": "Master",
       "fa": "ماستری",
       "ps": "ماسټري",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -930,7 +1059,10 @@
       "en": "Doctorate",
       "fa": "دوکتورا",
       "ps": "دوکتورا",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -951,7 +1083,10 @@
       "en": "Secondary",
       "fa": "مکتب",
       "ps": "ثانوي",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -972,7 +1107,10 @@
       "en": "I confirm this degree and agree to save it in my private profile.",
       "fa": "این مدرک را تأیید می‌کنم و با ذخیرهٔ آن در پروفایل خصوصی موافقم.",
       "ps": "دا سند تاییدوم او په شخصي پروفایل کې یې ساتلو ته اجازه ورکوم.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -993,7 +1131,10 @@
       "en": "Save degree",
       "fa": "ذخیرهٔ مدرک",
       "ps": "سند وساتئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1014,7 +1155,10 @@
       "en": "Assess saved profile",
       "fa": "ارزیابی پروفایل ذخیره‌شده",
       "ps": "ساتل شوی پروفایل وارزوئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1035,7 +1179,10 @@
       "en": "No current reviewed scholarships are available.",
       "fa": "بورسیهٔ بازبینی‌شدهٔ معتبر در دسترس نیست.",
       "ps": "اوس مهال د بیاکتنې معتبر بورس نشته.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1056,7 +1203,10 @@
       "en": "Unavailable. Sign in and check the reviewed catalog or guardian grant.",
       "fa": "در دسترس نیست. ورود، فهرست بازبینی‌شده یا مجوز سرپرست را بررسی کنید.",
       "ps": "نشته. ننوتل، بیاکتل شوی لړ یا د سرپرست اجازه وګورئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1077,7 +1227,10 @@
       "en": "Degree saved in the selected profile.",
       "fa": "مدرک در پروفایل انتخاب‌شده ذخیره شد.",
       "ps": "سند په ټاکلي پروفایل کې وساتل شو.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1098,7 +1251,10 @@
       "en": "Meets reviewed requirements only",
       "fa": "فقط شرایط بازبینی‌شده برآورده شده‌اند",
       "ps": "یوازې بیاکتل شوي شرایط پوره دي",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1119,7 +1275,10 @@
       "en": "A reviewed requirement is not met",
       "fa": "یک شرط بازبینی‌شده برآورده نشده است",
       "ps": "یو بیاکتل شوی شرط نه دی پوره",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1140,7 +1299,10 @@
       "en": "Missing, conflicting or unsupported evidence",
       "fa": "شواهد مفقود، متناقض یا پشتیبانی‌نشده",
       "ps": "ورک، متضاد یا نه ملاتړ شوي شواهد",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1161,7 +1323,10 @@
       "en": "Next: verify current policy and submit documents through the institution’s official channel.",
       "fa": "گام بعدی: شرایط روز را بررسی کنید و اسناد را فقط از مسیر رسمی مؤسسه ارسال کنید.",
       "ps": "بل ګام: تازه رسمي شرطونه وګورئ او اسناد یوازې د ادارې رسمي لارې وسپارئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1182,7 +1347,10 @@
       "en": "Next: inspect the cited condition and ask the institution whether an official exception or accepted alternative exists.",
       "fa": "گام بعدی: شرط مستند را بررسی کنید و دربارهٔ استثنا یا راه جایگزین مورد تأیید از مؤسسه بپرسید.",
       "ps": "بل ګام: یاد شوی شرط وڅېړئ او د رسمي استثنا یا منل شوې بدیلې لارې پوښتنه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1203,7 +1371,10 @@
       "en": "Next: obtain missing documents or ask admissions to clarify the cited requirement. Unknown is not a rejection.",
       "fa": "گام بعدی: سند مفقود را تهیه کنید یا دربارهٔ شرط نامشخص از بخش پذیرش بپرسید. نتیجهٔ نامشخص به معنی رد شدن نیست.",
       "ps": "بل ګام: ورک سند برابر کړئ یا له ادارې د نامعلوم شرط وضاحت وغواړئ. نامعلومه پایله رد نه ده.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1224,7 +1395,10 @@
       "en": "Open source for independent verification",
       "fa": "باز کردن منبع برای بررسی مستقل",
       "ps": "د خپلواکې کتنې لپاره سرچینه پرانیزئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1245,7 +1419,10 @@
       "en": "Source was reviewed for this local rule set; confirm its current conditions directly with the institution.",
       "fa": "این منبع برای قواعد محلی بازبینی شده است؛ شرایط روز آن را مستقیماً از مؤسسه تأیید کنید.",
       "ps": "دا سرچینه د محلي قواعدو لپاره بیاکتل شوې؛ تازه شرطونه له ادارې سره تایید کړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1266,7 +1443,10 @@
       "en": "1. Choose a reviewed scholarship",
       "fa": "۱. یک بورسیهٔ بازبینی‌شده انتخاب کنید",
       "ps": "۱. یو بیاکتل شوی بورس وټاکئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1287,7 +1467,10 @@
       "en": "2. Check your evidence",
       "fa": "۲. شواهد خود را بررسی کنید",
       "ps": "۲. خپل شواهد وګورئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1308,7 +1491,10 @@
       "en": "3. See the result",
       "fa": "۳. نتیجه را ببینید",
       "ps": "۳. پایله وګورئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1329,7 +1515,10 @@
       "en": "Loading reviewed scholarships…",
       "fa": "در حال بارگذاری بورسیه‌های بازبینی‌شده…",
       "ps": "بیاکتل شوي بورسونه راوړل کېږي…",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1350,7 +1539,10 @@
       "en": "Reviewed scholarships have not been loaded yet.",
       "fa": "بورسیه‌های بازبینی‌شده هنوز بارگذاری نشده‌اند.",
       "ps": "بیاکتل شوي بورسونه لا نه دي راوړل شوي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1371,7 +1563,10 @@
       "en": "The assessment reads only what is saved in your profile. Save your highest degree here, or add grades, language results and documents in your profile.",
       "fa": "ارزیابی فقط اطلاعات ذخیره‌شده در پروفایل شما را می‌خواند. بالاترین مدرک را اینجا ذخیره کنید یا نمره‌ها، نتایج زبان و مدارک را در پروفایل اضافه کنید.",
       "ps": "ارزونه یوازې ستاسو په پروفایل کې ساتل شوي معلومات لولي. خپل تر ټولو لوړ سند دلته وساتئ، یا نمرې، د ژبې پایلې او اسناد په پروفایل کې زیات کړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1392,7 +1587,10 @@
       "en": "Open documents & profile",
       "fa": "باز کردن مدارک و پروفایل",
       "ps": "اسناد او پروفایل پرانیزئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1413,7 +1611,10 @@
       "en": "You will see each reviewed requirement, what your evidence shows, and the next step.",
       "fa": "هر شرط بازبینی‌شده، آنچه شواهد شما نشان می‌دهد و قدم بعدی را خواهید دید.",
       "ps": "هر بیاکتل شوی شرط، ستاسو د شواهدو ښودنه او بل ګام به ووینئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1434,7 +1635,10 @@
       "en": "Assess for a student you support",
       "fa": "ارزیابی برای دانش‌آموزی که حمایت می‌کنید",
       "ps": "د هغه زده کوونکي لپاره ارزونه چې ملاتړ یې کوئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1455,7 +1659,10 @@
       "en": "A reviewed scholarship is removed when its review expires, so an old rule is never used. You can check again later, or browse research leads and read the official source yourself.",
       "fa": "وقتی اعتبار بازبینی یک بورسیه تمام شود، از فهرست حذف می‌شود تا از قاعدهٔ قدیمی استفاده نشود. بعداً دوباره بررسی کنید یا بورسیه‌ها را مرور و منبع رسمی را خودتان بخوانید.",
       "ps": "کله چې د بورس د بیاکتنې اعتبار پای ته ورسېږي، له لړه لرې کېږي څو زوړ شرط ونه کارول شي. وروسته بیا وګورئ، یا بورسونه وګورئ او رسمي سرچینه پخپله ولولئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1476,7 +1683,10 @@
       "en": "The reviewed list could not be loaded. Nothing was changed.",
       "fa": "فهرست بازبینی‌شده بارگذاری نشد. چیزی تغییر نکرد.",
       "ps": "بیاکتل شوی لړ پورته نه شو. هېڅ شی بدل نه شو.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1497,7 +1707,10 @@
       "en": "Sign in to load reviewed scholarships.",
       "fa": "برای بارگذاری بورسیه‌های بازبینی‌شده وارد شوید.",
       "ps": "د بیاکتل شویو بورسونو د راوړلو لپاره ننوځئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1518,7 +1731,10 @@
       "en": "Try again",
       "fa": "تلاش دوباره",
       "ps": "بیا هڅه وکړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1539,7 +1755,10 @@
       "en": "Browse scholarships",
       "fa": "مرور بورسیه‌ها",
       "ps": "بورسونه وګورئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1560,7 +1779,10 @@
       "en": "Result saved to your application plan on this device; not synced yet.",
       "fa": "نتیجه در پلان درخواست شما در این دستگاه ذخیره شد؛ هنوز همگام نشده است.",
       "ps": "پایله ستاسو د غوښتنلیک په پلان کې په دې وسیله وساتل شوه؛ لا همغږې شوې نه ده.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1581,7 +1803,10 @@
       "en": "The result is shown here, but it could not be saved as a plan on this device.",
       "fa": "نتیجه اینجا نمایش داده می‌شود، اما در این دستگاه به‌عنوان پلان ذخیره نشد.",
       "ps": "پایله دلته ښکاري، خو په دې وسیله د پلان په توګه ونه ساتل شوه.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1602,7 +1827,10 @@
       "en": "A result for another student is shown here only. It is not saved to your plan.",
       "fa": "نتیجهٔ دانش‌آموز دیگر فقط اینجا نمایش داده می‌شود و در پلان شما ذخیره نمی‌شود.",
       "ps": "د بل زده کوونکي پایله یوازې دلته ښکاري او ستاسو په پلان کې نه ساتل کېږي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1623,7 +1851,10 @@
       "en": "Open your application plan",
       "fa": "باز کردن پلان درخواست",
       "ps": "د غوښتنلیک پلان پرانیزئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1644,7 +1875,10 @@
       "en": "Add this step to my plan",
       "fa": "افزودن این قدم به پلان من",
       "ps": "دا ګام زما پلان ته زیات کړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1665,7 +1899,10 @@
       "en": "Open your application plan",
       "fa": "باز کردن پلان درخواست",
       "ps": "د غوښتنلیک پلان پرانیزئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1686,7 +1923,10 @@
       "en": "Added to your own tasks. Saved on this device; not synced yet.",
       "fa": "به کارهای خودتان اضافه شد. در این دستگاه ذخیره است؛ هنوز همگام نشده.",
       "ps": "ستاسو خپلو کارونو ته زیات شو. په دې وسیله ساتل شوی؛ لا همغږی شوی نه دی.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1707,7 +1947,10 @@
       "en": "This step is already in your own tasks.",
       "fa": "این قدم از قبل در کارهای شما هست.",
       "ps": "دا ګام مخکې ستاسو په کارونو کې شته.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1728,7 +1971,10 @@
       "en": "Your plan already has 20 tasks. Remove one before adding another.",
       "fa": "پلان شما ۲۰ کار دارد. پیش از افزودن، یکی را حذف کنید.",
       "ps": "ستاسو پلان ۲۰ کارونه لري. د زیاتولو مخکې یو لرې کړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1749,7 +1995,10 @@
       "en": "This step could not be added. Open your plan and try again.",
       "fa": "این قدم اضافه نشد. پلان را باز کنید و دوباره تلاش کنید.",
       "ps": "دا ګام زیات نه شو. پلان پرانیزئ او بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1770,7 +2019,10 @@
       "en": "Confirm the current requirements",
       "fa": "تأیید شرایط روز",
       "ps": "تازه شرطونه تایید کړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1791,7 +2043,10 @@
       "en": "Ask about the requirement I do not meet",
       "fa": "پرسش دربارهٔ شرطی که برآورده نکرده‌ام",
       "ps": "د هغه شرط پوښتنه چې نه یې پوره کوم",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1812,7 +2067,10 @@
       "en": "Resolve missing or unclear evidence",
       "fa": "رفع شواهد ناقص یا نامشخص",
       "ps": "نیمګړي یا ناڅرګند شواهد حل کړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1833,7 +2091,10 @@
       "en": "The published amount covers one year. Two-year programmes have separate conditions for a second year.",
       "fa": "مبلغ اعلام‌شده برای یک سال است. در برنامه‌های دوساله، سال دوم شرایط جداگانه دارد.",
       "ps": "اعلان شوې اندازه د یوه کال لپاره ده. په دوه کلنو پروګرامونو کې دویم کال جلا شرطونه لري.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1854,7 +2115,10 @@
       "en": "The €2,771 fee is provisional: the university says the amount is still to be confirmed.",
       "fa": "شهریهٔ ۲٬۷۷۱ یورو موقت است: دانشگاه می‌گوید این مبلغ هنوز باید تأیید شود.",
       "ps": "د ۲٬۷۷۱ یورو فیس موقتي دی: پوهنتون وايي دا اندازه لا باید تایید شي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1875,7 +2139,10 @@
       "en": "Your account",
       "fa": "حساب شما",
       "ps": "ستاسو حساب",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1896,7 +2163,10 @@
       "en": "Google account",
       "fa": "حساب گوگل",
       "ps": "د ګوګل حساب",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1917,7 +2187,10 @@
       "en": "Your Google account did not share a name.",
       "fa": "حساب گوگل شما نامی ارائه نکرده است.",
       "ps": "ستاسو د ګوګل حساب نوم نه دی ورکړی.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1938,7 +2211,10 @@
       "en": "Name in BursYar",
       "fa": "نام در بورس‌یار",
       "ps": "په بورس‌یار کې نوم",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1959,7 +2235,10 @@
       "en": "No name saved yet.",
       "fa": "هنوز نامی ذخیره نشده است.",
       "ps": "تر اوسه نوم نه دی ساتل شوی.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -1980,7 +2259,10 @@
       "en": "Add your name",
       "fa": "نام خود را اضافه کنید",
       "ps": "خپل نوم زیات کړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2001,7 +2283,10 @@
       "en": "Checking…",
       "fa": "در حال بررسی…",
       "ps": "کتل کېږي…",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2022,7 +2307,10 @@
       "en": "Could not be checked.",
       "fa": "بررسی نشد.",
       "ps": "ونه کتل شو.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2043,7 +2331,10 @@
       "en": "Your Google name is only shown here. BursYar does not copy it into your details.",
       "fa": "نام گوگل شما فقط اینجا نمایش داده می‌شود و در مشخصات شما کپی نمی‌شود.",
       "ps": "ستاسو د ګوګل نوم یوازې دلته ښکاري او ستاسو معلوماتو ته نه کاپي کېږي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2064,7 +2355,10 @@
       "en": "Review extracted details",
       "fa": "بازبینی اطلاعات استخراج‌شده",
       "ps": "راایستل شوي معلومات وګورئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2085,7 +2379,10 @@
       "en": "Open assessments",
       "fa": "مشاهدهٔ ارزیابی‌ها",
       "ps": "ارزونې پرانیستل",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2106,7 +2403,10 @@
       "en": "Assessment scope and progress",
       "fa": "دامنهٔ ارزیابی و پیشرفت",
       "ps": "د ارزونې حدود او پرمختګ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2127,7 +2427,10 @@
       "en": "Keep mine",
       "fa": "نسخهٔ من بماند",
       "ps": "زما نسخه وساتئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2148,7 +2451,10 @@
       "en": "Preparing",
       "fa": "در حال آماده‌سازی",
       "ps": "چمتووالی",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2169,7 +2475,10 @@
       "en": "Submitted by you",
       "fa": "به‌گفتهٔ شما ارسال شد",
       "ps": "ستاسو په وینا وسپارل شو",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2190,7 +2499,10 @@
       "en": "Record deadline",
       "fa": "ثبت مهلت",
       "ps": "پای نېټه ثبت کړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2211,7 +2523,10 @@
       "en": "Your account and this device together have more notes or personal tasks than one plan can hold (20 of each). Nothing was deleted. Remove some here, then sync again.",
       "fa": "حساب شما و این دستگاه با هم بیش از گنجایش یک پلان یادداشت یا کار شخصی دارند (هر کدام ۲۰ مورد). چیزی حذف نشده است. چند مورد را اینجا بردارید و دوباره همگام‌سازی کنید.",
       "ps": "ستاسو حساب او دا وسیله په ګډه د یوه پلان له ظرفیت څخه ډېر یادښتونه یا شخصي کارونه لري (له هر یوه ۲۰). هېڅ شی نه دی ړنګ شوی. دلته یو څو لرې کړئ، بیا همغږي وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2232,7 +2547,10 @@
       "en": "This device already holds 12 saved plans. Remove one in your dashboard, then save again.",
       "fa": "این دستگاه همین حالا ۱۲ پلان ذخیره‌شده دارد. یکی را در پیشخوان حذف کنید و دوباره ذخیره کنید.",
       "ps": "په دې وسیله دمخه ۱۲ ساتل شوي پلانونه شته. په خپله کاري پاڼه کې یو لرې کړئ، بیا یې وساتئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2253,7 +2571,10 @@
       "en": "Unavailable",
       "fa": "در دسترس نیست",
       "ps": "نشته",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2274,7 +2595,10 @@
       "en": "Your profile could not be loaded just now. Nothing was changed.",
       "fa": "پروفایل شما همین حالا بارگذاری نشد. چیزی تغییر نکرد.",
       "ps": "ستاسو پروفایل همدا اوس پورته نه شو. هېڅ شی بدل نه شو.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2295,7 +2619,10 @@
       "en": "This account is not enrolled in the pilot, so no profile is stored for it.",
       "fa": "این حساب در برنامهٔ آزمایشی ثبت نشده است، بنابراین پروفایلی برای آن ذخیره نمی‌شود.",
       "ps": "دا حساب په ازمېښتي پروګرام کې نه دی ثبت شوی، نو پروفایل یې نه ساتل کېږي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2316,7 +2643,10 @@
       "en": "The BursYar service did not answer. It may be starting up.",
       "fa": "سرویس بورس‌یار پاسخ نداد. شاید در حال راه‌اندازی باشد.",
       "ps": "د بورس‌یار خدمت ځواب ورنه کړ. ښايي د پیل په حال کې وي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2337,7 +2667,10 @@
       "en": "Try again",
       "fa": "تلاش دوباره",
       "ps": "بیا هڅه وکړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2358,7 +2691,10 @@
       "en": "At a glance",
       "fa": "در یک نگاه",
       "ps": "په یوه کتنه",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2379,7 +2715,10 @@
       "en": "The result is shown here, but this device already holds 12 saved plans. Remove one in your dashboard to save this result.",
       "fa": "نتیجه اینجا نمایش داده می‌شود، اما این دستگاه همین حالا ۱۲ پلان ذخیره‌شده دارد. برای ذخیرهٔ این نتیجه، یکی را در پیشخوان حذف کنید.",
       "ps": "پایله دلته ښکاري، خو په دې وسیله دمخه ۱۲ ساتل شوي پلانونه شته. د دې پایلې د ساتلو لپاره په خپله کاري پاڼه کې یو لرې کړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2400,7 +2739,10 @@
       "en": "Synthetic source — no live page exists.",
       "fa": "منبع ساختگی — صفحهٔ واقعی وجود ندارد.",
       "ps": "فرضي سرچینه — ژوندۍ پاڼه نشته.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2421,7 +2763,10 @@
       "en": "Click again to delete your profile",
       "fa": "برای حذف پروفایل دوباره کلیک کنید",
       "ps": "د پروفایل د ړنګولو لپاره بیا کلیک وکړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2442,7 +2787,10 @@
       "en": "Profile loaded. Your declarations are not issuer verification.",
       "fa": "پروفایل بارگذاری شد. اظهارات شما تأیید صادرکننده نیست.",
       "ps": "پروفایل راوړل شو. ستاسې وینا د صادرونکي تایید نه دی.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2463,7 +2811,10 @@
       "en": "Click again to clear these score declarations",
       "fa": "برای پاک کردن این نمره‌ها دوباره کلیک کنید",
       "ps": "د دې نمراتو د پاکولو لپاره بیا کلیک وکړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2484,7 +2835,10 @@
       "en": "Saved scores loaded.",
       "fa": "نمره‌های ذخیره‌شده بارگذاری شدند.",
       "ps": "ساتل شوې نمرې راوړل شوې.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2505,7 +2859,10 @@
       "en": "Click again to delete this document and its linked profile facts",
       "fa": "برای حذف این سند و اطلاعات مرتبط دوباره کلیک کنید",
       "ps": "د دې سند او تړلو معلوماتو د ړنګولو لپاره بیا کلیک وکړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2526,7 +2883,10 @@
       "en": "Find the portal receipt for this programme and intake. Compare its submission time and time zone with the official deadline. If the cutoff or receipt is unclear, ask the funding office and reassess after it confirms.",
       "fa": "رسید ثبت درخواست برای همین برنامه و همین دورهٔ پذیرش را در سامانه پیدا کنید. زمان و منطقهٔ زمانی ثبت درخواست را با مهلت رسمی مقایسه کنید. اگر مهلت یا رسید روشن نیست، از دفتر بورسیه تأیید بگیرید و دوباره ارزیابی کنید.",
       "ps": "د همدې پروګرام او همدې دورې د غوښتنلیک رسید په انلاین سامانه کې پیدا کړئ. د سپارلو وخت او وخت‌سیمه له رسمي مهلت سره پرتله کړئ. که مهلت یا رسید روښانه نه وي، د سکالرشیپ له دفتره تایید واخلئ او بیا ارزونه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2547,7 +2907,10 @@
       "en": "Your record is below the minimum this source states. Confirm the exact minimum and any officially documented alternative with the institution before relying on this plan.",
       "fa": "سابقهٔ تحصیلی شما پایین‌تر از حداقل اعلام‌شده در این منبع است. پیش از تکیه بر این پلان، حداقل دقیق و هر جایگزین رسمی مستند را با مؤسسه تأیید کنید.",
       "ps": "ستاسو سند له دې سرچینې اعلان شوې لږ تر لږې کچې څخه ټیټ دی. پر دې پلان تکیه کولو دمخه دقیقه کچه او هر رسمي مستند بدیل له ادارې سره تایید کړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2568,7 +2931,10 @@
       "en": "The quoted exclusion applies to your supplied answer. Confirm your offer/enrolment status with the funding office; a hypothetical change is not an actual application change.",
       "fa": "محرومیت نقل‌شده با پاسخ شما تطبیق دارد. وضعیت پذیرش یا ثبت‌نام را از دفتر بورسیه تأیید بگیرید؛ تغییر فرضی، تغییر واقعی درخواست نیست.",
       "ps": "نقل شوی محرومیت له ستاسې ځواب سره سمون لري. له دفتره د وړاندیز یا نوملیکنې حالت تایید کړئ؛ فرضي بدلون واقعي غوښتنلیک نه بدلوي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2589,7 +2955,10 @@
       "en": "Confirm deferred-offer and continuing-course status using your offer or enrolment evidence.",
       "fa": "وضعیت پذیرش به‌تعویق‌افتاده و ادامهٔ دوره را با اسناد پذیرش یا ثبت‌نام روشن کنید.",
       "ps": "ځنډول شوی وړاندیز او د هماغې دورې دوام د منلو یا نوملیکنې له اسنادو روښانه کړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2610,7 +2979,10 @@
       "en": "Find the relevant official course page and its funding deadline. A month or an uncertain date is not a confirmed application deadline.",
       "fa": "صفحهٔ رسمی دوره و مهلت حمایت مالی آن را پیدا کنید. ذکر ماه یا تاریخ نامطمئن، مهلت قطعی نیست.",
       "ps": "د دورې رسمي پاڼه او د مالي ملاتړ مهلت پیدا کړئ. یوازې میاشت یا ناڅرګنده نېټه وروستی مهلت نه دی.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2631,7 +3003,10 @@
       "en": "Ask admissions which official tests, score thresholds, validity dates and exemptions apply to this course before booking a test. Missing a certificate does not establish weak English.",
       "fa": "پیش از ثبت‌نام آزمون، از پذیرش دربارهٔ آزمون‌های رسمی، حد نمره، تاریخ اعتبار و معافیت‌های این دوره بپرسید. نداشتن سند، ضعف انگلیسی را ثابت نمی‌کند.",
       "ps": "د ازموینې تر نوملیکنې مخکې له ادارې د منل شوو رسمي ازموینو، نمرو، اعتبار نېټو او معافیتونو پوښتنه وکړئ. د سند نشتوالی د انګلیسي کمزوري نه ثابتوي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2652,7 +3027,10 @@
       "en": "Ask whether your existing qualification or an officially documented pathway meets this requirement.",
       "fa": "بپرسید آیا مدرک فعلی یا مسیر رسمی مستند، این شرط را برآورده می‌کند.",
       "ps": "پوښتنه وکړئ چې اوسنی سند یا رسمي مستنده لاره دا شرط پوره کوي که نه.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2673,7 +3051,10 @@
       "en": "Resolve the missing, ambiguous or conflicting evidence with the institution; do not treat unknown as eligible.",
       "fa": "شواهد ناقص، مبهم یا متناقض را با مؤسسه روشن کنید؛ نامشخص به معنای واجد شرایط نیست.",
       "ps": "نیمګړي، مبهم یا متناقض شواهد له ادارې سره روښانه کړئ؛ نامعلوم د وړتوب مانا نه لري.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2694,7 +3075,10 @@
       "en": "The deadline depends on the course: usually 8 December 2026 or 6 January 2027, 11:59pm UK time. US residents applied by 14 October 2026.",
       "fa": "مهلت به رشته بستگی دارد: معمولاً ۸ دسمبر ۲۰۲۶ یا ۶ جنوری ۲۰۲۷، ساعت ۱۱:۵۹ شب به وقت بریتانیا. مهلت متقاضیان مقیم امریکا ۱۴ اکتوبر ۲۰۲۶ بود.",
       "ps": "پای نېټه په رشتې پورې اړه لري: معمولاً ۸ ډسمبر ۲۰۲۶ یا ۶ جنوري ۲۰۲۷، د برتانیا په وخت د شپې ۱۱:۵۹. په امریکا کې اوسېدونکو تر ۱۴ اکتوبر ۲۰۲۶ پورې غوښتنلیک ورکړ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2715,7 +3099,10 @@
       "en": "The Spring 2027 round (PhD only) closed on 27 September 2026. The Fall 2027 deadline, 3 January 2027, is marked tentative; no time zone is given.",
       "fa": "دور بهار ۲۰۲۷ (فقط دوکتورا) در ۲۷ سپتمبر ۲۰۲۶ بسته شد. مهلت خزان ۲۰۲۷، یعنی ۳ جنوری ۲۰۲۷، غیرقطعی اعلام شده و منطقهٔ زمانی ندارد.",
       "ps": "د ۲۰۲۷ پسرلي پړاو (یوازې دوکتورا) د ۲۰۲۶ کال د سپټمبر په ۲۷ بند شو. د ۲۰۲۷ منی پای نېټه، د ۲۰۲۷ د جنوري ۳، احتمالي ښودل شوې او وخت سیمه یې نه ده ورکړل شوې.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2736,7 +3123,10 @@
       "en": "Sign in to open your dashboard.",
       "fa": "برای باز کردن پیشخوان وارد حساب شوید.",
       "ps": "د خپلې کاري پاڼې د پرانیستلو لپاره ننوځئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2757,7 +3147,10 @@
       "en": "Applications for 2027/28 opened in August 2026 and closed in October 2026, 11:00 UTC; the exact day is on each country page.",
       "fa": "درخواست‌ها برای دور ۲۰۲۷/۲۸ در اگست ۲۰۲۶ باز شد و در اکتوبر ۲۰۲۶، ساعت ۱۱:۰۰ به وقت UTC، بسته شد؛ روز دقیق در صفحهٔ هر کشور آمده است.",
       "ps": "د ۲۰۲۷/۲۸ دور غوښتنلیکونه د ۲۰۲۶ کال په اګست کې پرانیستل شول او د ۲۰۲۶ کال په اکتوبر کې، د UTC په وخت ۱۱:۰۰، بند شول؛ دقیقه ورځ د هر هېواد په پاڼه کې ده.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2778,7 +3171,10 @@
       "en": "Overall",
       "fa": "نمرهٔ کل",
       "ps": "ټولیزې نمرې",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2799,7 +3195,10 @@
       "en": "No reviewed statement about continuing enrolment — unknown, so there is not enough evidence to decide.",
       "fa": "اظهار بررسی‌شده‌ای دربارهٔ ادامهٔ تحصیل نیست — نامشخص است و شواهد کافی برای تصمیم وجود ندارد.",
       "ps": "د زده کړو د دوام په اړه هېڅ کتل شوی بیان نشته — نامعلوم دی او د پرېکړې لپاره کافي شواهد نشته.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2820,7 +3219,10 @@
       "en": "Dashboard navigation",
       "fa": "ناوبری پیشخوان",
       "ps": "د کاري پاڼې لارښود",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2841,7 +3243,10 @@
       "en": "Not started",
       "fa": "شروع‌نشده",
       "ps": "پیل شوی نه دی",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2862,7 +3267,10 @@
       "en": "Next deadline",
       "fa": "مهلت بعدی",
       "ps": "بل مهلت",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2883,7 +3291,10 @@
       "en": "None upcoming",
       "fa": "مهلت پیشرو ثبت نشده",
       "ps": "راتلونکی مهلت نه دی ثبت شوی",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2904,7 +3315,10 @@
       "en": "IELTS overall",
       "fa": "نمرهٔ کل آیلتس",
       "ps": "د IELTS عمومي نمره",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2925,7 +3339,10 @@
       "en": "GPA",
       "fa": "معدل",
       "ps": "معدل",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2946,7 +3363,10 @@
       "en": "Enrolment status",
       "fa": "وضعیت ثبت‌نام",
       "ps": "د نوملیکنې حالت",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2967,7 +3387,10 @@
       "en": "Understand scholarship requirements in English, Dari and Pashto. Built for clarity, accessibility and slower connections.",
       "fa": "شرایط بورسیه‌ها را به انگلیسی، دری و پشتو بهتر درک کنید؛ با طراحی ساده، دسترس‌پذیر و مناسب اینترنت ضعیف.",
       "ps": "د بورسونو شرایط په انګلیسي، دري او پښتو ژبو درک کړئ؛ روښانه، لاسرسي وړ او د کمزوري انټرنېټ لپاره مناسب ډیزاین.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -2988,7 +3411,10 @@
       "en": "Sign in with an approved account before fetching.",
       "fa": "پیش از دریافت، با حساب مجاز وارد شوید.",
       "ps": "تر ترلاسه کولو مخکې له مجاز حساب سره ننوځئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3009,7 +3435,10 @@
       "en": "What the statuses mean",
       "fa": "معنای وضعیت‌ها",
       "ps": "د حالتونو مانا",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3030,7 +3459,10 @@
       "en": "This release has no authorized direct connection to issuer systems, so every request stays pending until the issuer answers.",
       "fa": "در این نسخه هیچ اتصال مجاز مستقیمی به سامانه‌های صادرکننده وجود ندارد؛ بنابراین هر درخواست تا پاسخ صادرکننده در حالت انتظار می‌ماند.",
       "ps": "په دې نسخه کې د صادرونکو سامانه‌و ته هېڅ مجاز مستقیم اړیکه نشته؛ نو هره غوښتنه تر ځواب پورې په تمه پاتې کېږي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3051,7 +3483,10 @@
       "en": "Your access to this protected site has expired. Reload the page, sign in again if asked, and try once more.",
       "fa": "دسترسی شما به این سایت محافظت‌شده تمام شده است. صفحه را دوباره بارگذاری کنید، اگر خواسته شد دوباره وارد شوید و یک بار دیگر تلاش کنید.",
       "ps": "دې خوندي سایټ ته ستاسو لاسرسی پای ته رسېدلی. پاڼه بیا پرانیزئ، که وغوښتل شول بیا ننوځئ او یو ځل بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3072,7 +3507,10 @@
       "en": "Starting the BursYar server. This can take up to a minute; please keep this page open.",
       "fa": "سرور بورس‌یار در حال روشن شدن است. این کار تا یک دقیقه طول می‌کشد؛ لطفاً این صفحه را باز نگه دارید.",
       "ps": "د بورس‌یار سرور پیلېږي. دا تر یوې دقیقې وخت نیسي؛ مهرباني وکړئ دا پاڼه پرانیستې وساتئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3093,7 +3531,10 @@
       "en": "The BursYar server was starting up. Wait a minute and try again.",
       "fa": "سرور بورس‌یار در حال روشن شدن بود. یک دقیقه صبر کنید و دوباره تلاش کنید.",
       "ps": "د بورس‌یار سرور د پیل په حال کې و. یوه دقیقه صبر وکړئ او بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3114,7 +3555,10 @@
       "en": "BursYar could not be reached. Check your connection, reload the page and try again.",
       "fa": "به بورس‌یار دسترسی پیدا نشد. اتصال اینترنت را بررسی کنید، صفحه را دوباره بارگذاری کنید و دوباره تلاش کنید.",
       "ps": "بورس‌یار ته لاسرسی ونه شو. خپل انټرنېټ وګورئ، پاڼه بیا پرانیزئ او بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3135,7 +3579,10 @@
       "en": "This account is not approved for the BursYar pilot yet, so it cannot ask for an AI reading.",
       "fa": "این حساب هنوز برای آزمایش بورس‌یار تأیید نشده است، پس نمی‌تواند خوانش هوش مصنوعی بخواهد.",
       "ps": "دا حساب لا د بورس‌یار آزمېښت لپاره نه دی تایید شوی، نو د مصنوعي ځیرکتیا لوستنه نشي غوښتلای.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3156,7 +3603,10 @@
       "en": "An AI reading is not allowed for this account right now. Check that the AI consent box above shows your consent, then try again.",
       "fa": "خوانش هوش مصنوعی فعلاً برای این حساب مجاز نیست. بررسی کنید که بخش رضایت هوش مصنوعی در بالا رضایت شما را نشان دهد، سپس دوباره تلاش کنید.",
       "ps": "د مصنوعي ځیرکتیا لوستنه اوس د دې حساب لپاره اجازه نه لري. وګورئ چې پورته د رضایت برخه ستاسو رضایت ښيي، بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3177,7 +3627,10 @@
       "en": "The source text was not accepted. Fetch the source again, or paste between 30 and 12,000 characters of the official text.",
       "fa": "متن منبع پذیرفته نشد. منبع را دوباره بیاورید، یا بین ۳۰ تا ۱۲۰۰۰ حرف از متن رسمی را بچسپانید.",
       "ps": "د سرچینې متن ونه منل شو. سرچینه بیا راوړئ، یا د رسمي متن له ۳۰ تر ۱۲۰۰۰ تورو پورې ولګوئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3198,7 +3651,10 @@
       "en": "The source text is too long. Paste only the eligibility section and try again.",
       "fa": "متن منبع خیلی طولانی است. فقط بخش شرایط واجد بودن را بچسپانید و دوباره تلاش کنید.",
       "ps": "د سرچینې متن ډېر اوږد دی. یوازې د وړتوب برخه ولګوئ او بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3219,7 +3675,10 @@
       "en": "The AI service did not return a usable answer. Try again in a minute; if it repeats, use the offline assessment.",
       "fa": "سرویس هوش مصنوعی پاسخ قابل استفاده‌ای نداد. یک دقیقه بعد دوباره تلاش کنید؛ اگر تکرار شد، از بررسی آفلاین استفاده کنید.",
       "ps": "د مصنوعي ځیرکتیا خدمت د کارولو وړ ځواب ورنکړ. یوه دقیقه وروسته بیا هڅه وکړئ؛ که تکرار شو، آفلاین ارزونه وکاروئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3240,7 +3699,10 @@
       "en": "Reference",
       "fa": "شمارهٔ پیگیری",
       "ps": "د تعقیب شمېره",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3261,7 +3723,10 @@
       "en": "Your account",
       "fa": "حساب شما",
       "ps": "ستاسو حساب",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3282,7 +3747,10 @@
       "en": "Sign in",
       "fa": "ورود",
       "ps": "ننوتل",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3303,7 +3771,10 @@
       "en": "Create account",
       "fa": "ساخت حساب",
       "ps": "حساب جوړول",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3324,7 +3795,10 @@
       "en": "Account options",
       "fa": "گزینه‌های حساب",
       "ps": "د حساب انتخابونه",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3345,7 +3819,10 @@
       "en": "Sign in to BursYar",
       "fa": "ورود به بورس‌یار",
       "ps": "بورس‌یار ته ننوتل",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3366,7 +3843,10 @@
       "en": "Create your BursYar account",
       "fa": "ساخت حساب بورس‌یار",
       "ps": "د بورس‌یار حساب جوړ کړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3387,7 +3867,10 @@
       "en": "Reset your password",
       "fa": "بازیابی رمز عبور",
       "ps": "پټنوم بیا جوړ کړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3408,7 +3891,10 @@
       "en": "Continue with Google",
       "fa": "ادامه با گوگل",
       "ps": "له ګوګل سره دوام ورکړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3429,7 +3915,10 @@
       "en": "or use your email",
       "fa": "یا با ایمیل خود",
       "ps": "یا خپل برېښنالیک وکاروئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3450,7 +3939,10 @@
       "en": "Email address",
       "fa": "نشانی ایمیل",
       "ps": "برېښنالیک پته",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3471,7 +3963,10 @@
       "en": "Password",
       "fa": "رمز عبور",
       "ps": "پټنوم",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3492,7 +3987,10 @@
       "en": "Create a password",
       "fa": "یک رمز عبور بسازید",
       "ps": "پټنوم جوړ کړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3513,7 +4011,10 @@
       "en": "At least 8 characters. A longer phrase is easier to remember and harder to guess.",
       "fa": "دست‌کم ۸ نویسه. یک عبارت بلندتر آسان‌تر به یاد می‌ماند و حدس زدنش سخت‌تر است.",
       "ps": "لږ تر لږه ۸ توري. اوږده جمله اسانه په یاد پاتې کېږي او اټکل یې ګران دی.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3534,7 +4035,10 @@
       "en": "Show",
       "fa": "نمایش",
       "ps": "ښودل",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3555,7 +4059,10 @@
       "en": "Hide",
       "fa": "پنهان",
       "ps": "پټول",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3576,7 +4083,10 @@
       "en": "Show password",
       "fa": "نمایش رمز عبور",
       "ps": "پټنوم وښایئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Repaired in M31-P03 (was پټنوم وښایاست) and the registry row was updated with it. The misspelling was audible in the screen-reader name of a control that reveals a password.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3597,7 +4107,10 @@
       "en": "Hide password",
       "fa": "پنهان کردن رمز عبور",
       "ps": "پټنوم پټ کړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3618,7 +4131,10 @@
       "en": "Keep me signed in on this device",
       "fa": "مرا در این دستگاه وارد نگه دارید",
       "ps": "په دې وسیله ننوتلی وساتئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3639,7 +4155,10 @@
       "en": "Only tick this on a device you control. Otherwise you are signed out when this browser closes.",
       "fa": "این گزینه را فقط در دستگاهی که کنترل می‌کنید انتخاب کنید. در غیر این صورت با بستن مرورگر از حساب خارج می‌شوید.",
       "ps": "دا یوازې په هغه وسیله وټاکئ چې کنټرول یې لرئ. که نه، د براوزر په تړلو سره له حسابه وځئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3660,7 +4179,10 @@
       "en": "Sign in with email",
       "fa": "ورود با ایمیل",
       "ps": "له برېښنالیک سره ننوتل",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3681,7 +4203,10 @@
       "en": "Create account",
       "fa": "ساخت حساب",
       "ps": "حساب جوړ کړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3702,7 +4227,10 @@
       "en": "Forgot your password?",
       "fa": "رمز عبور را فراموش کرده‌اید؟",
       "ps": "پټنوم مو هېر شوی؟",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3723,7 +4251,10 @@
       "en": "Back to sign in",
       "fa": "بازگشت به ورود",
       "ps": "ننوتلو ته ستنېدل",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3744,7 +4275,10 @@
       "en": "Enter the email address you sign in with. We will send a link to choose a new password.",
       "fa": "نشانی ایمیلی را که با آن وارد می‌شوید بنویسید. پیوندی برای انتخاب رمز عبور تازه برایتان می‌فرستیم.",
       "ps": "هغه برېښنالیک پته ولیکئ چې پرې ننوځئ. د نوي پټنوم د ټاکلو لپاره لینک درلېږو.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3765,7 +4299,10 @@
       "en": "Send reset link",
       "fa": "فرستادن پیوند بازیابی",
       "ps": "د بیا جوړولو لینک ولېږئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3786,7 +4323,10 @@
       "en": "If an account uses this address, a reset link is on its way. Check your inbox and spam folder.",
       "fa": "اگر حسابی با این نشانی باشد، پیوند بازیابی در راه است. صندوق ورودی و پوشهٔ هرزنامه را ببینید.",
       "ps": "که په دې پته کوم حساب وي، د بیا جوړولو لینک په لاره دی. خپل صندوق او د سپام فولډر وګورئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3807,7 +4347,10 @@
       "en": "Optional: your name",
       "fa": "اختیاری: نام شما",
       "ps": "اختیاري: ستاسو نوم",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3828,7 +4371,10 @@
       "en": "Given name",
       "fa": "نام",
       "ps": "نوم",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3849,7 +4395,10 @@
       "en": "Family name",
       "fa": "نام خانوادگی",
       "ps": "تخلص",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3870,7 +4419,10 @@
       "en": "You can leave these empty. You can add nationality and country of residence later in Account settings.",
       "fa": "می‌توانید این‌ها را خالی بگذارید. تابعیت و کشور محل اقامت را بعداً در تنظیمات حساب می‌توانید بیفزایید.",
       "ps": "دا تش پرېښودلی شئ. تابعیت او د اوسېدو هېواد وروسته د حساب په تنظیماتو کې زیاتولی شئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3891,7 +4443,10 @@
       "en": "Creating an account does not turn on private storage or AI. The pilot is invitation-only, and the server checks every private request.",
       "fa": "ساختن حساب، ذخیرهٔ خصوصی یا هوش مصنوعی را فعال نمی‌کند. این برنامهٔ آزمایشی فقط با دعوت است و سرور هر درخواست خصوصی را بررسی می‌کند.",
       "ps": "د حساب جوړول شخصي ساتنه یا مصنوعي ځیرکتیا نه فعالوي. دا ازموینه یوازې د بلنې له مخې ده او سرور د هرې شخصي غوښتنې کتنه کوي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3912,7 +4467,10 @@
       "en": "Opening Google…",
       "fa": "در حال باز کردن گوگل…",
       "ps": "ګوګل پرانیستل کېږي…",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3933,7 +4491,10 @@
       "en": "Signing in…",
       "fa": "در حال ورود…",
       "ps": "ننوتل روان دی…",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3954,7 +4515,10 @@
       "en": "Creating your account…",
       "fa": "در حال ساخت حساب…",
       "ps": "حساب جوړېږي…",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3975,7 +4539,10 @@
       "en": "Sending…",
       "fa": "در حال فرستادن…",
       "ps": "لېږل کېږي…",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -3996,7 +4563,10 @@
       "en": "Check the highlighted field.",
       "fa": "خانهٔ مشخص‌شده را بررسی کنید.",
       "ps": "ښودل شوې خانه وګورئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4017,7 +4587,10 @@
       "en": "Enter your email address.",
       "fa": "نشانی ایمیل خود را بنویسید.",
       "ps": "خپله برېښنالیک پته ولیکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4038,7 +4611,10 @@
       "en": "Enter an email address like name@example.com.",
       "fa": "نشانی ایمیلی مانند name@example.com بنویسید.",
       "ps": "د name@example.com په څېر برېښنالیک پته ولیکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4059,7 +4635,10 @@
       "en": "Enter your password.",
       "fa": "رمز عبور خود را بنویسید.",
       "ps": "خپل پټنوم ولیکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4080,7 +4659,10 @@
       "en": "Use at least 8 characters.",
       "fa": "دست‌کم ۸ نویسه به کار ببرید.",
       "ps": "لږ تر لږه ۸ توري وکاروئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4101,7 +4683,10 @@
       "en": "Use 128 characters or fewer.",
       "fa": "حداکثر ۱۲۸ نویسه به کار ببرید.",
       "ps": "تر ۱۲۸ تورو زیات مه کاروئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4122,7 +4707,10 @@
       "en": "The email or password is not right. Check both, or reset your password.",
       "fa": "ایمیل یا رمز عبور درست نیست. هر دو را بررسی کنید یا رمز عبور را بازیابی کنید.",
       "ps": "برېښنالیک یا پټنوم سم نه دی. دواړه وګورئ یا پټنوم بیا جوړ کړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4143,7 +4731,10 @@
       "en": "An account already uses this address. Sign in instead, or reset the password. If you made it with Google, continue with Google.",
       "fa": "حسابی از قبل با این نشانی وجود دارد. وارد شوید یا رمز عبور را بازیابی کنید. اگر آن را با گوگل ساخته‌اید، با گوگل ادامه دهید.",
       "ps": "په دې پته مخکې حساب شته. ننوځئ یا پټنوم بیا جوړ کړئ. که مو له ګوګل سره جوړ کړی، له ګوګل سره دوام ورکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4164,7 +4755,10 @@
       "en": "Choose a longer password that is harder to guess.",
       "fa": "رمز عبور بلندتری انتخاب کنید که حدس زدنش سخت‌تر باشد.",
       "ps": "اوږد پټنوم وټاکئ چې اټکل یې ګران وي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4185,7 +4779,10 @@
       "en": "Too many attempts. Wait a few minutes, then try again.",
       "fa": "تلاش‌ها زیاد بود. چند دقیقه صبر کنید و دوباره تلاش کنید.",
       "ps": "هڅې ډېرې شوې. څو دقیقې صبر وکړئ، بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4206,7 +4803,10 @@
       "en": "No connection. Check your internet, then try again.",
       "fa": "اتصال برقرار نیست. اینترنت را بررسی کنید و دوباره تلاش کنید.",
       "ps": "اړیکه نشته. انټرنېټ وګورئ، بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4227,7 +4827,10 @@
       "en": "This account is turned off. Contact the person who invited you.",
       "fa": "این حساب غیرفعال است. با کسی که شما را دعوت کرده تماس بگیرید.",
       "ps": "دا حساب بند دی. له هغه چا سره اړیکه ونیسئ چې تاسو یې بللي یاست.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4248,7 +4851,10 @@
       "en": "Email sign-in is not turned on for this version of BursYar yet. You can continue with Google.",
       "fa": "ورود با ایمیل هنوز در این نسخهٔ بورس‌یار فعال نیست. می‌توانید با گوگل ادامه دهید.",
       "ps": "د بورس‌یار په دې نسخه کې له برېښنالیک سره ننوتل لا نه دي فعال. له ګوګل سره دوام ورکولی شئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4269,7 +4875,10 @@
       "en": "That Google account already belongs to a different BursYar account. Nothing was merged.",
       "fa": "آن حساب گوگل از قبل به حساب دیگری در بورس‌یار تعلق دارد. هیچ چیزی ادغام نشد.",
       "ps": "دا ګوګل حساب مخکې په بورس‌یار کې د بل حساب دی. هېڅ شی یو ځای نه شو.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4290,7 +4899,10 @@
       "en": "Google is already linked to this account.",
       "fa": "گوگل از قبل به این حساب وصل است.",
       "ps": "ګوګل مخکې له دې حساب سره نښلول شوی.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4311,7 +4923,10 @@
       "en": "For your safety, sign out, sign in again, then retry.",
       "fa": "برای امنیت شما، خارج شوید، دوباره وارد شوید و سپس تلاش کنید.",
       "ps": "ستاسو د خوندیتوب لپاره، ووځئ، بیا ننوځئ، بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4332,7 +4947,10 @@
       "en": "This link has expired or was already used. Ask for a new one.",
       "fa": "این پیوند منقضی شده یا قبلاً به کار رفته است. پیوند تازه بخواهید.",
       "ps": "دا لینک پای ته رسېدلی یا مخکې کارول شوی. نوی لینک وغواړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4353,7 +4971,10 @@
       "en": "Cancelled. You can try again when you are ready.",
       "fa": "لغو شد. هر وقت آماده بودید دوباره تلاش کنید.",
       "ps": "لغوه شو. کله چې چمتو یاست بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4374,7 +4995,10 @@
       "en": "Sign-in is unavailable for this version of BursYar. You can still explore scholarships.",
       "fa": "ورود در این نسخهٔ بورس‌یار در دسترس نیست. هنوز می‌توانید بورسیه‌ها را جست‌وجو کنید.",
       "ps": "د بورس‌یار په دې نسخه کې ننوتل ممکن نه دي. تاسو لا هم بورسونه لټولی شئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4395,7 +5019,10 @@
       "en": "That did not finish. Please try again.",
       "fa": "کامل نشد. لطفاً دوباره تلاش کنید.",
       "ps": "بشپړ نه شو. مهرباني وکړئ بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4416,7 +5043,10 @@
       "en": "Use your password once to link Google",
       "fa": "برای وصل کردن گوگل یک بار با رمز عبور وارد شوید",
       "ps": "د ګوګل د نښلولو لپاره یو ځل په پټنوم ننوځئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4437,7 +5067,10 @@
       "en": "{email} already has a BursYar account with a password. Sign in with that password once and Google will be added to the same account, so you keep one record.",
       "fa": "برای {email} از قبل یک حساب بورس‌یار با رمز عبور وجود دارد. یک بار با همان رمز عبور وارد شوید تا گوگل به همان حساب افزوده شود و فقط یک پرونده داشته باشید.",
       "ps": "{email} مخکې د پټنوم سره د بورس‌یار حساب لري. یو ځل په همغه پټنوم ننوځئ چې ګوګل همغه حساب ته ور زیات شي او یوازې یو ریکارډ ولرئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4458,7 +5091,10 @@
       "en": "Cancel linking",
       "fa": "لغو وصل کردن",
       "ps": "نښلول لغوه کړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4479,7 +5115,10 @@
       "en": "Google is now linked to your account.",
       "fa": "گوگل اکنون به حساب شما وصل است.",
       "ps": "ګوګل اوس ستاسو له حساب سره نښلول شوی.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4500,7 +5139,10 @@
       "en": "Signed in as",
       "fa": "وارد شده به‌عنوان",
       "ps": "ننوتلی په توګه",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4521,7 +5163,10 @@
       "en": "Email verified",
       "fa": "ایمیل تأیید شده",
       "ps": "برېښنالیک تایید شوی",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4542,7 +5187,10 @@
       "en": "Email not verified yet",
       "fa": "ایمیل هنوز تأیید نشده",
       "ps": "برېښنالیک لا نه دی تایید شوی",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4563,7 +5211,10 @@
       "en": "Open the link we sent to {email}. Private features stay off until the address is verified.",
       "fa": "پیوندی را که به {email} فرستادیم باز کنید. تا تأیید نشانی، بخش‌های خصوصی خاموش می‌مانند.",
       "ps": "هغه لینک پرانیزئ چې {email} ته مو لېږلی. تر څو پته تایید شوې نه وي، شخصي برخې بندې پاتې کېږي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4584,7 +5235,10 @@
       "en": "Send the link again",
       "fa": "فرستادن دوبارهٔ پیوند",
       "ps": "لینک بیا ولېږئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4605,7 +5259,10 @@
       "en": "I have verified it",
       "fa": "تأیید کرده‌ام",
       "ps": "ما تایید کړی",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4626,7 +5283,10 @@
       "en": "A new verification link is on its way.",
       "fa": "پیوند تأیید تازه در راه است.",
       "ps": "د تایید نوی لینک په لاره دی.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4647,7 +5307,10 @@
       "en": "Not verified yet. Open the link in the email, then try again.",
       "fa": "هنوز تأیید نشده است. پیوند داخل ایمیل را باز کنید و دوباره تلاش کنید.",
       "ps": "لا نه دی تایید شوی. په برېښنالیک کې لینک پرانیزئ، بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4668,7 +5331,10 @@
       "en": "Your email is verified.",
       "fa": "ایمیل شما تأیید شد.",
       "ps": "ستاسو برېښنالیک تایید شو.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4689,7 +5355,10 @@
       "en": "Your account was created. We sent a verification link to your email.",
       "fa": "حساب شما ساخته شد. پیوند تأیید را به ایمیل شما فرستادیم.",
       "ps": "ستاسو حساب جوړ شو. د تایید لینک مو ستاسو برېښنالیک ته ولېږه.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4710,7 +5379,10 @@
       "en": "Account settings",
       "fa": "تنظیمات حساب",
       "ps": "د حساب تنظیمات",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4731,7 +5403,10 @@
       "en": "Sign out",
       "fa": "خروج از حساب",
       "ps": "له حسابه وتل",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4752,7 +5427,10 @@
       "en": "Sign-in and security",
       "fa": "ورود و امنیت",
       "ps": "ننوتل او خوندیتوب",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4773,7 +5451,10 @@
       "en": "Sign-in methods",
       "fa": "روش‌های ورود",
       "ps": "د ننوتلو لارې",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4794,7 +5475,10 @@
       "en": "Google",
       "fa": "گوگل",
       "ps": "ګوګل",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4815,7 +5499,10 @@
       "en": "Email and password",
       "fa": "ایمیل و رمز عبور",
       "ps": "برېښنالیک او پټنوم",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4836,7 +5523,10 @@
       "en": "Connected",
       "fa": "وصل است",
       "ps": "نښلول شوی",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4857,7 +5547,10 @@
       "en": "Not connected",
       "fa": "وصل نیست",
       "ps": "نه دی نښلول شوی",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4878,7 +5571,10 @@
       "en": "Link Google",
       "fa": "وصل کردن گوگل",
       "ps": "ګوګل ونښلوئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4899,7 +5595,10 @@
       "en": "Linking Google…",
       "fa": "در حال وصل کردن گوگل…",
       "ps": "ګوګل نښلول کېږي…",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4920,7 +5619,10 @@
       "en": "Email me a password change link",
       "fa": "پیوند تغییر رمز عبور را برایم ایمیل کنید",
       "ps": "د پټنوم د بدلولو لینک راته ولېږئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4941,7 +5643,10 @@
       "en": "A link to change your password was sent to {email}.",
       "fa": "پیوند تغییر رمز عبور به {email} فرستاده شد.",
       "ps": "د پټنوم د بدلولو لینک {email} ته ولېږل شو.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4962,7 +5667,10 @@
       "en": "You sign in with Google. To also use a password, choose “Forgot your password?” on the sign-in screen with this address.",
       "fa": "شما با گوگل وارد می‌شوید. برای استفاده از رمز عبور هم، در صفحهٔ ورود با همین نشانی «رمز عبور را فراموش کرده‌اید؟» را انتخاب کنید.",
       "ps": "تاسو له ګوګل سره ننوځئ. د پټنوم د کارولو لپاره هم، د ننوتلو په پاڼه کې په همدې پته «پټنوم مو هېر شوی؟» وټاکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -4983,7 +5691,10 @@
       "en": "Signing out keeps your saved data. On a shared device, always sign out.",
       "fa": "خروج از حساب، داده‌های ذخیره‌شدهٔ شما را نگه می‌دارد. در دستگاه مشترک همیشه خارج شوید.",
       "ps": "وتل ستاسو ساتل شوي معلومات نه ړنګوي. په ګډه وسیله تل ووځئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5004,7 +5715,10 @@
       "en": "Download your data",
       "fa": "دانلود داده‌های شما",
       "ps": "خپل معلومات ډاونلوډ کړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5025,7 +5739,10 @@
       "en": "A file with your profile, documents and verification requests.",
       "fa": "فایلی شامل پروفایل، اسناد و درخواست‌های تأیید شما.",
       "ps": "یوه فایل چې ستاسو پروفایل، اسناد او د تایید غوښتنې لري.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5046,7 +5763,10 @@
       "en": "Delete your BursYar data",
       "fa": "حذف داده‌های شما در بورس‌یار",
       "ps": "په بورس‌یار کې خپل معلومات حذف کړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5067,7 +5787,10 @@
       "en": "Removes your profile, documents and verification requests from BursYar. It cannot be undone. Your sign-in account itself is not deleted, so you can still sign in afterwards.",
       "fa": "پروفایل، اسناد و درخواست‌های تأیید شما را از بورس‌یار پاک می‌کند و برگشت‌پذیر نیست. خود حساب ورود شما حذف نمی‌شود و پس از آن هم می‌توانید وارد شوید.",
       "ps": "ستاسو پروفایل، اسناد او د تایید غوښتنې له بورس‌یار څخه پاکوي او بېرته نه راګرځي. ستاسو د ننوتلو حساب پخپله نه حذف کېږي، نو وروسته هم ننوتلی شئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5088,7 +5811,10 @@
       "en": "Verify your email address first. Open the link we sent you, then press “Check again”.",
       "fa": "اول نشانی ایمیل خود را تأیید کنید. پیوندی را که فرستادیم باز کنید و سپس «بررسی دوباره» را بزنید.",
       "ps": "لومړی خپله برېښنالیک پته تایید کړئ. هغه لینک پرانیزئ چې درمو لېږلی، بیا «بیا کتنه» وټاکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5109,7 +5835,10 @@
       "en": "Sign in with email instead",
       "fa": "به جای آن با ایمیل وارد شوید",
       "ps": "پر ځای یې له برېښنالیک سره ننوځئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5130,7 +5859,10 @@
       "en": "Your account",
       "fa": "حساب شما",
       "ps": "ستاسو حساب",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5151,7 +5883,10 @@
       "en": "Choose file",
       "fa": "انتخاب فایل",
       "ps": "فایل وټاکئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5172,7 +5907,10 @@
       "en": "No file chosen",
       "fa": "هیچ فایلی انتخاب نشده است",
       "ps": "هېڅ فایل نه دی ټاکل شوی",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5193,7 +5931,10 @@
       "en": "Display name",
       "fa": "نام نمایشی",
       "ps": "ښکاره نوم",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5214,7 +5955,10 @@
       "en": "Shown on your account. You can leave it empty.",
       "fa": "در حساب شما نمایش داده می‌شود. می‌توانید آن را خالی بگذارید.",
       "ps": "ستاسو په حساب کې ښکاري. تش یې پرېښودلی شئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5235,7 +5979,10 @@
       "en": "Save name",
       "fa": "ذخیرهٔ نام",
       "ps": "نوم خوندي کړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5256,7 +6003,10 @@
       "en": "Saving…",
       "fa": "در حال ذخیره…",
       "ps": "خوندي کېږي…",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5277,7 +6027,10 @@
       "en": "Display name saved.",
       "fa": "نام نمایشی ذخیره شد.",
       "ps": "ښکاره نوم خوندي شو.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5298,7 +6051,10 @@
       "en": "Account name",
       "fa": "نام حساب",
       "ps": "د حساب نوم",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5319,7 +6075,10 @@
       "en": "This account has no display name yet.",
       "fa": "این حساب هنوز نام نمایشی ندارد.",
       "ps": "دا حساب لا تر اوسه ښکاره نوم نه لري.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5340,7 +6099,10 @@
       "en": "Your display name is only shown here. BursYar does not copy it into your personal details.",
       "fa": "نام نمایشی شما فقط اینجا دیده می‌شود و در مشخصات شخصی شما کپی نمی‌شود.",
       "ps": "ستاسو ښکاره نوم یوازې دلته ښکاري او ستاسو شخصي معلوماتو ته نه کاپي کېږي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5361,7 +6123,10 @@
       "en": "Saved scholarships synced with your account.",
       "fa": "بورسیه‌های ذخیره‌شده با حساب شما همگام شدند.",
       "ps": "ساتل شوي بورسونه ستاسو له حساب سره همغږي شول.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5382,7 +6147,10 @@
       "en": "Saved on this device; not synced with your account yet.",
       "fa": "در این دستگاه ذخیره شد؛ هنوز با حساب شما همگام نشده است.",
       "ps": "په دې وسیله کې وساتل شول؛ لا ستاسو له حساب سره نه دي همغږي شوي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5403,7 +6171,10 @@
       "en": "Offline: saved on this device and will sync when you reconnect.",
       "fa": "آفلاین: در این دستگاه ذخیره شد و پس از اتصال دوباره همگام می‌شود.",
       "ps": "آفلاین: په دې وسیله کې وساتل شول او د اړیکې له بېرته راتلو سره به همغږي شي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5424,7 +6195,10 @@
       "en": "Account sync is not enabled on this server; saved scholarships stay on this browser.",
       "fa": "همگام‌سازی حساب در این سرور فعال نیست؛ بورسیه‌های ذخیره‌شده در همین مرورگر می‌مانند.",
       "ps": "د حساب همغږي په دې سرور کې فعاله نه ده؛ ساتل شوي بورسونه په همدې براوزر کې پاتې کېږي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5445,7 +6219,10 @@
       "en": "Could not sync saved scholarships now. Your list stays saved on this device.",
       "fa": "همگام‌سازی بورسیه‌های ذخیره‌شده اکنون ممکن نشد. فهرست شما در این دستگاه ذخیره می‌ماند.",
       "ps": "ساتل شوي بورسونه همدا اوس همغږي نه شول. ستاسو لړ په دې وسیله کې خوندي پاتې کېږي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5466,7 +6243,10 @@
       "en": "This document is no longer in your account. The library was refreshed.",
       "fa": "این سند دیگر در حساب شما وجود ندارد. فهرست اسناد تازه شد.",
       "ps": "دا سند نور ستاسو په حساب کې نشته. د اسنادو لړ تازه شو.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5487,7 +6267,10 @@
       "en": "Saved scholarships synced with your account.",
       "fa": "بورسیه‌های ذخیره‌شده با حساب شما همگام شدند.",
       "ps": "ساتل شوي بورسونه ستاسو له حساب سره همغږي شول.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5508,7 +6291,10 @@
       "en": "TXT up to 12 KB · PDF up to 50 pages and 20 MB · PNG/JPEG up to 20 MB",
       "fa": "TXT تا ۱۲ کیلوبایت · PDF تا ۵۰ صفحه و ۲۰ مگابایت · PNG/JPEG تا ۲۰ مگابایت",
       "ps": "TXT تر ۱۲ کیلوبایټو · PDF تر ۵۰ پاڼو او ۲۰ مېګابایټو · PNG/JPEG تر ۲۰ مېګابایټو",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5529,7 +6315,10 @@
       "en": "Your browser extracts text locally. Only reviewed text (up to 48 KB for PDFs and images; 12 KB for TXT) is saved with your consent. Check OCR for errors, especially in Dari and Pashto. This review cannot verify authenticity.",
       "fa": "مرورگر شما متن را استخراج می‌کند. فقط متن بازبینی‌شده (تا ۴۸ کیلوبایت برای PDF و تصویر؛ تا ۱۲ کیلوبایت برای TXT) با رضایت شما ذخیره می‌شود. متن را به‌ویژه در دری و پشتو برای خطاهای OCR بررسی کنید. این بررسی اصالت سند را تأیید نمی‌کند.",
       "ps": "ستاسو براوزر متن په ځايي ډول راباسي. یوازې بیاکتل شوی متن (تر ۴۸ کیلوبایټو د PDF او انځور لپاره؛ تر ۱۲ کیلوبایټو د TXT لپاره) ستاسو په اجازه ساتل کېږي. د OCR تېروتنې په ځانګړي ډول په دري او پښتو کې وګورئ. دا کتنه د سند اصالت نه ثابتوي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5550,7 +6339,10 @@
       "en": "PDFs must have 1 to 50 pages.",
       "fa": "فایل PDF باید بین ۱ تا ۵۰ صفحه باشد.",
       "ps": "PDF باید له ۱ څخه تر ۵۰ پاڼو پورې وي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5571,7 +6363,10 @@
       "en": "Extracted text exceeds 48 KB. Select fewer pages, then try again.",
       "fa": "متن استخراج‌شده بیشتر از ۴۸ کیلوبایت است. صفحات کمتری انتخاب کنید و دوباره تلاش کنید.",
       "ps": "ایستل شوی متن له ۴۸ کیلوبایټو ډېر دی. لږې پاڼې وټاکئ او بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5592,7 +6387,10 @@
       "en": "Local PDF/OCR extraction is unavailable or took too long. Check your connection, select fewer pages, or paste document text.",
       "fa": "ابزار محلی خواندن PDF/OCR در دسترس نیست یا زمان آن تمام شد. اتصال را بررسی کنید، صفحات کمتری انتخاب کنید یا متن سند را وارد کنید.",
       "ps": "د PDF/OCR ځايي لوستونکی نشته یا وخت یې پای ته ورسېد. اړیکه وڅېړئ، لږې پاڼې وټاکئ یا متن ولیکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5613,7 +6411,10 @@
       "en": "TXT is limited to 12 KB; PDFs and images to 20 MB.",
       "fa": "حداکثر TXT دوازده کیلوبایت و PDF/تصویر بیست مگابایت است.",
       "ps": "د TXT حد ۱۲ KB او د PDF/انځور حد ۲۰ MB دی.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5634,7 +6435,10 @@
       "en": "Pages to extract (PDF only)",
       "fa": "صفحات برای استخراج (فقط PDF)",
       "ps": "د ایستلو پاڼې (یوازې PDF)",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5655,7 +6459,10 @@
       "en": "Leave empty for all pages. Example: 1-10, 12",
       "fa": "برای همهٔ صفحات خالی بگذارید. نمونه: ۱-۱۰، ۱۲",
       "ps": "د ټولو پاڼو لپاره یې خالي پرېږدئ. بېلګه: ۱-۱۰، ۱۲",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5676,7 +6483,10 @@
       "en": "All pages",
       "fa": "همهٔ صفحات",
       "ps": "ټولې پاڼې",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5697,7 +6507,10 @@
       "en": "Enter page numbers within the document, for example 1-10, 12.",
       "fa": "شمارهٔ صفحات را در محدودهٔ سند وارد کنید؛ برای نمونه ۱-۱۰، ۱۲.",
       "ps": "د سند په حد کې د پاڼو شمېرې ولیکئ؛ بېلګه ۱-۱۰، ۱۲.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5718,7 +6531,10 @@
       "en": "Opening PDF and reading page count…",
       "fa": "باز کردن PDF و خواندن شمار صفحات…",
       "ps": "PDF پرانیستل کېږي او د پاڼو شمېر لوستل کېږي…",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5739,7 +6555,10 @@
       "en": "Extracting page {page} of {total}…",
       "fa": "استخراج صفحهٔ {page} از {total}…",
       "ps": "د {total} پاڼو له {page} پاڼه ایستل کېږي…",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Preserved. This is the surface where the browser run showed 'له 1 پاڼې څخه 1 پاڼه' (M26-D08); the repair is M31-P02, in the formatter rather than in the string.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5760,7 +6579,10 @@
       "en": "Reading scan page {page} of {total}…",
       "fa": "خواندن صفحهٔ اسکن‌شدهٔ {page} از {total}…",
       "ps": "د {total} سکن پاڼو له {page} پاڼه لوستل کېږي…",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Preserved; numerals supplied by M31-P02. The Pashto oblique page form matches renderScanPage.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5781,7 +6603,10 @@
       "en": "Cancel extraction",
       "fa": "لغو استخراج",
       "ps": "ایستل لغوه کول",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5802,7 +6627,10 @@
       "en": "Extraction cancelled. Nothing was saved.",
       "fa": "استخراج لغو شد. چیزی ذخیره نشد.",
       "ps": "ایستل لغوه شو. هېڅ شی نه دی ساتل شوی.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5823,7 +6651,10 @@
       "en": "Extracted {pages} of {total} pages ({text} text layer, {ocr} OCR).",
       "fa": "صفحه‌های {pages} از {total} استخراج شد ({text} از لایهٔ متن، {ocr} با OCR).",
       "ps": "د {total} پاڼو له {pages} پاڼې ایستل شوې ({text} د متن پرت، {ocr} په OCR).",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5844,7 +6675,10 @@
       "en": "{count} selected page(s) returned no text and are left blank.",
       "fa": "{count} صفحهٔ انتخاب‌شده متنی نداشت و خالی مانده است.",
       "ps": "{count} ټاکل شوې پاڼې متن ونه لرل او خالي پاتې شوې.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5865,7 +6699,10 @@
       "en": "Partial extraction: only pages {pages} of {total} were extracted. Other pages are not included.",
       "fa": "استخراج جزئی: فقط صفحه‌های {pages} از {total} استخراج شد. صفحه‌های دیگر شامل نیست.",
       "ps": "جزوي ایستل: یوازې د {total} پاڼو له {pages} پاڼې ایستل شوې. نورې پاڼې نه دي شاملې.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5886,7 +6723,10 @@
       "en": "PDF: {total} pages · extracted {selected} ({mode})",
       "fa": "PDF: {total} صفحه · استخراج‌شده: {selected} ({mode})",
       "ps": "PDF: {total} پاڼې · ایستل شوې: {selected} ({mode})",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5907,7 +6747,10 @@
       "en": "text layer",
       "fa": "لایهٔ متن",
       "ps": "د متن پرت",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5928,7 +6771,10 @@
       "en": "OCR",
       "fa": "OCR (خوانش تصویر)",
       "ps": "OCR (د انځور لوستل)",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5949,7 +6795,10 @@
       "en": "text layer + OCR",
       "fa": "لایهٔ متن + OCR",
       "ps": "د متن پرت + OCR",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5970,7 +6819,10 @@
       "en": "Page {page}",
       "fa": "صفحهٔ {page}",
       "ps": "پاڼه {page}",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -5991,7 +6843,10 @@
       "en": "The review server still refused this text size (it may run the 12 KB limit). Select fewer pages and try again.",
       "fa": "سرور بازبینی هنوز این حجم متن را نپذیرفت (ممکن است حد ۱۲ کیلوبایتی فعال باشد). صفحه‌های کمتری انتخاب کنید و دوباره تلاش کنید.",
       "ps": "د بیاکتنې سرور لا هم دا اندازه متن رد کړ (ښايي د ۱۲ کیلوبایټو حد ولري). لږې پاڼې وټاکئ او بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6012,7 +6867,10 @@
       "en": "Page provenance will not be saved because the text length changed after extraction. Check the corrected text carefully; saved claims will not carry page numbers.",
       "fa": "چون طول متن پس از استخراج تغییر کرد، وابستگی صفحه‌ها ذخیره نمی‌شود. متن اصلاح‌شده را با دقت بررسی کنید؛ ادعاهای ذخیره‌شده شمارهٔ صفحه نخواهند داشت.",
       "ps": "ځکه چې د متن اوږدوالی له ایستلو وروسته بدل شو، د پاڼو معلومات به ونه ساتل شي. سم شوی متن په دقت وګورئ؛ ساتل شوې ادعاوې به د پاڼې شمېره ونه لري.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6033,7 +6891,10 @@
       "en": "This change could not be saved because your account storage is full. Delete a document or plan you no longer need, then try again.",
       "fa": "این تغییر ذخیره نشد چون ظرفیت ذخیره‌سازی حساب شما پر شده است. سند یا پلانی را که دیگر لازم ندارید حذف کنید و دوباره تلاش کنید.",
       "ps": "دا بدلون ونه ساتل شو ځکه ستاسو د حساب د ساتلو ځای ډک دی. هغه سند یا پلان چې نور یې نه غواړئ ړنګ کړئ او بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6054,7 +6915,10 @@
       "en": "Saved scholarships need your choice",
       "fa": "بورسیه‌های ذخیره‌شده به انتخاب شما نیاز دارند",
       "ps": "ساتل شوي بورسونه ستاسو انتخاب ته اړتیا لري",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Preserved. Names the records and the need for a choice without implying loss; the polite register matches the rest of the dashboard.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6075,7 +6939,10 @@
       "en": "Your account data was erased on the server on {date}. This device still has saved scholarships that are not on the server. We cannot tell whether they were saved before or after that erasure. Choose whether to keep them and sync them to your account, or remove them from this device.",
       "fa": "اطلاعات حساب شما در تاریخ {date} در سرور حذف شد. این دستگاه هنوز بورسیه‌های ذخیره‌شده‌ای دارد که در سرور نیستند. نمی‌توانیم تشخیص دهیم که پیش از آن حذف ذخیره شده‌اند یا پس از آن. انتخاب کنید که آن‌ها را نگه دارید و با حساب شما همگام کنید یا از این دستگاه حذف کنید.",
       "ps": "ستاسو د حساب معلومات په سرور کې په {date} نېټه ړنګ شول. په دې وسیله کې لا هغه ساتل شوي بورسونه شته چې په سرور کې نشته. موږ نشو کولی وپېژنو چې دوی له هغه ړنګېدو مخکې ساتل شوي یا وروسته. وټاکئ چې دوی وساتئ او له خپل حساب سره یې همغږي کړئ، که یې له دې وسیلې څخه ړنګ کړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Preserved; the {date} placeholder is unchanged. Repaired outside the string by M31-P01: the date now comes from the shared formatter, so Pashto no longer receives an English date on this screen.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6096,7 +6963,10 @@
       "en": "Keep and sync to my account",
       "fa": "نگه داشتن و همگام‌سازی با حساب من",
       "ps": "ساتل او له حساب سره همغږي کول",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Preserved. Names the destination (my account) so keeping is not read as a local-only action.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6117,7 +6987,10 @@
       "en": "This syncs your local saved scholarships to your account as new saves. Records from before the erasure may return to your account.",
       "fa": "با این کار بورسیه‌های ذخیره‌شدهٔ محلی به‌عنوان ذخیره‌های تازه با حساب شما همگام می‌شوند. ممکن است موارد مربوط به پیش از حذف دوباره در حساب شما ظاهر شوند.",
       "ps": "د دې په کولو سره ستاسو محلي ساتل شوي بورسونه د نویو ساتلو په توګه له حساب سره همغږي کېږي. ښايي له ړنګېدو مخکې موارد بیرته ستاسو حساب ته راشي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Preserved. The warning is explicit and does not read as an approval; it sits above the button rather than in a tooltip.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6138,7 +7011,10 @@
       "en": "Discard local saved scholarships",
       "fa": "حذف بورسیه‌های ذخیره‌شدهٔ محلی",
       "ps": "محلي ساتل شوي بورسونه ړنګول",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Preserved. Says local, which is the whole scope of the action.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6159,7 +7035,10 @@
       "en": "This removes the saved scholarships from this device only. Your account on the server is not changed.",
       "fa": "این کار فقط فهرست ذخیره‌شده‌ها را از این دستگاه حذف می‌کند. حساب شما در سرور تغییر نمی‌کند.",
       "ps": "دا یوازې له دې وسیلې څخه ساتل شوي بورسونه ړنګوي. په سرور کې ستاسو حساب نه بدلېږي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Preserved. Scope (this device only) and the unchanged server account are both stated, and no claim is made that the erased data returns.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6180,7 +7059,10 @@
       "en": "Verify your email to continue",
       "fa": "برای ادامه نشانی ایمیل را تأیید کنید",
       "ps": "د دوام لپاره خپل برېښنالیک تایید کړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6201,7 +7083,10 @@
       "en": "Your sign-in worked, but your email address is not verified yet. Open the verification link sent to your email, then select “I have verified it”. Dashboard tools open only after email verification and pilot enrolment.",
       "fa": "ورود شما موفق بود، اما نشانی ایمیل هنوز تأیید نشده است. پیوند تأییدی را که به ایمیل شما فرستادیم باز کنید و سپس «تأیید کرده‌ام» را بزنید. ابزارهای داشبورد فقط پس از تأیید ایمیل و ثبت در برنامهٔ آزمایشی باز می‌شوند.",
       "ps": "ننوتل بریالي شو، خو ستاسو برېښنالیک پته لا نه ده تایید شوې. هغه تاییدي لینک پرانیزئ چې ستاسو برېښنالیک ته لېږل شوی، بیا «ما تایید کړی» وټاکئ. د ډشبورډ وسایل یوازې له برېښنالیک تایید او ازمېښتي پروګرام کې له ثبت وروسته خلاصېږي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Preserved. Keeps email verification and pilot enrolment as two separate gates, which is the distinction this mission protects.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6222,7 +7107,10 @@
       "en": "This account is not enrolled in the pilot",
       "fa": "این حساب در برنامهٔ آزمایشی ثبت نشده است",
       "ps": "دا حساب په ازمېښتي پروګرام کې نه دی ثبت شوی",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6243,7 +7131,10 @@
       "en": "Your email is verified, but this account is not enrolled in the invitation-only pilot. Private tools, saved account sync and documents stay off. Ask the person who invited you to enrol this exact address, then select “Check pilot access”.",
       "fa": "ایمیل شما تأیید شده است، اما این حساب در برنامهٔ آزمایشی دعوتی ثبت نشده است. ابزارهای خصوصی، همگام‌سازی حساب و اسناد خاموش می‌مانند. از کسی که شما را دعوت کرده بخواهید همین نشانی را ثبت کند و سپس «بررسی دوبارهٔ دسترسی آزمایشی» را بزنید.",
       "ps": "ستاسو برېښنالیک تایید شوی، خو دا حساب په بلنې ازمېښتي پروګرام کې نه دی ثبت شوی. شخصي وسایل، د حساب همغږي او اسناد بندې پاتې کېږي. له هغه چا وغواړئ چې تاسو یې بللي دي همدا پته ثبت کړي، بیا «د ازمېښتي لاسرسي بیا کتنه» وټاکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Preserved. Names which tools stay closed instead of a generic refusal, and asks for the exact address to be enrolled.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6264,7 +7155,10 @@
       "en": "Checking pilot access…",
       "fa": "در حال بررسی دسترسی آزمایشی…",
       "ps": "ازمېښتي لاسرسی کتل کېږي…",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6285,7 +7179,10 @@
       "en": "Waiting for the BursYar server to confirm whether this account is enrolled in the pilot. If the server does not answer, check your connection and try again.",
       "fa": "در انتظار پاسخ سرور بورس‌یار برای تأیید ثبت این حساب در برنامهٔ آزمایشی. اگر سرور پاسخ نداد، اتصال خود را بررسی کنید و دوباره تلاش کنید.",
       "ps": "د بورس‌یار سرور ځواب ته انتظار کېږي چې دا حساب په ازمېښتي پروګرام کې ثبت دی که نه. که سرور ځواب ورنه کړ، خپله اړیکه وګورئ او بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6306,7 +7203,10 @@
       "en": "Pilot access could not be confirmed",
       "fa": "دسترسی آزمایشی تأیید نشد",
       "ps": "ازمېښتي لاسرسی تایید نه شو",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6327,7 +7227,10 @@
       "en": "The dashboard could not check whether this account is enrolled in the pilot. Check your connection, then try again.",
       "fa": "داشبورد نتوانست بررسی کند که این حساب در برنامهٔ آزمایشی ثبت شده است یا نه. اتصال خود را بررسی کنید و دوباره تلاش کنید.",
       "ps": "ډشبورډ ونه کولی وګوري چې دا حساب په ازمېښتي پروګرام کې ثبت دی که نه. خپله اړیکه وګورئ، بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6348,7 +7251,10 @@
       "en": "Private profile details, data download and deletion open only after the server confirms pilot enrolment. Your sign-in and verification settings stay available here.",
       "fa": "جزئیات خصوصی پروفایل، دانلود داده‌ها و حذف اطلاعات فقط پس از تأیید ثبت در برنامهٔ آزمایشی توسط سرور باز می‌شوند. تنظیمات ورود و تأیید شما همین‌جا در دسترس است.",
       "ps": "د پروفایل شخصي توضیحات، د معلوماتو ډاونلوډ او حذف یوازې هغه وخت خلاصېږي چې سرور په ازمېښتي پروګرام کې ثبت تایید کړي. ستاسو د ننوتلو او تایید تنظیمات دلته لاسرسی وړ پاتې کېږي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Preserved. Does not imply that sign-in alone opens private storage.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6369,7 +7275,10 @@
       "en": "Please wait before requesting another verification email",
       "fa": "پیش از درخواست دوبارهٔ ایمیل تأیید کمی صبر کنید",
       "ps": "د بل تایید برېښنالیک غوښتنې دمخه لږ صبر وکړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Preserved. Asks for a wait instead of naming a countdown BursYar cannot observe, and offers no immediate-retry instruction.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6390,7 +7299,10 @@
       "en": "The verification service received too many requests for ${email}. Wait a few minutes before requesting another link. If an earlier email arrived, open its link and select “I have verified it”.",
       "fa": "سرویس تأیید درخواست‌های بیش از حد برای ${email} دریافت کرد. چند دقیقه صبر کنید و سپس پیوند تازه بخواهید. اگر ایمیل قبلی رسیده است، پیوند آن را باز کنید و «تأیید کرده‌ام» را بزنید.",
       "ps": "د تایید خدمت د ${email} لپاره ډېرې غوښتنې ترلاسه کړې. څو دقیقې صبر وکړئ، بیا بل لینک وغواړئ. که مخکینی برېښنالیک در رسېدلی وي، لینک یې پرانیزئ او «ما تایید کړی» وټاکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Preserved. No provider name and no promise about delivery. {email} stays an interpolation token and is rendered with textContent.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6411,7 +7323,10 @@
       "en": "Only if the issuer needs it. It is stored with this request so you do not have to enter it again.",
       "fa": "فقط اگر فرایند تأیید صادرکننده به آن نیاز دارد. همراه درخواست ذخیره می‌شود تا دوباره وارد نکنید.",
       "ps": "یوازې که د صادرونکي تایید بهیر ورته اړتیا ولري. له غوښتنې سره ساتل کېږي تر څو بیا یې ونه لیکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Registered in Mission 31 and the Pashto notice repaired in M31-P05 (بیا یې ونه لیکئ). The hint is optional-field guidance, not a requirement.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6432,7 +7347,10 @@
       "en": "A result confirmed by the issuer cannot be withdrawn.",
       "fa": "نتیجهٔ تأییدشده توسط صادرکننده قابل لغو نیست.",
       "ps": "د صادرونکي تایید شوې پایله لغوه کېدای نه شي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Registered in Mission 31 and the Pashto agreement repaired in M31-P06 (تایید شوې پایله ... کېدای نه شي). States a lock, never a rejection.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6453,7 +7371,10 @@
       "en": "Mark task complete",
       "fa": "علامت‌گذاری کار به‌عنوان انجام‌شده",
       "ps": "کار بشپړ وښایئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Repaired in M31-P04 (was کار بشپړ وښایاست) and now registered (addedInMission31). The Mission 29 alternative کار بشپړ نښه کړئ is recorded in the terminology register for the reviewer; the shipped value keeps the M31 repair.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6474,7 +7395,10 @@
       "en": "Mark task incomplete",
       "fa": "علامت‌گذاری کار به‌عنوان انجام‌نشده",
       "ps": "کار نابشپړ وښایئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Repaired in M31-P04 for the same imperative spelling and now registered (addedInMission31). نابشپړ is retained; a reviewer may prefer نیمګړی or بشپړ نه دی.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6495,7 +7419,10 @@
       "en": "Your account was created, but we could not send the verification link. Press “Send the link again” to retry.",
       "fa": "حساب شما ساخته شد، اما نتوانستیم پیوند تأیید را بفرستیم. برای تلاش دوباره «فرستادن دوبارهٔ پیوند» را بزنید.",
       "ps": "ستاسو حساب جوړ شو، خو د تایید لینک مو ونه شو لېږلی. د بیا هڅې لپاره «لینک بیا ولېږئ» وټاکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "A previously unregistered shipped string (Mission 29 Deliverable 1 listed six auth-copy keys outside the registry). Registered now; the account exists and the next action is stated. PENDING_HUMAN_REVIEW.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6516,7 +7443,10 @@
       "en": "Sign-in successful.",
       "fa": "ورود موفق بود.",
       "ps": "ننوتل بریالی شو.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Previously unregistered; registered now. Concise success status, PENDING_HUMAN_REVIEW.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6537,7 +7467,10 @@
       "en": "The verification email could not be sent. Press “Send the link again” to retry.",
       "fa": "ایمیل تأیید فرستاده نشد. برای تلاش دوباره «فرستادن دوبارهٔ پیوند» را بزنید.",
       "ps": "د تایید برېښنالیک ونه لېږل شو. د بیا هڅې لپاره «لینک بیا ولېږئ» وټاکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Previously unregistered; registered now. Names the failure and the retry action, PENDING_HUMAN_REVIEW.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6558,7 +7491,10 @@
       "en": "This is taking longer than expected. Check your connection, then try again.",
       "fa": "این کار بیشتر از حد معمول طول کشید. اتصال خود را بررسی و دوباره تلاش کنید.",
       "ps": "دا کار له معمول څخه ډېر وخت ونیو. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Previously unregistered; registered now. Names a timeout without naming a provider, PENDING_HUMAN_REVIEW.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6579,7 +7515,10 @@
       "en": "Google sign-in is unavailable at this site address. Email sign-in works here.",
       "fa": "ورود با گوگل در این نشانی در دسترس نیست. ورود با ایمیل اینجا کار می‌کند.",
       "ps": "په دې پته د ګوګل له لارې ننوتل ممکن نه دي. دلته له برېښنالیک سره ننوتل کار کوي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Previously unregistered; registered now. It is a hosting note, not a claim about verification, PENDING_HUMAN_REVIEW.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6600,7 +7539,10 @@
       "en": "Try again",
       "fa": "تلاش دوباره",
       "ps": "بیا هڅه وکړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Previously unregistered; registered now. PENDING_HUMAN_REVIEW.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6621,7 +7563,10 @@
       "en": "This PDF is password-protected. Remove the password or export an unlocked copy, then try again. BursYar cannot open encrypted PDFs.",
       "fa": "این PDF با گذرواژه محافظت می‌شود. گذرواژه را حذف کنید یا نسخهٔ بدون قفل صادر کنید و دوباره تلاش کنید. بورس‌یار نمی‌تواند PDFهای رمزگذاری‌شده را باز کند.",
       "ps": "دا PDF په تېرنوسه خوندي دی. تېرنوسه لرې کړئ یا بې قفلې کاپي جوړه کړئ، بیا بیا هڅه وکړئ. بورس‌یار د رمز شویو PDFونو خلاصول نشي کولی.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Registered in the final closure (was an unregistered finding). Names the cause and the one next action and stays distinct from the generic extraction error, so an encrypted PDF is never read as a corrupt one. PENDING_HUMAN_REVIEW.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6642,7 +7587,10 @@
       "en": "Rendering scan page {page} of {total}…",
       "fa": "آماده‌سازی صفحهٔ اسکن‌شدهٔ {page} از {total}…",
       "ps": "د {total} سکن پاڼو له {page} پاڼه انځور کول کېږي…",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Registered in the final closure (was an unregistered finding). The count digits come from the shared formatter (M31-P02), so the progress line matches the Pashto date above it. PENDING_HUMAN_REVIEW.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6663,7 +7611,10 @@
       "en": "Sample academic transcript from Kabul University",
       "fa": "نمونهٔ ترانسکریپت تحصیلی از دانشگاه کابل",
       "ps": "د کابل پوهنتون د تحصیلي کارنامې بېلګه",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "Registered in Mission 32 after being localized in M31-P12; no longer hardcoded English. Persian uses دانشگاه, Pashto uses پوهنتون. PENDING_HUMAN_REVIEW.",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6684,7 +7635,10 @@
       "en": "Extraction mode",
       "fa": "روش استخراج",
       "ps": "د استخراج طریقه",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6705,7 +7659,10 @@
       "en": "Standard (faster)",
       "fa": "معمولی (سریع‌تر)",
       "ps": "معمولي (چټک‌تر)",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6726,7 +7683,10 @@
       "en": "High accuracy (slower, extra OCR checks)",
       "fa": "دقت بالا (کندتر، بررسی‌های بیشتر OCR)",
       "ps": "لوړ دقت (ورو، اضافي OCR کتنې)",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6747,7 +7707,10 @@
       "en": "High accuracy renders PDF pages at a higher density and checks alternative OCR layouts. Extraction stays in your browser.",
       "fa": "حالت دقت بالا صفحه‌های PDF را با تراکم بالاتر پردازش می‌کند و چیدمان‌های جایگزین OCR را می‌آزماید. استخراج در مرورگر شما انجام می‌شود.",
       "ps": "لوړ دقت د PDF پاڼې په لوړ کثافت انځوروي او د OCR بدیله چیدمانونه ازمویي. استخراج ستاسو په براوزر کې ترسره کېږي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6768,7 +7731,10 @@
       "en": "Choose a supported extraction mode.",
       "fa": "روش استخراج پشتیبانی‌نشده را انتخاب کردید.",
       "ps": "د استخراج ملاتړ شوې طریقه وټاکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6789,7 +7755,10 @@
       "en": "Original page",
       "fa": "صفحهٔ اصلی",
       "ps": "اصلي پاڼه",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6810,7 +7779,10 @@
       "en": "Original page {page} preview",
       "fa": "پیش‌نمایش صفحهٔ اصلی {page}",
       "ps": "د اصلي پاڼې {page} مخکتنه",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6831,7 +7803,10 @@
       "en": "Page {page}",
       "fa": "صفحهٔ {page}",
       "ps": "پاڼه {page}",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6852,7 +7827,10 @@
       "en": "OCR confidence {percent}%",
       "fa": "اعتماد OCR: {percent}٪",
       "ps": "د OCR باور: {percent}٪",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6873,7 +7851,10 @@
       "en": "Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers.",
       "fa": "این صفحه را با دقت بررسی کنید. ممکن است OCR اعداد، ممیز، تاریخ‌ها یا شناسه‌ها را نادرست خوانده باشد.",
       "ps": "دا پاڼه په ځیر وګورئ. کېدای شي OCR شمېرې، اعشاریه ټکي، نېټې یا پېژندښوونکي ناسم لوستلي وي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6894,7 +7875,10 @@
       "en": "Uncertain OCR lines on this page:",
       "fa": "سطرهای نامطمئن OCR در این صفحه:",
       "ps": "په دې پاڼه کې ناڅرګندې OCR کرښې:",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6915,7 +7899,10 @@
       "en": "Some pages need a careful check. Compare the extracted text with the original before saving.",
       "fa": "برخی صفحه‌ها به بررسی دقیق نیاز دارند. پیش از ذخیره، متن استخراج‌شده را با صفحهٔ اصلی مقایسه کنید.",
       "ps": "ځینې پاڼې ځیرکې کتنې ته اړتیا لري. تر ساتلو مخکې ایستل شوی متن له اصلي پاڼې سره پرتله کړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6936,7 +7923,10 @@
       "en": "Local page checks: {list}.",
       "fa": "بررسی‌های محلی صفحه: {list}.",
       "ps": "د پاڼې ځايي کتنې: {list}.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6957,7 +7947,10 @@
       "en": "contrast",
       "fa": "کنتراست",
       "ps": "کنټراسټ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6978,7 +7971,10 @@
       "en": "noise reduction",
       "fa": "کاهش نویز",
       "ps": "د شور کمول",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -6999,7 +7995,10 @@
       "en": "deskew",
       "fa": "راست‌سازی کجی",
       "ps": "د کږوالي سمون",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7020,7 +8019,10 @@
       "en": "orientation correction",
       "fa": "اصلاح جهت",
       "ps": "د لوري سمون",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7041,7 +8043,10 @@
       "en": "Reprocess this page (high accuracy)",
       "fa": "پردازش دوبارهٔ این صفحه (دقت بالا)",
       "ps": "دا پاڼه بیا پروسس کړه (لوړ دقت)",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7062,7 +8067,10 @@
       "en": "Reprocessing page {page} with high accuracy…",
       "fa": "پردازش دوبارهٔ صفحهٔ {page} با دقت بالا…",
       "ps": "پاڼه {page} په لوړ دقت بیا پروسس کېږي…",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7083,7 +8091,10 @@
       "en": "Page {page} was reprocessed. Compare it with the original page before saving.",
       "fa": "صفحهٔ {page} دوباره پردازش شد. پیش از ذخیره، آن را با صفحهٔ اصلی مقایسه کنید.",
       "ps": "پاڼه {page} بیا پروسس شوه. تر ساتلو مخکې له اصلي پاڼې سره یې پرتله کړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7104,7 +8115,10 @@
       "en": "This page was edited. The reprocessed text was not applied so your edits are kept.",
       "fa": "این صفحه ویرایش شده بود. متن پردازش‌شدهٔ تازه اعمال نشد تا ویرایش‌های شما حفظ شود.",
       "ps": "دا پاڼه سمه شوې وه. نوی پروسس شوی متن پلي نه شو څو ستاسو سمونونه وساتل شي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7125,7 +8139,10 @@
       "en": "The page could not be reprocessed. Check its values manually.",
       "fa": "پردازش دوبارهٔ صفحه ممکن نشد. مقادیر آن را دستی بررسی کنید.",
       "ps": "پاڼه بیا پروسس نه شوه. ارزښتونه یې په لاس وګورئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7146,7 +8163,10 @@
       "en": "The embedded text layer was incomplete; local OCR was retried and used.",
       "fa": "لایهٔ متن جاسازی‌شده ناقص بود؛ OCR محلی دوباره آزمایش و استفاده شد.",
       "ps": "د متن پرت نیمګړی و؛ ځايي OCR بیا وازمویل شو او وکارول شو.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7167,7 +8187,10 @@
       "en": "The embedded text layer looked incomplete; the original text was kept because OCR did not improve it.",
       "fa": "لایهٔ متن جاسازی‌شده ناقص به نظر می‌رسید؛ متن اصلی نگه داشته شد چون OCR آن را بهتر نکرد.",
       "ps": "د متن پرت نیمګړی ښکارېده؛ اصلي متن وساتل شو ځکه OCR یې ښه نه کړ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7188,7 +8211,10 @@
       "en": "This value came from OCR on its page. Compare it with the original page before accepting.",
       "fa": "این مقدار از OCR همین صفحه آمده است. پیش از پذیرش، آن را با صفحهٔ اصلی مقایسه کنید.",
       "ps": "دا ارزښت د همدې پاڼې له OCR څخه راغلی. تر منلو مخکې یې له اصلي پاڼې سره پرتله کړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7209,7 +8235,10 @@
       "en": "This value needed text normalization. Check the decimal point, digits and scale before accepting.",
       "fa": "این مقدار به یکسان‌سازی متن نیاز داشت. پیش از پذیرش، ممیز، ارقام و مقیاس را بررسی کنید.",
       "ps": "دا ارزښت د متن د یووالي سمون ته اړتیا درلوده. تر منلو مخکې اعشاریه ټکی، شمېرې او مقیاس وګورئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7230,7 +8259,10 @@
       "en": "Loading the text reader… On a slow connection this can take a few minutes.",
       "fa": "ابزار متن‌خوانی در حال بارگذاری است… با اینترنت کند ممکن است چند دقیقه طول بکشد.",
       "ps": "متن لوستونکی راځي… په ورو انټرنېټ کې ښايي څو دقیقې ونیسي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7251,7 +8283,10 @@
       "en": "Reading stopped before the whole document was finished. Pages not read: {pages}. The finished pages are below. Save them first, then enter the missing page numbers to read the rest.",
       "fa": "خواندن پیش از پایان سند متوقف شد. صفحه‌های خوانده‌نشده: {pages}. صفحه‌های تمام‌شده در پایین آمده‌اند. نخست آن‌ها را ذخیره کنید، سپس شمارهٔ صفحه‌های باقی‌مانده را وارد کنید.",
       "ps": "لوستل د سند له پای ته رسېدو مخکې ودرېدل. نالوستل شوې پاڼې: {pages}. لوستل شوې پاڼې لاندې دي. لومړی هغه وساتئ، بیا د پاتې پاڼو شمېرې ولیکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7272,7 +8307,10 @@
       "en": "Enlarge original page",
       "fa": "بزرگ‌کردن صفحهٔ اصلی",
       "ps": "اصلي پاڼه لویول",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7293,7 +8331,10 @@
       "en": "Original page enlarged",
       "fa": "صفحهٔ اصلی بزرگ‌شده",
       "ps": "اصلي پاڼه لویه شوې",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7314,7 +8355,10 @@
       "en": "Close enlarged page",
       "fa": "بستن صفحهٔ بزرگ‌شده",
       "ps": "لویه شوې پاڼه بندول",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7335,7 +8379,10 @@
       "en": "View original page {page}",
       "fa": "دیدن صفحهٔ اصلی {page}",
       "ps": "اصلي پاڼه {page} وګورئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7356,7 +8403,10 @@
       "en": "Needs check",
       "fa": "نیاز به بررسی",
       "ps": "بیاکتنې ته اړتیا لري",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7377,7 +8427,10 @@
       "en": "Original page preview stays in this browser tab only. It is not uploaded or saved.",
       "fa": "پیش‌نمایش صفحهٔ اصلی فقط در همین زبانهٔ مرورگر می‌ماند و بارگذاری یا ذخیره نمی‌شود.",
       "ps": "د اصلي پاڼې مخکتنه یوازې په همدې براوزر کړکۍ کې پاتې کېږي؛ نه پورته کېږي او نه ساتل کېږي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7398,7 +8451,10 @@
       "en": "Memory use",
       "fa": "مصرف حافظه",
       "ps": "د حافظې کارول",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7419,7 +8475,10 @@
       "en": "Automatic",
       "fa": "خودکار",
       "ps": "خپلکار",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7440,7 +8499,10 @@
       "en": "Use less memory (older phones, long scans)",
       "fa": "حافظهٔ کمتر (تلفن‌های قدیمی، اسکن‌های طولانی)",
       "ps": "لږه حافظه (زاړه ټلیفونونه، اوږده سکنونه)",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7461,7 +8523,10 @@
       "en": "Pages are drawn smaller to save memory. Very small print may be read less well.",
       "fa": "برای صرفه‌جویی در حافظه، صفحه‌ها کوچک‌تر پردازش می‌شوند. نوشته‌های بسیار ریز ممکن است ضعیف‌تر خوانده شوند.",
       "ps": "د حافظې د سپما لپاره پاڼې په کوچنۍ کچه پروسس کېږي. ډېرې وړې لیکنې ښايي کمزورې ولوستل شي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7482,7 +8547,10 @@
       "en": "The last reading stopped before it finished. This device may have run out of memory. Nothing was saved or sent. Choose the file again: “Use less memory” is now selected. You can also read a few pages at a time, or type the text yourself.",
       "fa": "خواندن پیشین پیش از پایان متوقف شد. شاید حافظهٔ این دستگاه پر شده باشد. چیزی ذخیره یا فرستاده نشد. فایل را دوباره انتخاب کنید؛ گزینهٔ «حافظهٔ کمتر» اکنون انتخاب شده است. همچنین می‌توانید هر بار چند صفحه را بخوانید یا متن را خودتان بنویسید.",
       "ps": "مخکینی لوستل له پای ته رسېدو مخکې ودرېدل. ښايي د دې وسیلې حافظه ډکه شوې وي. هېڅ شی نه دی ساتل شوی او نه لېږل شوی. فایل بیا وټاکئ؛ د «لږه حافظه» ټاکنه اوس فعاله ده. همداراز کولی شئ هر ځل څو پاڼې ولولئ یا متن پخپله ولیکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7503,7 +8571,10 @@
       "en": "This device could not finish reading the document. You can try again with less memory, read a few pages at a time, or type the text yourself.",
       "fa": "این دستگاه نتوانست خواندن سند را تمام کند. می‌توانید با حافظهٔ کمتر دوباره تلاش کنید، هر بار چند صفحه را بخوانید یا متن را خودتان بنویسید.",
       "ps": "دې وسیلې د سند لوستل پای ته ونه رسول. کولی شئ په لږه حافظه بیا هڅه وکړئ، هر ځل څو پاڼې ولولئ یا متن پخپله ولیکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7524,7 +8595,10 @@
       "en": "This device could not finish reading the document, even with less memory. Read a few pages at a time, or type the text yourself.",
       "fa": "این دستگاه حتی با حافظهٔ کمتر نتوانست خواندن سند را تمام کند. هر بار چند صفحه را بخوانید یا متن را خودتان بنویسید.",
       "ps": "دې وسیلې حتی په لږه حافظه هم د سند لوستل پای ته ونه رسول. هر ځل څو پاڼې ولولئ یا متن پخپله ولیکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7545,7 +8619,10 @@
       "en": "The text reader could not be downloaded. Check your connection and try again, or type the text yourself.",
       "fa": "ابزار خواندن متن دانلود نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید، یا متن را خودتان بنویسید.",
       "ps": "د متن لوستونکی ډاونلوډ نه شو. انټرنېټ وګورئ او بیا هڅه وکړئ، یا متن پخپله ولیکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7566,7 +8643,10 @@
       "en": "Try again using less memory",
       "fa": "تلاش دوباره با حافظهٔ کمتر",
       "ps": "په لږه حافظه بیا هڅه وکړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7587,7 +8667,10 @@
       "en": "Type the text myself",
       "fa": "متن را خودم می‌نویسم",
       "ps": "متن پخپله لیکم",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7608,7 +8691,10 @@
       "en": "Look at your document and type or paste its text below. It is recorded as your own transcription, not as text read from the file.",
       "fa": "به سند خود نگاه کنید و متن آن را در کادر زیر بنویسید یا بچسبانید. این متن به‌عنوان رونویسی خودتان ثبت می‌شود، نه متنی که از فایل خوانده شده است.",
       "ps": "خپل سند ته وګورئ او متن یې په لاندې ځای کې ولیکئ یا ونښلوئ. دا ستاسو د لاس لیکنې په توګه ثبتېږي، نه له فایله د لوستل شوي متن په توګه.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7629,7 +8715,10 @@
       "en": "Reading stopped. The pages already read are below, and nothing is saved yet. Pages not read: {pages}.",
       "fa": "خواندن متوقف شد. صفحه‌های خوانده‌شده در پایین آمده‌اند و هنوز چیزی ذخیره نشده است. صفحه‌های خوانده‌نشده: {pages}.",
       "ps": "لوستل ودرول شول. لوستل شوې پاڼې لاندې دي او لا هېڅ شی نه دی ساتل شوی. نالوستل شوې پاڼې: {pages}.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7650,7 +8739,10 @@
       "en": "Stop reprocessing",
       "fa": "توقف پردازش دوباره",
       "ps": "بیا پروسس ودروئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7671,7 +8763,10 @@
       "en": "Reprocessing stopped. The earlier text of this page is unchanged.",
       "fa": "پردازش دوباره متوقف شد. متن پیشین این صفحه تغییر نکرده است.",
       "ps": "بیا پروسس ودرول شو. د دې پاڼې مخکینی متن نه دی بدل شوی.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7692,7 +8787,10 @@
       "en": "This text was read from a picture. A wrong digit can look right, so compare every number with the original page.",
       "fa": "این متن از روی تصویر خوانده شده است. رقم نادرست ممکن است درست به نظر برسد؛ پس هر عدد را با صفحهٔ اصلی مقایسه کنید.",
       "ps": "دا متن له انځوره لوستل شوی دی. ناسمه شمېره ښايي سمه ښکاره شي؛ نو هره شمېره له اصلي پاڼې سره پرتله کړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7713,7 +8811,10 @@
       "en": "Read from a picture or an unclear line. Compare it with your document.",
       "fa": "از روی تصویر یا سطری ناواضح خوانده شده است. آن را با سند خود مقایسه کنید.",
       "ps": "له انځوره یا ناڅرګندې کرښې لوستل شوی. له خپل سند سره یې پرتله کړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7734,7 +8835,10 @@
       "en": "Two readings of this page gave different numbers. Check the lines listed below first.",
       "fa": "دو بار خواندن این صفحه عددهای متفاوتی داد. نخست سطرهای فهرست‌شده در پایین را بررسی کنید.",
       "ps": "د دې پاڼې دوو لوستنو بېلابېلې شمېرې ورکړې. لومړی لاندې لیست شوې کرښې وګورئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7755,7 +8859,10 @@
       "en": "Some numbers on this page were hard to read. Check the lines listed below first.",
       "fa": "خواندن برخی عددهای این صفحه دشوار بود. نخست سطرهای فهرست‌شده در پایین را بررسی کنید.",
       "ps": "د دې پاڼې د ځینو شمېرو لوستل ستونزمن وو. لومړی لاندې لیست شوې کرښې وګورئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7776,7 +8883,10 @@
       "en": "Some printed lines may be missing from this text. Compare it with the original page and add what is missing.",
       "fa": "ممکن است برخی سطرهای چاپ‌شده در این متن نیامده باشند. آن را با صفحهٔ اصلی مقایسه کنید و بخش‌های جاافتاده را بیفزایید.",
       "ps": "ښايي ځینې چاپ شوې کرښې په دې متن کې نه وي. له اصلي پاڼې سره یې پرتله کړئ او پاتې برخې ورزیاتې کړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7797,7 +8907,10 @@
       "en": "shadow removal",
       "fa": "حذف سایه",
       "ps": "د سیوري لرې کول",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "NO",
       "registryStatus": "PENDING",
@@ -7818,7 +8931,10 @@
       "en": "BursYar is in open beta. Anyone can create an account. Private tools open after you verify your email address.",
       "fa": "بورس‌یار در مرحلهٔ آزمایشی همگانی است. هر کس می‌تواند حساب بسازد. ابزارهای خصوصی پس از تأیید نشانی ایمیل باز می‌شوند.",
       "ps": "بورس‌یار په پرانیستې ازمېښتي بڼه کې دی. هر څوک حساب جوړولی شي. شخصي وسیلې ستاسو د برېښنالیک پتې له تایید وروسته پرانیستل کېږي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -7839,7 +8955,10 @@
       "en": "Check access again",
       "fa": "بررسی دوبارهٔ دسترسی",
       "ps": "لاسرسی بیا وګورئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -7860,7 +8979,10 @@
       "en": "Checking access for this account…",
       "fa": "در حال بررسی دسترسی این حساب…",
       "ps": "د دې حساب لاسرسی کتل کېږي…",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -7881,7 +9003,10 @@
       "en": "Your sign-in was accepted. The BursYar server checks access separately.",
       "fa": "ورود شما پذیرفته شد. سرور بورس‌یار دسترسی را جداگانه بررسی می‌کند.",
       "ps": "ستاسو ننوتل ومنل شو. د بورس‌یار سرور لاسرسی بېل ګوري.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -7902,7 +9027,10 @@
       "en": "Sign-in successful. The BursYar server checks access separately.",
       "fa": "ورود موفق بود. سرور بورس‌یار دسترسی را جداگانه بررسی می‌کند.",
       "ps": "ننوتل بریالی شو. د بورس‌یار سرور لاسرسی بېل ګوري.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -7923,7 +9051,10 @@
       "en": "You are signed in",
       "fa": "وارد شده‌اید",
       "ps": "تاسو ننوتلي یاست",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -7944,7 +9075,10 @@
       "en": "Your private tools are ready to use.",
       "fa": "ابزارهای خصوصی شما آمادهٔ استفاده است.",
       "ps": "ستاسو شخصي وسیلې د کارولو لپاره چمتو دي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -7965,7 +9099,10 @@
       "en": "This account cannot open private tools",
       "fa": "این حساب نمی‌تواند ابزارهای خصوصی را باز کند",
       "ps": "دا حساب شخصي وسیلې نشي پرانیستلای",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -7986,7 +9123,10 @@
       "en": "BursYar accepts Google accounts and email accounts with a verified address. Sign out and use one of those, or select “Check access again”.",
       "fa": "بورس‌یار حساب گوگل و حساب ایمیلی با نشانی تأییدشده را می‌پذیرد. خارج شوید و با یکی از آن‌ها وارد شوید، یا «بررسی دوبارهٔ دسترسی» را بزنید.",
       "ps": "بورس‌یار د ګوګل حساب او د تایید شوې پتې برېښنالیکي حساب مني. ووځئ او له یوه سره یې ننوځئ، یا «لاسرسی بیا وګورئ» وټاکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8007,7 +9147,10 @@
       "en": "Could not check access",
       "fa": "بررسی دسترسی ممکن نشد",
       "ps": "لاسرسی ونه کتل شو",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8028,7 +9171,10 @@
       "en": "Your sign-in worked, but your email address is not verified yet. Open the verification link sent to your email, then select “I have verified it”. Your private tools open after that.",
       "fa": "ورود شما موفق بود، اما نشانی ایمیل شما هنوز تأیید نشده است. پیوند تأییدی را که به ایمیل شما فرستاده شده باز کنید و سپس «تأیید کرده‌ام» را بزنید. پس از آن ابزارهای خصوصی باز می‌شوند.",
       "ps": "ستاسو ننوتل بریالی شو، خو ستاسو د برېښنالیک پته لا نه ده تایید شوې. خپل برېښنالیک ته لېږل شوی د تایید لینک پرانیزئ، بیا «ما تایید کړی» وټاکئ. له هغې وروسته شخصي وسیلې پرانیستل کېږي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8049,7 +9195,10 @@
       "en": "This account cannot open private tools",
       "fa": "این حساب نمی‌تواند ابزارهای خصوصی را باز کند",
       "ps": "دا حساب شخصي وسیلې نشي پرانیستلای",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8070,7 +9219,10 @@
       "en": "BursYar accepts Google accounts and email accounts with a verified address. Sign out and use one of those, or select “Check access again”.",
       "fa": "بورس‌یار حساب گوگل و حساب ایمیلی با نشانی تأییدشده را می‌پذیرد. خارج شوید و با یکی از آن‌ها وارد شوید، یا «بررسی دوبارهٔ دسترسی» را بزنید.",
       "ps": "بورس‌یار د ګوګل حساب او د تایید شوې پتې برېښنالیکي حساب مني. ووځئ او له یوه سره یې ننوځئ، یا «لاسرسی بیا وګورئ» وټاکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8091,7 +9243,10 @@
       "en": "Checking access…",
       "fa": "در حال بررسی دسترسی…",
       "ps": "لاسرسی کتل کېږي…",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8112,7 +9267,10 @@
       "en": "Waiting for the BursYar server to confirm access for this account. If it does not answer, check your connection and try again.",
       "fa": "منتظر تأیید دسترسی این حساب از سرور بورس‌یار هستیم. اگر پاسخی نرسید، اتصال خود را بررسی کنید و دوباره تلاش کنید.",
       "ps": "د بورس‌یار سرور ته انتظار کوو چې د دې حساب لاسرسی تایید کړي. که ځواب ورنه کړي، خپله اړیکه وګورئ او بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8133,7 +9291,10 @@
       "en": "Access could not be confirmed",
       "fa": "دسترسی تأیید نشد",
       "ps": "لاسرسی تایید نه شو",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8154,7 +9315,10 @@
       "en": "The dashboard could not check access for this account. Check your connection, then try again.",
       "fa": "پیشخوان نتوانست دسترسی این حساب را بررسی کند. اتصال خود را بررسی کنید و دوباره تلاش کنید.",
       "ps": "ډشبورډ د دې حساب لاسرسی ونه شو کتلای. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8175,7 +9339,10 @@
       "en": "Private profile details, data download and deletion open after the server confirms access. Your sign-in and verification settings stay available here.",
       "fa": "جزئیات خصوصی پروفایل، دانلود و حذف داده‌ها پس از تأیید دسترسی از سوی سرور باز می‌شوند. تنظیمات ورود و تأیید ایمیل همین‌جا در دسترس است.",
       "ps": "د پروفایل شخصي جزئیات، د معلوماتو ډاونلوډ او ړنګول هغه وخت پرانیستل کېږي چې سرور لاسرسی تایید کړي. د ننوتلو او تایید تنظیمات دلته شته.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8196,7 +9363,10 @@
       "en": "This account cannot open private tools, so no profile is stored for it.",
       "fa": "این حساب نمی‌تواند ابزارهای خصوصی را باز کند، پس پروفایلی برای آن ذخیره نمی‌شود.",
       "ps": "دا حساب شخصي وسیلې نشي پرانیستلای، نو هېڅ پروفایل ورته نه ساتل کېږي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8217,7 +9387,10 @@
       "en": "This account cannot open private tools",
       "fa": "این حساب نمی‌تواند ابزارهای خصوصی را باز کند",
       "ps": "دا حساب شخصي وسیلې نشي پرانیستلای",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8238,7 +9411,10 @@
       "en": "BursYar accepts Google accounts and email accounts with a verified address. Sign in with one of those, then press “Check again”.",
       "fa": "بورس‌یار حساب گوگل و حساب ایمیلی با نشانی تأییدشده را می‌پذیرد. با یکی از آن‌ها وارد شوید و سپس «بررسی دوباره» را بزنید.",
       "ps": "بورس‌یار د ګوګل حساب او د تایید شوې پتې برېښنالیکي حساب مني. له یوه سره یې ننوځئ، بیا «بیا کتنه» وټاکئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8259,7 +9435,10 @@
       "en": "Too many requests arrived in a short time, so this one was not carried out. Your saved information is unchanged. Wait a few seconds, then try again.",
       "fa": "در زمان کوتاه درخواست‌های زیادی رسید، پس این درخواست انجام نشد. معلومات ذخیره‌شدهٔ شما تغییری نکرده است. چند ثانیه صبر کنید و دوباره تلاش کنید.",
       "ps": "په لنډ وخت کې ډېرې غوښتنې راغلې، نو دا غوښتنه ترسره نه شوه. ستاسو ساتل شوي معلومات نه دي بدل شوي. څو ثانیې انتظار وکړئ او بیا هڅه وکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8280,7 +9459,10 @@
       "en": "Privacy Policy",
       "fa": "سیاست حریم خصوصی",
       "ps": "د محرمیت تګلاره",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8301,7 +9483,10 @@
       "en": "Terms of Service",
       "fa": "شرایط استفاده",
       "ps": "د کارولو شرطونه",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8322,7 +9507,10 @@
       "en": "draft",
       "fa": "پیش‌نویس",
       "ps": "مسوده",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8343,7 +9531,10 @@
       "en": "Before you create an account, read:",
       "fa": "پیش از ساختن حساب، این‌ها را بخوانید:",
       "ps": "د حساب له جوړولو مخکې دا ولولئ:",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8364,7 +9555,10 @@
       "en": "Privacy and terms",
       "fa": "حریم خصوصی و شرایط",
       "ps": "محرمیت او شرطونه",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8385,7 +9579,10 @@
       "en": "Draft for review only",
       "fa": "پیش‌نویس، فقط برای بازبینی",
       "ps": "مسوده، یوازې د بیاکتنې لپاره",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8406,7 +9603,10 @@
       "en": "This text has not been approved and is not a legal agreement. The project owner will publish the final version before BursYar opens to the public.",
       "fa": "این متن تأیید نشده است و توافق‌نامهٔ حقوقی نیست. مسئول پروژه نسخهٔ نهایی را پیش از باز شدن بورس‌یار برای همگان منتشر می‌کند.",
       "ps": "دا متن نه دی تایید شوی او حقوقي تړون نه دی. د پروژې مسوول به وروستۍ بڼه خلکو ته د بورس‌یار له پرانیستلو مخکې خپره کړي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8427,7 +9627,10 @@
       "en": "Draft version",
       "fa": "نسخهٔ پیش‌نویس",
       "ps": "د مسودې نسخه",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8448,7 +9651,10 @@
       "en": "Still to be decided by the project owner",
       "fa": "مواردی که مسئول پروژه هنوز باید تعیین کند",
       "ps": "هغه څه چې د پروژې مسوول یې باید لا وټاکي",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8469,7 +9675,10 @@
       "en": "Privacy Policy",
       "fa": "سیاست حریم خصوصی",
       "ps": "د محرمیت تګلاره",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8490,7 +9699,10 @@
       "en": "This page describes how the current BursYar software handles your information.",
       "fa": "این صفحه توضیح می‌دهد که نرم‌افزار کنونی بورس‌یار با معلومات شما چه می‌کند.",
       "ps": "دا پاڼه تشریح کوي چې د بورس‌یار اوسنی سافټویر ستاسو له معلوماتو سره څه کوي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8511,7 +9723,10 @@
       "en": "Your account",
       "fa": "حساب شما",
       "ps": "ستاسو حساب",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8532,7 +9747,10 @@
       "en": "Google Firebase handles sign-in. It holds your email address, your name if you give one, and whether your address is verified. BursYar never sees your password.",
       "fa": "ورود به حساب را Google Firebase انجام می‌دهد. این سرویس نشانی ایمیل، نام شما در صورت وارد کردن، و وضعیت تأیید نشانی را نگه می‌دارد. بورس‌یار هرگز رمز عبور شما را نمی‌بیند.",
       "ps": "ننوتل د Google Firebase له لارې ترسره کېږي. دا خدمت ستاسو د برېښنالیک پته، ستاسو نوم که یې ورکړئ، او دا ساتي چې پته تایید شوې که نه. بورس‌یار هېڅکله ستاسو پټنوم نه ویني.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8553,7 +9771,10 @@
       "en": "What is stored when you use private tools",
       "fa": "آنچه هنگام استفاده از ابزارهای خصوصی ذخیره می‌شود",
       "ps": "د شخصي وسیلو د کارولو پر مهال څه ساتل کېږي",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8574,7 +9795,10 @@
       "en": "Your education profile and any personal details you add.",
       "fa": "پروفایل تحصیلی و هر مشخصات شخصی که اضافه کنید.",
       "ps": "ستاسو تعلیمي پروفایل او هر شخصي جزئیات چې ور زیات یې کړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8595,7 +9819,10 @@
       "en": "The text of documents you choose to save, up to 10. PDF files and images are read in your browser, and the original file is not uploaded.",
       "fa": "متن سندهایی که خودتان ذخیره می‌کنید، حداکثر ۱۰ سند. فایل‌های PDF و تصویر در مرورگر شما خوانده می‌شوند و فایل اصلی فرستاده نمی‌شود.",
       "ps": "د هغو اسنادو متن چې تاسو یې پخپله ساتئ، تر ۱۰ پورې. د PDF فایلونه او انځورونه ستاسو په براوزر کې لوستل کېږي او اصلي فایل نه لېږل کېږي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8616,7 +9843,10 @@
       "en": "Your application plans, notes, tasks and saved scholarships.",
       "fa": "پلان‌های درخواست، یادداشت‌ها، کارها و بورسیه‌های ذخیره‌شدهٔ شما.",
       "ps": "ستاسو د غوښتنلیک پلانونه، یادښتونه، کارونه او ساتل شوي بورسونه.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8637,7 +9867,10 @@
       "en": "Requests you make to have a document verified.",
       "fa": "درخواست‌هایی که برای تأیید یک سند ثبت می‌کنید.",
       "ps": "هغه غوښتنې چې د سند د تایید لپاره یې کوئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8658,7 +9891,10 @@
       "en": "What stays in this browser",
       "fa": "آنچه در این مرورگر می‌ماند",
       "ps": "څه په دې براوزر کې پاتې کېږي",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8679,7 +9915,10 @@
       "en": "Your language choice, saved scholarships, and a copy of your plans so they work without a connection. Clearing your browser data removes them from this device.",
       "fa": "انتخاب زبان، بورسیه‌های ذخیره‌شده و نسخه‌ای از پلان‌های شما تا بدون اتصال هم کار کنند. پاک کردن داده‌های مرورگر آن‌ها را از این دستگاه حذف می‌کند.",
       "ps": "ستاسو د ژبې انتخاب، ساتل شوي بورسونه او ستاسو د پلانونو کاپي، څو له اړیکې پرته هم کار وکړي. د براوزر د معلوماتو پاکول یې له دې وسیلې لرې کوي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8700,7 +9939,10 @@
       "en": "Scholarship pages you ask BursYar to read",
       "fa": "صفحه‌های بورسیه که از بورس‌یار می‌خواهید بخواند",
       "ps": "د بورسونو هغه پاڼې چې له بورس‌یار یې لوستل غواړئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8721,7 +9963,10 @@
       "en": "The BursYar server opens the public web address you enter and returns its text to you. Your documents are not sent to that website.",
       "fa": "سرور بورس‌یار نشانی عمومی را که وارد می‌کنید باز می‌کند و متن آن را به شما نشان می‌دهد. سندهای شما به آن وب‌سایت فرستاده نمی‌شود.",
       "ps": "د بورس‌یار سرور هغه عامه پته پرانیزي چې تاسو یې لیکئ او متن یې تاسو ته ښيي. ستاسو اسناد هغه وېب‌پاڼې ته نه لېږل کېږي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8742,7 +9987,10 @@
       "en": "Services that run BursYar",
       "fa": "سرویس‌هایی که بورس‌یار را اجرا می‌کنند",
       "ps": "هغه خدمتونه چې بورس‌یار چلوي",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8763,7 +10011,10 @@
       "en": "Google Firebase provides sign-in. Vercel serves the website, Render runs the server, and private records are kept in a database on Supabase or on the server’s own disk. These services can process technical data such as your network address.",
       "fa": "Google Firebase ورود را فراهم می‌کند. Vercel وب‌سایت را ارائه می‌کند، Render سرور را اجرا می‌کند و سوابق خصوصی در پایگاه دادهٔ Supabase یا روی دیسک خود سرور نگه‌داری می‌شود. این سرویس‌ها ممکن است داده‌های فنی مانند نشانی شبکهٔ شما را پردازش کنند.",
       "ps": "Google Firebase ننوتل برابروي. Vercel وېب‌پاڼه وړاندې کوي، Render سرور چلوي او شخصي ریکارډونه د Supabase په ډېټابېس یا د سرور پر خپل ډیسک ساتل کېږي. دا خدمتونه ښايي تخنیکي معلومات لکه ستاسو د شبکې پته پروسس کړي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8784,7 +10035,10 @@
       "en": "Your choices",
       "fa": "انتخاب‌های شما",
       "ps": "ستاسو انتخابونه",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8805,7 +10059,10 @@
       "en": "In Account settings you can download a copy of your data or delete it. Deletion removes your profile, documents, plans, saved scholarships and verification requests from the BursYar database. It does not delete your sign-in account.",
       "fa": "در تنظیمات حساب می‌توانید نسخه‌ای از داده‌های خود را دانلود یا آن‌ها را حذف کنید. حذف، پروفایل، سندها، پلان‌ها، بورسیه‌های ذخیره‌شده و درخواست‌های تأیید را از پایگاه دادهٔ بورس‌یار پاک می‌کند، اما حساب ورود شما را حذف نمی‌کند.",
       "ps": "د حساب په تنظیماتو کې د خپلو معلوماتو کاپي ډاونلوډ کولی یا یې ړنګولی شئ. ړنګول ستاسو پروفایل، اسناد، پلانونه، ساتل شوي بورسونه او د تایید غوښتنې د بورس‌یار له ډېټابېس لرې کوي، خو ستاسو د ننوتلو حساب نه ړنګوي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8826,7 +10083,10 @@
       "en": "Who is responsible for BursYar, and how to contact them",
       "fa": "چه کسی مسئول بورس‌یار است و چگونه می‌توان با او تماس گرفت",
       "ps": "د بورس‌یار مسوول څوک دی او اړیکه ورسره څنګه نیول کېږي",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8847,7 +10107,10 @@
       "en": "How long information and backups are kept",
       "fa": "معلومات و نسخه‌های پشتیبان چه مدت نگه‌داری می‌شوند",
       "ps": "معلومات او ملاتړي کاپي تر څه مودې ساتل کېږي",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8868,7 +10131,10 @@
       "en": "The legal basis for using your information, and the rules for students under 18",
       "fa": "مبنای حقوقی استفاده از معلومات شما و قواعد مربوط به دانشجویان زیر ۱۸ سال",
       "ps": "ستاسو د معلوماتو د کارولو حقوقي بنسټ او له ۱۸ کلونو کم عمره زده‌کوونکو لپاره قواعد",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8889,7 +10155,10 @@
       "en": "Which countries your information is processed in",
       "fa": "معلومات شما در کدام کشورها پردازش می‌شود",
       "ps": "ستاسو معلومات په کومو هېوادونو کې پروسس کېږي",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8910,7 +10179,10 @@
       "en": "How to delete the sign-in account itself",
       "fa": "چگونه می‌توان خود حساب ورود را حذف کرد",
       "ps": "پخپله د ننوتلو حساب څنګه ړنګېدلی شي",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8931,7 +10203,10 @@
       "en": "Terms of Service",
       "fa": "شرایط استفاده",
       "ps": "د کارولو شرطونه",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8952,7 +10227,10 @@
       "en": "This page describes what BursYar does and does not do.",
       "fa": "این صفحه توضیح می‌دهد که بورس‌یار چه کاری می‌کند و چه کاری نمی‌کند.",
       "ps": "دا پاڼه تشریح کوي چې بورس‌یار څه کوي او څه نه کوي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8973,7 +10251,10 @@
       "en": "What BursYar is",
       "fa": "بورس‌یار چیست",
       "ps": "بورس‌یار څه دی",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -8994,7 +10275,10 @@
       "en": "BursYar helps you read scholarship requirements and compare them with information you provide. It does not award scholarships, submit applications or decide admission.",
       "fa": "بورس‌یار کمک می‌کند شرایط بورسیه را بخوانید و با معلوماتی که خودتان می‌دهید مقایسه کنید. بورس‌یار بورسیه نمی‌دهد، درخواست ارسال نمی‌کند و دربارهٔ پذیرش تصمیم نمی‌گیرد.",
       "ps": "بورس‌یار مرسته کوي چې د بورس شرطونه ولولئ او له هغو معلوماتو سره یې پرتله کړئ چې تاسو یې ورکوئ. بورس‌یار بورس نه ورکوي، غوښتنلیک نه لېږي او د منلو پرېکړه نه کوي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9015,7 +10299,10 @@
       "en": "Check the official source",
       "fa": "منبع رسمی را بررسی کنید",
       "ps": "رسمي سرچینه وګورئ",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9036,7 +10323,10 @@
       "en": "Deadlines and requirements can change. Always confirm them on the official website before you apply. A result marked unknown means that BursYar does not have enough evidence.",
       "fa": "مهلت‌ها و شرایط ممکن است تغییر کنند. پیش از درخواست، همیشه آن‌ها را در وب‌سایت رسمی تأیید کنید. نتیجهٔ «نامشخص» یعنی بورس‌یار شواهد کافی ندارد.",
       "ps": "نېټې او شرطونه بدلېدلی شي. له غوښتنې مخکې یې تل په رسمي وېب‌پاڼه کې تایید کړئ. د «نامعلوم» پایله دا مانا لري چې بورس‌یار کافي شواهد نه لري.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9057,7 +10347,10 @@
       "en": "Your information",
       "fa": "معلومات شما",
       "ps": "ستاسو معلومات",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9078,7 +10371,10 @@
       "en": "Add only information about yourself, or that you are allowed to use. You are responsible for checking text that was read from a document.",
       "fa": "فقط معلومات خودتان یا معلوماتی را که اجازهٔ استفاده از آن را دارید وارد کنید. بررسی متنی که از سند خوانده شده بر عهدهٔ شماست.",
       "ps": "یوازې خپل معلومات یا هغه معلومات ور زیات کړئ چې د کارولو اجازه یې لرئ. له سند څخه د لوستل شوي متن کتل ستاسو مسوولیت دی.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9099,7 +10395,10 @@
       "en": "Fair use",
       "fa": "استفادهٔ منصفانه",
       "ps": "منصفانه کارونه",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9120,7 +10419,10 @@
       "en": "BursYar limits how many requests an account can make in a short time, so the service stays available to everyone. Do not try to open another person’s records or disrupt the service.",
       "fa": "بورس‌یار شمار درخواست‌های هر حساب در زمان کوتاه را محدود می‌کند تا سرویس برای همه در دسترس بماند. برای باز کردن سوابق دیگران یا مختل کردن سرویس تلاش نکنید.",
       "ps": "بورس‌یار په لنډ وخت کې د هر حساب د غوښتنو شمېر محدودوي، څو خدمت ټولو ته پاتې شي. د بل چا د ریکارډونو د پرانیستلو یا د خدمت د ګډوډولو هڅه مه کوئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9141,7 +10443,10 @@
       "en": "Beta service",
       "fa": "سرویس آزمایشی",
       "ps": "ازمېښتي خدمت",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9162,7 +10467,10 @@
       "en": "The service can be changed, paused or returned to invitation-only access. Download a copy of anything you need to keep.",
       "fa": "این سرویس ممکن است تغییر کند، متوقف شود یا دوباره فقط با دعوت در دسترس باشد. از هر چیزی که لازم دارید نسخه‌ای دانلود کنید.",
       "ps": "دا خدمت بدلېدلی، درېدلی یا بېرته یوازې د بلنې له مخې کېدلی شي. د هر هغه څه کاپي ډاونلوډ کړئ چې ورته اړتیا لرئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9183,7 +10491,10 @@
       "en": "The name and address of the operator",
       "fa": "نام و نشانی گردانندهٔ سرویس",
       "ps": "د چلوونکي نوم او پته",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9204,7 +10515,10 @@
       "en": "The law that applies, and how disputes are handled",
       "fa": "قانون حاکم و شیوهٔ رسیدگی به اختلاف",
       "ps": "پلي کېدونکی قانون او د شخړو د حل لاره",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9225,7 +10539,10 @@
       "en": "Limits of responsibility",
       "fa": "حدود مسئولیت",
       "ps": "د مسوولیت حدونه",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9246,7 +10563,10 @@
       "en": "Minimum age and guardian consent",
       "fa": "حداقل سن و رضایت سرپرست",
       "ps": "لږ تر لږه عمر او د سرپرست رضایت",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9267,7 +10587,10 @@
       "en": "How accounts can be suspended or closed",
       "fa": "شیوهٔ تعلیق یا بستن حساب‌ها",
       "ps": "حسابونه څنګه ځنډول یا تړل کېږي",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9288,7 +10611,10 @@
       "en": "This round is closed. The record is kept for reference; it is not an open opportunity.",
       "fa": "این دور بسته شده است. این مورد فقط برای مراجعه نگه داشته شده و فرصت باز نیست.",
       "ps": "دا پړاو بند شوی دی. دا یوازې د معلوماتو لپاره ساتل شوی او پرانیستی فرصت نه دی.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9309,7 +10635,10 @@
       "en": "Not available for assessment now",
       "fa": "اکنون برای ارزیابی در دسترس نیست",
       "ps": "اوس د ارزونې لپاره نشته",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9330,7 +10659,10 @@
       "en": "The application deadline has passed.",
       "fa": "مهلت درخواست گذشته است.",
       "ps": "د غوښتنلیک وروستۍ نېټه تېره شوې ده.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9351,7 +10683,10 @@
       "en": "Our reading of the official page is out of date. This does not mean the scholarship has closed; check the official page.",
       "fa": "بازبینی ما از صفحهٔ رسمی کهنه شده است. این به معنی بسته شدن بورسیه نیست؛ صفحهٔ رسمی را ببینید.",
       "ps": "د رسمي پاڼې زموږ کتنه زړه شوې ده. دا د بورس د بندېدو معنا نه لري؛ رسمي پاڼه وګورئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9372,7 +10707,10 @@
       "en": "The Afghanistan country page opened as “not found” on 24 December 2026. When it was last readable, on 16 December 2026, it said the programme in Afghanistan was closed.",
       "fa": "صفحهٔ افغانستان در ۲۴ دسمبر ۲۰۲۶ پیدا نشد. آخرین بار که این صفحه باز شد، در ۱۶ دسمبر ۲۰۲۶، نوشته بود که برنامه در افغانستان بسته است.",
       "ps": "د افغانستان پاڼه د ۲۰۲۶ کال د ډسمبر په ۲۴ ونه موندل شوه. وروستی ځل چې دا پاڼه خلاصه شوه، د ۲۰۲۶ کال د ډسمبر په ۱۶، لیکلي یې وو چې په افغانستان کې پروګرام بند دی.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9393,7 +10731,10 @@
       "en": "The deadline for international applicants was extended to 12:00 noon on 1 December 2026 and has passed.",
       "fa": "مهلت متقاضیان بین‌المللی تا ساعت ۱۲ ظهر ۱ دسمبر ۲۰۲۶ تمدید شد و گذشته است.",
       "ps": "د نړیوالو غوښتونکو وروستۍ نېټه د ۲۰۲۶ کال د ډسمبر د ۱ د غرمې تر ۱۲ بجو وغځول شوه او تېره شوې ده.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9414,7 +10755,10 @@
       "en": "The page prints 15 January 2027, but its search description still says 3 January. Confirm the date with the school, or apply before 3 January.",
       "fa": "در صفحه ۱۵ جنوری ۲۰۲۷ نوشته شده، اما توضیح جستجوی آن هنوز ۳ جنوری را نشان می‌دهد. تاریخ را از دانشگاه بپرسید یا پیش از ۳ جنوری درخواست دهید.",
       "ps": "په پاڼه کې د ۲۰۲۷ کال د جنوري ۱۵ لیکل شوې، خو د لټون تشریح یې لا هم د جنوري ۳ ښيي. نېټه له پوهنتون سره تایید کړئ، یا د جنوري تر ۳ مخکې غوښتنلیک ورکړئ.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9435,7 +10779,10 @@
       "en": "The page says applications are taken between 15 September and 15 January, 11:59pm Eastern Standard Time. It prints no year.",
       "fa": "صفحه می‌گوید درخواست‌ها از ۱۵ سپتمبر تا ۱۵ جنوری، ساعت ۱۱:۵۹ شب به وقت شرق امریکا، پذیرفته می‌شود. سال نوشته نشده است.",
       "ps": "پاڼه وايي غوښتنلیکونه د سپټمبر له ۱۵ څخه د جنوري تر ۱۵، د امریکا د ختیځ په وخت د شپې تر ۱۱:۵۹ پورې منل کېږي. کال نه دی لیکل شوی.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9456,7 +10803,10 @@
       "en": "The page lists 1 January (Early Decision II) and 5 January (Regular Decision), 11:59pm EST. It prints no year.",
       "fa": "صفحه ۱ جنوری (Early Decision II) و ۵ جنوری (Regular Decision)، ساعت ۱۱:۵۹ شب به وقت شرق امریکا، را نشان می‌دهد. سال نوشته نشده است.",
       "ps": "پاڼه د جنوري ۱ (Early Decision II) او د جنوري ۵ (Regular Decision)، د امریکا د ختیځ په وخت د شپې ۱۱:۵۹ ښيي. کال نه دی لیکل شوی.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",
@@ -9477,7 +10827,10 @@
       "en": "The page says the Fall 2027 application is not yet available. The Spring 2027 MBA priority deadline was 1 October 2026; later applications may still be considered until the group is full.",
       "fa": "صفحه می‌گوید فورم خزان ۲۰۲۷ هنوز در دسترس نیست. مهلت اولویت MBA بهار ۲۰۲۷ در ۱ اکتوبر ۲۰۲۶ بود؛ درخواست‌های بعدی شاید تا پر شدن گروه بررسی شوند.",
       "ps": "پاڼه وايي د ۲۰۲۷ مني غوښتنلیک لا نشته. د ۲۰۲۷ پسرلي د MBA د لومړیتوب نېټه د ۲۰۲۶ کال د اکتوبر ۱ وه؛ وروستي غوښتنلیکونه ښايي د ډلې تر ډکېدو پورې وکتل شي.",
-      "proposed": "",
+      "proposals": {
+        "fa": "",
+        "ps": ""
+      },
       "explanation": "",
       "policyOwnerRequired": "YES",
       "registryStatus": "PENDING",

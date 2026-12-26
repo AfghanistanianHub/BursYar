@@ -3,7 +3,7 @@
 // or machine-filled rows while accepting a fully completed human fixture.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildModel, parseTsv, validatePacket, exportPackets} from '../scripts/mission05-localization-workflow.mjs';
+import {buildModel, parseTsv, validatePacket, exportPackets, packetFor} from '../scripts/mission05-localization-workflow.mjs';
 
 const now = Date.parse('2026-12-26T12:00:00Z');
 
@@ -83,6 +83,38 @@ test('validator rejects machine reviewers, missing attestation, partial rows and
     language: 'fa', model, now,
   });
   assert.ok(drift.errors.some(error => error.rowId === driftRow.row_id && error.code === 'placeholder_drift'));
+});
+
+test('proposal text follows the packet language for Dari and Pashto', () => {
+  const base = buildModel();
+  const canonical = base.rows.find(row => row.kind === 'canonical');
+  const supplement = base.rows.find(row => row.kind === 'supplement');
+  assert.ok(canonical && supplement);
+  const fixtures = [
+    {row: canonical, kind: 'canonical', fa: 'پیشنهاد دری', ps: 'د پښتو وړاندیز', explanation: 'Canonical proposals for both languages'},
+    {row: supplement, kind: 'supplement', fa: 'پیشنهاد دری دوهم', ps: 'دوهم پښتو وړاندیز', explanation: 'Supplement proposals for both languages'},
+  ];
+  const notes = {
+    entries: Object.fromEntries(fixtures.map(fixture => [
+      `${fixture.row.source}::${fixture.row.key}`,
+      {
+        context: `${fixture.kind} proposal fixture`,
+        proposals: {fa: fixture.fa, ps: fixture.ps},
+        explanation: fixture.explanation,
+      },
+    ])),
+  };
+  const model = buildModel({notes});
+  for (const fixture of fixtures) {
+    const modelRow = model.rows.find(row => row.row_id === fixture.row.row_id);
+    assert.deepEqual(modelRow.proposals, {fa: fixture.fa, ps: fixture.ps});
+    const faRow = parseTsv(packetFor(model, fixture.kind, 'fa').text).rows.find(row => row.row_id === fixture.row.row_id);
+    const psRow = parseTsv(packetFor(model, fixture.kind, 'ps').text).rows.find(row => row.row_id === fixture.row.row_id);
+    assert.equal(faRow.proposed_translation, fixture.fa);
+    assert.equal(psRow.proposed_translation, fixture.ps);
+    assert.equal(faRow.proposal_explanation, fixture.explanation);
+    assert.equal(psRow.proposal_explanation, fixture.explanation);
+  }
 });
 
 test('a fully completed human fixture passes and policy rows require owner approval', () => {

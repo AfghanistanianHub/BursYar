@@ -78,10 +78,9 @@ function batchesFor(rows, prefix) {
   return map;
 }
 
-export function buildModel() {
+export function buildModel({notes = readJson(NOTES)} = {}) {
   const registry = readJson(CANONICAL);
   const supplement = readJson(SUPPLEMENT);
-  const notes = readJson(NOTES);
   const entries = notes.entries ?? {};
   const canonicalRows = registry.pendingStrings ?? [];
   const supplementRows = supplement.pendingStrings ?? [];
@@ -89,7 +88,7 @@ export function buildModel() {
   const supplementBatches = batchesFor(supplementRows, 'S');
   const make = (kind, rows, batches, prefix) => rows.map((row, index) => {
     const note = entries[`${row.source}::${row.key}`] ?? {};
-    const decisionKey = kind === 'supplement' ? 'ps' : 'ps';
+    const proposals = note.proposals ?? {};
     return {
       row_id: `${prefix}-${String(index + 1).padStart(3, '0')}`,
       kind,
@@ -102,7 +101,10 @@ export function buildModel() {
       en: row.en,
       fa: row.fa,
       ps: row.ps,
-      proposed: row[decisionKey] && note.proposals?.[decisionKey] ? note.proposals[decisionKey] : '',
+      proposals: {
+        fa: row.fa && proposals.fa ? proposals.fa : '',
+        ps: row.ps && proposals.ps ? proposals.ps : '',
+      },
       explanation: note.explanation ?? '',
       policyOwnerRequired: POLICY_SOURCES.has(row.source) ? 'YES' : 'NO',
       registryStatus: row.status ?? 'PENDING',
@@ -131,15 +133,14 @@ export function buildModel() {
   };
 }
 
-function packetFor(model, kind, language) {
+export function packetFor(model, kind, language) {
   const label = language === 'fa' ? 'Dari' : 'Pashto';
   const rows = model.rows.filter(row => row.kind === kind);
-  const languageKey = language;
   const lines = [HEADERS.join('\t')];
   for (const row of rows) {
     lines.push([
       row.row_id, row.batch, row.priority, row.row_sha256, row.source, row.key,
-      row.ui_context, row.en, row[languageKey], row.proposed, row.explanation,
+      row.ui_context, row.en, row[language], row.proposals?.[language] ?? '', row.explanation,
       row.policyOwnerRequired, '', '', '', '', '', '', '', '',
     ].map(sanitize).join('\t'));
   }
