@@ -101,6 +101,12 @@ test('M42 uncertain detection stays in review and manual override works', () => 
   assert.equal(ambiguousManual.reason, 'clear');
   assert.equal(ambiguousManual.detected, 'fas');
 
+  const ambiguousMixed = detectOcrLanguage(ARABIC_UNMARKED.join('\n'), {selection: 'mixed', confidence: 92});
+  assert.equal(ambiguousMixed.mode, 'manual');
+  assert.equal(ambiguousMixed.uncertain, true, 'mixed choice cannot resolve unmarked Arabic by itself');
+  assert.equal(ambiguousMixed.reason, 'ambiguous_language');
+  assert.equal(ambiguousMixed.detected, 'fas+pus');
+
   const englishUnderDariModel = detectOcrLanguage(ENGLISH_TRANSCRIPT.join('\n'), {selection: 'fas', confidence: 92});
   assert.equal(englishUnderDariModel.uncertain, true);
   assert.equal(englishUnderDariModel.reason, 'script_mismatch');
@@ -237,6 +243,15 @@ test('M42 uncertain detection adds a review warning, keeps legacy results unchan
   const legacy = await extractWith(['Degree: master'], {legacy: true});
   assert.deepEqual(legacy.result, {text: 'Degree: master', method: 'local_image_ocr'});
   assert.deepEqual(legacy.workers, ['eng+fas+pus']);
+});
+
+test('M42 manual language choice keeps medium-confidence numeric OCR for student review', async () => {
+  const manual = await extractWith(['3.4/4'], {ocrLanguage: 'eng', confidence: 70});
+  assert.equal(manual.result.text, '3.4/4');
+  assert.deepEqual(manual.workers, ['eng']);
+  assert.equal(manual.result.review.pages[0].status, 'review');
+  const auto = await extractWith(['3.4/4'], {ocrLanguage: 'auto', confidence: 70}).catch(error => error);
+  assert.equal(auto.code, 'emptyFile', 'automatic mode still rejects doubtful number-only noise');
 });
 
 test('M42 medium-confidence stray marks stay unreadable so manual fallback is offered', () => {

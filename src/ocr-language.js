@@ -94,6 +94,7 @@ export function detectOcrLanguage(text, {selection = DEFAULT_OCR_LANGUAGE, confi
 
   let arabicLanguages = [];
   let arabicAmbiguous = false;
+  let manualMixedArabic = false;
   if (arabicPresent) {
     const strongPashto = pashtoScore >= 2;
     const strongDari = dariScore >= 2;
@@ -111,6 +112,12 @@ export function detectOcrLanguage(text, {selection = DEFAULT_OCR_LANGUAGE, confi
     if (arabicAmbiguous && selected.mode === 'manual') {
       arabicLanguages = selected.languages.filter(language => language !== 'eng');
     }
+    // Choosing "mixed" (or an explicit fas+pus combination) does not resolve
+    // which Arabic language the text is; keep that doubt visible in review.
+    if (arabicAmbiguous && selected.mode === 'manual'
+      && selected.languages.includes('fas') && selected.languages.includes('pus')) {
+      manualMixedArabic = true;
+    }
   }
 
   const languages = [];
@@ -127,7 +134,7 @@ export function detectOcrLanguage(text, {selection = DEFAULT_OCR_LANGUAGE, confi
     }
   }
   const lowConfidence = typeof confidence === 'number' && Number.isFinite(confidence) && confidence < 70;
-  const ambiguous = selected.mode === 'auto' && arabicPresent && arabicAmbiguous;
+  const ambiguous = arabicPresent && arabicAmbiguous && (selected.mode === 'auto' || manualMixedArabic);
   const shortText = selected.mode === 'auto' && letters < 8;
   if (mismatch) return result(languages, true, 'script_mismatch');
   if (ambiguous) return result(languages, true, 'ambiguous_language');

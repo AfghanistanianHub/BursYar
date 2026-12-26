@@ -177,7 +177,7 @@ async function runOcrOnInput(worker,input,selection,wait,options={}){
 async function recognizeBest(worker,input,selection,wait,{mode='standard'},owned){
  const recognize=async(psm,target=input)=>{
   const result=await wait.step(()=>psm?worker.recognize(target,{tessedit_pageseg_mode:psm}):worker.recognize(target),STALLED_READ_MS);
-  const outcome=buildOcrOutcome(result?.data??{});
+  const outcome=buildOcrOutcome(result?.data??{},{selectionMode:selection.mode});
   // Only results in the coordinates of the final page image can be compared
   // with its lines of print.
   if(target===currentInput)outcomes.push(outcome);

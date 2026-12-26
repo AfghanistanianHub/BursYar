@@ -299,12 +299,16 @@ export function collectOcrLines(data) {
 // when the reader is confident overall, at least one number or short word.
 const WORD = /\p{L}{3,}/u;
 const SHORT_TOKEN = /[\p{L}\p{N}]{2}|\p{N}[.٫/]\p{N}/u;
-function hasReadableText(data, text, confidence, lines) {
+function hasReadableText(data, text, confidence, lines, {strict = true} = {}) {
   if (!SHORT_TOKEN.test(text)) return false;
   // A confident page, or a confident number/short token, is readable. Below
-  // that, require a believable word: auto mode's combined models can turn a
-  // faded illegible scan into a mix of stray marks and low-confidence scraps.
-  if (confidence === null || confidence >= 80) return true;
+  // that, auto mode requires a believable word because its combined models can
+  // turn a faded illegible scan into stray marks. A manual language choice
+  // keeps the legacy medium-confidence threshold so the student can inspect
+  // the chosen reading.
+  const highConfidence = strict ? 80 : 60;
+  const wordConfidence = strict ? 60 : 50;
+  if (confidence === null || confidence >= highConfidence) return true;
   const words = [];
   const add = line => { for (const word of Array.isArray(line?.words) ? line.words : []) words.push(word); };
   for (const block of Array.isArray(data?.blocks) ? data.blocks : []) {
@@ -313,10 +317,10 @@ function hasReadableText(data, text, confidence, lines) {
     }
   }
   if (!words.length) for (const line of Array.isArray(data?.lines) ? data.lines : []) add(line);
-  return (words.length ? words : lines).some(item => WORD.test(String(item.text ?? '')) && (item.confidence ?? 0) >= 60);
+  return (words.length ? words : lines).some(item => WORD.test(String(item.text ?? '')) && (item.confidence ?? 0) >= wordConfidence);
 }
 
-export function buildOcrOutcome(data, {lowConfidenceThreshold = 75} = {}) {
+export function buildOcrOutcome(data, {lowConfidenceThreshold = 75, selectionMode = 'auto'} = {}) {
   const rawText = typeof data?.text === 'string' ? data.text : '';
   const confidence = typeof data?.confidence === 'number' && Number.isFinite(data.confidence) ? data.confidence : null;
   const lines = collectOcrLines(data);
@@ -334,7 +338,7 @@ export function buildOcrOutcome(data, {lowConfidenceThreshold = 75} = {}) {
     lines,
     lowConfidenceLines,
     empty: !text.trim(),
-    readable: rich ? hasReadableText(data, text, confidence, lines) : !!text.trim(),
+    readable: rich ? hasReadableText(data, text, confidence, lines, {strict: selectionMode !== 'manual'}) : !!text.trim(),
     words: text.trim() ? text.trim().split(/\s+/u).filter(Boolean).length : 0
   };
 }
