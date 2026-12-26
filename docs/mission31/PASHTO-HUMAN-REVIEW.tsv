@@ -370,3 +370,4 @@ src/scan-recovery-copy.js	warnings.numbers_disagree	Not recorded in the registry
 src/scan-recovery-copy.js	warnings.numbers_unclear	Not recorded in the registry	Some numbers on this page were hard to read. Check the lines listed below first.	د دې پاڼې د ځینو شمېرو لوستل ستونزمن وو. لومړی لاندې لیست شوې کرښې وګورئ.			standard	PENDING_HUMAN_REVIEW		
 src/scan-recovery-copy.js	warnings.missed_lines	Not recorded in the registry	Some printed lines may be missing from this text. Compare it with the original page and add what is missing.	ښايي ځینې چاپ شوې کرښې په دې متن کې نه وي. له اصلي پاڼې سره یې پرتله کړئ او پاتې برخې ورزیاتې کړئ.			standard	PENDING_HUMAN_REVIEW		
 src/scan-recovery-copy.js	shadow	Not recorded in the registry	shadow removal	د سیوري لرې کول			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	ocrLanguageAuto	Not recorded in the registry	Detect automatically	اتوماتیک تشخیص			standard	PENDING_HUMAN_REVIEW		

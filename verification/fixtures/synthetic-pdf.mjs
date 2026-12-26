@@ -131,7 +131,7 @@ export function multiPagePdf(pages) {
     if (image && (!image.bytes || !Number.isFinite(image.width) || !Number.isFinite(image.height) || image.width <= 0 || image.height <= 0)) {
       throw Error('Invalid synthetic PDF page');
     }
-    const entry = {lines, image, rect: page?.rect ?? null, invisibleText: page?.invisibleText === true, pageId: next++, contentId: next++};
+    const entry = {lines, image, rect: page?.rect ?? null, mediaBox: page?.mediaBox, invisibleText: page?.invisibleText === true, pageId: next++, contentId: next++};
     if (image) entry.imageId = next++;
     return entry;
   });
@@ -162,7 +162,7 @@ export function multiPagePdf(pages) {
     }
     resources += ' >>';
     objects.set(entry.contentId, pdfStream('', latin1(parts.join('\n'))));
-    objects.set(entry.pageId, latin1(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 612 792] /Resources ${resources} /Contents ${entry.contentId} 0 R >>`));
+    objects.set(entry.pageId, latin1(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [${(entry.mediaBox ?? [0, 0, 612, 792]).join(' ')}] /Resources ${resources} /Contents ${entry.contentId} 0 R >>`));
   }
   const chunks = [latin1('%PDF-1.4\n')];
   let offset = chunks[0].length;

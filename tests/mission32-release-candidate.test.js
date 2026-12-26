@@ -11,8 +11,8 @@ const registry = JSON.parse(read('docs/TRANSLATION-REVIEW.json'));
 const rows = registry.pendingStrings;
 const manifest = JSON.parse(read('docs/mission31/TRANSLATION-RECONCILIATION.json'));
 
-test('the reconciled translation registry has 371 pending rows and no human approval', () => {
-  assert.equal(rows.length, 371);
+test('the reconciled translation registry has 372 pending rows and no human approval', () => {
+  assert.equal(rows.length, 372);
   assert.equal(registry.status, 'PENDING_HUMAN_REVIEW');
   assert.deepEqual(registry.reviewers, []);
   assert.equal(rows.filter(row => (row.status ?? 'PENDING') !== 'PENDING').length, 0);
@@ -35,17 +35,17 @@ test('homeCopy.instrument.paperAria is registered verbatim and stays pending rev
   assert.doesNotMatch(row.ps, /دانشگاه/);
 });
 
-test('generated reconciliation and both human-review worksheets match the 371-row registry', () => {
-  assert.equal(manifest.registry.registeredPending, 371);
+test('generated reconciliation and both human-review worksheets match the 372-row registry', () => {
+  assert.equal(manifest.registry.registeredPending, 372);
   assert.equal(manifest.registry.approved, 0);
-  assert.equal(manifest.review.workbookRows, 371);
+  assert.equal(manifest.review.workbookRows, 372);
   assert.equal(manifest.review.humanDecisions, 0);
   assert.equal(manifest.registeredRowsVerified, true);
   assert.deepEqual(manifest.registeredRowProblems, []);
   assert.equal(manifest.unregisteredFindings.unregistered, 0);
   for (const file of ['docs/mission31/DARI-HUMAN-REVIEW.tsv', 'docs/mission31/PASHTO-HUMAN-REVIEW.tsv']) {
     const lines = read(file).replace(/\n$/, '').split('\n');
-    assert.equal(lines.length, 372, `${file}: header plus 371 rows`);
+    assert.equal(lines.length, 373, `${file}: header plus 372 rows`);
     const header = lines[0].split('\t');
     assert.deepEqual(header.slice(-3), ['Reviewer decision', 'Reviewer identity', 'Reviewer timestamp']);
     for (const line of lines.slice(1)) {

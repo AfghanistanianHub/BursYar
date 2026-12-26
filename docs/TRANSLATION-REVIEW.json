@@ -3058,6 +3058,15 @@
       "ps": "د سیوري لرې کول",
       "status": "PENDING",
       "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "ocrLanguageAuto",
+      "en": "Detect automatically",
+      "fa": "تشخیص خودکار",
+      "ps": "اتوماتیک تشخیص",
+      "status": "PENDING",
+      "addedInMission42": true
     }
   ],
   "checks": [
@@ -3081,7 +3090,8 @@
     "Review Mission 24 PDF page-selection, partial-extraction, progress, cancellation, page-provenance and legacy-backend-limit strings in English, Dari and Pashto; they stay PENDING fluent human review",
     "Review Mission 24 preview-edit provenance-cleared notice in English, Dari and Pashto; it stays PENDING fluent human review",
     "Mission 31 registered the Mission 27 erasure-confirmation, restricted-dashboard and authentication-cooldown copy that had shipped without a registry row; each new row carries addedInMission31 and is verified against its source file",
-    "Mission 32 registered homeCopy.instrument.paperAria, the hero sample-transcript image's accessible name, as instrument.paperAria in src/home-copy.js; each new row carries addedInMission32 and is verified against its source file"
+    "Mission 32 registered homeCopy.instrument.paperAria, the hero sample-transcript image's accessible name, as instrument.paperAria in src/home-copy.js; each new row carries addedInMission32 and is verified against its source file",
+    "Mission 42 registered ocrLanguageAuto, the automatic document-language choice, in src/documents.js; the row carries addedInMission42 and is verified against its source file"
   ],
   "approvalRule": "An authorized fluent human must supply reviewer identity, timestamp and specific output digest before marking reviewed. Automated tests never approve translations."
 }
