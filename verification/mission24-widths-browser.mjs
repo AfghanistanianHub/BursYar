@@ -56,6 +56,7 @@ try{
    const doc=documents.upload(uid,{text,mime:'text/plain',consent:true,extractionMethod:'local_pdf_text_or_ocr',pageProvenance:provenance});
    const context=await browser.newContext({viewport:{width,height:width<=430?844:900}});
    await context.addInitScript(value=>{try{localStorage.setItem('bursyar-language',value);}catch{}},language);
+   await context.addInitScript(()=>{try{localStorage.setItem('bursyar-document-advanced','open');}catch{}});
    const page=await context.newPage();
    const errors=[];
    page.on('pageerror',error=>errors.push(error.message));

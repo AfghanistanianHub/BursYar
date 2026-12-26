@@ -69,6 +69,7 @@ try{
   const context=await browser.newContext({viewport:{width:1280,height:900}});
   contexts.push(context);
   const page=await context.newPage();
+  await context.addInitScript(()=>{try{localStorage.setItem('bursyar-document-advanced','open');}catch{}});
   await page.route('**/src/auth.js',route=>route.fulfill({contentType:'text/javascript',body:authMock(uid)}));
   await page.route('**/api/**',async route=>{
    const request=route.request();

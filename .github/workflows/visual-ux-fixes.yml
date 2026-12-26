@@ -1,0 +1,33 @@
+name: Visual and UX checks
+# The 26 Dec 2026 visual audit fixes, measured in English, Dari and Pashto at
+# 320, 390, 768 and 1440 px. Screenshots of every annotated screen are kept as
+# an artifact for review. Signed out, no network inference, no secrets.
+on:
+  pull_request:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual-ux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --global npm@11.9.0 --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: node verification/visual-ux-fixes-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-ux-screenshots
+          path: verification/artifacts/visual-fixes/
+          retention-days: 14

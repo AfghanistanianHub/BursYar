@@ -27,10 +27,10 @@ export const analysisWorkspaceCopy={
   stages:['سرچینه','شرایط','شواهد','استدلال','بل ګامونه'],
   sourceTitle:'رسمي سرچینه',retrieved:'د کتنې لپاره راوړل شوې',digest:'د سرچینې نښه (SHA-256)',openSource:'سرچینه پرانیزئ',syntheticSource:'فرضي سرچینه — ژوندۍ پاڼه نشته.',
   reqTitle:'شرایط',reqHint:'یو شرط وټاکئ چې په کاري ځای کې یې لاره روښانه شي.',
-  evTitle:'ستاسې شواهد',docTranscript:'د نمرو لنډیز',docIelts:'د IELTS پایله',confirm:'تایید',flag:'په نښه کول',flagged:'په نښه شو — له استدلال وویستل شو',confirmedNote:'وکتل شو — په استدلال کې شمېرل کېږي',
+  evTitle:'ستاسو شواهد',docTranscript:'د نمرو لنډیز',docIelts:'د IELTS پایله',confirm:'تایید',flag:'په نښه کول',flagged:'په نښه شو — له استدلال وویستل شو',confirmedNote:'وکتل شو — په استدلال کې شمېرل کېږي',
   reasonTitle:'د وړتوب استدلال',decided:'ټاکل شوي شرایط',summary:{met:'د بېلګې شرطونه پوره دي (نه دي تایید شوي)',not_met:'یو شرط نه دی پوره شوی',unknown:'لا نه دي څرګند'},
   words:{met:'پوره شو',not_met:'پوره نه شو',unknown:'نامعلوم'},
   reasons:{degree_comparison:'د لېسانس سند ټاکلی حد پوره کوي.',test_thresholds_met:'۷ نمره او ټول مهارتونه تر ۶٫۵ لوړ، د ۶٫۵ / ۶ حد پوره کوي.',gpa_comparison:'۳٫۲ معدل د ۳٫۵ تر حد ټیټ دی.',missing_exclusion_evidence:'د زده کړو د دوام په اړه هېڅ کتل شوی بیان نشته — نامعلوم دی او د پرېکړې لپاره کافي شواهد نشته.',exclusion_not_reported:'د زده کړو دوام نه دی راپور شوی.',fallback:'ټاکلی شرط له کتل شویو حقایقو سره پرتله شو.'},
-  factOrigin:{document_extracted:'سند',user_declared:'ستاسې وینا'},
+  factOrigin:{document_extracted:'سند',user_declared:'ستاسو وینا'},
   nextTitle:'لارموند — بل ګامونه',reset:'ننداره له سره پیل کړئ',quotedIn:'په سرچینه کې نقل شوی'}
 };;

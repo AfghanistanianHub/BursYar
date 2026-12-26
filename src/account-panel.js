@@ -12,8 +12,8 @@
 import {signIn,keepSignedIn,setKeepSignedIn,accountAction} from './auth.js';
 import {betaText} from './public-beta-copy.js';
 import {learnEnrollmentMode} from './enrollment-mode.js';
+import {setGoogleButtonContent} from './google-mark.js';
 import {legalRoutes,legalLinkCopy} from './legal-routes.js';
-import {isLegalTextApproved} from '../engine/legal-status.js';
 import {signInFailureMessage} from './auth-feedback.js';
 import {authText} from './auth-copy.js';
 import {emailProblem,passwordProblem,emailAuthProblem} from './auth-email.js';
@@ -170,7 +170,7 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
  const tabCreate = element('button', {type: 'button', 'data-mode': 'create', text: t.createTab});
  tabs.append(tabSignIn, tabCreate);
  const body = element('div', {class: 'bx-auth-body'});
- const google = element('button', {type: 'button', class: 'bx-auth-primary', text: t.google});
+ const google = setGoogleButtonContent(element('button', {type: 'button', class: 'bx-auth-primary'}), t.google);
  const keep = element('input', {type: 'checkbox', id: `${id}-keep`, checked: keepSignedIn()});
  keep.addEventListener('change', () => setKeepSignedIn(keep.checked));
  const keepLabel = element('label', {class: 'sign-in-keep', for: `${id}-keep`}, keep, element('span', {text: t.keep}), element('small', {text: t.keepNote}));
@@ -181,6 +181,8 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
 
  function showUnavailable(announce = true) {
   google.hidden = true;
+  // "or use your email" only makes sense under a visible Google button.
+  for (const divider of body.querySelectorAll('.bx-auth-or')) divider.hidden = true;
   if (!body.querySelector('.bx-auth-host-note')) {
    const note = element('p', {class: 'bx-auth-host-note', dir: 'auto', text: t.hostNote});
    google.after(note);
@@ -223,9 +225,8 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
 
  function legalNote() {
   const legal = legalLinkCopy[language] ?? legalLinkCopy.en;
-  const draft = isLegalTextApproved() ? '' : ` (${legal.draft})`;
   const links = ['privacy', 'terms'].map(page => {
-   const link = element('a', {href: legalRoutes[page], text: legal[page] + draft});
+   const link = element('a', {href: legalRoutes[page], text: legal[page]});
    // The page opens behind the dialog, so the dialog steps aside.
    link.addEventListener('click', () => { if (dialog?.open) dialog.close(); });
    return element('li', {}, link);

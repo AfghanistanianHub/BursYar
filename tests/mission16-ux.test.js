@@ -70,8 +70,14 @@ test('Mission 16: homepage removes decorative opportunity numbers, isolates nume
  for (const lang of ['en', 'fa', 'ps']) {
   const html = sampleShell(lang);
   assert.doesNotMatch(html, /editorial-opportunity-num/);
-  assert.match(html, /class="v0-story-count" dir="ltr"/);
-  assert.match(html, /class="v0-index" dir="ltr"/);
+  // Visual audit M4 (Dec 26): counts are written in words in the reading
+  // order of each language ("1 of 6", «۱ از ۶», «۱ له ۶»), so a right-to-left
+  // reader never sees "6 / 1". The ratio is still isolated from its neighbours
+  // (its own element) but no longer forced left-to-right.
+  const of = {en: 'of', fa: 'از', ps: 'له'}[lang];
+  assert.match(html, new RegExp(`class="v0-story-count"[^>]*>[^<]+ ${of} [^<]+<`));
+  assert.match(html, new RegExp(`class="v0-index">[^<]+ ${of} [^<]+<`));
+  assert.doesNotMatch(html, /class="v0-(story-count|index)"[^>]*>[^<]*\//);
   assert.match(html, /class="bx-nodoc-skip"/);
   assert.ok(html.includes(homeCopy[lang].workbench.noDocsAction));
   assert.ok(
