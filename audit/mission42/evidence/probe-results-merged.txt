@@ -1,0 +1,109 @@
+$ node accounts-http.mjs 
+PASS A uploads 201
+PASS B cannot read A's document 404
+PASS B cannot review A's document 404
+PASS B cannot delete A's document 404
+PASS B's list has nothing of A 200
+PASS B's export has nothing of A 200
+PASS u refused /api/documents 403 {"error":"Sign in with an approved account","code":"email_not_verified"}
+PASS u refused /api/export 403 {"error":"Sign in with an approved account","code":"email_not_verified"}
+PASS u refused /api/profile 403 {"error":"Sign in with an approved account","code":"email_not_verified"}
+PASS anon refused /api/documents 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS anon refused /api/export 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS anon refused /api/profile 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS wrongaud refused /api/documents 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS wrongaud refused /api/export 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS wrongaud refused /api/profile 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS nope refused /api/documents 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS nope refused /api/export 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS nope refused /api/profile 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS null refused /api/documents 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS null refused /api/export 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS null refused /api/profile 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS unverified cannot erase 403
+PASS A's export holds own source text 200 keys profile,documents,plans,issuerAuthenticated
+PASS A document still intact after B attempts 
+erase via DELETE 200 {"deleted":true}
+PASS A list empty after erase 200
+PASS erased text absent from database file bytes 73728 bytes
+PASS still absent after restart 200
+failures 0
+exit 0
+$ node edit-flag-store.mjs 
+unedited -> stored gpa uncertain: true origin document_extracted
+edited elsewhere (page ranges dropped by the browser) -> stored gpa uncertain: false origin document_extracted
+exit 0
+$ node edit-flag-ui.mjs jpg yes
+jpg edit=yes: preview=true chars=189 status=""
+  method local_image_ocr provenance false pending [["degree",true,true],["gpa",false,true],["languageTest",true,true]]
+  after acceptance, marked for checking: {"degree":true,"gpa":true,"languageTest":true}
+exit 0
+$ node edit-flag-ui.mjs pdf no
+pdf edit=no: preview=true chars=189 status=""
+  method local_pdf_text_or_ocr provenance true pending [["degree",true,true],["gpa",false,true],["languageTest",true,true]]
+  after acceptance, marked for checking: {"degree":true,"gpa":true,"languageTest":true}
+exit 0
+$ node edit-flag-ui.mjs pdf yes
+pdf edit=yes: preview=true chars=189 status=""
+  method local_pdf_text_or_ocr provenance false pending [["degree",true,false],["gpa",false,false],["languageTest",true,false]]
+  after acceptance, marked for checking: {"degree":true,"gpa":false,"languageTest":true}
+exit 0
+$ node hostile.mjs fakepng
+merged fakepng: preview=false chars=0 status="Local PDF/OCR extraction is unavailable or took too long. Check your connection, select fewer pages, or paste document text."
+  GPA lines in text: 0 | console []
+exit 0
+$ node hostile.mjs heic
+merged heic: preview=false chars=0 status="Invalid image file."
+  GPA lines in text: 0 | console []
+exit 0
+$ node hostile.mjs nulpad
+merged nulpad: preview=false chars=0 status="Invalid image file."
+  GPA lines in text: 0 | console []
+exit 0
+$ node hostile.mjs plainjpg
+merged plainjpg: preview=true chars=189 status=""
+  GPA lines in text: 1 | console []
+exit 0
+$ node hostile.mjs trailer
+merged trailer: preview=false chars=0 status="Invalid image file."
+  GPA lines in text: 0 | console []
+exit 0
+$ node hostile.mjs truncated
+merged truncated: preview=false chars=0 status="Invalid image file."
+  GPA lines in text: 0 | console []
+exit 0
+$ node pages2.mjs bigpage
+merged bigpage: preview=false chars=0 status="Image dimensions are unsupported."
+  GPA lines: 0
+exit 0
+$ node pages2.mjs corrupt
+merged corrupt: preview=true chars=380 status=""
+  GPA lines: 2
+  tab 1 document-review-tab "Page 1 · 95%" null Page 1 · 95% · Original page
+  tab 2 document-review-tab "Page 2 · 95%" null Page 2 · 95% · Original page
+  tab 3 document-review-tab "Page 3 ⚠" null Page 3 · Original page · Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers.
+  notes: Some pages need a careful check. Compare the extracted text with the original before saving. This text was read from a picture. A wrong digit can look right, so compare every number with the original page. | prov Extracted 3 of 3 pages (0 text layer, 3 OCR). 1 selected page returned no text and is left blank.
+exit 0
+$ node pages2.mjs toolong
+merged toolong: preview=false chars=0 status="Extracted text exceeds 48 KB. Select fewer pages, then try again."
+  GPA lines: 0
+exit 0
+$ node provenance.mjs merged
+merged: preview=true chars=189 status=""
+  screen: ["Text read locally from a PDF","This value came from OCR on its page. Compare it with the original page before accepting.","This value needed text normalization. Check the decimal point, digits and scale before accepting.","Extracted text can be wrong. Compare it with the original before accepting a value."]
+  method local_pdf_text_or_ocr provenance kept true stored gpa {"value":{"gpa":3.98,"scale":4},"origin":"document_extracted","claimIds":["baf98739-3c13-4662-944d-fa0f9b05be3f-1"],"verificationStatus":"not_verified","sourceDocumentId":"baf98739-3c13-4662-944d-fa0f9b05be3f","reviewStatus":"accepted_by_user","uncertain":true}
+exit 0
+$ node reproc.mjs hisize 12000 12000
+12000x12000 file 1.4 MB: preview=false chars=0 status="Image dimensions are unsupported."
+  largest process: before 170 MB, peak 754 MB
+exit 0
+$ node reproc.mjs noise
+noise40: preview=true chars=0 status="OCR could not read this scan. Type or paste the visible text below. This will be recorded as your manual transcription, not OCR or issuer verification."
+  editable text begins ""
+noise05: preview=true chars=0 status="OCR could not read this scan. Type or paste the visible text below. This will be recorded as your manual transcription, not OCR or issuer verification."
+  editable text begins ""
+exit 0
+$ node reproc.mjs photo
+photo before: preview=true chars=189 status=""
+  GPA lines before 1 after two reprocesses 1 Page 1 was reprocessed. Compare it with the original page before saving.
+exit 0
