@@ -30,9 +30,12 @@ const countryNames = {
  'Asia and the Pacific (17 of the 27 designated institutions are in Japan)': ['آسیا و اقیانوسیه (۱۷ نهاد از ۲۷ نهاد در جاپان)','اسیا او ارام سمندر (له ۲۷ ادارو ۱۷ په جاپان کې دي)']
 };
 const degreeNames={bachelor:['لیسانس','لېسانس'],master:['ماستری','ماسټري'],phd:['دوکتورا','دوکتورا']};
+// English degree levels read as words a student would write, not data keys.
+const degreeEnglish={bachelor:'Bachelor’s',master:'Master’s',phd:'PhD'};
 export function researchLabel(value,language='en') {
  const pair=countryNames[value]??degreeNames[value];
- return pair&&['fa','ps'].includes(language)?pair[language==='fa'?0:1]:value;
+ if(pair&&['fa','ps'].includes(language))return pair[language==='fa'?0:1];
+ return degreeEnglish[value]??value;
 }
 export function researchSourceUrl(value) {
  try {const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:null;} catch {return null;}

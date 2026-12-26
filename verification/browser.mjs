@@ -386,7 +386,7 @@ try {
   if(width===390)await page.screenshot({path:`verification/artifacts/${language}-390.png`,fullPage:true});
   // Ephemeral source input survives the steps above.
   await expect(page.locator('#requirements')).toHaveValue('Applicants must provide academic transcripts. Tuition fees are covered.');
-  responseStatus=429;await page.locator('#analyze-form button[type=submit]').click();await expect(page.locator('#analysis-result')).toContainText({en:'Quota',fa:'محدودیت',ps:'حد'}[language]);
+  responseStatus=429;await page.locator('#analyze-form button[type=submit]').click();await expect(page.locator('#analysis-result')).toContainText({en:'Too many requests',fa:'درخواست‌ها زیاد',ps:'ډېرې غوښتنې'}[language]);
   await expect(page.locator('#deterministic-fallback')).toBeVisible();
   await page.locator('#deterministic-fallback').click();
   await expect(page.locator('.local-workflow')).toHaveAttribute('open','');

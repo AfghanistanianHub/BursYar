@@ -15,8 +15,9 @@ export function renderLegal(root,page,language='en'){
  if(!isLegalTextApproved()){
   const draft=node('aside',undefined,'legal-draft');draft.setAttribute('aria-labelledby','legal-draft-title');
   const title=node('h2',t.draftTitle);title.id='legal-draft-title';
-  const version=node('p',`${t.version}: `);const code=node('bdi',legalStatus.version);code.dir='ltr';version.append(code);
-  draft.append(title,node('p',t.draftBody),version);inner.append(draft);
+  // The internal review id stays in the markup for reviewers, not in the text a student reads.
+  draft.dataset.version=legalStatus.version;
+  draft.append(title,node('p',t.draftBody));inner.append(draft);
  }
  inner.append(node('p',doc.intro,'legal-intro'));
  const section=(title,items)=>{

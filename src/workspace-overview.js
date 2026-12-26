@@ -1,3 +1,4 @@
+import {localizedNumber} from './localized-number.js';
 // Layout adapted from the approved MagicPath workspace; all actions use the
 // production panels. No synthetic profile facts, progress counts or AI results.
 const copy={
@@ -17,7 +18,7 @@ export function mountWorkspaceOverview(root,language='en'){
  ['02',t.source,t.sourceNote,t.sourceAction,'assistant',null]
  ]){
   const panel=document.createElement('section');panel.className='workspace-start-card';
-  const number=document.createElement('span');number.className='workspace-card-number';number.textContent=icon;number.setAttribute('aria-hidden','true');
+  const number=document.createElement('span');number.className='workspace-card-number';number.textContent=localizedNumber(language,Number(icon),{minimumIntegerDigits:2,useGrouping:false});number.setAttribute('aria-hidden','true');
   const h=document.createElement('h3');h.textContent=heading;
   const p=document.createElement('p');p.textContent=note;
   const a=document.createElement('a');a.href='#'+target;a.append(action+' ',dirArrow());
