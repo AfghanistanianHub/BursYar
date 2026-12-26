@@ -6,8 +6,8 @@ Use this checklist to accept or reject the draft integration candidate. Mark eac
 
 - [ ] Confirm Mission 04 did **not** merge into `main`, merge/close original PRs, deploy publicly, modify production, provision paid infrastructure, change DNS/Cloudflare, enable real collaborator accounts, weaken security/privacy or add product features.
 - [ ] Confirm the disposable branch `work/mission04-integration-candidate` and exact candidate commit/PR reference.
-- [ ] Decide whether the newly discovered open draft **PR #203** (Mission 41 closure) stays integrated (merge `e346971`). It closes security/OCR defects and merges cleanly; it changes no Admin/Research file. Record decision.
-- [ ] Read [INTEGRATION-REPORT.md](INTEGRATION-REPORT.md), [DEPENDENCY-GRAPH.md](DEPENDENCY-GRAPH.md), [CONFLICT-RESOLUTION.md](CONFLICT-RESOLUTION.md), [SECURITY-REPORT.md](SECURITY-REPORT.md), [ARCHITECTURE-ASSESSMENT.md](ARCHITECTURE-ASSESSMENT.md).
+- [ ] Decide whether the newly discovered open draft **PR #203** (Mission 41 closure) stays integrated (merges `e346971` for `d1591a8`, `fcf456a` for current head `4e03bf3`). It closes security/OCR/accessibility defects and saved-photo review regression and merges cleanly; it adds accessible review tabs/enlargement UI controls (defect closure, but owner should confirm they are in scope for “no new product features”) and changes no Admin/Research file. Record decision; both merges are reversible if strict four-PR scope is required.
+- [ ] Read [INTEGRATION-REPORT.md](INTEGRATION-REPORT.md), [DEPENDENCY-GRAPH.md](DEPENDENCY-GRAPH.md), [CONFLICT-RESOLUTION.md](CONFLICT-RESOLUTION.md), [SECURITY-REPORT.md](SECURITY-REPORT.md), [ARCHITECTURE-ASSESSMENT.md](ARCHITECTURE-ASSESSMENT.md), [INDEPENDENT-AUDIT.md](INDEPENDENT-AUDIT.md).
 
 ## 1. Product integrity and visual identity
 
@@ -18,7 +18,7 @@ Use this checklist to accept or reject the draft integration candidate. Mark eac
 
 ## 2. Local and emulator evidence acceptance
 
-- [ ] Full unit/integration suite reviewed: 1,446 tests, 1,441 pass, 5 pre-existing skipped, 0 fail; research freshness gate passes (`npm test`).
+- [ ] Full unit/integration suite reviewed: latest 1,448 tests, 1,443 pass, 5 pre-existing skipped, 0 fail; research freshness gate passes (`npm test`).
 - [ ] Deterministic evaluation: 60 checks pass, offline/synthetic only, no live semantic accuracy claim.
 - [ ] Production build and Studio build pass; localization audit passes with **371 registered rows pending human review, 0 approved**.
 - [ ] Dependency audit: `npm audit` and `npm audit --omit=dev` both 0 vulnerabilities; all 17 previous dev-only advisories closed with scoped compatible overrides; no suppression/threshold shift/`--force`.
@@ -29,7 +29,7 @@ Use this checklist to accept or reject the draft integration candidate. Mark eac
 
 ## 3. Security decisions and approvals
 
-- [ ] Read [SECURITY-REPORT.md](SECURITY-REPORT.md); accept session-policy centralization, role/MFA/isolation controls, owner-only publication and document privacy evidence.
+- [ ] Read [SECURITY-REPORT.md](SECURITY-REPORT.md) and [INDEPENDENT-AUDIT.md](INDEPENDENT-AUDIT.md); accept session-policy centralization (including action-level freshness/MFA helper and invitation-only staging predicate), role/MFA/isolation controls, owner-only publication and document privacy evidence.
 - [ ] Accept PR #203 proxy/ingress and CSP fixes; confirm `BURSYAR_CLIENT_ADDRESS_MODE` remains `off` (D-13) until hosted topology measured and approved.
 - [ ] Confirm dual-control account code remains intact; **no real account administration enabled**.
 - [ ] Review [SINGLE-OWNER-ADMIN-REFINEMENT.md](SINGLE-OWNER-ADMIN-REFINEMENT.md) and decide: keep dual control, or approve a separately reviewed single-owner implementation for named operations.

@@ -5,6 +5,7 @@ import {
   STUDIO_SESSION_TTL_SECONDS,
   evaluateStudioSession,
   isStudioSessionCurrent,
+  studioActionAllowed,
 } from './session-policy.js'
 
 const projectId = 'demo-bursyar'
@@ -81,4 +82,40 @@ test('staging session policy requires an invited verified email, MFA and a resea
   assert.equal(sessionFor({ ...baseToken, email_verified: false }, staging).status, 403)
   assert.equal(sessionFor({ ...baseToken, firebase: {} }, staging).status, 403)
   assert.equal(sessionFor({ ...baseToken, studioRole: 'content' }, staging).status, 403)
+  const stagingResearcher = sessionFor(
+    {
+      ...baseToken,
+      uid: 'test-researcher',
+      studioRole: 'researcher',
+      firebase: { sign_in_provider: 'password' },
+    },
+    staging,
+  )
+  assert.equal(stagingResearcher.status, 403, 'staging researcher still needs a second factor')
+  const stagingResearcherMfa = sessionFor(
+    {
+      ...baseToken,
+      uid: 'test-researcher',
+      studioRole: 'researcher',
+      firebase: { sign_in_provider: 'password', sign_in_second_factor: 'totp' },
+    },
+    staging,
+  )
+  assert.equal(stagingResearcherMfa.ok, true)
+})
+
+test('action policy centralizes recent-auth and MFA requirements', () => {
+  const fresh = sessionFor()
+  const stale = sessionFor({ ...baseToken, auth_time: seconds - STUDIO_RECENT_AUTH_SECONDS - 1 })
+  const noMfa = sessionFor({
+    ...baseToken,
+    studioRole: 'researcher',
+    firebase: { sign_in_provider: 'password' },
+  })
+  assert.equal(studioActionAllowed(fresh, { recent: true, mfa: true }), true)
+  assert.equal(studioActionAllowed(stale, { recent: true }), false)
+  assert.equal(studioActionAllowed(stale, { mfa: true }), true)
+  assert.equal(studioActionAllowed(noMfa, { recent: true }), true)
+  assert.equal(studioActionAllowed(noMfa, { recent: true, mfa: true }), false)
+  assert.equal(studioActionAllowed({ ok: false, recent: true, secondFactor: true }), false)
 })

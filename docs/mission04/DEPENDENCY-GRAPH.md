@@ -1,6 +1,6 @@
 # Mission 04 — Integration dependency graph
 
-Verified from the GitHub API and fetched refs on 2026-12-26. `refs/m04/*` local refs preserve the audited heads.
+Verified from the GitHub API and fetched refs on 2026-12-26. `refs/m04/*` local refs preserve the audited heads. PR #203 advanced from `d1591a8` to `4e03bf3` while the independent audit ran; the newer head was fetched and merged separately (`fcf456a`). Any further upstream motion requires re-audit.
 
 ## Graph
 
@@ -12,10 +12,11 @@ main c0b52e9 (remote main, untouched)
 │       ├── PR #198  cfc9098  Mission 38–40 OCR/document intelligence
 │       │   ├── PR #200 dd23f99 → merge a3b2179 (merged into #198)
 │       │   └── PR #202 3288653 → merge cfc9098 (merged into #198)
-│       └── PR #203  d1591a8  Mission 41 D-13..D-21 closure
+│       └── PR #203  4e03bf3  Mission 41 D-13..D-21 closure (head advanced during audit)
 │           ├── merge 3cb22dd of PR #197
 │           ├── merge f3a81e0 of PR #198
-│           └── implementation 3a4966d + docs d1591a8
+│           ├── implementation 3a4966d + docs d1591a8
+│           └── fix c93ebee (single-photo original-page access) + docs 4e03bf3
 └── PR #199  1e91743  Admin Studio (base main)
     └── PR #201  e619041  Research Studio (base #199; includes Mission 03)
 
@@ -30,7 +31,10 @@ Mission 04 candidate work/mission04-integration-candidate (base main c0b52e9):
       ├─ f96a70b architecture + session policy + owner-domain staging gate
       ├─ f127963 browser/startup test stabilization
       ├─ e346971 merge #203 d1591a8  (clean; adds 3a4966d + d1591a8)
-      └─ 6c5c133 cooldown timer test stabilization
+      ├─ 6c5c133 cooldown timer test stabilization
+      ├─ dea33d9 Mission 04 deliverables docs/mission04 (release:check pass)
+      ├─ fcf456a merge #203 4e03bf3 (clean; adds c93ebee single-photo fix + 4e03bf3 docs)
+      └─ audit remediation (session/staging dedup, tests, independent audit docs; see PR #204 head)
 ```
 
 ## Overlap matrix (files changed in each PR against its own base)
@@ -63,8 +67,12 @@ Mission 04 candidate work/mission04-integration-candidate (base main c0b52e9):
 | PR #198 | `cfc90982e7e46ff92872bc9a3eab9c52853b9591` |
 | PR #199 | `1e917436cedb3a2074a605f1a630eda640e90e1c` |
 | PR #201 | `e619041178316c10a5cfbfd48def7fae164cb98c` |
-| PR #203 | `d1591a8742eacc6431ff86d61bf35f6caa21ac86` |
-| Candidate code/verification head | `6c5c1335c207e7729732d5c45c55631d105ba695` |
+| PR #203 (initial audit snapshot) | `d1591a8742eacc6431ff86d61bf35f6caa21ac86` |
+| PR #203 (current head, independently re-verified and integrated) | `4e03bf39876e2b00b8dbac585ce033dedb3f953a` |
+| Candidate verification head before docs | `6c5c1335c207e7729732d5c45c55631d105ba695` |
+| Candidate docs commit (`release:check` pass) | `dea33d919dfe7cdcf97da9d6121a2d27be491401` |
+| PR #203 current-head merge | merge commit `fcf456a` (see PR #204 head) |
+| Candidate final head | PR #204 head after audit-remediation commit (recorded in final hand-off) |
 
 ## Expected diff shape of the new draft PR (against `main`)
 

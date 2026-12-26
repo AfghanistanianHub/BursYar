@@ -261,20 +261,14 @@ test('staging configuration rejects unsafe or mismatched values', () => {
   )
 })
 
-test('staging session gate requires an invited verified email and a second factor', () => {
+test('staging invitation predicate matches only allowlisted emails (session policy owns verified/MFA gates)', () => {
   const allowed = APPROVED.allowedEmails
-  const token = {
-    email: 'Test-Owner@Example.Invalid',
-    email_verified: true,
-    firebase: { sign_in_second_factor: 'totp' },
-  }
+  const token = { email: 'Test-Owner@Example.Invalid' }
   assert.equal(checkStagingToken(token, allowed), true)
   assert.equal(checkStagingToken({ ...token, email: 'test-other@example.invalid' }, allowed), false)
-  assert.equal(checkStagingToken({ ...token, email_verified: false }, allowed), false)
-  assert.equal(checkStagingToken({ ...token, firebase: {} }, allowed), false)
-  assert.equal(checkStagingToken({ ...token, firebase: undefined }, allowed), false)
   assert.equal(checkStagingToken({ ...token, email: undefined }, allowed), false)
   assert.equal(checkStagingToken(null, allowed), false)
+  assert.equal(checkStagingToken({}, allowed), false)
 })
 
 test('staging CSP is strict and demo CSP stays loopback-only', () => {

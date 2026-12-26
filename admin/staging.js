@@ -170,18 +170,17 @@ export function validateStagingConfig(
   }
 }
 
-// Invitation-only session gate: verified invited email plus a second factor.
-// The HTTP gate calls this for every staging request. Public sign-up must
-// also be disabled in the staging Firebase project.
+// Invitation-only identity predicate: the token email must be on the staging
+// allowlist. Session policy (session-policy.js) owns verified-email and MFA
+// decisions so staging requests have one authoritative gate. Public sign-up
+// must also be disabled in the staging Firebase project.
 export function checkStagingToken(token, allowedEmails) {
   if (!token || typeof token !== 'object') return false
-  if (token.email_verified !== true) return false
   if (typeof token.email !== 'string') return false
   const allowed = new Set(
     (allowedEmails || []).map((email) => String(email).toLowerCase()),
   )
-  if (!allowed.has(token.email.toLowerCase())) return false
-  return !!token.firebase?.sign_in_second_factor
+  return allowed.has(token.email.toLowerCase())
 }
 
 // Demo CSP is unchanged from the local loopback Studio. Staging CSP is

@@ -7,6 +7,7 @@ import { capabilitiesForRole } from './research-access.js'
 import {
   evaluateStudioSession,
   isStudioSessionCurrent,
+  studioActionAllowed,
 } from './session-policy.js'
 import { contentSecurityPolicy } from './staging.js'
 
@@ -163,7 +164,7 @@ export function studioServer({
           requireThat(kind !== 'scholarship', 403)
           requireThat(kinds.includes(kind), 403)
           if (kind === 'account' && action !== 'lookup') {
-            requireThat(recent && secondFactor, 403)
+            requireThat(studioActionAllowed(session, { recent: true, mfa: true }), 403)
             result = await store.operate({ uid, role }, body, directory)
           } else if (kind === 'account') {
             requireThat(
@@ -172,7 +173,7 @@ export function studioServer({
                 typeof id === 'string' &&
                 /^[\w-]{1,128}$/.test(id),
             )
-            requireThat(recent && secondFactor, 403)
+            requireThat(studioActionAllowed(session, { recent: true, mfa: true }), 403)
             store.log(uid, 'lookup', id)
             requireThat(lookup, 503)
             const u = await lookup(id).catch(() => null)
@@ -195,9 +196,9 @@ export function studioServer({
             store.log(uid, 'history', kind + '/' + id)
             result = store.history(kind, id)
           } else {
-            requireThat(recent, 403)
+            requireThat(studioActionAllowed(session, { recent: true }), 403)
             if (['publish', 'approve', 'archive'].includes(action))
-              requireThat(secondFactor, 403)
+              requireThat(studioActionAllowed(session, { mfa: true }), 403)
             result = await store.change({ uid, role }, body)
           }
         }

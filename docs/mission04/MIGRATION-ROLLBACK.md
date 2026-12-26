@@ -55,7 +55,7 @@ Rollback is layered and preserves data; never restore over a live database witho
 | Enrollment/public-beta misconfiguration | Emergency return to closed pilot: remove `BURSYAR_ENROLLMENT_MODE`/set closed (per `docs/mission34/ROLLBACK-RUNBOOK.md`); redeploy | Synthetic/beta records remain; closed-pilot users excluded, pilot claim users keep working | `/api/me` enrollment closed; no beta access; data retained |
 | Staging compromise/misconfiguration | Disable Cloudflare Access/Tunnel route; stop staging process; revoke staging service key; remove staging test users/claims | Preserve staging SQLite/backups for audit; delete staging Firebase project only after owner approval and evidence retention; never touch production Firebase/DNS/Cloudflare/Render/Vercel | `studio:staging:check` fails closed; no staging route reachable |
 | Dependency/toolchain regression | Revert the specific dependency commit (`1718879`) only if a compatible audit-clean alternative is approved; never reintroduce critical/high advisories or use `npm audit fix --force` | Lockfile restored with code commit | `npm ci`, `npm audit`, full test suite |
-| PR #203 inclusion disputed | Revert merge `e346971` (or drop from integration branch before merge) | No data impact; reverts D-14..D-21 closure and must be replaced before production | Mission 37/38–41 suites re-evaluated |
+| PR #203 inclusion disputed | Revert merges `fcf456a` and `e346971` (or drop from integration branch before merge) | No data impact; reverts D-14..D-21 closure and single-photo review fix, and must be replaced before production | Mission 37/38–41 suites re-evaluated |
 
 ### Rollback constraints
 

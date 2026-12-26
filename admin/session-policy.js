@@ -31,8 +31,11 @@ export function evaluateStudioSession(
   const roleAllowed =
     typeof role === 'string' && (role === 'super' || Object.hasOwn(groups, role))
   const mfaOk = (role !== 'super' && role !== 'lead') || secondFactor
+  // Staging requires a second factor for every research role (including
+  // researcher); staging.js only decides invitation allowlist membership.
   const stagingOk =
-    !staging || (!!researchRole && checkStagingToken(token, allowedEmails))
+    !staging ||
+    (!!researchRole && secondFactor && checkStagingToken(token, allowedEmails))
   if (
     !(
       token?.email_verified === true &&
@@ -53,7 +56,6 @@ export function evaluateStudioSession(
     researchRole,
     recent: Math.abs(seconds - authTime) <= STUDIO_RECENT_AUTH_SECONDS,
     expires: (authTime + STUDIO_SESSION_TTL_SECONDS) * 1000,
-    authTime,
   }
 }
 
@@ -61,4 +63,17 @@ export function evaluateStudioSession(
 // the account must not have been blocked while the request was in flight.
 export function isStudioSessionCurrent(session, { now = Date.now(), blocked = false } = {}) {
   return !!session?.ok && !blocked && now < session.expires
+}
+
+// One helper for action-level freshness/MFA requirements. Callers pass only
+// the requirement they need; they do not re-read token claims themselves.
+export function studioActionAllowed(
+  session,
+  { recent = false, mfa = false } = {},
+) {
+  return (
+    !!session?.ok &&
+    (!recent || session.recent === true) &&
+    (!mfa || session.secondFactor === true)
+  )
 }

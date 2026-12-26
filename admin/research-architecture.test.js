@@ -428,9 +428,26 @@ test('research modules keep persistence, validation, workflow and views separate
   assert.match(sessionPolicy, /evaluateStudioSession/)
   assert.match(sessionPolicy, /isStudioSessionCurrent/)
   const http = read('./http.js')
+  const stagingModule = read('./staging.js')
+  assert.match(sessionPolicy, /studioActionAllowed/)
   assert.match(http, /evaluateStudioSession\(/, 'HTTP uses the central session policy')
-  assert.doesNotMatch(http, /auth_time/, 'HTTP does not re-derive auth_time rules')
-  assert.doesNotMatch(http, /sign_in_second_factor/, 'HTTP does not re-derive MFA rules')
+  assert.match(http, /studioActionAllowed\(/, 'HTTP uses the shared action gate')
+  for (const [name, source] of [
+    ['HTTP', http],
+    ['staging module', stagingModule],
+  ]) {
+    assert.doesNotMatch(source, /auth_time/, `${name} does not re-derive auth_time rules`)
+    assert.doesNotMatch(
+      source,
+      /sign_in_second_factor/,
+      `${name} does not re-derive MFA rules`,
+    )
+  }
+  assert.doesNotMatch(
+    stagingModule,
+    /email_verified/,
+    'staging module owns invitation matching only; session policy owns verified email',
+  )
 
   // The Research UI is split into view modules; capability checks come only
   // from the server-issued list, never a local role-to-capability fallback.

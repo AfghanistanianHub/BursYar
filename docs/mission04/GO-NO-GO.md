@@ -7,14 +7,14 @@ Date: 2026-12-26 (UTC). Candidate branch: `work/mission04-integration-candidate`
 **Scope:** draft PR review, independent audit and controlled owner acceptance testing on a developer machine.
 
 **Basis:**
-- Full local suite passes: 1,446 tests, 1,441 pass, 0 fail, 5 pre-existing skips; research freshness OK.
+- Full local suite passes: 1,448 tests, 1,443 pass, 0 fail, 5 pre-existing skips; research freshness OK (latest post-audit rerun after PR #203 current head `4e03bf3` + session/staging dedup).
 - Evaluation 60/60; production build and Studio build pass; localization audit passes (371 rows pending, 0 approved).
 - `npm audit` and `npm audit --omit=dev` both 0; all 17 prior dev-only advisories closed with scoped compatible overrides; no suppression/threshold change.
 - Mission 38–41, Mission 24/25/27/31/33, document privacy, Admin Studio, Research Studio browser/accessibility/responsive checks pass locally.
 - Architecture boundaries enforced by tests; owner-domain staging gate tested fail-closed.
 - SQLite backup/restore rehearsal passed.
 
-**Conditions:** final PR GitHub Actions/`release:check` must be green on final head; owner confirms PR #203 inclusion; this GO does not extend to hosted or production.
+**Conditions:** final PR GitHub Actions/`release:check` must be green on final head; owner confirms PR #203 inclusion (accessible review UI controls are defect closure but outside the four originally named PRs; merges are reversible); this GO does not extend to hosted or production.
 
 ## Emulator verification — **GO (emulator evidence only)**
 

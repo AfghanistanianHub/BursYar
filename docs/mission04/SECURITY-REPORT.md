@@ -57,7 +57,7 @@ Scope: integrated candidate `work/mission04-integration-candidate` at code head 
 
 - All resource queries are scoped server-side by authenticated UID in the repository/read layer: researchers see only their own drafts, tasks, links, reports, threads and messages; lead sees team read/review data but no authoring/owner decisions; owner sees all.
 - `lead` cannot call approve/publish/archive/reverify; `researcher` cannot call lead review/source approval/task decisions; cross-researcher reads/edits return 403/404.
-- Evidence: `admin/research.test.js` isolation and lead tests, `admin/research-architecture.test.js`, `admin/research-browser.mjs` (researcher/lead/owner flows, 61 axe runs across EN/FA/PS views and widths), full 1,446-test suite (1,441 pass, 5 pre-existing skips, 0 fail).
+- Evidence: `admin/research.test.js` isolation and lead tests, `admin/research-architecture.test.js`, `admin/research-browser.mjs` (researcher/lead/owner flows, 61 axe runs across EN/FA/PS views and widths), latest full 1,448-test suite (1,443 pass, 5 pre-existing skips, 0 fail) after PR #203 current-head sync and session/staging dedup.
 
 ## 7. Owner-only publication and approval
 
