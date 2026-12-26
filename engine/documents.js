@@ -51,6 +51,14 @@ function normalizePageProvenance(input,textLength){
  if(JSON.stringify({pageCount,selectedPages,partial,pages:normalized}).length>8192)throw new DocumentError(400);
  return {pageCount,selectedPages:[...selectedPages],partial,pages:normalized};
 }
+// Line numbers the student changed before saving. Like the extraction method it
+// is reported by the caller and can only lower how a value is described.
+function normalizeEditedLines(input,text){
+ if(input===undefined)return new Set();
+ const lineCount=text.split('\n').length;
+ if(!Array.isArray(input)||!input.every((line,index)=>Number.isInteger(line)&&line>=0&&line<lineCount&&(index===0||line>input[index-1])))throw new DocumentError(400);
+ return new Set(input);
+}
 function sourcePageAt(pageProvenance,offset){
  if(!pageProvenance)return undefined;
  const page=pageProvenance.pages.find(entry=>offset>=entry.start&&offset<entry.end);
@@ -142,7 +150,9 @@ export class DocumentStore {
   }
  }
  snapshot(uid){const owner=this.owner(uid),personalDetails=this.personalDetails(uid),aiConsent=this.aiConsent(uid),savedRow=this.savedRow(owner);return {documents:this.db.prepare('SELECT id,data FROM documents WHERE owner=? ORDER BY rowid').all(owner).map(r=>({...r})),profile:this.db.prepare('SELECT data FROM profiles WHERE owner=?').get(owner)?.data??null,history:this.db.prepare('SELECT data FROM profile_history WHERE owner=? ORDER BY rowid').all(owner).map(r=>r.data),...(Object.keys(personalDetails).length?{personalDetails}:{}),...(aiConsent?{aiConsent}:{}),plans:this.planRows(owner).map(row=>({id:row.id,version:row.version,updatedAt:row.updated_at,deleted:!!row.deleted,requestId:row.request_id??null,record:row.data?JSON.parse(row.data):null})),planMeta:this.planMeta(owner),...(savedRow?{savedScholarships:{version:savedRow.version,updatedAt:savedRow.updated_at,requestId:savedRow.request_id??null,ids:JSON.parse(savedRow.data)}}:{})};}
- export(uid,{includePersonalDetails=true}={}){const personalDetails=includePersonalDetails?this.personalDetails(uid):{},aiConsent=this.aiConsent(uid);return {profile:this.profile(uid),...(Object.keys(personalDetails).length?{personalDetails}:{}),...(aiConsent?{aiConsent}:{}),documents:this.list(uid).map(d=>this.get(uid,d.id)),plans:this.exportPlans(uid),...(this.savedScholarships(uid).ids.length?{savedScholarships:this.savedScholarships(uid).ids}:{}),issuerAuthenticated:false};}
+ // The owner's download also holds the earlier profile versions that are kept.
+ // A family member's does not: those are values the student replaced.
+ export(uid,{includePersonalDetails=true}={}){const profileHistory=includePersonalDetails?this.db.prepare('SELECT data FROM profile_history WHERE owner=? ORDER BY rowid').all(this.owner(uid)).map(row=>JSON.parse(row.data)):[],personalDetails=includePersonalDetails?this.personalDetails(uid):{},aiConsent=this.aiConsent(uid);return {profile:this.profile(uid),...(profileHistory.length?{profileHistory}:{}),...(Object.keys(personalDetails).length?{personalDetails}:{}),...(aiConsent?{aiConsent}:{}),documents:this.list(uid).map(d=>this.get(uid,d.id)),plans:this.exportPlans(uid),...(this.savedScholarships(uid).ids.length?{savedScholarships:this.savedScholarships(uid).ids}:{}),issuerAuthenticated:false};}
  isTransferred(uid){return !!this.db.prepare('SELECT 1 FROM majority_transfers WHERE source_owner=?').get(this.owner(uid));}
  owner(uid){if(typeof uid!=='string'||!uid||uid.length>128)throw new DocumentError(400);return createHash('sha256').update(uid).digest('hex');}
  assertWritable(uid){if(this.isTransferred(uid))throw new DocumentError(403);}
@@ -158,6 +168,11 @@ export class DocumentStore {
   const maxTextBytes=extractionMethod==='utf8_text'?MAX_TXT_BYTES:MAX_EXTRACTED_TEXT_BYTES;
   if(Buffer.byteLength(input.text)>maxTextBytes)throw new DocumentError(400);
   const pageProvenance=normalizePageProvenance(input.pageProvenance,input.text.length);
+  const editedLines=normalizeEditedLines(input.editedLines,input.text);
+  if(input.readFromImage!==undefined&&typeof input.readFromImage!=='boolean')throw new DocumentError(400);
+  // Editing can drop the page data of a PDF. Its values then count as read from
+  // a picture unless the reader reports that every page had real text.
+  const unknownPagesRead=extractionMethod==='local_pdf_text_or_ocr'&&!pageProvenance&&input.readFromImage!==false;
   // A client-generated request identifier makes lost-response retries safe.
   // Legacy callers may omit it; malformed identifiers cannot bypass validation.
   if(input.requestId!==undefined&&(typeof input.requestId!=='string'||!/^[a-f0-9-]{36}$/.test(input.requestId)))throw new DocumentError(400);
@@ -170,8 +185,9 @@ export class DocumentStore {
    const sourcePage=sourcePageAt(pageProvenance,claim.start);
    const {start,...rest}=claim;
    // Values read from a picture can hold a wrong digit that looks right.
-   const readFromImage=extractionMethod==='local_image_ocr'||(sourcePage!==undefined&&pageProvenance.pages.find(page=>page.page===sourcePage)?.method==='ocr');
-   claims.push({...rest,...(sourcePage===undefined?{}:{sourcePage}),...(readFromImage?{readFromImage:true}:{})});
+   const readFromImage=extractionMethod==='local_image_ocr'||unknownPagesRead||(sourcePage!==undefined&&pageProvenance.pages.find(page=>page.page===sourcePage)?.method==='ocr');
+   const studentEdited=editedLines.has(input.text.slice(0,start).split('\n').length-1);
+   claims.push({...rest,...(studentEdited?{studentEdited:true}:{}),...(sourcePage===undefined?{}:{sourcePage}),...(readFromImage?{readFromImage:true}:{})});
   }
   const duplicate=claims.some((c,i)=>claims.findIndex(x=>x.field===c.field)!==i);
   const record={id,text:input.text,requestId:input.requestId??null,sha256:createHash('sha256').update(input.text).digest('hex'),uploadedAt:new Date().toISOString(),consentVersion:1,extractionMethod,claimParser:'bounded_text_parser',authenticity:'not_verified',translationStatus:'not_assessed',consistency:duplicate?'discrepancy_requires_review':'not_assessed',...(pageProvenance?{pageProvenance}:{}),pending:duplicate?[]:prepareClaims(id,claims)};

@@ -1,7 +1,7 @@
 import {localizeFileInput} from './file-control.js';
 import {documentRequest} from './document-request.js';
 import {extractDocumentText,progressSummary} from './document-extraction.js';
-import {isRewrittenText,replacePageText,reviewPageStatus} from './document-intelligence.js';
+import {editedLineNumbers,isRewrittenText,replacePageText,reviewPageStatus} from './document-intelligence.js';
 import {publicDocumentReferenceAudit,issuerFromText} from './document-public-evidence.js';
 import {getInferenceToken} from './auth.js';
 import {accountId} from './account-scope.js';
@@ -66,6 +66,10 @@ Object.assign(documentsCopy.en,{extractionModeLegend:'Extraction mode',extractio
 Object.assign(documentsCopy.fa,{extractionModeLegend:'روش استخراج',extractionModeStandard:'معمولی (سریع‌تر)',extractionModeHigh:'دقت بالا (کندتر، بررسی‌های بیشتر OCR)',extractionModeNote:'حالت دقت بالا صفحه‌های PDF را با تراکم بالاتر پردازش می‌کند و چیدمان‌های جایگزین OCR را می‌آزماید. استخراج در مرورگر شما انجام می‌شود.',invalidExtractionMode:'روش استخراج پشتیبانی‌نشده را انتخاب کردید.',reviewOriginal:'صفحهٔ اصلی',reviewOriginalAlt:'پیش‌نمایش صفحهٔ اصلی {page}',reviewPage:'صفحهٔ {page}',reviewConfidence:'اعتماد OCR: {percent}٪',reviewNeedsCheck:'این صفحه را با دقت بررسی کنید. ممکن است OCR اعداد، ممیز، تاریخ‌ها یا شناسه‌ها را نادرست خوانده باشد.',reviewLowConfidenceTitle:'سطرهای نامطمئن OCR در این صفحه:',reviewUncertainSummary:'برخی صفحه‌ها به بررسی دقیق نیاز دارند. پیش از ذخیره، متن استخراج‌شده را با صفحهٔ اصلی مقایسه کنید.',reviewPreprocessLabel:'بررسی‌های محلی صفحه: {list}.',reviewPreprocess:{contrast:'کنتراست',denoise:'کاهش نویز',deskew:'راست‌سازی کجی',orientation:'اصلاح جهت'},reviewReprocess:'پردازش دوبارهٔ این صفحه (دقت بالا)',reviewReprocessing:'پردازش دوبارهٔ صفحهٔ {page} با دقت بالا…',reviewReprocessed:'صفحهٔ {page} دوباره پردازش شد. پیش از ذخیره، آن را با صفحهٔ اصلی مقایسه کنید.',reviewReprocessEdited:'این صفحه ویرایش شده بود. متن پردازش‌شدهٔ تازه اعمال نشد تا ویرایش‌های شما حفظ شود.',reviewReprocessFailed:'پردازش دوبارهٔ صفحه ممکن نشد. مقادیر آن را دستی بررسی کنید.',reviewWarnings:{poor_text_layer_ocr_retry:'لایهٔ متن جاسازی‌شده ناقص بود؛ OCR محلی دوباره آزمایش و استفاده شد.',poor_text_layer_retained:'لایهٔ متن جاسازی‌شده ناقص به نظر می‌رسید؛ متن اصلی نگه داشته شد چون OCR آن را بهتر نکرد.'},readerOcrPage:'این مقدار از OCR همین صفحه آمده است. پیش از پذیرش، آن را با صفحهٔ اصلی مقایسه کنید.',readerTolerant:'این مقدار به یکسان‌سازی متن نیاز داشت. پیش از پذیرش، ممیز، ارقام و مقیاس را بررسی کنید.'});
 Object.assign(documentsCopy.ps,{extractionModeLegend:'د استخراج طریقه',extractionModeStandard:'معمولي (چټک‌تر)',extractionModeHigh:'لوړ دقت (ورو، اضافي OCR کتنې)',extractionModeNote:'لوړ دقت د PDF پاڼې په لوړ کثافت انځوروي او د OCR بدیله چیدمانونه ازمویي. استخراج ستاسو په براوزر کې ترسره کېږي.',invalidExtractionMode:'د استخراج ملاتړ شوې طریقه وټاکئ.',reviewOriginal:'اصلي پاڼه',reviewOriginalAlt:'د اصلي پاڼې {page} مخکتنه',reviewPage:'پاڼه {page}',reviewConfidence:'د OCR باور: {percent}٪',reviewNeedsCheck:'دا پاڼه په ځیر وګورئ. کېدای شي OCR شمېرې، اعشاریه ټکي، نېټې یا پېژندښوونکي ناسم لوستلي وي.',reviewLowConfidenceTitle:'په دې پاڼه کې ناڅرګندې OCR کرښې:',reviewUncertainSummary:'ځینې پاڼې ځیرکې کتنې ته اړتیا لري. تر ساتلو مخکې ایستل شوی متن له اصلي پاڼې سره پرتله کړئ.',reviewPreprocessLabel:'د پاڼې ځايي کتنې: {list}.',reviewPreprocess:{contrast:'کنټراسټ',denoise:'د شور کمول',deskew:'د کږوالي سمون',orientation:'د لوري سمون'},reviewReprocess:'دا پاڼه بیا پروسس کړه (لوړ دقت)',reviewReprocessing:'پاڼه {page} په لوړ دقت بیا پروسس کېږي…',reviewReprocessed:'پاڼه {page} بیا پروسس شوه. تر ساتلو مخکې له اصلي پاڼې سره یې پرتله کړئ.',reviewReprocessEdited:'دا پاڼه سمه شوې وه. نوی پروسس شوی متن پلي نه شو څو ستاسو سمونونه وساتل شي.',reviewReprocessFailed:'پاڼه بیا پروسس نه شوه. ارزښتونه یې په لاس وګورئ.',reviewWarnings:{poor_text_layer_ocr_retry:'د متن پرت نیمګړی و؛ ځايي OCR بیا وازمویل شو او وکارول شو.',poor_text_layer_retained:'د متن پرت نیمګړی ښکارېده؛ اصلي متن وساتل شو ځکه OCR یې ښه نه کړ.'},readerOcrPage:'دا ارزښت د همدې پاڼې له OCR څخه راغلی. تر منلو مخکې یې له اصلي پاڼې سره پرتله کړئ.',readerTolerant:'دا ارزښت د متن د یووالي سمون ته اړتیا درلوده. تر منلو مخکې اعشاریه ټکی، شمېرې او مقیاس وګورئ.'});
 // fa/ps strings are UNREVIEWED pending fluent human review.
+// The same words as the origin label in the academic record.
+Object.assign(documentsCopy.en,{yourDeclaration:'Your declaration'});
+Object.assign(documentsCopy.fa,{yourDeclaration:'اعلام شما'});
+Object.assign(documentsCopy.ps,{yourDeclaration:'ستاسو اعلان'});
 Object.assign(documentsCopy.en,{loadingReader:'Loading the text reader… On a slow connection this can take a few minutes.',extractionInterrupted:'Reading stopped before the whole document was finished. Pages not read: {pages}. The finished pages are below. Save them first, then enter the missing page numbers to read the rest.'});
 Object.assign(documentsCopy.fa,{loadingReader:'ابزار متن‌خوانی در حال بارگذاری است… با اینترنت کند ممکن است چند دقیقه طول بکشد.',extractionInterrupted:'خواندن پیش از پایان سند متوقف شد. صفحه‌های خوانده‌نشده: {pages}. صفحه‌های تمام‌شده در پایین آمده‌اند. نخست آن‌ها را ذخیره کنید، سپس شمارهٔ صفحه‌های باقی‌مانده را وارد کنید.'});
 Object.assign(documentsCopy.ps,{loadingReader:'متن لوستونکی راځي… په ورو انټرنېټ کې ښايي څو دقیقې ونیسي.',extractionInterrupted:'لوستل د سند له پای ته رسېدو مخکې ودرېدل. نالوستل شوې پاڼې: {pages}. لوستل شوې پاڼې لاندې دي. لومړی هغه وساتئ، بیا د پاتې پاڼو شمېرې ولیکئ.'});
@@ -656,7 +660,7 @@ export function mountDocuments(root,language='en'){
    const kind=claim.field==='degree'?'degree':claim.field==='gpa'?'gpa':claim.value?.test==='TOEFL iBT'?'toefl':'ielts';
    const field=element('fieldset','',review);field.className='document-claim';element('legend',kind==='toefl'?t.toeflTest:t[claim.field],field);element('p',claim.sourcePage?`${replaceCopyTokens(t.sourcePage,{page:localizedNumber(language,claim.sourcePage)})} · ${t.sourceExcerpt}`:t.sourceExcerpt,field).className='document-provenance';element('blockquote',claim.sourceExcerpt,field).dir='auto';
    const methodKey=doc.extractionMethod==='bounded_text_parser'?'utf8_text':doc.extractionMethod;
-   element('p',t.methodFrom[methodKey]??t.methodFrom.other,field).className='document-method';
+   element('p',claim.studentEdited?t.yourDeclaration:t.methodFrom[methodKey]??t.methodFrom.other,field).className='document-method';
    const sourceMethod=doc.pageProvenance?.pages?.find(page=>page.page===claim.sourcePage)?.method;
    if(sourceMethod==='ocr'||claim.readFromImage||doc.extractionMethod==='local_image_ocr')element('p',t.readerOcrPage,field).className='document-claim-warning';
    if(claim.uncertain)element('p',t.readerTolerant,field).className='document-claim-warning';
@@ -732,7 +736,7 @@ export function mountDocuments(root,language='en'){
   // shared busy lock, otherwise an immediate click is silently dropped.
   if(inFlight)for(const button of content.querySelectorAll('button'))button.disabled=true;
  }
- async function saveExtractedText(text,method,provenance){
+ async function saveExtractedText(text,method,provenance,facts={}){
   if(!consent.checked)throw Object.assign(Error('Consent required'),{code:'error'});
   if(!text.trim())throw Object.assign(Error('Empty extraction'),{code:'emptyFile'});
   const maxBytes=method==='utf8_text'?12000:48000;
@@ -745,6 +749,7 @@ export function mountDocuments(root,language='en'){
   }
   const body={text,mime:'text/plain',consent:true,extractionMethod:method,requestId:lastUploadRequestId};
   if(provenance&&Array.isArray(provenance.pages)&&provenance.pages.length)body.pageProvenance=provenance;
+  Object.assign(body,facts);
   try{current=await api('/api/documents','POST',body);}
   catch(error){if(method!=='utf8_text'&&error?.code==='error'&&new TextEncoder().encode(text).length>12000)throw Object.assign(Error('Server text limit'),{code:'backendTextLimit'});throw error;}
   lastUploadText=null;lastUploadMethod=null;lastUploadRequestId=null;
@@ -760,7 +765,16 @@ export function mountDocuments(root,language='en'){
   // not something the reader found in the document.
   const rewritten=extractedText!==null&&isRewrittenText(extractedText,text);
   const method=rewritten?(pendingMethod==='local_image_ocr'?'manual_transcription_from_image':'manual_transcription_from_pdf'):pendingMethod;
-  const provenance=rewritten?null:previewProvenanceValue();busy(async()=>{await saveExtractedText(text,method,provenance);});});
+  const provenance=rewritten?null:previewProvenanceValue();
+  // An edit can drop the page positions, but not the fact that a page was read
+  // from a picture, nor which lines the student changed.
+  const facts={};
+  if(!rewritten&&extractedText!==null){
+   const editedLines=editedLineNumbers(extractedText,text);
+   if(editedLines.length)facts.editedLines=editedLines;
+   if(pendingProvenance&&!provenance)facts.readFromImage=pendingProvenance.pages.some(page=>page.method==='ocr');
+  }
+  busy(async()=>{await saveExtractedText(text,method,provenance,facts);});});
  function requireConsent(){
   consent.removeAttribute('aria-invalid');
   if(consent.checked)return true;
@@ -817,7 +831,7 @@ export function mountDocuments(root,language='en'){
    reviewPages=buildReviewPages(extracted);reviewPageIndex=0;reviewReprocessStatus.textContent='';
    previewText.value=extracted.text;preview.hidden=false;setDocumentStage('extract');
    renderReview();renderPreviewProvenance();
-   if(extracted.unfinishedPages?.length)status.textContent=replaceCopyTokens(extracted.cancelled?scanCopy.cancelledKept:t.extractionInterrupted,{pages:localizedPageList(extracted.unfinishedPages,language)});
+   if(extracted.unfinishedPages?.length)status.textContent=replaceCopyTokens(extracted.cancelled?scanCopy.cancelledKept:t.extractionInterrupted,{pages:localizedPageList(extracted.unfinishedPages,language)})+(t[extracted.unfinishedReason]?' '+t[extracted.unfinishedReason]:'');
    previewText.focus();return;
   }
   clearPreview();await saveExtractedText(extracted.text,extracted.method);

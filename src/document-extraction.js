@@ -25,7 +25,41 @@ const PREVIEW_WIDTH=1000, LOW_MEMORY_PREVIEW_WIDTH=600;
 const fail=code=>{const error=new Error(code);error.code=code;throw error;};
 const isPdf=bytes=>bytes.length>=5&&bytes[0]===37&&bytes[1]===80&&bytes[2]===68&&bytes[3]===70&&bytes[4]===45;
 const isPng=b=>b.length>=8&&[137,80,78,71,13,10,26,10].every((n,i)=>b[i]===n);
-const isJpeg=b=>b.length>=4&&b[0]===255&&b[1]===216&&b[b.length-2]===255&&b[b.length-1]===217;
+// Phones may add their own data after a photo, so the end marker is looked for by
+// walking the segments. A photo that was cut off has none; browsers would draw it
+// with a blank area, so it is refused.
+const jpegEnds=b=>{
+ let i=2;
+ while(i+1<b.length){
+  if(b[i]!==255)return false;
+  const marker=b[i+1];
+  if(marker===217)return true;
+  if(marker===255){i++;continue;}
+  if(marker===1||(marker>=208&&marker<=215)){i+=2;continue;}
+  if(i+3>=b.length)return false;
+  const length=b[i+2]*256+b[i+3];
+  if(length<2)return false;
+  i+=2+length;
+  // Picture data follows a scan header up to the next real marker.
+  if(marker===218)while(i+1<b.length&&!(b[i]===255&&b[i+1]!==0&&!(b[i+1]>=208&&b[i+1]<=215)))i++;
+ }
+ return false;
+};
+const isJpeg=b=>b.length>=4&&b[0]===255&&b[1]===216&&((b[b.length-2]===255&&b[b.length-1]===217)||jpegEnds(b));
+// Checks every PNG chunk against its stored checksum, up to the end chunk.
+const pngIntact=b=>{
+ const uint32=i=>((b[i]<<24)|(b[i+1]<<16)|(b[i+2]<<8)|b[i+3])>>>0;
+ for(let i=8;i+12<=b.length;){
+  const end=i+8+uint32(i);
+  if(end+4>b.length)return false;
+  let crc=0xffffffff;
+  for(let j=i+4;j<end;j++){crc^=b[j];for(let k=0;k<8;k++)crc=(crc>>>1)^(crc&1?0xedb88320:0);}
+  if(((crc^0xffffffff)>>>0)!==uint32(end))return false;
+  if(uint32(i+4)===0x49454e44)return true;
+  i=end+4;
+ }
+ return false;
+};
 const byteLength=text=>new TextEncoder().encode(text).length;
 const safeText=(text,maxBytes=MAX_TEXT_BYTES)=>{
  if(typeof text!=='string'||!text.trim())fail('emptyFile');
@@ -320,7 +354,13 @@ async function recognizeImage(bytes,mime,ocrLoader,language,wait,onProgress,mode
  let image,worker;const ownedCanvases=new Set();
  try{
   const blob=new Blob([bytes],{type:mime});
-  image=await wait(()=>createImageBitmap(blob),bitmap=>release(bitmap,'close'));
+  try{image=await wait(()=>createImageBitmap(blob),bitmap=>release(bitmap,'close'));}
+  catch(error){
+   // Only a provably damaged file is called invalid. A sound one may have failed
+   // for lack of memory, and the student can still try the low-memory option.
+   if(typeof error?.code!=='string'&&mime==='image/png'&&!pngIntact(bytes))fail('invalidImage');
+   throw error;
+  }
   if(!validPhoto(image.width,image.height))fail('imageDimensions');
   onProgress?.({stage:'load'});
   worker=await createOcrWorker(ocrLoader,language,wait);
@@ -418,7 +458,7 @@ async function readPdf(bytes,pdfLoader,ocrLoader,language,wait,{pages,onProgress
   const pageCount=pdf.numPages,total=selected.length;
   onProgress?.({stage:'parse',pageCount,completed:0,total});
   const pagesWithText=[],pageReviews=[];
-  let usedBytes=0,unfinishedPages=[],cancelled=false;
+  let usedBytes=0,cancelled=false,pageTooLarge=null,unfinishedReason=null;
   // Bounded batches keep per-page resources short-lived, let progress paint and
   // give cancellation a turn between groups of pages.
   try{for(let batchStart=0;batchStart<selected.length;batchStart+=BATCH_PAGES){
@@ -519,16 +559,23 @@ async function readPdf(bytes,pdfLoader,ocrLoader,language,wait,{pages,onProgress
      usedBytes+=(pagesWithText.length?1:0)+pageBytes;
      pagesWithText.push({page:pageNumber,method,text});
      onProgress?.({stage:method==='ocr'?'ocr':'text',page:pageNumber,completed:pagesWithText.length,total,pageCount});
+    }catch(error){
+     // One page that is too large to draw must not cost the student the others.
+     if(error?.code!=='imageDimensions')throw error;
+     pageTooLarge=error;unfinishedReason=error.code;
     }finally{const finished=activePage;activePage=null;if(!dropped)await release(finished,'cleanup');}
    }
    if(batchStart+BATCH_PAGES<selected.length)await wait(()=>new Promise(resolve=>setTimeout(resolve,0)));
-  }}catch(error){
-   // Running out of time or losing the reader part-way must not throw away the
+  }
+  if(pageTooLarge&&!pagesWithText.some(item=>item.text.trim()))throw pageTooLarge;
+  }catch(error){
+   // Running out of time, passing the text limit or losing the reader part-way must not throw away the
    // pages that were already read. Cancelling discards them unless the caller
    // asked to keep them.
    cancelled=error?.code==='extractionCancelled'&&keepOnCancel;
-   if((error?.code!=='extractionUnavailable'&&!cancelled)||!pagesWithText.some(item=>item.text.trim()))throw error;
-   unfinishedPages=selected.slice(pagesWithText.length);
+   const textLimit=error?.code==='extractedTextTooLarge';
+   if((error?.code!=='extractionUnavailable'&&!textLimit&&!cancelled)||!pagesWithText.some(item=>item.text.trim()))throw error;
+   if(textLimit)unfinishedReason=error.code;
   }
   // Build the final text and exact character ranges for page-level provenance.
   let text='',cursor=0;const provenance=[];
@@ -545,7 +592,8 @@ async function readPdf(bytes,pdfLoader,ocrLoader,language,wait,{pages,onProgress
   const review=finalReviews.length?{mode,pages:finalReviews,warnings:[...new Set(finalReviews.flatMap(entry=>entry.warnings))],retries:finalReviews.filter(entry=>(entry.attempts?.length??0)>1).length}:null;
   const safe=safeText(text,MAX_TEXT_BYTES);
   const finished=pagesWithText.map(item=>item.page);
-  return {text:safe,pageCount,selectedPages:finished,partial:finished.length<pageCount,provenance,unfinishedPages,cancelled,...(review?{review}:{})};
+  const unfinishedPages=selected.filter(page=>!finished.includes(page));
+  return {text:safe,pageCount,selectedPages:finished,partial:finished.length<pageCount,provenance,unfinishedPages,unfinishedReason,cancelled,...(review?{review}:{})};
  }catch(error){if(typeof error?.code==='string')throw error;fail('invalidPdf');}
  finally{await Promise.all([release(activePage,'cleanup'),release(worker,'terminate'),release(pdf??task,'destroy')]);}
 }
@@ -599,6 +647,7 @@ export async function extractDocumentText(file,{pdfLoader=()=>import('./pdf-runt
    method:'local_pdf_text_or_ocr',
    pageProvenance:{pageCount:result.pageCount,selectedPages:result.selectedPages,partial:result.partial,pages:result.provenance},
    ...(result.unfinishedPages.length?{unfinishedPages:result.unfinishedPages}:{}),
+   ...(result.unfinishedReason?{unfinishedReason:result.unfinishedReason}:{}),
    ...(result.cancelled?{cancelled:true}:{}),
    ...(result.review?{review:result.review}:{})
   };

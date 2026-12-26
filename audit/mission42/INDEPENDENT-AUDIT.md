@@ -2,6 +2,8 @@
 
 Date: 25 December 2026. Nothing was merged, deployed or published. Admin Studio (PR #199) and Research Studio (PR #201) were not touched.
 
+> **Update:** M42-01 to M42-06 were fixed after this audit. See [FIXES.md](FIXES.md). The findings and decisions below describe the code as it was audited.
+
 ## Decision
 
 | Question | Decision |

@@ -1,5 +1,7 @@
 # Staging decision
 
+> **Update:** the fixes in [FIXES.md](FIXES.md) change the tree. A staging commit that includes them will not match the tree in condition 1 and needs its own CI run and review.
+
 ## CONDITIONAL GO for protected staging integration
 
 The combined code passed locally, but nobody can integrate it yet: it is not on GitHub and has no CI run. This decision becomes a GO only when every condition below is met.
