@@ -24,7 +24,7 @@ deployment, `main` merge, paid service or public-beta setting was changed.
 | M26-B01 — protected preview sign-in check | **Unresolved** (not checked by a person). | Owner. |
 | M26-B02 — real Google sign-in/account linking | **Unresolved** (emulator only; no live Google test). | Owner. |
 | M28-D01 — real verification/reset email and daily Firebase quotas | **Unresolved** (not tested live). | Owner. |
-| M26-B03 — fluent Dari/Pashto review | **Unresolved**: **371 registered rows pending human review, 0 approved** (317 earlier + 54 Mission 38–41 rows; worksheets and manifest refreshed). | Fluent Dari/Pashto reviewers; fill decisions in `docs/mission31/*-HUMAN-REVIEW.tsv` and review `docs/mission40/TRANSLATION-REVIEW.md`. |
+| M26-B03 — fluent Dari/Pashto review | **Unresolved**: **371 registered rows pending human review, 0 approved** (317 earlier + 54 Mission 38–41 rows; worksheets and manifest refreshed; `docs/mission40/TRANSLATION-REVIEW.md` now also lists the six new Mission 41 D-15 messages). | Fluent Dari/Pashto reviewers; fill decisions in `docs/mission31/*-HUMAN-REVIEW.tsv` (all 371 rows) and review `docs/mission40/TRANSLATION-REVIEW.md`; document keys added in Mission 38/39/41 are also in `docs/TRANSLATION-REVIEW.json`. |
 | M26-B04 — real screen reader test | **Unresolved**. | Tester. |
 | Mission 28 cleanup — review UID list, synthetic accounts, temporary authorized domain and branch setting | **Unresolved** (must be cleaned before launch). | Owner. |
 | Independent verification + written launch approval | **Pending** for this Mission 41 candidate; full GitHub CI must be green on the exact final commit. | Auditor + owner. |

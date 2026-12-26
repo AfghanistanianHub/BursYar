@@ -6,6 +6,7 @@ No hosted service, live API, paid service or production configuration was
 contacted.
 
 Implementation commit: `3a4966da71f42b47b33b7ac79161ee64642c51ac`.
+Review-fix commit: `c93ebee47d539a52374de33e7379bd07c02671a0`.
 Final documentation head: the commit that adds this file; its own GitHub Actions
 run is recorded in PR checks and the final report (a commit cannot contain its
 own run result).
@@ -14,20 +15,18 @@ own run result).
 
 | Check | Result | Details / notes |
 | --- | --- | --- |
-| `npm test` (rerun) | **Pass**, exit 0 | 1,404 tests: **1,399 passed, 0 failed, 5 skipped**; duration 73.9 s. Includes `scripts/check-research.mjs`: 13 shipped rows, 0 overdue. |
-| `npm test` (first run) | **Exit 1**, 2 flaky failures | 1,404 tests: 1,397 passed, 2 failed, 5 skipped. Failures were `M28-D01 cooldown timer emits once at expiry...` (mission33) and `the real server executable refuses public beta while the text is a draft` (mission34); both passed individually (`node --test tests/mission33-remediation.test.js tests/mission34-enrollment.test.js`: 22/22 pass) and in the full rerun. Not caused by Mission 41 changes. |
-| Focused Mission 41/proxy/release tests | **Pass**, exit 0 | `node --test tests/mission41-defect-closure.test.js tests/mission37-proxy-trust.test.js tests/release-check.test.js tests/runbook-drift.test.js`: 35/35 pass. |
-| Focused localization/Mission 40/Mission 32/Mission 34 copy tests | **Pass**, exit 0 | `node --test tests/mission41-localization.test.js tests/mission41-defect-closure.test.js tests/mission40-scan-reliability.test.js tests/mission32-release-candidate.test.js tests/mission34-copy.test.js`: 38/38 pass. |
-| `node --test tests/mission38-document-intelligence.test.js` | **Pass**, exit 0 | 18/18 pass. |
-| `npm run localization:audit` | **Pass**, exit 0 | 371 pending rows; 84 added in Mission 31/32/41 verified against source; 27 annotated/preserved; 12/12 patches verified; 0 unregistered findings; 0 placeholder drift; 0 Pashto strings with Latin digits. |
-| `npm run build` (final code) | **Pass**, exit 0 | Vite production build completed in 9.63 s. |
+| `npm test` (post-review-fix) | **Pass**, exit 0 | 1,405 tests: **1,400 passed, 0 failed, 5 skipped**; duration 101.2 s. Includes `scripts/check-research.mjs`: 13 shipped rows, 0 overdue. Earlier run on `3a4966d`: 1,404 tests, 1,399 passed, 0 failed, 5 skipped (the very first run had 2 pre-existing flaky failures in mission33/mission34 that passed individually and in the rerun). |
+| Expanded focused tests (Mission 41, proxy, release, runbook, localization, Mission 32/34/38/39/40, documents, extraction, pipeline) | **Pass**, exit 0 | 143/143 tests pass across `tests/mission41-{defect-closure,localization}.test.js`, `tests/mission37-proxy-trust.test.js`, `tests/release-check.test.js`, `tests/runbook-drift.test.js`, `tests/mission40-scan-reliability.test.js`, `tests/mission38-document-intelligence.test.js`, `tests/mission39-scan-fixes.test.js`, `tests/mission32-release-candidate.test.js`, `tests/mission34-copy.test.js`, `tests/documents.test.js`, `tests/document-extraction.test.js`, `tests/mission24-document-pipeline.test.js`. |
+| `node --test tests/mission38-document-intelligence.test.js` | **Pass**, exit 0 | 18/18 pass (also within the 143 focused run). |
+| `npm run localization:audit` | **Pass**, exit 0 | 371 pending rows; 84 added in Mission 31/32/41 verified against source; 27 annotated/preserved; 12/12 patches verified; 0 unregistered findings; 0 placeholder drift; 0 Pashto strings with Latin digits; regenerated Mission 31 files match the repository. |
+| `npm run build` (final code after review fixes) | **Pass**, exit 0 | Vite production build completed in 11.34 s after `c93ebee`. |
 | `npm run test:evaluation` | **Pass**, exit 0 | 60 checks, `passed: true`; offline excerpt fixtures mode; no live meta or model accuracy claim. |
 | `npm run test:evaluation:kit` | **Pass**, exit 0 | 5/5 tests pass. |
 | `npm run test:ocr` | **Pass**, exit 0 | Real PDF.js + Tesseract integration with synthetic fixtures; all checks pass, including first-party OCR assets and offline TXT. |
-| `verification/mission41-closure-browser.mjs` | **Pass**, exit 0 | D-15 in en/fa/ps: no tab `aria-label`, accessible names, axe WCAG 2.0/2.1/2.2 A/AA on preview, dialog opens/closes, enlarged image wider than inline at 1280 px, dialog fits 320 px viewport, retained source preview + claim button in saved reader, upload body has no `data:image`/`preview`, preview cleared after review and after reload. |
-| `verification/mission38-document-intelligence-browser.mjs` | **Pass**, exit 0 | High accuracy mode, review grid, RTL layout, reprocess/edit protection in en/fa/ps. |
-| `verification/mission39-scan-fixes-browser.mjs` | **Pass**, exit 0 | Scan fixes, reprocess, unreadable scans, interrupted scan in en/fa/ps. |
-| `verification/mission40-scan-recovery-browser.mjs` | **Pass**, exit 0 | Chromium 159.0.8154.6; low-memory/recovery/review checks, phone photo sizes, stale model replacement, no pre-save storage or send, uncertain warning retained. |
+| `verification/mission41-closure-browser.mjs` | **Pass**, exit 0 | D-15 in en/fa/ps: no tab `aria-label`, accessible names, axe WCAG 2.0/2.1/2.2 A/AA on preview, dialog opens/closes, enlarged image wider than inline at 1280 px, dialog fits 320 px viewport, retained source preview + claim button in saved reader, upload body has no `data:image`/`preview`, preview cleared after review and after reload; also the saved single-photo OCR path keeps its retained page and shows `View original page 1`. |
+| `verification/mission38-document-intelligence-browser.mjs` | **Pass**, exit 0 | Rerun after `c93ebee`: high accuracy mode, review grid, RTL layout, reprocess/edit protection in en/fa/ps. |
+| `verification/mission39-scan-fixes-browser.mjs` | **Pass**, exit 0 | Rerun after `c93ebee`: scan fixes, reprocess, unreadable scans, interrupted scan in en/fa/ps. |
+| `verification/mission40-scan-recovery-browser.mjs` | **Pass**, exit 0 | Rerun after `c93ebee`: Chromium 159.0.8154.6; low-memory/recovery/review checks, phone photo sizes, stale model replacement, no pre-save storage or send, uncertain warning retained. |
 | Benchmark regeneration | **Pass**, exit 0 | All three commands written to `docs/mission38/evidence/benchmark-results.json`: accuracy 33 runs, pages 6 runs, `standard_best` 11 runs = 50 runs. `meta.generatedAt` `2026-12-26T00:15:19.240Z`. Dari/Pashto certificates read IDs `1405-0042` / `1405-0077`; both 4/4 numeric fields. New measured tables are in `docs/mission38/ACCURACY-BENCHMARKS.md`. |
 | `npm audit --omit=dev` | **Pass**, exit 0 | 0 production vulnerabilities. |
 | `npm audit` (all) | **Exit 1** | 12 dev-only advisories (11 moderate, 1 high) in the `firebase-tools@15.40.0` transitive tree; no production dependency affected. See [SECURITY-REGRESSION.md](SECURITY-REGRESSION.md). |

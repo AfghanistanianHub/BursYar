@@ -13,6 +13,10 @@
   - `f3a81e00776acef4824af29104cc040f4e8a719c` — merge PR #198 into the branch
     (parents `3cb22dd`, `cfc9098`; clean).
 - Implementation commit: `3a4966da71f42b47b33b7ac79161ee64642c51ac`.
+- Review-fix commit: `c93ebee47d539a52374de33e7379bd07c02671a0` (saved single-photo
+  OCR claims fall back to the one retained page for the `View original page 1`
+  control; reviewer doc now lists the six Mission 41 messages; stale Mission 38
+  and Mission 40 status/benchmark text updated).
 - The frozen PR #198 branch (`origin/pr198` / `origin/pr198-branch`) was not
   edited, force-pushed or committed to. All Mission 41 edits are on
   `work/mission41-final-closure` only. No Admin Studio or Research Studio file
@@ -26,11 +30,11 @@
 | CSP | `vercel.json`, `scripts/release-check.mjs`, `tests/release-check.test.js`, `tests/runbook-drift.test.js`, `docs/OWNER-UNBLOCK-PACKET.md`, `docs/RELEASE-TOPOLOGY-AND-ROLLBACK.md`, `docs/OCR-PIPELINE.md` | D-20 same-origin CSP and release-check enforcement. |
 | Image dimension hardening | `src/image-preprocess.js`, `src/document-extraction.js` | D-16 PNG/JPEG header dimension check before `createImageBitmap`. |
 | Academic parser | `engine/academic-parser.js` | D-21 normalized localized GPA flagged uncertain; D-05/D-21 consistency. |
-| Review/reader UI | `src/documents.js`, `src/style.css`, `package.json`, `.github/workflows/web-checks.yml`, new `verification/mission41-closure-browser.mjs` | D-15 accessible tabs, enlarge dialog, retained in-memory source preview during pending claim review; browser regression joins the existing browser CI job. |
+| Review/reader UI | `src/documents.js`, `src/style.css`, `package.json`, `.github/workflows/web-checks.yml`, new `verification/mission41-closure-browser.mjs` | D-15 accessible tabs, enlarge dialog, retained in-memory source preview during pending claim review, including the single-photo OCR fallback to page 1; browser regression joins the existing browser CI job. |
 | Benchmark | new `verification/mission38-benchmark-lib.mjs`, `verification/mission38-benchmark.mjs`, `docs/mission38/evidence/benchmark-results.json`, `docs/mission38/ACCURACY-BENCHMARKS.md` | D-21 bidi-safe Dari/Pashto IDs, fresh `generatedAt` merge, regenerated 50-run results. |
-| Localization | `docs/TRANSLATION-REVIEW.json`, `scripts/mission31-localization-audit.mjs`, `docs/mission31/{DARI-HUMAN-REVIEW.tsv,PASHTO-HUMAN-REVIEW.tsv,TRANSLATION-RECONCILIATION.json,SHA256SUMS}`, `tests/mission32-release-candidate.test.js`, `tests/mission34-copy.test.js` | Registered 54 new Mission 38–41 messages (34 `src/documents.js`, 20 `src/scan-recovery-copy.js`); total 371 pending rows, 0 approved; worksheets and pinned counts refreshed. |
-| Docs consistency | `docs/mission34/PUBLIC-BETA-RELEASE-BLOCKERS.md`, `docs/mission34/VERIFICATION-RESULTS.md`, `docs/mission40/DEFECT-MATRIX.md` | Current translation row count; Mission 41 D-21 override of the Mission 40 Persian-digit choice. |
-| Regression tests | new `tests/mission41-defect-closure.test.js`, new `tests/mission41-localization.test.js`, updated `tests/mission37-proxy-trust.test.js`, `tests/mission40-scan-reliability.test.js`, `tests/release-check.test.js`, `tests/runbook-drift.test.js` | Executable regressions for D-13 to D-21 and the reconciled registry. |
+| Localization | `docs/TRANSLATION-REVIEW.json`, `docs/mission40/TRANSLATION-REVIEW.md`, `scripts/mission31-localization-audit.mjs`, `docs/mission31/{DARI-HUMAN-REVIEW.tsv,PASHTO-HUMAN-REVIEW.tsv,TRANSLATION-RECONCILIATION.json,SHA256SUMS}`, `tests/mission41-localization.test.js`, `tests/mission32-release-candidate.test.js`, `tests/mission34-copy.test.js` | Registered 54 new Mission 38–41 messages (34 `src/documents.js`, 20 `src/scan-recovery-copy.js`); total 371 pending rows, 0 approved; the six new Mission 41 messages are in the Mission 40 reviewer list; worksheets and pinned counts refreshed. |
+| Docs consistency | `docs/mission34/PUBLIC-BETA-RELEASE-BLOCKERS.md`, `docs/mission34/VERIFICATION-RESULTS.md`, `docs/mission40/{DEFECT-MATRIX.md,README.md}`, `docs/mission38/VERIFICATION-RESULTS.md` | Current translation row count; Mission 41 D-21 override of the Mission 40 Persian-digit choice; stale “D-13 onward not addressed” statements and old benchmark numbers replaced with Mission 41 results and links. |
+| Regression tests | new `tests/mission41-defect-closure.test.js`, new `tests/mission41-localization.test.js`, updated `tests/mission37-proxy-trust.test.js`, `tests/mission40-scan-reliability.test.js`, `tests/release-check.test.js`, `tests/runbook-drift.test.js` | Executable regressions for D-13 to D-21, the reconciled registry and the Mission 40 reviewer-list entries. |
 
 ## Merge and conflict handling
 
