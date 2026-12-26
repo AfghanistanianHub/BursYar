@@ -1,0 +1,31 @@
+PASS no-secret GET /health refused 
+PASS no-secret HEAD /health refused 
+PASS no-secret GET /api/me refused 
+PASS no-secret GET /api/proxy-diagnostic refused 
+PASS no-secret OPTIONS /api/documents refused 
+PASS no-secret GET / refused 
+PASS no-secret GET //health refused 
+PASS no-secret GET /api/../health refused 
+PASS health with secret 
+PASS lower-case scheme and header name accepted once 
+PASS duplicated secret header refused 
+PASS secret plus wrong secret refused 
+PASS valid student, missing client header still served 
+PASS valid student, client header "garbage" still served 
+PASS valid student, client header "1.2.3.4, 5.6.7.8" still served 
+PASS valid student, client header "" still served 
+PASS valid student, client header "999.1.1.1" still served 
+PASS valid student, client header "1.2.3.4:80" still served 
+PASS rotating inside one /64 is limited 401,401,401,401,401,401,401,401,401,401,429,429,429,429
+PASS next /64 is not limited 
+PASS valid student in the exhausted /64 is served 
+NOTE duplicate client header, 20 bad tokens {"401":20} (address becomes unknown, so no per-address limit; needs an ingress that overwrites)
+PASS logs hold no address or secret 
+NOTE platform health check a health probe without the secret receives 403; Render counts only 2xx/3xx as healthy
+PASS mode off: health open 
+NOTE mode off: 100 bad tokens from one client {"401":100}
+NOTE misconfigured {"BURSYAR_CLIENT_ADDRESS_MODE":"ingress"} mode=off invalid=["BURSYAR_INGRESS_SECRET"]
+NOTE misconfigured {"BURSYAR_CLIENT_ADDRESS_MODE":"ingress","BURSYAR_INGRESS_SECRET":"short"} mode=off invalid=["BURSYAR_INGRESS_SECRET"]
+NOTE misconfigured {"BURSYAR_CLIENT_ADDRESS_MODE":"proxied"} mode=off invalid=["BURSYAR_TRUSTED_PROXY_CIDRS"]
+NOTE misconfigured {"BURSYAR_CLIENT_ADDRESS_MODE":"typo"} mode=off invalid=["BURSYAR_CLIENT_ADDRESS_MODE"]
+failures 0

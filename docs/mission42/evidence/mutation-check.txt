@@ -1,0 +1,15 @@
+baseline exit 0
+CAUGHT D-14 origin gate removed by: ingress mode refuses direct requests without the secret and requires the 
+CAUGHT D-14 gate skips /health by: ingress mode refuses direct requests without the secret and requires the 
+CAUGHT D-17 fall back to X-Forwarded-For by: ingress mode trusts an address only with the shared secret and rejects sp | ingress mode refuses direct requests without the secret and requires the  | M41 D-14 D-17 ingress mode requires the secret and an explicit client hea
+CAUGHT D-18 exact IPv6 buckets by: addresses normalize to one canonical bucket key per real address | IPv6 failures share one bucket per /64 and keep separate /64 networks apa | M41 D-18 IPv6 failure buckets use the /64 network while IPv4 stays exact
+CAUGHT D-19 failed sign-ins not counted by: unauthenticated requests are bounded, and signed-in students are not affe | proxied mode separates students behind one proxy and applies the address  | ingress mode refuses direct requests without the secret and requires the  | IPv6 failures share one bucket per /64 and keep separate /64 networks apa | socket mode limits direct requests by the TCP peer and ignores spoofed he
+MISSED D-19 policy refusals counted 
+CAUGHT D-19 valid students refused again by: proxied mode separates students behind one proxy and applies the address  | ingress mode refuses direct requests without the secret and requires the  | IPv6 failures share one bucket per /64 and keep separate /64 networks apa | socket mode limits direct requests by the TCP peer and ignores spoofed he
+CAUGHT D-16 header check removed by: M41 D-16 over-limit PNG and JPEG headers are refused before createImageBi
+MISSED D-16 no decoded-size check 
+CAUGHT D-20 API origin added to CSP by: the checked-in release configuration agrees on its hostnames
+MISSED D-20 wildcard CSP 
+CAUGHT D-21 localized GPA not flagged by: M40 D-05 ordinary records are still read | M41 D-21 normalized Dari GPA and inconsistent language totals stay uncert
+CAUGHT D-21 IELTS total not checked by: M40 D-05 doubtful values are flagged | M41 D-21 normalized Dari GPA and inconsistent language totals stay uncert | M41 D-21 inconsistent language claims stay flagged in the document store
+CAUGHT D-21 TOEFL total not checked by: M40 D-05 doubtful values are flagged | M41 D-21 normalized Dari GPA and inconsistent language totals stay uncert | M41 D-21 inconsistent language claims stay flagged in the document store

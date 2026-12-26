@@ -1,0 +1,553 @@
+PASS en 320px page direction 
+PASS en 320px pdf preview no sideways scroll 0
+PASS en 320px pdf page tabs named by visible text [{"aria":null,"text":"Page 1 · 93%"},{"aria":null,"text":"Page 2 · 95%"}]
+PASS en 320px pdf axe preview 
+PASS en 320px pdf enlarge dialog inside screen {"x":6.40625,"y":117,"width":307.1875,"height":505.984375}
+PASS en 320px pdf enlarged picture at least as wide 252 to 294
+NOTE en 320px pdf enlarge ratio 1.17x, stored picture 773x1000
+PASS en 320px pdf axe dialog 
+PASS en 320px pdf dialog has a name 
+PASS en 320px pdf Escape closes 
+PASS en 320px pdf focus returns to the button 
+PASS en 320px pdf saved as not verified, claims pending method=local_pdf_text_or_ocr pending=degree*,gpa,languageTest
+NOTE en 320px pdf saved provenance {"pageCount":2,"selectedPages":[1,2],"partial":false,"pages":[{"page":1,"method":"ocr","chars":285,"start":0,"end":285},{"page":2,"method":"ocr","chars":1268,"start":286,"end":1554}]}
+PASS en 320px pdf picture beside pending claims 
+PASS en 320px pdf upload has no picture 
+PASS en 320px pdf reader no sideways scroll 0
+PASS en 320px pdf axe saved reader 
+PASS en 320px pdf profile still empty before a decision 
+PASS en 320px pdf rejected claims never reach the profile 
+PASS en 320px pdf picture cleared after deciding 
+PASS en 320px photo preview no sideways scroll 0
+PASS en 320px photo page tabs named by visible text [{"aria":null,"text":"Page 1 · 93%"}]
+PASS en 320px photo axe preview 
+PASS en 320px photo enlarge dialog inside screen {"x":6.40625,"y":117,"width":307.1875,"height":505.984375}
+PASS en 320px photo enlarged picture at least as wide 252 to 294
+NOTE en 320px photo enlarge ratio 1.17x, stored picture 773x1000
+PASS en 320px photo axe dialog 
+PASS en 320px photo dialog has a name 
+PASS en 320px photo Escape closes 
+PASS en 320px photo focus returns to the button 
+PASS en 320px photo saved as not verified, claims pending method=local_pdf_text_or_ocr pending=degree*,gpa,languageTest
+NOTE en 320px photo saved provenance {"pageCount":2,"selectedPages":[1,2],"partial":false,"pages":[{"page":1,"method":"ocr","chars":285,"start":0,"end":285},{"page":2,"method":"ocr","chars":1268,"start":286,"end":1554}]}
+PASS en 320px photo picture beside pending claims 
+PASS en 320px photo upload has no picture 
+PASS en 320px photo reader no sideways scroll 0
+PASS en 320px photo axe saved reader 
+PASS en 320px photo profile still empty before a decision 
+PASS en 320px photo rejected claims never reach the profile 
+PASS en 320px photo picture cleared after deciding 
+PASS en 320px error broken pdf is localized Invalid or unsupported PDF file.
+PASS en 320px error wrong type is localized Invalid image file.
+PASS en 320px nothing left the site, no console errors [[],[],[]]
+PASS en 390px page direction 
+PASS en 390px pdf preview no sideways scroll 0
+PASS en 390px pdf page tabs named by visible text [{"aria":null,"text":"Page 1 · 93%"},{"aria":null,"text":"Page 2 · 95%"}]
+PASS en 390px pdf axe preview 
+PASS en 390px pdf enlarge dialog inside screen {"x":7.796875,"y":90.140625,"width":374.390625,"height":559.703125}
+PASS en 390px pdf enlarged picture at least as wide 322 to 359
+NOTE en 390px pdf enlarge ratio 1.11x, stored picture 773x1000
+PASS en 390px pdf axe dialog 
+PASS en 390px pdf dialog has a name 
+PASS en 390px pdf Escape closes 
+PASS en 390px pdf focus returns to the button 
+PASS en 390px pdf saved as not verified, claims pending method=local_pdf_text_or_ocr pending=degree*,gpa,languageTest
+NOTE en 390px pdf saved provenance {"pageCount":2,"selectedPages":[1,2],"partial":false,"pages":[{"page":1,"method":"ocr","chars":285,"start":0,"end":285},{"page":2,"method":"ocr","chars":1268,"start":286,"end":1554}]}
+PASS en 390px pdf picture beside pending claims 
+PASS en 390px pdf upload has no picture 
+PASS en 390px pdf reader no sideways scroll 0
+PASS en 390px pdf axe saved reader 
+PASS en 390px pdf profile still empty before a decision 
+PASS en 390px pdf rejected claims never reach the profile 
+PASS en 390px pdf picture cleared after deciding 
+PASS en 390px photo preview no sideways scroll 0
+PASS en 390px photo page tabs named by visible text [{"aria":null,"text":"Page 1 · 93%"}]
+PASS en 390px photo axe preview 
+PASS en 390px photo enlarge dialog inside screen {"x":7.796875,"y":90.140625,"width":374.390625,"height":559.703125}
+PASS en 390px photo enlarged picture at least as wide 322 to 359
+NOTE en 390px photo enlarge ratio 1.11x, stored picture 773x1000
+PASS en 390px photo axe dialog 
+PASS en 390px photo dialog has a name 
+PASS en 390px photo Escape closes 
+PASS en 390px photo focus returns to the button 
+PASS en 390px photo saved as not verified, claims pending method=local_pdf_text_or_ocr pending=degree*,gpa,languageTest
+NOTE en 390px photo saved provenance {"pageCount":2,"selectedPages":[1,2],"partial":false,"pages":[{"page":1,"method":"ocr","chars":285,"start":0,"end":285},{"page":2,"method":"ocr","chars":1268,"start":286,"end":1554}]}
+PASS en 390px photo picture beside pending claims 
+PASS en 390px photo upload has no picture 
+PASS en 390px photo reader no sideways scroll 0
+PASS en 390px photo axe saved reader 
+PASS en 390px photo profile still empty before a decision 
+PASS en 390px photo rejected claims never reach the profile 
+PASS en 390px photo picture cleared after deciding 
+PASS en 390px error broken pdf is localized Invalid or unsupported PDF file.
+PASS en 390px error wrong type is localized Invalid image file.
+PASS en 390px nothing left the site, no console errors [[],[],[]]
+en failures 0
+PASS en 768px page direction 
+PASS en 768px pdf preview no sideways scroll 0
+PASS en 768px pdf page tabs named by visible text [{"aria":null,"text":"Page 1 · 93%"},{"aria":null,"text":"Page 2 · 95%"}]
+PASS en 768px pdf axe preview 
+PASS en 768px pdf enlarge dialog inside screen {"x":64.671875,"y":18,"width":638.65625,"height":864}
+PASS en 768px pdf enlarged picture at least as wide 330 to 613
+NOTE en 768px pdf enlarge ratio 1.86x, stored picture 773x1000
+PASS en 768px pdf axe dialog 
+PASS en 768px pdf dialog has a name 
+PASS en 768px pdf Escape closes 
+PASS en 768px pdf focus returns to the button 
+PASS en 768px pdf saved as not verified, claims pending method=local_pdf_text_or_ocr pending=degree*,gpa,languageTest
+NOTE en 768px pdf saved provenance {"pageCount":2,"selectedPages":[1,2],"partial":false,"pages":[{"page":1,"method":"ocr","chars":285,"start":0,"end":285},{"page":2,"method":"ocr","chars":1268,"start":286,"end":1554}]}
+PASS en 768px pdf picture beside pending claims 
+PASS en 768px pdf upload has no picture 
+PASS en 768px pdf reader no sideways scroll 0
+PASS en 768px pdf axe saved reader 
+PASS en 768px pdf profile still empty before a decision 
+PASS en 768px pdf rejected claims never reach the profile 
+PASS en 768px pdf picture cleared after deciding 
+PASS en 768px photo preview no sideways scroll 0
+PASS en 768px photo page tabs named by visible text [{"aria":null,"text":"Page 1 · 93%"}]
+PASS en 768px photo axe preview 
+PASS en 768px photo enlarge dialog inside screen {"x":64.671875,"y":18,"width":638.65625,"height":864}
+PASS en 768px photo enlarged picture at least as wide 330 to 613
+NOTE en 768px photo enlarge ratio 1.86x, stored picture 773x1000
+PASS en 768px photo axe dialog 
+PASS en 768px photo dialog has a name 
+PASS en 768px photo Escape closes 
+PASS en 768px photo focus returns to the button 
+PASS en 768px photo saved as not verified, claims pending method=local_image_ocr pending=degree*,gpa,languageTest
+NOTE en 768px photo saved provenance null
+PASS en 768px photo picture beside pending claims 
+PASS en 768px photo upload has no picture 
+PASS en 768px photo reader no sideways scroll 0
+PASS en 768px photo axe saved reader 
+PASS en 768px photo profile still empty before a decision 
+PASS en 768px photo rejected claims never reach the profile 
+PASS en 768px photo picture cleared after deciding 
+PASS en 768px error broken pdf is localized Invalid or unsupported PDF file.
+PASS en 768px error wrong type is localized Invalid image file.
+PASS en 768px nothing left the site, no console errors [[],[],[]]
+PASS en 1440px page direction 
+PASS en 1440px pdf preview no sideways scroll 0
+PASS en 1440px pdf page tabs named by visible text [{"aria":null,"text":"Page 1 · 93%"},{"aria":null,"text":"Page 2 · 95%"}]
+PASS en 1440px pdf axe preview 
+PASS en 1440px pdf enlarge dialog inside screen {"x":400.671875,"y":18,"width":638.65625,"height":864}
+PASS en 1440px pdf enlarged picture at least as wide 532 to 613
+NOTE en 1440px pdf enlarge ratio 1.15x, stored picture 773x1000
+PASS en 1440px pdf axe dialog 
+PASS en 1440px pdf dialog has a name 
+PASS en 1440px pdf Escape closes 
+PASS en 1440px pdf focus returns to the button 
+PASS en 1440px pdf saved as not verified, claims pending method=local_pdf_text_or_ocr pending=degree*,gpa,languageTest
+NOTE en 1440px pdf saved provenance {"pageCount":2,"selectedPages":[1,2],"partial":false,"pages":[{"page":1,"method":"ocr","chars":285,"start":0,"end":285},{"page":2,"method":"ocr","chars":1268,"start":286,"end":1554}]}
+PASS en 1440px pdf picture beside pending claims 
+PASS en 1440px pdf upload has no picture 
+PASS en 1440px pdf reader no sideways scroll 0
+PASS en 1440px pdf axe saved reader 
+PASS en 1440px pdf profile still empty before a decision 
+PASS en 1440px pdf rejected claims never reach the profile 
+PASS en 1440px pdf picture cleared after deciding 
+PASS en 1440px photo preview no sideways scroll 0
+PASS en 1440px photo page tabs named by visible text [{"aria":null,"text":"Page 1 · 93%"}]
+PASS en 1440px photo axe preview 
+PASS en 1440px photo enlarge dialog inside screen {"x":400.671875,"y":18,"width":638.65625,"height":864}
+PASS en 1440px photo enlarged picture at least as wide 532 to 613
+NOTE en 1440px photo enlarge ratio 1.15x, stored picture 773x1000
+PASS en 1440px photo axe dialog 
+PASS en 1440px photo dialog has a name 
+PASS en 1440px photo Escape closes 
+PASS en 1440px photo focus returns to the button 
+PASS en 1440px photo saved as not verified, claims pending method=local_image_ocr pending=degree*,gpa,languageTest
+NOTE en 1440px photo saved provenance null
+PASS en 1440px photo picture beside pending claims 
+PASS en 1440px photo upload has no picture 
+PASS en 1440px photo reader no sideways scroll 0
+FAIL en 1440px photo axe saved reader color-contrast:div[role="region"] > form > button[type="submit"]|.document-mapping-form > .primary-link[type="submit"]
+PASS en 1440px photo profile still empty before a decision 
+PASS en 1440px photo rejected claims never reach the profile 
+PASS en 1440px photo picture cleared after deciding 
+PASS en 1440px error broken pdf is localized Invalid or unsupported PDF file.
+PASS en 1440px error wrong type is localized Invalid image file.
+PASS en 1440px nothing left the site, no console errors [[],[],[]]
+en failures 1
+PASS fa 320px page direction 
+PASS fa 320px pdf preview no sideways scroll 0
+PASS fa 320px pdf page tabs named by visible text [{"aria":null,"text":"صفحهٔ ۱ · ۹۳%"},{"aria":null,"text":"صفحهٔ ۲ · ۹۵%"}]
+PASS fa 320px pdf axe preview 
+PASS fa 320px pdf enlarge dialog inside screen {"x":6.40625,"y":114.90625,"width":307.1875,"height":510.171875}
+PASS fa 320px pdf enlarged picture at least as wide 252 to 294
+NOTE fa 320px pdf enlarge ratio 1.17x, stored picture 773x1000
+PASS fa 320px pdf axe dialog 
+PASS fa 320px pdf dialog has a name 
+PASS fa 320px pdf Escape closes 
+PASS fa 320px pdf focus returns to the button 
+PASS fa 320px pdf saved as not verified, claims pending method=local_pdf_text_or_ocr pending=degree*,gpa,languageTest
+NOTE fa 320px pdf saved provenance {"pageCount":2,"selectedPages":[1,2],"partial":false,"pages":[{"page":1,"method":"ocr","chars":285,"start":0,"end":285},{"page":2,"method":"ocr","chars":1268,"start":286,"end":1554}]}
+PASS fa 320px pdf picture beside pending claims 
+PASS fa 320px pdf upload has no picture 
+PASS fa 320px pdf reader no sideways scroll 0
+PASS fa 320px pdf axe saved reader 
+PASS fa 320px pdf profile still empty before a decision 
+PASS fa 320px pdf rejected claims never reach the profile 
+PASS fa 320px pdf picture cleared after deciding 
+PASS fa 320px photo preview no sideways scroll 0
+PASS fa 320px photo page tabs named by visible text [{"aria":null,"text":"صفحهٔ ۱ · ۹۳%"}]
+PASS fa 320px photo axe preview 
+PASS fa 320px photo enlarge dialog inside screen {"x":6.40625,"y":114.90625,"width":307.1875,"height":510.171875}
+PASS fa 320px photo enlarged picture at least as wide 252 to 294
+NOTE fa 320px photo enlarge ratio 1.17x, stored picture 773x1000
+PASS fa 320px photo axe dialog 
+PASS fa 320px photo dialog has a name 
+PASS fa 320px photo Escape closes 
+PASS fa 320px photo focus returns to the button 
+PASS fa 320px photo saved as not verified, claims pending method=local_pdf_text_or_ocr pending=degree*,gpa,languageTest
+NOTE fa 320px photo saved provenance {"pageCount":2,"selectedPages":[1,2],"partial":false,"pages":[{"page":1,"method":"ocr","chars":285,"start":0,"end":285},{"page":2,"method":"ocr","chars":1268,"start":286,"end":1554}]}
+PASS fa 320px photo picture beside pending claims 
+PASS fa 320px photo upload has no picture 
+PASS fa 320px photo reader no sideways scroll 0
+FAIL fa 320px photo axe saved reader color-contrast:div[role="region"] > form > button[type="submit"]|.document-mapping-form > .primary-link[type="submit"]
+PASS fa 320px photo profile still empty before a decision 
+PASS fa 320px photo rejected claims never reach the profile 
+PASS fa 320px photo picture cleared after deciding 
+PASS fa 320px error broken pdf is localized فایل PDF نامعتبر یا پشتیبانی‌نشده است.
+PASS fa 320px error wrong type is localized فایل تصویر نامعتبر است.
+PASS fa 320px nothing left the site, no console errors [[],[],[]]
+PASS fa 390px page direction 
+PASS fa 390px pdf preview no sideways scroll 0
+PASS fa 390px pdf page tabs named by visible text [{"aria":null,"text":"صفحهٔ ۱ · ۹۳%"},{"aria":null,"text":"صفحهٔ ۲ · ۹۵%"}]
+PASS fa 390px pdf axe preview 
+PASS fa 390px pdf enlarge dialog inside screen {"x":7.8125,"y":88.765625,"width":374.390625,"height":562.453125}
+PASS fa 390px pdf enlarged picture at least as wide 322 to 359
+NOTE fa 390px pdf enlarge ratio 1.11x, stored picture 773x1000
+PASS fa 390px pdf axe dialog 
+PASS fa 390px pdf dialog has a name 
+PASS fa 390px pdf Escape closes 
+PASS fa 390px pdf focus returns to the button 
+PASS fa 390px pdf saved as not verified, claims pending method=local_pdf_text_or_ocr pending=degree*,gpa,languageTest
+NOTE fa 390px pdf saved provenance {"pageCount":2,"selectedPages":[1,2],"partial":false,"pages":[{"page":1,"method":"ocr","chars":285,"start":0,"end":285},{"page":2,"method":"ocr","chars":1268,"start":286,"end":1554}]}
+PASS fa 390px pdf picture beside pending claims 
+PASS fa 390px pdf upload has no picture 
+PASS fa 390px pdf reader no sideways scroll 0
+PASS fa 390px pdf axe saved reader 
+PASS fa 390px pdf profile still empty before a decision 
+PASS fa 390px pdf rejected claims never reach the profile 
+PASS fa 390px pdf picture cleared after deciding 
+PASS fa 390px photo preview no sideways scroll 0
+PASS fa 390px photo page tabs named by visible text [{"aria":null,"text":"صفحهٔ ۱ · ۹۳%"}]
+PASS fa 390px photo axe preview 
+PASS fa 390px photo enlarge dialog inside screen {"x":7.8125,"y":88.765625,"width":374.390625,"height":562.453125}
+PASS fa 390px photo enlarged picture at least as wide 322 to 359
+NOTE fa 390px photo enlarge ratio 1.11x, stored picture 773x1000
+PASS fa 390px photo axe dialog 
+PASS fa 390px photo dialog has a name 
+PASS fa 390px photo Escape closes 
+PASS fa 390px photo focus returns to the button 
+PASS fa 390px photo saved as not verified, claims pending method=local_pdf_text_or_ocr pending=degree*,gpa,languageTest
+NOTE fa 390px photo saved provenance {"pageCount":2,"selectedPages":[1,2],"partial":false,"pages":[{"page":1,"method":"ocr","chars":285,"start":0,"end":285},{"page":2,"method":"ocr","chars":1268,"start":286,"end":1554}]}
+PASS fa 390px photo picture beside pending claims 
+PASS fa 390px photo upload has no picture 
+PASS fa 390px photo reader no sideways scroll 0
+PASS fa 390px photo axe saved reader 
+PASS fa 390px photo profile still empty before a decision 
+PASS fa 390px photo rejected claims never reach the profile 
+PASS fa 390px photo picture cleared after deciding 
+PASS fa 390px error broken pdf is localized فایل PDF نامعتبر یا پشتیبانی‌نشده است.
+PASS fa 390px error wrong type is localized فایل تصویر نامعتبر است.
+PASS fa 390px nothing left the site, no console errors [[],[],[]]
+fa failures 1
+PASS fa 768px page direction 
+PASS fa 768px pdf preview no sideways scroll 0
+PASS fa 768px pdf page tabs named by visible text [{"aria":null,"text":"صفحهٔ ۱ · ۹۳%"},{"aria":null,"text":"صفحهٔ ۲ · ۹۵%"}]
+PASS fa 768px pdf axe preview 
+PASS fa 768px pdf enlarge dialog inside screen {"x":64.671875,"y":18,"width":638.65625,"height":864}
+PASS fa 768px pdf enlarged picture at least as wide 330 to 613
+NOTE fa 768px pdf enlarge ratio 1.86x, stored picture 773x1000
+PASS fa 768px pdf axe dialog 
+PASS fa 768px pdf dialog has a name 
+PASS fa 768px pdf Escape closes 
+PASS fa 768px pdf focus returns to the button 
+PASS fa 768px pdf saved as not verified, claims pending method=local_pdf_text_or_ocr pending=degree*,gpa,languageTest
+NOTE fa 768px pdf saved provenance {"pageCount":2,"selectedPages":[1,2],"partial":false,"pages":[{"page":1,"method":"ocr","chars":285,"start":0,"end":285},{"page":2,"method":"ocr","chars":1268,"start":286,"end":1554}]}
+PASS fa 768px pdf picture beside pending claims 
+PASS fa 768px pdf upload has no picture 
+PASS fa 768px pdf reader no sideways scroll 0
+PASS fa 768px pdf axe saved reader 
+PASS fa 768px pdf profile still empty before a decision 
+PASS fa 768px pdf rejected claims never reach the profile 
+PASS fa 768px pdf picture cleared after deciding 
+PASS fa 768px photo preview no sideways scroll 0
+PASS fa 768px photo page tabs named by visible text [{"aria":null,"text":"صفحهٔ ۱ · ۹۳%"}]
+PASS fa 768px photo axe preview 
+PASS fa 768px photo enlarge dialog inside screen {"x":64.671875,"y":18,"width":638.65625,"height":864}
+PASS fa 768px photo enlarged picture at least as wide 330 to 613
+NOTE fa 768px photo enlarge ratio 1.86x, stored picture 773x1000
+PASS fa 768px photo axe dialog 
+PASS fa 768px photo dialog has a name 
+PASS fa 768px photo Escape closes 
+PASS fa 768px photo focus returns to the button 
+PASS fa 768px photo saved as not verified, claims pending method=local_image_ocr pending=degree*,gpa,languageTest
+NOTE fa 768px photo saved provenance null
+PASS fa 768px photo picture beside pending claims 
+PASS fa 768px photo upload has no picture 
+PASS fa 768px photo reader no sideways scroll 0
+PASS fa 768px photo axe saved reader 
+PASS fa 768px photo profile still empty before a decision 
+PASS fa 768px photo rejected claims never reach the profile 
+PASS fa 768px photo picture cleared after deciding 
+PASS fa 768px error broken pdf is localized فایل PDF نامعتبر یا پشتیبانی‌نشده است.
+PASS fa 768px error wrong type is localized فایل تصویر نامعتبر است.
+PASS fa 768px nothing left the site, no console errors [[],[],[]]
+PASS fa 1440px page direction 
+PASS fa 1440px pdf preview no sideways scroll 0
+PASS fa 1440px pdf page tabs named by visible text [{"aria":null,"text":"صفحهٔ ۱ · ۹۳%"},{"aria":null,"text":"صفحهٔ ۲ · ۹۵%"}]
+PASS fa 1440px pdf axe preview 
+PASS fa 1440px pdf enlarge dialog inside screen {"x":400.671875,"y":18,"width":638.65625,"height":864}
+PASS fa 1440px pdf enlarged picture at least as wide 532 to 613
+NOTE fa 1440px pdf enlarge ratio 1.15x, stored picture 773x1000
+PASS fa 1440px pdf axe dialog 
+PASS fa 1440px pdf dialog has a name 
+PASS fa 1440px pdf Escape closes 
+PASS fa 1440px pdf focus returns to the button 
+PASS fa 1440px pdf saved as not verified, claims pending method=local_pdf_text_or_ocr pending=degree*,gpa,languageTest
+NOTE fa 1440px pdf saved provenance {"pageCount":2,"selectedPages":[1,2],"partial":false,"pages":[{"page":1,"method":"ocr","chars":285,"start":0,"end":285},{"page":2,"method":"ocr","chars":1268,"start":286,"end":1554}]}
+PASS fa 1440px pdf picture beside pending claims 
+PASS fa 1440px pdf upload has no picture 
+PASS fa 1440px pdf reader no sideways scroll 0
+PASS fa 1440px pdf axe saved reader 
+PASS fa 1440px pdf profile still empty before a decision 
+PASS fa 1440px pdf rejected claims never reach the profile 
+PASS fa 1440px pdf picture cleared after deciding 
+PASS fa 1440px photo preview no sideways scroll 0
+PASS fa 1440px photo page tabs named by visible text [{"aria":null,"text":"صفحهٔ ۱ · ۹۳%"}]
+PASS fa 1440px photo axe preview 
+PASS fa 1440px photo enlarge dialog inside screen {"x":400.671875,"y":18,"width":638.65625,"height":864}
+PASS fa 1440px photo enlarged picture at least as wide 532 to 613
+NOTE fa 1440px photo enlarge ratio 1.15x, stored picture 773x1000
+PASS fa 1440px photo axe dialog 
+PASS fa 1440px photo dialog has a name 
+PASS fa 1440px photo Escape closes 
+PASS fa 1440px photo focus returns to the button 
+PASS fa 1440px photo saved as not verified, claims pending method=local_image_ocr pending=degree*,gpa,languageTest
+NOTE fa 1440px photo saved provenance null
+PASS fa 1440px photo picture beside pending claims 
+PASS fa 1440px photo upload has no picture 
+PASS fa 1440px photo reader no sideways scroll 0
+PASS fa 1440px photo axe saved reader 
+PASS fa 1440px photo profile still empty before a decision 
+PASS fa 1440px photo rejected claims never reach the profile 
+PASS fa 1440px photo picture cleared after deciding 
+PASS fa 1440px error broken pdf is localized فایل PDF نامعتبر یا پشتیبانی‌نشده است.
+PASS fa 1440px error wrong type is localized فایل تصویر نامعتبر است.
+PASS fa 1440px nothing left the site, no console errors [[],[],[]]
+fa failures 0
+PASS ps 320px page direction 
+PASS ps 320px pdf preview no sideways scroll 0
+PASS ps 320px pdf page tabs named by visible text [{"aria":null,"text":"پاڼه ۱ · ۹۳%"},{"aria":null,"text":"پاڼه ۲ · ۹۵%"}]
+PASS ps 320px pdf axe preview 
+PASS ps 320px pdf enlarge dialog inside screen {"x":6.40625,"y":131.75,"width":307.1875,"height":476.5}
+PASS ps 320px pdf enlarged picture at least as wide 252 to 294
+NOTE ps 320px pdf enlarge ratio 1.17x, stored picture 773x1000
+PASS ps 320px pdf axe dialog 
+PASS ps 320px pdf dialog has a name 
+PASS ps 320px pdf Escape closes 
+PASS ps 320px pdf focus returns to the button 
+PASS ps 320px pdf saved as not verified, claims pending method=local_pdf_text_or_ocr pending=degree*,gpa,languageTest
+NOTE ps 320px pdf saved provenance {"pageCount":2,"selectedPages":[1,2],"partial":false,"pages":[{"page":1,"method":"ocr","chars":285,"start":0,"end":285},{"page":2,"method":"ocr","chars":1268,"start":286,"end":1554}]}
+PASS ps 320px pdf picture beside pending claims 
+PASS ps 320px pdf upload has no picture 
+PASS ps 320px pdf reader no sideways scroll 0
+PASS ps 320px pdf axe saved reader 
+PASS ps 320px pdf profile still empty before a decision 
+PASS ps 320px pdf rejected claims never reach the profile 
+PASS ps 320px pdf picture cleared after deciding 
+PASS ps 320px photo preview no sideways scroll 0
+PASS ps 320px photo page tabs named by visible text [{"aria":null,"text":"پاڼه ۱ · ۹۳%"}]
+PASS ps 320px photo axe preview 
+PASS ps 320px photo enlarge dialog inside screen {"x":6.40625,"y":131.75,"width":307.1875,"height":476.5}
+PASS ps 320px photo enlarged picture at least as wide 252 to 294
+NOTE ps 320px photo enlarge ratio 1.17x, stored picture 773x1000
+PASS ps 320px photo axe dialog 
+PASS ps 320px photo dialog has a name 
+PASS ps 320px photo Escape closes 
+PASS ps 320px photo focus returns to the button 
+PASS ps 320px photo saved as not verified, claims pending method=local_pdf_text_or_ocr pending=degree*,gpa,languageTest
+NOTE ps 320px photo saved provenance {"pageCount":2,"selectedPages":[1,2],"partial":false,"pages":[{"page":1,"method":"ocr","chars":285,"start":0,"end":285},{"page":2,"method":"ocr","chars":1268,"start":286,"end":1554}]}
+PASS ps 320px photo picture beside pending claims 
+PASS ps 320px photo upload has no picture 
+PASS ps 320px photo reader no sideways scroll 0
+PASS ps 320px photo axe saved reader 
+PASS ps 320px photo profile still empty before a decision 
+PASS ps 320px photo rejected claims never reach the profile 
+PASS ps 320px photo picture cleared after deciding 
+PASS ps 320px error broken pdf is localized د PDF فایل ناسم یا نه ملاتړ شوی دی.
+PASS ps 320px error wrong type is localized د انځور فایل ناسم دی.
+PASS ps 320px nothing left the site, no console errors [[],[],[]]
+PASS ps 390px page direction 
+PASS ps 390px pdf preview no sideways scroll 0
+PASS ps 390px pdf page tabs named by visible text [{"aria":null,"text":"پاڼه ۱ · ۹۳%"},{"aria":null,"text":"پاڼه ۲ · ۹۵%"}]
+PASS ps 390px pdf axe preview 
+PASS ps 390px pdf enlarge dialog inside screen {"x":7.8125,"y":90.09375,"width":374.390625,"height":559.8125}
+PASS ps 390px pdf enlarged picture at least as wide 322 to 359
+NOTE ps 390px pdf enlarge ratio 1.11x, stored picture 773x1000
+PASS ps 390px pdf axe dialog 
+PASS ps 390px pdf dialog has a name 
+PASS ps 390px pdf Escape closes 
+PASS ps 390px pdf focus returns to the button 
+PASS ps 390px pdf saved as not verified, claims pending method=local_pdf_text_or_ocr pending=degree*,gpa,languageTest
+NOTE ps 390px pdf saved provenance {"pageCount":2,"selectedPages":[1,2],"partial":false,"pages":[{"page":1,"method":"ocr","chars":285,"start":0,"end":285},{"page":2,"method":"ocr","chars":1268,"start":286,"end":1554}]}
+PASS ps 390px pdf picture beside pending claims 
+PASS ps 390px pdf upload has no picture 
+PASS ps 390px pdf reader no sideways scroll 0
+PASS ps 390px pdf axe saved reader 
+PASS ps 390px pdf profile still empty before a decision 
+PASS ps 390px pdf rejected claims never reach the profile 
+PASS ps 390px pdf picture cleared after deciding 
+PASS ps 390px photo preview no sideways scroll 0
+PASS ps 390px photo page tabs named by visible text [{"aria":null,"text":"پاڼه ۱ · ۹۳%"}]
+PASS ps 390px photo axe preview 
+PASS ps 390px photo enlarge dialog inside screen {"x":7.8125,"y":90.09375,"width":374.390625,"height":559.8125}
+PASS ps 390px photo enlarged picture at least as wide 322 to 359
+NOTE ps 390px photo enlarge ratio 1.11x, stored picture 773x1000
+PASS ps 390px photo axe dialog 
+PASS ps 390px photo dialog has a name 
+PASS ps 390px photo Escape closes 
+PASS ps 390px photo focus returns to the button 
+PASS ps 390px photo saved as not verified, claims pending method=local_pdf_text_or_ocr pending=degree*,gpa,languageTest
+NOTE ps 390px photo saved provenance {"pageCount":2,"selectedPages":[1,2],"partial":false,"pages":[{"page":1,"method":"ocr","chars":285,"start":0,"end":285},{"page":2,"method":"ocr","chars":1268,"start":286,"end":1554}]}
+PASS ps 390px photo picture beside pending claims 
+PASS ps 390px photo upload has no picture 
+PASS ps 390px photo reader no sideways scroll 0
+PASS ps 390px photo axe saved reader 
+PASS ps 390px photo profile still empty before a decision 
+PASS ps 390px photo rejected claims never reach the profile 
+PASS ps 390px photo picture cleared after deciding 
+PASS ps 390px error broken pdf is localized د PDF فایل ناسم یا نه ملاتړ شوی دی.
+PASS ps 390px error wrong type is localized د انځور فایل ناسم دی.
+PASS ps 390px nothing left the site, no console errors [[],[],[]]
+ps failures 0
+PASS ps 768px page direction 
+PASS ps 768px pdf preview no sideways scroll 0
+PASS ps 768px pdf page tabs named by visible text [{"aria":null,"text":"پاڼه ۱ · ۹۳%"},{"aria":null,"text":"پاڼه ۲ · ۹۵%"}]
+PASS ps 768px pdf axe preview 
+PASS ps 768px pdf enlarge dialog inside screen {"x":64.671875,"y":18,"width":638.65625,"height":864}
+PASS ps 768px pdf enlarged picture at least as wide 330 to 613
+NOTE ps 768px pdf enlarge ratio 1.86x, stored picture 773x1000
+PASS ps 768px pdf axe dialog 
+PASS ps 768px pdf dialog has a name 
+PASS ps 768px pdf Escape closes 
+PASS ps 768px pdf focus returns to the button 
+PASS ps 768px pdf saved as not verified, claims pending method=local_pdf_text_or_ocr pending=degree*,gpa,languageTest
+NOTE ps 768px pdf saved provenance {"pageCount":2,"selectedPages":[1,2],"partial":false,"pages":[{"page":1,"method":"ocr","chars":285,"start":0,"end":285},{"page":2,"method":"ocr","chars":1268,"start":286,"end":1554}]}
+PASS ps 768px pdf picture beside pending claims 
+PASS ps 768px pdf upload has no picture 
+PASS ps 768px pdf reader no sideways scroll 0
+PASS ps 768px pdf axe saved reader 
+PASS ps 768px pdf profile still empty before a decision 
+PASS ps 768px pdf rejected claims never reach the profile 
+PASS ps 768px pdf picture cleared after deciding 
+PASS ps 768px photo preview no sideways scroll 0
+PASS ps 768px photo page tabs named by visible text [{"aria":null,"text":"پاڼه ۱ · ۹۳%"}]
+PASS ps 768px photo axe preview 
+PASS ps 768px photo enlarge dialog inside screen {"x":64.671875,"y":18,"width":638.65625,"height":864}
+PASS ps 768px photo enlarged picture at least as wide 330 to 613
+NOTE ps 768px photo enlarge ratio 1.86x, stored picture 773x1000
+PASS ps 768px photo axe dialog 
+PASS ps 768px photo dialog has a name 
+PASS ps 768px photo Escape closes 
+PASS ps 768px photo focus returns to the button 
+PASS ps 768px photo saved as not verified, claims pending method=local_image_ocr pending=degree*,gpa,languageTest
+NOTE ps 768px photo saved provenance null
+PASS ps 768px photo picture beside pending claims 
+PASS ps 768px photo upload has no picture 
+PASS ps 768px photo reader no sideways scroll 0
+PASS ps 768px photo axe saved reader 
+PASS ps 768px photo profile still empty before a decision 
+PASS ps 768px photo rejected claims never reach the profile 
+PASS ps 768px photo picture cleared after deciding 
+PASS ps 768px error broken pdf is localized د PDF فایل ناسم یا نه ملاتړ شوی دی.
+PASS ps 768px error wrong type is localized د انځور فایل ناسم دی.
+PASS ps 768px nothing left the site, no console errors [[],[],[]]
+PASS ps 1440px page direction 
+PASS ps 1440px pdf preview no sideways scroll 0
+PASS ps 1440px pdf page tabs named by visible text [{"aria":null,"text":"پاڼه ۱ · ۹۳%"},{"aria":null,"text":"پاڼه ۲ · ۹۵%"}]
+PASS ps 1440px pdf axe preview 
+PASS ps 1440px pdf enlarge dialog inside screen {"x":400.671875,"y":18,"width":638.65625,"height":864}
+PASS ps 1440px pdf enlarged picture at least as wide 532 to 613
+NOTE ps 1440px pdf enlarge ratio 1.15x, stored picture 773x1000
+PASS ps 1440px pdf axe dialog 
+PASS ps 1440px pdf dialog has a name 
+PASS ps 1440px pdf Escape closes 
+PASS ps 1440px pdf focus returns to the button 
+PASS ps 1440px pdf saved as not verified, claims pending method=local_pdf_text_or_ocr pending=degree*,gpa,languageTest
+NOTE ps 1440px pdf saved provenance {"pageCount":2,"selectedPages":[1,2],"partial":false,"pages":[{"page":1,"method":"ocr","chars":285,"start":0,"end":285},{"page":2,"method":"ocr","chars":1268,"start":286,"end":1554}]}
+PASS ps 1440px pdf picture beside pending claims 
+PASS ps 1440px pdf upload has no picture 
+PASS ps 1440px pdf reader no sideways scroll 0
+PASS ps 1440px pdf axe saved reader 
+PASS ps 1440px pdf profile still empty before a decision 
+PASS ps 1440px pdf rejected claims never reach the profile 
+PASS ps 1440px pdf picture cleared after deciding 
+PASS ps 1440px photo preview no sideways scroll 0
+PASS ps 1440px photo page tabs named by visible text [{"aria":null,"text":"پاڼه ۱ · ۹۳%"}]
+PASS ps 1440px photo axe preview 
+PASS ps 1440px photo enlarge dialog inside screen {"x":400.671875,"y":18,"width":638.65625,"height":864}
+PASS ps 1440px photo enlarged picture at least as wide 532 to 613
+NOTE ps 1440px photo enlarge ratio 1.15x, stored picture 773x1000
+PASS ps 1440px photo axe dialog 
+PASS ps 1440px photo dialog has a name 
+PASS ps 1440px photo Escape closes 
+PASS ps 1440px photo focus returns to the button 
+PASS ps 1440px photo saved as not verified, claims pending method=local_image_ocr pending=degree*,gpa,languageTest
+NOTE ps 1440px photo saved provenance null
+PASS ps 1440px photo picture beside pending claims 
+PASS ps 1440px photo upload has no picture 
+PASS ps 1440px photo reader no sideways scroll 0
+PASS ps 1440px photo axe saved reader 
+PASS ps 1440px photo profile still empty before a decision 
+PASS ps 1440px photo rejected claims never reach the profile 
+PASS ps 1440px photo picture cleared after deciding 
+PASS ps 1440px error broken pdf is localized د PDF فایل ناسم یا نه ملاتړ شوی دی.
+PASS ps 1440px error wrong type is localized د انځور فایل ناسم دی.
+PASS ps 1440px nothing left the site, no console errors [[],[],[]]
+ps failures 0
+PASS fa 320px page direction 
+PASS fa 320px pdf preview no sideways scroll 0
+PASS fa 320px pdf page tabs named by visible text [{"aria":null,"text":"صفحهٔ ۱ · ۹۳%"},{"aria":null,"text":"صفحهٔ ۲ · ۹۵%"}]
+PASS fa 320px pdf axe preview 
+PASS fa 320px pdf enlarge dialog inside screen {"x":6.40625,"y":114.90625,"width":307.1875,"height":510.171875}
+PASS fa 320px pdf enlarged picture at least as wide 252 to 294
+NOTE fa 320px pdf enlarge ratio 1.17x, stored picture 773x1000
+PASS fa 320px pdf axe dialog 
+PASS fa 320px pdf dialog has a name 
+PASS fa 320px pdf Escape closes 
+PASS fa 320px pdf focus returns to the button 
+PASS fa 320px pdf saved as not verified, claims pending method=local_pdf_text_or_ocr pending=degree*,gpa,languageTest
+NOTE fa 320px pdf saved provenance {"pageCount":2,"selectedPages":[1,2],"partial":false,"pages":[{"page":1,"method":"ocr","chars":285,"start":0,"end":285},{"page":2,"method":"ocr","chars":1268,"start":286,"end":1554}]}
+PASS fa 320px pdf picture beside pending claims 
+PASS fa 320px pdf upload has no picture 
+PASS fa 320px pdf reader no sideways scroll 0
+PASS fa 320px pdf axe saved reader 
+PASS fa 320px pdf profile still empty before a decision 
+PASS fa 320px pdf rejected claims never reach the profile 
+PASS fa 320px pdf picture cleared after deciding 
+PASS fa 320px photo preview no sideways scroll 0
+PASS fa 320px photo page tabs named by visible text [{"aria":null,"text":"صفحهٔ ۱ · ۹۳%"}]
+PASS fa 320px photo axe preview 
+PASS fa 320px photo enlarge dialog inside screen {"x":6.40625,"y":114.90625,"width":307.1875,"height":510.171875}
+PASS fa 320px photo enlarged picture at least as wide 252 to 294
+NOTE fa 320px photo enlarge ratio 1.17x, stored picture 773x1000
+PASS fa 320px photo axe dialog 
+PASS fa 320px photo dialog has a name 
+PASS fa 320px photo Escape closes 
+PASS fa 320px photo focus returns to the button 
+PASS fa 320px photo saved as not verified, claims pending method=local_image_ocr pending=degree*,gpa,languageTest
+NOTE fa 320px photo saved provenance null
+PASS fa 320px photo picture beside pending claims 
+PASS fa 320px photo upload has no picture 
+PASS fa 320px photo reader no sideways scroll 0
+PASS fa 320px photo axe saved reader 
+PASS fa 320px photo profile still empty before a decision 
+PASS fa 320px photo rejected claims never reach the profile 
+PASS fa 320px photo picture cleared after deciding 
+PASS fa 320px error broken pdf is localized فایل PDF نامعتبر یا پشتیبانی‌نشده است.
+PASS fa 320px error wrong type is localized فایل تصویر نامعتبر است.
+PASS fa 320px nothing left the site, no console errors [[],[],[]]
+fa failures 0

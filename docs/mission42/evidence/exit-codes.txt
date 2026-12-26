@@ -1,0 +1,57 @@
+# exit codes on 4e03bf39876e2b00b8dbac585ce033dedb3f953a, Node 24.24.0, npm 11.21.3, Chromium 159 (local container)
+npm-test | npm test | exit 0 | 17s | 4e03bf3
+build | npm run build | exit 0 | 7s | 4e03bf3
+evaluation | npm run test:evaluation | exit 0 | 0s | 4e03bf3
+evaluation-kit | npm run test:evaluation:kit | exit 0 | 0s | 4e03bf3
+check-research | npm run check:research | exit 0 | 0s | 4e03bf3
+localization | npm run localization:audit | exit 0 | 1s | 4e03bf3
+audit-prod | npm audit --omit=dev | exit 0 | 0s | 4e03bf3
+audit-all | npm audit | exit 1 | 1s | 4e03bf3
+storage | npm run test:mission34-storage | exit 0 | 13s | 4e03bf3
+capacity | npm run test:mission34-capacity | exit 0 | 3s | 4e03bf3
+release-check | npm run release:check | exit 0 | 8s | 4e03bf3
+emulator | npm run test:emulator | exit 0 | 9s | 4e03bf3
+auth-emulator | npm run test:auth-emulator | exit 0 | 5s | 4e03bf3
+auth-browser | npm run test:auth-browser | exit 0 | 40s | 4e03bf3
+auth-mission22 | npm run test:auth-mission22-browser | exit 0 | 24s | 4e03bf3
+mission33-email | npm run test:mission33-email | exit 0 | 12s | 4e03bf3
+mission34-public-beta | npm run test:mission34-public-beta | exit 0 | 29s | 4e03bf3
+mission24-journey | npm run test:mission24-journey | exit 0 | 25s | 4e03bf3
+mission25-persistence | npm run test:mission25-persistence | exit 0 | 8s | 4e03bf3
+workspace | npm run test:workspace | exit 0 | 60s | 4e03bf3
+ai-consent | npm run test:ai-consent-browser | exit 0 | 14s | 4e03bf3
+mission41 | npm run test:mission41-browser | exit 0 | 10s | 4e03bf3
+mission38 | npm run test:mission38-browser | exit 0 | 6s | 4e03bf3
+mission39 | npm run test:mission39-browser | exit 0 | 29s | 4e03bf3
+mission40 | npm run test:mission40-browser | exit 0 | 55s | 4e03bf3
+ocr | npm run test:ocr | exit 0 | 25s | 4e03bf3
+mission25-pdf | npm run test:mission25-pdf | exit 0 | 16s | 4e03bf3
+typography | node verification/typography-probe.mjs | exit 0 | 19s | 4e03bf3
+test-browser | npm run test:browser | exit 0 | 275s | 4e03bf3
+dashboard | node verification/dashboard-browser.mjs | exit 0 | 30s | 4e03bf3
+dashboard-visual | node verification/dashboard-visual.mjs | exit 0 | 36s | 4e03bf3
+auth-feedback | node verification/auth-feedback-browser.mjs | exit 0 | 3s | 4e03bf3
+auth-linking | node verification/auth-linking-browser.mjs | exit 0 | 5s | 4e03bf3
+signed-out | node verification/signed-out-browser.mjs | exit 0 | 9s | 4e03bf3
+research | node verification/research-browser.mjs | exit 0 | 21s | 4e03bf3
+semantic-cancel | node verification/semantic-search-cancellation.mjs | exit 0 | 3s | 4e03bf3
+document-review | node verification/document-review-browser.mjs | exit 0 | 21s | 4e03bf3
+document-library | node verification/document-library-browser.mjs | exit 0 | 5s | 4e03bf3
+local-pdf | node verification/local-pdf-browser.mjs | exit 0 | 9s | 4e03bf3
+mission24 | npm run test:mission24-browser | exit 0 | 22s | 4e03bf3
+mission24-widths | npm run test:mission24-widths | exit 0 | 54s | 4e03bf3
+mission27 | npm run test:mission27-browser | exit 0 | 30s | 4e03bf3
+mission31 | npm run test:mission31-browser | exit 0 | 9s | 4e03bf3
+mission33-two-tab | npm run test:mission33-two-tab | exit 0 | 20s | 4e03bf3
+document-preview | node verification/document-preview-browser.mjs | exit 0 | 9s | 4e03bf3
+build | npm run build | exit 0 | 8s | 4e03bf3
+route-matrix | node verification/public-route-matrix.mjs | exit 0 | 145s | 4e03bf3
+animation-a11y | node verification/animation-accessibility.mjs | exit 0 | 39s | 4e03bf3
+responsive | node verification/responsive-probe.mjs | exit 0 | 40s | 4e03bf3
+production-gate | node verification/document-production-gate-browser.mjs | exit 0 | 10s | 4e03bf3
+audit-remediation | node verification/audit-remediation-browser.mjs | exit 0 | 8s | 4e03bf3
+pathfinder-map | node verification/pathfinder-map-browser.mjs | exit 0 | 3s | 4e03bf3
+account-dialog-focus | node verification/account-dialog-focus.mjs | exit 0 | 5s | 4e03bf3
+plan-tasks | npm run test:plan-tasks | exit 0 | 23s | 4e03bf3
+empty-plan | npm run test:empty-plan | exit 0 | 46s | 4e03bf3
+journey | npm run test:journey | exit 0 | 13s | 4e03bf3

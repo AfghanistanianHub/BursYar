@@ -1,0 +1,26 @@
+PASS review service never becomes public beta closed_pilot review_environment
+PASS production without approved text never becomes public beta 
+PASS enrolled verified student can save 201
+PASS other student GET /api/documents/<id> refused 404
+PASS other student DELETE /api/documents/<id> refused 404
+PASS other student POST /api/documents/<id>/review refused 404
+PASS other student POST /api/documents/<id>/map refused 400
+PASS other student GET /api/family/alice/documents/<id> refused 403
+PASS other student GET /api/family/alice/profile refused 403
+PASS other student GET /api/family/alice/plans refused 403
+PASS other student GET /api/family/alice/saved-scholarships refused 403
+PASS other student list and export are empty 
+PASS carla has no private access 403,403,403,403,403,403
+PASS mallory has no private access 403,403,403,403,403,403
+PASS anon has no private access 401,401,401,401,401,401
+PASS nobody has no private access 401,401,401,401,401,401
+PASS signed out has no private access 401,401,401,401,401,401
+PASS wrong origin refused 
+PASS nothing reaches the profile before a decision 
+PASS accepted value is never verified {"value":{"gpa":3.6,"scale":4},"origin":"document_extracted","claimIds":["eb571427-3ef9-450e-a096-e826936fb025-0"],"verificationStatus":"not_verified","sourceDocumentId":"eb571427-3ef9-450e-a096-e826936fb025","reviewStat
+PASS student cannot mark a value as verified update 400
+NOTE saved list shape {"ids":[],"version":0,"updatedAt":null}
+PASS erase succeeds 
+PASS erased documents, profile and plans are gone 
+PASS a stale device cannot bring back a saved list after erase 409 {"ok":false,"code":"conflict","current":{"ids":[],"version":0,"updatedAt":null,"erasedAt":"2026-12-26T02:36:21.723Z"}}
+failures 0

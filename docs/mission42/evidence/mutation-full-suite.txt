@@ -1,0 +1,8 @@
+policy refusals counted: full unit suite exit 1 ; ℹ pass 1399 ℹ fail 1  ✖ ephemeral SQLite persistence is classified and blocked for review storage (1.161427ms)
+✖ failing tests:
+no decoded-size check: full unit suite exit 1 ; ℹ pass 1398 ℹ fail 2  ✖ OCR is local-only, bounded, worker is terminated on success and failure (3.221512ms)
+✖ ephemeral SQLite persistence is classified and blocked for review storage (1.636771ms)
+✖ failing tests:
+wildcard CSP: full unit suite exit 1 ; ℹ pass 1398 ℹ fail 2  ✖ M28-D01 cooldown timer emits once at expiry so the resend action returns without a reload (83.67368ms)
+✖ ephemeral SQLite persistence is classified and blocked for review storage (1.204997ms)
+✖ failing tests:

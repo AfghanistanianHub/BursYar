@@ -1,0 +1,22 @@
+standard en_transcript_clear ok=true CER=0.00% WER=0.00% num=10/10 parser=3/3 serverPending=3 time=2.5s rss=329.36MiB heap=35.12MiB
+standard en_transcript_blurry ok=true CER=3.05% WER=15.09% num=9/10 parser=2/3 serverPending=2 time=1.7s rss=358.04MiB heap=64.92MiB
+standard en_transcript_rotated ok=true CER=0.00% WER=0.00% num=10/10 parser=3/3 serverPending=3 time=2.3s rss=347.91MiB heap=84.21MiB
+standard en_transcript_lowres ok=true CER=0.00% WER=0.00% num=10/10 parser=3/3 serverPending=3 time=1.7s rss=308.62MiB heap=43.05MiB
+standard en_table_transcript ok=true CER=0.25% WER=1.61% num=9/9 parser=1/1 serverPending=1 time=2.0s rss=307.25MiB heap=40.42MiB
+standard en_language_test ok=true CER=0.00% WER=0.00% num=7/7 parser=1/1 serverPending=1 time=1.7s rss=333.36MiB heap=34.89MiB
+standard fa_certificate_clear ok=true CER=0.00% WER=0.00% num=4/4 parser=2/2 serverPending=2 time=2.3s rss=334.3MiB heap=39.61MiB
+standard ps_certificate_clear ok=true CER=0.43% WER=2.27% num=4/4 parser=2/2 serverPending=2 time=2.7s rss=323.94MiB heap=42.72MiB
+standard en_poor_text_layer ok=true CER=0.00% WER=0.00% num=5/5 parser=2/2 serverPending=3 time=2.0s rss=332MiB heap=36.39MiB
+standard en_conflict_two_pages ok=true CER=0.34% WER=4.65% num=4/4 parser=4/4 serverPending=0 conflict=true time=2.6s rss=421.41MiB heap=63.13MiB
+standard mixed_three_page ok=true CER=0.00% WER=0.00% num=8/8 parser=3/3 serverPending=3 time=1.8s rss=395.74MiB heap=125.14MiB
+high en_transcript_clear ok=true CER=0.00% WER=0.00% num=10/10 parser=3/3 serverPending=3 time=4.5s rss=331.29MiB heap=42.64MiB
+high en_transcript_blurry ok=true CER=3.05% WER=15.09% num=9/10 parser=2/3 serverPending=2 time=3.1s rss=347.76MiB heap=65.57MiB
+high en_transcript_rotated ok=true CER=0.00% WER=0.00% num=10/10 parser=3/3 serverPending=3 time=4.0s rss=349.32MiB heap=80.16MiB
+high en_transcript_lowres ok=true CER=0.00% WER=0.00% num=10/10 parser=3/3 serverPending=3 time=3.4s rss=319.99MiB heap=41.6MiB
+high en_table_transcript ok=true CER=0.25% WER=1.61% num=9/9 parser=1/1 serverPending=1 time=3.6s rss=307.49MiB heap=46.47MiB
+high en_language_test ok=true CER=0.00% WER=0.00% num=7/7 parser=1/1 serverPending=1 time=3.3s rss=336.11MiB heap=44MiB
+high fa_certificate_clear ok=true CER=0.00% WER=0.00% num=4/4 parser=2/2 serverPending=2 time=2.6s rss=350.64MiB heap=44.55MiB
+high ps_certificate_clear ok=true CER=0.86% WER=4.55% num=4/4 parser=1/2 serverPending=1 time=3.5s rss=334.48MiB heap=44.77MiB
+high en_poor_text_layer ok=true CER=0.00% WER=0.00% num=5/5 parser=2/2 serverPending=3 time=3.6s rss=331.87MiB heap=34.72MiB
+high en_conflict_two_pages ok=true CER=0.34% WER=4.65% num=4/4 parser=4/4 serverPending=0 conflict=true time=4.4s rss=389.59MiB heap=71.94MiB
+high mixed_three_page ok=true CER=0.00% WER=0.00% num=8/8 parser=3/3 serverPending=3 time=2.6s rss=363.04MiB heap=88.04MiB

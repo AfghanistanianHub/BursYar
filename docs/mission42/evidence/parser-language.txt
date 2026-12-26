@@ -1,0 +1,41 @@
+IELTS "IELTS Academic: overall=6.0; listening=6.5; reading=6.0; writing=6.5; speaking=6.0" => languageTest={"test":"IELTS Academic","overall":6,"bands":{"listening":6.5,"reading":6,"writing":6.5,"speaking":6}}
+IELTS "IELTS Academic: overall=6.5; listening=6.5; reading=6.0; writing=6.5; speaking=6.0" => languageTest={"test":"IELTS Academic","overall":6.5,"bands":{"listening":6.5,"reading":6,"writing":6.5,"speaking":6}}
+IELTS "IELTS Academic: overall=6.5; listening=7.0; reading=6.5; writing=7.0; speaking=6.5" => languageTest={"test":"IELTS Academic","overall":6.5,"bands":{"listening":7,"reading":6.5,"writing":7,"speaking":6.5}}
+IELTS "IELTS Academic: overall=7.0; listening=7.0; reading=6.5; writing=7.0; speaking=6.5" => languageTest={"test":"IELTS Academic","overall":7,"bands":{"listening":7,"reading":6.5,"writing":7,"speaking":6.5}}
+IELTS "IELTS Academic: overall=5.5; listening=6.0; reading=6.0; writing=6.0; speaking=6.0" => languageTest={"test":"IELTS Academic","overall":5.5,"bands":{"listening":6,"reading":6,"writing":6,"speaking":6}} [uncertain]
+IELTS "IELTS Academic: overall=6.0; listening=6.0; reading=6.0; writing=6.0; speaking=5.5" => languageTest={"test":"IELTS Academic","overall":6,"bands":{"listening":6,"reading":6,"writing":6,"speaking":5.5}}
+IELTS "IELTS Academic: overall=5.5; listening=6.0; reading=6.0; writing=6.0; speaking=5.5" => languageTest={"test":"IELTS Academic","overall":5.5,"bands":{"listening":6,"reading":6,"writing":6,"speaking":5.5}} [uncertain]
+TOEFL "TOEFL iBT: overall=100; listening=25; reading=25; writing=25; speaking=25" => languageTest={"test":"TOEFL iBT","overall":100,"sections":{"listening":25,"reading":25,"writing":25,"speaking":25}}
+TOEFL "TOEFL iBT: overall=99; listening=25; reading=25; writing=25; speaking=25" => languageTest={"test":"TOEFL iBT","overall":99,"sections":{"listening":25,"reading":25,"writing":25,"speaking":25}} [uncertain]
+TOEFL "TOEFL iBT: overall=5; listening=5; reading=5; writing=5; speaking=5" => languageTest={"test":"TOEFL iBT","overall":5,"sections":{"listening":5,"reading":5,"writing":5,"speaking":5}} [uncertain]
+TOEFL "TOEFL iBT: overall=5.0; listening=5.0; reading=5.0; writing=5.0; speaking=5.0" => languageTest={"test":"TOEFL iBT","overall":5,"sections":{"listening":5,"reading":5,"writing":5,"speaking":5}} [uncertain]
+GPA "معدل: ۳٫۸/۴" => gpa={"gpa":3.8,"scale":4} [uncertain]
+GPA "معدل: ۳.۸ / ۴" => gpa={"gpa":3.8,"scale":4} [uncertain]
+GPA "معدل: ۴/۳٫۸" => no claim
+GPA "معدل: ۸۵/۱۰۰" => no claim
+GPA "معدل: ۸٫۳/۴" => no claim
+GPA "اوسط: ۳٫۴۸/۴٫۰۰" => no claim
+GPA "اوسط نمرې: ۳٫۴۸ / ۴٫۰۰" => no claim
+GPA "GPA: 3.8/4.0" => gpa={"gpa":3.8,"scale":4}
+GPA "GPA: 8.3/4.0" => no claim
+GPA "GPA: 3,8/4,0" => gpa={"gpa":3.8,"scale":4} [uncertain]
+GPA "GPA: 38/40" => no claim
+GPA "GPA: 3.80/5.0" => gpa={"gpa":3.8,"scale":5}
+GPA "GPA: 3.8" => no claim
+GPA "CGPA: 3.B0 / 4.00" => no claim
+GPA "Cumulative GPA: 3.48 / 4.00 (WES)" => gpa={"gpa":3.48,"scale":4} [uncertain]
+GPA "Minimum GPA: 3.0/4.0" => no claim
+GPA "Cumulative GPA: 3.0/4.0 required" => no claim
+DEGREE "Degree: Bachelor of Science" => degree="bachelor" [uncertain]
+DEGREE "No degree awarded: Bachelor" => no claim
+DEGREE "Degree: Bachelor of Science (not completed)" => no claim
+DEGREE "Candidate for Degree: Master" => no claim
+DEGREE "مدرک تحصیلی: لیسانس" => degree="bachelor"
+DEGREE "د زده کړې کچه: لېسانس" => no claim
+DEGREE "تحصیلي کچه: لیسانس" => degree="bachelor" [uncertain]
+DEGREE "تحصيلي کچه: ليسانس" => degree="bachelor" [uncertain]
+DEGREE "مدرک تحصیلی: ماستر" => no claim
+DEGREE "Degree: PhD (in progress)" => no claim
+MULTI "GPA: 3.2/4.0\nCumulative GPA: 3.8 / 4.0" => gpa={"gpa":3.2,"scale":4} ; gpa={"gpa":3.8,"scale":4} [uncertain]
+MULTI "Degree: Bachelor of Science\nDegree: Master of Science" => degree="bachelor" [uncertain] ; degree="master" [uncertain]
+MULTI "IELTS Academic: overall=7.0; listening=7.0; reading=7.0; writing=7.0; speaking=7.0\nIELTS Academic: overall=6.0; listening=6.0; reading=6.0; writing=6.0; speaking=6.0" => languageTest={"test":"IELTS Academic","overall":7,"bands":{"listening":7,"reading":7,"writing":7,"speaking":7}} ; languageTest={"test":"IELTS Academic","overall":6,"bands":{"listening":6,"reading":6,"writing":6,"speaking":6}}

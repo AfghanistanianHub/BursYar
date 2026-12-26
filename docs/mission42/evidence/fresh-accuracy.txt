@@ -1,0 +1,5 @@
+fresh-standard.json      CER 0.50 WER 1.51 fields 167/174 claims right 59 missing 7 WRONG 0 flagged 9 | imperfect pages 7 of which marked ok fas_1 | s/page 1.9
+s20261226-high.json      CER 0.42 WER 1.30 fields 167/174 claims right 59 missing 7 WRONG 0 flagged 9 | imperfect pages 7 of which marked ok fas_1 | s/page 2.9
+s42001-standard.json     CER 0.60 WER 1.85 fields 166/174 claims right 59 missing 7 WRONG 0 flagged 8 | imperfect pages 7 of which marked ok fas_1 | s/page 1.8
+s42002hard-high.json     CER 0.78 WER 2.53 fields 170/174 claims right 62 missing 4 WRONG 0 flagged 8 | imperfect pages 4 of which marked ok  | s/page 2.9
+s42002hard-standard.json CER 0.63 WER 2.21 fields 170/174 claims right 62 missing 4 WRONG 0 flagged 7 | imperfect pages 4 of which marked ok en_faxBW_1 | s/page 1.9

@@ -1,0 +1,23 @@
+import {start,img} from './ui-harness.mjs';import {deflateSync,crc32} from 'node:zlib';import {readFileSync} from 'node:fs';
+const chunk=(t,d)=>{const b=Buffer.concat([Buffer.from(t),d]);const l=Buffer.alloc(4);l.writeUInt32BE(d.length);const c=Buffer.alloc(4);c.writeUInt32BE(crc32(b));return Buffer.concat([l,b,c]);};
+const png=(w,h)=>{const ih=Buffer.alloc(13);ih.writeUInt32BE(w,0);ih.writeUInt32BE(h,4);ih[8]=1;ih[9]=0;return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',ih),chunk('IDAT',deflateSync(Buffer.alloc((Math.ceil(w/8)+1)*h,0),{level:9})),chunk('IEND',Buffer.alloc(0))]);};
+const pdf=(objs)=>{let s='%PDF-1.7\n';const off=[];objs.forEach((o,i)=>{off.push(s.length);s+=`${i+1} 0 obj\n${o}\nendobj\n`;});const x=s.length;s+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n${off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${objs.length+1}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;return Buffer.from(s,'latin1');};
+const txt='BT /F1 14 Tf 40 700 Td (Degree: bachelor and enough words on this page to look like a normal text layer for a person) Tj 0 -30 Td (GPA: 3.4/4) Tj ET';const st=t=>`<</Length ${t.length}>>\nstream\n${t}\nendstream`;
+const page=(extra='',res='',mb='0 0 612 792')=>`<</Type/Page/Parent 2 0 R/MediaBox[${mb}]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>${res}>>${extra}>>`;
+const font='<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>';
+const F={
+'javascript, launch and remote-link actions':pdf(['<</Type/Catalog/Pages 2 0 R/OpenAction<</S/JavaScript/JS(app.launchURL\\("https://evil.example/x"\\);fetch\\("https://evil.example/y"\\))>>/AA<</WC<</S/URI/URI(https://evil.example/z)>>>>>>','<</Type/Pages/Kids[3 0 R]/Count 1>>',page('/Annots[<</Type/Annot/Subtype/Link/Rect[0 0 600 700]/A<</S/URI/URI(https://evil.example/a)>>>><</Type/Annot/Subtype/Widget/Rect[0 0 1 1]/A<</S/Launch/F(cmd.exe)>>>>]'),st(txt),font]),
+'remote image and remote font references':pdf(['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>',page('','/XObject<</I 6 0 R>>'),st(txt+' /I Do'),font,'<</Type/XObject/Subtype/Image/Width 10/Height 10/FFilter/DCTDecode/F<</FS/URL/F(https://evil.example/i.jpg)>>/Length 0>>\nstream\n\nendstream']),
+'font matrix code injection (CVE-2024-4367 style)':pdf(['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>',page(),st(txt),'<</Type/Font/Subtype/Type1/BaseFont/Helvetica/FontMatrix[1 2 3 4 5 (0\\); window.__pwned=1; //)]>>']),
+'14400pt page':pdf(['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>',page('','','0 0 14400 14400'),st(' '),font]),
+'claims 5000 pages':pdf(['<</Type/Catalog/Pages 2 0 R>>',`<</Type/Pages/Kids[${'3 0 R '.repeat(5000)}]/Count 5000>>`,page(),st(txt),font]),
+'page tree loop':pdf(['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[2 0 R 3 0 R]/Count 2>>',page(),st(txt),font]),
+'truncated':img('en_freeSerif100dpi_1').subarray(0,10)&&pdf(['<</Type/Catalog/Pages 2 0 R>>']).subarray(0,60),
+'html renamed to pdf':Buffer.from('<html><script>window.__pwned=1</script></html>')};
+const I={'svg renamed to png':Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" onload="window.__pwned=1"/>'),'png 12000x12000':png(12000,12000),'png 30000x30000':png(30000,30000),'jpeg cut short':Buffer.concat([img('en_freeSerif100dpi_1').subarray(0,20000),Buffer.from([255,217])])};
+const h=await start();const {ui,page:p}=h;const cdp=await h.browser.newBrowserCDPSession();
+const mem=async()=>{let t=0;for(const x of (await cdp.send('SystemInfo.getProcessInfo')).processInfo)try{t+=+/VmRSS:\s+(\d+)/.exec(readFileSync(`/proc/${x.id}/status`,'utf8'))[1]/1024;}catch{}return t;};
+for(const [set,ext,mime] of [[F,'pdf','application/pdf'],[I,'png','image/png']])for(const [n,b] of Object.entries(set)){let peak=0;const start0=await mem();const tm=setInterval(async()=>{peak=Math.max(peak,await mem().catch(()=>0));},60);const t=Date.now();await ui.load({name:'x.'+(n.startsWith('jpeg')?'jpg':ext),mimeType:mime,buffer:b});await p.waitForTimeout(150);await ui.idle(90000).catch(()=>console.log('  still busy after 90s'));clearInterval(tm);
+ console.log(`${n} (${b.length}B): ${Date.now()-t}ms; preview=${await ui.preview.isVisible()}; status "${(await p.locator('#documents > p[role=status]').first().textContent()).slice(0,140)}"; all-process memory +${Math.round(Math.max(0,peak-start0))} MB; script ran=${await p.evaluate(()=>!!window.__pwned)}`);
+ await p.locator('.document-preview-actions button').nth(1).click({timeout:500}).catch(()=>{});}
+console.log('off-origin',JSON.stringify(h.log.offOrigin),'csp',JSON.stringify(h.log.csp),'console',JSON.stringify(h.log.console).slice(0,600),'uploads',h.log.uploads.length);await h.stop();process.exit(0);

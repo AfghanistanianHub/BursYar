@@ -1,0 +1,10 @@
+PASS candidate saves a scanned PDF record {"id":"1c58760e-c953-4732-a0fe-fb241ce407e9","text":"GPA: 3.60/4.0\nDegree: Bachelor of Arts","requestId":null,"sha256":"4888788
+PASS candidate saves a photo record {"id":"61397b28-d616-40e4-ba62-fbd5d1da763d","text":"GPA: 3.60/4.0","requestId":null,"sha256":"afc4fcc69fb1ce7efd8c98e94d434c37965c815
+PASS rollback lists [{"id":"1c58760e-c953-4732-a0fe-fb241ce407e9","uploadedAt":"2026-12-26T02:36:48.254Z","reviewed":false,"consistency":"not_assessed","authenticity":"no
+PASS rollback opens the pending record {"id":"1c58760e-c953-4732-a0fe-fb241ce407e9","text":"GPA: 3.60/4.0\nDegree: Bachelor of Arts","requestId":null,"sha256":"4888788981
+PASS rollback reviews it {"gpa":{"value":{"gpa":3.6,"scale":4},"origin":"document_extracted","claimIds":["1c58760e-c953-4732-a0fe-fb241ce407e9-0"],"verificationStatus":"n
+PASS rollback reads the profile {"gpa":{"value":{"gpa":3.6,"scale":4},"origin":"document_extracted","claimIds":["61397b28-d616-40e4-ba62-fbd5d1da763d-0"],"verificationSta
+PASS rollback exports {"profile":{"gpa":{"value":{"gpa":3.6,"scale":4},"origin":"document_extracted","claimIds":["61397b28-d616-40e4-ba62-fbd5d1da763d-0"],"verificationSt
+PASS candidate reads it again after rolling forward {"gpa":{"value":{"gpa":3.6,"scale":4},"origin":"document_extracted","claimIds":["1c58760e-c953-4732-a0fe-fb241ce407e9-
+PASS erase works {"deleted":true}
+failures 0

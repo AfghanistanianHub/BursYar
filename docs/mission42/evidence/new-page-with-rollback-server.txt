@@ -1,0 +1,43 @@
+PASS en 1440px page direction 
+PASS en 1440px pdf preview no sideways scroll 0
+PASS en 1440px pdf page tabs named by visible text [{"aria":null,"text":"Page 1 · 93%"},{"aria":null,"text":"Page 2 · 95%"}]
+PASS en 1440px pdf axe preview 
+PASS en 1440px pdf enlarge dialog inside screen {"x":400.671875,"y":18,"width":638.65625,"height":864}
+PASS en 1440px pdf enlarged picture at least as wide 532 to 613
+NOTE en 1440px pdf enlarge ratio 1.15x, stored picture 773x1000
+PASS en 1440px pdf axe dialog 
+PASS en 1440px pdf dialog has a name 
+PASS en 1440px pdf Escape closes 
+PASS en 1440px pdf focus returns to the button 
+PASS en 1440px pdf saved as not verified, claims pending method=local_pdf_text_or_ocr pending=gpa,languageTest
+NOTE en 1440px pdf saved provenance {"pageCount":2,"selectedPages":[1,2],"partial":false,"pages":[{"page":1,"method":"ocr","chars":285,"start":0,"end":285},{"page":2,"method":"ocr","chars":1268,"start":286,"end":1554}]}
+PASS en 1440px pdf picture beside pending claims 
+PASS en 1440px pdf upload has no picture 
+PASS en 1440px pdf reader no sideways scroll 0
+PASS en 1440px pdf axe saved reader 
+PASS en 1440px pdf profile still empty before a decision 
+PASS en 1440px pdf rejected claims never reach the profile 
+PASS en 1440px pdf picture cleared after deciding 
+PASS en 1440px photo preview no sideways scroll 0
+PASS en 1440px photo page tabs named by visible text [{"aria":null,"text":"Page 1 · 93%"}]
+PASS en 1440px photo axe preview 
+PASS en 1440px photo enlarge dialog inside screen {"x":400.671875,"y":18,"width":638.65625,"height":864}
+PASS en 1440px photo enlarged picture at least as wide 532 to 613
+NOTE en 1440px photo enlarge ratio 1.15x, stored picture 773x1000
+PASS en 1440px photo axe dialog 
+PASS en 1440px photo dialog has a name 
+PASS en 1440px photo Escape closes 
+PASS en 1440px photo focus returns to the button 
+PASS en 1440px photo saved as not verified, claims pending method=local_image_ocr pending=gpa,languageTest
+NOTE en 1440px photo saved provenance null
+PASS en 1440px photo picture beside pending claims 
+PASS en 1440px photo upload has no picture 
+PASS en 1440px photo reader no sideways scroll 0
+PASS en 1440px photo axe saved reader 
+PASS en 1440px photo profile still empty before a decision 
+PASS en 1440px photo rejected claims never reach the profile 
+PASS en 1440px photo picture cleared after deciding 
+PASS en 1440px error broken pdf is localized Invalid or unsupported PDF file.
+PASS en 1440px error wrong type is localized Invalid image file.
+PASS en 1440px nothing left the site, no console errors [[],[],[]]
+en failures 0

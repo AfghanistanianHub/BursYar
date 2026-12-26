@@ -1,0 +1,28 @@
+registered rows 371 {
+ "src/documents.js": 68,
+ "src/profile-form.js": 3,
+ "src/academic-evidence-form.js": 4,
+ "src/local-workflow.js": 45,
+ "src/verifications.js": 8,
+ "src/research-copy.js": 4,
+ "src/dashboard-copy.js": 61,
+ "src/plan-action.js": 9,
+ "src/research-notes.js": 5,
+ "src/personal-details.js": 12,
+ "src/analysis-workspace-copy.js": 2,
+ "src/gap-actions.js": 8,
+ "src/main.js": 2,
+ "src/eligibility-demo.js": 3,
+ "src/i18n.js": 1,
+ "src/source-preview.js": 1,
+ "src/analysis-errors.js": 10,
+ "src/auth-copy.js": 98,
+ "src/sign-in-action.js": 2,
+ "src/file-control.js": 2,
+ "src/auth-status.js": 2,
+ "src/home-copy.js": 1,
+ "src/scan-recovery-copy.js": 20
+}
+statuses {"PENDING":371}
+src/scan-recovery-copy.js messages 18 not in registry 1 warnings
+terminology conflicts in registered rows 0

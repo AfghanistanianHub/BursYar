@@ -1,0 +1,24 @@
+m42 high pages=19 cpu=0% mem=0MB: 38.5s; pages in text 19; status ""; start RSS 142, peak 476, 3s after 259 MB; workers left 0; last progress "Working on your document…"; console []
+m42 standard pages=19 cpu=0% mem=500MB: 18.3s; pages in text 19; status ""; start RSS 144, peak 480, 3s after 268 MB; workers left 0; last progress "Reading scan page 19 of 19…"; console []
+m42 low pages=50 cpu=0% mem=400MB: 46.0s; pages in text 50; status ""; start RSS 145, peak 498, 3s after 305 MB; workers left 0; last progress "Reading scan page 50 of 50…"; console []
+m42 standard pages=50 cpu=0% mem=500MB: 50.0s; pages in text 50; status ""; start RSS 142, peak 511, 3s after 308 MB; workers left 0; last progress "Reading scan page 50 of 50…"; console []
+javascript, launch and remote-link actions (977B): 613ms; preview=true; status ""; all-process memory +42 MB; script ran=false
+remote image and remote font references (856B): 271ms; preview=true; status ""; all-process memory +11 MB; script ran=false
+font matrix code injection (CVE-2024-4367 style) (706B): 285ms; preview=true; status ""; all-process memory +10 MB; script ran=false
+14400pt page (511B): 246ms; preview=false; status "Image dimensions are unsupported."; all-process memory +9 MB; script ran=false
+claims 5000 pages (30656B): 249ms; preview=false; status "PDFs must have 1 to 50 pages."; all-process memory +11 MB; script ran=false
+page tree loop (662B): 241ms; preview=false; status "Invalid or unsupported PDF file."; all-process memory +9 MB; script ran=false
+truncated (60B): 272ms; preview=false; status "Invalid or unsupported PDF file."; all-process memory +10 MB; script ran=false
+html renamed to pdf (46B): 247ms; preview=false; status "Invalid or unsupported PDF file."; all-process memory +0 MB; script ran=false
+svg renamed to png (67B): 216ms; preview=false; status "Invalid image file."; all-process memory +0 MB; script ran=false
+png 12000x12000 (17582B): 220ms; preview=false; status "Image dimensions are unsupported."; all-process memory +0 MB; script ran=false
+png 30000x30000 (109445B): 248ms; preview=false; status "Image dimensions are unsupported."; all-process memory +3 MB; script ran=false
+jpeg cut short (20002B): 1097ms; preview=true; status ""; all-process memory +116 MB; script ran=false
+off-origin [] csp [] console [] uploads 0
+en real tab kill, same tab reloaded: {"visible":true,"dir":"ltr","text":"The last reading stopped before it finished. This device may have run out of memory. Nothing was saved or sent. Choose the file again: “Use less memory” is now selected. You can also read a few pages at a time, or type the text yourself.\n\nType the text myself","low":true,"mark":null}
+fa real tab kill, same tab reloaded: {"visible":true,"dir":"rtl","text":"خواندن پیشین پیش از پایان متوقف شد. شاید حافظهٔ این دستگاه پر شده باشد. چیزی ذخیره یا فرستاده نشد. فایل را دوباره انتخاب کنید؛ گزینهٔ «حافظهٔ کمتر» اکنون انتخاب شده است. همچنین می‌توانید هر بار چند صفحه را بخوانید یا متن را خودتان بنویس�
+ps real tab kill, same tab reloaded: {"visible":true,"dir":"rtl","text":"مخکینی لوستل له پای ته رسېدو مخکې ودرېدل. ښايي د دې وسیلې حافظه ډکه شوې وي. هېڅ شی نه دی ساتل شوی او نه لېږل شوی. فایل بیا وټاکئ؛ د «لږه حافظه» ټاکنه اوس فعاله ده. همداراز کولی شئ هر ځل څو پاڼې ولولئ یا متن پخپله ولیکئ.\n\nمتن پخپله لیکم","low":tru
+combined pdf at 1.5 Mbit/s: 47.0s, preview=true, status "", OCR files sent 8.4 MB; progress text while waiting was "Working on your document…"
+  warm: 30.7s, preview=true, OCR files sent again 5.4 MB
+combined jpg at 5 Mbit/s: 13.2s, preview=true, status "", OCR files sent 7.0 MB; progress text while waiting was "Working on your document…"
+  warm: 7.8s, preview=true, OCR files sent again 4.1 MB

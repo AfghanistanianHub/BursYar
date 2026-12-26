@@ -1,0 +1,4 @@
+one page | claims offered 3 | not_assessed
+same page twice | claims offered 0 | discrepancy_requires_review
+two different records | claims offered 0 | discrepancy_requires_review
+same GPA repeated, one degree | claims offered 0 | discrepancy_requires_review

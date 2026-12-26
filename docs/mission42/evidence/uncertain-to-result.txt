@@ -1,0 +1,35 @@
+evaluation date 2026-12-26T00:00:00Z
+
+# none (pending uncertain: ; stored fact keeps the flag: false)
+
+# uncertain master (pending uncertain: true; stored fact keeps the flag: true)
+
+# uncertain master left undecided (pending uncertain: true; stored fact keeps the flag: false)
+
+# uncertain master rejected (pending uncertain: true; stored fact keeps the flag: false)
+
+# uncertain bachelor (pending uncertain: true; stored fact keeps the flag: true)
+
+# uncertain GPA (pending uncertain: true; stored fact keeps the flag: true)
+
+# inconsistent IELTS (pending uncertain: true; stored fact keeps the flag: true)
+
+# uncertain but consistent IELTS (pending uncertain: true; stored fact keeps the flag: true)
+evaluation date 2026-11-30T00:00:00Z
+
+# none (pending uncertain: ; stored fact keeps the flag: false)
+
+# uncertain master (pending uncertain: true; stored fact keeps the flag: true)
+  eth-zurich-esop-2027 summary=not_met enumerated=not_met esop-existing-master=not_met | response mentions uncertainty flag: false | human review: true
+
+# uncertain master left undecided (pending uncertain: true; stored fact keeps the flag: false)
+
+# uncertain master rejected (pending uncertain: true; stored fact keeps the flag: false)
+
+# uncertain bachelor (pending uncertain: true; stored fact keeps the flag: true)
+
+# uncertain GPA (pending uncertain: true; stored fact keeps the flag: true)
+
+# inconsistent IELTS (pending uncertain: true; stored fact keeps the flag: true)
+
+# uncertain but consistent IELTS (pending uncertain: true; stored fact keeps the flag: true)
