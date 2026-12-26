@@ -14,6 +14,7 @@ import {betaText} from './public-beta-copy.js';
 import {learnEnrollmentMode} from './enrollment-mode.js';
 import {setGoogleButtonContent} from './google-mark.js';
 import {legalRoutes,legalLinkCopy} from './legal-routes.js';
+import {isLegalTextApproved} from '../engine/legal-status.js';
 import {signInFailureMessage} from './auth-feedback.js';
 import {authText} from './auth-copy.js';
 import {emailProblem,passwordProblem,emailAuthProblem} from './auth-email.js';
@@ -225,8 +226,9 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
 
  function legalNote() {
   const legal = legalLinkCopy[language] ?? legalLinkCopy.en;
+  const draft = isLegalTextApproved() ? '' : ` (${legal.draft})`;
   const links = ['privacy', 'terms'].map(page => {
-   const link = element('a', {href: legalRoutes[page], text: legal[page]});
+   const link = element('a', {href: legalRoutes[page], text: legal[page] + draft});
    // The page opens behind the dialog, so the dialog steps aside.
    link.addEventListener('click', () => { if (dialog?.open) dialog.close(); });
    return element('li', {}, link);

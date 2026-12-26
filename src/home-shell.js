@@ -6,6 +6,7 @@ import {researchScholarships, researchLabel, researchSourceUrl, researchFreshnes
 import {taskRouteHref} from './task-routes.js';
 import {countOf} from './localized-number.js';
 import {legalRoutes,legalLinkCopy} from './legal-routes.js';
+import {isLegalTextApproved} from '../engine/legal-status.js';
 
 // The homepage shell: one narrative from document to decision. It receives the
 // localized tables render() already owns so a language switch rebuilds the same
@@ -274,13 +275,14 @@ function pathfinderPanel({copy, pathUI, fmt, j, legend, language}) {
 }
 
 function footer({copy, t, ed, language}) {
- // The policy pages say on the page itself whether their text is still a draft;
- // the links keep plain names so the footer does not read as unfinished.
+ // Until the owner approves the final legal text, the policy links say they
+ // are drafts (Mission 34 public-beta rule); that is honest, not unfinished UI.
  const legal = legalLinkCopy[language] ?? legalLinkCopy.en;
+ const draft = isLegalTextApproved() ? '' : ` (${legal.draft})`;
  return `<footer class="bx-footer"><div class="bx-footer-grid">
   <div class="bx-footer-brand"><strong>${esc(t.brand)}</strong><p>${esc(copy.footer.tagline)}</p><p class="bx-note">${esc(copy.footer.privacyNote)}</p></div>
   <div><h2>${esc(copy.footer.explore)}</h2><ul><li><a href="${taskRouteHref('find')}">${esc(ed.scholarships)}</a></li><li><a href="${taskRouteHref('check')}">${esc(ed.check)}</a></li><li><a href="#getting-started">${esc(copy.chain.start)}</a></li></ul></div>
-  <div><h2>${esc(copy.footer.trust)}</h2><ul><li><a href="#trust-explainer">${esc(copy.footer.howItWorks)}</a></li><li><a href="#editorial-selected">${esc(copy.footer.sources)}</a></li><li><a href="${legalRoutes.privacy}">${esc(legal.privacy)}</a></li><li><a href="${legalRoutes.terms}">${esc(legal.terms)}</a></li></ul></div>
+  <div><h2>${esc(copy.footer.trust)}</h2><ul><li><a href="#trust-explainer">${esc(copy.footer.howItWorks)}</a></li><li><a href="#editorial-selected">${esc(copy.footer.sources)}</a></li><li><a href="${legalRoutes.privacy}">${esc(legal.privacy + draft)}</a></li><li><a href="${legalRoutes.terms}">${esc(legal.terms + draft)}</a></li></ul></div>
   <div><h2>${esc(copy.footer.account)}</h2><ul><li><a href="${taskRouteHref('prepare')}">${esc(copy.footer.signIn)}</a></li><li><a href="#dashboard">${esc(copy.footer.dashboard)}</a></li></ul></div>
  </div><div class="bx-footer-base"><span dir="auto">${esc(copy.footer.rights)}</span><span dir="auto">${esc(t.footnote)}</span></div></footer>`;
 }

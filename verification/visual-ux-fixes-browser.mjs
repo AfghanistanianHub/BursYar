@@ -73,7 +73,7 @@ try {
    });
    check(lang, width, 'H6 header on one row, no sideways scroll', header.height <= 72 && header.overflow <= 1, JSON.stringify(header));
    const text = await page.evaluate(() => document.body.innerText);
-   check(lang, width, 'H3 no demo or draft wording on the home page', !/demo account|\(draft\)|\(پیش‌نویس\)|\(مسوده\)|دمو|ډیمو/i.test(text));
+   check(lang, width, 'H3 no demo wording on the home page', !/demo account|دمو|ډیمو/i.test(text));
    const count = await page.locator('.v0-story-count').textContent();
    check(lang, width, 'M4 counter in words, no slash', !count.includes('/'), count);
    const index = await page.locator('.v0-index').textContent().catch(() => '');
@@ -128,7 +128,8 @@ try {
    await page.locator('.bx-footer').scrollIntoViewIfNeeded();
    await shot(page, `${tag}-04-footer`);
    const footerLinks = await page.locator('.bx-footer a').allTextContents();
-   check(lang, width, 'L8 no duplicate privacy link, no draft suffix', !footerLinks.some(link => /draft|پیش‌نویس|مسوده/.test(link)) && new Set(footerLinks).size === footerLinks.length, footerLinks.join(' | '));
+   // The "(draft)" suffix stays until the owner approves the final legal text.
+   check(lang, width, 'L8 no duplicate privacy link', new Set(footerLinks).size === footerLinks.length && footerLinks.filter(link => /privacy|حریم خصوصی|محرمیت/i.test(link)).length === 1, footerLinks.join(' | '));
    // Account dialog (H4 / L13 / H5 mark).
    await page.evaluate(() => scrollTo(0, 0));
    await page.locator('.site .account > summary').click();
@@ -148,8 +149,6 @@ try {
     await create.click();
     await page.waitForTimeout(200);
     await shot(page, `${tag}-06-create-account`);
-    const legal = await page.locator('.account-dialog .bx-auth-legal a').allTextContents();
-    check(lang, width, 'H3 sign-up legal links without "(draft)"', legal.every(link => !/\(/.test(link)), legal.join(' | '));
    }
    await page.close();
 
