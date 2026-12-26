@@ -436,7 +436,8 @@ async function recognizeImage(bytes,mime,ocrLoader,language,wait,onProgress,mode
   if(declared&&!validPhoto(declared.width,declared.height)){
    // A damaged/truncated PNG can expose arbitrary header bytes as huge
    // dimensions; report the file as invalid rather than as an unsupported size.
-   if(mime==='image/png'&&!pngIntact(bytes))fail('invalidImage');
+   // A header-only probe (no complete IHDR chunk) still reports the size limit.
+   if(mime==='image/png'&&bytes.length>=33&&!pngIntact(bytes))fail('invalidImage');
    fail('imageDimensions');
   }
   const blob=new Blob([bytes],{type:mime});
