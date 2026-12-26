@@ -55,3 +55,12 @@ test('M41 Mission 38/40 document and recovery copy is covered and the worksheets
     for (const line of lines.slice(1)) assert.equal(line.split('\t').at(-3), 'PENDING_HUMAN_REVIEW', file);
   }
 });
+
+test('M41 the six new Mission 41 review messages are in the Mission 40 reviewer list', () => {
+  const review = read('docs/mission40/TRANSLATION-REVIEW.md');
+  for (const key of ['reviewEnlarge', 'reviewEnlargeTitle', 'reviewClose', 'reviewViewPage', 'reviewTabReview', 'reviewPreviewNote']) {
+    const row = added.find(item => item.source === 'src/documents.js' && item.key === key);
+    assert.ok(row, key);
+    for (const language of ['en', 'fa', 'ps']) assert.ok(review.includes(row[language]), `${key} ${language}`);
+  }
+});

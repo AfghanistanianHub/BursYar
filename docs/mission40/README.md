@@ -59,7 +59,9 @@ Conditions for release:
 - One colour-contrast warning appeared on the existing "submit" button of the
   reader in 2 of 9 accessibility runs, at different widths and languages. The
   cause was not established.
-- Findings from D-13 onward are not addressed. Per-address limits stay off.
+- Findings from D-13 onward are closed in Mission 41: D-13 stays off until the
+  hosted topology is measured; D-14 to D-21 are fixed or dispositioned. See
+  [Mission 41 final defect closure](../mission41/FINAL-DEFECT-CLOSURE.md).
 
 ## Existing tests that were changed
 

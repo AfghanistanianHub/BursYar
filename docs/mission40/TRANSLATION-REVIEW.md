@@ -239,3 +239,76 @@ List of corrections made to a page
 | Dari | حذف سایه |
 | Pashto | د سیوري لرې کول |
 | Reviewer decision | |
+
+## Messages added in Mission 41 (D-15 original-page access)
+
+These six messages were added for accessible page tabs, page enlargement and
+the retained original-page preview. They are also rows in
+`docs/TRANSLATION-REVIEW.json` (371-row pending registry) and the Mission 31
+worksheets, with **no approval**.
+
+### `reviewEnlarge`
+
+Button that opens the enlarged original page
+
+| | |
+| --- | --- |
+| English | Enlarge original page |
+| Dari | بزرگ‌کردن صفحهٔ اصلی |
+| Pashto | اصلي پاڼه لویول |
+| Reviewer decision | |
+
+### `reviewEnlargeTitle`
+
+Heading of the enlarged-page dialog
+
+| | |
+| --- | --- |
+| English | Original page enlarged |
+| Dari | صفحهٔ اصلی بزرگ‌شده |
+| Pashto | اصلي پاڼه لویه شوې |
+| Reviewer decision | |
+
+### `reviewClose`
+
+Button that closes the enlarged-page dialog
+
+| | |
+| --- | --- |
+| English | Close enlarged page |
+| Dari | بستن صفحهٔ بزرگ‌شده |
+| Pashto | لویه شوې پاڼه بندول |
+| Reviewer decision | |
+
+### `reviewViewPage`
+
+Per-claim button that shows the original page; page number replaces `{page}`
+
+| | |
+| --- | --- |
+| English | View original page {page} |
+| Dari | دیدن صفحهٔ اصلی {page} |
+| Pashto | اصلي پاڼه {page} وګورئ |
+| Reviewer decision | |
+
+### `reviewTabReview`
+
+Hidden text added to a page tab that needs a check
+
+| | |
+| --- | --- |
+| English | Needs check |
+| Dari | نیاز به بررسی |
+| Pashto | بیاکتنې ته اړتیا لري |
+| Reviewer decision | |
+
+### `reviewPreviewNote`
+
+Note under the original-page preview in the saved reader
+
+| | |
+| --- | --- |
+| English | Original page preview stays in this browser tab only. It is not uploaded or saved. |
+| Dari | پیش‌نمایش صفحهٔ اصلی فقط در همین زبانهٔ مرورگر می‌ماند و بارگذاری یا ذخیره نمی‌شود. |
+| Pashto | د اصلي پاڼې مخکتنه یوازې په همدې براوزر کړکۍ کې پاتې کېږي؛ نه پورته کېږي او نه ساتل کېږي. |
+| Reviewer decision | |

@@ -5,6 +5,14 @@
 > `e8376a0`. The cause and fix are in
 > [the scan fixes note](../mission39/SCAN-FIXES.md), which also returns to the
 > compact OCR models. Statements here about full 4.0.0 models describe `e8376a0`.
+>
+> **Benchmark refresh (2026-12-26, Mission 41 D-21).** The three benchmark rows
+> below now show the regenerated 50-run results after wrapping the Dari/Pashto
+> fixture identifiers in right-to-left marks. Raw data is
+> [`evidence/benchmark-results.json`](evidence/benchmark-results.json)
+> (`meta.generatedAt` `2026-12-26T00:15:19.240Z`); full tables and limits are in
+> [ACCURACY-BENCHMARKS.md](ACCURACY-BENCHMARKS.md). The older numbers in this
+> document's history (1.12%/3.31% and 78/81 numeric fields) are superseded.
 
 Environment: Linux x64 cloud VM, Node `v24.22.1`, Chromium from Playwright with
 sandbox font/library helpers, Vite dev server for browser suites and the built
@@ -30,9 +38,9 @@ browser; identity and API routes were mocked for verification only.
 | Widths and accessibility | `node verification/mission24-widths-browser.mjs` | **PASS** — `MISSION 24 WIDTHS AND ACCESSIBILITY PASSED` |
 | Localization audit | `npm run localization:audit` | **PASS** — 27 unregistered findings checked, 0 unregistered, 0 placeholder drift, 0 Pashto strings with Latin digits |
 | Public route visual matrix | `node verification/public-route-matrix.mjs` | **PASS** — 4 routes × 3 locales × 9 widths, 200% zoom, 108 screenshots, automated WCAG 2.2 AA axe/keyboard/labels/targets/reflow checks |
-| Mission 38 benchmark accuracy phase | `node verification/mission38-benchmark.mjs --phase=accuracy --baseline=/tmp/m38-baseline` | **PASS** — 33 runs; standard mean CER 1.12% vs baseline 12.72%, numeric 78/81 vs 64/81, claims 26/27 vs 21/27 |
-| Mission 38 benchmark pages phase | `node verification/mission38-benchmark.mjs --phase=pages --variants=baseline,standard --baseline=/tmp/m38-baseline` | **PASS** — 6 runs (5/19/50 pages) |
-| Mission 38 controlled model ablation | `node verification/mission38-benchmark.mjs --phase=accuracy --variants=standard_best --baseline=/tmp/m38-baseline` | **PASS** — 11 runs; standard pipeline + `best_int` mean CER 1.23% / WER 3.72% vs full models 1.12% / 3.31%; 50 total runs in canonical JSON |
+| Mission 38 benchmark accuracy phase | `node verification/mission38-benchmark.mjs --phase=accuracy --baseline=/tmp/m38-baseline` | **PASS** — 33 runs; standard mean CER 0.58% / WER 3.05% vs baseline 11.96% / 19.20%, numeric 77/81 vs 66/81, claims 26/27 vs 21/27 |
+| Mission 38 benchmark pages phase | `node verification/mission38-benchmark.mjs --phase=pages --variants=baseline,standard --baseline=/tmp/m38-baseline` | **PASS** — 6 runs (5/19/50 pages); see [ACCURACY-BENCHMARKS.md](ACCURACY-BENCHMARKS.md) |
+| Mission 38 controlled model ablation | `node verification/mission38-benchmark.mjs --phase=accuracy --variants=standard_best --baseline=/tmp/m38-baseline` | **PASS** — 11 runs; standard pipeline + `best_int` mean CER 0.58% / WER 3.05% vs full models 0.58% / 3.05%; 50 total runs in canonical JSON |
 
 After the final hardening pass (Arabic combining marks in text-layer checks,
 bounded degree qualifier rejection, exact extreme-page raster caps, stale page
