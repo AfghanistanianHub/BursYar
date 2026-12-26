@@ -1,0 +1,11 @@
+✔ M35-DEF-01: no static hop count identifies the same real client in both chain shapes (1.166805ms)
+✔ M35-DEF-01: the retired hop setting cannot activate a spoofable or collapsing per-address bucket (39.085555ms)
+✔ M37: an explicit trusted-proxy policy resolves the same real client across mixed chain lengths and ignores forged prefixes (19.708689ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 226.63975

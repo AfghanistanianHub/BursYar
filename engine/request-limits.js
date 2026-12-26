@@ -1,3 +1,5 @@
+import {createHash,timingSafeEqual} from 'node:crypto';
+import ipaddr from 'ipaddr.js';
 // In-process request limits (M30-PUB-04). One Node process serves the API, so a
 // bounded in-memory limiter needs no Redis and no paid service. State is lost on
 // restart and is per process: see docs/mission34/SECURITY-AND-RATE-LIMITS.md for
@@ -15,11 +17,113 @@ const BOUNDS={
  queue:['BURSYAR_LIMIT_QUEUE',32,4,512],
  connections:['BURSYAR_LIMIT_CONNECTIONS',2048,32,10000],
  // Request bodies held in memory at the same time, over all accounts.
- bodyBytes:['BURSYAR_LIMIT_BODY_BYTES',48*1024*1024,1024*1024,1024*1024*1024],
- // 0 = the address is not known, so no per-address decision is made. Counting
- // the proxy's own address would put every student in one bucket.
- trustedProxyHops:['BURSYAR_TRUSTED_PROXY_HOPS',0,0,5]
+ bodyBytes:['BURSYAR_LIMIT_BODY_BYTES',48*1024*1024,1024*1024,1024*1024*1024]
 };
+// Client-address trust (Mission 37, M35-DEF-01). A hop count is not a trust
+// input: one count cannot fit both a direct request to Render and one rewritten
+// through Vercel. The default is off, so per-address decisions stay disabled
+// until a deployment configures a source that can be verified.
+export const CLIENT_ADDRESS_MODES=Object.freeze(['off','socket','proxied','ingress']);
+export const INGRESS_CLIENT_HEADER='x-bursyar-client-ip';
+export const INGRESS_SECRET_HEADER='x-bursyar-ingress-secret';
+const INGRESS_SECRET_MIN_LENGTH=32,INGRESS_SECRET_MAX_LENGTH=512;
+const MAX_TRUSTED_PROXY_CIDRS=64,MAX_TRUSTED_PROXY_DEPTH=16;
+const MIN_IPV4_PREFIX=8,MIN_IPV6_PREFIX=16;
+const RETIRED_HOPS_SETTING='BURSYAR_TRUSTED_PROXY_HOPS';
+const flagInvalid=(invalid,name)=>{if(!invalid.includes(name))invalid.push(name);};
+
+function parseClientAddress(value){
+ if(typeof value!=='string')return null;
+ const text=value.trim();
+ if(!text||text.length>64||text.includes('%')||/\s/.test(text))return null;
+ try{
+  const parsed=ipaddr.process(text);
+  const range=parsed.range();
+  if(range==='unspecified'||range==='multicast'||range==='broadcast')return null;
+  return parsed;
+ }catch{return null;}
+}
+// Canonical text for one IPv4 or IPv6 address. IPv4-mapped IPv6 aliases become
+// IPv4, so the same caller cannot hold two buckets with two spellings.
+export function normalizeClientAddress(value){
+ const parsed=parseClientAddress(value);
+ return parsed?parsed.toString().toLowerCase():null;
+}
+// Limiter bucket key for one resolved address. IPv4 uses the address itself;
+// IPv6 uses its /64 network, because one subscriber is commonly given a whole
+// /64 and could otherwise rotate addresses to get a fresh allowance (D-18).
+// Exact addresses stay available to diagnostics through clientAddress().
+export function clientBucketKey(value){
+ const parsed=parseClientAddress(value);
+ if(!parsed)return null;
+ if(parsed.kind()==='ipv4')return parsed.toString().toLowerCase();
+ const prefix=parsed.parts.slice(0,4).map(part=>part.toString(16).padStart(4,'0')).join(':');
+ return `${prefix}::/64`;
+}
+function validIngressSecret(req,policy){
+ const secret=req?.headers?.[INGRESS_SECRET_HEADER];
+ if(!Buffer.isBuffer(policy?.secretDigest)||policy.secretDigest.length!==32||typeof secret!=='string'||secret.length>INGRESS_SECRET_MAX_LENGTH)return false;
+ return timingSafeEqual(createHash('sha256').update(secret,'utf8').digest(),policy.secretDigest);
+}
+// True only when the request carries the configured ingress secret. The HTTP
+// handler uses this to refuse every direct request in ingress mode (D-14).
+export function ingressAuthorized(req,policy){
+ return policy?.mode==='ingress'&&validIngressSecret(req,policy);
+}
+function trustedProxy(ip,proxies){
+ for(const range of proxies){if(range.kind===ip.kind()&&ip.match(range.network,range.prefix))return true;}
+ return false;
+}
+function parseTrustedProxies(raw){
+ if(typeof raw!=='string')return null;
+ const entries=raw.split(',').map(part=>part.trim());
+ if(entries.length===0||entries.length>MAX_TRUSTED_PROXY_CIDRS||entries.some(entry=>entry.length===0))return null;
+ const ranges=[],seen=new Set();
+ for(const entry of entries){
+  if(entry.length>64||entry.includes('%'))return null;
+  let network,prefix;
+  try{
+   if(entry.includes('/')){[network,prefix]=ipaddr.parseCIDR(entry);}
+   else{network=ipaddr.parse(entry);prefix=network.kind()==='ipv4'?32:128;}
+  }catch{return null;}
+  if(network.kind()==='ipv6'&&network.isIPv4MappedAddress())return null;
+  const maximum=network.kind()==='ipv4'?32:128,minimum=network.kind()==='ipv4'?MIN_IPV4_PREFIX:MIN_IPV6_PREFIX;
+  if(!Number.isInteger(prefix)||prefix<minimum||prefix>maximum)return null;
+  const key=`${network.kind()}:${network.toString()}/${prefix}`;
+  if(seen.has(key))continue;
+  seen.add(key);
+  ranges.push(Object.freeze({kind:network.kind(),network,prefix}));
+ }
+ return Object.freeze(ranges);
+}
+function createClientAddressPolicy(env,invalid){
+ const requested=env.BURSYAR_CLIENT_ADDRESS_MODE;
+ let mode='off';
+ if(requested===undefined)mode='off';
+ else if(typeof requested==='string'&&CLIENT_ADDRESS_MODES.includes(requested))mode=requested;
+ else flagInvalid(invalid,'BURSYAR_CLIENT_ADDRESS_MODE');
+ const retired=env[RETIRED_HOPS_SETTING];
+ const retiredText=retired===undefined?'':String(retired).trim();
+ if(retiredText!==''&&retiredText!=='0')flagInvalid(invalid,RETIRED_HOPS_SETTING);
+ if(mode==='off')return Object.freeze({mode:'off'});
+ if(mode==='socket'){
+  // On Render the TCP peer is Render's proxy, so a socket address would put
+  // every student in one bucket. Treat that configuration as invalid.
+  if(env.RENDER==='true'||env.RENDER_EXTERNAL_URL||env.RENDER_SERVICE_ID){flagInvalid(invalid,'BURSYAR_CLIENT_ADDRESS_MODE');return Object.freeze({mode:'off'});}
+  return Object.freeze({mode:'socket'});
+ }
+ if(mode==='proxied'){
+  const proxies=parseTrustedProxies(env.BURSYAR_TRUSTED_PROXY_CIDRS);
+  if(!proxies){flagInvalid(invalid,'BURSYAR_TRUSTED_PROXY_CIDRS');return Object.freeze({mode:'off'});}
+  return Object.freeze({mode:'proxied',proxies});
+ }
+ const secret=env.BURSYAR_INGRESS_SECRET;
+ if(typeof secret!=='string'||secret.length<INGRESS_SECRET_MIN_LENGTH||secret.length>INGRESS_SECRET_MAX_LENGTH||!/^[\x21-\x7e]+$/.test(secret)){
+  flagInvalid(invalid,'BURSYAR_INGRESS_SECRET');
+  return Object.freeze({mode:'off'});
+ }
+ return Object.freeze({mode:'ingress',secretDigest:createHash('sha256').update(secret,'utf8').digest()});
+}
 // An invalid value never disables a limit: it keeps the reviewed default and is
 // reported by name so the mistake is visible in the startup log.
 export function createRequestLimits(env={}){
@@ -31,6 +135,7 @@ export function createRequestLimits(env={}){
   if(value>=min&&value<=max)limits[key]=value;
   else{limits[key]=fallback;invalid.push(name);}
  }
+ limits.clientAddress=createClientAddressPolicy(env,invalid);
  return Object.freeze({...limits,invalid:Object.freeze(invalid)});
 }
 
@@ -102,13 +207,47 @@ export function createSlots({limit,queue}){
  };
 }
 
-// The client address is only believed at the exact position the deployment's own
-// proxies write it. Anything a caller prepends sits further left and is ignored.
-export function clientAddress(req,hops){
- if(!hops)return null;
- const chain=String(req.headers['x-forwarded-for']??'').split(',').map(part=>part.trim()).filter(Boolean);
- const value=chain[chain.length-hops];
- return value&&value.length<=64&&/^[0-9a-f.:]+$/i.test(value)?value.toLowerCase():null;
+// The client address comes only from a source the deployment explicitly trusts:
+//   socket   the TCP peer itself, only where no proxy is in front (refused on Render)
+//   proxied  the TCP peer must be in the trusted proxy ranges. X-Forwarded-For is
+//            walked right to left, skipping trusted proxy entries; the first
+//            untrusted entry is the client and entries to its left are never read.
+//            A missing, malformed or all-trusted suffix returns null.
+//   ingress  a valid shared secret from an authenticated ingress is required. The
+//            explicit client header is required; X-Forwarded-For is never used
+//            as a fallback (D-17). Without the explicit header no address is
+//            resolved.
+// A legacy numeric hop count, an unknown mode or an invalid policy returns null.
+export function clientAddress(req,policy){
+ if(!policy||typeof policy!=='object')return null;
+ if(policy.mode==='socket'){
+  return normalizeClientAddress(req?.socket?.remoteAddress);
+ }
+ if(policy.mode==='proxied'){
+  if(!Array.isArray(policy.proxies)||policy.proxies.length===0)return null;
+  const peer=parseClientAddress(req?.socket?.remoteAddress);
+  if(!peer||!trustedProxy(peer,policy.proxies))return null;
+  const raw=req?.headers?.['x-forwarded-for'];
+  if(typeof raw!=='string'||raw.length===0)return null;
+  let end=raw.length,skipped=0;
+  while(end>0){
+   const comma=raw.lastIndexOf(',',end-1);
+   const entry=parseClientAddress(raw.slice(comma+1,end));
+   if(!entry)return null;
+   if(!trustedProxy(entry,policy.proxies))return entry.toString().toLowerCase();
+   if(++skipped>MAX_TRUSTED_PROXY_DEPTH)return null;
+   if(comma<0)break;
+   end=comma;
+  }
+  return null;
+ }
+ if(policy.mode==='ingress'){
+  if(!validIngressSecret(req,policy))return null;
+  const explicit=req?.headers?.[INGRESS_CLIENT_HEADER];
+  if(explicit===undefined)return null;
+  return normalizeClientAddress(explicit);
+ }
+ return null;
 }
 
 // One log line per scope and minute, so a flood cannot become a log flood. Only

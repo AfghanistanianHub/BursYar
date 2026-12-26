@@ -7,6 +7,7 @@ import {isAbsolute,dirname} from 'node:path';
 import {guardDatabase,rollBack} from './sqlite-guard.js';
 import {lstatSync,openSync,closeSync,constants} from 'node:fs';
 import {prepareClaims,reviewClaims,mergeProfile} from './profile-staging.js';
+import {extractAcademicClaims} from './academic-parser.js';
 import {isPlanRecord,isPlanId,isRequestId,planRecordBytes,MAX_ACTIVE_PLANS,MAX_PLANS_BYTES,TOMBSTONE_RETENTION_MS,MAX_TOMBSTONES} from './plan-record.js';
 export class DocumentError extends Error {constructor(status){super('Document request unavailable');this.status=status;}}
 // Local-only UTF-8 text document workflow. No external inference or authenticity check.
@@ -49,6 +50,14 @@ function normalizePageProvenance(input,textLength){
  if(normalized.length&&(normalized[0].start!==0||previousEnd!==textLength))throw new DocumentError(400);
  if(JSON.stringify({pageCount,selectedPages,partial,pages:normalized}).length>8192)throw new DocumentError(400);
  return {pageCount,selectedPages:[...selectedPages],partial,pages:normalized};
+}
+// Line numbers the student changed before saving. Like the extraction method it
+// is reported by the caller and can only lower how a value is described.
+function normalizeEditedLines(input,text){
+ if(input===undefined)return new Set();
+ const lineCount=text.split('\n').length;
+ if(!Array.isArray(input)||!input.every((line,index)=>Number.isInteger(line)&&line>=0&&line<lineCount&&(index===0||line>input[index-1])))throw new DocumentError(400);
+ return new Set(input);
 }
 function sourcePageAt(pageProvenance,offset){
  if(!pageProvenance)return undefined;
@@ -141,7 +150,9 @@ export class DocumentStore {
   }
  }
  snapshot(uid){const owner=this.owner(uid),personalDetails=this.personalDetails(uid),aiConsent=this.aiConsent(uid),savedRow=this.savedRow(owner);return {documents:this.db.prepare('SELECT id,data FROM documents WHERE owner=? ORDER BY rowid').all(owner).map(r=>({...r})),profile:this.db.prepare('SELECT data FROM profiles WHERE owner=?').get(owner)?.data??null,history:this.db.prepare('SELECT data FROM profile_history WHERE owner=? ORDER BY rowid').all(owner).map(r=>r.data),...(Object.keys(personalDetails).length?{personalDetails}:{}),...(aiConsent?{aiConsent}:{}),plans:this.planRows(owner).map(row=>({id:row.id,version:row.version,updatedAt:row.updated_at,deleted:!!row.deleted,requestId:row.request_id??null,record:row.data?JSON.parse(row.data):null})),planMeta:this.planMeta(owner),...(savedRow?{savedScholarships:{version:savedRow.version,updatedAt:savedRow.updated_at,requestId:savedRow.request_id??null,ids:JSON.parse(savedRow.data)}}:{})};}
- export(uid,{includePersonalDetails=true}={}){const personalDetails=includePersonalDetails?this.personalDetails(uid):{},aiConsent=this.aiConsent(uid);return {profile:this.profile(uid),...(Object.keys(personalDetails).length?{personalDetails}:{}),...(aiConsent?{aiConsent}:{}),documents:this.list(uid).map(d=>this.get(uid,d.id)),plans:this.exportPlans(uid),...(this.savedScholarships(uid).ids.length?{savedScholarships:this.savedScholarships(uid).ids}:{}),issuerAuthenticated:false};}
+ // The owner's download also holds the earlier profile versions that are kept.
+ // A family member's does not: those are values the student replaced.
+ export(uid,{includePersonalDetails=true}={}){const profileHistory=includePersonalDetails?this.db.prepare('SELECT data FROM profile_history WHERE owner=? ORDER BY rowid').all(this.owner(uid)).map(row=>JSON.parse(row.data)):[],personalDetails=includePersonalDetails?this.personalDetails(uid):{},aiConsent=this.aiConsent(uid);return {profile:this.profile(uid),...(profileHistory.length?{profileHistory}:{}),...(Object.keys(personalDetails).length?{personalDetails}:{}),...(aiConsent?{aiConsent}:{}),documents:this.list(uid).map(d=>this.get(uid,d.id)),plans:this.exportPlans(uid),...(this.savedScholarships(uid).ids.length?{savedScholarships:this.savedScholarships(uid).ids}:{}),issuerAuthenticated:false};}
  isTransferred(uid){return !!this.db.prepare('SELECT 1 FROM majority_transfers WHERE source_owner=?').get(this.owner(uid));}
  owner(uid){if(typeof uid!=='string'||!uid||uid.length>128)throw new DocumentError(400);return createHash('sha256').update(uid).digest('hex');}
  assertWritable(uid){if(this.isTransferred(uid))throw new DocumentError(403);}
@@ -157,37 +168,26 @@ export class DocumentStore {
   const maxTextBytes=extractionMethod==='utf8_text'?MAX_TXT_BYTES:MAX_EXTRACTED_TEXT_BYTES;
   if(Buffer.byteLength(input.text)>maxTextBytes)throw new DocumentError(400);
   const pageProvenance=normalizePageProvenance(input.pageProvenance,input.text.length);
+  const editedLines=normalizeEditedLines(input.editedLines,input.text);
+  if(input.readFromImage!==undefined&&typeof input.readFromImage!=='boolean')throw new DocumentError(400);
+  // Editing can drop the page data of a PDF. Its values then count as read from
+  // a picture unless the reader reports that every page had real text.
+  const unknownPagesRead=extractionMethod==='local_pdf_text_or_ocr'&&!pageProvenance&&input.readFromImage!==false;
   // A client-generated request identifier makes lost-response retries safe.
   // Legacy callers may omit it; malformed identifiers cannot bypass validation.
   if(input.requestId!==undefined&&(typeof input.requestId!=='string'||!/^[a-f0-9-]{36}$/.test(input.requestId)))throw new DocumentError(400);
   const id=randomUUID(),claims=[];
   // Deliberately narrow extraction; preserve full original and exact line evidence.
-  // A document must use these explicit field labels: Degree, IELTS Academic,
-  // GPA and TOEFL iBT. Other text is retained for review, never parsed.
-  let searchFrom=0;
-  for(const line of input.text.split(/\r?\n/)){
-   const found=input.text.indexOf(line,searchFrom),lineStart=found<0?searchFrom:found;
-   searchFrom=lineStart+line.length+1;
-   const sourcePage=sourcePageAt(pageProvenance,lineStart);
-   const addClaim=claim=>claims.push(sourcePage===undefined?claim:{...claim,sourcePage});
-   let m=/^Degree: (secondary|bachelor|master|doctorate)$/.exec(line);
-   if(m)addClaim({field:'degree',value:m[1],sourceExcerpt:line});
-   // Conservative exact-label translations for Afghan academic records.
-   // Never infer degree equivalency from layout or an LLM guess.
-   const localDegree=/^(?:مدرک تحصیلی|مقطع تحصیلی|درجه تحصیلی|تحصیلي کچه|تحصیلي درجه)\s*[:：]\s*(لیسانس|لېسانس|کارشناسی|ماستری|ماسټري|کارشناسی ارشد|دکترا|دوکتورا|دیپلم|دیپلوم|بکلوریا)$/u.exec(line.trim());
-   if(localDegree){
-    const degrees={'لیسانس':'bachelor','لېسانس':'bachelor','کارشناسی':'bachelor','ماستری':'master','ماسټري':'master','کارشناسی ارشد':'master','دکترا':'doctorate','دوکتورا':'doctorate','دیپلم':'secondary','دیپلوم':'secondary','بکلوریا':'secondary'};
-    addClaim({field:'degree',value:degrees[localDegree[1]],sourceExcerpt:line});
-   }
-   m=/^IELTS Academic: overall=(\d(?:\.\d)?); listening=(\d(?:\.\d)?); reading=(\d(?:\.\d)?); writing=(\d(?:\.\d)?); speaking=(\d(?:\.\d)?)$/.exec(line);
-   if(m&&m.slice(1).every(v=>Number(v)<=9&&Number.isInteger(Number(v)*2)))addClaim({field:'languageTest',value:{test:'IELTS Academic',overall:Number(m[1]),bands:Object.fromEntries(['listening','reading','writing','speaking'].map((n,i)=>[n,Number(m[i+2])]))},sourceExcerpt:line});
-   m=/^GPA: (\d(?:\.\d{1,2})?)\/(4(?:\.0)?|5(?:\.0)?)$/.exec(line);
-   if(m){const gpa=Number(m[1]),scale=Number(m[2]);if(gpa<=scale)addClaim({field:'gpa',value:{gpa,scale},sourceExcerpt:line});}
-   const digits=line.replace(/[۰-۹]/gu,ch=>String(ch.charCodeAt(0)-0x06f0)).replace(/[٠-٩]/gu,ch=>String(ch.charCodeAt(0)-0x0660));
-   const localGpa=/^(?:معدل|اوسط نمرات|د نمرو اوسط)\s*[:：]\s*(\d(?:\.\d{1,2})?)\s*\/\s*(4(?:\.0)?|5(?:\.0)?)$/u.exec(digits.trim());
-   if(localGpa){const gpa=Number(localGpa[1]),scale=Number(localGpa[2]);if(gpa<=scale)addClaim({field:'gpa',value:{gpa,scale},sourceExcerpt:line});}
-   m=/^TOEFL iBT: overall=(\d{1,3}); listening=(\d{1,2}); reading=(\d{1,2}); writing=(\d{1,2}); speaking=(\d{1,2})$/.exec(line);
-   if(m){const n=m.slice(1).map(Number);if(n[0]<=120&&n.slice(1).every(v=>v<=30))addClaim({field:'languageTest',value:{test:'TOEFL iBT',overall:n[0],sections:Object.fromEntries(['listening','reading','writing','speaking'].map((k,i)=>[k,n[i+1]]))},sourceExcerpt:line});}
+  // The bounded parser (Mission 38) recognises explicit labels: Degree,
+  // IELTS Academic, GPA and TOEFL iBT. Other text is retained for review,
+  // never parsed. Tolerant forms are flagged uncertain for human review.
+  for(const claim of extractAcademicClaims(input.text)){
+   const sourcePage=sourcePageAt(pageProvenance,claim.start);
+   const {start,...rest}=claim;
+   // Values read from a picture can hold a wrong digit that looks right.
+   const readFromImage=extractionMethod==='local_image_ocr'||unknownPagesRead||(sourcePage!==undefined&&pageProvenance.pages.find(page=>page.page===sourcePage)?.method==='ocr');
+   const studentEdited=editedLines.has(input.text.slice(0,start).split('\n').length-1);
+   claims.push({...rest,...(studentEdited?{studentEdited:true}:{}),...(sourcePage===undefined?{}:{sourcePage}),...(readFromImage?{readFromImage:true}:{})});
   }
   const duplicate=claims.some((c,i)=>claims.findIndex(x=>x.field===c.field)!==i);
   const record={id,text:input.text,requestId:input.requestId??null,sha256:createHash('sha256').update(input.text).digest('hex'),uploadedAt:new Date().toISOString(),consentVersion:1,extractionMethod,claimParser:'bounded_text_parser',authenticity:'not_verified',translationStatus:'not_assessed',consistency:duplicate?'discrepancy_requires_review':'not_assessed',...(pageProvenance?{pageProvenance}:{}),pending:duplicate?[]:prepareClaims(id,claims)};

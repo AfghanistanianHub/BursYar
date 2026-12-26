@@ -100,12 +100,17 @@ try{
  assert.equal(rotated.pageProvenance.pageCount,6);
  for(let index=1;index<=6;index++)assert.ok(rotated.text.includes(`SYNTHETIC ROTATED PAGE ${index}`));
  console.log('PASS rotated PDF pages');
- // Extracted text over 48 KB fails explicitly, never truncated.
+ // Over 48 KB of extracted text keeps whole pages and names the rest (M42-03).
  const hugeLines=Array.from({length:20},(_,line)=>`Synthetic transcript line ${line+1} ${'A'.repeat(45)}`);
  const huge=await extract(textPdf(Array.from({length:50},(_,index)=>[`Page ${index+1}`,...hugeLines])),'huge-text.pdf','eng');
- assert.equal(huge.error,'extractedTextTooLarge');
- assert.equal(huge.events.some(event=>event.stage==='done'),false);
- console.log('PASS >48 KB extracted text rejected without truncation');
+ assert.equal(huge.unfinishedReason,'extractedTextTooLarge');
+ const kept=huge.pageProvenance.pages.length;
+ assert.ok(kept>1&&kept<50);
+ assert.deepEqual(huge.unfinishedPages,Array.from({length:50-kept},(_,index)=>kept+index+1));
+ assert.match(huge.text,/transcript line 20 A+$/,'the last kept page is whole');
+ assert.equal(huge.pageProvenance.pages.at(-1).chars,huge.pageProvenance.pages.at(-2).chars);
+ assert.ok(new TextEncoder().encode(huge.text).length<=48000);
+ console.log('PASS >48 KB extracted text keeps whole pages and names the rest');
  assert.equal((await extract(textPdf(Array.from({length:51},()=>['Synthetic'])), 'pages.pdf','eng')).error,'pdfPageLimit');
  assert.equal((await extract(Buffer.from('not PDF'),'invalid.pdf','eng')).error,'invalidPdf');
  assert.deepEqual(external,[]);

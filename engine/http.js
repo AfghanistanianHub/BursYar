@@ -17,7 +17,8 @@ import {MetaFailure} from './meta.js';
 import {authenticate,identify} from './auth.js';
 import {QuotaExceeded} from './quota.js';
 import {storageProblem} from './sqlite-guard.js';
-import {createRequestLimits,createBuckets,createSlots,clientAddress,createLimitReporter} from './request-limits.js';
+import {createRequestLimits,createBuckets,createSlots,clientAddress,clientBucketKey,createLimitReporter,ingressAuthorized} from './request-limits.js';
+import {PROXY_DIAGNOSTIC_PATH,diagnosticAuthorized,describeRequestTopology} from './proxy-diagnostic.js';
 import {validateEvidenceRequest,normalizeEvidence,evidencePrompt,EvidenceFailure} from './evidence.js';
 const MAX_BODY=56*1024;
 // Reviewed extracted text for PDFs/images is up to 48 KB; JSON escaping can
@@ -59,7 +60,7 @@ function serverEvaluationNow(clock){
   return date&&Number.isFinite(date.getTime())?date.toISOString().replace(/\.\d{3}Z$/,'Z'):null;
  }catch{return null;}
 }
-export function createInferenceServer({verify,projectId,pilotEnrollment,quota,infer,origin,maxConcurrent=2,canInfer=()=>true,providers=null,catalog=null,loadFamilyGrant=null,policyContextForRequest=async()=>{throw Error('Provider policy unavailable');},aiConsentPolicy=null,documents=null,verifications=null,sources=createSourceFetcher(),capabilities=null,privacyGuard=createPresidioGuard(),privacyReadiness=null,evaluationClock=()=>new Date(),limits=createRequestLimits(),limitClock=()=>performance.now(),diagnose=record=>console.error(JSON.stringify(record))}){
+export function createInferenceServer({verify,projectId,pilotEnrollment,quota,infer,origin,maxConcurrent=2,canInfer=()=>true,providers=null,catalog=null,loadFamilyGrant=null,policyContextForRequest=async()=>{throw Error('Provider policy unavailable');},aiConsentPolicy=null,documents=null,verifications=null,sources=createSourceFetcher(),capabilities=null,privacyGuard=createPresidioGuard(),privacyReadiness=null,evaluationClock=()=>new Date(),limits=createRequestLimits(),limitClock=()=>performance.now(),proxyDiagnostic=null,diagnose=record=>console.error(JSON.stringify(record))}){
  if(!verify || !projectId || !quota || (!infer&&!providers) || !origin || !Number.isSafeInteger(maxConcurrent) || maxConcurrent<1)throw Error('Missing gateway configuration');
  // Per-class capacity (BY-11): documents, verification, sources and local
  // evaluation must not compete with each other or with model analysis. A short
@@ -85,12 +86,21 @@ export function createInferenceServer({verify,projectId,pilotEnrollment,quota,in
    const anonymous=buckets.anonymous.take('all');
    if(!anonymous.ok){tooMany(res,'anonymous',anonymous.retryAfter);return null;}
   }
-  const address=clientAddress(req,limits.trustedProxyHops);
-  if(address){const failures=buckets.address.peek(address);if(!failures.ok){tooMany(res,'address',failures.retryAfter);return null;}}
+  // D-19: never refuse before the credential check. A valid student behind a
+  // shared address must still sign in when someone else on that address failed.
+  // Only a failed check consumes the address bucket; an exhausted bucket then
+  // converts that failure into 429.
+  const addressKey=clientBucketKey(clientAddress(req,limits.clientAddress));
   const slots=slotsFor('auth');
   if(!(await slots.acquire('auth',{signal}))){busy(res,'auth');return null;}
   try{return {identity:await check()};}
-  catch(error){if(address&&error?.status!==403)buckets.address.take(address);return {error};}
+  catch(error){
+   if(addressKey&&error?.status!==403){
+    const failures=buckets.address.take(addressKey);
+    if(!failures.ok){tooMany(res,'address',failures.retryAfter);return null;}
+   }
+   return {error};
+  }
   finally{slots.release('auth');}
  }
  function overUserLimit(uid,scopes){
@@ -98,6 +108,9 @@ export function createInferenceServer({verify,projectId,pilotEnrollment,quota,in
   return null;
  }
  const server=createServer(async(req,res)=>{
+  // D-14: in ingress mode the shared secret is an origin-isolation boundary for
+  // every request, including health and direct requests without an API route.
+  if(limits.clientAddress.mode==='ingress'&&!ingressAuthorized(req,limits.clientAddress))return send(res,403,{error:'Ingress authentication required',code:'ingress_required'});
   if(req.method==='GET' && req.url?.split('?',1)[0]==='/health')return send(res,200,capabilities?{ok:true,capabilities}: {ok:true});
   let route=req.url;
   const family=/^\/api\/family\/([a-zA-Z0-9_-]{1,80})(\/.*)$/.exec(route??'');
@@ -106,6 +119,14 @@ export function createInferenceServer({verify,projectId,pilotEnrollment,quota,in
   // it must never change which route runs.
   const query=new URL(req.url,'http://localhost').searchParams;
   route=route.split('?')[0];
+  // Review-only topology measurement (Mission 37). Without the operator token
+  // this route is a plain 404; production never constructs the option.
+  if(proxyDiagnostic&&route===PROXY_DIAGNOSTIC_PATH){
+   const anonymous=buckets.anonymous.take('all');
+   if(!anonymous.ok)return tooMany(res,'anonymous',anonymous.retryAfter);
+   if(req.method!=='GET'||!diagnosticAuthorized(req.headers['x-bursyar-diagnostic-token'],proxyDiagnostic))return send(res,404,{error:'Not found'});
+   return send(res,200,describeRequestTopology(req,limits,proxyDiagnostic));
+  }
   const localRoute=['/api/evaluate','/api/scholarships','/api/export','/api/erase'].includes(route);
   const sourceRoute=!family&&req.method==='POST'&&['/api/source','/api/source/import'].includes(route);
   const importRoute=route==='/api/source/import';

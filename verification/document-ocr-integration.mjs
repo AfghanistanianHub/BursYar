@@ -10,6 +10,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {DocumentStore} from '../engine/documents.js';
 import {createInferenceServer} from '../engine/http.js';
+import {OCR_MODEL_CACHE} from '../src/ocr-model.js';
 
 // ---- synthetic PDF builders (no dependency) ----
 function textPdf(linesPerPage) {
@@ -212,6 +213,20 @@ try {
   // local OCR is in progress, then ensure the stale preview never appears.
   const writesBeforeRace = writes;
   const modelPattern = '**/ocr/lang/pus.traineddata.gz';
+  // Automatic English OCR already warmed the combined eng+fas+pus worker, so
+  // the Pashto model is cached. Remove it to exercise an in-progress fetch.
+  await page.evaluate(key => new Promise((resolve, reject) => {
+    const request = indexedDB.open('keyval-store');
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const database = request.result;
+      if (!database.objectStoreNames.contains('keyval')) { database.close(); resolve(); return; }
+      const change = database.transaction('keyval', 'readwrite');
+      change.objectStore('keyval').delete(key);
+      change.oncomplete = () => { database.close(); resolve(); };
+      change.onerror = () => reject(change.error);
+    };
+  }), `${OCR_MODEL_CACHE}/pus.traineddata`);
   const modelGate = Promise.withResolvers();
   await page.route(modelPattern, async route => {
     await modelGate.promise;

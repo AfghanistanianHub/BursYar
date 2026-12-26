@@ -16,7 +16,7 @@ test('every Mission 34 string is registered for human review and none is approve
  assert.equal(register.reviewers,null);
  assert.equal(register.pendingStrings.length,rows.length);assert.ok(rows.length>=80);
  for(const row of register.pendingStrings)assert.equal(row.status,'PENDING',row.key);
- assert.equal(JSON.parse(read('docs/TRANSLATION-REVIEW.json')).pendingStrings.length,317);
+ assert.equal(JSON.parse(read('docs/TRANSLATION-REVIEW.json')).pendingStrings.length,382);
 });
 
 test('new strings are translated and keep the agreed word for university',()=>{

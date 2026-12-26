@@ -46,7 +46,7 @@ No test was removed. The clock in `tests/research-monitor.test.js` moved to 2026
 ## Not verified
 
 - Anything hosted: public-beta mode, real Google sign-in, real email, load, Supabase backup, Render restart.
-- A real screen reader, and fluent review of Dari and Pashto (317 earlier and 80 new rows pending, 0 approved).
+- A real screen reader, and fluent review of Dari and Pashto (382 registered rows pending after Mission 41 reconciliation and Mission 42 OCR-language copy, 0 approved).
 
 ## Mission 30 evidence
 

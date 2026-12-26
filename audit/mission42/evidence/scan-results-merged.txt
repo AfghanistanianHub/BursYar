@@ -1,0 +1,54 @@
+combined jpg at 1.5 Mbit/s: 40.0s, preview=true, status "", OCR files sent 7.0 MB; progress text while waiting was "Working on your document…"
+  warm: 23.6s, preview=true, OCR files sent again 4.1 MB
+merged standard pages=19 cpu=0% mem=700MB: 22.8s; pages in text 19; status ""; start RSS 142, peak 462, 3s after 277 MB; workers left 0; last progress "Reading scan page 19 of 19…"; console []
+merged standard pages=50 cpu=0% mem=500MB: 49.6s; pages in text 50; status ""; start RSS 144, peak 549, 3s after 316 MB; workers left 0; last progress "Reading scan page 50 of 50…"; console []
+held-out scans, seed 42421225
+merged en_sans200_0  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 3766ms ok 93
+merged en_sans200_1  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 2184ms ok 93
+merged en_sans200_2  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 2352ms ok 93
+merged en_dejavuSerif150_0  CER 0.4 fields 9/9 {"degree":"right","gpa":"right","languageTest":"missing"} 2127ms review 90
+merged en_dejavuSerif150_1  CER 0.4 fields 8/9 {"degree":"right","gpa":"right","languageTest":"missing"} 1734ms review 91
+merged en_dejavuSerif150_2  CER 0.7 fields 7/9 {"degree":"right","gpa":"right","languageTest":"missing"} 1698ms review 89
+merged en_freeSerif100dpi_0  CER 0.7 fields 8/9 {"degree":"right","gpa":"right","languageTest":"missing"} 1645ms review 90
+merged en_freeSerif100dpi_1  CER 0.4 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 1686ms ok 91
+merged en_freeSerif100dpi_2  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 1531ms ok 90
+merged en_interSmall170_0  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 1554ms ok 93
+merged en_interSmall170_1  CER 0.4 fields 8/9 {"degree":"right","gpa":"right","languageTest":"missing"} 1700ms review 93
+merged en_interSmall170_2  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 1672ms ok 93
+merged en_phoneShadowLeft_0  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 1707ms ok 93
+merged en_phoneShadowLeft_1  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 1741ms ok 93
+merged en_phoneShadowLeft_2  CER 0.4 fields 8/9 {"degree":"right","gpa":"right","languageTest":"missing"} 1735ms review 92
+merged en_noisyCopy_0  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 1896ms ok 93
+merged en_noisyCopy_1  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 2041ms ok 93
+merged en_noisyCopy_2  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 1915ms ok 93
+merged fas_0  CER 0.0 fields 2/2 {"degree":"right","gpa":"right"} 1189ms ok 88
+merged fas_1  CER 5.4 fields 1/2 {"degree":"right","gpa":"missing"} 2222ms ok 84
+merged fas_2  CER 0.0 fields 2/2 {"degree":"right","gpa":"right"} 2077ms review 80
+merged pus_0  CER 1.9 fields 2/2 {"degree":"right","gpa":"right"} 2215ms review 77
+merged pus_1  CER 3.8 fields 1/2 {"degree":"right","gpa":"missing"} 2268ms review 77
+merged pus_2  CER 1.0 fields 2/2 {"degree":"right","gpa":"right"} 1989ms review 78
+held-out scans, seed 77001199
+mergedB en_sans200_0  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 2602ms ok 93
+mergedB en_sans200_1  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 1909ms ok 93
+mergedB en_sans200_2  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 1816ms ok 93
+mergedB en_dejavuSerif150_0  CER 0.4 fields 8/9 {"degree":"right","gpa":"right","languageTest":"missing"} 1919ms review 93
+mergedB en_dejavuSerif150_1  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 1720ms ok 94
+mergedB en_dejavuSerif150_2  CER 0.7 fields 7/9 {"degree":"right","gpa":"right","languageTest":"missing"} 1800ms review 92
+mergedB en_freeSerif100dpi_0  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 1673ms ok 90
+mergedB en_freeSerif100dpi_1  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 1557ms review 90
+mergedB en_freeSerif100dpi_2  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 1593ms ok 90
+mergedB en_interSmall170_0  CER 0.4 fields 8/9 {"degree":"right","gpa":"right","languageTest":"missing"} 1623ms review 93
+mergedB en_interSmall170_1  CER 0.7 fields 7/9 {"degree":"right","gpa":"right","languageTest":"missing"} 1686ms review 92
+mergedB en_interSmall170_2  CER 0.4 fields 8/9 {"degree":"right","gpa":"right","languageTest":"missing"} 1617ms review 92
+mergedB en_phoneShadowLeft_0  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 2331ms ok 92
+mergedB en_phoneShadowLeft_1  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 2040ms ok 93
+mergedB en_phoneShadowLeft_2  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 1905ms ok 93
+mergedB en_noisyCopy_0  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 1966ms ok 93
+mergedB en_noisyCopy_1  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 2170ms ok 93
+mergedB en_noisyCopy_2  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 2063ms ok 93
+mergedB fas_0  CER 0.0 fields 2/2 {"degree":"right","gpa":"right"} 1525ms ok 87
+mergedB fas_1  CER 5.4 fields 1/2 {"degree":"right","gpa":"missing"} 1728ms review 83
+mergedB fas_2  CER 0.0 fields 2/2 {"degree":"right","gpa":"right"} 2002ms review 81
+mergedB pus_0  CER 0.0 fields 2/2 {"degree":"right","gpa":"right"} 2558ms review 82
+mergedB pus_1  CER 3.8 fields 1/2 {"degree":"right","gpa":"missing"} 2451ms review 77
+mergedB pus_2  CER 1.9 fields 1/2 {"degree":"right","gpa":"missing"} 2227ms review 80

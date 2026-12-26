@@ -124,11 +124,14 @@ export function multiPagePdf(pages) {
   let next = 4;
   const entries = pages.map((page) => {
     const lines = Array.isArray(page) ? page : Array.isArray(page?.lines) ? page.lines : null;
-    const image = lines ? null : page?.image;
+    const image = page?.image ?? null;
     if (!lines && (!image || !image.bytes || !Number.isFinite(image.width) || !Number.isFinite(image.height) || image.width <= 0 || image.height <= 0)) {
       throw Error('Invalid synthetic PDF page');
     }
-    const entry = {lines, image, pageId: next++, contentId: next++};
+    if (image && (!image.bytes || !Number.isFinite(image.width) || !Number.isFinite(image.height) || image.width <= 0 || image.height <= 0)) {
+      throw Error('Invalid synthetic PDF page');
+    }
+    const entry = {lines, image, rect: page?.rect ?? null, mediaBox: page?.mediaBox, invisibleText: page?.invisibleText === true, pageId: next++, contentId: next++};
     if (image) entry.imageId = next++;
     return entry;
   });
@@ -138,20 +141,28 @@ export function multiPagePdf(pages) {
   objects.set(pagesId, latin1(`<< /Type /Pages /Kids [${entries.map((entry) => `${entry.pageId} 0 R`).join(' ')}] /Count ${entries.length} >>`));
   objects.set(fontId, latin1('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'));
   for (const entry of entries) {
-    let content, resources;
+    const parts = [];
+    let resources = '<<';
     if (entry.lines) {
-      content = latin1(entry.lines.map((line, index) => `BT /F1 14 Tf 72 ${720 - index * 24} Td (${escapeText(line)}) Tj ET`).join('\n'));
-      resources = `<< /Font << /F1 ${fontId} 0 R >> >>`;
-    } else {
+      const mode = entry.invisibleText ? '3 Tr ' : '';
+      parts.push(entry.lines.map((line, index) => `BT /F1 14 Tf ${mode}72 ${720 - index * 24} Td (${escapeText(line)}) Tj ET`).join('\n'));
+      resources += ` /Font << /F1 ${fontId} 0 R >>`;
+    }
+    if (entry.image) {
       const {bytes, width, height} = entry.image;
       const data = Buffer.from(bytes);
-      const drawWidth = 540, drawHeight = Number(((drawWidth * height) / width).toFixed(2));
       objects.set(entry.imageId, pdfStream(`/Type /XObject /Subtype /Image /Width ${Math.round(width)} /Height ${Math.round(height)} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode`, data));
-      content = latin1(`q ${drawWidth} 0 0 ${drawHeight} 36 500 cm /Im1 Do Q`);
-      resources = `<< /XObject << /Im1 ${entry.imageId} 0 R >> >>`;
+      let drawX = 36, drawY = 500, drawWidth = 540, drawHeight = Number(((drawWidth * height) / width).toFixed(2));
+      if (entry.rect) {
+        drawX = entry.rect.x ?? 0; drawY = entry.rect.y ?? 0;
+        drawWidth = entry.rect.width ?? 612; drawHeight = entry.rect.height ?? 792;
+      }
+      parts.push(`q ${drawWidth} 0 0 ${drawHeight} ${drawX} ${drawY} cm /Im1 Do Q`);
+      resources += ` /XObject << /Im1 ${entry.imageId} 0 R >>`;
     }
-    objects.set(entry.contentId, pdfStream('', content));
-    objects.set(entry.pageId, latin1(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 612 792] /Resources ${resources} /Contents ${entry.contentId} 0 R >>`));
+    resources += ' >>';
+    objects.set(entry.contentId, pdfStream('', latin1(parts.join('\n'))));
+    objects.set(entry.pageId, latin1(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [${(entry.mediaBox ?? [0, 0, 612, 792]).join(' ')}] /Resources ${resources} /Contents ${entry.contentId} 0 R >>`));
   }
   const chunks = [latin1('%PDF-1.4\n')];
   let offset = chunks[0].length;

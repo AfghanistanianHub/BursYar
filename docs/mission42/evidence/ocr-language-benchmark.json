@@ -1,0 +1,1455 @@
+{
+  "meta": {
+    "mission": "Mission 42",
+    "auditedBaseline": "4e03bf39876e2b00b8dbac585ce033dedb3f953a",
+    "generatedAt": "2026-12-26T06:18:35.484Z",
+    "purpose": "Before/after OCR language-selection benchmark: old UI-language model map versus default auto detection with the combined compact model set.",
+    "method": "Real browser Tesseract.js worker and compact 4.0.0_best_int models served from this origin; synthetic canvas fixtures rendered by the browser; standard extraction mode; no inference or network.",
+    "beforePolicy": {
+      "en": "eng",
+      "fa": "fas",
+      "ps": "pus"
+    },
+    "beforeDescription": "Before Mission 42 the OCR model followed the interface language: English UI -> eng, Dari UI -> fas, Pashto UI -> pus.",
+    "afterPolicy": "auto",
+    "afterDescription": "After Mission 42 the default auto mode loads eng+fas+pus and classifies the recognised text; detection is flagged uncertain when evidence is weak or contradictory.",
+    "fixtures": {
+      "en-transcript": {
+        "languages": [
+          "eng"
+        ],
+        "fields": [
+          "institution",
+          "degree",
+          "gpa",
+          "award date"
+        ]
+      },
+      "en-certificate": {
+        "languages": [
+          "eng"
+        ],
+        "fields": [
+          "institution",
+          "degree",
+          "gpa",
+          "award date"
+        ]
+      },
+      "fa-document": {
+        "languages": [
+          "fas"
+        ],
+        "fields": [
+          "university",
+          "record",
+          "degree",
+          "gpa label",
+          "gpa value",
+          "date year"
+        ]
+      },
+      "ps-document": {
+        "languages": [
+          "pus"
+        ],
+        "fields": [
+          "university",
+          "degree",
+          "gpa label",
+          "gpa value",
+          "date year"
+        ]
+      },
+      "mixed-document": {
+        "languages": [
+          "eng",
+          "fas"
+        ],
+        "fields": [
+          "institution",
+          "degree",
+          "gpa",
+          "university",
+          "record",
+          "local degree"
+        ]
+      }
+    },
+    "notes": "Field recall is the fraction of expected synthetic fields matched after Unicode/digit normalization. OCR is probabilistic; this compares the same fixtures before and after, not real certificates."
+  },
+  "summary": {
+    "before": {
+      "runs": 15,
+      "fieldsMatched": 38,
+      "fieldsTotal": 75,
+      "fieldRecall": 0.5067,
+      "meanRunRecall": 0.4867,
+      "meanConfidence": 79.5556,
+      "confidenceRuns": 9,
+      "failedRuns": 6,
+      "errorCodes": [
+        "emptyFile"
+      ],
+      "detectedCorrect": 6,
+      "detectionUncertain": 11,
+      "meanDurationMs": 3137,
+      "byInterface": {
+        "en": {
+          "runs": 5,
+          "fieldRecall": 0.44,
+          "detectedCorrect": 2,
+          "uncertainPages": 3,
+          "meanConfidence": 86.3333
+        },
+        "fa": {
+          "runs": 5,
+          "fieldRecall": 0.52,
+          "detectedCorrect": 2,
+          "uncertainPages": 4,
+          "meanConfidence": 76.3333
+        },
+        "ps": {
+          "runs": 5,
+          "fieldRecall": 0.56,
+          "detectedCorrect": 2,
+          "uncertainPages": 4,
+          "meanConfidence": 76
+        }
+      },
+      "byDocument": {
+        "en-transcript": {
+          "runs": 3,
+          "fieldRecall": 0.3333,
+          "detectedCorrect": 1,
+          "uncertainPages": 2,
+          "meanConfidence": 95
+        },
+        "en-certificate": {
+          "runs": 3,
+          "fieldRecall": 0.3333,
+          "detectedCorrect": 1,
+          "uncertainPages": 2,
+          "meanConfidence": 95
+        },
+        "fa-document": {
+          "runs": 3,
+          "fieldRecall": 0.6667,
+          "detectedCorrect": 2,
+          "uncertainPages": 2,
+          "meanConfidence": 84
+        },
+        "ps-document": {
+          "runs": 3,
+          "fieldRecall": 0.6,
+          "detectedCorrect": 2,
+          "uncertainPages": 2,
+          "meanConfidence": 83.5
+        },
+        "mixed-document": {
+          "runs": 3,
+          "fieldRecall": 0.5,
+          "detectedCorrect": 0,
+          "uncertainPages": 3,
+          "meanConfidence": 63.6667
+        }
+      }
+    },
+    "after": {
+      "runs": 15,
+      "fieldsMatched": 75,
+      "fieldsTotal": 75,
+      "fieldRecall": 1,
+      "meanRunRecall": 1,
+      "meanConfidence": 91.8,
+      "confidenceRuns": 15,
+      "failedRuns": 0,
+      "errorCodes": [],
+      "detectedCorrect": 15,
+      "detectionUncertain": 0,
+      "meanDurationMs": 1322,
+      "byInterface": {
+        "en": {
+          "runs": 5,
+          "fieldRecall": 1,
+          "detectedCorrect": 5,
+          "uncertainPages": 0,
+          "meanConfidence": 91.8
+        },
+        "fa": {
+          "runs": 5,
+          "fieldRecall": 1,
+          "detectedCorrect": 5,
+          "uncertainPages": 0,
+          "meanConfidence": 91.8
+        },
+        "ps": {
+          "runs": 5,
+          "fieldRecall": 1,
+          "detectedCorrect": 5,
+          "uncertainPages": 0,
+          "meanConfidence": 91.8
+        }
+      },
+      "byDocument": {
+        "en-transcript": {
+          "runs": 3,
+          "fieldRecall": 1,
+          "detectedCorrect": 3,
+          "uncertainPages": 0,
+          "meanConfidence": 95
+        },
+        "en-certificate": {
+          "runs": 3,
+          "fieldRecall": 1,
+          "detectedCorrect": 3,
+          "uncertainPages": 0,
+          "meanConfidence": 95
+        },
+        "fa-document": {
+          "runs": 3,
+          "fieldRecall": 1,
+          "detectedCorrect": 3,
+          "uncertainPages": 0,
+          "meanConfidence": 88
+        },
+        "ps-document": {
+          "runs": 3,
+          "fieldRecall": 1,
+          "detectedCorrect": 3,
+          "uncertainPages": 0,
+          "meanConfidence": 88
+        },
+        "mixed-document": {
+          "runs": 3,
+          "fieldRecall": 1,
+          "detectedCorrect": 3,
+          "uncertainPages": 0,
+          "meanConfidence": 93
+        }
+      }
+    },
+    "pairs": {
+      "total": 15,
+      "improved": 10,
+      "equal": 5,
+      "regressed": 0,
+      "items": [
+        {
+          "uiLanguage": "en",
+          "document": "en-transcript",
+          "beforeLanguage": "eng",
+          "afterLanguage": "auto",
+          "beforeRecall": 1,
+          "afterRecall": 1,
+          "beforeDetected": "eng",
+          "afterDetected": "eng",
+          "deltaRecall": 0,
+          "deltaConfidence": 0
+        },
+        {
+          "uiLanguage": "en",
+          "document": "en-certificate",
+          "beforeLanguage": "eng",
+          "afterLanguage": "auto",
+          "beforeRecall": 1,
+          "afterRecall": 1,
+          "beforeDetected": "eng",
+          "afterDetected": "eng",
+          "deltaRecall": 0,
+          "deltaConfidence": 0
+        },
+        {
+          "uiLanguage": "en",
+          "document": "fa-document",
+          "beforeLanguage": "eng",
+          "afterLanguage": "auto",
+          "beforeRecall": 0,
+          "afterRecall": 1,
+          "beforeDetected": "unknown",
+          "afterDetected": "fas",
+          "deltaRecall": 1,
+          "deltaConfidence": null
+        },
+        {
+          "uiLanguage": "en",
+          "document": "ps-document",
+          "beforeLanguage": "eng",
+          "afterLanguage": "auto",
+          "beforeRecall": 0,
+          "afterRecall": 1,
+          "beforeDetected": "unknown",
+          "afterDetected": "pus",
+          "deltaRecall": 1,
+          "deltaConfidence": null
+        },
+        {
+          "uiLanguage": "en",
+          "document": "mixed-document",
+          "beforeLanguage": "eng",
+          "afterLanguage": "auto",
+          "beforeRecall": 0.5,
+          "afterRecall": 1,
+          "beforeDetected": "eng",
+          "afterDetected": "eng+fas",
+          "deltaRecall": 0.5,
+          "deltaConfidence": 24
+        },
+        {
+          "uiLanguage": "fa",
+          "document": "en-transcript",
+          "beforeLanguage": "fas",
+          "afterLanguage": "auto",
+          "beforeRecall": 0,
+          "afterRecall": 1,
+          "beforeDetected": "unknown",
+          "afterDetected": "eng",
+          "deltaRecall": 1,
+          "deltaConfidence": null
+        },
+        {
+          "uiLanguage": "fa",
+          "document": "en-certificate",
+          "beforeLanguage": "fas",
+          "afterLanguage": "auto",
+          "beforeRecall": 0,
+          "afterRecall": 1,
+          "beforeDetected": "unknown",
+          "afterDetected": "eng",
+          "deltaRecall": 1,
+          "deltaConfidence": null
+        },
+        {
+          "uiLanguage": "fa",
+          "document": "fa-document",
+          "beforeLanguage": "fas",
+          "afterLanguage": "auto",
+          "beforeRecall": 1,
+          "afterRecall": 1,
+          "beforeDetected": "fas",
+          "afterDetected": "fas",
+          "deltaRecall": 0,
+          "deltaConfidence": 2
+        },
+        {
+          "uiLanguage": "fa",
+          "document": "ps-document",
+          "beforeLanguage": "fas",
+          "afterLanguage": "auto",
+          "beforeRecall": 0.8,
+          "afterRecall": 1,
+          "beforeDetected": "pus",
+          "afterDetected": "pus",
+          "deltaRecall": 0.2,
+          "deltaConfidence": 4
+        },
+        {
+          "uiLanguage": "fa",
+          "document": "mixed-document",
+          "beforeLanguage": "fas",
+          "afterLanguage": "auto",
+          "beforeRecall": 0.5,
+          "afterRecall": 1,
+          "beforeDetected": "fas",
+          "afterDetected": "eng+fas",
+          "deltaRecall": 0.5,
+          "deltaConfidence": 34
+        },
+        {
+          "uiLanguage": "ps",
+          "document": "en-transcript",
+          "beforeLanguage": "pus",
+          "afterLanguage": "auto",
+          "beforeRecall": 0,
+          "afterRecall": 1,
+          "beforeDetected": "unknown",
+          "afterDetected": "eng",
+          "deltaRecall": 1,
+          "deltaConfidence": null
+        },
+        {
+          "uiLanguage": "ps",
+          "document": "en-certificate",
+          "beforeLanguage": "pus",
+          "afterLanguage": "auto",
+          "beforeRecall": 0,
+          "afterRecall": 1,
+          "beforeDetected": "unknown",
+          "afterDetected": "eng",
+          "deltaRecall": 1,
+          "deltaConfidence": null
+        },
+        {
+          "uiLanguage": "ps",
+          "document": "fa-document",
+          "beforeLanguage": "pus",
+          "afterLanguage": "auto",
+          "beforeRecall": 1,
+          "afterRecall": 1,
+          "beforeDetected": "fas",
+          "afterDetected": "fas",
+          "deltaRecall": 0,
+          "deltaConfidence": 6
+        },
+        {
+          "uiLanguage": "ps",
+          "document": "ps-document",
+          "beforeLanguage": "pus",
+          "afterLanguage": "auto",
+          "beforeRecall": 1,
+          "afterRecall": 1,
+          "beforeDetected": "pus",
+          "afterDetected": "pus",
+          "deltaRecall": 0,
+          "deltaConfidence": 5
+        },
+        {
+          "uiLanguage": "ps",
+          "document": "mixed-document",
+          "beforeLanguage": "pus",
+          "afterLanguage": "auto",
+          "beforeRecall": 0.5,
+          "afterRecall": 1,
+          "beforeDetected": "fas",
+          "afterDetected": "eng+fas",
+          "deltaRecall": 0.5,
+          "deltaConfidence": 30
+        }
+      ]
+    }
+  },
+  "runs": [
+    {
+      "document": "en-transcript",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "en",
+      "phase": "before",
+      "ocrLanguage": "eng",
+      "durationMs": 1447,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 95,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "missingFields": [],
+      "textLength": 226,
+      "sampleText": "SYNTHETIC ACADEMIC TRANSCRIPT\nKabul Synthetic University\nStudent Name: Synthetic Sample\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nAward Date: 2026-07-15\nProgram: Computer Science\nThis is a synthetic test document"
+    },
+    {
+      "document": "en-transcript",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "en",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1335,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 95,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "missingFields": [],
+      "textLength": 226,
+      "sampleText": "SYNTHETIC ACADEMIC TRANSCRIPT\nKabul Synthetic University\nStudent Name: Synthetic Sample\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nAward Date: 2026-07-15\nProgram: Computer Science\nThis is a synthetic test document"
+    },
+    {
+      "document": "en-certificate",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "en",
+      "phase": "before",
+      "ocrLanguage": "eng",
+      "durationMs": 1139,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 95,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "missingFields": [],
+      "textLength": 206,
+      "sampleText": "SYNTHETIC DEGREE CERTIFICATE\nKabul Synthetic University\nThis certifies the award of the degree\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nAward Date: 2026-07-15\nIssued for software testing only"
+    },
+    {
+      "document": "en-certificate",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "en",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1123,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 95,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "missingFields": [],
+      "textLength": 206,
+      "sampleText": "SYNTHETIC DEGREE CERTIFICATE\nKabul Synthetic University\nThis certifies the award of the degree\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nAward Date: 2026-07-15\nIssued for software testing only"
+    },
+    {
+      "document": "fa-document",
+      "documentLanguages": [
+        "fas"
+      ],
+      "uiLanguage": "en",
+      "phase": "before",
+      "ocrLanguage": "eng",
+      "durationMs": 3810,
+      "method": null,
+      "error": "emptyFile",
+      "confidence": null,
+      "detected": "unknown",
+      "detectedLanguages": [],
+      "detectionUncertain": true,
+      "detectionReason": "missing",
+      "detectedCorrect": false,
+      "pageStatus": null,
+      "warnings": [],
+      "fieldsTotal": 6,
+      "fieldsMatched": 0,
+      "matchedFields": [],
+      "missingFields": [
+        "university",
+        "record",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "textLength": 0,
+      "sampleText": ""
+    },
+    {
+      "document": "fa-document",
+      "documentLanguages": [
+        "fas"
+      ],
+      "uiLanguage": "en",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1504,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 88,
+      "detected": "fas",
+      "detectedLanguages": [
+        "fas"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 6,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "university",
+        "record",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [],
+      "textLength": 175,
+      "sampleText": "سند موقت تحصیلی - نمونه آزمایشی\nدانشگاه نمونه کابل\nبه این سند می‌گوید که\nنام: مریم نمونه\nمدرک تحصیلی: لیسانس\nمعدل: 3.60/4.0\nتاریخ فراغت: 1405/04/12\nاین سند فقط برای آزمایش است"
+    },
+    {
+      "document": "ps-document",
+      "documentLanguages": [
+        "pus"
+      ],
+      "uiLanguage": "en",
+      "phase": "before",
+      "ocrLanguage": "eng",
+      "durationMs": 4399,
+      "method": null,
+      "error": "emptyFile",
+      "confidence": null,
+      "detected": "unknown",
+      "detectedLanguages": [],
+      "detectionUncertain": true,
+      "detectionReason": "missing",
+      "detectedCorrect": false,
+      "pageStatus": null,
+      "warnings": [],
+      "fieldsTotal": 5,
+      "fieldsMatched": 0,
+      "matchedFields": [],
+      "missingFields": [
+        "university",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "textLength": 0,
+      "sampleText": ""
+    },
+    {
+      "document": "ps-document",
+      "documentLanguages": [
+        "pus"
+      ],
+      "uiLanguage": "en",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1509,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 88,
+      "detected": "pus",
+      "detectedLanguages": [
+        "pus"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 5,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "university",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [],
+      "textLength": 203,
+      "sampleText": "د تحصيلي سند نمونه - يوازي د آزمويني لپاره\nنمونه پوهنتون کابل\nدې ته د لبسانس سند ورکوي\nنوم: زرغونه نمونه\nدرجه تحصیلی: لېسانس\nد نمرو اوسط: 3.40/4.0\nد فراغت نېټه: 1405/05/20\nدا سند يوازي 3 ازموینې لپاره دی"
+    },
+    {
+      "document": "mixed-document",
+      "documentLanguages": [
+        "eng",
+        "fas"
+      ],
+      "uiLanguage": "en",
+      "phase": "before",
+      "ocrLanguage": "eng",
+      "durationMs": 1711,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 69,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": true,
+      "detectionReason": "low_confidence",
+      "detectedCorrect": false,
+      "pageStatus": "review",
+      "warnings": [
+        "numbers_disagree",
+        "language_uncertain"
+      ],
+      "fieldsTotal": 6,
+      "fieldsMatched": 0.5,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa"
+      ],
+      "missingFields": [
+        "university",
+        "record",
+        "local degree"
+      ],
+      "textLength": 127,
+      "sampleText": "Kabul Synthetic University\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nBS digai sails\nsila 1 Leon Sa\n3.60/4.0 : Jus"
+    },
+    {
+      "document": "mixed-document",
+      "documentLanguages": [
+        "eng",
+        "fas"
+      ],
+      "uiLanguage": "en",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 941,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 93,
+      "detected": "eng+fas",
+      "detectedLanguages": [
+        "eng",
+        "fas"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 6,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "university",
+        "record",
+        "local degree"
+      ],
+      "missingFields": [],
+      "textLength": 142,
+      "sampleText": "Kabul Synthetic University\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\n‏دانشگاه نمونه کابل‎\n‏مدرک تحصیلی: لیسانس‎\n3.60/4.0 ‏معدل:‎"
+    },
+    {
+      "document": "en-transcript",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "fa",
+      "phase": "before",
+      "ocrLanguage": "fas",
+      "durationMs": 6517,
+      "method": null,
+      "error": "emptyFile",
+      "confidence": null,
+      "detected": "unknown",
+      "detectedLanguages": [],
+      "detectionUncertain": true,
+      "detectionReason": "missing",
+      "detectedCorrect": false,
+      "pageStatus": null,
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 0,
+      "matchedFields": [],
+      "missingFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "textLength": 0,
+      "sampleText": ""
+    },
+    {
+      "document": "en-transcript",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "fa",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1203,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 95,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "missingFields": [],
+      "textLength": 226,
+      "sampleText": "SYNTHETIC ACADEMIC TRANSCRIPT\nKabul Synthetic University\nStudent Name: Synthetic Sample\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nAward Date: 2026-07-15\nProgram: Computer Science\nThis is a synthetic test document"
+    },
+    {
+      "document": "en-certificate",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "fa",
+      "phase": "before",
+      "ocrLanguage": "fas",
+      "durationMs": 5928,
+      "method": null,
+      "error": "emptyFile",
+      "confidence": null,
+      "detected": "unknown",
+      "detectedLanguages": [],
+      "detectionUncertain": true,
+      "detectionReason": "missing",
+      "detectedCorrect": false,
+      "pageStatus": null,
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 0,
+      "matchedFields": [],
+      "missingFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "textLength": 0,
+      "sampleText": ""
+    },
+    {
+      "document": "en-certificate",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "fa",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1071,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 95,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "missingFields": [],
+      "textLength": 206,
+      "sampleText": "SYNTHETIC DEGREE CERTIFICATE\nKabul Synthetic University\nThis certifies the award of the degree\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nAward Date: 2026-07-15\nIssued for software testing only"
+    },
+    {
+      "document": "fa-document",
+      "documentLanguages": [
+        "fas"
+      ],
+      "uiLanguage": "fa",
+      "phase": "before",
+      "ocrLanguage": "fas",
+      "durationMs": 1497,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 86,
+      "detected": "fas",
+      "detectedLanguages": [
+        "fas"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "review",
+      "warnings": [],
+      "fieldsTotal": 6,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "university",
+        "record",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [],
+      "textLength": 175,
+      "sampleText": "سند موقت تحصیلی - نمونه آزمایشی\nدانشگاه نمونه کابل\nبه این سند می‌گوید که\nنام: مریم نمونه\nمدرک تحصیلی: لیسانس\nمعدل: 3.60/4.0\nتاریخ فراغت: 1405/04/12\nاین سند فقط برای آزمایش است"
+    },
+    {
+      "document": "fa-document",
+      "documentLanguages": [
+        "fas"
+      ],
+      "uiLanguage": "fa",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1687,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 88,
+      "detected": "fas",
+      "detectedLanguages": [
+        "fas"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 6,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "university",
+        "record",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [],
+      "textLength": 175,
+      "sampleText": "سند موقت تحصیلی - نمونه آزمایشی\nدانشگاه نمونه کابل\nبه این سند می‌گوید که\nنام: مریم نمونه\nمدرک تحصیلی: لیسانس\nمعدل: 3.60/4.0\nتاریخ فراغت: 1405/04/12\nاین سند فقط برای آزمایش است"
+    },
+    {
+      "document": "ps-document",
+      "documentLanguages": [
+        "pus"
+      ],
+      "uiLanguage": "fa",
+      "phase": "before",
+      "ocrLanguage": "fas",
+      "durationMs": 1784,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 84,
+      "detected": "pus",
+      "detectedLanguages": [
+        "pus"
+      ],
+      "detectionUncertain": true,
+      "detectionReason": "script_mismatch",
+      "detectedCorrect": true,
+      "pageStatus": "review",
+      "warnings": [
+        "language_uncertain"
+      ],
+      "fieldsTotal": 5,
+      "fieldsMatched": 0.8,
+      "matchedFields": [
+        "university",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [
+        "degree"
+      ],
+      "textLength": 204,
+      "sampleText": "د تحصيلي سند نمونه - يوازي د آزمويني لیاره\nنمونه پوهنتون کابل\nدي ته د لبسانس سند وركوي\nنوم: زرغونه نمونه\nدرجه تحصیلی: لبسانس\nد نمرو اوسط: 3.40/4.0\nد فراغت نبیّه: 1405/05/20\nدا سند يوازي د آزمويني لپاره دی"
+    },
+    {
+      "document": "ps-document",
+      "documentLanguages": [
+        "pus"
+      ],
+      "uiLanguage": "fa",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1554,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 88,
+      "detected": "pus",
+      "detectedLanguages": [
+        "pus"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 5,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "university",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [],
+      "textLength": 203,
+      "sampleText": "د تحصيلي سند نمونه - يوازي د آزمويني لپاره\nنمونه پوهنتون کابل\nدې ته د لبسانس سند ورکوي\nنوم: زرغونه نمونه\nدرجه تحصیلی: لېسانس\nد نمرو اوسط: 3.40/4.0\nد فراغت نېټه: 1405/05/20\nدا سند يوازي 3 ازموینې لپاره دی"
+    },
+    {
+      "document": "mixed-document",
+      "documentLanguages": [
+        "eng",
+        "fas"
+      ],
+      "uiLanguage": "fa",
+      "phase": "before",
+      "ocrLanguage": "fas",
+      "durationMs": 1216,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 59,
+      "detected": "fas",
+      "detectedLanguages": [
+        "fas"
+      ],
+      "detectionUncertain": true,
+      "detectionReason": "low_confidence",
+      "detectedCorrect": false,
+      "pageStatus": "review",
+      "warnings": [
+        "language_uncertain"
+      ],
+      "fieldsTotal": 6,
+      "fieldsMatched": 0.5,
+      "matchedFields": [
+        "university",
+        "record",
+        "local degree"
+      ],
+      "missingFields": [
+        "institution",
+        "degree",
+        "gpa"
+      ],
+      "textLength": 123,
+      "sampleText": "۱1۱۳۱۷۵۲۹۱۷ 5۷۳1۵6 ابامطه ۴\n6\t۹۵۵۲۵۱۵۲ :۲۵و۲9\n0 / 3.48 :6۳۸ ع2۷ابا\tان\nدانشگاه نمونه کابل\nمدرک تحصیلی: لیسانس\nمعدل: 3.60/4.0"
+    },
+    {
+      "document": "mixed-document",
+      "documentLanguages": [
+        "eng",
+        "fas"
+      ],
+      "uiLanguage": "fa",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1032,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 93,
+      "detected": "eng+fas",
+      "detectedLanguages": [
+        "eng",
+        "fas"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 6,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "university",
+        "record",
+        "local degree"
+      ],
+      "missingFields": [],
+      "textLength": 142,
+      "sampleText": "Kabul Synthetic University\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\n‏دانشگاه نمونه کابل‎\n‏مدرک تحصیلی: لیسانس‎\n3.60/4.0 ‏معدل:‎"
+    },
+    {
+      "document": "en-transcript",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "ps",
+      "phase": "before",
+      "ocrLanguage": "pus",
+      "durationMs": 4364,
+      "method": null,
+      "error": "emptyFile",
+      "confidence": null,
+      "detected": "unknown",
+      "detectedLanguages": [],
+      "detectionUncertain": true,
+      "detectionReason": "missing",
+      "detectedCorrect": false,
+      "pageStatus": null,
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 0,
+      "matchedFields": [],
+      "missingFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "textLength": 0,
+      "sampleText": ""
+    },
+    {
+      "document": "en-transcript",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "ps",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1163,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 95,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "missingFields": [],
+      "textLength": 226,
+      "sampleText": "SYNTHETIC ACADEMIC TRANSCRIPT\nKabul Synthetic University\nStudent Name: Synthetic Sample\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nAward Date: 2026-07-15\nProgram: Computer Science\nThis is a synthetic test document"
+    },
+    {
+      "document": "en-certificate",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "ps",
+      "phase": "before",
+      "ocrLanguage": "pus",
+      "durationMs": 7178,
+      "method": null,
+      "error": "emptyFile",
+      "confidence": null,
+      "detected": "unknown",
+      "detectedLanguages": [],
+      "detectionUncertain": true,
+      "detectionReason": "missing",
+      "detectedCorrect": false,
+      "pageStatus": null,
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 0,
+      "matchedFields": [],
+      "missingFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "textLength": 0,
+      "sampleText": ""
+    },
+    {
+      "document": "en-certificate",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "ps",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1101,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 95,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "missingFields": [],
+      "textLength": 206,
+      "sampleText": "SYNTHETIC DEGREE CERTIFICATE\nKabul Synthetic University\nThis certifies the award of the degree\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nAward Date: 2026-07-15\nIssued for software testing only"
+    },
+    {
+      "document": "fa-document",
+      "documentLanguages": [
+        "fas"
+      ],
+      "uiLanguage": "ps",
+      "phase": "before",
+      "ocrLanguage": "pus",
+      "durationMs": 2185,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 82,
+      "detected": "fas",
+      "detectedLanguages": [
+        "fas"
+      ],
+      "detectionUncertain": true,
+      "detectionReason": "script_mismatch",
+      "detectedCorrect": true,
+      "pageStatus": "review",
+      "warnings": [
+        "language_uncertain"
+      ],
+      "fieldsTotal": 6,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "university",
+        "record",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [],
+      "textLength": 176,
+      "sampleText": "سند موقت تحصیلی - نمونه آزمایشی\nدانشگاه نمونه کابل\nبه این سند می گوید که\nنام: مریم نمونه\nمدرک تحصیلیى: لیسانس\nمعدل: 3.60/4.0\nتاریخ فراغت: 1405/04/12\nاین سند فقط برای آزمایش است"
+    },
+    {
+      "document": "fa-document",
+      "documentLanguages": [
+        "fas"
+      ],
+      "uiLanguage": "ps",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1695,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 88,
+      "detected": "fas",
+      "detectedLanguages": [
+        "fas"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 6,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "university",
+        "record",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [],
+      "textLength": 175,
+      "sampleText": "سند موقت تحصیلی - نمونه آزمایشی\nدانشگاه نمونه کابل\nبه این سند می‌گوید که\nنام: مریم نمونه\nمدرک تحصیلی: لیسانس\nمعدل: 3.60/4.0\nتاریخ فراغت: 1405/04/12\nاین سند فقط برای آزمایش است"
+    },
+    {
+      "document": "ps-document",
+      "documentLanguages": [
+        "pus"
+      ],
+      "uiLanguage": "ps",
+      "phase": "before",
+      "ocrLanguage": "pus",
+      "durationMs": 2201,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 83,
+      "detected": "pus",
+      "detectedLanguages": [
+        "pus"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 5,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "university",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [],
+      "textLength": 203,
+      "sampleText": "د تحصیلي سند نمونه - یوازې د ازموینې لپاره\nنمونه پوهنتون کابل\nدې ته د لېسانس سند ورکوي\nنوم: زرغونه نمونه\nدرجه تحصیلى: لېسانس\nد نمرو اوسط: 3.40/4.0\nد فراغت نېټه: 1405/05/20\nدأ سند یوازې د ازموینې لپاره دی"
+    },
+    {
+      "document": "ps-document",
+      "documentLanguages": [
+        "pus"
+      ],
+      "uiLanguage": "ps",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1845,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 88,
+      "detected": "pus",
+      "detectedLanguages": [
+        "pus"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 5,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "university",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [],
+      "textLength": 203,
+      "sampleText": "د تحصيلي سند نمونه - يوازي د آزمويني لپاره\nنمونه پوهنتون کابل\nدې ته د لبسانس سند ورکوي\nنوم: زرغونه نمونه\nدرجه تحصیلی: لېسانس\nد نمرو اوسط: 3.40/4.0\nد فراغت نېټه: 1405/05/20\nدا سند يوازي 3 ازموینې لپاره دی"
+    },
+    {
+      "document": "mixed-document",
+      "documentLanguages": [
+        "eng",
+        "fas"
+      ],
+      "uiLanguage": "ps",
+      "phase": "before",
+      "ocrLanguage": "pus",
+      "durationMs": 1683,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 63,
+      "detected": "fas",
+      "detectedLanguages": [
+        "fas"
+      ],
+      "detectionUncertain": true,
+      "detectionReason": "script_mismatch",
+      "detectedCorrect": false,
+      "pageStatus": "review",
+      "warnings": [
+        "language_uncertain"
+      ],
+      "fieldsTotal": 6,
+      "fieldsMatched": 0.5,
+      "matchedFields": [
+        "university",
+        "record",
+        "local degree"
+      ],
+      "missingFields": [
+        "institution",
+        "degree",
+        "gpa"
+      ],
+      "textLength": 121,
+      "sampleText": "٥٥٠١١ 5۷/1/1616 ٨٧٧۷٥٧5٠۷\n060/٥٥: 8361900٥ 071 6\n٧13106 ۳٣\t80\n‏دانشگاه نمونه کابل‎\n‏مدرک تحصیلی: لیسانس‎\n3.60/4.0 ‏معدل:‎"
+    },
+    {
+      "document": "mixed-document",
+      "documentLanguages": [
+        "eng",
+        "fas"
+      ],
+      "uiLanguage": "ps",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1070,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 93,
+      "detected": "eng+fas",
+      "detectedLanguages": [
+        "eng",
+        "fas"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 6,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "university",
+        "record",
+        "local degree"
+      ],
+      "missingFields": [],
+      "textLength": 142,
+      "sampleText": "Kabul Synthetic University\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\n‏دانشگاه نمونه کابل‎\n‏مدرک تحصیلی: لیسانس‎\n3.60/4.0 ‏معدل:‎"
+    }
+  ]
+}

@@ -8,6 +8,7 @@
 import {getInferenceToken} from './auth.js';
 import {documentRequest} from './document-request.js';
 import {validProfileValue} from '../engine/profile-schema.js';
+import {scanRecoveryCopy} from './scan-recovery-copy.js';
 
 export const languageProfileCopy = {
  en: {
@@ -296,6 +297,7 @@ export function mountLanguageProfile(root, language = 'en') {
    if (model.fact.reviewStatus) badge(line, t.reviewStatus[model.fact.reviewStatus] ?? String(model.fact.reviewStatus), model.fact.reviewStatus);
    const count = Array.isArray(model.fact.claimIds) ? model.fact.claimIds.length : 0;
    el('p', block, count ? t.claimCount[count === 1 ? 0 : 1].replace('{n}', String(count)) : t.noEvidence).className = 'academic-evidence-note';
+   if (model.fact.uncertain === true) el('p', block, (scanRecoveryCopy[language] ?? scanRecoveryCopy.en).factUncertain).className = 'academic-evidence-note';
   }
   const evidenceRow = (label, key) => {
    const item = model.evidence[key];
