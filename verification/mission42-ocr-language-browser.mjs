@@ -185,10 +185,11 @@ async function renderScan(page, items) {
     g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height);
     g.fillStyle = '#111111';
     await document.fonts.load('700 46px "Noto Naskh Arabic"', list.filter(item => item.rtl).map(item => item.value).join(' ') || 'سند');
+    await document.fonts.load('700 46px "Vazirmatn"', '3.60/4.0 1405/04/12');
     list.forEach((item, index) => {
       const y = 200 + index * 88;
       if (item.rtl) {
-        g.font = '700 46px "Noto Naskh Arabic", sans-serif';
+        g.font = '700 46px "Noto Naskh Arabic", "Vazirmatn", sans-serif';
         g.direction = 'rtl'; g.textAlign = 'right'; g.fillText(item.value, c.width - 120, y);
       } else {
         g.font = '36px sans-serif';
