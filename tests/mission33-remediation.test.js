@@ -422,7 +422,9 @@ test('M28-D01 cooldown timer emits once at expiry so the resend action returns w
   const unsubscribe = subscribeAuthStatus(() => { emissions++; });
   const check = setInterval(() => {
    const view = describeAuthOutcome(authState(), 'en', unverified);
-   if (view.actions.includes('resendVerification')) {
+   // The cooldown timer re-emits slightly after the time expires; wait for
+   // both the expired action and the subscriber notification before resolving.
+   if (emissions >= 1 && view.actions.includes('resendVerification')) {
     clearInterval(check); clearTimeout(timeout); unsubscribe(); resolve();
    }
   }, 25);
