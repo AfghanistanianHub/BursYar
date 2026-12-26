@@ -994,7 +994,7 @@ export function mountDocuments(root,language='en'){
   status.id||='document-status';
   upload.setAttribute('aria-describedby',status.id);
   library.hidden=true;
-  signInAction=mountSignInAction(language,t.privateNote,{compact:true});
+  signInAction=mountSignInAction(language,t.privateNote,{shared:true});
     section.insertBefore(signInAction,stageList);
  });
 }

@@ -93,7 +93,7 @@ export function mountProfile(root,language='en'){
   // Signed out, save/load/delete cannot work: the sign-in card above the form
   // is the one action, instead of a row of greyed-out buttons with no reason.
   actions.hidden=secondaryActions.hidden=true;
-  section.insertBefore(mountSignInAction(language),form);
+  section.insertBefore(mountSignInAction(language,undefined,{shared:true}),form);
  });
  // One automatic load per identity keeps the dashboard route truthful without
  // looping through the `bursyar:profile` remount.

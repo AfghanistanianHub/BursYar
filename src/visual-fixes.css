@@ -17,14 +17,21 @@
  display:inline-flex; align-items:center; gap:.4em}
 
 /* ---------- H5: Google sign-in buttons carry the Google mark ---------- */
-.site .google-button{display:inline-flex; align-items:center; justify-content:center; gap:10px}
-.site .google-button .google-mark{display:inline-grid; place-items:center; inline-size:26px; block-size:26px;
+.site button:has(>.google-mark){align-items:center; justify-content:center; gap:10px}
+.site .bx-auth-primary:has(>.google-mark){display:flex}
+.site [data-action=sign-in]:has(>.google-mark){display:inline-flex}
+.site .google-mark{display:inline-grid; place-items:center; inline-size:26px; block-size:26px;
  border-radius:50%; background:#fff; flex:none}
-.site .google-button .google-mark svg{display:block}
+.site .google-mark svg{display:block}
 /* The later private sections of #/prepare point to the one sign-in card. */
-.site .sign-in-action--compact{display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2) var(--s4);
- padding:10px 14px; border:1px dashed var(--line-strong); border-radius:var(--r-sm); background:var(--paper)}
-.site .sign-in-action--compact>p{flex:1 1 24ch; margin:0}
+.site .sign-in-action:not(.sign-in-action--compact)>.sign-in-compact{display:none}
+.site .sign-in-action.sign-in-action--compact>:not(.sign-in-compact){display:none}
+.site .sign-in-action.sign-in-action--compact{display:block; padding:10px 14px; border:1px dashed var(--line-strong); border-radius:var(--r-sm); background:var(--paper)}
+.site .sign-in-compact{display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2) var(--s4)}
+.site .sign-in-compact>p{flex:1 1 24ch; margin:0; color:var(--muted)}
+/* Whichever private section comes first holds the full card, keep-signed-in included. */
+.site .workspace :is(#academic-evidence,#documents) .sign-in-action:not(.sign-in-action--compact){display:grid; padding:0}
+.site .workspace :is(#academic-evidence,#documents) .sign-in-action:not(.sign-in-action--compact) label.sign-in-keep:has(>input){display:grid}
 
 /* ---------- H6: the phone header fits on one row down to 320px ---------- */
 .site .account>summary{display:inline-flex; align-items:center; gap:6px}

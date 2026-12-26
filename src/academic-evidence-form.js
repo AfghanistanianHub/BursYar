@@ -127,6 +127,6 @@ export function mountAcademicEvidence(root,language='en'){
   if(epoch!==ownEpoch)return;
   save.disabled=reload.disabled=clear.disabled=true;
   actions.hidden=secondaryActions.hidden=true;
-  section.insertBefore(mountSignInAction(language,undefined,{compact:true}),form);
+  section.insertBefore(mountSignInAction(language,undefined,{shared:true}),form);
  });
 }

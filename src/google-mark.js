@@ -13,6 +13,5 @@ export function setGoogleButtonContent(button, label) {
  text.className = 'google-label';
  text.textContent = label;
  button.replaceChildren(mark, text);
- button.classList.add('google-button');
  return button;
 }
