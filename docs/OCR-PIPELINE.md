@@ -118,6 +118,19 @@ an explicit manual-transcription editor and never invents content.
   `languageDetection.uncertain` is true; every OCR-derived reader value remains
   `verificationStatus: "not_verified"`. A manual language override never
   verifies a page.
+- **Reconciled audit fixes (M42-01 to M42-06)**: `src/document-extraction.js`
+  accepts JPEG trailing phone bytes by walking segments (M42-02), validates PNG
+  chunk CRCs to call damaged files invalid while keeping the imageDimensions
+  path before decode (M42-05), skips a too-large PDF page while keeping finished
+  pages, and keeps whole pages that fit the 48 KB text limit while reporting
+  `unfinishedReason` and unread pages (M42-03). `engine/documents.js`,
+  `src/document-intelligence.js` and `src/documents.js` preserve
+  `readFromImage` for edited scanned PDFs and missing page data (M42-01), mark
+  student-edited lines as `studentEdited` / "Your declaration"
+  (`user_declared`, `corrected_by_user`) without removing uncertainty (M42-04),
+  and include earlier profile versions as `profileHistory` only in the owner's
+  download (M42-06). M42-07 (real-device Pashto layout jump) remains open.
+  Evidence: `audit/mission42/FIXES.md` and `tests/mission42-defects.test.js`.
 
 ## 4. Academic claim parsing
 
@@ -225,10 +238,12 @@ See `docs/mission38/VERIFICATION-RESULTS.md` for the full Mission 38 evidence
   `verification/mission42-ocr-language-benchmark.mjs` — **passed**: 15
   before/after pairs, field recall 50.7% → 100%, detection correct 6/15 →
   15/15, uncertain pages 11/15 → 0/15; evidence in
-  `docs/mission42/evidence/ocr-language-benchmark.json` and
-  `docs/mission42/ACCURACY-BENCHMARKS.md`. `verification/document-ocr-integration.mjs`
-  confirmed auto mode requests all three first-party models. Full results are
-  in `docs/mission42/VERIFICATION-RESULTS.md`.
+  `docs/mission42/evidence/ocr-language-benchmark.json` (re-run after the
+  reconciliation merge) and `docs/mission42/ACCURACY-BENCHMARKS.md`.
+  `verification/document-ocr-integration.mjs` confirmed auto mode requests all
+  three first-party models. `tests/mission42-defects.test.js` (15 tests) and the
+  updated Mission 40 browser/local PDF checks cover audit fixes M42-01 to
+  M42-06. Full results are in `docs/mission42/VERIFICATION-RESULTS.md`.
 - Unit suite: `npm test` and the Mission 38 test file are recorded in
   `docs/mission38/VERIFICATION-RESULTS.md`; Mission 42 tests and counts are in
   `docs/mission42/VERIFICATION-RESULTS.md`.

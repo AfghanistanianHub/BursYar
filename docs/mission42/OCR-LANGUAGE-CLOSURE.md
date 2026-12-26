@@ -4,6 +4,10 @@ Audited baseline: `4e03bf39876e2b00b8dbac585ce033dedb3f953a` (PR #203 branch
 `work/mission41-final-closure`).
 
 Implementation commit: `5906c4290f383cfdc7425240a9a6c20ff75c4b44`.
+Reconciliation merge commit (integrates the independent Mission 42 audit fixes
+M42-01 to M42-06 from `5555377` without dropping this OCR language work):
+`25b8c8f2401837c702e70a9730870d3c091034db`. The final documentation head
+commit that adds this text is recorded on PR #203 with its CI result.
 
 This document closes the remaining OCR language-selection defect reported by
 the independent Mission 42 audit: OCR document language was coupled to the
@@ -22,6 +26,40 @@ change was made.
 | M42-OCR-04 — Risk that uncertain OCR output or overrides could be treated as verified evidence. | An uncertain page carries warning `language_uncertain` and status `review`; manual override never marks a page verified and low-confidence/manual mismatch still stays in review. Every OCR-derived document remains `authenticity: 'not_verified'` with pending claims that need an explicit student decision. Legacy non-rich OCR results keep the exact historical result shape, and previews/detection are never uploaded. | `tests/mission42-ocr-language.test.js` (warning/status/override); browser save check: saved OCR record is `not_verified`, `reviewedAt` falsy, all tolerant claims `uncertain: true`, upload body has no `data:image`, `"preview"` or `languageDetection`; existing `verification/mission41-closure-browser.mjs`, `verification/mission40-scan-recovery-browser.mjs`. | Closed. |
 | M42-OCR-05 — Preserve provenance, page selection, OCR accuracy, confidence, low-memory safeguards and RTL/LTR interfaces. | Existing PDF page selection, per-page provenance, confidence-aware retries, orientation probes, preprocessing, per-page reprocess and low-memory fallback are unchanged; language selection is carried alongside them. Model fetching stays self-hosted and lazy. The preview keeps Save/Discard as the first two buttons; the new language panel is placed after `.document-preview-actions` and uses RTL/LTR flow, 320 px wrapping and accessible labels. | Real browser suites re-run: `verification/mission38-document-intelligence-browser.mjs`, `verification/mission39-scan-fixes-browser.mjs`, `verification/mission40-scan-recovery-browser.mjs`, `verification/mission41-closure-browser.mjs`, `verification/mission42-ocr-language-browser.mjs`; `verification/document-ocr-integration.mjs`, `verification/local-pdf-browser.mjs`, `verification/document-preview-browser.mjs`; full `npm test` and `npm run build`. | Preserved. |
 | M42-OCR-06 — Localized copy for the new controls must stay pending human review. | 11 new messages in `src/documents.js` are registered in `docs/TRANSLATION-REVIEW.json` with `status: "PENDING"` and `addedInMission42: true`: `ocrLanguageAuto`, `ocrLanguageMixed`, `languageNameEnglish`, `languageNameDari`, `languageNamePashto`, `languageDetected`, `languageDetectedUncertain`, `languageUncertainNote`, `languageOverrideLegend`, `languageOverrideAction`, `languageOverridePlaceholder`. Registry total is **382** pending rows, **0 approved**. `scripts/mission31-localization-audit.mjs` verifies the new rows verbatim against source; generated Mission 31 worksheets/manifest were refreshed. New copy is listed in `docs/mission42/TRANSLATION-REVIEW.md`. | `tests/mission42-localization.test.js`, `tests/mission41-localization.test.js`, `tests/mission32-release-candidate.test.js`, `tests/mission34-copy.test.js`; `npm run localization:audit` exit 0 with 382 rows, 95 added rows verified, 0 placeholder drift, 0 Pashto Latin digits. | Pending fluent human review as before; not approved. |
+
+## Reconciled independent audit fixes
+
+The branch also contains the independent consolidated Mission 42 audit fixes
+documented under `audit/mission42/` (historical audit baseline #198 tree; the
+complete record and evidence are preserved there, including `FIXES.md` and
+`STAGING-GO-NO-GO.md`):
+
+- **M42-01** edited scanned-PDF claims keep `readFromImage`; a PDF with missing
+  page data counts as image-derived unless the reader reports `readFromImage:
+  false` (`engine/documents.js`, `src/documents.js`).
+- **M42-02** JPEG trailing phone bytes after EOI are accepted by walking
+  segments; cut-off photos remain invalid (`src/document-extraction.js`).
+- **M42-03** oversized PDF pages are skipped while keeping finished pages; the
+  48 KB text limit keeps whole pages that fit and reports `unfinishedReason`
+  and named unread pages (`src/document-extraction.js`, `src/documents.js`,
+  `verification/local-pdf-browser.mjs`, `verification/mission40-scan-recovery-browser.mjs`).
+- **M42-04** values on student-edited lines are stored as `studentEdited` and
+  shown as "Your declaration" (`user_declared`, `corrected_by_user`), while
+  keeping uncertainty (`engine/documents.js`, `src/document-intelligence.js`,
+  `src/documents.js`).
+- **M42-05** damaged PNGs with failing chunk checksums are reported as invalid
+  instead of a connection problem; sound but undecodable PNGs keep the
+  low-memory path (`src/document-extraction.js`).
+- **M42-06** owner downloads include `profileHistory`; family-member downloads
+  do not (`engine/documents.js`, `engine/profile-staging.js`).
+- **M42-07** remains open by design: the Pashto layout jump needs measurement
+  on a real Android phone and iPhone before tuning; it is not changed here.
+
+These fixes are covered by `tests/mission42-defects.test.js` (15 tests) and new
+real-browser checks in `verification/mission40-scan-recovery-browser.mjs`. No
+new translation row was needed for these fixes; the registry remains 382
+pending rows, 0 approved. The OCR language benchmark was re-run after the merge
+(`2026-12-26T05:02:46.070Z`) with the same recall and detection results.
 
 ## Implementation summary
 
@@ -49,10 +87,19 @@ change was made.
 - `verification/document-ocr-integration.mjs`: stale-race gate now holds the
   first-party `worker.min.js` request because auto mode may already cache the
   three models; the rest of the integration checks are unchanged.
+- `src/document-extraction.js` reconciliation: JPEG segment walk for trailing
+  bytes (M42-02), PNG chunk CRC validation (M42-05), per-page `imageDimensions`
+  skip and whole-page 48 KB text-limit retention (M42-03).
+- `src/documents.js` reconciliation: `editedLines`/`readFromImage` saved facts
+  and "Your declaration" label (M42-04/M42-01), interrupted-reading reason text.
+- `engine/documents.js`, `engine/profile-staging.js`, `src/document-intelligence.js`:
+  `editedLineNumbers`, `studentEdited`, `readFromImage` PDF rule and owner
+  `profileHistory` export (M42-01/M42-04/M42-06).
 - Tests and verification scripts: `tests/mission42-ocr-language.test.js`,
-  `tests/mission42-localization.test.js`,
+  `tests/mission42-localization.test.js`, `tests/mission42-defects.test.js`,
   `verification/mission42-ocr-language-browser.mjs`,
-  `verification/mission42-ocr-language-benchmark.mjs`.
+  `verification/mission42-ocr-language-benchmark.mjs`, plus the updated
+  Mission 40 browser and local PDF browser checks for M42-02/03/04/05.
 
 See [ACCURACY-BENCHMARKS.md](ACCURACY-BENCHMARKS.md),
 [VERIFICATION-RESULTS.md](VERIFICATION-RESULTS.md),

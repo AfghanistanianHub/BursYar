@@ -59,7 +59,9 @@ the rest of the Mission 40 regression coverage is unchanged and passing.
 ## Mission 42 addendum
 
 This branch also carries Mission 42 (implementation commit
-`5906c4290f383cfdc7425240a9a6c20ff75c4b44`): `src/ocr-language.js`,
+`5906c4290f383cfdc7425240a9a6c20ff75c4b44`, reconciliation merge commit
+`25b8c8f2401837c702e70a9730870d3c091034db`, which also integrates independent
+audit fixes M42-01 to M42-06 under `audit/mission42/`): `src/ocr-language.js`,
 `src/document-extraction.js`, `src/documents.js`, `src/document-intelligence.js`,
 `src/style.css`, the 11 new `addedInMission42` copy rows (registry now **382**
 pending, 0 approved), `scripts/mission31-localization-audit.mjs`, refreshed
