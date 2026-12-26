@@ -48,6 +48,10 @@ Runtime behavior:
 - `admin/ops.mjs` and `admin/staging-seed.mjs`: accept `STUDIO_MODE=staging` only with the approved manifest; both exit 1 while unapproved.
 - `npm run studio:staging:check`: exits 1 with `Staging configuration rejected: Staging not approved` in the current commit. This is verified in `admin/staging.test.js`.
 
+### Future real privileged administrators (WebAuthn preparation)
+
+Staging currently accepts only synthetic `test-*@*.invalid|*.test` identities with TOTP. `admin/webauthn-policy.js` refuses any non-test `super` or `lead` staging identity until a reviewed WebAuthn verifier exists; there is no bypass flag and no real account is enabled. The guard is checked in `admin/session-policy.js` and covered by `admin/webauthn-policy.test.js` and `admin/session-policy.test.js`. Firebase Authentication's documented MFA factors are TOTP and SMS (Identity Platform upgrade required); passkeys are not a native documented Firebase MFA factor. Enabling real privileged administrators needs a reviewed WebAuthn/identity design (for example a passkey-capable OIDC provider or an application WebAuthn step-up verifier with credential recovery) plus explicit owner approval. See [docs/mission06/WEBAUTHN-PREPARATION.md](../../docs/mission06/WEBAUTHN-PREPARATION.md).
+
 ### Staging environment variables
 
 Copy [staging.env.example](staging.env.example) to the host secret/config store and fill it there. Never commit a filled file.

@@ -10,6 +10,19 @@ export const APPROVED_STAGING_PROJECT_PATTERN =
 export const STAGING_TEST_EMAIL_PATTERN =
   /^test-[a-z0-9][a-z0-9._+-]{0,62}@[a-z0-9][a-z0-9.-]*\.(?:invalid|test)$/i
 
+// Only synthetic test identities may use the TOTP-only staging path. Future
+// real privileged identities are refused until WebAuthn is implemented; see
+// admin/webauthn-policy.js.
+export function isStagingTestEmail(value) {
+  return (
+    typeof value === 'string' &&
+    value.length > 0 &&
+    value.length <= 254 &&
+    !value.includes('..') &&
+    STAGING_TEST_EMAIL_PATTERN.test(value)
+  )
+}
+
 const LOCAL_HOST_SUFFIXES = ['.localhost', '.local', '.internal', '.invalid', '.test', '.example', '.home.arpa', '.lan']
 // Mission 04: staging uses only the Project Owner's purchased domains
 // (borsiyeh.com and borsiyeh.org). A different domain needs a reviewed code
@@ -78,13 +91,7 @@ export function validateStagingEmails(emails) {
     typeof value === 'string' ? value.trim().toLowerCase() : '',
   )
   if (
-    normalized.some(
-      (email) =>
-        !email ||
-        email.length > 254 ||
-        !STAGING_TEST_EMAIL_PATTERN.test(email) ||
-        email.includes('..'),
-    ) ||
+    normalized.some((email) => !email || !isStagingTestEmail(email)) ||
     new Set(normalized).size !== normalized.length
   )
     throw Error('Staging invited test identities must be unique test-*@*.invalid or test-*@*.test addresses')

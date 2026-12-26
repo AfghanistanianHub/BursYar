@@ -104,6 +104,18 @@ test('staging session policy requires an invited verified email, MFA and a resea
   assert.equal(stagingResearcherMfa.ok, true)
 })
 
+test('staging refuses real privileged identities until WebAuthn is implemented; synthetic identities keep TOTP', () => {
+  const staging = {
+    staging: true,
+    allowedEmails: ['owner@borsiyeh.com', 'test-owner@example.invalid'],
+  }
+  const realOwner = { ...baseToken, email: 'owner@borsiyeh.com' }
+  assert.equal(sessionFor(realOwner, staging).status, 403)
+  assert.equal(sessionFor(baseToken, staging).ok, true)
+  // Local demo (non-staging) sessions are unchanged.
+  assert.equal(sessionFor(realOwner).ok, true)
+})
+
 test('action policy centralizes recent-auth and MFA requirements', () => {
   const fresh = sessionFor()
   const stale = sessionFor({ ...baseToken, auth_time: seconds - STUDIO_RECENT_AUTH_SECONDS - 1 })

@@ -8,6 +8,7 @@
 import { groups, kindsForRole } from './schema.js'
 import { researchRoleForTokenRole } from './research-access.js'
 import { checkStagingToken } from './staging.js'
+import { evaluatePrivilegedWebAuthn } from './webauthn-policy.js'
 
 export const STUDIO_SESSION_TTL_SECONDS = 1800
 export const STUDIO_RECENT_AUTH_SECONDS = 300
@@ -36,12 +37,19 @@ export function evaluateStudioSession(
   const stagingOk =
     !staging ||
     (!!researchRole && secondFactor && checkStagingToken(token, allowedEmails))
+  // Future real privileged administrators need WebAuthn. No verifier exists
+  // yet, so this is fail-closed; synthetic staging test identities keep TOTP.
+  const privilegedWebAuthnOk =
+    !staging ||
+    evaluatePrivilegedWebAuthn({ role, email: token?.email, staging: true })
+      .ok
   if (
     !(
       token?.email_verified === true &&
       roleAllowed &&
       mfaOk &&
-      stagingOk
+      stagingOk &&
+      privilegedWebAuthnOk
     )
   )
     return { ok: false, status: 403 }
