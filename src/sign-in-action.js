@@ -47,8 +47,14 @@ export function mountSignInAction(language='en',noteText,{shared=false}={}){
   });
   row.append(rowNote,jump);
   wrap.append(row);
-  // The caller inserts the panel after this returns; settle once it is placed.
-  setTimeout(settleSharedSignIn,0);
+  // The caller inserts the panel after this returns, sometimes only after an
+  // await, so wait until it is actually in the page before settling which
+  // panel is the full one.
+  const settleWhenPlaced=(tries=0)=>{
+   if(wrap.isConnected){settleSharedSignIn();return;}
+   if(tries<400)setTimeout(()=>settleWhenPlaced(tries+1),25);
+  };
+  setTimeout(settleWhenPlaced,0);
  }
  const note=document.createElement('p');note.textContent=noteText??t.note;
  const keepLabel=document.createElement('label');keepLabel.className='sign-in-keep';
