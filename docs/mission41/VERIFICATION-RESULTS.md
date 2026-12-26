@@ -54,8 +54,9 @@ own run result).
 ## Mission 42 addendum
 
 Mission 42 (implementation commit `5906c4290f383cfdc7425240a9a6c20ff75c4b44`,
-reconciliation merge commit `25b8c8f2401837c702e70a9730870d3c091034db`, final
-code head merge `dff3bbbaf7fbe9b3cfc1e4576ea7326499c471c4`)
+reconciliation merge commit `25b8c8f2401837c702e70a9730870d3c091034db`, merge
+`dff3bbbaf7fbe9b3cfc1e4576ea7326499c471c4`, final code head
+`7327813a95fbe145c4e83c6dbca0314f38e84fb7`)
 adds the OCR document-language decoupling and integrates the independent Mission
 42 audit fixes M42-01 to M42-06, 11 pending translation rows (registry now
 **382** pending, 0 approved), updated audit output and the Mission 42

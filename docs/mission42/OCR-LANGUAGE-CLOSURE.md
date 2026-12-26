@@ -7,10 +7,12 @@ Implementation commit: `5906c4290f383cfdc7425240a9a6c20ff75c4b44`.
 Reconciliation merge commits: `25b8c8f2401837c702e70a9730870d3c091034db`
 (integrates the independent Mission 42 audit fixes M42-01 to M42-06 from
 `5555377` without dropping this OCR language work) and
-`dff3bbbaf7fbe9b3cfc1e4576ea7326499c471c4` (final code head; includes the PNG
-header/CRC guard and uncached Pashto OCR race test commits `33e90e8` and
-`e0267b2`). The final documentation head commit that adds this text is recorded
-on PR #203 with its CI result.
+`dff3bbbaf7fbe9b3cfc1e4576ea7326499c471c4` (includes the PNG header/CRC guard
+and uncached Pashto OCR race test commits `33e90e8` and `e0267b2`) and
+`7327813a95fbe145c4e83c6dbca0314f38e84fb7` (final code head; keeps an illegible
+faded scan on the empty manual-transcription fallback in auto OCR mode after
+CI found the `mission25-pdf` regression). The final documentation head commit
+that adds this text is recorded on PR #203 with its CI result.
 
 This document closes the remaining OCR language-selection defect reported by
 the independent Mission 42 audit: OCR document language was coupled to the
@@ -62,7 +64,7 @@ These fixes are covered by `tests/mission42-defects.test.js` (15 tests) and new
 real-browser checks in `verification/mission40-scan-recovery-browser.mjs`. No
 new translation row was needed for these fixes; the registry remains 382
 pending rows, 0 approved. The OCR language benchmark was re-run after the merge
-(`2026-12-26T05:02:46.070Z`) with the same recall and detection results.
+(`2026-12-26T05:39:39.275Z`) with the same recall and detection results.
 
 ## Implementation summary
 
@@ -79,7 +81,11 @@ pending rows, 0 approved. The OCR language benchmark was re-run after the merge
   edit-protection reuse, state cleanup on clearPreview/startTyping, detection
   carried into a reprocessed page.
 - `src/document-intelligence.js`: `reviewPageStatus` accepts optional
-  `languageDetection` and returns `review` when `uncertain`.
+  `languageDetection` and returns `review` when `uncertain`; `hasReadableText`
+  requires overall confidence >=80 or a word with confidence >=60 below that,
+  so the combined auto model's medium-confidence stray marks on a faded
+  illegible scan still produce empty text and the manual fallback (guarded by
+  the `mission25-pdf` regression and a new Mission 42 unit test).
 - `src/style.css`: `.document-language`, `.document-review-language`,
   `.document-review-language-uncertain`, `.document-review-language-note`,
   `.document-language-override` and title/select/button wrapping styles.

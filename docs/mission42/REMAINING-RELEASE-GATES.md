@@ -6,11 +6,12 @@ M42-06 are closed, while M42-07 (real-device Pashto layout jump) remains open.
 The branch is ready for focused independent re-audit and CI confirmation. NOT
 ready for staging deployment, merge or public beta launch.**
 
-Exact code head: merge commit `dff3bbbaf7fbe9b3cfc1e4576ea7326499c471c4`
+Exact code head: commit `7327813a95fbe145c4e83c6dbca0314f38e84fb7`
 (contains implementation commit `5906c4290f383cfdc7425240a9a6c20ff75c4b44`, the
 reconciled audit fixes from `5555377` via merge
-`25b8c8f2401837c702e70a9730870d3c091034db`, and PNG/race test fixes `33e90e8`
-and `e0267b2`).
+`25b8c8f2401837c702e70a9730870d3c091034db`, PNG/race test fixes `33e90e8` and
+`e0267b2` via merge `dff3bbbaf7fbe9b3cfc1e4576ea7326499c471c4`, and the
+illegible-scan readability fix guarding the `mission25-pdf` manual fallback).
 
 No merge, deployment, public-beta enablement, production infrastructure change,
 Admin Studio change or Research Studio change was performed. The Mission 41
@@ -18,13 +19,13 @@ release gates remain in force, with these Mission 42 updates:
 
 | Gate | State after Mission 42 | Owner / next action |
 | --- | --- | --- |
-| Independent re-audit of the OCR language fix | **Requested** from Claude as a focused re-audit on merge commit `dff3bbbaf7fbe9b3cfc1e4576ea7326499c471c4` (see PR #203 comment / final report). | Independent auditor; do not stage until the re-audit is reviewed. |
+| Independent re-audit of the OCR language fix | **Requested** from Claude as a focused re-audit on code head `7327813a95fbe145c4e83c6dbca0314f38e84fb7` (see PR #203 comment / final report). | Independent auditor; do not stage until the re-audit is reviewed. |
 | Independent audit fixes M42-01 to M42-06 | **Closed** on this branch and covered by `tests/mission42-defects.test.js` and the Mission 40 browser checks; full evidence in `audit/mission42/`. | Independent reviewer verification during re-audit. |
 | M42-07 — Pashto font layout jump | **Open**: needs measurement on a real Android phone and iPhone before any tuning; deliberately unchanged. | Real-device QA before staging/public beta. |
 | Staging deployment | **Not performed**. | Owner/operator only after focused re-audit and green CI on the exact commit. |
 | CI on exact final commit | **Required**: all 8 jobs green on the final head (recorded on PR #203 checks and the final report). | Auditor/owner review of PR #203 checks. |
 | M26-B03 — fluent Dari/Pashto translation review | **Unresolved**: **382 registered rows pending human review, 0 approved** (317 earlier + 54 Mission 38–41 rows + 11 Mission 42 OCR-language rows). Mission 42 added `docs/mission42/TRANSLATION-REVIEW.md`; all rows remain `PENDING_HUMAN_REVIEW` in the Mission 31 worksheets. | Fluent Dari/Pashto reviewers; fill decisions in `docs/mission31/*-HUMAN-REVIEW.tsv` (all 382 rows); review the Mission 42 worksheet. |
-| OCR accuracy and evidence boundary | **Preserved**: auto mode recognises English, Dari, Pashto and mixed documents; uncertain detection (`language_uncertain`) stays in `review`; manual override never verifies a page; OCR records remain `authenticity: 'not_verified'` with pending student decisions. Benchmarks are synthetic, not real-document guarantees. | Reviewers accept or schedule further real-document validation; users must review text; handwritten/stamped/degraded scans may still need high accuracy, per-page reprocess, manual language override or manual transcription. |
+| OCR accuracy and evidence boundary | **Preserved**: auto mode recognises English, Dari, Pashto and mixed documents; uncertain detection (`language_uncertain`) stays in `review`; manual override never verifies a page; illegible faded scans still open empty for manual transcription (`mission25-pdf` fixed and passing); OCR records remain `authenticity: 'not_verified'` with pending student decisions. Benchmarks are synthetic, not real-document guarantees. | Reviewers accept or schedule further real-document validation; users must review text; handwritten/stamped/degraded scans may still need high accuracy, per-page reprocess, manual language override or manual transcription. |
 | Mobile memory safeguards | **Preserved**: low-memory option still bounds rasterization and one-page-at-a-time processing; Mission 40/42 browser suites pass. | Real low-memory device testing remains a separate owner/device gate. |
 | All Mission 41 gates (D-13/14/17/18/19/20/21, B34-01…06, M26-B01/B02/B04, M28-D01, M30-PUB-02, Mission 28 cleanup, legal review, owner launch approval) | **Unchanged** — see [docs/mission41/REMAINING-RELEASE-GATES.md](../mission41/REMAINING-RELEASE-GATES.md). | Same owners; no gate was silently closed by Mission 42. |
 

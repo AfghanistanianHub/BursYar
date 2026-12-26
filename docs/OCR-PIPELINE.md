@@ -117,7 +117,9 @@ an explicit manual-transcription editor and never invents content.
   line exists, any review warning (including `language_uncertain`) is present or
   `languageDetection.uncertain` is true; every OCR-derived reader value remains
   `verificationStatus: "not_verified"`. A manual language override never
-  verifies a page.
+  verifies a page. Below 80 overall confidence, OCR text must contain a word
+  with confidence at least 60; otherwise a faded illegible scan becomes empty
+  and opens the manual-transcription fallback instead of stray marks.
 - **Reconciled audit fixes (M42-01 to M42-06)**: `src/document-extraction.js`
   accepts JPEG trailing phone bytes by walking segments (M42-02), validates PNG
   chunk CRCs to call damaged files invalid while keeping the imageDimensions
