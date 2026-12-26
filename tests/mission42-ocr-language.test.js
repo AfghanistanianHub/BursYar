@@ -1,0 +1,246 @@
+// Mission 42: OCR document language is independent of the interface language.
+// Detection is conservative; ambiguous or low-confidence readings stay in
+// review and can never become verified evidence.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {
+  OCR_LANGUAGES, DEFAULT_OCR_LANGUAGE, parseOcrLanguage, detectOcrLanguage, suggestedOcrLanguage
+} from '../src/ocr-language.js';
+import {extractDocumentText} from '../src/document-extraction.js';
+import {reviewPageStatus} from '../src/document-intelligence.js';
+import {faCertificateLines, psCertificateLines} from '../verification/mission38-benchmark-lib.mjs';
+
+const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+const ENGLISH_TRANSCRIPT = [
+  'Kabul Synthetic University',
+  'Official Academic Transcript',
+  'Degree: Bachelor of Science',
+  'Cumulative GPA: 3.48 / 4.00',
+  'Award Date: 2026-07-15'
+];
+const ARABIC_UNMARKED = ['مرحبا بالعالم هذا نص عربي طويل للاختبار'];
+
+test('M42 OCR language values accept auto, single, mixed and combined models', () => {
+  assert.equal(DEFAULT_OCR_LANGUAGE, 'auto');
+  assert.deepEqual([...OCR_LANGUAGES], ['eng', 'fas', 'pus']);
+  for (const value of [undefined, null, '', 'auto', 'AUTO']) {
+    const parsed = parseOcrLanguage(value);
+    assert.equal(parsed.mode, 'auto', String(value));
+    assert.equal(parsed.tesseract, 'eng+fas+pus');
+    assert.deepEqual([...parsed.languages], ['eng', 'fas', 'pus']);
+  }
+  for (const value of ['eng', 'fas', 'pus']) {
+    const parsed = parseOcrLanguage(value);
+    assert.equal(parsed.mode, 'manual');
+    assert.equal(parsed.requested, value);
+    assert.equal(parsed.tesseract, value);
+    assert.deepEqual([...parsed.languages], [value]);
+  }
+  for (const value of ['mixed', 'eng+fas+pus', 'pus+eng+fas']) {
+    const parsed = parseOcrLanguage(value);
+    assert.equal(parsed.mode, 'manual');
+    assert.equal(parsed.tesseract, 'eng+fas+pus');
+    assert.deepEqual([...parsed.languages], ['eng', 'fas', 'pus']);
+  }
+  assert.equal(parseOcrLanguage('eng+fas').tesseract, 'eng+fas');
+  assert.equal(parseOcrLanguage('pus+eng').tesseract, 'eng+pus');
+  assert.equal(parseOcrLanguage('eng+fas+pus+eng'), null, 'duplicate models are rejected');
+  for (const value of ['fra', 'deu', 'eng+', '+fas', 'eng+deu', 'en', 42, {}]) {
+    assert.equal(parseOcrLanguage(value), null, JSON.stringify(value));
+  }
+});
+
+test('M42 detection recognizes English, Dari, Pashto and mixed documents without an interface language', () => {
+  const english = detectOcrLanguage(ENGLISH_TRANSCRIPT.join('\n'), {selection: 'auto', confidence: 92});
+  assert.equal(english.detected, 'eng');
+  assert.deepEqual(english.languages, ['eng']);
+  assert.equal(english.uncertain, false);
+  assert.equal(english.reason, 'clear');
+
+  const dari = detectOcrLanguage(faCertificateLines().join('\n'), {selection: 'auto', confidence: 90});
+  assert.equal(dari.detected, 'fas');
+  assert.deepEqual(dari.languages, ['fas']);
+  assert.equal(dari.reason, 'clear');
+  assert.equal(dari.uncertain, false);
+
+  const pashto = detectOcrLanguage(psCertificateLines().join('\n'), {selection: 'auto', confidence: 88});
+  assert.equal(pashto.detected, 'pus');
+  assert.deepEqual(pashto.languages, ['pus']);
+  assert.equal(pashto.reason, 'clear');
+  assert.equal(pashto.uncertain, false);
+
+  const englishDari = detectOcrLanguage(['Kabul Synthetic University', ...faCertificateLines()].join('\n'), {selection: 'auto', confidence: 91});
+  assert.equal(englishDari.detected, 'eng+fas');
+  assert.deepEqual(englishDari.languages, ['eng', 'fas']);
+  assert.equal(englishDari.uncertain, false);
+
+  const englishPashto = detectOcrLanguage(['Kabul Synthetic University', ...psCertificateLines()].join('\n'), {selection: 'auto', confidence: 89});
+  assert.equal(englishPashto.detected, 'eng+pus');
+  assert.deepEqual(englishPashto.languages, ['eng', 'pus']);
+  assert.equal(englishPashto.uncertain, false);
+
+  const all = detectOcrLanguage(['Kabul Synthetic University', ...faCertificateLines(), ...psCertificateLines()].join('\n'), {selection: 'mixed', confidence: 90});
+  assert.equal(all.mode, 'manual');
+  assert.equal(all.requested, 'mixed');
+  assert.equal(all.detected, 'eng+fas+pus');
+  assert.deepEqual(all.languages, ['eng', 'fas', 'pus']);
+  assert.equal(all.uncertain, false);
+});
+
+test('M42 uncertain detection stays in review and manual override works', () => {
+  const ambiguousAuto = detectOcrLanguage(ARABIC_UNMARKED.join('\n'), {selection: 'auto', confidence: 92});
+  assert.equal(ambiguousAuto.uncertain, true);
+  assert.equal(ambiguousAuto.reason, 'ambiguous_language');
+  assert.deepEqual(ambiguousAuto.languages, []);
+  assert.equal(ambiguousAuto.detected, 'unknown');
+
+  const ambiguousManual = detectOcrLanguage(ARABIC_UNMARKED.join('\n'), {selection: 'fas', confidence: 92});
+  assert.equal(ambiguousManual.mode, 'manual');
+  assert.equal(ambiguousManual.uncertain, false);
+  assert.equal(ambiguousManual.reason, 'clear');
+  assert.equal(ambiguousManual.detected, 'fas');
+
+  const englishUnderDariModel = detectOcrLanguage(ENGLISH_TRANSCRIPT.join('\n'), {selection: 'fas', confidence: 92});
+  assert.equal(englishUnderDariModel.uncertain, true);
+  assert.equal(englishUnderDariModel.reason, 'script_mismatch');
+  assert.equal(englishUnderDariModel.detected, 'eng');
+
+  const dariUnderEnglishModel = detectOcrLanguage(faCertificateLines().join('\n'), {selection: 'eng', confidence: 92});
+  assert.equal(dariUnderEnglishModel.uncertain, true);
+  assert.equal(dariUnderEnglishModel.reason, 'script_mismatch');
+  assert.equal(dariUnderEnglishModel.detected, 'fas');
+
+  const lowConfidence = detectOcrLanguage(ENGLISH_TRANSCRIPT.join('\n'), {selection: 'auto', confidence: 54});
+  assert.equal(lowConfidence.uncertain, true);
+  assert.equal(lowConfidence.reason, 'low_confidence');
+  assert.equal(lowConfidence.confidence, 54);
+
+  const shortText = detectOcrLanguage('GPA 3.4', {selection: 'auto', confidence: 92});
+  assert.equal(shortText.uncertain, true);
+  assert.equal(shortText.reason, 'short_text');
+
+  const empty = detectOcrLanguage('', {selection: 'auto', confidence: 92});
+  assert.equal(empty.uncertain, true);
+  assert.equal(empty.reason, 'no_text');
+  assert.equal(empty.detected, 'unknown');
+});
+
+test('M42 suggested override language and review status never hide uncertainty', () => {
+  assert.equal(suggestedOcrLanguage(detectOcrLanguage(ENGLISH_TRANSCRIPT.join('\n'), {selection: 'auto', confidence: 92})), 'eng');
+  assert.equal(suggestedOcrLanguage(detectOcrLanguage(faCertificateLines().join('\n'), {selection: 'auto', confidence: 90})), 'fas');
+  assert.equal(suggestedOcrLanguage(detectOcrLanguage(psCertificateLines().join('\n'), {selection: 'auto', confidence: 90})), 'pus');
+  assert.equal(suggestedOcrLanguage(detectOcrLanguage(['Kabul Synthetic University', ...faCertificateLines()].join('\n'), {selection: 'auto', confidence: 90})), 'mixed');
+  assert.equal(suggestedOcrLanguage(detectOcrLanguage(ARABIC_UNMARKED.join('\n'), {selection: 'auto', confidence: 92})), '');
+  assert.equal(suggestedOcrLanguage(detectOcrLanguage('GPA 3.4', {selection: 'auto', confidence: 92})), 'eng');
+  assert.equal(suggestedOcrLanguage(detectOcrLanguage('', {selection: 'auto', confidence: 92})), '');
+
+  assert.equal(reviewPageStatus({method: 'ocr', confidence: 95, lowConfidenceLines: [], warnings: []}), 'ok');
+  assert.equal(reviewPageStatus({method: 'ocr', confidence: 95, lowConfidenceLines: [], warnings: [], languageDetection: {uncertain: true}}), 'review');
+  assert.equal(reviewPageStatus({method: 'ocr', confidence: 95, lowConfidenceLines: [], warnings: ['language_uncertain']}), 'review');
+});
+
+const wordsFor = text => text.split(' ').map((word, index) => ({text: word, bbox: {x0: index * 70, x1: index * 70 + 60, y0: 0, y1: 20}}));
+const richResult = (lines, confidence) => ({
+  confidence,
+  text: lines.map(line => line.text).join('\n'),
+  blocks: [{
+    paragraphs: [{
+      lines: lines.map(line => ({bbox: {y0: line.y ?? 0, y1: (line.y ?? 0) + 32}, confidence: line.confidence ?? confidence, words: line.words}))
+    }]
+  }]
+});
+const richText = (texts, confidence = 92) => richResult(texts.map((text, index) => ({text, y: index * 40, confidence, words: wordsFor(text)})), confidence);
+const png = {name: 'scan.png', size: 10, arrayBuffer: async () => Uint8Array.from([137, 80, 78, 71, 13, 10, 26, 10, 0, 0]).buffer};
+
+async function extractWith(lines, {ocrLanguage, confidence = 92, legacy = false} = {}) {
+  const priorBitmap = globalThis.createImageBitmap;
+  const workers = [];
+  globalThis.createImageBitmap = async () => ({width: 900, height: 320, close() {}});
+  try {
+    const ocrLoader = async () => ({createWorker: async language => {
+      workers.push(language);
+      return {
+        recognize: async () => ({data: legacy ? {text: lines[0]} : richText(lines, confidence)}),
+        terminate: async () => {}
+      };
+    }});
+    const result = await extractDocumentText(png, {...(ocrLanguage === undefined ? {} : {ocrLanguage}), ocrLoader});
+    return {result, workers};
+  } finally {
+    if (priorBitmap === undefined) delete globalThis.createImageBitmap;
+    else globalThis.createImageBitmap = priorBitmap;
+  }
+}
+
+test('M42 extraction loads the combined models in auto mode and reports detection with the page', async () => {
+  const english = await extractWith(ENGLISH_TRANSCRIPT);
+  assert.deepEqual(english.workers, ['eng+fas+pus']);
+  assert.equal(english.result.method, 'local_image_ocr');
+  const page = english.result.review.pages[0];
+  assert.equal(page.languageDetection.mode, 'auto');
+  assert.equal(page.languageDetection.detected, 'eng');
+  assert.equal(page.languageDetection.uncertain, false);
+  assert.ok(!page.warnings.includes('language_uncertain'));
+  assert.equal(page.status, 'ok');
+  assert.equal(english.result.text.includes('Cumulative GPA: 3.48 / 4.00'), true);
+
+  const dari = await extractWith(faCertificateLines(), {ocrLanguage: 'auto', confidence: 85});
+  assert.deepEqual(dari.workers, ['eng+fas+pus']);
+  assert.equal(dari.result.review.pages[0].languageDetection.detected, 'fas');
+
+  const pashto = await extractWith(psCertificateLines(), {ocrLanguage: 'auto', confidence: 85});
+  assert.deepEqual(pashto.workers, ['eng+fas+pus']);
+  assert.equal(pashto.result.review.pages[0].languageDetection.detected, 'pus');
+
+  const mixed = await extractWith(['Kabul Synthetic University', ...faCertificateLines()], {ocrLanguage: 'mixed', confidence: 90});
+  assert.deepEqual(mixed.workers, ['eng+fas+pus']);
+  assert.equal(mixed.result.review.pages[0].languageDetection.requested, 'mixed');
+  assert.equal(mixed.result.review.pages[0].languageDetection.detected, 'eng+fas');
+
+  const manual = await extractWith(faCertificateLines(), {ocrLanguage: 'fas', confidence: 90});
+  assert.deepEqual(manual.workers, ['fas']);
+  assert.equal(manual.result.review.pages[0].languageDetection.mode, 'manual');
+  assert.equal(manual.result.review.pages[0].languageDetection.uncertain, false);
+});
+
+test('M42 uncertain detection adds a review warning, keeps legacy results unchanged and supports manual override', async () => {
+  const ambiguous = await extractWith(ARABIC_UNMARKED, {confidence: 92});
+  const page = ambiguous.result.review.pages[0];
+  assert.equal(page.languageDetection.uncertain, true);
+  assert.equal(page.languageDetection.reason, 'ambiguous_language');
+  assert.ok(page.warnings.includes('language_uncertain'));
+  assert.equal(page.status, 'review');
+  assert.ok(ambiguous.result.review.warnings.includes('language_uncertain'));
+  assert.equal(reviewPageStatus(page), 'review');
+
+  const mismatch = await extractWith(ENGLISH_TRANSCRIPT, {ocrLanguage: 'fas', confidence: 92});
+  const mismatchPage = mismatch.result.review.pages[0];
+  assert.equal(mismatchPage.languageDetection.reason, 'script_mismatch');
+  assert.equal(mismatchPage.languageDetection.uncertain, true);
+  assert.ok(mismatchPage.warnings.includes('language_uncertain'));
+  assert.equal(mismatchPage.status, 'review');
+
+  const override = await extractWith(ARABIC_UNMARKED, {ocrLanguage: 'pashto', confidence: 92}).catch(error => error);
+  assert.equal(override.code, 'unsupportedOcrLanguage');
+  const manual = await extractWith(ARABIC_UNMARKED, {ocrLanguage: 'pus', confidence: 92});
+  const manualPage = manual.result.review.pages[0];
+  assert.equal(manualPage.languageDetection.uncertain, false);
+  assert.equal(manualPage.languageDetection.detected, 'pus');
+  assert.ok(!manualPage.warnings.includes('language_uncertain'));
+
+  const legacy = await extractWith(['Degree: master'], {legacy: true});
+  assert.deepEqual(legacy.result, {text: 'Degree: master', method: 'local_image_ocr'});
+  assert.deepEqual(legacy.workers, ['eng+fas+pus']);
+});
+
+test('M42 the interface language no longer selects the OCR model', () => {
+  const source = read('src/documents.js');
+  assert.doesNotMatch(source, /ocrSelect\.value=language==='fa'\?'fas'/);
+  assert.match(source, /ocrSelect\.value=DEFAULT_OCR_LANGUAGE/);
+  assert.match(source, /data-action='reprocess-language'|dataset\.action='reprocess-language'/);
+  assert.match(source, /document-language-override/);
+  for (const key of ['ocrLanguageAuto', 'ocrLanguageMixed', 'languageDetected', 'languageOverrideAction']) {
+    assert.ok(source.includes(key), key);
+  }
+});

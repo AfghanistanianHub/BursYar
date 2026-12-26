@@ -12,7 +12,7 @@ const added = rows.filter(row => row.addedInMission41);
 test('M41 new message rows are registered pending human review with no duplicate', () => {
   assert.equal(registry.status, 'PENDING_HUMAN_REVIEW');
   assert.deepEqual(registry.reviewers, []);
-  assert.equal(rows.length, 371);
+  assert.equal(rows.length, 382);
   assert.equal(added.length, 54);
   assert.equal(new Set(rows.map(row => `${row.source}::${row.key}`)).size, rows.length);
   for (const row of added) {
@@ -43,15 +43,15 @@ test('M41 Mission 38/40 document and recovery copy is covered and the worksheets
     'memoryLegend', 'compareNumbers', 'factUncertain', 'warnings.missed_lines'
   ]) assert.ok(keys.has(key), key);
   const manifest = JSON.parse(read('docs/mission31/TRANSLATION-RECONCILIATION.json'));
-  assert.equal(manifest.registry.registeredPending, 371);
+  assert.equal(manifest.registry.registeredPending, 382);
   assert.equal(manifest.registry.approved, 0);
-  assert.equal(manifest.review.workbookRows, 371);
+  assert.equal(manifest.review.workbookRows, 382);
   assert.equal(manifest.review.humanDecisions, 0);
   assert.equal(manifest.registeredRowsVerified, true);
   assert.deepEqual(manifest.registeredRowProblems, []);
   for (const file of ['docs/mission31/DARI-HUMAN-REVIEW.tsv', 'docs/mission31/PASHTO-HUMAN-REVIEW.tsv']) {
     const lines = read(file).replace(/\n$/, '').split('\n');
-    assert.equal(lines.length, 372, file);
+    assert.equal(lines.length, 383, file);
     for (const line of lines.slice(1)) assert.equal(line.split('\t').at(-3), 'PENDING_HUMAN_REVIEW', file);
   }
 });

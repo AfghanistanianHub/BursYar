@@ -370,3 +370,14 @@ src/scan-recovery-copy.js	warnings.numbers_disagree	Not recorded in the registry
 src/scan-recovery-copy.js	warnings.numbers_unclear	Not recorded in the registry	Some numbers on this page were hard to read. Check the lines listed below first.	د دې پاڼې د ځینو شمېرو لوستل ستونزمن وو. لومړی لاندې لیست شوې کرښې وګورئ.			standard	PENDING_HUMAN_REVIEW		
 src/scan-recovery-copy.js	warnings.missed_lines	Not recorded in the registry	Some printed lines may be missing from this text. Compare it with the original page and add what is missing.	ښايي ځینې چاپ شوې کرښې په دې متن کې نه وي. له اصلي پاڼې سره یې پرتله کړئ او پاتې برخې ورزیاتې کړئ.			standard	PENDING_HUMAN_REVIEW		
 src/scan-recovery-copy.js	shadow	Not recorded in the registry	shadow removal	د سیوري لرې کول			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	ocrLanguageAuto	Not recorded in the registry	Detect automatically (English, Dari, Pashto)	اتوماتیک تشخیص (انګلیسي، دري، پښتو)			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	ocrLanguageMixed	Not recorded in the registry	Mixed language (English + Dari + Pashto)	ګډه ژبه (انګلیسي + دري + پښتو)			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	languageNameEnglish	Not recorded in the registry	English	انګلیسي			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	languageNameDari	Not recorded in the registry	Dari	دري			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	languageNamePashto	Not recorded in the registry	Pashto	پښتو			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	languageDetected	Not recorded in the registry	Detected document language: {language}	د سند تشخیص شوې ژبه: {language}			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	languageDetectedUncertain	Not recorded in the registry	Document language is uncertain: {language}	د سند ژبه ناڅرګنده ده: {language}			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	languageUncertainNote	Not recorded in the registry	The document language could not be confirmed. Check the extracted text or choose the document language and reprocess this page.	د سند ژبه تایید نه شوه. ایستل شوی متن وګورئ یا د سند ژبه وټاکئ او دا پاڼه بیا پروسس کړئ.			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	languageOverrideLegend	Not recorded in the registry	Document language	د سند ژبه			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	languageOverrideAction	Not recorded in the registry	Reprocess this page in the chosen language	دا پاڼه په ټاکل شوې ژبه بیا پروسس کړه			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	languageOverridePlaceholder	Not recorded in the registry	Choose a language	یوه ژبه وټاکئ			standard	PENDING_HUMAN_REVIEW		

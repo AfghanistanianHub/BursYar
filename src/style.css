@@ -257,6 +257,15 @@ fieldset label{display:block; margin-block:6px}
 #documents .document-review-image{display:block;inline-size:100%;block-size:auto;max-block-size:560px;object-fit:contain;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:var(--r-sm)}
 #documents .document-review-caption{color:var(--muted);font-size:var(--text-micro, .78rem);overflow-wrap:anywhere}
 #documents .document-review-note{margin:8px 0 0;padding:8px 10px;border-inline-start:3px solid var(--danger, #92400e);background:var(--surface-2);border-radius:var(--r-sm);overflow-wrap:anywhere}
+/* Mission 42: detected document language and uncertain-detection override. */
+#documents .document-language{margin-block:8px 0;display:flex;flex-direction:column;gap:6px;min-inline-size:0}
+#documents .document-review-language{margin:0;font-weight:700;overflow-wrap:anywhere}
+#documents .document-review-language-uncertain{color:var(--danger, #92400e)}
+#documents .document-review-language-note{margin:0;padding:8px 10px;border-inline-start:3px solid var(--danger, #92400e);background:var(--surface-2);border-radius:var(--r-sm);overflow-wrap:anywhere}
+#documents .document-language-override{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:1px solid var(--line-soft);border-radius:var(--r-sm);padding:8px 10px;margin:0;min-inline-size:0}
+#documents .document-language-override-title{flex-basis:100%;margin:0;font-weight:800;max-inline-size:100%;overflow-wrap:anywhere}
+#documents .document-language-override select{width:auto;flex:1 1 180px;min-inline-size:0;max-inline-size:100%}
+#documents .document-language-override button{margin-block:0}
 #documents .document-review-low-lines{margin:8px 0 0;padding-inline-start:20px;overflow-wrap:anywhere}
 #documents .document-review-low-title{font-weight:700;list-style:none;margin-inline-start:-20px}
 #documents .document-review-low-line{margin-block:3px}

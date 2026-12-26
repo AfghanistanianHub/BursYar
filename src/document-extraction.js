@@ -10,6 +10,7 @@ import {
  preprocessCanvas,rotateCanvas,scaleCanvas,drawBitmapToCanvas,canvasPreviewDataUrl,cropVerticalWhitespaceCanvas,clearCanvas,createCanvas,printMap,
  imageDimensionsFromHeader
 } from './image-preprocess.js';
+import {detectOcrLanguage,parseOcrLanguage,DEFAULT_OCR_LANGUAGE} from './ocr-language.js';
 const MAX_TXT_BYTES=12000, MAX_TEXT_BYTES=48000, MAX_BINARY_BYTES=20*1024*1024, MAX_PAGES=50, BATCH_PAGES=4;
 const DEFAULT_TIMEOUT_MS=30000, PDF_TIMEOUT_MS=300000, IMAGE_TIMEOUT_MS=60000, MAX_TIMEOUT_MS=900000;
 // High-accuracy mode renders at a higher density and tries bounded extra OCR
@@ -119,13 +120,14 @@ const loadFailed=error=>{
  throw Object.assign(new Error('extractionUnavailable'),{code:'extractionUnavailable',download:true});
 };
 const canRetrySmaller=(error,lowMemory,wait)=>error?.code==='extractionUnavailable'&&!error.download&&!lowMemory&&wait.timeLeft()>0;
-async function createOcrWorker(ocrLoader=()=>import('./ocr-runtime.js').then(module=>module.ocrRuntime()),language='eng',wait){
- if(!['eng','fas','pus'].includes(language))fail('unsupportedOcrLanguage');
+async function createOcrWorker(ocrLoader=()=>import('./ocr-runtime.js').then(module=>module.ocrRuntime()),language=DEFAULT_OCR_LANGUAGE,wait){
+ const selection=typeof language==='string'?parseOcrLanguage(language):parseOcrLanguage(language?.tesseract);
+ if(!selection)fail('unsupportedOcrLanguage');
  let mod;
  try{mod=await wait.load(()=>ocrLoader());}catch(error){loadFailed(error);}
  const ocrApi=mod.default??mod;
  if(typeof ocrApi.createWorker!=='function')fail('extractionUnavailable');
- try{return await wait.load(()=>ocrApi.createWorker(language),worker=>release(worker,'terminate'));}catch(error){loadFailed(error);}
+ try{return await wait.load(()=>ocrApi.createWorker(selection.tesseract),worker=>release(worker,'terminate'));}catch(error){loadFailed(error);}
 }
 
 // Run OCR on one already-rendered/preprocessed input.
@@ -133,12 +135,12 @@ async function createOcrWorker(ocrLoader=()=>import('./ocr-runtime.js').then(mod
 // call sequence (default PSM, then one sparse PSM 11 retry for empty Pashto).
 // Real Tesseract results include numeric confidence and line boxes, which
 // enable confidence-aware orientation probes and bounded PSM retries.
-async function runOcrOnInput(worker,input,language,wait,options={}){
+async function runOcrOnInput(worker,input,selection,wait,options={}){
  const owned=new Set();
- try{return await recognizeBest(worker,input,language,wait,options,owned);}
+ try{return await recognizeBest(worker,input,selection,wait,options,owned);}
  finally{for(const canvas of owned)clearCanvas(canvas);}
 }
-async function recognizeBest(worker,input,language,wait,{mode='standard'},owned){
+async function recognizeBest(worker,input,selection,wait,{mode='standard'},owned){
  const recognize=async(psm,target=input)=>{
   const result=await wait.step(()=>psm?worker.recognize(target,{tessedit_pageseg_mode:psm}):worker.recognize(target),STALLED_READ_MS);
   const outcome=buildOcrOutcome(result?.data??{});
@@ -155,7 +157,7 @@ async function recognizeBest(worker,input,language,wait,{mode='standard'},owned)
  const rank=(outcome,type)=>rankOcrCandidate(outcome,type)-missed(outcome)*MISSED_LINE_COST;
  const first=await recognize(undefined,input);
  if(!first.rich){
-  if(language==='pus'&&!first.rawText.trim()){
+  if(selection.languages.includes('pus')&&!first.rawText.trim()){
    const result=await wait(()=>worker.recognize(input,{tessedit_pageseg_mode:'11'}));
    const text=result?.data?.text??'';
    return {rich:false,text,confidence:null,lowConfidenceLines:[],attempts:[{psm:'default',chars:first.rawText.length},{psm:'11',chars:String(text).length}],pageType:'paragraph',orientationDegrees:0,chosenPsm:'11'};
@@ -253,11 +255,13 @@ async function recognizeBest(worker,input,language,wait,{mode='standard'},owned)
  }
  if(!best.readable)best={...best,text:'',rawText:'',confidence:null,lines:[],lowConfidenceLines:[],words:0,empty:true};
  pageType=classifyPageText(best.text);
+ const languageDetection=detectOcrLanguage(best.text,{selection,confidence:best.confidence});
+ if(best.text.trim()&&languageDetection.uncertain)warnings.push('language_uncertain');
  return {
   rich:true,text:best.text,rawText:best.rawText,confidence:best.confidence,
   lowConfidenceLines:[...disputed,...best.lowConfidenceLines.filter(line=>!disputed.some(other=>other.text===line.text))],
   warnings,lines:best.lines,words:best.words,empty:best.empty,
-  pageType,attempts,orientationDegrees,chosenPsm:bestPsm
+  pageType,attempts,orientationDegrees,chosenPsm:bestPsm,languageDetection
  };
 }
 const degreesLabel=degrees=>`${degrees}deg`;
@@ -316,7 +320,7 @@ async function renderPagePreview(page,dims,wait,maxSide=900){
  finally{clearCanvas(canvas);}
 }
 
-async function recognizeImage(bytes,mime,ocrLoader,language,wait,onProgress,mode,lowMemory){
+async function recognizeImage(bytes,mime,ocrLoader,selection,wait,onProgress,mode,lowMemory){
  if(typeof createImageBitmap!=='function'||typeof Blob==='undefined')fail('extractionUnavailable');
  let image,worker;const ownedCanvases=new Set();
  try{
@@ -328,7 +332,7 @@ async function recognizeImage(bytes,mime,ocrLoader,language,wait,onProgress,mode
   image=await wait(()=>createImageBitmap(blob),bitmap=>release(bitmap,'close'));
   if(!validPhoto(image.width,image.height))fail('imageDimensions');
   onProgress?.({stage:'load'});
-  worker=await createOcrWorker(ocrLoader,language,wait);
+  worker=await createOcrWorker(ocrLoader,selection,wait);
   onProgress?.({stage:'ocr',page:1,completed:0,total:1,pageCount:1,working:true});
   let preview=null,preprocessing=null,outcome=null;
   // Real browsers draw the bitmap onto a bounded canvas so small scans can be
@@ -345,10 +349,10 @@ async function recognizeImage(bytes,mime,ocrLoader,language,wait,onProgress,mode
     const processed=preprocessCanvas(canvas,{mode});
     if(processed.canvas&&processed.canvas!==canvas){ownedCanvases.add(processed.canvas);clearCanvas(canvas);}
     preprocessing={applied:processed.applied,metrics:processed.metrics};
-    outcome=await runOcrOnInput(worker,processed.canvas,language,wait,{mode});
+    outcome=await runOcrOnInput(worker,processed.canvas,selection,wait,{mode});
    }
   }
-  if(!outcome)outcome=await runOcrOnInput(worker,blob,language,wait,{mode});
+  if(!outcome)outcome=await runOcrOnInput(worker,blob,selection,wait,{mode});
   const text=String(outcome.text??'');
   onProgress?.({stage:'ocr',page:1,completed:1,total:1,pageCount:1});
   return {text,outcome,preview,preprocessing};
@@ -361,7 +365,7 @@ async function recognizeImage(bytes,mime,ocrLoader,language,wait,onProgress,mode
 
 // Draw one page, free the decoded scan, and read it. Every canvas is released
 // before this returns, so at most one page image exists at a time.
-async function readPageImage(page,raster,worker,language,wait,{mode,previewWidth,dropPage}){
+async function readPageImage(page,raster,worker,selection,wait,{mode,previewWidth,dropPage}){
  const viewport=page.getViewport({scale:raster.scale});
  if(!validDimensions(viewport.width,viewport.height))fail('imageDimensions');
  const canvas=createCanvas(Math.ceil(viewport.width),Math.ceil(viewport.height));
@@ -381,7 +385,7 @@ async function readPageImage(page,raster,worker,language,wait,{mode,previewWidth
   const preview=previewWidth?canvasPreviewDataUrl(canvas,{maxWidth:previewWidth}):null;
   const processed=preprocessCanvas(canvas,{mode});
   if(processed.canvas&&processed.canvas!==canvas){canvases.add(processed.canvas);clearCanvas(canvas);}
-  const outcome=await runOcrOnInput(await worker(),processed.canvas,language,wait,{mode});
+  const outcome=await runOcrOnInput(await worker(),processed.canvas,selection,wait,{mode});
   return {outcome,preview,preprocessing:{applied:processed.applied,metrics:processed.metrics}};
  }catch(error){if(typeof error?.code==='string')throw error;fail('extractionUnavailable');}
  finally{for(const item of canvases)clearCanvas(item);}
@@ -404,7 +408,7 @@ function combineReadings(first,closer){
  return {...best,outcome,preview:first.preview};
 }
 
-async function readPdf(bytes,pdfLoader,ocrLoader,language,wait,{pages,onProgress,mode='standard',lowMemory=false,keepOnCancel=false}={}){
+async function readPdf(bytes,pdfLoader,ocrLoader,selection,wait,{pages,onProgress,mode='standard',lowMemory=false,keepOnCancel=false}={}){
  let pdf,worker,task,activePage=null,saveMemory=lowMemory;
  try{
   onProgress?.({stage:'open',completed:0,total:0});
@@ -455,7 +459,7 @@ async function readPdf(bytes,pdfLoader,ocrLoader,language,wait,{pages,onProgress
       const legacyViewport=page.getViewport({scale:1.3});
       if(!validDimensions(legacyViewport.width,legacyViewport.height))fail('imageDimensions');
       const reader=async()=>{
-       if(!worker){onProgress?.({stage:'load'});worker=await createOcrWorker(ocrLoader,language,wait);}
+       if(!worker){onProgress?.({stage:'load'});worker=await createOcrWorker(ocrLoader,selection,wait);}
        onProgress?.({stage:'ocr',page:pageNumber,completed:pagesWithText.length,total,pageCount,working:true});
        return worker;
       };
@@ -463,7 +467,7 @@ async function readPdf(bytes,pdfLoader,ocrLoader,language,wait,{pages,onProgress
       const read=(raster,withPreview)=>{
        onProgress?.({stage:'render',page:pageNumber,completed:pagesWithText.length,total,pageCount,working:true});
        dropped=false;
-       return readPageImage(page,raster,reader,language,wait,{mode,dropPage,previewWidth:withPreview?(saveMemory?LOW_MEMORY_PREVIEW_WIDTH:PREVIEW_WIDTH):0});
+       return readPageImage(page,raster,reader,selection,wait,{mode,dropPage,previewWidth:withPreview?(saveMemory?LOW_MEMORY_PREVIEW_WIDTH:PREVIEW_WIDTH):0});
       };
       // Every page starts at the density of a normal scan, in both modes.
       const firstRaster=()=>dims?chooseRasterScale(dims.width,dims.height,{scanDpi,longScan,lowMemory:saveMemory}):{scale:1.3};
@@ -514,6 +518,7 @@ async function readPdf(bytes,pdfLoader,ocrLoader,language,wait,{pages,onProgress
      const reviewEntry={page:pageNumber,method,confidence,lowConfidenceLines,warnings,
       preprocessing:preprocessing?.applied??[],orientationDegrees:ocrForMethod?.orientationDegrees??0,
       ...(ocrForMethod?.rich?{pageType:ocrForMethod.pageType,chosenPsm:ocrForMethod.chosenPsm,attempts:ocrForMethod.attempts}:{}),
+      ...(ocrForMethod?.languageDetection?{languageDetection:ocrForMethod.languageDetection}:{}),
       ...(preview?{preview}:{})};
      // Rich OCR metadata and previews appear for real browser runs; legacy
      // headless unit mocks keep the historical result shape exactly.
@@ -575,9 +580,10 @@ export function progressSummary(detail){
  if(detail.stage==='done')return {stage:'done',page:null,total:null,value:null};
  return null;
 }
-export async function extractDocumentText(file,{pdfLoader=()=>import('./pdf-runtime.js').then(module=>module.pdfRuntime()),ocrLoader=()=>import('./ocr-runtime.js').then(module=>module.ocrRuntime()),ocrLanguage='eng',mode='standard',lowMemory=false,keepOnCancel=false,timeoutMs,loadTimeoutMs=timeoutMs??OCR_LOAD_TIMEOUT_MS,pages,onProgress,signal}={}){
+export async function extractDocumentText(file,{pdfLoader=()=>import('./pdf-runtime.js').then(module=>module.pdfRuntime()),ocrLoader=()=>import('./ocr-runtime.js').then(module=>module.ocrRuntime()),ocrLanguage=DEFAULT_OCR_LANGUAGE,mode='standard',lowMemory=false,keepOnCancel=false,timeoutMs,loadTimeoutMs=timeoutMs??OCR_LOAD_TIMEOUT_MS,pages,onProgress,signal}={}){
  if(!EXTRACTION_MODES.includes(mode))fail('invalidExtractionMode');
- if(!['eng','fas','pus'].includes(ocrLanguage))fail('unsupportedOcrLanguage');
+ const selection=parseOcrLanguage(ocrLanguage);
+ if(!selection)fail('unsupportedOcrLanguage');
  if(!file)fail('missingFile');
  const name=(file.name??'').toLowerCase();
  const kind=name.endsWith('.txt')?'txt':name.endsWith('.pdf')?'pdf':/\.(png|jpe?g)$/.test(name)?'image':null;
@@ -597,7 +603,7 @@ export async function extractDocumentText(file,{pdfLoader=()=>import('./pdf-runt
  }
  if(kind==='pdf'){
   if(!isPdf(bytes))fail('invalidPdf');
-  const result=await readPdf(bytes,pdfLoader,ocrLoader,ocrLanguage,wait,{pages,onProgress:progress,mode,lowMemory,keepOnCancel});
+  const result=await readPdf(bytes,pdfLoader,ocrLoader,selection,wait,{pages,onProgress:progress,mode,lowMemory,keepOnCancel});
   progress({stage:'done',completed:result.provenance.length,total:result.provenance.length,pageCount:result.pageCount});
   return {
    text:result.text,
@@ -608,7 +614,7 @@ export async function extractDocumentText(file,{pdfLoader=()=>import('./pdf-runt
    ...(result.review?{review:result.review}:{})
   };
  }
- const readImage=saveMemory=>recognizeImage(bytes,mime,ocrLoader,ocrLanguage,wait,progress,mode,saveMemory);
+ const readImage=saveMemory=>recognizeImage(bytes,mime,ocrLoader,selection,wait,progress,mode,saveMemory);
  const mime=isPng(bytes)?'image/png':isJpeg(bytes)?'image/jpeg':null;
  if(!mime)fail('invalidImage');
  const {text:recognized,outcome,preview,preprocessing}=await readImage(lowMemory).catch(error=>{
@@ -618,7 +624,7 @@ export async function extractDocumentText(file,{pdfLoader=()=>import('./pdf-runt
  const safe=safeText(recognized.trim(),MAX_TEXT_BYTES);
  progress({stage:'done',completed:1,total:1});
  if(outcome?.rich||preview){
-  const page={page:1,method:'ocr',confidence:outcome?.confidence??null,lowConfidenceLines:outcome?.lowConfidenceLines??[],warnings:outcome?.warnings??[],preprocessing:preprocessing?.applied??[],orientationDegrees:outcome?.orientationDegrees??0,...(outcome?.rich?{pageType:outcome.pageType,chosenPsm:outcome.chosenPsm,attempts:outcome.attempts}:{}),...(preview?{preview}:{})};
+  const page={page:1,method:'ocr',confidence:outcome?.confidence??null,lowConfidenceLines:outcome?.lowConfidenceLines??[],warnings:outcome?.warnings??[],preprocessing:preprocessing?.applied??[],orientationDegrees:outcome?.orientationDegrees??0,...(outcome?.rich?{pageType:outcome.pageType,chosenPsm:outcome.chosenPsm,attempts:outcome.attempts}:{}),...(outcome?.languageDetection?{languageDetection:outcome.languageDetection}:{}),...(preview?{preview}:{})};
   page.status=reviewPageStatus(page);
   return {text:safe,method:'local_image_ocr',review:{mode,pages:[page],warnings:page.warnings}};
  }

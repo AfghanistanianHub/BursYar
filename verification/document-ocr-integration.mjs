@@ -208,23 +208,25 @@ try {
   await ocrSelect.selectOption('pus');
   const psImg = await render(['تحصیلي کچه: لېسانس'], true);
 
-  // Pause the first Pashto model fetch so we can replace the file while real
+  // Pause the reader worker startup so we can replace the file while real
   // local OCR is in progress, then ensure the stale preview never appears.
+  // Mission 42: auto mode may already have cached the three language models,
+  // so the gate holds the worker script instead of a model file.
   const writesBeforeRace = writes;
-  const modelPattern = '**/ocr/lang/pus.traineddata.gz';
-  const modelGate = Promise.withResolvers();
-  await page.route(modelPattern, async route => {
-    await modelGate.promise;
+  const readerPattern = '**/ocr/worker.min.js';
+  const readerGate = Promise.withResolvers();
+  await page.route(readerPattern, async route => {
+    await readerGate.promise;
     await route.continue();
   }, {times: 1});
-  const modelStarted = page.waitForRequest(modelPattern, {timeout: 15000});
+  const readerStarted = page.waitForRequest(readerPattern, {timeout: 15000});
   try {
     await setFile('ps-old.png', 'image/png', Buffer.from(psImg));
     await submit();
-    await modelStarted;
+    await readerStarted;
     await setFile('ps-replacement.png', 'image/png', Buffer.from(await render([], true)));
   } finally {
-    modelGate.resolve();
+    readerGate.resolve();
   }
   await expect(page.locator('#documents')).not.toHaveAttribute('aria-busy', 'true', {timeout: 35000});
   check('06-stale-ocr', !(await preview.isVisible()) && writes === writesBeforeRace, 'old OCR never opens Preview or writes after replacing the file');
