@@ -76,6 +76,7 @@ try {
     const context = await browser.newContext();
     const page = await context.newPage();
     const user = 'm38-en';
+    await page.addInitScript(() => localStorage.setItem('bursyar-document-advanced', 'open'));
     await page.addInitScript(lang => localStorage.setItem('bursyar-language', lang), 'en');
     const writes = await wirePage(page, user);
     await page.goto(origin);
@@ -174,6 +175,7 @@ try {
     const context = await browser.newContext();
     const page = await context.newPage();
     const user = 'm38-' + language;
+    await page.addInitScript(() => localStorage.setItem('bursyar-document-advanced', 'open'));
     await page.addInitScript(lang => localStorage.setItem('bursyar-language', lang), language);
     const writes = await wirePage(page, user);
     await page.goto(origin);

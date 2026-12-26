@@ -63,8 +63,11 @@ try {
     export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability() { return {authenticated:false, enrolled:false, enrollment:'closed_pilot'}; }
     export async function signIn() {}`}));
   await page.goto(base + '/#/prepare');
-  const links = page.locator('.workspace .text-button:disabled');
-  await expect(links.first()).toBeVisible({timeout:15000});
+  // Visual audit M7: signed out, the save/load/delete rows are hidden (the
+  // sign-in card is the one action), so first wait for that card. Any disabled
+  // text button that is still drawn must look like a link, not a filled box.
+  await expect(page.locator('.workspace .sign-in-action:not(.sign-in-action--compact) [data-action="sign-in"]')).toBeVisible({timeout:15000});
+  const links = page.locator('.workspace .text-button:disabled:visible');
   const filled = await links.evaluateAll(nodes => nodes
     .map(node => ({text:node.textContent.trim(), background:getComputedStyle(node).backgroundColor}))
     .filter(item => item.background !== 'rgba(0, 0, 0, 0)' && item.background !== 'transparent'));

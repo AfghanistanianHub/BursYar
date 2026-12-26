@@ -82,6 +82,7 @@ async function openUi(user, language, {viewport = {width: 1280, height: 900}, mo
   page.on('pageerror', error => console.error('PAGEERROR', error.message));
   const requests = watch(page);
   if (language) await page.addInitScript(value => localStorage.setItem('bursyar-language', value), language);
+  await page.addInitScript(() => localStorage.setItem('bursyar-document-advanced', 'open'));
   await page.route('**/src/auth.js', route => route.fulfill({contentType: 'text/javascript', body: authMock(user)}));
   if (mock) await page.route('**/src/document-extraction.js', route => route.fulfill({contentType: 'text/javascript', body: extractionMock}));
   const writes = [];
