@@ -215,9 +215,9 @@ test('scanned PDF OCR failure clears canvas memory and cleans the page',async()=
 });
 
 const pending=()=>new Promise(()=>{});
-async function extractionOutcome(operation){
+async function extractionOutcome(operation,limitMs=250){
  let timer;
- try{return await Promise.race([operation.then(()=> 'unexpected_success',e=>e.code),new Promise(resolve=>{timer=setTimeout(()=>resolve('unbounded'),250);})]);}
+ try{return await Promise.race([operation.then(()=> 'unexpected_success',e=>e.code),new Promise(resolve=>{timer=setTimeout(()=>resolve('unbounded'),limitMs);})]);}
  finally{clearTimeout(timer);}
 }
 test('local PDF module loading has a bounded deadline',async()=>{
@@ -233,8 +233,11 @@ test('stalled image OCR terminates its worker and closes the bitmap',async()=>{
  const prior=globalThis.createImageBitmap;let closed=0,terminated=0;
  globalThis.createImageBitmap=async()=>({width:100,height:100,close(){closed++;}});
  try{
+  // The stall must happen inside recognize. With a very short deadline a busy
+  // machine can run out of time before the worker exists, which tests a
+  // different path and made this test flaky; recognize never settles anyway.
   const ocrLoader=async()=>({createWorker:async()=>({recognize:pending,terminate:async()=>{terminated++;}})});
-  assert.equal(await extractionOutcome(extractDocumentText(png,{ocrLoader,timeoutMs:10})),'extractionUnavailable');
+  assert.equal(await extractionOutcome(extractDocumentText(png,{ocrLoader,timeoutMs:150}),1500),'extractionUnavailable');
   assert.equal(closed,1);assert.equal(terminated,1);
  }finally{if(prior===undefined)delete globalThis.createImageBitmap;else globalThis.createImageBitmap=prior;}
 });
