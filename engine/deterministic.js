@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {evaluateLanguagePolicy,languageGuidanceFor,languageCertificateState} from './language-qualification.js';
 import {interpretAfghanQualification,qualificationActions} from './afghan-qualification.js';
-import {assessRequirement,usableProfileFact} from './eligibility.js';
+import {assessRequirement,usableProfileFact,uncertainFact,UNCERTAIN_FACT_REASON} from './eligibility.js';
 const date=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s.replace('Z','.000Z');
 // Only trusted server configuration can create a reviewed catalog. Browser
 // criteria and model interpretations are never accepted by this interface.
@@ -39,8 +39,19 @@ export function createScholarshipCatalog(programs,{now=Date.now}={}){
  }});
 }
 const bool=(v,pass)=>typeof v==='boolean'?(v===pass?'met':'not_met'):'unknown';
+// Rules below read one profile fact directly. A fact marked uncertain (for
+// example an OCR value the student accepted without confirming) must never
+// decide such a rule either way: it is unknown until the value is confirmed.
+const DIRECT_FACT={academic_minimum:()=> 'academicScore',document_available:()=> 'documents',prior_master_exclusion:()=> 'degree',deadline:()=> 'applicationSubmitted',funding_condition:r=>r.field,documented_exemption:r=>r.field};
+function usesUncertainFact(r,profile,depth=0){
+ if(!r||typeof r!=='object'||depth>2)return false;
+ if(r.type==='any_of')return Array.isArray(r.alternatives)&&r.alternatives.some(a=>usesUncertainFact(a,profile,depth+1));
+ const key=DIRECT_FACT[r.type]?.(r);
+ return typeof key==='string'&&uncertainFact(usableProfileFact(profile,key));
+}
 function evaluate(r,profile,depth=0,options){
  if(r.ambiguous===true||r.conflicting===true||depth>2)return 'unknown';
+ if(DIRECT_FACT[r.type]&&usesUncertainFact(r,profile,depth))return 'unknown';
  if(['minimum_degree','ielts_academic','boolean_exclusion','minimum_gpa','toefl_ibt','work_experience'].includes(r.type))return assessRequirement({...r,ambiguous:false},profile,options).status;
  if(r.type==='any_of'){
   if(!Array.isArray(r.alternatives)||!r.alternatives.length||r.alternatives.length>10)return 'unknown';
@@ -97,7 +108,7 @@ export function evaluateReviewedScholarship(program,profile,options){
  const status=detailed?.status??evaluate(rule,profile,0,options);
  const obligation=status==='met'?obligationOf(r):null;
  const conflicts=ambiguous&&Array.isArray(r.conflictingSources)?safeExcerpts(r.conflictingSources):null;
- return {requirementId:r.id,type:r.type,document:r.document??null,status,source:{url:program.sourceUrl,excerpt:r.sourceExcerpt,digest:program.sourceDigest},reason:ambiguous?'conflicting_or_ambiguous':detailed?.reason??'reviewed_rule_comparison',issuerAuthenticated:false,...(obligation?{conditionality:'conditional_followup_required',followUpConditions:[typeof obligation==='object'?obligation.code:String(obligation)]}:{}),...(conflicts?{conflicts}:{})};});
+ return {requirementId:r.id,type:r.type,document:r.document??null,status,source:{url:program.sourceUrl,excerpt:r.sourceExcerpt,digest:program.sourceDigest},reason:ambiguous?'conflicting_or_ambiguous':detailed?.reason??(status==='unknown'&&usesUncertainFact(r,profile)?UNCERTAIN_FACT_REASON:'reviewed_rule_comparison'),issuerAuthenticated:false,...(obligation?{conditionality:'conditional_followup_required',followUpConditions:[typeof obligation==='object'?obligation.code:String(obligation)]}:{}),...(conflicts?{conflicts}:{})};});
  const summary=results.some(r=>r.status==='not_met')?'not_met':results.length&&results.every(r=>r.status==='met')?'met':'unknown';
  const languagePolicyId=program.languagePolicyId??(program.id==='ubc-international-scholars-2027'?'ubc-undergraduate':null);
  const language=languagePolicyId?evaluateLanguagePolicy(languagePolicyId,profile,options):null;
