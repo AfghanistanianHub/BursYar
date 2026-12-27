@@ -25,7 +25,7 @@ const api = createInferenceServer({
   quota:{reserve(){throw Error('Inference forbidden in dashboard verification');}},
   infer:async()=>{throw Error('Inference forbidden in dashboard verification');},
   verify:async token=>({uid:token,aud:'demo-bursyar',
-    iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,firebase:{sign_in_provider:'google.com'}})
+    iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}})
 });
 let browser;
 try {
@@ -80,7 +80,7 @@ try {
     export async function signIn(){update({uid:${JSON.stringify(student)}});}
     export async function signOut(){update(null);}
     export async function getInferenceToken(){if(!user)throw Error('Sign in required');return user.uid;}
-    export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:!!user,enrolled:!!user,enrollment:user?'pilot':'closed_pilot'};}
+    export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export async function getAccountCapability(){return {authenticated:!!user,enrolled:!!user,enrollment:user?'pilot':'closed_pilot'};}
     export function keepSignedIn(){return false;}
     export function setKeepSignedIn(){}
   `;

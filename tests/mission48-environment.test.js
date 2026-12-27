@@ -45,6 +45,7 @@ const productionEnv = {
  VITE_FIREBASE_API_KEY: 'public-test-key',
  BURSYAR_ORIGIN: 'https://bursyar.vercel.app',
  FIREBASE_PROJECT_ID: 'afghanistanian-scholarships',
+ FIREBASE_WEB_API_KEY: 'backend-test-key-123',
  BURSYAR_STORAGE_SCOPE: 'production',
  BURSYAR_ENROLLMENT_MODE: 'closed_pilot'
 };
@@ -59,6 +60,7 @@ const stagingEnv = {
  VITE_FIREBASE_API_KEY: 'public-test-key',
  BURSYAR_ORIGIN: 'https://staging.borsiyeh.com',
  FIREBASE_PROJECT_ID: 'bursyar-staging-review',
+ FIREBASE_WEB_API_KEY: 'backend-staging-key-123',
  BURSYAR_STORAGE_SCOPE: 'review',
  RENDER_EXTERNAL_URL: 'https://bursyar-release-review.onrender.com',
  BURSYAR_REVIEW_PILOT_UIDS_JSON: '["synthetic-staging-a"]'
@@ -113,10 +115,19 @@ test('static repository validation pins the same-origin auth proxy, CSP, host ro
   assert.deepEqual(row.has, [{type: 'host', value: 'bursyar.vercel.app'}]);
   assert.match(row.destination, /^https:\/\/afghanistanian-scholarships\.firebaseapp\.com\/__\//);
  }
- const csp = vercel.headers[0].headers.find(header => header.key === 'Content-Security-Policy').value;
+ const appRule = vercel.headers.find(rule => rule.source === '/((?!__/auth/).*)');
+ const helperRule = vercel.headers.find(rule => rule.source === '/__/auth/(.*)');
+ assert.ok(appRule, 'separate app CSP rule exists');
+ assert.ok(helperRule, 'separate Firebase helper CSP rule exists');
+ const csp = appRule.headers.find(header => header.key === 'Content-Security-Policy').value;
+ const helperCsp = helperRule.headers.find(header => header.key === 'Content-Security-Policy').value;
  assert.doesNotMatch(csp, /\*\.firebaseapp\.com/);
  assert.doesNotMatch(csp, /\*\.vercel\.app/);
  assert.match(csp, /frame-src 'self' https:\/\/accounts\.google\.com/);
+ assert.match(csp, /https:\/\/afghanistanian-scholarships\.firebaseapp\.com/);
+ assert.doesNotMatch(csp, /script-src[^;]*'unsafe-inline'/);
+ assert.match(helperCsp, /script-src[^;]*'unsafe-inline'/);
+ assert.match(helperCsp, /frame-ancestors 'self'/);
  assert.ok(!/connect-src[^;]*bursyar-api\.onrender\.com/.test(csp));
  // The existing release routing guard still agrees with the added proxy rows.
  const routing = hostnameAgreement({
@@ -252,6 +263,7 @@ test('a configured staging auth rewrite passes validation and cannot target prod
   };
   writeFileSync(join(dir, CONTRACT_PATH), JSON.stringify(stagingContract, null, 2));
   copyFileSync(join(root, 'render.yaml'), join(dir, 'render.yaml'));
+  copyFileSync(join(root, 'package.json'), join(dir, 'package.json'));
   writeFileSync(join(dir, '.env.example'), read('.env.example'));
   copyFileSync(join(root, '.github', 'workflows', 'web-checks.yml'), join(dir, '.github', 'workflows', 'web-checks.yml'));
   const vercel = JSON.parse(read('vercel.json'));
@@ -261,6 +273,12 @@ test('a configured staging auth rewrite passes validation and cannot target prod
   ];
   const withStaging = clone(vercel);
   withStaging.rewrites.push(...stagingRows);
+  // An active contract auth domain is authorized in both CSP policies.
+  for (const source of ['/((?!__/auth/).*)', '/__/auth/(.*)']) {
+   const rule = withStaging.headers.find(entry => entry.source === source);
+   const header = rule.headers.find(item => item.key === 'Content-Security-Policy');
+   header.value = header.value.replaceAll("https://accounts.google.com", "https://accounts.google.com https://bursyar-staging-review.firebaseapp.com");
+  }
   writeFileSync(join(dir, 'vercel.json'), JSON.stringify(withStaging));
   const valid = validateRepository({root: dir});
   assert.deepEqual(valid.failures, [], 'a valid host-scoped staging rewrite pair passes static validation');
@@ -294,6 +312,7 @@ test('repository drift fails closed: missing auth rewrite, wildcard CSP or wrong
   mkdirSync(join(dir, 'config'), {recursive: true});
   copyFileSync(join(root, CONTRACT_PATH), join(dir, CONTRACT_PATH));
   copyFileSync(join(root, 'render.yaml'), join(dir, 'render.yaml'));
+  copyFileSync(join(root, 'package.json'), join(dir, 'package.json'));
   writeFileSync(join(dir, '.env.example'), read('.env.example'));
   // Keep the same relative workflow path validator expects.
   const workflowDir = join(dir, '.github', 'workflows');
@@ -307,12 +326,12 @@ test('repository drift fails closed: missing auth rewrite, wildcard CSP or wrong
   assert.ok(missing.failures.some(label => /declares the \/__\/auth\/:path\* auth handler rewrite/.test(label)));
 
   const wildcardCsp = clone(vercel);
-  wildcardCsp.headers[0].headers.find(header => header.key === 'Content-Security-Policy').value =
-   wildcardCsp.headers[0].headers.find(header => header.key === 'Content-Security-Policy').value.replace("frame-src 'self'", "frame-src 'self' https://*.firebaseapp.com");
+  const wildcardHeader = wildcardCsp.headers.find(rule => rule.source === '/((?!__/auth/).*)').headers.find(header => header.key === 'Content-Security-Policy');
+  wildcardHeader.value = wildcardHeader.value.replace("frame-src 'self'", "frame-src 'self' https://*.firebaseapp.com");
   writeFileSync(join(dir, 'vercel.json'), JSON.stringify(wildcardCsp));
   const csp = validateRepository({root: dir});
   assert.ok(csp.failures.some(label => /no wildcard authentication origins/.test(label)));
-  assert.ok(csp.failures.some(label => /frame-src no longer allows the cross-origin wildcard/.test(label)));
+  assert.ok(csp.failures.some(label => /contains no wildcard Firebase or Vercel origin/.test(label)));
 
   writeFileSync(join(dir, 'vercel.json'), JSON.stringify(vercel));
   writeFileSync(join(dir, 'render.yaml'), read('render.yaml').replace('value: afghanistanian-scholarships', 'value: wrong-production-project'));

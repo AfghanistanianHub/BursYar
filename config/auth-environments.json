@@ -5,6 +5,11 @@
   "plannedPublicHosts": ["borsiyeh.com", "www.borsiyeh.com", "borsiyeh.org"],
   "authHandlerModes": ["firebase-hosted", "same-origin"],
   "reviewBackendUrl": "https://bursyar-release-review.onrender.com",
+  "backendEnvironmentVariables": {
+    "required": ["FIREBASE_PROJECT_ID", "FIREBASE_WEB_API_KEY", "BURSYAR_ORIGIN"],
+    "firebaseWebApiKey": "FIREBASE_WEB_API_KEY",
+    "notes": "The backend account check (engine/firebase-account-check.js) requires FIREBASE_WEB_API_KEY for the same Firebase project as FIREBASE_PROJECT_ID. Staging and production must both set it in the deployment validation environment and on the Render service; never commit the value."
+  },
   "environments": {
     "production": {
       "environment": "production",
@@ -42,7 +47,8 @@
       "ownerActions": [
         "Create a separate non-production Firebase project for staging and register staging.borsiyeh.com as an Authorized domain and OAuth redirect handler.",
         "Write the staging project ID and authDomain into this contract, then set VITE_FIREBASE_* for the staging.borsiyeh.com Vercel environment.",
-        "Add host-scoped /__/auth/:path* and /__/firebase/init.json rewrites for staging.borsiyeh.com to the staging Firebase project; never point them at the production project."
+        "Add host-scoped /__/auth/:path* and /__/firebase/init.json rewrites for staging.borsiyeh.com to the staging Firebase project; never point them at the production project.",
+        "Set FIREBASE_WEB_API_KEY to the staging project's web API key for the review backend and for deployment validation; set the same key and FIREBASE_PROJECT_ID on the Render review service."
       ]
     },
     "preview": {

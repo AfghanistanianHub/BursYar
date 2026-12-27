@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {authenticate} from '../engine/auth.js';
 import {QuotaStore,QuotaExceeded} from '../engine/quota.js';
 const project='demo-bursyar';
-const user={uid:'approved-user',aud:project,iss:`https://securetoken.google.com/${project}`,bursyarDemo:true,firebase:{sign_in_provider:'google.com'}};
+const user={uid:'approved-user',aud:project,iss:`https://securetoken.google.com/${project}`,bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}};
 test('identity boundary rejects missing, invalid, wrong-project and unapproved accounts',async()=>{
  assert.equal(await authenticate('Bearer signed-token',async()=>user,project),user.uid);
  for(const u of [{...user,aud:'other'}, {...user,bursyarDemo:false},{...user,firebase:{sign_in_provider:'anonymous'}}, {...user,uid:''}])await assert.rejects(authenticate('Bearer token',async()=>u,project));

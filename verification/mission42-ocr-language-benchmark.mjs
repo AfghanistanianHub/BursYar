@@ -141,7 +141,7 @@ try {
   const page = await context.newPage();
   await page.route('**/src/auth.js', route => route.fulfill({
     contentType: 'text/javascript',
-    body: 'export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};}export async function getInferenceToken(){return null;}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:false,enrolled:false,enrollment:null};}'
+    body: 'export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};}export async function getInferenceToken(){return null;}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export async function getAccountCapability(){return {authenticated:false,enrolled:false,enrollment:null};}'
   }));
   await page.route('**/api/**', route => route.fulfill({status: 401, contentType: 'application/json', body: JSON.stringify({error: 'Sign in required', code: 'signInRequired'})}));
   await page.goto(origin);

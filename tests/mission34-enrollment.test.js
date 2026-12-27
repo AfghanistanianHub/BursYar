@@ -15,7 +15,7 @@ const REVIEW='https://bursyar-release-review.onrender.com';
 const projectId='demo-bursyar',origin='http://localhost:5173';
 const user=(uid,extra={})=>({uid,aud:projectId,iss:`https://securetoken.google.com/${projectId}`,email:`${uid}@example.test`,email_verified:true,firebase:{sign_in_provider:'password'},...extra});
 const accounts={
- alice:user('alice'),bob:user('bob',{firebase:{sign_in_provider:'google.com'}}),
+ alice:user('alice'),bob:user('bob',{email_verified:true,firebase:{sign_in_provider:'google.com'}}),
  unverified:user('unverified',{email_verified:false}),
  googleUnverified:user('googleUnverified',{email_verified:false,firebase:{sign_in_provider:'google.com'}}),
  github:user('github',{firebase:{sign_in_provider:'github.com'}}),

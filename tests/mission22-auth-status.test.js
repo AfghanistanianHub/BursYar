@@ -290,7 +290,7 @@ test('the surfaces use the shared store, timeouts and banner contracts', () => {
  assert.match(panel, /withTimeout\(accountAction\('signIn'/);
  assert.match(panel, /withTimeout\(accountAction\('resetPassword'/);
  assert.match(panel, /kind: sent \? 'createdSent' : 'createdEmailFailed'/);
- assert.match(panel, /setAuthNotice\(\{kind: result\?\.linked \? 'linked' : 'signedIn'/);
+ assert.match(panel, /kind: result\?\.linkProblem \? 'linkedFailed' : \(result\?\.linked \? 'linked' : 'signedIn'\)/);
  assert.match(panel, /describeAuthOutcome\(/);
  assert.match(panel, /showUnavailable\(false\)/, 'the preview host note stays inline without overwriting the action status');
  assert.match(main, /async function refreshPilotAccess\(/);

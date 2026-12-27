@@ -82,7 +82,7 @@ test('consent is stored privately, survives snapshots, is exported and is erased
 
 test('consent routes: signed-in student only, never through a family route, hidden when not offered', async t => {
  const projectId='bursyar-test';
- const verify=async uid=>({uid,aud:projectId,iss:'https://securetoken.google.com/'+projectId,bursyarDemo:true,firebase:{sign_in_provider:'google.com'}});
+ const verify=async uid=>({uid,aud:projectId,iss:'https://securetoken.google.com/'+projectId,bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}});
  const start=async aiConsentPolicy=>{
   const documents=DocumentStore.memory();
   const server=createInferenceServer({projectId,origin:'http://localhost',documents,quota:{},infer:async()=>{throw Error('No inference expected');},verify,diagnose(){},aiConsentPolicy});

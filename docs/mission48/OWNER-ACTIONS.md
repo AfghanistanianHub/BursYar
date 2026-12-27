@@ -53,6 +53,11 @@
 ### OA-03 — Configure Vercel environment variables per environment
 
 - **Why:** deployment-mode validator fails closed locally because target env vars are absent.
+  Actual Vercel builds (`VERCEL=1`) and builds with a declared `VITE_AUTH_ENVIRONMENT` now run
+  this deployment validation before Vite starts and stop on missing or invalid values. The
+  guard prints variable names only, never values, and never invents a credential. `FIREBASE_WEB_API_KEY`
+  (A49-17) is the backend `accounts:lookup` key; it is required in the deployment contract and
+  in `render.yaml` as a dashboard secret instead of a committed value.
 - **Action (Vercel env, never committed):**
   - production: `VITE_AUTH_ENVIRONMENT=production`, `VITE_AUTH_HANDLER_MODE=same-origin`,
     `VITE_AUTH_AUTHORIZED_HOSTS=bursyar.vercel.app`,
@@ -60,11 +65,15 @@
     `VITE_FIREBASE_PROJECT_ID=afghanistanian-scholarships`,
     `VITE_FIREBASE_AUTH_DOMAIN=afghanistanian-scholarships.firebaseapp.com`,
     `VITE_FIREBASE_API_KEY` (existing), `BURSYAR_ORIGIN=https://bursyar.vercel.app`,
-    `FIREBASE_PROJECT_ID=afghanistanian-scholarships`;
+    `FIREBASE_PROJECT_ID=afghanistanian-scholarships`,
+    `FIREBASE_WEB_API_KEY=afghanistanian-scholarships` web API key for the backend account check
+    (also required on the production Render backend; `render.yaml` keeps it `sync: false` so the
+    value is set only in the dashboard, never committed);
   - staging: `VITE_AUTH_ENVIRONMENT=staging`, `VITE_AUTH_HANDLER_MODE=same-origin`,
     `VITE_AUTH_AUTHORIZED_HOSTS=staging.borsiyeh.com`,
     `VITE_PUBLIC_SITE_URL=https://staging.borsiyeh.com`, staging `VITE_FIREBASE_*`,
-    `BURSYAR_ORIGIN=https://staging.borsiyeh.com`, `FIREBASE_PROJECT_ID=<staging project>`;
+    `BURSYAR_ORIGIN=https://staging.borsiyeh.com`, `FIREBASE_PROJECT_ID=<staging project>`,
+    `FIREBASE_WEB_API_KEY=<staging project web API key>` (staging Render backend too);
   - preview: `VITE_AUTH_ENVIRONMENT=preview`, `VITE_AUTH_HANDLER_MODE=firebase-hosted` (or
     same-origin only if review handler rewrites are verified), review Firebase config or unset, no
     temporary authorized host.

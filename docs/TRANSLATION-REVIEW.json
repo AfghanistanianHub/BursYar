@@ -28,9 +28,9 @@
     {
       "source": "src/auth-copy.js",
       "key": "operationInProgress",
-      "en": "Another sign-in is still finishing. Wait a moment, then try again.",
-      "fa": "یک ورود دیگر هنوز کامل نشده است. کمی صبر کنید و دوباره تلاش کنید.",
-      "ps": "بل ننوتل لا بشپړ نه دی. لږ صبر وکړئ، بیا هڅه وکړئ.",
+      "en": "Another sign-in is still finishing. If a Google sign-in window is open, close it, then try again.",
+      "fa": "یک ورود دیگر هنوز کامل نشده است. اگر پنجرهٔ ورود گوگل باز است، آن را ببندید و دوباره تلاش کنید.",
+      "ps": "بل ننوتل لا بشپړ نه دی. که د ګوګل د ننوتلو کړکۍ پرانیستې ده، هغه وتړئ، بیا هڅه وکړئ.",
       "status": "PENDING",
       "addedInMission48": true
     },
@@ -109,9 +109,9 @@
     {
       "source": "src/auth-feedback.js",
       "key": "busy",
-      "en": "Another sign-in is still finishing. Wait a moment, then try again.",
-      "fa": "یک ورود دیگر هنوز کامل نشده است. کمی صبر کنید و دوباره تلاش کنید.",
-      "ps": "بل ننوتل لا بشپړ نه دی. لږ صبر وکړئ، بیا هڅه وکړئ.",
+      "en": "Another sign-in is still finishing. If a Google sign-in window is open, close it, then try again.",
+      "fa": "یک ورود دیگر هنوز کامل نشده است. اگر پنجرهٔ ورود گوگل باز است، آن را ببندید و دوباره تلاش کنید.",
+      "ps": "بل ننوتل لا بشپړ نه دی. که د ګوګل د ننوتلو کړکۍ پرانیستې ده، هغه وتړئ، بیا هڅه وکړئ.",
       "status": "PENDING",
       "addedInMission48": true
     },
@@ -127,9 +127,9 @@
     {
       "source": "src/sign-in-action.js",
       "key": "busyNote",
-      "en": "Another sign-in is still finishing. Wait a moment, then try again.",
-      "fa": "یک ورود دیگر هنوز کامل نشده است. کمی صبر کنید و دوباره تلاش کنید.",
-      "ps": "بل ننوتل لا بشپړ نه دی. لږ صبر وکړئ، بیا هڅه وکړئ.",
+      "en": "Another sign-in is still finishing. If a Google sign-in window is open, close it, then try again.",
+      "fa": "یک ورود دیگر هنوز کامل نشده است. اگر پنجرهٔ ورود گوگل باز است، آن را ببندید و دوباره تلاش کنید.",
+      "ps": "بل ننوتل لا بشپړ نه دی. که د ګوګل د ننوتلو کړکۍ پرانیستې ده، هغه وتړئ، بیا هڅه وکړئ.",
       "status": "PENDING",
       "addedInMission48": true
     },
@@ -1704,10 +1704,11 @@
     {
       "source": "src/auth-copy.js",
       "key": "emailInUse",
-      "en": "An account already uses this address. Sign in instead, or reset the password. If you made it with Google, continue with Google.",
-      "fa": "حسابی از قبل با این نشانی وجود دارد. وارد شوید یا رمز عبور را بازیابی کنید. اگر آن را با گوگل ساخته‌اید، با گوگل ادامه دهید.",
-      "ps": "په دې پته مخکې حساب شته. ننوځئ یا پټنوم بیا جوړ کړئ. که مو له ګوګل سره جوړ کړی، له ګوګل سره دوام ورکړئ.",
-      "status": "PENDING"
+      "en": "This address cannot be used to create a new account. If you already have an account, sign in instead, or reset your password. If you made it with Google, continue with Google.",
+      "fa": "این نشانی برای ساختن حساب تازه قابل استفاده نیست. اگر حسابی دارید، وارد شوید یا رمز عبور را بازیابی کنید. اگر آن را با گوگل ساخته‌اید، با گوگل ادامه دهید.",
+      "ps": "دا پته د نوي حساب جوړولو لپاره کارولی نشي. که حساب لرئ، ننوځئ یا پټنوم بیا جوړ کړئ. که مو له ګوګل سره جوړ کړی، له ګوګل سره دوام ورکړئ.",
+      "status": "PENDING",
+      "addedInMission48": true
     },
     {
       "source": "src/auth-copy.js",
@@ -3328,6 +3329,69 @@
       "ps": "ثبت شوي ژبني شواهد ناڅرګند په نښه شوي دي. له دې تګلارې د پرېکړې مخکې یې تایید کړئ.",
       "status": "PENDING",
       "addedInMission42Remediation": true
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "linkFailed",
+      "en": "Signed in, but Google was not linked.",
+      "fa": "وارد شدید، اما گوگل وصل نشد.",
+      "ps": "ننوتل شو، خو ګوګل ونه نښلول شو.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "retryLink",
+      "en": "Try linking Google again",
+      "fa": "تلاش دوباره برای وصل کردن گوگل",
+      "ps": "ګوګل بیا ونښلوئ",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "linkedFailedTitle",
+      "en": "Signed in, but Google was not linked",
+      "fa": "وارد شدید، اما گوگل وصل نشد",
+      "ps": "ننوتل شو، خو ګوګل ونه نښلول شو",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "linkedFailedBody",
+      "en": "You are signed in with your password, but Google was not linked to this account. Try again from Account settings, or use your password to sign in.",
+      "fa": "با رمز عبور وارد شدید، اما گوگل به این حساب وصل نشد. دوباره از تنظیمات حساب تلاش کنید یا با رمز عبور وارد شوید.",
+      "ps": "تاسو په پټنوم ننوتلي یاست، خو ګوګل له دې حساب سره ونه نښلول شو. بیا د حساب له تنظیماتو هڅه وکړئ، یا په پټنوم ننوځئ.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-feedback.js",
+      "key": "disabled",
+      "en": "This account is turned off. Contact the person who invited you.",
+      "fa": "این حساب غیرفعال است. با کسی که شما را دعوت کرده تماس بگیرید.",
+      "ps": "دا حساب بند دی. له هغه چا سره اړیکه ونیسئ چې تاسو یې بللي یاست.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-feedback.js",
+      "key": "tooMany",
+      "en": "Too many attempts. Wait a few minutes, then try again.",
+      "fa": "تلاش‌ها زیاد بود. چند دقیقه صبر کنید و دوباره تلاش کنید.",
+      "ps": "هڅې ډېرې شوې. څو دقیقې صبر وکړئ، بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-feedback.js",
+      "key": "network",
+      "en": "No connection. Check your internet, then try again.",
+      "fa": "اتصال برقرار نیست. اینترنت را بررسی کنید و دوباره تلاش کنید.",
+      "ps": "اړیکه نشته. انټرنېټ وګورئ، بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission48": true
     }
   ],
   "checks": [

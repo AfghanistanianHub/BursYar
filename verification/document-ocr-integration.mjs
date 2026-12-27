@@ -79,7 +79,7 @@ const api = createInferenceServer({
   projectId: 'demo-bursyar', origin, documents,
   quota: {reserve() { throw Error('No inference allowed'); }},
   infer: async () => { throw Error('No inference allowed'); },
-  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true, firebase: {sign_in_provider: 'google.com'}})
+  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true, email_verified: true, firebase: {sign_in_provider: 'google.com'}})
 });
 await new Promise(resolve => api.listen(0, '127.0.0.1', resolve));
 const apiBase = 'http://127.0.0.1:' + api.address().port;
@@ -101,7 +101,7 @@ try {
   const externalPosts = [];
   // Keep the mock's surface identical to src/auth.js: a missing export breaks the
   // lazy workspace chunk's module graph instead of failing the check that needs it.
-  await page.route('**/src/auth.js', route => route.fulfill({contentType: 'text/javascript', body: `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "${user}";}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}`}));
+  await page.route('**/src/auth.js', route => route.fulfill({contentType: 'text/javascript', body: `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "${user}";}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}`}));
   await page.route('**/api/**', async route => {
     const request = route.request();
     const path = new URL(request.url()).pathname;
@@ -368,7 +368,7 @@ try {
       if (url.pathname.startsWith('/ocr/')) ocrAssetRequests.push(url.pathname);
       else if (url.origin !== origin && url.origin !== apiBase) thirdParty.push(request.url());
     });
-    await page2.route('**/src/auth.js', route => route.fulfill({contentType: 'text/javascript', body: `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "${user2}";}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}`}));
+    await page2.route('**/src/auth.js', route => route.fulfill({contentType: 'text/javascript', body: `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "${user2}";}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}`}));
     await page2.route('**/api/**', async route => {
       const request = route.request();
       const path = new URL(request.url()).pathname;

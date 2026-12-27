@@ -57,6 +57,26 @@ function arrayEquals(a, b) {
  return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((value, index) => value === b[index]);
 }
 
+// Match the reviewed vercel.json header source forms used in this repository:
+// "/(.*)", "/((?!__/auth/).*)", "/__/auth/(.*)", "/api/:path*" and "/health".
+// The negative-lookahead app rule must not match /__/auth/* helper pages, so
+// the app policy and the Firebase helper policy never overlap.
+export function sourceMatchesPath(source, pathname) {
+ let pattern = String(source ?? '');
+ if (pattern.endsWith(':path*')) pattern = `${pattern.slice(0, -':path*'.length)}(.*)`;
+ if (!/^\/[A-Za-z0-9_./()?!*:\\-]*$/.test(pattern)) return false;
+ try { return new RegExp(`^${pattern}$`).test(String(pathname ?? '')); } catch { return false; }
+}
+
+function cspDirective(csp, name) {
+ const match = new RegExp(`(?:^|;)\\s*${name}\\s+([^;]*)`).exec(String(csp ?? ''));
+ return match ? match[1].trim() : '';
+}
+
+function directiveSources(csp, name) {
+ return cspDirective(csp, name).split(/\s+/).filter(Boolean);
+}
+
 function failureCollector() {
  const checks = [];
  const failures = [];
@@ -85,6 +105,9 @@ export function validateContract(contract) {
  const { checks, failures, ownerActions, add } = failureCollector();
  add(contract && contract.schemaVersion === 1, 'contract schemaVersion is 1');
  add(Array.isArray(contract?.authHandlerModes) && contract.authHandlerModes.includes('firebase-hosted') && contract.authHandlerModes.includes('same-origin'), 'contract lists the two reviewed auth handler modes');
+ const backendEnv = contract?.backendEnvironmentVariables ?? {};
+ add(Array.isArray(backendEnv.required) && backendEnv.required.includes('FIREBASE_WEB_API_KEY'), 'contract lists FIREBASE_WEB_API_KEY as a required backend variable');
+ add(backendEnv.firebaseWebApiKey === 'FIREBASE_WEB_API_KEY', 'contract names FIREBASE_WEB_API_KEY for the backend account check');
  const envs = contract?.environments ?? {};
  const production = envs.production ?? {};
  const staging = envs.staging ?? {};
@@ -257,6 +280,7 @@ export function validateDeployment({ contract, environment, env = process.env })
   add(Boolean(String(source.VITE_FIREBASE_API_KEY ?? '').trim()), 'VITE_FIREBASE_API_KEY is present (value not printed)');
   checkVariable(add, source, 'BURSYAR_ORIGIN', spec.origin);
   checkVariable(add, source, 'FIREBASE_PROJECT_ID', spec.firebaseProjectId);
+  add(/^[A-Za-z0-9_-]{10,200}$/.test(String(source.FIREBASE_WEB_API_KEY ?? '').trim()), 'FIREBASE_WEB_API_KEY is present and well-formed for the production backend (value not printed)');
   const scope = String(source.BURSYAR_STORAGE_SCOPE ?? '').trim();
   add(scope === '' || scope === 'production', 'BURSYAR_STORAGE_SCOPE is production (or unset)');
   add(!source.BURSYAR_REVIEW_PILOT_UIDS_JSON, 'production has no review UID allowlist');
@@ -279,6 +303,7 @@ export function validateDeployment({ contract, environment, env = process.env })
   add(String(source.VITE_AUTH_AUTHORIZED_HOSTS ?? '').split(',').map(value => value.trim().toLowerCase()).filter(Boolean).every(host => host === 'staging.borsiyeh.com'), 'staging declares no host other than staging.borsiyeh.com');
   checkVariable(add, source, 'BURSYAR_ORIGIN', spec.origin);
   checkVariable(add, source, 'FIREBASE_PROJECT_ID', spec.firebaseProjectId ?? '');
+  add(/^[A-Za-z0-9_-]{10,200}$/.test(String(source.FIREBASE_WEB_API_KEY ?? '').trim()), 'FIREBASE_WEB_API_KEY is present and well-formed for the staging backend (value not printed)');
   checkVariable(add, source, 'BURSYAR_STORAGE_SCOPE', spec.storageScope);
   checkVariable(add, source, 'RENDER_EXTERNAL_URL', spec.backendUrl);
   checkReviewUidList(add, source, 'BURSYAR_REVIEW_PILOT_UIDS_JSON');
@@ -389,20 +414,68 @@ export function validateRepository({ root = rootDefault, environment } = {}) {
  add(Boolean(fallbackApi && !String(fallbackApi.destination ?? '').includes(hostOf(production.backendUrl) ?? '??')), 'non-production hosts keep the review backend fallback');
  add(!rewrites.some(row => String(row.source ?? '').startsWith('/__') && !activeAuthHosts.has(hostCondition(row))), 'no unregistered, temporary or planned host receives auth handler rewrites');
 
- const header = (vercel.headers ?? []).flatMap(entry => (entry.headers ?? []).filter(item => String(item.key ?? '').toLowerCase() === 'content-security-policy'));
- const csp = String(header[0]?.value ?? '');
- const frameSrc = /frame-src([^;]*)/.exec(csp)?.[1] ?? '';
- const connectSrc = /connect-src([^;]*)/.exec(csp)?.[1] ?? '';
- add(connectSrc.includes("'self'"), "CSP connect-src includes 'self' for same-origin auth handler requests");
- add(frameSrc.includes("'self'"), "CSP frame-src includes 'self' for the same-origin auth iframe");
- add(!/frame-src[^;]*\*\.vercel\.app/.test(csp), 'CSP never trusts a wildcard Vercel preview origin');
- add(!connectSrc.includes('https://bursyar-api.onrender.com'), 'CSP connect-src still excludes the backend host');
- add(!frameSrc.includes('*') && !connectSrc.includes('*'), 'CSP frame-src and connect-src contain no wildcard authentication origins');
- add(!/frame-src[^;]*firebaseapp\.com/.test(csp), 'CSP frame-src no longer allows the cross-origin wildcard Firebase handler');
+ const headerRules = Array.isArray(vercel.headers) ? vercel.headers : [];
+ const ruleCsp = entry => {
+  const item = (entry?.headers ?? []).find(header => String(header?.key ?? '').toLowerCase() === 'content-security-policy');
+  return item ? String(item.value ?? '') : '';
+ };
+ const cspRules = headerRules.map(entry => ({source: String(entry?.source ?? ''), csp: ruleCsp(entry)})).filter(entry => entry.csp);
+ const appRules = cspRules.filter(entry => sourceMatchesPath(entry.source, '/') && !sourceMatchesPath(entry.source, '/__/auth/iframe'));
+ const helperRules = cspRules.filter(entry => sourceMatchesPath(entry.source, '/__/auth/iframe') && sourceMatchesPath(entry.source, '/__/auth/handler') && !sourceMatchesPath(entry.source, '/'));
+ add(appRules.length === 1, 'vercel.json declares exactly one separate app Content-Security-Policy rule');
+ add(helperRules.length === 1, 'vercel.json declares exactly one separate Firebase auth helper Content-Security-Policy rule');
+ add(cspRules.every(entry => !(sourceMatchesPath(entry.source, '/__/auth/iframe') && sourceMatchesPath(entry.source, '/'))), 'no Content-Security-Policy rule applies to both app pages and /__/auth/* helper pages');
+ const appRule = appRules[0];
+ const helperRule = helperRules[0];
+ const appCsp = appRule?.csp ?? '';
+ const helperCsp = helperRule?.csp ?? '';
+ add(sourceMatchesPath(appRule?.source ?? '', '/') && sourceMatchesPath(appRule?.source ?? '', '/index.html'), 'app CSP applies to application and asset routes');
+ add(!sourceMatchesPath(appRule?.source ?? '', '/__/auth/iframe') && !sourceMatchesPath(appRule?.source ?? '', '/__/auth/handler'), 'app CSP never applies to /__/auth/* Firebase helper pages');
+ add(sourceMatchesPath(helperRule?.source ?? '', '/__/auth/iframe') && sourceMatchesPath(helperRule?.source ?? '', '/__/auth/handler') && sourceMatchesPath(helperRule?.source ?? '', '/__/auth/iframe.js') && !sourceMatchesPath(helperRule?.source ?? '', '/'), 'Firebase helper CSP applies only to /__/auth/* routes');
+
+ // Exact Firebase auth domains come only from active, configured, non-emulator
+ // contract environments. No wildcard or cross-project origin is accepted.
+ const activeAuthDomains = new Set();
+ for (const entry of Object.values(contract.environments ?? {})) {
+  if (!entry || entry.status !== 'active' || entry.emulatorOnly || !entry.firebaseAuthDomain) continue;
+  if (protocolOf(entry.origin) !== 'https:') continue;
+  const host = hostOf(entry.origin);
+  if (!host || isLoopbackHost(host) || normalizeHost(host) !== host) continue;
+  activeAuthDomains.add(String(entry.firebaseAuthDomain).toLowerCase());
+ }
+ activeAuthDomains.add(String(production.firebaseAuthDomain).toLowerCase());
+ const appFrameSources = directiveSources(appCsp, 'frame-src');
+ const appConnectSources = directiveSources(appCsp, 'connect-src');
+ const appScriptSources = directiveSources(appCsp, 'script-src');
+ add(appFrameSources.includes("'self'"), "CSP frame-src includes 'self' for the same-origin auth iframe");
+ add(appFrameSources.includes('https://accounts.google.com'), 'app CSP frame-src allows Google account framing');
+ for (const domain of activeAuthDomains) {
+  add(appFrameSources.includes(`https://${domain}`), `app CSP frame-src allows the exact Firebase auth domain https://${domain}`);
+ }
+ const firebaseFrameOrigins = appFrameSources.filter(source => /\.firebaseapp\.com$/i.test(source));
+ add(firebaseFrameOrigins.every(source => source.startsWith('https://') && activeAuthDomains.has(source.slice('https://'.length).toLowerCase())), 'app CSP frame-src lists only exact contract Firebase origins');
+ add(!appCsp.includes('*.firebaseapp.com') && !appCsp.includes('*.vercel.app'), 'CSP contains no wildcard Firebase or Vercel origin');
+ add(!/frame-src[^;]*\*\.vercel\.app/.test(appCsp), 'CSP never trusts a wildcard Vercel preview origin');
+ add(!appFrameSources.some(source => source.includes('*')) && !appConnectSources.some(source => source.includes('*')), 'CSP frame-src and connect-src contain no wildcard authentication origins');
+ add(!appScriptSources.includes("'unsafe-inline'"), 'app CSP script-src does not allow inline scripts');
+ add(appScriptSources.includes('https://apis.google.com') && appScriptSources.includes('https://www.gstatic.com'), 'app CSP script-src keeps the reviewed Google sign-in scripts');
+ add(appConnectSources.includes("'self'"), "CSP connect-src includes 'self' for same-origin auth handler requests");
+ add(!appConnectSources.includes('https://bursyar-api.onrender.com'), 'CSP connect-src still excludes the backend host');
+ add(cspDirective(appCsp, 'frame-ancestors') === "'self'", "app CSP frame-ancestors is 'self'");
+ add(!helperCsp.includes('*'), 'Firebase helper CSP contains no wildcard origin');
+ const helperScriptSources = directiveSources(helperCsp, 'script-src');
+ add(helperScriptSources.includes("'unsafe-inline'"), 'Firebase helper CSP allows the helper page inline bootstrap script');
+ add(helperScriptSources.includes("'self'"), "Firebase helper CSP script-src includes 'self' for same-origin helper scripts");
+ for (const domain of activeAuthDomains) {
+  add(directiveSources(helperCsp, 'frame-src').includes(`https://${domain}`), `Firebase helper CSP frame-src allows the exact auth domain https://${domain}`);
+ }
+ add(cspDirective(helperCsp, 'frame-ancestors') === "'self'", "Firebase helper CSP frame-ancestors is 'self'");
+ add(cspDirective(helperCsp, 'object-src') === "'none'", "Firebase helper CSP object-src is 'none'");
 
  const renderYaml = readFileSync(resolve(root, 'render.yaml'), 'utf8');
  const vars = renderVars(renderYaml);
  add(vars.FIREBASE_PROJECT_ID === production.firebaseProjectId, 'render.yaml Firebase project matches the production contract');
+ add(/key:\s*FIREBASE_WEB_API_KEY\b[\s\S]{0,80}sync:\s*false/.test(renderYaml), 'render.yaml declares FIREBASE_WEB_API_KEY as a dashboard secret (sync: false)');
  add(vars.BURSYAR_ORIGIN === production.origin, 'render.yaml CORS origin matches the production contract');
  add(vars.BURSYAR_STORAGE_SCOPE === undefined || vars.BURSYAR_STORAGE_SCOPE === 'production', 'render.yaml production storage scope is production (or default)');
  add(vars.BURSYAR_ENROLLMENT_MODE === undefined || vars.BURSYAR_ENROLLMENT_MODE === 'closed_pilot', 'render.yaml does not enable public beta');
@@ -412,12 +485,18 @@ export function validateRepository({ root = rootDefault, environment } = {}) {
  try { workflow = readFileSync(resolve(root, '.github/workflows/web-checks.yml'), 'utf8'); } catch { /* checked below */ }
  add(workflow.includes('npm run validate:auth-env'), 'CI verify/release gate runs npm run validate:auth-env');
  add(workflow.includes('mission48'), 'CI has a dedicated Mission 48 authentication regression job');
+ add(workflow.includes('mission50'), 'CI has dedicated Mission 50 real-SDK and real-CSP authentication regressions');
 
  let envExample = '';
  try { envExample = readFileSync(resolve(root, '.env.example'), 'utf8'); } catch { /* checked below */ }
  add(envExample.includes('VITE_AUTH_ENVIRONMENT='), '.env.example documents VITE_AUTH_ENVIRONMENT');
  add(envExample.includes('VITE_AUTH_HANDLER_MODE='), '.env.example documents VITE_AUTH_HANDLER_MODE');
  add(envExample.includes('VITE_AUTH_AUTHORIZED_HOSTS='), '.env.example documents VITE_AUTH_AUTHORIZED_HOSTS');
+ add(envExample.includes('FIREBASE_WEB_API_KEY'), '.env.example documents FIREBASE_WEB_API_KEY');
+
+ let packageJson = {};
+ try { packageJson = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')); } catch { /* checked below */ }
+ add(String(packageJson?.scripts?.build ?? '').includes('scripts/build.mjs'), 'npm run build enforces the environment guard before Vite builds');
 
  const mergedChecks = [...new Map(checks.map(check => [check.label, check])).values()];
  const mergedFailures = [...new Set(failures)];

@@ -81,25 +81,29 @@ export async function mountAccountSecurity(root, {language = 'en', onChange = an
    const uid = account.uid;
    resend.disabled = true; status.textContent = t.sending;
    let cooling = false;
+   const holdResend = retryAfter => {
+    if (!(Number.isFinite(retryAfter) && retryAfter > Date.now())) return;
+    cooling = true;
+    clearTimeout(resendTimer);
+    resendTimer = setTimeout(() => {
+     resendTimer = null;
+     if (resend.isConnected) resend.disabled = false;
+    }, Math.min(retryAfter - Date.now() + 10, 2_147_483_647));
+   };
    try {
-    await withTimeout(accountAction('sendVerification'), AUTH_ACTION_TIMEOUT_MS);
+    const sent = await withTimeout(accountAction('sendVerification'), AUTH_ACTION_TIMEOUT_MS);
     if (!(await stillCurrent(uid))) return;
     status.textContent = t.verifySent;
-    setAuthNotice({kind: 'verificationSent', uid, email: account.email});
+    const sentRetryAfter = Number(sent?.retryAfter);
+    setAuthNotice({kind: 'verificationSent', uid, email: account.email, ...(Number.isFinite(sentRetryAfter) ? {retryAfter: sentRetryAfter} : {})});
+    holdResend(sentRetryAfter);
    } catch (error) {
     if (!(await stillCurrent(uid))) return;
     const key = emailAuthProblem(error);
     status.textContent = t[key] ?? t.retry;
     const retryAfter = Number(error?.retryAfter);
     setAuthNotice({kind: 'verificationSendFailed', uid, email: account.email, reason: key, ...(Number.isFinite(retryAfter) ? {retryAfter} : {})});
-    if (Number.isFinite(retryAfter) && retryAfter > Date.now()) {
-     cooling = true;
-     clearTimeout(resendTimer);
-     resendTimer = setTimeout(() => {
-      resendTimer = null;
-      if (resend.isConnected) resend.disabled = false;
-     }, Math.min(retryAfter - Date.now() + 10, 2_147_483_647));
-    }
+    holdResend(retryAfter);
    } finally { if (!cooling) resend.disabled = false; }
   });
   check.addEventListener('click', async () => {

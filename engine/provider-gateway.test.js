@@ -29,7 +29,7 @@ async function runGateway(policyContextForRequest, privacyGuard, body=requestBod
  infer.configuration={model:'muse-spark-1.3'};
  const server=createInferenceServer({
   projectId,origin:'http://127.0.0.1:5173',
-  verify:async()=>({uid:'test-user',aud:projectId,iss:'https://securetoken.google.com/'+projectId,bursyarDemo:true,firebase:{sign_in_provider:'google.com'}}),
+  verify:async()=>({uid:'test-user',aud:projectId,iss:'https://securetoken.google.com/'+projectId,bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}}),
   quota:{reserve:()=>{reservations++;}},
   infer,canInfer:()=>true,privacyGuard,
   ...(policyContextForRequest===undefined?{}:{policyContextForRequest}),
@@ -49,7 +49,7 @@ async function runPrivacyReadiness(privacyGuard,{headers={'authorization':'Beare
  let calls=0,reservations=0;
  const server=createInferenceServer({
   projectId,origin:'http://127.0.0.1:5173',
-  verify:async()=>({uid:'test-user',aud:projectId,iss:'https://securetoken.google.com/'+projectId,bursyarDemo:true,firebase:{sign_in_provider:'google.com'}}),
+  verify:async()=>({uid:'test-user',aud:projectId,iss:'https://securetoken.google.com/'+projectId,bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}}),
   quota:{reserve:()=>{reservations++;}},
   infer:async()=>{calls++;return '{}';},
   privacyGuard
@@ -161,7 +161,7 @@ test('deterministic assessment remains available while the external privacy scan
  const logs=[];
  const server=createInferenceServer({
   projectId,origin:'http://127.0.0.1:5173',
-  verify:async()=>({uid:'test-user',aud:projectId,iss:'https://securetoken.google.com/'+projectId,bursyarDemo:true,firebase:{sign_in_provider:'google.com'}}),
+  verify:async()=>({uid:'test-user',aud:projectId,iss:'https://securetoken.google.com/'+projectId,bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}}),
   quota:{reserve(){reservations++;}},
   providers:{meta:{provider:'meta',model:'muse-spark-1.3',available:true,infer:async()=>{providerCalls++;return '{}';},reservationUnits:()=>1}},
   documents,catalog:createScholarshipCatalog([program]),policyContextForRequest:metaPolicy,

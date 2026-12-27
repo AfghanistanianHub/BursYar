@@ -59,6 +59,7 @@ jobs:
       # Mission 48 regression suite and the Foundation auth/session regressions.
       - run: npm run validate:auth-env
       - run: npm run test:mission48
+      - run: npm run test:mission50
       - run: node --test tests/auth-host.test.js tests/auth-email.test.js tests/auth-email-verification.test.js tests/auth-feedback-surface.test.js tests/mission22-auth-status.test.js tests/mission27-regressions.test.js tests/mission33-remediation.test.js tests/firebase-account-check.test.js tests/review-pilot-policy.test.js tests/review-pilot-integration.test.js
   trafilatura-integration:
     runs-on: ubuntu-24.04
@@ -146,6 +147,11 @@ jobs:
       # cross-account isolation run against the Auth emulator (Node + real SDK).
       - run: npm run test:auth-emulator
       - run: npx playwright install chromium
+      # Mission 50: real Firebase SDK, Auth emulator, production auth.js and
+      # real handler relay paths. Covers the Mission 49 defects in Chromium.
+      - run: npm run test:mission50-auth
+      - run: npm run test:auth-linking
+      - run: npm run test:auth-feedback
       # The browser auth suite signs in, verifies and switches accounts through
       # the Auth emulator with the real SDK in English, Dari and Pashto.
       - run: npm run test:auth-browser
@@ -199,8 +205,9 @@ jobs:
       # Every dashboard route at six widths in EN/FA/PS. Screenshots are kept in
       # the job workspace as evidence and ignored by git.
       - run: node verification/dashboard-visual.mjs
-      - run: node verification/auth-feedback-browser.mjs
-      - run: node verification/auth-linking-browser.mjs
+      # Mission 50: real production build with the shipped vercel.json CSP
+      # headers, Chromium (the WebKit run is the auth-webkit job below).
+      - run: npm run test:mission50-csp
       - run: node verification/signed-out-browser.mjs
       - run: node verification/research-browser.mjs
       - run: node verification/semantic-search-cancellation.mjs
@@ -283,6 +290,31 @@ jobs:
       - run: npm run prepare:ocr
       - run: npx playwright install --with-deps webkit
       - run: npm run test:mission40-browser
+        env:
+          BROWSER: webkit
+  # Mission 50 Safari-engine authentication: real Firebase SDK and real CSP
+  # against the Auth emulator and the production build in WebKit.
+  auth-webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm install --global npm@11.9.0 --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps webkit
+      - run: npm run test:mission50-csp
+        env:
+          BROWSER: webkit
+      - run: npm run test:mission50-auth
         env:
           BROWSER: webkit
   macos-helper:

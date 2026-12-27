@@ -1,6 +1,6 @@
 import {setCurrentAccountId} from './research-account.js';
 import {localizedNumberFormat,countOf} from './localized-number.js';
-import {onAuthChange,currentAccount,accountAction,signOut,getAccountCapability} from './auth.js';
+import {onAuthChange,currentAccount,accountAction,signOut,getAccountCapability,recheckIdentity} from './auth.js';
 import {mountAccountPanel,resetAccountPanelMemory} from './account-panel.js';
 import {accountSummary,emailAuthProblem} from './auth-email.js';
 import {
@@ -796,11 +796,27 @@ async function runAuthAction(action){
  const request=++authActionRequest;
  const stillCurrent=()=>request===authActionRequest&&signedInUid===uid;
  const email=signedInAccount?.email??'';
+ if(action==='retryLink'){
+  setAuthBusy('link');setAuthActionMessage(null);
+  try{
+   const result=await withTimeout(accountAction('retryLink'),AUTH_ACTION_TIMEOUT_MS);
+   if(stillCurrent()){
+    if(result?.account){signedInAccount=result.account;signedInName=result.account.displayName;}
+    if(result?.linked)setAuthNotice({kind:'linked',uid,email:result.account?.email||email});
+    else setAuthNotice({kind:'linkedFailed',uid,email,reason:result?.linkProblem??'retry',linkRetryable:result?.linkRetryable===true});
+   }
+  }catch(error){
+   const key=emailAuthProblem(error);
+   if(stillCurrent())setAuthNotice({kind:'linkedFailed',uid,email,reason:key,linkRetryable:['network','timeout','tooMany','operationInProgress','emailInFlight'].includes(key)});
+   if(!['network','timeout','tooMany','operationInProgress','emailInFlight'].includes(key))recordClientError('account_link',error);
+  }finally{if(stillCurrent())setAuthBusy(null);}
+  return;
+ }
  if(action==='resendVerification'){
   setAuthBusy('verificationSend');setAuthActionMessage(null);
   try{
-   await withTimeout(accountAction('sendVerification'),AUTH_ACTION_TIMEOUT_MS);
-   if(stillCurrent())setAuthNotice({kind:'verificationSent',uid,email});
+   const sent=await withTimeout(accountAction('sendVerification'),AUTH_ACTION_TIMEOUT_MS);
+   if(stillCurrent())setAuthNotice({kind:'verificationSent',uid,email,...(Number.isFinite(sent?.retryAfter)?{retryAfter:sent.retryAfter}:{})});
   }catch(error){
    const key=emailAuthProblem(error);
    if(stillCurrent())setAuthNotice({kind:'verificationSendFailed',uid,email,reason:key,...(Number.isFinite(error?.retryAfter)?{retryAfter:error.retryAfter}:{})});
@@ -833,6 +849,32 @@ async function runAuthAction(action){
 }
 document.addEventListener('bursyar:account-updated',()=>{void refreshAccount();});
 document.addEventListener('bursyar:account-verified',()=>{void refreshAccount({identity:true});});
+// Identity can change while this tab was in the background: a sign-out or a
+// disabled account in another tab, an administrator revoking access, or an
+// expired refresh token. Recheck on focus and when the page becomes visible.
+let identityRecheckAt=0;
+async function recheckSignedInIdentity(){
+ if(!signedIn||document.visibilityState==='hidden')return;
+ const now=Date.now();
+ if(now-identityRecheckAt<1500)return;
+ identityRecheckAt=now;
+ const uid=signedInUid;
+ try{
+  const next=await recheckIdentity();
+  if(!signedIn||signedInUid!==uid)return;
+  if(!next){await refreshAccount({identity:true});return;}
+  if(next.uid===uid){
+   const changed=next.displayName!==signedInName||next.emailVerified!==signedInAccount?.emailVerified;
+   signedInAccount=next;signedInName=next.displayName;
+   if(changed)renderAccountControls();
+  }
+  void refreshPilotAccess();
+ }catch(error){
+  if(error?.message!=='Firebase sign-in is not configured')recordClientError('identity_recheck',error);
+ }
+}
+window.addEventListener('focus',()=>{void recheckSignedInIdentity();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')void recheckSignedInIdentity();});
 // A dashboard address is private. Signed out, it opens the account dialog with
 // a reason instead of silently showing the homepage under a #dashboard URL;
 // signing in from there keeps the address, so the requested view opens.

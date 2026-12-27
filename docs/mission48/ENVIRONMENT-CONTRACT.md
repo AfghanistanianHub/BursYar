@@ -46,6 +46,8 @@ and independent auditor must resolve the conflict before staging activation.
   - `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_PROJECT_ID=afghanistanian-scholarships`,
     `VITE_FIREBASE_AUTH_DOMAIN=afghanistanian-scholarships.firebaseapp.com`
   - `BURSYAR_ORIGIN=https://bursyar.vercel.app`, `FIREBASE_PROJECT_ID=afghanistanian-scholarships`
+  - Backend-only: `FIREBASE_WEB_API_KEY` for the Firebase `accounts:lookup` account check
+    (`render.yaml` declares it `sync: false`; the value is a dashboard secret and is never committed).
 - Vercel routing (repository checked in): host-scoped rewrites for `bursyar.vercel.app` only:
   - `/__/auth/:path*` → `https://afghanistanian-scholarships.firebaseapp.com/__/auth/:path*`
   - `/__/firebase/init.json` → `https://afghanistanian-scholarships.firebaseapp.com/__/firebase/init.json`
@@ -54,8 +56,11 @@ and independent auditor must resolve the conflict before staging activation.
 - Firebase Console: Authorized domains must contain `bursyar.vercel.app`; OAuth redirect URI
   `https://bursyar.vercel.app/__/auth/handler`; email action continue URL base
   `https://bursyar.vercel.app`. No wildcard domains. No temporary deployment URLs.
-- CSP (checked in): `frame-src 'self' https://accounts.google.com`; no wildcard
-  `https://*.firebaseapp.com`; `connect-src 'self' https://identitytoolkit.googleapis.com
+- CSP (checked in, Mission 50 A49-01): two non-overlapping rules. The app rule
+  `/((?!__/auth/).*)` has `frame-src 'self' https://accounts.google.com
+  https://afghanistanian-scholarships.firebaseapp.com` and no `'unsafe-inline'` script; the
+  `/__/auth/(.*)` helper rule allows the helper inline bootstrap and keeps `frame-ancestors 'self'`.
+  No wildcard `https://*.firebaseapp.com`; `connect-src 'self' https://identitytoolkit.googleapis.com
   https://securetoken.googleapis.com https://www.googleapis.com`.
 - Render: production backend with `BURSYAR_ORIGIN=https://bursyar.vercel.app`,
   storage scope production, enrollment `closed_pilot`. Backend SHA must match frontend candidate
@@ -69,7 +74,8 @@ and independent auditor must resolve the conflict before staging activation.
 - Vercel env: `VITE_AUTH_ENVIRONMENT=staging`, `VITE_AUTH_HANDLER_MODE=same-origin`,
   `VITE_AUTH_AUTHORIZED_HOSTS=staging.borsiyeh.com`,
   `VITE_PUBLIC_SITE_URL=https://staging.borsiyeh.com`, staging `VITE_FIREBASE_*`,
-  `BURSYAR_ORIGIN=https://staging.borsiyeh.com`, `FIREBASE_PROJECT_ID=<staging project>`.
+  `BURSYAR_ORIGIN=https://staging.borsiyeh.com`, `FIREBASE_PROJECT_ID=<staging project>`,
+  `FIREBASE_WEB_API_KEY=<staging project web API key>` for the staging backend account check.
 - Vercel auth rewrites for staging host must target the staging Firebase project handler and
   `/__/firebase/init.json`, never production. Validator currently requires staging contract active
   and separate; deployment validation fails until configured.
@@ -130,8 +136,11 @@ Static mode validates the checked-in contract and repository wiring without depl
 Deployment mode (`--env <name>`) additionally checks deployment environment variables
 (`VITE_AUTH_ENVIRONMENT`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_AUTH_DOMAIN`,
 `VITE_AUTH_HANDLER_MODE`, `VITE_PUBLIC_SITE_URL`, `VITE_AUTH_AUTHORIZED_HOSTS`,
-`VITE_FIREBASE_API_KEY` presence without value, `BURSYAR_ORIGIN`, `FIREBASE_PROJECT_ID`), matching
-contract values, and build/storage/enrollment isolation.
+`VITE_FIREBASE_API_KEY` presence without value, `BURSYAR_ORIGIN`, `FIREBASE_PROJECT_ID`,
+`FIREBASE_WEB_API_KEY` presence without value), matching
+contract values, and build/storage/enrollment isolation. `npm run build` (`scripts/build.mjs`) runs
+the static checks always and this deployment validation whenever `VERCEL=1` or
+`VITE_AUTH_ENVIRONMENT` is set; it stops the build before Vite on any failure.
 
 ## 4. Observed local validator results (2026-12-27)
 

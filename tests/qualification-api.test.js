@@ -16,7 +16,7 @@ test('the qualification endpoint interprets stored facts and returns its guidanc
  const {store, close} = openStore();
  const server = createInferenceServer({
   documents: store,
-  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true, firebase: {sign_in_provider: 'google.com'}}),
+  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true, email_verified: true, firebase: {sign_in_provider: 'google.com'}}),
   projectId: 'demo-bursyar', origin: 'http://localhost', quota: {reserve() { throw Error('unused'); }}, infer: async () => { throw Error('no model'); }
  });
  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));

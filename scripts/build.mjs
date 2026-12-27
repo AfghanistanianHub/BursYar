@@ -1,0 +1,94 @@
+#!/usr/bin/env node
+// Production build entry point. The environment contract is checked before
+// Vite builds: static repository invariants always, and the deployment-mode
+// contract whenever this is an actual deployment build (Vercel sets VERCEL=1)
+// or the build declares a VITE_AUTH_ENVIRONMENT. Invalid or missing deployment
+// settings fail closed with variable names only; secret values are never
+// printed. Local and CI builds without a declared deployment environment still
+// run the static contract checks and then build normally.
+import {spawnSync} from 'node:child_process';
+import {dirname, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {loadContract, validateDeployment, validateRepository} from './validate-auth-environment.mjs';
+
+const rootDefault = dirname(dirname(fileURLToPath(import.meta.url)));
+const DEPLOYABLE = new Set(['production', 'staging', 'preview', 'local']);
+
+export function deploymentEnvironmentFor(env = process.env) {
+ const declared = String(env.VITE_AUTH_ENVIRONMENT ?? '').trim().toLowerCase();
+ if (declared) return declared;
+ if (String(env.VERCEL ?? '') === '1') {
+  const vercelEnv = String(env.VERCEL_ENV ?? '').trim().toLowerCase();
+  if (vercelEnv === 'production') return 'production';
+  if (vercelEnv === 'preview') return 'preview';
+  if (vercelEnv === 'development') return 'local';
+ }
+ return null;
+}
+
+export function runBuildGuard({root = rootDefault, env = process.env} = {}) {
+ // A declared VITE_AUTH_ENVIRONMENT or any Vercel deployment build (including
+ // previews) must satisfy the deployment contract. Nothing is invented when a
+ // credential is missing: the missing variable names are reported and the
+ // build stops.
+ const isVercel = String(env.VERCEL ?? '') === '1';
+ const declared = Boolean(String(env.VITE_AUTH_ENVIRONMENT ?? '').trim());
+ const repository = validateRepository({root});
+ if (repository.failures.length > 0) {
+  return {ok: false, mode: 'static', environment: null, failures: repository.failures, checks: repository.checks, ownerActions: repository.ownerActions};
+ }
+ if (!isVercel && !declared) {
+  return {ok: true, mode: 'static', environment: null, failures: [], checks: repository.checks, ownerActions: repository.ownerActions};
+ }
+ const environment = deploymentEnvironmentFor(env);
+ if (!environment || !DEPLOYABLE.has(environment)) {
+  return {
+   ok: false,
+   mode: 'deployment',
+   environment: environment ?? null,
+   failures: ['VITE_AUTH_ENVIRONMENT (or VERCEL_ENV) must name production, staging, preview or local for a deployment build'],
+   checks: repository.checks,
+   ownerActions: repository.ownerActions
+  };
+ }
+ let contract;
+ try {
+  contract = loadContract(root);
+ } catch (error) {
+  return {ok: false, mode: 'deployment', environment, failures: [`auth environment contract parses (${error.message})`], checks: repository.checks, ownerActions: repository.ownerActions};
+ }
+ const deployment = validateDeployment({contract, environment, env});
+ const failures = [...new Set([...repository.failures, ...deployment.failures])];
+ return {
+  ok: failures.length === 0,
+  mode: 'deployment',
+  environment,
+  failures,
+  checks: [...repository.checks, ...deployment.checks],
+  ownerActions: [...new Set([...repository.ownerActions, ...deployment.ownerActions])]
+ };
+}
+
+function report(verdict) {
+ console.log(`Build auth environment guard: ${verdict.mode}${verdict.environment ? ` (${verdict.environment})` : ''}`);
+ if (verdict.ok) {
+  console.log(`PASS ${verdict.checks.length} auth environment checks.`);
+  return;
+ }
+ for (const failure of verdict.failures) console.log(`FAIL ${failure}`);
+ for (const action of verdict.ownerActions ?? []) console.log(`OWNER ACTION ${action}`);
+ console.log(`\nBuild stopped: ${verdict.failures.length} auth environment check${verdict.failures.length === 1 ? '' : 's'} failed.`);
+}
+
+export function build({root = rootDefault, env = process.env, spawn = spawnSync} = {}) {
+ const verdict = runBuildGuard({root, env});
+ report(verdict);
+ if (!verdict.ok) return {status: 1, verdict};
+ const vite = resolve(root, 'node_modules/vite/bin/vite.js');
+ const result = spawn(process.execPath, [vite, 'build'], {cwd: root, env, stdio: 'inherit'});
+ return {status: result.status ?? 1, verdict};
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+ process.exitCode = build().status;
+}

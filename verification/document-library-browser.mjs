@@ -20,7 +20,7 @@ const api = createInferenceServer({
   projectId: 'demo-bursyar', origin, documents,
   quota: {reserve() { throw Error('Inference quota forbidden'); }},
   infer: async () => { throw Error('Inference forbidden'); },
-  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true, firebase: {sign_in_provider: 'google.com'}})
+  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true, email_verified: true, firebase: {sign_in_provider: 'google.com'}})
 });
 await new Promise(resolve => api.listen(0, '127.0.0.1', resolve));
 const apiBase = `http://127.0.0.1:${api.address().port}`;
@@ -38,7 +38,7 @@ const mockIdentity = (page, uid) => page.route('**/src/auth.js', route => route.
   // The whole auth surface must exist: the lazy workspace/dashboard chunks import
   // keepSignedIn, setKeepSignedIn and getAccountCapability, and a missing export
   // aborts their module graph before anything renders.
-  body: `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "${uid}";}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}`
+  body: `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "${uid}";}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}`
 }));
 const proxyApi = page => page.route('**/api/**', async route => {
   const request = route.request();
@@ -167,7 +167,7 @@ try {
     export function changeAccount(next){uid=next;for(const observer of observers)observer({uid});}
     export function keepSignedIn(){return false;}
     export function setKeepSignedIn(){}
-    export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}
+    export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}
   `}));
   await proxyApi(switchPage);
   await switchPage.goto(origin+'/#dashboard/documents');

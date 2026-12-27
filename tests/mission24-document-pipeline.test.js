@@ -335,7 +335,7 @@ test('document HTTP API accepts JSON above the legacy 56 KB body cap for 48 KB t
   projectId:'demo-bursyar',origin:'http://localhost',documents,
   quota:{reserve(){throw Error('must not reserve inference');}},
   infer:async()=>{},
-  verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,firebase:{sign_in_provider:'google.com'}})
+  verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}})
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base=`http://127.0.0.1:${server.address().port}`;

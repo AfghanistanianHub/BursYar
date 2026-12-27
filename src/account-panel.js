@@ -28,12 +28,12 @@ import {
  withTimeout
 } from './auth-status.js';
 
-const memory = {mode: 'signIn', email: ''};
+const memory = {mode: 'signIn', email: '', redirectIssue: null};
 let sequence = 0;
 let renderSequence = 0;
 let mountSequence = 0;
 
-export function resetAccountPanelMemory() { memory.mode = 'signIn'; memory.email = ''; }
+export function resetAccountPanelMemory() { memory.mode = 'signIn'; memory.email = ''; memory.redirectIssue = null; }
 
 // Report the three registration outcomes separately: account created and mail
 // accepted, account created and mail rejected, and account created with only
@@ -47,7 +47,8 @@ function applyCreateOutcome(result, fallbackEmail) {
   kind: sent ? 'createdSent' : 'createdEmailFailed',
   uid: result?.account?.uid,
   email: result?.account?.email || fallbackEmail,
-  ...(sent ? {} : {reason, ...(retryAfter !== undefined ? {retryAfter} : {})}),
+  ...(sent ? {} : {reason}),
+  ...(retryAfter !== undefined ? {retryAfter} : {}),
   ...(result?.profileUpdated === false ? {profileUpdateFailed: true} : {})
  });
 }
@@ -230,7 +231,7 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
  let retryForm = null;
 
  google.addEventListener('click', async () => {
-  google.disabled = true; say(t.googleBusy);
+  google.disabled = true; memory.redirectIssue = null; say(t.googleBusy);
   try {
    setKeepSignedIn(keep.checked);
    const mode = await withTimeout(signIn(), AUTH_ACTION_TIMEOUT_MS);
@@ -244,12 +245,13 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
     memory.mode = 'signIn'; memory.email = error.linkEmail; render({focus: 'password'});
    } else {
     say(signInFailureMessage(error, language));
-    if (error?.message !== 'Firebase sign-in is not configured' && error?.code !== 'auth/operation-in-progress') onError('account_action', error);
+    const quiet = ['auth/operation-in-progress', 'auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(error?.code);
+    if (error?.message !== 'Firebase sign-in is not configured' && !quiet) onError('account_action', error);
    }
   } finally { google.disabled = false; }
  });
 
- function setMode(mode, {focus} = {}) { memory.mode = mode; after.replaceChildren(); say(''); retryForm = null; render({focus}); }
+ function setMode(mode, {focus} = {}) { memory.mode = mode; memory.redirectIssue = null; after.replaceChildren(); say(''); retryForm = null; render({focus}); }
  tabSignIn.addEventListener('click', () => setMode('signIn'));
  tabCreate.addEventListener('click', () => setMode('create'));
 
@@ -355,6 +357,12 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
   }
   body.append(...parts);
   if (!hostNotice.available) showUnavailable(false);
+  else if (memory.redirectIssue && memory.redirectIssue !== 'link' && mode !== 'reset') {
+   // Keep a redirect sign-in error visible across panel remounts and language
+   // switches until the student starts a new attempt (A49-03).
+   if (memory.redirectIssue === 'auth/unauthorized-domain') showUnavailable(false);
+   say(signInFailureMessage({code: memory.redirectIssue}, language));
+  }
 
   retryForm = () => { if (form.isConnected) form.requestSubmit(); };
   form.addEventListener('submit', async event => {
@@ -366,6 +374,7 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
    after.replaceChildren();
    if (emailIssue || passwordIssue) { say(t.fixFields); (emailIssue ? email : password.input).focus(); return; }
    for (const control of [submit, google, tabSignIn, tabCreate]) control.disabled = true;
+   memory.redirectIssue = null;
    form.setAttribute('aria-busy', 'true');
    say(creating ? t.creating : t.signingIn);
    try {
@@ -391,8 +400,16 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
      }
     } else {
      const result = await withTimeout(accountAction('signIn', {email: email.value, password: password.input.value}), AUTH_ACTION_TIMEOUT_MS);
-     setAuthNotice({kind: result?.linked ? 'linked' : 'signedIn', uid: result?.account?.uid, email: result?.account?.email || email.value});
-     memory.email = ''; memory.mode = 'signIn';
+     // Signing in and linking Google are two results. A refused or interrupted
+     // link keeps the password sign-in and reports the link problem separately
+     // instead of showing "Sign-in successful" as if Google had linked (A49-12).
+     setAuthNotice({
+      kind: result?.linkProblem ? 'linkedFailed' : (result?.linked ? 'linked' : 'signedIn'),
+      ...(result?.linkProblem ? {reason: result.linkProblem, linkRetryable: result.linkRetryable === true} : {}),
+      uid: result?.account?.uid,
+      email: result?.account?.email || email.value
+     });
+     memory.email = ''; memory.mode = 'signIn'; memory.redirectIssue = null;
      onIdentity();
     }
    } catch (error) {
@@ -426,14 +443,27 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
  }
 
  async function firstRender() {
-  // Let synchronous startup remounts settle first so a superseded panel does
-  // not consume the one-shot redirect issue that the live panel needs.
+  // Let synchronous startup remounts settle, then wait for the initial Firebase
+  // auth event and the panel rebuild it causes. Taking the one-shot redirect
+  // issue before that rebuild let the first panel swallow the error (A49-02/03).
   await Promise.resolve();
+  if (!isCurrentMount()) return;
+  await Promise.race([
+   accountAction('waitForFirstAuthEvent').catch(() => null),
+   new Promise(resolve => setTimeout(resolve, 5000))
+  ]);
   if (!isCurrentMount()) return;
   const issue = await accountAction('takeRedirectIssue').catch(() => null);
   if (issue) {
    const account = root.closest('details');
-   if (dialog && !dialog.open && account && !account.open) account.open = true;
+   if (issue === 'link') {
+    memory.mode = 'signIn';
+    if (dialog && !dialog.open && account && !account.open) account.open = true;
+   } else {
+    // Keep non-link redirect errors in the panel memory too, so a language
+    // switch or another remount shows the same message instead of losing it.
+    memory.redirectIssue = issue;
+   }
   }
   if (!isCurrentMount()) return;
   await render({focus: issue === 'link' ? 'password' : undefined});
@@ -448,7 +478,7 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
    };
    requestAnimationFrame(focusPassword);
   } else if (issue === 'auth/unauthorized-domain') showUnavailable(true);
-  else if (issue) say(signInFailureMessage({code: issue}, language));
+  else if (issue && issue !== 'link') say(signInFailureMessage({code: issue}, language));
  }
  void firstRender();
  return () => {};

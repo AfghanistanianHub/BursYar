@@ -95,7 +95,7 @@ test('a mapped field does not fill any other field and issuer-verified facts sta
 test('the mapping route is authenticated, owner-scoped and never calls a model',async()=>{
  const {dir,store}=dirStore();
  let calls=0;
- const server=createInferenceServer({projectId:'demo-bursyar',origin:'http://localhost',documents:store,quota:{reserve(){throw Error('must not reserve inference');}},infer:async()=>{calls++;},verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,firebase:{sign_in_provider:'google.com'}})});
+ const server=createInferenceServer({projectId:'demo-bursyar',origin:'http://localhost',documents:store,quota:{reserve(){throw Error('must not reserve inference');}},infer:async()=>{calls++;},verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}})});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base=`http://127.0.0.1:${server.address().port}`;
  const request=(path,method='GET',body,token='alice')=>fetch(base+path,{method,headers:{origin:'http://localhost',...(token?{authorization:`Bearer ${token}`}:{}) ,'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});

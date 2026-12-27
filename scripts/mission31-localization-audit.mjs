@@ -214,7 +214,7 @@ write('SHA256SUMS', `${deliverables.map(name => {
 
 const summary = [
   `registered pending entries: ${rows.length}`,
-  `added in Mission 31/32/41/42/48 (incl. remediation): ${rows.filter(row => row.addedInMission31 || row.addedInMission32 || row.addedInMission41 || row.addedInMission42 || row.addedInMission42Remediation).length} (verified against source: ${registeredRowProblems.length === 0})`,
+  `added in Mission 31/32/41/42/48 (incl. remediation): ${rows.filter(row => row.addedInMission31 || row.addedInMission32 || row.addedInMission41 || row.addedInMission42 || row.addedInMission42Remediation || row.addedInMission48).length} (verified against source: ${registeredRowProblems.length === 0})`,
   `worksheet rows: ${workbook.length}`,
   `annotated in this pass: ${reconciliation.review.annotatedInThisPass}`,
   `patches verified: ${patchResults.filter(patch => patch.verified).length}/${patchResults.length}`,

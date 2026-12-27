@@ -136,9 +136,12 @@ export function actionCodeSettings({origin, authorized, hosts = [], allowLoopbac
 
 export const EMAIL_DELIVERY_KEY = 'bursyar:email-delivery:v1';
 export const EMAIL_COOLDOWN_MS = 60_000;
-// A cross-tab request lease is short: it only suppresses an overlapping request
-// while the first one is on the network. A crashed tab leaves no lasting lock.
-export const EMAIL_LEASE_MS = 15_000;
+// A cross-tab request lease suppresses an overlapping request while the first
+// one is still on the network. It is longer than the visible auth action
+// timeout (AUTH_ACTION_TIMEOUT_MS = 20 s) so a slow answer that the UI already
+// stopped waiting for cannot be sent a second time from another tab. A crashed
+// tab still leaves no permanent lock.
+export const EMAIL_LEASE_MS = 30_000;
 // localStorage is shared by every tab of this origin, so a rejected continue
 // URL or an active cooldown in one tab also protects the others. Fall back to
 // sessionStorage and then memory when browser storage is unavailable.
@@ -282,7 +285,11 @@ export function createEmailDeliveryGuard({storage = browserStore, now = () => Da
   rememberLease(key, owner);
   const task = Promise.resolve().then(async () => {
    try {
-    return settings === undefined ? await dispatch() : await dispatch(settings);
+    const result = settings === undefined ? await dispatch() : await dispatch(settings);
+    // A successful request starts the resend cooldown too, so repeated clicks
+    // or a second tab cannot send the same mail again immediately.
+    setCooldown(action, email, cooldownMs);
+    return result;
    } catch (error) {
     const code = error?.code;
     if (CONTINUE_FALLBACK_CODES.has(code)) {
@@ -290,7 +297,10 @@ export function createEmailDeliveryGuard({storage = browserStore, now = () => Da
      const retryAfter = setCooldown(action, email, cooldownMs);
      throw Object.assign(Error('Email continue URL was rejected'), {code: 'auth/email-continue-unsupported', causeCode: code, retryAfter, retryAfterMs: Math.max(0, retryAfter - now())});
     }
-    if (code === 'auth/too-many-requests') {
+    // Firebase reports throttling either as too-many-requests or as
+    // quota-exceeded (free-plan mail limit). Both start the same cooldown so
+    // the next click does not call Firebase again immediately.
+    if (code === 'auth/too-many-requests' || code === 'auth/quota-exceeded') {
      const requested = Number(error?.retryAfter ?? error?.customData?.retryAfter);
      const wait = Number.isFinite(requested) && requested > now() && requested - now() <= 10 * 60_000 ? requested - now() : cooldownMs;
      const retryAfter = setCooldown(action, email, wait);
@@ -307,6 +317,7 @@ export function createEmailDeliveryGuard({storage = browserStore, now = () => Da
  }
  return {
   send,
+  retryAfter: (action, email) => { const until = cooldownUntil(action, email); return until > now() ? until : null; },
   isUnsupportedOrigin: origin => { const value = cleanOrigin(origin); return Boolean(value && read().unsupportedOrigins[value]); }
  };
 }

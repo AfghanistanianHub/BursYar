@@ -44,7 +44,7 @@ const api=createInferenceServer({
  projectId:'demo-bursyar',origin,documents,
  quota:{reserve(){throw Error('Inference forbidden in Mission 24 PDF UI check');}},
  infer:async()=>{throw Error('Inference forbidden in Mission 24 PDF UI check');},
- verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,firebase:{sign_in_provider:'google.com'}})
+ verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}})
 });
 await new Promise(resolve=>api.listen(0,'127.0.0.1',resolve));
 const apiUrl=`http://127.0.0.1:${api.address().port}`;
@@ -56,7 +56,7 @@ export async function signOut(){current=null;for(const listener of listeners)lis
 export async function onAuthChange(callback){listeners.add(callback);setTimeout(()=>callback(current),0);return ()=>listeners.delete(callback);}
 export async function getInferenceToken(){if(current)return current.uid;throw Object.assign(Error('Sign in required'),{code:'signInRequired'});}
 export async function accountAction(){throw Error();}export async function currentAccount(){return null;}
-export async function getAccountCapability(){return current?{authenticated:true,enrolled:true,enrollment:'enrolled'}:{authenticated:false,enrolled:false,enrollment:'closed_pilot'};}
+export async function recheckIdentity(){return null;} export async function getAccountCapability(){return current?{authenticated:true,enrolled:true,enrollment:'enrolled'}:{authenticated:false,enrolled:false,enrollment:'closed_pilot'};}
 `;
 const cases=[];const ok=(id,detail)=>{cases.push({id,status:'pass',detail});console.log(`PASS ${id} — ${detail}`);};
 let browser;

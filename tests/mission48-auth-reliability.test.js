@@ -27,7 +27,7 @@ import {createPilotEnrollmentPolicy, REVIEW_EXTERNAL_URL} from '../engine/pilot-
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const project = 'demo-bursyar';
 const base = {aud: project, iss: `https://securetoken.google.com/${project}`, email_verified: true};
-const googleClaims = (extra = {}) => ({...base, uid: 'google-user', firebase: {sign_in_provider: 'google.com'}, ...extra});
+const googleClaims = (extra = {}) => ({...base, uid: 'google-user', email_verified: true, firebase: {sign_in_provider: 'google.com'}, ...extra});
 const passwordClaims = (extra = {}) => ({...base, uid: 'password-user', firebase: {sign_in_provider: 'password'}, ...extra});
 const unverifiedAccount = {uid: 'account-A', email: 'a@example.test', usesPassword: true, emailVerified: false};
 const otherAccount = {uid: 'account-B', email: 'b@example.test', usesGoogle: true, usesPassword: false, emailVerified: true};
@@ -248,10 +248,11 @@ test('pending Google credential expires, is single-use, and clears on mismatch o
  assert.doesNotMatch(linkingSource, /localStorage|sessionStorage|indexedDB/);
  const authSource = read('src/auth.js');
  assert.match(authSource, /pendingGoogleLink\.set\(email,credential\)/);
- assert.match(authSource, /const pending=pendingGoogleLink\.consume\(result\.user\?\.email\?\?email\)/);
+ assert.match(authSource, /const signedEmail=result\.user\?\.email\?\?email/);
+ assert.match(authSource, /const pending=pendingGoogleLink\.consume\(signedEmail\)/);
  assert.match(authSource, /await sdk\.linkWithCredential\(result\.user,pending\)/);
  assert.match(authSource, /case 'cancelLink':pendingGoogleLink\.clear\(\)/);
- assert.match(authSource, /export async function signOut\(\)\{[^\n]*pendingGoogleLink\.clear\(\)/);
+ assert.match(authSource, /export async function signOut\(\)\{[\s\S]*?pendingGoogleLink\.clear\(\)/);
 });
 
 test('a matching password sign-in keeps the pending Google credential through the auth listener and links one UID', async () => {
@@ -282,7 +283,11 @@ test('a matching password sign-in keeps the pending Google credential through th
  store.set('link.student@example.test', credential);
  store.accountChanged({uid: 'different-uid', email: 'someone@example.test'}, 'linked-uid');
  assert.equal(store.peek(), null, 'account switch clears the pending credential');
- // Sign-out clears.
+ // The initial Firebase signed-out event at page load is not a sign-out.
+ store.set('link.student@example.test', credential);
+ store.accountChanged(null, null);
+ assert.deepEqual(store.peek(), {email: 'link.student@example.test'}, 'the initial signed-out event keeps the pending credential');
+ // Genuine sign-out clears.
  store.set('link.student@example.test', credential);
  store.accountChanged(null, 'linked-uid');
  assert.equal(store.peek(), null, 'sign-out clears the pending credential');
@@ -297,7 +302,8 @@ test('a matching password sign-in keeps the pending Google credential through th
 
  const authSource = read('src/auth.js');
  assert.ok(authSource.includes('pendingGoogleLink.accountChanged(user,lastUid)'), 'onAuthChange delegates the rule to the pending store');
- assert.ok(authSource.includes("pendingGoogleLink.consume(result.user?.email??email)"), 'sign-in consumes only the signed-in account email');
+ assert.ok(authSource.includes('const signedEmail=result.user?.email??email'), 'sign-in reads the signed-in account email');
+ assert.ok(authSource.includes('pendingGoogleLink.consume(signedEmail)'), 'sign-in consumes only the signed-in account email');
  assert.ok(!authSource.includes('if(uid!==lastUid)pendingGoogleLink.clear()'), 'the old pre-resolve clear bug is gone');
 });
 
@@ -364,7 +370,7 @@ test('one identity operation runs at a time and a timed-out call holds the gate 
 
  const authSource = read('src/auth.js');
  assert.ok((authSource.match(/identityGate\.run\(/g) ?? []).length >= 4, 'Google, email sign-in, registration and linking use the gate');
- assert.match(authSource, /return identityGate\.run\('google'/);
+ assert.match(authSource, /identityGate\.run\('google'/);
  assert.match(authSource, /return identityGate\.run\('email-sign-in'/);
  assert.match(authSource, /return identityGate\.run\('create-account'/);
  assert.match(authSource, /return identityGate\.run\('link-google'/);
@@ -387,7 +393,7 @@ test('a second tab cannot double-send a verification or reset email while the fi
  await Promise.resolve();
  const leaseState = JSON.parse(storage.getItem(EMAIL_DELIVERY_KEY));
  assert.equal(typeof leaseState.inflight, 'object');
- assert.equal(EMAIL_LEASE_MS, 15_000);
+ assert.equal(EMAIL_LEASE_MS, 30_000, 'lease outlasts the visible 20-second auth action timeout');
  await assert.rejects(
   () => tabB.send({action: 'verification', email: 'student@example.test', settings: undefined, dispatch: async () => { bCalls++; return 'sent'; }}),
   error => error.code === 'auth/email-in-flight' && error.retryAfter === clock + EMAIL_LEASE_MS && error.retryAfterMs === EMAIL_LEASE_MS
@@ -422,9 +428,11 @@ test('an expired cross-tab lease does not lock email forever and a new owner rel
  // A's finally must not delete B's newer lease.
  const stillLeased = JSON.parse(storage.getItem(EMAIL_DELIVERY_KEY)).inflight?.['verification:lease@example.test'];
  assert.ok(stillLeased, 'newer lease survives the older tab releasing');
+ // The settled success also started the shared resend cooldown, so a third
+ // attempt is refused before it can reach the network.
  await assert.rejects(
   () => createEmailDeliveryGuard({storage, now: () => clock, cooldownMs: 60_000, leaseMs: 2000}).send({action: 'verification', email: 'lease@example.test', settings: undefined, dispatch: async () => 'c'}),
-  error => error.code === 'auth/email-in-flight'
+  error => error.code === 'auth/email-cooldown' || error.code === 'auth/email-in-flight'
  );
  releaseB();
  assert.equal(await second, 'b');

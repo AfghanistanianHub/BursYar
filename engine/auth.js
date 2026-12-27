@@ -12,7 +12,10 @@ export function createFirebaseVerifier({projectId, credential=applicationDefault
   if(app){if(app.options?.projectId!==projectId)throw new Error('Firebase project mismatch in inference server');}
   else app=initializeApp({projectId,credential},'bursyar-inference');
   const auth=getAuth(app);
-  if(webApiKey===undefined)return async token => auth.verifyIdToken(token,true);
+  // Active-provider validation needs the account lookup. Without a web API key
+  // the verifier cannot prove the provider is still active, so it fails closed
+  // instead of accepting an unchecked session (A49-09).
+  if(webApiKey===undefined)return async () => { throw new Error('Firebase account check is not configured'); };
   const checkAccount=createFirebaseAccountCheck({projectId,webApiKey,onFailure:onVerificationFailure,...(accountFetch?{fetchImpl:accountFetch}:{})});
   return async token => {
     let decoded;
@@ -50,15 +53,12 @@ export async function identify(header, verify, projectId, pilotEnrollment=produc
   let user;
   try { user = await verify(header.slice(7)); } catch { throw new AuthError(401, 'unauthorized'); }
   if (!user || typeof user.uid !== 'string' || !user.uid || user.uid.length > 128 || user.aud !== projectId || user.iss !== `https://securetoken.google.com/${projectId}` || !isSupportedProvider(user.firebase?.sign_in_provider)) throw new AuthError(401, 'unauthorized');
-  // An email/password session proves only that someone typed an address. Until
-  // Firebase reports that address verified, the session is never enrolled, even
-  // if an administrator has already granted the pilot claim to this account, so
-  // a password account created for someone else's address cannot reach their
-  // private storage, AI or plans.
-  // Public beta has no administrator in the loop, so it asks every provider for
-  // a verified address and never assumes one.
-  const verificationRequired = user.firebase?.sign_in_provider === 'password' || pilotEnrollment.mode === 'public_beta';
-  const emailUnverified = verificationRequired && user.email_verified !== true;
+  // A session proves only that someone signed in. With one address per student
+  // record, every provider (password, Google or anything Firebase later adds)
+  // must report the address verified before private access is possible. This
+  // also blocks a password account created for someone else's unverified
+  // address and a provider whose token reports email_verified:false (A49-16).
+  const emailUnverified = user.email_verified !== true;
   return { uid: user.uid, enrolled: !emailUnverified && pilotEnrollment(user) === true, emailUnverified };
 }
 

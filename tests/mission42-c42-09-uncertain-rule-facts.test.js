@@ -53,7 +53,7 @@ test('C42-09 server: an accepted OCR degree does not give ETH ESOP a firm not me
   const api = createInferenceServer({projectId: 'demo-bursyar', origin, documents: DocumentStore.memory(),
     catalog: createScholarshipCatalog(defaultCatalog, {now: () => now}), evaluationClock: () => now,
     quota: {reserve() {}}, infer: async () => { throw Error('no inference in this test'); },
-    verify: async t => ({uid: t, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true, firebase: {sign_in_provider: 'google.com'}})});
+    verify: async t => ({uid: t, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true, email_verified: true, firebase: {sign_in_provider: 'google.com'}})});
   await new Promise(r => api.listen(0, '127.0.0.1', r));
   try {
     const base = `http://127.0.0.1:${api.address().port}`;

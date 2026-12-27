@@ -52,7 +52,7 @@ test('document database refuses public directories and symlinks',()=>{
 test('authenticated document API derives owner from verified identity and never calls model',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'bursyar-docs-')),documents=new DocumentStore(join(dir,'docs.db'));
  let disabled=false,calls=0;
- const server=createInferenceServer({projectId:'demo-bursyar',origin:'http://localhost',documents,quota:{reserve(){throw Error('must not reserve inference');}},infer:async()=>{calls++;},verify:async token=>{if(disabled)throw Error();return {uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,firebase:{sign_in_provider:'google.com'}};}});
+ const server=createInferenceServer({projectId:'demo-bursyar',origin:'http://localhost',documents,quota:{reserve(){throw Error('must not reserve inference');}},infer:async()=>{calls++;},verify:async token=>{if(disabled)throw Error();return {uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}};}});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base=`http://127.0.0.1:${server.address().port}`;
  const request=(path,method='GET',body,token='alice',origin='http://localhost')=>fetch(base+path,{method,headers:{origin,...(token?{authorization:`Bearer ${token}`}:{}) ,'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
@@ -73,7 +73,7 @@ test('authenticated document API derives owner from verified identity and never 
 
 test('private profile edits require consent, preserve quotas, reject promotion and isolate users',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'bursyar-profile-')),documents=new DocumentStore(join(dir,'docs.db'));let reservations=0,calls=0;
- const server=createInferenceServer({projectId:'demo-bursyar',origin:'http://localhost',documents,quota:{reserve(){reservations++;}},infer:async()=>{calls++;},verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,firebase:{sign_in_provider:'google.com'}})});
+ const server=createInferenceServer({projectId:'demo-bursyar',origin:'http://localhost',documents,quota:{reserve(){reservations++;}},infer:async()=>{calls++;},verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}})});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const base=`http://127.0.0.1:${server.address().port}`;
  const request=(path,method='GET',body,uid='alice')=>fetch(base+path,{method,headers:{origin:'http://localhost',...(uid?{authorization:`Bearer ${uid}`}:{}) ,'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
  try{

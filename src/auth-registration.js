@@ -20,8 +20,13 @@ export async function createEmailAccount({sdk, auth, email, password, displayNam
  let verificationSent = true;
  let verificationReason = null;
  let verificationRetryAfter = null;
- try { await sendVerification(result.user); }
- catch (error) {
+ try {
+  const sent = await sendVerification(result.user);
+  // A successful send also starts the resend cooldown. Carry its end time so
+  // the resend button is withheld during the cooldown.
+  const retryAt = Number(sent?.retryAfter ?? sent?.result?.retryAfter);
+  if (Number.isFinite(retryAt) && retryAt > 0) verificationRetryAfter = retryAt;
+ } catch (error) {
   verificationSent = false;
   verificationReason = emailAuthProblem(error);
   verificationRetryAfter = Number.isFinite(error?.retryAfter) ? error.retryAfter : null;

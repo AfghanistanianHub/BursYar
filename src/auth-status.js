@@ -23,6 +23,7 @@ export const authStatusCopy = {
    checkVerification: 'I have verified it',
    checkEnrollment: 'Check pilot access',
    retryCapability: 'Try again',
+   retryLink: 'Try linking Google again',
    signOut: 'Sign out'
   },
   checkingTitle: 'Checking this account',
@@ -44,6 +45,8 @@ export const authStatusCopy = {
   signedInBody: 'Your sign-in was accepted. Pilot access is checked separately by the BursYar server.',
   linkedTitle: 'Google is now linked to your account',
   linkedBody: 'Sign-in successful. Pilot access is checked separately by the BursYar server.',
+  linkedFailedTitle: 'Signed in, but Google was not linked',
+  linkedFailedBody: 'You are signed in with your password, but Google was not linked to this account. Try again from Account settings, or use your password to sign in.',
   verificationRequiredTitle: 'Email verification required',
   verificationRequiredBody: email => `Open the verification link sent to ${email}, then select “I have verified it”. Private features stay off until the address is verified.`,
   verificationRequiredStatus: 'Email verification required. Open the link sent to your email, then select “I have verified it”.',
@@ -72,6 +75,7 @@ export const authStatusCopy = {
    checkVerification: 'تأیید کرده‌ام',
    checkEnrollment: 'بررسی دوبارهٔ دسترسی آزمایشی',
    retryCapability: 'تلاش دوباره',
+   retryLink: 'تلاش دوباره برای وصل کردن گوگل',
    signOut: 'خروج از حساب'
   },
   checkingTitle: 'بررسی این حساب',
@@ -93,6 +97,8 @@ export const authStatusCopy = {
   signedInBody: 'ورود شما پذیرفته شد. دسترسی به برنامهٔ آزمایشی جداگانه توسط سرور بورس‌یار بررسی می‌شود.',
   linkedTitle: 'گوگل اکنون به حساب شما وصل است',
   linkedBody: 'ورود موفق بود. دسترسی به برنامهٔ آزمایشی جداگانه توسط سرور بورس‌یار بررسی می‌شود.',
+  linkedFailedTitle: 'وارد شدید، اما گوگل وصل نشد',
+  linkedFailedBody: 'با رمز عبور وارد شدید، اما گوگل به این حساب وصل نشد. دوباره از تنظیمات حساب تلاش کنید یا با رمز عبور وارد شوید.',
   verificationRequiredTitle: 'تأیید ایمیل لازم است',
   verificationRequiredBody: email => `پیوند تأییدی را که به ${email} فرستادیم باز کنید و سپس «تأیید کرده‌ام» را بزنید. تا تأیید نشانی، بخش‌های خصوصی خاموش می‌مانند.`,
   verificationRequiredStatus: 'تأیید ایمیل لازم است. پیوند فرستاده‌شده به ایمیل خود را باز کنید و سپس «تأیید کرده‌ام» را بزنید.',
@@ -121,6 +127,7 @@ export const authStatusCopy = {
    checkVerification: 'ما تایید کړی',
    checkEnrollment: 'د ازمېښتي لاسرسي بیا کتنه',
    retryCapability: 'بیا هڅه وکړئ',
+   retryLink: 'ګوګل بیا ونښلوئ',
    signOut: 'له حسابه وتل'
   },
   checkingTitle: 'دا حساب کتل کېږي',
@@ -142,6 +149,8 @@ export const authStatusCopy = {
   signedInBody: 'ستاسو ننوتل ومنل شو. ازمېښتي لاسرسي بېله کتنې د بورس‌یار سرور کوي.',
   linkedTitle: 'ګوګل اوس ستاسو له حساب سره نښلول شوی',
   linkedBody: 'ننوتل بریالی شو. ازمېښتي لاسرسي بېله کتنې د بورس‌یار سرور کوي.',
+  linkedFailedTitle: 'ننوتل شو، خو ګوګل ونه نښلول شو',
+  linkedFailedBody: 'تاسو په پټنوم ننوتلي یاست، خو ګوګل له دې حساب سره ونه نښلول شو. بیا د حساب له تنظیماتو هڅه وکړئ، یا په پټنوم ننوځئ.',
   verificationRequiredTitle: 'د برېښنالیک تایید ته اړتیا ده',
   verificationRequiredBody: email => `هغه تاییدي لینک پرانیزئ چې ${email} ته مو لېږلی، بیا «ما تایید کړی» وټاکئ. تر څو پته تایید شوې نه وي، شخصي برخې بندې پاتې کېږي.`,
   verificationRequiredStatus: 'د برېښنالیک تایید ته اړتیا ده. خپل برېښنالیک ته لېږل شوی لینک پرانیزئ، بیا «ما تایید کړی» وټاکئ.',
@@ -295,6 +304,9 @@ export function describeAuthOutcome(current, language, account) {
  const noticeFailure = notice?.kind === 'createdEmailFailed' || notice?.kind === 'verificationSendFailed';
  const noticeOrigin = noticeFailure && noticeReason === 'emailOriginNotAuthorized';
  const noticeCooling = noticeFailure && ((noticeReason === 'tooMany' && (retryPending(notice) ?? true)) || (noticeOrigin && retryPending(notice) === true));
+ // A successful send also has a resend cooldown. While it runs, hide the
+ // resend action instead of inviting a request Firebase will reject.
+ const noticeSentCooldown = (notice?.kind === 'createdSent' || notice?.kind === 'verificationSent') && retryPending(notice) === true;
  const actionKey = actionMessage?.key;
  const actionCooling = (actionKey === 'tooMany' && (retryPending(actionMessage) ?? true)) || (actionKey === 'emailOriginNotAuthorized' && retryPending(actionMessage) === true);
 
@@ -316,6 +328,10 @@ export function describeAuthOutcome(current, language, account) {
     return {title: copy.signedInTitle, body: copy.signedInBody, status: t.signedIn, tone: 'info'};
    case 'linked':
     return {title: copy.linkedTitle, body: copy.linkedBody, status: t.linked, tone: 'info'};
+   case 'linkedFailed': {
+    const reasonText = notice?.reason === 'credentialInUse' ? ` ${t.credentialInUse}` : '';
+    return {title: copy.linkedFailedTitle, body: `${copy.linkedFailedBody}${reasonText}`, status: t.linkFailed, tone: 'warning', actions: notice?.linkRetryable === true ? ['retryLink', 'dismiss'] : ['dismiss']};
+   }
    case 'emailVerified':
     return {title: copy.emailVerifiedTitle, body: copy.emailVerifiedBody(email), status: t.nowVerified, tone: 'success'};
    default:
@@ -323,7 +339,8 @@ export function describeAuthOutcome(current, language, account) {
   }
 }
  const parts = noticeParts();
- const cooldown = noticeCooling || actionCooling;
+ const noticeActions = Array.isArray(parts?.actions) ? parts.actions : [];
+ const cooldown = noticeCooling || actionCooling || noticeSentCooldown;
 
  // Unverified password account: verification is always the next step.
  if (outcome === 'unverified') {
@@ -338,7 +355,7 @@ export function describeAuthOutcome(current, language, account) {
   }
   // During a rate-limit cooldown the resend action is withheld so the banner
   // never invites an immediate retry Firebase will reject.
-  view.actions = cooldown ? ['checkVerification'] : ['resendVerification', 'checkVerification'];
+  view.actions = [...(cooldown ? ['checkVerification'] : ['resendVerification', 'checkVerification']), ...noticeActions];
   view.dismissible = false;
   return finish(view);
  }
@@ -350,7 +367,7 @@ export function describeAuthOutcome(current, language, account) {
    const view = {kind: 'checking', tone: 'info', title: copy.checkingTitle, body: checkLine, statusText: copy.checkingTitle, actions: slow ? ['retryCapability', 'signOut'] : [], dismissible: false};
    return finish({...view, busy: busy === 'capability' || !busy});
   }
-  const view = {kind: 'checking', tone: parts.tone, title: parts.title, body: `${parts.body} ${checkLine}`, statusText: parts.status, actions: slow ? ['retryCapability', 'signOut'] : [], dismissible: false};
+  const view = {kind: 'checking', tone: parts.tone, title: parts.title, body: `${parts.body} ${checkLine}`, statusText: parts.status, actions: [...(slow ? ['retryCapability', 'signOut'] : []), ...noticeActions], dismissible: false};
   return finish({...view, busy: busy === 'capability' || !busy});
  }
  if (outcome === 'enrolled') {
@@ -359,13 +376,14 @@ export function describeAuthOutcome(current, language, account) {
    const message = t[actionMessage.key] ?? copy.actions.retryCapability;
    return finish({kind: 'action', tone: 'error', title: copy.actionErrorTitle, body: message, statusText: message, actions: ['dismiss'], dismissible: true});
   }
-  return finish({kind: 'enrolled', tone: 'success', title: parts.title, body: `${parts.body} ${copy.enrolledBody}`, statusText: parts.status, actions: ['dismiss'], dismissible: true});
+  const warning = parts.tone === 'warning' || parts.tone === 'error';
+  return finish({kind: 'enrolled', tone: warning ? parts.tone : 'success', title: parts.title, body: `${parts.body} ${copy.enrolledBody}`, statusText: parts.status, actions: ['dismiss', ...noticeActions.filter(action => action !== 'dismiss')], dismissible: true});
  }
  if (outcome === 'not_enrolled') {
   const view = parts
    ? {kind: 'not_enrolled', tone: 'warning', title: parts.title, body: `${parts.body} ${copy.notEnrolledBody}`, statusText: parts.status}
    : {kind: 'not_enrolled', tone: 'warning', title: copy.notEnrolledTitle, body: copy.notEnrolledBody, statusText: copy.notEnrolledTitle};
-  view.actions = ['checkEnrollment', 'signOut'];
+  view.actions = ['checkEnrollment', 'signOut', ...noticeActions];
   view.dismissible = false;
   return finish(view);
  }
@@ -373,7 +391,7 @@ export function describeAuthOutcome(current, language, account) {
   const view = parts
    ? {kind: 'session_expired', tone: 'error', title: parts.title, body: `${parts.body} ${copy.sessionExpiredBody}`, statusText: parts.status}
    : {kind: 'session_expired', tone: 'error', title: copy.sessionExpiredTitle, body: copy.sessionExpiredBody, statusText: copy.sessionExpiredTitle};
-  view.actions = ['retryCapability', 'signOut'];
+  view.actions = ['retryCapability', 'signOut', ...noticeActions];
   view.dismissible = false;
   return finish(view);
  }
@@ -383,7 +401,7 @@ export function describeAuthOutcome(current, language, account) {
   const view = parts
    ? {kind: 'error', tone: 'error', title: parts.title, body: `${parts.body} ${backendErrorBody}`, statusText: parts.status}
    : {kind: 'error', tone: 'error', title: copy.backendErrorTitle, body: backendErrorBody, statusText: copy.backendErrorTitle};
-  view.actions = ['retryCapability', 'signOut'];
+  view.actions = ['retryCapability', 'signOut', ...noticeActions];
   view.dismissible = false;
   return finish(view);
  }
@@ -406,18 +424,18 @@ export function describeAuthOutcome(current, language, account) {
     if (actionCooling) {
      return {...base, busy: false, tone: 'warning', title: copy.verificationTooManyTitle, body: copy.verificationTooManyBody(email), statusText: message, actions: ['checkVerification'], dismissible: false};
     }
-    return {...base, busy: false, tone: 'error', title: copy.verificationRequiredTitle, body: `${copy.verificationRequiredBody(email)} ${message}`, statusText: message, actions: cooldown ? ['checkVerification'] : ['resendVerification', 'checkVerification'], dismissible: false};
+    return {...base, busy: false, tone: 'error', title: copy.verificationRequiredTitle, body: `${copy.verificationRequiredBody(email)} ${message}`, statusText: message, actions: [...(cooldown ? ['checkVerification'] : ['resendVerification', 'checkVerification']), ...noticeActions], dismissible: false};
    }
    if (messageKey === 'emailOriginNotAuthorized') {
     const base = view.kind === 'unverified' ? view : {...view, kind: 'unverified'};
     if (actionCooling) {
      return {...base, busy: false, tone: 'warning', title: copy.verificationOriginTitle, body: copy.verificationOriginBody(email), statusText: message, actions: ['checkVerification'], dismissible: false};
     }
-    return {...base, busy: false, tone: 'error', title: copy.verificationOriginTitle, body: `${copy.verificationOriginBody(email)} ${message}`, statusText: message, actions: cooldown ? ['checkVerification'] : ['resendVerification', 'checkVerification'], dismissible: false};
+    return {...base, busy: false, tone: 'error', title: copy.verificationOriginTitle, body: `${copy.verificationOriginBody(email)} ${message}`, statusText: message, actions: [...(cooldown ? ['checkVerification'] : ['resendVerification', 'checkVerification']), ...noticeActions], dismissible: false};
    }
    if (messageKey === 'stillUnverified') {
     const base = view.kind === 'unverified' ? view : {...view, kind: 'unverified'};
-    const actions = cooldown ? ['checkVerification'] : ['resendVerification', 'checkVerification'];
+    const actions = [...(cooldown ? ['checkVerification'] : ['resendVerification', 'checkVerification']), ...noticeActions];
     const bodyText = cooldown ? copy.verificationTooManyBody(email) : copy.verificationRequiredBody(email);
     return {...base, busy: false, tone: 'warning', title: cooldown ? copy.verificationTooManyTitle : copy.verificationRequiredTitle, body: `${bodyText} ${message}`, statusText: message, actions};
    }
