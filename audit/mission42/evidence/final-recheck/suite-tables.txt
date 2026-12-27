@@ -1,0 +1,23 @@
+PASS C42-01 A: code, credits, grade, points
+PASS C42-01 B: code, title, credits, grade, points
+PASS C42-01 C: title, credits, grade (no course code)
+PASS C42-01 D: number, title, marks, maximum, credits, grade
+PASS C42-01 numeric-heavy marks sheet preserved
+PASS C42-03 mixed English/Dari/Pashto document
+PASS C42-06 mixed page GPA and direction-marked GPA offered with raw marks preserved
+PASS C42-08 stray Latin inside Dari line is flagged uncertain, not rewritten
+PASS C42-03 faint readable scan keeps text and offers GPA
+PASS C42-01/C42-02 faint-unreadable rejected without invented text
+PASS C42-01/C42-02 random-noise rejected without invented text
+PASS C42-01/C42-02 garbage-grid rejected without invented text
+PASS C42-01/C42-03 transcript table embedded in a 3-page PDF
+PASS C42-03 real OCR 19-page scanned PDF
+PASS C42-03 real OCR 50-page scanned PDF
+PASS C42-03 English transcript table under EN interface
+PASS C42-03 English transcript table under FA interface
+PASS C42-03 English transcript table under PS interface
+PASS C42-06 mixed-page GPA offered as a student-owned pending claim
+PASS C42-02 rejected single photo explains the rejection and accepts manual transcription
+PASS C42-02 multi-page PDF rejected-page warning and per-page controls (en)
+PASS C42-02 multi-page PDF rejected-page warning and per-page controls (fa)
+PASS C42-02 per-page OCR override reprocesses a rejected page and preserves the others

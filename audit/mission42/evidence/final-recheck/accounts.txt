@@ -1,0 +1,30 @@
+PASS A uploads 201
+PASS B cannot read A's document 404
+PASS B cannot review A's document 404
+PASS B cannot delete A's document 404
+PASS B's list has nothing of A 200
+PASS B's export has nothing of A 200
+PASS u refused /api/documents 403 {"error":"Sign in with an approved account","code":"email_not_verified"}
+PASS u refused /api/export 403 {"error":"Sign in with an approved account","code":"email_not_verified"}
+PASS u refused /api/profile 403 {"error":"Sign in with an approved account","code":"email_not_verified"}
+PASS anon refused /api/documents 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS anon refused /api/export 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS anon refused /api/profile 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS wrongaud refused /api/documents 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS wrongaud refused /api/export 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS wrongaud refused /api/profile 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS nope refused /api/documents 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS nope refused /api/export 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS nope refused /api/profile 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS null refused /api/documents 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS null refused /api/export 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS null refused /api/profile 401 {"error":"Sign in with an approved account","code":"unauthorized"}
+PASS unverified cannot erase 403
+PASS A's export holds own source text 200 keys profile,documents,plans,issuerAuthenticated
+PASS A document still intact after B attempts 
+erase via DELETE 200 {"deleted":true}
+PASS A list empty after erase 200
+PASS erased text absent from database file bytes 73728 bytes
+PASS still absent after restart 200
+failures 0
+acc exit 0

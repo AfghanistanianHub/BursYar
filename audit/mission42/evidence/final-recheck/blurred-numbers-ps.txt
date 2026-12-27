@@ -1,0 +1,12 @@
+{"lang":"ps","k":"numeric blur2.5","m":"auto","chars":77,"text":"Student ID 20419\nSubject 1 5\nSubject 2 78\nSubject 3 91\nTotal 254\nGPA: 341/400","label":"د سند تشخیص شوې ژبه: انګلیسي","st":"","editable":true,"auth":"not_verified","claims":[]}
+{"lang":"ps","k":"numeric blur2.5","m":"eng","chars":78,"text":"Student ID 20419\nSubject 1 85\nSubject 2 78\nSubject 3 91\nTotal 254\nGPA: 341/400","label":"د سند تشخیص شوې ژبه: انګلیسي","st":"","editable":true,"auth":"not_verified","claims":[]}
+{"lang":"ps","k":"numeric blur3.5","m":"auto","chars":0,"text":"","label":"","st":"OCR د دې سند متن ونه لوست. د سند ښکاره متن په لاندې ځای کې په لاس ولیکئ. دا لاسي لیکنه ده، رسمي تصدیق نه دی.","editable":true,"claims":[]}
+{"lang":"ps","k":"numeric blur3.5","m":"eng","chars":7,"text":"13884\n~","label":"د سند ژبه ناڅرګنده ده: یوه ژبه وټاکئ","st":"","editable":true,"auth":"not_verified","claims":[]}
+{"lang":"ps","k":"numeric blur4.5","m":"auto","chars":0,"text":"","label":"","st":"OCR د دې سند متن ونه لوست. د سند ښکاره متن په لاندې ځای کې په لاس ولیکئ. دا لاسي لیکنه ده، رسمي تصدیق نه دی.","editable":true,"claims":[]}
+{"lang":"ps","k":"numeric blur4.5","m":"eng","chars":0,"text":"","label":"","st":"OCR د دې سند متن ونه لوست. د سند ښکاره متن په لاندې ځای کې په لاس ولیکئ. دا لاسي لیکنه ده، رسمي تصدیق نه دی.","editable":true,"claims":[]}
+{"lang":"ps","k":"illegible blur12","m":"auto","chars":0,"text":"","label":"","st":"OCR د دې سند متن ونه لوست. د سند ښکاره متن په لاندې ځای کې په لاس ولیکئ. دا لاسي لیکنه ده، رسمي تصدیق نه دی.","editable":true,"claims":[]}
+{"lang":"ps","k":"illegible blur12","m":"eng","chars":0,"text":"","label":"","st":"OCR د دې سند متن ونه لوست. د سند ښکاره متن په لاندې ځای کې په لاس ولیکئ. دا لاسي لیکنه ده، رسمي تصدیق نه دی.","editable":true,"claims":[]}
+{"lang":"ps","k":"arabic-unmarked","m":"auto","chars":32,"text":"وزارت معارف\nشهادت نامه\nمحمد احمد","label":"د سند ژبه ناڅرګنده ده: یوه ژبه وټاکئ","st":"","editable":true,"auth":"not_verified","claims":[]}
+{"lang":"ps","k":"arabic-unmarked","m":"mixed","chars":32,"text":"وزارت معارف\nشهادت نامه\nمحمد احمد","label":"د سند ژبه ناڅرګنده ده: دري + پښتو","st":"","editable":true,"auth":"not_verified","claims":[]}
+{"lang":"ps","k":"arabic-unmarked","m":"fas","chars":32,"text":"وزارت معارف\nشهادت نامه\nمحمد احمد","label":"د سند تشخیص شوې ژبه: دري","st":"","editable":true,"auth":"not_verified","claims":[]}
+off 0 csp 0

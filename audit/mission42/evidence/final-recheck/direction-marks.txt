@@ -1,0 +1,8 @@
+"‎Cumulative GPA: 3.27 / 4.00‏" [{"field":"gpa","value":{"gpa":3.27,"scale":4},"sourceExcerpt":"‎Cumulative GPA: 3.27 / 4.00‏","uncertain":true,"start":0}]
+"‏‪Cumulative GPA: 3.27 / 4.00‬" [{"field":"gpa","value":{"gpa":3.27,"scale":4},"sourceExcerpt":"‏‪Cumulative GPA: 3.27 / 4.00‬","uncertain":true,"start":0}]
+"Cumulative GPA:‎ 3.27‏ / 4.00" [{"field":"gpa","value":{"gpa":3.27,"scale":4},"sourceExcerpt":"Cumulative GPA:‎ 3.27‏ / 4.00","uncertain":true,"start":0}]
+plain | claims degree,gpa | consistency not_assessed | unreadable []
+marks at both ends | claims degree,gpa | consistency not_assessed | unreadable []
+damaged number, plain | claims degree | consistency not_assessed | unreadable []
+Dari with marks | claims degree,gpa | consistency not_assessed | unreadable []
+Dari plain | claims degree,gpa | consistency not_assessed | unreadable []

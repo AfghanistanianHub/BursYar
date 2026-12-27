@@ -1,0 +1,14 @@
+normal                             {"width":12000,"height":12000}
+1 stray before SOF                 {"width":12000,"height":12000}
+16 stray before SOF                {"width":12000,"height":12000}
+17 stray before SOF                null
+64 stray before SOF                null
+stray right after SOI              {"width":4032,"height":3024}
+progressive C2                     {"width":12000,"height":12000}
+fake small SOF in junk then real   {"width":100,"height":100}
+--- in the browser, 7000x9000 JPEG
+stray 0 bytes 647801
+stray 16 bytes 647817
+stray 17 bytes 647818
+stray 64 bytes 647865
+      4 preview false chars 0 | Image dimensions are unsupported.

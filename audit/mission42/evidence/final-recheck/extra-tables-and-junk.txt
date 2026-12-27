@@ -1,0 +1,39 @@
+en auto | fa table fa-digits | chars=133 | claims gpa={"gpa":3.61,"scale":4}? | Detected document language: English + Dari | 
+     "دانشگاه نمونه هرات\nکارتامه قعصمالۍ\n۱ ریاضی ۳ ۸۵\nکا هزوک ‎VAY‏\n۹0 ۲2 LoS ۳\n۴ تاريخ ۲ ۸۸\n٩۳ ۲ ‏انگلیسی‎ ۵\n۶ بیولوژی ۳ ۸۰\nمعدل: 3.61/4.0"
+en auto | fa table latin-digits | chars=123 | claims gpa={"gpa":3.61,"scale":4}? | Document language is uncertain: Dari | 
+     "دانشگاه نمونه هرات\n‎ra DLS;‏ تحصای\n1 ریاضی 853\n2 فزیک 784\n3 سا 4 91\n4 تاريخ 2 88\n5 انگلیسی 2 93\nومولوژی 3 80\nمعدل: 3.61/4.0"
+en auto | ps table | chars=142 | claims none | Detected document language: Pashto | 
+     "د هرات نمونه يي پوهنتون\nد زده کوونکي پاڼه\n۱ رياضي ۱۰۰ ۸۵ ۳\n۴ ۷۸ ٠٠١ ‏فزیک‎ ۲\nFall: ‏ما‎\n۲ ۸۸ ٠٠١ ‏تاريخ‎ ۴\n۵ انگليسي ۱۰۰ ‎٩۳‏ ۲\nاوسط: 3.18/4.0"
+en auto | short table 3 rows | chars=67 | claims gpa={"gpa":3.27,"scale":4}? | Detected document language: English | 
+     "MTH 101\t3\tA\t12.0\nPHY 110\t4\tB\t12.0\nCHM 120\t4\tB\t12.0\nGPA: 3.27 / 4.00"
+en auto | summary only numbers | chars=0 | claims - |  | OCR found text on this scan, but it was rejected because it did not look like readable text. Choose another OCR language above and
+     ""
+en auto | marks sheet | chars=0 | claims - |  | OCR found text on this scan, but it was rejected because it did not look like readable text. Choose another OCR language above and
+     ""
+en auto | continuation | chars=204 | claims none | Detected document language: English | 
+     "MTH 101\t3\t4\t12.0\nPHY 110\t4\tB+\t132\nCHM 120\t4\tB\t12.0\nENG 105\t2\tA-\t7.4\nESE 210]\t3\t4\t12.0\nSTA 230\t8\tB\t9.0\nECO 150\t3\tCH\t6.9\nHIS 140\t2\tB-\t5.4\nBIO 115\t4\tA\t16.0\nCSC 340\t8\tB+\t99)\n"
+fa auto | grid digits | chars=0 | claims - |  | OCR در این اسکن متنی یافت، اما چون متن خوانا به نظر نمی‌رسید رد شد. زبان OCR دیگری را در بالا انتخاب کنید و دوباره تلاش کنید، یا م
+     ""
+fa auto | grid digits+letters | chars=0 | claims - |  | OCR در این اسکن متنی یافت، اما چون متن خوانا به نظر نمی‌رسید رد شد. زبان OCR دیگری را در بالا انتخاب کنید و دوباره تلاش کنید، یا م
+     ""
+fa auto | grid A-F + digits | chars=0 | claims - |  | متن این تصویر با OCR خوانده نشد. متن مدرک را خودتان در کادر زیر وارد کنید. این کار رونویسی دستی است و اصالت مدرک را تأیید نمی‌کند.
+     ""
+fa auto | faint unreadable | chars=81 | claims gpa={"gpa":3.27,"scale":4}?;degree="bachelor"? | زبان تشخیص‌داده‌شدهٔ سند: انگلیسی | 
+     "HERAT INVENTED UNIVERSITY\nCumulative GPA: 3.27 / 4.00\nDegree: Bachelor of Science"
+fa auto | invoice | chars=70 | claims none | زبان تشخیص‌داده‌شدهٔ سند: انگلیسی | 
+     "Invoice 2041\nChair\t2\t40\t80\nTable\t1\t90\t90\nLamps\t3\t15 45\nTotal\t6\t145\t215"
+fa auto | noise p9000 dot3 | chars=188 | claims none | زبان سند نامطمئن است: انگلیسی | 
+     "‎٢\tFos‏\tناو\tو\t۹\t‎ee\tEo‏\tلزا\tان\tی\n٢ل‏ لا\t©\t‎all\ten,‏\tو\tللا\t11(\t‎Se\tSoe\tse\tmi Has\tsae\tang‏\tی\n‎Mado\tToe\tCn\tDRE\tSA?\tofa\toF\tEcon\t7\t11177777777‏\tونو\t‎Ow‏\tو\n‎Dg\tboo\tgia\tas\tpag\tO"
+marks eng | chars 68 | claims none | Detected document language: English |  "101NSR788E\n102 4 85 A\n0s) 8 Gil A\n104 2 66 C\n105 3 74 B\nTotal 15 394"
+noise p9000 s7 dot3 | chars 188 | claims none | Document language is uncertain: English |  "‎٢\tFos‏\tناو\tو\t۹\t‎ee\tEo‏\tلزا\tان\tی\n٢ل‏ لا\t©\t‎all\ten,‏\tو\tللا\t11(\t‎Se\tSoe\tse\tmi Has\tsae\tang‏\tی"
+noise p3000 s11 dot6 | chars 0 | claims - |  | Local PDF/OCR extraction is unavailable or took too long. Check your connection, select fe ""
+noise p900 s5 dot14 | chars 0 | claims - |  | OCR could not read this scan. Type or paste the visible text below. This will be recorded  ""
+noise p9000 s21 dot3 | chars 406 | claims none | Document language is uncertain: English |  "He\twy\t‏د\tنو‎\t“Ooo\tHO\t٢\t‏خی‎\t17\tWf 80\t0\t5\tBRO.\tCL Aen\taa Eo LAT\n‏و‎\t۰۶٠\tIu\t‏مو راو\tو\tیي\tو\tی"
+nn exit 0
+--- previous candidate 3b34a6a, same noise
+marks eng | chars 68 | claims none | Detected document language: English |  "101NSR788E\n102 4 85 A\n0s) 8 Gil A\n104 2 66 C\n105 3 74 B\nTotal 15 394"
+noise p9000 s7 dot3 | chars 188 | claims none | Document language is uncertain: English |  "‎٢\tFos‏\tناو\tو\t۹\t‎ee\tEo‏\tلزا\tان\tی\n٢ل‏ لا\t©\t‎all\ten,‏\tو\tللا\t11(\t‎Se\tSoe\tse\tmi Has\tsae\tang‏\tی"
+noise p3000 s11 dot6 | chars 0 | claims - |  | Local PDF/OCR extraction is unavailable or took too long. Check your connection, select fe ""
+noise p900 s5 dot14 | chars 0 | claims - |  | OCR could not read this scan. Type or paste the visible text below. This will be recorded  ""
+noise p9000 s21 dot3 | chars 406 | claims none | Document language is uncertain: English |  "He\twy\t‏د\tنو‎\t“Ooo\tHO\t٢\t‏خی‎\t17\tWf 80\t0\t5\tBRO.\tCL Aen\taa Eo LAT\n‏و‎\t۰۶٠\tIu\t‏مو راو\tو\tیي\tو\tی"
+no exit 0

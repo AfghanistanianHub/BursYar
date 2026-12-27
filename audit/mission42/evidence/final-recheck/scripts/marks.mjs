@@ -1,0 +1,3 @@
+const R=process.env.AUDIT_ROOT+'/engine/';const {DocumentStore}=await import(R+'documents.js');
+const f=(n,g)=>{const s=DocumentStore.memory();const d=s.upload('s',{consent:true,mime:'text/plain',text:`HERAT INVENTED UNIVERSITY\nDegree: Bachelor of Science\n${g}\n`,extractionMethod:'local_image_ocr'});console.log(n,'| claims',d.pending.map(c=>c.field).join()||'none','| consistency',d.consistency,'| unreadable',JSON.stringify(d.unreadableFields??d.unreadable??Object.keys(d).filter(k=>/unread/i.test(k))));};
+f('plain','Cumulative GPA: 3.27 / 4.00');f('marks at both ends','\u200eCumulative GPA: 3.27 / 4.00\u200f');f('damaged number, plain','Cumulative GPA: 3.2x / 4.00');f('Dari with marks','\u200fمعدل: 3.60/4.0\u200e');f('Dari plain','معدل: 3.60/4.0');

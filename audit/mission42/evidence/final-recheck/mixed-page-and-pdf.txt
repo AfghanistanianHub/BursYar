@@ -1,0 +1,24 @@
+en mixed-en-fa chars 124 claims degree"bachelor"?;gpa{"gpa":3.27,"scale":4}? ["Cumulative GPA: 3.27 / 4.00"]
+en pdf cert+marks-sheet+cert chars 371 claims degree"bachelor"?;gpa{"gpa":3.27,"scale":4}?;languageTest{"test":"IELTS Academic","overall":6.5,"bands":{"listening":7,"reading":6.5,"writing":6,"speaking":6.5}}? ["Cumulative GPA: 3.27 / 4.00"]
+    [
+  'TXT up to 12 KB · PDF up to 50 pages and 20 MB · PNG/JPEG up to 20 MB',
+  '2',
+  'Your browser extracts text locally. Only reviewed text (up to 48 KB for PDFs and images; 12 KB for TXT) is saved with your consent. Check OCR for errors, especially in Dari and Pashto. This review cannot verify authenticity.',
+  'Page 2 · 87%'
+]
+fa mixed-en-fa chars 124 claims degree"bachelor"?;gpa{"gpa":3.27,"scale":4}? ["Cumulative GPA: 3.27 / 4.00"]
+fa pdf cert+marks-sheet+cert chars 371 claims degree"bachelor"?;gpa{"gpa":3.27,"scale":4}?;languageTest{"test":"IELTS Academic","overall":6.5,"bands":{"listening":7,"reading":6.5,"writing":6,"speaking":6.5}}? ["Cumulative GPA: 3.27 / 4.00"]
+    [
+  'TXT تا ۱۲ کیلوبایت · PDF تا ۵۰ صفحه و ۲۰ مگابایت · PNG/JPEG تا ۲۰ مگابایت',
+  '۲',
+  'مرورگر شما متن را استخراج می‌کند. فقط متن بازبینی‌شده (تا ۴۸ کیلوبایت برای PDF و تصویر؛ تا ۱۲ کیلوبایت برای TXT) با رضایت شما ذخیره می‌شود. متن را به‌ویژه در دری و پشتو برای خطاهای OCR بررسی کنید. این بررسی اصالت سند را تأیید نمی‌',
+  'صفحهٔ ۲ · ۸۷%'
+]
+ps mixed-en-fa chars 124 claims degree"bachelor"?;gpa{"gpa":3.27,"scale":4}? ["Cumulative GPA: 3.27 / 4.00"]
+ps pdf cert+marks-sheet+cert chars 371 claims degree"bachelor"?;gpa{"gpa":3.27,"scale":4}?;languageTest{"test":"IELTS Academic","overall":6.5,"bands":{"listening":7,"reading":6.5,"writing":6,"speaking":6.5}}? ["Cumulative GPA: 3.27 / 4.00"]
+    [
+  'TXT تر ۱۲ کیلوبایټو · PDF تر ۵۰ پاڼو او ۲۰ مېګابایټو · PNG/JPEG تر ۲۰ مېګابایټو',
+  '۲',
+  'ستاسو براوزر متن په ځايي ډول راباسي. یوازې بیاکتل شوی متن (تر ۴۸ کیلوبایټو د PDF او انځور لپاره؛ تر ۱۲ کیلوبایټو د TXT لپاره) ستاسو په اجازه ساتل کېږي. د OCR تېروتنې په ځانګړي ډول په دري او پښتو کې وګورئ. دا کتنه د سند اصالت نه ثا',
+  'پاڼه ۲ · ۸۷%'
+]
