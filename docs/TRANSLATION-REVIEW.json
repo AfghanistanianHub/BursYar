@@ -8,6 +8,132 @@
   },
   "pendingStrings": [
     {
+      "source": "src/auth-copy.js",
+      "key": "emailInFlight",
+      "en": "A verification or reset email request is already in progress. Wait a few seconds, then try again.",
+      "fa": "درخواست ایمیل تأیید یا بازیابی از قبل در حال انجام است. چند ثانیه صبر کنید و دوباره تلاش کنید.",
+      "ps": "د تایید یا بیا جوړولو برېښنالیک غوښتنه مخکې روانه ده. څو ثانیې صبر وکړئ، بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "emailOriginNotAuthorized",
+      "en": "This site address is not registered for sign-in emails. Nothing was changed. Ask the project owner to add this site address to the authorized sign-in domains, then try again.",
+      "fa": "این نشانی سایت برای ایمیل‌های ورود ثبت نشده است. چیزی تغییر نکرد. از مسئول پروژه بخواهید این نشانی سایت را به دامنه‌های مجاز ورود بیفزاید و سپس دوباره تلاش کنید.",
+      "ps": "دا سایټ پته د ننوتلو برېښنالیکونو لپاره نه ده ثبت شوې. هېڅ شی بدل نه شو. له پروژې مسؤل وغواړئ چې دا سایټ پته د ننوتلو مجازو ډومېنونو ته ورزیاته کړي، بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "operationInProgress",
+      "en": "Another sign-in is still finishing. Wait a moment, then try again.",
+      "fa": "یک ورود دیگر هنوز کامل نشده است. کمی صبر کنید و دوباره تلاش کنید.",
+      "ps": "بل ننوتل لا بشپړ نه دی. لږ صبر وکړئ، بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "createdProfileUpdateNote",
+      "en": "Your optional display name was not saved. You can add it later in Account settings.",
+      "fa": "نام نمایشی اختیاری شما ذخیره نشد. می‌توانید آن را بعداً در تنظیمات حساب بیفزایید.",
+      "ps": "ستاسو اختیاري ښکاره نوم خوندي نه شو. کولای شئ وروسته یې د حساب په تنظیماتو کې ورزیات کړئ.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "verificationOriginTitle",
+      "en": "Verification email address is not authorized",
+      "fa": "نشانی ایمیل تأیید مجاز نیست",
+      "ps": "د تایید برېښنالیک پته نه ده مجازه",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "verificationOriginBody",
+      "en": "The sign-in service rejected the email for this site address, so no link was sent to ${email}. Ask the project owner to add this site address to the authorized sign-in domains, then select “Send the link again”. Email verification is still required before private features turn on.",
+      "fa": "سرویس ورود ایمیل را برای این نشانی سایت نپذیرفت، بنابراین پیوندی به ${email} فرستاده نشد. از مسئول پروژه بخواهید این نشانی سایت را به دامنه‌های مجاز ورود بیفزاید و سپس «فرستادن دوبارهٔ پیوند» را بزنید. تا تأیید ایمیل، بخش‌های خصوصی روشن نمی‌شوند.",
+      "ps": "د ننوتلو خدمت دې سایټ پتې ته برېښنالیک ونه منلو، نو ${email} ته هیڅ لینک ونه لېږل شو. له پروژې مسؤل وغواړئ چې دا سایټ پته د ننوتلو مجازو ډومېنونو ته ورزیاته کړي، بیا «لینک بیا ولېږئ» وټاکئ. تر تایید پورې شخصي برخې بندې پاتې کېږي.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-host.js",
+      "key": "title",
+      "en": "Sign-in needs a registered address",
+      "fa": "ورود به نشانی ثبت‌شده نیاز دارد",
+      "ps": "ننوتل ثبت شوې پته غواړي",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-host.js",
+      "key": "body",
+      "en": "Google sign-in is not available from ${host}. The sign-in service only accepts addresses registered for this project, and temporary preview addresses are not on that list. Email sign-in works here.",
+      "fa": "ورود با گوگل از نشانی ${host} در دسترس نیست. سرویس ورود فقط نشانی‌های ثبت‌شده برای این پروژه را می‌پذیرد و نشانی‌های پیش‌نمایش موقت در آن فهرست نیستند. ورود با ایمیل اینجا کار می‌کند.",
+      "ps": "له ${host} پتې د ګوګل له لارې ننوتل ممکن نه دي. د ننوتلو خدمت یوازې د دې پروژې لپاره ثبت شوې پتې مني او لنډمهاله مخکتنې پتې په دې لړلیک کې نه وي. دلته له برېښنالیک سره ننوتل کار کوي.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-host.js",
+      "key": "action",
+      "en": "Open the sign-in site",
+      "fa": "باز کردن نشانی ورود",
+      "ps": "د ننوتلو پته پرانیزئ",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-host.js",
+      "key": "fix",
+      "en": "Project owner: add this address under Firebase Authentication → Settings → Authorized domains, then reload. Never add a wildcard or a temporary deployment URL.",
+      "fa": "مسئول پروژه: این نشانی را در Firebase Authentication ← Settings ← Authorized domains بیفزاید و صفحه را دوباره بارگذاری کند. هرگز نشانی عام (wildcard) یا نشانی استقرار موقت را نیفزاید.",
+      "ps": "د پروژې مسؤل: دا پته د Firebase Authentication ← Settings ← Authorized domains لاندې ورزیاته کړئ، بیا پاڼه بیا پرانیزئ. هیڅکله عامه نښه (wildcard) یا لنډمهاله ځای پرځای کولو پته مه ورزیاتوئ.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-feedback.js",
+      "key": "timeout",
+      "en": "Sign-in is taking longer than expected. Check your connection and try again. If you already signed in, the page will update when it finishes.",
+      "fa": "ورود بیش از حد انتظار طول کشید. اتصال خود را بررسی و دوباره تلاش کنید. اگر قبلاً وارد شده‌اید، با کامل شدن کار صفحه به‌روز می‌شود.",
+      "ps": "ننوتل له تمې ډېر وخت ونیو. خپله اړیکه وګورئ او بیا هڅه وکړئ. که مخکې ننوتلي یاست، پاڼه به د بشپړېدو سره تازه شي.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-feedback.js",
+      "key": "busy",
+      "en": "Another sign-in is still finishing. Wait a moment, then try again.",
+      "fa": "یک ورود دیگر هنوز کامل نشده است. کمی صبر کنید و دوباره تلاش کنید.",
+      "ps": "بل ننوتل لا بشپړ نه دی. لږ صبر وکړئ، بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/sign-in-action.js",
+      "key": "timeout",
+      "en": "Sign-in is taking longer than expected. Check your connection and try again. If you already signed in, the page will update when it finishes.",
+      "fa": "ورود بیش از حد انتظار طول کشید. اتصال خود را بررسی و دوباره تلاش کنید. اگر قبلاً وارد شده‌اید، با کامل شدن کار صفحه به‌روز می‌شود.",
+      "ps": "ننوتل له تمې ډېر وخت ونیو. خپله اړیکه وګورئ او بیا هڅه وکړئ. که مخکې ننوتلي یاست، پاڼه به د بشپړېدو سره تازه شي.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/sign-in-action.js",
+      "key": "busyNote",
+      "en": "Another sign-in is still finishing. Wait a moment, then try again.",
+      "fa": "یک ورود دیگر هنوز کامل نشده است. کمی صبر کنید و دوباره تلاش کنید.",
+      "ps": "بل ننوتل لا بشپړ نه دی. لږ صبر وکړئ، بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
       "source": "src/documents.js",
       "key": "consentRequired",
       "en": "Tick the consent box before uploading or saving a document.",
@@ -3226,7 +3352,8 @@
     "Review Mission 24 preview-edit provenance-cleared notice in English, Dari and Pashto; it stays PENDING fluent human review",
     "Mission 31 registered the Mission 27 erasure-confirmation, restricted-dashboard and authentication-cooldown copy that had shipped without a registry row; each new row carries addedInMission31 and is verified against its source file",
     "Mission 32 registered homeCopy.instrument.paperAria, the hero sample-transcript image's accessible name, as instrument.paperAria in src/home-copy.js; each new row carries addedInMission32 and is verified against its source file",
-    "Mission 42 registered the OCR document-language selector, detection and override copy (auto, mixed, language names, detection, uncertainty and override controls) in src/documents.js; each new row carries addedInMission42 and is verified against its source file"
+    "Mission 42 registered the OCR document-language selector, detection and override copy (auto, mixed, language names, detection, uncertainty and override controls) in src/documents.js; each new row carries addedInMission42 and is verified against its source file",
+    "Mission 48 registered the new and changed authentication copy: emailOriginNotAuthorized, emailInFlight, operationInProgress, verificationOriginTitle/Body, createdProfileUpdateNote, sign-in timeout and busy feedback, and authHostCopy title/body/action/fix in English, Dari and Pashto; each new row carries addedInMission48 and is verified against its source file, and all rows remain PENDING_HUMAN_REVIEW"
   ],
   "approvalRule": "An authorized fluent human must supply reviewer identity, timestamp and specific output digest before marking reviewed. Automated tests never approve translations."
 }

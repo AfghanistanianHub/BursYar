@@ -48,7 +48,10 @@ try {
       await expect(status).not.toContainText(/sensitive-diagnostic-marker|auth\/|Firebase/);
       if(code==='auth/unauthorized-domain') {
         await expect(login).toBeHidden();
-        await expect(account.getByRole('link')).toHaveAttribute('href','https://bursyar.vercel.app');
+        // A loopback/dev origin never redirects to production for sign-in; the
+        // host note explains the state in place.
+        await expect(account.locator('.bx-auth-main-site')).toHaveCount(0);
+        await expect(account.locator('.bx-auth-host-note')).toBeVisible();
         await expect(account.locator('.bx-auth-browse')).toBeFocused();
       }else await expect(login).toBeEnabled();
     }

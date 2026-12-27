@@ -18,7 +18,7 @@ function fixture({maxConcurrent=2}={}){
   infer:async()=>{throw Error('verification routes must never call a model');},
   verify:async token=>{
    if(!token||token==='revoked')throw Error('no account');
-   return {uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true};
+   return {uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,firebase:{sign_in_provider:'google.com'}};
   },
   loadFamilyGrant:async()=>null
  });
@@ -241,7 +241,7 @@ test('verification routes report unavailable instead of pretending to work',asyn
  const server=createInferenceServer({
   projectId:'demo-bursyar',origin,documents,
   quota:{reserve(){throw Error('unused');}},infer:async()=>{},
-  verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true})
+  verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,firebase:{sign_in_provider:'google.com'}})
  });
  const base=await listen(server);
  try{

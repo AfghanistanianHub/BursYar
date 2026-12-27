@@ -12,7 +12,7 @@ const program={id:'synthetic-reviewed-test',coverageComplete:true,sourceUrl:'htt
 test('deterministic and guardian HTTP workflows use stored profiles, isolate claims, export/erase and make zero provider calls',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'bursyar-family-'));const documents=new DocumentStore(join(dir,'docs.db'));let calls=0,reservations=0,revoked=false;
  const grant={guardianUid:'guardian',subjectId:'student',authorityVerified:true,consentActive:true,subjectAgeBand:'under_18',expiresAt:Date.now()+60000};
- const server=createInferenceServer({projectId:'demo-bursyar',origin:'http://localhost',documents,catalog:createScholarshipCatalog([program]),loadFamilyGrant:async()=>({...grant,consentActive:!revoked}),quota:{reserve(){reservations++;}},infer:async()=>{calls++;},verify:async uid=>({uid,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true})});
+ const server=createInferenceServer({projectId:'demo-bursyar',origin:'http://localhost',documents,catalog:createScholarshipCatalog([program]),loadFamilyGrant:async()=>({...grant,consentActive:!revoked}),quota:{reserve(){reservations++;}},infer:async()=>{calls++;},verify:async uid=>({uid,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,firebase:{sign_in_provider:'google.com'}})});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const api=async(path,method='GET',body,uid='guardian')=>fetch(`http://127.0.0.1:${server.address().port}/api${path}`,{method,headers:{authorization:`Bearer ${uid}`,'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
  try{

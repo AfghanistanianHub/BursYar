@@ -285,10 +285,11 @@ test('the surfaces use the shared store, timeouts and banner contracts', () => {
  const security = read('src/account-security.js');
  const auth = read('src/auth.js');
  assert.doesNotMatch(panel, /memory\.flash/, 'the one-shot flash that vanished on remount is gone');
- assert.match(panel, /withTimeout\(accountAction\('create'/);
+ assert.match(panel, /const registration = accountAction\('create'/);
+ assert.match(panel, /withTimeout\(registration, AUTH_ACTION_TIMEOUT_MS\)/);
  assert.match(panel, /withTimeout\(accountAction\('signIn'/);
  assert.match(panel, /withTimeout\(accountAction\('resetPassword'/);
- assert.match(panel, /setAuthNotice\(\{kind: sent \? 'createdSent' : 'createdEmailFailed'/);
+ assert.match(panel, /kind: sent \? 'createdSent' : 'createdEmailFailed'/);
  assert.match(panel, /setAuthNotice\(\{kind: result\?\.linked \? 'linked' : 'signedIn'/);
  assert.match(panel, /describeAuthOutcome\(/);
  assert.match(panel, /showUnavailable\(false\)/, 'the preview host note stays inline without overwriting the action status');

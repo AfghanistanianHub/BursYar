@@ -6,7 +6,7 @@ import {adultPolicy} from './helpers/policy.js';
 const projectId='demo-bursyar';
 const body={text:'Applicants must provide academic transcripts. Tuition fees are covered.',sourceUrl:'https://university.example/award',language:'en'};
 async function withServer(options,run){
- const server=createInferenceServer({projectId,origin:'http://localhost:5173',verify:async()=>({uid:'one',aud:projectId,iss:`https://securetoken.google.com/${projectId}`,bursyarDemo:true}),quota:{reserve(){throw Error('must not reserve');}},diagnose(){},...options});
+ const server=createInferenceServer({projectId,origin:'http://localhost:5173',verify:async()=>({uid:'one',aud:projectId,iss:`https://securetoken.google.com/${projectId}`,bursyarDemo:true,firebase:{sign_in_provider:'google.com'}}),quota:{reserve(){throw Error('must not reserve');}},diagnose(){},...options});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  try{await run(`http://127.0.0.1:${server.address().port}`);}finally{await new Promise(r=>server.close(r));}
 }

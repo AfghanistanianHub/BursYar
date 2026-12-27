@@ -16,7 +16,7 @@ function fixture({maxConcurrent=2}={}){
   projectId:'demo-bursyar',origin,documents,maxConcurrent,
   quota:{reserve(){throw Error('unused');}},
   infer:async()=>{throw Error('unused');},
-  verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true}),
+  verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,firebase:{sign_in_provider:'google.com'}}),
   diagnose:record=>records.push(record)
  });
  return {dir,documents,server,records};

@@ -1,0 +1,433 @@
+#!/usr/bin/env node
+// Authentication environment-contract validator.
+//
+//   node scripts/validate-auth-environment.mjs
+//       Offline repository invariants only. Safe for CI and for every branch.
+//
+//   node scripts/validate-auth-environment.mjs --env production|staging|preview|local
+//       Run in the deployment environment with its real variables. Fails closed
+//       on drift, on missing values, and on staging/preview using production
+//       Firebase, origin, backend or storage settings. Secret values are never
+//       printed; only variable names and non-secret expected values are named.
+import {readFileSync} from 'node:fs';
+import {dirname, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const rootDefault = dirname(dirname(fileURLToPath(import.meta.url)));
+export const CONTRACT_PATH = 'config/auth-environments.json';
+export const LOOPBACK_HOSTS = Object.freeze(['localhost', '127.0.0.1']);
+const PROJECT_ID = /^[a-z][a-z0-9-]{4,62}$/;
+const HOST_LABEL = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+
+export function loadContract(root = rootDefault) {
+ return JSON.parse(readFileSync(resolve(root, CONTRACT_PATH), 'utf8'));
+}
+
+export function parseHosts(value) {
+ return String(value ?? '').split(',').map(entry => entry.trim().toLowerCase()).filter(Boolean);
+}
+
+function normalizeHost(value) {
+ const raw = String(value ?? '').trim().toLowerCase();
+ if (!raw) return null;
+ if (LOOPBACK_HOSTS.includes(raw)) return raw;
+ if (raw.length > 253 || raw.includes('*') || raw.includes('/') || raw.includes('@') || raw.includes(':') || raw.startsWith('.') || raw.endsWith('.')) return null;
+ const labels = raw.split('.');
+ return labels.length >= 2 && labels.every(label => HOST_LABEL.test(label)) ? raw : null;
+}
+
+function isLoopbackHost(host) {
+ const value = String(host ?? '').trim().toLowerCase();
+ return LOOPBACK_HOSTS.includes(value) || value === '::1' || value === '[::1]';
+}
+
+function hostOf(url) {
+ try { return new URL(String(url)).hostname.toLowerCase(); } catch { return null; }
+}
+
+function protocolOf(url) {
+ try { return new URL(String(url)).protocol; } catch { return null; }
+}
+
+function temporaryVercelHost(host, productionHost) {
+ return host.endsWith('.vercel.app') && host !== productionHost;
+}
+
+function arrayEquals(a, b) {
+ return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((value, index) => value === b[index]);
+}
+
+function failureCollector() {
+ const checks = [];
+ const failures = [];
+ const ownerActions = [];
+ const add = (ok, label) => { checks.push({ ok: Boolean(ok), label }); if (!ok) failures.push(label); return Boolean(ok); };
+ return { checks, failures, ownerActions, add };
+}
+
+function renderVars(renderYaml) {
+ const vars = {};
+ let current = '';
+ for (const line of renderYaml.split('\n')) {
+  const key = line.match(/^\s*-\s*key:\s*([A-Z0-9_]+)\s*$/);
+  if (key) { current = key[1]; continue; }
+  const value = line.match(/^\s+value:\s*(.*?)\s*$/);
+  if (value && current) { vars[current] = value[1].replace(/^['"]|['"]$/g, ''); current = ''; }
+ }
+ return vars;
+}
+
+// Static invariants of the contract itself. A staging/preview environment with
+// status owner_action_required and null Firebase fields passes the offline
+// contract while still recording its open deployment actions; deployment mode
+// rejects the same null fields.
+export function validateContract(contract) {
+ const { checks, failures, ownerActions, add } = failureCollector();
+ add(contract && contract.schemaVersion === 1, 'contract schemaVersion is 1');
+ add(Array.isArray(contract?.authHandlerModes) && contract.authHandlerModes.includes('firebase-hosted') && contract.authHandlerModes.includes('same-origin'), 'contract lists the two reviewed auth handler modes');
+ const envs = contract?.environments ?? {};
+ const production = envs.production ?? {};
+ const staging = envs.staging ?? {};
+ const preview = envs.preview ?? {};
+ const local = envs.local ?? {};
+ const planned = envs.planned_public ?? {};
+ const productionHost = String(contract?.productionHost ?? '').toLowerCase();
+ const productionAuthDomain = String(contract?.environments?.production?.firebaseAuthDomain ?? '').toLowerCase();
+
+ add(production.environment === 'production' && production.status === 'active', 'production is the active production environment');
+ add(production.siteUrl === `https://${productionHost}` && productionHost === 'bursyar.vercel.app', 'production site is https://bursyar.vercel.app');
+ add(PROJECT_ID.test(String(production.firebaseProjectId ?? '')), 'production names one valid Firebase project');
+ add(production.firebaseAuthDomain === `${production.firebaseProjectId}.firebaseapp.com`, 'production authDomain is the exact Firebase handler domain for its project');
+ add(contract.authHandlerModes?.includes(production.authHandlerMode), `production auth handler mode is reviewed (${production.authHandlerMode})`);
+ add(production.authHandlerMode === 'same-origin', 'production selects the same-origin auth handler proxy');
+ add(protocolOf(production.backendUrl) === 'https:', 'production backend URL is https');
+ add(production.storageScope === 'production', 'production storage scope is production');
+ add(production.origin === production.siteUrl && production.continueUrlBase === production.siteUrl, 'production CORS origin and continue URL base equal its site URL');
+ add(production.enrollmentMode === 'closed_pilot' && production.reviewEnrollment === false, 'production enrollment is the closed pilot without review enrollment');
+ const productionHosts = Array.isArray(production.authorizedHosts) ? production.authorizedHosts : [];
+ add(productionHosts.includes(productionHost), 'production authorized hosts include the exact production host');
+ add(productionHosts.every(host => host === productionHost), 'production authorized hosts contain only the exact registered production host');
+ add(!productionHosts.some(host => String(host).includes('*') || temporaryVercelHost(String(host), productionHost)), 'production authorized hosts contain no wildcard or temporary deployment URL');
+
+ add(staging.environment === 'staging', 'staging declares the staging environment');
+ add(contract.stagingHost === 'staging.borsiyeh.com' && staging.siteUrl === 'https://staging.borsiyeh.com', 'staging uses the stable hostname https://staging.borsiyeh.com');
+ add(staging.origin === staging.siteUrl && staging.continueUrlBase === staging.siteUrl, 'staging origin and continue URL base equal the stable staging URL');
+ add(arrayEquals(staging.authorizedHosts, ['staging.borsiyeh.com']), 'staging authorizes only the exact stable staging hostname');
+ add(protocolOf(staging.backendUrl) === 'https:' && staging.backendUrl === contract.reviewBackendUrl, 'staging routes to the isolated review backend');
+ add(staging.storageScope === 'review' && staging.reviewEnrollment === true, 'staging uses the review storage scope with review enrollment');
+ add(staging.enrollmentMode === 'closed_pilot', 'staging keeps closed-pilot enrollment');
+ add(contract.authHandlerModes?.includes(staging.authHandlerMode), `staging auth handler mode is reviewed (${staging.authHandlerMode})`);
+ const stagingProject = staging.firebaseProjectId ?? null;
+ const stagingDomain = staging.firebaseAuthDomain ?? null;
+ if (stagingProject === null && stagingDomain === null) {
+  add(staging.status === 'owner_action_required', 'staging records owner action while its separate Firebase project is unconfigured');
+  ownerActions.push('staging: configure a separate non-production Firebase project and authDomain in the contract (owner action).');
+ } else {
+  add(PROJECT_ID.test(String(stagingProject ?? '')), 'staging Firebase project ID is valid when configured');
+  add(stagingProject !== production.firebaseProjectId, 'staging Firebase project differs from production');
+  add(stagingDomain === `${stagingProject}.firebaseapp.com`, 'staging authDomain is the exact handler domain for its own project');
+  add(String(stagingDomain ?? '').toLowerCase() !== productionAuthDomain, 'staging authDomain differs from production');
+  add(hostOf(staging.siteUrl) !== productionHost, 'staging site host differs from production');
+  add(hostOf(staging.siteUrl) === normalizeHost(hostOf(staging.siteUrl)), 'staging site host is normalized');
+  add(!temporaryVercelHost(hostOf(staging.siteUrl) ?? '', productionHost), 'staging is not a temporary Vercel deployment URL');
+ }
+ add(staging.firebaseProjectId !== production.firebaseProjectId, 'staging never names the production Firebase project');
+ add(staging.firebaseAuthDomain !== production.firebaseAuthDomain, 'staging never names the production Firebase authDomain');
+ add(staging.backendUrl !== production.backendUrl, 'staging never names the production backend');
+ add(staging.storageScope !== production.storageScope, 'staging never uses production storage');
+ add(!(staging.authorizedHosts ?? []).includes(productionHost), 'staging authorized hosts never include production');
+ add(!(staging.authorizedHosts ?? []).some(host => String(host).includes('*') || temporaryVercelHost(String(host), productionHost)), 'staging authorized hosts contain no wildcard or temporary deployment URL');
+ if (staging.status === 'owner_action_required' && stagingProject === null) {
+  add(Array.isArray(staging.ownerActions) && staging.ownerActions.length > 0, 'staging owner actions are written down');
+ }
+
+ add(preview.environment === 'preview', 'preview declares the preview environment');
+ add(preview.siteUrl === null && preview.origin === null && preview.continueUrlBase === null, 'preview claims no stable origin or continue URL');
+ add(arrayEquals(preview.authorizedHosts, []), 'preview authorizes no temporary deployment hostname');
+ add(preview.trustTemporaryVercelUrls === false, 'preview never trusts temporary *.vercel.app URLs automatically');
+ add(preview.googleSignIn === false && preview.emailSignIn === true, 'preview hides Google auth and keeps email sign-in as the only configured method');
+ const previewProject = preview.firebaseProjectId ?? null;
+ const previewDomain = preview.firebaseAuthDomain ?? null;
+ if (previewProject === null && previewDomain === null) {
+  add(preview.status === 'owner_action_required', 'preview records owner action while its non-production Firebase project is unconfigured');
+  ownerActions.push('preview: point preview builds at the separate review Firebase project, or leave Firebase unconfigured (owner action).');
+ } else {
+  add(PROJECT_ID.test(String(previewProject ?? '')), 'preview Firebase project ID is valid when configured');
+  add(previewDomain === `${previewProject}.firebaseapp.com`, 'preview authDomain is the exact handler domain for its own project');
+  add(previewProject !== production.firebaseProjectId, 'preview Firebase project differs from production');
+  add(String(previewDomain ?? '').toLowerCase() !== productionAuthDomain, 'preview authDomain differs from production');
+ }
+ add(preview.firebaseProjectId !== production.firebaseProjectId, 'preview never names the production Firebase project');
+ add(preview.firebaseAuthDomain !== production.firebaseAuthDomain, 'preview never names the production authDomain');
+ add(preview.backendUrl === contract.reviewBackendUrl && preview.storageScope === 'review', 'preview routes to the review backend and review storage scope');
+ add(preview.backendUrl !== production.backendUrl, 'preview never routes to the production backend');
+ add(preview.authHandlerMode === 'firebase-hosted', 'preview uses the default handler without a same-origin proxy for temporary hosts');
+ add(Array.isArray(preview.ownerActions) && preview.ownerActions.length > 0, 'preview owner actions are written down');
+
+ add(local.environment === 'local' && local.status === 'active', 'local is the active local environment');
+ add(protocolOf(local.siteUrl) === 'http:' && isLoopbackHost(hostOf(local.siteUrl)), 'local site URL is loopback http development');
+ add(local.origin === local.siteUrl && local.continueUrlBase === local.siteUrl, 'local origin and continue URL base equal localhost');
+ add(local.firebaseProjectId === 'demo-bursyar' && local.emulatorOnly === true, 'local uses only the demo Firebase emulator project');
+ add(local.firebaseAuthDomain === '127.0.0.1:9099', 'local authDomain is the Auth emulator loopback address');
+ add(local.backendUrl !== production.backendUrl && local.storageScope === 'local', 'local backend and storage are not production');
+ add((local.authorizedHosts ?? []).every(host => isLoopbackHost(host)), 'local authorized hosts are loopback only');
+ add(local.authHandlerMode === 'firebase-hosted' && local.reviewEnrollment === false && local.enrollmentMode === 'closed_pilot', 'local uses the default emulator handler and closed pilot');
+
+ add(planned.status === 'planned_not_active', 'planned public domains are explicitly inactive');
+ add(arrayEquals(planned.hosts, ['borsiyeh.com', 'www.borsiyeh.com', 'borsiyeh.org']), 'planned public domains are exactly borsiyeh.com, www.borsiyeh.com and borsiyeh.org');
+ add(planned.siteUrl === null && arrayEquals(planned.authorizedHosts, []), 'planned public domains are not active sites or authorized hosts');
+ for (const domain of planned.hosts ?? []) {
+  add(normalizeHost(domain) === domain, `planned domain ${domain} is a valid exact hostname`);
+  add(!productionHosts.includes(domain), `planned domain ${domain} is not in active production authorized hosts before activation`);
+  for (const key of ['staging', 'preview', 'local']) {
+   add(!(envs[key]?.authorizedHosts ?? []).includes(domain), `planned domain ${domain} is not authorized in ${key}`);
+  }
+ }
+
+ // Cross-environment hygiene: explicit hosts only, https outside loopback.
+ for (const key of ['production', 'staging', 'preview', 'local']) {
+  for (const host of envs[key]?.authorizedHosts ?? []) {
+   const value = String(host);
+   add(normalizeHost(value) === value, `${key} authorized host ${value} is an exact normalized hostname`);
+   add(!value.includes('*'), `${key} authorized host ${value} is not a wildcard`);
+   add(isLoopbackHost(value) || !temporaryVercelHost(value, productionHost), `${key} authorized host ${value} is not a temporary deployment URL`);
+  }
+ }
+ add(productionHost !== String(contract.stagingHost ?? '').toLowerCase(), 'production and staging hostnames differ');
+ return { checks, failures, ownerActions };
+}
+
+function checkVariable(add, source, key, expected, { required = true, allowUnset = false } = {}) {
+ const present = Object.prototype.hasOwnProperty.call(source, key) && source[key] !== undefined && source[key] !== null && String(source[key]) !== '';
+ if (!present) {
+  if (allowUnset) return true;
+  if (required) { add(false, `${key} is required for this deployment`); return false; }
+  return true;
+ }
+ const actual = String(source[key]);
+ const ok = actual === String(expected);
+ add(ok, `${key} matches the environment contract${ok ? ` (${expected})` : ` (expected ${expected})`}`);
+ return ok;
+}
+
+function checkReviewUidList(add, source, key) {
+ const raw = String(source[key] ?? '').trim();
+ if (!raw) { add(false, `${key} is required for the review service allowlist`); return false; }
+ try {
+  const list = JSON.parse(raw);
+  const valid = Array.isArray(list) && list.length > 0 && list.length <= 100 && list.every(uid => typeof uid === 'string' && /^[A-Za-z0-9_-]{4,128}$/.test(uid)) && new Set(list).size === list.length && !list.includes('*');
+  add(valid, `${key} is a bounded unique synthetic review UID list`);
+  return valid;
+ } catch {
+  add(false, `${key} is valid JSON`);
+  return false;
+ }
+}
+
+export function validateDeployment({ contract, environment, env = process.env }) {
+ const { checks, failures, ownerActions, add } = failureCollector();
+ const name = String(environment ?? '').trim().toLowerCase();
+ const spec = contract?.environments?.[name];
+ if (!spec || name === 'planned_public') {
+  add(false, `environment ${name || '(missing)'} is a deployable contract environment`);
+  return { checks, failures, ownerActions };
+ }
+ const production = contract.environments.production;
+ const productionHost = String(contract.productionHost).toLowerCase();
+ const source = env ?? {};
+ add(typeof spec.environment === 'string', `${name} declares its environment kind`);
+
+ if (spec.firebaseProjectId === null || spec.firebaseAuthDomain === null) {
+  add(false, `${name} Firebase project and authDomain are configured in the contract (owner action required)`);
+  ownerActions.push(`${name}: configure a separate non-production Firebase project and authDomain in the contract before deployment.`);
+  ownerActions.push(...(spec.ownerActions ?? []));
+ } else {
+  add(PROJECT_ID.test(String(spec.firebaseProjectId)), `${name} contract Firebase project ID is valid`);
+  if (name !== 'local') add(spec.firebaseAuthDomain === `${spec.firebaseProjectId}.firebaseapp.com`, `${name} contract authDomain matches its Firebase project`);
+ }
+
+ checkVariable(add, source, 'VITE_AUTH_ENVIRONMENT', spec.environment);
+ if (name === 'production') {
+  add(spec.status === 'active', 'production contract is active');
+  checkVariable(add, source, 'VITE_FIREBASE_PROJECT_ID', spec.firebaseProjectId);
+  checkVariable(add, source, 'VITE_FIREBASE_AUTH_DOMAIN', spec.firebaseAuthDomain);
+  checkVariable(add, source, 'VITE_AUTH_HANDLER_MODE', spec.authHandlerMode);
+  checkVariable(add, source, 'VITE_PUBLIC_SITE_URL', spec.siteUrl);
+  add(arrayEquals(parseHosts(source.VITE_AUTH_AUTHORIZED_HOSTS), spec.authorizedHosts), `VITE_AUTH_AUTHORIZED_HOSTS is exactly ${spec.authorizedHosts.join(',')}`);
+  add(Boolean(String(source.VITE_FIREBASE_API_KEY ?? '').trim()), 'VITE_FIREBASE_API_KEY is present (value not printed)');
+  checkVariable(add, source, 'BURSYAR_ORIGIN', spec.origin);
+  checkVariable(add, source, 'FIREBASE_PROJECT_ID', spec.firebaseProjectId);
+  const scope = String(source.BURSYAR_STORAGE_SCOPE ?? '').trim();
+  add(scope === '' || scope === 'production', 'BURSYAR_STORAGE_SCOPE is production (or unset)');
+  add(!source.BURSYAR_REVIEW_PILOT_UIDS_JSON, 'production has no review UID allowlist');
+  add(String(source.RENDER_EXTERNAL_URL ?? '') !== contract.reviewBackendUrl, 'production is not the review service URL');
+  const enrollment = String(source.BURSYAR_ENROLLMENT_MODE ?? '').trim();
+  add(enrollment === '' || enrollment === 'closed_pilot', 'production enrollment mode stays closed_pilot (or unset)');
+ } else if (name === 'staging') {
+  add(spec.status === 'active' || spec.firebaseProjectId !== null, 'staging contract has its separate Firebase project configured');
+  // A deployment cannot pass while the contract still records an owner action.
+  if (spec.status !== 'active') add(false, 'staging contract status is active (owner action required before deployment)');
+  checkVariable(add, source, 'VITE_FIREBASE_PROJECT_ID', spec.firebaseProjectId ?? '');
+  checkVariable(add, source, 'VITE_FIREBASE_AUTH_DOMAIN', spec.firebaseAuthDomain ?? '');
+  checkVariable(add, source, 'VITE_AUTH_HANDLER_MODE', spec.authHandlerMode);
+  checkVariable(add, source, 'VITE_PUBLIC_SITE_URL', spec.siteUrl);
+  add(arrayEquals(parseHosts(source.VITE_AUTH_AUTHORIZED_HOSTS), spec.authorizedHosts), `VITE_AUTH_AUTHORIZED_HOSTS is exactly ${spec.authorizedHosts.join(',')}`);
+  add(Boolean(String(source.VITE_FIREBASE_API_KEY ?? '').trim()), 'VITE_FIREBASE_API_KEY is present (value not printed)');
+  add(String(source.VITE_FIREBASE_PROJECT_ID ?? '') !== production.firebaseProjectId, 'staging Vercel build never uses the production Firebase project');
+  add(String(source.VITE_FIREBASE_AUTH_DOMAIN ?? '').toLowerCase() !== String(production.firebaseAuthDomain).toLowerCase(), 'staging Vercel build never uses the production authDomain');
+  add(String(source.VITE_FIREBASE_PROJECT_ID ?? '') === String(spec.firebaseProjectId ?? ''), 'staging Vercel build uses its own contract Firebase project');
+  add(String(source.VITE_AUTH_AUTHORIZED_HOSTS ?? '').split(',').map(value => value.trim().toLowerCase()).filter(Boolean).every(host => host === 'staging.borsiyeh.com'), 'staging declares no host other than staging.borsiyeh.com');
+  checkVariable(add, source, 'BURSYAR_ORIGIN', spec.origin);
+  checkVariable(add, source, 'FIREBASE_PROJECT_ID', spec.firebaseProjectId ?? '');
+  checkVariable(add, source, 'BURSYAR_STORAGE_SCOPE', spec.storageScope);
+  checkVariable(add, source, 'RENDER_EXTERNAL_URL', spec.backendUrl);
+  checkReviewUidList(add, source, 'BURSYAR_REVIEW_PILOT_UIDS_JSON');
+  add(String(source.BURSYAR_ORIGIN ?? '') !== production.origin, 'staging Render origin is not production');
+  add(String(source.BURSYAR_ORIGIN ?? '') === spec.origin, 'staging Render origin is the stable staging URL');
+  add(String(source.BURSYAR_STORAGE_SCOPE ?? '') === 'review', 'staging storage scope is review');
+  add(String(source.FIREBASE_PROJECT_ID ?? '') !== production.firebaseProjectId, 'staging Render backend never verifies production Firebase tokens');
+  add(String(source.BURSYAR_ENROLLMENT_MODE ?? '').trim() === '' || String(source.BURSYAR_ENROLLMENT_MODE ?? '').trim() === 'closed_pilot', 'staging enrollment mode stays closed_pilot');
+  add(!['production', 'public_beta'].includes(String(source.BURSYAR_STORAGE_SCOPE ?? '')), 'staging never uses production scope or public beta');
+ } else if (name === 'preview') {
+  add(spec.status === 'active', 'preview contract is active and aligned before a preview build is authorized');
+  if (spec.status !== 'active') ownerActions.push('preview: align the review Firebase project and set contract status active (owner action).');
+  // Vercel preview build environment only; backend route is the shared review service.
+  add(String(source.VITE_FIREBASE_PROJECT_ID ?? '') !== production.firebaseProjectId, 'preview Vercel build never uses the production Firebase project');
+  add(String(source.VITE_FIREBASE_AUTH_DOMAIN ?? '').toLowerCase() !== String(production.firebaseAuthDomain).toLowerCase(), 'preview Vercel build never uses the production authDomain');
+  add(parseHosts(source.VITE_AUTH_AUTHORIZED_HOSTS).length === 0, 'VITE_AUTH_AUTHORIZED_HOSTS is empty for preview builds');
+  checkVariable(add, source, 'VITE_AUTH_HANDLER_MODE', spec.authHandlerMode);
+  add(String(source.VITE_PUBLIC_SITE_URL ?? '') === '', 'VITE_PUBLIC_SITE_URL is unset for preview builds');
+  add(String(source.VITE_FIREBASE_PROJECT_ID ?? '') !== '' && String(source.VITE_FIREBASE_PROJECT_ID ?? '') === String(spec.firebaseProjectId ?? ''), 'preview build uses the contract review Firebase project');
+  add(String(source.BURSYAR_ORIGIN ?? '') === '' || String(source.BURSYAR_ORIGIN ?? '') === spec.origin?.toString(), 'preview does not set a production origin');
+ } else if (name === 'local') {
+  checkVariable(add, source, 'VITE_FIREBASE_PROJECT_ID', spec.firebaseProjectId);
+  checkVariable(add, source, 'VITE_FIREBASE_AUTH_DOMAIN', spec.firebaseAuthDomain);
+  checkVariable(add, source, 'VITE_AUTH_HANDLER_MODE', spec.authHandlerMode);
+  checkVariable(add, source, 'VITE_PUBLIC_SITE_URL', spec.siteUrl);
+  add(parseHosts(source.VITE_AUTH_AUTHORIZED_HOSTS).every(host => isLoopbackHost(host)), 'local authorized hosts are loopback only');
+  add(String(source.VITE_FIREBASE_PROJECT_ID ?? '') !== production.firebaseProjectId, 'local build never uses the production Firebase project');
+  add(String(source.VITE_FIREBASE_AUTH_DOMAIN ?? '').toLowerCase() !== String(production.firebaseAuthDomain).toLowerCase(), 'local build never uses the production authDomain');
+  checkVariable(add, source, 'BURSYAR_ORIGIN', spec.origin);
+  checkVariable(add, source, 'FIREBASE_PROJECT_ID', spec.firebaseProjectId);
+ }
+ if (name === 'production') add(hostOf(source.VITE_PUBLIC_SITE_URL) === productionHost, 'production VITE_PUBLIC_SITE_URL is the production host');
+ if (name === 'staging') add(hostOf(source.VITE_PUBLIC_SITE_URL) === String(contract.stagingHost).toLowerCase(), 'staging VITE_PUBLIC_SITE_URL is the stable staging host');
+ if (name === 'staging') add(hostOf(source.VITE_PUBLIC_SITE_URL) !== productionHost, 'staging VITE_PUBLIC_SITE_URL never points at production');
+ if (name === 'staging' || name === 'preview') {
+  add(String(source.VITE_FIREBASE_PROJECT_ID ?? '') !== production.firebaseProjectId, `${name} never shares the production Firebase project`);
+ }
+ return { checks, failures, ownerActions };
+}
+
+export function validateRepository({ root = rootDefault, environment } = {}) {
+ const { checks, failures, ownerActions, add } = failureCollector();
+ let contract;
+ try { contract = loadContract(root); } catch (error) {
+  add(false, `auth environment contract parses (${error.message})`);
+  return { checks, failures, ownerActions };
+ }
+ const contractVerdict = validateContract(contract);
+ checks.push(...contractVerdict.checks);
+ failures.push(...contractVerdict.failures);
+ ownerActions.push(...contractVerdict.ownerActions);
+
+ let vercel;
+ try { vercel = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8')); } catch (error) {
+  add(false, `vercel.json parses (${error.message})`);
+  return { checks, failures, ownerActions };
+ }
+ const production = contract.environments.production;
+ const productionHost = String(contract.productionHost).toLowerCase();
+ const rewrites = Array.isArray(vercel.rewrites) ? vercel.rewrites : [];
+ const hostCondition = row => Array.isArray(row?.has) && row.has.length === 1 && row.has[0]?.type === 'host' ? String(row.has[0].value ?? '').toLowerCase() : null;
+
+ const authRows = rewrites.filter(row => String(row?.source ?? '').startsWith('/__/auth') || String(row?.source ?? '').startsWith('/__/firebase'));
+ const expectedAuthRows = [
+  ['/__/auth/:path*', `https://${production.firebaseAuthDomain}/__/auth/:path*`],
+  ['/__/firebase/init.json', `https://${production.firebaseAuthDomain}/__/firebase/init.json`]
+ ];
+ for (const [source, destination] of expectedAuthRows) {
+  const row = authRows.find(entry => entry.source === source);
+  add(Boolean(row), `vercel.json declares the ${source} auth handler rewrite`);
+  add(Boolean(row) && hostCondition(row) === productionHost, `${source} rewrite is scoped exactly to ${productionHost}`);
+  add(Boolean(row) && row.destination === destination, `${source} rewrite targets ${destination}`);
+ }
+ add(authRows.every(row => hostCondition(row) !== null), 'every /__/auth and /__/firebase rewrite is host-scoped (never a catch-all to production auth)');
+ add(authRows.every(row => hostCondition(row) === productionHost), 'no /__/auth or /__/firebase rewrite names a host other than production');
+ add(authRows.every(row => !String(row.source ?? '').includes(':*') || String(row.source).endsWith(':path*')), 'auth handler rewrites use only the reviewed :path* wildcard');
+ add((contract.environments.planned_public.hosts ?? []).every(host => !authRows.some(row => hostCondition(row) === host)), 'planned public domains have no active auth handler rewrite');
+ if (environment === 'staging' && contract.environments.staging.firebaseAuthDomain) {
+  const stagingRows = authRows.filter(row => hostCondition(row) === String(contract.stagingHost).toLowerCase());
+  add(stagingRows.some(row => row.source === '/__/auth/:path*' && row.destination === `https://${contract.environments.staging.firebaseAuthDomain}/__/auth/:path*`), 'staging has its own host-scoped auth handler rewrite to its own Firebase project');
+  add(stagingRows.every(row => hostCondition(row) !== productionHost && !String(row.destination ?? '').includes(production.firebaseAuthDomain)), 'staging auth rewrite never targets the production Firebase project');
+ }
+
+ const rewritesApiProduction = rewrites.find(row => row.source === '/api/:path*' && hostCondition(row) === productionHost);
+ const fallbackApi = rewrites.find(row => row.source === '/api/:path*' && hostCondition(row) === null && !row.missing);
+ add(Boolean(rewritesApiProduction && rewritesApiProduction.destination?.startsWith(`${production.backendUrl}/api/`)), 'production host API rewrite targets the production backend');
+ add(Boolean(fallbackApi && !String(fallbackApi.destination ?? '').includes(hostOf(production.backendUrl) ?? '??')), 'non-production hosts keep the review backend fallback');
+ add(!rewrites.some(row => row.source?.startsWith('/__') && hostCondition(row) !== productionHost), 'no temporary host receives production auth handler rewrites');
+
+ const header = (vercel.headers ?? []).flatMap(entry => (entry.headers ?? []).filter(item => String(item.key ?? '').toLowerCase() === 'content-security-policy'));
+ const csp = String(header[0]?.value ?? '');
+ const frameSrc = /frame-src([^;]*)/.exec(csp)?.[1] ?? '';
+ const connectSrc = /connect-src([^;]*)/.exec(csp)?.[1] ?? '';
+ add(connectSrc.includes("'self'"), "CSP connect-src includes 'self' for same-origin auth handler requests");
+ add(frameSrc.includes("'self'"), "CSP frame-src includes 'self' for the same-origin auth iframe");
+ add(!/frame-src[^;]*\*\.vercel\.app/.test(csp), 'CSP never trusts a wildcard Vercel preview origin');
+ add(!connectSrc.includes('https://bursyar-api.onrender.com'), 'CSP connect-src still excludes the backend host');
+ add(!frameSrc.includes('*') && !connectSrc.includes('*'), 'CSP frame-src and connect-src contain no wildcard authentication origins');
+ add(!/frame-src[^;]*firebaseapp\.com/.test(csp), 'CSP frame-src no longer allows the cross-origin wildcard Firebase handler');
+
+ const renderYaml = readFileSync(resolve(root, 'render.yaml'), 'utf8');
+ const vars = renderVars(renderYaml);
+ add(vars.FIREBASE_PROJECT_ID === production.firebaseProjectId, 'render.yaml Firebase project matches the production contract');
+ add(vars.BURSYAR_ORIGIN === production.origin, 'render.yaml CORS origin matches the production contract');
+ add(vars.BURSYAR_STORAGE_SCOPE === undefined || vars.BURSYAR_STORAGE_SCOPE === 'production', 'render.yaml production storage scope is production (or default)');
+ add(vars.BURSYAR_ENROLLMENT_MODE === undefined || vars.BURSYAR_ENROLLMENT_MODE === 'closed_pilot', 'render.yaml does not enable public beta');
+ add(vars.BURSYAR_REVIEW_PILOT_UIDS_JSON === undefined, 'render.yaml production service has no review UID allowlist');
+
+ let workflow = '';
+ try { workflow = readFileSync(resolve(root, '.github/workflows/web-checks.yml'), 'utf8'); } catch { /* checked below */ }
+ add(workflow.includes('npm run validate:auth-env'), 'CI verify/release gate runs npm run validate:auth-env');
+ add(workflow.includes('mission48'), 'CI has a dedicated Mission 48 authentication regression job');
+
+ let envExample = '';
+ try { envExample = readFileSync(resolve(root, '.env.example'), 'utf8'); } catch { /* checked below */ }
+ add(envExample.includes('VITE_AUTH_ENVIRONMENT='), '.env.example documents VITE_AUTH_ENVIRONMENT');
+ add(envExample.includes('VITE_AUTH_HANDLER_MODE='), '.env.example documents VITE_AUTH_HANDLER_MODE');
+ add(envExample.includes('VITE_AUTH_AUTHORIZED_HOSTS='), '.env.example documents VITE_AUTH_AUTHORIZED_HOSTS');
+
+ const mergedChecks = [...new Map(checks.map(check => [check.label, check])).values()];
+ const mergedFailures = [...new Set(failures)];
+ return { checks: mergedChecks, failures: mergedFailures, ownerActions: [...new Set(ownerActions)] };
+}
+
+export function main(argv = process.argv.slice(2), env = process.env) {
+ const envIndex = argv.findIndex(arg => arg === '--env' || arg.startsWith('--env='));
+ let environment = null;
+ if (envIndex >= 0) environment = argv[envIndex].includes('=') ? argv[envIndex].split('=').slice(1).join('=') : argv[envIndex + 1];
+ const json = argv.includes('--json');
+ const root = rootDefault;
+ const repo = validateRepository({ root, environment });
+ let deployment = { checks: [], failures: [], ownerActions: [] };
+ let contract = null;
+ try { contract = loadContract(root); } catch { /* repository verdict already reports it */ }
+ if (environment && contract) deployment = validateDeployment({ contract, environment, env });
+ const checks = [...repo.checks, ...deployment.checks];
+ const failures = [...new Set([...repo.failures, ...deployment.failures])];
+ const ownerActions = [...new Set([...repo.ownerActions, ...deployment.ownerActions])];
+ if (json) {
+  console.log(JSON.stringify({ mode: environment ? 'deployment' : 'static', environment: environment ?? null, passed: failures.length === 0, checks, failures, ownerActions }, null, 2));
+ } else {
+  for (const check of checks) if (check.ok) console.log(`PASS ${check.label}`);
+  for (const failure of failures) console.log(`FAIL ${failure}`);
+  for (const action of ownerActions) console.log(`OWNER ACTION ${action}`);
+  console.log(failures.length ? `\n${failures.length} auth environment check${failures.length === 1 ? '' : 's'} failed.` : '\nAuth environment contract checks passed.');
+ }
+ return failures.length === 0 ? 0 : 1;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+ process.exitCode = main();
+}

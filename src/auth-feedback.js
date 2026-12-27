@@ -9,6 +9,8 @@ export const signInFeedback = {
   browser: 'Open BursYar in a full browser window to sign in with Google.',
   host: 'Google sign-in is unavailable at this site address. You can still explore scholarships.',
   configuration: 'Google sign-in is unavailable for this version of BursYar. You can still explore scholarships.',
+  timeout: 'Sign-in is taking longer than expected. Check your connection and try again. If you already signed in, the page will update when it finishes.',
+  busy: 'Another sign-in is still finishing. Wait a moment, then try again.',
   retry: 'Google sign-in could not finish. Please try again.'
  },
  fa: {
@@ -17,6 +19,8 @@ export const signInFeedback = {
   browser: 'برای ورود با گوگل، بورس‌یار را در مرورگر دستگاه خود باز کنید.',
   host: 'ورود با گوگل در این نشانی فعال نیست. هنوز می‌توانید بورسیه‌ها را جست‌وجو کنید.',
   configuration: 'ورود با گوگل در این نسخهٔ بورس‌یار در دسترس نیست. هنوز می‌توانید بورسیه‌ها را جست‌وجو کنید.',
+  timeout: 'ورود بیش از حد انتظار طول کشید. اتصال خود را بررسی و دوباره تلاش کنید. اگر قبلاً وارد شده‌اید، با کامل شدن کار صفحه به‌روز می‌شود.',
+  busy: 'یک ورود دیگر هنوز کامل نشده است. کمی صبر کنید و دوباره تلاش کنید.',
   retry: 'ورود با گوگل کامل نشد. لطفاً دوباره تلاش کنید.'
  },
  ps: {
@@ -25,6 +29,8 @@ export const signInFeedback = {
   browser: 'د ګوګل له لارې د ننوتلو لپاره بورس‌یار د خپلې وسیلې په براوزر کې پرانیزئ.',
   host: 'د ګوګل له لارې ننوتل په دې پته فعال نه دي. تاسو لا هم بورسونه لټولی شئ.',
   configuration: 'د بورس‌یار په دې نسخه کې د ګوګل له لارې ننوتل ممکن نه دي. تاسو لا هم بورسونه لټولی شئ.',
+  timeout: 'ننوتل له تمې ډېر وخت ونیو. خپله اړیکه وګورئ او بیا هڅه وکړئ. که مخکې ننوتلي یاست، پاڼه به د بشپړېدو سره تازه شي.',
+  busy: 'بل ننوتل لا بشپړ نه دی. لږ صبر وکړئ، بیا هڅه وکړئ.',
   retry: 'د ګوګل له لارې ننوتل بشپړ نه شول. مهرباني وکړئ بیا هڅه وکړئ.'
  }
 };
@@ -41,6 +47,9 @@ export function signInFailureMessage(error, language) {
   case 'auth/auth-domain-config-required':
   case 'auth/invalid-api-key':
   case 'auth/configuration-not-found': return copy.configuration;
+  case 'timeout':
+  case 'auth/timeout': return copy.timeout;
+  case 'auth/operation-in-progress': return copy.busy;
   default: return error?.message === 'Firebase sign-in is not configured' ? copy.configuration : copy.retry;
  }
 }

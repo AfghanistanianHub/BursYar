@@ -240,8 +240,10 @@ test('M28-D01 guard makes one attempt on unauthorized domain, caches the origin,
  assert.equal(calls.length, 1, 'no immediate fallback request burns the sendOobCode quota');
  assert.equal(guard.isUnsupportedOrigin('https://preview.example'), true);
  assert.equal(guard.isUnsupportedOrigin('https://other.example'), false);
- assert.equal(emailAuthProblem({code: 'auth/email-continue-unsupported'}), 'tooMany');
- assert.equal(emailAuthProblem({code: 'auth/unauthorized-domain'}), 'tooMany');
+ // A rejected continue/origin URL is a configuration fault, not a rate limit.
+ assert.equal(emailAuthProblem({code: 'auth/email-continue-unsupported'}), 'emailOriginNotAuthorized');
+ assert.equal(emailAuthProblem({code: 'auth/unauthorized-domain'}), 'emailOriginNotAuthorized');
+ assert.equal(emailAuthProblem({code: 'auth/too-many-requests'}), 'tooMany');
  // Immediate duplicate requests are blocked before any network call.
  await assert.rejects(
   () => guard.send({action: 'verification', email: 'student@example.test', settings, dispatch: reject}),
@@ -414,18 +416,17 @@ test('M28-D01 createdEmailFailed and verificationSendFailed expose localized coo
 test('M28-D01 cooldown timer emits once at expiry so the resend action returns without a reload', async () => {
  resetAuthStatus();
  setAuthCapability({state: 'unverified'});
- setAuthNotice({kind: 'verificationSendFailed', reason: 'tooMany', retryAfter: Date.now() + 80, uid: unverified.uid, email: unverified.email});
+ setAuthNotice({kind: 'verificationSendFailed', reason: 'tooMany', retryAfter: Date.now() + 120, uid: unverified.uid, email: unverified.email});
  assert.deepEqual(describeAuthOutcome(authState(), 'en', unverified).actions, ['checkVerification']);
  let emissions = 0;
  await new Promise((resolve, reject) => {
-  const timeout = setTimeout(() => { unsubscribe(); reject(Error('cooldown timer did not emit')); }, 1500);
-  const unsubscribe = subscribeAuthStatus(() => { emissions++; });
-  const check = setInterval(() => {
-   const view = describeAuthOutcome(authState(), 'en', unverified);
-   if (view.actions.includes('resendVerification')) {
-    clearInterval(check); clearTimeout(timeout); unsubscribe(); resolve();
+  const timeout = setTimeout(() => { unsubscribe(); reject(Error('cooldown timer did not emit')); }, 2000);
+  const unsubscribe = subscribeAuthStatus(() => {
+   emissions++;
+   if (describeAuthOutcome(authState(), 'en', unverified).actions.includes('resendVerification')) {
+    clearTimeout(timeout); unsubscribe(); resolve();
    }
-  }, 25);
+  });
  });
  assert.ok(emissions >= 1, 'subscribers are notified when the cooldown expires');
  assert.deepEqual(describeAuthOutcome(authState(), 'en', unverified).actions, ['resendVerification', 'checkVerification']);
@@ -461,7 +462,7 @@ test('M28-D02/M28-D01 source wiring keeps the guards and accessibility focus in 
  const statusSource = read('src/auth-status.js');
  assert.match(statusSource, /scheduleCooldown\(entry\); return;/);
  const panelSource = read('src/account-panel.js');
- assert.match(panelSource, /verificationReason === 'tooMany'/);
+ assert.match(panelSource, /rawReason === 'tooMany' \|\| rawReason === 'emailOriginNotAuthorized'/);
  assert.match(panelSource, /verificationRetryAfter/);
  assert.match(panelSource, /resendCooling/);
  const mainSource = read('src/main.js');

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "productionHost": "bursyar.vercel.app",
+  "stagingHost": "staging.borsiyeh.com",
+  "plannedPublicHosts": ["borsiyeh.com", "www.borsiyeh.com", "borsiyeh.org"],
+  "authHandlerModes": ["firebase-hosted", "same-origin"],
+  "reviewBackendUrl": "https://bursyar-release-review.onrender.com",
+  "environments": {
+    "production": {
+      "environment": "production",
+      "status": "active",
+      "siteUrl": "https://bursyar.vercel.app",
+      "origin": "https://bursyar.vercel.app",
+      "continueUrlBase": "https://bursyar.vercel.app",
+      "authorizedHosts": ["bursyar.vercel.app"],
+      "firebaseProjectId": "afghanistanian-scholarships",
+      "firebaseAuthDomain": "afghanistanian-scholarships.firebaseapp.com",
+      "authHandlerMode": "same-origin",
+      "backendUrl": "https://bursyar-api.onrender.com",
+      "storageScope": "production",
+      "enrollmentMode": "closed_pilot",
+      "reviewEnrollment": false,
+      "notes": "Production keeps the closed pilot. Google sign-in uses the same-origin auth handler proxy on the exact production host so browser storage blocking cannot break redirect sign-in."
+    },
+    "staging": {
+      "environment": "staging",
+      "status": "owner_action_required",
+      "siteUrl": "https://staging.borsiyeh.com",
+      "origin": "https://staging.borsiyeh.com",
+      "continueUrlBase": "https://staging.borsiyeh.com",
+      "authorizedHosts": ["staging.borsiyeh.com"],
+      "firebaseProjectId": null,
+      "firebaseAuthDomain": null,
+      "authHandlerMode": "same-origin",
+      "backendUrl": "https://bursyar-release-review.onrender.com",
+      "storageScope": "review",
+      "enrollmentMode": "closed_pilot",
+      "reviewEnrollment": true,
+      "reviewUidsEnv": "BURSYAR_REVIEW_PILOT_UIDS_JSON",
+      "requiredRenderExternalUrl": "https://bursyar-release-review.onrender.com",
+      "mustDifferFromProduction": ["firebaseProjectId", "firebaseAuthDomain", "siteUrl", "origin", "storageScope", "backendUrl", "authorizedHosts"],
+      "ownerActions": [
+        "Create a separate non-production Firebase project for staging and register staging.borsiyeh.com as an Authorized domain and OAuth redirect handler.",
+        "Write the staging project ID and authDomain into this contract, then set VITE_FIREBASE_* for the staging.borsiyeh.com Vercel environment.",
+        "Add host-scoped /__/auth/:path* and /__/firebase/init.json rewrites for staging.borsiyeh.com to the staging Firebase project; never point them at the production project."
+      ]
+    },
+    "preview": {
+      "environment": "preview",
+      "status": "owner_action_required",
+      "siteUrl": null,
+      "origin": null,
+      "continueUrlBase": null,
+      "authorizedHosts": [],
+      "firebaseProjectId": null,
+      "firebaseAuthDomain": null,
+      "authHandlerMode": "firebase-hosted",
+      "backendUrl": "https://bursyar-release-review.onrender.com",
+      "storageScope": "review",
+      "enrollmentMode": "closed_pilot",
+      "reviewEnrollment": false,
+      "googleSignIn": false,
+      "emailSignIn": true,
+      "trustTemporaryVercelUrls": false,
+      "mustDifferFromProduction": ["firebaseProjectId", "firebaseAuthDomain", "backendUrl", "storageScope", "authorizedHosts"],
+      "ownerActions": [
+        "Use the separate review Firebase project (the same project as staging) for preview builds, or leave Firebase unconfigured so only offline features render.",
+        "Never add a temporary *.vercel.app deployment hostname to Authorized domains, VITE_AUTH_AUTHORIZED_HOSTS, or this contract.",
+        "Keep Vercel deployment protection enabled for preview and staging deployments."
+      ]
+    },
+    "local": {
+      "environment": "local",
+      "status": "active",
+      "siteUrl": "http://localhost:5173",
+      "origin": "http://localhost:5173",
+      "continueUrlBase": "http://localhost:5173",
+      "authorizedHosts": ["localhost", "127.0.0.1"],
+      "firebaseProjectId": "demo-bursyar",
+      "firebaseAuthDomain": "127.0.0.1:9099",
+      "authHandlerMode": "firebase-hosted",
+      "backendUrl": "http://127.0.0.1:8787",
+      "storageScope": "local",
+      "enrollmentMode": "closed_pilot",
+      "reviewEnrollment": false,
+      "emulatorOnly": true,
+      "notes": "Local development uses the Firebase Auth emulator project demo-bursyar only. A production build never connects to an emulator."
+    },
+    "planned_public": {
+      "environment": "production",
+      "status": "planned_not_active",
+      "siteUrl": null,
+      "origin": null,
+      "continueUrlBase": null,
+      "authorizedHosts": [],
+      "hosts": ["borsiyeh.com", "www.borsiyeh.com", "borsiyeh.org"],
+      "firebaseProjectId": "afghanistanian-scholarships",
+      "notes": "Planned public domains are inactive. Activation requires explicit owner approval, DNS ownership, Firebase Authorized domains for each exact host, a production Vercel domain entry, and matching host-scoped auth handler rewrites. Unknown hosts fail closed until then."
+    }
+  }
+}

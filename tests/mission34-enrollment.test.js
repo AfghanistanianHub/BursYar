@@ -91,7 +91,7 @@ test('public beta over HTTP: access, refusals and account isolation',async()=>{
   // Every private route decides on the server, not only the account probe.
   const routes=[['/api/profile'],['/api/profile/personal'],['/api/documents'],['/api/plans'],['/api/saved-scholarships'],['/api/export'],['/api/erase','DELETE'],['/api/evaluate','POST',{}],['/api/analyze','POST',{}],['/api/source','POST',{}],['/api/verifications'],['/api/qualification'],['/api/language'],['/api/ai-consent','PUT',{}],['/api/privacy/scanner']];
   for(const [path,method,body] of routes){
-   for(const [token,status,code] of [[null,401,'unauthorized'],['disabled',401,'unauthorized'],['foreign',401,'unauthorized'],['anonymous',401,'unauthorized'],['unverified',403,'email_not_verified'],['googleUnverified',403,'email_not_verified'],['github',403,'account_not_enrolled'],['noEmail',403,'account_not_enrolled']]){
+   for(const [token,status,code] of [[null,401,'unauthorized'],['disabled',401,'unauthorized'],['foreign',401,'unauthorized'],['anonymous',401,'unauthorized'],['unverified',403,'email_not_verified'],['googleUnverified',403,'email_not_verified'],['github',401,'unauthorized'],['noEmail',403,'account_not_enrolled']]){
     const response=await call(token,path,method,body);
     assert.equal(response.status,status,`${token} ${method??'GET'} ${path}`);
     assert.equal((await response.json()).code,code,`${token} ${path}`);

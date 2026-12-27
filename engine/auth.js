@@ -35,14 +35,21 @@ export class AuthError extends Error {
   constructor(status, code) { super('Unauthorized'); this.status = status; this.code = code; }
 }
 
-const DISALLOWED_PROVIDERS = new Set(['anonymous', 'phone']);
+// Explicitly supported Firebase sign-in providers. Every other provider
+// (github.com, anonymous, phone, custom tokens, or a missing claim) is refused
+// with the same 401 so the endpoint never leaks which providers exist.
+export const SUPPORTED_SIGN_IN_PROVIDERS = Object.freeze(['google.com', 'password']);
+const SUPPORTED_PROVIDERS = new Set(SUPPORTED_SIGN_IN_PROVIDERS);
+function isSupportedProvider(provider) {
+ return typeof provider === 'string' && SUPPORTED_PROVIDERS.has(provider);
+}
 
 /** Verify identity only. Used by the capability probe, never to authorise data. */
 export async function identify(header, verify, projectId, pilotEnrollment=productionPilotEnrollment) {
   if (typeof header !== 'string' || header.length > 8192 || !/^Bearer [^\s]+$/.test(header)) throw new AuthError(401, 'unauthorized');
   let user;
   try { user = await verify(header.slice(7)); } catch { throw new AuthError(401, 'unauthorized'); }
-  if (!user || typeof user.uid !== 'string' || !user.uid || user.uid.length > 128 || user.aud !== projectId || user.iss !== `https://securetoken.google.com/${projectId}` || DISALLOWED_PROVIDERS.has(user.firebase?.sign_in_provider)) throw new AuthError(401, 'unauthorized');
+  if (!user || typeof user.uid !== 'string' || !user.uid || user.uid.length > 128 || user.aud !== projectId || user.iss !== `https://securetoken.google.com/${projectId}` || !isSupportedProvider(user.firebase?.sign_in_provider)) throw new AuthError(401, 'unauthorized');
   // An email/password session proves only that someone typed an address. Until
   // Firebase reports that address verified, the session is never enrolled, even
   // if an administrator has already granted the pilot claim to this account, so

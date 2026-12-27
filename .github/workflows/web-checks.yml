@@ -29,6 +29,9 @@ jobs:
       - run: npm install --global npm@11.9.0 --no-audit --no-fund
       - run: npm ci --no-audit --no-fund
       - run: npm audit --omit=dev
+      # Mission 48: fail closed on auth environment drift, host mismatches,
+      # wildcard auth domains and production auth/storage leaking into staging.
+      - run: npm run validate:auth-env
       - run: npm test
       - run: npm run test:evaluation
       # Mission 34: backup, restore, restart and rollback on synthetic databases
@@ -40,6 +43,23 @@ jobs:
       # then the rehearsal against that build. A red pre-flight fails this run
       # instead of being noticed during a promotion.
       - run: npm run release:check
+  auth-release-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --global npm@11.9.0 --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+      # Permanent authentication release gate: environment contract plus the
+      # Mission 48 regression suite and the Foundation auth/session regressions.
+      - run: npm run validate:auth-env
+      - run: npm run test:mission48
+      - run: node --test tests/auth-host.test.js tests/auth-email.test.js tests/auth-email-verification.test.js tests/auth-feedback-surface.test.js tests/mission22-auth-status.test.js tests/mission27-regressions.test.js tests/mission33-remediation.test.js tests/firebase-account-check.test.js tests/review-pilot-policy.test.js tests/review-pilot-integration.test.js
   trafilatura-integration:
     runs-on: ubuntu-24.04
     timeout-minutes: 8

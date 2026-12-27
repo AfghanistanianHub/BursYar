@@ -6,6 +6,7 @@
 import {authCopy} from './auth-copy.js';
 import {betaText} from './public-beta-copy.js';
 import {rateLimitText} from './rate-limit-copy.js';
+import {noticeBelongsToAccount,capabilityBelongsToAccount} from './auth-operation.js';
 
 // Firebase Auth should answer well within this budget. The capability probe
 // keeps the document client's longer cold-start budget (document-request.js), so
@@ -34,6 +35,9 @@ export const authStatusCopy = {
   actionErrorTitle: 'That action did not finish',
   createdSentTitle: 'Your account was created',
   createdSentBody: email => `Verification email sent to ${email}. Open the link in the email, then select “I have verified it”. Email verification is required before private features turn on.`,
+  createdProfileUpdateNote: 'Your optional display name was not saved. You can add it later in Account settings.',
+  verificationOriginTitle: 'Verification email address is not authorized',
+  verificationOriginBody: email => `The sign-in service rejected the email for this site address, so no link was sent to ${email}. Ask the project owner to add this site address to the authorized sign-in domains, then select “Send the link again”. Email verification is still required before private features turn on.`,
   createdEmailFailedTitle: 'Your account was created, but the verification email was not sent',
   createdEmailFailedBody: email => `We could not send the verification link to ${email}. Select “Send the link again” to retry. Email verification is required before private features turn on.`,
   signedInTitle: 'Sign-in successful',
@@ -80,6 +84,9 @@ export const authStatusCopy = {
   actionErrorTitle: 'این کار کامل نشد',
   createdSentTitle: 'حساب شما ساخته شد',
   createdSentBody: email => `ایمیل تأیید به ${email} فرستاده شد. پیوند داخل ایمیل را باز کنید و سپس «تأیید کرده‌ام» را بزنید. تا نشانی ایمیل تأیید نشود، بخش‌های خصوصی روشن نمی‌شوند.`,
+  createdProfileUpdateNote: 'نام نمایشی اختیاری شما ذخیره نشد. می‌توانید آن را بعداً در تنظیمات حساب بیفزایید.',
+  verificationOriginTitle: 'نشانی ایمیل تأیید مجاز نیست',
+  verificationOriginBody: email => `سرویس ورود ایمیل را برای این نشانی سایت نپذیرفت، بنابراین پیوندی به ${email} فرستاده نشد. از مسئول پروژه بخواهید این نشانی سایت را به دامنه‌های مجاز ورود بیفزاید و سپس «فرستادن دوبارهٔ پیوند» را بزنید. تا تأیید ایمیل، بخش‌های خصوصی روشن نمی‌شوند.`,
   createdEmailFailedTitle: 'حساب شما ساخته شد، اما ایمیل تأیید فرستاده نشد',
   createdEmailFailedBody: email => `نتوانستیم پیوند تأیید را به ${email} بفرستیم. برای تلاش دوباره «فرستادن دوبارهٔ پیوند» را بزنید. تا نشانی ایمیل تأیید نشود، بخش‌های خصوصی روشن نمی‌شوند.`,
   signedInTitle: 'ورود موفق بود',
@@ -126,6 +133,9 @@ export const authStatusCopy = {
   actionErrorTitle: 'دا کار بشپړ نه شو',
   createdSentTitle: 'ستاسو حساب جوړ شو',
   createdSentBody: email => `د تایید برېښنالیک ${email} ته ولېږل شو. په برېښنالیک کې لینک پرانیزئ او بیا «ما تایید کړی» وټاکئ. تر څو پته تایید شوې نه وي، شخصي برخې بندې پاتې کېږي.`,
+  createdProfileUpdateNote: 'ستاسو اختیاري ښکاره نوم خوندي نه شو. کولای شئ وروسته یې د حساب په تنظیماتو کې ورزیات کړئ.',
+  verificationOriginTitle: 'د تایید برېښنالیک پته نه ده مجازه',
+  verificationOriginBody: email => `د ننوتلو خدمت دې سایټ پتې ته برېښنالیک ونه منلو، نو ${email} ته هیڅ لینک ونه لېږل شو. له پروژې مسؤل وغواړئ چې دا سایټ پته د ننوتلو مجازو ډومېنونو ته ورزیاته کړي، بیا «لینک بیا ولېږئ» وټاکئ. تر تایید پورې شخصي برخې بندې پاتې کېږي.`,
   createdEmailFailedTitle: 'ستاسو حساب جوړ شو، خو د تایید برېښنالیک ونه لېږل شو',
   createdEmailFailedBody: email => `د تایید لینک ${email} ته ونه لېږل شو. د بیا هڅې لپاره «لینک بیا ولېږئ» وټاکئ. تر څو پته تایید شوې نه وي، شخصي برخې بندې پاتې کېږي.`,
   signedInTitle: 'ننوتل بریالی شو',
@@ -247,6 +257,7 @@ export function withTimeout(promise, timeoutMs = AUTH_ACTION_TIMEOUT_MS, code = 
 // Unverified password accounts can never be enrolled, even before the probe
 // answers. Every other state comes from the server's capability answer.
 export function capabilityOutcome(capability, account) {
+ if (!capabilityBelongsToAccount(capability, account)) return 'checking';
  if (account?.usesPassword && account?.emailVerified === false) return 'unverified';
  switch (capability?.state) {
   case 'enrolled': return 'enrolled';
@@ -268,7 +279,9 @@ export function describeAuthOutcome(current, language, account) {
  if (!account) return null;
  const copy = statusCopy(language);
  const t = authCopy[language] ?? authCopy.en;
- const notice = current?.notice ?? null;
+ // A late response from the previous account must not paint on this one.
+ const notice = noticeBelongsToAccount(current?.notice, account) ? current.notice : null;
+ const actionMessage = noticeBelongsToAccount(current?.actionMessage, account) ? current.actionMessage : null;
  const busy = current?.busy ?? null;
  const outcome = capabilityOutcome(current?.capability, account);
  const email = notice?.email || account.email || '';
@@ -278,20 +291,25 @@ export function describeAuthOutcome(current, language, account) {
   const retryAt = Number(entry?.retryAfter);
   return Number.isFinite(retryAt) ? retryAt > Date.now() : null;
  };
- const noticeTooMany = (notice?.kind === 'createdEmailFailed' || notice?.kind === 'verificationSendFailed') && notice?.reason === 'tooMany';
- const noticeCooling = noticeTooMany && (retryPending(notice) ?? true);
- const actionCooling = current?.actionMessage?.key === 'tooMany' && (retryPending(current.actionMessage) ?? true);
+ const noticeReason = notice?.reason;
+ const noticeFailure = notice?.kind === 'createdEmailFailed' || notice?.kind === 'verificationSendFailed';
+ const noticeOrigin = noticeFailure && noticeReason === 'emailOriginNotAuthorized';
+ const noticeCooling = noticeFailure && ((noticeReason === 'tooMany' && (retryPending(notice) ?? true)) || (noticeOrigin && retryPending(notice) === true));
+ const actionKey = actionMessage?.key;
+ const actionCooling = (actionKey === 'tooMany' && (retryPending(actionMessage) ?? true)) || (actionKey === 'emailOriginNotAuthorized' && retryPending(actionMessage) === true);
 
  function noticeParts() {
   switch (notice?.kind) {
    case 'createdSent':
-    return {title: copy.createdSentTitle, body: copy.createdSentBody(email), status: t.created, tone: 'success'};
+    return {title: copy.createdSentTitle, body: `${copy.createdSentBody(email)}${notice?.profileUpdateFailed === true ? ` ${copy.createdProfileUpdateNote}` : ''}`, status: t.created, tone: 'success'};
    case 'createdEmailFailed':
+    if (noticeOrigin) return {title: copy.verificationOriginTitle, body: copy.verificationOriginBody(email), status: t.emailOriginNotAuthorized, tone: 'warning'};
     if (noticeCooling) return {title: copy.createdEmailFailedTitle, body: copy.verificationTooManyBody(email), status: t.tooMany, tone: 'warning'};
     return {title: copy.createdEmailFailedTitle, body: copy.createdEmailFailedBody(email), status: t.createdEmailFailed, tone: 'warning'};
    case 'verificationSent':
     return {title: copy.verificationSentTitle, body: copy.verificationSentBody(email), status: t.verifySent, tone: 'success'};
    case 'verificationSendFailed':
+    if (noticeOrigin) return {title: copy.verificationOriginTitle, body: copy.verificationOriginBody(email), status: t.emailOriginNotAuthorized, tone: 'warning'};
     if (noticeCooling) return {title: copy.verificationTooManyTitle, body: copy.verificationTooManyBody(email), status: t.tooMany, tone: 'warning'};
     return {title: copy.verificationSendFailedTitle, body: copy.verificationSendFailedBody(email), status: t.verifySendFailed, tone: 'error'};
    case 'signedIn':
@@ -337,8 +355,8 @@ export function describeAuthOutcome(current, language, account) {
  }
  if (outcome === 'enrolled') {
   if (!parts) {
-   if (!current?.actionMessage?.key) return null;
-   const message = t[current.actionMessage.key] ?? copy.actions.retryCapability;
+   if (!actionMessage?.key) return null;
+   const message = t[actionMessage.key] ?? copy.actions.retryCapability;
    return finish({kind: 'action', tone: 'error', title: copy.actionErrorTitle, body: message, statusText: message, actions: ['dismiss'], dismissible: true});
   }
   return finish({kind: 'enrolled', tone: 'success', title: parts.title, body: `${parts.body} ${copy.enrolledBody}`, statusText: parts.status, actions: ['dismiss'], dismissible: true});
@@ -372,7 +390,7 @@ export function describeAuthOutcome(current, language, account) {
 
  function finish(view) {
   if (!view) return null;
-  const messageKey = current?.actionMessage?.key;
+  const messageKey = actionMessage?.key;
   if (busy === 'verificationSend') {
    return {...view, busy: true, tone: 'info', title: copy.sendingVerificationTitle, body: copy.sendingVerification, statusText: copy.sendingVerification};
   }
@@ -389,6 +407,13 @@ export function describeAuthOutcome(current, language, account) {
      return {...base, busy: false, tone: 'warning', title: copy.verificationTooManyTitle, body: copy.verificationTooManyBody(email), statusText: message, actions: ['checkVerification'], dismissible: false};
     }
     return {...base, busy: false, tone: 'error', title: copy.verificationRequiredTitle, body: `${copy.verificationRequiredBody(email)} ${message}`, statusText: message, actions: cooldown ? ['checkVerification'] : ['resendVerification', 'checkVerification'], dismissible: false};
+   }
+   if (messageKey === 'emailOriginNotAuthorized') {
+    const base = view.kind === 'unverified' ? view : {...view, kind: 'unverified'};
+    if (actionCooling) {
+     return {...base, busy: false, tone: 'warning', title: copy.verificationOriginTitle, body: copy.verificationOriginBody(email), statusText: message, actions: ['checkVerification'], dismissible: false};
+    }
+    return {...base, busy: false, tone: 'error', title: copy.verificationOriginTitle, body: `${copy.verificationOriginBody(email)} ${message}`, statusText: message, actions: cooldown ? ['checkVerification'] : ['resendVerification', 'checkVerification'], dismissible: false};
    }
    if (messageKey === 'stillUnverified') {
     const base = view.kind === 'unverified' ? view : {...view, kind: 'unverified'};

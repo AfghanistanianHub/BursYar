@@ -30,8 +30,27 @@ import {
 
 const memory = {mode: 'signIn', email: ''};
 let sequence = 0;
+let renderSequence = 0;
+let mountSequence = 0;
 
 export function resetAccountPanelMemory() { memory.mode = 'signIn'; memory.email = ''; }
+
+// Report the three registration outcomes separately: account created and mail
+// accepted, account created and mail rejected, and account created with only
+// the optional display name rejected. The account always exists here.
+function applyCreateOutcome(result, fallbackEmail) {
+ const sent = result?.verificationSent !== false;
+ const rawReason = result?.verificationReason;
+ const reason = rawReason === 'tooMany' || rawReason === 'emailOriginNotAuthorized' ? rawReason : 'delivery';
+ const retryAfter = Number.isFinite(result?.verificationRetryAfter) ? result.verificationRetryAfter : undefined;
+ setAuthNotice({
+  kind: sent ? 'createdSent' : 'createdEmailFailed',
+  uid: result?.account?.uid,
+  email: result?.account?.email || fallbackEmail,
+  ...(sent ? {} : {reason, ...(retryAfter !== undefined ? {retryAfter} : {})}),
+  ...(result?.profileUpdated === false ? {profileUpdateFailed: true} : {})
+ });
+}
 
 function element(tag, props = {}, ...children) {
  const node = document.createElement(tag);
@@ -81,6 +100,9 @@ function setFieldError(input, errorNode, message) {
 export function mountAccountPanel(root, {language = 'en', signedIn = false, account = null, displayName = '', hostNotice = {available: true}, dialog, onIdentity = () => {}, onAccountChanged = () => {}, onAuthAction = () => {}, onError = () => {}}) {
  const t = authText(language);
  const id = `bx-auth-${++sequence}`;
+ const mountId = ++mountSequence;
+ renderSequence++;
+ root.dataset.accountPanelMount = String(mountId);
  const status = element('p', {role: 'status', 'aria-live': 'polite'});
  const identity = element('p', {class: 'bx-account-identity', dir: 'auto'});
  root.replaceChildren();
@@ -189,9 +211,14 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
    google.after(note);
   }
   if (announce) say(signInFailureMessage({code: 'auth/unauthorized-domain'}, language));
-  if (!hostNotice?.productionUrl || !hostNotice?.action) return;
+  // Only a same-environment stable recovery URL is offered; staging and
+  // preview hosts never send a student to production to finish sign-in.
+  const recovery = hostNotice?.recoveryUrl;
+  if (!recovery || !hostNotice?.action) return;
   if (root.querySelector('.bx-auth-main-site')) return;
-  const link = element('a', {class: 'primary-link bx-auth-main-site', href: hostNotice.productionUrl + (location.hash.startsWith('#dashboard') ? location.hash : ''), text: hostNotice.action});
+  let target;
+  try { target = new URL(recovery); if (target.protocol !== 'https:') return; } catch { return; }
+  const link = element('a', {class: 'primary-link bx-auth-main-site', href: target.href + (location.hash.startsWith('#dashboard') ? location.hash : ''), text: hostNotice.action});
   if (location.origin !== link.origin) status.after(link);
  }
 
@@ -206,8 +233,10 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
   google.disabled = true; say(t.googleBusy);
   try {
    setKeepSignedIn(keep.checked);
-   await signIn();
+   const mode = await withTimeout(signIn(), AUTH_ACTION_TIMEOUT_MS);
    say('');
+   // A redirect leaves the page; onAuthChange restores the account on return.
+   if (mode === 'redirect') return;
    onIdentity();
   } catch (error) {
    if (error?.code === 'auth/unauthorized-domain') { showUnavailable(); dialog?.querySelector('.bx-auth-browse')?.focus(); }
@@ -215,7 +244,7 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
     memory.mode = 'signIn'; memory.email = error.linkEmail; render({focus: 'password'});
    } else {
     say(signInFailureMessage(error, language));
-    if (error?.message !== 'Firebase sign-in is not configured') onError('account_action', error);
+    if (error?.message !== 'Firebase sign-in is not configured' && error?.code !== 'auth/operation-in-progress') onError('account_action', error);
    }
   } finally { google.disabled = false; }
  });
@@ -236,12 +265,19 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
   return element('div', {class: 'bx-auth-legal'}, element('p', {id: `${id}-legal`, text: legal.before}), element('ul', {'aria-labelledby': `${id}-legal`}, ...links));
  }
 
+ const isCurrentMount = () => root.dataset.accountPanelMount === String(mountId);
+
  async function render({focus} = {}) {
+  // A stale mount must never bump renderSequence and cancel the live panel.
+  if (!isCurrentMount()) return;
+  const token = ++renderSequence;
   const mode = memory.mode;
   tabs.hidden = mode === 'reset';
   for (const tab of [tabSignIn, tabCreate]) tab.setAttribute('aria-pressed', String(tab.dataset.mode === mode));
   const pending = mode === 'signIn' ? await accountAction('pendingLink').catch(() => null) : null;
-  // The panel may have been removed or switched while awaiting the pending link.
+  // A newer render or a newer mount wins. Without this check a slow pendingLink
+  // answer could replace the form the student is already typing into.
+  if (token !== renderSequence || root.dataset.accountPanelMount !== String(mountId)) return;
   if (!root.isConnected && !root.querySelector('.bx-auth-body')) return;
   body.replaceChildren();
   const heading = element('h3', {id: `${id}-title`, tabindex: '-1', text: mode === 'create' ? t.createTitle : mode === 'reset' ? t.resetTitle : t.signInTitle});
@@ -270,7 +306,7 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
      const key = emailAuthProblem(error);
      // An unknown address is not revealed: it reads exactly like success.
      say(key === 'wrongCredentials' ? t.resetSent : (t[key] ?? t.retry));
-     if (!['wrongCredentials', 'timeout', 'tooMany'].includes(key)) onError('password_reset', error);
+     if (!['wrongCredentials', 'timeout', 'tooMany', 'emailInFlight', 'operationInProgress'].includes(key)) onError('password_reset', error);
      if (['network', 'timeout', 'retry'].includes(key)) showRetry();
     } finally {
      if (form.isConnected) { submit.disabled = false; form.removeAttribute('aria-busy'); }
@@ -335,15 +371,30 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
    try {
     setKeepSignedIn(keep.checked);
     if (creating) {
-     const result = await withTimeout(accountAction('create', {email: email.value, password: password.input.value, givenName: names[0].value, familyName: names[1].value}), AUTH_ACTION_TIMEOUT_MS);
-     const sent = result?.verificationSent !== false;
-     setAuthNotice({kind: sent ? 'createdSent' : 'createdEmailFailed', uid: result?.account?.uid, email: result?.account?.email || email.value, ...(sent ? {} : {reason: result?.verificationReason === 'tooMany' ? 'tooMany' : 'delivery', ...(Number.isFinite(result?.verificationRetryAfter) ? {retryAfter: result.verificationRetryAfter} : {})})});
+     const registration = accountAction('create', {email: email.value, password: password.input.value, givenName: names[0].value, familyName: names[1].value});
+     try {
+      const result = await withTimeout(registration, AUTH_ACTION_TIMEOUT_MS);
+      applyCreateOutcome(result, email.value);
+      memory.email = ''; memory.mode = 'signIn';
+      onIdentity();
+     } catch (error) {
+      if (error?.code === 'timeout') {
+       // Firebase has no cancel. If the account is created after the visible
+       // timeout, report the real outcome instead of losing it.
+       registration.then(result => {
+        if (!result?.account?.uid) return;
+        applyCreateOutcome(result, email.value);
+        document.dispatchEvent(new Event('bursyar:account-updated'));
+       }, () => {});
+      }
+      throw error;
+     }
     } else {
      const result = await withTimeout(accountAction('signIn', {email: email.value, password: password.input.value}), AUTH_ACTION_TIMEOUT_MS);
      setAuthNotice({kind: result?.linked ? 'linked' : 'signedIn', uid: result?.account?.uid, email: result?.account?.email || email.value});
+     memory.email = ''; memory.mode = 'signIn';
+     onIdentity();
     }
-    memory.email = ''; memory.mode = 'signIn';
-    onIdentity();
    } catch (error) {
     const key = emailAuthProblem(error);
     say(t[key] ?? t.retry);
@@ -353,7 +404,7 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
      after.replaceChildren(instead);
     } else if (['network', 'timeout', 'retry'].includes(key)) showRetry();
     if (key === 'wrongCredentials' || key === 'emailInvalid') { password.input.value = ''; password.input.focus(); }
-    if (!['wrongCredentials', 'emailInUse', 'emailInvalid', 'weakPassword', 'tooMany', 'network', 'timeout'].includes(key)) onError(creating ? 'account_create' : 'email_sign_in', error);
+    if (!['wrongCredentials', 'emailInUse', 'emailInvalid', 'weakPassword', 'tooMany', 'network', 'timeout', 'operationInProgress', 'emailInFlight', 'emailOriginNotAuthorized'].includes(key)) onError(creating ? 'account_create' : 'email_sign_in', error);
    } finally {
     if (form.isConnected) {
      for (const control of [submit, google, tabSignIn, tabCreate]) control.disabled = false;
@@ -376,6 +427,7 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
 
  async function firstRender() {
   const issue = await accountAction('takeRedirectIssue').catch(() => null);
+  if (!isCurrentMount()) return;
   if (issue) {
    const account = root.closest('details');
    if (dialog && !dialog.open && account && !account.open) account.open = true;

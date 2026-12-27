@@ -51,6 +51,8 @@
     "test:evaluation:kit": "node --test tests/evaluation-kit.test.js",
     "rehearsal:smoke": "node verification/rehearsal-smoke.mjs",
     "release:check": "node scripts/release-check.mjs",
+    "validate:auth-env": "node scripts/validate-auth-environment.mjs",
+    "test:mission48": "node --test tests/mission48-auth-reliability.test.js tests/mission48-environment.test.js",
     "check:research": "node scripts/check-research.mjs",
     "localization:audit": "node scripts/mission31-localization-audit.mjs",
     "research:recheck": "node scripts/research-recheck.mjs",

@@ -190,7 +190,7 @@ function dashboardOptions(){
   })};
 }
 let dashboard, signedIn=false, signedInUid, signedInName='', documentStatus, hasLocalAssessment=false;
-let accountPanelCleanup, capabilityRequest=0, capabilitySlowTimer;
+let accountPanelCleanup, capabilityRequest=0, capabilitySlowTimer, authActionRequest=0;
 // The signed-in student's own sign-in facts (email, verification, linked
 // providers) for the account dialog only; the server never trusts them.
 let signedInAccount=null;
@@ -747,11 +747,12 @@ async function refreshAccount({identity=false}={}){
 async function refreshPilotAccess(){
  if(!signedIn){setAuthCapability(null);setAuthBusy(null);setAuthSlow(false);return;}
  const request=++capabilityRequest;
+ const uid=signedInUid;
  clearTimeout(capabilitySlowTimer);
  setAuthSlow(false);
  setAuthBusy('capability');
- setAuthCapability({state:'checking',enrollment:'checking'});
- capabilitySlowTimer=setTimeout(()=>{if(request===capabilityRequest&&signedIn)setAuthSlow(true);},AUTH_SLOW_MS);
+ setAuthCapability({state:'checking',enrollment:'checking',uid});
+ capabilitySlowTimer=setTimeout(()=>{if(request===capabilityRequest&&signedIn&&signedInUid===uid)setAuthSlow(true);},AUTH_SLOW_MS);
  let result;
  try{
   const capability=await getAccountCapability();
@@ -770,10 +771,11 @@ async function refreshPilotAccess(){
   result={state:'error',enrollment:'unknown'};
   recordClientError('capability_probe',error);
  }
- if(request!==capabilityRequest||!signedIn)return;
+ // Bind the answer to both the request and the account that started it.
+ if(request!==capabilityRequest||!signedIn||signedInUid!==uid)return;
  clearTimeout(capabilitySlowTimer);
  setAuthSlow(false);
- setAuthCapability(result);
+ setAuthCapability({...result,uid});
  setAuthBusy(null);
 }
 // One handler for the persistent notice actions in the account panel and the
@@ -783,23 +785,27 @@ async function runAuthAction(action){
  if(!action)return;
  if(action==='dismiss'){clearAuthNotice();setAuthActionMessage(null);return;}
  if(action==='signOut'){
+  const uid=signedInUid;
   try{await withTimeout(signOut(),AUTH_ACTION_TIMEOUT_MS);}
-  catch(error){const key=emailAuthProblem(error);setAuthActionMessage({key});if(key!=='timeout')recordClientError('account_action',error);}
+  catch(error){const key=emailAuthProblem(error);if(signedInUid===uid)setAuthActionMessage({key,uid});if(key!=='timeout')recordClientError('account_action',error);}
   return;
  }
  if(action==='checkEnrollment'||action==='retryCapability'){await refreshPilotAccess();return;}
  if(!signedInUid)return;
+ const uid=signedInUid;
+ const request=++authActionRequest;
+ const stillCurrent=()=>request===authActionRequest&&signedInUid===uid;
  const email=signedInAccount?.email??'';
  if(action==='resendVerification'){
   setAuthBusy('verificationSend');setAuthActionMessage(null);
   try{
    await withTimeout(accountAction('sendVerification'),AUTH_ACTION_TIMEOUT_MS);
-   setAuthNotice({kind:'verificationSent',uid:signedInUid,email});
+   if(stillCurrent())setAuthNotice({kind:'verificationSent',uid,email});
   }catch(error){
    const key=emailAuthProblem(error);
-   setAuthNotice({kind:'verificationSendFailed',uid:signedInUid,email,reason:key,...(Number.isFinite(error?.retryAfter)?{retryAfter:error.retryAfter}:{})});
-   if(!['tooMany','network','timeout'].includes(key))recordClientError('verification_send',error);
-  }finally{setAuthBusy(null);}
+   if(stillCurrent())setAuthNotice({kind:'verificationSendFailed',uid,email,reason:key,...(Number.isFinite(error?.retryAfter)?{retryAfter:error.retryAfter}:{})});
+   if(!['tooMany','network','timeout','emailOriginNotAuthorized','emailInFlight','operationInProgress'].includes(key))recordClientError('verification_send',error);
+  }finally{if(stillCurrent())setAuthBusy(null);}
   return;
  }
  if(action==='checkVerification'){
@@ -807,17 +813,18 @@ async function runAuthAction(action){
   let verified=false;
   try{
    const next=await withTimeout(accountAction('refreshVerification'),AUTH_ACTION_TIMEOUT_MS);
+   if(!stillCurrent())return;
    if(next?.emailVerified){
     verified=true;
     signedInAccount=next;signedInName=next.displayName;
-    setAuthNotice({kind:'emailVerified',uid:signedInUid,email:next.email||email});
-   }else setAuthActionMessage({key:'stillUnverified'});
+    setAuthNotice({kind:'emailVerified',uid,email:next.email||email});
+   }else setAuthActionMessage({key:'stillUnverified',uid});
   }catch(error){
    const key=emailAuthProblem(error);
-   setAuthActionMessage({key,...(Number.isFinite(error?.retryAfter)?{retryAfter:error.retryAfter}:{})});
-   if(!['network','timeout','tooMany'].includes(key))recordClientError('verification_refresh',error);
-  }finally{setAuthBusy(null);}
-  if(verified){
+   if(stillCurrent())setAuthActionMessage({key,uid,...(Number.isFinite(error?.retryAfter)?{retryAfter:error.retryAfter}:{})});
+   if(!['network','timeout','tooMany','emailOriginNotAuthorized','emailInFlight','operationInProgress'].includes(key))recordClientError('verification_refresh',error);
+  }finally{if(stillCurrent())setAuthBusy(null);}
+  if(verified&&stillCurrent()){
    renderAccountControls();
    document.dispatchEvent(new Event('bursyar:identity'));
    void refreshPilotAccess();
@@ -876,15 +883,19 @@ try{render();renderAccountControls();syncPublicRoute({focus:false});revealHashTa
 onAuthChange(user=>{
  const wasSignedIn=signedIn;
  const first=!authResolved;
+ const previousUid=signedInUid;
+ const accountChanged=user?.uid!==previousUid;
+ if(accountChanged)authActionRequest++;
  signedIn=!!user;
  signedInName=typeof user?.displayName==='string'?user.displayName.trim():'';
  signedInAccount=accountSummary(user);
- if(wasSignedIn&&user?.uid!==signedInUid)document.dispatchEvent(new Event('bursyar:identity'));
- const researchScopeChanged=user?.uid!==signedInUid;
+ if(wasSignedIn&&accountChanged)document.dispatchEvent(new Event('bursyar:identity'));
+ const researchScopeChanged=accountChanged;
  signedInUid=user?.uid;
  setCurrentAccountId(signedInUid);
  if(researchScopeChanged)document.dispatchEvent(new Event('bursyar:research-scope'));
  if(signedIn){
+  if(accountChanged)setAuthBusy(null);
   if(first){
    // A restored session is not a fresh sign-in: let the capability probe
    // explain the state instead of claiming success.
