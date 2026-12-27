@@ -18,7 +18,7 @@ const documents = new DocumentStore(join(dir, 'docs.db'));
 const noInference = () => { throw Error('No inference allowed'); };
 const api = createInferenceServer({
   projectId: 'demo-bursyar', origin, documents, quota: {reserve: noInference}, infer: async () => noInference(),
-  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true})
+  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true, firebase: {sign_in_provider: 'google.com'}})
 });
 await new Promise(resolve => api.listen(0, '127.0.0.1', resolve));
 const apiBase = 'http://127.0.0.1:' + api.address().port;

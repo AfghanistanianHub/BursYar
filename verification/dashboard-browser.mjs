@@ -25,7 +25,7 @@ const api = createInferenceServer({
   quota:{reserve(){throw Error('Inference forbidden in dashboard verification');}},
   infer:async()=>{throw Error('Inference forbidden in dashboard verification');},
   verify:async token=>({uid:token,aud:'demo-bursyar',
-    iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true})
+    iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,firebase:{sign_in_provider:'google.com'}})
 });
 let browser;
 try {

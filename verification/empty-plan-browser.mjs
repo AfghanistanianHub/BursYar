@@ -36,7 +36,7 @@ const api = createInferenceServer({
   catalog: createScholarshipCatalog(defaultCatalog, {now: () => catalogNow}),
   quota: {reserve() { throw Error('Inference forbidden'); }},
   infer: async () => { throw Error('Inference forbidden'); },
-  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true})
+  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true, firebase: {sign_in_provider: 'google.com'}})
 });
 const PROGRAM = 'oxford-clarendon-exclusions';
 const report = [];

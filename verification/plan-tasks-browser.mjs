@@ -28,7 +28,7 @@ const api = createInferenceServer({
   catalog: createScholarshipCatalog(defaultCatalog, {now: () => Date.now()}),
   quota: {reserve() { throw Error('Inference forbidden in plan task verification'); }},
   infer: async () => { throw Error('Inference forbidden in plan task verification'); },
-  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true})
+  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true, firebase: {sign_in_provider: 'google.com'}})
 });
 
 const COMBOS = [];

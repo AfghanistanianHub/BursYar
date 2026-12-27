@@ -30,7 +30,7 @@ const api=createInferenceServer({
   // Generative analysis is deliberately unavailable: this audit must not spend
   // inference and must observe the honest failure and recovery state.
   infer:async()=>{throw Error('journey audit must not call a provider');},
-  verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true})
+  verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,firebase:{sign_in_provider:'google.com'}})
 });
 await new Promise(resolve=>api.listen(0,'127.0.0.1',resolve));
 const apiUrl=`http://127.0.0.1:${api.address().port}`;

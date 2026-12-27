@@ -10,7 +10,7 @@ import {createInferenceServer} from '../engine/http.js';
 const vite=await createServer({server:{host:'127.0.0.1',port:0}});await vite.listen();
 const origin=`http://127.0.0.1:${vite.httpServer.address().port}`;
 const dir=mkdtempSync(join(tmpdir(),'bursyar-doc-review-'));const documents=new DocumentStore(join(dir,'docs.db'));
-const api=createInferenceServer({quota:{reserve(){throw Error('Inference quota forbidden');}},infer:async()=>{throw Error('Inference forbidden');},documents,projectId:'demo-bursyar',origin,verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true})});
+const api=createInferenceServer({quota:{reserve(){throw Error('Inference quota forbidden');}},infer:async()=>{throw Error('Inference forbidden');},documents,projectId:'demo-bursyar',origin,verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,firebase:{sign_in_provider:'google.com'}})});
 await new Promise(resolve=>api.listen(0,'127.0.0.1',resolve));
 const browser=await chromium.launch({headless:true});mkdirSync('verification/artifacts',{recursive:true});
 try{for(const language of ['en','fa','ps']){

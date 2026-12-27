@@ -29,7 +29,7 @@ const api = createInferenceServer({
  quota: {reserve() { throw Error('Inference forbidden in visual verification'); }},
  infer: async () => { throw Error('Inference forbidden in visual verification'); },
  verify: async token => ({uid: token, aud: 'demo-bursyar',
-  iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true})
+  iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true, firebase: {sign_in_provider: 'google.com'}})
 });
 
 const widths = [320, 390, 768, 1024, 1280, 1440];

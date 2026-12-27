@@ -306,7 +306,7 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
      const key = emailAuthProblem(error);
      // An unknown address is not revealed: it reads exactly like success.
      say(key === 'wrongCredentials' ? t.resetSent : (t[key] ?? t.retry));
-     if (!['wrongCredentials', 'timeout', 'tooMany', 'emailInFlight', 'operationInProgress'].includes(key)) onError('password_reset', error);
+     if (!['wrongCredentials', 'timeout', 'tooMany', 'emailInFlight', 'operationInProgress', 'emailOriginNotAuthorized'].includes(key)) onError('password_reset', error);
      if (['network', 'timeout', 'retry'].includes(key)) showRetry();
     } finally {
      if (form.isConnected) { submit.disabled = false; form.removeAttribute('aria-busy'); }
