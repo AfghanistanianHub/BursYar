@@ -66,7 +66,12 @@ try {
   // Visual audit M7: signed out, the save/load/delete rows are hidden (the
   // sign-in card is the one action), so first wait for that card. Any disabled
   // text button that is still drawn must look like a link, not a filled box.
-  await expect(page.locator('.workspace .sign-in-action:not(.sign-in-action--compact) [data-action="sign-in"]')).toBeVisible({timeout:15000});
+  // The panels mount one by one and then settle to a single full card, so wait
+  // for exactly one before the strict visibility check looks at it.
+  const signInCard = page.locator('.workspace .sign-in-action:not(.sign-in-action--compact) [data-action="sign-in"]');
+  await expect(page.locator('.workspace .sign-in-action--compact')).toHaveCount(2, {timeout:15000});
+  await expect(signInCard).toHaveCount(1, {timeout:15000});
+  await expect(signInCard).toBeVisible({timeout:15000});
   const links = page.locator('.workspace .text-button:disabled:visible');
   const filled = await links.evaluateAll(nodes => nodes
     .map(node => ({text:node.textContent.trim(), background:getComputedStyle(node).backgroundColor}))
