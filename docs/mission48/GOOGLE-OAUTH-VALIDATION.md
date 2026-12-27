@@ -1,7 +1,7 @@
 # Mission 48 — Google OAuth Validation
 
 - **Baseline SHA:** `ff7f45ac32bf2879ed6b0fa9d79ed7c6c2d47c28`
-- **Candidate SHA:** `1d64b158932b9f6eb972c35ec4bafa858caad945`
+- **Candidate SHA:** `a23e2db0a174c52a5d728ce1d183f4d98a118098`
 - **Live Google OAuth status: NOT RUN.** No real Google account, Firebase project, or hosted
   staging deployment was used. The local Auth emulator uses a synthetic Google credential, not
   Google's OAuth servers.
@@ -26,8 +26,8 @@ for production/staging contract targets:
   `owner_action_required`; staging rewrites targeted to a non-production project must be added by
   the owner before use.
 - Preview and local keep `firebase-hosted`; preview hides Google when no review Firebase project is
-  configured and shows actionable host guidance instead of a dead button. Local emulator supports
-  the synthetic Google flow for tests only.
+  configured and shows actionable host guidance (no dead-end staging link and no production link)
+  instead of a dead button. Local emulator supports the synthetic Google flow for tests only.
 
 ### Required Firebase / Vercel settings (owner action)
 

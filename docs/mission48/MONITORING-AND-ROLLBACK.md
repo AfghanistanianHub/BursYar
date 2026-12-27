@@ -1,7 +1,7 @@
 # Mission 48 — Monitoring and Rollback Plan
 
 - **Baseline SHA:** `ff7f45ac32bf2879ed6b0fa9d79ed7c6c2d47c28`
-- **Candidate SHA:** `1d64b158932b9f6eb972c35ec4bafa858caad945`
+- **Candidate SHA:** `a23e2db0a174c52a5d728ce1d183f4d98a118098`
 - **No paid monitoring service was purchased or enabled. No production setting was changed.**
 
 ## 1. Permanent authentication release gate
@@ -15,7 +15,7 @@ Configured in the repository (CI NOT RUN until an approved push):
      and the authentication node tests (plus existing web-check jobs remain).
 2. **`npm run validate:auth-env`** — `scripts/validate-auth-environment.mjs`, contract
    `config/auth-environments.json`:
-   - static contract + repository checks (111 checks at handoff; 2 owner actions);
+   - static contract + repository checks (113 checks at handoff; 2 owner actions);
    - deployment mode `--env production|staging|preview|local` using target environment variables;
    - fails closed on wrong host, production contamination of staging/preview, wildcard/temporary
      host, CSP wildcard, missing host-scoped auth rewrites, missing workflow gate, or drift.

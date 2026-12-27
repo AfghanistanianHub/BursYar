@@ -4,11 +4,12 @@
 - **Repository:** `AfghanistanianHub/BursYar`
 - **Work branch:** `freebuff/bff9ce68e1ab45694c2ac88c`
 - **Baseline SHA:** `ff7f45ac32bf2879ed6b0fa9d79ed7c6c2d47c28`
-- **Implementation/test candidate SHA:** `1d64b158932b9f6eb972c35ec4bafa858caad945`
-- **Documentation commit:** the commit immediately following `1d64b158…` that adds `docs/mission48/*`;
-  use `git rev-parse HEAD` for the exact audit-time HEAD. Hosted/CI evidence must cite the exact
-  pushed SHA; if audit fixes are committed, report the new final candidate SHA and re-run affected
-  checks (no second Mission 48 audit).
+- **Implementation/test candidate SHA:** `a23e2db0a174c52a5d728ce1d183f4d98a118098`
+  (initial implementation `1d64b158932b9f6eb972c35ec4bafa858caad945`; single independent audit ran
+  on `7d919b2c13eb0494db87c3fa3ec313413ad0e9fb`, and its actionable findings were fixed in `a23e…`).
+- **Documentation commit:** the commit immediately following `a23e2db0…` that updates
+  `docs/mission48/*`; use `git rev-parse HEAD` for the exact audit-time HEAD. Hosted/CI evidence
+  must cite the exact pushed SHA; no second Mission 48 audit is planned.
 - **OCR clearance reference:** `1c707bf1a1fe4bfe368de00a3ca4f7fa2af66e13/audit/mission42/FINAL-OCR-CLEARANCE-ff7f45a.md`
   (still tied to `ff7f45a…`).
 
@@ -25,8 +26,8 @@
 - **Environment contract and validator:** `config/auth-environments.json`,
   `scripts/validate-auth-environment.mjs`, `vercel.json`, `.env.example`, `package.json`,
   `.github/workflows/web-checks.yml`.
-- **Tests:** new `tests/mission48-auth-reliability.test.js` (17 tests) and
-  `tests/mission48-environment.test.js` (8 tests); intentional expectation updates in Mission 22/32/
+- **Tests:** new `tests/mission48-auth-reliability.test.js` (18 tests) and
+  `tests/mission48-environment.test.js` (9 tests); intentional expectation updates in Mission 22/32/
   33/34/41/42/auth-host/release-copy tests; fixtures in listed API/engine tests.
 - **Localization registry:** `docs/TRANSLATION-REVIEW.json`, `scripts/mission31-localization-audit.mjs`,
   regenerated `docs/mission31/*` worksheets (401 pending rows; no human approval).
@@ -43,13 +44,13 @@ semantics, Firebase rules/configuration, production storage/database, DNS, Verce
 
 | Check | Result |
 |---|---|
-| `npm test` | PASS: 1484 tests, 1479 pass, 0 fail, 5 skipped, duration ~83.9 s; includes research gate. |
-| `npm run test:mission48` | PASS 25/25. |
-| Focused auth/release/localization node tests | PASS 89/89. |
-| `npm run validate:auth-env` static | PASS: 111 checks, 2 owner actions (staging/preview Firebase configuration). |
+| `npm test` | PASS (final after audit fixes): 1486 tests, 1481 pass, 0 fail, 5 skipped, duration ~48.0 s; includes research gate. |
+| `npm run test:mission48` | PASS 27/27 (including post-audit linking and staging-rewrite regression tests). |
+| Focused auth/release/localization node tests | PASS 89/89 pre-audit baseline; post-audit focused auth set PASS 103/103. |
+| `npm run validate:auth-env` static | PASS: 113 checks, 2 owner actions (staging/preview Firebase configuration). |
 | Deployment-mode validator (`--env production/staging/preview/local`) | Exit 1 fail-closed in local workspace (missing env vars / separate Firebase config); alignment/drift tests pass in Mission 48 suite. |
-| `npm run build` | PASS (`✓ built in 11.13s`). |
-| `npm run release:check` | PASS at `1d64b158…` after fetching `origin/main`; clean tree, hostname agreement, research freshness, build stamp HEAD, rehearsal four scenarios pass. `RELEASE.md` untouched. |
+| `npm run build` | PASS (`✓ built in 5.75s`). |
+| `npm run release:check` | PASS at `a23e2db0…` after fetching `origin/main`; clean tree, hostname agreement, research freshness, build stamp HEAD, rehearsal four scenarios pass. `RELEASE.md` untouched. |
 | `npm run test:evaluation` | PASS 60 checks (fixture/offline mode, not live model accuracy). |
 | `npm run test:evaluation:kit` | PASS 5/5. |
 | `npm run localization:audit` | PASS: 401 pending, 0 placeholder drift, 12/12 patches, 0 unregistered. |
@@ -62,6 +63,29 @@ semantics, Firebase rules/configuration, production storage/database, DNS, Verce
 | CI on GitHub | NOT RUN: branch not pushed; deployment safety not verified; no run IDs. |
 
 Full command table and exact outputs summary: `docs/mission48/REGRESSION-RESULTS.md`.
+
+## 2a. Single independent audit outcome and fixes
+
+The one required independent audit reviewed HEAD `7d919b2…` and reported four actionable
+correctness gaps, all fixed in `a23e2db…`:
+
+1. **Google/password linking race:** `onAuthStateChanged` could fire before
+   `signInWithEmailAndPassword` resolved and cleared the pending credential. Fixed with
+   `pendingGoogleLink.accountChanged(user, lastUid)`, signed-in-account email consumption, and a
+   behavioral test simulating listener-before-promise ordering plus mismatch/sign-out/partial cases.
+2. **Fail-open account binding:** uid-bound notice/capability helpers returned true when the
+   account was null/partial. Fixed to require `account.uid === entry.uid`; tests cover signed-out,
+   `undefined`, empty-object, and partial-account cases.
+3. **Validator staging contradiction:** auth rewrites were restricted to the production host,
+   blocking owner OA-04 staging activation. Fixed to allow only active, configured, non-emulator
+   HTTPS contract hosts targeting their own authDomain; a new test proves valid staging rewrites
+   pass while production-targeted, unknown-host, or missing rewrites fail.
+4. **Preview dead-end link:** preview guidance offered the pending staging URL. Removed; preview
+   has no recovery link while staging is unconfigured; tests/docs updated.
+
+The audit's design/duplication suggestions (single host-policy generator, presenter refactor,
+doc shortening) were not required for correctness and were left as future cleanup; they do not
+change the verification boundary below. No second audit was requested, per the Mission 48 brief.
 
 ## 3. Focused review asks
 

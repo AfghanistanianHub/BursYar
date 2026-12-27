@@ -1,7 +1,7 @@
 # Mission 48 — Owner Actions
 
 - **Baseline SHA:** `ff7f45ac32bf2879ed6b0fa9d79ed7c6c2d47c28`
-- **Implementation/test candidate SHA:** `1d64b158932b9f6eb972c35ec4bafa858caad945`
+- **Implementation/test candidate SHA:** `a23e2db0a174c52a5d728ce1d183f4d98a118098`
 - **Status:** no cloud/Firebase/Vercel/Render/DNS/production setting was changed. All items below
   require owner action or owner approval. Never paste passwords, private tokens, OAuth credentials,
   or email action links into chat.
@@ -60,8 +60,11 @@
 
 - **Why:** production rewrites are host-gated to `bursyar.vercel.app`; staging needs its own
   non-production handler rewrites before same-origin auth works.
-- **Action:** Add `has: host = staging.borsiyeh.com` rewrites for `/__/auth/:path*` and
-  `/__/firebase/init.json` to the staging Firebase project only; never production. In Firebase
+- **Action:** First complete OA-02 (staging contract active with its own authDomain). Then add
+  `has: host = staging.borsiyeh.com` rewrites for `/__/auth/:path*` and `/__/firebase/init.json`
+  to the staging Firebase project only; never production. The validator permits these rows only
+  for active configured contract hosts and requires each destination to match that host's own
+  authDomain. In Firebase
   staging project: Authorized domain `staging.borsiyeh.com`; OAuth redirect URI
   `https://staging.borsiyeh.com/__/auth/handler`; email verification/password-reset continue URL
   base `https://staging.borsiyeh.com`; email templates/action handler reviewed. In production

@@ -1,7 +1,7 @@
 # Mission 48 — Environment Contract
 
 - **Baseline SHA:** `ff7f45ac32bf2879ed6b0fa9d79ed7c6c2d47c28`
-- **Candidate SHA:** `1d64b158932b9f6eb972c35ec4bafa858caad945`
+- **Candidate SHA:** `a23e2db0a174c52a5d728ce1d183f4d98a118098`
 - **Contract file:** `config/auth-environments.json` (schemaVersion 1)
 - **Validator:** `scripts/validate-auth-environment.mjs`
 - **No cloud, Firebase, Vercel, Render, or DNS settings were changed in Mission 48.**
@@ -129,15 +129,17 @@ contract values, and build/storage/enrollment isolation.
 
 | Command | Exit | Observed result |
 |---|---|---|
-| `npm run validate:auth-env` | 0 | 111 checks pass; 2 `OWNER ACTION` lines (staging, preview Firebase configuration). |
+| `npm run validate:auth-env` | 0 | 113 checks pass; 2 `OWNER ACTION` lines (staging, preview Firebase configuration). |
 | `node scripts/validate-auth-environment.mjs --env production` | 1 | Fail closed: 10 deployment failures because target Vercel env vars are not present locally (e.g. `VITE_AUTH_ENVIRONMENT`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_AUTH_HANDLER_MODE`, `VITE_PUBLIC_SITE_URL`, `VITE_AUTH_AUTHORIZED_HOSTS`, API key presence, `BURSYAR_ORIGIN`, `FIREBASE_PROJECT_ID`). |
 | `node scripts/validate-auth-environment.mjs --env staging` | 1 | Fail closed: 18 failures; staging Firebase project/authDomain are null and staging contract status is `owner_action_required`, plus unset deployment env vars. |
 | `node scripts/validate-auth-environment.mjs --env preview` | 1 | Fail closed: 5 failures; preview Firebase project/authDomain unconfigured and preview contract not active. |
 | `node scripts/validate-auth-environment.mjs --env local` | 1 | Fail closed: 7 failures; local deployment env vars absent in this workspace. |
 
-`tests/mission48-environment.test.js` (8 tests) proves production deployment validation passes when
+`tests/mission48-environment.test.js` (9 tests) proves production deployment validation passes when
 given aligned env values and fails on each drift; staging/preview reject production contamination;
-preview rejects temporary hosts; contract mutations and repository drift fail closed.
+preview rejects temporary hosts; a configured active staging host may own host-scoped auth rewrites
+that target its own Firebase authDomain but never production or an unknown/temporary host; contract
+mutations and repository drift fail closed.
 
 ## 5. Exact cloud changes still required (not applied)
 

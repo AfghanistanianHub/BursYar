@@ -1,7 +1,7 @@
 # Mission 48 — Authentication Architecture
 
 - **Baseline SHA:** `ff7f45ac32bf2879ed6b0fa9d79ed7c6c2d47c28`
-- **Candidate SHA:** `1d64b158932b9f6eb972c35ec4bafa858caad945`
+- **Candidate SHA:** `a23e2db0a174c52a5d728ce1d183f4d98a118098`
 - **Scope:** student-facing web client, auth helper modules, and backend provider policy.
 
 ## 1. Design goals
@@ -24,7 +24,7 @@
 |---|---|
 | `src/auth.js` | Firebase wrapper: sign-in/register/linking/sign-out; host availability guard before Google; resolves auth domain (`same-origin` vs `firebase-hosted`); delegates registration and pending-link state. Public surface kept compatible with existing surface tests; exactly three `sendWithContinueFallback(` call sites preserved. |
 | `src/auth-operation.js` | `createOperationGate()` serializes identity operations and holds until settlement; `noticeBelongsToAccount`; `capabilityBelongsToAccount` (null capability allowed only when unscoped). |
-| `src/auth-linking.js` | `createPendingGoogleLinkStore`: memory-only pending Google credential, 10-minute TTL (`PENDING_GOOGLE_LINK_TTL_MS`), single use, clear on mismatch/cancel/sign-out/auth change. |
+| `src/auth-linking.js` | `createPendingGoogleLinkStore`: memory-only pending Google credential, 10-minute TTL (`PENDING_GOOGLE_LINK_TTL_MS`), single use, clear on mismatch/cancel/sign-out; `accountChanged(user, previousUid)` keeps the credential through a matching-address password sign-in whose auth listener fires before the promise resolves, and clears it for a different account or partial/signed-out user. |
 | `src/auth-registration.js` | `createEmailAccount`: separates account creation, optional display-name update, and verification-request outcomes; avoids reporting a profile-update failure as failed registration. |
 | `src/auth-host.js` | Exact-host allowlist and environment classification (production/staging/preview/development); rejects malformed/wildcard/temp hosts and declared provider domains; computes safe recovery URL/site URL; no production recovery for staging/preview/unknown hosts. |
 | `src/auth-email.js` | Password/email validation, error→copy mapping (origin fault vs rate limit vs in-flight/timeout), action-code settings/continue URL fallback, cross-tab delivery guard with cooldown and unique-owner 15 s lease. |

@@ -1,7 +1,7 @@
 # Mission 48 — Security Validation
 
 - **Baseline SHA:** `ff7f45ac32bf2879ed6b0fa9d79ed7c6c2d47c28`
-- **Candidate SHA:** `1d64b158932b9f6eb972c35ec4bafa858caad945`
+- **Candidate SHA:** `a23e2db0a174c52a5d728ce1d183f4d98a118098`
 - **Scope note:** no production Firebase rules/settings, storage, database, DNS, Vercel protection,
   Admin Studio, Research Studio, OCR pipeline, or eligibility semantics were changed.
 
@@ -30,7 +30,7 @@ Local evidence:
   `email_not_verified`; private profile 403 for unenrolled Google account; revoked/disabled tokens
   refused 401; another account cannot read personal details; erase removes data but not sign-in
   account.
-- Full test suite: 1484 tests, 1479 pass, 0 fail, 5 skipped.
+- Full test suite (final after audit fixes): 1486 tests, 1481 pass, 0 fail, 5 skipped.
 
 Remaining limitation: hosted token signature/issuer/audience verification and backend SHA
 alignment were not exercised against the deployed staging/production backend in Mission 48.
@@ -95,11 +95,11 @@ alignment were not exercised against the deployed staging/production backend in 
 
 ## 6. Deployment and supply-chain checks
 
-- `npm run validate:auth-env`: static PASS (111 checks, 2 owner actions). Deployment mode fails
+- `npm run validate:auth-env`: static PASS (113 checks, 2 owner actions). Deployment mode fails
   closed when env values or separate staging/preview Firebase config are absent.
 - `npm audit --omit=dev`: PASS, `found 0 vulnerabilities`.
-- `npm test`: PASS (1484 tests, 1479 pass, 0 fail, 5 skipped).
-- `npm run test:mission48`: PASS 25/25.
+- `npm test`: PASS (1486 tests, 1481 pass, 0 fail, 5 skipped).
+- `npm run test:mission48`: PASS 27/27.
 - `npm run release:check`: PASS at candidate SHA after fetching `origin/main` ref; working tree
   clean, hostname agreement, research freshness, build stamp HEAD, rehearsal four scenarios pass.
   `RELEASE.md` was not edited; no release promotion happened.

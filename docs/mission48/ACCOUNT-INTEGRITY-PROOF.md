@@ -1,7 +1,7 @@
 # Mission 48 — Account Integrity Proof
 
 - **Baseline SHA:** `ff7f45ac32bf2879ed6b0fa9d79ed7c6c2d47c28`
-- **Candidate SHA:** `1d64b158932b9f6eb972c35ec4bafa858caad945`
+- **Candidate SHA:** `a23e2db0a174c52a5d728ce1d183f4d98a118098`
 - **Principle:** one student data identity per Firebase UID. Email strings never merge accounts.
   Firebase sign-in success never opens BursYar private data by itself.
 
@@ -11,10 +11,10 @@
 |---|---|---|
 | Operation serialization | `src/auth-operation.js`: `createOperationGate()` admits one identity operation; gate stays held until underlying promise settles, so timeout does not allow duplicate operations | `one identity operation runs at a time and a timed-out call holds the gate until it settles` PASS |
 | Request binding | `authActionRequest`/operation identifier in `src/main.js`, `src/auth.js`, `src/account-panel.js`, `src/account-security.js`, `src/sign-in-action.js`; superseded results ignored | Mission 48 tests + source wiring tests PASS |
-| Notice/action binding | `noticeBelongsToAccount`; UID carried on notices/action messages; account change clears stale private status | `notices, action messages and capabilities never paint on a different account` PASS |
-| Capability binding | `capabilityBelongsToAccount`; capability for UID A not shown for UID B; null capability allowed only when unscoped | Same test + emulator account switching PASS |
+| Notice/action binding | `noticeBelongsToAccount` fails closed for uid-bound notices when account is null/partial/other; UID carried on notices/action messages; account change clears stale private status | `notices, action messages and capabilities never paint on a different account` PASS (includes signed-out and partial-account cases) |
+| Capability binding | `capabilityBelongsToAccount` fails closed for uid-bound capabilities when account is null/partial/other; null capability is allowed only as "no server answer yet" | Same test + emulator account switching PASS |
 | Security action binding | `stillCurrent(uid)` before name update, resend, check, link Google, change password; mount guard | `late timeout success still renders and account actions bind to the account that started them` PASS |
-| Pending Google credential | Memory-only `createPendingGoogleLinkStore`, TTL 10 min (`PENDING_GOOGLE_LINK_TTL_MS`), single-use, cleared on mismatch/cancel/sign-out/auth change | `pending Google credential expires, is single-use, and clears on mismatch or cancellation` PASS |
+| Pending Google credential | Memory-only `createPendingGoogleLinkStore`, TTL 10 min (`PENDING_GOOGLE_LINK_TTL_MS`), single-use, cleared on mismatch/cancel/sign-out/different account; `accountChanged(user, previousUid)` preserves it through a matching-address password sign-in whose listener fires before the promise resolves | `pending Google credential expires, is single-use, and clears on mismatch or cancellation` PASS; `a matching password sign-in keeps the pending Google credential through the auth listener and links one UID` PASS |
 | Stale dialog/mount | `isCurrentMount()` guards async renders; late create success delivered to current account dialog/updated path; recoveryUrl only from trusted contract | `late timeout success renders...` PASS; browser dialog flow NOT RUN |
 | Sign-out | Explicit sign-out clears client bindings; failures bound to account; no stale private info rendered after sign-out/switch | Mission 48 tests; existing suite; browser sign-out NOT RUN |
 | Storage privacy | Passwords, OAuth credentials, action tokens never stored in app localStorage/diagnostic logs; link credential memory-only; email guard stores only sanitized cooldown/lease/inflight maps | Unit tests and source review PASS |

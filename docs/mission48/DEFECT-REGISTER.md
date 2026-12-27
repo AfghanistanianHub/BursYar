@@ -1,7 +1,7 @@
 # Mission 48 — Defect Register
 
 - **Baseline SHA:** `ff7f45ac32bf2879ed6b0fa9d79ed7c6c2d47c28`
-- **Implementation/test candidate SHA:** `1d64b158932b9f6eb972c35ec4bafa858caad945`
+- **Implementation/test candidate SHA:** `a23e2db0a174c52a5d728ce1d183f4d98a118098`
 - **Evidence legend:** **PASS** = observed local test result; **NOT RUN** = unavailable or deliberately
   blocked; **CI NOT RUN** = branch not pushed (deployment safety cannot be confirmed in this
   workspace).
@@ -28,8 +28,8 @@ actual local result, remaining limitation, and owner/provider actions.
   including a missing claim`; `verified email and review enrollment never bypass provider policy or
   production isolation`; `unverified password accounts are refused before enrollment and verified
   ones still need the server policy`.
-- **Actual results:** PASS locally as part of `npm run test:mission48` (25/25) and `npm test`
-  (1479 passed, 0 failed).
+- **Actual results:** PASS locally as part of `npm run test:mission48` (27/27) and `npm test`
+  (1481 passed, 0 failed).
 - **Remaining limitations:** Real Firebase token signature/issuer/audience verification was not
   exercised against hosted staging in Mission 48; deployed backend SHA must be aligned.
 - **Owner/provider actions:** Deploy the reviewed backend at the same candidate SHA before hosted
@@ -58,7 +58,7 @@ actual local result, remaining limitation, and owner/provider actions.
 - **Regression tests:** `origin and continue URL rejections are configuration faults, never rate
   limits`; `origin failure view is distinct from throttling, never offers resend during cooldown,
   and recovers after expiry`; updated Mission 22/33 assertions.
-- **Actual results:** PASS in Mission 48 suite and focused 89/89 auth/release/localization run.
+- **Actual results:** PASS in Mission 48 suite (27/27), post-audit focused auth set (103/103), and full `npm test`.
 - **Remaining limitations:** Real hosted Firebase rejection (authorized domain missing) not
   triggered; `test:mission33-email` browser suite could not launch Chromium (`libglib-2.0.so.0`).
 - **Owner/provider actions:** Add exact staging/production hosts to Firebase Authorized domains and
@@ -81,7 +81,7 @@ actual local result, remaining limitation, and owner/provider actions.
 - **Regression tests:** `createdSent records a failed optional display name without claiming
   registration failed`; `registration separates account creation, optional profile update and
   verification request`.
-- **Actual results:** PASS in Mission 48 suite (25/25) and full suite.
+- **Actual results:** PASS in Mission 48 suite (27/27) and full suite.
 - **Remaining limitations:** Real Firebase `updateProfile` failure and email delivery on hosted
   staging not executed.
 - **Owner/provider actions:** Verify Firebase profile/email templates in staging project; run hosted
@@ -103,7 +103,7 @@ actual local result, remaining limitation, and owner/provider actions.
 - **Regression tests:** `a second tab cannot double-send a verification or reset email while the
   first is on the network`; `an expired cross-tab lease does not lock email forever and a new owner
   releases only its own lease`; existing Mission 33 guard tests pass.
-- **Actual results:** PASS locally; mission48 25/25 and focused 89/89.
+- **Actual results:** PASS locally; Mission 48 suite 27/27 and post-audit focused auth set 103/103.
 - **Remaining limitations:** Real two-browser/two-profile timing not run; unit test uses shared
   storage simulation.
 - **Owner/provider actions:** Monitor Firebase email quota; configure billing/abuse alerts only
@@ -118,12 +118,14 @@ actual local result, remaining limitation, and owner/provider actions.
   async results were not checked against current UID.
 - **Changed files:** `src/auth-operation.js` (new), `src/auth-status.js`, `src/main.js`,
   `src/account-security.js`, `src/account-panel.js`, `tests/mission48-auth-reliability.test.js`.
-- **Implementation:** `noticeBelongsToAccount` and `capabilityBelongsToAccount` (null capability
-  allowed only when not account-scoped); UID carried on notices/action messages and capability;
+- **Implementation:** `noticeBelongsToAccount` and `capabilityBelongsToAccount` now fail closed:
+  data carrying a UID is hidden when `account` is null, signed out, missing a UID, or has a
+  different UID; only data with no UID is treated as general page state. Null capability remains
+  allowed as "no server answer yet". UID is carried on notices/action messages and capability;
   account-change invalidation clears stale private status; security actions check `stillCurrent(uid)`.
 - **Regression tests:** `notices, action messages and capabilities never paint on a different
-  account`; `late timeout success still renders and account actions bind to the account that
-  started them`.
+  account` (now also asserts signed-out, `undefined`, empty-object and partial-account cases);
+  `late timeout success still renders and account actions bind to the account that started them`.
 - **Actual results:** PASS in Mission 48 suite.
 - **Remaining limitations:** No rendered browser UI verification due missing Chromium libraries.
 - **Owner/provider actions:** None for code; perform account-switch check during hosted acceptance.
@@ -162,12 +164,18 @@ actual local result, remaining limitation, and owner/provider actions.
 - **Changed files:** `src/auth-linking.js` (new), `src/auth.js`, `src/account-security.js`,
   `tests/mission48-auth-reliability.test.js`.
 - **Implementation:** `createPendingGoogleLinkStore` keeps credentials in memory only, TTL 10
-  minutes, single use, clears on mismatch, cancellation, sign-out, and auth-change; never stores
-  passwords/OAuth tokens in localStorage; account collision uses supported Firebase credential
-  linking and keeps one UID.
+  minutes, single use, and clears on mismatch, cancellation, sign-out, and account change. Its
+  `accountChanged(user, previousUid)` transition keeps the pending credential during a matching
+  password sign-in whose `onAuthStateChanged` listener fires before the sign-in promise resolves,
+  and clears it for a different account, sign-out, or partial/no-email account. `accountAction('signIn')`
+  consumes the credential using the signed-in account's own email before `linkWithCredential`;
+  never stores passwords/OAuth tokens in localStorage; account collision uses supported Firebase
+  credential linking and keeps one UID.
 - **Regression tests:** `pending Google credential expires, is single-use, and clears on mismatch
-  or cancellation`; emulator suite `npm run test:auth-emulator` reports
-  `linking: "merged_by_firebase"` with 40 checks passed.
+  or cancellation`; post-audit behavioral test `a matching password sign-in keeps the pending
+  Google credential through the auth listener and links one UID` (simulates listener-before-promise
+  ordering, different account, sign-out, same-account refresh, partial account); emulator suite
+  `npm run test:auth-emulator` reports `linking: "merged_by_firebase"` with 40 checks passed.
 - **Actual results:** PASS locally; emulator PASS (`liveFirebaseVerified:false`).
 - **Remaining limitations:** Real Google popup/redirect collision and account chooser not run;
   browser linking suite `verification/auth-linking-browser.mjs` could not launch Chromium.
@@ -188,9 +196,9 @@ actual local result, remaining limitation, and owner/provider actions.
   `tests/mission48-auth-reliability.test.js`, `tests/mission48-environment.test.js`.
 - **Implementation:** Exact host allowlist/classification (production/staging/preview/development);
   rejects malformed/wildcard/temp hosts and declared `.firebaseapp.com`/`.web.app` hosts; unknown or
-  unconfigured preview never receives production recovery URL; staging recovery is null; Google
-  guard shows an actionable host box with exact host guidance rather than silently hiding or
-  offering production.
+  unconfigured preview never receives a production recovery URL; staging recovery is null; preview
+  also has no dead-end staging link while staging is pending owner action; Google guard shows an
+  actionable host box with exact host guidance rather than silently hiding or offering production.
 - **Regression tests:** `host guidance is exact-host-only, never sends staging or preview to
   production, and declares same-origin auth domains`; rewritten `tests/auth-host.test.js`; env suite
   drift/allowlist checks.
@@ -214,14 +222,18 @@ actual local result, remaining limitation, and owner/provider actions.
 - **Implementation:** Explicit environment contract with fail-closed validation; staging/preview
   marked `owner_action_required` with null Firebase values; planned public domains inactive;
   validator checks contract consistency, Vercel host-gated auth rewrites/CSP, workflow cheap gate
-  and release job, `.env.example` documentation, and never echoes API keys. `VITE_AUTH_HANDLER_MODE`
-  selects same-origin for production contract; preview/local keep firebase-hosted with Google
-  hidden unless configured.
-- **Regression tests:** `tests/mission48-environment.test.js` (8 tests): checked-in contract
+  and release job, `.env.example` documentation, and never echoes API keys. Auth rewrites are
+  permitted only for active, configured, non-emulator HTTPS contract hosts and must target that
+  host's own Firebase authDomain; a configured active staging host may own its staging rewrite
+  while unknown/temporary/planned hosts and production targets are rejected (so OA-04 is
+  compatible with validation). `VITE_AUTH_HANDLER_MODE` selects same-origin for production
+  contract; preview/local keep firebase-hosted with Google hidden unless configured.
+- **Regression tests:** `tests/mission48-environment.test.js` (9 tests): checked-in contract
   consistency, repository drift fail-closed, production alignment and drift failures, staging
-  isolation, preview never trusting temporary hosts, local loopback-only, contract mutations, and
-  missing rewrite/CSP/wrong project detection.
-- **Actual results:** `npm run validate:auth-env` PASS static (111 checks, 2 owner actions, exit 0).
+  isolation, preview never trusting temporary hosts, local loopback-only, contract mutations,
+  missing rewrite/CSP/wrong project detection, and post-audit `a configured staging auth rewrite
+  passes validation and cannot target production or an unknown host`.
+- **Actual results:** `npm run validate:auth-env` PASS static (113 checks, 2 owner actions, exit 0).
   `--env production|staging|preview|local` exits 1 with deployment failures because Vercel
   environment variables and separate staging/preview Firebase config are intentionally not set
   in this workspace (10/18/5/7 failures) — fail closed as designed.
@@ -336,9 +348,9 @@ actual local result, remaining limitation, and owner/provider actions.
   runs validator in verify step and adds dedicated `auth-release-gate` job running validator,
   Mission 48 suite, and authentication node tests. CI workflow is configured but not executed.
 - **Regression tests:** environment suite asserts CI has the dedicated Mission 48 job and scripts
-  exist; mission48 suite 25 tests.
-- **Actual results:** Local `npm run test:mission48` PASS 25/25; `npm run validate:auth-env` PASS
-  111 checks. **CI NOT RUN** — see below.
+  exist; Mission 48 suite 27 tests.
+- **Actual results:** Local `npm run test:mission48` PASS 27/27; `npm run validate:auth-env` PASS
+  113 checks. **CI NOT RUN** — see below.
 - **Remaining limitations:** GitHub Actions run IDs/conclusions do not exist because the branch was
   not pushed; branch protection and required checks could not be verified.
 - **Owner/provider actions:** Before pushing, confirm the repository/Vercel Git integration can

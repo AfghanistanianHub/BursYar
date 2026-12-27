@@ -4,7 +4,7 @@
 - **Repository:** `AfghanistanianHub/BursYar`
 - **Work branch:** `freebuff/bff9ce68e1ab45694c2ac88c`
 - **Audited baseline SHA:** `ff7f45ac32bf2879ed6b0fa9d79ed7c6c2d47c28`
-- **Implementation/test candidate SHA:** `1d64b158932b9f6eb972c35ec4bafa858caad945`
+- **Implementation/test candidate SHA:** `a23e2db0a174c52a5d728ce1d183f4d98a118098`
 - **OCR clearance baseline:** `1c707bf1a1fe4bfe368de00a3ca4f7fa2af66e13/audit/mission42/FINAL-OCR-CLEARANCE-ff7f45a.md` (still tied to `ff7f45a…`)
 - **Scope:** student-facing BursYar only. Admin Studio, Research Studio, OCR pipeline, and eligibility rules were not modified.
 
@@ -82,7 +82,7 @@ Key findings:
   They are deliberately `owner_action_required` with `firebaseProjectId: null` and
   `firebaseAuthDomain: null`. The validator fails deployment validation until the owner configures
   a separate non-production project; it never silently substitutes production.
-- `npm run validate:auth-env` passes 111 static/repository checks and reports two owner actions
+- `npm run validate:auth-env` passes 113 static/repository checks and reports two owner actions
   (staging and preview Firebase configuration). See [`ENVIRONMENT-CONTRACT.md`](ENVIRONMENT-CONTRACT.md).
 
 ## 5. Mission 42 coordination
@@ -102,12 +102,22 @@ because Chromium shared libraries are absent (see [`REGRESSION-RESULTS.md`](REGR
 The independent OCR clearance remains tied to `ff7f45a…`; any candidate change requires the
 appropriate focused independent recheck before relying on that clearance.
 
+## 5a. Independent audit corrections
+
+The single independent audit reviewed the first candidate (`1d64b158…` plus docs `7d919b2…`).
+Its actionable findings were fixed in `a23e2db0…`: matching password sign-in now keeps the pending
+Google credential through the pre-resolve auth listener and consumes it from the signed-in email;
+uid-bound notices/capabilities fail closed for signed-out or partial accounts; preview guidance has
+no dead-end staging link; and the validator permits host-scoped staging auth rewrites only for an
+active, configured contract host targeting its own Firebase authDomain. Behavioral tests were added
+for each. The audit's cosmetic/duplication suggestions were left as future cleanup.
+
 ## 6. Verification boundary
 
 Observed locally on the candidate content:
 
-- `npm test`: 1484 tests, 1479 pass, 0 fail, 5 skipped; exit 0.
-- `npm run test:mission48`: 25/25 pass.
+- `npm test`: 1486 tests, 1481 pass, 0 fail, 5 skipped; exit 0 (final run after audit fixes).
+- `npm run test:mission48`: 27/27 pass.
 - `npm run test:auth-emulator`: 40 checks pass (`LOCAL_AUTH_EMULATOR_SYNTHETIC_ACCOUNTS`;
   `liveFirebaseVerified:false`).
 - `npm run build`, `npm run release:check`, evaluation suites, research gate, localization audit,

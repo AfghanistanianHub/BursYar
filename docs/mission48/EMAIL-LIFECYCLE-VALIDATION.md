@@ -1,7 +1,7 @@
 # Mission 48 — Email Lifecycle Validation
 
 - **Baseline SHA:** `ff7f45ac32bf2879ed6b0fa9d79ed7c6c2d47c28`
-- **Candidate SHA:** `1d64b158932b9f6eb972c35ec4bafa858caad945`
+- **Candidate SHA:** `a23e2db0a174c52a5d728ce1d183f4d98a118098`
 - **Actual inbox delivery status: NOT RUN.** No real Gmail/non-Gmail inbox or real Firebase
   project email was used. Provider request acceptance and emulator action-code completion are not
   proof that a live email reached a student's inbox.
@@ -67,11 +67,11 @@ action tokens are never stored in app localStorage or diagnostic logs.
 
 | Check | Result | Scope |
 |---|---|---|
-| `npm run test:mission48` | PASS 25/25 | Covers origin/config copy, cooldown view, registration outcome separation, email in-flight across tabs, lease expiry/owner release, profile-update note, copy keys in EN/FA/PS, account binding. |
+| `npm run test:mission48` | PASS 27/27 | Covers origin/config copy, cooldown view, registration outcome separation, email in-flight across tabs, lease expiry/owner release, profile-update note, copy keys in EN/FA/PS, account binding. |
 | `npm run test:auth-emulator` | PASS 40 checks | Synthetic local Auth emulator (`demo-bursyar`): verification email request, apply verification code, `reload` + fresh ID token, verified/enrolled profile save, duplicate address, wrong password vs unknown address, weak password, password reset request/confirm, old password rejected, new password opens same UID, used reset link rejected (`linkExpired`), unknown reset outcome not distinct, revoked session token refused and fresh sign-in recovers, disabled account refused, data erase separate from sign-in account. Mode `LOCAL_AUTH_EMULATOR_SYNTHETIC_ACCOUNTS`, `liveFirebaseVerified:false`. |
-| Focused auth/release/localization tests | PASS 89/89 | Includes Mission 22/27/33 regressions, auth-email, verification, feedback surface, mission31 localization. |
+| Focused auth/release/localization tests | PASS 103/103 post-audit (89/89 pre-audit baseline) | Includes Mission 22/27/33 regressions, auth-email, verification, feedback surface, Mission 48 suite; mission31 localization also passes in full `npm test`. |
 | `npm run localization:audit` | PASS | 401 pending rows; placeholder drift 0; patches 12/12; unregistered 0. |
-| `npm test` | PASS | 1484 tests, 1479 pass, 0 fail, 5 skipped. |
+| `npm test` | PASS | 1486 tests, 1481 pass, 0 fail, 5 skipped. |
 | `npm run test:mission33-email` | NOT RUN (environment) | Firebase Auth emulator started but browser script failed at Chromium launch: `libglib-2.0.so.0` missing. |
 | Actual email receipt to Gmail/non-Gmail | NOT RUN | Requires owner-approved hosted staging + test inboxes. |
 | Expired/invalid/already-used live links, other-device/browser verification | NOT RUN | Emulator covers used reset link only; live links/other devices not run. |
