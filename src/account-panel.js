@@ -426,12 +426,16 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
  }
 
  async function firstRender() {
-  const issue = await accountAction('takeRedirectIssue').catch(() => null);
+  // Let synchronous startup remounts settle first so a superseded panel does
+  // not consume the one-shot redirect issue that the live panel needs.
+  await Promise.resolve();
   if (!isCurrentMount()) return;
+  const issue = await accountAction('takeRedirectIssue').catch(() => null);
   if (issue) {
    const account = root.closest('details');
    if (dialog && !dialog.open && account && !account.open) account.open = true;
   }
+  if (!isCurrentMount()) return;
   await render({focus: issue === 'link' ? 'password' : undefined});
   if (issue === 'link' && dialog) {
    // Wait for the modal dialog to open, then take focus after the header's
