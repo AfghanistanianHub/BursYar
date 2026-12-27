@@ -1,10 +1,10 @@
 # Mission 50: Independent recheck handoff
 
 - **Candidate branch:** `freebuff/1d09fea0330eb392051ec84a`
-- **Candidate code commit:** `PENDING_CANDIDATE_SHA`
+- **Candidate code commit:** `a41da092d0362792dbcd11f99378fdba7488712f`
 - **Worktree lineage:** Mission 48B documentation head `e39946897867d01fa00797ef0a2289e3f0f2ed91`; merged staging lineage `316c0d2`; Mission 49 audit imported from `dff3e771a4ef2b5df62452525034c9146a07f262`.
-- **CI run for the candidate code commit:** `PENDING_CI_RUN_ID`
-- **CI job summary:** `PENDING_CI_JOB_SUMMARY`
+- **CI run for the candidate code commit:** `52186616978` (`BursYar web checks`, completed success): https://github.com/AfghanistanianHub/BursYar/actions/runs/52186616978
+- **CI job summary:** all 10 jobs completed success (`verify`, `auth-release-gate`, `emulator`, `browser`, `auth-webkit`, `scan-webkit`, `trafilatura-integration`, `docling-integration`, `presidio-integration`, `macos-helper`). `Visual and UX checks` run `52186617002` completed success on the same commit. Full job and step evidence is in `AUTHENTICATION-REGRESSION-RESULTS.md`.
 - **Date:** 27 December 2026
 
 ## 1. What changed
@@ -65,14 +65,15 @@ VERCEL=1 VERCEL_ENV=production npm run build   # must fail closed when settings 
 
 ## 4. Evidence from the candidate worktree
 
-- Unit: Mission 50 15 tests; Mission 48 27 tests; auth/account/status, localization count and fail-closed verifier suites pass; full `npm test` result (1510 tests, 1505 pass, 0 fail, 5 skipped) is recorded in `AUTHENTICATION-REGRESSION-RESULTS.md`.
+- Unit: Mission 50 16 tests; Mission 48 27 tests; auth/account/status, localization count and fail-closed verifier suites pass; full `npm test` result (1511 tests, 1506 pass, 0 fail, 5 skipped) is recorded in `AUTHENTICATION-REGRESSION-RESULTS.md`.
 - Localization: 408 pending rows; 122 Mission 31/32/41/42/48 rows verified verbatim (including 22 Mission 48 rows: 14 earlier plus 8 new/updated Mission 50 copy rows), 12/12 patches, 0 placeholder drift; all pending human review.
 - Auth emulator: Chromium 10 scenarios / 98 checks pass; WebKit 10 scenarios / 98 checks pass; auth-linking wrapper 3 scenarios / 38 checks; auth-feedback wrapper 3 scenarios / 27 checks; auth-email-emulator 43 checks.
 - CSP: Chromium 22 checks, WebKit 22 checks, 3 production cases each, 0 CSP violations.
 - Build guard: local static 137 checks pass; Vercel missing-settings run fails with 11 name-only failures; synthetic production settings pass 156 checks.
-- Full unit suite: 1510 tests, 1505 pass, 0 fail, 5 skipped; `check-research` pass. Target localization and OCR batch: 59/59 pass.
+- Full unit suite: 1511 tests, 1506 pass, 0 fail, 5 skipped; `check-research` pass. Target localization and OCR batch: 59/59 pass.
 - OCR/eligibility/localization: OCR integration browser check has a local synthetic Pashto recognition note (64 PASS, 1 FAIL `06-ps-ocr`) recorded in the regression results; CI runs the full OCR browser suites.
-- CI: see `PENDING_CI_RUN_ID` and the job summary in `AUTHENTICATION-REGRESSION-RESULTS.md`.
+- Local existing browser checks: `npm run test:auth-browser` 105 checks, `npm run test:auth-mission22-browser` 37 checks, production document gate passed, and Mission 33/34/24/25/workspace emulator scripts passed after the cooldown fixes.
+- CI: first run `52184439965` on `c99be3e` exposed two existing-test incompatibilities, fixed in `a41da09`; final run `52186616978` completed success with all 10 jobs passing. See `AUTHENTICATION-REGRESSION-RESULTS.md` for the job breakdown.
 
 ## 5. Limits and open items for the rechecker
 

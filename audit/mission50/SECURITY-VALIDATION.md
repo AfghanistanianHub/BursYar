@@ -1,7 +1,7 @@
 # Mission 50: Security validation
 
 - **Candidate branch:** `freebuff/1d09fea0330eb392051ec84a`
-- **Candidate code commit:** `PENDING_CANDIDATE_SHA`
+- **Candidate code commit:** `a41da092d0362792dbcd11f99378fdba7488712f`
 - **Mission 49 audit:** `dff3e771a4ef2b5df62452525034c9146a07f262`
 - **Date:** 27 December 2026
 - **Boundary:** Local synthetic validation only. No live Firebase, Google, Vercel, Render, email inbox or public deployment was used. No cloud settings were changed.
@@ -76,8 +76,8 @@
 ### Completed locally
 
 - `npm run validate:auth-env` pass.
-- Mission 50 unit suite pass (15 tests after deliverables).
-- Full `npm test` pass: 1510 tests, 1505 pass, 0 fail, 5 skipped; engine/account/family/privacy tests pass (see regression results).
+- Mission 50 unit suite pass (16 tests after deliverables).
+- Full `npm test` pass: 1511 tests, 1506 pass, 0 fail, 5 skipped; engine/account/family/privacy tests pass (see regression results).
 - Real SDK Auth emulator suite: 10 scenarios and 98 checks pass in Chromium and 98 in WebKit.
 - Real production-build CSP suite: 22 checks pass in Chromium and 22 in WebKit.
 - Auth email emulator: 43 checks pass. Auth-linking wrapper: 38 checks pass. Auth-feedback wrapper: 27 checks pass.

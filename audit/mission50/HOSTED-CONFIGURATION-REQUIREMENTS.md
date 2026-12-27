@@ -1,7 +1,7 @@
 # Mission 50: Hosted configuration requirements
 
 - **Candidate branch:** `freebuff/1d09fea0330eb392051ec84a`
-- **Candidate code commit:** `PENDING_CANDIDATE_SHA`
+- **Candidate code commit:** `a41da092d0362792dbcd11f99378fdba7488712f`
 - **Date:** 27 December 2026
 - **Important:** This document records required owner actions. Mission 50 did **not** deploy staging, change cloud settings, add secrets, merge to `main` or authorize public release.
 

@@ -1,10 +1,10 @@
 # Mission 50: Authentication regression results
 
 - **Candidate branch:** `freebuff/1d09fea0330eb392051ec84a`
-- **Candidate code commit:** `PENDING_CANDIDATE_SHA`
+- **Candidate code commit:** `a41da092d0362792dbcd11f99378fdba7488712f`
 - **Mission 48B documentation base:** `e39946897867d01fa00797ef0a2289e3f0f2ed91`
 - **Mission 49 audit:** `dff3e771a4ef2b5df62452525034c9146a07f262`
-- **CI run:** `PENDING_CI_RUN_ID` (workflow `BursYar web checks`)
+- **CI run:** `52186616978` (workflow `BursYar web checks`, completed success)
 - **Date:** 27 December 2026
 - **Data boundary:** Synthetic accounts and documents only. No live Firebase project, Google account, inbox, Vercel deployment or Render service was used.
 
@@ -16,10 +16,10 @@ All commands below ran in the candidate worktree before the candidate commit was
 |---|---|---|
 | Auth environment contract | `npm run validate:auth-env` | **Pass.** 2 owner actions printed for staging and preview. |
 | Mission 48 reliability and environment | `npm run test:mission48` | **Pass.** 27 tests, 27 pass, 0 fail. |
-| Mission 50 remediation unit tests | `npm run test:mission50` | **Pass.** 15 tests, including deliverable and owner-dependent checks. |
+| Mission 50 remediation unit tests | `npm run test:mission50` | **Pass.** 16 tests, including deliverable and owner-dependent checks. |
 | Auth, account and status unit tests | `node --test tests/mission48-auth-reliability.test.js tests/mission48-environment.test.js tests/mission22-auth-status.test.js tests/firebase-account-check.test.js tests/mission50-auth-remediation.test.js` | **Pass** on re-run after the final edits. |
 | Engine, privacy and localization unit batch | `node --test tests/mission50-auth-remediation.test.js tests/auth-quota.test.js tests/firebase-account-check.test.js tests/hosted-startup.test.js tests/mission42-localization.test.js tests/mission41-localization.test.js tests/mission32-release-candidate.test.js tests/mission34-copy.test.js` | **Pass.** 57 tests, 57 pass, 0 fail. |
-| Full unit suite | `npm test` | **Pass.** 1510 tests, 1505 pass, 0 fail, 5 skipped; `check-research` also passed. |
+| Full unit suite | `npm test` | **Pass.** 1511 tests, 1506 pass, 0 fail, 5 skipped; `check-research` also passed. |
 | Eligibility, localization and OCR unit tests | `node --test tests/eligibility-condition-visible.test.js tests/mission31-localization.test.js tests/mission41-localization.test.js tests/mission42-c42-09-uncertain-rule-facts.test.js tests/mission42-ocr-language.test.js tests/mission42-localization.test.js tests/ocr-selfhosted.test.js tests/ocr-vendor-candidate.test.js tests/mission18-evaluate-clock.test.js tests/localized-date.test.js` | **Pass.** 59 tests, 59 pass, 0 fail. |
 | Localization reconciliation | `npm run localization:audit` | **Pass.** 408 registered pending rows; 122 Mission 31/32/41/42/48 rows verified verbatim (including 22 Mission 48 rows: 14 earlier plus 8 new/updated Mission 50 copy rows), 12/12 patches, 0 placeholder drift, 0 Pashto strings with Latin digits. All rows remain `PENDING_HUMAN_REVIEW`. |
 | Research freshness | `node scripts/check-research.mjs` | **Pass.** 13 shipped rows, 0 overdue as of 2026-12-27. |
@@ -27,6 +27,10 @@ All commands below ran in the candidate worktree before the candidate commit was
 | Build guard: fail closed | `VERCEL=1 VERCEL_ENV=production npm run build` with no deployment settings | **Exit 1.** 11 name-only failures, no secret values printed. |
 | Build guard: production contract | `VERCEL=1 VERCEL_ENV=production` with synthetic non-secret production values | **Pass.** 156 checks; Vite build succeeded. |
 | Real OCR browser integration | `node verification/document-ocr-integration.mjs` | 64 PASS checks, 1 FAIL check in this local Linux runner (`06-ps-ocr`); see the OCR note below. The same script and CI job are part of the pushed workflow run. |
+| Existing auth experience browser | `npm run test:auth-browser` | **Pass.** 105 checks, 39 screenshots, 24 axe scans in EN/FA/PS at phone and desktop widths. The recovery-flow check uses a fresh browser context for the known address so the per-address reset cooldown from the settings change-password mail does not contaminate the neutral-reset comparison. |
+| Mission 22 auth regression browser | `npm run test:auth-mission22-browser` | **Pass.** 37 checks, 20 screenshots in EN/FA/PS. Banner checks now expect the resend action to be withheld during the successful-send cooldown. |
+| Production document gate | `npm run build && node verification/document-production-gate-browser.mjs` | **Pass.** Local static build plus the built bundle with the split application CSP, self-hosted OCR and zero off-origin requests. |
+| Remaining emulator browser scripts | Mission 33 email delivery, Mission 34 public beta, Mission 24 journey, Mission 25 persistence, workspace visual (`node verification/...` inside Auth emulator) | **Pass** locally after the cooldown/UI changes (workspace inspected 32 scenes). |
 
 ## Real Firebase SDK and Auth emulator checks
 
@@ -67,14 +71,26 @@ The script builds two real Vite production bundles (`same-origin` and `firebase-
 `npm test` runs `node --test` and `scripts/check-research.mjs` after preparing OCR assets.
 
 - Initial full run on the worktree exposed fixture gaps from the stricter A49-16 rule (engine and browser-mock synthetic claims lacked `email_verified: true`) and two stale localization registry strings. The fixtures and registry were corrected.
-- Final local run on the final worktree: **1510 tests, 1505 pass, 0 fail, 5 skipped, exit 0**; `scripts/check-research.mjs` passed (13 shipped rows, 0 overdue as of 2026-12-27).
+- Final local run on the final worktree: **1511 tests, 1506 pass, 0 fail, 5 skipped, exit 0**; `scripts/check-research.mjs` passed (13 shipped rows, 0 overdue as of 2026-12-27).
 
 ## CI results
 
 The pushed candidate runs `.github/workflows/web-checks.yml`. The workflow includes the existing `verify`, `auth-release-gate`, `emulator`, `browser`, `auth-webkit`, `scan-webkit`, integration and helper jobs.
 
-- **Workflow run ID:** `PENDING_CI_RUN_ID`
-- **Job summary:** `PENDING_CI_JOB_SUMMARY`
+### First candidate run
+
+- Commit `c99be3e7b182f7bef42a20d208bff82289b08f87`, workflow run `52184439965` (BursYar web checks), run `52184439962` (Visual and UX checks) and run `52184440017` (Mission 31 localization audit).
+- Passed: `verify` (including full unit suite and release pre-flight), `auth-release-gate`, `auth-webkit`, `scan-webkit`, all integration/helper jobs, Visual and UX checks and Mission 31 localization audit. Mission 50 `test:mission50-auth`, `test:auth-linking` and `test:auth-feedback` passed in the emulator job.
+- Failed before the fix: `emulator` at existing `test:auth-browser` because its recovery test sent a second reset for the same address during the new 60-second cooldown, and `browser` at `document-production-gate-browser.mjs` because it still looked for the old single `/(.*)` CSP header rule. A further local Mission 22 check showed the verification-required banner mislabeled a still-unverified check during the successful-send cooldown as "too many requests".
+- Fixed in commit `a41da092d0362792dbcd11f99378fdba7488712f`: separate local checks for the cooldown flow, split CSP route matching in the production gate, correct verification-required guidance during a successful-send cooldown, and a Mission 50 regression test for that guidance.
+
+### Final candidate run
+
+- **Commit:** `a41da092d0362792dbcd11f99378fdba7488712f`
+- **Workflow run ID:** `52186616978` (`BursYar web checks`, completed success, attempt 1): https://github.com/AfghanistanianHub/BursYar/actions/runs/52186616978
+- **Job summary:** all 10 jobs completed success: `verify` (full `npm test`, evaluation, storage/capacity, release pre-flight), `auth-release-gate`, `emulator`, `browser`, `auth-webkit`, `scan-webkit`, `trafilatura-integration`, `docling-integration`, `presidio-integration`, `macos-helper`.
+- **Authentication and browser evidence in that run:** the emulator job passed `test:emulator`, `test:auth-emulator`, `test:mission50-auth` (Chromium 10 scenarios / 98 checks), `test:auth-linking` (38 checks), `test:auth-feedback` (27 checks), `test:auth-browser` (105 checks), `test:auth-mission22-browser` (37 checks), `test:mission33-email`, `test:mission34-public-beta`, `test:mission24-journey`, `test:mission25-persistence` and `test:workspace`; the browser job passed the full multilingual browser suite, all real OCR suites including `document-ocr-integration.mjs` and Mission 42 tables (so the local `06-ps-ocr` recognition note did not reproduce on CI), the Mission 50 CSP check, the production document gate, public-route matrix, visual/accessibility checks and the final build; `auth-webkit` passed the real production-build CSP check and the 10-scenario / 98-check Auth emulator suite in WebKit.
+- **Other workflows on `a41da09`:** `Visual and UX checks` run `52186617002` completed success. The Mission 31 localization audit run `52184440017` completed success on the preceding commit `c99be3e`; `a41da09` only changes the verification-check guidance logic and test expectations, with no translation string or registry change.
 
 ## OCR and preserved regressions
 
