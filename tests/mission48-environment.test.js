@@ -238,6 +238,56 @@ test('contract mutations catch production contamination, wildcard hosts and prem
  assert.ok(validateContract(previewProductionProject).failures.some(label => /preview Firebase project differs from production/.test(label)));
 });
 
+test('a configured staging auth rewrite passes validation and cannot target production or an unknown host', () => {
+ const dir = mkdtempSync(join(tmpdir(), 'bursyar-m48-staging-'));
+ try {
+  mkdirSync(join(dir, 'config'), {recursive: true});
+  mkdirSync(join(dir, '.github', 'workflows'), {recursive: true});
+  const stagingContract = clone(loadContract(root));
+  stagingContract.environments.staging = {
+   ...stagingContract.environments.staging,
+   status: 'active',
+   firebaseProjectId: 'bursyar-staging-review',
+   firebaseAuthDomain: 'bursyar-staging-review.firebaseapp.com'
+  };
+  writeFileSync(join(dir, CONTRACT_PATH), JSON.stringify(stagingContract, null, 2));
+  copyFileSync(join(root, 'render.yaml'), join(dir, 'render.yaml'));
+  writeFileSync(join(dir, '.env.example'), read('.env.example'));
+  copyFileSync(join(root, '.github', 'workflows', 'web-checks.yml'), join(dir, '.github', 'workflows', 'web-checks.yml'));
+  const vercel = JSON.parse(read('vercel.json'));
+  const stagingRows = [
+   {source: '/__/auth/:path*', has: [{type: 'host', value: 'staging.borsiyeh.com'}], destination: 'https://bursyar-staging-review.firebaseapp.com/__/auth/:path*'},
+   {source: '/__/firebase/init.json', has: [{type: 'host', value: 'staging.borsiyeh.com'}], destination: 'https://bursyar-staging-review.firebaseapp.com/__/firebase/init.json'}
+  ];
+  const withStaging = clone(vercel);
+  withStaging.rewrites.push(...stagingRows);
+  writeFileSync(join(dir, 'vercel.json'), JSON.stringify(withStaging));
+  const valid = validateRepository({root: dir});
+  assert.deepEqual(valid.failures, [], 'a valid host-scoped staging rewrite pair passes static validation');
+  const stagingValid = validateRepository({root: dir, environment: 'staging'});
+  assert.deepEqual(stagingValid.failures, [], 'staging environment validation accepts its own rewrite pair');
+
+  const productionTarget = clone(withStaging);
+  productionTarget.rewrites.find(row => row.has?.[0]?.value === 'staging.borsiyeh.com').destination = 'https://afghanistanian-scholarships.firebaseapp.com/__/auth/:path*';
+  writeFileSync(join(dir, 'vercel.json'), JSON.stringify(productionTarget));
+  const leaked = validateRepository({root: dir});
+  assert.ok(leaked.failures.some(label => /staging auth rewrite never targets the production Firebase project/.test(label)));
+  assert.ok(leaked.failures.some(label => /targets its own contract Firebase authDomain/.test(label)));
+
+  const unknownHost = clone(withStaging);
+  unknownHost.rewrites.push({source: '/__/auth/:path*', has: [{type: 'host', value: 'temp-preview.vercel.app'}], destination: 'https://bursyar-staging-review.firebaseapp.com/__/auth/:path*'});
+  writeFileSync(join(dir, 'vercel.json'), JSON.stringify(unknownHost));
+  assert.ok(validateRepository({root: dir}).failures.some(label => /active contract host|unregistered, temporary or planned host/.test(label)));
+
+  writeFileSync(join(dir, 'vercel.json'), JSON.stringify(vercel));
+  const missing = validateRepository({root: dir});
+  assert.ok(missing.failures.some(label => /staging has its own host-scoped auth handler rewrite/.test(label)));
+  assert.ok(missing.failures.some(label => /staging has its own host-scoped Firebase init rewrite/.test(label)));
+ } finally {
+  rmSync(dir, {recursive: true, force: true});
+ }
+});
+
 test('repository drift fails closed: missing auth rewrite, wildcard CSP or wrong Firebase project', () => {
  const dir = mkdtempSync(join(tmpdir(), 'bursyar-m48-env-'));
  try {

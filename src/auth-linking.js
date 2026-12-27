@@ -22,6 +22,20 @@ export function createPendingGoogleLinkStore({now = () => Date.now(), ttlMs = PE
    const current = active();
    return current ? {email: current.email} : null;
   },
+  // Firebase can fire onAuthStateChanged with the new UID before
+  // signInWithEmailAndPassword resolves. Keep the pending credential while the
+  // matching-address password sign-in completes, and clear it on sign-out or
+  // when a different account appears.
+  accountChanged(user, previousUid = null) {
+   const current = active();
+   if (!current) return;
+   const uid = user?.uid ?? null;
+   if (!uid) { entry = null; return; }
+   const previous = previousUid ?? null;
+   if (previous !== null && previous === uid) return;
+   const email = String(user?.email ?? '').trim().toLowerCase();
+   if (!email || email !== current.email.toLowerCase()) entry = null;
+  },
   // Consume only for the same address. Any other address clears the pending
   // credential because this is an unrelated account change.
   consume(email) {

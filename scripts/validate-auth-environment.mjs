@@ -342,31 +342,52 @@ export function validateRepository({ root = rootDefault, environment } = {}) {
  const hostCondition = row => Array.isArray(row?.has) && row.has.length === 1 && row.has[0]?.type === 'host' ? String(row.has[0].value ?? '').toLowerCase() : null;
 
  const authRows = rewrites.filter(row => String(row?.source ?? '').startsWith('/__/auth') || String(row?.source ?? '').startsWith('/__/firebase'));
+ // Only active, configured, non-emulator HTTPS contract hosts may have an auth
+ // handler rewrite, and each host must target its own Firebase authDomain.
+ const activeAuthHosts = new Map();
+ for (const entry of Object.values(contract.environments ?? {})) {
+  if (!entry || entry.status !== 'active' || entry.emulatorOnly || !entry.firebaseAuthDomain) continue;
+  if (protocolOf(entry.origin) !== 'https:') continue;
+  const host = hostOf(entry.origin);
+  if (!host || isLoopbackHost(host) || normalizeHost(host) !== host) continue;
+  activeAuthHosts.set(host, String(entry.firebaseAuthDomain).toLowerCase());
+ }
+ activeAuthHosts.set(productionHost, String(production.firebaseAuthDomain).toLowerCase());
  const expectedAuthRows = [
   ['/__/auth/:path*', `https://${production.firebaseAuthDomain}/__/auth/:path*`],
   ['/__/firebase/init.json', `https://${production.firebaseAuthDomain}/__/firebase/init.json`]
  ];
  for (const [source, destination] of expectedAuthRows) {
-  const row = authRows.find(entry => entry.source === source);
+  const row = authRows.find(entry => entry.source === source && hostCondition(entry) === productionHost);
   add(Boolean(row), `vercel.json declares the ${source} auth handler rewrite`);
   add(Boolean(row) && hostCondition(row) === productionHost, `${source} rewrite is scoped exactly to ${productionHost}`);
   add(Boolean(row) && row.destination === destination, `${source} rewrite targets ${destination}`);
  }
  add(authRows.every(row => hostCondition(row) !== null), 'every /__/auth and /__/firebase rewrite is host-scoped (never a catch-all to production auth)');
- add(authRows.every(row => hostCondition(row) === productionHost), 'no /__/auth or /__/firebase rewrite names a host other than production');
+ add(authRows.every(row => activeAuthHosts.has(hostCondition(row))), 'every /__/auth and /__/firebase rewrite targets an active contract host');
+ add(authRows.every(row => {
+  const domain = activeAuthHosts.get(hostCondition(row));
+  return Boolean(domain) && row.destination === `https://${domain}${row.source}`;
+ }), 'every auth handler rewrite targets its own contract Firebase authDomain');
  add(authRows.every(row => !String(row.source ?? '').includes(':*') || String(row.source).endsWith(':path*')), 'auth handler rewrites use only the reviewed :path* wildcard');
  add((contract.environments.planned_public.hosts ?? []).every(host => !authRows.some(row => hostCondition(row) === host)), 'planned public domains have no active auth handler rewrite');
- if (environment === 'staging' && contract.environments.staging.firebaseAuthDomain) {
-  const stagingRows = authRows.filter(row => hostCondition(row) === String(contract.stagingHost).toLowerCase());
-  add(stagingRows.some(row => row.source === '/__/auth/:path*' && row.destination === `https://${contract.environments.staging.firebaseAuthDomain}/__/auth/:path*`), 'staging has its own host-scoped auth handler rewrite to its own Firebase project');
+ const staging = contract.environments.staging ?? {};
+ const stagingHost = hostOf(staging.origin) ?? String(contract.stagingHost).toLowerCase();
+ const stagingConfigured = staging.status === 'active' && Boolean(staging.firebaseAuthDomain);
+ if (stagingConfigured) {
+  const stagingRows = authRows.filter(row => hostCondition(row) === stagingHost);
+  add(stagingRows.some(row => row.source === '/__/auth/:path*' && row.destination === `https://${staging.firebaseAuthDomain}/__/auth/:path*`), 'staging has its own host-scoped auth handler rewrite to its own Firebase project');
+  add(stagingRows.some(row => row.source === '/__/firebase/init.json' && row.destination === `https://${staging.firebaseAuthDomain}/__/firebase/init.json`), 'staging has its own host-scoped Firebase init rewrite to its own project');
   add(stagingRows.every(row => hostCondition(row) !== productionHost && !String(row.destination ?? '').includes(production.firebaseAuthDomain)), 'staging auth rewrite never targets the production Firebase project');
+ } else {
+  add(!authRows.some(row => hostCondition(row) === stagingHost), 'staging auth rewrites are absent until staging Firebase is configured');
  }
 
  const rewritesApiProduction = rewrites.find(row => row.source === '/api/:path*' && hostCondition(row) === productionHost);
  const fallbackApi = rewrites.find(row => row.source === '/api/:path*' && hostCondition(row) === null && !row.missing);
  add(Boolean(rewritesApiProduction && rewritesApiProduction.destination?.startsWith(`${production.backendUrl}/api/`)), 'production host API rewrite targets the production backend');
  add(Boolean(fallbackApi && !String(fallbackApi.destination ?? '').includes(hostOf(production.backendUrl) ?? '??')), 'non-production hosts keep the review backend fallback');
- add(!rewrites.some(row => row.source?.startsWith('/__') && hostCondition(row) !== productionHost), 'no temporary host receives production auth handler rewrites');
+ add(!rewrites.some(row => String(row.source ?? '').startsWith('/__') && !activeAuthHosts.has(hostCondition(row))), 'no unregistered, temporary or planned host receives auth handler rewrites');
 
  const header = (vercel.headers ?? []).flatMap(entry => (entry.headers ?? []).filter(item => String(item.key ?? '').toLowerCase() === 'content-security-policy'));
  const csp = String(header[0]?.value ?? '');

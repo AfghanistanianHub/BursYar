@@ -100,11 +100,12 @@ export function authHostStatus(context = {}) {
   ? (explicitSite && !LOOPBACK_HOSTS.has(new URL(explicitSite).hostname) ? explicitSite : STABLE_PRODUCTION_URL)
   : environment === 'staging' ? safeStagingSite(explicitSite) : null;
  // A recovery link is offered only when it leads to a different approved stable
- // site that owns Google sign-in. Staging has no production recovery link.
+ // site that owns Google sign-in. Staging has no production recovery link, and
+ // preview has no dead-end staging link while staging is pending owner action.
  const currentOrigin = cleanUrl(context.origin);
  const recoveryUrl = environment === 'production'
   ? (siteUrl && new URL(siteUrl).hostname !== host ? siteUrl : null)
-  : environment === 'preview' ? STABLE_STAGING_URL : null;
+  : null;
  return {
   host: hostname,
   environment,

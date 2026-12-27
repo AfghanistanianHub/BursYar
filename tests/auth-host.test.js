@@ -36,17 +36,17 @@ test('wildcards, malformed values and temporary Vercel deployment URLs are rejec
   assert.equal(isAuthorizedHost('anything.vercel.app', hosts), false);
 });
 
-test('the account panel explains a preview address before the click and offers stable staging, never production', () => {
+test('the account panel explains a preview address before the click and offers no dead-end or production link', () => {
   const preview = authHostStatus({hostname: 'bursyar-git-design.vercel.app', env: {}});
   assert.equal(preview.available, false);
   assert.equal(preview.environment, 'preview');
   assert.equal(preview.host, 'bursyar-git-design.vercel.app');
   assert.equal(preview.productionUrl, null);
-  assert.equal(preview.recoveryUrl, 'https://staging.borsiyeh.com');
+  assert.equal(preview.recoveryUrl, null);
   const notice = authHostNotice('en', preview);
   assert.ok(notice.body.includes('bursyar-git-design.vercel.app'));
   assert.match(notice.fix, /Authentication → Settings → Authorized domains/);
-  assert.equal(notice.recoveryUrl, 'https://staging.borsiyeh.com');
+  assert.equal(notice.recoveryUrl, null);
   const live = authHostStatus({hostname: 'bursyar.vercel.app', env: {}});
   assert.equal(live.available, true);
   assert.equal(authHostNotice('en', live).available, true);
@@ -74,7 +74,7 @@ test('only https origins are offered as the main site', () => {
   assert.equal(declared.recoveryUrl, 'https://bursyar.af');
   const preview = authHostStatus({hostname: 'preview.example', env: {VITE_PUBLIC_SITE_URL: 'https://bursyar.af'}});
   assert.equal(preview.productionUrl, null);
-  assert.equal(preview.recoveryUrl, 'https://staging.borsiyeh.com');
+  assert.equal(preview.recoveryUrl, null);
 });
 
 test('same-origin auth handler resolves only for an authorized https host and fails closed otherwise', () => {

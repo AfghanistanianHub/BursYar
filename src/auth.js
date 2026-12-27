@@ -137,7 +137,9 @@ export async function accountAction(action,input={}){
     const email=normalizeEmail(input.email);
     const result=await sdk.signInWithEmailAndPassword(auth,email,String(input.password??''));
     let linked=false;
-    const pending=pendingGoogleLink.consume(email);
+    // Use the signed-in account's own address so a mismatched account can
+    // never consume or link another address's pending Google credential.
+    const pending=pendingGoogleLink.consume(result.user?.email??email);
     if(pending){
      await sdk.linkWithCredential(result.user,pending);
      linked=true;
@@ -210,9 +212,10 @@ export async function onAuthChange(callback){
  let lastUid=auth.currentUser?.uid??null;
  return sdk.onAuthStateChanged(auth,user=>{
   const uid=user?.uid??null;
-  // Signing out, switching accounts, or a sign-in completed by another tab
-  // invalidates any pending collision credential for an earlier attempt.
-  if(uid!==lastUid)pendingGoogleLink.clear();
+  // The listener can fire before the password sign-in promise resolves, so
+  // keep a matching-address credential during that redeem step and clear it on
+  // sign-out or a different account.
+  pendingGoogleLink.accountChanged(user,lastUid);
   lastUid=uid;
   callback(user);
  });

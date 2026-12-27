@@ -156,7 +156,12 @@ test('notices, action messages and capabilities never paint on a different accou
  assert.equal(noticeBelongsToAccount({uid: 'account-A'}, otherAccount), false);
  assert.equal(noticeBelongsToAccount({uid: 'account-B'}, otherAccount), true);
  assert.equal(noticeBelongsToAccount({}, otherAccount), true);
+ assert.equal(noticeBelongsToAccount({uid: 'account-A'}, null), false, 'uid-bound notice is hidden when signed out');
+ assert.equal(noticeBelongsToAccount({uid: 'account-A'}, {}), false, 'uid-bound notice is hidden for a partial account');
+ assert.equal(noticeBelongsToAccount({uid: 'account-A'}, undefined), false);
  assert.equal(capabilityBelongsToAccount({uid: 'account-A', state: 'enrolled'}, otherAccount), false);
+ assert.equal(capabilityBelongsToAccount({uid: 'account-A', state: 'enrolled'}, null), false, 'uid-bound capability is hidden when signed out');
+ assert.equal(capabilityBelongsToAccount({uid: 'account-A', state: 'enrolled'}, {}), false, 'uid-bound capability is hidden for a partial account');
  assert.equal(capabilityBelongsToAccount({}, otherAccount), true);
  assert.equal(capabilityBelongsToAccount(null, otherAccount), true);
 
@@ -243,11 +248,57 @@ test('pending Google credential expires, is single-use, and clears on mismatch o
  assert.doesNotMatch(linkingSource, /localStorage|sessionStorage|indexedDB/);
  const authSource = read('src/auth.js');
  assert.match(authSource, /pendingGoogleLink\.set\(email,credential\)/);
- assert.match(authSource, /const pending=pendingGoogleLink\.consume\(email\)/);
+ assert.match(authSource, /const pending=pendingGoogleLink\.consume\(result\.user\?\.email\?\?email\)/);
  assert.match(authSource, /await sdk\.linkWithCredential\(result\.user,pending\)/);
  assert.match(authSource, /case 'cancelLink':pendingGoogleLink\.clear\(\)/);
  assert.match(authSource, /export async function signOut\(\)\{[^\n]*pendingGoogleLink\.clear\(\)/);
- assert.match(authSource, /if\(uid!==lastUid\)pendingGoogleLink\.clear\(\)/);
+});
+
+test('a matching password sign-in keeps the pending Google credential through the auth listener and links one UID', async () => {
+ let now = 2_000;
+ const store = createPendingGoogleLinkStore({now: () => now});
+ const credential = {providerId: 'google.com', id: 'google-credential'};
+ store.set('Link.Student@Example.test', credential);
+ // Regression: Firebase can fire onAuthStateChanged with the new UID before
+ // signInWithEmailAndPassword resolves. The matching password sign-in must not
+ // lose the pending credential before it is consumed and linked.
+ const linkedUser = {uid: 'linked-uid', email: 'link.student@example.test'};
+ store.accountChanged(linkedUser, null);
+ assert.deepEqual(store.peek(), {email: 'Link.Student@Example.test'}, 'matching account keeps the pending credential');
+ let linked = 0;
+ const signIn = async () => linkedUser;
+ const result = await signIn();
+ const pending = store.consume(result.user?.email ?? result.email);
+ if (pending) linked++;
+ assert.deepEqual(pending, credential);
+ assert.equal(linked, 1, 'the pending Google credential reaches linkWithCredential once');
+ assert.equal(store.peek(), null, 'credential is single-use after linking');
+
+ // A different account appearing clears the pending credential.
+ store.set('link.student@example.test', credential);
+ store.accountChanged({uid: 'other-uid', email: 'other@example.test'}, null);
+ assert.equal(store.peek(), null, 'a different address clears the pending credential');
+ // Switching to another account clears even when a previous UID exists.
+ store.set('link.student@example.test', credential);
+ store.accountChanged({uid: 'different-uid', email: 'someone@example.test'}, 'linked-uid');
+ assert.equal(store.peek(), null, 'account switch clears the pending credential');
+ // Sign-out clears.
+ store.set('link.student@example.test', credential);
+ store.accountChanged(null, 'linked-uid');
+ assert.equal(store.peek(), null, 'sign-out clears the pending credential');
+ // A refresh of the same signed-in account keeps the pending credential.
+ store.set('link.student@example.test', credential);
+ store.accountChanged(linkedUser, 'linked-uid');
+ assert.deepEqual(store.peek(), {email: 'link.student@example.test'});
+ // A partial account object without an email cannot keep another address's credential.
+ store.set('link.student@example.test', credential);
+ store.accountChanged({uid: 'partial-uid'}, null);
+ assert.equal(store.peek(), null, 'a partial account clears the pending credential');
+
+ const authSource = read('src/auth.js');
+ assert.ok(authSource.includes('pendingGoogleLink.accountChanged(user,lastUid)'), 'onAuthChange delegates the rule to the pending store');
+ assert.ok(authSource.includes("pendingGoogleLink.consume(result.user?.email??email)"), 'sign-in consumes only the signed-in account email');
+ assert.ok(!authSource.includes('if(uid!==lastUid)pendingGoogleLink.clear()'), 'the old pre-resolve clear bug is gone');
 });
 
 test('registration separates account creation, optional profile update and verification request', async () => {
@@ -404,9 +455,9 @@ test('host guidance is exact-host-only, never sends staging or preview to produc
  assert.equal(preview.available, false);
  assert.equal(preview.environment, 'preview');
  assert.equal(preview.productionUrl, null);
- assert.equal(preview.recoveryUrl, 'https://staging.borsiyeh.com');
+ assert.equal(preview.recoveryUrl, null, 'preview has no dead-end staging link while staging is pending');
  const notice = authHostNotice('en', preview);
- assert.equal(notice.recoveryUrl, 'https://staging.borsiyeh.com');
+ assert.equal(notice.recoveryUrl, null);
  assert.ok(!notice.body.includes('https://bursyar.vercel.app'));
  assert.ok(notice.body.includes('bursyar-git-feature-abc.vercel.app'));
 
@@ -424,7 +475,7 @@ test('host guidance is exact-host-only, never sends staging or preview to produc
  const misconfiguredPreview = authHostStatus({hostname: 'bursyar-git-x.vercel.app', env: {VITE_AUTH_ENVIRONMENT: 'production', VITE_PUBLIC_SITE_URL: 'https://bursyar.vercel.app', VITE_AUTH_AUTHORIZED_HOSTS: 'bursyar.vercel.app'}});
  assert.equal(misconfiguredPreview.available, false);
  assert.equal(misconfiguredPreview.environment, 'preview');
- assert.equal(misconfiguredPreview.recoveryUrl, 'https://staging.borsiyeh.com');
+ assert.equal(misconfiguredPreview.recoveryUrl, null);
  assert.equal(misconfiguredPreview.productionUrl, null);
  const planned = ['borsiyeh.com', 'www.borsiyeh.com', 'borsiyeh.org'];
  for (const host of planned) assert.equal(authHostStatus({hostname: host, env: {}}).available, false, host);
@@ -449,7 +500,7 @@ test('host guidance is exact-host-only, never sends staging or preview to produc
   assert.match(authHostCopy[language].body('example.org'), /[\u0600-\u06ff]/, language);
   assert.match(authHostCopy[language].action, /[\u0600-\u06ff]/, language);
   assert.match(authHostCopy[language].fix, /[\u0600-\u06ff]/, language);
-  assert.equal(authHostNotice(language, preview).recoveryUrl, 'https://staging.borsiyeh.com');
+  assert.equal(authHostNotice(language, preview).recoveryUrl, null);
  }
 });
 

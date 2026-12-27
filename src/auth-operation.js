@@ -18,16 +18,17 @@ export function createOperationGate() {
 }
 
 // A notice without an account id is a general page outcome. A notice with an id
-// never paints on a different account after a switch or a late response.
+// never paints on a different account, signed-out state or partial account
+// object after a switch or a late response.
 export function noticeBelongsToAccount(notice, account) {
  if (!notice) return false;
- if (notice.uid && account?.uid && notice.uid !== account.uid) return false;
- return true;
+ if (!notice.uid) return true;
+ return Boolean(account && account.uid === notice.uid);
 }
 
 export function capabilityBelongsToAccount(capability, account) {
  // No server answer yet is normal (for example an unverified password account).
  if (!capability) return true;
- if (capability.uid && account?.uid && capability.uid !== account.uid) return false;
- return true;
+ if (!capability.uid) return true;
+ return Boolean(account && account.uid === capability.uid);
 }
