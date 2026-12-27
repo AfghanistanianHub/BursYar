@@ -1,5 +1,5 @@
 import {setCurrentAccountId} from './research-account.js';
-import {localizedNumberFormat} from './localized-number.js';
+import {localizedNumberFormat,countOf} from './localized-number.js';
 import {onAuthChange,currentAccount,accountAction,signOut,getAccountCapability} from './auth.js';
 import {mountAccountPanel,resetAccountPanelMemory} from './account-panel.js';
 import {accountSummary,emailAuthProblem} from './auth-email.js';
@@ -23,7 +23,7 @@ import {dashboardCopy} from './dashboard-copy.js';
 import {isDashboardRoute} from './dashboard-route.js';
 import {mountJourney} from './journey-navigation.js';
 import {applyTaskRoute,resolveTaskRoute,taskRouteHref} from './task-routes.js';
-import {resolveLegalRoute} from './legal-routes.js';
+import {resolveLegalRoute,legalLinkCopy} from './legal-routes.js';
 import {analysisWorkspaceCopy} from './analysis-workspace-copy.js';
 import {approvedStoryCopy} from './approved-story-copy.js';
 import './fonts.css';
@@ -41,6 +41,7 @@ import './v0-integration.css';
 import './student-dashboard.css';
 import './design-system.css';
 import './workspace-refinements.css';
+import './visual-fixes.css';
 import {homeShell} from './home-shell.js';
 import {mountHeroInstrument} from './hero-instrument.js';
 import {journeyCopy} from './journey-copy.js';
@@ -234,8 +235,7 @@ function bindApprovedStory(site){
    else link.removeAttribute('aria-current');
   }
   if(progress)progress.style.setProperty('--v0-progress',`${((index+1)/scenes.length)*100}%`);
-  const number=localizedNumberFormat(state.language,{minimumIntegerDigits:2,useGrouping:false});
-  if(count)count.textContent=`${number.format(index+1)} / ${number.format(scenes.length)}`;
+  if(count)count.textContent=countOf(state.language,index+1,scenes.length);
  };
  let observer;
  if('IntersectionObserver' in window){
@@ -312,7 +312,7 @@ ps:{platform:"پلېټفارم",check:"سرچینه وګورئ",prepare:"ستا�
 const pathUI={
 en:{eyebrow:'PATHFINDER',title:'Your path, mapped.',steps:[['Discover','Find promising opportunities.'],['Document','Collect and review your evidence.'],['Qualify','Check each requirement without guessing.'],['Apply','Use the institution’s official application route.'],['Follow up','Review dates and next actions.']],barrier:'Your next actions',note:'Guidance appears here when an assessment is available. Nothing is marked complete without evidence.'},
 fa:{eyebrow:'مسیر‌یاب',title:'مسیر شما، روشن و مشخص.',steps:[['کشف','فرصت‌های مناسب را پیدا کنید.'],['مدارک','شواهد خود را گردآوری و بازبینی کنید.'],['ارزیابی','هر شرط را بدون حدس بررسی کنید.'],['درخواست','از مسیر رسمی مؤسسه درخواست دهید.'],['پیگیری','مهلت‌ها و گام‌های بعدی را بررسی کنید.']],barrier:'گام‌های بعدی شما',note:'پس از ارزیابی، راهنمایی در این بخش نمایش داده می‌شود. هیچ مرحله‌ای بدون مدرک تکمیل‌شده محسوب نمی‌شود.'},
-ps:{eyebrow:'لارموندونکی',title:'ستاسې لاره، روښانه.',steps:[['موندل','مناسب فرصتونه ومومئ.'],['اسناد','شواهد راټول او بیاکتنه وکړئ.'],['ارزونه','هر شرط له اټکل پرته وارزوئ.'],['غوښتنلیک','د ادارې رسمي لاره وکاروئ.'],['تعقیب','نېټې او راتلونکي ګامونه وګورئ.']],barrier:'ستاسې راتلونکي ګامونه',note:'تر ارزونې وروسته دلته لارښوونې ښودل کېږي. هېڅ پړاو له شواهدو پرته بشپړ نه ګڼل کېږي.'}
+ps:{eyebrow:'لارموندونکی',title:'ستاسو لاره، روښانه.',steps:[['موندل','مناسب فرصتونه ومومئ.'],['اسناد','شواهد راټول او بیاکتنه وکړئ.'],['ارزونه','هر شرط له اټکل پرته وارزوئ.'],['غوښتنلیک','د ادارې رسمي لاره وکاروئ.'],['تعقیب','نېټې او راتلونکي ګامونه وګورئ.']],barrier:'ستاسو راتلونکي ګامونه',note:'تر ارزونې وروسته دلته لارښوونې ښودل کېږي. هېڅ پړاو له شواهدو پرته بشپړ نه ګڼل کېږي.'}
 }[state.language]||null;
 const welcome={
 en:{eyebrow:'START HERE',title:'What would you like to do today?',intro:'Choose one step. You can explore first and return to the others whenever you are ready.',browse:'Find scholarships',browseNote:'Explore research leads and check their official sources. No account needed.',understand:'Understand a scholarship',understandNote:'Bring a public scholarship link. Review the source before any analysis.',prepare:'Prepare my profile',prepareNote:'Sign in when you are ready to save or review your own information.',reassurance:'You are in control. Nothing here submits an application to a university.',demo:'See a guided example (fictional data)',demoNote:'Optional: explore how BursYar connects a source to evidence and next steps.'},
@@ -349,9 +349,12 @@ document.querySelector('#language').addEventListener('change',e=>{
 });
 document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>{const panel=document.querySelector(el.dataset.open);if(panel)panel.open=true;if(el.dataset.open==='#eligibility-example')void ensureMount('eligibility').then(()=>{document.querySelector('#eligibility-example')?.setAttribute('open','');});}));
 const menu=document.querySelector('.bx-menu');
+const menuSummary=menu.querySelector('summary');
+menuSummary.setAttribute('aria-expanded','false');
+menu.addEventListener('toggle',()=>{menuSummary.setAttribute('aria-expanded',String(menu.open));});
 menu.querySelector('nav').addEventListener('click',event=>{
  if(!event.target.closest('a')||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
- menu.open=false;
+ closeSiteMenu();
 });
 cleanupHeroInstrument=mountHeroInstrument(document.querySelector('#getting-started'),state.language);
 bindPathfinderMap(state.language);
@@ -564,7 +567,10 @@ function syncPublicRoute({focus=true,scroll=true}={}){
  const isTools=document.documentElement.dataset.view==='tools';
  if(!document.querySelector('#student-dashboard:not([hidden])')){
   const t=translations[state.language];
-  document.title=isTools&&heading?`${heading.textContent} · ${t.brand}`:`${t.brand} | ${t.missionTitle}`;
+  // A policy page names itself once its text has loaded (showLegal); until then
+  // keep its name rather than flashing the homepage title back over it.
+  if(legalPage)document.title=`${(legalLinkCopy[state.language]??legalLinkCopy.en)[legalPage]} · ${t.brand}`;
+  else document.title=isTools&&heading?`${heading.textContent} · ${t.brand}`:`${t.brand} | ${t.missionTitle}`;
  }
  return route;
 }
@@ -579,7 +585,22 @@ async function showLegal(page,{focus,scroll}){
  if(scroll)window.scrollTo({top:0,behavior:'instant'});
  if(focus)heading.focus({preventScroll:true});
 }
+// The phone menu is a disclosure over the page: whatever moved the reader to a
+// new place (a menu link, a story link, the back button) must also close it, or
+// the dropdown stays drawn over the page it just opened.
+function closeSiteMenu({focus=false}={}){
+ const menu=document.querySelector('.site:not([hidden]) .bx-menu[open]');
+ if(!menu)return false;
+ menu.open=false;
+ if(focus)menu.querySelector('summary')?.focus({preventScroll:true});
+ return true;
+}
+document.addEventListener('pointerdown',event=>{
+ const menu=document.querySelector('.site:not([hidden]) .bx-menu[open]');
+ if(menu&&!menu.contains(event.target))closeSiteMenu();
+});
 window.addEventListener('hashchange',()=>{
+ closeSiteMenu();
  sourceSelection++;
  if(isDashboardRoute(location.hash))ensureMount('dashboard');
  dashboard?.sync(signedIn,true);
@@ -608,8 +629,7 @@ document.addEventListener('keydown',event=>{
  const summary=menu?.querySelector('summary');
  if(!summary?.getClientRects().length)return;
  event.preventDefault();
- menu.open=false;
- summary.focus();
+ closeSiteMenu({focus:true});
 });
 let sourceSelection=0;
 document.addEventListener('bursyar:review-public-source',async event=>{

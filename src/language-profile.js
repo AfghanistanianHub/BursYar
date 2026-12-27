@@ -8,6 +8,7 @@
 import {getInferenceToken} from './auth.js';
 import {documentRequest} from './document-request.js';
 import {validProfileValue} from '../engine/profile-schema.js';
+import {scanRecoveryCopy} from './scan-recovery-copy.js';
 
 export const languageProfileCopy = {
  en: {
@@ -25,6 +26,7 @@ export const languageProfileCopy = {
    language_certificate_invalid: 'The recorded certificate does not match the test own scale, or its date is in the future.',
    language_certificate_outside_cycle: 'The test date is before the earliest date this cycle accepts.',
    language_evidence_unresolved: 'The recorded certificate could not be used for this rule.',
+   uncertain_evidence_requires_confirmation: 'The recorded language evidence is marked uncertain. Confirm it before this policy can decide.',
    language_policy_review_required: 'The reviewed policy is outside its review window. It must be checked against the source before it is used.'
   },
   reasonFallback: 'The reviewed policy did not settle this record.',
@@ -78,6 +80,7 @@ export const languageProfileCopy = {
    language_certificate_invalid: 'سند ثبت‌شده با مقیاس خود آزمون نمی‌خواند یا تاریخش در آینده است.',
    language_certificate_outside_cycle: 'تاریخ آزمون پیش از نخستین تاریخ پذیرفته‌شده در این دوره است.',
    language_evidence_unresolved: 'سند ثبت‌شده برای این قاعده قابل استفاده نبود.',
+   uncertain_evidence_requires_confirmation: 'شواهد زبانی ثبت‌شده نامطمئن علامت‌گذاری شده است. پیش از تصمیم این سیاست، آن را تأیید کنید.',
    language_policy_review_required: 'سیاست بازبینی‌شده بیرون از بازهٔ بازبینی است و پیش از استفاده باید با منبع بررسی شود.'
   },
   reasonFallback: 'سیاست بازبینی‌شده دربارهٔ این سند تصمیم نگرفت.',
@@ -131,6 +134,7 @@ export const languageProfileCopy = {
    language_certificate_invalid: 'ثبت شوی سند د ازموینې له مقیاس سره سمون نه لري یا نېټه یې راتلونکې ده.',
    language_certificate_outside_cycle: 'د ازموینې نېټه د دې دورې له لومړنۍ منل شوې نېټې مخکې ده.',
    language_evidence_unresolved: 'ثبت شوی سند دې قاعدې لپاره د کار وړ نه و.',
+   uncertain_evidence_requires_confirmation: 'ثبت شوي ژبني شواهد ناڅرګند په نښه شوي دي. له دې تګلارې د پرېکړې مخکې یې تایید کړئ.',
    language_policy_review_required: 'بیاکتل شوې تګلاره د بیاکتنې له دورې بهر ده او له کارولو مخکې باید له سرچینې سره وکتل شي.'
   },
   reasonFallback: 'بیاکتل شوې تګلاره دا سند ونه ټاکه.',
@@ -296,6 +300,7 @@ export function mountLanguageProfile(root, language = 'en') {
    if (model.fact.reviewStatus) badge(line, t.reviewStatus[model.fact.reviewStatus] ?? String(model.fact.reviewStatus), model.fact.reviewStatus);
    const count = Array.isArray(model.fact.claimIds) ? model.fact.claimIds.length : 0;
    el('p', block, count ? t.claimCount[count === 1 ? 0 : 1].replace('{n}', String(count)) : t.noEvidence).className = 'academic-evidence-note';
+   if (model.fact.uncertain === true) el('p', block, (scanRecoveryCopy[language] ?? scanRecoveryCopy.en).factUncertain).className = 'academic-evidence-note';
   }
   const evidenceRow = (label, key) => {
    const item = model.evidence[key];

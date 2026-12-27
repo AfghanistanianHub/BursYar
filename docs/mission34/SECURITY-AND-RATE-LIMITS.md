@@ -15,7 +15,7 @@ An invalid value keeps the default and is named in the startup log. No value swi
 | `BURSYAR_LIMIT_USER_IN_FLIGHT` | 16 | 4 to 128 | Requests of one account at the same moment |
 | `BURSYAR_LIMIT_ANONYMOUS_PER_MINUTE` | 600 | 60 to 60,000 | Requests without a token, all visitors together |
 | `BURSYAR_LIMIT_ADDRESS_FAILURES_PER_MINUTE` | 60 | 10 to 6,000 | Failed sign-in checks of one address (inactive until the next row is set) |
-| `BURSYAR_TRUSTED_PROXY_HOPS` | 0 | 0 to 5 | How many proxies may be trusted for the address. 0 means the address is unknown |
+| `BURSYAR_CLIENT_ADDRESS_MODE` | `off` | `off`, `socket`, `proxied`, `ingress` | How a trustworthy client address is found. Off means the address is unknown (Mission 37; the old hop count is retired) |
 | `BURSYAR_LIMIT_AUTH_CONCURRENCY` | 16 | 2 to 128 | Token checks at the same moment |
 | `BURSYAR_ROUTE_CONCURRENCY` | 4 | 2 to 64 | Work at the same moment, per kind of route |
 | `BURSYAR_LIMIT_QUEUE` | 32 | 4 to 512 | Requests that may wait for a work slot |
@@ -48,7 +48,7 @@ Limits are applied before the body is read. If the student closes the page, wait
 
 ## Before launch: the address limit
 
-`BURSYAR_TRUSTED_PROXY_HOPS` must be measured on the hosted review service, not guessed. Too low puts all students behind one proxy address; too high lets a caller invent an address. While it is 0, unauthenticated traffic is bounded only for all visitors together, so one abuser can make signed-out calls fail for others. Signed-in students are not affected by that shared counter.
+Mission 37 (M35-DEF-01) retired `BURSYAR_TRUSTED_PROXY_HOPS`: one proxy count cannot fit both a direct Render request and a request rewritten through Vercel, and a wrong count can collapse students into one bucket or accept a forged entry. Per-address limits stay **off** until the hosted topology is measured and an owner approves one of the trustworthy sources in [docs/mission37/SECURITY-REMEDIATION.md](../mission37/SECURITY-REMEDIATION.md). While the mode is `off`, unauthenticated traffic is bounded only for all visitors together, so one abuser can make signed-out calls fail for others. Signed-in students are not affected by that shared counter.
 
 ## Remaining security notes
 

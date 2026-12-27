@@ -15,6 +15,7 @@ import {createScholarshipCatalog} from './deterministic.js';
 import {readPrivateJson,readPrivateSetting} from './private-config.js';
 import {describeCapabilities,formatCapabilities,resolveBuildCommit} from './capabilities.js';
 import {createInferenceServer} from './http.js';
+import {createProxyDiagnostic} from './proxy-diagnostic.js';
 import {createPresidioGuard,describePresidioReadiness} from './presidio.js';
 const env=process.env;
 const pilotEnrollment=createEnrollmentPolicy(env);
@@ -85,6 +86,7 @@ const policyContextForRequest=createTrustedPolicyResolver({providers:config,load
 // checks) and its own private database. Otherwise the workflow is unavailable.
 const verifications=env.BURSYAR_VERIFICATION_DB&&documents?createVerificationService({store:new VerificationStore(env.BURSYAR_VERIFICATION_DB),documents}):null;
 const isIsolatedReview=env.RENDER_EXTERNAL_URL===REVIEW_EXTERNAL_URL;
+const proxyDiagnostic=createProxyDiagnostic(env,{isolatedReview:isIsolatedReview});
 const verify=createFirebaseVerifier({
  projectId:env.FIREBASE_PROJECT_ID,
  webApiKey:env.FIREBASE_WEB_API_KEY?.trim()||undefined,
@@ -99,7 +101,7 @@ let privacyGuard,privacyConfigurationInvalid=false;
 try{privacyGuard=createPresidioGuard(env.BURSYAR_PRESIDIO_PYTHON);}
 catch{privacyConfigurationInvalid=true;console.error('Privacy scanner configuration invalid; third-party inference remains blocked.');}
 const privacyReadiness=()=>describePresidioReadiness(privacyGuard,{configured:Boolean(env.BURSYAR_PRESIDIO_PYTHON),configurationInvalid:privacyConfigurationInvalid});
-const server=createInferenceServer({privacyGuard,privacyReadiness,documents,verifications,verify,pilotEnrollment,projectId:env.FIREBASE_PROJECT_ID,quota:{reserve(){throw Error('Provider unavailable');}},providers,catalog,loadFamilyGrant,origin:env.BURSYAR_ORIGIN,canInfer:provider=>isSpendingConfirmed(env)&&config[provider]?.spendingApproved===true,policyContextForRequest,aiConsentPolicy,capabilities,limits});
+const server=createInferenceServer({privacyGuard,privacyReadiness,documents,verifications,verify,pilotEnrollment,projectId:env.FIREBASE_PROJECT_ID,quota:{reserve(){throw Error('Provider unavailable');}},providers,catalog,loadFamilyGrant,origin:env.BURSYAR_ORIGIN,canInfer:provider=>isSpendingConfirmed(env)&&config[provider]?.spendingApproved===true,policyContextForRequest,aiConsentPolicy,capabilities,limits,proxyDiagnostic});
 // Limit operational diagnostics to the isolated review service and fixed routes.
 if(isIsolatedReview){
  const observedPaths=new Set(['/health','/api/me','/api/profile','/api/documents','/api/plans','/api/privacy/scanner']);
@@ -120,5 +122,7 @@ if(isIsolatedReview){
 server.listen(port,listenHost(env));
 console.log(formatCapabilities(capabilities));
 console.log(`Enrollment mode: ${capabilities.enrollment.mode} (${capabilities.enrollment.reason}).`);
+console.log(`Client address mode: ${limits.clientAddress.mode}.`);
+if(proxyDiagnostic)console.log('Proxy diagnostic enabled on the isolated review service.');
 console.log(groqConsent.offered?`Student AI consent offered for ${groqConsent.provider} (${groqConsent.regions.join(',')}).`:`Student AI consent off: ${groqConsent.reason}.`);
 for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>{server.close(()=>{for(const quota of quotas)quota.close();verifications?.close();documents?.close();process.exit(0);});server.closeIdleConnections();});

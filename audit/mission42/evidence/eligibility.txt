@@ -1,0 +1,55 @@
+
+# misread exact GPA (true 3.30, read 3.80)
+  text: "GPA: 3.80/4.0"
+  staged: gpa; consistency not_assessed
+  before any student decision: {"summary":"unknown","human":true,"gpa":"unknown(missing_or_unsupported_gpa)","degree":"unknown(missing_or_unsupported_degree)","ielts":"unknown(missing_language_test)"}
+  review without a valid decision refused 400
+  review without a valid decision refused 400
+  after student chose "accept": {"summary":"unknown","human":true,"gpa":"met","degree":"unknown(missing_or_unsupported_degree)","ielts":"unknown(missing_language_test)"}
+  stored facts: {"gpa":{"value":{"gpa":3.8,"scale":4},"origin":"document_extracted","claimIds":["9747311e-c159-47d0-a7df-d462d3695a43-0"],"verificationStatus":"not_verified","sourceDocumentId":"9747311e-c159-47d0-a7df-d462d3695a43","reviewStatus":"accepted_by_user","uncertain":true}}
+  uncertainty kept on stored fact: true
+
+# uncertain GPA + degree
+  text: "Degree: Bachelor of Science\nCumulative GPA: 3.80 / 4.0"
+  staged: degree[uncertain], gpa[uncertain]; consistency not_assessed
+  before any student decision: {"summary":"unknown","human":true,"gpa":"unknown(missing_or_unsupported_gpa)","degree":"unknown(missing_or_unsupported_degree)","ielts":"unknown(missing_language_test)"}
+  review without a valid decision refused 400
+  review without a valid decision refused 400
+  after student chose "accept": {"summary":"unknown","human":true,"gpa":"met","degree":"met","ielts":"unknown(missing_language_test)"}
+  stored facts: {"degree":{"value":"bachelor","origin":"document_extracted","claimIds":["d698262b-3d48-4ebc-86fb-30881f78ef6c-0"],"verificationStatus":"not_verified","sourceDocumentId":"d698262b-3d48-4ebc-86fb-30881f78ef6c","reviewStatus":"accepted_by_user","uncertain":true},"gpa":{"value":{"gpa":3.8,"scale":4},"origin":"document_extracted","claimIds":["d698262b-3d48-4ebc-86fb-30881f78ef6c-1"],"verificationStatus":"not_verified","sourceDocumentId":"d698262b-3d48-4ebc-86fb-30881f78ef6c","reviewStatus":"accepted_by_user","uncertain":true}}
+  uncertainty kept on stored fact: true
+
+# same, rejected
+  text: "Degree: Bachelor of Science\nCumulative GPA: 3.80 / 4.0"
+  staged: degree[uncertain], gpa[uncertain]; consistency not_assessed
+  before any student decision: {"summary":"unknown","human":true,"gpa":"unknown(missing_or_unsupported_gpa)","degree":"unknown(missing_or_unsupported_degree)","ielts":"unknown(missing_language_test)"}
+  review without a valid decision refused 400
+  review without a valid decision refused 400
+  after student chose "reject": {"summary":"unknown","human":true,"gpa":"unknown(missing_or_unsupported_gpa)","degree":"unknown(missing_or_unsupported_degree)","ielts":"unknown(missing_language_test)"}
+  stored facts: {}
+  uncertainty kept on stored fact: false
+
+# requirement line mistaken for the student value
+  text: "GPA: 3.80/4.0 (minimum required)"
+  staged: none; consistency not_assessed
+  before any student decision: {"summary":"unknown","human":true,"gpa":"unknown(missing_or_unsupported_gpa)","degree":"unknown(missing_or_unsupported_degree)","ielts":"unknown(missing_language_test)"}
+
+# impossible IELTS (overall 9 from bands 6)
+  text: "IELTS Academic: overall=9.0; listening=6.0; reading=6.0; writing=6.0; speaking=6.0"
+  staged: languageTest[uncertain]; consistency not_assessed
+  before any student decision: {"summary":"unknown","human":true,"gpa":"unknown(missing_or_unsupported_gpa)","degree":"unknown(missing_or_unsupported_degree)","ielts":"unknown(missing_language_test)"}
+  review without a valid decision refused 400
+  review without a valid decision refused 400
+  after student chose "accept": {"summary":"unknown","human":true,"gpa":"unknown(missing_or_unsupported_gpa)","degree":"unknown(missing_or_unsupported_degree)","ielts":"unknown(inconsistent_test_scores)"}
+  stored facts: {"languageTest":{"value":{"test":"IELTS Academic","overall":9,"bands":{"listening":6,"reading":6,"writing":6,"speaking":6}},"origin":"document_extracted","claimIds":["0d1ae5f9-295b-4bf9-a90f-f602054bf74b-0"],"verificationStatus":"not_verified","sourceDocumentId":"0d1ae5f9-295b-4bf9-a90f-f602054bf74b","reviewStatus":"accepted_by_user","uncertain":true}}
+  uncertainty kept on stored fact: true
+
+# conflicting pages
+  text: "GPA: 3.2/4.0\nCumulative GPA: 3.8 / 4.0"
+  staged: none; consistency discrepancy_requires_review
+  before any student decision: {"summary":"unknown","human":true,"gpa":"unknown(missing_or_unsupported_gpa)","degree":"unknown(missing_or_unsupported_degree)","ielts":"unknown(missing_language_test)"}
+
+# dates only
+  text: "Award Date: 2026-07-15\nTest Date: 2026-03-21\nValid Until: 2028-03-20"
+  staged: none; consistency not_assessed
+  before any student decision: {"summary":"unknown","human":true,"gpa":"unknown(missing_or_unsupported_gpa)","degree":"unknown(missing_or_unsupported_degree)","ielts":"unknown(missing_language_test)"}

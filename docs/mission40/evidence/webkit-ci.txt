@@ -1,0 +1,22 @@
+PASS [webkit] a reading cut off by the browser is explained, with low memory selected (en)
+PASS [webkit] a reading cut off by the browser is explained, with low memory selected (fa)
+PASS [webkit] a reading cut off by the browser is explained, with low memory selected (ps)
+PASS [webkit] a failed reading offers less memory, then typing (en)
+PASS [webkit] a failed reading offers less memory, then typing (fa)
+PASS [webkit] a failed reading offers less memory, then typing (ps)
+PASS [webkit] cancelling keeps the finished pages (en)
+PASS [webkit] cancelling keeps the finished pages (fa)
+PASS [webkit] cancelling keeps the finished pages (ps)
+PASS [webkit] choosing a page keeps keyboard focus
+PASS [webkit] two untouched pages can be reprocessed after an edit elsewhere
+PASS [webkit] an edited page is never overwritten
+PASS [webkit] reprocessing shows progress and can be stopped
+PASS [webkit] lines the reader left out are reported (en)
+PASS [webkit] lines the reader left out are reported (fa)
+PASS [webkit] lines the reader left out are reported (ps)
+PASS [webkit] a 3024 x 4032 phone photo is read
+PASS [webkit] a 4284 x 5712 phone photo is read
+PASS [webkit] an older reading model is replaced, not reused
+PASS [webkit] nothing from the document is stored in the browser or sent before saving
+PASS [webkit] values read from a photo keep their warning after they are accepted
+MISSION 40 SCAN RECOVERY PASSED [webkit 27.2]

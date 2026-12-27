@@ -168,7 +168,7 @@ test('page selection extracts only requested pages and marks partial extraction 
  await assert.rejects(()=>extractDocumentText(pdfFile(),{pdfLoader:makePdfLoader(pages).pdfLoader,pages:'5-2'}),error=>error.code==='invalidPageSelection');
 });
 
-test('page, size and text limits fail explicitly and never truncate',async()=>{
+test('page, size and text limits are explicit and never cut a page',async()=>{
  const tooMany=makePdfLoader(Array.from({length:51},()=>textPage('x')));
  await assert.rejects(()=>extractDocumentText(pdfFile(),{pdfLoader:tooMany.pdfLoader}),error=>error.code==='pdfPageLimit');
  assert.equal(tooMany.stats.requested.length,0);
@@ -184,13 +184,18 @@ test('page, size and text limits fail explicitly and never truncate',async()=>{
  const oversize={name:'big.pdf',size:MAX_BINARY_BYTES+1,arrayBuffer:async()=>{read++;return new Uint8Array(0).buffer;}};
  await assert.rejects(()=>extractDocumentText(oversize,{pdfLoader:makePdfLoader([textPage('x')]).pdfLoader}),error=>error.code==='fileTooLarge');
  assert.equal(read,0);
- // 48 KB of extracted text is accepted; crossing it fails with no truncated result.
+ // 48 KB of extracted text is accepted; crossing it keeps only whole
+ // pages and names every page that was left out (Mission 42 M42-03).
  const fits=makePdfLoader(Array.from({length:20},()=>textPage('a'.repeat(2000))));
  const maxResult=await extractDocumentText(pdfFile(),{pdfLoader:fits.pdfLoader});
  assert.equal(new TextEncoder().encode(maxResult.text).length,20*2000+19);
  assert.equal(maxResult.pageProvenance.pages.length,20);
  const overflow=makePdfLoader(Array.from({length:25},()=>textPage('a'.repeat(2000))));
- await assert.rejects(()=>extractDocumentText(pdfFile(),{pdfLoader:overflow.pdfLoader}),error=>error.code==='extractedTextTooLarge');
+ const overflowResult=await extractDocumentText(pdfFile(),{pdfLoader:overflow.pdfLoader});
+ assert.equal(overflowResult.text,Array(23).fill('a'.repeat(2000)).join('\n'));
+ assert.deepEqual(overflowResult.unfinishedPages,[24,25]);
+ assert.equal(overflowResult.unfinishedReason,'extractedTextTooLarge');
+ assert.equal(overflowResult.pageProvenance.partial,true);
  assert.equal(overflow.stats.destroyed,1);
  assert.equal(overflow.stats.cleanup,overflow.stats.requested.length);
 });

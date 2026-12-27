@@ -1,6 +1,8 @@
 // Pure, offline, deterministic eligibility rules. No I/O or model requests.
 // "met" means the supplied fact meets one stated requirement, never issuer verification.
 const UNKNOWN = 'unknown';
+export const UNCERTAIN_FACT_REASON = 'uncertain_evidence_requires_confirmation';
+export const uncertainFact = fact => !!fact && fact.uncertain === true;
 const statuses = new Set(['met','not_met',UNKNOWN]);
 const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
 function result(id,status,reason,evidence=[]) {
@@ -154,6 +156,7 @@ function testExpiryCheck(profile, options, rule) {
   if (!raw || typeof raw!=='object' || raw.value===null || raw.value===undefined) return {status:null};
   const f=usableProfileFact(profile,'testExpiry');
   if (!f) return {status:UNKNOWN,reason:'conflicting_or_ambiguous'};
+  if (uncertainFact(f)) return {status:UNKNOWN,reason:UNCERTAIN_FACT_REASON};
   if (!isoDate(f.value)) return {status:UNKNOWN,reason:'invalid_test_expiry'};
   const clock=explicitClock(options);
   if (!clock) return {status:UNKNOWN,reason:'evaluation_clock_unavailable'};
@@ -245,8 +248,9 @@ function credentialDegreeConflict(profile,degree,credential,completion) {
 // Completeness flags are usable only on document- or issuer-verified histories;
 // a self-declared flag never turns a short self-report into a rejection.
 function evaluateWorkExperience(requirement, profile, options) {
-  const raw=profile?.workExperience;
-  if (raw && typeof raw==='object' && raw.verificationStatus==='unreviewed') return {status:UNKNOWN,reason:'unreviewed_employment_evidence'};
+ const raw=profile?.workExperience;
+ if (uncertainFact(raw)) return {status:UNKNOWN,reason:UNCERTAIN_FACT_REASON};
+ if (raw && typeof raw==='object' && raw.verificationStatus==='unreviewed') return {status:UNKNOWN,reason:'unreviewed_employment_evidence'};
   if (typeof requirement.minimumMonths!=='number' || !Number.isFinite(requirement.minimumMonths) || requirement.minimumMonths<0 ||
       (requirement.employmentType!==undefined && requirement.employmentType!=='full_time') ||
       (requirement.requireVerifiedEmployerLetter!==undefined && typeof requirement.requireVerifiedEmployerLetter!=='boolean') ||
@@ -321,14 +325,19 @@ function evaluateRequirement(requirement,profile,options) {
   if(requirement.type==='boolean_exclusion'){
     if(!['deferredOffer','continuingSameDegree'].includes(requirement.field)||requirement.excludedValue!==true)return result(id,UNKNOWN,'unsupported_exclusion');
     const f=usableProfileFact(profile,requirement.field);if(!f||typeof f.value!=='boolean')return result(id,UNKNOWN,'missing_exclusion_evidence');
+    if (uncertainFact(f)) return result(id,UNKNOWN,UNCERTAIN_FACT_REASON,f.claimIds??[]);
     return result(id,f.value?'not_met':'met',f.value?'explicit_exclusion_applies':'exclusion_not_reported',f.claimIds??[]);
   }
   if (requirement.type==='minimum_degree') {
     if (!own(rank,requirement.minimum)) return result(id,UNKNOWN,'unsupported_degree');
     const f=usableProfileFact(profile,'degree');
     if (!f || typeof f.value!=='string' || !own(rank,f.value)) return result(id,UNKNOWN,'missing_or_unsupported_degree');
-    const credential = usableProfileFact(profile,'credentialType')?.value;
-    const completion = usableProfileFact(profile,'completion')?.value;
+    if (uncertainFact(f)) return result(id,UNKNOWN,UNCERTAIN_FACT_REASON,f.claimIds??[]);
+    const credentialFact = usableProfileFact(profile,'credentialType');
+    const completionFact = usableProfileFact(profile,'completion');
+    if (uncertainFact(credentialFact) || uncertainFact(completionFact)) return result(id,UNKNOWN,UNCERTAIN_FACT_REASON,f.claimIds??[]);
+    const credential = credentialFact?.value;
+    const completion = completionFact?.value;
     // Highest award and most recent study are separate fields, not linked records.
     // Cross-check an Afghan credential type when it is present: a first
     // professional degree, vocational/partial credential or conflicting award
@@ -343,6 +352,7 @@ function evaluateRequirement(requirement,profile,options) {
       return result(id,UNKNOWN,'unsupported_gpa_rule');
     const f=usableProfileFact(profile,'gpa');
     if (!f) return result(id,UNKNOWN,'missing_or_unsupported_gpa');
+    if (uncertainFact(f)) return result(id,UNKNOWN,UNCERTAIN_FACT_REASON,f.claimIds??[]);
     const v=f.value;
     if (!v || typeof v!=='object' || v.scale!==requirement.scale) return result(id,UNKNOWN,'unsupported_gpa_scale');
     if (typeof v.gpa!=='number' || !Number.isFinite(v.gpa) || v.gpa<0 || v.gpa>requirement.scale) return result(id,UNKNOWN,'missing_or_unsupported_gpa');
@@ -358,6 +368,7 @@ function evaluateRequirement(requirement,profile,options) {
       return result(id,UNKNOWN,'unsupported_test_rule');
     const f=usableProfileFact(profile,'languageTest');
     if (!f) return result(id,UNKNOWN,'missing_language_test');
+    if (uncertainFact(f)) return result(id,UNKNOWN,UNCERTAIN_FACT_REASON,f.claimIds??[]);
     const v=f.value;
     if (!v || v.test!=='TOEFL iBT' || !boundedToeflOverall(v.overall) || !v.sections || typeof v.sections!=='object')
       return result(id,UNKNOWN,'unsupported_or_incomplete_test');
@@ -379,6 +390,7 @@ function evaluateRequirement(requirement,profile,options) {
     return result(id,UNKNOWN,'unsupported_test_rule');
   const f=usableProfileFact(profile,'languageTest');
   if (!f) return result(id,UNKNOWN,'missing_language_test');
+  if (uncertainFact(f)) return result(id,UNKNOWN,UNCERTAIN_FACT_REASON,f.claimIds??[]);
   const v=f.value;
   if (!v || v.test!=='IELTS Academic' || !boundedScore(v.overall) || !v.bands || typeof v.bands!=='object')
     return result(id,UNKNOWN,'unsupported_or_incomplete_test');
@@ -401,7 +413,10 @@ export function assessRequirement(requirement,profile,options) {
   const evaluated=evaluateRequirement(requirement,profile,options);
   const key=requirement?.type==='minimum_degree'?'degree':['ielts_academic','toefl_ibt'].includes(requirement?.type)?'languageTest':requirement?.type==='minimum_gpa'?'gpa':requirement?.type==='work_experience'?'workExperience':requirement?.field;
   const used=key?usableProfileFact(profile,key):null;
-  return {...evaluated,usedFacts:used?[{field:key,origin:used.origin,claimIds:Array.isArray(used.claimIds)?used.claimIds:[],verificationStatus:used.verificationStatus??'not_verified',sourceDocumentId:used.sourceDocumentId??null}]:[],source:{url:requirement?.sourceUrl??null,excerpt:requirement?.sourceExcerpt??null,provenance:requirement?.provenance??null}};
+  // Mark the used fact uncertain when the primary fact is uncertain or when a
+  // dependent fact (credential, completion, test expiry) caused the unknown.
+  const uncertainUsed=uncertainFact(used)||evaluated.reason===UNCERTAIN_FACT_REASON;
+  return {...evaluated,usedFacts:used?[{field:key,origin:used.origin,claimIds:Array.isArray(used.claimIds)?used.claimIds:[],verificationStatus:used.verificationStatus??'not_verified',sourceDocumentId:used.sourceDocumentId??null,...(uncertainUsed?{uncertain:true}:{})}]:[],source:{url:requirement?.sourceUrl??null,excerpt:requirement?.sourceExcerpt??null,provenance:requirement?.provenance??null}};
 }
 export function assessScholarship(requirements,profile,options) {
   if (!Array.isArray(requirements) || !profile || typeof profile!=='object') throw new TypeError('Invalid assessment input');

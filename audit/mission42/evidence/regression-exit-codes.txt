@@ -1,0 +1,61 @@
+Combined tree 807e05f6c3431ea3516f94ab81283e17ad847d48, Node v24.24.0, Chromium 159.0.8154.112, 2026-12-25. exit=0 is a pass; exit=124 means the auditor's own 110 s limit was reached.
+[node]
+audit exit=0 1s
+npm-test exit=0 22s
+evaluation exit=0 1s
+mission34-storage exit=0 12s
+mission34-capacity exit=0 3s
+release-check exit=0 9s
+[emu]
+emulator exit=0 13s
+auth-emulator exit=0 5s
+auth-browser exit=0 46s
+auth-mission22-browser exit=0 26s
+mission33-email exit=0 15s
+mission34-public-beta exit=0 45s
+mission24-journey exit=0 35s
+mission25-persistence exit=0 19s
+workspace exit=0 73s
+ai-consent-browser exit=0 19s
+[b1]
+typography exit=0 19s
+browser exit=0 303s
+dashboard-browser exit=0 38s
+dashboard-visual exit=0 44s
+auth-feedback-browser exit=0 4s
+auth-linking-browser exit=0 6s
+signed-out-browser exit=0 10s
+research-browser exit=0 24s
+semantic-search-cancellation exit=0 3s
+document-review-browser exit=0 23s
+document-library-browser exit=0 7s
+local-pdf-browser exit=0 11s
+[b2]
+mission24-browser exit=0 26s
+mission24-widths exit=0 54s
+mission25-pdf exit=0 17s
+mission38-browser exit=0 6s
+mission39-browser exit=0 39s
+mission40-browser exit=0 78s
+mission27-browser exit=0 35s
+mission31-browser exit=0 9s
+mission33-two-tab exit=0 27s
+document-ocr exit=0 24s
+document-preview exit=0 9s
+build exit=0 10s
+public-route-matrix exit=0 196s
+animation-accessibility exit=0 44s
+responsive-probe exit=0 38s
+document-production-gate-browser exit=0 9s
+audit-remediation-browser exit=0 8s
+pathfinder-map-browser exit=0 3s
+[extra]
+trafilatura exit=0
+build-manifest exit=0
+motion-budget exit=0
+plan-tasks exit=0
+empty-plan exit=0
+motion-smoke exit=124
+full-page-cls exit=124
+motion-smoke rerun exit=1
+full-page-cls rerun exit=1
