@@ -1,0 +1,79 @@
+## X4 forgotten password: unknown and known address read the same (5649 ms)
+{
+ "x4@example.test": "If an account uses this address, a reset link is on its way. Check your inbox and spam folder.",
+ "nobody-x4@example.test": "If an account uses this address, a reset link is on its way. Check your inbox and spam folder."
+}
+## X1 keep signed in, first tab never reloaded (14276 ms)
+{
+ "secondTabStartsAs": {
+  "user": "x1@example.test",
+  "signedInUi": true
+ },
+ "signOutBy": "1 sign-out buttons, first one clicked",
+ "secondTab": {
+  "user": null,
+  "signedInUi": false
+ },
+ "firstTab": {
+  "user": "x1@example.test",
+  "signedInUi": true
+ },
+ "firstTabStillReadsPrivateApi": true,
+ "firstTabAfterFocus": {
+  "user": "x1@example.test",
+  "signedInUi": true
+ },
+ "afterOtherAccountSignsIn": {
+  "user": "x1@example.test",
+  "signedInUi": true
+ }
+}
+## X2 keep signed in, first tab reloaded before (15759 ms)
+{
+ "secondTabStartsAs": {
+  "user": "x2@example.test",
+  "signedInUi": true
+ },
+ "signOutBy": "1 sign-out buttons, first one clicked",
+ "secondTab": {
+  "user": null,
+  "signedInUi": false
+ },
+ "firstTab": {
+  "user": "x2@example.test",
+  "signedInUi": true
+ },
+ "firstTabStillReadsPrivateApi": true,
+ "firstTabAfterFocus": {
+  "user": "x2@example.test",
+  "signedInUi": true
+ },
+ "afterOtherAccountSignsIn": {
+  "user": "x2@example.test",
+  "signedInUi": true
+ }
+}
+✔  Script exited successfully (code 0)
+## X5 someone else registered my address first, then I use Google (3615 ms)
+{
+ "sameUid": true,
+ "oldSessionRefresh": "refreshed",
+ "oldSessionTokenAfterwards": {
+  "provider": "password",
+  "email_verified": true
+ }
+}
+## X6 popup collision prompt, then language switched (4084 ms)
+{
+ "before": true,
+ "lang": "fa",
+ "after": "",
+ "pending": {
+  "email": "x6@example.test"
+ }
+}
+## X3 resend button in the UI, six clicks (6648 ms)
+{
+ "clicks": 6,
+ "mailCalls": 6
+}

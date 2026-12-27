@@ -1,0 +1,64 @@
+{
+ "case": "8 FIX staging today, candidate CSP + exact firebaseapp host in frame-src",
+ "sessionResolvedMs": 620,
+ "popupOpened": true,
+ "handlerRan": true,
+ "afterMs": 370,
+ "message": null,
+ "helperRequests": [
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/iframe",
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/iframe.js",
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/handler",
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/experiments.js",
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/handler.js"
+ ],
+ "csp": []
+}
+{
+ "case": "11 FIX production same-origin, same + helper pages exempt",
+ "sessionResolvedMs": 664,
+ "popupOpened": true,
+ "handlerRan": true,
+ "afterMs": 326,
+ "message": null,
+ "helperRequests": [
+  "bursyar.vercel.app/__/auth/iframe",
+  "bursyar.vercel.app/__/auth/iframe.js",
+  "bursyar.vercel.app/__/auth/handler",
+  "bursyar.vercel.app/__/auth/experiments.js",
+  "bursyar.vercel.app/__/auth/handler.js"
+ ],
+ "csp": []
+}
+{
+ "case": "9 FIX staging PHONE, same",
+ "sessionResolvedMs": 759,
+ "popupOpened": true,
+ "handlerRan": true,
+ "afterMs": 463,
+ "message": null,
+ "helperRequests": [
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/iframe",
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/iframe.js",
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/handler",
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/experiments.js",
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/handler.js"
+ ],
+ "csp": []
+}
+{
+ "case": "10 FIX production today variables, same",
+ "sessionResolvedMs": 875,
+ "popupOpened": true,
+ "handlerRan": true,
+ "afterMs": 326,
+ "message": null,
+ "helperRequests": [
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/iframe",
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/iframe.js",
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/handler",
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/experiments.js",
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/handler.js"
+ ],
+ "csp": []
+}
