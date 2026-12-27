@@ -255,11 +255,19 @@ try {
   await dialog.locator('input[type="email"]').fill('nobody@example.test');
   await dialog.locator('.bx-auth-submit').click();
   await expect(dialog.getByRole('status')).toHaveText(t.resetSent);
-  await dialog.locator('input[type="email"]').fill(email);
-  await dialog.locator('.bx-auth-submit').click();
-  await expect(dialog.getByRole('status')).toHaveText(t.resetSent);
   ok(errors.length === 0, `${language}: no page errors in the email flow (${errors.join(' | ')})`);
   await context.close();
+  // A fresh context avoids the per-address reset cooldown started by the
+  // settings change-password email. Known and unknown addresses must show the
+  // same neutral reset confirmation.
+  const known = await newPage(language, viewports.phone);
+  const knownDialog = await openDialog(known.page);
+  await knownDialog.locator('[data-action="forgot"]').click();
+  await knownDialog.locator('input[type="email"]').fill(email);
+  await knownDialog.locator('.bx-auth-submit').click();
+  await expect(knownDialog.getByRole('status')).toHaveText(t.resetSent);
+  ok(known.errors.length === 0, `${language}: no page errors in the recovery flow (${known.errors.join(' | ')})`);
+  await known.context.close();
  }
 
  // ---------- Google, separately ----------

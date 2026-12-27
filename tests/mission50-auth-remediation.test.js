@@ -14,7 +14,8 @@ import {
  describeAuthOutcome,
  resetAuthStatus,
  setAuthCapability,
- setAuthNotice
+ setAuthNotice,
+ setAuthActionMessage
 } from '../src/auth-status.js';
 import {authCopy} from '../src/auth-copy.js';
 import {signInFailureMessage, signInFeedback} from '../src/auth-feedback.js';
@@ -478,6 +479,25 @@ test('A49-16 every provider needs email_verified true at the backend', async () 
  assert.match(check, /const signInProvider=claims\.firebase\?\.sign_in_provider/);
  assert.match(check, /activeProviders\.includes\(signInProvider\)/);
  assert.match(check, /reject\('lookup_provider_mismatch'\)/);
+});
+
+test('A49-14 successful-send cooldown hides resend without misreporting a failed verification check as rate limiting', () => {
+ const retryAfter = Date.now() + 60_000;
+ const account = {uid: 'account-A', email: 'a@example.test', usesPassword: true, emailVerified: false};
+ resetAuthStatus();
+ setAuthNotice({kind: 'verificationSent', uid: account.uid, email: account.email, retryAfter});
+ setAuthNotice({kind: 'verificationSent', uid: account.uid, email: account.email, retryAfter});
+ const sent = describeAuthOutcome(authState(), 'en', account);
+ assert.equal(sent.actions.includes('resendVerification'), false);
+ assert.equal(sent.actions.includes('checkVerification'), true);
+ setAuthNotice({kind: 'verificationSent', uid: account.uid, email: account.email, retryAfter});
+ setAuthActionMessage({uid: account.uid, key: 'stillUnverified'});
+ const checked = describeAuthOutcome(authState(), 'en', account);
+ assert.equal(checked.title, authStatusCopy.en.verificationRequiredTitle);
+ assert.match(checked.body, /Email verification required|Open the verification link/);
+ assert.equal(checked.actions.includes('resendVerification'), false);
+ assert.equal(checked.actions.includes('checkVerification'), true);
+ resetAuthStatus();
 });
 
 test('A49-09 backend verification fails closed when FIREBASE_WEB_API_KEY is missing', async () => {

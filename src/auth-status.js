@@ -436,8 +436,12 @@ export function describeAuthOutcome(current, language, account) {
    if (messageKey === 'stillUnverified') {
     const base = view.kind === 'unverified' ? view : {...view, kind: 'unverified'};
     const actions = [...(cooldown ? ['checkVerification'] : ['resendVerification', 'checkVerification']), ...noticeActions];
-    const bodyText = cooldown ? copy.verificationTooManyBody(email) : copy.verificationRequiredBody(email);
-    return {...base, busy: false, tone: 'warning', title: cooldown ? copy.verificationTooManyTitle : copy.verificationRequiredTitle, body: `${bodyText} ${message}`, statusText: message, actions};
+    // A successful send cooldown hides the resend action, but a verification
+    // check that still fails is not a rate-limit error: keep the required-step
+    // title and guidance instead of claiming too many requests.
+    const throttled = noticeCooling || actionCooling;
+    const bodyText = throttled ? copy.verificationTooManyBody(email) : copy.verificationRequiredBody(email);
+    return {...base, busy: false, tone: 'warning', title: throttled ? copy.verificationTooManyTitle : copy.verificationRequiredTitle, body: `${bodyText} ${message}`, statusText: message, actions};
    }
    return {...view, busy: false, tone: 'error', body: `${view.body} ${message}`, statusText: message};
   }
