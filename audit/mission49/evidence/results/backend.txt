@@ -1,0 +1,42 @@
+google verified + claim => 200 u
+google UNVERIFIED + claim => 200 u
+google no email + claim => 200 u
+password verified => 200 u
+password unverified + claim => 403 email_not_verified
+provider "github.com" => 401 unauthorized
+provider "anonymous" => 401 unauthorized
+provider "phone" => 401 unauthorized
+provider "custom" => 401 unauthorized
+provider "facebook.com" => 401 unauthorized
+provider "apple.com" => 401 unauthorized
+provider "emailLink" => 401 unauthorized
+provider "GOOGLE.COM" => 401 unauthorized
+provider "google.com " => 401 unauthorized
+provider undefined => 401 unauthorized
+provider null => 401 unauthorized
+provider ["google.com"] => 401 unauthorized
+provider {} => 401 unauthorized
+no firebase claim => 401 unauthorized
+other audience => 401 unauthorized
+other issuer => 401 unauthorized
+claim false => 403 account_not_enrolled
+claim "true" string => 403 account_not_enrolled
+no claim => 403 account_not_enrolled
+uid 129 chars => 401 unauthorized
+header "x" => 401
+header "bearer x" => 401
+header "Bearer  x" => 401
+header "Bearer a b" => 401
+header "Bearer " => 401
+header "undefined" => 401
+header "Bearer aaaaa" => 401
+enrollment exports [
+  'REVIEW_EXTERNAL_URL',
+  'createPilotEnrollmentPolicy',
+  'productionPilotEnrollment'
+]
+forged alg none refused auth/argument-error
+forged no kid, own key refused auth/argument-error
+forged made-up kid, own key refused auth/argument-error
+forged garbage refused auth/argument-error
+emulator mode refused: Auth emulator forbidden in inference server

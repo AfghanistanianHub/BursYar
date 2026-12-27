@@ -1,0 +1,38 @@
+## R2 redirect collision opens the prompt (4467 ms)
+{
+ "panel": {
+  "dialogOpen": true,
+  "signedInUi": false,
+  "text": "Sign in Create account Sign in to BursYar Use your password once to link Google r2@example.test already has a BursYar account with a password. Sign in with that password once and Google will be added to the same account, so you keep one record. Cancel linking Continue with Google or use your email Email address Password Show Keep me signed in on this device Only tick this on a device you control. Otherwise you are si",
+  "outcome": null,
+  "linkNote": "Use your password once to link Google r2@example.test already has a BursYar account with a password. Sign in with that password once and Google will be added to the same account, so you keep one record. Cancel linking",
+  "status": ""
+ },
+ "focus": "current-password",
+ "errors": []
+}
+## R3 redirect ends with a non-link error (disabled user) (4532 ms)
+{
+ "panel": {
+  "dialogOpen": true,
+  "signedInUi": false,
+  "text": "Sign in Create account Sign in to BursYar Continue with Google or use your email Email address Password Show Keep me signed in on this device Only tick this on a device you control. Otherwise you are signed out when this browser closes. Sign in with email Forgot your password?",
+  "outcome": null,
+  "linkNote": null,
+  "status": ""
+ },
+ "errors": []
+}
+## R4 redirect refused by Google helper (unauthorized domain) (4593 ms)
+{
+ "panel": {
+  "dialogOpen": true,
+  "signedInUi": false,
+  "text": "Sign in Create account Sign in to BursYar Continue with Google or use your email Email address Password Show Keep me signed in on this device Only tick this on a device you control. Otherwise you are signed out when this browser closes. Sign in with email Forgot your password?",
+  "outcome": null,
+  "linkNote": null,
+  "status": ""
+ },
+ "errors": []
+}
+✔  Script exited successfully (code 0)
