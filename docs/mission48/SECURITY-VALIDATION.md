@@ -2,8 +2,11 @@
 
 - **Baseline SHA:** `ff7f45ac32bf2879ed6b0fa9d79ed7c6c2d47c28`
 - **Candidate SHA:** `a23e2db0a174c52a5d728ce1d183f4d98a118098`
+- **Mission 48B code candidate / CI:** `c353127664383896e704422373be9fc7ca82a42d`; web checks
+  run `52090281668` and Visual and UX run `52090281646` completed `success`.
 - **Scope note:** no production Firebase rules/settings, storage, database, DNS, Vercel protection,
-  Admin Studio, Research Studio, OCR pipeline, or eligibility semantics were changed.
+  AWS Amplify settings, Admin Studio, Research Studio, OCR pipeline, or eligibility semantics were
+  changed by Mission 48/48B (PR #203 OCR fixes were merged in).
 
 ## 1. Backend authorization and provider policy
 
@@ -30,7 +33,8 @@ Local evidence:
   `email_not_verified`; private profile 403 for unenrolled Google account; revoked/disabled tokens
   refused 401; another account cannot read personal details; erase removes data but not sign-in
   account.
-- Full test suite (final after audit fixes): 1486 tests, 1481 pass, 0 fail, 5 skipped.
+- Full local test suite at `6d04bb8…` content: 1494 tests, 1489 pass, 0 fail, 5 skipped; CI
+  verify job on `c353127…` runs full `npm test` and passed.
 
 Remaining limitation: hosted token signature/issuer/audience verification and backend SHA
 alignment were not exercised against the deployed staging/production backend in Mission 48.
@@ -98,33 +102,46 @@ alignment were not exercised against the deployed staging/production backend in 
 - `npm run validate:auth-env`: static PASS (113 checks, 2 owner actions). Deployment mode fails
   closed when env values or separate staging/preview Firebase config are absent.
 - `npm audit --omit=dev`: PASS, `found 0 vulnerabilities`.
-- `npm test`: PASS (1486 tests, 1481 pass, 0 fail, 5 skipped).
+- Local `npm test` at `6d04bb8…` content: PASS (1494 tests, 1489 pass, 0 fail, 5 skipped);
+  focused auth/account-panel tests at `c353127…`: 56/56 pass; CI verify job on `c353127…` PASS.
 - `npm run test:mission48`: PASS 27/27.
 - `npm run release:check`: PASS at candidate SHA after fetching `origin/main` ref; working tree
   clean, hostname agreement, research freshness, build stamp HEAD, rehearsal four scenarios pass.
   `RELEASE.md` was not edited; no release promotion happened.
 - `npm run test:auth-emulator`: PASS 40 checks, synthetic accounts only,
   `liveFirebaseVerified:false`.
-- CI is **NOT RUN** (branch not pushed due uncertain deployment safety); no run IDs exist.
-- Browser/emulator limitations: Chromium lacks `libglib-2.0.so.0`; Firestore emulator needs Java
-  (`Could not spawn java -version`); those suites are NOT RUN, not PASS.
+- **CI PASS on code candidate `c353127…`:** web checks run `52090281668` (all nine jobs,
+  including browser Chromium, desktop WebKit, Firebase Auth/Firestore emulators, auth release
+  gate, localization and OCR suites) and Visual and UX run `52090281646` completed `success`;
+  Vercel Preview Comments passed. See `REGRESSION-RESULTS.md` for job IDs.
+- Local browser environment: Chromium ran with runtime libraries extracted under `/tmp/sysroot`
+  and `/tmp/fonts.conf`; CI runs the full supported environment. Local runs are supplementary;
+  hosted evidence is still NOT RUN.
 
 ## 7. Constraints honored
 
-- No merge into `main`; no push, publish, public beta, production pilot claims, DNS changes,
-  Firebase production setting changes, storage/database changes, Vercel protection changes,
-  Admin Studio/Research Studio changes, OCR redesign, or eligibility unknown-semantics weakening.
+- No merge into `main` or staging-bound base branch; pushes went only to the isolated candidate
+  branch `freebuff/bff9ce68e1ab45694c2ac88c` after protected-preview-only behavior was verified;
+  no publish, public beta, production pilot claims, DNS changes, AWS/Firebase production setting
+  changes, storage/database changes, Vercel protection changes, Admin Studio/Research Studio
+  changes, OCR redesign, or eligibility unknown-semantics weakening.
 - No paid service purchased or enabled.
 - New/changed localized strings remain `PENDING_HUMAN_REVIEW`; no human approval claimed.
 
 ## 8. Residual risks / owner actions
 
-1. Live hosted auth, real Google OAuth, real email receipt, and browser storage behavior are NOT
-   verified; staging projection must wait for separate Firebase setup, owner approval, and
-   synthetic identities.
-2. Vercel protection and automatic deployment behavior could not be confirmed from this workspace;
-   push stopped deliberately. Owner must confirm protected-preview-only behavior before any push.
-3. Deployed backend SHA must be aligned with frontend candidate; release smoke on real hostname is
-   the only parity evidence.
-4. Human translation review and Mission 42 open items (C42-09, multilingual GPA conflict, JPEG
-   edge, M42-07) remain open.
+1. Live hosted auth, genuine Google OAuth, real email receipt, and hosted browser storage
+   behavior are NOT verified; staging projection must wait for resolution of the shared-Firebase
+   conflict, separate Firebase setup (or approved contract change), owner approval, and synthetic
+   identities.
+2. Push safety was verified from coordinator-confirmed AWS Amplify settings plus live probes and
+   Vercel Preview Comments/Vercel status: no Amplify check run was created and Vercel endpoints
+   redirect to SSO. The Vercel MCP connector required sign-in, so no fresh Vercel API query was
+   possible. The unresolved legacy Amplify URL `https://pr-155-gaz4--bursyar.amplify.app/` still
+   serves old build `7a3bb729…` and is not claimed secure; owner must resolve it.
+3. Deployed backend SHA must be aligned with frontend candidate `c353127…`; the review server
+   recorded in PR #203 owner decisions runs `4bfdd76…`. Release smoke on the real hostname is the
+   only parity evidence.
+4. Independent OCR clearance remains tied to `ff7f45a…`; C42-09 was fixed in PR #203 (`38beaa1…`)
+   and merged, while multilingual GPA conflict feedback, JPEG edge, translation human review, and
+   M42-07 physical-device verification remain open.

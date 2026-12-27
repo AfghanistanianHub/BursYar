@@ -5,6 +5,7 @@
 - **Work branch:** `freebuff/bff9ce68e1ab45694c2ac88c`
 - **Audited baseline SHA:** `ff7f45ac32bf2879ed6b0fa9d79ed7c6c2d47c28`
 - **Implementation/test candidate SHA:** `a23e2db0a174c52a5d728ce1d183f4d98a118098`
+- **Mission 48B code candidate / CI:** `c353127664383896e704422373be9fc7ca82a42d`; web checks run `52090281668` and Visual and UX run `52090281646` completed `success` (commits `fea5e24…`, `1f5146f…`, `6d04bb8…`, `c353127…` documented in `INDEPENDENT-AUDIT-HANDOFF.md`).
 - **OCR clearance baseline:** `1c707bf1a1fe4bfe368de00a3ca4f7fa2af66e13/audit/mission42/FINAL-OCR-CLEARANCE-ff7f45a.md` (still tied to `ff7f45a…`)
 - **Scope:** student-facing BursYar only. Admin Studio, Research Studio, OCR pipeline, and eligibility rules were not modified.
 
@@ -87,20 +88,26 @@ Key findings:
 
 ## 5. Mission 42 coordination
 
-The OCR pipeline was not redesigned or modified. The following Mission 42 items remain open and
-must not be reported as closed by Mission 48:
+The OCR pipeline was not redesigned or modified by Mission 48. PR #203's independent OCR fixes
+were preserved by merge commit `fea5e24…`:
 
-- **C42-09** uncertain evidence in deterministic eligibility rules.
+- **C42-09** fixed in `engine/deterministic.js` (`38beaa1…`) and covered by its test fixture
+  (provider claim aligned in `1f5146f…` only).
+- Flaky stalled-OCR test fixed in `1596fef…`; M42-01–06 second review
+  (`docs/mission42/SECOND-REVIEW-M42-01-06.md`) found no blocker.
+
+The following Mission 42 items remain open and must not be reported as closed by Mission 48:
+
 - Multilingual conflicting GPA feedback.
 - Remaining JPEG dimension guard edge case.
 - Translation registry reconciliation — registry updated from 387 to 401 pending rows for Mission 48
   strings; human review remains pending.
 - **M42-07** physical-device verification remains open.
 
-OCR unit/regression tests in `npm test` pass locally; browser OCR suites could not run in this VM
-because Chromium shared libraries are absent (see [`REGRESSION-RESULTS.md`](REGRESSION-RESULTS.md)).
-The independent OCR clearance remains tied to `ff7f45a…`; any candidate change requires the
-appropriate focused independent recheck before relying on that clearance.
+The independent OCR clearance remains tied to `ff7f45a…`; a focused independent recheck is still
+needed before relying on that clearance for changed OCR/eligibility content. OCR unit/regression
+tests pass in full `npm test` and CI; browser OCR suites passed in CI browser job `161067211433`
+and WebKit scan job `161067211400` on `c353127…` (mocked/local fixtures, not hosted).
 
 ## 5a. Independent audit corrections
 
@@ -114,36 +121,39 @@ for each. The audit's cosmetic/duplication suggestions were left as future clean
 
 ## 6. Verification boundary
 
-Observed locally on the candidate content:
+Observed on the verified code candidate `c353127…`:
 
-- `npm test`: 1486 tests, 1481 pass, 0 fail, 5 skipped; exit 0 (final run after audit fixes).
-- `npm run test:mission48`: 27/27 pass.
-- `npm run test:auth-emulator`: 40 checks pass (`LOCAL_AUTH_EMULATOR_SYNTHETIC_ACCOUNTS`;
-  `liveFirebaseVerified:false`).
-- `npm run build`, `npm run release:check`, evaluation suites, research gate, localization audit,
-  and `npm audit --omit=dev` pass as recorded in [`REGRESSION-RESULTS.md`](REGRESSION-RESULTS.md).
+- **GitHub Actions PASS:** web checks run `52090281668` (all nine jobs, including Chromium,
+  desktop WebKit, Firebase Auth/Firestore emulators, auth release gate, localization and OCR
+  suites) and Visual and UX run `52090281646` completed `success`.
+- Local full `npm test` at `6d04bb8…` content: 1494 tests, 1489 pass, 0 fail, 5 skipped; focused
+  auth/account-panel tests at `c353127…`: 56/56 pass.
+- `npm run test:mission48`: 27/27 pass; `npm run validate:auth-env`: 113 checks, 2 owner actions.
+- `npm run test:auth-emulator`: 40 checks pass locally (`LOCAL_AUTH_EMULATOR_SYNTHETIC_ACCOUNTS`;
+  `liveFirebaseVerified:false`); CI emulator job also passed.
+- `npm run build` in CI browser job, `npm run release:check` in CI verify job, evaluation suites,
+  research gate, localization audit, and `npm audit --omit=dev` pass as recorded in
+  [`REGRESSION-RESULTS.md`](REGRESSION-RESULTS.md).
 
 Not observed and therefore **NOT RUN**:
 
-- Hosted staging acceptance (all 30 matrix rows) — blocked by independent review, CI, owner
-  deployment approval, staging Firebase/backend/storage alignment, and synthetic identity approval.
+- Hosted staging acceptance (all 30 matrix rows) — blocked by independent review, owner
+  deployment approval, unresolved shared-Firebase contract conflict, staging Firebase/backend/
+  storage alignment, and synthetic identity approval.
 - Actual live Google OAuth, actual inbox receipt for verification/password-reset email, real
   cross-device/private browsing behavior, and physical-device tests.
-- CI on GitHub — **CI NOT RUN** because the branch was not pushed: the workspace cannot verify
-  that a push can only create a protected preview, and the mission says to stop before pushing when
-  deployment safety is uncertain. No CI run IDs exist.
 
 ## 7. GO/NO-GO summary
 
 | Decision | Verdict | Reason |
 |---|---|---|
 | A. Authentication implementation | **GO (local)** | Source defects fixed with regression tests; hosted evidence still required before release. |
-| B. Automated regression tests | **GO (local)** | Full suite and Mission 48 suite pass locally; CI on the exact SHA is NOT RUN. |
-| C. Emulator verification | **PARTIAL / NO-GO for full matrix** | Auth emulator passes 40 checks; Firestore emulator and browser-emulator suites could not run (Java/browser libraries absent). |
+| B. Automated regression tests | **GO** | Full suite and Mission 48 suite pass locally; CI PASS on exact code candidate `c353127…` (runs `52090281668`, `52090281646`). |
+| C. Emulator verification | **GO (synthetic/local)** | Auth emulator passes 40 checks locally; CI emulator job `161067211730` passed Auth+Firestore, auth browser, Mission 22/24/25/33/34 and workspace suites; hosted/auth genuine evidence still required. |
 | D. Backend authorization | **GO (code) / verify deployment** | Explicit provider allowlist and tests pass; deployed staging/backend alignment not verified. |
 | E. Hosted staging authentication | **NO-GO** | NOT RUN; preconditions unmet. |
 | F. Actual Google OAuth | **NO-GO** | NOT RUN with genuine provider; same-origin architecture and contract validated only statically/unit-tested. |
 | G. Actual email verification and recovery | **NO-GO** | NOT RUN against real inbox; emulator and unit behavior pass. |
 | H. Account integrity | **GO (local evidence)** | Linking store, UID binding, and emulator tests pass; hosted account lifecycle NOT RUN. |
 | I. Physical-device compatibility | **NO-GO** | NOT RUN. |
-| J. Public release readiness | **NO-GO** | Hosted acceptance, CI, owner approvals, and public-domain activation not complete. |
+| J. Public release readiness | **NO-GO** | Hosted acceptance, owner approvals, unresolved legacy Amplify URL, shared-Firebase conflict, independent review, and public-domain activation not complete; CI is green on code candidate `c353127…`. |

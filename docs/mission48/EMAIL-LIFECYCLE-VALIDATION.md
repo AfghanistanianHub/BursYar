@@ -2,6 +2,8 @@
 
 - **Baseline SHA:** `ff7f45ac32bf2879ed6b0fa9d79ed7c6c2d47c28`
 - **Candidate SHA:** `a23e2db0a174c52a5d728ce1d183f4d98a118098`
+- **Mission 48B code candidate / CI:** `c353127664383896e704422373be9fc7ca82a42d`; web checks
+  run `52090281668` and Visual and UX run `52090281646` completed `success`.
 - **Actual inbox delivery status: NOT RUN.** No real Gmail/non-Gmail inbox or real Firebase
   project email was used. Provider request acceptance and emulator action-code completion are not
   proof that a live email reached a student's inbox.
@@ -71,8 +73,8 @@ action tokens are never stored in app localStorage or diagnostic logs.
 | `npm run test:auth-emulator` | PASS 40 checks | Synthetic local Auth emulator (`demo-bursyar`): verification email request, apply verification code, `reload` + fresh ID token, verified/enrolled profile save, duplicate address, wrong password vs unknown address, weak password, password reset request/confirm, old password rejected, new password opens same UID, used reset link rejected (`linkExpired`), unknown reset outcome not distinct, revoked session token refused and fresh sign-in recovers, disabled account refused, data erase separate from sign-in account. Mode `LOCAL_AUTH_EMULATOR_SYNTHETIC_ACCOUNTS`, `liveFirebaseVerified:false`. |
 | Focused auth/release/localization tests | PASS 103/103 post-audit (89/89 pre-audit baseline) | Includes Mission 22/27/33 regressions, auth-email, verification, feedback surface, Mission 48 suite; mission31 localization also passes in full `npm test`. |
 | `npm run localization:audit` | PASS | 401 pending rows; placeholder drift 0; patches 12/12; unregistered 0. |
-| `npm test` | PASS | 1486 tests, 1481 pass, 0 fail, 5 skipped. |
-| `npm run test:mission33-email` | NOT RUN (environment) | Firebase Auth emulator started but browser script failed at Chromium launch: `libglib-2.0.so.0` missing. |
+| `npm test` | PASS | Local full run at `6d04bb8…` content: 1494 tests, 1489 pass, 0 fail, 5 skipped; CI verify job on `c353127…` PASS. |
+| `npm run test:mission33-email` | PASS | Local PASS 58 checks with Chromium runtime workaround; CI emulator job `161067211730` PASS on `c353127…` (synthetic emulator evidence; not real inbox delivery). |
 | Actual email receipt to Gmail/non-Gmail | NOT RUN | Requires owner-approved hosted staging + test inboxes. |
 | Expired/invalid/already-used live links, other-device/browser verification | NOT RUN | Emulator covers used reset link only; live links/other devices not run. |
 | Hosted domain rejection and quota limits | NOT RUN | Real Firebase unauthorized-domain/quota not triggered. |
@@ -82,8 +84,11 @@ action tokens are never stored in app localStorage or diagnostic logs.
 - A provider accepting a verification/reset request is recorded as accepted, not as inbox delivery.
   Real Gmail and non-Gmail delivery, spam behavior, expiry, and link landing must be verified on
   `https://staging.borsiyeh.com` with owner-approved synthetic inboxes.
-- Staging must use a separate non-production Firebase project; configure Authorized domains and
-  email templates there. Do not use production accounts or real student documents.
+- Staging must use a separate non-production Firebase project per the Mission 48 contract; note
+  the unresolved conflict with `docs/mission42/OWNER-DECISIONS-2026-12-27.md`, which records an
+  owner choice to keep the shared production project. Owner/auditor must resolve that conflict
+  before configuring Authorized domains and email templates. Do not use production accounts or
+  real student documents.
 - Keep email verification mandatory for private access; do not weaken enrollment gates.
 - Monitor email quota/delivery failures per `MONITORING-AND-ROLLBACK.md`; no paid monitoring
   service is enabled.

@@ -4,7 +4,9 @@
 - **Candidate SHA:** `a23e2db0a174c52a5d728ce1d183f4d98a118098`
 - **Contract file:** `config/auth-environments.json` (schemaVersion 1)
 - **Validator:** `scripts/validate-auth-environment.mjs`
-- **No cloud, Firebase, Vercel, Render, or DNS settings were changed in Mission 48.**
+- **Mission 48B code candidate / CI:** `c353127664383896e704422373be9fc7ca82a42d`; web checks
+  run `52090281668` and Visual and UX run `52090281646` completed `success`.
+- **No cloud, Firebase, Vercel, Render, AWS, or DNS settings were changed in Mission 48 or 48B.**
 
 ## 1. Contract table
 
@@ -24,6 +26,12 @@
 Because staging and preview Firebase values are `null`, staging/preview cannot silently fall back to
 the production project. The validator reports `OWNER ACTION` and deployment validation fails until
 the owner supplies a separate non-production Firebase project.
+
+**Mission 48B conflict note:** `docs/mission42/OWNER-DECISIONS-2026-12-27.md` (merged from PR
+#203 history) records an owner decision to keep the shared production Firebase project
+`afghanistanian-scholarships` for staging. That conflicts with this checked-in isolation contract.
+Mission 48B did not change the contract because it must not modify Firebase configuration; owner
+and independent auditor must resolve the conflict before staging activation.
 
 ## 2. Required Vercel / Render / Firebase / DNS settings by environment
 
@@ -143,8 +151,10 @@ mutations and repository drift fail closed.
 
 ## 5. Exact cloud changes still required (not applied)
 
-See [`OWNER-ACTIONS.md`](OWNER-ACTIONS.md). Summary: separate staging/review Firebase project and
-Authorized domains; Vercel env per environment and host-scoped staging auth rewrites; staging
-backend/storage alignment; protection kept enabled; DNS/public domains only after explicit
-approval; production Vercel `VITE_AUTH_HANDLER_MODE=same-origin` rollout after review; CI pushing
-only after confirming automatic deployments cannot bypass protected preview.
+See [`OWNER-ACTIONS.md`](OWNER-ACTIONS.md). Summary: resolve the shared-Firebase owner decision
+conflict and configure a separate staging/review Firebase project and Authorized domains; Vercel
+env per environment and host-scoped staging auth rewrites; staging backend/storage alignment;
+protection kept enabled; resolve the unresolved legacy Amplify URL; DNS/public domains only after
+explicit approval; production Vercel `VITE_AUTH_HANDLER_MODE=same-origin` rollout after review. The
+isolated candidate branch was pushed after protected-preview-only behavior was verified; CI on
+code candidate `c353127…` passed (runs `52090281668`, `52090281646`).

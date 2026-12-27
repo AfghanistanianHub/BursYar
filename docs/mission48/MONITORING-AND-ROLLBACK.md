@@ -2,11 +2,14 @@
 
 - **Baseline SHA:** `ff7f45ac32bf2879ed6b0fa9d79ed7c6c2d47c28`
 - **Candidate SHA:** `a23e2db0a174c52a5d728ce1d183f4d98a118098`
+- **Mission 48B code candidate / CI:** `c353127664383896e704422373be9fc7ca82a42d`; web checks
+  run `52090281668` and Visual and UX run `52090281646` completed `success`.
 - **No paid monitoring service was purchased or enabled. No production setting was changed.**
 
 ## 1. Permanent authentication release gate
 
-Configured in the repository (CI NOT RUN until an approved push):
+Configured in the repository and verified in GitHub Actions on code candidate `c353127…` (web
+checks run `52090281668`, Visual and UX run `52090281646`, both `success`):
 
 1. **`.github/workflows/web-checks.yml`**
    - Verify step runs `npm run validate:auth-env` so environment-contract/repository drift fails
@@ -118,6 +121,10 @@ Rollback requires owner authorization; do not perform in Mission 48.
 
 ## 3. Current status
 
-- Release gate coded/validated locally only; **CI NOT RUN**.
-- No hosted synthetic smoke run yet; Phase 14 **NOT RUN**.
+- Release gate verified in CI on code candidate `c353127…`: `verify` job `161067211521`,
+  `auth-release-gate` job `161067211459`, browser `161067211433`, emulator `161067211730`,
+  `scan-webkit` `161067211400`, and all other web-checks jobs succeeded.
+- No hosted synthetic smoke run yet; Phase 14 **NOT RUN**. Shared-Firebase conflict, legacy
+  Amplify URL, and hosted authentication requirements remain open as listed in
+  `INDEPENDENT-AUDIT-HANDOFF.md`.
 - Monitoring plan is documentation only; no paid tools enabled.

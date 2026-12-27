@@ -2,6 +2,8 @@
 
 - **Baseline SHA:** `ff7f45ac32bf2879ed6b0fa9d79ed7c6c2d47c28`
 - **Candidate SHA:** `a23e2db0a174c52a5d728ce1d183f4d98a118098`
+- **Mission 48B code candidate / CI:** `c353127664383896e704422373be9fc7ca82a42d`; web checks
+  run `52090281668` and Visual and UX run `52090281646` completed `success`.
 - **Principle:** one student data identity per Firebase UID. Email strings never merge accounts.
   Firebase sign-in success never opens BursYar private data by itself.
 
@@ -15,7 +17,7 @@
 | Capability binding | `capabilityBelongsToAccount` fails closed for uid-bound capabilities when account is null/partial/other; null capability is allowed only as "no server answer yet" | Same test + emulator account switching PASS |
 | Security action binding | `stillCurrent(uid)` before name update, resend, check, link Google, change password; mount guard | `late timeout success still renders and account actions bind to the account that started them` PASS |
 | Pending Google credential | Memory-only `createPendingGoogleLinkStore`, TTL 10 min (`PENDING_GOOGLE_LINK_TTL_MS`), single-use, cleared on mismatch/cancel/sign-out/different account; `accountChanged(user, previousUid)` preserves it through a matching-address password sign-in whose listener fires before the promise resolves | `pending Google credential expires, is single-use, and clears on mismatch or cancellation` PASS; `a matching password sign-in keeps the pending Google credential through the auth listener and links one UID` PASS |
-| Stale dialog/mount | `isCurrentMount()` guards async renders; late create success delivered to current account dialog/updated path; recoveryUrl only from trusted contract | `late timeout success renders...` PASS; browser dialog flow NOT RUN |
+| Stale dialog/mount | `isCurrentMount()` guards async renders; redirect issue consumption deferred until panel is current (`c353127…`); late create success delivered to current account dialog/updated path; recoveryUrl only from trusted contract | `late timeout success renders...` PASS; synthetic browser linking/dialog flows PASS in CI; hosted dialog flow NOT RUN |
 | Sign-out | Explicit sign-out clears client bindings; failures bound to account; no stale private info rendered after sign-out/switch | Mission 48 tests; existing suite; browser sign-out NOT RUN |
 | Storage privacy | Passwords, OAuth credentials, action tokens never stored in app localStorage/diagnostic logs; link credential memory-only; email guard stores only sanitized cooldown/lease/inflight maps | Unit tests and source review PASS |
 
@@ -82,17 +84,22 @@ Local emulator and backend suite confirmed:
 ## 5. Not proven / limitations
 
 - Hosted staging account lifecycle (all 30 Phase 14 rows) is **NOT RUN**.
-- Real Google account chooser, multi-account selection, real popup cancellation/blocked popup,
-  browser restart persistence, private browsing, shared device, and mobile/desktop browsers are
-  **NOT RUN**; browser suites could not launch Chromium (`libglib-2.0.so.0` missing).
+- Genuine Google account chooser, multi-account selection, real popup cancellation/blocked popup,
+  hosted browser restart persistence, private browsing, shared device, and physical/mobile
+  browsers are **NOT RUN**. Synthetic browser suites passed locally and in CI browser/emulator
+  jobs on `c353127…` (Chromium and desktop WebKit scan regression); these are not hosted evidence.
 - Emulator reports `liveFirebaseVerified:false`; it is synthetic evidence and cannot substitute
   for genuine protected-hosted authentication evidence.
 - Actual two-tab timing is covered by shared-storage unit simulations; real browser tabs not run.
 - Staging/preview Firebase separation is still owner action; staging account isolation cannot be
-  verified until configured.
+  verified until configured. PR #203's owner-decisions record chooses shared production Firebase
+  for staging, which conflicts with the Mission 48 contract; Mission 48B left the contract
+  unchanged and surfaced the conflict.
 
 ## 6. Owner actions
 
-See `OWNER-ACTIONS.md`: configure separate staging Firebase project, approve synthetic identities,
-run both linking orders and account switching on protected staging, verify UID/data preservation
-and cleanup, and keep physical-device checks open (M42-07).
+See `OWNER-ACTIONS.md`: resolve the shared-Firebase conflict, configure a separate staging
+Firebase project (or approved contract change), approve synthetic identities, run both linking
+orders and account switching on protected staging, verify UID/data preservation and cleanup, and
+keep physical-device checks open (M42-07). Keep the unresolved legacy Amplify URL out of scope
+claims.

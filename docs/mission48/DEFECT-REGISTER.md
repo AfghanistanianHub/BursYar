@@ -2,9 +2,11 @@
 
 - **Baseline SHA:** `ff7f45ac32bf2879ed6b0fa9d79ed7c6c2d47c28`
 - **Implementation/test candidate SHA:** `a23e2db0a174c52a5d728ce1d183f4d98a118098`
-- **Evidence legend:** **PASS** = observed local test result; **NOT RUN** = unavailable or deliberately
-  blocked; **CI NOT RUN** = branch not pushed (deployment safety cannot be confirmed in this
-  workspace).
+- **Mission 48B code candidate / CI:** `c353127664383896e704422373be9fc7ca82a42d`; web checks
+  run `52090281668` and Visual and UX run `52090281646` completed `success`.
+- **Evidence legend:** **PASS** = observed local or CI test result; **NOT RUN** = unavailable,
+  hosted-only, or deliberately blocked; **CI** = GitHub Actions on exact pushed SHA. CI PASS below
+  applies to code candidate `c353127…`; hosted acceptance remains NOT RUN.
 
 Each defect records reproduction, root cause, changed files, implementation, regression tests,
 actual local result, remaining limitation, and owner/provider actions.
@@ -28,8 +30,9 @@ actual local result, remaining limitation, and owner/provider actions.
   including a missing claim`; `verified email and review enrollment never bypass provider policy or
   production isolation`; `unverified password accounts are refused before enrollment and verified
   ones still need the server policy`.
-- **Actual results:** PASS locally as part of `npm run test:mission48` (27/27) and `npm test`
-  (1481 passed, 0 failed).
+- **Actual results:** PASS locally as part of `npm run test:mission48` (27/27) and full `npm test`
+  (1489 passed, 0 failed at `6d04bb8…` content); CI auth-release-gate and verify jobs passed on
+  `c353127…`.
 - **Remaining limitations:** Real Firebase token signature/issuer/audience verification was not
   exercised against hosted staging in Mission 48; deployed backend SHA must be aligned.
 - **Owner/provider actions:** Deploy the reviewed backend at the same candidate SHA before hosted
@@ -60,7 +63,8 @@ actual local result, remaining limitation, and owner/provider actions.
   and recovers after expiry`; updated Mission 22/33 assertions.
 - **Actual results:** PASS in Mission 48 suite (27/27), post-audit focused auth set (103/103), and full `npm test`.
 - **Remaining limitations:** Real hosted Firebase rejection (authorized domain missing) not
-  triggered; `test:mission33-email` browser suite could not launch Chromium (`libglib-2.0.so.0`).
+  triggered. `test:mission33-email` passes locally (58 checks) and in CI emulator job
+  `161067211730` on `c353127…`.
 - **Owner/provider actions:** Add exact staging/production hosts to Firebase Authorized domains and
   continue URL allowlist; run hosted smoke after approval.
 
@@ -127,7 +131,9 @@ actual local result, remaining limitation, and owner/provider actions.
   account` (now also asserts signed-out, `undefined`, empty-object and partial-account cases);
   `late timeout success still renders and account actions bind to the account that started them`.
 - **Actual results:** PASS in Mission 48 suite.
-- **Remaining limitations:** No rendered browser UI verification due missing Chromium libraries.
+- **Remaining limitations:** Rendered browser UI and account-switch paths pass in CI browser
+  and emulator jobs on `c353127…` (mocked/local emulator evidence); hosted staging account
+  switching NOT RUN.
 - **Owner/provider actions:** None for code; perform account-switch check during hosted acceptance.
 
 ## M48-D06 — Late, timed-out, or simultaneous auth operations overwrite sessions
@@ -177,8 +183,9 @@ actual local result, remaining limitation, and owner/provider actions.
   ordering, different account, sign-out, same-account refresh, partial account); emulator suite
   `npm run test:auth-emulator` reports `linking: "merged_by_firebase"` with 40 checks passed.
 - **Actual results:** PASS locally; emulator PASS (`liveFirebaseVerified:false`).
-- **Remaining limitations:** Real Google popup/redirect collision and account chooser not run;
-  browser linking suite `verification/auth-linking-browser.mjs` could not launch Chromium.
+- **Remaining limitations:** Real Google popup/redirect collision and account chooser NOT RUN.
+  Synthetic browser linking suite `verification/auth-linking-browser.mjs` passes locally (36
+  checks) and in CI browser job `161067211433` on `c353127…` after the redirect-remount fix.
 - **Owner/provider actions:** Register exact OAuth redirect handlers; run hosted both-order linking
   checks with approved synthetic identities.
 
@@ -202,9 +209,10 @@ actual local result, remaining limitation, and owner/provider actions.
 - **Regression tests:** `host guidance is exact-host-only, never sends staging or preview to
   production, and declares same-origin auth domains`; rewritten `tests/auth-host.test.js`; env suite
   drift/allowlist checks.
-- **Actual results:** PASS locally; browser `auth-feedback-browser` NOT RUN (missing Chromium libs).
-- **Remaining limitations:** Actual preview deployment hostname and loopback UI behavior not
-  browser-verified; browser script expectations were updated for the new copy/no production link.
+- **Actual results:** PASS locally; `auth-feedback-browser`, `signed-out-browser`, and related
+  auth/visual browser checks pass in CI browser job `161067211433` on `c353127…`.
+- **Remaining limitations:** Hosted preview/staging deployment hostname behavior and genuine
+  provider UI are NOT RUN; browser script expectations cover the new copy/no production link.
 - **Owner/provider actions:** Keep preview/staging protected; never add temporary Vercel hostnames
   to Authorized domains; verify new preview manually once browser tooling is available.
 
@@ -328,8 +336,8 @@ actual local result, remaining limitation, and owner/provider actions.
 - **Regression tests:** `late timeout success still renders and account actions bind to the
   account that started them`; existing mission22/33 wiring tests.
 - **Actual results:** PASS locally in jsdom/unit tests.
-- **Remaining limitations:** Browser dialog interaction and focus restoration NOT RUN (Chromium
-  libraries missing).
+- **Remaining limitations:** Synthetic browser dialog interaction and focus restoration pass in
+  CI browser/emulator jobs on `c353127…`; hosted browser dialog interaction NOT RUN.
 - **Owner/provider actions:** Repeat close/reopen and late-success flow during hosted browser
   acceptance.
 
@@ -346,16 +354,21 @@ actual local result, remaining limitation, and owner/provider actions.
   `tests/mission48-auth-reliability.test.js`, `tests/mission48-environment.test.js`.
 - **Implementation:** Added `validate:auth-env` and `test:mission48` scripts; `web-checks.yml`
   runs validator in verify step and adds dedicated `auth-release-gate` job running validator,
-  Mission 48 suite, and authentication node tests. CI workflow is configured but not executed.
+  Mission 48 suite, and authentication node tests. The workflow ran on the isolated candidate
+  branch after protected-preview-only behavior was verified.
 - **Regression tests:** environment suite asserts CI has the dedicated Mission 48 job and scripts
   exist; Mission 48 suite 27 tests.
 - **Actual results:** Local `npm run test:mission48` PASS 27/27; `npm run validate:auth-env` PASS
-  113 checks. **CI NOT RUN** — see below.
-- **Remaining limitations:** GitHub Actions run IDs/conclusions do not exist because the branch was
-  not pushed; branch protection and required checks could not be verified.
-- **Owner/provider actions:** Before pushing, confirm the repository/Vercel Git integration can
-  only create a protected preview (never auto-deploy production). Then push, record exact CI run
-  IDs on the candidate SHA, and require all jobs green.
+  113 checks. **CI PASS on `c353127…`:** web checks run `52090281668` (`verify`
+  `161067211521`, `auth-release-gate` `161067211459`, `browser` `161067211433`, `emulator`
+  `161067211730`, `scan-webkit` `161067211400`, and others all `success`) and Visual/UX run
+  `52090281646` `success`.
+- **Remaining limitations:** Branch protection / required-check configuration was not re-queried;
+  CI green does not replace independent review or hosted acceptance. Prior candidate SHAs
+  `1f5146f…` and `6d04bb8…` had failed intermediate runs, fixed in `c353127…`.
+- **Owner/provider actions:** Keep preview protection enabled; resolve the unresolved legacy
+  Amplify URL and the shared-Firebase owner-decision conflict; complete independent review and
+  hosted acceptance prerequisites.
 
 ---
 
@@ -408,8 +421,10 @@ actual local result, remaining limitation, and owner/provider actions.
   account`; `late timeout success still renders and account actions bind to the account that
   started them`; existing Mission 22/27/34 suites in `npm test`.
 - **Actual results:** PASS locally; 5 tests skipped by existing conditional runner, 0 failures.
-- **Remaining limitations:** Real multi-tab browser and private-browsing behavior NOT RUN.
-- **Owner/provider actions:** Include account switching/shared-device checks in hosted acceptance.
+- **Remaining limitations:** Synthetic browser two-tab regression passes in CI browser job
+  `161067211433`; hosted multi-tab, private-browsing, and shared-device behavior NOT RUN.
+- **Owner/provider actions:** Include hosted account switching/shared-device checks in Phase 14
+  after resolving the shared-Firebase conflict.
 
 ### M48-R04 — Mission 42 OCR/eligibility coordination without regression
 
@@ -417,17 +432,21 @@ actual local result, remaining limitation, and owner/provider actions.
 - **Reproduction/risk:** Any change to OCR or eligibility unknown semantics could invalidate the
   independent OCR clearance tied to `ff7f45a…`.
 - **Root cause (historical):** Mission 42 open items remain outside Mission 48 scope.
-- **Changed files:** None in OCR pipeline, eligibility rules, Admin Studio, or Research Studio.
-  Registry reconciliation only updates `docs/TRANSLATION-REVIEW.json` and generated Mission 31
-  worksheets for Mission 48 strings.
-- **Implementation:** No OCR redesign, no unknown-semantics weakening. OCR unit/regression tests
-  run inside `npm test`; browser OCR suites unavailable in this VM.
+- **Changed files:** None in OCR pipeline by Mission 48; PR #203's independent fixes
+  (`engine/deterministic.js` C42-09 fix `38beaa1…`, flaky stalled-OCR test fix `1596fef…`) were
+  preserved by merge commit `fea5e24…`. Registry reconciliation only updates
+  `docs/TRANSLATION-REVIEW.json` and generated Mission 31 worksheets for Mission 48 strings.
+- **Implementation:** No OCR redesign by Mission 48, no unknown-semantics weakening. C42-09 fix
+  from PR #203 is present; M42-01–06 second review found no blocker. OCR unit/regression tests run
+  inside `npm test`; OCR browser suites run in CI.
 - **Regression tests:** Full `npm test` includes Mission 24/41/42 journal, OCR language, damage,
-  JPEG guard, and uncertain-evidence unit tests; all pass.
-- **Actual results:** Local unit coverage PASS; browser OCR suites NOT RUN (Chromium libraries
-  absent). Translation registry audit PASS (401 pending, 0 drift).
-- **Remaining limitations:** C42-09 uncertain evidence, multilingual conflicting GPA feedback,
-  JPEG dimension guard edge, translation human review, and M42-07 physical-device verification
-  remain open. OCR clearance stays tied to `ff7f45a…` until focused independent recheck.
+  JPEG guard, and uncertain-evidence unit tests; all pass. CI browser job runs Mission 38/39/40/
+  41/42 + transcript/table OCR regressions, document OCR integration, and scan-webkit Mission 40.
+- **Actual results:** Local unit coverage PASS; CI on `c353127…` PASS (browser `161067211433`,
+  scan-webkit `161067211400`); translation registry audit PASS (401 pending, 0 drift).
+- **Remaining limitations:** Multilingual conflicting GPA feedback, JPEG dimension guard edge,
+  translation human review, and M42-07 physical-device verification remain open. Independent OCR
+  clearance stays tied to `ff7f45a…` until a focused independent recheck.
 - **Owner/provider actions:** Keep OCR clearance tied to original SHA; schedule focused recheck for
-  any candidate that changes the pipeline; retain M42-07 as open.
+  any candidate that changes OCR/eligibility content; retain M42-07 as open; resolve shared
+  Firebase conflict and legacy Amplify URL before hosted acceptance.

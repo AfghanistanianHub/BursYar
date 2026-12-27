@@ -2,7 +2,10 @@
 
 - **Baseline SHA:** `ff7f45ac32bf2879ed6b0fa9d79ed7c6c2d47c28`
 - **Implementation/test candidate SHA:** `a23e2db0a174c52a5d728ce1d183f4d98a118098`
-- **Status:** no cloud/Firebase/Vercel/Render/DNS/production setting was changed. All items below
+- **Mission 48B code candidate / CI:** `c353127664383896e704422373be9fc7ca82a42d`; web checks run
+  `52090281668` and Visual and UX run `52090281646` completed `success`; Vercel Preview Comments
+  passed. Documentation commit CI run ID is reported in the final coordinator message.
+- **Status:** no cloud/Firebase/Vercel/Render/AWS/DNS/production setting was changed. All items below
   require owner action or owner approval. Never paste passwords, private tokens, OAuth credentials,
   or email action links into chat.
 
@@ -10,21 +13,32 @@
 
 ### OA-01 — Confirm protected-preview-only deployment behavior before any push
 
-- **Why:** Mission 48 branch is not pushed because the workspace cannot verify that automatic
-  deployment can only create a protected preview. Pushing without that confirmation violates the
-  strict constraint.
-- **Action:** In Vercel/GitHub, confirm the BursYar project's Git integration cannot auto-deploy
-  this branch to production, preview deployments remain protected, and production deploys only from
-  the approved production branch. Confirm no unprotected preview URL can be treated as authorized.
-- **Done when:** Owner confirms protected-preview-only behavior in writing/workspace; then push
-  `freebuff/bff9ce68e1ab45694c2ac88c` (or authorized equivalent), record exact CI run IDs and require
-  all jobs green on the exact SHA before hosted work.
-- **Evidence:** currently CI NOT RUN; no run IDs.
+- **Status:** push safety verified for the isolated candidate branch on 2026-12-27. The coordinator
+  confirmed AWS Amplify Gen 3 preview push/PR triggers are disabled, preview access control is
+  enabled for ALL_DEPLOYMENTS with IAM Identity Center restricted to BursYar-Preview-Reviewers,
+  production is unchanged, and one historical Amplify URL remains unresolved. Recorded Vercel
+  facts: production branch `main`, staging bound to `work/mission34-public-beta-readiness`, branch
+  pushes create protected previews.
+- **Evidence:** before/after live probes show `bursyar.amplify.app` serving production build
+  `c0b52e95…`; the unresolved legacy URL `https://pr-155-gaz4--bursyar.amplify.app/` still serves
+  old build `7a3bb729…` (not claimed secure); two other preview URLs return HTTP 403; no Amplify
+  check run was created for the pushes; Vercel production, staging, and PR #203 preview return
+  HTTP 302 to Vercel SSO. Vercel MCP required sign-in, so no fresh Vercel API query was possible.
+  CI on code candidate `c353127…`: runs `52090281668` and `52090281646` passed.
+- **Remaining owner action:** resolve or remove the unresolved legacy Amplify URL; keep all
+  deployment protection enabled. Do not claim all legacy URLs are secured.
+- **Historical note:** the branch was not pushed earlier because deployment safety was not yet
+  confirmed; it was pushed only after the coordinator's verification above.
 
 ### OA-02 — Provide a separate staging/review Firebase project
 
 - **Why:** staging and preview are `owner_action_required` with `firebaseProjectId:null` /
   `firebaseAuthDomain:null`; they must never share production Firebase/storage.
+- **Unresolved conflict (2026-12-27):** `docs/mission42/OWNER-DECISIONS-2026-12-27.md` (merged
+  from PR #203 history) records the owner choosing to keep the shared production Firebase project
+  `afghanistanian-scholarships` for staging. The Mission 48 isolation contract was not changed
+  (Mission 48B does not modify Firebase configuration). Owner and independent auditor must
+  resolve this conflict before staging Firebase configuration or hosted acceptance.
 - **Action:** Create or select a non-production Firebase project for staging and preview. Register
   exact Authorized domains: `staging.borsiyeh.com` (staging) and no temporary `*.vercel.app`
   hostnames. For protected previews, either use this review project or leave Firebase unconfigured
@@ -93,9 +107,14 @@
 
 ### OA-07 — Independent review and CI gate
 
-- **Action:** Review `docs/mission48/*` and the candidate commit; resolve or accept audit findings.
-  After OA-01, ensure GitHub Actions run on the exact final candidate SHA and all required jobs
-  (including `auth-release-gate`) pass. Record exact CI run IDs/conclusions and final SHA.
+- **CI status:** PASS on exact code candidate `c353127664383896e704422373be9fc7ca82a42d` — web
+  checks run `52090281668` (all nine jobs, including Chromium, desktop WebKit, Firebase
+  emulators, auth release gate, OCR/browser/localization suites) and Visual and UX run
+  `52090281646` completed `success`; Vercel Preview Comments passed. Exact commits and job IDs
+  are in `INDEPENDENT-AUDIT-HANDOFF.md` and `REGRESSION-RESULTS.md`.
+- **Action:** Independent Claude review of `docs/mission48/INDEPENDENT-AUDIT-HANDOFF.md` and code
+  candidate `c353127…`; resolve or accept audit findings. The documentation commit CI run ID is
+  reported in the final coordinator message.
 
 ### OA-08 — Authorize and run protected staging acceptance
 
@@ -137,10 +156,13 @@
 
 ### OA-13 — Translation/Mission 42 open items
 
-- **Action:** Keep Mission 42 open items tracked: C42-09 uncertain evidence, multilingual
-  conflicting GPA feedback, remaining JPEG dimension guard edge, translation registry human review,
-  and M42-07 physical-device verification. Keep OCR clearance tied to `ff7f45a…` until a focused
-  independent recheck of any changed OCR candidate. Do not redesign OCR in Mission 48.
+- **Action:** Keep Mission 42 open items tracked: multilingual conflicting GPA feedback,
+  remaining JPEG dimension guard edge, translation registry human review, and M42-07
+  physical-device verification. C42-09 was fixed in PR #203 (`38beaa1…`) and preserved by merge
+  commit `fea5e24…`; the flaky stalled-OCR test was fixed in `1596fef…` and M42-01–06 second review
+  found no blocker. Independent OCR clearance remains tied to `ff7f45a…`; a focused independent
+  recheck is still needed before relying on that clearance for changed OCR/eligibility content.
+  Mission 48 did not redesign OCR.
 
 ## D. Environment secrets handling
 
@@ -152,13 +174,13 @@
 
 ## Owner sign-off checklist
 
-- [ ] OA-01 protected-preview-only confirmed before push
-- [ ] OA-02 separate staging/review Firebase project in contract
+- [x] OA-01 protected-preview-only push verified (CI runs `52090281668`, `52090281646`; unresolved legacy Amplify URL remains owner follow-up)
+- [ ] OA-02 separate staging/review Firebase project in contract (shared-Firebase conflict must be resolved)
 - [ ] OA-03 Vercel env configured per environment
 - [ ] OA-04 staging auth rewrites + Firebase Authorized domains/OAuth settings
 - [ ] OA-05 staging Render/storage aligned; protection enabled
 - [ ] OA-06 synthetic identities/test inboxes approved
-- [ ] OA-07 independent review + CI green on exact SHA
+- [ ] OA-07 independent review complete (CI green on code candidate `c353127…`)
 - [ ] OA-08 hosted staging acceptance 30 rows executed or explicitly NOT RUN
 - [ ] OA-09 production activation decision (not yet)
 - [ ] OA-10 planned public domains remain inactive

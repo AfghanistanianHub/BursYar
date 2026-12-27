@@ -2,6 +2,8 @@
 
 - **Baseline SHA:** `ff7f45ac32bf2879ed6b0fa9d79ed7c6c2d47c28`
 - **Candidate SHA:** `a23e2db0a174c52a5d728ce1d183f4d98a118098`
+- **Mission 48B code candidate / CI:** `c353127664383896e704422373be9fc7ca82a42d`; web checks
+  run `52090281668` and Visual and UX run `52090281646` completed `success`.
 - **Live Google OAuth status: NOT RUN.** No real Google account, Firebase project, or hosted
   staging deployment was used. The local Auth emulator uses a synthetic Google credential, not
   Google's OAuth servers.
@@ -55,7 +57,7 @@ for production/staging contract targets:
 | Redirect fallback / restoration | Same-origin auth handler in production contract; redirect outcome restoration handled on load | Environment validator tests pin rewrites/CSP/host routing; source wiring tests | NOT RUN |
 | Network interruption / slow connections | Timeout copy (`timeout`), operation gate holds until settlement, no duplicate operations | `new sign-in failure copy...`; operation gate test; busy/timeout mappings | NOT RUN in browser |
 | Browser privacy restrictions / third-party storage blocking | Same-origin auth handler proxy; preview/local fail closed/hide Google with host guidance | Contract + validator + host tests | NOT RUN |
-| Mobile Safari / Android Chrome / desktop browsers | Same-origin redirect architecture follows Firebase best practice; no browser-specific hack | No browser execution (Chromium shared libraries missing; WebKit not available) | NOT RUN |
+| Mobile Safari / Android Chrome / desktop browsers | Same-origin redirect architecture follows Firebase best practice; no browser-specific hack | CI Chromium and desktop WebKit synthetic suites passed on `c353127…`; no genuine provider or physical device | NOT RUN |
 
 ## 3. Account linking and UID integrity evidence
 
@@ -82,13 +84,17 @@ The following are **NOT RUN** and cannot be replaced by emulator/mocks/fixtures:
 - Private browsing behavior, mobile Safari, Android Chrome, desktop Firefox/Chrome/Safari/Edge.
 - Staging synthetic Google sign-in/registration.
 - Browser-based verification scripts (`test:auth-browser`, `test:auth-mission22-browser`,
-  `verification/auth-linking-browser.mjs`, `verification/auth-feedback-browser.mjs`) failed to
-  launch Chromium because `libglib-2.0.so.0` is missing in this VM.
+  `verification/auth-linking-browser.mjs`, `verification/auth-feedback-browser.mjs`, signed-out and
+  other auth browser suites) passed in CI on `c353127…` (synthetic/mocked Firebase outcomes; real
+  SDK against the Auth emulator where applicable). These are not genuine Google OAuth evidence.
 
 ## 5. Owner/provider actions before Google OAuth can be marked PASS
 
-1. Approve and configure separate staging/review Firebase project, Authorized domains, OAuth
-   redirect URIs, and Vercel env/rewrites.
+1. Resolve the shared-Firebase conflict (`docs/mission42/OWNER-DECISIONS-2026-12-27.md` records an
+   owner choice to keep production Firebase for staging) against the Mission 48 isolation contract;
+   then approve and configure a separate staging/review Firebase project, Authorized domains,
+   OAuth redirect URIs, and Vercel env/rewrites. Keep the unresolved legacy Amplify URL out of
+   scope claims.
 2. Confirm Vercel preview/staging protection remains enabled.
 3. Approve synthetic identities and real test inboxes; run Phase 14 rows 12–14 and 26–30 on
    `https://staging.borsiyeh.com` only, never production accounts or real student documents.
