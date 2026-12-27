@@ -25,9 +25,10 @@
 - **Current code candidate / verified HEAD:** `c353127664383896e704422373be9fc7ca82a42d`
   (defers consuming the one-shot redirect issue until the account panel is the current mount,
   so a startup remount no longer loses the redirect-collision prompt).
-- **Documentation commit:** the docs-only commit containing this update; obtain its exact SHA
-  with `git log -1 -- docs/mission48`. The code candidate remains `c353127…`; its CI run ID is
-  reported in the Mission 48B final coordinator message.
+- **Documentation commit:** the docs-only commit containing this update (after verified code
+  candidate `c353127…`); obtain its exact SHA with `git log -1 -- docs/mission48`. The
+  documentation commit's own CI run IDs are reported in the Mission 48B final coordinator
+  message; they do not change the verified code candidate `c353127…`.
 - **CI on code candidate `c353127…`:**
   - **BursYar web checks run `52090281668` — completed `success`.** Jobs: `verify` `161067211521`,
     `auth-release-gate` `161067211459`, `trafilatura-integration` `161067211122`,
@@ -176,9 +177,11 @@ change the verification boundary below. No second audit was requested, per the M
     observed.
   - Vercel Preview Comments passed and Vercel commit status was `success` on the candidate;
     protection was not weakened.
-- **Remote refs verified after push:** branch tip `c353127…`; `main` `c0b52e95…`;
-  `work/mission34-public-beta-readiness` `4bfdd76…`; PR #203 head
-  `work/mission41-final-closure` `f092f78…` — all unchanged except the isolated candidate branch.
+- **Remote refs verified after code-candidate push:** branch tip was `c353127…` at that
+  verification snapshot; the later docs-only commit (`docs/mission48` only) moved the branch tip
+  without changing code. `main` `c0b52e95…`; `work/mission34-public-beta-readiness` `4bfdd76…`;
+  PR #203 head `work/mission41-final-closure` `f092f78…` — all unchanged except the isolated
+  candidate branch.
 - **Limit stated plainly:** absence of an Amplify check run plus unchanged live probes supports
   that these pushes did not update the legacy Amplify URL or trigger a public Amplify deployment.
   It is not a claim that the unresolved legacy URL itself is secure.

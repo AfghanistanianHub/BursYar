@@ -21,8 +21,9 @@
   - **Vercel Preview Comments** check `161067375009` passed; Vercel commit status `success`.
   - **Mission 31 localization audit:** not triggered for `c353127…` (no registry/worksheet
     paths changed); prior run `52085450344` on `1f5146f…` was `success`.
-- **Documentation-only commit:** this commit's CI run ID is reported in the Mission 48B final
-  coordinator message; it does not change the verified code candidate `c353127…`.
+- **Documentation-only commit:** the documentation commit's own CI run IDs are reported in the
+  Mission 48B final coordinator message; they do not change the verified code candidate
+  `c353127…`.
 
 ## 1. Local commands and observed results
 
