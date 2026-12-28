@@ -9,7 +9,7 @@
 
 ## Exact implementation candidate
 
-**Implementation SHA:** `c494ba541ab0b803be279e834e3b4ec8df33f3d6`
+**Implementation SHA:** `62f7b1d517cd3d5705f6c153855dc8d1f6d9c6e2`
 
 Commit sequence on the isolated branch:
 
@@ -19,21 +19,36 @@ Commit sequence on the isolated branch:
 | `ceef45fafb49a24527b61c2fbb158382355ce4b0` | Restore v0 story caption size floor; update existing dashboard/public-route browser expectations; refresh benchmark docs |
 | `b4b5853fa7b5c0cc9760bf0cf19dd0b359e9fb75` | Update existing OCR/preview verification wording expectations for M52-18 |
 | `c494ba541ab0b803be279e834e3b4ec8df33f3d6` | Update existing Mission 38 OCR confidence caption expectation; record extra local evidence |
+| `7ce546abe526ef5c489fe9e3a046e56bed2f5e63` | Add the first independent review handoff packet |
+| `62f7b1d517cd3d5705f6c153855dc8d1f6d9c6e2` | Close independent review gaps: visible unverified-account action feedback, bounded runtime retry URL set, honest unknown-probe state, modal refresh alertdialog with focus trap/inert background, pinned translation-registry baseline, aligned validation scope and CLS limitation disclosure |
 
-A final docs-only commit adds this handoff file. It does not change application code, tests, CI configuration or evidence. The PR head CI runs on that final docs-only commit are listed in the PR checks; the implementation SHA above is the verified code candidate.
+A final docs-only commit updates this handoff file with CI run IDs for `62f7b1d`. It does not change application code, tests, CI configuration or evidence. The implementation SHA above is the code candidate.
 
-### CI runs on `c494ba541ab0b803be279e834e3b4ec8df33f3d6` — all success
+### CI runs on `62f7b1d517cd3d5705f6c153855dc8d1f6d9c6e2`
 
 | Workflow | Event | Run ID | Conclusion |
 |---|---|---:|---|
-| BursYar web checks | `push` | [`52226043900`](https://github.com/AfghanistanianHub/BursYar/actions/runs/52226043900) | success (all 11 jobs) |
-| BursYar web checks | `pull_request` | [`52226053243`](https://github.com/AfghanistanianHub/BursYar/actions/runs/52226053243) | success (all 11 jobs) |
-| Visual and UX checks | `push` | [`52226043919`](https://github.com/AfghanistanianHub/BursYar/actions/runs/52226043919) | success |
-| Visual and UX checks | `pull_request` | [`52226053282`](https://github.com/AfghanistanianHub/BursYar/actions/runs/52226053282) | success |
+| BursYar web checks | `pull_request` | [`52230740244`](https://github.com/AfghanistanianHub/BursYar/actions/runs/52230740244) | success (all 11 jobs) |
+| BursYar web checks | `push` | [`52230732675`](https://github.com/AfghanistanianHub/BursYar/actions/runs/52230732675) | failure in `verify` only (`Run npm test` exit 1); the other 10 jobs succeeded, including `browser`, `mission52b`, `emulator`, `auth-webkit` and `scan-webkit` |
+| Visual and UX checks | `pull_request` | [`52230740307`](https://github.com/AfghanistanianHub/BursYar/actions/runs/52230740307) | success |
+| Visual and UX checks | `push` | [`52230732809`](https://github.com/AfghanistanianHub/BursYar/actions/runs/52230732809) | success |
 
-The `BursYar web checks` jobs on `c494ba5` include `verify`, `auth-release-gate`, `emulator` (including `npm run test:mission52b-auth`), the dedicated new `mission52b` job (responsive Chromium, dashboard, document-loss Chromium + low-bandwidth benchmark, artifact upload), `browser` (all existing browser/OCR/PDF suites), `scan-webkit`, `auth-webkit`, `trafilatura-integration`, `docling-integration`, `presidio-integration` and `macos-helper`.
+**CI caveat for `62f7b1d`:** the same SHA passed `verify` (including `npm test`, `test:mission52b`, `test:evaluation`, storage/capacity and `release:check`) on the `pull_request` run `52230740244`. Only the `push` run `52230732675` failed at `npm test`; public job logs do not show the failing test name, and local full `npm test` passed 1549/0/5 (including with `CI=true`). It is recorded as an unexplained one-run failure, not as a pass. The final docs-only head is covered by fresh push and pull_request runs reported on PR #207 and in the review handoff message.
 
-Earlier commit attempts (`e78e893`, `ceef45f`, `b4b5853`) are superseded for CI sign-off: their `browser` job failed on pre-existing browser expectations that needed intentional updates for Mission 52B copy/view changes (`dashboard-browser.mjs`, `public-route-matrix.mjs`, `document-ocr-integration.mjs`/preview wording, `mission38-document-intelligence-browser.mjs`). All those expectations were updated in `ceef45f`, `b4b5853` and `c494ba5`; the `c494ba5` runs above passed.
+The `BursYar web checks` jobs on `62f7b1d` include `verify`, `auth-release-gate`, `emulator` (including `npm run test:mission52b-auth`), the dedicated new `mission52b` job (responsive Chromium, dashboard, document-loss Chromium + low-bandwidth benchmark, artifact upload), `browser` (all existing browser/OCR/PDF suites), `scan-webkit`, `auth-webkit`, `trafilatura-integration`, `docling-integration`, `presidio-integration` and `macos-helper`.
+
+Earlier commit `c494ba5` also had four successful workflow runs (`52226043900`, `52226053243`, `52226043919`, `52226053282`); `62f7b1d` adds the review-gap fixes on top of it. Earlier attempts (`e78e893`, `ceef45f`, `b4b5853`) are superseded for CI sign-off: their `browser` job failed on pre-existing browser expectations that needed intentional updates for Mission 52B copy/view changes (`dashboard-browser.mjs`, `public-route-matrix.mjs`, `document-ocr-integration.mjs`/preview wording, `mission38-document-intelligence-browser.mjs`). All those expectations were updated in `ceef45f`, `b4b5853` and `c494ba5`.
+
+### Independent audit pass fixes
+
+An independent review pass on `7ce546a` named gaps that were then fixed in `62f7b1d`:
+
+- **Auth feedback (M52-03/M52-14):** signed-in unverified users now see the specific resend/check action error visibly inside the verification box (`.bx-auth-verify-feedback`) instead of only in a visually hidden live region; the duplicate generic outcome block stays suppressed. Auth emulator browser scenario asserts the visible feedback in Chromium and WebKit (130/130 checks each).
+- **Refresh dialog accessibility (M52-04):** the destructive refresh prompt is now `role="alertdialog"` with `aria-modal="true"`, an inert page background and a Tab/Shift+Tab focus trap; Escape keeps the keep-working path. Browser checks cover the modal attributes, inert background and both wrap directions in Chromium and WebKit.
+- **Recovery honesty (M52-04):** `runtime-loaders.js` bounds query-busted URLs to 5 variants (`MAX_RUNTIME_RETRY_URLS`), and an `unknown` probe result no longer shows "Connection restored". Unit tests cover both.
+- **Reproducibility and documentation:** the translation registry now uses a pinned baseline (`ede8a74` by default, override with argument or `M52B_BASELINE`), so rerunning it finds the same 138 changed/new strings instead of comparing the committed tree with itself. Responsive docs now state the exact routes, widths and dashboard/auth combinations checked, and the benchmark doc states that CLS/layout-shift stability was not directly instrumented; dashboard/auth surfaces are not claimed in the full eight-width/reflow matrix.
+
+Known maintainability follow-ups (not changed to avoid regression risk; not failed behavior in the requested findings): the late-loaded Mission 52B CSS patches still use some broad `!important` rules, `src/documents.js` still carries superseded English copy values before later override blocks, and several unit/browser checks are source-regex assertions. Independent review may ask for a later refactor; the intermediate benchmark JSON `subagent-integrated-after.json` is retained for traceability.
 
 ## Audit report availability — important limitation
 
@@ -74,21 +89,21 @@ All 24 findings are **FIXED** (24 FIXED, 0 ALREADY FIXED, 0 BLOCKED, 0 OWNER DEC
 
 | Check | Observed result |
 |---|---|
-| Mission 52B unit suites | 40 tests, 40 pass, 0 fail |
-| Full `npm test` | 1546 pass, 0 fail, 5 skipped (includes research freshness) |
+| Mission 52B unit suites | 43 tests, 43 pass, 0 fail |
+| Full `npm test` | 1549 pass, 0 fail, 5 skipped (1554 tests; includes research freshness) |
 | `npm run build` | exit 0; no unresolved runtime URL placeholders |
 | `npm run validate:auth-env` | exit 0 |
 | `npm audit --omit=dev` | exit 0, `found 0 vulnerabilities` |
-| `npm run test:mission52b-localization` | exit 0; 516 pending rows (108 added, 30 refreshed); 230 verified rows; 0 placeholder drift; 0 Pashto Latin digits; Mission 34 review 80 pending |
+| `npm run test:mission52b-localization` | exit 0; pinned baseline `ede8a74` finds 138 changed/new strings; 516 pending rows (108 added, 30 refreshed); rerun preserves all 516 rows; 230 verified rows; 0 placeholder drift; 0 Pashto Latin digits; Mission 34 review 80 pending |
 | Responsive/RTL/reflow | Chromium 559/559, WebKit 559/559 |
-| Document loss prevention | Chromium 53/53, WebKit 53/53 |
-| Auth UX (Auth emulator) | Chromium 4 scenarios/129 checks; WebKit 4 scenarios/129 checks |
+| Document loss prevention | Chromium 56/56, WebKit 56/56 (includes alertdialog inert background, Tab/Shift+Tab focus trap and unknown-probe checks) |
+| Auth UX (Auth emulator) | Chromium 4 scenarios/130 checks; WebKit 4 scenarios/130 checks (includes visible unverified action feedback) |
 | Dashboard geometry | 4 EN/FA/PS combinations, 8 checks, pass |
 | Low-bandwidth benchmark | after 19/19 checks pass (3 runs/condition); baseline 8/10 fail |
 | Existing browser suites | `mission50-csp` 0 violations; `visual-ux-fixes` 345; `mission27` 67; `mission22` 37; `auth-experience` 105 + 24 axe; `mission50-auth` 98; `mission34-public-beta` 88 + 30 axe/0 violations; `auth-linking` 38; `document-production-gate` passed; `public-route-matrix` passed (108 screenshots); `dashboard-browser`, `dashboard-visual`, `document-preview`, `mission25-pdf`, `mission31-erasure`, `mission33-two-tab`, `mission38`, `mission39`, `mission40`, `mission41`, `mission42` OCR language + transcript/table passed locally |
-| Hosted/CI | all `c494ba5` workflow runs listed above succeeded; CI also passed `document-ocr-integration` where local baseline-font OCR behavior differed |
+| Hosted/CI | same-SHA pull_request run `52230740244` and both Visual/UX runs passed; push run `52230732675` failed only in `verify` (`npm test`) with the same code passing that job on the PR run; see CI caveat above. CI also passed `document-ocr-integration` where local baseline-font OCR behavior differed |
 
-Known local-only issue: `verification/document-ocr-integration.mjs` reproduces one Pashto OCR glyph misread (`06-ps-ocr`) in this workspace. The same check failed identically when run from an unmodified baseline `ede8a74` worktree with the same local fonts, so it is not introduced by this branch; CI at `c494ba5` passed the browser job including that suite.
+Known local-only issue: `verification/document-ocr-integration.mjs` reproduces one Pashto OCR glyph misread (`06-ps-ocr`) in this workspace. The same check failed identically when run from an unmodified baseline `ede8a74` worktree with the same local fonts, so it is not introduced by this branch; CI at `c494ba5` passed the browser job including that suite, and `62f7b1d` does not change OCR recognition code or its test.
 
 ## Evidence and screenshots
 
@@ -129,24 +144,26 @@ Benchmark headline (Chromium, 3 repeats, 400 kbit/s cold): first visible text me
 - **Real devices** and **screen readers** were not tested; automated axe/keyboard checks are not manual WCAG conformance or assistive-technology proof.
 - **Hosted authentication/live staging** was not tested; all auth evidence is local Auth emulator/private evidence and must not be described as hosted acceptance.
 - Low-bandwidth timing uses local CDP throttling in Chromium only.
-- Baseline OCR Pashto misread exists in this local environment (reproduced on `ede8a74`); CI on `c494ba5` passed.
-- One parallel local `npm test` run hit a server-startup `ECONNREFUSED` in `tests/mission34-enrollment.test.js`; the test passed alone (7/7) and the full rerun passed 1546/0/5. CI `verify` passed on `c494ba5`.
+- Baseline OCR Pashto misread exists in this local environment (reproduced on `ede8a74`); CI on `c494ba5` passed and `62f7b1d` does not change OCR code.
+- One parallel local `npm test` run hit a server-startup `ECONNREFUSED` in `tests/mission34-enrollment.test.js`; the test passed alone (7/7) and every later full run passed 1549/0/5. CI `verify` passed on `c494ba5`, passed on the same-SHA `pull_request` run `52230740244`, and failed once at `Run npm test` on the `62f7b1d` push run `52230732675`; the failing test name was not available from public logs. The final docs-only head is rechecked by fresh CI runs.
 - Authoritative audit reports were absent from the workspace and were not reviewed.
+- CLS/font-swap layout stability was not directly instrumented; see `LOW-BANDWIDTH-BENCHMARKS.md`.
+- Dashboard and auth surfaces are not part of the full eight-width/reflow matrix; exact checked combinations are listed in `RESPONSIVE-RTL-VALIDATION.md`.
 
 ## Rollback procedure
 
 No cloud, deployment, database or protected-branch change was made, so rollback needs no infrastructure action.
 
 1. **Before any merge (current state):** close draft PR #207 and delete the remote branch `work/mission52b-final-visual-remediation` if the work is rejected. The PR target and `main` are untouched.
-2. **Local/isolated commit rollback on this branch:** revert the Mission 52B commits in reverse order with `git revert c494ba5 b4b5853 ceef45f e78e893` (or reset the isolated branch to `ede8a74` if it is discarded before sharing). Do not push a force update over shared branches.
+2. **Local/isolated commit rollback on this branch:** revert the Mission 52B commits in reverse order with `git revert 62f7b1d 7ce546a c494ba5 b4b5853 ceef45f e78e893` and the final docs-only handoff commit (or reset the isolated branch to `ede8a74` if it is discarded before sharing). Do not push a force update over shared branches.
 3. **If this branch is ever promoted in a later authorized release:** revert the squashed merge commit on the release branch and redeploy the previous approved release artifact through the existing release procedure; no new secrets or data migrations were added.
 4. **Documentation/evidence-only rollback:** removing `docs/mission52b/` returns the packet to clean code state; no application behavior depends on these files.
 
 ## Suggested independent review checklist
 
 - Read `docs/mission52b/DEFECT-CLOSURE.md` against the actual Mission 52 defect register when available (not present here).
-- Review `src/runtime-loaders.js`, `src/stale-build.js`, `src/documents.js` for M52-04 work guards, retry bounds, confirmation-before-refresh and WebKit retry URL behavior.
-- Review `src/sign-in-action.js`, `src/auth-status.js`, `src/mission52b-auth.css`, `src/ltr-isolate.js` for M52-03/05/07/08/14/23 without weakening Mission 48–50 security.
+- Review `src/runtime-loaders.js`, `src/stale-build.js`, `src/documents.js` for M52-04 work guards, bounded retry URLs, unknown-probe handling, modal alertdialog focus trap/inert background, confirmation-before-refresh and WebKit retry URL behavior.
+- Review `src/sign-in-action.js`, `src/auth-status.js`, `src/account-panel.js`, `src/mission52b-auth.css`, `src/ltr-isolate.js` for M52-03/05/07/08/14/23, including visible unverified-account action feedback, without weakening Mission 48–50 security.
 - Review `src/mission52b-public.css`, `src/mission52b-dashboard.css`, `src/dashboard-copy.js`, `src/plan-details.js`, `src/student-dashboard.js` for M52-06/11/12/13/15/16/17/20/22/24 and visual fidelity.
 - Review `docs/mission52b/LOW-BANDWIDTH-BENCHMARKS.md` and JSON for honest reporting and limitations.
 - Confirm pending translation review and owner release boundary before any promotion.
