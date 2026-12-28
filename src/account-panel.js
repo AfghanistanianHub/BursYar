@@ -510,19 +510,20 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
   const issue = await accountAction('takeRedirectIssue').catch(() => null);
   if (issue) {
    const account = root.closest('details');
+   // Any redirect error must be visible after returning from Google, so open
+   // the account dialog for every issue, not only for account linking (C50-01).
+   if (dialog && !dialog.open && account && !account.open) account.open = true;
    if (issue === 'link') {
     memory.mode = 'signIn';
-    if (dialog && !dialog.open && account && !account.open) account.open = true;
    } else {
     // Keep non-link redirect errors in the panel memory too, so a language
     // switch or another remount shows the same message instead of losing it.
     memory.redirectIssue = issue;
-    // M52-03: a failed redirect returns to a closed dialog. Open it so the
-    // student actually sees the rejection beside the sign-in controls.
-    if (dialog && !dialog.open && account && !account.open) account.open = true;
    }
   }
   if (!isCurrentMount()) return;
+  // Do not rebuild a form the student has already started to fill in (C50-02).
+  if (!issue && [...body.querySelectorAll('.bx-auth-form input:not([type="checkbox"])')].some(input => input.value)) return;
   await render({focus: issue === 'link' ? 'password' : undefined});
   if (issue === 'link' && dialog) {
    // Wait for the modal dialog to open, then take focus after the header's

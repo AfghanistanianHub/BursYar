@@ -35,7 +35,7 @@ try {
           export async function getInferenceToken() { throw Error('Unexpected protected request'); }
           export function keepSignedIn() { return false; }
           export function setKeepSignedIn() {}
-          export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export async function getAccountCapability() { return {authenticated:false, enrolled:false, enrollment:'closed_pilot'}; }
+          export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export function identityEndsSession(){return false;} export async function getAccountCapability() { return {authenticated:false, enrolled:false, enrollment:'closed_pilot'}; }
           export async function signIn() { throw Error('Firebase sign-in is not configured'); }`
       }));
       await page.goto(base + '/#dashboard/saved');
@@ -60,7 +60,7 @@ try {
     export async function getInferenceToken() { throw Error('signed out'); }
     export function keepSignedIn() { return false; }
     export function setKeepSignedIn() {}
-    export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export async function getAccountCapability() { return {authenticated:false, enrolled:false, enrollment:'closed_pilot'}; }
+    export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export function identityEndsSession(){return false;} export async function getAccountCapability() { return {authenticated:false, enrolled:false, enrollment:'closed_pilot'}; }
     export async function signIn() {}`}));
   await page.goto(base + '/#/prepare');
   // Visual audit M7: signed out, the save/load/delete rows are hidden (the

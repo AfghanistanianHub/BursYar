@@ -404,6 +404,11 @@ export async function onAuthChange(callback){
 // failure keeps it for offline recovery and lets the server decide on the next
 // private request.
 const SESSION_ENDING_CODES=new Set(['auth/user-disabled','auth/user-not-found','auth/user-token-expired','auth/invalid-user-token','auth/token-revoked','auth/user-mismatch','auth/requires-recent-login']);
+// A late background answer applies only to the exact account that was checked:
+// a disabled answer for account A must never sign out account B (C50-03).
+export function identityEndsSession(error,checkedUser,currentUser){
+ return SESSION_ENDING_CODES.has(error?.code)&&currentUser===checkedUser;
+}
 export async function recheckIdentity(){
  const {auth,sdk}=await getSession();
  const user=auth.currentUser;
@@ -413,7 +418,7 @@ export async function recheckIdentity(){
   await sdk.getIdToken(user,true);
   return summary(auth.currentUser);
  }catch(error){
-  if(SESSION_ENDING_CODES.has(error?.code)){
+  if(identityEndsSession(error,user,auth.currentUser)){
    pendingGoogleLink.clear();redirectIssue=null;
    await sdk.signOut(auth).catch(()=>{});
    return null;

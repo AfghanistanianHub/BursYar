@@ -306,6 +306,10 @@ export function createEmailDeliveryGuard({storage = browserStore, now = () => Da
      const retryAfter = setCooldown(action, email, wait);
      throw Object.assign(error, {retryAfter, retryAfterMs: Math.max(0, retryAfter - now())});
     }
+    // Equal cooldown for known and unknown addresses (C50-04): without
+    // enumeration protection an unknown address answers user-not-found and
+    // must not reveal itself by skipping the waiting time.
+    if (code === 'auth/user-not-found') setCooldown(action, email, cooldownMs);
     throw error;
    } finally {
     clearLease(key, owner);

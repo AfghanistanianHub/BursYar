@@ -74,7 +74,7 @@ const mk = async (email, {verified = true, claim = false} = {}) => {
 const providerIds = async uid => (await admin.getUser(uid)).providerData.map(provider => provider.providerId).sort().join('+');
 const redirectEv = (email, error = null) => ({type: 'signInViaRedirect', eventId: `r${Math.random()}`, urlResponse: 'http://localhost', sessionId: 's', postBody: `id_token=${idt(email)}&providerId=google.com`, tenantId: null, error});
 
-async function open({language = 'en', viewport = viewportDesktop, context = null} = {}) {
+async function open({language = 'en', viewport = viewportDesktop, context = null, delayFirebaseMs = 0} = {}) {
  const state = {redirectEvent: null, redirectNext: null, handlerUrl: null, hooks: {}, counts: {}, errors: [], language};
  const ctx = context ?? await browser.newContext({viewport, deviceScaleFactor: 1});
  state.context = ctx;
@@ -102,6 +102,12 @@ async function open({language = 'en', viewport = viewportDesktop, context = null
   if (hook && route.request().method() === 'POST' && await hook(route, state.counts[name])) return;
   await route.continue().catch(() => {});
  });
+ if (delayFirebaseMs > 0) {
+  await page.route(/\/node_modules\/\.vite\/deps\/firebase/, async route => {
+   await wait(delayFirebaseMs);
+   await route.continue().catch(() => {});
+  });
+ }
  await page.goto(url + '/#top');
  await page.waitForFunction(() => document.querySelector('.site details.account .bx-auth-body, #account-controls .bx-auth-primary'));
  state.dlg = page.locator('.site details.account .account-dialog');
@@ -247,8 +253,8 @@ scenario('REDIRECT_ISSUES: redirect success, collision, disabled and unauthorize
  check(await providerIds(owner.uid) === 'google.com+password', 'redirect collision added Google to the password account');
  await r2.context.close();
 
- // R3: disabled account redirect error must be displayed, not swallowed.
- const r3 = await open();
+ // R3: disabled account redirect error must be displayed and visible on a phone, not swallowed.
+ const r3 = await open({viewport: viewportMobile});
  await r3.openDlg();
  r3.hooks.signInWithIdp = async route => {
   await route.fulfill({status: 400, contentType: 'application/json', headers: cors, body: JSON.stringify({error: {code: 400, message: 'USER_DISABLED'}})});
@@ -258,6 +264,9 @@ scenario('REDIRECT_ISSUES: redirect success, collision, disabled and unauthorize
  await r3.page.waitForFunction(expected => document.querySelector('#account-controls [role=status]')?.textContent?.trim() === expected, signInFeedback.en.disabled, {timeout: 6000}).catch(() => {});
  const disabledStatus = await r3.status();
  check(disabledStatus === signInFeedback.en.disabled, `disabled redirect error is shown ("${disabledStatus}")`);
+ const disabledPanel = await r3.panel();
+ check(disabledPanel.dialogOpen, 'disabled redirect error opens the account dialog on a phone');
+ check(await r3.page.locator('.site details.account .account-dialog [role=status]').first().isVisible(), 'disabled redirect error status is visible on a phone');
  // A language switch remounts the panel; the same error must still be shown in Dari.
  await r3.page.evaluate(() => {
   const select = [...document.querySelectorAll('select')].find(node => [...node.options].some(option => option.value === 'fa'));
@@ -614,6 +623,29 @@ scenario('SLOW_NETWORK: a sign-in answer after the 20s timeout still settles the
  for (let i = 0; i < 30 && (await s.uid())?.uid !== user.uid; i++) await wait(300);
  check((await s.uid())?.uid === user.uid, 'late Firebase sign-in answer still signs the student in');
  check((await s.panel()).signedInUi, 'late success updates the account UI');
+ await s.context.close();
+});
+
+// ---------- C50-02: delayed Firebase start keeps typed registration input ----------
+
+scenario('C50_02: registration form input survives delayed Firebase initialization', async () => {
+ const s = await open({delayFirebaseMs: 2500});
+ await s.openDlg();
+ await s.page.locator('#account-controls [data-mode="create"]').first().click();
+ await s.page.locator('#account-controls input[name="givenName"]').fill('Slow');
+ await s.page.locator('#account-controls input[name="email"]').fill('m50-slow-start@example.test');
+ await s.page.locator('#account-controls input[name="password"]').fill(password);
+ await wait(4000);
+ const form = await s.page.evaluate(() => ({
+  mode: document.querySelector('#account-controls .bx-auth-form')?.dataset.mode ?? null,
+  givenName: document.querySelector('#account-controls input[name="givenName"]')?.value ?? null,
+  email: document.querySelector('#account-controls input[name="email"]')?.value ?? null,
+  password: document.querySelector('#account-controls input[name="password"]')?.value ?? null
+ }));
+ check(form.mode === 'create', `delayed Firebase start keeps the create form (${form.mode})`);
+ check(form.givenName === 'Slow', 'delayed Firebase start keeps the typed given name');
+ check(form.email === 'm50-slow-start@example.test', 'delayed Firebase start keeps the typed email');
+ check(form.password === password, 'delayed Firebase start keeps the typed password');
  await s.context.close();
 });
 

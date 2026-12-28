@@ -956,9 +956,12 @@ onAuthChange(user=>{
   capabilityRequest++;
   clearTimeout(capabilitySlowTimer);
   resetAuthStatus();
-  resetAccountPanelMemory();
+  // Only a real sign-out clears the remembered form state (C50-02).
+  if(wasSignedIn)resetAccountPanelMemory();
  }
- renderAccountControls();
+ // The first signed-out answer changes nothing the open form shows: keep what the student already typed.
+ const typing=first&&!signedIn&&[...document.querySelectorAll('#account-controls .bx-auth-form input:not([type="checkbox"])')].some(input=>input.value);
+ if(!typing)renderAccountControls();
  // Signing in must not throw away the work in progress: only send the user to
  // the dashboard from the landing page, not from a section they are using.
  if(signedIn&&!wasSignedIn&&(!location.hash||location.hash==='#top'))location.hash='#dashboard';

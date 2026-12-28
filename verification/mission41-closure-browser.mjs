@@ -73,7 +73,7 @@ export async function extractDocumentText(file,options={}){
    {page:2,method:'ocr',confidence:95,lowConfidenceLines:[],warnings:[],preprocessing:[],orientationDegrees:0,pageType:'certificate',chosenPsm:'default',attempts:[{psm:'default',confidence:95,chars:p2.length}],status:'ok',preview:png}
   ],warnings:[],retries:1}};
 }`;
-const authMock = user => `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{}};export async function getInferenceToken(){return ${JSON.stringify(user)};}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:"pilot"};}`;
+const authMock = user => `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{}};export async function getInferenceToken(){return ${JSON.stringify(user)};}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export function identityEndsSession(){return false;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:"pilot"};}`;
 
 const vite = await createServer({server: {host: '127.0.0.1', port: 0}, logLevel: 'silent'});
 await vite.listen();

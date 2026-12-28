@@ -41,7 +41,8 @@
   resolve this conflict before staging Firebase configuration or hosted acceptance.
 - **Action:** Create or select a non-production Firebase project for staging and preview. Register
   exact Authorized domains: `staging.borsiyeh.com` (staging) and no temporary `*.vercel.app`
-  hostnames. For protected previews, either use this review project or leave Firebase unconfigured
+  hostnames. For protected previews, configure this review project and mark preview active;
+  an unconfigured preview fails closed at the build guard.
   (offline features only; Google hidden).
 - **Contract update:** In `config/auth-environments.json`, set staging `firebaseProjectId`,
   `firebaseAuthDomain`, status `active`, and aligned preview values (keep preview `origin:null`,
@@ -73,10 +74,12 @@
     `VITE_AUTH_AUTHORIZED_HOSTS=staging.borsiyeh.com`,
     `VITE_PUBLIC_SITE_URL=https://staging.borsiyeh.com`, staging `VITE_FIREBASE_*`,
     `BURSYAR_ORIGIN=https://staging.borsiyeh.com`, `FIREBASE_PROJECT_ID=<staging project>`,
-    `FIREBASE_WEB_API_KEY=<staging project web API key>` (staging Render backend too);
+    `FIREBASE_WEB_API_KEY=<staging project web API key>` (staging Render backend too),
+    `RENDER_EXTERNAL_URL=https://bursyar-release-review.onrender.com`,
+    `BURSYAR_REVIEW_PILOT_UIDS_JSON=<bounded unique synthetic review UID JSON array>`;
   - preview: `VITE_AUTH_ENVIRONMENT=preview`, `VITE_AUTH_HANDLER_MODE=firebase-hosted` (or
-    same-origin only if review handler rewrites are verified), review Firebase config or unset, no
-    temporary authorized host.
+    same-origin only if review handler rewrites are verified), review Firebase config required and
+    preview active (an unconfigured preview fails closed), no temporary authorized host.
 - **Do not** put production Firebase config in staging/preview.
 
 ### OA-04 — Add host-scoped staging auth handler rewrites and Firebase OAuth/action settings

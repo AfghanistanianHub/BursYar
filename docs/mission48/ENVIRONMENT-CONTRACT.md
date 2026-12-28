@@ -17,7 +17,7 @@
 | Authorized hosts | `bursyar.vercel.app` only | `staging.borsiyeh.com` only | none; temporary `*.vercel.app` never trusted | `localhost`, `127.0.0.1` | none until activated |
 | Firebase project | `afghanistanian-scholarships` | **null (owner action)** | **null (owner action)** | `demo-bursyar` | `afghanistanian-scholarships` declared, inactive |
 | Firebase authDomain | `afghanistanian-scholarships.firebaseapp.com` | **null (owner action)** | **null (owner action)** | `127.0.0.1:9099` | same project declared, inactive |
-| Auth handler mode | `same-origin` | `same-origin` (contract; project pending) | `firebase-hosted` (Google hidden when unconfigured) | `firebase-hosted` (emulator only) | not active |
+| Auth handler mode | `same-origin` | `same-origin` (contract; project pending) | `firebase-hosted` (not deployable until configured) | `firebase-hosted` (emulator only) | not active |
 | Backend URL | `https://bursyar-api.onrender.com` | `https://bursyar-release-review.onrender.com` | `https://bursyar-release-review.onrender.com` | `http://127.0.0.1:8787` | not declared |
 | Storage scope | `production` | `review` | `review` | `local` | not declared |
 | Enrollment | `closed_pilot`, `reviewEnrollment:false` | `closed_pilot`, review enrollment allowed by backend policy | `closed_pilot`, no review enrollment in contract | `closed_pilot` | not declared |
@@ -75,7 +75,10 @@ and independent auditor must resolve the conflict before staging activation.
   `VITE_AUTH_AUTHORIZED_HOSTS=staging.borsiyeh.com`,
   `VITE_PUBLIC_SITE_URL=https://staging.borsiyeh.com`, staging `VITE_FIREBASE_*`,
   `BURSYAR_ORIGIN=https://staging.borsiyeh.com`, `FIREBASE_PROJECT_ID=<staging project>`,
-  `FIREBASE_WEB_API_KEY=<staging project web API key>` for the staging backend account check.
+  `FIREBASE_WEB_API_KEY=<staging project web API key>` for the staging backend account check,
+  `RENDER_EXTERNAL_URL=https://bursyar-release-review.onrender.com` and
+  `BURSYAR_REVIEW_PILOT_UIDS_JSON=<bounded unique synthetic review UID JSON array>`;
+  the last two are required by staging deployment validation.
 - Vercel auth rewrites for staging host must target the staging Firebase project handler and
   `/__/firebase/init.json`, never production. Validator currently requires staging contract active
   and separate; deployment validation fails until configured.
@@ -89,8 +92,10 @@ and independent auditor must resolve the conflict before staging activation.
 - No stable host; `origin: null`, `continueUrlBase: null`, `authorizedHosts: []`.
 - Never add temporary `*.vercel.app` hostnames to Firebase Authorized domains,
   `VITE_AUTH_AUTHORIZED_HOSTS`, or the contract.
-- Use the separate review Firebase project (same as staging) or leave Firebase unconfigured; Google
-  sign-in is disabled in contract (`googleSignIn:false`) and email-only when configured.
+- Preview is `owner_action_required` and has no Firebase project. The validator fails closed for
+  every preview build until the separate review Firebase project (same as staging) is configured
+  and preview is marked active. An unconfigured preview cannot pass the build guard.
+- Google sign-in is disabled in contract (`googleSignIn:false`) and email-only when configured.
 - Preview hostnames route to the review backend/storage; Vercel protection stays on.
 
 ### Local (`localhost` / `127.0.0.1`)
@@ -100,6 +105,7 @@ and independent auditor must resolve the conflict before staging activation.
 - `VITE_AUTH_HANDLER_MODE=firebase-hosted`; loopback continue URLs allowed only in emulator mode
   (`allowLoopback`); live builds omit loopback continue URLs.
 - A production build never connects to an emulator; validator fails if local points at production.
+- `VITE_AUTH_ENVIRONMENT=local` is refused in hosted Vercel (`VERCEL=1`) and Render (`RENDER`) builds.
 
 ### Planned public domains (`borsiyeh.com`, `www.borsiyeh.com`, `borsiyeh.org`)
 
@@ -138,9 +144,12 @@ Deployment mode (`--env <name>`) additionally checks deployment environment vari
 `VITE_AUTH_HANDLER_MODE`, `VITE_PUBLIC_SITE_URL`, `VITE_AUTH_AUTHORIZED_HOSTS`,
 `VITE_FIREBASE_API_KEY` presence without value, `BURSYAR_ORIGIN`, `FIREBASE_PROJECT_ID`,
 `FIREBASE_WEB_API_KEY` presence without value), matching
-contract values, and build/storage/enrollment isolation. `npm run build` (`scripts/build.mjs`) runs
-the static checks always and this deployment validation whenever `VERCEL=1` or
-`VITE_AUTH_ENVIRONMENT` is set; it stops the build before Vite on any failure.
+contract values, and build/storage/enrollment isolation. A hosted Vercel build (`VERCEL=1`) refuses
+`local` and requires the declared environment to match `VERCEL_ENV` (`production`, `preview`,
+`development` or `staging`); a hosted Render build (`RENDER` present) requires a valid non-local
+`VITE_AUTH_ENVIRONMENT`. `npm run build` (`scripts/build.mjs`) runs the static checks always and
+this deployment validation whenever `VERCEL=1`, `RENDER` is present or `VITE_AUTH_ENVIRONMENT` is
+set; it stops the build before Vite on any failure.
 
 ## 4. Observed local validator results (2026-12-27)
 

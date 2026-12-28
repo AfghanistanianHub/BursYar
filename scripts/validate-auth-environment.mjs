@@ -173,7 +173,7 @@ export function validateContract(contract) {
  const previewDomain = preview.firebaseAuthDomain ?? null;
  if (previewProject === null && previewDomain === null) {
   add(preview.status === 'owner_action_required', 'preview records owner action while its non-production Firebase project is unconfigured');
-  ownerActions.push('preview: point preview builds at the separate review Firebase project, or leave Firebase unconfigured (owner action).');
+  ownerActions.push('preview: configure the separate review Firebase project and mark preview active before a preview build can pass (owner action).');
  } else {
   add(PROJECT_ID.test(String(previewProject ?? '')), 'preview Firebase project ID is valid when configured');
   add(previewDomain === `${previewProject}.firebaseapp.com`, 'preview authDomain is the exact handler domain for its own project');
@@ -247,6 +247,19 @@ function checkReviewUidList(add, source, key) {
  }
 }
 
+// Vercel reports the deployment level in VERCEL_ENV. A hosted build must name
+// the matching contract environment; a declaration cannot relabel a production
+// deployment as preview/local (or a preview deployment as production) to avoid
+// required configuration or to publish the wrong project.
+export function vercelEnvironmentForLevel(level) {
+ const value = String(level ?? '').trim().toLowerCase();
+ if (value === 'production') return 'production';
+ if (value === 'preview') return 'preview';
+ if (value === 'development') return 'local';
+ if (value === 'staging') return 'staging';
+ return null;
+}
+
 export function validateDeployment({ contract, environment, env = process.env }) {
  const { checks, failures, ownerActions, add } = failureCollector();
  const name = String(environment ?? '').trim().toLowerCase();
@@ -259,6 +272,26 @@ export function validateDeployment({ contract, environment, env = process.env })
  const productionHost = String(contract.productionHost).toLowerCase();
  const source = env ?? {};
  add(typeof spec.environment === 'string', `${name} declares its environment kind`);
+ const isVercelBuild = String(source.VERCEL ?? '') === '1';
+ const isRenderBuild = Boolean(String(source.RENDER ?? '').trim()) && String(source.RENDER).trim().toLowerCase() !== 'false';
+ const isHostedBuild = isVercelBuild || isRenderBuild;
+ if (isHostedBuild) {
+  // Hosted builds must never use the loopback emulator environment (C50-05).
+  add(name !== 'local', 'local environment is refused in hosted Vercel or Render builds');
+  if (isVercelBuild) {
+   const level = String(source.VERCEL_ENV ?? '').trim().toLowerCase();
+   if (!level) {
+    add(false, 'VERCEL_ENV is required for a Vercel deployment build');
+   } else {
+    const expected = vercelEnvironmentForLevel(level);
+    if (!expected) add(false, `VERCEL_ENV ${level} is not a reviewed deployment environment`);
+    else add(name === expected, `VITE_AUTH_ENVIRONMENT matches VERCEL_ENV (${level})`);
+   }
+  }
+  if (isRenderBuild && !String(source.VITE_AUTH_ENVIRONMENT ?? '').trim()) {
+   add(false, 'VITE_AUTH_ENVIRONMENT is required for a hosted Render build');
+  }
+ }
 
  if (spec.firebaseProjectId === null || spec.firebaseAuthDomain === null) {
   add(false, `${name} Firebase project and authDomain are configured in the contract (owner action required)`);

@@ -23,8 +23,10 @@
 | `FIREBASE_WEB_API_KEY` | Vercel build validation and Render backend | Web API key for the same project. Declared `sync: false` in `render.yaml`; value must be set by the owner and never committed. |
 | `BURSYAR_STORAGE_SCOPE` | Render backend | `production` for production; `review` for staging/preview. |
 | `BURSYAR_ENROLLMENT_MODE` | Render backend | `closed_pilot` for production and staging unless separately approved. |
+| `RENDER_EXTERNAL_URL` | Staging deployment validation and Render review backend | Must equal `https://bursyar-release-review.onrender.com`; required by staging validation. |
+| `BURSYAR_REVIEW_PILOT_UIDS_JSON` | Staging deployment validation and Render review backend | Bounded unique JSON array of synthetic review UIDs (at most 100, no wildcard, no duplicates); required by staging validation and never set in production. |
 
-The deployment guard fails closed with variable names only when a value is missing or malformed. It never invents a credential and never prints a secret value. The backend verifier also fails closed when `FIREBASE_WEB_API_KEY` is absent: it cannot check the active provider, so it refuses authenticated requests instead of accepting an unchecked session.
+The deployment guard fails closed with variable names only when a value is missing or malformed. It never invents a credential and never prints a secret value. A hosted Vercel build refuses `VITE_AUTH_ENVIRONMENT=local` and requires the declared environment to match `VERCEL_ENV` (`production`, `preview`, `development` or `staging`), so a production deployment cannot be relabelled as preview or local to skip required values. A hosted Render build (`RENDER` present) also runs the deployment guard and fails closed without a valid non-local `VITE_AUTH_ENVIRONMENT`. The backend verifier also fails closed when `FIREBASE_WEB_API_KEY` is absent: it cannot check the active provider, so it refuses authenticated requests instead of accepting an unchecked session.
 
 ## 2. Firebase Authentication settings
 
@@ -45,8 +47,8 @@ The deployment guard fails closed with variable names only when a value is missi
 
 ### Preview
 
-- **Owner action open:** either use the separate review Firebase project (same as staging) or leave Firebase unconfigured so only local/offline features render.
-- Temporary preview hosts must not be added to Authorized domains, `VITE_AUTH_AUTHORIZED_HOSTS` or the contract.
+- **Owner action open:** the preview contract is `owner_action_required` with no Firebase project. The validator fails closed for every preview build until the separate review Firebase project (same as staging) is configured in the contract, preview is marked active, and the preview variables are set. An unconfigured preview cannot pass the build guard; this matches the validator instead of promising an offline preview build.
+- Do not set a production Firebase project, production authDomain, production origin or preview hostname values to try to pass the guard. Temporary preview hosts must not be added to Authorized domains, `VITE_AUTH_AUTHORIZED_HOSTS` or the contract.
 - Keep Vercel deployment protection enabled for preview and staging deployments.
 
 ## 3. Owner and infrastructure actions still open
@@ -65,9 +67,10 @@ The deployment guard fails closed with variable names only when a value is missi
 ## 4. Build and hosting safety checks
 
 1. Before a Vercel production deploy, the owner must set the production variables above. A build without them exits non-zero.
-2. A local non-deployment build with no `VERCEL` or `VITE_AUTH_ENVIRONMENT` still works; it runs static checks and does not connect to a Firebase emulator in production bundles.
-3. The Firebase Auth emulator is reachable only when `import.meta.env.DEV` is true and `VITE_FIREBASE_AUTH_EMULATOR` is set. A production bundle cannot be redirected to an emulator by environment variable.
-4. No public release is authorized until owner actions are complete, hosted tests pass separately, and a new independent review approves release.
+2. A local non-deployment build with no `VERCEL`, `RENDER` or `VITE_AUTH_ENVIRONMENT` still works; it runs static checks and does not connect to a Firebase emulator in production bundles.
+3. Hosted Vercel builds reject `VITE_AUTH_ENVIRONMENT=local` and require the declared environment to match `VERCEL_ENV`. Hosted Render builds (`RENDER` present) also run the deployment guard and fail closed on missing or invalid `VITE_AUTH_ENVIRONMENT`. The public Render static site on `main` must still be disabled or removed by the owner (A49-11).
+4. The Firebase Auth emulator is reachable only when `import.meta.env.DEV` is true and `VITE_FIREBASE_AUTH_EMULATOR` is set. A production bundle cannot be redirected to an emulator by environment variable.
+5. No public release is authorized until owner actions are complete, hosted tests pass separately, and a new independent review approves release.
 
 ## 5. Verification after owner setup
 

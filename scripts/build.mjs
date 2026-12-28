@@ -13,6 +13,12 @@ import {loadContract, validateDeployment, validateRepository} from './validate-a
 
 const rootDefault = dirname(dirname(fileURLToPath(import.meta.url)));
 const DEPLOYABLE = new Set(['production', 'staging', 'preview', 'local']);
+// Vercel sets VERCEL=1 and Render sets RENDER=true on hosted builds. Both must
+// satisfy the deployment contract; a Render static site that builds every main
+// commit can no longer fall through to the static-only path (C50-06).
+export function isHostedBuild(env = process.env) {
+ return String(env.VERCEL ?? '') === '1' || (Boolean(String(env.RENDER ?? '').trim()) && String(env.RENDER).trim().toLowerCase() !== 'false');
+}
 
 export function deploymentEnvironmentFor(env = process.env) {
  const declared = String(env.VITE_AUTH_ENVIRONMENT ?? '').trim().toLowerCase();
@@ -31,13 +37,13 @@ export function runBuildGuard({root = rootDefault, env = process.env} = {}) {
  // previews) must satisfy the deployment contract. Nothing is invented when a
  // credential is missing: the missing variable names are reported and the
  // build stops.
- const isVercel = String(env.VERCEL ?? '') === '1';
+ const isHosted = isHostedBuild(env);
  const declared = Boolean(String(env.VITE_AUTH_ENVIRONMENT ?? '').trim());
  const repository = validateRepository({root});
  if (repository.failures.length > 0) {
   return {ok: false, mode: 'static', environment: null, failures: repository.failures, checks: repository.checks, ownerActions: repository.ownerActions};
  }
- if (!isVercel && !declared) {
+ if (!isHosted && !declared) {
   return {ok: true, mode: 'static', environment: null, failures: [], checks: repository.checks, ownerActions: repository.ownerActions};
  }
  const environment = deploymentEnvironmentFor(env);
@@ -46,7 +52,7 @@ export function runBuildGuard({root = rootDefault, env = process.env} = {}) {
    ok: false,
    mode: 'deployment',
    environment: environment ?? null,
-   failures: ['VITE_AUTH_ENVIRONMENT (or VERCEL_ENV) must name production, staging, preview or local for a deployment build'],
+   failures: ['VITE_AUTH_ENVIRONMENT (or VERCEL_ENV) must name production, staging or preview for a hosted deployment build'],
    checks: repository.checks,
    ownerActions: repository.ownerActions
   };
