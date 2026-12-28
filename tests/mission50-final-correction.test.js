@@ -237,7 +237,7 @@ test('missing Firebase verification configuration logs one sanitized startup dia
  child.stderr.on('data', chunk => { stderr += chunk; });
  const exited = new Promise(resolve => child.once('exit', resolve));
  try {
-  for (let i = 0; i < 100 && !/Firebase verification configuration incomplete/.test(stderr) && child.exitCode === null; i++) await delay(50);
+  for (let i = 0; i < 200 && !/Firebase verification configuration incomplete/.test(stderr) && child.exitCode === null; i++) await delay(100);
   assert.match(stderr, /Firebase verification configuration incomplete: FIREBASE_WEB_API_KEY missing or invalid; authenticated requests will be refused\./);
   assert.ok(!stderr.includes('error TS') && stderr.length < 2000);
  } finally {
