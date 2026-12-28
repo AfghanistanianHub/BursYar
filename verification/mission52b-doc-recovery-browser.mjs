@@ -4,7 +4,7 @@
 // contacted. Run: node verification/mission52b-doc-recovery-browser.mjs
 import {chromium, expect} from '@playwright/test';
 import {createServer} from 'vite';
-import {mkdirSync, mkdtempSync, rmSync} from 'node:fs';
+import {mkdirSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {DocumentStore} from '../engine/documents.js';
@@ -428,7 +428,12 @@ try {
     await layoutPage.screenshot({path: `${outDir}/layout-${language}.png`, fullPage: true});
   }
 
+  writeFileSync(`${outDir}/report.json`, JSON.stringify({passed: true, checks}, null, 2));
   console.log(`DOC recovery browser checks passed: ${checks.length}`);
+} catch (error) {
+  writeFileSync(`${outDir}/report.json`, JSON.stringify({passed: false, checks, error: String(error?.stack || error)}, null, 2));
+  console.error(error?.stack || String(error));
+  process.exitCode = 1;
 } finally {
   for (const context of contexts) await context.close().catch(() => {});
   await browser.close();
