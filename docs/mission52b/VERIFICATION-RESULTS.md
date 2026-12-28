@@ -65,6 +65,10 @@ Benchmark summary is in `LOW-BANDWIDTH-BENCHMARKS.md`; JSON evidence is in `docs
 | `verification/pathfinder-map-browser.mjs` | exit 0 |
 | `verification/signed-out-browser.mjs` | exit 0 |
 | `verification/dashboard-visual.mjs` | exit 0 |
+| `verification/document-preview-browser.mjs` | passed after updating fallback-copy regex for new plain wording |
+| `verification/mission39-scan-fixes-browser.mjs` | passed |
+| `verification/mission41-browser` (`mission41-closure-browser.mjs`) | passed after updating the Pashto preview-note wording |
+| `verification/document-ocr-integration.mjs` | 37 checks pass, 1 local failure (`06-ps-ocr` Pashto OCR glyph misread); the same failure reproduced on baseline `ede8a74` in this workspace, so it is not a branch regression. All copy/recovery checks pass locally; CI result is recorded in the handoff. |
 
 The existing `dashboard-browser.mjs` and `public-route-matrix.mjs` expectations were updated intentionally to the Mission 52B copy (account save wording) and signed-out document view (hidden upload form, visible sign-out note). Auth-related existing suites cover authentication and account linking, email verification and password recovery, account isolation/private-route authorization, saved scholarships and erasure reconciliation, and persistent storage. Document suites cover network-interrupted reading, OCR, PDF review and page enlargement. Research freshness runs in `npm test`; production build and release checks run in build/CI (`release:check`).
 

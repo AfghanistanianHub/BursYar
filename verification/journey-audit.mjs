@@ -267,7 +267,7 @@ try{
     await mpage.locator('#document-upload-form button[type=submit]').click();
     await mpage.waitForSelector('#documents .document-extraction-preview:not([hidden])',{timeout:30000});
     const status=await text(mpage,'#documents > [role=status]');
-    if(!/manual transcription/i.test(status))throw Error(`status does not explain the manual fallback: ${JSON.stringify(status.slice(0,90))}`);
+    if(!/transcription/i.test(status))throw Error(`status does not explain the manual fallback: ${JSON.stringify(status.slice(0,90))}`);
     const prefilled=await mpage.locator('#documents .document-extraction-preview textarea').inputValue();
     if(prefilled.trim())throw Error(`unreadable scan produced invented text: ${JSON.stringify(prefilled.slice(0,80))}`);
     if(await mpage.locator('#documents .document-claim').count())throw Error('claims were created for a scan with no readable text');

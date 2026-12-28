@@ -257,7 +257,7 @@ try {
   await setFile('ps-blank.png', 'image/png', Buffer.from(blank));
   await submit();
   await expectPreview('06-ps-empty');
-  check('06-ps-empty-fallback', !(await previewText()).trim() && /manual transcription|رونویسی دستی|لاسي لیکنه/.test((await status.textContent()) || ''), 'empty OCR allows explicit manual entry');
+  check('06-ps-empty-fallback', !(await previewText()).trim() && /transcription|رونویسی|لاس لیکنې|لاسي لیکنه/.test((await status.textContent()) || ''), 'empty OCR allows explicit manual entry');
   await preview.locator('textarea').fill('تحصیلي کچه: لېسانس');
   check('06-ps-manual', (await previewText()).includes('لېسانس') && writes === writesBeforeBlank, 'manual Pashto entry is not automatically saved');
   await preview.locator('button').nth(1).click();

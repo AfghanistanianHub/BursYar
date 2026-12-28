@@ -68,7 +68,7 @@ try{
   await expect(preview).toBeVisible();
   await expect(preview.locator('textarea')).toHaveValue('');
   const status=await page.locator('#documents > [role=status]').textContent();
-  if(!/manual transcription|رونویسی دستی|لاسي لیکنه/.test(status))throw Error('Manual fallback not labeled');
+  if(!/transcription|رونویسی|لاس لیکنې|لاسي لیکنه/.test(status))throw Error('Manual fallback not labeled');
   expect(writes).toBe(1);
   await preview.locator('textarea').fill('Degree: doctorate');
   await form.locator('input[type=checkbox]').uncheck();

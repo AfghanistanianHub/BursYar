@@ -51,7 +51,7 @@ function syntheticPagePng(width = 900, height = 1200) {
 const copy = {
   en: {reviewEnlarge: 'Enlarge original page', reviewEnlargeTitle: 'Original page enlarged', reviewPreviewNote: 'Original page preview stays in this browser tab only. It is not uploaded or saved.'},
   fa: {reviewEnlarge: 'بزرگ‌کردن صفحهٔ اصلی', reviewEnlargeTitle: 'صفحهٔ اصلی بزرگ‌شده', reviewPreviewNote: 'پیش‌نمایش صفحهٔ اصلی فقط در همین زبانهٔ مرورگر می‌ماند و بارگذاری یا ذخیره نمی‌شود.'},
-  ps: {reviewEnlarge: 'اصلي پاڼه لویول', reviewEnlargeTitle: 'اصلي پاڼه لویه شوې', reviewPreviewNote: 'د اصلي پاڼې مخکتنه یوازې په همدې براوزر کړکۍ کې پاتې کېږي؛ نه پورته کېږي او نه ساتل کېږي.'}
+  ps: {reviewEnlarge: 'اصلي پاڼه لویول', reviewEnlargeTitle: 'اصلي پاڼه لویه شوې', reviewPreviewNote: 'د اصلي پاڼې مخکتنه یوازې په همدې براوزر ټب کې پاتې کېږي؛ نه پورته کېږي او نه ساتل کېږي.'}
 };
 const pagePng = syntheticPagePng();
 const extractionMock = `

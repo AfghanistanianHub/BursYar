@@ -225,7 +225,7 @@ try {
   const manualText = await previewText();
   const manualStatus = await status.textContent();
   check('07-illegible-scan-no-invented-text', manualText.trim() === '' && writes === writesBeforeManual && documents.list(user).length === countBeforeManual, `ocr=${JSON.stringify(manualText.slice(0, 60))} writes=${writes}`);
-  check('07-illegible-scan-manual-fallback', /OCR could not read this scan\. Type or paste the visible text below\. This will be recorded as your manual transcription, not OCR or issuer verification\./.test(manualStatus || ''), JSON.stringify((manualStatus || '').slice(0, 90)));
+  check('07-illegible-scan-manual-fallback', /Text recognition \(OCR\) could not read this scan\. Type or paste the visible text below\. This is recorded as your own transcription, not as text read from the file or as proof of who issued it\./.test(manualStatus || ''), JSON.stringify((manualStatus || '').slice(0, 90)));
   await preview.locator('textarea').fill('Degree: master');
   await confirmPreview();
   const manualStored = lastRecord();

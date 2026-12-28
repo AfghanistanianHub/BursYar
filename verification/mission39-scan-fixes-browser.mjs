@@ -128,7 +128,7 @@ try {
     const ui = await open('m39-unreadable-' + marks);
     await ui.read('damaged.jpg', 'image/jpeg', await drawScan(ui.page, [], {marks}));
     await expect(ui.text).toHaveValue('');
-    await expect(ui.status).toContainText('OCR could not read this scan');
+    await expect(ui.status).toContainText('could not read this scan');
     await ui.text.fill('Degree: master');
     expect((await ui.save()).extractionMethod).toBe('manual_transcription_from_image');
     await ui.context.close();
