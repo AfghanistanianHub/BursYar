@@ -111,7 +111,7 @@ try {
     await expect(image).toHaveAttribute('alt', /Original page 1 preview/);
     const caption = preview.locator('.document-review-caption');
     await expect(caption).toContainText('Original page · Page 1 · OCR');
-    await expect(caption).toContainText('OCR confidence 72%');
+    await expect(caption).toContainText('Text recognition confidence 72%');
     await expect(caption).toContainText('Check this page carefully');
     const originalBox = await preview.locator('.document-review-original').boundingBox();
     const textBox = await preview.locator('.document-review-text').boundingBox();
@@ -130,7 +130,7 @@ try {
     await tabs.nth(1).click();
     await expect(tabs.nth(1)).toHaveAttribute('aria-pressed', 'true');
     await expect(image).toHaveAttribute('alt', /Original page 2 preview/);
-    await expect(caption).toContainText('OCR confidence 95%');
+    await expect(caption).toContainText('Text recognition confidence 95%');
     const reprocess = preview.locator('button[data-action="reprocess-page"]');
     await expect(reprocess).toBeVisible();
     await expect(reprocess).toBeEnabled();
