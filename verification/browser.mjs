@@ -376,11 +376,13 @@ try {
    await page.locator('#language').selectOption(language);
    await expect(page.locator('#documents .document-claim')).toHaveCount(0);
    await page.locator('#documents [data-action="refresh-library"]').click();await page.locator('#documents [data-action="open-document"]').click();await expect(page.locator('#documents .document-claim')).toHaveCount(0);
-   // Deleting a document takes two taps: the first asks for confirmation.
-   await page.locator('#documents button').last().click();
+   // Deleting opens an accessible confirmation dialog naming the document.
+   await page.locator('#documents [data-action="delete-document"]').click();
+   const deleteDialog=page.getByRole('alertdialog');
+   await expect(deleteDialog).toBeVisible();
    await expect(page.locator('#documents .document-source')).toHaveCount(1);
-   await page.locator('#documents button').last().click();
-   await expect(page.locator('#documents .document-source')).toHaveCount(0);
+   await deleteDialog.locator('[data-action="confirm-delete-document"]').click();
+   await expect(page.locator('#documents .document-source')).toHaveCount(0,{timeout:20000});
    await expect(page.locator('#eligibility-form [name=degree]')).toHaveValue('');
   }
   if(width===390)await page.screenshot({path:`verification/artifacts/${language}-390.png`,fullPage:true});

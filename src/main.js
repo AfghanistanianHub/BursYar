@@ -946,7 +946,10 @@ onAuthChange(user=>{
  signedIn=!!user;
  signedInName=typeof user?.displayName==='string'?user.displayName.trim():'';
  signedInAccount=accountSummary(user);
- if(wasSignedIn&&accountChanged)document.dispatchEvent(new Event('bursyar:identity'));
+ // Signing out, switching accounts and signing back in must all rebuild
+ // account-scoped panels. On the very first callback the panel mounts itself,
+ // so an initial restored session does not dispatch a duplicate event.
+ if(accountChanged&&(wasSignedIn||!first))document.dispatchEvent(new Event('bursyar:identity'));
  const researchScopeChanged=accountChanged;
  signedInUid=user?.uid;
  setCurrentAccountId(signedInUid);

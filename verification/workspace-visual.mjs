@@ -302,10 +302,12 @@ try {
   assert.equal(documents.list(session.localId).length, beforeCopy + 1, 'the copy keeps its own consent record');
   await documentsPanel.locator('#document-reader-heading').scrollIntoViewIfNeeded();
   await capture('04c-duplicate-1280-en');
-  // Deleting takes a confirming second click.
+  // Deleting asks in an accessible confirmation dialog.
   await documentsPanel.getByRole('button', {name: 'Delete document and linked profile facts'}).click();
-  assert.equal(documents.list(session.localId).length, beforeCopy + 1, 'the first click deletes nothing');
-  await documentsPanel.getByRole('button', {name: 'Click again to delete this document and its linked profile facts'}).click();
+  const deleteDialog=documentsPanel.getByRole('alertdialog');
+  await expect(deleteDialog).toBeVisible();
+  assert.equal(documents.list(session.localId).length, beforeCopy + 1, 'the dialog deletes nothing before confirmation');
+  await deleteDialog.getByRole('button', {name: 'Delete document'}).click();
   await expect(documentsPanel.locator('.document-source')).toHaveCount(0);
   await expect(documentsPanel.locator('.document-duplicate-note')).toHaveCount(0);
   assert.equal(await documentsPanel.evaluate(el => el.dataset.documentStage), 'upload', 'an emptied reader returns the rail to intake');

@@ -182,6 +182,7 @@ export const documentReaderCopy={
 export const libraryCopy={en:{title:'Private document library',choose:'Document',refresh:'Refresh list',open:'Open selected document',empty:'No documents saved',duplicate:'duplicate',reviewed:'Reviewed — not verified',pending:'Pending review'},fa:{title:'کتابخانهٔ اسناد خصوصی',choose:'سند',refresh:'تازه‌سازی فهرست',open:'باز کردن سند انتخاب‌شده',empty:'سندی ذخیره نشده است',duplicate:'تکراری',reviewed:'بازبینی‌شده؛ تأیید نشده',pending:'در انتظار بازبینی'},ps:{title:'د شخصي اسنادو زېرمتون',choose:'سند',refresh:'لړ تازه کول',open:'ټاکل شوی سند پرانیستل',empty:'هېڅ سند نه دی ساتل شوی',duplicate:'تکراري',reviewed:'بیاکتل شوی؛ نه دی تایید شوی',pending:'د بیاکتنې په تمه'}};
 // Document capacity (BY-24): the server caps one owner at ten documents. Show
 // the remaining slots and disable upload before the API has to refuse.
+const OCR_LANGUAGE_CODES=['auto','eng','fas','pus','mixed'];
 const documentLimit=10;
 const capacityCopy={
  en:{slots:n=>`${n} document slot${n==='1'?'':'s'} remaining of ${documentLimit}.`,full:'The document limit is reached. Delete a document you no longer need before uploading another.'},
@@ -314,6 +315,69 @@ export function renderGuidedMapping(container,doc,language,save){
  return {form,status,groups};
 }
 
+Object.assign(documentsCopy.en,{
+ openAction:'Open',reviewAction:'Review',deleteAction:'Delete',documentFallbackTitle:'Untitled document',
+ libraryPages:'{count} {word}',libraryUnreadable:'Unreadable pages: {pages}',
+ deleteDialogTitle:'Delete this document?',
+ deleteDialogBody:'This cannot be undone. Facts that came only from this document are removed. A fact stays when another document still supports it, and your earlier manual declaration is restored when needed.',
+ deleteDialogTarget:'Document',deleteDialogReference:'Reference',deleteCancel:'Cancel',deleteConfirmAction:'Delete document',
+ readerPagesTitle:'Page-by-page reader',readerPreviousPage:'Previous page',readerNextPage:'Next page',readerPageSelector:'Choose page',
+ readerPageOf:'Page {page} of {total}',readerPageText:'Extracted text for this page',
+ readerPageEmpty:'This page has no readable text. Type the visible text before saving if the page contains information.',
+ readerUnreadableBadge:'Unreadable page',readerUncertainBadge:'Check this page: some text may be uncertain.',
+ readerConflictBadge:'Conflicting values were found in this document.',
+ readerUnreadableList:'Unreadable pages: {pages}',readerUncertainList:'Pages with uncertain text: {pages}',
+ readerPreviewUnavailable:'The original page preview stays in this browser tab only and was not saved. The extracted page text is shown here.',
+ readerLanguageLabel:'Text language chosen for this document',readerPageLanguage:'Page language: {language}',
+ reviewFullscreen:'Full-screen review',reviewExitFullscreen:'Exit full-screen review',
+ reviewManualPage:'Type this page myself',reviewManualPageTitle:'Type page {page} manually',
+ reviewManualNote:'Type the visible text for this page. It is saved as your own transcription, not as OCR text.',
+ reviewManualSave:'Use this page text',reviewManualCancel:'Cancel manual text',
+ reviewManualEmpty:'Type the page text before using it.',reviewManualApplied:'Page {page} text was replaced with your manual text. Compare it with the original page before saving.'
+});
+Object.assign(documentsCopy.fa,{
+ openAction:'باز کردن',reviewAction:'بازبینی',deleteAction:'حذف',documentFallbackTitle:'سند بدون عنوان',
+ libraryPages:'تعداد صفحه‌ها: {count} ({word})',libraryUnreadable:'صفحه‌های ناخوانا: {pages}',
+ deleteDialogTitle:'این سند حذف شود؟',
+ deleteDialogBody:'این کار برگشت‌ناپذیر است. اطلاعاتی که فقط از این سند آمده‌اند حذف می‌شوند. اگر سند دیگری از آن پشتیبانی کند، اطلاعات می‌ماند و در صورت نیاز اظهار دستی پیشین شما بازگردانده می‌شود.',
+ deleteDialogTarget:'سند',deleteDialogReference:'شناسه',deleteCancel:'انصراف',deleteConfirmAction:'حذف سند',
+ readerPagesTitle:'خوانندهٔ صفحه‌به‌صفحه',readerPreviousPage:'صفحهٔ پیشین',readerNextPage:'صفحهٔ بعدی',readerPageSelector:'انتخاب صفحه',
+ readerPageOf:'صفحهٔ {page} از {total}',readerPageText:'متن استخراج‌شدهٔ این صفحه',
+ readerPageEmpty:'این صفحه متن خوانایی ندارد. اگر اطلاعاتی دارد، پیش از ذخیره متن قابل‌دیدن را خودتان بنویسید.',
+ readerUnreadableBadge:'صفحهٔ ناخوانا',readerUncertainBadge:'این صفحه را بررسی کنید: ممکن است بخشی از متن نامطمئن باشد.',
+ readerConflictBadge:'در این سند مقادیر متعارض پیدا شد.',
+ readerUnreadableList:'صفحه‌های ناخوانا: {pages}',readerUncertainList:'صفحه‌های با متن نامطمئن: {pages}',
+ readerPreviewUnavailable:'پیش‌نمایش صفحهٔ اصلی فقط در همین زبانهٔ مرورگر می‌ماند و ذخیره نشده است. متن استخراج‌شدهٔ صفحه اینجا نشان داده می‌شود.',
+ readerLanguageLabel:'زبان متن انتخاب‌شده برای این سند',readerPageLanguage:'زبان صفحه: {language}',
+ reviewFullscreen:'بازبینی تمام‌صفحه',reviewExitFullscreen:'خروج از حالت تمام‌صفحه',
+ reviewManualPage:'این صفحه را خودم می‌نویسم',reviewManualPageTitle:'نوشتن دستی صفحهٔ {page}',
+ reviewManualNote:'متن قابل‌دیدن این صفحه را بنویسید. این متن به‌عنوان رونویسی خود شما ذخیره می‌شود، نه متن OCR.',
+ reviewManualSave:'استفاده از متن این صفحه',reviewManualCancel:'انصراف از نوشتن دستی',
+ reviewManualEmpty:'پیش از استفاده، متن صفحه را بنویسید.',reviewManualApplied:'متن صفحهٔ {page} با متن دستی شما جایگزین شد. پیش از ذخیره آن را با صفحهٔ اصلی مقایسه کنید.'
+});
+Object.assign(documentsCopy.ps,{
+ openAction:'پرانیستل',reviewAction:'بیاکتنه',deleteAction:'ړنګول',documentFallbackTitle:'بې سرلیک سند',
+ libraryPages:'د پاڼو شمېر: {count} ({word})',libraryUnreadable:'نالوستل شوې پاڼې: {pages}',
+ deleteDialogTitle:'دا سند ړنګ شي؟',
+ deleteDialogBody:'دا کار بېرته نه شي کېدای. هغه معلومات چې یوازې له دې سند څخه راغلي ړنګېږي. که بل سند یې ملاتړ وکړي معلومات پاتې کېږي، او که اړتیا وي ستاسو پخوانی لاسي اعلان بېرته راګرځول کېږي.',
+ deleteDialogTarget:'سند',deleteDialogReference:'حواله',deleteCancel:'لغوه',deleteConfirmAction:'سند ړنګول',
+ readerPagesTitle:'د پاڼې په پاڼه لوستونکی',readerPreviousPage:'پخوانۍ پاڼه',readerNextPage:'بلې پاڼې',readerPageSelector:'پاڼه وټاکئ',
+ readerPageOf:'پاڼه {page} له {total} څخه',readerPageText:'د دې پاڼې ایستل شوی متن',
+ readerPageEmpty:'دا پاڼه لوستل کېدونکی متن نه لري. که معلومات لري، تر ساتلو مخکې ښکاره متن په لاس ولیکئ.',
+ readerUnreadableBadge:'نالوستل شوې پاڼه',readerUncertainBadge:'دا پاڼه وګورئ: ښايي یو څه متن ناڅرګند وي.',
+ readerConflictBadge:'په دې سند کې متضاد ارزښتونه وموندل شول.',
+ readerUnreadableList:'نالوستل شوې پاڼې: {pages}',readerUncertainList:'د ناڅرګند متن پاڼې: {pages}',
+ readerPreviewUnavailable:'د اصلي پاڼې مخکتنه یوازې په همدې براوزر ټب کې پاتې کېږي او نه ده ساتل شوې. د پاڼې ایستل شوی متن دلته ښودل کېږي.',
+ readerLanguageLabel:'د دې سند لپاره ټاکل شوې د متن ژبه',readerPageLanguage:'د پاڼې ژبه: {language}',
+ reviewFullscreen:'بشپړ پردې بیاکتنه',reviewExitFullscreen:'له بشپړ پردې وتل',
+ reviewManualPage:'دا پاڼه پخپله لیکم',reviewManualPageTitle:'پاڼه {page} په لاس لیکل',
+ reviewManualNote:'د دې پاڼې ښکاره متن ولیکئ. دا ستاسو د لاسي لیکنې په توګه ساتل کېږي، نه د OCR متن.',
+ reviewManualSave:'د دې پاڼې متن وکاروئ',reviewManualCancel:'لاسي لیکنه لغوه کړه',
+ reviewManualEmpty:'تر کارولو مخکې د پاڼې متن ولیکئ.',reviewManualApplied:'د پاڼې {page} متن ستاسو په لاسي متن بدل شو. تر ساتلو مخکې یې له اصلي پاڼې سره پرتله کړئ.'
+});
+Object.assign(documentsCopy.en.reviewWarnings,{manual_transcription:'This page text was typed by you, not read by OCR. Check it before saving.'});
+Object.assign(documentsCopy.fa.reviewWarnings,{manual_transcription:'متن این صفحه را خود شما نوشته‌اید، نه OCR. پیش از ذخیره آن را بررسی کنید.'});
+Object.assign(documentsCopy.ps.reviewWarnings,{manual_transcription:'د دې پاڼې متن تاسو پخپله لیکلی، نه OCR. تر ساتلو مخکې یې وګورئ.'});
 for(const [language,copy] of Object.entries(scanRecoveryCopy)){
  const target=documentsCopy[language];
  Object.assign(target.reviewWarnings,copy.warnings);
@@ -458,6 +522,7 @@ export function mountDocuments(root,language='en'){
   const reviewPagesTabs=element('div','',reviewPagesBar);reviewPagesTabs.className='document-review-tabs';
   const reviewActions=element('div','',reviewPagesBar);reviewActions.className='document-review-actions';
   const reviewReprocess=element('button',t.reviewReprocess,reviewActions);reviewReprocess.type='button';reviewReprocess.className='primary-link secondary';reviewReprocess.dataset.action='reprocess-page';reviewReprocess.disabled=true;
+  const reviewManual=element('button',t.reviewManualPage,reviewActions);reviewManual.type='button';reviewManual.className='primary-link secondary';reviewManual.dataset.action='manual-page-text';reviewManual.disabled=true;reviewManual.hidden=true;
   const reviewCancel=element('button',scanCopy.cancelReprocess,reviewActions);reviewCancel.type='button';reviewCancel.className='text-button';reviewCancel.dataset.action='cancel-reprocess';reviewCancel.dataset.keepEnabled='true';reviewCancel.hidden=true;
   const reviewProgress=element('progress','',reviewActions);reviewProgress.className='document-review-progress';reviewProgress.setAttribute('aria-hidden','true');reviewProgress.hidden=true;
   const reviewReprocessStatus=element('p','',reviewActions);reviewReprocessStatus.className='field-hint document-review-reprocess-status';reviewReprocessStatus.setAttribute('role','status');reviewReprocessStatus.setAttribute('aria-live','polite');reviewReprocessStatus.setAttribute('aria-atomic','true');
@@ -471,6 +536,7 @@ export function mountDocuments(root,language='en'){
   const enlargeZoomValue=element('output',localizedNumberFormat(language).format(100)+(language==='en'?'%':'٪'),enlargeTools);enlargeZoomValue.className='document-zoom-value';enlargeZoomValue.setAttribute('aria-hidden','true');
   const enlargeZoomIn=element('button','+',enlargeTools);enlargeZoomIn.type='button';enlargeZoomIn.className='document-zoom-button';enlargeZoomIn.dataset.action='zoom-in';enlargeZoomIn.setAttribute('aria-label',t.reviewZoomIn);enlargeZoomIn.title=t.reviewZoomIn;
   const enlargeZoomReset=element('button','↺',enlargeTools);enlargeZoomReset.type='button';enlargeZoomReset.className='document-zoom-button';enlargeZoomReset.dataset.action='zoom-reset';enlargeZoomReset.setAttribute('aria-label',t.reviewZoomReset);enlargeZoomReset.title=t.reviewZoomReset;
+  const enlargeFullscreen=element('button',t.reviewFullscreen,enlargeTools);enlargeFullscreen.type='button';enlargeFullscreen.className='primary-link secondary document-fullscreen-button';enlargeFullscreen.dataset.action='fullscreen-page';enlargeFullscreen.setAttribute('aria-pressed','false');
   const enlargeZoomStatus=element('span','',enlargeTools);enlargeZoomStatus.className='sr-only';enlargeZoomStatus.setAttribute('role','status');enlargeZoomStatus.setAttribute('aria-live','polite');enlargeZoomStatus.setAttribute('aria-atomic','true');
   const enlargeViewport=element('div','',enlargeDialog);enlargeViewport.className='document-original-dialog-viewport';enlargeViewport.tabIndex=0;enlargeViewport.setAttribute('role','region');enlargeViewport.setAttribute('aria-label',t.reviewEnlargeTitle);
   const enlargeImage=element('img','',enlargeViewport);enlargeImage.className='document-original-dialog-image';enlargeImage.alt='';enlargeImage.hidden=true;enlargeImage.draggable=false;
@@ -490,12 +556,24 @@ export function mountDocuments(root,language='en'){
   };
   const changeZoom=delta=>{enlargeZoom=Math.min(ZOOM_MAX,Math.max(ZOOM_MIN,enlargeZoom+delta));applyEnlargeZoom();};
   const resetEnlargeState=()=>{enlargeZoom=100;applyEnlargeZoom();enlargeViewport.scrollTop=0;enlargeViewport.scrollLeft=0;enlargeImage.removeAttribute('src');enlargeImage.alt='';enlargeImage.hidden=true;enlargeCaption.textContent='';enlargeCaption.hidden=true;};
-  const closeEnlarge=()=>{if(typeof enlargeDialog.close==='function'&&enlargeDialog.open)enlargeDialog.close();else enlargeDialog.removeAttribute('open');resetEnlargeState();};
-  const openEnlarge=({src,alt:imageAlt,caption}={})=>{if(!src)return;enlargeZoom=100;applyEnlargeZoom();enlargeImage.src=src;enlargeImage.alt=imageAlt??'';enlargeImage.hidden=false;enlargeCaption.textContent=caption??'';enlargeCaption.hidden=!enlargeCaption.textContent;enlargeViewport.scrollTop=0;enlargeViewport.scrollLeft=0;if(typeof enlargeDialog.showModal==='function'){try{enlargeDialog.showModal();}catch{enlargeDialog.setAttribute('open','');}}else enlargeDialog.setAttribute('open','');enlargeZoomStatus.textContent=replaceCopyTokens(t.reviewZoomStatus,{percent:zoomPercent(100)});};
+  const isEnlargeFullscreen=()=>document.fullscreenElement===enlargeDialog||enlargeDialog.classList.contains('is-fullscreen-fallback');
+  const syncEnlargeFullscreen=()=>{const active=isEnlargeFullscreen();enlargeFullscreen.textContent=active?t.reviewExitFullscreen:t.reviewFullscreen;enlargeFullscreen.setAttribute('aria-pressed',active?'true':'false');};
+  const closeEnlarge=()=>{if(document.fullscreenElement===enlargeDialog)document.exitFullscreen?.().catch(()=>{});enlargeDialog.classList.remove('is-fullscreen-fallback');syncEnlargeFullscreen();if(typeof enlargeDialog.close==='function'&&enlargeDialog.open)enlargeDialog.close();else enlargeDialog.removeAttribute('open');resetEnlargeState();};
+  const openEnlarge=({src,alt:imageAlt,caption}={})=>{if(!src)return;enlargeZoom=100;applyEnlargeZoom();enlargeImage.src=src;enlargeImage.alt=imageAlt??'';enlargeImage.hidden=false;enlargeCaption.textContent=caption??'';enlargeCaption.hidden=!enlargeCaption.textContent;enlargeViewport.scrollTop=0;enlargeViewport.scrollLeft=0;if(typeof enlargeDialog.showModal==='function'){try{enlargeDialog.showModal();}catch{enlargeDialog.setAttribute('open','');}}else enlargeDialog.setAttribute('open','');enlargeZoomStatus.textContent=replaceCopyTokens(t.reviewZoomStatus,{percent:zoomPercent(100)});syncEnlargeFullscreen();};
   enlargeClose.addEventListener('click',closeEnlarge);
   enlargeZoomOut.addEventListener('click',()=>changeZoom(-ZOOM_STEP));
   enlargeZoomIn.addEventListener('click',()=>changeZoom(ZOOM_STEP));
   enlargeZoomReset.addEventListener('click',()=>{enlargeZoom=100;applyEnlargeZoom();});
+  enlargeFullscreen.addEventListener('click',async()=>{
+   if(isEnlargeFullscreen()){
+    if(document.fullscreenElement===enlargeDialog)await document.exitFullscreen?.().catch(()=>{});
+    enlargeDialog.classList.remove('is-fullscreen-fallback');
+   }else if(typeof enlargeDialog.requestFullscreen==='function'){
+    try{await enlargeDialog.requestFullscreen();}catch{enlargeDialog.classList.add('is-fullscreen-fallback');}
+   }else enlargeDialog.classList.add('is-fullscreen-fallback');
+   syncEnlargeFullscreen();
+  });
+  enlargeDialog.addEventListener('fullscreenchange',syncEnlargeFullscreen);
   enlargeImage.addEventListener('dblclick',()=>{enlargeZoom=enlargeZoom>=200?100:200;applyEnlargeZoom();});
   enlargeDialog.addEventListener('close',resetEnlargeState);
   enlargeDialog.addEventListener('click',event=>{if(event.target===enlargeDialog)closeEnlarge();});
@@ -507,14 +585,34 @@ export function mountDocuments(root,language='en'){
    else if(event.key==='0'){event.preventDefault();enlargeZoom=100;applyEnlargeZoom();}
   });
   applyEnlargeZoom();
+  // Accessible destructive confirmation. It identifies the document and keeps
+  // focus inside the dialog until the student cancels or confirms.
+  const deleteDialog=element('dialog','',section);deleteDialog.className='document-delete-dialog';deleteDialog.setAttribute('role','alertdialog');deleteDialog.setAttribute('aria-modal','true');deleteDialog.setAttribute('aria-labelledby','document-delete-title');deleteDialog.setAttribute('aria-describedby','document-delete-body');
+  const deleteTitle=element('h3',t.deleteDialogTitle,deleteDialog);deleteTitle.id='document-delete-title';
+  const deleteBody=element('p',t.deleteDialogBody,deleteDialog);deleteBody.id='document-delete-body';
+  const deleteTarget=element('p','',deleteDialog);deleteTarget.className='document-delete-target';
+  const deleteActions=element('div','',deleteDialog);deleteActions.className='document-delete-actions';
+  const deleteCancel=element('button',t.deleteCancel,deleteActions);deleteCancel.type='button';deleteCancel.className='secondary';deleteCancel.dataset.action='cancel-delete-document';
+  const deleteConfirm=element('button',t.deleteConfirmAction,deleteActions);deleteConfirm.type='button';deleteConfirm.className='primary-link danger';deleteConfirm.dataset.action='confirm-delete-document';
+  // Page-level manual transcription. It is outside the extraction preview so
+  // the main editable text area remains the single textarea in that section.
+  const manualDialog=element('dialog','',section);manualDialog.className='document-manual-dialog';manualDialog.setAttribute('aria-modal','true');manualDialog.setAttribute('aria-labelledby','document-manual-title');
+  const manualTitle=element('h3','',manualDialog);manualTitle.id='document-manual-title';
+  element('p',t.reviewManualNote,manualDialog);
+  const manualField=element('label',t.previewLabel,manualDialog);
+  const manualText=element('textarea','',manualField);manualText.rows=10;manualText.dir='auto';manualText.maxLength=48000;
+  const manualActions=element('div','',manualDialog);manualActions.className='document-delete-actions';
+  const manualCancel=element('button',t.reviewManualCancel,manualActions);manualCancel.type='button';manualCancel.className='text-button';manualCancel.dataset.action='cancel-manual-text';
+  const manualSave=element('button',t.reviewManualSave,manualActions);manualSave.type='button';manualSave.className='primary-link';
+  const manualError=element('p','',manualDialog);manualError.className='form-status';manualError.setAttribute('role','status');manualError.setAttribute('aria-live','polite');
  // Progressive disclosure for supplementary format and local-reader notes stays
  // below the primary upload workflow so mobile users reach the input immediately.
  const help=element('details');help.className='document-format';element('summary',t.formatTitle,help);element('p',t.formatNote,help);
  element('p',t.loader,help);
  const example=element('pre','Degree: bachelor\nGPA: 3.4/4\nTOEFL iBT: overall=100; listening=25; reading=25; writing=25; speaking=25',help);example.dir='ltr';example.lang='en';
- let pendingMethod=null,pendingProvenance=null,pendingOriginalText=null,extractedText=null,reviewPages=[],reviewPageIndex=0,selectionRevision=0,extractionController=null,retainedPreview=null,overridePage=null;
+ let pendingMethod=null,pendingProvenance=null,pendingOriginalText=null,pendingOcrLanguage=null,extractedText=null,reviewPages=[],reviewPageIndex=0,selectionRevision=0,extractionController=null,retainedPreview=null,overridePage=null,readerInitialPage=null;
  const extractionMode=()=>highRadio.checked?'high':'standard';
- const clearPreview=()=>{hideRecovery();selectionRevision++;pendingMethod=null;pendingProvenance=null;pendingOriginalText=null;extractedText=null;reviewPages=[];reviewPageIndex=0;retainedPreview=null;overridePage=null;overrideSelect.value='';overrideButton.disabled=true;previewText.value='';preview.hidden=true;previewProvenance.hidden=true;previewProvenance.textContent='';reviewReprocessStatus.textContent='';closeEnlarge();renderReview();setDocumentStage('upload');extractionController?.abort();};
+ const clearPreview=()=>{hideRecovery();selectionRevision++;pendingMethod=null;pendingProvenance=null;pendingOriginalText=null;pendingOcrLanguage=null;extractedText=null;reviewPages=[];reviewPageIndex=0;retainedPreview=null;overridePage=null;overrideSelect.value='';overrideButton.disabled=true;previewText.value='';preview.hidden=true;previewProvenance.hidden=true;previewProvenance.textContent='';reviewReprocessStatus.textContent='';closeEnlarge();renderReview();setDocumentStage('upload');extractionController?.abort();};
    previewCancel.addEventListener('click',clearPreview);
   cancelExtraction.addEventListener('click',()=>extractionController?.abort());
 
@@ -541,6 +639,7 @@ export function mountDocuments(root,language='en'){
  });
  if(wasInterrupted)showRecovery(scanCopy.interrupted,false);
  reviewReprocess.addEventListener('click',()=>{reprocessSelectedPage();});
+ reviewManual.addEventListener('click',openManualPageDialog);
  overrideSelect.addEventListener('change',()=>{overrideButton.disabled=!overrideSelect.value||section.getAttribute('aria-busy')==='true';});
  overrideButton.addEventListener('click',()=>{const language=overrideSelect.value;if(!language)return;reprocessSelectedPage({language,mode:'high',focusTarget:overrideButton});});
  reviewEnlarge.addEventListener('click',()=>{const entry=reviewPages[reviewPageIndex];if(!entry?.preview)return;const info=reviewPageInfo(entry);openEnlarge({src:entry.preview,alt:info.alt,caption:info.caption});});
@@ -553,10 +652,15 @@ export function mountDocuments(root,language='en'){
  const capacity=element('p','',library);capacity.className='field-hint';capacity.setAttribute('aria-live','polite');
  const refresh=element('button',l.refresh,libraryActions);refresh.type='button';refresh.dataset.action='refresh-library';refresh.className='text-button';
  const open=element('button',l.open,libraryActions);open.type='button';open.dataset.action='open-document';open.className='primary-link secondary';
+ const libraryList=element('ul','',library);libraryList.className='document-library-list';libraryList.setAttribute('aria-label',l.title);
  const content=element('div');
+ const documentHeading=text=>{const line=String(text??'').split(/\r?\n/).map(part=>part.trim()).find(Boolean);if(!line)return t.documentFallbackTitle;return line.length>90?line.slice(0,87).trimEnd()+'…':line;};
  async function api(path,method='GET',body){if(!section.isConnected||mountEpoch!==identityEpoch)throw Error();const epoch=identityEpoch;const token=await getInferenceToken();if(epoch!==identityEpoch)throw Error();const data=await documentRequest(path,{token,method,body});if(!section.isConnected||epoch!==identityEpoch)throw Error();return data;}
  const publish=profile=>document.dispatchEvent(new CustomEvent('bursyar:profile',{detail:profile}));
  let inFlight=false;
+ // Ids deleted by the student in this panel. A slow list response from before
+ // the deletion must not make the deleted record reappear in the library.
+ const deletedDocumentIds=new Set();
  // Preserve the request key across uncertain responses without automatic retries.
  let lastUploadText=null,lastUploadMethod=null,lastUploadRequestId=null;
  async function busy(action){if(inFlight)return;inFlight=true;section.setAttribute('aria-busy','true');status.textContent=t.busy;for(const button of section.querySelectorAll('button'))button.disabled=!button.hasAttribute('data-keep-enabled');try{await action();}catch(error){if(error?.code==='notFoundError'&&mountEpoch===identityEpoch&&section.isConnected){current=null;content.replaceChildren();setDocumentStage('upload');try{await refreshLibrary();}catch{/* ignore secondary refresh error */}}status.textContent=(error.code==='rateLimitError'?rateLimitText(language):error.code==='accountNotEnrolled'?(betaText(language,'signIn')??signInActionCopy[language])?.notEnrolled:undefined)??t[error.code]??t.error;}finally{if(status.textContent===t.busy)status.textContent='';inFlight=false;section.removeAttribute('aria-busy');for(const button of section.querySelectorAll('button'))button.disabled=false;open.disabled=!chooser.value;upload.disabled=atCapacity||requiresSignIn;if(cancelExtraction)cancelExtraction.hidden=true;if(progressWrap)progressWrap.hidden=true;}}
@@ -570,12 +674,30 @@ export function mountDocuments(root,language='en'){
    const items=await api('/api/documents');
       requiresSignIn=false;
       setSignedOutView(false);
-   librarySnapshot={items:Array.isArray(items)?items.map(({id,uploadedAt,reviewed,duplicateOf})=>({id,uploadedAt,reviewed,duplicateOf})):[],total:Array.isArray(items)?items.length:0,pending:Array.isArray(items)?items.filter(item=>!item.reviewed).length:0,known:true};
+   const list=(Array.isArray(items)?items:[]).filter(item=>!deletedDocumentIds.has(item.id));
+   librarySnapshot={items:list.map(({id,uploadedAt,reviewed,duplicateOf,title,pageCount,unreadablePages,ocrLanguage})=>({id,uploadedAt,reviewed,duplicateOf,title:title??documentHeading(title),pageCount:pageCount??1,unreadablePages:Array.isArray(unreadablePages)?unreadablePages:[],...(ocrLanguage?{ocrLanguage}:{})})),total:list.length,pending:list.filter(item=>!item.reviewed).length,known:true};
    chooser.replaceChildren();
    const number=localizedNumberFormat(language);
-   for(const [i,item] of items.entries()){
-    const option=element('option',`${number.format(i+1)} · ${formatLocalizedDate(item.uploadedAt,language,{time:true})} · ${item.reviewed?l.reviewed:l.pending}${item.duplicateOf?` · ${l.duplicate}`:''}`,chooser);
+   const languageLabel=code=>code==='eng'?t.languageNameEnglish:code==='fas'?t.languageNameDari:code==='pus'?t.languageNamePashto:code==='mixed'?(t.ocrLanguageMixed??code):code;
+   libraryList.replaceChildren();
+   for(const [i,item] of list.entries()){
+    const titleText=item.title||documentHeading(item.text);
+    const option=element('option',`${number.format(i+1)} · ${titleText} · ${formatLocalizedDate(item.uploadedAt,language,{time:true})} · ${item.reviewed?l.reviewed:l.pending}${item.duplicateOf?` · ${l.duplicate}`:''}`,chooser);
     option.value=item.id;
+    const row=element('li','',libraryList);row.className='document-library-item';row.dataset.documentId=item.id;
+    const body=element('div','',row);body.className='document-library-body';
+    const titleId=`document-item-title-${i+1}`;
+    const heading=element('h3',titleText,body);heading.className='document-library-title';heading.id=titleId;heading.dir='auto';
+    const meta=element('p','',body);meta.className='document-library-meta';
+    const pages=Number.isInteger(item.pageCount)&&item.pageCount>0?item.pageCount:1;
+    let metaText=`${number.format(i+1)} · ${formatLocalizedDate(item.uploadedAt,language,{time:true})} · ${item.reviewed?l.reviewed:l.pending}${item.duplicateOf?` · ${l.duplicate}`:''} · ${replaceCopyTokens(t.libraryPages,{count:number.format(pages),word:provenanceTotalWord(pages)})}`;
+    if(item.ocrLanguage)metaText+=` · ${languageLabel(item.ocrLanguage)}`;
+    if(Array.isArray(item.unreadablePages)&&item.unreadablePages.length)metaText+=` · ${replaceCopyTokens(t.libraryUnreadable,{pages:localizedPageList(item.unreadablePages,language)})}`;
+    meta.textContent=metaText;
+    const rowActions=element('div','',row);rowActions.className='document-library-actions';
+    const itemOpen=element('button',t.openAction,rowActions);itemOpen.type='button';itemOpen.className='primary-link secondary';itemOpen.dataset.action='open-document-item';itemOpen.dataset.documentId=item.id;itemOpen.setAttribute('aria-describedby',titleId);
+    const itemReview=element('button',t.reviewAction,rowActions);itemReview.type='button';itemReview.className='primary-link secondary';itemReview.dataset.action='review-document-item';itemReview.dataset.documentId=item.id;itemReview.setAttribute('aria-describedby',titleId);
+    const itemDelete=element('button',t.deleteAction,rowActions);itemDelete.type='button';itemDelete.className='text-button danger';itemDelete.dataset.action='delete-document-item';itemDelete.dataset.documentId=item.id;itemDelete.setAttribute('aria-describedby',titleId);
    }
    if(!items.length)element('option',l.empty,chooser).value='';
    chooser.disabled=!items.length;
@@ -595,19 +717,79 @@ export function mountDocuments(root,language='en'){
    throw error;
   }
  }
- const openDocument=async id=>{
+ const focusReader=(review=false)=>{
+  if(!review){const heading=content.querySelector('#document-reader-heading');if(heading){heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});}else{content.tabIndex=-1;content.focus();}return;}
+  const target=content.querySelector('.document-claim select:not(:disabled),.document-claim input:not(:disabled),.document-claim button:not(:disabled),#document-review-heading,.document-reader');
+  if(target){if(!target.hasAttribute('tabindex')&&!/^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(target.tagName))target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'});}
+ };
+ const openDocument=async(id,{review=false}={})=>{
   current=await api('/api/documents/'+encodeURIComponent(id));
   show(current);
+  focusReader(review);
  };
+ let deleteDialogItem=null,deleteDialogConfirm=null,deleteDialogReturnFocus=null;
+ const closeDeleteDialog=({restoreFocus=true}={})=>{
+  deleteDialogItem=null;deleteDialogConfirm=null;
+  if(typeof deleteDialog.close==='function'&&deleteDialog.open)deleteDialog.close();else deleteDialog.removeAttribute('open');
+  const target=deleteDialogReturnFocus;deleteDialogReturnFocus=null;if(restoreFocus&&target?.isConnected)target.focus();
+ };
+ // After a confirmed delete the old card is gone, so focus moves to the next
+ // available card or to the remaining library controls instead of the body.
+ const focusAfterDelete=()=>{
+  const next=libraryList.querySelector('button[data-action="open-document-item"]:not(:disabled)');
+  if(next){next.focus({preventScroll:true});return;}
+  if(!chooser.disabled){chooser.focus({preventScroll:true});return;}
+  const heading=content.querySelector('#document-reader-heading');if(heading){heading.focus({preventScroll:true});return;}
+  const libraryHeading=library.querySelector('legend');if(libraryHeading){libraryHeading.tabIndex=-1;libraryHeading.focus({preventScroll:true});}
+ };
+ const openDeleteDialog=(item,onConfirm)=>{
+  deleteDialogItem=item;deleteDialogConfirm=onConfirm;deleteDialogReturnFocus=document.activeElement;
+  const titleText=item.title||t.documentFallbackTitle;
+  deleteTarget.replaceChildren();
+  const titleLine=element('span','',deleteTarget);titleLine.className='document-delete-target-title';titleLine.dir='auto';titleLine.textContent=`${t.deleteDialogTarget}: ${titleText}`;
+  const refLine=element('span','',deleteTarget);refLine.className='document-delete-target-ref';refLine.dir='ltr';refLine.textContent=`${t.deleteDialogReference}: ${item.id}`;
+  if(item.uploadedAt){const dateLine=element('span','',deleteTarget);dateLine.textContent=formatLocalizedDate(item.uploadedAt,language,{time:true});}
+  deleteConfirm.disabled=false;
+  if(typeof deleteDialog.showModal==='function'){try{deleteDialog.showModal();}catch{deleteDialog.setAttribute('open','');}}else deleteDialog.setAttribute('open','');
+  deleteCancel.focus();
+ };
+ deleteCancel.addEventListener('click',closeDeleteDialog);
+ deleteDialog.addEventListener('cancel',event=>{event.preventDefault();closeDeleteDialog();});
+ deleteDialog.addEventListener('click',event=>{if(event.target===deleteDialog)closeDeleteDialog();});
+ deleteDialog.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){event.preventDefault();closeDeleteDialog();return;}
+  if(event.key!=='Tab')return;
+  const focusable=[deleteCancel,deleteConfirm].filter(button=>!button.disabled);
+  if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];
+  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+ });
+ deleteConfirm.addEventListener('click',async()=>{
+  const item=deleteDialogItem,run=deleteDialogConfirm;
+  if(!item||!run)return;
+  deleteConfirm.disabled=true;closeDeleteDialog({restoreFocus:false});
+  await run(item);
+ });
+ libraryList.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-action]');if(!button)return;
+  const item=librarySnapshot.items.find(entry=>entry.id===button.dataset.documentId);if(!item)return;
+  const action=button.dataset.action;
+  if(action==='open-document-item')busy(async()=>{chooser.value=item.id;await openDocument(item.id);});
+  else if(action==='review-document-item')busy(async()=>{chooser.value=item.id;await openDocument(item.id,{review:true});});
+  else if(action==='delete-document-item')openDeleteDialog(item,async target=>{
+   await busy(async()=>{
+    await api('/api/documents/'+encodeURIComponent(target.id),'DELETE');
+    deletedDocumentIds.add(target.id);
+    if(current?.id===target.id){current=null;content.replaceChildren();setDocumentStage('upload');}
+    publish(await api('/api/profile'));status.textContent=t.deleted;await refreshLibrary();
+   });
+   focusAfterDelete();
+  });
+ });
  pendingOpeners.set(root,()=>{
   if(pendingId)busy(async()=>{
    chooser.value=pendingId;
    await openDocument(pendingId);
-   // Enter the reader at its own heading, not at an unlabelled container in the
-   // middle of the claims list.
-   const heading=content.querySelector('#document-reader-heading');
-   if(heading){heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});}
-   else{content.tabIndex=-1;content.focus();}
   });
  });
  refresh.addEventListener('click',()=>busy(refreshLibrary));
@@ -675,7 +857,7 @@ export function mountDocuments(root,language='en'){
   const reviewable=pendingMethod==='local_pdf_text_or_ocr'||pendingMethod==='local_image_ocr';
   if(!reviewable||!reviewPages.length){
    reviewOriginal.hidden=true;reviewImage.hidden=true;reviewImage.removeAttribute('src');reviewEnlarge.hidden=true;reviewPagesBar.hidden=true;
-   reviewNote.hidden=true;reviewNote.textContent='';reviewLowList.hidden=true;reviewLowList.replaceChildren();reviewMissing.hidden=true;reviewMissing.replaceChildren();reviewReprocess.disabled=true;hideLanguagePanel();closeEnlarge();
+   reviewNote.hidden=true;reviewNote.textContent='';reviewLowList.hidden=true;reviewLowList.replaceChildren();reviewMissing.hidden=true;reviewMissing.replaceChildren();reviewReprocess.disabled=true;reviewManual.hidden=true;reviewManual.disabled=true;hideLanguagePanel();closeEnlarge();
    return;
   }
   const number=localizedNumberFormat(language);
@@ -765,7 +947,80 @@ export function mountDocuments(root,language='en'){
   }else reviewLowList.hidden=true;
   reviewReprocess.hidden=!reviewable;
   reviewReprocess.disabled=!reviewable||section.getAttribute('aria-busy')==='true';
+  reviewManual.hidden=!reviewable;
+  reviewManual.disabled=!reviewable||section.getAttribute('aria-busy')==='true';
  }
+ let manualPageNumber=null,manualSavedDoc=null,manualReturnFocus=null;
+ function openManualDialog(){manualReturnFocus=document.activeElement;manualError.textContent='';manualSave.disabled=false;if(typeof manualDialog.showModal==='function'){try{manualDialog.showModal();}catch{manualDialog.setAttribute('open','');}}else manualDialog.setAttribute('open','');manualText.focus();}
+ function openManualPageDialog(){
+  if(!pendingMethod||(pendingMethod!=='local_pdf_text_or_ocr'&&pendingMethod!=='local_image_ocr'))return;
+  if(section.getAttribute('aria-busy')==='true')return;
+  const target=reviewPages[reviewPageIndex];if(!target)return;
+  manualPageNumber=target.page;manualSavedDoc=null;
+  manualTitle.textContent=replaceCopyTokens(t.reviewManualPageTitle,{page:localizedNumber(language,target.page)});
+  manualText.value=target.text??'';openManualDialog();
+ }
+ function openSavedPageDialog(doc,entry){
+  if(section.getAttribute('aria-busy')==='true')return;
+  manualPageNumber=entry.page;manualSavedDoc=doc;
+  manualTitle.textContent=replaceCopyTokens(t.reviewManualPageTitle,{page:localizedNumber(language,entry.page)});
+  manualText.value=entry.text??'';openManualDialog();
+ }
+ function closeManualPageDialog(){
+  manualPageNumber=null;manualSavedDoc=null;
+  if(typeof manualDialog.close==='function'&&manualDialog.open)manualDialog.close();else manualDialog.removeAttribute('open');
+  const target=manualReturnFocus;manualReturnFocus=null;
+  if(target?.isConnected)target.focus?.({preventScroll:true});
+  else if(section.isConnected&&!preview.hidden)reviewManual.focus?.({preventScroll:true});
+ }
+ manualCancel.addEventListener('click',closeManualPageDialog);
+ manualDialog.addEventListener('cancel',event=>{event.preventDefault();closeManualPageDialog();});
+ manualDialog.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();closeManualPageDialog();}});
+ manualSave.addEventListener('click',()=>{
+  if(section.getAttribute('aria-busy')==='true')return;
+  const newText=manualText.value;
+  if(!newText.trim()){manualError.textContent=t.reviewManualEmpty;manualText.focus();return;}
+  if(manualSavedDoc){
+   const doc=manualSavedDoc,page=manualPageNumber;closeManualPageDialog();
+   void busy(async()=>{
+    const updated=await api('/api/documents/'+encodeURIComponent(doc.id)+'/page','POST',{page,text:newText});
+    if(current?.id===doc.id){current=updated;readerInitialPage=page;show(updated);content.querySelector('#document-reader-heading')?.focus?.({preventScroll:true});}
+    await refreshLibrary();
+   });
+   return;
+  }
+  const target=reviewPages[reviewPageIndex];if(!target||target.page!==manualPageNumber)return;
+  const pageNumber=target.page;closeManualPageDialog();
+  if(!pendingMethod||(pendingMethod!=='local_pdf_text_or_ocr'&&pendingMethod!=='local_image_ocr'))return;
+  const photo=pendingMethod==='local_image_ocr'&&pendingOriginalText!==null;
+  const provenancePage=photo?{start:0,end:pendingOriginalText.length}:pendingProvenance?.pages?.find(entry=>entry.page===pageNumber);
+  const oldText=target.text??'';const start=provenancePage?.start??null;
+  const unchanged=previewText.value===pendingOriginalText;
+  const replaced=replacePageText(previewText.value,{oldText,newText,start,originalUnchanged:unchanged});
+  if(!replaced.applied){reviewReprocessStatus.textContent=t.reviewReprocessEdited;renderReview();return;}
+  previewText.value=replaced.text;
+  const previousWarnings=Array.isArray(target.warnings)?target.warnings:[];
+  const warnings=[...new Set([...previousWarnings.filter(code=>code!=='ocr_unreadable'&&code!=='ocr_content_rejected'),'manual_transcription'])];
+  const newPage={...target,text:newText,status:'review',warnings,confidence:null,lowConfidenceLines:[]};
+  reviewPages[reviewPageIndex]=newPage;
+  if(photo)pendingOriginalText=unchanged?newText:null;
+  else if(unchanged&&pendingProvenance&&pendingOriginalText!==null){
+   let rebuilt='',cursor=0;const pages=[];
+   for(const [i,entry] of pendingProvenance.pages.entries()){
+    if(i>0){rebuilt+='\n';cursor+=1;}
+    const pageText=entry.page===pageNumber?newText:pendingOriginalText.slice(entry.start,entry.end);
+    const pageStart=cursor;rebuilt+=pageText;cursor+=pageText.length;
+    const pageEntry={...entry,chars:pageText.length,start:pageStart,end:cursor};
+    if(entry.page===pageNumber){pageEntry.status='review';pageEntry.warnings=[...new Set([...(Array.isArray(entry.warnings)?entry.warnings.filter(code=>code!=='ocr_unreadable'&&code!=='ocr_content_rejected'):[]),'manual_transcription'])];}
+    pages.push(pageEntry);
+   }
+   if(rebuilt===replaced.text){pendingOriginalText=rebuilt;pendingProvenance={...pendingProvenance,pages};}
+   else pendingOriginalText=null;
+  }else pendingOriginalText=null;
+  renderPreviewProvenance();renderReview();
+  reviewReprocessStatus.textContent=replaceCopyTokens(t.reviewManualApplied,{page:localizedNumber(language,pageNumber)});
+  reviewManual.focus?.({preventScroll:true});
+ });
  async function reprocessSelectedPage(options={}){
   if(!pendingMethod||(pendingMethod!=='local_pdf_text_or_ocr'&&pendingMethod!=='local_image_ocr'))return;
   if(section.getAttribute('aria-busy')==='true')return;
@@ -814,7 +1069,9 @@ export function mountDocuments(root,language='en'){
      if(rebuilt===replaced.text){pendingOriginalText=rebuilt;pendingProvenance={...pendingProvenance,pages};}
      else pendingOriginalText=null;
     }else pendingOriginalText=null;
-    if(options.language)overrideSelect.value='';
+    if(options.language){overrideSelect.value='';pendingOcrLanguage=options.language;}
+    const detectedLanguage=newPage.languageDetection?.languages;
+    if(Array.isArray(detectedLanguage)&&detectedLanguage.length)newPage.language=detectedLanguage.length>1?'mixed':detectedLanguage[0];
     renderPreviewProvenance();renderReview();
     reviewReprocessStatus.textContent=replaceCopyTokens(t.reviewReprocessed,{page:number.format(pageNumber)});
    }catch(error){
@@ -868,43 +1125,94 @@ export function mountDocuments(root,language='en'){
     evidenceResult.textContent=(audit.publicReferenceStatus==='issuer_name_mentioned'?t.publicCheckFound:audit.publicReferenceStatus==='issuer_name_not_found'?t.publicCheckMissing:t.publicCheckUnknown)+' '+(audit.publicPageUrl??'');
    });
   });
-  // D-15: while unverified claims are decided, keep the original page from this
-  // session visible beside them. It lives in memory only and is never saved or
-  // uploaded; reload, identity change, deletion or a new preview clears it.
-  let readerPreview=null,readerPreviewNote=null,renderReaderPreview=null;
-  if(!doc.reviewedAt&&Array.isArray(doc.pending)&&doc.pending.length&&retainedPreview?.docId===doc.id&&retainedPreview.pages.length){
-   const number=localizedNumberFormat(language);
-   const pages=retainedPreview.pages.filter(entry=>entry?.preview).sort((a,b)=>a.page-b.page);
-   if(pages.length){
-    const captionFor=entry=>{const label=replaceCopyTokens(t.reviewPage,{page:number.format(entry.page)});const mode=entry.method==='ocr'?t.pageModeOcr:t.pageModeText;const confidence=typeof entry.confidence==='number'&&Number.isFinite(entry.confidence)?` · ${replaceCopyTokens(t.reviewConfidence,{percent:number.format(Math.round(entry.confidence))})}`:'';return `${t.reviewOriginal} · ${label} · ${mode}${confidence}${entry.status==='review'?` · ${t.reviewNeedsCheck}`:''}`;};
-    let shownPage=pages[0].page;
-    for(const claim of doc.pending){if(pages.some(entry=>entry.page===claim.sourcePage)){shownPage=claim.sourcePage;break;}}
-    readerPreview=element('figure','',content);readerPreview.className='document-review-original document-reader-original';
-    if(pages.length>1){const tabs=element('div','',readerPreview);tabs.className='document-review-tabs';}
-    const readerImage=element('img','',readerPreview);readerImage.className='document-review-image';readerImage.alt='';
-    const readerActions=element('div','',readerPreview);readerActions.className='document-review-actions';
-    const readerEnlarge=element('button',t.reviewEnlarge,readerActions);readerEnlarge.type='button';readerEnlarge.className='primary-link secondary';readerEnlarge.dataset.action='enlarge-reader-page';
-    const readerCaption=element('figcaption','',readerPreview);readerCaption.className='document-review-caption';
-    const tabs=readerPreview.querySelector('.document-review-tabs');
-    const setReaderPage=pageNumber=>{
-     const entry=pages.find(item=>item.page===pageNumber)??pages[0];if(!entry)return;shownPage=entry.page;
-     readerImage.src=entry.preview;readerImage.alt=replaceCopyTokens(t.reviewOriginalAlt,{page:number.format(entry.page)});readerCaption.textContent=captionFor(entry);
-     if(tabs)for(const [i,item] of pages.entries())tabs.children[i]?.setAttribute('aria-pressed',item.page===shownPage?'true':'false');
-    };
-    renderReaderPreview=setReaderPage;
-    if(tabs){
-     for(const entry of pages){
-      const label=replaceCopyTokens(t.reviewPage,{page:number.format(entry.page)});
-      const button=element('button',label,tabs);button.type='button';button.className='document-review-tab';button.dataset.page=String(entry.page);
-      if(entry.status==='review'){element('span',' ⚠',button);element('span',` · ${t.reviewTabReview}`,button).className='sr-only';}
-      button.addEventListener('click',()=>setReaderPage(entry.page));
-     }
-    }
-    setReaderPage(shownPage);
-    readerEnlarge.addEventListener('click',()=>{const entry=pages.find(item=>item.page===shownPage)??pages[0];if(entry)openEnlarge({src:entry.preview,alt:replaceCopyTokens(t.reviewOriginalAlt,{page:number.format(entry.page)}),caption:captionFor(entry)});});
-    readerPreviewNote=element('p',t.reviewPreviewNote,content);readerPreviewNote.className='document-review-caption document-reader-preview-note';
-   }
+  // Page-oriented reader. Every saved page keeps its own numbering, text,
+  // provenance state and (when still in memory from this session) its original
+  // page image beside the extracted text. Images are never persisted here.
+  const readerNumber=localizedNumberFormat(language);
+  const originalPages=Array.isArray(provenance?.pages)?provenance.pages:[];
+  const readerPages=originalPages.length?originalPages.map(entry=>({...entry,text:doc.text.slice(entry.start,entry.end)})):[{page:1,method:doc.extractionMethod==='local_image_ocr'?'ocr':'text',chars:doc.text.length,start:0,end:doc.text.length,text:doc.text}];
+  const totalPageCount=provenance?.pageCount??Math.max(1,readerPages.reduce((max,entry)=>Math.max(max,entry.page),1));
+  const retainedPageMap=new Map((retainedPreview?.docId===doc.id?retainedPreview.pages:[]).filter(entry=>entry?.preview).map(entry=>[entry.page,entry]));
+  const pageUnreadable=entry=>entry.chars===0||entry.unreadable===true||(Array.isArray(entry.warnings)&&entry.warnings.some(code=>code==='ocr_unreadable'||code==='ocr_content_rejected'));
+  const pageUncertain=entry=>!pageUnreadable(entry)&&(entry.status==='review'||(Array.isArray(entry.warnings)&&entry.warnings.some(code=>/^(low_confidence|uncertain|language_uncertain)/.test(code))));
+  const pageConflict=entry=>doc.consistency==='discrepancy_requires_review'||(Array.isArray(entry.warnings)&&entry.warnings.some(code=>/conflict|discrepan/i.test(code)));
+  const languageLabel=code=>code==='eng'?t.languageNameEnglish:code==='fas'?t.languageNameDari:code==='pus'?t.languageNamePashto:code==='mixed'?(t.ocrLanguageMixed??code):code==='auto'?(t.ocrLanguageAuto??code):code;
+  const pageReader=element('section','',content);pageReader.className='document-page-reader';pageReader.setAttribute('aria-labelledby','document-page-reader-title');
+  const pageReaderHead=element('div','',pageReader);pageReaderHead.className='document-page-reader-head';
+  const pageReaderTitle=element('h4',t.readerPagesTitle,pageReaderHead);pageReaderTitle.id='document-page-reader-title';
+  const pageReaderStatus=element('p','',pageReaderHead);pageReaderStatus.className='document-page-reader-status';pageReaderStatus.setAttribute('aria-live','polite');pageReaderStatus.setAttribute('aria-atomic','true');
+  const pageNav=element('div','',pageReader);pageNav.className='document-page-nav';
+  const pagePrev=element('button',t.readerPreviousPage,pageNav);pagePrev.type='button';pagePrev.className='primary-link secondary';pagePrev.dataset.action='reader-previous-page';
+  const pageSelectLabel=element('label',t.readerPageSelector,pageNav);pageSelectLabel.className='sr-only';pageSelectLabel.htmlFor='document-reader-page-select';
+  const pageSelect=element('select','',pageNav);pageSelect.id='document-reader-page-select';pageSelect.dataset.action='reader-page-select';
+  for(const entry of readerPages){const option=element('option',replaceCopyTokens(t.readerPageOf,{page:readerNumber.format(entry.page),total:readerNumber.format(totalPageCount)}),pageSelect);option.value=String(entry.page);}
+  const pageNext=element('button',t.readerNextPage,pageNav);pageNext.type='button';pageNext.className='primary-link secondary';pageNext.dataset.action='reader-next-page';
+  if(doc.ocrLanguage){const languageNote=element('p',`${t.readerLanguageLabel}: ${languageLabel(doc.ocrLanguage)}`,pageReader);languageNote.className='document-page-language';}
+  const pageFlagList=element('ul','',pageReader);pageFlagList.className='document-page-flags';
+  const unreadablePages=readerPages.filter(pageUnreadable).map(entry=>entry.page);
+  const uncertainPages=readerPages.filter(pageUncertain).map(entry=>entry.page);
+  if(unreadablePages.length){const flag=element('li',replaceCopyTokens(t.readerUnreadableList,{pages:localizedPageList(unreadablePages,language)}),pageFlagList);flag.className='document-page-flag document-page-flag-unreadable';}
+  if(uncertainPages.length){const flag=element('li',replaceCopyTokens(t.readerUncertainList,{pages:localizedPageList(uncertainPages,language)}),pageFlagList);flag.className='document-page-flag document-page-flag-uncertain';}
+  if(doc.consistency==='discrepancy_requires_review'){const flag=element('li',t.readerConflictBadge,pageFlagList);flag.className='document-page-flag document-page-flag-conflict';}
+  if(!pageFlagList.children.length)pageFlagList.hidden=true;
+  const pageColumns=element('div','',pageReader);pageColumns.className='document-page-columns';
+  const pagePreviewColumn=element('div','',pageColumns);pagePreviewColumn.className='document-page-preview';
+  const pageTextColumn=element('div','',pageColumns);pageTextColumn.className='document-page-text-column';
+  let readerPreview=null,readerPreviewNote=null;
+  let pageOriginalImage=null,pageOriginalCaption=null,pageOriginalEnlarge=null;
+  if(retainedPageMap.size){
+   readerPreview=element('figure','',pagePreviewColumn);readerPreview.className='document-review-original document-reader-original document-page-original';
+   pageOriginalImage=element('img','',readerPreview);pageOriginalImage.className='document-review-image';pageOriginalImage.alt='';
+   const pageOriginalActions=element('div','',readerPreview);pageOriginalActions.className='document-review-actions';
+   pageOriginalEnlarge=element('button',t.reviewEnlarge,pageOriginalActions);pageOriginalEnlarge.type='button';pageOriginalEnlarge.className='primary-link secondary';pageOriginalEnlarge.dataset.action='enlarge-reader-page';
+   pageOriginalCaption=element('figcaption','',readerPreview);pageOriginalCaption.className='document-review-caption';
   }
+  readerPreviewNote=element('p',retainedPageMap.size?t.reviewPreviewNote:t.readerPreviewUnavailable,pagePreviewColumn);readerPreviewNote.className='document-review-caption document-reader-preview-note';
+  const pageBadges=element('div','',pageTextColumn);pageBadges.className='document-page-badges';
+  const pageTextLabel=element('h5',t.readerPageText,pageTextColumn);pageTextLabel.className='document-page-text-title';
+  const pageText=element('pre','',pageTextColumn);pageText.className='document-page-text';pageText.dir='auto';pageText.tabIndex=0;
+  const pageEmptyNote=element('p',t.readerPageEmpty,pageTextColumn);pageEmptyNote.className='document-page-empty';
+  const pageProvenanceNote=element('p','',pageTextColumn);pageProvenanceNote.className='document-page-provenance-line';
+  const canEditSavedPage=!doc.reviewedAt&&!(Array.isArray(doc.mapping)&&doc.mapping.length);
+  const editReaderPage=element('button',t.reviewManualPage,pageTextColumn);editReaderPage.type='button';editReaderPage.className='primary-link secondary document-reader-edit';editReaderPage.dataset.action='edit-reader-page';editReaderPage.hidden=!canEditSavedPage;
+  editReaderPage.addEventListener('click',()=>{const entry=readerPages.find(item=>item.page===readerShownPage);if(entry)openSavedPageDialog(doc,entry);});
+  let readerPageIndex=0,readerShownPage=readerPages[0]?.page??1;
+  const captionForReader=entry=>{const label=replaceCopyTokens(t.readerPageOf,{page:readerNumber.format(entry.page),total:readerNumber.format(totalPageCount)});const mode=entry.method==='ocr'?t.pageModeOcr:t.pageModeText;const confidence=typeof entry.confidence==='number'&&Number.isFinite(entry.confidence)?` · ${replaceCopyTokens(t.reviewConfidence,{percent:readerNumber.format(Math.round(entry.confidence))})}`:'';return `${t.reviewOriginal} · ${label} · ${mode}${confidence}${pageUncertain(entry)?` · ${t.reviewNeedsCheck}`:''}`;};
+  const renderReaderPreview=pageNumber=>{
+   const index=Math.max(0,readerPages.findIndex(entry=>entry.page===Number(pageNumber)));
+   readerPageIndex=index;const entry=readerPages[index];if(!entry)return;
+   readerShownPage=entry.page;
+   pageSelect.value=String(entry.page);
+   pagePrev.disabled=index<=0;pageNext.disabled=index>=readerPages.length-1;
+   pageReaderStatus.textContent=replaceCopyTokens(t.readerPageOf,{page:readerNumber.format(entry.page),total:readerNumber.format(totalPageCount)});
+   const text=entry.text??'';
+   pageText.textContent=text;pageText.hidden=!text.trim();pageEmptyNote.hidden=!!text.trim();
+   pageBadges.replaceChildren();
+   if(pageUnreadable(entry)){const badge=element('span',t.readerUnreadableBadge,pageBadges);badge.className='document-page-badge document-page-badge-unreadable';}
+   if(pageUncertain(entry)){const badge=element('span',t.readerUncertainBadge,pageBadges);badge.className='document-page-badge document-page-badge-uncertain';}
+   if(pageConflict(entry)){const badge=element('span',t.readerConflictBadge,pageBadges);badge.className='document-page-badge document-page-badge-conflict';}
+   if(Array.isArray(entry.warnings)&&entry.warnings.includes('manual_transcription')){const badge=element('span',t.reviewWarnings.manual_transcription,pageBadges);badge.className='document-page-badge document-page-badge-manual';}
+   if(Array.isArray(entry.warnings))for(const code of entry.warnings){const label=t.reviewWarnings[code];if(!label||code==='manual_transcription')continue;const badge=element('span',label,pageBadges);badge.className='document-page-badge document-page-badge-warning';}
+   const mode=entry.method==='ocr'?t.pageModeOcr:t.pageModeText;
+   const confidence=typeof entry.confidence==='number'&&Number.isFinite(entry.confidence)?` · ${replaceCopyTokens(t.reviewConfidence,{percent:readerNumber.format(Math.round(entry.confidence))})}`:'';
+   pageProvenanceNote.textContent=`${replaceCopyTokens(t.readerPageOf,{page:readerNumber.format(entry.page),total:readerNumber.format(totalPageCount)})} · ${mode}${confidence}${entry.language?` · ${replaceCopyTokens(t.readerPageLanguage,{language:languageLabel(entry.language)})}`:''}`;
+   const retained=retainedPageMap.get(entry.page);
+   if(readerPreview&&pageOriginalImage){
+    readerPreview.hidden=!retained;
+    if(retained){pageOriginalImage.src=retained.preview;pageOriginalImage.alt=replaceCopyTokens(t.reviewOriginalAlt,{page:readerNumber.format(entry.page)});pageOriginalCaption.textContent=captionForReader(retained);}
+   }
+   if(readerPreviewNote)readerPreviewNote.textContent=retained?t.reviewPreviewNote:t.readerPreviewUnavailable;
+   if(pageOriginalEnlarge)pageOriginalEnlarge.onclick=()=>{const retainedEntry=retainedPageMap.get(entry.page);if(retainedEntry)openEnlarge({src:retainedEntry.preview,alt:replaceCopyTokens(t.reviewOriginalAlt,{page:readerNumber.format(entry.page)}),caption:captionForReader(retainedEntry)});};
+  };
+  pagePrev.addEventListener('click',()=>{if(readerPageIndex>0)renderReaderPreview(readerPages[readerPageIndex-1].page);});
+  pageNext.addEventListener('click',()=>{if(readerPageIndex<readerPages.length-1)renderReaderPreview(readerPages[readerPageIndex+1].page);});
+  pageSelect.addEventListener('change',()=>renderReaderPreview(Number(pageSelect.value)));
+  const initialPage=readerInitialPage&&readerPages.some(entry=>entry.page===readerInitialPage)?readerInitialPage:(readerPages[0]?.page??1);
+  readerInitialPage=null;
+  renderReaderPreview(initialPage);
+  // Keep the review page selected for the first awaiting claim when this is an
+  // unreviewed document, so the preview and claim point at the same page.
+  if(!doc.reviewedAt&&retainedPageMap.size){const matchingClaim=(Array.isArray(doc.pending)?doc.pending:[]).find(claim=>retainedPageMap.has(claim.sourcePage));if(matchingClaim)renderReaderPreview(matchingClaim.sourcePage);}
   const review=element('form','',content),editors=[];
   if(!doc.pending.length)element('p',doc.reviewedAt?t.done:t.empty,review);
   for(const claim of doc.reviewedAt?[]:doc.pending){
@@ -988,19 +1296,39 @@ export function mountDocuments(root,language='en'){
    status.textContent=(mappingCopy[language]??mappingCopy.en).saved;
   });
   const remove=element('button',t.remove,content);remove.type='button';remove.className='text-button danger';remove.dataset.action='delete-document';
-  // Destructive and irreversible: require a second, explicit click.
-  let removeConfirming=false,removeTimer;
   remove.addEventListener('click',()=>{
-   if(!removeConfirming){removeConfirming=true;remove.textContent=t.removeConfirm;removeTimer=setTimeout(()=>{removeConfirming=false;remove.textContent=t.remove;},8000);return;}
-   clearTimeout(removeTimer);removeConfirming=false;remove.textContent=t.remove;
-   busy(async()=>{await api(`/api/documents/${doc.id}`,'DELETE');current=null;retainedPreview=null;closeEnlarge();content.replaceChildren();publish(await api('/api/profile'));status.textContent=t.deleted;/* An empty reader must not keep claiming the review stage is current. */setDocumentStage('upload');await refreshLibrary();});
+   openDeleteDialog({id:doc.id,title:documentHeading(doc.text),uploadedAt:doc.uploadedAt},async()=>{
+    await busy(async()=>{
+     await api(`/api/documents/${doc.id}`,'DELETE');deletedDocumentIds.add(doc.id);current=null;retainedPreview=null;closeEnlarge();content.replaceChildren();publish(await api('/api/profile'));status.textContent=t.deleted;/* An empty reader must not keep claiming the review stage is current. */setDocumentStage('upload');await refreshLibrary();
+    });
+    focusAfterDelete();
+   });
   });
   // The reader can render while the enclosing save/open operation still refreshes
   // the library. Keep its controls disabled until that operation releases the
   // shared busy lock, otherwise an immediate click is silently dropped.
   if(inFlight)for(const button of content.querySelectorAll('button'))button.disabled=true;
  }
- async function saveExtractedText(text,method,provenance,facts={}){
+ const buildUploadProvenance=()=>{
+  const base=previewProvenanceValue();if(!base||!Array.isArray(base.pages))return null;
+  const selectedLanguage=['eng','fas','pus'].includes(pendingOcrLanguage)?pendingOcrLanguage:null;
+  return {...base,pages:base.pages.map(entry=>{
+   const rich=reviewPages.find(item=>item.page===entry.page);
+   if(!rich)return {...entry};
+   const page={...entry};
+   if(typeof rich.confidence==='number'&&Number.isFinite(rich.confidence))page.confidence=Math.max(0,Math.min(100,rich.confidence));
+   if(rich.status==='ok'||rich.status==='review')page.status=rich.status;
+   const warnings=[...new Set((Array.isArray(rich.warnings)?rich.warnings:[]).filter(code=>typeof code==='string'&&/^[a-z0-9_]{1,64}$/.test(code)))].slice(0,20);
+   if(warnings.length)page.warnings=warnings;
+   const detected=Array.isArray(rich.languageDetection?.languages)?rich.languageDetection.languages:[];
+   const detectedCode=detected.length>1?'mixed':detected[0];
+   const language=detectedCode&&OCR_LANGUAGE_CODES.includes(detectedCode)?detectedCode:rich.language&&OCR_LANGUAGE_CODES.includes(rich.language)?rich.language:selectedLanguage;
+   if(language)page.language=language;
+   if(entry.chars===0||rich.unreadable===true||warnings.some(code=>code==='ocr_unreadable'||code==='ocr_content_rejected'))page.unreadable=true;
+   return page;
+  })};
+ };
+ async function saveExtractedText(text,method,provenance,facts={},ocrLanguage=null){
   if(!consent.checked)throw Object.assign(Error('Consent required'),{code:'error'});
   if(!text.trim())throw Object.assign(Error('Empty extraction'),{code:'emptyFile'});
   const maxBytes=method==='utf8_text'?12000:48000;
@@ -1013,6 +1341,7 @@ export function mountDocuments(root,language='en'){
   }
      const body={text,mime:'text/plain',consent:true,extractionMethod:method,requestId:lastUploadRequestId};
    if(provenance&&Array.isArray(provenance.pages)&&provenance.pages.length)body.pageProvenance=provenance;
+   if(ocrLanguage&&OCR_LANGUAGE_CODES.includes(ocrLanguage))body.ocrLanguage=ocrLanguage;
    Object.assign(body,facts);
   try{current=await api('/api/documents','POST',body);}
   catch(error){if(method!=='utf8_text'&&error?.code==='error'&&new TextEncoder().encode(text).length>12000)throw Object.assign(Error('Server text limit'),{code:'backendTextLimit'});throw error;}
@@ -1034,7 +1363,7 @@ export function mountDocuments(root,language='en'){
   // not something the reader found in the document.
   const rewritten=extractedText!==null&&isRewrittenText(extractedText,text);
   const method=rewritten?(pendingMethod==='local_image_ocr'?'manual_transcription_from_image':'manual_transcription_from_pdf'):pendingMethod;
-     const provenance=rewritten?null:previewProvenanceValue();
+     const provenance=rewritten?null:buildUploadProvenance();
    // An edit can drop the page positions, but not the fact that a page was read
    // from a picture, nor which lines the student changed.
    const facts={};
@@ -1043,7 +1372,7 @@ export function mountDocuments(root,language='en'){
     if(editedLines.length)facts.editedLines=editedLines;
     if(pendingProvenance&&!provenance)facts.readFromImage=pendingProvenance.pages.some(page=>page.method==='ocr');
    }
-   busy(async()=>{await saveExtractedText(text,method,provenance,facts);});});
+   busy(async()=>{await saveExtractedText(text,method,provenance,facts,pendingOcrLanguage);});});
  function requireConsent(){
   consent.removeAttribute('aria-invalid');
   if(consent.checked)return true;
@@ -1051,7 +1380,7 @@ export function mountDocuments(root,language='en'){
  }
  // Open the review box empty, for the student's own transcription of a file.
  function startTyping(name,message){
-  pendingMethod=/\.pdf$/i.test(name)?'manual_transcription_from_pdf':'manual_transcription_from_image';pendingProvenance=null;pendingOriginalText='';extractedText=null;reviewPages=[];reviewPageIndex=0;retainedPreview=null;closeEnlarge();reviewReprocessStatus.textContent='';
+  pendingMethod=/\.pdf$/i.test(name)?'manual_transcription_from_pdf':'manual_transcription_from_image';pendingProvenance=null;pendingOriginalText='';pendingOcrLanguage=null;extractedText=null;reviewPages=[];reviewPageIndex=0;retainedPreview=null;closeEnlarge();reviewReprocessStatus.textContent='';
   previewText.value='';previewProvenance.hidden=true;previewProvenance.textContent='';renderReview();preview.hidden=false;setDocumentStage('extract');previewText.focus();status.textContent=message;
  }
  form.addEventListener('submit',event=>{event.preventDefault();dropReset();hideRecovery();if(atCapacity){status.textContent=(capacityCopy[language]??capacityCopy.en).full;return;}if(!requireConsent())return;busy(async()=>{
@@ -1130,7 +1459,7 @@ export function mountDocuments(root,language='en'){
    if(alreadyEdited){
     status.textContent=t.retryKeptEdits;previewText.focus({preventScroll:true});return;
    }
-   pendingMethod=extracted.method;pendingProvenance=extracted.pageProvenance??null;pendingOriginalText=extracted.text;extractedText=extracted.text;
+   pendingMethod=extracted.method;pendingProvenance=extracted.pageProvenance??null;pendingOriginalText=extracted.text;pendingOcrLanguage=readsPicture?ocrSelect.value:null;extractedText=extracted.text;
    reviewPages=buildReviewPages(extracted);reviewPageIndex=0;reviewReprocessStatus.textContent='';
    previewText.value=extracted.text;preview.hidden=false;setDocumentStage('extract');
    renderReview();renderPreviewProvenance();
