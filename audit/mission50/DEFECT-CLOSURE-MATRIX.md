@@ -6,6 +6,7 @@
 - **Mission 49 independent audit:** `dff3e771a4ef2b5df62452525034c9146a07f262`
 - **Date:** 27 December 2026; final correction added 28 December 2026
 - **Final correction base commit:** `ede8a74552b70f33e400b4a86ad0aac15caecc73`
+- **Corrected baseline commit:** `5ff990558139fc74304f34a1c914884b5c30ef70` (code, tests and closure documents)
 - **Scope:** Authentication and security remediations A49-01 through A49-20 plus independent clearance findings C50-01 through C50-06. Synthetic accounts and documents only. No merge, deployment, cloud setting change or public release was made.
 
 ## Status rules

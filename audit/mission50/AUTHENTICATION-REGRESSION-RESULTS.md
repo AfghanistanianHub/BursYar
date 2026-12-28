@@ -100,7 +100,7 @@ The pushed candidate runs `.github/workflows/web-checks.yml`. The workflow inclu
 
 ## Final correction verification (28 December 2026)
 
-Run locally on the final correction applied on base `ede8a74552b70f33e400b4a86ad0aac15caecc73` with pinned Playwright browsers (Chromium 1255 / Chrome for Testing 159.0.8154.6, WebKit 2388 / WebKit 27.2). Synthetic accounts and documents only. No push, deployment, cloud setting change, merge or hosted test was performed during these checks.
+Run locally on the final correction commit `5ff990558139fc74304f34a1c914884b5c30ef70` applied on base `ede8a74552b70f33e400b4a86ad0aac15caecc73` with pinned Playwright browsers (Chromium 1255 / Chrome for Testing 159.0.8154.6, WebKit 2388 / WebKit 27.2). Synthetic accounts and documents only. No push, deployment, cloud setting change, merge or hosted test was performed during these checks.
 
 | Check | Command | Observed result |
 |---|---|---|
