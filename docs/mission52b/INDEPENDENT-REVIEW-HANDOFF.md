@@ -6,15 +6,15 @@
 **Isolated branch:** `work/mission52b-final-visual-remediation`  
 **Audited baseline:** `316c0d26e0db24c6a77eadb5c4dc17cc72eb650b` (PR #195 head)  
 **Integration base:** `ede8a74` (PR #195 baseline plus verified Mission 50 commits `c99be3e`, `a41da09`, `ede8a74`)  
-**DOC-01/DOC-02 recovery candidate:** `1c4842bb0e8ef464bb51f5c203cd36bb8a8c633d` (adds structured document library, accessible deletion, server tombstones/restoration and the page-oriented reader on top of the visual/auth remediation)
+**DOC-01/DOC-02 recovery candidate:** `dd9b40b22e46120bee1fe99176c448979dd550e4` (implementation code candidate; `1c4842bb0e8ef464bb51f5c203cd36bb8a8c633d` added structured document library, accessible deletion, server tombstones/restoration and the page-oriented reader; `dd9b40b` is the audit-hardening follow-up; `1f74362b7b4fb1900976d974fa551e17dad7ee1f` stabilizes the DOC recovery browser helper with no product-code change)
 
 ## DOC-01/DOC-02 recovery contingency (new candidate)
 
 The previous uncommitted DOC-01/DOC-02 work could not be recovered. The DOC-01/DOC-02 functionality was reconstructed and committed in `1c4842bb0e8ef464bb51f5c203cd36bb8a8c633d` after inspecting the current implementation and reproducing the defects:
 
-- **DOC-01:** structured document cards with visible Open/Review/Delete actions; modal `alertdialog` deletion confirmation naming the document; server-side ownership checks; evidence-aware deletion that preserves independent facts, uses other valid document evidence or restores the previous manual declaration, clears `duplicateOf` and repairs `previousFact` chains; bounded (50) upload-request tombstones so stale retries are refused with 409; client filtering of deleted IDs in stale library responses; identity-change dispatch so sign-in after sign-out reloads the document workspace.
-- **DOC-02:** page navigation/selector/numbering; original-page preview beside editable extracted text; zoom and native/fallback full-screen review; OCR language and enriched page provenance on upload; unreadable/uncertain/conflicting flags; page-specific manual transcription and reprocessing (including empty pages); retained Mission 52B network-interruption work guards; EN/LTR, FA/RTL and PS/RTL copy and layout.
-- Full implementation and evidence detail: `docs/mission52b/DOCUMENT-MANAGEMENT-READER.md`. New tests: `tests/mission52b-documents-recovery.test.js` (7 tests) and `verification/mission52b-doc-recovery-browser.mjs` (65 checks, wired into the `mission52b` CI job and artifact upload).
+- **DOC-01:** structured document cards with visible Open/Review/Delete actions; modal `alertdialog` deletion confirmation naming the document; post-delete focus moves to the next card or library control; server-side ownership checks; evidence-aware deletion that preserves independent facts, uses other valid document evidence or restores the previous manual declaration, clears `duplicateOf` and repairs `previousFact` chains; 50 metadata tombstones plus a separate request-key tombstone table retaining up to 5000 deleted upload keys so stale retries are refused with 409 after metadata pruning; client filtering of deleted IDs in stale library responses; identity-change dispatch so sign-in after sign-out reloads the document workspace.
+- **DOC-02:** page navigation/selector/numbering; original-page preview beside editable extracted text during extraction review, and a retained preview column in the saved reader while the preview is still in memory; zoom and native/fallback full-screen review; OCR language and enriched page provenance on upload (32768-byte ceiling holding full 50-page warning data); unreadable/uncertain/conflicting flags; page-specific manual transcription before saving and manual transcription of one saved page after reopening an unreviewed document through `POST /api/documents/:id/page`; page-specific reprocessing in the extraction preview; retained Mission 52B network-interruption work guards; EN/LTR, FA/RTL and PS/RTL copy and layout.
+- Full implementation and evidence detail: `docs/mission52b/DOCUMENT-MANAGEMENT-READER.md`. Tests: `tests/mission52b-documents-recovery.test.js` (10 tests) and `verification/mission52b-doc-recovery-browser.mjs` (69 checks, wired into the `mission52b` CI job and artifact upload).
 - Translation registry regenerated to 553 pending rows (175 changed/new strings against `ede8a74`; 37 rows added); no translation was approved.
 
 ## Exact implementation candidate
@@ -32,8 +32,23 @@ Commit sequence on the isolated branch:
 | `7ce546abe526ef5c489fe9e3a046e56bed2f5e63` | Add the first independent review handoff packet |
 | `62f7b1d517cd3d5705f6c153855dc8d1f6d9c6e2` | Close independent review gaps: visible unverified-account action feedback, bounded runtime retry URL set, honest unknown-probe state, modal refresh alertdialog with focus trap/inert background, pinned translation-registry baseline, aligned validation scope and CLS limitation disclosure |
 | `1c4842bb0e8ef464bb51f5c203cd36bb8a8c633d` | Reconstruct DOC-01/DOC-02: structured library/actions/delete dialog; evidence-aware deletion and manual restoration; tombstones/stale-list guards; page reader, preview, full-screen, manual transcription/reprocessing; recovery tests/CI/docs/registry rows |
+| `53ecc1253cdd077de7a688784a3864ebc8d76af4` | Record the DOC-01/DOC-02 candidate SHA in handoff docs |
+| `fe4aa86aa6fa826e12058a1cc353280f91f86a0a` | Fix `verification/browser.mjs` delete dialog and add `report.json`/error logging to the DOC recovery browser suite |
+| `dd9b40b22e46120bee1fe99176c448979dd550e4` | Audit hardening: separate request-key tombstones, 32768-byte provenance limit for 50-page warning data, saved-page manual transcription route and reader UI, post-delete focus return, expanded unit/browser coverage |
+| `1f74362b7b4fb1900976d974fa551e17dad7ee1f` | Test stabilization: wait for the reader busy lock before selecting a claim and clicking submit in the DOC recovery browser helper; no product-code change |
 
-A final docs-only commit updates this handoff file with CI run IDs for `62f7b1d`. It does not change application code, tests, CI configuration or evidence. The implementation SHA above is the code candidate.
+A final docs-only commit updates this handoff file with the final head details. It does not change application code, tests, CI configuration or evidence. The implementation SHA above is the code candidate; the final branch head is a docs-only commit on top of `1f74362`.
+
+### CI runs on `dd9b40b22e46120bee1fe99176c448979dd550e4`
+
+| Workflow | Event | Run ID | Conclusion |
+|---|---|---:|---|
+| BursYar web checks | `pull_request` | [`52256200232`](https://github.com/AfghanistanianHub/BursYar/actions/runs/52256200232) | `verify`, `auth-release-gate`, integrations, `scan-webkit`, `auth-webkit` and `macos-helper` succeeded; `mission52b`, `browser` and `emulator` were superseded by the next push while still running |
+| BursYar web checks | `push` | [`52256196406`](https://github.com/AfghanistanianHub/BursYar/actions/runs/52256196406) | `verify`, `auth-release-gate`, integrations, `scan-webkit`, `auth-webkit` and `macos-helper` succeeded; `mission52b` failed in the DOC recovery browser suite (`acceptClaim` race: helper selected a claim while the review-card open busy lock replaced the reader; artifact `report.json` showed 69 checks up to the review flow, one pending claim left), fixed in `1f74362`; `browser` and `emulator` were superseded by the next push while still running |
+| Visual and UX checks | `pull_request` | [`52256200254`](https://github.com/AfghanistanianHub/BursYar/actions/runs/52256200254) | success |
+| Visual and UX checks | `push` | [`52256196386`](https://github.com/AfghanistanianHub/BursYar/actions/runs/52256196386) | success |
+
+The final code head `1f74362` (same product code as `dd9b40b`) and the final docs-only head have fresh push and pull_request runs reported on PR #207; their run IDs are recorded in the PR checks and final handoff message.
 
 ### CI runs on `62f7b1d517cd3d5705f6c153855dc8d1f6d9c6e2`
 
@@ -50,7 +65,19 @@ The `BursYar web checks` jobs on `62f7b1d` include `verify`, `auth-release-gate`
 
 Earlier commit `c494ba5` also had four successful workflow runs (`52226043900`, `52226053243`, `52226043919`, `52226053282`); `62f7b1d` adds the review-gap fixes on top of it. Earlier attempts (`e78e893`, `ceef45f`, `b4b5853`) are superseded for CI sign-off: their `browser` job failed on pre-existing browser expectations that needed intentional updates for Mission 52B copy/view changes (`dashboard-browser.mjs`, `public-route-matrix.mjs`, `document-ocr-integration.mjs`/preview wording, `mission38-document-intelligence-browser.mjs`). All those expectations were updated in `ceef45f`, `b4b5853` and `c494ba5`.
 
-### Independent audit pass fixes
+### DOC-01/DOC-02 audit hardening pass (`dd9b40b`)
+
+An independent audit of the DOC-01/DOC-02 candidate named these gaps; the worth-fixing items were applied in `dd9b40b`:
+
+- **50-page provenance ceiling:** raised `MAX_PAGE_PROVENANCE_BYTES` from 8192 to 32768. A new test sends a 50-page PDF with confidence, status, language and five warning codes per page (fixture larger than 8192 bytes) and verifies upload and snapshot restore.
+- **Tombstone pruning resurrection:** added `document_request_tombstones` (up to 5000 deleted upload request keys per owner), populated on delete/erase and preserved in snapshot/restore. Metadata tombstones remain capped at 50; a test performs 60 upload/delete cycles and verifies the first request key is still refused with 409 after snapshot restore and erasure.
+- **Saved-page manual transcription:** added owner-scoped `DocumentStore.updatePage` / `POST /api/documents/:id/page` and a "Type this page myself" action in the saved reader for unreviewed, unmapped documents. It replaces one page, recalculates all page offsets, marks the page `manual_transcription`/`review`, regenerates pending claims with changed lines marked `studentEdited`, and keeps reviewed/mapped text read-only. Unit and browser checks cover page text, provenance, claim ownership, focus, and persistence.
+- **Post-delete focus:** confirmed deletion no longer returns focus before the card is removed; focus moves to the next card or remaining library control, covered by browser check `delete-confirm-moves-focus`.
+- **Honest limitations:** documented that original previews remain session-only in memory, page-specific reprocessing remains in the extraction preview because the original file is not persisted, saved-page editing is pre-review only, and legacy chooser controls are intentionally kept for compatibility.
+
+Known design/maintainability notes left as follow-up rather than changed in this pass: `src/documents.js` remains a large single module with some duplicated provenance loops and source-regex tests; the legacy chooser/Open/Refresh controls remain alongside structured cards for existing regression compatibility. These are not behavior failures in DOC-01/DOC-02.
+
+### Earlier independent audit pass fixes
 
 An independent review pass on `7ce546a` named gaps that were then fixed in `62f7b1d`:
 
@@ -100,9 +127,10 @@ All 24 findings are **FIXED** (24 FIXED, 0 ALREADY FIXED, 0 BLOCKED, 0 OWNER DEC
 
 | Check | Observed result |
 |---|---|
-| Mission 52B unit suites | 50 tests, 50 pass, 0 fail |
-| Full `npm test` | 1561 tests: 1556 pass, 0 fail, 5 skipped (includes research freshness) |
-| DOC recovery browser (EN/FA/PS) | 65 / 65 checks pass, 0 fail |
+| Mission 52B unit suites | 53 tests, 53 pass, 0 fail |
+| Full `npm test` | 1564 tests: 1559 pass, 0 fail, 5 skipped (includes research freshness) |
+| DOC recovery browser (EN/FA/PS) | 69 / 69 checks pass, 0 fail |
+| DOC recovery unit suite | 10 tests, 10 pass, 0 fail |
 | Evaluation | 60 checks passed (`passed: true`) |
 | Auth emulator / Mission 52B auth browser | 43 checks passed / 4 scenarios, 130 checks, 0 failed |
 | Firebase emulator suite | 58 checks passed (`passed: true`) |
@@ -135,7 +163,7 @@ Local font-environment note: `verification/document-ocr-integration.mjs` reporte
   - `after/documents/` — 12 document preview/cancel/enlarge/OCR screenshots.
 - **Benchmarks:** `docs/mission52b/evidence/benchmarks/baseline-ede8a74.json`, `after-final.json`, and intermediate `subagent-integrated-after.json`.
 - **Responsive reports:** `after/mission52b-responsive-chromium.json`, `after/mission52b-responsive-webkit.json`.
-- **DOC recovery artifacts:** `verification/artifacts/mission52b-doc-recovery/` (screenshots/reports generated by the new 65-check suite; automated DOM/overflow/RTL/dialog checks passed; screenshots were not individually manually viewed by the agent).
+- **DOC recovery artifacts:** `verification/artifacts/mission52b-doc-recovery/` (screenshots/reports generated by the 69-check suite; automated DOM/overflow/RTL/dialog checks passed; screenshots were not individually manually viewed by the agent).
 - **Auth artifacts:** `verification/artifacts/auth/` (39 files, local workspace; generated by existing auth suites).
 - The audit's referenced screenshots were unavailable; the before set is a genuine rebuild/run of `ede8a74`, not fabricated.
 
@@ -165,8 +193,11 @@ Benchmark headline (Chromium, 3 repeats, 400 kbit/s cold): first visible text me
 - **Real devices** and **screen readers** were not tested; automated axe/keyboard checks are not manual WCAG conformance or assistive-technology proof.
 - **Hosted authentication/live staging** was not tested; all auth evidence is local Auth emulator/private evidence and must not be described as hosted acceptance.
 - Low-bandwidth timing uses local CDP throttling in Chromium only.
+- DOC-02 session limits: original previews exist only in the current browser session's memory; after reload the reader shows text and an explicit preview-unavailable note. Saved-page manual transcription is available only before review or mapping; reviewed/mapped pages stay read-only. Page-specific reprocessing is limited to the extraction preview where the original file is present and is not available after reload.
+- Request-key tombstones retain up to 5000 deleted upload keys per owner (separate from the 50 metadata tombstones); this bounds snapshot size. A stale retry for a retained key is refused with 409.
+- Legacy chooser/Open/Refresh controls remain intentionally duplicated alongside structured cards so existing document browser suites keep working.
 - Baseline OCR Pashto misread exists in this local environment (reproduced on `ede8a74`); CI on `c494ba5` passed and `62f7b1d` does not change OCR code.
-- One parallel local `npm test` run hit a server-startup `ECONNREFUSED` in `tests/mission34-enrollment.test.js`; the test passed alone (7/7). Every later full run passed, including the final candidate `1c4842b` run of 1561 tests (1556 pass, 0 fail, 5 skipped). CI `verify` passed on `c494ba5`, passed on the same-SHA `pull_request` run `52230740244`, and failed once at `Run npm test` on the `62f7b1d` push run `52230732675`; the failing test name was not available from public logs. The `1c4842b` candidate is rechecked by fresh CI runs.
+- One parallel local `npm test` run hit a server-startup `ECONNREFUSED` in `tests/mission34-enrollment.test.js`; the test passed alone (7/7). Later full runs passed, including the `1c4842b` run of 1561 tests (1556 pass, 0 fail, 5 skipped) and the final code candidate `dd9b40b` run of 1564 tests (1559 pass, 0 fail, 5 skipped). CI `verify` passed on `c494ba5`, passed on the same-SHA `pull_request` run `52230740244`, and failed once at `Run npm test` on the `62f7b1d` push run `52230732675`; the failing test name was not available from public logs. CI runs for `dd9b40b` and the final docs head are recorded on PR #207 and in the CI section above.
 - Authoritative audit reports were absent from the workspace and were not reviewed.
 - CLS/font-swap layout stability was not directly instrumented; see `LOW-BANDWIDTH-BENCHMARKS.md`.
 - Dashboard and auth surfaces are not part of the full eight-width/reflow matrix; exact checked combinations are listed in `RESPONSIVE-RTL-VALIDATION.md`.

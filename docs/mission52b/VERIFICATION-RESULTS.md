@@ -11,9 +11,9 @@ All results below are local, private-workspace results unless a hosted/CI run is
 
 | Check | Command | Observed result |
 |---|---|---|
-| Mission 52B unit suites | `npm run test:mission52b` (`mission52b-auth`, `mission52b-dashboard`, `mission52b-documents`, `mission52b-documents-recovery`, `mission52b-public`) | 50 tests, 50 pass, 0 fail |
-| Full Node test suite | `npm test` | 1561 tests: 1556 pass, 0 fail, 5 skipped (includes research freshness script) |
-| DOC-01/DOC-02 recovery unit suite | `node --test tests/mission52b-documents-recovery.test.js` | 7 tests, 7 pass, 0 fail |
+| Mission 52B unit suites | `npm run test:mission52b` (`mission52b-auth`, `mission52b-dashboard`, `mission52b-documents`, `mission52b-documents-recovery`, `mission52b-public`) | 53 tests, 53 pass, 0 fail |
+| Full Node test suite | `npm test` | 1564 tests: 1559 pass, 0 fail, 5 skipped (includes research freshness script) |
+| DOC-01/DOC-02 recovery unit suite | `node --test tests/mission52b-documents-recovery.test.js` | 10 tests, 10 pass, 0 fail (includes 50-page full-warning provenance, 60-delete tombstone pruning and saved-page manual transcription) |
 | Evaluation | `npm run test:evaluation` | 60 checks passed (`passed: true`; offline synthetic fixtures, no live Meta verification) |
 | Security request tests | `node --test verification/document-request-security.test.js` | 10 tests, 10 pass, 0 fail |
 | Auth emulator checks | `npm run test:auth-emulator` | 43 checks passed (`passed: true`) |
@@ -42,7 +42,7 @@ Commands require `source /tmp/pw-env.sh` and, for auth, local Firebase Auth emul
 | Responsive/RTL/reflow | WebKit (desktop Linux) | 559 / 559 pass, 0 fail |
 | Document loss prevention | Chromium | 56 / 56 pass, 0 fail |
 | Document loss prevention | WebKit (desktop Linux) | 56 / 56 pass, 0 fail (earlier candidate run; final candidate rechecked in Chromium) |
-| DOC-01/DOC-02 recovery (EN/FA/PS) | Chromium | 65 / 65 checks pass, 0 fail |
+| DOC-01/DOC-02 recovery (EN/FA/PS) | Chromium | 69 / 69 checks pass, 0 fail (includes saved-page manual edit and post-delete focus) |
 | OCR language browser | Chromium | passed (auto-language EN/FA/PS/mixed, manual model, low-memory phone, 320px accessibility) |
 | Auth UX (emulator) | Chromium | 4 scenarios, 130 / 130 pass |
 | Auth UX (emulator) | WebKit (desktop Linux) | 4 scenarios, 130 / 130 pass |

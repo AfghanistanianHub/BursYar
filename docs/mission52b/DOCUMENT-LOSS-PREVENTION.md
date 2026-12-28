@@ -55,7 +55,7 @@ While any guard is active, automatic reload/recovery is blocked. Refresh require
 - The structured library and page reader keep the same work-risk guards: deleting a document uses an explicit modal confirmation, and stale library responses cannot re-add a locally deleted card (`deletedDocumentIds` plus server `requestId` tombstones).
 - Page-specific manual transcription and reprocessing preserve other pages' unsaved edits and page provenance; manual transcription is outside the retained original preview so there is one editable extracted-text field per view.
 - Sign-out/sign-in reloads the document workspace only after the identity-change event; it does not run during an active unsaved document edit, so the work guards remain in control.
-- New coverage: `tests/mission52b-documents-recovery.test.js` (7 tests) and `verification/mission52b-doc-recovery-browser.mjs` (65 checks, including refresh, sign-out/sign-in, stale list filtering and lost-response stale retry 409).
+- New coverage: `tests/mission52b-documents-recovery.test.js` (10 tests) and `verification/mission52b-doc-recovery-browser.mjs` (69 checks, including refresh, sign-out/sign-in, stale list filtering, lost-response stale retry 409 and saved-page manual editing).
 
 ## Verification observed
 
@@ -96,7 +96,7 @@ Evidence artifacts:
 - `docs/mission52b/evidence/after/documents/chromium-ocr-preview-1280.png`
 - `docs/mission52b/evidence/after/documents/webkit-ocr-preview-1280.png`
 
-Related unit tests: `tests/mission52b-documents.test.js`, `tests/mission52b-documents-recovery.test.js` and `tests/stale-build-reload.test.js` (part of the passing 50-test Mission 52B unit set and full `npm test`; full suite 1561 tests: 1556 pass, 0 fail, 5 skipped).
+Related unit tests: `tests/mission52b-documents.test.js`, `tests/mission52b-documents-recovery.test.js` and `tests/stale-build-reload.test.js` (part of the passing 53-test Mission 52B unit set and full `npm test`; full suite 1564 tests: 1559 pass, 0 fail, 5 skipped).
 
 DOC-01/DOC-02 recovery artifacts are written to `verification/artifacts/mission52b-doc-recovery/` by the new browser suite; automated layout/RTL/dialog checks passed, and screenshots were not individually manually reviewed by the agent.
 
