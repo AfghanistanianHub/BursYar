@@ -27,7 +27,7 @@ try{
    const page=await context.newPage();
    const errors=[];
    page.on('pageerror',error=>errors.push(error.message));
-   const cases=[['home','','#bx-hero-title'],['find','#/find','#research-search'],['check','#/check','#source-url'],['prepare','#/prepare','#document-upload-form']];
+   const cases=[['home','','#bx-hero-title'],['find','#/find','#research-search'],['check','#/check','#source-url'],['prepare','#/prepare','.document-signed-out-note']];
    const labelled={find:'#research-search',check:'#source-url',prepare:'#document-upload-form input[type=file]'};
    const status={find:'#research-explorer [role=status]',check:'#source-status',prepare:'#documents [role=status]'};
    for(const [name,hash,ready] of cases){
@@ -43,7 +43,7 @@ try{
      expect((await page.title()).startsWith(title+' · ')).toBe(true);
      const bounds=await heading.boundingBox();
      const header=await page.locator('.site .header').boundingBox();
-     expect(bounds.y).toBeGreaterThanOrEqual(header.height-1);
+     expect(bounds.y,`${name}/${language}/${width} heading top above header`).toBeGreaterThanOrEqual(header.height-1);
      expect(bounds.y+bounds.height).toBeLessThan(450);
      const back=await page.locator('#tools .bx-tools-back').boundingBox();
      expect(back.y,`${name}/${language}/${width} back-link clipping`).toBeGreaterThanOrEqual(header.height-1);
@@ -133,7 +133,8 @@ try{
    }
    // M20-06: rendered manual-profile navigation, focus and Back behaviour.
    await page.goto(`${origin}/?view=prepare#/prepare`);
-   await expect(page.locator('#document-upload-form')).toBeVisible();
+   await expect(page.locator('.document-signed-out-note')).toBeVisible();
+   await expect(page.locator('#document-upload-form')).toBeHidden();
    const quickAlt=page.locator('.document-quick-alt a');
    await expect(quickAlt).toBeVisible();
    await quickAlt.click();
@@ -143,7 +144,8 @@ try{
    expect(await page.evaluate(()=>document.documentElement.dataset.view),`prepare/${language}/${width} stays in tools`).toBe('tools');
    await page.goBack();
    await expect.poll(()=>page.evaluate(()=>location.hash),{message:`prepare/${language}/${width} Back returns to prepare`}).toBe('#/prepare');
-   await expect(page.locator('#document-upload-form')).toBeVisible();
+   await expect(page.locator('.document-signed-out-note')).toBeVisible();
+   await expect(page.locator('#document-upload-form')).toBeHidden();
    expect(await page.evaluate(()=>document.documentElement.dataset.view),`prepare/${language}/${width} Back stays in tools`).toBe('tools');
    await page.goto(origin+'/?keyboard=1#/find');
    await page.keyboard.press('Tab');

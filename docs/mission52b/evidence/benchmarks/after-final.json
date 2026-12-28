@@ -1,7 +1,7 @@
 {
   "label": "after-final",
-  "startedAt": "2026-12-28T03:18:50.636Z",
-  "completedAt": "2026-12-28T03:22:11.818Z",
+  "startedAt": "2026-12-28T04:04:38.232Z",
+  "completedAt": "2026-12-28T04:07:53.137Z",
   "environment": {
     "method": "Chromium via Playwright + CDP Network.emulateNetworkConditions; local dist server with gzip and production-like cache headers",
     "latencyMs": {
@@ -24,13 +24,13 @@
     {
       "check": "en: 400 kbit/s cold median first visible text <= 2500 ms",
       "pass": true,
-      "observed": 468,
-      "worst": 476
+      "observed": 476,
+      "worst": 496
     },
     {
       "check": "en: 400 kbit/s cold worst first visible text <= 2500 ms",
       "pass": true,
-      "observed": 476
+      "observed": 496
     },
     {
       "check": "en loads no Arabic-script font files",
@@ -40,13 +40,13 @@
     {
       "check": "fa: 400 kbit/s cold median first visible text <= 2500 ms",
       "pass": true,
-      "observed": 508,
-      "worst": 524
+      "observed": 468,
+      "worst": 472
     },
     {
       "check": "fa: 400 kbit/s cold worst first visible text <= 2500 ms",
       "pass": true,
-      "observed": 524
+      "observed": 472
     },
     {
       "check": "fa loads no Newsreader or bold/medium Latin UI font files",
@@ -56,13 +56,13 @@
     {
       "check": "ps: 400 kbit/s cold median first visible text <= 2500 ms",
       "pass": true,
-      "observed": 472,
-      "worst": 484
+      "observed": 460,
+      "worst": 464
     },
     {
       "check": "ps: 400 kbit/s cold worst first visible text <= 2500 ms",
       "pass": true,
-      "observed": 484
+      "observed": 464
     },
     {
       "check": "ps loads no Newsreader or bold/medium Latin UI font files",
@@ -127,29 +127,29 @@
         "cold": {
           "runs": 3,
           "firstVisibleTextMs": {
-            "median": 468,
-            "worst": 476,
-            "best": 464
+            "median": 476,
+            "worst": 496,
+            "best": 396
           },
           "firstContentfulPaintMs": {
-            "median": 468,
-            "worst": 476,
-            "best": 464
+            "median": 476,
+            "worst": 496,
+            "best": 396
           },
           "brandVisibleMs": {
-            "median": 452,
-            "worst": 456,
-            "best": 451
+            "median": 451,
+            "worst": 455,
+            "best": 382
           },
           "appShellReadyMs": {
-            "median": 3824,
-            "worst": 3853,
-            "best": 3805
+            "median": 3832,
+            "worst": 3906,
+            "best": 3809
           },
           "transferredBytes": {
-            "median": 302489,
-            "worst": 302489,
-            "best": 302489
+            "median": 302482,
+            "worst": 302482,
+            "best": 302482
           },
           "fontRequests": [
             "inter-latin-400-normal-C38fXH4l.woff2",
@@ -173,29 +173,29 @@
         "warm": {
           "runs": 3,
           "firstVisibleTextMs": {
-            "median": 232,
-            "worst": 372,
-            "best": 216
+            "median": 236,
+            "worst": 388,
+            "best": 232
           },
           "firstContentfulPaintMs": {
-            "median": 232,
-            "worst": 372,
-            "best": 216
+            "median": 236,
+            "worst": 388,
+            "best": 232
           },
           "brandVisibleMs": {
             "median": 214,
-            "worst": 348,
-            "best": 202
+            "worst": 359,
+            "best": 210
           },
           "appShellReadyMs": {
-            "median": 366,
-            "worst": 377,
-            "best": 348
+            "median": 359,
+            "worst": 380,
+            "best": 357
           },
           "transferredBytes": {
-            "median": 300064,
-            "worst": 300064,
-            "best": 300064
+            "median": 300057,
+            "worst": 300057,
+            "best": 300057
           },
           "fontRequests": [
             "inter-latin-400-normal-C38fXH4l.woff2",
@@ -219,25 +219,25 @@
         "offline-reconnect": {
           "runs": 2,
           "firstVisibleTextMs": {
-            "median": 464,
-            "worst": 468,
-            "best": 460
+            "median": 448,
+            "worst": 452,
+            "best": 444
           },
           "firstContentfulPaintMs": {
-            "median": 464,
-            "worst": 468,
-            "best": 460
+            "median": 448,
+            "worst": 452,
+            "best": 444
           },
           "brandVisibleMs": null,
           "appShellReadyMs": {
-            "median": 6662,
-            "worst": 6663,
-            "best": 6661
+            "median": 6642,
+            "worst": 6645,
+            "best": 6638
           },
           "transferredBytes": {
-            "median": 302764,
-            "worst": 302764,
-            "best": 302764
+            "median": 302757,
+            "worst": 302757,
+            "best": 302757
           },
           "fontRequests": [
             "inter-latin-400-normal-C38fXH4l.woff2",
@@ -274,29 +274,29 @@
         "cold": {
           "runs": 3,
           "firstVisibleTextMs": {
-            "median": 180,
-            "worst": 220,
-            "best": 164
+            "median": 192,
+            "worst": 328,
+            "best": 188
           },
           "firstContentfulPaintMs": {
-            "median": 180,
-            "worst": 220,
-            "best": 164
+            "median": 192,
+            "worst": 328,
+            "best": 188
           },
           "brandVisibleMs": {
             "median": 168,
-            "worst": 192,
-            "best": 155
+            "worst": 245,
+            "best": 168
           },
           "appShellReadyMs": {
-            "median": 1101,
-            "worst": 1176,
-            "best": 1079
+            "median": 1095,
+            "worst": 1223,
+            "best": 1080
           },
           "transferredBytes": {
-            "median": 302489,
-            "worst": 302489,
-            "best": 302489
+            "median": 302482,
+            "worst": 302482,
+            "best": 302482
           },
           "fontRequests": [
             "inter-latin-400-normal-C38fXH4l.woff2",
@@ -320,29 +320,29 @@
         "warm": {
           "runs": 3,
           "firstVisibleTextMs": {
-            "median": 348,
-            "worst": 356,
-            "best": 288
+            "median": 120,
+            "worst": 140,
+            "best": 112
           },
           "firstContentfulPaintMs": {
-            "median": 348,
-            "worst": 356,
-            "best": 288
+            "median": 120,
+            "worst": 140,
+            "best": 112
           },
           "brandVisibleMs": {
-            "median": 305,
-            "worst": 317,
-            "best": 250
+            "median": 106,
+            "worst": 110,
+            "best": 98
           },
           "appShellReadyMs": {
-            "median": 305,
-            "worst": 317,
-            "best": 250
+            "median": 256,
+            "worst": 293,
+            "best": 224
           },
           "transferredBytes": {
-            "median": 300064,
-            "worst": 300064,
-            "best": 300064
+            "median": 300057,
+            "worst": 300057,
+            "best": 300057
           },
           "fontRequests": [
             "inter-latin-400-normal-C38fXH4l.woff2",
@@ -370,29 +370,29 @@
         "cold": {
           "runs": 3,
           "firstVisibleTextMs": {
-            "median": 508,
-            "worst": 524,
-            "best": 484
+            "median": 468,
+            "worst": 472,
+            "best": 464
           },
           "firstContentfulPaintMs": {
-            "median": 508,
-            "worst": 524,
-            "best": 484
+            "median": 468,
+            "worst": 472,
+            "best": 464
           },
           "brandVisibleMs": {
-            "median": 481,
-            "worst": 483,
-            "best": 459
+            "median": 452,
+            "worst": 454,
+            "best": 450
           },
           "appShellReadyMs": {
-            "median": 3895,
-            "worst": 3975,
-            "best": 3831
+            "median": 3863,
+            "worst": 3882,
+            "best": 3811
           },
           "transferredBytes": {
-            "median": 348644,
-            "worst": 348644,
-            "best": 348644
+            "median": 348637,
+            "worst": 348637,
+            "best": 348637
           },
           "fontRequests": [
             "inter-latin-400-normal-C38fXH4l.woff2",
@@ -421,29 +421,29 @@
         "warm": {
           "runs": 3,
           "firstVisibleTextMs": {
-            "median": 304,
-            "worst": 576,
-            "best": 296
+            "median": 244,
+            "worst": 364,
+            "best": 240
           },
           "firstContentfulPaintMs": {
-            "median": 304,
-            "worst": 576,
-            "best": 296
+            "median": 244,
+            "worst": 364,
+            "best": 240
           },
           "brandVisibleMs": {
-            "median": 259,
-            "worst": 528,
-            "best": 254
+            "median": 230,
+            "worst": 339,
+            "best": 210
           },
           "appShellReadyMs": {
-            "median": 643,
-            "worst": 787,
-            "best": 528
+            "median": 339,
+            "worst": 410,
+            "best": 337
           },
           "transferredBytes": {
-            "median": 344744,
-            "worst": 344744,
-            "best": 344744
+            "median": 344737,
+            "worst": 344737,
+            "best": 344737
           },
           "fontRequests": [
             "inter-latin-400-normal-C38fXH4l.woff2",
@@ -472,25 +472,25 @@
         "offline-reconnect": {
           "runs": 2,
           "firstVisibleTextMs": {
-            "median": 478,
-            "worst": 480,
-            "best": 476
+            "median": 458,
+            "worst": 460,
+            "best": 456
           },
           "firstContentfulPaintMs": {
-            "median": 478,
-            "worst": 480,
-            "best": 476
+            "median": 458,
+            "worst": 460,
+            "best": 456
           },
           "brandVisibleMs": null,
           "appShellReadyMs": {
-            "median": 7667,
-            "worst": 7672,
-            "best": 7662
+            "median": 7638,
+            "worst": 7638,
+            "best": 7638
           },
           "transferredBytes": {
-            "median": 348944,
-            "worst": 348944,
-            "best": 348944
+            "median": 348937,
+            "worst": 348937,
+            "best": 348937
           },
           "fontRequests": [
             "inter-latin-400-normal-C38fXH4l.woff2",
@@ -532,29 +532,29 @@
         "cold": {
           "runs": 3,
           "firstVisibleTextMs": {
-            "median": 224,
-            "worst": 236,
-            "best": 216
+            "median": 192,
+            "worst": 212,
+            "best": 184
           },
           "firstContentfulPaintMs": {
-            "median": 224,
-            "worst": 236,
-            "best": 216
+            "median": 192,
+            "worst": 212,
+            "best": 184
           },
           "brandVisibleMs": {
-            "median": 196,
-            "worst": 200,
-            "best": 172
+            "median": 169,
+            "worst": 176,
+            "best": 159
           },
           "appShellReadyMs": {
-            "median": 1152,
-            "worst": 1265,
-            "best": 1144
+            "median": 1129,
+            "worst": 1216,
+            "best": 1075
           },
           "transferredBytes": {
-            "median": 348644,
-            "worst": 348644,
-            "best": 348644
+            "median": 348637,
+            "worst": 348637,
+            "best": 348637
           },
           "fontRequests": [
             "inter-latin-400-normal-C38fXH4l.woff2",
@@ -584,28 +584,28 @@
           "runs": 3,
           "firstVisibleTextMs": {
             "median": 284,
-            "worst": 420,
-            "best": 268
+            "worst": 300,
+            "best": 240
           },
           "firstContentfulPaintMs": {
             "median": 284,
-            "worst": 420,
-            "best": 268
+            "worst": 300,
+            "best": 240
           },
           "brandVisibleMs": {
-            "median": 250,
-            "worst": 390,
-            "best": 191
+            "median": 256,
+            "worst": 265,
+            "best": 215
           },
           "appShellReadyMs": {
-            "median": 390,
-            "worst": 636,
-            "best": 250
+            "median": 256,
+            "worst": 265,
+            "best": 215
           },
           "transferredBytes": {
-            "median": 344744,
-            "worst": 344744,
-            "best": 344744
+            "median": 344737,
+            "worst": 344737,
+            "best": 344737
           },
           "fontRequests": [
             "inter-latin-400-normal-C38fXH4l.woff2",
@@ -638,29 +638,29 @@
         "cold": {
           "runs": 3,
           "firstVisibleTextMs": {
-            "median": 472,
-            "worst": 484,
-            "best": 468
+            "median": 460,
+            "worst": 464,
+            "best": 436
           },
           "firstContentfulPaintMs": {
-            "median": 472,
-            "worst": 484,
-            "best": 468
+            "median": 460,
+            "worst": 464,
+            "best": 436
           },
           "brandVisibleMs": {
-            "median": 453,
-            "worst": 457,
-            "best": 452
+            "median": 452,
+            "worst": 452,
+            "best": 423
           },
           "appShellReadyMs": {
-            "median": 3824,
-            "worst": 3833,
-            "best": 3815
+            "median": 3821,
+            "worst": 3835,
+            "best": 3803
           },
           "transferredBytes": {
-            "median": 481120,
-            "worst": 481120,
-            "best": 481120
+            "median": 481113,
+            "worst": 481113,
+            "best": 481113
           },
           "fontRequests": [
             "inter-latin-400-normal-C38fXH4l.woff2",
@@ -689,29 +689,29 @@
         "warm": {
           "runs": 3,
           "firstVisibleTextMs": {
-            "median": 272,
-            "worst": 408,
-            "best": 240
-          },
-          "firstContentfulPaintMs": {
-            "median": 272,
-            "worst": 408,
-            "best": 240
-          },
-          "brandVisibleMs": {
-            "median": 243,
-            "worst": 358,
+            "median": 228,
+            "worst": 236,
             "best": 212
           },
+          "firstContentfulPaintMs": {
+            "median": 228,
+            "worst": 236,
+            "best": 212
+          },
+          "brandVisibleMs": {
+            "median": 219,
+            "worst": 222,
+            "best": 203
+          },
           "appShellReadyMs": {
-            "median": 367,
-            "worst": 430,
-            "best": 358
+            "median": 310,
+            "worst": 333,
+            "best": 298
           },
           "transferredBytes": {
-            "median": 477220,
-            "worst": 477220,
-            "best": 477220
+            "median": 477213,
+            "worst": 477213,
+            "best": 477213
           },
           "fontRequests": [
             "inter-latin-400-normal-C38fXH4l.woff2",
@@ -740,25 +740,25 @@
         "offline-reconnect": {
           "runs": 2,
           "firstVisibleTextMs": {
-            "median": 444,
-            "worst": 456,
-            "best": 432
+            "median": 460,
+            "worst": 464,
+            "best": 456
           },
           "firstContentfulPaintMs": {
-            "median": 444,
-            "worst": 456,
-            "best": 432
+            "median": 460,
+            "worst": 464,
+            "best": 456
           },
           "brandVisibleMs": null,
           "appShellReadyMs": {
-            "median": 10300,
-            "worst": 10312,
-            "best": 10287
+            "median": 10285,
+            "worst": 10287,
+            "best": 10283
           },
           "transferredBytes": {
-            "median": 481420,
-            "worst": 481420,
-            "best": 481420
+            "median": 481413,
+            "worst": 481413,
+            "best": 481413
           },
           "fontRequests": [
             "inter-latin-400-normal-C38fXH4l.woff2",
@@ -801,28 +801,28 @@
           "runs": 3,
           "firstVisibleTextMs": {
             "median": 176,
-            "worst": 240,
-            "best": 176
+            "worst": 180,
+            "best": 172
           },
           "firstContentfulPaintMs": {
             "median": 176,
-            "worst": 240,
-            "best": 176
+            "worst": 180,
+            "best": 172
           },
           "brandVisibleMs": {
-            "median": 166,
-            "worst": 208,
-            "best": 160
+            "median": 159,
+            "worst": 167,
+            "best": 158
           },
           "appShellReadyMs": {
-            "median": 1082,
-            "worst": 1129,
-            "best": 1075
+            "median": 1071,
+            "worst": 1078,
+            "best": 1061
           },
           "transferredBytes": {
-            "median": 481120,
-            "worst": 481120,
-            "best": 481120
+            "median": 481113,
+            "worst": 481113,
+            "best": 481113
           },
           "fontRequests": [
             "inter-latin-400-normal-C38fXH4l.woff2",
@@ -851,29 +851,29 @@
         "warm": {
           "runs": 3,
           "firstVisibleTextMs": {
-            "median": 240,
-            "worst": 252,
-            "best": 104
+            "median": 220,
+            "worst": 236,
+            "best": 100
           },
           "firstContentfulPaintMs": {
-            "median": 240,
-            "worst": 252,
-            "best": 104
+            "median": 220,
+            "worst": 236,
+            "best": 100
           },
           "brandVisibleMs": {
-            "median": 215,
-            "worst": 229,
-            "best": 94
+            "median": 193,
+            "worst": 206,
+            "best": 89
           },
           "appShellReadyMs": {
-            "median": 215,
-            "worst": 229,
-            "best": 197
+            "median": 206,
+            "worst": 225,
+            "best": 193
           },
           "transferredBytes": {
-            "median": 477220,
-            "worst": 477220,
-            "best": 477220
+            "median": 477213,
+            "worst": 477213,
+            "best": 477213
           },
           "fontRequests": [
             "inter-latin-400-normal-C38fXH4l.woff2",
@@ -910,14 +910,14 @@
       "run": 1,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 476,
-      "firstContentfulPaintMs": 476,
-      "textDomMarkedMs": 3853,
+      "firstVisibleTextMs": 496,
+      "firstContentfulPaintMs": 496,
+      "textDomMarkedMs": 3832,
       "brandVisibleMs": 451,
-      "appShellReadyMs": 3853,
-      "domContentLoadedMs": 3844,
-      "loadEventEndMs": 6653,
-      "transferredBytes": 302489,
+      "appShellReadyMs": 3832,
+      "domContentLoadedMs": 3828,
+      "loadEventEndMs": 6621,
+      "transferredBytes": 302482,
       "requests": 11,
       "fontRequests": [
         "newsreader-latin-wght-normal-CCVVNp6i.woff2",
@@ -941,14 +941,14 @@
       "run": 2,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 464,
-      "firstContentfulPaintMs": 464,
-      "textDomMarkedMs": 3824,
-      "brandVisibleMs": 456,
-      "appShellReadyMs": 3824,
-      "domContentLoadedMs": 3819,
-      "loadEventEndMs": 6634,
-      "transferredBytes": 302489,
+      "firstVisibleTextMs": 396,
+      "firstContentfulPaintMs": 396,
+      "textDomMarkedMs": 3809,
+      "brandVisibleMs": 382,
+      "appShellReadyMs": 3809,
+      "domContentLoadedMs": 3804,
+      "loadEventEndMs": 6619,
+      "transferredBytes": 302482,
       "requests": 11,
       "fontRequests": [
         "newsreader-latin-wght-normal-CCVVNp6i.woff2",
@@ -972,14 +972,14 @@
       "run": 3,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 468,
-      "firstContentfulPaintMs": 468,
-      "textDomMarkedMs": 3805,
-      "brandVisibleMs": 452,
-      "appShellReadyMs": 3805,
-      "domContentLoadedMs": 3802,
-      "loadEventEndMs": 6635,
-      "transferredBytes": 302489,
+      "firstVisibleTextMs": 476,
+      "firstContentfulPaintMs": 476,
+      "textDomMarkedMs": 3906,
+      "brandVisibleMs": 455,
+      "appShellReadyMs": 3906,
+      "domContentLoadedMs": 3895,
+      "loadEventEndMs": 6661,
+      "transferredBytes": 302482,
       "requests": 11,
       "fontRequests": [
         "newsreader-latin-wght-normal-CCVVNp6i.woff2",
@@ -1003,14 +1003,14 @@
       "run": 1,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 216,
-      "firstContentfulPaintMs": 216,
-      "textDomMarkedMs": 366,
-      "brandVisibleMs": 202,
-      "appShellReadyMs": 366,
-      "domContentLoadedMs": 344,
-      "loadEventEndMs": 372,
-      "transferredBytes": 300064,
+      "firstVisibleTextMs": 236,
+      "firstContentfulPaintMs": 236,
+      "textDomMarkedMs": 380,
+      "brandVisibleMs": 210,
+      "appShellReadyMs": 380,
+      "domContentLoadedMs": 351,
+      "loadEventEndMs": 386,
+      "transferredBytes": 300057,
       "requests": 11,
       "fontRequests": [
         "newsreader-latin-wght-normal-CCVVNp6i.woff2",
@@ -1032,47 +1032,16 @@
       "condition": "400kbps",
       "mode": "warm",
       "run": 2,
-      "ok": true,
-      "failure": null,
-      "firstVisibleTextMs": 372,
-      "firstContentfulPaintMs": 372,
-      "textDomMarkedMs": 348,
-      "brandVisibleMs": 348,
-      "appShellReadyMs": 348,
-      "domContentLoadedMs": 333,
-      "loadEventEndMs": 353,
-      "transferredBytes": 300064,
-      "requests": 11,
-      "fontRequests": [
-        "newsreader-latin-wght-normal-CCVVNp6i.woff2",
-        "inter-latin-400-normal-C38fXH4l.woff2",
-        "inter-latin-700-normal-Yt3aPRUw.woff2",
-        "inter-latin-600-normal-LgqL8muc.woff2"
-      ],
-      "fontBytes": 130556,
-      "bootLang": null,
-      "bootDir": null,
-      "bootText": null,
-      "splashHidden": true,
-      "shellReady": true,
-      "title": "BursYar | Education should be understandable.",
-      "measuredAfterReconnect": false
-    },
-    {
-      "lang": "en",
-      "condition": "400kbps",
-      "mode": "warm",
-      "run": 3,
       "ok": true,
       "failure": null,
       "firstVisibleTextMs": 232,
       "firstContentfulPaintMs": 232,
-      "textDomMarkedMs": 377,
+      "textDomMarkedMs": 357,
       "brandVisibleMs": 214,
-      "appShellReadyMs": 377,
-      "domContentLoadedMs": 352,
-      "loadEventEndMs": 384,
-      "transferredBytes": 300064,
+      "appShellReadyMs": 357,
+      "domContentLoadedMs": 331,
+      "loadEventEndMs": 362,
+      "transferredBytes": 300057,
       "requests": 11,
       "fontRequests": [
         "newsreader-latin-wght-normal-CCVVNp6i.woff2",
@@ -1091,19 +1060,50 @@
     },
     {
       "lang": "en",
+      "condition": "400kbps",
+      "mode": "warm",
+      "run": 3,
+      "ok": true,
+      "failure": null,
+      "firstVisibleTextMs": 388,
+      "firstContentfulPaintMs": 388,
+      "textDomMarkedMs": 359,
+      "brandVisibleMs": 359,
+      "appShellReadyMs": 359,
+      "domContentLoadedMs": 340,
+      "loadEventEndMs": 365,
+      "transferredBytes": 300057,
+      "requests": 11,
+      "fontRequests": [
+        "newsreader-latin-wght-normal-CCVVNp6i.woff2",
+        "inter-latin-400-normal-C38fXH4l.woff2",
+        "inter-latin-700-normal-Yt3aPRUw.woff2",
+        "inter-latin-600-normal-LgqL8muc.woff2"
+      ],
+      "fontBytes": 130556,
+      "bootLang": null,
+      "bootDir": null,
+      "bootText": null,
+      "splashHidden": true,
+      "shellReady": true,
+      "title": "BursYar | Education should be understandable.",
+      "measuredAfterReconnect": false
+    },
+    {
+      "lang": "en",
       "condition": "1600kbps",
       "mode": "cold",
       "run": 1,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 180,
-      "firstContentfulPaintMs": 180,
-      "textDomMarkedMs": 1101,
+      "firstVisibleTextMs": 188,
+      "firstContentfulPaintMs": 188,
+      "textDomMarkedMs": 1095,
       "brandVisibleMs": 168,
-      "appShellReadyMs": 1101,
-      "domContentLoadedMs": 1098,
-      "loadEventEndMs": 1795,
-      "transferredBytes": 302489,
+      "appShellReadyMs": 1095,
+      "domContentLoadedMs": 1089,
+      "loadEventEndMs": 1770,
+      "transferredBytes": 302482,
       "requests": 11,
       "fontRequests": [
         "newsreader-latin-wght-normal-CCVVNp6i.woff2",
@@ -1127,14 +1127,14 @@
       "run": 2,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 164,
-      "firstContentfulPaintMs": 164,
-      "textDomMarkedMs": 1079,
-      "brandVisibleMs": 155,
-      "appShellReadyMs": 1079,
-      "domContentLoadedMs": 1076,
-      "loadEventEndMs": 1783,
-      "transferredBytes": 302489,
+      "firstVisibleTextMs": 328,
+      "firstContentfulPaintMs": 328,
+      "textDomMarkedMs": 1223,
+      "brandVisibleMs": 245,
+      "appShellReadyMs": 1223,
+      "domContentLoadedMs": 1217,
+      "loadEventEndMs": 1837,
+      "transferredBytes": 302482,
       "requests": 11,
       "fontRequests": [
         "newsreader-latin-wght-normal-CCVVNp6i.woff2",
@@ -1158,14 +1158,14 @@
       "run": 3,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 220,
-      "firstContentfulPaintMs": 220,
-      "textDomMarkedMs": 1176,
-      "brandVisibleMs": 192,
-      "appShellReadyMs": 1176,
-      "domContentLoadedMs": 1173,
-      "loadEventEndMs": 1813,
-      "transferredBytes": 302489,
+      "firstVisibleTextMs": 192,
+      "firstContentfulPaintMs": 192,
+      "textDomMarkedMs": 1080,
+      "brandVisibleMs": 168,
+      "appShellReadyMs": 1080,
+      "domContentLoadedMs": 1075,
+      "loadEventEndMs": 1759,
+      "transferredBytes": 302482,
       "requests": 11,
       "fontRequests": [
         "newsreader-latin-wght-normal-CCVVNp6i.woff2",
@@ -1189,14 +1189,14 @@
       "run": 1,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 356,
-      "firstContentfulPaintMs": 356,
-      "textDomMarkedMs": 305,
-      "brandVisibleMs": 305,
-      "appShellReadyMs": 305,
-      "domContentLoadedMs": 271,
-      "loadEventEndMs": 313,
-      "transferredBytes": 300064,
+      "firstVisibleTextMs": 112,
+      "firstContentfulPaintMs": 112,
+      "textDomMarkedMs": 224,
+      "brandVisibleMs": 98,
+      "appShellReadyMs": 224,
+      "domContentLoadedMs": 204,
+      "loadEventEndMs": 229,
+      "transferredBytes": 300057,
       "requests": 11,
       "fontRequests": [
         "newsreader-latin-wght-normal-CCVVNp6i.woff2",
@@ -1205,9 +1205,9 @@
         "inter-latin-600-normal-LgqL8muc.woff2"
       ],
       "fontBytes": 130556,
-      "bootLang": null,
-      "bootDir": null,
-      "bootText": null,
+      "bootLang": "en",
+      "bootDir": "ltr",
+      "bootText": "BursYar Loading BursYar…",
       "splashHidden": true,
       "shellReady": true,
       "title": "BursYar | Education should be understandable.",
@@ -1220,14 +1220,14 @@
       "run": 2,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 348,
-      "firstContentfulPaintMs": 348,
-      "textDomMarkedMs": 317,
-      "brandVisibleMs": 317,
-      "appShellReadyMs": 317,
-      "domContentLoadedMs": 286,
-      "loadEventEndMs": 326,
-      "transferredBytes": 300064,
+      "firstVisibleTextMs": 120,
+      "firstContentfulPaintMs": 120,
+      "textDomMarkedMs": 256,
+      "brandVisibleMs": 106,
+      "appShellReadyMs": 256,
+      "domContentLoadedMs": 233,
+      "loadEventEndMs": 261,
+      "transferredBytes": 300057,
       "requests": 11,
       "fontRequests": [
         "newsreader-latin-wght-normal-CCVVNp6i.woff2",
@@ -1236,9 +1236,9 @@
         "inter-latin-600-normal-LgqL8muc.woff2"
       ],
       "fontBytes": 130556,
-      "bootLang": null,
-      "bootDir": null,
-      "bootText": null,
+      "bootLang": "en",
+      "bootDir": "ltr",
+      "bootText": "BursYar Loading BursYar…",
       "splashHidden": true,
       "shellReady": true,
       "title": "BursYar | Education should be understandable.",
@@ -1251,14 +1251,14 @@
       "run": 3,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 288,
-      "firstContentfulPaintMs": 288,
-      "textDomMarkedMs": 250,
-      "brandVisibleMs": 250,
-      "appShellReadyMs": 250,
-      "domContentLoadedMs": 229,
-      "loadEventEndMs": 256,
-      "transferredBytes": 300064,
+      "firstVisibleTextMs": 140,
+      "firstContentfulPaintMs": 140,
+      "textDomMarkedMs": 293,
+      "brandVisibleMs": 110,
+      "appShellReadyMs": 293,
+      "domContentLoadedMs": 275,
+      "loadEventEndMs": 302,
+      "transferredBytes": 300057,
       "requests": 11,
       "fontRequests": [
         "newsreader-latin-wght-normal-CCVVNp6i.woff2",
@@ -1267,9 +1267,9 @@
         "inter-latin-600-normal-LgqL8muc.woff2"
       ],
       "fontBytes": 130556,
-      "bootLang": null,
-      "bootDir": null,
-      "bootText": null,
+      "bootLang": "en",
+      "bootDir": "ltr",
+      "bootText": "BursYar Loading BursYar…",
       "splashHidden": true,
       "shellReady": true,
       "title": "BursYar | Education should be understandable.",
@@ -1284,13 +1284,13 @@
       "offlineStartFailedAsExpected": true,
       "offlineAppShellAvailable": false,
       "offlineDocumentText": "",
-      "offlineError": "page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:46069/",
+      "offlineError": "page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:40257/",
       "reconnectError": null,
-      "reconnectWallMs": 6981,
-      "firstVisibleTextMs": 468,
-      "firstContentfulPaintMs": 468,
-      "appShellReadyMs": 6663,
-      "transferredBytes": 302764,
+      "reconnectWallMs": 6994,
+      "firstVisibleTextMs": 452,
+      "firstContentfulPaintMs": 452,
+      "appShellReadyMs": 6645,
+      "transferredBytes": 302757,
       "fontRequests": [
         "newsreader-latin-wght-normal-CCVVNp6i.woff2",
         "inter-latin-400-normal-C38fXH4l.woff2",
@@ -1310,13 +1310,13 @@
       "offlineStartFailedAsExpected": true,
       "offlineAppShellAvailable": false,
       "offlineDocumentText": "",
-      "offlineError": "page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:46069/",
+      "offlineError": "page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:40257/",
       "reconnectError": null,
-      "reconnectWallMs": 6975,
-      "firstVisibleTextMs": 460,
-      "firstContentfulPaintMs": 460,
-      "appShellReadyMs": 6661,
-      "transferredBytes": 302764,
+      "reconnectWallMs": 6956,
+      "firstVisibleTextMs": 444,
+      "firstContentfulPaintMs": 444,
+      "appShellReadyMs": 6638,
+      "transferredBytes": 302757,
       "fontRequests": [
         "newsreader-latin-wght-normal-CCVVNp6i.woff2",
         "inter-latin-400-normal-C38fXH4l.woff2",
@@ -1334,7 +1334,7 @@
       "run": 1,
       "ok": true,
       "slowSeen": true,
-      "elapsedMs": 8110,
+      "elapsedMs": 8115,
       "error": null,
       "dir": "ltr",
       "splashVisible": true,
@@ -1350,14 +1350,14 @@
       "run": 1,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 524,
-      "firstContentfulPaintMs": 524,
-      "textDomMarkedMs": 3831,
-      "brandVisibleMs": 481,
-      "appShellReadyMs": 3831,
-      "domContentLoadedMs": 3829,
-      "loadEventEndMs": 7667,
-      "transferredBytes": 348644,
+      "firstVisibleTextMs": 468,
+      "firstContentfulPaintMs": 468,
+      "textDomMarkedMs": 3882,
+      "brandVisibleMs": 450,
+      "appShellReadyMs": 3882,
+      "domContentLoadedMs": 3875,
+      "loadEventEndMs": 7679,
+      "transferredBytes": 348637,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -1386,14 +1386,14 @@
       "run": 2,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 508,
-      "firstContentfulPaintMs": 508,
-      "textDomMarkedMs": 3975,
-      "brandVisibleMs": 483,
-      "appShellReadyMs": 3975,
-      "domContentLoadedMs": 3971,
-      "loadEventEndMs": 7801,
-      "transferredBytes": 348644,
+      "firstVisibleTextMs": 472,
+      "firstContentfulPaintMs": 472,
+      "textDomMarkedMs": 3863,
+      "brandVisibleMs": 454,
+      "appShellReadyMs": 3863,
+      "domContentLoadedMs": 3861,
+      "loadEventEndMs": 7679,
+      "transferredBytes": 348637,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -1422,14 +1422,14 @@
       "run": 3,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 484,
-      "firstContentfulPaintMs": 484,
-      "textDomMarkedMs": 3895,
-      "brandVisibleMs": 459,
-      "appShellReadyMs": 3895,
-      "domContentLoadedMs": 3889,
-      "loadEventEndMs": 7682,
-      "transferredBytes": 348644,
+      "firstVisibleTextMs": 464,
+      "firstContentfulPaintMs": 464,
+      "textDomMarkedMs": 3811,
+      "brandVisibleMs": 452,
+      "appShellReadyMs": 3811,
+      "domContentLoadedMs": 3808,
+      "loadEventEndMs": 7652,
+      "transferredBytes": 348637,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -1458,14 +1458,14 @@
       "run": 1,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 296,
-      "firstContentfulPaintMs": 296,
-      "textDomMarkedMs": 643,
-      "brandVisibleMs": 259,
-      "appShellReadyMs": 643,
-      "domContentLoadedMs": 537,
-      "loadEventEndMs": 652,
-      "transferredBytes": 344744,
+      "firstVisibleTextMs": 240,
+      "firstContentfulPaintMs": 240,
+      "textDomMarkedMs": 410,
+      "brandVisibleMs": 210,
+      "appShellReadyMs": 410,
+      "domContentLoadedMs": 366,
+      "loadEventEndMs": 421,
+      "transferredBytes": 344737,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -1494,14 +1494,14 @@
       "run": 2,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 576,
-      "firstContentfulPaintMs": 576,
-      "textDomMarkedMs": 528,
-      "brandVisibleMs": 528,
-      "appShellReadyMs": 528,
-      "domContentLoadedMs": 494,
-      "loadEventEndMs": 534,
-      "transferredBytes": 344744,
+      "firstVisibleTextMs": 364,
+      "firstContentfulPaintMs": 364,
+      "textDomMarkedMs": 339,
+      "brandVisibleMs": 339,
+      "appShellReadyMs": 339,
+      "domContentLoadedMs": 317,
+      "loadEventEndMs": 344,
+      "transferredBytes": 344737,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -1530,14 +1530,14 @@
       "run": 3,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 304,
-      "firstContentfulPaintMs": 304,
-      "textDomMarkedMs": 787,
-      "brandVisibleMs": 254,
-      "appShellReadyMs": 787,
-      "domContentLoadedMs": 630,
-      "loadEventEndMs": 798,
-      "transferredBytes": 344744,
+      "firstVisibleTextMs": 244,
+      "firstContentfulPaintMs": 244,
+      "textDomMarkedMs": 337,
+      "brandVisibleMs": 230,
+      "appShellReadyMs": 337,
+      "domContentLoadedMs": 319,
+      "loadEventEndMs": 341,
+      "transferredBytes": 344737,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -1566,14 +1566,14 @@
       "run": 1,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 236,
-      "firstContentfulPaintMs": 236,
-      "textDomMarkedMs": 1265,
-      "brandVisibleMs": 200,
-      "appShellReadyMs": 1265,
-      "domContentLoadedMs": 1255,
-      "loadEventEndMs": 2103,
-      "transferredBytes": 348644,
+      "firstVisibleTextMs": 184,
+      "firstContentfulPaintMs": 184,
+      "textDomMarkedMs": 1075,
+      "brandVisibleMs": 159,
+      "appShellReadyMs": 1075,
+      "domContentLoadedMs": 1071,
+      "loadEventEndMs": 2014,
+      "transferredBytes": 348637,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -1602,14 +1602,14 @@
       "run": 2,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 216,
-      "firstContentfulPaintMs": 216,
-      "textDomMarkedMs": 1144,
-      "brandVisibleMs": 172,
-      "appShellReadyMs": 1144,
-      "domContentLoadedMs": 1136,
-      "loadEventEndMs": 2046,
-      "transferredBytes": 348644,
+      "firstVisibleTextMs": 192,
+      "firstContentfulPaintMs": 192,
+      "textDomMarkedMs": 1216,
+      "brandVisibleMs": 169,
+      "appShellReadyMs": 1216,
+      "domContentLoadedMs": 1209,
+      "loadEventEndMs": 2135,
+      "transferredBytes": 348637,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -1638,14 +1638,14 @@
       "run": 3,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 224,
-      "firstContentfulPaintMs": 224,
-      "textDomMarkedMs": 1152,
-      "brandVisibleMs": 196,
-      "appShellReadyMs": 1152,
-      "domContentLoadedMs": 1148,
-      "loadEventEndMs": 2089,
-      "transferredBytes": 348644,
+      "firstVisibleTextMs": 212,
+      "firstContentfulPaintMs": 212,
+      "textDomMarkedMs": 1129,
+      "brandVisibleMs": 176,
+      "appShellReadyMs": 1129,
+      "domContentLoadedMs": 1124,
+      "loadEventEndMs": 2048,
+      "transferredBytes": 348637,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -1676,12 +1676,12 @@
       "failure": null,
       "firstVisibleTextMs": 284,
       "firstContentfulPaintMs": 284,
-      "textDomMarkedMs": 250,
-      "brandVisibleMs": 250,
-      "appShellReadyMs": 250,
-      "domContentLoadedMs": 224,
-      "loadEventEndMs": 255,
-      "transferredBytes": 344744,
+      "textDomMarkedMs": 256,
+      "brandVisibleMs": 256,
+      "appShellReadyMs": 256,
+      "domContentLoadedMs": 229,
+      "loadEventEndMs": 261,
+      "transferredBytes": 344737,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -1710,14 +1710,14 @@
       "run": 2,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 420,
-      "firstContentfulPaintMs": 420,
-      "textDomMarkedMs": 390,
-      "brandVisibleMs": 390,
-      "appShellReadyMs": 390,
-      "domContentLoadedMs": 370,
-      "loadEventEndMs": 394,
-      "transferredBytes": 344744,
+      "firstVisibleTextMs": 300,
+      "firstContentfulPaintMs": 300,
+      "textDomMarkedMs": 265,
+      "brandVisibleMs": 265,
+      "appShellReadyMs": 265,
+      "domContentLoadedMs": 234,
+      "loadEventEndMs": 271,
+      "transferredBytes": 344737,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -1746,14 +1746,14 @@
       "run": 3,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 268,
-      "firstContentfulPaintMs": 268,
-      "textDomMarkedMs": 636,
-      "brandVisibleMs": 191,
-      "appShellReadyMs": 636,
-      "domContentLoadedMs": 583,
-      "loadEventEndMs": 642,
-      "transferredBytes": 344744,
+      "firstVisibleTextMs": 240,
+      "firstContentfulPaintMs": 240,
+      "textDomMarkedMs": 215,
+      "brandVisibleMs": 215,
+      "appShellReadyMs": 215,
+      "domContentLoadedMs": 192,
+      "loadEventEndMs": 219,
+      "transferredBytes": 344737,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -1767,9 +1767,9 @@
         "vazirmatn-arabic-400-normal-DMZFCm7K.woff2"
       ],
       "fontBytes": 175236,
-      "bootLang": "fa",
-      "bootDir": "rtl",
-      "bootText": "بورس‌یار بورس‌یار در حال بارگیری است…",
+      "bootLang": null,
+      "bootDir": null,
+      "bootText": null,
       "splashHidden": true,
       "shellReady": true,
       "title": "بورس‌یار | آموزش باید قابل‌فهم باشد.",
@@ -1784,13 +1784,13 @@
       "offlineStartFailedAsExpected": true,
       "offlineAppShellAvailable": false,
       "offlineDocumentText": "",
-      "offlineError": "page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:46069/",
+      "offlineError": "page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:40257/",
       "reconnectError": null,
-      "reconnectWallMs": 8065,
-      "firstVisibleTextMs": 476,
-      "firstContentfulPaintMs": 476,
-      "appShellReadyMs": 7672,
-      "transferredBytes": 348944,
+      "reconnectWallMs": 7952,
+      "firstVisibleTextMs": 456,
+      "firstContentfulPaintMs": 456,
+      "appShellReadyMs": 7638,
+      "transferredBytes": 348937,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
         "vazirmatn-latin-500-normal-6zZzgpg4.woff2",
@@ -1815,13 +1815,13 @@
       "offlineStartFailedAsExpected": true,
       "offlineAppShellAvailable": false,
       "offlineDocumentText": "",
-      "offlineError": "page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:46069/",
+      "offlineError": "page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:40257/",
       "reconnectError": null,
-      "reconnectWallMs": 8072,
-      "firstVisibleTextMs": 480,
-      "firstContentfulPaintMs": 480,
-      "appShellReadyMs": 7662,
-      "transferredBytes": 348944,
+      "reconnectWallMs": 7953,
+      "firstVisibleTextMs": 460,
+      "firstContentfulPaintMs": 460,
+      "appShellReadyMs": 7638,
+      "transferredBytes": 348937,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
         "vazirmatn-latin-500-normal-6zZzgpg4.woff2",
@@ -1844,7 +1844,7 @@
       "run": 1,
       "ok": true,
       "slowSeen": true,
-      "elapsedMs": 8148,
+      "elapsedMs": 8074,
       "error": null,
       "dir": "rtl",
       "splashVisible": true,
@@ -1860,14 +1860,14 @@
       "run": 1,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 484,
-      "firstContentfulPaintMs": 484,
-      "textDomMarkedMs": 3815,
-      "brandVisibleMs": 457,
-      "appShellReadyMs": 3815,
-      "domContentLoadedMs": 3812,
+      "firstVisibleTextMs": 436,
+      "firstContentfulPaintMs": 436,
+      "textDomMarkedMs": 3821,
+      "brandVisibleMs": 423,
+      "appShellReadyMs": 3821,
+      "domContentLoadedMs": 3818,
       "loadEventEndMs": 10300,
-      "transferredBytes": 481120,
+      "transferredBytes": 481113,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -1896,50 +1896,50 @@
       "run": 2,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 472,
-      "firstContentfulPaintMs": 472,
-      "textDomMarkedMs": 3824,
-      "brandVisibleMs": 453,
-      "appShellReadyMs": 3824,
-      "domContentLoadedMs": 3819,
-      "loadEventEndMs": 10314,
-      "transferredBytes": 481120,
-      "requests": 16,
-      "fontRequests": [
-        "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
-        "vazirmatn-latin-500-normal-6zZzgpg4.woff2",
-        "noto-naskh-arabic-arabic-700-normal-BdBAMxnO.woff2",
-        "noto-naskh-arabic-arabic-500-normal-9HZNyGfq.woff2",
-        "noto-naskh-arabic-arabic-600-normal-G5n5bgdQ.woff2",
-        "noto-naskh-arabic-arabic-400-normal-U_i0HMfG.woff2",
-        "inter-latin-400-normal-C38fXH4l.woff2",
-        "vazirmatn-latin-600-normal-D-zF-Oec.woff2",
-        "vazirmatn-latin-700-normal-9BlbvDRV.woff2"
-      ],
-      "fontBytes": 310412,
-      "bootLang": "ps",
-      "bootDir": "rtl",
-      "bootText": "بورس‌یار بورس‌یار راوړل کېږي…",
-      "splashHidden": true,
-      "shellReady": true,
-      "title": "بورس‌یار | زده‌کړه باید د پوهېدو وړ وي.",
-      "measuredAfterReconnect": false
-    },
-    {
-      "lang": "ps",
-      "condition": "400kbps",
-      "mode": "cold",
-      "run": 3,
-      "ok": true,
-      "failure": null,
-      "firstVisibleTextMs": 468,
-      "firstContentfulPaintMs": 468,
-      "textDomMarkedMs": 3833,
+      "firstVisibleTextMs": 464,
+      "firstContentfulPaintMs": 464,
+      "textDomMarkedMs": 3835,
       "brandVisibleMs": 452,
-      "appShellReadyMs": 3833,
-      "domContentLoadedMs": 3829,
-      "loadEventEndMs": 10320,
-      "transferredBytes": 481120,
+      "appShellReadyMs": 3835,
+      "domContentLoadedMs": 3831,
+      "loadEventEndMs": 10297,
+      "transferredBytes": 481113,
+      "requests": 16,
+      "fontRequests": [
+        "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
+        "vazirmatn-latin-500-normal-6zZzgpg4.woff2",
+        "noto-naskh-arabic-arabic-700-normal-BdBAMxnO.woff2",
+        "noto-naskh-arabic-arabic-500-normal-9HZNyGfq.woff2",
+        "noto-naskh-arabic-arabic-600-normal-G5n5bgdQ.woff2",
+        "noto-naskh-arabic-arabic-400-normal-U_i0HMfG.woff2",
+        "inter-latin-400-normal-C38fXH4l.woff2",
+        "vazirmatn-latin-600-normal-D-zF-Oec.woff2",
+        "vazirmatn-latin-700-normal-9BlbvDRV.woff2"
+      ],
+      "fontBytes": 310412,
+      "bootLang": "ps",
+      "bootDir": "rtl",
+      "bootText": "بورس‌یار بورس‌یار راوړل کېږي…",
+      "splashHidden": true,
+      "shellReady": true,
+      "title": "بورس‌یار | زده‌کړه باید د پوهېدو وړ وي.",
+      "measuredAfterReconnect": false
+    },
+    {
+      "lang": "ps",
+      "condition": "400kbps",
+      "mode": "cold",
+      "run": 3,
+      "ok": true,
+      "failure": null,
+      "firstVisibleTextMs": 460,
+      "firstContentfulPaintMs": 460,
+      "textDomMarkedMs": 3803,
+      "brandVisibleMs": 452,
+      "appShellReadyMs": 3803,
+      "domContentLoadedMs": 3801,
+      "loadEventEndMs": 10317,
+      "transferredBytes": 481113,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -1968,14 +1968,14 @@
       "run": 1,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 240,
-      "firstContentfulPaintMs": 240,
-      "textDomMarkedMs": 367,
-      "brandVisibleMs": 212,
-      "appShellReadyMs": 367,
-      "domContentLoadedMs": 350,
-      "loadEventEndMs": 371,
-      "transferredBytes": 477220,
+      "firstVisibleTextMs": 212,
+      "firstContentfulPaintMs": 212,
+      "textDomMarkedMs": 298,
+      "brandVisibleMs": 203,
+      "appShellReadyMs": 298,
+      "domContentLoadedMs": 283,
+      "loadEventEndMs": 302,
+      "transferredBytes": 477213,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -2004,14 +2004,14 @@
       "run": 2,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 408,
-      "firstContentfulPaintMs": 408,
-      "textDomMarkedMs": 358,
-      "brandVisibleMs": 358,
-      "appShellReadyMs": 358,
-      "domContentLoadedMs": 337,
-      "loadEventEndMs": 369,
-      "transferredBytes": 477220,
+      "firstVisibleTextMs": 236,
+      "firstContentfulPaintMs": 236,
+      "textDomMarkedMs": 333,
+      "brandVisibleMs": 222,
+      "appShellReadyMs": 333,
+      "domContentLoadedMs": 314,
+      "loadEventEndMs": 336,
+      "transferredBytes": 477213,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -2025,9 +2025,9 @@
         "vazirmatn-latin-700-normal-9BlbvDRV.woff2"
       ],
       "fontBytes": 307712,
-      "bootLang": null,
-      "bootDir": null,
-      "bootText": null,
+      "bootLang": "ps",
+      "bootDir": "rtl",
+      "bootText": "بورس‌یار بورس‌یار راوړل کېږي…",
       "splashHidden": true,
       "shellReady": true,
       "title": "بورس‌یار | زده‌کړه باید د پوهېدو وړ وي.",
@@ -2040,14 +2040,14 @@
       "run": 3,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 272,
-      "firstContentfulPaintMs": 272,
-      "textDomMarkedMs": 430,
-      "brandVisibleMs": 243,
-      "appShellReadyMs": 430,
-      "domContentLoadedMs": 394,
-      "loadEventEndMs": 437,
-      "transferredBytes": 477220,
+      "firstVisibleTextMs": 228,
+      "firstContentfulPaintMs": 228,
+      "textDomMarkedMs": 310,
+      "brandVisibleMs": 219,
+      "appShellReadyMs": 310,
+      "domContentLoadedMs": 294,
+      "loadEventEndMs": 313,
+      "transferredBytes": 477213,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -2076,14 +2076,14 @@
       "run": 1,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 240,
-      "firstContentfulPaintMs": 240,
-      "textDomMarkedMs": 1129,
-      "brandVisibleMs": 208,
-      "appShellReadyMs": 1129,
-      "domContentLoadedMs": 1124,
-      "loadEventEndMs": 2747,
-      "transferredBytes": 481120,
+      "firstVisibleTextMs": 172,
+      "firstContentfulPaintMs": 172,
+      "textDomMarkedMs": 1078,
+      "brandVisibleMs": 158,
+      "appShellReadyMs": 1078,
+      "domContentLoadedMs": 1074,
+      "loadEventEndMs": 2670,
+      "transferredBytes": 481113,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -2110,52 +2110,52 @@
       "condition": "1600kbps",
       "mode": "cold",
       "run": 2,
+      "ok": true,
+      "failure": null,
+      "firstVisibleTextMs": 180,
+      "firstContentfulPaintMs": 180,
+      "textDomMarkedMs": 1071,
+      "brandVisibleMs": 167,
+      "appShellReadyMs": 1071,
+      "domContentLoadedMs": 1068,
+      "loadEventEndMs": 2678,
+      "transferredBytes": 481113,
+      "requests": 16,
+      "fontRequests": [
+        "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
+        "vazirmatn-latin-500-normal-6zZzgpg4.woff2",
+        "noto-naskh-arabic-arabic-700-normal-BdBAMxnO.woff2",
+        "noto-naskh-arabic-arabic-500-normal-9HZNyGfq.woff2",
+        "noto-naskh-arabic-arabic-600-normal-G5n5bgdQ.woff2",
+        "noto-naskh-arabic-arabic-400-normal-U_i0HMfG.woff2",
+        "inter-latin-400-normal-C38fXH4l.woff2",
+        "vazirmatn-latin-600-normal-D-zF-Oec.woff2",
+        "vazirmatn-latin-700-normal-9BlbvDRV.woff2"
+      ],
+      "fontBytes": 310412,
+      "bootLang": "ps",
+      "bootDir": "rtl",
+      "bootText": "بورس‌یار بورس‌یار راوړل کېږي…",
+      "splashHidden": true,
+      "shellReady": true,
+      "title": "بورس‌یار | زده‌کړه باید د پوهېدو وړ وي.",
+      "measuredAfterReconnect": false
+    },
+    {
+      "lang": "ps",
+      "condition": "1600kbps",
+      "mode": "cold",
+      "run": 3,
       "ok": true,
       "failure": null,
       "firstVisibleTextMs": 176,
       "firstContentfulPaintMs": 176,
-      "textDomMarkedMs": 1082,
-      "brandVisibleMs": 166,
-      "appShellReadyMs": 1082,
-      "domContentLoadedMs": 1079,
-      "loadEventEndMs": 2754,
-      "transferredBytes": 481120,
-      "requests": 16,
-      "fontRequests": [
-        "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
-        "vazirmatn-latin-500-normal-6zZzgpg4.woff2",
-        "noto-naskh-arabic-arabic-700-normal-BdBAMxnO.woff2",
-        "noto-naskh-arabic-arabic-500-normal-9HZNyGfq.woff2",
-        "noto-naskh-arabic-arabic-600-normal-G5n5bgdQ.woff2",
-        "noto-naskh-arabic-arabic-400-normal-U_i0HMfG.woff2",
-        "inter-latin-400-normal-C38fXH4l.woff2",
-        "vazirmatn-latin-600-normal-D-zF-Oec.woff2",
-        "vazirmatn-latin-700-normal-9BlbvDRV.woff2"
-      ],
-      "fontBytes": 310412,
-      "bootLang": "ps",
-      "bootDir": "rtl",
-      "bootText": "بورس‌یار بورس‌یار راوړل کېږي…",
-      "splashHidden": true,
-      "shellReady": true,
-      "title": "بورس‌یار | زده‌کړه باید د پوهېدو وړ وي.",
-      "measuredAfterReconnect": false
-    },
-    {
-      "lang": "ps",
-      "condition": "1600kbps",
-      "mode": "cold",
-      "run": 3,
-      "ok": true,
-      "failure": null,
-      "firstVisibleTextMs": 176,
-      "firstContentfulPaintMs": 176,
-      "textDomMarkedMs": 1075,
-      "brandVisibleMs": 160,
-      "appShellReadyMs": 1075,
-      "domContentLoadedMs": 1072,
-      "loadEventEndMs": 2695,
-      "transferredBytes": 481120,
+      "textDomMarkedMs": 1061,
+      "brandVisibleMs": 159,
+      "appShellReadyMs": 1061,
+      "domContentLoadedMs": 1058,
+      "loadEventEndMs": 2674,
+      "transferredBytes": 481113,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -2184,14 +2184,14 @@
       "run": 1,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 240,
-      "firstContentfulPaintMs": 240,
-      "textDomMarkedMs": 215,
-      "brandVisibleMs": 215,
-      "appShellReadyMs": 215,
-      "domContentLoadedMs": 196,
-      "loadEventEndMs": 219,
-      "transferredBytes": 477220,
+      "firstVisibleTextMs": 100,
+      "firstContentfulPaintMs": 100,
+      "textDomMarkedMs": 225,
+      "brandVisibleMs": 89,
+      "appShellReadyMs": 225,
+      "domContentLoadedMs": 207,
+      "loadEventEndMs": 228,
+      "transferredBytes": 477213,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -2205,9 +2205,9 @@
         "vazirmatn-latin-700-normal-9BlbvDRV.woff2"
       ],
       "fontBytes": 307712,
-      "bootLang": null,
-      "bootDir": null,
-      "bootText": null,
+      "bootLang": "ps",
+      "bootDir": "rtl",
+      "bootText": "بورس‌یار بورس‌یار راوړل کېږي…",
       "splashHidden": true,
       "shellReady": true,
       "title": "بورس‌یار | زده‌کړه باید د پوهېدو وړ وي.",
@@ -2220,14 +2220,14 @@
       "run": 2,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 252,
-      "firstContentfulPaintMs": 252,
-      "textDomMarkedMs": 229,
-      "brandVisibleMs": 229,
-      "appShellReadyMs": 229,
-      "domContentLoadedMs": 206,
-      "loadEventEndMs": 233,
-      "transferredBytes": 477220,
+      "firstVisibleTextMs": 236,
+      "firstContentfulPaintMs": 236,
+      "textDomMarkedMs": 206,
+      "brandVisibleMs": 206,
+      "appShellReadyMs": 206,
+      "domContentLoadedMs": 185,
+      "loadEventEndMs": 212,
+      "transferredBytes": 477213,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
@@ -2256,30 +2256,30 @@
       "run": 3,
       "ok": true,
       "failure": null,
-      "firstVisibleTextMs": 104,
-      "firstContentfulPaintMs": 104,
-      "textDomMarkedMs": 197,
-      "brandVisibleMs": 94,
-      "appShellReadyMs": 197,
-      "domContentLoadedMs": 179,
-      "loadEventEndMs": 201,
-      "transferredBytes": 477220,
+      "firstVisibleTextMs": 220,
+      "firstContentfulPaintMs": 220,
+      "textDomMarkedMs": 193,
+      "brandVisibleMs": 193,
+      "appShellReadyMs": 193,
+      "domContentLoadedMs": 172,
+      "loadEventEndMs": 197,
+      "transferredBytes": 477213,
       "requests": 16,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
         "vazirmatn-latin-500-normal-6zZzgpg4.woff2",
         "noto-naskh-arabic-arabic-700-normal-BdBAMxnO.woff2",
         "noto-naskh-arabic-arabic-500-normal-9HZNyGfq.woff2",
-        "noto-naskh-arabic-arabic-600-normal-G5n5bgdQ.woff2",
         "noto-naskh-arabic-arabic-400-normal-U_i0HMfG.woff2",
+        "noto-naskh-arabic-arabic-600-normal-G5n5bgdQ.woff2",
         "inter-latin-400-normal-C38fXH4l.woff2",
         "vazirmatn-latin-600-normal-D-zF-Oec.woff2",
         "vazirmatn-latin-700-normal-9BlbvDRV.woff2"
       ],
       "fontBytes": 307712,
-      "bootLang": "ps",
-      "bootDir": "rtl",
-      "bootText": "بورس‌یار بورس‌یار راوړل کېږي…",
+      "bootLang": null,
+      "bootDir": null,
+      "bootText": null,
       "splashHidden": true,
       "shellReady": true,
       "title": "بورس‌یار | زده‌کړه باید د پوهېدو وړ وي.",
@@ -2294,13 +2294,13 @@
       "offlineStartFailedAsExpected": true,
       "offlineAppShellAvailable": false,
       "offlineDocumentText": "",
-      "offlineError": "page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:46069/",
+      "offlineError": "page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:40257/",
       "reconnectError": null,
-      "reconnectWallMs": 10584,
-      "firstVisibleTextMs": 456,
-      "firstContentfulPaintMs": 456,
-      "appShellReadyMs": 10287,
-      "transferredBytes": 481420,
+      "reconnectWallMs": 10626,
+      "firstVisibleTextMs": 464,
+      "firstContentfulPaintMs": 464,
+      "appShellReadyMs": 10283,
+      "transferredBytes": 481413,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
         "vazirmatn-latin-500-normal-6zZzgpg4.woff2",
@@ -2325,13 +2325,13 @@
       "offlineStartFailedAsExpected": true,
       "offlineAppShellAvailable": false,
       "offlineDocumentText": "",
-      "offlineError": "page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:46069/",
+      "offlineError": "page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:40257/",
       "reconnectError": null,
-      "reconnectWallMs": 10689,
-      "firstVisibleTextMs": 432,
-      "firstContentfulPaintMs": 432,
-      "appShellReadyMs": 10312,
-      "transferredBytes": 481420,
+      "reconnectWallMs": 10588,
+      "firstVisibleTextMs": 456,
+      "firstContentfulPaintMs": 456,
+      "appShellReadyMs": 10287,
+      "transferredBytes": 481413,
       "fontRequests": [
         "vazirmatn-latin-400-normal-BT_DHTc7.woff2",
         "vazirmatn-latin-500-normal-6zZzgpg4.woff2",
@@ -2354,7 +2354,7 @@
       "run": 1,
       "ok": true,
       "slowSeen": true,
-      "elapsedMs": 8136,
+      "elapsedMs": 8061,
       "error": null,
       "dir": "rtl",
       "splashVisible": true,

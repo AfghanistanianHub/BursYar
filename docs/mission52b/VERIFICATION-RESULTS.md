@@ -57,8 +57,16 @@ Benchmark summary is in `LOW-BANDWIDTH-BENCHMARKS.md`; JSON evidence is in `docs
 | `verification/mission34-public-beta-browser.mjs` | 88 checks, 30 axe scans, 0 violations |
 | `verification/auth-linking-browser.mjs` | 3 scenarios, 38 checks pass |
 | `verification/document-production-gate-browser.mjs` | PRODUCTION GATE PASSED |
+| `verification/dashboard-browser.mjs` | passed after updating expected account-save copy (`Save to account now`, `Saved in your account.`) |
+| `verification/public-route-matrix.mjs` | passed; 108 screenshots; updated signed-out `/prepare` expectation from hidden upload form to visible sign-out note and hidden upload form |
+| `verification/animation-accessibility.mjs` | exit 0 |
+| `verification/responsive-probe.mjs` | exit 0 |
+| `verification/audit-remediation-browser.mjs` | exit 0 |
+| `verification/pathfinder-map-browser.mjs` | exit 0 |
+| `verification/signed-out-browser.mjs` | exit 0 |
+| `verification/dashboard-visual.mjs` | exit 0 |
 
-Auth-related existing suites cover authentication and account linking, email verification and password recovery, account isolation/private-route authorization, saved scholarships and erasure reconciliation, and persistent storage. Document suites cover network-interrupted reading, OCR, PDF review and page enlargement. Research freshness runs in `npm test`; production build and release checks run in build/CI (`release:check`).
+The existing `dashboard-browser.mjs` and `public-route-matrix.mjs` expectations were updated intentionally to the Mission 52B copy (account save wording) and signed-out document view (hidden upload form, visible sign-out note). Auth-related existing suites cover authentication and account linking, email verification and password recovery, account isolation/private-route authorization, saved scholarships and erasure reconciliation, and persistent storage. Document suites cover network-interrupted reading, OCR, PDF review and page enlargement. Research freshness runs in `npm test`; production build and release checks run in build/CI (`release:check`).
 
 ## Dedicated Mission 52B CI wiring
 

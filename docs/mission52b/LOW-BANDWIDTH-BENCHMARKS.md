@@ -26,35 +26,35 @@
 
 | Language | Baseline median | Baseline worst | After median | After worst | Result |
 |---|---:|---:|---:|---:|---|
-| English | 5696 | 5700 | 468 | 476 | PASS (<= 2500 ms) |
-| Persian/Dari | 5732 | 5776 | 508 | 524 | PASS (<= 2500 ms) |
-| Pashto | 5736 | 5736 | 472 | 484 | PASS (<= 2500 ms) |
+| English | 5696 | 5700 | 476 | 496 | PASS (<= 2500 ms) |
+| Persian/Dari | 5732 | 5776 | 468 | 472 | PASS (<= 2500 ms) |
+| Pashto | 5736 | 5736 | 460 | 464 | PASS (<= 2500 ms) |
 
 ### Cold load at 1.6 Mbit/s
 
 | Language | Baseline median | After median |
 |---|---:|---:|
-| English | 1532 | 180 |
-| Persian/Dari | 1696 | 224 |
+| English | 1532 | 192 |
+| Persian/Dari | 1696 | 192 |
 | Pashto | 1624 | 176 |
 
 ### Warm load (median ms)
 
 | Language | 400 kbit/s baseline | 400 kbit/s after | 1.6 Mbit/s baseline | 1.6 Mbit/s after |
 |---|---:|---:|---:|---:|
-| English | 312 | 232 | 176 | 348 |
-| Persian/Dari | 356 | 304 | 344 | 284 |
-| Pashto | 336 | 272 | 416 | 240 |
+| English | 312 | 236 | 176 | 120 |
+| Persian/Dari | 356 | 244 | 344 | 284 |
+| Pashto | 336 | 228 | 416 | 220 |
 
-Warm runs are cache-warm local measurements and vary run to run; every cold 400 kbit/s worst run passed the target. App-shell readiness was slower than first-text paint (EN 400 cold median `appShellReadyMs` 3824 ms) because the boot splash paints meaningful brand/direction feedback before the full application bundle is ready; the benchmark gates first visible text and slow-connection guidance separately.
+Warm runs are cache-warm local measurements and vary run to run; every cold 400 kbit/s worst run passed the target. App-shell readiness was slower than first-text paint (EN/FA/PS 400 cold medians `appShellReadyMs` 3832/3863/3821 ms) because the boot splash paints meaningful brand/direction feedback before the full application bundle is ready; the benchmark gates first visible text and slow-connection guidance separately.
 
 ## Asset and font observations
 
 | Language | 400 kbit/s cold transferred bytes baseline -> after | Requests baseline -> after | Fonts observed after |
 |---|---:|---:|---|
-| English | 290,409 -> 302,489 (+12,080, ~4%) | 10 -> 11 | Inter 400/600/700 + Newsreader; no Arabic-script files |
-| Persian/Dari | 419,703 -> 348,644 (-71,059, ~17%) | 17 -> 16 | No Newsreader or bold/medium Latin UI files |
-| Pashto | 552,179 -> 481,120 (-71,059, ~13%) | 17 -> 16 | No Newsreader or bold/medium Latin UI files |
+| English | 290,409 -> 302,482 (+12,073, ~4%) | 10 -> 11 | Inter 400/600/700 + Newsreader; no Arabic-script files |
+| Persian/Dari | 419,703 -> 348,637 (-71,066, ~17%) | 17 -> 16 | No Newsreader or bold/medium Latin UI files |
+| Pashto | 552,179 -> 481,113 (-71,066, ~13%) | 17 -> 16 | No Newsreader or bold/medium Latin UI files |
 
 - The HTML no longer preloads Latin font files for every language; font CSS and `@font-face` policy in `src/fonts.css` limit downloads by language/script.
 - The boot splash in `index.html` and its Vite plugin in `vite.config.js` render localized brand, language and text direction before the main bundle finishes; it is hidden after the app shell renders and does not remain as a false app shell on offline start.

@@ -24,6 +24,7 @@
 | `verification/mission52b-responsive-browser.mjs` | Chromium 559/559, WebKit 559/559 |
 | `verification/mission52b-document-loss-browser.mjs` | Chromium 53/53, WebKit 53/53 |
 | `verification/mission52b-auth-browser.mjs` | Chromium 129/129, WebKit 129/129 |
+| `verification/public-route-matrix.mjs` | passed; 4 routes x 3 locales x 9 widths, 108 screenshots, automated axe WCAG 2.2 AA scans included |
 
 The axe scans above are automated rule checks (including the public route matrix/auth surfaces exercised by those suites); they do not prove full WCAG 2.2 AA conformance and do not cover every Mission 52B-only surface. No axe scan was newly run against every new component in this Mission 52B pass beyond the existing axe suites listed; mission 52B-specific accessibility was checked through the targeted browser scenarios above.
 

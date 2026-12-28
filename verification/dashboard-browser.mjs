@@ -312,9 +312,9 @@ try {
   await expect(dashboard.locator('.dashboard-plan-deadline-value')).toContainText('2026');
   await expect(dashboard.locator('.dashboard-plan-note-list')).toContainText('Ask admissions about the transcript scale');
   // Push this device's record to the account before opening the other device.
-  await dashboard.getByRole('button',{name:'Sync now'}).click();
-  await expect(dashboard.locator('.dashboard-plan-status')).toHaveText('Account synced.');
-  await expect(dashboard.locator('.dashboard-plan-sync')).toHaveText('Saved to your account');
+  await dashboard.getByRole('button',{name:'Save to account now'}).click();
+  await expect(dashboard.locator('.dashboard-plan-status')).toHaveText('Saved in your account.');
+  await expect(dashboard.locator('.dashboard-plan-sync')).toHaveText('Saved in your account');
 
   // A second device: separate browser context, same account, its own storage.
   // Everything above must arrive from the account, including the notes.
@@ -345,9 +345,9 @@ try {
   await expect(dashboardB.locator('.dashboard-plan-note-list')).toContainText('Ask admissions about the transcript scale');
   // The other device records the second step; the account must keep both.
   await dashboardB.locator('.dashboard-plan-barriers .dashboard-plan-step input').first().check();
-  await dashboardB.getByRole('button',{name:'Sync now'}).click();
-  await expect(dashboardB.locator('.dashboard-plan-status')).toHaveText('Account synced.');
-  await dashboard.getByRole('button',{name:'Sync now'}).click();
+  await dashboardB.getByRole('button',{name:'Save to account now'}).click();
+  await expect(dashboardB.locator('.dashboard-plan-status')).toHaveText('Saved in your account.');
+  await dashboard.getByRole('button',{name:'Save to account now'}).click();
   await expect(dashboard.locator('.dashboard-plan-progress')).toContainText('2 / 3');
   assert.deepEqual(await dashboard.locator('.dashboard-plan-barriers .dashboard-plan-step input').evaluateAll(nodes => nodes.map(node => node.checked)), [true,true]);
   await expect(dashboard.locator('.dashboard-plan-note-list')).toContainText('Ask admissions about the transcript scale');
@@ -458,8 +458,8 @@ try {
   await expect(sfuPlan).toHaveAttribute('data-summary','unknown');
   await expect(sfuPlan.locator('.dashboard-plan-barriers > li')).toHaveCount(3);
   await expect(sfuPlan.locator('.dashboard-plan-scope')).toContainText('Evidence Support');
-  await dashboard.getByRole('button',{name:'Sync now'}).click();
-  await expect(dashboard.locator('.dashboard-plan-status')).toHaveText('Account synced.');
+  await dashboard.getByRole('button',{name:'Save to account now'}).click();
+  await expect(dashboard.locator('.dashboard-plan-status')).toHaveText('Saved in your account.');
   await page.reload();
   await expect(page.locator('#top')).toBeVisible();
   if (!(await page.locator('.site details.account').evaluate(el => el.open))) await page.locator('.site .account summary').click();
@@ -500,8 +500,8 @@ try {
   await noDocumentPage.keyboard.press('Space');
   await expect(noDocumentPlan.locator('.dashboard-plan-step input:checked')).toBeFocused();
   await expect(noDocumentPlan.locator('.dashboard-plan-progress')).toContainText('1 / 3');
-  await noDocumentDashboard.getByRole('button',{name:'Sync now'}).click();
-  await expect(noDocumentDashboard.locator('.dashboard-plan-status')).toHaveText('Account synced.');
+  await noDocumentDashboard.getByRole('button',{name:'Save to account now'}).click();
+  await expect(noDocumentDashboard.locator('.dashboard-plan-status')).toHaveText('Saved in your account.');
   await noDocumentPage.reload();
   if (!(await noDocumentPage.locator('.site details.account').evaluate(el => el.open))) await noDocumentPage.locator('.site .account summary').click();
   await noDocumentPage.locator('#account-controls button.bx-auth-primary').first().click();
