@@ -11,10 +11,15 @@ All results below are local, private-workspace results unless a hosted/CI run is
 
 | Check | Command | Observed result |
 |---|---|---|
-| Mission 52B unit suites | `node --test tests/mission52b-auth.test.js tests/mission52b-dashboard.test.js tests/mission52b-documents.test.js tests/mission52b-public.test.js` (also `npm run test:mission52b`) | 43 tests, 43 pass, 0 fail |
-| Full Node test suite | `npm test` | 1549 pass, 0 fail, 5 skipped (1554 tests; includes research freshness script). One earlier parallel run hit a local server-startup `ECONNREFUSED` in `tests/mission34-enrollment.test.js`; that test passed alone (7/7) and the full rerun passed. |
+| Mission 52B unit suites | `npm run test:mission52b` (`mission52b-auth`, `mission52b-dashboard`, `mission52b-documents`, `mission52b-documents-recovery`, `mission52b-public`) | 50 tests, 50 pass, 0 fail |
+| Full Node test suite | `npm test` | 1561 tests: 1556 pass, 0 fail, 5 skipped (includes research freshness script) |
+| DOC-01/DOC-02 recovery unit suite | `node --test tests/mission52b-documents-recovery.test.js` | 7 tests, 7 pass, 0 fail |
+| Evaluation | `npm run test:evaluation` | 60 checks passed (`passed: true`; offline synthetic fixtures, no live Meta verification) |
+| Security request tests | `node --test verification/document-request-security.test.js` | 10 tests, 10 pass, 0 fail |
+| Auth emulator checks | `npm run test:auth-emulator` | 43 checks passed (`passed: true`) |
+| Firebase emulator suite | `npm run test:emulator` | 58 checks passed (`passed: true`) |
 | Production build | `npm run build` | exit 0; `dist` emits PDF/OCR runtime chunks and has no unresolved `__BURS_YAR_*_RUNTIME_URL__` placeholder |
-| Localization registry/audit | `npm run test:mission52b-localization` | exit 0; pinned baseline `ede8a74` finds 138 changed/new strings; 516 pending rows (108 added in Mission 52B, 30 refreshed); rerun adds/refreshes 0 and preserves all 516 rows; 230 verified registered rows; 0 placeholder drift; 0 Latin digits in Pashto strings; Mission 34 review 80 pending rows |
+| Localization registry/audit | `npm run test:mission52b-localization` | exit 0; pinned baseline `ede8a74` finds 175 changed/new strings; 553 pending rows (37 added by DOC-01/DOC-02, 0 refreshed); 0 placeholder drift; 0 Latin digits in Pashto strings; Mission 34 review 80 pending rows |
 | CSP browser check | `node verification/mission50-csp-browser.mjs` | exit 0, 0 CSP violations (rerun on final build) |
 | Production dependency audit | `npm audit --omit=dev` | exit 0, `found 0 vulnerabilities` |
 | Auth environment contract | `npm run validate:auth-env` | exit 0, auth environment contract checks passed |
@@ -23,8 +28,8 @@ All results below are local, private-workspace results unless a hosted/CI run is
 Localization details:
 
 - `node scripts/mission52b-translation-registry.mjs` regenerated `docs/TRANSLATION-REVIEW.json` from the pinned baseline `ede8a74` and current snapshots; the baseline can be overridden with the first argument or `M52B_BASELINE`, so the registry remains reproducible after the branch is committed.
-- Every new or changed translation is registered **pending human review**; no approval was added.
-- `node scripts/mission31-localization-audit.mjs` exited 0 with 230 verified registered rows, 0 placeholder drift and 0 Latin digits in Pashto; `node scripts/mission34-translation-registry.mjs` exited 0 (80 strings, all PENDING).
+- Every new or changed translation is registered **pending human review**; no approval was added. DOC-01/DOC-02 added 37 EN/FA/PS rows (553 total pending).
+- `node scripts/mission31-localization-audit.mjs` exited 0 with 0 placeholder drift and 0 Latin digits in Pashto; `node scripts/mission34-translation-registry.mjs` exited 0 (80 strings, all PENDING).
 - `docs/mission31/*` and `docs/mission34/*` review files were regenerated; `docs/mission40/TRANSLATION-REVIEW.md` updated for the new Pashto tab wording.
 
 ## Mission 52B browser suites
@@ -36,7 +41,9 @@ Commands require `source /tmp/pw-env.sh` and, for auth, local Firebase Auth emul
 | Responsive/RTL/reflow | Chromium | 559 / 559 pass, 0 fail |
 | Responsive/RTL/reflow | WebKit (desktop Linux) | 559 / 559 pass, 0 fail |
 | Document loss prevention | Chromium | 56 / 56 pass, 0 fail |
-| Document loss prevention | WebKit (desktop Linux) | 56 / 56 pass, 0 fail |
+| Document loss prevention | WebKit (desktop Linux) | 56 / 56 pass, 0 fail (earlier candidate run; final candidate rechecked in Chromium) |
+| DOC-01/DOC-02 recovery (EN/FA/PS) | Chromium | 65 / 65 checks pass, 0 fail |
+| OCR language browser | Chromium | passed (auto-language EN/FA/PS/mixed, manual model, low-memory phone, 320px accessibility) |
 | Auth UX (emulator) | Chromium | 4 scenarios, 130 / 130 pass |
 | Auth UX (emulator) | WebKit (desktop Linux) | 4 scenarios, 130 / 130 pass |
 | Dashboard geometry | Chromium | 4 EN/FA/PS combinations, 8 checks, pass |
@@ -68,8 +75,13 @@ Benchmark summary is in `LOW-BANDWIDTH-BENCHMARKS.md`; JSON evidence is in `docs
 | `verification/document-preview-browser.mjs` | passed after updating fallback-copy regex for new plain wording |
 | `verification/mission39-scan-fixes-browser.mjs` | passed |
 | `verification/mission41-browser` (`mission41-closure-browser.mjs`) | passed after updating the Pashto preview-note wording |
-| `verification/document-ocr-integration.mjs` | 37 checks pass, 1 local failure (`06-ps-ocr` Pashto OCR glyph misread); the same failure reproduced on baseline `ede8a74` in this workspace, so it is not a branch regression. All copy/recovery checks pass locally; CI result is recorded in the handoff. |
-| `verification/mission38-document-intelligence-browser.mjs` | passed after updating OCR confidence caption expectation to `Text recognition confidence` |
+| `verification/document-ocr-integration.mjs` | OCR REAL-INTEGRATION PASSED: 66 PASS rows, 0 fail with complete local fonts (DejaVu, FreeSans, Liberation). With only DejaVu fonts, `06-ps-ocr` misread one Pashto glyph; adding FreeSans fixed the font environment without changing app code or models. |
+| `verification/document-library-browser.mjs` | LIBRARY REGRESSION PASSED after delete-dialog update |
+| `verification/document-review-browser.mjs` | passed EN/FA/PS including axe after delete-dialog update |
+| `verification/mission41-closure-browser.mjs` | passed EN/FA/PS after delete-dialog update |
+| `verification/mission24-student-journey.mjs` (Auth emulator) | MISSION 24 STUDENT JOURNEY PASSED: includes upload/save, refresh, sign-out/restart/sign-in persistence, new delete dialog, deletion and account isolation |
+| `npm run test:mission52b-auth` (Auth emulator) | 4 scenarios, 130 checks, 0 failed (Chromium); part of final auth recheck |
+| `verification/mission38-document-intelligence-browser.mjs` | passed EN/FA/PS after updating OCR confidence caption expectation to `Text recognition confidence` |
 | `verification/mission25-pdf-regressions-browser.mjs` | MISSION 25 PDF REGRESSIONS PASSED |
 | `verification/mission40-scan-recovery-browser.mjs` | exit 0 |
 | `verification/mission31-erasure-320-browser.mjs` | exit 0 |
@@ -83,9 +95,9 @@ The existing `dashboard-browser.mjs` and `public-route-matrix.mjs` expectations 
 
 - `verify` job: `npm run test:mission52b` after `npm test`;
 - `auth-release-gate` / `emulator` job: `npm run test:mission52b-auth` with the Auth emulator;
-- dedicated `mission52b` job: prepares OCR, installs Chromium, builds, runs responsive, dashboard, document-loss and low-bandwidth suites, uploads `docs/mission52b/evidence/after` plus document/dashboard artifacts.
+- dedicated `mission52b` job: prepares OCR, installs Chromium, builds, runs responsive, dashboard, document-loss, DOC-01/DOC-02 recovery and low-bandwidth suites, uploads `docs/mission52b/evidence/after` plus document/recovery/dashboard artifacts.
 
-`package.json` adds `test:mission52b`, `test:mission52b-responsive`, `test:mission52b-documents`, `test:mission52b-dashboard`, `test:mission52b-auth`, `test:mission52b-low-bandwidth`, `test:mission52b-localization`.
+`package.json` adds `test:mission52b`, `test:mission52b-responsive`, `test:mission52b-documents`, `test:mission52b-doc-recovery`, `test:mission52b-dashboard`, `test:mission52b-auth`, `test:mission52b-low-bandwidth`, `test:mission52b-localization`.
 
 ## Not run / pending
 
@@ -94,3 +106,4 @@ The existing `dashboard-browser.mjs` and `public-route-matrix.mjs` expectations 
 - **Real devices and screen readers:** not tested.
 - **CI:** results for the exact pushed SHA and run IDs are recorded in `INDEPENDENT-REVIEW-HANDOFF.md` after the branch push.
 - **Mutation/negative release:** no staging deploy, production deploy or public release was performed.
+- **DOC-01/DOC-02:** full requirement mapping, implementation details, test evidence and limitations are in `DOCUMENT-MANAGEMENT-READER.md`. The new recovery browser suite uses real Vite/API/SQLite with mocked authentication/extraction; manual visual review of its screenshots and manual screen-reader testing were not performed.

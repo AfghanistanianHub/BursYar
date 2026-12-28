@@ -300,6 +300,7 @@ jobs:
       - run: npm run test:mission52b-responsive
       - run: npm run test:mission52b-dashboard
       - run: npm run test:mission52b-documents
+      - run: npm run test:mission52b-doc-recovery
       - run: npm run test:mission52b-low-bandwidth
       - uses: actions/upload-artifact@v4
         if: always()
@@ -308,6 +309,7 @@ jobs:
           path: |
             docs/mission52b/evidence/after
             verification/artifacts/mission52b-documents
+            verification/artifacts/mission52b-doc-recovery
             verification/artifacts/mission52b-dashboard
           retention-days: 7
   # Scan reading in the Safari engine. This is desktop WebKit on Linux, not an

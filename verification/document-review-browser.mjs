@@ -16,7 +16,7 @@ const browser=await chromium.launch({headless:true});mkdirSync('verification/art
 try{for(const language of ['en','fa','ps']){
  const context=await browser.newContext({viewport:{width:390,height:900}});const page=await context.newPage();
  // Deleting a document is two taps: the first asks, the second deletes.
- const confirmDelete=async()=>{const remove=page.locator('#documents [data-action="delete-document"]');await remove.click();await remove.click();};
+ const confirmDelete=async()=>{const remove=page.locator('#documents [data-action="delete-document"]');await remove.click();const dialog=page.getByRole('alertdialog');await expect(dialog).toBeVisible();await dialog.locator('[data-action="confirm-delete-document"]').click();};
  const uid='document-review-'+language;let uploads=0,reviews=0;let statusOverride=null,releaseUpload=null,dropNextUpload=false;
  await page.addInitScript(lang=>localStorage.setItem('bursyar-language',lang),language);
  await page.route('**/src/auth.js',route=>route.fulfill({contentType:'text/javascript',body:`export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{}};export async function getInferenceToken(){return '${uid}'};export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}` }));

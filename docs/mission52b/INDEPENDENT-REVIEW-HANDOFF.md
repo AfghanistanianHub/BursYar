@@ -5,7 +5,17 @@
 **Draft PR:** [#207](https://github.com/AfghanistanianHub/BursYar/pull/207) (draft; targets `work/mission34-public-beta-readiness`; **do not merge**)  
 **Isolated branch:** `work/mission52b-final-visual-remediation`  
 **Audited baseline:** `316c0d26e0db24c6a77eadb5c4dc17cc72eb650b` (PR #195 head)  
-**Integration base:** `ede8a74` (PR #195 baseline plus verified Mission 50 commits `c99be3e`, `a41da09`, `ede8a74`)
+**Integration base:** `ede8a74` (PR #195 baseline plus verified Mission 50 commits `c99be3e`, `a41da09`, `ede8a74`)  
+**DOC-01/DOC-02 recovery candidate:** `PENDING_DOC_COMMIT` (adds structured document library, accessible deletion, server tombstones/restoration and the page-oriented reader on top of the visual/auth remediation)
+
+## DOC-01/DOC-02 recovery contingency (new candidate)
+
+The previous uncommitted DOC-01/DOC-02 work could not be recovered. The DOC-01/DOC-02 functionality was reconstructed and committed in `PENDING_DOC_COMMIT` after inspecting the current implementation and reproducing the defects:
+
+- **DOC-01:** structured document cards with visible Open/Review/Delete actions; modal `alertdialog` deletion confirmation naming the document; server-side ownership checks; evidence-aware deletion that preserves independent facts, uses other valid document evidence or restores the previous manual declaration, clears `duplicateOf` and repairs `previousFact` chains; bounded (50) upload-request tombstones so stale retries are refused with 409; client filtering of deleted IDs in stale library responses; identity-change dispatch so sign-in after sign-out reloads the document workspace.
+- **DOC-02:** page navigation/selector/numbering; original-page preview beside editable extracted text; zoom and native/fallback full-screen review; OCR language and enriched page provenance on upload; unreadable/uncertain/conflicting flags; page-specific manual transcription and reprocessing (including empty pages); retained Mission 52B network-interruption work guards; EN/LTR, FA/RTL and PS/RTL copy and layout.
+- Full implementation and evidence detail: `docs/mission52b/DOCUMENT-MANAGEMENT-READER.md`. New tests: `tests/mission52b-documents-recovery.test.js` (7 tests) and `verification/mission52b-doc-recovery-browser.mjs` (65 checks, wired into the `mission52b` CI job and artifact upload).
+- Translation registry regenerated to 553 pending rows (175 changed/new strings against `ede8a74`; 37 rows added); no translation was approved.
 
 ## Exact implementation candidate
 
@@ -89,21 +99,30 @@ All 24 findings are **FIXED** (24 FIXED, 0 ALREADY FIXED, 0 BLOCKED, 0 OWNER DEC
 
 | Check | Observed result |
 |---|---|
-| Mission 52B unit suites | 43 tests, 43 pass, 0 fail |
-| Full `npm test` | 1549 pass, 0 fail, 5 skipped (1554 tests; includes research freshness) |
+| Mission 52B unit suites | 50 tests, 50 pass, 0 fail |
+| Full `npm test` | 1561 tests: 1556 pass, 0 fail, 5 skipped (includes research freshness) |
+| DOC recovery browser (EN/FA/PS) | 65 / 65 checks pass, 0 fail |
+| Evaluation | 60 checks passed (`passed: true`) |
+| Auth emulator / Mission 52B auth browser | 43 checks passed / 4 scenarios, 130 checks, 0 failed |
+| Firebase emulator suite | 58 checks passed (`passed: true`) |
+| Mission 24 student journey | passed (upload/save, refresh, sign-out/restart/sign-in persistence, delete, isolation, axe) |
 | `npm run build` | exit 0; no unresolved runtime URL placeholders |
 | `npm run validate:auth-env` | exit 0 |
 | `npm audit --omit=dev` | exit 0, `found 0 vulnerabilities` |
-| `npm run test:mission52b-localization` | exit 0; pinned baseline `ede8a74` finds 138 changed/new strings; 516 pending rows (108 added, 30 refreshed); rerun preserves all 516 rows; 230 verified rows; 0 placeholder drift; 0 Pashto Latin digits; Mission 34 review 80 pending |
+| `npm run test:mission52b-localization` | exit 0; pinned baseline `ede8a74` finds 175 changed/new strings; 553 pending rows (37 added, 0 refreshed); 0 placeholder drift; 0 Pashto Latin digits; Mission 34 review 80 pending |
 | Responsive/RTL/reflow | Chromium 559/559, WebKit 559/559 |
-| Document loss prevention | Chromium 56/56, WebKit 56/56 (includes alertdialog inert background, Tab/Shift+Tab focus trap and unknown-probe checks) |
+| Document loss prevention | Chromium 56/56 (includes alertdialog inert background, Tab/Shift+Tab focus trap and unknown-probe checks) |
+| Real OCR integration | `npm run test:ocr`: OCR REAL-INTEGRATION PASSED (66 PASS rows, 0 fail with complete local fonts) |
+| OCR language browser | `npm run test:mission42-browser`: passed (auto-language EN/FA/PS/mixed, manual model, low-memory phone, 320px accessibility) |
+| Security request tests | `verification/document-request-security.test.js`: 10 pass, 0 fail |
+| Existing document browser suites | `document-library-browser.mjs`, `document-review-browser.mjs`, `mission38`, `mission41` passed after dialog/copy updates (including EN/FA/PS and axe) |
 | Auth UX (Auth emulator) | Chromium 4 scenarios/130 checks; WebKit 4 scenarios/130 checks (includes visible unverified action feedback) |
 | Dashboard geometry | 4 EN/FA/PS combinations, 8 checks, pass |
 | Low-bandwidth benchmark | after 19/19 checks pass (3 runs/condition); baseline 8/10 fail |
 | Existing browser suites | `mission50-csp` 0 violations; `visual-ux-fixes` 345; `mission27` 67; `mission22` 37; `auth-experience` 105 + 24 axe; `mission50-auth` 98; `mission34-public-beta` 88 + 30 axe/0 violations; `auth-linking` 38; `document-production-gate` passed; `public-route-matrix` passed (108 screenshots); `dashboard-browser`, `dashboard-visual`, `document-preview`, `mission25-pdf`, `mission31-erasure`, `mission33-two-tab`, `mission38`, `mission39`, `mission40`, `mission41`, `mission42` OCR language + transcript/table passed locally |
 | Hosted/CI | same-SHA pull_request run `52230740244` and both Visual/UX runs passed; push run `52230732675` failed only in `verify` (`npm test`) with the same code passing that job on the PR run; see CI caveat above. CI also passed `document-ocr-integration` where local baseline-font OCR behavior differed |
 
-Known local-only issue: `verification/document-ocr-integration.mjs` reproduces one Pashto OCR glyph misread (`06-ps-ocr`) in this workspace. The same check failed identically when run from an unmodified baseline `ede8a74` worktree with the same local fonts, so it is not introduced by this branch; CI at `c494ba5` passed the browser job including that suite, and `62f7b1d` does not change OCR recognition code or its test.
+Local font-environment note: `verification/document-ocr-integration.mjs` reported one Pashto OCR glyph misread (`06-ps-ocr`) when the workspace font setup contained only DejaVu fonts. With the complete local font set (DejaVu, FreeSans and Liberation in `/tmp/fonts/fonts-all.conf`), the unchanged suite passed all 66 PASS rows. No OCR recognition code or model was changed.
 
 ## Evidence and screenshots
 
@@ -115,6 +134,7 @@ Known local-only issue: `verification/document-ocr-integration.mjs` reproduces o
   - `after/documents/` — 12 document preview/cancel/enlarge/OCR screenshots.
 - **Benchmarks:** `docs/mission52b/evidence/benchmarks/baseline-ede8a74.json`, `after-final.json`, and intermediate `subagent-integrated-after.json`.
 - **Responsive reports:** `after/mission52b-responsive-chromium.json`, `after/mission52b-responsive-webkit.json`.
+- **DOC recovery artifacts:** `verification/artifacts/mission52b-doc-recovery/` (screenshots/reports generated by the new 65-check suite; automated DOM/overflow/RTL/dialog checks passed; screenshots were not individually manually viewed by the agent).
 - **Auth artifacts:** `verification/artifacts/auth/` (39 files, local workspace; generated by existing auth suites).
 - The audit's referenced screenshots were unavailable; the before set is a genuine rebuild/run of `ede8a74`, not fabricated.
 
@@ -133,7 +153,7 @@ Benchmark headline (Chromium, 3 repeats, 400 kbit/s cold): first visible text me
 ## Owner decisions still needed
 
 1. **Navigation destinations (M52-24):** all six destinations remain. The compact mobile menu is the delivered alternative. Any future change to the six destinations requires owner approval.
-2. **Human translation review:** 516 pending strings in `docs/TRANSLATION-REVIEW.json` (108 added, 30 refreshed in Mission 52B) need fluent human review. No translations were approved by this work. `docs/mission31` and `docs/mission34` review files were regenerated.
+2. **Human translation review:** 553 pending strings in `docs/TRANSLATION-REVIEW.json` (175 changed/new; 37 rows added by DOC-01/DOC-02) need fluent human review. No translations were approved by this work. `docs/mission31` and `docs/mission34` review files were regenerated.
 3. **Release boundary:** keep the PR draft until independent review accepts this packet. Merge, staging deployment and public release require explicit separate authorization.
 4. **Pending verification decisions:** schedule Firefox, real-device, screen-reader and hosted authentication checks; this packet does not claim them.
 
@@ -165,5 +185,6 @@ No cloud, deployment, database or protected-branch change was made, so rollback 
 - Review `src/runtime-loaders.js`, `src/stale-build.js`, `src/documents.js` for M52-04 work guards, bounded retry URLs, unknown-probe handling, modal alertdialog focus trap/inert background, confirmation-before-refresh and WebKit retry URL behavior.
 - Review `src/sign-in-action.js`, `src/auth-status.js`, `src/account-panel.js`, `src/mission52b-auth.css`, `src/ltr-isolate.js` for M52-03/05/07/08/14/23, including visible unverified-account action feedback, without weakening Mission 48–50 security.
 - Review `src/mission52b-public.css`, `src/mission52b-dashboard.css`, `src/dashboard-copy.js`, `src/plan-details.js`, `src/student-dashboard.js` for M52-06/11/12/13/15/16/17/20/22/24 and visual fidelity.
+- Review `docs/mission52b/DOCUMENT-MANAGEMENT-READER.md`, `engine/documents.js` deletion/restoration/tombstone paths, `src/documents.js` library/dialog/reader/provenance paths, `tests/mission52b-documents-recovery.test.js` and `verification/mission52b-doc-recovery-browser.mjs` for DOC-01/DOC-02, including restore-previous-manual precedence, tombstone persistence across snapshot/restore/erasure, stale-list filtering and page-specific manual/reprocess behavior.
 - Review `docs/mission52b/LOW-BANDWIDTH-BENCHMARKS.md` and JSON for honest reporting and limitations.
 - Confirm pending translation review and owner release boundary before any promotion.

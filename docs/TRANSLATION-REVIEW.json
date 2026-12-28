@@ -4394,6 +4394,340 @@
       "ps": "د تایید برېښنالیک ${isolateLtr(email)} ته ونه لېږل شو. د بیا هڅې لپاره «لینک بیا ولېږئ» وټاکئ.",
       "status": "PENDING",
       "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewWarnings.manual_transcription",
+      "en": "This page text was typed by you, not read by OCR. Check it before saving.",
+      "fa": "متن این صفحه را خود شما نوشته‌اید، نه OCR. پیش از ذخیره آن را بررسی کنید.",
+      "ps": "د دې پاڼې متن تاسو پخپله لیکلی، نه OCR. تر ساتلو مخکې یې وګورئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "openAction",
+      "en": "Open",
+      "fa": "باز کردن",
+      "ps": "پرانیستل",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewAction",
+      "en": "Review",
+      "fa": "بازبینی",
+      "ps": "بیاکتنه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "deleteAction",
+      "en": "Delete",
+      "fa": "حذف",
+      "ps": "ړنګول",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "documentFallbackTitle",
+      "en": "Untitled document",
+      "fa": "سند بدون عنوان",
+      "ps": "بې سرلیک سند",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "libraryPages",
+      "en": "{count} {word}",
+      "fa": "تعداد صفحه‌ها: {count} ({word})",
+      "ps": "د پاڼو شمېر: {count} ({word})",
+      "status": "PENDING",
+      "addedInMission52B": true,
+      "updatedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "libraryUnreadable",
+      "en": "Unreadable pages: {pages}",
+      "fa": "صفحه‌های ناخوانا: {pages}",
+      "ps": "نالوستل شوې پاڼې: {pages}",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "deleteDialogTitle",
+      "en": "Delete this document?",
+      "fa": "این سند حذف شود؟",
+      "ps": "دا سند ړنګ شي؟",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "deleteDialogBody",
+      "en": "This cannot be undone. Facts that came only from this document are removed. A fact stays when another document still supports it, and your earlier manual declaration is restored when needed.",
+      "fa": "این کار برگشت‌ناپذیر است. اطلاعاتی که فقط از این سند آمده‌اند حذف می‌شوند. اگر سند دیگری از آن پشتیبانی کند، اطلاعات می‌ماند و در صورت نیاز اظهار دستی پیشین شما بازگردانده می‌شود.",
+      "ps": "دا کار بېرته نه شي کېدای. هغه معلومات چې یوازې له دې سند څخه راغلي ړنګېږي. که بل سند یې ملاتړ وکړي معلومات پاتې کېږي، او که اړتیا وي ستاسو پخوانی لاسي اعلان بېرته راګرځول کېږي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "deleteDialogTarget",
+      "en": "Document",
+      "fa": "سند",
+      "ps": "سند",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "deleteDialogReference",
+      "en": "Reference",
+      "fa": "شناسه",
+      "ps": "حواله",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "deleteCancel",
+      "en": "Cancel",
+      "fa": "انصراف",
+      "ps": "لغوه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "deleteConfirmAction",
+      "en": "Delete document",
+      "fa": "حذف سند",
+      "ps": "سند ړنګول",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerPagesTitle",
+      "en": "Page-by-page reader",
+      "fa": "خوانندهٔ صفحه‌به‌صفحه",
+      "ps": "د پاڼې په پاڼه لوستونکی",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerPreviousPage",
+      "en": "Previous page",
+      "fa": "صفحهٔ پیشین",
+      "ps": "پخوانۍ پاڼه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerNextPage",
+      "en": "Next page",
+      "fa": "صفحهٔ بعدی",
+      "ps": "بلې پاڼې",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerPageSelector",
+      "en": "Choose page",
+      "fa": "انتخاب صفحه",
+      "ps": "پاڼه وټاکئ",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerPageOf",
+      "en": "Page {page} of {total}",
+      "fa": "صفحهٔ {page} از {total}",
+      "ps": "پاڼه {page} له {total} څخه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerPageText",
+      "en": "Extracted text for this page",
+      "fa": "متن استخراج‌شدهٔ این صفحه",
+      "ps": "د دې پاڼې ایستل شوی متن",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerPageEmpty",
+      "en": "This page has no readable text. Type the visible text before saving if the page contains information.",
+      "fa": "این صفحه متن خوانایی ندارد. اگر اطلاعاتی دارد، پیش از ذخیره متن قابل‌دیدن را خودتان بنویسید.",
+      "ps": "دا پاڼه لوستل کېدونکی متن نه لري. که معلومات لري، تر ساتلو مخکې ښکاره متن په لاس ولیکئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerUnreadableBadge",
+      "en": "Unreadable page",
+      "fa": "صفحهٔ ناخوانا",
+      "ps": "نالوستل شوې پاڼه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerUncertainBadge",
+      "en": "Check this page: some text may be uncertain.",
+      "fa": "این صفحه را بررسی کنید: ممکن است بخشی از متن نامطمئن باشد.",
+      "ps": "دا پاڼه وګورئ: ښايي یو څه متن ناڅرګند وي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerConflictBadge",
+      "en": "Conflicting values were found in this document.",
+      "fa": "در این سند مقادیر متعارض پیدا شد.",
+      "ps": "په دې سند کې متضاد ارزښتونه وموندل شول.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerUnreadableList",
+      "en": "Unreadable pages: {pages}",
+      "fa": "صفحه‌های ناخوانا: {pages}",
+      "ps": "نالوستل شوې پاڼې: {pages}",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerUncertainList",
+      "en": "Pages with uncertain text: {pages}",
+      "fa": "صفحه‌های با متن نامطمئن: {pages}",
+      "ps": "د ناڅرګند متن پاڼې: {pages}",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerPreviewUnavailable",
+      "en": "The original page preview stays in this browser tab only and was not saved. The extracted page text is shown here.",
+      "fa": "پیش‌نمایش صفحهٔ اصلی فقط در همین زبانهٔ مرورگر می‌ماند و ذخیره نشده است. متن استخراج‌شدهٔ صفحه اینجا نشان داده می‌شود.",
+      "ps": "د اصلي پاڼې مخکتنه یوازې په همدې براوزر ټب کې پاتې کېږي او نه ده ساتل شوې. د پاڼې ایستل شوی متن دلته ښودل کېږي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerLanguageLabel",
+      "en": "Text language chosen for this document",
+      "fa": "زبان متن انتخاب‌شده برای این سند",
+      "ps": "د دې سند لپاره ټاکل شوې د متن ژبه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerPageLanguage",
+      "en": "Page language: {language}",
+      "fa": "زبان صفحه: {language}",
+      "ps": "د پاڼې ژبه: {language}",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewFullscreen",
+      "en": "Full-screen review",
+      "fa": "بازبینی تمام‌صفحه",
+      "ps": "بشپړ پردې بیاکتنه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewExitFullscreen",
+      "en": "Exit full-screen review",
+      "fa": "خروج از حالت تمام‌صفحه",
+      "ps": "له بشپړ پردې وتل",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewManualPage",
+      "en": "Type this page myself",
+      "fa": "این صفحه را خودم می‌نویسم",
+      "ps": "دا پاڼه پخپله لیکم",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewManualPageTitle",
+      "en": "Type page {page} manually",
+      "fa": "نوشتن دستی صفحهٔ {page}",
+      "ps": "پاڼه {page} په لاس لیکل",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewManualNote",
+      "en": "Type the visible text for this page. It is saved as your own transcription, not as OCR text.",
+      "fa": "متن قابل‌دیدن این صفحه را بنویسید. این متن به‌عنوان رونویسی خود شما ذخیره می‌شود، نه متن OCR.",
+      "ps": "د دې پاڼې ښکاره متن ولیکئ. دا ستاسو د لاسي لیکنې په توګه ساتل کېږي، نه د OCR متن.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewManualSave",
+      "en": "Use this page text",
+      "fa": "استفاده از متن این صفحه",
+      "ps": "د دې پاڼې متن وکاروئ",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewManualCancel",
+      "en": "Cancel manual text",
+      "fa": "انصراف از نوشتن دستی",
+      "ps": "لاسي لیکنه لغوه کړه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewManualEmpty",
+      "en": "Type the page text before using it.",
+      "fa": "پیش از استفاده، متن صفحه را بنویسید.",
+      "ps": "تر کارولو مخکې د پاڼې متن ولیکئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewManualApplied",
+      "en": "Page {page} text was replaced with your manual text. Compare it with the original page before saving.",
+      "fa": "متن صفحهٔ {page} با متن دستی شما جایگزین شد. پیش از ذخیره آن را با صفحهٔ اصلی مقایسه کنید.",
+      "ps": "د پاڼې {page} متن ستاسو په لاسي متن بدل شو. تر ساتلو مخکې یې له اصلي پاڼې سره پرتله کړئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
     }
   ],
   "checks": [

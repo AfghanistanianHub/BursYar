@@ -515,3 +515,40 @@ src/auth-status.js	verificationRequiredBody	Not recorded in the registry	Open th
 src/auth-status.js	emailVerifiedBody	Not recorded in the registry	The email address ${isolateLtr(email)} is verified.	برېښنالیک پته ${isolateLtr(email)} تایید شوه.			standard	PENDING_HUMAN_REVIEW		
 src/auth-status.js	verificationSentBody	Not recorded in the registry	A new verification link is on its way to ${isolateLtr(email)}.	د تایید نوی لینک ${isolateLtr(email)} ته په لاره دی.			safety-critical	PENDING_HUMAN_REVIEW		
 src/auth-status.js	verificationSendFailedBody	Not recorded in the registry	The verification email to ${isolateLtr(email)} could not be sent. Select “Send the link again” to retry.	د تایید برېښنالیک ${isolateLtr(email)} ته ونه لېږل شو. د بیا هڅې لپاره «لینک بیا ولېږئ» وټاکئ.			safety-critical	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewWarnings.manual_transcription	Not recorded in the registry	This page text was typed by you, not read by OCR. Check it before saving.	د دې پاڼې متن تاسو پخپله لیکلی، نه OCR. تر ساتلو مخکې یې وګورئ.			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	openAction	Not recorded in the registry	Open	پرانیستل			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewAction	Not recorded in the registry	Review	بیاکتنه			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	deleteAction	Not recorded in the registry	Delete	ړنګول			safety-critical	PENDING_HUMAN_REVIEW		
+src/documents.js	documentFallbackTitle	Not recorded in the registry	Untitled document	بې سرلیک سند			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	libraryPages	Not recorded in the registry	{count} {word}	د پاڼو شمېر: {count} ({word})			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	libraryUnreadable	Not recorded in the registry	Unreadable pages: {pages}	نالوستل شوې پاڼې: {pages}			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	deleteDialogTitle	Not recorded in the registry	Delete this document?	دا سند ړنګ شي؟			safety-critical	PENDING_HUMAN_REVIEW		
+src/documents.js	deleteDialogBody	Not recorded in the registry	This cannot be undone. Facts that came only from this document are removed. A fact stays when another document still supports it, and your earlier manual declaration is restored when needed.	دا کار بېرته نه شي کېدای. هغه معلومات چې یوازې له دې سند څخه راغلي ړنګېږي. که بل سند یې ملاتړ وکړي معلومات پاتې کېږي، او که اړتیا وي ستاسو پخوانی لاسي اعلان بېرته راګرځول کېږي.			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	deleteDialogTarget	Not recorded in the registry	Document	سند			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	deleteDialogReference	Not recorded in the registry	Reference	حواله			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	deleteCancel	Not recorded in the registry	Cancel	لغوه			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	deleteConfirmAction	Not recorded in the registry	Delete document	سند ړنګول			safety-critical	PENDING_HUMAN_REVIEW		
+src/documents.js	readerPagesTitle	Not recorded in the registry	Page-by-page reader	د پاڼې په پاڼه لوستونکی			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerPreviousPage	Not recorded in the registry	Previous page	پخوانۍ پاڼه			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerNextPage	Not recorded in the registry	Next page	بلې پاڼې			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerPageSelector	Not recorded in the registry	Choose page	پاڼه وټاکئ			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerPageOf	Not recorded in the registry	Page {page} of {total}	پاڼه {page} له {total} څخه			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerPageText	Not recorded in the registry	Extracted text for this page	د دې پاڼې ایستل شوی متن			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerPageEmpty	Not recorded in the registry	This page has no readable text. Type the visible text before saving if the page contains information.	دا پاڼه لوستل کېدونکی متن نه لري. که معلومات لري، تر ساتلو مخکې ښکاره متن په لاس ولیکئ.			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerUnreadableBadge	Not recorded in the registry	Unreadable page	نالوستل شوې پاڼه			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerUncertainBadge	Not recorded in the registry	Check this page: some text may be uncertain.	دا پاڼه وګورئ: ښايي یو څه متن ناڅرګند وي.			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerConflictBadge	Not recorded in the registry	Conflicting values were found in this document.	په دې سند کې متضاد ارزښتونه وموندل شول.			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerUnreadableList	Not recorded in the registry	Unreadable pages: {pages}	نالوستل شوې پاڼې: {pages}			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerUncertainList	Not recorded in the registry	Pages with uncertain text: {pages}	د ناڅرګند متن پاڼې: {pages}			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerPreviewUnavailable	Not recorded in the registry	The original page preview stays in this browser tab only and was not saved. The extracted page text is shown here.	د اصلي پاڼې مخکتنه یوازې په همدې براوزر ټب کې پاتې کېږي او نه ده ساتل شوې. د پاڼې ایستل شوی متن دلته ښودل کېږي.			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerLanguageLabel	Not recorded in the registry	Text language chosen for this document	د دې سند لپاره ټاکل شوې د متن ژبه			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerPageLanguage	Not recorded in the registry	Page language: {language}	د پاڼې ژبه: {language}			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewFullscreen	Not recorded in the registry	Full-screen review	بشپړ پردې بیاکتنه			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewExitFullscreen	Not recorded in the registry	Exit full-screen review	له بشپړ پردې وتل			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewManualPage	Not recorded in the registry	Type this page myself	دا پاڼه پخپله لیکم			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewManualPageTitle	Not recorded in the registry	Type page {page} manually	پاڼه {page} په لاس لیکل			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewManualNote	Not recorded in the registry	Type the visible text for this page. It is saved as your own transcription, not as OCR text.	د دې پاڼې ښکاره متن ولیکئ. دا ستاسو د لاسي لیکنې په توګه ساتل کېږي، نه د OCR متن.			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewManualSave	Not recorded in the registry	Use this page text	د دې پاڼې متن وکاروئ			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewManualCancel	Not recorded in the registry	Cancel manual text	لاسي لیکنه لغوه کړه			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewManualEmpty	Not recorded in the registry	Type the page text before using it.	تر کارولو مخکې د پاڼې متن ولیکئ.			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewManualApplied	Not recorded in the registry	Page {page} text was replaced with your manual text. Compare it with the original page before saving.	د پاڼې {page} متن ستاسو په لاسي متن بدل شو. تر ساتلو مخکې یې له اصلي پاڼې سره پرتله کړئ.			standard	PENDING_HUMAN_REVIEW		

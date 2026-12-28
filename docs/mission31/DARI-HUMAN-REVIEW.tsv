@@ -515,3 +515,40 @@ src/auth-status.js	verificationRequiredBody	Not recorded in the registry	Open th
 src/auth-status.js	emailVerifiedBody	Not recorded in the registry	The email address ${isolateLtr(email)} is verified.	نشانی ایمیل ${isolateLtr(email)} تأیید شد.			standard	PENDING_HUMAN_REVIEW		
 src/auth-status.js	verificationSentBody	Not recorded in the registry	A new verification link is on its way to ${isolateLtr(email)}.	پیوند تأیید تازه به ${isolateLtr(email)} در راه است.			safety-critical	PENDING_HUMAN_REVIEW		
 src/auth-status.js	verificationSendFailedBody	Not recorded in the registry	The verification email to ${isolateLtr(email)} could not be sent. Select “Send the link again” to retry.	فرستادن ایمیل تأیید به ${isolateLtr(email)} ممکن نشد. برای تلاش دوباره «فرستادن دوبارهٔ پیوند» را بزنید.			safety-critical	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewWarnings.manual_transcription	Not recorded in the registry	This page text was typed by you, not read by OCR. Check it before saving.	متن این صفحه را خود شما نوشته‌اید، نه OCR. پیش از ذخیره آن را بررسی کنید.			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	openAction	Not recorded in the registry	Open	باز کردن			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewAction	Not recorded in the registry	Review	بازبینی			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	deleteAction	Not recorded in the registry	Delete	حذف			safety-critical	PENDING_HUMAN_REVIEW		
+src/documents.js	documentFallbackTitle	Not recorded in the registry	Untitled document	سند بدون عنوان			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	libraryPages	Not recorded in the registry	{count} {word}	تعداد صفحه‌ها: {count} ({word})			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	libraryUnreadable	Not recorded in the registry	Unreadable pages: {pages}	صفحه‌های ناخوانا: {pages}			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	deleteDialogTitle	Not recorded in the registry	Delete this document?	این سند حذف شود؟			safety-critical	PENDING_HUMAN_REVIEW		
+src/documents.js	deleteDialogBody	Not recorded in the registry	This cannot be undone. Facts that came only from this document are removed. A fact stays when another document still supports it, and your earlier manual declaration is restored when needed.	این کار برگشت‌ناپذیر است. اطلاعاتی که فقط از این سند آمده‌اند حذف می‌شوند. اگر سند دیگری از آن پشتیبانی کند، اطلاعات می‌ماند و در صورت نیاز اظهار دستی پیشین شما بازگردانده می‌شود.			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	deleteDialogTarget	Not recorded in the registry	Document	سند			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	deleteDialogReference	Not recorded in the registry	Reference	شناسه			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	deleteCancel	Not recorded in the registry	Cancel	انصراف			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	deleteConfirmAction	Not recorded in the registry	Delete document	حذف سند			safety-critical	PENDING_HUMAN_REVIEW		
+src/documents.js	readerPagesTitle	Not recorded in the registry	Page-by-page reader	خوانندهٔ صفحه‌به‌صفحه			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerPreviousPage	Not recorded in the registry	Previous page	صفحهٔ پیشین			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerNextPage	Not recorded in the registry	Next page	صفحهٔ بعدی			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerPageSelector	Not recorded in the registry	Choose page	انتخاب صفحه			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerPageOf	Not recorded in the registry	Page {page} of {total}	صفحهٔ {page} از {total}			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerPageText	Not recorded in the registry	Extracted text for this page	متن استخراج‌شدهٔ این صفحه			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerPageEmpty	Not recorded in the registry	This page has no readable text. Type the visible text before saving if the page contains information.	این صفحه متن خوانایی ندارد. اگر اطلاعاتی دارد، پیش از ذخیره متن قابل‌دیدن را خودتان بنویسید.			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerUnreadableBadge	Not recorded in the registry	Unreadable page	صفحهٔ ناخوانا			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerUncertainBadge	Not recorded in the registry	Check this page: some text may be uncertain.	این صفحه را بررسی کنید: ممکن است بخشی از متن نامطمئن باشد.			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerConflictBadge	Not recorded in the registry	Conflicting values were found in this document.	در این سند مقادیر متعارض پیدا شد.			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerUnreadableList	Not recorded in the registry	Unreadable pages: {pages}	صفحه‌های ناخوانا: {pages}			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerUncertainList	Not recorded in the registry	Pages with uncertain text: {pages}	صفحه‌های با متن نامطمئن: {pages}			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerPreviewUnavailable	Not recorded in the registry	The original page preview stays in this browser tab only and was not saved. The extracted page text is shown here.	پیش‌نمایش صفحهٔ اصلی فقط در همین زبانهٔ مرورگر می‌ماند و ذخیره نشده است. متن استخراج‌شدهٔ صفحه اینجا نشان داده می‌شود.			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerLanguageLabel	Not recorded in the registry	Text language chosen for this document	زبان متن انتخاب‌شده برای این سند			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	readerPageLanguage	Not recorded in the registry	Page language: {language}	زبان صفحه: {language}			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewFullscreen	Not recorded in the registry	Full-screen review	بازبینی تمام‌صفحه			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewExitFullscreen	Not recorded in the registry	Exit full-screen review	خروج از حالت تمام‌صفحه			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewManualPage	Not recorded in the registry	Type this page myself	این صفحه را خودم می‌نویسم			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewManualPageTitle	Not recorded in the registry	Type page {page} manually	نوشتن دستی صفحهٔ {page}			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewManualNote	Not recorded in the registry	Type the visible text for this page. It is saved as your own transcription, not as OCR text.	متن قابل‌دیدن این صفحه را بنویسید. این متن به‌عنوان رونویسی خود شما ذخیره می‌شود، نه متن OCR.			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewManualSave	Not recorded in the registry	Use this page text	استفاده از متن این صفحه			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewManualCancel	Not recorded in the registry	Cancel manual text	انصراف از نوشتن دستی			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewManualEmpty	Not recorded in the registry	Type the page text before using it.	پیش از استفاده، متن صفحه را بنویسید.			standard	PENDING_HUMAN_REVIEW		
+src/documents.js	reviewManualApplied	Not recorded in the registry	Page {page} text was replaced with your manual text. Compare it with the original page before saving.	متن صفحهٔ {page} با متن دستی شما جایگزین شد. پیش از ذخیره آن را با صفحهٔ اصلی مقایسه کنید.			standard	PENDING_HUMAN_REVIEW		

@@ -230,12 +230,19 @@ try {
   await page.locator('#documents > div > form button').click();
   await expect(page.locator('.document-claim')).toHaveCount(0, {timeout: 20000});
   check('LIB-REVIEWED-PROFILE', documents.profile(userA).degree?.value === 'bachelor', 'profile holds reviewed fact');
-  // Deleting is two taps: the first only asks for confirmation.
+  // Deleting asks in an accessible dialog that identifies the document.
   const deleteButton = page.locator('#documents [data-action="delete-document"]');
   await deleteButton.click();
+  const deleteDialog = page.getByRole('alertdialog');
+  await expect(deleteDialog).toBeVisible();
+  await expect(deleteDialog).toContainText(firstId);
+  await deleteDialog.locator('[data-action="cancel-delete-document"]').click();
+  await expect(deleteDialog).toHaveCount(0);
   await expect(page.locator('.document-source')).toHaveCount(1);
-  check('LIB-DELETE-CONFIRM', documents.list(userA).length === 2, 'first tap deletes nothing');
+  check('LIB-DELETE-CONFIRM', documents.list(userA).length === 2, 'cancel deletes nothing');
   await deleteButton.click();
+  await expect(page.getByRole('alertdialog')).toBeVisible();
+  await page.getByRole('alertdialog').locator('[data-action="confirm-delete-document"]').click();
   await expect(page.locator('.document-source')).toHaveCount(0, {timeout: 20000});
   await expect.poll(async () => librarySelect.locator('option').count(), {timeout: 20000}).toBe(1);
   const remaining = await librarySelect.locator('option').evaluateAll(els => els.map(el => el.value));

@@ -1,7 +1,7 @@
 # Mission 52B — Document Loss Prevention (M52-04)
 
 **Date:** 2026-12-28  
-**Scope:** `src/stale-build.js`, `src/documents.js`, `src/runtime-loaders.js`, `vite.config.js`, `src/document-extraction.js`, `src/mission52b-documents.css`, `verification/mission52b-document-loss-browser.mjs`.
+**Scope:** `src/stale-build.js`, `src/documents.js`, `src/runtime-loaders.js`, `vite.config.js`, `src/document-extraction.js`, `src/mission52b-documents.css`, `verification/mission52b-document-loss-browser.mjs`, and the DOC-01/DOC-02 recovery work in `docs/mission52b/DOCUMENT-MANAGEMENT-READER.md`.
 
 ## Problem addressed
 
@@ -50,12 +50,18 @@ While any guard is active, automatic reload/recovery is blocked. Refresh require
 - Extracted-text review padding corrected to `14px 16px`.
 - Document enlargement has localized zoom in/out/reset controls, visible live zoom value, keyboard-accessible buttons, contained dialog scrolling and retained focus trap/Escape close.
 
+### 6. DOC-01/DOC-02 preservation integration
+
+- The structured library and page reader keep the same work-risk guards: deleting a document uses an explicit modal confirmation, and stale library responses cannot re-add a locally deleted card (`deletedDocumentIds` plus server `requestId` tombstones).
+- Page-specific manual transcription and reprocessing preserve other pages' unsaved edits and page provenance; manual transcription is outside the retained original preview so there is one editable extracted-text field per view.
+- Sign-out/sign-in reloads the document workspace only after the identity-change event; it does not run during an active unsaved document edit, so the work guards remain in control.
+- New coverage: `tests/mission52b-documents-recovery.test.js` (7 tests) and `verification/mission52b-doc-recovery-browser.mjs` (65 checks, including refresh, sign-out/sign-in, stale list filtering and lost-response stale retry 409).
+
 ## Verification observed
 
-Command:
+Command (with the local browser library/font environment, including FreeSans for the standalone real-OCR suite):
 
 ```bash
-source /tmp/pw-env.sh
 node verification/mission52b-document-loss-browser.mjs
 ```
 
@@ -90,7 +96,9 @@ Evidence artifacts:
 - `docs/mission52b/evidence/after/documents/chromium-ocr-preview-1280.png`
 - `docs/mission52b/evidence/after/documents/webkit-ocr-preview-1280.png`
 
-Related unit tests: `tests/mission52b-documents.test.js` and `tests/stale-build-reload.test.js` (part of the passing 40-test Mission 52B unit set and full `npm test`).
+Related unit tests: `tests/mission52b-documents.test.js`, `tests/mission52b-documents-recovery.test.js` and `tests/stale-build-reload.test.js` (part of the passing 50-test Mission 52B unit set and full `npm test`; full suite 1561 tests: 1556 pass, 0 fail, 5 skipped).
+
+DOC-01/DOC-02 recovery artifacts are written to `verification/artifacts/mission52b-doc-recovery/` by the new browser suite; automated layout/RTL/dialog checks passed, and screenshots were not individually manually reviewed by the agent.
 
 ## Limitations
 
