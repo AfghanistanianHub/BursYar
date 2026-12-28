@@ -36,6 +36,7 @@ export async function signOut(){current=null;for(const listener of listeners)lis
 export async function onAuthChange(callback){listeners.add(callback);setTimeout(()=>callback(current),0);return ()=>listeners.delete(callback);}
 export async function getInferenceToken(){if(current)return current.uid;throw Object.assign(Error('Sign in required'),{code:'signInRequired'});}
 export async function accountAction(){throw Error();}export async function currentAccount(){return null;}
+export function identityEndsSession(){return true;}
 export async function recheckIdentity(){return null;}
 export async function getAccountCapability(){return current?{authenticated:true,enrolled:true,enrollment:'enrolled'}:{authenticated:false,enrolled:false,enrollment:'closed_pilot'};}`;
 }

@@ -7,6 +7,7 @@
 **Audited baseline:** `316c0d26e0db24c6a77eadb5c4dc17cc72eb650b`  
 **Integration base:** `ede8a74` (PR #195 baseline plus Mission 50 commits `c99be3e`, `a41da09`, `ede8a74`)  
 **Mission 50 corrective head integrated:** `af27f5fe0a019ee8c186977a3db3c7c122f62337`  
+**Concurrent remote DOC-01/DOC-02 work merged:** commits `1c4842b`..`fd4ea6b`; merge commit `be9e14d4f62e0500c69a880857fb84f6b9c07af7`  
 **Final implementation SHA:** `to be recorded in the docs-only handoff commit after CI`  
 **Final docs/handoff head and its CI runs:** `see PR #207 checks and the docs-only handoff commit`
 
@@ -17,7 +18,10 @@
 | `e78e893` … `10d0219` | Prior Mission 52B remediation, tests, suites, CI wiring, evidence and review-round fixes on this branch (pre-reconciliation history) |
 | `5ff9905`, `479798c`, `b8d17a9`, `af27f5fe` | Mission 50 corrective branch commits merged intact |
 | `efc45f207b09fa6b183e15e77c99e19557939a5d` | Merge commit (parents `10d02197b43dee27853f29f935919ff3a578b15d` + `af27f5fe0a019ee8c186977a3db3c7c122f62337`); includes C50-01 account-panel visibility expectation resolution |
-| `to be recorded in the docs-only handoff commit after CI` | Final reconciliation implementation: font fallback metrics, hero measure stability, WebKit dashboard reflow fix, FA/PS mobile note size, account dialog focus trap, server startup log race fix, mock export update, final matrix/stability scripts wired, evidence regenerated, six required docs |
+| `78f55d12cdb7669aab5e3dce8fcbea8e0a0da2b3` | First reconciliation implementation: font fallback metrics, hero measure stability, WebKit dashboard reflow fix, FA/PS mobile note size, account dialog focus trap, server startup log race fix, mock export updates, final matrix/stability scripts wired, evidence regenerated, six required docs |
+| `1c4842b`, `53ecc12`, `fe4aa86`, `dd9b40b`, `1f74362`, `fd4ea6b` | Concurrent remote DOC-01/DOC-02 implementation commits pushed to this branch during reconciliation (document management/reader, recovery tests/browser suite, localization registry, docs) |
+| `be9e14d4f62e0500c69a880857fb84f6b9c07af7` | Merge commit (parents `78f55d12…` + `fd4ea6bb…`); conflicts in `VERIFICATION-RESULTS.md` and `INDEPENDENT-REVIEW-HANDOFF.md` resolved; no remote work discarded |
+| to be recorded in the docs-only handoff commit after CI | Final reconciliation follow-up: `identityEndsSession` added to doc-recovery browser mock, merged-head counts/evidence, exact implementation SHA and CI run IDs |
 
 A docs-only handoff commit after CI records the fresh CI run IDs for the implementation SHA; its own fresh CI runs are reported on PR #207 and in the final review message.
 
@@ -25,13 +29,13 @@ A docs-only handoff commit after CI records the fresh CI run IDs for the impleme
 
 `see the docs-only handoff commit and PR #207 checks`
 
-**CI caveat for earlier push run `52230732675`:** an earlier head failed `verify` only at `npm test`; public logs did not expose the failing test name (GitHub logs endpoint returned 403). A local parallel reproduction found two failures, both fixed: (1) `tests/mission34-enrollment.test.js` start-up log/race before `server.listen` was ready (`engine/server.js` now logs in the listen callback); (2) `tests/auth-feedback-surface.test.js` scanned auth mocks that lacked the new `identityEndsSession` export (added to dashboard and document-loss browser mocks). The clean local full rerun passed 1562 tests: 1557 pass, 0 fail, 5 skipped. The historical CI failure is not claimed as diagnosed with certainty; fresh CI runs for the final SHA are listed above.
+**CI caveat for earlier push run `52230732675`:** an earlier head failed `verify` only at `npm test`; public logs did not expose the failing test name (GitHub logs endpoint returned 403). A local parallel reproduction found two failures, both fixed: (1) `tests/mission34-enrollment.test.js` start-up log/race before `server.listen` was ready (`engine/server.js` now logs in the listen callback); (2) `tests/auth-feedback-surface.test.js` scanned auth mocks that lacked the new `identityEndsSession` export (added to dashboard and document-loss browser mocks). The pre-DOC-merge full rerun passed 1562 tests: 1557 pass, 0 fail, 5 skipped. After merging the remote DOC work, the full suite initially failed one `auth-feedback-surface` check because the new doc-recovery browser mock lacked `identityEndsSession`; after adding it, full suite passed 1572 tests: 1567 pass, 0 fail, 5 skipped. The historical CI failure is not claimed as diagnosed with certainty; fresh CI runs for the final SHA are listed above.
 
 ## Audit reports, recovery package and dispositions
 
 - The seven authoritative Mission 52 audit reports (`VISUAL-AUDIT.md`, `DEFECT-REGISTER.md`, `RESPONSIVE-AUDIT.md`, `RTL-LTR-AUDIT.md`, `AUTHENTICATION-UX-AUDIT.md`, `ACCESSIBILITY-AUDIT.md`, `FREEBUFF-IMPLEMENTATION-HANDOFF.md`) were **not available** in the repository or workspace and were not reviewed.
 - **All 24 report-level findings remain `NOT VERIFIED`** for report reconciliation. No finding is marked FIXED solely from local tests. Local implementation observations and checks are recorded per finding in `FINAL-DEFECT-CLOSURE.md`.
-- The DOC-01/DOC-02 recovery package was **not available**. **DOC-01 and DOC-02 are `INCOMPLETE`**; no recovery evidence was fabricated. See `DOCUMENT-WORKSPACE-STATUS.md` for observed workspace behavior and deletion/restoration semantics.
+- The DOC-01/DOC-02 recovery package was **not available**. **DOC-01 and DOC-02 are `INCOMPLETE`** for report-level/recovery reconciliation; no recovery evidence was fabricated. A concurrent remote workstream pushed implementation commits `1c4842b..fd4ea6b` to this branch; those were merged in `be9e14d`, not discarded. Their implementation notes are retained in `DOCUMENT-MANAGEMENT-READER.md`; local checks after merge (recovery unit 10/10, recovery browser 69/69, document-loss 56/56 in 3 browsers) are recorded in `DOCUMENT-WORKSPACE-STATUS.md` without marking recovery closure.
 
 ## Protected-preview-only confirmation
 
@@ -47,16 +51,17 @@ Confirmed before push from repository configuration and recorded owner evidence;
 
 | Check | Observed result |
 |---|---|
-| Full `npm test` | 1562 tests, 1557 pass, 0 fail, 5 skipped (exit 0) |
-| `npm run build` | exit 0 (`✓ built in 23.73s`) |
+| Full `npm test` (merged head) | 1572 tests, 1567 pass, 0 fail, 5 skipped (exit 0); Mission 52B units 53/53; recovery units 10/10 |
+| `npm run build` (merged head) | exit 0 (`✓ built in 8.34s`) |
 | `npm run validate:auth-env` | exit 0 |
-| Localization | 138 changed/new strings, 516 pending rows, 0 drift, 230 verified registered rows, 0 Pashto Latin digits; `PENDING_HUMAN_REVIEW` |
+| Localization (merged head) | 175 changed/new strings, 553 pending rows (37 added by DOC-01/02), 267 verified registered rows, 0 drift, 0 Pashto Latin digits; `PENDING_HUMAN_REVIEW` |
 | `npm audit --omit=dev` | exit 0, 0 vulnerabilities |
-| Final 3-browser matrix | Chromium 819/819, Firefox 819/819, WebKit 819/819; 24 combos per browser (EN/FA/PS × 320–1920 px); 72 browser/language/width targets total |
-| Responsive / RTL / reflow | Chromium 559/559, Firefox 559/559, WebKit 559/559 |
-| Stability / CLS / font-swap | Chromium 186/186 pass (max CLS 0.0755 < 0.10); WebKit 156/156 geometry pass; Firefox 84/84 geometry checks pass, **font-swap geometry NOT VERIFIED** |
-| Document loss / workspace browser | Chromium 56/56, Firefox 56/56, WebKit 56/56 |
-| Auth emulator / CSP / existing auth suites | Mission 52B auth 4 scenarios/130 checks pass in Chromium, Firefox (after test-only innerText fix) and WebKit; Mission 50 auth 11 scenarios/104 checks in Chromium and WebKit; CSP 22 checks/0 violations in Chromium and WebKit; linking 3 scenarios/40 checks, feedback 3/27, Mission 22 auth 37, Mission 33 email 58, auth experience 105 + 24 axe scans — all pass |
+| Final 3-browser matrix (pre-DOC-merge `78f55d1`) | Chromium 819/819, Firefox 819/819, WebKit 819/819; 24 combos per browser (EN/FA/PS × 320–1920 px); 72 browser/language/width targets total |
+| Responsive / RTL / reflow (pre-DOC-merge `78f55d1`) | Chromium 559/559, Firefox 559/559, WebKit 559/559 |
+| Stability / CLS / font-swap (pre-DOC-merge `78f55d1`) | Chromium 186/186 pass (max CLS 0.0755 < 0.10); WebKit 156/156 geometry pass; Firefox 84/84 geometry checks pass, **font-swap geometry NOT VERIFIED** |
+| Document loss / workspace browser (rerun on merged head) | Chromium 56/56, Firefox 56/56, WebKit 56/56 |
+| DOC-01/DOC-02 recovery browser (merged head) | Chromium 69/69 checks pass, 0 fail (EN/FA/PS; mocked auth/extraction, real engine API + SQLite) |
+| Auth emulator / CSP / existing auth suites | Mission 52B auth 4 scenarios/130 checks pass in Chromium, Firefox (after test-only innerText fix) and WebKit, and passed again on merged head in all three browsers; Mission 50 auth 11 scenarios/104 checks in Chromium and WebKit (pre-merge and merged-head reruns pass); CSP 22 checks/0 violations in Chromium and WebKit (pre-merge and merged-head reruns pass); linking 3 scenarios/40 checks, feedback 3/27, Mission 22 auth 37, Mission 33 email 58, auth experience 105 + 24 axe scans — all pass |
 | Dashboard geometry | Chromium 4/4 combinations passed (`en@320`, `fa@320`, `ps@320`, `fa@1280`), 8 checks, 0 fail; report timestamp `2026-12-28T08:39:21Z` |
 | Low-bandwidth benchmark | `final-reconcile` 19/19 checks pass, 0 fail (2 runs, Chromium CDP); cold 400 kbit/s first visible text median EN 478 / FA 480 / PS 512 ms, worst 488 / 488 / 540 ms |
 | Fresh CI on final implementation SHA | `see the docs-only handoff commit and PR #207 checks` |
@@ -82,6 +87,8 @@ Full per-run details and limits are in `VERIFICATION-RESULTS.md`.
   - `docs/mission52b/evidence/after/auth/` — 7 auth UX screenshots.
   - `docs/mission52b/evidence/after/dashboard/` — 12 dashboard screenshots plus `report.json`.
   - `docs/mission52b/evidence/after/documents/` — 18 document preview/cancel/enlarge/OCR screenshots (6 each for Chromium, Firefox and WebKit).
+  - `docs/mission52b/evidence/after/doc-recovery/` — DOC-01/DOC-02 recovery browser report and selected screenshots from the merged-head run.
+  - `docs/mission52b/DOCUMENT-MANAGEMENT-READER.md` — implementation notes from the concurrently merged remote DOC workstream (implementation-level notes; recovery package still absent).
   - `verification/artifacts/mission52b-documents/*-document-loss-report.json` and document-loss screenshots in the local workspace.
   - Benchmarks in `docs/mission52b/evidence/benchmarks/`.
 - Audit-report referenced screenshots were unavailable; the before set is a genuine rebuild/run of `ede8a74`, not fabricated.
@@ -91,13 +98,14 @@ Full per-run details and limits are in `VERIFICATION-RESULTS.md`.
 - No changes to Firebase, Render, Vercel, AWS, DNS, database configuration, deployment protection or production data.
 - No changes to Admin Studio or Research Studio.
 - Mission 48–50 auth security corrections preserved; Mission 50 commits `5ff9905`, `479798c`, `b8d17a9`, `af27f5fe` are ancestors of the candidate.
-- Mission 42 OCR/uncertain-evidence semantics, consent, privacy, pilot enrollment and no-browser-persistence of document contents preserved.
+- Mission 42 OCR/uncertain-evidence semantics, consent, privacy, pilot enrollment and no-browser-persistence of document contents preserved (original page previews remain in browser memory only).
+- Concurrent remote DOC-01/DOC-02 commits `1c4842b..fd4ea6b` were merged, not discarded; no force-push was used (first push was rejected and resolved by merge `be9e14d`).
 - No merge to `main` or `work/mission34-public-beta-readiness`; no staging deployment; no public release; no force-push.
 
 ## Owner decisions and pending human actions
 
 1. **Audit reports and DOC-01/DOC-02 package:** supply the seven reports and recovery package for true report-level reconciliation; all 24 findings stay `NOT VERIFIED` and DOC-01/DOC-02 `INCOMPLETE` until then.
-2. **Human translation review:** 516 pending strings in `docs/TRANSLATION-REVIEW.json` (108 added in Mission 52B, 30 refreshed) remain `PENDING_HUMAN_REVIEW`; fluent Dari/Pashto reviewers must decide `دانشگاه` / `پوهنتون` and all new/changed copy. No translation was approved by automation.
+2. **Human translation review:** 553 pending strings in `docs/TRANSLATION-REVIEW.json` (175 changed/new; 37 rows added by merged DOC-01/DOC-02 work; 267 verified registered rows) remain `PENDING_HUMAN_REVIEW`; fluent Dari/Pashto reviewers must decide `دانشگاه` / `پوهنتون` and all new/changed copy. No translation was approved by automation.
 3. **Navigation destinations (M52-24):** all six destinations remain. Any change requires owner approval.
 4. **Release boundary:** keep PR #207 draft until independent review accepts this packet; merge, staging deployment and public release require explicit separate authorization.
 5. **Pending verification decisions:** schedule real-device, screen-reader, hosted-auth and real mobile network checks; resolve the legacy Amplify URL follow-up from OA-01.
@@ -110,15 +118,16 @@ Full per-run details and limits are in `VERIFICATION-RESULTS.md`.
 - **Hosted authentication/live staging** was not tested; all auth evidence is local Auth emulator/unit evidence.
 - **Low-bandwidth timing** uses Chromium CDP throttling only, not real mobile hardware.
 - **Protected preview:** no fresh Vercel/AWS API query was possible; OA-01 recorded confirmation is the basis; one legacy Amplify URL remains unresolved owner follow-up.
-- **Missing evidence:** seven audit reports and DOC-01/DOC-02 recovery package were absent; all report-level dispositions remain `NOT VERIFIED` and DOC-01/DOC-02 `INCOMPLETE`.
-- **Earlier CI failure:** historical run `52230732675` failed `verify` at `npm test`; exact CI test name unavailable (logs 403). Two local failure causes were found and fixed; clean full rerun passed and fresh CI is recorded above.
+- **Missing evidence:** seven audit reports and DOC-01/DOC-02 recovery package were absent; all report-level dispositions remain `NOT VERIFIED` and DOC-01/DOC-02 `INCOMPLETE` even after merging the remote DOC implementation. Recovery browser checks use mocked authentication and mocked extraction/OCR (real engine API/SQLite); screenshots were not individually manually reviewed.
+- **Result provenance:** matrix/responsive/stability rows were observed on `78f55d1` before the remote DOC merge; full suite, DOC recovery suites, document-loss, localization, build and auth/CSP reruns were executed on the merged head. Fresh CI on the merged head covers the complete regression set.
+- **Earlier CI failure:** historical run `52230732675` failed `verify` at `npm test`; exact CI test name unavailable (logs 403). Two local failure causes were found and fixed; clean full rerun passed (pre-DOC: 1562/1557; merged: 1572/1567) and fresh CI is recorded above.
 
 ## Rollback procedure
 
 No cloud, deployment, database or protected-branch change was made, so rollback needs no infrastructure action.
 
 1. **Before any merge (current state):** close draft PR #207 and delete the remote branch `work/mission52b-final-visual-remediation` if rejected; target branch and `main` are untouched.
-2. **Local/isolated branch rollback:** revert the final reconciliation commit, then revert merge commit `efc45f2` with `git revert -m 1 efc45f2` to return to first-parent Mission 52B head `10d0219` (or reset the isolated branch to `10d0219` only if discarded before sharing). Do not push a force update. If Mission 50 fixes must be kept while discarding the merge commit, cherry-pick `5ff9905`, `479798c`, `b8d17a9`, `af27f5fe` in order after reverting the merge.
+2. **Local/isolated branch rollback:** revert the final follow-up commit; revert merge `be9e14d` with `git revert -m 1 be9e14d` to undo the concurrent DOC work and return to `78f55d1`; revert merge `efc45f2` with `git revert -m 1 efc45f2` to return to first-parent Mission 52B head `10d0219` (or reset the isolated branch to `10d0219` only if discarded before sharing). Do not push a force update. If Mission 50 fixes must be kept while discarding the merge commit, cherry-pick `5ff9905`, `479798c`, `b8d17a9`, `af27f5fe` in order after reverting the merge. To keep the remote DOC work but drop the merge topology, cherry-pick `fd4ea6b`'s history onto the chosen base instead of force-pushing.
 3. **If later promoted in an authorized release:** revert the squashed merge commit on the release branch and redeploy the previous approved artifact via the existing release procedure; no new secrets or data migrations were added.
 4. **Docs/evidence-only rollback:** removing `docs/mission52b/` returns to clean code state; no application behavior depends on these files.
 
@@ -128,5 +137,6 @@ No cloud, deployment, database or protected-branch change was made, so rollback 
 - Review `src/runtime-loaders.js`, `src/stale-build.js`, `src/documents.js` for M52-04 work guards, bounded retry URLs, unknown-probe handling, modal alertdialog focus trap/inert background, confirmation-before-refresh and WebKit retry URL behavior.
 - Review `src/sign-in-action.js`, `src/auth-status.js`, `src/account-panel.js`, `src/mission52b-auth.css`, `src/ltr-isolate.js`, `src/main.js` for M52-03/05/07/08/14/23 and Mission 50/48 auth integrity, including the account dialog focus trap and visible unverified-account feedback.
 - Review `src/fonts.css`, `src/design-system.css`, `src/mission52b-public.css` for font fallback metrics, hero measure stability, WebKit legend reflow fix and mobile text/touch floors.
+- Review merged DOC-01/DOC-02 work: `DOCUMENT-MANAGEMENT-READER.md`, `engine/documents.js` (delete restoration precedence, 50 metadata/5000 request-key tombstones, snapshot/restore/erasure), `src/documents.js` (structured library, alertdialog delete, page reader/preview/fullscreen/manual transcription), `src/mission52b-documents.css`, `tests/mission52b-documents-recovery.test.js`, `verification/mission52b-doc-recovery-browser.mjs`. Keep DOC-01/DOC-02 `INCOMPLETE` until the recovery package is supplied.
 - Review `DOCUMENT-WORKSPACE-STATUS.md` against the missing DOC-01/DOC-02 package; decide deletion/restoration semantics (current code removes linked facts, deletes owner profile history, does not restore previous manual declarations).
 - Confirm pending human translation review, protected-preview/legacy Amplify follow-up, and release boundary before any promotion.

@@ -6,13 +6,14 @@
 **Draft PR:** [#207](https://github.com/AfghanistanianHub/BursYar/pull/207) (draft; targets `work/mission34-public-beta-readiness` at `316c0d26e0db24c6a77eadb5c4dc17cc72eb650b`)  
 **Audited baseline:** `316c0d26e0db24c6a77eadb5c4dc17cc72eb650b`  
 **Mission 50 corrective head integrated:** `af27f5fe0a019ee8c186977a3db3c7c122f62337` (merge commit `efc45f2`; commits `5ff9905`, `479798c`, `b8d17a9`, `af27f5fe`)  
+**Concurrent remote DOC-01/DOC-02 work merged:** commits `1c4842b`..`fd4ea6b`; merge commit `be9e14d`  
 **Final implementation SHA:** `to be recorded in the docs-only handoff commit after CI`
 
 ## Report-level disposition rule
 
 The seven authoritative Mission 52 audit reports (`VISUAL-AUDIT.md`, `DEFECT-REGISTER.md`, `RESPONSIVE-AUDIT.md`, `RTL-LTR-AUDIT.md`, `AUTHENTICATION-UX-AUDIT.md`, `ACCESSIBILITY-AUDIT.md`, `FREEBUFF-IMPLEMENTATION-HANDOFF.md`) were not available in the repository or workspace. They were not reviewed.
 
-The DOC-01/DOC-02 recovery package (source audit reports, original repro scripts/evidence, acceptance package) was also unavailable.
+The DOC-01/DOC-02 recovery package (source audit reports, original repro scripts/evidence, acceptance package) was also unavailable. During reconciliation, a concurrent remote workstream pushed DOC-01/DOC-02 implementation commits (`1c4842b..fd4ea6b`) to this branch; they were merged in `be9e14d` without discarding either side. Their implementation notes are retained in `DOCUMENT-MANAGEMENT-READER.md`, but because the recovery package is still unavailable, **DOC-01 and DOC-02 stay `INCOMPLETE`** for report-level/recovery reconciliation and all report-level finding statuses stay `NOT VERIFIED`.
 
 Therefore:
 
@@ -65,8 +66,8 @@ Local implementation checks were executed on the final candidate where stated in
 
 | Item | Status | Observed record |
 |---|---|---|
-| DOC-01 document workspace reconciliation | **INCOMPLETE** | The recovery package with DOC-01 acceptance criteria and original evidence was not available. The code review observed page/review UI, zoom/enlargement and explicit two-click delete with confirmation; delete removes profile facts whose `sourceDocumentId` matches the deleted document, clears owner profile history, and nulls `previousFact` references in other documents (`engine/documents.js`). It does not restore a previous manual declaration removed from the profile. No conclusion is drawn against the missing DOC-01 criteria. See `DOCUMENT-WORKSPACE-STATUS.md`. |
-| DOC-02 document deletion / isolation reconciliation | **INCOMPLETE** | Original DOC-02 criteria and evidence package were not available. Owner-scoped delete tests and cross-account 404 checks exist (`tests/documents.test.js`, `tests/mission34-enrollment.test.js`), and the browser document-loss suite exercises the delete UI. These local checks do not substitute for the missing recovery evidence. |
+| DOC-01 document workspace reconciliation | **INCOMPLETE** | The recovery package with DOC-01 acceptance criteria and original evidence was not available. A concurrent remote workstream's implementation was merged (`1c4842b..fd4ea6b`, merge `be9e14d`): structured library cards with Open/Review/Delete, modal alertdialog deletion with focus trap, owner-scoped deletion with previous-manual/other-document/independent-fact resolution, bounded document/request tombstones blocking stale upload recreation, and client stale-list filtering. Local checks observed after merge: recovery unit 10/10, mission52b units 53/53, DOC recovery browser 69/69 (Chromium), document-loss 56/56 in three browsers, full suite 1572 tests/1567 pass/0 fail/5 skipped. No conclusion is drawn against the missing DOC-01 criteria. See `DOCUMENT-WORKSPACE-STATUS.md` and remote implementation notes in `DOCUMENT-MANAGEMENT-READER.md`. |
+| DOC-02 document reader / deletion / isolation reconciliation | **INCOMPLETE** | Original DOC-02 criteria and evidence package were not available. The merged remote implementation adds page navigation/numbering, original preview beside editable text during review, in-memory saved-page preview with a reload note, zoom/full-screen, OCR language/provenance normalization and flags, page-specific manual transcription/reprocessing, and owner isolation. Local checks observed after merge: DOC recovery browser 69/69 (Chromium), document-loss 56/56 (three browsers), recovery unit 10/10. These local checks do not substitute for the missing recovery evidence. |
 
 ## Final reconciliation changes observed
 
@@ -78,11 +79,12 @@ Local implementation checks were executed on the final candidate where stated in
 - Moved server startup logs inside the `listen` callback to remove a test start-up race (`engine/server.js`).
 - Added `identityEndsSession` to auth mocks in verification scripts so the auth-feedback surface check matches `src/auth.js` exports.
 - Added the final 3-browser matrix script and wired stability + matrix into `.github/workflows/web-checks.yml` and `package.json`.
+- Merged concurrent remote DOC-01/DOC-02 work (`1c4842b..fd4ea6b`) in merge commit `be9e14d`, resolved conflicts in the final verification/handoff docs, and added `identityEndsSession` to the new doc-recovery browser mock so the auth-feedback surface test passes. Wired `test:mission52b-doc-recovery` into CI and reran the affected suites.
 
 ## Owner decisions and pending human actions
 
 1. **Audit reports and recovery package:** provide the seven authoritative reports and DOC-01/DOC-02 package for true report-level reconciliation; until then all 24 report-level statuses stay `NOT VERIFIED` and DOC-01/DOC-02 stay `INCOMPLETE`.
-2. **Translation review:** `docs/TRANSLATION-REVIEW.json` remains `PENDING_HUMAN_REVIEW`; 516 pending rows (108 added in Mission 52B, 30 refreshed). `دانشگاه` (Dari) and `پوهنتون` (Pashto) terms and all new/changed strings require fluent human review; automated tests approved no translation.
+2. **Translation review:** `docs/TRANSLATION-REVIEW.json` remains `PENDING_HUMAN_REVIEW`; 175 changed/new strings and 553 pending rows (37 rows added by merged DOC-01/DOC-02 work; 267 verified registered rows; 0 drift; 0 Pashto Latin digits). `دانشگاه` (Dari) and `پوهنتون` (Pashto) terms and all new/changed strings require fluent human review; automated tests approved no translation.
 3. **Navigation destinations (M52-24):** all six destinations remain. Any change requires owner approval.
 4. **Release boundary:** keep PR #207 draft. No merge, staging deployment or public release is authorized by this packet.
 5. **Pending verification:** real devices, screen readers, hosted authentication, and Firefox font-swap geometry (engine lacks `size-adjust` on `local()` faces) remain unverified.
