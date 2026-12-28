@@ -169,10 +169,15 @@ async function uploadPaste(page, text) {
 }
 
 async function acceptClaim(page) {
+  // A card click opens the document under the shared busy lock. Wait for that
+  // render to finish before selecting, or the new render can reset the select.
+  await expect(page.locator('#documents')).not.toHaveAttribute('aria-busy', 'true', {timeout: 20000});
   const select = page.locator('#documents .document-claim select').first();
   await expect(select).toBeVisible({timeout: 15000});
   await select.selectOption('accept');
-  await page.locator('#documents form').filter({has: page.locator('.document-claim')}).locator('button[type=submit]').click();
+  const submit = page.locator('#documents form').filter({has: page.locator('.document-claim')}).locator('button[type=submit]');
+  await expect(submit).toBeEnabled({timeout: 15000});
+  await submit.click();
   await expect(page.locator('#documents .document-claim')).toHaveCount(0, {timeout: 20000});
   await expect(page.locator('#documents')).not.toHaveAttribute('aria-busy', 'true', {timeout: 20000});
 }
