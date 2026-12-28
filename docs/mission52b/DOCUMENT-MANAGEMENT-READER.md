@@ -5,7 +5,7 @@
 **Date:** 2026-12-28  
 **Branch:** `work/mission52b-final-visual-remediation`  
 **Scope:** `engine/documents.js`, `src/documents.js`, `src/mission52b-documents.css`, `src/main.js`, tests, verification, CI wiring and localization registry.  
-**Status:** Implemented and verified locally; hosted/staging and manual screen-reader/device checks remain pending. Final code candidate: `dd9b40b22e46120bee1fe99176c448979dd550e4`.
+**Status (earlier remote workstream candidate `dd9b40b22e46120bee1fe99176c448979dd550e4`):** Implemented and verified locally by that workstream; hosted/staging and manual screen-reader/device checks remained pending. It is not the final candidate: the final implementation is `b7d76eb2ad751a43fe2411d5ddfd41d6d55b343a` on top of merge `be9e14d`, and DOC-01/DOC-02 remain `INCOMPLETE` for recovery-package reconciliation.
 
 ## Original defects inspected and reproduced before the change
 

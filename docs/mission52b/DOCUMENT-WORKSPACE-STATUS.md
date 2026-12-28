@@ -3,7 +3,7 @@
 **Date:** 2026-12-28  
 **Branch:** `work/mission52b-final-visual-remediation`  
 **Merged DOC-01/DOC-02 implementation commits:** `1c4842b`, `53ecc12`, `fe4aa86`, `dd9b40b`, `1f74362`, `fd4ea6b` (merged without force-push via `be9e14d`)  
-**Final implementation SHA:** to be recorded in the docs-only handoff commit after CI  
+**Final implementation SHA:** `b7d76eb2ad751a43fe2411d5ddfd41d6d55b343a` (follow-ups `25b4bbd`, `b7d76eb` on merge `be9e14d`)  
 **Status:** **DOC-01 INCOMPLETE — DOC-02 INCOMPLETE (recovery-package reconciliation)**
 
 ## Recovery package limitation
@@ -43,6 +43,7 @@ During final reconciliation, a concurrent remote workstream pushed DOC-01/DOC-02
 | Localization | 175 changed/new strings; 553 pending rows; 267 verified registered rows; 0 drift; 0 Pashto Latin digits |
 | Auth env contract | exit 0, checks passed |
 | Auth emulator / CSP reruns on merged code | Mission 52B auth 4 scenarios/130 checks pass in Chromium, Firefox and WebKit; Mission 50 auth 11 scenarios/104 checks pass in Chromium and WebKit; CSP 22 checks/0 violations in Chromium and WebKit; all pass |
+| Fresh CI on final implementation `b7d76eb` | All four push/pull_request workflow runs passed (`52265671609`, `52265671692`, `52265681713`, `52265681657`), including `mission52b` (responsive, stability, matrix, dashboard, documents, doc recovery, low-bandwidth) and browser jobs. The local DOC results above were executed on merged head `25b4bbd`; `b7d76eb` changes font fallback CSS and evidence only. |
 
 The remote `DOCUMENT-MANAGEMENT-READER.md` also records its own prior local runs (`test:evaluation` 60, `document-request-security` 10, `auth-emulator` 43, `emulator` 58, Mission 24 journey, OCR language and real-OCR suites). Those are remote-workstream observations on its earlier candidate, not re-run as part of every local check here; fresh CI covers the merged head.
 
@@ -51,5 +52,6 @@ The remote `DOCUMENT-MANAGEMENT-READER.md` also records its own prior local runs
 - **DOC-01 and DOC-02 remain `INCOMPLETE`** until the original recovery package is supplied and independently reconciled.
 - The DOC recovery browser suite uses mocked authentication and mocked extraction/OCR; it exercises the real engine API and SQLite. Real OCR/PDF extraction was not re-verified by every check here.
 - Original page previews exist only in current browser memory; saved-page manual transcription is available only before review/mapping; reprocessing after reload is not available because original files are not persisted.
+- **Deletion side effect requiring reviewer/owner decision:** deleting any one document clears the owner's entire `profile_history` rows (`DELETE FROM profile_history WHERE owner=?` in `engine/documents.js`), so earlier profile history snapshots are not kept for remaining documents. Deleted-document facts are restored from `previousFact` chains or remaining document evidence as listed above; reviewer/owner should accept or change this behavior before promotion.
 - Hosted Firebase authentication/staging, physical devices, manual screen-reader testing and manual visual review of every generated screenshot were not done.
 - All 553 translation rows remain pending fluent human review.

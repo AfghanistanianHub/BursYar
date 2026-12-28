@@ -8,8 +8,8 @@
 **Integration base:** `ede8a74` (PR #195 baseline plus Mission 50 commits `c99be3e`, `a41da09`, `ede8a74`)  
 **Mission 50 corrective head integrated:** `af27f5fe0a019ee8c186977a3db3c7c122f62337`  
 **Concurrent remote DOC-01/DOC-02 work merged:** commits `1c4842b`..`fd4ea6b`; merge commit `be9e14d4f62e0500c69a880857fb84f6b9c07af7`  
-**Final implementation SHA:** `to be recorded in the docs-only handoff commit after CI`  
-**Final docs/handoff head and its CI runs:** `see PR #207 checks and the docs-only handoff commit`
+**Final implementation SHA:** `b7d76eb2ad751a43fe2411d5ddfd41d6d55b343a` (follow-ups `25b4bbd`, `b7d76eb` on merge `be9e14d`)  
+**Final docs/handoff head and its CI runs:** docs-only handoff commit on top of `b7d76eb`; its fresh CI runs are reported on PR #207 checks and in the final review message
 
 ## Candidate commits
 
@@ -21,15 +21,23 @@
 | `78f55d12cdb7669aab5e3dce8fcbea8e0a0da2b3` | First reconciliation implementation: font fallback metrics, hero measure stability, WebKit dashboard reflow fix, FA/PS mobile note size, account dialog focus trap, server startup log race fix, mock export updates, final matrix/stability scripts wired, evidence regenerated, six required docs |
 | `1c4842b`, `53ecc12`, `fe4aa86`, `dd9b40b`, `1f74362`, `fd4ea6b` | Concurrent remote DOC-01/DOC-02 implementation commits pushed to this branch during reconciliation (document management/reader, recovery tests/browser suite, localization registry, docs) |
 | `be9e14d4f62e0500c69a880857fb84f6b9c07af7` | Merge commit (parents `78f55d12…` + `fd4ea6bb…`); conflicts in `VERIFICATION-RESULTS.md` and `INDEPENDENT-REVIEW-HANDOFF.md` resolved; no remote work discarded |
-| to be recorded in the docs-only handoff commit after CI | Final reconciliation follow-up: `identityEndsSession` added to doc-recovery browser mock, merged-head counts/evidence, exact implementation SHA and CI run IDs |
+| `25b4bbddd83744f1fd740ed4088d754cbb45f5f9` | Follow-up: `identityEndsSession` added to doc-recovery browser mock; merged-head counts/evidence; first CI attempt failed `mission52b` stability |
+| `b7d76eb2ad751a43fe2411d5ddfd41d6d55b343a` | Final implementation commit: dedicated `Newsreader Liberation Fallback` face at 100% before Georgia/DejaVu faces and font stacks; both-font Chromium stability evidence; CI iteration note; all four CI runs pass |
 
-A docs-only handoff commit after CI records the fresh CI run IDs for the implementation SHA; its own fresh CI runs are reported on PR #207 and in the final review message.
+A docs-only handoff commit on top of `b7d76eb` records the exact final implementation SHA and its CI run IDs; the docs-only head's own fresh CI runs are reported on draft PR #207 checks and in the final review message.
 
-### CI runs on final implementation SHA
+### CI runs on final implementation SHA `b7d76eb`
 
-`see the docs-only handoff commit and PR #207 checks`
+| Event | Workflow | Run ID | Conclusion | Run URL |
+|---|---|---:|---|---|
+| push | BursYar web checks | 52265671609 | success | https://github.com/AfghanistanianHub/BursYar/actions/runs/52265671609 |
+| push | Visual and UX checks | 52265671692 | success | https://github.com/AfghanistanianHub/BursYar/actions/runs/52265671692 |
+| pull_request | BursYar web checks | 52265681713 | success | https://github.com/AfghanistanianHub/BursYar/actions/runs/52265681713 |
+| pull_request | Visual and UX checks | 52265681657 | success | https://github.com/AfghanistanianHub/BursYar/actions/runs/52265681657 |
 
-**CI caveat for earlier push run `52230732675`:** an earlier head failed `verify` only at `npm test`; public logs did not expose the failing test name (GitHub logs endpoint returned 403). A local parallel reproduction found two failures, both fixed: (1) `tests/mission34-enrollment.test.js` start-up log/race before `server.listen` was ready (`engine/server.js` now logs in the listen callback); (2) `tests/auth-feedback-surface.test.js` scanned auth mocks that lacked the new `identityEndsSession` export (added to dashboard and document-loss browser mocks). The pre-DOC-merge full rerun passed 1562 tests: 1557 pass, 0 fail, 5 skipped. After merging the remote DOC work, the full suite initially failed one `auth-feedback-surface` check because the new doc-recovery browser mock lacked `identityEndsSession`; after adding it, full suite passed 1572 tests: 1567 pass, 0 fail, 5 skipped. The historical CI failure is not claimed as diagnosed with certainty; fresh CI runs for the final SHA are listed above.
+**CI iteration:** the first run on follow-up `25b4bbd` failed the `mission52b` job at `npm run test:mission52b-stability` in `BursYar web checks` push [52262576859](https://github.com/AfghanistanianHub/BursYar/actions/runs/52262576859) and pull_request [52262585153](https://github.com/AfghanistanianHub/BursYar/actions/runs/52262585153); `Visual and UX checks` push `52262576899` and pull_request `52262585222` passed. Reproduction with Liberation Serif fonts (Ubuntu CI font set) showed the English desktop hero fitting 2 lines before the 3-line Newsreader face arrived (52.3-69.4px vertical reflow at 1024/1440/1920). Fixed in `b7d76eb`; Chromium stability passed 186/186 with Liberation fonts and 186/186 with default DejaVu fonts, and all four CI runs on `b7d76eb` passed.
+
+**CI caveat for earlier push run `52230732675`:** an earlier head failed `verify` only at `npm test`; public logs did not expose the failing test name (GitHub logs endpoint returned 403). A local parallel reproduction found two failures, both fixed: (1) `tests/mission34-enrollment.test.js` start-up log/race before `server.listen` was ready (`engine/server.js` now logs in the listen callback); (2) `tests/auth-feedback-surface.test.js` scanned auth mocks that lacked the new `identityEndsSession` export (added to dashboard and document-loss browser mocks). The pre-DOC-merge full rerun passed 1562 tests: 1557 pass, 0 fail, 5 skipped. After merging the remote DOC work, the full suite initially failed one `auth-feedback-surface` check because the new doc-recovery browser mock lacked `identityEndsSession`; after adding it, full suite passed 1572 tests: 1567 pass, 0 fail, 5 skipped. The historical CI failure is not claimed as diagnosed with certainty; fresh CI runs for the final SHA `b7d76eb` are listed above and all passed (including `verify` with `npm test`).
 
 ## Audit reports, recovery package and dispositions
 
@@ -52,25 +60,25 @@ Confirmed before push from repository configuration and recorded owner evidence;
 | Check | Observed result |
 |---|---|
 | Full `npm test` (merged head) | 1572 tests, 1567 pass, 0 fail, 5 skipped (exit 0); Mission 52B units 53/53; recovery units 10/10 |
-| `npm run build` (merged head) | exit 0 (`✓ built in 8.34s`) |
+| `npm run build` | exit 0 on merged head `25b4bbd` (`✓ built in 8.34s`) and after final CSS fix `b7d76eb` (`✓ built in 10.68s`) |
 | `npm run validate:auth-env` | exit 0 |
 | Localization (merged head) | 175 changed/new strings, 553 pending rows (37 added by DOC-01/02), 267 verified registered rows, 0 drift, 0 Pashto Latin digits; `PENDING_HUMAN_REVIEW` |
 | `npm audit --omit=dev` | exit 0, 0 vulnerabilities |
 | Final 3-browser matrix (pre-DOC-merge `78f55d1`) | Chromium 819/819, Firefox 819/819, WebKit 819/819; 24 combos per browser (EN/FA/PS × 320–1920 px); 72 browser/language/width targets total |
 | Responsive / RTL / reflow (pre-DOC-merge `78f55d1`) | Chromium 559/559, Firefox 559/559, WebKit 559/559 |
-| Stability / CLS / font-swap (pre-DOC-merge `78f55d1`) | Chromium 186/186 pass (max CLS 0.0755 < 0.10); WebKit 156/156 geometry pass; Firefox 84/84 geometry checks pass, **font-swap geometry NOT VERIFIED** |
+| Stability / CLS / font-swap | Chromium 186/186 on final code `b7d76eb` with default DejaVu fonts (max CLS 0.0757, en-360) and 186/186 with CI-like Liberation Serif fonts (max CLS 0.0307); pre-DOC-merge `78f55d1` Chromium also 186/186 (max CLS 0.0755); WebKit 156/156 geometry pass; Firefox 84/84 geometry checks pass, **font-swap geometry NOT VERIFIED** |
 | Document loss / workspace browser (rerun on merged head) | Chromium 56/56, Firefox 56/56, WebKit 56/56 |
 | DOC-01/DOC-02 recovery browser (merged head) | Chromium 69/69 checks pass, 0 fail (EN/FA/PS; mocked auth/extraction, real engine API + SQLite) |
 | Auth emulator / CSP / existing auth suites | Mission 52B auth 4 scenarios/130 checks pass in Chromium, Firefox (after test-only innerText fix) and WebKit, and passed again on merged head in all three browsers; Mission 50 auth 11 scenarios/104 checks in Chromium and WebKit (pre-merge and merged-head reruns pass); CSP 22 checks/0 violations in Chromium and WebKit (pre-merge and merged-head reruns pass); linking 3 scenarios/40 checks, feedback 3/27, Mission 22 auth 37, Mission 33 email 58, auth experience 105 + 24 axe scans — all pass |
 | Dashboard geometry | Chromium 4/4 combinations passed (`en@320`, `fa@320`, `ps@320`, `fa@1280`), 8 checks, 0 fail; report timestamp `2026-12-28T08:39:21Z` |
 | Low-bandwidth benchmark | `final-reconcile` 19/19 checks pass, 0 fail (2 runs, Chromium CDP); cold 400 kbit/s first visible text median EN 478 / FA 480 / PS 512 ms, worst 488 / 488 / 540 ms |
-| Fresh CI on final implementation SHA | `see the docs-only handoff commit and PR #207 checks` |
+| Fresh CI on final implementation SHA `b7d76eb` | All four workflow runs `success`: push `BursYar web checks` `52265671609`; push `Visual and UX checks` `52265671692`; pull_request `BursYar web checks` `52265681713`; pull_request `Visual and UX checks` `52265681657` (links in CI section above). Docs-only handoff head CI is reported on PR #207 checks and in the final review message. |
 
 Full per-run details and limits are in `VERIFICATION-RESULTS.md`.
 
 ### Final reconciliation fixes verified
 
-- Per-weight local DejaVu fallback font metrics in `src/fonts.css` and stable hero `em`/`rem` measures reduced Chromium max CLS to 0.0755 (limit 0.10); WebKit geometry checks pass with fallback ratio verified. Firefox geometry is honestly reported `NOT VERIFIED` because its Playwright engine ignores `size-adjust` on `local()` fallback faces.
+- Per-weight local DejaVu fallback font metrics in `src/fonts.css` and stable hero `em`/`rem` measures reduced Chromium max CLS to 0.0755 on pre-merge `78f55d1` and 0.0757 on final code with DejaVu fonts (limit 0.10); final `b7d76eb` adds the Liberation Serif display fallback face after CI reproduction of a desktop hero reflow, passing 186/186 with Liberation fonts (max CLS 0.0307) and 186/186 with DejaVu fonts. WebKit geometry checks pass with fallback ratio verified. Firefox geometry is honestly reported `NOT VERIFIED` because its Playwright engine ignores `size-adjust` on `local()` fallback faces.
 - WebKit dashboard reflow at 1440→1152/960 px is fixed by unfloating the borrowed `.local-step legend` inside `#student-dashboard`.
 - FA/PS account keep-signed-in note is 13 px at ≤768 px.
 - Account dialog Tab focus stays inside the modal in all 3 browsers; Escape closes dialog and account details and focus returns to the account summary (`activeTag: SUMMARY` in saved evidence).
@@ -83,7 +91,7 @@ Full per-run details and limits are in `VERIFICATION-RESULTS.md`.
   - `docs/mission52b/evidence/after/final-matrix/` — 18 Chromium key-width screenshots (EN/FA/PS at 320/390/1440 px for auth and plan states).
   - `docs/mission52b/evidence/after/mission52b-final-matrix-{chromium,firefox,webkit}.json`.
   - `docs/mission52b/evidence/after/mission52b-responsive-{chromium,firefox,webkit}.json`; responsive PNGs at 320/390/1440 px for EN/FA/PS.
-  - `docs/mission52b/evidence/after/mission52b-stability-{chromium,firefox,webkit}.json`.
+  - `docs/mission52b/evidence/after/mission52b-stability-{chromium,firefox,webkit}.json`; `docs/mission52b/evidence/after/mission52b-stability-chromium-liberation.json` (final code with CI-like Liberation fonts).
   - `docs/mission52b/evidence/after/auth/` — 7 auth UX screenshots.
   - `docs/mission52b/evidence/after/dashboard/` — 12 dashboard screenshots plus `report.json`.
   - `docs/mission52b/evidence/after/documents/` — 18 document preview/cancel/enlarge/OCR screenshots (6 each for Chromium, Firefox and WebKit).
@@ -119,7 +127,7 @@ Full per-run details and limits are in `VERIFICATION-RESULTS.md`.
 - **Low-bandwidth timing** uses Chromium CDP throttling only, not real mobile hardware.
 - **Protected preview:** no fresh Vercel/AWS API query was possible; OA-01 recorded confirmation is the basis; one legacy Amplify URL remains unresolved owner follow-up.
 - **Missing evidence:** seven audit reports and DOC-01/DOC-02 recovery package were absent; all report-level dispositions remain `NOT VERIFIED` and DOC-01/DOC-02 `INCOMPLETE` even after merging the remote DOC implementation. Recovery browser checks use mocked authentication and mocked extraction/OCR (real engine API/SQLite); screenshots were not individually manually reviewed.
-- **Result provenance:** matrix/responsive/stability rows were observed on `78f55d1` before the remote DOC merge; full suite, DOC recovery suites, document-loss, localization, build and auth/CSP reruns were executed on the merged head. Fresh CI on the merged head covers the complete regression set.
+- **Result provenance:** matrix/responsive/pre-merge stability rows were observed on `78f55d1` before the remote DOC merge; full suite, DOC recovery suites, document-loss, localization, merged-head build and auth/CSP reruns were executed on merge `be9e14d` plus follow-up `25b4bbd`. Final implementation `b7d76eb` is CSS/evidence-only, revalidated locally with build and Chromium stability in both font sets and by fresh CI (`verify`, browser, emulator, WebKit and `mission52b` jobs), which is the authoritative final confirmation.
 - **Earlier CI failure:** historical run `52230732675` failed `verify` at `npm test`; exact CI test name unavailable (logs 403). Two local failure causes were found and fixed; clean full rerun passed (pre-DOC: 1562/1557; merged: 1572/1567) and fresh CI is recorded above.
 
 ## Rollback procedure
@@ -127,7 +135,7 @@ Full per-run details and limits are in `VERIFICATION-RESULTS.md`.
 No cloud, deployment, database or protected-branch change was made, so rollback needs no infrastructure action.
 
 1. **Before any merge (current state):** close draft PR #207 and delete the remote branch `work/mission52b-final-visual-remediation` if rejected; target branch and `main` are untouched.
-2. **Local/isolated branch rollback:** revert the final follow-up commit; revert merge `be9e14d` with `git revert -m 1 be9e14d` to undo the concurrent DOC work and return to `78f55d1`; revert merge `efc45f2` with `git revert -m 1 efc45f2` to return to first-parent Mission 52B head `10d0219` (or reset the isolated branch to `10d0219` only if discarded before sharing). Do not push a force update. If Mission 50 fixes must be kept while discarding the merge commit, cherry-pick `5ff9905`, `479798c`, `b8d17a9`, `af27f5fe` in order after reverting the merge. To keep the remote DOC work but drop the merge topology, cherry-pick `fd4ea6b`'s history onto the chosen base instead of force-pushing.
+2. **Local/isolated branch rollback:** revert the docs-only handoff commit, then `b7d76eb`, then `25b4bbd`; revert merge `be9e14d` with `git revert -m 1 be9e14d` to undo the concurrent DOC work and return to `78f55d1`; revert merge `efc45f2` with `git revert -m 1 efc45f2` to return to first-parent Mission 52B head `10d0219` (or reset the isolated branch to `10d0219` only if discarded before sharing). Do not push a force update. If Mission 50 fixes must be kept while discarding the merge commit, cherry-pick `5ff9905`, `479798c`, `b8d17a9`, `af27f5fe` in order after reverting the merge. To keep the remote DOC work but drop the merge topology, cherry-pick `fd4ea6b`'s history onto the chosen base instead of force-pushing.
 3. **If later promoted in an authorized release:** revert the squashed merge commit on the release branch and redeploy the previous approved artifact via the existing release procedure; no new secrets or data migrations were added.
 4. **Docs/evidence-only rollback:** removing `docs/mission52b/` returns to clean code state; no application behavior depends on these files.
 
@@ -138,5 +146,5 @@ No cloud, deployment, database or protected-branch change was made, so rollback 
 - Review `src/sign-in-action.js`, `src/auth-status.js`, `src/account-panel.js`, `src/mission52b-auth.css`, `src/ltr-isolate.js`, `src/main.js` for M52-03/05/07/08/14/23 and Mission 50/48 auth integrity, including the account dialog focus trap and visible unverified-account feedback.
 - Review `src/fonts.css`, `src/design-system.css`, `src/mission52b-public.css` for font fallback metrics, hero measure stability, WebKit legend reflow fix and mobile text/touch floors.
 - Review merged DOC-01/DOC-02 work: `DOCUMENT-MANAGEMENT-READER.md`, `engine/documents.js` (delete restoration precedence, 50 metadata/5000 request-key tombstones, snapshot/restore/erasure), `src/documents.js` (structured library, alertdialog delete, page reader/preview/fullscreen/manual transcription), `src/mission52b-documents.css`, `tests/mission52b-documents-recovery.test.js`, `verification/mission52b-doc-recovery-browser.mjs`. Keep DOC-01/DOC-02 `INCOMPLETE` until the recovery package is supplied.
-- Review `DOCUMENT-WORKSPACE-STATUS.md` against the missing DOC-01/DOC-02 package; decide deletion/restoration semantics (current code removes linked facts, deletes owner profile history, does not restore previous manual declarations).
+- Review `DOCUMENT-WORKSPACE-STATUS.md` against the missing DOC-01/DOC-02 package; decide deletion/restoration semantics: current code restores the earlier manual declaration via the `previousFact` chain and otherwise restores another document's fact or removes unsupported fields, but deleting any one document clears the owner's entire `profile_history` table (`DELETE FROM profile_history WHERE owner=?`). Owner/reviewer should accept or change that history clearing before promotion.
 - Confirm pending human translation review, protected-preview/legacy Amplify follow-up, and release boundary before any promotion.

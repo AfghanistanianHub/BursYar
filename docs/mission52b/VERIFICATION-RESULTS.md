@@ -3,7 +3,7 @@
 **Date:** 2026-12-28  
 **Repository:** `AfghanistanianHub/BursYar`  
 **Branch:** `work/mission52b-final-visual-remediation`  
-**Final implementation SHA:** `to be recorded in the docs-only handoff commit after CI`  
+**Final implementation SHA:** `b7d76eb2ad751a43fe2411d5ddfd41d6d55b343a` (follow-ups `25b4bbd`, `b7d76eb` on merge `be9e14d`)  
 **Draft PR:** [#207](https://github.com/AfghanistanianHub/BursYar/pull/207) (draft; targets `work/mission34-public-beta-readiness` at `316c0d26e0db24c6a77eadb5c4dc17cc72eb650b`)  
 **Mission 50 corrective head integrated:** `af27f5fe0a019ee8c186977a3db3c7c122f62337` (merge commit `efc45f2`)  
 **Concurrent remote DOC-01/DOC-02 work merged:** commits `1c4842b`..`fd4ea6b`; merge commit `be9e14d4f62e0500c69a880857fb84f6b9c07af7`
@@ -14,11 +14,11 @@ All results below are local, private-workspace observations unless an actual CI 
 
 | Check | Command | Observed result |
 |---|---|---|
-| Full Node test suite | `npm test` | 1572 tests: 1567 pass, 0 fail, 5 skipped (exit 0) on merged head; log `/tmp/full-test-merged2.log` |
+| Full Node test suite | `npm test` | 1572 tests: 1567 pass, 0 fail, 5 skipped (exit 0) on merged head `25b4bbd`; log `/tmp/full-test-merged2.log`; final `b7d76eb` is CSS/evidence-only and fresh CI `verify` passed its `npm test` |
 | Mission 52B unit suites | `npm run test:mission52b` | 53 tests, 53 pass, 0 fail across five files (auth, dashboard, documents, documents-recovery, public) |
 | DOC-01/DOC-02 recovery unit suite | `node --test tests/mission52b-documents-recovery.test.js` | 10 tests, 10 pass, 0 fail (also included in full suite) |
 | Targeted start-up/mock fixes | `node --test tests/auth-feedback-surface.test.js tests/mission52b-documents-recovery.test.js` | 15/15 pass after adding `identityEndsSession` to the doc-recovery browser auth mock (earlier `mission34-enrollment` targeted run passed 12/12 after server-startup fix) |
-| Production build | `npm run build` | exit 0 on merged head; `✓ built in 8.34s`; includes fail-closed auth/deployment guard |
+| Production build | `npm run build` | exit 0 on merged head `25b4bbd` (`✓ built in 8.34s`) and after final CSS fix `b7d76eb` (`✓ built in 10.68s`); includes fail-closed auth/deployment guard |
 | Auth environment contract | `npm run validate:auth-env` | exit 0; `Auth environment contract checks passed.` |
 | Localization registry and audit | `npm run test:mission52b-localization` | exit 0; 175 changed/new strings from pinned baseline; 0 rows added / 0 refreshed in rerun; 553 total pending rows (37 added by merged DOC-01/DOC-02 work); 267 verified registered rows (verified against source: true); 0 placeholder drift; 0 Pashto strings with Latin digits |
 | Translation status | `docs/TRANSLATION-REVIEW.json` | `status: PENDING_HUMAN_REVIEW`; `دانشگاه` (Dari) / `پوهنتون` (Pashto) and all new/changed strings await fluent human review |
@@ -31,7 +31,7 @@ All results below are local, private-workspace observations unless an actual CI 
 - An earlier local parallel `npm test` run (`/tmp/full-test-1.log`, 1562 tests) had 1555 pass, 2 fail, 5 skipped. The two failing tests were:
   1. `tests/mission34-enrollment.test.js` — race: `engine/server.js` printed `Enrollment mode:` immediately after the async `server.listen(...)` call, so a test that waited for that log could issue a request before the socket was listening. Fixed by moving startup logs inside the `listen` callback. Targeted test then passed 9/9, and the clean full rerun passed.
   2. `tests/auth-feedback-surface.test.js` — scans `src/auth.js` exports against auth mocks in verification scripts; the mocks in `verification/mission52b-dashboard-browser.mjs` and `verification/mission52b-document-loss-browser.mjs` lacked the new `identityEndsSession` export. Added it to both mocks. Targeted test then passed.
-- Historical CI run `52230732675` (push, earlier head) failed `verify` at `npm test`; public logs did not expose the failing test name (GitHub logs endpoint returned 403). That exact CI failure cannot be attributed with certainty. The clean full local rerun after the two fixes is recorded above, and fresh CI runs for the final SHA are recorded in `INDEPENDENT-REVIEW-HANDOFF.md`.
+- Historical CI run `52230732675` (push, earlier head) failed `verify` at `npm test`; public logs did not expose the failing test name (GitHub logs endpoint returned 403). That exact CI failure cannot be attributed with certainty. The clean full local rerun after the two fixes is recorded above, and fresh CI runs for the final SHA `b7d76eb` are recorded below.
 
 ## Dedicated Mission 52B browser suites
 
@@ -43,7 +43,7 @@ All results below are local, private-workspace observations unless an actual CI 
 | Responsive / RTL / reflow (`mission52b-responsive-browser.mjs`) | Chromium | 559 / 559 checks passed, 0 failed |
 | Responsive / RTL / reflow | Firefox | 559 / 559 checks passed, 0 failed |
 | Responsive / RTL / reflow | WebKit (desktop Linux) | 559 / 559 checks passed, 0 failed |
-| Stability / CLS / font-swap (`mission52b-stability-browser.mjs`) | Chromium | 186 / 186 checks passed, 0 failed; Layout Instability API available; metric fallback supported (ratio 0.502); max CLS 0.0755 (en-360, limit 0.10); all combos ≤ 0.1 |
+| Stability / CLS / font-swap (`mission52b-stability-browser.mjs`) | Chromium | 186 / 186 checks passed, 0 failed on final code `b7d76eb` with default DejaVu fonts (max CLS 0.0757, en-360; `mission52b-stability-chromium.json`) and with CI-like Liberation Serif fonts (max CLS 0.0307, ps-390 normal load; `mission52b-stability-chromium-liberation.json`); Layout Instability API available; metric fallback supported (ratio 0.502); pre-DOC-merge `78f55d1` Chromium also passed 186/186 with max CLS 0.0755 |
 | Stability / CLS / font-swap | WebKit (desktop Linux) | 156 / 156 checks passed, 0 failed; Layout Instability API unavailable, geometry-diff checks used; metric fallback verified |
 | Stability / CLS / font-swap | Firefox | 84 / 84 checks passed, 0 failed; Layout Instability API unavailable; **font-swap geometry NOT VERIFIED** because this Playwright Firefox engine ignores `size-adjust` on `local()` fallback faces |
 | Document workspace / loss prevention (`mission52b-document-loss-browser.mjs`, rerun on merged head) | Chromium | 56 / 56 checks passed, 0 failed |
@@ -56,8 +56,9 @@ All results below are local, private-workspace observations unless an actual CI 
 
 ### Result provenance
 
-- Full Node suite, Mission 52B units, DOC recovery unit/browser suites, document-loss suite, localization, build and auth/CSP reruns were executed on the merged head (`be9e14d` + final commit).
-- The 3-browser matrix, responsive and stability rows above were observed on `78f55d12cdb7669aab5e3dce8fcbea8e0a0da2b3` before merging the concurrent remote DOC-01/DOC-02 commits. Remote changes touched `src/documents.js`, `engine/documents.js`, `src/mission52b-documents.css` and `src/main.js` identity dispatch; fresh CI runs on the merged head re-run responsive, stability, matrix, dashboard, documents, doc recovery and low-bandwidth in Chromium, plus existing browser/WebKit jobs.
+- Full Node suite, Mission 52B units, DOC recovery unit/browser suites, document-loss suite, localization, merged-head build and merged-head auth/CSP reruns were executed on merge `be9e14d` plus follow-up `25b4bbd`.
+- Final implementation commit `b7d76eb` changed only `src/fonts.css`, `src/design-system.css`, `src/editorial-design.css`, stability evidence and the local evidence summary. It was revalidated locally with build and Chromium stability (186/186 under DejaVu and Liberation font sets) and by fresh CI on `b7d76eb`, whose `verify` job passed `npm test`; local unit/emulator suites were not rerun after this CSS-only change.
+- The 3-browser matrix, responsive rows and pre-merge stability rows above were observed on `78f55d12cdb7669aab5e3dce8fcbea8e0a0da2b3` before merging the concurrent remote DOC-01/DOC-02 commits. Remote changes touched `src/documents.js`, `engine/documents.js`, `src/mission52b-documents.css` and `src/main.js` identity dispatch; fresh CI on `b7d76eb` re-ran responsive, stability, matrix, dashboard, documents, doc recovery and low-bandwidth in Chromium, plus existing browser/emulator/WebKit jobs, and is the authoritative final confirmation.
 
 ### Final matrix coverage (72 browser/language/width targets)
 
@@ -95,7 +96,18 @@ Local environment note from the earlier pass: `verification/document-ocr-integra
 
 ## CI results for the final candidate
 
-`Fresh push and pull_request CI results for the final SHA are recorded in `INDEPENDENT-REVIEW-HANDOFF.md` after push; exact run IDs are added in the docs-only handoff commit.`
+Final implementation SHA **`b7d76eb2ad751a43fe2411d5ddfd41d6d55b343a`**: all four workflow runs completed with conclusion `success`.
+
+| Event | Workflow | Run ID | Conclusion | Run URL |
+|---|---|---:|---|---|
+| push | BursYar web checks | 52265671609 | success | https://github.com/AfghanistanianHub/BursYar/actions/runs/52265671609 |
+| push | Visual and UX checks | 52265671692 | success | https://github.com/AfghanistanianHub/BursYar/actions/runs/52265671692 |
+| pull_request | BursYar web checks | 52265681713 | success | https://github.com/AfghanistanianHub/BursYar/actions/runs/52265681713 |
+| pull_request | Visual and UX checks | 52265681657 | success | https://github.com/AfghanistanianHub/BursYar/actions/runs/52265681657 |
+
+**CI iteration on earlier follow-up `25b4bbd`:** the first CI attempt (`BursYar web checks` push [52262576859](https://github.com/AfghanistanianHub/BursYar/actions/runs/52262576859) and pull_request [52262585153](https://github.com/AfghanistanianHub/BursYar/actions/runs/52262585153)) failed the `mission52b` job at `npm run test:mission52b-stability`; `Visual and UX checks` push `52262576899` and pull_request `52262585222` passed. Reproduction with Liberation Serif fonts installed (the Ubuntu CI font set) showed the English desktop hero fitting 2 lines in the 96.5% `Newsreader Fallback` face and 3 lines in Newsreader, producing 52.3-69.4px vertical reflow at 1024/1440/1920. Commit `b7d76eb` added a dedicated `Newsreader Liberation Fallback` face at 100%; Chromium stability then passed 186/186 under Liberation fonts and 186/186 under DejaVu fonts, and all four CI runs on `b7d76eb` passed.
+
+**Docs-only handoff head:** a docs-only commit on top of `b7d76eb` triggers fresh push/pull_request CI. Its run IDs and conclusions are reported on draft PR #207 checks and in the final review message; they cannot be known before that commit is created.
 
 ## Not verified / limits
 

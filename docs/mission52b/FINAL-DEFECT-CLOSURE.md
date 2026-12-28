@@ -7,7 +7,7 @@
 **Audited baseline:** `316c0d26e0db24c6a77eadb5c4dc17cc72eb650b`  
 **Mission 50 corrective head integrated:** `af27f5fe0a019ee8c186977a3db3c7c122f62337` (merge commit `efc45f2`; commits `5ff9905`, `479798c`, `b8d17a9`, `af27f5fe`)  
 **Concurrent remote DOC-01/DOC-02 work merged:** commits `1c4842b`..`fd4ea6b`; merge commit `be9e14d`  
-**Final implementation SHA:** `to be recorded in the docs-only handoff commit after CI`
+**Final implementation SHA:** `b7d76eb2ad751a43fe2411d5ddfd41d6d55b343a` (follow-ups `25b4bbd`, `b7d76eb` on merge `be9e14d`)
 
 ## Report-level disposition rule
 
@@ -66,7 +66,7 @@ Local implementation checks were executed on the final candidate where stated in
 
 | Item | Status | Observed record |
 |---|---|---|
-| DOC-01 document workspace reconciliation | **INCOMPLETE** | The recovery package with DOC-01 acceptance criteria and original evidence was not available. A concurrent remote workstream's implementation was merged (`1c4842b..fd4ea6b`, merge `be9e14d`): structured library cards with Open/Review/Delete, modal alertdialog deletion with focus trap, owner-scoped deletion with previous-manual/other-document/independent-fact resolution, bounded document/request tombstones blocking stale upload recreation, and client stale-list filtering. Local checks observed after merge: recovery unit 10/10, mission52b units 53/53, DOC recovery browser 69/69 (Chromium), document-loss 56/56 in three browsers, full suite 1572 tests/1567 pass/0 fail/5 skipped. No conclusion is drawn against the missing DOC-01 criteria. See `DOCUMENT-WORKSPACE-STATUS.md` and remote implementation notes in `DOCUMENT-MANAGEMENT-READER.md`. |
+| DOC-01 document workspace reconciliation | **INCOMPLETE** | The recovery package with DOC-01 acceptance criteria and original evidence was not available. A concurrent remote workstream's implementation was merged (`1c4842b..fd4ea6b`, merge `be9e14d`): structured library cards with Open/Review/Delete, modal alertdialog deletion with focus trap, owner-scoped deletion with previous-manual/other-document/independent-fact resolution, bounded document/request tombstones blocking stale upload recreation, and client stale-list filtering. Deleting one document also clears the owner's entire `profile_history` table; this residual behavior is flagged for reviewer/owner decision in `DOCUMENT-WORKSPACE-STATUS.md`. Local checks observed after merge: recovery unit 10/10, mission52b units 53/53, DOC recovery browser 69/69 (Chromium), document-loss 56/56 in three browsers, full suite 1572 tests/1567 pass/0 fail/5 skipped; fresh CI on `b7d76eb` passed. No conclusion is drawn against the missing DOC-01 criteria. See `DOCUMENT-WORKSPACE-STATUS.md` and remote implementation notes in `DOCUMENT-MANAGEMENT-READER.md`. |
 | DOC-02 document reader / deletion / isolation reconciliation | **INCOMPLETE** | Original DOC-02 criteria and evidence package were not available. The merged remote implementation adds page navigation/numbering, original preview beside editable text during review, in-memory saved-page preview with a reload note, zoom/full-screen, OCR language/provenance normalization and flags, page-specific manual transcription/reprocessing, and owner isolation. Local checks observed after merge: DOC recovery browser 69/69 (Chromium), document-loss 56/56 (three browsers), recovery unit 10/10. These local checks do not substitute for the missing recovery evidence. |
 
 ## Final reconciliation changes observed
@@ -79,7 +79,8 @@ Local implementation checks were executed on the final candidate where stated in
 - Moved server startup logs inside the `listen` callback to remove a test start-up race (`engine/server.js`).
 - Added `identityEndsSession` to auth mocks in verification scripts so the auth-feedback surface check matches `src/auth.js` exports.
 - Added the final 3-browser matrix script and wired stability + matrix into `.github/workflows/web-checks.yml` and `package.json`.
-- Merged concurrent remote DOC-01/DOC-02 work (`1c4842b..fd4ea6b`) in merge commit `be9e14d`, resolved conflicts in the final verification/handoff docs, and added `identityEndsSession` to the new doc-recovery browser mock so the auth-feedback surface test passes. Wired `test:mission52b-doc-recovery` into CI and reran the affected suites.
+- Merged concurrent remote DOC-01/DOC-02 work (`1c4842b..fd4ea6b`) in merge commit `be9e14d`, resolved conflicts in the final verification/handoff docs, and added `identityEndsSession` to the new doc-recovery browser mock in follow-up `25b4bbd` so the auth-feedback surface test passes. Wired `test:mission52b-doc-recovery` into CI and reran the affected suites.
+- First CI run on `25b4bbd` failed `mission52b` stability; reproduced with Liberation Serif fonts (Ubuntu CI font set) and fixed in final implementation `b7d76eb` with a dedicated `Newsreader Liberation Fallback` face at 100% for display type. Chromium stability passed 186/186 with Liberation fonts and 186/186 with default DejaVu fonts, and all four CI runs on `b7d76eb` passed.
 
 ## Owner decisions and pending human actions
 
@@ -91,6 +92,8 @@ Local implementation checks were executed on the final candidate where stated in
 
 ## Exact candidate and CI record
 
-- Final implementation SHA: `to be recorded in the docs-only handoff commit after CI`
-- Fresh CI runs for that SHA: `see the docs-only handoff commit and PR #207 checks`
+- Final implementation SHA: `b7d76eb2ad751a43fe2411d5ddfd41d6d55b343a` (on merge `be9e14d`, follow-up `25b4bbd` and `78f55d1`)
+- Fresh CI runs for `b7d76eb` (all `success`): push `BursYar web checks` `52265671609`; push `Visual and UX checks` `52265671692`; pull_request `BursYar web checks` `52265681713`; pull_request `Visual and UX checks` `52265681657`.
+- Earlier follow-up `25b4bbd` CI: `BursYar web checks` push `52262576859` and pull_request `52262585153` failed `mission52b` at stability; `Visual and UX checks` push `52262576899` and pull_request `52262585222` passed. The stability failure was reproduced with Liberation fonts and fixed in `b7d76eb`.
+- Docs-only handoff commit on top of `b7d76eb`: its CI runs are reported on draft PR #207 checks and in the final review message.
 - Full details are recorded in `INDEPENDENT-REVIEW-HANDOFF.md` and `VERIFICATION-RESULTS.md`.

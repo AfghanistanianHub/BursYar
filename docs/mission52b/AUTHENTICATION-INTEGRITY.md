@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-28  
 **Branch:** `work/mission52b-final-visual-remediation`  
-**Final implementation SHA:** `to be recorded in the docs-only handoff commit after CI`  
+**Final implementation SHA:** `b7d76eb2ad751a43fe2411d5ddfd41d6d55b343a` (follow-ups `25b4bbd`, `b7d76eb` on merge `be9e14d`; final commit changes font fallback CSS and evidence only)  
 **Draft PR:** [#207](https://github.com/AfghanistanianHub/BursYar/pull/207) (targets `work/mission34-public-beta-readiness` at `316c0d26e0db24c6a77eadb5c4dc17cc72eb650b`; draft, do not merge)
 
 ## Scope and preserved Mission 50 corrections
@@ -55,6 +55,7 @@ The merge commit is `efc45f2`. The code was not deployed, and Firebase, Render, 
 | Auth linking / feedback suites | Auth emulator | `test:auth-linking`: 3 scenarios, 40 checks pass; `test:auth-feedback`: 3 scenarios, 27 checks pass |
 | Mission 22 auth regression, Mission 33 email delivery, auth experience axe suite | Auth emulator | Mission 22: 37 checks, 20 screenshots, passed; Mission 33 email: 58 checks, passed; auth experience: 105 checks, 24 axe scans, 39 screenshots, passed |
 | Final auth/dashboard matrix | 3 browsers × EN/FA/PS × 320–1920 px, 24 combos per browser | 819/819 checks pass per browser: sign-in/create/recovery dialog fit, heading spacing, text floor, touch targets, Tab trap, Escape close with focus on summary, long-email isolation, dashboard/nav/skip-link/reflow |
+| Fresh CI on final implementation `b7d76eb` | GitHub Actions push and pull_request | All four workflow runs passed (`52265671609`, `52265671692`, `52265681713`, `52265681657`), including `verify`, `emulator`, `auth-webkit` and `scan-webkit`; see `VERIFICATION-RESULTS.md` and `INDEPENDENT-REVIEW-HANDOFF.md`. `b7d76eb` does not change authentication code; local auth emulator reruns were executed on merged head `25b4bbd`. |
 
 ## Limitations — not verified
 
