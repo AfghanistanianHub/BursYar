@@ -1,5 +1,7 @@
 # Mission 52B — Defect Closure
 
+> **SUPERSEDED FOR FINAL RECONCILIATION (2026-12-28):** The “24 FIXED / 0 NOT VERIFIED” summary below is withdrawn. The seven authoritative audit reports and the DOC-01/DOC-02 recovery package were not available. All 24 report-level findings remain `NOT VERIFIED` for report reconciliation and DOC-01/DOC-02 remain `INCOMPLETE`; see `FINAL-DEFECT-CLOSURE.md` and `DOCUMENT-WORKSPACE-STATUS.md`. The local observations and older counts below are historical only.
+
 **Repository:** `AfghanistanianHub/BursYar`  
 **Audited baseline:** `316c0d26e0db24c6a77eadb5c4dc17cc72eb650b` (PR #195 head)  
 **Isolated branch:** `work/mission52b-final-visual-remediation`  

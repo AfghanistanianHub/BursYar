@@ -698,6 +698,17 @@ function renderAccountControls(){
    const rect=dialog.getBoundingClientRect();
    if(event.target===dialog&&(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom))dialog.close();
   });
+  // Native modal dialogs let one Tab step land on the browser chrome in some
+  // engines before cycling back. Keep sequential focus inside the dialog.
+  dialog.addEventListener('keydown',event=>{
+   if(event.key!=='Tab'||!dialog.open)return;
+   const items=[...dialog.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+    .filter(element=>!element.hidden&&element.getClientRects().length&&getComputedStyle(element).visibility!=='hidden'&&!element.closest('[hidden]'));
+   if(!items.length)return;
+   const first=items[0],last=items[items.length-1],active=document.activeElement;
+   if(event.shiftKey){if(active===first||!dialog.contains(active)){event.preventDefault();last.focus();}}
+   else if(active===last||!dialog.contains(active)){event.preventDefault();first.focus();}
+  });
  }
  // A late auth result can rebuild these controls while the dialog is open:
  // replacing the focused button would drop focus out of the modal dialog.

@@ -73,6 +73,7 @@ try {
       export async function getAccountCapability(){return {authenticated:!!user,enrolled:!!user,enrollment:user?'pilot':'closed_pilot'};}
       export function keepSignedIn(){return false;}
       export function setKeepSignedIn(){}
+      export function identityEndsSession(){return true;}
     `;
     const proxy = async route => {
       const request = route.request();

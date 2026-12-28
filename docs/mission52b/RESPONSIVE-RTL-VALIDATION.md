@@ -1,5 +1,7 @@
 # Mission 52B — Responsive and RTL/LTR Validation
 
+> **UPDATED BY FINAL RECONCILIATION (2026-12-28):** See `VERIFICATION-RESULTS.md`. Final responsive suite passed 559/559 in Chromium, Firefox and WebKit; final matrix passed 819/819 per browser across all 24 language/width combinations (including auth and dashboard reflow/keyboard checks); stability suite passed Chromium 186/186, WebKit 156/156 and Firefox 84/84 (Firefox font-swap geometry NOT VERIFIED). The two-browser/older dashboard-auth scope statements below are historical.
+
 **Date:** 2026-12-28  
 **Script:** `verification/mission52b-responsive-browser.mjs`  
 **Report JSON:**

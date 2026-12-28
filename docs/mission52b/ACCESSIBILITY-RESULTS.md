@@ -1,5 +1,7 @@
 # Mission 52B — Accessibility Results
 
+> **UPDATED BY FINAL RECONCILIATION (2026-12-28):** See `VERIFICATION-RESULTS.md` for final counts: document-loss 56/56 and auth 130 checks per browser (Chromium/WebKit; Firefox matrix/responsive/document-loss run and Firefox auth suite rerun recorded there), final matrix 819/819 per browser across 3 browsers, WebKit dashboard reflow fix, account dialog Tab trap and Escape focus return to account summary, Chromium max CLS 0.0755. Firefox font-swap geometry, real devices and screen readers remain unverified. Older counts/scope notes below are historical.
+
 **Date:** 2026-12-28  
 **Scope:** automated accessibility, keyboard/focus-management checks, touch-target and text-size checks for Mission 52B changes. This is **not** a manual WCAG conformance audit or screen-reader certification.
 

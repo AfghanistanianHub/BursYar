@@ -231,3 +231,10 @@ html:is([lang=fa],[lang=ps]) .site select:not([multiple]){
  }
  .site .bx-menu-panel a.compact-nav-home{font-weight:700}
 }
+
+/* M52-15: Dari and Pashto account notes are sentences; keep the
+   keep-signed-in note at 13px on small screens. */
+@media screen and (max-width:768px){
+ html:is([lang="fa"],[lang="ps"]) .site .account-dialog label.sign-in-keep>small,
+ html:is([lang="fa"],[lang="ps"]) .site .sign-in-action label.sign-in-keep>small{font-size:13px; line-height:1.55}
+}

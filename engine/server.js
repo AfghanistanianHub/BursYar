@@ -121,10 +121,11 @@ if(isIsolatedReview){
   });
  });
 }
-server.listen(port,listenHost(env));
-console.log(formatCapabilities(capabilities));
-console.log(`Enrollment mode: ${capabilities.enrollment.mode} (${capabilities.enrollment.reason}).`);
-console.log(`Client address mode: ${limits.clientAddress.mode}.`);
-if(proxyDiagnostic)console.log('Proxy diagnostic enabled on the isolated review service.');
-console.log(groqConsent.offered?`Student AI consent offered for ${groqConsent.provider} (${groqConsent.regions.join(',')}).`:`Student AI consent off: ${groqConsent.reason}.`);
+server.listen(port,listenHost(env),()=>{
+ console.log(formatCapabilities(capabilities));
+ console.log(`Enrollment mode: ${capabilities.enrollment.mode} (${capabilities.enrollment.reason}).`);
+ console.log(`Client address mode: ${limits.clientAddress.mode}.`);
+ if(proxyDiagnostic)console.log('Proxy diagnostic enabled on the isolated review service.');
+ console.log(groqConsent.offered?`Student AI consent offered for ${groqConsent.provider} (${groqConsent.regions.join(',')}).`:`Student AI consent off: ${groqConsent.reason}.`);
+});
 for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>{server.close(()=>{for(const quota of quotas)quota.close();verifications?.close();documents?.close();process.exit(0);});server.closeIdleConnections();});

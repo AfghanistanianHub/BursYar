@@ -1,5 +1,7 @@
 # Mission 52B — Document Loss Prevention (M52-04)
 
+> **UPDATED BY FINAL RECONCILIATION (2026-12-28):** Final document-loss browser suite passes 56/56 in Chromium, Firefox and WebKit. The “Firefox was not available” limitation below is historical. See `DOCUMENT-WORKSPACE-STATUS.md` for DOC-01/DOC-02 (both `INCOMPLETE`; recovery package absent) and `VERIFICATION-RESULTS.md` for final counts.
+
 **Date:** 2026-12-28  
 **Scope:** `src/stale-build.js`, `src/documents.js`, `src/runtime-loaders.js`, `vite.config.js`, `src/document-extraction.js`, `src/mission52b-documents.css`, `verification/mission52b-document-loss-browser.mjs`.
 

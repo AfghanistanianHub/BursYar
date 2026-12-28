@@ -1,96 +1,99 @@
 # Mission 52B — Verification Results
 
 **Date:** 2026-12-28  
+**Repository:** `AfghanistanianHub/BursYar`  
 **Branch:** `work/mission52b-final-visual-remediation`  
-**Integration base:** `ede8a74`  
-**Audited baseline:** `316c0d26e0db24c6a77eadb5c4dc17cc72eb650b`
+**Final implementation SHA:** `to be recorded in the docs-only handoff commit after CI`  
+**Draft PR:** [#207](https://github.com/AfghanistanianHub/BursYar/pull/207) (draft; targets `work/mission34-public-beta-readiness` at `316c0d26e0db24c6a77eadb5c4dc17cc72eb650b`)  
+**Mission 50 corrective head integrated:** `af27f5fe0a019ee8c186977a3db3c7c122f62337` (merge commit `efc45f2`)
 
-All results below are local, private-workspace results unless a hosted/CI run is explicitly cited. CI run IDs for the pushed candidate are recorded in `INDEPENDENT-REVIEW-HANDOFF.md` and the draft PR checks.
+All results below are local, private-workspace observations unless an actual CI run ID is cited. Local passing tests are not report-level defect closure: the seven authoritative audit reports and the DOC-01/DOC-02 recovery package were absent, so all 24 report-level findings remain `NOT VERIFIED` and DOC-01/DOC-02 remain `INCOMPLETE` (see `FINAL-DEFECT-CLOSURE.md` and `DOCUMENT-WORKSPACE-STATUS.md`).
 
 ## Unit, build, localization and security checks
 
 | Check | Command | Observed result |
 |---|---|---|
-| Mission 52B unit suites | `node --test tests/mission52b-auth.test.js tests/mission52b-dashboard.test.js tests/mission52b-documents.test.js tests/mission52b-public.test.js` (also `npm run test:mission52b`) | 43 tests, 43 pass, 0 fail |
-| Full Node test suite | `npm test` | 1549 pass, 0 fail, 5 skipped (1554 tests; includes research freshness script). One earlier parallel run hit a local server-startup `ECONNREFUSED` in `tests/mission34-enrollment.test.js`; that test passed alone (7/7) and the full rerun passed. |
-| Production build | `npm run build` | exit 0; `dist` emits PDF/OCR runtime chunks and has no unresolved `__BURS_YAR_*_RUNTIME_URL__` placeholder |
-| Localization registry/audit | `npm run test:mission52b-localization` | exit 0; pinned baseline `ede8a74` finds 138 changed/new strings; 516 pending rows (108 added in Mission 52B, 30 refreshed); rerun adds/refreshes 0 and preserves all 516 rows; 230 verified registered rows; 0 placeholder drift; 0 Latin digits in Pashto strings; Mission 34 review 80 pending rows |
-| CSP browser check | `node verification/mission50-csp-browser.mjs` | exit 0, 0 CSP violations (rerun on final build) |
-| Production dependency audit | `npm audit --omit=dev` | exit 0, `found 0 vulnerabilities` |
-| Auth environment contract | `npm run validate:auth-env` | exit 0, auth environment contract checks passed |
-| Mission 48/50 security tests | part of `npm test` and CI `auth-release-gate` (`validate:auth-env`, `test:mission48`, `test:mission50`) | passing locally in full `npm test`; CI result recorded on PR |
+| Full Node test suite | `npm test` | 1562 tests: 1557 pass, 0 fail, 5 skipped (exit 0); log `/tmp/full-test-2.log` |
+| Mission 52B unit suites | `npm run test:mission52b` | Included in full `npm test`; 43 tests in the four Mission 52B files (auth, dashboard, documents, public) |
+| Targeted start-up/mock fixes | `node --test tests/auth-feedback-surface.test.js tests/mission34-enrollment.test.js` | 12/12 pass after fixes |
+| Production build | `npm run build` | exit 0; `✓ built in 23.73s`; includes fail-closed auth/deployment guard |
+| Auth environment contract | `npm run validate:auth-env` | exit 0; `Auth environment contract checks passed.` |
+| Localization registry and audit | `npm run test:mission52b-localization` | exit 0; 138 changed/new strings found from pinned baseline; 0 rows added / 0 refreshed in rerun; 516 total pending rows; 230 verified registered rows (verified against source: true); 0 placeholder drift; 0 Pashto strings with Latin digits |
+| Translation status | `docs/TRANSLATION-REVIEW.json` | `status: PENDING_HUMAN_REVIEW`; `دانشگاه` (Dari) / `پوهنتون` (Pashto) and all new/changed strings await fluent human review |
+| Production dependency audit | `npm audit --omit=dev` | exit 0, `found 0 vulnerabilities` (log `/tmp/audit-final.log`) |
+| Mission 50 CSP browser | `npm run test:mission50-csp` (Chromium and WebKit) | Chromium 22 checks, 0 CSP violations; WebKit 22 checks, 0 CSP violations; exit 0 each |
+| Mission 50/48 auth contracts | included in `npm test`; `npm run validate:auth-env` | pass in full suite and separate contract check |
 
-Localization details:
+### Earlier intermittent `verify` failure investigation
 
-- `node scripts/mission52b-translation-registry.mjs` regenerated `docs/TRANSLATION-REVIEW.json` from the pinned baseline `ede8a74` and current snapshots; the baseline can be overridden with the first argument or `M52B_BASELINE`, so the registry remains reproducible after the branch is committed.
-- Every new or changed translation is registered **pending human review**; no approval was added.
-- `node scripts/mission31-localization-audit.mjs` exited 0 with 230 verified registered rows, 0 placeholder drift and 0 Latin digits in Pashto; `node scripts/mission34-translation-registry.mjs` exited 0 (80 strings, all PENDING).
-- `docs/mission31/*` and `docs/mission34/*` review files were regenerated; `docs/mission40/TRANSLATION-REVIEW.md` updated for the new Pashto tab wording.
+- An earlier local parallel `npm test` run (`/tmp/full-test-1.log`, 1562 tests) had 1555 pass, 2 fail, 5 skipped. The two failing tests were:
+  1. `tests/mission34-enrollment.test.js` — race: `engine/server.js` printed `Enrollment mode:` immediately after the async `server.listen(...)` call, so a test that waited for that log could issue a request before the socket was listening. Fixed by moving startup logs inside the `listen` callback. Targeted test then passed 9/9, and the clean full rerun passed.
+  2. `tests/auth-feedback-surface.test.js` — scans `src/auth.js` exports against auth mocks in verification scripts; the mocks in `verification/mission52b-dashboard-browser.mjs` and `verification/mission52b-document-loss-browser.mjs` lacked the new `identityEndsSession` export. Added it to both mocks. Targeted test then passed.
+- Historical CI run `52230732675` (push, earlier head) failed `verify` at `npm test`; public logs did not expose the failing test name (GitHub logs endpoint returned 403). That exact CI failure cannot be attributed with certainty. The clean full local rerun after the two fixes is recorded above, and fresh CI runs for the final SHA are recorded in `INDEPENDENT-REVIEW-HANDOFF.md`.
 
-## Mission 52B browser suites
+## Dedicated Mission 52B browser suites
 
-Commands require `source /tmp/pw-env.sh` and, for auth, local Firebase Auth emulator (`npm run test:mission52b-auth`).
-
-| Suite | Browser / environment | Observed result |
+| Suite | Browser | Observed result |
 |---|---|---|
-| Responsive/RTL/reflow | Chromium | 559 / 559 pass, 0 fail |
-| Responsive/RTL/reflow | WebKit (desktop Linux) | 559 / 559 pass, 0 fail |
-| Document loss prevention | Chromium | 56 / 56 pass, 0 fail |
-| Document loss prevention | WebKit (desktop Linux) | 56 / 56 pass, 0 fail |
-| Auth UX (emulator) | Chromium | 4 scenarios, 130 / 130 pass |
-| Auth UX (emulator) | WebKit (desktop Linux) | 4 scenarios, 130 / 130 pass |
-| Dashboard geometry | Chromium | 4 EN/FA/PS combinations, 8 checks, pass |
-| Low-bandwidth benchmark | Chromium, 3 runs per condition | after: 19 / 19 checks pass; baseline: 8 / 10 fail |
+| Final matrix (`verification/mission52b-final-matrix-browser.mjs`) | Chromium | 819 / 819 checks passed, 0 failed, 24 combinations (EN/FA/PS × 8 widths), 198 s |
+| Final matrix | Firefox | 819 / 819 checks passed, 0 failed, 24 combinations, 244 s |
+| Final matrix | WebKit (desktop Linux) | 819 / 819 checks passed, 0 failed, 24 combinations, 317 s |
+| Responsive / RTL / reflow (`mission52b-responsive-browser.mjs`) | Chromium | 559 / 559 checks passed, 0 failed |
+| Responsive / RTL / reflow | Firefox | 559 / 559 checks passed, 0 failed |
+| Responsive / RTL / reflow | WebKit (desktop Linux) | 559 / 559 checks passed, 0 failed |
+| Stability / CLS / font-swap (`mission52b-stability-browser.mjs`) | Chromium | 186 / 186 checks passed, 0 failed; Layout Instability API available; metric fallback supported (ratio 0.502); max CLS 0.0755 (en-360, limit 0.10); all combos ≤ 0.1 |
+| Stability / CLS / font-swap | WebKit (desktop Linux) | 156 / 156 checks passed, 0 failed; Layout Instability API unavailable, geometry-diff checks used; metric fallback verified |
+| Stability / CLS / font-swap | Firefox | 84 / 84 checks passed, 0 failed; Layout Instability API unavailable; **font-swap geometry NOT VERIFIED** because this Playwright Firefox engine ignores `size-adjust` on `local()` fallback faces |
+| Document workspace / loss prevention (`mission52b-document-loss-browser.mjs`) | Chromium | 56 / 56 checks passed, 0 failed |
+| Document workspace / loss prevention | Firefox | 56 / 56 checks passed, 0 failed |
+| Document workspace / loss prevention | WebKit (desktop Linux) | 56 / 56 checks passed, 0 failed |
+| Dashboard geometry (`mission52b-dashboard-browser.mjs`) | Chromium | 4/4 combinations passed (`en@320`, `fa@320`, `ps@320`, `fa@1280`), 8 checks, 0 fail; report timestamp `2026-12-28T08:39:21Z`; 12 screenshots + `report.json` copied to `docs/mission52b/evidence/after/dashboard/` |
+| Auth UX emulator (`mission52b-auth-browser.mjs`) | Chromium / Firefox / WebKit | Chromium 4 scenarios/130 checks pass; Firefox 4 scenarios/130 checks pass after test-only fix; WebKit 4 scenarios/130 checks pass; 0 fail each |
+| Low-bandwidth benchmark | Chromium, CDP throttling | `final-reconcile` 19/19 checks pass, 0 fail, 2 runs; cold 400 kbit/s first visible text median EN 478 / FA 480 / PS 512 ms, worst 488 / 488 / 540 ms (limit 2500 ms); `docs/mission52b/evidence/benchmarks/final-reconcile.json` |
 
-Benchmark summary is in `LOW-BANDWIDTH-BENCHMARKS.md`; JSON evidence is in `docs/mission52b/evidence/benchmarks/`.
+### Final matrix coverage (72 browser/language/width targets)
 
-## Existing browser regression suites observed
+For each browser, all 24 combinations of `en` (LTR), `fa` (RTL), `ps` (RTL) at `320, 360, 390, 430, 768, 1024, 1440, 1920` px cover:
+
+- **Auth dialog:** opens with focus inside modal, fits viewport width/height, no page overflow, email/password/submit present, heading spacing below tabs, text floor, touch targets, create-account order email → password → optional names, recovery form shows email and hides tabs; Tab/Shift+Tab focus stays inside the modal with a visible focus indicator; Escape closes dialog and account details and returns focus to the account summary; no page/client errors.
+- **Signed-in dashboard:** mock sign-in, plan card rendered, evidence-specific H4 task headings, English scholarship title isolated LTR, date-only deadline keeps calendar day and label wraps inside card, dashboard text floor, touch targets, long email intact and isolated LTR without overflow, first Tab stop is visible skip link, skip link moves focus to `#dashboard-title`, and reflow at 1440→1152/960/720 px has no horizontal overflow (except where the project rule records 24 px target minimum above 760 px / 44 px at ≤760 px).
+- Text-floor checks apply at ≤768 px for auth dialogs and at all widths for dashboard. Touch checks assert 44 px at ≤760 px and 24 px minimum above (project M52-17 breakpoint).
+- Chromium key-width screenshots are in `docs/mission52b/evidence/after/final-matrix/` (18 PNG files: EN/FA/PS at 320, 390, 1440 px for auth and plan states).
+- Evidence JSON: `docs/mission52b/evidence/after/mission52b-final-matrix-{chromium,firefox,webkit}.json`.
+- The final matrix script was tightened after evidence collection to require `focusOnSummary === true`; the saved evidence shows `activeTag: "SUMMARY"` and `focusOnSummary: true` in all three browsers for the checked combinations.
+
+## Existing auth, document and regression suites
 
 | Suite | Observed result |
 |---|---|
-| `verification/mission50-csp-browser.mjs` | exit 0, 0 CSP violations |
-| `verification/visual-ux-fixes-browser.mjs` | 345 checks pass |
-| `verification/mission27-hosted-functional-browser.mjs` | 67 checks pass, 17 screenshots |
-| `verification/mission22-auth-regression-browser.mjs` | 37 checks pass, 20 screenshots |
-| `verification/auth-experience-browser.mjs` | 105 checks pass, 24 axe scans, 39 screenshots |
-| `verification/mission50-auth-emulator-browser.mjs` | 10 scenarios, 98 checks pass |
-| `verification/mission34-public-beta-browser.mjs` | 88 checks, 30 axe scans, 0 violations |
-| `verification/auth-linking-browser.mjs` | 3 scenarios, 38 checks pass |
-| `verification/document-production-gate-browser.mjs` | PRODUCTION GATE PASSED |
-| `verification/dashboard-browser.mjs` | passed after updating expected account-save copy (`Save to account now`, `Saved in your account.`) |
-| `verification/public-route-matrix.mjs` | passed; 108 screenshots; updated signed-out `/prepare` expectation from hidden upload form to visible sign-out note and hidden upload form |
-| `verification/animation-accessibility.mjs` | exit 0 |
-| `verification/responsive-probe.mjs` | exit 0 |
-| `verification/audit-remediation-browser.mjs` | exit 0 |
-| `verification/pathfinder-map-browser.mjs` | exit 0 |
-| `verification/signed-out-browser.mjs` | exit 0 |
-| `verification/dashboard-visual.mjs` | exit 0 |
-| `verification/document-preview-browser.mjs` | passed after updating fallback-copy regex for new plain wording |
-| `verification/mission39-scan-fixes-browser.mjs` | passed |
-| `verification/mission41-browser` (`mission41-closure-browser.mjs`) | passed after updating the Pashto preview-note wording |
-| `verification/document-ocr-integration.mjs` | 37 checks pass, 1 local failure (`06-ps-ocr` Pashto OCR glyph misread); the same failure reproduced on baseline `ede8a74` in this workspace, so it is not a branch regression. All copy/recovery checks pass locally; CI result is recorded in the handoff. |
-| `verification/mission38-document-intelligence-browser.mjs` | passed after updating OCR confidence caption expectation to `Text recognition confidence` |
-| `verification/mission25-pdf-regressions-browser.mjs` | MISSION 25 PDF REGRESSIONS PASSED |
-| `verification/mission40-scan-recovery-browser.mjs` | exit 0 |
-| `verification/mission31-erasure-320-browser.mjs` | exit 0 |
-| `npm run test:mission33-two-tab` | passed, 54 checks, 3 screenshots (Auth emulator) |
+| `npm run test:mission52b-auth` (Chromium, Auth emulator) | 4 scenarios, 130 checks pass, 0 fail |
+| `npm run test:mission52b-auth` (Firefox, Auth emulator) | 4 scenarios, 130 checks pass, 0 fail on rerun after test-only fix (see note below) |
+| `npm run test:mission52b-auth` (WebKit, Auth emulator) | 4 scenarios, 130 checks pass, 0 fail |
+| `npm run test:mission50-auth` (Chromium, Auth emulator) | 11 scenarios, 104 checks pass, 0 fail |
+| `BROWSER=webkit npm run test:mission50-auth` (WebKit, Auth emulator) | 11 scenarios, 104 checks pass, 0 fail |
+| `npm run test:mission50-csp` (Chromium / WebKit) | Chromium 22 checks, 0 CSP violations; WebKit 22 checks, 0 CSP violations; exit 0 each |
+| `npm run test:auth-linking` | 3 scenarios, 40 checks pass, 0 fail |
+| `npm run test:auth-feedback` | 3 scenarios, 27 checks pass, 0 fail |
+| `npm run test:auth-mission22-browser` | 37 checks, 20 screenshots, passed |
+| `npm run test:mission33-email` | 58 checks, `MISSION 33 EMAIL DELIVERY REGRESSION PASSED` |
+| `npm run test:auth-browser` (auth experience + axe scans) | 105 checks, 24 axe scans, 39 screenshots, passed |
+| Earlier local observations (unchanged suites, prior candidate; CI re-runs on final SHA) | `visual-ux-fixes` 345; `mission27-hosted-functional` 67/17 screenshots; `mission34-public-beta` 88 checks/30 axe/0 violations; `document-production-gate` passed; `public-route-matrix` 108 screenshots; `dashboard-browser`, `document-preview`, `mission25-pdf`, `mission31-erasure`, `mission33-two-tab` 54 checks, `mission38`, `mission39`, `mission40`, `mission41`, `mission42` OCR language/transcript tables, `animation-accessibility`, `responsive-probe`, `audit-remediation`, `pathfinder-map`, `signed-out-browser`, `dashboard-visual` passed |
 
-The existing `dashboard-browser.mjs` and `public-route-matrix.mjs` expectations were updated intentionally to the Mission 52B copy (account save wording) and signed-out document view (hidden upload form, visible sign-out note). Auth-related existing suites cover authentication and account linking, email verification and password recovery, account isolation/private-route authorization, saved scholarships and erasure reconciliation, and persistent storage. Document suites cover network-interrupted reading, OCR, PDF review and page enlargement. Research freshness runs in `npm test`; production build and release checks run in build/CI (`release:check`).
+Firefox auth test note: the first Firefox run failed one `RTL_EMAIL` check because Firefox `innerText` strips bidi control characters (LRI/PDI) while Chromium and WebKit keep them. The assertion was changed to check DOM `textContent` for the isolate characters and `innerText` for visible email characters; no application code changed. The Firefox rerun passed 4 scenarios/130 checks.
 
-## Dedicated Mission 52B CI wiring
+Local environment note from the earlier pass: `verification/document-ocr-integration.mjs` reproduced one Pashto OCR glyph misread (`06-ps-ocr`) under local fonts on the unmodified baseline `ede8a74` as well; CI passed that suite on `c494ba5`. OCR recognition code was not changed by this reconciliation.
 
-`.github/workflows/web-checks.yml` now has:
+## CI results for the final candidate
 
-- `verify` job: `npm run test:mission52b` after `npm test`;
-- `auth-release-gate` / `emulator` job: `npm run test:mission52b-auth` with the Auth emulator;
-- dedicated `mission52b` job: prepares OCR, installs Chromium, builds, runs responsive, dashboard, document-loss and low-bandwidth suites, uploads `docs/mission52b/evidence/after` plus document/dashboard artifacts.
+`Fresh push and pull_request CI results for the final SHA are recorded in `INDEPENDENT-REVIEW-HANDOFF.md` after push; exact run IDs are added in the docs-only handoff commit.`
 
-`package.json` adds `test:mission52b`, `test:mission52b-responsive`, `test:mission52b-documents`, `test:mission52b-dashboard`, `test:mission52b-auth`, `test:mission52b-low-bandwidth`, `test:mission52b-localization`.
+## Not verified / limits
 
-## Not run / pending
-
-- **Firefox:** binary not installed locally and no Firefox job was added to the Mission 52B script matrix; tests were run in Chromium and desktop WebKit only.
-- **Hosted authentication / live staging:** not run; all auth evidence uses the local Auth emulator, private rebuild and synthetic data.
-- **Real devices and screen readers:** not tested.
-- **CI:** results for the exact pushed SHA and run IDs are recorded in `INDEPENDENT-REVIEW-HANDOFF.md` after the branch push.
-- **Mutation/negative release:** no staging deploy, production deploy or public release was performed.
+- **Authoritative audit reports and DOC-01/DOC-02 recovery package absent:** all 24 report-level findings `NOT VERIFIED`; DOC-01 and DOC-02 `INCOMPLETE`. No recovery evidence was fabricated.
+- **Firefox font-swap geometry:** NOT VERIFIED in Playwright Firefox because `size-adjust` on `local()` fallback faces is ignored by that engine. Firefox CLS API is also unavailable; Firefox still passed 84 geometry checks and 559 responsive checks and 819 matrix checks.
+- **Desktop WebKit on Linux** is not iOS Safari or a physical phone.
+- **Real devices and screen readers** were not tested; automated axe/keyboard checks are not manual WCAG 2.2 AA conformance.
+- **Hosted authentication/live staging** was not tested; auth evidence is local emulator/unit evidence.
+- **Protected preview / deployment protection:** recorded owner confirmation in `docs/mission48/OWNER-ACTIONS.md` (OA-01) remains the basis; no fresh Vercel/AWS API query was available. One legacy Amplify URL remains an owner follow-up and is not claimed secure. No deployment configuration was changed.
+- **Low-bandwidth benchmark** uses local Chromium CDP throttling, not real mobile hardware; see `LOW-BANDWIDTH-BENCHMARKS.md`.
+- **Human translation review** pending for 516 rows; `PENDING_HUMAN_REVIEW`. `دانشگاه` and `پوهنتون` terms remain as required and are not human-approved by tests.

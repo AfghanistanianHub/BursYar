@@ -1,5 +1,7 @@
 # Mission 52B — Low-Bandwidth Benchmarks
 
+> **UPDATED BY FINAL RECONCILIATION (2026-12-28):** CLS/font-swap layout stability is now instrumented in `verification/mission52b-stability-browser.mjs`: Chromium 186/186 pass (max CLS 0.0755, limit 0.10), WebKit 156/156 geometry pass, Firefox 84/84 geometry checks with font-swap geometry NOT VERIFIED (engine ignores `size-adjust` on `local()` fallback faces). Low-bandwidth benchmark final rerun result is in `VERIFICATION-RESULTS.md`; the “CLS not instrumented” limitation below is historical.
+
 **Date:** 2026-12-28  
 **Script:** `verification/mission52b-low-bandwidth.mjs`  
 **Baseline JSON:** `docs/mission52b/evidence/benchmarks/baseline-ede8a74.json`  

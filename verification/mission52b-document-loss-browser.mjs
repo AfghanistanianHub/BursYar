@@ -67,7 +67,7 @@ const apiUrl = `http://127.0.0.1:${api.address().port}`;
 
 const signedInAuth = uid => `
 let current={uid:${JSON.stringify(uid)},displayName:'Synthetic Student',email:'student@example.test'};const listeners=new Set();
-export function keepSignedIn(){return false;}export function setKeepSignedIn(){}
+export function keepSignedIn(){return false;}export function setKeepSignedIn(){}export function identityEndsSession(){return true;}
 export async function signIn(){current={uid:${JSON.stringify(uid)},displayName:'Synthetic Student'};for(const listener of listeners)listener(current);}
 export async function signOut(){current=null;for(const listener of listeners)listener(null);}
 export async function onAuthChange(callback){listeners.add(callback);setTimeout(()=>callback(current),0);return ()=>listeners.delete(callback);}
@@ -76,7 +76,7 @@ export async function accountAction(){throw Error();}export async function curre
 export async function recheckIdentity(){return null;}export async function getAccountCapability(){return current?{authenticated:true,enrolled:true,enrollment:'enrolled'}:{authenticated:false,enrolled:false,enrollment:'closed_pilot'};}
 `;
 const signedOutAuth = `
-export function keepSignedIn(){return false;}export function setKeepSignedIn(){}
+export function keepSignedIn(){return false;}export function setKeepSignedIn(){}export function identityEndsSession(){return true;}
 export async function signIn(){throw Object.assign(Error('Sign-in unavailable in synthetic test'),{code:'auth/operation-not-allowed'});}
 export async function signOut(){}
 export async function onAuthChange(callback){setTimeout(()=>callback(null),0);return ()=>{};}

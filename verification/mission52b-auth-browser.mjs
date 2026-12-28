@@ -310,9 +310,11 @@ scenario('RTL_EMAIL: long address stays intact and does not overflow; unverified
    email,
    {timeout: 15000}
   ).catch(() => {});
-  const text = await longState.page.evaluate(() => document.body.innerText);
-  check(text.includes(LRI) && text.includes(PDI), `${language}: long email is wrapped in Unicode LTR isolates`);
-  check(text.replaceAll(LRI, '').replaceAll(PDI, '').includes(email), `${language}: every character of the long email is present`);
+  // Firefox innerText strips bidi control characters while Chromium/WebKit keep
+  // them; inspect DOM textContent for the isolates and innerText for visible text.
+  const textState = await longState.page.evaluate(() => ({visible: document.body.innerText, dom: document.body.textContent ?? ''}));
+  check(textState.dom.includes(LRI) && textState.dom.includes(PDI), `${language}: long email is wrapped in Unicode LTR isolates`);
+  check(textState.visible.replaceAll(LRI, '').replaceAll(PDI, '').includes(email), `${language}: every character of the long email is present`);
   const overflow = await longState.page.evaluate(() => ({page: document.documentElement.scrollWidth - innerWidth, dialog: (() => { const d = document.querySelector('.account-dialog'); return d ? d.scrollWidth - d.clientWidth : 0; })()}));
   check(overflow.page <= 1 && overflow.dialog <= 1, `${language}: long email causes no viewport overflow (${JSON.stringify(overflow)})`);
   await longState.page.screenshot({path: join(outDir, `${language}-320-long-email.png`)});

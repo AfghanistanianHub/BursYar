@@ -1,5 +1,7 @@
 # Mission 52B — Authentication UX Validation
 
+> **UPDATED BY FINAL RECONCILIATION (2026-12-28):** See `AUTHENTICATION-INTEGRITY.md` and `VERIFICATION-RESULTS.md` for final auth integrity, counts and limitations. The 129-check counts below are historical; the final Mission 52B auth suite reports 130 checks per browser in Chromium and WebKit, with Firefox coverage updated for `innerText` bidi-control stripping. Hosted auth, real devices and screen readers remain unverified.
+
 **Date:** 2026-12-28  
 **Related findings:** M52-03, M52-05, M52-07, M52-08, M52-14, M52-23  
 **Related files:** `src/sign-in-action.js`, `src/auth-copy.js`, `src/auth-status.js`, `src/account-panel.js`, `src/main.js`, `src/ltr-isolate.js`, `src/mission52b-auth.css`, `verification/mission52b-auth-browser.mjs`.
