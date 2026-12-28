@@ -250,6 +250,21 @@ try {
   await page.locator('[data-action="reader-next-page"]').click();
   await expect(page.locator('.document-page-reader-status')).toHaveText('Page 3 of 19');
   await expect(page.locator('.document-page-text')).toContainText('د پاڼې درېیم متن');
+  // Edit a saved page in the reopened reader: the edit is owner-scoped, saved
+  // to the server, keeps page numbering and marks the page manual.
+  await expect(page.locator('[data-action="edit-reader-page"]')).toBeVisible();
+  await page.locator('[data-action="edit-reader-page"]').click();
+  await expect(manualDialog).toBeVisible();
+  await manualDialog.locator('textarea').fill('Saved page three manual text\nDegree: master');
+  await manualDialog.locator('button.primary-link').click();
+  await expect(manualDialog).not.toBeVisible();
+  await expect(page.locator('#documents')).not.toHaveAttribute('aria-busy', 'true', {timeout: 20000});
+  await expect(page.locator('.document-page-reader-status')).toHaveText('Page 3 of 19');
+  check('reader-saved-page-edit-text', (await page.locator('.document-page-text').textContent()).includes('Saved page three manual text'));
+  const editedDetail = documents.get(uid, nineteen.id);
+  const editedPage = editedDetail.pageProvenance.pages.find(entry => entry.page === 3);
+  check('reader-saved-page-edit-persisted', editedDetail.text.includes('Saved page three manual text') && editedDetail.pageProvenance.pages.length === 19 && editedPage?.warnings?.includes('manual_transcription') === true && editedPage?.status === 'review', JSON.stringify(editedPage));
+  check('reader-saved-page-edit-focus', await page.locator('#documents').evaluate(node => node.contains(document.activeElement) && document.activeElement !== document.body));
   await page.locator('#document-reader-page-select').selectOption('19');
   await expect(page.locator('.document-page-reader-status')).toHaveText('Page 19 of 19');
   await expect(page.locator('.document-page-text')).toContainText('Page 19: synthetic record 19');
@@ -325,6 +340,7 @@ try {
   await expect(page.locator('#documents .document-source')).toHaveCount(0, {timeout: 20000});
   await expect(page.locator('#documents')).not.toHaveAttribute('aria-busy', 'true', {timeout: 20000});
   check('manual-declaration-restored', documents.profile(uid).degree?.value === 'master' && documents.profile(uid).degree?.origin === 'user_declared' && !documents.list(uid).some(doc => doc.id === textA.id), JSON.stringify(documents.profile(uid).degree));
+  check('delete-confirm-moves-focus', await page.evaluate(() => !!document.activeElement && document.activeElement !== document.body && !!document.activeElement.closest('#documents')));
   // A stale list response that still contains the deleted record must not resurrect its card.
   state.staleListBody = JSON.stringify(beforeDeleteList);
   await page.locator('#documents [data-action="refresh-library"]').click();

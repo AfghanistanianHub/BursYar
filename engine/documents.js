@@ -20,10 +20,16 @@ export class DocumentError extends Error {constructor(status){super('Document re
 const MAX_HISTORY_ENTRIES=20;
 const MAX_HISTORY_BYTES=64*1024;
 const RESTORE_HISTORY_BYTES=256*1024;
-const DOCUMENT_SCHEMA=`PRAGMA busy_timeout=5000; PRAGMA secure_delete=ON; CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY, owner TEXT NOT NULL, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS profiles(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS personal_details(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS profile_history(owner TEXT NOT NULL,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS majority_transfers(source_owner TEXT PRIMARY KEY,target_owner TEXT NOT NULL, transferred_at TEXT NOT NULL); CREATE TABLE IF NOT EXISTS ai_consent(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS plans(owner TEXT NOT NULL,id TEXT NOT NULL,version INTEGER NOT NULL,updated_at TEXT NOT NULL,deleted INTEGER NOT NULL DEFAULT 0,request_id TEXT,data TEXT,PRIMARY KEY(owner,id)); CREATE TABLE IF NOT EXISTS plan_meta(owner TEXT PRIMARY KEY, pruned_through TEXT, erased_at TEXT); CREATE TABLE IF NOT EXISTS saved_scholarships(owner TEXT PRIMARY KEY,version INTEGER NOT NULL,updated_at TEXT NOT NULL,request_id TEXT,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS document_tombstones(owner TEXT NOT NULL,id TEXT NOT NULL,request_id TEXT,deleted_at TEXT NOT NULL,PRIMARY KEY(owner,id));`;
+const DOCUMENT_SCHEMA=`PRAGMA busy_timeout=5000; PRAGMA secure_delete=ON; CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY, owner TEXT NOT NULL, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS profiles(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS personal_details(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS profile_history(owner TEXT NOT NULL,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS majority_transfers(source_owner TEXT PRIMARY KEY,target_owner TEXT NOT NULL, transferred_at TEXT NOT NULL); CREATE TABLE IF NOT EXISTS ai_consent(owner TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS plans(owner TEXT NOT NULL,id TEXT NOT NULL,version INTEGER NOT NULL,updated_at TEXT NOT NULL,deleted INTEGER NOT NULL DEFAULT 0,request_id TEXT,data TEXT,PRIMARY KEY(owner,id)); CREATE TABLE IF NOT EXISTS plan_meta(owner TEXT PRIMARY KEY, pruned_through TEXT, erased_at TEXT); CREATE TABLE IF NOT EXISTS saved_scholarships(owner TEXT PRIMARY KEY,version INTEGER NOT NULL,updated_at TEXT NOT NULL,request_id TEXT,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS document_tombstones(owner TEXT NOT NULL,id TEXT NOT NULL,request_id TEXT,deleted_at TEXT NOT NULL,PRIMARY KEY(owner,id)); CREATE TABLE IF NOT EXISTS document_request_tombstones(owner TEXT NOT NULL,request_id TEXT NOT NULL,PRIMARY KEY(owner,request_id));`;
 const OCR_LANGUAGES=['auto','eng','fas','pus','mixed'];
 const PAGE_STATUSES=['ok','review'];
 const MAX_DOCUMENT_TOMBSTONES=50;
+// Request-key tombstones are separate from the 50 metadata tombstones above:
+// pruning an old document tombstone must not make its upload key usable again.
+// Five thousand compact UUID keys stay far below the snapshot ceiling and cover
+// more than a lifetime of deletes for one account.
+const MAX_DOCUMENT_REQUEST_TOMBSTONES=5000;
+const MAX_PAGE_PROVENANCE_BYTES=32768;
 const MAX_SAVED_SCHOLARSHIPS=100;
 // TXT stays at the original 12 KB cap. Locally extracted PDF/image text is
 // bounded separately so multi-page academic documents can be reviewed without
@@ -65,7 +71,7 @@ function normalizePageProvenance(input,textLength){
    ...(entry.unreadable!==undefined?{unreadable:entry.unreadable}:{})});
  }
  if(normalized.length&&(normalized[0].start!==0||previousEnd!==textLength))throw new DocumentError(400);
- if(JSON.stringify({pageCount,selectedPages,partial,pages:normalized}).length>8192)throw new DocumentError(400);
+ if(JSON.stringify({pageCount,selectedPages,partial,pages:normalized}).length>MAX_PAGE_PROVENANCE_BYTES)throw new DocumentError(400);
  return {pageCount,selectedPages:[...selectedPages],partial,pages:normalized};
 }
 // Line numbers the student changed before saving. Like the extraction method it
@@ -140,7 +146,7 @@ export class DocumentStore {
   if(typeof planMeta!=='object'||Array.isArray(planMeta)||!stamp(planMeta.prunedThrough??null)||!stamp(planMeta.erasedAt??null))throw new DocumentError(503);
   const owner=this.owner(uid);
   // Validate the entire untrusted snapshot before mutating the request-scoped store.
-  let documents,profile,history,plans,personalDetails,aiConsent,savedScholarships=null,documentTombstones=[];
+  let documents,profile,history,plans,personalDetails,aiConsent,savedScholarships=null,documentTombstones=[],documentRequestTombstones=[];
   try{
    documents=state.documents.map(row=>{
     if(!row||typeof row.id!=='string'||!/^[a-f0-9-]{36}$/.test(row.id)||typeof row.data!=='string'||Buffer.byteLength(row.data)>131072)throw Error('Invalid document');
@@ -157,6 +163,8 @@ export class DocumentStore {
     return {id:row.id,requestId:row.requestId??null,deletedAt:row.deletedAt};
    });
    if(documentTombstones.length>MAX_DOCUMENT_TOMBSTONES||new Set(documentTombstones.map(row=>row.id)).size!==documentTombstones.length)throw Error('Invalid document tombstone');
+   documentRequestTombstones=state.documentRequestTombstones===undefined?[]:state.documentRequestTombstones;
+   if(!Array.isArray(documentRequestTombstones)||documentRequestTombstones.length>MAX_DOCUMENT_REQUEST_TOMBSTONES||!documentRequestTombstones.every(requestId=>typeof requestId==='string'&&/^[a-f0-9-]{36}$/.test(requestId))||new Set(documentRequestTombstones).size!==documentRequestTombstones.length)throw Error('Invalid document request tombstone');
    profile=state.profile===null?null:JSON.parse(state.profile);
    if(profile!==null&&(!profile||typeof profile!=='object'||Array.isArray(profile)))throw Error('Invalid profile');
    personalDetails=validatePersonalDetails(state.personalDetails===undefined?{}:state.personalDetails);
@@ -184,6 +192,8 @@ export class DocumentStore {
   try{
    for(const row of documents)this.db.prepare('INSERT INTO documents VALUES(?,?,?)').run(row.id,owner,row.data);
    for(const row of documentTombstones)this.db.prepare('INSERT INTO document_tombstones VALUES(?,?,?,?)').run(owner,row.id,row.requestId,row.deletedAt);
+   for(const requestId of documentRequestTombstones)this.db.prepare('INSERT OR IGNORE INTO document_request_tombstones VALUES(?,?)').run(owner,requestId);
+   for(const row of documentTombstones)if(row.requestId)this.db.prepare('INSERT OR IGNORE INTO document_request_tombstones VALUES(?,?)').run(owner,row.requestId);
    if(profile!==null)this.db.prepare('INSERT INTO profiles VALUES(?,?)').run(owner,state.profile);
    if(Object.keys(personalDetails).length)this.db.prepare('INSERT INTO personal_details VALUES(?,?)').run(owner,JSON.stringify(personalDetails));
    if(aiConsent)this.db.prepare('INSERT INTO ai_consent VALUES(?,?)').run(owner,JSON.stringify(aiConsent));
@@ -200,7 +210,7 @@ export class DocumentStore {
    throw new DocumentError(503);
   }
  }
- snapshot(uid){const owner=this.owner(uid),personalDetails=this.personalDetails(uid),aiConsent=this.aiConsent(uid),savedRow=this.savedRow(owner);return {documents:this.db.prepare('SELECT id,data FROM documents WHERE owner=? ORDER BY rowid').all(owner).map(r=>({...r})),profile:this.db.prepare('SELECT data FROM profiles WHERE owner=?').get(owner)?.data??null,history:this.db.prepare('SELECT data FROM profile_history WHERE owner=? ORDER BY rowid').all(owner).map(r=>r.data),...(Object.keys(personalDetails).length?{personalDetails}:{}),...(aiConsent?{aiConsent}:{}),plans:this.planRows(owner).map(row=>({id:row.id,version:row.version,updatedAt:row.updated_at,deleted:!!row.deleted,requestId:row.request_id??null,record:row.data?JSON.parse(row.data):null})),planMeta:this.planMeta(owner),...(savedRow?{savedScholarships:{version:savedRow.version,updatedAt:savedRow.updated_at,requestId:savedRow.request_id??null,ids:JSON.parse(savedRow.data)}}:{}),documentTombstones:this.db.prepare('SELECT id,request_id,deleted_at FROM document_tombstones WHERE owner=? ORDER BY deleted_at ASC,id ASC').all(owner).map(row=>({id:row.id,requestId:row.request_id??null,deletedAt:row.deleted_at}))};}
+ snapshot(uid){const owner=this.owner(uid),personalDetails=this.personalDetails(uid),aiConsent=this.aiConsent(uid),savedRow=this.savedRow(owner);return {documents:this.db.prepare('SELECT id,data FROM documents WHERE owner=? ORDER BY rowid').all(owner).map(r=>({...r})),profile:this.db.prepare('SELECT data FROM profiles WHERE owner=?').get(owner)?.data??null,history:this.db.prepare('SELECT data FROM profile_history WHERE owner=? ORDER BY rowid').all(owner).map(r=>r.data),...(Object.keys(personalDetails).length?{personalDetails}:{}),...(aiConsent?{aiConsent}:{}),plans:this.planRows(owner).map(row=>({id:row.id,version:row.version,updatedAt:row.updated_at,deleted:!!row.deleted,requestId:row.request_id??null,record:row.data?JSON.parse(row.data):null})),planMeta:this.planMeta(owner),...(savedRow?{savedScholarships:{version:savedRow.version,updatedAt:savedRow.updated_at,requestId:savedRow.request_id??null,ids:JSON.parse(savedRow.data)}}:{}),documentTombstones:this.db.prepare('SELECT id,request_id,deleted_at FROM document_tombstones WHERE owner=? ORDER BY deleted_at ASC,id ASC').all(owner).map(row=>({id:row.id,requestId:row.request_id??null,deletedAt:row.deleted_at})),documentRequestTombstones:this.db.prepare('SELECT request_id FROM document_request_tombstones WHERE owner=? ORDER BY rowid ASC').all(owner).map(row=>row.request_id)};}
  // The owner's download also holds the earlier profile versions that are kept.
  // A family member's does not: those are values the student replaced.
  export(uid,{includePersonalDetails=true}={}){const profileHistory=includePersonalDetails?this.db.prepare('SELECT data FROM profile_history WHERE owner=? ORDER BY rowid').all(this.owner(uid)).map(row=>JSON.parse(row.data)):[],personalDetails=includePersonalDetails?this.personalDetails(uid):{},aiConsent=this.aiConsent(uid);return {profile:this.profile(uid),...(profileHistory.length?{profileHistory}:{}),...(Object.keys(personalDetails).length?{personalDetails}:{}),...(aiConsent?{aiConsent}:{}),documents:this.list(uid).map(d=>this.get(uid,d.id)),plans:this.exportPlans(uid),...(this.savedScholarships(uid).ids.length?{savedScholarships:this.savedScholarships(uid).ids}:{}),issuerAuthenticated:false};}
@@ -258,7 +268,7 @@ export class DocumentStore {
     }
     // A deleted document must not return through a stale lost-response retry
     // that still carries the old idempotency key.
-    if(this.db.prepare('SELECT 1 FROM document_tombstones WHERE owner=? AND request_id=?').get(owner,input.requestId))throw new DocumentError(409);
+    if(this.db.prepare('SELECT 1 FROM document_tombstones WHERE owner=? AND request_id=?').get(owner,input.requestId)||this.db.prepare('SELECT 1 FROM document_request_tombstones WHERE owner=? AND request_id=?').get(owner,input.requestId))throw new DocumentError(409);
    }
    // An identical upload is kept as its own consent event, but it is marked so the
    // reader and the library can say a copy already exists: ten silent duplicates
@@ -270,6 +280,69 @@ export class DocumentStore {
    }
    if(this.db.prepare('SELECT count(*) AS n FROM documents WHERE owner=?').get(owner).n>=10)throw new DocumentError(429);this.db.prepare('INSERT INTO documents VALUES(?,?,?)').run(id,owner,JSON.stringify(record));this.db.exec('COMMIT');}catch(e){rollBack(this.db);throw e;}
   return record;
+ }
+ // Manual transcription of one saved page before review. Replaces only that
+ // page's text, keeps all other page offsets valid, and re-extracts pending
+ // claims with the changed lines marked as the student's own statement.
+ updatePage(uid,id,input){
+  this.assertWritable(uid);
+  if(!input||typeof input!=='object'||Array.isArray(input)||!Number.isInteger(input.page)||input.page<1||input.page>MAX_PDF_PAGES||typeof input.text!=='string'||!input.text.trim()||/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffd]/u.test(input.text))throw new DocumentError(400);
+  this.db.exec('BEGIN IMMEDIATE');
+  try{
+   this.assertWritable(uid);
+   const owner=this.owner(uid),record=this.get(uid,id);
+   if(record.reviewedAt||(Array.isArray(record.mapping)&&record.mapping.length))throw new DocumentError(409);
+   let updatedText,pages=null,startOffset=0;
+   if(record.pageProvenance&&Array.isArray(record.pageProvenance.pages)&&record.pageProvenance.pages.length){
+    const found=record.pageProvenance.pages.find(entry=>entry.page===input.page);
+    if(!found)throw new DocumentError(404);
+    updatedText=record.text.slice(0,found.start)+input.text+record.text.slice(found.end);
+    if(Buffer.byteLength(updatedText)>MAX_EXTRACTED_TEXT_BYTES)throw new DocumentError(400);
+    let cursor=0;
+    pages=record.pageProvenance.pages.map((entry,index)=>{
+     if(index) cursor+=1;
+     const chars=entry.page===input.page?input.text.length:entry.chars;
+     const next={...entry,chars,start:cursor,end:cursor+chars};
+     if(entry.page===input.page){
+      next.status='review';delete next.confidence;delete next.unreadable;
+      next.warnings=[...new Set([...(Array.isArray(entry.warnings)?entry.warnings.filter(code=>code!=='ocr_unreadable'&&code!=='ocr_content_rejected'):[]),'manual_transcription'])];
+     }
+     cursor=next.end;return next;
+    });
+    if(cursor!==updatedText.length)throw new DocumentError(400);
+    startOffset=found.start;
+   }else{
+    if(input.page!==1)throw new DocumentError(404);
+    updatedText=input.text;
+    if(Buffer.byteLength(updatedText)>MAX_EXTRACTED_TEXT_BYTES)throw new DocumentError(400);
+   }
+   const lineAt=offset=>updatedText.slice(0,offset).split('\n').length-1;
+   const editedLines=new Set();
+   for(let line=lineAt(startOffset);line<=lineAt(startOffset+input.text.length-1);line+=1)editedLines.add(line);
+   const pageProvenance=pages?{...record.pageProvenance,pages}:null;
+   const claims=[];
+   for(const claim of extractAcademicClaims(updatedText)){
+    const sourcePage=pageProvenance?sourcePageAt(pageProvenance,claim.start):undefined;
+    const {start,...rest}=claim;
+    const sourceEntry=sourcePage===undefined?null:pages.find(page=>page.page===sourcePage);
+    const readFromImage=record.extractionMethod==='local_image_ocr'||(record.extractionMethod==='local_pdf_text_or_ocr'&&!pageProvenance)||sourceEntry?.method==='ocr';
+    const studentEdited=editedLines.has(lineAt(start));
+    claims.push({...rest,...(studentEdited?{studentEdited:true}:{}),...(sourcePage===undefined?{}:{sourcePage}),...(readFromImage?{readFromImage:true}:{})});
+   }
+   const duplicate=claims.some((claim,index)=>claims.findIndex(other=>other.field===claim.field)!==index);
+   record.text=updatedText;
+   record.sha256=createHash('sha256').update(updatedText).digest('hex');
+   if(pageProvenance)record.pageProvenance=pageProvenance;
+   record.consistency=duplicate?'discrepancy_requires_review':'not_assessed';
+   record.pending=duplicate?[]:prepareClaims(id,claims);
+   delete record.duplicateOf;
+   for(const row of this.db.prepare('SELECT data FROM documents WHERE owner=? AND id<>?').all(owner,id)){
+    const other=JSON.parse(row.data);const otherMethod=other.extractionMethod==='bounded_text_parser'?'utf8_text':other.extractionMethod;
+    if(other.sha256===record.sha256&&otherMethod===record.extractionMethod){record.duplicateOf=other.id;break;}
+   }
+   this.db.prepare('UPDATE documents SET data=? WHERE id=? AND owner=?').run(JSON.stringify(record),id,owner);
+   this.db.exec('COMMIT');return record;
+  }catch(e){rollBack(this.db);throw e;}
  }
  get(uid,id){
   if(typeof id!=='string'||!/^[a-f0-9-]{36}$/.test(id))throw new DocumentError(404);
@@ -502,6 +575,8 @@ export class DocumentStore {
    // Retain a bounded tombstone for the deleted document's upload key, so a
    // stale lost-response retry cannot recreate what the student deleted.
    this.db.prepare('INSERT INTO document_tombstones VALUES(?,?,?,?) ON CONFLICT(owner,id) DO UPDATE SET request_id=excluded.request_id,deleted_at=excluded.deleted_at').run(owner,id,deleted.requestId??null,now);
+   if(deleted.requestId)this.db.prepare('INSERT OR IGNORE INTO document_request_tombstones VALUES(?,?)').run(owner,deleted.requestId);
+   this.trimDocumentRequestTombstones(owner);
    const tombstones=this.db.prepare('SELECT id FROM document_tombstones WHERE owner=? ORDER BY deleted_at DESC,id DESC').all(owner);
    for(const row of tombstones.slice(MAX_DOCUMENT_TOMBSTONES))this.db.prepare('DELETE FROM document_tombstones WHERE owner=? AND id=?').run(owner,row.id);
    this.db.exec('COMMIT');return {deleted:true,removedFields,restoredFields};
@@ -527,6 +602,10 @@ export class DocumentStore {
  }
  // Keep the newest edit-history entries that fit both budgets. The oldest
  // entries are dropped first; nothing outside this owner is touched.
+ trimDocumentRequestTombstones(owner){
+  const rows=this.db.prepare('SELECT request_id FROM document_request_tombstones WHERE owner=? ORDER BY rowid DESC').all(owner);
+  for(const row of rows.slice(MAX_DOCUMENT_REQUEST_TOMBSTONES))this.db.prepare('DELETE FROM document_request_tombstones WHERE owner=? AND request_id=?').run(owner,row.request_id);
+ }
  trimProfileHistory(owner){
   const rows=this.db.prepare('SELECT rowid AS id,LENGTH(CAST(data AS BLOB)) AS bytes FROM profile_history WHERE owner=? ORDER BY rowid DESC').all(owner);
   let total=0;const drop=[];
@@ -697,9 +776,14 @@ export class DocumentStore {
    // old tab cannot silently recreate a document with a stale retry key.
    for(const row of this.db.prepare('SELECT data FROM documents WHERE owner=?').all(owner)){
     const doc=JSON.parse(row.data);
-    if(doc.requestId)this.db.prepare('INSERT INTO document_tombstones VALUES(?,?,?,?) ON CONFLICT(owner,id) DO UPDATE SET request_id=excluded.request_id,deleted_at=excluded.deleted_at').run(owner,doc.id,doc.requestId,now);
+    if(doc.requestId){
+     this.db.prepare('INSERT INTO document_tombstones VALUES(?,?,?,?) ON CONFLICT(owner,id) DO UPDATE SET request_id=excluded.request_id,deleted_at=excluded.deleted_at').run(owner,doc.id,doc.requestId,now);
+     this.db.prepare('INSERT OR IGNORE INTO document_request_tombstones VALUES(?,?)').run(owner,doc.requestId);
+    }
    }
+   this.db.prepare('INSERT OR IGNORE INTO document_request_tombstones SELECT owner,request_id FROM document_tombstones WHERE owner=? AND request_id IS NOT NULL').run(owner);
    for(const table of ['documents','profiles','personal_details','ai_consent','profile_history','plans','saved_scholarships'])this.db.prepare(`DELETE FROM ${table} WHERE owner=?`).run(owner);
+   this.trimDocumentRequestTombstones(owner);
    const tombstones=this.db.prepare('SELECT id FROM document_tombstones WHERE owner=? ORDER BY deleted_at DESC,id DESC').all(owner);
    for(const row of tombstones.slice(MAX_DOCUMENT_TOMBSTONES))this.db.prepare('DELETE FROM document_tombstones WHERE owner=? AND id=?').run(owner,row.id);
    // The erasure becomes a watermark, so a device that still holds a copy of

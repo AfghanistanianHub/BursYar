@@ -610,7 +610,7 @@ export function mountDocuments(root,language='en'){
  const help=element('details');help.className='document-format';element('summary',t.formatTitle,help);element('p',t.formatNote,help);
  element('p',t.loader,help);
  const example=element('pre','Degree: bachelor\nGPA: 3.4/4\nTOEFL iBT: overall=100; listening=25; reading=25; writing=25; speaking=25',help);example.dir='ltr';example.lang='en';
- let pendingMethod=null,pendingProvenance=null,pendingOriginalText=null,pendingOcrLanguage=null,extractedText=null,reviewPages=[],reviewPageIndex=0,selectionRevision=0,extractionController=null,retainedPreview=null,overridePage=null;
+ let pendingMethod=null,pendingProvenance=null,pendingOriginalText=null,pendingOcrLanguage=null,extractedText=null,reviewPages=[],reviewPageIndex=0,selectionRevision=0,extractionController=null,retainedPreview=null,overridePage=null,readerInitialPage=null;
  const extractionMode=()=>highRadio.checked?'high':'standard';
  const clearPreview=()=>{hideRecovery();selectionRevision++;pendingMethod=null;pendingProvenance=null;pendingOriginalText=null;pendingOcrLanguage=null;extractedText=null;reviewPages=[];reviewPageIndex=0;retainedPreview=null;overridePage=null;overrideSelect.value='';overrideButton.disabled=true;previewText.value='';preview.hidden=true;previewProvenance.hidden=true;previewProvenance.textContent='';reviewReprocessStatus.textContent='';closeEnlarge();renderReview();setDocumentStage('upload');extractionController?.abort();};
    previewCancel.addEventListener('click',clearPreview);
@@ -728,10 +728,19 @@ export function mountDocuments(root,language='en'){
   focusReader(review);
  };
  let deleteDialogItem=null,deleteDialogConfirm=null,deleteDialogReturnFocus=null;
- const closeDeleteDialog=()=>{
+ const closeDeleteDialog=({restoreFocus=true}={})=>{
   deleteDialogItem=null;deleteDialogConfirm=null;
   if(typeof deleteDialog.close==='function'&&deleteDialog.open)deleteDialog.close();else deleteDialog.removeAttribute('open');
-  const target=deleteDialogReturnFocus;deleteDialogReturnFocus=null;if(target?.isConnected)target.focus();
+  const target=deleteDialogReturnFocus;deleteDialogReturnFocus=null;if(restoreFocus&&target?.isConnected)target.focus();
+ };
+ // After a confirmed delete the old card is gone, so focus moves to the next
+ // available card or to the remaining library controls instead of the body.
+ const focusAfterDelete=()=>{
+  const next=libraryList.querySelector('button[data-action="open-document-item"]:not(:disabled)');
+  if(next){next.focus({preventScroll:true});return;}
+  if(!chooser.disabled){chooser.focus({preventScroll:true});return;}
+  const heading=content.querySelector('#document-reader-heading');if(heading){heading.focus({preventScroll:true});return;}
+  const libraryHeading=library.querySelector('legend');if(libraryHeading){libraryHeading.tabIndex=-1;libraryHeading.focus({preventScroll:true});}
  };
  const openDeleteDialog=(item,onConfirm)=>{
   deleteDialogItem=item;deleteDialogConfirm=onConfirm;deleteDialogReturnFocus=document.activeElement;
@@ -758,7 +767,7 @@ export function mountDocuments(root,language='en'){
  deleteConfirm.addEventListener('click',async()=>{
   const item=deleteDialogItem,run=deleteDialogConfirm;
   if(!item||!run)return;
-  deleteConfirm.disabled=true;closeDeleteDialog();
+  deleteConfirm.disabled=true;closeDeleteDialog({restoreFocus:false});
   await run(item);
  });
  libraryList.addEventListener('click',event=>{
@@ -767,12 +776,15 @@ export function mountDocuments(root,language='en'){
   const action=button.dataset.action;
   if(action==='open-document-item')busy(async()=>{chooser.value=item.id;await openDocument(item.id);});
   else if(action==='review-document-item')busy(async()=>{chooser.value=item.id;await openDocument(item.id,{review:true});});
-  else if(action==='delete-document-item')openDeleteDialog(item,async target=>busy(async()=>{
-   await api('/api/documents/'+encodeURIComponent(target.id),'DELETE');
-   deletedDocumentIds.add(target.id);
-   if(current?.id===target.id){current=null;content.replaceChildren();setDocumentStage('upload');}
-   publish(await api('/api/profile'));status.textContent=t.deleted;await refreshLibrary();
-  }));
+  else if(action==='delete-document-item')openDeleteDialog(item,async target=>{
+   await busy(async()=>{
+    await api('/api/documents/'+encodeURIComponent(target.id),'DELETE');
+    deletedDocumentIds.add(target.id);
+    if(current?.id===target.id){current=null;content.replaceChildren();setDocumentStage('upload');}
+    publish(await api('/api/profile'));status.textContent=t.deleted;await refreshLibrary();
+   });
+   focusAfterDelete();
+  });
  });
  pendingOpeners.set(root,()=>{
   if(pendingId)busy(async()=>{
@@ -938,30 +950,46 @@ export function mountDocuments(root,language='en'){
   reviewManual.hidden=!reviewable;
   reviewManual.disabled=!reviewable||section.getAttribute('aria-busy')==='true';
  }
- let manualPageNumber=null;
+ let manualPageNumber=null,manualSavedDoc=null,manualReturnFocus=null;
+ function openManualDialog(){manualReturnFocus=document.activeElement;manualError.textContent='';manualSave.disabled=false;if(typeof manualDialog.showModal==='function'){try{manualDialog.showModal();}catch{manualDialog.setAttribute('open','');}}else manualDialog.setAttribute('open','');manualText.focus();}
  function openManualPageDialog(){
   if(!pendingMethod||(pendingMethod!=='local_pdf_text_or_ocr'&&pendingMethod!=='local_image_ocr'))return;
   if(section.getAttribute('aria-busy')==='true')return;
   const target=reviewPages[reviewPageIndex];if(!target)return;
-  manualPageNumber=target.page;
+  manualPageNumber=target.page;manualSavedDoc=null;
   manualTitle.textContent=replaceCopyTokens(t.reviewManualPageTitle,{page:localizedNumber(language,target.page)});
-  manualText.value=target.text??'';manualError.textContent='';manualSave.disabled=false;
-  if(typeof manualDialog.showModal==='function'){try{manualDialog.showModal();}catch{manualDialog.setAttribute('open','');}}else manualDialog.setAttribute('open','');
-  manualText.focus();
+  manualText.value=target.text??'';openManualDialog();
+ }
+ function openSavedPageDialog(doc,entry){
+  if(section.getAttribute('aria-busy')==='true')return;
+  manualPageNumber=entry.page;manualSavedDoc=doc;
+  manualTitle.textContent=replaceCopyTokens(t.reviewManualPageTitle,{page:localizedNumber(language,entry.page)});
+  manualText.value=entry.text??'';openManualDialog();
  }
  function closeManualPageDialog(){
-  manualPageNumber=null;
+  manualPageNumber=null;manualSavedDoc=null;
   if(typeof manualDialog.close==='function'&&manualDialog.open)manualDialog.close();else manualDialog.removeAttribute('open');
-  if(section.isConnected&&!preview.hidden)reviewManual.focus?.({preventScroll:true});
+  const target=manualReturnFocus;manualReturnFocus=null;
+  if(target?.isConnected)target.focus?.({preventScroll:true});
+  else if(section.isConnected&&!preview.hidden)reviewManual.focus?.({preventScroll:true});
  }
  manualCancel.addEventListener('click',closeManualPageDialog);
  manualDialog.addEventListener('cancel',event=>{event.preventDefault();closeManualPageDialog();});
  manualDialog.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();closeManualPageDialog();}});
  manualSave.addEventListener('click',()=>{
   if(section.getAttribute('aria-busy')==='true')return;
-  const target=reviewPages[reviewPageIndex];if(!target||target.page!==manualPageNumber)return;
   const newText=manualText.value;
   if(!newText.trim()){manualError.textContent=t.reviewManualEmpty;manualText.focus();return;}
+  if(manualSavedDoc){
+   const doc=manualSavedDoc,page=manualPageNumber;closeManualPageDialog();
+   void busy(async()=>{
+    const updated=await api('/api/documents/'+encodeURIComponent(doc.id)+'/page','POST',{page,text:newText});
+    if(current?.id===doc.id){current=updated;readerInitialPage=page;show(updated);content.querySelector('#document-reader-heading')?.focus?.({preventScroll:true});}
+    await refreshLibrary();
+   });
+   return;
+  }
+  const target=reviewPages[reviewPageIndex];if(!target||target.page!==manualPageNumber)return;
   const pageNumber=target.page;closeManualPageDialog();
   if(!pendingMethod||(pendingMethod!=='local_pdf_text_or_ocr'&&pendingMethod!=='local_image_ocr'))return;
   const photo=pendingMethod==='local_image_ocr'&&pendingOriginalText!==null;
@@ -1145,6 +1173,9 @@ export function mountDocuments(root,language='en'){
   const pageText=element('pre','',pageTextColumn);pageText.className='document-page-text';pageText.dir='auto';pageText.tabIndex=0;
   const pageEmptyNote=element('p',t.readerPageEmpty,pageTextColumn);pageEmptyNote.className='document-page-empty';
   const pageProvenanceNote=element('p','',pageTextColumn);pageProvenanceNote.className='document-page-provenance-line';
+  const canEditSavedPage=!doc.reviewedAt&&!(Array.isArray(doc.mapping)&&doc.mapping.length);
+  const editReaderPage=element('button',t.reviewManualPage,pageTextColumn);editReaderPage.type='button';editReaderPage.className='primary-link secondary document-reader-edit';editReaderPage.dataset.action='edit-reader-page';editReaderPage.hidden=!canEditSavedPage;
+  editReaderPage.addEventListener('click',()=>{const entry=readerPages.find(item=>item.page===readerShownPage);if(entry)openSavedPageDialog(doc,entry);});
   let readerPageIndex=0,readerShownPage=readerPages[0]?.page??1;
   const captionForReader=entry=>{const label=replaceCopyTokens(t.readerPageOf,{page:readerNumber.format(entry.page),total:readerNumber.format(totalPageCount)});const mode=entry.method==='ocr'?t.pageModeOcr:t.pageModeText;const confidence=typeof entry.confidence==='number'&&Number.isFinite(entry.confidence)?` · ${replaceCopyTokens(t.reviewConfidence,{percent:readerNumber.format(Math.round(entry.confidence))})}`:'';return `${t.reviewOriginal} · ${label} · ${mode}${confidence}${pageUncertain(entry)?` · ${t.reviewNeedsCheck}`:''}`;};
   const renderReaderPreview=pageNumber=>{
@@ -1176,7 +1207,9 @@ export function mountDocuments(root,language='en'){
   pagePrev.addEventListener('click',()=>{if(readerPageIndex>0)renderReaderPreview(readerPages[readerPageIndex-1].page);});
   pageNext.addEventListener('click',()=>{if(readerPageIndex<readerPages.length-1)renderReaderPreview(readerPages[readerPageIndex+1].page);});
   pageSelect.addEventListener('change',()=>renderReaderPreview(Number(pageSelect.value)));
-  renderReaderPreview(readerPages[0]?.page??1);
+  const initialPage=readerInitialPage&&readerPages.some(entry=>entry.page===readerInitialPage)?readerInitialPage:(readerPages[0]?.page??1);
+  readerInitialPage=null;
+  renderReaderPreview(initialPage);
   // Keep the review page selected for the first awaiting claim when this is an
   // unreviewed document, so the preview and claim point at the same page.
   if(!doc.reviewedAt&&retainedPageMap.size){const matchingClaim=(Array.isArray(doc.pending)?doc.pending:[]).find(claim=>retainedPageMap.has(claim.sourcePage));if(matchingClaim)renderReaderPreview(matchingClaim.sourcePage);}
@@ -1264,9 +1297,12 @@ export function mountDocuments(root,language='en'){
   });
   const remove=element('button',t.remove,content);remove.type='button';remove.className='text-button danger';remove.dataset.action='delete-document';
   remove.addEventListener('click',()=>{
-   openDeleteDialog({id:doc.id,title:documentHeading(doc.text),uploadedAt:doc.uploadedAt},async()=>busy(async()=>{
-    await api(`/api/documents/${doc.id}`,'DELETE');deletedDocumentIds.add(doc.id);current=null;retainedPreview=null;closeEnlarge();content.replaceChildren();publish(await api('/api/profile'));status.textContent=t.deleted;/* An empty reader must not keep claiming the review stage is current. */setDocumentStage('upload');await refreshLibrary();
-   }));
+   openDeleteDialog({id:doc.id,title:documentHeading(doc.text),uploadedAt:doc.uploadedAt},async()=>{
+    await busy(async()=>{
+     await api(`/api/documents/${doc.id}`,'DELETE');deletedDocumentIds.add(doc.id);current=null;retainedPreview=null;closeEnlarge();content.replaceChildren();publish(await api('/api/profile'));status.textContent=t.deleted;/* An empty reader must not keep claiming the review stage is current. */setDocumentStage('upload');await refreshLibrary();
+    });
+    focusAfterDelete();
+   });
   });
   // The reader can render while the enclosing save/open operation still refreshes
   // the library. Keep its controls disabled until that operation releases the

@@ -164,6 +164,97 @@ test('DOC-02 list and get preserve document title, page count, OCR language, pag
   assert.throws(() => store.upload('owner-g', {consent: true, mime: 'text/plain', text: 'Degree: bachelor', ocrLanguage: 'fra'}), error => error.status === 400);
 }));
 
+test('DOC-02 a 50-page PDF with full page warnings, language and confidence stays within the provenance limit', () => withStore(store => {
+  const built = pdfProvenance(50, {
+    page(page) {
+      return {
+        confidence: 87.5,
+        status: page % 3 ? 'review' : 'ok',
+        warnings: Array.from({length: 5}, (_, index) => `low_confidence_segment_${String(index).padStart(2, '0')}`),
+        language: page % 2 ? 'eng' : 'pus'
+      };
+    }
+  });
+  assert.ok(JSON.stringify(built.pageProvenance).length > 8192, 'the fixture is larger than the old 8192-byte cap');
+  const doc = store.upload('owner-p', {
+    consent: true,
+    mime: 'text/plain',
+    text: built.text,
+    extractionMethod: 'local_pdf_text_or_ocr',
+    ocrLanguage: 'mixed',
+    pageProvenance: built.pageProvenance
+  });
+  const detail = store.get('owner-p', doc.id);
+  assert.equal(detail.pageProvenance.pages.length, 50);
+  assert.equal(detail.pageProvenance.pages[49].warnings.length, 5);
+  const dir = mkdtempSync(join(tmpdir(), 'bursyar-doc-copy-'));
+  const copy = new DocumentStore(join(dir, 'copy.db'));
+  try {
+    copy.restore('owner-p', store.snapshot('owner-p'));
+    assert.equal(copy.get('owner-p', doc.id).pageProvenance.pages.length, 50);
+  } finally { copy.close(); rmSync(dir, {recursive: true, force: true}); }
+}));
+
+test('DOC-01 stale upload retries stay blocked after the 50 metadata tombstones are pruned', () => withStore(store => {
+  const key = index => `00000000-0000-4000-8000-${index.toString(16).padStart(12, '0')}`;
+  for (let index = 0; index < 60; index += 1) {
+    const doc = store.upload('owner-t', {consent: true, mime: 'text/plain', text: `GPA: 3.${index % 10}/4`, requestId: key(index)});
+    store.delete('owner-t', doc.id);
+  }
+  const snapshot = store.snapshot('owner-t');
+  assert.equal(snapshot.documentTombstones.length, 50);
+  assert.equal(snapshot.documentRequestTombstones.length, 60);
+  assert.throws(() => store.upload('owner-t', {consent: true, mime: 'text/plain', text: 'GPA: 3.0/4', requestId: key(0)}), error => error.status === 409);
+  assert.throws(() => store.upload('owner-t', {consent: true, mime: 'text/plain', text: 'GPA: 3.59/4', requestId: key(59)}), error => error.status === 409);
+  const dir = mkdtempSync(join(tmpdir(), 'bursyar-doc-copy-'));
+  const copy = new DocumentStore(join(dir, 'copy.db'));
+  try {
+    copy.restore('owner-t', snapshot);
+    assert.throws(() => copy.upload('owner-t', {consent: true, mime: 'text/plain', text: 'GPA: 3.0/4', requestId: key(0)}), error => error.status === 409);
+    copy.eraseOwner('owner-t');
+    assert.throws(() => copy.upload('owner-t', {consent: true, mime: 'text/plain', text: 'GPA: 3.0/4', requestId: key(0)}), error => error.status === 409);
+    assert.equal(copy.upload('owner-t', {consent: true, mime: 'text/plain', text: 'GPA: 3.0/4', requestId: key(60)}).id.length, 36);
+  } finally { copy.close(); rmSync(dir, {recursive: true, force: true}); }
+}));
+
+test('DOC-02 saved-page manual transcription replaces one page and keeps other page provenance', () => withStore(store => {
+  const text = 'Degree: bachelor\nGPA: 3.2/4';
+  const pageProvenance = {
+    pageCount: 2,
+    selectedPages: [1, 2],
+    partial: false,
+    pages: [
+      {page: 1, method: 'text', chars: 16, start: 0, end: 16},
+      {page: 2, method: 'ocr', chars: 10, start: 17, end: 27}
+    ]
+  };
+  const doc = store.upload('owner-r', {consent: true, mime: 'text/plain', text, extractionMethod: 'local_pdf_text_or_ocr', pageProvenance});
+  assert.throws(() => store.updatePage('owner-other', doc.id, {page: 2, text: 'GPA: 3.9/4'}), error => error.status === 404);
+  assert.throws(() => store.updatePage('owner-r', doc.id, {page: 2, text: '   '}), error => error.status === 400);
+  assert.throws(() => store.updatePage('owner-r', doc.id, {page: 3, text: 'GPA: 3.9/4'}), error => error.status === 404);
+  const updated = store.updatePage('owner-r', doc.id, {page: 2, text: 'GPA: 3.9/4'});
+  assert.equal(updated.text, 'Degree: bachelor\nGPA: 3.9/4');
+  assert.notEqual(updated.sha256, doc.sha256);
+  assert.deepEqual(updated.pageProvenance.pages[0], pageProvenance.pages[0]);
+  assert.equal(updated.pageProvenance.pages[1].start, 17);
+  assert.equal(updated.pageProvenance.pages[1].end, updated.text.length);
+  assert.equal(updated.pageProvenance.pages[1].status, 'review');
+  assert.equal(updated.pageProvenance.pages[1].confidence, undefined);
+  assert.ok(updated.pageProvenance.pages[1].warnings.includes('manual_transcription'));
+  const degree = updated.pending.find(claim => claim.field === 'degree');
+  const gpa = updated.pending.find(claim => claim.field === 'gpa');
+  assert.equal(degree.studentEdited, undefined);
+  assert.equal(degree.readFromImage, undefined);
+  assert.equal(gpa.studentEdited, true);
+  assert.equal(gpa.readFromImage, true);
+  assert.match(gpa.sourceExcerpt, /3\.9/);
+  store.review('owner-r', doc.id, decisions(updated));
+  const profile = store.profile('owner-r');
+  assert.equal(profile.degree.origin, 'document_extracted');
+  assert.equal(profile.gpa.origin, 'user_declared');
+  assert.throws(() => store.updatePage('owner-r', doc.id, {page: 1, text: 'Degree: master'}), error => error.status === 409);
+}));
+
 test('DOC-01/DOC-02 source contracts keep library actions, accessible dialog, page reader and provenance enrichment', () => {
   const docs = readFileSync(new URL('../src/documents.js', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../src/mission52b-documents.css', import.meta.url), 'utf8');
@@ -186,6 +277,9 @@ test('DOC-01/DOC-02 source contracts keep library actions, accessible dialog, pa
   assert.match(docs, /document-fullscreen-button/);
   assert.match(docs, /document-manual-dialog/);
   assert.match(docs, /manual-page-text/);
+  assert.match(docs, /edit-reader-page/);
+  assert.match(docs, /\/page','POST'/);
+  assert.match(docs, /focusAfterDelete/);
   assert.match(docs, /manual_transcription/);
   assert.match(docs, /body\.ocrLanguage=ocrLanguage/);
   assert.match(docs, /buildUploadProvenance/);
