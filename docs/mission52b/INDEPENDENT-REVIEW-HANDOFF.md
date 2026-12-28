@@ -6,11 +6,11 @@
 **Isolated branch:** `work/mission52b-final-visual-remediation`  
 **Audited baseline:** `316c0d26e0db24c6a77eadb5c4dc17cc72eb650b` (PR #195 head)  
 **Integration base:** `ede8a74` (PR #195 baseline plus verified Mission 50 commits `c99be3e`, `a41da09`, `ede8a74`)  
-**DOC-01/DOC-02 recovery candidate:** `PENDING_DOC_COMMIT` (adds structured document library, accessible deletion, server tombstones/restoration and the page-oriented reader on top of the visual/auth remediation)
+**DOC-01/DOC-02 recovery candidate:** `1c4842bb0e8ef464bb51f5c203cd36bb8a8c633d` (adds structured document library, accessible deletion, server tombstones/restoration and the page-oriented reader on top of the visual/auth remediation)
 
 ## DOC-01/DOC-02 recovery contingency (new candidate)
 
-The previous uncommitted DOC-01/DOC-02 work could not be recovered. The DOC-01/DOC-02 functionality was reconstructed and committed in `PENDING_DOC_COMMIT` after inspecting the current implementation and reproducing the defects:
+The previous uncommitted DOC-01/DOC-02 work could not be recovered. The DOC-01/DOC-02 functionality was reconstructed and committed in `1c4842bb0e8ef464bb51f5c203cd36bb8a8c633d` after inspecting the current implementation and reproducing the defects:
 
 - **DOC-01:** structured document cards with visible Open/Review/Delete actions; modal `alertdialog` deletion confirmation naming the document; server-side ownership checks; evidence-aware deletion that preserves independent facts, uses other valid document evidence or restores the previous manual declaration, clears `duplicateOf` and repairs `previousFact` chains; bounded (50) upload-request tombstones so stale retries are refused with 409; client filtering of deleted IDs in stale library responses; identity-change dispatch so sign-in after sign-out reloads the document workspace.
 - **DOC-02:** page navigation/selector/numbering; original-page preview beside editable extracted text; zoom and native/fallback full-screen review; OCR language and enriched page provenance on upload; unreadable/uncertain/conflicting flags; page-specific manual transcription and reprocessing (including empty pages); retained Mission 52B network-interruption work guards; EN/LTR, FA/RTL and PS/RTL copy and layout.
@@ -31,6 +31,7 @@ Commit sequence on the isolated branch:
 | `c494ba541ab0b803be279e834e3b4ec8df33f3d6` | Update existing Mission 38 OCR confidence caption expectation; record extra local evidence |
 | `7ce546abe526ef5c489fe9e3a046e56bed2f5e63` | Add the first independent review handoff packet |
 | `62f7b1d517cd3d5705f6c153855dc8d1f6d9c6e2` | Close independent review gaps: visible unverified-account action feedback, bounded runtime retry URL set, honest unknown-probe state, modal refresh alertdialog with focus trap/inert background, pinned translation-registry baseline, aligned validation scope and CLS limitation disclosure |
+| `1c4842bb0e8ef464bb51f5c203cd36bb8a8c633d` | Reconstruct DOC-01/DOC-02: structured library/actions/delete dialog; evidence-aware deletion and manual restoration; tombstones/stale-list guards; page reader, preview, full-screen, manual transcription/reprocessing; recovery tests/CI/docs/registry rows |
 
 A final docs-only commit updates this handoff file with CI run IDs for `62f7b1d`. It does not change application code, tests, CI configuration or evidence. The implementation SHA above is the code candidate.
 
@@ -45,7 +46,7 @@ A final docs-only commit updates this handoff file with CI run IDs for `62f7b1d`
 
 **CI caveat for `62f7b1d`:** the same SHA passed `verify` (including `npm test`, `test:mission52b`, `test:evaluation`, storage/capacity and `release:check`) on the `pull_request` run `52230740244`. Only the `push` run `52230732675` failed at `npm test`; public job logs do not show the failing test name, and local full `npm test` passed 1549/0/5 (including with `CI=true`). It is recorded as an unexplained one-run failure, not as a pass. The final docs-only head is covered by fresh push and pull_request runs reported on PR #207 and in the review handoff message.
 
-The `BursYar web checks` jobs on `62f7b1d` include `verify`, `auth-release-gate`, `emulator` (including `npm run test:mission52b-auth`), the dedicated new `mission52b` job (responsive Chromium, dashboard, document-loss Chromium + low-bandwidth benchmark, artifact upload), `browser` (all existing browser/OCR/PDF suites), `scan-webkit`, `auth-webkit`, `trafilatura-integration`, `docling-integration`, `presidio-integration` and `macos-helper`.
+The `BursYar web checks` jobs on `62f7b1d` include `verify`, `auth-release-gate`, `emulator` (including `npm run test:mission52b-auth`), the dedicated new `mission52b` job (responsive Chromium, dashboard, document-loss Chromium + low-bandwidth benchmark, artifact upload), `browser` (all existing browser/OCR/PDF suites), `scan-webkit`, `auth-webkit`, `trafilatura-integration`, `docling-integration`, `presidio-integration` and `macos-helper`. The `1c4842b` candidate adds `npm run test:mission52b-doc-recovery` to the `mission52b` job and uploads its artifacts.
 
 Earlier commit `c494ba5` also had four successful workflow runs (`52226043900`, `52226053243`, `52226043919`, `52226053282`); `62f7b1d` adds the review-gap fixes on top of it. Earlier attempts (`e78e893`, `ceef45f`, `b4b5853`) are superseded for CI sign-off: their `browser` job failed on pre-existing browser expectations that needed intentional updates for Mission 52B copy/view changes (`dashboard-browser.mjs`, `public-route-matrix.mjs`, `document-ocr-integration.mjs`/preview wording, `mission38-document-intelligence-browser.mjs`). All those expectations were updated in `ceef45f`, `b4b5853` and `c494ba5`.
 
@@ -165,7 +166,7 @@ Benchmark headline (Chromium, 3 repeats, 400 kbit/s cold): first visible text me
 - **Hosted authentication/live staging** was not tested; all auth evidence is local Auth emulator/private evidence and must not be described as hosted acceptance.
 - Low-bandwidth timing uses local CDP throttling in Chromium only.
 - Baseline OCR Pashto misread exists in this local environment (reproduced on `ede8a74`); CI on `c494ba5` passed and `62f7b1d` does not change OCR code.
-- One parallel local `npm test` run hit a server-startup `ECONNREFUSED` in `tests/mission34-enrollment.test.js`; the test passed alone (7/7) and every later full run passed 1549/0/5. CI `verify` passed on `c494ba5`, passed on the same-SHA `pull_request` run `52230740244`, and failed once at `Run npm test` on the `62f7b1d` push run `52230732675`; the failing test name was not available from public logs. The final docs-only head is rechecked by fresh CI runs.
+- One parallel local `npm test` run hit a server-startup `ECONNREFUSED` in `tests/mission34-enrollment.test.js`; the test passed alone (7/7). Every later full run passed, including the final candidate `1c4842b` run of 1561 tests (1556 pass, 0 fail, 5 skipped). CI `verify` passed on `c494ba5`, passed on the same-SHA `pull_request` run `52230740244`, and failed once at `Run npm test` on the `62f7b1d` push run `52230732675`; the failing test name was not available from public logs. The `1c4842b` candidate is rechecked by fresh CI runs.
 - Authoritative audit reports were absent from the workspace and were not reviewed.
 - CLS/font-swap layout stability was not directly instrumented; see `LOW-BANDWIDTH-BENCHMARKS.md`.
 - Dashboard and auth surfaces are not part of the full eight-width/reflow matrix; exact checked combinations are listed in `RESPONSIVE-RTL-VALIDATION.md`.
