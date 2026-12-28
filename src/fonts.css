@@ -84,8 +84,24 @@
 
 @font-face {
   font-family: 'Newsreader Fallback';
-  src: local('Georgia'), local('Times New Roman'), local('Liberation Serif');
+  src: local('Georgia'), local('Times New Roman');
   size-adjust: 96.5%;
+  ascent-override: 89%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* Ubuntu CI and Linux desktops typically bundle Liberation Serif but not
+ * Georgia or Times New Roman. Liberation Serif at the Georgia-tuned 96.5%
+ * size-adjust lets "documents you have." fit on one line in the fallback
+ * hero, then the real Newsreader face wraps that line to three lines (CLS /
+ * 69px vertical reflow at 1024-1920px). A dedicated Liberation face at 100%
+ * keeps the fallback line breaks equal to Newsreader on those systems while
+ * macOS/Windows still use the Georgia-tuned face above. */
+@font-face {
+  font-family: 'Newsreader Liberation Fallback';
+  src: local('Liberation Serif');
+  size-adjust: 100%;
   ascent-override: 89%;
   descent-override: 24%;
   line-gap-override: 0%;

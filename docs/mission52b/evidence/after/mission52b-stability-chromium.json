@@ -1,8 +1,8 @@
 {
   "mission": "52B-final",
   "browser": "chromium",
-  "date": "2026-12-28T08:28:20.562Z",
-  "base": "http://127.0.0.1:39761/",
+  "date": "2026-12-28T09:23:57.097Z",
+  "base": "http://127.0.0.1:40007/",
   "fontGate": "WOFF2 requests held until the shell rendered with fallback fonts, then released",
   "widths": [
     320,
@@ -147,11 +147,11 @@
       "metricFallbackSupported": true,
       "fontSwapStabilityVerified": true,
       "limitation": "",
-      "cls": 0.0755,
+      "cls": 0.0757,
       "entries": [
         {
-          "value": 0.0755,
-          "startTime": 1366,
+          "value": 0.0757,
+          "startTime": 883,
           "sources": [
             {
               "node": "DIV.v0-orbit v0-orbit-b",
@@ -621,8 +621,90 @@
       "metricFallbackSupported": true,
       "fontSwapStabilityVerified": true,
       "limitation": "",
-      "cls": 0.002,
-      "entries": [],
+      "cls": 0.0022,
+      "entries": [
+        {
+          "value": 0.0022,
+          "startTime": 747,
+          "sources": [
+            {
+              "node": "DIV.v0-story-chapters",
+              "prev": {
+                "x": 149,
+                "y": 713,
+                "w": 786,
+                "h": 25
+              },
+              "curr": {
+                "x": 158,
+                "y": 713,
+                "w": 778,
+                "h": 25
+              }
+            },
+            {
+              "node": "NAV.editorial-nav",
+              "prev": {
+                "x": 279,
+                "y": 17,
+                "w": 403,
+                "h": 34
+              },
+              "curr": {
+                "x": 246,
+                "y": 17,
+                "w": 428,
+                "h": 34
+              }
+            },
+            {
+              "node": "DIV.header-tools",
+              "prev": {
+                "x": 696,
+                "y": 12,
+                "w": 287,
+                "h": 46
+              },
+              "curr": {
+                "x": 688,
+                "y": 12,
+                "w": 295,
+                "h": 46
+              }
+            },
+            {
+              "node": "undefined.",
+              "prev": {
+                "x": 469,
+                "y": 648,
+                "w": 514,
+                "h": 14
+              },
+              "curr": {
+                "x": 469,
+                "y": 646,
+                "w": 514,
+                "h": 14
+              }
+            },
+            {
+              "node": "SPAN.",
+              "prev": {
+                "x": 805,
+                "y": 783,
+                "w": 112,
+                "h": 25
+              },
+              "curr": {
+                "x": 798,
+                "y": 783,
+                "w": 119,
+                "h": 25
+              }
+            }
+          ]
+        }
+      ],
       "geometry": {
         "verifiedAgainstMetricFallback": true,
         "maxX": 33,
@@ -731,7 +813,7 @@
       "entries": [
         {
           "value": 0.0025,
-          "startTime": 1338,
+          "startTime": 900,
           "sources": [
             {
               "node": "DIV.v0-float v0-float-a",
@@ -1021,11 +1103,11 @@
       "metricFallbackSupported": true,
       "fontSwapStabilityVerified": true,
       "limitation": "",
-      "cls": 0.0186,
+      "cls": 0.0193,
       "entries": [
         {
-          "value": 0.0186,
-          "startTime": 1748,
+          "value": 0.0193,
+          "startTime": 895,
           "sources": [
             {
               "node": "DIV.v0-card",
@@ -1076,9 +1158,9 @@
               "node": "P.bx-hero-note",
               "prev": {
                 "x": 20,
-                "y": 433,
+                "y": 434,
                 "w": 280,
-                "h": 50
+                "h": 49
               },
               "curr": {
                 "x": 20,
@@ -1593,8 +1675,90 @@
       "metricFallbackSupported": true,
       "fontSwapStabilityVerified": true,
       "limitation": "",
-      "cls": 0.0022,
-      "entries": [],
+      "cls": 0.0025,
+      "entries": [
+        {
+          "value": 0.0022,
+          "startTime": 988,
+          "sources": [
+            {
+              "node": "DIV.v0-story-chapters",
+              "prev": {
+                "x": 86,
+                "y": 723,
+                "w": 820,
+                "h": 29
+              },
+              "curr": {
+                "x": 84,
+                "y": 723,
+                "w": 813,
+                "h": 29
+              }
+            },
+            {
+              "node": "NAV.editorial-nav",
+              "prev": {
+                "x": 278,
+                "y": 14,
+                "w": 258,
+                "h": 41
+              },
+              "curr": {
+                "x": 287,
+                "y": 14,
+                "w": 283,
+                "h": 41
+              }
+            },
+            {
+              "node": "DIV.header-tools",
+              "prev": {
+                "x": 41,
+                "y": 11,
+                "w": 223,
+                "h": 47
+              },
+              "curr": {
+                "x": 41,
+                "y": 11,
+                "w": 232,
+                "h": 47
+              }
+            },
+            {
+              "node": "undefined.",
+              "prev": {
+                "x": 41,
+                "y": 656,
+                "w": 514,
+                "h": 17
+              },
+              "curr": {
+                "x": 41,
+                "y": 656,
+                "w": 514,
+                "h": 17
+              }
+            },
+            {
+              "node": "undefined.",
+              "prev": {
+                "x": 108,
+                "y": 798,
+                "w": 96,
+                "h": 23
+              },
+              "curr": {
+                "x": 108,
+                "y": 796,
+                "w": 102,
+                "h": 23
+              }
+            }
+          ]
+        }
+      ],
       "geometry": {
         "verifiedAgainstMetricFallback": true,
         "maxX": 21,
@@ -1699,90 +1863,8 @@
       "metricFallbackSupported": true,
       "fontSwapStabilityVerified": true,
       "limitation": "",
-      "cls": 0.0032,
-      "entries": [
-        {
-          "value": 0.0032,
-          "startTime": 1386,
-          "sources": [
-            {
-              "node": "undefined.",
-              "prev": {
-                "x": 832,
-                "y": 218,
-                "w": 508,
-                "h": 107
-              },
-              "curr": {
-                "x": 832,
-                "y": 214,
-                "w": 508,
-                "h": 107
-              }
-            },
-            {
-              "node": "undefined.",
-              "prev": {
-                "x": 832,
-                "y": 310,
-                "w": 508,
-                "h": 107
-              },
-              "curr": {
-                "x": 832,
-                "y": 306,
-                "w": 508,
-                "h": 107
-              }
-            },
-            {
-              "node": "DIV.v0-story-chapters",
-              "prev": {
-                "x": 145,
-                "y": 733,
-                "w": 1118,
-                "h": 29
-              },
-              "curr": {
-                "x": 143,
-                "y": 733,
-                "w": 1110,
-                "h": 29
-              }
-            },
-            {
-              "node": "NAV.editorial-nav",
-              "prev": {
-                "x": 343,
-                "y": 14,
-                "w": 279,
-                "h": 41
-              },
-              "curr": {
-                "x": 351,
-                "y": 14,
-                "w": 307,
-                "h": 41
-              }
-            },
-            {
-              "node": "DIV.header-tools",
-              "prev": {
-                "x": 100,
-                "y": 11,
-                "w": 223,
-                "h": 47
-              },
-              "curr": {
-                "x": 100,
-                "y": 11,
-                "w": 231,
-                "h": 47
-              }
-            }
-          ]
-        }
-      ],
+      "cls": 0.0015,
+      "entries": [],
       "geometry": {
         "verifiedAgainstMetricFallback": true,
         "maxX": 21,
@@ -2091,8 +2173,90 @@
       "metricFallbackSupported": true,
       "fontSwapStabilityVerified": true,
       "limitation": "",
-      "cls": 0.0021,
-      "entries": [],
+      "cls": 0.0023,
+      "entries": [
+        {
+          "value": 0.0023,
+          "startTime": 1060,
+          "sources": [
+            {
+              "node": "undefined.",
+              "prev": {
+                "x": 20,
+                "y": 228,
+                "w": 320,
+                "h": 50
+              },
+              "curr": {
+                "x": 20,
+                "y": 223,
+                "w": 320,
+                "h": 50
+              }
+            },
+            {
+              "node": "undefined.",
+              "prev": {
+                "x": 20,
+                "y": 136,
+                "w": 320,
+                "h": 43
+              },
+              "curr": {
+                "x": 20,
+                "y": 128,
+                "w": 320,
+                "h": 43
+              }
+            },
+            {
+              "node": "undefined.",
+              "prev": {
+                "x": 20,
+                "y": 173,
+                "w": 320,
+                "h": 43
+              },
+              "curr": {
+                "x": 20,
+                "y": 165,
+                "w": 320,
+                "h": 43
+              }
+            },
+            {
+              "node": "DIV.header-tools",
+              "prev": {
+                "x": 10,
+                "y": 9,
+                "w": 109,
+                "h": 44
+              },
+              "curr": {
+                "x": 10,
+                "y": 9,
+                "w": 114,
+                "h": 44
+              }
+            },
+            {
+              "node": "undefined.",
+              "prev": {
+                "x": 85,
+                "y": 802,
+                "w": 204,
+                "h": 20
+              },
+              "curr": {
+                "x": 87,
+                "y": 799,
+                "w": 202,
+                "h": 20
+              }
+            }
+          ]
+        }
+      ],
       "geometry": {
         "verifiedAgainstMetricFallback": true,
         "maxX": 6,
@@ -2193,7 +2357,7 @@
       "entries": [
         {
           "value": 0.0023,
-          "startTime": 1204,
+          "startTime": 958,
           "sources": [
             {
               "node": "undefined.",
@@ -2565,7 +2729,7 @@
       "metricFallbackSupported": true,
       "fontSwapStabilityVerified": true,
       "limitation": "",
-      "cls": 0.0034,
+      "cls": 0.0035,
       "entries": [],
       "geometry": {
         "verifiedAgainstMetricFallback": true,
@@ -2897,11 +3061,11 @@
       "metricFallbackSupported": true,
       "fontSwapStabilityVerified": true,
       "limitation": "",
-      "cls": 0.0025,
+      "cls": 0.0024,
       "entries": [
         {
-          "value": 0.0025,
-          "startTime": 494,
+          "value": 0.0023,
+          "startTime": 427,
           "sources": [
             {
               "node": "DIV.v0-float v0-float-a",
@@ -3011,7 +3175,7 @@
       "entries": [
         {
           "value": 0.0032,
-          "startTime": 1005,
+          "startTime": 367,
           "sources": [
             {
               "node": "undefined.",
@@ -3107,7 +3271,7 @@
       "entries": [
         {
           "value": 0.0024,
-          "startTime": 238,
+          "startTime": 296,
           "sources": [
             {
               "node": "undefined.",
@@ -3203,7 +3367,7 @@
       "entries": [
         {
           "value": 0.0027,
-          "startTime": 641,
+          "startTime": 465,
           "sources": [
             {
               "node": "undefined.",
@@ -3358,7 +3522,7 @@
       "mode": "slow-font-swap",
       "item": "CLS <= 0.1",
       "ok": true,
-      "detail": "CLS 0.0755"
+      "detail": "CLS 0.0757"
     },
     {
       "lang": "en",
@@ -3582,7 +3746,7 @@
       "mode": "slow-font-swap",
       "item": "CLS <= 0.1",
       "ok": true,
-      "detail": "CLS 0.002"
+      "detail": "CLS 0.0022"
     },
     {
       "lang": "en",
@@ -3750,7 +3914,7 @@
       "mode": "slow-font-swap",
       "item": "CLS <= 0.1",
       "ok": true,
-      "detail": "CLS 0.0186"
+      "detail": "CLS 0.0193"
     },
     {
       "lang": "fa",
@@ -4030,7 +4194,7 @@
       "mode": "slow-font-swap",
       "item": "CLS <= 0.1",
       "ok": true,
-      "detail": "CLS 0.0022"
+      "detail": "CLS 0.0025"
     },
     {
       "lang": "fa",
@@ -4086,7 +4250,7 @@
       "mode": "slow-font-swap",
       "item": "CLS <= 0.1",
       "ok": true,
-      "detail": "CLS 0.0032"
+      "detail": "CLS 0.0015"
     },
     {
       "lang": "fa",
@@ -4254,7 +4418,7 @@
       "mode": "slow-font-swap",
       "item": "CLS <= 0.1",
       "ok": true,
-      "detail": "CLS 0.0021"
+      "detail": "CLS 0.0023"
     },
     {
       "lang": "ps",
@@ -4478,7 +4642,7 @@
       "mode": "slow-font-swap",
       "item": "CLS <= 0.1",
       "ok": true,
-      "detail": "CLS 0.0034"
+      "detail": "CLS 0.0035"
     },
     {
       "lang": "ps",
@@ -4670,7 +4834,7 @@
       "mode": "normal-load",
       "item": "CLS <= 0.1",
       "ok": true,
-      "detail": "CLS 0.0025"
+      "detail": "CLS 0.0024"
     },
     {
       "lang": "en",

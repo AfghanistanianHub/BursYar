@@ -27,7 +27,7 @@
  --font-fa:"Vazirmatn","Vazirmatn Fallback","Vazirmatn DejaVu Fallback","Noto Naskh Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
  --font-ps:"Noto Naskh Arabic","Vazirmatn","Noto Naskh DejaVu Fallback","Vazirmatn Fallback",system-ui,"Segoe UI",Tahoma,sans-serif;
  --font-ui:var(--font-en);
- --font-display:"Newsreader Variable","Newsreader","Newsreader Fallback","Newsreader DejaVu Fallback",Georgia,"Times New Roman",serif;
+ --font-display:"Newsreader Variable","Newsreader","Newsreader Liberation Fallback","Newsreader Fallback","Newsreader DejaVu Fallback",Georgia,"Times New Roman",serif;
  --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
  --text-display:clamp(2.55rem,5vw,4.25rem);
  --text-h1:clamp(2rem,3.6vw,3rem);
