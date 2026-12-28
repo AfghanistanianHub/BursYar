@@ -6,7 +6,7 @@
 - **Mission 49 independent audit:** `dff3e771a4ef2b5df62452525034c9146a07f262`
 - **Date:** 27 December 2026; final correction added 28 December 2026
 - **Final correction base commit:** `ede8a74552b70f33e400b4a86ad0aac15caecc73`
-- **Corrected baseline commit:** `5ff990558139fc74304f34a1c914884b5c30ef70` (code, tests and closure documents)
+- **Corrected baseline commit:** `b8d17a9ec78a7412841f67a639df16f55f0406ba` (adds a test startup-wait fix to `5ff990558139fc74304f34a1c914884b5c30ef70`; closure documents follow in a later bookkeeping commit)
 - **Scope:** Authentication and security remediations A49-01 through A49-20 plus independent clearance findings C50-01 through C50-06. Synthetic accounts and documents only. No merge, deployment, cloud setting change or public release was made.
 
 ## Status rules
@@ -58,9 +58,9 @@
 
 ### Final correction verification limits
 
-- **Vercel deployment status:** not run for the correction commit. Do not read a green GitHub workflow as a hosted build.
-- **GitHub Actions:** not run for the correction commit until it is pushed. Local checks are listed in `AUTHENTICATION-REGRESSION-RESULTS.md`.
-- **WebKit:** the pinned WebKit 27.2 bundle was downloaded, but the correction VM cannot create an EGL display. WebKit suites did not run here and are not claimed as passing.
+- **Vercel deployment status for `b8d17a9ec78a7412841f67a639df16f55f0406ba`:** **failure** (`Deployment has failed`) from the fail-closed hosted-build guard. This is not a successful hosted build and not a hosted acceptance result.
+- **GitHub Actions for `b8d17a9ec78a7412841f67a639df16f55f0406ba`:** workflow run `52214400444` completed success for all jobs (`verify`, `auth-release-gate`, `emulator`, `browser`, `auth-webkit`, `scan-webkit`, `docling-integration`, `presidio-integration`, `trafilatura-integration`, `macos-helper`), `visual-ux` run `52214400437` success, and Vercel Preview Comments success. A green GitHub workflow is not a hosted build.
+- **WebKit locally:** the pinned WebKit 27.2 bundle was downloaded, but the correction VM cannot create an EGL display. Local WebKit suites did not run here and are not claimed as passing. The GitHub Actions `auth-webkit` and `scan-webkit` jobs did complete success for `b8d17a9`.
 - **Hosted authentication acceptance:** **NOT VERIFIED**. Live Google, real email, real phones, live Vercel headers and live Firebase project settings were not tested.
 - Public release remains **NO-GO** and unauthorized.
 

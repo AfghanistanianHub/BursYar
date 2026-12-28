@@ -3,11 +3,12 @@
 - **Date:** 28 December 2026
 - **Mission 50 branch:** `freebuff/1d09fea0330eb392051ec84a`
 - **Mission 50 base commit:** `ede8a74552b70f33e400b4a86ad0aac15caecc73`
-- **Corrected baseline commit:** `5ff990558139fc74304f34a1c914884b5c30ef70`
+- **Corrected baseline commit:** `b8d17a9ec78a7412841f67a639df16f55f0406ba` (code and tests; test startup-wait follow-up to `5ff990558139fc74304f34a1c914884b5c30ef70`; closure documents are in a later bookkeeping commit)
 - **Status:** Mission 50 code corrections C50-01 to C50-04 and deployment-guard gaps C50-05/C50-06 are closed in code with regression tests. Mission 52B may start from the corrected commit.
 - **Hosted authentication acceptance:** **NOT VERIFIED**.
 - **Public release:** **NO-GO** and unauthorized.
-- **Vercel deployment status for the corrected commit:** not run / not observed. GitHub Actions status for the corrected commit: not run / not observed. A green GitHub workflow is not a hosted build.
+- **Vercel deployment status for `b8d17a9`:** **failure** (`Deployment has failed`) from the fail-closed hosted-build guard. Vercel Preview Comments check: success.
+- **GitHub Actions status for `b8d17a9`:** workflow run `52214400444` completed success for `verify`, `auth-release-gate`, `emulator`, `browser`, `auth-webkit`, `scan-webkit`, `docling-integration`, `presidio-integration`, `trafilatura-integration` and `macos-helper`; `visual-ux` run `52214400437` success. A green GitHub workflow is not a hosted build.
 
 ## 1. Inputs reviewed
 

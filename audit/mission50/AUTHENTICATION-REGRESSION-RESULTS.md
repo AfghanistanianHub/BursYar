@@ -127,9 +127,10 @@ Run locally on the final correction commit `5ff990558139fc74304f34a1c914884b5c30
 
 ### Status recorded separately
 
-- **Vercel deployment status for the corrected commit:** not run / not observed. No hosted build is claimed.
-- **GitHub Actions status for the corrected commit:** not run / not observed before push. A green workflow would not prove a hosted build.
-- **WebKit suites:** pinned WebKit 27.2 was installed, but this VM could not create an EGL display for the headless WebKit process (`Could not create EGL display: no supported platform available`). WebKit Mission 50 Auth and CSP suites did **not** run here and are **not** claimed as passing. Rerun them on a host with working WebKit display/EGL support.
+- **Corrected code commit:** `b8d17a9ec78a7412841f67a639df16f55f0406ba` (adds a 20-second startup wait in `tests/mission50-final-correction.test.js` after the CI `verify` `npm test` timeout; focused test 8/8 pass and local `CI=true npm test` passed 1519 tests, 1514 pass, 5 skip, 0 fail).
+- **Vercel deployment status for `b8d17a9`:** **failure** (`Deployment has failed`) from the fail-closed hosted-build guard; Vercel Preview Comments check success. No hosted build success or hosted acceptance is claimed.
+- **GitHub Actions status for `b8d17a9`:** run `52214400444` completed success for `verify`, `auth-release-gate`, `emulator`, `browser`, `auth-webkit`, `scan-webkit`, `docling-integration`, `presidio-integration`, `trafilatura-integration` and `macos-helper`; `visual-ux` run `52214400437` success. The emulator job passed Mission 50 Auth (including C50_02), auth-linking, auth-feedback, auth-browser and Mission 22; the browser job passed OCR, production document gate, responsive and accessibility checks; the `auth-webkit` and `scan-webkit` jobs passed in GitHub Actions. A green GitHub workflow is not a hosted build.
+- **WebKit suites locally:** pinned WebKit 27.2 was installed, but this VM could not create an EGL display for the headless WebKit process (`Could not create EGL display: no supported platform available`). Local WebKit Mission 50 Auth and CSP suites did **not** run here and are **not** claimed as passing; the GitHub Actions WebKit jobs did complete success.
 - **Hosted authentication acceptance:** **NOT VERIFIED**. Live Google, real email, real phones, live Vercel headers and live Firebase project settings were not tested.
 - **Public release:** remains **NO-GO** and unauthorized.
 
