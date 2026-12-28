@@ -3,6 +3,13 @@ import {createFirebaseAccountCheck} from './firebase-account-check.js';
 import {initializeApp, applicationDefault, getApp} from 'firebase-admin/app';
 import {getAuth} from 'firebase-admin/auth';
 
+// Sanitized startup diagnostic: names only, never credential values.
+export function firebaseVerificationGaps(env={}){
+ const gaps=[];
+ if(!/^[a-z][a-z0-9-]{4,62}$/.test(String(env.FIREBASE_PROJECT_ID??'').trim()))gaps.push('FIREBASE_PROJECT_ID');
+ if(!/^[A-Za-z0-9_-]{10,200}$/.test(String(env.FIREBASE_WEB_API_KEY??'').trim()))gaps.push('FIREBASE_WEB_API_KEY');
+ return gaps;
+}
 export function createFirebaseVerifier({projectId, credential=applicationDefault(), webApiKey, accountFetch, onVerificationFailure} = {}) {
   if (!projectId || !/^[a-z][a-z0-9-]{4,62}$/.test(projectId)) throw new Error('Firebase project ID required');
   // Admin SDK accepts emulator unsigned tokens; this executable must never use that mode.

@@ -4,8 +4,9 @@
 - **Candidate code commit:** `a41da092d0362792dbcd11f99378fdba7488712f`
 - **Mission 48B documentation base:** `e39946897867d01fa00797ef0a2289e3f0f2ed91`
 - **Mission 49 independent audit:** `dff3e771a4ef2b5df62452525034c9146a07f262`
-- **Date:** 27 December 2026
-- **Scope:** Authentication and security remediations A49-01 through A49-20. Synthetic accounts and documents only. No merge, deployment, cloud setting change or public release was made.
+- **Date:** 27 December 2026; final correction added 28 December 2026
+- **Final correction base commit:** `ede8a74552b70f33e400b4a86ad0aac15caecc73`
+- **Scope:** Authentication and security remediations A49-01 through A49-20 plus independent clearance findings C50-01 through C50-06. Synthetic accounts and documents only. No merge, deployment, cloud setting change or public release was made.
 
 ## Status rules
 
@@ -41,5 +42,25 @@
 - **Closed or remediated in code:** A49-01, A49-02, A49-03, A49-04, A49-05, A49-06, A49-09, A49-12, A49-13, A49-14, A49-15, A49-16, A49-17, A49-20.
 - **Open owner/infrastructure findings:** A49-07, A49-08, A49-10, A49-11, A49-18, A49-19.
 - **Hosted confirmation still required:** A49-09 live Firebase merge behavior; real deployment values for A49-05 and A49-17; all live hosted authentication tests before public release.
+
+## Final correction: C50-01 to C50-06 (28 December 2026)
+
+| ID | Severity | Finding | Status | Remediation | Evidence |
+|---|---|---|---|---|---|
+| C50-01 | Medium | Google redirect errors were stored in the panel but shown inside a closed dialog. | **Closed in code; handled with M52-03 for small phones.** | `src/account-panel.js` `firstRender()` opens the account dialog for every redirect issue, not only account linking. `verification/mission50-auth-emulator-browser.mjs` checks dialog open and visible status at 390 x 844 phone width. M52-03 will move the status line up so the message stays on screen on small phones. | `verification/mission50-auth-emulator-browser.mjs` REDIRECT_ISSUES in Chromium: dialog open and status visible on phone. WebKit did not run in the correction VM (no EGL display). |
+| C50-02 | Medium | A slow Firebase start rebuilt the registration form and erased typed names, email and password. | **Closed in code.** | `src/main.js` resets panel memory only after a real sign-out and skips rebuilding a filled first signed-out form. `src/account-panel.js` `firstRender()` does not rebuild a form that already contains text. | `verification/mission50-auth-emulator-browser.mjs` C50_02 delays Firebase modules by 2.5 s and asserts create mode and all typed values remain. Chromium pass; WebKit not run. |
+| C50-03 | Low | A late background check for account A could sign out account B. | **Closed in code.** | `src/auth.js` adds `identityEndsSession(error, checkedUser, currentUser)`, which acts only when the current user is the exact checked user; `recheckIdentity()` uses it. | `tests/mission50-final-correction.test.js` C50-03 passes for same account, different account, signed out and network failure. |
+| C50-04 | Low | A second reset revealed known accounts through different cooldown behaviour. | **Closed in code; owner action remains for Firebase enumeration protection.** | `src/auth-email.js` starts the same cooldown for `auth/user-not-found` as for success and throttling. | `tests/mission50-final-correction.test.js` C50-04 passes: both known and unknown addresses return the same cooldown and the second unknown attempt makes no network call. |
+| C50-05 | Medium | Hosted previews failed the version guard by design, preview docs disagreed with the validator, staging docs missed variables, and `VITE_AUTH_ENVIRONMENT=local` could pass a Vercel production build. | **Closed in code and documentation.** | Hosted Vercel builds refuse `local` and must match `VERCEL_ENV`; hosted Render builds run the deployment guard and refuse `local`. Preview documentation, contract owner actions and validator text now match the fail-closed validator. Staging documentation lists `RENDER_EXTERNAL_URL` and `BURSYAR_REVIEW_PILOT_UIDS_JSON`. | `tests/mission50-final-correction.test.js` hosted guard and documentation tests pass. `npm run validate:auth-env` passes with staging/preview owner actions. |
+| C50-06 | Medium | The public Render static site could build `main` without the deployment guard. | **Closed in code; owner action remains.** | `scripts/build.mjs` runs the deployment guard when `RENDER` is present as well as when `VERCEL=1` or `VITE_AUTH_ENVIRONMENT` is set. The owner must still disable or remove the public Render site (A49-11). | `tests/mission50-final-correction.test.js` passes for unconfigured Render build failing closed, Render local refused and configured Render production passing. |
+| Diagnostic | — | Missing Firebase verification configuration left a green health check with no warning. | **Closed in code.** | `engine/auth.js` exports `firebaseVerificationGaps` (names only); `engine/server.js` logs one sanitized startup error naming `FIREBASE_PROJECT_ID` and/or `FIREBASE_WEB_API_KEY` when missing or malformed. | `tests/mission50-final-correction.test.js` spawns the server with no key and asserts the sanitized line; no value is printed. |
+
+### Final correction verification limits
+
+- **Vercel deployment status:** not run for the correction commit. Do not read a green GitHub workflow as a hosted build.
+- **GitHub Actions:** not run for the correction commit until it is pushed. Local checks are listed in `AUTHENTICATION-REGRESSION-RESULTS.md`.
+- **WebKit:** the pinned WebKit 27.2 bundle was downloaded, but the correction VM cannot create an EGL display. WebKit suites did not run here and are not claimed as passing.
+- **Hosted authentication acceptance:** **NOT VERIFIED**. Live Google, real email, real phones, live Vercel headers and live Firebase project settings were not tested.
+- Public release remains **NO-GO** and unauthorized.
 
 No item above authorizes a merge to `main`, a staging deployment, a cloud setting change or public release.

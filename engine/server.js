@@ -3,7 +3,7 @@ import {defaultCatalog} from './default-catalog.js';
 import {createDocumentStorage} from './document-storage.js';
 import {createVerificationService,VerificationStore} from './verification.js';
 import {isSpendingConfirmed} from './spending.js';
-import {createFirebaseVerifier} from './auth.js';
+import {createFirebaseVerifier,firebaseVerificationGaps} from './auth.js';
 import {REVIEW_EXTERNAL_URL} from './pilot-enrollment.js';
 import {createEnrollmentPolicy,describeEnrollment} from './enrollment-policy.js';
 import {createRequestLimits} from './request-limits.js';
@@ -87,6 +87,8 @@ const policyContextForRequest=createTrustedPolicyResolver({providers:config,load
 const verifications=env.BURSYAR_VERIFICATION_DB&&documents?createVerificationService({store:new VerificationStore(env.BURSYAR_VERIFICATION_DB),documents}):null;
 const isIsolatedReview=env.RENDER_EXTERNAL_URL===REVIEW_EXTERNAL_URL;
 const proxyDiagnostic=createProxyDiagnostic(env,{isolatedReview:isIsolatedReview});
+const verificationGaps=firebaseVerificationGaps(env);
+if(verificationGaps.length)console.error(`Firebase verification configuration incomplete: ${verificationGaps.join(', ')} missing or invalid; authenticated requests will be refused.`);
 const verify=createFirebaseVerifier({
  projectId:env.FIREBASE_PROJECT_ID,
  webApiKey:env.FIREBASE_WEB_API_KEY?.trim()||undefined,

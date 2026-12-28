@@ -98,6 +98,41 @@ The pushed candidate runs `.github/workflows/web-checks.yml`. The workflow inclu
 - The full browser job in CI runs the real OCR suites (`document-ocr-integration.mjs`, `mission42-browser`, `mission42-tables`) and eligibility/localization suites. Local targeted unit checks passed 59 of 59.
 - Local OCR integration note: `06-ps-ocr` read the synthetic Pashto word differently in this Linux runner (OCR output `"تحصيلي کچه: لسائس\tددد"` instead of the expected `لېسانس` token) in two runs, with 64 other checks passing. No OCR code changed; the script's only Mission 50 edit is the synthetic verified-email claim fixture. CI status for the real OCR job is recorded in the workflow run above.
 
+## Final correction verification (28 December 2026)
+
+Run locally on the final correction applied on base `ede8a74552b70f33e400b4a86ad0aac15caecc73` with pinned Playwright browsers (Chromium 1255 / Chrome for Testing 159.0.8154.6, WebKit 2388 / WebKit 27.2). Synthetic accounts and documents only. No push, deployment, cloud setting change, merge or hosted test was performed during these checks.
+
+| Check | Command | Observed result |
+|---|---|---|
+| Auth environment contract | `npm run validate:auth-env` | **Pass.** Staging and preview owner actions printed with updated fail-closed preview wording. |
+| Mission 50 unit suite | `npm run test:mission50` | **Pass.** 24 tests (16 existing + 8 new C50/guard/diagnostic tests), 0 fail. |
+| Mission 48 suite | `npm run test:mission48` | **Pass.** 27 tests, 0 fail. |
+| Full unit suite | `npm test` | **Pass.** 1519 tests: 1514 passed, 5 skipped, 0 failed; `check:research` passed. |
+| Evaluation | `npm run test:evaluation` | **Pass.** 60 checks, offline fixtures only; no live Meta claim. |
+| Localization | `npm run localization:audit` | **Pass.** 408 registered pending rows verified against source, 12/12 patches, 0 placeholder drift, 0 Pashto Latin-digit findings; human review still pending. |
+| Research freshness | `npm run check:research` | **Pass.** All shipped rows inside their window as of 2026-12-28. |
+| Local production build | `env -u VERCEL -u VERCEL_ENV -u VITE_AUTH_ENVIRONMENT -u RENDER npm run build` | **Pass.** Static guard passed; Vite production build completed. |
+| Build guard: Vercel missing settings | `VERCEL=1 VERCEL_ENV=production npm run build` | **Exit 1.** 11 name-only failures; no secret values printed. |
+| Build guard: Vercel local declaration | `VERCEL=1 VERCEL_ENV=production VITE_AUTH_ENVIRONMENT=local ... npm run build` | **Exit 1.** `local environment is refused in hosted Vercel or Render builds` and `VITE_AUTH_ENVIRONMENT matches VERCEL_ENV (production)` failed. |
+| Build guard: Render unconfigured | `RENDER=true npm run build` | **Exit 1.** Hosted Render build stopped for missing `VITE_AUTH_ENVIRONMENT`/`VERCEL_ENV`. |
+| Mission 50 real-SDK Auth emulator suite (Chromium) | `npm run test:mission50-auth` | **Pass.** 11 scenarios, 104 checks, 0 fail. Includes phone-width REDIRECT_ISSUES visibility and C50_02 delayed-Firebase input retention. |
+| Mission 50 production CSP (Chromium) | `node verification/mission50-csp-browser.mjs` | **Pass.** 22 checks, 3 production cases, 0 CSP violations. |
+| Account-linking wrapper (Chromium) | `npm run test:auth-linking` | **Pass.** 3 scenarios, 40 checks. |
+| Auth feedback wrapper (Chromium) | `npm run test:auth-feedback` | **Pass.** 3 scenarios, 27 checks. |
+| Email emulator (real SDK) | `npm run test:auth-emulator` | **Pass.** 43 checks; `emulator_merge_path_not_collision_proof`; live Firebase not verified. |
+| Mission 22 auth regression (Chromium) | `npm run test:auth-mission22-browser` | **Pass.** 37 checks, 20 screenshots. |
+| Auth experience browser (Chromium) | `npm run test:auth-browser` | **Pass.** 105 checks, 39 screenshots, 24 axe scans. |
+| Real OCR browser integration (Chromium 1255) | `node verification/document-ocr-integration.mjs` | **Pass.** 66 PASS, 0 FAIL, including Pashto `06-ps-ocr`. |
+| Production document gate (Chromium) | `node verification/document-production-gate-browser.mjs` | **Pass.** Production gate passed with no CSP violations or off-origin requests. |
+
+### Status recorded separately
+
+- **Vercel deployment status for the corrected commit:** not run / not observed. No hosted build is claimed.
+- **GitHub Actions status for the corrected commit:** not run / not observed before push. A green workflow would not prove a hosted build.
+- **WebKit suites:** pinned WebKit 27.2 was installed, but this VM could not create an EGL display for the headless WebKit process (`Could not create EGL display: no supported platform available`). WebKit Mission 50 Auth and CSP suites did **not** run here and are **not** claimed as passing. Rerun them on a host with working WebKit display/EGL support.
+- **Hosted authentication acceptance:** **NOT VERIFIED**. Live Google, real email, real phones, live Vercel headers and live Firebase project settings were not tested.
+- **Public release:** remains **NO-GO** and unauthorized.
+
 ## Limits
 
 - Chromium and WebKit runs use desktop Linux browser engines, not physical phones or Safari on iOS.

@@ -53,7 +53,7 @@
     "release:check": "node scripts/release-check.mjs",
     "validate:auth-env": "node scripts/validate-auth-environment.mjs",
     "test:mission48": "node --test tests/mission48-auth-reliability.test.js tests/mission48-environment.test.js",
-    "test:mission50": "node --test tests/mission50-auth-remediation.test.js",
+    "test:mission50": "node --test tests/mission50-auth-remediation.test.js tests/mission50-final-correction.test.js",
     "test:mission50-csp": "node verification/mission50-csp-browser.mjs",
     "test:mission50-auth": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/mission50-auth-emulator-browser.mjs\"",
     "test:auth-linking": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/auth-linking-browser.mjs\"",

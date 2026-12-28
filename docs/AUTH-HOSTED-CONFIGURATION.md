@@ -65,12 +65,14 @@ performed by this workspace.
      and wrong passwords.
    - Do not enable anonymous sign-in. `engine/auth.js` rejects anonymous tokens.
 5. **Vercel preview environment variables (public identifiers only).**
+   - Preview builds fail closed until the separate review Firebase project is configured in
+     `config/auth-environments.json`, preview is marked active, and the preview variables are set.
+     An unconfigured preview cannot pass the Mission 50 build guard; do not reuse production
+     Firebase values or add temporary preview hosts.
    - `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_PROJECT_ID`,
-     `VITE_FIREBASE_AUTH_DOMAIN` — existing values, unchanged.
-   - `VITE_AUTH_AUTHORIZED_HOSTS` — comma-separated preview hostnames registered
-     in step 2.
-   - `VITE_PUBLIC_SITE_URL` — optional main-site origin for the preview
-     sign-in recovery link (defaults to `https://bursyar.vercel.app`).
+     `VITE_FIREBASE_AUTH_DOMAIN` — the separate review project values for preview.
+   - `VITE_AUTH_AUTHORIZED_HOSTS` — empty for preview builds; never temporary hostnames.
+   - `VITE_PUBLIC_SITE_URL` — unset for preview builds.
    - `VITE_ACCESS_REQUEST_URL` — optional HTTPS request-access page for an
      unenrolled pilot account; if unset the button is hidden.
    - Never put server secrets in `VITE_*` variables.
