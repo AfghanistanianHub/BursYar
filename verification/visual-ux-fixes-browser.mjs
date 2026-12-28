@@ -209,8 +209,11 @@ try {
    await page.close();
 
    // ---------- Your profile (H3, H5, M6, M7, M11) ----------
+   // Mission 52B M52-09: a signed-out visitor sees the sign-in action and the
+   // private document form stays hidden, so wait for the form to be attached
+   // (not visible) and keep checking its labels and CSS while locked.
    page = await open(lang, width, height, '#/prepare');
-   await page.waitForSelector('#documents form', {timeout: 20000});
+   await page.waitForSelector('#documents form', {state: 'attached', timeout: 20000});
    await page.waitForFunction(() => document.querySelector('.site .sign-in-action'), null, {timeout: 20000}).catch(() => {});
    await page.waitForTimeout(800);
    await shot(page, `${tag}-10-prepare-top`);

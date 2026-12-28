@@ -33,6 +33,9 @@ jobs:
       # wildcard auth domains and production auth/storage leaking into staging.
       - run: npm run validate:auth-env
       - run: npm test
+      # Mission 52B: document loss prevention, auth/status consolidation, dashboard
+      # and public UI regression contracts (Node tests; browsers run below).
+      - run: npm run test:mission52b
       - run: npm run test:evaluation
       # Mission 34: backup, restore, restart and rollback on synthetic databases
       # (SQLite and the runner's own PostgreSQL), then local capacity.
@@ -150,6 +153,9 @@ jobs:
       # Mission 50: real Firebase SDK, Auth emulator, production auth.js and
       # real handler relay paths. Covers the Mission 49 defects in Chromium.
       - run: npm run test:mission50-auth
+      # Mission 52B: auth error placement, navigation notice clearing, 
+      # long-email isolation and long-email RTL geometry in EN/FA/PS.
+      - run: npm run test:mission52b-auth
       - run: npm run test:auth-linking
       - run: npm run test:auth-feedback
       # The browser auth suite signs in, verifies and switches accounts through
@@ -272,6 +278,37 @@ jobs:
         with:
           name: browser-evidence
           path: verification/artifacts/
+          retention-days: 7
+  # Mission 52B: responsive/RTL/reflow, document loss prevention, dashboard
+  # geometry and low-bandwidth boot measurements. Separate job so the
+  # existing browser job keeps its 40-minute budget and artifacts stay small.
+  mission52b:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --global npm@11.9.0 --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+      - run: npm run prepare:ocr
+      - run: npx playwright install chromium
+      - run: npm run build
+      - run: npm run test:mission52b-responsive
+      - run: npm run test:mission52b-dashboard
+      - run: npm run test:mission52b-documents
+      - run: npm run test:mission52b-low-bandwidth
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mission52b-evidence
+          path: |
+            docs/mission52b/evidence/after
+            verification/artifacts/mission52b-documents
+            verification/artifacts/mission52b-dashboard
           retention-days: 7
   # Scan reading in the Safari engine. This is desktop WebKit on Linux, not an
   # iPhone: it checks behaviour, never memory limits or speed on a phone.

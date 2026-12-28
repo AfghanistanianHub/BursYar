@@ -204,7 +204,7 @@ try {
   const prompt = page.locator('#student-dashboard [data-saved-reconcile]');
   await expect(prompt).toBeVisible({timeout: 15000});
   await expect(prompt).toContainText(dashboardCopy.en.savedReconcileTitle);
-  await expect(prompt).toContainText('Your account data was erased on the server');
+  await expect(prompt).toContainText('Your account data was deleted from BursYar');
   await expect(prompt.locator('[data-saved-reconcile-keep]')).toHaveText(dashboardCopy.en.savedReconcileKeep);
   await expect(prompt.locator('[data-saved-reconcile-discard]')).toHaveText(dashboardCopy.en.savedReconcileDiscard);
   await expect(page.locator('[data-saved-sync]')).toBeHidden();

@@ -90,7 +90,14 @@
     "test:mission34-public-beta": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/mission34-public-beta-browser.mjs\"",
     "test:mission34-capacity": "node verification/mission34-capacity.mjs",
     "test:mission34-storage": "node verification/mission34-storage-rehearsal.mjs",
-    "test:mission25-persistence": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/mission25-persistence-browser.mjs\""
+    "test:mission25-persistence": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/mission25-persistence-browser.mjs\"",
+    "test:mission52b": "node --test tests/mission52b-auth.test.js tests/mission52b-dashboard.test.js tests/mission52b-documents.test.js tests/mission52b-public.test.js",
+    "test:mission52b-responsive": "node verification/mission52b-responsive-browser.mjs",
+    "test:mission52b-documents": "node verification/mission52b-document-loss-browser.mjs",
+    "test:mission52b-dashboard": "node verification/mission52b-dashboard-browser.mjs",
+    "test:mission52b-auth": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/mission52b-auth-browser.mjs\"",
+    "test:mission52b-low-bandwidth": "node verification/mission52b-low-bandwidth.mjs --label=ci --runs=2 --langs=en,fa,ps",
+    "test:mission52b-localization": "node scripts/mission52b-translation-registry.mjs && node scripts/mission31-localization-audit.mjs"
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "^5.3.0",

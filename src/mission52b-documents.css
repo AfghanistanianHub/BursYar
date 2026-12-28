@@ -1,0 +1,187 @@
+/* Mission 52B — document reliability, review padding and enlargement.
+ * Presentation only; document workflow, consent and OCR semantics stay in JS. */
+
+/* M52-10: the extracted-text review is a document, not a cramped form field. */
+#documents .document-extraction-preview {
+ padding: clamp(16px, 2.8vw, 24px);
+ display: flex;
+ flex-direction: column;
+ gap: 12px;
+}
+#documents .document-extraction-preview[hidden] { display: none; }
+#documents .document-extraction-preview > h3 { margin-block: 0; }
+#documents .document-review-grid {
+ gap: 18px;
+ align-items: start;
+ margin-block-start: 4px;
+}
+#documents .document-review-text {
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ min-inline-size: 0;
+}
+#documents .document-review-text > label {
+ margin: 0;
+ font-size: 0.9375rem;
+ line-height: 1.5;
+}
+#documents .document-review-text textarea {
+ inline-size: 100%;
+ min-block-size: 240px;
+ margin-block: 0;
+ padding: 14px 16px;
+ font-size: max(14px, 1rem);
+ line-height: 1.65;
+ box-sizing: border-box;
+ resize: vertical;
+}
+#documents .document-review-text textarea::selection { background: rgba(49, 88, 216, 0.18); }
+#documents .document-preview-actions { gap: 10px 12px; margin-block-start: 4px; }
+#documents .document-preview-provenance { margin-block: 0; line-height: 1.55; }
+
+/* M52-04: recovery stays next to the form and does not cover the preview. */
+#documents .document-recovery { padding: 12px 14px; line-height: 1.6; }
+#documents .document-recovery-actions { gap: 8px 10px; }
+#documents .document-recovery-actions button { white-space: normal; }
+#documents .document-signed-out-note {
+ margin: 12px 0 4px;
+ padding: 12px 14px;
+ border: 1px solid var(--line, #d8d0c8);
+ border-inline-start: 3px solid var(--navy, #14263a);
+ border-radius: var(--r-sm, 6px);
+ background: var(--paper-2, #f7f4ef);
+ color: var(--ink-2, #3d4650);
+ font-size: 0.9rem;
+ line-height: 1.6;
+}
+
+/* M52-21: meaningful enlargement with zoom controls and contained scrolling. */
+#documents .document-original-dialog {
+ inline-size: min(96vw, 1280px);
+ max-inline-size: min(96vw, 1280px);
+ max-block-size: 96dvh;
+ padding: 14px;
+ gap: 10px;
+ overflow: hidden;
+ box-sizing: border-box;
+}
+#documents .document-original-dialog[open] {
+ display: flex;
+ flex-direction: column;
+}
+#documents .document-original-dialog-head {
+ flex: 0 0 auto;
+ flex-wrap: wrap;
+ gap: 8px 12px;
+ margin-block-end: 0;
+}
+#documents .document-original-dialog-head .text-button { min-block-size: 44px; }
+#documents .document-zoom-controls {
+ flex: 0 0 auto;
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: center;
+ gap: 8px;
+}
+#documents .document-zoom-button {
+ min-inline-size: 44px;
+ min-block-size: 44px;
+ padding: 6px 12px;
+ font-size: 1.2rem;
+ line-height: 1;
+}
+#documents .document-zoom-value {
+ min-inline-size: 5ch;
+ text-align: center;
+ font-weight: 700;
+ font-variant-numeric: tabular-nums;
+ font-size: 0.95rem;
+}
+#documents .document-original-dialog-viewport {
+ flex: 1 1 auto;
+ min-block-size: 0;
+ max-block-size: min(68dvh, 760px);
+ max-inline-size: 100%;
+ overflow: auto;
+ overscroll-behavior: contain;
+ -webkit-overflow-scrolling: touch;
+ padding: 8px;
+ border: 1px solid var(--line-soft, #d8d0c8);
+ border-radius: var(--r-sm, 6px);
+ background: var(--surface-2, #f2f4f6);
+ scrollbar-gutter: stable;
+}
+#documents .document-original-dialog-viewport:focus-visible {
+ outline: 2px solid var(--navy-2, #1d3a57);
+ outline-offset: 2px;
+}
+#documents .document-original-dialog-image {
+ display: block;
+ inline-size: calc(var(--doc-zoom, 1) * 100%);
+ max-inline-size: none;
+ block-size: auto;
+ max-block-size: none;
+ margin-inline: auto;
+ margin-block: 0;
+ user-select: none;
+}
+#documents .document-original-dialog-image[hidden] { display: none; }
+#documents .document-original-dialog > .document-review-caption {
+ flex: 0 0 auto;
+ margin-block: 0;
+ font-size: max(12px, 0.8rem);
+ line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+ #documents .document-extraction-preview { padding: 14px; }
+ #documents .document-review-grid { gap: 14px; }
+ #documents .document-review-text textarea { padding: 13px 14px; min-block-size: 220px; }
+ #documents .document-original-dialog { inline-size: calc(100vw - 12px); max-inline-size: calc(100vw - 12px); padding: 10px; }
+ #documents .document-original-dialog-viewport { max-block-size: 62dvh; padding: 6px; }
+}
+
+/* M52-04/M52-19: non-destructive stale-build and network notice. It never
+ * replaces the application DOM, so a selected file and review edits survive. */
+.stale-build-notice {
+ position: fixed;
+ inset-inline: 12px;
+ inset-block-end: max(12px, env(safe-area-inset-bottom, 0px));
+ z-index: 140;
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ inline-size: min(560px, calc(100vw - 24px));
+ max-block-size: min(84dvh, 560px);
+ overflow: auto;
+ margin-inline: auto;
+ padding: 14px 16px;
+ border: 1px solid #14263a;
+ border-inline-start: 4px solid #3158d8;
+ border-radius: 8px;
+ background: #fff;
+ color: #1a1a1a;
+ box-shadow: 0 10px 30px rgba(20, 38, 58, 0.22);
+ font-family: var(--font-ui, system-ui, sans-serif);
+ font-size: 0.95rem;
+ line-height: 1.55;
+}
+.stale-build-notice[data-notice="deployment"],
+.stale-build-notice[data-notice="update-waiting"] { border-inline-start-color: #a15c00; }
+.stale-build-notice[data-notice="offline"] { border-inline-start-color: #8a3b2e; }
+.stale-build-notice-title { margin: 0; font-family: inherit; font-size: 1rem; line-height: 1.35; }
+.stale-build-notice-body { margin: 0; }
+.stale-build-notice-feedback { margin: 0; font-weight: 600; color: #8a3b2e; }
+.stale-build-notice-feedback:empty { display: none; }
+.stale-build-notice-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 2px; }
+.stale-build-notice-actions button { min-block-size: 44px; white-space: normal; text-align: center; }
+.stale-build-notice-actions .primary-link { flex: 1 1 auto; }
+@media (max-width: 430px) {
+ .stale-build-notice { inset-inline: 8px; inset-block-end: max(8px, env(safe-area-inset-bottom, 0px)); inline-size: calc(100vw - 16px); padding: 12px; }
+ .stale-build-notice-actions button { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .stale-build-notice { scroll-behavior: auto; }
+}

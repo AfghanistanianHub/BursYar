@@ -9,6 +9,7 @@
 // shared auth-status store instead of a one-shot flash, so opening the
 // dashboard or remounting this panel cannot hide the confirmation. A password
 // is never kept outside its input.
+import './mission52b-auth.css';
 import {signIn,keepSignedIn,setKeepSignedIn,accountAction} from './auth.js';
 import {betaText} from './public-beta-copy.js';
 import {learnEnrollmentMode} from './enrollment-mode.js';
@@ -16,6 +17,7 @@ import {setGoogleButtonContent} from './google-mark.js';
 import {legalRoutes,legalLinkCopy} from './legal-routes.js';
 import {isLegalTextApproved} from '../engine/legal-status.js';
 import {signInFailureMessage} from './auth-feedback.js';
+import {isolateLtr} from './ltr-isolate.js';
 import {authText} from './auth-copy.js';
 import {emailProblem,passwordProblem,emailAuthProblem} from './auth-email.js';
 import {
@@ -104,28 +106,56 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
  const mountId = ++mountSequence;
  renderSequence++;
  root.dataset.accountPanelMount = String(mountId);
- const status = element('p', {role: 'status', 'aria-live': 'polite'});
+ const status = element('p', {class: 'bx-auth-status', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true'});
  const identity = element('p', {class: 'bx-account-identity', dir: 'auto'});
  root.replaceChildren();
 
- function say(message) { status.textContent = message ?? ''; }
+ // Error messages use the live status region and move beside the form controls.
+ // role=status stays for the existing live-region contract; assertive live
+ // announcements and error styling make a failed attempt immediately clear.
+ function setStatusTone(tone) {
+  if (!status.textContent) return;
+  status.dataset.tone = tone;
+  status.classList.toggle('is-error', tone === 'error');
+  status.classList.toggle('is-success', tone === 'success');
+  status.setAttribute('aria-live', tone === 'error' ? 'assertive' : 'polite');
+  if (tone === 'error' && status.isConnected) {
+   try { status.scrollIntoView({block: 'nearest'}); } catch { /* older browsers */ }
+  }
+ }
+ function say(message, {tone = 'info'} = {}) {
+  const text = message ?? '';
+  status.textContent = text;
+  if (!text) {
+   status.removeAttribute('data-tone');
+   status.classList.remove('is-error', 'is-success');
+   status.setAttribute('aria-live', 'polite');
+   return;
+  }
+  setStatusTone(tone);
+ }
+ function markStatusError() { setStatusTone('error'); }
 
  if (signedIn) {
+  // The visible outcome block already carries the message; keep the live region
+  // for assistive technology without drawing the same sentence twice.
+  status.classList.add('bx-auth-status-sr');
   const name = account?.displayName || displayName || account?.email || '';
-  identity.textContent = name ? `${t.signedInAs}: ${name}` : '';
+  const shownName = account?.email && name === account.email ? isolateLtr(name) : name;
+  identity.textContent = shownName ? `${t.signedInAs}: ${shownName}` : '';
   const outcome = element('div', {class: 'bx-auth-outcome', hidden: true});
   const parts = [identity];
-  let resend = null, check = null, out = null;
+  let resend = null, check = null, out = null, verifyBox = null;
   if (account?.usesPassword && account.emailVerified === false) {
    resend = element('button', {type: 'button', class: 'bx-auth-secondary', 'data-action': 'resend-verification', text: actionLabel(language, 'resendVerification')});
    check = element('button', {type: 'button', class: 'bx-auth-secondary', 'data-action': 'check-verification', text: actionLabel(language, 'checkVerification')});
    resend.addEventListener('click', () => { void onAuthAction('resendVerification'); });
    check.addEventListener('click', () => { void onAuthAction('checkVerification'); });
-   const box = element('div', {class: 'bx-auth-verify', role: 'group', 'aria-labelledby': `${id}-verify`},
+   verifyBox = element('div', {class: 'bx-auth-verify', role: 'group', 'aria-labelledby': `${id}-verify`},
     element('strong', {id: `${id}-verify`, text: t.unverified}),
     element('p', {dir: 'auto', text: t.verifyBody(account.email)}),
     resend, check);
-   parts.push(outcome, box);
+   parts.push(outcome, verifyBox);
   } else {
    if (account?.usesPassword) parts.push(element('p', {class: 'bx-auth-badge', text: t.verified}));
    parts.push(outcome);
@@ -152,13 +182,20 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
    if (resend) resend.disabled = busy || resendCooling;
    if (check) check.disabled = busy;
    out.disabled = busy;
-   identity.textContent = name ? `${t.signedInAs}: ${name}` : '';
+   identity.textContent = shownName ? `${t.signedInAs}: ${shownName}` : '';
    if (!view) {
     outcome.hidden = true; outcome.replaceChildren();
     status.textContent = '';
     return;
    }
-   const showBlock = view.kind !== 'unverified' || Boolean(current.notice) || Boolean(current.actionMessage);
+   // M52-14: the verification box already states the required step and offers
+   // resend/check. Do not repeat the same verification error in a second block;
+   // keep the outcome only for a distinct notice (created/sent/failure).
+   const hasActionMessage = Boolean(current.actionMessage);
+   const showBlock = view.kind === 'unverified'
+    ? Boolean(current.notice) && !hasActionMessage
+    : true;
+   if (verifyBox && view.kind === 'unverified' && !showBlock) outcome.hidden = true;
    outcome.hidden = !showBlock;
    outcome.dataset.tone = view.tone;
    outcome.replaceChildren();
@@ -181,7 +218,10 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
      outcome.append(row);
     }
    }
+   // Keep the status text for the live-region and test contract without
+   // drawing a duplicate line under the visible outcome or verification box.
    status.textContent = view.statusText ?? '';
+   status.classList.add('bx-auth-status-sr');
   }
   const unsubscribe = subscribeAuthStatus(() => { if (root.contains(status)) syncOutcome(); });
   syncOutcome();
@@ -211,7 +251,7 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
    const note = element('p', {class: 'bx-auth-host-note', dir: 'auto', text: t.hostNote});
    google.after(note);
   }
-  if (announce) say(signInFailureMessage({code: 'auth/unauthorized-domain'}, language));
+  if (announce) say(signInFailureMessage({code: 'auth/unauthorized-domain'}, language), {tone: 'error'});
   // Only a same-environment stable recovery URL is offered; staging and
   // preview hosts never send a student to production to finish sign-in.
   const recovery = hostNotice?.recoveryUrl;
@@ -244,8 +284,8 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
    else if (error?.code === 'auth/account-exists-with-different-credential' && error.linkEmail) {
     memory.mode = 'signIn'; memory.email = error.linkEmail; render({focus: 'password'});
    } else {
-    say(signInFailureMessage(error, language));
     const quiet = ['auth/operation-in-progress', 'auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(error?.code);
+    say(signInFailureMessage(error, language), {tone: quiet ? 'info' : 'error'});
     if (error?.message !== 'Firebase sign-in is not configured' && !quiet) onError('account_action', error);
    }
   } finally { google.disabled = false; }
@@ -293,7 +333,7 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
    const submit = element('button', {type: 'submit', class: 'bx-auth-submit', text: t.resetSubmit});
    const back = element('button', {type: 'button', class: 'bx-auth-text', text: t.back});
    back.addEventListener('click', () => setMode('signIn', {focus: 'email'}));
-   form.append(element('p', {text: t.resetIntro}), ...emailRow, submit);
+   form.append(element('p', {dir: 'auto', text: t.resetIntro}), ...emailRow, status, submit);
    retryForm = () => { if (form.isConnected) form.requestSubmit(); };
    form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -303,11 +343,11 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
     submit.disabled = true; form.setAttribute('aria-busy', 'true'); say(t.sending);
     try {
      await withTimeout(accountAction('resetPassword', {email: email.value}), AUTH_ACTION_TIMEOUT_MS);
-     say(t.resetSent);
+     say(t.resetSent, {tone: 'success'});
     } catch (error) {
      const key = emailAuthProblem(error);
      // An unknown address is not revealed: it reads exactly like success.
-     say(key === 'wrongCredentials' ? t.resetSent : (t[key] ?? t.retry));
+     say(key === 'wrongCredentials' ? t.resetSent : (t[key] ?? t.retry), {tone: key === 'wrongCredentials' ? 'success' : 'error'});
      if (!['wrongCredentials', 'timeout', 'tooMany', 'emailInFlight', 'operationInProgress', 'emailOriginNotAuthorized'].includes(key)) onError('password_reset', error);
      if (['network', 'timeout', 'retry'].includes(key)) showRetry();
     } finally {
@@ -330,19 +370,22 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
   parts.push(google, element('p', {class: 'bx-auth-or', text: t.or}));
 
   const names = creating ? ['givenName', 'familyName'].map(key => element('input', {id: `${id}-${key}`, name: key, dir: 'auto', maxlength: '120', autocomplete: key === 'givenName' ? 'given-name' : 'family-name'})) : [];
-  if (creating) {
-   form.append(element('fieldset', {class: 'bx-auth-optional'},
-    element('legend', {text: t.optional}),
-    element('label', {for: names[0].id, text: t.givenName}), names[0],
-    element('label', {for: names[1].id, text: t.familyName}), names[1],
-    element('p', {class: 'bx-auth-hint', text: t.optionalNote})));
-  }
   const passwordError = fieldError(`${id}-password-error`);
   const hint = creating ? element('p', {id: `${id}-password-hint`, class: 'bx-auth-hint', text: t.passwordHint}) : null;
   const password = passwordField({id: `${id}-password`, label: creating ? t.newPassword : t.password, autocomplete: creating ? 'new-password' : 'current-password', t, describedBy: [hint && hint.id, passwordError.id].filter(Boolean).join(' ')});
   password.input.addEventListener('input', () => setFieldError(password.input, passwordError, null));
   const submit = element('button', {type: 'submit', class: 'bx-auth-submit', text: creating ? t.createSubmit : t.signInSubmit});
-  form.append(...[...emailRow, password.label, password.wrap, hint, passwordError, keepLabel, submit].filter(Boolean));
+  // M52-08: email and password are the required steps and come first. The
+  // optional name group follows them, so it never pushes the required fields
+  // below the phone fold or changes focus order ahead of them.
+  const optionalNames = creating
+   ? element('fieldset', {class: 'bx-auth-optional'},
+     element('legend', {text: t.optional}),
+     element('label', {for: names[0].id, text: t.givenName}), names[0],
+     element('label', {for: names[1].id, text: t.familyName}), names[1],
+     element('p', {class: 'bx-auth-hint', text: t.optionalNote}))
+   : null;
+  form.append(...[...emailRow, password.label, password.wrap, hint, passwordError, optionalNames, keepLabel, status, submit].filter(Boolean));
   parts.push(form);
   if (!creating) {
    const forgot = element('button', {type: 'button', class: 'bx-auth-text', 'data-action': 'forgot', text: t.forgot});
@@ -361,7 +404,7 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
    // Keep a redirect sign-in error visible across panel remounts and language
    // switches until the student starts a new attempt (A49-03).
    if (memory.redirectIssue === 'auth/unauthorized-domain') showUnavailable(false);
-   say(signInFailureMessage({code: memory.redirectIssue}, language));
+   say(signInFailureMessage({code: memory.redirectIssue}, language), {tone: 'error'});
   }
 
   retryForm = () => { if (form.isConnected) form.requestSubmit(); };
@@ -372,7 +415,7 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
    setFieldError(email, emailError, emailIssue ? t[emailIssue] : null);
    setFieldError(password.input, passwordError, passwordIssue ? t[passwordIssue] : null);
    after.replaceChildren();
-   if (emailIssue || passwordIssue) { say(t.fixFields); (emailIssue ? email : password.input).focus(); return; }
+   if (emailIssue || passwordIssue) { say(t.fixFields, {tone: 'error'}); (emailIssue ? email : password.input).focus(); return; }
    for (const control of [submit, google, tabSignIn, tabCreate]) control.disabled = true;
    memory.redirectIssue = null;
    form.setAttribute('aria-busy', 'true');
@@ -415,6 +458,7 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
    } catch (error) {
     const key = emailAuthProblem(error);
     say(t[key] ?? t.retry);
+    markStatusError();
     if (key === 'emailInUse') {
      const instead = element('button', {type: 'button', class: 'bx-auth-text', 'data-action': 'sign-in-instead', text: t.signInTab});
      instead.addEventListener('click', () => { after.replaceChildren(); say(''); setMode('signIn', {focus: 'password'}); });
@@ -463,6 +507,9 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
     // Keep non-link redirect errors in the panel memory too, so a language
     // switch or another remount shows the same message instead of losing it.
     memory.redirectIssue = issue;
+    // M52-03: a failed redirect returns to a closed dialog. Open it so the
+    // student actually sees the rejection beside the sign-in controls.
+    if (dialog && !dialog.open && account && !account.open) account.open = true;
    }
   }
   if (!isCurrentMount()) return;
@@ -478,7 +525,7 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
    };
    requestAnimationFrame(focusPassword);
   } else if (issue === 'auth/unauthorized-domain') showUnavailable(true);
-  else if (issue && issue !== 'link') say(signInFailureMessage({code: issue}, language));
+  else if (issue && issue !== 'link') say(signInFailureMessage({code: issue}, language), {tone: 'error'});
  }
  void firstRender();
  return () => {};

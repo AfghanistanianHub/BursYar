@@ -7,6 +7,13 @@
  * Weights 400/500/600/700. unicode-range means a browser downloads only the
  * subsets a page's characters need (Latin for en, Arabic for fa/ps).
  * font-display: swap is preserved from Fontsource.
+ *
+ * Mission 52B (M52-19): the HTML no longer preloads Latin font files for every
+ * visitor. Preloads competed with the render-blocking CSS and entry bundle on
+ * slow connections and forced Inter/Newsreader onto Dari and Pashto pages before
+ * the language was known. The language bootstrap in index.html sets lang/dir
+ * before first paint, and each font is now discovered from CSS only when the
+ * page's own characters and weights need that unicode-range subset.
  */
 
 /* Metric-matched fallbacks: the webfont is swapped in only after its file is
@@ -41,6 +48,13 @@
   descent-override: 30%;
   line-gap-override: 0%;
 }
+
+/* The footer wordmark is Persian/Pashto text on RTL pages. Without this
+ * high-specificity override it inherits the English display serif from
+ * design-system.css and makes every Dari/Pashto visitor download the 58 KB
+ * Newsreader file for one word. It belongs to the page's own UI face. */
+html[lang="fa"] .site .bx-footer-brand strong{font-family:"Vazirmatn","Vazirmatn Fallback","Noto Naskh Arabic",system-ui,"Segoe UI",Tahoma,sans-serif}
+html[lang="ps"] .site .bx-footer-brand strong{font-family:"Noto Naskh Arabic","Vazirmatn","Vazirmatn Fallback",system-ui,"Segoe UI",Tahoma,sans-serif}
 
 /* inter-latin-400-normal */
 @font-face {
