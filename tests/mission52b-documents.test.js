@@ -133,6 +133,16 @@ test('M52-04 a successful probe after a transient failure reports restored witho
   assert.equal(ui.action('retry').disabled, false, 'restored notice lets the student try the section again');
 });
 
+test('M52-04 an unknown probe result does not claim the connection is restored', async () => {
+  const {c, ui, reloads, setProbe} = controller({maxRetries: 2});
+  await c.handle(new TypeError('Failed to fetch'));
+  setProbe(() => ({kind: 'unknown'}));
+  await c.retriesFromNotice();
+  assert.equal(reloads(), 0);
+  assert.equal(ui.last().kind, 'network');
+  assert.match(ui.last().message, /still no connection/i);
+});
+
 test('M52-04 genuine deployment with unsaved document work never reloads without explicit confirmation', async () => {
   let risk = true;
   const unregister = registerStaleBuildWorkGuard(() => risk);
@@ -218,6 +228,23 @@ test('M52-04 document workflow registers the in-memory work guard and preserves 
   assert.match(docs, /autoAttempts=2/);
   assert.match(docs, /extractionController=new AbortController\(\)/);
   assert.match(docs, /extracted\.downloadInterrupted&&extracted\.unfinishedPages\?\.length\)showRecovery/);
+});
+
+test('M52-04 runtime module retries stay in a bounded query-busted URL set', () => {
+  const runtime = source('runtime-loaders.js');
+  assert.match(runtime, /export const MAX_RUNTIME_RETRY_URLS = 5/);
+  assert.match(runtime, /\(\(attempts\.get\(key\) \?\? 0\) % MAX_RUNTIME_RETRY_URLS\) \+ 1/);
+  assert.doesNotMatch(runtime, /attempts\.get\(key\) \?\? 0\) \+ 1/);
+});
+
+test('M52-04 stale-build confirmation is a modal alertdialog with a focus trap and inert background', () => {
+  const stale = source('stale-build.js');
+  assert.match(stale, /if \(view\.modal\) node\.setAttribute\('aria-modal', 'true'\)/);
+  assert.match(stale, /const inertBackground = doc =>/);
+  assert.match(stale, /try \{ child\.inert = true; \}/);
+  assert.match(stale, /if \(event\.key !== 'Tab'\) return;/);
+  assert.match(stale, /try \{ last\.focus\?\.\(\); \}/);
+  assert.match(stale, /try \{ first\.focus\?\.\(\); \}/);
 });
 
 test('M52-04 extraction preserves partial pages and marks a network interruption', () => {

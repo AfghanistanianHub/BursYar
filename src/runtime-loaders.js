@@ -9,6 +9,7 @@
 // fresh worker setup as the original direct imports.
 const PDF_BUILD_URL = '__BURS_YAR_PDF_RUNTIME_URL__';
 const OCR_BUILD_URL = '__BURS_YAR_OCR_RUNTIME_URL__';
+export const MAX_RUNTIME_RETRY_URLS = 5;
 const modules = new Map();
 const attempts = new Map();
 
@@ -22,7 +23,10 @@ function runtimeUrl(placeholder, moduleName, attempt) {
 async function load(key, placeholder, moduleName, firstUrl, pick, secondUrl) {
   let module = modules.get(key);
   if (!module) {
-    const attempt = (attempts.get(key) ?? 0) + 1;
+    // M52-04: keep the query-busted URL set bounded. After the maximum number
+    // of fresh URLs, retries cycle through the same small set instead of
+    // accumulating unbounded ?retry=N URLs in the browser cache.
+    const attempt = ((attempts.get(key) ?? 0) % MAX_RUNTIME_RETRY_URLS) + 1;
     attempts.set(key, attempt);
     const url = runtimeUrl(placeholder, moduleName, attempt);
     module = attempt === 1 ? await firstUrl() : await secondUrl(url);

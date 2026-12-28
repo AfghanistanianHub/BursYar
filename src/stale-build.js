@@ -149,9 +149,25 @@ function makeDomUi(win) {
  let node = null;
  let keyHandler = null;
  let currentView = null;
+ let inerted = [];
  const clearKeyHandler = () => { if (keyHandler) { win.document?.removeEventListener?.('keydown', keyHandler); keyHandler = null; } };
+ const restoreInert = () => {
+  for (const [element, value] of inerted) {
+   try { element.inert = value; } catch { /* old engines */ }
+  }
+  inerted = [];
+ };
+ const inertBackground = doc => {
+  restoreInert();
+  for (const child of Array.from(doc.body.children ?? [])) {
+   if (child === node || ['SCRIPT', 'STYLE', 'LINK', 'TEMPLATE'].includes(child.tagName)) continue;
+   inerted.push([child, child.inert === true]);
+   try { child.inert = true; } catch { inerted.pop(); }
+  }
+ };
  const hide = () => {
   clearKeyHandler();
+  restoreInert();
   if (node?.parentNode) node.parentNode.removeChild(node);
   node = null;
   currentView = null;
@@ -169,7 +185,7 @@ function makeDomUi(win) {
   node.dataset.notice = view.kind;
   node.replaceChildren();
   node.setAttribute('role', view.modal ? 'alertdialog' : 'status');
-  if (view.modal) node.setAttribute('aria-modal', 'false');
+  if (view.modal) node.setAttribute('aria-modal', 'true');
   else node.removeAttribute('aria-modal');
   const heading = doc.createElement('h2');
   heading.className = 'stale-build-notice-title';
@@ -205,15 +221,31 @@ function makeDomUi(win) {
   }
   if (view.modal) {
    clearKeyHandler();
+   inertBackground(doc);
    keyHandler = event => {
-    if (event.key !== 'Escape') return;
     if (currentView?.kind !== view.kind) return;
-    event.preventDefault();
-    view.actions?.find(action => action.id === 'keep-working')?.onClick?.();
+    if (event.key === 'Escape') {
+     event.preventDefault();
+     view.actions?.find(action => action.id === 'keep-working')?.onClick?.();
+     return;
+    }
+    if (event.key !== 'Tab') return;
+    const items = Array.from(node.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+    if (!items.length) { event.preventDefault(); return; }
+    const first = items[0], last = items[items.length - 1], active = doc.activeElement;
+    if (event.shiftKey && (active === first || !node.contains(active))) {
+     event.preventDefault();
+     try { last.focus?.(); } catch { /* focus is optional */ }
+    } else if (!event.shiftKey && (active === last || !node.contains(active))) {
+     event.preventDefault();
+     try { first.focus?.(); } catch { /* focus is optional */ }
+    }
    };
    doc.addEventListener('keydown', keyHandler);
    const focusTarget = node.querySelector(`[data-action="${view.focusAction ?? 'keep-working'}"]:not([disabled])`) ?? node.querySelector('button:not([disabled])');
    try { focusTarget?.focus?.({preventScroll: true}); } catch { /* focus is optional */ }
+  } else {
+   restoreInert();
   }
   return true;
  };
@@ -433,7 +465,9 @@ export function createStaleBuildController({
    showNetwork('offline');
    return;
   }
-  if (result?.probeFailed !== true) {
+  // Only claim the connection is restored when the probe verified the served
+  // build. An unknown stamp or failed probe leaves the section status unproven.
+  if (result?.probeFailed !== true && result?.kind !== 'unknown' && result?.kind !== 'offline') {
    state.retryMessage = '';
    showNetwork('network', {restored: true});
    return;
@@ -498,7 +532,10 @@ export function createStaleBuildController({
    Promise.resolve().then(probe).then(result => {
     state.busy = false;
     if (result?.kind === 'deployment') { handleDeployment(result.servedStamp); return; }
-    if (state.kind === 'network' || state.kind === 'offline' || state.kind === 'restored') showNetwork(result?.kind === 'offline' ? 'offline' : 'network', {restored: true});
+    if (state.kind === 'network' || state.kind === 'offline' || state.kind === 'restored') {
+     const healthy = result?.probeFailed !== true && result?.kind !== 'unknown' && result?.kind !== 'offline';
+     showNetwork(result?.kind === 'offline' ? 'offline' : 'network', {restored: healthy});
+    }
    }).catch(() => {
     state.busy = false;
     if (state.kind === 'network' || state.kind === 'offline') showNetwork('network');

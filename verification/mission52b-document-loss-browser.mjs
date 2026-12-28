@@ -490,6 +490,19 @@ try {
     await expect(notice).toHaveAttribute('data-notice', 'deployment', {timeout: 10000});
     check(scenario, 'genuine deployment never auto-reloads while a file is selected', await page.evaluate(() => window.__m52Marker === 'unsaved-work'));
     check(scenario, 'deployment alert explains that reload discards unsaved work and asks for confirmation', /discard unsaved document work/i.test(await notice.innerText()) && await notice.locator('[data-action="reload-discard"]').isVisible() && await notice.locator('[data-action="keep-working"]').isVisible());
+    const modalA11y = await page.evaluate(() => {
+      const alert = document.querySelector('.stale-build-notice');
+      const app = document.querySelector('#app');
+      return {role: alert?.getAttribute('role'), modal: alert?.getAttribute('aria-modal'), backgroundInert: app?.inert === true};
+    });
+    check(scenario, 'deployment alert is a modal dialog with an inert background', modalA11y.role === 'alertdialog' && modalA11y.modal === 'true' && modalA11y.backgroundInert, JSON.stringify(modalA11y));
+    await notice.locator('[data-action="keep-working"]').focus();
+    await page.keyboard.press('Shift+Tab');
+    const wrappedBack = await page.evaluate(() => document.activeElement?.getAttribute('data-action'));
+    check(scenario, 'deployment alert keeps keyboard focus inside the dialog', wrappedBack === 'reload-discard', `focus=${wrappedBack}`);
+    await page.keyboard.press('Tab');
+    const wrappedForward = await page.evaluate(() => document.activeElement?.getAttribute('data-action'));
+    check(scenario, 'deployment alert wraps Tab focus to the first action', wrappedForward === 'keep-working', `focus=${wrappedForward}`);
     await notice.locator('[data-action="keep-working"]').click();
     await expect(notice).toHaveAttribute('data-notice', 'update-waiting');
     check(scenario, 'keep working leaves the page and file intact', await page.evaluate(() => window.__m52Marker === 'unsaved-work') && await form.locator('input[type=file]').evaluate(el => el.files.length === 1));

@@ -69,6 +69,19 @@
  word-break: break-word;
  unicode-bidi: plaintext;
 }
+/* M52-03/M52-14: specific resend/check errors stay visible inside the
+   verification box instead of being drawn as a duplicate generic block. */
+.bx-auth-verify-feedback {
+ margin: 4px 0 0;
+ font-weight: 600;
+ color: #8a3b2e;
+ overflow-wrap: anywhere;
+ word-break: break-word;
+ unicode-bidi: plaintext;
+}
+.bx-auth-verify-feedback[data-tone="warning"] { color: #8a5300; }
+.bx-auth-verify-feedback[hidden] { display: none; }
+.bx-auth-verify-feedback:empty { display: none; }
 .site .account-dialog .bx-account-identity {
  overflow-wrap: anywhere;
  word-break: break-word;

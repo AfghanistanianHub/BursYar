@@ -145,15 +145,17 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
   identity.textContent = shownName ? `${t.signedInAs}: ${shownName}` : '';
   const outcome = element('div', {class: 'bx-auth-outcome', hidden: true});
   const parts = [identity];
-  let resend = null, check = null, out = null, verifyBox = null;
+  let resend = null, check = null, out = null, verifyBox = null, verifyFeedback = null;
   if (account?.usesPassword && account.emailVerified === false) {
    resend = element('button', {type: 'button', class: 'bx-auth-secondary', 'data-action': 'resend-verification', text: actionLabel(language, 'resendVerification')});
    check = element('button', {type: 'button', class: 'bx-auth-secondary', 'data-action': 'check-verification', text: actionLabel(language, 'checkVerification')});
    resend.addEventListener('click', () => { void onAuthAction('resendVerification'); });
    check.addEventListener('click', () => { void onAuthAction('checkVerification'); });
+   verifyFeedback = element('p', {class: 'bx-auth-verify-feedback', hidden: true, dir: 'auto'});
    verifyBox = element('div', {class: 'bx-auth-verify', role: 'group', 'aria-labelledby': `${id}-verify`},
     element('strong', {id: `${id}-verify`, text: t.unverified}),
     element('p', {dir: 'auto', text: t.verifyBody(account.email)}),
+    verifyFeedback,
     resend, check);
    parts.push(outcome, verifyBox);
   } else {
@@ -190,12 +192,20 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
    }
    // M52-14: the verification box already states the required step and offers
    // resend/check. Do not repeat the same verification error in a second block;
-   // keep the outcome only for a distinct notice (created/sent/failure).
+   // show the specific action message visibly inside the verification box (M52-03)
+   // and keep the outcome only for a distinct notice (created/sent/failure).
    const hasActionMessage = Boolean(current.actionMessage);
+   const actionText = hasActionMessage ? (view.statusText ?? '') : '';
+   const showActionFeedback = view.kind === 'unverified' && Boolean(actionText);
+   if (verifyFeedback) {
+    verifyFeedback.hidden = !showActionFeedback;
+    verifyFeedback.textContent = showActionFeedback ? actionText : '';
+    if (showActionFeedback) verifyFeedback.dataset.tone = view.tone ?? 'info';
+    else verifyFeedback.removeAttribute('data-tone');
+   }
    const showBlock = view.kind === 'unverified'
-    ? Boolean(current.notice) && !hasActionMessage
+    ? (hasActionMessage ? !showActionFeedback : Boolean(current.notice))
     : true;
-   if (verifyBox && view.kind === 'unverified' && !showBlock) outcome.hidden = true;
    outcome.hidden = !showBlock;
    outcome.dataset.tone = view.tone;
    outcome.replaceChildren();

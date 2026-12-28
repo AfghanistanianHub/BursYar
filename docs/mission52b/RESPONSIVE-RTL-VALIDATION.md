@@ -10,7 +10,7 @@
 
 - Languages: English (`en`, LTR), Persian/Dari (`fa`, RTL), Pashto (`ps`, RTL).
 - Widths: `320, 360, 390, 430, 768, 1024, 1440, 1920` px.
-- Public views checked per combination: home, find, check, prepare (and compact mobile menu on phone widths).
+- Public views checked per combination by `verification/mission52b-responsive-browser.mjs`: home, find and prepare (plus compact mobile menu on phone widths). The `check` route is covered by the existing `verification/public-route-matrix.mjs` suite at 320, 360, 390, 430, 768, 1024, 1280, 1440 and 1920 px in EN/FA/PS, and that suite passed on the candidate in CI.
 - Reflow simulations (clearly identified browser zoom-equivalent CSS viewport checks, since desktop browser zoom is not available inside headless Playwright):
   - 1440 px at 125% = 1152 px, 150% = 960 px, 200% = 720 px;
   - 390 px at 125% = 312 px, 150% = 260 px, 200% = 195 px (clamped to 280 px by test harness).
@@ -35,7 +35,7 @@
 
 ### Dashboard browser geometry
 
-`verification/mission52b-dashboard-browser.mjs` checked EN/FA/PS at 320 px and 1280 px (4 reported combinations; 8 checks total, all pass):
+`verification/mission52b-dashboard-browser.mjs` checked EN/FA/PS at 320 px plus Persian at 1280 px (4 reported combinations: `en@320`, `fa@320`, `ps@320`, `fa@1280`; 8 checks total, all pass):
 
 - distinct evidence-specific plan task headings (M52-22);
 - deadline wrapping (M52-11);
@@ -64,3 +64,4 @@ The referenced audit screenshots were unavailable; the before set was generated 
 - Reflow at 125/150/200% uses the documented simulated CSS viewport sizes above rather than an actual browser zoom UI.
 - Real-device checks (touch hardware, Safari dynamic viewport bars, OS font scaling, native select pickers) remain pending.
 - Automated accessibility rules do not replace manual screen-reader review (see `ACCESSIBILITY-RESULTS.md`).
+- The dedicated Mission 52B responsive/reflow suite covers home, find and prepare browsers checks; dashboard and signed-in authentication surfaces were not included in the full eight-width and 125/150/200% reflow matrix. Dashboard checks cover the 4 combinations listed above; auth checks cover 320, 360, 390 and 430 px plus the documented emulator scenarios.

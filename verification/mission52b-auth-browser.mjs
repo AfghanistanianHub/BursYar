@@ -277,12 +277,15 @@ scenario('RTL_EMAIL: long address stays intact and does not overflow; unverified
   const controls = document.querySelector('#student-dashboard #account-controls');
   const outcome = controls?.querySelector('.bx-auth-outcome');
   const verify = controls?.querySelector('.bx-auth-verify');
+  const feedback = controls?.querySelector('.bx-auth-verify-feedback');
   const status = controls?.querySelector('[role=status]');
   const style = status ? getComputedStyle(status) : null;
   return {
    verifyVisible: !!verify && verify.getClientRects().length > 0,
    outcomeHidden: !outcome || outcome.hidden === true,
    statusIsVisuallyHidden: !!style && (style.position === 'absolute' && (style.width === '1px' || style.clipPath === 'inset(50%)')),
+   feedbackVisible: !!feedback && feedback.hidden === false && feedback.getClientRects().length > 0,
+   feedbackText: feedback?.textContent?.trim() ?? '',
    outcomeText: outcome && !outcome.hidden ? outcome.innerText : '',
    statusText: status?.textContent?.trim() ?? ''
   };
@@ -290,6 +293,7 @@ scenario('RTL_EMAIL: long address stays intact and does not overflow; unverified
  check(verify.verifyVisible, 'unverified account shows its verification box');
  check(verify.outcomeHidden, `M52-14 generic verification error is not repeated in a second outcome block (${verify.outcomeText})`);
  check(verify.statusIsVisuallyHidden, `M52-14 live-region text does not draw a second visible verification error (${verify.statusText})`);
+ check(verify.feedbackVisible && verify.feedbackText.length > 0, `M52-03/M52-14 specific verification action error stays visible inside the verification box (${verify.feedbackText})`);
  await s.context.close();
 
  for (const language of ['fa', 'ps']) {

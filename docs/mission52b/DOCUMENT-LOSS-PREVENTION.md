@@ -32,7 +32,9 @@ While any guard is active, automatic reload/recovery is blocked. Refresh require
 
 - `src/runtime-loaders.js` loads the PDF and OCR runtime chunks lazily.
 - Only a **successful** import is cached. A failed import is not cached as permanently failed.
-- A load failure retries with a bounded query-busted module URL (`?retry=N`), so WebKit does not reuse a failed module map entry. Retry counters remain bounded and shared across the existing document flow.
+- A load failure retries with a bounded query-busted module URL (`?retry=N`), so WebKit does not reuse a failed module map entry. `MAX_RUNTIME_RETRY_URLS = 5` bounds the distinct URL set (`?retry=2` through `?retry=5`, then the counter cycles within that set); retry counters remain bounded and shared across the existing document flow.
+- The destructive refresh confirmation is a modal `role="alertdialog"` (`aria-modal="true"`) with an inert page background and a Tab/Shift+Tab focus trap; Escape returns to the keep-working path.
+- A probe result of `unknown` (no build stamp) never claims the connection is restored; the notice keeps the non-destructive retry path and no reload occurs.
 - `vite.config.js` replaces `__BURS_YAR_PDF_RUNTIME_URL__` and `__BURS_YAR_OCR_RUNTIME_URL__` with the emitted chunk paths at build time.
 - Both `extractDocumentText` call sites pass `pdfLoader: loadPdfRuntime` and `ocrLoader: loadOcrRuntime`.
 - Retry never appends to existing extracted text and never writes over student edits; partial completed pages retain page provenance.
@@ -59,8 +61,8 @@ node verification/mission52b-document-loss-browser.mjs
 
 | Browser | Checks | Result |
 |---|---|---|
-| Chromium | 53 | 53 pass, 0 fail |
-| WebKit | 53 | 53 pass, 0 fail |
+| Chromium | 56 | 56 pass, 0 fail |
+| WebKit | 56 | 56 pass, 0 fail |
 
 Scenarios covered:
 
@@ -71,7 +73,7 @@ Scenarios covered:
 - retry does not duplicate extracted text or overwrite student edits;
 - no page horizontal overflow from enlargement; contained scrolling and zoom controls;
 - signed-out view shows sign-in action instead of unusable upload controls;
-- stale-build restored feedback path.
+- stale-build restored feedback path, unknown probe handling, modal alertdialog background inerting and Tab/Shift+Tab focus trap.
 
 Evidence artifacts:
 

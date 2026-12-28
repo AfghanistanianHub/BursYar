@@ -16,6 +16,7 @@ Mission 48–50 authentication protections were kept: provider allowlists, email
 - Uses error styling and accessible announcement semantics (`role="alert"` / live region, associated description), visible at 320, 360, 390 and 430 px.
 - Invalid credentials, throttling, network failure and unauthorized-domain errors were tested separately and each displays the appropriate generic, enumeration-safe localized message.
 - Entered email and focus are preserved; password fields keep secure defaults and clear/show behavior from Mission 50.
+- Signed-in unverified accounts show specific resend/check action errors visibly inside the verification box (`.bx-auth-verify-feedback`) instead of hiding them in a visually hidden live region.
 
 ### M52-05 — Transient success notices clear on navigation
 
@@ -37,7 +38,7 @@ Mission 48–50 authentication protections were kept: provider allowlists, email
 ### M52-14 — Account heading spacing and duplicate verification errors
 
 - Account heading spacing corrected in `src/mission52b-auth.css`.
-- Duplicate verification error outcomes are consolidated into one visible outcome.
+- Duplicate generic verification error outcomes are consolidated into one visible verification box; the specific action error (still unverified, throttling, unauthorized email domain) is visible inside that box and no duplicate generic outcome block is drawn.
 
 ### M52-23 — Email isolation in RTL
 

@@ -12,6 +12,7 @@ import {
  describeAuthOutcome,
  navigationClearsTransientNotice,
  resetAuthStatus,
+ setAuthActionMessage,
  setAuthCapability,
  setAuthNotice
 } from '../src/auth-status.js';
@@ -171,9 +172,14 @@ test('M52-08 registration puts email and password before the optional name group
 });
 
 test('M52-14 duplicate verification errors are suppressed and account headings have spacing', () => {
+ assert.match(panel, /verifyFeedback = element\('p', \{class: 'bx-auth-verify-feedback', hidden: true, dir: 'auto'\}\)/);
  assert.match(panel, /const hasActionMessage = Boolean\(current\.actionMessage\)/);
- assert.match(panel, /const showBlock = view\.kind === 'unverified'\s*\n\s*\? Boolean\(current\.notice\) && !hasActionMessage\s*\n\s*: true/);
- assert.match(panel, /if \(verifyBox && view\.kind === 'unverified' && !showBlock\) outcome\.hidden = true/);
+ assert.match(panel, /const actionText = hasActionMessage \? \(view\.statusText \?\? ''\) : ''/);
+ assert.match(panel, /const showActionFeedback = view\.kind === 'unverified' && Boolean\(actionText\)/);
+ assert.match(panel, /verifyFeedback\.hidden = !showActionFeedback/);
+ assert.match(panel, /verifyFeedback\.textContent = showActionFeedback \? actionText : ''/);
+ assert.match(panel, /const showBlock = view\.kind === 'unverified'\s*\n\s*\? \(hasActionMessage \? !showActionFeedback : Boolean\(current\.notice\)\)\s*\n\s*: true/);
+ assert.match(panel, /outcome\.hidden = !showBlock/);
  assert.match(panel, /status\.classList\.add\('bx-auth-status-sr'\)/);
  assert.match(css, /\.site \.account-dialog \.bx-auth-body > h3 \{[\s\S]*margin-block: 2px 4px/);
  assert.match(css, /\.site \.account-dialog \.bx-auth-tabs \{ margin-block-end: 12px; \}/);
@@ -185,6 +191,14 @@ test('M52-14 duplicate verification errors are suppressed and account headings h
  const view = describeAuthOutcome(authState(), 'en', unverified);
  assert.equal(view.kind, 'unverified');
  assert.match(view.body, /verification/i);
+ // M52-03/M52-14: an action error on an unverified account has a specific
+ // visible message that the verification box can show once.
+ setAuthActionMessage({key: 'stillUnverified', uid: unverified.uid});
+ const actionView = describeAuthOutcome(authState(), 'en', unverified);
+ assert.equal(actionView.kind, 'unverified');
+ assert.ok(actionView.statusText && actionView.statusText.length > 0, 'action error text is available for visible feedback');
+ assert.match(panel, /bx-auth-verify-feedback/);
+ assert.match(css, /\.bx-auth-verify-feedback \{[\s\S]*font-weight: 600/);
  resetAuthStatus();
 });
 

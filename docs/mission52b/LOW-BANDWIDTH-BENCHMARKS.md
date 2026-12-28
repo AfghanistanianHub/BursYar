@@ -87,3 +87,4 @@ CI runs `npm run test:mission52b-low-bandwidth` (`--label=ci --runs=2 --langs=en
 - Only Chromium was benchmarked; WebKit/Chromium functional suites exist, but no WebKit timing comparison is claimed.
 - Cached/warm results vary with local cache and run order and should not be read as a strict regression between individual runs.
 - Slow-connection feedback and first-text paint were measured on synthetic throttling; real 2G/3G radio behavior (latency spikes, connection handoff) was not tested.
+- Cumulative Layout Shift (CLS) and font-swap layout stability were **not** instrumented in this benchmark. There is no quantitative CLS result here. The responsive/RTL suites check for horizontal overflow and caption/counter overlap at each width, and the boot splash provides an early localized shell, but the Phase 4 no-layout-shift requirement remains a visual/structural check, not a measured CLS score.

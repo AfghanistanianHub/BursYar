@@ -2,9 +2,10 @@
 // Mission 52B translation registry update.
 //
 // Finds every EN/FA/PS string that changed or is new in the Mission 52B worktree
-// compared with the branch baseline (HEAD), reads the current value from the
-// source module, and records it as PENDING human review in
-// docs/TRANSLATION-REVIEW.json. Never marks a row reviewed.
+// compared with the pinned integration baseline (ede8a74 by default, or the
+// first CLI argument / M52B_BASELINE), reads the current value from the source
+// module, and records it as PENDING human review in docs/TRANSLATION-REVIEW.json.
+// Never marks a row reviewed. Needs full git history for the baseline archive.
 import {mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
@@ -98,10 +99,13 @@ async function snapshot(base) {
   return found;
 }
 
-// Build a baseline copy from git HEAD (source modules and their engine imports).
+// Build a baseline copy from the pinned integration commit so the registry
+// stays reproducible after Mission 52B is committed to the branch.
+const baselineRef = process.argv[2] || process.env.M52B_BASELINE || 'ede8a74';
+execFileSync('git', ['rev-parse', '--verify', `${baselineRef}^{commit}`], {cwd: root, stdio: 'pipe'});
 const baseline = mkdtempSync(join(tmpdir(), 'bursyar-m52b-translation-'));
 try {
-  execFileSync('sh', ['-c', `git archive HEAD src engine index.html | tar -x -C '${baseline}'`], {cwd: root});
+  execFileSync('sh', ['-c', `git archive '${baselineRef.replaceAll("'", "'\\''")}' src engine index.html | tar -x -C '${baseline}'`], {cwd: root});
   symlinkSync(join(root, 'node_modules'), join(baseline, 'node_modules'), 'dir');
   const before = await snapshot(baseline);
   const current = await snapshot(root);
