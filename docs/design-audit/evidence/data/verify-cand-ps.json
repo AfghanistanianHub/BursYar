@@ -1,0 +1,605 @@
+{
+ "build": "cand",
+ "lang": "ps",
+ "find390": {
+  "cards": 13,
+  "emptyCautions": 11,
+  "visibleEmpty": 11,
+  "h": 18,
+  "css": [
+   "grid",
+   "9px 12px",
+   "rgb(247, 238, 214)",
+   "3px solid rgb(125, 91, 28)"
+  ],
+  "search": "rgb(207, 199, 184)",
+  "skips": [
+   "1>3@1"
+  ],
+  "overflow": 0,
+  "ui": [
+   "20.66 fill 1.10 rgba(0, 0, 0, 0)",
+   "1.65 fill 1.01 rgb(207, 199, 184)"
+  ],
+  "t24": []
+ },
+ "find1440": {
+  "cards": 13,
+  "emptyCautions": 11,
+  "visibleEmpty": 11,
+  "h": 18,
+  "css": [
+   "grid",
+   "9px 12px",
+   "rgb(247, 238, 214)",
+   "3px solid rgb(125, 91, 28)"
+  ],
+  "search": "rgb(207, 199, 184)",
+  "skips": [
+   "1>3@1"
+  ],
+  "overflow": 0,
+  "ui": [
+   "20.66 fill 1.10 rgba(0, 0, 0, 0)",
+   "1.65 fill 1.01 rgb(207, 199, 184)",
+   "1.66 fill 1.00 rgb(207, 199, 184)"
+  ],
+  "t24": []
+ },
+ "home1440": {
+  "index": {
+   "t": "۱ له ۴",
+   "paintedLTR": [
+    "۱",
+    "۴",
+    "له"
+   ],
+   "dir": "ltr",
+   "fs": "12px",
+   "hidden": true
+  },
+  "story": {
+   "t": "۱ له ۶",
+   "paintedLTR": [
+    "۶",
+    "له",
+    "۱"
+   ],
+   "dir": "rtl",
+   "fs": "10px",
+   "hidden": true
+  },
+  "storyOverlapsLink": [],
+  "overflow": 0,
+  "small": [
+   ".bx-hero-visual>figcaption.by-story-footnote|11.0",
+   ".bx-walk-step-copy>span.bx-walk-index|11.0",
+   ".editorial-opportunity>p.editorial-opportunity-meta|11.0"
+  ],
+  "logo": [
+   ".header>a.logo 114x34"
+  ]
+ },
+ "home390": {
+  "index": {
+   "t": "۱ له ۴",
+   "paintedLTR": [
+    "۱",
+    "۴",
+    "له"
+   ],
+   "dir": "ltr",
+   "fs": "12px",
+   "hidden": true
+  },
+  "story": {
+   "t": "۱ له ۶",
+   "paintedLTR": [
+    "۶",
+    "له",
+    "۱"
+   ],
+   "dir": "rtl",
+   "fs": "8px",
+   "hidden": true
+  },
+  "storyOverlapsLink": [
+   "ناڅرګندتیا"
+  ],
+  "overflow": 0,
+  "small": [
+   ".bx-hero-visual>figcaption.by-story-footnote|11.0",
+   ".bx-walk-step-copy>span.bx-walk-index|11.0",
+   ".editorial-opportunity>p.editorial-opportunity-meta|11.0"
+  ],
+  "logo": [
+   ".header>a.logo 91x30"
+  ],
+  "text200": [
+   0,
+   []
+  ]
+ },
+ "prepare": {
+  "390": {
+   "m": [
+    {
+     "t": "پروفایل او اسناد",
+     "l": 20,
+     "rt": 370,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 36
+    },
+    {
+     "t": "د لوستلو پرمختللې تنظیمات",
+     "l": 62,
+     "rt": 328,
+     "pad": "14px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    },
+    {
+     "t": "د فایل پر ځای د سند متن ولیک",
+     "l": 62,
+     "rt": 328,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    },
+    {
+     "t": "د ملاتړ شوي متن بڼه",
+     "l": 45,
+     "rt": 345,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    },
+    {
+     "t": "نور جزئیات (اختیاري)",
+     "l": 45,
+     "rt": 345,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    },
+    {
+     "t": "د اکسفورډ کلارنډون شرایط (اخ",
+     "l": 45,
+     "rt": 345,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    },
+    {
+     "t": "ګام په ګام لارښوونې",
+     "l": 33,
+     "rt": 357,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    },
+    {
+     "t": "لارښوود بېلګه (فرضي معلومات)",
+     "l": 33,
+     "rt": 355,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    },
+    {
+     "t": "رسمي سرچینه تحلیل کړئ",
+     "l": 33,
+     "rt": 357,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    },
+    {
+     "t": "لارموندونکی · ستاسو راتلونکي",
+     "l": 33,
+     "rt": 357,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    },
+    {
+     "t": "د لارې نقشه وګورئ",
+     "l": 58,
+     "rt": 332,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    },
+    {
+     "t": "د بورسونو لړلیک او د څېړنې ط",
+     "l": 33,
+     "rt": 357,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    }
+   ],
+   "lab": [
+    "ژبهEnglishدریپښتو|13px|600|normal",
+    "په دې وسیله ننوتلی وساتئدا|13px|500|normal",
+    "تحصیلي سند (TXT/PDF/PNG/JP|21.06px|600|normal",
+    "د انځور د متن پېژندنې ژبه |13px|600|normal",
+    "د ایستلو پاڼې (یوازې PDF)|13px|600|normal",
+    "معمولي (چټک‌تر)|13px|500|normal",
+    "لوړ دقت (ورو، اضافي OCR کت|13px|500|normal",
+    "خپلکار|13px|500|normal",
+    "لږه حافظه (زاړه ټلیفونونه،|13px|500|normal",
+    "د تحصیلي سند متن|13px|600|normal",
+    "موافق یم چې بورس‌یار دا سن|13px|600|normal",
+    "تر ټولو لوړ تحصیلي سند|13px|600|normal",
+    "د زده کړو غوښتل شوې کچه|13px|600|normal",
+    "تحصیلي سابقه (اداره، رشته،|13px|600|normal"
+   ],
+   "cb": [
+    {
+     "id": "",
+     "labels": 1,
+     "label": [
+      324,
+      62
+     ]
+    },
+    {
+     "id": "document-consent",
+     "labels": 1,
+     "label": [
+      282,
+      49
+     ]
+    },
+    {
+     "id": "profile-consent",
+     "labels": 1,
+     "label": [
+      316,
+      25
+     ]
+    },
+    {
+     "id": "academic-consent",
+     "labels": 1,
+     "label": [
+      316,
+      25
+     ]
+    }
+   ]
+  },
+  "1440": {
+   "m": [
+    {
+     "t": "پروفایل او اسناد",
+     "l": 156,
+     "rt": 1284,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 40
+    },
+    {
+     "t": "د لوستلو پرمختللې تنظیمات",
+     "l": 206,
+     "rt": 1234,
+     "pad": "14px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    },
+    {
+     "t": "د فایل پر ځای د سند متن ولیک",
+     "l": 206,
+     "rt": 1234,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    },
+    {
+     "t": "د ملاتړ شوي متن بڼه",
+     "l": 181,
+     "rt": 1259,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    },
+    {
+     "t": "نور جزئیات (اختیاري)",
+     "l": 181,
+     "rt": 1259,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    },
+    {
+     "t": "د اکسفورډ کلارنډون شرایط (اخ",
+     "l": 181,
+     "rt": 1259,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    },
+    {
+     "t": "ګام په ګام لارښوونې",
+     "l": 181,
+     "rt": 1259,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    },
+    {
+     "t": "لارښوود بېلګه (فرضي معلومات)",
+     "l": 181,
+     "rt": 1257,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    },
+    {
+     "t": "رسمي سرچینه تحلیل کړئ",
+     "l": 181,
+     "rt": 1259,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    },
+    {
+     "t": "لارموندونکی · ستاسو راتلونکي",
+     "l": 181,
+     "rt": 1259,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    },
+    {
+     "t": "د لارې نقشه وګورئ",
+     "l": 206,
+     "rt": 1234,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    },
+    {
+     "t": "د بورسونو لړلیک او د څېړنې ط",
+     "l": 181,
+     "rt": 1259,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 61
+    }
+   ],
+   "lab": [
+    "ژبهEnglishدریپښتو|13px|600|normal",
+    "په دې وسیله ننوتلی وساتئدا|13px|500|normal",
+    "تحصیلي سند (TXT/PDF/PNG/JP|13px|600|normal",
+    "د انځور د متن پېژندنې ژبه |13px|600|normal",
+    "د ایستلو پاڼې (یوازې PDF)|13px|600|normal",
+    "معمولي (چټک‌تر)|13px|500|normal",
+    "لوړ دقت (ورو، اضافي OCR کت|13px|500|normal",
+    "خپلکار|13px|500|normal",
+    "لږه حافظه (زاړه ټلیفونونه،|13px|500|normal",
+    "د تحصیلي سند متن|13px|600|normal",
+    "موافق یم چې بورس‌یار دا سن|13px|600|normal",
+    "تر ټولو لوړ تحصیلي سند|13px|600|normal",
+    "د زده کړو غوښتل شوې کچه|13px|600|normal",
+    "تحصیلي سابقه (اداره، رشته،|13px|600|normal"
+   ],
+   "cb": [
+    {
+     "id": "",
+     "labels": 1,
+     "label": [
+      1094,
+      48
+     ]
+    },
+    {
+     "id": "document-consent",
+     "labels": 1,
+     "label": [
+      1044,
+      25
+     ]
+    },
+    {
+     "id": "profile-consent",
+     "labels": 1,
+     "label": [
+      1094,
+      25
+     ]
+    },
+    {
+     "id": "academic-consent",
+     "labels": 1,
+     "label": [
+      542,
+      25
+     ]
+    }
+   ]
+  }
+ },
+ "forced": {
+  "find": {
+   "off": [
+    "none",
+    "3px",
+    "rgb(0, 0, 0)",
+    "none",
+    "rgb(0, 0, 0)"
+   ],
+   "on": [
+    "none",
+    "3px",
+    "rgba(5, 0, 73, 0.8)",
+    "none",
+    "rgba(5, 0, 73, 0.8)"
+   ]
+  },
+  "check": {
+   "off": [
+    "none",
+    "3px",
+    "rgb(0, 0, 0)",
+    "none",
+    "rgb(0, 0, 0)"
+   ],
+   "on": [
+    "none",
+    "3px",
+    "rgba(5, 0, 73, 0.8)",
+    "none",
+    "rgba(5, 0, 73, 0.8)"
+   ]
+  }
+ },
+ "dash": {
+  "dashboard390": {
+   "sticky": [
+    [
+     "skip-link",
+     "fixed",
+     -64,
+     47
+    ],
+    [
+     "dashboard-nav",
+     "fixed",
+     737,
+     107
+    ]
+   ],
+   "t24": [],
+   "overflow": 0,
+   "partlyHidden": [],
+   "fullyHidden": []
+  },
+  "account390": {
+   "sticky": [
+    [
+     "skip-link",
+     "fixed",
+     -64,
+     47
+    ],
+    [
+     "dashboard-nav",
+     "fixed",
+     737,
+     107
+    ]
+   ],
+   "t24": [],
+   "overflow": 0,
+   "partlyHidden": [],
+   "fullyHidden": []
+  },
+  "dashboard667": {
+   "sticky": [
+    [
+     "skip-link",
+     "fixed",
+     -64,
+     47
+    ],
+    [
+     "dashboard-nav",
+     "fixed",
+     268,
+     107
+    ]
+   ],
+   "t24": [],
+   "overflow": 0,
+   "partlyHidden": [],
+   "fullyHidden": []
+  },
+  "account667": {
+   "sticky": [
+    [
+     "skip-link",
+     "fixed",
+     -64,
+     47
+    ],
+    [
+     "dashboard-nav",
+     "fixed",
+     268,
+     107
+    ]
+   ],
+   "t24": [],
+   "overflow": 0,
+   "partlyHidden": [],
+   "fullyHidden": []
+  },
+  "dashboard1440": {
+   "sticky": [
+    [
+     "skip-link",
+     "fixed",
+     -64,
+     47
+    ],
+    [
+     "dashboard-nav",
+     "sticky",
+     70,
+     830
+    ]
+   ],
+   "t24": [],
+   "overflow": 0,
+   "partlyHidden": [],
+   "fullyHidden": []
+  },
+  "account1440": {
+   "sticky": [
+    [
+     "skip-link",
+     "fixed",
+     -64,
+     47
+    ],
+    [
+     "dashboard-nav",
+     "sticky",
+     70,
+     830
+    ]
+   ],
+   "t24": [],
+   "overflow": 0,
+   "partlyHidden": [],
+   "fullyHidden": []
+  }
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "build": "207",
+ "lang": "ps",
+ "home1440": {
+  "index": {
+   "t": "۱ له ۴",
+   "paintedLTR": [
+    "۴",
+    "له",
+    "۱"
+   ],
+   "dir": "rtl",
+   "fs": "12px",
+   "hidden": true
+  },
+  "story": {
+   "t": "۱ له ۶",
+   "paintedLTR": [
+    "۶",
+    "له",
+    "۱"
+   ],
+   "dir": "rtl",
+   "fs": "10px",
+   "hidden": true
+  },
+  "storyOverlapsLink": [],
+  "overflow": 0,
+  "small": [
+   ".bx-hero-visual>figcaption.by-story-footnote|11.0",
+   ".bx-walk-step-copy>span.bx-walk-index|11.0",
+   ".editorial-opportunity>p.editorial-opportunity-meta|11.0"
+  ],
+  "logo": [
+   ".header>a.logo 114x34"
+  ]
+ },
+ "find1440": {
+  "cards": 13,
+  "emptyCautions": 0,
+  "visibleEmpty": 0,
+  "search": "rgb(207, 199, 184)",
+  "skips": [
+   "1>3@1"
+  ],
+  "overflow": 0,
+  "ui": [
+   "20.66 fill 1.10 rgba(0, 0, 0, 0)",
+   "1.65 fill 1.01 rgb(207, 199, 184)",
+   "1.66 fill 1.00 rgb(207, 199, 184)"
+  ],
+  "t24": []
+ },
+ "find390": {
+  "cards": 13,
+  "emptyCautions": 0,
+  "visibleEmpty": 0,
+  "search": "rgb(207, 199, 184)",
+  "skips": [
+   "1>3@1"
+  ],
+  "overflow": 0,
+  "ui": [
+   "20.66 fill 1.10 rgba(0, 0, 0, 0)",
+   "1.65 fill 1.01 rgb(207, 199, 184)"
+  ],
+  "t24": []
+ },
+ "home390": {
+  "index": {
+   "t": "۱ له ۴",
+   "paintedLTR": [
+    "۴",
+    "له",
+    "۱"
+   ],
+   "dir": "rtl",
+   "fs": "12px",
+   "hidden": true
+  },
+  "story": {
+   "t": "۱ له ۶",
+   "paintedLTR": [
+    "۶",
+    "له",
+    "۱"
+   ],
+   "dir": "rtl",
+   "fs": "12px",
+   "hidden": true
+  },
+  "storyOverlapsLink": [
+   "ناڅرګندتیا"
+  ],
+  "overflow": 0,
+  "small": [],
+  "logo": [],
+  "text200": [
+   0,
+   []
+  ]
+ },
+ "forced": {
+  "find": {
+   "off": [
+    "none",
+    "3px",
+    "rgb(0, 0, 0)",
+    "none",
+    "rgb(0, 0, 0)"
+   ],
+   "on": [
+    "none",
+    "3px",
+    "rgba(5, 0, 73, 0.8)",
+    "none",
+    "rgba(5, 0, 73, 0.8)"
+   ]
+  },
+  "check": {
+   "off": [
+    "none",
+    "3px",
+    "rgb(0, 0, 0)",
+    "none",
+    "rgb(0, 0, 0)"
+   ],
+   "on": [
+    "none",
+    "3px",
+    "rgba(5, 0, 73, 0.8)",
+    "none",
+    "rgba(5, 0, 73, 0.8)"
+   ]
+  }
+ },
+ "dash": "ERR page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#student-dashboard:not([hidden]) h1') to be visible\u001b[22m\n",
+ "prepare": "ERR page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#document-upload-form') to be visible\u001b[22m\n\u001b[2m    62 × locator"
+}
