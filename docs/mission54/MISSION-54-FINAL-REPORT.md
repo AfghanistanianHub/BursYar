@@ -57,8 +57,11 @@ There were no P0 findings.
 
 ## For the owner
 
-1. **CI will show a red `verify` job.** A unit-test fixture dated 2026-11-30 expired. It fails on every branch,
-   including the untouched candidate. It is unrelated to design, so it was not changed here.
+1. **The CI `verify` job is red for two reasons unrelated to this work.** Both reproduce on the untouched candidate,
+   so neither was changed here. A separate PR is proposed.
+   - `npm audit` reports three moderate advisories in `glob`, `minimatch` and `rimraf`, published after the candidate's
+     last green run on 2026-12-28. `package.json` pins the affected versions.
+   - Once that is fixed, a unit test fails: its fixture, dated 2026-11-30, has expired.
 2. **PR 207 has a small keyboard defect.** At 390px in Pashto its 12px story counter covers the last chapter link.
    Mission 54 avoids this, but merging PR 207 brings it in.
 3. **PR 207's Vercel previews show ERROR.** The cause was not investigated.

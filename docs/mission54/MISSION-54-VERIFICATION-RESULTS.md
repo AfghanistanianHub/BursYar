@@ -52,13 +52,23 @@ returned to its baseline size, which is the only style change after them.
 
 | Check | Cause |
 | --- | --- |
-| Unit test "a tombstone survives recent churn…" (`plan-storage-limits.test.js`) | A fixture date of 2026-11-30 is now past the 30-day window. **This will turn the CI `verify` job red on every branch.** |
+| Unit test "a tombstone survives recent churn…" (`plan-storage-limits.test.js`) | A fixture date of 2026-11-30 is now past the 30-day window. **It will fail the CI `verify` job once the audit step below passes.** |
 | `mission24-remediation-browser` | Waits for the text "Extracting page 2 of 10", which passed too quickly here. Same failure on the baseline. |
 | `plan-tasks-browser` | One status label differs after a task edit. Same failure on the baseline; cause not investigated. |
 
 The baseline had a second unit failure, a storage-path test that fails only when the checkout is under `/tmp`.
 
 No assertion was weakened and no failing test was edited or skipped.
+
+## GitHub CI on `f4c6e44`
+
+| Job | Result |
+| --- | --- |
+| browser (includes the Mission 54 check), visual-ux, scan-webkit, emulator | Pass |
+| docling, presidio, trafilatura and macOS helper | Pass |
+| verify | **Fail** at `npm audit`: three moderate advisories in pinned dependencies. The untouched candidate fails the same audit, and Mission 54 changes no dependency. |
+
+`verify` stopped before its unit-test step, so the unit-test results above come from local runs.
 
 ## With Mission 52B (PR 207), trial merge
 
@@ -79,5 +89,5 @@ For the Admin Studio results see `MISSION-54-ADMIN-STUDIO-IMPACT.md`.
 - The complete OverlayQA report.
 - Live staging, which is behind Vercel sign-in.
 - Firefox and Safari, physical phones, and screen readers.
-- Real Google sign-in, live AI services and Firebase-emulator suites. CI runs the emulator suites.
+- Real Google sign-in and live AI services. The Firebase-emulator suites ran in CI only.
 - A native Dari or Pashto reader's review. No wording changed.
