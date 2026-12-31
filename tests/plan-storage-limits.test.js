@@ -1,4 +1,4 @@
-import test from 'node:test';
+import test, {afterEach, beforeEach, mock} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -9,6 +9,14 @@ import {RemoteDocumentStore} from '../engine/remote-documents.js';
 import {buildAssessmentPlan} from '../src/assessment-plan.js';
 import {createPlanRecord} from '../src/plan-record.js';
 import {MAX_ACTIVE_PLANS, MAX_PLANS_BYTES, planRecordBytes} from '../engine/plan-record.js';
+
+// The store stamps and prunes with the current time, while the plans below carry
+// fixed dates. Left on the real clock, the deletion watermark (now minus 31 days)
+// eventually passes their evaluatedAt and the store rightly refuses them as stale.
+// Only Date is controlled, so each test sees the same age on any day it runs.
+const NOW = new Date('2026-11-30T12:00:00.000Z');
+beforeEach(() => mock.timers.enable({apis: ['Date'], now: NOW}));
+afterEach(() => mock.timers.reset());
 
 function openStore() {
  const dir = mkdtempSync(join(tmpdir(), 'bursyar-plan-limits-'));
@@ -72,6 +80,7 @@ test('a tombstone survives recent churn and is pruned only after its retention w
    assert.equal(removed.deleted, true);
   }
   // New plans prune by age, not by count: these tombstones are hours old.
+  mock.timers.tick(3 * 60 * 60 * 1000);
   for (let index = 6; index < 9; index += 1) assert.equal(put(store, 'award-' + index, largeRecord('award-' + index)).ok, true);
   const stillKnown = store.listPlans('alice').filter(row => row.deleted).map(row => row.id);
   assert.deepEqual(stillKnown.sort(), ['award-0', 'award-1', 'award-2']);
