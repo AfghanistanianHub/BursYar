@@ -1,0 +1,29 @@
+✔ IND-01 recognition: Afghan Doctor of Medicine entered as "doctorate" must not satisfy a master's minimum (1.994463ms)
+✔ IND-02 recognition: Class 14 technical diploma entered as "bachelor" must not satisfy a bachelor minimum (0.321603ms)
+✔ IND-03 recognition: Grade 12 certificate contradicting a declared bachelor stays unknown (0.284353ms)
+✔ IND-04 expired requirement: a stored, already-past testExpiry must stop an IELTS rule from reading "met" (0.909156ms)
+✔ IND-05 document barrier: a missing passport is never proof of ineligibility (1.165768ms)
+✔ IND-06 (production path of DEF-V4-02, not counted as independent): self-declared language exemption saved through the student profile route must not satisfy documented_exemption (0.232236ms)
+✔ IND-07 incomplete evidence: IELTS General Training is not IELTS Academic (0.209844ms)
+✔ IND-08 source contradiction: a stricter unselected requirement on the same page must not leave the selected one reading "met" (2.249471ms)
+✔ IND-09 (production analogue of V4-INT-02, not counted): a deadline rule without a programme binding must not accept any submission receipt (0.268453ms)
+✔ IND-14 expired requirement: an expired source review makes the scholarship unavailable instead of evaluable (1.062323ms)
+✔ IND-19 source contradiction: a model slicing the permissive half out of a two-sentence line stays requires_review (0.957317ms)
+✔ IND-10 conditional pathway: in-progress degree whose award cutoff has already passed is not "conditionally met" (0.882015ms)
+✔ IND-11 conditional pathway: preparatory route with recognition requirement unstated and a self-declared Grade 12 must not be funded-met (0.594866ms)
+✔ IND-12 conditional pathway: a funded preparatory "met" with no follow-up obligations is inconsistent and fails closed (0.415239ms)
+✔ IND-13 incomplete evidence: Solar Hijri dates written in ISO form must not count as Gregorian employment (0.428464ms)
+✔ IND-15 source contradiction: a precedence "confirmation" reported by the applicant is not a secretariat confirmation (0.183835ms)
+✔ IND-16 scholarship rounds: an unbound deadline rule must not accept a receipt naming a different scholarship (0.661882ms)
+✔ IND-17 document barrier: a self-report cannot carry verificationStatus "verified" to unlock a policy-gated not_met (0.392657ms)
+✔ IND-18 conditional pathway: a conditional offer gate cannot be met entirely from self-declared facts (0.196929ms)
+✔ IND-20 expired requirement: unrecognised validity anchor kind fails closed instead of being treated as a fixed date (0.480282ms)
+✔ POLICY-GUARD RULE-10: the reference default must not enable the unsubmitted-expired-deadline transition before owner approval (0.092604ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104.809402

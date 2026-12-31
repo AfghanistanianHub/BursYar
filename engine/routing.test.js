@@ -5,7 +5,7 @@ import {adultPolicy} from '../tests/helpers/policy.js';
 async function check(context,adapter){
  let calls=0,reservations=0,prompts=0;
  const actual={provider:'meta',model:'muse-spark-1.3',available:true,infer:async()=>{calls++;throw Error('outage');},reservationUnits:()=>{prompts++;return 1;},quota:{reserve(){reservations++;}},...adapter};
- const server=createInferenceServer({projectId:'demo-bursyar',origin:'http://localhost',verify:async()=>({uid:'one',aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true}),quota:actual.quota,infer:actual.infer,providers:{[actual.provider]:actual},policyContextForRequest:async()=>context,diagnose(){}});
+ const server=createInferenceServer({projectId:'demo-bursyar',origin:'http://localhost',verify:async()=>({uid:'one',aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true}),quota:actual.quota,infer:actual.infer,privacyGuard:async()=>false,providers:{[actual.provider]:actual},policyContextForRequest:async()=>context,diagnose(){}});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  try{const response=await fetch(`http://127.0.0.1:${server.address().port}/api/analyze`,{method:'POST',headers:{authorization:'Bearer test','content-type':'application/json','x-country':'CA','x-age':'25'},body:JSON.stringify({text:'Applicants must hold a bachelor degree.',sourceUrl:'https://example.edu',language:'en',country:'CA',age:25})});return {status:response.status,calls,reservations,prompts};}finally{await new Promise(r=>server.close(r));}
 }

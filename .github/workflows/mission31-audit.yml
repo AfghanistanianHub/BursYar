@@ -1,0 +1,39 @@
+name: Mission 31 localization audit
+# Keeps the reconciliation manifest, the two reviewer worksheets and SHA256SUMS
+# in step with the registry. The artifacts are generated, so they are never
+# edited by hand: this job runs the generator and commits only docs/mission31.
+# A push made with GITHUB_TOKEN does not start another run, so it cannot loop.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - docs/TRANSLATION-REVIEW.json
+      - docs/mission31/**
+      - scripts/mission31-localization-audit.mjs
+permissions:
+  contents: write
+concurrency:
+  group: mission31-audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Reconcile the registry against the source
+        run: node scripts/mission31-localization-audit.mjs
+      - name: Commit the generated deliverables
+        run: |
+          git config user.name "BursYar localization audit"
+          git config user.email "audit@users.noreply.github.com"
+          git add docs/mission31
+          if git diff --cached --quiet; then
+            echo "No generated change."
+          else
+            git commit -m "Mission 31: regenerate reconciliation manifest and review worksheets"
+            git push
+          fi

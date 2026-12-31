@@ -1,0 +1,23 @@
+{
+  "mode": "LOCAL_AUTH_EMULATOR_BROWSER_REAL_AUTH_MODULE_SYNTHETIC_ACCOUNTS",
+  "languages": [
+    "en",
+    "fa",
+    "ps"
+  ],
+  "checks": [
+    {
+      "id": "M33-D01-en-create-single-request",
+      "pass": true,
+      "detail": "[{\"requestType\":\"VERIFY_EMAIL\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":null}]"
+    },
+    {
+      "id": "M33-D01-en-create-request-had-continue-url",
+      "pass": true,
+      "detail": "{\"requestType\":\"VERIFY_EMAIL\",\"continueUrl\":\"http://127.0.0.1:5173/#dashboard/account\",\"email\":null}"
+    }
+  ],
+  "failures": 0,
+  "passed": false,
+  "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  locator('#auth-banner').locator('.auth-banner-title')\nExpected: \"Your account was created, but the verification email was not sent\"\nReceived: \"Your account was created\"\nTimeout:  10000ms\n\nCall log:\n  - Expect \"toHaveText\" locator('#auth-banner').locator('.auth-banner-title') with timeout 10000ms\n  - waiting for locator('#auth-banner').locator('.auth-banner-title')\n    - locator resolved to <strong class=\"auth-banner-title\">Sign-in successful</strong>\n    - unexpected value \"Sign-in successful\"\n    23 × locator resolved to <strong class=\"auth-banner-title\">Your account was created</strong>\n       - unexpected value \"Your account was created\"\n\n    at captureRawStack (/workspace/chats/3a9c7bedd4351c93f0cb5c4e/node_modules/playwright-core/lib/coreBundle.js:9551:17)\n    at callMatcherAsStep (/workspace/chats/3a9c7bedd4351c93f0cb5c4e/node_modules/playwright/lib/matchers/expect.js:13342:57)\n    at Object.toHaveText (/workspace/chats/3a9c7bedd4351c93f0cb5c4e/node_modules/playwright/lib/matchers/expect.js:13334:23)\n    at /tmp/m33-baseline/verification/mission33-email-delivery-browser.mjs:107:56"
+}

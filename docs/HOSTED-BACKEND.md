@@ -1,8 +1,16 @@
 # Hosted backend connection
 
 The public frontend is https://bursyar.vercel.app. Same-origin `/api/*` and
-`/health` are proxied to https://bursyar-api.onrender.com. Authentication headers
-and the frontend Origin reach the existing gateway; no permissive CORS is added.
+`/health` from **that hostname only** are proxied to https://bursyar-api.onrender.com.
+Every other hostname — every preview branch alias and every per-deployment URL —
+is proxied to the isolated review backend, https://bursyar-release-review.onrender.com,
+so a preview cannot write to production student data. Authentication headers
+and the frontend Origin reach the gateway; no permissive CORS is added.
+
+Vercel matches a rewrite's `has` host exactly and takes the first match, so the
+production hostname is the one host-scoped row and the catch-all rows are the
+review backend. A branch that has never existed is therefore routed by the same
+rule as the two old aliases: see the routing table in the current check below.
 
 ## Configuration sources
 
@@ -10,7 +18,7 @@ Two files and this page describe one topology; change them together.
 
 | Concern | Source |
 | --- | --- |
-| Frontend hosting, proxy target, CSP and headers | `vercel.json` |
+| Frontend hosting, per-host proxy target, CSP and headers | `vercel.json` |
 | Backend service definition (build, start, health check, env names) | `render.yaml` |
 | Gateway variables and limits | `.env.example`, `docs/INFERENCE-RUNBOOK.md` |
 | Verified live state | this page, in the dated sections below |
@@ -20,7 +28,59 @@ The API hostname appears once in configuration: the rewrite target in
 can be recreated from the repository; it is **not** connected as a Render
 blueprint, so syncing it never creates or replaces the live service. Automatic
 deploys are disabled: the intended, tested `main` commit is deployed explicitly
-twice (the frontend from Vercel, the backend from Render).
+twice (the frontend from Vercel, the backend from Render). The review backend
+is a separate manual Render service outside `render.yaml`, so nothing here
+creates or replaces it.
+
+## Current check — 2026-12-17
+
+Read-only, no credentials used and nothing promoted.
+
+| Check | Result |
+| --- | --- |
+| `GET https://bursyar-api.onrender.com/health` | `200` JSON after a free-plan cold start (the first probes returned Render's `503 Application loading` interstitial). `capabilities.build.commit` = `a99791f46b9f3e6116840011bb717bac781f5d9f` |
+| Production backend `documentStorage` / `planStorage` | both `available: true`; `deterministicOnly: true`; `inferenceVerified: false` |
+| Production backend Meta | `disabled`, reason `meta_credentials_missing` — the earlier "Meta configured, gated per request" record is superseded |
+| Production backend self-declared consent | `groqConsent: {offered: true, provider: "bedrock", regions: ["AF","CA"], version: 1}` |
+| `GET https://bursyar-release-review.onrender.com/health` | `200` JSON after cold start. `capabilities.build.commit` = `ba8cd17f8fe1f8684f1b2ab1559abfba2fc9a760`, both stores `available: true`, Meta `disabled` (`provider_config_missing`), `deterministicOnly: true` |
+| `GET https://bursyar.vercel.app/` and `/health` | `401` `Protected deployment` — Vercel Authentication is on for the production domain (`vercel_auth_enabled: true`, `password_enabled: false`, `auto_vercel_auth_redirect: true`). This is BY-01, an owner setting |
+| `GET <RC integration preview alias>/health` | `401` `Protected deployment` — the same protection covers the preview aliases |
+| Served frontend build SHA | **Unmeasurable** while protection is on: the document and the `/health` rewrite never reach an unauthenticated caller. Not inferred from the manifest |
+| Live routing through a Vercel hostname | **Unmeasurable** for the same reason. Proven offline instead, by the first-match resolver and its tests |
+| `origin/main` | `36c853c` — reconciled into this branch at `1b8e923`. `#175` drops the retired Groq and Meta keys from the blueprint, matching the live service, whose Meta reports `meta_credentials_missing`; it changes no engine code, and the production backend build stays `a99791f` |
+| `RELEASE.md` recorded rows | frontend `2162be3` and backend `7dbd75f`, both measured 2026-11-22. Neither is today's state; the manifest is bookkeeping until step 5 of its release procedure is re-run |
+
+### Which API each hostname reaches
+
+Offline, from `vercel.json` with the first-match rule in `scripts/release-check.mjs`
+(`rewriteFor`), and asserted in `tests/rc-preview-routing.test.js`:
+
+| Hostname | `/api/:path*` | `/health` |
+| --- | --- | --- |
+| `bursyar.vercel.app` (production alias, also `RELEASE.md`'s smoke target) | `https://bursyar-api.onrender.com/api/…` (production) | `https://bursyar-api.onrender.com/health` |
+| `bursyar-git-work-rc-integration-20-2641a1-…` (this integration branch) | review backend | review backend |
+| `bursyar-git-work-restore-approved-eca994-…` | review backend | review backend |
+| any other branch alias, e.g. `bursyar-git-main-…`, and any new branch | review backend | review backend |
+| any per-deployment URL, e.g. `bursyar-j3pprxjnr-…` | review backend | review backend |
+
+Before this change the reverse was true: only the two aliases named in
+`vercel.json` reached the review backend, and everything else — including every
+new preview branch and every per-deployment URL — reached the **production**
+backend. `docs/CLAUDE-CODE-HANDOFF.md` recorded that per-deployment URLs hit
+production; that record is now superseded.
+
+Consequences to keep in mind:
+
+- A production deployment's own URL (not the alias) now also reaches the review
+  backend. That is the safe direction: the only host the production backend
+  accepts is the one its CORS origin names, so a per-deployment URL could not
+  write to production anyway.
+- The review backend accepts one `BURSYAR_ORIGIN`. Previews on any other host
+  will be refused at `403 Origin denied` — fail-closed, not a write to
+  production. Setting that origin, or enrolling a synthetic preview account, is
+  an owner decision.
+- Changing routing is a frontend deployment: this commit changed `vercel.json`
+  only, and production keeps its previous rewrites until an owner promotes.
 
 ## Current check — 2026-11-21 01:55 UTC
 

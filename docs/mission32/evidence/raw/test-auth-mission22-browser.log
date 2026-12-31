@@ -1,0 +1,17 @@
+npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> bursyar-web@1.0.0 test:auth-mission22-browser
+> firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth "node verification/mission22-auth-regression-browser.mjs"
+
+i  emulators: Starting emulators: auth
+i  emulators: Detected demo project ID "demo-bursyar", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  Running script: node verification/mission22-auth-regression-browser.mjs
+i  To verify the email address mission22.en@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=OXoo0xzNKXE4BqW9ax3NdW-UmAFGAqowJjYAWX5a0pfXE6BSkRhqJH&apiKey=fake-api-key&continueUrl=http%3A%2F%2F127.0.0.1%3A5173%2F%23dashboard%2Faccount
+i  To reset the password for mission22.en@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=resetPassword&lang=en&oobCode=13JA2Ieg11RVLAJmv7p1SZrj6A6pjnXVGY3eYpiWz_15nOBHYIlBo7&apiKey=fake-api-key&continueUrl=http%3A%2F%2F127.0.0.1%3A5173%2F%23dashboard%2Faccount&newPassword=NEW_PASSWORD_HERE
+i  To verify the email address mission22.ps@example.test, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=kTrrXEf1viP6jEma5pOVwRPB2dqkVJ1P7pwdvGkbM7hdoPqDvNzzz_&apiKey=fake-api-key&continueUrl=http%3A%2F%2F127.0.0.1%3A5173%2F%23dashboard%2Faccount
+{"mode":"MISSION22_AUTH_REGRESSION_BROWSER","languages":["en","fa","ps"],"scenarios":["registration-banner-remount-verification-signin","failed-verification-email-resend","server-authoritative-pilot-access","preview-host-inline-note"],"checks":37,"screenshots":20,"passed":true}
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

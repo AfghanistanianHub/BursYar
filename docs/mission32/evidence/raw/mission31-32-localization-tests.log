@@ -1,0 +1,20 @@
+✔ Pashto counts use Eastern Arabic-Indic digits like the rest of the copy (23.095065ms)
+✔ Persian and English counts keep their own conventions (0.360567ms)
+✔ no user-interface module formats numbers outside the shared formatter (1.619138ms)
+✔ the erasure confirmation builds its date from the shared date formatter (0.417102ms)
+✔ university reads دانشگاه in Persian and پوهنتون in Pashto (1.921996ms)
+✔ the Pashto show/toggle labels use the standard imperative (0.141695ms)
+✔ the hero transcript image is named in the page language, not hardcoded English (0.35203ms)
+✔ the final translation registry has 317 pending rows and no human approval (3.561292ms)
+✔ homeCopy.instrument.paperAria is registered verbatim and stays pending review (1.479707ms)
+✔ generated reconciliation and both human-review worksheets match the 317-row registry (2.597163ms)
+✔ all new Mission 32 registry rows are verified against source by the generator (0.694483ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 211.524199
+LOC_TEST_EXIT=0

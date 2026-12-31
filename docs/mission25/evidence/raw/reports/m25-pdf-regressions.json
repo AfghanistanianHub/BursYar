@@ -1,0 +1,137 @@
+{
+  "mode": "REAL_PDFJS_REAL_TESSERACT_REAL_ENGINE_MOCKED_AUTH_SYNTHETIC_FIXTURES",
+  "generatedAt": "2026-12-22T02:42:23.168Z",
+  "checks": [
+    {
+      "id": "01-mixed-pdf-text",
+      "pass": true,
+      "detail": "\"SYNTHETIC TEXT PAGE ONE\\nDegree: bachelor\\nSCANNED SYNTHETIC PAGE TWO\\nGPA: 3.2/4\\nSYNTHETIC TEXT PAGE T\""
+    },
+    {
+      "id": "01-mixed-pdf-ocr-page",
+      "pass": true,
+      "detail": "\"SYNTHETIC TEXT PAGE ONE Degree: bachelor SCANNED SYNTHETIC PAGE TWO GPA: 3.2/4 SYNTHETIC TEXT PAGE THREE\""
+    },
+    {
+      "id": "01-mixed-pdf-provenance",
+      "pass": true,
+      "detail": "\"Extracted 3 of 3 pages (2 text layer, 1 OCR).\""
+    },
+    {
+      "id": "01-mixed-pdf-no-write-before-confirm",
+      "pass": true,
+      "detail": "writes=0"
+    },
+    {
+      "id": "02-mixed-pdf-saved-provenance",
+      "pass": true,
+      "detail": "[[1,\"text\"],[2,\"ocr\"],[3,\"text\"]]"
+    },
+    {
+      "id": "02-mixed-pdf-claims",
+      "pass": true,
+      "detail": "[[\"degree\",1],[\"gpa\",2]]"
+    },
+    {
+      "id": "02-mixed-pdf-reader",
+      "pass": true,
+      "detail": "provenance=\"PDF: 3 pages · extracted 3 (text layer + OCR)\" claims=[\"Page 1 · Original source excerpt · not verified\",\"Page 2 · Original source excerpt · not verified\"]"
+    },
+    {
+      "id": "02-mixed-pdf-http-retrieval",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "03-encrypted-pdf-real-probe",
+      "pass": true,
+      "detail": "{\"missing\":{\"opened\":false,\"name\":\"PasswordException\",\"code\":1},\"withPassword\":{\"opened\":true,\"pages\":1,\"text\":\"SYNTHETIC ENCRYPTED SECRET Degree: master\"}}"
+    },
+    {
+      "id": "04-encrypted-pdf-rejected-safely",
+      "pass": true,
+      "detail": "status=\"Invalid or unsupported PDF file.\" writes=1"
+    },
+    {
+      "id": "05-low-quality-scan-readable",
+      "pass": true,
+      "detail": "\"SYNTHETIC LOW QUALITY SCAN Degree: master\""
+    },
+    {
+      "id": "05-low-quality-scan-provenance",
+      "pass": true,
+      "detail": "\"Extracted 1 of 1 pages (0 text layer, 1 OCR).\""
+    },
+    {
+      "id": "06-low-quality-scan-saved-unverified",
+      "pass": true,
+      "detail": "[[\"degree\",1]]"
+    },
+    {
+      "id": "07-illegible-scan-no-invented-text",
+      "pass": true,
+      "detail": "ocr=\"\" writes=2"
+    },
+    {
+      "id": "07-illegible-scan-manual-fallback",
+      "pass": true,
+      "detail": "\"OCR could not read this scan. Type or paste the visible text below. This will be recorded \""
+    },
+    {
+      "id": "08-manual-transcription-recorded",
+      "pass": true,
+      "detail": "method=manual_transcription_from_pdf"
+    },
+    {
+      "id": "08-manual-transcription-user-declared",
+      "pass": true,
+      "detail": "{\"value\":\"master\",\"origin\":\"user_declared\",\"verificationStatus\":\"not_verified\",\"claimIds\":[]}"
+    },
+    {
+      "id": "09-fifty-page-extracted",
+      "pass": true,
+      "detail": "chars=1483"
+    },
+    {
+      "id": "09-fifty-page-provenance",
+      "pass": true,
+      "detail": "\"Extracted 50 of 50 pages (50 text layer, 0 OCR).\""
+    },
+    {
+      "id": "10-fifty-page-saved",
+      "pass": true,
+      "detail": "chars=1483 writes=4"
+    },
+    {
+      "id": "10-fifty-page-claims-pages",
+      "pass": true,
+      "detail": "[[\"degree\",1],[\"gpa\",50]]"
+    },
+    {
+      "id": "10-fifty-page-http-retrieval",
+      "pass": true,
+      "detail": "status=200 chars=1483"
+    },
+    {
+      "id": "10-fifty-page-reader-provenance",
+      "pass": true,
+      "detail": "\"PDF: 50 pages · extracted 50 (text layer)\""
+    },
+    {
+      "id": "11-fifty-page-reload-reopen",
+      "pass": true,
+      "detail": "provenance=\"PDF: 50 pages · extracted 50 (text layer)\""
+    },
+    {
+      "id": "privacy-no-exfil",
+      "pass": true,
+      "detail": "no off-origin writes"
+    },
+    {
+      "id": "no-console-errors",
+      "pass": true,
+      "detail": "no page or console errors"
+    }
+  ],
+  "failures": 0
+}

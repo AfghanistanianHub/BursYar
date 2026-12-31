@@ -1,0 +1,54 @@
+{
+  "mode": "LOCAL_REAL_AUTH_EMULATOR_REAL_ENGINE_PERSISTENT_SQLITE_PERSISTENT_BROWSER_PROFILE_SYNTHETIC_DATA",
+  "hostedPreviewTested": false,
+  "generatedAt": "2026-12-22T02:05:07.872Z",
+  "checks": [
+    {
+      "step": "01-sign-in-with-keep-signed-in",
+      "status": "pass",
+      "detail": "signed in as verified synthetic account (uid=Yra29gMl…); keep-signed-in opt-in stored"
+    },
+    {
+      "step": "02-review-and-accept-document-facts",
+      "status": "pass",
+      "detail": "TXT document 2bad4d40… reviewed; degree and GPA accepted as unverified document facts"
+    },
+    {
+      "step": "03-save-student-profile",
+      "status": "pass",
+      "detail": "profile targetDegree=master saved with review consent"
+    },
+    {
+      "step": "04-save-scholarship-sync-plan-and-task",
+      "status": "pass",
+      "detail": "saved scholarship chevening-2027 synced; plan task \"Persistent task\" completed (done) and persisted"
+    },
+    {
+      "step": "05-confirm-pre-close-account-state",
+      "status": "pass",
+      "detail": "profile, document, saved scholarship and plan task visible through the authenticated API"
+    },
+    {
+      "step": "06-reopen-browser-process-restores-session",
+      "status": "pass",
+      "detail": "browser process reopened with the same profile; keep-signed-in session restored without typing credentials"
+    },
+    {
+      "step": "07-restarted-backend-preserves-account-data",
+      "status": "pass",
+      "detail": "new API process + new DocumentStore opened from the same SQLite file; profile, document text, saved scholarship and completed task preserved"
+    },
+    {
+      "step": "08-reopened-ui-shows-persisted-dashboard-data",
+      "status": "pass",
+      "detail": "dashboard shows completed task \"Persistent task\", 1 saved scholarship item(s) and the reviewed document text after browser-process reopen"
+    },
+    {
+      "step": "09-no-console-errors",
+      "status": "pass",
+      "detail": "0 page/console errors across close and reopen"
+    }
+  ],
+  "consoleErrors": [],
+  "passed": true
+}

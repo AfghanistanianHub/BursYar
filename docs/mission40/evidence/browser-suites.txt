@@ -1,0 +1,163 @@
+PASS 01-mixed-pdf-text "SYNTHETIC TEXT PAGE ONE\nDegree: bachelor\nSCANNED SYNTHETIC PAGE TWO\nGPA: 3.2/4\nSYNTHETIC TEXT PAGE T"
+PASS 01-mixed-pdf-ocr-page "SYNTHETIC TEXT PAGE ONE Degree: bachelor SCANNED SYNTHETIC PAGE TWO GPA: 3.2/4 SYNTHETIC TEXT PAGE THREE"
+PASS 01-mixed-pdf-provenance "Extracted 3 of 3 pages (2 text layer, 1 OCR)."
+PASS 01-mixed-pdf-no-write-before-confirm writes=0
+PASS 02-mixed-pdf-saved-provenance [[1,"text"],[2,"ocr"],[3,"text"]]
+PASS 02-mixed-pdf-claims [["degree",1],["gpa",2]]
+PASS 02-mixed-pdf-reader provenance="PDF: 3 pages · extracted 3 (text layer + OCR)" claims=["Page 1 · Original source excerpt · not verified","Page 2 · Original source excerpt · not verified"]
+PASS 02-mixed-pdf-http-retrieval status=200
+PASS 03-encrypted-pdf-real-probe {"missing":{"opened":false,"name":"PasswordException","code":1},"withPassword":{"opened":true,"pages":1,"text":"SYNTHETIC ENCRYPTED SECRET Degree: master"}}
+PASS 04-encrypted-pdf-rejected-safely status="This PDF is password-protected. Remove the password or export an unloc" writes=1
+PASS 05-low-quality-scan-readable "SYNTHETIC LOW QUALITY SCAN Degree: master"
+PASS 05-low-quality-scan-provenance "Extracted 1 of 1 page (0 text layer, 1 OCR)."
+PASS 06-low-quality-scan-saved-unverified [["degree",1]]
+PASS 07-illegible-scan-no-invented-text ocr="" writes=2
+PASS 07-illegible-scan-manual-fallback "OCR could not read this scan. Type or paste the visible text below. This will be recorded "
+PASS 08-manual-transcription-recorded method=manual_transcription_from_pdf
+PASS 08-manual-transcription-user-declared {"value":"master","origin":"user_declared","verificationStatus":"not_verified","claimIds":[]}
+PASS 09-fifty-page-extracted chars=1483
+PASS 09-fifty-page-provenance "Extracted 50 of 50 pages (50 text layer, 0 OCR)."
+PASS 10-fifty-page-saved chars=1483 writes=4
+PASS 10-fifty-page-claims-pages [["degree",1],["gpa",50]]
+PASS 10-fifty-page-http-retrieval status=200 chars=1483
+PASS 10-fifty-page-reader-provenance "PDF: 50 pages · extracted 50 (text layer)"
+PASS 11-fifty-page-reload-reopen provenance="PDF: 50 pages · extracted 50 (text layer)"
+PASS privacy-no-exfil no off-origin writes
+PASS no-console-errors no page or console errors
+MISSION 25 PDF REGRESSIONS PASSED
+Mission 38 review, high-accuracy mode, per-page reprocess, edit protection and RTL layout passed in en/fa/ps
+PASS reprocessing a photo twice keeps one copy of its text
+PASS reprocessing an edited photo keeps the edit
+PASS an unreadable photo opens empty for manual typing (20 stray marks)
+PASS an unreadable photo opens empty for manual typing (60 stray marks)
+PASS text typed over the extraction is saved as the student's own
+PASS an interrupted scan keeps its finished pages (en)
+PASS an interrupted scan keeps its finished pages (fa)
+PASS an interrupted scan keeps its finished pages (ps)
+MISSION 39 SCAN FIXES PASSED
+PASS [chromium] a reading cut off by the browser is explained, with low memory selected (en)
+PASS [chromium] a reading cut off by the browser is explained, with low memory selected (fa)
+PASS [chromium] a reading cut off by the browser is explained, with low memory selected (ps)
+PASS [chromium] a failed reading offers less memory, then typing (en)
+PASS [chromium] a failed reading offers less memory, then typing (fa)
+PASS [chromium] a failed reading offers less memory, then typing (ps)
+PASS [chromium] cancelling keeps the finished pages (en)
+PASS [chromium] cancelling keeps the finished pages (fa)
+PASS [chromium] cancelling keeps the finished pages (ps)
+PASS [chromium] choosing a page keeps keyboard focus
+PASS [chromium] two untouched pages can be reprocessed after an edit elsewhere
+PASS [chromium] an edited page is never overwritten
+PASS [chromium] reprocessing shows progress and can be stopped
+PASS [chromium] lines the reader left out are reported (en)
+PASS [chromium] lines the reader left out are reported (fa)
+PASS [chromium] lines the reader left out are reported (ps)
+PASS [chromium] a 3024 x 4032 phone photo is read
+PASS [chromium] a 4284 x 5712 phone photo is read
+PASS [chromium] an older reading model is replaced, not reused
+PASS [chromium] nothing from the document is stored in the browser or sent before saving
+PASS [chromium] values read from a photo keep their warning after they are accepted
+MISSION 40 SCAN RECOVERY PASSED [chromium 159.0.8154.112]
+PASS LIB-SAVED records=2
+PASS LIB-RELOAD-AUTOLOAD 2 options without manual refresh
+PASS LIB-LIST-POPULATION 91602e1f-e1bf-434d-b768-22814e690c2d,446d3bec-f7af-4acb-a474-d4a97dbc7f6e
+PASS LIB-OPEN-ENABLED open enabled with records
+PASS LIB-SELECT-FIRST first record opens by id
+PASS LIB-SELECT-SECOND second record opens by id
+PASS LIB-MANUAL-REFRESH refresh keeps 2 records
+PASS LIB-ISOLATION-LOADED second user library settled
+PASS LIB-ISOLATION-EMPTY "No documents saved"
+PASS LIB-ISOLATION-OPEN-DISABLED open disabled when empty
+PASS LIB-ISOLATION-DIRECT-GET status=404
+PASS LIB-ISOLATION-ENGINE engine lists stay per-owner
+PASS LIB-SAME-TAB-SWITCH account change clears open records and rejects a late prior-account response
+PASS LIB-REVIEWED-PROFILE profile holds reviewed fact
+PASS LIB-DELETE-CONFIRM first tap deletes nothing
+PASS LIB-DELETE-LIBRARY 446d3bec-f7af-4acb-a474-d4a97dbc7f6e
+PASS LIB-DELETE-ENGINE engine list and profile cleared
+PASS LIB-DELETE-GONE status=404
+PASS LIB-PRIVACY-NO-EXFIL no off-origin writes
+LIBRARY REGRESSION PASSED
+PASS 01-text-pdf "SYNTHETIC OCR TEST ONLY\nDegree: bachelor\nGPA: 3.4/4"
+PASS 01-saved writes=1
+PASS 07-txt writes=2
+PASS ocr.png "SYNTHETIC OCR TEST ONLY\nDegree: doctorate"
+PASS ocr.jpg "SYNTHETIC OCR TEST ONLY\nDegree: doctorate"
+PASS 05-fa-ocr "مدرک تحصیلی: لیسانس\nمعدل: 17.5/20"
+PASS 05-fa-rtl dir=auto follows Persian text
+PASS 06-stale-ocr old OCR never opens Preview or writes after replacing the file
+PASS 06-ps-ocr "تحصیلی کچه: لېسانس"
+PASS 06-ps-rtl dir=auto follows Pashto text
+PASS 06-ps-empty-fallback empty OCR allows explicit manual entry
+PASS 06-ps-manual manual Pashto entry is not automatically saved
+PASS 02-scanned-pdf "SCANNED SYNTHETIC ONLY\nDegree: master"
+PASS 08-corrupt "Invalid or unsupported PDF file."
+PASS 09-encrypted "This PDF is password-protected. Remove the password or "
+PASS 10-oversize "TXT is limited to 12 KB; PDFs and images to 20 MB."
+PASS 11-over-page-limit "PDFs must have 1 to 50 pages."
+PASS 12-bad-sig "Invalid image file."
+PASS 13-bad-ext "Use a UTF-8 TXT, PDF, PNG, or JPEG document."
+PASS neg-writes writes=2
+PASS 19-replaced latest file processed
+PASS 19-cancel writes=2
+PASS 15-no-consent writes=2
+PASS 16-uncertain "The server response was lost. Your change may alre"
+PASS 17-idempotent-retry records=3
+PASS 18-conflict-409 same-key dedupe + 409
+PASS 20-library-lists 3 records
+PASS 20-reload record persists
+PASS privacy-no-exfil no off-origin writes
+PASS 01-text-pdf "SYNTHETIC OCR TEST ONLY\nDegree: bachelor\nGPA: 3.4/4"
+PASS 01-saved writes=1
+PASS 07-txt writes=2
+PASS ocr.png "SYNTHETIC OCR TEST ONLY\nDegree: doctorate"
+PASS ocr.jpg "SYNTHETIC OCR TEST ONLY\nDegree: doctorate"
+PASS 05-fa-ocr "مدرک تحصیلی: لیسانس\nمعدل: 17.5/20"
+PASS 05-fa-rtl dir=auto follows Persian text
+PASS 06-stale-ocr old OCR never opens Preview or writes after replacing the file
+PASS 06-ps-ocr "تحصیلی کچه: لېسانس"
+PASS 06-ps-rtl dir=auto follows Pashto text
+PASS 06-ps-empty-fallback empty OCR allows explicit manual entry
+PASS 06-ps-manual manual Pashto entry is not automatically saved
+PASS 02-scanned-pdf "SCANNED SYNTHETIC ONLY\nDegree: master"
+PASS 08-corrupt "Invalid or unsupported PDF file."
+PASS 09-encrypted "This PDF is password-protected. Remove the password or "
+PASS 10-oversize "TXT is limited to 12 KB; PDFs and images to 20 MB."
+PASS 11-over-page-limit "PDFs must have 1 to 50 pages."
+PASS 12-bad-sig "Invalid image file."
+PASS 13-bad-ext "Use a UTF-8 TXT, PDF, PNG, or JPEG document."
+PASS neg-writes writes=2
+PASS 19-replaced latest file processed
+PASS 19-cancel writes=2
+PASS 15-no-consent writes=2
+PASS 16-uncertain "The server response was lost. Your change may alre"
+PASS 17-idempotent-retry records=3
+PASS 18-conflict-409 same-key dedupe + 409
+PASS 20-library-lists 3 records
+PASS 20-reload record persists
+PASS privacy-no-exfil no off-origin writes
+PASS 14-ocr-without-cdn "OFFLINE"
+PASS 14-no-third-party zero off-origin requests
+PASS 14-worker-first-party 4 first-party OCR asset requests
+PASS 14-core-first-party /ocr/tesseract-core-simd-lstm.wasm.js
+PASS 14-model-first-party /ocr/lang/eng.traineddata.gz
+PASS 14-offline-txt TXT saves without CDN
+PASS 14-model-first-party /ocr/lang/eng.traineddata.gz
+PASS 14-offline-txt TXT saves without CDN
+OCR REAL-INTEGRATION PASSED
+PDF/image preview consent gate passed across en/fa/ps
+en: invalid files blocked before network; explicit correction/rejection/acceptance, provenance, reload, deletion, duplicate guard, errors and axe passed; no inference
+fa: invalid files blocked before network; explicit correction/rejection/acceptance, provenance, reload, deletion, duplicate guard, errors and axe passed; no inference
+ps: invalid files blocked before network; explicit correction/rejection/acceptance, provenance, reload, deletion, duplicate guard, errors and axe passed; no inference
+PASS local text PDF eng
+PASS local text PDF fas
+PASS local text PDF pus
+PASS real PDF.js extraction: 1 page(s)
+PASS real PDF.js extraction: 5 page(s)
+PASS real PDF.js extraction: 6 page(s)
+PASS real PDF.js extraction: 10 page(s)
+PASS real PDF.js extraction: 20 page(s)
+PASS real PDF.js extraction: 50 page(s)
+PASS page selection / partial provenance / invalid selection
+PASS rotated PDF pages
+PASS >48 KB extracted text rejected without truncation
+PASS 50-page cap / 51-page rejection / signature limits; zero external requests

@@ -1,0 +1,277 @@
+{
+  "mode": "REAL_VITE_REAL_ENGINE_TWO_TAB_MOCK_IDENTITY_SYNTHETIC_ACCOUNT",
+  "generatedAt": "2026-12-24T04:36:12.595Z",
+  "checks": [
+    {
+      "id": "M28-D02-en-prompt-direction",
+      "pass": true,
+      "detail": "{\"dir\":\"ltr\",\"prompt\":\"ltr\"}"
+    },
+    {
+      "id": "M28-D02-en-prompt-auto-focus",
+      "pass": false,
+      "detail": "{\"id\":\"\",\"tag\":\"BODY\"}"
+    },
+    {
+      "id": "M28-D02-en-storage-event-starts-sync",
+      "pass": false,
+      "detail": "Tab 1 storage event triggered a saved sync"
+    },
+    {
+      "id": "M28-D02-en-stale-discard-reprompts",
+      "pass": false,
+      "detail": "local=[] prompt=false rows=0"
+    },
+    {
+      "id": "M28-D02-en-stale-discard-no-server-write",
+      "pass": true,
+      "detail": "{\"ids\":[],\"version\":0,\"updatedAt\":null,\"erasedAt\":\"2026-12-24T04:34:50.577Z\"}"
+    },
+    {
+      "id": "M28-D02-en-fresh-discard-clears-local-only",
+      "pass": false,
+      "detail": "erasedAt=2026-12-24T04:34:50.577Z local=[]"
+    },
+    {
+      "id": "M28-D02-en-reload-empty-no-prompt",
+      "pass": true,
+      "detail": "local=[]"
+    },
+    {
+      "id": "M28-D02-en-no-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "M28-D02-fa-prompt-direction",
+      "pass": true,
+      "detail": "{\"dir\":\"rtl\",\"prompt\":\"rtl\"}"
+    },
+    {
+      "id": "M28-D02-fa-prompt-auto-focus",
+      "pass": false,
+      "detail": "{\"id\":\"\",\"tag\":\"BODY\"}"
+    },
+    {
+      "id": "M28-D02-fa-storage-event-starts-sync",
+      "pass": false,
+      "detail": "Tab 1 storage event triggered a saved sync"
+    },
+    {
+      "id": "M28-D02-fa-stale-discard-reprompts",
+      "pass": false,
+      "detail": "local=[] prompt=false rows=0"
+    },
+    {
+      "id": "M28-D02-fa-stale-discard-no-server-write",
+      "pass": true,
+      "detail": "{\"ids\":[],\"version\":0,\"updatedAt\":null,\"erasedAt\":\"2026-12-24T04:35:00.376Z\"}"
+    },
+    {
+      "id": "M28-D02-fa-fresh-discard-clears-local-only",
+      "pass": false,
+      "detail": "erasedAt=2026-12-24T04:35:00.376Z local=[]"
+    },
+    {
+      "id": "M28-D02-fa-reload-empty-no-prompt",
+      "pass": true,
+      "detail": "local=[]"
+    },
+    {
+      "id": "M28-D02-fa-no-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "M28-D02-ps-prompt-direction",
+      "pass": true,
+      "detail": "{\"dir\":\"rtl\",\"prompt\":\"rtl\"}"
+    },
+    {
+      "id": "M28-D02-ps-prompt-auto-focus",
+      "pass": false,
+      "detail": "{\"id\":\"\",\"tag\":\"BODY\"}"
+    },
+    {
+      "id": "M28-D02-ps-storage-event-starts-sync",
+      "pass": false,
+      "detail": "Tab 1 storage event triggered a saved sync"
+    },
+    {
+      "id": "M28-D02-ps-stale-discard-reprompts",
+      "pass": false,
+      "detail": "local=[] prompt=false rows=0"
+    },
+    {
+      "id": "M28-D02-ps-stale-discard-no-server-write",
+      "pass": true,
+      "detail": "{\"ids\":[],\"version\":0,\"updatedAt\":null,\"erasedAt\":\"2026-12-24T04:35:09.998Z\"}"
+    },
+    {
+      "id": "M28-D02-ps-fresh-discard-clears-local-only",
+      "pass": false,
+      "detail": "erasedAt=2026-12-24T04:35:09.998Z local=[]"
+    },
+    {
+      "id": "M28-D02-ps-reload-empty-no-prompt",
+      "pass": true,
+      "detail": "local=[]"
+    },
+    {
+      "id": "M28-D02-ps-no-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "M28-D02-keep-storage-event-starts-sync",
+      "pass": false,
+      "detail": "Tab 1 storage event triggered a saved sync"
+    },
+    {
+      "id": "M28-D02-keep-stale-reprompts",
+      "pass": false,
+      "detail": "local=[\"chevening-2027\",\"gates-cambridge-2027\",\"kaust-2027\"] prompt=false rows=2"
+    },
+    {
+      "id": "M28-D02-keep-stale-no-server-write",
+      "pass": false,
+      "detail": "{\"ids\":[\"chevening-2027\",\"gates-cambridge-2027\"],\"version\":1,\"updatedAt\":\"2026-12-24T04:35:26.512Z\",\"erasedAt\":\"2026-12-24T04:35:19.631Z\"}"
+    },
+    {
+      "id": "M28-D02-keep-fresh-syncs-all",
+      "pass": false,
+      "detail": "{\"ids\":[\"chevening-2027\",\"gates-cambridge-2027\"],\"version\":1,\"updatedAt\":\"2026-12-24T04:35:26.512Z\",\"erasedAt\":\"2026-12-24T04:35:19.631Z\"}"
+    },
+    {
+      "id": "M28-D02-keep-reload-preserves",
+      "pass": false,
+      "detail": "local=[\"chevening-2027\",\"gates-cambridge-2027\",\"kaust-2027\"]"
+    },
+    {
+      "id": "M28-D02-keep-no-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "M28-D02-mixed-storage-event-starts-sync",
+      "pass": false,
+      "detail": "Tab 1 storage event triggered a saved sync"
+    },
+    {
+      "id": "M28-D02-mixed-stale-discard-reprompts",
+      "pass": true,
+      "detail": "local=[\"chevening-2027\",\"kaust-2027\"] prompt=true rows=2"
+    },
+    {
+      "id": "M28-D02-mixed-no-server-write",
+      "pass": true,
+      "detail": "{\"ids\":[],\"version\":0,\"updatedAt\":null,\"erasedAt\":\"2026-12-24T04:35:28.255Z\"}"
+    },
+    {
+      "id": "M28-D02-mixed-scenario-error",
+      "pass": false,
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#student-dashboard [data-saved-reconcile]').locator('[data-saved-reconcile-keep]')\n"
+    },
+    {
+      "id": "M28-D02-reerase-setup",
+      "pass": true,
+      "detail": "2026-12-24T04:36:06.288Z -> 2026-12-24T04:36:06.795Z"
+    },
+    {
+      "id": "M28-D02-reerase-blocks-resurrection",
+      "pass": true,
+      "detail": "{\"local\":[\"chevening-2027\",\"gates-cambridge-2027\"],\"server\":[]}"
+    },
+    {
+      "id": "M28-D02-reerase-prompt-still-local",
+      "pass": true,
+      "detail": "Your account data was erased on the server on Dec 24, 2026, 4:36 AM. This device still has saved scholarships that are n"
+    },
+    {
+      "id": "M28-D02-reerase-keep-after-reconfirm",
+      "pass": true,
+      "detail": "erasedAt=2026-12-24T04:36:06.795Z"
+    },
+    {
+      "id": "M28-D02-reerase-no-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "M28-D02-failed-get-preserves-local",
+      "pass": true,
+      "detail": "local=[\"chevening-2027\",\"gates-cambridge-2027\"]"
+    },
+    {
+      "id": "M28-D02-failed-put-preserves-local",
+      "pass": true,
+      "detail": "server=[]"
+    },
+    {
+      "id": "M28-D02-retry-sync-succeeds",
+      "pass": true,
+      "detail": "[\"chevening-2027\",\"gates-cambridge-2027\"]"
+    },
+    {
+      "id": "M28-D02-retry-no-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "M28-D02-browser-restart-local-preserved",
+      "pass": true,
+      "detail": "[\"chevening-2027\",\"gates-cambridge-2027\"]"
+    },
+    {
+      "id": "M28-D02-browser-restart-discard-safe",
+      "pass": true,
+      "detail": "server=[]"
+    },
+    {
+      "id": "M28-D02-different-identities-isolated-storage",
+      "pass": true,
+      "detail": "A=[\"chevening-2027\"] B=[\"gates-cambridge-2027\"]"
+    },
+    {
+      "id": "M28-D02-different-identities-isolated-ui",
+      "pass": true,
+      "detail": "Chevening Scholarship 2027/28 — UK government fully-funded master's\n\nApplications for 2027/28 opened in August 2026 and "
+    },
+    {
+      "id": "M28-D02-different-identities-no-cross-server-write",
+      "pass": true,
+      "detail": "A=[\"chevening-2027\"] B=[]"
+    },
+    {
+      "id": "M28-D02-account-switch-shows-own-list",
+      "pass": true,
+      "detail": "Gates Cambridge Scholarship 2027/28 — full postgraduate funding at Cambridge\n\nThe deadline depends on the course: usuall"
+    },
+    {
+      "id": "M28-D02-account-switch-preserves-old-account",
+      "pass": true,
+      "detail": "[\"chevening-2027\"]"
+    },
+    {
+      "id": "M28-D02-account-switch-back-restores",
+      "pass": true,
+      "detail": "Chevening Scholarship 2027/28 — UK government fully-funded master's\n\nApplications for 2027/28 opened in August 2026 and "
+    },
+    {
+      "id": "M28-D02-account-switch-clears-pending-reconcile",
+      "pass": true,
+      "detail": "Gates Cambridge Scholarship 2027/28 — full postgraduate funding at Cambridge\n\nThe deadline depends on the course: usuall"
+    },
+    {
+      "id": "M28-D02-identities-no-errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "failures": 19,
+  "screenshots": [
+    "/tmp/m33-baseline-artifacts/baseline-shots/m33-en-reprompt-after-tab2-save.png",
+    "/tmp/m33-baseline-artifacts/baseline-shots/m33-fa-reprompt-after-tab2-save.png",
+    "/tmp/m33-baseline-artifacts/baseline-shots/m33-ps-reprompt-after-tab2-save.png"
+  ]
+}

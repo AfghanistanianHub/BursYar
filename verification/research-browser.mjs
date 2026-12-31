@@ -38,11 +38,18 @@ try {
   await expect(page.locator('#research-search')).toBeVisible();
   expect(paidRequests).toBe(0);
   await expect(page.locator('#research-explorer > .listing article')).toHaveCount(13);
+  await expect(page.locator('#research-filter-drawer')).not.toHaveAttribute('open','');
+  const firstCardY=await page.locator('#research-explorer > .listing article').first().evaluate(el=>Math.round(el.getBoundingClientRect().top+window.scrollY));
+  expect(firstCardY,`${language} mobile first scholarship card offset`).toBeLessThan(650);
+  await page.locator('#research-filter-drawer > summary').click();
+  await expect(page.locator('#research-filter-drawer')).toHaveAttribute('open','');
   await page.locator('#research-country').selectOption('Canada');
+  await expect(page.locator('#research-filter-drawer > summary')).toHaveAttribute('data-active-count','1');
   await expect(page.locator('#research-explorer > .listing article')).toHaveCount(2);
   await expect(page.locator('#research-explorer > .listing')).toContainText('Margaret McNamara');
   await expect(page.locator('#research-explorer > .listing')).toContainText('Simon Fraser University');
-  await page.locator('#research-country').selectOption('all');
+  await page.locator('#research-reset-filters').click();
+  await expect(page.locator('#research-explorer > .listing article')).toHaveCount(13);
   await page.locator('#research-funding').selectOption('full');
   await expect(page.locator('#research-explorer > .listing article')).toHaveCount(4);
   await page.locator('#research-funding').selectOption('all');
@@ -78,6 +85,7 @@ try {
   await page.locator('[data-research-save]').click();
   await expect(page.locator('[data-research-save]')).toHaveAttribute('aria-pressed','true');
   await page.locator('#research-search').fill('');
+  if(!(await page.locator('#research-filter-drawer').evaluate(el=>el.open)))await page.locator('#research-filter-drawer > summary').click();
   await page.locator('#research-saved-only').check();
   await expect(page.locator('#research-explorer > .listing article')).toHaveCount(1);
   await page.locator('#language').selectOption(language==='en'?'fa':'en');
@@ -90,6 +98,7 @@ try {
   const stream=await download.createReadStream();let body='';for await(const chunk of stream)body+=chunk;
   const data=JSON.parse(body);expect(data.entries).toHaveLength(1);expect(data.verification).toBe('needs_reverification');
   await page.reload();await page.locator('.resources').evaluate(el=>el.open=true);
+  if(!(await page.locator('#research-filter-drawer').evaluate(el=>el.open)))await page.locator('#research-filter-drawer > summary').click();
   await page.locator('#research-saved-only').check();
   await expect(page.locator('#research-explorer > .listing article')).toHaveCount(1);
   await page.locator('#research-clear').click();

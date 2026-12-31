@@ -26,8 +26,9 @@ This package audits the existing BursYar Evaluation Kit (19 synthetic cases, 3 r
 5. **File ownership & non-destructive delivery.** Existing engine modules and `tests/evaluation-kit.test.js` remain untouched in this delivery so Freebuff can review and integrate V4 without merge conflicts. All V4 contracts, schemas, fixtures, and executable baseline/invariant checks ship in dedicated V4 files:
    - `docs/ELIGIBILITY-INTELLIGENCE-V4.md` (this specification)
    - `tests/fixtures/evaluation/v4-regression-fixtures.schema.json` (Draft 2020-12 schema)
-   - `tests/fixtures/evaluation/v4-regression-fixtures.json` (22 synthetic trilingual `en`/`fa`/`ps` regression cases & counterexamples)
-   - `tests/evaluation-v4-package.test.js` (automated verification suite)
+   - `tests/fixtures/evaluation/v4-regression-fixtures.json` (30 synthetic trilingual `en`/`fa`/`ps` regression cases, counterexamples & defect reproductions)
+   - `tests/helpers/v4-reference-evaluator.js` (pure offline, zero-dependency V4 reference evaluator implementing every V4 rule contract)
+   - `tests/evaluation-v4-package.test.js` (automated verification suite validating baseline fidelity, defect reproductions, and all 30 fixtures against the V4 reference evaluator)
 
 ---
 
@@ -57,6 +58,32 @@ Each case distinguishes: **(1) Confirmed engine defect**, **(2) Unsupported rule
 | **BY-EVAL-017** (Passed deadline, unsubmitted) | `unknown` vs `not_met` | None in existing `deadline` scope (`submittedAt <= deadlineAt`). Architectural gap: cannot evaluate unsubmitted expiry without clock & explicit submission state. | `intake_window_status` / extended `deadline` contract accepting explicit `submissionState: 'not_submitted'`, pure `evaluationNow`, and `lateSubmissionsAllowed: false`. | Explicit `submissionState: 'not_submitted'` (absent `applicationSubmitted` alone is ambiguous) and caller-supplied UTC `evaluationNow`. | **RULE-10**: Clock authority (`evaluationNow`), timezone-missing fail-closed guard, and confirming that only *explicit* `not_submitted` + `evaluationNow > deadlineAt` + `lateSubmissionsAllowed === false` yields `not_met` while keeping other criteria independently assessable. |
 | **BY-EVAL-018** (Applicant-specific rounds) | `unknown` vs `met` (`round_specific`) | None on baseline (fails closed to `unknown`). | `application_rounds` (cohort-filtered multi-round window selector matching `residencyGroup` / `nationalityGroup` / `fundingSought` against per-round cutoffs). | Applicant cohort predicates (`nationality`, `residencyGroup`, `fundingSought`), explicit `evaluationNow`, and `submissionState`. | **RULE-11**: Critical safety decision—do NOT show `deadline: met` for an unsubmitted open round where students may read it as "already submitted". Split `windowEligibility` (`met` with `windowStatus: 'open'`, `activeCutoff`, `submissionComplete: false`) from `submissionReceipt` (`unknown` until submitted). |
 | **BY-EVAL-019** (Non-waivable wet-ink apostille) | `unknown` vs `not_met` | None on baseline (fails closed to `unknown`). | `document_authentication_constraint` (`requiredMethod`, `originalPaperRequired`, `acceptedSubstitutes`, `excludedSubstitutes`, `waiverPolicy`, `cutoff`). | Structured `authenticationAvailability` fact (`status: 'obtained' \| 'in_progress' \| 'unavailable_before_cutoff' \| 'unknown'`, `heldSubstitutes[]`). | **RULE-06**: Whether a verified hard administrative block with `waiverPolicy: 'explicitly_prohibited'` and no accepted substitutes returns `not_met` or remains `unknown`. In either case, forbidden to suggest excluded substitutes (`notary_affidavit`). |
+
+### 3.1 Complete 19-Case Evaluation Kit Audit Matrix (`BY-EVAL-001` – `BY-EVAL-019`)
+
+For full traceability across the entire 19-case synthetic kit and all three reassessment pairs (`PAIR-01`, `PAIR-02`, `PAIR-03`), every case is classified across the four mandatory diagnostic dimensions:
+
+| Case | Pair | Baseline vs Fixture | 1. Confirmed Engine / Harness Defect | 2. Unsupported Rule Type / Parameter | 3. Missing Evidence | 4. Unresolved Product-Policy Decision |
+| --- | --- | --- | --- | --- | --- | --- |
+| **BY-EVAL-001** | — | `met` == `met` | **DEF-V4-03** (passes only because `ielts_academic` ignores `testDate`; would falsely pass an expired TRF too). | `validityWindow` clause on `ielts_academic`. | None in fixture (valid `testDate: 2025-11-10` present, but discarded by adapter/schema). | `RULE-05` (exact 24-month inclusive boundary & timezone). |
+| **BY-EVAL-002** | — | `not_met` == `not_met` | None on failure outcome. | **LIM-V4-01**: `toefl_ibt` lacks per-section `sectionMins: { writing: 22 }`; adapter over-constrains to uniform `eachSectionMin: 22`. | None. | None (independent thresholds explicitly stated). |
+| **BY-EVAL-003** | `PAIR-01:before` | `unknown` == `unknown` | **DEF-V4-01** & **DEF-V4-03** (only stays `unknown` because adapter manually injects `reviewStatus: 'pending'`; raw engine accepts `verificationStatus: 'unreviewed'` and ignores missing `testDate`). | `validityWindow` fail-closed check on missing `testDate`. | Official `testDate` cropped out of IELTS screenshot (`readability: 'partial'`, `verificationStatus: 'unreviewed'`). | `RULE-05`. |
+| **BY-EVAL-004** | `PAIR-01:after` | `met` == `met` | **DEF-V4-03** (validity date not actually checked) & **DEF-V4-04** (harness checks `plan.steps` instead of `tasksOf(updated)`, misreporting `0/2` preserved tasks). | `validityWindow` enforcement. | None (complete verified TRF dated `2026-04-18` provided). | `RULE-04` (already implemented in `src/plan-record.js`). |
+| **BY-EVAL-005** | — | `unknown` == `unknown` | None (properly fails closed). | None (`document_available` covers presence). | Both signed recommendation letters (`verificationStatus: 'missing'`). | `RULE-01` (pre-deadline absence stays `unknown`, never `not_met`). |
+| **BY-EVAL-006** | — | `unknown` == `unknown` | None in fail-closed status; loses structured multi-value conflict detail. | Structured `conflictingFacts[]` surfacing both `3.72` (2024) and `3.18` (2023) values. | Student/registrar confirmation resolving transcript vs self-report mismatch. | `RULE-02` (never auto-select self-report or transcript without confirmation). |
+| **BY-EVAL-007** | `PAIR-02:before` | `unknown` == `unknown` | **DEF-V4-01** (`usableProfileFact` ignores `readability: 'illegible'`; relies on adapter skipping extraction). | Readability gate inside `usableProfileFact`. | Legible official transcript. | None (unreadable scan must stay `unknown`). |
+| **BY-EVAL-008** | `PAIR-02:after` | `unknown` vs `met` | **DEF-V4-04** (harness misreports `0/2` preserved tasks). | `field_of_study` rule & `fieldOfStudy` profile fact. | Reviewed ISCED-F taxonomy code mapping `"B.Sc. Electrical Engineering"` -> `0713` (parent `071`). | `RULE-07` (taxonomy standard & subsumption) & `RULE-04`. |
+| **BY-EVAL-009** | — | `unknown` == `unknown` | **DEF-V4-01** (baseline `usableProfileFact` accepts `verificationStatus: 'unreviewed'`; passes kit only because adapter maps `work_experience` as unsupported). | `work_experience` rule + hardened `unreviewed` verification gate. | Human/staff review of `employment_letter_2026.pdf`. | None (unreviewed evidence must stay `unknown`). |
+| **BY-EVAL-010** | — | `unknown` == `unknown` | None in fail-closed status; baseline `deterministic.js` returns only one `sourceExcerpt`, dropping the second source. | Multi-source `conflictingSources[]` + explicit `precedenceConfirmation` contract. | Written secretariat confirmation resolving Overview Page vs Call PDF precedence. | `RULE-03` (never infer precedence from publication date alone). |
+| **BY-EVAL-011** | — | `unknown` == `unknown` | None (properly fails closed). | `track_scoped_rule` selector (`targetTrack`). | Applicant's chosen degree track (`targetTrack` unspecified). | None (missing track must stay `unknown`). |
+| **BY-EVAL-012** | — | `unknown` vs `not_met` | None on baseline (fails closed). | `gre_score` + `track_scoped_rule` + structured `evidenceAvailability`. | GRE score (absent; student declares inability to sit before `2026-12-22`). | `RULE-01` & `RULE-08` (missing vs declared impossibility before fixed cutoff). |
+| **BY-EVAL-013** | — | `unknown` vs `met` | None on baseline (fails closed). | `nationality_group_track`, `work_experience`, and `derivedBenefits` (automatic fee waiver). | `nationality` (distinct from `educationCountry`) and verified `workExperience` periods in profile schema. | `RULE-09` (fee waiver as benefit, nationality proof level, FTE proration). |
+| **BY-EVAL-014** | `PAIR-03:before` | `unknown` == `unknown` | **DEF-V4-02** (`documented_exemption` accepts `user_declared` self-report and returns false `met` if passed directly; kit only passes because adapter omits `languageExemption` on `missing` evidence). | Origin/verification gating on `documented_exemption`. | Official UNHCR / asylum status certificate (`EV-014-A` is missing self-report only). | `RULE-01`. |
+| **BY-EVAL-015** | `PAIR-03:after` | `met` == `met` | **DEF-V4-02** (drops mandatory post-exemption placement interview) & **DEF-V4-04** (harness misreports `0/2` preserved tasks). | `conditionality: 'conditional_followup_required'` & `followUpConditions` on `documented_exemption`. | None for application-stage gate (UNHCR certificate verified); placement interview remains post-application follow-up. | `RULE-12` (conditional clearance metadata) & `RULE-04`. |
+| **BY-EVAL-016** | — | `unknown` == `unknown` | None (properly fails closed). | `deadline` with `deadline: null` (`deadline_tbd_or_unbounded`). | Official announced 2027 deadline date from host institution. | None (unannounced deadline must stay `unknown`). |
+| **BY-EVAL-017** | — | `unknown` vs `not_met` | None in existing `submittedAt <= deadlineAt` scope. | Unsubmitted expiry on `deadline` with explicit `submissionState: 'not_submitted'` and pure `evaluationNow`. | Explicit `applicationSubmission.state: 'not_submitted'` + caller clock `evaluationNow`. | `RULE-10` (clock authority & unsubmitted expiry). |
+| **BY-EVAL-018** | — | `unknown` vs `met` | None on baseline (fails closed). | `application_rounds` (cohort-filtered multi-round window selector). | `applicantCohort` (`residencyGroup`, `fundingSought`), `evaluationNow`, `submissionState`. | `RULE-11` (separate `windowEligibility` from `submissionReceipt`). |
+| **BY-EVAL-019** | — | `unknown` vs `not_met` | None on baseline (fails closed). | `document_authentication_constraint` (`waiverPolicy`, `acceptedSubstitutes`, `excludedSubstitutes`). | Structured `documentAuthentication` fact (`availability: 'unavailable_before_cutoff'`). | `RULE-06` (hard non-waivable administrative block: `not_met` vs `unknown`). |
 
 ---
 
@@ -109,7 +136,7 @@ interface EvaluationOptions {
   // Explicit policy gates settled by product governance (defaults fail closed to 'unknown').
   policyFlags?: {
     allowDeclaredUnavailabilityNotMet?: boolean; // RULE-08 (GRE) & RULE-06 (apostille); default: false
-    allowUnsubmittedExpiredDeadlineNotMet?: boolean; // RULE-10; default: true once explicit submissionState === 'not_submitted'
+    allowUnsubmittedExpiredDeadlineNotMet?: boolean; // RULE-10 unresolved; default: false (explicit opt-in required until owner approval)
     allowUserDeclaredNationalityForTrack?: boolean; // RULE-09; default: false (requires document/issuer proof)
   };
 }
@@ -173,6 +200,23 @@ interface V4RuleResult {
   - Unmapped raw string `"Applied Energy Systems"` (`code: null`) -> `unknown`.
   - Adjacent/interdisciplinary `"B.Sc. Computer Science"` (`0613`, parent `061`) when Engineering/Physics requires department check (`closedList: false`) -> `unknown`, NOT `met` and NOT falsely `not_met`.
   - Clearly disjoint `"B.A. Ancient History"` (`0222`) against `closedList: true` (`["071", "0533"]`) -> `not_met`.
+
+#### 5.3.1 Reviewed Academic Taxonomy Reference Slice (ISCED-F 2013)
+
+Freebuff should back `field_of_study` (`RULE-07`) with a versioned, human-reviewed UNESCO ISCED-F 2013 table rather than substring matching. Unmapped degree titles or interdisciplinary titles without explicit program approval MUST fail closed to `unknown`:
+
+| ISCED-F Code | Level | Canonical Label | Parent Chain | Reviewed Synthetic Aliases (`en` / `fa` / `ps`) | Subsumption & Boundary Rule |
+| --- | --- | --- | --- | --- | --- |
+| `071` | Narrow | Engineering and engineering trades | `["07"]` | Engineering / انجنیری / انجنیرۍ | Parent node; subsumes `0711`–`0719` when `allowSubsumption: true` and `071` is not in `exactMatchOnlyCodes`. |
+| `0713` | Detailed | Electricity and energy | `["071", "07"]` | B.Sc. Electrical Engineering / لیسانس انجنیری برق / د برېښنا انجنیرۍ لیسانس | Subsumed under `071` (`BY-EVAL-008` -> `met`). |
+| `0714` | Detailed | Electronics and automation | `["071", "07"]` | Electronics Engineering / انجنیری الکترونیک / د الکترونیک انجنیرۍ | Subsumed under `071`. |
+| `0715` | Detailed | Mechanics and metal trades | `["071", "07"]` | B.Sc. Mechanical Engineering / انجنیری میخانیک / میخانیک انجنیرۍ | Subsumed under `071`. |
+| `0732` | Detailed | Building and civil engineering | `["073", "07"]` | B.Sc. Civil Engineering / انجنیری سیول / سیول انجنیرۍ | Parent is `073` (Architecture & construction), NOT `071`; requires `07` or `073` in `acceptedCodes` (otherwise stays `unknown` unless `closedList: true`). |
+| `0533` | Detailed | Physics | `["053", "05"]` | B.Sc. Physics / لیسانس فزیک / د فزیک لیسانس | Exact match for `0533`; distinct from `071`. |
+| `0613` | Detailed | Software and applications development and analysis | `["061", "06"]` | B.Sc. Computer Science, Software Engineering / کمپیوتر ساینس / کمپیوټر ساینس | Parent is `061` (ICT), NOT `071`! Against `["071", "0533"]` with `closedList: false`, MUST return `unknown` (department equivalency review), never auto-`met` and never auto-`not_met`. |
+| `0541` | Detailed | Mathematics | `["054", "05"]` | B.Sc. Mathematics / ریاضیات / ریاضي | Adjacent STEM group; stays `unknown` against `["071", "0533"]` unless explicitly listed or `closedList: true`. |
+| `0421` | Detailed | Law | `["042", "04"]` | LL.B., Law / حقوق / حقوق | Disjoint from `071`/`0533`; `not_met` when `closedList: true`. |
+| `0222` | Detailed | History and archaeology | `["022", "02"]` | B.A. Ancient History / تاریخ / تاریخ | Disjoint from `071`/`0533`; `not_met` when `closedList: true` (`V4-REG-003`). |
 
 ### 5.4 Rule Contract: `gre_score` & `track_scoped_rule` (BY-EVAL-011, BY-EVAL-012)
 
@@ -469,7 +513,7 @@ Extends `tests/fixtures/evaluation/uncertain-product-rules.md` (`RULE-01`–`RUL
 | `RULE-07` | `BY-EVAL-008` | Reviewed academic field taxonomy (ISCED-F 2013) & subsumption vs closed-list disqualification. | Subsumption allowed only via human-reviewed taxonomy codes; unmapped/interdisciplinary titles stay `unknown`. |
 | `RULE-08` | `BY-EVAL-012` | Declared inability to sit mandatory non-substitutable GRE before fixed cutoff (`not_met` vs `unknown`). | Mere absence is ALWAYS `unknown`; declared impossibility yields `not_met` ONLY under explicit policy flag + all 5 preconditions. |
 | `RULE-09` | `BY-EVAL-013` | Automatic fee waiver as `derivedBenefits` (not requirement gate); nationality verification threshold; work-experience FTE proration. | Emit fee waiver in `derivedBenefits`; require documented nationality proof; reject unprorated part-time ambiguity as `unknown`. |
-| `RULE-10` | `BY-EVAL-017` | Evaluation clock authority (`evaluationNow`) & unsubmitted expired deadlines. | Absent `applicationSubmitted` stays `unknown`; explicit `state: 'not_submitted'` + `evaluationNow > cutoff` + `lateSubmissionsAllowed === false` yields `not_met`. |
+| `RULE-10` | `BY-EVAL-017` | Evaluation clock authority (`evaluationNow`) & unsubmitted expired deadlines. | Absent `applicationSubmitted` stays `unknown`; explicit `state: 'not_submitted'` + `evaluationNow > cutoff` + `lateSubmissionsAllowed === false` yields `not_met` only when `policyFlags.allowUnsubmittedExpiredDeadlineNotMet === true` (default `false`). |
 | `RULE-11` | `BY-EVAL-018` | Displaying an open unsubmitted applicant-specific round without misleading students into believing submission is complete. | Separate `windowEligibility` (`met`, `windowStatus: 'open'`, `submissionComplete: false`) from `submissionReceipt` (`unknown`). |
 | `RULE-12` | `BY-EVAL-015`, conditional admissions | Representing conditional application-stage clearance (placement interview, final-year graduation pending). | Keep 3-value `status` intact; attach `conditionality: 'conditional_followup_required'` + `followUpConditions[]`. |
 | `RULE-13` | Direct vs preparatory pathways | Separating preparatory/bridging eligibility and funding coverage from direct degree entry. | Never promote preparatory `met` to direct `met`; keep scholarship funding `unknown` unless `fundingCoversPreparatory === true`. |
@@ -481,11 +525,31 @@ Extends `tests/fixtures/evaluation/uncertain-product-rules.md` (`RULE-01`–`RUL
 1. **Phase A — Defect Hardening (Zero Policy Risk)**:
    - Fix **DEF-V4-01** in `engine/eligibility.js` (`usableProfileFact` rejects `verificationStatus` in `['unreviewed','missing','pending']` and `readability` in `['illegible','partial']`).
    - Fix **DEF-V4-04** in `tests/evaluation-kit.test.js` (seed unrelated tasks via `addTask` and assert `tasksOf(updated)` preserves `2/2` on `PAIR-01`, `PAIR-02`, `PAIR-03`).
-   - Fix **LIM-V4-01** in `engine/eligibility.js` (add optional `sectionMins` / `bandMins` to `toefl_ibt` / `ielts_academic`).
+   - Fix **LIM-V4-01** in `engine/eligibility.js` (add optional `sectionMins` / `bandMins` to `toefl_ibt` / `ielts_academic`). Acknowledged audit A-1: when both uniform and per-section/band minima are present, `Math.max` applies the stricter value per component; invalid or wrong-family shapes fail closed to `unknown`.
    - Preserve `conflictingSources[]` on `evaluateReviewedScholarship()` results when `r.conflicting === true`.
 2. **Phase B — Provenance & Validity Hardening (Coordinate Existing Synthetic Tests)**:
    - Fix **DEF-V4-02** (`documented_exemption` requires documented/verified origin + supports `postExemptionObligation` / `conditionality`).
    - Fix **DEF-V4-03** (add `testDate` to `languageTest` schema and `validityWindow` enforcement to `ielts_academic` / `toefl_ibt`).
 3. **Phase C — Policy-Gated V4 Rule Types (After Owner Sign-Off on `RULE-06`–`RULE-13`)**:
    - Integrate `field_of_study` (`RULE-07`), `gre_score` + `track_scoped_rule` (`RULE-08`), `nationality_group_track` + `work_experience` + `derivedBenefits` (`RULE-09`), explicit `not_submitted` expiry + `application_rounds` (`RULE-10`, `RULE-11`), `document_authentication_constraint` (`RULE-06`), `conditional_admission_gate` (`RULE-12`), and `pathway_routing` (`RULE-13`).
-   - Validate all 22 fixtures in `tests/fixtures/evaluation/v4-regression-fixtures.json` against the integrated engine without weakening `unknown` or any existing test in `tests/evaluation-kit.test.js`.
+   - Validate all 30 fixtures in `tests/fixtures/evaluation/v4-regression-fixtures.json` against the integrated engine without weakening `unknown` or any existing test in `tests/evaluation-kit.test.js`.
+
+### 7.1 Reference Evaluator Handoff Mapping (`tests/helpers/v4-reference-evaluator.js`)
+
+> **Non-authoritative test reference.** `tests/helpers/v4-reference-evaluator.js` is test-only and must not be imported by production (`engine/`, `src/`, `scripts/`). Production decisions belong in `engine/eligibility.js`, `engine/deterministic.js` and owner-approved policy. Unapproved Phase C transitions remain disabled in production even where this reference demonstrates them. Its exported marker is `V4_REFERENCE_AUTHORITY = 'non-authoritative'`.
+
+The pure offline reference evaluator in `tests/helpers/v4-reference-evaluator.js` executes all V4 fixtures in both default fail-closed mode and policy-enabled mode. Freebuff can port each helper directly into the existing deterministic modules:
+
+| Reference Helper | Target Module | Defect / Rule Addressed |
+| --- | --- | --- |
+| `usableProfileFactV4`, `isConflictingFact` | `engine/eligibility.js` | `DEF-V4-01`, `RULE-02` |
+| `checkValidityWindow`, `subtractCalendarMonths`, `evaluateIelts`, `evaluateToefl` | `engine/eligibility.js` & `engine/profile-schema.js` | `DEF-V4-03`, `LIM-V4-01`, `RULE-05` |
+| `evaluateDocumentedExemption` | `engine/deterministic.js` | `DEF-V4-02`, `RULE-01`, `RULE-12` |
+| `evaluateFieldOfStudy` | `engine/eligibility.js` & `engine/deterministic.js` | `BY-EVAL-008`, `RULE-07` |
+| `evaluateGreScore`, `evaluateTrackScopedRule` | `engine/eligibility.js` & `engine/deterministic.js` | `BY-EVAL-011`, `BY-EVAL-012`, `RULE-08` |
+| `evaluateNationalityGroupTrack`, `evaluateWorkExperience`, `mergedExperienceMonths` | `engine/eligibility.js` & `engine/deterministic.js` | `BY-EVAL-009`, `BY-EVAL-013`, `RULE-09` |
+| `evaluateDeadline`, `evaluateApplicationRounds` | `engine/deterministic.js` | `BY-EVAL-016`, `BY-EVAL-017`, `BY-EVAL-018`, `RULE-10`, `RULE-11` |
+| `evaluateDocumentAuthentication` | `engine/deterministic.js` | `BY-EVAL-019`, `RULE-06` |
+| `evaluateConditionalAdmissionGate`, `evaluatePathwayRouting` | `engine/deterministic.js` & `engine/afghan-qualification.js` | `RULE-12`, `RULE-13` |
+| `evaluateV4Rule` (`conflicting` + `precedenceConfirmation` guard) | `engine/deterministic.js` | `BY-EVAL-010`, `RULE-03` |
+

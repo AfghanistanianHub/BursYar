@@ -1,0 +1,10 @@
+/* Policy pages: reading text only, in the approved type and colours. */
+.site #legal{padding:clamp(28px,4vw,48px) var(--gutter) var(--s8)}
+.site #legal .legal-inner{max-inline-size:72ch; margin-inline:auto; display:grid; gap:var(--s5)}
+.site #legal .bx-tools-back{display:inline-flex; align-items:center; justify-self:start; min-block-size:44px; color:var(--navy-2); font-size:var(--text-small); font-weight:600; text-underline-offset:4px}
+.site #legal h1{margin:0; font-size:var(--text-h1)}
+.site #legal h2{margin:0 0 var(--s2); font-size:var(--text-h3)}
+.site #legal p,.site #legal li{margin:0; color:var(--ink-2); font-size:var(--text-body); line-height:1.75; overflow-wrap:anywhere}
+.site #legal ul{margin:0; padding-inline-start:1.4em; display:grid; gap:var(--s2)}
+.site #legal .legal-draft{padding:var(--s5); border:1px solid var(--navy-2); border-radius:var(--r-sm); background:var(--navy-soft); display:grid; gap:var(--s2)}
+.site #legal .legal-other a{display:inline-flex; align-items:center; min-block-size:44px; color:var(--navy-2); font-weight:600; text-underline-offset:4px}

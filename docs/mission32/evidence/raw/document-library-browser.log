@@ -1,0 +1,20 @@
+PASS LIB-SAVED records=2
+PASS LIB-RELOAD-AUTOLOAD 2 options without manual refresh
+PASS LIB-LIST-POPULATION e7927837-74e3-4c46-af05-380a846e58b2,65d8c627-b5a7-4cd4-9c79-47dbe7a3fe33
+PASS LIB-OPEN-ENABLED open enabled with records
+PASS LIB-SELECT-FIRST first record opens by id
+PASS LIB-SELECT-SECOND second record opens by id
+PASS LIB-MANUAL-REFRESH refresh keeps 2 records
+PASS LIB-ISOLATION-LOADED second user library settled
+PASS LIB-ISOLATION-EMPTY "No documents saved"
+PASS LIB-ISOLATION-OPEN-DISABLED open disabled when empty
+PASS LIB-ISOLATION-DIRECT-GET status=404
+PASS LIB-ISOLATION-ENGINE engine lists stay per-owner
+PASS LIB-SAME-TAB-SWITCH account change clears open records and rejects a late prior-account response
+PASS LIB-REVIEWED-PROFILE profile holds reviewed fact
+PASS LIB-DELETE-CONFIRM first tap deletes nothing
+PASS LIB-DELETE-LIBRARY 65d8c627-b5a7-4cd4-9c79-47dbe7a3fe33
+PASS LIB-DELETE-ENGINE engine list and profile cleared
+PASS LIB-DELETE-GONE status=404
+PASS LIB-PRIVACY-NO-EXFIL no off-origin writes
+LIBRARY REGRESSION PASSED

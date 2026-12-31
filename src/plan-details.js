@@ -67,6 +67,7 @@ function deadlineBlock(record, {t, language, formatDate, commit, now = new Date(
   shown.className = 'dashboard-plan-deadline-value';
   const date = document.createElement('time');
   date.dateTime = record.deadline.date;
+  date.dir = 'ltr';
   date.textContent = formatDate(record.deadline.date + 'T00:00:00.000Z', language);
   shown.append(date, ' ');
   const source = document.createElement('span');
@@ -110,10 +111,12 @@ function deadlineBlock(record, {t, language, formatDate, commit, now = new Date(
  const dateInput = document.createElement('input');
  dateInput.type = 'date';
  dateInput.id = dateId;
+ dateInput.dir = 'ltr';
  dateInput.value = record.deadline?.date ?? '';
  const urlInput = document.createElement('input');
  urlInput.type = 'url';
  urlInput.id = urlId;
+ urlInput.dir = 'ltr';
  urlInput.inputMode = 'url';
  urlInput.placeholder = 'https://';
  urlInput.value = record.deadline?.sourceUrl ?? '';
@@ -363,6 +366,7 @@ function notesBlock(record, {t, language, formatDate, commit}) {
  const noteId = `plan-note-${record.scholarshipId}`;
  const input = document.createElement('textarea');
  input.id = noteId;
+ input.dir = 'auto';
  input.rows = 2;
  input.maxLength = 1000;
  input.placeholder = t.planNotePlaceholder;
@@ -421,7 +425,7 @@ function conflictBlock(record, {t, language, formatDate, commit}) {
  banner.className = 'dashboard-plan-conflict';
  banner.setAttribute('role', 'status');
  const text = document.createElement('p');
- const index = {done: 0, status: 1, statusSetAt: 2, deadline: 3, notes: 4, plan: 5, delete: 6, tasks: 7}[record.conflict.field] ?? 0;
+ const index = {done: 0, status: 1, statusSetAt: 2, deadline: 3, notes: 4, plan: 5, delete: 6, deleted: 6, tasks: 7}[record.conflict.field] ?? 0;
  const fieldLabel = Array.isArray(t.planConflictField) ? t.planConflictField[index] : String(t.planConflictField);
  text.textContent = record.conflict.field === 'capacity' && t.planSyncCapacity ? t.planSyncCapacity : `${t.planSyncConflict} (${fieldLabel})`;
  const meta = document.createElement('p');
@@ -440,7 +444,9 @@ function conflictBlock(record, {t, language, formatDate, commit}) {
  const keep = document.createElement('button');
  keep.type = 'button';
  keep.className = 'dashboard-plan-note-remove';
- keep.textContent = t.planConflictKeep;
+ // "Keep mine" on a deleted plan is not a merge: it is the explicit choice to
+ // re-create the record in the account, which updatePlan marks confirmNew.
+ keep.textContent = record.conflict.field === 'deleted' ? t.planConflictRevive : t.planConflictKeep;
  keep.addEventListener('click', () => commit(current => ({...current, conflict: null, updatedAt: new Date().toISOString()})));
  banner.append(keep);
  return banner;

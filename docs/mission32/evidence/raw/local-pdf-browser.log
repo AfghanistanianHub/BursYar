@@ -1,0 +1,13 @@
+PASS local text PDF eng
+PASS local text PDF fas
+PASS local text PDF pus
+PASS real PDF.js extraction: 1 page(s)
+PASS real PDF.js extraction: 5 page(s)
+PASS real PDF.js extraction: 6 page(s)
+PASS real PDF.js extraction: 10 page(s)
+PASS real PDF.js extraction: 20 page(s)
+PASS real PDF.js extraction: 50 page(s)
+PASS page selection / partial provenance / invalid selection
+PASS rotated PDF pages
+PASS >48 KB extracted text rejected without truncation
+PASS 50-page cap / 51-page rejection / signature limits; zero external requests

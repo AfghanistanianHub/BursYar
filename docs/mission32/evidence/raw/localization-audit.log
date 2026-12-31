@@ -1,0 +1,14 @@
+npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> bursyar-web@1.0.0 localization:audit
+> node scripts/mission31-localization-audit.mjs
+
+registered pending entries: 317
+added in Mission 31/32: 30 (verified against source: true)
+worksheet rows: 317
+annotated in this pass: 27
+patches verified: 12/12
+unregistered findings checked: 27 (unregistered: 0, captured: 27)
+placeholder drift rows: 0
+pashto strings with Latin digits: 0
+files written: DARI-HUMAN-REVIEW.tsv, INTEGRATION-HANDOFF.md, LOCALIZATION-INTEGRATION.md, MISSION29-RECONCILIATION.md, PASHTO-HUMAN-REVIEW.tsv, RTL-ACCESSIBILITY-REPORT.md, TERMINOLOGY-REGISTER.md, TRANSLATION-RECONCILIATION.json, VERIFICATION-RESULTS.md, review-notes.json

@@ -1,6 +1,9 @@
 import {documentRequest} from './document-request.js';
 import {getInferenceToken} from './auth.js';
 import {mountSignInAction} from './sign-in-action.js';
+import {rateLimitText} from './rate-limit-copy.js';
+import {formatLocalizedDate} from './localized-date.js';
+import {localizedNumberFormat} from './localized-number.js';
 // fa/ps strings are UNREVIEWED pending fluent human review (docs/TRANSLATION-REVIEW.json).
 // A request is never a verification: only the issuing organisation can confirm a
 // credential, and this UI never shows a verified result it did not receive.
@@ -107,7 +110,7 @@ export const verificationCopy = {
   documentLabel: 'دا غوښتنه د کوم سند په اړه ده؟',
   providerLabel: 'صادرونکې اداره',
   referenceLabel: 'د سند یا مرجع شمېره (اختیاري)',
-  referenceHint: 'یوازې که د صادرونکي تایید بهیر ورته اړتیا ولري. له غوښتنې سره ساتل کېږي تر څو بیا یې ولیکئ.',
+  referenceHint: 'یوازې که د صادرونکي تایید بهیر ورته اړتیا ولري. له غوښتنې سره ساتل کېږي تر څو بیا یې ونه لیکئ.',
   consent: 'منم چې بورس‌یار دا غوښتنه، مرجع شمېره او د صادرونکي ځواب زما په حساب کې وساتي.',
   consentRequired: 'د تایید غوښتنې ثبتولو مخکې د رضایت چوکاټ وټاکئ.',
   statusLegend: 'د هر حالت مانا',
@@ -121,7 +124,7 @@ export const verificationCopy = {
   withdraw: 'غوښتنه پرېږدئ',
   withdrawn: 'غوښتنه لغوه شوه.',
   uncertain: 'د سرور ځواب ترلاسه نه شو؛ ښايي غوښتنه ثبت شوې وي. تر بیا هڅې مخکې لړ تازه کړئ.',
-  verifiedLocked: 'د صادرونکي تاییدشوی پایله لغوه کېدلی نشي.',
+  verifiedLocked: 'د صادرونکي تایید شوې پایله لغوه کېدای نه شي.',
   requested: 'د غوښتنې نېټه',
   confirmedOn: 'د تایید نېټه',
   autoNote: 'په دې نسخه کې د صادرونکو سامانه‌و ته هېڅ مجاز مستقیم اړیکه نشته؛ نو هره غوښتنه تر ځواب پورې په تمه پاتې کېږي.',
@@ -167,7 +170,6 @@ export const verificationArray = (response, key) => {
  if (!Array.isArray(response?.[key])) throw new Error('Invalid verification response');
  return response[key];
 };
-const localeFor = language => language === 'fa' ? 'fa-AF' : language === 'ps' ? 'ps-AF' : 'en';
 // Load-state copy. A provider outage is not a sign-in problem, and an empty
 // selector has to say why it is empty. fa/ps strings are UNREVIEWED pending
 // fluent human review (see docs/TRANSLATION-REVIEW.json).
@@ -190,8 +192,9 @@ export async function mountVerifications(root, language = 'en') {
  if (!root) return;
  const t = verificationCopy[language] ?? verificationCopy.en;
  const load = verificationLoadCopy[language] ?? verificationLoadCopy.en;
- const locale = localeFor(language);
- const date = new Intl.DateTimeFormat(locale, {dateStyle: 'medium'});
+ // Dates go through the shared helper: Chromium's ps-AF bundle has no date
+ // patterns and would paint English month names inside the Pashto page.
+ const date = {format: value => formatLocalizedDate(value, language)};
  const safeDate = value => safeVerificationDate(value, date);
  const safeOfficialUrl = safeVerificationUrl;
  root.replaceChildren();
@@ -357,11 +360,14 @@ export async function mountVerifications(root, language = 'en') {
    documentField.hidden = false;
    return;
   }
-  const format = new Intl.DateTimeFormat(locale, {dateStyle: 'medium', timeStyle: 'short'});
+  const format = {format: value => formatLocalizedDate(value, language, {time: true})};
+  // The list number matches the date's digits: Persian digits for fa, Eastern
+  // Arabic-Indic digits for ps (one convention per language).
+  const ordinal = localizedNumberFormat(language);
   documents.forEach((item, index) => {
    const option = document.createElement('option');
    option.value = item.id;
-   option.textContent = `${index + 1} · ${safeVerificationDate(item.uploadedAt, format)}`;
+   option.textContent = `${ordinal.format(index + 1)} · ${safeVerificationDate(item.uploadedAt, format)}`;
    documentSelect.append(option);
   });
   submit.disabled = mutationUncertain || !providers.length || !documentSelect.value || !providerSelect.value;
@@ -374,7 +380,7 @@ export async function mountVerifications(root, language = 'en') {
   try { await action(); }
   catch (error) {
    if (error.code === 'mutationUncertain') mutationUncertain = true;
-   status.textContent = error.code === 'mutationUncertain' ? t.uncertain : (t[error.code] ?? t.error);
+   status.textContent = error.code === 'mutationUncertain' ? t.uncertain : error.code === 'rateLimitError' ? rateLimitText(language) : (t[error.code] ?? t.error);
   }
   finally {
    inFlight = false;

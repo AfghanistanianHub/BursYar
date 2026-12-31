@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-12-22T00:09:19.699Z",
+  "backend": "https://bursyar-release-review.onrender.com",
+  "mission24Origin": "https://bursyar-git-mission24-functional-r-1df0fc-afghan-hub-s-projects.vercel.app",
+  "mission24DeploymentOrigin": "https://bursyar-et90srvph-afghan-hub-s-projects.vercel.app",
+  "checks": {
+    "meBranchAliasOrigin": {
+      "status": 403,
+      "body": "{\"error\":\"Origin denied\"}"
+    },
+    "meDeploymentOrigin": {
+      "status": 403,
+      "body": "{\"error\":\"Origin denied\"}"
+    },
+    "profilePutBranchAliasOrigin": {
+      "status": 403,
+      "body": "{\"error\":\"Origin denied\"}"
+    },
+    "healthBranchAliasOrigin": {
+      "status": 200,
+      "body": "{\"ok\":true,\"capabilities\":{\"build\":{\"commit\":\"fbf4ab6582ecb22d24f03a9de7ff1a484cad8a1d\"},\"localAssessment\":{\"available\":true,\"externalInference\":false},\"sourceRetrieval\":{\"available\":true,\"trust\":\"public_web_unverified\"},\"documentStorage\":{\"available\":true},\"planStorage\":{\"available\":true},\"meta\":{\""
+    },
+    "meNewDeploymentOrigin": {
+      "status": 403,
+      "body": "{\"error\":\"Origin denied\"}"
+    },
+    "profilePutNewDeploymentOrigin": {
+      "status": 403,
+      "body": "{\"error\":\"Origin denied\"}"
+    }
+  },
+  "deploymentOrigin": "https://bursyar-9xwy3sjtq-afghan-hub-s-projects.vercel.app"
+}

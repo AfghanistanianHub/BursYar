@@ -15,6 +15,16 @@ function parse(excerpt){
  if(m){const overall=score(m[1]),section=score(m[2]);if(Number.isInteger(overall)&&overall<=120&&Number.isInteger(section)&&section<=30)return {type:'toefl_ibt',test:'TOEFL iBT',overallMin:overall,eachSectionMin:section};}
  return null;
 }
+const thresholdTypes=['minimum_degree','ielts_academic','minimum_gpa','toefl_ibt'];
+const degreeRank={secondary:0,bachelor:1,master:2,doctorate:3};
+function stricterThreshold(candidate,selected){
+ if(!candidate||!selected||candidate.type!==selected.type)return false;
+ if(candidate.type==='minimum_degree')return degreeRank[candidate.minimum]>degreeRank[selected.minimum];
+ if(candidate.type==='minimum_gpa')return candidate.scale===selected.scale&&candidate.gpaMin>selected.gpaMin;
+ if(candidate.type==='ielts_academic')return candidate.overallMin>=selected.overallMin&&candidate.eachBandMin>=selected.eachBandMin&&(candidate.overallMin>selected.overallMin||candidate.eachBandMin>selected.eachBandMin);
+ if(candidate.type==='toefl_ibt')return candidate.overallMin>=selected.overallMin&&candidate.eachSectionMin>=selected.eachSectionMin&&(candidate.overallMin>selected.overallMin||candidate.eachSectionMin>selected.eachSectionMin);
+ return false;
+}
 // A line that only introduces the list below it ends with a colon.
 export const listHeading=excerpt=>/:\s*$/u.test(excerpt);
 export function compileRequirements(evidence,input){
@@ -86,9 +96,26 @@ export function compileRequirements(evidence,input){
 
  for(let i=0;i<rules.length;i++)for(let j=i+1;j<rules.length;j++){
   const a=rules[i],b=rules[j];
-  if(['minimum_degree','ielts_academic','minimum_gpa','toefl_ibt'].includes(a.type)&&a.type===b.type&&JSON.stringify(parse(a.sourceExcerpt))!==JSON.stringify(parse(b.sourceExcerpt))){
+  if(thresholdTypes.includes(a.type)&&a.type===b.type&&JSON.stringify(parse(a.sourceExcerpt))!==JSON.stringify(parse(b.sourceExcerpt))){
    a.ambiguous=b.ambiguous=true;a.compilerStatus=b.compilerStatus='conflicting';
    contradictions.push({requirementIds:[a.id,b.id],reason:'different_rules_for_same_dimension'});
+  }
+ }
+ // A model can select the weaker of two verbatim thresholds on one page.
+ // Scan every complete source line, not only selected rules, so a stricter
+ // unselected line on the same dimension cannot leave the weaker rule "met".
+ const selectedThresholds=new Set(rules.filter(r=>!r.retainedBeyondModelSelection&&thresholdTypes.includes(r.type)).map(r=>r.sourceExcerpt));
+ const completeLines=[...new Set(input.text.split(/\n+/).map(line=>line.trim()).filter(Boolean))];
+ for(const rule of rules.filter(r=>!r.retainedBeyondModelSelection&&thresholdTypes.includes(r.type))){
+  const selected=parse(rule.sourceExcerpt);
+  if(!selected)continue;
+  for(const line of completeLines){
+   if(selectedThresholds.has(line))continue;
+   const candidate=parse(line);
+   if(!stricterThreshold(candidate,selected))continue;
+   rule.ambiguous=true;
+   if(rule.compilerStatus!=='conflicting')rule.compilerStatus='requires_review';
+   contradictions.push({requirementIds:[rule.id],sourceItemIds:inventory.items.filter(item=>item.excerpt===line).map(item=>item.id),reason:'different_rules_for_same_dimension'});
   }
  }
  return {version:1,inventory,rules,contradictions,coverage:'selected_requirements_only',sourceStatus:'user_supplied_unverified',requiresHumanReview:true};

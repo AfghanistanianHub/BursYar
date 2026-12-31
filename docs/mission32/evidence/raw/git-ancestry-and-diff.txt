@@ -1,0 +1,30 @@
+date_utc=2026-12-23T05:14:46Z
+host_kernel=Linux 7.0.0-38-generic
+node=v24.22.1
+npm=11.19.1
+workspace_head=d0fcdb631be8dd233d48211b73e617a9e8aadb73
+base=9e85380f027d2b862bfc622f6564771c23a45700
+--- ancestry
+72d32c62caaceaf8d2a4ab7d202a22bf1d349f42 ancestor=YES
+29aa3d2ac0bd2e2c7624ef59bf1ac86c62452ca3 ancestor=YES
+9e85380f027d2b862bfc622f6564771c23a45700 ancestor=YES
+691bc002e412ad19a5eba8ce337f627cccdd4911 ancestor=YES
+6148818cc448a50ef5e72517227d6cb0952d57bd ancestor=YES
+69a2bac4a90d1b98b72ff401080be7ac291b3a9a ancestor=YES
+af4df23f35872c214fad03309ae91b9d1f840821 ancestor=YES
+3ab48cf1f4e1f3b47d33d4775d9a5fb2cc8fa8ea ancestor=YES
+fbf4ab6582ecb22d24f03a9de7ff1a484cad8a1d ancestor=YES
+c4eced64252a003a3484b71758d015b28d2d4562 ancestor=YES
+672d32c6..HEAD engine diff:
+(end engine diff)
+M32 diff 9e85380..d0fcdb6:
+ docs/TRANSLATION-REVIEW.json                   | 12 ++++-
+ docs/mission31/DARI-HUMAN-REVIEW.tsv           |  1 +
+ docs/mission31/PASHTO-HUMAN-REVIEW.tsv         |  1 +
+ docs/mission31/SHA256SUMS                      |  8 +--
+ docs/mission31/TRANSLATION-RECONCILIATION.json | 30 ++++++------
+ docs/mission31/review-notes.json               | 13 +++--
+ scripts/mission31-localization-audit.mjs       |  7 +--
+ src/student-dashboard.js                       |  2 +
+ tests/mission32-release-candidate.test.js      | 68 ++++++++++++++++++++++++++
+ 9 files changed, 116 insertions(+), 26 deletions(-)

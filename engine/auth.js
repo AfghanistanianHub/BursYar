@@ -1,3 +1,4 @@
+import {productionPilotEnrollment} from './pilot-enrollment.js';
 import {createFirebaseAccountCheck} from './firebase-account-check.js';
 import {initializeApp, applicationDefault, getApp} from 'firebase-admin/app';
 import {getAuth} from 'firebase-admin/auth';
@@ -24,8 +25,8 @@ export function createFirebaseVerifier({projectId, credential=applicationDefault
 }
 
 // Distinct failures must stay distinct for the client:
-//   401 unauthorized       — no valid Firebase identity (sign in again)
-//   403 email_not_verified — an email/password session whose address is not
+//   401 unauthorized         — no valid Firebase identity (sign in again)
+//   403 email_not_verified   — an email/password session whose address is not
 //                              verified yet (verify the address, then refresh)
 //   403 account_not_enrolled — valid identity, but the closed pilot has not
 //                              enrolled it yet (request access; do not sign in again)
@@ -34,27 +35,33 @@ export class AuthError extends Error {
   constructor(status, code) { super('Unauthorized'); this.status = status; this.code = code; }
 }
 
+const DISALLOWED_PROVIDERS = new Set(['anonymous', 'phone']);
+
 /** Verify identity only. Used by the capability probe, never to authorise data. */
-export async function identify(header, verify, projectId) {
+export async function identify(header, verify, projectId, pilotEnrollment=productionPilotEnrollment) {
   if (typeof header !== 'string' || header.length > 8192 || !/^Bearer [^\s]+$/.test(header)) throw new AuthError(401, 'unauthorized');
   let user;
   try { user = await verify(header.slice(7)); } catch { throw new AuthError(401, 'unauthorized'); }
-  if (!user || typeof user.uid !== 'string' || !user.uid || user.uid.length > 128 || user.aud !== projectId || user.iss !== `https://securetoken.google.com/${projectId}` || ['anonymous', 'phone'].includes(user.firebase?.sign_in_provider)) throw new AuthError(401, 'unauthorized');
+  if (!user || typeof user.uid !== 'string' || !user.uid || user.uid.length > 128 || user.aud !== projectId || user.iss !== `https://securetoken.google.com/${projectId}` || DISALLOWED_PROVIDERS.has(user.firebase?.sign_in_provider)) throw new AuthError(401, 'unauthorized');
   // An email/password session proves only that someone typed an address. Until
   // Firebase reports that address verified, the session is never enrolled, even
   // if an administrator has already granted the pilot claim to this account, so
   // a password account created for someone else's address cannot reach their
   // private storage, AI or plans.
-  const emailUnverified = user.firebase?.sign_in_provider === 'password' && user.email_verified !== true;
-  return { uid: user.uid, enrolled: user.bursyarDemo === true && !emailUnverified, emailUnverified };
+  // Public beta has no administrator in the loop, so it asks every provider for
+  // a verified address and never assumes one.
+  const verificationRequired = user.firebase?.sign_in_provider === 'password' || pilotEnrollment.mode === 'public_beta';
+  const emailUnverified = verificationRequired && user.email_verified !== true;
+  return { uid: user.uid, enrolled: !emailUnverified && pilotEnrollment(user) === true, emailUnverified };
 }
 
-export async function authenticate(header, verify, projectId) {
-  const identity = await identify(header, verify, projectId);
+export async function authenticate(header, verify, projectId, pilotEnrollment=productionPilotEnrollment) {
+  const identity = await identify(header, verify, projectId, pilotEnrollment);
   // Verification is checked first so the client can ask for it instead of an
   // enrolment that would not help yet.
   if (identity.emailUnverified) throw new AuthError(403, 'email_not_verified');
-  // Closed pilot: the demo claim is still required for every private route.
+  // The server's enrollment policy decides every private route: the closed pilot
+  // requires its claim or allowlist, public beta an approved verified account.
   if (!identity.enrolled) throw new AuthError(403, 'account_not_enrolled');
   return identity.uid;
 }

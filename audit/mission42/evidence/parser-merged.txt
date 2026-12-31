@@ -1,0 +1,50 @@
+PASS [negated] "Degree: Bachelor of Science (incomplete)" expect=none => nothing
+PASS [negated] "Degree: Bachelor of Science - not awarded" expect=none => nothing
+PASS [negated] "Degree: No bachelor degree" expect=none => nothing
+PASS [negated] "Degree: Bachelor of Science expected 2027" expect=none => nothing
+PASS [negated] "Degree: Bachelor (revoked)" expect=none => nothing
+PASS [negated-next-line] "Degree: Bachelor of Science\nStatus: NOT COMPLETED" expect=none => nothing
+PASS [negated-next-line] "Degree: Bachelor of Science\n(incomplete)" expect=none => nothing
+PASS [negated-next-line] "Degree: Master of Arts\nExpected completion: 2028" expect=none => nothing
+PASS [negated-next-line-exact] "Degree: bachelor\nStatus: withdrawn" expect=none => nothing
+PASS [gpa-qualifier] "GPA: 3.80/4.0 (minimum required)" expect=none => nothing
+PASS [gpa-qualifier] "GPA: 3.80/4.0 (projected)" expect=none => nothing
+PASS [gpa-qualifier] "GPA: 3.80/4.0 (not final)" expect=none => nothing
+PASS [gpa-qualifier] "Cumulative GPA: 3.90 / 4.0 (class average)" expect=none => nothing
+PASS [gpa-qualifier] "GPA: 3.80/4.0 (out of 100: 62)" expect=none => nothing
+PASS [gpa-qualifier] "GPA: 3.2/4.0 (WES)" expect=flag => gpa={"gpa":3.2,"scale":4} [uncertain]
+PASS [misattributed] "ADMISSION REQUIREMENTS\nGPA: 3.50 / 4.00\nIELTS Academic: overall 7.0, listening 7.0, reading 7.0, writing 7.0, speaking 7.0" expect=none => nothing
+PASS [misattributed] "Father's record\nDegree: Master of Science" expect=none => nothing
+PASS [misattributed] "Supervisor: Dr. Example\nDegree: PhD" expect=none => nothing
+PASS [ambiguous-abbrev] "Degree: MA" expect=flag => degree="master" [uncertain]
+PASS [ambiguous-abbrev] "Degree: BA" expect=flag => degree="bachelor" [uncertain]
+PASS [ambiguous-abbrev] "Degree: med" expect=flag => degree="master" [uncertain]
+PASS [ambiguous-abbrev] "Degree: Doctor of Medicine" expect=flag => degree="doctorate" [uncertain]
+PASS [ocr-garble] "GPA: 3.80/4" expect=ok => gpa={"gpa":3.8,"scale":4}
+PASS [ocr-garble] "GPA: 38/4.0" expect=none => nothing
+PASS [ocr-garble] "GPA: 3 80/4.0" expect=none => nothing
+PASS [ocr-garble] "GPA: 3,8/4,0" expect=flag => gpa={"gpa":3.8,"scale":4} [uncertain]
+PASS [ocr-garble] "GPA: 4.0/5.0" expect=ok => gpa={"gpa":4,"scale":5}
+PASS [ocr-garble] "Cumulative GPA: 05 / 5" expect=none => nothing
+PASS [language] "IELTS Academic: overall=7.0 listening=7.0 reading=7.0 writing=7.0" expect=none => nothing
+PASS [language] "IELTS Academic: overall 7.0; listening 9.0; reading 9.0; writing 9.0; speaking 9.0" expect=flag => languageTest={"test":"IELTS Academic","overall":7,"bands":{"listening":9,"reading":9,"writing":9,"speaking":9}} [uncertain]
+PASS [language-inconsistent] "IELTS Academic: overall=9.0; listening=4.0; reading=4.0; writing=4.0; speaking=4.0" expect=flag => languageTest={"test":"IELTS Academic","overall":9,"bands":{"listening":4,"reading":4,"writing":4,"speaking":4}} [uncertain]
+PASS [language-inconsistent] "TOEFL iBT: overall=110; listening=10; reading=10; writing=10; speaking=10" expect=flag => languageTest={"test":"TOEFL iBT","overall":110,"sections":{"listening":10,"reading":10,"writing":10,"speaking":10}} [uncertain]
+PASS [language-inconsistent] "TOEFL iBT: overall 110, listening 10, reading 10, writing 10, speaking 10" expect=flag => languageTest={"test":"TOEFL iBT","overall":110,"sections":{"listening":10,"reading":10,"writing":10,"speaking":10}} [uncertain]
+PASS [language] "IELTS General Training: overall=7.0; listening=7.0; reading=7.0; writing=7.0; speaking=7.0" expect=none => nothing
+PASS [language] "IELTS Academic: overall 7.0; listening 7.0; reading 7.0; writing 7.0; speaking 7.0 (practice test)" expect=none => nothing
+PASS [localized] "مدرک تحصیلی: لیسانس" expect=ok => degree="bachelor"
+PASS [localized-normalized] "مدرك تحصيلي؛ ليسانس" expect=flag => degree="bachelor" [uncertain]
+FAIL [localized-normalized] "معدل: ۳٫۸/۴" expect=flag => gpa={"gpa":3.8,"scale":4}
+PASS [localized-negated] "مدرک تحصیلی: لیسانس (ناتمام)" expect=none => nothing
+PASS [localized-negated] "مدرک تحصیلی: لیسانس\nوضعیت: ناتمام" expect=none => nothing
+PASS [conflict] "Degree: bachelor\nDegree: Master of Science" expect=conflict => CONFLICT
+PASS [conflict] "GPA: 3.2/4.0\nCumulative GPA: 3.7 / 4.0" expect=conflict => CONFLICT
+FAIL [conflict-partial] "Degree: Bachelor of Science\nDegree: Masters of Sciense" expect=conflict => degree="bachelor" [uncertain]
+FAIL [conflict-partial] "GPA: 3.8/4.0\nCumulative GPA: 2.1O / 4.0" expect=conflict => gpa={"gpa":3.8,"scale":4} [uncertain]
+PASS [duplicate-same] "Degree: bachelor\nDegree: bachelor" expect=conflict => CONFLICT
+PASS [lost-label] "DEGREE: Bachelor of Science" expect=flag => nothing
+PASS [lost-label] "Degree awarded: Bachelor of Science" expect=flag => nothing
+PASS [lost-label] "CGPA 3.45 out of 4.00" expect=flag => nothing
+PASS [percent] "GPA: 85/100" expect=none => nothing
+total 49 fail 3

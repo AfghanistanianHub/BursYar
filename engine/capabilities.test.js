@@ -69,6 +69,19 @@ test('formatted capabilities never describe health or catalog as successful infe
  assert.match(unknown,/not verified/i);
  assert.match(unknown,/build unknown/i);
 });
+test('document storage persistence metadata is reported only when provided',()=>{
+ const base=describeCapabilities(configured);
+ assert.deepEqual(base.documentStorage,{available:true});
+ const review=describeCapabilities({...configured,documentStoragePersistence:'supabase_review',storageScope:'review'});
+ assert.deepEqual(review.documentStorage,{available:true,persistence:'supabase_review',scope:'review'});
+ const sqlite=describeCapabilities({...configured,documentStoragePersistence:'sqlite'});
+ assert.deepEqual(sqlite.documentStorage,{available:true,persistence:'sqlite'});
+ const ignored=describeCapabilities({...configured,documentStoragePersistence:'unreviewed-value',storageScope:'other'});
+ assert.deepEqual(ignored.documentStorage,{available:true});
+ const missing=describeCapabilities({...configured,documentsAvailable:false,documentStoragePersistence:'supabase_review',storageScope:'review'});
+ assert.equal(missing.documentStorage.available,false);
+ assert.equal(missing.documentStorage.persistence,undefined);
+});
 test('startup log line names the running build commit',()=>{
  const def=formatCapabilities(describeCapabilities(configured));
  assert.match(def,/Build unknown/);

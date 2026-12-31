@@ -35,11 +35,16 @@ export function applyTaskRoute(hash=(typeof location==='undefined'?'':location.h
  const previous=promoted.get(workbench);
  if(previous&&previous.panel!==panel){
   // The dashboard may be borrowing this node. Do not move it out of that view.
+  previous.panel.removeAttribute('data-route-promoted');
   if(previous.panel.parentElement===workbench)previous.anchor.after(previous.panel);
   previous.anchor.remove();
   promoted.delete(workbench);
  }
  heading.textContent=heading.dataset[route?.name??'defaultTitle'];
+ const lead=tools.querySelector('#bx-workbench-lead');
+ if(lead)lead.textContent=lead.dataset[route?.name??'defaultLead']??lead.dataset.defaultLead;
+ const eyebrow=tools.querySelector('#bx-workbench-eyebrow');
+ if(eyebrow)eyebrow.hidden=!!route&&!(eyebrow.dataset.routes??'').split(' ').includes(route.name);
  if(panel?.parentElement!==workbench)return route;
  if(previous?.panel!==panel){
   const anchor=document.createComment('Default task position');
@@ -47,8 +52,17 @@ export function applyTaskRoute(hash=(typeof location==='undefined'?'':location.h
   workbench.prepend(panel);
   promoted.set(workbench,{panel,anchor});
  }
+ panel.setAttribute('data-route-promoted','true');
  panel.open=true;
- if(scroll)heading.scrollIntoView({behavior:'instant',block:'start'});
- if(focus)heading.focus({preventScroll:true});
+ // Scroll to the complete route introduction (back link, eyebrow and heading),
+ // not the heading alone, so the sticky header never clips its preceding context.
+ if(scroll)tools.scrollIntoView({behavior:'instant',block:'start'});
+ if(focus){
+  heading.classList.add('is-route-focus');
+  const clearRouteFocus=()=>{heading.classList.remove('is-route-focus');};
+  heading.addEventListener('blur',clearRouteFocus,{once:true});
+  heading.addEventListener('keydown',clearRouteFocus,{once:true});
+  heading.focus({preventScroll:true});
+ }
  return route;
 }

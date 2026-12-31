@@ -35,3 +35,15 @@ export function formatLocalizedDate(value, language = 'en', {time = false} = {})
  const text = `${day} ${month} ${toPashto(parts.year)}`;
  return time ? `${text}، ${toPashto(pad(date.getHours()))}:${toPashto(pad(date.getMinutes()))}` : text;
 }
+
+// Country names follow the same rule: Chromium ships no Pashto region names
+// and answers in English ("Afghanistan"). Rather than invent unreviewed
+// Pashto names, fall back to the browser's Dari name, written in the same
+// script, and only when the Pashto lookup came back in Latin letters.
+export function localizedRegionName(code, language = 'en', DisplayNames = Intl.DisplayNames) {
+ const lookup = locale => {
+  try { return new DisplayNames([locale], {type: 'region'}).of(code) ?? code; } catch { return code; }
+ };
+ const name = lookup(language);
+ return language === 'ps' && /[A-Za-z]/.test(name) ? lookup('fa') : name;
+}

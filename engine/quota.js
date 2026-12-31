@@ -1,6 +1,7 @@
 import {DatabaseSync} from 'node:sqlite';
 import {createHash} from 'node:crypto';
 import {isAbsolute,dirname} from 'node:path';
+import {rollBack} from './sqlite-guard.js';
 import {lstatSync,openSync,closeSync,constants,chmodSync} from 'node:fs';
 export class QuotaExceeded extends Error {}
 export class QuotaStore {
@@ -35,7 +36,7 @@ export class QuotaStore {
         if((bucket.includes(':m:') && !bucket.endsWith(':m:'+minute)) || (bucket.includes(':d:') && !bucket.endsWith(':d:'+day)))this.db.prepare('DELETE FROM quota WHERE bucket=?').run(bucket);
       }
       this.db.exec('COMMIT');
-    }catch(error){this.db.exec('ROLLBACK');throw error;}
+    }catch(error){rollBack(this.db);throw error;}
   }
   close(){this.db.close();}
 }

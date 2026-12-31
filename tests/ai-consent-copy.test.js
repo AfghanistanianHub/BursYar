@@ -19,7 +19,8 @@ test('the consent panel only talks to its own route and never submits the analyz
  assert.match(source,/'\/api\/ai-consent'/);
  assert.doesNotMatch(source,/innerHTML/);
  assert.equal((source.match(/\.type='button'/g)??[]).length,2);
- assert.match(analyzer,/mountAiConsent\(form,language\)/);
+ assert.match(analyzer,/mountAiConsent\(form\.querySelector\('#analysis-consent'\),language\)/);
+ assert.match(source,/setAttribute\('form',''\)/);
  assert.match(analyzer,/aiConsent\.cleanup\(\)/);
 });
 
@@ -163,6 +164,8 @@ test('saving or withdrawing consent is sent once, never repeated', async () => {
  find(panel.section,n=>n.name==='ai-consent-agree').checked=true;
  find(panel.section,n=>n.name==='ai-consent-country').value='AF';
  const give=find(panel.section,n=>n.tag==='button'&&n.textContent===aiConsentCopy.en.give);
+ for(const name of ['ai-consent-adult','ai-consent-agree','ai-consent-country'])assert.equal(find(panel.section,n=>n.name===name).attributes.form,'');
+ assert.equal(give.attributes.form,'');
  give.listeners.click();
  await flush();await flush();
  assert.equal(puts,1);

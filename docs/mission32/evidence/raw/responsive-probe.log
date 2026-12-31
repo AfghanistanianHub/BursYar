@@ -1,0 +1,35 @@
+PASS en 320×568 lang=en dir=ltr docOver=0 bodyOver=0 navGaps= extras=none errors=none transcript=fits navigation=present
+PASS en 360×800 lang=en dir=ltr docOver=0 bodyOver=0 navGaps= extras=none errors=none transcript=fits navigation=present
+PASS en 375×812 lang=en dir=ltr docOver=0 bodyOver=0 navGaps= extras=none errors=none transcript=fits navigation=present
+PASS en 390×844 lang=en dir=ltr docOver=0 bodyOver=0 navGaps= extras=none errors=none transcript=fits navigation=present
+PASS en 430×932 lang=en dir=ltr docOver=0 bodyOver=0 navGaps= extras=none errors=none transcript=fits navigation=present
+PASS en 768×1024 lang=en dir=ltr docOver=0 bodyOver=0 navGaps= extras=none errors=none transcript=fits navigation=present
+PASS en 1024×768 lang=en dir=ltr docOver=0 bodyOver=0 navGaps=21.4,21.4,21.4 extras=none errors=none transcript=fits navigation=present
+PASS en 1280×800 lang=en dir=ltr docOver=0 bodyOver=0 navGaps=25.8,25.8,25.8 extras=none errors=none transcript=fits navigation=present
+PASS en 1440×900 lang=en dir=ltr docOver=0 bodyOver=0 navGaps=28.5,28.5,28.5 extras=none errors=none transcript=fits navigation=present
+PASS en 1728×1117 lang=en dir=ltr docOver=0 bodyOver=0 navGaps=30,30,30 extras=none errors=none transcript=fits navigation=present
+PASS en 1920×1080 lang=en dir=ltr docOver=0 bodyOver=0 navGaps=30,30,30 extras=none errors=none transcript=fits navigation=present
+PASS fa 320×568 lang=fa dir=rtl docOver=0 bodyOver=0 navGaps= extras=none errors=none transcript=fits navigation=present
+PASS fa 360×800 lang=fa dir=rtl docOver=0 bodyOver=0 navGaps= extras=none errors=none transcript=fits navigation=present
+PASS fa 375×812 lang=fa dir=rtl docOver=0 bodyOver=0 navGaps= extras=none errors=none transcript=fits navigation=present
+PASS fa 390×844 lang=fa dir=rtl docOver=0 bodyOver=0 navGaps= extras=none errors=none transcript=fits navigation=present
+PASS fa 430×932 lang=fa dir=rtl docOver=0 bodyOver=0 navGaps= extras=none errors=none transcript=fits navigation=present
+PASS fa 768×1024 lang=fa dir=rtl docOver=0 bodyOver=0 navGaps= extras=none errors=none transcript=fits navigation=present
+PASS fa 1024×768 lang=fa dir=rtl docOver=0 bodyOver=0 navGaps=21.4,21.4,21.4 extras=none errors=none transcript=fits navigation=present
+PASS fa 1280×800 lang=fa dir=rtl docOver=0 bodyOver=0 navGaps=25.8,25.8,25.8 extras=none errors=none transcript=fits navigation=present
+PASS fa 1440×900 lang=fa dir=rtl docOver=0 bodyOver=0 navGaps=28.5,28.5,28.5 extras=none errors=none transcript=fits navigation=present
+PASS fa 1728×1117 lang=fa dir=rtl docOver=0 bodyOver=0 navGaps=30,30,30 extras=none errors=none transcript=fits navigation=present
+PASS fa 1920×1080 lang=fa dir=rtl docOver=0 bodyOver=0 navGaps=30,30,30 extras=none errors=none transcript=fits navigation=present
+PASS ps 320×568 lang=ps dir=rtl docOver=0 bodyOver=0 navGaps= extras=none errors=none transcript=fits navigation=present
+PASS ps 360×800 lang=ps dir=rtl docOver=0 bodyOver=0 navGaps= extras=none errors=none transcript=fits navigation=present
+PASS ps 375×812 lang=ps dir=rtl docOver=0 bodyOver=0 navGaps= extras=none errors=none transcript=fits navigation=present
+PASS ps 390×844 lang=ps dir=rtl docOver=0 bodyOver=0 navGaps= extras=none errors=none transcript=fits navigation=present
+PASS ps 430×932 lang=ps dir=rtl docOver=0 bodyOver=0 navGaps= extras=none errors=none transcript=fits navigation=present
+PASS ps 768×1024 lang=ps dir=rtl docOver=0 bodyOver=0 navGaps= extras=none errors=none transcript=fits navigation=present
+PASS ps 1024×768 lang=ps dir=rtl docOver=0 bodyOver=0 navGaps=21.4,21.4,21.4 extras=none errors=none transcript=fits navigation=present
+PASS ps 1280×800 lang=ps dir=rtl docOver=0 bodyOver=0 navGaps=25.8,25.8,25.8 extras=none errors=none transcript=fits navigation=present
+PASS ps 1440×900 lang=ps dir=rtl docOver=0 bodyOver=0 navGaps=28.5,28.5,28.5 extras=none errors=none transcript=fits navigation=present
+PASS ps 1728×1117 lang=ps dir=rtl docOver=0 bodyOver=0 navGaps=30,30,30 extras=none errors=none transcript=fits navigation=present
+PASS ps 1920×1080 lang=ps dir=rtl docOver=0 bodyOver=0 navGaps=30,30,30 extras=none errors=none transcript=fits navigation=present
+
+All viewport and locale combinations passed.

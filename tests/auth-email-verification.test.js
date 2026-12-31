@@ -46,3 +46,36 @@ test('the capability probe reports an unverified address without granting a priv
   assert.equal(verified.enrollment, 'closed_pilot');
  } finally { await new Promise(resolve => server.close(resolve)); }
 });
+
+test('every private route refuses an unverified or unenrolled session at the server', async () => {
+ const sessions = {
+  unverified: password({bursyarDemo: true, email_verified: false}),
+  unenrolled: password({email_verified: true}),
+  phone: {...base, uid: 'phone-user', firebase: {sign_in_provider: 'phone'}, bursyarDemo: true},
+  anonymous: {...base, uid: 'anon', firebase: {sign_in_provider: 'anonymous'}, bursyarDemo: true}
+ };
+ const server = createInferenceServer({projectId: project, origin: 'http://localhost', quota: {reserve() { throw Error('no quota'); }}, infer: async () => { throw Error('no model'); }, diagnose() {},
+  verify: async token => { if (!sessions[token]) throw Error('bad token'); return sessions[token]; }});
+ await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+ const url = path => `http://127.0.0.1:${server.address().port}${path}`;
+ const routes = [['GET', '/api/profile'], ['GET', '/api/profile/personal'], ['GET', '/api/documents'], ['GET', '/api/qualification'], ['GET', '/api/language'],
+  ['GET', '/api/plans'], ['GET', '/api/saved-scholarships'], ['PUT', '/api/saved-scholarships'], ['GET', '/api/verifications'], ['GET', '/api/verifications/providers'], ['GET', '/api/ai-consent'], ['GET', '/api/privacy/scanner'],
+  ['POST', '/api/analyze'], ['POST', '/api/source'], ['POST', '/api/evaluate'], ['POST', '/api/erase']];
+ const expected = {unverified: [403, 'email_not_verified'], unenrolled: [403, 'account_not_enrolled'], anonymous: [401, 'unauthorized'], phone: [401, 'unauthorized'], missing: [401, 'unauthorized']};
+ try {
+  for (const [method, path] of routes) {
+   for (const [token, [status, code]] of Object.entries(expected)) {
+    if (token === 'missing' && path === '/api/ai-consent') {
+     // The one signed-out probe: it may say only whether consent is offered.
+     const body = await (await fetch(url(path))).json();
+     assert.deepEqual(Object.keys(body).sort(), ['available', 'signedIn']);
+     assert.equal(body.signedIn, false);
+     continue;
+    }
+    const response = await fetch(url(path), {method, headers: {'content-type': 'application/json', ...(token === 'missing' ? {} : {authorization: `Bearer ${token}`})}, ...(method === 'POST' ? {body: '{}'} : {})});
+    assert.equal(response.status, status, `${method} ${path} as ${token}`);
+    assert.equal((await response.json()).code, code, `${method} ${path} as ${token}`);
+   }
+  }
+ } finally { await new Promise(resolve => server.close(resolve)); }
+});
