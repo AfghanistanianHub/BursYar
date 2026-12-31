@@ -246,10 +246,15 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
   body.replaceChildren();
   const heading = element('h3', {id: `${id}-title`, tabindex: '-1', text: mode === 'create' ? t.createTitle : mode === 'reset' ? t.resetTitle : t.signInTitle});
   const form = element('form', {class: 'bx-auth-form', novalidate: true, 'aria-labelledby': `${id}-title`, 'data-mode': mode});
-  const email = element('input', {id: `${id}-email`, name: 'email', type: 'email', autocomplete: 'username', inputmode: 'email', dir: 'ltr', autocapitalize: 'off', spellcheck: 'false', required: true, value: memory.email, 'aria-describedby': `${id}-email-error`});
+  // Mode-specific guidance under the email field. Sign-in asks for a password
+  // and points to the reset link; account creation says a verification link
+  // follows. The reset screen has its own intro, so it adds no second hint.
+  const emailHintText = mode === 'signIn' ? t.emailHintSignIn : mode === 'create' ? t.emailHintCreate : '';
+  const emailHint = emailHintText ? element('p', {id: `${id}-email-hint`, class: 'bx-auth-hint', text: emailHintText}) : null;
+  const email = element('input', {id: `${id}-email`, name: 'email', type: 'email', autocomplete: 'username', inputmode: 'email', dir: 'ltr', autocapitalize: 'off', spellcheck: 'false', required: true, value: memory.email, 'aria-describedby': [emailHint && emailHint.id, `${id}-email-error`].filter(Boolean).join(' ')});
   const emailError = fieldError(`${id}-email-error`);
   email.addEventListener('input', () => { memory.email = email.value; setFieldError(email, emailError, null); });
-  const emailRow = [element('label', {for: `${id}-email`, text: t.email}), email, emailError];
+  const emailRow = [element('label', {for: `${id}-email`, text: t.email}), email, emailHint, emailError].filter(Boolean);
 
   if (mode === 'reset') {
    const submit = element('button', {type: 'submit', class: 'bx-auth-submit', text: t.resetSubmit});

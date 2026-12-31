@@ -122,6 +122,17 @@ test('account summary reports linked providers and verification without trusting
  assert.equal(accountSummary({uid: 'u2', emailVerified: 'yes'}).emailVerified, false);
 });
 
+test('email guidance differs by mode and never advertises magic links', () => {
+ for (const language of ['en', 'fa', 'ps']) {
+  const copy = authCopy[language];
+  assert.ok(copy.emailHintSignIn && copy.emailHintCreate, language);
+  assert.notEqual(copy.emailHintSignIn, copy.emailHintCreate, language);
+  assert.doesNotMatch(`${copy.emailHintSignIn} ${copy.emailHintCreate}`, /magic\s*link/i, language);
+ }
+ const panel = readFileSync(new URL('../src/account-panel.js', import.meta.url), 'utf8');
+ for (const token of ['emailHintSignIn', 'emailHintCreate', 'email-hint', 'aria-describedby']) assert.ok(panel.includes(token), token);
+});
+
 test('the account dialog keeps password-manager and accessibility contracts in source', () => {
  const panel = readFileSync(new URL('../src/account-panel.js', import.meta.url), 'utf8');
  for (const token of ["autocomplete: 'username'", "'current-password'", "'new-password'", "'given-name'", "'family-name'", "'aria-pressed'", "'aria-controls'", "'aria-invalid'", "role: 'status'", 'novalidate']) assert.ok(panel.includes(token), token);
