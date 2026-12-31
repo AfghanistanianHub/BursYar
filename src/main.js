@@ -937,6 +937,19 @@ installStaleBuildReload({onGiveUp:payload=>{recordClientError('stale_build',payl
 window.addEventListener('error',event=>recordClientError('uncaught',event.error??event.message));
 window.addEventListener('unhandledrejection',event=>recordClientError('unhandled_rejection',event.reason));
 try{render();renderAccountControls();syncPublicRoute({focus:false});revealHashTarget();}catch(error){recordClientError('render',error);showRecoveryCard();}
+// The main stylesheet is loaded without blocking (see the boot splash in
+// index.html), so it can arrive after this script. A route position measured on
+// the unstyled page then opens thousands of pixels down, because the homepage
+// above the tool is not hidden yet. Settle the position again once styles apply.
+const bootStylesheet=document.querySelector('link[data-boot-css]');
+if(bootStylesheet&&!bootStylesheet.sheet){
+ const settleRoute=()=>{
+  if(!bootStylesheet.sheet)return; // the preload finished; the styles have not
+  bootStylesheet.removeEventListener('load',settleRoute);
+  syncPublicRoute({focus:false});revealHashTarget();
+ };
+ bootStylesheet.addEventListener('load',settleRoute);
+}
 onAuthChange(user=>{
  const wasSignedIn=signedIn;
  const first=!authResolved;
