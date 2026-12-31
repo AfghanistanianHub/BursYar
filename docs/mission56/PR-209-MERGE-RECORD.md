@@ -74,3 +74,34 @@ Checked against the npm registry on 31 December 2026, with trial installs outsid
 - Recheck step 3 monthly, or when an advisory appears.
 
 The trials checked installation and advisories only. They did not run BursYar on the new versions.
+
+## After the merge
+
+| | Result |
+|---|---|
+| Merge commit | `a0fc4556ca7ccf9135b06f648de4326dc8d83981`; its files are identical to the reviewed head |
+| New staging deployment | `dpl_5BiYsKUZGjLPnFykyaJYvqWJgrit`, ready, serving `staging.borsiyeh.com` |
+| Regressions found | None |
+
+### Staging smoke tests
+
+The same tests ran before and after the merge.
+
+| Check | Result |
+|---|---|
+| Served files | 82 of 82 identical to the build of the reviewed head |
+| Pages | 24 loads: eight pages, in English and Dari at 390px and Pashto at 1440px. No errors, no sideways scrolling, and the same text as before |
+| Privacy | Same security headers. The browser contacted only the staging host, and stored only the language choice |
+| Authentication | Documents, plans, profile and account data still refuse signed-out requests (401) |
+| Protection | Still on: a visitor without access is redirected to the Vercel login |
+| Backend health | OK, same response as before |
+
+Not tested on staging: signing in, uploads and OCR on a real account. Staging uses the production Firebase project, so no account was created. CI covers these flows with emulators and synthetic data.
+
+### Production, rechecked after the merge
+
+`main`, the production front end and the production backend are all on the same commit and deployment as before. No Firebase setting was read or changed.
+
+### CI on the merge commit
+
+`verify`, `docling-integration`, `presidio-integration`, `trafilatura-integration` and `macos-helper` pass in both runs. `browser`, `visual-ux`, `scan-webkit` and `emulator` were still running when this was written; see the checks on the commit for their final state.
