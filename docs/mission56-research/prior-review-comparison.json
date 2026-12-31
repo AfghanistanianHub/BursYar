@@ -1,0 +1,770 @@
+{
+  "packageSHA256": "240447f2ec568b1dfa7d4ed2dbb635ca717d018dc614639d5d4b028490ce682c",
+  "schemaErrors": [
+    "chevening-2027 source[3]: unexpected field(s) httpRedirect",
+    "chevening-2027: checks object is required",
+    "gates-cambridge-2027: checks object is required",
+    "nyuad-2027: checks object is required",
+    "auaf-online: checks object is required",
+    "auw-bachelor: checks object is required",
+    "mespom-2027: checks object is required",
+    "kaust-2027: checks object is required",
+    "yenching-2027: checks object is required",
+    "mmeg-us-canada: checks object is required",
+    "uts-twente-2027: checks object is required",
+    "adb-jsp: checks object is required",
+    "radboud-2027: checks object is required",
+    "sfu-communication-phd-2027: checks object is required"
+  ],
+  "records": [
+    {
+      "id": "chevening-2027",
+      "primary": "https://www.chevening.org/scholarships/application-timeline/",
+      "dateDecision": "retain 2026-12-23",
+      "catalogFieldsCompared": [
+        "country",
+        "cycleClosed",
+        "deadline",
+        "degrees",
+        "englishVerified",
+        "feeVerified",
+        "funding",
+        "id",
+        "lastCheckedAt",
+        "lastCheckedBy",
+        "provider",
+        "reviewStatus",
+        "sourceUrl",
+        "title"
+      ],
+      "proposedChanges": [
+        [
+          "/cycleClosed",
+          "remove",
+          {
+            "recordedOn": "2026-12-23",
+            "sourceExcerpt": "You will not be able to access the online application system after this date."
+          },
+          null
+        ],
+        [
+          "/lastCheckedAt",
+          "replace",
+          "2026-12-23",
+          "2026-12-31"
+        ]
+      ],
+      "acceptedCatalogChanges": [],
+      "suppliedExcerpts": [
+        {
+          "role": "deadline and cycle",
+          "url": "https://www.chevening.org/scholarships/application-timeline/",
+          "suppliedDigest": "0745fdbca17ab2744e7d2f186a4819daa334e4758de4edc12550583da15e4796",
+          "comparison": "tokens"
+        },
+        {
+          "role": "funding",
+          "url": "https://www.chevening.org/faqs/what-does-a-chevening-scholarship-cover/",
+          "suppliedDigest": "dda1f4a4fbb58c5dc4dcac2955f23953c200a455ccd2349b8d02b9fbc70df470",
+          "comparison": "tokens"
+        },
+        {
+          "role": "eligibility",
+          "url": "https://www.chevening.org/resource-hub/guidance/eligibility/",
+          "suppliedDigest": "740d72f3ab20ab99cf6b956c3082115a3c06cf45c201d957195c7154601d2b51",
+          "comparison": "literal"
+        },
+        {
+          "role": "country page availability regression",
+          "url": "https://www.chevening.org/scholarship/afghanistan/",
+          "suppliedDigest": "135c263770b6d9dee4580e7f3f967ec2aaaee86dad8f30f055b5cc63c11bb461",
+          "comparison": "unmatched"
+        }
+      ]
+    },
+    {
+      "id": "gates-cambridge-2027",
+      "primary": "https://www.gatescambridge.org/apply/timeline/",
+      "dateDecision": "retain 2026-12-23",
+      "catalogFieldsCompared": [
+        "country",
+        "deadline",
+        "degrees",
+        "englishVerified",
+        "feeVerified",
+        "funding",
+        "id",
+        "lastCheckedAt",
+        "lastCheckedBy",
+        "provider",
+        "reviewStatus",
+        "sourceUrl",
+        "title"
+      ],
+      "proposedChanges": [
+        [
+          "/lastCheckedAt",
+          "replace",
+          "2026-12-23",
+          "2026-12-31"
+        ]
+      ],
+      "acceptedCatalogChanges": [],
+      "suppliedExcerpts": [
+        {
+          "role": "cycle",
+          "url": "https://www.gatescambridge.org/apply/timeline/",
+          "suppliedDigest": "0987de878cddd2579889474612e2f261600e46d8c03d4bd1aed383b11dced4ab",
+          "comparison": "literal"
+        },
+        {
+          "role": "international round deadlines",
+          "url": "https://www.gatescambridge.org/apply/timeline/",
+          "suppliedDigest": "6547852066087c6d00a845016096990c97b1f5005be5fc3ef9139608a23444cb",
+          "comparison": "tokens"
+        },
+        {
+          "role": "funding",
+          "url": "https://www.gatescambridge.org/programme/the-scholarship/",
+          "suppliedDigest": "38c132d491fa28bd6c31e5e9698530686c6b6e1aff8dc9300b682825475f4a93",
+          "comparison": "tokens"
+        },
+        {
+          "role": "eligibility",
+          "url": "https://www.gatescambridge.org/apply/eligibility/",
+          "suppliedDigest": "da7b7ff446e4ff2f60e7fddfc93583ee61bcb2dfa66b35e5a0bfc2644132be9b",
+          "comparison": "literal"
+        }
+      ]
+    },
+    {
+      "id": "nyuad-2027",
+      "primary": "https://nyuad.nyu.edu/en/apply/undergraduate/apply.html",
+      "dateDecision": "retain 2026-12-23",
+      "catalogFieldsCompared": [
+        "country",
+        "deadline",
+        "degrees",
+        "englishVerified",
+        "feeVerified",
+        "id",
+        "lastCheckedAt",
+        "lastCheckedBy",
+        "provider",
+        "reviewStatus",
+        "sourceUrl",
+        "title"
+      ],
+      "proposedChanges": [
+        [
+          "/lastCheckedAt",
+          "replace",
+          "2026-12-23",
+          "2026-12-31"
+        ]
+      ],
+      "acceptedCatalogChanges": [],
+      "suppliedExcerpts": [
+        {
+          "role": "deadlines",
+          "url": "https://nyuad.nyu.edu/en/apply/undergraduate/apply/key-dates-and-deadlines.html",
+          "suppliedDigest": "221d565d137c4da9a84aa216d06915d3517a0fd8ce5c7941c0370ea0d3b0ebe3",
+          "comparison": "tokens"
+        },
+        {
+          "role": "CSS Profile deadlines",
+          "url": "https://nyuad.nyu.edu/en/apply/undergraduate/apply/key-dates-and-deadlines.html",
+          "suppliedDigest": "9d47c25103cb89782b55a6372f4f74bc1cc03db5d07397f23f2bcdb4814819f9",
+          "comparison": "tokens"
+        },
+        {
+          "role": "CSS Profile outage notice",
+          "url": "https://nyuad.nyu.edu/en/apply/undergraduate/scholarships-and-financial-aid.html",
+          "suppliedDigest": "d3974d34fb1d3d21dc5e592f3a3d88891f27a2e9eac9c80fae92c4b77528f69b",
+          "comparison": "literal"
+        },
+        {
+          "role": "cycle",
+          "url": "https://nyuad.nyu.edu/en/apply/undergraduate/apply/entry-requirements.html",
+          "suppliedDigest": "ee06f8a1371182ba67e4fa8e234bce58c2ff12d206a4200db10afee02f651026",
+          "comparison": "literal"
+        }
+      ]
+    },
+    {
+      "id": "auaf-online",
+      "primary": "https://www.auaf.edu.af/admissions",
+      "dateDecision": "retain 2026-12-23",
+      "catalogFieldsCompared": [
+        "country",
+        "deadline",
+        "degrees",
+        "englishVerified",
+        "feeVerified",
+        "id",
+        "lastCheckedAt",
+        "lastCheckedBy",
+        "provider",
+        "reviewStatus",
+        "sourceUrl",
+        "title"
+      ],
+      "proposedChanges": [
+        [
+          "/lastCheckedAt",
+          "replace",
+          "2026-12-23",
+          "2026-12-31"
+        ]
+      ],
+      "acceptedCatalogChanges": [],
+      "suppliedExcerpts": [
+        {
+          "role": "undergraduate availability",
+          "url": "https://www.auaf.edu.af/admissions",
+          "suppliedDigest": "1d508c14cae7369a569cb606eb8b8de68ec963a294c224e3fa1672af2543e665",
+          "comparison": "literal"
+        },
+        {
+          "role": "MBA funding",
+          "url": "https://www.auaf.edu.af/MBA",
+          "suppliedDigest": "639241b2ae77921f8612211fc32d0ac270a659e7621fc608f63511e222d4050c",
+          "comparison": "literal"
+        },
+        {
+          "role": "MBA eligibility",
+          "url": "https://www.auaf.edu.af/MBA",
+          "suppliedDigest": "ac6a566a1cc8359e00ddc4f3fee66f17cb50a1f95ab33e35046ccae8a8104830",
+          "comparison": "literal"
+        },
+        {
+          "role": "MBA tuition",
+          "url": "https://www.auaf.edu.af/MBA",
+          "suppliedDigest": "05b1308d7f55fd76074b65410058fc7dfdfb20a3db29977971945c35a9d12737",
+          "comparison": "literal"
+        },
+        {
+          "role": "accreditation",
+          "url": "https://www.auaf.edu.af/accreditation",
+          "suppliedDigest": "bb6da64dfa7a81e9ad55d73199dfd6ab57de4a4f68668826092c9e603b269484",
+          "comparison": "literal"
+        }
+      ]
+    },
+    {
+      "id": "auw-bachelor",
+      "primary": "https://asian-university.org/admissions/",
+      "dateDecision": "retain 2026-12-23",
+      "catalogFieldsCompared": [
+        "country",
+        "deadline",
+        "degrees",
+        "englishVerified",
+        "feeVerified",
+        "id",
+        "lastCheckedAt",
+        "lastCheckedBy",
+        "provider",
+        "reviewStatus",
+        "sourceUrl",
+        "title"
+      ],
+      "proposedChanges": [
+        [
+          "/lastCheckedAt",
+          "replace",
+          "2026-12-23",
+          "2026-12-31"
+        ]
+      ],
+      "acceptedCatalogChanges": [],
+      "suppliedExcerpts": [
+        {
+          "role": "admissions status",
+          "url": "https://asian-university.org/admissions/",
+          "suppliedDigest": "55dbc548295f7ba0445bd95b7d0746073de84742ccced2417ccceadb5b606db6",
+          "comparison": "literal"
+        },
+        {
+          "role": "intakes",
+          "url": "https://asian-university.org/admissions/how-to-apply/",
+          "suppliedDigest": "ac8dd9cea68b21248c4ddb8e7e4155a15f1529d3df01ac72c619351c03852983",
+          "comparison": "tokens"
+        },
+        {
+          "role": "funding",
+          "url": "https://asian-university.org/admissions/scholarships-financial-aid/",
+          "suppliedDigest": "30428b3a50c463baafa22412913152d33a38c9e1e333187bb695cf16c4634816",
+          "comparison": "literal"
+        },
+        {
+          "role": "eligibility",
+          "url": "https://asian-university.org/admissions/who-can-apply/",
+          "suppliedDigest": "9467c66639c2c8e00e65d40765879f2c917d59d732d25d0fd30981881545fbfa",
+          "comparison": "literal"
+        }
+      ]
+    },
+    {
+      "id": "mespom-2027",
+      "primary": "https://mespom.eu/application-deadlines-and-admissions-calendar",
+      "dateDecision": "retain 2026-12-23",
+      "catalogFieldsCompared": [
+        "country",
+        "deadline",
+        "degrees",
+        "englishVerified",
+        "feeVerified",
+        "id",
+        "lastCheckedAt",
+        "lastCheckedBy",
+        "provider",
+        "reviewStatus",
+        "sourceUrl",
+        "title"
+      ],
+      "proposedChanges": [
+        [
+          "/lastCheckedAt",
+          "replace",
+          "2026-12-23",
+          "2026-12-31"
+        ]
+      ],
+      "acceptedCatalogChanges": [],
+      "suppliedExcerpts": [
+        {
+          "role": "deadlines",
+          "url": "https://mespom.eu/application-deadlines-and-admissions-calendar",
+          "suppliedDigest": "d900893c9a240b505efdaaa6b189c34bf17d3f2298f58547cca9814051ef168b",
+          "comparison": "tokens"
+        },
+        {
+          "role": "timezone",
+          "url": "https://mespom.eu/application-deadlines-and-admissions-calendar",
+          "suppliedDigest": "00c8e446eb60efaaee5a98265d8aae9a6f33778688d02f5823adc5409349f4be",
+          "comparison": "literal"
+        },
+        {
+          "role": "eligibility and cycle",
+          "url": "https://mespom.eu/call-applications-2027-2029",
+          "suppliedDigest": "1b09c921ea772ecb05fe39303a905ea66894e96100e998d61139a870e76ba99b",
+          "comparison": "literal"
+        },
+        {
+          "role": "all countries",
+          "url": "https://mespom.eu/call-applications-2027-2029",
+          "suppliedDigest": "51b29158a2c9a261a396df7d69aec43776604eb2afe51cd9d50423c775115f79",
+          "comparison": "literal"
+        },
+        {
+          "role": "funding",
+          "url": "https://mespom.eu/call-applications-2027-2029",
+          "suppliedDigest": "f287efc1e530da6d8548f516cf7b14ef8e13814e8bde423fb5a30f8115f40675",
+          "comparison": "literal"
+        }
+      ]
+    },
+    {
+      "id": "kaust-2027",
+      "primary": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines",
+      "dateDecision": "retain 2026-12-23",
+      "catalogFieldsCompared": [
+        "country",
+        "deadline",
+        "degrees",
+        "englishVerified",
+        "feeVerified",
+        "funding",
+        "id",
+        "lastCheckedAt",
+        "lastCheckedBy",
+        "provider",
+        "reviewStatus",
+        "sourceUrl",
+        "title"
+      ],
+      "proposedChanges": [
+        [
+          "/lastCheckedAt",
+          "replace",
+          "2026-12-23",
+          "2026-12-31"
+        ]
+      ],
+      "acceptedCatalogChanges": [],
+      "suppliedExcerpts": [
+        {
+          "role": "tentative notice",
+          "url": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines",
+          "suppliedDigest": "691bb174388f53405d1d8edf8f4860d0e24331016deb2f4de72d0cb187bfc670",
+          "comparison": "literal"
+        },
+        {
+          "role": "spring 2027 closed",
+          "url": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines",
+          "suppliedDigest": "1f9d4154891353fff7bff9481ce3b185d7fcf7915192e9c741ac15fee96dc70f",
+          "comparison": "tokens"
+        },
+        {
+          "role": "fall 2027 round 2",
+          "url": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines",
+          "suppliedDigest": "03643040bc794af138f9b5af942befd2d3a871b59590b5e8723694a629ab0191",
+          "comparison": "tokens"
+        },
+        {
+          "role": "fall 2027 round 3",
+          "url": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines",
+          "suppliedDigest": "a80637f409766d85c35b44ff2bc9337738fab5271e722fef0ecd92c08b5bacee",
+          "comparison": "tokens"
+        },
+        {
+          "role": "funding",
+          "url": "https://admissions.kaust.edu.sa/fees-funding",
+          "suppliedDigest": "b214d778540a2298b9967f7192c40c29adf7acbd9ec3172199720100eaa69de9",
+          "comparison": "literal"
+        },
+        {
+          "role": "external sponsorship caveat",
+          "url": "https://admissions.kaust.edu.sa/fees-funding",
+          "suppliedDigest": "8784cdf7c837b325b1926fc8f21919b06e608546b42df03a930644641076dac8",
+          "comparison": "literal"
+        }
+      ]
+    },
+    {
+      "id": "yenching-2027",
+      "primary": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+      "dateDecision": "retain 2026-12-23",
+      "catalogFieldsCompared": [
+        "country",
+        "deadline",
+        "degrees",
+        "englishVerified",
+        "feeVerified",
+        "id",
+        "lastCheckedAt",
+        "lastCheckedBy",
+        "provider",
+        "reviewStatus",
+        "sourceUrl",
+        "title"
+      ],
+      "proposedChanges": [
+        [
+          "/lastCheckedAt",
+          "replace",
+          "2026-12-23",
+          "2026-12-31"
+        ]
+      ],
+      "acceptedCatalogChanges": [],
+      "suppliedExcerpts": [
+        {
+          "role": "extension notice",
+          "url": "https://yenchingacademy.pku.edu.cn/info/1040/5833.htm",
+          "suppliedDigest": "426b553e1e65693b60dcfc34dfc835b8c2cf386fcea1875db0e5f8a4cbcfe4fa",
+          "comparison": "literal"
+        },
+        {
+          "role": "original printed deadline",
+          "url": "https://yenchingacademy.pku.edu.cn/info/1040/5413.htm",
+          "suppliedDigest": "d7fb406025a52c712ec630c20c32c6cb31791a4f5b0c8729764e9a945e0a0830",
+          "comparison": "tokens"
+        },
+        {
+          "role": "second year condition",
+          "url": "https://yenchingacademy.pku.edu.cn/info/1040/5413.htm",
+          "suppliedDigest": "04f2446f50f9bf63f0e219ba03a7f0d75eb5444e5e3376cd215e1a89716d9b62",
+          "comparison": "literal"
+        },
+        {
+          "role": "updated English test scale",
+          "url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+          "suppliedDigest": "4273b463df850d954f48e1cb295c274fde35b20099171ae8dd9658b4de7a0b02",
+          "comparison": "literal"
+        }
+      ]
+    },
+    {
+      "id": "mmeg-us-canada",
+      "primary": "https://www.mmeg.org/apply/",
+      "dateDecision": "retain 2026-12-23",
+      "catalogFieldsCompared": [
+        "country",
+        "deadline",
+        "degrees",
+        "englishVerified",
+        "feeVerified",
+        "id",
+        "lastCheckedAt",
+        "lastCheckedBy",
+        "provider",
+        "reviewStatus",
+        "sourceUrl",
+        "title"
+      ],
+      "proposedChanges": [
+        [
+          "/lastCheckedAt",
+          "replace",
+          "2026-12-23",
+          "2026-12-31"
+        ]
+      ],
+      "acceptedCatalogChanges": [],
+      "suppliedExcerpts": [
+        {
+          "role": "window",
+          "url": "https://www.mmeg.org/apply/",
+          "suppliedDigest": "99e58f00ae6a2953cc57f08e8ae4871244e242367bf5f5432a63ff8af9ccc9f8",
+          "comparison": "literal"
+        },
+        {
+          "role": "eligibility",
+          "url": "https://www.mmeg.org/apply/",
+          "suppliedDigest": "981671fcccb14d9b66f221d84fc43b9b687aaea9aa60360f58804492f1e7fab8",
+          "comparison": "literal"
+        },
+        {
+          "role": "country list",
+          "url": "https://www.mmeg.org/eligibility-country-list",
+          "suppliedDigest": "0d8487737470f2eb4d53cdb459fc906b0c2ac1068b2e4b710cfa4286c9fbed52",
+          "comparison": "tokens"
+        },
+        {
+          "role": "grant amount",
+          "url": "https://www.mmeg.org/frequently-asked-questions",
+          "suppliedDigest": "fe92285c3086875c3ac2bcde3fcd1947abe344fa6547e3286db6e7aff8cc76b7",
+          "comparison": "literal"
+        },
+        {
+          "role": "no fee",
+          "url": "https://www.mmeg.org/frequently-asked-questions",
+          "suppliedDigest": "e0b5087456ba48db6232a5dce79da169388a0af5db81b5abe3a45307f4d3771f",
+          "comparison": "literal"
+        }
+      ]
+    },
+    {
+      "id": "uts-twente-2027",
+      "primary": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
+      "dateDecision": "retain 2026-12-23",
+      "catalogFieldsCompared": [
+        "country",
+        "deadline",
+        "degrees",
+        "englishVerified",
+        "feeVerified",
+        "funding",
+        "id",
+        "lastCheckedAt",
+        "lastCheckedBy",
+        "provider",
+        "reviewStatus",
+        "sourceUrl",
+        "title"
+      ],
+      "proposedChanges": [
+        [
+          "/lastCheckedAt",
+          "replace",
+          "2026-12-23",
+          "2026-12-31"
+        ]
+      ],
+      "acceptedCatalogChanges": [],
+      "suppliedExcerpts": [
+        {
+          "role": "deadline",
+          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
+          "suppliedDigest": "72e8b328b707dcf058d992b98930d3bbe72d49fbb636453db5b3000800abe7fc",
+          "comparison": "tokens"
+        },
+        {
+          "role": "award amount",
+          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
+          "suppliedDigest": "78fc8a0adca687fda2414992e40ad1f384581cd56b64dbbc3cb1479f4af1e978",
+          "comparison": "literal"
+        },
+        {
+          "role": "partial caveat",
+          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
+          "suppliedDigest": "54aa28a980425646f94c64fe4a777d109bdaffc64f1dce96ca3e8c1fead1cc2f",
+          "comparison": "literal"
+        },
+        {
+          "role": "country list",
+          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
+          "suppliedDigest": "6da5d7ce16bd08c40e77b0d5d4579149a2225f9709c7f14d71178b9e5bb9ae62",
+          "comparison": "tokens"
+        }
+      ]
+    },
+    {
+      "id": "adb-jsp",
+      "primary": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+      "dateDecision": "retain 2026-12-23",
+      "catalogFieldsCompared": [
+        "country",
+        "deadline",
+        "degrees",
+        "englishVerified",
+        "feeVerified",
+        "funding",
+        "id",
+        "lastCheckedAt",
+        "lastCheckedBy",
+        "provider",
+        "reviewStatus",
+        "sourceUrl",
+        "title"
+      ],
+      "proposedChanges": [
+        [
+          "/lastCheckedAt",
+          "replace",
+          "2026-12-23",
+          "2026-12-31"
+        ]
+      ],
+      "acceptedCatalogChanges": [],
+      "suppliedExcerpts": [
+        {
+          "role": "institutions",
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+          "suppliedDigest": "e1cbd982243bb440f81dd9134e267cfbcce792eaa32772c350b93979d9f20981",
+          "comparison": "literal"
+        },
+        {
+          "role": "funding",
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+          "suppliedDigest": "45904d171540b3a77879ec740063a5d66785e61d4fa04bb6e23fb9c2c18ce657",
+          "comparison": "tokens"
+        },
+        {
+          "role": "residency restriction",
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+          "suppliedDigest": "992ef22f591a3017ff39b50a1753b5adc48ad8cffa7cac9a1228aab2aedaad51",
+          "comparison": "literal"
+        },
+        {
+          "role": "country list",
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+          "suppliedDigest": "532db3bf0120699b9dfd055a256da00f72ba89628b433057236d932e0163226e",
+          "comparison": "tokens"
+        },
+        {
+          "role": "deadline and women preference",
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program/faq",
+          "suppliedDigest": "b6edced1524eb7aba6048a2c1eaf02f609a848eec1b7f3f348cab8760c0ed0a8",
+          "comparison": "literal"
+        }
+      ]
+    },
+    {
+      "id": "radboud-2027",
+      "primary": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
+      "dateDecision": "retain 2026-12-23",
+      "catalogFieldsCompared": [
+        "country",
+        "deadline",
+        "degrees",
+        "englishVerified",
+        "feeVerified",
+        "funding",
+        "id",
+        "lastCheckedAt",
+        "lastCheckedBy",
+        "provider",
+        "reviewStatus",
+        "sourceUrl",
+        "title"
+      ],
+      "proposedChanges": [
+        [
+          "/lastCheckedAt",
+          "replace",
+          "2026-12-23",
+          "2026-12-31"
+        ]
+      ],
+      "acceptedCatalogChanges": [],
+      "suppliedExcerpts": [
+        {
+          "role": "deadline",
+          "url": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
+          "suppliedDigest": "bd720cb2a2a0b5c08690cd84d3beeaca30658f06ca382715a931152d3d67ee87",
+          "comparison": "literal"
+        },
+        {
+          "role": "completion deadline",
+          "url": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
+          "suppliedDigest": "b6866b8e9057ba10e024e6e2ffedd610691ab5c35cb3bfc77c702a00836b480a",
+          "comparison": "literal"
+        },
+        {
+          "role": "partial tuition reduction",
+          "url": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
+          "suppliedDigest": "bfc46e7353f17c9172a159cffb7f260ac663681e7632d978826db6f7a1539dd4",
+          "comparison": "literal"
+        },
+        {
+          "role": "living costs excluded",
+          "url": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
+          "suppliedDigest": "7ee7783c6a4d6b9c2e968e1281749f8c77a1d0ad6e2b6d9519c3ec2739be8091",
+          "comparison": "literal"
+        }
+      ]
+    },
+    {
+      "id": "sfu-communication-phd-2027",
+      "primary": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+      "dateDecision": "retain 2026-12-23",
+      "catalogFieldsCompared": [
+        "country",
+        "deadline",
+        "degrees",
+        "englishVerified",
+        "feeVerified",
+        "funding",
+        "id",
+        "lastCheckedAt",
+        "lastCheckedBy",
+        "provider",
+        "reviewStatus",
+        "sourceUrl",
+        "title"
+      ],
+      "proposedChanges": [
+        [
+          "/lastCheckedAt",
+          "replace",
+          "2026-12-23",
+          "2026-12-31"
+        ]
+      ],
+      "acceptedCatalogChanges": [],
+      "suppliedExcerpts": [
+        {
+          "role": "deadline",
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+          "suppliedDigest": "f02e866d3dbd3db7308000f6db96333da930fbe624c813c985810cbaa0dd87da",
+          "comparison": "tokens"
+        },
+        {
+          "role": "minimum funding",
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/funding-and-tuition.html",
+          "suppliedDigest": "39f2370f4d1f619c70655a5699fc9b50038cc09c983785ec8b0555b235d27d7b",
+          "comparison": "literal"
+        },
+        {
+          "role": "tuition estimate",
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/funding-and-tuition.html",
+          "suppliedDigest": "8005677e6c164cf106184f346b1e2a6fea3be0ec8eab6729af27257d074f37d4",
+          "comparison": "literal"
+        }
+      ]
+    }
+  ]
+}

@@ -21,7 +21,7 @@ export const researchData = [
       "recordedOn": "2026-12-23",
       "sourceExcerpt": "You will not be able to access the online application system after this date."
     },
-    "lastCheckedAt": "2026-12-23",
+    "lastCheckedAt": "2026-12-31",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -39,7 +39,7 @@ export const researchData = [
       "phd"
     ],
     "sourceUrl": "https://www.gatescambridge.org/apply/timeline/",
-    "lastCheckedAt": "2026-12-23",
+    "lastCheckedAt": "2026-12-31",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -55,7 +55,7 @@ export const researchData = [
       "bachelor"
     ],
     "sourceUrl": "https://nyuad.nyu.edu/en/apply/undergraduate/apply.html",
-    "lastCheckedAt": "2026-12-23",
+    "lastCheckedAt": "2026-12-31",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -72,7 +72,7 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://www.auaf.edu.af/admissions",
-    "lastCheckedAt": "2026-12-23",
+    "lastCheckedAt": "2026-12-31",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -88,7 +88,7 @@ export const researchData = [
       "bachelor"
     ],
     "sourceUrl": "https://asian-university.org/admissions/",
-    "lastCheckedAt": "2026-12-23",
+    "lastCheckedAt": "2026-12-31",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -104,7 +104,7 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://mespom.eu/application-deadlines-and-admissions-calendar",
-    "lastCheckedAt": "2026-12-23",
+    "lastCheckedAt": "2026-12-31",
     "lastCheckedBy": "automated_source_read",
     "deadline": "2027-01-07",
     "reviewStatus": "needs_reverification",
@@ -122,7 +122,7 @@ export const researchData = [
       "phd"
     ],
     "sourceUrl": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines",
-    "lastCheckedAt": "2026-12-23",
+    "lastCheckedAt": "2026-12-31",
     "lastCheckedBy": "automated_source_read",
     "deadline": "2027-01-03",
     "reviewStatus": "needs_reverification",
@@ -138,7 +138,7 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
-    "lastCheckedAt": "2026-12-23",
+    "lastCheckedAt": "2026-12-31",
     "lastCheckedBy": "automated_source_read",
     "deadline": "2026-12-01",
     "reviewStatus": "needs_reverification",
@@ -152,7 +152,7 @@ export const researchData = [
     "country": "United States or Canada",
     "degrees": [],
     "sourceUrl": "https://www.mmeg.org/apply/",
-    "lastCheckedAt": "2026-12-23",
+    "lastCheckedAt": "2026-12-31",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -169,7 +169,7 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
-    "lastCheckedAt": "2026-12-23",
+    "lastCheckedAt": "2026-12-31",
     "lastCheckedBy": "automated_source_read",
     "deadline": "2027-04-01",
     "reviewStatus": "needs_reverification",
@@ -186,7 +186,7 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
-    "lastCheckedAt": "2026-12-23",
+    "lastCheckedAt": "2026-12-31",
     "lastCheckedBy": "automated_source_read",
     "deadline": null,
     "reviewStatus": "needs_reverification",
@@ -203,7 +203,7 @@ export const researchData = [
       "master"
     ],
     "sourceUrl": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
-    "lastCheckedAt": "2026-12-23",
+    "lastCheckedAt": "2026-12-31",
     "lastCheckedBy": "automated_source_read",
     "deadline": "2027-01-31",
     "reviewStatus": "needs_reverification",
@@ -220,7 +220,7 @@ export const researchData = [
       "phd"
     ],
     "sourceUrl": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
-    "lastCheckedAt": "2026-12-23",
+    "lastCheckedAt": "2026-12-31",
     "lastCheckedBy": "automated_source_read",
     "deadline": "2027-01-15",
     "reviewStatus": "needs_reverification",

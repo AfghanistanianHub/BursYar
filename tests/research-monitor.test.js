@@ -25,6 +25,9 @@ import {
 
 const cli=fileURLToPath(new URL('../scripts/research-monitor.mjs',import.meta.url));
 const ledger=JSON.parse(readFileSync(new URL('../data/research-verifications.json',import.meta.url),'utf8'));
+// The shipped ledger advances after each genuine re-read; validate it against
+// the actual clock. Keep the fixed clock for synthetic historical scenarios.
+const shippedLedgerNow=new Date();
 const ledgerNow=new Date('2026-12-23T00:00:00.000Z');
 const row=(patch={})=>({
   id:'demo-2027',
@@ -43,7 +46,7 @@ const row=(patch={})=>({
 const page=(text,url='https://www.example.edu/scholarships/demo')=>({text,finalUrl:url});
 
 test('the shipped verification ledger is valid and covers the thirteen reviewed rows',()=>{
-  const result=validateVerificationLedger(ledger,{rows:researchScholarships,now:ledgerNow});
+  const result=validateVerificationLedger(ledger,{rows:researchScholarships,now:shippedLedgerNow});
   assert.equal(result.valid,true,result.errors.join('\n'));
   for(const id of ['chevening-2027','gates-cambridge-2027','nyuad-2027','auaf-online','mespom-2027','kaust-2027','yenching-2027','mmeg-us-canada','uts-twente-2027','adb-jsp','sfu-communication-phd-2027','auw-bachelor','radboud-2027']){
     assert.ok(ledger.records.some(record=>record.id===id),id);
@@ -55,14 +58,16 @@ test('the shipped verification ledger is valid and covers the thirteen reviewed 
     assert.equal(record.requiresHumanReview,true);
     for(const source of record.sources)assert.match(source.excerptDigest,/^[0-9a-f]{64}$/);
   }
-  assert.doesNotThrow(()=>assertValidVerificationLedger(ledger,{rows:researchScholarships,now:ledgerNow}));
+  assert.doesNotThrow(()=>assertValidVerificationLedger(ledger,{rows:researchScholarships,now:shippedLedgerNow}));
 });
 
 test('verification validation rejects AI interpretations, invented excerpts, unsafe URLs, future dates and private fields',()=>{
+  const unchanged=validateVerificationLedger(ledger,{rows:researchScholarships,now:shippedLedgerNow});
+  assert.equal(unchanged.valid,true,unchanged.errors.join('\n'));
   const check=mutate=>{
     const copy=structuredClone(ledger);
     mutate(copy);
-    return validateVerificationLedger(copy,{rows:researchScholarships,now:ledgerNow});
+    return validateVerificationLedger(copy,{rows:researchScholarships,now:shippedLedgerNow});
   };
   assert.equal(check(copy=>{copy.records[0].verificationMethod='ai_interpretation';}).valid,false);
   assert.equal(check(copy=>{copy.records[0].aiInterpretationUsed=true;}).valid,false);
