@@ -21,6 +21,26 @@
       "destination": "https://afghanistanian-scholarships.firebaseapp.com/__/firebase/init.json"
     },
     {
+      "source": "/__/auth/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "staging.borsiyeh.com"
+        }
+      ],
+      "destination": "https://bursyar-staging.firebaseapp.com/__/auth/:path*"
+    },
+    {
+      "source": "/__/firebase/init.json",
+      "has": [
+        {
+          "type": "host",
+          "value": "staging.borsiyeh.com"
+        }
+      ],
+      "destination": "https://bursyar-staging.firebaseapp.com/__/firebase/init.json"
+    },
+    {
       "source": "/api/:path*",
       "has": [
         {
@@ -78,6 +98,12 @@
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src 'self' https://accounts.google.com https://afghanistanian-scholarships.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
         }
+      ],
+      "missing": [
+        {
+          "type": "host",
+          "value": "staging.borsiyeh.com"
+        }
       ]
     },
     {
@@ -86,6 +112,12 @@
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com https://afghanistanian-scholarships.firebaseapp.com; worker-src 'self' blob:; child-src 'self' blob: https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.gstatic.com https://accounts.google.com; font-src 'self' data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://afghanistanian-scholarships.firebaseapp.com; frame-src 'self' https://accounts.google.com https://afghanistanian-scholarships.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com; frame-ancestors 'self'"
+        }
+      ],
+      "missing": [
+        {
+          "type": "host",
+          "value": "staging.borsiyeh.com"
         }
       ]
     },
@@ -104,6 +136,36 @@
         {
           "key": "Cache-Control",
           "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/((?!__/auth/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "staging.borsiyeh.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src 'self' https://accounts.google.com https://bursyar-staging.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/__/auth/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "staging.borsiyeh.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com https://bursyar-staging.firebaseapp.com; worker-src 'self' blob:; child-src 'self' blob: https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.gstatic.com https://accounts.google.com; font-src 'self' data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://bursyar-staging.firebaseapp.com; frame-src 'self' https://accounts.google.com https://bursyar-staging.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com; frame-ancestors 'self'"
         }
       ]
     }

@@ -15,6 +15,8 @@ import {
 import {hostnameAgreement} from '../scripts/release-check.mjs';
 import {configureStaging} from '../scripts/configure-staging-firebase.mjs';
 
+import {pendingContract, pendingVercel, withPendingRoot} from './fixtures/mission57-pending-auth.mjs';
+
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = path => readFileSync(join(root, path), 'utf8');
 const clone = value => JSON.parse(JSON.stringify(value));
@@ -88,7 +90,7 @@ const localEnv = {
 };
 
 test('the checked-in auth environment contract is internally consistent and records open owner actions', () => {
- const contract = loadContract(root);
+ const contract = pendingContract();
  const verdict = validateContract(contract);
  assert.deepEqual(verdict.failures, []);
  assert.ok(verdict.checks.length > 40);
@@ -102,14 +104,14 @@ test('the checked-in auth environment contract is internally consistent and reco
 });
 
 test('static repository validation pins the same-origin auth proxy, CSP, host routing and CI gate', () => {
- const verdict = validateRepository({root});
+ const verdict = withPendingRoot(root, pending => validateRepository({root: pending}));
  assert.deepEqual(verdict.failures, []);
  assert.ok(verdict.ownerActions.length >= 2);
  assert.ok(verdict.checks.some(check => check.ok && check.label === 'vercel.json declares the /__/auth/:path* auth handler rewrite'));
  assert.ok(verdict.checks.some(check => check.ok && check.label.includes('scoped exactly to bursyar.vercel.app')));
  assert.ok(verdict.checks.some(check => check.ok && check.label.includes("CSP connect-src includes 'self'")));
  assert.ok(verdict.checks.some(check => check.ok && check.label.includes('no wildcard authentication origins')));
- const vercel = JSON.parse(read('vercel.json'));
+ const vercel = pendingVercel();
  const authRows = vercel.rewrites.filter(row => row.source.startsWith('/__/'));
  assert.equal(authRows.length, 2);
  for (const row of authRows) {
@@ -132,7 +134,7 @@ test('static repository validation pins the same-origin auth proxy, CSP, host ro
  assert.ok(!/connect-src[^;]*bursyar-api\.onrender\.com/.test(csp));
  // The existing release routing guard still agrees with the added proxy rows.
  const routing = hostnameAgreement({
-  vercelJson: read('vercel.json'),
+  vercelJson: JSON.stringify(vercel),
   renderYaml: read('render.yaml'),
   releaseMd: read('RELEASE.md'),
   smokeSource: read('scripts/release-smoke.mjs')
@@ -156,13 +158,13 @@ test('production deployment validation passes for an aligned environment and fai
  assert.ok(!leaked.checks.some(check => check.label.includes('super-secret-value')), 'validator never echoes public key value');
  assert.ok(failuresFor({VITE_AUTH_ENVIRONMENT: 'staging'}).some(label => /VITE_AUTH_ENVIRONMENT/.test(label)));
  // A deployment cannot pass while the contract still records the owner action.
- const stagingUnaligned = validateDeployment({contract, environment: 'staging', env: {...stagingEnv, VITE_FIREBASE_PROJECT_ID: 'afghanistanian-scholarships'}});
+ const stagingUnaligned = validateDeployment({contract: pendingContract(), environment: 'staging', env: {...stagingEnv, VITE_FIREBASE_PROJECT_ID: 'afghanistanian-scholarships'}});
  assert.ok(stagingUnaligned.failures.length >= 3);
  assert.ok(stagingUnaligned.ownerActions.some(action => action.startsWith('staging:')));
 });
 
 test('staging never accepts production Firebase, origin, backend or storage settings', () => {
- const contract = configuredStaging(loadContract(root));
+ const contract = configuredStaging(pendingContract());
  assert.deepEqual(validateDeployment({contract, environment: 'staging', env: stagingEnv}).failures, []);
  const failuresFor = patch => validateDeployment({contract, environment: 'staging', env: {...stagingEnv, ...patch}}).failures;
  for (const patch of [
@@ -186,7 +188,7 @@ test('staging never accepts production Firebase, origin, backend or storage sett
 });
 
 test('preview never trusts temporary Vercel hosts or production Firebase and accepts only a configured review project', () => {
- const unconfigured = loadContract(root);
+ const unconfigured = pendingContract();
  const before = validateDeployment({contract: unconfigured, environment: 'preview', env: previewEnv});
  assert.ok(before.failures.length >= 2);
  const configured = configuredStaging(unconfigured);
@@ -255,7 +257,7 @@ test('a configured staging auth rewrite passes validation and cannot target prod
  try {
   mkdirSync(join(dir, 'config'), {recursive: true});
   mkdirSync(join(dir, '.github', 'workflows'), {recursive: true});
-  const stagingContract = clone(loadContract(root));
+  const stagingContract = pendingContract();
   stagingContract.environments.staging = {
    ...stagingContract.environments.staging,
    status: 'active',
@@ -267,10 +269,10 @@ test('a configured staging auth rewrite passes validation and cannot target prod
   copyFileSync(join(root, 'package.json'), join(dir, 'package.json'));
   writeFileSync(join(dir, '.env.example'), read('.env.example'));
   copyFileSync(join(root, '.github', 'workflows', 'web-checks.yml'), join(dir, '.github', 'workflows', 'web-checks.yml'));
-  const vercel = JSON.parse(read('vercel.json'));
+  const vercel = pendingVercel();
   // Mission 57: each host is served a policy that names only its own Firebase
   // project, so the fixture is the real configurator's output.
-  const withStaging = configureStaging({contract: loadContract(root), vercel, projectId: 'bursyar-staging-review'}).vercel;
+  const withStaging = configureStaging({contract: pendingContract(), vercel, projectId: 'bursyar-staging-review'}).vercel;
   // One shared policy naming both projects, accepted before, is now refused.
   const sharedPolicy = clone(vercel);
   sharedPolicy.rewrites = clone(withStaging.rewrites);
@@ -320,7 +322,7 @@ test('repository drift fails closed: missing auth rewrite, wildcard CSP or wrong
   const workflowDir = join(dir, '.github', 'workflows');
   mkdirSync(workflowDir, {recursive: true});
   copyFileSync(join(root, '.github', 'workflows', 'web-checks.yml'), join(workflowDir, 'web-checks.yml'));
-  const vercel = JSON.parse(read('vercel.json'));
+  const vercel = pendingVercel();
   const broken = clone(vercel);
   broken.rewrites = broken.rewrites.filter(row => !row.source.startsWith('/__/'));
   writeFileSync(join(dir, 'vercel.json'), JSON.stringify(broken));

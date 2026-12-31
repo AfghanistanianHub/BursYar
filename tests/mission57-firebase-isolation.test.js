@@ -6,12 +6,14 @@ import {loadContract, ruleAppliesTo, validateContract, validateDeployment, verce
 import {build, deploymentEnvironmentFor, runBuildGuard} from '../scripts/build.mjs';
 import {checkConfiguration, configureStaging} from '../scripts/configure-staging-firebase.mjs';
 
+import {pendingContract, pendingVercel, withPendingRoot} from './fixtures/mission57-pending-auth.mjs';
+
 const root = fileURLToPath(new URL('..', import.meta.url));
-const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+const vercel = pendingVercel();
 const clone = value => JSON.parse(JSON.stringify(value));
 const PRODUCTION = 'afghanistanian-scholarships';
 const STAGING = 'bursyar-staging-review';
-const configured = () => configureStaging({contract: loadContract(root), vercel, projectId: STAGING});
+const configured = () => configureStaging({contract: pendingContract(), vercel, projectId: STAGING});
 
 const productionEnv = {
  VITE_AUTH_ENVIRONMENT: 'production', VITE_FIREBASE_PROJECT_ID: PRODUCTION, VITE_FIREBASE_AUTH_DOMAIN: `${PRODUCTION}.firebaseapp.com`,
@@ -67,8 +69,8 @@ test('a real Vercel staging build passes with staging settings, and only then', 
 });
 
 test('until the project exists, staging stays closed even with a correct Vercel target', () => {
- const verdict = runBuildGuard({root, env: onVercel('preview', 'staging', stagingEnv)});
- assert.equal(loadContract(root).environments.staging.status, 'owner_action_required');
+ const verdict = withPendingRoot(root, pending => runBuildGuard({root: pending, env: onVercel('preview', 'staging', stagingEnv)}));
+ assert.equal(pendingContract().environments.staging.status, 'owner_action_required');
  assert.equal(verdict.ok, false);
  assert.ok(verdict.failures.some(label => /owner action required/.test(label)));
 });
@@ -133,4 +135,16 @@ test('the configurator refuses unsafe projects and the validator refuses hidden 
  assert.ok(mutate(config => { const rule = config.headers.find(isStagingCsp); rule.headers[0].value = rule.headers[0].value.replaceAll(STAGING, PRODUCTION); }).length > 0, 'staging naming production');
  assert.ok(mutate(config => { config.headers.find(isStagingCsp).has = [{type: 'cookie', key: 'x'}]; }).length > 0, 'a condition that is not a host');
  assert.ok(mutate(config => { config.headers.find(isStagingCsp).has[0].value = '(.*)'; }).length > 0, 'a pattern in place of an exact host');
+});
+
+test('checked-in staging contract uses the separate real project; guard passes only with its own settings', () => {
+ const contract = loadContract(root);
+ const active = contract.environments.staging;
+ assert.equal(active.status, 'active');
+ assert.equal(active.firebaseProjectId, 'bursyar-staging');
+ assert.notEqual(active.firebaseProjectId, contract.environments.production.firebaseProjectId);
+ const env = {...stagingEnv, VITE_FIREBASE_PROJECT_ID: active.firebaseProjectId, VITE_FIREBASE_AUTH_DOMAIN: active.firebaseAuthDomain, FIREBASE_PROJECT_ID: active.firebaseProjectId};
+ assert.deepEqual(runBuildGuard({root, env: onVercel('preview', 'staging', env)}).failures, []);
+ assert.equal(runBuildGuard({root, env: onVercel('preview', 'staging', stagingEnv)}).ok, false);
+ assert.deepEqual(checkConfiguration({root, contract, vercel: JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'))}).failures, []);
 });

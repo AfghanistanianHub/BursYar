@@ -2,11 +2,22 @@
   "schemaVersion": 1,
   "productionHost": "bursyar.vercel.app",
   "stagingHost": "staging.borsiyeh.com",
-  "plannedPublicHosts": ["borsiyeh.com", "www.borsiyeh.com", "borsiyeh.org"],
-  "authHandlerModes": ["firebase-hosted", "same-origin"],
+  "plannedPublicHosts": [
+    "borsiyeh.com",
+    "www.borsiyeh.com",
+    "borsiyeh.org"
+  ],
+  "authHandlerModes": [
+    "firebase-hosted",
+    "same-origin"
+  ],
   "reviewBackendUrl": "https://bursyar-release-review.onrender.com",
   "backendEnvironmentVariables": {
-    "required": ["FIREBASE_PROJECT_ID", "FIREBASE_WEB_API_KEY", "BURSYAR_ORIGIN"],
+    "required": [
+      "FIREBASE_PROJECT_ID",
+      "FIREBASE_WEB_API_KEY",
+      "BURSYAR_ORIGIN"
+    ],
     "firebaseWebApiKey": "FIREBASE_WEB_API_KEY",
     "notes": "The backend account check (engine/firebase-account-check.js) requires FIREBASE_WEB_API_KEY for the same Firebase project as FIREBASE_PROJECT_ID. Staging and production must both set it in the deployment validation environment and on the Render service; never commit the value."
   },
@@ -17,7 +28,9 @@
       "siteUrl": "https://bursyar.vercel.app",
       "origin": "https://bursyar.vercel.app",
       "continueUrlBase": "https://bursyar.vercel.app",
-      "authorizedHosts": ["bursyar.vercel.app"],
+      "authorizedHosts": [
+        "bursyar.vercel.app"
+      ],
       "firebaseProjectId": "afghanistanian-scholarships",
       "firebaseAuthDomain": "afghanistanian-scholarships.firebaseapp.com",
       "authHandlerMode": "same-origin",
@@ -29,13 +42,15 @@
     },
     "staging": {
       "environment": "staging",
-      "status": "owner_action_required",
+      "status": "active",
       "siteUrl": "https://staging.borsiyeh.com",
       "origin": "https://staging.borsiyeh.com",
       "continueUrlBase": "https://staging.borsiyeh.com",
-      "authorizedHosts": ["staging.borsiyeh.com"],
-      "firebaseProjectId": null,
-      "firebaseAuthDomain": null,
+      "authorizedHosts": [
+        "staging.borsiyeh.com"
+      ],
+      "firebaseProjectId": "bursyar-staging",
+      "firebaseAuthDomain": "bursyar-staging.firebaseapp.com",
       "authHandlerMode": "same-origin",
       "backendUrl": "https://bursyar-release-review.onrender.com",
       "storageScope": "review",
@@ -43,7 +58,15 @@
       "reviewEnrollment": true,
       "reviewUidsEnv": "BURSYAR_REVIEW_PILOT_UIDS_JSON",
       "requiredRenderExternalUrl": "https://bursyar-release-review.onrender.com",
-      "mustDifferFromProduction": ["firebaseProjectId", "firebaseAuthDomain", "siteUrl", "origin", "storageScope", "backendUrl", "authorizedHosts"],
+      "mustDifferFromProduction": [
+        "firebaseProjectId",
+        "firebaseAuthDomain",
+        "siteUrl",
+        "origin",
+        "storageScope",
+        "backendUrl",
+        "authorizedHosts"
+      ],
       "ownerActions": [
         "Create a separate non-production Firebase project for staging and register staging.borsiyeh.com as an Authorized domain and OAuth redirect handler.",
         "Write the staging project ID and authDomain into this contract, then set VITE_FIREBASE_* for the staging.borsiyeh.com Vercel environment.",
@@ -69,7 +92,13 @@
       "googleSignIn": false,
       "emailSignIn": false,
       "trustTemporaryVercelUrls": false,
-      "mustDifferFromProduction": ["firebaseProjectId", "firebaseAuthDomain", "backendUrl", "storageScope", "authorizedHosts"],
+      "mustDifferFromProduction": [
+        "firebaseProjectId",
+        "firebaseAuthDomain",
+        "backendUrl",
+        "storageScope",
+        "authorizedHosts"
+      ],
       "ownerActions": [
         "Preview sign-in is off until the owner authorizes it. In Vercel, limit VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN and VITE_FIREBASE_PROJECT_ID to Production; a preview build that carries any Firebase setting fails closed.",
         "Never add a temporary *.vercel.app deployment hostname to Authorized domains, VITE_AUTH_AUTHORIZED_HOSTS, or this contract.",
@@ -82,7 +111,10 @@
       "siteUrl": "http://localhost:5173",
       "origin": "http://localhost:5173",
       "continueUrlBase": "http://localhost:5173",
-      "authorizedHosts": ["localhost", "127.0.0.1"],
+      "authorizedHosts": [
+        "localhost",
+        "127.0.0.1"
+      ],
       "firebaseProjectId": "demo-bursyar",
       "firebaseAuthDomain": "127.0.0.1:9099",
       "authHandlerMode": "firebase-hosted",
@@ -100,7 +132,11 @@
       "origin": null,
       "continueUrlBase": null,
       "authorizedHosts": [],
-      "hosts": ["borsiyeh.com", "www.borsiyeh.com", "borsiyeh.org"],
+      "hosts": [
+        "borsiyeh.com",
+        "www.borsiyeh.com",
+        "borsiyeh.org"
+      ],
       "firebaseProjectId": "afghanistanian-scholarships",
       "notes": "Planned public domains are inactive. Activation requires explicit owner approval, DNS ownership, Firebase Authorized domains for each exact host, a production Vercel domain entry, and matching host-scoped auth handler rewrites. Unknown hosts fail closed until then."
     }
