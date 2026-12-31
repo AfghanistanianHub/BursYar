@@ -19,7 +19,8 @@ const authModule = signedIn => `
   export async function getInferenceToken(){if(!user)throw Error('Sign in required');return user.uid;}
   export async function accountAction(){throw Error();} export async function currentAccount(){return null;}
   export async function getAccountCapability(){return {authenticated:!!user,enrolled:!!user,enrollment:user?'pilot':'closed_pilot'};}
-  export function keepSignedIn(){return false;} export function setKeepSignedIn(){}`;
+  export function keepSignedIn(){return false;} export function setKeepSignedIn(){}
+  export function identityEndsSession(){return false;} export async function recheckIdentity(){return user;}`;
 
 async function open(language, width, hash = '', {signedIn = false} = {}) {
   const context = await browser.newContext({viewport: {width, height: 900}, reducedMotion: 'reduce'});

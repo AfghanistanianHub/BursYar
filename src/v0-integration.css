@@ -374,6 +374,7 @@ html[dir=rtl] .site .v0-system-flow { direction:rtl; }
  .site .v0-story-thread-inner { min-height:50px; padding-inline:12px; }
  .site .v0-story-chapters { justify-content:flex-start; }
  .site .v0-story-chapters a { padding:8px 7px; font-size:10px; }
+ .site .v0-story-count { font-size:8px; }
  .site .v0-story-inner { width:min(100% - 40px,1190px); }
  .site .v0-scene { padding:76px 0; }
  .site .v0-documents-layout,.site .v0-split { grid-template-columns:minmax(0,1fr); gap:30px; }
