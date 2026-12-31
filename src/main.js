@@ -277,8 +277,22 @@ function bindApprovedStory(site){
    details.hidden=!expanded;
   }
  };
+ // Browsers leave a half-visible item where it is when the keyboard reaches it
+ // in a sideways strip. Only the strip moves, never the page, and only for
+ // keyboard focus: moving it under a pressed pointer would lose the click.
+ // The jump is never animated, so reduced motion needs no exception.
+ const onStripFocus=({target})=>{
+  const strip=target.closest('.v0-story-chapters,.v0-support-grid,.editorial-opportunities');
+  if(!strip||!target.matches(':focus-visible'))return;
+  // The whole card, not the control in it: strips of cards snap to card edges.
+  const item=[...strip.children].find(child=>child.contains(target)).getBoundingClientRect();
+  const view=strip.getBoundingClientRect();
+  // scrollTo, not scrollBy: a relative scroll snaps onwards to the next card.
+  strip.scrollTo({left:strip.scrollLeft+(item.left+item.right-view.left-view.right)/2,behavior:'instant'});
+ };
  story.addEventListener('click',onClick);
- return ()=>{observer?.disconnect();story.removeEventListener('click',onClick);};
+ site.addEventListener('focusin',onStripFocus);
+ return ()=>{observer?.disconnect();story.removeEventListener('click',onClick);site.removeEventListener('focusin',onStripFocus);};
 }
 
 
