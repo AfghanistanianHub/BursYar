@@ -1,6 +1,6 @@
 # Decisions for the owner
 
-Nothing below has been applied.
+Decisions 1, 2 and 5 are open and nothing in them has been applied. On 31 December the owner approved the merge order (3) and both patches (3 and 4), which are now on #207 (`8cbd981`) and #208 (`8687a19`).
 
 ## 1. Signed-out document upload (#207)
 
@@ -64,7 +64,7 @@ If approved, the full visual checks must be rerun; only page length and overflow
 
 ## 3. Merge order and #207
 
-**Recommendation: #209 → #208 → Mission 56 → #207.** Reasons are in `INTEGRATION-REHEARSAL.md`. Merge #207 only after the BY-19 patch, decision 1 and its Vercel settings are done.
+**Recommendation: #209 → #208 → Mission 56 → #207.** Reasons are in `INTEGRATION-REHEARSAL.md`. The BY-19 patch is applied. Merge #207 only after decision 1 and its Firebase and Vercel setup are done.
 
 ## 4. Test fix for #208
 
