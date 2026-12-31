@@ -43,7 +43,7 @@ The two OCR failures may come from fonts or OCR data on this machine. I did not 
 ### The two failures on the branch alone
 
 - `npm test`: 1 of 1,464. A test with fixed dates expired on 30 December. The baseline, #207 and #208 fail the same way. #209 fixes it, so I did not copy the fix.
-- `release:check`: it refused to run with uncommitted files. It passed on the combined candidate.
+- `release:check`: it refused to run with uncommitted files. It passed on the combined candidate, and on this branch once committed.
 
 **This pull request's CI will therefore show failures in the unit tests and dependency audit until #209 is merged.**
 
