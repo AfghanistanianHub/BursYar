@@ -72,9 +72,11 @@ The full per-finding status is in [`docs/AUDIT-REMEDIATION.md`](docs/AUDIT-REMED
    `--now=YYYY-MM-DD` to preview a future date); it exits non-zero while any row
    is overdue. A weekly scheduled workflow (`.github/workflows/research-freshness.yml`)
    runs the same check for today and one week ahead and opens or updates a
-   tracking issue, so expiry is reported before it fails a branch. As of 22 November
-   2026 all 12 rows are automated reads dated 2026-11-22, so the gate blocks
-   releases from 7 December 2026 until they are re-read.
+   tracking issue, so expiry is reported before it fails a branch.
+   Check the current catalog and matching ledger together. Mission 56 retained
+   13 automated reads dated 2026-12-23. They pass through 2027-01-06 and
+   become overdue on 2027-01-07 unless a later supported read replaces them.
+   See the [review register](docs/mission56/README.md).
 3. Deploy the backend from this same commit, then record its `/health` commit
    here. Frontend and backend must match before the release is called done.
 4. Deploy the frontend, then:
@@ -109,8 +111,8 @@ The full per-finding status is in [`docs/AUDIT-REMEDIATION.md`](docs/AUDIT-REMED
 
 - BY-01: Production is still behind Vercel Authentication (owner action).
 - BY-02: the pilot stays closed; accounts must be enrolled by an operator.
-- BY-08: the 12 scholarship check dates are automated source reads dated
-  2026-11-22 and expire on 6 December 2026. Expiry fails `npm test` (release
-  step 2), so a human must re-read each official page before the next release.
+- BY-08 requires current source evidence for each scholarship. Run step 2
+  against the release commit. Resolve the open questions with a human reviewer
+  before presenting eligibility or funding as confirmed.
 - BY-12: documents without recognisable labels still need manual transcription.
 - BY-21: new Farsi/Pashto strings await native review.

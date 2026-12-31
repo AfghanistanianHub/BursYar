@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "description": "Structured official-source verification records for thirteen shipped BursYar research rows, re-read on 2026-12-24 from copies retrieved on 2026-12-23 or 2026-12-24; the earlier day is recorded. Pages not re-read in this pass are named in docs/RESEARCH-RECHECK-2026-12-23.md. Automated source reads only; nothing here is a human source check or an applicant eligibility decision.",
-  "recordingPolicy": "Every fact cites an exact excerpt from an official https page read on the record verifiedOn date. AI interpretations are never recorded as verified facts. Unresolved uncertainty stays visible in checks and uncertainties, and every record requires human review before any eligibility claim. verifiedOn is the day the row's own source page was last read; readOn says when each cited page was last read.",
+  "description": "Structured official-source verification records for thirteen shipped BursYar research rows, re-read on 2026-12-24 from copies retrieved on 2026-12-23 or 2026-12-24; the earlier day is recorded. The dated report is docs/RESEARCH-RECHECK-2026-12-23.md. Mission 56 review questions in docs/mission56/README.md use indexed copies with unknown retrieval dates. They do not renew any official read or imply human verification. The dated report is docs/RESEARCH-RECHECK-2026-12-23.md. Mission 56 review questions in docs/mission56/README.md use indexed copies with unknown retrieval dates. They do not renew any official read or imply human verification.",
+  "recordingPolicy": "verifiedOn records the conservative primary check day. Each source has its own readOn, which may be older. Exact excerpts and their digests support recorded observations. Later review questions are uncertainties only. No automated observation establishes individual eligibility or human verification.",
   "records": [
     {
       "id": "chevening-2027",
@@ -90,7 +90,8 @@
       "uncertainties": [
         "The Afghanistan closure notice recorded on 2026-12-16 could not be re-read; a human reviewer must confirm how the catalog presents this restriction.",
         "No 2028/29 opening date is printed; do not infer one.",
-        "Stipend rates are subject to annual review and not printed on the pages read."
+        "Stipend rates are subject to annual review and not printed on the pages read.",
+        "The Afghanistan URL yielded no readable page in the 31 December index check. Neither a country selector nor a missing page demonstrates reopening. Confirm with Chevening."
       ]
     },
     {
@@ -188,7 +189,8 @@
       "uncertainties": [
         "Deadline depends on the course and an earlier course application deadline can override it.",
         "The UK student-visa brake for Afghan nationals applying from outside the UK is not addressed on Gates pages.",
-        "Maintenance rate shown is 2026-27; 2027-28 rate is not printed."
+        "Maintenance rate shown is 2026-27; 2027-28 rate is not printed.",
+        "UKVI guidance on the visa brake lists Afghan main applicants seeking Student entry clearance from outside the UK. Confirm the current route and exceptions before relying on an award."
       ]
     },
     {
@@ -271,7 +273,8 @@
       "uncertainties": [
         "Deadline table prints no cycle year; pairing it with 2027 entry relies on separate 2027–2028 pages.",
         "No promise to meet full demonstrated need for non-Emirati international students appears on the pages read.",
-        "UAE visa requirements for Afghan students were not verified."
+        "UAE visa requirements for Afghan students were not verified.",
+        "The indexed financial aid notice updated 22 December extends Early Decision II CSS Profile submission to 22 January. The expected 15 January reopening is not a guarantee. Confirm the cycle and portal status separately from admission."
       ]
     },
     {
@@ -433,7 +436,8 @@
         "Current Fall 2027 undergraduate availability is unconfirmed; admissions page still shows Fall 2026 enrollment text.",
         "Spring 2027 MBA is open, has no scholarships, and prints no final closing date after the 1 October 2026 priority deadline; Fall 2027 MBA starts are separate and will be announced later.",
         "Whether Afghan applicants residing outside Afghanistan are eligible was not explicitly addressed on the pages reviewed.",
-        "General institution-wide accreditation beyond named ACBSP business programmes and the Bard dual-associate arrangement was not verified."
+        "General institution-wide accreditation beyond named ACBSP business programmes and the Bard dual-associate arrangement was not verified.",
+        "The indexed admissions page lists accepted English scores but the earlier exact requirement sentence was not reproduced. Confirm program-specific requirements and exemptions."
       ]
     },
     {
@@ -606,7 +610,7 @@
             "master",
             "phd"
           ],
-          "note": "Fall 2027 open to MS, MS/PhD and PhD; Spring 2027 PhD only."
+          "note": "The earlier timeline listed MS, MS/PhD and PhD for fall. The indexed timeline names MS and PhD for fall and PhD only for spring. Combined pathway availability is unresolved."
         },
         "nationalityEligibility": {
           "status": "uncertain",
@@ -621,7 +625,8 @@
       "uncertainties": [
         "Timeline marks dates tentative; no time zone is given for the 3 January 2027 deadline.",
         "Spring 2027 deadline 27 September 2026 has passed; Spring 2027 is PhD only.",
-        "Saudi visa rules for Afghan applicants were not verified."
+        "Saudi visa rules for Afghan applicants were not verified.",
+        "The indexed Fall 2027 timeline lists MS and PhD only. Confirm whether the combined MS/PhD pathway remains available before recommending it."
       ]
     },
     {
@@ -711,7 +716,8 @@
       "uncertainties": [
         "Second-year fellowship is conditional on good academic standing and a separate application.",
         "Chinese student visa requirements and outcomes for Afghan nationals were not verified.",
-        "The general ADMISSIONS page still prints the original 30 November 2026 09:00 deadline; the dated extension notice controls."
+        "The general ADMISSIONS page still prints the original 30 November 2026 09:00 deadline; the dated extension notice controls.",
+        "Indexed admissions instructions list TOEFL iBT Overall 5 and accept 100 or higher from 1 September 2025 through 21 January 2026. Confirm score dates and exemptions with Yenching. The January 2027 mainland deadline does not extend international applications."
       ]
     },
     {
@@ -1328,9 +1334,9 @@
           "note": "The page says ADMISSIONS ARE OPEN! and links to the external application portal. No application dates are printed."
         },
         "funding": {
-          "status": "supported",
-          "value": "need_blind_majority_full_scholarship",
-          "note": "Need-blind admissions; the majority of enrolled women are on full scholarship and a small number pay a partial fee."
+          "status": "uncertain",
+          "value": "afghan_scholarship_availability_unconfirmed",
+          "note": "General need-based aid information does not establish funding for Afghan applicants. An undated portal notice conflicts with assuming general availability. Request written confirmation from AUW."
         },
         "degreeLevels": {
           "status": "supported",
@@ -1353,7 +1359,8 @@
         "No application deadline is printed, so the catalog deadline stays null; this re-read cannot show whether a 2027 intake is open.",
         "The page metadata shows a 2021 publish date; no dated 2027 admissions cycle is printed on the page.",
         "Applicant nationality rules and documents are not printed on the admissions page and were not verified.",
-        "Scholarship details link to an external foundation page that was not re-read in this pass."
+        "Scholarship details link to an external foundation page that was not re-read in this pass.",
+        "The undated portal notice addressed to Afghan candidates says scholarships are unavailable at present and mentions third-party or personal funding for fast-track consideration. The indexed copy does not establish present availability. Confirm directly with AUW before relying on any aid."
       ]
     },
     {
@@ -1443,7 +1450,8 @@
       "uncertainties": [
         "The EUR 2,771 tuition amount is explicitly marked \"amount to be confirmed\"; the catalog funding label stays partial.",
         "Dutch entry-visa outcomes for Afghan applicants were not verified, and the page names no country-specific rules.",
-        "Scholarship selection is separate from admission; meeting the listed conditions does not guarantee an award."
+        "Scholarship selection is separate from admission; meeting the listed conditions does not guarantee an award.",
+        "Distinguish initial OSIRIS submission on 31 January from file completion by 14 February 2027, both 23:59 CET. Confirm receipt and completeness separately."
       ]
     }
   ]
