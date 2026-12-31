@@ -45,6 +45,14 @@ test('the SFU listing moves from review-due to closed once the day is over every
  assert.equal(reasons('2027-01-16T12:00:00Z')['sfu-communication-phd-2027'],'opportunity_closed');
 });
 
+test('Jameel closes with the last Cambridge funding deadline and Clarendon stays for its own reading',()=>{
+ const listed=value=>at(value).list().map(item=>item.id);
+ assert.ok(listed('2027-01-06T23:59:00Z').includes('cambridge-jameel-phd'));
+ assert.equal(reasons('2027-01-07T00:00:00Z')['cambridge-jameel-phd'],'opportunity_closed');
+ assert.ok(listed('2027-01-13T23:59:00Z').includes('oxford-clarendon-exclusions'));
+ assert.equal(reasons('2027-01-14T00:00:00Z')['oxford-clarendon-exclusions'],'evidence_review_due');
+});
+
 test('an invalid opportunity end is refused',()=>{
  const entry={...structuredClone(defaultCatalog[0]),opportunityEndsAt:'soon'};
  assert.throws(()=>createScholarshipCatalog([entry]),/Invalid opportunity end/);
