@@ -55,7 +55,7 @@ test('M42 generated reconciliation and worksheets match the 555-row registry', (
   const manifest = JSON.parse(read('docs/mission31/TRANSLATION-RECONCILIATION.json'));
   assert.equal(manifest.registry.registeredPending, 555);
   assert.equal(manifest.registry.approved, 0);
-  assert.equal(manifest.registry.bySource['src/documents.js'], 132);
+  assert.equal(manifest.registry.bySource['src/documents.js'], 134);
   assert.equal(manifest.review.workbookRows, 555);
   assert.equal(manifest.review.humanDecisions, 0);
   assert.equal(manifest.registeredRowsVerified, true);
