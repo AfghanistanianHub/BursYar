@@ -17,6 +17,7 @@ test('dated live evidence stays linked to all catalog records and preserves rese
  assert.equal(evidence.diagnostics.length,3);
  assert.equal(evidence.retrievals.length,76);
  assert.equal(new Set(ledger.records.map(r=>r.id)).size,researchScholarships.length);
+ let liveCount=0,historicalCount=0;
  for(const row of researchScholarships){
   const r=ledger.records.find(x=>x.id===row.id);
   const p=prior.records.find(x=>x.id===row.id);
@@ -42,13 +43,26 @@ test('dated live evidence stays linked to all catalog records and preserves rese
    assert.equal(new URL(s.url).protocol,'https:');
    assert.equal(digest(s.excerpt),s.excerptDigest);
    const match=evidence.sourceEntries.find(x=>x.recordId===row.id&&x.url===s.url&&x.excerptDigest===s.excerptDigest);
+   if(!match){
+    // The previously recorded closure must retain its exact citation and date.
+    assert.equal(row.id,'chevening-2027');
+    assert.equal(s.excerpt,row.cycleClosed.sourceExcerpt);
+    assert.equal(s.readOn,row.cycleClosed.recordedOn);
+    assert.ok(s.readOn<r.verifiedOn);
+    assert.deepEqual(s,p.sources.find(x=>x.excerptDigest===s.excerptDigest));
+    historicalCount++;
+    continue;
+   }
+   liveCount++;
    assert.ok(match, row.id+' '+s.role);
    assert.equal(match.readOn,s.readOn);
    assert.equal(match.retrievedAtUtc.slice(0,10),s.readOn);
    assert.equal(match.httpStatus,200);
   }
  }
- assert.equal(ledger.records.reduce((n,r)=>n+r.sources.length,0),101);
+ assert.equal(liveCount,101);
+ assert.equal(historicalCount,1);
+ assert.equal(ledger.records.reduce((n,r)=>n+r.sources.length,0),102);
  assert.ok(researchScholarships.find(r=>r.id==='chevening-2027').cycleClosed);
  assert.equal(ledger.records.find(r=>r.id==='auw-bachelor').checks.funding.status,'uncertain');
  assert.equal(ledger.records.find(r=>r.id==='auaf-online').checks.availability.status,'uncertain');

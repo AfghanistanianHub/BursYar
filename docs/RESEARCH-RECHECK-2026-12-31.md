@@ -2,7 +2,7 @@
 
 Automated source read (automated_source_read), not human verification or applicant eligibility. The owner supplied a dated evidence archive, SHA-256 `d0ac6907e4c78df07936def2cafb07c9fc179ad4c25d2cabb274baedcf1c6298`. Independently checked archive CRC, 222 payload checksums, 76 described retrievals and citation integrity. The 13 catalog primary URLs exactly match the reported strict TLS HTTP 200 captures. No live origin re-fetch was performed in this integration environment.
 
-Of 104 excerpts, 102 literally matched the extracted capture; KAUST and MESPOM required whitespace restoration and digest recomputation. Three AUW diagnostics have dates in their capture headings but are NOT official HTTPS sources; the live ledger retains 101 dated source excerpts. The CEU PDF Afghanistan entry was also extracted directly from the supplied PDF.
+Of 104 excerpts, 102 literally matched the extracted capture; KAUST and MESPOM required whitespace restoration and digest recomputation. Three AUW diagnostics have dates in their capture headings but are NOT official HTTPS sources; the active ledger retains 101 newly dated source excerpts plus the exact historical Chevening closure citation (readOn 2026-12-23, unchanged), for 102 source entries. The historical citation is not counted as a new retrieval. The CEU PDF Afghanistan entry was also extracted directly from the supplied PDF.
 
 All original catalog values other than lastCheckedAt remain unchanged. Dates describe reading the primary source, not verification of all scholarship facts. All records remain needs_reverification; fees and English-language requirements remain unverified. Earlier citations and unresolved issues remain in the [prior ledger](mission56-research/prior-review-ledger.json).
 

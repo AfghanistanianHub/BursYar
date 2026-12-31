@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "description": "Mission 56-R.3: automated source reads, 31 December 2026 UTC. All 13 catalog primary URLs returned HTTP 200 with strict TLS reported by supplied capture metadata; no human or applicant eligibility verification.",
-  "recordingPolicy": "Sources contain literal excerpts in the supplied dated captures with SHA-256 and structured readOn days. Full retrieval timestamps and the three non-source diagnostics are in docs/mission56-research/evidence-index.json. Earlier evidence is preserved separately; uncertainty remains explicit. The original archive is retained by the owner.",
+  "recordingPolicy": "Sources contain literal excerpts in the supplied dated captures with SHA-256 and structured readOn days. Full retrieval timestamps and the three non-source diagnostics are in docs/mission56-research/evidence-index.json. Earlier evidence is preserved separately; uncertainty remains explicit. The original archive is retained by the owner. The historical Chevening closure citation is also retained in the active ledger with its original readOn date; it is not a new 31 December retrieval.",
   "records": [
     {
       "id": "chevening-2027",
@@ -80,6 +80,13 @@
           "excerpt": "The visa brake will be reviewed regularly. It is not permanent, but it will only end when the UK government considers it appropriate to do so.",
           "excerptDigest": "cc6506b32ae4b4447499d38552b04b776b3d819f33ea94825aaec08ceb7c4207",
           "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.chevening.org/scholarships/application-timeline/",
+          "role": "round closed",
+          "excerpt": "You will not be able to access the online application system after this date.",
+          "excerptDigest": "504197a4aced97b3c4a5a5d72bee065433e1f2fcfc33bcd6785e8f081f546fd7",
+          "readOn": "2026-12-23"
         }
       ],
       "checks": {
