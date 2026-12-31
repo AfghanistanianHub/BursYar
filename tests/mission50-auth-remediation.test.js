@@ -20,7 +20,7 @@ import {
 import {authCopy} from '../src/auth-copy.js';
 import {signInFailureMessage, signInFeedback} from '../src/auth-feedback.js';
 import {identify, authenticate, createFirebaseVerifier} from '../engine/auth.js';
-import {loadContract, validateContract, validateRepository, sourceMatchesPath} from '../scripts/validate-auth-environment.mjs';
+import {loadContract, validateContract, validateRepository, sourceMatchesPath, ruleAppliesTo} from '../scripts/validate-auth-environment.mjs';
 import {deploymentEnvironmentFor, runBuildGuard, build} from '../scripts/build.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -53,7 +53,11 @@ const productionEnv = {
 
 test('A49-01 app and helper CSP rules are separate, exact and non-overlapping', () => {
  const vercel = JSON.parse(read('vercel.json'));
- const rules = vercel.headers;
+ const contract = loadContract(root);
+ const {production, staging} = contract.environments;
+ // Mission 57: every sign-in host has its own pair of policies.
+ for (const {authorizedHosts: [host], firebaseAuthDomain, other} of [{...production, other: staging.firebaseAuthDomain}, {...staging, other: production.firebaseAuthDomain}]) {
+ const rules = vercel.headers.filter(rule => ['/', '/__/auth/iframe'].some(pathname => ruleAppliesTo(rule, {host, pathname})));
  const cspRules = rules.filter(rule => rule.headers.some(header => header.key === 'Content-Security-Policy'));
  const app = cspRules.find(rule => sourceMatchesPath(rule.source, '/'));
  const helper = cspRules.find(rule => sourceMatchesPath(rule.source, '/__/auth/iframe'));
@@ -72,16 +76,18 @@ test('A49-01 app and helper CSP rules are separate, exact and non-overlapping', 
  assert.equal(sourceMatchesPath('/(.*)', '/__/auth/iframe'), true, 'global non-CSP headers still apply');
  const appCsp = app.headers.find(header => header.key === 'Content-Security-Policy').value;
  const helperCsp = helper.headers.find(header => header.key === 'Content-Security-Policy').value;
- assert.equal(rules.filter(rule => rule.headers.some(header => header.key === 'Content-Security-Policy')).length, 2, 'exactly two CSP rules');
- assert.match(appCsp, /frame-src 'self' https:\/\/accounts\.google\.com https:\/\/afghanistanian-scholarships\.firebaseapp\.com;/);
- assert.match(helperCsp, /frame-src 'self' https:\/\/accounts\.google\.com https:\/\/afghanistanian-scholarships\.firebaseapp\.com;/);
+ assert.equal(rules.filter(rule => rule.headers.some(header => header.key === 'Content-Security-Policy')).length, 2, `exactly two CSP rules on ${host}`);
+ assert.ok(appCsp.includes(`frame-src 'self' https://accounts.google.com https://${firebaseAuthDomain};`), `${host} frames its own Firebase project`);
+ assert.equal(appCsp.includes(other), false, `${host} never names the other project`);
+ assert.ok(helperCsp.includes(`frame-src 'self' https://accounts.google.com https://${firebaseAuthDomain};`), `${host} frames its own Firebase project`);
+ assert.equal(helperCsp.includes(other), false, `${host} never names the other project`);
  assert.doesNotMatch(appCsp, /\bscript-src[^;]*'unsafe-inline'/);
  assert.match(helperCsp, /script-src[^;]*'unsafe-inline'/);
  assert.match(helperCsp, /frame-ancestors 'self'/);
  assert.doesNotMatch(appCsp, /\*/);
  assert.doesNotMatch(helperCsp, /\*/);
  assert.equal((appCsp.match(/frame-ancestors 'self'/g) ?? []).length, 1);
- const contract = loadContract(root);
+ }
  const verdict = validateContract(contract);
  assert.deepEqual(verdict.failures, []);
  assert.equal(contract.backendEnvironmentVariables.required.includes('FIREBASE_WEB_API_KEY'), true);
