@@ -116,11 +116,12 @@ html[dir=rtl] .site :is(#tools,#student-dashboard,.workspace) select:not([multip
 
 /* ---------- L7: delete looks like delete, secondary actions look like links ---------- */
 .site .text-button{text-decoration:underline; text-underline-offset:3px}
-.site .text-button.danger{display:inline-flex; align-items:center; min-block-size:40px; padding:6px 14px;
- border:1px solid var(--danger,#b4232c); border-radius:var(--r-sm); background:transparent;
- color:var(--danger,#b4232c); text-decoration:none; font-weight:600}
-.site .text-button.danger:is(:hover,:focus-visible){background:#fdeeee}
-.site .text-button.danger:disabled{opacity:.55}
+/* `button` matches the specificity of the .danger rule in workspace-refinements.css. */
+.site button.text-button.danger{display:inline-flex; align-items:center; min-block-size:40px; padding:6px 14px;
+ border:1px solid var(--bad); border-radius:var(--r-sm); background:transparent;
+ color:var(--bad); text-decoration:none; font-weight:600}
+.site button.text-button.danger:is(:hover,:focus-visible){background:var(--bad-bg)}
+.site button.text-button.danger:disabled{opacity:.55}
 
 /* ---------- L9: decorative marks stay out of the accessibility tree ---------- */
 .site .bx-hero-note::before{content:"✓"; content:"✓" / ""}
