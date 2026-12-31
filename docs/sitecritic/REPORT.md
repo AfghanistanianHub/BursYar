@@ -74,5 +74,7 @@ Additional checks:
 
 ## 7. Preview and PR
 
-- Draft PR: see the pull request opened from this branch; it targets `work/mission34-public-beta-readiness` and is not merged.
-- Protected preview URL: recorded in the pull request after the branch deployment is ready.
+- Draft PR: https://github.com/AfghanistanianHub/BursYar/pull/210 (base `work/mission34-public-beta-readiness`, draft, not merged).
+- Tested code commit: `5223d5ae5fd18227839e005e8e9ec2b1659bd838`.
+- Protected preview URL (Vercel Deployment Protection unchanged; unauthenticated request returns 302 to `vercel.com/sso-api`): https://bursyar-git-freebuff-ebd4afc1ba65c-5136c1-afghan-hub-s-projects.vercel.app
+- CI note: the `verify` job stops at `npm audit --omit=dev` because of a new moderate advisory in the existing `glob`/`minimatch` dependency chain. Dependencies were not upgraded; `npm run build` and `npm run release:check` pass locally.
