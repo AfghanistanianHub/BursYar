@@ -1,5 +1,7 @@
 # Decisions for the owner
 
+**31 December 2026, Mission 57:** the owner approved a separate non-production Firebase project for staging. This replaces decision C1 of 27 December 2026 (sharing the production project). Preview sign-in stays off until the owner authorizes it.
+
 Decisions 2 and 5 are open and nothing in them has been applied. On 31 December the owner approved decision 1: the disabled upload form becomes a sign-in prompt. It is on #207 and not merged. The same day the owner approved the merge order (3) and both patches (3 and 4), which are now on #207 (`8cbd981`) and #208 (`8687a19`).
 
 ## 1. Signed-out document upload (#207): approved

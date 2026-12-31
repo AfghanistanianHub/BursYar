@@ -1,10 +1,10 @@
 # Plan: a separate Firebase project for staging
 
-**Status: plan only.** Nothing has been created or changed in Firebase, Google Cloud, Vercel or Render. Each step in section 9 needs the owner's approval.
+**Status: approved by the owner on 31 December 2026 (Mission 57).** The code in section 8 is on #207, not merged. Nothing has been created or changed in Firebase, Google Cloud, Vercel or Render yet. What the owner still has to do is in one list: `docs/mission57/OWNER-CHECKLIST.md` on #207.
 
 **Recommendation:** one new Firebase project on the free plan, used by staging only. Production keeps `afghanistanian-scholarships`. Previews get no sign-in at first.
 
-This updates `audit/mission49/FIREBASE-ENVIRONMENT-DECISION.md`. It would replace owner decision C1 of 27 December 2026, which kept the shared project. `STAGING_PROJECT` below stands for the new project ID.
+This updates `audit/mission49/FIREBASE-ENVIRONMENT-DECISION.md`. It replaces owner decision C1 of 27 December 2026, which kept the shared project. `STAGING_PROJECT` below stands for the new project ID.
 
 ## 1. Why
 
@@ -97,7 +97,7 @@ Names only. Keys are typed into the dashboards by the owner and never sent in ch
 
 ## 8. Code changes needed
 
-These are not written yet. They would be one small reviewed pull request on top of #207.
+**Done on #207 (Mission 57), except that the staging project ID is still missing.** Items 2, 4 and 5 are applied by `scripts/configure-staging-firebase.mjs` once the ID is known. For item 3 the owner chose previews with sign-in off. The list below is the plan as approved.
 
 1. **Staging builds are refused by #207's guard. This blocks the merge.** The guard compares `VITE_AUTH_ENVIRONMENT` with `VERCEL_ENV`, but Vercel [only ever reports](https://vercel.com/docs/environment-variables/system-environment-variables) production, preview or development there. I simulated a fully configured staging build: it failed with `VERCEL_ENV=preview`. Fix: read `VERCEL_TARGET_ENV`, which carries the name of a custom environment, and accept "staging" only when it says so. Production must stay impossible to relabel.
 2. **Contract:** fill in staging in `config/auth-environments.json` and set it to active.

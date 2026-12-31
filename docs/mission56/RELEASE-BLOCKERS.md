@@ -7,7 +7,7 @@
 | Real Android and iPhone check | Open | Include BY-18 on the iPhone |
 | Manual screen-reader check | Open | Automated scans do not replace it |
 | Real sign-in and email verification | Open | Only mocked accounts and local emulators were used here |
-| Vercel settings for #207 | Open | The build stops on purpose until `VITE_AUTH_ENVIRONMENT` and `VITE_AUTH_HANDLER_MODE` are set and previews stop pointing at the production Firebase project |
+| Staging Firebase project and Vercel settings for #207 | Open, owner | The code is ready on #207 (Mission 57). The build stops on purpose until the separate project exists and its values are set. See `docs/mission57/OWNER-CHECKLIST.md` on #207 |
 | Privacy policy and terms | Open | Both remain labelled as drafts. Not touched |
 | Admin Studio | Open, separate workstream | Not reviewed or changed |
 | Research Studio | Open, separate workstream | Not reviewed or changed |
