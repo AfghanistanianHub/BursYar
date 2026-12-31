@@ -149,12 +149,19 @@ for (const language of languages) {
   }]);
   checks.push([`${language}: errors, cautions and deletion use their semantic colours`, async () => {
     const {page, close} = await open(language, 1280, '#dashboard/documents', {signedIn: true});
-    const error = page.locator('.academic-notice[data-state=error]');
-    await error.first().waitFor();
+    // Both panels load again when the signed-in identity arrives, which removes
+    // their notices for a moment. Count and colours are therefore read together,
+    // in one step, once both panels show their error.
+    const errors = await (await page.waitForFunction(() => {
+      const nodes = [...document.querySelectorAll('.academic-notice[data-state=error]')].filter(node => node.checkVisibility());
+      return nodes.length >= 2 && nodes.map(node => {
+        const {borderInlineStartColor, backgroundColor, color} = getComputedStyle(node);
+        return {borderInlineStartColor, backgroundColor, color};
+      });
+    })).jsonValue();
     const [bad, badBg, warn, warnBg, accentBg] = await Promise.all(['--bad', '--bad-bg', '--warn', '--warn-bg', '--accent-bg'].map(name => token(page, name)));
-    assert.equal(await error.count(), 2);
-    for (const node of await error.all()) {
-      const s = await style(node, 'borderInlineStartColor', 'backgroundColor', 'color');
+    assert.equal(errors.length, 2);
+    for (const s of errors) {
       assert.equal(s.borderInlineStartColor, bad);
       assert.equal(s.backgroundColor, badBg);
       assert.notEqual(s.backgroundColor, accentBg);
@@ -173,12 +180,15 @@ for (const language of languages) {
     });
     assert.deepEqual(badge, {color: warn, background: warnBg});
     assert.ok(contrast(warn, warnBg) >= 4.5);
-    const remove = page.locator('.text-button.danger:visible');
-    assert.ok(await remove.count() >= 2);
-    for (const node of await remove.all()) {
-      const s = await style(node, 'borderTopColor', 'borderTopWidth', 'color');
-      assert.deepEqual(s, {borderTopColor: bad, borderTopWidth: '1px', color: bad});
-    }
+    const removes = await (await page.waitForFunction(() => {
+      const nodes = [...document.querySelectorAll('.text-button.danger')].filter(node => node.checkVisibility());
+      return nodes.length >= 2 && nodes.map(node => {
+        const {borderTopColor, borderTopWidth, color} = getComputedStyle(node);
+        return {borderTopColor, borderTopWidth, color};
+      });
+    })).jsonValue();
+    assert.ok(removes.length >= 2);
+    for (const s of removes) assert.deepEqual(s, {borderTopColor: bad, borderTopWidth: '1px', color: bad});
     await close();
   }]);
   checks.push([`${language}: the source URL field shows its icon beside the text`, async () => {
