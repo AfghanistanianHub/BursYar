@@ -1,0 +1,215 @@
+{
+ "filters-390": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": []
+ },
+ "checkerror-390": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": []
+ },
+ "checkerror-1440": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": []
+ },
+ "filters-1440": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": []
+ },
+ "review-btns-1440": [
+  "لړ تازه کول",
+  "ټاکل شوی سند پرانیستل"
+ ],
+ "review-1440": {
+  "ERR": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'querySelectorAll')\n    at eval (eval at evaluate (:370:30), <anonymous>:1:132)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+ },
+ "review-btns-390": [
+  "لړ تازه کول",
+  "ټاکل شوی سند پرانیستل"
+ ],
+ "review-390": {
+  "ERR": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'querySelectorAll')\n    at eval (eval at evaluate (:370:30), <anonymous>:1:132)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+ },
+ "land-documents": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": null,
+  "errors": []
+ },
+ "dash-signedout-390": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": []
+ },
+ "dash-signedout-1440": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": []
+ },
+ "unavailable-390": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": []
+ },
+ "reset-1440": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": []
+ },
+ "reset-390": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": []
+ },
+ "unavailable-1440": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": []
+ },
+ "loading-1440": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": []
+ },
+ "noresults-390": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": [],
+  "text": [
+   "له دې چاڼونو سره برابره سرچینه نشته. نامعلوم معلومات تایید شوي نه ګڼل کېږي."
+  ]
+ },
+ "unverified-390": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": []
+ },
+ "loading-390": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": []
+ },
+ "badlogin-1440": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": []
+ },
+ "unverified-1440": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": []
+ },
+ "noresults-1440": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": [],
+  "text": [
+   "له دې چاڼونو سره برابره سرچینه نشته. نامعلوم معلومات تایید شوي نه ګڼل کېږي."
+  ]
+ },
+ "badlogin-390": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": []
+ },
+ "ocrbusy-1440": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": null,
+  "errors": []
+ },
+ "ocrbusy-390": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": null,
+  "errors": []
+ },
+ "resetsent-1440": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": [],
+  "text": "ستاسو حساب\n×\nپټنوم بیا جوړ کړئ\n\nهغه برېښنالیک پته ولیکئ چې پرې ننوځئ. د نوي پټنوم د ټاکلو لپاره لینک درلېږو.\n\nبرېښنالیک پته\nد بیا جوړولو لینک ولېږئ\nننوتلو ته ستنېدل\n\nکه په دې پته کوم حساب وي، د بیا جوړولو لینک په لاره دی. خپل صندوق او د سپام فولډر وګورئ.\n\nد سایټ کتلو ته دوام ورکړئ"
+ },
+ "badfile-1440": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": []
+ },
+ "resetsent-390": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": [],
+  "text": "ستاسو حساب\n×\nپټنوم بیا جوړ کړئ\n\nهغه برېښنالیک پته ولیکئ چې پرې ننوځئ. د نوي پټنوم د ټاکلو لپاره لینک درلېږو.\n\nبرېښنالیک پته\nد بیا جوړولو لینک ولېږئ\nننوتلو ته ستنېدل\n\nکه په دې پته کوم حساب وي، د بیا جوړولو لینک په لاره دی. خپل صندوق او د سپام فولډر وګورئ.\n\nد سایټ کتلو ته دوام ورکړئ"
+ },
+ "badfile-390": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": []
+ },
+ "ocrdone-1440": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": [],
+  "status": ""
+ },
+ "ocrdone-390": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "axe": [],
+  "errors": [],
+  "status": ""
+ }
+}

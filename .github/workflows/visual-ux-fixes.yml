@@ -27,6 +27,9 @@ jobs:
       - run: node verification/visual-ux-fixes-browser.mjs
         env:
           VISUAL_SHOTS_TO_LOG: '1'
+      # Field boundaries, forced-colours focus and fully visible keyboard focus
+      # in the sideways strips (BY-01, BY-03, BY-09).
+      - run: node verification/mission56-accessibility-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

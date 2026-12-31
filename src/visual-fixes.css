@@ -80,6 +80,14 @@ html[dir=rtl] .site :is(.research-card,.scholarship,.editorial-opportunity) :is(
   mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);
   padding-inline:12px; justify-content:flex-start}
 }
+/* Keyboard focus in the strip. It scrolls sideways, so it crops anything drawn
+   outside a link: the ring sits inside, and the edge fade lifts while a chapter
+   has focus. The stuck strip also lies inside the page's scroll padding, which
+   made browsers move the page on every Tab; shifting only these links' scroll
+   area keeps the page still. Sideways scrolling is in src/main.js. */
+.site .v0-story-chapters a{scroll-margin-block:-56px 56px}
+.site .v0-story-chapters a:focus-visible{outline-offset:-3px}
+.site .v0-story-chapters:has(a:focus-visible){-webkit-mask-image:none; mask-image:none}
 .site .v0-story-count{direction:inherit; white-space:nowrap; font-family:var(--font-ui)}
 
 /* ---------- M10: one heading voice and one container on the home page ---------- */
