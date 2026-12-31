@@ -116,11 +116,13 @@
     "websocket-driver": "^0.8.3",
     "firebase-tools": {
       "@opentelemetry/core": "^2.8.0",
-      "uuid": "^11.1.1"
+      "uuid": "^11.1.1",
+      "glob": "15.0.20",
+      "tar": "8.2.3"
     },
     "@google-cloud/firestore-api": {
-      "rimraf": "6.1.4",
-      "minimatch": "11.0.10"
+      "rimraf": "6.1.7",
+      "minimatch": "11.0.31"
     }
   },
   "devDependencies": {

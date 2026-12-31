@@ -134,7 +134,13 @@ test('the real server executable refuses public beta while the text is a draft',
   assert.match(output,/Enrollment stays closed_pilot: policy_text_not_approved/);
   assert.match(output,/Enrollment mode: closed_pilot/);
   assert.match(output,/Invalid request limits ignored, reviewed defaults kept: BURSYAR_LIMIT_USER_PER_MINUTE/);
-  const health=await (await fetch(`http://127.0.0.1:${port}/health`)).json();
+  // The boot log is printed before the port accepts connections, so wait for it.
+  let response;
+  while(!response)try{response=await fetch(`http://127.0.0.1:${port}/health`);}catch(error){
+   if(child.exitCode!==null||Date.now()>=deadline)throw error;
+   await new Promise(resolve=>setTimeout(resolve,50));
+  }
+  const health=await response.json();
   assert.deepEqual(health.capabilities.enrollment,{mode:'closed_pilot',reason:'policy_text_not_approved',configurationValid:false});
  }finally{child.kill();}
 });
