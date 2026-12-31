@@ -8,6 +8,7 @@ import {getInferenceToken} from './auth.js';
 import {accountId} from './account-scope.js';
 import {clearUploadRequestId,resolveUploadRequestId} from './document-recovery.js';
 import {mountSignInAction,signInActionCopy} from './sign-in-action.js';
+import {rememberDocumentReturn,returnToDocuments} from './sign-in-return.js';
 import {betaText} from './public-beta-copy.js';
 import {rateLimitText} from './rate-limit-copy.js';
 import {formatLocalizedDate} from './localized-date.js';
@@ -178,6 +179,13 @@ export const documentReaderCopy={
  en:{title:'Document reader'},
  fa:{title:'خوانش سند'},
  ps:{title:'د سند لوستنه'}
+};
+// Why uploading needs an account. fa/ps strings are UNREVIEWED pending fluent
+// human review (see docs/TRANSLATION-REVIEW.json).
+export const documentSignInCopy={
+ en:{signInTitle:'Sign in to add your documents',signInWhy:'Your documents contain personal details. The text you approve is kept private to your account, where you can come back to it or delete it. You can still browse scholarships and try the guided example without signing in.'},
+ fa:{signInTitle:'برای افزودن اسناد خود وارد شوید',signInWhy:'اسناد شما معلومات شخصی دارند. متنی که تأیید می‌کنید به‌صورت خصوصی در حساب شما نگه داشته می‌شود و می‌توانید دوباره به آن برگردید یا آن را حذف کنید. بدون ورود هم می‌توانید بورسیه‌ها را ببینید و نمونهٔ راهنما را امتحان کنید.'},
+ ps:{signInTitle:'د خپلو اسنادو د زیاتولو لپاره ننوځئ',signInWhy:'ستاسو اسناد شخصي معلومات لري. هغه متن چې تاسو یې تاییدوئ ستاسو په حساب کې خصوصي ساتل کېږي، او کولای شئ بېرته ورته راشئ یا یې ړنګ کړئ. پرته له ننوتلو هم کولای شئ بورسونه وګورئ او لارښود بېلګه وازمویئ.'}
 };
 export const libraryCopy={en:{title:'Private document library',choose:'Document',refresh:'Refresh list',open:'Open selected document',empty:'No documents saved',duplicate:'duplicate',reviewed:'Reviewed — not verified',pending:'Pending review'},fa:{title:'کتابخانهٔ اسناد خصوصی',choose:'سند',refresh:'تازه‌سازی فهرست',open:'باز کردن سند انتخاب‌شده',empty:'سندی ذخیره نشده است',duplicate:'تکراری',reviewed:'بازبینی‌شده؛ تأیید نشده',pending:'در انتظار بازبینی'},ps:{title:'د شخصي اسنادو زېرمتون',choose:'سند',refresh:'لړ تازه کول',open:'ټاکل شوی سند پرانیستل',empty:'هېڅ سند نه دی ساتل شوی',duplicate:'تکراري',reviewed:'بیاکتل شوی؛ نه دی تایید شوی',pending:'د بیاکتنې په تمه'}};
 // Document capacity (BY-24): the server caps one owner at ten documents. Show
@@ -1482,7 +1490,8 @@ export function mountDocuments(root,language='en'){
  // visible with the sign-in card.
  function createSignInActionOnce(){
   if(signInAction?.isConnected)return;
-  signInAction=mountSignInAction(language,t.privateNote,{shared:true});
+  const signInCopy=documentSignInCopy[language]??documentSignInCopy.en;
+  signInAction=mountSignInAction(language,signInCopy.signInTitle,{shared:true,why:signInCopy.signInWhy,onStart:rememberDocumentReturn});
   section.insertBefore(signInAction,stageList);
  }
  function setSignedOutView(show){
@@ -1516,11 +1525,17 @@ export function mountDocuments(root,language='en'){
  });
  workGuardCleanups.set(root,unregisterWorkGuard);
   upload.disabled=true;
- getInferenceToken().then(()=>{if(mountEpoch===identityEpoch)busy(refreshLibrary);},()=>{
+ getInferenceToken().then(()=>{if(mountEpoch!==identityEpoch)return;busy(async()=>{
+  let accepted=false;
+  try{await refreshLibrary();accepted=true;}
+  finally{if(mountEpoch===identityEpoch)returnToDocuments(section,{accepted});}
+ });},()=>{
   if(mountEpoch!==identityEpoch)return;
   // Signed-out visitors keep the public explanation and get an in-place way to
   // sign in; no local extraction is spent on a record that cannot be saved.
   requiresSignIn=true;upload.disabled=true;
+  // The card above already says this on screen; screen readers still hear it.
+  status.classList.add('sr-only');
   status.textContent=t.signInRequired;
   // A locked button says why, right where it is; the empty private library
   // has nothing to offer until the student signs in, so it waits until then.

@@ -1,3 +1,4 @@
+import {forgetDocumentReturn} from './sign-in-return.js';
 import {setCurrentAccountId} from './research-account.js';
 import {localizedNumberFormat,countOf} from './localized-number.js';
 import {onAuthChange,currentAccount,accountAction,signOut,getAccountCapability,recheckIdentity} from './auth.js';
@@ -999,6 +1000,7 @@ onAuthChange(user=>{
   resetAuthStatus();
   // Only a real sign-out clears the remembered form state (C50-02).
   if(wasSignedIn)resetAccountPanelMemory();
+  if(wasSignedIn)forgetDocumentReturn();
  }
  // The first signed-out answer changes nothing the open form shows: keep what the student already typed.
  const typing=first&&!signedIn&&[...document.querySelectorAll('#account-controls .bx-auth-form input:not([type="checkbox"])')].some(input=>input.value);

@@ -368,3 +368,20 @@
  #documents .document-delete-dialog,
  #documents .document-manual-dialog { padding: 16px; }
 }
+
+/* The card says it on screen; the status line stays for screen readers. */
+#documents [role=status].sr-only { padding: 0; border: 0; margin: -1px; }
+
+/* Signed-out upload: the heading and the reason lead the sign-in card. */
+.site #tools .workspace #documents .sign-in-action > p.sign-in-title {
+ color: var(--ink);
+ font-size: var(--text-body, 1rem);
+ font-weight: 650;
+ line-height: 1.5;
+}
+.site #tools .workspace #documents .sign-in-action > p.sign-in-why {
+ max-inline-size: 68ch;
+ color: var(--ink-2);
+ line-height: 1.65;
+}
+#documents > h2[tabindex="-1"] { scroll-margin-block-start: 96px; }

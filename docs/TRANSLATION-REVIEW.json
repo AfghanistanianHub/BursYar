@@ -4728,6 +4728,24 @@
       "ps": "د پاڼې {page} متن ستاسو په لاسي متن بدل شو. تر ساتلو مخکې یې له اصلي پاڼې سره پرتله کړئ.",
       "status": "PENDING",
       "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "signInTitle",
+      "en": "Sign in to add your documents",
+      "fa": "برای افزودن اسناد خود وارد شوید",
+      "ps": "د خپلو اسنادو د زیاتولو لپاره ننوځئ",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "signInWhy",
+      "en": "Your documents contain personal details. The text you approve is kept private to your account, where you can come back to it or delete it. You can still browse scholarships and try the guided example without signing in.",
+      "fa": "اسناد شما معلومات شخصی دارند. متنی که تأیید می‌کنید به‌صورت خصوصی در حساب شما نگه داشته می‌شود و می‌توانید دوباره به آن برگردید یا آن را حذف کنید. بدون ورود هم می‌توانید بورسیه‌ها را ببینید و نمونهٔ راهنما را امتحان کنید.",
+      "ps": "ستاسو اسناد شخصي معلومات لري. هغه متن چې تاسو یې تاییدوئ ستاسو په حساب کې خصوصي ساتل کېږي، او کولای شئ بېرته ورته راشئ یا یې ړنګ کړئ. پرته له ننوتلو هم کولای شئ بورسونه وګورئ او لارښود بېلګه وازمویئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
     }
   ],
   "checks": [

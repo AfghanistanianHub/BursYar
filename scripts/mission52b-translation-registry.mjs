@@ -37,7 +37,7 @@ const modules = {
   'src/auth-copy.js': ['authCopy'],
   'src/auth-status.js': ['authStatusCopy'],
   'src/dashboard-copy.js': ['dashboardCopy', 'requirementStateCopy'],
-  'src/documents.js': ['documentsCopy', 'documentReaderCopy', 'libraryCopy', 'mappingCopy'],
+  'src/documents.js': ['documentsCopy', 'documentReaderCopy', 'documentSignInCopy', 'libraryCopy', 'mappingCopy'],
   'src/research-copy.js': ['researchCopy'],
   'src/home-copy.js': ['homeCopy'],
   'src/analyzer.js': ['analyzerCopy', 'analyzerCoverage', 'analyzerNoCriteria', 'analyzerInventoryLabels', 'analyzerOxfordNotice'],

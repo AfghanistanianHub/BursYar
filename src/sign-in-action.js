@@ -32,7 +32,9 @@ export function settleSharedSignIn(){
  }
  for(const nodes of groups.values())nodes.forEach((node,index)=>node.classList.toggle('sign-in-action--compact',index>0));
 }
-export function mountSignInAction(language='en',noteText,{shared=false}={}){
+// `why` adds the reason an account is needed under the first line. `onStart` runs
+// when the student chooses either way of signing in from this panel.
+export function mountSignInAction(language='en',noteText,{shared=false,why='',onStart}={}){
  const t=signInActionCopy[language]??signInActionCopy.en;
  const wrap=document.createElement('div');wrap.className='sign-in-action';
  const hostStatus=authHostStatus();
@@ -75,6 +77,8 @@ export function mountSignInAction(language='en',noteText,{shared=false}={}){
   setTimeout(settleWhenPlaced,0);
  }
  const note=document.createElement('p');note.textContent=noteText??t.note;
+ const reason=why?document.createElement('p'):null;
+ if(reason){note.className='sign-in-title';reason.className='sign-in-why';reason.textContent=why;}
  const keepLabel=document.createElement('label');keepLabel.className='sign-in-keep';
  const keep=document.createElement('input');keep.type='checkbox';keep.checked=keepSignedIn();
  const keepText=document.createElement('span');keepText.textContent=t.keepSignedIn;
@@ -100,12 +104,13 @@ export function mountSignInAction(language='en',noteText,{shared=false}={}){
   if(!account)return;
   // The document's outside-click handler would immediately close this dialog.
   event.stopPropagation();
+  onStart?.();
   account.open=true;
  });
  // Async collision recovery opens after the click event has finished, so the
  // outside-click handler cannot close the dialog opened inside the catch.
  const openAccountDialog=()=>setTimeout(()=>{const account=document.querySelector('.site details.account');if(account&&!account.open)account.open=true;},0);
- wrap.append(note,keepLabel,button,useEmail,status,enrolment);
+ wrap.append(note,...(reason?[reason]:[]),keepLabel,button,useEmail,status,enrolment);
  if(!hostStatus.available)showHostNotice();
  async function verify(){
   status.textContent=t.checking;
@@ -130,6 +135,7 @@ export function mountSignInAction(language='en',noteText,{shared=false}={}){
  button.addEventListener('click',async()=>{
   if(!authHostStatus().available){showHostNotice();return;}
   button.disabled=true;status.textContent=t.busy;
+  onStart?.();
   try{
    setKeepSignedIn(keep.checked);
    const mode=await withTimeout(signIn(),AUTH_ACTION_TIMEOUT_MS);

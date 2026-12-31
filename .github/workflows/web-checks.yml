@@ -156,6 +156,8 @@ jobs:
       # Mission 52B: auth error placement, navigation notice clearing, 
       # long-email isolation and long-email RTL geometry in EN/FA/PS.
       - run: npm run test:mission52b-auth
+      # Signed-out upload prompt, its reason, and the return to documents.
+      - run: npm run test:signed-out-upload
       - run: npm run test:auth-linking
       - run: npm run test:auth-feedback
       # The browser auth suite signs in, verifies and switches accounts through
