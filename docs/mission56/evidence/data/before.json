@@ -1,0 +1,997 @@
+{
+ "rows": [
+  {
+   "field": "Source address",
+   "width": 390,
+   "normal": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,255,255)",
+    "outside": "rgb(245,242,236)",
+    "rin": 1.68,
+    "rout": 1.5
+   },
+   "hover": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,255,255)",
+    "outside": "rgb(245,242,236)",
+    "rin": 1.68,
+    "rout": 1.5
+   },
+   "focus": {
+    "border": "rgb(49, 88, 216)",
+    "inside": "rgb(255,255,255)",
+    "outside": "rgb(245,242,236)",
+    "rin": 5.97,
+    "rout": 5.34
+   },
+   "invalid": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,255,255)",
+    "outside": "rgb(245,242,236)",
+    "rin": 1.68,
+    "rout": 1.5
+   }
+  },
+  {
+   "field": "Scholarship search",
+   "width": 390,
+   "normal": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(254,253,251)",
+    "rin": 1.66,
+    "rout": 1.65
+   },
+   "hover": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(254,253,251)",
+    "rin": 1.66,
+    "rout": 1.65
+   },
+   "focus": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(254,253,251)",
+    "rin": 1.66,
+    "rout": 1.65
+   },
+   "invalid": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(254,253,251)",
+    "rin": 1.66,
+    "rout": 1.65
+   }
+  },
+  {
+   "field": "Scholarship filter (select)",
+   "width": 390,
+   "normal": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   },
+   "hover": {
+    "border": "rgb(97, 109, 120)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 5.25,
+    "rout": 5.25
+   },
+   "focus": {
+    "border": "rgb(22, 48, 79)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 13.26,
+    "rout": 13.26
+   },
+   "invalid": {
+    "border": "rgb(150, 57, 43)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 7.14,
+    "rout": 7.14
+   }
+  },
+  {
+   "field": "Account email",
+   "width": 390,
+   "normal": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   },
+   "hover": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   },
+   "focus": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   },
+   "invalid": {
+    "border": "rgb(150, 57, 43)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 7.14,
+    "rout": 7.14
+   }
+  },
+  {
+   "field": "Account password",
+   "width": 390,
+   "normal": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   },
+   "hover": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   },
+   "focus": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   },
+   "invalid": {
+    "border": "rgb(150, 57, 43)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 7.14,
+    "rout": 7.14
+   }
+  },
+  {
+   "field": "Upload control",
+   "width": 390,
+   "normal": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,255,255)",
+    "rin": 1.66,
+    "rout": 1.68
+   },
+   "hover": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,255,255)",
+    "rin": 1.66,
+    "rout": 1.68
+   },
+   "focus": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,255,255)",
+    "rin": 1.66,
+    "rout": 1.68
+   },
+   "invalid": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,255,255)",
+    "rin": 1.66,
+    "rout": 1.68
+   }
+  },
+  {
+   "field": "Pasted text (textarea)",
+   "width": 390,
+   "normal": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(254,253,251)",
+    "rin": 1.66,
+    "rout": 1.65
+   },
+   "hover": {
+    "border": "rgb(97, 109, 120)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(254,253,251)",
+    "rin": 5.25,
+    "rout": 5.21
+   },
+   "focus": {
+    "border": "rgb(22, 48, 79)",
+    "inside": "rgb(255,255,255)",
+    "outside": "rgb(254,253,251)",
+    "rin": 13.38,
+    "rout": 13.16
+   },
+   "invalid": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(254,253,251)",
+    "rin": 1.66,
+    "rout": 1.65
+   }
+  },
+  {
+   "field": "OCR language (select)",
+   "width": 390,
+   "normal": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,255,255)",
+    "rin": 1.66,
+    "rout": 1.68
+   },
+   "hover": {
+    "border": "rgb(97, 109, 120)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,255,255)",
+    "rin": 5.25,
+    "rout": 5.29
+   },
+   "focus": {
+    "border": "rgb(22, 48, 79)",
+    "inside": "rgb(255,255,255)",
+    "outside": "rgb(255,255,255)",
+    "rin": 13.38,
+    "rout": 13.38
+   },
+   "invalid": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,255,255)",
+    "rin": 1.66,
+    "rout": 1.68
+   }
+  },
+  {
+   "field": "Profile field",
+   "width": 390,
+   "normal": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   },
+   "hover": {
+    "border": "rgb(97, 109, 120)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 5.25,
+    "rout": 5.25
+   },
+   "focus": {
+    "border": "rgb(22, 48, 79)",
+    "inside": "rgb(255,255,255)",
+    "outside": "rgb(255,254,251)",
+    "rin": 13.38,
+    "rout": 13.26
+   },
+   "invalid": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   }
+  },
+  {
+   "field": "Account email",
+   "width": 1440,
+   "normal": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   },
+   "hover": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   },
+   "focus": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   },
+   "invalid": {
+    "border": "rgb(150, 57, 43)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 7.14,
+    "rout": 7.14
+   }
+  },
+  {
+   "field": "Scholarship search",
+   "width": 1440,
+   "normal": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(254,253,251)",
+    "rin": 1.66,
+    "rout": 1.65
+   },
+   "hover": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(254,253,251)",
+    "rin": 1.66,
+    "rout": 1.65
+   },
+   "focus": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(254,253,251)",
+    "rin": 1.66,
+    "rout": 1.65
+   },
+   "invalid": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(254,253,251)",
+    "rin": 1.66,
+    "rout": 1.65
+   }
+  },
+  {
+   "field": "Account password",
+   "width": 1440,
+   "normal": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   },
+   "hover": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   },
+   "focus": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   },
+   "invalid": {
+    "border": "rgb(150, 57, 43)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 7.14,
+    "rout": 7.14
+   }
+  },
+  {
+   "field": "Dashboard account name",
+   "width": 390,
+   "normal": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   },
+   "hover": {
+    "border": "rgb(97, 109, 120)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 5.25,
+    "rout": 5.25
+   },
+   "focus": {
+    "border": "rgb(22, 48, 79)",
+    "inside": "rgb(255,255,255)",
+    "outside": "rgb(255,254,251)",
+    "rin": 13.38,
+    "rout": 13.26
+   },
+   "invalid": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   }
+  },
+  {
+   "field": "Source address",
+   "width": 1440,
+   "normal": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,255,255)",
+    "outside": "rgb(245,242,236)",
+    "rin": 1.68,
+    "rout": 1.5
+   },
+   "hover": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,255,255)",
+    "outside": "rgb(245,242,236)",
+    "rin": 1.68,
+    "rout": 1.5
+   },
+   "focus": {
+    "border": "rgb(49, 88, 216)",
+    "inside": "rgb(255,255,255)",
+    "outside": "rgb(245,242,236)",
+    "rin": 5.97,
+    "rout": 5.34
+   },
+   "invalid": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,255,255)",
+    "outside": "rgb(245,242,236)",
+    "rin": 1.68,
+    "rout": 1.5
+   }
+  },
+  {
+   "field": "Upload control",
+   "width": 1440,
+   "normal": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,255,255)",
+    "rin": 1.66,
+    "rout": 1.68
+   },
+   "hover": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,255,255)",
+    "rin": 1.66,
+    "rout": 1.68
+   },
+   "focus": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,255,255)",
+    "rin": 1.66,
+    "rout": 1.68
+   },
+   "invalid": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,255,255)",
+    "rin": 1.66,
+    "rout": 1.68
+   }
+  },
+  {
+   "field": "OCR language (select)",
+   "width": 1440,
+   "normal": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,255,255)",
+    "rin": 1.66,
+    "rout": 1.68
+   },
+   "hover": {
+    "border": "rgb(97, 109, 120)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,255,255)",
+    "rin": 5.25,
+    "rout": 5.29
+   },
+   "focus": {
+    "border": "rgb(22, 48, 79)",
+    "inside": "rgb(255,255,255)",
+    "outside": "rgb(255,255,255)",
+    "rin": 13.38,
+    "rout": 13.38
+   },
+   "invalid": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,255,255)",
+    "rin": 1.66,
+    "rout": 1.68
+   }
+  },
+  {
+   "field": "Pasted text (textarea)",
+   "width": 1440,
+   "normal": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(254,253,251)",
+    "rin": 1.66,
+    "rout": 1.65
+   },
+   "hover": {
+    "border": "rgb(97, 109, 120)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(254,253,251)",
+    "rin": 5.25,
+    "rout": 5.21
+   },
+   "focus": {
+    "border": "rgb(22, 48, 79)",
+    "inside": "rgb(255,255,255)",
+    "outside": "rgb(254,253,251)",
+    "rin": 13.38,
+    "rout": 13.16
+   },
+   "invalid": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(254,253,251)",
+    "rin": 1.66,
+    "rout": 1.65
+   }
+  },
+  {
+   "field": "Profile field",
+   "width": 1440,
+   "normal": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   },
+   "hover": {
+    "border": "rgb(97, 109, 120)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 5.25,
+    "rout": 5.25
+   },
+   "focus": {
+    "border": "rgb(22, 48, 79)",
+    "inside": "rgb(255,255,255)",
+    "outside": "rgb(255,254,251)",
+    "rin": 13.38,
+    "rout": 13.26
+   },
+   "invalid": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   }
+  },
+  {
+   "field": "Dashboard account name",
+   "width": 1440,
+   "normal": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   },
+   "hover": {
+    "border": "rgb(97, 109, 120)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 5.25,
+    "rout": 5.25
+   },
+   "focus": {
+    "border": "rgb(22, 48, 79)",
+    "inside": "rgb(255,255,255)",
+    "outside": "rgb(255,254,251)",
+    "rin": 13.38,
+    "rout": 13.26
+   },
+   "invalid": {
+    "border": "rgb(207, 199, 184)",
+    "inside": "rgb(255,254,251)",
+    "outside": "rgb(255,254,251)",
+    "rin": 1.66,
+    "rout": 1.66
+   }
+  },
+  {
+   "field": "Scholarship filter (select)",
+   "width": 1440,
+   "ERR": "locator.waitFor: Timeout 9000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#research-filter-drawer select, #resear"
+  },
+  {
+   "field": "Source text (textarea)",
+   "width": 390,
+   "ERR": "locator.hover: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('textarea').visible().first()\u001b[22m\n\u001b[2m  "
+  },
+  {
+   "field": "Source text (textarea)",
+   "width": 1440,
+   "ERR": "locator.hover: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('textarea').visible().first()\u001b[22m\n\u001b[2m  "
+  }
+ ],
+ "ch": [
+  {
+   "lang": "en",
+   "width": 320,
+   "i": 1,
+   "t": "Profile",
+   "isChapter": true,
+   "cut": 0,
+   "y": 651
+  },
+  {
+   "lang": "en",
+   "width": 320,
+   "i": 2,
+   "t": "Requirements",
+   "isChapter": true,
+   "cut": 0,
+   "y": 651
+  },
+  {
+   "lang": "en",
+   "width": 320,
+   "i": 3,
+   "t": "Clarity",
+   "isChapter": true,
+   "cut": 17,
+   "y": 651
+  },
+  {
+   "lang": "en",
+   "width": 320,
+   "i": 4,
+   "t": "Evidence",
+   "isChapter": true,
+   "cut": 0,
+   "y": 651
+  },
+  {
+   "lang": "en",
+   "width": 320,
+   "i": 5,
+   "t": "Uncertainty",
+   "isChapter": true,
+   "cut": 30,
+   "y": 651
+  },
+  {
+   "lang": "en",
+   "width": 320,
+   "i": 6,
+   "t": "Next steps",
+   "isChapter": true,
+   "cut": 0,
+   "y": 651
+  },
+  {
+   "lang": "en",
+   "width": 390,
+   "i": 1,
+   "t": "Profile",
+   "isChapter": true,
+   "cut": 0,
+   "y": 562
+  },
+  {
+   "lang": "fa",
+   "width": 320,
+   "i": 1,
+   "t": "پروفایل",
+   "isChapter": true,
+   "cut": 0,
+   "y": 594
+  },
+  {
+   "lang": "en",
+   "width": 390,
+   "i": 2,
+   "t": "Requirements",
+   "isChapter": true,
+   "cut": 0,
+   "y": 562
+  },
+  {
+   "lang": "fa",
+   "width": 320,
+   "i": 2,
+   "t": "شرایط",
+   "isChapter": true,
+   "cut": 0,
+   "y": 594
+  },
+  {
+   "lang": "en",
+   "width": 390,
+   "i": 3,
+   "t": "Clarity",
+   "isChapter": true,
+   "cut": 0,
+   "y": 562
+  },
+  {
+   "lang": "fa",
+   "width": 320,
+   "i": 3,
+   "t": "شفافیت",
+   "isChapter": true,
+   "cut": 0,
+   "y": 594
+  },
+  {
+   "lang": "fa",
+   "width": 390,
+   "i": 1,
+   "t": "پروفایل",
+   "isChapter": true,
+   "cut": 0,
+   "y": 581
+  },
+  {
+   "lang": "en",
+   "width": 390,
+   "i": 4,
+   "t": "Evidence",
+   "isChapter": true,
+   "cut": 50,
+   "y": 562
+  },
+  {
+   "lang": "fa",
+   "width": 320,
+   "i": 4,
+   "t": "شواهد",
+   "isChapter": true,
+   "cut": 25,
+   "y": 594
+  },
+  {
+   "lang": "fa",
+   "width": 390,
+   "i": 2,
+   "t": "شرایط",
+   "isChapter": true,
+   "cut": 0,
+   "y": 581
+  },
+  {
+   "lang": "en",
+   "width": 390,
+   "i": 5,
+   "t": "Uncertainty",
+   "isChapter": true,
+   "cut": 0,
+   "y": 562
+  },
+  {
+   "lang": "fa",
+   "width": 320,
+   "i": 5,
+   "t": "ابهام",
+   "isChapter": true,
+   "cut": 0,
+   "y": 594
+  },
+  {
+   "lang": "fa",
+   "width": 390,
+   "i": 3,
+   "t": "شفافیت",
+   "isChapter": true,
+   "cut": 0,
+   "y": 581
+  },
+  {
+   "lang": "en",
+   "width": 390,
+   "i": 6,
+   "t": "Next steps",
+   "isChapter": true,
+   "cut": 0,
+   "y": 562
+  },
+  {
+   "lang": "fa",
+   "width": 320,
+   "i": 6,
+   "t": "گام بعدی",
+   "isChapter": true,
+   "cut": 0,
+   "y": 594
+  },
+  {
+   "lang": "fa",
+   "width": 390,
+   "i": 4,
+   "t": "شواهد",
+   "isChapter": true,
+   "cut": 0,
+   "y": 581
+  },
+  {
+   "lang": "fa",
+   "width": 390,
+   "i": 5,
+   "t": "ابهام",
+   "isChapter": true,
+   "cut": 1,
+   "y": 581
+  },
+  {
+   "lang": "fa",
+   "width": 390,
+   "i": 6,
+   "t": "گام بعدی",
+   "isChapter": true,
+   "cut": 0,
+   "y": 581
+  },
+  {
+   "lang": "ps",
+   "width": 390,
+   "i": 1,
+   "t": "پروفایل",
+   "isChapter": true,
+   "cut": 0,
+   "y": 570
+  },
+  {
+   "lang": "ps",
+   "width": 320,
+   "i": 1,
+   "t": "پروفایل",
+   "isChapter": true,
+   "cut": 0,
+   "y": 566
+  },
+  {
+   "lang": "ps",
+   "width": 390,
+   "i": 2,
+   "t": "شرطونه",
+   "isChapter": true,
+   "cut": 0,
+   "y": 570
+  },
+  {
+   "lang": "ps",
+   "width": 320,
+   "i": 2,
+   "t": "شرطونه",
+   "isChapter": true,
+   "cut": 0,
+   "y": 566
+  },
+  {
+   "lang": "ps",
+   "width": 390,
+   "i": 3,
+   "t": "روڼتیا",
+   "isChapter": true,
+   "cut": 0,
+   "y": 570
+  },
+  {
+   "lang": "ps",
+   "width": 320,
+   "i": 3,
+   "t": "روڼتیا",
+   "isChapter": true,
+   "cut": 0,
+   "y": 566
+  },
+  {
+   "lang": "ps",
+   "width": 320,
+   "i": 4,
+   "t": "شواهد",
+   "isChapter": true,
+   "cut": 44,
+   "y": 566
+  },
+  {
+   "lang": "ps",
+   "width": 390,
+   "i": 4,
+   "t": "شواهد",
+   "isChapter": true,
+   "cut": 0,
+   "y": 570
+  },
+  {
+   "lang": "ps",
+   "width": 320,
+   "i": 5,
+   "t": "ناڅرګندتیا",
+   "isChapter": true,
+   "cut": 0,
+   "y": 566
+  },
+  {
+   "lang": "ps",
+   "width": 390,
+   "i": 5,
+   "t": "ناڅرګندتیا",
+   "isChapter": true,
+   "cut": 60,
+   "y": 570
+  },
+  {
+   "lang": "ps",
+   "width": 320,
+   "i": 6,
+   "t": "راتلونکی ګام",
+   "isChapter": true,
+   "cut": 15,
+   "y": 566
+  },
+  {
+   "lang": "ps",
+   "width": 390,
+   "i": 6,
+   "t": "راتلونکی ګام",
+   "isChapter": true,
+   "cut": 0,
+   "y": 570
+  }
+ ],
+ "fc": [
+  {
+   "n": "find",
+   "s": "off",
+   "outline": "none 3px rgb(0, 0, 0)",
+   "offset": "0px",
+   "shadow": "none"
+  },
+  {
+   "n": "find",
+   "s": "on",
+   "outline": "none 3px rgba(5, 0, 73, 0.8)",
+   "offset": "3px",
+   "shadow": "none"
+  },
+  {
+   "n": "check",
+   "s": "off",
+   "outline": "none 3px rgb(0, 0, 0)",
+   "offset": "0px",
+   "shadow": "none"
+  },
+  {
+   "n": "check",
+   "s": "on",
+   "outline": "none 3px rgba(5, 0, 73, 0.8)",
+   "offset": "3px",
+   "shadow": "none"
+  },
+  {
+   "n": "documents",
+   "s": "off",
+   "outline": "none 3px rgb(0, 0, 0)",
+   "offset": "0px",
+   "shadow": "none"
+  },
+  {
+   "n": "documents",
+   "s": "on",
+   "outline": "none 3px rgba(5, 0, 73, 0.8)",
+   "offset": "3px",
+   "shadow": "none"
+  }
+ ]
+}

@@ -1,0 +1,390 @@
+{
+ "story-207": [
+  {
+   "t": "پروفایل",
+   "text": [
+    307,
+    346
+   ],
+   "count": [
+    20,
+    43
+   ],
+   "strip": [
+    51,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "شرایط",
+   "text": [
+    246,
+    278
+   ],
+   "count": [
+    20,
+    43
+   ],
+   "strip": [
+    51,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "شفافیت",
+   "text": [
+    174,
+    217
+   ],
+   "count": [
+    20,
+    43
+   ],
+   "strip": [
+    51,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "شواهد",
+   "text": [
+    109,
+    145
+   ],
+   "count": [
+    20,
+    43
+   ],
+   "strip": [
+    51,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "ابهام",
+   "text": [
+    54,
+    80
+   ],
+   "count": [
+    20,
+    43
+   ],
+   "strip": [
+    51,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "گام بعدی",
+   "text": [
+    75,
+    123
+   ],
+   "count": [
+    20,
+    43
+   ],
+   "strip": [
+    51,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  }
+ ],
+ "story-cand": [
+  {
+   "t": "پروفایل",
+   "text": [
+    307,
+    346
+   ],
+   "count": [
+    20,
+    35
+   ],
+   "strip": [
+    43,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "شرایط",
+   "text": [
+    246,
+    278
+   ],
+   "count": [
+    20,
+    35
+   ],
+   "strip": [
+    43,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "شفافیت",
+   "text": [
+    174,
+    217
+   ],
+   "count": [
+    20,
+    35
+   ],
+   "strip": [
+    43,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "شواهد",
+   "text": [
+    109,
+    145
+   ],
+   "count": [
+    20,
+    35
+   ],
+   "strip": [
+    43,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "ابهام",
+   "text": [
+    54,
+    80
+   ],
+   "count": [
+    20,
+    35
+   ],
+   "strip": [
+    43,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "گام بعدی",
+   "text": [
+    67,
+    115
+   ],
+   "count": [
+    20,
+    35
+   ],
+   "strip": [
+    43,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  }
+ ],
+ "story-208": [
+  {
+   "t": "پروفایل",
+   "text": [
+    307,
+    346
+   ],
+   "count": [
+    20,
+    35
+   ],
+   "strip": [
+    43,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "شرایط",
+   "text": [
+    246,
+    278
+   ],
+   "count": [
+    20,
+    35
+   ],
+   "strip": [
+    43,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "شفافیت",
+   "text": [
+    174,
+    217
+   ],
+   "count": [
+    20,
+    35
+   ],
+   "strip": [
+    43,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "شواهد",
+   "text": [
+    109,
+    145
+   ],
+   "count": [
+    20,
+    35
+   ],
+   "strip": [
+    43,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "ابهام",
+   "text": [
+    54,
+    80
+   ],
+   "count": [
+    20,
+    35
+   ],
+   "strip": [
+    43,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "گام بعدی",
+   "text": [
+    67,
+    115
+   ],
+   "count": [
+    20,
+    35
+   ],
+   "strip": [
+    43,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  }
+ ],
+ "p207-dashboard": {
+  "vis": true,
+  "overflow": 0,
+  "t24": [],
+  "ui": [
+   "20.66 fill 1.10 rgba(0, 0, 0, 0)"
+  ],
+  "er": []
+ },
+ "p207-documents": {
+  "vis": true,
+  "overflow": 0,
+  "t24": [],
+  "ui": [
+   "20.66 fill 1.10 rgba(0, 0, 0, 0)",
+   "1.68 fill 1.01 rgb(207, 199, 184)",
+   "1.66 fill 1.00 rgb(207, 199, 184)"
+  ],
+  "er": []
+ },
+ "p207-account": {
+  "vis": true,
+  "overflow": 0,
+  "t24": [],
+  "ui": [
+   "20.66 fill 1.10 rgba(0, 0, 0, 0)",
+   "1.66 fill 1.00 rgb(207, 199, 184)"
+  ],
+  "er": []
+ },
+ "selfc-390": [
+  [
+   "none",
+   "none",
+   "rgb(0, 0, 0)"
+  ],
+  [
+   "none",
+   "none",
+   "rgba(5, 0, 73, 0.8)"
+  ]
+ ],
+ "selfc-1440": [
+  [
+   "none",
+   "none",
+   "rgb(0, 0, 0)"
+  ],
+  [
+   "none",
+   "none",
+   "rgba(5, 0, 73, 0.8)"
+  ]
+ ],
+ "review-390": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "small": [],
+  "axe": [],
+  "heads": "123332333",
+  "skips": [],
+  "err": [],
+  "h": 8368
+ },
+ "review-1440": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "small": [],
+  "axe": [],
+  "heads": "123332333",
+  "skips": [],
+  "err": [],
+  "h": 6970
+ }
+}

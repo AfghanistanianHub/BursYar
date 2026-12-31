@@ -1,0 +1,614 @@
+{
+ "build": "208",
+ "lang": "en",
+ "find390": {
+  "cards": 13,
+  "emptyCautions": 11,
+  "visibleEmpty": 11,
+  "h": 18,
+  "css": [
+   "grid",
+   "9px 12px",
+   "rgb(247, 238, 214)",
+   "3px solid rgb(125, 91, 28)"
+  ],
+  "search": "rgb(207, 199, 184)",
+  "skips": [
+   "1>3@1"
+  ],
+  "overflow": 0,
+  "ui": [
+   "20.66 fill 1.10 rgba(0, 0, 0, 0)",
+   "1.65 fill 1.01 rgb(207, 199, 184)"
+  ],
+  "t24": []
+ },
+ "home1440": {
+  "index": {
+   "t": "1 of 4",
+   "paintedLTR": [
+    "1",
+    "of",
+    "4"
+   ],
+   "dir": "ltr",
+   "fs": "12px",
+   "hidden": true
+  },
+  "story": {
+   "t": "1 of 6",
+   "paintedLTR": [
+    "1",
+    "of",
+    "6"
+   ],
+   "dir": "ltr",
+   "fs": "12px",
+   "hidden": true
+  },
+  "storyOverlapsLink": [],
+  "overflow": 0,
+  "small": [
+   ".hero-copy>p.bx-eyebrow|11.0",
+   ".bx-walk-step-copy>span.bx-walk-index|11.0",
+   "p.bx-eyebrow|11.0"
+  ],
+  "logo": [
+   ".header>a.logo 117x34"
+  ]
+ },
+ "find1440": {
+  "cards": 13,
+  "emptyCautions": 11,
+  "visibleEmpty": 11,
+  "h": 18,
+  "css": [
+   "grid",
+   "9px 12px",
+   "rgb(247, 238, 214)",
+   "3px solid rgb(125, 91, 28)"
+  ],
+  "search": "rgb(207, 199, 184)",
+  "skips": [
+   "1>3@1"
+  ],
+  "overflow": 0,
+  "ui": [
+   "20.66 fill 1.10 rgba(0, 0, 0, 0)",
+   "1.65 fill 1.01 rgb(207, 199, 184)",
+   "1.66 fill 1.00 rgb(207, 199, 184)"
+  ],
+  "t24": []
+ },
+ "home390": {
+  "index": {
+   "t": "1 of 4",
+   "paintedLTR": [
+    "1",
+    "of",
+    "4"
+   ],
+   "dir": "ltr",
+   "fs": "12px",
+   "hidden": true
+  },
+  "story": {
+   "t": "1 of 6",
+   "paintedLTR": [
+    "1",
+    "of",
+    "6"
+   ],
+   "dir": "ltr",
+   "fs": "8px",
+   "hidden": true
+  },
+  "storyOverlapsLink": [
+   "Evidence"
+  ],
+  "overflow": 0,
+  "small": [
+   ".hero-copy>p.bx-eyebrow|11.0",
+   ".bx-walk-step-copy>span.bx-walk-index|11.0",
+   "p.bx-eyebrow|11.0"
+  ],
+  "logo": [
+   ".header>a.logo 93x30"
+  ],
+  "text200": [
+   3,
+   [
+    ".v0-system-column>h4|Requirements",
+    "p.editorial-research-disclaimer|Research leads, not verified o"
+   ]
+  ]
+ },
+ "prepare": {
+  "390": {
+   "m": [
+    {
+     "t": "Profile and documents",
+     "l": 20,
+     "rt": 370,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 35
+    },
+    {
+     "t": "Advanced reading settings",
+     "l": 62,
+     "rt": 328,
+     "pad": "14px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    },
+    {
+     "t": "Paste educational text inste",
+     "l": 62,
+     "rt": 328,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    },
+    {
+     "t": "Supported text format",
+     "l": 45,
+     "rt": 345,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    },
+    {
+     "t": "More details (optional)",
+     "l": 45,
+     "rt": 345,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    },
+    {
+     "t": "Oxford Clarendon context (op",
+     "l": 45,
+     "rt": 345,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    },
+    {
+     "t": "Step-by-step guidance",
+     "l": 33,
+     "rt": 357,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    },
+    {
+     "t": "Guided example (fictional da",
+     "l": 35,
+     "rt": 357,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    },
+    {
+     "t": "Analyse an official source",
+     "l": 33,
+     "rt": 357,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    },
+    {
+     "t": "PathFinder · Your next actio",
+     "l": 33,
+     "rt": 357,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    },
+    {
+     "t": "View pathway map",
+     "l": 58,
+     "rt": 332,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    },
+    {
+     "t": "Scholarship catalogue and re",
+     "l": 33,
+     "rt": 357,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 82
+    }
+   ],
+   "lab": [
+    "LanguageEnglishدریپښتو|13px|600|0.26px",
+    "Keep me signed in on this |13px|500|normal",
+    "Educational document (TXT/|21.06px|600|0.4212px",
+    "OCR language (for scans an|13px|600|0.26px",
+    "Pages to extract (PDF only|13px|600|0.26px",
+    "Standard (faster)|13px|500|0.26px",
+    "High accuracy (slower, ext|13px|500|0.26px",
+    "Automatic|13px|500|0.26px",
+    "Use less memory (older pho|13px|500|0.26px",
+    "Educational document text|13px|600|0.26px",
+    "I agree that BursYar may s|13px|600|0.26px",
+    "Highest degree|13px|600|0.26px",
+    "Intended study level|13px|600|0.26px",
+    "Academic history (institut|13px|600|0.26px"
+   ],
+   "cb": [
+    {
+     "id": "",
+     "labels": 1,
+     "label": [
+      324,
+      62
+     ]
+    },
+    {
+     "id": "document-consent",
+     "labels": 1,
+     "label": [
+      282,
+      64
+     ]
+    },
+    {
+     "id": "profile-consent",
+     "labels": 1,
+     "label": [
+      316,
+      43
+     ]
+    },
+    {
+     "id": "academic-consent",
+     "labels": 1,
+     "label": [
+      316,
+      43
+     ]
+    }
+   ]
+  },
+  "1440": {
+   "m": [
+    {
+     "t": "Profile and documents",
+     "l": 156,
+     "rt": 1284,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 39
+    },
+    {
+     "t": "Advanced reading settings",
+     "l": 206,
+     "rt": 1234,
+     "pad": "14px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    },
+    {
+     "t": "Paste educational text inste",
+     "l": 206,
+     "rt": 1234,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    },
+    {
+     "t": "Supported text format",
+     "l": 181,
+     "rt": 1259,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    },
+    {
+     "t": "More details (optional)",
+     "l": 181,
+     "rt": 1259,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    },
+    {
+     "t": "Oxford Clarendon context (op",
+     "l": 181,
+     "rt": 1259,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    },
+    {
+     "t": "Step-by-step guidance",
+     "l": 181,
+     "rt": 1259,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    },
+    {
+     "t": "Guided example (fictional da",
+     "l": 183,
+     "rt": 1259,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    },
+    {
+     "t": "Analyse an official source",
+     "l": 181,
+     "rt": 1259,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    },
+    {
+     "t": "PathFinder · Your next actio",
+     "l": 181,
+     "rt": 1259,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    },
+    {
+     "t": "View pathway map",
+     "l": 206,
+     "rt": 1234,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    },
+    {
+     "t": "Scholarship catalogue and re",
+     "l": 181,
+     "rt": 1259,
+     "pad": "0px",
+     "mb": "0px",
+     "bd": "0px",
+     "h": 57
+    }
+   ],
+   "lab": [
+    "LanguageEnglishدریپښتو|13px|600|0.26px",
+    "Keep me signed in on this |13px|500|normal",
+    "Educational document (TXT/|13px|600|0.26px",
+    "OCR language (for scans an|13px|600|0.26px",
+    "Pages to extract (PDF only|13px|600|0.26px",
+    "Standard (faster)|13px|500|0.26px",
+    "High accuracy (slower, ext|13px|500|0.26px",
+    "Automatic|13px|500|0.26px",
+    "Use less memory (older pho|13px|500|0.26px",
+    "Educational document text|13px|600|0.26px",
+    "I agree that BursYar may s|13px|600|0.26px",
+    "Highest degree|13px|600|0.26px",
+    "Intended study level|13px|600|0.26px",
+    "Academic history (institut|13px|600|0.26px"
+   ],
+   "cb": [
+    {
+     "id": "",
+     "labels": 1,
+     "label": [
+      1094,
+      48
+     ]
+    },
+    {
+     "id": "document-consent",
+     "labels": 1,
+     "label": [
+      1044,
+      21
+     ]
+    },
+    {
+     "id": "profile-consent",
+     "labels": 1,
+     "label": [
+      1094,
+      21
+     ]
+    },
+    {
+     "id": "academic-consent",
+     "labels": 1,
+     "label": [
+      542,
+      21
+     ]
+    }
+   ]
+  }
+ },
+ "forced": {
+  "find": {
+   "off": [
+    "none",
+    "3px",
+    "rgb(0, 0, 0)",
+    "none",
+    "rgb(0, 0, 0)"
+   ],
+   "on": [
+    "none",
+    "3px",
+    "rgba(5, 0, 73, 0.8)",
+    "none",
+    "rgba(5, 0, 73, 0.8)"
+   ]
+  },
+  "check": {
+   "off": [
+    "none",
+    "3px",
+    "rgb(0, 0, 0)",
+    "none",
+    "rgb(0, 0, 0)"
+   ],
+   "on": [
+    "none",
+    "3px",
+    "rgba(5, 0, 73, 0.8)",
+    "none",
+    "rgba(5, 0, 73, 0.8)"
+   ]
+  }
+ },
+ "dash": {
+  "dashboard390": {
+   "sticky": [
+    [
+     "skip-link",
+     "fixed",
+     -64,
+     43
+    ],
+    [
+     "dashboard-nav",
+     "fixed",
+     737,
+     107
+    ]
+   ],
+   "t24": [
+    ".dashboard-section-head>a.dashboard-text-link 107x21"
+   ],
+   "overflow": 0,
+   "partlyHidden": [],
+   "fullyHidden": []
+  },
+  "account390": {
+   "sticky": [
+    [
+     "skip-link",
+     "fixed",
+     -64,
+     43
+    ],
+    [
+     "dashboard-nav",
+     "fixed",
+     737,
+     107
+    ]
+   ],
+   "t24": [],
+   "overflow": 0,
+   "partlyHidden": [],
+   "fullyHidden": []
+  },
+  "dashboard667": {
+   "sticky": [
+    [
+     "skip-link",
+     "fixed",
+     -64,
+     43
+    ],
+    [
+     "dashboard-nav",
+     "fixed",
+     268,
+     107
+    ]
+   ],
+   "t24": [
+    ".dashboard-section-head>a.dashboard-text-link 107x21"
+   ],
+   "overflow": 0,
+   "partlyHidden": [],
+   "fullyHidden": []
+  },
+  "account667": {
+   "sticky": [
+    [
+     "skip-link",
+     "fixed",
+     -64,
+     43
+    ],
+    [
+     "dashboard-nav",
+     "fixed",
+     268,
+     107
+    ]
+   ],
+   "t24": [],
+   "overflow": 0,
+   "partlyHidden": [],
+   "fullyHidden": []
+  },
+  "dashboard1440": {
+   "sticky": [
+    [
+     "skip-link",
+     "fixed",
+     -64,
+     43
+    ],
+    [
+     "dashboard-nav",
+     "sticky",
+     70,
+     830
+    ]
+   ],
+   "t24": [
+    ".dashboard-section-head>a.dashboard-text-link 107x21"
+   ],
+   "overflow": 0,
+   "partlyHidden": [],
+   "fullyHidden": []
+  },
+  "account1440": {
+   "sticky": [
+    [
+     "skip-link",
+     "fixed",
+     -64,
+     43
+    ],
+    [
+     "dashboard-nav",
+     "sticky",
+     70,
+     830
+    ]
+   ],
+   "t24": [],
+   "overflow": 0,
+   "partlyHidden": [],
+   "fullyHidden": []
+  }
+ }
+}

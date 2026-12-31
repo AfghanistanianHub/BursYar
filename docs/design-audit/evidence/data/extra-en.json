@@ -1,0 +1,390 @@
+{
+ "story-cand": [
+  {
+   "t": "Profile",
+   "text": [
+    44,
+    85
+   ],
+   "count": [
+    350,
+    370
+   ],
+   "strip": [
+    20,
+    342
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "Requirements",
+   "text": [
+    114,
+    201
+   ],
+   "count": [
+    350,
+    370
+   ],
+   "strip": [
+    20,
+    342
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "Clarity",
+   "text": [
+    230,
+    272
+   ],
+   "count": [
+    350,
+    370
+   ],
+   "strip": [
+    20,
+    342
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "Evidence",
+   "text": [
+    301,
+    359
+   ],
+   "count": [
+    350,
+    370
+   ],
+   "strip": [
+    20,
+    342
+   ],
+   "covered": 10,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "Uncertainty",
+   "text": [
+    146,
+    221
+   ],
+   "count": [
+    350,
+    370
+   ],
+   "strip": [
+    20,
+    342
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "Next steps",
+   "text": [
+    250,
+    318
+   ],
+   "count": [
+    350,
+    370
+   ],
+   "strip": [
+    20,
+    342
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  }
+ ],
+ "story-207": [
+  {
+   "t": "Profile",
+   "text": [
+    44,
+    85
+   ],
+   "count": [
+    340,
+    370
+   ],
+   "strip": [
+    20,
+    332
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "Requirements",
+   "text": [
+    114,
+    201
+   ],
+   "count": [
+    340,
+    370
+   ],
+   "strip": [
+    20,
+    332
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "Clarity",
+   "text": [
+    230,
+    272
+   ],
+   "count": [
+    340,
+    370
+   ],
+   "strip": [
+    20,
+    332
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "Evidence",
+   "text": [
+    301,
+    359
+   ],
+   "count": [
+    340,
+    370
+   ],
+   "strip": [
+    20,
+    332
+   ],
+   "covered": 20,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "Uncertainty",
+   "text": [
+    138,
+    213
+   ],
+   "count": [
+    340,
+    370
+   ],
+   "strip": [
+    20,
+    332
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "Next steps",
+   "text": [
+    242,
+    310
+   ],
+   "count": [
+    340,
+    370
+   ],
+   "strip": [
+    20,
+    332
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  }
+ ],
+ "selfc-390": [
+  [
+   "none",
+   "none",
+   "rgb(0, 0, 0)"
+  ],
+  [
+   "none",
+   "none",
+   "rgba(5, 0, 73, 0.8)"
+  ]
+ ],
+ "story-208": [
+  {
+   "t": "Profile",
+   "text": [
+    44,
+    85
+   ],
+   "count": [
+    350,
+    370
+   ],
+   "strip": [
+    20,
+    342
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "Requirements",
+   "text": [
+    114,
+    201
+   ],
+   "count": [
+    350,
+    370
+   ],
+   "strip": [
+    20,
+    342
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "Clarity",
+   "text": [
+    230,
+    272
+   ],
+   "count": [
+    350,
+    370
+   ],
+   "strip": [
+    20,
+    342
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "Evidence",
+   "text": [
+    301,
+    359
+   ],
+   "count": [
+    350,
+    370
+   ],
+   "strip": [
+    20,
+    342
+   ],
+   "covered": 10,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "Uncertainty",
+   "text": [
+    146,
+    221
+   ],
+   "count": [
+    350,
+    370
+   ],
+   "strip": [
+    20,
+    342
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "Next steps",
+   "text": [
+    250,
+    318
+   ],
+   "count": [
+    350,
+    370
+   ],
+   "strip": [
+    20,
+    342
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  }
+ ],
+ "selfc-1440": [
+  [
+   "none",
+   "none",
+   "rgb(0, 0, 0)"
+  ],
+  [
+   "none",
+   "none",
+   "rgba(5, 0, 73, 0.8)"
+  ]
+ ],
+ "p207-account": {
+  "vis": true,
+  "overflow": 0,
+  "t24": [],
+  "ui": [
+   "20.66 fill 1.10 rgba(0, 0, 0, 0)",
+   "1.66 fill 1.00 rgb(207, 199, 184)"
+  ],
+  "er": []
+ },
+ "p207-documents": {
+  "vis": true,
+  "overflow": 0,
+  "t24": [],
+  "ui": [
+   "20.66 fill 1.10 rgba(0, 0, 0, 0)",
+   "1.68 fill 1.01 rgb(207, 199, 184)",
+   "1.66 fill 1.00 rgb(207, 199, 184)"
+  ],
+  "er": []
+ },
+ "p207-dashboard": {
+  "vis": true,
+  "overflow": 0,
+  "t24": [],
+  "ui": [
+   "20.66 fill 1.10 rgba(0, 0, 0, 0)"
+  ],
+  "er": []
+ },
+ "review-390": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "small": [],
+  "axe": [],
+  "heads": "123332333",
+  "skips": [],
+  "err": [],
+  "h": 8313
+ },
+ "review-1440": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "small": [],
+  "axe": [],
+  "heads": "123332333",
+  "skips": [],
+  "err": [],
+  "h": 6819
+ }
+}

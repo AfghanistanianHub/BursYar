@@ -1,0 +1,9 @@
+import {chromium,open,go,probe} from './lib.mjs';const b=await chromium.launch();
+for(const lang of ['en','fa','ps']){
+ let p=await open(b,{lang,width:390});await go(p,'home');await p.addStyleTag({content:'html,:root{font-size:200%!important}'});await p.waitForTimeout(300);
+ const w=await p.evaluate(()=>[...document.querySelectorAll('.v0-system-column,.v0-system-column>h4')].map(e=>[e.className||e.tagName,getComputedStyle(e).overflowWrap,getComputedStyle(e).gridTemplateColumns.slice(0,30),Math.round(e.getBoundingClientRect().right),e.scrollWidth-e.clientWidth]));const a=(await p.evaluate(probe)).overflow;
+ await p.addStyleTag({content:'.site .v0-system-column>h4{overflow-wrap:anywhere}'});await p.waitForTimeout(200);const c=await p.evaluate(probe);console.log(lang,'200%',a,'→',c.overflow,c.off,JSON.stringify(w.slice(0,4)));await p.context().close();
+ p=await open(b,{lang,width:390});await go(p,'prepare');console.log(lang,'marker x', await p.evaluate(()=>[...document.querySelectorAll('.document-advanced>summary,#document-upload-form details:not(.document-advanced)>summary')].map(e=>[Math.round(e.parentElement.getBoundingClientRect().left),Math.round(e.parentElement.getBoundingClientRect().right),getComputedStyle(e.parentElement).padding,getComputedStyle(e).padding])));
+ // BY-07 list geometry with the real stylesheet
+ console.log(lang,'bullet',await p.evaluate(()=>{const f=document.querySelector('#documents');const u=document.createElement('ul');u.className='document-review-low-lines';u.innerHTML='<li dir="ltr">x</li>';f.append(u);const g=()=>Math.round(u.firstChild.getBoundingClientRect().left-u.getBoundingClientRect().left);const a=g();const s=document.createElement('style');s.textContent='#documents .document-review-low-lines{padding-inline:20px}';document.head.append(s);return [a,g()]}));await p.context().close()}
+await b.close();

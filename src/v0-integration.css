@@ -162,7 +162,7 @@ html[dir=rtl] .v0-float-b { right:0; }
 .site .v0-story-chapters a { flex:none; padding:9px 10px; color:var(--v0-sub); font-size:12px; font-weight:650; white-space:nowrap; border-radius:7px; }
 .site .v0-story-chapters a[aria-current=step],.site .v0-story-chapters a:hover { color:var(--v0-blue); background:#eef2ff; }
 .site .v0-story-chapters a:focus-visible { outline:3px solid var(--v0-blue); outline-offset:2px; }
-.site .v0-story-count { flex:none; color:var(--v0-sub); font:600 10px var(--font-en); direction:ltr; }
+.site .v0-story-count { flex:none; color:var(--v0-sub); font:600 12px var(--font-en); direction:ltr; }
 .site .v0-story-progress { height:2px; background:#e9edf5; }
 .site .v0-story-progress span { display:block; width:var(--v0-progress,0%); height:100%; background:var(--v0-blue); transition:width .25s ease; }
 .site .v0-scene { position:relative; padding:clamp(72px,10vw,142px) 0; overflow:clip; border-bottom:1px solid var(--v0-line); scroll-margin-top:64px; }
@@ -201,6 +201,8 @@ html[dir=rtl] .site .v0-section-copy h2,html[dir=rtl] .site .v0-center-copy h2,h
 .site .v0-document-steps .bx-walk-foot { display:flex; flex-wrap:wrap; gap:14px; margin-block-start:26px; }
 .site .v0-document-steps .trust-explainer { flex:1 1 270px; margin:0; }
 .site .v0-document-steps .bx-sample-demo { flex:1 1 270px; }
+/* The foot becomes a column at this width (design-system.css), where a 270px basis is a height. */
+@media (max-width:640px) { .site .v0-document-steps .bx-walk-foot>details { flex:0 0 auto; } }
 .site .v0-center-copy { max-width:730px; margin:0 auto 34px; text-align:center; }
 .site .v0-center-copy .v0-section-kicker { justify-content:center; }
 .site .v0-center-copy>p:not(.v0-section-kicker) { margin-inline:auto; }
@@ -454,6 +456,9 @@ html[dir=rtl] .site .v0-system-flow { direction:rtl; }
 .site .v0-support-grid { align-items:stretch; }
 .site .v0-support-card,.site .v0-integrity-card { display:flex; flex-direction:column; align-items:flex-start; border-radius:var(--r-card); box-shadow:var(--shadow-sm); }
 .site .v0-support-card>button { margin-block-start:auto; padding-block-start:var(--s4); }
+/* A text disclosure has no inline padding, so the filled-button hover would run into its label. */
+.site .v0-support-card>button:is(:hover,:active) { background:transparent; border-color:var(--v0-line); color:var(--navy); text-decoration:underline; text-underline-offset:4px; }
+.site .v0-support-card>button:active { text-decoration-thickness:2px; }
 .site .v0-support-card>p+p { margin-block-end:var(--s5); }
 .site .v0-integrity-card>p { width:100%; margin-block-start:auto; }
 .site .v0-integrity-card ul { margin-block-end:var(--s5); }
@@ -482,7 +487,7 @@ html[dir=rtl] .site .v0-approved-story :is(.v0-section-copy,.v0-center-copy,.v0-
 .site .bx-assistant-body>h2 { font-size:clamp(22px,3vw,30px); line-height:1.35; }
 .site .bx-workbench .assistant-copy { max-width:65ch; line-height:1.7; }
 .site #source-entry { padding:clamp(16px,3vw,24px); border:1px solid #e3e9f2; border-radius:var(--r-md); background:#f8fbff; }
-.site #source-entry input { border-color:#cbd5e3; background:#fff; }
+.site #source-entry input { border-color:#cbd5e3; background-color:#fff; }
 .site #source-entry input:focus-visible,.site #analyze-form textarea:focus-visible { outline-color:var(--v0-blue); border-color:var(--v0-blue); }
 .site #source-text:not([hidden]) { padding:clamp(16px,3vw,24px); border:1px solid #e3e9f2; border-radius:var(--r-md); background:#fff; }
 .site #analysis-consent:not([hidden]) { padding:clamp(16px,3vw,24px); border:1px solid #dfe7f3; border-radius:var(--r-md); background:#f8fbff; }

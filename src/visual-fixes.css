@@ -80,6 +80,14 @@ html[dir=rtl] .site :is(.research-card,.scholarship,.editorial-opportunity) :is(
   mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);
   padding-inline:12px; justify-content:flex-start}
 }
+/* Keyboard focus in the strip. It scrolls sideways, so it crops anything drawn
+   outside a link: the ring sits inside, and the edge fade lifts while a chapter
+   has focus. The stuck strip also lies inside the page's scroll padding, which
+   made browsers move the page on every Tab; shifting only these links' scroll
+   area keeps the page still. Sideways scrolling is in src/main.js. */
+.site .v0-story-chapters a{scroll-margin-block:-56px 56px}
+.site .v0-story-chapters a:focus-visible{outline-offset:-3px}
+.site .v0-story-chapters:has(a:focus-visible){-webkit-mask-image:none; mask-image:none}
 .site .v0-story-count{direction:inherit; white-space:nowrap; font-family:var(--font-ui)}
 
 /* ---------- M10: one heading voice and one container on the home page ---------- */
@@ -116,11 +124,12 @@ html[dir=rtl] .site :is(#tools,#student-dashboard,.workspace) select:not([multip
 
 /* ---------- L7: delete looks like delete, secondary actions look like links ---------- */
 .site .text-button{text-decoration:underline; text-underline-offset:3px}
-.site .text-button.danger{display:inline-flex; align-items:center; min-block-size:40px; padding:6px 14px;
- border:1px solid var(--danger,#b4232c); border-radius:var(--r-sm); background:transparent;
- color:var(--danger,#b4232c); text-decoration:none; font-weight:600}
-.site .text-button.danger:is(:hover,:focus-visible){background:#fdeeee}
-.site .text-button.danger:disabled{opacity:.55}
+/* `button` matches the specificity of the .danger rule in workspace-refinements.css. */
+.site button.text-button.danger{display:inline-flex; align-items:center; min-block-size:40px; padding:6px 14px;
+ border:1px solid var(--bad); border-radius:var(--r-sm); background:transparent;
+ color:var(--bad); text-decoration:none; font-weight:600}
+.site button.text-button.danger:is(:hover,:focus-visible){background:var(--bad-bg)}
+.site button.text-button.danger:disabled{opacity:.55}
 
 /* ---------- L9: decorative marks stay out of the accessibility tree ---------- */
 .site .bx-hero-note::before{content:"✓"; content:"✓" / ""}
