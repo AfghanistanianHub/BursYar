@@ -158,6 +158,11 @@ jobs:
       - run: npm run test:mission52b-auth
       # Signed-out upload prompt, its reason, and the return to documents.
       - run: npm run test:signed-out-upload
+      # Mission 57: a document's whole life on a phone in EN/FA/PS: upload,
+      # cancel, retry, real OCR, edit, review, refresh, sign-out, deletion,
+      # leftovers on disk and in the tab, resurrection and account isolation.
+      - run: npm run prepare:ocr
+      - run: npm run test:mission57-lifecycle
       - run: npm run test:auth-linking
       - run: npm run test:auth-feedback
       # The browser auth suite signs in, verifies and switches accounts through
@@ -217,6 +222,9 @@ jobs:
       # Mission 50: real production build with the shipped vercel.json CSP
       # headers, Chromium (the WebKit run is the auth-webkit job below).
       - run: npm run test:mission50-csp
+      # Mission 57: same-origin sign-in on the staging host with its own Firebase
+      # project, and previews with sign-in off.
+      - run: npm run test:mission57-staging-auth
       - run: node verification/signed-out-browser.mjs
       - run: node verification/research-browser.mjs
       - run: node verification/semantic-search-cancellation.mjs

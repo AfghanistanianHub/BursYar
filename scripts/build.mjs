@@ -9,7 +9,7 @@
 import {spawnSync} from 'node:child_process';
 import {dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {loadContract, validateDeployment, validateRepository} from './validate-auth-environment.mjs';
+import {PREVIEW_AUTH_DISABLED, loadContract, validateDeployment, validateRepository, vercelDeploymentTarget} from './validate-auth-environment.mjs';
 
 const rootDefault = dirname(dirname(fileURLToPath(import.meta.url)));
 const DEPLOYABLE = new Set(['production', 'staging', 'preview', 'local']);
@@ -24,10 +24,7 @@ export function deploymentEnvironmentFor(env = process.env) {
  const declared = String(env.VITE_AUTH_ENVIRONMENT ?? '').trim().toLowerCase();
  if (declared) return declared;
  if (String(env.VERCEL ?? '') === '1') {
-  const vercelEnv = String(env.VERCEL_ENV ?? '').trim().toLowerCase();
-  if (vercelEnv === 'production') return 'production';
-  if (vercelEnv === 'preview') return 'preview';
-  if (vercelEnv === 'development') return 'local';
+  return vercelDeploymentTarget(env).environment;
  }
  return null;
 }
@@ -67,6 +64,7 @@ export function runBuildGuard({root = rootDefault, env = process.env} = {}) {
  const failures = [...new Set([...repository.failures, ...deployment.failures])];
  return {
   ok: failures.length === 0,
+  authDisabled: contract.environments?.[environment]?.status === PREVIEW_AUTH_DISABLED,
   mode: 'deployment',
   environment,
   failures,
@@ -91,7 +89,11 @@ export function build({root = rootDefault, env = process.env, spawn = spawnSync}
  report(verdict);
  if (!verdict.ok) return {status: 1, verdict};
  const vite = resolve(root, 'node_modules/vite/bin/vite.js');
- const result = spawn(process.execPath, [vite, 'build'], {cwd: root, env, stdio: 'inherit'});
+ // The contract, not a dashboard setting, decides whether a bundle has sign-in off.
+ const buildEnv = {...env};
+ delete buildEnv.VITE_AUTH_DISABLED;
+ if (verdict.authDisabled) buildEnv.VITE_AUTH_DISABLED = 'true';
+ const result = spawn(process.execPath, [vite, 'build'], {cwd: root, env: buildEnv, stdio: 'inherit'});
  return {status: result.status ?? 1, verdict};
 }
 

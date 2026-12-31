@@ -17,6 +17,10 @@ const rootDefault = dirname(dirname(fileURLToPath(import.meta.url)));
 export const CONTRACT_PATH = 'config/auth-environments.json';
 export const LOOPBACK_HOSTS = Object.freeze(['localhost', '127.0.0.1']);
 const PROJECT_ID = /^[a-z][a-z0-9-]{4,62}$/;
+// Preview sign-in stays off until the owner authorizes it. A preview build then
+// passes only when it carries no Firebase setting at all.
+export const PREVIEW_AUTH_DISABLED = 'auth_disabled';
+const FIREBASE_VARIABLES = Object.freeze(['VITE_FIREBASE_API_KEY', 'VITE_FIREBASE_PROJECT_ID', 'VITE_FIREBASE_AUTH_DOMAIN', 'FIREBASE_PROJECT_ID', 'FIREBASE_WEB_API_KEY']);
 const HOST_LABEL = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 
 export function loadContract(root = rootDefault) {
@@ -66,6 +70,16 @@ export function sourceMatchesPath(source, pathname) {
  if (pattern.endsWith(':path*')) pattern = `${pattern.slice(0, -':path*'.length)}(.*)`;
  if (!/^\/[A-Za-z0-9_./()?!*:\\-]*$/.test(pattern)) return false;
  try { return new RegExp(`^${pattern}$`).test(String(pathname ?? '')); } catch { return false; }
+}
+
+// Vercel applies a header or rewrite rule only when every `has` condition holds
+// and no `missing` condition does. Only exact host conditions are reviewed here;
+// anything else is treated as not applying and is reported by the validator.
+export function ruleAppliesTo(rule, { host, pathname }) {
+ if (!sourceMatchesPath(rule?.source, pathname)) return false;
+ const wanted = String(host ?? '').toLowerCase();
+ const holds = condition => condition?.type === 'host' && String(condition.value ?? '').toLowerCase() === wanted;
+ return (rule?.has ?? []).every(holds) && !(rule?.missing ?? []).some(holds);
 }
 
 function cspDirective(csp, name) {
@@ -168,12 +182,20 @@ export function validateContract(contract) {
  add(preview.siteUrl === null && preview.origin === null && preview.continueUrlBase === null, 'preview claims no stable origin or continue URL');
  add(arrayEquals(preview.authorizedHosts, []), 'preview authorizes no temporary deployment hostname');
  add(preview.trustTemporaryVercelUrls === false, 'preview never trusts temporary *.vercel.app URLs automatically');
- add(preview.googleSignIn === false && preview.emailSignIn === true, 'preview hides Google auth and keeps email sign-in as the only configured method');
+ const previewAuthDisabled = preview.status === PREVIEW_AUTH_DISABLED;
+ if (previewAuthDisabled) {
+  add(preview.googleSignIn === false && preview.emailSignIn === false, 'preview has every sign-in method off until the owner authorizes it');
+  add((preview.firebaseProjectId ?? null) === null && (preview.firebaseAuthDomain ?? null) === null, 'preview with sign-in off names no Firebase project');
+ } else {
+  add(preview.googleSignIn === false && preview.emailSignIn === true, 'preview hides Google auth and keeps email sign-in as the only configured method');
+ }
  const previewProject = preview.firebaseProjectId ?? null;
  const previewDomain = preview.firebaseAuthDomain ?? null;
  if (previewProject === null && previewDomain === null) {
-  add(preview.status === 'owner_action_required', 'preview records owner action while its non-production Firebase project is unconfigured');
-  ownerActions.push('preview: configure the separate review Firebase project and mark preview active before a preview build can pass (owner action).');
+  add(preview.status === 'owner_action_required' || previewAuthDisabled, 'preview records owner action while its non-production Firebase project is unconfigured');
+  ownerActions.push(previewAuthDisabled
+   ? 'preview: limit the shared VITE_FIREBASE_* variables to Production in Vercel, so preview builds carry no Firebase settings (owner action).'
+   : 'preview: configure the separate review Firebase project and mark preview active before a preview build can pass (owner action).');
  } else {
   add(PROJECT_ID.test(String(previewProject ?? '')), 'preview Firebase project ID is valid when configured');
   add(previewDomain === `${previewProject}.firebaseapp.com`, 'preview authDomain is the exact handler domain for its own project');
@@ -260,6 +282,23 @@ export function vercelEnvironmentForLevel(level) {
  return null;
 }
 
+// Vercel reports only production, preview or development in VERCEL_ENV. A custom
+// environment such as "staging" is VERCEL_ENV=preview with its own name in
+// VERCEL_TARGET_ENV. Both must agree: production cannot be renamed, a preview
+// cannot claim to be production, and an unknown or contradictory pair resolves
+// to nothing, so the build stops.
+// https://vercel.com/docs/environment-variables/system-environment-variables
+export function vercelDeploymentTarget(env = process.env) {
+ const level = String(env?.VERCEL_ENV ?? '').trim().toLowerCase();
+ const target = String(env?.VERCEL_TARGET_ENV ?? '').trim().toLowerCase();
+ const refused = reason => ({ environment: null, variable: 'VERCEL_ENV', level, target, reason });
+ if (!level) return refused('VERCEL_ENV is required for a Vercel deployment build');
+ if (!['production', 'preview', 'development'].includes(level)) return refused(`VERCEL_ENV ${level} is not a reviewed deployment environment`);
+ if (!target || target === level) return { environment: vercelEnvironmentForLevel(level), variable: 'VERCEL_ENV', level, target, reason: null };
+ if (level === 'preview' && target === 'staging') return { environment: 'staging', variable: 'VERCEL_TARGET_ENV', level, target, reason: null };
+ return refused(`VERCEL_TARGET_ENV ${target} is not a reviewed environment for VERCEL_ENV ${level}`);
+}
+
 export function validateDeployment({ contract, environment, env = process.env }) {
  const { checks, failures, ownerActions, add } = failureCollector();
  const name = String(environment ?? '').trim().toLowerCase();
@@ -279,20 +318,29 @@ export function validateDeployment({ contract, environment, env = process.env })
   // Hosted builds must never use the loopback emulator environment (C50-05).
   add(name !== 'local', 'local environment is refused in hosted Vercel or Render builds');
   if (isVercelBuild) {
-   const level = String(source.VERCEL_ENV ?? '').trim().toLowerCase();
-   if (!level) {
-    add(false, 'VERCEL_ENV is required for a Vercel deployment build');
-   } else {
-    const expected = vercelEnvironmentForLevel(level);
-    if (!expected) add(false, `VERCEL_ENV ${level} is not a reviewed deployment environment`);
-    else add(name === expected, `VITE_AUTH_ENVIRONMENT matches VERCEL_ENV (${level})`);
-   }
+   const deployed = vercelDeploymentTarget(source);
+   if (!deployed.environment) add(false, deployed.reason);
+   else add(name === deployed.environment, `VITE_AUTH_ENVIRONMENT matches ${deployed.variable} (${deployed.variable === 'VERCEL_ENV' ? deployed.level : deployed.target})`);
   }
   if (isRenderBuild && !String(source.VITE_AUTH_ENVIRONMENT ?? '').trim()) {
    add(false, 'VITE_AUTH_ENVIRONMENT is required for a hosted Render build');
   }
  }
 
+ const previewAuthDisabled = name === 'preview' && spec.status === PREVIEW_AUTH_DISABLED;
+ if (previewAuthDisabled) {
+  // Sign-in off is a complete, reviewed state of its own. Any Firebase setting,
+  // above all a production one shared with previews, stops the build.
+  for (const key of FIREBASE_VARIABLES) add(String(source[key] ?? '') === '', `${key} is unset while preview sign-in is off`);
+  if (FIREBASE_VARIABLES.some(key => String(source[key] ?? '') !== '')) add(false, 'preview sign-in is off, but Firebase settings reach this build (owner action required: limit them to Production)');
+  add(parseHosts(source.VITE_AUTH_AUTHORIZED_HOSTS).length === 0, 'VITE_AUTH_AUTHORIZED_HOSTS is empty for preview builds');
+  add(String(source.VITE_PUBLIC_SITE_URL ?? '') === '', 'VITE_PUBLIC_SITE_URL is unset for preview builds');
+  checkVariable(add, source, 'VITE_AUTH_ENVIRONMENT', spec.environment, { allowUnset: isVercelBuild });
+  checkVariable(add, source, 'VITE_AUTH_HANDLER_MODE', spec.authHandlerMode, { allowUnset: true });
+  add(String(source.BURSYAR_ORIGIN ?? '') === '', 'preview does not set a production origin');
+  if (failures.length) ownerActions.push(...(spec.ownerActions ?? []));
+  return { checks, failures, ownerActions };
+ }
  if (spec.firebaseProjectId === null || spec.firebaseAuthDomain === null) {
   add(false, `${name} Firebase project and authDomain are configured in the contract (owner action required)`);
   ownerActions.push(`${name}: configure a separate non-production Firebase project and authDomain in the contract before deployment.`);
@@ -452,58 +500,55 @@ export function validateRepository({ root = rootDefault, environment } = {}) {
   const item = (entry?.headers ?? []).find(header => String(header?.key ?? '').toLowerCase() === 'content-security-policy');
   return item ? String(item.value ?? '') : '';
  };
- const cspRules = headerRules.map(entry => ({source: String(entry?.source ?? ''), csp: ruleCsp(entry)})).filter(entry => entry.csp);
- const appRules = cspRules.filter(entry => sourceMatchesPath(entry.source, '/') && !sourceMatchesPath(entry.source, '/__/auth/iframe'));
- const helperRules = cspRules.filter(entry => sourceMatchesPath(entry.source, '/__/auth/iframe') && sourceMatchesPath(entry.source, '/__/auth/handler') && !sourceMatchesPath(entry.source, '/'));
- add(appRules.length === 1, 'vercel.json declares exactly one separate app Content-Security-Policy rule');
- add(helperRules.length === 1, 'vercel.json declares exactly one separate Firebase auth helper Content-Security-Policy rule');
+ const cspRules = headerRules.map(entry => ({source: String(entry?.source ?? ''), has: entry?.has, missing: entry?.missing, csp: ruleCsp(entry)})).filter(entry => entry.csp);
+ // A policy may be limited to one exact contract host. Any other condition could
+ // hide a policy from this check, so it is refused.
+ add(cspRules.every(entry => [entry.has, entry.missing].every(list => list === undefined || (Array.isArray(list) && list.length === 1 && list[0]?.type === 'host' && activeAuthHosts.has(String(list[0].value ?? '').toLowerCase())))), 'every Content-Security-Policy condition names one exact active contract host');
  add(cspRules.every(entry => !(sourceMatchesPath(entry.source, '/__/auth/iframe') && sourceMatchesPath(entry.source, '/'))), 'no Content-Security-Policy rule applies to both app pages and /__/auth/* helper pages');
- const appRule = appRules[0];
- const helperRule = helperRules[0];
- const appCsp = appRule?.csp ?? '';
- const helperCsp = helperRule?.csp ?? '';
- add(sourceMatchesPath(appRule?.source ?? '', '/') && sourceMatchesPath(appRule?.source ?? '', '/index.html'), 'app CSP applies to application and asset routes');
- add(!sourceMatchesPath(appRule?.source ?? '', '/__/auth/iframe') && !sourceMatchesPath(appRule?.source ?? '', '/__/auth/handler'), 'app CSP never applies to /__/auth/* Firebase helper pages');
- add(sourceMatchesPath(helperRule?.source ?? '', '/__/auth/iframe') && sourceMatchesPath(helperRule?.source ?? '', '/__/auth/handler') && sourceMatchesPath(helperRule?.source ?? '', '/__/auth/iframe.js') && !sourceMatchesPath(helperRule?.source ?? '', '/'), 'Firebase helper CSP applies only to /__/auth/* routes');
+ // Each active host is checked with the policies it is really served. It must get
+ // exactly one app policy and one helper policy, and they may name only its own
+ // Firebase project. An unregistered (preview) host is served the shared policy.
+ const unregisteredHost = 'unregistered-preview.vercel.app';
+ for (const [host, authDomain] of [...activeAuthHosts, [unregisteredHost, String(production.firebaseAuthDomain).toLowerCase()]]) {
+  const label = host === productionHost ? '' : host === unregisteredHost ? 'unregistered host: ' : `${host}: `;
+  const applies = (entry, pathname) => ruleAppliesTo(entry, {host, pathname});
+  const appRules = cspRules.filter(entry => applies(entry, '/') && !applies(entry, '/__/auth/iframe'));
+  const helperRules = cspRules.filter(entry => applies(entry, '/__/auth/iframe') && applies(entry, '/__/auth/handler') && !applies(entry, '/'));
+  add(appRules.length === 1, `${label}vercel.json declares exactly one separate app Content-Security-Policy rule`);
+  add(helperRules.length === 1, `${label}vercel.json declares exactly one separate Firebase auth helper Content-Security-Policy rule`);
+  const appRule = appRules[0];
+  const helperRule = helperRules[0];
+  const appCsp = appRule?.csp ?? '';
+  const helperCsp = helperRule?.csp ?? '';
+  add(sourceMatchesPath(appRule?.source ?? '', '/') && sourceMatchesPath(appRule?.source ?? '', '/index.html'), `${label}app CSP applies to application and asset routes`);
+  add(!sourceMatchesPath(appRule?.source ?? '', '/__/auth/iframe') && !sourceMatchesPath(appRule?.source ?? '', '/__/auth/handler'), `${label}app CSP never applies to /__/auth/* Firebase helper pages`);
+  add(sourceMatchesPath(helperRule?.source ?? '', '/__/auth/iframe') && sourceMatchesPath(helperRule?.source ?? '', '/__/auth/handler') && sourceMatchesPath(helperRule?.source ?? '', '/__/auth/iframe.js') && !sourceMatchesPath(helperRule?.source ?? '', '/'), `${label}Firebase helper CSP applies only to /__/auth/* routes`);
 
- // Exact Firebase auth domains come only from active, configured, non-emulator
- // contract environments. No wildcard or cross-project origin is accepted.
- const activeAuthDomains = new Set();
- for (const entry of Object.values(contract.environments ?? {})) {
-  if (!entry || entry.status !== 'active' || entry.emulatorOnly || !entry.firebaseAuthDomain) continue;
-  if (protocolOf(entry.origin) !== 'https:') continue;
-  const host = hostOf(entry.origin);
-  if (!host || isLoopbackHost(host) || normalizeHost(host) !== host) continue;
-  activeAuthDomains.add(String(entry.firebaseAuthDomain).toLowerCase());
+  const appFrameSources = directiveSources(appCsp, 'frame-src');
+  const appConnectSources = directiveSources(appCsp, 'connect-src');
+  const appScriptSources = directiveSources(appCsp, 'script-src');
+  add(appFrameSources.includes("'self'"), `${label}CSP frame-src includes 'self' for the same-origin auth iframe`);
+  add(appFrameSources.includes('https://accounts.google.com'), `${label}app CSP frame-src allows Google account framing`);
+  add(appFrameSources.includes(`https://${authDomain}`), `${label}app CSP frame-src allows the exact Firebase auth domain https://${authDomain}`);
+  const firebaseOrigins = csp => [...String(csp).matchAll(/https?:\/\/[^\s;]*\.(?:firebaseapp\.com|web\.app)[^\s;]*/gi)].map(match => match[0].toLowerCase());
+  add(firebaseOrigins(appCsp).every(source => source === `https://${authDomain}`), `${label}app CSP names only the host's own exact contract Firebase origin`);
+  add(firebaseOrigins(helperCsp).every(source => source === `https://${authDomain}`), `${label}Firebase helper CSP names only the host's own exact contract Firebase origin`);
+  add(!appCsp.includes('*.firebaseapp.com') && !appCsp.includes('*.vercel.app'), `${label}CSP contains no wildcard Firebase or Vercel origin`);
+  add(!/frame-src[^;]*\*\.vercel\.app/.test(appCsp), `${label}CSP never trusts a wildcard Vercel preview origin`);
+  add(!appFrameSources.some(source => source.includes('*')) && !appConnectSources.some(source => source.includes('*')), `${label}CSP frame-src and connect-src contain no wildcard authentication origins`);
+  add(!appScriptSources.includes("'unsafe-inline'"), `${label}app CSP script-src does not allow inline scripts`);
+  add(appScriptSources.includes('https://apis.google.com') && appScriptSources.includes('https://www.gstatic.com'), `${label}app CSP script-src keeps the reviewed Google sign-in scripts`);
+  add(appConnectSources.includes("'self'"), `${label}CSP connect-src includes 'self' for same-origin auth handler requests`);
+  add(!appConnectSources.includes('https://bursyar-api.onrender.com'), `${label}CSP connect-src still excludes the backend host`);
+  add(cspDirective(appCsp, 'frame-ancestors') === "'self'", `${label}app CSP frame-ancestors is 'self'`);
+  add(Boolean(helperCsp) && !helperCsp.includes('*'), `${label}Firebase helper CSP contains no wildcard origin`);
+  const helperScriptSources = directiveSources(helperCsp, 'script-src');
+  add(helperScriptSources.includes("'unsafe-inline'"), `${label}Firebase helper CSP allows the helper page inline bootstrap script`);
+  add(helperScriptSources.includes("'self'"), `${label}Firebase helper CSP script-src includes 'self' for same-origin helper scripts`);
+  add(directiveSources(helperCsp, 'frame-src').includes(`https://${authDomain}`), `${label}Firebase helper CSP frame-src allows the exact auth domain https://${authDomain}`);
+  add(cspDirective(helperCsp, 'frame-ancestors') === "'self'", `${label}Firebase helper CSP frame-ancestors is 'self'`);
+  add(cspDirective(helperCsp, 'object-src') === "'none'", `${label}Firebase helper CSP object-src is 'none'`);
  }
- activeAuthDomains.add(String(production.firebaseAuthDomain).toLowerCase());
- const appFrameSources = directiveSources(appCsp, 'frame-src');
- const appConnectSources = directiveSources(appCsp, 'connect-src');
- const appScriptSources = directiveSources(appCsp, 'script-src');
- add(appFrameSources.includes("'self'"), "CSP frame-src includes 'self' for the same-origin auth iframe");
- add(appFrameSources.includes('https://accounts.google.com'), 'app CSP frame-src allows Google account framing');
- for (const domain of activeAuthDomains) {
-  add(appFrameSources.includes(`https://${domain}`), `app CSP frame-src allows the exact Firebase auth domain https://${domain}`);
- }
- const firebaseFrameOrigins = appFrameSources.filter(source => /\.firebaseapp\.com$/i.test(source));
- add(firebaseFrameOrigins.every(source => source.startsWith('https://') && activeAuthDomains.has(source.slice('https://'.length).toLowerCase())), 'app CSP frame-src lists only exact contract Firebase origins');
- add(!appCsp.includes('*.firebaseapp.com') && !appCsp.includes('*.vercel.app'), 'CSP contains no wildcard Firebase or Vercel origin');
- add(!/frame-src[^;]*\*\.vercel\.app/.test(appCsp), 'CSP never trusts a wildcard Vercel preview origin');
- add(!appFrameSources.some(source => source.includes('*')) && !appConnectSources.some(source => source.includes('*')), 'CSP frame-src and connect-src contain no wildcard authentication origins');
- add(!appScriptSources.includes("'unsafe-inline'"), 'app CSP script-src does not allow inline scripts');
- add(appScriptSources.includes('https://apis.google.com') && appScriptSources.includes('https://www.gstatic.com'), 'app CSP script-src keeps the reviewed Google sign-in scripts');
- add(appConnectSources.includes("'self'"), "CSP connect-src includes 'self' for same-origin auth handler requests");
- add(!appConnectSources.includes('https://bursyar-api.onrender.com'), 'CSP connect-src still excludes the backend host');
- add(cspDirective(appCsp, 'frame-ancestors') === "'self'", "app CSP frame-ancestors is 'self'");
- add(!helperCsp.includes('*'), 'Firebase helper CSP contains no wildcard origin');
- const helperScriptSources = directiveSources(helperCsp, 'script-src');
- add(helperScriptSources.includes("'unsafe-inline'"), 'Firebase helper CSP allows the helper page inline bootstrap script');
- add(helperScriptSources.includes("'self'"), "Firebase helper CSP script-src includes 'self' for same-origin helper scripts");
- for (const domain of activeAuthDomains) {
-  add(directiveSources(helperCsp, 'frame-src').includes(`https://${domain}`), `Firebase helper CSP frame-src allows the exact auth domain https://${domain}`);
- }
- add(cspDirective(helperCsp, 'frame-ancestors') === "'self'", "Firebase helper CSP frame-ancestors is 'self'");
- add(cspDirective(helperCsp, 'object-src') === "'none'", "Firebase helper CSP object-src is 'none'");
 
  const renderYaml = readFileSync(resolve(root, 'render.yaml'), 'utf8');
  const vars = renderVars(renderYaml);

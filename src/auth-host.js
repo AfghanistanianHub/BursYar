@@ -140,6 +140,11 @@ export function resolveAuthDomain({env = {}, hostname = '', origin = ''} = {}) {
  return host;
 }
 
+// Set by the build only for an environment whose contract has sign-in off.
+export function signInDisabled(env = (typeof import.meta !== 'undefined' ? import.meta.env : undefined) ?? {}) {
+ return String(env.VITE_AUTH_DISABLED ?? '') === 'true';
+}
+
 export const authHostCopy = {
  en: {
   title: 'Sign-in needs a registered address',

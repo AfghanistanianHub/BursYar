@@ -39,6 +39,9 @@
   `afghanistanian-scholarships` for staging. The Mission 48 isolation contract was not changed
   (Mission 48B does not modify Firebase configuration). Owner and independent auditor must
   resolve this conflict before staging Firebase configuration or hosted acceptance.
+- **Resolved 31 December 2026 (Mission 57):** the owner approved a separate project on the free plan.
+  The single current checklist is `docs/mission57/OWNER-CHECKLIST.md`; it replaces OA-02 to OA-06 for
+  staging and preview. Preview sign-in stays off, so preview needs no project.
 - **Action:** Create or select a non-production Firebase project for staging and preview. Register
   exact Authorized domains: `staging.borsiyeh.com` (staging) and no temporary `*.vercel.app`
   hostnames. For protected previews, configure this review project and mark preview active;
@@ -77,9 +80,8 @@
     `FIREBASE_WEB_API_KEY=<staging project web API key>` (staging Render backend too),
     `RENDER_EXTERNAL_URL=https://bursyar-release-review.onrender.com`,
     `BURSYAR_REVIEW_PILOT_UIDS_JSON=<bounded unique synthetic review UID JSON array>`;
-  - preview: `VITE_AUTH_ENVIRONMENT=preview`, `VITE_AUTH_HANDLER_MODE=firebase-hosted` (or
-    same-origin only if review handler rewrites are verified), review Firebase config required and
-    preview active (an unconfigured preview fails closed), no temporary authorized host.
+  - preview: no Firebase variable at all while sign-in is off (Mission 57). Limit the shared
+    `VITE_FIREBASE_*` variables to Production.
 - **Do not** put production Firebase config in staging/preview.
 
 ### OA-04 — Add host-scoped staging auth handler rewrites and Firebase OAuth/action settings

@@ -3,7 +3,7 @@ import {persistenceFor} from './auth-persistence.js';
 import {FIRST_REQUEST_TIMEOUT_MS} from './document-request.js';
 import {setEnrollmentMode} from './enrollment-mode.js';
 import {normalizeEmail,cleanName,displayNameFrom,actionCodeSettings,sendWithContinueFallback,createEmailDeliveryGuard,emailAuthProblem,accountSummary as summary,collisionEmail} from './auth-email.js';
-import {authHostStatus,resolveAuthDomain} from './auth-host.js';
+import {authHostStatus,resolveAuthDomain,signInDisabled} from './auth-host.js';
 import {createPendingGoogleLinkStore} from './auth-linking.js';
 import {createEmailAccount} from './auth-registration.js';
 import {createOperationGate} from './auth-operation.js';
@@ -116,7 +116,7 @@ async function getSession(){
   // selected same-origin mode resolves to this exact authorized hostname so
   // browser storage blocking cannot break redirect sign-in.
   const authDomain=resolveAuthDomain({env,hostname,origin});
-  if(!apiKey||!projectId||!authDomain)throw Error('Firebase sign-in is not configured');
+  if(signInDisabled(env)||!apiKey||!projectId||!authDomain)throw Error('Firebase sign-in is not configured');
   const [appModule,sdk]=await Promise.all([import('firebase/app'),import('firebase/auth')]);
   firebaseAppApi=appModule;
   firebaseConfig={apiKey,projectId,authDomain};

@@ -99,6 +99,9 @@
     "test:mission52b-doc-recovery": "node verification/mission52b-doc-recovery-browser.mjs",
     "test:mission52b-dashboard": "node verification/mission52b-dashboard-browser.mjs",
     "test:mission52b-auth": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/mission52b-auth-browser.mjs\"",
+    "test:mission57": "node --test tests/mission57-firebase-isolation.test.js",
+    "test:mission57-staging-auth": "node verification/mission57-staging-auth-browser.mjs",
+    "test:mission57-lifecycle": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/mission57-document-lifecycle-browser.mjs\"",
     "test:signed-out-upload": "firebase emulators:exec --config firebase.emulator.json --project demo-bursyar --only auth \"node verification/signed-out-upload-browser.mjs\"",
     "test:mission52b-low-bandwidth": "node verification/mission52b-low-bandwidth.mjs --label=ci --runs=2 --langs=en,fa,ps",
     "test:mission52b-localization": "node scripts/mission52b-translation-registry.mjs && node scripts/mission31-localization-audit.mjs"

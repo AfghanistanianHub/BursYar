@@ -54,7 +54,7 @@
     },
     "preview": {
       "environment": "preview",
-      "status": "owner_action_required",
+      "status": "auth_disabled",
       "siteUrl": null,
       "origin": null,
       "continueUrlBase": null,
@@ -67,11 +67,11 @@
       "enrollmentMode": "closed_pilot",
       "reviewEnrollment": false,
       "googleSignIn": false,
-      "emailSignIn": true,
+      "emailSignIn": false,
       "trustTemporaryVercelUrls": false,
       "mustDifferFromProduction": ["firebaseProjectId", "firebaseAuthDomain", "backendUrl", "storageScope", "authorizedHosts"],
       "ownerActions": [
-        "Configure the separate review Firebase project (the same project as staging) in this contract and mark preview active; an unconfigured preview build fails closed until then.",
+        "Preview sign-in is off until the owner authorizes it. In Vercel, limit VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN and VITE_FIREBASE_PROJECT_ID to Production; a preview build that carries any Firebase setting fails closed.",
         "Never add a temporary *.vercel.app deployment hostname to Authorized domains, VITE_AUTH_AUTHORIZED_HOSTS, or this contract.",
         "Keep Vercel deployment protection enabled for preview and staging deployments."
       ]

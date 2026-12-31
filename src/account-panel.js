@@ -17,6 +17,7 @@ import {setGoogleButtonContent} from './google-mark.js';
 import {legalRoutes,legalLinkCopy} from './legal-routes.js';
 import {isLegalTextApproved} from '../engine/legal-status.js';
 import {signInFailureMessage} from './auth-feedback.js';
+import {signInDisabled} from './auth-host.js';
 import {isolateLtr} from './ltr-isolate.js';
 import {authText} from './auth-copy.js';
 import {emailProblem,passwordProblem,emailAuthProblem} from './auth-email.js';
@@ -239,6 +240,12 @@ export function mountAccountPanel(root, {language = 'en', signedIn = false, acco
  }
 
  // ---------- Signed out ----------
+ if (signInDisabled()) {
+  // Sign-in is off for this whole version, so no form is offered.
+  root.append(status);
+  say(t.configuration);
+  return () => {};
+ }
  const tabs = element('div', {class: 'bx-auth-tabs', role: 'group', 'aria-label': t.modeLabel});
  const tabSignIn = element('button', {type: 'button', 'data-mode': 'signIn', text: t.signInTab});
  const tabCreate = element('button', {type: 'button', 'data-mode': 'create', text: t.createTab});

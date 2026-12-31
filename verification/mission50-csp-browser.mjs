@@ -14,7 +14,7 @@ import {existsSync, mkdtempSync, readFileSync, rmSync, statSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {extname, join, normalize} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {sourceMatchesPath} from '../scripts/validate-auth-environment.mjs';
+import {ruleAppliesTo} from '../scripts/validate-auth-environment.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const browserName = process.env.BROWSER === 'webkit' ? 'webkit' : 'chromium';
@@ -25,14 +25,15 @@ const vercel = JSON.parse(readFileSync(join(root, 'vercel.json'), 'utf8'));
 function headersFor(pathname) {
  const result = {};
  for (const rule of vercel.headers ?? []) {
-  if (!sourceMatchesPath(rule.source, pathname)) continue;
+  // Rules can be limited to one host; this suite is the production host.
+  if (!ruleAppliesTo(rule, {host: productionHost, pathname})) continue;
   for (const header of rule.headers ?? []) result[String(header.key).toLowerCase()] = String(header.value);
  }
  return result;
 }
 function cspRulesFor(pathname) {
  return (vercel.headers ?? [])
-  .filter(rule => sourceMatchesPath(rule.source, pathname))
+  .filter(rule => ruleAppliesTo(rule, {host: productionHost, pathname}))
   .flatMap(rule => (rule.headers ?? []).filter(header => String(header.key).toLowerCase() === 'content-security-policy'));
 }
 const appHeaders = headersFor('/');

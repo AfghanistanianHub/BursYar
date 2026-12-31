@@ -13,6 +13,7 @@ import {
  validateRepository
 } from '../scripts/validate-auth-environment.mjs';
 import {hostnameAgreement} from '../scripts/release-check.mjs';
+import {configureStaging} from '../scripts/configure-staging-firebase.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = path => readFileSync(join(root, path), 'utf8');
@@ -267,18 +268,19 @@ test('a configured staging auth rewrite passes validation and cannot target prod
   writeFileSync(join(dir, '.env.example'), read('.env.example'));
   copyFileSync(join(root, '.github', 'workflows', 'web-checks.yml'), join(dir, '.github', 'workflows', 'web-checks.yml'));
   const vercel = JSON.parse(read('vercel.json'));
-  const stagingRows = [
-   {source: '/__/auth/:path*', has: [{type: 'host', value: 'staging.borsiyeh.com'}], destination: 'https://bursyar-staging-review.firebaseapp.com/__/auth/:path*'},
-   {source: '/__/firebase/init.json', has: [{type: 'host', value: 'staging.borsiyeh.com'}], destination: 'https://bursyar-staging-review.firebaseapp.com/__/firebase/init.json'}
-  ];
-  const withStaging = clone(vercel);
-  withStaging.rewrites.push(...stagingRows);
-  // An active contract auth domain is authorized in both CSP policies.
+  // Mission 57: each host is served a policy that names only its own Firebase
+  // project, so the fixture is the real configurator's output.
+  const withStaging = configureStaging({contract: loadContract(root), vercel, projectId: 'bursyar-staging-review'}).vercel;
+  // One shared policy naming both projects, accepted before, is now refused.
+  const sharedPolicy = clone(vercel);
+  sharedPolicy.rewrites = clone(withStaging.rewrites);
   for (const source of ['/((?!__/auth/).*)', '/__/auth/(.*)']) {
-   const rule = withStaging.headers.find(entry => entry.source === source);
+   const rule = sharedPolicy.headers.find(entry => entry.source === source);
    const header = rule.headers.find(item => item.key === 'Content-Security-Policy');
    header.value = header.value.replaceAll("https://accounts.google.com", "https://accounts.google.com https://bursyar-staging-review.firebaseapp.com");
   }
+  writeFileSync(join(dir, 'vercel.json'), JSON.stringify(sharedPolicy));
+  assert.ok(validateRepository({root: dir}).failures.some(label => /names only the host's own exact contract Firebase origin/.test(label)));
   writeFileSync(join(dir, 'vercel.json'), JSON.stringify(withStaging));
   const valid = validateRepository({root: dir});
   assert.deepEqual(valid.failures, [], 'a valid host-scoped staging rewrite pair passes static validation');

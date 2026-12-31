@@ -2,7 +2,8 @@ import {signIn,setKeepSignedIn,keepSignedIn,getAccountCapability} from './auth.j
 import {betaText} from './public-beta-copy.js';
 import {rateLimitText} from './rate-limit-copy.js';
 import {setGoogleButtonContent} from './google-mark.js';
-import {authHostStatus,authHostNotice} from './auth-host.js';
+import {authHostStatus,authHostNotice,signInDisabled} from './auth-host.js';
+import {authText} from './auth-copy.js';
 import {AUTH_ACTION_TIMEOUT_MS,withTimeout} from './auth-status.js';
 // A visible, in-place sign-in recovery action for panels whose data is private.
 // The panel is responsible for remounting after 'bursyar:identity'; this control
@@ -111,6 +112,13 @@ export function mountSignInAction(language='en',noteText,{shared=false,why='',on
  // outside-click handler cannot close the dialog opened inside the catch.
  const openAccountDialog=()=>setTimeout(()=>{const account=document.querySelector('.site details.account');if(account&&!account.open)account.open=true;},0);
  wrap.append(note,...(reason?[reason]:[]),keepLabel,button,useEmail,status,enrolment);
+ // Sign-in is off for this whole version: say so, and offer no way in that
+ // cannot work.
+ if(signInDisabled()){
+  for(const control of [keepLabel,button,useEmail])control.remove();
+  status.textContent=authText(language).configuration;
+  return wrap;
+ }
  if(!hostStatus.available)showHostNotice();
  async function verify(){
   status.textContent=t.checking;

@@ -12,12 +12,12 @@
 
 | Field | Production | Staging | Preview | Local | Planned public |
 |---|---|---|---|---|---|
-| Status | `active` | `owner_action_required` | `owner_action_required` | `active` | `planned_not_active` |
+| Status | `active` | `owner_action_required` | `auth_disabled` | `active` | `planned_not_active` |
 | Site / origin | `https://bursyar.vercel.app` | `https://staging.borsiyeh.com` | none (no stable host) | `http://localhost:5173` | none; hosts `borsiyeh.com`, `www.borsiyeh.com`, `borsiyeh.org` |
 | Authorized hosts | `bursyar.vercel.app` only | `staging.borsiyeh.com` only | none; temporary `*.vercel.app` never trusted | `localhost`, `127.0.0.1` | none until activated |
-| Firebase project | `afghanistanian-scholarships` | **null (owner action)** | **null (owner action)** | `demo-bursyar` | `afghanistanian-scholarships` declared, inactive |
-| Firebase authDomain | `afghanistanian-scholarships.firebaseapp.com` | **null (owner action)** | **null (owner action)** | `127.0.0.1:9099` | same project declared, inactive |
-| Auth handler mode | `same-origin` | `same-origin` (contract; project pending) | `firebase-hosted` (not deployable until configured) | `firebase-hosted` (emulator only) | not active |
+| Firebase project | `afghanistanian-scholarships` | **null (owner action)** | null (sign-in off) | `demo-bursyar` | `afghanistanian-scholarships` declared, inactive |
+| Firebase authDomain | `afghanistanian-scholarships.firebaseapp.com` | **null (owner action)** | null (sign-in off) | `127.0.0.1:9099` | same project declared, inactive |
+| Auth handler mode | `same-origin` | `same-origin` (contract; project pending) | `firebase-hosted` (unused while sign-in is off) | `firebase-hosted` (emulator only) | not active |
 | Backend URL | `https://bursyar-api.onrender.com` | `https://bursyar-release-review.onrender.com` | `https://bursyar-release-review.onrender.com` | `http://127.0.0.1:8787` | not declared |
 | Storage scope | `production` | `review` | `review` | `local` | not declared |
 | Enrollment | `closed_pilot`, `reviewEnrollment:false` | `closed_pilot`, review enrollment allowed by backend policy | `closed_pilot`, no review enrollment in contract | `closed_pilot` | not declared |
@@ -32,6 +32,10 @@ the owner supplies a separate non-production Firebase project.
 `afghanistanian-scholarships` for staging. That conflicts with this checked-in isolation contract.
 Mission 48B did not change the contract because it must not modify Firebase configuration; owner
 and independent auditor must resolve the conflict before staging activation.
+
+**Resolved, Mission 57 (31 December 2026):** the owner approved a separate non-production Firebase
+project, which replaces the 27 December decision to share the production one. Preview sign-in stays
+off until the owner authorizes it.
 
 ## 2. Required Vercel / Render / Firebase / DNS settings by environment
 
@@ -82,6 +86,9 @@ and independent auditor must resolve the conflict before staging activation.
 - Vercel auth rewrites for staging host must target the staging Firebase project handler and
   `/__/firebase/init.json`, never production. Validator currently requires staging contract active
   and separate; deployment validation fails until configured.
+- Once the project exists, `node scripts/configure-staging-firebase.mjs PROJECT_ID --write` fills the
+  contract and adds the staging rewrites and staging-only CSP rules in one checked step. Each host is
+  served a CSP that names only its own Firebase project; the validator refuses a shared one.
 - Backend: `https://bursyar-release-review.onrender.com` with review storage scope and review
   enrollment policy; never production storage or production backend.
 - DNS: keep `staging.borsiyeh.com` stable and protected; do not activate public domains.
@@ -92,10 +99,11 @@ and independent auditor must resolve the conflict before staging activation.
 - No stable host; `origin: null`, `continueUrlBase: null`, `authorizedHosts: []`.
 - Never add temporary `*.vercel.app` hostnames to Firebase Authorized domains,
   `VITE_AUTH_AUTHORIZED_HOSTS`, or the contract.
-- Preview is `owner_action_required` and has no Firebase project. The validator fails closed for
-  every preview build until the separate review Firebase project (same as staging) is configured
-  and preview is marked active. An unconfigured preview cannot pass the build guard.
-- Google sign-in is disabled in contract (`googleSignIn:false`) and email-only when configured.
+- Preview is `auth_disabled`: every sign-in method is off and it has no Firebase project. A preview
+  build passes only when no Firebase variable reaches it, and fails closed otherwise. The bundle is
+  built with `VITE_AUTH_DISABLED`, set by `scripts/build.mjs` from the contract and never from a
+  dashboard, so the app starts no sign-in service and says that sign-in is unavailable.
+- Until `VITE_FIREBASE_*` is limited to Production in Vercel, every preview build is refused.
 - Preview hostnames route to the review backend/storage; Vercel protection stays on.
 
 ### Local (`localhost` / `127.0.0.1`)
@@ -129,7 +137,7 @@ Static mode validates the checked-in contract and repository wiring without depl
 - contract schema and reviewed auth handler modes;
 - production exact host/project/authDomain/backend/storage/closed-pilot/authorized hosts;
 - staging isolation (never names production Firebase/backend/storage/host; records owner actions);
-- preview never trusts temporary Vercel URLs; Google disabled with email-only configuration;
+- preview never trusts temporary Vercel URLs and has every sign-in method off;
 - local loopback/emulator-only;
 - planned domains inactive and no wildcard/temporary hosts;
 - `vercel.json` has host-gated auth rewrites, auth rewrites target the exact production handler,
@@ -145,8 +153,8 @@ Deployment mode (`--env <name>`) additionally checks deployment environment vari
 `VITE_FIREBASE_API_KEY` presence without value, `BURSYAR_ORIGIN`, `FIREBASE_PROJECT_ID`,
 `FIREBASE_WEB_API_KEY` presence without value), matching
 contract values, and build/storage/enrollment isolation. A hosted Vercel build (`VERCEL=1`) refuses
-`local` and requires the declared environment to match `VERCEL_ENV` (`production`, `preview`,
-`development` or `staging`); a hosted Render build (`RENDER` present) requires a valid non-local
+`local` and requires the declared environment to match Vercel's own report:
+`production` needs `VERCEL_ENV=production`; `staging` needs `VERCEL_ENV=preview` with `VERCEL_TARGET_ENV=staging`, because Vercel reports a custom environment's name only there; `preview` needs `VERCEL_ENV=preview` with no other target. A contradictory or unknown pair stops the build. A hosted Render build (`RENDER` present) requires a valid non-local
 `VITE_AUTH_ENVIRONMENT`. `npm run build` (`scripts/build.mjs`) runs the static checks always and
 this deployment validation whenever `VERCEL=1`, `RENDER` is present or `VITE_AUTH_ENVIRONMENT` is
 set; it stops the build before Vite on any failure.

@@ -671,7 +671,7 @@ export function mountDocuments(root,language='en'){
  const deletedDocumentIds=new Set();
  // Preserve the request key across uncertain responses without automatic retries.
  let lastUploadText=null,lastUploadMethod=null,lastUploadRequestId=null;
- async function busy(action){if(inFlight)return;inFlight=true;section.setAttribute('aria-busy','true');status.textContent=t.busy;for(const button of section.querySelectorAll('button'))button.disabled=!button.hasAttribute('data-keep-enabled');try{await action();}catch(error){if(error?.code==='notFoundError'&&mountEpoch===identityEpoch&&section.isConnected){current=null;content.replaceChildren();setDocumentStage('upload');try{await refreshLibrary();}catch{/* ignore secondary refresh error */}}status.textContent=(error.code==='rateLimitError'?rateLimitText(language):error.code==='accountNotEnrolled'?(betaText(language,'signIn')??signInActionCopy[language])?.notEnrolled:undefined)??t[error.code]??t.error;}finally{if(status.textContent===t.busy)status.textContent='';inFlight=false;section.removeAttribute('aria-busy');for(const button of section.querySelectorAll('button'))button.disabled=false;open.disabled=!chooser.value;upload.disabled=atCapacity||requiresSignIn;if(cancelExtraction)cancelExtraction.hidden=true;if(progressWrap)progressWrap.hidden=true;}}
+ async function busy(action){if(inFlight)return;inFlight=true;section.setAttribute('aria-busy','true');status.textContent=t.busy;for(const button of section.querySelectorAll('button'))button.disabled=!button.hasAttribute('data-keep-enabled');try{await action();}catch(error){if(error?.code==='notFoundError'&&mountEpoch===identityEpoch&&section.isConnected){current=null;retainedPreview=null;closeEnlarge();content.replaceChildren();setDocumentStage('upload');try{await refreshLibrary();}catch{/* ignore secondary refresh error */}}status.textContent=(error.code==='rateLimitError'?rateLimitText(language):error.code==='accountNotEnrolled'?(betaText(language,'signIn')??signInActionCopy[language])?.notEnrolled:undefined)??t[error.code]??t.error;}finally{if(status.textContent===t.busy)status.textContent='';inFlight=false;section.removeAttribute('aria-busy');for(const button of section.querySelectorAll('button'))button.disabled=false;open.disabled=!chooser.value;upload.disabled=atCapacity||requiresSignIn;if(cancelExtraction)cancelExtraction.hidden=true;if(progressWrap)progressWrap.hidden=true;}}
  let pendingId,remaining=documentLimit,atCapacity=false;
  const publishStatus=detail=>{
   if(section.isConnected&&mountEpoch===identityEpoch)
@@ -707,13 +707,15 @@ export function mountDocuments(root,language='en'){
     const itemReview=element('button',t.reviewAction,rowActions);itemReview.type='button';itemReview.className='primary-link secondary';itemReview.dataset.action='review-document-item';itemReview.dataset.documentId=item.id;itemReview.setAttribute('aria-describedby',titleId);
     const itemDelete=element('button',t.deleteAction,rowActions);itemDelete.type='button';itemDelete.className='text-button danger';itemDelete.dataset.action='delete-document-item';itemDelete.dataset.documentId=item.id;itemDelete.setAttribute('aria-describedby',titleId);
    }
-   if(!items.length)element('option',l.empty,chooser).value='';
-   chooser.disabled=!items.length;
-   const pending=items.filter(item=>!item.reviewed);
+   // Every count uses the same filtered list as the cards: a late answer from
+   // before a deletion must not count, or point at, the deleted document.
+   if(!list.length)element('option',l.empty,chooser).value='';
+   chooser.disabled=!list.length;
+   const pending=list.filter(item=>!item.reviewed);
    pendingId=pending[0]?.id;
    open.disabled=!chooser.value;
-   publishStatus({total:items.length,pending:pending.length});
-   remaining=Math.max(0,documentLimit-items.length);atCapacity=items.length>=documentLimit;
+   publishStatus({total:list.length,pending:pending.length});
+   remaining=Math.max(0,documentLimit-list.length);atCapacity=list.length>=documentLimit;
    capacity.textContent=(capacityCopy[language]??capacityCopy.en).slots(number.format(remaining));
    upload.disabled=atCapacity||requiresSignIn;
    if(atCapacity)status.textContent=(capacityCopy[language]??capacityCopy.en).full;
@@ -778,21 +780,35 @@ export function mountDocuments(root,language='en'){
   deleteConfirm.disabled=true;closeDeleteDialog({restoreFocus:false});
   await run(item);
  });
+ // The one way a document is deleted, from its card or from the reader. Once the
+ // server confirms, everything this tab holds of it goes at once: the card, the
+ // reader, and the page pictures. A failed read afterwards cannot bring it back.
+ const deleteDocument=async target=>{
+  await busy(async()=>{
+   let outcome=t.deleted;
+   try{await api('/api/documents/'+encodeURIComponent(target.id),'DELETE');}
+   // Already deleted, for example in another tab: the result is the same.
+   catch(error){if(error?.code!=='notFoundError')throw error;outcome=t.notFoundError;}
+   deletedDocumentIds.add(target.id);
+   if(current?.id===target.id){current=null;content.replaceChildren();/* An empty reader must not keep claiming the review stage is current. */setDocumentStage('upload');}
+   if(retainedPreview?.docId===target.id){retainedPreview=null;closeEnlarge();}
+   for(const row of [...libraryList.children])if(row.dataset.documentId===target.id)row.remove();
+   for(const option of [...chooser.options])if(option.value===target.id)option.remove();
+   let readError=null;
+   try{publish(await api('/api/profile'));}catch(error){readError=error;}
+   try{await refreshLibrary();}catch(error){readError??=error;}
+   // The deletion is done either way; say so first, then what could not be read.
+   status.textContent=readError?`${outcome} ${t[readError.code]??t.error}`:outcome;
+  });
+  focusAfterDelete();
+ };
  libraryList.addEventListener('click',event=>{
   const button=event.target.closest('button[data-action]');if(!button)return;
   const item=librarySnapshot.items.find(entry=>entry.id===button.dataset.documentId);if(!item)return;
   const action=button.dataset.action;
   if(action==='open-document-item')busy(async()=>{chooser.value=item.id;await openDocument(item.id);});
   else if(action==='review-document-item')busy(async()=>{chooser.value=item.id;await openDocument(item.id,{review:true});});
-  else if(action==='delete-document-item')openDeleteDialog(item,async target=>{
-   await busy(async()=>{
-    await api('/api/documents/'+encodeURIComponent(target.id),'DELETE');
-    deletedDocumentIds.add(target.id);
-    if(current?.id===target.id){current=null;content.replaceChildren();setDocumentStage('upload');}
-    publish(await api('/api/profile'));status.textContent=t.deleted;await refreshLibrary();
-   });
-   focusAfterDelete();
-  });
+  else if(action==='delete-document-item')openDeleteDialog(item,deleteDocument);
  });
  pendingOpeners.set(root,()=>{
   if(pendingId)busy(async()=>{
@@ -1305,12 +1321,7 @@ export function mountDocuments(root,language='en'){
   });
   const remove=element('button',t.remove,content);remove.type='button';remove.className='text-button danger';remove.dataset.action='delete-document';
   remove.addEventListener('click',()=>{
-   openDeleteDialog({id:doc.id,title:documentHeading(doc.text),uploadedAt:doc.uploadedAt},async()=>{
-    await busy(async()=>{
-     await api(`/api/documents/${doc.id}`,'DELETE');deletedDocumentIds.add(doc.id);current=null;retainedPreview=null;closeEnlarge();content.replaceChildren();publish(await api('/api/profile'));status.textContent=t.deleted;/* An empty reader must not keep claiming the review stage is current. */setDocumentStage('upload');await refreshLibrary();
-    });
-    focusAfterDelete();
-   });
+   openDeleteDialog({id:doc.id,title:documentHeading(doc.text),uploadedAt:doc.uploadedAt},deleteDocument);
   });
   // The reader can render while the enclosing save/open operation still refreshes
   // the library. Keep its controls disabled until that operation releases the
