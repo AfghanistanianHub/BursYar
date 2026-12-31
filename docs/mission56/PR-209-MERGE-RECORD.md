@@ -104,4 +104,4 @@ Not tested on staging: signing in, uploads and OCR on a real account. Staging us
 
 ### CI on the merge commit
 
-`verify`, `docling-integration`, `presidio-integration`, `trafilatura-integration` and `macos-helper` pass in both runs. `browser`, `visual-ux`, `scan-webkit` and `emulator` were still running when this was written; see the checks on the commit for their final state.
+Every check passed, in both runs.

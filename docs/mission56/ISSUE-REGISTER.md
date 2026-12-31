@@ -17,7 +17,7 @@ The combined candidate is the baseline `316c0d26` plus #209, #208, #207 and the 
 | BY-11 | Skipped heading level | **Still open** | Scholarships page goes h1 to h3. No skip on any other page measured | Small HTML change |
 | BY-12 | Overflow at 200% text | **Still open** | 3px, English homepage only. Four other public pages: 0 | Small CSS change |
 | BY-13 | Controls under 44px | **Partially fixed** (#207) | Dashboard logo 35px, header logo 34px in Dari and Pashto, some links 28–33px, one 107×21px link | Backlog |
-| BY-14 | Text under 12px | **Partially fixed** (#207, #208) | No 11px text in the signed-in pages. Left: walk-through numbers and desktop section labels at 11px; the helper line under "Keep me signed in" at 10.8px | Backlog |
+| BY-14 | Text under 12px | **Partially fixed** (#207, #208) | No 11px text in the signed-in pages. Left: walk-through numbers and desktop section labels at 11px; the helper line under "Keep me signed in" at 10.8px in one place; and the story counter at **8px on phones**, found on staging on 31 December and missed by the audit (`src/v0-integration.css`, the phone rule for `.v0-story-count`) | Backlog, counter first |
 | BY-15 | Disclosure rows misaligned | **Still open** | 15px apart in all languages | One line of CSS |
 | BY-16 | Stylesheet architecture | **Still open**, moved out by your instruction | See `BY-16-DESIGN-SYSTEM-MISSION.md` | Separate mission |
 | BY-17 | *New.* Focused cards in two other sideways strips were mostly off screen on phones | **Verified fixed** here, because BY-03 asks that outlines are not clipped | 0 clipped | None |
