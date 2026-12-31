@@ -74,9 +74,9 @@ The full per-finding status is in [`docs/AUDIT-REMEDIATION.md`](docs/AUDIT-REMED
    runs the same check for today and one week ahead and opens or updates a
    tracking issue, so expiry is reported before it fails a branch.
    Check the current catalog and matching ledger together. Mission 56 retained
-   13 automated reads dated 2026-12-23. They pass through 2027-01-06 and
-   become overdue on 2027-01-07 unless a later supported read replaces them.
-   See the [review register](docs/mission56/README.md).
+   13 automated source reads dated 2026-12-31. They pass through 2027-01-14 and
+   become overdue on 2027-01-15 unless a later supported read replaces them.
+   See the [dated research report](docs/RESEARCH-RECHECK-2026-12-31.md).
 3. Deploy the backend from this same commit, then record its `/health` commit
    here. Frontend and backend must match before the release is called done.
 4. Deploy the frontend, then:

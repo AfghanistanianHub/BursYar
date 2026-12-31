@@ -13,6 +13,9 @@
  --paper:#FEFDFB; --paper-2:#f5f2ec; --paper-3:#ece7dd; --paper-4:#e2dccf;
  --ink:#1A1A1A; --ink-2:#2b3947; --muted:#59646f; --faint:#616D78;
  --line:#D8D0C8; --line-strong:#cfc7b8; --line-ink:#26384c;
+ /* Boundary of a field someone types in, picks from or drops a file on. At
+    least 3:1 on every field background (WCAG 1.4.11). Dividers keep --line. */
+ --control-line:#8A8274;
  --navy:#1E3A5F; --navy-2:#16304f; --navy-3:#2c4c6b; --navy-soft:#eaeff4; --navy-mist:#f2f5f8;
  --accent:#3158d8; --accent-soft:#eef2ff;
  /* The approved v0 story palette. Declared here because the working tools use it
@@ -94,15 +97,21 @@ html[lang=fa] .bx-eyebrow,html[lang=ps] .bx-eyebrow{letter-spacing:0; font-size:
 .site :is(input[type=text],input[type=search],input[type=url],input[type=email],input[type=password],input[type=number],input:not([type]),textarea,select),
 .site :is(input[type=date],input[type=month]){
  width:100%; min-height:46px; padding:11px 14px; color:var(--ink);
- background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--r-sm);
+ background:var(--surface); border:1px solid var(--control-line); border-radius:var(--r-sm);
  font:inherit; font-size:var(--text-small); font-weight:400; line-height:1.45;
  transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),background var(--dur) var(--ease);
 }
+/* Outranks the pale border this field gets from v0-integration.css. */
+.site #source-entry input{border-color:var(--control-line)}
 .site textarea{min-height:120px; resize:vertical; line-height:1.6}
 .site :is(input,textarea)::placeholder{color:var(--faint); opacity:1}
 .site :is(input,select,textarea):hover{border-color:var(--faint)}
 .site :is(input,select,textarea):focus-visible,.site :is(input,select,textarea):focus{
  outline:none; border-color:var(--navy-2); box-shadow:0 0 0 3px rgba(29,58,87,.14); background:#fff;
+}
+/* Forced colours drop shadows, so the ring above needs a real outline there. */
+@media (forced-colors:active){
+ .site :is(input,select,textarea):is(:focus,:focus-visible){outline:3px solid CanvasText; outline-offset:2px}
 }
 .site select{
  appearance:none; -webkit-appearance:none; cursor:pointer; padding-inline-end:40px;
@@ -162,7 +171,7 @@ html[dir=rtl] .site select{background-position:left 14px center; padding-inline:
    browser's. The input keeps the click, focus, label and drop target. */
 .site .file-control{position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2) var(--s3);
  inline-size:100%; min-inline-size:0; min-block-size:46px; padding:var(--s1) var(--s2);
- background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--r-sm)}
+ background:var(--surface); border:1px solid var(--control-line); border-radius:var(--r-sm)}
 .file-control>input[type=file]{position:absolute; inset:0; inline-size:100%; block-size:100%; margin:0; padding:0;
  opacity:0; cursor:pointer; font-size:var(--text-small)}
 .file-control-button{display:inline-flex; align-items:center; min-block-size:36px; padding:6px 14px;
@@ -227,7 +236,7 @@ html[dir=rtl] .site summary::before{order:-1}
 .site .logo:hover{color:var(--navy-2)}
 .site .editorial-nav{display:flex; align-items:center; gap:clamp(10px,1.7vw,26px)}
 .site .editorial-nav a{
- position:relative; padding:8px 2px; font-size:var(--text-micro); font-weight:600; letter-spacing:.13em;
+ position:relative; padding:8px 2px; font-size:.75rem; font-weight:600; letter-spacing:.13em;
  text-transform:uppercase; color:var(--ink-2); text-decoration:none; white-space:nowrap;
 }
 html[lang=fa] .site .editorial-nav a,html[lang=ps] .site .editorial-nav a{letter-spacing:0; font-size:.8125rem; text-transform:none}
@@ -283,7 +292,7 @@ html:has(.account-dialog[open]) {overflow:hidden}
 .site .account-dialog .bx-auth-form{gap:var(--s2)}
 .site .account-dialog .bx-auth-form label{font-weight:600; font-size:var(--text-small); color:var(--ink)}
 .site .account-dialog .bx-auth-form input:not([type=checkbox]){box-sizing:border-box; inline-size:100%; min-block-size:44px; padding:10px 12px; font:inherit;
- color:var(--ink); background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--r-sm)}
+ color:var(--ink); background:var(--surface); border:1px solid var(--control-line); border-radius:var(--r-sm)}
 .site .account-dialog .bx-auth-form input[aria-invalid=true]{border-color:var(--bad); box-shadow:0 0 0 1px var(--bad)}
 .site .account-dialog :is(input,button,a):focus-visible{outline:3px solid var(--accent); outline-offset:2px}
 .site .account-dialog .bx-password{position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--s2); align-items:stretch}
@@ -297,7 +306,7 @@ html:has(.account-dialog[open]) {overflow:hidden}
 .site .account-dialog .bx-auth-optional{display:grid; gap:var(--s2); margin:0; padding:var(--s3); border:1px dashed var(--line-strong); border-radius:var(--r-sm)}
 .site .account-dialog .bx-auth-optional legend{padding-inline:var(--s1); font-weight:600; font-size:var(--text-small)}
 .site .account-dialog label.sign-in-keep{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:10px; row-gap:2px; align-items:start; font-weight:500}
-.site .account-dialog label.sign-in-keep>small{grid-column:2; color:var(--muted); font-size:var(--text-micro); font-weight:400; line-height:1.5}
+.site .account-dialog label.sign-in-keep>small{grid-column:2; color:var(--muted); font-size:var(--text-caption); font-weight:400; line-height:1.5}
 .site .account-dialog label.sign-in-keep input{inline-size:22px; block-size:22px; margin:2px 0 0}
 .site .account-dialog .bx-auth-submit{background:var(--surface); color:var(--navy); border-color:var(--navy); font-weight:600}
 .site .account-dialog .bx-auth-submit:hover{background:var(--navy-soft)}
@@ -516,7 +525,7 @@ html[lang=fa] .site .bx-walk-step-copy strong,html[lang=ps] .site .bx-walk-step-
 .site #top .bx-walk-foot .trust-explainer[open]{padding:0 var(--s5) var(--s5); border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface)}
 
 /* ---------- Narrative picture caption ---------- */
-.site .bx-hero .by-story-footnote{margin:var(--s3) 0 0; color:var(--faint); font-size:var(--text-micro); line-height:1.6; text-align:center}
+.site .bx-hero .by-story-footnote{margin:var(--s3) 0 0; color:var(--faint); font-size:var(--text-caption); line-height:1.6; text-align:center}
 
 /* ---------- Opportunities: three leads across the page ---------- */
 .site .editorial-selected-heading{display:grid; gap:var(--s4); margin-bottom:clamp(24px,3vw,40px)}
@@ -529,8 +538,8 @@ html[lang=fa] .site .editorial-selected-heading h2,html[lang=ps] .site .editoria
 .site .editorial-opportunity{display:flex; flex-direction:column; gap:var(--s2); min-width:0; padding:var(--s5);
  background:var(--surface); border:1px solid var(--line); border-top:2px solid var(--navy-2); border-radius:var(--r-xs)}
 .site .editorial-opportunity-num{font-family:var(--font-mono); font-size:var(--text-micro); color:var(--faint)}
-.site .editorial-opportunity-meta{margin:0; font-size:var(--text-micro); letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
-html[lang=fa] .site .editorial-opportunity-meta,html[lang=ps] .site .editorial-opportunity-meta{letter-spacing:0}
+.site .editorial-opportunity-meta{margin:0; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
+html[lang=fa] .site .editorial-opportunity-meta,html[lang=ps] .site .editorial-opportunity-meta{letter-spacing:0; font-size:var(--text-caption)}
 .site .editorial-opportunity h3{margin:0; font-size:clamp(1.2rem,1.55vw,1.4rem); font-weight:400; line-height:1.25}
 .site .editorial-opportunity-provider{margin:0; font-size:var(--text-caption); color:var(--muted)}
 .site .editorial-opportunity-compare{margin:auto 0 0; padding-top:var(--s3); border-top:1px solid var(--line); font-size:var(--text-caption); color:var(--faint); line-height:1.6}
@@ -773,7 +782,7 @@ html:is([lang=fa],[lang=ps]) .site :is(.assistant h2,.aw-head h2,#workspace-over
 .site .sign-in-action>p{color:var(--muted); margin:0; line-height:1.55}
 .site .sign-in-action label.sign-in-keep:has(>input){display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:10px; row-gap:2px; align-items:start; letter-spacing:normal}
 .site .sign-in-action .sign-in-keep>span{align-self:center}
-.site .sign-in-action .sign-in-keep>small{grid-column:2; color:var(--muted); font-size:var(--text-micro); line-height:1.5}
+.site .sign-in-action .sign-in-keep>small{grid-column:2; color:var(--muted); font-size:var(--text-caption); line-height:1.5}
 /* Profile and documents share one disclosure. The profile carries the full
    sign-in card (with the keep-signed-in preference, which is shared state);
    later sections repeat only a one-line prompt and the same action. */
@@ -1033,7 +1042,7 @@ html:is([lang=fa],[lang=ps]) .site :is(.assistant h2,.aw-head h2,#workspace-over
  }
  .site #source-entry { padding:var(--s4); border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface-2); }
  .site #source-entry .source-steps { background:transparent; border:0; border-block-start:1px solid var(--line); border-radius:0; }
- .site #source-entry input { border-color:var(--line-strong); }
+ .site #source-entry input { border-color:var(--control-line); }
  .site #analyze-form>.ai-consent { margin:0; padding:var(--s4); border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); }
  .site #analyze-form>.ai-consent h3 { font-size:var(--text-h3); }
  .site #analyze-form>.ai-consent p { font-size:var(--text-small); line-height:var(--lh-body); }

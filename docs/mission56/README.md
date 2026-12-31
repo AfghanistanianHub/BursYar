@@ -1,41 +1,67 @@
-# Mission 56 scholarship review · 31 December 2026 UTC
+# Mission 56: accessibility fixes and combined V4 verification
 
-**Owner review required. No renewal of any source date.** Both supplied ZIP copies match SHA-256 `240447f2ec568b1dfa7d4ed2dbb635ca717d018dc614639d5d4b028490ce682c`. Four checksum entries, three manifest file sizes and hashes, 13 distinct catalog IDs and all 57 UTF-8 excerpt hashes agree. These checks identify the submitted material. They cannot establish who fetched it or when.
+31 December 2026. Baseline `316c0d26e0db24c6a77eadb5c4dc17cc72eb650b`.
 
-## Evidence and decisions
+## Verdicts
 
-The target moved from `316c0d26e0db24c6a77eadb5c4dc17cc72eb650b` to `a0fc4556ca7ccf9135b06f648de4326dc8d83981` during review. Research files match across those commits. The [existing report](../RESEARCH-RECHECK-2026-12-23.md) records the conservative 23 December date for the 24 December review. The package's 16 December ledger reference and 22 November catalog comment are obsolete.
+| | Verdict |
+|---|---|
+| **Design readiness** | **CONDITIONAL GO, 7.2 / 10** (was 7.0). The authorised defects are fixed. One new P1 in #207, BY-19, must be fixed before #207 merges |
+| **Overall release readiness** | **NO-GO for now.** Blockers outside this mission are still open; see `RELEASE-BLOCKERS.md` |
 
-The workspace proxy denied direct HTTPS requests before origin TLS negotiation. Exa returned institutional page text for all 13 primary URLs and 31 other URLs. The Afghanistan page was unavailable. The service did not supply crawl timestamps. The package contains no dated original responses. A publication date or a successful indexed text match cannot date a live fetch. No certificate checks were disabled. The observations below describe the indexed copies. No record qualifies for a new dated read on this evidence. All remain automated, pending human review, with fee and English verification false.
+Neither verdict authorises a merge or release.
 
-| Record and source | What the source supports | Decision and uncertainty |
-|---|---|---|
-| [chevening-2027](https://www.chevening.org/scholarships/application-timeline/) | October 2026 closure and a country-specific deadline. | Keep the dated closure and null deadline. The [Afghanistan page](https://www.chevening.org/scholarship/afghanistan/) returned CRAWL_NOT_FOUND. The reported 302, 404 text and [selector](https://www.chevening.org/apply/) entry could not be independently confirmed. Do not infer reopening. |
-| [gates-cambridge-2027](https://www.gatescambridge.org/apply/timeline/) | International round usually 8 December or 6 January, course dependent. | Keep null. [UKVI guidance](https://www.gov.uk/guidance/visa-brake-changes-to-the-uk-visa-system) lists Afghan main applicants applying outside the UK for Student entry clearance. Check current applicability separately from scholarship criteria. |
-| [nyuad-2027](https://nyuad.nyu.edu/en/apply/undergraduate/apply.html) | [Dates](https://nyuad.nyu.edu/en/apply/undergraduate/apply/key-dates-and-deadlines.html) show 1 and 5 January admission cutoffs. [Aid notice](https://nyuad.nyu.edu/en/apply/undergraduate/scholarships-and-financial-aid/apply-for-financial-aid.html) extends ED II CSS Profile to 22 January. | No year on table. Keep null. The expected 15 January reopening after the incident is provisional. Aid timing does not extend admission. |
-| [auaf-online](https://www.auaf.edu.af/admissions) | Fall 2027 form unavailable despite older opening language. [Spring MBA](https://www.auaf.edu.af/MBA) excludes scholarships for this intake. | Keep null. Do not transfer MBA cost or funding conditions to undergraduate applicants. Verify English-score requirements. |
-| [auw-bachelor](https://asian-university.org/admissions/) | Undated open banner and [general aid](https://asian-university.org/admissions/scholarships-financial-aid/) conflict with assuming aid for Afghan applicants. | Keep null and flag funding uncertain. See portal finding below. |
-| [mespom-2027](https://mespom.eu/application-deadlines-and-admissions-calendar) | 7 January 2027, 23:59 CET for aid or visa-sensitive applicants. | Retain date. Calendar provisional. Later self-financing dates have distinct criteria. |
-| [kaust-2027](https://admissions.kaust.edu.sa/how-to-apply/admission-timelines) | Fall round 2 closes 3 January 2027. Round 3 opens 4 January and closes 21 March. | Retain tentative round 2 date. No cutoff zone established. MS and PhD appear, combined MS/PhD is unclear. |
-| [yenching-2027](https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm) | [Extension](https://yenchingacademy.pku.edu.cn/info/1040/5833.htm) supersedes 30 November for international students. TOEFL iBT Overall 5 with a dated legacy score exception. | Keep 1 December 2026 closed. The 8 January date concerns mainland candidates. Confirm exceptions before using scores. |
-| [mmeg-us-canada](https://www.mmeg.org/apply/) | 15 September to 15 January, 11:59 pm EST. Afghanistan on [country list](https://www.mmeg.org/eligibility-country-list). | Keep null. A portal path cannot establish cycle year. Verify registration, in-person study and visa conditions. |
-| [uts-twente-2027](https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/) | 1 April 2027, 16:00 CET as printed. EUR 3,000–22,000 for one year. | Retain partial funding. Confirm local clock and programme before applying. |
-| [adb-jsp](https://www.adb.org/work-with-us/careers/japan-scholarship-program) | Afghanistan listed, 27 institutions, residence restrictions. | Keep null. Six months' lead time is guidance. Verify the institution cutoff and residence requirements. |
-| [radboud-2027](https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme) | OSIRIS submission 31 January 2027 and completion 14 February, both 23:59 CET. | Retain first deadline and partial funding. EUR 2,771 tuition remains provisional. Living costs excluded. |
-| [sfu-communication-phd-2027](https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html) | Visible text gives 15 January 2027. [Funding](https://www.sfu.ca/communication/students/future-students/phd/funding-and-tuition.html) is conditional. | Retain date and warning about the earlier 3 January metadata. Indexed body cannot resolve that conflict or cutoff zone. Confirm before 3 January. |
+## What was fixed
 
-## AUW portal and access
+| | Before | After | Picture |
+|---|---|---|---|
+| **BY-01** Field borders | 1.50–1.66:1 | 3.40–3.77:1 at rest | `evidence/BY-01-field-borders-before-after.jpg` |
+| **BY-03** Focus in forced colours | No outline | Solid 3px outline, not clipped | `evidence/BY-03-forced-colours-before-after.jpg` |
+| **BY-09** Focused chapters | 7 of 36 cut off, up to 60px | 0 of 36 | `evidence/BY-09-chapters-before-after.jpg` |
 
-The [portal copy](https://apps.auw.edu.bd/admission) includes an undated notice addressed to Afghan candidates saying “scholarships are no longer available at this time.” It mentions fast-track consideration with personal or third-party funding. This does not establish a general admissions ban. The package reports a TLS error. The proxy blocked independent diagnosis before the certificate exchange, so neither failure nor recovery is established. Obtain written confirmation from admissions@auw.edu.bd and verify the portal with a trusted certificate chain before relying on it.
+The new colour, `#8A8274`, is a token called `--control-line`, used only for fields. The divider colour `#D8D0C8` is unchanged. "After" pictures show the combined candidate, so they also contain wording and layout from #207 and #208.
 
-## Package disposition
+The baseline, #207 and #208 all have these three defects.
 
-[Comparison](comparison.json) lists every catalog field checked, every proposed change as path, operation, previous value and proposed value, and the disposition of each excerpt by digest. The only proposed catalog changes are 13 date advances and deletion of Chevening's closure. All were rejected. Six absent funding fields are described as unrecorded in the manifest. No missing field was converted into a funding promise.
+## What was found
 
-Of 57 supplied quotes, 38 were literal substrings of extracted page text. Another 18 matched a contiguous sequence of case-folded words after ignoring punctuation and formatting. These do not prove verbatim HTML. The single unmatched quote was the Chevening error message. It cannot establish eligibility. Against 115 historical citations, 110 matched literally and two by word sequence. The remaining three concern AUAF English requirements, MESPOM's split word “forms” and KAUST's combined degree. Preserve the historical quotes with their own dates.
+- **BY-19, P1, in #207.** Links such as `#/find` can open near the footer on slow connections. A tested patch is ready.
+- **BY-18, P2.** Two signed-in pages can scroll sideways in WebKit. Needs an iPhone check.
+- **BY-17.** Focused cards in two other strips were mostly off screen. Fixed as part of BY-03.
 
-The submitted ledger fails the repository validator with 13 missing checks objects and one unexpected httpRedirect field. All 57 per-source readOn dates are absent. A separate dated ledger would leave the active ledger inconsistent with renewed catalog dates. The integrated ledger retains its six checks per row, original source excerpts, digests and individual dates. Later observations are review questions. No new check date, approval, eligibility rule or funding award follows from this report.
+Of the original 16 findings: 6 are fixed, 3 partly fixed and 7 open. None of the open ones is above P2.
 
-## Next source review
+## Score
 
-Reopen each primary URL over validated HTTPS, capture the final URL and retrieval date, check cycle and exceptions, and preserve dated excerpts. Synchronize the catalog, active ledger and dated report only for supported reads. The 14-day gate still accepts 6 January 2027 and rejects all 13 unchanged rows on 7 January. Deadline and freshness are independent.
+Each score is a reviewer's judgement out of 10, on the combined candidate.
+
+| Criterion | Audit | Now | Reason |
+|---|---|---|---|
+| Visual hierarchy | 7 | 8 | Blank warning bars gone |
+| Contrast and accessibility | 7 | 8 | Field borders and focus fixed; headings, real high contrast and screen readers still open |
+| The other ten | unchanged | unchanged | Improvements were too small to move a point |
+| **Average** | **7.0** | **7.2** | BY-19 is a functional fault, so it sets a condition instead of lowering a design score |
+
+## Changed files
+
+| File | Change |
+|---|---|
+| `src/design-system.css` | Token, shared fields, account dialog, upload control, source address, forced-colours outline |
+| `src/student-dashboard.css` | Dashboard fields and their forced-colours outline |
+| `src/style.css`, `src/workspace-refinements.css` | Base input and scholarship search use the token |
+| `src/visual-fixes.css` | Focused chapter outline and edge fade; stops the page moving while tabbing |
+| `src/main.js` | Brings a keyboard-focused strip item fully into view, without animation |
+| `verification/mission56-accessibility-browser.mjs` | New check: 54 cases, every chapter in all three languages |
+| `.github/workflows/visual-ux-fixes.yml` | Runs the new check |
+| `docs/mission56/` | This report, evidence and two patches for other pull requests |
+
+The branch also carries the design audit in `docs/design-audit/`. No authentication, backend, assessment, OCR, translation or legal text was changed, and no dependency was added.
+
+## Contents
+
+- `ISSUE-REGISTER.md`: BY-01 to BY-19 and the backlog
+- `DECISIONS.md`: five decisions, with pictures
+- `INTEGRATION-REHEARSAL.md`: merge orders, #207 and #208 investigations
+- `TEST-RESULTS.md`: every result, measurement and limit
+- `CANONICAL-BRANCH.md`: branch comparison and proposed text
+- `BY-16-DESIGN-SYSTEM-MISSION.md`, `RELEASE-BLOCKERS.md`

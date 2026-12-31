@@ -1,0 +1,390 @@
+{
+ "story-207": [
+  {
+   "t": "پروفایل",
+   "text": [
+    302,
+    346
+   ],
+   "count": [
+    20,
+    46
+   ],
+   "strip": [
+    54,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "شرطونه",
+   "text": [
+    228,
+    273
+   ],
+   "count": [
+    20,
+    46
+   ],
+   "strip": [
+    54,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "روڼتیا",
+   "text": [
+    167,
+    199
+   ],
+   "count": [
+    20,
+    46
+   ],
+   "strip": [
+    54,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "شواهد",
+   "text": [
+    101,
+    138
+   ],
+   "count": [
+    20,
+    46
+   ],
+   "strip": [
+    54,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "ناڅرګندتیا",
+   "text": [
+    14,
+    72
+   ],
+   "count": [
+    20,
+    46
+   ],
+   "strip": [
+    54,
+    370
+   ],
+   "covered": 26,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "راتلونکی ګام",
+   "text": [
+    78,
+    147
+   ],
+   "count": [
+    20,
+    46
+   ],
+   "strip": [
+    54,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  }
+ ],
+ "story-cand": [
+  {
+   "t": "پروفایل",
+   "text": [
+    302,
+    346
+   ],
+   "count": [
+    20,
+    37
+   ],
+   "strip": [
+    45,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "شرطونه",
+   "text": [
+    228,
+    273
+   ],
+   "count": [
+    20,
+    37
+   ],
+   "strip": [
+    45,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "روڼتیا",
+   "text": [
+    167,
+    199
+   ],
+   "count": [
+    20,
+    37
+   ],
+   "strip": [
+    45,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "شواهد",
+   "text": [
+    101,
+    138
+   ],
+   "count": [
+    20,
+    37
+   ],
+   "strip": [
+    45,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "ناڅرګندتیا",
+   "text": [
+    14,
+    72
+   ],
+   "count": [
+    20,
+    37
+   ],
+   "strip": [
+    45,
+    370
+   ],
+   "covered": 17,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "راتلونکی ګام",
+   "text": [
+    69,
+    138
+   ],
+   "count": [
+    20,
+    37
+   ],
+   "strip": [
+    45,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  }
+ ],
+ "story-208": [
+  {
+   "t": "پروفایل",
+   "text": [
+    302,
+    346
+   ],
+   "count": [
+    20,
+    37
+   ],
+   "strip": [
+    45,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "شرطونه",
+   "text": [
+    228,
+    273
+   ],
+   "count": [
+    20,
+    37
+   ],
+   "strip": [
+    45,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "روڼتیا",
+   "text": [
+    167,
+    199
+   ],
+   "count": [
+    20,
+    37
+   ],
+   "strip": [
+    45,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "شواهد",
+   "text": [
+    101,
+    138
+   ],
+   "count": [
+    20,
+    37
+   ],
+   "strip": [
+    45,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "ناڅرګندتیا",
+   "text": [
+    14,
+    72
+   ],
+   "count": [
+    20,
+    37
+   ],
+   "strip": [
+    45,
+    370
+   ],
+   "covered": 17,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  },
+  {
+   "t": "راتلونکی ګام",
+   "text": [
+    69,
+    138
+   ],
+   "count": [
+    20,
+    37
+   ],
+   "strip": [
+    45,
+    370
+   ],
+   "covered": 0,
+   "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0)"
+  }
+ ],
+ "p207-dashboard": {
+  "vis": true,
+  "overflow": 0,
+  "t24": [],
+  "ui": [
+   "20.66 fill 1.10 rgba(0, 0, 0, 0)"
+  ],
+  "er": []
+ },
+ "p207-account": {
+  "vis": true,
+  "overflow": 0,
+  "t24": [],
+  "ui": [
+   "20.66 fill 1.10 rgba(0, 0, 0, 0)",
+   "1.66 fill 1.00 rgb(207, 199, 184)"
+  ],
+  "er": []
+ },
+ "p207-documents": {
+  "vis": true,
+  "overflow": 0,
+  "t24": [],
+  "ui": [
+   "20.66 fill 1.10 rgba(0, 0, 0, 0)",
+   "1.68 fill 1.01 rgb(207, 199, 184)",
+   "1.66 fill 1.00 rgb(207, 199, 184)"
+  ],
+  "er": []
+ },
+ "selfc-1440": [
+  [
+   "none",
+   "none",
+   "rgb(0, 0, 0)"
+  ],
+  [
+   "none",
+   "none",
+   "rgba(5, 0, 73, 0.8)"
+  ]
+ ],
+ "selfc-390": [
+  [
+   "none",
+   "none",
+   "rgb(0, 0, 0)"
+  ],
+  [
+   "none",
+   "none",
+   "rgba(5, 0, 73, 0.8)"
+  ]
+ ],
+ "review-1440": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "small": [],
+  "axe": [],
+  "heads": "123332333",
+  "skips": [],
+  "err": [],
+  "h": 7089
+ },
+ "review-390": {
+  "overflow": 0,
+  "off": [],
+  "t24": [],
+  "small": [],
+  "axe": [],
+  "heads": "123332333",
+  "skips": [],
+  "err": [],
+  "h": 8292
+ }
+}
