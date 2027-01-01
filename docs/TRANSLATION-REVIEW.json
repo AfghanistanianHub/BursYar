@@ -4746,6 +4746,24 @@
       "ps": "ستاسو اسناد شخصي معلومات لري. هغه متن چې تاسو یې تاییدوئ ستاسو په حساب کې خصوصي ساتل کېږي، او کولای شئ بېرته ورته راشئ یا یې ړنګ کړئ. پرته له ننوتلو هم کولای شئ بورسونه وګورئ او لارښود بېلګه وازمویئ.",
       "status": "PENDING",
       "addedInMission52B": true
+    },
+    {
+      "source": "src/research-copy.js",
+      "key": "ukStudentVisaWarning",
+      "en": "If your studies require a UK Student visa, applications by Afghan nationals from outside the UK have been refused under the visa brake since 26 March 2026, regardless of residence. Existing valid UK visas remain valid; eligible in-country extensions or other routes may still be possible. Check the current guidance before applying or paying fees. This is separate from scholarship eligibility.",
+      "fa": "اگر تحصیل شما به ویزای تحصیلی بریتانیا نیاز دارد، از ۲۶ مارچ ۲۰۲۶ درخواست‌های این ویزا از سوی اتباع افغانستان که از خارج بریتانیا اقدام می‌کنند، صرف‌نظر از محل اقامت‌شان، بر اساس محدودیت ویزا رد می‌شود. ویزاهای معتبر فعلی بریتانیا همچنان اعتبار دارند؛ تمدید یا مسیرهای دیگر از داخل بریتانیا در صورت داشتن شرایط ممکن است. پیش از درخواست یا پرداخت هزینه، راهنمای رسمی و به‌روز را بررسی کنید. این موضوع از شرایط دریافت بورسیه جدا است.",
+      "ps": "که ستاسو زده کړې د برتانیا محصل ویزې ته اړتیا لري، د ۲۰۲۶ کال د مارچ له ۲۶ راهیسې د افغانستان د اتباعو هغه غوښتنلیکونه چې له برتانیا بهر سپارل کېږي، د اوسېدو له ځای پرته، د ویزې د محدودیت له مخې ردېږي. اوسنۍ معتبرې برتانوي ویزې پر خپل اعتبار پاتې دي؛ له برتانیا دننه تمدید یا نورې لارې د شرایطو د پوره کولو په صورت کې ممکنې دي. له غوښتنلیک یا فیس ورکولو مخکې تازه رسمي لارښود وګورئ. دا د بورس له شرایطو جلا موضوع ده.",
+      "status": "PENDING",
+      "addedInMission58": true
+    },
+    {
+      "source": "src/research-copy.js",
+      "key": "ukStudentVisaSource",
+      "en": "Official UK visa guidance",
+      "fa": "راهنمای رسمی ویزای بریتانیا",
+      "ps": "د برتانیا د ویزې رسمي لارښود",
+      "status": "PENDING",
+      "addedInMission58": true
     }
   ],
   "checks": [
