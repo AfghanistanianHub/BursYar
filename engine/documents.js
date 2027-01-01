@@ -564,6 +564,8 @@ export class DocumentStore {
     candidates.sort((a,b)=>String(b.at).localeCompare(String(a.at))||b.index-a.index);
     for(const candidate of candidates){
      const fact=candidate.fact;
+     // Nothing was there just before: the student had cleared it, so look no further back.
+     if(fact===null)return {known,fact:null};
      if(!fact||typeof fact!=='object'||Array.isArray(fact))continue;
      if(fact.sourceDocumentId===id|| (fact.sourceDocumentId&&!remainingIds.has(fact.sourceDocumentId)))continue;
      return {known,fact:structuredClone(fact)};

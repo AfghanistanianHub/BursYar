@@ -44,6 +44,26 @@ test('M57 deleting a document after the profile was erased never brings an erase
   assert.deepEqual(result.restoredFields, []);
 }));
 
+test('M57 deleting a document mapped twice never restores a value the student cleared in between', () => withStore(store => {
+  store.updateProfile(uid, {consent: true, values: {degree: 'bachelor'}});
+  const doc = store.upload(uid, {consent: true, mime: 'text/plain', text: 'Synthetic award line'});
+  const map = value => store.map(uid, doc.id, {fields: [{field: 'degree', value, sourceLine: 'Synthetic award line'}]});
+  map('master');
+  store.updateProfile(uid, {consent: true, values: {degree: null}});
+  map('doctorate');
+  const result = store.delete(uid, doc.id);
+  assert.deepEqual(store.profile(uid), {});
+  assert.deepEqual(result.removedFields, ['degree']);
+}));
+
+test('M57 deleting a document mapped twice in a row still restores the earlier declaration', () => withStore(store => {
+  store.updateProfile(uid, {consent: true, values: {degree: 'bachelor'}});
+  const doc = store.upload(uid, {consent: true, mime: 'text/plain', text: 'Synthetic award line'});
+  for (const value of ['master', 'doctorate']) store.map(uid, doc.id, {fields: [{field: 'degree', value, sourceLine: 'Synthetic award line'}]});
+  store.delete(uid, doc.id);
+  assert.equal(store.profile(uid).degree.value, 'bachelor');
+}));
+
 test('M57 editing a second page keeps the first edit marked as the student\'s own statement', () => withStore(store => {
   const doc = store.upload(uid, pages('Degree: bachelor', 'GPA: 3.2/4'));
   store.updatePage(uid, doc.id, {page: 1, text: 'Typed heading\nDegree: master'});
