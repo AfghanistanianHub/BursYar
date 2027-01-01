@@ -1,4 +1,5 @@
 import {researchNote} from './research-notes.js';
+import {ukStudyVisaNotice} from './visa-guidance.js';
 import {researchStatusNote,researchStatusText} from './research-status.js';
 import {getCurrentAccountId} from './research-account.js';
 import {checkedPrograms,currentCheckedPrograms,programWindow,verifiedProgramCopy} from './verified-programs.js';
@@ -209,6 +210,8 @@ export function mountResearchExplorer(root,language='en') {
     // instead of loose paragraphs so they read as a set, not as body copy. An
     // empty list is never rendered, so no blank caution bar can remain (M52-01).
     const cautions=[];
+    const visaNotice=ukStudyVisaNotice(row.id,lang);
+    if(visaNotice)cautions.push(`<li class="uk-study-visa-notice">${esc(visaNotice.text)} <a href="${esc(visaNotice.url)}" target="_blank" rel="noopener noreferrer">${esc(visaNotice.label)}</a></li>`);
     if(deadlineState==='past')cautions.push(`<li class="research-round-closed" data-round="closed">${esc(researchStatusText('roundClosed',lang))}</li>`);
     if(freshness==='stale')cautions.push(`<li class="research-freshness" data-freshness="stale">${esc(t.checkStale)}</li>`);
     if(checkedBy&&!sharedProvenance)cautions.push(`<li class="research-provenance" data-checked-by="${esc(checkedBy)}">${esc(checkedBy==='automated_source_read'?t.checkAutomated:t.checkHuman)}</li>`);
