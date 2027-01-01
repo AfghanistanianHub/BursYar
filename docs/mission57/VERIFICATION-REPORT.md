@@ -1,74 +1,74 @@
 # Mission 57: final verification report
 
-31 December 2026. Code: [#207](https://github.com/AfghanistanianHub/BursYar/pull/207), commit `aaa54b6`, draft and not merged.
+1 January 2027 (UTC). Code: [#207](https://github.com/AfghanistanianHub/BursYar/pull/207), commit `6c7a714eeb10e2e314ef0b653332951d71d4eab8`, not merged.
 
-**Result: the code is ready, but #207 must not merge yet.** The staging Firebase project does not exist, so a merge would stop the staging build. Merge authorization is not requested.
+**Result: no known code defect blocks a staging-only merge. One required check is still open: nobody has completed a real Google sign-in on staging.** The product owner decides whether to finish it first or defer it. Nothing here authorizes `main`, production or a public release.
 
-## What changed
+## State
 
-| Area | Result |
+| Item | Result |
 |---|---|
-| Build guard | Accepts staging only when Vercel reports `VERCEL_ENV=preview` and `VERCEL_TARGET_ENV=staging`. Unknown, missing or contradictory reports stop the build |
-| Previews | Built with sign-in off. Any Firebase variable stops the build. Confirmed on a real Vercel build, which stopped because the production values still reach previews |
-| Same-origin sign-in | `authDomain`, popup, redirect, proxy and security policy use the staging address and the staging project only |
-| Security policy | Each address names only its own Firebase project. A policy naming both is refused |
-| Staging set-up | One script fills in the project ID, proxy and policy. It refuses the production project |
-| Deletion | Four gaps fixed, listed below |
+| GitHub | All checks pass on this commit. CodeRabbit, which is optional, was skipped |
+| Reviews | Codex's last review of this commit found no major issues. Every earlier finding was reproduced with a failing test, then fixed |
+| Merge | No conflicts with `work/mission34-public-beta-readiness` at `a419b79` |
+| Staging | Site and server both run this commit, deployed by the owner's side. Vercel protection is on |
+| Production | `main` is still `c0b52e9`. No production change was made in this work |
 
-No production setting, account, document, key or database was touched. No Vercel, Render or Firebase setting was changed. `main` is still `c0b52e9` and staging is still `d9dc911`.
+## Firebase isolation on staging
 
-## Document lifecycle: 176 of 176 checks pass
+- The sign-in security policy names only `bursyar-staging`.
+- Documents are refused without sign-in (401).
+- The server is limited to the closed pilot and uses its own review storage.
+- Staging builds are accepted only with `VERCEL_ENV=preview` and `VERCEL_TARGET_ENV=staging`. Ordinary previews have sign-in off.
 
-Run in English, Dari and Pashto at 390px, with the real Auth emulator, server, database and OCR.
+**Plan to check:** the approval was for the free Spark plan. The owner's side reported on #207 that the Firebase console now shows Blaze (pay as you go). This was not verified here, and no billing setting was changed here.
 
-| Requirement | Checked |
-|---|---|
-| Upload, cancel, retry | Yes |
-| OCR, preview, editing | Yes |
-| Deletion by keyboard, with focus kept in place | Yes. Automated only |
-| Permanent deletion, on disk and in the tab | Yes, on SQLite, which staging uses. Production's Supabase store has its own unit tests with a simulated service |
-| Persistence after refresh and sign-in | Yes |
-| A deleted document does not come back | Yes |
-| One account cannot reach another's document | Yes |
-| Mobile layout and automated accessibility scan | Yes |
+## Document lifecycle
 
-The same test on the earlier code failed on these four gaps, now fixed:
+Automated on this commit, in English, Dari and Pashto at 390px, with the real Auth emulator, server, database and OCR: **188 of 188 checks pass**. They cover upload, cancel, retry, OCR, preview, editing, deletion by keyboard, clean-up of derived data, refresh, sign-in, deleted documents staying deleted, separation between accounts, mobile layout and an automated accessibility scan.
 
-1. The card stayed when a later profile read failed.
-2. A late list still counted the deleted document.
-3. Profile facts stayed on screen when another tab had deleted the document.
-4. The page picture of a deleted scan stayed in memory.
+Also on this commit: 1,594 unit tests pass, none fail and 5 are skipped (optional tools). Document recovery passes 69 of 69.
 
-A low-contrast moment on the reader's review button was also fixed.
+### Live on staging, as reported by the owner's side on #207
 
-## Suites
+These were not repeated independently.
 
-| Suite | Result |
-|---|---|
-| Unit | 1,580 pass, 0 fail, 5 skipped (optional tools) |
-| Emulator lane | 15 of 15 suites pass |
-| Browser lane | 31 of 34 pass here. The other three are explained below |
-| Release, storage and design lane | 15 of 15 pass, one after a rerun |
-| Staging sign-in | 47 checks pass, with a stand-in project and simulated Google |
-| GitHub | All 25 checks pass. The Vercel preview build stops, as intended until the settings change |
+| Check | `6911f60` | `6c7a714` |
+|---|---|---|
+| Email sign-in, pilot account | Pass | Pass |
+| Add, review and delete a document | Pass, real file | Pass, pasted text |
+| Earlier typed value returns after deletion | Not reported | Pass |
+| Cleared value stays empty after reload | Not reported | Pass |
+| Account outside the pilot is refused | Pass | Not repeated |
+| Real Google sign-in | Stopped at Google's passkey step | Not completed |
 
-- `semantic-search-cancellation` failed on a port clash. It passes alone and on GitHub.
-- `document-ocr-integration` fails here on one Pashto sample. An earlier run on the staging code failed the same way. It passes on GitHub.
-- `mission42-tables` fails here the same way on the previous commit. It passes on GitHub.
-- `mission52b-stability` failed once: at 360px in English with slow fonts, a decorative homepage ring sometimes shifts the layout (0.15, limit 0.1). The previous commit does it too, in 2 of 8 runs against 1 of 8 now. The full rerun passed 186 of 186. Not fixed.
+The changes between the two commits are in document deletion, document editing, the retry screen and the outdated-page notice. They do not touch sign-in, account access or file upload code on the server.
 
-One existing test fixture changed: its staging example had one policy shared by both projects, which is now refused. Every existing assertion was kept.
+The owner's side could not confirm one interaction live: deleting only the profile.
+
+## Fixed since the first version of this report
+
+1. A value the student cleared could return after deleting a document.
+2. Repairing one document's history could point it at itself.
+3. "Try again" could lose a page typed by hand.
+4. A failed save in the page editor lost the student's text.
+5. Coming back online could show a notice when nothing had failed.
+6. Blank lines at the end of a page moved the "edited by you" marks on later pages.
 
 ## Not verified
 
-- A real Google sign-in on staging. It needs the project.
+- A completed Google sign-in on staging. The redirect address `https://staging.borsiyeh.com/__/auth/handler` is proven only when one succeeds.
 - Real phones and manual screen readers.
+- Native review of the pending Dari and Pashto text.
 
 ## Known limits
 
-- Restoring an old database backup could bring back single documents deleted after it. The replay script covers whole-account deletion only.
-- If an upload's reply is lost and the document is then deleted in another tab, the same text is refused until the tab is reopened.
+- Restoring an old database backup could bring back single documents deleted after it.
+- A decorative homepage ring sometimes shifts the layout at 360px with slow fonts. It is older than #207 and not fixed.
+- Production needs its new sign-in variables before this code can reach `main`.
 
-## Before merge
+## After a staging merge
 
-The one list is `docs/mission57/OWNER-CHECKLIST.md` on #207.
+Vercel's staging environment follows the staging branch, so a merge rebuilds the site. The Render review server does not update by itself and must be set to the merge commit.
+
+Rollback: Vercel `dpl_3xkfBzesS9W4F5SZoCnwHxRpdkfa`, Render `dep-dcomme68bjmc73999qe0`.
