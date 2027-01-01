@@ -138,6 +138,33 @@ scenario('MOBILE_ERRORS: rejected sign-in stays visible beside the form at 320, 
   for (const width of [320, 360, 390, 430]) {
    const s = await open({language, width, height: 780});
    await s.openDlg();
+   // Mission 59: use the same real Firebase-emulator dialog. At the narrowest
+   // width, each mode retains the right hint, error association and input order.
+   if (width === 320) {
+    const verifyHint = async (mode, expected) => {
+     const form = s.dlg.locator('.bx-auth-form[data-mode="' + mode + '"]');
+     await form.waitFor();
+     const state = await form.evaluate(el => {
+      const email = el.querySelector('input[type=email]');
+      const ids = email.getAttribute('aria-describedby').split(/\s+/);
+      const hint = ids.map(id => document.getElementById(id)).find(node => node?.id.endsWith('-email-hint'));
+      const error = ids.map(id => document.getElementById(id)).find(node => node?.id.endsWith('-email-error'));
+      const rect = email.getBoundingClientRect();
+      return {text: hint?.textContent ?? null, visible: Boolean(hint?.getClientRects().length), error: Boolean(error), below: Boolean(hint && hint.getBoundingClientRect().top >= rect.bottom - 1), overflow: el.closest('dialog').scrollWidth - el.closest('dialog').clientWidth};
+     });
+     check(state.error && state.overflow <= 1, `${language} ${mode}: error association and no horizontal overflow`);
+     check(state.text === expected && (expected === null ? !state.visible : state.visible && state.below), `${language} ${mode}: accurate mode-specific email hint`);
+    };
+    await verifyHint('signIn', copy.emailHintSignIn);
+    await s.dlg.locator('button[data-action="forgot"]').click();
+    await verifyHint('reset', null);
+    await s.dlg.getByRole('button', {name: copy.back, exact: true}).click();
+    await s.dlg.locator('.bx-auth-form[data-mode="signIn"]').waitFor();
+    await s.dlg.locator('button[data-mode="create"]').click();
+    await verifyHint('create', copy.emailHintCreate);
+    await s.dlg.locator('button[data-mode="signIn"]').click();
+    await verifyHint('signIn', copy.emailHintSignIn);
+   }
    await s.fill('m52-mobile@example.test', 'definitely the wrong password');
    await s.submit();
    const text = await s.waitStatus(copy.wrongCredentials);

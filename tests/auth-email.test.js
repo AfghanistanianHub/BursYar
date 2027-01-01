@@ -128,3 +128,22 @@ test('the account dialog keeps password-manager and accessibility contracts in s
  // A password must never be kept outside its own input.
  assert.doesNotMatch(panel, /memory\.password|localStorage|sessionStorage/);
 });
+
+test('mode-specific email hints are localized and registered as pending without changing the reset flow', () => {
+ const registry = JSON.parse(readFileSync(new URL('../docs/TRANSLATION-REVIEW.json', import.meta.url), 'utf8'));
+ for (const language of ['en', 'fa', 'ps']) {
+  const copy = authCopy[language];
+  assert.ok(copy.emailHintSignIn && copy.emailHintCreate);
+  assert.notEqual(copy.emailHintSignIn, copy.emailHintCreate);
+  assert.ok(copy.emailHintSignIn.includes(copy.forgot));
+  assert.doesNotMatch(copy.emailHintSignIn + ' ' + copy.emailHintCreate, /magic\s*link/i);
+  for (const key of ['emailHintSignIn','emailHintCreate']) {
+   const row = registry.pendingStrings.find(x => x.source === 'src/auth-copy.js' && x.key === key);
+   assert.equal(row?.status, 'PENDING');
+   assert.equal(row[language], copy[key]);
+  }
+ }
+ const panel = readFileSync(new URL('../src/account-panel.js', import.meta.url), 'utf8');
+ assert.match(panel, /mode === 'signIn' \? t.emailHintSignIn : mode === 'create' \? t.emailHintCreate : ''/);
+ assert.ok(panel.includes('aria-describedby') && panel.includes('email-hint'));
+});
