@@ -1,0 +1,150 @@
+/* Visual & UX audit fixes (26 Dec 2026 audit, items H1–H6, M1–M14, L1–L14).
+   Imported last in src/main.js so it settles the earlier layers without
+   rewriting them. Every block names the audit item it answers. Logical
+   properties throughout, so English and Dari/Pashto mirror correctly. */
+
+/* ---------- H2 + L5: reasoning diagram ---------- */
+/* The travelling document icons pass behind the items, in the gaps only, and
+   never sit on a word. Items are plain facts, not buttons: a soft fill, no
+   border. */
+.site .v0-evidence-journey{z-index:0}
+.site .v0-system-column{position:relative; z-index:1}
+.site .v0-system-column li{border-color:transparent; background:#f3f5f9}
+@media (prefers-reduced-motion:reduce){.site .v0-evidence-journey{display:none}}
+
+/* ---------- L4: one gap between a link and its arrow ---------- */
+.site :is(.v0-system-header>a,.v0-inline-link,.v0-journey-path a,.v0-uncertainty-output a,.editorial-browse-all,.editorial-opportunity-source,.hero-actions .primary-link){
+ display:inline-flex; align-items:center; gap:.4em}
+
+/* ---------- H5: Google sign-in buttons carry the Google mark ---------- */
+.site button:has(>.google-mark){align-items:center; justify-content:center; gap:10px}
+.site .bx-auth-primary:has(>.google-mark){display:flex}
+.site [data-action=sign-in]:has(>.google-mark){display:inline-flex}
+.site .google-mark{display:inline-grid; place-items:center; inline-size:26px; block-size:26px;
+ border-radius:50%; background:#fff; flex:none}
+.site .google-mark svg{display:block}
+/* The later private sections of #/prepare point to the one sign-in card. */
+.site .sign-in-action:not(.sign-in-action--compact)>.sign-in-compact{display:none}
+.site .sign-in-action.sign-in-action--compact>:not(.sign-in-compact){display:none}
+.site .sign-in-action.sign-in-action--compact{display:block; padding:10px 14px; border:1px dashed var(--line-strong); border-radius:var(--r-sm); background:var(--paper)}
+.site .sign-in-compact{display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2) var(--s4)}
+.site .sign-in-compact>p{flex:1 1 24ch; margin:0; color:var(--muted)}
+/* Whichever private section comes first holds the full card, keep-signed-in included. */
+.site .workspace :is(#academic-evidence,#documents) .sign-in-action:not(.sign-in-action--compact){display:grid; padding:0}
+.site .workspace :is(#academic-evidence,#documents) .sign-in-action:not(.sign-in-action--compact) label.sign-in-keep:has(>input){display:grid}
+
+/* ---------- H6: the phone header fits on one row down to 320px ---------- */
+.site .account>summary{display:inline-flex; align-items:center; gap:6px}
+.site .account>summary .account-icon{inline-size:18px; block-size:18px; flex:none}
+@media (min-width:421px){.site .account>summary .account-icon{display:none}}
+@media (max-width:420px){
+ .site .header{flex-wrap:nowrap; column-gap:6px}
+ .site .header-tools{flex-wrap:nowrap; gap:6px; margin-inline-start:auto}
+ .site .account>summary{inline-size:44px; min-block-size:44px; justify-content:center; padding:0}
+ .site .account>summary .account-label{position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+ .site .language select{max-inline-size:78px}
+ .site .logo{min-inline-size:0}
+}
+@media (max-width:360px){.site .logo>span:last-child{display:none}}
+
+/* ---------- L11: the header keeps one height while the page scrolls ---------- */
+.site .header{box-sizing:border-box; min-block-size:var(--site-header-h,70px); align-content:center}
+
+/* ---------- M2: English titles sit on the card's reading side in Dari/Pashto ---------- */
+html[dir=rtl] .site :is(.research-card,.scholarship,.editorial-opportunity) :is(h3,h4,p)[dir=ltr],
+html[dir=rtl] .site :is(.research-card,.scholarship,.editorial-opportunity) :is(h3,h4,p)[dir=auto]{text-align:right}
+
+/* ---------- M5: cautions shared by every card, said once above the list ---------- */
+.site .research-shared-cautions{display:grid; gap:6px; margin:0 0 var(--s4); padding:12px 16px; list-style:none;
+ border-inline-start:3px solid var(--warn); border-radius:var(--r-sm); background:var(--warn-bg);
+ color:var(--ink-2); font-size:var(--text-caption); line-height:1.55}
+.site .research-cautions:empty{display:none}
+
+/* ---------- M6: expert reading settings behind one disclosure ---------- */
+.site .document-advanced{margin-block:var(--s3); border:1px solid var(--line); border-radius:var(--r-sm); background:var(--paper)}
+.site .document-advanced>summary{min-block-size:44px; padding:10px 14px; cursor:pointer; font-size:var(--text-small); font-weight:600; color:var(--navy-2)}
+.site .document-advanced[open]>summary{border-block-end:1px solid var(--line)}
+.site .document-advanced>:not(summary){margin-inline:14px}
+.site .document-advanced>:last-child{margin-block-end:14px}
+
+/* ---------- M8: story chapter bar ---------- */
+/* Solid, so section text never shows through it; scenes land below it; on a
+   phone the chapters scroll without a visible scrollbar, with soft edges. */
+.site .v0-story-thread{background:var(--paper,#fcfcfa); backdrop-filter:none}
+/* Landing offsets stay with the existing scroll-padding + scroll-margin pair,
+   which the route matrix and the visual check both measure. */
+.site .v0-story-chapters{scrollbar-width:none; overscroll-behavior-x:contain}
+.site .v0-story-chapters::-webkit-scrollbar{display:none}
+@media (max-width:900px){
+ .site .v0-story-chapters{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);
+  padding-inline:12px; justify-content:flex-start}
+}
+/* Keyboard focus in the strip. It scrolls sideways, so it crops anything drawn
+   outside a link: the ring sits inside, and the edge fade lifts while a chapter
+   has focus. The stuck strip also lies inside the page's scroll padding, which
+   made browsers move the page on every Tab; shifting only these links' scroll
+   area keeps the page still. Sideways scrolling is in src/main.js. */
+.site .v0-story-chapters a{scroll-margin-block:-56px 56px}
+.site .v0-story-chapters a:focus-visible{outline-offset:-3px}
+.site .v0-story-chapters:has(a:focus-visible){-webkit-mask-image:none; mask-image:none}
+.site .v0-story-count{direction:inherit; white-space:nowrap; font-family:var(--font-ui)}
+
+/* ---------- M10: one heading voice and one container on the home page ---------- */
+.site{--h2-weight:400}
+.site .v0-approved-story :is(.v0-section-copy,.v0-center-copy,.v0-journey-heading) h2,
+.site .v0-closing-inner h2,.site .editorial-selected-heading h2,.site .bx-walk-head h2{font-weight:var(--h2-weight)}
+html[lang=fa] .site,html[lang=ps] .site{--h2-weight:500}
+.site .bx-walk-index{font-family:var(--font-ui); font-variant-numeric:tabular-nums}
+.site .editorial-selected>.bx-inner{box-sizing:border-box; inline-size:100%; max-inline-size:calc(var(--page) + 2 * var(--gutter)); margin-inline:auto; padding-inline:var(--gutter)}
+.site .editorial-opportunity{border:1px solid var(--line); border-radius:var(--r-card,12px); background:var(--surface)}
+
+/* ---------- M11: one select style, chevron on the reading-end side ---------- */
+.site :is(#tools,#student-dashboard,.workspace) select:not([multiple]):not(.research-filters select){
+ appearance:none; -webkit-appearance:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2314263a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+ background-repeat:no-repeat; background-size:12px; background-position:right 10px center; padding-inline:10px 28px}
+/* padding-inline is logical: its end (the chevron side) is on the left in RTL. */
+html[dir=rtl] .site :is(#tools,#student-dashboard,.workspace) select:not([multiple]):not(.research-filters select){background-position:left 10px center}
+
+/* ---------- M12: addresses, emails, passwords and page ranges read left to right ---------- */
+.site input:is([type=url],[type=email],[type=password],#document-pages){direction:ltr; text-align:left}
+.site input:is([type=url],[type=email],[type=password],#document-pages)::placeholder{text-align:left}
+
+/* ---------- M14: open/closed panels use a chevron, not a "close" cross ---------- */
+/* One disclosure marker across the product: a chevron in the same circle that
+   turns when the panel opens. The old plus turned into a cross, which reads as
+   "close" or "delete". */
+.site summary::before{
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2314263a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/12px no-repeat}
+.site details[open]>summary::before{transform:rotate(180deg)}
+
+/* ---------- L2: picture icons on the hero document chips ---------- */
+.site .v0-float-icon svg{display:block}
+
+/* ---------- L7: delete looks like delete, secondary actions look like links ---------- */
+.site .text-button{text-decoration:underline; text-underline-offset:3px}
+/* `button` matches the specificity of the .danger rule in workspace-refinements.css. */
+.site button.text-button.danger{display:inline-flex; align-items:center; min-block-size:40px; padding:6px 14px;
+ border:1px solid var(--bad); border-radius:var(--r-sm); background:transparent;
+ color:var(--bad); text-decoration:none; font-weight:600}
+.site button.text-button.danger:is(:hover,:focus-visible){background:var(--bad-bg)}
+.site button.text-button.danger:disabled{opacity:.55}
+
+/* ---------- L9: decorative marks stay out of the accessibility tree ---------- */
+.site .bx-hero-note::before{content:"✓"; content:"✓" / ""}
+@media (min-width:720px){.site .bx-instrument-seam::after{content:"↘"; content:"↘" / ""}}
+
+/* ---------- L13: the optional-name block reads as a normal group ---------- */
+.site .bx-auth-optional{border:1px solid var(--line); border-style:solid; border-radius:var(--r-sm); background:transparent}
+
+/* M14 (dashboard): the smaller plan and legend disclosures share the chevron. */
+:is(.dashboard-plan-action-evidence,.dashboard-plan-scope,.dashboard-plan-history,.verification-legend)>summary::before{
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2314263a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/10px no-repeat}
+:is(.dashboard-plan-card details,.verification-legend)[open]>summary::before{transform:rotate(180deg)}
+
+/* ---------- M3: step and list counters in the page's digits ---------- */
+html:is([lang=fa],[lang=ps]) #tools .workspace > :is(#documents-mount,#profile-mount,#academic-evidence-mount,#academic-profile-mount,#language-profile-mount):not(:empty)::before{content:counter(bx-prep-step,persian)}
+html:is([lang=fa],[lang=ps]) #next-actions>*:not(fieldset):not(.empty-note)::before{content:counter(by-step,persian)}
+html:is([lang=fa],[lang=ps]) #barrier-guidance p:not(.barrier-summary)::after{content:counter(by-barrier,persian)}
+html:is([lang=fa],[lang=ps]) .academic-guidance-list li::before{content:counter(academic-action,persian)}

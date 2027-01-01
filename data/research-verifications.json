@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "description": "Structured official-source verification records for thirteen shipped BursYar research rows. Eleven rows were reviewed on 2026-12-16; the five rows due in the release window (auw-bachelor, uts-twente-2027, adb-jsp, radboud-2027, sfu-communication-phd-2027) were re-read on 2026-12-20. Automated source reads only; nothing here is a human source check or an applicant eligibility decision.",
-  "recordingPolicy": "Every fact cites an exact excerpt from an official https page read on the record verifiedOn date. AI interpretations are never recorded as verified facts. Unresolved uncertainty stays visible in checks and uncertainties, and every record requires human review before any eligibility claim.",
+  "description": "Mission 56-R.3: automated source reads, 31 December 2026 UTC. All 13 catalog primary URLs returned HTTP 200 with strict TLS reported by supplied capture metadata; no human or applicant eligibility verification.",
+  "recordingPolicy": "Sources contain literal excerpts in the supplied dated captures with SHA-256 and structured readOn days. Full retrieval timestamps and the three non-source diagnostics are in docs/mission56-research/evidence-index.json. Earlier evidence is preserved separately; uncertainty remains explicit. The original archive is retained by the owner. The historical Chevening closure citation is also retained in the active ledger with its original readOn date; it is not a new 31 December retrieval.",
   "records": [
     {
       "id": "chevening-2027",
-      "verifiedOn": "2026-12-16",
+      "verifiedOn": "2026-12-31",
       "verificationMethod": "automated_source_read",
       "aiInterpretationUsed": false,
       "requiresHumanReview": true,
@@ -13,83 +13,129 @@
       "sources": [
         {
           "url": "https://www.chevening.org/scholarships/application-timeline/",
-          "role": "deadline and cycle",
-          "excerpt": "Please refer to your country page for the deadline.",
-          "excerptDigest": "866c5251f314f5a1313ea1b9e7d48791d4bfb2ce2a3d027ec67dc01af1aa04b1"
+          "role": "cycle and deadline window [retrieved 2026-12-31T20:23:07.922Z]",
+          "excerpt": "Please refer to your country page for the deadline. You will not be able to access the online application system after this date.",
+          "excerptDigest": "338415412a9c66b547822a1d3ff790b2e982343bc597671c1b2bb9c5ca3e883c",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.chevening.org/scholarships/application-timeline/",
-          "role": "documentation",
-          "excerpt": "Documents include photo ID, undergraduate education certificate/diploma, and reference letters.",
-          "excerptDigest": "56ece02d71a50d273e917dfd3117436c8c595ef6c9656e05e88ca22626136349"
+          "role": "cutoff time [retrieved 2026-12-31T20:23:07.922Z]",
+          "excerpt": "And please make sure you check what time 11:00 UTC is in your time zone .",
+          "excerptDigest": "d7f1ec81985127a875a71e9f4f52d510ddb2b305d7970963721a666ef0c48ee0",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.chevening.org/faqs/what-does-a-chevening-scholarship-cover/",
-          "role": "funding",
-          "excerpt": "A monthly personal living allowance (stipend) to cover accommodation and living expenses.",
-          "excerptDigest": "7dbf17e67f0c7bab96447dc34af478aec5000af4831a7179e336092aca515eb5"
+          "role": "funding [retrieved 2026-12-31T20:23:08.913Z]",
+          "excerpt": "A monthly personal living allowance (stipend) to cover accommodation and living expenses. The monthly stipend will depend on whether you are studying inside or outside London. These rates are subject to annual review.",
+          "excerptDigest": "d4dcf3fa69c8fff738b72fc7fd97035ad87560627aafa99564b54bdedf7b2926",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.gov.uk/government/news/applications-open-for-2027-to-2028-chevening-scholarships-to-study-in-the-uk",
-          "role": "funding and degree level",
+          "role": "funding and degree level [retrieved 2026-12-31T20:23:04.131Z]",
           "excerpt": "Chevening Scholarships offer full financial support to pursue a one-year master’s degree at any UK university",
-          "excerptDigest": "4bc9e56e866a165c643f0215ae64adc2e0bb7f1f846d9517a621150faa5b31b4"
+          "excerptDigest": "4bc9e56e866a165c643f0215ae64adc2e0bb7f1f846d9517a621150faa5b31b4",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.chevening.org/resource-hub/guidance/eligibility/",
-          "role": "eligibility",
+          "role": "eligibility [retrieved 2026-12-31T20:23:07.402Z]",
           "excerpt": "Hold an undergraduate degree that qualifies you for a UK master’s programme.",
-          "excerptDigest": "6ac9c0f852276dfde696a2e28ff0e77fc124edf3c028bdfb0377c92e133b1dcf"
+          "excerptDigest": "6ac9c0f852276dfde696a2e28ff0e77fc124edf3c028bdfb0377c92e133b1dcf",
+          "readOn": "2026-12-31"
         },
         {
-          "url": "https://www.chevening.org/scholarship/afghanistan/",
-          "role": "Afghanistan restriction",
-          "excerpt": "The Chevening Scholarship programme in Afghanistan is therefore closed.",
-          "excerptDigest": "3a1f41100e9fd3b88131113eb798add97d2edfbfcefb5f4eed9a362b5a40d8cc"
+          "url": "https://www.chevening.org/resource-hub/guidance/eligibility/",
+          "role": "work experience [retrieved 2026-12-31T20:23:07.402Z]",
+          "excerpt": "Have at least two years’ work experience , acquired after completing your undergraduate degree, equivalent to 2,800 hours.",
+          "excerptDigest": "acdf849001e5d201dee8b3c7fbf85300925dea24105514bd67f29853481b8811",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.gov.uk/guidance/visa-brake-changes-to-the-uk-visa-system",
+          "role": "UK visa brake Afghanistan effective date [retrieved 2026-12-31T20:25:37.658Z]",
+          "excerpt": "Any applications submitted online after 12:01am on 26 March 2026 will be refused if you are applying for:",
+          "excerptDigest": "41d44d45e746a381e093bc0377bf7d4bfa85c3bd5e2e7dd5edb8412e270367f9",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.gov.uk/guidance/visa-brake-changes-to-the-uk-visa-system",
+          "role": "UK visa brake Student visa nationalities [retrieved 2026-12-31T20:25:37.658Z]",
+          "excerpt": "Student visa applications made outside the UK from main applicants who are nationals of Afghanistan, Cameroon, Myanmar and Sudan",
+          "excerptDigest": "f33ff2e54d04624861e34ab66ce12adc643f304311b8f7ae749bad635b0d8261",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.gov.uk/guidance/visa-brake-changes-to-the-uk-visa-system",
+          "role": "UK visa brake scope independent of residence [retrieved 2026-12-31T20:25:37.658Z]",
+          "excerpt": "The visa brake applies to visa applications made outside the UK (entry clearance) based on the nationality of the main applicant. It does not depend on where you live or from where you apply.",
+          "excerptDigest": "d88d211fde673b6cf6c1e6a72236d697b1231547ac72ff478d4717c8ade4a3e0",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.gov.uk/guidance/visa-brake-changes-to-the-uk-visa-system",
+          "role": "UK visa brake review status [retrieved 2026-12-31T20:25:37.658Z]",
+          "excerpt": "The visa brake will be reviewed regularly. It is not permanent, but it will only end when the UK government considers it appropriate to do so.",
+          "excerptDigest": "cc6506b32ae4b4447499d38552b04b776b3d819f33ea94825aaec08ceb7c4207",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.chevening.org/scholarships/application-timeline/",
+          "role": "round closed",
+          "excerpt": "You will not be able to access the online application system after this date.",
+          "excerptDigest": "504197a4aced97b3c4a5a5d72bee065433e1f2fcfc33bcd6785e8f081f546fd7",
+          "readOn": "2026-12-23"
         }
       ],
       "checks": {
         "deadline": {
           "status": "supported",
           "value": null,
-          "note": "2027/28 applications opened August 2026 and closed October 2026; exact day is on each country page, so null stays correct."
+          "note": "2027/28 applications opened August 2026 and closed October 2026 (11:00 UTC); exact closing day is on each country page, so null stays correct. The Afghanistan country page currently redirects to /not-found/."
         },
         "availability": {
           "status": "supported",
-          "value": "closed_for_afghanistan",
-          "note": "Afghanistan country page is marked closed; 2027/28 window closed in October 2026."
+          "value": "closed_for_2027_28_and_afghanistan_country_page_not_found",
+          "note": "2027/28 window closed October 2026. The Afghanistan country page URL now redirects to https://www.chevening.org/not-found/. Preserve Chevening cycleClosed field."
         },
         "funding": {
           "status": "supported",
           "value": "full",
-          "note": "Tuition, stipend, travel, visa and other allowances listed; amounts are subject to annual review and travel/visa are for the scholar only."
+          "note": "Tuition, monthly stipend (rates subject to annual review), economy travel, entry clearance (visa) cost, arrival/departure/travel top-up allowances for scholar only."
         },
         "degreeLevels": {
           "status": "supported",
           "value": [
             "master"
           ],
-          "note": "One-year UK master's degree."
+          "note": "One-year UK master’s degree."
         },
         "nationalityEligibility": {
-          "status": "restricted",
-          "value": "Afghanistan programme closed",
-          "note": "Official page says Afghan citizens cannot obtain a Study Visa from 26 March 2026 and the scholarship programme in Afghanistan is therefore closed."
+          "status": "uncertain",
+          "value": "afghanistan_scholarship_participation_unconfirmed",
+          "note": "Afghanistan country page redirects to not-found; prior closure remains recorded. The captured UK government guidance concerns Student visa entry-clearance applications, not a determination of scholarship nationality eligibility. Preserve closure and verify individually with qualified human review."
         },
         "documentation": {
           "status": "supported",
-          "note": "Online application; photo ID, undergraduate certificate/diploma, reference letters; two years' work experience (2,800 hours) and three UK course choices."
+          "note": "Undergraduate degree completed at least two years before deadline, 2,800 hours post-graduation work experience, two-year return commitment, online application."
         }
       },
       "uncertainties": [
-        "Afghan applicants appear excluded from the Chevening Scholarship route by the official Afghanistan closure notice; a human reviewer must decide how the catalog presents this restriction.",
-        "No 2028/29 opening date is printed; do not infer one.",
-        "Stipend rates are subject to annual review and not printed on the pages read."
+        "https://www.chevening.org/scholarship/afghanistan/ now redirects to /not-found/ (verified 2026-12-31 UTC); the 2026-12-16 closure quote can no longer be live-re-verified from that URL.",
+        "No official Chevening 2028/29 cycle opening date or post-visa-brake Afghanistan reinstatement date is published.",
+        "GOV.UK visa brake is explicitly temporary (\"reviewed regularly\"), so human reviewers must recheck before any future cycle.",
+        "Preserve Chevening cycleClosed field from upstream PR #212 / catalog branch.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): The Afghanistan closure notice recorded on 2026-12-16 could not be re-read; a human reviewer must confirm how the catalog presents this restriction.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): No 2028/29 opening date is printed; do not infer one.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Stipend rates are subject to annual review and not printed on the pages read.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): The Afghanistan URL yielded no readable page in the 31 December index check. Neither a country selector nor a missing page demonstrates reopening. Confirm with Chevening."
       ]
     },
     {
       "id": "gates-cambridge-2027",
-      "verifiedOn": "2026-12-16",
+      "verifiedOn": "2026-12-31",
       "verificationMethod": "automated_source_read",
       "aiInterpretationUsed": false,
       "requiresHumanReview": true,
@@ -97,62 +143,83 @@
       "sources": [
         {
           "url": "https://www.gatescambridge.org/apply/timeline/",
-          "role": "cycle and deadlines",
+          "role": "cycle open [retrieved 2026-12-31T20:23:06.647Z]",
           "excerpt": "Applications for entry in the academic year 2027/8 are now open.",
-          "excerptDigest": "0987de878cddd2579889474612e2f261600e46d8c03d4bd1aed383b11dced4ab"
+          "excerptDigest": "0987de878cddd2579889474612e2f261600e46d8c03d4bd1aed383b11dced4ab",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.gatescambridge.org/apply/timeline/",
-          "role": "deadlines",
-          "excerpt": "usually either Tuesday 8th December 2026 or Wednesday 6th January 2027",
-          "excerptDigest": "ef592bf183a1f63174f1c77440c298d845e90210f067c9960a3ddd6f6f7c9a45"
+          "role": "course-specific January deadline [retrieved 2026-12-31T20:23:06.647Z]",
+          "excerpt": "Dependent on your course – usually either Tuesday 8th December 2026 or Wednesday 6th January 2027 (see Course Directory ). (Full application must be submitted by 11:59pm UK time)",
+          "excerptDigest": "6837afac8913ee2d1fa19d95c08a294e03abef6672739befb4fb14eb81c0973a",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.gatescambridge.org/apply/timeline/",
+          "role": "earlier course deadline override [retrieved 2026-12-31T20:23:06.647Z]",
+          "excerpt": "Please note that if the Course Application Deadline is earlier than the Course Funding Deadline, your entire application, including funding sections and references, must be complete and submitted by the Course Application Deadline.",
+          "excerptDigest": "007dc04313adf28600962c56b08a1e5e7159891227eaad3560f299dd69e20710",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.postgraduate.study.cam.ac.uk/application-process/application-deadlines",
+          "role": "withdrawn if incomplete [retrieved 2026-12-31T20:24:52.413Z]",
+          "excerpt": "You must submit your complete application, including supporting documents, by the relevant application deadline or your application will be withdrawn.",
+          "excerptDigest": "0e45f2a1022025aa423e12858094e69d9236bca5d852398386fe1beb5c68528f",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.gatescambridge.org/programme/the-scholarship/",
-          "role": "funding",
-          "excerpt": "A Gates Cambridge Scholarship covers the full cost of studying at Cambridge.",
-          "excerptDigest": "3e6849383faf5ab9fe54d75e796bd83beac9fcfb849e406223d5bb4caf6c515a"
+          "role": "funding full cost [retrieved 2026-12-31T20:23:07.118Z]",
+          "excerpt": "A Gates Cambridge Scholarship covers the full cost of studying at Cambridge. It also provides additional discretionary funding.",
+          "excerptDigest": "f9b97541680af43b1b63e7639ffb0a4bc5ef4d363b84ad169944383ef14ba9e4",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.gatescambridge.org/programme/the-scholarship/",
-          "role": "funding exclusions",
-          "excerpt": "Gates Cambridge does not cover bench fees or the costs of scientific equipment or similar academic resources.",
-          "excerptDigest": "39a06ee2731ee9ab68f547d23da146cabd7e5d1c182d231563568064809be5dd"
+          "role": "maintenance 2026-27 rate [retrieved 2026-12-31T20:23:07.118Z]",
+          "excerpt": "a maintenance allowance for a single student ( £23,152 for 12 months at the 2026-27 rate; pro rata for courses shorter than 12 months) – for PhD scholars the award is for up to 4 years",
+          "excerptDigest": "03b33725a61055662dada9d55fc7f53ddc5c053414bd5f696e9cb20f96368ccc",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.gatescambridge.org/apply/eligibility/",
-          "role": "nationality and degree levels",
+          "role": "nationality [retrieved 2026-12-31T20:23:07.584Z]",
           "excerpt": "a citizen of any country outside the United Kingdom",
-          "excerptDigest": "da7b7ff446e4ff2f60e7fddfc93583ee61bcb2dfa66b35e5a0bfc2644132be9b"
+          "excerptDigest": "da7b7ff446e4ff2f60e7fddfc93583ee61bcb2dfa66b35e5a0bfc2644132be9b",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.gatescambridge.org/apply/how-to-apply/",
-          "role": "documentation",
-          "excerpt": "In addition to two academic references for admission, Gates Cambridge applicants must arrange for someone to submit a reference",
-          "excerptDigest": "112eb8e80349839984f23531f12460c5aa49887a953ea4ef3eca30801d205a2b"
+          "role": "combined application [retrieved 2026-12-31T20:23:08.107Z]",
+          "excerpt": "Applicants submit their application for admission and funding (Gates Cambridge and any other funding) via the University’s Graduate Application Portal .",
+          "excerptDigest": "29f77cde3e34627bede6da589bf5260028fce607e74080f8cf522a3eaa291b1e",
+          "readOn": "2026-12-31"
         },
         {
-          "url": "https://www.gatescambridge.org/apply/how-to-apply/",
-          "role": "documentation",
-          "excerpt": "Gates Cambridge requires PhD applicants to submit a research proposal as part of their application for funding.",
-          "excerptDigest": "54d5194d93e4adc7857823e4afbf70203c5760c39d3ca308c9ba29bf7dcbdbbb"
+          "url": "https://www.gov.uk/guidance/visa-brake-changes-to-the-uk-visa-system",
+          "role": "UK student visa brake cross-reference [retrieved 2026-12-31T20:25:37.658Z]",
+          "excerpt": "Student visa applications made outside the UK from main applicants who are nationals of Afghanistan, Cameroon, Myanmar and Sudan",
+          "excerptDigest": "f33ff2e54d04624861e34ab66ce12adc643f304311b8f7ae749bad635b0d8261",
+          "readOn": "2026-12-31"
         }
       ],
       "checks": {
         "deadline": {
           "status": "supported",
           "value": null,
-          "note": "US residents: 14 October 2026. Others: course-dependent, usually 8 December 2026 or 6 January 2027, 11:59pm UK time. null stays correct because no single date applies."
+          "note": "US citizens resident in USA: 14 October 2026 (passed). All other eligible applicants: course-dependent, usually 8 December 2026 (passed) or 6 January 2027 (upcoming, 11:59pm UK time). An earlier Course Application Deadline overrides the Course Funding Deadline. null stays correct."
         },
         "availability": {
           "status": "supported",
           "value": "open_for_2027_8_courses_with_6_january_2027_deadline",
-          "note": "Timeline says 2027/8 applications are open; earlier rounds have passed."
+          "note": "Open as of 2026-12-31 for courses whose funding AND course application deadlines are on/after 31 December 2026 (e.g., 6 January 2027 round)."
         },
         "funding": {
           "status": "supported",
           "value": "full",
-          "note": "Full cost of studying; bench fees and scientific equipment excluded; 2026-27 maintenance figure printed."
+          "note": "Full cost of studying at Cambridge (~70 awards/yr), £23,152 maintenance (2026-27 rate), return airfare, inbound visa & IHS costs. Note: bench fees/scientific equipment excluded."
         },
         "degreeLevels": {
           "status": "supported",
@@ -160,27 +227,31 @@
             "master",
             "phd"
           ],
-          "note": "PhD, MLitt and one-year postgraduate courses; undergraduate degrees are not eligible."
+          "note": "PhD (full-time or part-time pilot), MLitt (full-time), one-year postgraduate courses (full-time, with exceptions)."
         },
         "nationalityEligibility": {
           "status": "uncertain",
-          "value": "citizen of any country outside the United Kingdom",
-          "note": "No Gates-specific Afghanistan exclusion printed, but the UK visa brake for Afghan nationals is an unresolved practical risk."
+          "value": "scholarship_nationality_rule_separate_from_visa_restriction",
+          "note": "Scholarship page says citizenship outside the UK is eligible; the captured UK government guidance separately describes a Student visa entry-clearance restriction for Afghan nationals. Do not equate visa restriction with scholarship exclusion or individual eligibility."
         },
         "documentation": {
           "status": "supported",
-          "note": "Combined admission and funding application, four selection questions, PhD research proposal, two academic references plus a Gates reference."
+          "note": "Combined University Graduate Application Portal form, four Gates selection questions, PhD research proposal, academic references plus Gates reference — ALL due by 11:59pm UK time."
         }
       },
       "uncertainties": [
-        "Deadline depends on the course and an earlier course application deadline can override it.",
-        "The UK student-visa brake for Afghan nationals applying from outside the UK is not addressed on Gates pages.",
-        "Maintenance rate shown is 2026-27; 2027-28 rate is not printed."
+        "Individual course-level deadlines must be checked directly in the University Course Directory (early course closing/capacity overrides the 6 January 2027 funding date).",
+        "UK Student visa brake blocks entry clearance from outside the UK for Afghan nationals regardless of scholarship award; Gates Cambridge pages do not address an exception or deferral policy.",
+        "Published maintenance figure (£23,152/yr) is for 2026-27; 2027-28 rate not yet printed.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Deadline depends on the course and an earlier course application deadline can override it.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): The UK student-visa brake for Afghan nationals applying from outside the UK is not addressed on Gates pages.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Maintenance rate shown is 2026-27; 2027-28 rate is not printed.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): UKVI guidance on the visa brake lists Afghan main applicants seeking Student entry clearance from outside the UK. Confirm the current route and exceptions before relying on an award."
       ]
     },
     {
       "id": "nyuad-2027",
-      "verifiedOn": "2026-12-16",
+      "verifiedOn": "2026-12-31",
       "verificationMethod": "automated_source_read",
       "aiInterpretationUsed": false,
       "requiresHumanReview": true,
@@ -188,50 +259,62 @@
       "sources": [
         {
           "url": "https://nyuad.nyu.edu/en/apply/undergraduate/apply/key-dates-and-deadlines.html",
-          "role": "deadlines",
-          "excerpt": "The cut-off time for application submission is 11:59pm, EST.",
-          "excerptDigest": "2fce4afe9fa4818c4f75721224b75bf472869114d599214d357ad5cb99cf35e3"
+          "role": "submission cutoff [retrieved 2026-12-31T20:23:08.367Z]",
+          "excerpt": "* The cut-off time for application submission is 11:59pm, EST.",
+          "excerptDigest": "80899a7b86e4109c9138b7180b7e7c845ea5213fb2ed36452278dc5c806e83b2",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://nyuad.nyu.edu/en/apply/undergraduate/apply/entry-requirements.html",
-          "role": "cycle year and application requirements",
+          "role": "cycle year [retrieved 2026-12-31T20:23:08.422Z]",
           "excerpt": "NYU will remain test-optional through the 2027–2028 application cycle.",
-          "excerptDigest": "ee06f8a1371182ba67e4fa8e234bce58c2ff12d206a4200db10afee02f651026"
-        },
-        {
-          "url": "https://nyuad.nyu.edu/en/apply/undergraduate/apply/entry-requirements.html",
-          "role": "documentation",
-          "excerpt": "A complete application to NYU Abu Dhabi includes:",
-          "excerptDigest": "15a965f5be87a735cd652336bc145b4dc16428587d8eb2f9f32e529f6df0dac6"
+          "excerptDigest": "ee06f8a1371182ba67e4fa8e234bce58c2ff12d206a4200db10afee02f651026",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://nyuad.nyu.edu/en/apply/undergraduate/scholarships-and-financial-aid.html",
-          "role": "funding",
-          "excerpt": "All financial aid grants offered by NYUAD (for non-Emirati citizens) are based on financial need.",
-          "excerptDigest": "35ae8daf03415226dd82bf779cd578d9cecd4a21b5e4860f6c46eb6d5b34aea9"
+          "role": "need-based aid [retrieved 2026-12-31T20:23:08.480Z]",
+          "excerpt": "Financial Aid at NYUAD is based on a student's and family’s demonstrated financial need.",
+          "excerptDigest": "d2529823868238f84ace4c818c916e13f3bea17dea8335ab82c3f90001b9da4b",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://nyuad.nyu.edu/en/apply/undergraduate/scholarships-and-financial-aid.html",
+          "role": "CSS Profile security outage (NEW 2026-12-31 FINDING) [retrieved 2026-12-31T20:23:08.480Z]",
+          "excerpt": "CSS Profile Temporarily Disabled",
+          "excerptDigest": "73af85666fd4edc216fc1a2ff13b309d31e9ed1bc7272b90d4504b5d16f0d14d",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://nyuad.nyu.edu/en/apply/undergraduate/scholarships-and-financial-aid.html",
+          "role": "CSS Profile outage detail [retrieved 2026-12-31T20:23:08.480Z]",
+          "excerpt": "The CSS Profile application is currently disabled after a security incident impacting College Board products and is anticipated to reopen on January 15. The Early Decision II financial aid deadline has been extended to January 22 in order to",
+          "excerptDigest": "b5951e68270945d4d0b08bb1e63016f5766541603bea9316b51dfc830bd2a38e",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://nyuad.nyu.edu/en/apply/undergraduate/scholarships-and-financial-aid/apply-for-financial-aid.html",
-          "role": "nationality",
+          "role": "citizenship eligibility [retrieved 2026-12-31T20:23:08.573Z]",
           "excerpt": "NYU Abu Dhabi accepts applications for financial aid from all students, regardless of citizenship.",
-          "excerptDigest": "0a9dacb5a7b3dba7cadc631fada23d00d8d2844c65e6f575b112ada0e49174a1"
+          "excerptDigest": "0a9dacb5a7b3dba7cadc631fada23d00d8d2844c65e6f575b112ada0e49174a1",
+          "readOn": "2026-12-31"
         }
       ],
       "checks": {
         "deadline": {
           "status": "uncertain",
           "value": null,
-          "note": "Key dates page prints Early Decision I November 1, Early Decision II January 1, Regular Decision January 5, 11:59pm EST, but prints no cycle year. deadline stays null."
+          "note": "Key Dates table prints ED I Nov 1, ED II Jan 1, RD Jan 5 (11:59pm EST) without a cycle year; deadline stays null. NEW: ED II financial aid CSS Profile deadline extended to January 22 due to College Board security incident."
         },
         "availability": {
           "status": "uncertain",
-          "value": "application_dates_published_without_year",
-          "note": "Entry requirements page names the 2027–2028 application cycle; the deadline table itself is undated."
+          "value": "dates_without_cycle_year_css_profile_temporarily_disabled",
+          "note": "Entry requirements reference 2027–2028 cycle; key-dates table prints no year. CSS Profile is temporarily disabled (anticipated reopen Jan 15)."
         },
         "funding": {
           "status": "supported",
           "value": "need_based",
-          "note": "Need-based grants for non-Emirati citizens; amounts vary; not a guaranteed full award."
+          "note": "Need-based institutional aid open regardless of citizenship; UAE nationals receive Abu Dhabi government scholarships."
         },
         "degreeLevels": {
           "status": "supported",
@@ -242,23 +325,27 @@
         },
         "nationalityEligibility": {
           "status": "uncertain",
-          "value": "no_afghanistan_specific_restriction_found",
-          "note": "Financial aid open regardless of citizenship; UAE study-visa rules not verified."
+          "value": "no_afghanistan_restriction_found_uae_visa_unverified",
+          "note": "Open regardless of citizenship; UAE student visa outcomes for Afghan nationals not verified."
         },
         "documentation": {
           "status": "supported",
-          "note": "Common Application, academic records, one letter of recommendation, STARS, Applicant Profile, English test if applicable; CSS Profile for need-based aid."
+          "note": "Common Application, transcripts, recommendation, STARS, English test if applicable; CSS Profile currently temporarily disabled until ~January 15."
         }
       },
       "uncertainties": [
-        "Deadline table prints no cycle year; pairing it with 2027 entry relies on separate 2027–2028 pages.",
-        "No promise to meet full demonstrated need for non-Emirati international students appears on the pages read.",
-        "UAE visa requirements for Afghan students were not verified."
+        "Key-dates table omits cycle year; pairing with 2027 entry relies on other pages.",
+        "College Board CSS Profile outage affects ED II / RD financial aid submissions — anticipated reopen January 15 (check official updates).",
+        "UAE student visa rules for Afghan nationals are not verified.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Deadline table prints no cycle year; pairing it with 2027 entry relies on separate 2027–2028 pages.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): No promise to meet full demonstrated need for non-Emirati international students appears on the pages read.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): UAE visa requirements for Afghan students were not verified.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): The indexed financial aid notice updated 22 December extends Early Decision II CSS Profile submission to 22 January. The expected 15 January reopening is not a guarantee. Confirm the cycle and portal status separately from admission."
       ]
     },
     {
       "id": "auaf-online",
-      "verifiedOn": "2026-12-16",
+      "verifiedOn": "2026-12-31",
       "verificationMethod": "automated_source_read",
       "aiInterpretationUsed": false,
       "requiresHumanReview": true,
@@ -266,116 +353,76 @@
       "sources": [
         {
           "url": "https://www.auaf.edu.af/",
-          "role": "online delivery and accreditation",
+          "role": "virtual university [retrieved 2026-12-31T20:23:08.691Z]",
           "excerpt": "AUAF has transformed itself into a virtual university.",
-          "excerptDigest": "3954ec714ab049396b30aa894fa83889a66d8922f1a4e28f52331a4d7a1c1d64"
-        },
-        {
-          "url": "https://www.auaf.edu.af/",
-          "role": "accreditation claim",
-          "excerpt": "internationally accredited source of higher education accessible to students living inside Afghanistan.",
-          "excerptDigest": "11af4d8cbfea979a925402b523be8919af00c1ba37859ab1b50ccf0163ab48e5"
+          "excerptDigest": "3954ec714ab049396b30aa894fa83889a66d8922f1a4e28f52331a4d7a1c1d64",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.auaf.edu.af/admissions",
-          "role": "programmes and availability",
-          "excerpt": "All interested and qualified applicants must complete the online application for their desired program: Undergraduate, or MBA.",
-          "excerptDigest": "b92edea9a1a52e64c454b726c194ddc46ae05ee4690a02738ca80ea923cad763"
+          "role": "UG Fall 2027 status (NEW 2026-12-31 CHECK) [retrieved 2026-12-31T20:23:08.727Z]",
+          "excerpt": "The Fall 2027 application is not yet available.",
+          "excerptDigest": "1d508c14cae7369a569cb606eb8b8de68ec963a294c224e3fa1672af2543e665",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.auaf.edu.af/admissions",
-          "role": "cycle status",
-          "excerpt": "The Next Cycle for Fall 2027 will Open in October 2026.",
-          "excerptDigest": "3060883e52a9f0896b64ee4a81ad97d7fbb2699b52fd5f53c6a6cfc5857ee8dc"
-        },
-        {
-          "url": "https://www.auaf.edu.af/admissions",
-          "role": "documentation",
-          "excerpt": "English language test scores are required as part of a completed application.",
-          "excerptDigest": "ff2fbc2210c0d5f2bf2a02eae8b6439be7fe2661cceca8735b27fa8ba954c7e9"
-        },
-        {
-          "url": "https://www.auaf.edu.af/accreditation",
-          "role": "accreditation",
-          "excerpt": "AUAF’s Business Department offers programs that are accredited by the Accreditation Council for Business Schools and Programs (ACBSP).",
-          "excerptDigest": "a584c0417c5d9169f4146fe00b9f53b6159917ca617cededd784ba0afe2984f8"
+          "role": "no Spring 2027 UG [retrieved 2026-12-31T20:23:08.727Z]",
+          "excerpt": "There is no Spring 2027 undergraduate application. Undergraduate applications will open in October 2026 for Fall 2027.",
+          "excerptDigest": "10a6b96ba37a7ad6a2f40d8ba457c731d77b0ef02e11633b0b355649d1079eb8",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.auaf.edu.af/MBA",
-          "role": "MBA availability",
+          "role": "Spring 2027 MBA open [retrieved 2026-12-31T20:23:08.771Z]",
           "excerpt": "Applications are now open for the Spring 2027 Masters in Business Administration program.",
-          "excerptDigest": "16e6fdef17ad7e25fa68c2d3dea2d259edde1d04f79cea8c875b83050a7dc7b6"
+          "excerptDigest": "16e6fdef17ad7e25fa68c2d3dea2d259edde1d04f79cea8c875b83050a7dc7b6",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.auaf.edu.af/MBA",
-          "role": "MBA scholarship restriction",
+          "role": "no MBA scholarships [retrieved 2026-12-31T20:23:08.771Z]",
           "excerpt": "No scholarships are available to Spring 2027 MBA applicants.",
-          "excerptDigest": "639241b2ae77921f8612211fc32d0ac270a659e7621fc608f63511e222d4050c"
+          "excerptDigest": "639241b2ae77921f8612211fc32d0ac270a659e7621fc608f63511e222d4050c",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.auaf.edu.af/MBA",
-          "role": "MBA cycle timing",
-          "excerpt": "MBA applicants who apply by the October 1 deadline will only be considered for the Spring 2027 start. Applications for a Fall 2027 start are separate and will be announced at a later date.",
-          "excerptDigest": "dbcf0f723f51993e955640db64ab62334eb8f0075da2a2af3330deaba9a0caf2"
-        },
-        {
-          "url": "https://www.auaf.edu.af/MBA",
-          "role": "MBA nationality",
+          "role": "MBA Afghan requirement [retrieved 2026-12-31T20:23:08.771Z]",
           "excerpt": "Applicant is Afghan",
-          "excerptDigest": "ac6a566a1cc8359e00ddc4f3fee66f17cb50a1f95ab33e35046ccae8a8104830"
+          "excerptDigest": "ac6a566a1cc8359e00ddc4f3fee66f17cb50a1f95ab33e35046ccae8a8104830",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.auaf.edu.af/MBA",
-          "role": "MBA tuition",
-          "excerpt": "USD $15,399.72",
-          "excerptDigest": "3cb056c966a27a0bb4570bd8c83f4a5fe93dc352bed3bc1aa65601bb99ff62ea"
-        },
-        {
-          "url": "https://www.auaf.edu.af/MBA",
-          "role": "online delivery",
-          "excerpt": "Courses and student life are hosted live and online alongside an array of digital resources, esteemed faculty and world-class instruction.",
-          "excerptDigest": "e8fcabaa39bf81d4c32f6a6d1f47573ce2672a8dd8ba24dbef82e9ea4114d629"
+          "role": "MBA Fall 2027 separate [retrieved 2026-12-31T20:23:08.771Z]",
+          "excerpt": "Applications for a Fall 2027 start are separate and will be announced at a later date.",
+          "excerptDigest": "1d190c36d879e95cac8e07f267270f08881d4d213997b8ac901aec949029bd26",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.auaf.edu.af/accreditation",
-          "role": "ACBSP scope",
-          "excerpt": "Bachelor of Business Administration in Finance",
-          "excerptDigest": "d614c22155afd387747249efa858ed515a33970c08df1e32d67a6f4def26f54a"
-        },
-        {
-          "url": "https://www.auaf.edu.af/accreditation",
-          "role": "ACBSP scope",
-          "excerpt": "Bachelor of Business Administration in Management",
-          "excerptDigest": "f3340c9a41c124c9616f2e5623f56bc2f64d929a36f5a8cb1d0b6830d18e2057"
-        },
-        {
-          "url": "https://www.auaf.edu.af/accreditation",
-          "role": "ACBSP scope",
-          "excerpt": "Master of Business Administration",
-          "excerptDigest": "ff4760ef8712a66432143b47a93ccf48497ddb527ef34498b37a1fe51525ec98"
-        },
-        {
-          "url": "https://www.auaf.edu.af/accreditation",
-          "role": "Bard dual-associate scope",
-          "excerpt": "Bard College Associate in Arts",
-          "excerptDigest": "aef6889ebff002f0ff1568b714b638748e37e2907b53678735aab314529ac955"
+          "role": "ACBSP accreditation [retrieved 2026-12-31T20:23:08.809Z]",
+          "excerpt": "AUAF’s Business Department offers programs that are accredited by the Accreditation Council for Business Schools and Programs (ACBSP).",
+          "excerptDigest": "a584c0417c5d9169f4146fe00b9f53b6159917ca617cededd784ba0afe2984f8",
+          "readOn": "2026-12-31"
         }
       ],
       "checks": {
         "deadline": {
           "status": "uncertain",
           "value": null,
-          "note": "Admissions page still prints Fall 2026 dates and says the Fall 2027 cycle will open in October 2026. MBA page prints a 1 October 2026 priority deadline with no final closing date, and says Fall 2027 is separate. deadline stays null."
+          "note": "Admissions page says \"The Fall 2027 application is not yet available\" while also printing stale \"will open in October 2026\". MBA prints Oct 1 priority date with no final close date. deadline stays null."
         },
         "availability": {
           "status": "uncertain",
-          "value": "spring_2027_mba_open_undergraduate_unconfirmed",
-          "note": "Spring 2027 MBA applications are open. Undergraduate admissions page appears not updated after October 2026; current Fall 2027 undergraduate availability is unconfirmed."
+          "value": "spring_2027_mba_open_ug_fall_2027_not_yet_available",
+          "note": "LIVE contradictions persist on admissions page: says both \"will open in October 2026\" and \"is not yet available\"."
         },
         "funding": {
           "status": "restricted",
           "value": "no_scholarships_for_spring_2027_mba",
-          "note": "MBA page says no scholarships are available to Spring 2027 MBA applicants and admitted students must prepare to self-fund the two-year programme; printed MBA tuition is USD 15,399.72 for the two-year programme. Undergraduate scholarship availability was not verified."
+          "note": "Spring 2027 MBA explicitly has NO scholarships (tuition USD $15,399.72); undergraduate scholarship terms unverified."
         },
         "degreeLevels": {
           "status": "supported",
@@ -383,28 +430,129 @@
             "bachelor",
             "master"
           ],
-          "note": "Admissions names Undergraduate and MBA programmes; catalog now includes master."
+          "note": "Undergraduate and MBA programs offered online."
         },
         "nationalityEligibility": {
           "status": "uncertain",
-          "value": "afghan_focused_with_mba_afghan_requirement",
-          "note": "MBA page lists Applicant is Afghan; the official site describes education for Afghan women and men. No explicit rule was found for Afghans residing outside Afghanistan or for other nationalities."
+          "value": "afghan_focused_diaspora_status_unconfirmed",
+          "note": "MBA lists \"Applicant is Afghan\"; eligibility of Afghans outside Afghanistan not explicitly clarified."
         },
         "documentation": {
           "status": "supported",
-          "note": "Online application, English test score, photo, Tazkira/passport, transcripts/diploma; MBA also attested diploma and transcript, CV, two recommendation letters and essay."
+          "note": "Online application, English test, ID/Tazkira/passport, transcripts/diploma (MBA requires attested copies, CV, 2 references, essay)."
         }
       },
       "uncertainties": [
-        "Current Fall 2027 undergraduate availability is unconfirmed; admissions page still shows Fall 2026 enrollment text.",
-        "Spring 2027 MBA is open, has no scholarships, and prints no final closing date after the 1 October 2026 priority deadline; Fall 2027 MBA starts are separate and will be announced later.",
-        "Whether Afghan applicants residing outside Afghanistan are eligible was not explicitly addressed on the pages reviewed.",
-        "General institution-wide accreditation beyond named ACBSP business programmes and the Bard dual-associate arrangement was not verified."
+        "Contradictory undergraduate admissions copy (\"will open in October 2026\" vs \"not yet available\") as of 2026-12-31 UTC.",
+        "Spring 2027 MBA has no scholarships and no final closing date printed after Oct 1 priority deadline.",
+        "Eligibility for Afghans residing outside Afghanistan not explicitly stated.",
+        "General institutional accreditation beyond ACBSP business programs and Bard dual-associate not verified.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Current Fall 2027 undergraduate availability is unconfirmed; admissions page still shows Fall 2026 enrollment text.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Spring 2027 MBA is open, has no scholarships, and prints no final closing date after the 1 October 2026 priority deadline; Fall 2027 MBA starts are separate and will be announced later.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Whether Afghan applicants residing outside Afghanistan are eligible was not explicitly addressed on the pages reviewed.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): General institution-wide accreditation beyond named ACBSP business programmes and the Bard dual-associate arrangement was not verified.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): The indexed admissions page lists accepted English scores but the earlier exact requirement sentence was not reproduced. Confirm program-specific requirements and exemptions."
+      ]
+    },
+    {
+      "id": "auw-bachelor",
+      "verifiedOn": "2026-12-31",
+      "verificationMethod": "automated_source_read",
+      "aiInterpretationUsed": false,
+      "requiresHumanReview": true,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://asian-university.org/admissions/",
+          "role": "open status [retrieved 2026-12-31T20:23:04.422Z]",
+          "excerpt": "ADMISSIONS ARE OPEN!",
+          "excerptDigest": "55dbc548295f7ba0445bd95b7d0746073de84742ccced2417ccceadb5b606db6",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://asian-university.org/admissions/",
+          "role": "funding statement [retrieved 2026-12-31T20:23:04.422Z]",
+          "excerpt": "The majority of the women currently enrolled are on full scholarship",
+          "excerptDigest": "a5bae4fa57400111ae694b5647d4f63f6a023514b13688c43fb5a38759ee899c",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://asian-university.org/admissions/",
+          "role": "need-blind statement [retrieved 2026-12-31T20:23:04.422Z]",
+          "excerpt": "AUW always adheres to “need blind” admissions practices.",
+          "excerptDigest": "46b348f7073b1c982a20be904bc60a384103b33835fb58e1f1271e92048ac149",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://asian-university.org/admissions/scholarships-financial-aid/",
+          "role": "aid percentage and coverage [retrieved 2026-12-31T20:24:46.130Z]",
+          "excerpt": "Currently 85% of AUW students receive scholarship support.",
+          "excerptDigest": "08c30da5e1c6651af4b337b73b07fd22f666f3e3adb6184afc8ec034d1bc087f",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://asian-university.org/admissions/scholarships-financial-aid/",
+          "role": "scholarship coverage [retrieved 2026-12-31T20:24:46.130Z]",
+          "excerpt": "AUW strives to meet the demonstrated financial need of each admitted student and offers full and partial scholarships based on each student’s financial circumstances.",
+          "excerptDigest": "ebe9438e53a363c2b4d01dc8b7a3e5be8c76b239fc7395e30308060d1385a212",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://asian-university.org/admissions/who-can-apply/",
+          "role": "nondiscrimination policy [retrieved 2026-12-31T20:23:04.528Z]",
+          "excerpt": "AUW’s admission policies and practices are guided by the same principle, concerning applicants to the undergraduate program who identify as women.",
+          "excerptDigest": "5ae5470b31a9c4e8c820f75bc9015e6f31c68777bc80cc600f2124cf51b99580",
+          "readOn": "2026-12-31"
+        }
+      ],
+      "checks": {
+        "deadline": {
+          "status": "uncertain",
+          "value": null,
+          "note": "No application deadline dates are printed on the live-verified AUW admissions pages; deadline stays null."
+        },
+        "availability": {
+          "status": "uncertain",
+          "value": "main_site_says_open_portal_unverified_due_to_tls",
+          "note": "Main admissions page prints \"ADMISSIONS ARE OPEN!\" but the linked application portal cannot be verified over strict TLS due to missing intermediate certificate."
+        },
+        "funding": {
+          "status": "uncertain",
+          "value": "conflicting_signals_main_site_vs_indexed_portal_notice",
+          "note": "Main site advertises full/partial need-based aid (85% receive support) with NO Afghanistan restriction. Indexed search references an undated Afghan scholarship suspension notice on the TLS-failing portal. Funding must stay uncertain until confirmed."
+        },
+        "degreeLevels": {
+          "status": "supported",
+          "value": [
+            "bachelor"
+          ],
+          "note": "Undergraduate program in liberal arts and sciences (plus Access Academy foundation year)."
+        },
+        "nationalityEligibility": {
+          "status": "uncertain",
+          "value": "afghan_scholarship_status_unconfirmed_due_to_portal_tls",
+          "note": "Main site nondiscrimination policy and who-can-apply page do not restrict Afghanistan; however, potential Afghan-specific scholarship restriction on the portal cannot be live-verified without bypassing TLS."
+        },
+        "documentation": {
+          "status": "supported",
+          "note": "Self-Assessment Form (SAF-Bangladesh / SAF-International) with supporting financial documents for scholarship consideration."
+        }
+      },
+      "uncertainties": [
+        "Application portal https://apps.auw.edu.bd/ fails strict TLS validation (OpenSSL Verify return code 21: missing intermediate CA Sectigo Public Server Authentication CA DV R36; leaf cert valid Nov 20 2026 – Jun 6 2027).",
+        "Main site links to insecure http://apps.auw.edu.bd:8087/erp/auw/r/admission-portal/ (302 to port 443) and legacy http://auwsf.wpengine.com/admissions/scholarships-financial-aid/.",
+        "Undated Afghan-specific scholarship suspension notice surfaced via search index CANNOT be live-verified over strict TLS. Direct institutional inquiry drafted.",
+        "No application deadline dates printed on official pages read.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): No application deadline is printed, so the catalog deadline stays null; this re-read cannot show whether a 2027 intake is open.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): The page metadata shows a 2021 publish date; no dated 2027 admissions cycle is printed on the page.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Applicant nationality rules and documents are not printed on the admissions page and were not verified.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Scholarship details link to an external foundation page that was not re-read in this pass.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): The undated portal notice addressed to Afghan candidates says scholarships are unavailable at present and mentions third-party or personal funding for fast-track consideration. The indexed copy does not establish present availability. Confirm directly with AUW before relying on any aid."
       ]
     },
     {
       "id": "mespom-2027",
-      "verifiedOn": "2026-12-16",
+      "verifiedOn": "2026-12-31",
       "verificationMethod": "automated_source_read",
       "aiInterpretationUsed": false,
       "requiresHumanReview": true,
@@ -412,83 +560,106 @@
       "sources": [
         {
           "url": "https://mespom.eu/call-applications-2027-2029",
-          "role": "programme and degree",
-          "excerpt": "Erasmus Mundus Joint Master Degree in Environmental Sciences, Policy and Management (MESPOM) for studies in 2027-2029.",
-          "excerptDigest": "1b09c921ea772ecb05fe39303a905ea66894e96100e998d61139a870e76ba99b"
+          "role": "consortium and Erasmus Mundus status [retrieved 2026-12-31T20:23:08.445Z]",
+          "excerpt": "The MESPOM Consortium of four universities – Central European University (Austria), Lund University (Sweden), the University of Manchester (UK), and the University of the Aegean (Greece)",
+          "excerptDigest": "1693241c2e4272f5a920065629e36c033a835dc2385d5241c62c7ff66b96223f",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://mespom.eu/call-applications-2027-2029",
-          "role": "nationality",
+          "role": "nationality [retrieved 2026-12-31T20:23:08.445Z]",
           "excerpt": "MESPOM invites applicants from all countries.",
-          "excerptDigest": "51b29158a2c9a261a396df7d69aec43776604eb2afe51cd9d50423c775115f79"
+          "excerptDigest": "51b29158a2c9a261a396df7d69aec43776604eb2afe51cd9d50423c775115f79",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://mespom.eu/call-applications-2027-2029",
-          "role": "deadline",
+          "role": "deadline financial aid [retrieved 2026-12-31T20:23:08.445Z]",
           "excerpt": "January 7, 2027: For individuals applying for financial aid",
-          "excerptDigest": "240b04468f3ed9d8ea10ce736c3a07c6c1c5f45177dd10577922786bd0db06b5"
-        },
-        {
-          "url": "https://mespom.eu/call-applications-2027-2029",
-          "role": "funding",
-          "excerpt": "MESPOM offers several forms of financial assistance, including partial tuition fee waivers and living stipends for outstanding students.",
-          "excerptDigest": "09aa6e5eb097a7243f305a66d4153bc3cd4a418f2537dfdb1e22d498e37dea1b"
+          "excerptDigest": "240b04468f3ed9d8ea10ce736c3a07c6c1c5f45177dd10577922786bd0db06b5",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://mespom.eu/application-deadlines-and-admissions-calendar",
-          "role": "deadline detail",
+          "role": "deadline detail [retrieved 2026-12-31T20:23:08.180Z]",
           "excerpt": "January 7, 2027 *: DEADLINE for applicants who wish to be considered for financial aid or are applying from visa-sensitive countries",
-          "excerptDigest": "d900893c9a240b505efdaaa6b189c34bf17d3f2298f58547cca9814051ef168b"
+          "excerptDigest": "d900893c9a240b505efdaaa6b189c34bf17d3f2298f58547cca9814051ef168b",
+          "readOn": "2026-12-31"
         },
         {
-          "url": "https://mespom.eu/how-apply",
-          "role": "documentation",
-          "excerpt": "Applicants must submit two letters of recommendation assessing their ability to conduct graduate-level work and their potential for a successful academic or professional career.",
-          "excerptDigest": "79e7cbc7f176359af623ddd9da074e05f838ab80fb58b9863d0a399093fdab64"
+          "url": "https://mespom.eu/application-deadlines-and-admissions-calendar",
+          "role": "deadline time zone [retrieved 2026-12-31T20:23:08.180Z]",
+          "excerpt": "January 7, 2027, 23:59 Central European Time (CET)",
+          "excerptDigest": "3f3a68ff75a38b9662036647380b3b459457e587583ba139cb9004be92d74088",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.ceu.edu/sites/default/files/media/document/2025-07/list-visa-sensitive-countries-202627.pdf",
+          "role": "Afghanistan on CEU visa-sensitive list (NEW LIVE PDF PROOF) [retrieved 2026-12-31T20:24:51.494Z]",
+          "excerpt": "List of visa-sensitive countries  Country  Afghanistan",
+          "excerptDigest": "a56dd7b69da4bd96f758ef0a18d4d9683e7829875488cc6763bd4209f738a9d8",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://mespom.eu/erasmus-mundus-scholarships",
+          "role": "historical EMJM maximum (dated 2023) [retrieved 2026-12-31T20:24:51.737Z]",
+          "excerpt": "monthly unit cost of 1400 Euros/month which corresponds to a maximum scholarship amount of 33 600 Euros (24 months).",
+          "excerptDigest": "1f543cb37b72b8141994185b9c9bdcbc073f66764610e633c41885485bc63a7c",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://mespom.eu/erasmus-mundus-scholarships",
+          "role": "page update date [retrieved 2026-12-31T20:24:51.737Z]",
+          "excerpt": "Updated: October 25, 2023",
+          "excerptDigest": "8e690f6d78c726af2b74dc8403c7eb3a72e21592e9642e57a4096b538d241d07",
+          "readOn": "2026-12-31"
         }
       ],
       "checks": {
         "deadline": {
           "status": "supported",
           "value": "2027-01-07",
-          "note": "Earliest deadline for financial aid or visa-sensitive country applicants, 23:59 CET; other self-financing deadlines 15 April and 15 July 2027."
+          "note": "7 January 2027, 23:59 CET — confirmed for financial aid AND visa-sensitive countries. NEW: live-parsed CEU visa-sensitive PDF confirms Afghanistan is listed #1."
         },
         "availability": {
           "status": "supported",
           "value": "open_until_2027_01_07",
-          "note": "2027–2029 call published, updated 7 October 2026; deadline is future as of 2026-12-16."
+          "note": "Open as of 2026-12-31 UTC (7 days remaining before 7 January 2027 23:59 CET cutoff)."
         },
         "funding": {
           "status": "uncertain",
-          "value": "financial_aid_and_stipends_available",
-          "note": "Partial fee waivers and living stipends listed; the row records no funding label."
+          "value": "financial_assistance_available_emjm_page_stale_2023",
+          "note": "Call offers financial assistance (partial waivers and stipends). Separate EMJM page listing €1,400/month (€33,600 max) was last updated October 25, 2023 — not re-confirmed for 2027–2029."
         },
         "degreeLevels": {
           "status": "supported",
           "value": [
             "master"
           ],
-          "note": "Erasmus Mundus Joint Master Degree, 120 ECTS over 24 months."
+          "note": "Erasmus Mundus Joint Master Degree (MESPOM), 2027–2029."
         },
         "nationalityEligibility": {
           "status": "supported",
-          "value": "all_countries",
-          "note": "Invites applicants from all countries; requires a good first degree. Afghanistan visa-sensitive listing was not re-parsed from the PDF."
+          "value": "all_countries_afghanistan_visa_sensitive",
+          "note": "Open to all countries; CEU 2026–27 visa-sensitive PDF lists Afghanistan. Note: Manchester (UK) mobility track may be affected by UK visa brake for Afghan nationals!"
         },
         "documentation": {
           "status": "supported",
-          "note": "Two recommendation letters, official bachelor's transcript and diploma in English, career-goals essay, CV, English proficiency proof."
+          "note": "Submitted via CEU online application system in accordance with CEU checklist and MESPOM requirements (first degree GPA 3.5+ equivalent, two references, transcripts/diploma, essay, CV, English proof)."
         }
       },
       "uncertainties": [
-        "CEU visa-sensitive-country list PDF was not parsed in this run; a reviewer should confirm Afghanistan is listed.",
-        "The Erasmus Mundus scholarship page was last updated in 2023; the current call confirms funding information but not the €33,600 maximum.",
-        "No guaranteed full scholarship for every admitted student."
+        "Separate EMJM scholarship page (€33,600 maximum) is dated October 25, 2023 — confirm whether full EMJM funding is available for 2027–2029 cohort.",
+        "Consortium includes University of Manchester (UK): confirm whether Afghan nationals are affected by the UK Student visa brake for the UK mobility semester/year.",
+        "No guaranteed full scholarship for every admitted applicant.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): CEU visa-sensitive-country list PDF was not parsed in this run; a reviewer should confirm Afghanistan is listed.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): The Erasmus Mundus scholarship page was last updated in 2023; the current call confirms funding information but not the €33,600 maximum.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): No guaranteed full scholarship for every admitted student."
       ]
     },
     {
       "id": "kaust-2027",
-      "verifiedOn": "2026-12-16",
+      "verifiedOn": "2026-12-31",
       "verificationMethod": "automated_source_read",
       "aiInterpretationUsed": false,
       "requiresHumanReview": true,
@@ -496,62 +667,90 @@
       "sources": [
         {
           "url": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines",
-          "role": "availability and degree levels",
+          "role": "availability [retrieved 2026-12-31T20:23:05.443Z]",
           "excerpt": "Applications for Fall 2027 entry are now open.",
-          "excerptDigest": "2b8d47a347a842e4a8010e28b61657ef8d39e85151bd2ec8b008d7e6cef99f38"
+          "excerptDigest": "2b8d47a347a842e4a8010e28b61657ef8d39e85151bd2ec8b008d7e6cef99f38",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines",
-          "role": "tentative dates",
+          "role": "tentative dates [retrieved 2026-12-31T20:23:05.443Z]",
           "excerpt": "These dates are tentative and may change based on application volume.",
-          "excerptDigest": "691bb174388f53405d1d8edf8f4860d0e24331016deb2f4de72d0cb187bfc670"
+          "excerptDigest": "691bb174388f53405d1d8edf8f4860d0e24331016deb2f4de72d0cb187bfc670",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines",
-          "role": "degree levels",
-          "excerpt": "Fall 2027 admission is open to MS, MS/PhD, and PhD applicants.",
-          "excerptDigest": "6a9921702f485c31b0627a4bbda5fc477a8ddc78f6f8eed58a0947aa9f2ab247"
+          "role": "degree levels (UPDATED 2026-12-31) [retrieved 2026-12-31T20:23:05.443Z]",
+          "excerpt": "Fall 2027 admission is open to MS and PhD applicants.",
+          "excerptDigest": "08f16768a2e2708b2af4097a4be5266fa2a6ba6c9af018d7642726d2277f17ea",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines",
+          "role": "Fall 2027 Round 2 deadline [retrieved 2026-12-31T20:23:05.443Z]",
+          "excerpt": "Round 2 application deadline\n3 January 2027",
+          "excerptDigest": "cf649100143ce3f76e6a136678bf09d41fe92668c0a41700479ce909f1dd2a7d",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines",
+          "role": "Spring 2027 closed round [retrieved 2026-12-31T20:23:05.443Z]",
+          "excerpt": "Spring 2027 admission is only open to PhD applicants.",
+          "excerptDigest": "354740ddc1f5a297cdfcc7d67eecac591870e3dc63cd4ce1f4ef38d66f83dc17",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://admissions.kaust.edu.sa/fees-funding",
-          "role": "funding",
+          "role": "funding tuition and bench fees [retrieved 2026-12-31T20:23:05.686Z]",
           "excerpt": "Full tuition and bench fee coverage (worth up to USD $35,000 per year)",
-          "excerptDigest": "b214d778540a2298b9967f7192c40c29adf7acbd9ec3172199720100eaa69de9"
+          "excerptDigest": "b214d778540a2298b9967f7192c40c29adf7acbd9ec3172199720100eaa69de9",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://admissions.kaust.edu.sa/fees-funding",
-          "role": "funding",
+          "role": "funding stipend [retrieved 2026-12-31T20:23:05.686Z]",
           "excerpt": "A monthly stipend (worth USD $20,000 per year for M.S. students, and USD $25,000 to $30,000 for Ph.D. students depending on qualifications and academic progress)",
-          "excerptDigest": "3e6ab9cac2f8ebd39442bd60cf7d1f7a04b7ead0e0cf03349e8a801eea9b469a"
+          "excerptDigest": "3e6ab9cac2f8ebd39442bd60cf7d1f7a04b7ead0e0cf03349e8a801eea9b469a",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://admissions.kaust.edu.sa/fees-funding",
+          "role": "external sponsorship caveat [retrieved 2026-12-31T20:23:05.686Z]",
+          "excerpt": "* Some students with external sponsorship or funding may not be eligible for the KAUST Fellowship.",
+          "excerptDigest": "94226c51efeafde270a992764132fbafdd81aa4051e64a0b959572cfc7cc84df",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://admissions.kaust.edu.sa/how-to-apply/entry-requirements",
-          "role": "documentation",
-          "excerpt": "Official university transcripts",
-          "excerptDigest": "6dc1e08b5dbce7b451d722aab126c14df0cac345dd1f25089faf65186911d464"
-        },
-        {
-          "url": "https://admissions.kaust.edu.sa/how-to-apply/entry-requirements",
-          "role": "documentation",
+          "role": "documentation [retrieved 2026-12-31T20:23:05.914Z]",
           "excerpt": "Contact details of 3 referees",
-          "excerptDigest": "d4d48ee64e9abe890913b25db5ba8e7726d9eac7a92eb0999178ce35bf29d61f"
+          "excerptDigest": "d4d48ee64e9abe890913b25db5ba8e7726d9eac7a92eb0999178ce35bf29d61f",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://admissions.kaust.edu.sa/how-to-apply/entry-requirements",
+          "role": "GPA minimum [retrieved 2026-12-31T20:23:05.914Z]",
+          "excerpt": "The minimum permitted GPA is 3.0 on a 4-point scale (or equivalent).",
+          "excerptDigest": "a469fe7feb40246b20448b7f7de3a3f7e7237646d610c26d43dcee5a33c83014",
+          "readOn": "2026-12-31"
         }
       ],
       "checks": {
         "deadline": {
           "status": "supported",
           "value": "2027-01-03",
-          "note": "Fall 2027 Round 2 deadline 3 January 2027, marked tentative; no time zone printed. Spring 2027 Round 1 deadline 27 September 2026 has passed."
+          "note": "Fall 2027 Round 2 application deadline is 3 January 2027 (marked tentative; NO time zone or cutoff hour printed). Round 2 decisions released by 17 March 2027. Spring 2027 PhD Round 1 (27 September 2026) has passed."
         },
         "availability": {
           "status": "supported",
-          "value": "open_for_fall_2027",
-          "note": "Applications for Fall 2027 entry are open; Spring 2027 PhD round deadline passed."
+          "value": "open_for_fall_2027_until_2027_01_03_tentative",
+          "note": "Fall 2027 applications explicitly state \"are now open\" as of 2026-12-31 UTC."
         },
         "funding": {
           "status": "supported",
           "value": "full",
-          "note": "Full tuition and bench fees, monthly stipend, accommodation, health insurance, relocation support; externally sponsored students may not be eligible."
+          "note": "Full tuition and bench fees (up to USD $35,000/yr), stipend (USD $20,000 MS / $25,000–$30,000 PhD), base accommodation, relocation support. Externally sponsored students may not be eligible."
         },
         "degreeLevels": {
           "status": "supported",
@@ -559,27 +758,31 @@
             "master",
             "phd"
           ],
-          "note": "Fall 2027 open to MS, MS/PhD and PhD; Spring 2027 PhD only."
+          "note": "LIVE TEXT CHANGE DETECTED vs 2026-12-16: page now reads \"Fall 2027 admission is open to MS and PhD applicants.\" (previously \"MS, MS/PhD, and PhD\"). Spring 2027 is PhD only."
         },
         "nationalityEligibility": {
           "status": "uncertain",
-          "value": "no_specific_nationality_restriction_found",
-          "note": "Entry requirements describe a community of over 120 nationalities; Saudi visa outcome not verified."
+          "value": "no_afghanistan_specific_restriction_found",
+          "note": "Passport page required; Saudi applicants may submit national ID. No Afghanistan exclusion printed; Saudi visa outcome unverified."
         },
         "documentation": {
           "status": "supported",
-          "note": "Official transcripts, CV, statement of purpose, three referees, English test (if available), passport page; documents in English."
+          "note": "Official English transcripts, CV, statement of purpose, 3 referees, official English test score (if available), passport copy. Min GPA 3.0/4.0."
         }
       },
       "uncertainties": [
-        "Timeline marks dates tentative; no time zone is given for the 3 January 2027 deadline.",
-        "Spring 2027 deadline 27 September 2026 has passed; Spring 2027 is PhD only.",
-        "Saudi visa rules for Afghan applicants were not verified."
+        "Dates are explicitly marked \"tentative\" and NO cutoff time or time zone is printed for 3 January 2027 (treat conservatively as earliest possible timezone cutoff).",
+        "Live wording changed from \"MS, MS/PhD, and PhD\" (2026-12-16) to \"MS and PhD\" (2026-12-31); confirm whether combined MS/PhD track remains open for Fall 2027.",
+        "Saudi student visa rules/processing outcomes for Afghan nationals are not verified.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Timeline marks dates tentative; no time zone is given for the 3 January 2027 deadline.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Spring 2027 deadline 27 September 2026 has passed; Spring 2027 is PhD only.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Saudi visa rules for Afghan applicants were not verified.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): The indexed Fall 2027 timeline lists MS and PhD only. Confirm whether the combined MS/PhD pathway remains available before recommending it."
       ]
     },
     {
       "id": "yenching-2027",
-      "verifiedOn": "2026-12-16",
+      "verifiedOn": "2026-12-31",
       "verificationMethod": "automated_source_read",
       "aiInterpretationUsed": false,
       "requiresHumanReview": true,
@@ -587,146 +790,149 @@
       "sources": [
         {
           "url": "https://yenchingacademy.pku.edu.cn/info/1040/5413.htm",
-          "role": "programme and degree",
+          "role": "program name [retrieved 2026-12-31T20:23:09.979Z]",
           "excerpt": "Yenching Academy of Peking University Master’s Program in China Studies for 2027 Entry",
-          "excerptDigest": "b6cf90542aee1039525c86146714532f31ec031a9886d95304b9792aeda7995b"
+          "excerptDigest": "b6cf90542aee1039525c86146714532f31ec031a9886d95304b9792aeda7995b",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://yenchingacademy.pku.edu.cn/info/1040/5413.htm",
-          "role": "funding",
-          "excerpt": "All admitted students will receive the Yenching Fellowship",
-          "excerptDigest": "dd7b4038652e44be96b9d4987414a57796f0385816df04af24b6c61ee15fd715"
+          "role": "fellowship first year [retrieved 2026-12-31T20:23:09.979Z]",
+          "excerpt": "All admitted students will receive the Yenching Fellowship and are required to live on campus for the first academic year.",
+          "excerptDigest": "f74336c5f1cd1e2fb53b94a4f9929e4596b6a0b669abed15eabf2da0b1a1f742",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://yenchingacademy.pku.edu.cn/info/1040/5413.htm",
-          "role": "nationality",
+          "role": "nationality [retrieved 2026-12-31T20:23:09.979Z]",
           "excerpt": "Applicants must be non-Chinese citizens with a valid passport.",
-          "excerptDigest": "62424c0907f40b3f96999bcd3bfb9f89ce4367b9a017b31722658972487f411f"
+          "excerptDigest": "62424c0907f40b3f96999bcd3bfb9f89ce4367b9a017b31722658972487f411f",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://yenchingacademy.pku.edu.cn/info/1040/5413.htm",
-          "role": "deadline",
-          "excerpt": "Applicants must submit all materials before November 30, 2026 (9:00 am, Beijing time)",
-          "excerptDigest": "1b1fabce7e0021ad9a515ac89aa59fd1dce9566e8a89fe6f7cfdc5500a778bbc"
+          "role": "original deadline [retrieved 2026-12-31T20:23:09.979Z]",
+          "excerpt": "Application for the 2027 cohort opens on September 1 until November 30, 2026 (9:00 am Beijing time) .",
+          "excerptDigest": "d7fb406025a52c712ec630c20c32c6cb31791a4f5b0c8729764e9a945e0a0830",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://yenchingacademy.pku.edu.cn/info/1040/5833.htm",
-          "role": "extended deadline",
+          "role": "official extension notice [retrieved 2026-12-31T20:23:09.715Z]",
           "excerpt": "The Yenching Academy of Peking University has decided to extend the general application deadline for international students until 12:00 noon on December 1, 2026.",
-          "excerptDigest": "426b553e1e65693b60dcfc34dfc835b8c2cf386fcea1875db0e5f8a4cbcfe4fa"
+          "excerptDigest": "426b553e1e65693b60dcfc34dfc835b8c2cf386fcea1875db0e5f8a4cbcfe4fa",
+          "readOn": "2026-12-31"
         },
         {
-          "url": "https://yenchingacademy.pku.edu.cn/info/1040/5413.htm",
-          "role": "documentation",
-          "excerpt": "Personal statement (750 words or less)",
-          "excerptDigest": "99fc621799c880fa3f6b9f82ba8c7b2520cee4d262e08a87a0564769126f659f"
+          "url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+          "role": "HK/Macao/Taiwan separate deadline [retrieved 2026-12-31T20:23:09.709Z]",
+          "excerpt": "Application deadline: January 8, 2027 (12:00 noon Beijing time)",
+          "excerptDigest": "f329c538b8c1b8e165ec147ac2762ec3190c563a95db86d23f7b626bcae8b7b7",
+          "readOn": "2026-12-31"
         }
       ],
       "checks": {
         "deadline": {
           "status": "supported",
           "value": "2026-12-01",
-          "note": "International deadline originally 30 November 2026 9:00am Beijing time, extended by official notice to 12:00 noon on 1 December 2026. Passed as of 2026-12-16. Hong Kong/Macao/Taiwan deadline 8 January 2027 does not apply to Afghan applicants."
+          "note": "International deadline extended by official notice from 30 Nov 2026 (09:00 BJT) to 1 Dec 2026 (12:00 noon BJT) — PASSED. Later 8 Jan 2027 deadline applies only to HK/Macao/Taiwan."
         },
         "availability": {
           "status": "supported",
           "value": "closed_for_international_applicants",
-          "note": "International deadline passed; 2027 cohort September 2027 intake."
+          "note": "International cohort 2027 application closed 1 December 2026."
         },
         "funding": {
           "status": "uncertain",
           "value": "first_year_fellowship_all_admitted_second_year_conditional",
-          "note": "Fellowship covers tuition, accommodation, travel stipend, monthly stipend, medical insurance and research trips; second-year fellowship requires good standing and application. Row keeps no funding label."
+          "note": "Year 1 fellowship awarded to all admitted students; Year 2 fellowship requires good standing and separate application."
         },
         "degreeLevels": {
           "status": "supported",
           "value": [
             "master"
           ],
-          "note": "Two-year Master's Program in China Studies."
+          "note": "Two-year Master’s Program in China Studies."
         },
         "nationalityEligibility": {
           "status": "uncertain",
           "value": "non_chinese_citizens_with_valid_passport",
-          "note": "Afghanistan not named as excluded; Chinese visa outcome not verified."
+          "note": "No Afghanistan exclusion printed; Chinese student visa outcome unverified."
         },
         "documentation": {
           "status": "supported",
-          "note": "Personal statement, research-interest statement, CV, official transcripts, diploma/enrollment certificate, recommendation letters, English proficiency evidence."
+          "note": "Personal statement, research interest statement, CV, transcripts, diploma/enrollment cert, recommendation letters, English test."
         }
       },
       "uncertainties": [
-        "Second-year fellowship is conditional on good academic standing and a separate application.",
-        "Chinese student visa requirements and outcomes for Afghan nationals were not verified.",
-        "The general ADMISSIONS page still prints the original 30 November 2026 09:00 deadline; the dated extension notice controls."
+        "Second-year fellowship is conditional on good standing and separate application.",
+        "General ADMISSIONS.htm still displays original Nov 30 date; extension notice controls.",
+        "Chinese student visa rules/outcomes for Afghan nationals not verified.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Second-year fellowship is conditional on good academic standing and a separate application.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Chinese student visa requirements and outcomes for Afghan nationals were not verified.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): The general ADMISSIONS page still prints the original 30 November 2026 09:00 deadline; the dated extension notice controls.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Indexed admissions instructions list TOEFL iBT Overall 5 and accept 100 or higher from 1 September 2025 through 21 January 2026. Confirm score dates and exemptions with Yenching. The January 2027 mainland deadline does not extend international applications."
       ]
     },
     {
       "id": "mmeg-us-canada",
-      "verifiedOn": "2026-12-16",
+      "verifiedOn": "2026-12-31",
       "verificationMethod": "automated_source_read",
       "aiInterpretationUsed": false,
       "requiresHumanReview": true,
       "confidence": "medium",
       "sources": [
         {
-          "url": "https://www.mmeg.org/apply",
-          "role": "deadline window",
+          "url": "https://www.mmeg.org/apply/",
+          "role": "deadline window [retrieved 2026-12-31T20:23:09.190Z]",
           "excerpt": "September 15 and January 15 (11:59pm Eastern Standard Time).",
-          "excerptDigest": "c630af2e1510e09f953fe018f982bcd28664f3a9b9465693bff7f9892256f4de"
-        },
-        {
-          "url": "https://www.mmeg.org/apply",
-          "role": "eligibility",
-          "excerpt": "be a self-identifying woman, and at least 25 years old at time of application deadline",
-          "excerptDigest": "578bc31f25a48c7ece40e73e08fdcca393ccb707e362967c3b871e91defe90ce"
-        },
-        {
-          "url": "https://www.mmeg.org/apply",
-          "role": "nationality",
-          "excerpt": "be a national of a country listed on the MMEG country eligibility list",
-          "excerptDigest": "60dc7793e0afcfa169114d04a4e50f6ed43e681e7184c3407f2448865e8d6a04"
+          "excerptDigest": "c630af2e1510e09f953fe018f982bcd28664f3a9b9465693bff7f9892256f4de",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.mmeg.org/eligibility-country-list",
-          "role": "country eligibility",
+          "role": "Afghanistan listed (Low-income World Bank) [retrieved 2026-12-31T20:23:09.224Z]",
           "excerpt": "Afghanistan",
-          "excerptDigest": "5dbddf911f9e565299428e948a92ea5d1943c4099db883cc4491cb32cc757de8"
+          "excerptDigest": "5dbddf911f9e565299428e948a92ea5d1943c4099db883cc4491cb32cc757de8",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.mmeg.org/eligibility-country-list",
+          "role": "income tier context [retrieved 2026-12-31T20:23:09.224Z]",
+          "excerpt": "Low-income economies (up to US$1,175 GNI per capita in 2025)",
+          "excerptDigest": "bcef23daa01715886823e70e6db41fbc5733d38d8b0add5dd24485b2c3c314fa",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.mmeg.org/frequently-asked-questions",
-          "role": "funding and degree levels",
+          "role": "grant amount [retrieved 2026-12-31T20:23:09.254Z]",
           "excerpt": "Currently, grants of up to US$18,000 are available in the U.S.-Canada program",
-          "excerptDigest": "fe92285c3086875c3ac2bcde3fcd1947abe344fa6547e3286db6e7aff8cc76b7"
+          "excerptDigest": "fe92285c3086875c3ac2bcde3fcd1947abe344fa6547e3286db6e7aff8cc76b7",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.mmeg.org/frequently-asked-questions",
-          "role": "degree levels",
+          "role": "degree levels and criteria [retrieved 2026-12-31T20:23:09.254Z]",
           "excerpt": "Certificate, undergrad, grad, or postdoc students are welcome to apply.",
-          "excerptDigest": "f76dd215e48e0e4e8b53c4e192bdbaedf902a41c1bf39913dfc4a0db123e866d"
-        },
-        {
-          "url": "https://www.mmeg.org/application-checklist",
-          "role": "documentation",
-          "excerpt": "Two reference letters are required.",
-          "excerptDigest": "03a4ab7907fff6680f4e41833786a7cf03951da089229646002dd53ec233c4fe"
+          "excerptDigest": "f76dd215e48e0e4e8b53c4e192bdbaedf902a41c1bf39913dfc4a0db123e866d",
+          "readOn": "2026-12-31"
         }
       ],
       "checks": {
         "deadline": {
           "status": "uncertain",
           "value": null,
-          "note": "Official page prints September 15 to January 15, 11:59pm EST, but no year. Catalog deadline changed from 2027-01-15 to null because the year was inferred."
+          "note": "Prints recurring window \"September 15 and January 15 (11:59pm EST)\" with NO cycle year. deadline stays null."
         },
         "availability": {
           "status": "uncertain",
           "value": "window_printed_without_year",
-          "note": "Apply page has an application link ending /apply/2028; pages read do not explain the cycle year."
+          "note": "Cannot prove cycle year from main apply text without inspecting authenticated portal."
         },
         "funding": {
           "status": "supported",
           "value": "partial_up_to_18000",
-          "note": "Grants up to US$18,000 for US-Canada programme; amounts vary; no application fee. Row keeps no funding label."
+          "note": "Grants up to US$18,000 for US-Canada program; variable partial support."
         },
         "degreeLevels": {
           "status": "uncertain",
@@ -736,27 +942,30 @@
             "graduate",
             "postdoc"
           ],
-          "note": "FAQ welcomes certificate, undergrad, grad or postdoc students; catalog levels left empty pending human mapping."
+          "note": "Covers certificate, undergrad, grad, and postdoc; catalog degrees array remains empty pending mapping."
         },
         "nationalityEligibility": {
           "status": "uncertain",
-          "value": "afghanistan_on_eligible_country_list_with_additional_conditions",
-          "note": "Afghanistan listed; applicant must also be a woman aged 25+, enrolled full-time in the US or Canada with valid student visa, in an in-person programme, and not a US/Canadian citizen or permanent resident."
+          "value": "afghanistan_listed_requires_current_us_canada_enrollment",
+          "note": "Afghanistan is on eligible country list (low-income), but applicant must be a woman 25+, already enrolled full-time in-person in the US or Canada with valid student visa."
         },
         "documentation": {
           "status": "supported",
-          "note": "Photo ID, proof of registration, transcripts, visa/study permit page, personal/financial paragraphs, thesis summary if applicable, two references; AI-written essays disqualified."
+          "note": "Photo ID, proof of registration, transcripts, visa/study permit, personal/financial statements, two references; AI-written essays disqualified."
         }
       },
       "uncertainties": [
-        "No cycle year is printed, so 2027-01-15 was removed from the deadline field.",
-        "The application form URL ends /apply/2028; a human reviewer must confirm which cycle it denotes.",
-        "Degree levels are not mapped to the catalog's bachelor/master/phd labels."
+        "No cycle year printed next to September 15 – January 15 window.",
+        "Requires prior full-time in-person enrollment in the US or Canada (not open to applicants applying from abroad without enrollment).",
+        "Degree-level mapping to catalog enum remains pending human review.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): No cycle year is printed, so 2027-01-15 was removed from the deadline field.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): The application form URL ends /apply/2028; a human reviewer must confirm which cycle it denotes.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Degree levels are not mapped to the catalog's bachelor/master/phd labels."
       ]
     },
     {
       "id": "uts-twente-2027",
-      "verifiedOn": "2026-12-20",
+      "verifiedOn": "2026-12-31",
       "verificationMethod": "automated_source_read",
       "aiInterpretationUsed": false,
       "requiresHumanReview": true,
@@ -764,120 +973,106 @@
       "sources": [
         {
           "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
-          "role": "degree level and nationality",
-          "excerpt": "The University Twente Scholarship (UTS) is a scholarship for excellent students from non-EU/EER countries, applying for a graduate programme (MSc) at the University of Twente.",
-          "excerptDigest": "f5f76962b6939a04362dd86d40964c9c7bb49ae07d6db44eca354fd0efc3e0a3"
-        },
-        {
-          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
-          "role": "deadline",
-          "excerpt": "Application forms closes per 1 April 2027, 16.00 CET (for programmes starting September 2027)",
-          "excerptDigest": "0e7a77915b04f9a87918755f045f822b999b071ce5eb52274a0f3cbd67fe48c3"
-        },
-        {
-          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
-          "role": "opening date",
+          "role": "opening date [retrieved 2026-12-31T20:23:09.993Z]",
           "excerpt": "Application form opens per 15 October 2026, 09.00 CET",
-          "excerptDigest": "bb392e9d606fa68f83cdc9bba1a59e06211b4e2ddd7394bd70c6f1f704ce31ef"
+          "excerptDigest": "bb392e9d606fa68f83cdc9bba1a59e06211b4e2ddd7394bd70c6f1f704ce31ef",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
-          "role": "funding amount",
+          "role": "deadline [retrieved 2026-12-31T20:23:09.993Z]",
+          "excerpt": "Application forms closes per 1 April 2027, 16.00 CET (for programmes starting September 2027)",
+          "excerptDigest": "0e7a77915b04f9a87918755f045f822b999b071ce5eb52274a0f3cbd67fe48c3",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
+          "role": "funding amount [retrieved 2026-12-31T20:23:09.993Z]",
           "excerpt": "€ 3,000 - € 22,000 for one year.",
-          "excerptDigest": "78fc8a0adca687fda2414992e40ad1f384581cd56b64dbbc3cb1479f4af1e978"
+          "excerptDigest": "78fc8a0adca687fda2414992e40ad1f384581cd56b64dbbc3cb1479f4af1e978",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
-          "role": "funding scope",
+          "role": "not full scholarship [retrieved 2026-12-31T20:23:09.993Z]",
           "excerpt": "The scholarship is not a full scholarship.",
-          "excerptDigest": "54aa28a980425646f94c64fe4a777d109bdaffc64f1dce96ca3e8c1fead1cc2f"
+          "excerptDigest": "54aa28a980425646f94c64fe4a777d109bdaffc64f1dce96ca3e8c1fead1cc2f",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
-          "role": "country eligibility",
+          "role": "country list Afghanistan [retrieved 2026-12-31T20:23:09.993Z]",
           "excerpt": "Afghanistan",
-          "excerptDigest": "5dbddf911f9e565299428e948a92ea5d1943c4099db883cc4491cb32cc757de8"
+          "excerptDigest": "5dbddf911f9e565299428e948a92ea5d1943c4099db883cc4491cb32cc757de8",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
-          "role": "second-year condition",
-          "excerpt": "The scholarship will only be continued during the second year when students meet the process requirements for the UTS.",
-          "excerptDigest": "971f1e45e99fb30cfeca7a3da159b90bdaa1c80f5883d40c62f21677ae8a47a3"
-        },
-        {
-          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
-          "role": "second-year grade condition",
+          "role": "year 2 grade condition [retrieved 2026-12-31T20:23:09.993Z]",
           "excerpt": "An average grade of 7 (out of 10) at the end of the third quartile of the first year",
-          "excerptDigest": "41e654b7152b87b48c5b06ebf81571f602837ee1762faa1c5976e6b9cc3dac92"
+          "excerptDigest": "41e654b7152b87b48c5b06ebf81571f602837ee1762faa1c5976e6b9cc3dac92",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
-          "role": "second-year credit condition",
+          "role": "year 2 credit condition [retrieved 2026-12-31T20:23:09.993Z]",
           "excerpt": "At least 50% of European Credits at the end of the third quartile of the first year",
-          "excerptDigest": "02dd3057b098b86c6d8f96d47f65ab77eb126e4c8e2081e39be60cda6bb717bb"
+          "excerptDigest": "02dd3057b098b86c6d8f96d47f65ab77eb126e4c8e2081e39be60cda6bb717bb",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
-          "role": "exclusions",
-          "excerpt": "The UTS is not available for Dutch and/or current UT students.",
-          "excerptDigest": "1bddf7813f24c5126049103eeed65a7d46a90381cd6d3f30a6b8b50e829d5c69"
-        },
-        {
-          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
-          "role": "exclusions",
-          "excerpt": "The UTS is not available for EU/EEA students.",
-          "excerptDigest": "3cc123fc4a4d918723c2cd0371ada490bb6caeab570b83203c3b41354da81103"
-        },
-        {
-          "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
-          "role": "exclusions",
-          "excerpt": "The UTS is not available for the pre-Master programme.",
-          "excerptDigest": "d3f61a852f339fd9f7146d7829ae107a706650a4b7189bb8dcc90e8bee944f98"
+          "role": "ITC exclusion [retrieved 2026-12-31T20:23:09.993Z]",
+          "excerpt": "The UTS is not available for Master's programmes at the Faculty of Geo-Information Science and Earth Observation (ITC).",
+          "excerptDigest": "a94d100bfec19119650caf0ef34f8c1ad7736f377fa6c0601ae9952c93012400",
+          "readOn": "2026-12-31"
         }
       ],
       "checks": {
         "deadline": {
           "status": "supported",
           "value": "2027-04-01",
-          "note": "Application form opens 15 October 2026 09:00 CET and closes 1 April 2027 16:00 CET for programmes starting September 2027. The catalog 2027-04-01 deadline is supported."
+          "note": "Closes 1 April 2027, 16:00 CET (for September 2027 entry)."
         },
         "availability": {
           "status": "supported",
           "value": "open_until_2027_04_01",
-          "note": "Applications for September 2027 entry are open from 15 October 2026 to 1 April 2027; results are announced in the first week of May 2027."
+          "note": "Open 15 October 2026 09:00 CET to 1 April 2027 16:00 CET."
         },
         "funding": {
           "status": "supported",
           "value": "partial_3000_to_22000_one_year",
-          "note": "EUR 3,000 to EUR 22,000 for one year; not a full scholarship. A second-year award is possible only with an average grade of 7 and at least 50% of European Credits by the end of the third quartile of year one. Only one UT scholarship can be awarded."
+          "note": "EUR 3,000–22,000 for year one; explicitly NOT a full scholarship; year two conditional on grade 7/10 and >=50% credits."
         },
         "degreeLevels": {
           "status": "supported",
           "value": [
             "master"
           ],
-          "note": "Graduate MSc programmes at the University of Twente; excludes ITC master's programmes and the pre-Master programme."
+          "note": "Qualifying UT MSc programmes (excludes ITC and pre-Master)."
         },
         "nationalityEligibility": {
           "status": "restricted",
           "value": "non_eu_eea_with_afghanistan_listed",
-          "note": "Afghanistan is on the eligible country list. Excludes EU/EEA students, Dutch and current UT students, ITC master's programmes, pre-Master students, and students paying the statutory tuition fee. Requires admission to a qualifying UT master's programme and an entry visa if applicable."
+          "note": "Afghanistan listed; excludes EU/EEA, Dutch, and current UT students."
         },
         "documentation": {
           "status": "supported",
-          "note": "Separate scholarship application after (conditional) admission to a qualifying UT master's programme; requires a student number, admission letter and the English test already provided for admission. No separate document upload list is printed on the page read."
+          "note": "Separate application after (conditional) admission to a qualifying UT MSc programme using student number."
         }
       },
       "uncertainties": [
-        "Catalog deadline 2027-04-01 is supported; catalog lastCheckedAt was not changed by this review.",
-        "The award is partial (EUR 3,000 to EUR 22,000 for one year), not a full scholarship; second-year continuation requires an average grade of 7 and at least 50% of European Credits.",
-        "No Afghanistan-specific exclusion was found, but Dutch entry-visa outcomes for Afghan applicants were not verified.",
-        "Re-read on 2026-12-20: deadline 1 April 2027 16:00 CET, scholarship value and eligibility requirements were unchanged. Second-year continuation conditions and the eligible-country list including Afghanistan were re-confirmed."
+        "Partial award only — applicant must prove ability to cover remaining tuition/living expenses.",
+        "Dutch entry visa outcomes for Afghan nationals not verified.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Catalog deadline 2027-04-01 is supported; catalog lastCheckedAt was not changed by this review.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): The award is partial (EUR 3,000 to EUR 22,000 for one year), not a full scholarship; second-year continuation requires an average grade of 7 and at least 50% of European Credits.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): No Afghanistan-specific exclusion was found, but Dutch entry-visa outcomes for Afghan applicants were not verified.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Re-read on 2026-12-20: deadline 1 April 2027 16:00 CET, scholarship value and eligibility requirements were unchanged. Second-year continuation conditions and the eligible-country list including Afghanistan were re-confirmed."
       ]
     },
     {
       "id": "adb-jsp",
-      "verifiedOn": "2026-12-20",
+      "verifiedOn": "2026-12-31",
       "verificationMethod": "automated_source_read",
       "aiInterpretationUsed": false,
       "requiresHumanReview": true,
@@ -885,370 +1080,122 @@
       "sources": [
         {
           "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
-          "role": "institutions and degree level",
+          "role": "institutions and degree [retrieved 2026-12-31T20:23:10.243Z]",
           "excerpt": "Since April 1988, with financing from the Government of Japan, we have offered citizens from developing member countries of ADB the opportunity to pursue graduate studies in 27 selected educational institutions across Asia and the Pacific, including 17 in Japan.",
-          "excerptDigest": "fad355fde3fcddc621a7dbd2aeff026fd49b88f26e58e71c6743c0e62b277c23"
+          "excerptDigest": "fad355fde3fcddc621a7dbd2aeff026fd49b88f26e58e71c6743c0e62b277c23",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
-          "role": "approved master's course",
-          "excerpt": "Have gained admission to an approved master’s course at a Designated Institution.",
-          "excerptDigest": "7ee5cdba5f16b41be3f65a2efcace10c7d06abe69234b6411b18e52f76af6ea0"
-        },
-        {
-          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
-          "role": "funding",
-          "excerpt": "Full tuition fees",
-          "excerptDigest": "1abd730da26ad05df7a8c97cb936e629578e9642e73ea9befded6759ff94af36"
-        },
-        {
-          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
-          "role": "funding",
-          "excerpt": "Monthly subsistence allowance (including housing)",
-          "excerptDigest": "ac58174563616cd4478aa91f15f6d3b020b395b3cc39ebdba60ac0ba600425ce"
-        },
-        {
-          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
-          "role": "funding",
-          "excerpt": "Books and instructional materials",
-          "excerptDigest": "10061b4d254305618949d98eebea437b44f01375600acc0b1e65016c9b55f9c9"
-        },
-        {
-          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
-          "role": "funding",
-          "excerpt": "Medical insurance",
-          "excerptDigest": "e9c90de53e8e9dcf4d477198f83b694fe85803975fc8eb69a5a7340732891db9"
-        },
-        {
-          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
-          "role": "funding",
-          "excerpt": "Travel expenses",
-          "excerptDigest": "7af449495bbb3d26e0a452fea2923ce7698c2a1616350f665bb0f4aa5d77c5e9"
-        },
-        {
-          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
-          "role": "country eligibility",
+          "role": "country eligibility [retrieved 2026-12-31T20:23:10.243Z]",
           "excerpt": "Afghanistan",
-          "excerptDigest": "5dbddf911f9e565299428e948a92ea5d1943c4099db883cc4491cb32cc757de8"
+          "excerptDigest": "5dbddf911f9e565299428e948a92ea5d1943c4099db883cc4491cb32cc757de8",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
-          "role": "age limit",
+          "role": "funding tuition [retrieved 2026-12-31T20:23:10.243Z]",
+          "excerpt": "Full tuition fees",
+          "excerptDigest": "1abd730da26ad05df7a8c97cb936e629578e9642e73ea9befded6759ff94af36",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+          "role": "age limit [retrieved 2026-12-31T20:23:10.243Z]",
           "excerpt": "Not be more than 35 years old at the time of application, unless waived in exceptional cases with the expressed endorsement of the Government of Japan.",
-          "excerptDigest": "37317a5da88568d536310743aebac99ab1e6673573c8d2a619a8deed84401f8e"
+          "excerptDigest": "37317a5da88568d536310743aebac99ab1e6673573c8d2a619a8deed84401f8e",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
-          "role": "work experience",
+          "role": "work experience [retrieved 2026-12-31T20:23:10.243Z]",
           "excerpt": "Have at least two (2) years of full-time professional working experience (acquired after a university degree) at the time of application.",
-          "excerptDigest": "452c9c2b6b08e6a294faf621e1cc008bd7a2f2e0465ad0870612fa0a7d5a0c23"
+          "excerptDigest": "452c9c2b6b08e6a294faf621e1cc008bd7a2f2e0465ad0870612fa0a7d5a0c23",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
-          "role": "residence restriction",
+          "role": "residence restriction [retrieved 2026-12-31T20:23:10.243Z]",
           "excerpt": "Not be living or working in a country other than your home country.",
-          "excerptDigest": "992ef22f591a3017ff39b50a1753b5adc48ad8cffa7cac9a1228aab2aedaad51"
+          "excerptDigest": "992ef22f591a3017ff39b50a1753b5adc48ad8cffa7cac9a1228aab2aedaad51",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
-          "role": "current study restriction",
+          "role": "current enrollment exclusion [retrieved 2026-12-31T20:23:10.243Z]",
           "excerpt": "Not be already enrolled in graduate degree programs.",
-          "excerptDigest": "d78f7c127c86fe89942b34625e137a4d1e40432dbab9a285c5df3ce5b8390e27"
-        },
-        {
-          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program/faq",
-          "role": "scholarship duration",
-          "excerpt": "The maximum duration of scholarship award is two (2) years for masters program.",
-          "excerptDigest": "5a153f62f71f06341382f2de6f159fe664863e795a97dbcd48c625863bf96bc4"
+          "excerptDigest": "d78f7c127c86fe89942b34625e137a4d1e40432dbab9a285c5df3ce5b8390e27",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program/procedures-applying",
-          "role": "application timing",
-          "excerpt": "Applications for scholarships should be sent at least six months prior to the planned time that you wish to commence studies.",
-          "excerptDigest": "255f6cd28b7053a2cf2360b14fedc7ecac209abe7d15724098d64e672c71fcb7"
-        },
-        {
-          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program/procedures-applying",
-          "role": "no central application",
+          "role": "no central application [retrieved 2026-12-31T20:23:10.343Z]",
           "excerpt": "No separate application to ADB is necessary.",
-          "excerptDigest": "0003ae00e149694aa1836026d6e8bea189654eeed2ba1dbe539ff1103b8cf885"
+          "excerptDigest": "0003ae00e149694aa1836026d6e8bea189654eeed2ba1dbe539ff1103b8cf885",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program/procedures-applying",
+          "role": "six-month timing rule [retrieved 2026-12-31T20:23:10.343Z]",
+          "excerpt": "Applications for scholarships should be sent at least six months prior to the planned time that you wish to commence studies.",
+          "excerptDigest": "255f6cd28b7053a2cf2360b14fedc7ecac209abe7d15724098d64e672c71fcb7",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program/faq",
-          "role": "no central deadline",
-          "excerpt": "Please refer to the normal month of intake and deadline of application in the participating academic institutions.",
-          "excerptDigest": "a257cb51855a0c763a8267efb7b1cefe2c35ceb685eef278c9f8c4837397dd6b"
-        },
-        {
-          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program/faq",
-          "role": "selection preference",
+          "role": "women preference [retrieved 2026-12-31T20:23:10.233Z]",
           "excerpt": "Preference to women candidates.",
-          "excerptDigest": "e1a21291855ccb3ba84bef781baa02789e35bbcb94e563cf9ffe89d10377639e"
-        },
-        {
-          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program/procedures-applying",
-          "role": "documentation",
-          "excerpt": "The completed institution application form and required documentation, including the ADB–JSP application sheet form, should be submitted to the academic institution.",
-          "excerptDigest": "f7c98e904c6d8b667f3b23e247c12b3abaed9074f3388b9cfad69c99e65e1f59"
-        },
-        {
-          "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program/procedures-applying",
-          "role": "financial documentation",
-          "excerpt": "Applicants are required to submit their latest Income tax return or certification of their annual salary/monthly salary, whichever is available. They should also submit a certification of family income (parent's income).",
-          "excerptDigest": "41cd38d0dd0851fd817f971b67ca891b3007b087afb39c74744977593ca57301"
+          "excerptDigest": "e1a21291855ccb3ba84bef781baa02789e35bbcb94e563cf9ffe89d10377639e",
+          "readOn": "2026-12-31"
         }
       ],
       "checks": {
         "deadline": {
           "status": "supported",
           "value": null,
-          "note": "No central deadline is printed. Applications go through a designated institution at least six months before the planned intake, and the institution's normal intake deadline controls. Catalog deadline stays null."
+          "note": "No central deadline; apply through a Designated Institution at least 6 months prior to planned intake. null stays correct."
         },
         "availability": {
           "status": "supported",
-          "value": "rolling_by_institution",
-          "note": "No central application cycle is printed; applications are sent to a designated institution at least six months before the planned start."
+          "value": "rolling_by_designated_institution",
+          "note": "Ongoing program administered by 27 designated institutions (LIVE 200 capture — no anti-bot block encountered on 2026-12-31 UTC)."
         },
         "funding": {
           "status": "supported",
           "value": "full",
-          "note": "Full tuition, monthly subsistence and housing allowance, books and instructional materials, medical insurance and travel expenses; some research thesis grants may be available. Family expenses, short courses, extra travel and equipment are excluded."
+          "note": "Full tuition, monthly subsistence + housing, books, medical insurance, travel."
         },
         "degreeLevels": {
           "status": "supported",
           "value": [
             "master"
           ],
-          "note": "Approved master's course at a designated institution; maximum scholarship duration is two years."
+          "note": "Approved master’s course at a Designated Institution (max 2 years)."
         },
         "nationalityEligibility": {
           "status": "restricted",
-          "value": "afghanistan_eligible_with_conditions",
-          "note": "Afghanistan is on the eligible country list. Conditions include age 35 or below unless waived, at least two years of full-time professional work experience after a degree, no dual citizenship of a developed country, admission to an approved master's course, and not already enrolled in a graduate degree. Applicants must not be living or working outside their home country and must agree to return home for at least two years after study. Preference is given to women candidates."
+          "value": "afghanistan_eligible_home_country_residence_required",
+          "note": "Afghanistan is listed, BUT applicants must NOT be living/working outside their home country, must be <=35 (unless waived), have 2+ yrs experience, and agree to return for 2 years."
         },
         "documentation": {
           "status": "supported",
-          "note": "Institution application form, required academic documentation and the ADB-JSP application sheet submitted to the designated institution; latest income tax return or salary certification and family income certification. Deadlines and any extra institution documents are set by the institution."
+          "note": "Institution application + ADB-JSP application sheet + salary/tax & family income certifications sent directly to the institution."
         }
       },
       "uncertainties": [
-        "No central deadline is printed; apply through a designated institution at least six months before the intended intake, and each institution's intake deadline controls.",
-        "Eligibility excludes applicants living or working outside their home country and those already enrolled in a graduate degree; a human reviewer must decide how to present these restrictions for Afghans abroad.",
-        "Age limit is 35 or below unless waived with the expressed endorsement of the Government of Japan; two years of full-time professional work experience after a degree is required.",
-        "The automated monitor received an anti-bot challenge from ADB; this evidence record comes from a direct official-page read and catalog lastCheckedAt was not changed.",
-        "Re-read the program overview page on 2026-12-20: full funding, 27 designated institutions, master's requirement, and Afghanistan in the eligible-country list were confirmed. The FAQ and application-procedure subpages were not re-read in this pass."
-      ]
-    },
-    {
-      "id": "sfu-communication-phd-2027",
-      "verifiedOn": "2026-12-20",
-      "verificationMethod": "automated_source_read",
-      "aiInterpretationUsed": false,
-      "requiresHumanReview": true,
-      "confidence": "high",
-      "sources": [
-        {
-          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
-          "role": "deadline",
-          "excerpt": "January 15, 2027",
-          "excerptDigest": "ca10869d575f237aa01d2ec710803611e08aa32fce76ad557426fbe6494033ac"
-        },
-        {
-          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
-          "role": "degree requirement",
-          "excerpt": "a master’s degree in communication or an equivalent degree in a social sciences or humanities program.",
-          "excerptDigest": "2f3e50378ee16851813bd9f2cda598ef4e8ca21980f892e4a947b6ed94d60901"
-        },
-        {
-          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
-          "role": "documentation",
-          "excerpt": "A statement of interest (up to 1000 words).",
-          "excerptDigest": "3f8b0dc85a0b3f531fd9f5300e92dbe66275f3189f999acf6aa0dc0f7ea1486f"
-        },
-        {
-          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
-          "role": "documentation",
-          "excerpt": "A research proposal and bibliography (up to 2000 words).",
-          "excerptDigest": "2964b0bc45cf0db22f17b644e316fa30ddb6bb6314ebba28242ce6b54cf7a3fc"
-        },
-        {
-          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
-          "role": "documentation",
-          "excerpt": "A concise abstract (up to 250 words).",
-          "excerptDigest": "2e01bebcc1ee6dd7d194090d234a435ee5048812290ba6afb882477513545e90"
-        },
-        {
-          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
-          "role": "documentation",
-          "excerpt": "Copies of all post-secondary transcripts.",
-          "excerptDigest": "7c9b94a9e88176fc88ced7892512e2ee125b3221e5c4ef33247af1c9072c8b1a"
-        },
-        {
-          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
-          "role": "documentation",
-          "excerpt": "Two samples of scholarly writing.",
-          "excerptDigest": "11d0e61e3cfbc50fa98c84710b9072506a7460d98b22ac3f7c170265059f681b"
-        },
-        {
-          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
-          "role": "documentation",
-          "excerpt": "Academic CV.",
-          "excerptDigest": "76c74f02c8b8bfc608cc44f21c98c4355bfb8d5eeaa71e0b98b8d1974c8bb773"
-        },
-        {
-          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
-          "role": "documentation",
-          "excerpt": "Reference letters from three persons.",
-          "excerptDigest": "a7b86b6911bacdb9e0495c6465686ab8fc7ae96d00464ac4eb8f745a314e8efc"
-        },
-        {
-          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
-          "role": "English requirement",
-          "excerpt": "TOEFL or IELTS results, if required.",
-          "excerptDigest": "237c7e68ddd271001f9e1e972dc2c6ebd39e760566b0b1a13abd76869d72b8b2"
-        },
-        {
-          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
-          "role": "generative AI declaration",
-          "excerpt": "Applicants must clearly indicate whether and how generative AI tools were used in the creation of the statement of interest, research proposal, and samples of scholarly writing.",
-          "excerptDigest": "5c4962b40e91441c2afeacb99e0f7874f93092f36f389522ad56c25ea2b59901"
-        },
-        {
-          "url": "https://www.sfu.ca/communication/students/future-students/phd/funding-and-tuition.html",
-          "role": "funding guarantee",
-          "excerpt": "Full-time PhD students (those not simultaneously professionally employed) are guaranteed a minimum of $30,000 per year from all sources for their first four years in the program.",
-          "excerptDigest": "39f2370f4d1f619c70655a5699fc9b50038cc09c983785ec8b0555b235d27d7b"
-        },
-        {
-          "url": "https://www.sfu.ca/communication/students/future-students/phd/funding-and-tuition.html",
-          "role": "funding package detail",
-          "excerpt": "Specific funding packages are outlined in our admissions offers to successful applicants.",
-          "excerptDigest": "4808c9509baae9546dacd4d2100da64408bcedfb7752b73baa3ea40ac231de65"
-        },
-        {
-          "url": "https://www.sfu.ca/communication/students/future-students/phd/funding-and-tuition.html",
-          "role": "tuition",
-          "excerpt": "Total costs payable to SFU for our MA and PhD programs are approximately $8,437 for the 2026-7 academic year.",
-          "excerptDigest": "8005677e6c164cf106184f346b1e2a6fea3be0ec8eab6729af27257d074f37d4"
-        }
-      ],
-      "checks": {
-        "deadline": {
-          "status": "supported",
-          "value": "2027-01-15",
-          "note": "The fresh official page prints January 15, 2027 with no cutoff time. Earlier cached reads showed January 15, 2026; a fresh read after the page Last-Modified timestamp of 16 December 2026 06:20:01 GMT showed 2027. Catalog deadline 2027-01-15 is supported on the fresh page."
-        },
-        "availability": {
-          "status": "uncertain",
-          "value": "deadline_2027_printed",
-          "note": "The how-to-apply page prints a January 15, 2027 deadline; it does not print the intake term. Catalog title says Fall 2027."
-        },
-        "funding": {
-          "status": "supported",
-          "value": "minimum_30000_per_year_for_four_years",
-          "note": "Full-time PhD students not simultaneously professionally employed are guaranteed a minimum of $30,000 per year from all sources for their first four years; specific packages are in admission offers. Tuition and fees are approximately $8,437 for 2026-7. The catalog funding label stays unknown pending human mapping."
-        },
-        "degreeLevels": {
-          "status": "supported",
-          "value": [
-            "phd"
-          ],
-          "note": "PhD in Communication; requires a master's degree in communication or an equivalent social sciences or humanities degree."
-        },
-        "nationalityEligibility": {
-          "status": "uncertain",
-          "value": "no_afghanistan_specific_restriction_found",
-          "note": "No Afghanistan-specific restriction appears on the pages read; Canadian study-permit rules and outcomes for Afghan applicants were not verified."
-        },
-        "documentation": {
-          "status": "supported",
-          "note": "Online application with statement of interest (up to 1000 words), research proposal and bibliography (up to 2000 words), abstract (up to 250 words), post-secondary transcripts, two scholarly writing samples, academic CV, three reference letters, TOEFL or IELTS if required, and a generative AI use declaration. International transcript application fee is CDN $150."
-        }
-      },
-      "uncertainties": [
-        "No application cutoff time is printed; only the date January 15, 2027.",
-        "A cached copy showed January 15, 2026 earlier; the fresh official page on 2026-12-16 showed January 15, 2027. A reviewer should confirm the update is stable.",
-        "Funding page guarantees a minimum of $30,000 per year from all sources for the first four years for full-time PhD students not simultaneously professionally employed; specific packages are in admission offers and the catalog funding label remains unknown.",
-        "Canadian study-permit rules for Afghan applicants residing outside Afghanistan were not verified.",
-        "Re-read the how-to-apply page on 2026-12-20: January 15, 2027 and the listed admission requirements and documents were unchanged. The funding page was not re-read in this pass."
-      ]
-    },
-    {
-      "id": "auw-bachelor",
-      "verifiedOn": "2026-12-20",
-      "verificationMethod": "automated_source_read",
-      "aiInterpretationUsed": false,
-      "requiresHumanReview": true,
-      "confidence": "high",
-      "sources": [
-        {
-          "url": "https://asian-university.org/admissions/",
-          "role": "availability",
-          "excerpt": "ADMISSIONS ARE OPEN!",
-          "excerptDigest": "55dbc548295f7ba0445bd95b7d0746073de84742ccced2417ccceadb5b606db6"
-        },
-        {
-          "url": "https://asian-university.org/admissions/",
-          "role": "funding",
-          "excerpt": "The majority of the women currently enrolled are on full scholarship although a small number of students are paying a partial fee.",
-          "excerptDigest": "7bba018c509aeb4af870156406a0bbe16484116c8cb80be8509b9fa866914b97"
-        },
-        {
-          "url": "https://asian-university.org/admissions/",
-          "role": "degree level",
-          "excerpt": "An undergraduate program in the liberal arts and sciences with majors in Bioinformatics and Biotechnology; Computer Science, Economics; Environmental Sciences; Humanities; Politics, Philosophy & Economics; and Public Health.",
-          "excerptDigest": "d7a035db5d07e496145023b6a5d1a163dbc9c8c328b5c06225f419996c28e24e"
-        },
-        {
-          "url": "https://asian-university.org/admissions/",
-          "role": "admissions policy",
-          "excerpt": "AUW always adheres to “need blind” admissions practices.",
-          "excerptDigest": "46b348f7073b1c982a20be904bc60a384103b33835fb58e1f1271e92048ac149"
-        }
-      ],
-      "checks": {
-        "deadline": {
-          "status": "not_recorded",
-          "value": null,
-          "note": "No application deadline is printed on the admissions page; catalog deadline stays null."
-        },
-        "availability": {
-          "status": "supported",
-          "value": "admissions_open_no_date_printed",
-          "note": "The page says ADMISSIONS ARE OPEN! and links to the external application portal. No application dates are printed."
-        },
-        "funding": {
-          "status": "supported",
-          "value": "need_blind_majority_full_scholarship",
-          "note": "Need-blind admissions; the majority of enrolled women are on full scholarship and a small number pay a partial fee."
-        },
-        "degreeLevels": {
-          "status": "supported",
-          "value": [
-            "bachelor"
-          ],
-          "note": "Undergraduate program in the liberal arts and sciences, plus preparatory Pathways for Promise and Access Academy programs."
-        },
-        "nationalityEligibility": {
-          "status": "uncertain",
-          "value": "no_afghanistan_specific_text_found",
-          "note": "The page describes a university for women and prints no Afghanistan-specific restriction or eligibility list; it does not print a citizenship rule."
-        },
-        "documentation": {
-          "status": "not_recorded",
-          "note": "No document checklist is printed on the admissions page; the external application portal was not opened in this pass."
-        }
-      },
-      "uncertainties": [
-        "No application deadline is printed, so the catalog deadline stays null; this re-read cannot show whether a 2027 intake is open.",
-        "The page metadata shows a 2021 publish date; no dated 2027 admissions cycle is printed on the page.",
-        "Applicant nationality rules and documents are not printed on the admissions page and were not verified.",
-        "Scholarship details link to an external foundation page that was not re-read in this pass."
+        "Home-country residence rule creates eligibility barrier for displaced Afghan applicants living abroad; human review needed.",
+        "No central deadline — each designated institution sets its own intake and cutoff.",
+        "Japanese/host-country student visa processing for Afghan applicants not verified.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): No central deadline is printed; apply through a designated institution at least six months before the intended intake, and each institution's intake deadline controls.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Eligibility excludes applicants living or working outside their home country and those already enrolled in a graduate degree; a human reviewer must decide how to present these restrictions for Afghans abroad.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Age limit is 35 or below unless waived with the expressed endorsement of the Government of Japan; two years of full-time professional work experience after a degree is required.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): The automated monitor received an anti-bot challenge from ADB; this evidence record comes from a direct official-page read and catalog lastCheckedAt was not changed.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Re-read the program overview page on 2026-12-20: full funding, 27 designated institutions, master's requirement, and Afghanistan in the eligible-country list were confirmed. The FAQ and application-procedure subpages were not re-read in this pass."
       ]
     },
     {
       "id": "radboud-2027",
-      "verifiedOn": "2026-12-20",
+      "verifiedOn": "2026-12-31",
       "verificationMethod": "automated_source_read",
       "aiInterpretationUsed": false,
       "requiresHumanReview": true,
@@ -1256,78 +1203,205 @@
       "sources": [
         {
           "url": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
-          "role": "deadline",
-          "excerpt": "31 January 2027 23:59 CET",
-          "excerptDigest": "66cc05d34937b0ad7678579646ece93bf3197c5cfa5dabf63dbec808da58d065"
+          "role": "tuition reduction [retrieved 2026-12-31T20:23:10.610Z]",
+          "excerpt": "A Radboud Scholarship will reduce your tuition fee to €2,771.- (amount to be confirmed). For example: a grant holder in 2027/2028 will pay a tuition fee of only €2,771.- instead of €19,000 (depending on your programme).",
+          "excerptDigest": "8ede26f7b3c6a3bd298b63dfdd2b8ee627545dc17bbdf2e69b7b062abaaf95c8",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
-          "role": "completion deadline",
-          "excerpt": "14 February 2027 23:59 CET",
-          "excerptDigest": "e9124a163159394a8d63e8653999cbd015a6e64107d07665bc41bbd6c4bc3ec1"
+          "role": "partial label [retrieved 2026-12-31T20:23:10.610Z]",
+          "excerpt": "Partial scholarship",
+          "excerptDigest": "ad63aa195c524cbb1c7755fb20ac69b43e5eff756d995814d64501454c710969",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
-          "role": "funding",
-          "excerpt": "A Radboud Scholarship will reduce your tuition fee to €2,771.- (amount to be confirmed).",
-          "excerptDigest": "bfc46e7353f17c9172a159cffb7f260ac663681e7632d978826db6f7a1539dd4"
+          "role": "eligible countries [retrieved 2026-12-31T20:23:10.610Z]",
+          "excerpt": "All non-EU/non-EEA countries",
+          "excerptDigest": "198cf3f6c42ce130107ca3da911ff8865f948ce076d42a2a19884fefe5423e3d",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
-          "role": "degree level",
-          "excerpt": "All English-taught Master’s programmes are eligible for the Radboud Scholarship (with the exception of Erasmus Mundus Master's programmes and joint-degree Master's programmes).",
-          "excerptDigest": "44690f5cfb6e295e8c4582fec3b0927add221cc265eef5bc8c67abea885c4147"
+          "role": "OSIRIS submission deadline [retrieved 2026-12-31T20:23:10.610Z]",
+          "excerpt": "You must have submitted your application in the online OSIRIS Application system on 31 January 2027 23:59 CET at the latest.",
+          "excerptDigest": "bd720cb2a2a0b5c08690cd84d3beeaca30658f06ca382715a931152d3d67ee87",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
-          "role": "nationality",
-          "excerpt": "It offers talented, highly motivated, non-EEA students with outstanding study results the opportunity to be awarded a scholarship for a complete English-taught Radboud University Master’s programme.",
-          "excerptDigest": "9f8a6549e5323e4c671fcb0f6cae521e79b49d661fe0fb3c92068c760fc9f90a"
+          "role": "complete application deadline [retrieved 2026-12-31T20:23:10.610Z]",
+          "excerpt": "Then, your application needs to be complete by 14 February 2027 23:59 CET at the latest.",
+          "excerptDigest": "b6866b8e9057ba10e024e6e2ffedd610691ab5c35cb3bfc77c702a00836b480a",
+          "readOn": "2026-12-31"
         },
         {
           "url": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
-          "role": "availability",
-          "excerpt": "For 2027/2028, a maximum of 32 Radboud Scholarships are available at the following faculties:",
-          "excerptDigest": "13b934e60696d7c4c94f70cdfb8a6f1bf4a07e5133ce6b2e7c8fea2ca88d0530"
+          "role": "visa requirement [retrieved 2026-12-31T20:23:10.610Z]",
+          "excerpt": "are able to comply with the conditions for obtaining a visa for the Netherlands.",
+          "excerptDigest": "5ccf0f9a24155c1a3a088b0262694705ef9dd343eb391fde1e45cbce07317847",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
+          "role": "admission requirement [retrieved 2026-12-31T20:23:10.610Z]",
+          "excerpt": "have been fully admitted to the English-taught Master's programme starting 1 September 2027 as stated in the formal letter of admission.",
+          "excerptDigest": "66d3e45a86c007491aac38b28576cd3fc4a9f8b517f5558b0c75899aedf2ef1c",
+          "readOn": "2026-12-31"
         }
       ],
       "checks": {
         "deadline": {
           "status": "supported",
           "value": "2027-01-31",
-          "note": "Submit the application in the online OSIRIS Application system by 31 January 2027 23:59 CET and complete it by 14 February 2027 23:59 CET. Catalog deadline 2027-01-31 is supported."
+          "note": "OSIRIS submission due 31 January 2027 23:59 CET; application must be complete by 14 February 2027 23:59 CET."
         },
         "availability": {
           "status": "supported",
           "value": "open_until_2027_01_31",
-          "note": "Applications are made in OSIRIS for a master's starting 1 September 2027; decisions are announced before mid-April 2027 (date subject to change)."
+          "note": "2027/2028 academic year cycle open as of 2026-12-31 UTC."
         },
         "funding": {
           "status": "supported",
-          "value": "partial_tuition_reduced_to_2771_provisional",
-          "note": "Tuition is reduced to EUR 2,771 (amount to be confirmed) for 2027/2028; visa, residence permit, health and liability insurance costs are covered; living costs are not. A maximum of 32 scholarships are available."
+          "value": "partial_tuition_reduced_to_2771",
+          "note": "Partial scholarship reducing tuition to €2,771 (\"amount to be confirmed\") vs ~€19,000, plus visa/residence/insurance costs; living expenses NOT covered."
         },
         "degreeLevels": {
           "status": "supported",
           "value": [
             "master"
           ],
-          "note": "Full English-taught Radboud University Master's programmes, excluding Erasmus Mundus and joint-degree master's programmes. Requires a bachelor's degree earned outside the Netherlands and no prior Dutch degree."
+          "note": "English-taught Master’s programme starting 1 September 2027."
         },
         "nationalityEligibility": {
-          "status": "supported",
-          "value": "non_eu_eea",
-          "note": "Offered to non-EU/non-EEA students who are not eligible for the lower EU/EEA tuition fee and can meet Dutch visa conditions. The page does not name Afghanistan; the rule is the general non-EEA rule."
+          "status": "restricted",
+          "value": "non_eu_eea_passport_must_meet_nl_visa_rules",
+          "note": "Open to all non-EU/non-EEA countries (no Afghanistan exclusion printed); Dutch visa compliance required."
         },
         "documentation": {
           "status": "supported",
-          "note": "Indicate the scholarship interest during the master's admission application in OSIRIS and upload two reference letters and a curriculum vitae."
+          "note": "Online OSIRIS admission & scholarship application; proof of English proficiency recommended before deadline."
         }
       },
       "uncertainties": [
-        "The EUR 2,771 tuition amount is explicitly marked \"amount to be confirmed\"; the catalog funding label stays partial.",
-        "Dutch entry-visa outcomes for Afghan applicants were not verified, and the page names no country-specific rules.",
-        "Scholarship selection is separate from admission; meeting the listed conditions does not guarantee an award."
+        "Reduced tuition fee €2,771 is explicitly marked \"(amount to be confirmed)\".",
+        "Partial award only — applicant must self-fund living costs.",
+        "Dutch student visa processing outcomes for Afghan nationals not verified.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): The EUR 2,771 tuition amount is explicitly marked \"amount to be confirmed\"; the catalog funding label stays partial.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Dutch entry-visa outcomes for Afghan applicants were not verified, and the page names no country-specific rules.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Scholarship selection is separate from admission; meeting the listed conditions does not guarantee an award.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Distinguish initial OSIRIS submission on 31 January from file completion by 14 February 2027, both 23:59 CET. Confirm receipt and completeness separately."
+      ]
+    },
+    {
+      "id": "sfu-communication-phd-2027",
+      "verifiedOn": "2026-12-31",
+      "verificationMethod": "automated_source_read",
+      "aiInterpretationUsed": false,
+      "requiresHumanReview": true,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+          "role": "deadline [retrieved 2026-12-31T20:23:10.798Z]",
+          "excerpt": "January 15, 2027",
+          "excerptDigest": "ca10869d575f237aa01d2ec710803611e08aa32fce76ad557426fbe6494033ac",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+          "role": "degree prerequisite [retrieved 2026-12-31T20:23:10.798Z]",
+          "excerpt": "a master’s degree in communication or an equivalent degree in a social sciences or humanities program.",
+          "excerptDigest": "2f3e50378ee16851813bd9f2cda598ef4e8ca21980f892e4a947b6ed94d60901",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+          "role": "statement of interest [retrieved 2026-12-31T20:23:10.798Z]",
+          "excerpt": "1. A statement of interest (up to 1000 words).",
+          "excerptDigest": "967188a08810dfe75b3a3bfce9c24b81134ce0942421b160d2ed67e052f6955b",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+          "role": "research proposal [retrieved 2026-12-31T20:23:10.798Z]",
+          "excerpt": "2. A research proposal and bibliography (up to 2000 words).",
+          "excerptDigest": "dc27f4896a716781e351a1914176fde161fbd67ff2915a1b3a9824d6c436ee69",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+          "role": "generative AI policy [retrieved 2026-12-31T20:23:10.798Z]",
+          "excerpt": "9. Declaration on the use of generative AI.",
+          "excerptDigest": "d6601d6405cb157911a361a9c34afb5576e03f8bfe981ed1c9ea982871fdb15f",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/how-to-apply.html",
+          "role": "international application fee [retrieved 2026-12-31T20:23:10.798Z]",
+          "excerpt": "CDN $150 for students with international transcripts",
+          "excerptDigest": "67b8e10a90f2ef2055784ab9391f834a41db01f65abc2471afe33c31251b6931",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/funding-and-tuition.html",
+          "role": "tuition estimate [retrieved 2026-12-31T20:23:10.787Z]",
+          "excerpt": "Total costs payable to SFU for our MA and PhD programs are approximately $8,437 for the 2026-7 academic year.",
+          "excerptDigest": "8005677e6c164cf106184f346b1e2a6fea3be0ec8eab6729af27257d074f37d4",
+          "readOn": "2026-12-31"
+        },
+        {
+          "url": "https://www.sfu.ca/communication/students/future-students/phd/funding-and-tuition.html",
+          "role": "funding guarantee [retrieved 2026-12-31T20:23:10.787Z]",
+          "excerpt": "Full-time PhD students (those not simultaneously professionally employed) are guaranteed a minimum of $30,000 per year from all sources for their first four years in the program.",
+          "excerptDigest": "39f2370f4d1f619c70655a5699fc9b50038cc09c983785ec8b0555b235d27d7b",
+          "readOn": "2026-12-31"
+        }
+      ],
+      "checks": {
+        "deadline": {
+          "status": "supported",
+          "value": "2027-01-15",
+          "note": "January 15, 2027 printed on live page (no cutoff hour/time zone printed)."
+        },
+        "availability": {
+          "status": "uncertain",
+          "value": "deadline_2027_printed_intake_term_omitted",
+          "note": "January 15, 2027 is confirmed on live page; intake term (Fall 2027) is not explicitly printed next to the date."
+        },
+        "funding": {
+          "status": "supported",
+          "value": "minimum_30000_per_year_for_four_years",
+          "note": "Guaranteed min CAD $30,000/yr from all sources for first 4 years (if not simultaneously professionally employed); tuition ~$8,437 (2026-27)."
+        },
+        "degreeLevels": {
+          "status": "supported",
+          "value": [
+            "phd"
+          ],
+          "note": "PhD in Communication; requires Master’s in communication or equivalent."
+        },
+        "nationalityEligibility": {
+          "status": "uncertain",
+          "value": "no_afghanistan_restriction_found_canada_visa_unverified",
+          "note": "No Afghanistan restriction printed; Canadian study permit rules/outcomes unverified."
+        },
+        "documentation": {
+          "status": "supported",
+          "note": "Statement of interest, research proposal + bibliography, abstract, transcripts, 2 writing samples, CV, 3 references, English test if required, generative AI declaration, CDN $150 fee."
+        }
+      },
+      "uncertainties": [
+        "No cutoff hour or time zone printed for January 15, 2027.",
+        "Funding guarantee is min CAD $30,000/yr from all sources (TA/RA/scholarships); catalog funding label stays \"unknown\" pending human mapping.",
+        "Canadian study-permit rules for Afghan applicants not verified.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): No application cutoff time is printed; only the date January 15, 2027.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): A cached copy showed January 15, 2026 earlier; the fresh official page on 2026-12-16 showed January 15, 2027. A reviewer should confirm the update is stable.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Funding page guarantees a minimum of $30,000 per year from all sources for the first four years for full-time PhD students not simultaneously professionally employed; specific packages are in admission offers and the catalog funding label remains unknown.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Canadian study-permit rules for Afghan applicants residing outside Afghanistan were not verified.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): Re-read the how-to-apply page on 2026-12-20: January 15, 2027 and the listed admission requirements and documents were unchanged. The funding page was not re-read in this pass.",
+        "Historical unresolved items (prior 23 December ledger; context only, not a new read): The visible page prints January 15, 2027, but its description metadata says \"Accepting Applications October 1 to January 3\". The later visible date is kept and students are told about the difference."
       ]
     }
   ]

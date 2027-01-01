@@ -1,0 +1,87 @@
+## L1 popup, Google-only account (3195 ms)
+{
+ "me": {
+  "uid": "aE96oUAyxz2CeUMFKNx1Elf6PBxi",
+  "email": "l1@example.test",
+  "emailVerified": true,
+  "displayName": "Synthetic",
+  "providers": [
+   "google.com"
+  ],
+  "usesPassword": false,
+  "usesGoogle": true
+ },
+ "panel": {
+  "dialogOpen": false,
+  "signedInUi": true,
+  "text": "",
+  "outcome": "",
+  "linkNote": null,
+  "status": "Sign-in successful."
+ },
+ "errors": []
+}
+## L2 popup collision, right password links to the same UID (4544 ms)
+{
+ "prompt": "Use your password once to link Google l2@example.test already has a BursYar account with a password. Sign in with that password once and Google will be added to the same account, so you keep one record. Cancel linking",
+ "sameUid": true,
+ "providers": "google.com+password",
+ "panel": {
+  "dialogOpen": false,
+  "signedInUi": true,
+  "text": "",
+  "outcome": "",
+  "linkNote": null,
+  "status": "Google is now linked to your account."
+ },
+ "errors": []
+}
+## L3 collision, email differs only in letter case (4614 ms)
+{
+ "sameUid": true,
+ "providers": "google.com+password"
+}
+## L4 collision, then signs in to a DIFFERENT account (3483 ms)
+{
+ "signedInAsB": true,
+ "aProviders": "password",
+ "bProviders": "password",
+ "pending": null
+}
+## L5 right password but linking is refused (Google already on another account) (4028 ms)
+{
+ "signedIn": true,
+ "providers": "password",
+ "statusOverTime": [
+  "Sign-in successful."
+ ],
+ "panel": {
+  "dialogOpen": false,
+  "signedInUi": true,
+  "text": "",
+  "outcome": "",
+  "linkNote": null,
+  "status": "Sign-in successful."
+ },
+ "errors": [
+  "{\"event\":\"client_error\",\"stage\":\"email_sign_in\"}"
+ ]
+}
+## L6 right password but network drops during linking (4040 ms)
+{
+ "signedIn": true,
+ "providers": "password",
+ "statusOverTime": [
+  "Sign-in successful."
+ ],
+ "panel": {
+  "dialogOpen": false,
+  "signedInUi": true,
+  "text": "",
+  "outcome": "",
+  "linkNote": null,
+  "status": "Sign-in successful."
+ },
+ "errors": []
+}
+(Redirect cases R1-R5: see redirect-candidate-*.txt and redirect-baseline-*.txt)

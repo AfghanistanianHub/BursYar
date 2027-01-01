@@ -26,3 +26,11 @@ export function localizedNumberFormat(language, options) {
 export function localizedNumber(language, value, options) {
  return localizedNumberFormat(language, options).format(value);
 }
+
+// "2 of 6" in reading order for each language. A bare "2 / 6" inside
+// right-to-left text renders as "6 / 2" to a reader, so counts use words.
+const OF_WORD = {en: 'of', fa: 'از', ps: 'له'};
+export function countOf(language, current, total) {
+ const number = localizedNumberFormat(language, {useGrouping: false});
+ return `${number.format(current)} ${OF_WORD[language] ?? OF_WORD.en} ${number.format(total)}`;
+}

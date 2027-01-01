@@ -30,9 +30,12 @@ const countryNames = {
  'Asia and the Pacific (17 of the 27 designated institutions are in Japan)': ['آسیا و اقیانوسیه (۱۷ نهاد از ۲۷ نهاد در جاپان)','اسیا او ارام سمندر (له ۲۷ ادارو ۱۷ په جاپان کې دي)']
 };
 const degreeNames={bachelor:['لیسانس','لېسانس'],master:['ماستری','ماسټري'],phd:['دوکتورا','دوکتورا']};
+// English degree levels read as words a student would write, not data keys.
+const degreeEnglish={bachelor:'Bachelor’s',master:'Master’s',phd:'PhD'};
 export function researchLabel(value,language='en') {
  const pair=countryNames[value]??degreeNames[value];
- return pair&&['fa','ps'].includes(language)?pair[language==='fa'?0:1]:value;
+ if(pair&&['fa','ps'].includes(language))return pair[language==='fa'?0:1];
+ return degreeEnglish[value]??value;
 }
 export function researchSourceUrl(value) {
  try {const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:null;} catch {return null;}
@@ -55,7 +58,18 @@ export function researchApplicantEligibility(row) {
  return review.status==='applicant_eligible'||review.status==='applicant_restricted'?review.status:'unreviewed';
 }
 export function researchDeadlineOn(row){return isoDay(row?.deadline);}
+// A source can say that a round is over without printing the exact day. Such a
+// row has no deadline to compare, so without this it would read as 'unknown' and
+// could be offered as if it were open. It needs a dated record and the source
+// line it rests on; anything malformed is ignored.
+export function researchCycleClosed(row,now=new Date()) {
+ const record=row?.cycleClosed;
+ if(!record||typeof record!=='object'||Array.isArray(record))return false;
+ const day=isoDay(record.recordedOn);
+ return !!day&&typeof record.sourceExcerpt==='string'&&!!record.sourceExcerpt.trim()&&Number.isFinite(now?.getTime?.())&&day<=now.toISOString().slice(0,10);
+}
 export function researchDeadlineState(row,now=new Date()) {
+ if(researchCycleClosed(row,now))return 'past';
  const value=researchDeadlineOn(row);
  if(!value||!Number.isFinite(now?.getTime?.()))return 'unknown';
  return value<now.toISOString().slice(0,10)?'past':'unconfirmed';

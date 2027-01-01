@@ -461,8 +461,9 @@ try{
   await expect(dashboard.locator('#documents .document-source')).toBeVisible({timeout:15000});
   const remove=dashboard.locator('#documents [data-action="delete-document"]');
   await remove.click();
+  await expect(page.getByRole('alertdialog')).toBeVisible();
   await shot(page,'m24-journey-18-delete-confirm');
-  await remove.click();
+  await page.getByRole('alertdialog').locator('[data-action="confirm-delete-document"]').click();
   await expect(dashboard.locator('#documents > [role="status"]')).toHaveText(/deleted/i,{timeout:15000});
   await expect.poll(async()=>dashboard.locator(`#documents > fieldset select option[value="${documentId}"]`).count(),{timeout:15000}).toBe(0);
   const deleted=await authFetch(page,`/api/documents/${documentId}`);

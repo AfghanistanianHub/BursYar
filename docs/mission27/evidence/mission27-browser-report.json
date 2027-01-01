@@ -1,6 +1,6 @@
 {
   "mode": "REAL_VITE_REAL_ENGINE_REAL_PDFJS_MOCKED_AUTH_SYNTHETIC_FIXTURES",
-  "generatedAt": "2026-12-22T23:18:37.777Z",
+  "generatedAt": "2026-12-28T03:12:36.037Z",
   "base": "mission24/functional-remediation",
   "checks": [
     {
@@ -36,7 +36,7 @@
     {
       "id": "M27-02-erase-accepted",
       "pass": true,
-      "detail": "status=200 erasedAt=2026-12-22T23:18:21.638Z"
+      "detail": "status=200 erasedAt=2026-12-28T03:11:53.302Z"
     },
     {
       "id": "M27-02-prompt-before-any-write",
@@ -90,6 +90,36 @@
     },
     {
       "id": "M27-02-discard-no-errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "M27-02-ps-erase-accepted",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "M27-02-ps-erasure-date-is-pashto",
+      "pass": true,
+      "detail": "ستاسو د حساب معلومات په ۷ مرغومی ۱۴۰۵، ۰۳:۱۲ نېټه له بورس‌یار څخه ړنګ شول. په دې وسیله کې لا هغه ساتل شوي بورسونه شته چې ستاسو په حساب کې نشته. موږ نشو کولی وپې"
+    },
+    {
+      "id": "M27-02-ps-prompt-rtl",
+      "pass": true,
+      "detail": "gap=16px"
+    },
+    {
+      "id": "M27-02-ps-discard-not-written-before-choice",
+      "pass": true,
+      "detail": "server=[]"
+    },
+    {
+      "id": "M27-02-ps-discard-clears-local-only",
+      "pass": true,
+      "detail": "server=0"
+    },
+    {
+      "id": "M27-02-ps-discard-no-errors",
       "pass": true,
       "detail": ""
     },
@@ -216,7 +246,7 @@
     {
       "id": "M27-04-ocr-progress-and-cancel",
       "pass": true,
-      "detail": "Reading scan page 1 of 1… trace={\"getPage\":1,\"render\":1,\"worker\":1,\"ocr\":1,\"cleanup\":1,\"terminated\":1,\"destroy\":1}"
+      "detail": "Reading scan page 1 of 1… trace={\"getPage\":1,\"render\":1,\"cleanup\":1,\"worker\":1,\"ocr\":1,\"terminated\":1,\"destroy\":1}"
     },
     {
       "id": "M27-04-no-writes-on-cancel",
@@ -236,7 +266,7 @@
     {
       "id": "M27-04-ocr-success-cleanup",
       "pass": true,
-      "detail": "{\"getPage\":1,\"render\":1,\"worker\":1,\"ocr\":1,\"cleanup\":1,\"terminated\":1,\"destroy\":1}"
+      "detail": "{\"getPage\":1,\"render\":1,\"cleanup\":1,\"worker\":1,\"ocr\":1,\"terminated\":1,\"destroy\":1}"
     },
     {
       "id": "M27-07-plural-pages",
@@ -246,7 +276,7 @@
     {
       "id": "M27-07-fa-rtl-spacing",
       "pass": true,
-      "detail": "dir=rtl gap=8.0"
+      "detail": "dir=rtl gap=12.0"
     },
     {
       "id": "M27-07-fa-localized-singular",
@@ -256,12 +286,12 @@
     {
       "id": "M27-07-ps-rtl-spacing",
       "pass": true,
-      "detail": "dir=rtl gap=8.0"
+      "detail": "dir=rtl gap=12.0"
     },
     {
       "id": "M27-07-ps-localized-singular",
       "pass": true,
-      "detail": "\"له 1 پاڼې څخه 1 پاڼه ایستل شوې (0 د متن پرت، 1 په OCR).\""
+      "detail": "\"له ۱ پاڼې څخه ۱ پاڼه ایستل شوې (۰ د متن پرت، ۱ په OCR).\""
     },
     {
       "id": "M27-04/07-no-errors",
@@ -316,6 +346,7 @@
     "docs/mission27/evidence/screenshots/02b-explicit-keep-synced.png",
     "docs/mission27/evidence/screenshots/03-fresh-device-after-erasure.png",
     "docs/mission27/evidence/screenshots/02c-erasure-confirmation-fa.png",
+    "docs/mission27/evidence/screenshots/02d-erasure-confirmation-ps.png",
     "docs/mission27/evidence/screenshots/04-toomany-en.png",
     "docs/mission27/evidence/screenshots/04-toomany-fa.png",
     "docs/mission27/evidence/screenshots/04-toomany-ps.png",

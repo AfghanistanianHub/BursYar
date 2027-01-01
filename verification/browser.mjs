@@ -4,6 +4,7 @@ import {createSourceFetcher,SourceFailure} from '../engine/source-fetch.js';
 import {normalizeEvidence} from '../engine/evidence.js';
 import {chromium,expect,webkit} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import {analyzeFromTop} from './axe-from-top.mjs';
 import {createServer} from 'vite';
 import {mkdirSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -19,7 +20,7 @@ const baseUrl=`http://127.0.0.1:${vite.httpServer.address().port}`;
 const documentDir=mkdtempSync(join(tmpdir(),'bursyar-browser-docs-'));
 const documents=new DocumentStore(join(documentDir,'docs.db'));
 const sources=createSourceFetcher({resolve:async()=>[{address:'93.184.216.34',family:4}],transport:async url=>{if(url.pathname.endsWith('/blocked'))throw new SourceFailure('challenge');return {body:'<main><h1>SYNTHETIC OFFLINE SOURCE FIXTURE</h1><p>Applicants must provide academic transcripts.</p><p>Tuition fees are covered.</p><a href="/course">Course conditions require confirmation.</a></main>'};}});
-const api=createInferenceServer({catalog:createScholarshipCatalog([localProgram]),loadFamilyGrant:async(uid,subjectId)=>({guardianUid:uid,subjectId,authorityVerified:true,consentActive:true,subjectAgeBand:'under_18',expiresAt:Date.now()+60000}),sources,projectId:'demo-bursyar',origin:baseUrl,documents,quota:{reserve(){}},infer:async()=>{throw Error('Browser model must remain mocked');},verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true})});
+const api=createInferenceServer({catalog:createScholarshipCatalog([localProgram]),loadFamilyGrant:async(uid,subjectId)=>({guardianUid:uid,subjectId,authorityVerified:true,consentActive:true,subjectAgeBand:'under_18',expiresAt:Date.now()+60000}),sources,projectId:'demo-bursyar',origin:baseUrl,documents,quota:{reserve(){}},infer:async()=>{throw Error('Browser model must remain mocked');},verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}})});
 await new Promise(resolve=>api.listen(0,'127.0.0.1',resolve));
 const apiUrl=`http://127.0.0.1:${api.address().port}`;
 let browser;
@@ -72,7 +73,7 @@ try {
   await page.addInitScript(()=>document.addEventListener('DOMContentLoaded',()=>{const note=document.createElement('p');note.textContent='OFFLINE REHEARSAL — mocked identity and Meta; synthetic applicant data';note.setAttribute('role','note');note.style.cssText='padding:12px;background:#fff;color:#111;border:2px solid #111';document.body.prepend(note);},{once:true}));
   // Test-only network interception, not a runtime bypass or simulated live verification.
   const browserToken=`browser-test-${language}-${width}`;
-  await page.route('**/src/auth.js',route=>route.fulfill({contentType:'text/javascript',body:'export function keepSignedIn(){return false;} export function setKeepSignedIn(){} export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "'+browserToken+'";} export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:true,uid:"'+browserToken+'"};}'}));
+  await page.route('**/src/auth.js',route=>route.fulfill({contentType:'text/javascript',body:'export function keepSignedIn(){return false;} export function setKeepSignedIn(){} export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "'+browserToken+'";} export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export function identityEndsSession(){return false;} export async function getAccountCapability(){return {authenticated:true,uid:"'+browserToken+'"};}'}));
   let importGate=null;
   await page.route(/\/api\/(documents|profile|source|scholarships|evaluate|family)/,async route=>{const request=route.request();if(new URL(request.url()).pathname.endsWith('/source/import')&&importGate)await importGate;const response=await fetch(apiUrl+new URL(request.url()).pathname,{method:request.method(),headers:{authorization:request.headers().authorization,origin:baseUrl,'content-type':'application/json'},...(['POST','PUT'].includes(request.method())?{body:request.postData()}:{} )});await route.fulfill({status:response.status,contentType:'application/json',body:await response.text()});});
   let responseEvidence=evidence;let responseStatus=200;let sawRequest=false;let calls=0;let analyzeGate=null;
@@ -350,7 +351,7 @@ try {
   await page.locator('#language').selectOption(language==='en'?'fa':'en');await expect(page.locator('.criterion')).toBeVisible();await page.locator('#language').selectOption(language);await expect(page.locator('.criterion')).toBeVisible();await expect(page.locator('[name=transcripts]')).toHaveValue('unavailable');expect(calls).toBe(1);
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);if(overflow)console.log(JSON.stringify({language,width,scrollMetrics:await page.evaluate(()=>({viewport:innerWidth,root:document.documentElement.scrollWidth,body:document.body.scrollWidth,internal:[...document.querySelectorAll('body *')].filter(el=>el.clientWidth>0&&el.scrollWidth>el.clientWidth+2).map(el=>({id:el.id,class:String(el.className),client:el.clientWidth,scroll:el.scrollWidth,overflow:getComputedStyle(el).overflowX})).slice(0,30)})),overflowElements:await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth+1||el.getBoundingClientRect().left< -1).map(el=>({tag:el.tagName,id:el.id,class:el.className,width:el.getBoundingClientRect().width})).slice(0,20))}));expect(overflow).toBe(false);
   phase('analyze-flow');
-  const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+  const axe=await analyzeFromTop(page, new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']));
   phase('axe-main');
   report.cases.push({language,width,overflow,accessibilityViolations:axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length}))});
   expect(axe.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))).toEqual([]);
@@ -376,17 +377,19 @@ try {
    await page.locator('#language').selectOption(language);
    await expect(page.locator('#documents .document-claim')).toHaveCount(0);
    await page.locator('#documents [data-action="refresh-library"]').click();await page.locator('#documents [data-action="open-document"]').click();await expect(page.locator('#documents .document-claim')).toHaveCount(0);
-   // Deleting a document takes two taps: the first asks for confirmation.
-   await page.locator('#documents button').last().click();
+   // Deleting opens an accessible confirmation dialog naming the document.
+   await page.locator('#documents [data-action="delete-document"]').click();
+   const deleteDialog=page.getByRole('alertdialog');
+   await expect(deleteDialog).toBeVisible();
    await expect(page.locator('#documents .document-source')).toHaveCount(1);
-   await page.locator('#documents button').last().click();
-   await expect(page.locator('#documents .document-source')).toHaveCount(0);
+   await deleteDialog.locator('[data-action="confirm-delete-document"]').click();
+   await expect(page.locator('#documents .document-source')).toHaveCount(0,{timeout:20000});
    await expect(page.locator('#eligibility-form [name=degree]')).toHaveValue('');
   }
   if(width===390)await page.screenshot({path:`verification/artifacts/${language}-390.png`,fullPage:true});
   // Ephemeral source input survives the steps above.
   await expect(page.locator('#requirements')).toHaveValue('Applicants must provide academic transcripts. Tuition fees are covered.');
-  responseStatus=429;await page.locator('#analyze-form button[type=submit]').click();await expect(page.locator('#analysis-result')).toContainText({en:'Quota',fa:'محدودیت',ps:'حد'}[language]);
+  responseStatus=429;await page.locator('#analyze-form button[type=submit]').click();await expect(page.locator('#analysis-result')).toContainText({en:'Too many requests',fa:'درخواست‌ها زیاد',ps:'ډېرې غوښتنې'}[language]);
   await expect(page.locator('#deterministic-fallback')).toBeVisible();
   await page.locator('#deterministic-fallback').click();
   await expect(page.locator('.local-workflow')).toHaveAttribute('open','');
@@ -411,7 +414,7 @@ try {
    await page.locator('.source-inventory summary').click();await expect(page.locator('.source-inventory')).toContainText(continuing);
    await page.locator('.scenarios summary').click();await page.locator('#exclusion-simulate').click();await expect(page.locator('#exclusion-future')).toHaveAttribute('data-status','unknown');await expect(page.locator('#profile-form [name=deferredOffer]')).toHaveValue('true');
    await page.locator('#language').selectOption(language==='en'?'fa':'en');await expect(page.locator('#eligibility-result')).toHaveAttribute('data-status','not_met');await expect(page.locator('#exclusion-future')).toHaveAttribute('data-status','unknown');await page.locator('#language').selectOption(language);
-   const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();expect(axe.violations).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
+   const axe=await analyzeFromTop(page, new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']));expect(axe.violations).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
    await page.screenshot({path:`verification/artifacts/${language}-oxford-profile-390.png`,fullPage:true});
   }
   // URL-only retrieval uses the real gateway/extractor with an offline transport fixture.
@@ -437,7 +440,7 @@ try {
   await expect(page.locator('#source-status')).toContainText({en:'does not let BursYar',fa:'اجازهٔ خواندن',ps:'لوستلو اجازه'}[language]);
   await expect(page.locator('#source-url')).toHaveValue('https://university.example/blocked');
   await expect(page.locator('#source-status')).not.toContainText(/403|HTTP|Cloudflare/);
-  const recoveryAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();expect(recoveryAxe.violations).toEqual([]);
+  const recoveryAxe=await analyzeFromTop(page, new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']));expect(recoveryAxe.violations).toEqual([]);
    if(timing){
     const contrast=recoveryAxe.passes.find(rule=>rule.id==='color-contrast');
     const sourceButtons=contrast?.nodes.filter(node=>node.target.some(target=>['#fetch-source','#manual-source'].includes(target)));
@@ -464,7 +467,7 @@ try {
   }
   // Consent toggles change both foreground and background. Avoid low-contrast interpolated colors.
   expect(await page.locator('#analysis-consent > .primary-link[type="submit"]').evaluate(el=>getComputedStyle(el).transitionProperty)).toBe('none');
-  const importedAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();expect(importedAxe.violations).toEqual([]);
+  const importedAxe=await analyzeFromTop(page, new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']));expect(importedAxe.violations).toEqual([]);
   if(width===390)await page.screenshot({path:`verification/artifacts/${language}-supplied-source-390.png`,fullPage:true});
   report.recoveryCases=(report.recoveryCases??0)+1;
   report.sourcePreviewCases=(report.sourcePreviewCases??0)+1;
@@ -492,7 +495,7 @@ try {
    await expect(page.locator('.local-workflow [role=note]')).toHaveCount(0);
   }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
-  expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([]);
+  expect((await analyzeFromTop(page, new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']))).violations).toEqual([]);
   report.localCases=(report.localCases??0)+1;
   await page.screenshot({path:`verification/artifacts/${language}-local-${width}.png`,fullPage:true});
   if (width === 390) {

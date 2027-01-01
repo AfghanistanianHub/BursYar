@@ -43,6 +43,9 @@ services:
       # from BURSYAR_PROVIDER_JSON so it can be added on its own.
       - key: BURSYAR_BEDROCK_JSON
         sync: false
+      # Enrollment stays closed while BURSYAR_ENROLLMENT_MODE is absent. Opening the
+      # public beta is a separate owner decision with its own checklist:
+      # docs/mission34/OWNER-ACCEPTANCE-CHECKLIST.md. Do not add it here first.
       # Durable storage for documents, profiles and quota reservations.
       - key: BURSYAR_QUOTA_STORAGE
         value: supabase

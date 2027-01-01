@@ -1,0 +1,40 @@
+PASS proxied-spoof-20000-random-prefixes changed=0
+PASS proxied-untrusted-peer 
+PASS proxied-mapped-peer 
+PASS proxied-all-trusted-null 
+PASS proxied-malformed-right-null 
+PASS ignored-header-x-real-ip 
+PASS ignored-header-forwarded 
+PASS ignored-header-cf-connecting-ip 
+PASS ignored-header-true-client-ip 
+PASS ignored-header-x-vercel-forwarded-for 
+PASS ignored-header-x-client-ip 
+PASS ignored-header-x-bursyar-client-ip 
+PASS ingress-no-secret 
+PASS ingress-wrong-secret 
+PASS ingress-good 
+NOTE ingress-left-entry secret present, no explicit header, XFF "6.6.6.6, 203.0.113.9" => 6.6.6.6 (spoofable if the ingress appends instead of overwriting)
+NOTE ipv6-one-/64-distinct-buckets 500 of 500
+NOTE normalize 1 => null
+NOTE normalize 010.0.0.1 => 8.0.0.1
+NOTE normalize 0x7f000001 => 127.0.0.1
+NOTE normalize 1.2.3.4:443 => null
+NOTE normalize ::ffff:7f00:1 => 127.0.0.1
+NOTE normalize 64:ff9b::7f00:1 => 64:ff9b::7f00:1
+NOTE normalize 2002:7f00:1:: => 2002:7f00:1::
+PASS e2e-rotating-spoof-still-limited 401,401,401,401,401,401,401,401,401,401,429,429,429,429
+PASS e2e-other-client-unaffected 
+PASS e2e-good-user-from-other-address 
+NOTE shared-address-lockout valid student behind the limited address => 429
+PASS e2e-duplicate-xff-lines-use-last HTTP/1.1 401 Unauthorized
+PASS logs-no-address 
+NOTE mode-off-700-bad-token-requests-one-caller {"401":700}
+NOTE mode-off-700-no-token-requests {"401":600,"429":100}
+NOTE signed-in-student-after-flood 200
+NOTE ingress-direct-origin-without-secret-100-bad-tokens {"401":100} (not refused: origin isolation is NOT enforced by the app)
+NOTE ingress-direct-origin-valid-student 200
+PASS diagnostic-null-outside-review 
+PASS diagnostic-404-no-token 
+PASS diagnostic-404-wrong 
+PASS diagnostic-no-raw-ip {"mode":"off","client":{"resolved":false},"peer":{"present":true,"family":"ipv4","scope":"loopback","trustedProxy":false
+failures 0

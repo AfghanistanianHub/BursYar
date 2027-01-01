@@ -15,7 +15,7 @@ const api=createInferenceServer({
  projectId:'demo-bursyar',origin,documents,
  quota:{reserve(){throw Error('No inference allowed');}},
  infer:async()=>{throw Error('No inference allowed');},
- verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true})
+ verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}})
 });
 await new Promise(resolve=>api.listen(0,'127.0.0.1',resolve));
 let browser;
@@ -25,7 +25,7 @@ try{
   const context=await browser.newContext();
   const page=await context.newPage();const user='ocr-test-'+language;
   await page.addInitScript(lang=>localStorage.setItem('bursyar-language',lang),language);
-  await page.route('**/src/auth.js',route=>route.fulfill({contentType:'text/javascript',body:'export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{}};export async function getInferenceToken(){return "'+user+'";}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:"pilot"};}'}));
+  await page.route('**/src/auth.js',route=>route.fulfill({contentType:'text/javascript',body:'export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{}};export async function getInferenceToken(){return "'+user+'";}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export function identityEndsSession(){return false;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:"pilot"};}'}));
   await page.route('**/src/document-extraction.js',route=>route.fulfill({contentType:'text/javascript',body:"export async function extractDocumentText(file){if(file.name==='blank.png')throw Object.assign(new Error('No OCR characters'),{code:'emptyFile'});return {text:'Degree: bachelor',method:'local_image_ocr'}}export function progressSummary(){return null;}"}));
   let writes=0;
   await page.route('**/api/**',async route=>{
@@ -68,7 +68,7 @@ try{
   await expect(preview).toBeVisible();
   await expect(preview.locator('textarea')).toHaveValue('');
   const status=await page.locator('#documents > [role=status]').textContent();
-  if(!/manual transcription|رونویسی دستی|لاسي لیکنه/.test(status))throw Error('Manual fallback not labeled');
+  if(!/transcription|رونویسی|لاس لیکنې|لاسي لیکنه/.test(status))throw Error('Manual fallback not labeled');
   expect(writes).toBe(1);
   await preview.locator('textarea').fill('Degree: doctorate');
   await form.locator('input[type=checkbox]').uncheck();

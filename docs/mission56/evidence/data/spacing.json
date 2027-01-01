@@ -1,0 +1,380 @@
+[
+ {
+  "lang": "en",
+  "width": 390,
+  "v": "current",
+  "page": 7735,
+  "story": 5436,
+  "sections": 8,
+  "pad": 12,
+  "gaps": [
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "overflow": 0,
+  "top": 1027,
+  "screens": 9.2
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "v": "documented",
+  "page": 8055,
+  "story": 5756,
+  "sections": 8,
+  "pad": 32,
+  "gaps": [
+   64,
+   64,
+   64,
+   64,
+   64,
+   64,
+   64
+  ],
+  "overflow": 0,
+  "top": 1027,
+  "screens": 9.5
+ },
+ {
+  "lang": "fa",
+  "width": 390,
+  "v": "current",
+  "page": 7590,
+  "story": 5264,
+  "sections": 8,
+  "pad": 12,
+  "gaps": [
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "overflow": 0,
+  "top": 1039,
+  "screens": 9
+ },
+ {
+  "lang": "fa",
+  "width": 390,
+  "v": "documented",
+  "page": 7910,
+  "story": 5584,
+  "sections": 8,
+  "pad": 32,
+  "gaps": [
+   64,
+   64,
+   64,
+   64,
+   64,
+   64,
+   64
+  ],
+  "overflow": 0,
+  "top": 1039,
+  "screens": 9.4
+ },
+ {
+  "lang": "ps",
+  "width": 390,
+  "v": "current",
+  "page": 7768,
+  "story": 5446,
+  "sections": 8,
+  "pad": 12,
+  "gaps": [
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "overflow": 0,
+  "top": 1034,
+  "screens": 9.2
+ },
+ {
+  "lang": "ps",
+  "width": 390,
+  "v": "documented",
+  "page": 8088,
+  "story": 5766,
+  "sections": 8,
+  "pad": 32,
+  "gaps": [
+   64,
+   64,
+   64,
+   64,
+   64,
+   64,
+   64
+  ],
+  "overflow": 0,
+  "top": 1034,
+  "screens": 9.6
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "v": "current",
+  "page": 7649,
+  "story": 5104,
+  "sections": 8,
+  "pad": 14,
+  "gaps": [
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28
+  ],
+  "overflow": 0,
+  "top": 1021,
+  "screens": 7.5
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "v": "documented",
+  "page": 7937,
+  "story": 5392,
+  "sections": 8,
+  "pad": 32,
+  "gaps": [
+   64,
+   64,
+   64,
+   64,
+   64,
+   64,
+   64
+  ],
+  "overflow": 0,
+  "top": 1021,
+  "screens": 7.8
+ },
+ {
+  "lang": "fa",
+  "width": 768,
+  "v": "current",
+  "page": 8018,
+  "story": 5330,
+  "sections": 8,
+  "pad": 14,
+  "gaps": [
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28
+  ],
+  "overflow": 0,
+  "top": 1089,
+  "screens": 7.8
+ },
+ {
+  "lang": "fa",
+  "width": 768,
+  "v": "documented",
+  "page": 8306,
+  "story": 5618,
+  "sections": 8,
+  "pad": 32,
+  "gaps": [
+   64,
+   64,
+   64,
+   64,
+   64,
+   64,
+   64
+  ],
+  "overflow": 0,
+  "top": 1089,
+  "screens": 8.1
+ },
+ {
+  "lang": "ps",
+  "width": 768,
+  "v": "current",
+  "page": 8174,
+  "story": 5505,
+  "sections": 8,
+  "pad": 14,
+  "gaps": [
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28
+  ],
+  "overflow": 0,
+  "top": 1088,
+  "screens": 8
+ },
+ {
+  "lang": "ps",
+  "width": 768,
+  "v": "documented",
+  "page": 8462,
+  "story": 5793,
+  "sections": 8,
+  "pad": 32,
+  "gaps": [
+   64,
+   64,
+   64,
+   64,
+   64,
+   64,
+   64
+  ],
+  "overflow": 0,
+  "top": 1088,
+  "screens": 8.3
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "v": "current",
+  "page": 5122,
+  "story": 3412,
+  "sections": 8,
+  "pad": 22,
+  "gaps": [
+   44,
+   44,
+   44,
+   44,
+   44,
+   44,
+   44
+  ],
+  "overflow": 0,
+  "top": 715,
+  "screens": 5.7
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "v": "documented",
+  "page": 5634,
+  "story": 3924,
+  "sections": 8,
+  "pad": 54,
+  "gaps": [
+   108,
+   108,
+   108,
+   108,
+   108,
+   108,
+   108
+  ],
+  "overflow": 0,
+  "top": 715,
+  "screens": 6.3
+ },
+ {
+  "lang": "fa",
+  "width": 1440,
+  "v": "current",
+  "page": 5257,
+  "story": 3542,
+  "sections": 8,
+  "pad": 22,
+  "gaps": [
+   44,
+   44,
+   44,
+   44,
+   44,
+   44,
+   44
+  ],
+  "overflow": 0,
+  "top": 726,
+  "screens": 5.8
+ },
+ {
+  "lang": "fa",
+  "width": 1440,
+  "v": "documented",
+  "page": 5769,
+  "story": 4054,
+  "sections": 8,
+  "pad": 54,
+  "gaps": [
+   108,
+   108,
+   108,
+   108,
+   108,
+   108,
+   108
+  ],
+  "overflow": 0,
+  "top": 726,
+  "screens": 6.4
+ },
+ {
+  "lang": "ps",
+  "width": 1440,
+  "v": "current",
+  "page": 5390,
+  "story": 3709,
+  "sections": 8,
+  "pad": 22,
+  "gaps": [
+   44,
+   44,
+   44,
+   44,
+   44,
+   44,
+   44
+  ],
+  "overflow": 0,
+  "top": 725,
+  "screens": 6
+ },
+ {
+  "lang": "ps",
+  "width": 1440,
+  "v": "documented",
+  "page": 5902,
+  "story": 4221,
+  "sections": 8,
+  "pad": 54,
+  "gaps": [
+   108,
+   108,
+   108,
+   108,
+   108,
+   108,
+   108
+  ],
+  "overflow": 0,
+  "top": 725,
+  "screens": 6.6
+ }
+]

@@ -1,0 +1,240 @@
+/* Mission 52B: final public UI, responsive, RTL and accessibility remediation.
+   Loaded after the existing visual layers. These rules keep the approved
+   BursYar palette, typography and document-first layout. */
+
+/* M52-12 / M52-23: English scholarship titles and addresses are isolated
+   left-to-right text. Their alignment stays on the reading side in RTL pages. */
+.site :is(.research-card,.scholarship,.editorial-opportunity) :is(h3,h4).scholarship-title,
+.scholarship-title[lang=en][dir=ltr]{
+ font-family:var(--font-en,var(--font-ui));
+ direction:ltr;
+ unicode-bidi:isolate;
+ text-align:start;
+ letter-spacing:0;
+ line-height:1.38;
+ overflow-wrap:anywhere;
+ word-break:normal;
+ hyphens:none;
+}
+html[dir=rtl] .site :is(.research-card,.scholarship,.editorial-opportunity) :is(h3,h4).scholarship-title,
+html[dir=rtl] .scholarship-title[lang=en][dir=ltr]{text-align:right}
+.site :is(.editorial-opportunity-provider,.research-card-provider)[lang=en][dir=ltr]{
+ unicode-bidi:isolate;
+ text-align:start;
+ overflow-wrap:anywhere;
+}
+html[dir=rtl] .site :is(.editorial-opportunity-provider,.research-card-provider)[lang=en][dir=ltr]{text-align:right}
+.ltr-isolate,[data-ltr-isolate],.email-address,bdi[dir=ltr]{
+ direction:ltr;
+ unicode-bidi:isolate;
+ overflow-wrap:anywhere;
+ word-break:break-word;
+}
+.site :is(.research-card,.scholarship,.editorial-opportunity){min-inline-size:0; overflow-wrap:anywhere}
+.site .research-card-dates bdi,.site .research-shared-cautions,.site .research-cautions li{overflow-wrap:anywhere}
+
+/* M52-01: a card leaf with no real caution is never drawn as an empty bar. */
+#research-explorer .research-cautions:empty,
+.site .research-cautions:empty,
+.site .research-shared-cautions:empty{display:none !important; margin:0 !important; padding:0 !important; border:0 !important}
+
+/* M52-02: caption and counter live in one non-overlapping footer row.
+   In RTL the caption starts at the right and the counter sits at the left,
+   with the counter itself reading right-to-left ("۱ از ۴", not "4 از 1"). */
+.site .v0-illustration-meta{
+ position:absolute;
+ inset-inline:8px;
+ bottom:4px;
+ z-index:3;
+ display:flex;
+ align-items:flex-end;
+ justify-content:space-between;
+ gap:8px;
+ min-inline-size:0;
+ pointer-events:none;
+}
+.site .v0-illustration-meta .v0-caption{
+ position:static;
+ inset:auto;
+ margin:0;
+ flex:1 1 auto;
+ min-inline-size:0;
+ max-inline-size:none;
+ flex-wrap:wrap;
+ row-gap:1px;
+ line-height:1.35;
+ letter-spacing:.08em;
+}
+.site .v0-illustration-meta .v0-caption-dot{flex:none}
+.site .v0-illustration-meta .v0-index{
+ position:static;
+ inset:auto;
+ margin:0;
+ flex:none;
+ white-space:nowrap;
+ direction:ltr;
+ unicode-bidi:isolate;
+}
+html[dir=rtl] .site .v0-illustration-meta{direction:rtl}
+html[dir=rtl] .site .v0-illustration-meta .v0-caption{direction:rtl; letter-spacing:0}
+html[dir=rtl] .site .v0-illustration-meta .v0-index{direction:rtl; letter-spacing:0}
+@media (max-width:430px){
+ .site .v0-story-visual{padding-block-end:44px}
+ .site .v0-illustration-meta{bottom:5px; inset-inline:6px; gap:6px}
+ .site .v0-illustration-meta .v0-caption{letter-spacing:.03em}
+}
+
+/* M52-15: readable mobile interface text. Labels are at least 12px; Dari and
+   Pashto sentences and notes are at least 13px. Decorative SVG artwork is not
+   enlarged so the sample transcript stays inside its paper bounds. */
+@media screen and (max-width:768px){
+ :root,.site,#student-dashboard{--text-micro:12px}
+ .site :is(.bx-eyebrow,.eyebrow,.v0-section-kicker,.v0-example-label,.v0-overline,
+  .bx-walk-index,.bx-index,.bx-sample,.workspace-kicker,.workspace-card-number,
+  .pathfinder-index,.v0-float-copy span,.v0-brand small,.v0-status-pill,
+  .v0-status-text small,.v0-card-intro p,.v0-status-head,.v0-card-bottom,
+  .v0-story-count,.research-card-meta,.research-card-provider,.research-card-tags,
+  .research-card-dates,.research-count,.research-storage-note,.research-filter-summary,
+  .research-active-badge,.research-card-buttons button,.research-card-buttons a,
+  .editorial-opportunity-meta,.editorial-opportunity-provider,.editorial-opportunity-compare,
+  .bx-instrument-caption,.bx-instrument-kicker,.story-caption,.story-index-kicker,
+  .site .story-flow>li,.story-verdicts span,.story-note,
+  .bx-footer-base,.bx-footer p,.bx-footer a,.bx-footer li,.bx-footer h2){font-size:12px}
+ .site .guided-option strong::before{font-size:12px}
+ .site .v0-story-count{font-size:12px !important; line-height:1.3}
+ .site :is(.v0-journey-path small,.v0-journey-path p,
+  .v0-transition-line,.v0-clarity-note,.v0-support-card p,.v0-integrity-card p,
+  .v0-integrity-note,.v0-support-statement,.v0-uncertainty-output p,
+  .research-notice,.research-card-note,.research-storage-note,.research-filters-note,
+  .editorial-research-disclaimer,.by-story-footnote,.bx-instrument-caption,
+  .bx-walk-steps li>span:last-child,.v0-support-badge,.v0-support-example){font-size:12px}
+ html:is([lang=fa],[lang=ps]) .site :is(.by-story-footnote,.bx-instrument-caption,
+  .research-notice,.research-storage-note,.research-card-note,.research-card-dates,
+  .research-filters-note,.editorial-research-disclaimer,.editorial-opportunity-compare,
+  .editorial-opportunity-provider,.editorial-opportunity-meta,.research-card-meta,
+  .research-round-closed,.research-cautions li,.v0-section-kicker,.v0-integrity-note,
+  .trust-cell p,.trust-offline,.journey-note,.aw-synthetic,.aw-claim-state,
+  .bx-eyebrow,.eyebrow,#document-status,.site .section .eyebrow,.site .section #document-status,
+  .v0-card-intro p,.v0-status-text small,
+  .v0-float-copy span,.v0-clarity-note,.v0-support-card p,.v0-integrity-card p,
+  .v0-support-statement,.v0-transition-line,.v0-journey-path p,
+  .v0-journey-path small,.v0-uncertainty-output p,.v0-support-badge,.v0-support-example,
+  .bx-walk-steps li>span:last-child,.bx-footer p,.bx-footer li,.bx-footer a,
+  .research-card-buttons button,.research-card-buttons a){font-size:13px !important; line-height:1.7}
+ html:is([lang=fa],[lang=ps]) .site :is(.bx-eyebrow,.v0-section-kicker,.v0-example-label,
+  .v0-float-copy span,.v0-brand small,.v0-status-text small,.v0-card-intro p,
+  .research-notice,.research-card-meta,.research-card-dates,.editorial-opportunity-meta,
+  .by-story-footnote){line-height:1.65}
+}
+
+/* M52-16: select controls keep tall line boxes so Persian, Pashto and English
+   option labels are not cropped. Options inherit a readable, non-clipped line. */
+.site select:not([multiple]){
+ box-sizing:border-box;
+ block-size:auto;
+ min-block-size:46px;
+ padding-block:8px;
+ line-height:1.7;
+ text-overflow:ellipsis;
+}
+.site select option{
+ color:var(--ink,#1a1a1a);
+ background:var(--surface,#fff);
+ font-family:inherit;
+ font-size:max(1rem,var(--text-small,15px));
+ line-height:1.8;
+ padding-block:6px;
+}
+html:is([lang=fa],[lang=ps]) .site select:not([multiple]){
+ line-height:1.9;
+ padding-block:9px 11px;
+}
+@media screen and (max-width:640px){
+ .site select:not([multiple]){font-size:16px; line-height:1.65; min-height:46px; padding-block:8px}
+ .site select option{font-size:16px; line-height:1.75}
+ .site .language select{font-size:12px; line-height:1.25; padding-block:6px}
+ html:is([lang=fa],[lang=ps]) .site .language select{line-height:1.6; padding-block:5px}
+}
+
+/* M52-17: standalone controls on phones and touch screens reach the 44px
+   standard. Inline links inside sentences keep their text line height. */
+@media screen and (max-width:768px),(pointer:coarse){
+ .site :is(button,.primary-link,.button,summary,select,.header-start,.dashboard-entry,
+  .bx-tools-back,.bx-menu-panel a,.bx-footer a,.journey-nav a,.journey-offline,
+  .v0-inline-link,.v0-journey-path a,.v0-system-header>a,.v0-uncertainty-output a,
+  .v0-uncertainty-options button,.v0-support-card>button,.editorial-browse-all,
+  .editorial-opportunity-source,.card-bottom a,.card-bottom button,
+  .research-card-buttons a,.research-card-buttons button,.research-filter-summary,
+  .research-toggles label,.account-dialog a,.account-dialog button){min-block-size:44px !important}
+ .site :is(.bx-menu>summary,.account>summary,.header-tools summary){min-inline-size:44px !important; min-block-size:44px !important}
+ .site :is(.v0-inline-link,.v0-journey-path a,.v0-system-header>a,.v0-uncertainty-output a,
+  .editorial-browse-all,.editorial-opportunity-source,.card-bottom a,.card-bottom button,
+  .research-card-buttons a,.research-card-buttons button,.research-toggles label,
+  .bx-footer a,.research-filter-summary,.journey-nav a,.journey-offline){display:inline-flex; align-items:center}
+ .site .research-toggles label{padding-block:8px; gap:8px}
+ .site .card-bottom a,.site .card-bottom button{padding-block:8px}
+ .site .bx-footer li{padding-block:0}
+ .site .editorial-browse-all,.site .editorial-opportunity-source,.site .v0-inline-link{padding-block:6px}
+ .site .bx-menu-panel a{padding:10px 12px}
+}
+
+/* M52-20: the public mobile header keeps the BursYar brand visible at 320px
+   and above, on one row, with usable account, menu and language controls. */
+@media screen and (max-width:430px){
+ .site .header{flex-wrap:nowrap; gap:4px; padding-inline:12px; box-sizing:border-box; max-inline-size:100vw}
+ .site .logo{
+  display:inline-flex; align-items:center; gap:6px; min-inline-size:0; min-block-size:44px;
+  margin-inline-end:auto; flex:0 1 auto; max-inline-size:100%;
+ }
+ .site .logo > span:last-child{
+  display:inline !important; font-size:1.05rem; line-height:1.1; letter-spacing:0;
+  white-space:nowrap; overflow:visible; text-overflow:clip;
+ }
+ .site .logo .logo-mark{width:26px; height:26px; min-width:26px; min-height:26px; flex:none}
+ .site .logo .logo-mark svg{width:24px; height:24px}
+ .site .header-tools{flex-wrap:nowrap; gap:4px; margin-inline-start:0; min-inline-size:0}
+ .site .header-tools .account > summary{inline-size:44px; min-inline-size:44px; min-block-size:44px; padding:0; justify-content:center}
+ .site .header-tools .language select{
+  max-inline-size:78px; padding-inline:6px 22px; font-size:12px;
+  background-position:right 5px center; background-size:11px;
+ }
+ html[dir=rtl] .site .header-tools .language select{padding-inline:6px 22px; background-position:left 5px center}
+ .site .bx-menu > summary{width:44px; min-width:44px; height:44px; flex:none}
+ .site .bx-menu-panel{inset-inline:10px; inline-size:auto; max-inline-size:none}
+}
+@media screen and (max-width:360px){
+ .site .header{padding-inline:10px; gap:3px}
+ .site .logo{gap:4px; font-size:15px}
+ .site .logo .logo-mark{width:24px; height:24px; min-width:24px; min-height:24px}
+ .site .logo .logo-mark svg{width:22px; height:22px}
+ .site .header-tools{gap:3px}
+ .site .header-tools .language select{
+  max-inline-size:78px; padding-inline:5px 20px; font-size:12px;
+  background-position:right 4px center; background-size:10px;
+ }
+ html[dir=rtl] .site .header-tools .language select{padding-inline:5px 20px; background-position:left 4px center}
+}
+
+/* M52-24: compact mobile navigation. It keeps the home brand destination and
+   the five existing menu destinations (three task routes, About, Get started)
+   as six 44px targets in a two-column panel. No destination is removed. */
+@media screen and (max-width:900px){
+ .site .bx-menu-panel{
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px;
+  inline-size:min(320px,calc(100vw - 24px)); max-inline-size:calc(100vw - 24px);
+  padding:8px; inset-inline-end:12px;
+ }
+ .site .bx-menu-panel a{
+  min-block-size:44px; min-inline-size:0; padding:8px 10px;
+  font-size:13px; line-height:1.35; white-space:normal;
+  display:flex; align-items:center; border-radius:var(--r-sm);
+ }
+ .site .bx-menu-panel a.compact-nav-home{font-weight:700}
+}
+
+/* M52-15: Dari and Pashto account notes are sentences; keep the
+   keep-signed-in note at 13px on small screens. */
+@media screen and (max-width:768px){
+ html:is([lang="fa"],[lang="ps"]) .site .account-dialog label.sign-in-keep>small,
+ html:is([lang="fa"],[lang="ps"]) .site .sign-in-action label.sign-in-keep>small{font-size:13px; line-height:1.55}
+}

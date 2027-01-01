@@ -154,9 +154,14 @@ export function hostnameAgreement({vercelJson,renderYaml,releaseMd,smokeSource})
  add(Boolean(origin&&manifestTarget&&origin.host===manifestTarget.host),
   `render.yaml's CORS origin is the frontend host (${origin?.host??'?'} / ${manifestTarget?.host??'?'})`);
 
+ // API calls are same-origin through the rewrites above. Naming a backend host
+ // in connect-src would let every environment, including review, reach that
+ // API directly and bypass the host-scoped routing (D-20).
  const connect=/connect-src([^;]*)/.exec(vercelJson)?.[1]??'';
- add(Boolean(health&&connect.includes(`https://${health.host}`)),
-  `the CSP connect-src allows the backend host (${health?.host??'?'})`);
+ add(Boolean(connect.includes("'self'")),
+  "the CSP connect-src includes 'self'");
+ add(Boolean(health&&!connect.includes(`https://${health.host}`)),
+  `the CSP connect-src does not allow the backend host (${health?.host??'?'})`);
 
  return {checks,failures};
 }

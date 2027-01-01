@@ -35,7 +35,7 @@ try {
           export async function getInferenceToken() { throw Error('Unexpected protected request'); }
           export function keepSignedIn() { return false; }
           export function setKeepSignedIn() {}
-          export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability() { return {authenticated:false, enrolled:false, enrollment:'closed_pilot'}; }
+          export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export function identityEndsSession(){return false;} export async function getAccountCapability() { return {authenticated:false, enrolled:false, enrollment:'closed_pilot'}; }
           export async function signIn() { throw Error('Firebase sign-in is not configured'); }`
       }));
       await page.goto(base + '/#dashboard/saved');
@@ -60,11 +60,19 @@ try {
     export async function getInferenceToken() { throw Error('signed out'); }
     export function keepSignedIn() { return false; }
     export function setKeepSignedIn() {}
-    export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability() { return {authenticated:false, enrolled:false, enrollment:'closed_pilot'}; }
+    export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export function identityEndsSession(){return false;} export async function getAccountCapability() { return {authenticated:false, enrolled:false, enrollment:'closed_pilot'}; }
     export async function signIn() {}`}));
   await page.goto(base + '/#/prepare');
-  const links = page.locator('.workspace .text-button:disabled');
-  await expect(links.first()).toBeVisible({timeout:15000});
+  // Visual audit M7: signed out, the save/load/delete rows are hidden (the
+  // sign-in card is the one action), so first wait for that card. Any disabled
+  // text button that is still drawn must look like a link, not a filled box.
+  // The panels mount one by one and then settle to a single full card, so wait
+  // for exactly one before the strict visibility check looks at it.
+  const signInCard = page.locator('.workspace .sign-in-action:not(.sign-in-action--compact) [data-action="sign-in"]');
+  await expect(page.locator('.workspace .sign-in-action--compact')).toHaveCount(2, {timeout:15000});
+  await expect(signInCard).toHaveCount(1, {timeout:15000});
+  await expect(signInCard).toBeVisible({timeout:15000});
+  const links = page.locator('.workspace .text-button:disabled:visible');
   const filled = await links.evaluateAll(nodes => nodes
     .map(node => ({text:node.textContent.trim(), background:getComputedStyle(node).backgroundColor}))
     .filter(item => item.background !== 'rgba(0, 0, 0, 0)' && item.background !== 'transparent'));

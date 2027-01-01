@@ -1,0 +1,3945 @@
+{
+  "browser": "firefox",
+  "base": "http://127.0.0.1:40577/",
+  "total": 559,
+  "passed": 559,
+  "failed": 0,
+  "widths": [
+    320,
+    360,
+    390,
+    430,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "languages": [
+    "en",
+    "fa",
+    "ps"
+  ],
+  "reflowSimulations": [
+    "1440/125%=1152px",
+    "1440/150%=960px",
+    "1440/200%=720px",
+    "390/125%=312px",
+    "390/150%=260px",
+    "390/200%=195px (clamped to 280px)"
+  ],
+  "checks": [
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"BursYar\"}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":38,\"y\":21.25,\"w\":57,\"h\":18.48333740234375,\"right\":95,\"bottom\":39.73333740234375,\"left\":38,\"top\":21.25},\"header\":{\"x\":0,\"y\":0,\"w\":320,\"h\":62,\"right\":320,\"bottom\":62,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":38,\"y\":21.25,\"w\":57,\"h\":18.48333740234375,\"right\":95,\"bottom\":39.73333740234375,\"left\":38,\"top\":21.25},\"menu\":{\"x\":146.98333740234375,\"y\":8.5,\"w\":44,\"h\":44,\"right\":190.98333740234375,\"bottom\":52.5,\"left\":146.98333740234375,\"top\":8.5},\"account\":{\"x\":193.98333740234375,\"y\":8.5,\"w\":44,\"h\":44,\"right\":237.98333740234375,\"bottom\":52.5,\"left\":193.98333740234375,\"top\":8.5},\"language\":{\"x\":24"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=62"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":26,\"y\":1047.449951171875,\"w\":225,\"h\":16.199996948242188,\"right\":251,\"bottom\":1063.6499481201172,\"left\":26,\"top\":1047.449951171875},\"index\":{\"x\":257,\"y\":1043.8499755859375,\"w\":37,\"h\":19.79998779296875,\"right\":294,\"bottom\":1063.6499633789062,\"left\":257,\"top\":1043.8499755859375}}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":26,\"y\":1047.449951171875,\"w\":225,\"h\":16.199996948242188,\"right\":251,\"bottom\":1063.6499481201172,\"left\":26,\"top\":1047.449951171875},\"index\":{\"x\":257,\"y\":1043.8499755859375,\"w\":37,\"h\":19.79998779296875,\"right\":294,\"bottom\":1063.6499633789062,\"left\":257,\"top\":1043.8499755859375},\"visual\":{\"x\":20,\"y\":536.2666625976562,\"w\":280,\"h\":532.38330078125,\"right\":300,\"bottom\":1068.6499633789062,"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"ltr\",\"storyDir\":\"ltr\"}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-15 no visible mobile interface text below 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-24 compact menu keeps all six destinations",
+      "ok": true,
+      "detail": "[\"#top\",\"#/find\",\"#/check\",\"#/prepare\",\"#about\",\"#documents-mount\"]"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-17 compact menu links are at least 44px high",
+      "ok": true,
+      "detail": "[[\"#top\",44],[\"#/find\",44],[\"#/check\",44],[\"#/prepare\",44],[\"#about\",44],[\"#documents-mount\",44]]"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-24 compact menu stays inside viewport without overflow",
+      "ok": true,
+      "detail": "{\"panel\":{\"x\":10,\"y\":61,\"width\":296,\"height\":158,\"top\":61,\"right\":306,\"bottom\":219,\"left\":10},\"overflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-17 standalone mobile controls reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"start\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"start\",\"rtl\":false}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"Research results: 13 · Saved references: 0\",\"dates\":[\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\",\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\",\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\"]}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"14px\",\"lh\":\"23.1px\",\"h\":44},\"option\":{\"fs\":\"16px\",\"lh\":\"28px\"},\"filters\":[{\"h\":44,\"fs\":14,\"lh\":23.1,\"w\":206},{\"h\":44,\"fs\":14,\"lh\":23.1,\"w\":206},{\"h\":44,\"fs\":14,\"lh\":23.1,\"w\":206}],\"optionSamples\":[{\"text\":\"All countries and regions\",\"fs\":16,\"lh\":28},{\"text\":\"Afghanistan\",\"fs\":16,\"lh\":28},{\"text\":\"Austria\",\"fs\":16,\"lh\":28}]}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "M52-15 prepare page mobile text is at least 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"BursYar\"}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":38,\"y\":21.25,\"w\":57,\"h\":18.48333740234375,\"right\":95,\"bottom\":39.73333740234375,\"left\":38,\"top\":21.25},\"header\":{\"x\":0,\"y\":0,\"w\":360,\"h\":62,\"right\":360,\"bottom\":62,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":38,\"y\":21.25,\"w\":57,\"h\":18.48333740234375,\"right\":95,\"bottom\":39.73333740234375,\"left\":38,\"top\":21.25},\"menu\":{\"x\":186.98333740234375,\"y\":8.5,\"w\":44,\"h\":44,\"right\":230.98333740234375,\"bottom\":52.5,\"left\":186.98333740234375,\"top\":8.5},\"account\":{\"x\":233.98333740234375,\"y\":8.5,\"w\":44,\"h\":44,\"right\":277.98333740234375,\"bottom\":52.5,\"left\":233.98333740234375,\"top\":8.5},\"language\":{\"x\":28"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=62"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":26,\"y\":963.25,\"w\":265,\"h\":16.199996948242188,\"right\":291,\"bottom\":979.4499969482422,\"left\":26,\"top\":963.25},\"index\":{\"x\":297,\"y\":959.6500244140625,\"w\":37,\"h\":19.800003051757812,\"right\":334,\"bottom\":979.4500274658203,\"left\":297,\"top\":959.6500244140625}}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":26,\"y\":963.25,\"w\":265,\"h\":16.199996948242188,\"right\":291,\"bottom\":979.4499969482422,\"left\":26,\"top\":963.25},\"index\":{\"x\":297,\"y\":959.6500244140625,\"w\":37,\"h\":19.800003051757812,\"right\":334,\"bottom\":979.4500274658203,\"left\":297,\"top\":959.6500244140625},\"visual\":{\"x\":20,\"y\":491.66668701171875,\"w\":320,\"h\":492.7833251953125,\"right\":340,\"bottom\":984.4500122070312,\"left\":20,\"top\":491.666"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"ltr\",\"storyDir\":\"ltr\"}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-15 no visible mobile interface text below 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-24 compact menu keeps all six destinations",
+      "ok": true,
+      "detail": "[\"#top\",\"#/find\",\"#/check\",\"#/prepare\",\"#about\",\"#documents-mount\"]"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-17 compact menu links are at least 44px high",
+      "ok": true,
+      "detail": "[[\"#top\",44],[\"#/find\",44],[\"#/check\",44],[\"#/prepare\",44],[\"#about\",44],[\"#documents-mount\",44]]"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-24 compact menu stays inside viewport without overflow",
+      "ok": true,
+      "detail": "{\"panel\":{\"x\":10,\"y\":61,\"width\":320,\"height\":158,\"top\":61,\"right\":330,\"bottom\":219,\"left\":10},\"overflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-17 standalone mobile controls reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"start\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"start\",\"rtl\":false}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"Research results: 13 · Saved references: 0\",\"dates\":[\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\",\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\",\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\"]}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"14px\",\"lh\":\"23.1px\",\"h\":44},\"option\":{\"fs\":\"16px\",\"lh\":\"28px\"},\"filters\":[{\"h\":44,\"fs\":14,\"lh\":23.1,\"w\":246},{\"h\":44,\"fs\":14,\"lh\":23.1,\"w\":246},{\"h\":44,\"fs\":14,\"lh\":23.1,\"w\":246}],\"optionSamples\":[{\"text\":\"All countries and regions\",\"fs\":16,\"lh\":28},{\"text\":\"Afghanistan\",\"fs\":16,\"lh\":28},{\"text\":\"Austria\",\"fs\":16,\"lh\":28}]}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "M52-15 prepare page mobile text is at least 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"BursYar\"}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":44,\"y\":21.25,\"w\":57,\"h\":18.48333740234375,\"right\":101,\"bottom\":39.73333740234375,\"left\":44,\"top\":21.25},\"header\":{\"x\":0,\"y\":0,\"w\":390,\"h\":62,\"right\":390,\"bottom\":62,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":44,\"y\":21.25,\"w\":57,\"h\":18.48333740234375,\"right\":101,\"bottom\":39.73333740234375,\"left\":44,\"top\":21.25},\"menu\":{\"x\":209.98333740234375,\"y\":8.5,\"w\":44,\"h\":44,\"right\":253.98333740234375,\"bottom\":52.5,\"left\":209.98333740234375,\"top\":8.5},\"account\":{\"x\":257.98333740234375,\"y\":8.5,\"w\":44,\"h\":44,\"right\":301.98333740234375,\"bottom\":52.5,\"left\":257.98333740234375,\"top\":8.5},\"language\":{\"x\":3"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=62"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":26,\"y\":937.4500122070312,\"w\":295,\"h\":16.199996948242188,\"right\":321,\"bottom\":953.6500091552734,\"left\":26,\"top\":937.4500122070312},\"index\":{\"x\":327,\"y\":933.8499755859375,\"w\":37,\"h\":19.79998779296875,\"right\":364,\"bottom\":953.6499633789062,\"left\":327,\"top\":933.8499755859375}}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":26,\"y\":937.4500122070312,\"w\":295,\"h\":16.199996948242188,\"right\":321,\"bottom\":953.6500091552734,\"left\":26,\"top\":937.4500122070312},\"index\":{\"x\":327,\"y\":933.8499755859375,\"w\":37,\"h\":19.79998779296875,\"right\":364,\"bottom\":953.6499633789062,\"left\":327,\"top\":933.8499755859375},\"visual\":{\"x\":20,\"y\":495.4666748046875,\"w\":350,\"h\":463.183349609375,\"right\":370,\"bottom\":958.6500244140625,\"lef"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"ltr\",\"storyDir\":\"ltr\"}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-15 no visible mobile interface text below 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-24 compact menu keeps all six destinations",
+      "ok": true,
+      "detail": "[\"#top\",\"#/find\",\"#/check\",\"#/prepare\",\"#about\",\"#documents-mount\"]"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-17 compact menu links are at least 44px high",
+      "ok": true,
+      "detail": "[[\"#top\",44],[\"#/find\",44],[\"#/check\",44],[\"#/prepare\",44],[\"#about\",44],[\"#documents-mount\",44]]"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-24 compact menu stays inside viewport without overflow",
+      "ok": true,
+      "detail": "{\"panel\":{\"x\":10,\"y\":61,\"width\":320,\"height\":158,\"top\":61,\"right\":330,\"bottom\":219,\"left\":10},\"overflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-17 standalone mobile controls reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"start\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"start\",\"rtl\":false}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"Research results: 13 · Saved references: 0\",\"dates\":[\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\",\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\",\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\"]}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"14px\",\"lh\":\"23.1px\",\"h\":44},\"option\":{\"fs\":\"16px\",\"lh\":\"28px\"},\"filters\":[{\"h\":44,\"fs\":14,\"lh\":23.1,\"w\":276},{\"h\":44,\"fs\":14,\"lh\":23.1,\"w\":276},{\"h\":44,\"fs\":14,\"lh\":23.1,\"w\":276}],\"optionSamples\":[{\"text\":\"All countries and regions\",\"fs\":16,\"lh\":28},{\"text\":\"Afghanistan\",\"fs\":16,\"lh\":28},{\"text\":\"Austria\",\"fs\":16,\"lh\":28}]}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "M52-15 prepare page mobile text is at least 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"BursYar\"}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":44,\"y\":21.25,\"w\":57,\"h\":18.48333740234375,\"right\":101,\"bottom\":39.73333740234375,\"left\":44,\"top\":21.25},\"header\":{\"x\":0,\"y\":0,\"w\":430,\"h\":62,\"right\":430,\"bottom\":62,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":44,\"y\":21.25,\"w\":57,\"h\":18.48333740234375,\"right\":101,\"bottom\":39.73333740234375,\"left\":44,\"top\":21.25},\"menu\":{\"x\":249.98333740234375,\"y\":8.5,\"w\":44,\"h\":44,\"right\":293.98333740234375,\"bottom\":52.5,\"left\":249.98333740234375,\"top\":8.5},\"account\":{\"x\":297.98333740234375,\"y\":8.5,\"w\":44,\"h\":44,\"right\":341.98333740234375,\"bottom\":52.5,\"left\":297.98333740234375,\"top\":8.5},\"language\":{\"x\":3"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=62"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":26,\"y\":944.25,\"w\":335,\"h\":16.199996948242188,\"right\":361,\"bottom\":960.4499969482422,\"left\":26,\"top\":944.25},\"index\":{\"x\":367,\"y\":940.6500244140625,\"w\":37,\"h\":19.800003051757812,\"right\":404,\"bottom\":960.4500274658203,\"left\":367,\"top\":940.6500244140625}}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":26,\"y\":944.25,\"w\":335,\"h\":16.199996948242188,\"right\":361,\"bottom\":960.4499969482422,\"left\":26,\"top\":944.25},\"index\":{\"x\":367,\"y\":940.6500244140625,\"w\":37,\"h\":19.800003051757812,\"right\":404,\"bottom\":960.4500274658203,\"left\":367,\"top\":940.6500244140625},\"visual\":{\"x\":20,\"y\":502.26666259765625,\"w\":390,\"h\":463.183349609375,\"right\":410,\"bottom\":965.4500122070312,\"left\":20,\"top\":502.2666"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"ltr\",\"storyDir\":\"ltr\"}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-15 no visible mobile interface text below 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-24 compact menu keeps all six destinations",
+      "ok": true,
+      "detail": "[\"#top\",\"#/find\",\"#/check\",\"#/prepare\",\"#about\",\"#documents-mount\"]"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-17 compact menu links are at least 44px high",
+      "ok": true,
+      "detail": "[[\"#top\",44],[\"#/find\",44],[\"#/check\",44],[\"#/prepare\",44],[\"#about\",44],[\"#documents-mount\",44]]"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-24 compact menu stays inside viewport without overflow",
+      "ok": true,
+      "detail": "{\"panel\":{\"x\":10,\"y\":61,\"width\":320,\"height\":158,\"top\":61,\"right\":330,\"bottom\":219,\"left\":10},\"overflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-17 standalone mobile controls reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"start\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"start\",\"rtl\":false}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"Research results: 13 · Saved references: 0\",\"dates\":[\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\",\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\",\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\"]}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"14px\",\"lh\":\"23.1px\",\"h\":44},\"option\":{\"fs\":\"16px\",\"lh\":\"28px\"},\"filters\":[{\"h\":44,\"fs\":14,\"lh\":23.1,\"w\":316},{\"h\":44,\"fs\":14,\"lh\":23.1,\"w\":316},{\"h\":44,\"fs\":14,\"lh\":23.1,\"w\":316}],\"optionSamples\":[{\"text\":\"All countries and regions\",\"fs\":16,\"lh\":28},{\"text\":\"Afghanistan\",\"fs\":16,\"lh\":28},{\"text\":\"Austria\",\"fs\":16,\"lh\":28}]}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "M52-15 prepare page mobile text is at least 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"BursYar\"}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":75.71665954589844,\"y\":21.300003051757812,\"w\":71.9666748046875,\"h\":26.399993896484375,\"right\":147.68333435058594,\"bottom\":47.69999694824219,\"left\":75.71665954589844,\"top\":21.300003051757812},\"header\":{\"x\":0,\"y\":0,\"w\":768,\"h\":70,\"right\":768,\"bottom\":70,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":75.71665954589844,\"y\":21.300003051757812,\"w\":71.9666748046875,\"h\":26.399993896484375,\"right\":147.68333435058594,\"bottom\":47.69999694824219,\"left\":75.71665954589844,\"top\":21.300003051757812},\"menu\":{\"x\":387.7166748046875,\"y\":12.5,\"w\":44,\"h\":44,\"right\":431.7166748046875,\"bottom\":56.5,\"left\":387.7166748046875,\"top\":12.5},\"account\":{\"x\":442.4666748046875,\"y\":12.5,\"w\":83.53334045410156,\"h"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=70"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":82,\"y\":940.86669921875,\"w\":559,\"h\":16.199996948242188,\"right\":641,\"bottom\":957.0666961669922,\"left\":82,\"top\":940.86669921875},\"index\":{\"x\":649,\"y\":937.2666625976562,\"w\":37,\"h\":19.800003051757812,\"right\":686,\"bottom\":957.0666656494141,\"left\":649,\"top\":937.2666625976562}}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":82,\"y\":940.86669921875,\"w\":559,\"h\":16.199996948242188,\"right\":641,\"bottom\":957.0666961669922,\"left\":82,\"top\":940.86669921875},\"index\":{\"x\":649,\"y\":937.2666625976562,\"w\":37,\"h\":19.800003051757812,\"right\":686,\"bottom\":957.0666656494141,\"left\":649,\"top\":937.2666625976562},\"visual\":{\"x\":74,\"y\":489.8833312988281,\"w\":620,\"h\":471.183349609375,\"right\":694,\"bottom\":961.0666809082031,\"left\":"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"ltr\",\"storyDir\":\"ltr\"}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-15 no visible mobile interface text below 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-24 compact menu keeps all six destinations",
+      "ok": true,
+      "detail": "[\"#top\",\"#/find\",\"#/check\",\"#/prepare\",\"#about\",\"#documents-mount\"]"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-17 compact menu links are at least 44px high",
+      "ok": true,
+      "detail": "[[\"#top\",44],[\"#/find\",44],[\"#/check\",44],[\"#/prepare\",44],[\"#about\",44],[\"#documents-mount\",44]]"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-24 compact menu stays inside viewport without overflow",
+      "ok": true,
+      "detail": "{\"panel\":{\"x\":436,\"y\":69,\"width\":320,\"height\":158,\"top\":69,\"right\":756,\"bottom\":227,\"left\":436},\"overflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-17 standalone mobile controls reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"start\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"start\",\"rtl\":false}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"Research results: 13 · Saved references: 0\",\"dates\":[\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\",\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\",\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\"]}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"15px\",\"lh\":\"25.5px\",\"h\":44},\"option\":{\"fs\":\"16px\",\"lh\":\"28.8px\"},\"filters\":[{\"h\":44,\"fs\":15,\"lh\":25.5,\"w\":310},{\"h\":44,\"fs\":15,\"lh\":25.5,\"w\":310},{\"h\":44,\"fs\":15,\"lh\":25.5,\"w\":633}],\"optionSamples\":[{\"text\":\"All countries and regions\",\"fs\":16,\"lh\":28.8},{\"text\":\"Afghanistan\",\"fs\":16,\"lh\":28.8},{\"text\":\"Austria\",\"fs\":16,\"lh\":28.8}]}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "M52-15 prepare page mobile text is at least 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"BursYar\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":85.94999694824219,\"y\":21.300003051757812,\"w\":71.9666748046875,\"h\":26.399993896484375,\"right\":157.9166717529297,\"bottom\":47.69999694824219,\"left\":85.94999694824219,\"top\":21.300003051757812},\"header\":{\"x\":0,\"y\":0,\"w\":1024,\"h\":70,\"right\":1024,\"bottom\":70,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":85.94999694824219,\"y\":21.300003051757812,\"w\":71.9666748046875,\"h\":26.399993896484375,\"right\":157.9166717529297,\"bottom\":47.69999694824219,\"left\":85.94999694824219,\"top\":21.300003051757812},\"menu\":{\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0,\"left\":0,\"top\":0},\"account\":{\"x\":688.2333374023438,\"y\":12.5,\"w\":83.5333251953125,\"h\":44,\"right\":771.7666625976562,\"bottom\":56.5,\"left\":688.23333"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=70"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":477.3999938964844,\"y\":612.316650390625,\"w\":452.6500244140625,\"h\":16.199996948242188,\"right\":930.0500183105469,\"bottom\":628.5166473388672,\"left\":477.3999938964844,\"top\":612.316650390625},\"index\":{\"x\":938.0499877929688,\"y\":608.7166748046875,\"w\":37,\"h\":19.800003051757812,\"right\":975.0499877929688,\"bottom\":628.5166778564453,\"left\":938.0499877929688,\"top\":608.7166748046875}}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":477.3999938964844,\"y\":612.316650390625,\"w\":452.6500244140625,\"h\":16.199996948242188,\"right\":930.0500183105469,\"bottom\":628.5166473388672,\"left\":477.3999938964844,\"top\":612.316650390625},\"index\":{\"x\":938.0499877929688,\"y\":608.7166748046875,\"w\":37,\"h\":19.800003051757812,\"right\":975.0499877929688,\"bottom\":628.5166778564453,\"left\":938.0499877929688,\"top\":608.7166748046875},\"visual\":{\"x"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"ltr\",\"storyDir\":\"ltr\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"start\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"start\",\"rtl\":false}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"Research results: 13 · Saved references: 0\",\"dates\":[\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\",\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\",\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\"]}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"15px\",\"lh\":\"25.5px\",\"h\":46},\"option\":{\"fs\":\"16px\",\"lh\":\"28.8px\"},\"filters\":[{\"h\":46,\"fs\":15,\"lh\":25.5,\"w\":281},{\"h\":46,\"fs\":15,\"lh\":25.5,\"w\":281},{\"h\":46,\"fs\":15,\"lh\":25.5,\"w\":281}],\"optionSamples\":[{\"text\":\"All countries and regions\",\"fs\":16,\"lh\":28.8},{\"text\":\"Afghanistan\",\"fs\":16,\"lh\":28.8},{\"text\":\"Austria\",\"fs\":16,\"lh\":28.8}]}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"BursYar\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":145,\"y\":21.300003051757812,\"w\":71.96665954589844,\"h\":26.399993896484375,\"right\":216.96665954589844,\"bottom\":47.69999694824219,\"left\":145,\"top\":21.300003051757812},\"header\":{\"x\":0,\"y\":0,\"w\":1440,\"h\":70,\"right\":1440,\"bottom\":70,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":145,\"y\":21.300003051757812,\"w\":71.96665954589844,\"h\":26.399993896484375,\"right\":216.96665954589844,\"bottom\":47.69999694824219,\"left\":145,\"top\":21.300003051757812},\"menu\":{\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0,\"left\":0,\"top\":0},\"account\":{\"x\":1045.183349609375,\"y\":12.5,\"w\":83.5333251953125,\"h\":44,\"right\":1128.7166748046875,\"bottom\":56.5,\"left\":1045.183349609375,\"top\":12.5},\"lan"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=70"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":674.0333251953125,\"y\":617.7999877929688,\"w\":612.9666748046875,\"h\":16.199996948242188,\"right\":1287,\"bottom\":633.9999847412109,\"left\":674.0333251953125,\"top\":617.7999877929688},\"index\":{\"x\":1295,\"y\":614.2000122070312,\"w\":37,\"h\":19.800003051757812,\"right\":1332,\"bottom\":634.0000152587891,\"left\":1295,\"top\":614.2000122070312}}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":674.0333251953125,\"y\":617.7999877929688,\"w\":612.9666748046875,\"h\":16.199996948242188,\"right\":1287,\"bottom\":633.9999847412109,\"left\":674.0333251953125,\"top\":617.7999877929688},\"index\":{\"x\":1295,\"y\":614.2000122070312,\"w\":37,\"h\":19.800003051757812,\"right\":1332,\"bottom\":634.0000152587891,\"left\":1295,\"top\":614.2000122070312},\"visual\":{\"x\":666.0333251953125,\"y\":138,\"w\":673.9666748046875,"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"ltr\",\"storyDir\":\"ltr\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"start\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"start\",\"rtl\":false}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"Research results: 13 · Saved references: 0\",\"dates\":[\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\",\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\",\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\"]}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"15px\",\"lh\":\"25.5px\",\"h\":46},\"option\":{\"fs\":\"16px\",\"lh\":\"28.8px\"},\"filters\":[{\"h\":46,\"fs\":15,\"lh\":25.5,\"w\":343},{\"h\":46,\"fs\":15,\"lh\":25.5,\"w\":343},{\"h\":46,\"fs\":15,\"lh\":25.5,\"w\":343}],\"optionSamples\":[{\"text\":\"All countries and regions\",\"fs\":16,\"lh\":28.8},{\"text\":\"Afghanistan\",\"fs\":16,\"lh\":28.8},{\"text\":\"Austria\",\"fs\":16,\"lh\":28.8}]}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"BursYar\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":385,\"y\":21.300003051757812,\"w\":71.96665954589844,\"h\":26.399993896484375,\"right\":456.96665954589844,\"bottom\":47.69999694824219,\"left\":385,\"top\":21.300003051757812},\"header\":{\"x\":0,\"y\":0,\"w\":1920,\"h\":70,\"right\":1920,\"bottom\":70,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":385,\"y\":21.300003051757812,\"w\":71.96665954589844,\"h\":26.399993896484375,\"right\":456.96665954589844,\"bottom\":47.69999694824219,\"left\":385,\"top\":21.300003051757812},\"menu\":{\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0,\"left\":0,\"top\":0},\"account\":{\"x\":1285.183349609375,\"y\":12.5,\"w\":83.5333251953125,\"h\":44,\"right\":1368.7166748046875,\"bottom\":56.5,\"left\":1285.183349609375,\"top\":12.5},\"lan"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=70"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":917.683349609375,\"y\":617.7999877929688,\"w\":609.316650390625,\"h\":16.199996948242188,\"right\":1527,\"bottom\":633.9999847412109,\"left\":917.683349609375,\"top\":617.7999877929688},\"index\":{\"x\":1535,\"y\":614.2000122070312,\"w\":37,\"h\":19.800003051757812,\"right\":1572,\"bottom\":634.0000152587891,\"left\":1535,\"top\":614.2000122070312}}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":917.683349609375,\"y\":617.7999877929688,\"w\":609.316650390625,\"h\":16.199996948242188,\"right\":1527,\"bottom\":633.9999847412109,\"left\":917.683349609375,\"top\":617.7999877929688},\"index\":{\"x\":1535,\"y\":614.2000122070312,\"w\":37,\"h\":19.800003051757812,\"right\":1572,\"bottom\":634.0000152587891,\"left\":1535,\"top\":614.2000122070312},\"visual\":{\"x\":909.683349609375,\"y\":138,\"w\":670.316650390625,\"h\":5"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"ltr\",\"storyDir\":\"ltr\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"start\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"start\",\"rtl\":false}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"Research results: 13 · Saved references: 0\",\"dates\":[\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\",\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\",\"Last checked: Dec 23, 2026\\nRecorded deadline: Unknown — confirm with the provider\"]}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"15px\",\"lh\":\"25.5px\",\"h\":46},\"option\":{\"fs\":\"16px\",\"lh\":\"28.8px\"},\"filters\":[{\"h\":46,\"fs\":15,\"lh\":25.5,\"w\":343},{\"h\":46,\"fs\":15,\"lh\":25.5,\"w\":343},{\"h\":46,\"fs\":15,\"lh\":25.5,\"w\":343}],\"optionSamples\":[{\"text\":\"All countries and regions\",\"fs\":16,\"lh\":28.8},{\"text\":\"Afghanistan\",\"fs\":16,\"lh\":28.8},{\"text\":\"Austria\",\"fs\":16,\"lh\":28.8}]}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"بورس‌یار\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":228,\"y\":21.25,\"w\":54,\"h\":18.48333740234375,\"right\":282,\"bottom\":39.73333740234375,\"left\":228,\"top\":21.25},\"header\":{\"x\":0,\"y\":0,\"w\":320,\"h\":62,\"right\":320,\"bottom\":62,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":228,\"y\":21.25,\"w\":54,\"h\":18.48333740234375,\"right\":282,\"bottom\":39.73333740234375,\"left\":228,\"top\":21.25},\"menu\":{\"x\":127.01666259765625,\"y\":8.5,\"w\":44,\"h\":44,\"right\":171.01666259765625,\"bottom\":52.5,\"left\":127.01666259765625,\"top\":8.5},\"account\":{\"x\":80.01666259765625,\"y\":8.5,\"w\":44,\"h\":44,\"right\":124.01666259765625,\"bottom\":52.5,\"left\":80.01666259765625,\"top\":8.5},\"language\":{\"x\":1"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=62"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":56,\"y\":961.2166748046875,\"w\":238,\"h\":16.20001220703125,\"right\":294,\"bottom\":977.4166870117188,\"left\":56,\"top\":961.2166748046875},\"index\":{\"x\":26,\"y\":954.61669921875,\"w\":24,\"h\":22.800003051757812,\"right\":50,\"bottom\":977.4167022705078,\"left\":26,\"top\":954.61669921875}}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":56,\"y\":961.2166748046875,\"w\":238,\"h\":16.20001220703125,\"right\":294,\"bottom\":977.4166870117188,\"left\":56,\"top\":961.2166748046875},\"index\":{\"x\":26,\"y\":954.61669921875,\"w\":24,\"h\":22.800003051757812,\"right\":50,\"bottom\":977.4167022705078,\"left\":26,\"top\":954.61669921875},\"visual\":{\"x\":20,\"y\":486.5333251953125,\"w\":280,\"h\":495.8833312988281,\"right\":300,\"bottom\":982.4166564941406,\"left\":20,"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"rtl\",\"storyDir\":\"rtl\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-15 no visible mobile interface text below 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-15 Dari/Pashto mobile sentences are at least 13px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-24 compact menu keeps all six destinations",
+      "ok": true,
+      "detail": "[\"#top\",\"#/find\",\"#/check\",\"#/prepare\",\"#about\",\"#documents-mount\"]"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-17 compact menu links are at least 44px high",
+      "ok": true,
+      "detail": "[[\"#top\",44],[\"#/find\",44],[\"#/check\",44],[\"#/prepare\",44],[\"#about\",44],[\"#documents-mount\",44]]"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-24 compact menu stays inside viewport without overflow",
+      "ok": true,
+      "detail": "{\"panel\":{\"x\":14,\"y\":61,\"width\":296,\"height\":158,\"top\":61,\"right\":310,\"bottom\":219,\"left\":14},\"overflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-17 standalone mobile controls reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"right\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"right\",\"rtl\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"نتایج پژوهش: ۱۳ · منابع ذخیره‌شده: ۰\",\"dates\":[\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\",\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\",\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\"]}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"14px\",\"lh\":\"26.6px\",\"h\":45},\"option\":{\"fs\":\"16px\",\"lh\":\"28px\"},\"filters\":[{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":206},{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":206},{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":206}],\"optionSamples\":[{\"text\":\"همهٔ کشورها و مناطق\",\"fs\":16,\"lh\":28},{\"text\":\"افغانستان\",\"fs\":16,\"lh\":28},{\"text\":\"اتریش\",\"fs\":16,\"lh\":28}]}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": "university term check"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "M52-15 prepare page mobile text is at least 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"بورس‌یار\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":268,\"y\":21.25,\"w\":54,\"h\":18.48333740234375,\"right\":322,\"bottom\":39.73333740234375,\"left\":268,\"top\":21.25},\"header\":{\"x\":0,\"y\":0,\"w\":360,\"h\":62,\"right\":360,\"bottom\":62,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":268,\"y\":21.25,\"w\":54,\"h\":18.48333740234375,\"right\":322,\"bottom\":39.73333740234375,\"left\":268,\"top\":21.25},\"menu\":{\"x\":127.01666259765625,\"y\":8.5,\"w\":44,\"h\":44,\"right\":171.01666259765625,\"bottom\":52.5,\"left\":127.01666259765625,\"top\":8.5},\"account\":{\"x\":80.01666259765625,\"y\":8.5,\"w\":44,\"h\":44,\"right\":124.01666259765625,\"bottom\":52.5,\"left\":80.01666259765625,\"top\":8.5},\"language\":{\"x\":1"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=62"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":56,\"y\":961.2166748046875,\"w\":278,\"h\":16.20001220703125,\"right\":334,\"bottom\":977.4166870117188,\"left\":56,\"top\":961.2166748046875},\"index\":{\"x\":26,\"y\":954.61669921875,\"w\":24,\"h\":22.800003051757812,\"right\":50,\"bottom\":977.4167022705078,\"left\":26,\"top\":954.61669921875}}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":56,\"y\":961.2166748046875,\"w\":278,\"h\":16.20001220703125,\"right\":334,\"bottom\":977.4166870117188,\"left\":56,\"top\":961.2166748046875},\"index\":{\"x\":26,\"y\":954.61669921875,\"w\":24,\"h\":22.800003051757812,\"right\":50,\"bottom\":977.4167022705078,\"left\":26,\"top\":954.61669921875},\"visual\":{\"x\":20,\"y\":486.5333251953125,\"w\":320,\"h\":495.8833312988281,\"right\":340,\"bottom\":982.4166564941406,\"left\":20,"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"rtl\",\"storyDir\":\"rtl\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-15 no visible mobile interface text below 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-15 Dari/Pashto mobile sentences are at least 13px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-24 compact menu keeps all six destinations",
+      "ok": true,
+      "detail": "[\"#top\",\"#/find\",\"#/check\",\"#/prepare\",\"#about\",\"#documents-mount\"]"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-17 compact menu links are at least 44px high",
+      "ok": true,
+      "detail": "[[\"#top\",44],[\"#/find\",44],[\"#/check\",44],[\"#/prepare\",44],[\"#about\",44],[\"#documents-mount\",44]]"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-24 compact menu stays inside viewport without overflow",
+      "ok": true,
+      "detail": "{\"panel\":{\"x\":30,\"y\":61,\"width\":320,\"height\":158,\"top\":61,\"right\":350,\"bottom\":219,\"left\":30},\"overflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-17 standalone mobile controls reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"right\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"right\",\"rtl\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"نتایج پژوهش: ۱۳ · منابع ذخیره‌شده: ۰\",\"dates\":[\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\",\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\",\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\"]}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"14px\",\"lh\":\"26.6px\",\"h\":45},\"option\":{\"fs\":\"16px\",\"lh\":\"28px\"},\"filters\":[{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":246},{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":246},{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":246}],\"optionSamples\":[{\"text\":\"همهٔ کشورها و مناطق\",\"fs\":16,\"lh\":28},{\"text\":\"افغانستان\",\"fs\":16,\"lh\":28},{\"text\":\"اتریش\",\"fs\":16,\"lh\":28}]}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": "university term check"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "M52-15 prepare page mobile text is at least 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"بورس‌یار\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":292,\"y\":21.25,\"w\":54,\"h\":18.48333740234375,\"right\":346,\"bottom\":39.73333740234375,\"left\":292,\"top\":21.25},\"header\":{\"x\":0,\"y\":0,\"w\":390,\"h\":62,\"right\":390,\"bottom\":62,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":292,\"y\":21.25,\"w\":54,\"h\":18.48333740234375,\"right\":346,\"bottom\":39.73333740234375,\"left\":292,\"top\":21.25},\"menu\":{\"x\":134.01666259765625,\"y\":8.5,\"w\":44,\"h\":44,\"right\":178.01666259765625,\"bottom\":52.5,\"left\":134.01666259765625,\"top\":8.5},\"account\":{\"x\":86.01666259765625,\"y\":8.5,\"w\":44,\"h\":44,\"right\":130.01666259765625,\"bottom\":52.5,\"left\":86.01666259765625,\"top\":8.5},\"language\":{\"x\":1"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=62"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":56,\"y\":965.683349609375,\"w\":308,\"h\":16.199996948242188,\"right\":364,\"bottom\":981.8833465576172,\"left\":56,\"top\":965.683349609375},\"index\":{\"x\":26,\"y\":959.0833129882812,\"w\":24,\"h\":22.800003051757812,\"right\":50,\"bottom\":981.8833160400391,\"left\":26,\"top\":959.0833129882812}}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":56,\"y\":965.683349609375,\"w\":308,\"h\":16.199996948242188,\"right\":364,\"bottom\":981.8833465576172,\"left\":56,\"top\":965.683349609375},\"index\":{\"x\":26,\"y\":959.0833129882812,\"w\":24,\"h\":22.800003051757812,\"right\":50,\"bottom\":981.8833160400391,\"left\":26,\"top\":959.0833129882812},\"visual\":{\"x\":20,\"y\":491,\"w\":350,\"h\":495.8833312988281,\"right\":370,\"bottom\":986.8833312988281,\"left\":20,\"top\":491}}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"rtl\",\"storyDir\":\"rtl\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-15 no visible mobile interface text below 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-15 Dari/Pashto mobile sentences are at least 13px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-24 compact menu keeps all six destinations",
+      "ok": true,
+      "detail": "[\"#top\",\"#/find\",\"#/check\",\"#/prepare\",\"#about\",\"#documents-mount\"]"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-17 compact menu links are at least 44px high",
+      "ok": true,
+      "detail": "[[\"#top\",44],[\"#/find\",44],[\"#/check\",44],[\"#/prepare\",44],[\"#about\",44],[\"#documents-mount\",44]]"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-24 compact menu stays inside viewport without overflow",
+      "ok": true,
+      "detail": "{\"panel\":{\"x\":60,\"y\":61,\"width\":320,\"height\":158,\"top\":61,\"right\":380,\"bottom\":219,\"left\":60},\"overflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-17 standalone mobile controls reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"right\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"right\",\"rtl\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"نتایج پژوهش: ۱۳ · منابع ذخیره‌شده: ۰\",\"dates\":[\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\",\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\",\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\"]}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"14px\",\"lh\":\"26.6px\",\"h\":45},\"option\":{\"fs\":\"16px\",\"lh\":\"28px\"},\"filters\":[{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":276},{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":276},{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":276}],\"optionSamples\":[{\"text\":\"همهٔ کشورها و مناطق\",\"fs\":16,\"lh\":28},{\"text\":\"افغانستان\",\"fs\":16,\"lh\":28},{\"text\":\"اتریش\",\"fs\":16,\"lh\":28}]}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": "university term check"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "M52-15 prepare page mobile text is at least 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"بورس‌یار\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":332,\"y\":21.25,\"w\":54,\"h\":18.48333740234375,\"right\":386,\"bottom\":39.73333740234375,\"left\":332,\"top\":21.25},\"header\":{\"x\":0,\"y\":0,\"w\":430,\"h\":62,\"right\":430,\"bottom\":62,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":332,\"y\":21.25,\"w\":54,\"h\":18.48333740234375,\"right\":386,\"bottom\":39.73333740234375,\"left\":332,\"top\":21.25},\"menu\":{\"x\":134.01666259765625,\"y\":8.5,\"w\":44,\"h\":44,\"right\":178.01666259765625,\"bottom\":52.5,\"left\":134.01666259765625,\"top\":8.5},\"account\":{\"x\":86.01666259765625,\"y\":8.5,\"w\":44,\"h\":44,\"right\":130.01666259765625,\"bottom\":52.5,\"left\":86.01666259765625,\"top\":8.5},\"language\":{\"x\":1"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=62"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":56,\"y\":948.9833374023438,\"w\":348,\"h\":16.199996948242188,\"right\":404,\"bottom\":965.1833343505859,\"left\":56,\"top\":948.9833374023438},\"index\":{\"x\":26,\"y\":942.38330078125,\"w\":24,\"h\":22.800003051757812,\"right\":50,\"bottom\":965.1833038330078,\"left\":26,\"top\":942.38330078125}}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":56,\"y\":948.9833374023438,\"w\":348,\"h\":16.199996948242188,\"right\":404,\"bottom\":965.1833343505859,\"left\":56,\"top\":948.9833374023438},\"index\":{\"x\":26,\"y\":942.38330078125,\"w\":24,\"h\":22.800003051757812,\"right\":50,\"bottom\":965.1833038330078,\"left\":26,\"top\":942.38330078125},\"visual\":{\"x\":20,\"y\":474.29998779296875,\"w\":390,\"h\":495.8833312988281,\"right\":410,\"bottom\":970.1833190917969,\"left\":2"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"rtl\",\"storyDir\":\"rtl\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-15 no visible mobile interface text below 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-15 Dari/Pashto mobile sentences are at least 13px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-24 compact menu keeps all six destinations",
+      "ok": true,
+      "detail": "[\"#top\",\"#/find\",\"#/check\",\"#/prepare\",\"#about\",\"#documents-mount\"]"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-17 compact menu links are at least 44px high",
+      "ok": true,
+      "detail": "[[\"#top\",44],[\"#/find\",44],[\"#/check\",44],[\"#/prepare\",44],[\"#about\",44],[\"#documents-mount\",44]]"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-24 compact menu stays inside viewport without overflow",
+      "ok": true,
+      "detail": "{\"panel\":{\"x\":100,\"y\":61,\"width\":320,\"height\":158,\"top\":61,\"right\":420,\"bottom\":219,\"left\":100},\"overflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-17 standalone mobile controls reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"right\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"right\",\"rtl\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"نتایج پژوهش: ۱۳ · منابع ذخیره‌شده: ۰\",\"dates\":[\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\",\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\",\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\"]}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"14px\",\"lh\":\"26.6px\",\"h\":45},\"option\":{\"fs\":\"16px\",\"lh\":\"28px\"},\"filters\":[{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":316},{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":316},{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":316}],\"optionSamples\":[{\"text\":\"همهٔ کشورها و مناطق\",\"fs\":16,\"lh\":28},{\"text\":\"افغانستان\",\"fs\":16,\"lh\":28},{\"text\":\"اتریش\",\"fs\":16,\"lh\":28}]}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": "university term check"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "M52-15 prepare page mobile text is at least 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"بورس‌یار\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":622.2833251953125,\"y\":21.300003051757812,\"w\":70,\"h\":26.399993896484375,\"right\":692.2833251953125,\"bottom\":47.69999694824219,\"left\":622.2833251953125,\"top\":21.300003051757812},\"header\":{\"x\":0,\"y\":0,\"w\":768,\"h\":70,\"right\":768,\"bottom\":70,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":622.2833251953125,\"y\":21.300003051757812,\"w\":70,\"h\":26.399993896484375,\"right\":692.2833251953125,\"bottom\":47.69999694824219,\"left\":622.2833251953125,\"top\":21.300003051757812},\"menu\":{\"x\":273.48333740234375,\"y\":12.5,\"w\":44,\"h\":44,\"right\":317.48333740234375,\"bottom\":56.5,\"left\":273.48333740234375,\"top\":12.5},\"account\":{\"x\":196.73333740234375,\"y\":12.5,\"w\":66,\"h\":44,\"right\":262.733337402"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=70"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":114,\"y\":1006.0499877929688,\"w\":572,\"h\":16.199996948242188,\"right\":686,\"bottom\":1022.2499847412109,\"left\":114,\"top\":1006.0499877929688},\"index\":{\"x\":82,\"y\":999.4500122070312,\"w\":24,\"h\":22.800003051757812,\"right\":106,\"bottom\":1022.2500152587891,\"left\":82,\"top\":999.4500122070312}}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":114,\"y\":1006.0499877929688,\"w\":572,\"h\":16.199996948242188,\"right\":686,\"bottom\":1022.2499847412109,\"left\":114,\"top\":1006.0499877929688},\"index\":{\"x\":82,\"y\":999.4500122070312,\"w\":24,\"h\":22.800003051757812,\"right\":106,\"bottom\":1022.2500152587891,\"left\":82,\"top\":999.4500122070312},\"visual\":{\"x\":74,\"y\":522.36669921875,\"w\":620,\"h\":503.8833312988281,\"right\":694,\"bottom\":1026.2500305175781"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"rtl\",\"storyDir\":\"rtl\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-15 no visible mobile interface text below 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-15 Dari/Pashto mobile sentences are at least 13px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-24 compact menu keeps all six destinations",
+      "ok": true,
+      "detail": "[\"#top\",\"#/find\",\"#/check\",\"#/prepare\",\"#about\",\"#documents-mount\"]"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-17 compact menu links are at least 44px high",
+      "ok": true,
+      "detail": "[[\"#top\",44],[\"#/find\",44],[\"#/check\",44],[\"#/prepare\",44],[\"#about\",44],[\"#documents-mount\",44]]"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-24 compact menu stays inside viewport without overflow",
+      "ok": true,
+      "detail": "{\"panel\":{\"x\":12,\"y\":69,\"width\":320,\"height\":158,\"top\":69,\"right\":332,\"bottom\":227,\"left\":12},\"overflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-17 standalone mobile controls reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"right\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"right\",\"rtl\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"نتایج پژوهش: ۱۳ · منابع ذخیره‌شده: ۰\",\"dates\":[\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\",\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\",\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\"]}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"15px\",\"lh\":\"28.5px\",\"h\":51},\"option\":{\"fs\":\"16px\",\"lh\":\"28.8px\"},\"filters\":[{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":310},{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":310},{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":633}],\"optionSamples\":[{\"text\":\"همهٔ کشورها و مناطق\",\"fs\":16,\"lh\":28.8},{\"text\":\"افغانستان\",\"fs\":16,\"lh\":28.8},{\"text\":\"اتریش\",\"fs\":16,\"lh\":28.8}]}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": "university term check"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "M52-15 prepare page mobile text is at least 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"بورس‌یار\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":868.0499877929688,\"y\":21.300003051757812,\"w\":70,\"h\":26.399993896484375,\"right\":938.0499877929688,\"bottom\":47.69999694824219,\"left\":868.0499877929688,\"top\":21.300003051757812},\"header\":{\"x\":0,\"y\":0,\"w\":1024,\"h\":70,\"right\":1024,\"bottom\":70,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":868.0499877929688,\"y\":21.300003051757812,\"w\":70,\"h\":26.399993896484375,\"right\":938.0499877929688,\"bottom\":47.69999694824219,\"left\":868.0499877929688,\"top\":21.300003051757812},\"menu\":{\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0,\"left\":0,\"top\":0},\"account\":{\"x\":206.96665954589844,\"y\":12.5,\"w\":66,\"h\":44,\"right\":272.96665954589844,\"bottom\":56.5,\"left\":206.96665954589844,\"top\":12.5},\"lan"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=70"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":80.94999694824219,\"y\":623.9000244140625,\"w\":465.6500244140625,\"h\":16.20001220703125,\"right\":546.6000213623047,\"bottom\":640.1000366210938,\"left\":80.94999694824219,\"top\":623.9000244140625},\"index\":{\"x\":48.94999694824219,\"y\":617.2999877929688,\"w\":24,\"h\":22.800003051757812,\"right\":72.94999694824219,\"bottom\":640.0999908447266,\"left\":48.94999694824219,\"top\":617.2999877929688}}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":80.94999694824219,\"y\":623.9000244140625,\"w\":465.6500244140625,\"h\":16.20001220703125,\"right\":546.6000213623047,\"bottom\":640.1000366210938,\"left\":80.94999694824219,\"top\":623.9000244140625},\"index\":{\"x\":48.94999694824219,\"y\":617.2999877929688,\"w\":24,\"h\":22.800003051757812,\"right\":72.94999694824219,\"bottom\":640.0999908447266,\"left\":48.94999694824219,\"top\":617.2999877929688},\"visual\":{\""
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"rtl\",\"storyDir\":\"rtl\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"right\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"right\",\"rtl\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"نتایج پژوهش: ۱۳ · منابع ذخیره‌شده: ۰\",\"dates\":[\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\",\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\",\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\"]}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"15px\",\"lh\":\"28.5px\",\"h\":51},\"option\":{\"fs\":\"16px\",\"lh\":\"28.8px\"},\"filters\":[{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":281},{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":281},{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":281}],\"optionSamples\":[{\"text\":\"همهٔ کشورها و مناطق\",\"fs\":16,\"lh\":28.8},{\"text\":\"افغانستان\",\"fs\":16,\"lh\":28.8},{\"text\":\"اتریش\",\"fs\":16,\"lh\":28.8}]}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": "university term check"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"بورس‌یار\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":1225,\"y\":21.300003051757812,\"w\":70,\"h\":26.399993896484375,\"right\":1295,\"bottom\":47.69999694824219,\"left\":1225,\"top\":21.300003051757812},\"header\":{\"x\":0,\"y\":0,\"w\":1440,\"h\":70,\"right\":1440,\"bottom\":70,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":1225,\"y\":21.300003051757812,\"w\":70,\"h\":26.399993896484375,\"right\":1295,\"bottom\":47.69999694824219,\"left\":1225,\"top\":21.300003051757812},\"menu\":{\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0,\"left\":0,\"top\":0},\"account\":{\"x\":266.01666259765625,\"y\":12.5,\"w\":66,\"h\":44,\"right\":332.01666259765625,\"bottom\":56.5,\"left\":266.01666259765625,\"top\":12.5},\"language\":{\"x\":171,\"y\":11.149993896484375,"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=70"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":140,\"y\":629.38330078125,\"w\":625.9666748046875,\"h\":16.199996948242188,\"right\":765.9666748046875,\"bottom\":645.5832977294922,\"left\":140,\"top\":629.38330078125},\"index\":{\"x\":108,\"y\":622.7833251953125,\"w\":24,\"h\":22.79998779296875,\"right\":132,\"bottom\":645.5833129882812,\"left\":108,\"top\":622.7833251953125}}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":140,\"y\":629.38330078125,\"w\":625.9666748046875,\"h\":16.199996948242188,\"right\":765.9666748046875,\"bottom\":645.5832977294922,\"left\":140,\"top\":629.38330078125},\"index\":{\"x\":108,\"y\":622.7833251953125,\"w\":24,\"h\":22.79998779296875,\"right\":132,\"bottom\":645.5833129882812,\"left\":108,\"top\":622.7833251953125},\"visual\":{\"x\":100,\"y\":138,\"w\":673.9666748046875,\"h\":511.58331298828125,\"right\":773.96"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"rtl\",\"storyDir\":\"rtl\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"right\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"right\",\"rtl\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"نتایج پژوهش: ۱۳ · منابع ذخیره‌شده: ۰\",\"dates\":[\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\",\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\",\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\"]}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"15px\",\"lh\":\"28.5px\",\"h\":51},\"option\":{\"fs\":\"16px\",\"lh\":\"28.8px\"},\"filters\":[{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":343},{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":343},{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":343}],\"optionSamples\":[{\"text\":\"همهٔ کشورها و مناطق\",\"fs\":16,\"lh\":28.8},{\"text\":\"افغانستان\",\"fs\":16,\"lh\":28.8},{\"text\":\"اتریش\",\"fs\":16,\"lh\":28.8}]}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": "university term check"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"بورس‌یار\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":1465,\"y\":21.300003051757812,\"w\":70,\"h\":26.399993896484375,\"right\":1535,\"bottom\":47.69999694824219,\"left\":1465,\"top\":21.300003051757812},\"header\":{\"x\":0,\"y\":0,\"w\":1920,\"h\":70,\"right\":1920,\"bottom\":70,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":1465,\"y\":21.300003051757812,\"w\":70,\"h\":26.399993896484375,\"right\":1535,\"bottom\":47.69999694824219,\"left\":1465,\"top\":21.300003051757812},\"menu\":{\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0,\"left\":0,\"top\":0},\"account\":{\"x\":506.01666259765625,\"y\":12.5,\"w\":66,\"h\":44,\"right\":572.0166625976562,\"bottom\":56.5,\"left\":506.01666259765625,\"top\":12.5},\"language\":{\"x\":411,\"y\":11.149993896484375,\""
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=70"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":380,\"y\":629.38330078125,\"w\":622.316650390625,\"h\":16.199996948242188,\"right\":1002.316650390625,\"bottom\":645.5832977294922,\"left\":380,\"top\":629.38330078125},\"index\":{\"x\":348,\"y\":622.7833251953125,\"w\":24,\"h\":22.79998779296875,\"right\":372,\"bottom\":645.5833129882812,\"left\":348,\"top\":622.7833251953125}}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":380,\"y\":629.38330078125,\"w\":622.316650390625,\"h\":16.199996948242188,\"right\":1002.316650390625,\"bottom\":645.5832977294922,\"left\":380,\"top\":629.38330078125},\"index\":{\"x\":348,\"y\":622.7833251953125,\"w\":24,\"h\":22.79998779296875,\"right\":372,\"bottom\":645.5833129882812,\"left\":348,\"top\":622.7833251953125},\"visual\":{\"x\":340,\"y\":138,\"w\":670.316650390625,\"h\":511.58331298828125,\"right\":1010.316"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"rtl\",\"storyDir\":\"rtl\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"right\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"right\",\"rtl\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"نتایج پژوهش: ۱۳ · منابع ذخیره‌شده: ۰\",\"dates\":[\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\",\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\",\"آخرین بررسی: ۲ جدی ۱۴۰۵\\nمهلت ثبت‌شده: نامشخص؛ از دانشگاه تأیید کنید\"]}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"15px\",\"lh\":\"28.5px\",\"h\":51},\"option\":{\"fs\":\"16px\",\"lh\":\"28.8px\"},\"filters\":[{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":343},{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":343},{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":343}],\"optionSamples\":[{\"text\":\"همهٔ کشورها و مناطق\",\"fs\":16,\"lh\":28.8},{\"text\":\"افغانستان\",\"fs\":16,\"lh\":28.8},{\"text\":\"اتریش\",\"fs\":16,\"lh\":28.8}]}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": "university term check"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"بورس‌یار\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":230,\"y\":21.25,\"w\":52,\"h\":18.48333740234375,\"right\":282,\"bottom\":39.73333740234375,\"left\":230,\"top\":21.25},\"header\":{\"x\":0,\"y\":0,\"w\":320,\"h\":62,\"right\":320,\"bottom\":62,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":230,\"y\":21.25,\"w\":52,\"h\":18.48333740234375,\"right\":282,\"bottom\":39.73333740234375,\"left\":230,\"top\":21.25},\"menu\":{\"x\":127.01666259765625,\"y\":8.5,\"w\":44,\"h\":44,\"right\":171.01666259765625,\"bottom\":52.5,\"left\":127.01666259765625,\"top\":8.5},\"account\":{\"x\":80.01666259765625,\"y\":8.5,\"w\":44,\"h\":44,\"right\":124.01666259765625,\"bottom\":52.5,\"left\":80.01666259765625,\"top\":8.5},\"language\":{\"x\":1"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=62"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":59,\"y\":956.683349609375,\"w\":235,\"h\":16.199996948242188,\"right\":294,\"bottom\":972.8833465576172,\"left\":59,\"top\":956.683349609375},\"index\":{\"x\":26,\"y\":950.0833129882812,\"w\":27,\"h\":22.800003051757812,\"right\":53,\"bottom\":972.8833160400391,\"left\":26,\"top\":950.0833129882812}}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":59,\"y\":956.683349609375,\"w\":235,\"h\":16.199996948242188,\"right\":294,\"bottom\":972.8833465576172,\"left\":59,\"top\":956.683349609375},\"index\":{\"x\":26,\"y\":950.0833129882812,\"w\":27,\"h\":22.800003051757812,\"right\":53,\"bottom\":972.8833160400391,\"left\":26,\"top\":950.0833129882812},\"visual\":{\"x\":20,\"y\":480.29998779296875,\"w\":280,\"h\":497.58331298828125,\"right\":300,\"bottom\":977.88330078125,\"left\":"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"rtl\",\"storyDir\":\"rtl\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-15 no visible mobile interface text below 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-15 Dari/Pashto mobile sentences are at least 13px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-24 compact menu keeps all six destinations",
+      "ok": true,
+      "detail": "[\"#top\",\"#/find\",\"#/check\",\"#/prepare\",\"#about\",\"#documents-mount\"]"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-17 compact menu links are at least 44px high",
+      "ok": true,
+      "detail": "[[\"#top\",44],[\"#/find\",44],[\"#/check\",44],[\"#/prepare\",44],[\"#about\",44],[\"#documents-mount\",44]]"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-24 compact menu stays inside viewport without overflow",
+      "ok": true,
+      "detail": "{\"panel\":{\"x\":14,\"y\":61,\"width\":296,\"height\":158,\"top\":61,\"right\":310,\"bottom\":219,\"left\":14},\"overflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-17 standalone mobile controls reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"right\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"right\",\"rtl\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"د څېړنې پایلې: ۱۳ · ساتل شوې سرچینې: ۰\",\"dates\":[\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\",\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\",\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\"]}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"14px\",\"lh\":\"26.6px\",\"h\":45},\"option\":{\"fs\":\"16px\",\"lh\":\"28px\"},\"filters\":[{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":206},{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":206},{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":206}],\"optionSamples\":[{\"text\":\"ټول هېوادونه او سیمې\",\"fs\":16,\"lh\":28},{\"text\":\"افغانستان\",\"fs\":16,\"lh\":28},{\"text\":\"اتریش\",\"fs\":16,\"lh\":28}]}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": "university term check"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "M52-15 prepare page mobile text is at least 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"بورس‌یار\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":270,\"y\":21.25,\"w\":52,\"h\":18.48333740234375,\"right\":322,\"bottom\":39.73333740234375,\"left\":270,\"top\":21.25},\"header\":{\"x\":0,\"y\":0,\"w\":360,\"h\":62,\"right\":360,\"bottom\":62,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":270,\"y\":21.25,\"w\":52,\"h\":18.48333740234375,\"right\":322,\"bottom\":39.73333740234375,\"left\":270,\"top\":21.25},\"menu\":{\"x\":127.01666259765625,\"y\":8.5,\"w\":44,\"h\":44,\"right\":171.01666259765625,\"bottom\":52.5,\"left\":127.01666259765625,\"top\":8.5},\"account\":{\"x\":80.01666259765625,\"y\":8.5,\"w\":44,\"h\":44,\"right\":124.01666259765625,\"bottom\":52.5,\"left\":80.01666259765625,\"top\":8.5},\"language\":{\"x\":1"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=62"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":59,\"y\":956.683349609375,\"w\":275,\"h\":16.199996948242188,\"right\":334,\"bottom\":972.8833465576172,\"left\":59,\"top\":956.683349609375},\"index\":{\"x\":26,\"y\":950.0833129882812,\"w\":27,\"h\":22.800003051757812,\"right\":53,\"bottom\":972.8833160400391,\"left\":26,\"top\":950.0833129882812}}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":59,\"y\":956.683349609375,\"w\":275,\"h\":16.199996948242188,\"right\":334,\"bottom\":972.8833465576172,\"left\":59,\"top\":956.683349609375},\"index\":{\"x\":26,\"y\":950.0833129882812,\"w\":27,\"h\":22.800003051757812,\"right\":53,\"bottom\":972.8833160400391,\"left\":26,\"top\":950.0833129882812},\"visual\":{\"x\":20,\"y\":480.29998779296875,\"w\":320,\"h\":497.58331298828125,\"right\":340,\"bottom\":977.88330078125,\"left\":"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"rtl\",\"storyDir\":\"rtl\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-15 no visible mobile interface text below 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-15 Dari/Pashto mobile sentences are at least 13px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-24 compact menu keeps all six destinations",
+      "ok": true,
+      "detail": "[\"#top\",\"#/find\",\"#/check\",\"#/prepare\",\"#about\",\"#documents-mount\"]"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-17 compact menu links are at least 44px high",
+      "ok": true,
+      "detail": "[[\"#top\",44],[\"#/find\",44],[\"#/check\",44],[\"#/prepare\",44],[\"#about\",44],[\"#documents-mount\",44]]"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-24 compact menu stays inside viewport without overflow",
+      "ok": true,
+      "detail": "{\"panel\":{\"x\":30,\"y\":61,\"width\":320,\"height\":158,\"top\":61,\"right\":350,\"bottom\":219,\"left\":30},\"overflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-17 standalone mobile controls reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"right\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"right\",\"rtl\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"د څېړنې پایلې: ۱۳ · ساتل شوې سرچینې: ۰\",\"dates\":[\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\",\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\",\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\"]}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"14px\",\"lh\":\"26.6px\",\"h\":45},\"option\":{\"fs\":\"16px\",\"lh\":\"28px\"},\"filters\":[{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":246},{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":246},{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":246}],\"optionSamples\":[{\"text\":\"ټول هېوادونه او سیمې\",\"fs\":16,\"lh\":28},{\"text\":\"افغانستان\",\"fs\":16,\"lh\":28},{\"text\":\"اتریش\",\"fs\":16,\"lh\":28}]}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": "university term check"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "M52-15 prepare page mobile text is at least 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"بورس‌یار\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":294,\"y\":21.25,\"w\":52,\"h\":18.48333740234375,\"right\":346,\"bottom\":39.73333740234375,\"left\":294,\"top\":21.25},\"header\":{\"x\":0,\"y\":0,\"w\":390,\"h\":62,\"right\":390,\"bottom\":62,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":294,\"y\":21.25,\"w\":52,\"h\":18.48333740234375,\"right\":346,\"bottom\":39.73333740234375,\"left\":294,\"top\":21.25},\"menu\":{\"x\":134.01666259765625,\"y\":8.5,\"w\":44,\"h\":44,\"right\":178.01666259765625,\"bottom\":52.5,\"left\":134.01666259765625,\"top\":8.5},\"account\":{\"x\":86.01666259765625,\"y\":8.5,\"w\":44,\"h\":44,\"right\":130.01666259765625,\"bottom\":52.5,\"left\":86.01666259765625,\"top\":8.5},\"language\":{\"x\":1"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=62"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":59,\"y\":961.1500244140625,\"w\":305,\"h\":16.20001220703125,\"right\":364,\"bottom\":977.3500366210938,\"left\":59,\"top\":961.1500244140625},\"index\":{\"x\":26,\"y\":954.5499877929688,\"w\":27,\"h\":22.800003051757812,\"right\":53,\"bottom\":977.3499908447266,\"left\":26,\"top\":954.5499877929688}}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":59,\"y\":961.1500244140625,\"w\":305,\"h\":16.20001220703125,\"right\":364,\"bottom\":977.3500366210938,\"left\":59,\"top\":961.1500244140625},\"index\":{\"x\":26,\"y\":954.5499877929688,\"w\":27,\"h\":22.800003051757812,\"right\":53,\"bottom\":977.3499908447266,\"left\":26,\"top\":954.5499877929688},\"visual\":{\"x\":20,\"y\":484.76666259765625,\"w\":350,\"h\":497.5833435058594,\"right\":370,\"bottom\":982.3500061035156,\"left"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"rtl\",\"storyDir\":\"rtl\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-15 no visible mobile interface text below 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-15 Dari/Pashto mobile sentences are at least 13px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-24 compact menu keeps all six destinations",
+      "ok": true,
+      "detail": "[\"#top\",\"#/find\",\"#/check\",\"#/prepare\",\"#about\",\"#documents-mount\"]"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-17 compact menu links are at least 44px high",
+      "ok": true,
+      "detail": "[[\"#top\",44],[\"#/find\",44],[\"#/check\",44],[\"#/prepare\",44],[\"#about\",44],[\"#documents-mount\",44]]"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-24 compact menu stays inside viewport without overflow",
+      "ok": true,
+      "detail": "{\"panel\":{\"x\":60,\"y\":61,\"width\":320,\"height\":158,\"top\":61,\"right\":380,\"bottom\":219,\"left\":60},\"overflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-17 standalone mobile controls reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"right\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"right\",\"rtl\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"د څېړنې پایلې: ۱۳ · ساتل شوې سرچینې: ۰\",\"dates\":[\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\",\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\",\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\"]}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"14px\",\"lh\":\"26.6px\",\"h\":45},\"option\":{\"fs\":\"16px\",\"lh\":\"28px\"},\"filters\":[{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":276},{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":276},{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":276}],\"optionSamples\":[{\"text\":\"ټول هېوادونه او سیمې\",\"fs\":16,\"lh\":28},{\"text\":\"افغانستان\",\"fs\":16,\"lh\":28},{\"text\":\"اتریش\",\"fs\":16,\"lh\":28}]}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": "university term check"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "M52-15 prepare page mobile text is at least 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"بورس‌یار\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":334,\"y\":21.25,\"w\":52,\"h\":18.48333740234375,\"right\":386,\"bottom\":39.73333740234375,\"left\":334,\"top\":21.25},\"header\":{\"x\":0,\"y\":0,\"w\":430,\"h\":62,\"right\":430,\"bottom\":62,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":334,\"y\":21.25,\"w\":52,\"h\":18.48333740234375,\"right\":386,\"bottom\":39.73333740234375,\"left\":334,\"top\":21.25},\"menu\":{\"x\":134.01666259765625,\"y\":8.5,\"w\":44,\"h\":44,\"right\":178.01666259765625,\"bottom\":52.5,\"left\":134.01666259765625,\"top\":8.5},\"account\":{\"x\":86.01666259765625,\"y\":8.5,\"w\":44,\"h\":44,\"right\":130.01666259765625,\"bottom\":52.5,\"left\":86.01666259765625,\"top\":8.5},\"language\":{\"x\":1"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=62"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":59,\"y\":947.566650390625,\"w\":345,\"h\":16.199996948242188,\"right\":404,\"bottom\":963.7666473388672,\"left\":59,\"top\":947.566650390625},\"index\":{\"x\":26,\"y\":940.9666748046875,\"w\":27,\"h\":22.800003051757812,\"right\":53,\"bottom\":963.7666778564453,\"left\":26,\"top\":940.9666748046875}}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":59,\"y\":947.566650390625,\"w\":345,\"h\":16.199996948242188,\"right\":404,\"bottom\":963.7666473388672,\"left\":59,\"top\":947.566650390625},\"index\":{\"x\":26,\"y\":940.9666748046875,\"w\":27,\"h\":22.800003051757812,\"right\":53,\"bottom\":963.7666778564453,\"left\":26,\"top\":940.9666748046875},\"visual\":{\"x\":20,\"y\":471.183349609375,\"w\":390,\"h\":497.58331298828125,\"right\":410,\"bottom\":968.7666625976562,\"left\":"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"rtl\",\"storyDir\":\"rtl\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-15 no visible mobile interface text below 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-15 Dari/Pashto mobile sentences are at least 13px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-24 compact menu keeps all six destinations",
+      "ok": true,
+      "detail": "[\"#top\",\"#/find\",\"#/check\",\"#/prepare\",\"#about\",\"#documents-mount\"]"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-17 compact menu links are at least 44px high",
+      "ok": true,
+      "detail": "[[\"#top\",44],[\"#/find\",44],[\"#/check\",44],[\"#/prepare\",44],[\"#about\",44],[\"#documents-mount\",44]]"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-24 compact menu stays inside viewport without overflow",
+      "ok": true,
+      "detail": "{\"panel\":{\"x\":100,\"y\":61,\"width\":320,\"height\":158,\"top\":61,\"right\":420,\"bottom\":219,\"left\":100},\"overflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-17 standalone mobile controls reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"right\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"right\",\"rtl\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"د څېړنې پایلې: ۱۳ · ساتل شوې سرچینې: ۰\",\"dates\":[\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\",\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\",\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\"]}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"14px\",\"lh\":\"26.6px\",\"h\":45},\"option\":{\"fs\":\"16px\",\"lh\":\"28px\"},\"filters\":[{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":316},{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":316},{\"h\":45,\"fs\":14,\"lh\":26.6,\"w\":316}],\"optionSamples\":[{\"text\":\"ټول هېوادونه او سیمې\",\"fs\":16,\"lh\":28},{\"text\":\"افغانستان\",\"fs\":16,\"lh\":28},{\"text\":\"اتریش\",\"fs\":16,\"lh\":28}]}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": "university term check"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "M52-15 prepare page mobile text is at least 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"بورس‌یار\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":623.2833251953125,\"y\":21.300003051757812,\"w\":69,\"h\":26.399993896484375,\"right\":692.2833251953125,\"bottom\":47.69999694824219,\"left\":623.2833251953125,\"top\":21.300003051757812},\"header\":{\"x\":0,\"y\":0,\"w\":768,\"h\":70,\"right\":768,\"bottom\":70,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":623.2833251953125,\"y\":21.300003051757812,\"w\":69,\"h\":26.399993896484375,\"right\":692.2833251953125,\"bottom\":47.69999694824219,\"left\":623.2833251953125,\"top\":21.300003051757812},\"menu\":{\"x\":256.48333740234375,\"y\":12.5,\"w\":44,\"h\":44,\"right\":300.48333740234375,\"bottom\":56.5,\"left\":256.48333740234375,\"top\":12.5},\"account\":{\"x\":184.73333740234375,\"y\":12.5,\"w\":61,\"h\":44,\"right\":245.733337402"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=70"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":117,\"y\":1004.63330078125,\"w\":569,\"h\":16.199996948242188,\"right\":686,\"bottom\":1020.8332977294922,\"left\":117,\"top\":1004.63330078125},\"index\":{\"x\":82,\"y\":998.0333251953125,\"w\":27,\"h\":22.79998779296875,\"right\":109,\"bottom\":1020.8333129882812,\"left\":82,\"top\":998.0333251953125}}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":117,\"y\":1004.63330078125,\"w\":569,\"h\":16.199996948242188,\"right\":686,\"bottom\":1020.8332977294922,\"left\":117,\"top\":1004.63330078125},\"index\":{\"x\":82,\"y\":998.0333251953125,\"w\":27,\"h\":22.79998779296875,\"right\":109,\"bottom\":1020.8333129882812,\"left\":82,\"top\":998.0333251953125},\"visual\":{\"x\":74,\"y\":519.25,\"w\":620,\"h\":505.58331298828125,\"right\":694,\"bottom\":1024.8333129882812,\"left\":74,\"t"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"rtl\",\"storyDir\":\"rtl\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-15 no visible mobile interface text below 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-15 Dari/Pashto mobile sentences are at least 13px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-24 compact menu keeps all six destinations",
+      "ok": true,
+      "detail": "[\"#top\",\"#/find\",\"#/check\",\"#/prepare\",\"#about\",\"#documents-mount\"]"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-17 compact menu links are at least 44px high",
+      "ok": true,
+      "detail": "[[\"#top\",44],[\"#/find\",44],[\"#/check\",44],[\"#/prepare\",44],[\"#about\",44],[\"#documents-mount\",44]]"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-24 compact menu stays inside viewport without overflow",
+      "ok": true,
+      "detail": "{\"panel\":{\"x\":12,\"y\":69,\"width\":320,\"height\":158,\"top\":69,\"right\":332,\"bottom\":227,\"left\":12},\"overflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-17 standalone mobile controls reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"right\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"right\",\"rtl\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"د څېړنې پایلې: ۱۳ · ساتل شوې سرچینې: ۰\",\"dates\":[\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\",\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\",\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\"]}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"15px\",\"lh\":\"28.5px\",\"h\":51},\"option\":{\"fs\":\"16px\",\"lh\":\"28.8px\"},\"filters\":[{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":310},{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":310},{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":633}],\"optionSamples\":[{\"text\":\"ټول هېوادونه او سیمې\",\"fs\":16,\"lh\":28.8},{\"text\":\"افغانستان\",\"fs\":16,\"lh\":28.8},{\"text\":\"اتریش\",\"fs\":16,\"lh\":28.8}]}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": "university term check"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "M52-15 prepare page mobile text is at least 12px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"بورس‌یار\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":869.0499877929688,\"y\":21.300003051757812,\"w\":69,\"h\":26.399993896484375,\"right\":938.0499877929688,\"bottom\":47.69999694824219,\"left\":869.0499877929688,\"top\":21.300003051757812},\"header\":{\"x\":0,\"y\":0,\"w\":1024,\"h\":70,\"right\":1024,\"bottom\":70,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":869.0499877929688,\"y\":21.300003051757812,\"w\":69,\"h\":26.399993896484375,\"right\":938.0499877929688,\"bottom\":47.69999694824219,\"left\":869.0499877929688,\"top\":21.300003051757812},\"menu\":{\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0,\"left\":0,\"top\":0},\"account\":{\"x\":194.96665954589844,\"y\":12.5,\"w\":61,\"h\":44,\"right\":255.96665954589844,\"bottom\":56.5,\"left\":194.96665954589844,\"top\":12.5},\"lan"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=70"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":83.94999694824219,\"y\":622.5999755859375,\"w\":462.6500244140625,\"h\":16.199996948242188,\"right\":546.6000213623047,\"bottom\":638.7999725341797,\"left\":83.94999694824219,\"top\":622.5999755859375},\"index\":{\"x\":48.94999694824219,\"y\":616,\"w\":27,\"h\":22.800003051757812,\"right\":75.94999694824219,\"bottom\":638.8000030517578,\"left\":48.94999694824219,\"top\":616}}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":83.94999694824219,\"y\":622.5999755859375,\"w\":462.6500244140625,\"h\":16.199996948242188,\"right\":546.6000213623047,\"bottom\":638.7999725341797,\"left\":83.94999694824219,\"top\":622.5999755859375},\"index\":{\"x\":48.94999694824219,\"y\":616,\"w\":27,\"h\":22.800003051757812,\"right\":75.94999694824219,\"bottom\":638.8000030517578,\"left\":48.94999694824219,\"top\":616},\"visual\":{\"x\":40.94999694824219,\"y\":13"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"rtl\",\"storyDir\":\"rtl\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"right\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"right\",\"rtl\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"د څېړنې پایلې: ۱۳ · ساتل شوې سرچینې: ۰\",\"dates\":[\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\",\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\",\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\"]}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"15px\",\"lh\":\"28.5px\",\"h\":51},\"option\":{\"fs\":\"16px\",\"lh\":\"28.8px\"},\"filters\":[{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":281},{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":281},{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":281}],\"optionSamples\":[{\"text\":\"ټول هېوادونه او سیمې\",\"fs\":16,\"lh\":28.8},{\"text\":\"افغانستان\",\"fs\":16,\"lh\":28.8},{\"text\":\"اتریش\",\"fs\":16,\"lh\":28.8}]}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": "university term check"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"بورس‌یار\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":1226,\"y\":21.300003051757812,\"w\":69,\"h\":26.399993896484375,\"right\":1295,\"bottom\":47.69999694824219,\"left\":1226,\"top\":21.300003051757812},\"header\":{\"x\":0,\"y\":0,\"w\":1440,\"h\":70,\"right\":1440,\"bottom\":70,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":1226,\"y\":21.300003051757812,\"w\":69,\"h\":26.399993896484375,\"right\":1295,\"bottom\":47.69999694824219,\"left\":1226,\"top\":21.300003051757812},\"menu\":{\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0,\"left\":0,\"top\":0},\"account\":{\"x\":254.01666259765625,\"y\":12.5,\"w\":61,\"h\":44,\"right\":315.01666259765625,\"bottom\":56.5,\"left\":254.01666259765625,\"top\":12.5},\"language\":{\"x\":159,\"y\":11.149993896484375,"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=70"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":143,\"y\":628.0833129882812,\"w\":622.9666748046875,\"h\":16.20001220703125,\"right\":765.9666748046875,\"bottom\":644.2833251953125,\"left\":143,\"top\":628.0833129882812},\"index\":{\"x\":108,\"y\":621.4833374023438,\"w\":27,\"h\":22.800003051757812,\"right\":135,\"bottom\":644.2833404541016,\"left\":108,\"top\":621.4833374023438}}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":143,\"y\":628.0833129882812,\"w\":622.9666748046875,\"h\":16.20001220703125,\"right\":765.9666748046875,\"bottom\":644.2833251953125,\"left\":143,\"top\":628.0833129882812},\"index\":{\"x\":108,\"y\":621.4833374023438,\"w\":27,\"h\":22.800003051757812,\"right\":135,\"bottom\":644.2833404541016,\"left\":108,\"top\":621.4833374023438},\"visual\":{\"x\":100,\"y\":138,\"w\":673.9666748046875,\"h\":510.2833251953125,\"right\":773"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"rtl\",\"storyDir\":\"rtl\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"right\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"right\",\"rtl\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"د څېړنې پایلې: ۱۳ · ساتل شوې سرچینې: ۰\",\"dates\":[\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\",\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\",\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\"]}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"15px\",\"lh\":\"28.5px\",\"h\":51},\"option\":{\"fs\":\"16px\",\"lh\":\"28.8px\"},\"filters\":[{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":343},{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":343},{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":343}],\"optionSamples\":[{\"text\":\"ټول هېوادونه او سیمې\",\"fs\":16,\"lh\":28.8},{\"text\":\"افغانستان\",\"fs\":16,\"lh\":28.8},{\"text\":\"اتریش\",\"fs\":16,\"lh\":28.8}]}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": "university term check"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "home has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "M52-20 brand text is visible and not hidden",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"text\":\"بورس‌یار\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "M52-20 brand stays inside the header and viewport",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":1466,\"y\":21.300003051757812,\"w\":69,\"h\":26.399993896484375,\"right\":1535,\"bottom\":47.69999694824219,\"left\":1466,\"top\":21.300003051757812},\"header\":{\"x\":0,\"y\":0,\"w\":1920,\"h\":70,\"right\":1920,\"bottom\":70,\"left\":0,\"top\":0}}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "M52-20 header controls do not overlap",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":1466,\"y\":21.300003051757812,\"w\":69,\"h\":26.399993896484375,\"right\":1535,\"bottom\":47.69999694824219,\"left\":1466,\"top\":21.300003051757812},\"menu\":{\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0,\"left\":0,\"top\":0},\"account\":{\"x\":494.01666259765625,\"y\":12.5,\"w\":61,\"h\":44,\"right\":555.0166625976562,\"bottom\":56.5,\"left\":494.01666259765625,\"top\":12.5},\"language\":{\"x\":399,\"y\":11.149993896484375,\""
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "M52-20 header stays single-row height",
+      "ok": true,
+      "detail": "height=70"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "M52-02 caption and counter do not overlap",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":383,\"y\":628.0833129882812,\"w\":619.316650390625,\"h\":16.20001220703125,\"right\":1002.316650390625,\"bottom\":644.2833251953125,\"left\":383,\"top\":628.0833129882812},\"index\":{\"x\":348,\"y\":621.4833374023438,\"w\":27,\"h\":22.800003051757812,\"right\":375,\"bottom\":644.2833404541016,\"left\":348,\"top\":621.4833374023438}}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "M52-02 caption and counter stay inside illustration",
+      "ok": true,
+      "detail": "{\"caption\":{\"x\":383,\"y\":628.0833129882812,\"w\":619.316650390625,\"h\":16.20001220703125,\"right\":1002.316650390625,\"bottom\":644.2833251953125,\"left\":383,\"top\":628.0833129882812},\"index\":{\"x\":348,\"y\":621.4833374023438,\"w\":27,\"h\":22.800003051757812,\"right\":375,\"bottom\":644.2833404541016,\"left\":348,\"top\":621.4833374023438},\"visual\":{\"x\":340,\"y\":138,\"w\":670.316650390625,\"h\":510.2833251953125,\"right\":1010."
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "M52-02 RTL illustration counters read right-to-left",
+      "ok": true,
+      "detail": "{\"indexDir\":\"rtl\",\"storyDir\":\"rtl\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "find page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "M52-01 no empty caution bar is rendered",
+      "ok": true,
+      "detail": "{\"empty\":0,\"rendered\":true,\"cards\":13}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "M52-01 genuine warnings remain when present",
+      "ok": true,
+      "detail": "{\"shared\":2,\"perCard\":2}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "M52-12 English titles are isolated LTR and stay inside cards",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"align\":\"right\",\"text\":\"Gates Cambridge Scholarship 2027/28 — fu\",\"fits\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "M52-12 title alignment is consistent on the reading side",
+      "ok": true,
+      "detail": "{\"align\":\"right\",\"rtl\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "M52-13 dates and counts use the page language digits",
+      "ok": true,
+      "detail": "{\"count\":\"د څېړنې پایلې: ۱۳ · ساتل شوې سرچینې: ۰\",\"dates\":[\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\",\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\",\"وروستۍ کتنه: ۲ مرغومی ۱۴۰۵\\nثبت شوې وروستۍ نېټه: نامعلومه؛ له پوهنتون یې تایید کړئ\"]}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "M52-16 selects keep readable non-clipped line height",
+      "ok": true,
+      "detail": "{\"select\":{\"fs\":\"15px\",\"lh\":\"28.5px\",\"h\":51},\"option\":{\"fs\":\"16px\",\"lh\":\"28.8px\"},\"filters\":[{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":343},{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":343},{\"h\":51,\"fs\":15,\"lh\":28.5,\"w\":343}],\"optionSamples\":[{\"text\":\"ټول هېوادونه او سیمې\",\"fs\":16,\"lh\":28.8},{\"text\":\"افغانستان\",\"fs\":16,\"lh\":28.8},{\"text\":\"اتریش\",\"fs\":16,\"lh\":28.8}]}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "M52-18 public copy avoids unnecessary technical terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "M52-06 terminology uses university words",
+      "ok": true,
+      "detail": "university term check"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "prepare page has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 1152,
+      "item": "reflow 1440@125% has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":163.03334045410156,\"brandVisible\":true,\"cta\":{\"w\":236.3333282470703,\"h\":50,\"left\":46.06666564941406,\"right\":282.3999938964844}}"
+    },
+    {
+      "lang": "en",
+      "width": 1152,
+      "item": "reflow 1440@125% keeps brand and primary action visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":163.03334045410156,\"brandVisible\":true,\"cta\":{\"w\":236.3333282470703,\"h\":50,\"left\":46.06666564941406,\"right\":282.3999938964844}}"
+    },
+    {
+      "lang": "en",
+      "width": 312,
+      "item": "reflow 390@125% has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":95,\"brandVisible\":true,\"cta\":{\"w\":272,\"h\":46,\"left\":20,\"right\":292}}"
+    },
+    {
+      "lang": "en",
+      "width": 960,
+      "item": "reflow 1440@150% has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":155.36666870117188,\"brandVisible\":true,\"cta\":{\"w\":236.33334350585938,\"h\":50,\"left\":38.399993896484375,\"right\":274.73333740234375}}"
+    },
+    {
+      "lang": "en",
+      "width": 960,
+      "item": "reflow 1440@150% keeps brand and primary action visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":155.36666870117188,\"brandVisible\":true,\"cta\":{\"w\":236.33334350585938,\"h\":50,\"left\":38.399993896484375,\"right\":274.73333740234375}}"
+    },
+    {
+      "lang": "en",
+      "width": 280,
+      "item": "reflow 390@150% has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":95,\"brandVisible\":true,\"cta\":{\"w\":240,\"h\":46,\"left\":20,\"right\":260}}"
+    },
+    {
+      "lang": "en",
+      "width": 720,
+      "item": "reflow 1440@200% has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":145.76666259765625,\"brandVisible\":true,\"cta\":{\"w\":236.3333282470703,\"h\":46,\"left\":28.800003051757812,\"right\":265.1333312988281}}"
+    },
+    {
+      "lang": "en",
+      "width": 720,
+      "item": "reflow 1440@200% keeps brand and primary action visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":145.76666259765625,\"brandVisible\":true,\"cta\":{\"w\":236.3333282470703,\"h\":46,\"left\":28.800003051757812,\"right\":265.1333312988281}}"
+    },
+    {
+      "lang": "en",
+      "width": 280,
+      "item": "reflow 390@200% has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":95,\"brandVisible\":true,\"cta\":{\"w\":240,\"h\":46,\"left\":20,\"right\":260}}"
+    },
+    {
+      "lang": "fa",
+      "width": 1152,
+      "item": "reflow 1440@125% has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":1105.933349609375,\"brandVisible\":true,\"cta\":{\"w\":163,\"h\":50,\"left\":942.933349609375,\"right\":1105.933349609375}}"
+    },
+    {
+      "lang": "fa",
+      "width": 1152,
+      "item": "reflow 1440@125% keeps brand and primary action visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":1105.933349609375,\"brandVisible\":true,\"cta\":{\"w\":163,\"h\":50,\"left\":942.933349609375,\"right\":1105.933349609375}}"
+    },
+    {
+      "lang": "fa",
+      "width": 312,
+      "item": "reflow 390@125% has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":302,\"brandVisible\":true,\"cta\":{\"w\":272,\"h\":46,\"left\":20,\"right\":292}}"
+    },
+    {
+      "lang": "fa",
+      "width": 960,
+      "item": "reflow 1440@150% has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":921.5999755859375,\"brandVisible\":true,\"cta\":{\"w\":163,\"h\":50,\"left\":758.5999755859375,\"right\":921.5999755859375}}"
+    },
+    {
+      "lang": "fa",
+      "width": 960,
+      "item": "reflow 1440@150% keeps brand and primary action visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":921.5999755859375,\"brandVisible\":true,\"cta\":{\"w\":163,\"h\":50,\"left\":758.5999755859375,\"right\":921.5999755859375}}"
+    },
+    {
+      "lang": "fa",
+      "width": 280,
+      "item": "reflow 390@150% has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":270,\"brandVisible\":true,\"cta\":{\"w\":240,\"h\":46,\"left\":20,\"right\":260}}"
+    },
+    {
+      "lang": "fa",
+      "width": 720,
+      "item": "reflow 1440@200% has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":691.2000122070312,\"brandVisible\":true,\"cta\":{\"w\":163,\"h\":46,\"left\":528.2000122070312,\"right\":691.2000122070312}}"
+    },
+    {
+      "lang": "fa",
+      "width": 720,
+      "item": "reflow 1440@200% keeps brand and primary action visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":691.2000122070312,\"brandVisible\":true,\"cta\":{\"w\":163,\"h\":46,\"left\":528.2000122070312,\"right\":691.2000122070312}}"
+    },
+    {
+      "lang": "fa",
+      "width": 280,
+      "item": "reflow 390@200% has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":270,\"brandVisible\":true,\"cta\":{\"w\":240,\"h\":46,\"left\":20,\"right\":260}}"
+    },
+    {
+      "lang": "ps",
+      "width": 1152,
+      "item": "reflow 1440@125% has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":1105.933349609375,\"brandVisible\":true,\"cta\":{\"w\":181,\"h\":50,\"left\":924.933349609375,\"right\":1105.933349609375}}"
+    },
+    {
+      "lang": "ps",
+      "width": 1152,
+      "item": "reflow 1440@125% keeps brand and primary action visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":1105.933349609375,\"brandVisible\":true,\"cta\":{\"w\":181,\"h\":50,\"left\":924.933349609375,\"right\":1105.933349609375}}"
+    },
+    {
+      "lang": "ps",
+      "width": 312,
+      "item": "reflow 390@125% has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":302,\"brandVisible\":true,\"cta\":{\"w\":272,\"h\":46,\"left\":20,\"right\":292}}"
+    },
+    {
+      "lang": "ps",
+      "width": 960,
+      "item": "reflow 1440@150% has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":921.5999755859375,\"brandVisible\":true,\"cta\":{\"w\":181,\"h\":50,\"left\":740.5999755859375,\"right\":921.5999755859375}}"
+    },
+    {
+      "lang": "ps",
+      "width": 960,
+      "item": "reflow 1440@150% keeps brand and primary action visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":921.5999755859375,\"brandVisible\":true,\"cta\":{\"w\":181,\"h\":50,\"left\":740.5999755859375,\"right\":921.5999755859375}}"
+    },
+    {
+      "lang": "ps",
+      "width": 280,
+      "item": "reflow 390@150% has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":270,\"brandVisible\":true,\"cta\":{\"w\":240,\"h\":46,\"left\":20,\"right\":260}}"
+    },
+    {
+      "lang": "ps",
+      "width": 720,
+      "item": "reflow 1440@200% has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":691.2000122070312,\"brandVisible\":true,\"cta\":{\"w\":181,\"h\":46,\"left\":510.20001220703125,\"right\":691.2000122070312}}"
+    },
+    {
+      "lang": "ps",
+      "width": 720,
+      "item": "reflow 1440@200% keeps brand and primary action visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":691.2000122070312,\"brandVisible\":true,\"cta\":{\"w\":181,\"h\":46,\"left\":510.20001220703125,\"right\":691.2000122070312}}"
+    },
+    {
+      "lang": "ps",
+      "width": 280,
+      "item": "reflow 390@200% has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"logoRight\":270,\"brandVisible\":true,\"cta\":{\"w\":240,\"h\":46,\"left\":20,\"right\":260}}"
+    }
+  ]
+}

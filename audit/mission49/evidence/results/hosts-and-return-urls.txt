@@ -1,0 +1,28 @@
+"https://bursyar.vercel.app" -> {"url":"https://bursyar.vercel.app/#dashboard/account"}
+"https://staging.borsiyeh.com" -> {"url":"https://staging.borsiyeh.com/#dashboard/account"}
+"https://BURSYAR.vercel.app" -> {"url":"https://bursyar.vercel.app/#dashboard/account"}
+"http://bursyar.vercel.app" -> undefined
+"https://evil.com" -> undefined
+"https://bursyar.vercel.app.evil.com" -> undefined
+"https://user:p@bursyar.vercel.app" -> undefined
+"https://bursyar.vercel.app@evil.com" -> undefined
+"https://bursyar-git-x.vercel.app" -> undefined
+"https://bursyar.vercel.app:8443" -> {"url":"https://bursyar.vercel.app:8443/#dashboard/account"}
+"https://xn--bursyr-3ya.vercel.app" -> undefined
+"javascript:alert(1)" -> undefined
+"null" -> undefined
+"" -> undefined
+"https://bursyar.vercel.app./" -> undefined
+"http://localhost:5173" -> undefined
+(unset: today) bursyar.vercel.app authDomain= p.firebaseapp.com
+(unset: today) staging.borsiyeh.com authDomain= p.firebaseapp.com
+(unset: today) bursyar-abc.vercel.app authDomain= p.firebaseapp.com
+(unset: today) evil.com authDomain= p.firebaseapp.com
+staging bursyar.vercel.app authDomain= bursyar.vercel.app
+staging staging.borsiyeh.com authDomain= staging.borsiyeh.com
+staging bursyar-abc.vercel.app authDomain= null
+staging evil.com authDomain= null
+production bursyar.vercel.app authDomain= bursyar.vercel.app
+production staging.borsiyeh.com authDomain= null
+production bursyar-abc.vercel.app authDomain= null
+production evil.com authDomain= null

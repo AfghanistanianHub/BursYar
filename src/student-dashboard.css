@@ -28,7 +28,7 @@ html[lang="ps"] #student-dashboard { --font-ui: var(--font-ps); }
   padding: 11px 14px;
   color: var(--ink);
   background-color: var(--surface);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-line);
   border-radius: var(--r-sm);
   font: inherit;
   font-size: var(--text-small);
@@ -56,6 +56,10 @@ html[dir="rtl"] #student-dashboard select:not([multiple]) { background-position:
   border-color: var(--navy-2);
   box-shadow: 0 0 0 3px rgba(29, 58, 87, .14);
   background-color: #fff;
+}
+/* Forced colours drop shadows, so the ring above needs a real outline there. */
+@media (forced-colors: active) {
+  #student-dashboard :is(input, select, textarea):is(:focus, :focus-visible) { outline: 3px solid CanvasText; outline-offset: 2px; }
 }
 #student-dashboard label { font-size: var(--text-caption); font-weight: 600; color: var(--ink-2); }
 #student-dashboard label:has(> input[type="checkbox"], > input[type="radio"]) { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; color: var(--muted); line-height: 1.5; }
@@ -587,7 +591,7 @@ html[lang="fa"] .verification-center h3, html[lang="ps"] .verification-center h3
 .privacy-block-danger { border-inline-start: 4px solid var(--bad); }
 .account-name-form { display: grid; gap: 8px; max-inline-size: 28rem; }
 .account-name-form label { font-weight: 600; }
-.account-name-form input { min-block-size: 44px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font: inherit; }
+.account-name-form input { min-block-size: 44px; padding: 8px 12px; border: 1px solid var(--control-line); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font: inherit; }
 .account-name-form .dashboard-action { justify-self: start; }
 .account-methods { display: grid; grid-template-columns: max-content 1fr; gap: 6px var(--s4); margin: 0; }
 .account-methods > div { display: contents; }
@@ -975,7 +979,7 @@ html[dir="rtl"] .journey-review-case { padding: 18px 0 18px 18px; }
 .journey-review-task > button { grid-column: 1 / -1; justify-self: start; }
 .journey-review-callout, .journey-review-note { margin: 0; padding: 12px 14px; border-inline-start: 3px solid var(--navy-2); background: var(--paper-2); color: var(--ink); font-size: var(--text-caption); line-height: 1.65; }
 .journey-review-panel label { font-size: var(--text-caption); font-weight: 600; }
-.journey-review-panel input { max-inline-size: 100%; min-block-size: 44px; padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--text-caption); }
+.journey-review-panel input { max-inline-size: 100%; min-block-size: 44px; padding: 9px 12px; border: 1px solid var(--control-line); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--text-caption); }
 .journey-review-panel input:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 2px; }
 .journey-review-panel input[aria-invalid="true"] { border-color: var(--bad); }
 .journey-review-message { min-block-size: 1.5em; margin: 0; color: var(--muted); font-size: var(--text-caption); line-height: 1.6; }
@@ -1105,3 +1109,8 @@ html[dir="rtl"] #student-dashboard #dashboard-language { background-position: le
   #student-dashboard .dashboard-leads { grid-template-columns: minmax(0, 1fr); }
   #student-dashboard .dashboard-privacy .privacy-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Policy links in account settings */
+#student-dashboard .dashboard-legal h2 { margin: 0 0 var(--s2); font-size: var(--text-h3); }
+#student-dashboard .dashboard-legal ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 var(--s5); }
+#student-dashboard .dashboard-legal a { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--navy-2); font-size: var(--text-small); text-underline-offset: 4px; }

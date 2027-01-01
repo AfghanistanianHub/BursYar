@@ -1,0 +1,178 @@
+/* Mission 52B dashboard fixes (M52-11, M52-12, M52-15, M52-17, M52-22, M52-23).
+   Loaded after student-dashboard.css and the workspace refinements so these
+   rules only raise the accessibility floor and fix wrapping. No colour,
+   typography family or layout direction changes. */
+
+/* M52-15: the smallest dashboard text token is 11px. Raise it to 12px for
+   English and 13px for Persian/Pashto. */
+#student-dashboard { --text-micro: 0.75rem; }
+html:is([lang="fa"], [lang="ps"]) #student-dashboard { --text-micro: 0.8125rem; }
+#student-dashboard .dashboard-nav-link { font-size: max(0.75rem, 12px); }
+html:is([lang="fa"], [lang="ps"]) #student-dashboard .dashboard-nav-link { font-size: 0.875rem; }
+/* Borrowed assessment tools keep their public styles; their 12px result line is
+   below the Persian/Pashto sentence floor for students reading RTL. */
+html:is([lang="fa"], [lang="ps"]) #student-dashboard #eligibility-details > li > p:first-child { font-size: 13px; }
+
+/* M52-11: deadline labels and their source notes wrap as whole phrases and
+   never clip inside a pill, card or narrow RTL column. */
+#student-dashboard .dashboard-tag {
+  max-inline-size: 100%;
+  block-size: auto;
+  min-block-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  text-align: start;
+}
+#student-dashboard .dashboard-deadline-tag {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6px;
+  row-gap: 2px;
+  padding-block: 4px;
+}
+#student-dashboard .dashboard-deadline-tag time {
+  white-space: nowrap;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+#student-dashboard .dashboard-deadline-note {
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#student-dashboard .dashboard-plan-deadline-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-inline-size: 0;
+}
+#student-dashboard .dashboard-plan-deadline-value time {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+#student-dashboard .dashboard-plan-deadline-kind {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#student-dashboard .dashboard-plan-deadline-value .dashboard-plan-source {
+  flex: 0 0 auto;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#student-dashboard :is(.dashboard-plan-field-title, .dashboard-plan-field > label, .dashboard-plan-field-note, .dashboard-plan-evidence, .dashboard-plan-guidance-need) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+#student-dashboard .dashboard-plan-field-title,
+#student-dashboard .dashboard-plan-field > label {
+  line-height: 1.5;
+}
+
+/* Keep every card child inside its column at 320px and under text reflow. */
+#student-dashboard :is(.dashboard-plan-card, .dashboard-plan-barriers > li, .dashboard-plan-guidance-list > li, .dashboard-lead, .dashboard-step, .dashboard-plan-manage > *) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+#student-dashboard .dashboard-plan-meta,
+#student-dashboard .dashboard-plan-tags,
+#student-dashboard .dashboard-lead-tags {
+  min-inline-size: 0;
+  row-gap: 6px;
+}
+
+/* M52-22: each application-plan task gets an evidence-specific heading. */
+#student-dashboard .dashboard-plan-task-heading {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+html:is([lang="fa"], [lang="ps"]) #student-dashboard .dashboard-plan-task-heading {
+  font-size: 0.875rem;
+}
+
+/* M52-12: English scholarship titles keep one LTR, start-aligned presentation
+   on RTL pages, including long unbroken words and punctuation. */
+#student-dashboard .dashboard-scholarship-title {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: start;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+#student-dashboard .dashboard-lead h3.dashboard-scholarship-title,
+#student-dashboard .dashboard-plan-head h3.dashboard-scholarship-title,
+#student-dashboard .dashboard-saved-list .dashboard-scholarship-title {
+  margin-inline: 0;
+  max-inline-size: 100%;
+}
+
+/* M52-23: email addresses stay LTR and wrap at any character in RTL. */
+#student-dashboard .account-email,
+#student-dashboard .account-email bdi,
+#student-dashboard .bx-account-identity,
+#student-dashboard .dashboard-account #account-controls p,
+#student-dashboard [data-account-security] p {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+#student-dashboard .account-email bdi {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+#student-dashboard .dashboard-account {
+  max-inline-size: min(100%, 100vw);
+}
+
+/* M52-17: standalone controls reach the 44px mobile target. Inline prose links
+   stay inline; action links, buttons, fields and disclosure summaries grow. */
+@media (max-width: 760px), (pointer: coarse) {
+  #student-dashboard :is(
+    button,
+    select,
+    input:not([type="checkbox"]):not([type="radio"]),
+    textarea,
+    .dashboard-action,
+    .dashboard-plan-recheck,
+    .dashboard-plan-remove,
+    .dashboard-plan-note-remove,
+    .dashboard-plan-step,
+    .dashboard-plan-action-evidence > summary,
+    .dashboard-plan-scope > summary,
+    .dashboard-plan-history > summary,
+    .dashboard-plan-task-edit summary,
+    .dashboard-text-link,
+    .dashboard-lead-source,
+    .dashboard-legal a
+  ) {
+    min-block-size: 44px;
+  }
+  #student-dashboard :is(.dashboard-text-link, .dashboard-lead-source, .dashboard-legal a) {
+    display: inline-flex;
+    align-items: center;
+  }
+  #student-dashboard .dashboard-plan-note-remove {
+    padding-block: 10px;
+  }
+  #student-dashboard .dashboard-plan-step input {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+}

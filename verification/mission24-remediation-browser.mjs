@@ -44,7 +44,7 @@ const api=createInferenceServer({
  projectId:'demo-bursyar',origin,documents,
  quota:{reserve(){throw Error('Inference forbidden in Mission 24 PDF UI check');}},
  infer:async()=>{throw Error('Inference forbidden in Mission 24 PDF UI check');},
- verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true})
+ verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}})
 });
 await new Promise(resolve=>api.listen(0,'127.0.0.1',resolve));
 const apiUrl=`http://127.0.0.1:${api.address().port}`;
@@ -56,7 +56,7 @@ export async function signOut(){current=null;for(const listener of listeners)lis
 export async function onAuthChange(callback){listeners.add(callback);setTimeout(()=>callback(current),0);return ()=>listeners.delete(callback);}
 export async function getInferenceToken(){if(current)return current.uid;throw Object.assign(Error('Sign in required'),{code:'signInRequired'});}
 export async function accountAction(){throw Error();}export async function currentAccount(){return null;}
-export async function getAccountCapability(){return current?{authenticated:true,enrolled:true,enrollment:'enrolled'}:{authenticated:false,enrolled:false,enrollment:'closed_pilot'};}
+export async function recheckIdentity(){return null;} export function identityEndsSession(){return false;} export async function getAccountCapability(){return current?{authenticated:true,enrolled:true,enrollment:'enrolled'}:{authenticated:false,enrolled:false,enrollment:'closed_pilot'};}
 `;
 const cases=[];const ok=(id,detail)=>{cases.push({id,status:'pass',detail});console.log(`PASS ${id} — ${detail}`);};
 let browser;
@@ -69,6 +69,7 @@ try{
   const context=await browser.newContext({viewport:{width:1280,height:900}});
   contexts.push(context);
   const page=await context.newPage();
+  await context.addInitScript(()=>{try{localStorage.setItem('bursyar-document-advanced','open');}catch{}});
   await page.route('**/src/auth.js',route=>route.fulfill({contentType:'text/javascript',body:authMock(uid)}));
   await page.route('**/api/**',async route=>{
    const request=route.request();
@@ -226,14 +227,15 @@ try{
   await expect(cancel).toBeEnabled();
   await shot(page,'m24-pdf-progress-cancel');
   await cancel.click();
-  await expect(page.locator('#documents > [role=status]')).toHaveText('Extraction cancelled. Nothing was saved.',{timeout:10000});
+  await expect(page.locator('#documents > [role=status]')).toHaveText('Reading stopped. The pages already read are below, and nothing is saved yet. Pages not read: 9.',{timeout:10000});
   await expect(progress).toBeHidden();
   await expect(cancel).toBeHidden();
-  await expect(page.locator('.document-extraction-preview')).toBeHidden();
+  // Mission 40: the finished pages stay on screen for review. Nothing is saved.
+  await expect(page.locator('.document-extraction-preview')).toBeVisible();
   await expect(page.locator('#documents')).not.toHaveAttribute('aria-busy','true');
   assert.equal(writes,writesBefore,'cancelled extraction wrote nothing');
   await shot(page,'m24-pdf-cancelled');
-  ok('progress-and-cancellation','sparse selection 2, 8, 9 reported document pages 2 and 8 of 10; progress bar max/value matched; cancel button stayed enabled; cancellation stopped extraction, hid controls and wrote nothing');
+  ok('progress-and-cancellation','sparse selection 2, 8, 9 reported document pages 2 and 8 of 10; progress bar max/value matched; cancel button stayed enabled; cancellation stopped extraction, hid controls, kept the finished pages for review, listed page 9 as unread and wrote nothing');
  }
 
  // E. Honest guidance when the live backend still enforces the old 12 KB limit.

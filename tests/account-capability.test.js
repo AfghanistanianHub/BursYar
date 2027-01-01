@@ -18,7 +18,7 @@ function fixture(){
    if(!token||token==='revoked')throw Error('no account');
    // 'alice' carries the closed-pilot claim; 'unlisted' is a valid signed-in
    // Google account that no operator has enrolled yet.
-   return {uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:token!=='unlisted'};
+   return {uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:token!=='unlisted',email_verified:true,firebase:{sign_in_provider:'google.com'}};
   }
  });
  return {dir,documents,server};
@@ -84,7 +84,7 @@ test('a single verification request can be read by its owner and not by another 
   projectId:'demo-bursyar',origin,documents,verifications,
   quota:{reserve(){throw Error('unused');}},
   infer:async()=>{throw Error('unused');},
-  verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true})
+  verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}})
  });
  const base=await listen(withWorkflow);
  try{

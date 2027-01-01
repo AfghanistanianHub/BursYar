@@ -1,0 +1,3250 @@
+{
+  "mission": "52B-final",
+  "browser": "firefox",
+  "date": "2026-12-28T08:28:57.274Z",
+  "base": "http://127.0.0.1:42877/",
+  "fontGate": "WOFF2 requests held until the shell rendered with fallback fonts, then released",
+  "widths": [
+    320,
+    360,
+    390,
+    430,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "languages": [
+    "en",
+    "fa",
+    "ps"
+  ],
+  "layoutShiftApiSupported": false,
+  "metricFallbackSupported": false,
+  "metricFallbackProbe": {
+    "supported": false,
+    "ratio": 0.984,
+    "note": "engine ignores size-adjust on local() fallback faces"
+  },
+  "fontSwapVerification": {
+    "clsApi": "unavailable in this engine (geometry diff used)",
+    "metricFallbackGeometry": "NOT VERIFIED (engine ignores size-adjust on local() fallback faces)"
+  },
+  "thresholds": {
+    "cls": 0.1,
+    "verticalShiftPx": 32,
+    "horizontalDriftPx": 40,
+    "pageHeightPx": 250
+  },
+  "total": 84,
+  "passed": 84,
+  "failed": 0,
+  "conclusions": [
+    {
+      "lang": "en",
+      "width": 320,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 8,
+        "maxY": 31.3,
+        "maxW": 17,
+        "maxH": 31.2,
+        "maxMove": 31.3,
+        "heightDelta": -340,
+        "footerDy": -303.7,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": -31.2,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": -31.3,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 0,
+            "dy": -31.2,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 0,
+            "dy": -31.2,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": -31.2,
+            "dw": 0,
+            "dh": -19.8,
+            "inFirstViewport": false
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 0,
+            "dy": -31.3,
+            "dw": -17,
+            "dh": 0.1,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 8,
+            "dy": 0,
+            "dw": -8,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 0,
+            "dy": -303.7,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 8,
+        "maxY": 51.1,
+        "maxW": 17,
+        "maxH": 31.2,
+        "maxMove": 51.1,
+        "heightDelta": -208,
+        "footerDy": -208.4,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": -19.8,
+            "dw": 0,
+            "dh": -31.2,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": -51.1,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 0,
+            "dy": -51.1,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 0,
+            "dy": -51.1,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": -51.1,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": false
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 0,
+            "dy": -51.1,
+            "dw": -17,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 8,
+            "dy": 0,
+            "dw": -8,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 0,
+            "dy": -208.4,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 6,
+        "maxY": 62.8,
+        "maxW": 17,
+        "maxH": 33.2,
+        "maxMove": 62.8,
+        "heightDelta": -277,
+        "footerDy": -277.5,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": -33.2,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": -33.2,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 0,
+            "dy": -33.2,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 0,
+            "dy": -33.2,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": -33.2,
+            "dw": 0,
+            "dh": -29.6,
+            "inFirstViewport": false
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 0,
+            "dy": -62.8,
+            "dw": -17,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 6,
+            "dy": 0,
+            "dw": -6,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 0,
+            "dy": -277.5,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 6,
+        "maxY": 36.6,
+        "maxW": 17,
+        "maxH": 36.6,
+        "maxMove": 36.6,
+        "heightDelta": -219,
+        "footerDy": -219.1,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": -36.6,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": -36.5,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 0,
+            "dy": -36.6,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 0,
+            "dy": -36.6,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": -36.5,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": false
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 0,
+            "dy": -36.6,
+            "dw": -17,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 6,
+            "dy": 0,
+            "dw": -6,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 0,
+            "dy": -219.1,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 25,
+        "maxY": 70.5,
+        "maxW": 55,
+        "maxH": 41.7,
+        "maxMove": 70.5,
+        "heightDelta": -220,
+        "footerDy": -220.2,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": -41.7,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": -41.6,
+            "dw": 0,
+            "dh": -28.9,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 0,
+            "dy": -70.5,
+            "dw": -55,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 0,
+            "dy": -70.5,
+            "dw": -19,
+            "dh": 0.1,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": -70.5,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": false
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 0,
+            "dy": -70.5,
+            "dw": -17,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 25,
+            "dy": 0,
+            "dw": -25,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 0,
+            "dy": -220.2,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 64,
+        "maxY": 0,
+        "maxW": 39,
+        "maxH": 0,
+        "maxMove": 64,
+        "heightDelta": -194,
+        "footerDy": -173,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 0,
+            "dy": 0,
+            "dw": -17,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".editorial-nav",
+            "dx": 64,
+            "dy": 0,
+            "dw": -39,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 25,
+            "dy": 0,
+            "dw": -25,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 0,
+            "dy": -173,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 64,
+        "maxY": 14.4,
+        "maxW": 55,
+        "maxH": 28.9,
+        "maxMove": 64,
+        "heightDelta": -43,
+        "footerDy": -21.4,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 14.4,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": 14.4,
+            "dw": 0,
+            "dh": -28.9,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 0,
+            "dy": -14.4,
+            "dw": -55,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 0,
+            "dy": -14.4,
+            "dw": -19,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 0,
+            "dy": 0,
+            "dw": -17,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".editorial-nav",
+            "dx": 64,
+            "dy": 0,
+            "dw": -39,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 25,
+            "dy": 0,
+            "dw": -25,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 0,
+            "dy": -21.4,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 64,
+        "maxY": 14.4,
+        "maxW": 55,
+        "maxH": 28.9,
+        "maxMove": 64,
+        "heightDelta": -42,
+        "footerDy": -21.4,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 14.4,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": 14.4,
+            "dw": 0,
+            "dh": -28.9,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 0,
+            "dy": -14.4,
+            "dw": -55,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 0,
+            "dy": -14.4,
+            "dw": -19,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 0,
+            "dy": 0,
+            "dw": -17,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".editorial-nav",
+            "dx": 64,
+            "dy": 0,
+            "dw": -39,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 25,
+            "dy": 0,
+            "dw": -25,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 0,
+            "dy": -21.4,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 11,
+        "maxY": 58.6,
+        "maxW": 11,
+        "maxH": 24.8,
+        "maxMove": 58.6,
+        "heightDelta": -276,
+        "footerDy": -271.2,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": -24.8,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 0,
+            "dy": -24.8,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 0,
+            "dy": -24.8,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": -24.8,
+            "dw": 0,
+            "dh": -55.9,
+            "inFirstViewport": false
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 11,
+            "dy": -58.6,
+            "dw": -11,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 0,
+            "dy": 0,
+            "dw": -10,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 28,
+            "dy": -271.2,
+            "dw": -28,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 11,
+        "maxY": 0,
+        "maxW": 11,
+        "maxH": 0,
+        "maxMove": 11,
+        "heightDelta": -336,
+        "footerDy": -331.6,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": false
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 11,
+            "dy": 0,
+            "dw": -11,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 0,
+            "dy": 0,
+            "dw": -10,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 36,
+            "dy": -331.6,
+            "dw": -36,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 11,
+        "maxY": 0,
+        "maxW": 11,
+        "maxH": 0,
+        "maxMove": 11,
+        "heightDelta": -227,
+        "footerDy": -207.9,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": false
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 11,
+            "dy": 0,
+            "dw": -11,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 0,
+            "dy": 0,
+            "dw": -8,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 36,
+            "dy": -207.9,
+            "dw": -36,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 20,
+        "maxY": 24.7,
+        "maxW": 20,
+        "maxH": 24.7,
+        "maxMove": 24.7,
+        "heightDelta": -249,
+        "footerDy": -244.4,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 20,
+            "dy": 0,
+            "dw": -20,
+            "dh": -24.7,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": -24.7,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": false
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 11,
+            "dy": -24.7,
+            "dw": -11,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 0,
+            "dy": 0,
+            "dw": -8,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 36,
+            "dy": -244.4,
+            "dw": -36,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 50,
+        "maxY": 0,
+        "maxW": 50,
+        "maxH": 0,
+        "maxMove": 50,
+        "heightDelta": -79,
+        "footerDy": -79.2,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 50,
+            "dy": 0,
+            "dw": -50,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 44,
+            "dy": 0,
+            "dw": -44,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": false
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 11,
+            "dy": 0,
+            "dw": -11,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 0,
+            "dy": 0,
+            "dw": -24,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 36,
+            "dy": -79.2,
+            "dw": -36,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 50,
+        "maxY": 46.9,
+        "maxW": 64,
+        "maxH": 69.1,
+        "maxMove": 69.1,
+        "heightDelta": -144,
+        "footerDy": -143.6,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 46.9,
+            "dw": 0,
+            "dh": -69.1,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": -22.2,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 50,
+            "dy": -22.2,
+            "dw": -50,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 17.5,
+            "dy": -22.2,
+            "dw": -17.5,
+            "dh": -24.7,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 11,
+            "dy": 0,
+            "dw": -11,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".editorial-nav",
+            "dx": -24,
+            "dy": 0,
+            "dw": -64,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 0,
+            "dy": 0,
+            "dw": -24,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 28.2,
+            "dy": -143.6,
+            "dw": -28.2,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 50,
+        "maxY": 46.7,
+        "maxW": 64,
+        "maxH": 91.8,
+        "maxMove": 91.8,
+        "heightDelta": -26,
+        "footerDy": -26.2,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 45.1,
+            "dw": 0,
+            "dh": -91.8,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": -46.7,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 50,
+            "dy": -46.7,
+            "dw": -50,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 44,
+            "dy": -46.7,
+            "dw": -44,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": -0.8,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 11,
+            "dy": -0.8,
+            "dw": -11,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".editorial-nav",
+            "dx": -24,
+            "dy": 0,
+            "dw": -64,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 0,
+            "dy": 0,
+            "dw": -24,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 36,
+            "dy": -26.2,
+            "dw": -36,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 50,
+        "maxY": 46.7,
+        "maxW": 64,
+        "maxH": 91.8,
+        "maxMove": 91.8,
+        "heightDelta": -27,
+        "footerDy": -26.2,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 45.1,
+            "dw": 0,
+            "dh": -91.8,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": -46.7,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 50,
+            "dy": -46.7,
+            "dw": -50,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 44,
+            "dy": -46.7,
+            "dw": -44,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": -0.8,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 11,
+            "dy": -0.8,
+            "dw": -11,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".editorial-nav",
+            "dx": -24,
+            "dy": 0,
+            "dw": -64,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 0,
+            "dy": 0,
+            "dw": -24,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 36,
+            "dy": -26.2,
+            "dw": -36,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 32,
+        "maxY": 58.5,
+        "maxW": 32,
+        "maxH": 24.8,
+        "maxMove": 58.5,
+        "heightDelta": -654,
+        "footerDy": -645.5,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": -24.8,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 0,
+            "dy": -24.8,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 0,
+            "dy": -24.8,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": -24.8,
+            "dw": 0,
+            "dh": -55.9,
+            "inFirstViewport": false
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 32,
+            "dy": -58.5,
+            "dw": -32,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 0,
+            "dy": 0,
+            "dw": -10,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 28,
+            "dy": -645.5,
+            "dw": -28,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 32,
+        "maxY": 0,
+        "maxW": 32,
+        "maxH": 0,
+        "maxMove": 32,
+        "heightDelta": -371,
+        "footerDy": -352.4,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": false
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 32,
+            "dy": 0,
+            "dw": -32,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 0,
+            "dy": 0,
+            "dw": -10,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 36,
+            "dy": -352.4,
+            "dw": -36,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 32,
+        "maxY": 0,
+        "maxW": 32,
+        "maxH": 0,
+        "maxMove": 32,
+        "heightDelta": -342,
+        "footerDy": -341.9,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": false
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 32,
+            "dy": 0,
+            "dw": -32,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 0,
+            "dy": 0,
+            "dw": -8,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 36,
+            "dy": -341.9,
+            "dw": -36,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 32,
+        "maxY": 21.6,
+        "maxW": 32,
+        "maxH": 21.6,
+        "maxMove": 32,
+        "heightDelta": -392,
+        "footerDy": -368.6,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 29,
+            "dy": 0,
+            "dw": -29,
+            "dh": -21.6,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": -21.6,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": false
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 32,
+            "dy": -21.6,
+            "dw": -32,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 0,
+            "dy": 0,
+            "dw": -8,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 36,
+            "dy": -368.6,
+            "dw": -36,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 80,
+        "maxY": 0,
+        "maxW": 80,
+        "maxH": 0,
+        "maxMove": 80,
+        "heightDelta": -185,
+        "footerDy": -184.6,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 80,
+            "dy": 0,
+            "dw": -80,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 52,
+            "dy": 0,
+            "dw": -52,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": false
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 32,
+            "dy": 0,
+            "dw": -32,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 0,
+            "dy": 0,
+            "dw": -25,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 36,
+            "dy": -184.6,
+            "dw": -36,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 80,
+        "maxY": 45.3,
+        "maxW": 87,
+        "maxH": 69.2,
+        "maxMove": 87,
+        "heightDelta": -309,
+        "footerDy": -309.5,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 45.3,
+            "dw": 0,
+            "dh": -69.2,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": -23.8,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 80,
+            "dy": -23.8,
+            "dw": -80,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 26.5,
+            "dy": -23.8,
+            "dw": -26.5,
+            "dh": -21.6,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 32,
+            "dy": 0,
+            "dw": -32,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".editorial-nav",
+            "dx": -25,
+            "dy": 0,
+            "dw": -87,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 0,
+            "dy": 0,
+            "dw": -25,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 28.2,
+            "dy": -309.5,
+            "dw": -28.2,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 80,
+        "maxY": 45.9,
+        "maxW": 87,
+        "maxH": 91.8,
+        "maxMove": 91.8,
+        "heightDelta": -136,
+        "footerDy": -136.5,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 45.9,
+            "dw": 0,
+            "dh": -91.8,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": -45.9,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 80,
+            "dy": -45.9,
+            "dw": -80,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 52,
+            "dy": -45.9,
+            "dw": -52,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 32,
+            "dy": 0,
+            "dw": -32,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".editorial-nav",
+            "dx": -25,
+            "dy": 0,
+            "dw": -87,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 0,
+            "dy": 0,
+            "dw": -25,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 36,
+            "dy": -136.5,
+            "dw": -36,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "mode": "slow-font-swap",
+      "fontGate": "held until shell rendered",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": false,
+      "limitation": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+      "cls": 0,
+      "entries": [],
+      "geometry": {
+        "verifiedAgainstMetricFallback": false,
+        "notVerified": "engine ignores size-adjust on local() fallback faces; font-swap geometry with metric-matched fallback is NOT VERIFIED in this engine",
+        "maxX": 80,
+        "maxY": 45.9,
+        "maxW": 87,
+        "maxH": 91.8,
+        "maxMove": 91.8,
+        "heightDelta": -137,
+        "footerDy": -136.6,
+        "beforeLoadedWebfonts": 0,
+        "items": [
+          {
+            "selector": "#bx-hero-title",
+            "dx": 0,
+            "dy": 45.9,
+            "dw": 0,
+            "dh": -91.8,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-lead",
+            "dx": 0,
+            "dy": -45.9,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".hero-actions",
+            "dx": 80,
+            "dy": -45.9,
+            "dw": -80,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-hero-note",
+            "dx": 52,
+            "dy": -45.9,
+            "dw": -52,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".v0-card-intro h3",
+            "dx": 32,
+            "dy": 0,
+            "dw": -32,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".site header",
+            "dx": 0,
+            "dy": 0,
+            "dw": 0,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".editorial-nav",
+            "dx": -25,
+            "dy": 0,
+            "dw": -87,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".header-tools",
+            "dx": 0,
+            "dy": 0,
+            "dw": -25,
+            "dh": 0,
+            "inFirstViewport": true
+          },
+          {
+            "selector": ".bx-footer-brand strong",
+            "dx": 36,
+            "dy": -136.6,
+            "dw": -36,
+            "dh": 0,
+            "inFirstViewport": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "mode": "normal-load",
+      "fontGate": "normal",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": true,
+      "limitation": "",
+      "cls": 0,
+      "entries": [],
+      "geometry": null,
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "mode": "normal-load",
+      "fontGate": "normal",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": true,
+      "limitation": "",
+      "cls": 0,
+      "entries": [],
+      "geometry": null,
+      "errors": []
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "mode": "normal-load",
+      "fontGate": "normal",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": true,
+      "limitation": "",
+      "cls": 0,
+      "entries": [],
+      "geometry": null,
+      "errors": []
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "mode": "normal-load",
+      "fontGate": "normal",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": true,
+      "limitation": "",
+      "cls": 0,
+      "entries": [],
+      "geometry": null,
+      "errors": []
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "mode": "normal-load",
+      "fontGate": "normal",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": true,
+      "limitation": "",
+      "cls": 0,
+      "entries": [],
+      "geometry": null,
+      "errors": []
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "mode": "normal-load",
+      "fontGate": "normal",
+      "layoutShiftSupported": false,
+      "metricFallbackSupported": false,
+      "fontSwapStabilityVerified": true,
+      "limitation": "",
+      "cls": 0,
+      "entries": [],
+      "geometry": null,
+      "errors": []
+    }
+  ],
+  "checks": [
+    {
+      "lang": "en",
+      "width": 320,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "mode": "slow-font-swap",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "mode": "slow-font-swap",
+      "item": "fallback snapshot captured before webfonts load",
+      "ok": true,
+      "detail": "web fonts loaded=0, fonts=loading"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "mode": "slow-font-swap",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "mode": "normal-load",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "mode": "normal-load",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "mode": "normal-load",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "mode": "normal-load",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "mode": "normal-load",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "mode": "normal-load",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "mode": "normal-load",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "mode": "normal-load",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "mode": "normal-load",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "mode": "normal-load",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "mode": "normal-load",
+      "item": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "mode": "normal-load",
+      "item": "no horizontal overflow after fonts settle",
+      "ok": true,
+      "detail": "overflow=0"
+    }
+  ]
+}

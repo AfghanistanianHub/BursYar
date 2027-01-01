@@ -1,0 +1,44 @@
+bursyar-web@1.0.0 .
++-- firebase-admin@14.5.0
+| `-- @google-cloud/firestore@9.4.0
+|   `-- @google-cloud/firestore-api@0.2.0
+|     `-- google-gax@5.0.8
+|       +-- google-auth-library@10.5.0
+|       | `-- gaxios@7.1.3
+|       |   `-- rimraf@6.1.4 deduped
+|       `-- rimraf@6.1.4 overridden
+|         `-- glob@14.0.6
+|           `-- minimatch@11.0.10 overridden
+`-- firebase-tools@15.40.0
+  +-- @google-cloud/cloud-sql-connector@1.12.1
+  | `-- @google-cloud/sql@0.25.0
+  |   `-- google-gax@5.0.8
+  |     +-- google-auth-library@10.5.0
+  |     | `-- gaxios@7.1.3
+  |     |   `-- rimraf@5.0.10 deduped
+  |     `-- rimraf@5.0.10 deduped
+  +-- @google-cloud/pubsub@5.3.1
+  | `-- google-gax@5.0.8
+  |   `-- rimraf@5.0.10
+  |     `-- glob@10.5.0 deduped
+  +-- archiver@7.0.1
+  | +-- archiver-utils@5.0.2
+  | | `-- glob@10.5.0 deduped
+  | `-- readdir-glob@1.1.3
+  |   `-- minimatch@5.1.9
+  +-- exegesis@4.3.0
+  | +-- @apidevtools/json-schema-ref-parser@9.1.2
+  | | `-- js-yaml@4.3.2 deduped
+  | `-- glob@10.5.0
+  |   `-- minimatch@9.0.9
+  +-- glob@14.0.9
+  | `-- minimatch@11.0.22
+  +-- js-yaml@4.3.2
+  +-- minimatch@3.1.5
+  +-- superstatic@10.0.0
+  | +-- minimatch@6.2.3
+  | `-- re2@1.27.0
+  |   `-- node-gyp@13.1.0
+  |     `-- tar@7.5.24 deduped
+  `-- tar@7.5.24
+

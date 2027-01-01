@@ -1,0 +1,50 @@
+$ node reproc.mjs photo
+photo before: preview=true chars=189 status=""
+  GPA lines before 1 after two reprocesses 2 This page was edited. The reprocessed text was not applied so your edits are kept.
+$ node reproc.mjs noise
+noise40: preview=true chars=0 status="OCR could not read this scan. Type or paste the visible text below. This will be recorded as your manual transcription, not OCR or issuer verification."
+  editable text begins ""
+noise05: preview=true chars=0 status="OCR could not read this scan. Type or paste the visible text below. This will be recorded as your manual transcription, not OCR or issuer verification."
+  editable text begins ""
+$ node edit-flag-ui.mjs jpg yes
+jpg edit=yes: preview=true chars=189 status=""
+  method local_image_ocr provenance false pending [["degree",true,false],["gpa",false,false],["languageTest",true,false]]
+  after acceptance, marked for checking: {"degree":false,"gpa":false,"languageTest":false}
+$ net2.mjs 1500 jpg (original)
+combined jpg at 1.5 Mbit/s: 60.3s, preview=false, status "Local PDF/OCR extraction is unavailable or took too long. Check your connection, select fewer pages, or paste document text.", OCR files sent 11.1 MB; progress text while waiting was "Reading scan page 1 of 1…"
+  downloading continued after the failure: true
+$ pages.mjs original 19 0 700
+original standard pages=19 cpu=0% mem=700MB: TAB CRASHED after 15.1s; last progress "Reading scan page 9 of 19…"; peak RSS 838 MB
+$ npm run test:mission25-pdf (original)
+FAIL 05-low-quality-scan-readable "SYNTHETIC Low QUALITY. scan Degree: master"
+FAIL 07-illegible-scan-no-invented-text ocr="|\n-" writes=2
+FAIL 07-illegible-scan-manual-fallback ""
+FAIL 08-manual-transcription-recorded method=local_pdf_text_or_ocr
+FAIL 08-manual-transcription-user-declared {"value":"master","origin":"document_extracted","verificationStatus":"not_verified","claimIds":["be57a0da-dd13-4495-86b5-fce1c9ce4dee-0"]}
+MISSION 25 PDF REGRESSION FAILURES: 5
+mission25-pdf on original exit=1
+$ held-out scans, seed 42421225 (original)
+orig en_sans200_0  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 3725ms ok 93
+orig en_sans200_1  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 2600ms ok 93
+orig en_sans200_2  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 2586ms ok 93
+orig en_dejavuSerif150_0  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 2778ms ok 92
+orig en_dejavuSerif150_1  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 2529ms ok 93
+orig en_dejavuSerif150_2  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 2706ms ok 92
+orig en_freeSerif100dpi_0  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 2480ms ok 92
+orig en_freeSerif100dpi_1  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 2570ms ok 91
+orig en_freeSerif100dpi_2  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 2494ms ok 92
+orig en_interSmall170_0  CER 1.4 fields 8/9 {"degree":"right","gpa":"right","languageTest":"missing"} 2359ms ok 88
+orig en_interSmall170_1  CER 1.1 fields 7/9 {"degree":"right","gpa":"missing","languageTest":"missing"} 3299ms review 78
+orig en_interSmall170_2  CER 2.2 fields 7/9 {"degree":"right","gpa":"right","languageTest":"missing"} 3232ms review 77
+orig en_phoneShadowLeft_0  CER 37.8 fields 4/9 {"degree":"right","gpa":"missing","languageTest":"missing"} 2595ms ok 91
+orig en_phoneShadowLeft_1  CER 47.7 fields 4/9 {"degree":"missing","gpa":"missing","languageTest":"missing"} 3066ms ok 86
+orig en_phoneShadowLeft_2  CER 36.2 fields 6/9 {"degree":"right","gpa":"missing","languageTest":"missing"} 2586ms ok 89
+orig en_noisyCopy_0  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 2801ms ok 94
+orig en_noisyCopy_1  CER 0.4 fields 8/9 {"degree":"right","gpa":"right","languageTest":"right"} 2597ms ok 93
+orig en_noisyCopy_2  CER 0.0 fields 9/9 {"degree":"right","gpa":"right","languageTest":"right"} 2600ms ok 93
+orig fas_0  CER 25.0 fields 2/2 {"degree":"right","gpa":"right"} 2862ms ok 87
+orig fas_1  CER 7.6 fields 1/2 {"degree":"right","gpa":"missing"} 2849ms review 79
+orig fas_2  CER 25.0 fields 2/2 {"degree":"right","gpa":"right"} 2782ms ok 87
+orig pus_0  CER 2.9 fields 2/2 {"degree":"right","gpa":"right"} 3060ms review 76
+orig pus_1  CER 4.8 fields 1/2 {"degree":"right","gpa":"missing"} 3156ms review 78
+orig pus_2  CER 0.0 fields 2/2 {"degree":"right","gpa":"right"} 3645ms review 75

@@ -1,4 +1,6 @@
 import {researchNote} from './research-notes.js';
+import {ukStudyVisaNotice} from './visa-guidance.js';
+import {researchStatusNote,researchStatusText} from './research-status.js';
 import {getCurrentAccountId} from './research-account.js';
 import {checkedPrograms,currentCheckedPrograms,programWindow,verifiedProgramCopy} from './verified-programs.js';
 import {researchScholarships,researchCountries,filterResearch,researchLabel,researchDeadlineState,researchDeadlineOn,researchCheckedOn,researchCheckedBy,researchFreshness,researchApplicantEligibility,researchSourceUrl,loadResearchSaved,saveResearchIds,exportResearchSaved} from './research-catalog.js';
@@ -6,6 +8,18 @@ import {researchCopy} from './research-copy.js';
 import {searchByMeaning,semanticCopy} from './research-semantic.js';
 import {clearSavedSyncMeta,recordSavedLocalChange,syncSavedScholarships} from './saved-sync.js';
 import {localizedNumberFormat} from './localized-number.js';
+import {formatLocalizedDate} from './localized-date.js';
+// Closed rounds stay readable as history, after everything that may still be open.
+const closedLast=rows=>[...rows].sort((a,b)=>(researchDeadlineState(a)==='past')-(researchDeadlineState(b)==='past'));
+// Format public window and check timestamps in the interface's own numerals and
+// date pattern. Stored ISO values and window logic stay unchanged (M52-13).
+export function verifiedProgramDates(row, language = 'en'){
+ return {
+  opens: formatLocalizedDate(row?.window?.opens, language),
+  closes: formatLocalizedDate(row?.window?.closes, language),
+  checkedAt: formatLocalizedDate(row?.checkedAt, language, {time: true})
+ };
+}
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Discovery state contains no profile or document data. Keep it across shell
 // language rerenders without remounting any analysis/auth workflows on search.
@@ -161,9 +175,15 @@ export function mountResearchExplorer(root,language='en') {
   const activeFilters=countActiveFilters();
   const drawerOpen=filtersOpen!==null?filtersOpen:(isDesktopFilters()||activeFilters>0);
   const filterSummary=activeFilters?t.filtersActive.replace('{n}',number.format(activeFilters)):t.filtersToggle;
+  // Cautions that are true of every listed card are said once above the list;
+  // a card keeps only what is particular to it (a closed round, a stale check,
+  // a human or eligibility review that differs from the rest).
+  const sharedProvenance=rows.length>1&&rows.every(row=>researchCheckedBy(row)==='automated_source_read');
+  const sharedEligibility=rows.length>1&&rows.every(row=>researchApplicantEligibility(row)==='unreviewed');
+  const sharedNotes=[sharedProvenance&&['provenance',t.checkAutomated],sharedEligibility&&['eligibility',t.eligibilityUnreviewed]].filter(Boolean);
   root.innerHTML=`<section id="research-explorer" class="section" aria-labelledby="research-title">
    <h2 id="research-title">${esc(t.title)}</h2>
-   ${programs.length?`<aside class="verified-programs" aria-label="${esc(v.heading)}"><h3>${esc(v.heading)}</h3><p>${esc(v.note)}</p>${programs.map(p=>`<article class="scholarship"><h4 lang="en" dir="ltr">${esc(p.title)}</h4><p>${esc(v[programWindow(p)])}</p><p>${esc(v.window)}: <bdi>${esc(p.window.opens)} – ${esc(p.window.closes)} (${esc(p.window.cutoffPublished)})</bdi></p><p>${esc(v.checked)}: <bdi>${esc(p.checkedAt)}</bdi></p><details><summary>${esc(v.details)}</summary><p lang="en" dir="ltr">${esc(p.funding)}</p><p lang="en" dir="ltr">${esc(p.conditions)}</p></details><div class="card-bottom"><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(v.source)}</a><button type="button" data-verified-prepare="${esc(p.id)}">${esc(v.prepare)}</button></div></article>`).join('')}</aside>`:''}
+   ${programs.length?`<aside class="verified-programs" aria-label="${esc(v.heading)}"><h3>${esc(v.heading)}</h3><p>${esc(v.note)}</p>${programs.map(p=>{const {opens,closes,checkedAt}=verifiedProgramDates(p,lang);return `<article class="scholarship"><h4 class="scholarship-title" lang="en" dir="ltr">${esc(p.title)}</h4><p>${esc(v[programWindow(p)])}</p><p>${esc(v.window)}: <bdi>${esc(opens)} – ${esc(closes)}</bdi> (<bdi lang="en" dir="ltr">${esc(p.window.cutoffPublished)}</bdi>)</p><p>${esc(v.checked)}: <bdi>${esc(checkedAt)}</bdi></p><details><summary>${esc(v.details)}</summary><p lang="en" dir="ltr">${esc(p.funding)}</p><p lang="en" dir="ltr">${esc(p.conditions)}</p></details><div class="card-bottom"><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(v.source)}</a><button type="button" data-verified-prepare="${esc(p.id)}">${esc(v.prepare)}</button></div></article>`;}).join('')}</aside>`:''}
    <p class="research-notice">${esc(t.notice)}</p>
    <div class="research-search-bar"><label class="research-search-label" for="research-search"><span>${esc(t.search)}</span><input id="research-search" type="search" dir="auto" value="${esc(state.q)}" autocomplete="off"></label></div>
    ${semanticEnabled?`<button type="button" class="text-button" aria-describedby="research-semantic-status" id="research-semantic" ${request||state.q.trim().length<3?'disabled':''}>${esc(semanticLabel)}</button><p id="research-semantic-status" role="status">${esc(status)}</p>`:''}
@@ -181,13 +201,22 @@ export function mountResearchExplorer(root,language='en') {
     </div>
    </details>
    <p class="research-storage-error" role="status">${storageFailed?esc(t.storageError):''}</p>
-   <div class="listing">${rows.map(row=>{
+   ${sharedNotes.length?`<ul class="research-shared-cautions" aria-label="${esc(t.notice)}">${sharedNotes.map(([kind,text])=>`<li class="research-${kind}">${esc(text)}</li>`).join('')}</ul>`:''}
+   <div class="listing">${closedLast(rows).map(row=>{
     const source=researchSourceUrl(row.sourceUrl);const deadline=researchDeadlineOn(row);const deadlineState=researchDeadlineState(row);const eligibility=researchApplicantEligibility(row);const checkedOn=researchCheckedOn(row);const checkedBy=researchCheckedBy(row);const freshness=researchFreshness(row);
     const deadlineNote=t[deadlineState==='past'?'past':deadlineState==='unknown'?'unknown':'unconfirmed'];
     const eligibilityNote=t[eligibility==='applicant_eligible'?'eligibilityEligible':eligibility==='applicant_restricted'?'eligibilityRestricted':'eligibilityUnreviewed'];
     // Every safeguard stays on every card; they are grouped as one caution list
-    // instead of loose paragraphs so they read as a set, not as body copy.
-    return `<article class="scholarship research-card"><p class="research-card-meta">${esc(researchLabel(row.country,lang))} · ${row.degrees.length?row.degrees.map(d=>esc(researchLabel(d,lang))).join(' / '):esc(t.degreeUnknown)}</p><h3 lang="en" dir="ltr">${esc(row.title)}</h3><p class="research-card-provider" lang="en" dir="ltr">${esc(row.provider)}</p><p class="research-card-tags"><span class="pill">${esc(t.needsReview)}</span><span>${esc(t[row.funding==='full'?'fullFunding':row.funding==='partial'?'partialFunding':'unknownFunding'])}</span></p>${researchNote(row.id,lang)?`<p class="research-card-note">${esc(researchNote(row.id,lang))}</p>`:''}<p class="research-card-dates"><span>${esc(t.checked)}: <bdi>${esc(checkedOn??t.unknown)}</bdi></span><span>${esc(t.deadline)}: <bdi>${esc(deadline??t.unknown)}</bdi>${deadline?` · ${esc(deadlineNote)}`:''}</span></p><ul class="research-cautions">${freshness==='stale'?`<li class="research-freshness" data-freshness="stale">${esc(t.checkStale)}</li>`:''}${checkedBy?`<li class="research-provenance" data-checked-by="${esc(checkedBy)}">${esc(checkedBy==='automated_source_read'?t.checkAutomated:t.checkHuman)}</li>`:''}<li class="research-eligibility" data-eligibility="${esc(eligibility)}">${esc(eligibilityNote)}</li></ul><div class="card-bottom">${source?`<a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${esc(t.source)}</a>`:''}<span class="research-card-buttons"><button type="button" class="secondary" data-research-save="${esc(row.id)}" aria-pressed="${saved.includes(row.id)}">${esc(saved.includes(row.id)?t.remove:t.save)}</button>${source?`<button type="button" data-research-prepare="${esc(row.id)}">${esc(t.prepare)}</button>`:''}</span></div></article>`;
+    // instead of loose paragraphs so they read as a set, not as body copy. An
+    // empty list is never rendered, so no blank caution bar can remain (M52-01).
+    const cautions=[];
+    const visaNotice=ukStudyVisaNotice(row.id,lang);
+    if(visaNotice)cautions.push(`<li class="uk-study-visa-notice">${esc(visaNotice.text)} <a href="${esc(visaNotice.url)}" target="_blank" rel="noopener noreferrer">${esc(visaNotice.label)}</a></li>`);
+    if(deadlineState==='past')cautions.push(`<li class="research-round-closed" data-round="closed">${esc(researchStatusText('roundClosed',lang))}</li>`);
+    if(freshness==='stale')cautions.push(`<li class="research-freshness" data-freshness="stale">${esc(t.checkStale)}</li>`);
+    if(checkedBy&&!sharedProvenance)cautions.push(`<li class="research-provenance" data-checked-by="${esc(checkedBy)}">${esc(checkedBy==='automated_source_read'?t.checkAutomated:t.checkHuman)}</li>`);
+    if(!sharedEligibility)cautions.push(`<li class="research-eligibility" data-eligibility="${esc(eligibility)}">${esc(eligibilityNote)}</li>`);
+    return `<article class="scholarship research-card"><p class="research-card-meta">${esc(researchLabel(row.country,lang))} · ${row.degrees.length?row.degrees.map(d=>esc(researchLabel(d,lang))).join(' / '):esc(t.degreeUnknown)}</p><h3 class="scholarship-title" lang="en" dir="ltr">${esc(row.title)}</h3><p class="research-card-provider" lang="en" dir="ltr">${esc(row.provider)}</p><p class="research-card-tags"><span class="pill">${esc(t.needsReview)}</span><span>${esc(t[row.funding==='full'?'fullFunding':row.funding==='partial'?'partialFunding':'unknownFunding'])}</span></p>${researchNote(row.id,lang)?`<p class="research-card-note">${esc(researchNote(row.id,lang))}</p>`:''}${researchStatusNote(row.id,lang)?`<p class="research-card-note">${esc(researchStatusNote(row.id,lang))}</p>`:''}<p class="research-card-dates"><span>${esc(t.checked)}: <bdi>${esc(checkedOn?formatLocalizedDate(checkedOn,lang):t.unknown)}</bdi></span><span>${esc(t.deadline)}: <bdi>${esc(deadline?formatLocalizedDate(deadline,lang):t.unknown)}</bdi>${deadline?` · ${esc(deadlineNote)}`:''}</span></p>${cautions.length?`<ul class="research-cautions">${cautions.join('')}</ul>`:''}<div class="card-bottom">${source?`<a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${esc(t.source)}</a>`:''}<span class="research-card-buttons"><button type="button" class="secondary" data-research-save="${esc(row.id)}" aria-pressed="${saved.includes(row.id)}">${esc(saved.includes(row.id)?t.remove:t.save)}</button>${source?`<button type="button" data-research-prepare="${esc(row.id)}">${esc(t.prepare)}</button>`:''}</span></div></article>`;
    }).join('')}</div>${rows.length?'':`<p class="empty-note">${esc(t.empty)}</p>`}
    <div class="research-footer-bar"><div class="research-actions secondary-actions"><button class="text-button" id="research-export" type="button" ${saved.length?'':'disabled'}>${esc(t.export)}</button><button class="text-button danger" id="research-clear" type="button" ${saved.length?'':'disabled'}>${esc(t.clear)}</button></div><p class="research-storage-note">${esc(t.storageNote)}</p></div></section>`;
   const newSearch=root.querySelector('#research-search');

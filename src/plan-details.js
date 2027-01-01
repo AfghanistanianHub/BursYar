@@ -1,3 +1,4 @@
+import {appendUkStudyVisaNotice} from './visa-guidance.js';
 // The management surface of one application record.
 //
 // Everything here is the student's own bookkeeping: a deadline copied from the
@@ -68,11 +69,13 @@ function deadlineBlock(record, {t, language, formatDate, commit, now = new Date(
   const date = document.createElement('time');
   date.dateTime = record.deadline.date;
   date.dir = 'ltr';
-  date.textContent = formatDate(record.deadline.date + 'T00:00:00.000Z', language);
-  shown.append(date, ' ');
+  // A calendar date is formatted as a date-only value in UTC. Appending a
+  // midnight timestamp shifted the shown day in western time zones.
+  date.textContent = formatDate(record.deadline.date, language);
   const source = document.createElement('span');
+  source.className = 'dashboard-plan-deadline-kind';
   source.textContent = record.deadline.source === 'catalog' ? t.planDeadlineCatalog : t.planDeadlineStudent;
-  shown.append(source);
+  shown.append(date, source);
   if (record.deadline.sourceUrl) {
    const link = document.createElement('a');
    link.className = 'dashboard-plan-source';
@@ -80,7 +83,7 @@ function deadlineBlock(record, {t, language, formatDate, commit, now = new Date(
    link.target = '_blank';
    link.rel = 'noopener noreferrer';
    link.textContent = t.leadsSource;
-   shown.append(' ', link);
+   shown.append(link);
   }
   wrapper.append(shown);
   const urgency = applicationUrgency(record, {now});
@@ -163,6 +166,27 @@ function deadlineBlock(record, {t, language, formatDate, commit, now = new Date(
 }
 
 const TASK_STATE_KEYS = {open: 'planTaskStateOpen', in_progress: 'planTaskStateProgress', done: 'planTaskStateDone'};
+
+// M52-22: each requirement task gets its own evidence-specific heading. The
+// heading is derived from the reviewed requirement only; it never changes the
+// requirement, its status, its rule or the assessed evidence. When two tasks
+// need the same kind of evidence, the quoted requirement gives each heading a
+// distinct, truthful cue instead of repeating one generic title.
+export function planTaskHeading(barrier, plan, {t = {}, number} = {}) {
+ const headings = t.planTaskHeadings ?? {};
+ const base = headings[barrier?.evidenceKind] ?? headings.requirement_confirmation ?? 'Institution confirmation';
+ const barriers = Array.isArray(plan?.barriers) ? plan.barriers : [];
+ const sameKind = barriers.filter(item => item.evidenceKind === barrier?.evidenceKind);
+ if (sameKind.length <= 1) return base;
+ const excerpt = String(barrier?.excerpt ?? '').replace(/\s+/g, ' ').trim();
+ if (excerpt) {
+  const cue = excerpt.length > 54 ? `${excerpt.slice(0, 52).trimEnd()}…` : excerpt;
+  return `${base}: ${cue}`;
+ }
+ const position = Math.max(0, sameKind.indexOf(barrier));
+ const ordinal = number?.format ? number.format(position + 1) : String(position + 1);
+ return `${base} · ${ordinal}`;
+}
 
 function taskStateLabel(t, state) {
  return t[TASK_STATE_KEYS[state]] ?? t.planTaskStateOpen;
@@ -458,6 +482,7 @@ export function renderPlanManagement(container, entry, options) {
  wrapper.className = 'dashboard-plan-manage';
  const conflict = conflictBlock(record, options);
  if (conflict) wrapper.append(conflict);
+ appendUkStudyVisaNotice(wrapper,record.scholarshipId,options.language);
  wrapper.append(
   statusSelect(record, options),
   deadlineBlock(record, options),

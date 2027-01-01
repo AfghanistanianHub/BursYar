@@ -26,7 +26,7 @@ const api = createInferenceServer({
   projectId: 'demo-bursyar', origin, documents,
   quota: {reserve() { throw Error('No inference allowed'); }},
   infer: async () => { throw Error('No inference allowed'); },
-  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true})
+  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true, email_verified: true, firebase: {sign_in_provider: 'google.com'}})
 });
 await new Promise(resolve => api.listen(0, '127.0.0.1', resolve));
 const apiBase = 'http://127.0.0.1:' + api.address().port;
@@ -61,7 +61,7 @@ try {
     const url = new URL(request.url());
     if (url.origin !== origin && url.origin !== apiBase && request.method() !== 'GET') externalPosts.push(request.method() + ' ' + url.origin);
   });
-  await page.route('**/src/auth.js', route => route.fulfill({contentType: 'text/javascript', body: `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "${user}";}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}`}));
+  await page.route('**/src/auth.js', route => route.fulfill({contentType: 'text/javascript', body: `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "${user}";}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export function identityEndsSession(){return false;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}`}));
   await page.route('**/api/**', async route => {
     const request = route.request();
     const path = new URL(request.url()).pathname;
@@ -225,7 +225,7 @@ try {
   const manualText = await previewText();
   const manualStatus = await status.textContent();
   check('07-illegible-scan-no-invented-text', manualText.trim() === '' && writes === writesBeforeManual && documents.list(user).length === countBeforeManual, `ocr=${JSON.stringify(manualText.slice(0, 60))} writes=${writes}`);
-  check('07-illegible-scan-manual-fallback', /OCR could not read this scan\. Type or paste the visible text below\. This will be recorded as your manual transcription, not OCR or issuer verification\./.test(manualStatus || ''), JSON.stringify((manualStatus || '').slice(0, 90)));
+  check('07-illegible-scan-manual-fallback', /Text recognition \(OCR\) could not read this scan\. Type or paste the visible text below\. This is recorded as your own transcription, not as text read from the file or as proof of who issued it\./.test(manualStatus || ''), JSON.stringify((manualStatus || '').slice(0, 90)));
   await preview.locator('textarea').fill('Degree: master');
   await confirmPreview();
   const manualStored = lastRecord();

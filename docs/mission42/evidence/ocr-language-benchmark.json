@@ -1,0 +1,5191 @@
+{
+  "meta": {
+    "mission": "Mission 42",
+    "auditedBaseline": "4e03bf39876e2b00b8dbac585ce033dedb3f953a",
+    "generatedAt": "2026-12-26T23:21:57.481Z",
+    "purpose": "Before/after OCR language-selection benchmark: old UI-language model map versus default auto detection with the combined compact model set, extended with Mission 42 final remediation table, multilingual, bidi, PDF, faint/noise and 19/50-page fixtures.",
+    "method": "Real browser Tesseract.js worker and compact 4.0.0_best_int models served from this origin; synthetic canvas fixtures rendered by the browser with pinned Inter, Vazirmatn and Noto Naskh Arabic fonts; standard extraction mode; no inference or network.",
+    "browser": {
+      "name": "Chromium (Playwright)",
+      "version": "159.0.8154.6",
+      "headless": true,
+      "platform": "linux",
+      "node": "v24.22.1"
+    },
+    "fonts": [
+      {
+        "family": "BenchLatin",
+        "weight": 400,
+        "file": "node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2",
+        "bytes": 23664,
+        "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+      },
+      {
+        "family": "BenchLatin",
+        "weight": 700,
+        "file": "node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2",
+        "bytes": 24356,
+        "sha256": "6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491"
+      },
+      {
+        "family": "BenchArabic",
+        "weight": 400,
+        "file": "node_modules/@fontsource/vazirmatn/files/vazirmatn-arabic-400-normal.woff2",
+        "bytes": 21088,
+        "sha256": "e31830d3a52e0259b176326385d82bc469581a9898046300de46e5c00f6b7064"
+      },
+      {
+        "family": "BenchArabic",
+        "weight": 700,
+        "file": "node_modules/@fontsource/vazirmatn/files/vazirmatn-arabic-700-normal.woff2",
+        "bytes": 21728,
+        "sha256": "aa79f9419fa0f5efcf301158b7405d188c4d434c86c32efad1e8669752feb344"
+      },
+      {
+        "family": "BenchNaskh",
+        "weight": 400,
+        "file": "node_modules/@fontsource/noto-naskh-arabic/files/noto-naskh-arabic-arabic-400-normal.woff2",
+        "bytes": 52668,
+        "sha256": "9cc2d2e90f7b51904468558b4ed529de8a8206497c8edb5e33122bd077e0158c"
+      },
+      {
+        "family": "BenchNaskh",
+        "weight": 700,
+        "file": "node_modules/@fontsource/noto-naskh-arabic/files/noto-naskh-arabic-arabic-700-normal.woff2",
+        "bytes": 53024,
+        "sha256": "d2d8e6b155248d6706e2e9c6019e88d435873801efe3d5a3ed6f0ab69aa1511e"
+      }
+    ],
+    "fontsLoaded": {
+      "fonts": [
+        {
+          "family": "BenchLatin",
+          "weight": 400,
+          "file": "node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2",
+          "bytes": 23664,
+          "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+        },
+        {
+          "family": "BenchLatin",
+          "weight": 700,
+          "file": "node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2",
+          "bytes": 24356,
+          "sha256": "6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491"
+        },
+        {
+          "family": "BenchArabic",
+          "weight": 400,
+          "file": "node_modules/@fontsource/vazirmatn/files/vazirmatn-arabic-400-normal.woff2",
+          "bytes": 21088,
+          "sha256": "e31830d3a52e0259b176326385d82bc469581a9898046300de46e5c00f6b7064"
+        },
+        {
+          "family": "BenchArabic",
+          "weight": 700,
+          "file": "node_modules/@fontsource/vazirmatn/files/vazirmatn-arabic-700-normal.woff2",
+          "bytes": 21728,
+          "sha256": "aa79f9419fa0f5efcf301158b7405d188c4d434c86c32efad1e8669752feb344"
+        },
+        {
+          "family": "BenchNaskh",
+          "weight": 400,
+          "file": "node_modules/@fontsource/noto-naskh-arabic/files/noto-naskh-arabic-arabic-400-normal.woff2",
+          "bytes": 52668,
+          "sha256": "9cc2d2e90f7b51904468558b4ed529de8a8206497c8edb5e33122bd077e0158c"
+        },
+        {
+          "family": "BenchNaskh",
+          "weight": 700,
+          "file": "node_modules/@fontsource/noto-naskh-arabic/files/noto-naskh-arabic-arabic-700-normal.woff2",
+          "bytes": 53024,
+          "sha256": "d2d8e6b155248d6706e2e9c6019e88d435873801efe3d5a3ed6f0ab69aa1511e"
+        }
+      ],
+      "loaded": {
+        "BenchLatin:400": {
+          "loaded": true,
+          "check": true
+        },
+        "BenchLatin:700": {
+          "loaded": true,
+          "check": true
+        },
+        "BenchArabic:400": {
+          "loaded": true,
+          "check": true
+        },
+        "BenchArabic:700": {
+          "loaded": true,
+          "check": true
+        },
+        "BenchNaskh:400": {
+          "loaded": true,
+          "check": true
+        },
+        "BenchNaskh:700": {
+          "loaded": true,
+          "check": true
+        }
+      },
+      "allLoaded": true
+    },
+    "ocrModels": {
+      "generatedBy": "scripts/prepare-ocr-assets.mjs",
+      "servedFrom": "/ocr/",
+      "modelSet": "4.0.0_best_int",
+      "packages": {
+        "tesseract.js": "5.1.1",
+        "tesseract.js-core": "5.1.1",
+        "@tesseract.js-data/eng": "1.0.0",
+        "@tesseract.js-data/fas": "1.0.0",
+        "@tesseract.js-data/pus": "1.0.0"
+      },
+      "files": [
+        {
+          "path": "tesseract.esm.min.js",
+          "bytes": 67175,
+          "sha256": "2537be686335e4b2637e933cdc85a52dd80267a592689c1bd63235c8591540ae",
+          "actualSha256": "2537be686335e4b2637e933cdc85a52dd80267a592689c1bd63235c8591540ae",
+          "matchesManifest": true
+        },
+        {
+          "path": "worker.min.js",
+          "bytes": 123724,
+          "sha256": "aca1229639fc9907d86f96e825955a2b7c5716d17f3bc3acd71f9c7ab66181fc",
+          "actualSha256": "aca1229639fc9907d86f96e825955a2b7c5716d17f3bc3acd71f9c7ab66181fc",
+          "matchesManifest": true
+        },
+        {
+          "path": "tesseract-core-simd-lstm.wasm.js",
+          "bytes": 3938657,
+          "sha256": "ce20eda9533cbed1e6c2b4276fbae1e0adc61b6754b5513084be601787b457cf",
+          "actualSha256": "ce20eda9533cbed1e6c2b4276fbae1e0adc61b6754b5513084be601787b457cf",
+          "matchesManifest": true
+        },
+        {
+          "path": "tesseract-core-simd-lstm.wasm",
+          "bytes": 2859709,
+          "sha256": "66b601224a0c4a8977bc9d92dd39841189f9ca22cc4122fcd7208cdb0961eeef",
+          "actualSha256": "66b601224a0c4a8977bc9d92dd39841189f9ca22cc4122fcd7208cdb0961eeef",
+          "matchesManifest": true
+        },
+        {
+          "path": "tesseract-core-lstm.wasm.js",
+          "bytes": 3938277,
+          "sha256": "8f04aa0cc81e7bde33f80e92fa01a7a665f0b4884d098acf5de9c7104a11dfaa",
+          "actualSha256": "8f04aa0cc81e7bde33f80e92fa01a7a665f0b4884d098acf5de9c7104a11dfaa",
+          "matchesManifest": true
+        },
+        {
+          "path": "tesseract-core-lstm.wasm",
+          "bytes": 2859424,
+          "sha256": "5db58ea4d1bd4256be81e8ae3b4fa226c4625dfba1850b1b3308dbf3700e9929",
+          "actualSha256": "5db58ea4d1bd4256be81e8ae3b4fa226c4625dfba1850b1b3308dbf3700e9929",
+          "matchesManifest": true
+        },
+        {
+          "path": "lang/eng.traineddata.gz",
+          "bytes": 2952873,
+          "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+          "actualSha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+          "matchesManifest": true
+        },
+        {
+          "path": "lang/fas.traineddata.gz",
+          "bytes": 424507,
+          "sha256": "b5847360e25f646c55449f1fe93eee57d53e406a265ead2374e7320bf0b82025",
+          "actualSha256": "b5847360e25f646c55449f1fe93eee57d53e406a265ead2374e7320bf0b82025",
+          "matchesManifest": true
+        },
+        {
+          "path": "lang/pus.traineddata.gz",
+          "bytes": 1420364,
+          "sha256": "689b369c109107c4df1cd133446b9de0b10b79706a070d4c35dc885a52764105",
+          "actualSha256": "689b369c109107c4df1cd133446b9de0b10b79706a070d4c35dc885a52764105",
+          "matchesManifest": true
+        }
+      ],
+      "allManifestHashesMatch": true
+    },
+    "fixtureHashes": {
+      "en-transcript": "9fa3dff7938dcaa05fe16d38a88595353eba11c497b69c2de90e408d7b18d1d7",
+      "en-certificate": "081c2cc421e3b9cf7ad1be3e625ecc01b466b424922b7b5d8dcb8a2fa6402a9d",
+      "fa-document": "3e14bc88b9c6abfb332152f246a60fee4052f50fc4366de5bb2d1e02648b5067",
+      "ps-document": "fc23a8979cc1d94d12b67c2b45f8a0e1609171b686992f0c8b4549d8b22af8c0",
+      "mixed-document": "b056f47cd0619f4d3455bfd7594f89621104fa0ed595aa4f8625054d35741685",
+      "en-transcript-table": "9bf76be8a2ebed3790b871c293b56f167f27ab0a14e797b43c56b6c08e5ee954"
+    },
+    "beforePolicy": {
+      "en": "eng",
+      "fa": "fas",
+      "ps": "pus"
+    },
+    "beforeDescription": "Before Mission 42 the OCR model followed the interface language: English UI -> eng, Dari UI -> fas, Pashto UI -> pus.",
+    "afterPolicy": "auto",
+    "afterDescription": "After Mission 42 the default auto mode loads eng+fas+pus and classifies the recognised text; detection is flagged uncertain when evidence is weak or contradictory.",
+    "fixtures": {
+      "en-transcript": {
+        "languages": [
+          "eng"
+        ],
+        "fields": [
+          "institution",
+          "degree",
+          "gpa",
+          "award date"
+        ]
+      },
+      "en-certificate": {
+        "languages": [
+          "eng"
+        ],
+        "fields": [
+          "institution",
+          "degree",
+          "gpa",
+          "award date"
+        ]
+      },
+      "fa-document": {
+        "languages": [
+          "fas"
+        ],
+        "fields": [
+          "university",
+          "record",
+          "degree",
+          "gpa label",
+          "gpa value",
+          "date year"
+        ]
+      },
+      "ps-document": {
+        "languages": [
+          "pus"
+        ],
+        "fields": [
+          "university",
+          "degree",
+          "gpa label",
+          "gpa value",
+          "date year"
+        ]
+      },
+      "mixed-document": {
+        "languages": [
+          "eng",
+          "fas"
+        ],
+        "fields": [
+          "institution",
+          "degree",
+          "gpa",
+          "university",
+          "record",
+          "local degree"
+        ]
+      },
+      "en-transcript-table": {
+        "languages": [
+          "eng"
+        ],
+        "fields": [
+          "institution",
+          "course code",
+          "grade",
+          "gpa"
+        ]
+      }
+    },
+    "notes": "Field recall is the fraction of expected synthetic fields matched after Unicode/digit normalization. OCR is probabilistic; this compares the same fixtures before and after, not real certificates."
+  },
+  "summary": {
+    "before": {
+      "runs": 18,
+      "fieldsMatched": 44,
+      "fieldsTotal": 87,
+      "fieldRecall": 0.5057,
+      "meanRunRecall": 0.4796,
+      "meanConfidence": 75.3846,
+      "confidenceRuns": 13,
+      "failedRuns": 5,
+      "errorCodes": [
+        "emptyFile"
+      ],
+      "detectedCorrect": 7,
+      "detectionUncertain": 12,
+      "meanDurationMs": 2306,
+      "byInterface": {
+        "en": {
+          "runs": 6,
+          "fieldRecall": 0.5862,
+          "detectedCorrect": 3,
+          "uncertainPages": 2,
+          "meanConfidence": 77
+        },
+        "fa": {
+          "runs": 6,
+          "fieldRecall": 0.4483,
+          "detectedCorrect": 2,
+          "uncertainPages": 5,
+          "meanConfidence": 75.25
+        },
+        "ps": {
+          "runs": 6,
+          "fieldRecall": 0.4828,
+          "detectedCorrect": 2,
+          "uncertainPages": 5,
+          "meanConfidence": 73.5
+        }
+      },
+      "byDocument": {
+        "en-transcript": {
+          "runs": 3,
+          "fieldRecall": 0.3333,
+          "detectedCorrect": 1,
+          "uncertainPages": 2,
+          "meanConfidence": 94
+        },
+        "en-certificate": {
+          "runs": 3,
+          "fieldRecall": 0.3333,
+          "detectedCorrect": 1,
+          "uncertainPages": 2,
+          "meanConfidence": 95
+        },
+        "fa-document": {
+          "runs": 3,
+          "fieldRecall": 0.7778,
+          "detectedCorrect": 2,
+          "uncertainPages": 2,
+          "meanConfidence": 67.3333
+        },
+        "ps-document": {
+          "runs": 3,
+          "fieldRecall": 0.6,
+          "detectedCorrect": 2,
+          "uncertainPages": 2,
+          "meanConfidence": 82.5
+        },
+        "mixed-document": {
+          "runs": 3,
+          "fieldRecall": 0.5,
+          "detectedCorrect": 0,
+          "uncertainPages": 2,
+          "meanConfidence": 67
+        },
+        "en-transcript-table": {
+          "runs": 3,
+          "fieldRecall": 0.3333,
+          "detectedCorrect": 1,
+          "uncertainPages": 2,
+          "meanConfidence": 74.3333
+        }
+      }
+    },
+    "after": {
+      "runs": 18,
+      "fieldsMatched": 87,
+      "fieldsTotal": 87,
+      "fieldRecall": 1,
+      "meanRunRecall": 1,
+      "meanConfidence": 90.5,
+      "confidenceRuns": 18,
+      "failedRuns": 0,
+      "errorCodes": [],
+      "detectedCorrect": 18,
+      "detectionUncertain": 0,
+      "meanDurationMs": 1443,
+      "byInterface": {
+        "en": {
+          "runs": 6,
+          "fieldRecall": 1,
+          "detectedCorrect": 6,
+          "uncertainPages": 0,
+          "meanConfidence": 90.5
+        },
+        "fa": {
+          "runs": 6,
+          "fieldRecall": 1,
+          "detectedCorrect": 6,
+          "uncertainPages": 0,
+          "meanConfidence": 90.5
+        },
+        "ps": {
+          "runs": 6,
+          "fieldRecall": 1,
+          "detectedCorrect": 6,
+          "uncertainPages": 0,
+          "meanConfidence": 90.5
+        }
+      },
+      "byDocument": {
+        "en-transcript": {
+          "runs": 3,
+          "fieldRecall": 1,
+          "detectedCorrect": 3,
+          "uncertainPages": 0,
+          "meanConfidence": 94
+        },
+        "en-certificate": {
+          "runs": 3,
+          "fieldRecall": 1,
+          "detectedCorrect": 3,
+          "uncertainPages": 0,
+          "meanConfidence": 95
+        },
+        "fa-document": {
+          "runs": 3,
+          "fieldRecall": 1,
+          "detectedCorrect": 3,
+          "uncertainPages": 0,
+          "meanConfidence": 88
+        },
+        "ps-document": {
+          "runs": 3,
+          "fieldRecall": 1,
+          "detectedCorrect": 3,
+          "uncertainPages": 0,
+          "meanConfidence": 85
+        },
+        "mixed-document": {
+          "runs": 3,
+          "fieldRecall": 1,
+          "detectedCorrect": 3,
+          "uncertainPages": 0,
+          "meanConfidence": 90
+        },
+        "en-transcript-table": {
+          "runs": 3,
+          "fieldRecall": 1,
+          "detectedCorrect": 3,
+          "uncertainPages": 0,
+          "meanConfidence": 91
+        }
+      }
+    },
+    "pairs": {
+      "total": 18,
+      "improved": 12,
+      "equal": 6,
+      "regressed": 0,
+      "items": [
+        {
+          "uiLanguage": "en",
+          "document": "en-transcript",
+          "beforeLanguage": "eng",
+          "afterLanguage": "auto",
+          "beforeRecall": 1,
+          "afterRecall": 1,
+          "beforeDetected": "eng",
+          "afterDetected": "eng",
+          "deltaRecall": 0,
+          "deltaConfidence": 0
+        },
+        {
+          "uiLanguage": "en",
+          "document": "en-certificate",
+          "beforeLanguage": "eng",
+          "afterLanguage": "auto",
+          "beforeRecall": 1,
+          "afterRecall": 1,
+          "beforeDetected": "eng",
+          "afterDetected": "eng",
+          "deltaRecall": 0,
+          "deltaConfidence": 0
+        },
+        {
+          "uiLanguage": "en",
+          "document": "fa-document",
+          "beforeLanguage": "eng",
+          "afterLanguage": "auto",
+          "beforeRecall": 0.3333333333333333,
+          "afterRecall": 1,
+          "beforeDetected": "eng",
+          "afterDetected": "fas",
+          "deltaRecall": 0.6667,
+          "deltaConfidence": 52
+        },
+        {
+          "uiLanguage": "en",
+          "document": "ps-document",
+          "beforeLanguage": "eng",
+          "afterLanguage": "auto",
+          "beforeRecall": 0,
+          "afterRecall": 1,
+          "beforeDetected": "unknown",
+          "afterDetected": "pus",
+          "deltaRecall": 1,
+          "deltaConfidence": null
+        },
+        {
+          "uiLanguage": "en",
+          "document": "mixed-document",
+          "beforeLanguage": "eng",
+          "afterLanguage": "auto",
+          "beforeRecall": 0.5,
+          "afterRecall": 1,
+          "beforeDetected": "eng",
+          "afterDetected": "eng+fas",
+          "deltaRecall": 0.5,
+          "deltaConfidence": 18
+        },
+        {
+          "uiLanguage": "en",
+          "document": "en-transcript-table",
+          "beforeLanguage": "eng",
+          "afterLanguage": "auto",
+          "beforeRecall": 1,
+          "afterRecall": 1,
+          "beforeDetected": "eng",
+          "afterDetected": "eng",
+          "deltaRecall": 0,
+          "deltaConfidence": 3
+        },
+        {
+          "uiLanguage": "fa",
+          "document": "en-transcript",
+          "beforeLanguage": "fas",
+          "afterLanguage": "auto",
+          "beforeRecall": 0,
+          "afterRecall": 1,
+          "beforeDetected": "unknown",
+          "afterDetected": "eng",
+          "deltaRecall": 1,
+          "deltaConfidence": null
+        },
+        {
+          "uiLanguage": "fa",
+          "document": "en-certificate",
+          "beforeLanguage": "fas",
+          "afterLanguage": "auto",
+          "beforeRecall": 0,
+          "afterRecall": 1,
+          "beforeDetected": "unknown",
+          "afterDetected": "eng",
+          "deltaRecall": 1,
+          "deltaConfidence": null
+        },
+        {
+          "uiLanguage": "fa",
+          "document": "fa-document",
+          "beforeLanguage": "fas",
+          "afterLanguage": "auto",
+          "beforeRecall": 1,
+          "afterRecall": 1,
+          "beforeDetected": "fas",
+          "afterDetected": "fas",
+          "deltaRecall": 0,
+          "deltaConfidence": 3
+        },
+        {
+          "uiLanguage": "fa",
+          "document": "ps-document",
+          "beforeLanguage": "fas",
+          "afterLanguage": "auto",
+          "beforeRecall": 0.8,
+          "afterRecall": 1,
+          "beforeDetected": "pus",
+          "afterDetected": "pus",
+          "deltaRecall": 0.2,
+          "deltaConfidence": 3
+        },
+        {
+          "uiLanguage": "fa",
+          "document": "mixed-document",
+          "beforeLanguage": "fas",
+          "afterLanguage": "auto",
+          "beforeRecall": 0.5,
+          "afterRecall": 1,
+          "beforeDetected": "fas",
+          "afterDetected": "eng+fas",
+          "deltaRecall": 0.5,
+          "deltaConfidence": 24
+        },
+        {
+          "uiLanguage": "fa",
+          "document": "en-transcript-table",
+          "beforeLanguage": "fas",
+          "afterLanguage": "auto",
+          "beforeRecall": 0,
+          "afterRecall": 1,
+          "beforeDetected": "fas",
+          "afterDetected": "eng",
+          "deltaRecall": 1,
+          "deltaConfidence": 23
+        },
+        {
+          "uiLanguage": "ps",
+          "document": "en-transcript",
+          "beforeLanguage": "pus",
+          "afterLanguage": "auto",
+          "beforeRecall": 0,
+          "afterRecall": 1,
+          "beforeDetected": "unknown",
+          "afterDetected": "eng",
+          "deltaRecall": 1,
+          "deltaConfidence": null
+        },
+        {
+          "uiLanguage": "ps",
+          "document": "en-certificate",
+          "beforeLanguage": "pus",
+          "afterLanguage": "auto",
+          "beforeRecall": 0,
+          "afterRecall": 1,
+          "beforeDetected": "unknown",
+          "afterDetected": "eng",
+          "deltaRecall": 1,
+          "deltaConfidence": null
+        },
+        {
+          "uiLanguage": "ps",
+          "document": "fa-document",
+          "beforeLanguage": "pus",
+          "afterLanguage": "auto",
+          "beforeRecall": 1,
+          "afterRecall": 1,
+          "beforeDetected": "fas",
+          "afterDetected": "fas",
+          "deltaRecall": 0,
+          "deltaConfidence": 7
+        },
+        {
+          "uiLanguage": "ps",
+          "document": "ps-document",
+          "beforeLanguage": "pus",
+          "afterLanguage": "auto",
+          "beforeRecall": 1,
+          "afterRecall": 1,
+          "beforeDetected": "pus",
+          "afterDetected": "pus",
+          "deltaRecall": 0,
+          "deltaConfidence": 2
+        },
+        {
+          "uiLanguage": "ps",
+          "document": "mixed-document",
+          "beforeLanguage": "pus",
+          "afterLanguage": "auto",
+          "beforeRecall": 0.5,
+          "afterRecall": 1,
+          "beforeDetected": "fas",
+          "afterDetected": "eng+fas",
+          "deltaRecall": 0.5,
+          "deltaConfidence": 27
+        },
+        {
+          "uiLanguage": "ps",
+          "document": "en-transcript-table",
+          "beforeLanguage": "pus",
+          "afterLanguage": "auto",
+          "beforeRecall": 0,
+          "afterRecall": 1,
+          "beforeDetected": "pus",
+          "afterDetected": "eng",
+          "deltaRecall": 1,
+          "deltaConfidence": 24
+        }
+      ]
+    }
+  },
+  "remediation": {
+    "cases": [
+      {
+        "fixture": "layout-a-code-credits-grade-points",
+        "kind": "transcript-layout",
+        "input": "image",
+        "pages": 1,
+        "sha256": "9bf76be8a2ebed3790b871c293b56f167f27ab0a14e797b43c56b6c08e5ee954",
+        "ocrLanguage": "auto",
+        "durationMs": 1517,
+        "ok": true,
+        "error": null,
+        "rejection": null,
+        "confidence": 91,
+        "detection": {
+          "mode": "auto",
+          "requested": "auto",
+          "languages": [
+            "eng"
+          ],
+          "detected": "eng",
+          "uncertain": false,
+          "reason": "clear",
+          "scripts": {
+            "latin": 172,
+            "arabic": 3
+          },
+          "confidence": 91
+        },
+        "warnings": [],
+        "fieldsMatched": [
+          "HERAT INVENTED UNIVERSITY",
+          "MTH 101",
+          "3.52",
+          "4.00"
+        ],
+        "fieldsTotal": 4,
+        "fields": [
+          {
+            "field": "HERAT INVENTED UNIVERSITY",
+            "matched": true
+          },
+          {
+            "field": "MTH 101",
+            "matched": true
+          },
+          {
+            "field": "3.52",
+            "matched": true
+          },
+          {
+            "field": "4.00",
+            "matched": true
+          }
+        ],
+        "claims": [
+          {
+            "field": "gpa",
+            "value": {
+              "gpa": 3.52,
+              "scale": 4
+            },
+            "uncertain": true
+          }
+        ],
+        "textLength": 356,
+        "sampleText": "HERAT INVENTED UNIVERSITY\nOfficial Academic Transcript\nStudent name: Test Person\nMTH 101\t3\tA\t12.0\nPHY 110\t4\tB+\t132\nCHM 120\t4\tB\t12.0\nENG 105\t2\t۸-\t7.4\nCSC 210\t3\tA\t12.0\nSTA 230\ta\tB\t9.0\nECO 150\t3\tC+\t6.9\nHIS 140\t2\t8\t5.4\nBIO 115\t4\tA\t16.0\nCSC 340\ta\tB+\t‏وو‎\nMTH 0\t3\tA-\t11\nCSC 410\ta\tA\t120\nCumulative GPA: 3.52 / 4.00\nThis synthetic document is for OCR testing only."
+      },
+      {
+        "fixture": "layout-b-code-title-credits-grade-points",
+        "kind": "transcript-layout",
+        "input": "image",
+        "pages": 1,
+        "sha256": "ea8bc7e23a6d4d3c748730c6643ba380fe126a7709696278c7f54fadc0e87349",
+        "ocrLanguage": "auto",
+        "durationMs": 1770,
+        "ok": true,
+        "error": null,
+        "rejection": null,
+        "confidence": 93,
+        "detection": {
+          "mode": "auto",
+          "requested": "auto",
+          "languages": [
+            "eng"
+          ],
+          "detected": "eng",
+          "uncertain": false,
+          "reason": "clear",
+          "scripts": {
+            "latin": 336,
+            "arabic": 0
+          },
+          "confidence": 93
+        },
+        "warnings": [],
+        "fieldsMatched": [
+          "HERAT INVENTED UNIVERSITY",
+          "MTH 101",
+          "General Physics",
+          "3.52",
+          "4.00"
+        ],
+        "fieldsTotal": 5,
+        "fields": [
+          {
+            "field": "HERAT INVENTED UNIVERSITY",
+            "matched": true
+          },
+          {
+            "field": "MTH 101",
+            "matched": true
+          },
+          {
+            "field": "General Physics",
+            "matched": true
+          },
+          {
+            "field": "3.52",
+            "matched": true
+          },
+          {
+            "field": "4.00",
+            "matched": true
+          }
+        ],
+        "claims": [
+          {
+            "field": "gpa",
+            "value": {
+              "gpa": 3.52,
+              "scale": 4
+            },
+            "uncertain": true
+          }
+        ],
+        "textLength": 551,
+        "sampleText": "HERAT INVENTED UNIVERSITY\nOfficial Academic Transcript\nStudent name: Test Person\nMTH 101\tCalculus | 3 A 12.0\nPHY 110 General Physics 4 B+ 13.2\nCHM 120 Organic Chemistry 4 B 12.0\nENG 105 Academic Writing 2 A- 7.4\nCSC 210 Data Structures 3 A 12.0\nSTA 230 Applied Statistics 3 B 9.0\nECO 150 Microeconomics 3 C+ 6.9\nHIS 140 World History 2 B- 5.4\nBIO 115 Cell Biology 4 A 16.0\nCSC 340 Operating Systems 3"
+      },
+      {
+        "fixture": "layout-c-title-credits-grade",
+        "kind": "transcript-layout",
+        "input": "image",
+        "pages": 1,
+        "sha256": "859d4a3c8914bfbe8c8061b48bd90d2a3d42b3096fd1b0430642e3e8b97d2cb9",
+        "ocrLanguage": "auto",
+        "durationMs": 1620,
+        "ok": true,
+        "error": null,
+        "rejection": null,
+        "confidence": 92,
+        "detection": {
+          "mode": "auto",
+          "requested": "auto",
+          "languages": [
+            "eng"
+          ],
+          "detected": "eng",
+          "uncertain": false,
+          "reason": "clear",
+          "scripts": {
+            "latin": 298,
+            "arabic": 0
+          },
+          "confidence": 92
+        },
+        "warnings": [],
+        "fieldsMatched": [
+          "HERAT INVENTED UNIVERSITY",
+          "General Physics",
+          "Applied Statistics",
+          "3.52",
+          "4.00"
+        ],
+        "fieldsTotal": 5,
+        "fields": [
+          {
+            "field": "HERAT INVENTED UNIVERSITY",
+            "matched": true
+          },
+          {
+            "field": "General Physics",
+            "matched": true
+          },
+          {
+            "field": "Applied Statistics",
+            "matched": true
+          },
+          {
+            "field": "3.52",
+            "matched": true
+          },
+          {
+            "field": "4.00",
+            "matched": true
+          }
+        ],
+        "claims": [
+          {
+            "field": "gpa",
+            "value": {
+              "gpa": 3.52,
+              "scale": 4
+            },
+            "uncertain": true
+          }
+        ],
+        "textLength": 399,
+        "sampleText": "HERAT INVENTED UNIVERSITY\nOfficial Academic Transcript\nStudent name: Test Person\nCalculus |\t3\tA\nGeneral Physics\t4\tB+\nOrganic Chemistry\t4\tB\nAcademic Writing\t2\tA-\nData Structures\t3\tA\nApplied Statistics\t8\tB\nMicroeconomics\t3\t0+\nWorld History\t2\t9\nCell Biology\t4\tA\nOperating Systems\t8\tB+\nLinear Algebra\t3\tA-\nMachine Learning\t8\tA\nCumulative GPA: 3.52 / 4.00\nThis synthetic document is for OCR testing only."
+      },
+      {
+        "fixture": "layout-d-title-marks-max-credits-grade",
+        "kind": "transcript-layout",
+        "input": "image",
+        "pages": 1,
+        "sha256": "b0261157c922522c6cceffc59e50bde2ce83030ce4f91bfcd3c435fb7e64bd4f",
+        "ocrLanguage": "auto",
+        "durationMs": 1671,
+        "ok": true,
+        "error": null,
+        "rejection": null,
+        "confidence": 94,
+        "detection": {
+          "mode": "auto",
+          "requested": "auto",
+          "languages": [
+            "eng"
+          ],
+          "detected": "eng",
+          "uncertain": false,
+          "reason": "clear",
+          "scripts": {
+            "latin": 300,
+            "arabic": 0
+          },
+          "confidence": 94
+        },
+        "warnings": [],
+        "fieldsMatched": [
+          "HERAT INVENTED UNIVERSITY",
+          "General Physics",
+          "Applied Statistics",
+          "3.52",
+          "4.00"
+        ],
+        "fieldsTotal": 5,
+        "fields": [
+          {
+            "field": "HERAT INVENTED UNIVERSITY",
+            "matched": true
+          },
+          {
+            "field": "General Physics",
+            "matched": true
+          },
+          {
+            "field": "Applied Statistics",
+            "matched": true
+          },
+          {
+            "field": "3.52",
+            "matched": true
+          },
+          {
+            "field": "4.00",
+            "matched": true
+          }
+        ],
+        "claims": [
+          {
+            "field": "gpa",
+            "value": {
+              "gpa": 3.52,
+              "scale": 4
+            },
+            "uncertain": true
+          }
+        ],
+        "textLength": 511,
+        "sampleText": "HERAT INVENTED UNIVERSITY\nOfficial Academic Transcript\nStudent name: Test Person\n1 Calculus | 70 100 3 A\n2 General Physics 71 100 4 B+\n3 Organic Chemistry 72 100 4 B\n4 Academic Writing 73 100 2 A-\n5 Data Structures 74 100 3 A\n6 Applied Statistics 75 100 3 B\n7 Microeconomics 76 100 3 C+\n8 World History 77 100 2 B-\n9 Cell Biology 78 100 4 A\n10 Operating Systems 79 100 3 B+\n11 Linear Algebra 80 100 3"
+      },
+      {
+        "fixture": "marks-sheet",
+        "kind": "numeric-transcript",
+        "input": "image",
+        "pages": 1,
+        "sha256": "c0705fc7d91892becc4c03fc5daec2b51630b2454d814dea55f88482564d52cc",
+        "ocrLanguage": "auto",
+        "durationMs": 532,
+        "ok": true,
+        "error": null,
+        "rejection": null,
+        "confidence": 94,
+        "detection": {
+          "mode": "auto",
+          "requested": "auto",
+          "languages": [
+            "eng"
+          ],
+          "detected": "eng",
+          "uncertain": false,
+          "reason": "clear",
+          "scripts": {
+            "latin": 8,
+            "arabic": 1
+          },
+          "confidence": 94
+        },
+        "warnings": [],
+        "fieldsMatched": [
+          "101",
+          "78",
+          "B",
+          "Total",
+          "15",
+          "394"
+        ],
+        "fieldsTotal": 6,
+        "fields": [
+          {
+            "field": "101",
+            "matched": true
+          },
+          {
+            "field": "78",
+            "matched": true
+          },
+          {
+            "field": "B",
+            "matched": true
+          },
+          {
+            "field": "Total",
+            "matched": true
+          },
+          {
+            "field": "15",
+            "matched": true
+          },
+          {
+            "field": "394",
+            "matched": true
+          }
+        ],
+        "claims": [],
+        "textLength": 67,
+        "sampleText": "101\t3\t78\tB\n102\t4\t85\tA\n103\t3\t91\t۸\n104\t2\t66\t0\n105\t3\t74\tB\nTotal\t15\t394"
+      },
+      {
+        "fixture": "mixed-en-fa-ps",
+        "kind": "mixed-language",
+        "input": "image",
+        "pages": 1,
+        "sha256": "94fce8afd3958bc3ad17d9253e56be88bd8ce0ac9d5e13e190705b43671ae3c9",
+        "ocrLanguage": "auto",
+        "durationMs": 1423,
+        "ok": true,
+        "error": null,
+        "rejection": null,
+        "confidence": 91,
+        "detection": {
+          "mode": "auto",
+          "requested": "auto",
+          "languages": [
+            "eng",
+            "fas"
+          ],
+          "detected": "eng+fas",
+          "uncertain": false,
+          "reason": "clear",
+          "scripts": {
+            "latin": 88,
+            "arabic": 118
+          },
+          "confidence": 91
+        },
+        "warnings": [],
+        "fieldsMatched": [
+          "Kabul Synthetic University",
+          "3.27",
+          "دانشگاه نمونه کابل",
+          "مدرک تحصیلی",
+          "لیسانس",
+          "نمونه پوهنتون کابل",
+          "لېسانس"
+        ],
+        "fieldsTotal": 7,
+        "fields": [
+          {
+            "field": "Kabul Synthetic University",
+            "matched": true
+          },
+          {
+            "field": "3.27",
+            "matched": true
+          },
+          {
+            "field": "دانشگاه نمونه کابل",
+            "matched": true
+          },
+          {
+            "field": "مدرک تحصیلی",
+            "matched": true
+          },
+          {
+            "field": "لیسانس",
+            "matched": true
+          },
+          {
+            "field": "نمونه پوهنتون کابل",
+            "matched": true
+          },
+          {
+            "field": "لېسانس",
+            "matched": true
+          }
+        ],
+        "claims": [
+          {
+            "field": "degree",
+            "value": "bachelor",
+            "uncertain": true
+          },
+          {
+            "field": "gpa",
+            "value": {
+              "gpa": 3.27,
+              "scale": 4
+            },
+            "uncertain": true
+          },
+          {
+            "field": "degree",
+            "value": "bachelor",
+            "uncertain": false
+          },
+          {
+            "field": "degree",
+            "value": "bachelor",
+            "uncertain": false
+          }
+        ],
+        "textLength": 273,
+        "sampleText": "SYNTHETIC MIXED ACADEMIC RECORD\nKabul Synthetic University\nDegree: Bachelor of Science\nCumulative GPA: 3.27 / 4.00\n‏این سند آزمایشی است و مدرک رسمی نیست‎\n‏دانشگاه نمونه کابل‎\n‏مدرک تحصیلی: لیسانس‎\n‏دا سند يوازي د ازمويني لپاره دی‎\n‏نمونه پوهنتون کابل‎\n‏درجه تحصیلی: لېسانس‎"
+      },
+      {
+        "fixture": "bidi-gpa-mixed",
+        "kind": "bidi-gpa",
+        "input": "image",
+        "pages": 1,
+        "sha256": "6cc4d2fe2d670c7152c433a37d36cb8c212e10808bc42b66f5a55aea1d237ea0",
+        "ocrLanguage": "auto",
+        "durationMs": 1427,
+        "ok": true,
+        "error": null,
+        "rejection": null,
+        "confidence": 89,
+        "detection": {
+          "mode": "auto",
+          "requested": "auto",
+          "languages": [
+            "eng",
+            "fas",
+            "pus"
+          ],
+          "detected": "eng+fas+pus",
+          "uncertain": false,
+          "reason": "clear",
+          "scripts": {
+            "latin": 93,
+            "arabic": 107
+          },
+          "confidence": 89
+        },
+        "warnings": [],
+        "fieldsMatched": [
+          "Kabul Synthetic University",
+          "3.27",
+          "دانشگاه نمونه کابل",
+          "نام: مریم نمونه"
+        ],
+        "fieldsTotal": 4,
+        "fields": [
+          {
+            "field": "Kabul Synthetic University",
+            "matched": true
+          },
+          {
+            "field": "3.27",
+            "matched": true
+          },
+          {
+            "field": "دانشگاه نمونه کابل",
+            "matched": true
+          },
+          {
+            "field": "نام: مریم نمونه",
+            "matched": true
+          }
+        ],
+        "claims": [
+          {
+            "field": "degree",
+            "value": "bachelor",
+            "uncertain": true
+          },
+          {
+            "field": "gpa",
+            "value": {
+              "gpa": 3.27,
+              "scale": 4
+            },
+            "uncertain": true
+          }
+        ],
+        "textLength": 277,
+        "sampleText": "SYNTHETIC MIXED ACADEMIC RECORD\nKabul Synthetic University\nDegree: Bachelor of Science\nCumulative GPA: 3.27 / 4.00\n‏این سند آزمایشی است و مدرک رسمی نیست‎\n‏دانشگاه نمونه کابل‎\n‏نام: مریم نمونه‎\n‏دا سند یوازی ازموینی لپاره دی‎\n‏پوهنتون کابل‎\tdigas\n0042-1405\t‏د زده کوونکي شپږنه:‎"
+      },
+      {
+        "fixture": "stray-latin-dari",
+        "kind": "stray-latin",
+        "input": "image",
+        "pages": 1,
+        "sha256": "186b16823aa64b687ecbe046a29d340fab7997a58b2428f5d6195de37575b67e",
+        "ocrLanguage": "auto",
+        "durationMs": 1173,
+        "ok": true,
+        "error": null,
+        "rejection": null,
+        "confidence": 88,
+        "detection": {
+          "mode": "auto",
+          "requested": "auto",
+          "languages": [
+            "fas"
+          ],
+          "detected": "fas",
+          "uncertain": true,
+          "reason": "stray_latin_in_arabic_text",
+          "scripts": {
+            "latin": 4,
+            "arabic": 95
+          },
+          "confidence": 88,
+          "strayLatin": [
+            "pole"
+          ]
+        },
+        "warnings": [
+          "language_uncertain"
+        ],
+        "fieldsMatched": [
+          "دانشگاه نمونه کابل",
+          "مدرک تحصیلی",
+          "لیسانس"
+        ],
+        "fieldsTotal": 3,
+        "fields": [
+          {
+            "field": "دانشگاه نمونه کابل",
+            "matched": true
+          },
+          {
+            "field": "مدرک تحصیلی",
+            "matched": true
+          },
+          {
+            "field": "لیسانس",
+            "matched": true
+          }
+        ],
+        "claims": [
+          {
+            "field": "gpa",
+            "value": {
+              "gpa": 3.6,
+              "scale": 4
+            },
+            "uncertain": false
+          }
+        ],
+        "textLength": 136,
+        "sampleText": "سند موقت تحصیلی = نمونه آزمایشی\nدانشگاه نمونه کابل\nنام: مریم نمونه\nمدرک تحصیلی: لیسانس\t‎pole‏\nمعدل: 3.60/4.0\nاین سند فقط برای آزمایش است"
+      },
+      {
+        "fixture": "faint-readable",
+        "kind": "faint-readable",
+        "input": "image",
+        "pages": 1,
+        "sha256": "c95f904778b89093c14e71970cad2d06fcf764930978e3aad1d77cd1d158bd67",
+        "ocrLanguage": "auto",
+        "durationMs": 887,
+        "ok": true,
+        "error": null,
+        "rejection": null,
+        "confidence": 94,
+        "detection": {
+          "mode": "auto",
+          "requested": "auto",
+          "languages": [
+            "eng"
+          ],
+          "detected": "eng",
+          "uncertain": false,
+          "reason": "clear",
+          "scripts": {
+            "latin": 138,
+            "arabic": 0
+          },
+          "confidence": 94
+        },
+        "warnings": [],
+        "fieldsMatched": [
+          "Kabul Synthetic University",
+          "Bachelor of Science",
+          "3.27",
+          "4.00"
+        ],
+        "fieldsTotal": 4,
+        "fields": [
+          {
+            "field": "Kabul Synthetic University",
+            "matched": true
+          },
+          {
+            "field": "Bachelor of Science",
+            "matched": true
+          },
+          {
+            "field": "3.27",
+            "matched": true
+          },
+          {
+            "field": "4.00",
+            "matched": true
+          }
+        ],
+        "claims": [
+          {
+            "field": "degree",
+            "value": "bachelor",
+            "uncertain": true
+          },
+          {
+            "field": "gpa",
+            "value": {
+              "gpa": 3.27,
+              "scale": 4
+            },
+            "uncertain": true
+          }
+        ],
+        "textLength": 177,
+        "sampleText": "SYNTHETIC ACADEMIC RECORD - NOT A CERTIFICATE\nKabul Synthetic University\nDegree: Bachelor of Science\nCumulative GPA: 3.27 / 4.00\nThis synthetic document is for OCR testing only."
+      },
+      {
+        "fixture": "faint-unreadable",
+        "kind": "faint-unreadable",
+        "input": "image",
+        "pages": 1,
+        "sha256": "f201a49c03a026186b9c0f619a520ec5e1d3b0270f3c178d9178749e93422502",
+        "ocrLanguage": "auto",
+        "durationMs": 443,
+        "ok": false,
+        "error": "emptyFile",
+        "rejection": "ocr_unreadable",
+        "confidence": null,
+        "detection": null,
+        "warnings": [],
+        "fieldsMatched": [],
+        "fieldsTotal": 0,
+        "fields": [],
+        "claims": [],
+        "textLength": 0,
+        "sampleText": ""
+      },
+      {
+        "fixture": "random-noise",
+        "kind": "random-noise",
+        "input": "image",
+        "pages": 1,
+        "sha256": "b0e0afecf16b691bf584c968787e438a0ea206d8d2e99e6b9a8678ccda406c13",
+        "ocrLanguage": "auto",
+        "durationMs": 567,
+        "ok": false,
+        "error": "emptyFile",
+        "rejection": "ocr_unreadable",
+        "confidence": null,
+        "detection": null,
+        "warnings": [],
+        "fieldsMatched": [],
+        "fieldsTotal": 0,
+        "fields": [],
+        "claims": [],
+        "textLength": 0,
+        "sampleText": ""
+      },
+      {
+        "fixture": "garbage-grid",
+        "kind": "content-rejected",
+        "input": "image",
+        "pages": 1,
+        "sha256": "60452e9d6573eb6f1cf5fbd01931f99ce0b70ba1196ab2ddbb29d0f9c12f0cb0",
+        "ocrLanguage": "auto",
+        "durationMs": 646,
+        "ok": false,
+        "error": "emptyFile",
+        "rejection": "ocr_content_rejected",
+        "confidence": null,
+        "detection": null,
+        "warnings": [],
+        "fieldsMatched": [],
+        "fieldsTotal": 0,
+        "fields": [],
+        "claims": [],
+        "textLength": 0,
+        "sampleText": ""
+      },
+      {
+        "fixture": "table-pdf-pages",
+        "kind": "table-pdf",
+        "input": "pdf",
+        "pages": 3,
+        "sha256": "fc116fb40cca4b879c696564db606670276643e526395826ec47de0cefd0695e",
+        "pageImageHashes": [
+          {
+            "sha256": "a08fac28ad24f96058024474d4b8f53b32b9b9389ca5a72ad5de8bf8da9b7fab",
+            "width": 1000,
+            "height": 1300
+          },
+          {
+            "sha256": "9bf76be8a2ebed3790b871c293b56f167f27ab0a14e797b43c56b6c08e5ee954",
+            "width": 1275,
+            "height": 1650
+          },
+          {
+            "sha256": "777743f410b1f64c02573157c332c03c5e99f55df7aaa7dc2d003a3ddae5628f",
+            "width": 1000,
+            "height": 1300
+          }
+        ],
+        "ocrLanguage": "auto",
+        "durationMs": 3920,
+        "ok": true,
+        "error": null,
+        "rejection": null,
+        "confidence": 95,
+        "detection": {
+          "mode": "auto",
+          "requested": "auto",
+          "languages": [
+            "eng"
+          ],
+          "detected": "eng",
+          "uncertain": false,
+          "reason": "clear",
+          "scripts": {
+            "latin": 66,
+            "arabic": 0
+          },
+          "confidence": 95
+        },
+        "warnings": [],
+        "reviewPages": [
+          {
+            "page": 1,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 66,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 2,
+            "status": "review",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 173,
+                "arabic": 0
+              },
+              "confidence": 92
+            }
+          },
+          {
+            "page": 3,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 70,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          }
+        ],
+        "pageCount": 3,
+        "selectedPages": [
+          1,
+          2,
+          3
+        ],
+        "fieldsMatched": [
+          "SYNTHETIC PDF PAGE ONE",
+          "HERAT INVENTED UNIVERSITY",
+          "MTH 101",
+          "3.52",
+          "SYNTHETIC PDF PAGE THREE"
+        ],
+        "fieldsTotal": 5,
+        "fields": [
+          {
+            "field": "SYNTHETIC PDF PAGE ONE",
+            "matched": true
+          },
+          {
+            "field": "HERAT INVENTED UNIVERSITY",
+            "matched": true
+          },
+          {
+            "field": "MTH 101",
+            "matched": true
+          },
+          {
+            "field": "3.52",
+            "matched": true
+          },
+          {
+            "field": "SYNTHETIC PDF PAGE THREE",
+            "matched": true
+          }
+        ],
+        "claims": [
+          {
+            "field": "degree",
+            "value": "bachelor",
+            "uncertain": true
+          },
+          {
+            "field": "gpa",
+            "value": {
+              "gpa": 3.52,
+              "scale": 4
+            },
+            "uncertain": true
+          }
+        ],
+        "textLength": 534,
+        "sampleText": "SYNTHETIC PDF PAGE ONE\nKabul Synthetic University\nDegree: Bachelor of Science\nHERAT INVENTED UNIVERSITY\nOfficial Academic Transcript\nStudent name: Test Person\nMTH 101\t3\tA\t12.0\nPHY 110\t4\tB+\t18:2\nCHM 120\t4\tB\t12.0\nENG 105\t2\tA-\t7.4\nCSC 210\t3\tA\t12.0\nSTA 230\t3\tB\t9.0\nECO 150\t3\tCt\t6.9\nHIS 140\t2\tBE\t5.4\nBIO 115\t4\tA\t16.0\nCSC 340\t3\tB+\t9.9\nMTH 220\t3\tA-\t11\nCSC 410\t3\tA\t12.0\nCumulative GPA: 3.52 /4.00\nThis synthe"
+      },
+      {
+        "fixture": "booklet-19",
+        "kind": "booklet-19",
+        "input": "pdf",
+        "pages": 19,
+        "sha256": "327aace1bb2544786109ebf5d07439fca525705c99a64cea158f70a658930993",
+        "pageImageHashes": [
+          {
+            "sha256": "0356c0959caf47f72a8a6e7b18a00544c17b9e7e8c41bceb43ffebefb03f61cf",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "8cec78e6189480e4351caca161a15fbcba389c8dc6005d3595fe37a4ad7a2b1e",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "01b6adea19c4fb54375efa6a670edcce6011abb534f52a870efbca7c4a33e8c3",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "2cdbe3f8f2a9585c112fe801db6a2cccfea7f96bbfc53af6f54b1b1b5c8999f1",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "44a55b5eab0033a01e6f3905e06f784114b35fbe4b6c25f3beb86cc2eb36ce5d",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "85d3b3bc3b335581c1ba8f580ed30ded61dd0e6860fbd724999aeee676887514",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "82969e4ca606e835d632b0b9e8d8982cff275c370ca64bb8329bec2137921a6d",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "11033ab1f6005815a34321082f2b9278aa4bfc5973ebf39fa66baf9d3447d86d",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "b271a41477b46c5bf53fd9d01f3e8d70be67ce025bec6ad5cd4e3dbf1a15edef",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "e8e69a1ef517ce4985139b3e8d7b3d6b3a1ecd97ca585e7759cb111c4bd5245b",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "66a588be06f147642c5ddda0c2cd9c104508297c18b3e93dc1b4002f6635bd1f",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "e1c7e73060e5f750b7c0157f40de9d5b22bba5864724100c7b0c140a32d4003b",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "5687ac07ebfb6219acabcefc33bb7221c442b55d6d2507b5bdadb7d1efb92a5b",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "a7467d058479ba49cdf4d799bb09fec563642ba63534a2fe7f682cbd908aa504",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "15f9525c97937b386466c4c8656d421104976e457e1878cf53df5d56af68d95e",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "7d14255788a5e8d2070db56461d682ad9e95194b27922ae5f223e0bb3985e6ef",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "d92ad5dcd511819398448de177d89ac4d7728f152ba40212ad8909a6ccf120e3",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "6ab4bfc37beed56a8b140f385b4af58652de6de025ca01a9ff316164ef77e9bd",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "dc8c401d18fc67ad5f0b482955ffefc1a9e49e5c695565bb91b8323aed8ca8b6",
+            "width": 900,
+            "height": 1160
+          }
+        ],
+        "ocrLanguage": "auto",
+        "durationMs": 11834,
+        "ok": true,
+        "error": null,
+        "rejection": null,
+        "confidence": 88,
+        "detection": {
+          "mode": "auto",
+          "requested": "auto",
+          "languages": [
+            "eng"
+          ],
+          "detected": "eng",
+          "uncertain": false,
+          "reason": "clear",
+          "scripts": {
+            "latin": 135,
+            "arabic": 0
+          },
+          "confidence": 88
+        },
+        "warnings": [],
+        "reviewPages": [
+          {
+            "page": 1,
+            "status": "review",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 135,
+                "arabic": 0
+              },
+              "confidence": 88
+            }
+          },
+          {
+            "page": 2,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 3,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 4,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 5,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 6,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 7,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 8,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 9,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 10,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 11,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 12,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 13,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 14,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 15,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 16,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 17,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 18,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 19,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 72,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          }
+        ],
+        "pageCount": 19,
+        "selectedPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "fieldsMatched": [
+          "SYNTHETIC NINETEEN PAGE",
+          "Kabul Synthetic University",
+          "3.25",
+          "SYNTHETIC END OF RECORD"
+        ],
+        "fieldsTotal": 4,
+        "fields": [
+          {
+            "field": "SYNTHETIC NINETEEN PAGE",
+            "matched": true
+          },
+          {
+            "field": "Kabul Synthetic University",
+            "matched": true
+          },
+          {
+            "field": "3.25",
+            "matched": true
+          },
+          {
+            "field": "SYNTHETIC END OF RECORD",
+            "matched": true
+          }
+        ],
+        "claims": [
+          {
+            "field": "degree",
+            "value": "bachelor",
+            "uncertain": true
+          },
+          {
+            "field": "gpa",
+            "value": {
+              "gpa": 3.25,
+              "scale": 4
+            },
+            "uncertain": true
+          },
+          {
+            "field": "gpa",
+            "value": {
+              "gpa": 3.25,
+              "scale": 4
+            },
+            "uncertain": false
+          }
+        ],
+        "textLength": 3410,
+        "sampleText": "SYNTHETIC NINETEEN PAGE ACADEMIC RECORD\nKabul Synthetic University\nDegree: Bachelor of Science\nCumulative GPA: 3.25 / 4.00\nThis synthetic document is for OCR testing only.\nSYNTHETIC TRANSCRIPT PAGE 2 OF 19\nKabul Synthetic University\nCourse Code: CS-102\nCourse Title: Synthetic Course 2\nCredits: 3\nGrade: A\nThis synthetic document is for OCR testing only.\nSYNTHETIC TRANSCRIPT PAGE 3 OF 19\nKabul Synth"
+      },
+      {
+        "fixture": "booklet-50",
+        "kind": "booklet-50",
+        "input": "pdf",
+        "pages": 50,
+        "sha256": "f717813ee24214575b8382217f160c9d6037c702473fb4c38664ddeaa96e4f8b",
+        "pageImageHashes": [
+          {
+            "sha256": "d15d8207d08e9ad90cb202f96009e9a861774f300f549edb563fcf542e6acceb",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "a3659ee9bb419f9071c3ebbac9f7fed0e61796f20ca2cfbbd0e925b7f0e19c90",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "e7d52fd4b2c631728ad87656c4d397e575cefef1968d8240a331d4dc7f1b0d7e",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "c1a350d60d33c5a8f8e1c495775cb266b6a3bc6f410e3125b3bb1d5d7d1e9502",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "b8c4e52e3d95dd1b37578096893810ca6f64554fd3a6880351b92b0364931507",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "9111d5ab91aad09d52771508183d9db698e9829c99e1481e57ba0a2ae55f5b66",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "ff89e6654a2617ce8a5d7387b187eabef0ec1a9d37dcd86d314756bf766ee3fc",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "8c0c45f465f4b9640f674434174b1a9544f79fbd79a0cbef2454aef8d9ed2454",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "7afa85a24130755cb34b0ff507a8386515b5619e35b7576e8674fd7ac7971023",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "5bca3738c99e688b2edbb6597e2c0e315ad2a742b10870adf1048130d935b726",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "3fc482242c34c2cbac28b7365b13a8e1daed296eb347263db617674ce4d39c1d",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "9b189a765b7b93ddd42087699f69af3775e94432e5307871a65c26910b716197",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "922220511c20670f494d00557df3e2a4ac1c3d609f6b066fa80b92f6ef524274",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "3b4ec30efc5e2c4f5430faa867df2b84d8d68c0ad4ea320c78587631835a7f5f",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "83ce8ef45b6721a4115e18b7ef51bde259d9e6e2950c20b1d6839e4a1050869e",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "f7b351d7f044d519c4ca9e5aa3c3e02a799703d3c68b109703a9521706888368",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "01ba13c8dcfc3958d720bbb7db25642788b529aa14d7ec5e5d4e5f79ab1cdfc3",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "58ec6a2249b2db6696e9b0a3c854b669534770bf59833d92596da95bf87cfc74",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "516bdef1abfc315f1986eaf635d0943714f2ae2e7d38701d4c5a697c40df5aa9",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "f8c9e4cccfeebfda62ad39fa319ca2a5391bce245a9920d25f789463f578de2b",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "e0182899b74f2fea242d4c117d014908bfeccfd2261bab006a3f4cf16d57e2c4",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "e05931a84df5475825c3bd70824ec72408100f64f1333d9db559889ba83287b1",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "6065a5666cd7bbb681f3cd58687e67338e82b9339491496256c848b20b843ece",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "baec6be46ab4e355302a4444a213ca0d38c281e7113556d4a5ae5038b09eccac",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "818a1eef1bad7d56c9736004290137606145d07cb7846f06e353a70e4f6d5cb9",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "d7490cd01ec76d13d79070358a5df466a717d1058e94f584966a8d8854e9d925",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "6286ff1bfd5ea12b504c5f62f3c089b7b861b3fbcc12dbf52350d0c524f2c850",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "e64115719cf4504ab50656aeb1d9c568c6e8e1829439d88ddacd5af721e67415",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "408af7aaf985273b1d6802b1984beb7762cf8e3c471b48ec8f5d4266e3318c46",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "f07890fde9fa8c7c84c88327ff0dd97f8f7705dc60485f591b962629ad4c3865",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "c29283c637929a3dcf8f5eec7df2f4500112db9129ad975407c0431a1907dac2",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "6dcaec34fb48e1b43126c2e7b14efb913980e7889db1ba8d9a7cf7fd1429040b",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "34c1c42f27bd600e7820fe4824202604a149e854acefeab993f3f36cadb4df87",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "a0b2deb7f93bca24c1d614928e07051d39dec34bd5c23b2e5a0d4e7cdec8c25b",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "f017dc45bb92af358e606135f2fa2328da31cb73822414d15d57a10e8d60c49f",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "3e9a0624d9eb3e77e2cb906472b29441b693c08884fef5482ee09d18d400e7e1",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "35e24529fd16ed203a288a80575e934a60bd0189b93e0c339a8cd610ecc87ffb",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "d7781c80775361d86f7e1a2361f96d376d75c86c9d1850f065fb6f6d60530718",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "16c6a4b4da6f87e4c01b23eaeb78e8caf4f49035dfebf794e8bf38a9e2665245",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "826485d39d4c3b1a8450b7cc19c7cd9bc0868374b6783c8ea3ab709b5694237b",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "c3809c75d573f0e06967d0106ceefac0a27f2d6feb1833271ed80b69e8684172",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "98a5cefc458b4ce950f558707e521e30e0fe387ed1e2a68e321702aa7a486907",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "bc7fd3979ea2cbbe829719f7b2aafce0dcc12ea00276d8c71bf6588c063ef303",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "597745b1e3eb47012ffb39d47ed384f952367a357fb71368eb669dbcc7b3b593",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "4a59417bd1626f241e1b091a10ad87d7305928376c17963e448af7b55ea93f77",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "c38acf1606e354e94bbe5255f4d62ce2cd1b83585722bb1f8f3819c16c46cf8f",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "f5aa889416436590d56595d29977c74e8269e10fcec718438a75507531277ca0",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "6d2d29f6221055e528593c7575dde4ec7c1e2c1b64464cec4fbaef078101f392",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "5f494a66bf10f5271e1eed72d0e57e0b49ad65f2c419746bf5a20c2567277725",
+            "width": 900,
+            "height": 1160
+          },
+          {
+            "sha256": "e60ea13560b1df3c3dc751f011fed2e013c8a5f3ae67ab2c4de6826618751aae",
+            "width": 900,
+            "height": 1160
+          }
+        ],
+        "ocrLanguage": "auto",
+        "durationMs": 30222,
+        "ok": true,
+        "error": null,
+        "rejection": null,
+        "confidence": 95,
+        "detection": {
+          "mode": "auto",
+          "requested": "auto",
+          "languages": [
+            "eng"
+          ],
+          "detected": "eng",
+          "uncertain": false,
+          "reason": "clear",
+          "scripts": {
+            "latin": 131,
+            "arabic": 0
+          },
+          "confidence": 95
+        },
+        "warnings": [],
+        "reviewPages": [
+          {
+            "page": 1,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 131,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 2,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 3,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 4,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 5,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 6,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 7,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 8,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 9,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 10,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 11,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 12,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 13,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 14,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 15,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 16,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 17,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 18,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 19,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 20,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 21,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 138,
+                "arabic": 1
+              },
+              "confidence": 93
+            }
+          },
+          {
+            "page": 22,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 23,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 24,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 25,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 26,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 27,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 28,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 29,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 30,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 31,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 136,
+                "arabic": 1
+              },
+              "confidence": 94
+            }
+          },
+          {
+            "page": 32,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 33,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 34,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 35,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 36,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 37,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 38,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 39,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 40,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 41,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 138,
+                "arabic": 1
+              },
+              "confidence": 92
+            }
+          },
+          {
+            "page": 42,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 43,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 44,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 45,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 46,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 47,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 48,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 49,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 140,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          },
+          {
+            "page": 50,
+            "status": "ok",
+            "warnings": [],
+            "detection": {
+              "mode": "auto",
+              "requested": "auto",
+              "languages": [
+                "eng"
+              ],
+              "detected": "eng",
+              "uncertain": false,
+              "reason": "clear",
+              "scripts": {
+                "latin": 72,
+                "arabic": 0
+              },
+              "confidence": 95
+            }
+          }
+        ],
+        "pageCount": 50,
+        "selectedPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "fieldsMatched": [
+          "SYNTHETIC FIFTY PAGE",
+          "Kabul Synthetic University",
+          "3.50",
+          "SYNTHETIC END OF RECORD"
+        ],
+        "fieldsTotal": 4,
+        "fields": [
+          {
+            "field": "SYNTHETIC FIFTY PAGE",
+            "matched": true
+          },
+          {
+            "field": "Kabul Synthetic University",
+            "matched": true
+          },
+          {
+            "field": "3.50",
+            "matched": true
+          },
+          {
+            "field": "SYNTHETIC END OF RECORD",
+            "matched": true
+          }
+        ],
+        "claims": [
+          {
+            "field": "degree",
+            "value": "bachelor",
+            "uncertain": true
+          },
+          {
+            "field": "gpa",
+            "value": {
+              "gpa": 3.5,
+              "scale": 4
+            },
+            "uncertain": false
+          }
+        ],
+        "textLength": 9140,
+        "sampleText": "SYNTHETIC FIFTY PAGE ACADEMIC RECORD\nKabul Synthetic University\nDegree: Bachelor of Science\nStudent ID: STU-2026-05050\nThis synthetic document is for OCR testing only.\nSYNTHETIC TRANSCRIPT PAGE 2 OF 50\nKabul Synthetic University\nCourse Code: CS-102\nCourse Title: Synthetic Course 2\nCredits: 3\nGrade: A\nThis synthetic document is for OCR testing only.\nSYNTHETIC TRANSCRIPT PAGE 3 OF 50\nKabul Synthetic"
+      }
+    ],
+    "summary": {
+      "cases": 15,
+      "passedExtraction": 12,
+      "rejectedAsExpected": 3,
+      "casesWithAllFields": 12,
+      "casesWithFields": 12,
+      "pageCounts": [
+        {
+          "fixture": "table-pdf-pages",
+          "pages": 3,
+          "ok": true,
+          "selectedPages": 3
+        },
+        {
+          "fixture": "booklet-19",
+          "pages": 19,
+          "ok": true,
+          "selectedPages": 19
+        },
+        {
+          "fixture": "booklet-50",
+          "pages": 50,
+          "ok": true,
+          "selectedPages": 50
+        }
+      ],
+      "fixtureHashes": {
+        "layout-a-code-credits-grade-points": "9bf76be8a2ebed3790b871c293b56f167f27ab0a14e797b43c56b6c08e5ee954",
+        "layout-b-code-title-credits-grade-points": "ea8bc7e23a6d4d3c748730c6643ba380fe126a7709696278c7f54fadc0e87349",
+        "layout-c-title-credits-grade": "859d4a3c8914bfbe8c8061b48bd90d2a3d42b3096fd1b0430642e3e8b97d2cb9",
+        "layout-d-title-marks-max-credits-grade": "b0261157c922522c6cceffc59e50bde2ce83030ce4f91bfcd3c435fb7e64bd4f",
+        "marks-sheet": "c0705fc7d91892becc4c03fc5daec2b51630b2454d814dea55f88482564d52cc",
+        "mixed-en-fa-ps": "94fce8afd3958bc3ad17d9253e56be88bd8ce0ac9d5e13e190705b43671ae3c9",
+        "bidi-gpa-mixed": "6cc4d2fe2d670c7152c433a37d36cb8c212e10808bc42b66f5a55aea1d237ea0",
+        "stray-latin-dari": "186b16823aa64b687ecbe046a29d340fab7997a58b2428f5d6195de37575b67e",
+        "faint-readable": "c95f904778b89093c14e71970cad2d06fcf764930978e3aad1d77cd1d158bd67",
+        "faint-unreadable": "f201a49c03a026186b9c0f619a520ec5e1d3b0270f3c178d9178749e93422502",
+        "random-noise": "b0e0afecf16b691bf584c968787e438a0ea206d8d2e99e6b9a8678ccda406c13",
+        "garbage-grid": "60452e9d6573eb6f1cf5fbd01931f99ce0b70ba1196ab2ddbb29d0f9c12f0cb0",
+        "table-pdf-pages": {
+          "bytes": 157944,
+          "sha256": "fc116fb40cca4b879c696564db606670276643e526395826ec47de0cefd0695e",
+          "pageCount": 3,
+          "pages": [
+            {
+              "sha256": "a08fac28ad24f96058024474d4b8f53b32b9b9389ca5a72ad5de8bf8da9b7fab",
+              "width": 1000,
+              "height": 1300
+            },
+            {
+              "sha256": "9bf76be8a2ebed3790b871c293b56f167f27ab0a14e797b43c56b6c08e5ee954",
+              "width": 1275,
+              "height": 1650
+            },
+            {
+              "sha256": "777743f410b1f64c02573157c332c03c5e99f55df7aaa7dc2d003a3ddae5628f",
+              "width": 1000,
+              "height": 1300
+            }
+          ]
+        },
+        "booklet-19": {
+          "bytes": 800981,
+          "sha256": "327aace1bb2544786109ebf5d07439fca525705c99a64cea158f70a658930993",
+          "pageCount": 19,
+          "pages": [
+            {
+              "sha256": "0356c0959caf47f72a8a6e7b18a00544c17b9e7e8c41bceb43ffebefb03f61cf",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "8cec78e6189480e4351caca161a15fbcba389c8dc6005d3595fe37a4ad7a2b1e",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "01b6adea19c4fb54375efa6a670edcce6011abb534f52a870efbca7c4a33e8c3",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "2cdbe3f8f2a9585c112fe801db6a2cccfea7f96bbfc53af6f54b1b1b5c8999f1",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "44a55b5eab0033a01e6f3905e06f784114b35fbe4b6c25f3beb86cc2eb36ce5d",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "85d3b3bc3b335581c1ba8f580ed30ded61dd0e6860fbd724999aeee676887514",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "82969e4ca606e835d632b0b9e8d8982cff275c370ca64bb8329bec2137921a6d",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "11033ab1f6005815a34321082f2b9278aa4bfc5973ebf39fa66baf9d3447d86d",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "b271a41477b46c5bf53fd9d01f3e8d70be67ce025bec6ad5cd4e3dbf1a15edef",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "e8e69a1ef517ce4985139b3e8d7b3d6b3a1ecd97ca585e7759cb111c4bd5245b",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "66a588be06f147642c5ddda0c2cd9c104508297c18b3e93dc1b4002f6635bd1f",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "e1c7e73060e5f750b7c0157f40de9d5b22bba5864724100c7b0c140a32d4003b",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "5687ac07ebfb6219acabcefc33bb7221c442b55d6d2507b5bdadb7d1efb92a5b",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "a7467d058479ba49cdf4d799bb09fec563642ba63534a2fe7f682cbd908aa504",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "15f9525c97937b386466c4c8656d421104976e457e1878cf53df5d56af68d95e",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "7d14255788a5e8d2070db56461d682ad9e95194b27922ae5f223e0bb3985e6ef",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "d92ad5dcd511819398448de177d89ac4d7728f152ba40212ad8909a6ccf120e3",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "6ab4bfc37beed56a8b140f385b4af58652de6de025ca01a9ff316164ef77e9bd",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "dc8c401d18fc67ad5f0b482955ffefc1a9e49e5c695565bb91b8323aed8ca8b6",
+              "width": 900,
+              "height": 1160
+            }
+          ]
+        },
+        "booklet-50": {
+          "bytes": 2140593,
+          "sha256": "f717813ee24214575b8382217f160c9d6037c702473fb4c38664ddeaa96e4f8b",
+          "pageCount": 50,
+          "pages": [
+            {
+              "sha256": "d15d8207d08e9ad90cb202f96009e9a861774f300f549edb563fcf542e6acceb",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "a3659ee9bb419f9071c3ebbac9f7fed0e61796f20ca2cfbbd0e925b7f0e19c90",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "e7d52fd4b2c631728ad87656c4d397e575cefef1968d8240a331d4dc7f1b0d7e",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "c1a350d60d33c5a8f8e1c495775cb266b6a3bc6f410e3125b3bb1d5d7d1e9502",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "b8c4e52e3d95dd1b37578096893810ca6f64554fd3a6880351b92b0364931507",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "9111d5ab91aad09d52771508183d9db698e9829c99e1481e57ba0a2ae55f5b66",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "ff89e6654a2617ce8a5d7387b187eabef0ec1a9d37dcd86d314756bf766ee3fc",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "8c0c45f465f4b9640f674434174b1a9544f79fbd79a0cbef2454aef8d9ed2454",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "7afa85a24130755cb34b0ff507a8386515b5619e35b7576e8674fd7ac7971023",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "5bca3738c99e688b2edbb6597e2c0e315ad2a742b10870adf1048130d935b726",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "3fc482242c34c2cbac28b7365b13a8e1daed296eb347263db617674ce4d39c1d",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "9b189a765b7b93ddd42087699f69af3775e94432e5307871a65c26910b716197",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "922220511c20670f494d00557df3e2a4ac1c3d609f6b066fa80b92f6ef524274",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "3b4ec30efc5e2c4f5430faa867df2b84d8d68c0ad4ea320c78587631835a7f5f",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "83ce8ef45b6721a4115e18b7ef51bde259d9e6e2950c20b1d6839e4a1050869e",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "f7b351d7f044d519c4ca9e5aa3c3e02a799703d3c68b109703a9521706888368",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "01ba13c8dcfc3958d720bbb7db25642788b529aa14d7ec5e5d4e5f79ab1cdfc3",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "58ec6a2249b2db6696e9b0a3c854b669534770bf59833d92596da95bf87cfc74",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "516bdef1abfc315f1986eaf635d0943714f2ae2e7d38701d4c5a697c40df5aa9",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "f8c9e4cccfeebfda62ad39fa319ca2a5391bce245a9920d25f789463f578de2b",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "e0182899b74f2fea242d4c117d014908bfeccfd2261bab006a3f4cf16d57e2c4",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "e05931a84df5475825c3bd70824ec72408100f64f1333d9db559889ba83287b1",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "6065a5666cd7bbb681f3cd58687e67338e82b9339491496256c848b20b843ece",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "baec6be46ab4e355302a4444a213ca0d38c281e7113556d4a5ae5038b09eccac",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "818a1eef1bad7d56c9736004290137606145d07cb7846f06e353a70e4f6d5cb9",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "d7490cd01ec76d13d79070358a5df466a717d1058e94f584966a8d8854e9d925",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "6286ff1bfd5ea12b504c5f62f3c089b7b861b3fbcc12dbf52350d0c524f2c850",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "e64115719cf4504ab50656aeb1d9c568c6e8e1829439d88ddacd5af721e67415",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "408af7aaf985273b1d6802b1984beb7762cf8e3c471b48ec8f5d4266e3318c46",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "f07890fde9fa8c7c84c88327ff0dd97f8f7705dc60485f591b962629ad4c3865",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "c29283c637929a3dcf8f5eec7df2f4500112db9129ad975407c0431a1907dac2",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "6dcaec34fb48e1b43126c2e7b14efb913980e7889db1ba8d9a7cf7fd1429040b",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "34c1c42f27bd600e7820fe4824202604a149e854acefeab993f3f36cadb4df87",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "a0b2deb7f93bca24c1d614928e07051d39dec34bd5c23b2e5a0d4e7cdec8c25b",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "f017dc45bb92af358e606135f2fa2328da31cb73822414d15d57a10e8d60c49f",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "3e9a0624d9eb3e77e2cb906472b29441b693c08884fef5482ee09d18d400e7e1",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "35e24529fd16ed203a288a80575e934a60bd0189b93e0c339a8cd610ecc87ffb",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "d7781c80775361d86f7e1a2361f96d376d75c86c9d1850f065fb6f6d60530718",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "16c6a4b4da6f87e4c01b23eaeb78e8caf4f49035dfebf794e8bf38a9e2665245",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "826485d39d4c3b1a8450b7cc19c7cd9bc0868374b6783c8ea3ab709b5694237b",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "c3809c75d573f0e06967d0106ceefac0a27f2d6feb1833271ed80b69e8684172",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "98a5cefc458b4ce950f558707e521e30e0fe387ed1e2a68e321702aa7a486907",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "bc7fd3979ea2cbbe829719f7b2aafce0dcc12ea00276d8c71bf6588c063ef303",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "597745b1e3eb47012ffb39d47ed384f952367a357fb71368eb669dbcc7b3b593",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "4a59417bd1626f241e1b091a10ad87d7305928376c17963e448af7b55ea93f77",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "c38acf1606e354e94bbe5255f4d62ce2cd1b83585722bb1f8f3819c16c46cf8f",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "f5aa889416436590d56595d29977c74e8269e10fcec718438a75507531277ca0",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "6d2d29f6221055e528593c7575dde4ec7c1e2c1b64464cec4fbaef078101f392",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "5f494a66bf10f5271e1eed72d0e57e0b49ad65f2c419746bf5a20c2567277725",
+              "width": 900,
+              "height": 1160
+            },
+            {
+              "sha256": "e60ea13560b1df3c3dc751f011fed2e013c8a5f3ae67ab2c4de6826618751aae",
+              "width": 900,
+              "height": 1160
+            }
+          ]
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "document": "en-transcript",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "en",
+      "phase": "before",
+      "ocrLanguage": "eng",
+      "durationMs": 1038,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 94,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "missingFields": [],
+      "textLength": 226,
+      "sampleText": "SYNTHETIC ACADEMIC TRANSCRIPT\nKabul Synthetic University\nStudent Name: Synthetic Sample\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nAward Date: 2026-07-15\nProgram: Computer Science\nThis is a synthetic test document"
+    },
+    {
+      "document": "en-transcript",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "en",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1272,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 94,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "missingFields": [],
+      "textLength": 226,
+      "sampleText": "SYNTHETIC ACADEMIC TRANSCRIPT\nKabul Synthetic University\nStudent Name: Synthetic Sample\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nAward Date: 2026-07-15\nProgram: Computer Science\nThis is a synthetic test document"
+    },
+    {
+      "document": "en-certificate",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "en",
+      "phase": "before",
+      "ocrLanguage": "eng",
+      "durationMs": 872,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 95,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "missingFields": [],
+      "textLength": 206,
+      "sampleText": "SYNTHETIC DEGREE CERTIFICATE\nKabul Synthetic University\nThis certifies the award of the degree\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nAward Date: 2026-07-15\nIssued for software testing only"
+    },
+    {
+      "document": "en-certificate",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "en",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1058,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 95,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "missingFields": [],
+      "textLength": 206,
+      "sampleText": "SYNTHETIC DEGREE CERTIFICATE\nKabul Synthetic University\nThis certifies the award of the degree\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nAward Date: 2026-07-15\nIssued for software testing only"
+    },
+    {
+      "document": "fa-document",
+      "documentLanguages": [
+        "fas"
+      ],
+      "uiLanguage": "en",
+      "phase": "before",
+      "ocrLanguage": "eng",
+      "durationMs": 4346,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 36,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": true,
+      "detectionReason": "low_confidence",
+      "detectedCorrect": false,
+      "pageStatus": "review",
+      "warnings": [
+        "language_uncertain"
+      ],
+      "fieldsTotal": 6,
+      "fieldsMatched": 0.3333333333333333,
+      "matchedFields": [
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [
+        "university",
+        "record",
+        "degree",
+        "gpa label"
+      ],
+      "textLength": 147,
+      "sampleText": "silo] digal = Laos cd go dis\nJ digai 0 ails\n4S 4295 50 ws (3 @\nGgad pase 1b\nlad luo Sse\n3.60/4.0 : Jus\n1405/04/12 ily py\nCons! isla gly dads sis op"
+    },
+    {
+      "document": "fa-document",
+      "documentLanguages": [
+        "fas"
+      ],
+      "uiLanguage": "en",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1384,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 88,
+      "detected": "fas",
+      "detectedLanguages": [
+        "fas"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 6,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "university",
+        "record",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [],
+      "textLength": 175,
+      "sampleText": "سند موقت تحصیلی = نمونه آزمایشی\nدانشگاه نمونه کابل\nبه این سند می‌گوید که\nنام: مریم نمونه\nمدرک تحصیلی: لیسانس\nمعدل: 3.60/4.0\nتاریخ فراغت: 1405/04/12\nاین سند فقط برای آزمایش است"
+    },
+    {
+      "document": "ps-document",
+      "documentLanguages": [
+        "pus"
+      ],
+      "uiLanguage": "en",
+      "phase": "before",
+      "ocrLanguage": "eng",
+      "durationMs": 4294,
+      "method": null,
+      "error": "emptyFile",
+      "confidence": null,
+      "detected": "unknown",
+      "detectedLanguages": [],
+      "detectionUncertain": true,
+      "detectionReason": "missing",
+      "detectedCorrect": false,
+      "pageStatus": null,
+      "warnings": [],
+      "fieldsTotal": 5,
+      "fieldsMatched": 0,
+      "matchedFields": [],
+      "missingFields": [
+        "university",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "textLength": 0,
+      "sampleText": ""
+    },
+    {
+      "document": "ps-document",
+      "documentLanguages": [
+        "pus"
+      ],
+      "uiLanguage": "en",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 2601,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 85,
+      "detected": "pus",
+      "detectedLanguages": [
+        "pus"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 5,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "university",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [],
+      "textLength": 204,
+      "sampleText": "د تحصيلي سند نمونه - یوازې 3 ازموینې لپاره\nنمونه پوهنتون کابل\nدې ته د لبسانس سند ورکوي\nنوم: زرغونه نمونه\nدرجه تحصیلىی: لېسانس\nد نمرو اوسط: 3.40/4.0\nد فراغت نېټه: 1405/05/20\nدا سند يوازي 3 ازموینې لپاره دی"
+    },
+    {
+      "document": "mixed-document",
+      "documentLanguages": [
+        "eng",
+        "fas"
+      ],
+      "uiLanguage": "en",
+      "phase": "before",
+      "ocrLanguage": "eng",
+      "durationMs": 1395,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 72,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": false,
+      "pageStatus": "review",
+      "warnings": [],
+      "fieldsTotal": 6,
+      "fieldsMatched": 0.5,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa"
+      ],
+      "missingFields": [
+        "university",
+        "record",
+        "local degree"
+      ],
+      "textLength": 125,
+      "sampleText": "Kabul Synthetic University\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nJE digas LA KY\nila Leon Sys\n3.60/4.0: Juss"
+    },
+    {
+      "document": "mixed-document",
+      "documentLanguages": [
+        "eng",
+        "fas"
+      ],
+      "uiLanguage": "en",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 873,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 90,
+      "detected": "eng+fas",
+      "detectedLanguages": [
+        "eng",
+        "fas"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 6,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "university",
+        "record",
+        "local degree"
+      ],
+      "missingFields": [],
+      "textLength": 144,
+      "sampleText": "Kabul Synthetic University\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\n‏کابل‎ digas ‏دانشگاه‎\n‏مدرک تحصیلی: لیسانس‎\n3.60/4.0 ‏معدل:‎"
+    },
+    {
+      "document": "en-transcript-table",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "en",
+      "phase": "before",
+      "ocrLanguage": "eng",
+      "durationMs": 1052,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 88,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "review",
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "course code",
+        "grade",
+        "gpa"
+      ],
+      "missingFields": [],
+      "textLength": 360,
+      "sampleText": "HERAT INVENTED UNIVERSITY\nOfficial Academic Transcript\nStudent name: Test Person\nMTH 101\t3\tA\t12.0\nPHY 110\t4\tB+\t132\nCHM 120\t4\tB\t12.0\nENG 105\tL\tA-\t7.4\nCSC 210\t3\tA\t12.0\nSTA 230\ta\tB\t9.0\nECO 150\t3\tC+\t6.9\nHIS 140\tL\tB-\t5.4\nBIO 115\t4\tA\t16.0\nCSC 340\ta\tB+\t9.9\nMTH 220\t3\tA-\till]\nCSC 410\ta\tA\t120\nCumulative GPA: "
+    },
+    {
+      "document": "en-transcript-table",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "en",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1547,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 91,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "course code",
+        "grade",
+        "gpa"
+      ],
+      "missingFields": [],
+      "textLength": 356,
+      "sampleText": "HERAT INVENTED UNIVERSITY\nOfficial Academic Transcript\nStudent name: Test Person\nMTH 101\t3\tA\t12.0\nPHY 110\t4\tB+\t132\nCHM 120\t4\tB\t12.0\nENG 105\t2\t۸-\t7.4\nCSC 210\t3\tA\t12.0\nSTA 230\ta\tB\t9.0\nECO 150\t3\tC+\t6.9\nHIS 140\t2\t8\t5.4\nBIO 115\t4\tA\t16.0\nCSC 340\ta\tB+\t‏وو‎\nMTH 0\t3\tA-\t11\nCSC 410\ta\tA\t120\nCumulative GPA: 3.52"
+    },
+    {
+      "document": "en-transcript",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "fa",
+      "phase": "before",
+      "ocrLanguage": "fas",
+      "durationMs": 2713,
+      "method": null,
+      "error": "emptyFile",
+      "confidence": null,
+      "detected": "unknown",
+      "detectedLanguages": [],
+      "detectionUncertain": true,
+      "detectionReason": "missing",
+      "detectedCorrect": false,
+      "pageStatus": null,
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 0,
+      "matchedFields": [],
+      "missingFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "textLength": 0,
+      "sampleText": ""
+    },
+    {
+      "document": "en-transcript",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "fa",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1068,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 94,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "missingFields": [],
+      "textLength": 226,
+      "sampleText": "SYNTHETIC ACADEMIC TRANSCRIPT\nKabul Synthetic University\nStudent Name: Synthetic Sample\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nAward Date: 2026-07-15\nProgram: Computer Science\nThis is a synthetic test document"
+    },
+    {
+      "document": "en-certificate",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "fa",
+      "phase": "before",
+      "ocrLanguage": "fas",
+      "durationMs": 1451,
+      "method": null,
+      "error": "emptyFile",
+      "confidence": null,
+      "detected": "unknown",
+      "detectedLanguages": [],
+      "detectionUncertain": true,
+      "detectionReason": "missing",
+      "detectedCorrect": false,
+      "pageStatus": null,
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 0,
+      "matchedFields": [],
+      "missingFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "textLength": 0,
+      "sampleText": ""
+    },
+    {
+      "document": "en-certificate",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "fa",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 926,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 95,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "missingFields": [],
+      "textLength": 206,
+      "sampleText": "SYNTHETIC DEGREE CERTIFICATE\nKabul Synthetic University\nThis certifies the award of the degree\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nAward Date: 2026-07-15\nIssued for software testing only"
+    },
+    {
+      "document": "fa-document",
+      "documentLanguages": [
+        "fas"
+      ],
+      "uiLanguage": "fa",
+      "phase": "before",
+      "ocrLanguage": "fas",
+      "durationMs": 966,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 85,
+      "detected": "fas",
+      "detectedLanguages": [
+        "fas"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "review",
+      "warnings": [],
+      "fieldsTotal": 6,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "university",
+        "record",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [],
+      "textLength": 175,
+      "sampleText": "سند موقت تحصیلی - نمونه آزمایشی\nدانشگاه نمونه کابل\nبه این سند می‌گوید که\nنام: مریم نمونه\nمدرک تحصیلی: لیسانس\nمعدل: 3.60/4.0\nتاریخ فراغت: 1405/04/12\nاین سند فقط برای آزمایش است"
+    },
+    {
+      "document": "fa-document",
+      "documentLanguages": [
+        "fas"
+      ],
+      "uiLanguage": "fa",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1159,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 88,
+      "detected": "fas",
+      "detectedLanguages": [
+        "fas"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 6,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "university",
+        "record",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [],
+      "textLength": 175,
+      "sampleText": "سند موقت تحصیلی = نمونه آزمایشی\nدانشگاه نمونه کابل\nبه این سند می‌گوید که\nنام: مریم نمونه\nمدرک تحصیلی: لیسانس\nمعدل: 3.60/4.0\nتاریخ فراغت: 1405/04/12\nاین سند فقط برای آزمایش است"
+    },
+    {
+      "document": "ps-document",
+      "documentLanguages": [
+        "pus"
+      ],
+      "uiLanguage": "fa",
+      "phase": "before",
+      "ocrLanguage": "fas",
+      "durationMs": 1488,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 82,
+      "detected": "pus",
+      "detectedLanguages": [
+        "pus"
+      ],
+      "detectionUncertain": true,
+      "detectionReason": "script_mismatch",
+      "detectedCorrect": true,
+      "pageStatus": "review",
+      "warnings": [
+        "language_uncertain"
+      ],
+      "fieldsTotal": 5,
+      "fieldsMatched": 0.8,
+      "matchedFields": [
+        "university",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [
+        "degree"
+      ],
+      "textLength": 203,
+      "sampleText": "د تحصيلي سند نمونه - يوازي د آزمويني لپاره\nنمونه پوهنتون کابل\nدي ته د لبسانس سند وركوي\nنوم زرغونه نمونه\nدرجه تحصیلی: لبسانس\nد نمرو اوسط: 3.40/4.0\nد فراغت نبیه: 1405/05/20\nدا سند يوازي زت آزمويني لپاره دی"
+    },
+    {
+      "document": "ps-document",
+      "documentLanguages": [
+        "pus"
+      ],
+      "uiLanguage": "fa",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 2288,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 85,
+      "detected": "pus",
+      "detectedLanguages": [
+        "pus"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 5,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "university",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [],
+      "textLength": 204,
+      "sampleText": "د تحصيلي سند نمونه - یوازې 3 ازموینې لپاره\nنمونه پوهنتون کابل\nدې ته د لبسانس سند ورکوي\nنوم: زرغونه نمونه\nدرجه تحصیلىی: لېسانس\nد نمرو اوسط: 3.40/4.0\nد فراغت نېټه: 1405/05/20\nدا سند يوازي 3 ازموینې لپاره دی"
+    },
+    {
+      "document": "mixed-document",
+      "documentLanguages": [
+        "eng",
+        "fas"
+      ],
+      "uiLanguage": "fa",
+      "phase": "before",
+      "ocrLanguage": "fas",
+      "durationMs": 1175,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 66,
+      "detected": "fas",
+      "detectedLanguages": [
+        "fas"
+      ],
+      "detectionUncertain": true,
+      "detectionReason": "low_confidence",
+      "detectedCorrect": false,
+      "pageStatus": "review",
+      "warnings": [
+        "language_uncertain"
+      ],
+      "fieldsTotal": 6,
+      "fieldsMatched": 0.5,
+      "matchedFields": [
+        "university",
+        "record",
+        "local degree"
+      ],
+      "missingFields": [
+        "institution",
+        "degree",
+        "gpa"
+      ],
+      "textLength": 115,
+      "sampleText": "1۷ 5۷۳1۵۲۱ ۷۱اص۴3\n6 ۴\t836۱6۱۵۲ :069۲66\n0 / 3.48 :0۳۸ 0۳۷۱۵1۷6\nدانشگاه نمونه کابل\nمدرک تحصیلی: لیسانس\nمعدل: 3.60/4.0"
+    },
+    {
+      "document": "mixed-document",
+      "documentLanguages": [
+        "eng",
+        "fas"
+      ],
+      "uiLanguage": "fa",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1175,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 90,
+      "detected": "eng+fas",
+      "detectedLanguages": [
+        "eng",
+        "fas"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 6,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "university",
+        "record",
+        "local degree"
+      ],
+      "missingFields": [],
+      "textLength": 144,
+      "sampleText": "Kabul Synthetic University\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\n‏کابل‎ digas ‏دانشگاه‎\n‏مدرک تحصیلی: لیسانس‎\n3.60/4.0 ‏معدل:‎"
+    },
+    {
+      "document": "en-transcript-table",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "fa",
+      "phase": "before",
+      "ocrLanguage": "fas",
+      "durationMs": 2114,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 68,
+      "detected": "fas",
+      "detectedLanguages": [
+        "fas"
+      ],
+      "detectionUncertain": true,
+      "detectionReason": "low_confidence",
+      "detectedCorrect": false,
+      "pageStatus": "review",
+      "warnings": [
+        "language_uncertain"
+      ],
+      "fieldsTotal": 4,
+      "fieldsMatched": 0,
+      "matchedFields": [],
+      "missingFields": [
+        "institution",
+        "course code",
+        "grade",
+        "gpa"
+      ],
+      "textLength": 300,
+      "sampleText": "۷ ۱ ۱\t۲۱۳۲۸۲۱۵۷۴۲۲۴۵\n1\t۸30616 اد۵ا070\n5100601 ۱۵۲6۵: 69\n20\t۸\t3\t1\t۱۱۲۲۱\n132\t+8\t4\t0 ۳۲۷\n20\t8\t4\t0 0۲۱\n7.4\t-۸\t2\t5\t۴۸6۳\n20\t۸\t3\t(22110 (9216)\n9.0\t8\t3\t0 57۸\n69\t4\t3\t0 ۴۳۵0\n5.4\t8\t2\t0\t۲۱5\n1.0\t۸\t4\t5 8۱0\n99\t+8\t3\t(410ل5 960)\n11\t-۸\t3\t0\t۱۷۱۲۲۱\n120\t۸\t3\t60\n0 | 3.52 :60۳۸ 6۳۱۵1۷6\n1۳5 5(۳1۳ ۵16 000۵۳۹ 5 5۵۲ 00 16511۳9"
+    },
+    {
+      "document": "en-transcript-table",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "fa",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1452,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 91,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "course code",
+        "grade",
+        "gpa"
+      ],
+      "missingFields": [],
+      "textLength": 356,
+      "sampleText": "HERAT INVENTED UNIVERSITY\nOfficial Academic Transcript\nStudent name: Test Person\nMTH 101\t3\tA\t12.0\nPHY 110\t4\tB+\t132\nCHM 120\t4\tB\t12.0\nENG 105\t2\t۸-\t7.4\nCSC 210\t3\tA\t12.0\nSTA 230\ta\tB\t9.0\nECO 150\t3\tC+\t6.9\nHIS 140\t2\t8\t5.4\nBIO 115\t4\tA\t16.0\nCSC 340\ta\tB+\t‏وو‎\nMTH 0\t3\tA-\t11\nCSC 410\ta\tA\t120\nCumulative GPA: 3.52"
+    },
+    {
+      "document": "en-transcript",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "ps",
+      "phase": "before",
+      "ocrLanguage": "pus",
+      "durationMs": 3753,
+      "method": null,
+      "error": "emptyFile",
+      "confidence": null,
+      "detected": "unknown",
+      "detectedLanguages": [],
+      "detectionUncertain": true,
+      "detectionReason": "missing",
+      "detectedCorrect": false,
+      "pageStatus": null,
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 0,
+      "matchedFields": [],
+      "missingFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "textLength": 0,
+      "sampleText": ""
+    },
+    {
+      "document": "en-transcript",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "ps",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1514,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 94,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "missingFields": [],
+      "textLength": 226,
+      "sampleText": "SYNTHETIC ACADEMIC TRANSCRIPT\nKabul Synthetic University\nStudent Name: Synthetic Sample\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nAward Date: 2026-07-15\nProgram: Computer Science\nThis is a synthetic test document"
+    },
+    {
+      "document": "en-certificate",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "ps",
+      "phase": "before",
+      "ocrLanguage": "pus",
+      "durationMs": 6914,
+      "method": null,
+      "error": "emptyFile",
+      "confidence": null,
+      "detected": "unknown",
+      "detectedLanguages": [],
+      "detectionUncertain": true,
+      "detectionReason": "missing",
+      "detectedCorrect": false,
+      "pageStatus": null,
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 0,
+      "matchedFields": [],
+      "missingFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "textLength": 0,
+      "sampleText": ""
+    },
+    {
+      "document": "en-certificate",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "ps",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1134,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 95,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "award date"
+      ],
+      "missingFields": [],
+      "textLength": 206,
+      "sampleText": "SYNTHETIC DEGREE CERTIFICATE\nKabul Synthetic University\nThis certifies the award of the degree\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\nAward Date: 2026-07-15\nIssued for software testing only"
+    },
+    {
+      "document": "fa-document",
+      "documentLanguages": [
+        "fas"
+      ],
+      "uiLanguage": "ps",
+      "phase": "before",
+      "ocrLanguage": "pus",
+      "durationMs": 1757,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 81,
+      "detected": "fas",
+      "detectedLanguages": [
+        "fas"
+      ],
+      "detectionUncertain": true,
+      "detectionReason": "script_mismatch",
+      "detectedCorrect": true,
+      "pageStatus": "review",
+      "warnings": [
+        "language_uncertain"
+      ],
+      "fieldsTotal": 6,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "university",
+        "record",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [],
+      "textLength": 175,
+      "sampleText": "سند موقت تحصیلی - نمونه آزمایشی\nدانشگاه نمونه کابل\nبه این سند می گوید که\nنام: مریم نمونه\nمدرک تحصیلی: لیسانس\nمعدل: 3.60/4.0\nتاریخ فراغت: 1405/04/12\nاین سند فقط برای آزمایش است"
+    },
+    {
+      "document": "fa-document",
+      "documentLanguages": [
+        "fas"
+      ],
+      "uiLanguage": "ps",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1501,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 88,
+      "detected": "fas",
+      "detectedLanguages": [
+        "fas"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 6,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "university",
+        "record",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [],
+      "textLength": 175,
+      "sampleText": "سند موقت تحصیلی = نمونه آزمایشی\nدانشگاه نمونه کابل\nبه این سند می‌گوید که\nنام: مریم نمونه\nمدرک تحصیلی: لیسانس\nمعدل: 3.60/4.0\nتاریخ فراغت: 1405/04/12\nاین سند فقط برای آزمایش است"
+    },
+    {
+      "document": "ps-document",
+      "documentLanguages": [
+        "pus"
+      ],
+      "uiLanguage": "ps",
+      "phase": "before",
+      "ocrLanguage": "pus",
+      "durationMs": 1863,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 83,
+      "detected": "pus",
+      "detectedLanguages": [
+        "pus"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 5,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "university",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [],
+      "textLength": 204,
+      "sampleText": "د تحصیلي سند نمونه - یوازې د ازموینې لپاره\nنمونه پوهنتون کابل\nدې ته د لېسانس سند ورکوي\nنوم: زرغونه نمونه\nدرجه تحصیلىی: لېسانس\nد نمرو اوسط: 3.40/4.0\nد فراغت نېټه: 1405/05/20\nدأ سند یوازې د ازموینې لپاره دی"
+    },
+    {
+      "document": "ps-document",
+      "documentLanguages": [
+        "pus"
+      ],
+      "uiLanguage": "ps",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 2601,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 85,
+      "detected": "pus",
+      "detectedLanguages": [
+        "pus"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 5,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "university",
+        "degree",
+        "gpa label",
+        "gpa value",
+        "date year"
+      ],
+      "missingFields": [],
+      "textLength": 204,
+      "sampleText": "د تحصيلي سند نمونه - یوازې 3 ازموینې لپاره\nنمونه پوهنتون کابل\nدې ته د لبسانس سند ورکوي\nنوم: زرغونه نمونه\nدرجه تحصیلىی: لېسانس\nد نمرو اوسط: 3.40/4.0\nد فراغت نېټه: 1405/05/20\nدا سند يوازي 3 ازموینې لپاره دی"
+    },
+    {
+      "document": "mixed-document",
+      "documentLanguages": [
+        "eng",
+        "fas"
+      ],
+      "uiLanguage": "ps",
+      "phase": "before",
+      "ocrLanguage": "pus",
+      "durationMs": 1207,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 63,
+      "detected": "fas",
+      "detectedLanguages": [
+        "fas"
+      ],
+      "detectionUncertain": true,
+      "detectionReason": "script_mismatch",
+      "detectedCorrect": false,
+      "pageStatus": "review",
+      "warnings": [
+        "language_uncertain"
+      ],
+      "fieldsTotal": 6,
+      "fieldsMatched": 0.5,
+      "matchedFields": [
+        "university",
+        "record",
+        "local degree"
+      ],
+      "missingFields": [
+        "institution",
+        "degree",
+        "gpa"
+      ],
+      "textLength": 124,
+      "sampleText": "٥٥٥١ 5۷٧٧1٥ 6 ۳۸٧\n060/٥٥: 836٥٥٥ 6٤٩6\n00۲013111٥ ۳۵ ‏ن‎ 3.48 / 0\n‏دانشگاه نمونه کابل‎\n‏مدرک تحصیلی: لیسانس‎\n3.60/4.0 ‏معدل:‎"
+    },
+    {
+      "document": "mixed-document",
+      "documentLanguages": [
+        "eng",
+        "fas"
+      ],
+      "uiLanguage": "ps",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 937,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 90,
+      "detected": "eng+fas",
+      "detectedLanguages": [
+        "eng",
+        "fas"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 6,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "degree",
+        "gpa",
+        "university",
+        "record",
+        "local degree"
+      ],
+      "missingFields": [],
+      "textLength": 144,
+      "sampleText": "Kabul Synthetic University\nDegree: Bachelor of Science\nCumulative GPA: 3.48 / 4.00\n‏کابل‎ digas ‏دانشگاه‎\n‏مدرک تحصیلی: لیسانس‎\n3.60/4.0 ‏معدل:‎"
+    },
+    {
+      "document": "en-transcript-table",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "ps",
+      "phase": "before",
+      "ocrLanguage": "pus",
+      "durationMs": 3102,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 67,
+      "detected": "pus",
+      "detectedLanguages": [
+        "pus"
+      ],
+      "detectionUncertain": true,
+      "detectionReason": "low_confidence",
+      "detectedCorrect": false,
+      "pageStatus": "review",
+      "warnings": [
+        "language_uncertain"
+      ],
+      "fieldsTotal": 4,
+      "fieldsMatched": 0,
+      "matchedFields": [],
+      "missingFields": [
+        "institution",
+        "course code",
+        "grade",
+        "gpa"
+      ],
+      "textLength": 324,
+      "sampleText": "۱٤٣٢٢۸٢ ۱٧۷١١٣١۲١۴١ ٧\n01/6131 ۸6۵06٧٢۱۴6 756\n5100661 ٢٣٣٢٥\t٢ ۹0\n‎١١١٢١ 1\t3\t۵\t1260‏\n132\tېڅ\t4\t0 ‎٧٣٩۱۷‏\n‎0٢١٨۸ 0\t4\t8\t1260‏\n74\t-م/\t2\t5 6 ١ع‏\n1260\t۵\t3\t210 9329\nمو\t8\t3\t0 5۸\n.مه\tِِّ8\t3\t0 60ع\n5.4\t8چ\t2\t0 ‎۲٢١٢‏\nم\t۵\t4\t5 80\nوو\tېڅ\t3\t2716 2۶\n11\t-م/\t3\t0 ‎١٣٧٧١۱‏\n20\t۵\t3\t856-0\n0 1\t:6۱۸ 00001311106\n1٧15 5١11616 006"
+    },
+    {
+      "document": "en-transcript-table",
+      "documentLanguages": [
+        "eng"
+      ],
+      "uiLanguage": "ps",
+      "phase": "after",
+      "ocrLanguage": "auto",
+      "durationMs": 1481,
+      "method": "local_image_ocr",
+      "error": null,
+      "confidence": 91,
+      "detected": "eng",
+      "detectedLanguages": [
+        "eng"
+      ],
+      "detectionUncertain": false,
+      "detectionReason": "clear",
+      "detectedCorrect": true,
+      "pageStatus": "ok",
+      "warnings": [],
+      "fieldsTotal": 4,
+      "fieldsMatched": 1,
+      "matchedFields": [
+        "institution",
+        "course code",
+        "grade",
+        "gpa"
+      ],
+      "missingFields": [],
+      "textLength": 356,
+      "sampleText": "HERAT INVENTED UNIVERSITY\nOfficial Academic Transcript\nStudent name: Test Person\nMTH 101\t3\tA\t12.0\nPHY 110\t4\tB+\t132\nCHM 120\t4\tB\t12.0\nENG 105\t2\t۸-\t7.4\nCSC 210\t3\tA\t12.0\nSTA 230\ta\tB\t9.0\nECO 150\t3\tC+\t6.9\nHIS 140\t2\t8\t5.4\nBIO 115\t4\tA\t16.0\nCSC 340\ta\tB+\t‏وو‎\nMTH 0\t3\tA-\t11\nCSC 410\ta\tA\t120\nCumulative GPA: 3.52"
+    }
+  ]
+}

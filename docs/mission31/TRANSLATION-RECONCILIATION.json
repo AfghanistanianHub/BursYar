@@ -5,37 +5,48 @@
   "auditNote": "The Mission 29 audit produced by Google AI Studio (117 files, 287 registered entries, 112 revisions, 175 preservations, 34 unregistered findings, truncated JSON manifest) was supplied as an attachment and reconciled against the Mission 27 and Mission 31 source. Every one of the 287 audited rows was compared with the current source and the registry: rows Mission 31 had already repaired keep the Mission 31 value; rows where the audit proposed replacing دانشگاه with پوهنتون in Persian are adjusted to the owner decision (Persian دانشگاه, Pashto پوهنتون); the remaining accepted revisions are applied here and recorded below as patches. Twelve previously unregistered strings are now registered: ten in the reconciliation pass and the last two (pdfPasswordProtected, renderScanPage) in the final closure, giving 316 pending rows. The hero-instrument screen-reader label is now localized in EN, FA and PS (M31-P12); Mission 32 registers it as src/home-copy.js::instrument.paperAria, bringing the registry to 317 pending rows. All AI-assisted copy stays PENDING_HUMAN_REVIEW; nothing here claims human approval.",
   "registry": {
     "file": "docs/TRANSLATION-REVIEW.json",
-    "registeredPending": 317,
+    "registeredPending": 559,
     "registryDeclaredStatus": "PENDING_HUMAN_REVIEW",
     "reviewers": [],
     "approved": 0,
     "bySource": {
-      "src/documents.js": 34,
+      "src/auth-copy.js": 104,
+      "src/auth-status.js": 18,
+      "src/auth-host.js": 4,
+      "src/auth-feedback.js": 5,
+      "src/sign-in-action.js": 5,
+      "src/documents.js": 134,
       "src/profile-form.js": 3,
       "src/academic-evidence-form.js": 4,
       "src/local-workflow.js": 45,
       "src/verifications.js": 8,
-      "src/research-copy.js": 4,
-      "src/dashboard-copy.js": 61,
+      "src/research-copy.js": 13,
+      "src/dashboard-copy.js": 83,
       "src/plan-action.js": 9,
       "src/research-notes.js": 5,
       "src/personal-details.js": 12,
-      "src/analysis-workspace-copy.js": 2,
+      "src/analysis-workspace-copy.js": 4,
       "src/gap-actions.js": 8,
-      "src/main.js": 2,
+      "src/main.js": 6,
       "src/eligibility-demo.js": 3,
       "src/i18n.js": 1,
       "src/source-preview.js": 1,
       "src/analysis-errors.js": 10,
-      "src/auth-copy.js": 98,
-      "src/sign-in-action.js": 2,
       "src/file-control.js": 2,
-      "src/auth-status.js": 2,
-      "src/home-copy.js": 1
+      "src/home-copy.js": 5,
+      "src/scan-recovery-copy.js": 23,
+      "src/language-profile.js": 1,
+      "src/analyzer.js": 6,
+      "src/public-beta-copy.js": 3,
+      "src/approved-story-copy.js": 4,
+      "src/journey-navigation.js": 3,
+      "src/verified-programs.js": 2,
+      "index.html": 3,
+      "src/stale-build.js": 22
     }
   },
   "review": {
-    "workbookRows": 317,
+    "workbookRows": 559,
     "annotatedInThisPass": 27,
     "preserved": 27,
     "proposedRevisions": 0,
@@ -275,8 +286,8 @@
         "registered": true,
         "captured": {
           "en": "Saved scholarships need your choice",
-          "fa": "بورسیه‌های ذخیره‌شده به انتخاب شما نیاز دارند",
-          "ps": "ساتل شوي بورسونه ستاسو انتخاب ته اړتیا لري"
+          "fa": "برای بورسیه‌های ذخیره‌شده در این دستگاه انتخاب کنید",
+          "ps": "په دې وسیله کې ساتل شوي بورسونه ستاسو انتخاب ته اړتیا لري"
         },
         "captureProblem": null
       },
@@ -287,9 +298,9 @@
         "note": "Explains which server erasure the local records may predate; carries the {date} placeholder.",
         "registered": true,
         "captured": {
-          "en": "Your account data was erased on the server on {date}. This device still has saved scholarships that are not on the server. We cannot tell whether they were saved before or after that erasure. Choose whether to keep them and sync them to your account, or remove them from this device.",
-          "fa": "اطلاعات حساب شما در تاریخ {date} در سرور حذف شد. این دستگاه هنوز بورسیه‌های ذخیره‌شده‌ای دارد که در سرور نیستند. نمی‌توانیم تشخیص دهیم که پیش از آن حذف ذخیره شده‌اند یا پس از آن. انتخاب کنید که آن‌ها را نگه دارید و با حساب شما همگام کنید یا از این دستگاه حذف کنید.",
-          "ps": "ستاسو د حساب معلومات په سرور کې په {date} نېټه ړنګ شول. په دې وسیله کې لا هغه ساتل شوي بورسونه شته چې په سرور کې نشته. موږ نشو کولی وپېژنو چې دوی له هغه ړنګېدو مخکې ساتل شوي یا وروسته. وټاکئ چې دوی وساتئ او له خپل حساب سره یې همغږي کړئ، که یې له دې وسیلې څخه ړنګ کړئ."
+          "en": "Your account data was deleted from BursYar on {date}. This device still has saved scholarships that are not in your account. We cannot tell whether you saved them before or after that deletion. Choose whether to keep them and add them to your account, or remove them from this device.",
+          "fa": "اطلاعات حساب شما در تاریخ {date} از بورس‌یار حذف شد. این دستگاه هنوز بورسیه‌های ذخیره‌شده‌ای دارد که در حساب شما نیستند. نمی‌توانیم تشخیص دهیم که آن‌ها را پیش از آن حذف ذخیره کرده‌اید یا پس از آن. انتخاب کنید که آن‌ها را نگه دارید و به حساب شما بیفزایید یا از این دستگاه حذف کنید.",
+          "ps": "ستاسو د حساب معلومات په {date} نېټه له بورس‌یار څخه ړنګ شول. په دې وسیله کې لا هغه ساتل شوي بورسونه شته چې ستاسو په حساب کې نشته. موږ نشو کولی وپېژنو چې تاسو دوی له هغه ړنګېدو مخکې ساتلي وو که وروسته. وټاکئ چې دوی وساتئ او خپل حساب ته یې ورزیات کړئ، که یې له دې وسیلې څخه ړنګ کړئ."
         },
         "captureProblem": null
       },
@@ -300,9 +311,9 @@
         "note": "Positive choice button.",
         "registered": true,
         "captured": {
-          "en": "Keep and sync to my account",
-          "fa": "نگه داشتن و همگام‌سازی با حساب من",
-          "ps": "ساتل او له حساب سره همغږي کول"
+          "en": "Keep and add to my account",
+          "fa": "نگه داشتن و افزودن به حساب من",
+          "ps": "ساتل او زما حساب ته یې ورزیاتول"
         },
         "captureProblem": null
       },
@@ -313,9 +324,9 @@
         "note": "States that kept records may return to the account.",
         "registered": true,
         "captured": {
-          "en": "This syncs your local saved scholarships to your account as new saves. Records from before the erasure may return to your account.",
-          "fa": "با این کار بورسیه‌های ذخیره‌شدهٔ محلی به‌عنوان ذخیره‌های تازه با حساب شما همگام می‌شوند. ممکن است موارد مربوط به پیش از حذف دوباره در حساب شما ظاهر شوند.",
-          "ps": "د دې په کولو سره ستاسو محلي ساتل شوي بورسونه د نویو ساتلو په توګه له حساب سره همغږي کېږي. ښايي له ړنګېدو مخکې موارد بیرته ستاسو حساب ته راشي."
+          "en": "This adds your saved scholarships to your account as new saves. Items saved before the deletion may return to your account.",
+          "fa": "با این کار بورسیه‌های ذخیره‌شدهٔ این دستگاه به‌عنوان ذخیره‌های تازه به حساب شما افزوده می‌شوند. ممکن است موارد ذخیره‌شده پیش از حذف دوباره در حساب شما ظاهر شوند.",
+          "ps": "دا ستاسو ساتل شوي بورسونه د نویو ساتلو په توګه ستاسو حساب ته ورزیاتوي. ښايي له ړنګېدو مخکې ساتل شوي موارد بیرته ستاسو حساب ته راشي."
         },
         "captureProblem": null
       },
@@ -326,9 +337,9 @@
         "note": "Destructive-looking choice button.",
         "registered": true,
         "captured": {
-          "en": "Discard local saved scholarships",
-          "fa": "حذف بورسیه‌های ذخیره‌شدهٔ محلی",
-          "ps": "محلي ساتل شوي بورسونه ړنګول"
+          "en": "Remove saved scholarships from this device",
+          "fa": "حذف بورسیه‌های ذخیره‌شده از این دستگاه",
+          "ps": "ساتل شوي بورسونه له دې وسیلې څخه ړنګول"
         },
         "captureProblem": null
       },
@@ -339,9 +350,9 @@
         "note": "States that discarding never changes the server account.",
         "registered": true,
         "captured": {
-          "en": "This removes the saved scholarships from this device only. Your account on the server is not changed.",
-          "fa": "این کار فقط فهرست ذخیره‌شده‌ها را از این دستگاه حذف می‌کند. حساب شما در سرور تغییر نمی‌کند.",
-          "ps": "دا یوازې له دې وسیلې څخه ساتل شوي بورسونه ړنګوي. په سرور کې ستاسو حساب نه بدلېږي."
+          "en": "This removes the saved scholarships from this device only. Your account is not changed.",
+          "fa": "این کار فقط بورسیه‌های ذخیره‌شده را از این دستگاه حذف می‌کند. حساب شما تغییر نمی‌کند.",
+          "ps": "دا یوازې له دې وسیلې څخه ساتل شوي بورسونه ړنګوي. ستاسو حساب نه بدلېږي."
         },
         "captureProblem": null
       },
@@ -352,9 +363,9 @@
         "note": "Restricted dashboard notice for an unverified email.",
         "registered": true,
         "captured": {
-          "en": "Verify your email to continue",
-          "fa": "برای ادامه نشانی ایمیل را تأیید کنید",
-          "ps": "د دوام لپاره خپل برېښنالیک تایید کړئ"
+          "en": "Email verification is still needed",
+          "fa": "تأیید ایمیل هنوز لازم است",
+          "ps": "د برېښنالیک تایید لا اړین دی"
         },
         "captureProblem": null
       },
@@ -378,9 +389,9 @@
         "note": "Restricted dashboard notice for a verified but unenrolled account.",
         "registered": true,
         "captured": {
-          "en": "This account is not enrolled in the pilot",
-          "fa": "این حساب در برنامهٔ آزمایشی ثبت نشده است",
-          "ps": "دا حساب په ازمېښتي پروګرام کې نه دی ثبت شوی"
+          "en": "Public browsing is still available",
+          "fa": "مرور عمومی همچنان در دسترس است",
+          "ps": "د عامې کتنې امکان لا هم شته"
         },
         "captureProblem": null
       },
@@ -391,9 +402,9 @@
         "note": "Names the private tools that stay closed.",
         "registered": true,
         "captured": {
-          "en": "Your email is verified, but this account is not enrolled in the invitation-only pilot. Private tools, saved account sync and documents stay off. Ask the person who invited you to enrol this exact address, then select “Check pilot access”.",
-          "fa": "ایمیل شما تأیید شده است، اما این حساب در برنامهٔ آزمایشی دعوتی ثبت نشده است. ابزارهای خصوصی، همگام‌سازی حساب و اسناد خاموش می‌مانند. از کسی که شما را دعوت کرده بخواهید همین نشانی را ثبت کند و سپس «بررسی دوبارهٔ دسترسی آزمایشی» را بزنید.",
-          "ps": "ستاسو برېښنالیک تایید شوی، خو دا حساب په بلنې ازمېښتي پروګرام کې نه دی ثبت شوی. شخصي وسایل، د حساب همغږي او اسناد بندې پاتې کېږي. له هغه چا وغواړئ چې تاسو یې بللي دي همدا پته ثبت کړي، بیا «د ازمېښتي لاسرسي بیا کتنه» وټاکئ."
+          "en": "Your email is verified, but this account is not enrolled in the invitation-only pilot. Ask the person who invited you to enrol this exact address, then select “Check pilot access” in the message above.",
+          "fa": "ایمیل شما تأیید شده است، اما این حساب در برنامهٔ آزمایشی دعوتی ثبت نشده است. از کسی که شما را دعوت کرده بخواهید همین نشانی را ثبت کند و سپس «بررسی دوبارهٔ دسترسی آزمایشی» را در پیام بالا بزنید.",
+          "ps": "ستاسو برېښنالیک تایید شوی، خو دا حساب په بلنې ازمېښتي پروګرام کې نه دی ثبت شوی. له هغه چا وغواړئ چې تاسو یې بللي دي همدا پته ثبت کړي، بیا «د ازمېښتي لاسرسي بیا کتنه» په پورته پیغام کې وټاکئ."
         },
         "captureProblem": null
       },
@@ -508,9 +519,9 @@
         "note": "Cooldown guidance; must not invite an immediate retry.",
         "registered": true,
         "captured": {
-          "en": "The verification service received too many requests for ${email}. Wait a few minutes before requesting another link. If an earlier email arrived, open its link and select “I have verified it”.",
-          "fa": "سرویس تأیید درخواست‌های بیش از حد برای ${email} دریافت کرد. چند دقیقه صبر کنید و سپس پیوند تازه بخواهید. اگر ایمیل قبلی رسیده است، پیوند آن را باز کنید و «تأیید کرده‌ام» را بزنید.",
-          "ps": "د تایید خدمت د ${email} لپاره ډېرې غوښتنې ترلاسه کړې. څو دقیقې صبر وکړئ، بیا بل لینک وغواړئ. که مخکینی برېښنالیک در رسېدلی وي، لینک یې پرانیزئ او «ما تایید کړی» وټاکئ."
+          "en": "The verification service received too many requests for ${isolateLtr(email)}. Wait a few minutes before requesting another link. If an earlier email arrived, open its link and select “I have verified it”.",
+          "fa": "سرویس تأیید درخواست‌های بیش از حد برای ${isolateLtr(email)} دریافت کرد. چند دقیقه صبر کنید و سپس پیوند تازه بخواهید. اگر ایمیل قبلی رسیده است، پیوند آن را باز کنید و «تأیید کرده‌ام» را بزنید.",
+          "ps": "د تایید خدمت د ${isolateLtr(email)} لپاره ډېرې غوښتنې ترلاسه کړې. څو دقیقې صبر وکړئ، بیا بل لینک وغواړئ. که مخکینی برېښنالیک در رسېدلی وي، لینک یې پرانیزئ او «ما تایید کړی» وټاکئ."
         },
         "captureProblem": null
       },
@@ -626,13 +637,13 @@
   "placeholderDrift": [],
   "numerals": {
     "fa": {
-      "strings": 317,
-      "withEasternDigits": 22,
+      "strings": 559,
+      "withEasternDigits": 23,
       "withLatinDigits": 0
     },
     "ps": {
-      "strings": 317,
-      "withEasternDigits": 23,
+      "strings": 559,
+      "withEasternDigits": 24,
       "withLatinDigits": 0
     }
   },
@@ -645,7 +656,7 @@
         "approved": [
           "دانشگاه"
         ],
-        "approvedCount": 2,
+        "approvedCount": 12,
         "competing": [
           "پوهنتون"
         ],
@@ -655,7 +666,7 @@
         "approved": [
           "پوهنتون"
         ],
-        "approvedCount": 2,
+        "approvedCount": 13,
         "competing": [
           "دانشگاه"
         ],
@@ -671,7 +682,7 @@
           "بورس تحصیلی",
           "بورسیه"
         ],
-        "approvedCount": 25,
+        "approvedCount": 28,
         "competing": [
           "سکالرشیپ"
         ],
@@ -681,7 +692,7 @@
         "approved": [
           "بورس"
         ],
-        "approvedCount": 41,
+        "approvedCount": 53,
         "competing": [
           "سکالرشیپ"
         ],
@@ -775,7 +786,7 @@
         "competing": [
           "پیشخوان"
         ],
-        "competingCount": 4
+        "competingCount": 5
       },
       "ps": {
         "approved": [
@@ -785,7 +796,7 @@
         "competing": [
           "کاري پاڼه"
         ],
-        "competingCount": 2
+        "competingCount": 3
       }
     },
     {
@@ -801,7 +812,7 @@
         "competing": [
           "ریزنمرات"
         ],
-        "competingCount": 0
+        "competingCount": 1
       },
       "ps": {
         "approved": [
@@ -849,7 +860,7 @@
         "competing": [
           "ریزنمرات"
         ],
-        "competingCount": 0
+        "competingCount": 1
       },
       "ps": {
         "approved": [
@@ -869,7 +880,7 @@
           "ایمیل",
           "نشانی ایمیل"
         ],
-        "approvedCount": 33,
+        "approvedCount": 51,
         "competing": [
           "آدرس ایمیل"
         ],
@@ -879,7 +890,7 @@
         "approved": [
           "برېښنالیک"
         ],
-        "approvedCount": 25,
+        "approvedCount": 37,
         "competing": [
           "ایمیل"
         ],
@@ -894,7 +905,7 @@
         "approved": [
           "پیوند"
         ],
-        "approvedCount": 19,
+        "approvedCount": 30,
         "competing": [
           "لینک"
         ],
@@ -904,7 +915,7 @@
         "approved": [
           "لینک"
         ],
-        "approvedCount": 19,
+        "approvedCount": 30,
         "competing": [
           "تړونی"
         ],
@@ -919,7 +930,7 @@
         "approved": [
           "رمز عبور"
         ],
-        "approvedCount": 20,
+        "approvedCount": 25,
         "competing": [
           "پاسورد"
         ],
@@ -929,7 +940,7 @@
         "approved": [
           "پټنوم"
         ],
-        "approvedCount": 20,
+        "approvedCount": 25,
         "competing": [
           "پاسورډ"
         ],

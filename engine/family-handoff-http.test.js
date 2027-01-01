@@ -17,7 +17,7 @@ test('family document routes enforce guardian UID, revocation and post-transfer 
  const server=createInferenceServer({
   projectId,origin:'http://localhost',documents,quota:{reserve(){throw Error('external must remain blocked');}},
   infer:async()=>{modelCalls++;throw Error('external must remain blocked');},
-  verify:async token=>({uid:token,aud:projectId,iss:'https://securetoken.google.com/'+projectId,bursyarDemo:true,firebase:{sign_in_provider:'google.com'}}),
+  verify:async token=>({uid:token,aud:projectId,iss:'https://securetoken.google.com/'+projectId,bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}}),
   loadFamilyGrant:async()=>currentGrant,diagnose(){}
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));

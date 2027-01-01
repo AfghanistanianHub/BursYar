@@ -1,0 +1,171 @@
+{
+ "docs1440": {
+  "labels": [
+   [
+    "Educational document (",
+    "15px"
+   ],
+   [
+    "Text language in scans",
+    "13px"
+   ],
+   [
+    "Pages to extract (PDF ",
+    "13px"
+   ],
+   [
+    "Standard (faster)",
+    "13px"
+   ],
+   [
+    "High accuracy (slower,",
+    "13px"
+   ],
+   [
+    "Automatic",
+    "13px"
+   ],
+   [
+    "Use less memory (older",
+    "13px"
+   ],
+   [
+    "Educational document t",
+    "13px"
+   ],
+   [
+    "I agree that BursYar m",
+    "13px"
+   ]
+  ],
+  "sums": [
+   [
+    "Advanced reading setti",
+    40,
+    "14px"
+   ],
+   [
+    "Paste educational text",
+    25,
+    "0px"
+   ]
+  ],
+  "slots": "9 document slots remaining of 10.",
+  "digits": []
+ },
+ "docs390": {
+  "labels": [
+   [
+    "Educational document (",
+    "15px"
+   ],
+   [
+    "Text language in scans",
+    "13px"
+   ],
+   [
+    "Pages to extract (PDF ",
+    "13px"
+   ],
+   [
+    "Standard (faster)",
+    "13px"
+   ],
+   [
+    "High accuracy (slower,",
+    "13px"
+   ],
+   [
+    "Automatic",
+    "13px"
+   ],
+   [
+    "Use less memory (older",
+    "13px"
+   ],
+   [
+    "Educational document t",
+    "13px"
+   ],
+   [
+    "I agree that BursYar m",
+    "13px"
+   ]
+  ],
+  "sums": [
+   [
+    "Advanced reading setti",
+    32,
+    "14px"
+   ],
+   [
+    "Paste educational text",
+    17,
+    "0px"
+   ]
+  ],
+  "slots": "9 document slots remaining of 10.",
+  "digits": []
+ },
+ "land667": {
+  "pos": "fixed",
+  "h": 107,
+  "share": 29,
+  "w": 667
+ },
+ "land844": {
+  "pos": "sticky",
+  "h": 342,
+  "share": 88,
+  "w": 244
+ },
+ "ocr390": {
+  "padding": "14px",
+  "editorInset": [
+   15,
+   15
+  ],
+  "list": {
+   "hidden": false,
+   "items": 2,
+   "rows": [
+    {
+     "d": "ltr",
+     "text": "Uncertain OCR lines on t",
+     "markerRoom": 0
+    },
+    {
+     "d": "ltr",
+     "text": "“GPA: 3.5/4” (73%)",
+     "markerRoom": 20
+    }
+   ]
+  },
+  "sm": [],
+  "axe": [],
+  "overflow": 0,
+  "errors": []
+ },
+ "t200-privacy": [
+  0,
+  []
+ ],
+ "t200-check": [
+  0,
+  []
+ ],
+ "t200-prepare": [
+  0,
+  []
+ ],
+ "t200-home": [
+  3,
+  [
+   ".v0-system-column>h4|Requirements"
+  ]
+ ],
+ "t200-find": [
+  0,
+  []
+ ]
+}

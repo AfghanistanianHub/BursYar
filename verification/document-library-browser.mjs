@@ -20,7 +20,7 @@ const api = createInferenceServer({
   projectId: 'demo-bursyar', origin, documents,
   quota: {reserve() { throw Error('Inference quota forbidden'); }},
   infer: async () => { throw Error('Inference forbidden'); },
-  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true})
+  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true, email_verified: true, firebase: {sign_in_provider: 'google.com'}})
 });
 await new Promise(resolve => api.listen(0, '127.0.0.1', resolve));
 const apiBase = `http://127.0.0.1:${api.address().port}`;
@@ -38,7 +38,7 @@ const mockIdentity = (page, uid) => page.route('**/src/auth.js', route => route.
   // The whole auth surface must exist: the lazy workspace/dashboard chunks import
   // keepSignedIn, setKeepSignedIn and getAccountCapability, and a missing export
   // aborts their module graph before anything renders.
-  body: `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "${uid}";}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}`
+  body: `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "${uid}";}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export function identityEndsSession(){return false;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}`
 }));
 const proxyApi = page => page.route('**/api/**', async route => {
   const request = route.request();
@@ -167,7 +167,7 @@ try {
     export function changeAccount(next){uid=next;for(const observer of observers)observer({uid});}
     export function keepSignedIn(){return false;}
     export function setKeepSignedIn(){}
-    export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}
+    export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export function identityEndsSession(){return false;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:'pilot'};}
   `}));
   await proxyApi(switchPage);
   await switchPage.goto(origin+'/#dashboard/documents');
@@ -230,12 +230,19 @@ try {
   await page.locator('#documents > div > form button').click();
   await expect(page.locator('.document-claim')).toHaveCount(0, {timeout: 20000});
   check('LIB-REVIEWED-PROFILE', documents.profile(userA).degree?.value === 'bachelor', 'profile holds reviewed fact');
-  // Deleting is two taps: the first only asks for confirmation.
+  // Deleting asks in an accessible dialog that identifies the document.
   const deleteButton = page.locator('#documents [data-action="delete-document"]');
   await deleteButton.click();
+  const deleteDialog = page.getByRole('alertdialog');
+  await expect(deleteDialog).toBeVisible();
+  await expect(deleteDialog).toContainText(firstId);
+  await deleteDialog.locator('[data-action="cancel-delete-document"]').click();
+  await expect(deleteDialog).toHaveCount(0);
   await expect(page.locator('.document-source')).toHaveCount(1);
-  check('LIB-DELETE-CONFIRM', documents.list(userA).length === 2, 'first tap deletes nothing');
+  check('LIB-DELETE-CONFIRM', documents.list(userA).length === 2, 'cancel deletes nothing');
   await deleteButton.click();
+  await expect(page.getByRole('alertdialog')).toBeVisible();
+  await page.getByRole('alertdialog').locator('[data-action="confirm-delete-document"]').click();
   await expect(page.locator('.document-source')).toHaveCount(0, {timeout: 20000});
   await expect.poll(async () => librarySelect.locator('option').count(), {timeout: 20000}).toBe(1);
   const remaining = await librarySelect.locator('option').evaluateAll(els => els.map(el => el.value));

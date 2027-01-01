@@ -178,8 +178,9 @@ export function validateVerificationLedger(ledger,{rows=[],now=new Date()}={}){
     else for(const [index,source] of sources.entries()){
       const at=`${label} source[${index}]`;
       if(!source||typeof source!=='object'||Array.isArray(source)){fail(`${at}: must be an object`);continue;}
-      const extraKeys=Object.keys(source).filter(key=>!['url','role','excerpt','excerptDigest'].includes(key));
+      const extraKeys=Object.keys(source).filter(key=>!['url','role','excerpt','excerptDigest','readOn'].includes(key));
       if(extraKeys.length)fail(`${at}: unexpected field(s) ${extraKeys.join(', ')}`);
+      if(source.readOn!==undefined&&(!isIsoDay(source.readOn)||source.readOn>record.verifiedOn))fail(`${at}: readOn must be a real ISO day no later than verifiedOn`);
       if(!safeOfficialUrl(source.url))fail(`${at}: url must be an absolute public https URL`);
       if(typeof source.excerpt!=='string'||source.excerpt.trim().length<4||source.excerpt.length>400)fail(`${at}: excerpt must be a short non-empty exact quote (4-400 characters)`);
       else{

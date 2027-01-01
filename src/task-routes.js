@@ -41,6 +41,10 @@ export function applyTaskRoute(hash=(typeof location==='undefined'?'':location.h
   promoted.delete(workbench);
  }
  heading.textContent=heading.dataset[route?.name??'defaultTitle'];
+ const lead=tools.querySelector('#bx-workbench-lead');
+ if(lead)lead.textContent=lead.dataset[route?.name??'defaultLead']??lead.dataset.defaultLead;
+ const eyebrow=tools.querySelector('#bx-workbench-eyebrow');
+ if(eyebrow)eyebrow.hidden=!!route&&!(eyebrow.dataset.routes??'').split(' ').includes(route.name);
  if(panel?.parentElement!==workbench)return route;
  if(previous?.panel!==panel){
   const anchor=document.createComment('Default task position');

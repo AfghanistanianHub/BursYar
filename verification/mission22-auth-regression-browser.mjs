@@ -169,7 +169,9 @@ try {
   await expect(banner).toBeVisible({timeout: 15000});
   await expect(banner.locator('.auth-banner-title')).toHaveText(copy.createdSentTitle, {timeout: 15000});
   await expect(banner.locator('.auth-banner-body')).toHaveText(copy.createdSentBody(email));
-  await expect(banner.locator('[data-auth-action="resendVerification"]')).toHaveText(copy.actions.resendVerification);
+  // A49-14: the successful verification send starts a 60s cooldown, so the
+  // resend action is withheld while the sent state stays visible.
+  await expect(banner.locator('[data-auth-action="resendVerification"]')).toHaveCount(0);
   await expect(banner.locator('[data-auth-action="checkVerification"]')).toHaveText(copy.actions.checkVerification);
   ok((await banner.evaluate(el => el.scrollWidth - el.clientWidth)) <= 1, 'EN: auth banner does not scroll sideways');
   ok(await banner.getByText(copy.createdSentBody(email)).isVisible(), 'registration confirmation is visible without opening the menu');
@@ -183,7 +185,7 @@ try {
   await expect(banner).toBeVisible({timeout: 15000});
   await expect(banner.locator('.auth-banner-title')).toHaveText(authStatusCopy.fa.createdSentTitle, {timeout: 15000});
   await expect(banner.locator('.auth-banner-body')).toHaveText(authStatusCopy.fa.createdSentBody(email));
-  await expect(banner.locator('[data-auth-action="resendVerification"]')).toHaveText(authStatusCopy.fa.actions.resendVerification);
+  await expect(banner.locator('[data-auth-action="resendVerification"]')).toHaveCount(0);
   await shot(page, 'fa-02-registration-after-remount');
   await page.selectOption('#dashboard-language', 'ps');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ps');

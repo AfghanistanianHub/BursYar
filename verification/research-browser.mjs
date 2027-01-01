@@ -4,6 +4,7 @@ import {researchScholarships,researchFreshness} from '../src/research-catalog.js
 import {currentCheckedPrograms} from '../src/verified-programs.js';
 import {chromium,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import {analyzeFromTop} from './axe-from-top.mjs';
 import {createServer} from 'vite';
 const server=await createServer({server:{host:'127.0.0.1',port:0}});
 await server.listen();
@@ -115,9 +116,9 @@ try {
   }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
   await page.screenshot({path:`verification/artifacts/${language}-connected-research-mobile.png`,fullPage:true});
-  const a11y=await new AxeBuilder({page}).include('#research-explorer').withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+  const a11y=await analyzeFromTop(page, new AxeBuilder({page}).include('#research-explorer').withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']));
   expect(a11y.violations.map(x=>({id:x.id,nodes:x.nodes.map(n=>n.target)}))).toEqual([]);
-  const overviewA11y=await new AxeBuilder({page}).include('#workspace-overview').withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+  const overviewA11y=await analyzeFromTop(page, new AxeBuilder({page}).include('#workspace-overview').withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']));
   expect(overviewA11y.violations.map(x=>x.id)).toEqual([]);
   expect(paidRequests).toBe(0);
   console.log(`${language}: search, save, reload, export, clear, strict filters, mobile layout, axe passed; zero POST requests`);

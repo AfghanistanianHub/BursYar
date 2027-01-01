@@ -8,6 +8,133 @@
   },
   "pendingStrings": [
     {
+      "source": "src/auth-copy.js",
+      "key": "emailInFlight",
+      "en": "A verification or reset email request is already in progress. Wait a few seconds, then try again.",
+      "fa": "درخواست ایمیل تأیید یا بازیابی از قبل در حال انجام است. چند ثانیه صبر کنید و دوباره تلاش کنید.",
+      "ps": "د تایید یا بیا جوړولو برېښنالیک غوښتنه مخکې روانه ده. څو ثانیې صبر وکړئ، بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "emailOriginNotAuthorized",
+      "en": "This site address is not registered for sign-in emails. Nothing was changed. Ask the project owner to add this site address to the authorized sign-in domains, then try again.",
+      "fa": "این نشانی سایت برای ایمیل‌های ورود ثبت نشده است. چیزی تغییر نکرد. از مسئول پروژه بخواهید این نشانی سایت را به دامنه‌های مجاز ورود بیفزاید و سپس دوباره تلاش کنید.",
+      "ps": "دا سایټ پته د ننوتلو برېښنالیکونو لپاره نه ده ثبت شوې. هېڅ شی بدل نه شو. له پروژې مسؤل وغواړئ چې دا سایټ پته د ننوتلو مجازو ډومېنونو ته ورزیاته کړي، بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "operationInProgress",
+      "en": "Another sign-in is still finishing. If a Google sign-in window is open, close it, then try again.",
+      "fa": "یک ورود دیگر هنوز کامل نشده است. اگر پنجرهٔ ورود گوگل باز است، آن را ببندید و دوباره تلاش کنید.",
+      "ps": "بل ننوتل لا بشپړ نه دی. که د ګوګل د ننوتلو کړکۍ پرانیستې ده، هغه وتړئ، بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "createdProfileUpdateNote",
+      "en": "Your optional display name was not saved. You can add it later in Account settings.",
+      "fa": "نام نمایشی اختیاری شما ذخیره نشد. می‌توانید آن را بعداً در تنظیمات حساب بیفزایید.",
+      "ps": "ستاسو اختیاري ښکاره نوم خوندي نه شو. کولای شئ وروسته یې د حساب په تنظیماتو کې ورزیات کړئ.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "verificationOriginTitle",
+      "en": "Verification email address is not authorized",
+      "fa": "نشانی ایمیل تأیید مجاز نیست",
+      "ps": "د تایید برېښنالیک پته نه ده مجازه",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "verificationOriginBody",
+      "en": "The sign-in service rejected the email for this site address, so no link was sent to ${isolateLtr(email)}. Ask the project owner to add this site address to the authorized sign-in domains, then select “Send the link again”. Email verification is still required before private features turn on.",
+      "fa": "سرویس ورود ایمیل را برای این نشانی سایت نپذیرفت، بنابراین پیوندی به ${isolateLtr(email)} فرستاده نشد. از مسئول پروژه بخواهید این نشانی سایت را به دامنه‌های مجاز ورود بیفزاید و سپس «فرستادن دوبارهٔ پیوند» را بزنید. تا تأیید ایمیل، بخش‌های خصوصی روشن نمی‌شوند.",
+      "ps": "د ننوتلو خدمت دې سایټ پتې ته برېښنالیک ونه منلو، نو ${isolateLtr(email)} ته هیڅ لینک ونه لېږل شو. له پروژې مسؤل وغواړئ چې دا سایټ پته د ننوتلو مجازو ډومېنونو ته ورزیاته کړي، بیا «لینک بیا ولېږئ» وټاکئ. تر تایید پورې شخصي برخې بندې پاتې کېږي.",
+      "status": "PENDING",
+      "addedInMission48": true,
+      "updatedInMission52B": true
+    },
+    {
+      "source": "src/auth-host.js",
+      "key": "title",
+      "en": "Sign-in needs a registered address",
+      "fa": "ورود به نشانی ثبت‌شده نیاز دارد",
+      "ps": "ننوتل ثبت شوې پته غواړي",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-host.js",
+      "key": "body",
+      "en": "Google sign-in is not available from ${host}. The sign-in service only accepts addresses registered for this project, and temporary preview addresses are not on that list. Email sign-in works here.",
+      "fa": "ورود با گوگل از نشانی ${host} در دسترس نیست. سرویس ورود فقط نشانی‌های ثبت‌شده برای این پروژه را می‌پذیرد و نشانی‌های پیش‌نمایش موقت در آن فهرست نیستند. ورود با ایمیل اینجا کار می‌کند.",
+      "ps": "له ${host} پتې د ګوګل له لارې ننوتل ممکن نه دي. د ننوتلو خدمت یوازې د دې پروژې لپاره ثبت شوې پتې مني او لنډمهاله مخکتنې پتې په دې لړلیک کې نه وي. دلته له برېښنالیک سره ننوتل کار کوي.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-host.js",
+      "key": "action",
+      "en": "Open the sign-in site",
+      "fa": "باز کردن نشانی ورود",
+      "ps": "د ننوتلو پته پرانیزئ",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-host.js",
+      "key": "fix",
+      "en": "Project owner: add this address under Firebase Authentication → Settings → Authorized domains, then reload. Never add a wildcard or a temporary deployment URL.",
+      "fa": "مسئول پروژه: این نشانی را در Firebase Authentication ← Settings ← Authorized domains بیفزاید و صفحه را دوباره بارگذاری کند. هرگز نشانی عام (wildcard) یا نشانی استقرار موقت را نیفزاید.",
+      "ps": "د پروژې مسؤل: دا پته د Firebase Authentication ← Settings ← Authorized domains لاندې ورزیاته کړئ، بیا پاڼه بیا پرانیزئ. هیڅکله عامه نښه (wildcard) یا لنډمهاله ځای پرځای کولو پته مه ورزیاتوئ.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-feedback.js",
+      "key": "timeout",
+      "en": "Sign-in is taking longer than expected. Check your connection and try again. If you already signed in, the page will update when it finishes.",
+      "fa": "ورود بیش از حد انتظار طول کشید. اتصال خود را بررسی و دوباره تلاش کنید. اگر قبلاً وارد شده‌اید، با کامل شدن کار صفحه به‌روز می‌شود.",
+      "ps": "ننوتل له تمې ډېر وخت ونیو. خپله اړیکه وګورئ او بیا هڅه وکړئ. که مخکې ننوتلي یاست، پاڼه به د بشپړېدو سره تازه شي.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-feedback.js",
+      "key": "busy",
+      "en": "Another sign-in is still finishing. If a Google sign-in window is open, close it, then try again.",
+      "fa": "یک ورود دیگر هنوز کامل نشده است. اگر پنجرهٔ ورود گوگل باز است، آن را ببندید و دوباره تلاش کنید.",
+      "ps": "بل ننوتل لا بشپړ نه دی. که د ګوګل د ننوتلو کړکۍ پرانیستې ده، هغه وتړئ، بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/sign-in-action.js",
+      "key": "timeout",
+      "en": "Sign-in is taking longer than expected. Check your connection and try again. If you already signed in, the page will update when it finishes.",
+      "fa": "ورود بیش از حد انتظار طول کشید. اتصال خود را بررسی و دوباره تلاش کنید. اگر قبلاً وارد شده‌اید، با کامل شدن کار صفحه به‌روز می‌شود.",
+      "ps": "ننوتل له تمې ډېر وخت ونیو. خپله اړیکه وګورئ او بیا هڅه وکړئ. که مخکې ننوتلي یاست، پاڼه به د بشپړېدو سره تازه شي.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/sign-in-action.js",
+      "key": "busyNote",
+      "en": "Another sign-in is still finishing. If a Google sign-in window is open, close it, then try again.",
+      "fa": "یک ورود دیگر هنوز کامل نشده است. اگر پنجرهٔ ورود گوگل باز است، آن را ببندید و دوباره تلاش کنید.",
+      "ps": "بل ننوتل لا بشپړ نه دی. که د ګوګل د ننوتلو کړکۍ پرانیستې ده، هغه وتړئ، بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
       "source": "src/documents.js",
       "key": "consentRequired",
       "en": "Tick the consent box before uploading or saving a document.",
@@ -123,9 +250,10 @@
       "source": "src/research-copy.js",
       "key": "degreeUnknown",
       "en": "Study level not recorded — confirm with the provider",
-      "fa": "مقطع تحصیلی ثبت نشده است؛ از ارائه‌دهنده تأیید کنید",
-      "ps": "د زده‌کړې کچه نه ده ثبت شوې؛ له ادارې یې تایید کړئ",
-      "status": "PENDING"
+      "fa": "مقطع تحصیلی ثبت نشده است؛ از دانشگاه تأیید کنید",
+      "ps": "د زده‌کړې کچه نه ده ثبت شوې؛ له پوهنتون یې تایید کړئ",
+      "status": "PENDING",
+      "updatedInMission52B": true
     },
     {
       "source": "src/dashboard-copy.js",
@@ -258,18 +386,20 @@
     {
       "source": "src/dashboard-copy.js",
       "key": "planTaskAdded",
-      "en": "Task added. Saved on this device; not synced yet",
-      "fa": "کار افزوده شد. در این دستگاه ذخیره شد؛ هنوز همگام نشده است",
-      "ps": "کار ورزیات شو. په دې وسیله وساتل شو؛ لا همغږی شوی نه دی",
-      "status": "PENDING"
+      "en": "Task added. Saved on this device; not in your account yet",
+      "fa": "کار افزوده شد. در این دستگاه ذخیره شد؛ هنوز در حساب شما نیست",
+      "ps": "کار ورزیات شو. په دې وسیله کې خوندي شو؛ لا ستاسو په حساب کې نه دی",
+      "status": "PENDING",
+      "updatedInMission52B": true
     },
     {
       "source": "src/dashboard-copy.js",
       "key": "planTaskSaved",
-      "en": "Task saved. Saved on this device; not synced yet",
-      "fa": "کار ذخیره شد. در این دستگاه ذخیره شد؛ هنوز همگام نشده است",
-      "ps": "کار وساتل شو. په دې وسیله وساتل شو؛ لا همغږی شوی نه دی",
-      "status": "PENDING"
+      "en": "Task saved. Saved on this device; not in your account yet",
+      "fa": "کار ذخیره شد. در این دستگاه ذخیره شد؛ هنوز در حساب شما نیست",
+      "ps": "کار خوندي شو. په دې وسیله کې خوندي شو؛ لا ستاسو په حساب کې نه دی",
+      "status": "PENDING",
+      "updatedInMission52B": true
     },
     {
       "source": "src/dashboard-copy.js",
@@ -842,10 +972,11 @@
     {
       "source": "src/dashboard-copy.js",
       "key": "planSyncCapacity",
-      "en": "Your account and this device together have more notes or personal tasks than one plan can hold (20 of each). Nothing was deleted. Remove some here, then sync again.",
-      "fa": "حساب شما و این دستگاه با هم بیش از گنجایش یک پلان یادداشت یا کار شخصی دارند (هر کدام ۲۰ مورد). چیزی حذف نشده است. چند مورد را اینجا بردارید و دوباره همگام‌سازی کنید.",
-      "ps": "ستاسو حساب او دا وسیله په ګډه د یوه پلان له ظرفیت څخه ډېر یادښتونه یا شخصي کارونه لري (له هر یوه ۲۰). هېڅ شی نه دی ړنګ شوی. دلته یو څو لرې کړئ، بیا همغږي وکړئ.",
-      "status": "PENDING"
+      "en": "Your account and this device together have more notes or personal tasks than one plan can hold (20 of each). Nothing was deleted. Remove some here, then try again.",
+      "fa": "حساب شما و این دستگاه با هم بیش از گنجایش یک پلان یادداشت یا کار شخصی دارند (هر کدام ۲۰ مورد). چیزی حذف نشده است. چند مورد را اینجا بردارید و دوباره تلاش کنید.",
+      "ps": "ستاسو حساب او دا وسیله یوځای د یوه پلان له ځای څخه ډېر یادښتونه یا شخصي کارونه لري (هر یو ۲۰). هېڅ شی نه دی ړنګ شوی. څو یې دلته لرې کړئ بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "updatedInMission52B": true
     },
     {
       "source": "src/dashboard-copy.js",
@@ -1578,10 +1709,11 @@
     {
       "source": "src/auth-copy.js",
       "key": "emailInUse",
-      "en": "An account already uses this address. Sign in instead, or reset the password. If you made it with Google, continue with Google.",
-      "fa": "حسابی از قبل با این نشانی وجود دارد. وارد شوید یا رمز عبور را بازیابی کنید. اگر آن را با گوگل ساخته‌اید، با گوگل ادامه دهید.",
-      "ps": "په دې پته مخکې حساب شته. ننوځئ یا پټنوم بیا جوړ کړئ. که مو له ګوګل سره جوړ کړی، له ګوګل سره دوام ورکړئ.",
-      "status": "PENDING"
+      "en": "This address cannot be used to create a new account. If you already have an account, sign in instead, or reset your password. If you made it with Google, continue with Google.",
+      "fa": "این نشانی برای ساختن حساب تازه قابل استفاده نیست. اگر حسابی دارید، وارد شوید یا رمز عبور را بازیابی کنید. اگر آن را با گوگل ساخته‌اید، با گوگل ادامه دهید.",
+      "ps": "دا پته د نوي حساب جوړولو لپاره کارولی نشي. که حساب لرئ، ننوځئ یا پټنوم بیا جوړ کړئ. که مو له ګوګل سره جوړ کړی، له ګوګل سره دوام ورکړئ.",
+      "status": "PENDING",
+      "addedInMission48": true
     },
     {
       "source": "src/auth-copy.js",
@@ -1690,10 +1822,11 @@
     {
       "source": "src/auth-copy.js",
       "key": "linkBody",
-      "en": "{email} already has a BursYar account with a password. Sign in with that password once and Google will be added to the same account, so you keep one record.",
-      "fa": "برای {email} از قبل یک حساب بورس‌یار با رمز عبور وجود دارد. یک بار با همان رمز عبور وارد شوید تا گوگل به همان حساب افزوده شود و فقط یک پرونده داشته باشید.",
-      "ps": "{email} مخکې د پټنوم سره د بورس‌یار حساب لري. یو ځل په همغه پټنوم ننوځئ چې ګوګل همغه حساب ته ور زیات شي او یوازې یو ریکارډ ولرئ.",
-      "status": "PENDING"
+      "en": "${isolateLtr(email)} already has a BursYar account with a password. Sign in with that password once and Google will be added to the same account, so you keep one record.",
+      "fa": "برای ${isolateLtr(email)} از قبل یک حساب بورس‌یار با رمز عبور وجود دارد. یک بار با همان رمز عبور وارد شوید تا گوگل به همان حساب افزوده شود و فقط یک پرونده داشته باشید.",
+      "ps": "${isolateLtr(email)} مخکې د پټنوم سره د بورس‌یار حساب لري. یو ځل په همغه پټنوم ننوځئ چې ګوګل همغه حساب ته ور زیات شي او یوازې یو ریکارډ ولرئ.",
+      "status": "PENDING",
+      "updatedInMission52B": true
     },
     {
       "source": "src/auth-copy.js",
@@ -1738,10 +1871,11 @@
     {
       "source": "src/auth-copy.js",
       "key": "verifyBody",
-      "en": "Open the link we sent to {email}. Private features stay off until the address is verified.",
-      "fa": "پیوندی را که به {email} فرستادیم باز کنید. تا تأیید نشانی، بخش‌های خصوصی خاموش می‌مانند.",
-      "ps": "هغه لینک پرانیزئ چې {email} ته مو لېږلی. تر څو پته تایید شوې نه وي، شخصي برخې بندې پاتې کېږي.",
-      "status": "PENDING"
+      "en": "Open the link we sent to ${isolateLtr(email)}. Private features stay off until the address is verified.",
+      "fa": "پیوندی را که به ${isolateLtr(email)} فرستادیم باز کنید. تا تأیید نشانی، بخش‌های خصوصی خاموش می‌مانند.",
+      "ps": "هغه لینک پرانیزئ چې ${isolateLtr(email)} ته مو لېږلی. تر څو پته تایید شوې نه وي، شخصي برخې بندې پاتې کېږي.",
+      "status": "PENDING",
+      "updatedInMission52B": true
     },
     {
       "source": "src/auth-copy.js",
@@ -1882,10 +2016,11 @@
     {
       "source": "src/auth-copy.js",
       "key": "passwordLinkSent",
-      "en": "A link to change your password was sent to {email}.",
-      "fa": "پیوند تغییر رمز عبور به {email} فرستاده شد.",
-      "ps": "د پټنوم د بدلولو لینک {email} ته ولېږل شو.",
-      "status": "PENDING"
+      "en": "A link to change your password was sent to ${isolateLtr(email)}.",
+      "fa": "پیوند تغییر رمز عبور به ${isolateLtr(email)} فرستاده شد.",
+      "ps": "د پټنوم د بدلولو لینک ${isolateLtr(email)} ته ولېږل شو.",
+      "status": "PENDING",
+      "updatedInMission52B": true
     },
     {
       "source": "src/auth-copy.js",
@@ -2042,42 +2177,47 @@
     {
       "source": "src/dashboard-copy.js",
       "key": "savedSyncSynced",
-      "en": "Saved scholarships synced with your account.",
-      "fa": "بورسیه‌های ذخیره‌شده با حساب شما همگام شدند.",
-      "ps": "ساتل شوي بورسونه ستاسو له حساب سره همغږي شول.",
-      "status": "PENDING"
+      "en": "Your saved scholarships are in your account.",
+      "fa": "بورسیه‌های ذخیره‌شدهٔ شما در حساب شما هستند.",
+      "ps": "ستاسو ساتل شوي بورسونه ستاسو په حساب کې دي.",
+      "status": "PENDING",
+      "updatedInMission52B": true
     },
     {
       "source": "src/dashboard-copy.js",
       "key": "savedSyncLocal",
-      "en": "Saved on this device; not synced with your account yet.",
-      "fa": "در این دستگاه ذخیره شد؛ هنوز با حساب شما همگام نشده است.",
-      "ps": "په دې وسیله کې وساتل شول؛ لا ستاسو له حساب سره نه دي همغږي شوي.",
-      "status": "PENDING"
+      "en": "Saved on this device. Not in your account yet.",
+      "fa": "در این دستگاه ذخیره شد؛ هنوز در حساب شما نیست.",
+      "ps": "په دې وسیله کې وساتل شو؛ لا ستاسو په حساب کې نه دي.",
+      "status": "PENDING",
+      "updatedInMission52B": true
     },
     {
       "source": "src/dashboard-copy.js",
       "key": "savedSyncOffline",
-      "en": "Offline: saved on this device and will sync when you reconnect.",
-      "fa": "آفلاین: در این دستگاه ذخیره شد و پس از اتصال دوباره همگام می‌شود.",
-      "ps": "آفلاین: په دې وسیله کې وساتل شول او د اړیکې له بېرته راتلو سره به همغږي شي.",
-      "status": "PENDING"
+      "en": "You are offline. Saved on this device and will be added to your account when you reconnect.",
+      "fa": "آفلاین هستید. در این دستگاه ذخیره شد و پس از وصل شدن دوباره به حساب شما افزوده می‌شود.",
+      "ps": "تاسو آفلاین یاست. په دې وسیله کې وساتل شو او د بیا وصلېدو پر مهال به ستاسو حساب ته ورزیات شي.",
+      "status": "PENDING",
+      "updatedInMission52B": true
     },
     {
       "source": "src/dashboard-copy.js",
       "key": "savedSyncUnsupported",
-      "en": "Account sync is not enabled on this server; saved scholarships stay on this browser.",
-      "fa": "همگام‌سازی حساب در این سرور فعال نیست؛ بورسیه‌های ذخیره‌شده در همین مرورگر می‌مانند.",
-      "ps": "د حساب همغږي په دې سرور کې فعاله نه ده؛ ساتل شوي بورسونه په همدې براوزر کې پاتې کېږي.",
-      "status": "PENDING"
+      "en": "This site cannot store saved scholarships in your account yet. They stay in this browser.",
+      "fa": "این سایت هنوز نمی‌تواند بورسیه‌های ذخیره‌شده را در حساب شما نگه دارد؛ آن‌ها در همین مرورگر می‌مانند.",
+      "ps": "دا سایټ لا هم نشي کولی ساتل شوي بورسونه ستاسو په حساب کې وساتي؛ دوی په همدې براوزر کې پاتې کېږي.",
+      "status": "PENDING",
+      "updatedInMission52B": true
     },
     {
       "source": "src/dashboard-copy.js",
       "key": "savedSyncFailed",
-      "en": "Could not sync saved scholarships now. Your list stays saved on this device.",
-      "fa": "همگام‌سازی بورسیه‌های ذخیره‌شده اکنون ممکن نشد. فهرست شما در این دستگاه ذخیره می‌ماند.",
-      "ps": "ساتل شوي بورسونه همدا اوس همغږي نه شول. ستاسو لړ په دې وسیله کې خوندي پاتې کېږي.",
-      "status": "PENDING"
+      "en": "Could not update your account now. Your list stays on this device.",
+      "fa": "اکنون به‌روزرسانی حساب ممکن نشد. فهرست شما در این دستگاه می‌ماند.",
+      "ps": "همدا اوس ستاسو حساب تازه نه شو. ستاسو لړ په دې وسیله کې پاتې کېږي.",
+      "status": "PENDING",
+      "updatedInMission52B": true
     },
     {
       "source": "src/documents.js",
@@ -2090,10 +2230,11 @@
     {
       "source": "src/dashboard-copy.js",
       "key": "savedSyncDone",
-      "en": "Saved scholarships synced with your account.",
-      "fa": "بورسیه‌های ذخیره‌شده با حساب شما همگام شدند.",
-      "ps": "ساتل شوي بورسونه ستاسو له حساب سره همغږي شول.",
-      "status": "PENDING"
+      "en": "Your saved scholarships are in your account.",
+      "fa": "بورسیه‌های ذخیره‌شدهٔ شما در حساب شما هستند.",
+      "ps": "ستاسو ساتل شوي بورسونه ستاسو په حساب کې دي.",
+      "status": "PENDING",
+      "updatedInMission52B": true
     },
     {
       "key": "note",
@@ -2105,11 +2246,12 @@
     },
     {
       "key": "privacyNote",
-      "en": "Your browser extracts text locally. Only reviewed text (up to 48 KB for PDFs and images; 12 KB for TXT) is saved with your consent. Check OCR for errors, especially in Dari and Pashto. This review cannot verify authenticity.",
-      "fa": "مرورگر شما متن را استخراج می‌کند. فقط متن بازبینی‌شده (تا ۴۸ کیلوبایت برای PDF و تصویر؛ تا ۱۲ کیلوبایت برای TXT) با رضایت شما ذخیره می‌شود. متن را به‌ویژه در دری و پشتو برای خطاهای OCR بررسی کنید. این بررسی اصالت سند را تأیید نمی‌کند.",
-      "ps": "ستاسو براوزر متن په ځايي ډول راباسي. یوازې بیاکتل شوی متن (تر ۴۸ کیلوبایټو د PDF او انځور لپاره؛ تر ۱۲ کیلوبایټو د TXT لپاره) ستاسو په اجازه ساتل کېږي. د OCR تېروتنې په ځانګړي ډول په دري او پښتو کې وګورئ. دا کتنه د سند اصالت نه ثابتوي.",
+      "en": "Your browser reads the document on this device. Only the text you review is saved, with your consent (up to 48 KB for PDFs and images; 12 KB for TXT). Text recognition (OCR) can make mistakes, especially in Dari and Pashto. This review cannot prove who issued the document.",
+      "fa": "مرورگر شما سند را در همین دستگاه می‌خواند. فقط متنی که بازبینی می‌کنید با اجازهٔ شما ذخیره می‌شود (تا ۴۸ کیلوبایت برای PDF و تصویر؛ ۱۲ کیلوبایت برای TXT). متن‌خوانی (OCR) ممکن است اشتباه کند، به‌ویژه در دری و پښتو. این بازبینی نمی‌تواند صادرکنندهٔ سند را ثابت کند.",
+      "ps": "ستاسو براوزر سند په همدې وسیله لولي. یوازې هغه متن چې تاسو یې بیاکتنه کوئ ستاسو په اجازه ساتل کېږي (تر ۴۸ کیلوبایټو د PDF او انځور لپاره؛ تر ۱۲ کیلوبایټو د TXT لپاره). د متن پېژندنه (OCR) کېدای شي تېروتنه وکړي، په ځانګړي ډول په دري او پښتو کې. دا بیاکتنه نشي ثابتولی چې سند چا صادر کړی.",
       "source": "src/documents.js",
-      "status": "PENDING"
+      "status": "PENDING",
+      "updatedInMission52B": true
     },
     {
       "key": "pdfPageLimit",
@@ -2129,11 +2271,12 @@
     },
     {
       "key": "extractionUnavailable",
-      "en": "Local PDF/OCR extraction is unavailable or took too long. Check your connection, select fewer pages, or paste document text.",
-      "fa": "ابزار محلی خواندن PDF/OCR در دسترس نیست یا زمان آن تمام شد. اتصال را بررسی کنید، صفحات کمتری انتخاب کنید یا متن سند را وارد کنید.",
-      "ps": "د PDF/OCR ځايي لوستونکی نشته یا وخت یې پای ته ورسېد. اړیکه وڅېړئ، لږې پاڼې وټاکئ یا متن ولیکئ.",
+      "en": "The PDF or image reading tools could not start. Check your connection, try fewer pages, or paste the text yourself.",
+      "fa": "ابزار خواندن PDF یا تصویر شروع نشد. اتصال خود را بررسی کنید، صفحه‌های کمتری انتخاب کنید یا متن را خودتان وارد کنید.",
+      "ps": "د PDF یا انځور لوستلو وسایل پیل نه شول. خپله اړیکه وګورئ، لږې پاڼې وټاکئ یا متن پخپله ولیکئ.",
       "source": "src/documents.js",
-      "status": "PENDING"
+      "status": "PENDING",
+      "updatedInMission52B": true
     },
     {
       "key": "fileTooLarge",
@@ -2307,64 +2450,71 @@
       "source": "src/dashboard-copy.js",
       "key": "savedReconcileTitle",
       "en": "Saved scholarships need your choice",
-      "fa": "بورسیه‌های ذخیره‌شده به انتخاب شما نیاز دارند",
-      "ps": "ساتل شوي بورسونه ستاسو انتخاب ته اړتیا لري",
+      "fa": "برای بورسیه‌های ذخیره‌شده در این دستگاه انتخاب کنید",
+      "ps": "په دې وسیله کې ساتل شوي بورسونه ستاسو انتخاب ته اړتیا لري",
       "status": "PENDING",
-      "addedInMission31": true
+      "addedInMission31": true,
+      "updatedInMission52B": true
     },
     {
       "source": "src/dashboard-copy.js",
       "key": "savedReconcileBody",
-      "en": "Your account data was erased on the server on {date}. This device still has saved scholarships that are not on the server. We cannot tell whether they were saved before or after that erasure. Choose whether to keep them and sync them to your account, or remove them from this device.",
-      "fa": "اطلاعات حساب شما در تاریخ {date} در سرور حذف شد. این دستگاه هنوز بورسیه‌های ذخیره‌شده‌ای دارد که در سرور نیستند. نمی‌توانیم تشخیص دهیم که پیش از آن حذف ذخیره شده‌اند یا پس از آن. انتخاب کنید که آن‌ها را نگه دارید و با حساب شما همگام کنید یا از این دستگاه حذف کنید.",
-      "ps": "ستاسو د حساب معلومات په سرور کې په {date} نېټه ړنګ شول. په دې وسیله کې لا هغه ساتل شوي بورسونه شته چې په سرور کې نشته. موږ نشو کولی وپېژنو چې دوی له هغه ړنګېدو مخکې ساتل شوي یا وروسته. وټاکئ چې دوی وساتئ او له خپل حساب سره یې همغږي کړئ، که یې له دې وسیلې څخه ړنګ کړئ.",
+      "en": "Your account data was deleted from BursYar on {date}. This device still has saved scholarships that are not in your account. We cannot tell whether you saved them before or after that deletion. Choose whether to keep them and add them to your account, or remove them from this device.",
+      "fa": "اطلاعات حساب شما در تاریخ {date} از بورس‌یار حذف شد. این دستگاه هنوز بورسیه‌های ذخیره‌شده‌ای دارد که در حساب شما نیستند. نمی‌توانیم تشخیص دهیم که آن‌ها را پیش از آن حذف ذخیره کرده‌اید یا پس از آن. انتخاب کنید که آن‌ها را نگه دارید و به حساب شما بیفزایید یا از این دستگاه حذف کنید.",
+      "ps": "ستاسو د حساب معلومات په {date} نېټه له بورس‌یار څخه ړنګ شول. په دې وسیله کې لا هغه ساتل شوي بورسونه شته چې ستاسو په حساب کې نشته. موږ نشو کولی وپېژنو چې تاسو دوی له هغه ړنګېدو مخکې ساتلي وو که وروسته. وټاکئ چې دوی وساتئ او خپل حساب ته یې ورزیات کړئ، که یې له دې وسیلې څخه ړنګ کړئ.",
       "status": "PENDING",
-      "addedInMission31": true
+      "addedInMission31": true,
+      "updatedInMission52B": true
     },
     {
       "source": "src/dashboard-copy.js",
       "key": "savedReconcileKeep",
-      "en": "Keep and sync to my account",
-      "fa": "نگه داشتن و همگام‌سازی با حساب من",
-      "ps": "ساتل او له حساب سره همغږي کول",
+      "en": "Keep and add to my account",
+      "fa": "نگه داشتن و افزودن به حساب من",
+      "ps": "ساتل او زما حساب ته یې ورزیاتول",
       "status": "PENDING",
-      "addedInMission31": true
+      "addedInMission31": true,
+      "updatedInMission52B": true
     },
     {
       "source": "src/dashboard-copy.js",
       "key": "savedReconcileKeepNote",
-      "en": "This syncs your local saved scholarships to your account as new saves. Records from before the erasure may return to your account.",
-      "fa": "با این کار بورسیه‌های ذخیره‌شدهٔ محلی به‌عنوان ذخیره‌های تازه با حساب شما همگام می‌شوند. ممکن است موارد مربوط به پیش از حذف دوباره در حساب شما ظاهر شوند.",
-      "ps": "د دې په کولو سره ستاسو محلي ساتل شوي بورسونه د نویو ساتلو په توګه له حساب سره همغږي کېږي. ښايي له ړنګېدو مخکې موارد بیرته ستاسو حساب ته راشي.",
+      "en": "This adds your saved scholarships to your account as new saves. Items saved before the deletion may return to your account.",
+      "fa": "با این کار بورسیه‌های ذخیره‌شدهٔ این دستگاه به‌عنوان ذخیره‌های تازه به حساب شما افزوده می‌شوند. ممکن است موارد ذخیره‌شده پیش از حذف دوباره در حساب شما ظاهر شوند.",
+      "ps": "دا ستاسو ساتل شوي بورسونه د نویو ساتلو په توګه ستاسو حساب ته ورزیاتوي. ښايي له ړنګېدو مخکې ساتل شوي موارد بیرته ستاسو حساب ته راشي.",
       "status": "PENDING",
-      "addedInMission31": true
+      "addedInMission31": true,
+      "updatedInMission52B": true
     },
     {
       "source": "src/dashboard-copy.js",
       "key": "savedReconcileDiscard",
-      "en": "Discard local saved scholarships",
-      "fa": "حذف بورسیه‌های ذخیره‌شدهٔ محلی",
-      "ps": "محلي ساتل شوي بورسونه ړنګول",
+      "en": "Remove saved scholarships from this device",
+      "fa": "حذف بورسیه‌های ذخیره‌شده از این دستگاه",
+      "ps": "ساتل شوي بورسونه له دې وسیلې څخه ړنګول",
       "status": "PENDING",
-      "addedInMission31": true
+      "addedInMission31": true,
+      "updatedInMission52B": true
     },
     {
       "source": "src/dashboard-copy.js",
       "key": "savedReconcileDiscardNote",
-      "en": "This removes the saved scholarships from this device only. Your account on the server is not changed.",
-      "fa": "این کار فقط فهرست ذخیره‌شده‌ها را از این دستگاه حذف می‌کند. حساب شما در سرور تغییر نمی‌کند.",
-      "ps": "دا یوازې له دې وسیلې څخه ساتل شوي بورسونه ړنګوي. په سرور کې ستاسو حساب نه بدلېږي.",
+      "en": "This removes the saved scholarships from this device only. Your account is not changed.",
+      "fa": "این کار فقط بورسیه‌های ذخیره‌شده را از این دستگاه حذف می‌کند. حساب شما تغییر نمی‌کند.",
+      "ps": "دا یوازې له دې وسیلې څخه ساتل شوي بورسونه ړنګوي. ستاسو حساب نه بدلېږي.",
       "status": "PENDING",
-      "addedInMission31": true
+      "addedInMission31": true,
+      "updatedInMission52B": true
     },
     {
       "source": "src/dashboard-copy.js",
       "key": "accessUnverifiedTitle",
-      "en": "Verify your email to continue",
-      "fa": "برای ادامه نشانی ایمیل را تأیید کنید",
-      "ps": "د دوام لپاره خپل برېښنالیک تایید کړئ",
+      "en": "Email verification is still needed",
+      "fa": "تأیید ایمیل هنوز لازم است",
+      "ps": "د برېښنالیک تایید لا اړین دی",
       "status": "PENDING",
-      "addedInMission31": true
+      "addedInMission31": true,
+      "updatedInMission52B": true
     },
     {
       "source": "src/dashboard-copy.js",
@@ -2378,20 +2528,22 @@
     {
       "source": "src/dashboard-copy.js",
       "key": "accessNotEnrolledTitle",
-      "en": "This account is not enrolled in the pilot",
-      "fa": "این حساب در برنامهٔ آزمایشی ثبت نشده است",
-      "ps": "دا حساب په ازمېښتي پروګرام کې نه دی ثبت شوی",
+      "en": "Public browsing is still available",
+      "fa": "مرور عمومی همچنان در دسترس است",
+      "ps": "د عامې کتنې امکان لا هم شته",
       "status": "PENDING",
-      "addedInMission31": true
+      "addedInMission31": true,
+      "updatedInMission52B": true
     },
     {
       "source": "src/dashboard-copy.js",
       "key": "accessNotEnrolledBody",
-      "en": "Your email is verified, but this account is not enrolled in the invitation-only pilot. Private tools, saved account sync and documents stay off. Ask the person who invited you to enrol this exact address, then select “Check pilot access”.",
-      "fa": "ایمیل شما تأیید شده است، اما این حساب در برنامهٔ آزمایشی دعوتی ثبت نشده است. ابزارهای خصوصی، همگام‌سازی حساب و اسناد خاموش می‌مانند. از کسی که شما را دعوت کرده بخواهید همین نشانی را ثبت کند و سپس «بررسی دوبارهٔ دسترسی آزمایشی» را بزنید.",
-      "ps": "ستاسو برېښنالیک تایید شوی، خو دا حساب په بلنې ازمېښتي پروګرام کې نه دی ثبت شوی. شخصي وسایل، د حساب همغږي او اسناد بندې پاتې کېږي. له هغه چا وغواړئ چې تاسو یې بللي دي همدا پته ثبت کړي، بیا «د ازمېښتي لاسرسي بیا کتنه» وټاکئ.",
+      "en": "Your email is verified, but this account is not enrolled in the invitation-only pilot. Ask the person who invited you to enrol this exact address, then select “Check pilot access” in the message above.",
+      "fa": "ایمیل شما تأیید شده است، اما این حساب در برنامهٔ آزمایشی دعوتی ثبت نشده است. از کسی که شما را دعوت کرده بخواهید همین نشانی را ثبت کند و سپس «بررسی دوبارهٔ دسترسی آزمایشی» را در پیام بالا بزنید.",
+      "ps": "ستاسو برېښنالیک تایید شوی، خو دا حساب په بلنې ازمېښتي پروګرام کې نه دی ثبت شوی. له هغه چا وغواړئ چې تاسو یې بللي دي همدا پته ثبت کړي، بیا «د ازمېښتي لاسرسي بیا کتنه» په پورته پیغام کې وټاکئ.",
       "status": "PENDING",
-      "addedInMission31": true
+      "addedInMission31": true,
+      "updatedInMission52B": true
     },
     {
       "source": "src/dashboard-copy.js",
@@ -2450,11 +2602,12 @@
     {
       "source": "src/auth-status.js",
       "key": "verificationTooManyBody",
-      "en": "The verification service received too many requests for ${email}. Wait a few minutes before requesting another link. If an earlier email arrived, open its link and select “I have verified it”.",
-      "fa": "سرویس تأیید درخواست‌های بیش از حد برای ${email} دریافت کرد. چند دقیقه صبر کنید و سپس پیوند تازه بخواهید. اگر ایمیل قبلی رسیده است، پیوند آن را باز کنید و «تأیید کرده‌ام» را بزنید.",
-      "ps": "د تایید خدمت د ${email} لپاره ډېرې غوښتنې ترلاسه کړې. څو دقیقې صبر وکړئ، بیا بل لینک وغواړئ. که مخکینی برېښنالیک در رسېدلی وي، لینک یې پرانیزئ او «ما تایید کړی» وټاکئ.",
+      "en": "The verification service received too many requests for ${isolateLtr(email)}. Wait a few minutes before requesting another link. If an earlier email arrived, open its link and select “I have verified it”.",
+      "fa": "سرویس تأیید درخواست‌های بیش از حد برای ${isolateLtr(email)} دریافت کرد. چند دقیقه صبر کنید و سپس پیوند تازه بخواهید. اگر ایمیل قبلی رسیده است، پیوند آن را باز کنید و «تأیید کرده‌ام» را بزنید.",
+      "ps": "د تایید خدمت د ${isolateLtr(email)} لپاره ډېرې غوښتنې ترلاسه کړې. څو دقیقې صبر وکړئ، بیا بل لینک وغواړئ. که مخکینی برېښنالیک در رسېدلی وي، لینک یې پرانیزئ او «ما تایید کړی» وټاکئ.",
       "status": "PENDING",
-      "addedInMission31": true
+      "addedInMission31": true,
+      "updatedInMission52B": true
     },
     {
       "source": "src/verifications.js",
@@ -2572,6 +2725,2063 @@
       "ps": "د کابل پوهنتون د تحصیلي کارنامې بېلګه",
       "status": "PENDING",
       "addedInMission32": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "extractionModeLegend",
+      "en": "Extraction mode",
+      "fa": "روش استخراج",
+      "ps": "د استخراج طریقه",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "extractionModeStandard",
+      "en": "Standard (faster)",
+      "fa": "معمولی (سریع‌تر)",
+      "ps": "معمولي (چټک‌تر)",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "extractionModeHigh",
+      "en": "High accuracy (slower, checks the picture more than once)",
+      "fa": "دقت بالا (کندتر، تصویر بیش از یک بار بررسی می‌شود)",
+      "ps": "لوړ دقت (ورو، انځور له یو ځل ډېر کتل کېږي)",
+      "status": "PENDING",
+      "addedInMission41": true,
+      "updatedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "extractionModeNote",
+      "en": "High accuracy reads PDF pages at a higher resolution and checks the picture more than once. Reading stays in your browser.",
+      "fa": "حالت دقت بالا صفحه‌های PDF را با کیفیت بالاتر می‌خواند و تصویر را بیش از یک بار بررسی می‌کند. خواندن در مرورگر شما می‌ماند.",
+      "ps": "لوړ دقت د PDF پاڼې په لوړ کثافت انځوروي او انځور له یو ځل ډېر ګوري. لوستل ستاسو په براوزر کې پاتې کېږي.",
+      "status": "PENDING",
+      "addedInMission41": true,
+      "updatedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "invalidExtractionMode",
+      "en": "Choose a supported extraction mode.",
+      "fa": "روش استخراج پشتیبانی‌نشده را انتخاب کردید.",
+      "ps": "د استخراج ملاتړ شوې طریقه وټاکئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewOriginal",
+      "en": "Original page",
+      "fa": "صفحهٔ اصلی",
+      "ps": "اصلي پاڼه",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewOriginalAlt",
+      "en": "Original page {page} preview",
+      "fa": "پیش‌نمایش صفحهٔ اصلی {page}",
+      "ps": "د اصلي پاڼې {page} مخکتنه",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewPage",
+      "en": "Page {page}",
+      "fa": "صفحهٔ {page}",
+      "ps": "پاڼه {page}",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewConfidence",
+      "en": "Text recognition confidence {percent}%",
+      "fa": "اعتماد متن‌خوانی: {percent}٪",
+      "ps": "د متن پېژندنې باور: {percent}٪",
+      "status": "PENDING",
+      "addedInMission41": true,
+      "updatedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewNeedsCheck",
+      "en": "Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers.",
+      "fa": "این صفحه را با دقت بررسی کنید. ممکن است OCR اعداد، ممیز، تاریخ‌ها یا شناسه‌ها را نادرست خوانده باشد.",
+      "ps": "دا پاڼه په ځیر وګورئ. کېدای شي OCR شمېرې، اعشاریه ټکي، نېټې یا پېژندښوونکي ناسم لوستلي وي.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewLowConfidenceTitle",
+      "en": "Uncertain OCR lines on this page:",
+      "fa": "سطرهای نامطمئن OCR در این صفحه:",
+      "ps": "په دې پاڼه کې ناڅرګندې OCR کرښې:",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewUncertainSummary",
+      "en": "Some pages need a careful check. Compare the extracted text with the original before saving.",
+      "fa": "برخی صفحه‌ها به بررسی دقیق نیاز دارند. پیش از ذخیره، متن استخراج‌شده را با صفحهٔ اصلی مقایسه کنید.",
+      "ps": "ځینې پاڼې ځیرکې کتنې ته اړتیا لري. تر ساتلو مخکې ایستل شوی متن له اصلي پاڼې سره پرتله کړئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewPreprocessLabel",
+      "en": "Local page checks: {list}.",
+      "fa": "بررسی‌های محلی صفحه: {list}.",
+      "ps": "د پاڼې ځايي کتنې: {list}.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewPreprocess.contrast",
+      "en": "contrast",
+      "fa": "کنتراست",
+      "ps": "کنټراسټ",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewPreprocess.denoise",
+      "en": "noise reduction",
+      "fa": "کاهش نویز",
+      "ps": "د شور کمول",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewPreprocess.deskew",
+      "en": "deskew",
+      "fa": "راست‌سازی کجی",
+      "ps": "د کږوالي سمون",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewPreprocess.orientation",
+      "en": "orientation correction",
+      "fa": "اصلاح جهت",
+      "ps": "د لوري سمون",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewReprocess",
+      "en": "Reprocess this page (high accuracy)",
+      "fa": "پردازش دوبارهٔ این صفحه (دقت بالا)",
+      "ps": "دا پاڼه بیا پروسس کړه (لوړ دقت)",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewReprocessing",
+      "en": "Reprocessing page {page} with high accuracy…",
+      "fa": "پردازش دوبارهٔ صفحهٔ {page} با دقت بالا…",
+      "ps": "پاڼه {page} په لوړ دقت بیا پروسس کېږي…",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewReprocessed",
+      "en": "Page {page} was reprocessed. Compare it with the original page before saving.",
+      "fa": "صفحهٔ {page} دوباره پردازش شد. پیش از ذخیره، آن را با صفحهٔ اصلی مقایسه کنید.",
+      "ps": "پاڼه {page} بیا پروسس شوه. تر ساتلو مخکې له اصلي پاڼې سره یې پرتله کړئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewReprocessEdited",
+      "en": "This page was edited. The reprocessed text was not applied so your edits are kept.",
+      "fa": "این صفحه ویرایش شده بود. متن پردازش‌شدهٔ تازه اعمال نشد تا ویرایش‌های شما حفظ شود.",
+      "ps": "دا پاڼه سمه شوې وه. نوی پروسس شوی متن پلي نه شو څو ستاسو سمونونه وساتل شي.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewReprocessFailed",
+      "en": "The page could not be reprocessed. Check its values manually.",
+      "fa": "پردازش دوبارهٔ صفحه ممکن نشد. مقادیر آن را دستی بررسی کنید.",
+      "ps": "پاڼه بیا پروسس نه شوه. ارزښتونه یې په لاس وګورئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewWarnings.poor_text_layer_ocr_retry",
+      "en": "The embedded text layer was incomplete; local OCR was retried and used.",
+      "fa": "لایهٔ متن جاسازی‌شده ناقص بود؛ OCR محلی دوباره آزمایش و استفاده شد.",
+      "ps": "د متن پرت نیمګړی و؛ ځايي OCR بیا وازمویل شو او وکارول شو.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewWarnings.poor_text_layer_retained",
+      "en": "The embedded text layer looked incomplete; the original text was kept because OCR did not improve it.",
+      "fa": "لایهٔ متن جاسازی‌شده ناقص به نظر می‌رسید؛ متن اصلی نگه داشته شد چون OCR آن را بهتر نکرد.",
+      "ps": "د متن پرت نیمګړی ښکارېده؛ اصلي متن وساتل شو ځکه OCR یې ښه نه کړ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerOcrPage",
+      "en": "This value came from OCR on its page. Compare it with the original page before accepting.",
+      "fa": "این مقدار از OCR همین صفحه آمده است. پیش از پذیرش، آن را با صفحهٔ اصلی مقایسه کنید.",
+      "ps": "دا ارزښت د همدې پاڼې له OCR څخه راغلی. تر منلو مخکې یې له اصلي پاڼې سره پرتله کړئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerTolerant",
+      "en": "This value needed text normalization. Check the decimal point, digits and scale before accepting.",
+      "fa": "این مقدار به یکسان‌سازی متن نیاز داشت. پیش از پذیرش، ممیز، ارقام و مقیاس را بررسی کنید.",
+      "ps": "دا ارزښت د متن د یووالي سمون ته اړتیا درلوده. تر منلو مخکې اعشاریه ټکی، شمېرې او مقیاس وګورئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "loadingReader",
+      "en": "Loading the text reader… On a slow connection this can take a few minutes.",
+      "fa": "ابزار متن‌خوانی در حال بارگذاری است… با اینترنت کند ممکن است چند دقیقه طول بکشد.",
+      "ps": "متن لوستونکی راځي… په ورو انټرنېټ کې ښايي څو دقیقې ونیسي.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "extractionInterrupted",
+      "en": "Reading stopped before the whole document was finished. Pages not read: {pages}. The finished pages are below. Save them first, then enter the missing page numbers to read the rest.",
+      "fa": "خواندن پیش از پایان سند متوقف شد. صفحه‌های خوانده‌نشده: {pages}. صفحه‌های تمام‌شده در پایین آمده‌اند. نخست آن‌ها را ذخیره کنید، سپس شمارهٔ صفحه‌های باقی‌مانده را وارد کنید.",
+      "ps": "لوستل د سند له پای ته رسېدو مخکې ودرېدل. نالوستل شوې پاڼې: {pages}. لوستل شوې پاڼې لاندې دي. لومړی هغه وساتئ، بیا د پاتې پاڼو شمېرې ولیکئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewEnlarge",
+      "en": "Enlarge original page",
+      "fa": "بزرگ‌کردن صفحهٔ اصلی",
+      "ps": "اصلي پاڼه لویول",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewEnlargeTitle",
+      "en": "Original page enlarged",
+      "fa": "صفحهٔ اصلی بزرگ‌شده",
+      "ps": "اصلي پاڼه لویه شوې",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewClose",
+      "en": "Close enlarged page",
+      "fa": "بستن صفحهٔ بزرگ‌شده",
+      "ps": "لویه شوې پاڼه بندول",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewViewPage",
+      "en": "View original page {page}",
+      "fa": "دیدن صفحهٔ اصلی {page}",
+      "ps": "اصلي پاڼه {page} وګورئ",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewTabReview",
+      "en": "Needs check",
+      "fa": "نیاز به بررسی",
+      "ps": "بیاکتنې ته اړتیا لري",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewPreviewNote",
+      "en": "Original page preview stays in this browser tab only. It is not uploaded or saved.",
+      "fa": "پیش‌نمایش صفحهٔ اصلی فقط در همین زبانهٔ مرورگر می‌ماند و بارگذاری یا ذخیره نمی‌شود.",
+      "ps": "د اصلي پاڼې مخکتنه یوازې په همدې براوزر ټب کې پاتې کېږي؛ نه پورته کېږي او نه ساتل کېږي.",
+      "status": "PENDING",
+      "addedInMission41": true,
+      "updatedInMission52B": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "memoryLegend",
+      "en": "Memory use",
+      "fa": "مصرف حافظه",
+      "ps": "د حافظې کارول",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "memoryAuto",
+      "en": "Automatic",
+      "fa": "خودکار",
+      "ps": "خپلکار",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "memoryLow",
+      "en": "Use less memory (older phones, long scans)",
+      "fa": "حافظهٔ کمتر (تلفن‌های قدیمی، اسکن‌های طولانی)",
+      "ps": "لږه حافظه (زاړه ټلیفونونه، اوږده سکنونه)",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "memoryNote",
+      "en": "Pages are drawn smaller to save memory. Very small print may be read less well.",
+      "fa": "برای صرفه‌جویی در حافظه، صفحه‌ها کوچک‌تر پردازش می‌شوند. نوشته‌های بسیار ریز ممکن است ضعیف‌تر خوانده شوند.",
+      "ps": "د حافظې د سپما لپاره پاڼې په کوچنۍ کچه پروسس کېږي. ډېرې وړې لیکنې ښايي کمزورې ولوستل شي.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "interrupted",
+      "en": "The last reading stopped before it finished. This device may have run out of memory. Nothing was saved or sent. Choose the file again: “Use less memory” is now selected. You can also read a few pages at a time, or type the text yourself.",
+      "fa": "خواندن پیشین پیش از پایان متوقف شد. شاید حافظهٔ این دستگاه پر شده باشد. چیزی ذخیره یا فرستاده نشد. فایل را دوباره انتخاب کنید؛ گزینهٔ «حافظهٔ کمتر» اکنون انتخاب شده است. همچنین می‌توانید هر بار چند صفحه را بخوانید یا متن را خودتان بنویسید.",
+      "ps": "مخکینی لوستل له پای ته رسېدو مخکې ودرېدل. ښايي د دې وسیلې حافظه ډکه شوې وي. هېڅ شی نه دی ساتل شوی او نه لېږل شوی. فایل بیا وټاکئ؛ د «لږه حافظه» ټاکنه اوس فعاله ده. همداراز کولی شئ هر ځل څو پاڼې ولولئ یا متن پخپله ولیکئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "failed",
+      "en": "This device could not finish reading the document. You can try again with less memory, read a few pages at a time, or type the text yourself.",
+      "fa": "این دستگاه نتوانست خواندن سند را تمام کند. می‌توانید با حافظهٔ کمتر دوباره تلاش کنید، هر بار چند صفحه را بخوانید یا متن را خودتان بنویسید.",
+      "ps": "دې وسیلې د سند لوستل پای ته ونه رسول. کولی شئ په لږه حافظه بیا هڅه وکړئ، هر ځل څو پاڼې ولولئ یا متن پخپله ولیکئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "failedLow",
+      "en": "This device could not finish reading the document, even with less memory. Read a few pages at a time, or type the text yourself.",
+      "fa": "این دستگاه حتی با حافظهٔ کمتر نتوانست خواندن سند را تمام کند. هر بار چند صفحه را بخوانید یا متن را خودتان بنویسید.",
+      "ps": "دې وسیلې حتی په لږه حافظه هم د سند لوستل پای ته ونه رسول. هر ځل څو پاڼې ولولئ یا متن پخپله ولیکئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "downloadFailed",
+      "en": "The text reader could not be downloaded. Check your connection and try again, or type the text yourself.",
+      "fa": "ابزار خواندن متن دانلود نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید، یا متن را خودتان بنویسید.",
+      "ps": "د متن لوستونکی ډاونلوډ نه شو. انټرنېټ وګورئ او بیا هڅه وکړئ، یا متن پخپله ولیکئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "retryLow",
+      "en": "Try again using less memory",
+      "fa": "تلاش دوباره با حافظهٔ کمتر",
+      "ps": "په لږه حافظه بیا هڅه وکړئ",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "typeMyself",
+      "en": "Type the text myself",
+      "fa": "متن را خودم می‌نویسم",
+      "ps": "متن پخپله لیکم",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "typeHere",
+      "en": "Look at your document and type or paste its text below. It is recorded as your own transcription, not as text read from the file.",
+      "fa": "به سند خود نگاه کنید و متن آن را در کادر زیر بنویسید یا بچسبانید. این متن به‌عنوان رونویسی خودتان ثبت می‌شود، نه متنی که از فایل خوانده شده است.",
+      "ps": "خپل سند ته وګورئ او متن یې په لاندې ځای کې ولیکئ یا ونښلوئ. دا ستاسو د لاس لیکنې په توګه ثبتېږي، نه له فایله د لوستل شوي متن په توګه.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "cancelledKept",
+      "en": "Reading stopped. The pages already read are below, and nothing is saved yet. Pages not read: {pages}.",
+      "fa": "خواندن متوقف شد. صفحه‌های خوانده‌شده در پایین آمده‌اند و هنوز چیزی ذخیره نشده است. صفحه‌های خوانده‌نشده: {pages}.",
+      "ps": "لوستل ودرول شول. لوستل شوې پاڼې لاندې دي او لا هېڅ شی نه دی ساتل شوی. نالوستل شوې پاڼې: {pages}.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "cancelReprocess",
+      "en": "Stop reprocessing",
+      "fa": "توقف پردازش دوباره",
+      "ps": "بیا پروسس ودروئ",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "reprocessStopped",
+      "en": "Reprocessing stopped. The earlier text of this page is unchanged.",
+      "fa": "پردازش دوباره متوقف شد. متن پیشین این صفحه تغییر نکرده است.",
+      "ps": "بیا پروسس ودرول شو. د دې پاڼې مخکینی متن نه دی بدل شوی.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "compareNumbers",
+      "en": "This text was read from a picture. A wrong digit can look right, so compare every number with the original page.",
+      "fa": "این متن از روی تصویر خوانده شده است. رقم نادرست ممکن است درست به نظر برسد؛ پس هر عدد را با صفحهٔ اصلی مقایسه کنید.",
+      "ps": "دا متن له انځوره لوستل شوی دی. ناسمه شمېره ښايي سمه ښکاره شي؛ نو هره شمېره له اصلي پاڼې سره پرتله کړئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "factUncertain",
+      "en": "Read from a picture or an unclear line. Compare it with your document.",
+      "fa": "از روی تصویر یا سطری ناواضح خوانده شده است. آن را با سند خود مقایسه کنید.",
+      "ps": "له انځوره یا ناڅرګندې کرښې لوستل شوی. له خپل سند سره یې پرتله کړئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "warnings.numbers_disagree",
+      "en": "Two readings of this page gave different numbers. Check the lines listed below first.",
+      "fa": "دو بار خواندن این صفحه عددهای متفاوتی داد. نخست سطرهای فهرست‌شده در پایین را بررسی کنید.",
+      "ps": "د دې پاڼې دوو لوستنو بېلابېلې شمېرې ورکړې. لومړی لاندې لیست شوې کرښې وګورئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "warnings.numbers_unclear",
+      "en": "Some numbers on this page were hard to read. Check the lines listed below first.",
+      "fa": "خواندن برخی عددهای این صفحه دشوار بود. نخست سطرهای فهرست‌شده در پایین را بررسی کنید.",
+      "ps": "د دې پاڼې د ځینو شمېرو لوستل ستونزمن وو. لومړی لاندې لیست شوې کرښې وګورئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "warnings.missed_lines",
+      "en": "Some printed lines may be missing from this text. Compare it with the original page and add what is missing.",
+      "fa": "ممکن است برخی سطرهای چاپ‌شده در این متن نیامده باشند. آن را با صفحهٔ اصلی مقایسه کنید و بخش‌های جاافتاده را بیفزایید.",
+      "ps": "ښايي ځینې چاپ شوې کرښې په دې متن کې نه وي. له اصلي پاڼې سره یې پرتله کړئ او پاتې برخې ورزیاتې کړئ.",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "shadow",
+      "en": "shadow removal",
+      "fa": "حذف سایه",
+      "ps": "د سیوري لرې کول",
+      "status": "PENDING",
+      "addedInMission41": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "ocrLanguageAuto",
+      "en": "Detect automatically (English, Dari, Pashto)",
+      "fa": "تشخیص خودکار (انگلیسی، دری، پښتو)",
+      "ps": "اتوماتیک تشخیص (انګلیسي، دري، پښتو)",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "ocrLanguageMixed",
+      "en": "Mixed language (English + Dari + Pashto)",
+      "fa": "زبان ترکیبی (انگلیسی + دری + پښتو)",
+      "ps": "ګډه ژبه (انګلیسي + دري + پښتو)",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "languageNameEnglish",
+      "en": "English",
+      "fa": "انگلیسی",
+      "ps": "انګلیسي",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "languageNameDari",
+      "en": "Dari",
+      "fa": "دری",
+      "ps": "دري",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "languageNamePashto",
+      "en": "Pashto",
+      "fa": "پښتو",
+      "ps": "پښتو",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "languageDetected",
+      "en": "Detected document language: {language}",
+      "fa": "زبان تشخیص‌داده‌شدهٔ سند: {language}",
+      "ps": "د سند تشخیص شوې ژبه: {language}",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "languageDetectedUncertain",
+      "en": "Document language is uncertain: {language}",
+      "fa": "زبان سند نامطمئن است: {language}",
+      "ps": "د سند ژبه ناڅرګنده ده: {language}",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "languageUncertainNote",
+      "en": "The document language could not be confirmed. Check the extracted text or choose the document language and reprocess this page.",
+      "fa": "زبان سند تأیید نشد. متن استخراج‌شده را بررسی کنید یا زبان سند را انتخاب کنید و این صفحه را دوباره پردازش کنید.",
+      "ps": "د سند ژبه تایید نه شوه. ایستل شوی متن وګورئ یا د سند ژبه وټاکئ او دا پاڼه بیا پروسس کړئ.",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "languageOverrideLegend",
+      "en": "Document language",
+      "fa": "زبان سند",
+      "ps": "د سند ژبه",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "languageOverrideAction",
+      "en": "Reprocess this page in the chosen language",
+      "fa": "پردازش دوبارهٔ این صفحه به زبان انتخاب‌شده",
+      "ps": "دا پاڼه په ټاکل شوې ژبه بیا پروسس کړه",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "languageOverridePlaceholder",
+      "en": "Choose a language",
+      "fa": "یک زبان انتخاب کنید",
+      "ps": "یوه ژبه وټاکئ",
+      "status": "PENDING",
+      "addedInMission42": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "rejectedManual",
+      "en": "OCR found text on this scan, but it was rejected because it did not look like readable text. Choose another OCR language above and try again, or type the visible text below.",
+      "fa": "OCR در این اسکن متنی یافت، اما چون متن خوانا به نظر نمی‌رسید رد شد. زبان OCR دیگری را در بالا انتخاب کنید و دوباره تلاش کنید، یا متن قابل‌دیدن را در پایین بنویسید.",
+      "ps": "OCR په دې سکن کې متن وموند، خو ځکه چې لوستنی متن نه ښکارېده رد شو. پورته بله د OCR ژبه وټاکئ او بیا هڅه وکړئ، یا لاندې لیدل کېدونکی متن ولیکئ.",
+      "status": "PENDING",
+      "addedInMission42Remediation": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "warnings.ocr_content_rejected",
+      "en": "Page {page}: OCR found text, but it was rejected because it did not look like readable text. Type the page text yourself, or choose a language for this page and reprocess it.",
+      "fa": "صفحهٔ {page}: OCR متن را خواند، اما چون متن خوانا به نظر نمی‌رسید رد شد. متن این صفحه را خودتان بنویسید یا زبان این صفحه را انتخاب کنید و آن را دوباره پردازش کنید.",
+      "ps": "پاڼه {page}: OCR متن ولوست، خو ځکه چې لوستنی متن نه ښکارېده رد شو. د دې پاڼې متن پخپله ولیکئ یا د دې پاڼې ژبه وټاکئ او بیا یې پروسس کړئ.",
+      "status": "PENDING",
+      "addedInMission42Remediation": true
+    },
+    {
+      "source": "src/scan-recovery-copy.js",
+      "key": "warnings.ocr_unreadable",
+      "en": "Page {page}: OCR could not read legible text. Type the page text yourself, or choose a language for this page and reprocess it.",
+      "fa": "صفحهٔ {page}: OCR نتوانست متن خوانا بخواند. متن این صفحه را خودتان بنویسید یا زبان این صفحه را انتخاب کنید و آن را دوباره پردازش کنید.",
+      "ps": "پاڼه {page}: OCR ونه توانید چې لوستنی متن ولولي. د دې پاڼې متن پخپله ولیکئ یا د دې پاڼې ژبه وټاکئ او بیا یې پروسس کړئ.",
+      "status": "PENDING",
+      "addedInMission42Remediation": true
+    },
+    {
+      "source": "src/analysis-workspace-copy.js",
+      "key": "reasons.uncertain_evidence_requires_confirmation",
+      "en": "The evidence for this requirement is marked uncertain. Confirm the document value before relying on this result.",
+      "fa": "شواهد این شرط نامطمئن علامت‌گذاری شده است. پیش از تکیه بر این نتیجه، مقدار سند را تأیید کنید.",
+      "ps": "د دې شرط شواهد ناڅرګند په نښه شوي دي. له دې پایلې څخه د تکیه کولو مخکې د سند ارزښت تایید کړئ.",
+      "status": "PENDING",
+      "addedInMission42Remediation": true
+    },
+    {
+      "source": "src/language-profile.js",
+      "key": "reason.uncertain_evidence_requires_confirmation",
+      "en": "The recorded language evidence is marked uncertain. Confirm it before this policy can decide.",
+      "fa": "شواهد زبانی ثبت‌شده نامطمئن علامت‌گذاری شده است. پیش از تصمیم این سیاست، آن را تأیید کنید.",
+      "ps": "ثبت شوي ژبني شواهد ناڅرګند په نښه شوي دي. له دې تګلارې د پرېکړې مخکې یې تایید کړئ.",
+      "status": "PENDING",
+      "addedInMission42Remediation": true
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "linkFailed",
+      "en": "Signed in, but Google was not linked.",
+      "fa": "وارد شدید، اما گوگل وصل نشد.",
+      "ps": "ننوتل شو، خو ګوګل ونه نښلول شو.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "retryLink",
+      "en": "Try linking Google again",
+      "fa": "تلاش دوباره برای وصل کردن گوگل",
+      "ps": "ګوګل بیا ونښلوئ",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "linkedFailedTitle",
+      "en": "Signed in, but Google was not linked",
+      "fa": "وارد شدید، اما گوگل وصل نشد",
+      "ps": "ننوتل شو، خو ګوګل ونه نښلول شو",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "linkedFailedBody",
+      "en": "You are signed in with your password, but Google was not linked to this account. Try again from Account settings, or use your password to sign in.",
+      "fa": "با رمز عبور وارد شدید، اما گوگل به این حساب وصل نشد. دوباره از تنظیمات حساب تلاش کنید یا با رمز عبور وارد شوید.",
+      "ps": "تاسو په پټنوم ننوتلي یاست، خو ګوګل له دې حساب سره ونه نښلول شو. بیا د حساب له تنظیماتو هڅه وکړئ، یا په پټنوم ننوځئ.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-feedback.js",
+      "key": "disabled",
+      "en": "This account is turned off. Contact the person who invited you.",
+      "fa": "این حساب غیرفعال است. با کسی که شما را دعوت کرده تماس بگیرید.",
+      "ps": "دا حساب بند دی. له هغه چا سره اړیکه ونیسئ چې تاسو یې بللي یاست.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-feedback.js",
+      "key": "tooMany",
+      "en": "Too many attempts. Wait a few minutes, then try again.",
+      "fa": "تلاش‌ها زیاد بود. چند دقیقه صبر کنید و دوباره تلاش کنید.",
+      "ps": "هڅې ډېرې شوې. څو دقیقې صبر وکړئ، بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-feedback.js",
+      "key": "network",
+      "en": "No connection. Check your internet, then try again.",
+      "fa": "اتصال برقرار نیست. اینترنت را بررسی کنید و دوباره تلاش کنید.",
+      "ps": "اړیکه نشته. انټرنېټ وګورئ، بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission48": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "signedInBody",
+      "en": "Pilot access is checked separately by the BursYar server.",
+      "fa": "دسترسی به برنامهٔ آزمایشی جداگانه توسط سرور بورس‌یار بررسی می‌شود.",
+      "ps": "ازمېښتي لاسرسي بېله کتنې د بورس‌یار سرور کوي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "linkedBody",
+      "en": "Pilot access is checked separately by the BursYar server.",
+      "fa": "دسترسی به برنامهٔ آزمایشی جداگانه توسط سرور بورس‌یار بررسی می‌شود.",
+      "ps": "ازمېښتي لاسرسي بېله کتنې د بورس‌یار سرور کوي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "notEnrolledBody",
+      "en": "This account is not enrolled in the invitation-only pilot. Private storage, documents and AI stay off. Ask the person who invited you to enrol this exact address, then select “Check pilot access”.",
+      "fa": "این حساب در برنامهٔ آزمایشی دعوتی ثبت نشده است. ذخیرهٔ خصوصی، اسناد و هوش مصنوعی خاموش می‌مانند. از کسی که شما را دعوت کرده بخواهید همین نشانی را ثبت کند و سپس «بررسی دوبارهٔ دسترسی آزمایشی» را بزنید.",
+      "ps": "دا حساب په بلنې ازمېښتي پروګرام کې نه دی ثبت شوی. شخصي ساتنه، اسناد او مصنوعي ځیرکتیا بندې پاتې کېږي. له هغه چا وغواړئ چې تاسو یې بللي دي همدا پته ثبت کړي، بیا «د ازمېښتي لاسرسي بیا کتنه» وټاکئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "notEnrolledActionBody",
+      "en": "Private storage, documents and AI stay off. Ask the person who invited you to enrol this exact address, then select “Check pilot access”.",
+      "fa": "ذخیرهٔ خصوصی، اسناد و هوش مصنوعی خاموش می‌مانند. از کسی که شما را دعوت کرده بخواهید همین نشانی را ثبت کند و سپس «بررسی دوبارهٔ دسترسی آزمایشی» را بزنید.",
+      "ps": "شخصي ساتنه، اسناد او مصنوعي ځیرکتیا بندې پاتې کېږي. له هغه چا وغواړئ چې تاسو یې بللي دي همدا پته ثبت کړئ، بیا «د ازمېښتي لاسرسي بیا کتنه» وټاکئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "privacyError",
+      "en": "Could not load your data now. Check your connection, then sign in again.",
+      "fa": "اکنون بارگذاری داده‌های شما ممکن نشد. اتصال خود را بررسی و دوباره وارد شوید.",
+      "ps": "اوس ستاسو معلومات بار نه شول. اړیکه وګورئ او بیا ننوځئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "deleteRetry",
+      "en": "Deletion did not finish because BursYar is busy. Some data may already be deleted. Try again later.",
+      "fa": "حذف اطلاعات کامل نشد چون بورس‌یار اکنون گرفتار است. ممکن است بخشی از اطلاعات حذف شده باشد؛ بعداً دوباره تلاش کنید.",
+      "ps": "حذف بشپړ نه شو ځکه چې بورس‌یار اوس بوخت دی. ښايي ځینې معلومات حذف شوي وي؛ وروسته بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "deleteUncertain",
+      "en": "The connection was lost. Your deletion may have finished. Check your account before you try again.",
+      "fa": "ارتباط قطع شد و ممکن است حذف اطلاعات انجام شده باشد. پیش از تلاش دوباره، وضعیت حساب خود را بررسی کنید.",
+      "ps": "اړیکه پرې شوه؛ ښايي ستاسو حذف بشپړ شوی وي. د بیا هڅې مخکې خپل حساب وګورئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planUnavailableStorage",
+      "en": "This browser does not let BursYar keep saved data, so this plan cannot be shown here.",
+      "fa": "این مرورگر اجازهٔ نگه داشتن داده‌های ذخیره‌شده را نمی‌دهد، بنابراین این پلان اینجا نمایش داده نمی‌شود.",
+      "ps": "دا براوزر د ساتل شوو معلوماتو ساتلو اجازه نه ورکوي، نو دا پلان دلته نه ښکاري.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planTaskHeadings.submission_receipt",
+      "en": "Deadline and submission receipt",
+      "fa": "مهلت و رسید ثبت درخواست",
+      "ps": "وروستۍ نېټه او د غوښتنلیک رسید",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planTaskHeadings.language_test",
+      "en": "Language test evidence",
+      "fa": "شواهد آزمون زبان",
+      "ps": "د ژبې ازموینې شواهد",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planTaskHeadings.degree_document",
+      "en": "Degree certificate evidence",
+      "fa": "شواهد سند مدرک",
+      "ps": "د سند شواهد",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planTaskHeadings.academic_record",
+      "en": "Academic record evidence",
+      "fa": "شواهد ریزنمرات",
+      "ps": "د کارنامې شواهد",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planTaskHeadings.status_document",
+      "en": "Status document evidence",
+      "fa": "شواهد سند وضعیت",
+      "ps": "د حالت سند شواهد",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planTaskHeadings.requirement_confirmation",
+      "en": "Institution confirmation",
+      "fa": "تأیید مؤسسه",
+      "ps": "د ادارې تایید",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planSyncSynced",
+      "en": "Saved in your account",
+      "fa": "در حساب شما ذخیره شد",
+      "ps": "ستاسو په حساب کې خوندي شو",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planSyncLocal",
+      "en": "Saved on this device; not in your account yet",
+      "fa": "در این دستگاه ذخیره شد؛ هنوز در حساب شما نیست",
+      "ps": "په دې وسیله خوندي شو؛ لا ستاسو په حساب کې نه دی",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planSyncOffline",
+      "en": "Offline: saved on this device and will be added to your account later",
+      "fa": "آفلاین: در این دستگاه ذخیره شد و بعداً به حساب شما افزوده می‌شود",
+      "ps": "آفلاین: په دې وسیله خوندي شو او وروسته به ستاسو حساب ته ورزیات شي",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planSyncUnsupported",
+      "en": "Saving plans in your account is not available yet, so this plan stays on this device.",
+      "fa": "ذخیرهٔ پلان‌ها در حساب شما هنوز در دسترس نیست؛ این پلان در این دستگاه می‌ماند.",
+      "ps": "په حساب کې د پلانونو ساتل لا شتون نه لري؛ دا پلان په دې وسیله پاتې کېږي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planSyncStorageFull",
+      "en": "Your account has no room for more plans. This plan stays saved on this device; remove a plan you no longer need, then try again.",
+      "fa": "حساب شما جای بیشتری برای پلان‌ها ندارد. این پلان در همین دستگاه می‌ماند؛ پلانی را که دیگر لازم ندارید حذف کنید و دوباره تلاش کنید.",
+      "ps": "ستاسو حساب کې د نورو پلانونو ځای نشته. دا پلان په همدې وسیله پاتې کېږي؛ هغه پلان چې نور یې نه غواړئ لرې کړئ او بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planSyncNow",
+      "en": "Save to account now",
+      "fa": "ذخیره در حساب",
+      "ps": "په حساب کې وساتئ",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planSyncing",
+      "en": "Saving…",
+      "fa": "در حال ذخیره…",
+      "ps": "ساتل کېږي…",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planSyncDone",
+      "en": "Saved in your account.",
+      "fa": "در حساب شما ذخیره شد.",
+      "ps": "ستاسو په حساب کې خوندي شو.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planSyncFailed",
+      "en": "Could not update your account now. Your plan is saved on this device.",
+      "fa": "اکنون به‌روزرسانی حساب ممکن نشد. پلان شما در این دستگاه ذخیره است.",
+      "ps": "همدا اوس حساب تازه نه شو. ستاسو پلان په دې وسیله کې خوندي دی.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "planGuidanceNote",
+      "en": "Saved from the reviewed qualification and language guidance. A tick records that you have the evidence; it is not an institution’s decision.",
+      "fa": "از راهنمای بازبینی‌شدهٔ مدرک و زبان ذخیره شده است. تیک یعنی سند را دارید؛ تصمیم مؤسسه نیست.",
+      "ps": "د سند او ژبې د بیاکتل شوي لارښود څخه ساتل شوی. تیک یې دا مانا لري چې سند مو ترلاسه کړی؛ د ادارې پرېکړه نه ده.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "previewNote",
+      "en": "The PDF or image was read on your device. Nothing has been saved yet. Check names, dates, qualifications and scores carefully; text recognition (OCR) can make mistakes.",
+      "fa": "PDF یا تصویر در دستگاه شما خوانده شد و هنوز چیزی ذخیره نشده است. نام‌ها، تاریخ‌ها، مدرک‌ها و نمره‌ها را با دقت بررسی کنید؛ متن‌خوانی (OCR) ممکن است اشتباه کند.",
+      "ps": "PDF یا انځور ستاسو په وسیله ولوستل شو او لا هېڅ شی نه دی ساتل شوی. نومونه، نېټې، سندونه او نمرې په ځیر وګورئ؛ د متن پېژندنه (OCR) کېدای شي تېروتنه وکړي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "manualFallback",
+      "en": "Text recognition (OCR) could not read this scan. Type or paste the visible text below. This is recorded as your own transcription, not as text read from the file or as proof of who issued it.",
+      "fa": "متن‌خوانی (OCR) نتوانست این تصویر را بخواند. متن قابل‌دیدن را در کادر زیر بنویسید یا بچسبانید. این کار به‌عنوان رونویسی خود شما ثبت می‌شود، نه متنی که از فایل خوانده شده یا اثبات صادرکننده.",
+      "ps": "د متن پېژندنه (OCR) ونه توانید چې دا سکن ولولي. ښکاره متن لاندې ولیکئ یا ونښلوئ. دا ستاسو د لاس لیکنې په توګه ثبتېږي، نه له فایله لوستل شوی متن یا د صادرونکي ثبوت.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "ocrLanguage",
+      "en": "Text language in scans and images",
+      "fa": "زبان متن در اسکن و تصویر",
+      "ps": "په سکن او انځور کې د متن ژبه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "unsupportedOcrLanguage",
+      "en": "This text language is not supported.",
+      "fa": "این زبان متن پشتیبانی نمی‌شود.",
+      "ps": "د دې متن ژبه نه ملاتړ کېږي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "signInRequired",
+      "en": "Sign in to see and add your private documents.",
+      "fa": "برای دیدن و افزودن اسناد خصوصی خود وارد حساب شوید.",
+      "ps": "د خپلو شخصي اسنادو د لیدلو او زیاتولو لپاره ننوځئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "loader",
+      "en": "BursYar downloads the PDF and image reading tools only when you choose a PDF or image. No other website receives your file.",
+      "fa": "بورس‌یار ابزار خواندن PDF و تصویر را فقط زمانی که PDF یا تصویر انتخاب کنید بارگیری می‌کند. فایل شما به هیچ وب‌سایت دیگری فرستاده نمی‌شود.",
+      "ps": "بورس‌یار د PDF او انځور لوستلو وسایل یوازې هغه وخت راوړي چې تاسو PDF یا انځور وټاکئ. ستاسو فایل بلې هېڅ وېب‌پاڼې ته نه لېږل کېږي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "retryingReader",
+      "en": "Connection interrupted. Trying again ({attempt} of {total})…",
+      "fa": "ارتباط قطع شد. تلاش دوباره ({attempt} از {total})…",
+      "ps": "اړیکه پرې شوه. بیا هڅه کېږي ({attempt} له {total} څخه)…",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "offlineReadFailed",
+      "en": "You appear to be offline. Your selected file is still here. Reconnect, then select Try again.",
+      "fa": "به نظر می‌رسد آفلاین هستید. فایل انتخاب‌شدهٔ شما هنوز همین‌جاست. دوباره وصل شوید و سپس «تلاش دوباره» را بزنید.",
+      "ps": "ښکاري چې آفلاین یاست. ستاسو ټاکلی فایل لا هم دلته دی. بیا وښلئ، بیا «بیا هڅه وکړئ» وټاکئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "retryDownload",
+      "en": "Try again",
+      "fa": "تلاش دوباره",
+      "ps": "بیا هڅه وکړئ",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "retryKeptEdits",
+      "en": "Your edited text is still here. Save it first, then read any missing pages.",
+      "fa": "متن ویرایش‌شدهٔ شما هنوز همین‌جاست. اول آن را ذخیره کنید، سپس صفحه‌های جاافتاده را بخوانید.",
+      "ps": "ستاسو سم شوی متن لا هم دلته دی. لومړی یې وساتئ، بیا نیمګړې پاڼې ولولئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewZoomControls",
+      "en": "Page enlargement controls",
+      "fa": "کنترل بزرگ‌نمایی صفحه",
+      "ps": "د پاڼې لویولو کنټرولونه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewZoomOut",
+      "en": "Make the page smaller",
+      "fa": "کوچک‌تر کردن صفحه",
+      "ps": "پاڼه کوچنۍ کړه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewZoomIn",
+      "en": "Make the page larger",
+      "fa": "بزرگ‌تر کردن صفحه",
+      "ps": "پاڼه لویه کړه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewZoomReset",
+      "en": "Reset page size",
+      "fa": "بازگشت به اندازهٔ اصلی",
+      "ps": "د پاڼې اندازه بېرته راوګرځوه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewZoomStatus",
+      "en": "Page size: {percent}",
+      "fa": "اندازهٔ صفحه: {percent}",
+      "ps": "د پاڼې اندازه: {percent}",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewZoomUseButtons",
+      "en": "Use the zoom buttons to resize the page. Scroll inside the frame to see other parts.",
+      "fa": "برای تغییر اندازهٔ صفحه از دکمه‌های بزرگ‌نمایی استفاده کنید. برای دیدن بخش‌های دیگر، داخل کادر اسکرول کنید.",
+      "ps": "د پاڼې د اندازې بدلولو لپاره د لویولو تڼۍ وکاروئ. د نورو برخو لپاره په چوکاټ کې ښکته پورته شئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/research-copy.js",
+      "key": "search",
+      "en": "Search titles, providers, countries or degrees",
+      "fa": "جست‌وجوی عنوان، دانشگاه، کشور یا مقطع",
+      "ps": "د سرلیک، پوهنتون، هېواد یا کچې لټون",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/research-copy.js",
+      "key": "export",
+      "en": "Download my saved list",
+      "fa": "دریافت فهرست ذخیره‌شده",
+      "ps": "ساتل شوې لړ ښکته کړئ",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/research-copy.js",
+      "key": "storageNote",
+      "en": "Only public reference IDs are saved in this browser. Download the public details to keep an offline copy; this does not make the app work without internet.",
+      "fa": "فقط شناسهٔ منابع عمومی در این مرورگر ذخیره می‌شود. برای داشتن نسخهٔ آفلاین، اطلاعات عمومی را دریافت کنید؛ خود برنامه با این کار بدون اینترنت کار نمی‌کند.",
+      "ps": "په دې براوزر کې یوازې د عامه سرچینو پېژندپاڼې ساتل کېږي. د انټرنېټ پرته د لوستلو لپاره عامه معلومات ښکته کړئ؛ دا کار پخپله اپلېکېشن بې انټرنېټ نه کوي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/research-copy.js",
+      "key": "storageError",
+      "en": "This browser cannot save your list right now. Changes last only until you close this page. Download your list to keep a copy.",
+      "fa": "این مرورگر اکنون نمی‌تواند فهرست شما را ذخیره کند. تغییرات فقط تا بستن این صفحه می‌مانند. برای نگه داشتن یک نسخه، فهرست خود را دریافت کنید.",
+      "ps": "دا براوزر اوس ستاسو لړ نه شي ساتلی. بدلونونه یوازې تر هغه پاتې کېږي چې دا پاڼه بندېږي. د ساتلو لپاره خپله لړ ښکته کړئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/research-copy.js",
+      "key": "checkAutomated",
+      "en": "Checked automatically from the official page — details can change; confirm on the official page.",
+      "fa": "بررسی خودکار از صفحهٔ رسمی؛ جزئیات ممکن است تغییر کند، آن را در صفحهٔ رسمی تأیید کنید.",
+      "ps": "له رسمي پاڼې څخه اتوماتیکه کتنه؛ جزئیات کېدای شي بدل شي، په رسمي پاڼه کې یې تایید کړئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/research-copy.js",
+      "key": "checkHuman",
+      "en": "Checked by a person from the official source.",
+      "fa": "بررسی انسانی از منبع رسمی.",
+      "ps": "له رسمي سرچینې څخه انساني کتنه.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/research-copy.js",
+      "key": "unknown",
+      "en": "Unknown — confirm with the provider",
+      "fa": "نامشخص؛ از دانشگاه تأیید کنید",
+      "ps": "نامعلومه؛ له پوهنتون یې تایید کړئ",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/home-copy.js",
+      "key": "home",
+      "en": "Home",
+      "fa": "خانه",
+      "ps": "کور",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/home-copy.js",
+      "key": "workbench.local",
+      "en": "Check eligibility with offline rules",
+      "fa": "بررسی شرایط با قواعد آفلاین",
+      "ps": "د وړتوب کتنه د آفلاین قواعدو سره",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/home-copy.js",
+      "key": "pathfinder.checkNote",
+      "en": "Check unresolved conditions with the institution before applying.",
+      "fa": "پیش از درخواست، شرایط حل‌نشده را با دانشگاه بررسی کنید.",
+      "ps": "تر غوښتنلیک مخکې حل نه شوې شرایط له پوهنتون سره وګورئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/home-copy.js",
+      "key": "pathfinder.outcomes[1][2]",
+      "en": "Not enough to decide. Ask the institution, take the test, or add the document.",
+      "fa": "برای تصمیم کافی نیست: از دانشگاه بپرسید، آزمون دهید یا مدرک را اضافه کنید.",
+      "ps": "د پرېکړې لپاره کافي نه دي: له پوهنتون وپوښتئ، ازموینه ورکړئ یا سند زیات کړئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/analyzer.js",
+      "key": "authError",
+      "en": "Sign-in is unavailable right now. Try again later. If it keeps failing, contact the person who invited you.",
+      "fa": "ورود در حال حاضر ممکن نیست. بعداً دوباره تلاش کنید. اگر ادامه یافت، با کسی که شما را دعوت کرده تماس بگیرید.",
+      "ps": "ننوتل اوس ممکن نه دي. وروسته بیا هڅه وکړئ. که دوام وکړي، له هغه چا سره اړیکه ونیسئ چې تاسو یې بللي دي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/analyzer.js",
+      "key": "review",
+      "en": "Automated reading and translations — not checked by a person. Verify every requirement.",
+      "fa": "خواندن و ترجمهٔ خودکار — بازبینی انسانی نشده است. هر شرط را تأیید کنید.",
+      "ps": "اتومات لوستل او ژباړې — انساني بیاکتنه نه ده شوې. هر شرط تایید کړئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/analyzer.js",
+      "key": "digest",
+      "en": "Source fingerprint",
+      "fa": "شناسهٔ منبع",
+      "ps": "د سرچینې پېژند",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/analyzer.js",
+      "key": "gateway",
+      "en": "The analysis service is unavailable right now. Try again later.",
+      "fa": "خدمت بررسی در حال حاضر در دسترس نیست. بعداً دوباره تلاش کنید.",
+      "ps": "د څېړنې خدمت اوس شتون نه لري. وروسته بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/analyzer.js",
+      "key": "offline",
+      "en": "Open offline assessment",
+      "fa": "باز کردن ارزیابی آفلاین",
+      "ps": "آفلاین ارزونه پرانیزئ",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/analyzer.js",
+      "key": "note",
+      "en": "All submitted source text is retained. Tags are unreviewed navigation aids. Compact automated selections are not complete eligibility coverage.",
+      "fa": "تمام متن ارسالی حفظ شده است. برچسب‌ها راهنمای بازبینی‌نشده‌اند؛ انتخاب‌های محدود خودکار پوشش کامل شرایط نیست.",
+      "ps": "ټول لېږل شوی متن ساتل شوی. نښې د لارښوونې لپاره دي، نه دي بیاکتل شوې؛ د اتومات ټاکنې بشپړ شرایط نه دي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/analysis-workspace-copy.js",
+      "key": "digest",
+      "en": "Source fingerprint (for change checks)",
+      "fa": "شناسهٔ منبع (برای بررسی تغییرات)",
+      "ps": "د سرچینې پېژند (د بدلونونو لپاره)",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/sign-in-action.js",
+      "key": "keepSignedInNote",
+      "en": "Only tick this on a device you control. It keeps you signed in on this browser until you sign out.",
+      "fa": "این گزینه را فقط در دستگاهی که کنترل می‌کنید انتخاب کنید. تا خروج، ورود شما در این مرورگر نگه داشته می‌شود.",
+      "ps": "دا یوازې په هغه وسیله وټاکئ چې کنټرول یې لرئ. تر وتلو پورې به تاسو په دې براوزر کې ننوتلي وساتل شئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "dashboard.accessNotEnrolledTitle",
+      "en": "Public browsing is still available",
+      "fa": "مرور عمومی همچنان در دسترس است",
+      "ps": "د عامې کتنې امکان لا هم شته",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "dashboard.accessNotEnrolledBody",
+      "en": "BursYar accepts Google accounts and email accounts with a verified address. Sign out and use one of those, or select “Check access again” in the message above.",
+      "fa": "بورس‌یار حساب گوگل و حساب ایمیلی با نشانی تأییدشده را می‌پذیرد. خارج شوید و با یکی از آن‌ها وارد شوید، یا «بررسی دوبارهٔ دسترسی» را در پیام بالا بزنید.",
+      "ps": "بورس‌یار د ګوګل حساب او د تایید شوې پتې برېښنالیکي حساب مني. ووځئ او له یوه سره یې ننوځئ، یا «لاسرسی بیا وګورئ» په پورته پیغام کې وټاکئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/public-beta-copy.js",
+      "key": "dashboard.accessUnavailableBody",
+      "en": "Your access could not be checked right now. Check your connection, then try again.",
+      "fa": "دسترسی شما در حال حاضر بررسی نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.",
+      "ps": "ستاسو لاسرسی اوس ونه شو کتلای. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/approved-story-copy.js",
+      "key": "uncertainty.paths.requirement[1]",
+      "en": "Check the official source or ask the institution to clarify how the condition applies.",
+      "fa": "منبع رسمی را بررسی کنید یا از دانشگاه بخواهید کاربرد این شرط را روشن کند.",
+      "ps": "رسمي سرچینه وګورئ یا له پوهنتون وغواړئ چې د شرط څرنګوالی روښانه کړي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/approved-story-copy.js",
+      "key": "confidence.cards[2][2]",
+      "en": "Add relevant information or ask the institution.",
+      "fa": "اطلاعات مرتبط اضافه کنید یا از دانشگاه بپرسید.",
+      "ps": "اړوند معلومات زیات کړئ یا له پوهنتون وپوښتئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/approved-story-copy.js",
+      "key": "integrity.cards[2][1][2]",
+      "en": "Institutional validation",
+      "fa": "اعتبارسنجی دانشگاه",
+      "ps": "د پوهنتون تایید",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/approved-story-copy.js",
+      "key": "integrity.cards[2][2]",
+      "en": "Confirm these directly with the issuing institution.",
+      "fa": "این موارد را مستقیماً از صادرکننده بررسی کنید.",
+      "ps": "دا موارد له صادرونکي پوهنتون سره تایید کړئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/journey-navigation.js",
+      "key": "label",
+      "en": "Assessment steps",
+      "fa": "مراحل ارزیابی",
+      "ps": "د ارزونې پړاوونه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/journey-navigation.js",
+      "key": "assessment",
+      "en": "Check scholarship requirements",
+      "fa": "بررسی شرایط بورسیه",
+      "ps": "د بورس شرطونه وګورئ",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/journey-navigation.js",
+      "key": "offline",
+      "en": "Use offline assessment",
+      "fa": "شروع ارزیابی آفلاین",
+      "ps": "آفلاین ارزونه پیل کړئ",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/verified-programs.js",
+      "key": "confirm_cutoff",
+      "en": "Closing day — confirm the exact cutoff with the provider",
+      "fa": "روز پایانی؛ ساعت دقیق را از دانشگاه تأیید کنید",
+      "ps": "وروستۍ ورځ؛ دقیق ساعت له پوهنتون تایید کړئ",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/verified-programs.js",
+      "key": "note",
+      "en": "These are selected public facts, not a personal eligibility decision. Dates and conditions can change; confirm with the provider.",
+      "fa": "این‌ها فقط اطلاعات عمومی منتخب‌اند و واجد شرایط بودن شما را تأیید نمی‌کنند. تاریخ‌ها و شرایط ممکن است تغییر کنند؛ از دانشگاه تأیید بگیرید.",
+      "ps": "دا یوازې ټاکل شوي عامه معلومات دي؛ ستاسو وړتوب نه تاییدوي. نېټې او شرایط بدلېدای شي؛ له پوهنتون یې تایید کړئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/main.js",
+      "key": "sourceNote",
+      "en": "A link or quotation from the official program page. Check the live page for changes.",
+      "fa": "پیوند یا نقل‌قول از صفحهٔ رسمی برنامه؛ تغییرات را در صفحهٔ زندهٔ رسمی بررسی کنید.",
+      "ps": "د رسمي پروګرام له پاڼې لینک یا نقل‌قول؛ بدلونونه یې په ژوندۍ رسمي پاڼه کې وګورئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/main.js",
+      "key": "ai",
+      "en": "Automated interpretation",
+      "fa": "تفسیر خودکار",
+      "ps": "اتومات تفسیر",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/main.js",
+      "key": "aiNote",
+      "en": "A suggested reading of source text by an automated tool. It may be wrong and needs your review.",
+      "fa": "برداشت پیشنهادی یک ابزار خودکار از متن منبع که ممکن است اشتباه باشد و باید بازبینی شود.",
+      "ps": "د یوه اتومات وسیلې وړاندیز شوی تعبیر دی؛ تېروتنه پکې کېدای شي او بیاکتنې ته اړتیا لري.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/main.js",
+      "key": "offline",
+      "en": "If automated reading is unavailable, the rule-based assessment can still work on reviewed information.",
+      "fa": "اگر خواندن خودکار در دسترس نباشد، ارزیابی مبتنی بر قواعد همچنان می‌تواند با اطلاعات بازبینی‌شده کار کند.",
+      "ps": "که اتومات لوستل نه وي، د قواعدو ارزونه لا هم په بیاکتل شوو معلوماتو کار کولای شي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "index.html",
+      "key": "bootBrand",
+      "en": "BursYar",
+      "fa": "بورس‌یار",
+      "ps": "بورس‌یار",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "index.html",
+      "key": "bootLoading",
+      "en": "Loading BursYar…",
+      "fa": "بورس‌یار در حال بارگیری است…",
+      "ps": "بورس‌یار راوړل کېږي…",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "index.html",
+      "key": "bootSlow",
+      "en": "Still loading… Check your connection. BursYar will appear when the page finishes downloading.",
+      "fa": "هنوز در حال بارگیری است… اتصال خود را بررسی کنید. بورس‌یار پس از پایان بارگیری نمایش داده می‌شود.",
+      "ps": "لا هم راوړل کېږي… خپله اړیکه وګورئ. بورس‌یار به د بشپړېدو وروسته ښکاره شي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "mobileHome",
+      "en": "Dashboard",
+      "fa": "پیشخوان",
+      "ps": "کاري پاڼه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/dashboard-copy.js",
+      "key": "mobileAssessments",
+      "en": "Assessments",
+      "fa": "ارزیابی‌ها",
+      "ps": "ارزونې",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "networkTitle",
+      "en": "Connection interrupted",
+      "fa": "ارتباط قطع شد",
+      "ps": "اړیکه پرې شوه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "networkBody",
+      "en": "This section did not finish loading. Check your connection, then try again. Nothing you already entered was changed.",
+      "fa": "این بخش کامل بارگیری نشد. اتصال خود را بررسی و دوباره تلاش کنید. اطلاعاتی که تا حالا وارد کرده‌اید تغییر نکرده است.",
+      "ps": "دا برخه بشپړه راوړل نه شوه. خپله اړیکه وګورئ، بیا هڅه وکړئ. هغه معلومات چې مخکې مو ولیکل بدل شوي نه دي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "workSafeBody",
+      "en": "Your selected file, finished pages and edited text are still here. Check your connection, then try again when you are ready.",
+      "fa": "فایل انتخاب‌شده، صفحه‌های تمام‌شده و متن ویرایش‌شدهٔ شما هنوز همین‌جا هستند. اتصال خود را بررسی کنید و هر زمان آماده بودید دوباره تلاش کنید.",
+      "ps": "ټاکلی فایل، بشپړې شوې پاڼې او سم شوی متن ستاسو لا هم دلته دي. خپله اړیکه وګورئ او کله چې چمتو یاست بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "offlineTitle",
+      "en": "You appear to be offline",
+      "fa": "به نظر می‌رسد آفلاین هستید",
+      "ps": "ښکاري چې آفلاین یاست",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "offlineBody",
+      "en": "Reconnect to continue. Your selected file, finished pages and edited text are still here.",
+      "fa": "برای ادامه دوباره وصل شوید. فایل انتخاب‌شده، صفحه‌های تمام‌شده و متن ویرایش‌شدهٔ شما هنوز همین‌جا هستند.",
+      "ps": "د دوام لپاره بیا وښلئ. ټاکلی فایل، بشپړې شوې پاڼې او سم شوی متن ستاسو لا هم دلته دي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "retry",
+      "en": "Try again",
+      "fa": "تلاش دوباره",
+      "ps": "بیا هڅه وکړئ",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "retrying",
+      "en": "Trying again…",
+      "fa": "در حال تلاش دوباره…",
+      "ps": "بیا هڅه کېږي…",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "retryStillOffline",
+      "en": "Still no connection. Your work is safe. Reconnect, then try again.",
+      "fa": "هنوز ارتباطی نیست. کار شما محفوظ است. دوباره وصل شوید و سپس تلاش کنید.",
+      "ps": "لا هم اړیکه نشته. ستاسو کار خوندي دی. بیا وښلئ، بیا هڅه وکړئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "retryLimit",
+      "en": "The connection still did not answer. Your work is safe. Reconnect or reload the page when you are ready.",
+      "fa": "ارتباط هنوز پاسخ نداد. کار شما محفوظ است. هر زمان آماده بودید دوباره وصل شوید یا صفحه را تازه کنید.",
+      "ps": "اړیکې لا هم ځواب ورنه کړ. ستاسو کار خوندي دی. کله چې چمتو یاست بیا وښلئ یا پاڼه تازه کړئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "restoredTitle",
+      "en": "Connection restored",
+      "fa": "ارتباط برقرار شد",
+      "ps": "اړیکه بیا ټینګه شوه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "restoredBody",
+      "en": "You can try the section again. Nothing you already entered was changed.",
+      "fa": "می‌توانید دوباره این بخش را باز کنید. اطلاعاتی که وارد کرده‌اید تغییر نکرده است.",
+      "ps": "کولای شئ دا برخه بیا وګورئ. هغه معلومات چې مخکې مو ولیکل بدل شوي نه دي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "dismiss",
+      "en": "Dismiss",
+      "fa": "بستن",
+      "ps": "تړل",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "updateTitle",
+      "en": "A newer version of BursYar is available",
+      "fa": "نسخهٔ تازه‌تری از بورس‌یار در دسترس است",
+      "ps": "د بورس‌یار نوی نسخه شته",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "updateBody",
+      "en": "Reload the page to get the latest version.",
+      "fa": "برای گرفتن آخرین نسخه، صفحه را دوباره بارگیری کنید.",
+      "ps": "د وروستي نسخې لپاره پاڼه بیا راواخلئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "updateRiskBody",
+      "en": "Reloading now will discard unsaved document work. Keep working and save it first, or reload and discard the unsaved work.",
+      "fa": "بارگیری دوباره اکنون کار ذخیره‌نشدهٔ سند را از بین می‌برد. اول کار را ادامه دهید و ذخیره کنید، یا دوباره بارگیری کنید و کار ذخیره‌نشده را دور بیندازید.",
+      "ps": "اوس بیا راوړل به ستاسو ساتل شوي سند کار له منځه یوسي. لومړی کار ته دوام ورکړئ او وساتئ، یا بیا یې راواخلئ او ناساته کار له منځه یوسئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "keepWorking",
+      "en": "Keep working",
+      "fa": "ادامهٔ کار",
+      "ps": "کار ته دوام ورکړئ",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "reload",
+      "en": "Reload page",
+      "fa": "بارگیری دوبارهٔ صفحه",
+      "ps": "پاڼه بیا راواخلئ",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "reloadDiscard",
+      "en": "Reload and discard unsaved work",
+      "fa": "بارگیری دوباره و حذف کار ذخیره‌نشده",
+      "ps": "بیا راواخلئ او ناساته کار له منځه یوسئ",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "updateFailedTitle",
+      "en": "The page could not update by itself",
+      "fa": "صفحه نتوانست خودش را به‌روز کند",
+      "ps": "پاڼه پخپله تازه نه شوه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "updateFailedBody",
+      "en": "Save your work, then reload the page to get the latest version.",
+      "fa": "کار خود را ذخیره کنید، سپس برای گرفتن آخرین نسخه صفحه را دوباره بارگیری کنید.",
+      "ps": "خپل کار وساتئ، بیا د وروستي نسخې لپاره پاڼه بیا راواخلئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "updateNotice",
+      "en": "A newer version is ready. Save your work before you reload.",
+      "fa": "نسخهٔ تازه آماده است. پیش از بارگیری دوباره کار خود را ذخیره کنید.",
+      "ps": "نوی نسخه چمتو دی. تر بیا راوړلو مخکې خپل کار وساتئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/stale-build.js",
+      "key": "confirmAgain",
+      "en": "Reloading will discard unsaved work. Select the discard button again to reload.",
+      "fa": "بارگیری دوباره کار ذخیره‌نشده را از بین می‌برد. برای بارگیری دوباره دکمهٔ حذف را دوباره بزنید.",
+      "ps": "بیا راوړل به ناساته کار له منځه یوسي. د بیا راوړلو لپاره د له منځه وړلو تڼۍ بیا وټکوئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "createdSentBody",
+      "en": "Verification email sent to ${isolateLtr(email)}. Open the link in the email, then select “I have verified it”. Email verification is required before private features turn on.",
+      "fa": "ایمیل تأیید به ${isolateLtr(email)} فرستاده شد. پیوند داخل ایمیل را باز کنید و سپس «تأیید کرده‌ام» را بزنید. تا نشانی ایمیل تأیید نشود، بخش‌های خصوصی روشن نمی‌شوند.",
+      "ps": "د تایید برېښنالیک ${isolateLtr(email)} ته ولېږل شو. په برېښنالیک کې لینک پرانیزئ او بیا «ما تایید کړی» وټاکئ. تر څو پته تایید شوې نه وي، شخصي برخې بندې پاتې کېږي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "createdEmailFailedBody",
+      "en": "We could not send the verification link to ${isolateLtr(email)}. Select “Send the link again” to retry. Email verification is required before private features turn on.",
+      "fa": "نتوانستیم پیوند تأیید را به ${isolateLtr(email)} بفرستیم. برای تلاش دوباره «فرستادن دوبارهٔ پیوند» را بزنید. تا نشانی ایمیل تأیید نشود، بخش‌های خصوصی روشن نمی‌شوند.",
+      "ps": "د تایید لینک ${isolateLtr(email)} ته ونه لېږل شو. د بیا هڅې لپاره «لینک بیا ولېږئ» وټاکئ. تر څو پته تایید شوې نه وي، شخصي برخې بندې پاتې کېږي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "verificationRequiredBody",
+      "en": "Open the verification link sent to ${isolateLtr(email)}, then select “I have verified it”. Private features stay off until the address is verified.",
+      "fa": "پیوند تأییدی را که به ${isolateLtr(email)} فرستادیم باز کنید و سپس «تأیید کرده‌ام» را بزنید. تا تأیید نشانی، بخش‌های خصوصی خاموش می‌مانند.",
+      "ps": "هغه تاییدي لینک پرانیزئ چې ${isolateLtr(email)} ته مو لېږلی، بیا «ما تایید کړی» وټاکئ. تر څو پته تایید شوې نه وي، شخصي برخې بندې پاتې کېږي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "emailVerifiedBody",
+      "en": "The email address ${isolateLtr(email)} is verified.",
+      "fa": "نشانی ایمیل ${isolateLtr(email)} تأیید شد.",
+      "ps": "برېښنالیک پته ${isolateLtr(email)} تایید شوه.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "verificationSentBody",
+      "en": "A new verification link is on its way to ${isolateLtr(email)}.",
+      "fa": "پیوند تأیید تازه به ${isolateLtr(email)} در راه است.",
+      "ps": "د تایید نوی لینک ${isolateLtr(email)} ته په لاره دی.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/auth-status.js",
+      "key": "verificationSendFailedBody",
+      "en": "The verification email to ${isolateLtr(email)} could not be sent. Select “Send the link again” to retry.",
+      "fa": "فرستادن ایمیل تأیید به ${isolateLtr(email)} ممکن نشد. برای تلاش دوباره «فرستادن دوبارهٔ پیوند» را بزنید.",
+      "ps": "د تایید برېښنالیک ${isolateLtr(email)} ته ونه لېږل شو. د بیا هڅې لپاره «لینک بیا ولېږئ» وټاکئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewWarnings.manual_transcription",
+      "en": "This page text was typed by you, not read by OCR. Check it before saving.",
+      "fa": "متن این صفحه را خود شما نوشته‌اید، نه OCR. پیش از ذخیره آن را بررسی کنید.",
+      "ps": "د دې پاڼې متن تاسو پخپله لیکلی، نه OCR. تر ساتلو مخکې یې وګورئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "openAction",
+      "en": "Open",
+      "fa": "باز کردن",
+      "ps": "پرانیستل",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewAction",
+      "en": "Review",
+      "fa": "بازبینی",
+      "ps": "بیاکتنه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "deleteAction",
+      "en": "Delete",
+      "fa": "حذف",
+      "ps": "ړنګول",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "documentFallbackTitle",
+      "en": "Untitled document",
+      "fa": "سند بدون عنوان",
+      "ps": "بې سرلیک سند",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "libraryPages",
+      "en": "{count} {word}",
+      "fa": "تعداد صفحه‌ها: {count} ({word})",
+      "ps": "د پاڼو شمېر: {count} ({word})",
+      "status": "PENDING",
+      "addedInMission52B": true,
+      "updatedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "libraryUnreadable",
+      "en": "Unreadable pages: {pages}",
+      "fa": "صفحه‌های ناخوانا: {pages}",
+      "ps": "نالوستل شوې پاڼې: {pages}",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "deleteDialogTitle",
+      "en": "Delete this document?",
+      "fa": "این سند حذف شود؟",
+      "ps": "دا سند ړنګ شي؟",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "deleteDialogBody",
+      "en": "This cannot be undone. Facts that came only from this document are removed. A fact stays when another document still supports it, and your earlier manual declaration is restored when needed.",
+      "fa": "این کار برگشت‌ناپذیر است. اطلاعاتی که فقط از این سند آمده‌اند حذف می‌شوند. اگر سند دیگری از آن پشتیبانی کند، اطلاعات می‌ماند و در صورت نیاز اظهار دستی پیشین شما بازگردانده می‌شود.",
+      "ps": "دا کار بېرته نه شي کېدای. هغه معلومات چې یوازې له دې سند څخه راغلي ړنګېږي. که بل سند یې ملاتړ وکړي معلومات پاتې کېږي، او که اړتیا وي ستاسو پخوانی لاسي اعلان بېرته راګرځول کېږي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "deleteDialogTarget",
+      "en": "Document",
+      "fa": "سند",
+      "ps": "سند",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "deleteDialogReference",
+      "en": "Reference",
+      "fa": "شناسه",
+      "ps": "حواله",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "deleteCancel",
+      "en": "Cancel",
+      "fa": "انصراف",
+      "ps": "لغوه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "deleteConfirmAction",
+      "en": "Delete document",
+      "fa": "حذف سند",
+      "ps": "سند ړنګول",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerPagesTitle",
+      "en": "Page-by-page reader",
+      "fa": "خوانندهٔ صفحه‌به‌صفحه",
+      "ps": "د پاڼې په پاڼه لوستونکی",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerPreviousPage",
+      "en": "Previous page",
+      "fa": "صفحهٔ پیشین",
+      "ps": "پخوانۍ پاڼه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerNextPage",
+      "en": "Next page",
+      "fa": "صفحهٔ بعدی",
+      "ps": "بلې پاڼې",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerPageSelector",
+      "en": "Choose page",
+      "fa": "انتخاب صفحه",
+      "ps": "پاڼه وټاکئ",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerPageOf",
+      "en": "Page {page} of {total}",
+      "fa": "صفحهٔ {page} از {total}",
+      "ps": "پاڼه {page} له {total} څخه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerPageText",
+      "en": "Extracted text for this page",
+      "fa": "متن استخراج‌شدهٔ این صفحه",
+      "ps": "د دې پاڼې ایستل شوی متن",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerPageEmpty",
+      "en": "This page has no readable text. Type the visible text before saving if the page contains information.",
+      "fa": "این صفحه متن خوانایی ندارد. اگر اطلاعاتی دارد، پیش از ذخیره متن قابل‌دیدن را خودتان بنویسید.",
+      "ps": "دا پاڼه لوستل کېدونکی متن نه لري. که معلومات لري، تر ساتلو مخکې ښکاره متن په لاس ولیکئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerUnreadableBadge",
+      "en": "Unreadable page",
+      "fa": "صفحهٔ ناخوانا",
+      "ps": "نالوستل شوې پاڼه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerUncertainBadge",
+      "en": "Check this page: some text may be uncertain.",
+      "fa": "این صفحه را بررسی کنید: ممکن است بخشی از متن نامطمئن باشد.",
+      "ps": "دا پاڼه وګورئ: ښايي یو څه متن ناڅرګند وي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerConflictBadge",
+      "en": "Conflicting values were found in this document.",
+      "fa": "در این سند مقادیر متعارض پیدا شد.",
+      "ps": "په دې سند کې متضاد ارزښتونه وموندل شول.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerUnreadableList",
+      "en": "Unreadable pages: {pages}",
+      "fa": "صفحه‌های ناخوانا: {pages}",
+      "ps": "نالوستل شوې پاڼې: {pages}",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerUncertainList",
+      "en": "Pages with uncertain text: {pages}",
+      "fa": "صفحه‌های با متن نامطمئن: {pages}",
+      "ps": "د ناڅرګند متن پاڼې: {pages}",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerPreviewUnavailable",
+      "en": "The original page preview stays in this browser tab only and was not saved. The extracted page text is shown here.",
+      "fa": "پیش‌نمایش صفحهٔ اصلی فقط در همین زبانهٔ مرورگر می‌ماند و ذخیره نشده است. متن استخراج‌شدهٔ صفحه اینجا نشان داده می‌شود.",
+      "ps": "د اصلي پاڼې مخکتنه یوازې په همدې براوزر ټب کې پاتې کېږي او نه ده ساتل شوې. د پاڼې ایستل شوی متن دلته ښودل کېږي.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerLanguageLabel",
+      "en": "Text language chosen for this document",
+      "fa": "زبان متن انتخاب‌شده برای این سند",
+      "ps": "د دې سند لپاره ټاکل شوې د متن ژبه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "readerPageLanguage",
+      "en": "Page language: {language}",
+      "fa": "زبان صفحه: {language}",
+      "ps": "د پاڼې ژبه: {language}",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewFullscreen",
+      "en": "Full-screen review",
+      "fa": "بازبینی تمام‌صفحه",
+      "ps": "بشپړ پردې بیاکتنه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewExitFullscreen",
+      "en": "Exit full-screen review",
+      "fa": "خروج از حالت تمام‌صفحه",
+      "ps": "له بشپړ پردې وتل",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewManualPage",
+      "en": "Type this page myself",
+      "fa": "این صفحه را خودم می‌نویسم",
+      "ps": "دا پاڼه پخپله لیکم",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewManualPageTitle",
+      "en": "Type page {page} manually",
+      "fa": "نوشتن دستی صفحهٔ {page}",
+      "ps": "پاڼه {page} په لاس لیکل",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewManualNote",
+      "en": "Type the visible text for this page. It is saved as your own transcription, not as OCR text.",
+      "fa": "متن قابل‌دیدن این صفحه را بنویسید. این متن به‌عنوان رونویسی خود شما ذخیره می‌شود، نه متن OCR.",
+      "ps": "د دې پاڼې ښکاره متن ولیکئ. دا ستاسو د لاسي لیکنې په توګه ساتل کېږي، نه د OCR متن.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewManualSave",
+      "en": "Use this page text",
+      "fa": "استفاده از متن این صفحه",
+      "ps": "د دې پاڼې متن وکاروئ",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewManualCancel",
+      "en": "Cancel manual text",
+      "fa": "انصراف از نوشتن دستی",
+      "ps": "لاسي لیکنه لغوه کړه",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewManualEmpty",
+      "en": "Type the page text before using it.",
+      "fa": "پیش از استفاده، متن صفحه را بنویسید.",
+      "ps": "تر کارولو مخکې د پاڼې متن ولیکئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "reviewManualApplied",
+      "en": "Page {page} text was replaced with your manual text. Compare it with the original page before saving.",
+      "fa": "متن صفحهٔ {page} با متن دستی شما جایگزین شد. پیش از ذخیره آن را با صفحهٔ اصلی مقایسه کنید.",
+      "ps": "د پاڼې {page} متن ستاسو په لاسي متن بدل شو. تر ساتلو مخکې یې له اصلي پاڼې سره پرتله کړئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "signInTitle",
+      "en": "Sign in to add your documents",
+      "fa": "برای افزودن اسناد خود وارد شوید",
+      "ps": "د خپلو اسنادو د زیاتولو لپاره ننوځئ",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/documents.js",
+      "key": "signInWhy",
+      "en": "Your documents contain personal details. The text you approve is kept private to your account, where you can come back to it or delete it. You can still browse scholarships and try the guided example without signing in.",
+      "fa": "اسناد شما معلومات شخصی دارند. متنی که تأیید می‌کنید به‌صورت خصوصی در حساب شما نگه داشته می‌شود و می‌توانید دوباره به آن برگردید یا آن را حذف کنید. بدون ورود هم می‌توانید بورسیه‌ها را ببینید و نمونهٔ راهنما را امتحان کنید.",
+      "ps": "ستاسو اسناد شخصي معلومات لري. هغه متن چې تاسو یې تاییدوئ ستاسو په حساب کې خصوصي ساتل کېږي، او کولای شئ بېرته ورته راشئ یا یې ړنګ کړئ. پرته له ننوتلو هم کولای شئ بورسونه وګورئ او لارښود بېلګه وازمویئ.",
+      "status": "PENDING",
+      "addedInMission52B": true
+    },
+    {
+      "source": "src/research-copy.js",
+      "key": "ukStudentVisaWarning",
+      "en": "If your studies require a UK Student visa, applications by Afghan nationals from outside the UK have been refused under the visa brake since 26 March 2026, regardless of residence. Existing valid UK visas remain valid; eligible in-country extensions or other routes may still be possible. Check the current guidance before applying or paying fees. This is separate from scholarship eligibility.",
+      "fa": "اگر تحصیل شما به ویزای تحصیلی بریتانیا نیاز دارد، از ۲۶ مارچ ۲۰۲۶ درخواست‌های این ویزا از سوی اتباع افغانستان که از خارج بریتانیا اقدام می‌کنند، صرف‌نظر از محل اقامت‌شان، بر اساس محدودیت ویزا رد می‌شود. ویزاهای معتبر فعلی بریتانیا همچنان اعتبار دارند؛ تمدید یا مسیرهای دیگر از داخل بریتانیا در صورت داشتن شرایط ممکن است. پیش از درخواست یا پرداخت هزینه، راهنمای رسمی و به‌روز را بررسی کنید. این موضوع از شرایط دریافت بورسیه جدا است.",
+      "ps": "که ستاسو زده کړې د برتانیا محصل ویزې ته اړتیا لري، د ۲۰۲۶ کال د مارچ له ۲۶ راهیسې د افغانستان د اتباعو هغه غوښتنلیکونه چې له برتانیا بهر سپارل کېږي، د اوسېدو له ځای پرته، د ویزې د محدودیت له مخې ردېږي. اوسنۍ معتبرې برتانوي ویزې پر خپل اعتبار پاتې دي؛ له برتانیا دننه تمدید یا نورې لارې د شرایطو د پوره کولو په صورت کې ممکنې دي. له غوښتنلیک یا فیس ورکولو مخکې تازه رسمي لارښود وګورئ. دا د بورس له شرایطو جلا موضوع ده.",
+      "status": "PENDING",
+      "addedInMission58": true
+    },
+    {
+      "source": "src/research-copy.js",
+      "key": "ukStudentVisaSource",
+      "en": "Official UK visa guidance",
+      "fa": "راهنمای رسمی ویزای بریتانیا",
+      "ps": "د برتانیا د ویزې رسمي لارښود",
+      "status": "PENDING",
+      "addedInMission58": true
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "emailHintSignIn",
+      "en": "Use your email and password. Choose “Forgot your password?” for a reset link.",
+      "fa": "با ایمیل و رمز عبور وارد شوید. برای پیوند بازیابی، «رمز عبور را فراموش کرده‌اید؟» را بزنید.",
+      "ps": "په برېښنالیک او پټنوم ننوځئ. د بیا جوړولو لینک لپاره «پټنوم مو هېر شوی؟» وټاکئ.",
+      "status": "PENDING",
+      "addedInMission59": true
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "emailHintCreate",
+      "en": "Choose a password. After creating your account, check your email for a verification link.",
+      "fa": "رمز عبور بسازید. پس از ساخت حساب، ایمیل خود را برای پیوند تأیید بررسی کنید.",
+      "ps": "پټنوم جوړ کړئ. د حساب له جوړولو وروسته په خپل برېښنالیک کې د تایید لینک وګورئ.",
+      "status": "PENDING",
+      "addedInMission59": true
     }
   ],
   "checks": [
@@ -2595,7 +4805,10 @@
     "Review Mission 24 PDF page-selection, partial-extraction, progress, cancellation, page-provenance and legacy-backend-limit strings in English, Dari and Pashto; they stay PENDING fluent human review",
     "Review Mission 24 preview-edit provenance-cleared notice in English, Dari and Pashto; it stays PENDING fluent human review",
     "Mission 31 registered the Mission 27 erasure-confirmation, restricted-dashboard and authentication-cooldown copy that had shipped without a registry row; each new row carries addedInMission31 and is verified against its source file",
-    "Mission 32 registered homeCopy.instrument.paperAria, the hero sample-transcript image's accessible name, as instrument.paperAria in src/home-copy.js; each new row carries addedInMission32 and is verified against its source file"
+    "Mission 32 registered homeCopy.instrument.paperAria, the hero sample-transcript image's accessible name, as instrument.paperAria in src/home-copy.js; each new row carries addedInMission32 and is verified against its source file",
+    "Mission 42 registered the OCR document-language selector, detection and override copy (auto, mixed, language names, detection, uncertainty and override controls) in src/documents.js; each new row carries addedInMission42 and is verified against its source file",
+    "Mission 48 registered the new and changed authentication copy: emailOriginNotAuthorized, emailInFlight, operationInProgress, verificationOriginTitle/Body, createdProfileUpdateNote, sign-in timeout and busy feedback, and authHostCopy title/body/action/fix in English, Dari and Pashto; each new row carries addedInMission48 and is verified against its source file, and all rows remain PENDING_HUMAN_REVIEW"
   ],
-  "approvalRule": "An authorized fluent human must supply reviewer identity, timestamp and specific output digest before marking reviewed. Automated tests never approve translations."
+  "approvalRule": "An authorized fluent human must supply reviewer identity, timestamp and specific output digest before marking reviewed. Automated tests never approve translations.",
+  "mission52bNote": "Mission 52B new or changed strings stay PENDING until a qualified human reviewer records a decision."
 }

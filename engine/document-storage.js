@@ -1,6 +1,7 @@
 import {resolve,sep} from 'node:path';
 import {tmpdir} from 'node:os';
 import {DocumentStore} from './documents.js';
+import {sqliteCapacity} from './sqlite-guard.js';
 import {RemoteDocumentStore,rpcNamesForScope} from './remote-documents.js';
 const REVIEW_SERVICE_URL='https://bursyar-release-review.onrender.com';
 export function storageScope(env={}){
@@ -37,7 +38,7 @@ export async function createDocumentStorage(env,{fetchImpl=fetch}={}){
  if(env.BURSYAR_DOCUMENT_DB){
   const persistence=classifySqlitePersistence(env.BURSYAR_DOCUMENT_DB);
   if(reviewEnvironment&&persistence==='ephemeral'&&env.BURSYAR_ALLOW_EPHEMERAL_REVIEW_STORAGE!=='1')throw Error('Review storage must be persistent: configure Supabase review storage (BURSYAR_STORAGE_SCOPE=review with server-only Supabase URL and key) or a persistent BURSYAR_DOCUMENT_DB; ephemeral review SQLite is not allowed');
-  const store=new DocumentStore(env.BURSYAR_DOCUMENT_DB);
+  const store=new DocumentStore(env.BURSYAR_DOCUMENT_DB,{maxBytes:sqliteCapacity(env.BURSYAR_DOCUMENT_DB_MAX_BYTES)});
   Object.defineProperty(store,'persistence',{value:persistence==='ephemeral'?'sqlite_ephemeral':'sqlite',enumerable:true,configurable:true});
   return store;
  }
