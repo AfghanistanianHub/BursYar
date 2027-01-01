@@ -82,6 +82,18 @@ function normalizeEditedLines(input,text){
  if(!Array.isArray(input)||!input.every((line,index)=>Number.isInteger(line)&&line>=0&&line<lineCount&&(index===0||line>input[index-1])))throw new DocumentError(400);
  return new Set(input);
 }
+// Which value lines of a saved document the student typed. Documents edited before the
+// lines were stored fall back to their hand-typed pages and marked values.
+function savedEditedLines(record){
+ if(Array.isArray(record.editedLines))return new Set(record.editedLines);
+ const saved=new Set(),textLines=record.text.split('\n');
+ const lineAt=offset=>record.text.slice(0,offset).split('\n').length-1;
+ for(const page of record.pageProvenance?.pages??[])if(page.warnings?.includes('manual_transcription')){
+  for(let line=lineAt(page.start);line<=lineAt(Math.max(page.start,page.end-1));line+=1)saved.add(line);
+ }
+ for(const claim of record.pending)if(claim.studentEdited===true)textLines.forEach((line,index)=>{if(line.trim()===claim.sourceExcerpt.trim())saved.add(index);});
+ return saved;
+}
 function sourcePageAt(pageProvenance,offset){
  if(!pageProvenance)return undefined;
  const page=pageProvenance.pages.find(entry=>offset>=entry.start&&offset<entry.end);
@@ -239,7 +251,7 @@ export class DocumentStore {
   // A client-generated request identifier makes lost-response retries safe.
   // Legacy callers may omit it; malformed identifiers cannot bypass validation.
   if(input.requestId!==undefined&&(typeof input.requestId!=='string'||!/^[a-f0-9-]{36}$/.test(input.requestId)))throw new DocumentError(400);
-  const id=randomUUID(),claims=[];
+  const id=randomUUID(),claims=[],editedValueLines=new Set();
   // Deliberately narrow extraction; preserve full original and exact line evidence.
   // The bounded parser (Mission 38) recognises explicit labels: Degree,
   // IELTS Academic, GPA and TOEFL iBT. Other text is retained for review,
@@ -249,11 +261,12 @@ export class DocumentStore {
    const {start,...rest}=claim;
    // Values read from a picture can hold a wrong digit that looks right.
    const readFromImage=extractionMethod==='local_image_ocr'||unknownPagesRead||(sourcePage!==undefined&&pageProvenance.pages.find(page=>page.page===sourcePage)?.method==='ocr');
-   const studentEdited=editedLines.has(input.text.slice(0,start).split('\n').length-1);
+   const line=input.text.slice(0,start).split('\n').length-1,studentEdited=editedLines.has(line);
+   if(studentEdited)editedValueLines.add(line);
    claims.push({...rest,...(studentEdited?{studentEdited:true}:{}),...(sourcePage===undefined?{}:{sourcePage}),...(readFromImage?{readFromImage:true}:{})});
   }
   const duplicate=claims.some((c,i)=>claims.findIndex(x=>x.field===c.field)!==i);
-  const record={id,text:input.text,requestId:input.requestId??null,sha256:createHash('sha256').update(input.text).digest('hex'),uploadedAt:new Date().toISOString(),consentVersion:1,extractionMethod,claimParser:'bounded_text_parser',authenticity:'not_verified',translationStatus:'not_assessed',consistency:duplicate?'discrepancy_requires_review':'not_assessed',...(ocrLanguage?{ocrLanguage}:{}),...(pageProvenance?{pageProvenance}:{}),pending:duplicate?[]:prepareClaims(id,claims)};
+  const record={id,text:input.text,requestId:input.requestId??null,sha256:createHash('sha256').update(input.text).digest('hex'),uploadedAt:new Date().toISOString(),consentVersion:1,extractionMethod,claimParser:'bounded_text_parser',authenticity:'not_verified',translationStatus:'not_assessed',consistency:duplicate?'discrepancy_requires_review':'not_assessed',...(ocrLanguage?{ocrLanguage}:{}),...(pageProvenance?{pageProvenance}:{}),...(editedValueLines.size?{editedLines:[...editedValueLines]}:{}),pending:duplicate?[]:prepareClaims(id,claims)};
   this.db.exec('BEGIN IMMEDIATE');
   try{this.assertWritable(uid);
    if(input.requestId){
@@ -292,7 +305,7 @@ export class DocumentStore {
    this.assertWritable(uid);
    const owner=this.owner(uid),record=this.get(uid,id);
    if(record.reviewedAt||(Array.isArray(record.mapping)&&record.mapping.length))throw new DocumentError(409);
-   let updatedText,pages=null,startOffset=0;
+   let updatedText,pages=null,startOffset=0,endOffset=record.text.length;
    if(record.pageProvenance&&Array.isArray(record.pageProvenance.pages)&&record.pageProvenance.pages.length){
     const found=record.pageProvenance.pages.find(entry=>entry.page===input.page);
     if(!found)throw new DocumentError(404);
@@ -310,27 +323,35 @@ export class DocumentStore {
      cursor=next.end;return next;
     });
     if(cursor!==updatedText.length)throw new DocumentError(400);
-    startOffset=found.start;
+    startOffset=found.start;endOffset=found.end;
    }else{
     if(input.page!==1)throw new DocumentError(404);
     updatedText=input.text;
     if(Buffer.byteLength(updatedText)>MAX_EXTRACTED_TEXT_BYTES)throw new DocumentError(400);
    }
    const lineAt=offset=>updatedText.slice(0,offset).split('\n').length-1;
-   const editedLines=new Set();
-   for(let line=lineAt(startOffset);line<=lineAt(startOffset+input.text.length-1);line+=1)editedLines.add(line);
+   const editedLines=new Set(),firstLine=lineAt(startOffset),lastLine=lineAt(startOffset+input.text.length-1);
+   // Keep earlier edits on the other pages; lines after this page move with it.
+   const previousLastLine=record.text.slice(0,Math.max(startOffset,endOffset-1)).split('\n').length-1;
+   for(const line of savedEditedLines(record)){
+    if(line<firstLine)editedLines.add(line);
+    else if(line>previousLastLine)editedLines.add(line+lastLine-previousLastLine);
+   }
+   for(let line=firstLine;line<=lastLine;line+=1)editedLines.add(line);
    const pageProvenance=pages?{...record.pageProvenance,pages}:null;
-   const claims=[];
+   const claims=[],editedValueLines=new Set();
    for(const claim of extractAcademicClaims(updatedText)){
     const sourcePage=pageProvenance?sourcePageAt(pageProvenance,claim.start):undefined;
     const {start,...rest}=claim;
     const sourceEntry=sourcePage===undefined?null:pages.find(page=>page.page===sourcePage);
     const readFromImage=record.extractionMethod==='local_image_ocr'||(record.extractionMethod==='local_pdf_text_or_ocr'&&!pageProvenance)||sourceEntry?.method==='ocr';
-    const studentEdited=editedLines.has(lineAt(start));
+    const line=lineAt(start),studentEdited=editedLines.has(line);
+    // Values are read line by line, so only lines that hold one need keeping.
+    if(studentEdited)editedValueLines.add(line);
     claims.push({...rest,...(studentEdited?{studentEdited:true}:{}),...(sourcePage===undefined?{}:{sourcePage}),...(readFromImage?{readFromImage:true}:{})});
    }
    const duplicate=claims.some((claim,index)=>claims.findIndex(other=>other.field===claim.field)!==index);
-   record.text=updatedText;
+   record.text=updatedText;record.editedLines=[...editedValueLines].sort((a,b)=>a-b);
    record.sha256=createHash('sha256').update(updatedText).digest('hex');
    if(pageProvenance)record.pageProvenance=pageProvenance;
    record.consistency=duplicate?'discrepancy_requires_review':'not_assessed';
@@ -419,7 +440,7 @@ export class DocumentStore {
   }catch(e){rollBack(this.db);throw e;}
  }
  deleteProfile(uid){
-  this.assertWritable(uid);const owner=this.owner(uid);this.db.exec('BEGIN IMMEDIATE');try{this.assertWritable(uid);this.db.prepare('DELETE FROM profiles WHERE owner=?').run(owner);this.db.prepare('DELETE FROM profile_history WHERE owner=?').run(owner);for(const row of this.db.prepare('SELECT id,data FROM documents WHERE owner=?').all(owner)){const doc=JSON.parse(row.data);for(const entry of doc.reviewHistory??[])entry.previousFact=null;this.db.prepare('UPDATE documents SET data=? WHERE id=? AND owner=?').run(JSON.stringify(doc),row.id,owner);}this.db.exec('COMMIT');return {deleted:true};}catch(e){rollBack(this.db);throw e;}}
+  this.assertWritable(uid);const owner=this.owner(uid);this.db.exec('BEGIN IMMEDIATE');try{this.assertWritable(uid);this.db.prepare('DELETE FROM profiles WHERE owner=?').run(owner);this.db.prepare('DELETE FROM profile_history WHERE owner=?').run(owner);for(const row of this.db.prepare('SELECT id,data FROM documents WHERE owner=?').all(owner)){const doc=JSON.parse(row.data);for(const collection of [doc.reviewHistory,doc.mapping])if(Array.isArray(collection))for(const entry of collection)if(entry)entry.previousFact=null;this.db.prepare('UPDATE documents SET data=? WHERE id=? AND owner=?').run(JSON.stringify(doc),row.id,owner);}this.db.exec('COMMIT');return {deleted:true};}catch(e){rollBack(this.db);throw e;}}
  review(uid,id,decisions){
   this.assertWritable(uid);
   this.db.exec('BEGIN IMMEDIATE');
