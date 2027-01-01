@@ -330,9 +330,10 @@ export class DocumentStore {
     if(Buffer.byteLength(updatedText)>MAX_EXTRACTED_TEXT_BYTES)throw new DocumentError(400);
    }
    const lineAt=offset=>updatedText.slice(0,offset).split('\n').length-1;
-   const editedLines=new Set(),firstLine=lineAt(startOffset),lastLine=lineAt(startOffset+input.text.length-1);
+   const editedLines=new Set(),firstLine=lineAt(startOffset),lastLine=lineAt(startOffset+input.text.length);
    // Keep earlier edits on the other pages; lines after this page move with it.
-   const previousLastLine=record.text.slice(0,Math.max(startOffset,endOffset-1)).split('\n').length-1;
+   // A page ends where its separator starts, so its closing blank lines count too.
+   const previousLastLine=record.text.slice(0,endOffset).split('\n').length-1;
    for(const line of savedEditedLines(record)){
     if(line<firstLine)editedLines.add(line);
     else if(line>previousLastLine)editedLines.add(line+lastLine-previousLastLine);

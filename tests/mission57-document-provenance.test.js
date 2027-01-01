@@ -83,6 +83,22 @@ test('M57 edited lines follow the text when an earlier page grows or shrinks, an
   assert.deepEqual(edited(shorter), {degree: false, gpa: true});
 }));
 
+test('M57 blank lines around an edited page never move the marks on other pages', () => withStore(store => {
+  const shapes = ['Intro', 'Intro\n', 'Intro\n\n', '\nIntro', '\n\nIntro\n', 'Intro\r\n'];
+  for (const before of ['', ...shapes]) for (const after of shapes) for (const mine of ['degree', 'gpa']) {
+    // Page 1 holds a value, page 2 changes, page 3 holds a value. One value is the student's.
+    const texts = ['Degree: bachelor\n', before, '\nGPA: 3.2/4'];
+    const line = texts.join('\n').split('\n').findIndex(text => text.startsWith(mine === 'degree' ? 'Degree' : 'GPA'));
+    const doc = store.upload(uid, {...pages(...texts), editedLines: [line]});
+    const expected = {degree: mine === 'degree', gpa: mine === 'gpa'};
+    assert.deepEqual(edited(doc), expected);
+    for (const text of [after, 'Intro', after]) {
+      assert.deepEqual(edited(store.updatePage(uid, doc.id, {page: 2, text})), expected, JSON.stringify({before, after, text, mine}));
+    }
+    store.delete(uid, doc.id);
+  }
+}));
+
 test('M57 an edit made while two values conflicted is still marked once the conflict is fixed', () => withStore(store => {
   const doc = store.upload(uid, pages('Degree: bachelor', 'Synthetic page'));
   store.updatePage(uid, doc.id, {page: 1, text: 'Degree: master'});
