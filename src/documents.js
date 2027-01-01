@@ -1475,7 +1475,9 @@ export function mountDocuments(root,language='en'){
    // A retry must never overwrite the student's manual corrections. Completed
    // pages and edits already in the review box are kept as they are.
    const alreadyEdited=!preview.hidden&&previewText.value.trim().length>0&&previewText.value!==(pendingOriginalText??'');
-   if(alreadyEdited){
+   // A page typed by hand also moves the unedited baseline, so check it directly.
+   const typedPage=!preview.hidden&&reviewPages.some(entry=>entry?.warnings?.includes?.('manual_transcription'));
+   if(alreadyEdited||typedPage){
     status.textContent=t.retryKeptEdits;previewText.focus({preventScroll:true});return;
    }
    pendingMethod=extracted.method;pendingProvenance=extracted.pageProvenance??null;pendingOriginalText=extracted.text;pendingOcrLanguage=readsPicture?ocrSelect.value:null;extractedText=extracted.text;

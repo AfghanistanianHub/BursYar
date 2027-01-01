@@ -324,6 +324,34 @@ try {
     await page.context().close();
   }
 
+  // ---------- 2b. Mission 57: a page typed by the student survives Try again ----------
+  {
+    const scenario = 'M57-typed-page-retry';
+    const page = await newPage('m57-typed-page', {viewport: {width: 390, height: 844}});
+    const form = await signedInForm(page);
+    const pdf = textPdf([...Array.from({length: 4}, (_, index) => [`Page ${index + 1} record`, `Synthetic transcript line ${index + 1}`]), []]);
+    const recovery = page.locator('.document-recovery');
+    // Page 5 has no embedded text, so it needs the OCR download that fails here.
+    await page.evaluate(() => { window.__m52OcrFaults = 9; });
+    await submitFile(page, form, {name: 'synthetic-5-page.pdf', mimeType: 'application/pdf', buffer: pdf});
+    await expect(preview(page)).toBeVisible({timeout: 60000});
+    await idle(page);
+    check(scenario, 'pages read before the connection dropped are kept, with a retry action', /Page 4 record/.test(await textarea(page).inputValue()) && await recovery.locator('[data-action="retry-download"]').isVisible());
+    await page.locator('[data-action="manual-page-text"]').click();
+    const dialog = page.locator('.document-manual-dialog');
+    await dialog.locator('textarea').fill('Page 1 typed by the student');
+    await dialog.locator('button.primary-link').click();
+    const typed = await textarea(page).inputValue();
+    check(scenario, 'the typed page is in the review text', /Page 1 typed by the student/.test(typed) && /Page 4 record/.test(typed), typed.slice(0, 80));
+    await page.evaluate(() => { window.__m52OcrFaults = 0; });
+    await recovery.locator('[data-action="retry-download"]').click();
+    await page.waitForTimeout(300);
+    await idle(page);
+    check(scenario, 'Try again keeps the typed page', await textarea(page).inputValue() === typed, (await textarea(page).inputValue()).slice(0, 80));
+    check(scenario, 'the student is told the edited text was kept', /Your edited text is still here/.test(await status(page).innerText()), await status(page).innerText());
+    await page.context().close();
+  }
+
   // ---------- 3. 19-page PDF: repeated failures are bounded, manual retry succeeds without duplication ----------
   {
     const scenario = 'M52-04-pdf-19-retry';

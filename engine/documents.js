@@ -548,21 +548,30 @@ export class DocumentStore {
    // If no remaining document supports the field, restore what the deleted
    // document replaced: an earlier manual declaration or another document's
    // fact. A pointer to a missing document is never restored.
-   const previousEntryFor=(record,field)=>{
+   // Starting point: the entry of this document that supplied the given fact, no
+   // later than the given moment. A newer entry would point back to the future.
+   const suppliedAt=(candidates,fact,before)=>{
+    const mapped=fact?.reviewStatus==='mapped_from_document';
+    const possible=candidates.filter(entry=>entry.mapped===mapped&&(!before||String(entry.at)<=String(before)));
+    const exact=mapped?possible.filter(entry=>entry.sourceExcerpt===fact.sourceExcerpt&&JSON.stringify(entry.value)===JSON.stringify(fact.value)):possible;
+    const entry=exact[0]??possible[0];
+    return entry?candidates.indexOf(entry):0;
+   };
+   const previousEntryFor=(record,field,current,before)=>{
     const candidates=[];let known=false;
     const history=Array.isArray(record.reviewHistory)?record.reviewHistory:[];
     for(const [index,entry] of history.entries()){
      if(!entry||entry.field!==field)continue;
      const action=entry.decision&&typeof entry.decision==='object'?entry.decision.action:entry.decision;
      if(!['accept','correct'].includes(action))continue;
-     known=true;candidates.push({at:record.reviewedAt??'',index,fact:entry.previousFact});
+     known=true;candidates.push({at:record.reviewedAt??'',index,fact:entry.previousFact,mapped:false});
     }
     const mapping=Array.isArray(record.mapping)?record.mapping:[];
     for(const [index,entry] of mapping.entries())if(entry&&entry.field===field){
-     known=true;candidates.push({at:entry.mappedAt??record.mappedAt??'',index:1000+index,fact:entry.previousFact});
+     known=true;candidates.push({at:entry.mappedAt??record.mappedAt??'',index:1000+index,fact:entry.previousFact,mapped:true,value:entry.value,sourceExcerpt:entry.sourceExcerpt});
     }
     candidates.sort((a,b)=>String(b.at).localeCompare(String(a.at))||b.index-a.index);
-    for(const candidate of candidates){
+    for(const candidate of candidates.slice(suppliedAt(candidates,current,before))){
      const fact=candidate.fact;
      // Nothing was there just before: the student had cleared it, so look no further back.
      if(fact===null)return {known,fact:null};
@@ -572,11 +581,10 @@ export class DocumentStore {
     }
     return {known,fact:null};
    };
-   const previousFor=(record,field)=>previousEntryFor(record,field).fact;
    const removedFields=[],restoredFields=[];
    for(const [field,fact] of Object.entries(profile)){
     if(!fact||fact.sourceDocumentId!==id||fact.origin==='issuer_verified')continue;
-    const previous=previousEntryFor(deleted,field);
+    const previous=previousEntryFor(deleted,field,fact);
     const replacement=previous.known?previous.fact:(evidence.get(field)?.fact??null);
     if(replacement){profile[field]=structuredClone(replacement);restoredFields.push(field);}
     else{delete profile[field];removedFields.push(field);}
@@ -586,9 +594,9 @@ export class DocumentStore {
    for(const row of remaining){
     const other=row.record;let changed=false;
     if(other.duplicateOf===id){delete other.duplicateOf;changed=true;}
-    for(const collection of [other.reviewHistory,other.mapping])if(Array.isArray(collection))for(const entry of collection){
+    for(const [collection,at] of [[other.reviewHistory,()=>other.reviewedAt],[other.mapping,entry=>entry.mappedAt??other.mappedAt]])if(Array.isArray(collection))for(const entry of collection){
      if(entry?.previousFact?.sourceDocumentId!==id)continue;
-     entry.previousFact=previousFor(deleted,entry.field);changed=true;
+     entry.previousFact=previousEntryFor(deleted,entry.field,entry.previousFact,at(entry)).fact;changed=true;
     }
     if(changed)this.db.prepare('UPDATE documents SET data=? WHERE id=? AND owner=?').run(JSON.stringify(other),row.id,owner);
    }
