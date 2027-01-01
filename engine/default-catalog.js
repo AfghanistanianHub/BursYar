@@ -1,13 +1,15 @@
 import {createHash} from 'node:crypto';
 import {OXFORD_CLARENDON} from './source-inventory.js';
-// Limited official-source excerpts re-read live on 2026-12-24; both are still
-// printed word for word (docs/mission34/SCHOLARSHIP-FRESHNESS.md). This is not a full
+// Limited official-source excerpts re-read live on 2026-12-31; both are still
+// printed word for word (docs/mission34/SCHOLARSHIP-FRESHNESS.md). Applications count
+// until the course's December or January deadline; the last one seen for 2027-28 is
+// 27 January 2027. The reading itself lasts 14 days. This is not a full
 // scholarship specification: missing course deadlines/selection rules force an
 // unknown overall result even when both enumerated exclusions are satisfied.
 const deferred='Applicants who hold a deferred graduate offer are not eligible to be considered for this scholarship.';
 const continuing='Current students who will continue to study for the same degree at Oxford in the next year are not eligible for this scholarship.';
 const sourceText=deferred+'\n'+continuing;
-export const defaultCatalog=[{id:'oxford-clarendon-exclusions',title:'Clarendon Fund scholarships (Oxford, graduate)',languagePolicyId:'oxford-graduate',sourceUrl:OXFORD_CLARENDON,sourceText,sourceDigest:createHash('sha256').update(sourceText).digest('hex'),coverageComplete:false,review:{status:'approved',sourceVerification:'official_source_reviewed',reviewer:'engineering_source_check_not_admissions',reviewedAt:'2026-11-29',reconfirmedAt:'2026-12-24',expiresAt:'2027-01-07T00:00:00Z'},rules:[
+export const defaultCatalog=[{id:'oxford-clarendon-exclusions',title:'Clarendon Fund scholarships (Oxford, graduate)',languagePolicyId:'oxford-graduate',sourceUrl:OXFORD_CLARENDON,sourceText,sourceDigest:createHash('sha256').update(sourceText).digest('hex'),coverageComplete:false,review:{status:'approved',sourceVerification:'official_source_reviewed',reviewer:'engineering_source_check_not_admissions',reviewedAt:'2026-11-29',reconfirmedAt:'2026-12-31',expiresAt:'2027-01-14T00:00:00Z'},rules:[
  {id:'deferred',type:'boolean_exclusion',field:'deferredOffer',excludedValue:true,sourceExcerpt:deferred},
  {id:'continuing',type:'boolean_exclusion',field:'continuingSameDegree',excludedValue:true,sourceExcerpt:continuing}
 ]}];
@@ -60,10 +62,12 @@ export const reviewedExpansion = [
   id:'cambridge-jameel-phd',title:'Jameel Education Foundation Cambridge Scholarship (PhD)',
   sourceUrl:'https://www.cambridgetrust.org/scholarship/jameel-education-foundation-cambridge-scholarship/',
   sourceText:jameelText,sourceDigest:createHash('sha256').update(jameelText).digest('hex'),coverageComplete:false,
-  // Re-read live 2026-12-24: still offered to PhD applicants from Afghanistan.
-  // The funding deadline depends on the course and the last one Cambridge prints
-  // for this round is 6 January 2027, so this reading ends with that day.
-  review:{...reviewUntil('2027-01-07T00:00:00Z'),reconfirmedAt:'2026-12-24'},
+  // Re-read live 2026-12-31: still offered to PhD applicants from Afghanistan,
+  // who must apply by their course's funding deadline. Cambridge's main
+  // funding deadline is 6 January 2027, 23:59 GMT, but funder/course-specific
+  // deadlines may differ. Do not infer a universal closing date. Keep the
+  // conservative review expiry; the opportunity itself is not proven closed.
+  review:{...reviewUntil('2027-01-07T00:00:00Z'),reconfirmedAt:'2026-12-31'},
   rules:[{id:'jameel-phd-and-country',type:'manual_review',sourceExcerpt:jameelText}]
  }
 ];

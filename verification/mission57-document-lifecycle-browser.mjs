@@ -99,7 +99,11 @@ const scan = (page, lines) => page.evaluate(lines => {
  return canvas.toDataURL('image/png').split(',')[1];
 }, lines).then(data => Buffer.from(data, 'base64'));
 const axe = async (state, selector, name) => {
+ // Measure from the top of the page. The sticky header covers whatever is scrolled
+ // under it, so a control resting there by chance would be reported as too small.
+ const rest = await state.page.evaluate(() => { const y = scrollY; scrollTo({top: 0, behavior: 'instant'}); return y; });
  const result = await new AxeBuilder({page: state.page}).include(selector).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+ await state.page.evaluate(y => scrollTo({top: y, behavior: 'instant'}), rest);
  check(result.violations.length === 0, `${name}: accessibility of ${selector} (${result.violations.map(item => `${item.id} ${item.nodes[0].target} ${item.nodes[0].any?.[0]?.message ?? ''}`).join('; ')})`);
 };
 const layout = async (state, name) => {
