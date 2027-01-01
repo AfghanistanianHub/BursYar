@@ -198,6 +198,34 @@ test('M52-04 work guards combine safely and a broken guard never blocks recovery
   assert.equal(staleBuildWorkAtRisk(), false);
 });
 
+test('M57 returning online never reloads a page on which nothing failed to load', async () => {
+  const win = fakeWindow();
+  const {c, ui, reloads, storage} = controller({win, probe: () => ({kind: 'deployment', servedStamp: 'build-2'})});
+  const settle = () => new Promise(resolve => setTimeout(resolve, 0));
+  win.dispatchEvent(new Event('online'));
+  await settle();
+  assert.equal(reloads(), 0);
+  assert.equal(storage.getItem(STALE_BUILD_KEY), null);
+  assert.equal(ui.last(), undefined, 'a healthy page shows no notice');
+  // A section that does fail to load still gets the new version.
+  await c.handle(new TypeError('Failed to fetch dynamically imported module'));
+  assert.equal(reloads(), 1);
+});
+
+test('M57 closing the connection notice while the check runs cancels the reload', async () => {
+  const win = fakeWindow();
+  let answer;
+  const {c, ui, reloads, setProbe} = controller({win});
+  await c.handle(new TypeError('Failed to fetch'));
+  setProbe(() => new Promise(resolve => { answer = resolve; }));
+  win.dispatchEvent(new Event('online'));
+  await new Promise(resolve => setTimeout(resolve, 0));
+  ui.action('dismiss').onClick();
+  answer({kind: 'deployment', servedStamp: 'build-2'});
+  await new Promise(resolve => setTimeout(resolve, 0));
+  assert.equal(reloads(), 0);
+});
+
 test('M52-04 returning online after an outage clears the retry budget and never reloads unsaved work', async () => {
   const win = fakeWindow(true);
   let probe = () => ({kind: 'offline'});

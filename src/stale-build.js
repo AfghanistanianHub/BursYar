@@ -527,10 +527,13 @@ export function createStaleBuildController({
   onlineHandler = () => {
    state.retries = 0;
    state.retryMessage = '';
-   if (state.busy) return;
+   // Nothing failed to load, or the student closed the notice: this page still
+   // works, so a new release must not reload it.
+   if (state.busy || !state.kind) return;
    state.busy = true;
    Promise.resolve().then(probe).then(result => {
     state.busy = false;
+    if (!state.kind) return;
     if (result?.kind === 'deployment') { handleDeployment(result.servedStamp); return; }
     if (state.kind === 'network' || state.kind === 'offline' || state.kind === 'restored') {
      const healthy = result?.probeFailed !== true && result?.kind !== 'unknown' && result?.kind !== 'offline';
