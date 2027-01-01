@@ -1,0 +1,146 @@
+## M5 too many requests: cooldown (3670 ms)
+{
+ "first": {
+  "open": false,
+  "signedIn": true,
+  "status": "Too many attempts. Wait a few minutes, then try again.",
+  "outcome": "",
+  "text": ""
+ },
+ "again": {
+  "code": "auth/email-cooldown"
+ },
+ "callsBefore": 1,
+ "callsAfter": 1
+}
+## M4 registration works, verification mail refused (quota) (4291 ms)
+{
+ "first": {
+  "open": false,
+  "signedIn": true,
+  "status": "Too many attempts. Wait a few minutes, then try again.",
+  "outcome": "",
+  "text": ""
+ },
+ "again": {
+  "code": "auth/quota-exceeded"
+ },
+ "again2": {
+  "code": "auth/quota-exceeded"
+ },
+ "mailCalls": 3,
+ "accounts": 1
+}
+## M3 registration answer lost after the server created the account (5323 ms)
+{
+ "first": {
+  "open": true,
+  "signedIn": false,
+  "status": "No connection. Check your internet, then try again.",
+  "outcome": null,
+  "text": "count settings. Email address Create a password Show At least 8 characters. A longer phrase is easier to remember and harder to guess. Keep me signed in on this device Only tick this on a device you c"
+ },
+ "second": {
+  "open": true,
+  "signedIn": false,
+  "status": "An account already uses this address. Sign in instead, or reset the password. If you made it with Google, continue with Google.",
+  "outcome": null,
+  "text": "count settings. Email address Create a password Show At least 8 characters. A longer phrase is easier to remember and harder to guess. Keep me signed in on this device Only tick this on a device you c"
+ },
+ "accounts": 1
+}
+## M6 ten resends in a row after success (2259 ms)
+{
+ "mailCalls": 11,
+ "results": [
+  "{\"ok\":true}"
+ ]
+}
+## M8 unverified password account, then Google with the same address (2225 ms)
+{
+ "sameUid": true,
+ "verified": true,
+ "providers": "google.com",
+ "oldPassword": {
+  "code": "auth/wrong-password"
+ }
+}
+## M10 session kept / not kept after reload and new page (2160 ms)
+{
+ "afterReload": "m10@example.test",
+ "newTabWithoutKeep": null
+}
+## M11 disabled account mid-session (1191 ms)
+{
+ "cap": {
+  "authenticated": true,
+  "enrolled": false,
+  "enrollment": "unknown",
+  "reason": "unauthorized",
+  "status": 401
+ },
+ "reset": {
+  "ok": true
+ },
+ "unknownReset": {
+  "code": "auth/user-not-found"
+ }
+}
+## M1 hung Google popup blocks email sign-in (12296 ms)
+{
+ "emailButtonDisabledWhilePopupOpen": false,
+ "during": {
+  "code": "auth/operation-in-progress"
+ },
+ "signOutDuring": "ok",
+ "msAfterPopupClosedUntilEmailWorks": 9602,
+ "after": "ok"
+}
+## M9 two tabs: other tab switches account (7965 ms)
+{
+ "tab2RestoredA": true,
+ "tab1AfterTab2SignOut": "m9a@example.test",
+ "tab1AfterTab2SignsInAsB": "m9a@example.test",
+ "tab1TextMentionsA": false
+}
+## M12 late sign-in after the user pressed sign out (3339 ms)
+{
+ "signedInAfterSignOut": "m12@example.test"
+}
+## M7 two tabs, reset for the same address, answer takes 18 s (18667 ms)
+{
+ "early": {
+  "code": "auth/email-in-flight"
+ },
+ "after15s": {
+  "ok": true
+ },
+ "mailCalls": 2
+}
+## M2 sign-in answer takes 24 s (29238 ms)
+{
+ "atTimeout": {
+  "open": true,
+  "signedIn": false,
+  "status": "This is taking longer than expected. Check your connection, then try again.",
+  "outcome": null,
+  "text": "evice you control. Otherwise you are signed out when this browser closes. Sign in with email Forgot your password? This is taking longer than expected. Check your connection, then try again. Try again"
+ },
+ "secondClick": {
+  "open": true,
+  "signedIn": false,
+  "status": "Another sign-in is still finishing. Wait a moment, then try again.",
+  "outcome": null,
+  "text": "ly tick this on a device you control. Otherwise you are signed out when this browser closes. Sign in with email Forgot your password? Another sign-in is still finishing. Wait a moment, then try again."
+ },
+ "late": {
+  "open": false,
+  "signedIn": true,
+  "status": "Sign-in successful.",
+  "outcome": "",
+  "text": ""
+ },
+ "signedIn": true,
+ "requests": 1
+}
+✔  Script exited successfully (code 0)

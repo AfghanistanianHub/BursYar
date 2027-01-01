@@ -16,6 +16,7 @@ import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {DocumentStore} from '../engine/documents.js';
 import {createInferenceServer} from '../engine/http.js';
+import {sourceMatchesPath} from '../scripts/validate-auth-environment.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const distIndex = join(here, '..', 'dist', 'index.html');
@@ -25,15 +26,18 @@ if (!existsSync(distIndex)) {
 }
 const distRoot = join(here, '..', 'dist');
 
-// Serve the exact global response headers the deployment declares, so the CSP
-// this gate proves is the CSP production will send.
+// Serve the exact response headers the deployment declares for each path, so
+// the CSP this gate proves is the CSP production will send. Mission 50 splits
+// the application rule from the Firebase helper rule.
 const deployConfig = JSON.parse(readFileSync(join(here, '..', 'vercel.json'), 'utf8'));
-const globalHeaders = Object.fromEntries(
-  (deployConfig.headers ?? [])
-    .filter(header => header.source === '/(.*)')
-    .flatMap(header => header.headers ?? [])
-    .map(header => [header.key.toLowerCase(), header.value])
-);
+const headersFor = pathname => {
+  const result = {};
+  for (const rule of deployConfig.headers ?? []) {
+    if (!sourceMatchesPath(rule.source, pathname)) continue;
+    for (const header of rule.headers ?? []) result[String(header.key).toLowerCase()] = String(header.value);
+  }
+  return result;
+};
 const types = {
   '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript',
   '.css': 'text/css', '.woff': 'font/woff', '.woff2': 'font/woff2',
@@ -43,19 +47,20 @@ const types = {
 const staticServer = createHttpServer((req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname;
   const file = join(distRoot, path === '/' ? 'index.html' : path);
+  const headers = headersFor(path);
   try {
     const body = readFileSync(file);
-    res.writeHead(200, {'content-type': types[extname(file)] ?? 'application/octet-stream', ...globalHeaders});
+    res.writeHead(200, {'content-type': types[extname(file)] ?? 'application/octet-stream', ...headers});
     res.end(body);
   } catch {
     // Only real navigation falls back to the SPA shell; a missing asset must
     // fail loudly instead of being served HTML with a JS content type.
     if (extname(path)) {
-      res.writeHead(404, {'content-type': 'text/plain', ...globalHeaders});
+      res.writeHead(404, {'content-type': 'text/plain', ...headers});
       res.end('not found');
       return;
     }
-    res.writeHead(200, {'content-type': 'text/html', ...globalHeaders});
+    res.writeHead(200, {'content-type': 'text/html', ...headers});
     res.end(readFileSync(distIndex));
   }
 });
@@ -118,7 +123,7 @@ const api = createInferenceServer({
   projectId: 'demo-bursyar', origin, documents,
   quota: {reserve() { throw Error('Inference quota forbidden'); }},
   infer: async () => { throw Error('Inference forbidden'); },
-  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true})
+  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true, email_verified: true, firebase: {sign_in_provider: 'google.com'}})
 });
 await new Promise(resolve => api.listen(0, '127.0.0.1', resolve));
 const apiBase = `http://127.0.0.1:${api.address().port}`;

@@ -64,10 +64,15 @@ export function emailAuthProblem(error) {
   case 'auth/weak-password':
   case 'auth/password-does-not-meet-requirements': return 'weakPassword';
   case 'auth/too-many-requests':
-  case 'auth/email-cooldown':
+  case 'auth/quota-exceeded':
+  case 'auth/email-cooldown': return 'tooMany';
+  // A rejected continue/origin URL is a deployment configuration fault, not a
+  // rate limit. It gets its own copy so the student and owner see the action.
   case 'auth/email-continue-unsupported':
   case 'auth/unauthorized-continue-uri':
-  case 'auth/unauthorized-domain': return 'tooMany';
+  case 'auth/unauthorized-domain': return 'emailOriginNotAuthorized';
+  case 'auth/email-in-flight': return 'emailInFlight';
+  case 'auth/operation-in-progress': return 'operationInProgress';
   case 'auth/network-request-failed': return 'network';
   case 'auth/user-disabled': return 'disabled';
   case 'auth/operation-not-allowed':
@@ -131,6 +136,12 @@ export function actionCodeSettings({origin, authorized, hosts = [], allowLoopbac
 
 export const EMAIL_DELIVERY_KEY = 'bursyar:email-delivery:v1';
 export const EMAIL_COOLDOWN_MS = 60_000;
+// A cross-tab request lease suppresses an overlapping request while the first
+// one is still on the network. It is longer than the visible auth action
+// timeout (AUTH_ACTION_TIMEOUT_MS = 20 s) so a slow answer that the UI already
+// stopped waiting for cannot be sent a second time from another tab. A crashed
+// tab still leaves no permanent lock.
+export const EMAIL_LEASE_MS = 30_000;
 // localStorage is shared by every tab of this origin, so a rejected continue
 // URL or an active cooldown in one tab also protects the others. Fall back to
 // sessionStorage and then memory when browser storage is unavailable.
@@ -146,9 +157,14 @@ const browserStore = () => {
 //   continue URL, and coalesces an in-flight duplicate request.
 // - Has no automatic retry loop: the next attempt is the student's explicit
 //   resend after the cooldown.
-export function createEmailDeliveryGuard({storage = browserStore, now = () => Date.now(), cooldownMs = EMAIL_COOLDOWN_MS} = {}) {
- let fallback = {unsupportedOrigins: {}, cooldowns: {}};
+export function createEmailDeliveryGuard({storage = browserStore, now = () => Date.now(), cooldownMs = EMAIL_COOLDOWN_MS, leaseMs = EMAIL_LEASE_MS} = {}) {
+ const leaseLifetime = Number.isFinite(leaseMs) && leaseMs >= 1000 ? Math.min(leaseMs, 60_000) : EMAIL_LEASE_MS;
+ let fallback = {unsupportedOrigins: {}, cooldowns: {}, inflight: {}};
  let storageFailed = false;
+ let leaseSequence = 0;
+ // Unique per guard instance (per tab), so two tabs never produce the same
+ // lease owner string even with an identical clock reading.
+ const guardId = (() => { try { return crypto.randomUUID(); } catch { return `${Math.random().toString(36).slice(2)}-${Date.now().toString(36)}`; } })();
  const store = () => { try { return typeof storage === 'function' ? storage() : storage; } catch { return null; } };
  const read = () => {
   const target = store();
@@ -159,14 +175,15 @@ export function createEmailDeliveryGuard({storage = browserStore, now = () => Da
   try {
    const raw = target.getItem(EMAIL_DELIVERY_KEY);
    if (raw == null) {
-    fallback = {unsupportedOrigins: {}, cooldowns: {}};
+    fallback = {unsupportedOrigins: {}, cooldowns: {}, inflight: {}};
     return fallback;
    }
    const parsed = JSON.parse(raw);
    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
     fallback = {
      unsupportedOrigins: parsed.unsupportedOrigins && typeof parsed.unsupportedOrigins === 'object' && !Array.isArray(parsed.unsupportedOrigins) ? parsed.unsupportedOrigins : {},
-     cooldowns: parsed.cooldowns && typeof parsed.cooldowns === 'object' && !Array.isArray(parsed.cooldowns) ? parsed.cooldowns : {}
+     cooldowns: parsed.cooldowns && typeof parsed.cooldowns === 'object' && !Array.isArray(parsed.cooldowns) ? parsed.cooldowns : {},
+     inflight: parsed.inflight && typeof parsed.inflight === 'object' && !Array.isArray(parsed.inflight) ? parsed.inflight : {}
     };
    }
   } catch { storageFailed = true; /* blocked or corrupt storage uses the in-memory copy */ }
@@ -220,6 +237,35 @@ export function createEmailDeliveryGuard({storage = browserStore, now = () => Da
   return retryAfter;
  };
  const inflight = new Map();
+ const leaseFor = (key, state) => {
+  const lease = state.inflight?.[key];
+  if (!lease || typeof lease !== 'object') return null;
+  const until = Number(lease.until);
+  if (!Number.isFinite(until) || until <= now()) return null;
+  return {owner: String(lease.owner ?? ''), until};
+ };
+ const rememberLease = (key, owner) => {
+  const state = read();
+  const nowValue = now();
+  const kept = {};
+  for (const [entry, lease] of Object.entries(state.inflight ?? {})) {
+   const until = Number(lease?.until);
+   if (entry !== key && Number.isFinite(until) && until > nowValue) kept[entry] = lease;
+  }
+  kept[key] = {owner, until: nowValue + leaseLifetime};
+  const keys = Object.keys(kept);
+  while (keys.length > 20) delete kept[keys.shift()];
+  write({...state, inflight: kept});
+  return kept[key].until;
+ };
+ const clearLease = (key, owner) => {
+  const state = read();
+  const lease = state.inflight?.[key];
+  if (!lease || String(lease.owner ?? '') !== owner) return;
+  const next = {...(state.inflight ?? {})};
+  delete next[key];
+  write({...state, inflight: next});
+ };
  async function send({action, email, settings, dispatch} = {}) {
   if (typeof dispatch !== 'function') throw TypeError('Email dispatch is required');
   const key = keyOf(action, email);
@@ -229,9 +275,21 @@ export function createEmailDeliveryGuard({storage = browserStore, now = () => Da
   if (cooling > now()) {
    throw Object.assign(Error('Email request is cooling down'), {code: 'auth/email-cooldown', retryAfter: cooling, retryAfterMs: Math.max(0, cooling - now())});
   }
+  // Another tab of this origin may already be sending the same mail. Its lease
+  // stops a second overlapping sendOobCode request during the network wait.
+  const owner = `${guardId}:${++leaseSequence}:${now()}`;
+  const sharedLease = leaseFor(key, read());
+  if (sharedLease && sharedLease.owner !== owner) {
+   throw Object.assign(Error('Email request is already in flight'), {code: 'auth/email-in-flight', retryAfter: sharedLease.until, retryAfterMs: Math.max(0, sharedLease.until - now())});
+  }
+  rememberLease(key, owner);
   const task = Promise.resolve().then(async () => {
    try {
-    return settings === undefined ? await dispatch() : await dispatch(settings);
+    const result = settings === undefined ? await dispatch() : await dispatch(settings);
+    // A successful request starts the resend cooldown too, so repeated clicks
+    // or a second tab cannot send the same mail again immediately.
+    setCooldown(action, email, cooldownMs);
+    return result;
    } catch (error) {
     const code = error?.code;
     if (CONTINUE_FALLBACK_CODES.has(code)) {
@@ -239,14 +297,22 @@ export function createEmailDeliveryGuard({storage = browserStore, now = () => Da
      const retryAfter = setCooldown(action, email, cooldownMs);
      throw Object.assign(Error('Email continue URL was rejected'), {code: 'auth/email-continue-unsupported', causeCode: code, retryAfter, retryAfterMs: Math.max(0, retryAfter - now())});
     }
-    if (code === 'auth/too-many-requests') {
+    // Firebase reports throttling either as too-many-requests or as
+    // quota-exceeded (free-plan mail limit). Both start the same cooldown so
+    // the next click does not call Firebase again immediately.
+    if (code === 'auth/too-many-requests' || code === 'auth/quota-exceeded') {
      const requested = Number(error?.retryAfter ?? error?.customData?.retryAfter);
      const wait = Number.isFinite(requested) && requested > now() && requested - now() <= 10 * 60_000 ? requested - now() : cooldownMs;
      const retryAfter = setCooldown(action, email, wait);
      throw Object.assign(error, {retryAfter, retryAfterMs: Math.max(0, retryAfter - now())});
     }
+    // Equal cooldown for known and unknown addresses (C50-04): without
+    // enumeration protection an unknown address answers user-not-found and
+    // must not reveal itself by skipping the waiting time.
+    if (code === 'auth/user-not-found') setCooldown(action, email, cooldownMs);
     throw error;
    } finally {
+    clearLease(key, owner);
     if (inflight.get(key) === task) inflight.delete(key);
    }
   });
@@ -255,6 +321,7 @@ export function createEmailDeliveryGuard({storage = browserStore, now = () => Da
  }
  return {
   send,
+  retryAfter: (action, email) => { const until = cooldownUntil(action, email); return until > now() ? until : null; },
   isUnsupportedOrigin: origin => { const value = cleanOrigin(origin); return Boolean(value && read().unsupportedOrigins[value]); }
  };
 }

@@ -20,7 +20,7 @@ import {documentRequest} from './document-request.js';
 import {accountId, awaitAccount, onAccountChange} from './account-scope.js';
 import {buildAssessmentPlan, planProgress, reassess, requirementState, SOURCE_PLAN_PREFIX } from './assessment-plan.js';
 import {clearPlans, loadOutbox, loadPlans, removePlan, savePlan, setPlanStep, updatePlan} from './plan-store.js';
-import {renderPlanManagement} from './plan-details.js';
+import {planTaskHeading, renderPlanManagement} from './plan-details.js';
 import {sortByDeadline} from './plan-record.js';
 import {syncPlans} from './plan-sync.js';
 import {actionText} from './gap-actions.js';
@@ -410,12 +410,14 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
   const leads = recommendLeads(researchScholarships, profile);
   const leadItems = leads.rows.map(row => {
    const source = researchSourceUrl(row.sourceUrl);
-   const deadline = row.deadline ? `<time datetime="${escapeHtml(row.deadline)}">${escapeHtml(formatLocalizedDate(row.deadline, language))}</time> · ${t.leadsRecordedDeadline}` : t.leadsUnknownDeadline;
+   const deadline = row.deadline
+    ? `<span class="dashboard-tag dashboard-deadline-tag"><time datetime="${escapeHtml(row.deadline)}">${escapeHtml(formatLocalizedDate(row.deadline, language))}</time><span class="dashboard-deadline-note">${escapeHtml(t.leadsRecordedDeadline)}</span></span>`
+    : `<span class="dashboard-tag dashboard-deadline-tag">${escapeHtml(t.leadsUnknownDeadline)}</span>`;
    return `<li class="dashboard-lead">
-    <h3 lang="en" dir="ltr">${escapeHtml(row.title)}</h3>
+    <h3 class="dashboard-scholarship-title" lang="en" dir="ltr">${escapeHtml(row.title)}</h3>
     <p class="dashboard-lead-meta" lang="en" dir="ltr">${escapeHtml([row.provider,row.country].filter(Boolean).join(' · '))}</p>
     ${researchNote(row.id, language) ? `<p class="dashboard-lead-note">${escapeHtml(researchNote(row.id, language))}</p>` : ''}
-    <p class="dashboard-lead-tags"><span class="dashboard-tag">${deadline}</span>${row.freshness === 'fresh' ? '' : `<span class="dashboard-tag warn">${t.leadsStale}</span>`}</p>
+    <p class="dashboard-lead-tags">${deadline}${row.freshness === 'fresh' ? '' : `<span class="dashboard-tag warn">${t.leadsStale}</span>`}</p>
     <div class="dashboard-lead-actions">${source ? `<a class="dashboard-lead-source" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${t.leadsSource}</a> <a class="dashboard-text-link" href="${routes.assessments}" data-dashboard-lead-source="${escapeHtml(source)}">${t.leadsReview}</a>` : `<span class="dashboard-lead-source">${t.noSource}</span>`}</div>
    </li>`;
   }).join('');
@@ -658,7 +660,11 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
    const cardHead = document.createElement('div');
    cardHead.className = 'dashboard-plan-head';
    const title = document.createElement('h3');
-   title.dir = 'auto';
+   // Scholarship titles are English catalogue titles. Isolate them as LTR on
+   // RTL pages so dates, punctuation and alignment stay consistent.
+   title.className = 'dashboard-scholarship-title';
+   title.lang = 'en';
+   title.dir = 'ltr';
    title.textContent = plan.title ?? hostOf(plan.sourceUrl) ?? plan.scholarshipId;
    const chip = document.createElement('span');
    chip.className = 'dashboard-tag plan-status';
@@ -714,9 +720,15 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
       }
     };
     for (const [index, barrier] of plan.barriers.entries()) {
-     const item = document.createElement('li');
+          const item = document.createElement('li');
      item.dataset.status = barrier.status;
      item.dataset.order = String(index);
+     const taskHeading = document.createElement('h4');
+     taskHeading.className = 'dashboard-plan-task-heading';
+     taskHeading.id = `plan-task-heading-${plan.scholarshipId}-${index}`;
+     taskHeading.textContent = planTaskHeading(barrier, plan, {t, number});
+     item.append(taskHeading);
+
      const top = document.createElement('div');
      top.className = 'dashboard-plan-barrier-head';
      const tag = document.createElement('span');
@@ -1123,7 +1135,9 @@ export function mountStudentDashboard(root, {language, brand, languageLabel, ski
     const item = document.createElement('li');
     const source = researchSourceUrl(row.sourceUrl);
     const label = document.createElement(source ? 'a' : 'span');
-    label.dir = 'auto';
+    label.className = 'dashboard-scholarship-title';
+    label.lang = 'en';
+    label.dir = 'ltr';
     label.textContent = row.title;
     if (source) {
      label.href = source;

@@ -4,6 +4,8 @@ Recorded by the release-checklist Claude session from the owner's own messages i
 
 ## C1. Firebase project for staging: keep the shared project
 
+> **Replaced on 31 December 2026 (Mission 57).** The owner approved a separate non-production Firebase project for staging. See `docs/mission57/OWNER-CHECKLIST.md`. The text below is kept as the record of the earlier decision.
+
 Asked on 27 December 2026 whether to create a separate free Firebase project for the staging site, the owner answered (Dari, translated): "No, there is no need. Try to work with the account that already exists."
 
 Decision: staging keeps using the existing Firebase project `afghanistanian-scholarships`. What this means and how the risk is kept small:

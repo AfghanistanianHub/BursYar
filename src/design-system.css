@@ -26,11 +26,11 @@
  --bg:var(--paper); --surface:#fffefb; --surface-2:var(--paper-2); --surface-3:var(--paper-3);
  --brand:var(--navy); --brand-dark:#0e1b29; --brand-ink:#ffffff; --brand-soft:var(--navy-soft); --brand-ghost:var(--navy-mist);
  /* Type */
- --font-en:"Inter","Inter Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
- --font-fa:"Vazirmatn","Vazirmatn Fallback","Noto Naskh Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
- --font-ps:"Noto Naskh Arabic","Vazirmatn","Vazirmatn Fallback",system-ui,"Segoe UI",Tahoma,sans-serif;
+ --font-en:"Inter","Inter Fallback","Inter DejaVu Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --font-fa:"Vazirmatn","Vazirmatn Fallback","Vazirmatn DejaVu Fallback","Noto Naskh Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
+ --font-ps:"Noto Naskh Arabic","Vazirmatn","Noto Naskh DejaVu Fallback","Vazirmatn Fallback",system-ui,"Segoe UI",Tahoma,sans-serif;
  --font-ui:var(--font-en);
- --font-display:"Newsreader Variable","Newsreader","Newsreader Fallback",Georgia,"Times New Roman",serif;
+ --font-display:"Newsreader Variable","Newsreader","Newsreader Liberation Fallback","Newsreader Fallback","Newsreader DejaVu Fallback",Georgia,"Times New Roman",serif;
  --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
  --text-display:clamp(2.55rem,5vw,4.25rem);
  --text-h1:clamp(2rem,3.6vw,3rem);
@@ -361,8 +361,8 @@ html:has(.account-dialog[open]) {overflow:hidden}
  grid-template-columns:minmax(0,1fr); align-items:center; max-width:var(--page); margin-inline:auto}
 @media(min-width:1000px){.site .bx-hero-inner{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
 .site .bx-hero-copy{max-width:520px}
-.site .bx-hero h1{margin:0 0 var(--s5); font-weight:300; letter-spacing:-.045em; max-width:15ch}
-html[lang=fa] .site .bx-hero h1,html[lang=ps] .site .bx-hero h1{font-weight:500; line-height:1.35; letter-spacing:0; max-width:22ch}
+.site .bx-hero h1{margin:0 0 var(--s5); font-weight:300; letter-spacing:-.045em; max-width:9em}
+html[lang=fa] .site .bx-hero h1,html[lang=ps] .site .bx-hero h1{font-weight:500; line-height:1.35; letter-spacing:0; max-width:12.4em}
 /* Pashto renders in Noto Naskh Arabic, whose 400 face is the one preloaded. At
    500 the heading painted in the narrower fallback first, then rewrapped from
    one line to two when the face arrived (CLS 0.18 at 768px). Persian's 500 face
@@ -371,7 +371,12 @@ html[lang=fa] .site .bx-hero h1,html[lang=ps] .site .bx-hero h1{font-weight:400}
 .site .bx-hero h1 em,.site .bx-hero h1 .by-hero-accent{font-style:italic; color:var(--navy-2)}
 html[lang=fa] .site .bx-hero h1 em,html[lang=ps] .site .bx-hero h1 em{font-style:normal; color:var(--navy-2)}
 .site .bx-hero h1 :is(span,.by-hero-accent){display:inline}
-.site .bx-hero .bx-lead{max-width:42ch; font-size:var(--text-body); line-height:1.7}
+/* Hero measure uses rem, not ch: ch depends on the loaded font's zero glyph,
+   so the fallback -> webfont swap widened the lead by 42px at desktop widths
+   and reflowed it by one line. 28.875rem keeps 462px for English; Persian and
+   Pashto keep their 420px measure. */
+.site .bx-hero .bx-lead{max-width:28.875rem; font-size:var(--text-body); line-height:1.7}
+html[lang=fa] .site .bx-hero .bx-lead,html[lang=ps] .site .bx-hero .bx-lead{max-width:26.25rem}
 .site .hero-actions{display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:var(--s3); margin:var(--s6) 0 0}
 .site .hero-actions .primary-link{padding:13px 22px; min-height:50px}
 .site .hero-actions .primary-link.secondary{background:transparent; border-color:transparent; color:var(--navy-2);
@@ -665,8 +670,13 @@ html[lang=fa] .pf-outcome-head strong,html[lang=ps] .pf-outcome-head strong{font
 .site .local-workflow>p:not([role]){max-width:72ch; color:var(--muted); font-size:var(--text-small)}
 .site #local-assessment{display:grid; gap:var(--s4)}
 .site #local-assessment:focus{outline:none}
-.site #local-assessment .local-step{display:grid; gap:var(--s3); margin:0; padding:var(--s5); min-width:0; border-radius:var(--r-md); background:#fff}
-.site .local-step legend{float:inline-start; width:100%; padding:0; font-family:var(--font-ui); font-size:1.0625rem; font-weight:600}
+/* The dashboard borrows the assessment form. WebKit sized a floated legend with
+   width:100% wider than the fieldset there (915px), causing page overflow when
+   the viewport narrowed (reflow at 1152/960px); keep the legend unfloated in
+   the dashboard copy. */
+.site #local-assessment .local-step{display:grid; gap:var(--s3); margin:0; padding:var(--s5); min-width:0; max-width:100%; border-radius:var(--r-md); background:#fff}
+.site .local-step legend{float:inline-start; width:100%; max-width:100%; padding:0; font-family:var(--font-ui); font-size:1.0625rem; font-weight:600; overflow-wrap:anywhere}
+#student-dashboard .site .local-step legend{float:none; width:auto; max-width:100%}
 .site .local-step>*{clear:both; min-width:0}
 .site .local-step-note{margin:0; max-width:68ch; font-size:var(--text-small); color:var(--muted)}
 .site #local-assessment :is(select,input:not([type=checkbox])){max-width:560px}
@@ -884,7 +894,7 @@ html:is([lang=fa],[lang=ps]) .site :is(.assistant h2,.aw-head h2,#workspace-over
 .site .bx-hero .bx-hero-inner{gap:clamp(28px,4vw,64px)}
 @media(min-width:1000px){.site .bx-hero .bx-hero-inner{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}}
 .site .bx-hero .bx-hero-copy{max-width:560px}
-.site .bx-hero h1{max-width:16ch}
+.site .bx-hero h1{max-width:9em}
 .site .bx-hero .bx-hero-note{border:0; padding-top:0}
 .site .bx-hero .bx-hero-visual{margin:0; min-width:0; width:100%; max-width:700px; justify-self:center}
 @media(max-width:999px){.site .bx-hero .bx-hero-visual{max-width:620px}}

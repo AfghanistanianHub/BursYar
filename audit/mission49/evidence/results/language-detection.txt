@@ -1,0 +1,16 @@
+fa clean                                       {"l":["fas"],"u":false,"r":"clear"}
+ps clean                                       {"l":["pus"],"u":false,"r":"clear"}
+fa + pole                                      {"l":["fas"],"u":true,"r":"stray_latin_in_arabic_text","s":["pole"]}
+ps + aly                                       {"l":["pus"],"u":true,"r":"stray_latin_in_arabic_text","s":["aly"]}
+fa + stray on own line                         {"l":["eng","fas"],"u":false,"r":"clear"}
+ps + stray on own line                         {"l":["pus"],"u":false,"r":"clear"}
+fa + Pole (capital)                            {"l":["eng","fas"],"u":false,"r":"clear"}
+fa + ALY caps                                  {"l":["fas"],"u":false,"r":"clear"}
+fa + 5-letter stray                            {"l":["eng","fas"],"u":false,"r":"clear"}
+fa + 1 letter                                  {"l":["fas"],"u":false,"r":"clear"}
+fa + email                                     {"l":["fas"],"u":false,"r":"clear"}
+ps + aly manual pus                            {"l":["pus"],"u":true,"r":"stray_latin_in_arabic_text","s":["aly"]}
+fa + legit GPA word                            {"l":["fas"],"u":false,"r":"clear"}
+mixed legit                                    {"l":["eng","fas"],"u":false,"r":"clear"}
+unmarked arabic                                {"l":[],"u":true,"r":"ambiguous_language"}
+fa low conf                                    {"l":["fas"],"u":true,"r":"low_confidence"}

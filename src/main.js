@@ -1,6 +1,7 @@
+import {forgetDocumentReturn} from './sign-in-return.js';
 import {setCurrentAccountId} from './research-account.js';
 import {localizedNumberFormat,countOf} from './localized-number.js';
-import {onAuthChange,currentAccount,accountAction,signOut,getAccountCapability} from './auth.js';
+import {onAuthChange,currentAccount,accountAction,signOut,getAccountCapability,recheckIdentity} from './auth.js';
 import {mountAccountPanel,resetAccountPanelMemory} from './account-panel.js';
 import {accountSummary,emailAuthProblem} from './auth-email.js';
 import {
@@ -42,6 +43,10 @@ import './student-dashboard.css';
 import './design-system.css';
 import './workspace-refinements.css';
 import './visual-fixes.css';
+import './mission52b-documents.css';
+import './mission52b-public.css';
+import './mission52b-auth.css';
+import './mission52b-dashboard.css';
 import {homeShell} from './home-shell.js';
 import {mountHeroInstrument} from './hero-instrument.js';
 import {journeyCopy} from './journey-copy.js';
@@ -190,7 +195,7 @@ function dashboardOptions(){
   })};
 }
 let dashboard, signedIn=false, signedInUid, signedInName='', documentStatus, hasLocalAssessment=false;
-let accountPanelCleanup, capabilityRequest=0, capabilitySlowTimer;
+let accountPanelCleanup, capabilityRequest=0, capabilitySlowTimer, authActionRequest=0;
 // The signed-in student's own sign-in facts (email, verification, linked
 // providers) for the account dialog only; the server never trusts them.
 let signedInAccount=null;
@@ -339,9 +344,9 @@ const storyCopy={
  ps:{outcome:'د بېلګې پایله',degree:'د لیسانس سند',language:'د ژبې ازموینه',met:'کارنامه کې شواهد',unknown:'لا د ژبې شواهد نشته',paperKicker:'رسمي کارنامه',paperSchool:'کابل پوهنتون',paperAward:'ورکړل شوی سند',lead:'څېړنیز فرصت',leadNote:'د کتلو وړ فرصت',unverified:'نه دی تایید شوی',source:'رسمي پاڼه',sourceNote:'د چمتوکوونکي خپل متن',sourceTag:'سرچینه',requirement:'د پروګرام شرط',requirementNote:'له خپلو شواهدو سره پرتله کړئ',requirementTag:'ستاسو شواهد',seal:'د سرچینې کتنه',states:'د شرطونو حالت'}
 }[state.language]||null;
 const trustCopy={
- en:{summary:'How can I trust these results?',intro:'BursYar separates what a source says, what a tool interprets, and what you have checked. A badge never means a university has approved an application.',source:'Official source',sourceNote:'A link or quotation from a program provider. Check the live provider page for changes.',ai:'AI interpretation',aiNote:'A suggested reading of source text. It may be wrong and needs your review.',human:'Reviewed by you',humanNote:'You confirmed this information for your own assessment. This does not authenticate a document.',met:'Met',metNote:'The reviewed evidence satisfies the stated requirement.',notMet:'Not met',notMetNote:'The reviewed evidence conflicts with the stated requirement.',unknown:'Unknown',unknownNote:'There is not enough reliable evidence to decide. It is not a rejection.',offline:'When AI is unavailable, the rule-based assessment can still work on reviewed information.'},
- fa:{summary:'چطور می‌توانم به این نتیجه‌ها اعتماد کنم؟',intro:'بورس‌یار متن منبع، تفسیر ابزار و بررسی شما را جدا نشان می‌دهد. هیچ نشانکی به معنی تأیید درخواست از طرف دانشگاه نیست.',source:'منبع رسمی',sourceNote:'پیوند یا نقل‌قول از ارائه‌دهندهٔ بورسیه؛ تغییرات را در صفحهٔ رسمی بررسی کنید.',ai:'تفسیر هوش مصنوعی',aiNote:'برداشت پیشنهادی از متن منبع که ممکن است اشتباه باشد و باید بازبینی شود.',human:'بازبینی‌شده توسط شما',humanNote:'شما اطلاعات را برای ارزیابی خود بررسی کرده‌اید؛ این به معنی تأیید اصالت سند نیست.',met:'برآورده شده',metNote:'شواهد بازبینی‌شده با شرط اعلام‌شده سازگار است.',notMet:'برآورده نشده',notMetNote:'شواهد بازبینی‌شده با شرط اعلام‌شده ناسازگار است.',unknown:'نامشخص',unknownNote:'هنوز شواهد قابل اتکای کافی وجود ندارد؛ این به معنی رد درخواست نیست.',offline:'وقتی AI در دسترس نیست، ارزیابی مبتنی بر قواعد همچنان می‌تواند با اطلاعات بازبینی‌شده کار کند.'},
- ps:{summary:'پر دغو پایلو څنګه باور وکړم؟',intro:'بورس‌یار د سرچینې متن، د وسیلې تفسیر او ستاسو بیاکتنه بېل ښيي. هېڅ نښه د پوهنتون د منلو معنا نه لري.',source:'رسمي سرچینه',sourceNote:'د بورس چمتوکوونکي لینک یا نقل‌قول؛ بدلونونه یې په رسمي پاڼه کې وګورئ.',ai:'د AI تفسیر',aiNote:'د سرچینې د متن وړاندیز شوی تعبیر دی؛ تېروتنه پکې کېدای شي او بیاکتنې ته اړتیا لري.',human:'ستاسو له خوا بیاکتل شوی',humanNote:'تاسو معلومات د خپلې ارزونې لپاره کتلي؛ د سند اصالت نه تاییدوي.',met:'پوره شوی',metNote:'کتل شوي شواهد له ټاکلي شرط سره سمون لري.',notMet:'ناپوره',notMetNote:'کتل شوي شواهد له ټاکلي شرط سره سمون نه لري.',unknown:'نامعلوم',unknownNote:'د پرېکړې لپاره کافي باوري شواهد نشته؛ دا رد نه دی.',offline:'کله چې AI نه وي، د قواعدو ارزونه لا هم په بیاکتل شوو معلوماتو کار کولای شي.'}
+ en:{summary:'How can I trust these results?',intro:'BursYar separates what a source says, what a tool interprets, and what you have checked. A badge never means a university has approved an application.',source:'Official source',sourceNote:'A link or quotation from the official program page. Check the live page for changes.',ai:'Automated interpretation',aiNote:'A suggested reading of source text by an automated tool. It may be wrong and needs your review.',human:'Reviewed by you',humanNote:'You confirmed this information for your own assessment. This does not authenticate a document.',met:'Met',metNote:'The reviewed evidence satisfies the stated requirement.',notMet:'Not met',notMetNote:'The reviewed evidence conflicts with the stated requirement.',unknown:'Unknown',unknownNote:'There is not enough reliable evidence to decide. It is not a rejection.',offline:'If automated reading is unavailable, the rule-based assessment can still work on reviewed information.'},
+ fa:{summary:'چطور می‌توانم به این نتیجه‌ها اعتماد کنم؟',intro:'بورس‌یار متن منبع، تفسیر ابزار و بررسی شما را جدا نشان می‌دهد. هیچ نشانکی به معنی تأیید درخواست از طرف دانشگاه نیست.',source:'منبع رسمی',sourceNote:'پیوند یا نقل‌قول از صفحهٔ رسمی برنامه؛ تغییرات را در صفحهٔ زندهٔ رسمی بررسی کنید.',ai:'تفسیر خودکار',aiNote:'برداشت پیشنهادی یک ابزار خودکار از متن منبع که ممکن است اشتباه باشد و باید بازبینی شود.',human:'بازبینی‌شده توسط شما',humanNote:'شما اطلاعات را برای ارزیابی خود بررسی کرده‌اید؛ این به معنی تأیید اصالت سند نیست.',met:'برآورده شده',metNote:'شواهد بازبینی‌شده با شرط اعلام‌شده سازگار است.',notMet:'برآورده نشده',notMetNote:'شواهد بازبینی‌شده با شرط اعلام‌شده ناسازگار است.',unknown:'نامشخص',unknownNote:'هنوز شواهد قابل اتکای کافی وجود ندارد؛ این به معنی رد درخواست نیست.',offline:'اگر خواندن خودکار در دسترس نباشد، ارزیابی مبتنی بر قواعد همچنان می‌تواند با اطلاعات بازبینی‌شده کار کند.'},
+ ps:{summary:'پر دغو پایلو څنګه باور وکړم؟',intro:'بورس‌یار د سرچینې متن، د وسیلې تفسیر او ستاسو بیاکتنه بېل ښيي. هېڅ نښه د پوهنتون د منلو معنا نه لري.',source:'رسمي سرچینه',sourceNote:'د رسمي پروګرام له پاڼې لینک یا نقل‌قول؛ بدلونونه یې په ژوندۍ رسمي پاڼه کې وګورئ.',ai:'اتومات تفسیر',aiNote:'د یوه اتومات وسیلې وړاندیز شوی تعبیر دی؛ تېروتنه پکې کېدای شي او بیاکتنې ته اړتیا لري.',human:'ستاسو له خوا بیاکتل شوی',humanNote:'تاسو معلومات د خپلې ارزونې لپاره کتلي؛ د سند اصالت نه تاییدوي.',met:'پوره شوی',metNote:'کتل شوي شواهد له ټاکلي شرط سره سمون لري.',notMet:'ناپوره',notMetNote:'کتل شوي شواهد له ټاکلي شرط سره سمون نه لري.',unknown:'نامعلوم',unknownNote:'د پرېکړې لپاره کافي باوري شواهد نشته؛ دا رد نه دی.',offline:'که اتومات لوستل نه وي، د قواعدو ارزونه لا هم په بیاکتل شوو معلوماتو کار کولای شي.'}
 }[state.language]||null;
 app.innerHTML=homeShell({state,translations,ed,dashboardCopy,journeyCopy,analysisWorkspaceCopy,fmt,trustCopy,storyCopy,pathUI,welcome});
 // A language switch still re-localises the shell, but it must not throw the
@@ -708,6 +713,17 @@ function renderAccountControls(){
    const rect=dialog.getBoundingClientRect();
    if(event.target===dialog&&(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom))dialog.close();
   });
+  // Native modal dialogs let one Tab step land on the browser chrome in some
+  // engines before cycling back. Keep sequential focus inside the dialog.
+  dialog.addEventListener('keydown',event=>{
+   if(event.key!=='Tab'||!dialog.open)return;
+   const items=[...dialog.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+    .filter(element=>!element.hidden&&element.getClientRects().length&&getComputedStyle(element).visibility!=='hidden'&&!element.closest('[hidden]'));
+   if(!items.length)return;
+   const first=items[0],last=items[items.length-1],active=document.activeElement;
+   if(event.shiftKey){if(active===first||!dialog.contains(active)){event.preventDefault();last.focus();}}
+   else if(active===last||!dialog.contains(active)){event.preventDefault();first.focus();}
+  });
  }
  // A late auth result can rebuild these controls while the dialog is open:
  // replacing the focused button would drop focus out of the modal dialog.
@@ -761,11 +777,12 @@ async function refreshAccount({identity=false}={}){
 async function refreshPilotAccess(){
  if(!signedIn){setAuthCapability(null);setAuthBusy(null);setAuthSlow(false);return;}
  const request=++capabilityRequest;
+ const uid=signedInUid;
  clearTimeout(capabilitySlowTimer);
  setAuthSlow(false);
  setAuthBusy('capability');
- setAuthCapability({state:'checking',enrollment:'checking'});
- capabilitySlowTimer=setTimeout(()=>{if(request===capabilityRequest&&signedIn)setAuthSlow(true);},AUTH_SLOW_MS);
+ setAuthCapability({state:'checking',enrollment:'checking',uid});
+ capabilitySlowTimer=setTimeout(()=>{if(request===capabilityRequest&&signedIn&&signedInUid===uid)setAuthSlow(true);},AUTH_SLOW_MS);
  let result;
  try{
   const capability=await getAccountCapability();
@@ -784,10 +801,11 @@ async function refreshPilotAccess(){
   result={state:'error',enrollment:'unknown'};
   recordClientError('capability_probe',error);
  }
- if(request!==capabilityRequest||!signedIn)return;
+ // Bind the answer to both the request and the account that started it.
+ if(request!==capabilityRequest||!signedIn||signedInUid!==uid)return;
  clearTimeout(capabilitySlowTimer);
  setAuthSlow(false);
- setAuthCapability(result);
+ setAuthCapability({...result,uid});
  setAuthBusy(null);
 }
 // One handler for the persistent notice actions in the account panel and the
@@ -797,23 +815,43 @@ async function runAuthAction(action){
  if(!action)return;
  if(action==='dismiss'){clearAuthNotice();setAuthActionMessage(null);return;}
  if(action==='signOut'){
+  const uid=signedInUid;
   try{await withTimeout(signOut(),AUTH_ACTION_TIMEOUT_MS);}
-  catch(error){const key=emailAuthProblem(error);setAuthActionMessage({key});if(key!=='timeout')recordClientError('account_action',error);}
+  catch(error){const key=emailAuthProblem(error);if(signedInUid===uid)setAuthActionMessage({key,uid});if(key!=='timeout')recordClientError('account_action',error);}
   return;
  }
  if(action==='checkEnrollment'||action==='retryCapability'){await refreshPilotAccess();return;}
  if(!signedInUid)return;
+ const uid=signedInUid;
+ const request=++authActionRequest;
+ const stillCurrent=()=>request===authActionRequest&&signedInUid===uid;
  const email=signedInAccount?.email??'';
+ if(action==='retryLink'){
+  setAuthBusy('link');setAuthActionMessage(null);
+  try{
+   const result=await withTimeout(accountAction('retryLink'),AUTH_ACTION_TIMEOUT_MS);
+   if(stillCurrent()){
+    if(result?.account){signedInAccount=result.account;signedInName=result.account.displayName;}
+    if(result?.linked)setAuthNotice({kind:'linked',uid,email:result.account?.email||email});
+    else setAuthNotice({kind:'linkedFailed',uid,email,reason:result?.linkProblem??'retry',linkRetryable:result?.linkRetryable===true});
+   }
+  }catch(error){
+   const key=emailAuthProblem(error);
+   if(stillCurrent())setAuthNotice({kind:'linkedFailed',uid,email,reason:key,linkRetryable:['network','timeout','tooMany','operationInProgress','emailInFlight'].includes(key)});
+   if(!['network','timeout','tooMany','operationInProgress','emailInFlight'].includes(key))recordClientError('account_link',error);
+  }finally{if(stillCurrent())setAuthBusy(null);}
+  return;
+ }
  if(action==='resendVerification'){
   setAuthBusy('verificationSend');setAuthActionMessage(null);
   try{
-   await withTimeout(accountAction('sendVerification'),AUTH_ACTION_TIMEOUT_MS);
-   setAuthNotice({kind:'verificationSent',uid:signedInUid,email});
+   const sent=await withTimeout(accountAction('sendVerification'),AUTH_ACTION_TIMEOUT_MS);
+   if(stillCurrent())setAuthNotice({kind:'verificationSent',uid,email,...(Number.isFinite(sent?.retryAfter)?{retryAfter:sent.retryAfter}:{})});
   }catch(error){
    const key=emailAuthProblem(error);
-   setAuthNotice({kind:'verificationSendFailed',uid:signedInUid,email,reason:key,...(Number.isFinite(error?.retryAfter)?{retryAfter:error.retryAfter}:{})});
-   if(!['tooMany','network','timeout'].includes(key))recordClientError('verification_send',error);
-  }finally{setAuthBusy(null);}
+   if(stillCurrent())setAuthNotice({kind:'verificationSendFailed',uid,email,reason:key,...(Number.isFinite(error?.retryAfter)?{retryAfter:error.retryAfter}:{})});
+   if(!['tooMany','network','timeout','emailOriginNotAuthorized','emailInFlight','operationInProgress'].includes(key))recordClientError('verification_send',error);
+  }finally{if(stillCurrent())setAuthBusy(null);}
   return;
  }
  if(action==='checkVerification'){
@@ -821,17 +859,18 @@ async function runAuthAction(action){
   let verified=false;
   try{
    const next=await withTimeout(accountAction('refreshVerification'),AUTH_ACTION_TIMEOUT_MS);
+   if(!stillCurrent())return;
    if(next?.emailVerified){
     verified=true;
     signedInAccount=next;signedInName=next.displayName;
-    setAuthNotice({kind:'emailVerified',uid:signedInUid,email:next.email||email});
-   }else setAuthActionMessage({key:'stillUnverified'});
+    setAuthNotice({kind:'emailVerified',uid,email:next.email||email});
+   }else setAuthActionMessage({key:'stillUnverified',uid});
   }catch(error){
    const key=emailAuthProblem(error);
-   setAuthActionMessage({key,...(Number.isFinite(error?.retryAfter)?{retryAfter:error.retryAfter}:{})});
-   if(!['network','timeout','tooMany'].includes(key))recordClientError('verification_refresh',error);
-  }finally{setAuthBusy(null);}
-  if(verified){
+   if(stillCurrent())setAuthActionMessage({key,uid,...(Number.isFinite(error?.retryAfter)?{retryAfter:error.retryAfter}:{})});
+   if(!['network','timeout','tooMany','emailOriginNotAuthorized','emailInFlight','operationInProgress'].includes(key))recordClientError('verification_refresh',error);
+  }finally{if(stillCurrent())setAuthBusy(null);}
+  if(verified&&stillCurrent()){
    renderAccountControls();
    document.dispatchEvent(new Event('bursyar:identity'));
    void refreshPilotAccess();
@@ -840,6 +879,32 @@ async function runAuthAction(action){
 }
 document.addEventListener('bursyar:account-updated',()=>{void refreshAccount();});
 document.addEventListener('bursyar:account-verified',()=>{void refreshAccount({identity:true});});
+// Identity can change while this tab was in the background: a sign-out or a
+// disabled account in another tab, an administrator revoking access, or an
+// expired refresh token. Recheck on focus and when the page becomes visible.
+let identityRecheckAt=0;
+async function recheckSignedInIdentity(){
+ if(!signedIn||document.visibilityState==='hidden')return;
+ const now=Date.now();
+ if(now-identityRecheckAt<1500)return;
+ identityRecheckAt=now;
+ const uid=signedInUid;
+ try{
+  const next=await recheckIdentity();
+  if(!signedIn||signedInUid!==uid)return;
+  if(!next){await refreshAccount({identity:true});return;}
+  if(next.uid===uid){
+   const changed=next.displayName!==signedInName||next.emailVerified!==signedInAccount?.emailVerified;
+   signedInAccount=next;signedInName=next.displayName;
+   if(changed)renderAccountControls();
+  }
+  void refreshPilotAccess();
+ }catch(error){
+  if(error?.message!=='Firebase sign-in is not configured')recordClientError('identity_recheck',error);
+ }
+}
+window.addEventListener('focus',()=>{void recheckSignedInIdentity();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')void recheckSignedInIdentity();});
 // A dashboard address is private. Signed out, it opens the account dialog with
 // a reason instead of silently showing the homepage under a #dashboard URL;
 // signing in from there keeps the address, so the requested view opens.
@@ -887,18 +952,38 @@ installStaleBuildReload({onGiveUp:payload=>{recordClientError('stale_build',payl
 window.addEventListener('error',event=>recordClientError('uncaught',event.error??event.message));
 window.addEventListener('unhandledrejection',event=>recordClientError('unhandled_rejection',event.reason));
 try{render();renderAccountControls();syncPublicRoute({focus:false});revealHashTarget();}catch(error){recordClientError('render',error);showRecoveryCard();}
+// The main stylesheet is loaded without blocking (see the boot splash in
+// index.html), so it can arrive after this script. A route position measured on
+// the unstyled page then opens thousands of pixels down, because the homepage
+// above the tool is not hidden yet. Settle the position again once styles apply.
+const bootStylesheet=document.querySelector('link[data-boot-css]');
+if(bootStylesheet&&!bootStylesheet.sheet){
+ const settleRoute=()=>{
+  if(!bootStylesheet.sheet)return; // the preload finished; the styles have not
+  bootStylesheet.removeEventListener('load',settleRoute);
+  syncPublicRoute({focus:false});revealHashTarget();
+ };
+ bootStylesheet.addEventListener('load',settleRoute);
+}
 onAuthChange(user=>{
  const wasSignedIn=signedIn;
  const first=!authResolved;
+ const previousUid=signedInUid;
+ const accountChanged=user?.uid!==previousUid;
+ if(accountChanged)authActionRequest++;
  signedIn=!!user;
  signedInName=typeof user?.displayName==='string'?user.displayName.trim():'';
  signedInAccount=accountSummary(user);
- if(wasSignedIn&&user?.uid!==signedInUid)document.dispatchEvent(new Event('bursyar:identity'));
- const researchScopeChanged=user?.uid!==signedInUid;
+ // Signing out, switching accounts and signing back in must all rebuild
+ // account-scoped panels. On the very first callback the panel mounts itself,
+ // so an initial restored session does not dispatch a duplicate event.
+ if(accountChanged&&(wasSignedIn||!first))document.dispatchEvent(new Event('bursyar:identity'));
+ const researchScopeChanged=accountChanged;
  signedInUid=user?.uid;
  setCurrentAccountId(signedInUid);
  if(researchScopeChanged)document.dispatchEvent(new Event('bursyar:research-scope'));
  if(signedIn){
+  if(accountChanged)setAuthBusy(null);
   if(first){
    // A restored session is not a fresh sign-in: let the capability probe
    // explain the state instead of claiming success.
@@ -913,9 +998,13 @@ onAuthChange(user=>{
   capabilityRequest++;
   clearTimeout(capabilitySlowTimer);
   resetAuthStatus();
-  resetAccountPanelMemory();
+  // Only a real sign-out clears the remembered form state (C50-02).
+  if(wasSignedIn)resetAccountPanelMemory();
+  if(wasSignedIn)forgetDocumentReturn();
  }
- renderAccountControls();
+ // The first signed-out answer changes nothing the open form shows: keep what the student already typed.
+ const typing=first&&!signedIn&&[...document.querySelectorAll('#account-controls .bx-auth-form input:not([type="checkbox"])')].some(input=>input.value);
+ if(!typing)renderAccountControls();
  // Signing in must not throw away the work in progress: only send the user to
  // the dashboard from the landing page, not from a section they are using.
  if(signedIn&&!wasSignedIn&&(!location.hash||location.hash==='#top'))location.hash='#dashboard';

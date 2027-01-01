@@ -18,11 +18,11 @@ const documents = new DocumentStore(join(dir, 'docs.db'));
 const noInference = () => { throw Error('No inference allowed'); };
 const api = createInferenceServer({
   projectId: 'demo-bursyar', origin, documents, quota: {reserve: noInference}, infer: async () => noInference(),
-  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true})
+  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true, email_verified: true, firebase: {sign_in_provider: 'google.com'}})
 });
 await new Promise(resolve => api.listen(0, '127.0.0.1', resolve));
 const apiBase = 'http://127.0.0.1:' + api.address().port;
-const authMock = user => `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{}};export async function getInferenceToken(){return ${JSON.stringify(user)};}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:"pilot"};}`;
+const authMock = user => `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{}};export async function getInferenceToken(){return ${JSON.stringify(user)};}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export function identityEndsSession(){return false;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:"pilot"};}`;
 // The real reader, which stops working at the third page and stays broken when it
 // is started again: every page is drawn from its own canvas, so the third new
 // default-layout input is page three.
@@ -128,7 +128,7 @@ try {
     const ui = await open('m39-unreadable-' + marks);
     await ui.read('damaged.jpg', 'image/jpeg', await drawScan(ui.page, [], {marks}));
     await expect(ui.text).toHaveValue('');
-    await expect(ui.status).toContainText('OCR could not read this scan');
+    await expect(ui.status).toContainText('could not read this scan');
     await ui.text.fill('Degree: master');
     expect((await ui.save()).extractionMethod).toBe('manual_transcription_from_image');
     await ui.context.close();

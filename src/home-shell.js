@@ -58,7 +58,7 @@ function evidenceVisual({storyCopy, footnote, language, fmt}) {
    </div></div>
    <div class="v0-card-bottom"><span>${esc(v0Copy.based)}</span><span class="bx-dir-icon" aria-hidden="true">→</span></div>
   </div>
-  <div class="v0-caption"><span class="v0-caption-dot"></span>${esc(v0Copy.caption)}</div><div class="v0-index">${esc(countOf(language, 1, 4))}</div>
+  <div class="v0-illustration-meta"><div class="v0-caption"><span class="v0-caption-dot" aria-hidden="true"></span>${esc(v0Copy.caption)}</div><div class="v0-index">${esc(countOf(language, 1, 4))}</div></div>
  </div>
  <figcaption class="by-story-footnote">${esc(footnote)}</figcaption>
 </figure>`;
@@ -192,8 +192,8 @@ function opportunitySection({copy, state}) {
   const source = researchSourceUrl(row.sourceUrl);
   return `<article class="editorial-opportunity">
     <p class="editorial-opportunity-meta">${esc(researchLabel(row.country, state.language))} · ${esc(row.degrees.map((degree) => researchLabel(degree, state.language)).join(' / '))}</p>
-    <h3 dir="auto">${esc(row.title)}</h3>
-    <p class="editorial-opportunity-provider" dir="auto">${esc(row.provider)}</p>
+    <h3 class="scholarship-title" lang="en" dir="ltr">${esc(row.title)}</h3>
+    <p class="editorial-opportunity-provider" lang="en" dir="ltr">${esc(row.provider)}</p>
     <p class="editorial-opportunity-compare">${esc(copy.opportunities.compare)}</p>
     <a class="editorial-opportunity-source" href="${esc(source ?? '#research-explorer')}" ${source ? 'target="_blank" rel="noopener noreferrer"' : 'data-open=".resources"'}>${esc(copy.opportunities.open)} ${arrow}</a>
    </article>`;
@@ -312,7 +312,7 @@ export function homeShell({state, translations, ed, dashboardCopy, journeyCopy, 
 <header class="header">
  <a class="logo" href="#top" aria-label="${esc(t.brand)}"><span class="logo-mark" aria-hidden="true">${logoMark}</span><span>${esc(t.brand)}</span></a>
  <nav class="editorial-nav" aria-label="${esc(navLabel)}">${navTasks.map(([route,label])=>`<a href="${taskRouteHref(route)}" data-task-route="${route}">${esc(label)}</a>`).join('')}<a href="#about" data-open=".resources">${esc(ed.about)}</a></nav>
- <details class="bx-menu"><summary aria-label="${esc(navLabel)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="bx-menu-panel" aria-label="${esc(navLabel)}">${navTasks.map(([route,label])=>`<a href="${taskRouteHref(route)}" data-task-route="${route}">${esc(label)}</a>`).join('')}<a href="#about" data-open=".resources">${esc(ed.about)}</a><a href="#documents-mount" data-open=".workspace">${esc(startLabel)}</a></nav></details>
+ <details class="bx-menu"><summary aria-label="${esc(navLabel)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="bx-menu-panel" aria-label="${esc(navLabel)}"><a class="compact-nav-home" href="#top">${esc(copy.home)}</a>${navTasks.map(([route,label])=>`<a href="${taskRouteHref(route)}" data-task-route="${route}">${esc(label)}</a>`).join('')}<a href="#about" data-open=".resources">${esc(ed.about)}</a><a href="#documents-mount" data-open=".workspace">${esc(startLabel)}</a></nav></details>
  <a class="dashboard-entry" id="dashboard-entry" href="#dashboard" hidden>${esc(dashboardCopy[state.language].home)}</a>
  <div class="header-tools">
   <details class="account"><summary aria-label="${esc(j.account)}"><svg class="account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.9-3.6 3.7-5.6 7.2-5.6s6.3 2 7.2 5.6"/></svg><span class="account-label">${esc(j.account)}</span></summary><dialog class="account-dialog" aria-labelledby="account-dialog-title"><div class="bx-dialog-head"><h2 id="account-dialog-title"></h2><form method="dialog" class="bx-dialog-close-form"><button class="bx-dialog-close" type="submit" aria-label="${esc(closeDialogLabel)}"><span aria-hidden="true">×</span></button></form></div><div id="account-controls"></div><form method="dialog"><button class="bx-auth-browse" type="submit"></button></form></dialog></details>

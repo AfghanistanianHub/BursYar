@@ -18,7 +18,7 @@ const KEYS = [
 test('M42 new message rows are registered pending human review with no duplicate', () => {
   assert.equal(registry.status, 'PENDING_HUMAN_REVIEW');
   assert.deepEqual(registry.reviewers, []);
-  assert.equal(rows.length, 387);
+  assert.equal(rows.length, 555);
   assert.equal(added.length, 11);
   assert.deepEqual(added.map(row => row.key).sort(), [...KEYS].sort());
   assert.equal(new Set(rows.map(row => `${row.source}::${row.key}`)).size, rows.length);
@@ -51,18 +51,18 @@ test('M42 every new row exists verbatim in its source file with placeholder pari
   }
 });
 
-test('M42 generated reconciliation and worksheets match the 387-row registry', () => {
+test('M42 generated reconciliation and worksheets match the 555-row registry', () => {
   const manifest = JSON.parse(read('docs/mission31/TRANSLATION-RECONCILIATION.json'));
-  assert.equal(manifest.registry.registeredPending, 387);
+  assert.equal(manifest.registry.registeredPending, 555);
   assert.equal(manifest.registry.approved, 0);
-  assert.equal(manifest.registry.bySource['src/documents.js'], 79);
-  assert.equal(manifest.review.workbookRows, 387);
+  assert.equal(manifest.registry.bySource['src/documents.js'], 134);
+  assert.equal(manifest.review.workbookRows, 555);
   assert.equal(manifest.review.humanDecisions, 0);
   assert.equal(manifest.registeredRowsVerified, true);
   assert.deepEqual(manifest.registeredRowProblems, []);
   for (const file of ['docs/mission31/DARI-HUMAN-REVIEW.tsv', 'docs/mission31/PASHTO-HUMAN-REVIEW.tsv']) {
     const lines = read(file).replace(/\n$/, '').split('\n');
-    assert.equal(lines.length, 388, file);
+    assert.equal(lines.length, 556, file);
     for (const line of lines.slice(1)) assert.equal(line.split('\t').at(-3), 'PENDING_HUMAN_REVIEW', file);
   }
 });

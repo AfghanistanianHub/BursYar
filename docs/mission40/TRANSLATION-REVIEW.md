@@ -320,7 +320,7 @@ Note under the original-page preview in the saved reader
 | --- | --- |
 | English | Original page preview stays in this browser tab only. It is not uploaded or saved. |
 | Dari | پیش‌نمایش صفحهٔ اصلی فقط در همین زبانهٔ مرورگر می‌ماند و بارگذاری یا ذخیره نمی‌شود. |
-| Pashto | د اصلي پاڼې مخکتنه یوازې په همدې براوزر کړکۍ کې پاتې کېږي؛ نه پورته کېږي او نه ساتل کېږي. |
+| Pashto | د اصلي پاڼې مخکتنه یوازې په همدې براوزر ټب کې پاتې کېږي؛ نه پورته کېږي او نه ساتل کېږي. |
 | Reviewer decision | |
 
 

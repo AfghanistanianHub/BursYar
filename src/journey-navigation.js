@@ -1,9 +1,9 @@
 // Progressive journey navigation. Never reads or stores student information.
 // fa/ps strings are UNREVIEWED pending fluent human review (see docs/TRANSLATION-REVIEW.json).
 export const journeyNavCopy={
- en:{label:'Demo steps',profile:'Review your profile',source:'Read a scholarship source',assessment:'Assess eligibility',next:'Review next steps',note:'The offline assessment uses reviewed rules; sample listings are not verified.',offline:'Start without AI'},
- fa:{label:'مراحل نسخه نمایشی',profile:'بررسی پروفایل',source:'بررسی منبع بورسیه',assessment:'ارزیابی شرایط',next:'بررسی گام‌های بعدی',note:'ارزیابی آفلاین بر پایه قواعد بازبینی‌شده است؛ فهرست نمونه‌ها تأیید رسمی نشده است.',offline:'شروع بدون هوش مصنوعی'},
- ps:{label:'د ازمایښتي نسخې پړاوونه',profile:'خپل پروفایل وګورئ',source:'د بورس سرچینه وګورئ',assessment:'د وړتوب ارزونه',next:'راتلونکي ګامونه',note:'آفلاین ارزونه د بیاکتل شوو قواعدو پر بنسټ ده؛ بېلګې رسمي نه دي تایید شوې.',offline:'له ځیرک ماډل پرته پیل'}
+ en:{label:'Assessment steps',profile:'Review your profile',source:'Read a scholarship source',assessment:'Check scholarship requirements',next:'Review next steps',note:'The offline assessment uses reviewed rules; sample listings are not verified.',offline:'Use offline assessment'},
+ fa:{label:'مراحل ارزیابی',profile:'بررسی پروفایل',source:'بررسی منبع بورسیه',assessment:'بررسی شرایط بورسیه',next:'بررسی گام‌های بعدی',note:'ارزیابی آفلاین بر پایه قواعد بازبینی‌شده است؛ فهرست نمونه‌ها تأیید رسمی نشده است.',offline:'شروع ارزیابی آفلاین'},
+ ps:{label:'د ارزونې پړاوونه',profile:'خپل پروفایل وګورئ',source:'د بورس سرچینه وګورئ',assessment:'د بورس شرطونه وګورئ',next:'راتلونکي ګامونه',note:'آفلاین ارزونه د بیاکتل شوو قواعدو پر بنسټ ده؛ بېلګې رسمي نه دي تایید شوې.',offline:'آفلاین ارزونه پیل کړئ'}
 };
 export function mountJourney(root,language='en'){
  if(!root)return;

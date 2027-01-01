@@ -45,10 +45,12 @@ test('a review decision keeps the field, the original claim and the fact it repl
   assert.match(stored.text, /^Degree: master$/m);
   assert.match(stored.text, /^GPA: 3\.4\/4$/m);
 
-  // Deleting the document removes the linked fact but not the original record
-  // of what the reader decided about it.
+  // Deleting the document restores the manual declaration it replaced; it
+  // does not leave the document-derived correction in the profile.
   store.delete('alice', doc.id);
-  assert.equal(store.profile('alice').degree, undefined);
+  assert.equal(store.profile('alice').degree.value, 'bachelor');
+  assert.equal(store.profile('alice').degree.origin, 'user_declared');
+  assert.equal(store.profile('alice').gpa, undefined);
  } finally { close(); }
 });
 

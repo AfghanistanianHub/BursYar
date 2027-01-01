@@ -29,7 +29,13 @@ jobs:
       - run: npm install --global npm@11.9.0 --no-audit --no-fund
       - run: npm ci --no-audit --no-fund
       - run: npm audit --omit=dev
+      # Mission 48: fail closed on auth environment drift, host mismatches,
+      # wildcard auth domains and production auth/storage leaking into staging.
+      - run: npm run validate:auth-env
       - run: npm test
+      # Mission 52B: document loss prevention, auth/status consolidation, dashboard
+      # and public UI regression contracts (Node tests; browsers run below).
+      - run: npm run test:mission52b
       - run: npm run test:evaluation
       # Mission 34: backup, restore, restart and rollback on synthetic databases
       # (SQLite and the runner's own PostgreSQL), then local capacity.
@@ -40,6 +46,24 @@ jobs:
       # then the rehearsal against that build. A red pre-flight fails this run
       # instead of being noticed during a promotion.
       - run: npm run release:check
+  auth-release-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --global npm@11.9.0 --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+      # Permanent authentication release gate: environment contract plus the
+      # Mission 48 regression suite and the Foundation auth/session regressions.
+      - run: npm run validate:auth-env
+      - run: npm run test:mission48
+      - run: npm run test:mission50
+      - run: node --test tests/auth-host.test.js tests/auth-email.test.js tests/auth-email-verification.test.js tests/auth-feedback-surface.test.js tests/mission22-auth-status.test.js tests/mission27-regressions.test.js tests/mission33-remediation.test.js tests/firebase-account-check.test.js tests/review-pilot-policy.test.js tests/review-pilot-integration.test.js
   trafilatura-integration:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
@@ -126,6 +150,21 @@ jobs:
       # cross-account isolation run against the Auth emulator (Node + real SDK).
       - run: npm run test:auth-emulator
       - run: npx playwright install chromium
+      # Mission 50: real Firebase SDK, Auth emulator, production auth.js and
+      # real handler relay paths. Covers the Mission 49 defects in Chromium.
+      - run: npm run test:mission50-auth
+      # Mission 52B: auth error placement, navigation notice clearing, 
+      # long-email isolation and long-email RTL geometry in EN/FA/PS.
+      - run: npm run test:mission52b-auth
+      # Signed-out upload prompt, its reason, and the return to documents.
+      - run: npm run test:signed-out-upload
+      # Mission 57: a document's whole life on a phone in EN/FA/PS: upload,
+      # cancel, retry, real OCR, edit, review, refresh, sign-out, deletion,
+      # leftovers on disk and in the tab, resurrection and account isolation.
+      - run: npm run prepare:ocr
+      - run: npm run test:mission57-lifecycle
+      - run: npm run test:auth-linking
+      - run: npm run test:auth-feedback
       # The browser auth suite signs in, verifies and switches accounts through
       # the Auth emulator with the real SDK in English, Dari and Pashto.
       - run: npm run test:auth-browser
@@ -180,8 +219,12 @@ jobs:
       # Every dashboard route at six widths in EN/FA/PS. Screenshots are kept in
       # the job workspace as evidence and ignored by git.
       - run: node verification/dashboard-visual.mjs
-      - run: node verification/auth-feedback-browser.mjs
-      - run: node verification/auth-linking-browser.mjs
+      # Mission 50: real production build with the shipped vercel.json CSP
+      # headers, Chromium (the WebKit run is the auth-webkit job below).
+      - run: npm run test:mission50-csp
+      # Mission 57: same-origin sign-in on the staging host with its own Firebase
+      # project, and previews with sign-in off.
+      - run: npm run test:mission57-staging-auth
       - run: node verification/signed-out-browser.mjs
       - run: node verification/research-browser.mjs
       - run: node verification/semantic-search-cancellation.mjs
@@ -247,6 +290,41 @@ jobs:
           name: browser-evidence
           path: verification/artifacts/
           retention-days: 7
+  # Mission 52B: responsive/RTL/reflow, document loss prevention, dashboard
+  # geometry and low-bandwidth boot measurements. Separate job so the
+  # existing browser job keeps its 40-minute budget and artifacts stay small.
+  mission52b:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --global npm@11.9.0 --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+      - run: npm run prepare:ocr
+      - run: npx playwright install chromium
+      - run: npm run build
+      - run: npm run test:mission52b-responsive
+      - run: npm run test:mission52b-stability
+      - run: npm run test:mission52b-matrix
+      - run: npm run test:mission52b-dashboard
+      - run: npm run test:mission52b-documents
+      - run: npm run test:mission52b-doc-recovery
+      - run: npm run test:mission52b-low-bandwidth
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mission52b-evidence
+          path: |
+            docs/mission52b/evidence/after
+            verification/artifacts/mission52b-documents
+            verification/artifacts/mission52b-doc-recovery
+            verification/artifacts/mission52b-dashboard
+          retention-days: 7
   # Scan reading in the Safari engine. This is desktop WebKit on Linux, not an
   # iPhone: it checks behaviour, never memory limits or speed on a phone.
   scan-webkit:
@@ -264,6 +342,31 @@ jobs:
       - run: npm run prepare:ocr
       - run: npx playwright install --with-deps webkit
       - run: npm run test:mission40-browser
+        env:
+          BROWSER: webkit
+  # Mission 50 Safari-engine authentication: real Firebase SDK and real CSP
+  # against the Auth emulator and the production build in WebKit.
+  auth-webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm install --global npm@11.9.0 --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps webkit
+      - run: npm run test:mission50-csp
+        env:
+          BROWSER: webkit
+      - run: npm run test:mission50-auth
         env:
           BROWSER: webkit
   macos-helper:

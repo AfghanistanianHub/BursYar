@@ -31,7 +31,7 @@ async function withServer({documents,evaluationClock=()=>new Date('2026-12-20T12
   projectId:'demo-bursyar',origin:'http://localhost',documents,catalog,
   quota:{reserve(){throw Error('must not reserve inference');}},
   infer:async()=>{throw Error('no model');},
-  verify:async uid=>({uid,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true}),
+  verify:async uid=>({uid,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}}),
   evaluationClock,diagnose(){}
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -93,7 +93,7 @@ test('B-1: the default server clock fixes the clockless regression without accep
    projectId:'demo-bursyar',origin:'http://localhost',documents,catalog,
    quota:{reserve(){throw Error('must not reserve inference');}},
    infer:async()=>{throw Error('no model');},
-   verify:async uid=>({uid,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true}),
+   verify:async uid=>({uid,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}}),
    diagnose(){}
   };
   // No evaluationClock option: the production default runs.

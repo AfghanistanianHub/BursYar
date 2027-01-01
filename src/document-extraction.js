@@ -25,6 +25,12 @@ const STALLED_READ_MS=120000;
 const MISSED_LINE_COST=8;
 const PREVIEW_WIDTH=1000, LOW_MEMORY_PREVIEW_WIDTH=600;
 const fail=code=>{const error=new Error(code);error.code=code;throw error;};
+const downloadFailed=error=>Object.assign(new Error('extractionUnavailable'),{code:'extractionUnavailable',download:true,cause:error});
+const looksLikeNetworkFailure=error=>{
+ if(!error)return false;
+ if(['NetworkError','AbortError','TimeoutError'].includes(error.name))return true;
+ return /Failed to fetch|dynamically imported module|Importing a module script failed|Loading chunk|Load failed|NetworkError|network error|fake worker/i.test(String(error.message??error));
+};
 const isPdf=bytes=>bytes.length>=5&&bytes[0]===37&&bytes[1]===80&&bytes[2]===68&&bytes[3]===70&&bytes[4]===45;
 const isPng=b=>b.length>=8&&[137,80,78,71,13,10,26,10].every((n,i)=>b[i]===n);
 // Phones may add their own data after a photo, so the end marker is looked for by
@@ -514,7 +520,7 @@ async function readPdf(bytes,pdfLoader,ocrLoader,selection,wait,{pages,onProgres
  let pdf,worker,task,activePage=null,saveMemory=lowMemory;
  try{
   onProgress?.({stage:'open',completed:0,total:0});
-  let lib;try{lib=await wait(()=>pdfLoader());}catch(error){if(error?.code)throw error;fail('extractionUnavailable');}
+  let lib;try{lib=await wait(()=>pdfLoader());}catch(error){if(error?.code)throw error;throw downloadFailed(error);}
   if(!lib?.getDocument||!lib?.GlobalWorkerOptions)fail('extractionUnavailable');
   // Pages decoded through the browser's ImageDecoder stay in its image cache for
   // as long as the tab lives, about 14 MB for each scanned page.
@@ -522,6 +528,7 @@ async function readPdf(bytes,pdfLoader,ocrLoader,selection,wait,{pages,onProgres
   try{pdf=await wait(()=>task.promise,latePdf=>release(latePdf,'destroy'));}
   catch(error){
    if(error?.name==='PasswordException'||error?.constructor?.name==='PasswordException')fail('pdfPasswordProtected');
+   if(looksLikeNetworkFailure(error))throw downloadFailed(error);
    throw error;
   }
   if(!Number.isInteger(pdf.numPages)||pdf.numPages<1||pdf.numPages>MAX_PAGES)fail('pdfPageLimit');
@@ -529,7 +536,7 @@ async function readPdf(bytes,pdfLoader,ocrLoader,selection,wait,{pages,onProgres
   const pageCount=pdf.numPages,total=selected.length;
   onProgress?.({stage:'parse',pageCount,completed:0,total});
   const pagesWithText=[],pageReviews=[];
-  let usedBytes=0,cancelled=false,pageTooLarge=null,unfinishedReason=null;
+  let usedBytes=0,cancelled=false,pageTooLarge=null,unfinishedReason=null,downloadInterrupted=false;
   // Bounded batches keep per-page resources short-lived, let progress paint and
   // give cancellation a turn between groups of pages.
   try{for(let batchStart=0;batchStart<selected.length;batchStart+=BATCH_PAGES){
@@ -648,6 +655,10 @@ async function readPdf(bytes,pdfLoader,ocrLoader,selection,wait,{pages,onProgres
    const textLimit=error?.code==='extractedTextTooLarge';
    if((error?.code!=='extractionUnavailable'&&!textLimit&&!cancelled)||!pagesWithText.some(item=>item.text.trim()))throw error;
    if(textLimit)unfinishedReason=error.code;
+   else if(error?.code==='extractionUnavailable'){
+    unfinishedReason=error.code;
+    downloadInterrupted=error.download===true||looksLikeNetworkFailure(error);
+   }
   }
   // Build the final text and exact character ranges for page-level provenance.
   let text='',cursor=0;const provenance=[];
@@ -665,7 +676,7 @@ async function readPdf(bytes,pdfLoader,ocrLoader,selection,wait,{pages,onProgres
   const safe=safeText(text,MAX_TEXT_BYTES);
   const finished=pagesWithText.map(item=>item.page);
   const unfinishedPages=selected.filter(page=>!finished.includes(page));
-  return {text:safe,pageCount,selectedPages:finished,partial:finished.length<pageCount,provenance,unfinishedPages,unfinishedReason,cancelled,...(review?{review}:{})};
+  return {text:safe,pageCount,selectedPages:finished,partial:finished.length<pageCount,provenance,unfinishedPages,unfinishedReason,cancelled,...(downloadInterrupted?{downloadInterrupted:true}:{}),...(review?{review}:{})};
  }catch(error){if(typeof error?.code==='string')throw error;fail('invalidPdf');}
  finally{await Promise.all([release(activePage,'cleanup'),release(worker,'terminate'),release(pdf??task,'destroy')]);}
 }
@@ -674,7 +685,7 @@ async function readPdf(bytes,pdfLoader,ocrLoader,selection,wait,{pages,onProgres
 // never the selected subset (for example page 8 of 10 for selection "2-4, 8").
 export function progressSummary(detail){
  if(!detail||typeof detail!=='object')return null;
- if(detail.stage==='load')return {stage:'load',page:null,total:null,value:null};
+ if(detail.stage==='load')return {stage:'load',page:null,total:null,value:null,...(detail.retrying?{retrying:true,attempt:detail.attempt,attempts:detail.attempts}:{})};
  if(detail.stage==='open')return {stage:'open',page:null,total:null,value:null};
  if(detail.stage==='parse')return {stage:'parse',page:0,total:Math.max(1,Number.isInteger(detail.pageCount)?detail.pageCount:(detail.total||1)),value:0};
  if(detail.stage==='page'||detail.stage==='render'||detail.stage==='ocr'||detail.stage==='text'){
@@ -721,6 +732,7 @@ export async function extractDocumentText(file,{pdfLoader=()=>import('./pdf-runt
    pageProvenance:{pageCount:result.pageCount,selectedPages:result.selectedPages,partial:result.partial,pages:result.provenance},
    ...(result.unfinishedPages.length?{unfinishedPages:result.unfinishedPages}:{}),
    ...(result.unfinishedReason?{unfinishedReason:result.unfinishedReason}:{}),
+   ...(result.downloadInterrupted?{downloadInterrupted:true}:{}),
    ...(result.cancelled?{cancelled:true}:{}),
    ...(result.review?{review:result.review}:{})
   };

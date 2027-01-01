@@ -99,17 +99,17 @@
     {
       "source": "src/public-beta-copy.js",
       "key": "dashboard.accessNotEnrolledTitle",
-      "en": "This account cannot open private tools",
-      "fa": "این حساب نمی‌تواند ابزارهای خصوصی را باز کند",
-      "ps": "دا حساب شخصي وسیلې نشي پرانیستلای",
+      "en": "Public browsing is still available",
+      "fa": "مرور عمومی همچنان در دسترس است",
+      "ps": "د عامې کتنې امکان لا هم شته",
       "status": "PENDING"
     },
     {
       "source": "src/public-beta-copy.js",
       "key": "dashboard.accessNotEnrolledBody",
-      "en": "BursYar accepts Google accounts and email accounts with a verified address. Sign out and use one of those, or select “Check access again”.",
-      "fa": "بورس‌یار حساب گوگل و حساب ایمیلی با نشانی تأییدشده را می‌پذیرد. خارج شوید و با یکی از آن‌ها وارد شوید، یا «بررسی دوبارهٔ دسترسی» را بزنید.",
-      "ps": "بورس‌یار د ګوګل حساب او د تایید شوې پتې برېښنالیکي حساب مني. ووځئ او له یوه سره یې ننوځئ، یا «لاسرسی بیا وګورئ» وټاکئ.",
+      "en": "BursYar accepts Google accounts and email accounts with a verified address. Sign out and use one of those, or select “Check access again” in the message above.",
+      "fa": "بورس‌یار حساب گوگل و حساب ایمیلی با نشانی تأییدشده را می‌پذیرد. خارج شوید و با یکی از آن‌ها وارد شوید، یا «بررسی دوبارهٔ دسترسی» را در پیام بالا بزنید.",
+      "ps": "بورس‌یار د ګوګل حساب او د تایید شوې پتې برېښنالیکي حساب مني. ووځئ او له یوه سره یې ننوځئ، یا «لاسرسی بیا وګورئ» په پورته پیغام کې وټاکئ.",
       "status": "PENDING"
     },
     {
@@ -139,9 +139,9 @@
     {
       "source": "src/public-beta-copy.js",
       "key": "dashboard.accessUnavailableBody",
-      "en": "The dashboard could not check access for this account. Check your connection, then try again.",
-      "fa": "پیشخوان نتوانست دسترسی این حساب را بررسی کند. اتصال خود را بررسی کنید و دوباره تلاش کنید.",
-      "ps": "ډشبورډ د دې حساب لاسرسی ونه شو کتلای. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
+      "en": "Your access could not be checked right now. Check your connection, then try again.",
+      "fa": "دسترسی شما در حال حاضر بررسی نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.",
+      "ps": "ستاسو لاسرسی اوس ونه شو کتلای. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
       "status": "PENDING"
     },
     {

@@ -15,7 +15,7 @@ const REVIEW='https://bursyar-release-review.onrender.com';
 const projectId='demo-bursyar',origin='http://localhost:5173';
 const user=(uid,extra={})=>({uid,aud:projectId,iss:`https://securetoken.google.com/${projectId}`,email:`${uid}@example.test`,email_verified:true,firebase:{sign_in_provider:'password'},...extra});
 const accounts={
- alice:user('alice'),bob:user('bob',{firebase:{sign_in_provider:'google.com'}}),
+ alice:user('alice'),bob:user('bob',{email_verified:true,firebase:{sign_in_provider:'google.com'}}),
  unverified:user('unverified',{email_verified:false}),
  googleUnverified:user('googleUnverified',{email_verified:false,firebase:{sign_in_provider:'google.com'}}),
  github:user('github',{firebase:{sign_in_provider:'github.com'}}),
@@ -91,7 +91,7 @@ test('public beta over HTTP: access, refusals and account isolation',async()=>{
   // Every private route decides on the server, not only the account probe.
   const routes=[['/api/profile'],['/api/profile/personal'],['/api/documents'],['/api/plans'],['/api/saved-scholarships'],['/api/export'],['/api/erase','DELETE'],['/api/evaluate','POST',{}],['/api/analyze','POST',{}],['/api/source','POST',{}],['/api/verifications'],['/api/qualification'],['/api/language'],['/api/ai-consent','PUT',{}],['/api/privacy/scanner']];
   for(const [path,method,body] of routes){
-   for(const [token,status,code] of [[null,401,'unauthorized'],['disabled',401,'unauthorized'],['foreign',401,'unauthorized'],['anonymous',401,'unauthorized'],['unverified',403,'email_not_verified'],['googleUnverified',403,'email_not_verified'],['github',403,'account_not_enrolled'],['noEmail',403,'account_not_enrolled']]){
+   for(const [token,status,code] of [[null,401,'unauthorized'],['disabled',401,'unauthorized'],['foreign',401,'unauthorized'],['anonymous',401,'unauthorized'],['unverified',403,'email_not_verified'],['googleUnverified',403,'email_not_verified'],['github',401,'unauthorized'],['noEmail',403,'account_not_enrolled']]){
     const response=await call(token,path,method,body);
     assert.equal(response.status,status,`${token} ${method??'GET'} ${path}`);
     assert.equal((await response.json()).code,code,`${token} ${path}`);

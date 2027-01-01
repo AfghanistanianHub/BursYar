@@ -1,0 +1,66 @@
+{
+  "mission": "52B",
+  "date": "2026-12-28T08:39:21.033Z",
+  "browser": "chromium",
+  "checks": 8,
+  "pass": true,
+  "report": [
+    {
+      "language": "en",
+      "width": 320,
+      "height": 800,
+      "headings": [
+        "Status document evidence: Applicants who hold a deferred graduate offer are no…",
+        "Status document evidence: Current students who will continue to study for the…"
+      ],
+      "expectedDeadline": "Jan 31, 2027",
+      "longEmailWraps": true,
+      "smallTextOffenders": 0,
+      "touchTargetOffenders": 0,
+      "savedTitleIsolated": true
+    },
+    {
+      "language": "fa",
+      "width": 320,
+      "height": 800,
+      "headings": [
+        "شواهد سند وضعیت: Applicants who hold a deferred graduate offer are no…",
+        "شواهد سند وضعیت: Current students who will continue to study for the…"
+      ],
+      "expectedDeadline": "۱۱ دلو ۱۴۰۵",
+      "longEmailWraps": true,
+      "smallTextOffenders": 0,
+      "touchTargetOffenders": 0,
+      "savedTitleIsolated": true
+    },
+    {
+      "language": "ps",
+      "width": 320,
+      "height": 800,
+      "headings": [
+        "د حالت سند شواهد: Applicants who hold a deferred graduate offer are no…",
+        "د حالت سند شواهد: Current students who will continue to study for the…"
+      ],
+      "expectedDeadline": "۱۱ سلواغه ۱۴۰۵",
+      "longEmailWraps": true,
+      "smallTextOffenders": 0,
+      "touchTargetOffenders": 0,
+      "savedTitleIsolated": true
+    },
+    {
+      "language": "fa",
+      "width": 1280,
+      "height": 900,
+      "headings": [
+        "شواهد سند وضعیت: Applicants who hold a deferred graduate offer are no…",
+        "شواهد سند وضعیت: Current students who will continue to study for the…"
+      ],
+      "expectedDeadline": "۱۱ دلو ۱۴۰۵",
+      "longEmailWraps": true,
+      "smallTextOffenders": 0,
+      "touchTargetOffenders": 0,
+      "savedTitleIsolated": true
+    }
+  ],
+  "errors": []
+}

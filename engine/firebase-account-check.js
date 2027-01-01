@@ -29,6 +29,16 @@ export function createFirebaseAccountCheck({projectId,webApiKey,fetchImpl=fetch,
    if(!Array.isArray(result?.users)||result.users.length!==1)reject('lookup_account_count');
    const account=result.users[0];
    if(!account||account.localId!==claims.uid||(account.disabled!==undefined&&account.disabled!==false)||account.tenantId)reject('lookup_account_state');
+   // Active-provider validation (A49-09). A refresh token can outlive the
+   // provider that issued it: when an unverified password account is merged
+   // into Google, Firebase accepts the old password session and even reports
+   // email_verified:true, while the account's active providers list only
+   // google.com. Require the token's sign-in provider to still be an active
+   // provider of this exact account.
+   const signInProvider=claims.firebase?.sign_in_provider;
+   if(typeof signInProvider!=='string'||!signInProvider)reject('lookup_provider_claim');
+   const activeProviders=Array.isArray(account.providerUserInfo)?account.providerUserInfo.map(entry=>entry?.providerId).filter(provider=>typeof provider==='string'):[];
+   if(!activeProviders.includes(signInProvider))reject('lookup_provider_mismatch');
    if(typeof account.validSince!=='string'||!/^\d+$/.test(account.validSince))reject('lookup_revocation_metadata');
    const validSince=Number(account.validSince);
    if(!Number.isSafeInteger(validSince)||validSince<0||claims.auth_time<validSince)reject('lookup_revoked');

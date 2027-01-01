@@ -82,7 +82,7 @@ test('remote adapter refuses family scope and configuration ambiguity',async()=>
  assert.equal(await createDocumentStorage({}),null);
 });
 test('HTTP gateway awaits remote operations, exports atomically and denies anonymous users',async()=>{
- const docs=store(database());const server=createInferenceServer({documents:docs,verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true}),projectId:'demo-bursyar',origin:'http://localhost',quota:{reserve(){throw Error();}},infer:async()=>{throw Error('no model');}});
+ const docs=store(database());const server=createInferenceServer({documents:docs,verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}}),projectId:'demo-bursyar',origin:'http://localhost',quota:{reserve(){throw Error();}},infer:async()=>{throw Error('no model');}});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const base=`http://127.0.0.1:${server.address().port}`;
  const request=(path,method='GET',body,token='alice')=>fetch(base+path,{method,headers:{origin:'http://localhost',...(token?{authorization:`Bearer ${token}`}:{}) ,'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
  try{
