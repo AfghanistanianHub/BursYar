@@ -1,3 +1,4 @@
+import {appendUkStudyVisaNotice} from './visa-guidance.js';
 // The management surface of one application record.
 //
 // Everything here is the student's own bookkeeping: a deadline copied from the
@@ -481,6 +482,7 @@ export function renderPlanManagement(container, entry, options) {
  wrapper.className = 'dashboard-plan-manage';
  const conflict = conflictBlock(record, options);
  if (conflict) wrapper.append(conflict);
+ appendUkStudyVisaNotice(wrapper,record.scholarshipId,options.language);
  wrapper.append(
   statusSelect(record, options),
   deadlineBlock(record, options),
