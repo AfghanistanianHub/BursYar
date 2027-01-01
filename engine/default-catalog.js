@@ -63,10 +63,10 @@ export const reviewedExpansion = [
   sourceUrl:'https://www.cambridgetrust.org/scholarship/jameel-education-foundation-cambridge-scholarship/',
   sourceText:jameelText,sourceDigest:createHash('sha256').update(jameelText).digest('hex'),coverageComplete:false,
   // Re-read live 2026-12-31: still offered to PhD applicants from Afghanistan,
-  // who must apply by their course's funding deadline. The last one Cambridge
-  // prints for 2027/28 is 6 January 2027, 23:59 GMT. After it the round is
-  // closed, not merely due for another reading, so it is not extended.
-  opportunityEndsAt:'2027-01-07T00:00:00Z',
+  // who must apply by their course's funding deadline. Cambridge's main
+  // funding deadline is 6 January 2027, 23:59 GMT, but funder/course-specific
+  // deadlines may differ. Do not infer a universal closing date. Keep the
+  // conservative review expiry; the opportunity itself is not proven closed.
   review:{...reviewUntil('2027-01-07T00:00:00Z'),reconfirmedAt:'2026-12-31'},
   rules:[{id:'jameel-phd-and-country',type:'manual_review',sourceExcerpt:jameelText}]
  }
