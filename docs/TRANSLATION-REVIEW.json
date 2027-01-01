@@ -4764,6 +4764,24 @@
       "ps": "د برتانیا د ویزې رسمي لارښود",
       "status": "PENDING",
       "addedInMission58": true
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "emailHintSignIn",
+      "en": "Use your email and password. Choose “Forgot your password?” for a reset link.",
+      "fa": "با ایمیل و رمز عبور وارد شوید. برای پیوند بازیابی، «رمز عبور را فراموش کرده‌اید؟» را بزنید.",
+      "ps": "په برېښنالیک او پټنوم ننوځئ. د بیا جوړولو لینک لپاره «پټنوم مو هېر شوی؟» وټاکئ.",
+      "status": "PENDING",
+      "addedInMission59": true
+    },
+    {
+      "source": "src/auth-copy.js",
+      "key": "emailHintCreate",
+      "en": "Choose a password. After creating your account, check your email for a verification link.",
+      "fa": "رمز عبور بسازید. پس از ساخت حساب، ایمیل خود را برای پیوند تأیید بررسی کنید.",
+      "ps": "پټنوم جوړ کړئ. د حساب له جوړولو وروسته په خپل برېښنالیک کې د تایید لینک وګورئ.",
+      "status": "PENDING",
+      "addedInMission59": true
     }
   ],
   "checks": [
