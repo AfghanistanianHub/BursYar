@@ -1,0 +1,11 @@
+# Mission 60 — local Studio integration candidate
+Base: staging 0807678968b592a98cfd465dc39b742af62e9766.
+Studio source: #204 fded32c3aafd83a4de9f270a9a76c66bfdbe5848 (includes #199 and #201).
+
+This is a **draft** local/emulator integration, not hosted Studio approval or a V4 release. Production and main are not targets. The Studio staging manifest remains unapproved and empty.
+- Reuse all 77 textual Studio source, test and legacy documentation files. Old screenshots and generated evidence remain available on #204; not replayed into this candidate. Legacy documentation describes its original snapshot; this report supersedes its integration references.
+- Preserve the exact staging public application, auth, research catalog, previous mission tests, and web CI. Add only Studio dependencies and scripts, deny-all Storage rules and loopback Storage emulator config, and a dedicated local Studio CI workflow.
+- Regenerated lockfile from current staging with npm 11.21.3. 872 lock entries before and after; no package version or integrity changed. The sole non-root entry change is canvas becoming a direct rather than optional dependency. npm ci --ignore-scripts succeeded; production and full npm audit each report zero vulnerabilities.
+- 44 local Studio Node tests passed (43 unchanged, plus page preview target regression). Studio Vite build succeeded. Exhaustive in-memory applyText test covered 589 registered IDs in each locale with no incorrect target. Local shared code snapshot uses 16 exact files from current staging, not a complete checkout; full public regression, browser and emulator evidence must come from CI.
+- Fixed local review edition page-text mapping: navigation no longer relabels a destination, footer updates the tagline without destroying footer/privacy links, home targets the hero lead explicitly. The new DOM browser check is required in CI; local Chromium executable unavailable and Playwright download blocked.
+- Remaining risks: actual rendered full theme coverage, browser matrix/Audit route, live hosted auth, privileged WebAuthn verifier, immutable external audit, and hosted recovery/abuse tests remain outstanding. Do not approve hosting or merge on local tests alone. No live data/credentials used.
