@@ -5,6 +5,7 @@
 // Engine: BROWSER=webkit (default chromium). WebKit on a desktop is not a phone.
 import playwright, {expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import {analyzeFromTop} from './axe-from-top.mjs';
 import {createServer} from 'vite';
 import {mkdtempSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
@@ -87,7 +88,7 @@ async function open(user, language = 'en', {fault, session, viewport = {width: 1
       return documents.get(user, documents.list(user).at(-1).id);
     },
     async axe(selector) {
-      const result = await new AxeBuilder({page}).include(selector).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+      const result = await analyzeFromTop(page, new AxeBuilder({page}).include(selector).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']));
       expect(result.violations.map(item => `${item.id}: ${item.nodes.map(node => node.target).join(', ')}`), `accessibility of ${selector} (${language})`).toEqual([]);
     }
   };

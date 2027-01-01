@@ -4,6 +4,7 @@ import {createSourceFetcher,SourceFailure} from '../engine/source-fetch.js';
 import {normalizeEvidence} from '../engine/evidence.js';
 import {chromium,expect,webkit} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import {analyzeFromTop} from './axe-from-top.mjs';
 import {createServer} from 'vite';
 import {mkdirSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -350,7 +351,7 @@ try {
   await page.locator('#language').selectOption(language==='en'?'fa':'en');await expect(page.locator('.criterion')).toBeVisible();await page.locator('#language').selectOption(language);await expect(page.locator('.criterion')).toBeVisible();await expect(page.locator('[name=transcripts]')).toHaveValue('unavailable');expect(calls).toBe(1);
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);if(overflow)console.log(JSON.stringify({language,width,scrollMetrics:await page.evaluate(()=>({viewport:innerWidth,root:document.documentElement.scrollWidth,body:document.body.scrollWidth,internal:[...document.querySelectorAll('body *')].filter(el=>el.clientWidth>0&&el.scrollWidth>el.clientWidth+2).map(el=>({id:el.id,class:String(el.className),client:el.clientWidth,scroll:el.scrollWidth,overflow:getComputedStyle(el).overflowX})).slice(0,30)})),overflowElements:await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth+1||el.getBoundingClientRect().left< -1).map(el=>({tag:el.tagName,id:el.id,class:el.className,width:el.getBoundingClientRect().width})).slice(0,20))}));expect(overflow).toBe(false);
   phase('analyze-flow');
-  const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+  const axe=await analyzeFromTop(page, new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']));
   phase('axe-main');
   report.cases.push({language,width,overflow,accessibilityViolations:axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length}))});
   expect(axe.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))).toEqual([]);
@@ -413,7 +414,7 @@ try {
    await page.locator('.source-inventory summary').click();await expect(page.locator('.source-inventory')).toContainText(continuing);
    await page.locator('.scenarios summary').click();await page.locator('#exclusion-simulate').click();await expect(page.locator('#exclusion-future')).toHaveAttribute('data-status','unknown');await expect(page.locator('#profile-form [name=deferredOffer]')).toHaveValue('true');
    await page.locator('#language').selectOption(language==='en'?'fa':'en');await expect(page.locator('#eligibility-result')).toHaveAttribute('data-status','not_met');await expect(page.locator('#exclusion-future')).toHaveAttribute('data-status','unknown');await page.locator('#language').selectOption(language);
-   const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();expect(axe.violations).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
+   const axe=await analyzeFromTop(page, new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']));expect(axe.violations).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
    await page.screenshot({path:`verification/artifacts/${language}-oxford-profile-390.png`,fullPage:true});
   }
   // URL-only retrieval uses the real gateway/extractor with an offline transport fixture.
@@ -439,7 +440,7 @@ try {
   await expect(page.locator('#source-status')).toContainText({en:'does not let BursYar',fa:'اجازهٔ خواندن',ps:'لوستلو اجازه'}[language]);
   await expect(page.locator('#source-url')).toHaveValue('https://university.example/blocked');
   await expect(page.locator('#source-status')).not.toContainText(/403|HTTP|Cloudflare/);
-  const recoveryAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();expect(recoveryAxe.violations).toEqual([]);
+  const recoveryAxe=await analyzeFromTop(page, new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']));expect(recoveryAxe.violations).toEqual([]);
    if(timing){
     const contrast=recoveryAxe.passes.find(rule=>rule.id==='color-contrast');
     const sourceButtons=contrast?.nodes.filter(node=>node.target.some(target=>['#fetch-source','#manual-source'].includes(target)));
@@ -466,7 +467,7 @@ try {
   }
   // Consent toggles change both foreground and background. Avoid low-contrast interpolated colors.
   expect(await page.locator('#analysis-consent > .primary-link[type="submit"]').evaluate(el=>getComputedStyle(el).transitionProperty)).toBe('none');
-  const importedAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();expect(importedAxe.violations).toEqual([]);
+  const importedAxe=await analyzeFromTop(page, new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']));expect(importedAxe.violations).toEqual([]);
   if(width===390)await page.screenshot({path:`verification/artifacts/${language}-supplied-source-390.png`,fullPage:true});
   report.recoveryCases=(report.recoveryCases??0)+1;
   report.sourcePreviewCases=(report.sourcePreviewCases??0)+1;
@@ -494,7 +495,7 @@ try {
    await expect(page.locator('.local-workflow [role=note]')).toHaveCount(0);
   }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
-  expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([]);
+  expect((await analyzeFromTop(page, new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']))).violations).toEqual([]);
   report.localCases=(report.localCases??0)+1;
   await page.screenshot({path:`verification/artifacts/${language}-local-${width}.png`,fullPage:true});
   if (width === 390) {
