@@ -1006,10 +1006,18 @@ export function mountDocuments(root,language='en'){
   if(!newText.trim()){manualError.textContent=t.reviewManualEmpty;manualText.focus();return;}
   if(manualSavedDoc){
    const doc=manualSavedDoc,page=manualPageNumber;closeManualPageDialog();
+   let failed=false;
    void busy(async()=>{
-    const updated=await api('/api/documents/'+encodeURIComponent(doc.id)+'/page','POST',{page,text:newText});
+    let updated;
+    try{updated=await api('/api/documents/'+encodeURIComponent(doc.id)+'/page','POST',{page,text:newText});}
+    catch(error){failed=error?.code!=='notFoundError';throw error;}
     if(current?.id===doc.id){current=updated;readerInitialPage=page;show(updated);content.querySelector('#document-reader-heading')?.focus?.({preventScroll:true});}
     await refreshLibrary();
+   }).then(()=>{
+    // Saving failed: reopen the editor with what the student typed.
+    if(!failed||mountEpoch!==identityEpoch||!section.isConnected||current?.id!==doc.id)return;
+    content.querySelector('[data-action="edit-reader-page"]')?.focus?.({preventScroll:true});
+    openSavedPageDialog(doc,{page,text:newText});manualError.textContent=status.textContent;
    });
    return;
   }

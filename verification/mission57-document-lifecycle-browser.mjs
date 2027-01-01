@@ -214,6 +214,19 @@ for (const language of ['en', 'fa', 'ps']) {
   check(documents.list(uid).length === 1 && state.posts[0].requestId === state.posts[1].requestId, `${name}: the retry does not make a copy`);
   check(await state.cards.count() === 1, `${name}: the retry shows the saved document`);
   const [first] = documents.list(uid);
+  // A page the student typed is not lost when saving it fails.
+  const editPage = page.locator('[data-action=edit-reader-page]'), pageDialog = page.locator('.document-manual-dialog'), typed = 'Degree: master\nGPA: 3.7/4';
+  if (!await editPage.count()) { await state.cards.first().locator('[data-action=open-document-item]').click(); await state.idle(); }
+  await editPage.click(); await pageDialog.locator('textarea').fill(typed);
+  state.intercept = async ({method, pathname}) => method === 'POST' && pathname.endsWith('/page') ? 'abort' : null;
+  await pageDialog.locator('button.primary-link').click(); await state.idle(); await page.waitForTimeout(100);
+  check(await pageDialog.isVisible() && await pageDialog.locator('textarea').inputValue() === typed, `${name}: a typed page is still there when saving fails`);
+  check(await pageDialog.isVisible() && /\S/.test(await pageDialog.locator('[role=status]').textContent()), `${name}: the page editor says that saving failed`);
+  state.intercept = null;
+  if (!await pageDialog.isVisible()) { await editPage.click(); await pageDialog.locator('textarea').fill(typed); }
+  await axe(state, '.document-manual-dialog', name);
+  await pageDialog.locator('button.primary-link').click(); await state.idle();
+  check(!await pageDialog.isVisible() && documents.get(uid, first.id).text === typed, `${name}: saving again stores the typed page`);
   // Gap 2: the document is deleted, but the profile cannot be read afterwards.
   state.intercept = async ({method, pathname}) => method === 'GET' && pathname === '/api/profile' ? {status: 503, contentType: 'application/json', body: '{}'} : null;
   await state.cards.first().locator('[data-action=delete-document-item]').click(); await remove(state); state.intercept = null;
