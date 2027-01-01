@@ -1,0 +1,350 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "library-empty-state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ocr-language-sent-1page",
+      "ok": true,
+      "detail": "{\"name\":\"one-page.pdf\",\"ocrLanguage\":\"eng\",\"pages\":\"\",\"mode\":\"standard\"}"
+    },
+    {
+      "name": "preview-1page-tabs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "preview-1page-original",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "server-1page-metadata",
+      "ok": true,
+      "detail": "{\"id\":\"66fe914a-3a7a-40ea-a882-0e148f00893e\",\"title\":\"Page 1: synthetic record 1\",\"uploadedAt\":\"2026-12-28T08:52:58.691Z\",\"reviewed\":false,\"consistency\":\"not_assessed\",\"authenticity\":\"not_verified\",\"duplicateOf\":null,\"pageCount\":1,\"selectedPages\":1,\"unreadablePages\":[],\"ocrLanguage\":\"eng\"}"
+    },
+    {
+      "name": "library-card-actions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reader-1page-numbering",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "preview-19page-tabs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "preview-19page-unreadable-warning",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page-reprocess-is-page-specific",
+      "ok": true,
+      "detail": "{\"name\":\"nineteen.pdf\",\"ocrLanguage\":\"mixed\",\"pages\":\"2\",\"mode\":\"high\"}"
+    },
+    {
+      "name": "manual-dialog-single-preview-textarea",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "server-19page-provenance",
+      "ok": true,
+      "detail": "{\"pages\":19,\"language\":\"mixed\"}"
+    },
+    {
+      "name": "manual-transcription-provenance",
+      "ok": true,
+      "detail": "{\"page\":3,\"method\":\"ocr\",\"chars\":31,\"start\":67,\"end\":98,\"status\":\"review\",\"warnings\":[\"manual_transcription\"]}"
+    },
+    {
+      "name": "reader-19page-select-options",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reader-19page-numbering",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reader-19page-original-preview",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reader-saved-page-edit-text",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reader-saved-page-edit-persisted",
+      "ok": true,
+      "detail": "{\"page\":3,\"method\":\"ocr\",\"chars\":43,\"start\":67,\"end\":110,\"status\":\"review\",\"warnings\":[\"manual_transcription\"]}"
+    },
+    {
+      "name": "reader-saved-page-edit-focus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reader-zoom-enlargement",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reader-fullscreen-toggle",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "preview-50page-tabs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "server-50page-metadata",
+      "ok": true,
+      "detail": "{\"id\":\"540c32db-3996-43cb-af0a-f2f05556a78a\",\"title\":\"Page 1: synthetic record 1\",\"uploadedAt\":\"2026-12-28T08:53:01.022Z\",\"reviewed\":false,\"consistency\":\"not_assessed\",\"authenticity\":\"not_verified\",\"duplicateOf\":null,\"pageCount\":50,\"selectedPages\":50,\"unreadablePages\":[],\"ocrLanguage\":\"fas\"}"
+    },
+    {
+      "name": "reader-50page-select",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "server-image-method",
+      "ok": true,
+      "detail": "local_image_ocr"
+    },
+    {
+      "name": "server-image-ocr-language",
+      "ok": true,
+      "detail": "{\"pageCount\":1,\"ocrLanguage\":\"pus\"}"
+    },
+    {
+      "name": "reader-image-single-page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reviewed-fact-applied",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "delete-dialog-identifies-document",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "delete-cancel-preserves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "delete-dialog-focus-trap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "delete-escape-preserves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manual-declaration-restored",
+      "ok": true,
+      "detail": "{\"value\":\"master\",\"origin\":\"user_declared\",\"verificationStatus\":\"not_verified\",\"reviewStatus\":\"confirmed_by_user\",\"claimIds\":[]}"
+    },
+    {
+      "name": "delete-confirm-moves-focus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "stale-library-sync-does-not-readd",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "second-doc-newer-fact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "other-document-evidence-preserved",
+      "ok": true,
+      "detail": "{\"value\":\"bachelor\",\"origin\":\"document_extracted\",\"claimIds\":[\"64f42a91-9f83-4c19-902e-e83ba5d3a8cd-0\"],\"verificationStatus\":\"not_verified\",\"sourceDocumentId\":\"64f42a91-9f83-4c19-902e-e83ba5d3a8cd\",\"reviewStatus\":\"accepted_by_user\"}"
+    },
+    {
+      "name": "refresh-persistence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sign-out-in-persistence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "lost-response-committed-once",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deleted-before-stale-retry",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "stale-retry-cannot-resurrect",
+      "ok": true,
+      "detail": "This record changed or cannot be reviewed. Refresh the document list and open it again."
+    },
+    {
+      "name": "en-card-action-visible-open-document-item",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en-card-action-visible-review-document-item",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en-card-action-visible-delete-document-item",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en-direction",
+      "ok": true,
+      "detail": "dir=ltr"
+    },
+    {
+      "name": "en-mixed-language-provenance",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en-unreadable-page-flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en-delete-dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en-desktop-no-overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en-mobile-no-overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fa-card-action-visible-open-document-item",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fa-card-action-visible-review-document-item",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fa-card-action-visible-delete-document-item",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fa-direction",
+      "ok": true,
+      "detail": "dir=rtl"
+    },
+    {
+      "name": "fa-mixed-language-provenance",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fa-unreadable-page-flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fa-delete-dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fa-desktop-no-overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fa-mobile-no-overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ps-card-action-visible-open-document-item",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ps-card-action-visible-review-document-item",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ps-card-action-visible-delete-document-item",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ps-direction",
+      "ok": true,
+      "detail": "dir=rtl"
+    },
+    {
+      "name": "ps-mixed-language-provenance",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ps-unreadable-page-flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ps-delete-dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ps-desktop-no-overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ps-mobile-no-overflow",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

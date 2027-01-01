@@ -1,0 +1,99 @@
+{
+ "case": "1 staging, settings of today, CSP live now (1efeef9)",
+ "sessionResolvedMs": 829,
+ "popupOpened": true,
+ "handlerRan": true,
+ "afterMs": 341,
+ "message": null,
+ "helperRequests": [
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/iframe",
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/iframe.js",
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/handler",
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/experiments.js",
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/handler.js"
+ ],
+ "csp": []
+}
+{
+ "case": "7 production same-origin, helper pages exempt from app CSP",
+ "sessionResolvedMs": 866,
+ "popupOpened": true,
+ "handlerRan": true,
+ "afterMs": 343,
+ "message": null,
+ "helperRequests": [
+  "bursyar.vercel.app/__/auth/iframe",
+  "bursyar.vercel.app/__/auth/iframe.js",
+  "bursyar.vercel.app/__/auth/handler",
+  "bursyar.vercel.app/__/auth/experiments.js",
+  "bursyar.vercel.app/__/auth/handler.js"
+ ],
+ "csp": []
+}
+{
+ "case": "3 staging PHONE, settings of today, CSP live now",
+ "sessionResolvedMs": 969,
+ "popupOpened": true,
+ "handlerRan": true,
+ "afterMs": 413,
+ "message": null,
+ "helperRequests": [
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/iframe",
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/iframe.js",
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/handler",
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/experiments.js",
+  "afghanistanian-scholarships.firebaseapp.com/__/auth/handler.js"
+ ],
+ "csp": []
+}
+{
+ "case": "2 staging, settings of today, candidate CSP",
+ "sessionResolvedMs": 799,
+ "popupOpened": false,
+ "handlerRan": false,
+ "afterMs": 5267,
+ "message": "Google sign-in could not finish. Please try again.",
+ "helperRequests": [],
+ "csp": [
+  "Framing 'https://afghanistanian-scholarships.firebaseapp.com/' violates the following Content Security Policy directive: \"frame-src 'self' https://accounts.google.com\". The request has been blocked. "
+ ]
+}
+{
+ "case": "6 production same-origin, candidate CSP also on helper pages",
+ "sessionResolvedMs": 957,
+ "popupOpened": false,
+ "handlerRan": false,
+ "afterMs": 5143,
+ "message": "Google sign-in could not finish. Please try again.",
+ "helperRequests": [
+  "bursyar.vercel.app/__/auth/iframe",
+  "bursyar.vercel.app/__/auth/iframe.js"
+ ],
+ "csp": [
+  "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com'. Either the 'unsafe-inline' keyword, a hash ('sha256-+lo0pHKNV"
+ ]
+}
+{
+ "case": "5 production, variables of today, candidate CSP",
+ "sessionResolvedMs": 935,
+ "popupOpened": false,
+ "handlerRan": false,
+ "afterMs": 5161,
+ "message": "Google sign-in could not finish. Please try again.",
+ "helperRequests": [],
+ "csp": [
+  "Framing 'https://afghanistanian-scholarships.firebaseapp.com/' violates the following Content Security Policy directive: \"frame-src 'self' https://accounts.google.com\". The request has been blocked. "
+ ]
+}
+{
+ "case": "4 staging PHONE, settings of today, candidate CSP",
+ "sessionResolvedMs": 5836,
+ "popupOpened": false,
+ "handlerRan": false,
+ "afterMs": 5117,
+ "message": "Google sign-in could not finish. Please try again.",
+ "helperRequests": [],
+ "csp": [
+  "Framing 'https://afghanistanian-scholarships.firebaseapp.com/' violates the following Content Security Policy directive: \"frame-src 'self' https://accounts.google.com\". The request has been blocked. "
+ ]
+}

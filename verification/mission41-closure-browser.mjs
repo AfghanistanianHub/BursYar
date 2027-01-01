@@ -51,7 +51,7 @@ function syntheticPagePng(width = 900, height = 1200) {
 const copy = {
   en: {reviewEnlarge: 'Enlarge original page', reviewEnlargeTitle: 'Original page enlarged', reviewPreviewNote: 'Original page preview stays in this browser tab only. It is not uploaded or saved.'},
   fa: {reviewEnlarge: 'بزرگ‌کردن صفحهٔ اصلی', reviewEnlargeTitle: 'صفحهٔ اصلی بزرگ‌شده', reviewPreviewNote: 'پیش‌نمایش صفحهٔ اصلی فقط در همین زبانهٔ مرورگر می‌ماند و بارگذاری یا ذخیره نمی‌شود.'},
-  ps: {reviewEnlarge: 'اصلي پاڼه لویول', reviewEnlargeTitle: 'اصلي پاڼه لویه شوې', reviewPreviewNote: 'د اصلي پاڼې مخکتنه یوازې په همدې براوزر کړکۍ کې پاتې کېږي؛ نه پورته کېږي او نه ساتل کېږي.'}
+  ps: {reviewEnlarge: 'اصلي پاڼه لویول', reviewEnlargeTitle: 'اصلي پاڼه لویه شوې', reviewPreviewNote: 'د اصلي پاڼې مخکتنه یوازې په همدې براوزر ټب کې پاتې کېږي؛ نه پورته کېږي او نه ساتل کېږي.'}
 };
 const pagePng = syntheticPagePng();
 const extractionMock = `
@@ -73,7 +73,7 @@ export async function extractDocumentText(file,options={}){
    {page:2,method:'ocr',confidence:95,lowConfidenceLines:[],warnings:[],preprocessing:[],orientationDegrees:0,pageType:'certificate',chosenPsm:'default',attempts:[{psm:'default',confidence:95,chars:p2.length}],status:'ok',preview:png}
   ],warnings:[],retries:1}};
 }`;
-const authMock = user => `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{}};export async function getInferenceToken(){return ${JSON.stringify(user)};}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:"pilot"};}`;
+const authMock = user => `export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{}};export async function getInferenceToken(){return ${JSON.stringify(user)};}export function keepSignedIn(){return false;};export function setKeepSignedIn(){};export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export function identityEndsSession(){return false;} export async function getAccountCapability(){return {authenticated:true,enrolled:true,enrollment:"pilot"};}`;
 
 const vite = await createServer({server: {host: '127.0.0.1', port: 0}, logLevel: 'silent'});
 await vite.listen();
@@ -84,7 +84,7 @@ const api = createInferenceServer({
   projectId: 'demo-bursyar', origin, documents,
   quota: {reserve() { throw Error('No inference allowed'); }},
   infer: async () => { throw Error('No inference allowed'); },
-  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true})
+  verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true, email_verified: true, firebase: {sign_in_provider: 'google.com'}})
 });
 await new Promise(resolve => api.listen(0, '127.0.0.1', resolve));
 const apiOrigin = 'http://127.0.0.1:' + api.address().port;

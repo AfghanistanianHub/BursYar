@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as account from '../engine/firebase-account-check.js';
 const projectId='demo-bursyar';
-const claims={uid:'one',sub:'one',aud:projectId,iss:`https://securetoken.google.com/${projectId}`,auth_time:2000};
+const claims={uid:'one',sub:'one',aud:projectId,iss:`https://securetoken.google.com/${projectId}`,auth_time:2000,firebase:{sign_in_provider:'google.com'}};
 const options={projectId,webApiKey:'public-web-api-key'};
-const user={localId:'one',validSince:'1000',disabled:false};
+const user={localId:'one',validSince:'1000',disabled:false,providerUserInfo:[{providerId:'google.com'}]};
 
 test('account checker accepts a fresh matching account using token POST to fixed Google endpoint',async()=>{
  let call;const check=account.createFirebaseAccountCheck({...options,fetchImpl:async(url,request)=>{call={url,request};return Response.json({users:[user]});}});
@@ -30,6 +30,20 @@ test('project, uid, tenant and auth-time evidence are validated before any outgo
  let calls=0;const check=account.createFirebaseAccountCheck({...options,fetchImpl:async()=>{calls++;return Response.json({users:[user]});}});
  for(const patch of [{aud:'other'},{iss:'https://evil.example'},{sub:'other'},{uid:''},{auth_time:null},{auth_time:NaN},{auth_time:-1},{auth_time:1.1},{firebase:{tenant:'other'}}])await assert.rejects(check('TOKEN',{...claims,...patch}));
  assert.equal(calls,0);
+});
+test('active provider validation rejects a session whose provider was removed or merged',async()=>{
+ const passwordClaims={...claims,firebase:{sign_in_provider:'password'}};
+ const passwordAccount={...user,providerUserInfo:[{providerId:'password'}]};
+ const ok=account.createFirebaseAccountCheck({...options,fetchImpl:async()=>Response.json({users:[passwordAccount]})});
+ await ok('TOKEN',passwordClaims);
+ // Regression A49-09 X5: an unverified password account merged into Google.
+ const merged=account.createFirebaseAccountCheck({...options,fetchImpl:async()=>Response.json({users:[{...user,providerUserInfo:[{providerId:'google.com'}]}]})});
+ await assert.rejects(merged('TOKEN',passwordClaims),/^Error: Unauthorized$/);
+ const noProviderList=account.createFirebaseAccountCheck({...options,fetchImpl:async()=>Response.json({users:[{...user,providerUserInfo:[]}]})});
+ await assert.rejects(noProviderList('TOKEN',claims),/^Error: Unauthorized$/);
+ const noClaim=account.createFirebaseAccountCheck({...options,fetchImpl:async()=>Response.json({users:[user]})});
+ const {firebase,...claimless}=claims;
+ await assert.rejects(noClaim('TOKEN',claimless),/^Error: Unauthorized$/);
 });
 test('unknown disabled flag is the documented default enabled value',async()=>{
  const {disabled,...enabled}=user;const check=account.createFirebaseAccountCheck({...options,fetchImpl:async()=>Response.json({users:[enabled]})});await check('TOKEN',claims);

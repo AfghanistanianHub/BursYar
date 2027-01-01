@@ -1,0 +1,5762 @@
+{
+  "mission": "52B-final",
+  "browser": "firefox",
+  "date": "2026-12-28T08:25:12.193Z",
+  "base": "http://127.0.0.1:5173",
+  "widths": [
+    320,
+    360,
+    390,
+    430,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "languages": [
+    "en",
+    "fa",
+    "ps"
+  ],
+  "total": 819,
+  "passed": 819,
+  "failed": 0,
+  "combos": 24,
+  "durationMs": 243982,
+  "checks": [
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":320,\"top\":160,\"bottom\":900,\"width\":320,\"height\":740},\"vw\":320,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":0,\"right\":320,\"top\":160,\"bottom\":900,\"width\":320,\"height\":740}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":22}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=22"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "sign-in dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "sign-in dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":519.25,\"password\":600.25,\"names\":700.5499877929688,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":519.25,\"password\":600.25,\"names\":700.5499877929688,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "create dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "create dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":320,\"top\":408.29998779296875,\"bottom\":900,\"width\":320,\"height\":491.70001220703125},\"vw\":320,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "recovery dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "recovery dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\"}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nUnknown: evidence missing or unconfirmed\nStatus document evidence: Applic"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"Status document evidence: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"Status document evidence: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":289,\"left\":31,\"width\":320}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "Jan 31, 2027 vs Jan 31, 2027"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "dashboard touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":286.46665954589844,\"width\":320}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":51.100006103515625,\"left\":12,\"right\":182.6666717529297,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":360,\"top\":160,\"bottom\":900,\"width\":360,\"height\":740},\"vw\":360,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":0,\"right\":360,\"top\":160,\"bottom\":900,\"width\":360,\"height\":740}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":22}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=22"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "sign-in dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "sign-in dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":505.25,\"password\":586.25,\"names\":686.5499877929688,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":505.25,\"password\":586.25,\"names\":686.5499877929688,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "create dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "create dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":360,\"top\":408.29998779296875,\"bottom\":900,\"width\":360,\"height\":491.70001220703125},\"vw\":360,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "recovery dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "recovery dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\"}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nUnknown: evidence missing or unconfirmed\nStatus document evidence: Applic"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"Status document evidence: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"Status document evidence: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":329,\"left\":31,\"width\":360}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "Jan 31, 2027 vs Jan 31, 2027"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "dashboard touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":323.4666748046875,\"width\":360}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":51.100006103515625,\"left\":12,\"right\":182.6666717529297,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":390,\"top\":160,\"bottom\":900,\"width\":390,\"height\":740},\"vw\":390,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":0,\"right\":390,\"top\":160,\"bottom\":900,\"width\":390,\"height\":740}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":22}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=22"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "sign-in dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "sign-in dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":505.25,\"password\":586.25,\"names\":686.5499877929688,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":505.25,\"password\":586.25,\"names\":686.5499877929688,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "create dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "create dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":390,\"top\":408.29998779296875,\"bottom\":900,\"width\":390,\"height\":491.70001220703125},\"vw\":390,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "recovery dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "recovery dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\"}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nUnknown: evidence missing or unconfirmed\nStatus document evidence: Applic"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"Status document evidence: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"Status document evidence: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":359,\"left\":31,\"width\":390}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "Jan 31, 2027 vs Jan 31, 2027"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "dashboard touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":353.79998779296875,\"width\":390}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":51.100006103515625,\"left\":12,\"right\":182.6666717529297,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "reflow 390->312 has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "reflow 390->312 keeps plan and title visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "reflow 390->280 has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "reflow 390->280 keeps plan and title visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":430,\"top\":160,\"bottom\":900,\"width\":430,\"height\":740},\"vw\":430,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":0,\"right\":430,\"top\":160,\"bottom\":900,\"width\":430,\"height\":740}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":22}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=22"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "sign-in dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "sign-in dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":505.25,\"password\":586.25,\"names\":686.5499877929688,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":505.25,\"password\":586.25,\"names\":686.5499877929688,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "create dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "create dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":430,\"top\":408.29998779296875,\"bottom\":900,\"width\":430,\"height\":491.70001220703125},\"vw\":430,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "recovery dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "recovery dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\"}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nUnknown: evidence missing or unconfirmed\nStatus document evidence: Applic"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"Status document evidence: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"Status document evidence: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":385,\"left\":31,\"width\":430}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "Jan 31, 2027 vs Jan 31, 2027"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "dashboard touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":393.3999938964844,\"width\":430}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":51.100006103515625,\"left\":12,\"right\":182.6666717529297,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":176,\"right\":592,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740},\"vw\":768,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":176,\"right\":592,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":26}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=26"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "sign-in dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "sign-in dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":444.2833251953125,\"password\":525.2833251953125,\"names\":625.5833129882812,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":444.2833251953125,\"password\":525.2833251953125,\"names\":625.5833129882812,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "create dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "create dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":176,\"right\":592,\"top\":193.11666870117188,\"bottom\":706.8833312988281,\"width\":416,\"height\":513.7666625976562},\"vw\":768,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "recovery dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "recovery dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\"}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nUnknown: evidence missing or unconfirmed\nStatus document evidence: Applic"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"Status document evidence: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"Status document evidence: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":641.4500122070312,\"left\":287.45001220703125,\"width\":768}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "Jan 31, 2027 vs Jan 31, 2027"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "dashboard touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":724.8999938964844,\"width\":768}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":51.100006103515625,\"left\":12,\"right\":182.6666717529297,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":304,\"right\":720,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740},\"vw\":1024,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":304,\"right\":720,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":26}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=26"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "sign-in dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":447.25,\"password\":528.25,\"names\":628.5499877929688,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":447.25,\"password\":528.25,\"names\":628.5499877929688,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "create dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":304,\"right\":720,\"top\":190.14999389648438,\"bottom\":709.8500061035156,\"width\":416,\"height\":519.7000122070312},\"vw\":1024,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "recovery dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nUnknown: evidence missing or unconfirmed\nStatus document evidence: Applic"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"Status document evidence: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"Status document evidence: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":654.7999877929688,\"left\":300.79998779296875,\"width\":1024}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "Jan 31, 2027 vs Jan 31, 2027"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "dashboard touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":964.2000122070312,\"width\":1024}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":51.100006103515625,\"left\":12,\"right\":182.6666717529297,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":512,\"right\":928,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740},\"vw\":1440,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":512,\"right\":928,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":26}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=26"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "sign-in dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":447.25,\"password\":528.25,\"names\":628.5499877929688,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":447.25,\"password\":528.25,\"names\":628.5499877929688,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "create dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":512,\"right\":928,\"top\":190.14999389648438,\"bottom\":709.8500061035156,\"width\":416,\"height\":519.7000122070312},\"vw\":1440,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "recovery dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nUnknown: evidence missing or unconfirmed\nStatus document evidence: Applic"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"Status document evidence: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"Status document evidence: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":710,\"left\":356,\"width\":1440}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "Jan 31, 2027 vs Jan 31, 2027"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "dashboard touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":1079.4666748046875,\"width\":1440}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":51.100006103515625,\"left\":12,\"right\":182.6666717529297,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "reflow 1440->1152 has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "reflow 1440->1152 keeps plan and title visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "reflow 1440->960 has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "reflow 1440->960 keeps plan and title visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "reflow 1440->720 has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "reflow 1440->720 keeps plan and title visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":752,\"right\":1168,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740},\"vw\":1920,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":752,\"right\":1168,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":26}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=26"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "sign-in dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":447.25,\"password\":528.25,\"names\":628.5499877929688,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":447.25,\"password\":528.25,\"names\":628.5499877929688,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "create dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":752,\"right\":1168,\"top\":190.14999389648438,\"bottom\":709.8500061035156,\"width\":416,\"height\":519.7000122070312},\"vw\":1920,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "recovery dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nUnknown: evidence missing or unconfirmed\nStatus document evidence: Applic"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"Status document evidence: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"Status document evidence: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":950,\"left\":596,\"width\":1920}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "Jan 31, 2027 vs Jan 31, 2027"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "dashboard touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":1319.4666748046875,\"width\":1920}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":51.100006103515625,\"left\":12,\"right\":182.6666717529297,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":320,\"top\":160,\"bottom\":900,\"width\":320,\"height\":740},\"vw\":320,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":0,\"right\":320,\"top\":160,\"bottom\":900,\"width\":320,\"height\":740}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":22}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=22"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "sign-in dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "sign-in dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":508.5,\"password\":592.2000122070312,\"names\":692.5,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":508.5,\"password\":592.2000122070312,\"names\":692.5,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "create dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "create dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":320,\"top\":399.1000061035156,\"bottom\":900,\"width\":320,\"height\":500.8999938964844},\"vw\":320,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "recovery dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "recovery dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"fa\",\"dir\":\"rtl\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nنامشخص: شواهد ناقص یا تأییدنشده\nشواهد سند وضعیت: Applicants who hold a de"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"شواهد سند وضعیت: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"شواهد سند وضعیت: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":289,\"left\":31,\"width\":320}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "۱۱ دلو ۱۴۰۵ vs ۱۱ دلو ۱۴۰۵"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "dashboard touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":287,\"width\":320}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":54.600006103515625,\"left\":154.1999969482422,\"right\":308,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 320,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":360,\"top\":160,\"bottom\":900,\"width\":360,\"height\":740},\"vw\":360,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":0,\"right\":360,\"top\":160,\"bottom\":900,\"width\":360,\"height\":740}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":22}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=22"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "sign-in dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "sign-in dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":508.5,\"password\":592.2000122070312,\"names\":692.5,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":508.5,\"password\":592.2000122070312,\"names\":692.5,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "create dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "create dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":360,\"top\":399.1000061035156,\"bottom\":900,\"width\":360,\"height\":500.8999938964844},\"vw\":360,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "recovery dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "recovery dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"fa\",\"dir\":\"rtl\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nنامشخص: شواهد ناقص یا تأییدنشده\nشواهد سند وضعیت: Applicants who hold a de"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"شواهد سند وضعیت: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"شواهد سند وضعیت: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":329,\"left\":31,\"width\":360}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "۱۱ دلو ۱۴۰۵ vs ۱۱ دلو ۱۴۰۵"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "dashboard touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":327,\"width\":360}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":54.600006103515625,\"left\":194.1999969482422,\"right\":348,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 360,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":390,\"top\":160,\"bottom\":900,\"width\":390,\"height\":740},\"vw\":390,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":0,\"right\":390,\"top\":160,\"bottom\":900,\"width\":390,\"height\":740}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":22}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=22"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "sign-in dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "sign-in dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":508.5,\"password\":592.2000122070312,\"names\":692.5,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":508.5,\"password\":592.2000122070312,\"names\":692.5,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "create dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "create dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":390,\"top\":399.1000061035156,\"bottom\":900,\"width\":390,\"height\":500.8999938964844},\"vw\":390,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "recovery dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "recovery dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"fa\",\"dir\":\"rtl\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nنامشخص: شواهد ناقص یا تأییدنشده\nشواهد سند وضعیت: Applicants who hold a de"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"شواهد سند وضعیت: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"شواهد سند وضعیت: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":359,\"left\":31,\"width\":390}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "۱۱ دلو ۱۴۰۵ vs ۱۱ دلو ۱۴۰۵"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "dashboard touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":357,\"width\":390}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":54.600006103515625,\"left\":224.1999969482422,\"right\":378,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "reflow 390->312 has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "reflow 390->312 keeps plan and title visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "reflow 390->280 has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "reflow 390->280 keeps plan and title visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "fa",
+      "width": 390,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":430,\"top\":160,\"bottom\":900,\"width\":430,\"height\":740},\"vw\":430,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":0,\"right\":430,\"top\":160,\"bottom\":900,\"width\":430,\"height\":740}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":22}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=22"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "sign-in dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "sign-in dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":508.5,\"password\":592.2000122070312,\"names\":692.5,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":508.5,\"password\":592.2000122070312,\"names\":692.5,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "create dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "create dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":430,\"top\":399.1000061035156,\"bottom\":900,\"width\":430,\"height\":500.8999938964844},\"vw\":430,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "recovery dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "recovery dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"fa\",\"dir\":\"rtl\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nنامشخص: شواهد ناقص یا تأییدنشده\nشواهد سند وضعیت: Applicants who hold a de"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"شواهد سند وضعیت: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"شواهد سند وضعیت: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":399,\"left\":31,\"width\":430}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "۱۱ دلو ۱۴۰۵ vs ۱۱ دلو ۱۴۰۵"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "dashboard touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":397.00001525878906,\"width\":430}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":54.600006103515625,\"left\":264.20001220703125,\"right\":418.00001525878906,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 430,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":176,\"right\":592,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740},\"vw\":768,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":176,\"right\":592,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":26}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=26"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "sign-in dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "sign-in dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":447.5333251953125,\"password\":531.2333374023438,\"names\":631.5333251953125,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":447.5333251953125,\"password\":531.2333374023438,\"names\":631.5333251953125,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "create dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "create dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":176,\"right\":592,\"top\":188.51666259765625,\"bottom\":711.4833374023438,\"width\":416,\"height\":522.9666748046875},\"vw\":768,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "recovery dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "recovery dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"fa\",\"dir\":\"rtl\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nنامشخص: شواهد ناقص یا تأییدنشده\nشواهد سند وضعیت: Applicants who hold a de"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"شواهد سند وضعیت: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"شواهد سند وضعیت: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":480.5500030517578,\"left\":89.55000305175781,\"width\":768}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "۱۱ دلو ۱۴۰۵ vs ۱۱ دلو ۱۴۰۵"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "dashboard touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":479.8999938964844,\"width\":768}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":54.600006103515625,\"left\":602.2000122070312,\"right\":756.0000152587891,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 768,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":304,\"right\":720,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740},\"vw\":1024,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":304,\"right\":720,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":26}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=26"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "sign-in dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":450.5,\"password\":534.2000122070312,\"names\":634.5,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":450.5,\"password\":534.2000122070312,\"names\":634.5,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "create dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":304,\"right\":720,\"top\":185.5500030517578,\"bottom\":714.4500274658203,\"width\":416,\"height\":528.9000244140625},\"vw\":1024,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "recovery dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"fa\",\"dir\":\"rtl\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nنامشخص: شواهد ناقص یا تأییدنشده\nشواهد سند وضعیت: Applicants who hold a de"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"شواهد سند وضعیت: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"شواهد سند وضعیت: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":723.2000122070312,\"left\":332.20001220703125,\"width\":1024}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "۱۱ دلو ۱۴۰۵ vs ۱۱ دلو ۱۴۰۵"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "dashboard touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":722.7333374023438,\"width\":1024}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":54.600006103515625,\"left\":858.2000122070312,\"right\":1012.0000152587891,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1024,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":512,\"right\":928,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740},\"vw\":1440,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":512,\"right\":928,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":26}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=26"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "sign-in dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":450.5,\"password\":534.2000122070312,\"names\":634.5,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":450.5,\"password\":534.2000122070312,\"names\":634.5,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "create dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":512,\"right\":928,\"top\":185.5500030517578,\"bottom\":714.4500274658203,\"width\":416,\"height\":528.9000244140625},\"vw\":1440,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "recovery dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"fa\",\"dir\":\"rtl\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nنامشخص: شواهد ناقص یا تأییدنشده\nشواهد سند وضعیت: Applicants who hold a de"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"شواهد سند وضعیت: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"شواهد سند وضعیت: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":1084,\"left\":693,\"width\":1440}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "۱۱ دلو ۱۴۰۵ vs ۱۱ دلو ۱۴۰۵"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "dashboard touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":1080,\"width\":1440}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":54.600006103515625,\"left\":1274.199951171875,\"right\":1427.9999542236328,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "reflow 1440->1152 has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "reflow 1440->1152 keeps plan and title visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "reflow 1440->960 has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "reflow 1440->960 keeps plan and title visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "reflow 1440->720 has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "reflow 1440->720 keeps plan and title visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "fa",
+      "width": 1440,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":752,\"right\":1168,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740},\"vw\":1920,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":752,\"right\":1168,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":26}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=26"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "sign-in dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":450.5,\"password\":534.2000122070312,\"names\":634.5,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":450.5,\"password\":534.2000122070312,\"names\":634.5,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "create dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":752,\"right\":1168,\"top\":185.5500030517578,\"bottom\":714.4500274658203,\"width\":416,\"height\":528.9000244140625},\"vw\":1920,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "recovery dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"fa\",\"dir\":\"rtl\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nنامشخص: شواهد ناقص یا تأییدنشده\nشواهد سند وضعیت: Applicants who hold a de"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"شواهد سند وضعیت: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"شواهد سند وضعیت: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":1324,\"left\":933,\"width\":1920}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "۱۱ دلو ۱۴۰۵ vs ۱۱ دلو ۱۴۰۵"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "dashboard touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":1320,\"width\":1920}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":54.600006103515625,\"left\":1754.199951171875,\"right\":1907.9999542236328,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "fa",
+      "width": 1920,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":320,\"top\":160,\"bottom\":900,\"width\":320,\"height\":740},\"vw\":320,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":0,\"right\":320,\"top\":160,\"bottom\":900,\"width\":320,\"height\":740}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":22}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=22"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "sign-in dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "sign-in dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":505.3833312988281,\"password\":589.0833129882812,\"names\":689.38330078125,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":505.3833312988281,\"password\":589.0833129882812,\"names\":689.38330078125,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "create dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "create dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":320,\"top\":405.33331298828125,\"bottom\":900,\"width\":320,\"height\":494.66668701171875},\"vw\":320,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "recovery dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "recovery dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"ps\",\"dir\":\"rtl\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nنامعلوم: شواهد نیمګړي یا نه تایید شوي\nد حالت سند شواهد: Applicants who ho"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"د حالت سند شواهد: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"د حالت سند شواهد: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":289,\"left\":31,\"width\":320}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "۱۱ سلواغه ۱۴۰۵ vs ۱۱ سلواغه ۱۴۰۵"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "dashboard touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":287,\"width\":320}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":54.600006103515625,\"left\":142,\"right\":308,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 320,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":360,\"top\":160,\"bottom\":900,\"width\":360,\"height\":740},\"vw\":360,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":0,\"right\":360,\"top\":160,\"bottom\":900,\"width\":360,\"height\":740}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":22}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=22"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "sign-in dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "sign-in dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":505.3833312988281,\"password\":589.0833129882812,\"names\":689.38330078125,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":505.3833312988281,\"password\":589.0833129882812,\"names\":689.38330078125,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "create dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "create dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":360,\"top\":405.33331298828125,\"bottom\":900,\"width\":360,\"height\":494.66668701171875},\"vw\":360,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "recovery dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "recovery dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"ps\",\"dir\":\"rtl\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nنامعلوم: شواهد نیمګړي یا نه تایید شوي\nد حالت سند شواهد: Applicants who ho"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"د حالت سند شواهد: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"د حالت سند شواهد: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":329,\"left\":31,\"width\":360}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "۱۱ سلواغه ۱۴۰۵ vs ۱۱ سلواغه ۱۴۰۵"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "dashboard touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":327,\"width\":360}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":54.600006103515625,\"left\":182,\"right\":348,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 360,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":390,\"top\":160,\"bottom\":900,\"width\":390,\"height\":740},\"vw\":390,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":0,\"right\":390,\"top\":160,\"bottom\":900,\"width\":390,\"height\":740}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":22}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=22"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "sign-in dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "sign-in dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":505.3833312988281,\"password\":589.0833129882812,\"names\":669.2333374023438,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":505.3833312988281,\"password\":589.0833129882812,\"names\":669.2333374023438,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "create dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "create dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":390,\"top\":405.33331298828125,\"bottom\":900,\"width\":390,\"height\":494.66668701171875},\"vw\":390,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "recovery dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "recovery dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"ps\",\"dir\":\"rtl\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nنامعلوم: شواهد نیمګړي یا نه تایید شوي\nد حالت سند شواهد: Applicants who ho"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"د حالت سند شواهد: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"د حالت سند شواهد: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":359,\"left\":31,\"width\":390}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "۱۱ سلواغه ۱۴۰۵ vs ۱۱ سلواغه ۱۴۰۵"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "dashboard touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":357,\"width\":390}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":54.600006103515625,\"left\":212,\"right\":378,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "reflow 390->312 has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "reflow 390->312 keeps plan and title visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "reflow 390->280 has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "reflow 390->280 keeps plan and title visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "ps",
+      "width": 390,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":430,\"top\":160,\"bottom\":900,\"width\":430,\"height\":740},\"vw\":430,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":0,\"right\":430,\"top\":160,\"bottom\":900,\"width\":430,\"height\":740}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":22}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=22"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "sign-in dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "sign-in dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":505.3833312988281,\"password\":589.0833129882812,\"names\":669.2333374023438,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":505.3833312988281,\"password\":589.0833129882812,\"names\":669.2333374023438,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "create dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "create dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":0,\"right\":430,\"top\":426.91668701171875,\"bottom\":900,\"width\":430,\"height\":473.08331298828125},\"vw\":430,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "recovery dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "recovery dialog touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"ps\",\"dir\":\"rtl\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nنامعلوم: شواهد نیمګړي یا نه تایید شوي\nد حالت سند شواهد: Applicants who ho"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"د حالت سند شواهد: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"د حالت سند شواهد: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":399,\"left\":31,\"width\":430}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "۱۱ سلواغه ۱۴۰۵ vs ۱۱ سلواغه ۱۴۰۵"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "dashboard touch targets reach 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":397,\"width\":430}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":54.600006103515625,\"left\":252,\"right\":418,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 430,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":176,\"right\":592,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740},\"vw\":768,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":176,\"right\":592,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":26}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=26"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "sign-in dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "sign-in dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":444.41668701171875,\"password\":528.11669921875,\"names\":608.2666625976562,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":444.41668701171875,\"password\":528.11669921875,\"names\":608.2666625976562,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "create dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "create dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":176,\"right\":592,\"top\":191.63333129882812,\"bottom\":708.3666687011719,\"width\":416,\"height\":516.7333374023438},\"vw\":768,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "recovery dialog text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "recovery dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"ps\",\"dir\":\"rtl\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nنامعلوم: شواهد نیمګړي یا نه تایید شوي\nد حالت سند شواهد: Applicants who ho"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"د حالت سند شواهد: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"د حالت سند شواهد: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":480.5500030517578,\"left\":89.55000305175781,\"width\":768}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "۱۱ سلواغه ۱۴۰۵ vs ۱۱ سلواغه ۱۴۰۵"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "dashboard touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":479.8999938964844,\"width\":768}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":54.600006103515625,\"left\":590,\"right\":756,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 768,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":304,\"right\":720,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740},\"vw\":1024,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":304,\"right\":720,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":26}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=26"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "sign-in dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":447.3833312988281,\"password\":531.0833129882812,\"names\":611.2333374023438,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":447.3833312988281,\"password\":531.0833129882812,\"names\":611.2333374023438,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "create dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":304,\"right\":720,\"top\":188.6666717529297,\"bottom\":711.3332977294922,\"width\":416,\"height\":522.6666259765625},\"vw\":1024,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "recovery dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"ps\",\"dir\":\"rtl\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nنامعلوم: شواهد نیمګړي یا نه تایید شوي\nد حالت سند شواهد: Applicants who ho"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"د حالت سند شواهد: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"د حالت سند شواهد: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":723.2000122070312,\"left\":332.20001220703125,\"width\":1024}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "۱۱ سلواغه ۱۴۰۵ vs ۱۱ سلواغه ۱۴۰۵"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "dashboard touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":722.7333374023438,\"width\":1024}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":54.600006103515625,\"left\":846,\"right\":1012,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1024,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":512,\"right\":928,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740},\"vw\":1440,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":512,\"right\":928,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":26}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=26"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "sign-in dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":447.3833312988281,\"password\":531.0833129882812,\"names\":611.2333374023438,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":447.3833312988281,\"password\":531.0833129882812,\"names\":611.2333374023438,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "create dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":512,\"right\":928,\"top\":188.6666717529297,\"bottom\":711.3332977294922,\"width\":416,\"height\":522.6666259765625},\"vw\":1440,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "recovery dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"ps\",\"dir\":\"rtl\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nنامعلوم: شواهد نیمګړي یا نه تایید شوي\nد حالت سند شواهد: Applicants who ho"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"د حالت سند شواهد: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"د حالت سند شواهد: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":1084,\"left\":693,\"width\":1440}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "۱۱ سلواغه ۱۴۰۵ vs ۱۱ سلواغه ۱۴۰۵"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "dashboard touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":1080,\"width\":1440}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":54.600006103515625,\"left\":1262,\"right\":1428,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "reflow 1440->1152 has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "reflow 1440->1152 keeps plan and title visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "reflow 1440->960 has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "reflow 1440->960 keeps plan and title visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "reflow 1440->720 has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "reflow 1440->720 keeps plan and title visible",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"dashOverflow\":0,\"cardInside\":true,\"titleVisible\":true,\"offenders\":[]}"
+    },
+    {
+      "lang": "ps",
+      "width": 1440,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "auth dialog receives focus inside the modal",
+      "ok": true,
+      "detail": "{\"inDialog\":true,\"tag\":\"BUTTON\",\"cls\":\"bx-auth-primary\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "auth dialog fits width",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":752,\"right\":1168,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740},\"vw\":1920,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "auth dialog fits viewport height",
+      "ok": true,
+      "detail": "{\"left\":752,\"right\":1168,\"top\":80,\"bottom\":820,\"width\":416,\"height\":740}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "no page overflow with auth dialog open",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "sign-in form shows email, password and submit",
+      "ok": true,
+      "detail": "{\"email\":true,\"password\":true,\"submit\":true,\"headingGap\":26}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "account heading has visible spacing below tabs",
+      "ok": true,
+      "detail": "gap=26"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "sign-in dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "create form keeps email and password before optional names",
+      "ok": true,
+      "detail": "{\"email\":447.3833312988281,\"password\":531.0833129882812,\"names\":611.2333374023438,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "create form fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"email\":447.3833312988281,\"password\":531.0833129882812,\"names\":611.2333374023438,\"fitsWidth\":true,\"fitsHeight\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "create dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "recovery form shows email field and hides tabs",
+      "ok": true,
+      "detail": "{\"email\":true,\"tabsHidden\":true,\"overflow\":0,\"pageOverflow\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "recovery dialog fits viewport without overflow",
+      "ok": true,
+      "detail": "{\"open\":true,\"display\":\"block\",\"rect\":{\"left\":752,\"right\":1168,\"top\":188.6666717529297,\"bottom\":711.3332977294922,\"width\":416,\"height\":522.6666259765625},\"vw\":1920,\"vh\":900,\"overflow\":0,\"pageOverflow\":0,\"fitsWidth\":true,\"fitsHeight\":true,\"email\":true,\"tabsHidden\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "recovery dialog touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "Tab focus stays inside the modal dialog",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "focused dialog control shows a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "Escape closes the account dialog",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "focus returns to the account trigger after Escape",
+      "ok": true,
+      "detail": "{\"dialogOpen\":false,\"detailsOpen\":false,\"focusOnSummary\":true,\"focusInAccount\":true,\"activeTag\":\"SUMMARY\",\"activeCls\":\"\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "document language and direction are correct",
+      "ok": true,
+      "detail": "{\"lang\":\"ps\",\"dir\":\"rtl\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "{\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "plan text avoids unexplained sync and storage jargon",
+      "ok": true,
+      "detail": "Clarendon Fund scholarships (Oxford, graduate)\nنامعلوم: شواهد نیمګړي یا نه تایید شوي\nد حالت سند شواهد: Applicants who ho"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "evidence task headings are distinct H4 elements",
+      "ok": true,
+      "detail": "[{\"tag\":\"H4\",\"text\":\"د حالت سند شواهد: Applicants who hold a deferred graduate offer are no…\"},{\"tag\":\"H4\",\"text\":\"د حالت سند شواهد: Current students who will continue to study for the…\"}]"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "English scholarship title stays isolated LTR",
+      "ok": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"cssDir\":\"ltr\",\"bidi\":\"isolate\",\"textAlign\":\"start\",\"right\":1324,\"left\":933,\"width\":1920}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "date-only deadline keeps the same calendar day",
+      "ok": true,
+      "detail": "۱۱ سلواغه ۱۴۰۵ vs ۱۱ سلواغه ۱۴۰۵"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "deadline label wraps inside the card",
+      "ok": true,
+      "detail": "{\"wrap\":\"wrap\",\"kindWhiteSpace\":\"normal\",\"overflow\":0,\"inside\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "dashboard text floor satisfied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "dashboard touch targets reach 24px minimum",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "long email stays intact and isolated LTR",
+      "ok": true,
+      "detail": "{\"text\":\"a.very.long.student.address.for.rtl.overflow.testing.0123456789abcdefghijklmnopqrstuvwxyz@example-university-domain.example\",\"dir\":\"ltr\",\"direction\":\"ltr\",\"bidi\":\"isolate\",\"overflowWrap\":\"anywhere\",\"rectRight\":1320,\"width\":1920}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "account view does not overflow with the long email",
+      "ok": true,
+      "detail": "{\"card\":0,\"page\":0,\"dash\":0}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "first Tab stop is the skip link and it becomes visible",
+      "ok": true,
+      "detail": "{\"isSkipLink\":true,\"top\":8,\"bottom\":54.600006103515625,\"left\":1742,\"right\":1908,\"href\":\"#dashboard-title\",\"targetExists\":true,\"indicator\":true}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "skip link moves focus to the dashboard heading",
+      "ok": true,
+      "detail": "{\"activeId\":\"dashboard-title\",\"activeTag\":\"H1\",\"hash\":\"#dashboard/assessments\"}"
+    },
+    {
+      "lang": "ps",
+      "width": 1920,
+      "item": "no page errors or client errors",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "failures": []
+}

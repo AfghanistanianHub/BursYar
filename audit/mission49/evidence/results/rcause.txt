@@ -1,0 +1,72 @@
+## collision, candidate as is (6098 ms)
+{
+ "idpAnswers": 1,
+ "panel": {
+  "dialogOpen": true,
+  "linkNote": null,
+  "status": ""
+ },
+ "pendingLink": null,
+ "leftoverIssue": null,
+ "trace[mount,open,linkNote,status]": [
+  "[\"1\",false,false,\"\"]",
+  "[\"2\",false,false,\"\"]",
+  "[\"2\",true,false,\"\"]"
+ ],
+ "errors": []
+}
+## disabled user (6099 ms)
+{
+ "idpAnswers": 1,
+ "panel": {
+  "dialogOpen": true,
+  "linkNote": null,
+  "status": ""
+ },
+ "pendingLink": null,
+ "leftoverIssue": null,
+ "trace[mount,open,linkNote,status]": [
+  "[\"1\",false,false,\"\"]",
+  "[\"2\",false,false,\"\"]",
+  "[\"2\",true,false,\"\"]"
+ ],
+ "errors": []
+}
+## collision, ONE condition changed (first signed-out event no longer clears) (6135 ms)
+{
+ "idpAnswers": 1,
+ "panel": {
+  "dialogOpen": true,
+  "linkNote": "Use your password once to link Google c2@example.test already has a BursYar account with a password. Sign in with that password once and Google will be added to the same account, so you keep one record. Cancel linking",
+  "status": ""
+ },
+ "pendingLink": {
+  "email": "c2@example.test"
+ },
+ "leftoverIssue": null,
+ "trace[mount,open,linkNote,status]": [
+  "[\"1\",false,false,\"\"]",
+  "[\"2\",false,false,\"\"]",
+  "[\"2\",true,false,\"\"]",
+  "[\"2\",true,true,\"\"]"
+ ],
+ "errors": []
+}
+## helper refuses domain (6242 ms)
+{
+ "idpAnswers": 0,
+ "panel": {
+  "dialogOpen": true,
+  "linkNote": null,
+  "status": ""
+ },
+ "pendingLink": null,
+ "leftoverIssue": null,
+ "trace[mount,open,linkNote,status]": [
+  "[\"1\",false,false,\"\"]",
+  "[\"2\",false,false,\"\"]",
+  "[\"2\",true,false,\"\"]"
+ ],
+ "errors": []
+}
+✔  Script exited successfully (code 0)

@@ -32,7 +32,7 @@ const api = createInferenceServer({
  projectId: 'demo-bursyar', origin, documents,
  quota: {reserve() { throw Error('No inference allowed'); }},
  infer: async () => { throw Error('No inference allowed'); },
- verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true})
+ verify: async token => ({uid: token, aud: 'demo-bursyar', iss: 'https://securetoken.google.com/demo-bursyar', bursyarDemo: true, email_verified: true, firebase: {sign_in_provider: 'google.com'}})
 });
 await new Promise(resolve => api.listen(0, '127.0.0.1', resolve));
 const apiBase = 'http://127.0.0.1:' + api.address().port;
@@ -49,7 +49,7 @@ export async function signOut(){const c=config();if(c.current){c.current=null;fo
 export async function onAuthChange(callback){const c=config();listeners.add(callback);setTimeout(()=>callback(c.current),c.authDelay??0);return ()=>listeners.delete(callback);}
 export async function getInferenceToken(){const c=config();if(!c.current)throw Object.assign(Error('Sign in required'),{code:'signInRequired'});return c.current.uid;}
 export async function currentAccount(){const user=config().current;if(!user)return null;const providers=user.providerData?.map(p=>p.providerId)??['password'];return {uid:user.uid,email:user.email??'',emailVerified:!!user.emailVerified,displayName:user.displayName??'',providers,usesPassword:providers.includes('password'),usesGoogle:providers.includes('google.com')};}
-export async function getAccountCapability(){const c=config();await wait(c.capabilityDelay??0);return c.current?c.capability:{authenticated:false,enrolled:false,enrollment:'closed_pilot'};}
+export async function recheckIdentity(){return null;} export function identityEndsSession(){return false;} export async function getAccountCapability(){const c=config();await wait(c.capabilityDelay??0);return c.current?c.capability:{authenticated:false,enrolled:false,enrollment:'closed_pilot'};}
 export async function accountAction(){throw Object.assign(Error('Not used'),{code:'auth/unexpected'});}
 `;
 const enrolledUser = uid => ({uid,email:`${uid}@example.test`,displayName:'Synthetic Student',emailVerified:true,providerData:[{providerId:'password'}]});
@@ -204,7 +204,7 @@ try {
   const prompt = page.locator('#student-dashboard [data-saved-reconcile]');
   await expect(prompt).toBeVisible({timeout: 15000});
   await expect(prompt).toContainText(dashboardCopy.en.savedReconcileTitle);
-  await expect(prompt).toContainText('Your account data was erased on the server');
+  await expect(prompt).toContainText('Your account data was deleted from BursYar');
   await expect(prompt.locator('[data-saved-reconcile-keep]')).toHaveText(dashboardCopy.en.savedReconcileKeep);
   await expect(prompt.locator('[data-saved-reconcile-discard]')).toHaveText(dashboardCopy.en.savedReconcileDiscard);
   await expect(page.locator('[data-saved-sync]')).toBeHidden();

@@ -1,0 +1,118 @@
+/* Mission 52B authentication UX refinements (M52-03, M52-05, M52-07, M52-14, M52-23).
+   Loaded after the approved account-dialog styles. These rules do not change
+   authentication behaviour or weaken any security boundary. */
+
+/* M52-14: clear space between the account dialog heading area and the form. */
+.site .account-dialog .bx-auth-tabs { margin-block-end: 12px; }
+.site .account-dialog .bx-auth-body { gap: 12px; }
+.site .account-dialog .bx-auth-body > h3 {
+ margin-block: 2px 4px;
+ line-height: 1.3;
+ letter-spacing: 0;
+}
+.site .account-dialog .bx-auth-body > h3 + * { margin-block-start: 0; }
+.site .account-dialog .bx-auth-form { gap: 10px; }
+.site .account-dialog .bx-auth-form label { line-height: 1.4; }
+.site .account-dialog .bx-auth-optional { margin-block-start: 4px; }
+.site .account-dialog .bx-auth-optional legend { padding-inline: 4px; }
+
+/* M52-03: sign-in feedback sits inside the form, directly before the submit
+   control. Errors use a strong border, background and assertive live update. */
+.site .account-dialog .bx-auth-status {
+ margin: 0;
+ padding: 0;
+ color: var(--ink-2);
+ font-size: 0.95rem;
+ line-height: 1.5;
+ overflow-wrap: anywhere;
+ word-break: break-word;
+ unicode-bidi: plaintext;
+ scroll-margin-block: 12px;
+}
+.site .account-dialog .bx-auth-status:empty { display: none; }
+.site .account-dialog .bx-auth-status.is-error,
+.site .account-dialog .bx-auth-status[data-tone="error"] {
+ margin-block: 2px;
+ padding: 10px 12px;
+ border: 1px solid var(--bad, #b4232c);
+ border-inline-start: 4px solid var(--bad, #b4232c);
+ border-radius: var(--r-sm);
+ background: var(--bad-bg, #fdeeee);
+ color: var(--ink);
+ font-weight: 650;
+}
+.site .account-dialog .bx-auth-status.is-success,
+.site .account-dialog .bx-auth-status[data-tone="success"] {
+ color: var(--ok, #17684d);
+ font-weight: 600;
+}
+/* Keep the status live region available to assistive technology when the
+   visible outcome block or verification box already shows the same sentence. */
+.bx-auth-status-sr,
+.site .account-dialog .bx-auth-status-sr {
+ position: absolute !important;
+ inline-size: 1px !important;
+ block-size: 1px !important;
+ margin: -1px !important;
+ padding: 0 !important;
+ overflow: hidden !important;
+ clip: rect(0 0 0 0) !important;
+ clip-path: inset(50%) !important;
+ white-space: nowrap !important;
+ border: 0 !important;
+}
+.site .account-dialog .bx-auth-verify p,
+.site .account-dialog .bx-auth-link-note p,
+.site .account-dialog .bx-auth-outcome p,
+.site .account-dialog .bx-auth-host-note {
+ overflow-wrap: anywhere;
+ word-break: break-word;
+ unicode-bidi: plaintext;
+}
+/* M52-03/M52-14: specific resend/check errors stay visible inside the
+   verification box instead of being drawn as a duplicate generic block. */
+.bx-auth-verify-feedback {
+ margin: 4px 0 0;
+ font-weight: 600;
+ color: #8a3b2e;
+ overflow-wrap: anywhere;
+ word-break: break-word;
+ unicode-bidi: plaintext;
+}
+.bx-auth-verify-feedback[data-tone="warning"] { color: #8a5300; }
+.bx-auth-verify-feedback[hidden] { display: none; }
+.bx-auth-verify-feedback:empty { display: none; }
+.site .account-dialog .bx-account-identity {
+ overflow-wrap: anywhere;
+ word-break: break-word;
+ unicode-bidi: plaintext;
+}
+
+/* M52-23: email isolation helper. Unicode isolates are added in copy; this
+   class is available for any DOM surface that renders an identifier directly. */
+.ltr-isolate {
+ direction: ltr;
+ unicode-bidi: isolate;
+ overflow-wrap: anywhere;
+ word-break: break-word;
+}
+.auth-banner-body,
+.auth-banner-title {
+ overflow-wrap: anywhere;
+ word-break: break-word;
+}
+.auth-banner-body { unicode-bidi: plaintext; }
+.site .account-dialog input[dir="ltr"] {
+ direction: ltr;
+ text-align: start;
+}
+
+@media (max-width: 430px) {
+ .site .account-dialog .bx-auth-tabs { margin-block-end: 10px; }
+ .site .account-dialog .bx-auth-body { gap: 10px; }
+ .site .account-dialog .bx-auth-body > h3 { margin-block: 0 2px; }
+ .site .account-dialog .bx-auth-form { gap: 9px; }
+ .site .account-dialog .bx-auth-status { font-size: 0.95rem; }
+ .site .account-dialog .bx-auth-status.is-error,
+ .site .account-dialog .bx-auth-status[data-tone="error"] { padding: 9px 10px; }
+}

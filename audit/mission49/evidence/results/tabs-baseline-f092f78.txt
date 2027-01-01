@@ -1,0 +1,51 @@
+## X1 keep signed in, first tab never reloaded (13912 ms)
+{
+ "secondTabStartsAs": {
+  "user": "x1@example.test",
+  "signedInUi": true
+ },
+ "signOutBy": "1 sign-out buttons, first one clicked",
+ "secondTab": {
+  "user": null,
+  "signedInUi": false
+ },
+ "firstTab": {
+  "user": "x1@example.test",
+  "signedInUi": true
+ },
+ "firstTabStillReadsPrivateApi": true,
+ "firstTabAfterFocus": {
+  "user": "x1@example.test",
+  "signedInUi": true
+ },
+ "afterOtherAccountSignsIn": {
+  "user": "x1@example.test",
+  "signedInUi": true
+ }
+}
+## X2 keep signed in, first tab reloaded before (15529 ms)
+{
+ "secondTabStartsAs": {
+  "user": "x2@example.test",
+  "signedInUi": true
+ },
+ "signOutBy": "1 sign-out buttons, first one clicked",
+ "secondTab": {
+  "user": null,
+  "signedInUi": false
+ },
+ "firstTab": {
+  "user": "x2@example.test",
+  "signedInUi": true
+ },
+ "firstTabStillReadsPrivateApi": true,
+ "firstTabAfterFocus": {
+  "user": "x2@example.test",
+  "signedInUi": true
+ },
+ "afterOtherAccountSignsIn": {
+  "user": "x2@example.test",
+  "signedInUi": true
+ }
+}
+✔  Script exited successfully (code 0)

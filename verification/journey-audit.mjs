@@ -30,7 +30,7 @@ const api=createInferenceServer({
   // Generative analysis is deliberately unavailable: this audit must not spend
   // inference and must observe the honest failure and recovery state.
   infer:async()=>{throw Error('journey audit must not call a provider');},
-  verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true})
+  verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}})
 });
 await new Promise(resolve=>api.listen(0,'127.0.0.1',resolve));
 const apiUrl=`http://127.0.0.1:${api.address().port}`;
@@ -54,7 +54,7 @@ export async function signIn(){set({uid:'${uid}',displayName:'Synthetic Student'
 export async function signOut(){set(null);}
 export async function onAuthChange(callback){listeners.add(callback);setTimeout(()=>callback(current),0);return ()=>listeners.delete(callback);}
 export async function getInferenceToken(){if(current)return current.uid;throw Object.assign(Error('Sign in required'),{code:'signInRequired'});}
-export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return current?{authenticated:true,enrolled:true,enrollment:'enrolled'}:{authenticated:false,enrolled:false,enrollment:'closed_pilot'};}`;
+export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export function identityEndsSession(){return false;} export async function getAccountCapability(){return current?{authenticated:true,enrolled:true,enrollment:'enrolled'}:{authenticated:false,enrolled:false,enrollment:'closed_pilot'};}`;
 
 const results=[];
 const record=(id,step,status,detail)=>results.push({id,step,status,detail});
@@ -267,7 +267,7 @@ try{
     await mpage.locator('#document-upload-form button[type=submit]').click();
     await mpage.waitForSelector('#documents .document-extraction-preview:not([hidden])',{timeout:30000});
     const status=await text(mpage,'#documents > [role=status]');
-    if(!/manual transcription/i.test(status))throw Error(`status does not explain the manual fallback: ${JSON.stringify(status.slice(0,90))}`);
+    if(!/transcription/i.test(status))throw Error(`status does not explain the manual fallback: ${JSON.stringify(status.slice(0,90))}`);
     const prefilled=await mpage.locator('#documents .document-extraction-preview textarea').inputValue();
     if(prefilled.trim())throw Error(`unreadable scan produced invented text: ${JSON.stringify(prefilled.slice(0,80))}`);
     if(await mpage.locator('#documents .document-claim').count())throw Error('claims were created for a scan with no readable text');

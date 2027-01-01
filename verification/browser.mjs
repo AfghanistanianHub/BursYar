@@ -19,7 +19,7 @@ const baseUrl=`http://127.0.0.1:${vite.httpServer.address().port}`;
 const documentDir=mkdtempSync(join(tmpdir(),'bursyar-browser-docs-'));
 const documents=new DocumentStore(join(documentDir,'docs.db'));
 const sources=createSourceFetcher({resolve:async()=>[{address:'93.184.216.34',family:4}],transport:async url=>{if(url.pathname.endsWith('/blocked'))throw new SourceFailure('challenge');return {body:'<main><h1>SYNTHETIC OFFLINE SOURCE FIXTURE</h1><p>Applicants must provide academic transcripts.</p><p>Tuition fees are covered.</p><a href="/course">Course conditions require confirmation.</a></main>'};}});
-const api=createInferenceServer({catalog:createScholarshipCatalog([localProgram]),loadFamilyGrant:async(uid,subjectId)=>({guardianUid:uid,subjectId,authorityVerified:true,consentActive:true,subjectAgeBand:'under_18',expiresAt:Date.now()+60000}),sources,projectId:'demo-bursyar',origin:baseUrl,documents,quota:{reserve(){}},infer:async()=>{throw Error('Browser model must remain mocked');},verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true})});
+const api=createInferenceServer({catalog:createScholarshipCatalog([localProgram]),loadFamilyGrant:async(uid,subjectId)=>({guardianUid:uid,subjectId,authorityVerified:true,consentActive:true,subjectAgeBand:'under_18',expiresAt:Date.now()+60000}),sources,projectId:'demo-bursyar',origin:baseUrl,documents,quota:{reserve(){}},infer:async()=>{throw Error('Browser model must remain mocked');},verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}})});
 await new Promise(resolve=>api.listen(0,'127.0.0.1',resolve));
 const apiUrl=`http://127.0.0.1:${api.address().port}`;
 let browser;
@@ -72,7 +72,7 @@ try {
   await page.addInitScript(()=>document.addEventListener('DOMContentLoaded',()=>{const note=document.createElement('p');note.textContent='OFFLINE REHEARSAL — mocked identity and Meta; synthetic applicant data';note.setAttribute('role','note');note.style.cssText='padding:12px;background:#fff;color:#111;border:2px solid #111';document.body.prepend(note);},{once:true}));
   // Test-only network interception, not a runtime bypass or simulated live verification.
   const browserToken=`browser-test-${language}-${width}`;
-  await page.route('**/src/auth.js',route=>route.fulfill({contentType:'text/javascript',body:'export function keepSignedIn(){return false;} export function setKeepSignedIn(){} export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "'+browserToken+'";} export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function getAccountCapability(){return {authenticated:true,uid:"'+browserToken+'"};}'}));
+  await page.route('**/src/auth.js',route=>route.fulfill({contentType:'text/javascript',body:'export function keepSignedIn(){return false;} export function setKeepSignedIn(){} export async function signIn(){};export async function signOut(){};export async function onAuthChange(){return ()=>{};} export async function getInferenceToken(){return "'+browserToken+'";} export async function accountAction(){throw Error();} export async function currentAccount(){return null;} export async function recheckIdentity(){return null;} export function identityEndsSession(){return false;} export async function getAccountCapability(){return {authenticated:true,uid:"'+browserToken+'"};}'}));
   let importGate=null;
   await page.route(/\/api\/(documents|profile|source|scholarships|evaluate|family)/,async route=>{const request=route.request();if(new URL(request.url()).pathname.endsWith('/source/import')&&importGate)await importGate;const response=await fetch(apiUrl+new URL(request.url()).pathname,{method:request.method(),headers:{authorization:request.headers().authorization,origin:baseUrl,'content-type':'application/json'},...(['POST','PUT'].includes(request.method())?{body:request.postData()}:{} )});await route.fulfill({status:response.status,contentType:'application/json',body:await response.text()});});
   let responseEvidence=evidence;let responseStatus=200;let sawRequest=false;let calls=0;let analyzeGate=null;
@@ -376,11 +376,13 @@ try {
    await page.locator('#language').selectOption(language);
    await expect(page.locator('#documents .document-claim')).toHaveCount(0);
    await page.locator('#documents [data-action="refresh-library"]').click();await page.locator('#documents [data-action="open-document"]').click();await expect(page.locator('#documents .document-claim')).toHaveCount(0);
-   // Deleting a document takes two taps: the first asks for confirmation.
-   await page.locator('#documents button').last().click();
+   // Deleting opens an accessible confirmation dialog naming the document.
+   await page.locator('#documents [data-action="delete-document"]').click();
+   const deleteDialog=page.getByRole('alertdialog');
+   await expect(deleteDialog).toBeVisible();
    await expect(page.locator('#documents .document-source')).toHaveCount(1);
-   await page.locator('#documents button').last().click();
-   await expect(page.locator('#documents .document-source')).toHaveCount(0);
+   await deleteDialog.locator('[data-action="confirm-delete-document"]').click();
+   await expect(page.locator('#documents .document-source')).toHaveCount(0,{timeout:20000});
    await expect(page.locator('#eligibility-form [name=degree]')).toHaveValue('');
   }
   if(width===390)await page.screenshot({path:`verification/artifacts/${language}-390.png`,fullPage:true});

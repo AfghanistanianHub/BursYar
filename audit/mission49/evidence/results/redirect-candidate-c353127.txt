@@ -1,0 +1,73 @@
+## R1 redirect success (4447 ms)
+{
+ "me": {
+  "uid": "1KLCkERAuk7TBJCf2UsghsIuxD5B",
+  "email": "r1@example.test",
+  "emailVerified": true,
+  "displayName": "Synthetic",
+  "providers": [
+   "google.com"
+  ],
+  "usesPassword": false,
+  "usesGoogle": true
+ },
+ "panel": {
+  "dialogOpen": false,
+  "signedInUi": true,
+  "text": "",
+  "outcome": "",
+  "linkNote": null,
+  "status": "This account is not enrolled in the pilot"
+ },
+ "errors": []
+}
+## R2 redirect collision opens the prompt (4495 ms)
+{
+ "panel": {
+  "dialogOpen": true,
+  "signedInUi": false,
+  "text": "Sign in Create account Sign in to BursYar Continue with Google or use your email Email address Password Show Keep me signed in on this device Only tick this on a device you control. Otherwise you are signed out when this browser closes. Sign in with email Forgot your password?",
+  "outcome": null,
+  "linkNote": null,
+  "status": ""
+ },
+ "focus": "BUTTON",
+ "errors": []
+}
+## R3 redirect ends with a non-link error (disabled user) (4516 ms)
+{
+ "panel": {
+  "dialogOpen": true,
+  "signedInUi": false,
+  "text": "Sign in Create account Sign in to BursYar Continue with Google or use your email Email address Password Show Keep me signed in on this device Only tick this on a device you control. Otherwise you are signed out when this browser closes. Sign in with email Forgot your password?",
+  "outcome": null,
+  "linkNote": null,
+  "status": ""
+ },
+ "errors": []
+}
+## R4 redirect refused by Google helper (unauthorized domain) (3337 ms)
+{
+ "panel": {
+  "dialogOpen": true,
+  "signedInUi": false,
+  "text": "Sign in Create account Sign in to BursYar Continue with Google or use your email Email address Password Show Keep me signed in on this device Only tick this on a device you control. Otherwise you are signed out when this browser closes. Sign in with email Forgot your password?",
+  "outcome": null,
+  "linkNote": null,
+  "status": ""
+ },
+ "errors": []
+}
+## R5 redirect collision then a late panel remount (4254 ms)
+{
+ "panel": {
+  "dialogOpen": true,
+  "signedInUi": false,
+  "text": "Sign in Create account Sign in to BursYar Continue with Google or use your email Email address Password Show Keep me signed in on this device Only tick this on a device you control. Otherwise you are signed out when this browser closes. Sign in with email Forgot your password?",
+  "outcome": null,
+  "linkNote": null,
+  "status": ""
+ },
+ "errors": []
+}
+✔  Script exited successfully (code 0)

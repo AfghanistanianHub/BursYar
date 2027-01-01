@@ -36,7 +36,7 @@ test('HTTP /api/saved-scholarships enforces pilot auth, CAS, idempotency, isolat
    aud: projectId,
    iss: `https://securetoken.google.com/${projectId}`,
    bursyarDemo: true,
-   firebase: {sign_in_provider: 'google.com'}
+   email_verified: true, firebase: {sign_in_provider: 'google.com'}
   }),
   quota: {reserve() {}},
   infer: async () => '{}'

@@ -1,0 +1,10 @@
+PASS real OCR detects en transcript, en certificate, Dari, Pashto and mixed documents under the en interface (decoupled selector defaults to auto)
+PASS real OCR detects en transcript, en certificate, Dari, Pashto and mixed documents under the fa interface (decoupled selector defaults to auto)
+PASS real OCR detects en transcript, en certificate, Dari, Pashto and mixed documents under the ps interface (decoupled selector defaults to auto)
+PASS manual OCR language loads only the selected single model
+PASS an uncertain document language shows localized override controls and manual reprocessing resolves it under the Dari interface
+PASS low-memory phone-width OCR with auto language saves only reviewed text and keeps every OCR claim unverified/pending
+PASS uncertain detection and override controls are accessible, overflow-free and correctly directed at 320px (en)
+PASS uncertain detection and override controls are accessible, overflow-free and correctly directed at 320px (fa)
+PASS uncertain detection and override controls are accessible, overflow-free and correctly directed at 320px (ps)
+MISSION 42 OCR LANGUAGE BROWSER PASSED

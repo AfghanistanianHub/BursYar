@@ -9,7 +9,7 @@ test('personal details require consent and stay private through saves, snapshots
  const server = createInferenceServer({
   projectId, origin: 'http://localhost', documents, quota: {},
   infer: async () => {throw Error('No inference expected');},
-  verify: async uid => ({uid, aud: projectId, iss: 'https://securetoken.google.com/' + projectId, bursyarDemo: true, firebase: {sign_in_provider: 'google.com'}}),
+  verify: async uid => ({uid, aud: projectId, iss: 'https://securetoken.google.com/' + projectId, bursyarDemo: true, email_verified: true, firebase: {sign_in_provider: 'google.com'}}),
   diagnose() {},
  });
  await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));

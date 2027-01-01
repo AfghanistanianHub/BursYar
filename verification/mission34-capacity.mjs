@@ -14,7 +14,7 @@ import {DocumentStore} from ${here('engine/documents.js')};
 import {createScholarshipCatalog} from ${here('engine/deterministic.js')};
 import {defaultCatalog} from ${here('engine/default-catalog.js')};
 const projectId='demo-bursyar';
-const verify=async token=>({uid:token,aud:projectId,iss:'https://securetoken.google.com/'+projectId,email:token+'@example.test',email_verified:true,bursyarDemo:true,firebase:{sign_in_provider:'password'}});
+const verify=async token=>({uid:token,aud:projectId,iss:'https://securetoken.google.com/'+projectId,email:token+'@example.test',email_verified:true,bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'password'}});
 const server=createInferenceServer({verify,projectId,origin:'http://localhost',documents:new DocumentStore(${JSON.stringify(join(dir, 'd.sqlite'))}),catalog:createScholarshipCatalog(defaultCatalog,{now:()=>Date.parse('2026-12-24T12:00:00Z')}),quota:{reserve(){throw Error('no');}},infer:async()=>{throw Error('no');},diagnose(){}});
 server.listen(0,'127.0.0.1',()=>console.log(server.address().port));`);
 const child = spawn(process.execPath, ['--max-old-space-size=384', join(dir, 'server.mjs')], {stdio: ['ignore', 'pipe', 'inherit']});

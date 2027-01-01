@@ -104,20 +104,22 @@ try {
     // rejected once; the immediate fallback must NOT become a second request.
     check(`M33-D01-${language}-create-single-request`, oob.requests.length === 1, JSON.stringify(oob.requests));
     check(`M33-D01-${language}-create-request-had-continue-url`, oob.requests[0]?.requestType === 'VERIFY_EMAIL' && typeof oob.requests[0]?.continueUrl === 'string' && oob.requests[0].continueUrl.startsWith(origin), JSON.stringify(oob.requests[0]));
-    await expect(banner.locator('.auth-banner-title')).toHaveText(statusCopy.createdEmailFailedTitle, {timeout: 10000});
-    await expect(banner.locator('.auth-banner-body')).toHaveText(statusCopy.verificationTooManyBody(email));
+    // Origin/domain rejection is a configuration fault with its own copy; it is
+    // not reported as a rate limit, while the resend action stays withheld.
+    await expect(banner.locator('.auth-banner-title')).toHaveText(statusCopy.verificationOriginTitle, {timeout: 10000});
+    await expect(banner.locator('.auth-banner-body')).toHaveText(statusCopy.verificationOriginBody(email));
     const bannerTitle = await banner.locator('.auth-banner-title').innerText();
     const bannerBody = await banner.locator('.auth-banner-body').innerText();
     const bannerText = await banner.innerText();
-    check(`M33-D01-${language}-create-localized-cooldown`, bannerText.includes(statusCopy.createdEmailFailedTitle) && bannerText.includes(statusCopy.verificationTooManyBody(email)) && !/\bFirebase\b|UNAUTHORIZED_DOMAIN|TOO_MANY/.test(bannerText), bannerText.slice(0, 180));
-    check(`M33-D01-${language}-create-never-claims-sent`, bannerTitle === statusCopy.createdEmailFailedTitle && bannerBody === statusCopy.verificationTooManyBody(email) && bannerTitle !== statusCopy.createdSentTitle && bannerBody !== statusCopy.createdSentBody(email), `${bannerTitle} | ${bannerBody}`.slice(0, 180));
+    check(`M33-D01-${language}-create-origin-rejected-localized`, bannerText.includes(statusCopy.verificationOriginTitle) && bannerText.includes(statusCopy.verificationOriginBody(email)) && !/\bFirebase\b|UNAUTHORIZED_DOMAIN|TOO_MANY/.test(bannerText), bannerText.slice(0, 180));
+    check(`M33-D01-${language}-create-never-claims-sent`, bannerTitle === statusCopy.verificationOriginTitle && bannerBody === statusCopy.verificationOriginBody(email) && bannerTitle !== statusCopy.createdSentTitle && bannerBody !== statusCopy.createdSentBody(email), `${bannerTitle} | ${bannerBody}`.slice(0, 180));
     await expect(banner.locator('[data-auth-action="resendVerification"]')).toHaveCount(0);
     const dashboardAccount = page.locator('#student-dashboard .dashboard-account');
     if (!(await dashboardAccount.evaluate(el => el.open))) await dashboardAccount.locator('summary').click();
     const controls = page.locator('#account-controls');
-    await expect(controls.getByRole('status')).toHaveText(t.tooMany, {timeout: 10000});
+    await expect(controls.getByRole('status')).toHaveText(t.emailOriginNotAuthorized, {timeout: 10000});
     await expect(controls.locator('[data-action="resend-verification"]')).toBeDisabled();
-    if (language !== 'en') check(`M33-D01-${language}-cooldown-is-localized`, (await controls.getByRole('status').innerText()) !== authCopy.en.tooMany, await controls.getByRole('status').innerText());
+    if (language !== 'en') check(`M33-D01-${language}-origin-rejection-is-localized`, (await controls.getByRole('status').innerText()) !== authCopy.en.emailOriginNotAuthorized, await controls.getByRole('status').innerText());
     await shot(page, `m33-${language}-verification-unauthorized-cooldown`);
 
     // Immediate duplicate must not reach the network.
@@ -129,8 +131,8 @@ try {
     await page.clock.fastForward(61_000);
     await expect(banner.locator('[data-auth-action="resendVerification"]')).toBeVisible({timeout: 5000});
     await expect(controls.locator('[data-action="resend-verification"]')).toBeEnabled({timeout: 5000});
-    await expect(banner.locator('.auth-banner-title')).toHaveText(statusCopy.createdEmailFailedTitle);
-    await expect(banner.locator('.auth-banner-body')).toHaveText(statusCopy.createdEmailFailedBody(email));
+    await expect(banner.locator('.auth-banner-title')).toHaveText(statusCopy.verificationOriginTitle);
+    await expect(banner.locator('.auth-banner-body')).toHaveText(statusCopy.verificationOriginBody(email));
     oob.plan.push({mode: 'success', delayMs: 450});
     await banner.locator('[data-auth-action="resendVerification"]').click();
     await page.waitForTimeout(120);
@@ -205,11 +207,12 @@ try {
     await submit(firstEmail);
     await expect(dialog.getByRole('status')).toHaveText(t.resetSent, {timeout: 10000});
     check(`M33-D01-${language}-reset-success-after-cooldown`, oob.requests.length === 2 && oob.requests[1]?.requestType === 'PASSWORD_RESET', JSON.stringify(oob.requests));
-    // 2. Unauthorized continue domain -> one request, cooldown guidance, cached origin, safe retry without URL.
+    // 2. Unauthorized continue domain -> one request, distinct origin guidance,
+    // cached origin and a safe retry without the continue URL after cooldown.
     await submit(secondEmail);
-    await expect(dialog.getByRole('status')).toHaveText(t.tooMany, {timeout: 10000});
+    await expect(dialog.getByRole('status')).toHaveText(t.emailOriginNotAuthorized, {timeout: 10000});
     const unauthorizedText = await dialog.getByRole('status').innerText();
-    check(`M33-D01-${language}-reset-unauthorized-localized`, unauthorizedText === t.tooMany && !unauthorizedText.includes(t.resetSent), unauthorizedText);
+    check(`M33-D01-${language}-reset-unauthorized-localized`, unauthorizedText === t.emailOriginNotAuthorized && !unauthorizedText.includes(t.resetSent) && unauthorizedText !== t.tooMany, unauthorizedText);
     check(`M33-D01-${language}-reset-unauthorized-single-request`, oob.requests.length === 3 && oob.requests[2]?.requestType === 'PASSWORD_RESET' && typeof oob.requests[2]?.continueUrl === 'string', JSON.stringify(oob.requests));
     await submit(secondEmail);
     await page.waitForTimeout(120);

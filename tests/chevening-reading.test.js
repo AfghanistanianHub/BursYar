@@ -34,7 +34,7 @@ async function startServer(){
  const quota={async reserve(uid,units){reserved.push(units);}};
  const server=createInferenceServer({
   projectId:'demo-bursyar',origin:'http://localhost',quota,
-  verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true}),
+  verify:async token=>({uid:token,aud:'demo-bursyar',iss:'https://securetoken.google.com/demo-bursyar',bursyarDemo:true,email_verified:true,firebase:{sign_in_provider:'google.com'}}),
   providers:{bedrock:Object.freeze({...adapter,quota})},
   policyContextForRequest:async()=>({...context}),
   privacyGuard:async()=>false,

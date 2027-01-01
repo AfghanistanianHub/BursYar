@@ -128,10 +128,13 @@ try {
   check(again.user.uid === passwordAccount.user.uid, 'linking keeps the password account UID');
   linking = 'refused_then_linked_with_password';
  } else {
-  // Some emulator versions merge a verified Google identity into the
-  // existing account instead of refusing; that is also one record.
-  check(auth.currentUser.uid === passwordAccount.user.uid, 'Google sign-in reused the existing account');
-  linking = 'merged_by_firebase';
+  // The Auth emulator merges a Google identity into an existing password
+  // account instead of throwing needConfirmation as production Firebase does.
+  // This is the documented emulator merge path, not collision proof; the
+  // deterministic needConfirmation collision is simulated at the emulator HTTP
+  // boundary by verification/mission50-auth-emulator-browser.mjs.
+  check(auth.currentUser.uid === passwordAccount.user.uid, 'Google sign-in reused the existing account during the emulator merge path');
+  linking = 'emulator_merge_path_not_collision_proof';
  }
  await signOut(auth);
  const viaGoogle = await signInWithCredential(auth, googleCredential(linkEmail));
@@ -140,6 +143,19 @@ try {
  const providers = linkedUser.providerData.map(p => p.providerId).sort();
  check(providers.includes('google.com'), 'the account lists Google');
  check((await adminAuth.listUsers(1000)).users.filter(user => user.email === linkEmail).length === 1, 'no duplicate student record after linking');
+ await signOut(auth);
+
+ // ---------- Direct email/password + Google linking with the real SDK ----------
+ const directEmail = 'link.direct@example.test';
+ const direct = await createUserWithEmailAndPassword(auth, directEmail, 'direct link phrase 1');
+ await sendEmailVerification(direct.user);
+ await applyActionCode(auth, await latestCode(directEmail, 'VERIFY_EMAIL'));
+ await reload(direct.user);
+ await linkWithCredential(direct.user, googleCredential(directEmail));
+ check(direct.user.uid === (await adminAuth.getUser(direct.user.uid)).uid, 'direct linking keeps the password account UID');
+ const directUser = await adminAuth.getUser(direct.user.uid);
+ check(directUser.providerData.map(p => p.providerId).sort().join('+') === 'google.com+password', 'direct linkWithCredential adds Google to the same password account');
+ check((await adminAuth.listUsers(1000)).users.filter(user => user.email === directEmail).length === 1, 'direct linking creates no duplicate account');
  await signOut(auth);
 
  // ---------- Data deletion is separate from the sign-in account ----------

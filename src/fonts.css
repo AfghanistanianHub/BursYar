@@ -7,6 +7,13 @@
  * Weights 400/500/600/700. unicode-range means a browser downloads only the
  * subsets a page's characters need (Latin for en, Arabic for fa/ps).
  * font-display: swap is preserved from Fontsource.
+ *
+ * Mission 52B (M52-19): the HTML no longer preloads Latin font files for every
+ * visitor. Preloads competed with the render-blocking CSS and entry bundle on
+ * slow connections and forced Inter/Newsreader onto Dari and Pashto pages before
+ * the language was known. The language bootstrap in index.html sets lang/dir
+ * before first paint, and each font is now discovered from CSS only when the
+ * page's own characters and weights need that unicode-range subset.
  */
 
 /* Metric-matched fallbacks: the webfont is swapped in only after its file is
@@ -14,7 +21,21 @@
  * page. The overrides below are the measured Arial->Inter and Georgia->Newsreader
  * adjustments (ascent/descent/line-gap as a share of the em, plus size-adjust).
  * They are the reason a cold load stays inside the CLS budget instead of
- * reflowing every heading when the font arrives. */
+ * reflowing every heading when the font arrives.
+ *
+ * Mission 52B final reconciliation (CLS/font-swap): systems without Arial,
+ * Georgia, Liberation or Tahoma (minimal Linux desktops and CI browsers) skip
+ * the local() faces above. Without a second matched face they fall back to a
+ * generic system font with unmatched metrics, so the English hero reflowed by
+ * 33px (CLS 0.19) and the 320px Dari/Pashto hero grew by 25px. The DejaVu faces
+ * below are measured against the bundled webfonts so those systems also keep
+ * the same line breaks and baseline. Each DejaVu fallback is split by weight:
+ * WebKit resolves local('DejaVu Sans') to the bold face for 600/700 while
+ * Chromium keeps the regular face, so the 600/700 size-adjust values are the
+ * geometric midpoint that keeps both engines close to the real font width
+ * instead of allowing a 10-19% bold fallback jump. Ascent/descent match the
+ * real families: Vazirmatn 103%/54%, Noto Naskh Arabic 93%/24% and the
+ * display serif 89%/24%. */
 @font-face {
   font-family: 'Inter Fallback';
   src: local('Arial'), local('Helvetica Neue'), local('Liberation Sans');
@@ -25,9 +46,108 @@
 }
 
 @font-face {
+  font-family: 'Inter DejaVu Fallback';
+  font-weight: 400;
+  src: local('DejaVu Sans');
+  size-adjust: 95.1%;
+  ascent-override: 90.2%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter DejaVu Fallback';
+  font-weight: 500;
+  src: local('DejaVu Sans');
+  size-adjust: 95.8%;
+  ascent-override: 90.2%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter DejaVu Fallback';
+  font-weight: 600;
+  src: local('DejaVu Sans');
+  size-adjust: 91.6%;
+  ascent-override: 90.2%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter DejaVu Fallback';
+  font-weight: 700;
+  src: local('DejaVu Sans');
+  size-adjust: 93.1%;
+  ascent-override: 90.2%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
+}
+
+@font-face {
   font-family: 'Newsreader Fallback';
-  src: local('Georgia'), local('Times New Roman'), local('Liberation Serif');
+  src: local('Georgia'), local('Times New Roman');
   size-adjust: 96.5%;
+  ascent-override: 89%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* Ubuntu CI and Linux desktops typically bundle Liberation Serif but not
+ * Georgia or Times New Roman. Liberation Serif at the Georgia-tuned 96.5%
+ * size-adjust lets "documents you have." fit on one line in the fallback
+ * hero, then the real Newsreader face wraps that line to three lines (CLS /
+ * 69px vertical reflow at 1024-1920px). A dedicated Liberation face at 100%
+ * keeps the fallback line breaks equal to Newsreader on those systems while
+ * macOS/Windows still use the Georgia-tuned face above. */
+@font-face {
+  font-family: 'Newsreader Liberation Fallback';
+  src: local('Liberation Serif');
+  size-adjust: 100%;
+  ascent-override: 89%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Newsreader DejaVu Fallback';
+  font-weight: 300;
+  src: local('DejaVu Serif');
+  size-adjust: 83.5%;
+  ascent-override: 89%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Newsreader DejaVu Fallback';
+  font-weight: 400;
+  src: local('DejaVu Serif');
+  size-adjust: 86.5%;
+  ascent-override: 89%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Newsreader DejaVu Fallback';
+  font-weight: 500;
+  src: local('DejaVu Serif');
+  size-adjust: 88%;
+  ascent-override: 89%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Newsreader DejaVu Fallback';
+  font-weight: 600;
+  src: local('DejaVu Serif');
+  size-adjust: 85.2%;
+  ascent-override: 89%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Newsreader DejaVu Fallback';
+  font-weight: 700;
+  src: local('DejaVu Serif');
+  size-adjust: 88%;
   ascent-override: 89%;
   descent-override: 24%;
   line-gap-override: 0%;
@@ -41,6 +161,87 @@
   descent-override: 30%;
   line-gap-override: 0%;
 }
+
+@font-face {
+  font-family: 'Vazirmatn DejaVu Fallback';
+  font-weight: 400;
+  src: local('DejaVu Sans');
+  size-adjust: 91.7%;
+  ascent-override: 103%;
+  descent-override: 54%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Vazirmatn DejaVu Fallback';
+  font-weight: 500;
+  src: local('DejaVu Sans');
+  size-adjust: 93.1%;
+  ascent-override: 103%;
+  descent-override: 54%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Vazirmatn DejaVu Fallback';
+  font-weight: 600;
+  src: local('DejaVu Sans');
+  size-adjust: 86%;
+  ascent-override: 103%;
+  descent-override: 54%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Vazirmatn DejaVu Fallback';
+  font-weight: 700;
+  src: local('DejaVu Sans');
+  size-adjust: 87.1%;
+  ascent-override: 103%;
+  descent-override: 54%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Noto Naskh DejaVu Fallback';
+  font-weight: 400;
+  src: local('DejaVu Sans');
+  size-adjust: 87.3%;
+  ascent-override: 93%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Noto Naskh DejaVu Fallback';
+  font-weight: 500;
+  src: local('DejaVu Sans');
+  size-adjust: 88.5%;
+  ascent-override: 93%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Noto Naskh DejaVu Fallback';
+  font-weight: 600;
+  src: local('DejaVu Sans');
+  size-adjust: 82.6%;
+  ascent-override: 93%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Noto Naskh DejaVu Fallback';
+  font-weight: 700;
+  src: local('DejaVu Sans');
+  size-adjust: 83.7%;
+  ascent-override: 93%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* The footer wordmark is Persian/Pashto text on RTL pages. Without this
+ * high-specificity override it inherits the English display serif from
+ * design-system.css and makes every Dari/Pashto visitor download the 58 KB
+ * Newsreader file for one word. It belongs to the page's own UI face. */
+html[lang="fa"] .site .bx-footer-brand strong{font-family:"Vazirmatn","Vazirmatn Fallback","Vazirmatn DejaVu Fallback","Noto Naskh Arabic",system-ui,"Segoe UI",Tahoma,sans-serif}
+html[lang="ps"] .site .bx-footer-brand strong{font-family:"Noto Naskh Arabic","Vazirmatn","Noto Naskh DejaVu Fallback","Vazirmatn Fallback",system-ui,"Segoe UI",Tahoma,sans-serif}
 
 /* inter-latin-400-normal */
 @font-face {

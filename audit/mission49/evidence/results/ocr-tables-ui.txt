@@ -1,0 +1,87 @@
+en auto | A code credits grade points | chars=314 gpaLines=1 wordShare=0.33 | 
+    tab 1 Page 1 · 91% null
+    notes This text was read from a picture. A wrong digit can look right, so compare every number with the original page.
+en eng | A code credits grade points | chars=315 gpaLines=1 wordShare=0.32 | 
+    tab 1 Page 1 · 91% null
+    notes This text was read from a picture. A wrong digit can look right, so compare every number with the original page.
+en auto | B code TITLE credits grade points | chars=500 gpaLines=1 wordShare=0.47 | 
+    tab 1 Page 1 · 93% null
+    notes This text was read from a picture. A wrong digit can look right, so compare every number with the original page.
+en eng | B code TITLE credits grade points | chars=500 gpaLines=1 wordShare=0.47 | 
+    tab 1 Page 1 · 93% null
+    notes This text was read from a picture. A wrong digit can look right, so compare every number with the original page.
+en auto | C TITLE credits grade (no code) | chars=351 gpaLines=1 wordShare=0.55 | 
+    tab 1 Page 1 · 91% ⚠ · Needs check null
+    notes Some pages need a careful check. Compare the extracted text with the original before saving. Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers. This text was read from a picture. A wrong digit can look right, so compare every number with the original page.
+en eng | C TITLE credits grade (no code) | chars=351 gpaLines=1 wordShare=0.55 | 
+    tab 1 Page 1 · 91% ⚠ · Needs check null
+    notes Some pages need a careful check. Compare the extracted text with the original before saving. Check this page carefully. OCR may have misread numbers, decimal points, dates or identifiers. This text was read from a picture. A wrong digit can look right, so compare every number with the original page.
+en auto | D TITLE marks max credits | chars=461 gpaLines=1 wordShare=0.35 | 
+    tab 1 Page 1 · 94% null
+    notes This text was read from a picture. A wrong digit can look right, so compare every number with the original page.
+en eng | D TITLE marks max credits | chars=461 gpaLines=1 wordShare=0.35 | 
+    tab 1 Page 1 · 94% null
+    notes This text was read from a picture. A wrong digit can look right, so compare every number with the original page.
+en auto | 3-page PDF: certificate, table A, certificate | chars=586 gpaLines=1 wordShare=0.53 | 
+    tab 1 Page 1 · 95% null
+    tab 2 Page 2 · 91% null
+    tab 3 Page 3 · 95% null
+    notes This text was read from a picture. A wrong digit can look right, so compare every number with the original page.
+fa auto | A code credits grade points | chars=314 gpaLines=1 wordShare=0.33 | 
+    tab 1 صفحهٔ ۱ · ۹۱% null
+    notes این متن از روی تصویر خوانده شده است. رقم نادرست ممکن است درست به نظر برسد؛ پس هر عدد را با صفحهٔ اصلی مقایسه کنید.
+fa eng | A code credits grade points | chars=315 gpaLines=1 wordShare=0.32 | 
+    tab 1 صفحهٔ ۱ · ۹۱% null
+    notes این متن از روی تصویر خوانده شده است. رقم نادرست ممکن است درست به نظر برسد؛ پس هر عدد را با صفحهٔ اصلی مقایسه کنید.
+fa auto | B code TITLE credits grade points | chars=500 gpaLines=1 wordShare=0.47 | 
+    tab 1 صفحهٔ ۱ · ۹۳% null
+    notes این متن از روی تصویر خوانده شده است. رقم نادرست ممکن است درست به نظر برسد؛ پس هر عدد را با صفحهٔ اصلی مقایسه کنید.
+fa eng | B code TITLE credits grade points | chars=500 gpaLines=1 wordShare=0.47 | 
+    tab 1 صفحهٔ ۱ · ۹۳% null
+    notes این متن از روی تصویر خوانده شده است. رقم نادرست ممکن است درست به نظر برسد؛ پس هر عدد را با صفحهٔ اصلی مقایسه کنید.
+fa auto | C TITLE credits grade (no code) | chars=351 gpaLines=1 wordShare=0.55 | 
+    tab 1 صفحهٔ ۱ · ۹۱% ⚠ · نیاز به بررسی null
+    notes برخی صفحه‌ها به بررسی دقیق نیاز دارند. پیش از ذخیره، متن استخراج‌شده را با صفحهٔ اصلی مقایسه کنید. این صفحه را با دقت بررسی کنید. ممکن است OCR اعداد، ممیز، تاریخ‌ها یا شناسه‌ها را نادرست خوانده باشد. این متن از روی تصویر خوانده شده است. رقم نادرست ممکن است درست به نظر برسد؛ پس هر عدد را با صفحهٔ اصل
+fa eng | C TITLE credits grade (no code) | chars=351 gpaLines=1 wordShare=0.55 | 
+    tab 1 صفحهٔ ۱ · ۹۱% ⚠ · نیاز به بررسی null
+    notes برخی صفحه‌ها به بررسی دقیق نیاز دارند. پیش از ذخیره، متن استخراج‌شده را با صفحهٔ اصلی مقایسه کنید. این صفحه را با دقت بررسی کنید. ممکن است OCR اعداد، ممیز، تاریخ‌ها یا شناسه‌ها را نادرست خوانده باشد. این متن از روی تصویر خوانده شده است. رقم نادرست ممکن است درست به نظر برسد؛ پس هر عدد را با صفحهٔ اصل
+fa auto | D TITLE marks max credits | chars=461 gpaLines=1 wordShare=0.35 | 
+    tab 1 صفحهٔ ۱ · ۹۴% null
+    notes این متن از روی تصویر خوانده شده است. رقم نادرست ممکن است درست به نظر برسد؛ پس هر عدد را با صفحهٔ اصلی مقایسه کنید.
+fa eng | D TITLE marks max credits | chars=461 gpaLines=1 wordShare=0.35 | 
+    tab 1 صفحهٔ ۱ · ۹۴% null
+    notes این متن از روی تصویر خوانده شده است. رقم نادرست ممکن است درست به نظر برسد؛ پس هر عدد را با صفحهٔ اصلی مقایسه کنید.
+fa auto | 3-page PDF: certificate, table A, certificate | chars=586 gpaLines=1 wordShare=0.53 | 
+    tab 1 صفحهٔ ۱ · ۹۵% null
+    tab 2 صفحهٔ ۲ · ۹۱% null
+    tab 3 صفحهٔ ۳ · ۹۵% null
+    notes این متن از روی تصویر خوانده شده است. رقم نادرست ممکن است درست به نظر برسد؛ پس هر عدد را با صفحهٔ اصلی مقایسه کنید.
+ps auto | A code credits grade points | chars=314 gpaLines=1 wordShare=0.33 | 
+    tab 1 پاڼه ۱ · ۹۱% null
+    notes دا متن له انځوره لوستل شوی دی. ناسمه شمېره ښايي سمه ښکاره شي؛ نو هره شمېره له اصلي پاڼې سره پرتله کړئ.
+ps eng | A code credits grade points | chars=315 gpaLines=1 wordShare=0.32 | 
+    tab 1 پاڼه ۱ · ۹۱% null
+    notes دا متن له انځوره لوستل شوی دی. ناسمه شمېره ښايي سمه ښکاره شي؛ نو هره شمېره له اصلي پاڼې سره پرتله کړئ.
+ps auto | B code TITLE credits grade points | chars=500 gpaLines=1 wordShare=0.47 | 
+    tab 1 پاڼه ۱ · ۹۳% null
+    notes دا متن له انځوره لوستل شوی دی. ناسمه شمېره ښايي سمه ښکاره شي؛ نو هره شمېره له اصلي پاڼې سره پرتله کړئ.
+ps eng | B code TITLE credits grade points | chars=500 gpaLines=1 wordShare=0.47 | 
+    tab 1 پاڼه ۱ · ۹۳% null
+    notes دا متن له انځوره لوستل شوی دی. ناسمه شمېره ښايي سمه ښکاره شي؛ نو هره شمېره له اصلي پاڼې سره پرتله کړئ.
+ps auto | C TITLE credits grade (no code) | chars=351 gpaLines=1 wordShare=0.55 | 
+    tab 1 پاڼه ۱ · ۹۱% ⚠ · بیاکتنې ته اړتیا لري null
+    notes ځینې پاڼې ځیرکې کتنې ته اړتیا لري. تر ساتلو مخکې ایستل شوی متن له اصلي پاڼې سره پرتله کړئ. دا پاڼه په ځیر وګورئ. کېدای شي OCR شمېرې، اعشاریه ټکي، نېټې یا پېژندښوونکي ناسم لوستلي وي. دا متن له انځوره لوستل شوی دی. ناسمه شمېره ښايي سمه ښکاره شي؛ نو هره شمېره له اصلي پاڼې سره پرتله کړئ.
+ps eng | C TITLE credits grade (no code) | chars=351 gpaLines=1 wordShare=0.55 | 
+    tab 1 پاڼه ۱ · ۹۱% ⚠ · بیاکتنې ته اړتیا لري null
+    notes ځینې پاڼې ځیرکې کتنې ته اړتیا لري. تر ساتلو مخکې ایستل شوی متن له اصلي پاڼې سره پرتله کړئ. دا پاڼه په ځیر وګورئ. کېدای شي OCR شمېرې، اعشاریه ټکي، نېټې یا پېژندښوونکي ناسم لوستلي وي. دا متن له انځوره لوستل شوی دی. ناسمه شمېره ښايي سمه ښکاره شي؛ نو هره شمېره له اصلي پاڼې سره پرتله کړئ.
+ps auto | D TITLE marks max credits | chars=461 gpaLines=1 wordShare=0.35 | 
+    tab 1 پاڼه ۱ · ۹۴% null
+    notes دا متن له انځوره لوستل شوی دی. ناسمه شمېره ښايي سمه ښکاره شي؛ نو هره شمېره له اصلي پاڼې سره پرتله کړئ.
+ps eng | D TITLE marks max credits | chars=461 gpaLines=1 wordShare=0.35 | 
+    tab 1 پاڼه ۱ · ۹۴% null
+    notes دا متن له انځوره لوستل شوی دی. ناسمه شمېره ښايي سمه ښکاره شي؛ نو هره شمېره له اصلي پاڼې سره پرتله کړئ.
+ps auto | 3-page PDF: certificate, table A, certificate | chars=586 gpaLines=1 wordShare=0.53 | 
+    tab 1 پاڼه ۱ · ۹۵% null
+    tab 2 پاڼه ۲ · ۹۱% null
+    tab 3 پاڼه ۳ · ۹۵% null
+    notes دا متن له انځوره لوستل شوی دی. ناسمه شمېره ښايي سمه ښکاره شي؛ نو هره شمېره له اصلي پاڼې سره پرتله کړئ.

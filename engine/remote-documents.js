@@ -89,6 +89,7 @@ export class RemoteDocumentStore {
  savedScholarships(uid){return this.run(uid,'savedScholarships',[]);}
  updateSavedScholarships(uid,input){return this.run(uid,'updateSavedScholarships',[input],true);}
  upload(uid,input){return this.run(uid,'upload',[input],true);}
+ updatePage(uid,id,input){return this.run(uid,'updatePage',[id,input],true);}
  review(uid,id,decisions){return this.run(uid,'review',[id,decisions],true);}
  map(uid,id,input){return this.run(uid,'map',[id,input],true);}
  updateProfile(uid,input){return this.run(uid,'updateProfile',[input],true);}

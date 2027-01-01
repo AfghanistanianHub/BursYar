@@ -1,2 +1,59 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/><meta name="theme-color" content="#FEFDFB"/><meta name="description" content="BursYar — scholarships made understandable in English, Dari and Pashto."/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><meta property="og:type" content="website"/><meta property="og:title" content="BursYar | Scholarship clarity for everyone"/><meta property="og:description" content="Understand scholarship requirements in English, Dari and Pashto. Evidence-first guidance that never invents eligibility."/><meta property="og:site_name" content="BursYar"/><meta name="twitter:card" content="summary"/><meta name="twitter:title" content="BursYar | Scholarship clarity for everyone"/><meta name="twitter:description" content="Understand scholarship requirements in English, Dari and Pashto. Evidence-first guidance that never invents eligibility."/><title>BursYar | Scholarship clarity for everyone</title><link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2"/><link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2"/><link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2"/></head><body><div id="app"></div>
-<noscript><div style="max-width:42rem;margin:12vh auto;padding:24px;border:1px solid #D8D0C8;background:#FEFDFB;color:#1A1A1A;font:16px/1.6 system-ui,sans-serif"><h1 style="font-size:1.5rem;margin:0 0 .5rem">BursYar needs JavaScript</h1><p style="margin:0 0 .75rem">Scholarship search, document review and eligibility checks all run in your browser. This page cannot work without JavaScript enabled.</p><p style="margin:0 0 .75rem">You can enable JavaScript in your browser settings, or ask for help and a plain-text summary of the scholarships.</p><p style="margin:0"><a href="https://github.com/AfghanistanianHub/BursYar/issues" style="color:#1E3A5F">Ask for help or report a problem</a></p></div></noscript><script type="module" src="/src/main.js"></script></body></html>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+ <meta charset="UTF-8"/>
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+ <meta name="theme-color" content="#FEFDFB"/>
+ <meta name="description" content="BursYar — scholarships made understandable in English, Dari and Pashto."/>
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+ <meta property="og:type" content="website"/>
+ <meta property="og:title" content="BursYar | Scholarship clarity for everyone"/>
+ <meta property="og:description" content="Understand scholarship requirements in English, Dari and Pashto. Evidence-first guidance that never invents eligibility."/>
+ <meta property="og:site_name" content="BursYar"/>
+ <meta name="twitter:card" content="summary"/>
+ <meta name="twitter:title" content="BursYar | Scholarship clarity for everyone"/>
+ <meta name="twitter:description" content="Understand scholarship requirements in English, Dari and Pashto. Evidence-first guidance that never invents eligibility."/>
+ <title>BursYar | Scholarship clarity for everyone</title>
+ <!-- Mission 52B (M52-19): the boot splash below paints before the application
+      bundle arrives. Its style is inline because the main stylesheet is large and
+      the sighted first paint must not wait for the bundle; the app Content
+      Security Policy allows inline styles but no inline scripts, so the tiny
+      language bootstrap is served as a same-origin classic script added by the
+      build plugin (vite.config.js). No external request is made here. -->
+ <style id="boot-splash-style">
+  html{background:#FEFDFB;color:#1A1A1A}
+  body{margin:0;background:#FEFDFB}
+  .boot-splash{position:fixed;inset:0;z-index:1000;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:#FEFDFB;color:#1A1A1A;text-align:center;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+  html[data-boot-css-ready="true"] #app:not(:empty) + .boot-splash{display:none}
+  html[data-boot-pending]:not([data-boot-css-ready="true"]) #app > *{visibility:hidden}
+  .boot-splash-mark{display:grid;place-items:center;width:48px;height:48px;border:1px solid #D8D0C8;border-radius:12px;background:#fffefb;color:#1E3A5F}
+  .boot-splash-mark svg{display:block;width:28px;height:28px}
+  .boot-splash-brand{margin:0;font-size:1.45rem;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:#1E3A5F}
+  html[dir="rtl"] .boot-splash-brand,html[dir="rtl"] .boot-splash-status{letter-spacing:0;line-height:1.8}
+  .boot-splash-status{margin:0;max-width:32ch;font-size:1rem;line-height:1.6;color:#4D4B48}
+  .boot-splash-brand>span,.boot-splash-status>span,.boot-splash-slow>span{display:none}
+  html[lang="en"] .boot-splash-brand>span[lang="en"],html[lang="fa"] .boot-splash-brand>span[lang="fa"],html[lang="ps"] .boot-splash-brand>span[lang="ps"]{display:inline}
+  html:not([data-boot-slow="true"])[lang="en"] .boot-splash-status>span[lang="en"],html:not([data-boot-slow="true"])[lang="fa"] .boot-splash-status>span[lang="fa"],html:not([data-boot-slow="true"])[lang="ps"] .boot-splash-status>span[lang="ps"]{display:inline}
+  .boot-splash-slow{display:none}
+  html[data-boot-slow="true"] .boot-splash-slow{display:block}
+  html[data-boot-slow="true"][lang="en"] .boot-splash-slow>span[lang="en"],html[data-boot-slow="true"][lang="fa"] .boot-splash-slow>span[lang="fa"],html[data-boot-slow="true"][lang="ps"] .boot-splash-slow>span[lang="ps"]{display:inline}
+  @media (prefers-reduced-motion:no-preference){
+   .boot-splash-mark{animation:boot-splash-breathe 1.8s ease-in-out infinite}
+   @keyframes boot-splash-breathe{0%,100%{opacity:1}50%{opacity:.72}}
+  }
+  @media (max-width:359px){.boot-splash{padding:20px 14px}.boot-splash-brand{font-size:1.3rem}.boot-splash-status{font-size:.93rem}}
+ </style>
+ <noscript><style>#boot-splash{display:none}</style></noscript>
+</head>
+<body>
+ <div id="app"></div>
+ <div id="boot-splash" class="boot-splash" role="status" aria-live="polite" aria-busy="true" data-boot-splash>
+  <span class="boot-splash-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8.5c3.8-1.2 7.2-.8 11 1.3v15c-3.8-2.1-7.2-2.5-11-1.3z"/><path d="M27 8.5c-3.8-1.2-7.2-.8-11 1.3v15c3.8-2.1 7.2-2.5 11-1.3z"/><path d="M16 9.8V25"/></svg></span>
+  <p class="boot-splash-brand" data-boot-brand><span lang="en" dir="ltr">BursYar</span><span lang="fa" dir="rtl">بورس‌یار</span><span lang="ps" dir="rtl">بورس‌یار</span></p>
+  <p class="boot-splash-status"><span lang="en" dir="ltr">Loading BursYar…</span><span lang="fa" dir="rtl">بورس‌یار در حال بارگیری است…</span><span lang="ps" dir="rtl">بورس‌یار راوړل کېږي…</span></p>
+  <p class="boot-splash-status boot-splash-slow" aria-live="polite"><span lang="en" dir="ltr">Still loading… Check your connection. BursYar will appear when the page finishes downloading.</span><span lang="fa" dir="rtl">هنوز در حال بارگیری است… اتصال خود را بررسی کنید. بورس‌یار پس از پایان بارگیری نمایش داده می‌شود.</span><span lang="ps" dir="rtl">لا هم راوړل کېږي… خپله اړیکه وګورئ. بورس‌یار به د بشپړېدو وروسته ښکاره شي.</span></p>
+ </div>
+ <noscript><div style="max-width:42rem;margin:12vh auto;padding:24px;border:1px solid #D8D0C8;background:#FEFDFB;color:#1A1A1A;font:16px/1.6 system-ui,sans-serif"><h1 style="font-size:1.5rem;margin:0 0 .5rem">BursYar needs JavaScript</h1><p style="margin:0 0 .75rem">Scholarship search, document review and eligibility checks all run in your browser. This page cannot work without JavaScript enabled.</p><p style="margin:0 0 .75rem">You can enable JavaScript in your browser settings, or ask for help and a plain-text summary of the scholarships.</p><p style="margin:0"><a href="https://github.com/AfghanistanianHub/BursYar/issues" style="color:#1E3A5F">Ask for help or report a problem</a></p></div></noscript>
+ <script type="module" src="/src/main.js"></script>
+</body>
+</html>

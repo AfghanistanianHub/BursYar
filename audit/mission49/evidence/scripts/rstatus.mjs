@@ -1,0 +1,6 @@
+import {open,wait,redirectEv,runAll} from './auth.mjs';
+const go=async(kind)=>{const s=await open();await s.page.addInitScript(()=>{window.__s=[];new MutationObserver(()=>{for(const e of document.querySelectorAll('[role=status],[role=alert],.bx-auth-unavailable,.bx-auth-error')){const v=(e.id||e.className||e.tagName)+' | '+(e.closest('#account-controls')?'panel':'page')+' | '+(e.offsetParent?'visible':'hidden')+' | '+e.textContent.trim().slice(0,160);if(e.textContent.trim()&&!window.__s.includes(v))window.__s.push(v);}}).observe(document,{subtree:true,childList:true,characterData:true,attributes:true});});
+ await s.openDlg();await s.page.evaluate(()=>{window.open=()=>null});s.redirectNext=redirectEv('z@example.test',kind==='helper'?{code:'auth/unauthorized-domain',message:'x'}:null);
+ if(kind==='disabled')s.hooks.signInWithIdp=async r=>{await r.fulfill({status:400,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"error":{"code":400,"message":"USER_DISABLED"}}'});return true;};
+ await s.dlg.locator('button.bx-auth-primary').click();await wait(5000);await s.page.screenshot({path:process.env.OUT+'/redirect-'+kind+'.png'});return {seen:await s.page.evaluate(()=>window.__s),dialog:await s.dlg.innerText().catch(()=>null)};};
+await runAll({disabled:()=>go('disabled'),helper:()=>go('helper')},2);
