@@ -1,8 +1,8 @@
 # Mission 57: final verification report
 
-1 January 2027 (UTC). Code: [#207](https://github.com/AfghanistanianHub/BursYar/pull/207), commit `6c7a714eeb10e2e314ef0b653332951d71d4eab8`, not merged.
+1 January 2027 (UTC). Code: [#207](https://github.com/AfghanistanianHub/BursYar/pull/207), commit `6c7a714eeb10e2e314ef0b653332951d71d4eab8`, merged into staging as `1994d732faf39bc48907a9d4317f6d28ddddbcec`.
 
-**Result: no known code defect blocks a staging-only merge. One required check is still open: nobody has completed a real Google sign-in on staging.** The product owner decides whether to finish it first or defer it. Nothing here authorizes `main`, production or a public release.
+**Result: merged into staging with the product owner's approval on 1 January 2027.** The owner deferred one check: a completed Google sign-in on staging, which is required before production. Nothing here authorizes `main`, production or a public release.
 
 ## State
 
@@ -10,8 +10,8 @@
 |---|---|
 | GitHub | All checks pass on this commit. CodeRabbit, which is optional, was skipped |
 | Reviews | Codex's last review of this commit found no major issues. Every earlier finding was reproduced with a failing test, then fixed |
-| Merge | No conflicts with `work/mission34-public-beta-readiness` at `a419b79` |
-| Staging | Site and server both run this commit, deployed by the owner's side. Vercel protection is on |
+| Merge | The merged code is identical to the tested commit |
+| Staging | Site (`dpl_SxWNZ23jsRcfkgQvaVJNf6hosBKG`) and server (`dep-dcrhq6942hec73afrb40`) both run the merge commit. Vercel protection is on |
 | Production | `main` is still `c0b52e9`. No production change was made in this work |
 
 ## Firebase isolation on staging
@@ -67,8 +67,6 @@ The owner's side could not confirm one interaction live: deleting only the profi
 - A decorative homepage ring sometimes shifts the layout at 360px with slow fonts. It is older than #207 and not fixed.
 - Production needs its new sign-in variables before this code can reach `main`.
 
-## After a staging merge
+## Rollback
 
-Vercel's staging environment follows the staging branch, so a merge rebuilds the site. The Render review server does not update by itself and must be set to the merge commit.
-
-Rollback: Vercel `dpl_3xkfBzesS9W4F5SZoCnwHxRpdkfa`, Render `dep-dcomme68bjmc73999qe0`.
+Vercel `dpl_6MCHmWd2cHZ7vZNc1Uy4ZtvNJM97` and Render `dep-dcrgo5vlot8c73f0oup0` hold the same code before the merge. For the version before #207, use Vercel `dpl_3xkfBzesS9W4F5SZoCnwHxRpdkfa` and Render `dep-dcomme68bjmc73999qe0`.
